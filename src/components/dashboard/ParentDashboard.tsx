@@ -19,6 +19,7 @@ import { NotificationSettings } from '../settings/NotificationSettings';
 import { isDemoUser } from '../../lib/userScope';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { LearnerCampusCard } from './LearnerCampusCard';
 import { Chip } from '../ui/Chip';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
@@ -619,6 +620,8 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
       {activeTab === 'overview' && (
         <section className="min-w-0 space-y-4" aria-labelledby="parent-overview-heading">
+          {/* The child's own school record — attendance, periods, homework. */}
+          <LearnerCampusCard childId={linkedId || undefined} />
           <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>

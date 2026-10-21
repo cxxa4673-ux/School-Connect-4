@@ -82,7 +82,10 @@ const SCOPES = {
     'src/components/dashboard/PublicProfilePanel.tsx',
     'src/components/dashboard/JoinRequestsPanel.tsx',
     'src/components/dashboard/TeacherDashboard.tsx',
-    'src/components/dashboard/InstitutionDashboard.tsx',
+    // The campus console is no longer a Tailwind surface: it renders the
+    // school's own Registrar pack under `.inst-portal`, which is measured as a
+    // separate design layer (`check:buttons` + `portalScope.test.ts`), exactly
+    // like the faculty desk.
   ],
   // The dashboard's floating assistant overlay (navbar AI button / mobile orb).
   // Measured as its OWN scope on purpose: the panel is a light+dark surface with

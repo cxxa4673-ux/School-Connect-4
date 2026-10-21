@@ -105,8 +105,12 @@ describe('PDF upload (link ke saath-saath)', () => {
   it('client-side validation: sirf PDF aur size limit', () => {
     expect(validateBookFile(null)).toMatch(/PDF file chuno/);
     expect(validateBookFile(new File(['x'], 'photo.png', { type: 'image/png' }))).toMatch(/Sirf PDF/);
+    // The browser ceiling is no longer 10 MB: a real textbook could never fit,
+    // which is why books were link-only. The account's plan is the real cap
+    // (checked by the server); this is the absolute maximum a browser reads.
+    expect(MAX_BOOK_BYTES).toBeGreaterThanOrEqual(25 * 1024 * 1024);
     const huge = pdfFile('huge.pdf', MAX_BOOK_BYTES + 1);
-    expect(validateBookFile(huge)).toMatch(/10MB se badi/);
+    expect(validateBookFile(huge)).toMatch(/150MB se badi/);
     expect(validateBookFile(pdfFile())).toBeNull();
     // Extension se bhi PDF pehchanta hai (kuch browsers type khali bhejte hain).
     const noType = new File(['x'], 'book.pdf', { type: '' });

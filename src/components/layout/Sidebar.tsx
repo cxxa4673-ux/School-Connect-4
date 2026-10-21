@@ -262,9 +262,6 @@ export const Sidebar: React.FC = () => {
   const teacherPrimaryItems: NavItem[] = [
     { id: 'teacher-portal', label: 'Dashboard', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
     { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-500/30' },
-    // The PYQ bank. A teacher could always AUTHOR a paper, but had no way to
-    // read the previous years' ones — that was a gap, not a policy.
-    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
     // Badge is the teacher's REAL subject (profile) — not a hardcoded "Physics".
     { id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
     { id: 'test-series', label: 'Classroom Tests', icon: ListChecks },

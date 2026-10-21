@@ -33,6 +33,7 @@ import {
   fireGoalConfetti,
 } from '../ui/animations';
 import { LibraryQuickCard } from './LibraryQuickCard';
+import { LearnerCampusCard } from './LearnerCampusCard';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
@@ -516,6 +517,9 @@ export const StudentDashboard: React.FC = () => {
           </Button>
         );
       })()}
+      {/* School records: attendance, today's periods, homework. Renders nothing
+          for a self-study account (no campus, no batch). */}
+      {currentUser.role === 'student' && <LearnerCampusCard />}
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
         <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">

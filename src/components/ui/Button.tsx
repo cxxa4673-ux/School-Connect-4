@@ -292,6 +292,13 @@ export const Button: React.FC<ButtonProps> = ({
       transition={buttonSpring}
       disabled={isDisabled}
       aria-busy={loading || undefined}
+      // The visual vocabulary is exposed as data, not baked in: a host surface
+      // with its own design system (the Gradebook portals) restyles these
+      // attributes and every button inside that surface follows, while the
+      // rest of the app keeps this primitive's default look.
+      data-variant={isGlyphCell || stateful ? undefined : resolvedVariant}
+      data-size={isGlyphCell || stateful ? undefined : size}
+      data-full={fullWidth ? '' : undefined}
       {...rest}
     >
       {children}

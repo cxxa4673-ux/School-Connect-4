@@ -1,0 +1,331 @@
+import React, { useState } from 'react';
+import { BookOpen, Building2, FileUp, GraduationCap, Link2, Settings as SettingsIcon } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import type { InstituteDesignation, Institution } from '../../types';
+import { DESIGNATION_LABELS, INSTITUTE_DESIGNATIONS, hasCampusCap } from '../../lib/designations';
+import { ExamClassManager } from '../admin/ExamClassManager';
+import { SyllabusStudio } from '../admin/SyllabusStudio';
+import { BulkContentUpload } from '../admin/BulkContentUpload';
+import { QuestionBankManager } from '../admin/QuestionBankManager';
+import { SyllabusMappingPanel } from '../admin/SyllabusMappingPanel';
+import InstitutionAffiliationPanel from './InstitutionAffiliationPanel';
+import { InstitutionPageHead, Panel } from './InstitutionUi';
+
+type SettingsSection = 'profile' | 'exams' | 'syllabus' | 'bulk' | 'bank' | 'affiliation';
+
+const SECTIONS: Array<{ id: SettingsSection; label: string; icon: React.ElementType; cap?: 'C6' | 'C1' | 'C3' }> = [
+  { id: 'profile', label: 'Campus profile', icon: Building2 },
+  { id: 'exams', label: 'Exams & classes', icon: GraduationCap, cap: 'C6' },
+  { id: 'syllabus', label: 'Syllabus', icon: BookOpen, cap: 'C1' },
+  { id: 'bulk', label: 'Bulk content', icon: FileUp, cap: 'C3' },
+  { id: 'bank', label: 'Question bank', icon: BookOpen, cap: 'C3' },
+  { id: 'affiliation', label: 'Affiliation', icon: Link2 },
+];
+
+/**
+ * Campus settings.
+ *
+ * The profile block is native — it is a form over `updateInstitution`, which
+ * already validates and audits. The four authoring tools below it are the dense
+ * admin widgets the console has had all along; they keep their logic and render
+ * through the `.inst-legacy` bridge so the campus has ONE menu, one header and
+ * one palette, even while those tools are still being re-skinned panel by panel.
+ */
+const InstitutionSettings: React.FC = () => {
+  const { institution, currentUser, updateInstitution, changeInstituteDesignation } = useApp();
+  const [section, setSection] = useState<SettingsSection>('profile');
+  const [form, setForm] = useState<
+    Pick<Institution, 'name' | 'type' | 'city' | 'contactEmail' | 'contactPhone'> & {
+      /** Kept as a string so an empty box means "not recorded", not 1970. */
+      establishedYear: string;
+    }
+  >({
+    name: institution.name || '',
+    type: institution.type || 'School',
+    city: institution.city || '',
+    contactEmail: institution.contactEmail || '',
+    contactPhone: institution.contactPhone || '',
+    establishedYear: institution.establishedYear ? String(institution.establishedYear) : '',
+  });
+  const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
+  const [designation, setDesignation] = useState<InstituteDesignation>(
+    currentUser.instituteDesignation || 'principal',
+  );
+  const [designationBusy, setDesignationBusy] = useState(false);
+
+  const canProfile = hasCampusCap(currentUser, 'C6');
+
+  const saveProfile = (event: React.FormEvent) => {
+    event.preventDefault();
+    const name = form.name.trim();
+    if (!name) {
+      setMessage({ ok: false, text: 'A campus needs a name.' });
+      return;
+    }
+    if (name.length > 120) {
+      setMessage({ ok: false, text: 'Keep the campus name under 120 characters.' });
+      return;
+    }
+    // Same rule the onboarding wizard applies: an address that cannot receive
+    // mail is not a contact address. The old console let any string through
+    // here, which was a way around the wizard's check.
+    const email = form.contactEmail.trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setMessage({ ok: false, text: 'Please enter a valid contact email address.' });
+      return;
+    }
+    // The founding year is either a real year or absent — never invented.
+    const yearText = form.establishedYear.trim();
+    const year = yearText ? Number(yearText) : 0;
+    const thisYear = new Date().getFullYear();
+    if (yearText && (!Number.isInteger(year) || year < 1800 || year > thisYear)) {
+      setMessage({ ok: false, text: `Established year must be between 1800 and ${thisYear}.` });
+      return;
+    }
+    updateInstitution({
+      name,
+      type: form.type,
+      city: form.city.trim(),
+      contactEmail: email,
+      contactPhone: form.contactPhone.trim(),
+      establishedYear: year,
+    });
+    setMessage({ ok: true, text: 'Campus profile saved.' });
+  };
+
+  const saveDesignation = async () => {
+    setDesignationBusy(true);
+    const result = await changeInstituteDesignation(designation);
+    setDesignationBusy(false);
+    setMessage({ ok: result.ok, text: result.message });
+  };
+
+  const visibleSections = SECTIONS.filter((entry) => !entry.cap || hasCampusCap(currentUser, entry.cap));
+  // A designation can change while this screen is open (the control below does
+  // exactly that). If the new one does not grant the section that was selected,
+  // its tab disappears — and the page used to render nothing at all. Fall back
+  // to the profile block, which every campus account can see.
+  const activeSection = visibleSections.some((entry) => entry.id === section) ? section : 'profile';
+
+  return (
+    <div className="inst-stack">
+      <InstitutionPageHead
+        eyebrow="Campus · School office"
+        title="Settings"
+        sub="The campus, its classes, its syllabus and its question bank."
+      />
+
+      {message ? (
+        <div className={`notice ${message.ok ? 'notice-ok' : 'notice-bad'}`} role="status">
+          {message.text}
+        </div>
+      ) : null}
+
+      <div className="inst-toolbar" role="tablist" aria-label="Settings sections">
+        {visibleSections.map((entry) => {
+          const Icon = entry.icon;
+          const active = activeSection === entry.id;
+          return (
+            <button
+              key={entry.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              className={`btn ${active ? 'btn-primary' : 'btn-outline-secondary'}`}
+              onClick={() => setSection(entry.id)}
+            >
+              <Icon size={15} aria-hidden="true" />
+              <span>{entry.label}</span>
+            </button>
+          );
+        })}
+      </div>
+
+      {activeSection === 'profile' ? (
+        <>
+          <Panel title="Campus profile" id="inst-settings-profile-title" sub="Printed on papers, letters and the public listing.">
+            <form onSubmit={saveProfile} className="inst-stack" style={{ gap: 12 }}>
+              <div className="inst-split" style={{ gridTemplateColumns: '1.4fr 1fr', gap: 12 }}>
+                <div>
+                  <label className="form-label" htmlFor="campus-name">
+                    Name
+                  </label>
+                  <input
+                    id="campus-name"
+                    className="form-control"
+                    value={form.name}
+                    onChange={(event) => setForm({ ...form, name: event.target.value })}
+                    disabled={!canProfile}
+                    maxLength={120}
+                  />
+                </div>
+                <div>
+                  <label className="form-label" htmlFor="campus-type">
+                    Type
+                  </label>
+                  <select
+                    id="campus-type"
+                    className="form-select"
+                    value={form.type}
+                    onChange={(event) => setForm({ ...form, type: event.target.value as Institution['type'] })}
+                    disabled={!canProfile}
+                  >
+                    <option value="School">School</option>
+                    <option value="Coaching Institute">Coaching Institute</option>
+                    <option value="Tuition Center">Tuition Center</option>
+                  </select>
+                </div>
+              </div>
+              <div className="inst-split" style={{ gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div>
+                  <label className="form-label" htmlFor="campus-city">
+                    City
+                  </label>
+                  <input
+                    id="campus-city"
+                    className="form-control"
+                    value={form.city}
+                    onChange={(event) => setForm({ ...form, city: event.target.value })}
+                    disabled={!canProfile}
+                  />
+                </div>
+                <div>
+                  <label className="form-label" htmlFor="campus-phone">
+                    Phone
+                  </label>
+                  <input
+                    id="campus-phone"
+                    className="form-control"
+                    value={form.contactPhone}
+                    onChange={(event) => setForm({ ...form, contactPhone: event.target.value })}
+                    disabled={!canProfile}
+                  />
+                </div>
+              </div>
+              <div className="inst-split" style={{ gridTemplateColumns: '1fr 1fr', gap: 12 }}>
+                <div>
+                  <label className="form-label" htmlFor="campus-established">
+                    Established year
+                  </label>
+                  <input
+                    id="campus-established"
+                    className="form-control"
+                    inputMode="numeric"
+                    placeholder="Not recorded"
+                    value={form.establishedYear}
+                    onChange={(event) => setForm({ ...form, establishedYear: event.target.value })}
+                    disabled={!canProfile}
+                  />
+                  <p className="panel-sub" style={{ margin: '6px 0 0' }}>
+                    {/* Honest placeholder: the old banner printed nothing rather
+                        than guess a year the admin never gave us. */}
+                    {form.establishedYear.trim() ? `Estd. ${form.establishedYear.trim()}` : 'Estd. —'}
+                  </p>
+                </div>
+                <div>
+                <label className="form-label" htmlFor="campus-email">
+                  Contact email
+                </label>
+                <input
+                  id="campus-email"
+                  type="email"
+                  className="form-control"
+                  value={form.contactEmail}
+                  onChange={(event) => setForm({ ...form, contactEmail: event.target.value })}
+                  disabled={!canProfile}
+                />
+                </div>
+              </div>
+              {canProfile ? (
+                <div>
+                  <button type="submit" className="btn btn-primary">
+                    Save profile
+                  </button>
+                </div>
+              ) : (
+                <p className="panel-sub">Your designation can read this page but not change it.</p>
+              )}
+            </form>
+          </Panel>
+
+          <Panel
+            title="Your designation"
+            id="inst-settings-designation-title"
+            sub="What this account may do on campus. Changing it changes this console's menu."
+          >
+            <div className="inst-toolbar" style={{ marginBottom: 0 }}>
+              <div className="inst-toolbar-grow">
+                <label className="form-label" htmlFor="campus-designation">
+                  Designation
+                </label>
+                <select
+                  id="campus-designation"
+                  className="form-select"
+                  value={designation}
+                  onChange={(event) => setDesignation(event.target.value as InstituteDesignation)}
+                  disabled={designationBusy}
+                >
+                  {INSTITUTE_DESIGNATIONS.map((value) => (
+                    <option key={value} value={value}>
+                      {DESIGNATION_LABELS[value]}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <button type="button" className="btn btn-primary" onClick={saveDesignation} disabled={designationBusy}>
+                {designationBusy ? 'Saving…' : 'Change designation'}
+              </button>
+            </div>
+          </Panel>
+        </>
+      ) : null}
+
+      {activeSection === 'exams' ? (
+        <Panel title="Exams & classes" id="inst-settings-exams-title" sub="The boards, classes and streams this campus teaches.">
+          <div className="inst-legacy">
+            <ExamClassManager />
+          </div>
+        </Panel>
+      ) : null}
+
+      {activeSection === 'syllabus' ? (
+        <>
+          <Panel title="Syllabus studio" id="inst-settings-syllabus-title" sub="Write the campus syllabus chapter by chapter.">
+            <div className="inst-legacy">
+              <SyllabusStudio />
+            </div>
+          </Panel>
+          <Panel title="Platform chapter mapping" id="inst-settings-mapping-title" sub="Which platform questions belong to which school chapter.">
+            <div className="inst-legacy">
+              <SyllabusMappingPanel />
+            </div>
+          </Panel>
+        </>
+      ) : null}
+
+      {activeSection === 'bulk' ? (
+        <Panel title="Bulk content" id="inst-settings-bulk-title" sub="Upload a chapter set, a question bank or a PDF in one go.">
+          <div className="inst-legacy">
+            <BulkContentUpload />
+          </div>
+        </Panel>
+      ) : null}
+
+      {activeSection === 'bank' ? (
+        <Panel title="Question bank" id="inst-settings-bank-title" sub="This campus's own questions — never the platform's.">
+          <div className="inst-legacy">
+            <QuestionBankManager />
+          </div>
+        </Panel>
+      ) : null}
+
+      {activeSection === 'affiliation' ? (
+        <Panel title="Affiliation" id="inst-settings-affiliation-title" sub="Which campus this account is linked to.">
+          <InstitutionAffiliationPanel embedded />
+        </Panel>
+      ) : null}
+    </div>
+  );
+};
+
+export default InstitutionSettings;

@@ -2,6 +2,7 @@
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { ExamTrackPicker } from './ExamTrackPicker';
+import './institutionOnboardingSkin.css';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
@@ -319,8 +320,20 @@ export const OnboardingPage: React.FC = () => {
 
   const roleTitle = roleCards.find((r) => r.id === role)?.title || 'Student';
 
+  /*
+   * A school that picks "Institute" sees the Registrar palette from that click
+   * onwards: the wizard is the first screen its admin meets, and the dark shell
+   * was the one piece of the old theme they still had to walk through before
+   * the light console. Every other role keeps the original dark sheet.
+   */
+  const campusSkin = role === 'institution_admin' || currentUser.role === 'institution_admin';
+
   return (
-    <div className="min-h-dvh bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
+    <div
+      className={`min-h-dvh flex items-center justify-center p-4 font-sans${
+        campusSkin ? ' inst-onboarding-skin' : ' bg-slate-950 text-slate-100'
+      }`}
+    >
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-6">

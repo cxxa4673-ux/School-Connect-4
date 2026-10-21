@@ -1,0 +1,434 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { Search, UserPlus, Users, X } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import {
+  buildRoster,
+  filterRoster,
+  paginate,
+  rosterToCsv,
+  sortRoster,
+  type RosterRow,
+  type RosterSortKey,
+} from '../../lib/institutionPortalData';
+import {
+  CsvButton,
+  downloadCsv,
+  EmptyState,
+  InstitutionPageHead,
+  Pager,
+  Panel,
+  RosterAvatar,
+} from './InstitutionUi';
+import { useCampusClassroom } from './useCampusClassroom';
+import InstitutionStudentProfile from './InstitutionStudentProfile';
+import { dateInAppZone } from '../../lib/appDate';
+
+const PAGE_SIZE = 25;
+
+/**
+ * The campus directory.
+ *
+ * Everything on this screen is the template's own furniture — search, a batch
+ * filter, sortable columns, a pager and a CSV button — pointed at the real
+ * roster. `initialQuery` is what the topbar search handed over, so `/` then a
+ * name lands here already filtered.
+ */
+const InstitutionStudents: React.FC<{
+  initialQuery?: string;
+  openStudentId?: string | null;
+  onOpenStudent: (studentId: string | null) => void;
+  /** Pre-select a batch when the office arrives from that batch's row. */
+  initialBatchId?: string;
+  /** Jump to the papers tab narrowed to one child. */
+  onOpenTests?: (studentId: string) => void;
+}> = ({ initialQuery = '', openStudentId = null, onOpenStudent, initialBatchId = '', onOpenTests }) => {
+  const { institution, currentUser, testAttempts, addStudentToInstitution } = useApp();
+  const classroom = useCampusClassroom();
+  const batches = institution.batches || [];
+  const [query, setQuery] = useState(initialQuery);
+  const [batchId, setBatchId] = useState(initialBatchId);
+  const [classLevel, setClassLevel] = useState('');
+  const [sortKey, setSortKey] = useState<RosterSortKey>('name');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
+  const [page, setPage] = useState(1);
+  const [enrolOpen, setEnrolOpen] = useState(false);
+  const [enrolId, setEnrolId] = useState('');
+  const [enrolBatch, setEnrolBatch] = useState(() => initialBatchId || String(batches[0]?.id || ''));
+  const [enrolBusy, setEnrolBusy] = useState(false);
+  const [enrolNote, setEnrolNote] = useState<{ ok: boolean; text: string } | null>(null);
+
+  // The topbar search is the same box this screen filters by; when it hands over
+  // a new value the table follows it instead of keeping the old query.
+  useEffect(() => {
+    setQuery(initialQuery);
+    setPage(1);
+  }, [initialQuery]);
+
+  useEffect(() => {
+    if (!initialBatchId) return;
+    setBatchId(initialBatchId);
+    setEnrolBatch(initialBatchId);
+    setPage(1);
+  }, [initialBatchId]);
+
+  const roster = useMemo(
+    () => buildRoster(institution.enrolledStudents, institution.batches, [], classroom.records),
+    [institution.enrolledStudents, institution.batches, classroom.records],
+  );
+
+  const classes = useMemo(
+    () => [...new Set(batches.map((batch) => String(batch.standardClass || '')).filter(Boolean))].sort(),
+    [batches],
+  );
+
+  const filtered = useMemo(
+    () => filterRoster(roster, { query, batchId, classLevel }),
+    [roster, query, batchId, classLevel],
+  );
+  const sorted = useMemo(() => sortRoster(filtered, sortKey, sortDir), [filtered, sortKey, sortDir]);
+  const pageRows = useMemo(() => paginate(sorted, page, PAGE_SIZE), [sorted, page]);
+
+  const attemptCount = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const attempt of testAttempts || []) {
+      const key = String(attempt.userSchoolConnectId || '').toUpperCase();
+      if (!key) continue;
+      counts.set(key, (counts.get(key) || 0) + 1);
+    }
+    return counts;
+  }, [testAttempts]);
+
+  const toggleSort = (key: RosterSortKey) => {
+    if (sortKey === key) {
+      setSortDir((value) => (value === 'asc' ? 'desc' : 'asc'));
+      return;
+    }
+    setSortKey(key);
+    setSortDir(key === 'attendance' ? 'desc' : 'asc');
+  };
+
+  const sortMark = (key: RosterSortKey) => (sortKey === key ? (sortDir === 'asc' ? ' ▲' : ' ▼') : '');
+
+  const student = openStudentId
+    ? roster.find((row) => row.studentId.toUpperCase() === openStudentId.toUpperCase()) ||
+      ({ studentId: openStudentId, name: openStudentId } as RosterRow)
+    : null;
+
+  return (
+    <div className="inst-stack">
+      <InstitutionPageHead
+        eyebrow="Campus · School office"
+        title="Students"
+        sub={`${roster.length} on the roster across ${batches.length} batch${batches.length === 1 ? '' : 'es'}.`}
+        actions={
+          <>
+            <CsvButton
+              onClick={() => downloadCsv(`roster-${dateInAppZone()}.csv`, rosterToCsv(sorted))}
+              disabled={sorted.length === 0}
+            />
+            <button
+              type="button"
+              className="btn btn-primary"
+              onClick={() => {
+                setEnrolNote(null);
+                setEnrolOpen(true);
+              }}
+            >
+              <UserPlus size={16} aria-hidden="true" />
+              <span>Enrol a student</span>
+            </button>
+          </>
+        }
+      />
+
+      <Panel title="Roster" id="inst-roster-title" sub="Search by name, School-Connect ID or batch.">
+        <div className="inst-toolbar">
+          <div className="inst-toolbar-grow">
+            <label className="form-label" htmlFor="roster-search">
+              Search
+            </label>
+            <div style={{ position: 'relative' }}>
+              <Search
+                size={16}
+                aria-hidden="true"
+                style={{ position: 'absolute', left: 12, top: 12, color: 'var(--rg-muted)' }}
+              />
+              <input
+                id="roster-search"
+                type="search"
+                className="form-control"
+                style={{ paddingLeft: 34 }}
+                placeholder="Name, ID or batch"
+                value={query}
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setPage(1);
+                }}
+              />
+            </div>
+          </div>
+          <div>
+            <label className="form-label" htmlFor="roster-batch">
+              Batch
+            </label>
+            <select
+              id="roster-batch"
+              className="form-select"
+              aria-label="Filter roster by batch"
+              value={batchId}
+              onChange={(event) => {
+                setBatchId(event.target.value);
+                setPage(1);
+              }}
+            >
+              <option value="">All batches</option>
+              {batches.map((batch) => (
+                <option key={batch.id} value={batch.id}>
+                  {batch.name}
+                </option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="form-label" htmlFor="roster-class">
+              Class
+            </label>
+            <select
+              id="roster-class"
+              className="form-select"
+              value={classLevel}
+              onChange={(event) => {
+                setClassLevel(event.target.value);
+                setPage(1);
+              }}
+              disabled={classes.length === 0}
+            >
+              <option value="">All classes</option>
+              {classes.map((level) => (
+                <option key={level} value={level}>
+                  {level}
+                </option>
+              ))}
+            </select>
+          </div>
+          <p className="inst-count" aria-live="polite">
+            {sorted.length} match{sorted.length === 1 ? '' : 'es'}
+          </p>
+        </div>
+
+        {roster.length === 0 ? (
+          <EmptyState
+            icon={Users}
+            title="Nobody on the roster yet"
+            text={
+              currentUser?.institutionId
+                ? 'Students appear here once they are enrolled into a batch. Join requests arrive under School office → Join requests.'
+                : 'This account is not linked to a campus yet, so there is no roster to show.'
+            }
+          />
+        ) : sorted.length === 0 ? (
+          <EmptyState
+            icon={Search}
+            title="No student matches"
+            text="Try a shorter search, or clear the batch and class filters."
+          />
+        ) : (
+          <>
+            <div className="table-scroll">
+              <table className="table-data">
+                <caption className="visually-hidden">Campus roster</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <button type="button" className="th-sort" onClick={() => toggleSort('name')}>
+                        Student{sortMark('name')}
+                      </button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" className="th-sort" onClick={() => toggleSort('class')}>
+                        Class{sortMark('class')}
+                      </button>
+                    </th>
+                    <th scope="col">
+                      <button type="button" className="th-sort" onClick={() => toggleSort('batch')}>
+                        Batch{sortMark('batch')}
+                      </button>
+                    </th>
+                    <th scope="col" className="text-end">
+                      <button type="button" className="th-sort" onClick={() => toggleSort('attendance')}>
+                        Attendance{sortMark('attendance')}
+                      </button>
+                    </th>
+                    <th scope="col" className="text-end">
+                      Papers
+                    </th>
+                    <th scope="col">
+                      <span className="visually-hidden">Actions</span>
+                    </th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {pageRows.rows.map((row) => (
+                    <tr key={`${row.studentId}-${row.batchId}`}>
+                      <td>
+                        <button
+                          type="button"
+                          className="inst-row-link person"
+                          onClick={() => onOpenStudent(row.studentId)}
+                        >
+                          <RosterAvatar name={row.name} src={row.avatar} />
+                          <span>
+                            <span className="person-name">{row.name}</span>
+                            <span className="person-meta">{row.studentId}</span>
+                          </span>
+                        </button>
+                      </td>
+                      <td>
+                        <span className="class-tag">{row.classLevel || '—'}</span>
+                      </td>
+                      <td>{row.batchName}</td>
+                      <td className="num">
+                        {row.attendancePct === null ? (
+                          <span className="num-muted" title="No register recorded for this student">
+                            —
+                          </span>
+                        ) : (
+                          `${row.attendancePct}%`
+                        )}
+                      </td>
+                      <td className="num">{attemptCount.get(row.studentId.toUpperCase()) || 0}</td>
+                      <td className="cell-actions">
+                        <button
+                          type="button"
+                          className="btn btn-sm btn-outline-secondary"
+                          onClick={() => onOpenStudent(row.studentId)}
+                        >
+                          Open
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Pager
+              page={pageRows.page}
+              pages={pageRows.pages}
+              total={pageRows.total}
+              from={pageRows.from}
+              to={pageRows.to}
+              onPage={setPage}
+              label="students"
+            />
+          </>
+        )}
+      </Panel>
+
+      {enrolOpen ? (
+        <div className="modal fade show" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-enrol-title">
+          <div className="modal-dialog modal-dialog-centered">
+            <form
+              className="modal-content"
+              onSubmit={async (event) => {
+                event.preventDefault();
+                const studentId = enrolId.trim().toUpperCase();
+                if (!studentId) {
+                  setEnrolNote({ ok: false, text: 'Enter the student’s School-Connect ID.' });
+                  return;
+                }
+                if (!/^SC-STU-[A-Z0-9]+$/.test(studentId)) {
+                  setEnrolNote({ ok: false, text: 'A student ID looks like SC-STU-4821.' });
+                  return;
+                }
+                if (!enrolBatch) {
+                  setEnrolNote({ ok: false, text: 'Create a batch first — every enrolment sits in one.' });
+                  return;
+                }
+                setEnrolBusy(true);
+                const result = await addStudentToInstitution(studentId, enrolBatch);
+                setEnrolBusy(false);
+                setEnrolNote({ ok: result.ok, text: result.message });
+                if (result.ok) setEnrolId('');
+              }}
+            >
+              <div className="modal-header">
+                <h2 className="modal-title" id="inst-enrol-title">
+                  Enrol a student
+                </h2>
+                <button type="button" className="icon-btn" onClick={() => setEnrolOpen(false)} aria-label="Close">
+                  <X aria-hidden="true" />
+                </button>
+              </div>
+              <div className="modal-body">
+                <div className="inst-stack" style={{ gap: 12 }}>
+                  <div>
+                    <label className="form-label" htmlFor="enrol-student">
+                      School-Connect ID
+                    </label>
+                    <input
+                      id="enrol-student"
+                      className="form-control"
+                      placeholder="SC-STU-4821"
+                      autoComplete="off"
+                      value={enrolId}
+                      onChange={(event) => setEnrolId(event.target.value)}
+                      disabled={enrolBusy}
+                    />
+                    <p className="panel-sub" style={{ marginTop: 6 }}>
+                      The student receives a request in their own account and joins once they accept — an
+                      enrolment cannot be forced on someone.
+                    </p>
+                  </div>
+                  <div>
+                    <label className="form-label" htmlFor="enrol-batch">
+                      Enrol into batch
+                    </label>
+                    <select
+                      id="enrol-batch"
+                      className="form-select"
+                      value={enrolBatch}
+                      onChange={(event) => setEnrolBatch(event.target.value)}
+                      disabled={enrolBusy || batches.length === 0}
+                    >
+                      {batches.length === 0 ? <option value="">No batch yet</option> : null}
+                      {batches.map((batch) => (
+                        <option key={batch.id} value={batch.id}>
+                          {batch.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  {enrolNote ? (
+                    <p className={enrolNote.ok ? 'form-note is-ok' : 'form-note is-bad'} role="status">
+                      {enrolNote.text}
+                    </p>
+                  ) : null}
+                </div>
+              </div>
+              <div className="modal-footer">
+                <button type="button" className="btn btn-outline-secondary" onClick={() => setEnrolOpen(false)}>
+                  Close
+                </button>
+                <button type="submit" className="btn btn-primary" disabled={enrolBusy}>
+                  {enrolBusy ? 'Sending…' : 'Send invite'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      ) : null}
+
+      {student && openStudentId ? (
+        <InstitutionStudentProfile
+          studentId={student.studentId}
+          fallbackName={student.name}
+          records={classroom.records}
+          onOpenTests={onOpenTests}
+          onClose={() => onOpenStudent(null)}
+        />
+      ) : null}
+    </div>
+  );
+};
+
+export default InstitutionStudents;

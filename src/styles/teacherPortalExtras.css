@@ -1,0 +1,1959 @@
+/* ------------------------------------------------------------------
+ * School-Connect teacher portal — shell glue
+ *
+ * The base design layer is generated (scoped under .gb-portal) by
+ * scripts/scope-teacher-portal-css.mjs. This file holds the
+ * few pieces the template delegated to Bootstrap's JavaScript (the mobile
+ * offcanvas, dropdowns) plus the bridge that keeps the older teacher forms
+ * legible inside the new cream/green shell while they are converted tab by tab.
+ * ------------------------------------------------------------------ */
+
+.gb-portal {
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+}
+.gb-portal .app,
+.gb-portal .app-main {
+  min-height: 100dvh;
+}
+
+/* ---------- Mobile sidebar (template used Bootstrap offcanvas JS) ---------- */
+.gb-portal .gb-scrim{
+  position: fixed;
+  inset: 0;
+  z-index: 1990;
+  border: 0;
+  padding: 0;
+  background: rgba(12, 26, 19, 0.48);
+  backdrop-filter: blur(2px);
+}
+@media (max-width: 991.98px) {
+  .gb-portal .app {
+    display: block;
+    background: var(--bg);
+  }
+  .gb-portal .sidebar {
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 288px;
+    max-width: 86vw;
+    height: 100dvh;
+    /* The nav now carries four groups; a closed-height drawer must scroll
+       rather than cut the last entries off. */
+    overflow-y: auto;
+    overflow-x: hidden;
+    transform: translateX(-105%);
+    transition: transform 0.25s var(--ease);
+    z-index: 2000;
+    box-shadow: var(--shadow-lg);
+  }
+  .gb-portal .sidebar.is-open {
+    transform: none;
+    visibility: visible;
+  }
+  /* A closed drawer must not stay in the tab order. */
+  .gb-portal .sidebar:not(.is-open) {
+    visibility: hidden;
+  }
+  .gb-portal .sidebar-foot {
+    display: grid;
+  }
+}
+
+/* ---------- Dropdowns (no Bootstrap JS in the React shell) ---------- */
+.gb-portal .gb-dropdown {
+  position: relative;
+  display: inline-flex;
+}
+.gb-portal .dropdown-menu.gb-open {
+  display: block;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  left: auto;
+  z-index: 1080;
+  min-width: 220px;
+}
+.gb-portal .dropdown-menu.gb-open.notify-menu {
+  width: min(360px, calc(100vw - 24px));
+}
+.gb-portal .notify-item-btn {
+  display: flex;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.2rem;
+  border: 0;
+  background: none;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+}
+.gb-portal .notify-item-btn:hover {
+  background: var(--surface-3);
+}
+.gb-portal .notify-body {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+.gb-portal .account-id {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.7rem 0.55rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-family: var(--sans);
+}
+.gb-portal .account-id .ic {
+  width: 15px;
+  height: 15px;
+}
+.gb-portal .dropdown-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gb-portal .sidebar .side-link {
+  width: 100%;
+  border: 0;
+  background: none;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+}
+.gb-portal .gb-inline-link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.gb-portal .gb-inline-link:hover {
+  color: var(--accent);
+}
+
+/* The teacher pages still carry some older Tailwind markup. These rules keep
+ * that content on the template's palette instead of the app's slate/purple. */
+.gb-portal .gb-legacy {
+  color: var(--ink);
+}
+.gb-portal .gb-legacy h1,
+.gb-portal .gb-legacy h2,
+.gb-portal .gb-legacy h3,
+.gb-portal .gb-legacy h4 {
+  font-family: var(--serif);
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.gb-portal .gb-legacy label {
+  color: var(--ink-2);
+}
+.gb-portal .gb-legacy input:not([type='checkbox']):not([type='radio']):not([type='range']):not([type='file']),
+.gb-portal .gb-legacy select,
+.gb-portal .gb-legacy textarea {
+  background: var(--surface) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--ink) !important;
+  border-radius: 10px !important;
+  font-family: var(--sans);
+  font-size: 0.9rem;
+  min-height: 38px;
+}
+.gb-portal .gb-legacy textarea {
+  min-height: 80px;
+}
+.gb-portal .gb-legacy input::placeholder,
+.gb-portal .gb-legacy textarea::placeholder {
+  color: var(--muted) !important;
+  opacity: 0.85;
+}
+.gb-portal .gb-legacy input:focus,
+.gb-portal .gb-legacy select:focus,
+.gb-portal .gb-legacy textarea:focus {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+  border-color: var(--brand-fill) !important;
+}
+.gb-portal .gb-legacy [class*='bg-slate-9'],
+.gb-portal .gb-legacy [class*='bg-slate-8'] {
+  background-color: var(--surface) !important;
+}
+.gb-portal .gb-legacy [class*='border-slate-'] {
+  border-color: var(--line) !important;
+}
+.gb-portal .gb-legacy [class*='text-white'] {
+  color: var(--ink) !important;
+}
+.gb-portal .gb-legacy [class*='text-slate-2'],
+.gb-portal .gb-legacy [class*='text-slate-3'],
+.gb-portal .gb-legacy [class*='text-slate-4'],
+.gb-portal .gb-legacy [class*='text-slate-5'] {
+  color: var(--muted) !important;
+}
+.gb-portal .gb-legacy [class*='text-purple-3'],
+.gb-portal .gb-legacy [class*='text-purple-4'],
+.gb-portal .gb-legacy [class*='text-blue-4'],
+.gb-portal .gb-legacy [class*='text-blue-3'] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .gb-legacy [class*='bg-purple-5'],
+.gb-portal .gb-legacy [class*='bg-blue-5'],
+.gb-portal .gb-legacy [class*='bg-indigo-5'] {
+  background-color: var(--brand-soft) !important;
+}
+.gb-portal .gb-legacy [class*='border-purple-'],
+.gb-portal .gb-legacy [class*='border-blue-'],
+.gb-portal .gb-legacy [class*='border-indigo-'] {
+  border-color: var(--line-2) !important;
+}
+.gb-portal .gb-legacy [class*='bg-emerald-5'] {
+  background-color: var(--ok-soft) !important;
+}
+.gb-portal .gb-legacy [class*='bg-amber-5'] {
+  background-color: var(--warn-soft) !important;
+}
+.gb-portal .gb-legacy [class*='bg-rose-5'] {
+  background-color: var(--accent-soft) !important;
+}
+.gb-portal .gb-legacy [class*='bg-purple-6'],
+.gb-portal .gb-legacy [class*='bg-blue-6'],
+.gb-portal .gb-legacy [class*='bg-indigo-6'],
+.gb-portal .gb-legacy [class*='bg-emerald-6'] {
+  background-color: var(--brand-fill) !important;
+  color: var(--on-brand) !important;
+}
+.gb-portal .gb-legacy [class*='bg-slate-'][class*='rounded-2xl'],
+.gb-portal .gb-legacy [class*='bg-slate-'][class*='rounded-xl'] {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-md) !important;
+}
+.gb-portal .gb-legacy [class*='shadow'] {
+  box-shadow: var(--shadow-sm);
+}
+.gb-portal .gb-legacy [class*='bg-slate-800/'],
+.gb-portal .gb-legacy [class*='bg-slate-800/'] {
+  background-color: var(--surface-2) !important;
+}
+.gb-portal .gb-legacy table {
+  color: var(--ink);
+}
+.gb-portal .gb-legacy th {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.gb-portal .gb-legacy td,
+.gb-portal .gb-legacy th {
+  border-color: var(--line-soft) !important;
+}
+.gb-portal .gb-legacy .bg-slate-900\/90,
+.gb-portal .gb-legacy .bg-slate-900\/70,
+.gb-portal .gb-legacy .bg-slate-900\/60 {
+  background-color: var(--surface) !important;
+}
+.gb-portal .gb-legacy .text-amber-300,
+.gb-portal .gb-legacy .text-amber-400 {
+  color: var(--warn-ink) !important;
+}
+.gb-portal .gb-legacy .text-emerald-300,
+.gb-portal .gb-legacy .text-emerald-400 {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .gb-legacy .text-rose-300,
+.gb-portal .gb-legacy .text-rose-400 {
+  color: var(--danger-ink) !important;
+}
+.gb-portal .gb-legacy .divide-slate-800 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--line) !important;
+}
+.gb-portal .gb-legacy .animate-spin {
+  border-color: var(--line-2) !important;
+  border-top-color: var(--brand-fill) !important;
+}
+
+/* Template pages use these utility classes but Tailwind also defines some of
+ * them; scope the layout-critical ones to the template's own values. */
+.gb-portal .gb-legacy .space-y-4 > :not([hidden]) ~ :not([hidden]) {
+  margin-top: 1rem;
+}
+
+/* The brand is a navigation BUTTON (a dead `href="#"` is never acceptable). */
+.gb-portal .sidebar .brand {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Template controls that were anchors in the original markup but are real
+ * buttons here (no dead `href="#"`). Give them the same geometry. */
+.gb-portal .link-more {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--brand-ink);
+  font: 600 0.85rem/1.4 var(--sans);
+  cursor: pointer;
+}
+.gb-portal .class-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  border: 0;
+  border-left: 1px solid var(--line-soft);
+  background: none;
+  color: var(--ink-2);
+  font: 600 0.84rem var(--sans);
+  cursor: pointer;
+}
+.gb-portal .class-actions button:first-child {
+  border-left: 0;
+}
+.gb-portal .class-actions button:hover {
+  background: var(--surface-2);
+  color: var(--brand-ink);
+}
+.gb-portal .class-actions button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.gb-portal .term-select select {
+  max-width: 190px;
+}
+
+/* Community tabs reach the desk with Tailwind's `text-brand`; the app has no
+   Tailwind brand colour, so the utility was a no-op and those icons fell back
+   to inherited ink. Same rule the student portal already carries. */
+.gb-portal .text-brand { color: var(--brand-ink); }
+
+/* Legacy tiles that used rounded-lg instead of rounded-xl/2xl still need the
+ * template's hairline so they read as cards on the cream canvas. */
+.gb-portal .gb-legacy [class*='bg-slate-9'][class*='rounded-lg'] {
+  border: 1px solid var(--line) !important;
+}
+
+/* ------------------------------------------------------------------
+ * Desk layout — content-width breakpoints
+ *
+ * The template switches its grid at VIEWPORT widths: the stat strip drops
+ * to 2×2 below 992px and the xl columns stack below 1200px. In the portal
+ * the desk always sits beside a 264px sidebar, so the same viewport leaves
+ * far less room for content — on an ordinary laptop (or a split-screen
+ * preview) the desk collapsed into 2×2 tiles and stacked cards even though
+ * the content area had room for the template's desktop arrangement.
+ *
+ * These rules key off the *content* width instead, keeping the template's
+ * one-row stat strip and side-by-side card rows for as long as they fit.
+ * The threshold is 640px of desk width — wide enough to keep the template's
+ * 7/5 pairing on a normal laptop window, narrow enough that a two-column card
+ * row is not collapsed into a single stacked column in a phone-width pane.
+ * ------------------------------------------------------------------ */
+.gb-portal .app-main {
+  container-type: inline-size;
+  container-name: gbdesk;
+}
+
+@container gbdesk (min-width: 640px) {
+  .gb-portal .stat-row {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .gb-portal .stat:nth-child(3) {
+    border-left: 1px solid var(--line-soft);
+  }
+  .gb-portal .stat:nth-child(n + 3) {
+    border-top: 0;
+  }
+
+  .gb-portal .col-xl-7,
+  .gb-portal .col-xl-8,
+  .gb-portal .col-xl-5,
+  .gb-portal .col-xl-4,
+  .gb-portal .col-lg-6 {
+    flex: 0 0 auto;
+  }
+  .gb-portal .col-xl-7 { width: 58.333333%; }
+  .gb-portal .col-xl-5 { width: 41.666667%; }
+  .gb-portal .col-xl-8 { width: 66.666667%; }
+  .gb-portal .col-xl-4 { width: 33.333333%; }
+  .gb-portal .col-lg-6 { width: 50%; }
+}
+
+/* Tighter tile padding while four tiles share a narrow desk. */
+@container gbdesk (min-width: 640px) and (max-width: 880px){
+  .gb-portal .stat {
+    padding: 1rem 0.95rem 1.05rem;
+  }
+  .gb-portal .stat-value {
+    font-size: 1.9rem;
+  }
+}
+
+/* Lucide ships 2px strokes; the template's icon set is drawn at 1.75px.
+   The CSS property outranks the presentation attribute, so one rule keeps
+   every icon on the desk at the template's line weight. */
+.gb-portal .ic {
+  stroke-width: 1.75;
+}
+
+/* ------------------------------------------------------------------
+ * Question bank (template-native rebuild of the old Tailwind tab)
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-bank-lede{
+  margin: -0.35rem 0 1rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  max-width: 62ch;
+}
+.gb-portal .gb-bank-msg{
+  margin: 0 0 1rem;
+  padding: 0.6rem 0.85rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--brand-fill);
+  border-radius: 8px;
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.gb-portal .gb-bank-msg.is-red{
+  border-left-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--danger-ink);
+}
+
+/* ------------------------------------------------------------------
+ * Class averages + accuracy sparkline (overview)
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-avg-list{
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+}
+.gb-portal .gb-avg-list > li{
+  min-width: 0;
+}
+.gb-portal .gb-avg-row{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.4rem;
+}
+.gb-portal .gb-avg-name{
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.gb-portal .gb-avg-value{
+  color: var(--ink);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .gb-avg-list .meter{
+  margin: 0 0 0.35rem;
+}
+.gb-portal .gb-avg-note{
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.gb-portal .gb-trend{
+  margin: 1.1rem 0 0;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line-soft);
+}
+.gb-portal .gb-trend-head{
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.gb-portal .gb-trend-head .card-eyebrow{
+  margin: 0;
+}
+.gb-portal .gb-trend-last{
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.gb-portal .gb-spark{
+  display: block;
+  width: 100%;
+  height: 64px;
+  margin: 0.5rem 0 0.35rem;
+  color: var(--brand-fill);
+}
+.gb-portal .gb-trend-caption{
+  color: var(--muted);
+  font-size: 0.74rem;
+}
+
+/* Bootstrap form controls inside the desk inherit the template's cream paper,
+   hairline border and brand focus ring instead of the default white/grey. */
+.gb-portal .form-control,
+.gb-portal .form-select {
+  background-color: var(--surface);
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  color: var(--ink);
+  font-size: 0.88rem;
+}
+.gb-portal .form-control:focus,
+.gb-portal .form-select:focus {
+  background-color: var(--surface);
+  border-color: var(--brand-fill);
+  color: var(--ink);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+.gb-portal .form-control::placeholder {
+  color: var(--muted);
+}
+.gb-portal .form-check-input:checked {
+  background-color: var(--brand-fill);
+  border-color: var(--brand-fill);
+}
+.gb-portal .form-check-input:focus {
+  border-color: var(--brand-fill);
+  box-shadow: 0 0 0 3px var(--focus);
+}
+
+/* ------------------------------------------------------------------
+ * Template form vocabulary (teacher forms)
+ *
+ * The three remaining form tabs were rebuilt on the template's own controls.
+ * These classes replace the old Tailwind grid/dark-card vocabulary so the
+ * forms read as Gradebook pages: cream fields, hairline cards, one accent.
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-form-card{
+  display: grid;
+  gap: 1.1rem;
+}
+.gb-portal .gb-form-title{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1.25rem;
+  margin: 0;
+}
+.gb-portal .gb-form{
+  display: grid;
+  gap: 1.1rem;
+}
+.gb-portal .gb-form-grid{
+  display: grid;
+  gap: 0.9rem;
+}
+.gb-portal .gb-form-grid-2{
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.gb-portal .gb-form-grid-4{
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.gb-portal .gb-form-grid > *{
+  min-width: 0;
+}
+.gb-portal .gb-field-help{
+  margin-top: 0.3rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+.gb-portal .gb-code,
+.gb-portal .gb-field-help code,
+.gb-portal .gb-mono{
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  color: var(--ink-2);
+}
+.gb-portal .gb-field-total{
+  color: var(--brand-ink);
+  font-weight: 700;
+}
+.gb-portal .gb-field-readonly{
+  background: var(--surface-2) !important;
+  color: var(--muted) !important;
+}
+.gb-portal .gb-form-preview{
+  padding: 0.9rem 1rem;
+  border: 1px dashed var(--line-2);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  display: grid;
+  gap: 0.6rem;
+}
+.gb-portal .gb-form-preview-q{
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.5;
+}
+.gb-portal .gb-form-preview-opts{
+  /* A–D on one row, like the paper preview it mirrors. */
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+@media (max-width: 640px) {
+  .gb-portal .gb-form-preview-opts{ grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.gb-portal .gb-opt-tile{
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font-size: 0.8rem;
+}
+.gb-portal .gb-opt-tile.is-correct{
+  border-color: var(--brand-fill);
+  background: var(--brand-soft);
+  color: var(--brand-ink);
+  font-weight: 600;
+}
+.gb-portal .gb-form-preview-expl{
+  padding-top: 0.6rem;
+  border-top: 1px solid var(--line-soft);
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+.gb-portal .gb-check-inline{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--ink-2);
+  font-size: 0.82rem;
+}
+.gb-portal .gb-form-actions{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.3rem;
+}
+.gb-portal .gb-opt-letter{
+  margin-right: 0.35rem;
+  font-weight: 700;
+}
+.gb-portal .gb-cell-clamp{
+  max-width: 12rem;
+  max-height: 2.6rem;
+  overflow: hidden;
+}
+/* Four fields stay one row of four (the 2×2 fallback is gone); only a
+   phone-width column stacks them, and then it is one column, not two rows. */
+@media (max-width: 640px) {
+  .gb-portal .gb-form-grid-2,
+  .gb-portal .gb-form-grid-4,
+  .gb-portal .gb-form-preview-opts{
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Shared desk utilities used by the converted form tabs
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-stack{ display: grid; gap: 1rem; }
+.gb-portal .gb-stack-sm{ display: grid; gap: 0.75rem; }
+.gb-portal .gb-row{ display: flex; align-items: center; gap: 0.5rem; }
+.gb-portal .gb-row-between{ display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+.gb-portal .gb-items-start{ align-items: flex-start; }
+.gb-portal .gb-flex1{ flex: 1 1 0%; min-width: 0; }
+.gb-portal .gb-min0{ min-width: 0; }
+.gb-portal .gb-shrink0{ flex-shrink: 0; }
+.gb-portal .gb-ml-auto{ margin-left: auto; }
+.gb-portal .gb-block{ display: block; }
+.gb-portal .gb-text-center{ text-align: center; }
+.gb-portal .gb-bold{ font-weight: 700; }
+.gb-portal .gb-muted{ color: var(--muted); }
+.gb-portal .gb-star{ color: var(--warn-ink); fill: currentColor; }
+.gb-portal .gb-note{ color: var(--muted); font-size: 0.78rem; line-height: 1.45; }
+.gb-portal .gb-note-tight{ margin-top: 0.25rem; color: var(--muted); font-size: 0.78rem; }
+/* A written answer in the grading queue. Kept as its own block because it is
+   user-typed text: line breaks matter (a derivation written over five lines is
+   not one paragraph), long words must wrap, and a 400-word essay gets a
+   scroll box instead of pushing the marks input off the screen. */
+.gb-portal .gb-answer-block{
+  display: block;
+  margin-top: 0.3rem;
+  padding: 0.4rem 0.55rem;
+  border-left: 2px solid var(--line-soft);
+  background: var(--surface-2);
+  border-radius: 0 0.35rem 0.35rem 0;
+  color: var(--ink);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 11rem;
+  overflow-y: auto;
+}
+.gb-portal .gb-meta{ color: var(--muted); font-size: 0.78rem; }
+.gb-portal .gb-meta-tight{ margin-top: 0.2rem; color: var(--muted); font-size: 0.78rem; }
+.gb-portal .gb-meta-clamp{
+  margin-top: 0.2rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  max-height: 2.6rem;
+}
+.gb-portal .gb-item-title{ color: var(--ink); font-weight: 600; font-size: 0.85rem; }
+.gb-portal .gb-label-strong{ color: var(--ink); font-weight: 600; font-size: 0.85rem; }
+.gb-portal .gb-warn-text{ color: var(--warn-ink); }
+.gb-portal .gb-ok-text{ color: var(--brand-ink); }
+.gb-portal .gb-price{ color: var(--brand-ink); font-weight: 700; }
+.gb-portal .gb-rating{ display: inline-flex; align-items: center; gap: 0.25rem; color: var(--warn-ink); font-weight: 700; }
+.gb-portal .gb-section{ padding-top: 0.9rem; border-top: 1px solid var(--line-soft); display: grid; gap: 0.7rem; }
+.gb-portal .gb-rule-top{ padding-top: 0.6rem; border-top: 1px solid var(--line-soft); }
+.gb-portal .gb-list{ border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); overflow: hidden; max-height: 20rem; overflow-y: auto; }
+.gb-portal .gb-list-row{ padding: 0.7rem 0.85rem; background: var(--surface); transition: background 0.15s var(--ease); }
+.gb-portal .gb-list-row + .gb-list-row{ border-top: 1px solid var(--line-soft); }
+.gb-portal .gb-list-row:hover{ background: var(--surface-2); }
+.gb-portal .gb-list-empty{ padding: 0.85rem; color: var(--muted); font-size: 0.8rem; }
+.gb-portal .gb-question-row{ display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.7rem 0.85rem; cursor: pointer; }
+.gb-portal .gb-question-row + .gb-question-row{ border-top: 1px solid var(--line-soft); }
+.gb-portal .gb-question-row:hover{ background: var(--surface-2); }
+.gb-portal .gb-question-row.is-selected{ background: var(--brand-soft); }
+.gb-portal .gb-check{ accent-color: var(--brand-fill); margin-top: 0.15rem; }
+.gb-portal .gb-card{ padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow-sm); display: grid; gap: 0.7rem; }
+.gb-portal .gb-card-grid{ display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
+.gb-portal .gb-callout{ border: 1px solid var(--line-2); background: var(--warn-soft); border-radius: var(--radius); padding: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+.gb-portal .gb-search{ display: flex; align-items: center; gap: 0.5rem; background: var(--surface); border: 1px solid var(--line-2); border-radius: 10px; padding: 0.55rem 0.75rem; }
+.gb-portal .gb-search-input{ flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: var(--ink); font: inherit; font-size: 0.88rem; }
+.gb-portal .gb-search-input::placeholder{ color: var(--muted); }
+.gb-portal .gb-banner{
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  border: 1px solid var(--line);
+}
+.gb-portal .gb-banner.is-ok{ background: var(--ok-soft); border-color: var(--brand-fill); color: var(--brand-ink); }
+.gb-portal .gb-banner.is-red{ background: var(--accent-soft); border-color: var(--accent); color: var(--danger-ink); }
+.gb-portal .gb-col-span-2{ grid-column: span 2; }
+.gb-portal .gb-col-span-3{ grid-column: span 3; }
+.gb-portal .gb-form-grid-3{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
+/* Three fields stay one row of three — the old 2+1 break made a second row. */
+@media (max-width: 900px) {
+  .gb-portal .gb-col-span-3{ grid-column: span 3; }
+}
+@media (max-width: 640px) {
+  .gb-portal .gb-col-span-2, .gb-portal .gb-col-span-3{ grid-column: span 1; }
+}
+
+/* ------------------------------------------------------------------
+ * Gradebook · Attendance · Assignments
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-metric{
+  height: 100%;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.gb-portal .gb-metric .card-eyebrow{ margin-bottom: 0.25rem; }
+.gb-portal .gb-metric-value{
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .gb-metric-of{ font-size: 0.9rem; color: var(--muted); font-weight: 500; }
+
+.gb-portal .gb-grade-table{ margin-bottom: 0; font-size: 0.86rem; }
+.gb-portal .gb-grade-table thead th{
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  border-bottom-color: var(--line);
+}
+.gb-portal .gb-grade-col{
+  display: inline-block;
+  max-width: 9.5rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+}
+.gb-portal .gb-grade-table tbody th,
+.gb-portal .gb-grade-table tbody td{ border-color: var(--line-soft); }
+.gb-portal .gb-grade-table tfoot th,
+.gb-portal .gb-grade-table tfoot td{
+  border-top: 2px solid var(--line);
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--surface-2);
+}
+.gb-portal .gb-grade-student{ display: flex; align-items: center; gap: 0.55rem; font-weight: 500; }
+.gb-portal .gb-grade-name{ display: grid; color: var(--ink); font-weight: 600; font-size: 0.86rem; }
+.gb-portal .gb-grade-id{ color: var(--muted); font-weight: 400; font-size: 0.72rem; }
+.gb-portal .gb-grade-empty{ color: var(--muted); }
+.gb-portal .gb-grade-avg{ font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.gb-portal .gb-grade-table td{ font-variant-numeric: tabular-nums; }
+.gb-portal .gb-grade-table .avatar{ width: 30px; height: 30px; font-size: 0.7rem; }
+
+.gb-portal .toolbar-actions{ display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: flex-end; }
+.gb-portal .toolbar-actions .btn{ display: inline-flex; align-items: center; gap: 0.35rem; }
+
+.gb-portal .gb-att-counts{ display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+.gb-portal .gb-att-chip{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.gb-portal .gb-att-chip .ic{ width: 14px; height: 14px; }
+.gb-portal .gb-att-chip.is-present{ background: var(--ok-soft); color: var(--brand-ink); border-color: var(--brand-fill); }
+.gb-portal .gb-att-chip.is-absent{ background: var(--accent-soft); color: var(--danger-ink); border-color: var(--accent); }
+.gb-portal .gb-att-chip.is-late{ background: var(--warn-soft); color: var(--warn-ink); }
+.gb-portal .gb-att-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.gb-portal .gb-att-row{
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.gb-portal .gb-att-row:hover{ background: var(--surface-2); }
+.gb-portal .gb-att-row.is-present{ border-left: 3px solid var(--brand-fill); }
+.gb-portal .gb-att-row.is-absent{ border-left: 3px solid var(--accent); background: var(--accent-soft); }
+.gb-portal .gb-att-row.is-late{ border-left: 3px solid var(--warn-ink); background: var(--warn-soft); }
+.gb-portal .gb-att-name{ display: grid; flex: 1; min-width: 0; color: var(--ink); font-weight: 600; font-size: 0.86rem; }
+.gb-portal .gb-att-week{ margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--line-soft); }
+.gb-portal .gb-att-row .avatar{ width: 30px; height: 30px; font-size: 0.7rem; }
+
+.gb-portal .gb-rubric{ margin: 0; padding: 0; border: 0; display: grid; gap: 0.5rem; }
+.gb-portal .gb-rubric legend{ padding: 0; margin-bottom: 0.35rem; }
+.gb-portal .gb-rubric-row{ display: grid; grid-template-columns: 1fr 6rem auto; gap: 0.5rem; align-items: center; }
+.gb-portal .gb-rubric-marks{ text-align: right; }
+.gb-portal .gb-rubric-facts{
+  list-style: none;
+  margin: 0 0 1rem;
+  padding: 0.7rem 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.2rem;
+}
+.gb-portal .gb-rubric-facts li{ display: inline-flex; gap: 0.45rem; font-size: 0.8rem; color: var(--ink-2); }
+.gb-portal .gb-rubric-facts li span:last-child{ font-weight: 700; color: var(--brand-ink); }
+
+.gb-portal .gb-asg-list{ list-style: none; margin: 0; padding: 0; display: grid; gap: 0.45rem; }
+.gb-portal .gb-asg-item{
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.15s var(--ease), border-color 0.15s var(--ease);
+}
+.gb-portal .gb-asg-item:hover{ background: var(--surface-2); }
+.gb-portal .gb-asg-item.is-active{ border-color: var(--brand-fill); background: var(--brand-soft); }
+.gb-portal .gb-asg-body{ display: grid; gap: 0.15rem; flex: 1; min-width: 0; }
+@media (max-width: 640px) {
+  .gb-portal .gb-rubric-row{ grid-template-columns: 1fr 5rem auto; }
+}
+
+/* ------------------------------------------------------------------
+ * "Aaj ka kaam" priority strip (restored from the original desk)
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-priority{
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  margin-bottom: 1.2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--warn-ink);
+  border-radius: var(--radius);
+  background: var(--warn-soft);
+}
+.gb-portal .gb-priority.is-test{
+  border-left-color: var(--brand-fill);
+  background: var(--brand-soft);
+}
+.gb-portal .gb-priority.is-first{
+  border-left-color: var(--accent);
+  background: var(--surface);
+}
+.gb-portal .gb-priority-ic{
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  color: var(--ink-2);
+}
+.gb-portal .gb-priority-body{
+  display: grid;
+  gap: 0.05rem;
+  flex: 1;
+  min-width: 0;
+}
+.gb-portal .gb-priority-eyebrow{
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.gb-portal .gb-priority-title{
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.gb-portal .gb-priority-note{
+  font-size: 0.78rem;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gb-portal .gb-priority .btn{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  flex-shrink: 0;
+}
+@media (max-width: 640px) {
+  .gb-portal .gb-priority{
+    flex-wrap: wrap;
+  }
+  .gb-portal .gb-priority .btn{
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* The inline test editor carries the `border-t` locator class, but the rule
+   itself already comes from .gb-section — repaint it in the template hairline. */
+.gb-portal .gb-section.border-t {
+  border-top-color: var(--line-soft);
+}
+
+/* Edit-profile affordance in the sidebar footer card. */
+.gb-portal .side-profile { gap: .55rem; }
+.gb-portal .side-profile-edit {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--side-line, rgba(223, 233, 226, .22));
+  border-radius: 8px;
+  background: transparent;
+  color: var(--side-muted, #a9c3b4);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.gb-portal .side-profile-edit:hover { color: #fff; border-color: currentColor; }
+.gb-portal .side-profile-edit .ic { width: 1rem; height: 1rem; }
+
+/* Topbar context control when the account has no batches to filter by. */
+.gb-portal .term-select .term-context {
+  font-size: .82rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* Terms / Privacy in the rail footer — real destinations, quiet styling. */
+.gb-portal .side-legal {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin: .15rem 0 0;
+  padding-left: .3rem;
+  font-size: .72rem;
+  color: var(--side-muted);
+}
+.gb-portal .side-legal-link {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.gb-portal .side-legal-link:hover { color: #fff; }
+.gb-portal.sidebar-collapsed .side-legal { display: none; }
+
+/* ------------------------------------------------------------------
+ * Class averages chart — the template's dashboard chart
+ *
+ * The scoped Gradebook sheet already carries .chart-plot / .bar /
+ * .target-line / .chart-facts / .chart-table from the reference. These are
+ * the two pieces School-Connect needs on top: a baseline dash for a batch
+ * that has no attempts yet (instead of a bar at 0%), and the target editor
+ * the template hard-coded to 70%.
+ * ------------------------------------------------------------------ */
+.gb-portal .chart-plot .bar-empty {
+  stroke: var(--line-2);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.gb-portal .chart-target-form {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .55rem;
+  margin-top: .85rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line-soft);
+}
+.gb-portal .chart-target-form label {
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.gb-portal .chart-target-form .form-control {
+  width: 84px;
+}
+.gb-portal .chart-target-hint {
+  font-size: .76rem;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------------
+ * 10B-style attendance register — template furniture
+ *
+ * The scoped sheet carries .register-tally / .register-grid / .reg-chip /
+ * .register-actions verbatim. These are the joins School-Connect needs: the
+ * batch + date pickers that sit where the template hard-coded one lesson,
+ * the unmarked chip state (the template pre-marked everyone present, which
+ * would be an invented register here), and a warning tone for the
+ * "saved on this device only" notice.
+ * ------------------------------------------------------------------ */
+.gb-portal .register-controls {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.gb-portal .register-control {
+  display: grid;
+  gap: .2rem;
+  margin: 0;
+}
+.gb-portal .register-control > span {
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.gb-portal .register-control .form-select,
+.gb-portal .register-control .form-control {
+  width: auto;
+  min-width: 9.5rem;
+  font-size: .8rem;
+  padding-top: .3rem;
+  padding-bottom: .3rem;
+}
+.gb-portal .reg-chip[data-state="unmarked"] .reg-state {
+  color: var(--muted);
+}
+.gb-portal .form-warn {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem;
+  margin-top: 1rem;
+  padding: .8rem 1rem;
+  border-radius: 12px;
+  background: var(--warn-soft);
+  color: var(--warn-ink);
+  font-weight: 500;
+  font-size: .9rem;
+}
+.gb-portal .register-head {
+  flex-wrap: wrap;
+}
+@media (max-width: 575.98px) {
+  .gb-portal .register-controls {
+    width: 100%;
+  }
+  .gb-portal .register-control {
+    flex: 1 1 9rem;
+  }
+  .gb-portal .register-control .form-select,
+  .gb-portal .register-control .form-control {
+    width: 100%;
+  }
+}
+
+/* The shared screens' standfirst under a page title. The student sheet spelled
+   this one out (`.page-sub`) and the desk did not — the community/ library
+   screens opened from the desk's own rail read it. */
+.gb-portal .page-sub {
+  margin: .55rem 0 0;
+  color: var(--ink-2);
+  font-size: 1rem;
+  line-height: 1.5;
+  max-width: 62ch;
+}
+
+/* Breathing room for a screen rendered in the desk's page slot: the desk's own
+   tab panels carry their spacing on `.gb-stack`, a foreign screen brings its
+   own, so only the seam needs a rule. */
+.gb-portal .gb-embedded{ display: block; }
+.gb-portal .gb-embedded > :first-child{ margin-top: 0; }
+
+/* ------------------------------------------------------------------
+ * Shared screens opened inside the desk
+ *
+ * The library, the store, the seller panel, the syllabus tracker and the
+ * community tabs were written against the student sheet. The desk carries the
+ * same tokens, so the screens only need the handful of class rules that sheet
+ * spells out and this one does not — ported here, scoped to `.gb-portal`, so
+ * the two sheets never depend on each other's load order.
+ * ------------------------------------------------------------------ */
+.gb-portal .page-title {
+  font-size: clamp(1.9rem, 1.4rem + 1.6vw, 2.6rem);
+  font-weight: 500;
+  letter-spacing: -.02em;
+  line-height: 1.08;
+  color: var(--ink);
+}
+
+.gb-portal .chip-quiet {
+  display: inline-flex;
+  padding: .15rem .5rem;
+  border-radius: 999px;
+  font-size: .7rem;
+  font-weight: 600;
+  background: var(--surface-3);
+  color: var(--muted);
+}
+.gb-portal .chip-emerald { background: #e2ecdc; color: #2f5a3d; }
+.gb-portal .chip-danger { background: var(--surface-2); color: var(--danger-ink); box-shadow: inset 0 0 0 1px var(--line); }
+.gb-portal .chip-marking { background: var(--accent-soft, #f3e0d5); color: var(--accent-ink, #8f3f1f); }
+
+/* An inset panel: a quiet surface inside a card (filter bar, hint, mini stat
+   row). Never the page-level shadow, never the card's padding. */
+.gb-portal .inset-panel {
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 11px;
+}
+
+/* The proactive weakness notice — paper with an accent hairline. */
+.gb-portal .gb-alert-card {
+  padding: 1rem 1.15rem;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line));
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+}
+
+/* A hairline between two blocks that share one card. */
+.gb-portal .rule,
+.gb-portal hr.rule {
+  height: 0;
+  margin: 1.4rem 0;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+}
+
+/* Avatar tints: the community screens colour a face by index. */
+.gb-portal .av-0 { background: #dfe8d8; color: #2f4b36; }
+.gb-portal .av-1 { background: #f1dccf; color: #773a20; }
+.gb-portal .av-2 { background: #efe3c6; color: #634b1c; }
+.gb-portal .av-3 { background: #dbe4ea; color: #2b475a; }
+.gb-portal .av-4 { background: #efd9dc; color: #6b3240; }
+.gb-portal .av-5 { background: #e2e6cc; color: #475120; }
+
+/* The seller panel is a page in its own right — it brings `min-h-dvh`, its own
+   gutter and a page wrapper (`.gb-embedded-page`). Inside the desk the page
+   slot is already the page, so those three are handed back to the frame. */
+.gb-portal .gb-embedded .gb-embedded-page {
+  min-height: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+/* ------------------------------------------------------------------
+ * AI study panel — one control family (same block as the student sheet:
+ * the AI Tools screen opens inside the desk too, and its chip/button radii
+ * must match the topic field rather than the primitive's 6px default).
+ * ------------------------------------------------------------------ */
+.gb-portal .ai-study-examples button,
+.gb-portal .ai-study-actions button {
+  border-radius: 12px;
+}
+.gb-portal .ai-study-examples button {
+  background: var(--surface);
+  border-color: var(--line);
+  color: var(--ink-2);
+}
+.gb-portal .ai-study-examples button:hover {
+  background: var(--surface-3);
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+.gb-portal .ai-study-actions button[disabled] {
+  opacity: 1;
+  background: var(--brand-soft);
+  border-color: var(--brand-soft);
+  color: var(--brand-ink);
+}
+
+/* The same leading-icon inset for the store screen when it opens inside the
+   desk (`.form-control` comes from Bootstrap in both sheets). */
+.gb-portal .form-control.search-with-ic {
+  padding-left: 2.35rem;
+}
+
+/* ------------------------------------------------------------------
+ * Filled legacy controls opened inside the desk
+ *
+ * The shared screens (library, store, seller panel, syllabus, community,
+ * AI tools) are written with the primitives: a primary action is
+ * `bg-blue-600`, a success one `bg-emerald-600`. The student sheet remaps
+ * those fills to the template's brand; the desk sheet never did, so the same
+ * screens rendered BLUE buttons inside a cream page. Colour only — geometry
+ * and behaviour are untouched.
+ * ------------------------------------------------------------------ */
+.gb-portal [class*="bg-blue-6"],
+.gb-portal [class*="bg-indigo-6"],
+.gb-portal [class*="bg-violet-6"],
+.gb-portal [class*="bg-purple-6"],
+.gb-portal [class*="bg-cyan-6"],
+.gb-portal [class*="bg-sky-6"] {
+  background-color: var(--brand) !important;
+  border-color: var(--brand) !important;
+  color: var(--on-brand) !important;
+}
+.gb-portal [class*="bg-blue-5"],
+.gb-portal [class*="bg-indigo-5"],
+.gb-portal [class*="bg-violet-5"],
+.gb-portal [class*="bg-purple-5"],
+.gb-portal [class*="bg-cyan-5"],
+.gb-portal [class*="bg-sky-5"] {
+  background-color: var(--brand-strong) !important;
+  border-color: var(--brand-strong) !important;
+  color: var(--on-brand) !important;
+}
+.gb-portal [class*="bg-blue-5/"],
+.gb-portal [class*="bg-indigo-5/"],
+.gb-portal [class*="bg-purple-5/"],
+.gb-portal [class*="bg-cyan-5/"],
+.gb-portal [class*="bg-sky-5/"],
+.gb-portal [class*="bg-violet-5/"] {
+  background-color: var(--brand-soft) !important;
+  border-color: color-mix(in srgb, var(--brand) 25%, transparent) !important;
+  color: var(--brand-ink) !important;
+}
+.gb-portal [class*="text-blue-3"],
+.gb-portal [class*="text-cyan-3"],
+.gb-portal [class*="text-sky-3"],
+.gb-portal [class*="text-indigo-3"],
+.gb-portal [class*="text-purple-3"],
+.gb-portal [class*="text-violet-3"],
+.gb-portal [class*="text-blue-4"],
+.gb-portal [class*="text-cyan-4"],
+.gb-portal [class*="text-indigo-4"],
+.gb-portal [class*="text-purple-4"] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
+.gb-portal [class*="bg-rose-6"], .gb-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
+.gb-portal [class*="bg-amber-6"], .gb-portal [class*="bg-orange-6"] { background-color: var(--accent-fill) !important; border-color: var(--accent-fill) !important; }
+
+/* ------------------------------------------------------------------
+ * Assignments — the template's own classes (assignments.html)
+ *
+ * The screen used to be a Bootstrap `.row` of two generic cards. These are the
+ * reference styles, scoped to the desk: a one-column list of work with two
+ * progress meters per row, and a sticky "Create assignment" slip beside it.
+ * ------------------------------------------------------------------ */
+.gb-portal .assign-list { list-style: none; margin: 0; padding: 0; }
+
+.gb-portal .assign-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 170px 78px;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line-soft);
+}
+.gb-portal .assign-item:last-child { border-bottom: 0; }
+.gb-portal .assign-item > .pill { justify-self: end; }
+
+.gb-portal .assign-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem;
+  margin-bottom: .35rem;
+}
+.gb-portal .assign-title { font-size: 1.12rem; font-weight: 500; line-height: 1.25; }
+.gb-portal .assign-title .link-btn { font-size: inherit; font-weight: inherit; color: var(--ink); }
+.gb-portal .assign-title .link-btn:hover { color: var(--brand-ink); }
+.gb-portal .assign-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .15rem .9rem;
+  margin-top: .25rem;
+  font-size: .8rem;
+  color: var(--muted);
+}
+.gb-portal .assign-progress {
+  display: grid;
+  gap: .25rem;
+  font-size: .76rem;
+  color: var(--muted);
+}
+.gb-portal .assign-progress p { display: flex; justify-content: space-between; margin: 0; }
+.gb-portal .assign-progress strong {
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+.gb-portal .assign-progress .meter { height: 5px; margin-bottom: .3rem; }
+
+.gb-portal .chip-chem { background: var(--chem-soft); color: var(--chem-ink); border-color: transparent; }
+.gb-portal .chip-chem .chip-dot { background: var(--chem); }
+.gb-portal .gb-type {
+  display: inline-block;
+  padding: 0 .38rem;
+  border-radius: 4px;
+  font-size: .64rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  line-height: 1.6;
+  background: var(--surface-3);
+  color: var(--ink-2);
+}
+
+.gb-portal .toolbar-inset {
+  margin-bottom: .5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--line-soft);
+  align-items: center;
+}
+
+.gb-portal .card-form { position: sticky; top: 88px; }
+.gb-portal .form-label { font-weight: 600; font-size: .84rem; color: var(--ink-2); margin-bottom: .35rem; }
+.gb-portal .form-label .optional,
+.gb-portal .optional { font-weight: 400; color: var(--muted); margin-left: .35rem; }
+.gb-portal .form-check { margin: 0; }
+.gb-portal .form-check-input { background-color: var(--surface); border-color: var(--line-2); }
+.gb-portal .form-check-input:checked { background-color: var(--brand-fill); border-color: var(--brand-fill); }
+.gb-portal .form-check-input:focus { outline: 2px solid var(--focus); outline-offset: 2px; box-shadow: none; }
+.gb-portal .form-check-label { font-size: .9rem; }
+.gb-portal .form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+/* Rubric — numbered rows, a live proportion bar over the legend. */
+.gb-portal .rubric {
+  margin: 1.2rem 0 0;
+  padding: .9rem .8rem .8rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface-2);
+}
+.gb-portal .rubric-legend {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  width: 100%;
+  float: left;
+  margin-bottom: .6rem;
+  font-family: var(--serif);
+  font-size: 1.15rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+.gb-portal .rubric-total { font-family: var(--sans); font-size: .84rem; color: var(--muted); }
+.gb-portal .rubric-total strong {
+  font-size: 1.15rem;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.gb-portal .rubric-list {
+  list-style: none;
+  margin: 0 0 .75rem;
+  padding: 0;
+  display: grid;
+  gap: .5rem;
+}
+.gb-portal .rubric-row {
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 76px 32px;
+  align-items: center;
+  gap: .4rem;
+}
+.gb-portal .rubric-row .form-control {
+  padding-left: .6rem;
+  padding-right: .6rem;
+  font-size: .88rem;
+}
+.gb-portal .rubric-num {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 1px solid var(--line-2);
+  font-size: .74rem;
+  font-weight: 700;
+  color: var(--ink-2);
+}
+.gb-portal .rubric-points { position: relative; }
+.gb-portal .rubric-points .form-control {
+  padding-right: 1.9rem !important;
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .rubric-unit {
+  position: absolute;
+  right: .55rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: .74rem;
+  color: var(--muted);
+  pointer-events: none;
+}
+.gb-portal .rubric-remove { color: var(--muted); }
+.gb-portal .rubric-remove:hover { color: var(--danger-ink); background: var(--accent-soft); }
+
+@media (max-width: 720px) {
+  .gb-portal .assign-item { grid-template-columns: minmax(0, 1fr) auto; }
+  .gb-portal .assign-item .assign-progress { grid-column: 1 / -1; grid-row: 2; }
+  .gb-portal .assign-item > .pill { grid-column: 2; grid-row: 1; align-self: start; justify-self: end; }
+  .gb-portal .rubric-row { grid-template-columns: minmax(0, 1fr) 84px 34px; }
+  .gb-portal .rubric-num { display: none; }
+  .gb-portal .card-form { position: static; }
+}
+
+/* ------------------------------------------------------------------
+ * Class performance — the chart pieces reports.html draws in JS
+ * (histogram and the cross-class dumbbell). The axis, legend, table and
+ * card rules were already ported with the gradebook; these three families
+ * are the only new ones.
+ * ------------------------------------------------------------------ */
+.gb-portal .target-field {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .2rem;
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.gb-portal .target-field input {
+  width: 3.1rem;
+  padding: .05rem .25rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+.gb-portal .target-field input:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 1px;
+}
+
+.gb-portal .hist-plot {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: .5rem;
+  align-items: end;
+  height: 230px;
+  margin-bottom: 2.1rem;
+  padding: 0 .25rem;
+  border-bottom: 1px solid var(--axis);
+}
+.gb-portal .hist-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: .3rem;
+  height: 100%;
+  position: relative;
+  min-width: 0;
+}
+.gb-portal .hist-val {
+  font-size: .74rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .hist-bar {
+  width: min(52px, 72%);
+  border-radius: 4px 4px 0 0;
+  background: var(--chart-1);
+  transition: height .18s ease;
+  min-height: 2px;
+}
+.gb-portal .hist-bar.is-low { background: var(--chart-2); }
+.gb-portal .hist-tick {
+  position: absolute;
+  bottom: -1.7rem;
+  font-size: .72rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.gb-portal .cmp-list { list-style: none; margin: 0; padding: 0; }
+.gb-portal .cmp-row {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: .5rem .6rem;
+  border-radius: 8px;
+}
+.gb-portal .cmp-row.is-current { background: var(--brand-soft); }
+.gb-portal .cmp-label {
+  font-size: .85rem;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gb-portal .cmp-track { position: relative; height: 28px; }
+.gb-portal .cmp-track::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px dashed var(--line-2);
+  opacity: .55;
+}
+.gb-portal .cmp-target {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--ink-2);
+}
+.gb-portal .cmp-line {
+  position: absolute;
+  top: 50%;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--line-2);
+  transform: translateY(-50%);
+}
+.gb-portal .cmp-dot {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+}
+.gb-portal .cmp-dot.is-prev { background: var(--surface); border: 2px solid var(--muted); }
+.gb-portal .cmp-dot.is-now {
+  width: 13px;
+  height: 13px;
+  background: var(--chart-1);
+  border: 2px solid var(--surface);
+}
+.gb-portal .cmp-val {
+  position: absolute;
+  top: 50%;
+  transform: translate(11px, -50%);
+  font-size: .76rem;
+  font-weight: 600;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .gb-portal .cmp-row { grid-template-columns: 84px minmax(0, 1fr); gap: .6rem; }
+  .gb-portal .cmp-val { display: none; }
+  .gb-portal .hist-plot { height: 180px; }
+  .gb-portal .hist-tick { font-size: .62rem; }
+}
+
+/* ------------------------------------------------------------------
+ * Chat inside the desk
+ *
+ * The messenger is the one screen that needs a definite height: it pins its
+ * header, scrolls the feed and keeps the composer at the bottom. The desk's
+ * page slot is an auto-height block, so without a box the composer lands at
+ * the end of a long page. The desk gives it the viewport minus its own
+ * topbar/footer, clipped to the template's card radius.
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-embedded.is-chat {
+  height: calc(100dvh - 96px);
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+}
+@media (max-width: 991px) {
+  .gb-portal .gb-embedded.is-chat { height: calc(100dvh - 132px); }
+}
+/* `.gb-embedded .gb-embedded-page` clears the page wrapper's paint for the
+   page-style screens. The chat IS the surface, so it gets its own back. */
+.gb-portal .gb-embedded.is-chat #doubt-chat-system-container {
+  height: 100%;
+  min-height: 0;
+  background: var(--surface);
+  border-radius: inherit;
+  overflow: hidden;
+}
+/* Inside the desk the messenger's own rail is the channel list; the shared
+   card padding would eat the feed's edges, so the pane is flush. */
+.gb-portal .gb-embedded.is-chat #doubt-chat-system-container > div {
+  border-radius: inherit;
+}
+
+/* My Batches · the sparkline slot is always drawn (classes.html). A single
+   reading, or none at all, is the same line dashed and muted so the slot never
+   collapses; the accessible name says which of the three states it is. */
+.gb-portal .spark.is-partial { opacity: .55; }
+/* The glance tile closes the class grid with a link, as in the template; here
+   it is a button because it switches a desk tab instead of loading a page. */
+.gb-portal button.link-more {
+  appearance: none; background: none; border: 0; padding: 0; cursor: pointer;
+  color: var(--brand-ink); text-align: left;
+}
+.gb-portal button.link-more:hover { text-decoration: underline; }
+
+/* ------------------------------------------------------------------
+ * The top bar is the dashboard's, not the desk's
+ *
+ * It carries global search, the batch context, notifications and the account
+ * menu. The user asked for it on the dashboard only, so every other tab drops
+ * it and the content starts at the top of the column. Phones keep a bare strip
+ * because the off-canvas rail has no other opener.
+ * ------------------------------------------------------------------ */
+.gb-portal .topbar-mini { display: none; }
+@media (max-width: 991.98px) {
+  .gb-portal .topbar-mini {
+    display: flex; align-items: center; gap: .5rem;
+    height: 54px; padding: 0 .9rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .gb-portal .topbar-mini .topbar-mini-title {
+    font-family: var(--serif); font-size: 1.05rem; color: var(--ink);
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Chat is the screen: no page gutter, no card, no footer
+ * ------------------------------------------------------------------ */
+.gb-portal.is-chat-view .page { padding: 0; max-width: none; }
+.gb-portal.is-chat-view .app-main { height: 100dvh; min-height: 0; overflow: hidden; }
+.gb-portal.is-chat-view .app-main > main {
+  display: flex; flex: 1 1 auto; min-height: 0;
+}
+.gb-portal.is-chat-view .app-footer { display: none; }
+.gb-portal .gb-embedded.is-chat {
+  flex: 1 1 auto;
+  height: auto;
+  min-height: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.gb-portal.is-chat-view .gb-embedded.is-chat { height: 100%; }
+
+
+/* ------------------------------------------------------------------
+ * Messenger inside the desk — the shared primitive's dark controls, on paper
+ *
+ * DoubtChatSystemDesk's own markup is tokenised, but its buttons are the shared
+ * Button primitive: ghost is `text-slate-300` (light grey, invisible on cream)
+ * and secondary is `bg-slate-800`. Remapped here, scoped to the messenger root
+ * by id, so no other screen inherits the change.
+ * ------------------------------------------------------------------ */
+.gb-portal #doubt-chat-system-container .text-slate-300 { color: var(--ink-2) !important; }
+.gb-portal #doubt-chat-system-container .text-slate-200 { color: var(--ink) !important; }
+.gb-portal #doubt-chat-system-container .bg-slate-800 {
+  background-color: var(--surface-2) !important;
+  color: var(--ink) !important;
+}
+.gb-portal #doubt-chat-system-container .border-slate-700 { border-color: var(--line) !important; }
+.gb-portal #doubt-chat-system-container .hover\:bg-slate-800:hover,
+.gb-portal #doubt-chat-system-container .hover\:bg-slate-700:hover {
+  background-color: var(--surface-3) !important;
+}
+.gb-portal #doubt-chat-system-container .hover\:text-white:hover { color: var(--ink) !important; }
+.gb-portal #doubt-chat-system-container .hover\:text-slate-200:hover { color: var(--ink) !important; }
+
+
+/* ------------------------------------------------------------------
+ * Lesson plans — board chrome the template sheet does not carry
+ *
+ * The board itself (`.board`, `.day-col`, `.plan-card`, `.plan-*`) is the
+ * template's own CSS. These are the editing bits on top of it.
+ * ------------------------------------------------------------------ */
+.gb-portal .plan-toolbar { flex-wrap: wrap; gap: .75rem; }
+.gb-portal .plan-toolbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; }
+.gb-portal .plan-week { font-size: .84rem; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+.gb-portal .plan-toolbar-right .form-select { width: auto; min-width: 12rem; }
+.gb-portal .sdot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.gb-portal .sdot-taught { background: var(--muted); }
+.gb-portal .sdot-ready { background: var(--brand-fill); }
+.gb-portal .sdot-draft { border: 2px solid var(--accent-fill); width: 10px; height: 10px; background: transparent; }
+.gb-portal .plan-period-input { max-width: 9rem; }
+.gb-portal .plan-card .form-control,
+.gb-portal .plan-card .form-select { margin-bottom: .35rem; font-size: .84rem; }
+.gb-portal .plan-form-row { display: grid; grid-template-columns: minmax(0, 1fr) 8.5rem; gap: .4rem; }
+.gb-portal .plan-form-actions { display: flex; flex-wrap: wrap; gap: .4rem; margin-top: .35rem; }
+.gb-portal .plan-form-actions .btn { font-size: .8rem; }
+.gb-portal .plan-edit-actions { display: flex; justify-content: flex-end; }
+
+
+/* ------------------------------------------------------------------
+ * Four status cards — one row, always
+ *
+ * Below 1200px these used to reflow into two rows of two. The desk keeps one
+ * row at every width; a narrow desk scrolls the row sideways instead.
+ * ------------------------------------------------------------------ */
+.gb-portal .seller-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(15rem, 1fr));
+  gap: .9rem;
+  overflow-x: auto;
+  padding-bottom: .25rem;
+}
+.gb-portal .seller-stats > * { min-width: 0; }
+
+/* ------------------------------------------------------------------
+ * A short fact list — one line per fact
+ *
+ * Six facts in a 2-column grid became three rows of two inside a third-width
+ * card, which read as a table nobody asked for. Label left, value right, one
+ * line each.
+ * ------------------------------------------------------------------ */
+.gb-portal .gb-facts-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  margin: 1rem 0;
+  padding: .2rem 0;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.gb-portal .gb-facts-list > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .42rem 0;
+  border-top: 1px solid var(--line-soft);
+}
+.gb-portal .gb-facts-list > div:first-child { border-top: 0; }
+.gb-portal .gb-facts-list dt {
+  font-size: .7rem;
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  min-width: 0;
+}
+.gb-portal .gb-facts-list dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* ------------------------------------------------------------------
+   Rail open / closed — one consistent behaviour at every width
+------------------------------------------------------------------ */
+/* Below `lg` the rail is a drawer: the header button closes it and the scrim
+   behind it dismisses it. The scrim exists only while the drawer does, so a
+   closed (or desktop) page never carries a full-screen overlay. */
+.gb-portal .gb-scrim { touch-action: none; }
+
+@media (min-width: 992px) {
+  /* A folded rail is 84px wide: the brand mark and a second button cannot both
+     fit, and losing the button strands the rail (no other tab has a topbar).
+     The header keeps the toggle — a chevron pointing back out — and drops the
+     wordmark, which the rail's own Dashboard icon already stands in for. */
+  .gb-portal.sidebar-collapsed .sidebar-head .brand { display: none; }
+  .gb-portal.sidebar-collapsed .sidebar-close {
+    display: inline-grid; place-items: center;
+    width: 100%; height: 40px; margin: 0 auto;
+  }
+  .gb-portal.sidebar-collapsed .sidebar-close .ic { width: 18px; height: 18px; }
+  /* The rail is a column, not a drawer: it never scrolls the page sideways
+     and its own scrollbar must not push the labels. */
+  .gb-portal .sidebar { overscroll-behavior: contain; }
+}
+
+@media (max-width: 991.98px) {
+  /* A drawer must never leave the page scrollable behind it, and closing it
+     must not leave a fixed rail swallowing taps meant for the content. */
+  .gb-portal .sidebar.is-open { overscroll-behavior: contain; }
+}
+
+/* ------------------------------------------------------------------
+ * CBT Studio — the paper room (compose / material / published)
+ *
+ * Scoped to .gb-portal on purpose: the student feed and the campus tab reuse
+ * the same chips and cards through their own global classes, so a bare
+ * `.cbt-*` rule could leak into another role's screen.
+ * ------------------------------------------------------------------ */
+.gb-portal .cbt-chip-row{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+.gb-portal .cbt-chip-row .chip{ cursor: pointer; }
+.gb-portal .cbt-actions{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+.gb-portal .cbt-actions .btn{ display: inline-flex; align-items: center; gap: 0.4rem; }
+.gb-portal .cbt-audience-line{
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.15rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  border-radius: 12px;
+  background: var(--surface-2, #f4f1e9);
+  border: 1px solid var(--line-soft, #e3ded1);
+  font-size: 0.85rem;
+}
+.gb-portal .cbt-paper-list{ display: grid; gap: 0.85rem; }
+.gb-portal .cbt-paper-head{
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+.gb-portal .cbt-preflight{
+  border-left: 3px solid #b4451f;
+  background: #fdf3ee;
+  border-radius: 10px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.84rem;
+}
+.gb-portal .cbt-preflight ul{ margin: 0.35rem 0 0; padding-left: 1.1rem; }
+.gb-portal .cbt-auto-row{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.6rem;
+  align-items: end;
+  margin: 0.5rem 0 0.75rem;
+}
+.gb-portal .cbt-import-row{
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line-soft, #e3ded1);
+}
+.gb-portal .cbt-import-report{
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  display: grid;
+  gap: 0.15rem;
+}
+
+/* ------------------------------------------------------------------
+   Assignment submissions, on the marking sheet.
+   The count line sits between the rubric and the table; the cell shows the
+   file (a button that mints a fresh signed link) or "note only".
+------------------------------------------------------------------ */
+.gb-portal .gb-submission-summary {
+  display: flex; align-items: center; gap: 6px;
+  margin: .2rem 0 1rem;
+  font-size: .8125rem; font-weight: 600; color: var(--muted);
+}
+.gb-portal .gb-submission-summary .ic { width: 14px; height: 14px; color: var(--accent); }
+.gb-portal .gb-submission { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; max-width: 220px; }
+.gb-portal .gb-submission .btn-quiet { padding-left: 8px; padding-right: 10px; }
+.gb-portal .gb-submission .cell-sub { white-space: normal; overflow-wrap: anywhere; }
+
+/* ---------- Topbar cluster: never squeeze the last control off-screen ----------
+   `.topbar-end` is `margin-left: auto` and every child is `flex: none`. As a
+   shrinkable flex item it could be compressed below its content once the batch
+   selector and the search box claimed space — the account avatar then hung
+   past the right edge. The search is the only thing allowed to shrink. */
+.gb-portal .topbar-end { flex: none; min-width: 0; }
+.gb-portal .topbar-search { min-width: 0; }
+.gb-portal .account-menu { max-width: calc(100vw - 24px); }
+
+/* Same rule on the desk's rail: a long name is ellipsised, never clipped mid-letter. */
+.gb-portal .side-profile-name { overflow: hidden; text-overflow: ellipsis; }

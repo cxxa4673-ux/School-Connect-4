@@ -30,7 +30,13 @@ export const ALL_APP_VIEWS = [
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
-  'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
+  'institution-faculty', 'institution-tests', 'institution-settings',
+  // The register and the week. Both are reachable as `?view=` deep links, so
+  // they MUST be listed here — `isAppView()` is what turns a query string into
+  // a view, and a screen missing from this array is silently ignored by the
+  // popstate handler and by the boot read of the address bar (it renders the
+  // console's default tab instead, with no error anywhere).
+  'institution-attendance', 'institution-timetable', 'ai-tools',
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
   'book-store', 'seller-panel',
   // Institute Discovery (main): the public directory + one institute's public
@@ -134,9 +140,12 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   teacher: [
     'teacher-portal', 'teacher-batches', 'teacher-create-question',
     'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
-    // The PYQ bank. A teacher could always AUTHOR a PYQ but had no way to
-    // READ the previous years' ones — a gap, not a policy.
-    'pyq',
+    // NOTE: `pyq` is deliberately absent. A teacher's learners are their own
+    // school batches — an independent candidate grinding JEE Main / NEET
+    // previous-year papers is the STUDENT-role story, not a faculty one. The
+    // teacher still authors previous-year questions from Create Question, and
+    // reads a paper's history while authoring; they just do not get the
+    // learner-facing bank with its "attempt this paper" flow.
     // Apni book bechne/earning dekhne ke liye store pages (sidebar me bhi hain).
     'book-store', 'seller-panel',
     // Library: teacher apne school ka material upload/manage karta hai (aur
@@ -148,6 +157,7 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
+    'institution-attendance', 'institution-timetable',
     // Admins live on the independent-candidate side: PYQ yes, Classroom
     // Tests (the school's scheduled series) no. Scorecards + engine stay so
     // their own practice attempts still open. (test-series deliberately nahi.)
@@ -181,9 +191,10 @@ export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
  *     principal gets the campus, the tuition owner gets the campus AND the
  *     teaching desk, a coordinator gets batches/students/tests, and nobody
  *     gets a screen their designation does not grant.
- *   teacher           → a faculty member: the whole teaching desk, plus the
- *     PYQ bank to browse (they could always AUTHOR a PYQ, but could never
- *     read the bank — that was a gap, not a policy).
+ *   teacher           → a faculty member: the whole teaching desk and the
+ *     school-side extras (library, store, syllabus tracker, community). NOT
+ *     the PYQ bank: that screen belongs to an independent candidate, and the
+ *     desk is for a school's own students.
  *   student / parent  → unchanged.
  */
 export function isViewAllowedForUser(
@@ -195,8 +206,9 @@ export function isViewAllowedForUser(
     return viewsForDesignation(user).includes(view);
   }
   if (user.role === 'teacher') {
-    // The teaching desk, exactly as before — plus the PYQ bank.
-    return isViewAllowedForRole(view, 'teacher') || view === 'pyq';
+    // The teaching desk. No extra view is bolted on here: the role map above
+    // is the single place that decides what a faculty member may open.
+    return isViewAllowedForRole(view, 'teacher');
   }
   return isViewAllowedForRole(view, user.role);
 }

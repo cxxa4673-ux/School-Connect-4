@@ -42,6 +42,7 @@ import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canUserAccessView } from './lib/viewRoute';
 import { preferencesManager } from './lib/preferences';
+import type { UserProfile } from './types';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
 const StudentDashboard = lazy(() =>
@@ -53,8 +54,40 @@ const ParentDashboard = lazy(() =>
 const TeacherDashboard = lazy(() =>
   import('./components/dashboard/TeacherDashboard').then((m) => ({ default: m.TeacherDashboard }))
 );
-const InstitutionDashboard = lazy(() =>
-  import('./components/dashboard/InstitutionDashboard').then((m) => ({ default: m.InstitutionDashboard }))
+/**
+ * Deep link → campus tab.
+ *
+ * Kept here rather than imported from the portal module so the lazy chunk is
+ * still lazy: the route table must know the tab name before the console's code
+ * has loaded.
+ */
+const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' | 'batches' | 'tests' | 'attendance' | 'timetable' | 'settings' | 'public-profile' | 'join-requests' => {
+  switch (view) {
+    case 'institution-batches':
+      return 'batches';
+    case 'institution-students':
+      return 'students';
+    case 'institution-faculty':
+      return 'faculty';
+    case 'institution-tests':
+      return 'tests';
+    case 'institution-attendance':
+      return 'attendance';
+    case 'institution-timetable':
+      return 'timetable';
+    case 'institution-settings':
+      return 'settings';
+    case 'institution-public-profile':
+      return 'public-profile';
+    case 'institution-join-requests':
+      return 'join-requests';
+    default:
+      return 'overview';
+  }
+};
+
+const InstitutionPortal = lazy(() =>
+  import('./components/institution/InstitutionPortal').then((m) => ({ default: m.InstitutionPortal }))
 );
 const StudyHub = lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
 const RevisionHub = lazy(() =>
@@ -63,7 +96,13 @@ const RevisionHub = lazy(() =>
 const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
 const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
 const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
+const BookStoreDesk = lazy(() =>
+  import('./components/store/BookStoreDesk').then((m) => ({ default: m.BookStore }))
+);
 const SellerPanel = lazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
+const SellerPanelDesk = lazy(() =>
+  import('./components/store/SellerPanelDesk').then((m) => ({ default: m.SellerPanel }))
+);
 const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
 const TestSeriesList = lazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
@@ -79,6 +118,9 @@ const SyllabusTracker = lazy(() =>
 );
 const DoubtChatSystem = lazy(() =>
   import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem }))
+);
+const DoubtChatSystemDesk = lazy(() =>
+  import('./components/chat/DoubtChatSystemDesk').then((m) => ({ default: m.DoubtChatSystem }))
 );
 const TestHistoryView = lazy(() =>
   import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView }))
@@ -106,6 +148,15 @@ const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => 
 const ConnectAIAssistant = lazy(() =>
   import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
+const ConnectAIAssistantDesk = lazy(() =>
+  import('./components/ai/ConnectAIAssistantDesk').then((m) => ({ default: m.ConnectAIAssistant }))
+);
+
+// The desk opens the profile sheet from its own topbar. It keeps the paper
+// styling; every other role keeps the pre-redesign modal at the plain path.
+const ProfileModalDesk = lazy(() =>
+  import('./components/modals/ProfileModalDesk').then((m) => ({ default: m.ProfileModal }))
+);
 // Institute Discovery: the public directory + profile work for LOGGED-OUT
 // visitors too (rendered before the login gate), and the admin console is the
 // platform owner's review queue.
@@ -114,6 +165,44 @@ const PublicInstitutesView = lazy(() =>
 );
 const PublicInstituteProfileView = lazy(() =>
   import('./components/discovery/PublicInstituteProfileView').then((m) => ({ default: m.PublicInstituteProfileView }))
+);
+
+// ---------------------------------------------------------------------------
+// Desk bodies for the screens the faculty desk shares with everyone else.
+//
+// The Gradebook sheet is for the TEACHER role only. These screens keep their
+// original, pre-redesign body at the plain filename — that is what students,
+// parents, institution admins and guests render, untouched. The desk renders
+// the template body from the `…Desk` file next to it. The switch is the role,
+// never a runtime flag, and no consumer outside the desk imports a `…Desk`
+// module.
+// ---------------------------------------------------------------------------
+const SyllabusTrackerDesk = lazy(() =>
+  import('./components/syllabus/SyllabusTrackerDesk').then((m) => ({ default: m.SyllabusTracker }))
+);
+const TestSeriesListDesk = lazy(() =>
+  import('./components/test-engine/TestSeriesListDesk').then((m) => ({ default: m.TestSeriesList }))
+);
+const LibraryDesk = lazy(() =>
+  import('./components/study/LibraryDesk').then((m) => ({ default: m.Library }))
+);
+const AIToolsDesk = lazy(() =>
+  import('./components/ai/AIToolsDesk').then((m) => ({ default: m.AITools }))
+);
+const FriendsViewDesk = lazy(() =>
+  import('./components/social/FriendsViewDesk').then((m) => ({ default: m.FriendsView }))
+);
+const StudyGroupsViewDesk = lazy(() =>
+  import('./components/social/StudyGroupsViewDesk').then((m) => ({ default: m.StudyGroupsView }))
+);
+const ForumViewDesk = lazy(() =>
+  import('./components/forum/ForumViewDesk').then((m) => ({ default: m.ForumView }))
+);
+const PublicInstitutesViewDesk = lazy(() =>
+  import('./components/discovery/PublicInstitutesViewDesk').then((m) => ({ default: m.PublicInstitutesView }))
+);
+const PublicInstituteProfileViewDesk = lazy(() =>
+  import('./components/discovery/PublicInstituteProfileViewDesk').then((m) => ({ default: m.PublicInstituteProfileView }))
 );
 
 const AdminConsoleView = lazy(() =>
@@ -166,11 +255,148 @@ const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
 const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
 
 /**
+ * The teacher portal is a full-bleed surface: the desk's design ships its
+ * own sidebar, topbar and page frame, so the shared Navbar/Sidebar must not
+ * render around it. These views all belong to the same portal (the `?view=`
+ * alias only chooses the starting tab).
+ */
+/**
+ * Screens a teacher opens from the desk's own sidebar — the community tabs, the
+ * library, the store and the syllabus tracker. They used to leave the cream
+ * frame and render under the old dark Navbar/Sidebar, which read as "the old
+ * UI came back". They now render inside the desk frame: the rail stays put and
+ * the screen keeps the template's paper scope.
+ *
+ * Deliberately absent: the exam engine (a live paper must own the whole
+ * window), the messenger (it keeps its own composer pinned to the viewport)
+ * and the legal pages (they own the page).
+ */
+const TEACHER_EMBEDDED_VIEWS = new Set<AppView>([
+  // The messenger opens INSIDE the desk now. Sending a teacher who clicked
+  // "Chat" out of the portal and into the shared dark shell read as "the chat
+  // didn't open at all": the whole screen changed shape and lost the rail the
+  // click came from. The desk's page slot gives it a definite height, so the
+  // feed and the composer keep their own scroll areas exactly as before.
+  'doubt-chat',
+  'study-groups',
+  'forum',
+  'ai-tools',
+  'friends',
+  'institutes',
+  'institute-profile',
+  'ncert',
+  'book-store',
+  'seller-panel',
+  'syllabus',
+  // Staff preview of the paper catalogue (`testFeedFor` gives staff 'all').
+  // A teacher schedules into it, so it stays theirs — inside the frame.
+  'test-series',
+]);
+
+/**
+ * Every screen that belongs to the campus console.
+ *
+ * They are one surface, not ten pages: the Registrar shell draws the rail, the
+ * topbar and the palette itself, so the shared Navbar/Sidebar must not render
+ * around it. Rendering the console inside the standard shell is what shipped
+ * first, and it looked exactly as wrong as it was — two sidebars, two topbars,
+ * a 100vh template nested in a scrolling column, and the campus menu squeezed
+ * between them.
+ */
+const INSTITUTION_PORTAL_VIEWS = new Set<AppView>([
+  'institution-portal',
+  'institution-batches',
+  'institution-students',
+  'institution-faculty',
+  'institution-tests',
+  'institution-settings',
+  'institution-attendance',
+  'institution-timetable',
+  'institution-public-profile',
+  'institution-join-requests',
+]);
+
+/**
+ * Shared screens the campus rail opens WITHOUT leaving the console.
+ *
+ * They are not campus tabs — a student, teacher or parent opens the same
+ * library, store and directory from the shared frame — but for an institution
+ * admin they used to tear the Registrar console down and paint the app's dark
+ * shell around a screen the click came from inside the campus. The faculty desk
+ * embeds its equivalents (`TEACHER_EMBEDDED_VIEWS`) for exactly the same
+ * reason; these are the ones the "School tools" group links to.
+ */
+const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
+  'ncert',
+  'book-store',
+  'ai-tools',
+  'institutes',
+  'institute-profile',
+]);
+
+const TEACHER_PORTAL_VIEWS = new Set<AppView>([
+  'teacher-portal',
+  'teacher-batches',
+  'teacher-create-question',
+  'teacher-create-test',
+  'teacher-doubts',
+  'teacher-marketplace',
+]);
+
+const teacherInitialTab = (view: AppView) => {
+  switch (view) {
+    case 'teacher-batches':
+      return 'batches' as const;
+    case 'teacher-create-question':
+      // The standalone Add Question screen is an admin surface now; the view
+      // id stays (permissions, deep links, designations all reference it) and
+      // opens the teacher's test composer instead of dead-ending.
+      return 'create-test' as const;
+    case 'teacher-create-test':
+      return 'create-test' as const;
+    // Doubts and the marketplace no longer have desk tabs: doubts are answered
+    // in Chat, and selling happens inside the Book Store. The legacy view ids
+    // stay routable (designations and old links reference them) and land on
+    // the screen that now owns the work.
+    case 'teacher-doubts':
+      return 'overview' as const;
+    case 'teacher-marketplace':
+      return 'overview' as const;
+    default:
+      return 'overview' as const;
+  }
+};
+
+/**
+ * Who gets the Gradebook desk — and therefore the template *bodies*.
+ *
+ * It is the same predicate the shell uses to decide the frame, deliberately:
+ * a screen and the frame around it must never disagree, or the cream page ends
+ * up holding a dark body (unreadable) or a dark page a cream one. A founder
+ * with a teaching capability opens the desk exactly like a teacher does, so the
+ * body has to follow the frame rather than the role name.
+ */
+const opensFacultyDesk = (
+  user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined
+) => canUserAccessView(user, 'teacher-portal');
+
+/**
  * Maps the current AppView (and the active role) to the lazy component that
  * should fill the main content area. Called unconditionally (hooks rule).
  */
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser, platformAdmin, platformAdminPreview } = useApp();
+  // The desk skin belongs to the desk (see `opensFacultyDesk`). Every shared
+  // screen below keeps its pre-redesign body for everyone else, so a student,
+  // parent or guest can never be handed the faculty vocabulary.
+  //
+  // An institution admin gets the same bodies: their "School tools" open the
+  // library, store and directory inside the Registrar console, and the desk
+  // variants are the ones that survive being embedded in a light page slot
+  // (the student-sheet originals are dark Tailwind and paint their own page).
+  const isDeskBody =
+    opensFacultyDesk(currentUser) ||
+    (currentUser?.role === 'institution_admin' && INSTITUTION_EMBEDDED_VIEWS.has(currentView));
 
   // Role gate FIRST: a URL that belongs to another role is not this user's
   // portal. `institutionViewCoverage.test.tsx` accepts the 404 card or the role
@@ -194,25 +420,25 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'revise':
       return <RevisionHub />;
     case 'ncert':
-      return <Library />;
+      return isDeskBody ? <LibraryDesk /> : <Library />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
-      return <TestSeriesList />;
+      return isDeskBody ? <TestSeriesListDesk /> : <TestSeriesList />;
     case 'book-store':
-      return <BookStore />;
+      return isDeskBody ? <BookStoreDesk /> : <BookStore />;
     case 'seller-panel':
-      return <SellerPanel />;
+      return isDeskBody ? <SellerPanelDesk /> : <SellerPanel />;
     case 'cbt-engine':
     case 'cbt-live':
       return <CBTTestEngine />;
     case 'test-result':
       return <TestResultView />;
     case 'syllabus':
-      return <SyllabusTracker />;
+      return isDeskBody ? <SyllabusTrackerDesk /> : <SyllabusTracker />;
     case 'doubt-chat':
     case 'chat':
-      return <DoubtChatSystem />;
+      return isDeskBody ? <DoubtChatSystemDesk /> : <DoubtChatSystem />;
     case 'history':
       return <TestHistoryView />;
     case 'bookmarks':
@@ -220,18 +446,18 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'daily-goals':
       return <DailyGoalsTracker />;
     case 'ai-tools':
-      return <AITools />;
+      return isDeskBody ? <AIToolsDesk /> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
       return <MapsWithCards />;
     case 'analytics':
       return <StudyAnalyticsView />;
     case 'friends':
-      return <FriendsView />;
+      return isDeskBody ? <FriendsViewDesk /> : <FriendsView />;
     case 'study-groups':
-      return <StudyGroupsView />;
+      return isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
-      return <ForumView />;
+      return isDeskBody ? <ForumViewDesk /> : <ForumView />;
     // ----- Legal -----
     case 'tos':
       return <LegalPage kind="terms" />;
@@ -268,17 +494,18 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'teacher-marketplace':
       return (
         <TeacherDashboard
+          openAuthoring={currentView === 'teacher-create-question'}
           initialTab={
             currentView === 'teacher-batches'
               ? 'batches'
               : currentView === 'teacher-create-question'
-              ? 'create-question'
+              ? 'create-test'
               : currentView === 'teacher-create-test'
               ? 'create-test'
               : currentView === 'teacher-doubts'
-              ? 'doubts'
+              ? 'overview'
               : currentView === 'teacher-marketplace'
-              ? 'marketplace'
+              ? 'overview'
               : 'overview'
           }
         />
@@ -290,35 +517,17 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'institution-faculty':
     case 'institution-tests':
     case 'institution-settings':
-    // Institute Discovery admin screens (same dashboard, different initial tab)
+    case 'institution-attendance':
+    case 'institution-timetable':
+    // Institute Discovery admin screens (same console, different initial tab)
     case 'institution-public-profile':
     case 'institution-join-requests':
-      return (
-        <InstitutionDashboard
-          initialTab={
-            currentView === 'institution-students'
-              ? 'students'
-              : currentView === 'institution-faculty'
-              ? 'faculty'
-              : currentView === 'institution-tests'
-              ? 'tests'
-              : currentView === 'institution-settings'
-              ? 'settings'
-              : currentView === 'institution-batches'
-              ? 'batches'
-              : currentView === 'institution-public-profile'
-              ? 'public-profile'
-              : currentView === 'institution-join-requests'
-              ? 'join-requests'
-              : 'overview'
-          }
-        />
-      );
+      return <InstitutionPortal initialTab={institutionTabFor(currentView)} />;
     // ----- Institute Discovery (public) + Platform Admin -----
     case 'institutes':
-      return <PublicInstitutesView />;
+      return isDeskBody ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
     case 'institute-profile':
-      return <PublicInstituteProfileView />;
+      return isDeskBody ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
     case 'admin-console':
       // Router-level VIEW_ROLES allows every signed-in role through. Production
       // requires the server-verified capability; dev may opt into a UI-only
@@ -508,6 +717,99 @@ const AppShell: React.FC = () => {
   // Chat views and the platform control room fill the viewport and own their
   // internal scroll areas.
   const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);
+  // The teacher portal owns the whole window: it renders the Gradebook shell
+  // (sidebar + topbar + page) itself, so the shared chrome is skipped. Role
+  // access is still the same `canUserAccessView` guard the switch above uses.
+  //
+  // The student side is the opposite call, restored deliberately: a student
+  // screen is a screen, not a desk. Every student destination renders inside
+  // the shared Navbar and Sidebar again, exactly as it did before the portal
+  // experiment, so the two halves of the app do not wear two navigations. The
+  // one exception is the Book Store below: the faculty desk embeds that same
+  // page, so it keeps the scoped template frame on the student side too.
+
+  // The desk is the TEACHER's window. The embedded-view list shares view ids
+  // with student destinations (forum, library, the store…), so an embedded view
+  // only captures the window for a teacher — otherwise a student opening
+  // "Classroom Tests" would be handed the faculty frame (and, with the desk
+  // refusing to paint for a non-faculty role, a blank screen). The desk's own
+  // view ids stay role-gated by `canUserAccessView`, which is how an institute
+  // admin with a teaching capability still opens the desk.
+  const inTeacherDesk =
+    opensFacultyDesk(currentUser) &&
+    (TEACHER_PORTAL_VIEWS.has(currentView) || TEACHER_EMBEDDED_VIEWS.has(currentView));
+  if (inTeacherDesk && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]">
+        {/* The portal replaces the shared chrome, but the honest global
+            notices (sync failure, degraded session, blocked deep link) must
+            still be able to speak. They render above the Gradebook shell. */}
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={<ViewFallback />}>
+          <TeacherDashboard
+            initialTab={teacherInitialTab(currentView)}
+            openAuthoring={currentView === 'teacher-create-question'}
+            embeddedView={TEACHER_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
+            embeddedContent={TEACHER_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
+          />
+        </Suspense>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModalDesk />
+        <RoleSwitcherBottomSheet />
+        {isAuthenticated && <PlatformNotificationListener />}
+        {showAssistant && (
+          <Suspense fallback={null}>
+            <ConnectAIAssistantDesk />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
+
+  // The campus console owns the whole window, for the same reason the faculty
+  // desk does: the template ships its own sidebar, topbar and page frame, and
+  // nesting it in the shared chrome produced two of everything.
+  //
+  // The role check is explicit rather than implied by `canUserAccessView`: a
+  // founder holds teaching capabilities as well, and their `?view=` ids are
+  // disjoint, but the console must never be handed to a plain teacher who
+  // guessed an institution URL (that path still renders the 404 card).
+  const inInstitutionDesk =
+    !inTeacherDesk &&
+    currentUser?.role === 'institution_admin' &&
+    (INSTITUTION_PORTAL_VIEWS.has(currentView) || INSTITUTION_EMBEDDED_VIEWS.has(currentView)) &&
+    canUserAccessView(currentUser, currentView);
+  if (inInstitutionDesk) {
+    return (
+      <div className="min-h-dvh bg-[#f2f5f6] text-[#10262a]">
+        {/* Same global notices as the faculty desk: the console replaces the
+            chrome, not the app's ability to say something went wrong. */}
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={<ViewFallback />}>
+          <InstitutionPortal
+            initialTab={institutionTabFor(currentView)}
+            embeddedView={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
+            embeddedContent={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
+          />
+        </Suspense>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModalDesk />
+        <RoleSwitcherBottomSheet />
+        {isAuthenticated && <PlatformNotificationListener />}
+        {showAssistant && (
+          <Suspense fallback={null}>
+            <ConnectAIAssistantDesk />
+          </Suspense>
+        )}
+      </div>
+    );
+  }
 
   return (
     // Fixed viewport-height shell: the PAGE never scrolls. The sidebar stays

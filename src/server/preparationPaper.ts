@@ -141,13 +141,19 @@ export async function loadScorablePaper(
       negative_marks: 1,
     };
   } else {
-    const { data, error } = await db
-      .from("tests")
-      .select(
-        "id,title,target_exam,duration_minutes,marks_per_question,negative_marks,questions,is_public,author_id,institution_id,deleted_at",
-      )
-      .eq("id", input.testId)
-      .maybeSingle();
+    // `max_attempts` arrived with migration 20261020110000. Asking for it on a
+    // deploy that has not run the migration would fail the whole paper load —
+    // and nobody could sit ANY test until the SQL was applied. Same ladder as
+    // ANSWER_KEY_COLUMNS_LEGACY: retry without the new column.
+    const META_COLUMNS =
+      "id,title,target_exam,duration_minutes,marks_per_question,negative_marks,questions,is_public,author_id,institution_id,deleted_at,max_attempts";
+    const META_COLUMNS_LEGACY = META_COLUMNS.replace(",max_attempts", "");
+    const readMeta = (columns: string) =>
+      db.from("tests").select(columns).eq("id", input.testId).maybeSingle();
+    let { data, error } = (await readMeta(META_COLUMNS)) as { data: any; error: any };
+    if (error && /max_attempts/i.test(String(error.message || ""))) {
+      ({ data, error } = await readMeta(META_COLUMNS_LEGACY));
+    }
     if (error)
       throw new PaperError(
         503,

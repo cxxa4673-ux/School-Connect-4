@@ -8,6 +8,12 @@ import { decideDesignationChange, decideFacultyLink } from './src/server/institu
 import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
+import { registerStorageUpload } from './src/server/storageUpload';
+import { resolveStorageProvider, supabaseStorageProvider } from './src/server/storageProvider';
+import { registerGrading } from './src/server/grading';
+import { registerTeacherClassroom } from './src/server/teacherClassroom';
+import { registerInstitutionTimetable } from './src/server/institutionTimetable';
+import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
@@ -103,6 +109,11 @@ import { isFactLookup } from './src/lib/answerPolicy';
 import { PRESENTATION_CONTRACT } from './src/lib/answerPresentation';
 import { CHAT_BUDGET_MS, EXPLAIN_BUDGET_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from './src/lib/aiTimeBudget';
 import helmet from 'helmet';
+import {
+  buildContentSecurityPolicy,
+  readConnectOriginListEnv,
+  resolveFramePolicy,
+} from './src/server/securityHeaders';
 import {
   ApiError,
   MemoryKVStore,
@@ -482,12 +493,95 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // the user is bounced back to the login screen. COOP buys nothing for this app
 // (no SharedArrayBuffer / cross-origin isolation — COEP is already off), so it
 // stays disabled on purpose.
+/*
+ * Framing + CSP are deployment-dependent, so they live in
+ * `src/server/securityHeaders.ts` (pure, unit-tested):
+ *
+ *   • production default      → frame-ancestors 'self' + X-Frame-Options,
+ *                               exactly as before.
+ *   • ALLOWED_FRAME_ANCESTORS → those origins may also frame the app, and the
+ *                               legacy header is dropped (it cannot express a
+ *                               list and would keep the embed blocked).
+ *   • VERCEL_ENV=preview      → *.vercel.app and *.e2b.app are allowed too, so
+ *                               a preview surface is not a blank box. Never
+ *                               applied to a production deployment.
+ *
+ * The CSP also names the origins the browser really calls (Supabase REST +
+ * realtime, Firebase/Google auth, storage images). Helmet's `default-src
+ * 'self'` used to govern `connect-src` and `img-src` too, which refused those
+ * requests before they left the page — a school on a self-hosted/Docker
+ * deployment saw "blocked" requests and missing avatars.
+ */
+// Read RAW (`process.env`), not through `envValue`: both are comma-separated
+// lists, and `envValue` rejects any value containing whitespace — so the normal
+// `https://a, https://b` spelling would have been read as unset and the setting
+// would have done nothing. `readOriginListEnv` validates each entry instead.
+const FRAME_POLICY = resolveFramePolicy({
+  production: IS_PROD,
+  allowedFrameAncestors: process.env.ALLOWED_FRAME_ANCESTORS,
+  vercelEnv: process.env.VERCEL_ENV,
+});
+const CSP_CONNECT_ORIGINS = [
+  process.env.SUPABASE_URL,
+  process.env.VITE_SUPABASE_URL,
+  process.env.ALLOWED_CONNECT_ORIGINS,
+].flatMap((value) => readConnectOriginListEnv(value));
+
+// Razorpay's checkout is a script the BROWSER loads (`checkout.js`), which then
+// opens its own iframe on api.razorpay.com. Under helmet's default
+// `script-src 'self'` that script never ran, so "Pay online" silently did
+// nothing on every self-hosted deployment that had payment keys configured.
+// Only added when payments are actually on, so a plain school install keeps the
+// tightest possible script policy.
+const PAYMENTS_ENABLED = Boolean(
+  (process.env.RAZORPAY_KEY_ID || process.env.VITE_RAZORPAY_KEY_ID || '').trim(),
+);
+const CSP_SCRIPT_ORIGINS = PAYMENTS_ENABLED
+  ? ['https://checkout.razorpay.com']
+  : [];
+const CSP_PAYMENT_CONNECT = PAYMENTS_ENABLED
+  ? ['https://api.razorpay.com', 'https://lumberjack.razorpay.com']
+  : [];
+
+// The optional analytics SDK is also an injected third-party script; allow it
+// only for the provider that is actually configured. Without this the SDK was
+// loaded by `src/lib/analytics.ts` and then refused by the CSP, so a school
+// that switched analytics on got silence instead of stats.
+const ANALYTICS_ORIGINS: Record<string, { script: string[]; connect: string[] }> = {
+  ga4: {
+    script: ['https://www.googletagmanager.com'],
+    connect: ['https://www.google-analytics.com', 'https://region1.google-analytics.com'],
+  },
+  posthog: { script: ['https://app.posthog.com'], connect: ['https://app.posthog.com'] },
+  plausible: { script: ['https://plausible.io'], connect: ['https://plausible.io'] },
+};
+const ANALYTICS_PROVIDER = (process.env.VITE_ANALYTICS_PROVIDER || '').trim().toLowerCase();
+const ANALYTICS_SETUP = (process.env.VITE_ANALYTICS_KEY || '').trim()
+  ? ANALYTICS_ORIGINS[ANALYTICS_PROVIDER]
+  : undefined;
+const ANALYTICS_SCRIPT_ORIGINS = ANALYTICS_SETUP?.script ?? [];
+const ANALYTICS_CONNECT_ORIGINS = ANALYTICS_SETUP?.connect ?? [];
+
+if (IS_PROD) {
+  console.log(
+    `[Security] framing: ${FRAME_POLICY.reason} — ` +
+      (FRAME_POLICY.ancestors.length ? FRAME_POLICY.ancestors.join(' ') : 'unrestricted') +
+      (FRAME_POLICY.xFrameOptions ? ` (+ X-Frame-Options: ${FRAME_POLICY.xFrameOptions})` : ''),
+  );
+}
+
 app.use(
   helmet({
-    contentSecurityPolicy: IS_PROD ? undefined : false,
-    // The development preview is embedded on another origin; production
-    // keeps Helmet's clickjacking protection unchanged.
-    frameguard: IS_PROD ? { action: 'sameorigin' } : false,
+    contentSecurityPolicy: IS_PROD
+      ? {
+          directives: buildContentSecurityPolicy({
+            ancestors: FRAME_POLICY.ancestors,
+            connectOrigins: [...CSP_CONNECT_ORIGINS, ...CSP_PAYMENT_CONNECT, ...ANALYTICS_CONNECT_ORIGINS],
+            scriptOrigins: [...CSP_SCRIPT_ORIGINS, ...ANALYTICS_SCRIPT_ORIGINS],
+          }),
+        }
+      : false,
+    frameguard: FRAME_POLICY.xFrameOptions ? { action: 'sameorigin' } : false,
     crossOriginEmbedderPolicy: false,
     crossOriginOpenerPolicy: false,
   })
@@ -712,6 +806,9 @@ const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link 
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
 const notificationLimiter = makeLimiter('rl:platform-notification', 60 * 1000, 40, 'Too many notification requests. Please wait a minute and retry.');
 const platformDiagnosticsLimiter = makeLimiter('rl:platform-diagnostics', 60 * 1000, 12, 'Too many diagnostics checks. Please wait a minute and retry.');
+// Direct uploads: a presign + a complete per file, so a handful per minute is
+// already a lot of books. Downloads do not pass through this endpoint.
+const uploadDirectLimiter = makeLimiter('rl:upload-direct', 60 * 1000, 40, 'Too many upload requests. Please wait a minute and retry.');
 // Institute Discovery — public read-only directory (no session needed, so it
 // still gets its own budget instead of riding PUBLIC_BY_DESIGN).
 const directoryLimiter = makeLimiter('rl:dir', 60 * 1000, 60, 'Too many directory requests. Please wait a moment and retry.');
@@ -1911,6 +2008,21 @@ app.get('/api/health', (req: Request, res: Response) => {
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
     correlationId: (req as AuthedRequest).correlationId,
+    // WHICH build is answering. When someone says "the preview is blocked" or
+    // "it still shows the old app", this answers it in one request instead of
+    // opening the Vercel dashboard: Vercel injects these at build time, so a
+    // null commit means the deployment is not on Vercel at all.
+    build: {
+      commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').trim().slice(0, 7) || null,
+      branch: (process.env.VERCEL_GIT_COMMIT_REF || '').trim() || null,
+      vercelEnv: (process.env.VERCEL_ENV || '').trim() || null,
+    },
+    // The framing policy this process actually chose, so "can this be framed?"
+    // is checkable without reading response headers.
+    security: {
+      framing: FRAME_POLICY.reason,
+      frameAncestors: FRAME_POLICY.ancestors,
+    },
     ai: aiProviderStatus(),
     queue: jobQueue.getStats(),
   });
@@ -6046,9 +6158,59 @@ registerInstitutionLinks(app, requireAppAuth, institutionLimiter, getSupabaseRes
 //                client-side flag is cosmetic only.
 // ---------------------------------------------------------------------------
 registerPlatformNotifications(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Teacher classroom records — attendance registers and assignments. Server-only
+// tables; every write re-checks that the caller teaches the batch.
+registerTeacherClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
+// Campus timetable — one row per (batch, day, period). Server-only table; the
+// school is resolved from the caller's profile, never from the body.
+registerInstitutionTimetable(app, requireAppAuth, institutionLimiter, getSupabaseRest);
+// The learner's own classroom — attendance, timetable and homework for a
+// student, and for a parent's linked child. Read-only except the submit/
+// withdraw pair; the learner is always resolved from the session.
+registerLearnerClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Direct (presigned) uploads — the only path that can carry a real textbook
+// past Vercel's 4.5 MB function-body cap. Quota is enforced from a ledger.
+// Where the bytes live: Supabase Storage by default, Backblaze B2 (or any S3)
+// when STORAGE_PROVIDER=b2. Resolved once, at boot, so a half-configured
+// deployment fails loudly here instead of splitting uploads across backends.
+const storageProvider = resolveStorageProvider({
+  env: process.env,
+  getClient: getSupabaseRest,
+  supabaseBucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+});
+if (!storageProvider) {
+  console.error(
+    '[storage] STORAGE_PROVIDER is set but B2_REGION/B2_BUCKET/B2_KEY_ID/B2_APP_KEY are incomplete — uploads will be refused.',
+  );
+} else {
+  // One line, so "which backend and which bucket is live?" is answerable from
+  // the deployment log — the same question /api/storage/quota answers.
+  console.log(`[storage] provider=${storageProvider.kind} bucket=${storageProvider.bucket}`);
+}
+
+registerStorageUpload(app, {
+  requireAppAuth,
+  limiter: uploadDirectLimiter,
+  provider: storageProvider,
+  // Reads can come from an older backend: switching STORAGE_PROVIDER does not
+  // move the files already stored, and a buyer's book must keep opening.
+  providers: {
+    supabase: supabaseStorageProvider(getSupabaseRest, process.env.SUPABASE_STORAGE_BUCKET || 'uploads'),
+    ...(storageProvider?.kind === 'b2' ? { b2: storageProvider } : {}),
+  },
+  getSupabaseRest,
+  bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+  // Whole-bucket ceiling. Unset = no ceiling (a paid bucket). Supabase's free
+  // plan has 1 GB of file storage, so a free deployment should set
+  // STORAGE_BUCKET_LIMIT_MB=950 and let the API say "storage full" in words
+  // instead of letting the storage layer answer 400 with nothing to act on.
+  bucketLimitBytes: Math.max(0, Number(process.env.STORAGE_BUCKET_LIMIT_MB || 0)) * 1024 * 1024,
+});
+// Written answers: a teacher confirms the mark (the AI only suggests it).
+registerGrading(app, { requireAppAuth, limiter: notificationLimiter, getSupabaseRest });
 registerPlatformAdminAudit(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDiagnostics(app, requireAppAuth, platformDiagnosticsLimiter, getSupabaseRest, isPlatformAdminEmail, envValue);
 
@@ -6748,68 +6910,32 @@ app.post('/api/platform-admin/listings/feature', requireAppAuth, institutionLimi
 });
 
 app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
-  try {
-    const supabase = getSupabaseRest();
-    if (!supabase) {
-      return res.status(503).json({
-        ok: false,
-        code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Enrollment sync is not available on this server right now. Please try again later.',
-        ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
-      });
-    }
-
-    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
-    const institutionId = sanitizeString(req.body?.institutionId, 120);
-    const batchId = sanitizeString(req.body?.batchId, 120);
-    if (!studentCode || !institutionId) {
-      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'studentCode and institutionId are required.' });
-    }
-
-    // The caller must be an institution_admin, and may only write its OWN
-    // institution id. Without both checks any signed-in student could park
-    // themselves inside (or out of) any school.
-    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
-    if (!callerId) {
-      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
-    }
-    const { data: callerRow } = await supabase
-      .from('profiles')
-      .select('id,role,institution_id')
-      .eq('id', callerId)
-      .maybeSingle();
-    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
-    if (!caller || caller.role !== 'institution_admin') {
-      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can enrol students.' });
-    }
-    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
-      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only enrol students into your own institution.' });
-    }
-
-    const { data: studentRows } = await supabase
-      .from('profiles')
-      .select('id,role,enrolled_batches')
-      .eq('school_connect_id', studentCode)
-      .limit(1);
-    const student = (studentRows as unknown[] | null)?.[0] as
-      | { id?: string; role?: string; enrolled_batches?: string[] | null }
-      | undefined;
-    if (!student?.id) {
-      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
-    }
-    if (student.role !== 'student') {
-      return res.status(400).json({
-        ok: false,
-        code: 'NOT_A_STUDENT',
-        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
-      });
-    }
-
-    return res.status(409).json({ ok: false, message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.' });
-  } catch (err: unknown) {
-    console.error('[institution-enroll] error:', (err as Error)?.message);
-    res.status(500).json({ ok: false, code: 'ENROLL_FAILED', message: 'Could not complete the enrollment. Please retry.' });
+  // DISABLED — and disabled BEFORE any lookup.
+  //
+  // This route used to resolve the caller, read their profiles row, then look
+  // the target student up by School-Connect ID and answer 404 ("no account
+  // found") or 400 ("belongs to a teacher account") — before finally returning
+  // 409 "Direct enrollment is disabled". Those two answers made a switched-off
+  // endpoint a free oracle: any institution admin could probe arbitrary
+  // SC-… IDs and learn whether an account exists and what role it has.
+  //
+  // Enrolment now happens through the approval flow (an invite the student
+  // accepts, or a join request the office approves), so there is nothing to
+  // look up here. The 409 and its wording are unchanged for honest callers.
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      message: 'Enrollment sync is not available on this server right now. Please try again later.',
+      ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+    });
   }
+  return res.status(409).json({
+    ok: false,
+    code: 'ENROLL_DISABLED',
+    message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.',
+  });
 });
 
 // POST /api/institution/move
@@ -7897,6 +8023,27 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       .select('name,school_connect_id,institution_id').eq('id', userId).maybeSingle();
     if (profileError || !profile) {
       return res.status(503).json({ evaluated: false, code: 'ATTEMPT_SAVE_FAILED', message: 'Your profile could not be loaded. Your answers are kept on this device; please retry.' });
+    }
+    // Attempt policy (migration 20261020110000). `max_attempts` 0 = unlimited,
+    // which is what every paper written before the migration has. A retry of
+    // the SAME sitting must not be refused, so the already-stored id is checked
+    // before the count decides anything.
+    const maxAttemptsRaw = Number((testMeta as any)?.max_attempts);
+    if (Number.isFinite(maxAttemptsRaw) && maxAttemptsRaw > 0) {
+      const { data: mine } = await supabase
+        .from('test_attempts')
+        .select('id')
+        .eq('test_id', testId)
+        .eq('user_id', userId);
+      const rows = Array.isArray(mine) ? mine : [];
+      const alreadyStored = rows.some((row: any) => String(row?.id) === attemptId);
+      if (!alreadyStored && rows.length >= maxAttemptsRaw) {
+        return res.status(409).json({
+          evaluated: false,
+          code: 'ATTEMPTS_EXHAUSTED',
+          message: `This paper allows ${maxAttemptsRaw} attempt${maxAttemptsRaw === 1 ? '' : 's'} — you have already used ${rows.length}.`,
+        });
+      }
     }
     const questionResponses = submittedResponses(qRows, responses, perQuestion);
     const { error: saveError } = await supabase.from('test_attempts').upsert({
@@ -9560,7 +9707,13 @@ This particular question asks about something in the world that can change: give
     return res.json(guard.value as any);
   } catch (err: any) {
     console.error('[AI Chat Error]:', err?.message);
-    // Even if Gemini is unreachable, give a useful, role-aware answer.
+    // WHY the fallback answered goes to the LOG, never to `reply`:
+    // aiUnavailableReason() names provider keys and quotes provider errors, and
+    // apiResponseBody.test.ts pins that no credential name reaches a client.
+    // It used to be computed here and then dropped, so a chat route that threw
+    // left the operator with the exception and nothing about the provider.
+    console.error('[AI Chat Fallback reason]:', aiUnavailableReason().note);
+    // Even if the provider is unreachable, give a useful, role-aware answer.
     const fb = fallbackRoleReply(req.body?.message, {
       role: req.body?.context?.role,
       targetExam: req.body?.context?.targetExam,
@@ -9570,7 +9723,6 @@ This particular question asks about something in the world that can change: give
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    const why = aiUnavailableReason();
     res.json({
       ...fb,
       reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(

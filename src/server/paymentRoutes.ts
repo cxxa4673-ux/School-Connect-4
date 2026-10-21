@@ -363,6 +363,9 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return res.status(403).json({ ok: false, error: 'not_your_order' });
       }
       if (String(order.status || '') === 'paid') {
+        // Retry of an already-confirmed payment: make sure the right exists
+        // (a first attempt may have died between the order write and the grant).
+        await grantEntitlement(url, headers, order);
         return res.json({ ok: true, paymentId, gatewayOrderId: orderId, cloudUpdated: true, status: 'paid' });
       }
       // Kisi aur razorpay order ka payment is order par nahi chipkaya ja sakta.
@@ -457,6 +460,15 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         });
       }
 
+      await grantEntitlement(url, headers, {
+        ...order,
+        id: order.id,
+        buyer_id: order.buyer_id,
+        item_id: order.item_id,
+        item_title: order.item_title,
+        amount_paise: order.amount_paise,
+      });
+
       return res.json({
         ok: true,
         paymentId,
@@ -532,6 +544,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       // apni kamai ka hisaab bhi badal sakta tha. Pehle se paid order par ye
       // call chup-chaap kaamyab maani jati hai (idempotent retry).
       if (String(order.status || '') === 'paid') {
+        await grantEntitlement(url, headers, order);
         return res.json({ ok: true, orderId, status: 'paid' });
       }
       if (order.status !== 'pending' && order.status !== 'created') {
@@ -558,6 +571,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
           status: String(recheck?.[0]?.status || 'unknown'),
         });
       }
+      await grantEntitlement(url, headers, order);
       return res.json({ ok: true, orderId, status: 'paid' });
     },
   );
@@ -679,6 +693,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         }
         return res.status(409).json({ ok: false, error: 'update_failed' });
       }
+      await grantEntitlement(url, headers, match);
       return res.json({ ok: true, orderId, status: 'paid' });
     },
   );
@@ -835,6 +850,52 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     if (!update.ok) return { ok: false };
     const rows = (await update.json().catch(() => [])) as Record<string, unknown>[];
     return Array.isArray(rows) && rows.length > 0 ? { ok: true, rows } : { ok: false };
+  };
+
+  /**
+   * Grant the buyer's ENTITLEMENT the moment an order becomes paid.
+   *
+   * The order records that money moved; the entitlement records what the buyer
+   * may now open. Meri Library reads the entitlement, so without this row a
+   * fresh purchase would only appear on the shelf through the legacy order
+   * fallback — and would lose its title the moment the seller deletes the
+   * listing, which is exactly the promise decision #5 makes.
+   *
+   * `ignore-duplicates` makes this idempotent: two confirmations of the same
+   * order cannot create a second right, and a retried webhook is a no-op.
+   */
+  const grantEntitlement = async (
+    url: string,
+    headers: Record<string, string>,
+    order: Record<string, unknown>,
+  ): Promise<void> => {
+    const buyerId = String(order.buyer_id || order.buyerId || '').trim();
+    const itemId = String(order.item_id || order.itemId || '').trim();
+    if (!buyerId || !itemId) return;
+    const row = {
+      user_id: buyerId,
+      item_id: itemId,
+      order_id: order.id ? String(order.id) : null,
+      item_title: String(order.item_title || order.itemTitle || ''),
+      seller_name: String(order.seller_name || order.sellerName || ''),
+      price_paid: order.amount_paise != null ? String(order.amount_paise) : null,
+      version_pinned: 1,
+    };
+    try {
+      await fetch(`${url}/rest/v1/entitlements`, {
+        method: 'POST',
+        headers: {
+          ...headers,
+          'Content-Type': 'application/json',
+          // A missing table (migration not applied yet) must not fail the
+          // payment confirmation — the legacy order path still grants access.
+          Prefer: 'resolution=ignore-duplicates,return=minimal',
+        },
+        body: JSON.stringify([row]),
+      });
+    } catch {
+      /* best-effort: the paid order remains the source of truth */
+    }
   };
 
   // ------------------------------------------------------------- refund

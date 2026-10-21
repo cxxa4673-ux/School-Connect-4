@@ -43,6 +43,7 @@ import {
 import { buildUpiCheckoutFromNote } from '../../services/payments/adapters/upi';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import { Button } from '../ui/Button';
+import { PurchasedShelf } from './PurchasedShelf';
 import {
   BookOpen,
   Search,
@@ -632,6 +633,10 @@ export const BookStore: React.FC = () => {
           )}
         </section>
       )}
+
+      {/* Purchases whose listing is gone: rendered from entitlements, not from
+          the catalogue, so a deleted listing cannot remove a paid book. */}
+      <PurchasedShelf catalogueIds={marketplaceItems.map((item) => item.id)} />
 
       {/* Cards */}
       {visible.length === 0 ? (

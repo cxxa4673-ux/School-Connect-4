@@ -35,7 +35,14 @@ function fakeRes() {
   return { res, out };
 }
 
-function fakeDb(role = 'student') {
+function fakeDb(
+  role = 'student',
+  opts: {
+    institutionId?: string;
+    /** A syllabus row already stored under the id being written. */
+    existingChapter?: { id: string; institution_id: string | null } | null;
+  } = {},
+) {
   const writes: { table: string; op: string; payload?: any; id?: string }[] = [];
   const from = (table: string) => {
     const builder: any = {
@@ -45,7 +52,12 @@ function fakeDb(role = 'student') {
       limit: () => builder,
       maybeSingle: () =>
         Promise.resolve({
-          data: table === 'profiles' ? { id: 'u1', role } : null,
+          data:
+            table === 'profiles'
+              ? { id: 'u1', role, institution_id: opts.institutionId ?? null }
+              : table === 'syllabus_chapters'
+                ? (opts.existingChapter ?? null)
+                : null,
           error: null,
         }),
       upsert: (payload: any) => {
@@ -70,10 +82,16 @@ function fakeDb(role = 'student') {
 
 async function call(
   body: Record<string, unknown>,
-  opts: { isPlatformAdmin?: boolean; role?: string; email?: string } = {},
+  opts: {
+    isPlatformAdmin?: boolean;
+    role?: string;
+    email?: string;
+    institutionId?: string;
+    existingChapter?: { id: string; institution_id: string | null } | null;
+  } = {},
 ) {
   const { app, routes } = fakeApp();
-  const { db, writes } = fakeDb(opts.role ?? 'student');
+  const { db, writes } = fakeDb(opts.role ?? 'student', opts);
   registerSyllabusAuthoring(app, vi.fn(), vi.fn(), () => db, () => opts.isPlatformAdmin === true);
   const handler = routes.get('POST /api/syllabus/chapters')!;
   const { res, out } = fakeRes();
@@ -181,6 +199,63 @@ describe('POST /api/syllabus/chapters — who may publish', () => {
     expect(out.body.code).toBe('NOT_STAFF');
     expect(out.body.message).toMatch(/teacher|institution admin/i);
     expect(writes).toHaveLength(0);
+  });
+
+  it('stamps the publisher school on the row (never trusts a client field)', async () => {
+    const { out, writes } = await call(
+      { action: 'publish', chapter: { ...chapter, institutionId: 'ins_someone_else' } },
+      { role: 'teacher', institutionId: 'ins_mine' },
+    );
+    expect(out.body.ok).toBe(true);
+    // The payload said `ins_someone_else`; the server writes the caller's own.
+    expect(writes[0].payload.institution_id).toBe('ins_mine');
+  });
+
+  it('writes a NULL owner only for the platform owner', async () => {
+    const { writes } = await call(
+      { action: 'publish', chapter: { ...chapter, institutionId: 'ins_mine' } },
+      { isPlatformAdmin: true, role: 'student', institutionId: 'ins_mine' },
+    );
+    expect(writes[0].payload.institution_id).toBeNull();
+  });
+
+  it("refuses to overwrite another school's chapter", async () => {
+    const { out, writes } = await call(
+      { action: 'publish', chapter },
+      {
+        role: 'teacher',
+        institutionId: 'ins_b',
+        existingChapter: { id: 'ch_bio_cell', institution_id: 'ins_a' },
+      },
+    );
+    expect(out.status).toBe(403);
+    expect(out.body.code).toBe('NOT_YOURS');
+    expect(writes).toHaveLength(0);
+  });
+
+  it('lets a school update its own copy', async () => {
+    const { out } = await call(
+      { action: 'publish', chapter },
+      {
+        role: 'institution_admin',
+        institutionId: 'ins_a',
+        existingChapter: { id: 'ch_bio_cell', institution_id: 'ins_a' },
+      },
+    );
+    expect(out.body.ok).toBe(true);
+  });
+
+  it("refuses to delete another school's chapter", async () => {
+    const { out, writes } = await call(
+      { action: 'remove', id: 'ch_bio_cell' },
+      {
+        role: 'teacher',
+        institutionId: 'ins_b',
+        existingChapter: { id: 'ch_bio_cell', institution_id: 'ins_a' },
+      },
+    );
+    expect(out.status).toBe(403);
+    expect(writes.find((w) => w.op === 'delete')).toBeUndefined();
   });
 
   it('deletes a chapter by id on remove', async () => {

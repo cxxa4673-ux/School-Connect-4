@@ -35,6 +35,46 @@ The app auto-detects its mode. **Never hardcode env reads in a component.**
 - Passwords are never stored in localStorage.
 - `.env` and all variants are git-ignored. Only `.env.example` is committed.
 
+## Schema compatibility (v1 must keep working) — MUST follow
+
+This repository ships **frozen release tags** (`v1.0.0`, `v2.0.0`, … — see
+`docs/VERSIONING.md`). Rolling the code back is instant (`git checkout v1.0.0`,
+or "Promote to Production" on the host) — but the **database is shared**, so an
+old build must keep working against the newest schema. That is only true if
+every migration is additive.
+
+**The rule: `v2` may ADD. `v2` may never SUBTRACT, RENAME or NARROW.**
+
+| Never in a migration | Why rolling back breaks |
+|---|---|
+| `DROP TABLE`, `TRUNCATE`, unscoped `DELETE FROM` | the rows v1 reads are gone |
+| `DROP COLUMN` | v1 still `SELECT`s/`INSERT`s it → PostgREST 400 on every call that names it |
+| `ALTER COLUMN … TYPE` / `SET NOT NULL` | rewrites values, or rejects rows v1 already leaves null |
+| `RENAME TO` / `RENAME COLUMN` | v1 asks for the old name |
+| `DROP SCHEMA/TYPE/DOMAIN/EXTENSION` | objects v1 depends on disappear |
+
+Allowed, and how to change a shape instead: **add** a new nullable (or
+`DEFAULT`ed) column and write both; **add** a new table and start reading it
+when the old one is retired; `DROP POLICY/INDEX/VIEW/FUNCTION IF EXISTS` + the
+matching `CREATE` (idempotent re-declare, used everywhere in this repo).
+A `CHECK` constraint or a `NOT NULL` on existing data is legal but must be
+backfilled first — it can reject rows the old build still writes.
+
+**This is enforced, not remembered:**
+`npm run check:additive` (also the last step of `npm run check:schema`) scans
+`supabase/migrations/**`, and `src/lib/__tests__/additiveMigrations.test.ts` pins
+it. Pre-existing exceptions live in `scripts/additive-sql-baseline.json`, each
+with a written reason, under a ratchet that only lets the list shrink.
+
+- **Never edit `scripts/additive-sql-baseline.json` to silence the gate.** If a
+  new migration trips it, the migration is wrong — rewrite it additively.
+- Need a genuinely destructive change? Don't ship it against a live tag. It
+  waits for a release where the old tag is retired (documented in
+  `docs/VERSIONING.md`), and lands as its own reviewed migration.
+- A new migration still needs its `dashboard_setup.sql` `-- FILE:` block and
+  `npm run sync:setup-sql` (see "Where to add code"); the additive rule applies
+  to both copies.
+
 ## Commands
 
 ```
@@ -166,6 +206,8 @@ See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, `docs/SYLLABUS_MULTI_EXAM_
 ## Mandatory instruction for every AI coding agent
 
 Any AI that writes or edits code in this repository MUST treat the 16-phase workflow as a required engineering process, not optional advice. Before editing, inspect the relevant architecture, contracts, roles, services, schema, security rules, and tests. Implement the smallest complete change, preserve existing behavior and public contracts, and do not rewrite working code without a concrete requirement. After editing, run the relevant tests, type-check, build, security/schema checks, and a clean diff review. Add regression coverage for changed behavior, report every skipped or environment-blocked check honestly, and never claim a line-by-line review or production verification that was not actually performed. Never expose secrets, bypass service boundaries, weaken permissions/RLS, force dependency updates, or leave unrelated/generated changes in the diff.
+
+**Migrations are additive — always.** `v1` stays deployable against the same database (see "Schema compatibility" above). Never drop, rename or narrow anything a released tag reads, and never move `scripts/additive-sql-baseline.json` to make the gate pass.
 
 ---
 

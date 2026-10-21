@@ -35,6 +35,69 @@ const ts = require('typescript');
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const BUDGET_FILE = path.join(ROOT, 'scripts', 'button-budget.json');
+/**
+ * The repo now has TWO button vocabularies, and both are closed:
+ *   • the React primitives (`Button`, `Chip`) — Tailwind/purple-era screens;
+ *   • the Gradebook template's own classes — `.btn`, `.seg-btn`, `.side-link`,
+ *     `.stat-btn`, `.link-more`, `.dropdown-item`, … — used by the teacher and
+ *     student portals, which render plain <button> on purpose so the scoped
+ *     template stylesheet owns the look.
+ * A raw <button> is therefore allowed only when it visibly belongs to the
+ * template vocabulary. Anything else still fails this guard.
+ */
+const TEMPLATE_BUTTON_CLASSES = [
+  'btn',
+  'seg-btn',
+  'side-link',
+  'side-legal-link',
+  'side-profile-edit',
+  'stat-btn',
+  'link-more',
+  'link-btn',
+  // The class name itself is the link in classes.html; the sheet styles
+  // `.class-title-link` right beside it.
+  'class-title-link',
+  'reg-chip',
+  // A template tone chip used as a hit target (chapter library material,
+  // filter pills). The tone class carries the whole look.
+  'chip',
+  'dropdown-item',
+  'icon-btn',
+  'avatar-btn',
+  'theme-toggle',
+  'exam-switch-btn',
+  'streak-chip',
+  'goal-row',
+  'class-action',
+  // A whole card is the hit target (institute directory, class pickers).
+  'class-card',
+  // The study flashcard: the card IS the surface, so it owns its own class.
+  'flip-card',
+  // An uploaded map is the hit target: the whole image opens the zoom view.
+  'card-media',
+  // The lesson-plan board's own footer controls (plans.html): "Edit" inside a
+  // plan card and the dashed "Add plan" that closes each day column. Both are
+  // template vocabulary — `.gb-portal .plan-edit` / `.plan-add` in
+  // teacherPortal.css own their whole look, the same way `side-profile-edit`
+  // does — and the per-file budget already counts them as raw buttons.
+  'plan-edit',
+  'plan-add',
+  'brand',
+  'gb-',
+  // The campus console's template (Registrar) names its own hit targets the
+  // same way the faculty sheet does: a prefix plus a handful of one-off
+  // controls whose class IS the whole look (`.pager-btn`, `.th-sort`, a
+  // notification row, a timetable cell).
+  'inst-',
+  'pager-btn',
+  'th-sort',
+  'user-btn',
+  'notif',
+  'tt-cell-edit',
+  'tt-day-btn',
+  'sidebar-close',
+];
+
 const SHARED_BUTTON_HOSTS = new Set([
   'src/components/ui/Button.tsx',
   'src/components/ui/Chip.tsx',
@@ -104,7 +167,16 @@ export function directButtonControls(absPath) {
         ts.isIdentifier(name.expression) &&
         name.expression.text === 'motion' &&
         name.name.text === 'button';
-      if (isNative || isAnimated || isMotionButton) {
+      // A template-vocabulary button has the design system in its class list.
+      const classAttr = opening.attributes?.properties?.find(
+        (attr) =>
+          ts.isJsxAttribute(attr) &&
+          ts.isIdentifier(attr.name) &&
+          attr.name.text === 'className',
+      );
+      const classText = classAttr && classAttr.initializer ? classAttr.initializer.getText(file) : '';
+      const usesTemplateVocabulary = TEMPLATE_BUTTON_CLASSES.some((cls) => classText.includes(cls));
+      if ((isNative && !usesTemplateVocabulary) || isAnimated || isMotionButton) {
         out.push({
           line: file.getLineAndCharacterOfPosition(node.getStart(file)).line + 1,
           control: isNative ? 'button' : isAnimated ? 'AnimatedButton' : 'motion.button',

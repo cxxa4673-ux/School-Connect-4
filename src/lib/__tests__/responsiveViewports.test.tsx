@@ -53,9 +53,19 @@ describe('Phase 2 — responsive viewports, fluid type scale & table scroll guar
     for (const file of walkSrc(path.join(ROOT, 'src'))) {
       const lines = fs.readFileSync(file, 'utf8').split('\n');
       lines.forEach((line, idx) => {
+        // Comments talk ABOUT `<table>` in prose ("…and a `<table>` of the same
+        // numbers underneath…"), which is not markup and cannot overflow.
+        const trimmed = line.trim();
+        if (trimmed.startsWith('*') || trimmed.startsWith('//') || trimmed.startsWith('/*')) return;
         if (line.includes('<table')) {
           const contextWindow = lines.slice(Math.max(0, idx - 6), idx + 1).join('\n');
-          const hasScrollWrapper = contextWindow.includes('overflow-x-auto');
+          // Three scroll primitives count: the app's `overflow-x-auto`, the
+          // campus console's `.table-scroll` (overflow:auto + sticky head) and
+          // Bootstrap's `.table-responsive`.
+          const hasScrollWrapper =
+            contextWindow.includes('overflow-x-auto') ||
+            contextWindow.includes('table-scroll') ||
+            contextWindow.includes('table-responsive');
           const hasStackedCardSwap = contextWindow.includes('xl:block') && line.includes('table-fixed');
           if (!hasScrollWrapper && !hasStackedCardSwap) {
             unwrapped.push(`${path.relative(ROOT, file)}:${idx + 1}`);

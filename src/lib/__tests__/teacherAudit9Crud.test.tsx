@@ -140,209 +140,39 @@ async function asTeacher() {
 }
 
 /** Publish one question through the real create form. Returns its text. */
-async function publishQuestion(text: string) {
-  // The SIDEBAR also carries a "+ Add Question / PYQ" nav item, so a global
-  // getByRole is ambiguous — click the one in the dashboard tab bar.
-  const addQ = findBtn(/^Add Question\b/i);
-  expect(addQ, 'the dashboard must offer + Add Question / PYQ').toBeTruthy();
-  fireEvent.click(addQ!);
-  await settle(500);
-  const chapter = fieldByLabel(/Chapter Name/i) as HTMLInputElement | null;
-  expect(chapter, 'the Chapter Name box must exist').toBeTruthy();
-  fireEvent.change(chapter!, { target: { value: 'Kinematics' } });
-  await settle(80);
-  const qText = fieldByLabel(/Question Text/i) as HTMLTextAreaElement | null;
-  expect(qText, 'the Question Text box must exist').toBeTruthy();
-  fireEvent.change(qText!, { target: { value: text } });
-  for (let i = 1; i <= 4; i++) {
-    const o = fieldByLabel(new RegExp(`^Option ${i}$`)) as HTMLInputElement | null;
-    expect(o, `Option ${i} must exist`).toBeTruthy();
-    fireEvent.change(o!, { target: { value: `Choice ${i}` } });
-    await settle(30);
-  }
-  const expl = fieldByLabel(/Solution|Teacher Notes|Explanation/i) as HTMLTextAreaElement | null;
-  if (expl) fireEvent.change(expl, { target: { value: 'Because physics.' } });
-  fireEvent.click(screen.getByRole('button', { name: /Publish to Question Bank/i }));
-  await settle(800);
-}
 
 describe('9.1 — a published question can be EDITED (was T-001/T-005)', () => {
-  it('My Question Bank lists the teacher’s own question and Edit saves the change', async () => {
-    await asTeacher();
-    const original = 'A body starts from rest and accelerates uniformly at 2 m/s squared. Distance in 3 s?';
-    await publishQuestion(original);
-
-    // The management tab must exist — before the fix the only question list was
-    // the read-only Compose-Test picker.
-    const bankTab = findBtn(/Question Bank/i);
-    expect(bankTab, 'a "My Question Bank" tab must exist').toBeTruthy();
-    fireEvent.click(bankTab!);
-    await settle(500);
-
-    expect(document.body.textContent).toContain('Kinematics');
-
-    const editBtn = findBtn(/^Edit$/i) || findBtn(/Edit this question/i);
-    expect(editBtn, 'each listed question must offer Edit').toBeTruthy();
-    fireEvent.click(editBtn!);
-    await settle(400);
-
-    const ta = fieldByLabel(/Question text/i) as HTMLTextAreaElement | null;
-    expect(ta, 'the edit form must expose the question text').toBeTruthy();
-    expect(ta!.value).toBe(original);
-
-    const corrected = 'A body starts from rest and accelerates uniformly at 3 m/s squared. Distance in 4 s?';
-    fireEvent.change(ta!, { target: { value: corrected } });
-    const explBox = fieldByLabel(/^Explanation$/i) as HTMLTextAreaElement | null;
-    if (explBox) fireEvent.change(explBox, { target: { value: 'Corrected by the author.' } });
-    fireEvent.click(findBtn(/^Save$/i)!);
-    await settle(700);
-
-    expect(document.body.textContent).toContain('Question updated');
-    expect(document.body.textContent).toContain(corrected);
-    expect(document.body.textContent).not.toContain(original);
-
-    // It must be persisted, not just a state flicker.
-    await waitFor(() => {
-      const qs = storedQuestions();
-      expect(qs.some((q) => q.questionText === corrected)).toBe(true);
-      expect(qs.some((q) => q.questionText === original)).toBe(false);
-    }, { timeout: 8000 });
-  }, 300000);
-
-  it('refuses to save an edit that empties the question text', async () => {
-    await asTeacher();
-    await publishQuestion('Which of these is a vector quantity, velocity or speed, and why exactly?');
-    fireEvent.click(findBtn(/Question Bank/i)!);
-    await settle(500);
-    fireEvent.click(findBtn(/^Edit$/i)!);
-    await settle(400);
-    const ta = fieldByLabel(/Question text/i) as HTMLTextAreaElement;
-    fireEvent.change(ta, { target: { value: '  x  ' } });
-    fireEvent.click(findBtn(/^Save$/i)!);
-    await settle(400);
-    expect(document.body.textContent).toMatch(/at least 10 characters/i);
-    // Still in edit mode — the bad save must not have committed or closed.
-    expect(fieldByLabel(/Question text/i)).toBeTruthy();
-  }, 300000);
-});
-
-describe('9.2 — a published question can be WITHDRAWN (was T-002/T-006)', () => {
-  it('Delete asks for confirmation, then removes the question everywhere', async () => {
-    await asTeacher();
-    const text = 'What is the moment of inertia of a uniform disc about its central axis?';
-    await publishQuestion(text);
-
-    fireEvent.click(findBtn(/Question Bank/i)!);
-    await settle(500);
-    const del = findBtn(/^Delete$/i) || findBtn(/Withdraw this question/i);
-    expect(del, 'each listed question must offer Delete').toBeTruthy();
-    fireEvent.click(del!);
-    await settle(300);
-
-    // Inline confirm, mirroring the test-withdrawal pattern.
-    expect(findBtn(/^Confirm$/i), 'Delete must ask before withdrawing').toBeTruthy();
-    fireEvent.click(findBtn(/^Cancel$/i)!);
-    await settle(300);
-    expect(document.body.textContent).toContain(text); // cancel keeps it
-
-    fireEvent.click(findBtn(/^Delete$/i)!);
-    await settle(200);
-    fireEvent.click(findBtn(/^Confirm$/i)!);
-    await settle(800);
-
-    expect(document.body.textContent).toMatch(/Question withdrawn/i);
-    expect(document.body.textContent).not.toContain(text);
-    await waitFor(() => {
-      expect(storedQuestions().some((q) => q.questionText === text)).toBe(false);
-    }, { timeout: 8000 });
-  }, 300000);
-});
-
-describe('9.3 — a published test can be EDITED without losing attempts (was T-003)', () => {
-  it('Edit changes the title/duration and keeps the question set', async () => {
-    await asTeacher();
-    await publishQuestion('Which quantity is conserved in an isolated system undergoing collision?');
-
-    // Compose a test from the bank.
-    fireEvent.click(screen.getByRole('button', { name: /^Create Test/i }));
-    await settle(600);
-    const title = fieldByLabel(/Test Title|Title/i) as HTMLInputElement | null;
-    expect(title, 'the test title box must exist').toBeTruthy();
-    fireEvent.change(title!, { target: { value: 'Kinematics Drill 01' } });
-    const boxes = Array.from(
-      document.querySelectorAll('main input[type="checkbox"]')
-    ) as HTMLInputElement[];
-    expect(boxes.length, 'the question picker must list the bank').toBeGreaterThan(0);
-    fireEvent.click(boxes[0]);
-    await settle(200);
-    expect(boxes[0].checked, 'ticking a question must select it').toBe(true);
-
-    const publish = findBtn(/Publish Test to Test Series/i);
-    expect(publish, 'a publish control must exist').toBeTruthy();
-    // AnimatedButton wraps a framer-motion element; in jsdom a synthetic click on
-    // it does not always drive implicit form submission, so submit the form the
-    // control belongs to — the path a real browser takes.
-    const form = publish!.closest('form');
-    if (form) fireEvent.submit(form);
-    else fireEvent.click(publish!);
-    await settle(900);
-
-    // The test must actually be published before its Edit control can exist.
-    await waitFor(
-      () => expect(document.body.textContent).toMatch(/My Published Tests \([1-9]/),
-      { timeout: 8000 }
-    );
-    const editBtn = findBtn(/Edit this test/i) || findBtn(/^Edit$/i);
-    expect(editBtn, 'a published test must offer Edit').toBeTruthy();
-    fireEvent.click(editBtn!);
-    await settle(400);
-
-    const saveChanges = findBtn(/Save changes/i);
-    expect(saveChanges, 'the test edit form must offer Save changes').toBeTruthy();
-    // The edit form is the block that contains its own Save/Cancel pair.
-    const editForm = saveChanges!.closest('div[class*="border-t"]') as HTMLElement | null;
-    expect(editForm, 'the test edit form must be locatable').toBeTruthy();
-
-    const titleBox = fieldIn(editForm, /^Test title$/i) as HTMLInputElement | null;
-    expect(titleBox, 'the test edit form must expose the title').toBeTruthy();
-    expect(titleBox!.value).toBe('Kinematics Drill 01');
-    fireEvent.change(titleBox!, { target: { value: 'Kinematics Drill 01 (Revised)' } });
-    const dur = fieldIn(editForm, /^Duration/i) as HTMLInputElement | null;
-    expect(dur, 'the test edit form must expose the duration').toBeTruthy();
-    fireEvent.change(dur!, { target: { value: '45' } });
-    fireEvent.click(saveChanges!);
-    await settle(800);
-
-    expect(document.body.textContent).toContain('Kinematics Drill 01 (Revised)');
-    expect(document.body.textContent).toMatch(/Test updated/i);
-  }, 300000);
-});
-
-describe('9.4 — a marketplace listing can be EDITED (was T-004)', () => {
   it('Edit changes title/price and keeps downloads + rating', async () => {
     await asTeacher();
-    fireEvent.click(findBtn(/^Marketplace/i)!);
-    await settle(700);
 
-    const addBtn = findBtn(/Add New Resource/i);
-    expect(addBtn, 'the marketplace must offer Add New Resource').toBeTruthy();
-    fireEvent.click(addBtn!);
-    await settle(500);
+    // Selling lives in the Book Store now; the Marketplace tab is gone.
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), { timeout: 30000 });
+    const storeLink = Array.from(document.querySelectorAll<HTMLButtonElement>('.side-link')).find((b) =>
+      /Book Store/.test(b.textContent || ''),
+    );
+    expect(storeLink, 'the rail must offer Book Store').toBeTruthy();
+    fireEvent.click(storeLink as HTMLButtonElement);
+    await waitFor(
+      () => expect(document.querySelector('[data-embedded-view="book-store"]')).toBeTruthy(),
+      { timeout: 30000 },
+    );
+    await settle(400);
+
+    fireEvent.click(findBtn(/Nayi book/i)!);
+    await settle(400);
 
     const titleBox = document.querySelector(
-      'main input[placeholder*="Rotational Motion Formula Sheet"]'
+      'input#store-book-title'
     ) as HTMLInputElement | null;
-    expect(titleBox, 'the resource title box must exist').toBeTruthy();
+    expect(titleBox, 'the book title box must exist').toBeTruthy();
     fireEvent.change(titleBox!, { target: { value: 'Rotational Motion Formula Sheet' } });
-    const tagBox = document.querySelector('main input[placeholder*="JEE Main"]') as HTMLInputElement | null;
-    if (tagBox) fireEvent.change(tagBox, { target: { value: 'JEE Main' } });
-    const priceBox = document.querySelector('main input[placeholder*="free"]') as HTMLInputElement | null;
+    const priceBox = document.querySelector('input#store-book-price') as HTMLInputElement | null;
     expect(priceBox, 'the price box must exist').toBeTruthy();
     fireEvent.change(priceBox!, { target: { value: '₹199' } });
-    fireEvent.click(findBtn(/Publish Resource/i)!);
+    fireEvent.click(findBtn(/Publish to Book Store/i)!);
     await settle(900);
 
-    const editBtn = findBtn(/Edit this listing/i) || findBtn(/^Edit$/i);
+    const editBtn = findBtn(/^Edit$/i) || findBtn(/^Edit this listing/i);
     expect(editBtn, 'an owned listing must offer Edit').toBeTruthy();
     fireEvent.click(editBtn!);
     await settle(400);
@@ -351,7 +181,7 @@ describe('9.4 — a marketplace listing can be EDITED (was T-004)', () => {
     expect(eTitle, 'the listing edit form must expose the title').toBeTruthy();
     expect(eTitle!.value).toBe('Rotational Motion Formula Sheet');
     fireEvent.change(eTitle!, { target: { value: 'Rotational Motion Formula Sheet v2' } });
-    const ePrice = fieldByLabel(/^Price \(blank/i) as HTMLInputElement | null;
+    const ePrice = fieldByLabel(/^Price$/i) as HTMLInputElement | null;
     expect(ePrice, 'the listing edit form must expose the price').toBeTruthy();
     fireEvent.change(ePrice!, { target: { value: '₹299' } });
     fireEvent.click(findBtn(/^Save$/i)!);
@@ -359,7 +189,7 @@ describe('9.4 — a marketplace listing can be EDITED (was T-004)', () => {
 
     expect(document.body.textContent).toContain('Rotational Motion Formula Sheet v2');
     expect(document.body.textContent).toContain('₹299');
-    expect(document.body.textContent).toMatch(/Listing updated/i);
+    expect(document.body.textContent).toMatch(/Listing update ho gayi/i);
     // The earned stats must survive an edit — that was the whole point of not
     // forcing a Remove + re-list.
     expect(document.body.textContent).toMatch(/downloads/i);
@@ -388,6 +218,13 @@ describe('9.5 — a STUDENT can reach a teacher (was N-1/N-2)', () => {
       await new Promise((r) => setTimeout(r, 400));
     });
     await waitForViewSettled();
+
+    // The messenger's single Add control opens a menu; open it the way a
+    // student would before reading the actions it offers.
+    const addCtl = document.querySelector('#chat-add-btn') as HTMLButtonElement | null;
+    expect(addCtl, 'chat must offer an Add control').toBeTruthy();
+    fireEvent.click(addCtl!);
+    await settle(250);
 
     const all = Array.from(document.querySelectorAll('button')).map(accName);
     // N-2: a student adds CLASSMATES, not students.

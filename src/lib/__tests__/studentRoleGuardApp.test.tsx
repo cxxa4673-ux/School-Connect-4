@@ -104,7 +104,9 @@ describe('the URL cannot outrun the role', () => {
 
     await goToView('institution-students' as never);
     await settle(1500);
-    expect(text()).toMatch(/Invite a student/i);
+    // The Registrar console calls the action "Enrol a student"; "Invite" is the
+    // older dashboard's label for the same flow and stays accepted here.
+    expect(text()).toMatch(/Enrol a student|Invite a student/i);
     expect(screen.queryByText(/This screen is for/i)).toBeNull();
   }, 180000);
 });

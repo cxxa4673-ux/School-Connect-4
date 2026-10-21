@@ -75,6 +75,7 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, wrap = false, clas
       whileHover={reduceMotion ? undefined : { scale: 1.015 }}
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}
       transition={buttonSpring}
+      data-chip={selected ? 'selected' : 'default'}
       className={[baseClasses, selected ? SELECTED_CLASSES : UNSELECTED_CLASSES, className, wrapClasses]
         .filter(Boolean)
         .join(' ')}

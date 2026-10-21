@@ -5,7 +5,8 @@ import { ncertChaptersFor } from '../../data/ncertBooks';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
-import { uploadBookFile, uploadChatFile, MAX_BOOK_BYTES } from '../../services/uploadService';
+import { uploadBookFile, uploadChatFile } from '../../services/uploadService';
+import { StorageAllowance } from './StorageAllowance';
 import {
   contentUrlFor,
   saveItemContent,
@@ -457,7 +458,7 @@ export const LibraryManage: React.FC<{
           Meri bikri / earning ↗
         </Button>
         <span className="text-xs text-slate-500">
-            {isMap ? 'Image ya PDF' : 'PDF'}, max {Math.round(MAX_BOOK_BYTES / (1024 * 1024))}MB
+            {isMap ? 'Image ya PDF' : 'PDF'} · <StorageAllowance />
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>

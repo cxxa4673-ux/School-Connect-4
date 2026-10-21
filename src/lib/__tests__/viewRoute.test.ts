@@ -5,6 +5,7 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import {
   ALL_APP_VIEWS,
   VIEW_PARAM,
+  canUserAccessView,
   isAppView,
   viewFromUrl,
   syncViewToUrl,
@@ -117,5 +118,43 @@ describe('syncViewToUrl', () => {
     window.history.back();
     await nextPop();
     expect(viewFromUrl()).toBe('dashboard');
+  });
+});
+
+describe('teacher scope — a school teacher is not a JEE/NEET candidate', () => {
+  const teacher = { role: 'teacher' } as never;
+
+  it('refuses the learner PYQ bank (and with it the "attempt this paper" flow)', () => {
+    expect(canUserAccessView(teacher, 'pyq' as never)).toBe(false);
+  });
+
+  it('keeps every screen the desk actually uses', () => {
+    // Classroom tests + the syllabus tracker are the two the role exists for.
+    for (const view of ['test-series', 'syllabus', 'cbt-engine', 'cbt-live'] as const) {
+      expect(canUserAccessView(teacher, view as never), view).toBe(true);
+    }
+    // The desk's own screens.
+    for (const view of [
+      'teacher-portal',
+      'teacher-batches',
+      'teacher-create-question',
+      'teacher-create-test',
+      'teacher-doubts',
+      'teacher-marketplace',
+    ] as const) {
+      expect(canUserAccessView(teacher, view as never), view).toBe(true);
+    }
+    // Publishing + community, which the desk's rail opens.
+    for (const view of [
+      'ncert', 'book-store', 'seller-panel',
+      'study-groups', 'forum', 'ai-tools', 'institutes',
+    ] as const) {
+      expect(canUserAccessView(teacher, view as never), view).toBe(true);
+    }
+  });
+
+  it('did not widen anyone else while narrowing the teacher', () => {
+    expect(canUserAccessView({ role: 'student', enrolledExams: ['JEE Main'] } as never, 'pyq' as never)).toBe(true);
+    expect(canUserAccessView({ role: 'institution_admin' } as never, 'pyq' as never)).toBe(true);
   });
 });

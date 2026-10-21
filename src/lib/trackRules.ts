@@ -187,10 +187,12 @@ export const seesPYQ = (
   u.role === 'institution_admin'
     ? true
     : u.role === 'teacher'
-      // A teacher could always AUTHOR a PYQ but could never read the bank —
-      // that was a gap, not a policy. Teachers publish papers, so they need to
-      // see the previous years' ones too.
-      ? true
+      // NO. A teacher's learners are their own school batches; the previous
+      // years' bank is the independent candidate's grind (JEE Main / NEET),
+      // and it opens on "attempt this paper". A faculty member still authors
+      // previous-year questions from the composer — that is a different screen
+      // from this bank, and it stays.
+      ? false
       : u.role === 'student'
         ? // The prep track is the only thing that opens PYQ. `[]` = school-only,
           // and Class 1–8 is school-only by construction (prepExamsFor).

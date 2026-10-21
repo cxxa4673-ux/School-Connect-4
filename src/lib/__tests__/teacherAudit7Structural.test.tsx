@@ -458,10 +458,14 @@ describe('Teacher account — Phase 7: definitive structural checks', () => {
     // sidebar item, so the tour follows the new rail. That item was renamed to
     // "Dashboard" in the same pass — this lookup is by visible label, so it has
     // to track the label, and it fails loudly (not silently) when it drifts.
+    // Order matters: Chat is the only one of these that leaves the desk's own
+    // rail for the shared chrome, so it goes last — otherwise every later
+    // lookup would be searching a sidebar that is no longer on screen.
     const order: Array<[RegExp, string]> = [
-      [/^Dashboard/, 'teacher-portal'], [/^Chat$/, 'doubt-chat'],
-      [/^Student Syllabus Mastery Matrix/, 'syllabus'], [/^Classroom Tests/, 'test-series'],
+      [/^Dashboard/, 'teacher-portal'],
+      [/^Syllabus tracker/, 'syllabus'], [/^CBT Studio/, 'create-test'],
       [/^AI Tools/, 'ai-tools'], [/^Discussion Forum/, 'forum'],
+      [/^Chat$/, 'doubt-chat'],
     ];
     const stalls: string[] = [];
     for (const [re, name] of order) {
