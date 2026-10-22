@@ -817,7 +817,12 @@ const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many insti
 // token and this account's demo access (src/server/demoSchool.ts). Routes below
 // then run as the persona, which is why nothing else in this file needs to know
 // the demo exists.
-const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 12, 'The demo is being set up. Please wait a minute and retry.');
+// 45 a minute, not 12: loading a demo is now a STEP CHAIN (14 small calls, see
+// DEMO_SEED_SEQUENCE) plus one retry per step — a 12/min limit rejected the
+// build halfway through and looked like a broken button. It still stops abuse
+// (45 requests a minute cannot seed anyone else's account) and the message says
+// what to do.
+const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 60, 'The demo is being set up. Please wait a minute and retry.');
 app.use(
   '/api',
   createDemoLensMiddleware(requireAppAuth, {

@@ -27,6 +27,7 @@ const NO_DEMO: DemoUiState = {
   activeLens: null,
   loading: false,
   error: '',
+  progress: '',
   ownerId: '',
   ownerEmail: '',
 };
@@ -116,10 +117,16 @@ export const DemoSchoolCard: React.FC = () => {
         <p className="mt-2 flex items-start gap-1.5 text-xs leading-snug text-amber-200">
           <TriangleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
           <span>
-            {/* Naming the stage is the difference between "kuch toot gaya" and
-                "the register did not load". */}
-            {demo.dataset.failures.map((failure) => failure.stage).slice(0, 4).join(', ')} did not load — Remove
-            and retry.
+            {/* The stage AND the server's own message. A bare stage name is how
+                "profiles did not load" sat on screen with no way to tell why. */}
+            {demo.dataset.failures
+              .slice(0, 2)
+              .map((failure) =>
+                failure.message ? `${failure.stage}: ${failure.message}` : `${failure.stage} did not load`
+              )
+              .join(' · ')}
+            {' — '}
+            tap Load demo school to retry just that part.
           </span>
         </p>
       )}
@@ -150,7 +157,7 @@ export const DemoSchoolCard: React.FC = () => {
       )}
 
       <div className="mt-2 flex gap-1.5">
-        {!demo.dataset ? (
+        {!demo.dataset || demo.dataset.ready === false ? (
           <Button variant="primary" fullWidth onClick={() => void onLoad()} loading={loading} disabled={loading}>
             {loading
               ? 'Building the school…'
@@ -175,7 +182,9 @@ export const DemoSchoolCard: React.FC = () => {
       </div>
 
       <p aria-live="polite" className="mt-1.5 text-xs leading-snug text-slate-400">
-        {note || demo.error || (loading && !demo.dataset ? 'Writing the roster, register and timetable…' : '')}
+        {note ||
+          demo.error ||
+          (loading ? demo.progress || 'Writing the roster, register and timetable…' : '')}
       </p>
     </section>
   );

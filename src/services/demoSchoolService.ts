@@ -16,6 +16,10 @@ export interface DemoDatasetSummary {
   institutionCode: string;
   schoolName: string;
   counts: Record<string, number>;
+  /** Stage -> rows written. The resume point after a dropped connection. */
+  stages?: Record<string, number>;
+  /** The school is complete (every stage recorded). */
+  ready?: boolean;
   failures: Array<{ stage: string; message: string }>;
   createdAt: string;
 }
@@ -167,4 +171,137 @@ export async function fetchDemoPersona(
   } catch {
     return { ok: false, code: 'NETWORK', message: 'Could not reach the server. Try again.' };
   }
+}
+
+/* -------------------------------------------------------------------------- */
+/* The step chain                                                              */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * The steps the server accepts, in order. MUST match
+ * `DEMO_SEED_SEQUENCE` in `src/server/demoSchool.ts` (a test compares them).
+ *
+ * WHY STEPS: a demo is ~5,000 rows. Sending it as one request made the button
+ * depend on one serverless invocation finishing in time — it did not, at 30 s
+ * and again at 55 s. Each step here is small (the biggest is the register), so
+ * no single call can come close to a deadline, and every step is recorded in the
+ * ledger: a dropped connection or a closed tab resumes instead of restarting.
+ */
+export const DEMO_SEED_STEPS = [
+  'prepare',
+  'profiles',
+  'institution',
+  'timetable',
+  'assignments',
+  'tests',
+  'channels',
+  'audit',
+  'attendance',
+  'submissions',
+  'marks',
+  'attempts',
+  'messages',
+  'finish',
+] as const;
+
+export interface DemoStepResult {
+  ok: boolean;
+  stage: string;
+  index: number;
+  total: number;
+  written: number;
+  ready?: boolean;
+  code?: string;
+  message?: string;
+  migrationMissing?: boolean;
+  failures: Array<{ stage: string; message: string }>;
+}
+
+export async function seedDemoStep(stage: string, schoolName?: string): Promise<DemoStepResult> {
+  const res = await authorizedFetch('/api/demo/seed/step', {
+    method: 'POST',
+    body: JSON.stringify({ stage, schoolName: schoolName || '' }),
+  });
+  const body = await json<DemoStepResult>(res);
+  return {
+    ok: Boolean(body.ok && res.ok),
+    stage,
+    index: Number(body.index || 0),
+    total: Number(body.total || DEMO_SEED_STEPS.length),
+    written: Number(body.written || 0),
+    ready: Boolean(body.ready),
+    code: body.code,
+    message: body.message,
+    migrationMissing: Boolean(body.migrationMissing),
+    failures: Array.isArray(body.failures) ? body.failures : [],
+  };
+}
+
+/** Which steps this account already has recorded (from `/api/demo/status`). */
+export async function fetchSeedProgress(): Promise<{ stages: Record<string, number>; ready: boolean }> {
+  const status = await fetchDemoStatus();
+  const dataset = status.dataset as (DemoDatasetSummary & { stages?: Record<string, number>; ready?: boolean }) | null;
+  return { stages: dataset?.stages || {}, ready: Boolean(dataset?.ready) };
+}
+
+export interface RunSeedResult {
+  ok: boolean;
+  message?: string;
+  failures: Array<{ stage: string; message: string }>;
+  /** The step that stopped the run, when one did. */
+  failedStage?: string;
+  migrationMissing?: boolean;
+}
+
+/**
+ * Walk the whole chain, resuming from whatever the ledger already holds.
+ *
+ * A failed step is retried ONCE after a short pause (a cold Postgres connection
+ * or a rate limiter needs a breath); if it still fails the run stops and reports
+ * that step with the server's own message — never a generic "try again".
+ */
+export async function runDemoSeed(opts: {
+  schoolName?: string;
+  onProgress?: (done: number, total: number, stage: string) => void;
+  skip?: Record<string, number>;
+  /** Stop after this many consecutive failures (default 1). */
+  maxFailures?: number;
+} = {}): Promise<RunSeedResult> {
+  const { schoolName = '', onProgress, skip = {}, maxFailures = 1 } = opts;
+  const total = DEMO_SEED_STEPS.length;
+  const failures: Array<{ stage: string; message: string }> = [];
+  let done = 0;
+
+  for (const stage of DEMO_SEED_STEPS) {
+    // A data stage already in the ledger is skipped; `prepare` and `finish`
+    // always run (prepare is idempotent, finish verifies).
+    if (stage !== 'prepare' && stage !== 'finish' && (skip[stage] || 0) > 0) {
+      done += 1;
+      onProgress?.(done, total, stage);
+      continue;
+    }
+    let result = await seedDemoStep(stage, schoolName);
+    if (!result.ok) {
+      await new Promise((resolve) => setTimeout(resolve, 700));
+      result = await seedDemoStep(stage, schoolName);
+    }
+    done += 1;
+    onProgress?.(done, total, stage);
+    if (!result.ok) {
+      failures.push(...(result.failures.length ? result.failures : [{ stage, message: result.message || 'failed' }]));
+      if (failures.length >= maxFailures) {
+        return {
+          ok: false,
+          failedStage: stage,
+          failures,
+          migrationMissing: Boolean(result.migrationMissing),
+          message:
+            result.code === 'MIGRATION_MISSING'
+              ? result.message || 'Run supabase/RUN_PENDING_MIGRATIONS.sql and retry.'
+              : `${stage}: ${result.message || 'did not load'}`.slice(0, 400),
+        };
+      }
+    }
+  }
+  return { ok: true, failures };
 }

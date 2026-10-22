@@ -257,6 +257,85 @@ interface Stage {
 }
 
 /**
+ * Insert the demo's people, and NEVER lose the school over one stubborn row.
+ *
+ * A `profiles` insert can be rejected by a CHECK/trigger that the rest of the
+ * schema does not have — the designation constraint and the parent-link /
+ * affiliation guards are the three that actually bit us. Until now one rejected
+ * batch meant "profiles did not load", no persona existed, and every lens button
+ * answered "The demo school does not have that persona" — a dead UI with no
+ * explanation.
+ *
+ * So: try the batch, then one row at a time, and for a rejected row retry with
+ * the optional columns removed. What is still rejected is recorded with its
+ * exact Postgres message, which is what the card now shows. Losing one row beats
+ * losing the whole school — and the message is the bug report we need.
+ */
+async function writeProfilesTolerant(
+  db: SupabaseClient,
+  rows: Record<string, unknown>[]
+): Promise<{ written: number; skipped: Array<{ id: string; message: string }> }> {
+  const attempt = async (drop: string[]) => {
+    const attemptRows = rows.map((row) => {
+      const copy: Record<string, unknown> = { ...row };
+      for (const column of drop) delete copy[column];
+      return copy;
+    });
+    return writeRows(db, 'profiles', attemptRows, 'id');
+  };
+
+  let lastMessage = '';
+  const drops: string[] = [];
+  try {
+    return { written: await attempt([]), skipped: [] };
+  } catch (err) {
+    lastMessage = String((err as Error)?.message || err);
+    // A missing column: the message names it, so drop exactly that one.
+    const missing =
+      lastMessage.match(/column "([^"]+)"/i)?.[1] ||
+      lastMessage.match(/could not find the '([^']+)' column/i)?.[1];
+    if (missing) drops.push(missing);
+  }
+
+  /**
+   * Whole-batch retries, each dropping a little more. The order is deliberate:
+   * the two identity columns are optional, then the affiliation columns the guard
+   * triggers police, then `institution_id` (a demo profile still resolves by
+   * `institution_name`).
+   *
+   * NOT row by row: 349 sequential upserts is ~100 s of round trips, which would
+   * re-create the very timeout this change exists to remove.
+   */
+  for (const drop of [
+    drops,
+    ['institute_designation', 'notification_prefs'],
+    ['institute_designation', 'notification_prefs', 'linked_child_ids'],
+    ['institute_designation', 'notification_prefs', 'linked_child_ids', 'institution_id'],
+  ]) {
+    try {
+      return { written: await attempt(drop), skipped: [] };
+    } catch (err) {
+      lastMessage = String((err as Error)?.message || err);
+    }
+  }
+
+  // Still rejected: save a BOUNDED number of rows one at a time, so the school
+  // keeps its principal/teacher/student even if a few rows are unacceptable.
+  const CAP = 40;
+  const skipped: Array<{ id: string; message: string }> = [];
+  let written = 0;
+  for (const row of rows.slice(0, CAP)) {
+    const { error } = await db.from('profiles').upsert(row, { onConflict: 'id' });
+    if (error) skipped.push({ id: String(row.id || ''), message: String(error.message || '').slice(0, 200) });
+    else written += 1;
+  }
+  if (rows.length > CAP) {
+    skipped.push({ id: `${rows.length - CAP} more`, message: lastMessage.slice(0, 200) });
+  }
+  return { written, skipped };
+}
+
+/**
  * Insert in chunks; returns how many rows landed. Throws on the first failure.
  *
  * Chunks go out CONCURRENTLY (see `inParallel`). They are disjoint row sets with
@@ -402,6 +481,42 @@ export const DEMO_SEED_WAVES: readonly (readonly string[])[] = [
 ];
 
 /**
+ * THE STEP LIST THE CLIENT DRIVES.
+ *
+ * A demo is ~5,000 rows. Sending that as ONE request made the button depend on
+ * a single serverless invocation finishing inside its deadline — and on a cold
+ * start it did not, twice: first cut at 30 s, then at 55 s. No timeout value
+ * makes a slow database fast, so the work is no longer one request.
+ *
+ * `prepare` → 12 stages → `finish`, each a small HTTP call (biggest: the 2,925
+ * row register, ~3 parallel inserts). The client walks the list, updates the
+ * ledger after every step, and can resume from the first missing stage after a
+ * dropped connection, a closed tab or a redeploy.
+ */
+export const DEMO_SEED_STAGE_NAMES = [
+  'profiles',
+  'institution',
+  'timetable',
+  'assignments',
+  'tests',
+  'channels',
+  'audit',
+  'attendance',
+  'submissions',
+  'marks',
+  'attempts',
+  'messages',
+] as const;
+
+export type DemoSeedStageName = (typeof DEMO_SEED_STAGE_NAMES)[number];
+
+/** `prepare` + stages + `finish` — the exact order the client must call. */
+export const DEMO_SEED_SEQUENCE: readonly string[] = ['prepare', ...DEMO_SEED_STAGE_NAMES, 'finish'];
+
+/** Reserved key in the ledger's `stages` jsonb: the school is complete. */
+const LEDGER_READY = 'ready';
+
+/**
  * Can this database hold a demo at all?
  *
  * Runs BEFORE a single row is written. The ledger table is the only record that
@@ -468,7 +583,260 @@ export async function demoStorageReady(
   return { ok: true };
 }
 
-/** Build and write the whole school. A failed stage is recorded, never fatal. */
+/**
+ * What ONE seed step did.
+ *
+ * The client chain is `prepare → 12 stages → finish`; each answer is
+ * self-describing so the card can say exactly where it is and exactly what
+ * broke, without a second request.
+ */
+export interface SeedStepResult {
+  ok: boolean;
+  stage: string;
+  /** 1-based position in DEMO_SEED_SEQUENCE, for "8/14" progress. */
+  index: number;
+  total: number;
+  datasetId: string;
+  /** School totals (the same object the card shows). */
+  counts: Record<string, number>;
+  /** What THIS step wrote (or how many rows it removed, for `prepare`). */
+  written: number;
+  failures: Array<{ stage: string; message: string }>;
+  /** True once `finish` has confirmed every stage landed. */
+  ready?: boolean;
+  institutionCode: string;
+  schoolName: string;
+  code?: string;
+  migrationMissing?: boolean;
+  message?: string;
+  reused?: boolean;
+}
+
+/** The stage specs, built once per call (the builder is ~13 ms, pure). */
+function stageList(school: DemoBuiltSchool): Array<Stage> {
+  return [
+    { name: 'profiles', table: 'profiles', rows: () => school.profiles.map(profileRow), conflict: 'id' },
+    { name: 'institution', table: 'institution_profile', rows: () => [school.institution], conflict: 'id' },
+    { name: 'timetable', table: 'institution_timetable_slots', rows: () => school.timetable, conflict: 'id' },
+    { name: 'attendance', table: 'teacher_attendance', rows: () => school.attendance, conflict: 'id' },
+    { name: 'assignments', table: 'teacher_assignments', rows: () => school.assignments, conflict: 'id' },
+    {
+      name: 'submissions',
+      table: 'teacher_assignment_submissions',
+      rows: () => school.submissions,
+      conflict: 'id',
+    },
+    { name: 'marks', table: 'teacher_assignment_marks', rows: () => school.marks, conflict: 'id' },
+    { name: 'tests', table: 'tests', rows: () => school.tests, conflict: 'id' },
+    { name: 'attempts', table: 'test_attempts', rows: () => school.attempts, conflict: 'id' },
+    { name: 'channels', table: 'chat_channels', rows: () => school.channels, conflict: 'id' },
+    { name: 'messages', table: 'chat_messages', rows: () => school.messages, conflict: 'id' },
+    { name: 'audit', table: 'audit_logs', rows: () => school.auditLogs, conflict: 'id' },
+  ];
+}
+
+/** Read the ledger's `stages` for this account ({} when there is no row). */
+async function readLedgerStages(
+  db: SupabaseClient,
+  ownerId: string
+): Promise<{ stages: Record<string, number>; failures: Array<{ stage: string; message: string }>; exists: boolean }> {
+  const { data } = await db
+    .from(TABLE.datasets)
+    .select('stages,failures')
+    .eq('owner_id', ownerId)
+    .maybeSingle();
+  const row = data as { stages?: Record<string, number>; failures?: Array<{ stage: string; message: string }> } | null;
+  return {
+    stages: (row?.stages as Record<string, number>) || {},
+    failures: Array.isArray(row?.failures) ? (row!.failures as Array<{ stage: string; message: string }>) : [],
+    exists: Boolean(row),
+  };
+}
+
+/**
+ * Write ONE stage of the demo and record it in the ledger.
+ *
+ * `prepare` clears whatever a previous attempt left behind and creates the
+ * ledger row; `finish` refuses to declare the school ready while any stage is
+ * missing. Everything in between is one small, idempotent, resumable call.
+ */
+export async function seedDemoStep(
+  db: SupabaseClient,
+  ownerId: string,
+  schoolName: string,
+  stage: string
+): Promise<SeedStepResult> {
+  const school = buildDemoSchool({ ownerId, schoolName, today: dateInAppZone() });
+  const datasetId = school.datasetId;
+  const total = DEMO_SEED_SEQUENCE.length;
+  const index = DEMO_SEED_SEQUENCE.indexOf(stage);
+  const base = {
+    datasetId,
+    institutionCode: school.institutionCode,
+    schoolName: school.schoolName,
+    counts: school.counts,
+    total,
+    stage,
+    index: index + 1,
+    written: 0,
+    failures: [] as Array<{ stage: string; message: string }>,
+  };
+
+  if (index < 0) {
+    return { ...base, ok: false, code: 'UNKNOWN_STAGE', message: `Unknown step "${stage}".` };
+  }
+
+  /* --- prepare ----------------------------------------------------------- */
+  if (stage === 'prepare') {
+    const ready = await demoStorageReady(db);
+    if (!ready.ok) {
+      return { ...base, ok: false, code: 'MIGRATION_MISSING', migrationMissing: true, message: ready.message };
+    }
+    // Clear the previous attempt (a timed-out build, or an older school).
+    const cleaned = await removeDemoDataset(db, datasetId, ownerId);
+    const removed = Object.values(cleaned.removed).reduce((sum, n) => sum + Math.max(0, n), 0);
+    const { error } = await db.from(TABLE.datasets).upsert(
+      {
+        id: datasetId,
+        owner_id: ownerId,
+        institution_id: school.institutionCode,
+        school_name: school.schoolName,
+        seed_version: 1,
+        counts: school.counts,
+        stages: {},
+        failures: [],
+        updated_at: new Date().toISOString(),
+      },
+      { onConflict: 'id' }
+    );
+    if (error) {
+      return {
+        ...base,
+        ok: false,
+        code: 'MIGRATION_MISSING',
+        migrationMissing: isMissingSchemaObject(error),
+        message: isMissingSchemaObject(error)
+          ? 'The demo ledger table is missing. Run supabase/RUN_PENDING_MIGRATIONS.sql, then retry.'
+          : `Could not start the demo: ${error.message}`,
+        failures: [{ stage: 'ledger', message: String(error.message).slice(0, 300) }],
+      };
+    }
+    return { ...base, ok: true, written: removed };
+  }
+
+  /* --- finish ------------------------------------------------------------ */
+  if (stage === 'finish') {
+    const ledger = await readLedgerStages(db, ownerId);
+    const missing = DEMO_SEED_STAGE_NAMES.filter((name) => !(ledger.stages[name] > 0));
+    if (missing.length) {
+      return {
+        ...base,
+        ok: false,
+        code: 'SEED_INCOMPLETE',
+        message: `These parts are not saved yet: ${missing.join(', ')}.`,
+        failures: missing.map((name) => ({ stage: name, message: 'not written' })),
+      };
+    }
+    const { error } = await db
+      .from(TABLE.datasets)
+      .update({ stages: { ...ledger.stages, [LEDGER_READY]: 1 }, failures: [], updated_at: new Date().toISOString() })
+      .eq('owner_id', ownerId);
+    if (error) {
+      return { ...base, ok: false, code: 'LEDGER_UPDATE_FAILED', message: `Could not close the demo: ${error.message}` };
+    }
+    return { ...base, ok: true, ready: true };
+  }
+
+  /* --- one data stage ---------------------------------------------------- */
+  const spec = stageList(school).find((entry) => entry.name === stage);
+  if (!spec) {
+    return { ...base, ok: false, code: 'UNKNOWN_STAGE', message: `Unknown step "${stage}".` };
+  }
+  // Nothing may be written before the ledger row exists — it is the only thing
+  // that can find these rows again.
+  const ledger = await readLedgerStages(db, ownerId);
+  if (!ledger.exists) {
+    return {
+      ...base,
+      ok: false,
+      code: 'DEMO_NOT_SEEDED',
+      message: 'The demo was not started. Reload the page and tap Load demo school again.',
+    };
+  }
+  try {
+    const rows = spec.rows();
+    let written = 0;
+    let skipped: Array<{ id: string; message: string }> = [];
+    if (!rows.length) {
+      written = 0;
+    } else if (stage === 'profiles') {
+      // The one stage the whole feature depends on: no people, no persona, no
+      // lenses. Recover row by row instead of failing the batch.
+      const result = await writeProfilesTolerant(db, rows);
+      written = result.written;
+      skipped = result.skipped;
+    } else {
+      written = await writeRows(db, spec.table, rows, spec.conflict);
+    }
+    const { error } = await db
+      .from(TABLE.datasets)
+      .update({
+        stages: { ...ledger.stages, [stage]: written },
+        counts: school.counts,
+        // Keep the reason on the ledger so the card can print it instead of a
+        // bare stage name. A later successful run clears it.
+        failures: skipped.length
+          ? [...ledger.failures, ...skipped.slice(0, 3).map((row) => ({ stage, message: `${row.id}: ${row.message}` }))]
+          : ledger.failures.filter((entry) => entry.stage !== stage),
+        updated_at: new Date().toISOString(),
+      })
+      .eq('owner_id', ownerId);
+    if (error) {
+      // The rows are in but unrecorded: the next attempt rewrites this stage
+      // (upsert, so it is safe) rather than losing the school.
+      return {
+        ...base,
+        ok: false,
+        written,
+        code: 'LEDGER_UPDATE_FAILED',
+        message: `Saved ${stage}, but could not record it: ${error.message}`,
+        failures: [{ stage, message: String(error.message).slice(0, 300) }],
+      };
+    }
+    if (skipped.length && written === 0) {
+      const message = skipped[0]?.message || 'every row was rejected';
+      return {
+        ...base,
+        ok: false,
+        code: 'STAGE_FAILED',
+        message: `${stage}: ${message}`.slice(0, 400),
+        failures: [{ stage, message: String(message).slice(0, 300) }],
+      };
+    }
+    return { ...base, ok: true, written, failures: skipped.slice(0, 3).map((row) => ({ stage, message: `${row.id}: ${row.message}` })) };
+  } catch (err) {
+    const message = String((err as Error)?.message || err).slice(0, 300);
+    return {
+      ...base,
+      ok: false,
+      code: 'STAGE_FAILED',
+      message,
+      failures: [{ stage, message }],
+    };
+  }
+}
+
+/**
+ * Build and write the whole school in ONE call.
+ *
+ * Kept for two callers: the original one-shot seed route (so an older client
+ * still works) and the tests. It is now a thin loop over `seedDemoStep`, which
+ * means the single-call path and the client-driven path can never disagree about
+ * what a stage is or what it writes.
+ *
+ * Prefer `seedDemoStep` from the UI: one big request is exactly what used to
+ * outlive the serverless deadline.
+ */
 export async function seedDemoDataset(
   db: SupabaseClient,
   ownerId: string,
@@ -492,126 +860,49 @@ export async function seedDemoDataset(
   /**
    * FAST PATH — the school is already complete.
    *
-   * A second click used to delete 5,000 rows and write them again, which is how
-   * a retry after a timeout made things worse instead of better. When the ledger
-   * says the last build finished with no failures, answer from it: the personas
-   * are deterministic from `ownerId`, so the client can enter the lens straight
-   * away.
+   * A second click used to delete 5,000 rows and write them again, which made a
+   * retry after a timeout worse instead of better. When the ledger says the last
+   * build finished with no failures, answer from it: personas are deterministic
+   * from `ownerId`, so the client can enter the lens straight away.
    */
-  const { data: existing } = await db
-    .from(TABLE.datasets)
-    .select('id,counts,stages,failures')
-    .eq('owner_id', ownerId)
-    .maybeSingle();
-  const ledgerRow = existing as
-    | { id?: string; stages?: Record<string, number>; failures?: Array<{ stage: string }> }
-    | null;
+  const ledgerBefore = await readLedgerStages(db, ownerId);
   if (
-    ledgerRow &&
-    ledgerRow.id === datasetId &&
-    Array.isArray(ledgerRow.failures) &&
-    ledgerRow.failures.length === 0 &&
-    Object.keys(ledgerRow.stages || {}).length > 0
+    ledgerBefore.exists &&
+    ledgerBefore.failures.length === 0 &&
+    ledgerBefore.stages[LEDGER_READY] === 1 &&
+    DEMO_SEED_STAGE_NAMES.every((name) => ledgerBefore.stages[name] > 0)
   ) {
     return {
       datasetId,
       counts: school.counts,
-      stages: ledgerRow.stages || {},
+      stages: ledgerBefore.stages,
       failures: [],
       school,
       reused: true,
     };
   }
 
-  // Start from a clean slate so a retry after a half-failure cannot duplicate.
-  await removeDemoDataset(db, datasetId, ownerId);
-
-  const stages: Array<Stage> = [
-    { name: 'profiles', table: 'profiles', rows: () => school.profiles.map(profileRow), conflict: 'id' },
-    {
-      name: 'institution',
-      table: 'institution_profile',
-      rows: () => [school.institution],
-      conflict: 'id',
-    },
-    { name: 'timetable', table: 'institution_timetable_slots', rows: () => school.timetable, conflict: 'id' },
-    { name: 'attendance', table: 'teacher_attendance', rows: () => school.attendance, conflict: 'id' },
-    { name: 'assignments', table: 'teacher_assignments', rows: () => school.assignments, conflict: 'id' },
-    { name: 'submissions', table: 'teacher_assignment_submissions', rows: () => school.submissions, conflict: 'id' },
-    { name: 'marks', table: 'teacher_assignment_marks', rows: () => school.marks, conflict: 'id' },
-    { name: 'tests', table: 'tests', rows: () => school.tests, conflict: 'id' },
-    { name: 'attempts', table: 'test_attempts', rows: () => school.attempts, conflict: 'id' },
-    { name: 'channels', table: 'chat_channels', rows: () => school.channels, conflict: 'id' },
-    { name: 'messages', table: 'chat_messages', rows: () => school.messages, conflict: 'id' },
-    { name: 'audit', table: 'audit_logs', rows: () => school.auditLogs, conflict: 'id' },
-  ];
-
   const done: Record<string, number> = {};
   const failures: Array<{ stage: string; message: string }> = [];
-
-  const runStage = async (stage: Stage) => {
-    try {
-      const rows = stage.rows();
-      if (!rows.length) {
-        done[stage.name] = 0;
-        return;
-      }
-      done[stage.name] = await writeRows(db, stage.table, rows, stage.conflict);
-    } catch (err) {
-      failures.push({ stage: stage.name, message: String((err as Error)?.message || err).slice(0, 300) });
-      done[stage.name] = 0;
+  for (const stage of DEMO_SEED_SEQUENCE) {
+    const result = await seedDemoStep(db, ownerId, schoolName, stage);
+    if (!result.ok) {
+      failures.push(...(result.failures.length ? result.failures : [{ stage, message: result.message || 'failed' }]));
+      // `prepare`/ledger failures are fatal (nothing to write into); a data
+      // stage records itself and the rest still load — a demo missing its
+      // register beats no demo at all.
+      if (stage === 'prepare') break;
+      if (result.code === 'DEMO_NOT_SEEDED' || result.code === 'LEDGER_UPDATE_FAILED') break;
+      done[stage] = result.written;
+      continue;
     }
-  };
-
-  for (const wave of DEMO_SEED_WAVES) {
-    const batch = wave
-      .map((name) => stages.find((stage) => stage.name === name))
-      .filter((stage): stage is Stage => Boolean(stage));
-    await inParallel(batch, batch.length, runStage);
+    if (stage !== 'prepare' && stage !== 'finish') done[stage] = result.written;
   }
 
-  // The ledger row is written even on a partial load: without it there is no
-  // way to find (and remove) the rows that DID land.
-  const { error: ledgerError } = await db.from(TABLE.datasets).upsert(
-    {
-      id: datasetId,
-      owner_id: ownerId,
-      institution_id: school.institutionCode,
-      school_name: school.schoolName,
-      seed_version: 1,
-      // `counts` is the SCHOOL (195 students, 13 sections…) so the card can
-      // describe what exists; `stages` is what the loader actually wrote, which
-      // is the honest number when a stage failed.
-      counts: school.counts,
-      stages: done,
-      failures,
-      updated_at: new Date().toISOString(),
-    },
-    { onConflict: 'id' }
-  );
-  // Parallel stages finish in any order; sort so the ledger, the card and the
-  // tests all read the same list.
   failures.sort((a, b) => a.stage.localeCompare(b.stage));
-  if (ledgerError) {
-    // Without this row the school exists but cannot be found again. Say so —
-    // and still return, so the caller can show the honest message instead of a
-    // generic 500 that hides which migration is missing.
-    failures.push({ stage: 'ledger', message: String(ledgerError.message).slice(0, 300) });
-    // ROLL BACK what just landed. The ledger is the only thing that can find
-    // these rows again, so leaving them would be permanent garbage in the
-    // account's own tables (the message promises nothing was half-written).
-    try {
-      await removeDemoDataset(db, datasetId, ownerId);
-    } catch (err) {
-      failures.push({
-        stage: 'rollback',
-        message: String((err as Error)?.message || err).slice(0, 300),
-      });
-    }
-  }
-
   return { datasetId, counts: school.counts, stages: done, failures, school };
 }
+
 
 /* -------------------------------------------------------------------------- */
 /* Lens                                                                        */
@@ -766,7 +1057,7 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
       }
       const { data, error } = await db
         .from(TABLE.datasets)
-        .select('id,institution_id,school_name,counts,failures,created_at')
+        .select('id,institution_id,school_name,counts,stages,failures,created_at')
         .eq('owner_id', id)
         .maybeSingle();
       if (error && isMissingSchemaObject(error)) {
@@ -785,6 +1076,10 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
               institutionCode: String(row.institution_id || ''),
               schoolName: String(row.school_name || ''),
               counts: (row.counts as Record<string, number>) || {},
+              // `stages` is what makes a reload resumable: the client skips the
+              // steps already recorded and continues from the first missing one.
+              stages: (row.stages as Record<string, number>) || {},
+              ready: (row.stages as Record<string, number> | null)?.[LEDGER_READY] === 1,
               failures: (row.failures as Array<{ stage: string; message: string }>) || [],
               createdAt: String(row.created_at || ''),
             }
@@ -793,6 +1088,80 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
     } catch (err) {
       console.error('[demo] status failed:', (err as Error)?.message);
       return res.status(500).json({ ok: false, code: 'DEMO_STATUS_FAILED', message: 'Could not read demo status.' });
+    }
+  });
+
+  /**
+   * POST /api/demo/seed/step — write ONE small piece of the demo.
+   *
+   * WHY THIS EXISTS (the third report of "the button does nothing"): a whole
+   * campus is ~5,000 rows, and every attempt to send it as ONE request depended
+   * on a single serverless invocation finishing before its deadline. It did not
+   * — first cut at 30 s, then at 55 s — and every cut left a half-written school
+   * behind. No timeout value fixes a slow database; asking for less work per
+   * call does.
+   *
+   * The client walks `DEMO_SEED_SEQUENCE` (prepare → 12 stages → finish). Each
+   * answer is small, each step is idempotent (upsert by primary key) and the
+   * ledger records what landed, so a dropped connection, a closed tab or a
+   * redeploy resumes instead of restarting.
+   */
+  app.post('/api/demo/seed/step', requireAuth, limiter, async (req: Request, res: Response) => {
+    const db = deps.getDb();
+    const { id, email } = callerOf(req);
+    if (!db) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'The demo needs the backend.' });
+    if (!id) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const stage = typeof req.body?.stage === 'string' ? req.body.stage.trim() : '';
+    if (!DEMO_SEED_SEQUENCE.includes(stage)) {
+      return res.status(400).json({
+        ok: false,
+        code: 'UNKNOWN_STAGE',
+        message: `step must be one of: ${DEMO_SEED_SEQUENCE.join(', ')}`,
+      });
+    }
+    try {
+      if (!(await hasDemoAccess(db, email, env, deps.isPlatformAdminEmail))) {
+        return res.status(403).json({ ok: false, code: 'DEMO_NOT_ALLOWED', message: 'This account does not have demo access.' });
+      }
+      const requestedName = typeof req.body?.schoolName === 'string' ? req.body.schoolName.slice(0, 80) : '';
+      const result = await seedDemoStep(db, id, requestedName, stage);
+      if (!result.ok) {
+        // 503 for "the database is not ready" (so the card can explain the SQL),
+        // 409 for "the work failed" (so the client can retry just this step).
+        const status = result.code === 'MIGRATION_MISSING' ? 503 : result.code === 'DEMO_NOT_SEEDED' ? 409 : 500;
+        return res.status(status).json({
+          ok: false,
+          code: result.code || 'STEP_FAILED',
+          stage,
+          index: result.index,
+          total: result.total,
+          migrationMissing: Boolean(result.migrationMissing),
+          message: result.message || 'That part of the demo did not load.',
+          failures: result.failures,
+        });
+      }
+      return res.json({
+        ok: true,
+        stage,
+        index: result.index,
+        total: result.total,
+        written: result.written,
+        ready: Boolean(result.ready),
+        datasetId: result.datasetId,
+        institutionCode: result.institutionCode,
+        schoolName: result.schoolName,
+        counts: result.counts,
+        planned: result.counts,
+        failures: result.failures,
+      });
+    } catch (err) {
+      console.error('[demo] step failed:', (err as Error)?.message);
+      return res.status(500).json({
+        ok: false,
+        code: 'STEP_FAILED',
+        stage,
+        message: `Could not save "${stage}". ${(err as Error)?.message || ''}`.slice(0, 400),
+      });
     }
   });
 
@@ -963,18 +1332,50 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
       if (!dataset) return res.status(409).json({ ok: false, code: 'DEMO_NOT_SEEDED', message: 'Load the demo school first.' });
       const prefix = String((dataset as { id?: string }).id || '').replace(/_dataset$/, '');
       const wantedRole = lens === 'admin' ? 'institution_admin' : lens;
-      const { data } = await db
-        .from('profiles')
-        .select('*')
-        .like('id', `${prefix}_%`)
-        .eq('role', wantedRole)
-        .order('created_at', { ascending: true })
-        .limit(1)
-        .maybeSingle();
-      if (!data) {
-        return res.status(409).json({ ok: false, code: 'DEMO_PERSONA_MISSING', message: 'The demo school does not have that persona.' });
+
+      /**
+       * WHICH person is this lens?
+       *
+       * `order by created_at limit 1` looked fine until you notice that every
+       * demo persona is written with the SAME timestamp — so Postgres was free
+       * to hand back the vice-principal instead of the principal. The campus
+       * console opens `institution_profile` by id (= the principal's id), so the
+       * wrong pick showed an EMPTY school. The admin lens is now read from the
+       * institution row itself, which cannot be ambiguous.
+       */
+      let row: Record<string, unknown> | null = null;
+      if (lens === 'admin') {
+        const { data: school } = await db
+          .from('institution_profile')
+          .select('id')
+          .eq('demo_owner', id)
+          .maybeSingle();
+        const principalId = String((school as { id?: string } | null)?.id || '');
+        if (principalId) {
+          const { data: principal } = await db.from('profiles').select('*').eq('id', principalId).maybeSingle();
+          row = (principal as Record<string, unknown> | null) || null;
+        }
       }
-      const row = data as Record<string, unknown>;
+      if (!row) {
+        const { data } = await db
+          .from('profiles')
+          .select('*')
+          .like('id', `${prefix}_%`)
+          .eq('role', wantedRole)
+          // Deterministic: the seed's ids end in a stable suffix, so a tie on
+          // created_at can never reshuffle who wears the lens.
+          .order('id', { ascending: true })
+          .limit(1)
+          .maybeSingle();
+        row = (data as Record<string, unknown> | null) || null;
+      }
+      if (!row) {
+        return res.status(409).json({
+          ok: false,
+          code: 'DEMO_PERSONA_MISSING',
+          message: 'The demo school has no people saved yet. Tap Load demo school again.',
+        });
+      }
       return res.json({
         ok: true,
         lens,
