@@ -316,6 +316,27 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
   const pick = <T,>(list: readonly T[]): T => list[Math.floor(random() * list.length) % list.length];
 
   const institutionCode = `DEMO-${hex.slice(0, 6).toUpperCase()}`;
+
+  /**
+   * School-Connect codes that pass the REAL format check.
+   *
+   * `profiles_052:school_connect_id_format` accepts only
+   * `^SC-(STU|PAR|TCH|INS)-([0-9]{4}|[0-9]{6}|[0-9]{8})$` — no letters. The demo
+   * used to build `SC-STU-A1B901`, `SC-TCH-…`, `SC-ADM-…`, which is what finally
+   * killed the demo when it was still seeded into Postgres (23514,
+   * "violates check constraint profiles_school_connect_id_format").
+   *
+   * The demo is local now and this column never reaches a database, but the app
+   * still validity-checks codes in the UI (`src/lib/validate.ts`) and a future
+   * export/import would hit the same wall. So the codes are generated in the real
+   * format: a stable 8-digit number derived from the owner id, plus a counter.
+   */
+  let scCounter = 0;
+  const nextNumericCode = (): string => {
+    scCounter += 1;
+    const n = ((hashSeed(`${ownerId}:sc`) + scCounter * 7919) % 90_000_000) + 10_000_000;
+    return String(n);
+  };
   const finalSchoolName = (schoolName || '').trim() || 'Sunrise Public School (Demo)';
   const datasetId = id('dataset');
   const createdAt = new Date(Date.parse(`${today}T04:00:00Z`)).toISOString();
@@ -328,7 +349,8 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
 
   DEMO_STAFF.forEach((person, index) => {
     const profileId = id(`staff_${person.key}`);
-    const scId = `SC-${person.role === 'institution_admin' ? 'ADM' : 'TCH'}-${hex.slice(0, 4).toUpperCase()}${String(index + 1).padStart(2, '0')}`;
+    // TCH for every staff member: `ADM` is not an accepted prefix.
+    const scId = `SC-TCH-${nextNumericCode()}`;
     staffIds.set(person.key, profileId);
     staffScIds.set(person.key, scId);
     for (const subject of person.subjects) {
@@ -373,7 +395,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       const name = `${first} ${last}`;
       const key = `${section.key}_${index + 1}`;
       const profileId = id(`stu_${key}`);
-      const scId = `SC-STU-${hex.slice(0, 3).toUpperCase()}${section.key.toUpperCase()}${String(index + 1).padStart(2, '0')}`;
+      const scId = `SC-STU-${nextNumericCode()}`;
       // A spread of abilities, so the gradebook is not 150 identical rows.
       const ability = 0.35 + random() * 0.6;
       const profile: DemoPersona = {
@@ -409,7 +431,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     const parentId = id(`par_${student.key}`);
     // `student.key` is `11a_1`; underscores are not allowed in a School-Connect
     // ID, so strip them before building the parent's.
-    const scId = `SC-PAR-${hex.slice(0, 3).toUpperCase()}${student.key.replace(/_/g, '').toUpperCase()}`;
+    const scId = `SC-PAR-${nextNumericCode()}`;
     const children = [student.profile.schoolConnectId, ...(sibling ? [sibling.profile.schoolConnectId] : [])];
     const parent: DemoPersona = {
       id: parentId,
@@ -1010,7 +1032,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       id: id('jr_1'),
       studentId: id('jr_1_student'),
       studentName: 'Harsh Vardhan Singh',
-      studentSchoolConnectId: `SC-STU-${hex.slice(0, 3).toUpperCase()}RQ1`,
+      studentSchoolConnectId: `SC-STU-${nextNumericCode()}`,
       studentClass: 'Class 11',
       studentTargetExam: 'JEE Main',
       studentCity: 'Kolkata',
@@ -1025,7 +1047,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       id: id('jr_2'),
       studentId: id('jr_2_student'),
       studentName: 'Fatima Sheikh',
-      studentSchoolConnectId: `SC-STU-${hex.slice(0, 3).toUpperCase()}RQ2`,
+      studentSchoolConnectId: `SC-STU-${nextNumericCode()}`,
       studentClass: 'Class 9',
       studentTargetExam: 'CBSE',
       studentCity: 'Howrah',
@@ -1040,7 +1062,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       id: id('jr_3'),
       studentId: id('jr_3_student'),
       studentName: 'Devansh Kulkarni',
-      studentSchoolConnectId: `SC-STU-${hex.slice(0, 3).toUpperCase()}RQ3`,
+      studentSchoolConnectId: `SC-STU-${nextNumericCode()}`,
       studentClass: 'Class 6',
       studentCity: 'Kolkata',
       studentNote: 'Transport route Salt Lake side chalta hai?',
@@ -1054,7 +1076,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       id: id('jr_4'),
       studentId: id('jr_4_student'),
       studentName: 'Ananya Chatterjee',
-      studentSchoolConnectId: `SC-STU-${hex.slice(0, 3).toUpperCase()}RQ4`,
+      studentSchoolConnectId: `SC-STU-${nextNumericCode()}`,
       studentClass: 'Class 10',
       studentCity: 'Bengaluru',
       studentNote: 'Online batch available hai?',

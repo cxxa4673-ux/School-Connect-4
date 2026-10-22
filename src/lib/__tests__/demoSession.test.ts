@@ -36,7 +36,10 @@ describe('demo session storage', () => {
   it('round-trips a lens', () => {
     writeDemoSession(session);
     expect(readDemoSession()).toEqual(session);
-    expect(demoHeaders()).toEqual({ 'X-Demo-Lens': 'teacher' });
+    // The demo is local now: no lens header goes to the server, because there is
+    // no persona for it to look up (and a 409 from that lookup is exactly what
+    // used to kill every lens button).
+    expect(demoHeaders()).toEqual({});
   });
 
   it('ignores a lens that belongs to another account', () => {

@@ -1,5 +1,26 @@
 # Demo School — ek asli school, jo ek button se aaye aur chala jaye
 
+> **v2.1.6 — THE DEMO IS LOCAL NOW (read this first).**
+> The sections below describe the **v2.1 design**: seeding ~5,000 rows into
+> Supabase. That design is retired. It failed four times, each time on a real
+> database rule the demo could not satisfy (missing ledger table, the
+> `institute_designation` CHECK, the serverless deadline, and finally
+> `profiles_school_connect_id_format` rejecting the demo's own SC codes).
+>
+> The demo is now built **inside the browser** by `src/lib/demoLocalStore.ts`
+> from the same pure generator (`src/lib/demoSchool.ts`), cached in memory for
+> the session, and never written to Postgres:
+>
+> * `Load demo school` → `ensureDemoStore(ownerId)` → a full school in ~13 ms.
+> * Reads go through `readDemoTable()` before the data layer ever asks Supabase.
+> * Writes (attendance, submissions, chat, audit) stay in the sandbox.
+> * `Remove` clears the sandbox instantly.
+> * `supabase/DELETE_DEMO_DATA.sql` removes rows written by the OLD versions;
+>   `npm run check:demo-purge` proves it on a real Postgres engine.
+>
+> `src/server/demoSchool.ts` and the migration stay for the legacy `/api/demo/*`
+> endpoints, but the UI no longer calls them.
+
 **Status:** **SHIPPED** (2026-10-23). Code:
 `src/lib/demoSchool.ts` (data) · `src/server/demoSchool.ts` (access + seed +
 lens) · `src/components/demo/*` (card + lens bar) ·

@@ -1,4 +1,5 @@
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { readDemoTable, writeDemoTable, isDemoId } from '../lib/demoLocalStore';
 import { assignmentTypeOf } from '../lib/teacherRecords';
 import type { AttendanceStatus, Assignment, AssignmentStatus, AssignmentType } from '../lib/teacherRecords';
 
@@ -102,7 +103,79 @@ async function request<T>(
   };
 }
 
-export function fetchClassroom(profile?: Profile): Promise<ClassroomResult<ServerClassroom>> {
+/**
+ * The demo's own classroom, built from the local school.
+ *
+ * A demo persona has no rows in the database (nothing is seeded any more), so
+ * `/api/teacher/classroom` would answer 403/404 and the teacher portal would open
+ * empty. The same rows the seeder used to write live in `demoLocalStore`, so the
+ * screen shows a real register and real coursework — instantly, offline, and
+ * without touching Supabase.
+ */
+export function demoTeacherClassroom(profile?: Profile): ServerClassroom | null {
+  const id = String(profile?.id || '');
+  if (!isDemoId(id)) return null;
+  // Rows are stamped with the teacher's SCHOOL-CONNECT id (that is what the
+  // server stores), so match either that or the profile id — never only one,
+  // or a persona without a code would open an empty portal.
+  const mine = new Set([String(profile?.schoolConnectId || ''), id].filter(Boolean));
+  const batches = new Set<string>();
+  const attendance = (readDemoTable('teacher_attendance') || [])
+    .filter((row) => mine.has(String(row.teacher_id || '')))
+    .map((row) => {
+      batches.add(String(row.batch_id));
+      return {
+        batch_id: String(row.batch_id),
+        student_id: String(row.student_id),
+        class_date: String(row.class_date),
+        status: String(row.status) as AttendanceStatus,
+      };
+    });
+  const assignments = (readDemoTable('teacher_assignments') || [])
+    .filter((row) => mine.has(String(row.teacher_id || '')))
+    .map((row) => {
+      batches.add(String(row.batch_id));
+      return {
+        id: String(row.id),
+        batch_id: String(row.batch_id),
+        title: String(row.title || ''),
+        subject: String(row.subject || ''),
+        type: (row.type as string | null) ?? null,
+        set_on: (row.set_on as string | null) ?? null,
+        instructions: String(row.instructions || ''),
+        due_date: (row.due_date as string | null) ?? null,
+        criteria: (row.criteria as ServerClassroom['assignments'][number]['criteria']) || [],
+        created_at: String(row.created_at || ''),
+      };
+    });
+  const ids = new Set(assignments.map((row) => row.id));
+  const marks = (readDemoTable('teacher_assignment_marks') || [])
+    .filter((row) => ids.has(String(row.assignment_id)))
+    .map((row) => ({
+      assignment_id: String(row.assignment_id),
+      student_id: String(row.student_id),
+      status: String(row.status) as AssignmentStatus,
+      marks: row.marks === null || row.marks === undefined ? null : Number(row.marks),
+      feedback: String(row.feedback || ''),
+    }));
+  const submissions = (readDemoTable('teacher_assignment_submissions') || [])
+    .filter((row) => ids.has(String(row.assignment_id)))
+    .map((row) => ({
+      assignment_id: String(row.assignment_id),
+      student_id: String(row.student_id),
+      submitted_at: String(row.submitted_at || ''),
+      note: String(row.note || ''),
+      file_path: String(row.file_path || ''),
+      file_name: String(row.file_name || ''),
+      file_size: Number(row.file_size) || 0,
+    }));
+  return { batches: [...batches], attendance, assignments, marks, submissions };
+}
+
+export async function fetchClassroom(profile?: Profile): Promise<ClassroomResult<ServerClassroom>> {
+  // Demo: local, instant, and nothing written to the database.
+  const local = demoTeacherClassroom(profile);
+  if (local) return { ok: true, data: local };
   return request<ServerClassroom>('/api/teacher/classroom', 'GET', undefined, profile);
 }
 
@@ -112,6 +185,22 @@ export function saveAttendanceDay(
   entries: Array<{ studentId: string; status: AttendanceStatus }>,
   profile?: Profile,
 ): Promise<ClassroomResult<{ saved: number }>> {
+  if (isDemoId(String(profile?.id || ''))) {
+    // The register is the visitor's sandbox: it stays for this session and is
+    // never written to the database.
+    writeDemoTable(
+      'teacher_attendance',
+      entries.map((entry) => ({
+        id: `demo_local_att_${batchId}_${entry.studentId}_${date}`,
+        teacher_id: String(profile?.schoolConnectId || ''),
+        batch_id: batchId,
+        student_id: entry.studentId,
+        class_date: date,
+        status: entry.status,
+      })),
+    );
+    return Promise.resolve({ ok: true, data: { saved: entries.length } });
+  }
   return request('/api/teacher/attendance', 'PUT', { batchId, date, entries }, profile);
 }
 

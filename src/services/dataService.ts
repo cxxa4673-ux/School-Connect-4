@@ -21,6 +21,7 @@
 import { logger } from '../lib/logger';
 import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
+import { deleteDemoRow, readDemoTable, writeDemoTable } from '../lib/demoLocalStore';
 import { getSupabase } from '../lib/supabase';
 import type { ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId, persistWithUniqueSchoolConnectId } from '../lib/schoolConnectId';
@@ -1332,7 +1333,13 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   collection: CollectionKey,
   rows: RowType[]
 ): Promise<UpsertResult> {
-  if (getStorageMode() !== 'supabase' || rows.length === 0) return { ok: true, skipped: true };
+  if (rows.length === 0) return { ok: true, skipped: true };
+  // Demo: keep the change in the sandbox, never in the database. Reported as a
+  // completed write (not `skipped`) so the UI keeps its optimistic state.
+  if (writeDemoTable(TABLE_MAP[collection], rows as Array<Record<string, unknown>>)) {
+    return { ok: true };
+  }
+  if (getStorageMode() !== 'supabase') return { ok: true, skipped: true };
   // The local cache is already authoritative while disconnected. Report a
   // skipped write so chat keeps its pending ids, but do not start a guaranteed-
   // failing auth/PostgREST request (or paint it as a schema/sync error).
@@ -1533,6 +1540,34 @@ export interface DirectoryProfile {
 export async function findProfileDirectory(
   role: 'teacher' | 'student', search = '', limit = 50
 ): Promise<DirectoryProfile[]> {
+  /**
+   * The demo directory is the demo school's own staff/students. Without this,
+   * the SELECT below runs against the REAL profiles table while a visitor is
+   * inside the demo — showing real people in a fake school.
+   */
+  const demoRows = readDemoTable('profiles', { role });
+  if (demoRows !== null) {
+    const term = search.trim().toLowerCase();
+    return demoRows
+      .map((row) => ({
+        id: String(row.id),
+        name: String(row.name || 'Member'),
+        avatar: String(row.avatar || ''),
+        schoolConnectId: String(row.school_connect_id || ''),
+        standardClass: (row.standard_class as string) || undefined,
+        institutionName: (row.institution_name as string) || undefined,
+      }))
+      .filter((row) => row.schoolConnectId)
+      .filter(
+        (row) =>
+          !term ||
+          row.name.toLowerCase().includes(term) ||
+          row.schoolConnectId.toLowerCase().includes(term) ||
+          (row.institutionName || '').toLowerCase().includes(term)
+      )
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, Math.max(1, Math.min(limit, 100)));
+  }
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) return [];
   const controller = new AbortController();
@@ -1630,13 +1665,28 @@ export async function fetchCollection<RowType>(
    */
   maxPages: number = FETCH_MAX_PAGES
 ): Promise<RowType[]> {
+  const table = TABLE_MAP[collection];
+
+  /**
+   * THE DEMO NEVER TOUCHES THE DATABASE.
+   *
+   * A loaded demo answers from `demoLocalStore` — the same rows the seeder used
+   * to write, built in ~13 ms by a pure function. That is what finally ended the
+   * four different ways seeding failed: a missing table, a CHECK on
+   * `institute_designation`, the serverless deadline, and
+   * `profiles_school_connect_id_format` rejecting the demo's own SC codes.
+   *
+   * The filter semantics match the `eq` loop below, so a caller cannot tell the
+   * difference. `null` means "no demo is loaded", not "empty table".
+   */
+  const demoRows = readDemoTable(table, filter as Record<string, unknown> | undefined);
+  if (demoRows !== null) return demoRows as unknown as RowType[];
+
   // An offline read is a cache hit, not a backend/schema failure. AppContext
   // re-runs hydration on the browser's next online event.
   if (getStorageMode() !== 'supabase' || !isBrowserOnline()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
-
-  const table = TABLE_MAP[collection];
   // Use a read-only view when available (migration 004 restricted table-level
   // SELECT on `questions`; the `questions_safe` view exposes only safe columns).
   const readSource = READ_VIEW_MAP[collection] || table;
@@ -1900,21 +1950,24 @@ export async function logAdminAction(
   actorId?: string,
   actorRole?: UserRole
 ): Promise<void> {
+  const entry = {
+    id: `audit_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    actor_id: actorId || 'anon',
+    actor_role: actorRole || 'student',
+    action,
+    target_table: targetTable,
+    target_id: targetId,
+    before_data: before === undefined ? null : before,
+    after_data: after === undefined ? null : after,
+  };
+  // Demo: the trail is part of the school, and the school is in this browser.
+  if (writeDemoTable('audit_logs', [entry])) return;
   if (getStorageMode() !== 'supabase') return;
   const supabase = getSupabase();
   if (!supabase) return;
 
   try {
-    await supabase.from('audit_logs').insert({
-      id: `audit_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-      actor_id: actorId || 'anon',
-      actor_role: actorRole || 'student',
-      action,
-      target_table: targetTable,
-      target_id: targetId,
-      before_data: before === undefined ? null : before,
-      after_data: after === undefined ? null : after,
-    });
+    await supabase.from('audit_logs').insert(entry);
   } catch (err) {
     logger.warn('[dataService] Audit write failed:', err);
   }
@@ -1936,7 +1989,11 @@ export function supportsSoftDelete(collection: CollectionKey): boolean {
  * accounts' data.
  */
 export async function deleteRow(collection: CollectionKey, rowId: string): Promise<void> {
-  if (getStorageMode() !== 'supabase' || !rowId) return;
+  if (!rowId) return;
+  // A demo row lives in this browser: deleting it from Postgres would match
+  // nothing and silently leave the row on screen.
+  if (deleteDemoRow(TABLE_MAP[collection], rowId)) return;
+  if (getStorageMode() !== 'supabase') return;
   const supabase = getSupabase();
   if (!supabase) return;
 
@@ -1962,7 +2019,9 @@ export async function deleteRowResult(
   collection: CollectionKey,
   rowId: string
 ): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
-  if (getStorageMode() !== 'supabase' || !rowId) return { ok: true, skipped: true };
+  if (!rowId) return { ok: true, skipped: true };
+  if (deleteDemoRow(TABLE_MAP[collection], rowId)) return { ok: true };
+  if (getStorageMode() !== 'supabase') return { ok: true, skipped: true };
   if (!isBrowserOnline()) return { ok: false, skipped: true, error: 'Offline — the delete did not run. Retry once you are back online.' };
   const supabase = getSupabase();
   if (!supabase) return { ok: true, skipped: true };
@@ -2141,6 +2200,14 @@ const CHAT_CHANNEL_LIST_COLUMNS = [
 
 /** The signed-in account's channels (newest activity first). Empty in local mode. */
 export async function fetchMyChannels(): Promise<ChatChannel[]> {
+  // Demo: the school's channels live in this browser (see demoLocalStore).
+  const demoChannels = readDemoTable('chat_channels');
+  if (demoChannels) {
+    return demoChannels
+      .map((row) => dbToRow<ChatChannel>(row))
+      .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) }))
+      .sort((a, b) => String(b.lastMessageTime || '').localeCompare(String(a.lastMessageTime || '')));
+  }
   if (getStorageMode() !== 'supabase' || !canAttemptChatRead()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
@@ -2185,6 +2252,12 @@ function toDisplayClock(value: unknown): string {
 
 /** Fetch one channel by id (RLS returns null unless the caller is a member). */
 export async function fetchChannelById(channelId: string): Promise<ChatChannel | null> {
+  const demoChannel = readDemoTable('chat_channels', { id: channelId });
+  if (demoChannel) {
+    if (!demoChannel.length) return null;
+    const c = dbToRow<ChatChannel>(demoChannel[0]);
+    return { ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) };
+  }
   if (getStorageMode() !== 'supabase' || !channelId || !canAttemptChatRead()) return null;
   const supabase = getSupabase();
   if (!supabase) return null;
@@ -2220,6 +2293,13 @@ export async function fetchRecentChannelMessages(
   channelId: string,
   limit = 200
 ): Promise<ChatMessage[]> {
+  const demoMessages = readDemoTable('chat_messages', { channel_id: channelId });
+  if (demoMessages) {
+    return demoMessages
+      .map((row) => dbToRow<ChatMessage>(row))
+      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) }))
+      .slice(-limit);
+  }
   if (getStorageMode() !== 'supabase' || !channelId || !canAttemptChatRead()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
