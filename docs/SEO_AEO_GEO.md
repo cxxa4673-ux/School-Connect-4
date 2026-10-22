@@ -1,6 +1,8 @@
 # SEO / AEO / GEO — how this app is built for crawlers and answer engines
 
-Status: 2026-09-29 · covers `/` and the `?view=` deep links.
+Status: 2026-09-29 (copy refreshed 2026-10-22 with WBJEE + the book store and
+classroom tools) · covers `/`, the `?view=` deep links, `public/landing.html`
+and the public institute directory.
 
 ## The problem this solves
 
@@ -25,7 +27,9 @@ src/data/seoLandingContent.ts          editorial copy, one record per public vie
 src/components/seo/PublicSeoLanding.tsx renders it + writes tags and JSON-LD
 src/lib/seo.ts                          site constants, tag writer, JSON-LD builders
 index.html                              no-JS fallback tags + site-wide #ld-site graph
-public/robots.txt, public/sitemap.xml   crawl surface
+public/robots.txt, public/sitemap.xml   crawl surface — landing.html, the four
+                                       SEO landings, the institute directory
+                                       and the four legal pages
 public/og/*.png                         1200×630 social cards
 src/lib/__tests__/seoLanding.test.tsx   the audit checklist, as a regression test
 ```

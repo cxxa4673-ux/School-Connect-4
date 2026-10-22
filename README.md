@@ -1,13 +1,13 @@
 # School-Connect
 
-**CBT & AI academic ecosystem for JEE, NEET, Boards and more.**
+**CBT & AI academic ecosystem for school, Boards, JEE, NEET and more.**
 
-School-Connect is a SaaS exam-prep platform with an NTA-pattern CBT test engine, a filterable previous-year question (PYQ) bank, Gemini/Groq-powered AI study tools, spaced revision, and **four separate portals** — Student, Parent, Teacher, and Institution.
+School-Connect is a SaaS school + exam-prep platform with an NTA-pattern CBT test engine, a filterable previous-year question (PYQ) bank, AI study tools on a Groq → NVIDIA → Gemini → free.ai chain, spaced revision, a library + book store, an institute directory, and **four separate portals** — Student, Parent, Teacher, and Institution — plus a platform-admin control room behind them.
 
-Live site: [https://school-connect-4-bvtv.vercel.app](https://school-connect-4-bvtv.vercel.app)  
+Live site: [https://school-connect-4-bvtv.vercel.app](https://school-connect-4-bvtv.vercel.app) \
 Public landing page: [`/landing.html`](https://school-connect-4-bvtv.vercel.app/landing.html)
 
-Free to start. Sign in with **Google, email, or mobile OTP**. Independent candidates and schools/coaching institutes both work on the same product.
+Free to start. Sign in with **Google, email, or mobile OTP**. Independent candidates, solo teachers and schools/coaching institutes all work on the same product.
 
 ---
 
@@ -18,37 +18,48 @@ School-Connect is one workspace that covers the full prep loop:
 1. **Practise** on an NTA-style CBT engine (timer, question palette, mark-for-review, +4/−1).
 2. **Analyse** every attempt with an AI weakness report (topic-by-topic, honest empty states — no invented numbers).
 3. **Revise** with spaced flashcards, mind maps, formula sheets and a syllabus tracker.
-4. **Connect** students, parents, teachers and institutions through chat, doubts, groups and a campus console.
+4. **Read** in the Library (NCERT + school material) and buy/sell books in the Book Store.
+5. **Connect** students, parents, teachers and institutions through chat, doubts, groups and a campus console.
 
-There is **no demo login**. Every visitor signs in with a real account. Data is scoped per user and per institution — a new student never sees another student’s scores, chats, or Apex Academy showcase content.
+Data is scoped per user and per institution — a new student never sees another student’s scores, chats, or another school’s material.
 
 ---
 
 ## Who it is for
 
-| Role | Portal | What they get |
+| Surface | Portal | What they get |
 | --- | --- | --- |
-| **Student** | Independent or enrolled in an institution | Dashboard, CBT mocks, PYQs, NCERT, syllabus, AI tools, flashcards, mind maps, analytics, chat, friends, groups, forum, marketplace |
+| **Student** | Independent or enrolled in an institution | Dashboard (with campus box), CBT mocks, PYQs, Library, Book Store, syllabus, AI tools, flashcards, mind maps, analytics, chat, friends, groups, forum |
 | **Parent** | Parental Guard | Live child overview, syllabus progress, CBT scorecards, AI Progress Guard reports, consent-based child linking, family chat |
-| **Teacher** | Faculty Desk | Batches, question/PYQ authoring, test composer, doubt queue, syllabus mastery matrix, content marketplace |
-| **Institution admin** | Campus console | Batches, student roster, faculty roster, campus CBT exams & ranks, exam/class catalog, audit log |
+| **Teacher** | Faculty Desk | Dashboard, My Batches, CBT Studio, Gradebook, Attendance, Assignments, Lesson plans, Class performance — plus Library uploads and Book Store selling from the rail |
+| **Institution admin** | Registrar campus console | Dashboard, Students, Faculty, Batches, Examinations, Attendance, Timetable, Public profile, Join requests, Settings (incl. Exams & Classes), Activity log |
+| **Platform admin** | Control room (`?view=admin-console`) | People, institutes & approvals, curriculum, question bank, test studio, study library, notices, store & payments, review moderation, audit, analytics, system health |
 
 Account types:
 
 - **Independent** — a student/parent/teacher studying or teaching on their own.
-- **Institution** — a school, coaching institute or tuition center. Admins enroll students and faculty by School-Connect ID (`SC-STU-…`, `SC-TCH-…`, `SC-INS-…`).
+- **Institution** — a school, coaching institute or tuition center. Admins enroll students and faculty by School-Connect ID (`SC-STU-…`, `SC-TCH-…`, `SC-INS-…`), or students can send a **Join Request** from the public institute profile.
+- **Staff designations** — principal, vice-principal, PGT/TGT etc. The UI follows the designation: a teaching designation gets the Faculty Desk, a non-teaching one gets the campus console (see `docs/INDEPENDENT_TEACHER.md`).
 
 ---
 
-## Exams & subjects
+## Exams & classes
 
-Built around the papers students actually sit:
+Built around the papers students actually sit. The picker is deliberately short (a Class 6 kid and a JEE dropper must not stare at a wall of entrance exams):
 
-- **JEE Main** · **JEE Advanced** · **NEET UG**
-- **CBSE Class 10 / 11 / 12**
-- **SSC CGL** · **UPSC CSE** · **NDA / CDS**
+- **Boards** (CBSE / state, Class 1–12)
+- **JEE Main** · **JEE Advanced** · **WBJEE** · **NEET UG** · **CUET UG** · **NDA / CDS** · **Other**
 
-Subjects: **Physics, Chemistry, Mathematics, Biology**. Classes 6–12 plus Dropper / Graduate. Institution admins can add extra exams and class labels from **Exams & Classes**.
+Legacy values (`CBSE Class 10/11/12`, `SSC CGL`, `UPSC CSE`) still resolve for older profiles and papers, so nothing breaks — they are simply no longer pushed at new users.
+
+Classes: **Class 1 → Class 12**, plus **Dropper Batch** and **Graduate / Other**. Subjects for the competitive tracks: **Physics, Chemistry, Mathematics, Biology**.
+
+Institution admins and platform admins can add exams and class labels from **Exams & Classes**; the catalog is merged additively, so nobody’s custom entry ever disappears.
+
+Two tracks decide what a learner sees:
+
+- a **school-linked** student gets their school’s material and **Classroom Tests**;
+- an **independent aspirant** gets the exam-scoped **PYQ bank** and mock series (PYQ is hidden for school-only classes 1–8 and for teachers — see `src/lib/trackRules.ts`).
 
 ---
 
@@ -59,24 +70,27 @@ Subjects: **Physics, Chemistry, Mathematics, Biology**. Classes 6–12 plus Drop
 | Screen | What it does |
 | --- | --- |
 | **Dashboard** | Streaks, daily challenges, recent accuracy, revision due, performance trends. Numbers always come from real attempts — unknown values show `—`, never a fake constant. |
-| **Study** | Chapter/topic study hub with a timer. |
+| **Campus card (in dashboard)** | For a school-linked learner: attendance, today’s periods, homework due and marks — **inside the dashboard**, not a separate tab. |
+| **Study** | Chapter/topic study hub with a timer. Two tabs: **Explore** (all material) and **Meri Study** (what you took/bought). |
+| **Library** | **NCERT Hub** (class → book → chapter → PDF) + **School Library** (teacher/admin uploads for their school). Staff also get *Upload / manage*. |
+| **Book Store** | Free and paid books from teachers and institutes. Buy once, read forever — the file stays in **My books** even if the seller later deletes it. Ratings come from buyers only. |
 | **Revise & Flashcards** | Spaced-repetition queue. Cards generated from weak topics and AI tools; due counts are live. |
 | **Mind Maps** | Branch maps of a chapter/topic. Rename a branch and the label + name stay in sync. |
 | **Previous Year Questions (PYQs)** | Filter by exam, year, subject, chapter. Practise topic-wise. AI breakdown of a question. Bookmark the ones you miss. |
-| **Test Series & CBT Engine** | Full mocks, chapter tests, PYQ papers, AI booster drills, institution assessments. Timed NTA UI: palette (answered / not answered / marked / not visited), Save & next, Mark for review, Clear response, sectional nav. |
+| **Classroom Tests** | The school’s own papers (school-linked accounts only). |
+| **CBT Test Series** | Full mocks, chapter tests, PYQ papers, AI booster drills, institution assessments. Timed NTA UI: palette (answered / not answered / marked / not visited), Save & next, Mark for review, Clear response, sectional nav. |
 | **CBT live + result** | Server-side scoring (answer key never reaches the browser before submit). Negative marking travels with the paper and is clamped 0–10. Post-test AI weakness diagnostic; if AI fails, the scorecard still stands and says so. |
-| **NCERT Hub** | NCERT material in-app, tied to the syllabus. |
 | **Syllabus Tracker** | Mark topics complete. Status rolls up to chapter → subject %. Parents see the same progress. |
 | **My Tests History** | Every attempt, scorecard, solutions snapshot. |
 | **Bookmark Questions** | Notes + tags. Build a practice set from bookmarks. |
-| **Study Repository** | Student-side marketplace of teacher-authored notes, tests and resources. |
 | **Daily Goals** | Today-only checklist (older unfinished goals are not today’s debt). |
-| **Study Analytics** | Accuracy trends, attempt history, study heatmap calendar. |
+| **Analytics & Readiness** | Accuracy trends, attempt history, study heatmap calendar, exam readiness. |
 | **AI Tools** | Ten study tools (see below) + floating **Connect AI** mentor. |
 | **Chat** | WhatsApp-style messenger: DMs with classmates/teachers/parents, class groups, doubts, attachments, voice notes, reactions, reply, edit, recall, typing, online presence, WebRTC voice/video calls. |
 | **Friends** | Add by School-Connect ID. Incoming-request badge. |
 | **Study Groups** | Create / join groups; opens a group channel. |
 | **Discussion Forum** | Threads for the community. |
+| **Explore Institutes** | Public directory of schools/coaching: search, filters, profile, reviews, join request, WhatsApp enquiry. |
 
 ### Parent (Parental Guard)
 
@@ -90,22 +104,48 @@ Subjects: **Physics, Chemistry, Mathematics, Biology**. Classes 6–12 plus Drop
 
 ### Teacher (Faculty Desk)
 
-- **Faculty Overview** + **My Batches & Students**.
-- **Student Syllabus Mastery Matrix** (by the teacher’s real subject).
-- **+ Add Question / PYQ** — create, edit, withdraw. Ownership by author id.
-- **+ Compose Test** — duration, marking scheme, question set. Edit in place without wiping attempt history.
-- **Doubt Resolution Queue** — open `isDoubt` threads, not a fake count.
-- **Content Marketplace** — publish / edit / unpublish notes and tests.
-- Chat with students and parents (role-aware channel types).
+- **Dashboard** — today’s classes, doubts waiting, work to grade, honest counts.
+- **My Batches** — the batches this teacher really teaches, with their students.
+- **CBT Studio** — compose a paper (class-wise / batch-wise), upload material, read results in one place. Duration, marking scheme, question set; edit in place without wiping attempt history.
+- **Gradebook** — marks grid per assignment/paper.
+- **Attendance** — the daily register (present / absent / late), one row per student per day.
+- **Assignments** — set coursework with due date and rubric; collect **real submissions** (note + file) and grade them.
+- **Lesson plans** — the week board.
+- **Class performance** — class-level report.
+- **Library** — upload / manage material for the school’s students.
+- **Meri Books / Bikri** — seller panel: sales, rating, earning after the platform fee, payout records, payment confirmation.
+- Chat with students and parents (role-aware channel types; doubts are answered in Chat, not a separate queue).
 
-### Institution admin (Campus console)
+### Institution admin (Registrar campus console)
 
-- **Campus Overview** — real roster counts, never seeded “1 student / Batch 1”.
-- **Active Batches** — create, rename, delete, assign tests. Audit-logged.
-- **Enrolled Students** — enroll / move / unenrol by School-Connect ID (verified against a real profile). Stamps `institution_id` so campus analytics actually light up.
-- **Faculty Showcase** — add/remove teachers by `SC-TCH-…` with name, subject, qualifications.
-- **Campus CBT Exams & Ranks** — institute-scoped papers and leaderboards.
-- **Exams & Classes** — global catalog used by signup/onboarding dropdowns. Admin-only writes.
+- **Dashboard** — real roster counts, never seeded “1 student / Batch 1”.
+- **Students** — enroll / move / unenroll by School-Connect ID (verified against a real profile); approve join requests.
+- **Faculty** — add/remove teachers by `SC-TCH-…` with designation, subject, qualifications.
+- **Batches** — create, rename, delete, assign teachers and tests. Audit-logged.
+- **Examinations** — institute-scoped papers, ranks and coverage.
+- **Attendance** — the campus register (all batches).
+- **Timetable** — the weekly period grid that feeds the learner’s “today’s periods”.
+- **Public profile** — the listing that appears in Explore Institutes (about, facilities, results, address, batch fees/seats), submitted for approval.
+- **Join requests** — approve a request → the student is enrolled automatically (typing an ID still works).
+- **Settings → Exams & Classes** — the catalog used by signup/onboarding dropdowns.
+- **Activity log** — every admin write, with before/after.
+- **School tools** — Library, Book store, AI tools and Explore institutes open *inside* the console, not in the student shell.
+
+### Platform admin (control room)
+
+`?view=admin-console`, server-verified by `PLATFORM_ADMIN_EMAILS`. Six areas / 14 modules: **Overview · People (Users & roles, Institutes, Family & links, Listing approvals) · Learning (Curriculum, Question bank, Test studio, Study library) · Communications (Notices) · Operations (Store & payments, Review moderation, Action audit) · Insights (Platform analytics, System health)**. Demo access is not a console tile: platform admins are always allowed, and extra emails come from `DEMO_ACCESS_EMAILS` or `POST /api/platform-admin/demo-access`.
+
+---
+
+## Demo school (v2.1.6)
+
+There is **no public demo login** — every visitor signs in with a real account. But an account that the operator allowed (see below) gets one extra card in the sidebar: **Demo school → Load demo school**.
+
+- The school is **built in the browser** by `src/lib/demoSchool.ts` + `src/lib/demoLocalStore.ts` — ~13 ms, 349 profiles (195 students, 13 sections across classes 6–12, 24 staff, 130 parents), register, timetable, assignments, submissions, marks, tests, attempts, chat and an audit trail.
+- It **never writes to Supabase**. Reads answer from the in-browser table map, writes (attendance, submissions, chat, audit) stay in the sandbox, and **Remove** clears it instantly.
+- Four lenses — **Principal (office) · Teacher · Student · Parent** — so every screen can be demonstrated without touching real data.
+- Access is still the server’s decision: `DEMO_ACCESS_EMAILS`, a row in `demo_access_grants` (added through `/api/platform-admin/demo-access`), or a platform admin (always allowed). The last “yes” is remembered per account, so a dead backend cannot hide a demo that works offline.
+- Rows written by **older** versions are removed with [`supabase/DELETE_DEMO_DATA.sql`](supabase/DELETE_DEMO_DATA.sql) (Supabase → SQL Editor → paste → Run). It is guarded, re-runnable, and prints a proof table. `npm run check:demo-purge` proves it on a real PostgreSQL engine.
 
 ---
 
@@ -136,7 +176,7 @@ If a provider is down or out of quota, the next one answers. If all fail, the ro
 | Mnemonics | Hinglish tricks / stories |
 | Explain Like I’m 5 | Simple analogy + real version |
 
-Subject and Level are **derived from the signed-in profile** (never hardcoded Physics/Class 12). Languages: Hinglish, English, हिंदी. Actions: copy, `.txt` download, **Sunen** (TTS), regenerate, recent history.
+Subject and Level are **derived from the signed-in profile** (never hardcoded Physics/Class 12). Languages: Hinglish, English, हिंदी. Actions: copy, `.txt` download, **Sunen** (TTS), regenerate, recent history. Parents can run the same tools *for their child*.
 
 ### Connect AI assistant
 
@@ -150,7 +190,7 @@ Details: [`docs/AI_PROVIDER_CHAIN.md`](docs/AI_PROVIDER_CHAIN.md), [`docs/AI_STU
 
 ## Auth & onboarding
 
-Sign-in channels (all real — no `?demo=1`):
+Sign-in channels (all real — there is no `?demo=1` login):
 
 | Channel | Primary | Fallback |
 | --- | --- | --- |
@@ -161,7 +201,7 @@ Sign-in channels (all real — no `?demo=1`):
 
 After first sign-in the **onboarding** page asks role, class, target exam (and institution details for admins). Completing it is stored per user id so a token refresh never dumps a returning user back on Welcome.
 
-Every account gets a **School-Connect ID** (`SC-STU-4821`, `SC-PAR-…`, `SC-TCH-…`, `SC-INS-…`) used to link parents, enroll students, and start chats. IDs are validated (format + role) before any link/enrol.
+Every account gets a **School-Connect ID** (`SC-STU-4821`, `SC-PAR-…`, `SC-TCH-…`, `SC-INS-…`) used to link parents, enroll students, start chats and send join requests. IDs are validated (format + role) before any link/enroll.
 
 Password change requires the current password. Account deletion requires password or OTP proof, then wipes local + server data and lands on login.
 
@@ -181,11 +221,41 @@ Messenger look (own bubbles indigo, incoming slate, pinned to the viewport like 
 
 ---
 
+## Library, Book Store & money
+
+Three doors onto one shelf (full model: [`docs/LIBRARY_AND_STORE.md`](docs/LIBRARY_AND_STORE.md)):
+
+| | What it is | Who can write |
+| --- | --- | --- |
+| **Library** (`?view=ncert`) | NCERT books + the school’s own uploads | Teacher / institution admin (their school only) |
+| **Book Store** (`?view=book-store`) | Global free & paid books from teachers and institutes | Teacher / institution admin (publish) |
+| **Meri Study / My books** | What this account took or bought — the same list everywhere | — |
+| **Seller panel** (`?view=seller-panel`) | Sales, rating, earnings, payouts, payment confirmation | Teacher / institution admin |
+
+- School material (`audience: 'school'`) is **never** shown to another school’s students.
+- Prices are stored in **paise**. Platform commission is **15 %** (`PLATFORM_FEE_PCT`), frozen per order — changing it later never rewrites an old order.
+- Payments are **gateway-agnostic** today (manual/offline confirmation); Razorpay/Stripe/Cashfree plug into one interface without touching the store UI. No credit card is needed to run the site.
+- A buyer keeps access even if the seller later deletes or unpublishes the book.
+
+---
+
+## Institute Discovery
+
+- The admin fills a **public profile** (auto-filled from the campus data; about, facilities, results, address, batch fees/seats), then sends it for review.
+- A **platform admin** approves or rejects it in the console.
+- `?view=institutes` is readable **without signing in**: search + filters, profile, verified reviews (only enrolled students/parents), WhatsApp enquiry.
+- **Join Request** → the institute’s *Join requests* tab → approve → the student is enrolled automatically. The old “type the `SC-INS-…` code” flow still works.
+- Honest failure states: backend unconfigured → “available nahi”, migration missing → `503 MIGRATION_MISSING`, nothing approved → an empty-state sentence, never fake institutes.
+
+Details: [`docs/INSTITUTE_DISCOVERY.md`](docs/INSTITUTE_DISCOVERY.md).
+
+---
+
 ## Design & UX
 
-- **Dark-first** slate-950 canvas, blue-600 primary, indigo→purple→pink brand gradient. Optional light theme via an in-app toggle (never forced by OS on first visit).
+- **Role-driven themes.** Student/parent stay on the dark slate canvas; the teacher gets the faculty design layer; an institution admin gets the Registrar campus console (cream, Bootstrap-grid shell); both follow the **designation**, not just the role — a principal with a teaching capability can open both.
 - React 19 + Tailwind 4 + `motion` page transitions. Heavy views are `React.lazy`.
-- Desktop: pinned sidebar + scrolling content column. Mobile: 60% drawer + bottom tab bar.
+- Desktop: pinned sidebar + scrolling content column. Mobile: 60% drawer + bottom tab bar (Home · Study & PYQ · AI Mentor · Chat · Library).
 - PWA (`public/sw.js`) — installable on phone/tablet/laptop; offline queue + cache; writes replay on reconnect.
 - Global `ErrorBoundary`, boot loader, sync-error banner, offline indicator, session-degraded banner. No blank white screens.
 - Legal: four public pages — Privacy Policy, Terms and Conditions, Contact & Support and Refund & Cancellation — at `/?view=privacy`, `/?view=tos`, `/?view=contact` and `/?view=refund`. Each is available in English and हिंदी (toggle in the page header), is readable without an account, and ends with its own Disclaimer / Acceptable Use / AI notice. Copy lives in `src/data/legalContent*.ts`; `npm run legal:export` writes the Markdown copies to `docs/legal/`.
@@ -197,14 +267,15 @@ Messenger look (own bubbles indigo, incoming slate, pinned to the viewport like 
 
 | Layer | Choice |
 | --- | --- |
-| UI | React 19, TypeScript, Vite 6, Tailwind 4 |
+| UI | React 19, TypeScript 5.8, Vite 6, Tailwind 4 |
 | Routing | **No react-router.** `currentView` in `AppContext`, synced to `?view=` |
 | State | `AppContext` (session + collections) + `StudyContext` + `CallContext` |
-| API | Express 4 in `server.ts` (dev middleware + prod server + Vercel function) |
+| API | Express 4 in `server.ts` (dev middleware + prod server + Vercel function), 78 routes |
 | Data | Supabase (Postgres + Auth + Storage + Realtime), localStorage fallback |
+| Files | Supabase Storage, or an S3-compatible bucket (Backblaze B2) via `STORAGE_PROVIDER` |
 | AI | Groq → NVIDIA → Gemini → free.ai (server-side) |
 | Charts / extras | recharts, motion, lucide-react, KaTeX, jsPDF, canvas-confetti |
-| Tests | Vitest + Testing Library (jsdom) |
+| Tests | Vitest + Testing Library (jsdom) — 346 files, 3,681 tests |
 | Hosting | Vercel (`api/index.mjs`) · Docker (`node:22-alpine`) · any Node 20+ host |
 
 ---
@@ -258,6 +329,7 @@ Google sign-in does **not** depend on one of them: `signInWithGoogle()` routes t
 - Use **separate** Supabase projects, AI keys and Sentry DSNs for dev and prod.
 - On Vercel **require** `APP_SESSION_SECRET` (`openssl rand -hex 48`) and a working server-only `REDIS_URL` before release: the first prevents intermittent 401s; the second shares OTP/rate-limit state across serverless instances. Follow the release gate in `docs/DEPLOY_CHECKLIST.md`.
 - `SUPABASE_SERVICE_ROLE_KEY` is **server-only**. Missing it → honest `503` on test submit / password reset / OTP lookup, never a fake success.
+- Books can outgrow the Supabase free bucket (1 GB). `STORAGE_PROVIDER=b2` + `B2_*` moves new uploads to Backblaze B2 without touching the store — see `docs/B2_SETUP.md` and `docs/STORAGE_NO_CARD.md`. Existing files stay where they are.
 
 Full operator guide: [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) · [`docs/DEPLOY_CHECKLIST.md`](docs/DEPLOY_CHECKLIST.md).
 
@@ -266,15 +338,18 @@ Full operator guide: [`docs/INFRASTRUCTURE.md`](docs/INFRASTRUCTURE.md) · [`doc
 ## Project map
 
 ```
-server.ts                  Express app: middleware + ~50 routes. Bundled to dist/server.cjs.
-src/server/                AI provider chain, sessions, OTP, parent-link, queue, shutdown.
-src/services/              ONLY place that talks to a backend (auth, data, AI, upload, chat…).
-src/lib/                   Pure helpers: config, validation, viewRoute, errors, mind-map…
+server.ts                  Express app: middleware + 78 routes. Bundled to dist/server.cjs.
+src/server/                AI provider chain, sessions, OTP, parent-link, storage provider, demo.
+src/services/              ONLY place that talks to a backend (auth, data, AI, upload, chat, store…).
+src/lib/                   Pure helpers: config, validation, viewRoute, trackRules, demoLocalStore, mind-map…
 src/context/               AppContext, StudyContext, CallContext.
-src/components/            Views by area: dashboard, study, pyq, test-engine, chat, ai…
+src/components/            Views by area: dashboard, study, pyq, test-engine, chat, store, institution, admin…
 src/types.ts               Shared domain types (roles, exams, tests, chat…).
-supabase/migrations/       Numbered SQL — schema + RLS history.
-public/                    landing.html, sw.js (PWA), setup SQL helpers.
+supabase/migrations/       96 SQL migrations — schema + RLS history.
+supabase/DELETE_DEMO_DATA.sql  Purge script for demo rows written by old versions.
+public/                    landing.html, sw.js (PWA), manifest, setup SQL helpers.
+books/                     Book Studio: print-ready A4 PDFs + chapter JSON (classes 1–12).
+scripts/bookgen/           The PDF typesetter (`python3 scripts/bookgen/bookgen.py`).
 api/index.mjs              Vercel serverless entry.
 docs/                      Architecture, AI, auth, deploy, audits. Start at docs/README.md.
 ```
@@ -282,10 +357,10 @@ docs/                      Architecture, AI, auth, deploy, audits. Start at docs
 Data flow:
 
 ```
-component → AppContext → dataService → Supabase | localStorage
+component → AppContext → dataService → demoLocalStore | Supabase | localStorage
 ```
 
-Components never import the Supabase client. Scoring is `POST /api/tests/:testId/submit` against a server-held answer key (`questions_safe` view hides answers from the client).
+Components never import the Supabase client. Scoring is `POST /api/tests/:testId/submit` against a server-held answer key (`questions_safe` view hides answers from the client). A loaded demo answers every read/write in `demoLocalStore` before the data layer asks anyone.
 
 ---
 
@@ -297,6 +372,7 @@ Components never import the Supabase client. Scoring is `POST /api/tests/:testId
 - Passwords never stored in localStorage. `service_role` never in a `VITE_` var.
 - Dev/debug strings are **gated**, not deleted (`src/lib/userFacingError.ts`).
 - Parent linking is request → student-accept only. Unknown child codes 404 server-side.
+- A demo session is pinned to the account that loaded it; a demo left on a shared device cannot build a school for the next login.
 
 See [`SECURITY.md`](SECURITY.md).
 
@@ -313,7 +389,11 @@ Set `DEV_TEST_EMAIL` / `DEV_TEST_PASSWORD` in `.env.local` (git-ignored). Server
 | `/` | App (login if signed out) |
 | `/landing.html` | Public marketing page |
 | `/?view=dashboard` | Student home (role-gated — a student cannot open `teacher-portal`) |
-| `/?view=privacy` · `/tos` · `/contact` · `/refund` | Legal pages (Privacy, Terms, Contact & Support, Refund) — public, English + हिंदी |
+| `/?view=ncert` | Library (NCERT Hub + School Library) |
+| `/?view=book-store` · `?view=seller-panel` | Book Store · teacher/institution seller panel |
+| `/?view=institutes` · `?view=institute-profile&ins=…` | Public institute directory + profile (works signed out) |
+| `/?view=admin-console` | Platform admin control room (server-verified) |
+| `/?view=privacy` · `?view=tos` · `?view=contact` · `?view=refund` | Legal pages (Privacy, Terms, Contact & Support, Refund) — public, English + हिंदी |
 | `GET /api/health` | Liveness + AI chain state |
 | `GET /api/public-config` | Runtime subset the browser will use (no secrets) |
 | `GET /api/auth/diagnostics` | Channel-by-channel auth setup (sends no mail/SMS) |
@@ -334,20 +414,39 @@ npm test                    # vitest run
 npm run check:schema        # frontend ↔ DB drift + coverage + BOTH SQL paths applied
 npm run check:sql-applies   # setup script & migrations really run (twice) + converge
 npm run check:chat          # chat schema + Realtime
+npm run check:design        # design-token / control inventory
+npm run check:buttons       # raw <button> budget (no file may grow)
+npm run check:demo-purge    # DELETE_DEMO_DATA.sql on real Postgres: demo gone, real kept
 npm run test:store-db       # Book Store schema + RLS money/rating rules (real Postgres)
 npm run test:parent-link-db # parent<->child link columns cannot be self-granted
+npm run test:designation-db # designation capability guard
 npm run test:embargo-db     # a scheduled paper cannot be read before its time
 npm run audit:teacher       # full teacher-account audit suite (~13 min, findings JSON)
+npm run legal:export        # src/data/legalContent*.ts → docs/legal/*.md
 npm run preview:ai-formatting
 ```
 
 Before a handoff: `npx tsc --noEmit` · `npx vitest run` · `npm run build`.
-CI: `.github/ci.workflow.yml` runs all of it on every push and PR — **ise
-activate karne ke liye ek kadam baki hai**:
-`git mv .github/ci.workflow.yml .github/workflows/ci.yml` (jis bot ne ise banaya
-usko `workflows` permission nahi thi). Usi waqt purani
-`.github/workflows/npm-publish.yml` hata dena — wo private package ko publish
-karne ki koshish karti hai aur hamesha fail hogi.
+GitHub Actions is **not the gate** here: the CI workflow sits at
+`.github/ci.workflow.yml`, outside `.github/workflows/`, so GitHub never loads
+it, and the only loaded workflow (`npm-publish.yml`) fires on a release to
+publish an npm package this project does not publish. The three commands above,
+plus `npm run check:schema`, are the real gate — every PR records their result.
+
+---
+
+## Versioning
+
+Every release is an annotated git tag on `main`; rollback = deploy that tag.
+
+| Tag | What |
+| --- | --- |
+| `v1.0.0` | Last `main` before the v2 line — QA sweep, classroom records, timetable, uploads |
+| `v2.0.0` | Demo school + versioning setup |
+| `v2.1.5` | Demo seeding fixes |
+| **`v2.1.6`** | **Demo moved into the browser; `DELETE_DEMO_DATA.sql`; demo codes in the real SC format** |
+
+Details and the rollback commands: [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
 ---
 
@@ -355,11 +454,16 @@ karne ki koshish karti hai aur hamesha fail hogi.
 
 | Doc | For |
 | --- | --- |
-| [docs/README.md](docs/README.md) | Index of every doc |
+| [docs/README.md](docs/README.md) | Index of every doc (84 files) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the pieces fit |
 | [docs/LIBRARY_AND_STORE.md](docs/LIBRARY_AND_STORE.md) | Library → Book Store → Study (ek hi base) |
+| [docs/INSTITUTE_DISCOVERY.md](docs/INSTITUTE_DISCOVERY.md) | Public directory, join requests, reviews |
+| [docs/DEMO_SCHOOL_PLAN.md](docs/DEMO_SCHOOL_PLAN.md) · [docs/DEMO_SCHOOL_DATASET.md](docs/DEMO_SCHOOL_DATASET.md) | The demo school, and what is inside it |
+| [docs/TEACHER_PORTAL_GRADEBOOK.md](docs/TEACHER_PORTAL_GRADEBOOK.md) | Faculty desk design + tabs |
+| [docs/CBT_STUDIO_PLAN.md](docs/CBT_STUDIO_PLAN.md) | One exam pipeline for teacher/student/institution |
 | [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) | Env vars, deploy targets, what breaks when something is missing |
 | [docs/DEPLOY_CHECKLIST.md](docs/DEPLOY_CHECKLIST.md) | Production go-live |
+| [docs/VERSIONING.md](docs/VERSIONING.md) | Tags, rollback, additive-only migrations |
 | [docs/AI_PROVIDER_CHAIN.md](docs/AI_PROVIDER_CHAIN.md) | Groq → NVIDIA → Gemini → free.ai |
 | [docs/AI_STUDY_TOOLS.md](docs/AI_STUDY_TOOLS.md) | Study-tool prompts, budgets, Subject/Level |
 | [docs/GO_LIVE_AUTH.md](docs/GO_LIVE_AUTH.md) | Real signup/login setup (Hinglish) |

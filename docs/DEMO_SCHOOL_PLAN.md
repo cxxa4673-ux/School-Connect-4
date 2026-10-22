@@ -37,7 +37,8 @@ Independent student / platform content **is phase me nahi**.
    dena ho to `DEMO_ACCESS_EMAILS=aap@gmail.com,team@gmail.com` ya in-app grant
    `/api/platform-admin/demo-access`.
 3. Redeploy → sign in → **sidebar ke neeche "Demo school"** card →
-   **Load demo school**. Ek hi click me poori school banti hai (~5,000 rows).
+   **Load demo school**. Ek hi click me poora school browser me ban jaata hai
+   (~13 ms, zero network, zero DB rows) — v2.1.6 se.
 4. Ab **top strip** se lens badlo: Principal / Teacher / Student / Parent.
    `Remove` dabaane par poora demo (aur sirf demo) chala jayega.
 
@@ -50,14 +51,16 @@ lens ke andar se ho jaata hai. UI me verdict OWNER ke email par keyed hai
 **Platform Admin** shortcut gayab nahi hota.
 
 Baaki design neeche jaisa tha, wahi ship hua (numbers code ke hisaab se updated).
+**Neeche ke sections v2.1 (server-seeded) design ka record hain** — data ka shape
+wahi hai, par jagah Supabase ki nahi, `demoLocalStore` ki hai.
 
 ---
 
 ## 0. Ek line me
 
 Ek demo school (classes 6–12, 13 sections, 195 students, 24 staff, timetable, register, homework, papers,
-chat/doubts, parents) **server par asli rows** ke roop me banta hai — kisi real school se
-alag tenant. Jis account ko server ne
+chat/doubts, parents) banta hai — kisi real school se alag tenant.
+*(v2.1.6: ab ye rows server par nahi, is browser ke `demoLocalStore` me banti hain.)* Jis account ko server ne
 demo access diya hai, use dashboard par **Load / Remove** button milta hai, aur load ke baad
 wahi account **School · Teacher · Student · Parent** lens me switch karke poora product chala
 ke dekh sakta hai. Lens server verify karta hai — demo session kabhi real data ko chhoota

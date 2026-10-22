@@ -35,7 +35,7 @@ describe('teacher lens', () => {
     expect(classroom!.attendance.length).toBeGreaterThan(100);
     expect(classroom!.assignments.length).toBeGreaterThan(5);
     expect(classroom!.marks.length).toBeGreaterThan(0);
-    expect(classroom!.submissions.length).toBeGreaterThan(0);
+    expect(classroom!.submissions?.length ?? 0).toBeGreaterThan(0);
   });
 
   it('only shows THIS teacher’s classes', () => {

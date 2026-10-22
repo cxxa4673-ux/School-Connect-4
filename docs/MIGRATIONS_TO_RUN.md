@@ -1,8 +1,12 @@
-# Migrations — jo is chat me bane, aur ek saath kaise chalane hain
+# Migrations — kaun si, kis order me (aur ek saath kaise chalayein)
 
-**Status aaj (2026-10-21): inme se ek bhi run nahi hui hai.** Ye list isliye
-hai ki jab tumhara baaki kaam pura ho, tab **ek paste me sab** chali jaye — aur
-beech me kuch badalna pade to yahi file badal jaye, run baad me ho.
+**Status (2026-10-22): ye file ab ORDER ka record hai, "pending" ka nahi.**
+Jo migrations chali gayi hain wo applied hain; kya bacha hai ye
+`supabase/CHECK_PENDING_MIGRATIONS.sql` batata hai (har row par `OK` / `MISSING`).
+Naya project ya naya environment khada karna ho to yahi order follow karo —
+`supabase/migrations/` asli source hai, numbers yahan sirf reference ke liye
+hain. Sab statements idempotent hain, isliye dobara chalana safe hai; phir bhi
+pehle check chalao, phir `RUN_PENDING_MIGRATIONS.sql`.
 
 Do file hi kaafi hain:
 

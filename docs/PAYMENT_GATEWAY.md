@@ -9,7 +9,7 @@ badalna nahi padta**.
 
 | Layer | File | Kaam |
 |---|---|---|
-| Types | `src/types/store.ts` | Order / Review / Payout shapes, paise ↔ rupee, `PLATFORM_FEE_PCT` |
+| Types | `src/types.store.ts` | Order / Review / Payout shapes, paise ↔ rupee, `PLATFORM_FEE_PCT` |
 | Gateway contract | `src/services/payments/types.ts` | `PaymentGateway` interface (createIntent / verifyPayment / refund) |
 | Registry | `src/services/payments/index.ts` | `registerPaymentGateway()`, `getActiveGateway()` |
 | Default gateway | `src/services/payments/manualGateway.ts` | Free = turant settle, Paid = offline settle (seller mark karta hai) |

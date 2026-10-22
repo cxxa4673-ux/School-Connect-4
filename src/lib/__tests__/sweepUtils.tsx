@@ -138,6 +138,13 @@ export function assertLinksReal() {
 
 /** The golden assertion bundle run after every click and every view visit. */
 export function assertCleanScreen() {
+  // A per-screen boundary keeps the shell alive, which is the right behaviour —
+  // but a screen that fell back is still a failure. Catch it structurally
+  // instead of by copy, so the fallback's own text is free to change.
+  expect(
+    document.querySelector('[data-testid="view-error"]'),
+    'a screen crashed into the contained view-error fallback'
+  ).toBeNull();
   expect(document.body.textContent, 'dead-end copy on screen').not.toMatch(DEAD_END_TEXT);
   assertLinksReal();
 }
