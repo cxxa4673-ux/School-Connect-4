@@ -14,6 +14,7 @@ import React from 'react';
 import { Search, MapPin, Phone, ShieldCheck, ChevronRight, RefreshCw, GraduationCap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutions } from '../../services/discoveryService';
+import { demoInstituteListings } from '../../lib/demoInstitutes';
 import type { PublicInstitutionListing } from '../../types';
 import { useSEOMeta } from '../../lib/seo';
 import {
@@ -47,6 +48,15 @@ export const PublicInstitutesView: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
+    // DEMO: the directory is server-backed (RLS keeps other institutes private),
+    // so a demo session — which has no server session — could only show "not
+    // available". The demo school builds its own listing in the browser.
+    const demo = demoInstituteListings();
+    if (demo) {
+      setListings(demo);
+      setLoading(false);
+      return;
+    }
     const res = await fetchPublicInstitutions();
     if (res.ok && res.data) setListings(res.data.institutions);
     else setError(res.message || 'Directory load nahi ho payi.');

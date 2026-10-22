@@ -1,5 +1,6 @@
 import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
+import { ownSyllabusRecord, withOwnProgress, topicProgress } from '../../lib/syllabusProgress';
 import { useApp } from '../../context/AppContext';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
 import {
@@ -82,6 +83,7 @@ export const StudentDashboard: React.FC = () => {
     questions,
     institution,
     syllabus,
+    studentSyllabusRecords,
     dailyGoals,
     toggleGoal,
     testAttempts,
@@ -291,12 +293,15 @@ export const StudentDashboard: React.FC = () => {
     return filtered.length > 0 ? filtered : num >= 11 ? examScoped : [];
   }, [syllabus, currentUser?.standardClass, currentExam]);
 
-  const totalTopics = scopedSyllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
-  const completedTopics = scopedSyllabus.reduce(
-    (acc, ch) => acc + ch.topics.filter((t) => t.completed).length,
-    0
-  );
-  const syllabusPercent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+  /**
+   * Shared curriculum + the STUDENT'S own ticks (see lib/syllabusProgress).
+   * Without the overlay this card said "0% · 0/490" for a student who had
+   * finished more than half of their topics, because completion is stored on
+   * `student_syllabus_records`, never on the published chapter row.
+   */
+  const myOwnRecord = ownSyllabusRecord(studentSyllabusRecords, currentUser);
+  const myScopedSyllabus = withOwnProgress(scopedSyllabus, myOwnRecord);
+  const { done: completedTopics, total: totalTopics, percent: syllabusPercent } = topicProgress(myScopedSyllabus);
 
   // PYQ launcher cards: per-subject counts + year span from the loaded bank.
   // Only this student's exam counts here — a NEET aspirant must not see JEE

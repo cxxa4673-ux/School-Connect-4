@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } from '../../services/discoveryService';
+import { demoInstituteListings, demoInstituteReviews } from '../../lib/demoInstitutes';
 import type { InstitutionReview, PublicInstitutionListing } from '../../types';
 import { useSEOMeta } from '../../lib/seo';
 import { openInstitutesDirectory, readInstituteParam, locationLine, feesLine, waEnquiryLink, starsOf, averageRating } from './discoveryHelpers';
@@ -68,6 +69,14 @@ export const PublicInstituteProfileView: React.FC = () => {
     }
     setLoading(true);
     setError('');
+    // DEMO: same rule as the directory — the demo rows live in this browser.
+    const demo = demoInstituteListings()?.find((listing) => listing.id === id);
+    if (demo) {
+      setInst(demo);
+      setReviews(demoInstituteReviews(id) || []);
+      setLoading(false);
+      return;
+    }
     const res = await fetchPublicInstitutionDetail(id);
     if (res.ok && res.data) {
       setInst(res.data.institution);

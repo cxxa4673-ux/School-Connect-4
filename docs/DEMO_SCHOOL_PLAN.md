@@ -18,6 +18,11 @@
 > * `supabase/DELETE_DEMO_DATA.sql` removes rows written by the OLD versions;
 >   `npm run check:demo-purge` proves it on a real Postgres engine.
 >
+> **Live row counts:** the sections below still carry the RETIRED seed's numbers
+> (45 channels, ~15,600 rows). What the builder produces today — 349 profiles,
+> 9 channels / 39 messages, the whole learner half — is in
+> [`DEMO_SCHOOL_DATASET.md`](DEMO_SCHOOL_DATASET.md).
+>
 > `src/server/demoSchool.ts` and the migration stay for the legacy `/api/demo/*`
 > endpoints, but the UI no longer calls them.
 
@@ -449,7 +454,7 @@ question scope → syllabus copy → storage provider → timetable → submissi
 |---|---|
 | `demoAccess.test.ts` | env allowlist + grant table ka OR; kisi ke paas na ho → 403 |
 | `demoLens.test.ts` | header ke bina `req.user` unchanged; access nahi → 403; dataset nahi → 409; persona nahi → 409; valid → `req.user` = persona, `demo_` prefix; **platform-admin path par lens ignore** |
-| `demoSchool.test.ts` | **code ke exact numbers**: 195 students · 13 sections · 24 staff · 2,925 attendance · 442 slots · 5 channels/21 messages · 3 attempts; deterministic (2 builds = identical); timetable clash-free; every mark points at a real assignment |
+| `demoSchool.test.ts` | **code ke exact numbers**: 195 students · 13 sections · 24 staff · 2,925 attendance · 442 slots · 9 channels/39 messages · 3 attempts; deterministic (2 builds = identical); timetable clash-free; every mark points at a real assignment |
 | `demoSeed.test.ts` | idempotent seed; chunked insert; delete **har table** ko chhoota hai; verification pass ke baad 0 leftover |
 | `demoIsolation.test.ts` | demo lens se kiya write real institution/student par kabhi na land kare |
 | `demoSchoolData.test.ts` | pure helpers: naam generator, attendance pattern, period grid, lens → home route |

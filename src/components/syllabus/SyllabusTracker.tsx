@@ -10,6 +10,7 @@ import { ChapterLibraryStrip } from '../study/ChapterLibraryStrip';
 import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
 import { Button } from '../ui/Button';
+import { isDemoUser } from '../../lib/userScope';
 
 export const SyllabusTracker: React.FC = () => {
   const {
@@ -126,6 +127,34 @@ export const SyllabusTracker: React.FC = () => {
    * profile hydration, a teacher switches subject, or a student's syllabus goes
    * from empty to published.
    */
+  /**
+   * The student's OWN progress lives on their record, not on the shared
+   * curriculum: `syllabus_chapters` is the published platform syllabus (every
+   * topic `completed: false`), and each student's ticks are stored per student.
+   * The tracker used to count the shared rows alone, so a student with 40
+   * finished topics still read "0% · 0/N".
+   */
+  const ownSyllabusRecord = useMemo(() => {
+    if (currentUser.role !== 'student') return null;
+    const byId = studentSyllabusRecords.find((rec) => rec.studentId === currentUser.id);
+    if (byId) return byId;
+    const code = (currentUser.schoolConnectId || '').trim().toUpperCase();
+    return code
+      ? studentSyllabusRecords.find((rec) => (rec.schoolConnectId || '').trim().toUpperCase() === code) || null
+      : null;
+  }, [currentUser.id, currentUser.role, currentUser.schoolConnectId, studentSyllabusRecords]);
+  const ownChaptersByKey = useMemo(() => {
+    const map = new Map<string, SyllabusChapter>();
+    for (const chapter of ownSyllabusRecord?.chapters || []) {
+      map.set(`${chapter.standardClass}|${chapter.subject}|${chapter.name}`, chapter);
+    }
+    return map;
+  }, [ownSyllabusRecord]);
+  const withOwnProgress = (chapter: SyllabusChapter): SyllabusChapter => {
+    const own = ownChaptersByKey.get(`${chapter.standardClass}|${chapter.subject}|${chapter.name}`);
+    return own ? { ...chapter, topics: own.topics, status: own.status } : chapter;
+  };
+
   const examSubjects = useMemo(() => {
     const base = subjectsForExam(currentExam);
     const hasScience = syllabus.some((ch) => ch.subject === 'Science');
@@ -250,7 +279,20 @@ export const SyllabusTracker: React.FC = () => {
     // the PARENT's own curriculum under the child's name. No record + no mirror
     // rows = honest empty list, never someone else's chapters.
     const mirrorChapters = activeCode ? childMirror[activeCode]?.syllabus || [] : [];
-    const childChapters = isLocalMirror ? mirrorChapters : activeChildRecord?.chapters || [];
+    /**
+     * A DEMO parent monitors the demo CHILD's chapters.
+     *
+     * The device mirror is empty for a persona (the child never signed in on
+     * this device) — and the demo school ships a full record for every
+     * classmate. Without this fallback the parent's tracker said "0/0 — no
+     * chapters to show yet" while the child's record sat right next to it.
+     */
+    const childChapters =
+      isLocalMirror && mirrorChapters.length === 0 && isDemoUser(currentUser)
+        ? activeChildRecord?.chapters || []
+        : isLocalMirror
+        ? mirrorChapters
+        : activeChildRecord?.chapters || [];
     const filteredChildChapters = childChapters.filter((ch) => {
       if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
       return true;
@@ -1631,7 +1673,7 @@ export const SyllabusTracker: React.FC = () => {
     if (!tags.length) return true;
     return tags.some((t) => examMatches(t, currentExam));
   };
-  const filteredChapters = syllabus.filter((ch) => {
+  const filteredChapters = syllabus.map(withOwnProgress).filter((ch) => {
     if (currentUser.role === 'student' && !chapterInExam(ch)) return false;
     if (selectedSubject !== 'All' && ch.subject !== selectedSubject) return false;
     if (selectedClass !== 'All') {

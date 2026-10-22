@@ -17,6 +17,9 @@ import { motion } from 'motion/react';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { isDemoUser } from '../../lib/userScope';
+import { currentDemoSchool } from '../../lib/demoLocalStore';
+import { appToday } from '../../lib/appDate';
+import { buildDemoProgressReport } from '../../lib/demoParentReport';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { LearnerCampusCard } from './LearnerCampusCard';
@@ -101,6 +104,25 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   }, [roster]);
   const linkedId = activeChildId || currentUser.linkedChildIds?.[0] || null;
 
+  /**
+   * The demo school's student names, by School-Connect ID.
+   *
+   * A demo persona's children exist only inside the demo school: no accepted
+   * link request names them and no on-device account row does either, so the
+   * dashboard printed the raw `SC-STU-…` code for every child. The roster in
+   * the demo school IS the source of truth here.
+   */
+  const demoChildNames = useMemo(() => {
+    const map = new Map<string, string>();
+    if (!isDemoUser(currentUser)) return map;
+    for (const profile of currentDemoSchool()?.profiles || []) {
+      if (profile.role === 'student' && profile.schoolConnectId) {
+        map.set(profile.schoolConnectId.toUpperCase(), profile.name);
+      }
+    }
+    return map;
+  }, [currentUser.id, currentUser.email]);
+
   /** Accepted sent-entries carry the server-stamped child name (H17). */
   const nameForChild = (code: string): string => {
     const fromLink = (currentUser.sentChildRequests || []).find(
@@ -109,6 +131,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         ((r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() === code)
     )?.childName;
     if (fromLink) return fromLink;
+    if (demoChildNames.has(code)) return demoChildNames.get(code) as string;
+    // A scorecard carries its author's name — a linked child who has sat a test
+    // is named even when nothing else on this device knows them.
+    const fromAttempt = (testAttempts || []).find(
+      (a) => (a.userSchoolConnectId || '').trim().toUpperCase() === code
+    )?.userName;
+    if (fromAttempt) return fromAttempt;
     if (code === currentUser.linkedChildIds?.[0]) return childDisplayName;
     return code;
   };
@@ -140,10 +169,17 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       return all.filter((a) => !a.userSchoolConnectId);
     }
     const localAttempts = childMirror[linkedId]?.testAttempts || [];
-    // The four development personas are one connected school story. Their
-    // shared seed lives in mockData.ts rather than the local account registry,
-    // so the parent preview mirrors the linked demo student's seeded rows.
-    if (localAttempts.length === 0 && import.meta.env.DEV && isDemoUser(currentUser)) {
+    /**
+     * A DEMO parent reads the demo CHILD's scorecards.
+     *
+     * The device mirror is empty for a persona (the child never signed in on
+     * this device), and the old fallback was gated on `import.meta.env.DEV` —
+     * so in the deployed build the parent lens said "no test results yet" while
+     * the demo student it is linked to had a dozen attempts. The demo school's
+     * attempts arrive in `testAttempts` already (AppContext hydrates them), and
+     * every row carries the author's SC-ID, which is exactly the link.
+     */
+    if (localAttempts.length === 0 && isDemoUser(currentUser)) {
       return (testAttempts || []).filter(
         (a) => (a.userSchoolConnectId || '').trim().toUpperCase() === linkedId
       );
@@ -159,7 +195,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       return rec?.chapters || [];
     }
     const localSyllabus = childMirror[linkedId]?.syllabus || [];
-    if (localSyllabus.length === 0 && import.meta.env.DEV && isDemoUser(currentUser)) {
+    if (localSyllabus.length === 0 && isDemoUser(currentUser)) {
       const seeded = (studentSyllabusRecords || []).find(
         (r) => (r.schoolConnectId || '').trim().toUpperCase() === linkedId
       );
@@ -329,6 +365,29 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     activeDays: shareStats.activeDays,
   });
 
+  /**
+   * Demo mode has no server session, so `/api/ai/progress-report` can only
+   * answer 401 — the Reports tab was a dead end for the one role that demos it.
+   * Build the same data-derived report on-device instead; it is tagged
+   * `source: 'local'` so nobody reads it as model output.
+   */
+  const demoReport = () =>
+    buildDemoProgressReport({
+      studentName: childName,
+      attempts,
+      syllabus: childSyllabus,
+      today: appToday(),
+    });
+
+  // A demo parent lands on Reports with the report already written from the
+  // child's real rows, rather than an empty card telling them to press a button.
+  useEffect(() => {
+    if (!isDemoUser(currentUser) || !linkedId) return;
+    setAiReport(demoReport());
+    // `demoReport` closes over the same values its dependencies name.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id, currentUser.email, linkedId, attempts.length, childSyllabus.length]);
+
   const generateAIProgressGuard = async () => {
     // Keep the result visible even when the parent launches this from another
     // section; the previous action could finish off-screen and look unwired.
@@ -337,6 +396,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     // PARENT's own syllabus under the child's name (C3).
     if (!linkedId) {
       setReportError('Link your child first — there is no student data to analyse yet.');
+      return;
+    }
+    if (isDemoUser(currentUser)) {
+      setReportError(null);
+      setAiReport(demoReport());
       return;
     }
     setIsGeneratingReport(true);
