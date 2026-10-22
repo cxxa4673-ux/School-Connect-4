@@ -1,8 +1,14 @@
 # Institution Admin Portal — Registrar Theme Plan
 
-> Status: **plan only, no UI code written yet.**
+> Status: **SHIPPED — this document is now the design record, not a to-do.**
+> Built as `src/components/institution/InstitutionPortalShell.tsx` (+
+> `InstitutionPortal.tsx`, `InstitutionUi.tsx`, one component per tab) under the
+> `.inst-portal` scope, with the timetable migration
+> `20261022090000_institution_timetable.sql`. The console owns the whole window;
+> a fees page was **not** built (no data model) — `docs/PLAN_PART_G_ATTENDANCE_FEES.md`
+> is where that would live.
 > Theme source committed at `docs/design/institution-template/` (uiCookies *Registrar*, Bootstrap 5.3.8 + vanilla JS, free commercial licence, attribution optional — credit in `CREDITS.txt`).
-> Target: `institution_admin` gets the same depth the teacher portal got — shell, every tab, dark mode, motion, print, tests, gates.
+> Design intent: `institution_admin` gets the same depth the teacher portal got — shell, every tab, dark mode, motion, print, tests, gates.
 
 ---
 

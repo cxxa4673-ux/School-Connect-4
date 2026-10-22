@@ -136,7 +136,7 @@ key.
 | File | Kya karta hai |
 | --- | --- |
 | `src/server/aiProvider.ts` | Poora chain. `generateWithFallback()` ek request leta hai, chain pe chalata hai, pehla successful answer return karta hai (ya `null`). |
-| `server.ts` | 6 AI routes (`/api/ai/chat`, `weakness-analysis`, `smart-revision`, `study-content`, `progress-report`, `explain-question`) ab `getAIClient()` nahi, `generateWithFallback()` call karte hain. |
+| `server.ts` | 6 AI routes (`/api/ai/chat`, `weakness-analysis`, `smart-revision`, `study-content`, `progress-report`, `explain-question`) `generateWithFallback()` call karte hain (`getAIClient()` nahi). Plus `/api/ai/status` (chain + last error, keys redacted) aur `/api/ai/probe` (POST, ek provider ko live test karta hai). |
 | `scripts/nvidia-models.mjs` | Model dhoondhne / test karne ka helper. |
 
 ### Ek naya provider add karna

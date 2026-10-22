@@ -1680,7 +1680,17 @@ export async function fetchCollection<RowType>(
    * difference. `null` means "no demo is loaded", not "empty table".
    */
   const demoRows = readDemoTable(table, filter as Record<string, unknown> | undefined);
-  if (demoRows !== null) return demoRows as unknown as RowType[];
+  if (demoRows !== null) {
+    /**
+     * Same shape as a real read. The demo stores rows exactly like Postgres
+     * (snake_case), so returning them unmapped handed every screen
+     * `duration_minutes` where it reads `durationMinutes` — the crash behind
+     * "Something went wrong" on each demo lens. `dbToRow` is the same mapper
+     * the Supabase path ends with, so a demo screen and a real screen see
+     * identical objects.
+     */
+    return demoRows.map((row) => dbToRow<RowType>(row));
+  }
 
   // An offline read is a cache hit, not a backend/schema failure. AppContext
   // re-runs hydration on the browser's next online event.

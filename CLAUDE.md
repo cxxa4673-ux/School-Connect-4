@@ -5,9 +5,17 @@ working on **School-Connect**. Read this before making changes.
 
 ## What this is
 
-A SaaS education platform for competitive-exam prep (JEE / NEET / SSC / UPSC /
-CBSE). React 19 + TypeScript + Vite frontend, Express backend, Gemini AI
-(server-side), Supabase (optional behind a localStorage fallback).
+A SaaS education platform: school (Class 1–12) **and** competitive-exam prep
+(Boards, JEE Main, JEE Advanced, WBJEE, NEET UG, CUET UG, NDA/CDS). React 19 +
+TypeScript + Vite frontend, Express backend, a server-side AI chain
+(Groq → NVIDIA → Gemini → free.ai), Supabase (optional, behind a localStorage
+fallback).
+
+Four portals — **student, teacher, parent, institution** — plus a platform-admin
+console. Student and institution/teacher surfaces are deliberately separate
+components with separate shells; the theme follows the role (teaching
+designation → teacher theme, principal/non-teaching → institution theme).
+Do not merge them.
 
 ## Critical: TWO operating modes
 
@@ -16,7 +24,7 @@ The app auto-detects its mode. **Never hardcode env reads in a component.**
 | Mode | Trigger | Auth | Data |
 |------|---------|------|------|
 | **supabase** | `VITE_SUPABASE_URL` **and** `VITE_SUPABASE_ANON_KEY` are set | Real (Supabase Auth) | Supabase tables (localStorage = cache) |
-| **local** | neither is set (default) | Demo (validated email+password shape) | localStorage only |
+| **local** | neither is set (default) | Local accounts (validated email+password shape) | localStorage only |
 
 - Mode detection lives in `src/lib/config.ts` (`getStorageMode()`).
 - All data reads/writes go through `src/services/dataService.ts` (write-through
@@ -79,11 +87,14 @@ with a written reason, under a ratchet that only lets the list shrink.
 
 ```
 npm install      # install deps
-npm run dev      # dev server http://0.0.0.0:3000
+npm run dev      # dev server http://0.0.0.0:3000 (Vite middleware + Express)
+npm run preview  # build, then serve the REAL production bundle
 npm run lint     # tsc --noEmit type-check
-npm test         # vitest unit tests
+npm test         # vitest unit tests (346 files / 3,681 tests, ~16 min)
 npm run check:schema   # drift + migrations<->setup coverage + auth DDL + sync + apply/converge
 npm run check:sql-applies # dono SQL paths ko PGlite par chala kar verify karo
+npm run check:demo-purge  # demo data purge SQL still deletes every demo table
+npm run check:buttons     # button inventory budget (no dead/unlabelled buttons)
 npm run build    # production build -> dist/
 npm start        # serve production build
 ```
@@ -121,6 +132,26 @@ npm start        # serve production build
   NotFoundView, EmptyState, LegalPages, ErrorBoundary.
 - The floating AI bot (`ConnectAIAssistant`) is intentionally **not mounted** in
   chat views (`doubt-chat`, `chat`, `teacher-doubts`) — see `App.tsx`.
+- `AppView` in `src/context/AppContext.tsx` is the route union (53 views). Deep
+  links are `?view=…`; the public institute profile also carries `ins=<id>`.
+
+## Demo school (v2.1.6) — do not regress
+
+- The demo is **in-browser only**: `src/lib/demoLocalStore.ts` builds the seed
+  (in memory) and `dataService` reads demo tables from it. Only the session
+  ticket (`sc_demo_session`: owner, lens, school name) touches storage, so a
+  reload rebuilds an identical school. **Never** write demo rows to Supabase,
+  and never send a demo lens header to `/api/*`.
+- Signing out clears the in-memory store (otherwise the next account on the same
+  tab reads the previous visitor's school) but keeps the owner-scoped ticket.
+- A demo lens ALWAYS lands on a console shell, so `DemoLensBar` is mounted in
+  the faculty and campus console branches too — without it the lens is a
+  one-way door.
+- Access is server-granted: `DEMO_ACCESS_EMAILS` ∪ platform admins ∪
+  `demo_access_grants` (`src/server/demoSchool.ts`, `/api/demo/status`).
+  There is no public demo login and no demo credentials in the UI.
+- "Remove demo" must delete only the demo keys; `supabase/DELETE_DEMO_DATA.sql`
+  is the operator-side purge for rows created by the older server-seeded demo.
 
 ## SEO / AEO / GEO (read before touching metadata)
 
@@ -222,5 +253,5 @@ Any AI that writes or edits code in this repository MUST treat the 16-phase work
 - `SyllabusTracker.tsx` duplicates its tail under `edit_file` — always
   grep-verify EOF after edits. Python `str.replace` with assert-counts is the
   reliable edit path in this repo.
-- Gate before handoff: `tsc --noEmit`, `npx vitest run` (479), `npm run build`,
-  dev-server smoke (`/api/health` + OTP round-trip).
+- Gate before handoff: `npx tsc --noEmit`, `npx vitest run`, `npm run build`,
+  `npm run check:schema`, dev-server smoke (`/api/health` + OTP round-trip).

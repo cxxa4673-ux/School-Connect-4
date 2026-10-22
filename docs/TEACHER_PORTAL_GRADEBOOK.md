@@ -1,9 +1,18 @@
 # Teacher portal — faculty design (role 1 of 4)
 
-The teacher portal now uses the School-Connect faculty design layer
-(the shared design system plus Bootstrap 5.3.8 for its grid) while keeping
-School-Connect's own data and features. Nothing is a mock: every number,
-button and link is wired to the same app state the old faculty dashboard used.
+> **Status (v2.1.6): shipped.** The rail is **8 tabs** — Dashboard, My Batches,
+> CBT Studio, Gradebook, Attendance, Assignments, Lesson plans, Class
+> performance — plus the shared screens from the rail: Chat, Syllabus tracker,
+> Library, Meri Books / Bikri, Book Store, Study Groups, Discussion Forum,
+> AI Tools, Explore Institutes and (for a teacher who also runs the office)
+> Campus console. The old “Create Test / My Tests / Question bank” entries are
+> now one **CBT Studio** tab.
+
+The teacher portal uses the School-Connect faculty design layer (the shared
+design system plus hand-written Bootstrap-token CSS — `--bs-*` variables under
+`data-bs-theme`, no Bootstrap package) while keeping School-Connect's own data
+and features. Nothing is a mock: every number, button and link is wired to the
+same app state the old faculty dashboard used.
 
 The other three roles (student, parent, institution) are untouched. This is the
 first role in the role-by-role redesign.
@@ -20,7 +29,9 @@ first role in the role-by-role redesign.
 | **Gradebook** | The template's marks grid, fed by real submitted test attempts: one column per assessed test, per-student and per-test averages, a five-band scale, sticky name column and CSV export. Nothing is typed in by hand, so a cell can never drift from the student's own result screen. |
 | **Attendance** | The template's register, to the card: eyebrow `Quick attendance · <time> · <class>`, tallies (present / absent / late), a 4-across grid of learner pills, tap-to-cycle Present → Absent → Late, "Mark all present" and "Save register". Batch and date pickers sit in the card head. |
 | **Lesson plans** | The template's Mon–Fri week board: one column per weekday, plans per batch, done/undo and delete, week navigation and a batch filter. A plan is the teacher's own note — no period slot, because no timetable model exists. |
-| **Assignments & rubric** | The template's assignment list with a real rubric builder (criteria, points, weights), per-student status / marks / feedback, and the same create → mark flow as Add Question and Create Test. |
+| **Assignments & rubric** | The template's assignment list with a real rubric builder (criteria, points, weights), per-student status / marks / feedback, and the same create → mark flow as Add Question and Create Test. Students submit **real work** (note + file) against the assignment; the teacher's marking sheet shows that submission. |
+| **CBT Studio** | One place to compose a paper (class-wise / batch-wise), attach the question set, set duration/marking, publish or keep it a draft, and read results — replaces the old separate Create Test and My Tests entries. |
+| **Class performance** | Class-level report built from the same submitted attempts the Gradebook reads. |
 | **Doubts** | Template queue/assignment styling: subject filters, search, real open threads, reply opens the actual chat thread. |
 | **Question Bank / Add Question / Create Test / Marketplace** | Same features and handlers as before, inside the new shell and palette, with the template's form vocabulary (`gb-form-*`, Bootstrap controls). |
 
@@ -29,9 +40,9 @@ first role in the role-by-role redesign.
 - The brand is a real navigation button, not `href="#"`.
 - Every sidebar item, page-head action, card action, topbar control and footer
   link does something real.
-- Attendance, assignments and the gradebook are filled from real records (§5);
-  lesson plans and reports still have no data behind them, so they are still
-  **not** rendered — an empty template screen would be a fake screen.
+- Attendance, assignments, the gradebook, CBT Studio and class performance are
+  filled from real records (§5). Lesson plans are real rows the teacher writes
+  (they are the teacher's own week board, not an empty template screen).
 - The desk's original in-page tab bar is back at the top of every portal
   screen (§5), on top of the sidebar, exactly as the old faculty desk had it.
 

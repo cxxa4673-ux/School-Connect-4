@@ -1176,6 +1176,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   /** Read by async callbacks that must not close over a stale lens. */
   const demoLensRef = useRef<DemoLens | null>(null);
   demoLensRef.current = demo.activeLens;
+  /** The profile on screen right now (persona or real), for async guards. */
+  const currentUserRef = useRef<UserProfile | null>(null);
+  currentUserRef.current = currentUser;
 
   /**
    * The server's admin verdict is tagged with the exact signed-in identity that
@@ -1320,6 +1323,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       notificationPrefs: persona.notificationPrefs || undefined,
     }) as UserProfile;
 
+  /**
+   * Is a DEMO persona the profile on screen?
+   *
+   * Hydration runs asynchronously and often finishes AFTER a lens was entered
+   * (a token refresh, a retried profile read, the local session restore). Every
+   * one of those paths ends in `setCurrentUser(realProfile)`, which silently
+   * replaced the persona with the owner's account while the demo strip still
+   * claimed "Principal". The visible result was a reload inside the demo that
+   * dumped the visitor on their own student dashboard. Those setters ask this
+   * first and leave a persona alone.
+   */
+  const demoPersonaOnScreen = (): boolean =>
+    Boolean(demoLensRef.current) || isDemoUser(currentUserRef.current);
+
   const demoHomeFor = (lens: DemoLens): AppView =>
     lens === 'admin' ? 'institution-portal' : lens === 'teacher' ? 'teacher-portal' : lens === 'parent' ? 'parent-mirror' : 'dashboard';
 
@@ -1347,6 +1364,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { ok: false, message: 'The demo school is not loaded here.' };
       }
       const profile = personaToProfile(persona);
+      // Optimistic refs: hydration that lands in the same tick must already see
+      // that a persona is on screen.
+      demoLensRef.current = lens;
+      currentUserRef.current = profile;
       setCurrentUser((previous) => {
         if (!realProfileRef.current) realProfileRef.current = previous;
         return profile;
@@ -1358,13 +1379,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         schoolName: persona.institutionName,
         personaId: persona.id,
       });
-      setDemo((prev) => ({ ...prev, activeLens: lens, ownerId, ownerEmail, error: '', progress: '' }));
-      // The role guard in `setCurrentView` reads the PREVIOUS profile, so a
-      // persona switch navigates with the raw setter + the same URL sync the
-      // guard would have done.
+      setDemo((prev) => ({
+        ...prev,
+        activeLens: lens,
+        ownerId,
+        ownerEmail,
+        error: '',
+        progress: '',
+        // A restored lens (page reload) never went through `loadDemoSchool`, so
+        // it had no dataset — and the card, which needs one, disappeared. Paint
+        // the same summary the Load path paints.
+        canUseDemo: true,
+        dataset: prev.dataset || {
+          id: school?.datasetId || '',
+          institutionCode: school?.institutionCode || '',
+          schoolName: school?.schoolName || 'Demo school',
+          counts: school?.counts || {},
+          stages: {},
+          ready: true,
+          failures: [],
+          createdAt: new Date().toISOString(),
+        },
+      }));
+      /**
+       * Navigate on the NEXT task, not in this commit.
+       *
+       * The role guard runs as an effect of the same render and still sees the
+       * PROFILE FROM BEFORE the swap (React committed `setCurrentUser` and
+       * `setCurrentView` together). `teacher-portal` is not a student's screen,
+       * so the guard bounced the new persona straight back to `dashboard` — and
+       * a teacher cannot open a student dashboard, so the visitor landed on a
+       * "that screen stayed locked" notice every time they switched lens.
+       * By the next task the persona is the current user and its own home is
+       * allowed, so the switch lands where it should.
+       */
       const home = demoHomeFor(lens);
       setCurrentViewState(home);
       syncViewToUrl(home, { replace: true });
+      setTimeout(() => {
+        if (demoLensRef.current !== lens) return;
+        setBlockedView(null);
+        setCurrentViewState(home);
+        syncViewToUrl(home, { replace: true });
+      }, 0);
       return { ok: true };
     },
     // `personaToProfile`/`demoHomeFor` are pure; the setters are stable.
@@ -1387,7 +1444,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setDemo((prev) => (prev.canUseDemo ? { ...prev, canUseDemo: false, dataset: null } : prev));
       return;
     }
-    const ownerId = realProfileRef.current?.id || currentUser?.id || '';
+    /**
+     * WHOSE demo permission is this?
+     *
+     * `currentUser` is the seeded guest profile for the first paint
+     * (`user_stu_1`) and a PERSONA while a lens is active. Asking the server
+     * for the guest's permission wrote "not allowed" over a demo that had just
+     * loaded, and it hid the card for the rest of the session. Only a real,
+     * non-demo profile may answer.
+     */
+    if (isDemoUser(currentUser)) return;
+    const ownerId =
+      realProfileRef.current?.id ||
+      (currentUser?.id && currentUser.id !== INITIAL_PROFILES.student.id ? currentUser.id : '');
     if (!ownerId) return;
 
     // Owner-scoped: a demo session left by a previous login must not build a
@@ -1426,8 +1495,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDemo((prev) => ({
       ...prev,
       ownerId,
-      canUseDemo: status.canUseDemo || remembered || localLoaded,
-      dataset: localDataset || status.dataset,
+      /**
+       * A slow status answer must never take away a demo that is already on
+       * screen. `prev` is read at write time, so a lens entered while the
+       * request was in flight keeps its card.
+       */
+      canUseDemo: status.canUseDemo || remembered || localLoaded || prev.canUseDemo || Boolean(prev.dataset),
+      dataset: localDataset || prev.dataset || status.dataset,
       migrationMissing: false,
     }));
   }, [isAuthenticated, currentUser?.id]);
@@ -1438,11 +1512,62 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * old screens with the real account's data.
    */
   useEffect(() => {
-    if (!isAuthenticated || demo.activeLens || !currentUser?.id) return;
+    if (!isAuthenticated) return;
     const stored = readDemoSession();
-    if (!stored || stored.ownerId !== currentUser.id) return;
-    void enterDemoLens(stored.lens, currentUser.id, currentUser.email || '');
-  }, [isAuthenticated, currentUser?.id, demo.activeLens, enterDemoLens]);
+    if (!stored) return;
+    // Still inside the lens the visitor chose? Nothing to do.
+    if (demo.activeLens === stored.lens && isDemoUser(currentUser)) return;
+    /**
+     * Re-apply, not just "enter on boot".
+     *
+     * Hydration is asynchronous and can finish AFTER the lens was restored (a
+     * token refresh, a retried profile read, the local session restore). Those
+     * paths end in `setCurrentUser(realProfile)`, so a reload inside the demo
+     * landed on the owner's own dashboard while the demo strip still said
+     * "Principal". Re-applying the stored lens whenever the real profile wins
+     * makes the restore self-heal instead of depending on which promise
+     * resolved last.
+     */
+    const realId = isDemoUser(currentUser) ? stored.ownerId : String(currentUser?.id || '');
+    if (!realId || stored.ownerId !== realId) return;
+    const ownerEmail = isDemoUser(currentUser) ? demo.ownerEmail : currentUser?.email || '';
+    void enterDemoLens(stored.lens, realId, ownerEmail);
+  }, [isAuthenticated, currentUser, demo.activeLens, demo.ownerEmail, enterDemoLens]);
+
+  /**
+   * Sign-out tears the DEMO down but keeps its ticket.
+   *
+   * The demo school lives in a module-level store, not in React state, so
+   * signing out did not remove it: the next account to sign in on the same tab
+   * found `readDemoTable()` answering with the previous visitor's fake school
+   * (349 profiles, a register, assignments) for an account that had never been
+   * granted the demo. Clearing the in-memory store makes every demo read fall
+   * back to that account's own data.
+   *
+   * The session ticket is deliberately NOT removed: a transient auth blip must
+   * not cost the visitor their lens, and the ticket is owner-scoped — another
+   * account can never pick it up (`demoStoreLoaded(ownerId)` refuses it), so
+   * signing back in as the same owner restores the school and the role.
+   */
+  const wasAuthenticatedRef = useRef(false);
+  useEffect(() => {
+    if (isAuthenticated) {
+      wasAuthenticatedRef.current = true;
+      return;
+    }
+    // First paint is signed out by definition; there is nothing to tear down
+    // yet, and clearing here would wipe a demo that is about to be restored.
+    if (!wasAuthenticatedRef.current) return;
+    wasAuthenticatedRef.current = false;
+    demoLensRef.current = null;
+    realProfileRef.current = null;
+    clearDemoStore();
+    setDemo((prev) =>
+      prev.activeLens || prev.dataset
+        ? { ...prev, activeLens: null, ownerEmail: '', dataset: null, progress: '', error: '' }
+        : prev
+    );
+  }, [isAuthenticated]);
 
   /** Sign-in / sign-out / account switch → re-ask. */
   useEffect(() => {
@@ -1514,6 +1639,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const exitDemoLens = useCallback(() => {
     const real = realProfileRef.current;
     realProfileRef.current = null;
+    demoLensRef.current = null;
     clearDemoSession();
     setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
     if (real) {
@@ -4357,6 +4483,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // name). `sidebarNavMatchesViewRoles.test.tsx` pins the map against the
   // Sidebar's own menus, and `studentRoleGuard.test.ts` pins that every
   // `AppView` has an owner and that the aliases cannot drift apart.
+  /**
+   * The identity whose view has already been reconciled once.
+   *
+   * Boot and a role/persona switch both arrive with a view that belonged to the
+   * PREVIOUS identity (the demo's stored URL, the last sidebar entry, the
+   * default `dashboard`). Correcting that is the point of the effect below —
+   * but announcing it is not: a demo visitor who switched to the teacher lens
+   * was greeted by "dashboard is a screen for another part of School-Connect…
+   * stayed locked for your teacher account" before they had asked for
+   * anything. A refusal is only news when the visitor actually asked for that
+   * screen on purpose — and that path (`setCurrentView` / popstate) sets the
+   * notice itself.
+   */
+  const reconciledIdentityRef = useRef('');
+
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
     if (
@@ -4364,15 +4505,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       !trackViewAllowed(currentView, currentUser)
     ) {
       // Boot / role-change path (a stale or hand-typed `?view=` the setter never
-      // saw). Notice first, then the state+URL correction — and NOT via
-      // `setCurrentView`, whose allowed branch would clear it in the same batch.
-      setBlockedView(currentView);
+      // saw). Correct the state + URL — and NOT via `setCurrentView`, whose
+      // allowed branch would clear a notice in the same batch.
+      const identity = `${currentUser.id}|${currentUser.role}`;
+      const isSettling = reconciledIdentityRef.current !== identity;
+      reconciledIdentityRef.current = identity;
+      if (!isSettling) setBlockedView(currentView);
       const home = ROLE_HOME[currentUser.role];
       setCurrentViewState(home);
       syncViewToUrl(home, { replace: true });
       return;
     }
-  }, [isAuthenticated, needsOnboarding, currentUser.role, currentView, setCurrentView]);
+    reconciledIdentityRef.current = `${currentUser.id}|${currentUser.role}`;
+  }, [isAuthenticated, needsOnboarding, currentUser.id, currentUser.role, currentView, setCurrentView]);
 
   // Institute Discovery: ask the server, once per signed-in identity, whether
   // this account holds the platform-admin capability. Failures stay silent and

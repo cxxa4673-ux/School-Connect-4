@@ -192,6 +192,21 @@ export function readDemoTable(
 }
 
 /**
+ * camelCase → snake_case for one column name.
+ *
+ * The demo sandbox stores rows in the SAME shape Postgres does, because two
+ * kinds of reader sit on top of it: `fetchCollection` (which maps snake_case to
+ * the app's camelCase, exactly like a real read) and the classroom services
+ * (which read `row.batch_id` directly). Storing whatever the caller passed —
+ * app rows are camelCase — silently broke both: a saved attendance row stopped
+ * matching `{ batch_id }`, and a saved test came back as `durationMinutes`
+ * inside a table every other read treated as snake_case.
+ */
+function toSnakeColumn(key: string): string {
+  return key.replace(/[A-Z]/g, (c) => `_${c.toLowerCase()}`);
+}
+
+/**
  * Upsert rows locally. The demo is a sandbox: what a visitor marks must stay
  * marked for the rest of their session, but never reaches the database.
  */
@@ -200,7 +215,11 @@ export function writeDemoTable(table: string, rows: Array<Record<string, unknown
   if (!(TABLES as string[]).includes(table)) return true; // accepted, not stored
   const target = store.tables[table as DemoTable];
   const byId = new Map(target.map((row) => [String(row.id), row]));
-  for (const row of rows) byId.set(String(row.id), { ...row });
+  for (const row of rows) {
+    const stored: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(row)) stored[toSnakeColumn(key)] = value;
+    byId.set(String(stored.id), stored);
+  }
   store.tables[table as DemoTable] = [...byId.values()];
   return true;
 }

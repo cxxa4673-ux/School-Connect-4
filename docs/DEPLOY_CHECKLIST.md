@@ -56,8 +56,25 @@ STORAGE_BUCKET_LIMIT_MB=950
 > Inhe add karne ke baad **Redeploy** zaroor karein — sirf variable save karne se
 > purana bundle nahi badalta.
 >
-> (Demo mode ab app se hata diya gaya hai: koi `?demo=1` auto-login ya demo
-> dashboard button nahi hai. Backend na hone par bhi ab demo session nahi banta.)
+> **Demo school (v2.1.6+):** koi public demo login ya `?demo=1` auto-login
+> nahi hai. Demo sirf un accounts ko dikhta hai jo server se granted hain —
+> `DEMO_ACCESS_EMAILS` (comma-separated) ∪ platform admin ∪
+> `demo_access_grants` table. Load karne par poora school **browser me** banta
+> hai (in memory: `src/lib/demoLocalStore.ts`; sirf session ticket
+> `sc_demo_session`), Supabase me ek bhi row nahi likhi jaati; "Remove demo"
+> store + ticket delete karta hai. Sidebar me entry:
+> **Demo school → Load demo school**.
+>
+> ```env
+> # Optional. In accounts ke liye demo school card + Load button dikhta hai.
+> DEMO_ACCESS_EMAILS=you@example.com,test@example.com
+> ```
+>
+> Server-side grant table chahiye to migration `20261023120000_demo_school.sql`
+> run karo (warna `/api/demo/status` `migrationMissing: true` bolega); bina
+> migration ke env list phir bhi kaam karti hai. Purane server-seeded demo ki
+> rows hataane ke liye: `supabase/DELETE_DEMO_DATA.sql`
+> (`npm run check:demo-purge` us file ko test karta hai).
 
 ### Firebase (real SMS OTP)
 
@@ -349,8 +366,8 @@ Firebase now doubles as Google login fallback when Supabase is not configured
 
 - After saving Environment Variables and dashboard settings, go to
   **Deployments → Latest → Redeploy**.
-- Make sure changes are pushed from `arena/01a076ad-school-connect-4` or the
-  deployment branch used by Vercel.
+- Make sure changes are pushed to the branch Vercel tracks (currently `main`,
+  released as a tag — see `docs/VERSIONING.md`).
 - Wait for the production build to finish, then open
   `https://school-connect-4-bvtv.vercel.app`.
 
@@ -400,7 +417,7 @@ If a channel is broken, the login page also opens its own diagnosis panel
 
 ---
 
-## Status — 2026-09-08 (branch `arena/01a0815d-school-connect-4`)
+## Status — 2026-09-08 (branch `arena/01a0815d-school-connect-4`) — historical, see `docs/VERIFICATION_2026-09-17.md` and the v2.1.6 run
 
 - `tsc --noEmit`: 0 errors · `npx vitest run`: 479/479 (39 files) ·
   `npm run build` (vite + esbuild `dist/server.cjs`): PASS.

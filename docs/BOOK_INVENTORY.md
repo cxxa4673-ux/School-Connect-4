@@ -5,13 +5,13 @@ so this list is exactly what is printed in the PDFs.
 
 **Classes:** 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12
 
-**Books:** 69   |   **Chapters:** 1116
+**Books:** 69   |   **Chapters:** 1144
 
 ## Class 1
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 23 | `books/class1/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 23 | `books/class1/hindi/class1-hindi.pdf` |
 
 
 
@@ -86,7 +86,7 @@ so this list is exactly what is printed in the PDFs.
 23. सात पूँछ का चूहा (कहानी)
 
 </details>
-| 2 | English | 18 | `books/class1/english/english-english.pdf` |
+| 2 | English | 18 | `books/class1/english/class1-english.pdf` |
 
 
 
@@ -146,7 +146,7 @@ so this list is exactly what is printed in the PDFs.
 18. The Tailor and His Friend
 
 </details>
-| 3 | गणित / Mathematics | 13 | `books/class1/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 13 | `books/class1/maths/class1-mathematics.pdf` |
 
 
 
@@ -191,7 +191,7 @@ so this list is exactly what is printed in the PDFs.
 13. How Many Times?
 
 </details>
-| 4 | GK · Drawing · Rhymes · Computers | 4 | `books/class1/extra/extra-extra.pdf` |
+| 4 | GK · Drawing · Rhymes · Computers | 4 | `books/class1/extra/class1-fun-skills.pdf` |
 
 
 
@@ -209,7 +209,7 @@ so this list is exactly what is printed in the PDFs.
 4. कंप्यूटर का पहला कदम
 
 </details>
-| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 26 | `books/class1/school-extra/school-extra-school-extra.pdf` |
+| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 26 | `books/class1/school-extra/class1-school-subjects.pdf` |
 
 
 
@@ -298,7 +298,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 15 | `books/class2/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 15 | `books/class2/hindi/class2-hindi.pdf` |
 
 
 
@@ -349,7 +349,7 @@ so this list is exactly what is printed in the PDFs.
 15. एक्की-दोक्की (कविता)
 
 </details>
-| 2 | English | 20 | `books/class2/english/english-english.pdf` |
+| 2 | English | 20 | `books/class2/english/class2-english.pdf` |
 
 
 
@@ -415,7 +415,7 @@ so this list is exactly what is printed in the PDFs.
 20. The Grasshopper and the Ant
 
 </details>
-| 3 | गणित / Mathematics | 15 | `books/class2/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 15 | `books/class2/maths/class2-mathematics.pdf` |
 
 
 
@@ -466,7 +466,7 @@ so this list is exactly what is printed in the PDFs.
 15. How Many Times?
 
 </details>
-| 4 | विद्यालय विषय (GK/Computer/Art/Health) | 23 | `books/class2/school-extra/school-extra-school-extra.pdf` |
+| 4 | विद्यालय विषय (GK/Computer/Art/Health) | 23 | `books/class2/school-extra/class2-school-subjects.pdf` |
 
 
 
@@ -546,7 +546,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 18 | `books/class3/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 18 | `books/class3/hindi/class3-hindi.pdf` |
 
 
 
@@ -606,7 +606,7 @@ so this list is exactly what is printed in the PDFs.
 18. हम अनेक किन्तु एक (कविता)
 
 </details>
-| 2 | English | 20 | `books/class3/english/english-english.pdf` |
+| 2 | English | 20 | `books/class3/english/class3-english.pdf` |
 
 
 
@@ -672,7 +672,7 @@ so this list is exactly what is printed in the PDFs.
 20. The Ship of the Desert
 
 </details>
-| 3 | गणित / Mathematics | 14 | `books/class3/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 14 | `books/class3/maths/class3-mathematics.pdf` |
 
 
 
@@ -720,7 +720,7 @@ so this list is exactly what is printed in the PDFs.
 14. Rupees and Paise
 
 </details>
-| 4 | EVS (पर्यावरण अध्ययन) | 24 | `books/class3/evs/evs-evs.pdf` |
+| 4 | EVS (पर्यावरण अध्ययन) | 24 | `books/class3/evs/class3-evs.pdf` |
 
 
 
@@ -798,7 +798,7 @@ so this list is exactly what is printed in the PDFs.
 24. Web of Life
 
 </details>
-| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 22 | `books/class3/school-extra/school-extra-school-extra.pdf` |
+| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 22 | `books/class3/school-extra/class3-school-subjects.pdf` |
 
 
 
@@ -875,7 +875,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 14 | `books/class4/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 14 | `books/class4/hindi/class4-hindi.pdf` |
 
 
 
@@ -923,7 +923,7 @@ so this list is exactly what is printed in the PDFs.
 14. मुफ़्त ही मुफ़्त (गुजराती लोककथा)
 
 </details>
-| 2 | English | 20 | `books/class4/english/english-english.pdf` |
+| 2 | English | 20 | `books/class4/english/class4-english.pdf` |
 
 
 
@@ -989,7 +989,7 @@ so this list is exactly what is printed in the PDFs.
 20. Pinocchio
 
 </details>
-| 3 | गणित / Mathematics | 14 | `books/class4/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 14 | `books/class4/maths/class4-mathematics.pdf` |
 
 
 
@@ -1037,7 +1037,7 @@ so this list is exactly what is printed in the PDFs.
 14. Smart Charts
 
 </details>
-| 4 | EVS (पर्यावरण अध्ययन) | 27 | `books/class4/evs/evs-evs.pdf` |
+| 4 | EVS (पर्यावरण अध्ययन) | 27 | `books/class4/evs/class4-evs.pdf` |
 
 
 
@@ -1124,7 +1124,7 @@ so this list is exactly what is printed in the PDFs.
 27. Chuskit Goes to School
 
 </details>
-| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class4/school-extra/school-extra-school-extra.pdf` |
+| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class4/school-extra/class4-school-subjects.pdf` |
 
 
 
@@ -1195,7 +1195,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 18 | `books/class5/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 18 | `books/class5/hindi/class5-hindi.pdf` |
 
 
 
@@ -1255,7 +1255,7 @@ so this list is exactly what is printed in the PDFs.
 18. चुनौती हिमालय की (यात्रा-वृत्तांत)
 
 </details>
-| 2 | English | 20 | `books/class5/english/english-english.pdf` |
+| 2 | English | 20 | `books/class5/english/class5-english.pdf` |
 
 
 
@@ -1321,7 +1321,7 @@ so this list is exactly what is printed in the PDFs.
 20. Who Will be Ningthou?
 
 </details>
-| 3 | गणित / Mathematics | 14 | `books/class5/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 14 | `books/class5/maths/class5-mathematics.pdf` |
 
 
 
@@ -1369,7 +1369,7 @@ so this list is exactly what is printed in the PDFs.
 14. How Big? How Heavy?
 
 </details>
-| 4 | EVS (पर्यावरण अध्ययन) | 22 | `books/class5/evs/evs-evs.pdf` |
+| 4 | EVS (पर्यावरण अध्ययन) | 22 | `books/class5/evs/class5-evs.pdf` |
 
 
 
@@ -1441,7 +1441,7 @@ so this list is exactly what is printed in the PDFs.
 22. On the Move Again
 
 </details>
-| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class5/school-extra/school-extra-school-extra.pdf` |
+| 5 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class5/school-extra/class5-school-subjects.pdf` |
 
 
 
@@ -1512,7 +1512,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 13 | `books/class6/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 13 | `books/class6/hindi/class6-hindi.pdf` |
 
 
 
@@ -1550,14 +1550,14 @@ so this list is exactly what is printed in the PDFs.
 6. मेरी माँ (आत्मकथा)
 7. जलते चलो (कविता)
 8. सत्रीय और बिहू नृत्य (निबंध)
-9. मैया मैं नहीं माखन खायो
+9. मैया मैं नहीं माखन खायो (पद)
 10. परीक्षा (कहानी)
 11. पेड़ की बात (निबंध)
 12. पढ़ने के लिए: पुष्प की अभिलाषा और एक दौड़ ऐसी भी
 13. आओ बच्चों तुम्हें दिखाएँ झांकी हिंदुस्तान की
 
 </details>
-| 2 | English | 18 | `books/class6/english/english-english.pdf` |
+| 2 | English | 18 | `books/class6/english/class6-english.pdf` |
 
 
 
@@ -1617,7 +1617,7 @@ so this list is exactly what is printed in the PDFs.
 18. Writing Corner: Letters, Diary and Story
 
 </details>
-| 3 | गणित / Mathematics | 10 | `books/class6/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 10 | `books/class6/maths/class6-mathematics.pdf` |
 
 
 
@@ -1653,7 +1653,7 @@ so this list is exactly what is printed in the PDFs.
 10. The Other Side of Zero
 
 </details>
-| 4 | संस्कृत (Sanskrit) | 15 | `books/class6/sanskrit/sanskrit-sanskrit.pdf` |
+| 4 | संस्कृत (Sanskrit) | 15 | `books/class6/sanskrit/class6-sanskrit.pdf` |
 
 
 
@@ -1688,13 +1688,13 @@ so this list is exactly what is printed in the PDFs.
 <details><summary>संस्कृत (Sanskrit) - 15 chapter names</summary>
 
 1. वयम् वर्णमालाम् पठामः (वर्णमाला)
-2. एषः कः? एषा का? एतत् किम्?
-3. अहम् च त्वम् च
+2. एषः कः? एषा का? एतत् किम्? (सर्वनाम)
+3. अहम् च त्वम् च (क्रिया - अस)
 4. अहम् प्रातः उत्तिष्ठामि (दिनचर्या)
 5. शूरः वयम् धीरः वयम् (वीरता)
 6. सः एव महान चित्रकारः (चित्रकला)
 7. अतिथिदेवो भाव (अतिथि सत्कार)
-8. बुद्धिः सर्वार्थसाधिका (बुद्धि)
+8. बुद्धिः सर्वार्थसाधिका
 9. यो जानती सः पण्डितः (पंडित)
 10. त्वम् आपणम् गच्छ
 11. पृथिव्याम् त्रीणि रत्नानि (रत्न)
@@ -1704,7 +1704,7 @@ so this list is exactly what is printed in the PDFs.
 15. वृक्षः सत्पुरुषः इव (वृक्ष)
 
 </details>
-| 5 | विज्ञान (Science) | 12 | `books/class6/science/science-science.pdf` |
+| 5 | विज्ञान (Science) | 12 | `books/class6/science/class6-science.pdf` |
 
 
 
@@ -1746,7 +1746,7 @@ so this list is exactly what is printed in the PDFs.
 12. Beyond Earth
 
 </details>
-| 6 | सामाजिक विज्ञान (SST) | 14 | `books/class6/sst/sst-sst.pdf` |
+| 6 | सामाजिक विज्ञान (SST) | 14 | `books/class6/sst/class6-social-science.pdf` |
 
 
 
@@ -1794,7 +1794,7 @@ so this list is exactly what is printed in the PDFs.
 14. Economic Activities Around Us
 
 </details>
-| 7 | विद्यालय विषय (GK/Computer/Art/Health) | 25 | `books/class6/school-extra/school-extra-school-extra.pdf` |
+| 7 | विद्यालय विषय (GK/Computer/Art/Health) | 25 | `books/class6/school-extra/class6-school-subjects.pdf` |
 
 
 
@@ -1880,7 +1880,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 13 | `books/class7/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 13 | `books/class7/hindi/class7-hindi.pdf` |
 
 
 
@@ -1925,7 +1925,7 @@ so this list is exactly what is printed in the PDFs.
 13. पठन सामग्री और अभ्यास
 
 </details>
-| 2 | English | 15 | `books/class7/english/english-english.pdf` |
+| 2 | English | 15 | `books/class7/english/class7-english.pdf` |
 
 
 
@@ -1976,7 +1976,7 @@ so this list is exactly what is printed in the PDFs.
 15. Rani Abbakka (Unit 5)
 
 </details>
-| 3 | गणित / Mathematics | 15 | `books/class7/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 15 | `books/class7/maths/class7-mathematics.pdf` |
 
 
 
@@ -2027,7 +2027,7 @@ so this list is exactly what is printed in the PDFs.
 15. Finding the Unknown
 
 </details>
-| 4 | संस्कृत (Sanskrit) | 15 | `books/class7/sanskrit/sanskrit-sanskrit.pdf` |
+| 4 | संस्कृत (Sanskrit) | 15 | `books/class7/sanskrit/class7-sanskrit.pdf` |
 
 
 
@@ -2071,14 +2071,14 @@ so this list is exactly what is printed in the PDFs.
 8. हितम् मनोहारी च दुर्लभम् वाचः (वाणी)
 9. अन्नदः भवन्ति भूतानि
 10. दशमः कः?
-11. द्वीपेषु रम्यः द्वीपः अंदमानः (अंडमान)
+11. द्वीपेषु रम्यः द्वीपः अंदमानः
 12. विरामचिह्न पन्नाधाय (वीरांगना)
 13. व्याकरण: वर्णमाला और उच्चारण
 14. व्याकरण: शब्दरूप और वचन
 15. अनुवाद अभ्यास: वाक्य रचना
 
 </details>
-| 5 | विज्ञान (Science) | 12 | `books/class7/science/science-science.pdf` |
+| 5 | विज्ञान (Science) | 12 | `books/class7/science/class7-science.pdf` |
 
 
 
@@ -2120,7 +2120,7 @@ so this list is exactly what is printed in the PDFs.
 12. Earth, Moon and the Sun
 
 </details>
-| 6 | सामाजिक विज्ञान (SST) | 8 | `books/class7/sst/sst-sst.pdf` |
+| 6 | सामाजिक विज्ञान (SST) | 8 | `books/class7/sst/class7-social-science.pdf` |
 
 
 
@@ -2150,7 +2150,7 @@ so this list is exactly what is printed in the PDFs.
 8. Banks and the Magic of Finance
 
 </details>
-| 7 | विद्यालय विषय (GK/Computer/Art/Health) | 23 | `books/class7/school-extra/school-extra-school-extra.pdf` |
+| 7 | विद्यालय विषय (GK/Computer/Art/Health) | 23 | `books/class7/school-extra/class7-school-subjects.pdf` |
 
 
 
@@ -2230,7 +2230,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 13 | `books/class8/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 13 | `books/class8/hindi/class8-hindi.pdf` |
 
 
 
@@ -2275,7 +2275,7 @@ so this list is exactly what is printed in the PDFs.
 13. रचना लेखन और पठन अभ्यास
 
 </details>
-| 2 | English | 15 | `books/class8/english/english-english.pdf` |
+| 2 | English | 15 | `books/class8/english/class8-english.pdf` |
 
 
 
@@ -2326,7 +2326,7 @@ so this list is exactly what is printed in the PDFs.
 15. Bibha Chowdhuri - A Scientist Ahead of Her Time
 
 </details>
-| 3 | गणित / Mathematics | 14 | `books/class8/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 14 | `books/class8/maths/class8-mathematics.pdf` |
 
 
 
@@ -2374,7 +2374,7 @@ so this list is exactly what is printed in the PDFs.
 14. Area
 
 </details>
-| 4 | संस्कृत (Sanskrit) | 15 | `books/class8/sanskrit/sanskrit-sanskrit.pdf` |
+| 4 | संस्कृत (Sanskrit) | 15 | `books/class8/sanskrit/class8-sanskrit.pdf` |
 
 
 
@@ -2425,7 +2425,7 @@ so this list is exactly what is printed in the PDFs.
 15. शब्द-धातु-रूप और अनुवाद अभ्यास
 
 </details>
-| 5 | विज्ञान (Science) | 13 | `books/class8/science/science-science.pdf` |
+| 5 | विज्ञान (Science) | 13 | `books/class8/science/class8-science.pdf` |
 
 
 
@@ -2470,7 +2470,7 @@ so this list is exactly what is printed in the PDFs.
 13. Our Home: Earth, a Unique Life Sustaining Planet
 
 </details>
-| 6 | सामाजिक विज्ञान (SST) | 15 | `books/class8/sst/sst-sst.pdf` |
+| 6 | सामाजिक विज्ञान (SST) | 15 | `books/class8/sst/class8-social-science.pdf` |
 
 
 
@@ -2521,7 +2521,7 @@ so this list is exactly what is printed in the PDFs.
 15. Cultural Currents: 13th to 17th Centuries
 
 </details>
-| 7 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class8/school-extra/school-extra-school-extra.pdf` |
+| 7 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class8/school-extra/class8-school-subjects.pdf` |
 
 
 
@@ -2592,7 +2592,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 22 | `books/class9/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 23 | `books/class9/hindi/class9-hindi.pdf` |
 
 
 
@@ -2638,7 +2638,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>हिंदी (Hindi) - 22 chapter names</summary>
+
+
+<details><summary>हिंदी (Hindi) - 23 chapter names</summary>
 
 1. दो बैलों की कथा (कहानी)
 2. ल्हासा की या (यात्रा-वृत्तांत)
@@ -2662,9 +2664,10 @@ so this list is exactly what is printed in the PDFs.
 20. रीढ़ की हड्डी (एकांकी - कृतिका)
 21. माटी वाली (कहानी - कृतिका)
 22. किस तरह आखिर ज़िंदा हूँ (कविता - कृतिका)
+23. बोर्ड परीक्षा विशेष
 
 </details>
-| 2 | English | 12 | `books/class9/english/english-english.pdf` |
+| 2 | English | 13 | `books/class9/english/class9-english.pdf` |
 
 
 
@@ -2690,7 +2693,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>English - 12 chapter names</summary>
+
+
+<details><summary>English - 13 chapter names</summary>
 
 1. How I Taught My Grandmother to Read | Bharat Our Land
 2. The Pot Maker | Gifts of Grace
@@ -2704,9 +2709,10 @@ so this list is exactly what is printed in the PDFs.
 10. In the Kingdom of Fools | The King and the Guru
 11. The Happy Prince | Kindness That Shines
 12. Weathering the Storm in Ersama | Courage in a Cyclone
+13. Board Exam Special - English
 
 </details>
-| 3 | गणित / Mathematics | 12 | `books/class9/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 13 | `books/class9/maths/class9-mathematics.pdf` |
 
 
 
@@ -2732,7 +2738,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>गणित / Mathematics - 12 chapter names</summary>
+
+
+<details><summary>गणित / Mathematics - 13 chapter names</summary>
 
 1. Orienting Yourself: The Use of Coordinates
 2. Introduction to Linear Polynomials
@@ -2746,9 +2754,10 @@ so this list is exactly what is printed in the PDFs.
 10. Circles: Chords, Arcs and Angles
 11. Heron's Formula, Surface Area and Volume
 12. Statistics: Collect, Organise and Interpret
+13. Board Exam Special - Mathematics
 
 </details>
-| 4 | विज्ञान (Science) | 13 | `books/class9/science/science-science.pdf` |
+| 4 | विज्ञान (Science) | 14 | `books/class9/science/class9-science.pdf` |
 
 
 
@@ -2776,7 +2785,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>विज्ञान (Science) - 13 chapter names</summary>
+
+
+<details><summary>विज्ञान (Science) - 14 chapter names</summary>
 
 1. Exploring: Entering the World of Secondary Science
 2. Cell: The Building Block of Life
@@ -2791,9 +2802,10 @@ so this list is exactly what is printed in the PDFs.
 11. Reproduction: How Life Continues
 12. Patterns in Life: Diversity and Classification
 13. Earth as a System: Energy, Matter, and Life
+14. Board Exam Special - Science
 
 </details>
-| 5 | सामाजिक विज्ञान (SST) | 16 | `books/class9/sst/sst-sst.pdf` |
+| 5 | सामाजिक विज्ञान (SST) | 17 | `books/class9/sst/class9-social-science.pdf` |
 
 
 
@@ -2827,7 +2839,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>सामाजिक विज्ञान (SST) - 16 chapter names</summary>
+
+
+<details><summary>सामाजिक विज्ञान (SST) - 17 chapter names</summary>
 
 1. Understanding Social Science
 2. Shaping of the Earth's Surface
@@ -2845,9 +2859,10 @@ so this list is exactly what is printed in the PDFs.
 14. Authority
 15. From Ideas to Startups
 16. Smart Ways to Manage Your Finances
+17. Board Exam Special - Social Science
 
 </details>
-| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 18 | `books/class9/school-extra/school-extra-school-extra.pdf` |
+| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 20 | `books/class9/school-extra/class9-school-subjects.pdf` |
 
 
 
@@ -2885,7 +2900,11 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 18 chapter names</summary>
+
+
+
+
+<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 20 chapter names</summary>
 
 1. IT मूल बातें: कंप्यूटर प्रणाली और सहायक उपकरण
 2. ऑपरेटिंग सिस्टम और फ़ाइल प्रबंधन
@@ -2905,6 +2924,8 @@ so this list is exactly what is printed in the PDFs.
 16. स्वास्थ्य: मानसिक स्वास्थ्य और तनाव-प्रबंधन
 17. शारीरिक शिक्षा: टीम खेल और नियम
 18. शारीरिक शिक्षा: साहसिक खेल और मनोरंजन
+19. आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)
+20. पुनरावृत्ति पत्रक और परीक्षा सुझाव
 
 </details>
 
@@ -2912,7 +2933,7 @@ so this list is exactly what is printed in the PDFs.
 
 | # | Subject | Chapters | Book file |
 |--|---------|----------|-----------|
-| 1 | हिंदी (Hindi) | 20 | `books/class10/hindi/hindi-hindi.pdf` |
+| 1 | हिंदी (Hindi) | 21 | `books/class10/hindi/class10-hindi.pdf` |
 
 
 
@@ -2954,7 +2975,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>हिंदी (Hindi) - 20 chapter names</summary>
+
+
+<details><summary>हिंदी (Hindi) - 21 chapter names</summary>
 
 1. सूरदास - पद
 2. तुलसीदास - राम-लक्ष्मण-परशुराम संवाद
@@ -2975,10 +2998,11 @@ so this list is exactly what is printed in the PDFs.
 17. भदंत आनंद कौसल्यायन - संस्कृति
 18. माता का आंचल (कहानी - कृतिका)
 19. जॉर्ज पंचम की नाक (कहानी - कृतिका)
-20. सान-सान हाथ जोड़ी (यात्रा-वृत्तांत - कृतिका)
+20. साना-साना हाथ जोड़ी (यात्रा-वृत्तांत - कृतिका)
+21. बोर्ड परीक्षा विशेष
 
 </details>
-| 2 | English | 20 | `books/class10/english/english-english.pdf` |
+| 2 | English | 21 | `books/class10/english/class10-english.pdf` |
 
 
 
@@ -3020,7 +3044,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>English - 20 chapter names</summary>
+
+
+<details><summary>English - 21 chapter names</summary>
 
 1. A Letter to God
 2. Nelson Mandela: Long Walk to Freedom
@@ -3042,9 +3068,623 @@ so this list is exactly what is printed in the PDFs.
 18. Footprints without Feet & The Making of a Scientist
 19. The Necklace & The Hack Driver
 20. Bholi & The Book that Saved the Earth
+21. Board Exam Special - English
 
 </details>
-| 3 | गणित / Mathematics | 14 | `books/class10/maths/maths-maths.pdf` |
+| 3 | गणित / Mathematics | 15 | `books/class10/maths/class10-mathematics.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>गणित / Mathematics - 15 chapter names</summary>
+
+1. Real Numbers
+2. Polynomials
+3. Pair of Linear Equations in Two Variables
+4. Quadratic Equations
+5. Arithmetic Progressions
+6. Triangles
+7. Coordinate Geometry
+8. Introduction to Trigonometry
+9. Some Applications of Trigonometry
+10. Circles
+11. Areas Related to Circles
+12. Surface Areas and Volumes
+13. Statistics
+14. Probability
+15. Board Exam Special - Mathematics
+
+</details>
+| 4 | विज्ञान (Science) | 14 | `books/class10/science/class10-science.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>विज्ञान (Science) - 14 chapter names</summary>
+
+1. Chemical Reactions and Equations
+2. Acids, Bases and Salts
+3. Metals and Non-metals
+4. Carbon and its Compounds
+5. Life Processes
+6. Control and Coordination
+7. How do Organisms Reproduce?
+8. Heredity
+9. Light - Reflection and Refraction
+10. The Human Eye and the Colourful World
+11. Electricity
+12. Magnetic Effects of Electric Current
+13. Our Environment
+14. Board Exam Special - Science
+
+</details>
+| 5 | सामाजिक विज्ञान (SST) | 23 | `books/class10/sst/class10-social-science.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>सामाजिक विज्ञान (SST) - 23 chapter names</summary>
+
+1. The Rise of Nationalism in Europe
+2. Nationalism in India
+3. The Making of a Global World
+4. The Age of Industrialisation
+5. Print Culture and the Modern World
+6. Resources and Development
+7. Forest and Wildlife Resources
+8. Water Resources
+9. Agriculture
+10. Minerals and Energy Resources
+11. Manufacturing Industries
+12. Lifelines of National Economy
+13. Power Sharing
+14. Federalism
+15. Gender, Religion and Caste
+16. Political Parties
+17. Outcomes of Democracy
+18. Development
+19. Sectors of the Indian Economy
+20. Money and Credit
+21. Globalisation and the Indian Economy
+22. Consumer Rights
+23. Board Exam Special - Social Science
+
+</details>
+| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 19 | `books/class10/school-extra/class10-school-subjects.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 19 chapter names</summary>
+
+1. IT 402: डिजिटल दस्तावेज़ीकरण (उच्च स्तर)
+2. IT 402: इलेक्ट्रॉनिक स्प्रेडशीट (उच्च स्तर)
+3. IT 402: डेटाबेस प्रबंधन
+4. IT 402: वेब अनुप्रयोग और HTML
+5. IT 402: साइबर नैतिकता और सुरक्षा
+6. IT 402: रोज़गार कौशल - संचार
+7. IT 402: रोज़गार कौशल - उद्यमशीलता और हरित कौशल
+8. IT 402: परियोजना कार्य और मौखिक परीक्षा की तैयारी
+9. कला: रचना के साथ चित्रकारी
+10. कला: छपाई-कला और डिजिटल कला
+11. कला: कला-सराहना और पोर्टफ़ोलियो
+12. स्वास्थ्य और शारीरिक शिक्षा: स्वस्थता परीक्षण और प्रशिक्षण योजना
+13. स्वास्थ्य और शारीरिक शिक्षा: पोषण, नशीली दवाएँ और नशा
+14. स्वास्थ्य और शारीरिक शिक्षा: प्राथमिक उपचार और CPR
+15. स्वास्थ्य और शारीरिक शिक्षा: मानसिक स्वास्थ्य और खुशहाली
+16. स्वास्थ्य और शारीरिक शिक्षा: खेल नियम, निर्णायक भूमिका और प्रतियोगिताएँ
+17. स्वास्थ्य और शारीरिक शिक्षा: योग, एरोबिक्स और जीवन-शैली
+18. आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)
+19. पुनरावृत्ति पत्रक और परीक्षा सुझाव
+
+</details>
+
+## Class 11
+
+| # | Subject | Chapters | Book file |
+|--|---------|----------|-----------|
+| 1 | English | 17 | `books/class11/english/class11-english.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>English - 17 chapter names</summary>
+
+1. The Portrait of a Lady
+2. We're Not Afraid to Die... if We Can All Be Together
+3. Discovering Tut: The Saga Continues
+4. The Ailing Planet: the Green Movement's Role
+5. The Browning Version
+6. The Adventure
+7. Silk Road
+8. Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son
+9. The Summer of the Beautiful White Horse
+10. The Address
+11. Ranga's Marriage
+12. Albert Einstein at School
+13. Mother's Day
+14. The Ghat of the Only World
+15. Birth
+16. The Tale of Melon City
+17. Board Exam Special - English
+
+</details>
+| 2 | गणित / Mathematics | 17 | `books/class11/maths/class11-mathematics.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>गणित / Mathematics - 17 chapter names</summary>
+
+1. Sets
+2. Relations and Functions
+3. Trigonometric Functions
+4. Principle of Mathematical Induction
+5. Complex Numbers and Quadratic Equations
+6. Linear Inequalities
+7. Permutations and Combinations
+8. Binomial Theorem
+9. Sequences and Series
+10. Straight Lines
+11. Conic Sections
+12. Introduction to Three Dimensional Geometry
+13. Limits and Derivatives
+14. Mathematical Reasoning
+15. Statistics
+16. Probability
+17. Board Exam Special - Mathematics
+
+</details>
+| 3 | Physics | 15 | `books/class11/physics/class11-physics.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>Physics - 15 chapter names</summary>
+
+1. Units and Measurements
+2. Motion in a Straight Line
+3. Motion in a Plane
+4. Laws of Motion
+5. Work, Energy and Power
+6. System of Particles and Rotational Motion
+7. Gravitation
+8. Mechanical Properties of Solids
+9. Mechanical Properties of Fluids
+10. Thermal Properties of Matter
+11. Thermodynamics
+12. Kinetic Theory
+13. Oscillations
+14. Waves
+15. Board Exam Special - Physics
+
+</details>
+| 4 | Chemistry | 10 | `books/class11/chemistry/class11-chemistry.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>Chemistry - 10 chapter names</summary>
+
+1. Some Basic Concepts of Chemistry
+2. Structure of Atom
+3. Classification of Elements and Periodicity in Properties
+4. Chemical Bonding and Molecular Structure
+5. Thermodynamics (Chemistry)
+6. Equilibrium
+7. Redox Reactions
+8. Organic Chemistry: Some Basic Principles and Techniques
+9. Hydrocarbons
+10. Board Exam Special - Chemistry
+
+</details>
+| 5 | Biology | 20 | `books/class11/biology/class11-biology.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>Biology - 20 chapter names</summary>
+
+1. The Living World
+2. Biological Classification
+3. Plant Kingdom
+4. Animal Kingdom
+5. Morphology of Flowering Plants
+6. Anatomy of Flowering Plants
+7. Structural Organisation in Animals
+8. Cell: The Unit of Life
+9. Biomolecules
+10. Cell Cycle and Cell Division
+11. Photosynthesis in Higher Plants
+12. Respiration in Plants
+13. Plant Growth and Development
+14. Breathing and Exchange of Gases
+15. Body Fluids and Circulation
+16. Excretory Products and their Elimination
+17. Locomotion and Movement
+18. Neural Control and Coordination
+19. Chemical Coordination and Integration
+20. Board Exam Special - Biology
+
+</details>
+| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 12 | `books/class11/school-extra/class11-school-subjects.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 12 chapter names</summary>
+
+1. लेखाशास्त्र
+2. व्यवसाय अध्ययन
+3. अर्थशास्त्र
+4. भूगोल
+5. इतिहास
+6. राजनीति विज्ञान
+7. मनोविज्ञान
+8. समाजशास्त्र
+9. शारीरिक शिक्षा
+10. कंप्यूटर विज्ञान / सूचना विज्ञान अभ्यास
+11. आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)
+12. पुनरावृत्ति पत्रक और परीक्षा सुझाव
+
+</details>
+
+## Class 12
+
+| # | Subject | Chapters | Book file |
+|--|---------|----------|-----------|
+| 1 | English | 17 | `books/class12/english/class12-english.pdf` |
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<details><summary>English - 17 chapter names</summary>
+
+1. The Last Lesson
+2. Lost Spring
+3. Deep Water
+4. The Rattrap
+5. Indigo
+6. Poets and Pancakes
+7. The Interview
+8. Going Places
+9. Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers
+10. The Third Level
+11. The Tiger King
+12. Journey to the End of the Earth
+13. The Enemy
+14. Should Wizard Hit Mommy
+15. On the Face of It
+16. Evans Tries an O-level & Memories of Childhood
+17. Board Exam Special - English
+
+</details>
+| 2 | गणित / Mathematics | 14 | `books/class12/maths/class12-mathematics.pdf` |
 
 
 
@@ -3076,578 +3716,6 @@ so this list is exactly what is printed in the PDFs.
 
 <details><summary>गणित / Mathematics - 14 chapter names</summary>
 
-1. Real Numbers
-2. Polynomials
-3. Pair of Linear Equations in Two Variables
-4. Quadratic Equations
-5. Arithmetic Progressions
-6. Triangles
-7. Coordinate Geometry
-8. Introduction to Trigonometry
-9. Some Applications of Trigonometry
-10. Circles
-11. Areas Related to Circles
-12. Surface Areas and Volumes
-13. Statistics
-14. Probability
-
-</details>
-| 4 | विज्ञान (Science) | 13 | `books/class10/science/science-science.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>विज्ञान (Science) - 13 chapter names</summary>
-
-1. Chemical Reactions and Equations
-2. Acids, Bases and Salts
-3. Metals and Non-metals
-4. Carbon and its Compounds
-5. Life Processes
-6. Control and Coordination
-7. How do Organisms Reproduce?
-8. Heredity
-9. Light - Reflection and Refraction
-10. The Human Eye and the Colourful World
-11. Electricity
-12. Magnetic Effects of Electric Current
-13. Our Environment
-
-</details>
-| 5 | सामाजिक विज्ञान (SST) | 22 | `books/class10/sst/sst-sst.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>सामाजिक विज्ञान (SST) - 22 chapter names</summary>
-
-1. The Rise of Nationalism in Europe
-2. Nationalism in India
-3. The Making of a Global World
-4. The Age of Industrialisation
-5. Print Culture and the Modern World
-6. Resources and Development
-7. Forest and Wildlife Resources
-8. Water Resources
-9. Agriculture
-10. Minerals and Energy Resources
-11. Manufacturing Industries
-12. Lifelines of National Economy
-13. Power Sharing
-14. Federalism
-15. Gender, Religion and Caste
-16. Political Parties
-17. Outcomes of Democracy
-18. Development
-19. Sectors of the Indian Economy
-20. Money and Credit
-21. Globalisation and the Indian Economy
-22. Consumer Rights
-
-</details>
-| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 17 | `books/class10/school-extra/school-extra-school-extra.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 17 chapter names</summary>
-
-1. IT 402: डिजिटल दस्तावेज़ीकरण (उच्च स्तर)
-2. IT 402: इलेक्ट्रॉनिक स्प्रेडशीट (उच्च स्तर)
-3. IT 402: डेटाबेस प्रबंधन
-4. IT 402: वेब अनुप्रयोग और HTML
-5. IT 402: साइबर नैतिकता और सुरक्षा
-6. IT 402: रोज़गार कौशल - संचार
-7. IT 402: रोज़गार कौशल - उद्यमशीलता और हरित कौशल
-8. IT 402: परियोजना कार्य और मौखिक परीक्षा की तैयारी
-9. कला: रचना के साथ चित्रकारी
-10. कला: छपाई-कला और डिजिटल कला
-11. कला: कला-सराहना और पोर्टफ़ोलियो
-12. स्वास्थ्य और शारीरिक शिक्षा: स्वस्थता परीक्षण और प्रशिक्षण योजना
-13. स्वास्थ्य और शारीरिक शिक्षा: पोषण, नशीली दवाएँ और नशा
-14. स्वास्थ्य और शारीरिक शिक्षा: प्राथमिक उपचार और CPR
-15. स्वास्थ्य और शारीरिक शिक्षा: मानसिक स्वास्थ्य और खुशहाली
-16. स्वास्थ्य और शारीरिक शिक्षा: खेल नियम, निर्णायक भूमिका और प्रतियोगिताएँ
-17. स्वास्थ्य और शारीरिक शिक्षा: योग, एरोबिक्स और जीवन-शैली
-
-</details>
-
-## Class 11
-
-| # | Subject | Chapters | Book file |
-|--|---------|----------|-----------|
-| 1 | English | 16 | `books/class11/english/english-english.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>English - 16 chapter names</summary>
-
-1. The Portrait of a Lady
-2. We're Not Afraid to Die... if We Can All Be Together
-3. Discovering Tut: The Saga Continues
-4. The Ailing Planet: the Green Movement's Role
-5. The Browning Version
-6. The Adventure
-7. Silk Road
-8. Hornbill Poems: A Photograph, The Laburnum Top, The Voice of the Rain, Childhood, Father to Son
-9. The Summer of the Beautiful White Horse
-10. The Address
-11. Ranga's Marriage
-12. Albert Einstein at School
-13. Mother's Day
-14. The Ghat of the Only World
-15. Birth
-16. The Tale of Melon City
-
-</details>
-| 2 | गणित / Mathematics | 16 | `books/class11/maths/maths-maths.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>गणित / Mathematics - 16 chapter names</summary>
-
-1. Sets
-2. Relations and Functions
-3. Trigonometric Functions
-4. Principle of Mathematical Induction
-5. Complex Numbers and Quadratic Equations
-6. Linear Inequalities
-7. Permutations and Combinations
-8. Binomial Theorem
-9. Sequences and Series
-10. Straight Lines
-11. Conic Sections
-12. Introduction to Three Dimensional Geometry
-13. Limits and Derivatives
-14. Mathematical Reasoning
-15. Statistics
-16. Probability
-
-</details>
-| 3 | Physics | 14 | `books/class11/physics/physics-physics.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>Physics - 14 chapter names</summary>
-
-1. Units and Measurements
-2. Motion in a Straight Line
-3. Motion in a Plane
-4. Laws of Motion
-5. Work, Energy and Power
-6. System of Particles and Rotational Motion
-7. Gravitation
-8. Mechanical Properties of Solids
-9. Mechanical Properties of Fluids
-10. Thermal Properties of Matter
-11. Thermodynamics
-12. Kinetic Theory
-13. Oscillations
-14. Waves
-
-</details>
-| 4 | Chemistry | 9 | `books/class11/chemistry/chemistry-chemistry.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>Chemistry - 9 chapter names</summary>
-
-1. Some Basic Concepts of Chemistry
-2. Structure of Atom
-3. Classification of Elements and Periodicity in Properties
-4. Chemical Bonding and Molecular Structure
-5. Thermodynamics (Chemistry)
-6. Equilibrium
-7. Redox Reactions
-8. Organic Chemistry: Some Basic Principles and Techniques
-9. Hydrocarbons
-
-</details>
-| 5 | Biology | 19 | `books/class11/biology/biology-biology.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>Biology - 19 chapter names</summary>
-
-1. The Living World
-2. Biological Classification
-3. Plant Kingdom
-4. Animal Kingdom
-5. Morphology of Flowering Plants
-6. Anatomy of Flowering Plants
-7. Structural Organisation in Animals
-8. Cell: The Unit of Life
-9. Biomolecules
-10. Cell Cycle and Cell Division
-11. Photosynthesis in Higher Plants
-12. Respiration in Plants
-13. Plant Growth and Development
-14. Breathing and Exchange of Gases
-15. Body Fluids and Circulation
-16. Excretory Products and their Elimination
-17. Locomotion and Movement
-18. Neural Control and Coordination
-19. Chemical Coordination and Integration
-
-</details>
-| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 10 | `books/class11/school-extra/school-extra-school-extra.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 10 chapter names</summary>
-
-1. लेखाशास्त्र
-2. व्यवसाय अध्ययन
-3. अर्थशास्त्र
-4. भूगोल
-5. इतिहास
-6. राजनीति विज्ञान
-7. मनोविज्ञान
-8. समाजशास्त्र
-9. शारीरिक शिक्षा
-10. कंप्यूटर विज्ञान / सूचना विज्ञान अभ्यास
-
-</details>
-
-## Class 12
-
-| # | Subject | Chapters | Book file |
-|--|---------|----------|-----------|
-| 1 | English | 16 | `books/class12/english/english-english.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>English - 16 chapter names</summary>
-
-1. The Last Lesson
-2. Lost Spring
-3. Deep Water
-4. The Rattrap
-5. Indigo
-6. Poets and Pancakes
-7. The Interview
-8. Going Places
-9. Flamingo Poems: My Mother at Sixty-six, An Elementary School Classroom in a Slum, Keeping Quiet, A Thing of Beauty, A Roadside Stand, Aunt Jennifer's Tigers
-10. The Third Level
-11. The Tiger King
-12. Journey to the End of the Earth
-13. The Enemy
-14. Should Wizard Hit Mommy
-15. On the Face of It
-16. Evans Tries an O-level & Memories of Childhood
-
-</details>
-| 2 | गणित / Mathematics | 13 | `books/class12/maths/maths-maths.pdf` |
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<details><summary>गणित / Mathematics - 13 chapter names</summary>
-
 1. Relations and Functions
 2. Inverse Trigonometric Functions
 3. Matrices
@@ -3661,9 +3729,10 @@ so this list is exactly what is printed in the PDFs.
 11. Three Dimensional Geometry
 12. Linear Programming
 13. Probability
+14. Board Exam Special - Mathematics
 
 </details>
-| 3 | Physics | 14 | `books/class12/physics/physics-physics.pdf` |
+| 3 | Physics | 15 | `books/class12/physics/class12-physics.pdf` |
 
 
 
@@ -3693,7 +3762,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>Physics - 14 chapter names</summary>
+
+
+<details><summary>Physics - 15 chapter names</summary>
 
 1. Electric Charges and Fields
 2. Electrostatic Potential and Capacitance
@@ -3709,9 +3780,10 @@ so this list is exactly what is printed in the PDFs.
 12. Atoms
 13. Nuclei
 14. Semiconductor Electronics
+15. Board Exam Special - Physics
 
 </details>
-| 4 | Chemistry | 10 | `books/class12/chemistry/chemistry-chemistry.pdf` |
+| 4 | Chemistry | 11 | `books/class12/chemistry/class12-chemistry.pdf` |
 
 
 
@@ -3733,7 +3805,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>Chemistry - 10 chapter names</summary>
+
+
+<details><summary>Chemistry - 11 chapter names</summary>
 
 1. Solutions
 2. Electrochemistry
@@ -3745,9 +3819,10 @@ so this list is exactly what is printed in the PDFs.
 8. Aldehydes, Ketones and Carboxylic Acids
 9. Amines
 10. Biomolecules
+11. Board Exam Special - Chemistry
 
 </details>
-| 5 | Biology | 13 | `books/class12/biology/biology-biology.pdf` |
+| 5 | Biology | 14 | `books/class12/biology/class12-biology.pdf` |
 
 
 
@@ -3775,7 +3850,9 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>Biology - 13 chapter names</summary>
+
+
+<details><summary>Biology - 14 chapter names</summary>
 
 1. Sexual Reproduction in Flowering Plants
 2. Human Reproduction
@@ -3790,9 +3867,10 @@ so this list is exactly what is printed in the PDFs.
 11. Organisms and Populations
 12. Ecosystem
 13. Biodiversity and Conservation
+14. Board Exam Special - Biology
 
 </details>
-| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 10 | `books/class12/school-extra/school-extra-school-extra.pdf` |
+| 6 | विद्यालय विषय (GK/Computer/Art/Health) | 12 | `books/class12/school-extra/class12-school-subjects.pdf` |
 
 
 
@@ -3814,7 +3892,11 @@ so this list is exactly what is printed in the PDFs.
 
 
 
-<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 10 chapter names</summary>
+
+
+
+
+<details><summary>विद्यालय विषय (GK/Computer/Art/Health) - 12 chapter names</summary>
 
 1. लेखाशास्त्र
 2. व्यवसाय अध्ययन
@@ -3826,6 +3908,8 @@ so this list is exactly what is printed in the PDFs.
 8. समाजशास्त्र
 9. शारीरिक शिक्षा
 10. कंप्यूटर विज्ञान / सूचना विज्ञान अभ्यास
+11. आदर्श प्रश्न-पत्र (बोर्ड पैटर्न)
+12. पुनरावृत्ति पत्रक और परीक्षा सुझाव
 
 </details>
 

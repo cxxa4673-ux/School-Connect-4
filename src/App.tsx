@@ -41,6 +41,7 @@ import { landingForView } from './data/seoLandingContent';
 import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canUserAccessView } from './lib/viewRoute';
+import { ViewErrorBoundary } from './components/layout/ViewErrorBoundary';
 import { preferencesManager } from './lib/preferences';
 import type { UserProfile } from './types';
 
@@ -750,14 +751,24 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner />
         <SessionNoticeBanner />
         <BlockedViewNotice />
-        <Suspense fallback={<ViewFallback />}>
-          <TeacherDashboard
-            initialTab={teacherInitialTab(currentView)}
-            openAuthoring={currentView === 'teacher-create-question'}
-            embeddedView={TEACHER_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
-            embeddedContent={TEACHER_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
-          />
+        {/* The Gradebook shell owns the window, so the shared chrome — and with
+            it the demo strip — is gone. Without this line a visitor inside the
+            teacher lens had no way to switch role or leave the demo: the strip
+            only exists in the standard shell, and a demo lens ALWAYS lands on a
+            console. Same place as the notices, for the same reason. */}
+        <Suspense fallback={null}>
+          <DemoLensBar />
         </Suspense>
+        <ViewErrorBoundary view={currentView}>
+          <Suspense fallback={<ViewFallback />}>
+            <TeacherDashboard
+              initialTab={teacherInitialTab(currentView)}
+              openAuthoring={currentView === 'teacher-create-question'}
+              embeddedView={TEACHER_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
+              embeddedContent={TEACHER_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
+            />
+          </Suspense>
+        </ViewErrorBoundary>
         <OfflineIndicator />
         <AuthModal />
         <ProfileModalDesk />
@@ -793,13 +804,21 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner />
         <SessionNoticeBanner />
         <BlockedViewNotice />
-        <Suspense fallback={<ViewFallback />}>
-          <InstitutionPortal
-            initialTab={institutionTabFor(currentView)}
-            embeddedView={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
-            embeddedContent={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
-          />
+        {/* Same reason as the faculty desk: the campus console replaces the
+            share chrome, so the demo strip has to be mounted here or the
+            Principal lens is a one-way door. */}
+        <Suspense fallback={null}>
+          <DemoLensBar />
         </Suspense>
+        <ViewErrorBoundary view={currentView}>
+          <Suspense fallback={<ViewFallback />}>
+            <InstitutionPortal
+              initialTab={institutionTabFor(currentView)}
+              embeddedView={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? currentView : undefined}
+              embeddedContent={INSTITUTION_EMBEDDED_VIEWS.has(currentView) ? activeView : undefined}
+            />
+          </Suspense>
+        </ViewErrorBoundary>
         <OfflineIndicator />
         <AuthModal />
         <ProfileModalDesk />
@@ -881,7 +900,12 @@ const AppShell: React.FC = () => {
               // fills the column.
               className={isFullHeightView || isPlatformAdminConsole ? 'flex min-h-0 flex-1 flex-col' : undefined}
             >
-              <Suspense fallback={<ViewFallback fill={isFullHeightView || isPlatformAdminConsole} />}>{activeView}</Suspense>
+              {/* One screen's crash must not take the shell down: the sidebar
+                  and the demo strip stay, so the visitor can leave the broken
+                  screen. Keyed on the view, so navigating away clears it. */}
+              <ViewErrorBoundary view={currentView}>
+                <Suspense fallback={<ViewFallback fill={isFullHeightView || isPlatformAdminConsole} />}>{activeView}</Suspense>
+              </ViewErrorBoundary>
             </PageTransition>
           </AnimatePresence>
         </main>

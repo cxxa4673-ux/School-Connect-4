@@ -10,18 +10,22 @@ zaroorat nahi, sirf ek command.
 
 | Ref | Kya | Kab |
 |---|---|---|
-| **`v1.0.0`** | Aakhri `main` commit jo v2 line **se pehle** tha (`1c5c10c`) — QA sweep, teacher/institution classroom records, timetable, submissions, uploads | **Frozen** (tag pushed) |
-| `v2.0.0` | PR #192 merge hone ke baad wala commit — demo school + ye versioning setup | Merge ke baad |
-| `main` | Aage v2.x hi chalega | live |
-| Branch `arena/3cc4cd2a-school-connect-4` | abhi ka kaam (PR #192) | open |
+| **`v1.0.0`** | Aakhri `main` commit jo v2 line **se pehle** tha (`1c5c10c`) — QA sweep, teacher/institution classroom records, timetable, submissions, uploads | 2026-10-17 · **frozen** |
+| `v2.0.0` | Demo school + ye versioning setup (PR #192) | 2026-10-22 · **frozen** |
+| `v2.1.0` … `v2.1.5` | Demo seeding + classroom fixes, ek tag per merge | 2026-10-22 · **frozen** |
+| **`v2.1.6`** | Demo school ab **browser me** banta hai (Supabase me kuch nahi) + `DELETE_DEMO_DATA.sql`; demo SC codes asli format me | 2026-10-22 · **frozen** |
+| `main` | Aage v2.x hi chalega (abhi `6ed9eec`) | live |
+
+Non-release tags bhi hain (`class1-5-2026-books`, `jee-images-run-1..4`) — wo
+content snapshots hain, deploy points nahi.
 
 Release naming (simple semver):
 
 | Tag | Kab |
 |---|---|
-| `v2.0.0` | naya feature set (demo school) merge |
-| `v2.1.0`, `v2.2.0` | aage ke features |
-| `v2.0.1`, `v2.0.2` | sirf bug fixes |
+| `v2.1.0`, `v2.2.0` | naya feature set merge |
+| `v2.1.1`, `v2.1.2`, … | sirf bug fixes / doc updates |
+| bada breaking release | `v3.0.0` (abhi tak nahi hua) |
 
 ---
 

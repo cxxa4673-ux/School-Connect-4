@@ -20,11 +20,11 @@ already taken (and still needed) to keep it safe. Read it before deploying.
   `Permissions-Policy`, `Cache-Control: no-store` on `/api/*`, and HSTS in prod.
 - **Correlation IDs** on every response (traceability without leaking internals).
 - **Generic error responses** in prod (no stack traces / internals leaked).
-- **Gemini API key is server-side only** — never shipped to the browser.
+- **All AI keys are server-side only** — `GROQ_API_KEY`, `NVIDIA_API_KEY`, `GEMINI_API_KEY`, `FREEAI_API_KEY` never ship to the browser; every call goes through the server's provider chain.
 
 ### Client
 - Env vars centralized in `src/lib/config.ts` (only `VITE_` vars reach the browser).
-- **Passwords never stored in localStorage** (demo mode keeps a safe flag only).
+- **Passwords never stored in localStorage** (the local fallback mode keeps a safe flag only).
 - A global **ErrorBoundary** prevents blank white screens.
 - **School-Connect IDs are validated** (format + role + known directory) before
   linking/enrolling, so a random ID is rejected.
@@ -32,16 +32,18 @@ already taken (and still needed) to keep it safe. Read it before deploying.
 ## Secrets / git hygiene
 - `.env` and all `.env.*` variants are **git-ignored**; only `.env.example` is
   committed (with empty values).
-- Never commit a Supabase **service_role** key or a Gemini key. The browser only
-  ever sees the **anon** key.
+- Never commit a Supabase **service_role** key or any AI provider key. The browser
+  only ever sees the **anon** key.
 
 ## Database (Supabase) & Row Level Security
 - Every table has **RLS enabled**.
-- The original demo migration allowed broad `anon`/`authenticated` access to
-  keep the single-tenant demo working out of the box. For production/multi-tenant
-  use, apply `supabase/migrations/003_tighten_rls.sql` so that **user-owned
-  tables only expose a user's own rows** (`auth.uid()`), while shared content
-  (tests, questions, syllabus) stays readable but write-restricted.
+- Migrations `003`–`096` tighten the original permissive demo policies: user-owned
+  tables only expose a user's own rows (`auth.uid()`), staff are scoped to their
+  institution, chat inserts require membership, and shared content (tests,
+  questions, syllabus) stays readable but write-restricted.
+- **The demo school writes nothing.** Its dataset lives in the browser
+  (`src/lib/demoLocalStore.ts`); it never inserts into these tables, so a demo
+  visitor cannot see or create real rows.
 - **Database-linter status (2026-09-08):** migrations `015`/`016` close the
   security-advisor findings (search_path-pinned trigger function, always-true
   write policies on shared tables, public-bucket listing, SECURITY DEFINER
