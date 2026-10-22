@@ -517,8 +517,11 @@ export const StudentDashboard: React.FC = () => {
           </Button>
         );
       })()}
-      {/* School records: attendance, today's periods, homework. Renders nothing
-          for a self-study account (no campus, no batch). */}
+      {/* School records: attendance, today's periods, homework. Its own card
+          decides what to show — data, or an honest explanation of why there is
+          none (no campus yet / no batch yet / the load failed). It must never
+          vanish silently: a student who is not in a batch still needs to know
+          that they are not, and what to do about it. */}
       {currentUser.role === 'student' && <LearnerCampusCard />}
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (

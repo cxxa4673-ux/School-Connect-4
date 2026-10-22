@@ -215,6 +215,17 @@ export function requireAuth(resolve: TokenResolver) {
       next(ApiError.unauthorized('Your session has expired. Please sign in again.', 'SESSION_INVALID'));
       return;
     }
+    // DEMO LENS. `src/server/demoSchool.ts` verifies the caller's real token,
+    // checks demo access, and then stamps the persona this request should run
+    // as. The token above is STILL the real account's — this only replaces the
+    // identity the route sees, and only for a request the lens middleware
+    // already vetted. Without that stamp nothing here changes.
+    const lens = (req as RbacRequest & { demoLens?: { callerId: string; user: AuthedUser } }).demoLens;
+    if (lens && lens.callerId === user.id) {
+      req.user = lens.user;
+      next();
+      return;
+    }
     req.user = user;
     next();
   };

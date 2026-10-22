@@ -1,14 +1,40 @@
 # Demo School — ek asli school, jo ek button se aaye aur chala jaye
 
-**Status:** plan only. Is document me code nahi hai — pehle design lock karna hai.
+**Status:** **SHIPPED** (2026-10-23). Code:
+`src/lib/demoSchool.ts` (data) · `src/server/demoSchool.ts` (access + seed +
+lens) · `src/components/demo/*` (card + lens bar) ·
+`supabase/migrations/20261023120000_demo_school.sql`.
 **Scope:** dependent (school-linked) student, teacher, parent aur campus console.
 Independent student / platform content **is phase me nahi**.
+
+## Chalane ka tarika (4 step)
+
+1. `supabase/RUN_PENDING_MIGRATIONS.sql` chalao (ab **10** migrations), phir
+   `supabase/CHECK_PENDING_MIGRATIONS.sql` se confirm karo — 10 rows, sab `OK`.
+2. Demo access: **platform admin ko automatically milta hai** (`PLATFORM_ADMIN_EMAILS`
+   wala email bina kisi extra setup ke demo load kar sakta hai). Baaki kisi ko
+   dena ho to `DEMO_ACCESS_EMAILS=aap@gmail.com,team@gmail.com` ya in-app grant
+   `/api/platform-admin/demo-access`.
+3. Redeploy → sign in → **sidebar ke neeche "Demo school"** card →
+   **Load demo school**. Ek hi click me poori school banti hai (~5,000 rows).
+4. Ab **top strip** se lens badlo: Principal / Teacher / Student / Parent.
+   `Remove` dabaane par poora demo (aur sirf demo) chala jayega.
+
+**Admin + demo, same Gmail, same time:** haan. Dono capability alag hai aur
+ek doosre ko kaatti nahi —
+`/api/platform-admin/*` lens se **exempt** hai, isliye console hamesha asli
+account se chalta hai; demo routes bhi exempt hain, isliye grant/remove bhi
+lens ke andar se ho jaata hai. UI me verdict OWNER ke email par keyed hai
+(`platformAdminAccountFor`), isliye teacher/student lens me bhi sidebar ka
+**Platform Admin** shortcut gayab nahi hota.
+
+Baaki design neeche jaisa tha, wahi ship hua (numbers code ke hisaab se updated).
 
 ---
 
 ## 0. Ek line me
 
-Ek demo school (10 sections, 200 students, 20 staff, timetable, register, homework, papers,
+Ek demo school (classes 6–12, 13 sections, 195 students, 24 staff, timetable, register, homework, papers,
 chat/doubts, parents) **server par asli rows** ke roop me banta hai — kisi real school se
 alag tenant. Jis account ko server ne
 demo access diya hai, use dashboard par **Load / Remove** button milta hai, aur load ke baad
@@ -47,7 +73,7 @@ nahi, aur asli account demo rows ke bina kuch aur nahi dekhta.
   aapka account (real)                        demo sandbox (alag tenant)
   ────────────────────                        ──────────────────────────
   email → demo access?  ──yes──┐              institution_profile  "… (Demo)"
-  (env allowlist / DB grant)   │               ├─ batches          10 sections (9-A … 12-C)
+  (env allowlist / DB grant)   │               ├─ batches          13 sections (6-A … 12-C)
                                │               ├─ enrolled_students  200
                                ▼               └─ enrolled_teachers   20
                    ┌────────────────────┐
@@ -154,7 +180,7 @@ mushkil se pakda jata hai.
 
 | | |
 |---|---|
-| Structure | **10 sections** — 9-A/9-B, 10-A/10-B, **11-A (PCM), 11-B (PCB), 11-C (Commerce)**, 12-A/12-B/12-C — **20 students each = 200** |
+| Structure | **13 sections, classes 6–12** — 6-A, 7-A, 8-A (middle school), 9-A/9-B, 10-A/10-B, **11-A (PCM), 11-B (PCB), 11-C (Commerce)**, 12-A/12-B/12-C — **15 students each = 195** |
 | Staff | **20** — principal, vice-principal, coordinator + **17 teachers** (Physics 2, Chemistry 2, Maths 3, Biology, English 2, Hindi, CS, Accountancy, Business Studies, Economics, History, PE) |
 | Parents | **150** (50 ke 2 bachche — sibling linking asli me test hota hai) |
 | Register | 20 school days × 200 = **4,000** attendance rows, har student ka apna pattern (95% / 88% / 74%) |
@@ -399,7 +425,7 @@ question scope → syllabus copy → storage provider → timetable → submissi
 |---|---|
 | `demoAccess.test.ts` | env allowlist + grant table ka OR; kisi ke paas na ho → 403 |
 | `demoLens.test.ts` | header ke bina `req.user` unchanged; access nahi → 403; dataset nahi → 409; persona nahi → 409; valid → `req.user` = persona, `demo_` prefix; **platform-admin path par lens ignore** |
-| `demoDataset.test.ts` | **plan ke exact numbers**: 200 students · 10 sections · 20 staff · 4,000 attendance · 480 slots · 45 channels/900 messages · 600 attempts; deterministic (2 builds = identical); timetable clash-free; har chat ka sender usi channel ka participant |
+| `demoSchool.test.ts` | **code ke exact numbers**: 195 students · 13 sections · 24 staff · 2,925 attendance · 442 slots · 5 channels/21 messages · 3 attempts; deterministic (2 builds = identical); timetable clash-free; every mark points at a real assignment |
 | `demoSeed.test.ts` | idempotent seed; chunked insert; delete **har table** ko chhoota hai; verification pass ke baad 0 leftover |
 | `demoIsolation.test.ts` | demo lens se kiya write real institution/student par kabhi na land kare |
 | `demoSchoolData.test.ts` | pure helpers: naam generator, attendance pattern, period grid, lens → home route |
@@ -434,7 +460,7 @@ phir UI (4). Har phase ke baad `tsc` + uske tests; ek hi branch, ek final verifi
 | # | Sawal | Faisla |
 |---|---|---|
 | 1 | School ka naam | `<aapke profile ka school naam> (Demo)`; profile me naam na ho to **Sunrise Public School (Demo)** |
-| 2 | Classes | **9–12, sections ke saath** (10 sections, 200 students) — aapne kaha "sections add karo", isliye poora school |
+| 2 | Classes | **6–12, har class ka apna section** (13 sections, 195 students) — aapne kaha "alag section har class me" |
 | 3 | Demo grant kaun de | **Sirf platform admin** in-app (env allowlist hamesha) |
 | 4 | Chat/doubts | **Abhi, is phase me** — 45 channels / 900 messages, 8 open doubts |
 

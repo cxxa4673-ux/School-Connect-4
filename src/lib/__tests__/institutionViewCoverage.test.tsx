@@ -346,7 +346,13 @@ describe('institution_admin — the console owns the window', () => {
     // at all short of clearing storage.
     fireEvent.click(Array.from((menu() as HTMLElement).querySelectorAll('button')).find((b) => /Sign out/i.test(b.textContent || ''))!);
     await waitFor(() => expect(document.querySelector('[data-testid="institution-portal"]')).toBeNull(), { timeout: 15000 });
-    await waitFor(() => expect(document.body.textContent).toMatch(/Free to start\. Sign in with Google/), { timeout: 15000 });
+    // The sign-IN SURFACE, not a marketing sentence. This assertion used to
+    // pin the landing copy "Free to start. Sign in with Google", which the
+    // login redesign (PR #191) replaced — so a copy change turned a true
+    // statement ("the session ended and the sign-in screen is back") into a
+    // red build. What the test actually cares about is structural: the console
+    // is closed and the credential form is on screen again.
+    await waitFor(() => expect(document.body.textContent).toMatch(/Sign In|Sign in|Create Account/), { timeout: 15000 });
   }, 300000);
 });
 

@@ -37,15 +37,18 @@ import { LearnerSubmitSheet } from './LearnerSubmitSheet';
  * tomorrow's first period?". A new tab buries both behind a decision the
  * student should not have to make; the dashboard is where they already are.
  *
- * The card renders nothing for a learner who is not in a school batch — a
- * self-study account has no register to show, and an empty school card would
- * read as a broken feature rather than a deliberate absence.
+ * A learner who is not in a school batch gets a one-line explanation and the
+ * one action that helps, NOT a blank space: attendance, timetable and homework
+ * all live behind a batch, and silently rendering nothing is how this feature
+ * was reported as missing ("attendance mere profile me dikh nahi raha"). A
+ * PARENT with no linked child is the one case that stays silent — the linking
+ * card on that page already owns that conversation.
  *
  * A parent sees the identical numbers (`childId` pins the request) with the
  * submit actions removed: they are told what was handed in, not asked to do it.
  */
 export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) => {
-  const { currentUser } = useApp();
+  const { currentUser, setCurrentView } = useApp();
   const parent = currentUser?.role === 'parent';
 
   const [data, setData] = useState<LearnerCampusPayload | null>(null);
@@ -118,9 +121,53 @@ export const LearnerCampusCard: React.FC<{ childId?: string }> = ({ childId }) =
     );
   }
 
-  // No campus or no batch → no card. (A linked-child error is silent too: the
-  // linking card on this page already explains it.)
-  if (!data || !data.batch || !view) return null;
+  // A PARENT with no linked child needs no card: the linking card further down
+  // this page already explains how to connect one, and two competing messages
+  // would be worse than one.
+  if (parent && (!data || !data.batch || !view)) return null;
+
+  /**
+   * A STUDENT with no campus batch used to get `return null` too — and that is
+   * why the whole classroom feature looked missing in the app: attendance,
+   * timetable and homework are all behind a batch, so a student who is not in
+   * one (self-study account, or a school that has not allotted a batch yet) saw
+   * *nothing at all* and had no way to learn why. Silence is not an empty
+   * state; it is an unexplained absence. The card now says which of the three
+   * situations it is and offers the one action that helps.
+   */
+  if (!data || !data.batch || !view) {
+    const body = error
+      ? error
+      : data
+        ? data.campus
+          ? 'Aapka school mil gaya, par aap abhi kisi batch me nahi ho. Office se batch allot karwao — uske baad register, timetable aur homework yahan dikhenge.'
+          : 'Aap abhi kisi school se linked nahi ho. School join karne par attendance, timetable aur homework yahin dikhega.'
+        : 'School ki class details load nahi hui. Ek baar refresh karein.';
+    return (
+      <section className="rounded-2xl bg-slate-900 p-4 shadow-sm" aria-labelledby="learner-class-notice">
+        <h2 id="learner-class-notice" className="flex items-center gap-2 text-sm font-bold text-white">
+          <CalendarDays className="h-4 w-4 text-emerald-400" aria-hidden="true" />
+          Meri class
+        </h2>
+        <p className="mt-1.5 break-words text-xs leading-relaxed text-slate-400">{body}</p>
+        <div className="mt-3 flex flex-wrap gap-2">
+          {error ? (
+            <Button variant="ghost" size="sm" onClick={reload}>
+              <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
+              Refresh
+            </Button>
+          ) : null}
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => (typeof setCurrentView === 'function' ? setCurrentView('institutes') : undefined)}
+          >
+            Explore Institutes
+          </Button>
+        </div>
+      </section>
+    );
+  }
 
   const { attendance, todays, upcoming, items, work, open } = view;
   const percent = attendance.percentage;

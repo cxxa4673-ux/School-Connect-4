@@ -121,6 +121,17 @@ WITH checks AS (
                    WHERE table_schema = 'public' AND table_name = 'teacher_assignment_submissions'
                      AND column_name = 'file_path')
     )
+  UNION ALL
+  SELECT
+    10,
+    '20261023120000_demo_school',
+    'demo school (dataset ledger + access grants)',
+    (
+      to_regclass('public.demo_datasets') IS NOT NULL
+      AND EXISTS (SELECT 1 FROM information_schema.columns
+                   WHERE table_schema = 'public' AND table_name = 'institution_profile'
+                     AND column_name = 'demo_owner')
+    )
 
 )
 SELECT

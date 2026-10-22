@@ -45,6 +45,9 @@ import { preferencesManager } from './lib/preferences';
 import type { UserProfile } from './types';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
+const DemoLensBar = lazy(() =>
+  import('./components/demo/DemoLensBar').then((m) => ({ default: m.DemoLensBar }))
+);
 const StudentDashboard = lazy(() =>
   import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
 );
@@ -819,6 +822,11 @@ const AppShell: React.FC = () => {
     <div className="fixed inset-0 h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
       {/* The platform admin gets a standalone shell with its own navigation;
           regular views keep the shared student/teacher/institute chrome. */}
+      {!isPlatformAdminConsole && (
+        <Suspense fallback={null}>
+          <DemoLensBar />
+        </Suspense>
+      )}
       {!isPlatformAdminConsole && <Navbar />}
       {!isPlatformAdminConsole && <SyncErrorBanner />}
       {!isPlatformAdminConsole && <SessionNoticeBanner />}
