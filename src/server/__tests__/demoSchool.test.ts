@@ -1,6 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 import {
   DEMO_DELETE_ORDER,
+  DEMO_SEED_CHUNK,
+  DEMO_SEED_WAVES,
   demoAccessEmails,
   demoStorageReady,
   hasDemoAccess,
@@ -56,8 +58,11 @@ function fakeRes() {
 function fakeDb(seed: Record<string, Record<string, unknown>[]> = {}) {
   const written: Array<{ table: string; rows: Record<string, unknown>[]; conflict?: string }> = [];
   const deleted: Array<{ table: string; filters: Array<{ kind: string; column: string; value: unknown }> }> = [];
+  /** How many round trips the code under test asked for (see the budget test). */
+  let calls = 0;
 
   const from = (table: string) => {
+    calls += 1;
     const filters: Array<{ kind: string; column: string; value: unknown }> = [];
     let payload: Record<string, unknown>[] = [];
     let conflict: string | undefined;
@@ -131,7 +136,7 @@ function fakeDb(seed: Record<string, Record<string, unknown>[]> = {}) {
     return builder;
   };
 
-  return { db: { from } as any, written, deleted };
+  return { db: { from } as any, written, deleted, fromCalls: () => calls };
 }
 
 const envWith = (values: Record<string, string>) => (name: string) => values[name] || '';
@@ -301,7 +306,7 @@ describe('seedDemoDataset', () => {
     // PostgREST caps a request; the seed must chunk.
     const attendanceWrites = written.filter((entry) => entry.table === 'teacher_attendance');
     expect(attendanceWrites.length).toBeGreaterThan(1);
-    for (const entry of attendanceWrites) expect(entry.rows.length).toBeLessThanOrEqual(500);
+    for (const entry of attendanceWrites) expect(entry.rows.length).toBeLessThanOrEqual(DEMO_SEED_CHUNK);
   });
 
   it('records a failed stage instead of losing the whole school', async () => {
@@ -511,5 +516,78 @@ describe('POST /api/demo/seed — a school without people is not a school', () =
     // The dataset row must be gone again, or the account is left with a school
     // it cannot open and a button that never works.
     expect(deleted.some((entry) => entry.table === 'demo_datasets')).toBe(true);
+  });
+});
+
+/**
+ * "Request took too long. Please try again." — the second report.
+ *
+ * The seed used to issue ~49 requests ONE AFTER ANOTHER (26 in the
+ * delete/verify pass, 4 probes, 18 chunked inserts). Each costs 200–600 ms on a
+ * serverless function, so the first load crossed the 30 s request deadline and
+ * `requestTimeout()` answered 503 while the rows were still being written.
+ *
+ * These tests pin the two fixes that keep it inside the budget: the work is
+ * issued in waves, and a second click does not redo it.
+ */
+describe('the seed fits inside the request budget', () => {
+  it('orders the waves so nothing references a row that does not exist yet', () => {
+    const first = DEMO_SEED_WAVES[0];
+    const later = DEMO_SEED_WAVES.slice(1).flat();
+    // `teacher_assignments` is a real foreign-key parent for both of these.
+    expect(later).toContain('marks');
+    expect(later).toContain('submissions');
+    expect(first).toContain('assignments');
+    for (const stage of ['marks', 'submissions']) {
+      expect(first.indexOf(stage)).toBe(-1);
+    }
+  });
+
+  it('every stage appears exactly once across the waves', () => {
+    const all = DEMO_SEED_WAVES.flat();
+    expect(new Set(all).size).toBe(all.length);
+    expect(all).toHaveLength(12);
+  });
+
+  it('issues a first load in a bounded number of round trips', async () => {
+    const { db, fromCalls } = fakeDb();
+    await seedDemoDataset(db, 'owner-rt', '');
+    // Sequential was ~49. Waves keep it near 30 even with per-chunk inserts.
+    expect(fromCalls()).toBeLessThan(40);
+  });
+
+  it('a completed school is answered from the ledger, not rebuilt', async () => {
+    const first = fakeDb();
+    await seedDemoDataset(first.db, 'owner-twice', 'Test School');
+    const ledger = first.written
+      .filter((entry) => entry.table === 'demo_datasets')
+      .flatMap((entry) => entry.rows)[0];
+    expect(ledger).toBeTruthy();
+
+    const second = fakeDb({ demo_datasets: [ledger as Record<string, unknown>] });
+    const result = await seedDemoDataset(second.db, 'owner-twice', 'Test School');
+
+    expect(result.reused).toBe(true);
+    expect(result.failures).toEqual([]);
+    // Nothing was written and nothing was deleted — a retry is instant.
+    expect(second.written).toHaveLength(0);
+    expect(second.deleted).toHaveLength(0);
+  });
+
+  it('a half-built school is NOT answered from the ledger', async () => {
+    const fake = fakeDb({
+      demo_datasets: [
+        {
+          id: `demo_${'0'.repeat(8)}_dataset`,
+          owner_id: 'someone-else',
+          failures: [{ stage: 'attendance', message: 'timeout' }],
+          stages: { profiles: 349 },
+        },
+      ],
+    });
+    const result = await seedDemoDataset(fake.db, 'owner-half', '');
+    expect(result.reused).toBeFalsy();
+    // It rebuilt: the previous attempt's rows were cleared first.
+    expect(fake.deleted.length).toBeGreaterThan(0);
   });
 });

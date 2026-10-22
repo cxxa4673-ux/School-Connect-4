@@ -42,8 +42,54 @@ const TABLE = {
   grants: 'demo_access_grants',
 } as const;
 
-/** Rows per request. PostgREST is happy with 500; the seed is ~6k rows. */
-const CHUNK = 500;
+/**
+ * Rows per request. ~1,000 keeps every payload well under 200 KB (the biggest
+ * table is the register: ~120 bytes a row) while cutting the round trips for a
+ * 2,925-row attendance stage from six to three.
+ */
+export const DEMO_SEED_CHUNK = 1000;
+
+/** How many chunk requests of ONE stage may be in flight at once. */
+const CHUNK_CONCURRENCY = 3;
+
+/**
+ * Run `fn` over `items` with a bounded number in flight.
+ *
+ * THE BUG THIS EXISTS FOR: the seed used to issue every request one after
+ * another — about 49 of them (26 in the delete/verify pass, 4 probes, 18
+ * chunked inserts). On a serverless function each round trip is 200–600 ms, so
+ * a first load took 30–45 s and `requestTimeout()` cut it at 30 s with
+ * "Request took too long. Please try again." — while the rows were still being
+ * written. The user saw a dead button; the database saw a half-built school.
+ *
+ * Batches are independent (they are different tables, and only
+ * `teacher_assignment_{marks,submissions}` reference anything, which the wave
+ * order below respects), so running 3–6 of them together turns 49 sequential
+ * waits into a handful of waves.
+ */
+async function inParallel<T>(
+  items: T[],
+  limit: number,
+  fn: (item: T) => Promise<void>
+): Promise<void> {
+  let cursor = 0;
+  let firstError: unknown = null;
+  const workers = Array.from({ length: Math.min(limit, items.length) }, async () => {
+    for (;;) {
+      const index = cursor;
+      cursor += 1;
+      if (index >= items.length) return;
+      if (firstError) return; // stop early, but let in-flight calls finish
+      try {
+        await fn(items[index]);
+      } catch (err) {
+        if (!firstError) firstError = err;
+      }
+    }
+  });
+  await Promise.all(workers);
+  if (firstError) throw firstError;
+}
 
 export interface DemoDeps {
   /** Server-side (service-role) client, or null when the backend is absent. */
@@ -210,24 +256,31 @@ interface Stage {
   conflict?: string;
 }
 
-/** Insert in chunks; returns how many rows landed. Throws on the first failure. */
+/**
+ * Insert in chunks; returns how many rows landed. Throws on the first failure.
+ *
+ * Chunks go out CONCURRENTLY (see `inParallel`). They are disjoint row sets with
+ * a text primary key, so ordering cannot matter; the count is only reported when
+ * every chunk answered without an error.
+ */
 async function writeRows(
   db: SupabaseClient,
   table: string,
   rows: Record<string, unknown>[],
   conflict?: string
 ): Promise<number> {
-  let written = 0;
-  for (let index = 0; index < rows.length; index += CHUNK) {
-    const chunk = rows.slice(index, index + CHUNK);
+  const chunks: Array<Record<string, unknown>[]> = [];
+  for (let index = 0; index < rows.length; index += DEMO_SEED_CHUNK) {
+    chunks.push(rows.slice(index, index + DEMO_SEED_CHUNK));
+  }
+  await inParallel(chunks, CHUNK_CONCURRENCY, async (chunk) => {
     const query = conflict
       ? db.from(table).upsert(chunk, { onConflict: conflict })
       : db.from(table).insert(chunk);
     const { error } = await query;
     if (error) throw new Error(`${table}: ${error.message}`);
-    written += chunk.length;
-  }
-  return written;
+  });
+  return rows.length;
 }
 
 /** Remove every row of one table that belongs to `prefix`. */
@@ -273,10 +326,14 @@ export async function removeDemoDataset(
   datasetId: string,
   ownerId: string
 ): Promise<{ removed: Record<string, number>; leftovers: Record<string, number> }> {
-  const { data: row } = await db.from(TABLE.datasets).select('id,institution_id').eq('id', datasetId).maybeSingle();
   const prefix = datasetId.replace(/_dataset$/, '');
   const removed: Record<string, number> = {};
-  for (const { table, column } of DEMO_DELETE_ORDER) {
+
+  // One wave. The deletes are independent (children before parents is already
+  // encoded in DEMO_DELETE_ORDER, and an explicit cascade-free delete of a child
+  // that has no parent left is a no-op), so issuing them together turns 14
+  // round trips into one wait.
+  await inParallel(DEMO_DELETE_ORDER, DEMO_DELETE_ORDER.length, async ({ table, column }) => {
     try {
       removed[table] = await deleteByPrefix(db, table, column, prefix);
     } catch (err) {
@@ -284,27 +341,40 @@ export async function removeDemoDataset(
       // Keep going: a table that cannot be cleaned must not block the rest.
       console.error(`[demo] delete failed for ${table}:`, (err as Error)?.message);
     }
-  }
+  });
   // Audit rows are tagged by OWNER, not by the id prefix, because the campus
   // console reads them through `demo_owner` (see the migration).
-  try {
-    const { data } = await db.from('audit_logs').delete().eq('demo_owner', ownerId).select('id');
-    removed.audit_logs = Array.isArray(data) ? data.length : 0;
-  } catch {
-    removed.audit_logs = 0;
-  }
-  await db.from(TABLE.datasets).delete().eq('id', datasetId);
-  void row;
+  await inParallel(
+    [
+      async () => {
+        try {
+          const { data } = await db.from('audit_logs').delete().eq('demo_owner', ownerId).select('id');
+          removed.audit_logs = Array.isArray(data) ? data.length : 0;
+        } catch {
+          removed.audit_logs = 0;
+        }
+      },
+      async () => {
+        await db.from(TABLE.datasets).delete().eq('id', datasetId);
+      },
+    ],
+    2,
+    (task) => task()
+  );
 
-  // Verification pass: count what is left, per table.
+  // Verification pass — but ONLY when this pass actually removed something.
+  // A first load removes nothing, and twelve extra `count` round trips on every
+  // click were a third of the time budget for no answer anybody needed.
   const leftovers: Record<string, number> = {};
-  for (const { table, column } of DEMO_DELETE_ORDER) {
+  const anyRemoved = Object.values(removed).some((count) => count > 0);
+  if (!anyRemoved) return { removed, leftovers };
+  await inParallel(DEMO_DELETE_ORDER, 6, async ({ table, column }) => {
     const { count, error } = await db
       .from(table)
       .select(column, { count: 'exact', head: true })
       .like(column, `${prefix}_%`);
     if (!error && (count || 0) > 0) leftovers[table] = count || 0;
-  }
+  });
   return { removed, leftovers };
 }
 
@@ -314,7 +384,22 @@ export interface SeedResult {
   stages: Record<string, number>;
   failures: Array<{ stage: string; message: string }>;
   school: DemoBuiltSchool;
+  /** True when nothing was written because a complete school already existed. */
+  reused?: boolean;
 }
+
+/**
+ * The waves the seed writes in.
+ *
+ * Tables without a foreign key go together; `teacher_assignment_marks` and
+ * `teacher_assignment_submissions` reference `teacher_assignments`, so they wait
+ * for it. Everything in a wave is issued CONCURRENTLY — 12 sequential stages was
+ * most of the 30 s that made the button time out.
+ */
+export const DEMO_SEED_WAVES: readonly (readonly string[])[] = [
+  ['profiles', 'institution', 'timetable', 'assignments', 'tests', 'channels', 'audit'],
+  ['attendance', 'submissions', 'marks', 'attempts', 'messages'],
+];
 
 /**
  * Can this database hold a demo at all?
@@ -341,7 +426,14 @@ export async function demoStorageReady(
       return err as { code?: string; message?: string };
     }
   };
-  const ledger = await probe(TABLE.datasets, 'id');
+  // Four probes, one wave (they were sequential — 200–600 ms each on a
+  // serverless cold start).
+  const [ledger, ownerColumn, designation, prefs] = await Promise.all([
+    probe(TABLE.datasets, 'id'),
+    probe('institution_profile', 'demo_owner'),
+    probe('profiles', 'institute_designation'),
+    probe('profiles', 'notification_prefs'),
+  ]);
   if (ledger && isMissingSchemaObject(ledger)) {
     return {
       ok: false,
@@ -349,7 +441,6 @@ export async function demoStorageReady(
         'Run supabase/RUN_PENDING_MIGRATIONS.sql first (it includes 20261023120000_demo_school) — without it the demo cannot be saved or removed.',
     };
   }
-  const ownerColumn = await probe('institution_profile', 'demo_owner');
   if (ownerColumn && isMissingSchemaObject(ownerColumn)) {
     return {
       ok: false,
@@ -360,7 +451,6 @@ export async function demoStorageReady(
   // Two columns on `profiles` are older than the demo migration but newer than
   // the base schema: a deployment that skipped them cannot save a single staff
   // row, and the old code reported only "0 people" after writing everything else.
-  const designation = await probe('profiles', 'institute_designation');
   if (designation && isMissingSchemaObject(designation)) {
     return {
       ok: false,
@@ -368,7 +458,6 @@ export async function demoStorageReady(
         'profiles.institute_designation is missing. Run supabase/dashboard_setup.sql (or migration 20261015090000_institute_designation).',
     };
   }
-  const prefs = await probe('profiles', 'notification_prefs');
   if (prefs && isMissingSchemaObject(prefs)) {
     return {
       ok: false,
@@ -400,6 +489,40 @@ export async function seedDemoDataset(
     };
   }
 
+  /**
+   * FAST PATH — the school is already complete.
+   *
+   * A second click used to delete 5,000 rows and write them again, which is how
+   * a retry after a timeout made things worse instead of better. When the ledger
+   * says the last build finished with no failures, answer from it: the personas
+   * are deterministic from `ownerId`, so the client can enter the lens straight
+   * away.
+   */
+  const { data: existing } = await db
+    .from(TABLE.datasets)
+    .select('id,counts,stages,failures')
+    .eq('owner_id', ownerId)
+    .maybeSingle();
+  const ledgerRow = existing as
+    | { id?: string; stages?: Record<string, number>; failures?: Array<{ stage: string }> }
+    | null;
+  if (
+    ledgerRow &&
+    ledgerRow.id === datasetId &&
+    Array.isArray(ledgerRow.failures) &&
+    ledgerRow.failures.length === 0 &&
+    Object.keys(ledgerRow.stages || {}).length > 0
+  ) {
+    return {
+      datasetId,
+      counts: school.counts,
+      stages: ledgerRow.stages || {},
+      failures: [],
+      school,
+      reused: true,
+    };
+  }
+
   // Start from a clean slate so a retry after a half-failure cannot duplicate.
   await removeDemoDataset(db, datasetId, ownerId);
 
@@ -426,18 +549,25 @@ export async function seedDemoDataset(
   const done: Record<string, number> = {};
   const failures: Array<{ stage: string; message: string }> = [];
 
-  for (const stage of stages) {
+  const runStage = async (stage: Stage) => {
     try {
       const rows = stage.rows();
       if (!rows.length) {
         done[stage.name] = 0;
-        continue;
+        return;
       }
       done[stage.name] = await writeRows(db, stage.table, rows, stage.conflict);
     } catch (err) {
       failures.push({ stage: stage.name, message: String((err as Error)?.message || err).slice(0, 300) });
       done[stage.name] = 0;
     }
+  };
+
+  for (const wave of DEMO_SEED_WAVES) {
+    const batch = wave
+      .map((name) => stages.find((stage) => stage.name === name))
+      .filter((stage): stage is Stage => Boolean(stage));
+    await inParallel(batch, batch.length, runStage);
   }
 
   // The ledger row is written even on a partial load: without it there is no
@@ -459,6 +589,9 @@ export async function seedDemoDataset(
     },
     { onConflict: 'id' }
   );
+  // Parallel stages finish in any order; sort so the ledger, the card and the
+  // tests all read the same list.
+  failures.sort((a, b) => a.stage.localeCompare(b.stage));
   if (ledgerError) {
     // Without this row the school exists but cannot be found again. Say so —
     // and still return, so the caller can show the honest message instead of a
@@ -674,7 +807,14 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
         return res.status(403).json({ ok: false, code: 'DEMO_NOT_ALLOWED', message: 'This account does not have demo access.' });
       }
       const requestedName = typeof req.body?.schoolName === 'string' ? req.body.schoolName.slice(0, 80) : '';
+      const startedAt = Date.now();
       const result = await seedDemoDataset(db, id, requestedName);
+      const durationMs = Date.now() - startedAt;
+      // Visible in the response AND the logs: "the button is slow" is otherwise
+      // impossible to tell apart from "the button failed".
+      if (durationMs > 8_000) {
+        console.warn(JSON.stringify({ ts: new Date().toISOString(), level: 'warn', msg: 'demo-seed-slow', durationMs }));
+      }
       if (result.failures.some((failure) => failure.stage === 'ledger')) {
         return res.status(503).json({
           ok: false,
@@ -708,6 +848,8 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
       }
       return res.json({
         ok: true,
+        reused: Boolean(result.reused),
+        durationMs,
         datasetId: result.datasetId,
         counts: result.stages,
         planned: result.counts,

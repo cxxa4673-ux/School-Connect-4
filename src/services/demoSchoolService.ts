@@ -53,6 +53,10 @@ export interface DemoSeedResult {
   institutionCode: string;
   schoolName: string;
   personas: Record<DemoLens, DemoPersonaProfile>;
+  /** True when the server found a complete school and wrote nothing. */
+  reused?: boolean;
+  /** How long the build took server-side, for the "it is slow" conversations. */
+  durationMs?: number;
 }
 
 interface Envelope {
@@ -98,13 +102,21 @@ export async function seedDemoSchool(schoolName?: string): Promise<
     });
     const body = await json<DemoSeedResult>(res);
     if (!res.ok || body.ok === false) {
+      const code = body.code || 'SEED_FAILED';
       return {
         ok: false,
-        code: body.code || 'SEED_FAILED',
+        code,
         // Passed through so the card can say WHICH setup step is missing
         // instead of leaving a button that silently snaps back.
         migrationMissing: Boolean((body as { migrationMissing?: boolean }).migrationMissing),
-        message: body.message || 'The demo school could not be created.',
+        // The server cuts its own work at 55 s (see requestTimeout.ts). That is
+        // not a dead end: a retry either finds the finished ledger row (instant)
+        // or clears the half-written rows by their prefix and rebuilds. Say so,
+        // instead of the generic sentence that made the button look broken.
+        message:
+          code === 'REQUEST_TIMEOUT'
+            ? 'The school took too long to build. Tap Load demo school again — it resumes instead of starting over.'
+            : body.message || 'The demo school could not be created.',
       };
     }
     return { ok: true, result: body as unknown as DemoSeedResult };
