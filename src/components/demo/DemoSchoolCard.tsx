@@ -175,7 +175,7 @@ export const DemoSchoolCard: React.FC = () => {
       </div>
 
       <p aria-live="polite" className="mt-1.5 text-xs leading-snug text-slate-400">
-        {note || demo.error}
+        {note || demo.error || (loading && !demo.dataset ? 'Writing the roster, register and timetable…' : '')}
       </p>
     </section>
   );

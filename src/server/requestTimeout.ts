@@ -54,6 +54,15 @@ const MAX_TIMEOUT_MS = 150_000;
  * a bare 503 with a Retry-After.
  */
 const LONG_RUNNING_PATHS: ReadonlyArray<{ prefix: string; timeoutMs: number; why: string }> = [
+  // Demo school: one click writes a whole campus (~5,000 rows across 12 tables)
+  // and the remove pass deletes them again. The seed now runs in parallel waves
+  // (a few hundred ms each), but a cold serverless start plus a slow database
+  // must not be cut at the 30 s default — that is exactly the 503 the owner saw
+  // on the button: "Request took too long. Please try again."
+  //
+  // 55 s sits under the 60 s `maxDuration` in vercel.json, so the function
+  // answers with a real message instead of being killed by the platform.
+  { prefix: '/api/demo', timeoutMs: 55_000, why: 'seed/remove a whole demo school; the function itself is capped at 60 s' },
   { prefix: '/api/freeai/study', timeoutMs: 130_000, why: 'multi-tool study generation; the client waits 120 s' },
   { prefix: '/api/freeai/image', timeoutMs: 95_000, why: 'image generation is polled through a slow free tier' },
   { prefix: '/api/freeai/tts', timeoutMs: 105_000, why: 'long clips scale to ~90 s upstream; the client waits 100 s' },
