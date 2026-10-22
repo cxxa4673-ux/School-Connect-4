@@ -14,6 +14,7 @@ import {
 import {
   clearDemoStore,
   currentDemoSchool,
+  demoAppData,
   demoStoreLoaded,
   ensureDemoStore,
 } from '../lib/demoLocalStore';
@@ -2349,7 +2350,48 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Real users must NEVER see Aarav Sharma's seeded attempts, bookmarks, or Apex Academy's internal data.
   useEffect(() => {
     const isDemo = isDemoUser(currentUser);
-    if (isDemo) {
+    /**
+     * THE DEMO SCHOOL IS THE DATA.
+     *
+     * This branch used to read the DEVICE keys (`loadLocal('tests')`,
+     * `loadLocal('bookmarks')`, …). Those keys carry the old hard-coded mock
+     * story, and a production build never seeds them — so a demo visitor got a
+     * fully built school in `demoLocalStore` and an EMPTY app shell on top of
+     * it: no scorecards, no syllabus, no bookmarks, an empty store, an empty
+     * chat, and a parent dashboard that said "no test results yet". The teacher
+     * and Principal lenses looked alive only because they read the school's own
+     * tables through the classroom services.
+     *
+     * `demoAppData()` hands over exactly the collections those screens render,
+     * in the app's own shape, so all four lenses now tell the same story.
+     */
+    const demo = isDemo ? demoAppData() : null;
+    if (isDemo && demo) {
+      setTestAttempts(demo.testAttempts as unknown as TestAttempt[]);
+      setBookmarks(demo.bookmarks as unknown as BookmarkItem[]);
+      setDailyGoals(demo.dailyGoals as unknown as DailyGoal[]);
+      setChannels(demo.channels as unknown as ChatChannel[]);
+      setChatMessages(demo.chatMessages as unknown as Record<string, ChatMessage[]>);
+      setTests(dropRetiredRecords(demo.tests as unknown as Test[]));
+      setInstitution(currentDemoSchool()?.appInstitution || loadLocal('institution', INITIAL_INSTITUTION));
+      setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
+      // Open the demo student's class group — a lens that lands on an empty
+      // messenger teaches nothing. The Principal/teacher stays on the notice
+      // board, the parent on the parent–teacher thread.
+      const preferred =
+        currentUser.role === 'parent'
+          ? demo.channels.find((channel) => channel.type === 'student_parent')?.id
+          : currentUser.role === 'student'
+          ? demo.channels.find((channel) => channel.type === 'class_group')?.id
+          : demo.channels.find((channel) => channel.isPinned)?.id;
+      setActiveChannelId(preferred || demo.channels[0]?.id || '');
+      setStudentSyllabusRecords(demo.studentSyllabusRecords as unknown as StudentSyllabusProgress[]);
+      setMarketplaceItems(demo.marketplaceItems as unknown as ResourceItem[]);
+      setQuestions(dropRetiredRecords(demo.questions as unknown as Question[]));
+      setSyllabus(demo.syllabus as unknown as SyllabusChapter[]);
+    } else if (isDemo) {
+      // A persona with no school loaded (the DEV-only mock story). Kept so the
+      // development logins that predate the in-browser demo still work.
       setTestAttempts(loadLocal('testAttempts', INITIAL_TEST_ATTEMPTS));
       setBookmarks(loadLocal('bookmarks', INITIAL_BOOKMARKS));
       setDailyGoals(loadLocal('dailyGoals', INITIAL_DAILY_GOALS));
@@ -4580,6 +4622,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name
         : undefined;
       if (fromDirectory) return fromDirectory;
+      /**
+       * The DEMO school's own roster.
+       *
+       * The two fixtures above are static sample rows; the demo school builds
+       * its 195 students fresh on every load, so none of them is listed there.
+       * A demo parent therefore saw "SC-STU-51788140's learning overview" under
+       * their own child's scorecards while the roster right beside it had the
+       * name, the class and the guardian.
+       */
+      if (isDemoUser(currentUser)) {
+        const fromSchool = currentDemoSchool()
+          ?.profiles.find((p) => p.schoolConnectId === linkedId)?.name;
+        if (fromSchool) return fromSchool;
+      }
       // Linked but name unknown (e.g. fresh link on another device): show the
       // code rather than a wrong name.
       return linkedId;
@@ -5919,6 +5975,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           notes.push(`The request to ${code || 'your child'} was declined.`);
           notifyParentEvent('linkUpdates', 'Link request declined', `The student ${code} declined your link request. You can send it again later.`, '/?view=parent-link');
         }
+      }
+      /**
+       * Re-check WHOM we are about to write.
+       *
+       * The read above starts on the real account, but a demo lens can be
+       * entered while it is in flight (this is exactly what happens on boot:
+       * the resume effect wears the persona before the link poll's write
+       * lands). A demo persona has no row in the on-device account registry, so
+       * `fresh.linkedChildIds` is `undefined` — and writing it here overwrote
+       * the persona's two children with an empty list. The parent lens then
+       * said "No child linked yet" while the demo school had a full student
+       * behind it. The demo's links are rows in the demo school; the registry
+       * has no opinion on them.
+       */
+      const live = currentUserRef.current;
+      if (isDemoUser(live) || demoLensRef.current) {
+        return {
+          ok: true,
+          message: 'Demo school: the linked children come from the demo roster, not a device account.',
+        };
       }
       const linkedChanged =
         JSON.stringify([...(currentUser.linkedChildIds || [])].sort()) !==

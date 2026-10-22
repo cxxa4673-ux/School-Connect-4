@@ -49,7 +49,20 @@ export type DemoTable =
   | 'test_attempts'
   | 'chat_channels'
   | 'chat_messages'
-  | 'audit_logs';
+  | 'audit_logs'
+  // The learner's half. These are the collections the student and parent
+  // lenses read; without them those screens were empty in the demo even though
+  // the school had a full history to show.
+  | 'syllabus_chapters'
+  | 'student_syllabus_records'
+  | 'bookmarks'
+  | 'daily_goals'
+  | 'flashcards'
+  | 'study_sessions'
+  | 'study_friends'
+  | 'study_groups'
+  | 'forum_threads'
+  | 'marketplace_items';
 
 const TABLES: DemoTable[] = [
   'profiles',
@@ -64,6 +77,16 @@ const TABLES: DemoTable[] = [
   'chat_channels',
   'chat_messages',
   'audit_logs',
+  'syllabus_chapters',
+  'student_syllabus_records',
+  'bookmarks',
+  'daily_goals',
+  'flashcards',
+  'study_sessions',
+  'study_friends',
+  'study_groups',
+  'forum_threads',
+  'marketplace_items',
 ];
 
 /** The demo's own profile row, in the shape `profiles` has in the database. */
@@ -99,6 +122,22 @@ interface Store {
 /** One store per browser, keyed by the real account that loaded it. */
 let store: Store | null = null;
 
+/**
+ * Rows for the table map.
+ *
+ * The study collections are generated in the app's shape; the table map is
+ * Postgres-shaped, so the conversion has to happen here rather than at each
+ * call site. `toSnakeColumn` runs on every key (it is idempotent for keys that
+ * are already snake_case), so readers of both kinds see what they expect.
+ */
+function toRows(rows: ReadonlyArray<object>): Array<Record<string, unknown>> {
+  return rows.map((row) => {
+    const out: Record<string, unknown> = {};
+    for (const [key, value] of Object.entries(row)) out[toSnakeColumn(key)] = value;
+    return out;
+  });
+}
+
 /** Build the table map from the pure generator. No network, no database. */
 function buildStore(ownerId: string, schoolName: string): Store {
   const school = buildDemoSchool({ ownerId, schoolName, today: dateInAppZone() });
@@ -115,6 +154,18 @@ function buildStore(ownerId: string, schoolName: string): Store {
     chat_channels: school.channels,
     chat_messages: school.messages,
     audit_logs: school.auditLogs,
+    // The learner's half — already app-shaped (camelCase) and stored through
+    // the same snake_case normaliser every other write goes through.
+    syllabus_chapters: toRows(school.study.syllabus),
+    student_syllabus_records: toRows(school.study.studentSyllabusRecords),
+    bookmarks: toRows(school.study.bookmarks),
+    daily_goals: toRows(school.study.dailyGoals),
+    flashcards: toRows(school.study.flashcards),
+    study_sessions: toRows(school.study.studySessions),
+    study_friends: toRows(school.study.friends),
+    study_groups: toRows(school.study.studyGroups),
+    forum_threads: toRows(school.study.forumThreads),
+    marketplace_items: toRows(school.study.marketplaceItems),
   } as Record<DemoTable, Array<Record<string, unknown>>>;
   return { ownerId, schoolName, school, tables };
 }
@@ -242,4 +293,55 @@ export function clearDemoStore(): void {
 /** Counts for the card — the same numbers the school was built with. */
 export function demoCounts(): Record<string, number> {
   return currentDemoSchool()?.counts || {};
+}
+
+/**
+ * The learner's half of the demo, in the app's own shape.
+ *
+ * `AppContext` and `StudyContext` render these collections directly from state.
+ * In the demo that state used to be filled from the DEVICE keys
+ * (`loadLocal('tests')`, `loadLocal('bookmarks')`, …) — which on a production
+ * build are empty and have nothing to do with the school that was just built.
+ * That is why every student and parent screen said "no data yet" while the
+ * teacher and Principal screens were full.
+ */
+export interface DemoAppData {
+  questions: DemoBuiltSchool['study']['questions'];
+  tests: DemoBuiltSchool['study']['tests'];
+  testAttempts: DemoBuiltSchool['study']['testAttempts'];
+  syllabus: DemoBuiltSchool['study']['syllabus'];
+  studentSyllabusRecords: DemoBuiltSchool['study']['studentSyllabusRecords'];
+  bookmarks: DemoBuiltSchool['study']['bookmarks'];
+  dailyGoals: DemoBuiltSchool['study']['dailyGoals'];
+  flashcards: DemoBuiltSchool['study']['flashcards'];
+  studySessions: DemoBuiltSchool['study']['studySessions'];
+  friends: DemoBuiltSchool['study']['friends'];
+  studyGroups: DemoBuiltSchool['study']['studyGroups'];
+  forumThreads: DemoBuiltSchool['study']['forumThreads'];
+  marketplaceItems: DemoBuiltSchool['study']['marketplaceItems'];
+  channels: DemoBuiltSchool['appChannels'];
+  chatMessages: DemoBuiltSchool['appChatMessages'];
+}
+
+/** Null unless a demo school is loaded in this browser. */
+export function demoAppData(): DemoAppData | null {
+  if (!store) return null;
+  const { study, appChannels, appChatMessages } = store.school;
+  return {
+    questions: study.questions,
+    tests: study.tests,
+    testAttempts: study.testAttempts,
+    syllabus: study.syllabus,
+    studentSyllabusRecords: study.studentSyllabusRecords,
+    bookmarks: study.bookmarks,
+    dailyGoals: study.dailyGoals,
+    flashcards: study.flashcards,
+    studySessions: study.studySessions,
+    friends: study.friends,
+    studyGroups: study.studyGroups,
+    forumThreads: study.forumThreads,
+    marketplaceItems: study.marketplaceItems,
+    channels: appChannels,
+    chatMessages: appChatMessages,
+  };
 }

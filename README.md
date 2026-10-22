@@ -143,7 +143,8 @@ There is **no public demo login** — every visitor signs in with a real account
 
 - The school is **built in the browser** by `src/lib/demoSchool.ts` + `src/lib/demoLocalStore.ts` — ~13 ms, 349 profiles (195 students, 13 sections across classes 6–12, 24 staff, 130 parents), register, timetable, assignments, submissions, marks, tests, attempts, chat and an audit trail.
 - It **never writes to Supabase**. Reads answer from the in-browser table map, writes (attendance, submissions, chat, audit) stay in the sandbox, and **Remove** clears it instantly.
-- Four lenses — **Principal (office) · Teacher · Student · Parent** — so every screen can be demonstrated without touching real data.
+- Four lenses — **Principal (office) · Teacher · Student · Parent** — so every screen can be demonstrated without touching real data. The two learner lenses are as full as the staff ones: scorecards, syllabus ticks, bookmarks, daily goals, flashcards, study sessions, friends, groups, the forum, the book store, chapter mind maps, a 90-question PYQ bank and chat threads for both the student and the parent. Exact counts live in [`docs/DEMO_SCHOOL_DATASET.md`](docs/DEMO_SCHOOL_DATASET.md).
+- The **Institute Directory** also works offline in the demo: 4 demo listings (the demo school plus three coachings) with both verified and self-listed badges, so search, filters, the profile page and a Join Request can all be tried.
 - Access is still the server’s decision: `DEMO_ACCESS_EMAILS`, a row in `demo_access_grants` (added through `/api/platform-admin/demo-access`), or a platform admin (always allowed). The last “yes” is remembered per account, so a dead backend cannot hide a demo that works offline.
 - Rows written by **older** versions are removed with [`supabase/DELETE_DEMO_DATA.sql`](supabase/DELETE_DEMO_DATA.sql) (Supabase → SQL Editor → paste → Run). It is guarded, re-runnable, and prints a proof table. `npm run check:demo-purge` proves it on a real PostgreSQL engine.
 

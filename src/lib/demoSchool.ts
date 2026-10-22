@@ -27,6 +27,8 @@
 
 // Type-only: erased at build time, so this module stays dependency-free.
 import type { InstituteDesignation } from './designations';
+import type { ChatChannel, ChatMessage, Institution } from '../types';
+import { buildDemoStudyData, type DemoStudyData } from './demoStudyData';
 
 /** Monday = 1 … Sunday = 7, the convention the timetable and UI both use. */
 const MON = 1;
@@ -188,6 +190,12 @@ export const DEMO_CHAT_SCRIPTS = {
     'Theek hai, main register me note kar leta hoon. Homework ka status bhi thik hai.',
     'Thank you sir, dhyan rakhenge.',
   ],
+  parentMaths: [
+    'Namaste, Maths me half-yearly ke baad integration thoda kamzor dikh raha hai.',
+    'Ji sir, ghar par practice karwa rahe hain. Kaunsa chapter zyada karna chahiye?',
+    'Integrals ke basics pahle, phir application of derivatives. Main extra sheet bhej raha hoon.',
+    'Thank you sir — sheet mil gayi, aaj hi shuru karwa dete hain.',
+  ],
   principal: [
     'Sabhi parents ko suchit kiya jaata hai: winter break 24 December se 2 January tak.',
     'Second term fees ki last date 15 December hai. School office me ya online.',
@@ -264,6 +272,20 @@ export interface DemoBuiltSchool {
   channels: Record<string, unknown>[];
   messages: Record<string, unknown>[];
   auditLogs: Record<string, unknown>[];
+  /**
+   * The learner's half of the demo (tests, attempts, syllabus, bookmarks,
+   * goals, flashcards, sessions, friends, groups, forum, store). Typed, in the
+   * app's own camelCase shape, because AppContext/StudyContext render it
+   * directly — the campus rows above stay snake_case for the classroom
+   * services.
+   */
+  study: DemoStudyData;
+  /** The chat rows in the app's shape, ready for `setChannels`/`setChatMessages`. */
+  appChannels: ChatChannel[];
+  /** The campus record in the app's `Institution` shape (camelCase, with the
+      teacher roster Sidebar/console read). */
+  appInstitution: Institution;
+  appChatMessages: Record<string, ChatMessage[]>;
   personas: { admin: DemoPersona; teacher: DemoPersona; student: DemoPersona; parent: DemoPersona };
   counts: Record<string, number>;
 }
@@ -968,6 +990,36 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     [teacherSender, parentSender],
     2
   );
+  /**
+   * A second parent↔teacher thread. The parent's chat screen groups threads by
+   * the subject teacher, and one thread made that whole feature look like a
+   * single hard-coded conversation.
+   */
+  pushThread(
+    {
+      id: id('ch_parent_maths'),
+      type: 'parent_teacher',
+      title: `${studentPersona.name} — Maths teacher`,
+      subtitle: finalSchoolName,
+      subject: 'Mathematics',
+      teacher_id: staffScIds.get('ritu') || '',
+      teacher_name: 'Ritu Agarwal',
+      teacher_subject: 'Mathematics',
+      parent_id: demoParent.schoolConnectId,
+      parent_name: demoParent.name,
+      student_id: studentPersona.schoolConnectId,
+      student_name: studentPersona.name,
+      participant_ids: [demoParent.schoolConnectId, staffScIds.get('ritu') || '', studentPersona.schoolConnectId],
+      last_message: DEMO_CHAT_SCRIPTS.parentMaths[3],
+      last_message_time: stamp(1, 19, 5),
+      unread_count: 1,
+      is_doubt_channel: false,
+      is_resolved: false,
+    },
+    DEMO_CHAT_SCRIPTS.parentMaths,
+    [teacherSender, parentSender],
+    3
+  );
   pushThread(
     {
       id: id('ch_notice'),
@@ -994,6 +1046,284 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     [principalSender],
     0
   );
+
+  /* — The learner's half: tests history, syllabus, bookmarks, goals, cards,
+       sessions, friends, groups, forum and the store ------------------------ */
+  const classroomStudents = students.filter((row) => row.section.key === '11a')
+    .map((row) => row.profile.id === studentPersona.id ? null : row)
+    .filter(Boolean) as StudentSeed[];
+  const study = buildDemoStudyData({
+    prefix,
+    institutionCode,
+    institutionName: finalSchoolName,
+    days,
+    student: {
+      id: studentPersona.id,
+      name: studentPersona.name,
+      schoolConnectId: studentPersona.schoolConnectId,
+      standardClass: studentPersona.standardClass || 'Class 11',
+      targetExam: studentPersona.targetExam || 'JEE Main',
+      batchId: id('b_11a'),
+      batchName: '11-A',
+      avatar: studentPersona.avatar,
+    },
+    teacher: {
+      id: teacherPersona.id,
+      name: teacherPersona.name,
+      schoolConnectId: teacherPersona.schoolConnectId,
+    },
+    parent: { id: demoParent.id, name: demoParent.name, schoolConnectId: demoParent.schoolConnectId },
+    classmates: classroomStudents.map((row) => ({
+      id: row.profile.id,
+      name: row.profile.name,
+      schoolConnectId: row.profile.schoolConnectId,
+      avatar: row.profile.avatar,
+    })),
+    faculty: DEMO_STAFF.map((person) => ({
+      id: staffIds.get(person.key) || '',
+      name: person.name,
+      schoolConnectId: staffScIds.get(person.key) || '',
+      subjects: person.subjects,
+    })),
+    sections: DEMO_SECTIONS.map((section) => ({
+      key: section.key,
+      name: section.name,
+      standardClass: section.standardClass,
+      subjects: section.subjects,
+    })),
+    random,
+    papers: tests,
+    id,
+  });
+
+  /**
+   * Membership must be by ACCOUNT ID, not by School-Connect code.
+   *
+   * `filterScopedChannels` → `canReadChannel` compares `participantIds` with
+   * `currentUser.id` (the persona id), exactly like the database's
+   * `channel_member_select` policy compares it with `auth.uid()`. The demo wrote
+   * SC-IDs there, so every demo channel was filtered out as "not a member" and
+   * all four lenses opened an empty messenger while the school had five threads.
+   * The codes still travel in `participantSchoolConnectIds`, which is what the
+   * UI displays.
+   */
+  const scToId = new Map(profiles.map((profile) => [profile.schoolConnectId, profile.id]));
+  const toId = (value: unknown): string => scToId.get(String(value || '')) || String(value || '');
+  const toIdList = (value: unknown): string[] =>
+    (Array.isArray(value) ? value : []).map((entry) => toId(entry));
+
+  for (const row of channels) {
+    row.participant_ids = toIdList(row.participant_ids);
+    row.participant_school_connect_ids = (Array.isArray(row.participant_ids) ? row.participant_ids : []).map((entry) => String(entry));
+    for (const key of ['moderator_id', 'teacher_id', 'student_id', 'parent_id']) {
+      if (row[key]) row[key] = toId(row[key]);
+    }
+  }
+  for (const row of messages) {
+    if (row.sender_id) row.sender_id = toId(row.sender_id);
+    if (row.receiver_id) row.receiver_id = toId(row.receiver_id);
+  }
+
+  /**
+   * The three conversations the student's category tabs actually list.
+   *
+   * The tabs are typed (`students` → `student_teacher`, `classmates` →
+   * `peer_student`, `family` → `student_parent`, `groups` → `class_group`), and
+   * the earlier five threads were `class_group` + `doubt` + `student_parent` +
+   * `announcement`. A visitor opening Chat landed on the Teachers tab and read
+   * "No chats found in this category" — technically true, and useless.
+   */
+  const classmateOne = classroomStudents[0];
+  const directTeacherId = id('ch_student_teacher');
+  channels.push({
+    id: directTeacherId,
+    type: 'student_teacher',
+    title: `${teacherPersona.name} · Physics`,
+    subtitle: 'Ask a subject doubt 1-on-1',
+    subject: 'Physics',
+    teacher_id: teacherPersona.id,
+    teacher_name: teacherPersona.name,
+    teacher_subject: 'Physics',
+    student_id: studentPersona.id,
+    student_name: studentPersona.name,
+    participant_ids: [studentPersona.id, teacherPersona.id],
+    moderator_id: teacherPersona.id,
+    last_message: 'Kal class me ray diagram dobara karenge — apne doubts leke aana.',
+    last_message_time: stamp(1, 12, 40),
+    unread_count: 1,
+    is_doubt_channel: false,
+    is_resolved: false,
+  });
+  for (let index = 0; index < 6; index += 1) {
+    const sender = index % 2 === 0 ? teacherSender : studentSender;
+    messages.push({
+      id: `${directTeacherId}_m${index + 1}`,
+      channel_id: directTeacherId,
+      sender_id: sender.id,
+      sender_name: sender.name,
+      sender_role: sender.role,
+      sender_avatar: '',
+      text: [
+        'Sir, Ray Optics ka Q14 samajh nahi aaya.',
+        'Diagram banao — object, mirror, image. Sign convention usi se clear hoga.',
+        'Ho gaya sir, ab answer match kar raha hai.',
+        'Shabaash. Kal ek aur numerical try karo.',
+        'Kal class me ray diagram dobara karenge — apne doubts leke aana.',
+        'Ji sir, thank you!',
+      ][index],
+      timestamp: stamp(1, 10 + Math.floor(index / 2), (index % 2) * 20 + 5),
+      attachments: [],
+      is_doubt: false,
+      is_resolved: false,
+      subject: 'Physics',
+      reactions: {},
+    });
+  }
+
+  if (classmateOne) {
+    const peerId = id('ch_peer_student');
+    channels.push({
+      id: peerId,
+      type: 'peer_student',
+      title: classmateOne.profile.name,
+      subtitle: 'Classmate · 11-A',
+      student_id: studentPersona.id,
+      student_name: studentPersona.name,
+      peer_school_connect_id: classmateOne.profile.schoolConnectId,
+      participant_ids: [studentPersona.id, classmateOne.profile.id],
+      last_message: 'Integrals ka question 7 ka answer mil gaya?',
+      last_message_time: stamp(0, 21, 15),
+      unread_count: 2,
+      is_doubt_channel: false,
+      is_resolved: false,
+    });
+    const peerSender = { id: classmateOne.profile.id, name: classmateOne.profile.name, role: 'student' };
+    ['Aaj physics ka paper kaisa gaya?', 'Theek tha — Ray Optics ke 2 question chhoot gaye.', 'Integrals ka question 7 ka answer mil gaya?', 'Haan, 4π/3 aaya. Working bhej raha hoon.'].forEach((text, index) => {
+      const sender = index % 2 === 0 ? peerSender : studentSender;
+      messages.push({
+        id: `${peerId}_m${index + 1}`,
+        channel_id: peerId,
+        sender_id: sender.id,
+        sender_name: sender.name,
+        sender_role: sender.role,
+        sender_avatar: '',
+        text,
+        timestamp: stamp(0, 20 + Math.floor(index / 2), (index % 2) * 30 + 5),
+        attachments: [],
+        is_doubt: false,
+        is_resolved: false,
+        reactions: {},
+      });
+    });
+  }
+
+  /**
+   * The student ↔ parent thread. It exists so the Family tab is not empty and
+   * the parent lens has a direct line to their child.
+   */
+  const familyId = id('ch_student_parent');
+  channels.push({
+    id: familyId,
+    type: 'student_parent',
+    title: `${demoParent.name} (Papa)`,
+    subtitle: 'Family',
+    student_id: studentPersona.id,
+    student_name: studentPersona.name,
+    parent_id: demoParent.id,
+    parent_name: demoParent.name,
+    participant_ids: [studentPersona.id, demoParent.id],
+    last_message: 'Aaj ka homework complete kar liya?',
+    last_message_time: stamp(2, 20, 5),
+    unread_count: 0,
+    is_doubt_channel: false,
+    is_resolved: false,
+  });
+  ['Aaj ka homework complete kar liya?', 'Haan papa, Physics ke numericals bhi kar liye.', 'Bahut achha. Kal test hai — jaldi so jao.', 'Ji papa, good night!'].forEach((text, index) => {
+    const sender = index % 2 === 0 ? parentSender : studentSender;
+    messages.push({
+      id: `${familyId}_m${index + 1}`,
+      channel_id: familyId,
+      sender_id: sender.id,
+      sender_name: sender.name,
+      sender_role: sender.role,
+      sender_avatar: '',
+      text,
+      timestamp: stamp(2, 19 + Math.floor(index / 2), (index % 2) * 30 + 5),
+      attachments: [],
+      is_doubt: false,
+      is_resolved: false,
+      reactions: {},
+    });
+  });
+
+  /**
+   * Make the two doubts and the parents' thread match the types the UI uses:
+   * a doubt is a `student_teacher` conversation marked `is_doubt_channel`, and
+   * the parent↔teacher thread is `parent_teacher` (that is the tab's filter).
+   */
+  for (const row of channels) {
+    if (row.is_doubt_channel && row.type === 'doubt') row.type = 'student_teacher';
+    if (row.id === id('ch_parent_teacher')) row.type = 'parent_teacher';
+  }
+
+  /**
+   * The chat rows in the APP's shape.
+   *
+   * The school's channels were only ever snake_case, and the demo branch of
+   * AppContext loaded the device keys instead of them — so a demo student
+   * opened an empty inbox while the school builder had five threads with
+   * messages all along.
+   */
+  const appChannels: ChatChannel[] = channels.map((row) => ({
+    id: String(row.id),
+    type: String(row.type || 'class_group') as ChatChannel['type'],
+    title: String(row.title || 'Conversation'),
+    subtitle: String(row.subtitle || ''),
+    subject: (row.subject as ChatChannel['subject']) || undefined,
+    teacherName: row.teacher_name ? String(row.teacher_name) : undefined,
+    teacherId: row.teacher_id ? String(row.teacher_id) : undefined,
+    teacherSubject: (row.teacher_subject as ChatChannel['teacherSubject']) || undefined,
+    standardClass: row.standard_class ? String(row.standard_class) : undefined,
+    batchId: row.batch_id ? String(row.batch_id) : undefined,
+    batchName: row.batch_name ? String(row.batch_name) : undefined,
+    studentName: row.student_name ? String(row.student_name) : undefined,
+    studentId: row.student_id ? String(row.student_id) : undefined,
+    parentName: row.parent_name ? String(row.parent_name) : undefined,
+    parentId: row.parent_id ? String(row.parent_id) : undefined,
+    moderatorId: row.moderator_id ? String(row.moderator_id) : undefined,
+    moderatorName: row.moderator_name ? String(row.moderator_name) : undefined,
+    participantIds: (row.participant_ids as string[]) || [],
+    avatar: '',
+    lastMessage: String(row.last_message || ''),
+    lastMessageTime: new Date(String(row.last_message_time || createdAt)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+    unreadCount: Number(row.unread_count) || 0,
+    isDoubtChannel: Boolean(row.is_doubt_channel),
+    isResolved: Boolean(row.is_resolved),
+    isPinned: Boolean(row.is_pinned),
+    institutionId: institutionCode,
+  }));
+
+  const appChatMessages: Record<string, ChatMessage[]> = {};
+  for (const row of messages) {
+    const channelId = String(row.channel_id);
+    if (!appChatMessages[channelId]) appChatMessages[channelId] = [];
+    appChatMessages[channelId].push({
+      id: String(row.id),
+      channelId,
+      senderId: String(row.sender_id),
+      senderName: String(row.sender_name),
+      senderRole: String(row.sender_role) as ChatMessage['senderRole'],
+      senderAvatar: '',
+      text: String(row.text),
+      timestamp: new Date(String(row.timestamp)).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+      sentAtIso: String(row.timestamp),
+      attachments: [],
+      isDoubt: Boolean(row.is_doubt),
+      isResolved: Boolean(row.is_resolved),
+      subject: (row.subject as ChatMessage['subject']) || undefined,
+      reactions: {},
+    });
+  }
 
   /* — Audit trail ---------------------------------------------------------- */
   const auditSpecs: Array<[string, string, string]> = [
@@ -1122,6 +1452,56 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     created_at: createdAt,
   };
 
+  /**
+   * The campus record in the APP's shape.
+   *
+   * The demo used to hand the raw snake_case row to `setInstitution`, and the
+   * sidebar reads `institution.teachers.length` — so the Student and Parent
+   * lenses crashed on their own shell while the consoles (which load the row
+   * through their own service) were fine.
+   */
+  const appInstitution: Institution = {
+    id: principal.id,
+    name: finalSchoolName,
+    type: 'School',
+    schoolConnectId: institutionCode,
+    logo: '',
+    city: 'Kolkata',
+    contactEmail: '',
+    contactPhone: '+91 33 0000 0000',
+    totalStudents: students.length,
+    totalTeachers: DEMO_STAFF.filter((person) => person.role === 'teacher').length,
+    establishedYear: 1998,
+    batches: batches.map((batch) => ({
+      id: batch.id,
+      institutionId: principal.id,
+      name: batch.name,
+      targetExam: batch.targetExam,
+      standardClass: batch.standardClass,
+      teacherId: batch.teacherId,
+      teacherName: batch.teacherName,
+      studentCount: batch.studentCount,
+      totalSeats: batch.totalSeats,
+      schedule: batch.schedule,
+      fees: batch.fees,
+      room: batch.room,
+    })) as unknown as Institution['batches'],
+    teachers: enrolledTeachers.map((person) => String(person.teacherId)),
+    enrolledStudents: enrolledStudents as unknown as Institution['enrolledStudents'],
+    enrolledTeachers: enrolledTeachers as unknown as Institution['enrolledTeachers'],
+    state: 'West Bengal',
+    district: 'Kolkata',
+    fullAddress: 'Demo campus · Salt Lake, Kolkata 700091',
+    about:
+      'CBSE co-educational school with classes 6 to 12, Science (PCM / PCB) and Commerce streams in the senior wing. ' +
+      'This is a demo school — every student, teacher and message here is generated, and one button removes all of it.',
+    facilities: ['Smart classrooms', 'Physics / Chemistry / Biology labs', 'Computer lab', 'Library', 'Playground'],
+    results: ['Class 12 board 2025: 98% pass', 'JEE Main 2025: 14 selections', 'NEET 2025: 9 selections'],
+    listingStatus: 'off',
+    joinRequests: joinRequests as unknown as Institution['joinRequests'],
+    pendingInvites: [],
+  };
+
   const counts: Record<string, number> = {
     students: students.length,
     sections: DEMO_SECTIONS.length,
@@ -1137,6 +1517,12 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     chatChannels: channels.length,
     chatMessages: messages.length,
     auditLogs: auditLogs.length,
+    syllabusChapters: study.syllabus.length,
+    bookmarks: study.bookmarks.length,
+    flashcards: study.flashcards.length,
+    studySessions: study.studySessions.length,
+    forumThreads: study.forumThreads.length,
+    storeItems: study.marketplaceItems.length,
   };
 
   return {
@@ -1158,6 +1544,10 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     channels,
     messages,
     auditLogs,
+    study,
+    appChannels,
+    appChatMessages,
+    appInstitution,
     personas: {
       admin: principal,
       teacher: teacherPersona,
