@@ -37,7 +37,8 @@
     "legal:export": "tsx scripts/export-legal-content.ts",
     "check:pending-batch": "node scripts/check-pending-batch.mjs",
     "check:additive": "node scripts/check-additive-sql.mjs",
-    "check:additive:strict": "node scripts/check-additive-sql.mjs --strict"
+    "check:additive:strict": "node scripts/check-additive-sql.mjs --strict",
+    "check:demo-purge": "node scripts/check-demo-purge.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1153.0",

@@ -44,10 +44,14 @@ const Stat: React.FC<{ label: string; value: number | undefined }> = ({ label, v
 /**
  * THE DEMO CARD — one button to load a whole school, one to remove it.
  *
- * It lives in the sidebar so it is reachable from every role and every screen;
- * the capability itself comes from `/api/demo/status` and is re-checked by the
- * server on every click. When this account cannot use the demo the card renders
- * nothing at all — no dead button, no teaser.
+ * It lives in the sidebar so it is reachable from every role and every screen.
+ * The school itself is now built in the browser (`lib/demoLocalStore.ts`), so
+ * the button cannot fail on a migration, a CHECK constraint, a request deadline
+ * or the size of the upload — the four ways the server-side seed died.
+ *
+ * Only the permission is still the server's call (`/api/demo/status`, remembered
+ * per account). When this account cannot use the demo, the card renders nothing
+ * at all — no dead button, no teaser.
  */
 export const DemoSchoolCard: React.FC = () => {
   const app = useApp();
@@ -93,16 +97,6 @@ export const DemoSchoolCard: React.FC = () => {
           </p>
         </div>
       </div>
-
-      {demo.migrationMissing && (
-        <p className="mt-2 flex items-start gap-1.5 text-xs leading-snug text-amber-200">
-          <TriangleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-          <span>
-            Database setup pending. Run <code className="font-mono">supabase/RUN_PENDING_MIGRATIONS.sql</code> (it
-            includes migration 20261023120000_demo_school), then retry.
-          </span>
-        </p>
-      )}
 
       {demo.dataset && (
         <div className="mt-2 flex flex-wrap gap-1">
@@ -159,11 +153,7 @@ export const DemoSchoolCard: React.FC = () => {
       <div className="mt-2 flex gap-1.5">
         {!demo.dataset || demo.dataset.ready === false ? (
           <Button variant="primary" fullWidth onClick={() => void onLoad()} loading={loading} disabled={loading}>
-            {loading
-              ? 'Building the school…'
-              : demo.migrationMissing
-                ? 'Retry after the setup'
-                : 'Load demo school'}
+            {loading ? 'Building the school…' : 'Load demo school'}
           </Button>
         ) : (
           <>
@@ -184,7 +174,7 @@ export const DemoSchoolCard: React.FC = () => {
       <p aria-live="polite" className="mt-1.5 text-xs leading-snug text-slate-400">
         {note ||
           demo.error ||
-          (loading ? demo.progress || 'Writing the roster, register and timetable…' : '')}
+          (loading ? demo.progress || 'Building the roster, register and timetable…' : '')}
       </p>
     </section>
   );

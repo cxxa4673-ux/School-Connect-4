@@ -1,4 +1,5 @@
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { readDemoTable, writeDemoTable, isDemoId } from '../lib/demoLocalStore';
 import type {
   LearnerAssignment,
   LearnerAttendanceRow,
@@ -150,10 +151,105 @@ function normalize(raw: RawPayload): LearnerCampusPayload {
   };
 }
 
+/**
+ * The demo student's/parent's classroom, built from the local school.
+ *
+ * Same reasoning as `demoTeacherClassroom`: nothing is seeded into the database
+ * any more, so the learner API would answer 403/404 and the screen would open
+ * empty. These rows are the ones the seeder used to write, already in the wire
+ * shape `normalize()` expects.
+ */
+function demoLearnerPayload(profile?: Profile, childId?: string): RawPayload | null {
+  const id = String(profile?.id || '');
+  if (!isDemoId(id)) return null;
+
+  // Parent lens: use the linked child; student lens: the student themselves.
+  const profiles = readDemoTable('profiles') || [];
+  const self = profiles.find((row) => String(row.id) === id);
+  const linked = Array.isArray(self?.linked_child_ids) ? (self?.linked_child_ids as string[]) : [];
+  const wantedChild = childId || linked[0] || '';
+  const student =
+    profiles.find((row) => String(row.school_connect_id) === String(wantedChild)) ||
+    profiles.find((row) => String(row.role) === 'student' && String(row.id) === id) ||
+    profiles.find((row) => String(row.role) === 'student');
+
+  const school = (readDemoTable('institution_profile') || [])[0];
+  const batches = (school?.batches as Array<Record<string, unknown>>) || [];
+  const enrolled = (school?.enrolled_students as Array<Record<string, unknown>>) || [];
+  const enrolment = enrolled.find((row) => String(row.studentId) === String(student?.school_connect_id));
+  const batch = batches.find((row) => String(row.id) === String(enrolment?.batchId)) || null;
+
+  const attendance = (readDemoTable('teacher_attendance') || [])
+    .filter((row) => String(row.student_id) === String(student?.school_connect_id))
+    .map((row) => ({ date: String(row.class_date), status: String(row.status) }));
+
+  const timetable = (readDemoTable('institution_timetable_slots') || [])
+    .filter((row) => !batch || String(row.batch_id) === String(batch.id))
+    .map((row) => ({
+      id: String(row.id),
+      dayOfWeek: Number(row.day_of_week) || 1,
+      periodNo: Number(row.period_no) || 1,
+      subject: String(row.subject || ''),
+      teacherName: String(row.teacher_name || ''),
+      room: String(row.room || ''),
+      startTime: row.start_time ? String(row.start_time) : null,
+      endTime: row.end_time ? String(row.end_time) : null,
+    }));
+
+  const assignments = (readDemoTable('teacher_assignments') || [])
+    .filter((row) => !batch || String(row.batch_id) === String(batch.id))
+    .map((row) => ({
+      id: String(row.id),
+      title: String(row.title || ''),
+      subject: String(row.subject || ''),
+      type: String(row.type || 'Homework'),
+      instructions: String(row.instructions || ''),
+      setOn: String(row.set_on || ''),
+      dueDate: row.due_date ? String(row.due_date) : null,
+      criteria: row.criteria || [],
+      createdAt: String(row.created_at || ''),
+    }));
+  const ids = new Set(assignments.map((row) => String(row.id)));
+
+  const marks = (readDemoTable('teacher_assignment_marks') || [])
+    .filter((row) => ids.has(String(row.assignment_id)) && String(row.student_id) === String(student?.school_connect_id))
+    .map((row) => ({
+      assignmentId: String(row.assignment_id),
+      status: String(row.status || 'pending'),
+      marks: row.marks === null || row.marks === undefined ? null : Number(row.marks),
+      feedback: String(row.feedback || ''),
+    }));
+
+  const submissions = (readDemoTable('teacher_assignment_submissions') || [])
+    .filter((row) => ids.has(String(row.assignment_id)) && String(row.student_id) === String(student?.school_connect_id))
+    .map((row) => ({
+      assignmentId: String(row.assignment_id),
+      submittedAt: String(row.submitted_at || ''),
+      note: String(row.note || ''),
+      filePath: String(row.file_path || ''),
+      fileName: String(row.file_name || ''),
+      fileSize: Number(row.file_size) || 0,
+    }));
+
+  return {
+    student: { id: String(student?.id || ''), name: String(student?.name || '') },
+    campus: { code: String(school?.school_connect_id || ''), name: String(school?.name || '') },
+    batch: batch ? { id: String(batch.id), name: String(batch.name || '') } : null,
+    attendance,
+    timetable,
+    assignments,
+    marks,
+    submissions,
+    missing: [],
+  };
+}
+
 export async function fetchLearnerClassroom(
   profile?: Profile,
   childId?: string,
 ): Promise<LearnerResult<LearnerCampusPayload>> {
+  const demo = demoLearnerPayload(profile, childId);
+  if (demo) return { ok: true, data: normalize(demo) };
   const query = childId ? `?child=${encodeURIComponent(childId)}` : '';
   const result = await request<RawPayload>(`/api/learner/classroom${query}`, 'GET', undefined, profile);
   if (!result.ok || !result.data) {
@@ -167,6 +263,32 @@ export function submitAssignmentWork(
   input: { note: string; filePath?: string; fileName?: string; fileSize?: number },
   profile?: Profile,
 ): Promise<LearnerResult<{ submission: LearnerSubmission }>> {
+  if (isDemoId(String(profile?.id || ''))) {
+    // Kept in the sandbox: the teacher lens sees it, the database never does.
+    const submission = {
+      assignmentId,
+      submittedAt: new Date().toISOString(),
+      note: input.note || '',
+      filePath: input.filePath || '',
+      fileName: input.fileName || '',
+      fileSize: input.fileSize || 0,
+    };
+    writeDemoTable('teacher_assignment_submissions', [
+      {
+        id: `demo_local_sub_${assignmentId}_${String(profile?.schoolConnectId || profile?.id || '')}`,
+        assignment_id: assignmentId,
+        institution_id: '',
+        batch_id: '',
+        student_id: String(profile?.schoolConnectId || ''),
+        note: submission.note,
+        file_path: submission.filePath,
+        file_name: submission.fileName,
+        file_size: submission.fileSize,
+        submitted_at: submission.submittedAt,
+      },
+    ]);
+    return Promise.resolve({ ok: true, data: { submission } });
+  }
   return request(
     `/api/learner/assignments/${encodeURIComponent(assignmentId)}/submit`,
     'POST',

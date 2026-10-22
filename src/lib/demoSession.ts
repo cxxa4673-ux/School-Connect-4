@@ -87,8 +87,19 @@ export function demoLensFor(ownerId: string | null | undefined): DemoLens | null
 
 /** Headers `authorizedFetch` adds on every call. Empty when no lens is active. */
 export function demoHeaders(): Record<string, string> {
-  const session = readDemoSession();
-  return session ? { 'X-Demo-Lens': session.lens } : {};
+  /**
+   * NOTHING IS SENT ANY MORE — and that is the point.
+   *
+   * The header made every `/api/*` call run as a demo persona on the server, which
+   * required a seeded ledger row. The demo is now built and read entirely in this
+   * browser (`lib/demoLocalStore.ts`), so there is no persona for the server to
+   * look up and no reason to ask. Keeping the header would make ordinary calls
+   * fail with 409 DEMO_NOT_SEEDED — the exact loop this replaced.
+   *
+   * The function stays (rather than being deleted) because `demoSession` is also
+   * the memory of "which lens am I in", and two tests pin this contract.
+   */
+  return {};
 }
 
 /**

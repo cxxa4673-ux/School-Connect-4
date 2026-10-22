@@ -1,5 +1,10 @@
 # Demo School — dataset spec (v2: "poora school, asli conditions")
 
+> **v2.1.6:** ye dataset ab **browser me** build hota hai
+> (`src/lib/demoLocalStore.ts` → `src/lib/demoSchool.ts`) aur Supabase me kuch
+> bhi nahi likhta. Neeche diye gaye counts wahi hain — sirf jagah badli hai.
+> Purane seed ki safai: `supabase/DELETE_DEMO_DATA.sql`.
+
 Plan: `docs/DEMO_SCHOOL_PLAN.md`. Ye document sirf **data** ka spec hai — kitna, kahan,
 kis tarah ka. Target: demo kholte hi **har screen, har tab, har badge** par asli jaisa data
 ho — khaali state kahin na dikhe.

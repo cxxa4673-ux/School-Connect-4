@@ -7,14 +7,16 @@ import {
   type DemoLens,
 } from '../lib/demoSession';
 import {
-  fetchDemoPersona,
   fetchDemoStatus,
-  fetchSeedProgress,
   removeDemoSchool as removeDemoSchoolApi,
-  runDemoSeed,
   type DemoDatasetSummary,
-  type DemoPersonaProfile,
 } from '../services/demoSchoolService';
+import {
+  clearDemoStore,
+  currentDemoSchool,
+  demoStoreLoaded,
+  ensureDemoStore,
+} from '../lib/demoLocalStore';
 import { logger } from '../lib/logger';
 import { PreparationProvider } from './PreparationContext';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
@@ -1003,6 +1005,51 @@ function hashCode(str: string): number {
   return h;
 }
 
+/**
+ * Remember that this account was allowed the demo.
+ *
+ * The permission is the server's, but the demo data is local now, so a dead
+ * database must not hide a feature that works. Stored per account, cleared by
+ * "Remove".
+ */
+const DEMO_ALLOWED_BASE = 'sc_demo_allowed_';
+
+/**
+ * One key PER ACCOUNT (`sc_demo_allowed_<uid>`), never a shared one.
+ *
+ * A single device-wide key holding `{ ownerId }` would be account data in
+ * a device-wide slot — the exact mistake the browser-key policy test exists to
+ * catch (a shared lab machine would carry one visitor's verdict to the next).
+ */
+const demoAllowedKey = (ownerId: string): string => `${DEMO_ALLOWED_BASE}${ownerId}`;
+
+function readDemoAllowed(ownerId: string): boolean {
+  if (!ownerId) return false;
+  try {
+    return localStorage.getItem(demoAllowedKey(ownerId)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function rememberDemoAllowed(ownerId: string): void {
+  if (!ownerId) return;
+  try {
+    localStorage.setItem(demoAllowedKey(ownerId), '1');
+  } catch {
+    /* storage disabled — the server verdict still applies */
+  }
+}
+
+function forgetDemoAllowed(ownerId?: string): void {
+  try {
+    if (!ownerId) return;
+    localStorage.removeItem(demoAllowedKey(ownerId));
+  } catch {
+    /* nothing to clear */
+  }
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Local persistence helpers
   const loadLocal = <T,>(key: string, fallback: T): T => {
@@ -1117,6 +1164,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   /** The profile to restore when the lens ends. Null while no lens is active. */
   const realProfileRef = useRef<UserProfile | null>(null);
+  /**
+   * The signed-in account, always current.
+   *
+   * `removeDemoSchool` has an empty dependency list (it must stay stable for the
+   * sidebar), so reading `currentUser` directly would capture whatever the FIRST
+   * render saw — a boot profile that may be null, or a demo persona. That is how
+   * a per-account key ends up cleared for the wrong account.
+   */
+  const realUserIdRef = useRef<string>('');
   /** Read by async callbacks that must not close over a stale lens. */
   const demoLensRef = useRef<DemoLens | null>(null);
   demoLensRef.current = demo.activeLens;
@@ -1232,7 +1288,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    */
 
   /** The persona row → the shape every screen already reads. */
-  const personaToProfile = (persona: DemoPersonaProfile): UserProfile =>
+  const personaToProfile = (persona: {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    schoolConnectId: string;
+    avatar?: string;
+    targetExam?: string;
+    standardClass?: string;
+    institutionId: string;
+    institutionName: string;
+    linkedChildIds?: string[];
+    instituteDesignation?: string;
+    notificationPrefs?: Record<string, boolean>;
+  }): UserProfile =>
     ({
       id: persona.id,
       name: persona.name,
@@ -1260,22 +1330,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    */
   const enterDemoLens = useCallback(
     async (lens: DemoLens, ownerId: string, ownerEmail: string): Promise<{ ok: boolean; message?: string }> => {
-      const result = await fetchDemoPersona(lens);
-      if (!result.ok) {
-        // DEMO_NOT_SEEDED means the ledger row is really gone (removed in
-        // another tab). DEMO_PERSONA_MISSING means the school EXISTS but its
-        // people did not save — wiping the dataset there hid the school, hid
-        // its Remove button and made "Load demo school" look like it did
-        // nothing at all. Keep it, and keep the reason on screen.
-        if (result.code === 'DEMO_NOT_SEEDED') {
-          clearDemoSession();
-          setDemo((prev) => ({ ...prev, activeLens: null, dataset: null, error: result.message }));
-        } else {
-          setDemo((prev) => ({ ...prev, activeLens: null, error: result.message }));
-        }
-        return { ok: false, message: result.message };
+      /**
+       * LOCAL. The persona comes from `demoLocalStore`, which built the whole
+       * school in this browser — no fetch, no 409, no database. That is what
+       * finally ended "koi bhi profile par click kar raha hoon, kuch nahi ho
+       * raha": there is no server answer left to be missing.
+       */
+      const school = demoStoreLoaded(ownerId) ? currentDemoSchool(ownerId) : ensureDemoStore(ownerId);
+      const persona = school?.personas?.[lens];
+      if (!persona) {
+        setDemo((prev) => ({
+          ...prev,
+          activeLens: null,
+          error: 'The demo school is not loaded in this browser. Tap Load demo school.',
+        }));
+        return { ok: false, message: 'The demo school is not loaded here.' };
       }
-      const profile = personaToProfile(result.profile);
+      const profile = personaToProfile(persona);
       setCurrentUser((previous) => {
         if (!realProfileRef.current) realProfileRef.current = previous;
         return profile;
@@ -1283,11 +1354,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       writeDemoSession({
         lens,
         ownerId,
-        institutionCode: result.profile.institutionId,
-        schoolName: result.profile.institutionName,
-        personaId: result.profile.id,
+        institutionCode: persona.institutionId,
+        schoolName: persona.institutionName,
+        personaId: persona.id,
       });
-      setDemo((prev) => ({ ...prev, activeLens: lens, ownerId, ownerEmail, error: '' }));
+      setDemo((prev) => ({ ...prev, activeLens: lens, ownerId, ownerEmail, error: '', progress: '' }));
       // The role guard in `setCurrentView` reads the PREVIOUS profile, so a
       // persona switch navigates with the raw setter + the same URL sync the
       // guard would have done.
@@ -1301,7 +1372,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     []
   );
 
-  /** Ask the server what this account may do. Silent: a failure is not an error. */
+  /**
+   * What this account may do.
+   *
+   * ACCESS is still the server's decision (`/api/demo/status`) — it is a product
+   * gate, not a data source. But the SCHOOL now lives in this browser, so:
+   *
+   *   • a loaded local demo always shows its card, even with the backend down;
+   *   • the last "yes" is remembered, so a failed status call cannot take the
+   *     demo away from an account that was already allowed.
+   */
   const refreshDemoStatus = useCallback(async () => {
     if (!isAuthenticated) {
       setDemo((prev) => (prev.canUseDemo ? { ...prev, canUseDemo: false, dataset: null } : prev));
@@ -1309,17 +1389,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
     const ownerId = realProfileRef.current?.id || currentUser?.id || '';
     if (!ownerId) return;
-    const status = await fetchDemoStatus();
+
+    // Owner-scoped: a demo session left by a previous login must not build a
+    // school for this account.
+    const localLoaded = demoStoreLoaded(ownerId);
+    const school = localLoaded ? currentDemoSchool(ownerId) : null;
+    const localDataset: DemoDatasetSummary | null = school
+      ? {
+          id: school.datasetId,
+          institutionCode: school.institutionCode,
+          schoolName: school.schoolName,
+          counts: school.counts,
+          stages: {},
+          ready: true,
+          failures: [],
+          createdAt: new Date().toISOString(),
+        }
+      : null;
+
+    const remembered = readDemoAllowed(ownerId);
+
+    // Paint the local truth FIRST: the demo works without the network, so its
+    // card must not wait for one.
     setDemo((prev) => ({
       ...prev,
       ownerId,
-      // NOT `&& !status.migrationMissing`: hiding the card on a missing
-      // migration made the setup problem invisible — the feature simply
-      // vanished. The card now stays and names the step, and the button can be
-      // retried once the SQL has been run.
-      canUseDemo: status.canUseDemo,
-      dataset: status.dataset,
-      migrationMissing: Boolean(status.migrationMissing),
+      canUseDemo: remembered || localLoaded || prev.canUseDemo,
+      dataset: localDataset || prev.dataset,
+      migrationMissing: false,
+    }));
+
+    // Then confirm the permission with the server (and pick up legacy rows a
+    // previous version may have left in the database so they can be removed).
+    const status = await fetchDemoStatus();
+    if (status.canUseDemo) rememberDemoAllowed(ownerId);
+    setDemo((prev) => ({
+      ...prev,
+      ownerId,
+      canUseDemo: status.canUseDemo || remembered || localLoaded,
+      dataset: localDataset || status.dataset,
+      migrationMissing: false,
     }));
   }, [isAuthenticated, currentUser?.id]);
 
@@ -1343,51 +1452,52 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // `currentUser.id` changes on sign-in, which is exactly when to re-ask.
   }, [isAuthenticated, currentUser?.id, demo.activeLens, refreshDemoStatus]);
 
+  /**
+   * Load the demo school — ENTIRELY in this browser.
+   *
+   * Four versions of this button failed, and each failure had the same shape: the
+   * demo's first job was to satisfy a database (a migration, a CHECK, a deadline,
+   * `profiles_school_connect_id_format`) before it could show the product. It no
+   * longer has that job. `ensureDemoStore` runs the pure builder (~13 ms), which
+   * produces the same rows the seeder used to write, and the lenses read them
+   * from memory. No request, so nothing to time out; no table, so nothing to be
+   * missing; no constraint, so nothing to violate.
+   */
   const loadDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
     const ownerId = realProfileRef.current?.id || currentUser?.id || '';
     if (!ownerId) return { ok: false, message: 'Sign in first.' };
-    setDemo((prev) => ({ ...prev, loading: true, error: '', progress: '' }));
+    setDemo((prev) => ({ ...prev, loading: true, error: '', progress: 'Building the school…' }));
 
-    /**
-     * STEP CHAIN, not one big request.
-     *
-     * A demo is ~5,000 rows; asking for all of it in one serverless call is what
-     * produced "Request took too long" twice. `runDemoSeed` walks 14 small
-     * steps, skips whatever the ledger already holds (so a retry after a dropped
-     * connection resumes), and reports progress as it goes.
-     */
-    const progress = await fetchSeedProgress();
-    // A complete school is not rebuilt: `prepare` would delete 5,000 rows and
-    // write them again for nothing. Only an unfinished one is resumed.
-    const run = progress.ready
-      ? { ok: true as const, failures: [] as Array<{ stage: string; message: string }> }
-      : await runDemoSeed({
-          skip: progress.stages,
-          onProgress: (done, total, stage) =>
-            setDemo((prev) => ({ ...prev, progress: `${done}/${total} · ${stage}` })),
-        });
-    if (!run.ok) {
+    let school: ReturnType<typeof ensureDemoStore>;
+    try {
+      school = ensureDemoStore(ownerId);
+    } catch (err) {
       setDemo((prev) => ({
         ...prev,
         loading: false,
         progress: '',
-        error: run.message || 'The demo school could not be created.',
-        migrationMissing: prev.migrationMissing || Boolean(run.migrationMissing),
+        error: `The demo school could not be built: ${(err as Error)?.message || 'unknown error'}`,
       }));
-      return { ok: false, message: run.message };
+      return { ok: false, message: 'The demo school could not be built.' };
     }
 
-    // The chain recorded 12 stages; the shape the card needs is the same as
-    // before, so keep building it from the server's own numbers.
-    const status = await fetchDemoStatus();
     setDemo((prev) => ({
       ...prev,
       loading: false,
       progress: '',
-      dataset: status.dataset
-        ? { ...status.dataset, failures: run.failures.length ? run.failures : status.dataset.failures }
-        : prev.dataset,
+      canUseDemo: true,
+      dataset: {
+        id: school.datasetId,
+        institutionCode: school.institutionCode,
+        schoolName: school.schoolName,
+        counts: school.counts,
+        stages: {},
+        ready: true,
+        failures: [],
+        createdAt: new Date().toISOString(),
+      },
     }));
+    rememberDemoAllowed(ownerId);
 
     const entered = await enterDemoLens('admin', ownerId, realProfileRef.current?.email || currentUser?.email || '');
     if (!entered.ok) {
@@ -1413,13 +1523,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, []);
 
   /**
-   * Wear a lens — and REPAIR the school if the persona is not there yet.
+   * Wear another lens.
    *
-   * The report was "koi bhi profile par click kar raha hoon, kuch nahi ho raha".
-   * That is what a half-built demo looks like: the ledger exists (so the card and
-   * the lens buttons render) but `profiles` never landed, so every click answered
-   * 409 DEMO_PERSONA_MISSING and nothing moved. A click now finishes the job:
-   * it resumes the step chain from the ledger and then tries the lens again.
+   * Local and synchronous underneath (the personas were built with the school),
+   * so there is nothing left to fail — the old version could answer 409 here and
+   * leave every button dead.
    */
   const switchDemoLens = useCallback(
     async (lens: DemoLens): Promise<{ ok: boolean; message?: string }> => {
@@ -1429,43 +1537,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // `realProfileRef` holds the real profile once a lens is active; before
       // that, the current user IS the real account.
       const ownerEmail = realProfileRef.current?.email || currentUser?.email || '';
-      const first = await enterDemoLens(lens, ownerId, ownerEmail);
-      if (first.ok) return first;
-
-      // One self-repair pass, then one retry. Nothing else the user could do.
-      setDemo((prev) => ({ ...prev, loading: true, progress: 'Finishing the demo school…' }));
-      try {
-        const resume = await fetchSeedProgress();
-        const run = resume.ready
-          ? { ok: true as const, failures: [] as Array<{ stage: string; message: string }> }
-          : await runDemoSeed({
-              skip: resume.stages,
-              onProgress: (done, total, stage) =>
-                setDemo((prev) => ({ ...prev, progress: `${done}/${total} · ${stage}` })),
-            });
-        if (!run.ok) {
-          setDemo((prev) => ({ ...prev, loading: false, progress: '', error: run.message || first.message || '' }));
-          return { ok: false, message: run.message || first.message };
-        }
-        const retry = await enterDemoLens(lens, ownerId, ownerEmail);
-        setDemo((prev) => ({ ...prev, loading: false, progress: '', error: retry.ok ? '' : retry.message || '' }));
-        return retry;
-      } catch (err) {
-        setDemo((prev) => ({
-          ...prev,
-          loading: false,
-          progress: '',
-          error: (err as Error)?.message || 'Could not finish the demo school.',
-        }));
-        return { ok: false, message: first.message };
-      }
+      return enterDemoLens(lens, ownerId, ownerEmail);
     },
     [currentUser?.id, enterDemoLens]
   );
 
+  // Track the REAL account id for callbacks that intentionally have no deps.
+  // A persona (`demo_…`) is skipped: it is a lens, not the account.
+  useEffect(() => {
+    if (currentUser?.id && !isDemoUser(currentUser)) realUserIdRef.current = currentUser.id;
+  }, [currentUser]);
+
   const removeDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
     setDemo((prev) => ({ ...prev, loading: true, error: '' }));
-    const result = await removeDemoSchoolApi();
+    /**
+     * LOCAL first — removing the demo must never depend on the network.
+     *
+     * The server call is kept only to clean up rows written by an OLDER version
+     * of the app (before the demo moved into this browser). It is best-effort:
+     * a failure changes nothing the visitor can see, and
+     * `supabase/DELETE_DEMO_DATA.sql` is the operator's way to purge the rest.
+     */
+    clearDemoStore();
+    forgetDemoAllowed(realProfileRef.current?.id || realUserIdRef.current);
+    // Fire-and-forget: this only cleans rows written by an OLDER version. The
+    // visitor's "Remove" must be instant, not a 30-second wait on a network.
+    void removeDemoSchoolApi().catch(() => undefined);
     if (realProfileRef.current) {
       const real = realProfileRef.current;
       realProfileRef.current = null;
@@ -1477,11 +1574,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       clearDemoSession();
       setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
     }
-    if (!result.ok) {
-      setDemo((prev) => ({ ...prev, loading: false, error: result.message, dataset: prev.dataset }));
-      return { ok: false, message: result.message };
-    }
-    setDemo((prev) => ({ ...prev, loading: false, dataset: null, error: '' }));
+    setDemo((prev) => ({ ...prev, loading: false, dataset: null, error: '', canUseDemo: false }));
     return { ok: true };
   }, []);
 

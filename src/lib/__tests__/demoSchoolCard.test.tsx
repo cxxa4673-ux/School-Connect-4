@@ -66,7 +66,7 @@ describe('DemoSchoolCard', () => {
     expect(screen.queryByText(/students/i)).not.toBeTruthy();
   });
 
-  it('asks the server to load, and says what happened', async () => {
+  it('loads the school and says what happened', async () => {
     render(<DemoSchoolCard />);
     fireEvent.click(screen.getByRole('button', { name: /load demo school/i }));
     await waitFor(() => expect(state.loadDemoSchool).toHaveBeenCalledTimes(1));
@@ -80,10 +80,14 @@ describe('DemoSchoolCard', () => {
     expect(await screen.findByText(/does not have demo access/i)).toBeTruthy();
   });
 
-  it('names the missing migration instead of offering a dead button', () => {
+  it('never asks the visitor to run SQL for a demo that cannot touch a database', () => {
+    // The demo is built in the browser, so there is no migration it could be
+    // waiting for. If this flag ever comes back true, saying nothing is still
+    // better than sending a visitor into the Supabase SQL editor.
     state.demo.migrationMissing = true;
     render(<DemoSchoolCard />);
-    expect(screen.getByText(/20261023120000_demo_school/)).toBeTruthy();
+    expect(screen.queryByText(/20261023120000_demo_school/)).toBeNull();
+    expect(screen.getByRole('button', { name: /load demo school/i })).toBeTruthy();
   });
 
   it('lists the four lenses once a school exists, and marks the active one', () => {
