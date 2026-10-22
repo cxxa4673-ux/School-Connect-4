@@ -43,7 +43,7 @@
 
 
 -- ############################################################################
--- ### 1/7  20261018090000_teacher_classroom_records.sql
+-- ### 1/10  20261018090000_teacher_classroom_records.sql
 -- ### Attendance registers + assignments (teacher portal ke do screens)
 -- ############################################################################
 
@@ -150,7 +150,7 @@ NOTIFY pgrst, 'reload schema';
 
 
 -- ############################################################################
--- ### 2/7  20261020090000_teacher_assignments_type_and_set_on.sql
+-- ### 2/10  20261020090000_teacher_assignments_type_and_set_on.sql
 -- ### Assignment ka Type + "Set on" / "Due" pair
 -- ############################################################################
 
@@ -221,7 +221,7 @@ NOTIFY pgrst, 'reload schema';
 
 
 -- ############################################################################
--- ### 3/7  20261020110000_cbt_audience.sql
+-- ### 3/10  20261020110000_cbt_audience.sql
 -- ### CBT class/batch targeting, draft→published, attempt limit
 -- ############################################################################
 
@@ -414,7 +414,7 @@ NOTIFY pgrst, 'reload schema';
 
 
 -- ############################################################################
--- ### 4/7  20261021090000_storage_ledger.sql
+-- ### 4/10  20261021090000_storage_ledger.sql
 -- ### storage_objects ledger + quota function (direct uploads)
 -- ############################################################################
 
@@ -565,7 +565,7 @@ GRANT EXECUTE ON FUNCTION retain_sold_objects(text) TO service_role;
 
 
 -- ############################################################################
--- ### 5/7  20261021150000_question_bank_scope.sql
+-- ### 5/10  20261021150000_question_bank_scope.sql
 -- ### Question ownership + RLS + questions_safe + entitlements
 -- ############################################################################
 
@@ -899,7 +899,7 @@ NOTIFY pgrst, 'reload schema';
 
 
 -- ############################################################################
--- ### 6/7  20261021160000_syllabus_copy_on_write.sql
+-- ### 6/10  20261021160000_syllabus_copy_on_write.sql
 -- ### School syllabus copy — source_chapter_id
 -- ############################################################################
 
@@ -933,7 +933,7 @@ NOTIFY pgrst, 'reload schema';
 
 
 -- ############################################################################
--- ### 7/7  20261021170000_storage_object_provider.sql
+-- ### 7/10  20261021170000_storage_object_provider.sql
 -- ### storage_objects.provider — kaun sa backend file rakhta hai
 -- ############################################################################
 
@@ -991,6 +991,11 @@ CREATE INDEX IF NOT EXISTS storage_objects_listing_idx
 NOTIFY pgrst, 'reload schema';
 
 
+-- ############################################################################
+-- ### 8/10  20261022090000_institution_timetable.sql
+-- ### Campus timetable slots (batch x day x period)
+-- ############################################################################
+
 -- ============================================================================
 -- 20261022090000 — Institution timetable slots
 -- ============================================================================
@@ -1043,6 +1048,11 @@ GRANT ALL ON TABLE public.institution_timetable_slots TO service_role;
 
 NOTIFY pgrst, 'reload schema';
 
+
+-- ############################################################################
+-- ### 9/10  20261022110000_assignment_submissions.sql
+-- ### Student submissions (note + uploaded file)
+-- ############################################################################
 
 -- ============================================================================
 -- 20261022110000 — Assignment submissions (student uploads + note)
@@ -1118,6 +1128,11 @@ GRANT ALL ON TABLE public.teacher_assignment_submissions TO service_role;
 
 NOTIFY pgrst, 'reload schema';
 
+
+-- ############################################################################
+-- ### 10/10  20261023120000_demo_school.sql
+-- ### Demo school: dataset ledger, access grants, demo_owner columns
+-- ############################################################################
 
 -- ============================================================================
 -- 10. DEMO SCHOOL — a removable school dataset, owned by one account

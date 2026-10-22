@@ -551,7 +551,7 @@ export function registerLearnerClassroom(
           .limit(1);
         const existing = (markRows as Array<Record<string, unknown>> | null)?.[0];
         if (String(existing?.status || '') !== 'graded') {
-          await db.from('teacher_assignment_marks').upsert(
+          const { error: markError } = await db.from('teacher_assignment_marks').upsert(
             [
               {
                 assignment_id: assignmentId,
@@ -564,6 +564,12 @@ export function registerLearnerClassroom(
             ],
             { onConflict: 'assignment_id,student_id' },
           );
+          // The submission itself is saved; this mirror is what the teacher's
+          // grading sheet lists. A failure here must be visible in the log
+          // instead of leaving a handed-in assignment looking "pending".
+          if (markError) {
+            console.warn('[learner/assignments] mark mirror failed:', messageOf(markError));
+          }
         }
       }
 

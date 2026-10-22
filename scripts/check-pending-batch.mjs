@@ -3,7 +3,7 @@
  * check-pending-batch.mjs — "kya ek hi paste me saari pending migration chal
  * jayengi, aur dobara chalane par bhi kuch nahi tootega?"
  *
- * The nine migrations this branch added are going to be run by hand, later,
+ * The ten migrations this branch added are going to be run by hand, later,
  * in one paste (the operator has not applied any of them yet). Two things can
  * go wrong with a hand-run batch and neither shows up in review:
  *
@@ -15,7 +15,7 @@
  * So this script does the real thing on an in-memory PostgreSQL (PGlite):
  *
  *   A. build a database that represents the operator's project TODAY — the
- *      base setup with the nine pending blocks removed,
+ *      base setup with the ten pending blocks removed,
  *   B. prove every check reports MISSING (the checks are not vacuous),
  *   C. apply supabase/RUN_PENDING_MIGRATIONS.sql, then apply it AGAIN,
  *   D. prove every check reports OK.
@@ -42,6 +42,11 @@ const PENDING = [
   '20261021170000_storage_object_provider.sql',
   '20261022090000_institution_timetable.sql',
   '20261022110000_assignment_submissions.sql',
+  // Added with the demo school. It was missing here, so the demo check in
+  // CHECK_PENDING_MIGRATIONS.sql was evaluated against a base schema that still
+  // contained the block — it reported OK BEFORE the batch and the whole guard
+  // failed ("cannot prove it worked"). Every check needs its file listed here.
+  '20261023120000_demo_school.sql',
 ];
 
 const SUPABASE_SHIM = `
@@ -128,7 +133,7 @@ const fail = (message) => {
 try {
   await db.exec(SUPABASE_SHIM);
 
-  // A. the operator's project TODAY: base setup, none of the pending eight.
+  // A. the operator's project TODAY: base setup, none of the pending ten.
   const stripped = stripPending(readFileSync(SETUP, 'utf8'), PENDING);
   await db.exec(stripped);
   console.log(`✅ base setup applied with ${PENDING.length} pending blocks removed`);

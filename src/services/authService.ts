@@ -340,6 +340,31 @@ export function metadataProfileExtras(userMetadata?: Record<string, unknown> | n
   };
 }
 
+/**
+ * The four roles an account may actually have.
+ *
+ * `user_metadata` is CLIENT-WRITABLE (anyone can call
+ * `supabase.auth.updateUser({ data: { role: … } })`), so it is untrusted input:
+ * a value read out of it must be narrowed to this list before it can become a
+ * `profiles.role`. Anything else — `'admin'`, an object, a 200-char string —
+ * normalises to `null` and the caller falls back to a real role.
+ */
+export const APP_ROLES: readonly UserRole[] = ['student', 'parent', 'teacher', 'institution_admin'];
+
+/** Narrow an untrusted value (auth metadata, cached JSON) to a real app role. */
+export function normalizeUserRole(value: unknown): UserRole | null {
+  if (typeof value !== 'string') return null;
+  const clean = value.trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return (APP_ROLES as readonly string[]).includes(clean) ? (clean as UserRole) : null;
+}
+
+/** Narrow an untrusted account type to the two the app understands. */
+export function normalizeAccountType(value: unknown): 'independent' | 'institution' {
+  if (typeof value !== 'string') return 'independent';
+  const clean = value.trim().toLowerCase();
+  return clean === 'institution' ? 'institution' : 'independent';
+}
+
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
@@ -972,6 +997,16 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
 
       const profile = buildProfile(payload, data.user.id);
       const saved = await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
+      // Keep the auth identity's metadata in step with the row just written.
+      // If this profile is ever lost (or deleted from the dashboard), the next
+      // hydration rebuilds it from `user_metadata` — which must therefore carry
+      // the identity the user actually chose, not an older one from the same
+      // address. Best-effort: the account is already usable.
+      try {
+        await supabase.auth.updateUser({ data: signupMetadata(payload) });
+      } catch (err) {
+        logger.warn('[authService] signup metadata refresh failed (best-effort):', err);
+      }
       writeSession(JSON.stringify({ mode: 'supabase', userId: data.user.id, email }));
       // Immediate session (confirmation disabled): the account exists, so any
       // parked payload for it is consumed, not left to haunt a later flow.
@@ -1930,11 +1965,10 @@ export function buildProfileHydrationFallback(
 
   const cleanEmail = String(email || '').trim().toLowerCase();
   const pending = cleanEmail ? readPendingSignupFor(cleanEmail) : null;
-  const metadataRole = userMetadata?.role;
-  const role: UserRole = pending?.role ||
-    (metadataRole === 'student' || metadataRole === 'parent' || metadataRole === 'teacher' || metadataRole === 'institution_admin'
-      ? metadataRole
-      : 'student');
+  // The parked sign-up wins: it is THIS attempt's choice. Auth metadata is only
+  // the fallback, because Supabase keeps `user_metadata` from an older identity
+  // that used the same address (see ensureProfile).
+  const role: UserRole = normalizeUserRole(pending?.role) ?? normalizeUserRole(userMetadata?.role) ?? 'student';
   const accountType = pending?.accountType ||
     (userMetadata?.accountType === 'institution' || userMetadata?.account_type === 'institution' ? 'institution' : 'independent');
   const metadataScId = String(userMetadata?.schoolConnectId || userMetadata?.school_connect_id || '').trim().toUpperCase();
@@ -2031,14 +2065,25 @@ export async function ensureProfile(
       return existing;
     }
 
-    // No row yet — create one from the best name source we have.
+    // No row yet — create one from the best identity source we have.
+    //
+    // ROLE ORDER MATTERS (live bug): a deleted account used to leave Supabase's
+    // `auth.users.user_metadata` behind (`role: 'student'`). Re-signing up on the
+    // same Gmail as a teacher then created the row from that STALE metadata, so
+    // the brand-new teacher account silently turned back into a student "kuch
+    // der baad" — the moment hydration ran. The parked sign-up payload is the
+    // current attempt's own choice and is gated to this exact email (see
+    // readPendingSignupFor), so it wins; auth metadata is only the fallback and
+    // is now narrowed to a real role instead of being cast blindly.
+    const role = normalizeUserRole(pending?.role) ?? normalizeUserRole(userMetadata?.role) ?? 'student';
+    const accountType = pending?.accountType || normalizeAccountType(userMetadata?.accountType ?? userMetadata?.account_type);
     const profile: UserProfile = {
       id: userId,
       name: better,
       email: existingEmail || '',
-      role: ((userMetadata?.role as UserRole) || 'student'),
-      accountType: ((userMetadata?.accountType as 'independent' | 'institution') || 'independent'),
-      schoolConnectId: makeSchoolConnectId(roleCode(((userMetadata?.role as UserRole) || 'student'))),
+      role,
+      accountType,
+      schoolConnectId: makeSchoolConnectId(roleCode(role)),
       avatar: defaultAvatarFor(existingEmail || userId),
       targetExam: ((userMetadata?.targetExam as ExamType) ||
         (Array.isArray(userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams)
@@ -2046,9 +2091,38 @@ export async function ensureProfile(
           : undefined) ||
         'JEE Main'),
       ...metadataProfileExtras(userMetadata),
+      // The designation the visitor picked at sign-up, when the code flow parked
+      // it on this device (it is not part of the auth metadata on every path).
+      ...(pending?.instituteDesignation && !isInstituteDesignation(userMetadata?.instituteDesignation)
+        ? { instituteDesignation: pending.instituteDesignation }
+        : {}),
       createdAt: new Date().toISOString(),
     };
-    return await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
+    const created = await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
+    // Make the choice survive on OTHER devices too. The row is now the truth,
+    // but a device that has never seen this profile builds it from
+    // `user_metadata` — which still carries the old identity when the parked
+    // payload supplied a different role. The caller owns this session, so the
+    // update is allowed; failures are cosmetic (the row already exists).
+    const metadataRole = normalizeUserRole(userMetadata?.role);
+    if (created && pending && pending.role && metadataRole !== role) {
+      try {
+        await supabase.auth.updateUser({
+          data: {
+            ...(userMetadata || {}),
+            name: better,
+            role,
+            accountType,
+            ...(pending.instituteDesignation
+              ? { instituteDesignation: pending.instituteDesignation }
+              : {}),
+          },
+        });
+      } catch (err) {
+        logger.warn('[authService] metadata refresh after profile creation failed (best-effort):', err);
+      }
+    }
+    return created;
   } catch (err) {
     logger.warn('[authService] ensureProfile failed:', err);
     return null;
@@ -3397,19 +3471,38 @@ export async function verifyDeleteAccountPassword(password: string): Promise<Del
  */
 export async function deleteAccountOnServer(
   deleteToken: string
-): Promise<{ ok: boolean; error?: string; failures?: string[] }> {
+): Promise<{
+  ok: boolean;
+  error?: string;
+  failures?: string[];
+  /** Rows erased, auth identity survived — the account still exists. */
+  partial?: boolean;
+  /** The deployment cannot delete accounts at all (no service-role key). */
+  unavailable?: boolean;
+}> {
   const token = await getDeleteAuthToken();
   if (!token) {
     return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
   }
-  const data = await authedFetch<{ ok: boolean; error?: string; failures?: string[] }>(
-    '/api/auth/account',
-    'DELETE',
-    token,
-    { deleteToken }
-  );
+  const data = await authedFetch<{
+    ok: boolean;
+    error?: string;
+    code?: string;
+    failures?: string[];
+    partial?: boolean;
+  }>('/api/auth/account', 'DELETE', token, { deleteToken });
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
-  if (data.ok === false) return { ok: false, error: data.error || 'Account deletion failed.' };
+  if (data.ok === false) {
+    // `partial` = the rows were erased but the auth identity survived. The
+    // account still exists, so the caller must NOT sign out and claim success.
+    return {
+      ok: false,
+      partial: data.partial === true,
+      unavailable: data.code === 'DELETE_UNAVAILABLE',
+      error: data.error || 'Account deletion failed.',
+      failures: data.failures,
+    };
+  }
   return { ok: true, failures: data.failures };
 }
 
