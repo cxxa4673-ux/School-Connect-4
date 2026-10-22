@@ -11,12 +11,22 @@ Independent student / platform content **is phase me nahi**.
 
 1. `supabase/RUN_PENDING_MIGRATIONS.sql` chalao (ab **10** migrations), phir
    `supabase/CHECK_PENDING_MIGRATIONS.sql` se confirm karo — 10 rows, sab `OK`.
-2. Hosting par env me apna Gmail daalo: `DEMO_ACCESS_EMAILS=aap@gmail.com`
-   (comma-separated; `.env.example` me likha hai).
+2. Demo access: **platform admin ko automatically milta hai** (`PLATFORM_ADMIN_EMAILS`
+   wala email bina kisi extra setup ke demo load kar sakta hai). Baaki kisi ko
+   dena ho to `DEMO_ACCESS_EMAILS=aap@gmail.com,team@gmail.com` ya in-app grant
+   `/api/platform-admin/demo-access`.
 3. Redeploy → sign in → **sidebar ke neeche "Demo school"** card →
    **Load demo school**. Ek hi click me poori school banti hai (~5,000 rows).
 4. Ab **top strip** se lens badlo: Principal / Teacher / Student / Parent.
    `Remove` dabaane par poora demo (aur sirf demo) chala jayega.
+
+**Admin + demo, same Gmail, same time:** haan. Dono capability alag hai aur
+ek doosre ko kaatti nahi —
+`/api/platform-admin/*` lens se **exempt** hai, isliye console hamesha asli
+account se chalta hai; demo routes bhi exempt hain, isliye grant/remove bhi
+lens ke andar se ho jaata hai. UI me verdict OWNER ke email par keyed hai
+(`platformAdminAccountFor`), isliye teacher/student lens me bhi sidebar ka
+**Platform Admin** shortcut gayab nahi hota.
 
 Baaki design neeche jaisa tha, wahi ship hua (numbers code ke hisaab se updated).
 

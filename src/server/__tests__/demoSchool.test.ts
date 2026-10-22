@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   DEMO_DELETE_ORDER,
   demoAccessEmails,
+  hasDemoAccess,
   isDemoAccessEmail,
   isDemoExemptPath,
   parseEmailList,
@@ -159,6 +160,25 @@ describe('access parsing', () => {
     expect(isDemoAccessEmail('owner@example.com', env)).toBe(true);
     expect(isDemoAccessEmail(' someone@example.com ', env)).toBe(false);
     expect(isDemoAccessEmail('owner@example.com', envWith({}))).toBe(false);
+  });
+});
+
+describe('demo access sources', () => {
+  it('lets the PLATFORM ADMIN demo the product without any other setup', async () => {
+    // Same Gmail, both capabilities: the admin console and a demo school. The
+    // server already trusts this email for the console, and the owner can grant
+    // themselves demo access through the API, so this adds no new power.
+    expect(await hasDemoAccess(null, 'owner@example.com', envWith({}), () => true)).toBe(true);
+  });
+
+  it('still refuses a plain account with no env entry, grant or admin email', async () => {
+    const { db } = fakeDb({ demo_access_grants: [] });
+    expect(await hasDemoAccess(db, 'nobody@example.com', envWith({}), () => false)).toBe(false);
+  });
+
+  it('honours an in-app grant for a non-admin account', async () => {
+    const { db } = fakeDb({ demo_access_grants: [{ email: 'sales@example.com' }] });
+    expect(await hasDemoAccess(db, 'sales@example.com', envWith({}), () => false)).toBe(true);
   });
 });
 

@@ -28,6 +28,7 @@ const NO_DEMO: DemoUiState = {
   loading: false,
   error: '',
   ownerId: '',
+  ownerEmail: '',
 };
 
 const Stat: React.FC<{ label: string; value: number | undefined }> = ({ label, value }) => {

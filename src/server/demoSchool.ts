@@ -92,13 +92,24 @@ export function isDemoAccessEmail(email: string, env: (name: string) => string):
   return demoAccessEmails(env).includes(wanted);
 }
 
-/** env OR an in-app grant. A missing grant table degrades to env-only. */
+/**
+ * env OR an in-app grant OR platform admin. A missing grant table degrades to
+ * env-only.
+ *
+ * WHY THE PLATFORM ADMIN IS ALWAYS ALLOWED: the owner of the deployment has to
+ * be able to demonstrate the product, and they can already grant themselves
+ * access through `/api/platform-admin/demo-access` — so this adds no power they
+ * did not have, it only removes a setup step. It also keeps "same Gmail holds
+ * the admin console AND a demo school" true with zero configuration.
+ */
 export async function hasDemoAccess(
   db: SupabaseClient | null,
   email: string,
-  env: (name: string) => string
+  env: (name: string) => string,
+  isPlatformAdmin: (email: string) => boolean = () => false
 ): Promise<boolean> {
   if (isDemoAccessEmail(email, env)) return true;
+  if (isPlatformAdmin(email)) return true;
   const wanted = String(email || '').trim().toLowerCase();
   if (!db || !wanted.includes('@')) return false;
   const { data, error } = await db.from(TABLE.grants).select('email').eq('email', wanted).maybeSingle();
@@ -421,7 +432,7 @@ export function createDemoLensMiddleware(
             res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'The demo needs the backend.' });
             return;
           }
-          if (!(await hasDemoAccess(db, callerEmail, deps.env))) {
+          if (!(await hasDemoAccess(db, callerEmail, deps.env, deps.isPlatformAdminEmail))) {
             res.status(403).json({ ok: false, code: 'DEMO_NOT_ALLOWED', message: 'This account does not have demo access.' });
             return;
           }
@@ -501,7 +512,7 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
       return res.json({ ok: true, configured: false, canUseDemo: false, dataset: null });
     }
     try {
-      const allowed = await hasDemoAccess(db, email, env);
+      const allowed = await hasDemoAccess(db, email, env, deps.isPlatformAdminEmail);
       if (!allowed || !id) {
         return res.json({ ok: true, configured: true, canUseDemo: false, dataset: null });
       }
@@ -544,7 +555,7 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
     if (!db) return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'The demo needs the backend.' });
     if (!id) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
     try {
-      if (!(await hasDemoAccess(db, email, env))) {
+      if (!(await hasDemoAccess(db, email, env, deps.isPlatformAdminEmail))) {
         return res.status(403).json({ ok: false, code: 'DEMO_NOT_ALLOWED', message: 'This account does not have demo access.' });
       }
       const requestedName = typeof req.body?.schoolName === 'string' ? req.body.schoolName.slice(0, 80) : '';
@@ -665,7 +676,7 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
       return res.status(400).json({ ok: false, code: 'BAD_LENS', message: 'Unknown demo lens.' });
     }
     try {
-      if (!(await hasDemoAccess(db, email, env))) {
+      if (!(await hasDemoAccess(db, email, env, deps.isPlatformAdminEmail))) {
         return res.status(403).json({ ok: false, code: 'DEMO_NOT_ALLOWED', message: 'This account does not have demo access.' });
       }
       const { data: dataset } = await db.from(TABLE.datasets).select('id').eq('owner_id', id).maybeSingle();

@@ -90,3 +90,23 @@ export function demoHeaders(): Record<string, string> {
   const session = readDemoSession();
   return session ? { 'X-Demo-Lens': session.lens } : {};
 }
+
+/**
+ * WHOSE platform-admin verdict applies right now.
+ *
+ * The console is a property of the REAL account (the server checks the token's
+ * email — `/api/platform-admin/*` is deliberately lens-exempt), so while a demo
+ * lens is active the UI must keep asking "is the OWNER an admin?", not "is this
+ * persona one?". Without this, entering the demo as a teacher silently hid the
+ * owner's own admin console — the one screen the demo must never take away,
+ * because it is where demo access itself is granted.
+ */
+export function platformAdminAccountFor(
+  currentUser: { id?: string; email?: string } | null | undefined,
+  demo: { activeLens: DemoLens | null; ownerId: string; ownerEmail: string }
+): { id: string; email: string } {
+  if (demo.activeLens && demo.ownerId) {
+    return { id: demo.ownerId, email: demo.ownerEmail };
+  }
+  return { id: String(currentUser?.id || ''), email: String(currentUser?.email || '') };
+}

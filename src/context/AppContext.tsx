@@ -1,6 +1,7 @@
 import {
   clearDemoSession,
   demoLensFor,
+  platformAdminAccountFor,
   readDemoSession,
   writeDemoSession,
   type DemoLens,
@@ -295,6 +296,8 @@ export interface DemoUiState {
   error: string;
   /** The person who owns the demo (the REAL account, never a persona). */
   ownerId: string;
+  /** Their email — the identity the platform-admin verdict belongs to. */
+  ownerEmail: string;
 }
 
 interface AppContextType {
@@ -1094,11 +1097,42 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isSessionDegraded, setIsSessionDegraded] = useState(false);
 
   /**
+   * THE DEMO STATE (declared up here so the platform-admin verdict below can be
+   * keyed to the OWNER of the demo rather than to the persona being worn).
+   */
+  const [demo, setDemo] = useState<DemoUiState>({
+    canUseDemo: false,
+    dataset: null,
+    migrationMissing: false,
+    activeLens: null,
+    loading: false,
+    error: '',
+    ownerId: '',
+    ownerEmail: '',
+  });
+
+  /** The profile to restore when the lens ends. Null while no lens is active. */
+  const realProfileRef = useRef<UserProfile | null>(null);
+  /** Read by async callbacks that must not close over a stale lens. */
+  const demoLensRef = useRef<DemoLens | null>(null);
+  demoLensRef.current = demo.activeLens;
+
+  /**
    * The server's admin verdict is tagged with the exact signed-in identity that
    * was checked. If accounts switch, the previous account's UI capability is
    * not reused while the next status request is pending.
+   *
+   * Inside a demo lens `currentUser` is a PERSONA, but the console is the real
+   * account's capability — and the server agrees: `/api/platform-admin/*` is
+   * exempt from the lens. So the verdict is keyed to the owner while a lens is
+   * active, and to the signed-in account otherwise.
    */
-  const platformAdminIdentity = `${currentUser?.id || ''}:${(currentUser?.email || '').trim().toLowerCase()}`;
+  const platformAdminAccount = platformAdminAccountFor(currentUser, {
+    activeLens: demo.activeLens,
+    ownerId: demo.ownerId,
+    ownerEmail: demo.ownerEmail,
+  });
+  const platformAdminIdentity = `${platformAdminAccount.id}:${platformAdminAccount.email.trim().toLowerCase()}`;
   const [platformAdminStatus, setPlatformAdminStatus] = useState<{ identity: string; isAdmin: boolean }>({
     identity: '',
     isAdmin: false,
@@ -1108,6 +1142,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     platformAdminStatus.identity === platformAdminIdentity &&
     platformAdminStatus.isAdmin
   );
+
 
   // Explicit local-only demo mode lets signed-in preview visitors inspect the
   // Admin shell. Production builds cannot enable it, and this flag never
@@ -1191,20 +1226,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * AND `/api/demo/seed` answers 403 — a hidden button is not the security
    * boundary, the server is.
    */
-  const [demo, setDemo] = useState<DemoUiState>({
-    canUseDemo: false,
-    dataset: null,
-    migrationMissing: false,
-    activeLens: null,
-    loading: false,
-    error: '',
-    ownerId: '',
-  });
-  /** The profile to restore when the lens ends. Null while no lens is active. */
-  const realProfileRef = useRef<UserProfile | null>(null);
-  /** Read by async callbacks that must not close over a stale lens. */
-  const demoLensRef = useRef<DemoLens | null>(null);
-  demoLensRef.current = demo.activeLens;
 
   /** The persona row → the shape every screen already reads. */
   const personaToProfile = (persona: DemoPersonaProfile): UserProfile =>
@@ -1234,7 +1255,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * login into their screens.
    */
   const enterDemoLens = useCallback(
-    async (lens: DemoLens, ownerId: string): Promise<{ ok: boolean; message?: string }> => {
+    async (lens: DemoLens, ownerId: string, ownerEmail: string): Promise<{ ok: boolean; message?: string }> => {
       const result = await fetchDemoPersona(lens);
       if (!result.ok) {
         // The dataset is gone (removed in another tab, or the migration was
@@ -1257,7 +1278,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         schoolName: result.profile.institutionName,
         personaId: result.profile.id,
       });
-      setDemo((prev) => ({ ...prev, activeLens: lens, ownerId, error: '' }));
+      setDemo((prev) => ({ ...prev, activeLens: lens, ownerId, ownerEmail, error: '' }));
       // The role guard in `setCurrentView` reads the PREVIOUS profile, so a
       // persona switch navigates with the raw setter + the same URL sync the
       // guard would have done.
@@ -1298,7 +1319,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!isAuthenticated || demo.activeLens || !currentUser?.id) return;
     const stored = readDemoSession();
     if (!stored || stored.ownerId !== currentUser.id) return;
-    void enterDemoLens(stored.lens, currentUser.id);
+    void enterDemoLens(stored.lens, currentUser.id, currentUser.email || '');
   }, [isAuthenticated, currentUser?.id, demo.activeLens, enterDemoLens]);
 
   /** Sign-in / sign-out / account switch → re-ask. */
@@ -1330,7 +1351,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         createdAt: new Date().toISOString(),
       },
     }));
-    const entered = await enterDemoLens('admin', ownerId);
+    const entered = await enterDemoLens('admin', ownerId, realProfileRef.current?.email || currentUser?.email || '');
     if (!entered.ok) {
       setDemo((prev) => ({ ...prev, loading: false, error: entered.message || 'The demo loaded but could not be opened.' }));
       return entered;
@@ -1342,7 +1363,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const real = realProfileRef.current;
     realProfileRef.current = null;
     clearDemoSession();
-    setDemo((prev) => ({ ...prev, activeLens: null }));
+    setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
     if (real) {
       setCurrentUser(real);
       setCurrentViewState(ROLE_HOME[real.role] || 'dashboard');
@@ -1354,11 +1375,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (demoLensRef.current === lens) return { ok: true };
       const ownerId = realProfileRef.current?.id || currentUser?.id || '';
       if (!ownerId) return { ok: false, message: 'The demo is not loaded.' };
-      if (!realProfileRef.current) {
-        // Switching lenses before entering one: this IS the entry.
-        return enterDemoLens(lens, ownerId);
-      }
-      return enterDemoLens(lens, ownerId);
+      // `realProfileRef` holds the real profile once a lens is active; before
+      // that, the current user IS the real account.
+      const ownerEmail = realProfileRef.current?.email || currentUser?.email || '';
+      return enterDemoLens(lens, ownerId, ownerEmail);
     },
     [currentUser?.id, enterDemoLens]
   );
@@ -1370,12 +1390,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const real = realProfileRef.current;
       realProfileRef.current = null;
       clearDemoSession();
-      setDemo((prev) => ({ ...prev, activeLens: null }));
+      setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
       setCurrentUser(real);
       setCurrentViewState(ROLE_HOME[real.role] || 'dashboard');
     } else {
       clearDemoSession();
-      setDemo((prev) => ({ ...prev, activeLens: null }));
+      setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
     }
     if (!result.ok) {
       setDemo((prev) => ({ ...prev, loading: false, error: result.message, dataset: prev.dataset }));
@@ -4186,21 +4206,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // keep the flag false — the capability is invisible-by-default, and every
   // admin API re-verifies regardless of what this UI flag says.
   React.useEffect(() => {
-    if (!isAuthenticated || !currentUser?.id) {
+    if (!isAuthenticated || !platformAdminAccount.id) {
       setPlatformAdminStatus({ identity: '', isAdmin: false });
       return;
     }
-    const identity = `${currentUser.id}:${(currentUser.email || '').trim().toLowerCase()}`;
-    // Seeded demo profiles are not server-authorized owners. Keep the real
-    // capability false; the separate local preview flag controls shell visibility.
-    if (isDemoUser(currentUser)) {
+    const identity = `${platformAdminAccount.id}:${platformAdminAccount.email.trim().toLowerCase()}`;
+    // A DEMO LENS is not an account: the request's bearer token is still the
+    // owner's, and `/api/platform-admin/status` answers from that token (the
+    // route is lens-exempt). So the question stays "is the OWNER the platform
+    // admin?" — otherwise entering the demo as a teacher would hide the one
+    // screen where demo access is granted.
+    if (!demo.activeLens && isDemoUser(currentUser)) {
+      // Seeded local demo profiles are not server-authorized owners. Keep the
+      // real capability false; the local preview flag controls shell visibility.
       setPlatformAdminStatus({ identity, isAdmin: false });
       return;
     }
     // Real registered users must be verified against server-side PLATFORM_ADMIN_EMAIL(S)
     let alive = true;
     setPlatformAdminStatus({ identity, isAdmin: false });
-    fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
+    fetchPlatformAdminStatus({ id: platformAdminAccount.id, email: platformAdminAccount.email })
       .then((isAdmin) => {
         if (alive) setPlatformAdminStatus({ identity, isAdmin });
       })
@@ -4210,7 +4235,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       alive = false;
     };
-  }, [isAuthenticated, currentUser?.id, currentUser?.email]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, platformAdminAccount.id, platformAdminAccount.email, demo.activeLens]);
 
   // B3: the name to show when a parent/teacher screen refers to "the child".
   // Derived from the linked child directory; falls back to the signed-in user so
