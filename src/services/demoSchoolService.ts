@@ -89,7 +89,7 @@ export async function fetchDemoStatus(): Promise<DemoStatus> {
 
 export async function seedDemoSchool(schoolName?: string): Promise<
   | { ok: true; result: DemoSeedResult }
-  | { ok: false; code: string; message: string }
+  | { ok: false; code: string; message: string; migrationMissing?: boolean }
 > {
   try {
     const res = await authorizedFetch('/api/demo/seed', {
@@ -101,6 +101,9 @@ export async function seedDemoSchool(schoolName?: string): Promise<
       return {
         ok: false,
         code: body.code || 'SEED_FAILED',
+        // Passed through so the card can say WHICH setup step is missing
+        // instead of leaving a button that silently snaps back.
+        migrationMissing: Boolean((body as { migrationMissing?: boolean }).migrationMissing),
         message: body.message || 'The demo school could not be created.',
       };
     }

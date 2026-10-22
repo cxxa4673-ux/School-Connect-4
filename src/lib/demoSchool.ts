@@ -25,6 +25,9 @@
  * sandbox and can never touch a real row.
  */
 
+// Type-only: erased at build time, so this module stays dependency-free.
+import type { InstituteDesignation } from './designations';
+
 /** Monday = 1 … Sunday = 7, the convention the timetable and UI both use. */
 const MON = 1;
 
@@ -72,6 +75,36 @@ export const DEMO_SECTIONS: DemoSection[] = [
   { key: '12c', name: '12-C', standardClass: 'Class 12', stream: 'commerce', room: 'R-403',
     subjects: ['Accountancy', 'Business Studies', 'Economics', 'English'] },
 ];
+
+/**
+ * The demo's human titles → the six designations `profiles.institute_designation`
+ * allows.
+ *
+ * THE BUG THIS FIXES: the demo wrote `vice_principal`, `pgt` and `tgt` straight
+ * into that column, but the migration's CHECK constraint only accepts
+ * `owner, teacher, director, principal, coordinator, administrator`. Postgres
+ * answered 23514, the WHOLE `profiles` insert was rejected, and no persona
+ * existed — so `/api/demo/persona` replied 409 and "Load demo school" looked
+ * like a button that does nothing. The human title still shows: it stays on the
+ * faculty roster (`designation`), which is free text inside jsonb.
+ */
+export const DESIGNATION_FOR_DB: Record<string, InstituteDesignation> = {
+  owner: 'owner',
+  director: 'director',
+  principal: 'principal',
+  coordinator: 'coordinator',
+  administrator: 'administrator',
+  vice_principal: 'principal',
+  pgt: 'teacher',
+  tgt: 'teacher',
+  teacher: 'teacher',
+};
+
+/** The value to write to `profiles.institute_designation`, always one of six. */
+export function designationForDb(raw: string | undefined): InstituteDesignation {
+  const key = String(raw || '').trim().toLowerCase();
+  return DESIGNATION_FOR_DB[key] ?? 'teacher';
+}
 
 /** Teaching staff, one row per person. `subjects` drives the timetable. */
 export const DEMO_STAFF = [
@@ -316,7 +349,7 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       targetExam: 'CBSE',
       bio: `${person.qualification} · ${finalSchoolName}`,
       qualifications: person.qualification,
-      instituteDesignation: person.designation,
+      instituteDesignation: designationForDb(person.designation),
       createdAt,
     });
   });
@@ -439,26 +472,39 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     };
   });
 
+  // FIELD NAMES ARE THE CONTRACT. `EnrolledStudent`/`EnrolledTeacher` are read by
+  // `buildRoster` and `facultyRosterWithOwner`, which look for `enrolledAt`,
+  // `teacherName`, `qualifications`, `experience`, `avatar` and `addedAt`. The
+  // demo used to write `name`/`qualification`/`joinedAt` instead, so the Faculty
+  // tab listed teachers with a BLANK name and "Details pending" beside them.
+  // The aliases are kept so older readers (and any stored row) still resolve.
   const enrolledStudents = students.map((student, index) => ({
     studentId: student.profile.schoolConnectId,
     studentName: student.profile.name,
     batchId: id(`b_${student.section.key}`),
     batchName: student.section.name,
     rollNo: String((index % DEMO_PER_SECTION) + 1),
+    enrolledAt: createdAt,
     joinedAt: createdAt,
+    avatar: student.profile.avatar || '',
     guardianName: parents.find((row) => row.linkedChildIds?.includes(student.profile.schoolConnectId))?.name || '',
   }));
 
   const enrolledTeachers = DEMO_STAFF.filter((person) => person.role === 'teacher').map((person) => ({
     teacherId: staffScIds.get(person.key) || '',
+    teacherName: person.name,
     name: person.name,
-    subject: person.subjects[0] || '',
+    subject: person.subjects[0] || 'Faculty',
     subjects: person.subjects,
+    qualifications: person.qualification,
     qualification: person.qualification,
+    experience: '—',
+    avatar: '',
+    addedAt: createdAt,
+    joinedAt: createdAt,
     designation: person.designation,
     batches: DEMO_SECTIONS.filter((section) => section.subjects.some((subject) => person.subjects.includes(subject)))
       .map((section) => id(`b_${section.key}`)),
-    joinedAt: createdAt,
   }));
 
   /* — Register ------------------------------------------------------------- */

@@ -2,9 +2,11 @@ import { describe, expect, it, vi } from 'vitest';
 import {
   DEMO_DELETE_ORDER,
   demoAccessEmails,
+  demoStorageReady,
   hasDemoAccess,
   isDemoAccessEmail,
   isDemoExemptPath,
+  isMissingSchemaObject,
   parseEmailList,
   profileRow,
   registerDemoSchool,
@@ -393,5 +395,121 @@ describe('removeDemoDataset', () => {
     }
     expect(result.leftovers).toEqual({});
     void vi;
+  });
+});
+
+/**
+ * THE BUG BEHIND "button kaam nahi kar raha".
+ *
+ * Every missing-object guard used to test only `/does not exist/`. PostgREST
+ * does not say that for a missing TABLE — it says
+ *   PGRST205: Could not find the table 'public.demo_datasets' in the schema cache
+ * so `/api/demo/status` answered `canUseDemo: true` with no `migrationMissing`,
+ * the card showed a live button, and the click wrote ~5,000 rows before dying at
+ * the ledger (the only row that can find them again).
+ */
+describe('isMissingSchemaObject', () => {
+  it('recognises the shapes PostgREST and Postgres actually return', () => {
+    expect(isMissingSchemaObject({ code: 'PGRST205', message: 'Could not find the table' })).toBe(true);
+    expect(isMissingSchemaObject({ code: 'PGRST204', message: 'Could not find the column' })).toBe(true);
+    expect(isMissingSchemaObject({ code: '42P01', message: 'relation missing' })).toBe(true);
+    expect(isMissingSchemaObject({ code: '42703', message: 'column missing' })).toBe(true);
+    expect(
+      isMissingSchemaObject({
+        message: "Could not find the table 'public.demo_datasets' in the schema cache",
+      })
+    ).toBe(true);
+    expect(isMissingSchemaObject({ message: 'relation "demo_datasets" does not exist' })).toBe(true);
+  });
+
+  it('leaves real failures alone', () => {
+    expect(isMissingSchemaObject({ code: '23514', message: 'violates check constraint' })).toBe(false);
+    expect(isMissingSchemaObject({ code: '42501', message: 'permission denied' })).toBe(false);
+    expect(isMissingSchemaObject(null)).toBe(false);
+    expect(isMissingSchemaObject(new Error('timeout'))).toBe(false);
+  });
+});
+
+describe('demoStorageReady', () => {
+  it('passes when both probes answer', async () => {
+    const { db } = fakeDb();
+    expect(await demoStorageReady(db)).toEqual({ ok: true });
+  });
+
+  it('refuses to write a single row when the ledger table is missing', async () => {
+    const { db } = fakeDb();
+    const original = db.from;
+    db.from = (table: string) => {
+      if (table === 'demo_datasets') {
+        return {
+          select: () => ({
+            limit: () =>
+              Promise.resolve({
+                data: null,
+                error: { code: 'PGRST205', message: "Could not find the table 'public.demo_datasets' in the schema cache" },
+              }),
+          }),
+        } as any;
+      }
+      return original(table);
+    };
+    const ready = await demoStorageReady(db);
+    expect(ready.ok).toBe(false);
+    if (!ready.ok) expect(ready.message).toMatch(/RUN_PENDING_MIGRATIONS/);
+  });
+
+  it('stops the seed before it writes anything', async () => {
+    const { db, written } = fakeDb();
+    const original = db.from;
+    db.from = (table: string) => {
+      if (table === 'demo_datasets') {
+        return {
+          select: () => ({
+            limit: () => Promise.resolve({ data: null, error: { code: 'PGRST205', message: 'Could not find the table' } }),
+          }),
+        } as any;
+      }
+      return original(table);
+    };
+    const result = await seedDemoDataset(db, 'owner-x', '');
+    expect(result.failures.map((failure) => failure.stage)).toEqual(['ledger']);
+    expect(written).toHaveLength(0);
+  });
+});
+
+describe('POST /api/demo/seed — a school without people is not a school', () => {
+  it('rolls the half-seed back and names the failing stage', async () => {
+    const { app, routes } = fakeApp();
+    const { db, deleted } = fakeDb();
+    const original = db.from;
+    db.from = (table: string) => {
+      const builder = original(table);
+      if (table === 'profiles') {
+        // 23514 = the designation CHECK. This is exactly what the demo hit.
+        builder.upsert = () =>
+          Promise.resolve({
+            data: null,
+            error: { code: '23514', message: 'new row violates check constraint "profiles_institute_designation_check"' },
+          });
+      }
+      return builder;
+    };
+    registerDemoSchool(app, {
+      getDb: () => db,
+      isPlatformAdminEmail: () => false,
+      requireAuth: passAuth,
+      limiter: ((_req: any, _res: any, next: any) => next()) as any,
+      env: envWith({ DEMO_ACCESS_EMAILS: 'owner@example.com' }),
+    });
+    const handler = routes.get('POST /api/demo/seed')!;
+    const { res, out } = fakeRes();
+    await handler({ user: { id: 'real-user', email: 'owner@example.com' }, body: {}, headers: {} }, res);
+
+    expect(out.status).toBe(503);
+    expect(out.body.code).toBe('SEED_SCHEMA_MISMATCH');
+    expect(out.body.message).toContain('profiles_institute_designation_check');
+    // The dataset row must be gone again, or the account is left with a school
+    // it cannot open and a button that never works.
+    expect(deleted.some((entry) => entry.table === 'demo_datasets')).toBe(true);
   });
 });

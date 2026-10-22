@@ -133,6 +133,24 @@ WITH checks AS (
                      AND column_name = 'demo_owner')
     )
 
+  UNION ALL
+  -- The demo cannot save a single staff row without these two columns, and the
+  -- failure looks like "the button does nothing" in the UI. They come from
+  -- dashboard_setup.sql / the two migrations named above, not from the 10 in
+  -- RUN_PENDING_MIGRATIONS.sql, so they get their own line here.
+  SELECT
+    11,
+    '20260912100001_parent_link_and_missing_columns + 20261015090000_institute_designation',
+    'profiles columns the demo school writes',
+    (
+      EXISTS (SELECT 1 FROM information_schema.columns
+               WHERE table_schema = 'public' AND table_name = 'profiles'
+                 AND column_name = 'notification_prefs')
+      AND EXISTS (SELECT 1 FROM information_schema.columns
+                   WHERE table_schema = 'public' AND table_name = 'profiles'
+                     AND column_name = 'institute_designation')
+    )
+
 )
 SELECT
   ord,
