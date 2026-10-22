@@ -9,7 +9,6 @@ import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
 import { registerStorageUpload } from './src/server/storageUpload';
-import { resolveStorageProvider, supabaseStorageProvider } from './src/server/storageProvider';
 import { registerGrading } from './src/server/grading';
 import { registerTeacherClassroom } from './src/server/teacherClassroom';
 import { registerInstitutionTimetable } from './src/server/institutionTimetable';
@@ -81,7 +80,8 @@ import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes'
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
-import { registerDemoSchool, createDemoLensMiddleware } from './src/server/demoSchool';
+import { registerDemoSchool, createDemoLensMiddleware, removeDemoDataset } from './src/server/demoSchool';
+import { resolveStorageProvider, supabaseStorageProvider } from './src/server/storageProvider';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { getRoleFromId, validatePassword } from './src/lib/validate';
@@ -4947,6 +4947,33 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
       confirmedUserId = String(created.user.id);
     }
 
+    // --- Residue cleanup: a `profiles` row for this address under ANOTHER id ---
+    //
+    // One email makes one account, and the auth user for it is `confirmedUserId`.
+    // Any other row holding this email is left over from an earlier deletion
+    // that could not finish; leaving it in place is what let a re-used Gmail
+    // inherit the previous identity's role. Removing it here makes the
+    // confirmation a genuinely FRESH start.
+    if (confirmedUserId) {
+      try {
+        const { data: sameEmail } = await supabase
+          .from('profiles')
+          .select('id')
+          .ilike('email', cleanEmail);
+        for (const row of (sameEmail || []) as Array<{ id?: string }>) {
+          if (!row?.id || row.id === confirmedUserId) continue;
+          const { error: rmErr } = await supabase.from('profiles').delete().eq('id', row.id);
+          if (rmErr) {
+            console.warn('[confirm-signup-otp] residue profile delete failed:', rmErr.message);
+          } else {
+            console.info(`[confirm-signup-otp] removed residue profile ${row.id} for ${cleanEmail}`);
+          }
+        }
+      } catch (err: any) {
+        console.warn('[confirm-signup-otp] residue cleanup threw:', err?.message || err);
+      }
+    }
+
     const supabaseSession = await mintSupabaseSession(cleanEmail);
     res.json({
       ok: true,
@@ -5467,6 +5494,10 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     if (!admin) {
       return res.status(503).json({
         ok: false,
+        // Stable code: the browser only falls back to its own row-by-row wipe
+        // for THIS answer. Any other failure means "deletion did not happen",
+        // and must never be reported to the user as success.
+        code: 'DELETE_UNAVAILABLE',
         error:
           'Account deletion is not available on this server right now. Please contact an administrator.',
         ...deployerDetail(
@@ -5484,6 +5515,52 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     const uid = user.id;
     const wiped: Record<string, number> = {};
     const failures: string[] = [];
+
+    // The address this account owns (auth email + profile email). Read BEFORE
+    // any wipe, so residue cleanup below still knows which address to look for.
+    const contacts = await ownedDeleteContacts(uid, user.email);
+    const accountEmail = contacts.emails[0] || String(user.email || '').trim();
+
+    // --- Scrub the auth identity's metadata BEFORE anything else ---
+    //
+    // `profiles` is wiped below, but Supabase keeps `auth.users.user_metadata`
+    // forever unless it is rewritten or the user itself is deleted. That blob
+    // carries `role`, `name` and `accountType` from the FIRST sign-up, and the
+    // delete that follows can fail (best-effort in older builds), so a re-signup
+    // on the same Gmail used to hydrate a brand-new account from the OLD role —
+    // a teacher account flipping back to "student" minutes later.
+    //
+    // Clearing it first means an identity that survives this request can no
+    // longer carry a stale role into the next sign-up.
+    try {
+      const { data: identity, error: identityReadError } = await admin.auth.admin.getUserById(uid);
+      if (identityReadError && /not\s*found|does not exist/i.test(identityReadError.message || '')) {
+        // Already gone (deleted from the dashboard, or a retried request):
+        // there is no metadata left to scrub, and that is a SUCCESS state.
+        wiped.authMetadata = 0;
+      } else {
+        const meta = (identity?.user?.user_metadata || {}) as Record<string, unknown>;
+        const blanked: Record<string, null> = {};
+        for (const key of Object.keys(meta)) blanked[key] = null;
+        // Always stamp the keys the client reads, even when the identity is
+        // older than this code and carried none of them.
+        blanked.role = null;
+        blanked.accountType = null;
+        blanked.name = null;
+        const { error: metaError } = await (admin.auth.admin as any).updateUserById(uid, {
+          user_metadata: blanked,
+        });
+        if (metaError) {
+          console.warn('[delete-account] metadata scrub failed:', metaError.message);
+          failures.push('authMetadata');
+        } else {
+          wiped.authMetadata = 1;
+        }
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] metadata scrub threw:', err?.message || err);
+      failures.push('authMetadata');
+    }
 
     /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`, minus `keep` rows. */
     const wipe = async (table: string, column: string, label: string, keep?: { column: string; value: boolean }) => {
@@ -5682,7 +5759,43 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('study_groups', 'user_id', 'studyGroups');
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
+    await wipe('student_syllabus_progress', 'student_id', 'syllabusProgress');
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
+    // Classroom records (migration 20261018090000). These are keyed by the
+    // teacher's AUTH UID, so an unfinished delete left a departed teacher's
+    // registers and homework in the campus forever. `teacher_assignments`
+    // cascades to its marks/submissions, so wiping it covers both.
+    await wipe('teacher_attendance', 'teacher_id', 'teacherAttendance');
+    await wipe('teacher_assignments', 'teacher_id', 'teacherAssignments');
+    // A departed student's own applications and reviews. `join_requests.student_id`
+    // / `institution_id` are auth uids (see the table comment).
+    await wipe('join_requests', 'student_id', 'joinRequests');
+    await wipe('join_requests', 'institution_id', 'joinRequestsForInstitution');
+    await wipe('institution_reviews', 'author_id', 'institutionReviews');
+    // The demo school this account owns is a whole dataset of rows — remove it
+    // through the same teardown the UI's "remove demo" button uses, instead of
+    // leaving a sandbox behind for the next person on this Gmail.
+    try {
+      const { data: dataset, error: datasetErr } = await admin
+        .from('demo_datasets')
+        .select('id')
+        .eq('owner_id', uid)
+        .maybeSingle();
+      if (datasetErr) {
+        // The demo migration may not be applied yet — that is not a failure.
+        if (!/does not exist|schema cache|could not find/i.test(datasetErr.message || '')) {
+          failures.push('demoDataset');
+        }
+      } else if ((dataset as { id?: string } | null)?.id) {
+        const result = await removeDemoDataset(admin, String((dataset as { id: string }).id), uid);
+        const left = Object.values(result.leftovers).reduce((sum, n) => sum + Number(n || 0), 0);
+        wiped.demoDataset = Object.values(result.removed).reduce((sum, n) => sum + Math.max(0, Number(n || 0)), 0);
+        if (left > 0) failures.push('demoDatasetLeftovers');
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] demo teardown failed:', err?.message || err);
+      failures.push('demoDataset');
+    }
     // F5: scrub me from every SURVIVING profile's link JSON — before my own
     // profile row is wiped, because that row holds my school_connect_id. The
     // parent mirror renders purely from link state and never re-validates
@@ -5692,6 +5805,41 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       const myCode = String((me as { school_connect_id?: string } | null)?.school_connect_id || '')
         .trim()
         .toUpperCase();
+      // Roster-keyed records use the School-Connect code, not the auth uid: a
+      // register the student was marked in, their submissions and their marks.
+      // Without this a deleted student stayed on every teacher's register.
+      if (myCode) {
+        const wipeCode = async (table: string, column: string, label: string) => {
+          try {
+            const { error, count } = await admin
+              .from(table)
+              .delete({ count: 'exact' })
+              .eq(column, myCode);
+            if (error) {
+              console.warn(`[delete-account] wipe ${label} failed:`, error.message);
+              failures.push(label);
+            } else {
+              wiped[label] = count ?? 0;
+            }
+          } catch (err: any) {
+            console.warn(`[delete-account] wipe ${label} threw:`, err?.message || err);
+            failures.push(label);
+          }
+        };
+        await wipeCode('teacher_attendance', 'student_id', 'attendanceOfStudent');
+        await wipeCode('teacher_assignment_marks', 'student_id', 'assignmentMarks');
+        await wipeCode('teacher_assignment_submissions', 'student_id', 'assignmentSubmissions');
+        // A timetable slot belongs to the CAMPUS (the class still happens), so
+        // the slot stays — but the departed teacher must come off it.
+        try {
+          await admin
+            .from('institution_timetable_slots')
+            .update({ teacher_id: '', teacher_name: '' })
+            .eq('teacher_id', uid);
+        } catch (err: any) {
+          console.warn('[delete-account] timetable scrub threw:', err?.message || err);
+        }
+      }
       if (myCode) {
         const { data: rows } = await admin
           .from('profiles')
@@ -5739,6 +5887,42 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('institution_profile', 'id', 'institution');
     await wipe('profiles', 'id', 'profile');
 
+    // --- Residue rows for this address that carry a DIFFERENT id ---
+    //
+    // One email makes one account, so any other `profiles` row holding this
+    // address is left over from an earlier delete that could not finish (the
+    // very bug this handler now guards against). Leaving it behind is what let a
+    // re-used Gmail inherit an old role, so the departing account takes those
+    // orphan rows with it.
+    if (accountEmail) {
+      try {
+        const { data: orphans, error: orphanErr } = await admin
+          .from('profiles')
+          .select('id')
+          .ilike('email', accountEmail);
+        if (orphanErr) {
+          console.warn('[delete-account] residue lookup failed:', orphanErr.message);
+          failures.push('profileResidue');
+        } else {
+          let removed = 0;
+          for (const row of (orphans || []) as Array<{ id?: string }>) {
+            if (!row?.id || row.id === uid) continue;
+            const { error: rmErr } = await admin.from('profiles').delete().eq('id', row.id);
+            if (rmErr) {
+              console.warn('[delete-account] residue profile delete failed:', rmErr.message);
+              failures.push('profileResidue');
+            } else {
+              removed += 1;
+            }
+          }
+          if (removed > 0) wiped.profileResidue = removed;
+        }
+      } catch (err: any) {
+        console.warn('[delete-account] residue cleanup threw:', err?.message || err);
+        failures.push('profileResidue');
+      }
+    }
+
     // --- Uploaded files under the user's own folder (best-effort) ---
     try {
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
@@ -5758,15 +5942,115 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       failures.push('uploads');
     }
 
-    // --- The auth identity itself, LAST — after this the account is gone ---
+    // --- The storage LEDGER (migration 20261021090000) ---
+    //
+    // Uploads are recorded in `storage_objects` with their provider. The folder
+    // listing above only sees the Supabase bucket and only its top level, so a
+    // deleted account used to leave ledger rows behind — still counted against
+    // its quota and still pointing at bytes (in B2 too) that nobody will ever
+    // open again. `retained` rows are deliberately KEPT: those are files a
+    // buyer paid for, and "seller deleted their account" must not take the
+    // buyer's copy away (same rule as deleting a listing).
     try {
-      const { error } = await (admin.auth.admin as any).deleteUser(uid);
-      if (error) {
-        console.warn('[delete-account] admin.deleteUser failed:', error.message);
-        failures.push('authUser');
+      const { data: objects, error: objErr } = await admin
+        .from('storage_objects')
+        .select('id, object_path, provider, status')
+        .eq('owner_id', uid);
+      if (objErr) {
+        if (!/does not exist|schema cache|could not find/i.test(objErr.message || '')) {
+          failures.push('storageLedger');
+        }
+      } else {
+        const supabaseBucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
+        const supabaseProvider = supabaseStorageProvider(() => admin, supabaseBucket);
+        let b2Provider: ReturnType<typeof resolveStorageProvider> | null | undefined;
+        let removedObjects = 0;
+        for (const row of (objects || []) as Array<{
+          id?: string;
+          object_path?: string;
+          provider?: string | null;
+          status?: string;
+        }>) {
+          const path = String(row.object_path || '');
+          if (!row.id || !path) continue;
+          if (row.status === 'retained') continue;
+          let provider: ReturnType<typeof resolveStorageProvider> = supabaseProvider;
+          if (String(row.provider || '').toLowerCase() === 'b2') {
+            if (b2Provider === undefined) {
+              b2Provider = resolveStorageProvider({
+                env: { ...process.env, STORAGE_PROVIDER: 'b2' },
+                getClient: () => admin,
+                supabaseBucket,
+              });
+            }
+            provider = b2Provider;
+          }
+          try {
+            await provider?.remove(path);
+          } catch (err: any) {
+            console.warn('[delete-account] object remove failed:', path, err?.message || err);
+          }
+          const { error: markErr } = await admin
+            .from('storage_objects')
+            .update({ status: 'deleted', deleted_at: new Date().toISOString() })
+            .eq('id', row.id);
+          if (markErr) {
+            failures.push('storageLedger');
+          } else {
+            removedObjects += 1;
+          }
+        }
+        if (removedObjects > 0) wiped.storageObjects = removedObjects;
       }
     } catch (err: any) {
-      console.warn('[delete-account] admin.deleteUser threw:', err?.message || err);
+      console.warn('[delete-account] storage ledger wipe threw:', err?.message || err);
+      failures.push('storageLedger');
+    }
+
+    // --- The auth identity itself, LAST — after this the account is gone ---
+    //
+    // This must actually SUCCEED. It used to be best-effort: a failure was
+    // pushed to `failures` and the client still got `{ ok: true }`, so the
+    // account looked deleted while Supabase kept the identity (and its
+    // metadata). Signing up again on that Gmail then attached the NEW signup to
+    // the OLD identity — the "delete ke baad bhi role wapas student" bug.
+    // Deletion is only reported as done once the identity is verifiably gone.
+    let identityRemoved = false;
+    let identityError = '';
+    for (let attempt = 0; attempt < 2 && !identityRemoved; attempt++) {
+      try {
+        const { error } = await (admin.auth.admin as any).deleteUser(uid);
+        if (error) {
+          identityError = error.message;
+          console.warn(`[delete-account] admin.deleteUser failed (attempt ${attempt + 1}):`, error.message);
+        }
+      } catch (err: any) {
+        identityError = err?.message || String(err);
+        console.warn(`[delete-account] admin.deleteUser threw (attempt ${attempt + 1}):`, identityError);
+      }
+      // A missing error is NOT proof of success — ask the auth server directly.
+      try {
+        const { data: still, error: readErr } = await admin.auth.admin.getUserById(uid);
+        if (readErr) {
+          // "User not found" is the success answer; anything else means we
+          // cannot confirm, so do not claim the identity was removed.
+          if (/not\s*found|does not exist/i.test(readErr.message || '')) {
+            identityRemoved = true;
+          } else {
+            identityError = readErr.message || identityError;
+          }
+        } else {
+          identityRemoved = !still?.user;
+        }
+      } catch (err: any) {
+        identityError = err?.message || String(err);
+      }
+    }
+
+    if (identityRemoved) {
+      wiped.authUser = 1;
+    } else {
+      console.error('[delete-account] identity survived deletion:', identityError);
       failures.push('authUser');
     }
 
@@ -5775,6 +6059,26 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
         (failures.length ? `, failures=${failures.join(',')}` : ', clean') +
         ')'
     );
+
+    // A surviving identity means the account was NOT deleted: the login would
+    // still work (as a blank, role-less profile). Say so instead of pretending,
+    // so the user can retry and the deployer sees it in `failures`.
+    if (!identityRemoved) {
+      return res.status(502).json({
+        ok: false,
+        partial: true,
+        wiped,
+        failures,
+        error:
+          'Your data was erased, but the sign-in identity could not be removed. Please retry in a minute — do not sign up again on this email until then. If it keeps happening, contact support.',
+        ...deployerDetail(
+          req,
+          'delete-account',
+          `auth.admin.deleteUser did not remove ${uid}: ${identityError || 'unknown error'}`
+        ),
+      });
+    }
+
     res.json({ ok: true, wiped, failures });
   } catch (err: any) {
     console.error('[delete-account] Error:', err);

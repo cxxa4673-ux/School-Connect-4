@@ -5076,8 +5076,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (deleteToken) {
         const res = await deleteAccountOnServer(deleteToken);
         serverWiped = res.ok;
+        if (!res.ok && res.partial) {
+          // The rows are gone but the AUTH IDENTITY survived. Signing out here
+          // would tell the user the account is deleted while that identity can
+          // still log in — and, worse, the next sign-up on the same Gmail would
+          // inherit it (the "role student me wapas chala gaya" bug). Keep the
+          // session and report the truth so the user can retry.
+          logger.warn('[delete] server erased the data but could not remove the identity:', res.error);
+          return {
+            ok: false,
+            error:
+              res.error ||
+              'Your data was erased, but the sign-in identity could not be removed. Please retry in a minute.',
+          };
+        }
+        if (!res.ok && !res.unavailable) {
+          // The server has a working service key but the wipe failed. Falling
+          // back here would delete the rows the owner is allowed to delete and
+          // then sign out — telling the user the account is gone while it is
+          // not. Report it and let them retry.
+          logger.warn('[delete] server wipe failed:', res.error);
+          return { ok: false, error: res.error || 'Account deletion failed. Please try again.' };
+        }
         if (!res.ok) {
-          logger.warn('[delete] server wipe failed, falling back to client-side wipe:', res.error);
+          logger.warn('[delete] server wipe unavailable, falling back to client-side wipe:', res.error);
         } else if (res.failures?.length) {
           logger.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
         }
@@ -5104,14 +5126,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ]);
       }
     } else {
-      // Local/demo mode: the account itself lives in the on-device registry —
-      // remove it, or the "deleted" account could sign straight back in.
-      purgeLocalAccountRecords(departingProfile);
-      // F5: also scrub me from every SURVIVING profile's link state, or the
-      // other side keeps a ghost (an accepted entry + roster code pointing at
-      // an account that no longer exists).
+      // F5: scrub me from every SURVIVING profile's link state, or the other
+      // side keeps a ghost (an accepted entry + roster code pointing at an
+      // account that no longer exists).
       purgeLinkCounterparts(departingProfile);
     }
+
+    // Local/demo mode: the account itself lives in the on-device registry —
+    // remove it, or the "deleted" account could sign straight back in. This runs
+    // in Supabase mode too: a device that once held a local-mode (or Firebase
+    // Google fallback) record for this email would otherwise keep a whole
+    // second copy of the account — with its old role — after the server copy is
+    // gone. Deletion must leave NOTHING that can rebuild the account.
+    purgeLocalAccountRecords(departingProfile);
 
     // --- Phase 2b: purge EVERYTHING this account owns on this device ---
     // Keep the institution write-through effect quiet from here on: one render
@@ -5177,6 +5204,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         sessionStorage.removeItem('sc_google_route');
       } catch {
         /* ignore */
+      }
+      // CATCH-ALL: every per-account bucket the isolation layer writes ends in
+      // `_<uid>` (`sc_aiChatHistory_<uid>`, `sc_teacher_records_<uid>`, …). The
+      // explicit lists above drift — the AI chat HISTORY key was missed for
+      // exactly this reason and survived a delete (found by the teacher audit:
+      // "1 data bucket(s) for the deleted teacher were NOT purged"). Sweeping
+      // the suffix closes the whole class instead of one key at a time.
+      if (!wasDemo) {
+        for (const key of Object.keys(localStorage)) {
+          if (key.endsWith(`_${uid}`)) localStorage.removeItem(key);
+        }
       }
       // No live code may survive on a browser the account just left.
       clearAllLocalCodes();
