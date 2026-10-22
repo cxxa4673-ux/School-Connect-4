@@ -5090,6 +5090,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               'Your data was erased, but the sign-in identity could not be removed. Please retry in a minute.',
           };
         }
+        if (!res.ok && res.code === 'DELETE_PERMIT_INVALID') {
+          // The ownership proof did not reach this server instance (or expired).
+          // Nothing was deleted; the code was already spent, so the way forward
+          // is a FRESH code — say exactly that instead of the bare 403 text.
+          logger.warn('[delete] permit rejected by the server:', res.error);
+          return {
+            ok: false,
+            error:
+              'That verification is no longer valid. Tap "Resend code", enter the fresh 6-digit code and try again.',
+          };
+        }
         if (!res.ok && !res.unavailable) {
           // The server has a working service key but the wipe failed. Falling
           // back here would delete the rows the owner is allowed to delete and

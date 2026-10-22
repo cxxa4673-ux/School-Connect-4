@@ -3479,6 +3479,8 @@ export async function deleteAccountOnServer(
   partial?: boolean;
   /** The deployment cannot delete accounts at all (no service-role key). */
   unavailable?: boolean;
+  /** Server-defined reason code (e.g. DELETE_PERMIT_INVALID). */
+  code?: string;
 }> {
   const token = await getDeleteAuthToken();
   if (!token) {
@@ -3499,6 +3501,7 @@ export async function deleteAccountOnServer(
       ok: false,
       partial: data.partial === true,
       unavailable: data.code === 'DELETE_UNAVAILABLE',
+      code: data.code,
       error: data.error || 'Account deletion failed.',
       failures: data.failures,
     };

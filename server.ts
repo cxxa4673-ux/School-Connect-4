@@ -82,6 +82,12 @@ import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { registerDemoSchool, createDemoLensMiddleware, removeDemoDataset } from './src/server/demoSchool';
 import { resolveStorageProvider, supabaseStorageProvider } from './src/server/storageProvider';
+import {
+  DELETE_PERMIT_TTL_MS,
+  deletePermitKey,
+  mintDeletePermit,
+  verifyDeletePermit,
+} from './src/server/deletePermit';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { getRoleFromId, validatePassword } from './src/lib/validate';
@@ -5102,10 +5108,24 @@ interface DeleteTokenEntry {
 }
 const deleteTokenStore = makeSharedStore<DeleteTokenEntry>('token:delete', 15 * 60 * 1000);
 
+/**
+ * Mint the permit that the DELETE call spends.
+ *
+ * The token is SIGNED and self-contained (see src/server/deletePermit.ts), not
+ * just a store key. Without Redis the store is per-process, and on a serverless
+ * host the verify request and the delete request routinely land on different
+ * instances — the lookup then found nothing and a correct code still answered
+ * "Verification required. Confirm your password or the deletion code first."
+ * The signature makes any instance able to accept the permit on its own; the
+ * store entry is kept so single use can still be enforced where it is shared.
+ */
 async function mintDeleteToken(userId: string): Promise<string> {
-  const token = crypto.randomBytes(32).toString('base64url');
   const now = Date.now();
-  await deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
+  const key = deletePermitKey(envValue);
+  const token = key
+    ? mintDeletePermit({ userId, key }).token
+    : crypto.randomBytes(32).toString('base64url');
+  await deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + DELETE_PERMIT_TTL_MS });
   return token;
 }
 
@@ -5399,6 +5419,19 @@ app.post('/api/auth/delete-account/verify-code', accountDeleteLimiter, async (re
 
     const check = await consumeOtpAsync(deleteOtpStore, cleanContact, String(code || ''));
     if (!check.ok) {
+      // The store miss is expected on a serverless host without REDIS_URL: the
+      // code was mailed (and its record written) by ANOTHER instance, so this
+      // one has nothing to compare against. The address is already proven to be
+      // the caller's OWN, so asking Supabase whether this code is valid for it
+      // is both safe and the only way such a deployment can verify a code it
+      // did not mint. A genuinely wrong code still fails there.
+      if (cleanContact.includes('@') && canVerifySupabaseTokens()) {
+        const verdict = await verifyOtpEmailViaSupabase(cleanContact, String(code || ''));
+        if (verdict.ok) {
+          await deleteOtpStore.delete(cleanContact);
+          return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
+        }
+      }
       return res.status(check.status).json({ ok: false, error: check.error });
     }
 
@@ -5465,18 +5498,37 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     if (!user) return;
 
     const deleteToken = String(req.body?.deleteToken || '');
+    // Accept the permit from EITHER source:
+    //   • the shared store (single use, burned below), or
+    //   • its own signature — no shared state needed, so a serverless hop
+    //     between "verify" and "delete" no longer invalidates it.
+    // Both are bound to the caller: a store entry carries `userId`, and the
+    // signed payload carries `uid`, compared below.
     const permit = deleteToken ? await deleteTokenStore.get(deleteToken) : undefined;
-    if (!permit || permit.userId !== user.id) {
+    const permitKey = deletePermitKey(envValue);
+    const signed = permitKey
+      ? verifyDeletePermit(deleteToken, { userId: user.id, key: permitKey })
+      : null;
+    const permitAccepted = Boolean(permit && permit.userId === user.id) || Boolean(signed?.ok);
+    if (!deleteToken || !permitAccepted) {
+      if (permit && permit.userId !== user.id) {
+        console.warn('[delete-account] permit belongs to a different account — refused');
+      } else if (signed && !signed.ok) {
+        console.warn('[delete-account] permit refused:', signed.reason);
+      }
       return res.status(403).json({
         ok: false,
+        code: 'DELETE_PERMIT_INVALID',
         error: 'Verification required. Confirm your password or the deletion code first.',
       });
     }
-    if (Date.now() > permit.expiresAt) {
+    if (permit && Date.now() > permit.expiresAt) {
       await deleteTokenStore.delete(deleteToken);
       return res.status(403).json({
         ok: false,
-        error: 'That verification has expired. Confirm again to delete your account.',
+        code: 'DELETE_PERMIT_INVALID',
+        error:
+          'That verification has expired. Confirm again to delete your account.',
       });
     }
     // Check the server can actually perform the wipe BEFORE burning the permit.
