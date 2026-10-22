@@ -8,7 +8,7 @@ Do file hi kaafi hain:
 
 | File | Kaam |
 |---|---|
-| `supabase/RUN_PENDING_MIGRATIONS.sql` | **nau migration, ek paste** (order already sahi) |
+| `supabase/RUN_PENDING_MIGRATIONS.sql` | **das migration, ek paste** (order already sahi) |
 | `supabase/CHECK_PENDING_MIGRATIONS.sql` | read-only — har migration par `OK` / `MISSING` |
 
 ---
@@ -26,8 +26,9 @@ Do file hi kaafi hain:
 | 7 | `20261021170000_storage_object_provider.sql` | `storage_objects.provider` (default `supabase`) | B2 upload **band** rahenge (neeche point 4 dekho) |
 | 8 | `20261022090000_institution_timetable.sql` | `institution_timetable_slots` | Campus console ka **Timetable** tab save nahi karega (`MIGRATION_MISSING`) — baaki 10 tabs theek chalenge |
 | 9 | `20261022110000_assignment_submissions.sql` | `teacher_assignment_submissions` | Student ka **Submit** fail hoga (`MIGRATION_MISSING`); teacher ke marking sheet me "Work" column khaali rahega |
+| 10 | `20261023120000_demo_school.sql` | `demo_datasets`, `demo_access_grants`, `institution_profile.demo_owner`, `audit_logs.demo_owner`, nayi RLS | **Demo school** ka Load button 503/`MIGRATION_MISSING` dega; status card "run migration first" bolega |
 
-> Ye nau files `supabase/dashboard_setup.sql` me bhi **fold** ho chuki hain — jo
+> Ye das files `supabase/dashboard_setup.sql` me bhi **fold** ho chuki hain — jo
 > project scratch se banaya jaye, usme ye alag se chalane ki zaroorat nahi.
 
 ## 2. Ek saath kaise chalana hai (recommended)
@@ -37,7 +38,7 @@ Do file hi kaafi hain:
    (poora, beech se nahi).
 3. **Run** dabao. ~2–5 second lagenge. End me `Success. No rows returned`.
 4. Naya query → `supabase/CHECK_PENDING_MIGRATIONS.sql` paste → **Run**.
-   Nau rows aani chahiye, har ek `OK`.
+   Das rows aani chahiye, har ek `OK`.
 5. Koi `MISSING` ho to bas step 2 dobara chala do — file **idempotent** hai
    (dobara chalane par kuch nahi tootta).
 

@@ -39,6 +39,12 @@ export const DEMO_EMAILS = new Set<string>([
 export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
   if (!user || !user.id) return false;
   if (DEMO_USER_IDS.has(user.id)) return true;
+  // The SERVER-BUILT demo school (`src/lib/demoSchool.ts`) stamps every row
+  // with a `demo_<hex>` prefix so one delete can remove exactly one account's
+  // sandbox. Those personas are demo identities in every sense: their data must
+  // not be write-through-pushed to the real backend, and their profile must not
+  // be cached as "who is signed in on this device".
+  if (user.id.startsWith('demo_')) return true;
   if (user.email && DEMO_EMAILS.has(user.email.toLowerCase().trim())) return true;
   return false;
 }

@@ -81,6 +81,7 @@ import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes'
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
+import { registerDemoSchool, createDemoLensMiddleware } from './src/server/demoSchool';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { getRoleFromId, validatePassword } from './src/lib/validate';
@@ -804,6 +805,30 @@ const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too man
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
+
+// ── Demo school ─────────────────────────────────────────────────────────────
+// `X-Demo-Lens` is honoured only after the lens middleware verifies the REAL
+// token and this account's demo access (src/server/demoSchool.ts). Routes below
+// then run as the persona, which is why nothing else in this file needs to know
+// the demo exists.
+const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 12, 'The demo is being set up. Please wait a minute and retry.');
+app.use(
+  '/api',
+  createDemoLensMiddleware(requireAppAuth, {
+    getDb: () => getSupabaseRest(),
+    isPlatformAdminEmail: (email: string) => isPlatformAdminEmail(email),
+    requireAuth: requireAppAuth,
+    limiter: demoLimiter,
+    env: (name: string) => envValue(name) || '',
+  })
+);
+registerDemoSchool(app, {
+  getDb: () => getSupabaseRest(),
+  isPlatformAdminEmail: (email: string) => isPlatformAdminEmail(email),
+  requireAuth: requireAppAuth,
+  limiter: demoLimiter,
+  env: (name: string) => envValue(name) || '',
+});
 const notificationLimiter = makeLimiter('rl:platform-notification', 60 * 1000, 40, 'Too many notification requests. Please wait a minute and retry.');
 const platformDiagnosticsLimiter = makeLimiter('rl:platform-diagnostics', 60 * 1000, 12, 'Too many diagnostics checks. Please wait a minute and retry.');
 // Direct uploads: a presign + a complete per file, so a handful per minute is

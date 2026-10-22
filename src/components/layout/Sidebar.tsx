@@ -10,6 +10,7 @@ import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
 import { isOwnerTeacher, hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS } from '../../lib/designations';
 import { Button } from '../ui/Button';
+import { DemoSchoolCard } from '../demo/DemoSchoolCard';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
 
 /**
@@ -758,6 +759,11 @@ export const Sidebar: React.FC = () => {
         {/* The real capability is server-verified; the opt-in local preview
             only reveals this UI shortcut and never grants API access. Keep its
             single entry pinned outside the scrolling nav. */}
+        {/* The demo lives here because it belongs to the ACCOUNT, not to a
+            role: whoever may load it finds the same three buttons in the same
+            place, and the card hides itself for everyone else. */}
+        <DemoSchoolCard />
+
         {(platformAdmin || platformAdminPreview) && (
           <nav aria-label="Platform administration" className="mt-2 border-t border-slate-800/70 pt-2">
             <Button

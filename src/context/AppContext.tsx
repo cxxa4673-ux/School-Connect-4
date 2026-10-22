@@ -1,3 +1,18 @@
+import {
+  clearDemoSession,
+  demoLensFor,
+  readDemoSession,
+  writeDemoSession,
+  type DemoLens,
+} from '../lib/demoSession';
+import {
+  fetchDemoPersona,
+  fetchDemoStatus,
+  removeDemoSchool as removeDemoSchoolApi,
+  seedDemoSchool,
+  type DemoDatasetSummary,
+  type DemoPersonaProfile,
+} from '../services/demoSchoolService';
 import { logger } from '../lib/logger';
 import { PreparationProvider } from './PreparationContext';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
@@ -263,6 +278,25 @@ export interface CatalogMutationResult {
   message: string;
 }
 
+/**
+ * What the UI knows about the demo school.
+ *
+ * `identity` tags the verdict with the account it was computed for, exactly
+ * like `platformAdminStatus` — a stale "yes" from the previous login must never
+ * light up the button for the next one.
+ */
+export interface DemoUiState {
+  canUseDemo: boolean;
+  dataset: DemoDatasetSummary | null;
+  /** Migration 20261023120000 has not been run on this deployment. */
+  migrationMissing: boolean;
+  activeLens: DemoLens | null;
+  loading: boolean;
+  error: string;
+  /** The person who owns the demo (the REAL account, never a persona). */
+  ownerId: string;
+}
+
 interface AppContextType {
   // Navigation & View
   currentView: AppView;
@@ -308,6 +342,25 @@ interface AppContextType {
   platformAdmin: boolean;
   /** Local-only visual preview switch; never authorizes a server action. */
   platformAdminPreview: boolean;
+  /**
+   * THE DEMO SCHOOL.
+   *
+   * `canUseDemo` and `dataset` are the server's verdicts, mirrored. `activeLens`
+   * is the persona the UI is currently wearing — the server receives it as
+   * `X-Demo-Lens` on every API call and re-verifies it there, so this flag is
+   * presentation state, never permission.
+   */
+  demo: DemoUiState;
+  /** Load (or rebuild) the demo school and enter it. */
+  loadDemoSchool: () => Promise<{ ok: boolean; message?: string }>;
+  /** Remove every demo row for this account and step back out of it. */
+  removeDemoSchool: () => Promise<{ ok: boolean; message?: string }>;
+  /** Wear a different persona of the SAME demo school. */
+  switchDemoLens: (lens: DemoLens) => Promise<{ ok: boolean; message?: string }>;
+  /** Step back into the real account, leaving the demo loaded. */
+  exitDemoLens: () => void;
+  /** Re-read the server's demo status (after sign-in, or after a failure). */
+  refreshDemoStatus: () => Promise<void>;
   /**
    * True while a signed-in shell has no Supabase session behind it, i.e. the
    * repair attempts have not succeeded yet. The UI says so honestly instead of
@@ -1124,6 +1177,214 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // — otherwise the teaching desk would stay closed (or open) until a reload.
     [currentUser]
   );
+  /* ---------------------------------------------------------------------- */
+  /* Demo school                                                             */
+  /* ---------------------------------------------------------------------- */
+
+  /**
+   * The demo is an ACCOUNT-WIDE sandbox, not a mode of the session:
+   *  - the server decides whether this account may have one (`canUseDemo`),
+   *  - the lens decides which persona the screens show,
+   *  - `realProfileRef` is who to give the app back to when the lens ends.
+   *
+   * Nothing here grants access. If `canUseDemo` is false the button is hidden
+   * AND `/api/demo/seed` answers 403 — a hidden button is not the security
+   * boundary, the server is.
+   */
+  const [demo, setDemo] = useState<DemoUiState>({
+    canUseDemo: false,
+    dataset: null,
+    migrationMissing: false,
+    activeLens: null,
+    loading: false,
+    error: '',
+    ownerId: '',
+  });
+  /** The profile to restore when the lens ends. Null while no lens is active. */
+  const realProfileRef = useRef<UserProfile | null>(null);
+  /** Read by async callbacks that must not close over a stale lens. */
+  const demoLensRef = useRef<DemoLens | null>(null);
+  demoLensRef.current = demo.activeLens;
+
+  /** The persona row → the shape every screen already reads. */
+  const personaToProfile = (persona: DemoPersonaProfile): UserProfile =>
+    ({
+      id: persona.id,
+      name: persona.name,
+      email: persona.email,
+      role: persona.role as UserRole,
+      accountType: 'institution',
+      schoolConnectId: persona.schoolConnectId,
+      avatar: persona.avatar || '',
+      targetExam: (persona.targetExam || undefined) as ExamType | undefined,
+      standardClass: persona.standardClass || undefined,
+      institutionId: persona.institutionId,
+      institutionName: persona.institutionName,
+      linkedChildIds: persona.linkedChildIds || [],
+      instituteDesignation: (persona.instituteDesignation || undefined) as InstituteDesignation | undefined,
+      notificationPrefs: persona.notificationPrefs || undefined,
+    }) as UserProfile;
+
+  const demoHomeFor = (lens: DemoLens): AppView =>
+    lens === 'admin' ? 'institution-portal' : lens === 'teacher' ? 'teacher-portal' : lens === 'parent' ? 'parent-mirror' : 'dashboard';
+
+  /**
+   * Wear a lens. `ownerId` is the REAL account id, captured before the swap —
+   * the demo session is stored against it so it can never follow a different
+   * login into their screens.
+   */
+  const enterDemoLens = useCallback(
+    async (lens: DemoLens, ownerId: string): Promise<{ ok: boolean; message?: string }> => {
+      const result = await fetchDemoPersona(lens);
+      if (!result.ok) {
+        // The dataset is gone (removed in another tab, or the migration was
+        // rolled back). Do not leave a lens pointing at nothing.
+        if (result.code === 'DEMO_NOT_SEEDED' || result.code === 'DEMO_PERSONA_MISSING') {
+          clearDemoSession();
+          setDemo((prev) => ({ ...prev, activeLens: null, dataset: null, error: result.message }));
+        }
+        return { ok: false, message: result.message };
+      }
+      const profile = personaToProfile(result.profile);
+      setCurrentUser((previous) => {
+        if (!realProfileRef.current) realProfileRef.current = previous;
+        return profile;
+      });
+      writeDemoSession({
+        lens,
+        ownerId,
+        institutionCode: result.profile.institutionId,
+        schoolName: result.profile.institutionName,
+        personaId: result.profile.id,
+      });
+      setDemo((prev) => ({ ...prev, activeLens: lens, ownerId, error: '' }));
+      // The role guard in `setCurrentView` reads the PREVIOUS profile, so a
+      // persona switch navigates with the raw setter + the same URL sync the
+      // guard would have done.
+      const home = demoHomeFor(lens);
+      setCurrentViewState(home);
+      syncViewToUrl(home, { replace: true });
+      return { ok: true };
+    },
+    // `personaToProfile`/`demoHomeFor` are pure; the setters are stable.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  /** Ask the server what this account may do. Silent: a failure is not an error. */
+  const refreshDemoStatus = useCallback(async () => {
+    if (!isAuthenticated) {
+      setDemo((prev) => (prev.canUseDemo ? { ...prev, canUseDemo: false, dataset: null } : prev));
+      return;
+    }
+    const ownerId = realProfileRef.current?.id || currentUser?.id || '';
+    if (!ownerId) return;
+    const status = await fetchDemoStatus();
+    setDemo((prev) => ({
+      ...prev,
+      ownerId,
+      canUseDemo: status.canUseDemo && !status.migrationMissing,
+      dataset: status.dataset,
+      migrationMissing: Boolean(status.migrationMissing),
+    }));
+  }, [isAuthenticated, currentUser?.id]);
+
+  /**
+   * Boot: a stored lens belongs to this account, so resume it. This is what
+   * makes a reload land back inside the school instead of showing the persona's
+   * old screens with the real account's data.
+   */
+  useEffect(() => {
+    if (!isAuthenticated || demo.activeLens || !currentUser?.id) return;
+    const stored = readDemoSession();
+    if (!stored || stored.ownerId !== currentUser.id) return;
+    void enterDemoLens(stored.lens, currentUser.id);
+  }, [isAuthenticated, currentUser?.id, demo.activeLens, enterDemoLens]);
+
+  /** Sign-in / sign-out / account switch → re-ask. */
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    if (demo.activeLens) return; // already inside; owner is pinned
+    void refreshDemoStatus();
+    // `currentUser.id` changes on sign-in, which is exactly when to re-ask.
+  }, [isAuthenticated, currentUser?.id, demo.activeLens, refreshDemoStatus]);
+
+  const loadDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
+    const ownerId = realProfileRef.current?.id || currentUser?.id || '';
+    if (!ownerId) return { ok: false, message: 'Sign in first.' };
+    setDemo((prev) => ({ ...prev, loading: true, error: '' }));
+    const seeded = await seedDemoSchool();
+    if (!seeded.ok) {
+      setDemo((prev) => ({ ...prev, loading: false, error: seeded.message }));
+      return { ok: false, message: seeded.message };
+    }
+    setDemo((prev) => ({
+      ...prev,
+      loading: false,
+      dataset: {
+        id: seeded.result.datasetId,
+        institutionCode: seeded.result.institutionCode,
+        schoolName: seeded.result.schoolName,
+        counts: seeded.result.planned || seeded.result.counts,
+        failures: seeded.result.failures,
+        createdAt: new Date().toISOString(),
+      },
+    }));
+    const entered = await enterDemoLens('admin', ownerId);
+    if (!entered.ok) {
+      setDemo((prev) => ({ ...prev, loading: false, error: entered.message || 'The demo loaded but could not be opened.' }));
+      return entered;
+    }
+    return { ok: true };
+  }, [currentUser?.id, enterDemoLens]);
+
+  const exitDemoLens = useCallback(() => {
+    const real = realProfileRef.current;
+    realProfileRef.current = null;
+    clearDemoSession();
+    setDemo((prev) => ({ ...prev, activeLens: null }));
+    if (real) {
+      setCurrentUser(real);
+      setCurrentViewState(ROLE_HOME[real.role] || 'dashboard');
+    }
+  }, []);
+
+  const switchDemoLens = useCallback(
+    async (lens: DemoLens): Promise<{ ok: boolean; message?: string }> => {
+      if (demoLensRef.current === lens) return { ok: true };
+      const ownerId = realProfileRef.current?.id || currentUser?.id || '';
+      if (!ownerId) return { ok: false, message: 'The demo is not loaded.' };
+      if (!realProfileRef.current) {
+        // Switching lenses before entering one: this IS the entry.
+        return enterDemoLens(lens, ownerId);
+      }
+      return enterDemoLens(lens, ownerId);
+    },
+    [currentUser?.id, enterDemoLens]
+  );
+
+  const removeDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
+    setDemo((prev) => ({ ...prev, loading: true, error: '' }));
+    const result = await removeDemoSchoolApi();
+    if (realProfileRef.current) {
+      const real = realProfileRef.current;
+      realProfileRef.current = null;
+      clearDemoSession();
+      setDemo((prev) => ({ ...prev, activeLens: null }));
+      setCurrentUser(real);
+      setCurrentViewState(ROLE_HOME[real.role] || 'dashboard');
+    } else {
+      clearDemoSession();
+      setDemo((prev) => ({ ...prev, activeLens: null }));
+    }
+    if (!result.ok) {
+      setDemo((prev) => ({ ...prev, loading: false, error: result.message, dataset: prev.dataset }));
+      return { ok: false, message: result.message };
+    }
+    setDemo((prev) => ({ ...prev, loading: false, dataset: null, error: '' }));
+    return { ok: true };
+  }, []);
+
   // QA-STU-11 (2026-09-14 student sweep): the exam a student is working towards
   // used to live in the device-wide `sc_currentExam`, so whoever signed in next
   // on a shared lab machine was quietly answering for the previous student's
@@ -1934,7 +2195,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [currentUser.id, currentUser.role, currentUser.accountType]);
 
   // Sync to local storage (user-scoped for real users, shared keys for demo testing)
-  useEffect(() => saveLocal('currentUser', currentUser), [currentUser]);
+  useEffect(() => {
+    // A demo persona is a VIEW of a sandbox, never "who is signed in here".
+    // Caching it would make the next reload boot into a fake identity for a
+    // moment before the real session is restored (and, worse, onto a shared
+    // lab machine the next visitor would see that persona first).
+    if (isDemoUser(currentUser)) return;
+    saveLocal('currentUser', currentUser);
+  }, [currentUser]);
   // QA-STU-10 (2026-09-14 student sweep): `notificationService` scopes its two
   // keys (`sc_notification_prefs`, `sc_notifications_fired`) by whatever id is
   // set here — prefs were device-global, so one student's muting and their
@@ -8715,6 +8983,12 @@ id: uniqueLocalId('msg_ai'),
         sessionBacking,
         platformAdmin,
         platformAdminPreview,
+        demo,
+        loadDemoSchool,
+        removeDemoSchool,
+        switchDemoLens,
+        exitDemoLens,
+        refreshDemoStatus,
         isSessionDegraded,
         retrySessionUpgrade,
         registerAccount,

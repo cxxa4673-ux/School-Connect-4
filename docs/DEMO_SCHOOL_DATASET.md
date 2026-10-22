@@ -4,7 +4,13 @@ Plan: `docs/DEMO_SCHOOL_PLAN.md`. Ye document sirf **data** ka spec hai — kitn
 kis tarah ka. Target: demo kholte hi **har screen, har tab, har badge** par asli jaisa data
 ho — khaali state kahin na dikhe.
 
-Scale: **200 students · 10 sections · 20 staff · 150 parents · ~15,600 rows · 0 uploaded files.**
+Scale (jo code aaj banata hai — `src/lib/demoSchool.ts`, tests me pinned):
+**195 students · 13 sections · 24 staff (22 teachers) · 130 parents · ~4,975 rows · 0 uploaded files.**
+
+> Purana plan 200 students / 10 sections ka tha. Jab classes **6–12** kar diye
+> gaye (har class ka apna section), numbers badle — ye table ab code se match
+> karta hai, plan se nahi. Counts `src/lib/__tests__/demoSchool.test.ts` me
+> verify hote hain, isliye doc dobara drift nahi kar sakta.
 
 ---
 
@@ -12,12 +18,15 @@ Scale: **200 students · 10 sections · 20 staff · 150 parents · ~15,600 rows 
 
 | Class | Sections | Students | Stream |
 |---|---|---|---|
-| 9 | 9-A, 9-B | 20 + 20 | general |
-| 10 | 10-A, 10-B | 20 + 20 | general (board year) |
-| 11 | 11-A, 11-B, 11-C | 20 + 20 + 20 | PCM · PCB · Commerce |
-| 12 | 12-A, 12-B, 12-C | 20 + 20 + 20 | PCM · PCB · Commerce |
+| 6 | 6-A | 15 | general |
+| 7 | 7-A | 15 | general |
+| 8 | 8-A | 15 | general |
+| 9 | 9-A, 9-B | 15 + 15 | general |
+| 10 | 10-A, 10-B | 15 + 15 | general (board year) |
+| 11 | 11-A, 11-B, 11-C | 15 × 3 | PCM · PCB · Commerce |
+| 12 | 12-A, 12-B, 12-C | 15 × 3 | PCM · PCB · Commerce |
 
-- Batch row: `{ id: 'demo_x_b_9a', name: '9-A', standardClass: 'Class 9', teacherName: <class teacher>, studentCount: 20, schedule: 'Mon–Sat · 8:00–2:10' }`
+- Batch row: `{ id: 'demo_x_b_6a', name: '6-A', standardClass: 'Class 6', teacherName: <class teacher>, studentCount: 15, schedule: 'Mon–Sat · 8:00–2:10' }`
 - `targetExam`: 10 → `CBSE`, 11/12 → `CBSE · JEE` / `CBSE · NEET` / `CBSE · CUET`
 - Institution: `<aapke school ka naam> (Demo)`, type `school`, `listing_status: 'off'`,
   about/facilities/results bhari hui (public directory me kabhi nahi).
@@ -117,17 +126,17 @@ campus skin hai — VP aur coordinator ke `permissions` kam (C1–C4), jaisa asl
 
 | Tab | Kya dikhega | Rows |
 |---|---|---|
-| Overview | 10 batches, 200 students, 20 staff, aaj 4 teachers absent, 6 join requests, 91% attendance | computed |
-| Students | 200 enrolled, section-wise, 4 "new this month" | 200 |
-| Faculty | 20 staff, subject-wise, 3 non-teaching | 20 |
-| Batches | 10 sections, seats, class teacher | 10 |
-| Tests | 14 papers, 600 attempts, ranks, topper list | 614 |
-| Attendance | 20 days × 200 students, section filter | 4,000 |
-| Timetable | 10 sections × 6 days × 8 periods, clash-free | 480 |
+| Overview | 13 batches, 195 students, 24 staff, 91% attendance | computed |
+| Students | 195 enrolled, section-wise | 195 |
+| Faculty | 24 staff, subject-wise, 2 non-teaching (principal + VP) | 24 |
+| Batches | 13 sections, seats, class teacher | 13 |
+| Tests | 8 published papers, 3 attempts for the demo student | 11 |
+| Attendance | 15 school days × 195 students (Sundays excluded) | 2,925 |
+| Timetable | 13 sections × 34 periods/week (Mon–Fri 6, Sat 4), clash-free | 442 |
 | Public profile | about, facilities, results, 3 gallery captions (koi photo upload nahi) | 1 |
-| Join requests | 6: 3 pending, 2 approved, 1 rejected (reasons ke saath) | 6 |
-| Settings | exams/classes, 10 sections | — |
-| Audit | 40 actions: add_student, move_student, add_teacher, publish_test… | 40 |
+| Join requests | khaali list — demo visitor koi request nahi bhejta, isliye fake requests nahi | 0 |
+| Settings | exams/classes, 13 sections | — |
+| Audit | 8 actions: add_student, add_teacher, create_batch, publish_test, move_student, reject_join_request | 8 |
 
 ---
 

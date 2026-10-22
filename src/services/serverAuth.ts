@@ -31,6 +31,7 @@
  */
 
 import { logger } from '../lib/logger';
+import { demoHeaders } from '../lib/demoSession';
 import {
   ensureServerToken,
   getServerTokenSync,
@@ -179,6 +180,11 @@ export async function authorizedFetch(
   }
   const token = await getAccessToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);
+  // DEMO LENS. Present only while this browser is inside a loaded demo school.
+  // The server verifies the token above FIRST and then checks that this account
+  // really owns a demo — the header can never add access on its own.
+  const demo = demoHeaders();
+  for (const [name, value] of Object.entries(demo)) headers.set(name, value);
 
   let res: Response;
   try {
