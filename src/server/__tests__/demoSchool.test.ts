@@ -13,6 +13,7 @@ import {
   profileRow,
   registerDemoSchool,
   seedDemoDataset,
+  seedDemoStep,
 } from '../demoSchool';
 import { buildDemoSchool } from '../../lib/demoSchool';
 
@@ -88,14 +89,26 @@ function fakeDb(seed: Record<string, Record<string, unknown>[]> = {}) {
         payload = Array.isArray(input) ? input : [input];
         mode = 'write';
         written.push({ table, rows: payload });
-        return Promise.resolve({ data: null, error: { message: `table ${table} missing` } });
+        // Persist like a real database: the seed reads its own ledger back now.
+        seed[table] = [...(seed[table] || []), ...payload];
+        return Promise.resolve({ data: null, error: null });
       },
       upsert: (input: any, options?: { onConflict?: string }) => {
         payload = Array.isArray(input) ? input : [input];
         conflict = options?.onConflict;
         mode = 'write';
         written.push({ table, rows: payload, conflict });
+        const byId = new Map((seed[table] || []).map((row) => [String(row.id), row]));
+        for (const row of payload) byId.set(String(row.id), row);
+        seed[table] = [...byId.values()];
         return Promise.resolve({ data: null, error: null });
+      },
+      update: (patch: Record<string, unknown>) => {
+        seed[table] = (seed[table] || []).map((row) =>
+          filters.every((filter) => row[filter.column] === filter.value) ? { ...row, ...patch } : row
+        );
+        mode = 'write';
+        return builder;
       },
       delete: () => {
         mode = 'delete';
@@ -136,7 +149,7 @@ function fakeDb(seed: Record<string, Record<string, unknown>[]> = {}) {
     return builder;
   };
 
-  return { db: { from } as any, written, deleted, fromCalls: () => calls };
+  return { db: { from } as any, written, deleted, seed, fromCalls: () => calls };
 }
 
 const envWith = (values: Record<string, string>) => (name: string) => values[name] || '';
@@ -549,20 +562,25 @@ describe('the seed fits inside the request budget', () => {
     expect(all).toHaveLength(12);
   });
 
-  it('issues a first load in a bounded number of round trips', async () => {
+  it('keeps every SINGLE step small — that is what a deadline can cut', async () => {
     const { db, fromCalls } = fakeDb();
-    await seedDemoDataset(db, 'owner-rt', '');
-    // Sequential was ~49. Waves keep it near 30 even with per-chunk inserts.
-    expect(fromCalls()).toBeLessThan(40);
+    // One step of the chain (the biggest one, the register) is what a request
+    // has to finish. The chain itself is allowed to be many requests; a single
+    // request may not be.
+    await seedDemoStep(db, 'owner-rt', '', 'prepare');
+    const before = fromCalls();
+    // The register is the biggest stage in the chain: 2,925 rows.
+    await seedDemoStep(db, 'owner-rt', '', 'attendance');
+    expect(fromCalls() - before).toBeLessThan(8);
   });
 
   it('a completed school is answered from the ledger, not rebuilt', async () => {
     const first = fakeDb();
     await seedDemoDataset(first.db, 'owner-twice', 'Test School');
-    const ledger = first.written
-      .filter((entry) => entry.table === 'demo_datasets')
-      .flatMap((entry) => entry.rows)[0];
+    // The PERSISTED ledger row (prepare writes it, `finish` marks it ready).
+    const ledger = (first.seed.demo_datasets || [])[0];
     expect(ledger).toBeTruthy();
+    expect((ledger as { stages?: Record<string, number> }).stages?.ready).toBe(1);
 
     const second = fakeDb({ demo_datasets: [ledger as Record<string, unknown>] });
     const result = await seedDemoDataset(second.db, 'owner-twice', 'Test School');
@@ -589,5 +607,64 @@ describe('the seed fits inside the request budget', () => {
     expect(result.reused).toBeFalsy();
     // It rebuilt: the previous attempt's rows were cleared first.
     expect(fake.deleted.length).toBeGreaterThan(0);
+  });
+});
+
+describe('POST /api/demo/seed/step', () => {
+  it('refuses a step name it does not know', async () => {
+    const { app, routes } = fakeApp();
+    const { db } = fakeDb();
+    registerDemoSchool(app, {
+      getDb: () => db,
+      isPlatformAdminEmail: () => false,
+      requireAuth: passAuth,
+      limiter: ((_req: any, _res: any, next: any) => next()) as any,
+      env: envWith({ DEMO_ACCESS_EMAILS: 'owner@example.com' }),
+    });
+    const handler = routes.get('POST /api/demo/seed/step')!;
+    const { res, out } = fakeRes();
+    await handler({ user: { id: 'real-user', email: 'owner@example.com' }, body: { stage: 'nope' }, headers: {} }, res);
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('UNKNOWN_STAGE');
+  });
+
+  it('refuses an account without demo access', async () => {
+    const { app, routes } = fakeApp();
+    const { db } = fakeDb();
+    registerDemoSchool(app, {
+      getDb: () => db,
+      isPlatformAdminEmail: () => false,
+      requireAuth: passAuth,
+      limiter: ((_req: any, _res: any, next: any) => next()) as any,
+      env: envWith({}),
+    });
+    const handler = routes.get('POST /api/demo/seed/step')!;
+    const { res, out } = fakeRes();
+    await handler(
+      { user: { id: 'real-user', email: 'owner@example.com' }, body: { stage: 'profiles' }, headers: {} },
+      res
+    );
+    expect(out.status).toBe(403);
+    expect(out.body.code).toBe('DEMO_NOT_ALLOWED');
+  });
+
+  it('answers 409 when the school has no ledger yet', async () => {
+    const { app, routes } = fakeApp();
+    const { db } = fakeDb();
+    registerDemoSchool(app, {
+      getDb: () => db,
+      isPlatformAdminEmail: () => false,
+      requireAuth: passAuth,
+      limiter: ((_req: any, _res: any, next: any) => next()) as any,
+      env: envWith({ DEMO_ACCESS_EMAILS: 'owner@example.com' }),
+    });
+    const handler = routes.get('POST /api/demo/seed/step')!;
+    const { res, out } = fakeRes();
+    await handler(
+      { user: { id: 'real-user', email: 'owner@example.com' }, body: { stage: 'profiles' }, headers: {} },
+      res
+    );
+    expect(out.status).toBe(409);
+    expect(out.body.code).toBe('DEMO_NOT_SEEDED');
   });
 });

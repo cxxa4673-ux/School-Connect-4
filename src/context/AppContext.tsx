@@ -9,8 +9,9 @@ import {
 import {
   fetchDemoPersona,
   fetchDemoStatus,
+  fetchSeedProgress,
   removeDemoSchool as removeDemoSchoolApi,
-  seedDemoSchool,
+  runDemoSeed,
   type DemoDatasetSummary,
   type DemoPersonaProfile,
 } from '../services/demoSchoolService';
@@ -294,6 +295,8 @@ export interface DemoUiState {
   activeLens: DemoLens | null;
   loading: boolean;
   error: string;
+  /** "8/14 · attendance" while the step chain runs. Empty when idle. */
+  progress: string;
   /** The person who owns the demo (the REAL account, never a persona). */
   ownerId: string;
   /** Their email — the identity the platform-admin verdict belongs to. */
@@ -1107,6 +1110,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     activeLens: null,
     loading: false,
     error: '',
+    progress: '',
     ownerId: '',
     ownerEmail: '',
   });
@@ -1342,35 +1346,56 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const loadDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
     const ownerId = realProfileRef.current?.id || currentUser?.id || '';
     if (!ownerId) return { ok: false, message: 'Sign in first.' };
-    setDemo((prev) => ({ ...prev, loading: true, error: '' }));
-    const seeded = await seedDemoSchool();
-    if (!seeded.ok) {
+    setDemo((prev) => ({ ...prev, loading: true, error: '', progress: '' }));
+
+    /**
+     * STEP CHAIN, not one big request.
+     *
+     * A demo is ~5,000 rows; asking for all of it in one serverless call is what
+     * produced "Request took too long" twice. `runDemoSeed` walks 14 small
+     * steps, skips whatever the ledger already holds (so a retry after a dropped
+     * connection resumes), and reports progress as it goes.
+     */
+    const progress = await fetchSeedProgress();
+    // A complete school is not rebuilt: `prepare` would delete 5,000 rows and
+    // write them again for nothing. Only an unfinished one is resumed.
+    const run = progress.ready
+      ? { ok: true as const, failures: [] as Array<{ stage: string; message: string }> }
+      : await runDemoSeed({
+          skip: progress.stages,
+          onProgress: (done, total, stage) =>
+            setDemo((prev) => ({ ...prev, progress: `${done}/${total} · ${stage}` })),
+        });
+    if (!run.ok) {
       setDemo((prev) => ({
         ...prev,
         loading: false,
-        error: seeded.message,
-        // A missing migration must stay visible after the click; otherwise the
-        // card falls back to a plain "Load demo school" and the user is left
-        // pressing a button that can never work.
-        migrationMissing: prev.migrationMissing || Boolean(seeded.migrationMissing),
+        progress: '',
+        error: run.message || 'The demo school could not be created.',
+        migrationMissing: prev.migrationMissing || Boolean(run.migrationMissing),
       }));
-      return { ok: false, message: seeded.message };
+      return { ok: false, message: run.message };
     }
+
+    // The chain recorded 12 stages; the shape the card needs is the same as
+    // before, so keep building it from the server's own numbers.
+    const status = await fetchDemoStatus();
     setDemo((prev) => ({
       ...prev,
       loading: false,
-      dataset: {
-        id: seeded.result.datasetId,
-        institutionCode: seeded.result.institutionCode,
-        schoolName: seeded.result.schoolName,
-        counts: seeded.result.planned || seeded.result.counts,
-        failures: seeded.result.failures,
-        createdAt: new Date().toISOString(),
-      },
+      progress: '',
+      dataset: status.dataset
+        ? { ...status.dataset, failures: run.failures.length ? run.failures : status.dataset.failures }
+        : prev.dataset,
     }));
+
     const entered = await enterDemoLens('admin', ownerId, realProfileRef.current?.email || currentUser?.email || '');
     if (!entered.ok) {
-      setDemo((prev) => ({ ...prev, loading: false, error: entered.message || 'The demo loaded but could not be opened.' }));
+      setDemo((prev) => ({
+        ...prev,
+        loading: false,
+        error: entered.message || 'The demo loaded but could not be opened.',
+      }));
       return entered;
     }
     return { ok: true };
@@ -1387,6 +1412,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   }, []);
 
+  /**
+   * Wear a lens — and REPAIR the school if the persona is not there yet.
+   *
+   * The report was "koi bhi profile par click kar raha hoon, kuch nahi ho raha".
+   * That is what a half-built demo looks like: the ledger exists (so the card and
+   * the lens buttons render) but `profiles` never landed, so every click answered
+   * 409 DEMO_PERSONA_MISSING and nothing moved. A click now finishes the job:
+   * it resumes the step chain from the ledger and then tries the lens again.
+   */
   const switchDemoLens = useCallback(
     async (lens: DemoLens): Promise<{ ok: boolean; message?: string }> => {
       if (demoLensRef.current === lens) return { ok: true };
@@ -1395,7 +1429,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // `realProfileRef` holds the real profile once a lens is active; before
       // that, the current user IS the real account.
       const ownerEmail = realProfileRef.current?.email || currentUser?.email || '';
-      return enterDemoLens(lens, ownerId, ownerEmail);
+      const first = await enterDemoLens(lens, ownerId, ownerEmail);
+      if (first.ok) return first;
+
+      // One self-repair pass, then one retry. Nothing else the user could do.
+      setDemo((prev) => ({ ...prev, loading: true, progress: 'Finishing the demo school…' }));
+      try {
+        const resume = await fetchSeedProgress();
+        const run = resume.ready
+          ? { ok: true as const, failures: [] as Array<{ stage: string; message: string }> }
+          : await runDemoSeed({
+              skip: resume.stages,
+              onProgress: (done, total, stage) =>
+                setDemo((prev) => ({ ...prev, progress: `${done}/${total} · ${stage}` })),
+            });
+        if (!run.ok) {
+          setDemo((prev) => ({ ...prev, loading: false, progress: '', error: run.message || first.message || '' }));
+          return { ok: false, message: run.message || first.message };
+        }
+        const retry = await enterDemoLens(lens, ownerId, ownerEmail);
+        setDemo((prev) => ({ ...prev, loading: false, progress: '', error: retry.ok ? '' : retry.message || '' }));
+        return retry;
+      } catch (err) {
+        setDemo((prev) => ({
+          ...prev,
+          loading: false,
+          progress: '',
+          error: (err as Error)?.message || 'Could not finish the demo school.',
+        }));
+        return { ok: false, message: first.message };
+      }
     },
     [currentUser?.id, enterDemoLens]
   );
