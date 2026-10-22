@@ -62,6 +62,34 @@ export interface DemoDeps {
 /* Access                                                                      */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * True when the error means "this object is not deployed yet".
+ *
+ * THE BUG THIS FIXES: every guard here used to test only `does not exist`.
+ * PostgREST does not answer that for a missing TABLE — it answers
+ *   205 / PGRST205: Could not find the table 'public.demo_datasets' in the schema cache
+ * (a missing COLUMN is 204 / PGRST204). The pattern never matched, so
+ * `/api/demo/status` reported `canUseDemo: true` with no `migrationMissing`
+ * flag on a database that had not run the demo migration — the sidebar showed a
+ * "Load demo school" button that could not possibly work, and clicking it wrote
+ * thousands of demo rows into `profiles`/`tests`/… before failing at the ledger
+ * (which is the only row that could have removed them again).
+ *
+ * One helper, four shapes, used everywhere in this module so a future route
+ * cannot reintroduce the weaker test.
+ */
+export function isMissingSchemaObject(error: unknown): boolean {
+  const src = (error || {}) as { code?: unknown; message?: unknown };
+  const code = String(src.code || '');
+  // PostgREST: 205 = unknown table, 204 = unknown column. Postgres: 42P01 =
+  // undefined_table, 42703 = undefined_column.
+  if (/^PGRST20[45]$/.test(code) || code === '42P01' || code === '42703') return true;
+  const message = String(src.message || error || '');
+  return /does not exist|could not find the table|could not find the .{0,40}column|schema cache|relation .{0,60} not found|function .{0,60} not found/i.test(
+    message
+  );
+}
+
 /** Lowercase, trimmed, sorted, de-duplicated email list from a comma/space list. */
 export function parseEmailList(raw: string): string[] {
   return Array.from(
@@ -116,7 +144,7 @@ export async function hasDemoAccess(
   if (error) {
     // A deployment without the migration is not a broken feature: env access
     // still works, which is the documented minimum.
-    if (/does not exist|relation .* does not exist/i.test(String(error.message))) return false;
+    if (isMissingSchemaObject(error)) return false;
     throw error;
   }
   return Boolean(data);
@@ -211,7 +239,8 @@ async function deleteByPrefix(
 ): Promise<number> {
   const { data, error } = await db.from(table).delete().like(column, `${prefix}_%`).select('id');
   if (error) {
-    if (/does not exist/i.test(String(error.message))) return 0;
+    // A table this deployment has not created yet cannot hold demo rows.
+    if (isMissingSchemaObject(error)) return 0;
     throw error;
   }
   return Array.isArray(data) ? data.length : 0;
@@ -287,6 +316,69 @@ export interface SeedResult {
   school: DemoBuiltSchool;
 }
 
+/**
+ * Can this database hold a demo at all?
+ *
+ * Runs BEFORE a single row is written. The ledger table is the only record that
+ * makes a demo removable, and `institution_profile.demo_owner` (plus the
+ * `audit_logs` column) is how the campus console reads the school back — so a
+ * deployment missing either cannot host a demo, no matter how many stages would
+ * otherwise succeed.
+ *
+ * Without this check the seed wrote ~5,000 rows into `profiles`, `tests`,
+ * `test_attempts`, `chat_channels`… and only THEN failed at the ledger, leaving
+ * rows that nothing could ever find or delete. "Load demo school" then looked
+ * broken forever, which is exactly what the owner reported.
+ */
+export async function demoStorageReady(
+  db: SupabaseClient
+): Promise<{ ok: true } | { ok: false; message: string }> {
+  const probe = async (table: string, column: string) => {
+    try {
+      const { error } = await db.from(table).select(column).limit(1);
+      return error || null;
+    } catch (err) {
+      return err as { code?: string; message?: string };
+    }
+  };
+  const ledger = await probe(TABLE.datasets, 'id');
+  if (ledger && isMissingSchemaObject(ledger)) {
+    return {
+      ok: false,
+      message:
+        'Run supabase/RUN_PENDING_MIGRATIONS.sql first (it includes 20261023120000_demo_school) — without it the demo cannot be saved or removed.',
+    };
+  }
+  const ownerColumn = await probe('institution_profile', 'demo_owner');
+  if (ownerColumn && isMissingSchemaObject(ownerColumn)) {
+    return {
+      ok: false,
+      message:
+        'Run supabase/RUN_PENDING_MIGRATIONS.sql first — 20261023120000_demo_school adds the demo_owner column the campus console reads.',
+    };
+  }
+  // Two columns on `profiles` are older than the demo migration but newer than
+  // the base schema: a deployment that skipped them cannot save a single staff
+  // row, and the old code reported only "0 people" after writing everything else.
+  const designation = await probe('profiles', 'institute_designation');
+  if (designation && isMissingSchemaObject(designation)) {
+    return {
+      ok: false,
+      message:
+        'profiles.institute_designation is missing. Run supabase/dashboard_setup.sql (or migration 20261015090000_institute_designation).',
+    };
+  }
+  const prefs = await probe('profiles', 'notification_prefs');
+  if (prefs && isMissingSchemaObject(prefs)) {
+    return {
+      ok: false,
+      message:
+        'profiles.notification_prefs is missing. Run supabase/dashboard_setup.sql (or migration 20260912100001_parent_link_and_missing_columns).',
+    };
+  }
+  return { ok: true };
+}
+
 /** Build and write the whole school. A failed stage is recorded, never fatal. */
 export async function seedDemoDataset(
   db: SupabaseClient,
@@ -295,6 +387,18 @@ export async function seedDemoDataset(
 ): Promise<SeedResult> {
   const school = buildDemoSchool({ ownerId, schoolName, today: dateInAppZone() });
   const datasetId = school.datasetId;
+
+  // Nothing may be written until we know the demo can be recorded and removed.
+  const ready = await demoStorageReady(db);
+  if (!ready.ok) {
+    return {
+      datasetId,
+      counts: school.counts,
+      stages: {},
+      failures: [{ stage: 'ledger', message: ready.message }],
+      school,
+    };
+  }
 
   // Start from a clean slate so a retry after a half-failure cannot duplicate.
   await removeDemoDataset(db, datasetId, ownerId);
@@ -360,6 +464,17 @@ export async function seedDemoDataset(
     // and still return, so the caller can show the honest message instead of a
     // generic 500 that hides which migration is missing.
     failures.push({ stage: 'ledger', message: String(ledgerError.message).slice(0, 300) });
+    // ROLL BACK what just landed. The ledger is the only thing that can find
+    // these rows again, so leaving them would be permanent garbage in the
+    // account's own tables (the message promises nothing was half-written).
+    try {
+      await removeDemoDataset(db, datasetId, ownerId);
+    } catch (err) {
+      failures.push({
+        stage: 'rollback',
+        message: String((err as Error)?.message || err).slice(0, 300),
+      });
+    }
   }
 
   return { datasetId, counts: school.counts, stages: done, failures, school };
@@ -521,7 +636,7 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
         .select('id,institution_id,school_name,counts,failures,created_at')
         .eq('owner_id', id)
         .maybeSingle();
-      if (error && /does not exist/i.test(String(error.message))) {
+      if (error && isMissingSchemaObject(error)) {
         // The migration has not been run: access may be configured, but there is
         // nowhere to write. Say so instead of pretending the button works.
         return res.json({ ok: true, configured: false, canUseDemo: allowed, dataset: null, migrationMissing: true });
@@ -564,7 +679,30 @@ export function registerDemoSchool(app: Express, deps: DemoDeps): void {
         return res.status(503).json({
           ok: false,
           code: 'MIGRATION_MISSING',
-          message: 'Run migration 20261023120000_demo_school first — the demo cannot be saved without it.',
+          // The flag lets the card switch to its "run the migrations" state
+          // instead of leaving a button that can never succeed.
+          migrationMissing: true,
+          message:
+            result.failures.find((failure) => failure.stage === 'ledger')?.message ||
+            'Run supabase/RUN_PENDING_MIGRATIONS.sql first — the demo cannot be saved without it.',
+          failures: result.failures,
+        });
+      }
+      // Personas ARE the school: without them no lens can open, so a half-seed
+      // is worse than none. Undo it and name the column/migration at fault
+      // instead of returning a cheerful 200 that leads to a dead card.
+      const personaFailure = result.failures.find((failure) => failure.stage === 'profiles');
+      if (personaFailure) {
+        try {
+          await removeDemoDataset(db, result.datasetId, String(id));
+        } catch {
+          /* the delete pass reports its own failures below */
+        }
+        return res.status(503).json({
+          ok: false,
+          code: 'SEED_SCHEMA_MISMATCH',
+          migrationMissing: isMissingSchemaObject(personaFailure),
+          message: `The school's people could not be saved, so nothing was kept. ${personaFailure.message}`.slice(0, 500),
           failures: result.failures,
         });
       }

@@ -96,7 +96,10 @@ export const DemoSchoolCard: React.FC = () => {
       {demo.migrationMissing && (
         <p className="mt-2 flex items-start gap-1.5 text-xs leading-snug text-amber-200">
           <TriangleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-          Run migration 20261023120000_demo_school first.
+          <span>
+            Database setup pending. Run <code className="font-mono">supabase/RUN_PENDING_MIGRATIONS.sql</code> (it
+            includes migration 20261023120000_demo_school), then retry.
+          </span>
         </p>
       )}
 
@@ -112,7 +115,12 @@ export const DemoSchoolCard: React.FC = () => {
       {demo.dataset && demo.dataset.failures?.length > 0 && (
         <p className="mt-2 flex items-start gap-1.5 text-xs leading-snug text-amber-200">
           <TriangleAlert className="mt-0.5 h-3 w-3 shrink-0" aria-hidden="true" />
-          {demo.dataset.failures.length} part(s) did not load — reload to retry.
+          <span>
+            {/* Naming the stage is the difference between "kuch toot gaya" and
+                "the register did not load". */}
+            {demo.dataset.failures.map((failure) => failure.stage).slice(0, 4).join(', ')} did not load — Remove
+            and retry.
+          </span>
         </p>
       )}
 
@@ -144,7 +152,11 @@ export const DemoSchoolCard: React.FC = () => {
       <div className="mt-2 flex gap-1.5">
         {!demo.dataset ? (
           <Button variant="primary" fullWidth onClick={() => void onLoad()} loading={loading} disabled={loading}>
-            {loading ? 'Building the school…' : 'Load demo school'}
+            {loading
+              ? 'Building the school…'
+              : demo.migrationMissing
+                ? 'Retry after the setup'
+                : 'Load demo school'}
           </Button>
         ) : (
           <>

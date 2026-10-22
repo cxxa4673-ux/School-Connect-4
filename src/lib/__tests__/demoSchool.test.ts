@@ -3,10 +3,12 @@ import {
   buildDemoSchool,
   DEMO_SECTIONS,
   DEMO_STAFF,
+  designationForDb,
   hashSeed,
   prng,
   recentSchoolDays,
 } from '../demoSchool';
+import { INSTITUTE_DESIGNATIONS } from '../designations';
 
 /**
  * The demo school is the first thing a buyer sees, so every claim the card
@@ -275,6 +277,61 @@ describe('deterministic randomness', () => {
       expect(value).toBe(b());
       expect(value).toBeGreaterThanOrEqual(0);
       expect(value).toBeLessThan(1);
+    }
+  });
+});
+
+/**
+ * THE REGRESSION THAT BROKE THE BUTTON.
+ *
+ * `profiles.institute_designation` has a CHECK constraint listing six values.
+ * The demo wrote payroll titles (`vice_principal`, `pgt`, `tgt`) straight into
+ * it, so Postgres rejected the whole `profiles` insert (23514), no persona
+ * existed, `/api/demo/persona` answered 409 and the sidebar button appeared to
+ * do nothing at all. These two tests are the guard.
+ */
+describe('buildDemoSchool — designations the database will accept', () => {
+  it('maps every demo title onto one of the six allowed designations', () => {
+    for (const person of DEMO_STAFF) {
+      expect(INSTITUTE_DESIGNATIONS).toContain(designationForDb(person.designation));
+    }
+    expect(designationForDb('vice_principal')).toBe('principal');
+    expect(designationForDb('pgt')).toBe('teacher');
+    expect(designationForDb('tgt')).toBe('teacher');
+    expect(designationForDb(undefined)).toBe('teacher');
+    expect(designationForDb('SOMETHING-ELSE')).toBe('teacher');
+  });
+
+  it('never writes a value outside the CHECK constraint', () => {
+    for (const profile of school.profiles) {
+      if (!profile.instituteDesignation) continue;
+      expect(INSTITUTE_DESIGNATIONS).toContain(profile.instituteDesignation as never);
+    }
+  });
+});
+
+/**
+ * The roster is read by `facultyRosterWithOwner` / `buildRoster`, which look for
+ * `teacherName`, `qualifications` and `addedAt` — NOT `name`/`qualification`/
+ * `joinedAt`. With the old keys the Faculty tab listed teachers with a blank
+ * name beside "Details pending".
+ */
+describe('buildDemoSchool — the roster fields the console reads', () => {
+  it('writes enrolled teachers with the names the UI asks for', () => {
+    const teachers = school.institution.enrolled_teachers as Array<Record<string, unknown>>;
+    expect(teachers.length).toBeGreaterThan(0);
+    for (const row of teachers) {
+      expect(String(row.teacherName || '')).not.toBe('');
+      expect(String(row.qualifications || '')).not.toBe('');
+      expect(String(row.addedAt || '')).not.toBe('');
+    }
+  });
+
+  it('writes enrolled students with an enrolment date', () => {
+    const students = school.institution.enrolled_students as Array<Record<string, unknown>>;
+    for (const row of students) {
+      expect(String(row.enrolledAt || '')).not.toBe('');
+      expect(String(row.studentName || '')).not.toBe('');
     }
   });
 });

@@ -1258,11 +1258,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     async (lens: DemoLens, ownerId: string, ownerEmail: string): Promise<{ ok: boolean; message?: string }> => {
       const result = await fetchDemoPersona(lens);
       if (!result.ok) {
-        // The dataset is gone (removed in another tab, or the migration was
-        // rolled back). Do not leave a lens pointing at nothing.
-        if (result.code === 'DEMO_NOT_SEEDED' || result.code === 'DEMO_PERSONA_MISSING') {
+        // DEMO_NOT_SEEDED means the ledger row is really gone (removed in
+        // another tab). DEMO_PERSONA_MISSING means the school EXISTS but its
+        // people did not save — wiping the dataset there hid the school, hid
+        // its Remove button and made "Load demo school" look like it did
+        // nothing at all. Keep it, and keep the reason on screen.
+        if (result.code === 'DEMO_NOT_SEEDED') {
           clearDemoSession();
           setDemo((prev) => ({ ...prev, activeLens: null, dataset: null, error: result.message }));
+        } else {
+          setDemo((prev) => ({ ...prev, activeLens: null, error: result.message }));
         }
         return { ok: false, message: result.message };
       }
@@ -1304,7 +1309,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDemo((prev) => ({
       ...prev,
       ownerId,
-      canUseDemo: status.canUseDemo && !status.migrationMissing,
+      // NOT `&& !status.migrationMissing`: hiding the card on a missing
+      // migration made the setup problem invisible — the feature simply
+      // vanished. The card now stays and names the step, and the button can be
+      // retried once the SQL has been run.
+      canUseDemo: status.canUseDemo,
       dataset: status.dataset,
       migrationMissing: Boolean(status.migrationMissing),
     }));
@@ -1336,7 +1345,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setDemo((prev) => ({ ...prev, loading: true, error: '' }));
     const seeded = await seedDemoSchool();
     if (!seeded.ok) {
-      setDemo((prev) => ({ ...prev, loading: false, error: seeded.message }));
+      setDemo((prev) => ({
+        ...prev,
+        loading: false,
+        error: seeded.message,
+        // A missing migration must stay visible after the click; otherwise the
+        // card falls back to a plain "Load demo school" and the user is left
+        // pressing a button that can never work.
+        migrationMissing: prev.migrationMissing || Boolean(seeded.migrationMissing),
+      }));
       return { ok: false, message: seeded.message };
     }
     setDemo((prev) => ({
