@@ -25,8 +25,15 @@
  *     the rest of the app cannot tell the difference.
  *   • The data layer asks `readDemoTable()` before it asks Supabase, and writes
  *     go to `writeDemoTable()` (memory + sessionStorage) instead of the network.
- *   • Nothing is left behind anywhere: clearing the demo clears this map, and
- *     `supabase/DELETE_DEMO_DATA.sql` removes rows written by older versions.
+ *   • EDITS SURVIVE A REBUILD. Every write — a new batch, a marked register, a
+ *     sent message, a ticked chapter — is journalled and replayed on top of the
+ *     freshly built school. Without that journal the store was memory-only, so
+ *     a lens switch or a reload re-seeded the pristine dataset and the
+ *     visitor's work vanished ("tab change kar raha hoon to data reset ho ja
+ *     raha hai"). The journal is small because it holds only what was touched.
+ *   • Nothing is left behind anywhere: clearing the demo clears this map and
+ *     the journal, and `supabase/DELETE_DEMO_DATA.sql` removes rows written by
+ *     older versions.
  *
  * IDs still start with `demo_`, so a stray row can never be mistaken for a real
  * account — even in old data.
@@ -35,6 +42,7 @@
 import { buildDemoSchool, type DemoBuiltSchool, type DemoPersona } from './demoSchool';
 import { readDemoSession, type DemoLens } from './demoSession';
 import { clearDemoExtras, plantDemoExtras } from './demoStoreSeed';
+import { isDemoUser } from './userScope';
 import { dateInAppZone } from './appDate';
 
 /** Tables the demo fills. Keys are the REAL table names (see TABLE_MAP). */
@@ -124,6 +132,205 @@ interface Store {
 let store: Store | null = null;
 
 /**
+ * THE EDIT JOURNAL.
+ *
+ * The dataset is generated, not stored — `buildDemoSchool` produces the same
+ * 5,000 rows every time. That is a feature (18 ms, no network) and, until this
+ * journal existed, a bug: any rebuild threw away everything the visitor had
+ * done, which is what "tab change karta hoon to data reset ho jaata hai" meant.
+ * A lens switch re-hydrates the app from `demoAppData()`, and a reload rebuilds
+ * the module — both used to land back on the seed.
+ *
+ * So writes are recorded. The journal holds only what was touched:
+ *   • `writes`  — rows upserted through `writeDemoTable`, per table;
+ *   • `deletes` — rows removed through `deleteDemoRow`;
+ *   • `app`     — the app-shaped collections AppContext owns (institution,
+ *                 tests, channels, messages, syllabus progress …).
+ *
+ * It lives in sessionStorage: it survives a reload and HMR, it belongs to this
+ * tab, and closing the tab is the same as "Remove demo school".
+ */
+type DemoAppKey =
+  | 'institution'
+  | 'tests'
+  | 'testAttempts'
+  | 'syllabus'
+  | 'studentSyllabusRecords'
+  | 'bookmarks'
+  | 'dailyGoals'
+  | 'questions'
+  | 'marketplaceItems'
+  | 'channels'
+  | 'chatMessages';
+
+export type DemoAppOverrides = Partial<Record<DemoAppKey, unknown>>;
+
+interface DemoJournal {
+  v: 1;
+  ownerId: string;
+  schoolName: string;
+  writes: Record<string, Array<Record<string, unknown>>>;
+  deletes: Array<{ table: string; id: string }>;
+  app: DemoAppOverrides;
+}
+
+const JOURNAL_KEY = 'sc_demo_journal';
+/** sessionStorage is ~5 MB; a touched institution + a few registers is ~100 KB. */
+const JOURNAL_LIMIT = 3_500_000;
+
+let journal: DemoJournal | null = null;
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+
+const canStore = (): boolean => typeof window !== 'undefined' && Boolean(window.sessionStorage);
+
+function readJournal(ownerId: string): DemoJournal | null {
+  if (!canStore()) return null;
+  try {
+    const raw = window.sessionStorage.getItem(JOURNAL_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as DemoJournal;
+    if (!parsed || parsed.v !== 1 || parsed.ownerId !== ownerId) return null;
+    return {
+      v: 1,
+      ownerId: parsed.ownerId,
+      schoolName: parsed.schoolName || '',
+      writes: parsed.writes || {},
+      deletes: Array.isArray(parsed.deletes) ? parsed.deletes : [],
+      app: parsed.app || {},
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Write the journal now. Failures are silent: a full disk must not break the demo. */
+function flushJournal(): void {
+  if (!canStore() || !journal) return;
+  try {
+    const raw = JSON.stringify(journal);
+    if (raw.length > JOURNAL_LIMIT) {
+      // The visitor pasted megabytes into the store/marketplace, say. Drop the
+      // heaviest app overrides (they are display data that the seed can rebuild)
+      // rather than lose the row-level edits entirely.
+      const trimmed: DemoJournal = { ...journal, app: { ...journal.app } };
+      for (const key of ['marketplaceItems', 'questions', 'testAttempts', 'syllabus'] as const) {
+        delete trimmed.app[key];
+        if (JSON.stringify(trimmed).length <= JOURNAL_LIMIT) break;
+      }
+      window.sessionStorage.setItem(JOURNAL_KEY, JSON.stringify(trimmed));
+      return;
+    }
+    window.sessionStorage.setItem(JOURNAL_KEY, raw);
+  } catch {
+    /* private mode / quota — the in-memory demo keeps working */
+  }
+}
+
+function scheduleFlush(): void {
+  if (flushTimer) return;
+  flushTimer = setTimeout(() => {
+    flushTimer = null;
+    flushJournal();
+  }, 250);
+  // `setTimeout` returns a Node Timeout in some test environments; never hold
+  // the process open for a persistence tick.
+  (flushTimer as unknown as { unref?: () => void })?.unref?.();
+}
+
+/** The journal for this store, created on first write. */
+function journalFor(ownerId: string, schoolName: string): DemoJournal {
+  if (journal && journal.ownerId === ownerId) return journal;
+  journal = {
+    v: 1,
+    ownerId,
+    schoolName: schoolName || '',
+    writes: {},
+    deletes: [],
+    app: {},
+  };
+  return journal;
+}
+
+/** Put an app-shaped override back on the freshly built school. */
+function applyAppOverride(school: DemoBuiltSchool, key: DemoAppKey, value: unknown): void {
+  if (value === undefined) return;
+  if (key === 'institution') {
+    school.appInstitution = value as DemoBuiltSchool['appInstitution'];
+    return;
+  }
+  if (key === 'channels') {
+    school.appChannels = value as DemoBuiltSchool['appChannels'];
+    return;
+  }
+  if (key === 'chatMessages') {
+    school.appChatMessages = value as DemoBuiltSchool['appChatMessages'];
+    return;
+  }
+  (school.study as unknown as Record<string, unknown>)[key] = value;
+}
+
+/** Replay the journal over a freshly built store (called from `ensureDemoStore`). */
+function applyJournal(next: Store): void {
+  const saved = readJournal(next.ownerId);
+  if (!saved) {
+    journal = null;
+    return;
+  }
+  journal = saved;
+  for (const [table, rows] of Object.entries(saved.writes)) {
+    if (!(TABLES as string[]).includes(table) || !Array.isArray(rows)) continue;
+    const target = next.tables[table as DemoTable];
+    const byId = new Map(target.map((row) => [String(row.id), row]));
+    for (const row of rows) {
+      if (row && typeof row === 'object') byId.set(String(row.id), row);
+    }
+    next.tables[table as DemoTable] = [...byId.values()];
+  }
+  for (const gone of saved.deletes) {
+    if (!gone || !(TABLES as string[]).includes(gone.table)) continue;
+    next.tables[gone.table as DemoTable] = next.tables[gone.table as DemoTable].filter(
+      (row) => String(row.id) !== String(gone.id)
+    );
+  }
+  for (const [key, value] of Object.entries(saved.app)) {
+    applyAppOverride(next.school, key as DemoAppKey, value);
+  }
+}
+
+/**
+ * AppContext hands its collections back here.
+ *
+ * Reference comparison first: the app's state was seeded FROM these very
+ * arrays, so on boot nothing is dirty and the journal stays empty. Only a real
+ * edit (a new array) is recorded.
+ */
+export function syncDemoAppData(patch: DemoAppOverrides, options: { journal?: boolean } = {}): void {
+  if (!store) return;
+  const shouldJournal = options.journal !== false;
+  const school = store.school;
+  let touched = false;
+  for (const [rawKey, value] of Object.entries(patch)) {
+    if (value === undefined) continue;
+    const key = rawKey as DemoAppKey;
+    const current =
+      key === 'institution'
+        ? school.appInstitution
+        : key === 'channels'
+        ? school.appChannels
+        : key === 'chatMessages'
+        ? school.appChatMessages
+        : (school.study as unknown as Record<string, unknown>)[key];
+    if (current === value) continue;
+    applyAppOverride(school, key, value);
+    if (shouldJournal) {
+      journalFor(store.ownerId, school.schoolName).app[key] = value;
+      touched = true;
+    }
+  }
+  if (touched) scheduleFlush();
+}
+
+/**
  * Rows for the table map.
  *
  * The study collections are generated in the app's shape; the table map is
@@ -172,7 +379,23 @@ function buildStore(ownerId: string, schoolName: string): Store {
 }
 
 /** Load (or reuse) the demo school for this account. Pure and instant. */
+/** The real account that owns the live store ('' when nothing is loaded). */
+export function demoStoreOwner(): string {
+  return store?.ownerId || '';
+}
+
 export function ensureDemoStore(ownerId: string, schoolName = ''): DemoBuiltSchool {
+  /**
+   * A PERSONA IS A LENS, NEVER AN OWNER.
+   *
+   * `ensureDemoStore` replaces the one global store, so a caller that passes a
+   * demo identity as the owner does not just build the wrong school — it throws
+   * away the live one, journal included. That is exactly how a lens switch used
+   * to reset everything: one restore path ran with `user_stu_1` (the seeded dev
+   * student) while the visitor's school was open, and the next render rebuilt a
+   * pristine 13-batch Sunrise over their 14-batch one.
+   */
+  if (store && isDemoUser({ id: ownerId })) return store.school;
   // Reuse unless the caller asks for a DIFFERENT school. `loadDemoSchool` passes
   // no name (the built-in one) while a reload passes the name stored in the
   // session; comparing against the built name keeps those two paths from
@@ -180,11 +403,14 @@ export function ensureDemoStore(ownerId: string, schoolName = ''): DemoBuiltScho
   if (store && store.ownerId === ownerId && (!schoolName || schoolName === store.school.schoolName)) {
     return store.school;
   }
-  store = buildStore(ownerId, schoolName);
+  const next = buildStore(ownerId, schoolName);
   // The Book Store's orders/reviews/payouts and the teacher desk's planner live
   // in their own buckets (see demoStoreSeed.ts) — they are not Supabase tables,
   // so the pure generator cannot fill them.
-  plantDemoExtras(store.school);
+  plantDemoExtras(next.school);
+  // Then put the visitor's own work back on top of the seed.
+  applyJournal(next);
+  store = next;
   return store.school;
 }
 
@@ -271,13 +497,63 @@ export function writeDemoTable(table: string, rows: Array<Record<string, unknown
   if (!(TABLES as string[]).includes(table)) return true; // accepted, not stored
   const target = store.tables[table as DemoTable];
   const byId = new Map(target.map((row) => [String(row.id), row]));
+  /**
+   * Journal only rows that actually CHANGED.
+   *
+   * Every console screen pushes whole collections back through the data layer
+   * (that is how the real app saves), so on boot the freshly seeded 132
+   * marketplace items, the flashcards and the study sessions all arrived here
+   * unchanged. Journalling them bought nothing — replaying them rebuilt rows
+   * identical to the seed — but it wrote ~385 KB of untouched demo data into
+   * sessionStorage on every visit, which is what pushed the journal toward its
+   * 3.5 MB cap and got real edits trimmed away.
+   */
+  const changed: Array<Record<string, unknown>> = [];
   for (const row of rows) {
     const stored: Record<string, unknown> = {};
     for (const [key, value] of Object.entries(row)) stored[toSnakeColumn(key)] = value;
+    const previous = byId.get(String(stored.id));
     byId.set(String(stored.id), stored);
+    if (previous && sameRow(previous, stored)) continue;
+    changed.push(stored);
   }
   store.tables[table as DemoTable] = [...byId.values()];
+  if (!changed.length) return true;
+  // Journal exactly what was stored (snake_case rows), so a rebuild replays the
+  // same upsert instead of the seed.
+  const log = journalFor(store.ownerId, store.school.schoolName);
+  const written = log.writes[table] || [];
+  const writtenById = new Map(written.map((row) => [String(row.id), row]));
+  for (const row of changed) writtenById.set(String(row.id), row);
+  log.writes[table] = [...writtenById.values()];
+  scheduleFlush();
   return true;
+}
+
+/**
+ * Structural equality for journalled rows, insensitive to key ORDER.
+ *
+ * The seed builds its rows and the write path re-keys them to snake_case, so
+ * the same row can arrive with the same keys in a different order. Comparing
+ * stringified JSON as-is would call that "changed" and journal the seed again.
+ */
+function sameRow(a: Record<string, unknown>, b: Record<string, unknown>): boolean {
+  try {
+    return canonical(a) === canonical(b);
+  } catch {
+    return false;
+  }
+}
+
+function canonical(value: unknown): string {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(',')}]`;
+  if (value && typeof value === 'object') {
+    const keys = Object.keys(value as Record<string, unknown>).sort();
+    return `{${keys
+      .map((key) => `${JSON.stringify(key)}:${canonical((value as Record<string, unknown>)[key])}`)
+      .join(',')}}`;
+  }
+  return JSON.stringify(value ?? null);
 }
 
 /** Remove a row locally (a demo chat message the visitor deleted, say). */
@@ -287,6 +563,11 @@ export function deleteDemoRow(table: string, id: string): boolean {
   store.tables[table as DemoTable] = store.tables[table as DemoTable].filter(
     (row) => String(row.id) !== String(id)
   );
+  const log = journalFor(store.ownerId, store.school.schoolName);
+  log.deletes.push({ table, id: String(id) });
+  // A re-created row must not be re-deleted on the next rebuild.
+  if (log.writes[table]) log.writes[table] = log.writes[table].filter((row) => String(row.id) !== String(id));
+  scheduleFlush();
   return true;
 }
 
@@ -294,6 +575,18 @@ export function deleteDemoRow(table: string, id: string): boolean {
 export function clearDemoStore(): void {
   clearDemoExtras(store?.school?.personas?.teacher?.id);
   store = null;
+  journal = null;
+  if (flushTimer) {
+    clearTimeout(flushTimer);
+    flushTimer = null;
+  }
+  if (canStore()) {
+    try {
+      window.sessionStorage.removeItem(JOURNAL_KEY);
+    } catch {
+      /* ignore */
+    }
+  }
 }
 
 /** Counts for the card — the same numbers the school was built with. */
