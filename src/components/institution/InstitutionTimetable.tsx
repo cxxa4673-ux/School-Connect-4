@@ -293,7 +293,7 @@ const InstitutionTimetable: React.FC = () => {
                 <LoadingRows rows={5} />
               </div>
             ) : (
-              <div className="tt-frame">
+              <div className="tt-frame overflow-x-auto">
                 <table className="tt-table">
                   <caption className="visually-hidden">Weekly timetable for {activeBatch?.name}</caption>
                   <thead>
