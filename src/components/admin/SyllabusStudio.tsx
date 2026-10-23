@@ -7,7 +7,6 @@ import { extractAndMatchSyllabus, convertToSyllabusChapters, cleanTopicLine, det
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 const DIFFICULTIES: SyllabusTopic['difficulty'][] = ['Easy', 'Medium', 'Hard'];
-const STATUSES: Array<'in' | 'reduced' | 'out'> = ['in', 'reduced', 'out'];
 
 const field =
   'w-full py-2 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';

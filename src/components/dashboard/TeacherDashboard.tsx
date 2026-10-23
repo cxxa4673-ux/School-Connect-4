@@ -40,28 +40,11 @@ import { pickerQuestions } from '../../lib/questionScope';
    `.gb-portal`), not the old slate/purple dashboard fields. */
 const FIELD_BASE = 'form-control';
 const FIELD = FIELD_BASE;
-/** Computed, read-back values (auto-reconciled total marks). */
-const FIELD_TOTAL = 'form-control gb-field-total';
-/** Server/derived values the teacher may read but not type into. */
-const FIELD_READONLY = 'form-control gb-field-readonly';
 /** Dense variant for the inline edit rows inside a list item. */
 const FIELD_SM = 'form-control form-control-sm';
 /** The one label style above a field (12px floor, quiet, consistent gap). */
 const FIELD_LABEL = 'toolbar-label';
 
-/**
- * FIX(m6): the four standard Assertion–Reason choices (NTA / CBSE wording).
- * The A–R format has a FIXED option set, but the form reused the plain
- * "Option 1..4" free-text boxes for it — so a teacher could publish an A–R
- * question whose options were not the standard ones, and the CBT engine would
- * still score it as single-correct.
- */
-const ASSERTION_REASON_OPTIONS = [
-  'Both A and R are true and R is the correct explanation of A',
-  'Both A and R are true but R is NOT the correct explanation of A',
-  'A is true but R is false',
-  'A is false but R is true',
-] as const;
 import { Plus, FileText, Printer, GraduationCap } from 'lucide-react';
 
 import { isOwnerTeacher, hasTeachCap } from '../../lib/designations';
