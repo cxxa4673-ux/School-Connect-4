@@ -24,6 +24,7 @@ import {
 import type { AppView } from '../../context/AppContext';
 import type { CampusCap } from '../../lib/designations';
 import { hasCampusCap, isOwnerTeacher } from '../../lib/designations';
+import { chipDate, termProgress } from '../../lib/academicTerm';
 import { useApp } from '../../context/AppContext';
 
 /**
@@ -115,11 +116,18 @@ const ICONS: Record<InstitutionTab, React.ElementType> = {
   audit: History,
 };
 
+/**
+ * The rail, in the Registrar pack's own order: the office's daily screens
+ * (roster, register, week) sit directly under the dashboard, and the campus
+ * records follow under Academics. The order is the template's, so a head
+ * teacher moving from the design to the product finds the menu where they saw
+ * it — the headings are the only wording we kept from the old console.
+ */
 const RAIL_GROUPS: Array<{ heading: string; tabs: InstitutionTab[] }> = [
   { heading: 'Overview', tabs: ['overview'] },
-  { heading: 'Campus', tabs: ['students', 'faculty', 'batches'] },
-  { heading: 'Academics', tabs: ['tests', 'attendance', 'timetable'] },
-  { heading: 'School office', tabs: ['public-profile', 'join-requests', 'settings', 'audit'] },
+  { heading: 'School office', tabs: ['students', 'attendance', 'timetable'] },
+  { heading: 'Academics', tabs: ['faculty', 'batches', 'tests'] },
+  { heading: 'Account', tabs: ['public-profile', 'join-requests', 'settings', 'audit'] },
 ];
 
 const THEME_KEY = 'sc-institution-theme';
@@ -192,6 +200,10 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
   const topbarRef = useRef<HTMLDivElement>(null);
 
   const ownerTeacher = isOwnerTeacher(currentUser);
+  // The rail's term card and the topbar's date chip both answer from the
+  // product's own day, so the frame cannot disagree with the register.
+  const term = useMemo(() => termProgress(), []);
+  const todayChip = useMemo(() => chipDate(), []);
 
   useEffect(() => {
     writeStored(THEME_KEY, theme);
@@ -374,9 +386,16 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
 
               <div className="sidebar-foot">
                 <div className="term-card">
-                  <p className="term-label">{roleLabel}</p>
-                  <p className="term-week">{person.name}</p>
-                  <p className="term-dates">{sessionLabel}</p>
+                  <p className="term-label">{term.label}</p>
+                  <p className="term-week">
+                    Week {term.week} of {term.weeks}
+                  </p>
+                  <div className="term-bar">
+                    <span style={{ width: `${term.pct}%` }} />
+                  </div>
+                  <p className="term-dates">
+                    {term.dates} · {term.daysLeft} school days left
+                  </p>
                 </div>
               </div>
             </div>
@@ -433,9 +452,9 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
               </form>
 
               <div className="topbar-actions" ref={topbarRef}>
-                <span className="topbar-date">
+                <span className="topbar-date" title={`${roleLabel} · ${sessionLabel}`}>
                   <CalendarDays aria-hidden="true" />
-                  <span>{sessionLabel}</span>
+                  <span>{todayChip}</span>
                 </span>
 
                 <button

@@ -1,0 +1,148 @@
+/*!
+ * Registrar screens — the layout glue the four campus screens need.
+ *
+ * The Registrar pack's stylesheet (institutionPortal.css) already ships every
+ * component these screens are built from: `.kpi`, `.panel`, `.grade-strip`,
+ * `.notice`, `.exam`, `.roll-row`, `.tt-*`, `.viz-*`, `.pager`. This file adds
+ * only what the JSX needs on top of it — the dashboard's two-column rhythm, a
+ * readable roster table, and the few wrappers around template parts that were
+ * markup-only in the original template (which used static HTML per page).
+ *
+ * Every selector is scoped to `.inst-portal`, like the layer it extends.
+ */
+
+/* --------------------------------------------------------------- dashboard */
+
+.inst-portal .rg-grid {
+  display: grid;
+  gap: var(--rg-gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 992px) {
+  /* The template's dashboard rhythm: a wide data card beside a narrow list. */
+  .inst-portal .rg-grid { grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); }
+  .inst-portal .rg-grid-wide { grid-template-columns: minmax(0, 2.4fr) minmax(0, 1fr); }
+  .inst-portal .rg-grid-even { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.inst-portal .kpi-up { color: var(--rg-good); font-weight: 800; }
+.inst-portal .rg-grade-list { gap: 14px; }
+.inst-portal .rg-grade-list .bar-label { color: var(--rg-ink-2); }
+.inst-portal .rg-link,
+.inst-portal .panel-tools .link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--rg-primary);
+  font-size: .875rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.inst-portal .panel-tools .link-arrow { margin-top: 0; }
+.inst-portal .rg-link:hover,
+.inst-portal .panel-tools .link-arrow:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+.inst-portal .viz-label-pill { fill: var(--rg-surface); stroke: var(--rg-line); stroke-width: 1; }
+.inst-portal .viz-note-line { margin: 6px 0 0; font-size: .75rem; color: var(--rg-muted); }
+
+/* A person cell that is a button (the whole row opens the sheet). */
+.inst-portal .person-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+.inst-portal .person-btn:hover .person-name { color: var(--rg-primary); text-decoration: underline; }
+
+.inst-portal .rg-admissions td,
+.inst-portal .rg-admissions th { white-space: nowrap; }
+.inst-portal .rg-admissions { min-width: 660px; }
+
+.inst-portal .rg-demo-note {
+  margin: 0;
+  font-size: .75rem;
+  color: var(--rg-muted);
+}
+
+/* ------------------------------------------------------------------ roster */
+
+.inst-portal .rg-roster { min-width: 940px; }
+.inst-portal .rg-roster td,
+.inst-portal .rg-roster th { vertical-align: middle; }
+.inst-portal .rg-roster .att { min-width: 140px; }
+.inst-portal .rg-roster .att .meter { width: 74px; }
+.inst-portal .rg-roster .status + .cell-sub { margin-top: 4px; }
+.inst-portal .rg-roster .row-actions .icon-btn { text-decoration: none; }
+.inst-portal .rg-roster .empty-row td { padding: 0; }
+
+.inst-portal .grade-tile { cursor: pointer; }
+.inst-portal .grade-tile:focus-visible { outline: 3px solid var(--rg-focus); outline-offset: 2px; }
+
+/* --------------------------------------------------------------- registers */
+
+.inst-portal .roll-row .seg-opt { min-width: 44px; }
+.inst-portal .roll-row .person .avatar { width: 34px; height: 34px; }
+.inst-portal .roll-reason .form-select { min-height: 34px; }
+.inst-portal .roll-counts li { display: flex; flex-direction: column; gap: 2px; }
+.inst-portal .week-bars .wk-bar span { min-height: 2px; }
+
+/* --------------------------------------------------------------- timetable */
+
+.inst-portal .tt-lesson { overflow: hidden; }
+.inst-portal .tt-subject { overflow: hidden; text-overflow: ellipsis; }
+.inst-portal .tt-table thead th { white-space: nowrap; }
+.inst-portal .tt-table thead th.is-today { box-shadow: inset 0 -2px 0 var(--rg-primary); }
+.inst-portal .tt-legend .subj-dot { width: 9px; height: 9px; }
+.inst-portal .bar-list .subj-dot { width: 9px; height: 9px; }
+
+/* ---------------------------------------------------------- modals & forms */
+
+.inst-portal .rg-sheet { background: rgba(21, 34, 43, .45); }
+.inst-portal .rg-sheet .modal-dialog { margin: 1.75rem auto; }
+.inst-portal .rg-sheet .profile-head { border-radius: var(--rg-radius) var(--rg-radius) 0 0; }
+.inst-portal .rg-form-row { display: grid; gap: 12px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 575.98px) {
+  .inst-portal .rg-form-row { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Keep the dashboard usable in print — the shell already hides its chrome. */
+@media print {
+  .inst-portal .viz-table { display: none !important; }
+}
+
+/* ------------------------------------------------------- chart / table swap */
+
+/* The template's own page JS puts `.js` on <html> and uses it to switch a
+   panel between its chart and its table. The console ships no page JS, so the
+   rule lives here instead: the table is the alternative view, never an extra
+   block printed under the chart. */
+.inst-portal .panel:not(.show-table) .viz-table { display: none; }
+.inst-portal .panel.show-table .viz-wrap { display: none; }
+.inst-portal .panel.show-table .viz-legend { display: none; }
+
+/* The homeroom and break bands read as one strip across the week. */
+.inst-portal .tt-homeroom th,
+.inst-portal .tt-homeroom td { background: var(--rg-primary-soft); color: var(--rg-primary); }
+.inst-portal .tt-homeroom th { border-radius: 8px 0 0 8px; padding-left: 10px; }
+.inst-portal .tt-homeroom td {
+  border-radius: 0 8px 8px 0;
+  font-size: .8125rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: center;
+}
+.inst-portal .tt-break th,
+.inst-portal .tt-break td { background: var(--rg-surface-2); color: var(--rg-muted); }
+.inst-portal .tt-break th { border-radius: 8px 0 0 8px; padding-left: 10px; }
+.inst-portal .tt-break td { border-radius: 0 8px 8px 0; }

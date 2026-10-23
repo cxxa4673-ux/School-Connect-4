@@ -23,6 +23,7 @@ import InstitutionAudit from './InstitutionAudit';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
+import '../../styles/institutionRegistrarScreens.css';
 
 /**
  * The campus console.
@@ -101,6 +102,8 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
   /** Set when the papers tab is opened from a student's sheet. */
   const [testStudentId, setTestStudentId] = useState<string | null>(null);
   const [openStudentId, setOpenStudentId] = useState<string | null>(null);
+  /** Set by the dashboard's "Add student" so the roster opens its form. */
+  const [addStudent, setAddStudent] = useState(false);
 
   // A different deep link (or a role change) re-opens the right tab instead of
   // leaving the console on whatever the previous screen was.
@@ -163,8 +166,8 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
     () => [
       { id: 'overview', label: 'Dashboard', cap: null },
       { id: 'students', label: 'Students', count: (institution.enrolledStudents || []).length, cap: 'C2' },
-      { id: 'faculty', label: 'Faculty', count: (institution.enrolledTeachers || []).length, cap: 'C4' },
-      { id: 'batches', label: 'Batches', count: (institution.batches || []).length, cap: 'C1' },
+      { id: 'faculty', label: 'Teachers', count: (institution.enrolledTeachers || []).length, cap: 'C4' },
+      { id: 'batches', label: 'Classes', count: (institution.batches || []).length, cap: 'C1' },
       { id: 'tests', label: 'Examinations', count: (tests || []).length, cap: 'C3' },
       { id: 'attendance', label: 'Attendance', cap: null },
       { id: 'timetable', label: 'Timetable', cap: null },
@@ -267,7 +270,10 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
       activeToolView={embeddedView}
       onTabChange={(next: InstitutionTab) => {
         goTab(next);
-        if (next !== 'students') setOpenStudentId(null);
+        if (next !== 'students') {
+          setOpenStudentId(null);
+          setAddStudent(false);
+        }
       }}
       institutionName={institution.name || 'Campus'}
       institutionCode={institution.schoolConnectId || ''}
@@ -293,10 +299,18 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
       ) : null}
 
       {embeddedContent ? null : tab === 'overview' ? (
-        <InstitutionOverview onTabChange={setTab} onOpenStudent={openStudent} />
+        <InstitutionOverview
+          onTabChange={setTab}
+          onOpenStudent={openStudent}
+          onAddStudent={() => {
+            setAddStudent(true);
+            setTab('students');
+          }}
+        />
       ) : null}
       {embeddedContent ? null : tab === 'students' ? (
         <InstitutionStudents
+          openAddInitially={addStudent}
           initialQuery={studentQuery}
           initialBatchId={studentBatchId}
           openStudentId={openStudentId}
