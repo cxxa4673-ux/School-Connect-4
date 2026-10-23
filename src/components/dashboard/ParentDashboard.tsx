@@ -684,8 +684,6 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
 
       {activeTab === 'overview' && (
         <section className="min-w-0 space-y-4" aria-labelledby="parent-overview-heading">
-          {/* The child's own school record — attendance, periods, homework. */}
-          <LearnerCampusCard childId={linkedId || undefined} />
           <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
@@ -916,6 +914,16 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       )}
 
       {(activeTab === 'tests' || activeTab === 'overview') && (
+        /*
+         * OVERVIEW LAYOUT — the scorecards own the main column and "Meri class"
+         * closes it; the notification settings become the right rail, exactly
+         * like the student dashboard's right column. The school record used to
+         * sit ABOVE the overview stats, full width, which pushed the child's
+         * actual numbers below the fold; and the notification panel used to sit
+         * full width under everything, where it looked like a footer.
+         */
+        <div className={activeTab === 'overview' ? 'grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-3' : 'min-w-0'}>
+        <div className={activeTab === 'overview' ? 'min-w-0 space-y-4 lg:col-span-2' : 'min-w-0'}>
         <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
           <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
@@ -1024,13 +1032,26 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             </>
           )}
         </section>
-      )}
 
-      {/* NH3: parent-mirror events (test scores, link updates, child doubts)
-          honour quiet-hours, but until now a parent had no path to the
-          browser-permission button, quiet-hours editor, or Test alert — the
-          panel only existed on the student dashboard. */}
-      {activeTab === 'overview' && <NotificationSettings />}
+        {/* The child's own school record — attendance, today's periods,
+            homework. Placed under Recent CBT scorecards (not above the
+            overview) so the page opens with the child's numbers and the
+            day-to-day school record follows them. */}
+        {activeTab === 'overview' && <LearnerCampusCard childId={linkedId || undefined} />}
+        </div>
+
+        {/* NH3: parent-mirror events (test scores, link updates, child doubts)
+            honour quiet-hours, but until now a parent had no path to the
+            browser-permission button, quiet-hours editor, or Test alert — the
+            panel only existed on the student dashboard. Right rail on the
+            overview tab, the same position the student dashboard gives it. */}
+        {activeTab === 'overview' && (
+          <aside className="min-w-0" aria-label="Notification settings">
+            <NotificationSettings />
+          </aside>
+        )}
+        </div>
+      )}
     </div>
     </PageLoadFade>
   );

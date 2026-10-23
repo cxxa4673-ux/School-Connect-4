@@ -528,12 +528,6 @@ export const StudentDashboard: React.FC = () => {
           </Button>
         );
       })()}
-      {/* School records: attendance, today's periods, homework. Its own card
-          decides what to show — data, or an honest explanation of why there is
-          none (no campus yet / no batch yet / the load failed). It must never
-          vanish silently: a student who is not in a batch still needs to know
-          that they are not, and what to do about it. */}
-      {currentUser.role === 'student' && <LearnerCampusCard />}
       {/* Parent link requests — student accepts/rejects before parent sees data */}
       {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
         <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">
@@ -1168,6 +1162,21 @@ export const StudentDashboard: React.FC = () => {
               ))}
             </StaggerList>
           </div>
+
+          {/* School records: attendance, today's periods, homework. Its own card
+              decides what to show — data, or an honest explanation of why there
+              is none (no campus yet / no batch yet / the load failed). It must
+              never vanish silently: a student who is not in a batch still needs
+              to know that they are not, and what to do about it.
+
+              PLACEMENT: it used to sit full-width at the very top of the
+              dashboard, above every other card. A five-block school record
+              there pushed the whole page down and broke the two-column rhythm —
+              the daily work (goals, PYQ) belongs first. It now closes the main
+              column, under Today's Preparation Goals and beside Daily
+              Challenges, which also fills the empty band that used to sit below
+              the goals on a wide screen. */}
+          {currentUser.role === 'student' && <LearnerCampusCard />}
         </div>
 
         {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}
