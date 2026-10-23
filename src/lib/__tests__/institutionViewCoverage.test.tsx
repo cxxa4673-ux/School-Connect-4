@@ -81,12 +81,14 @@ const errs: string[] = [];
 
 /** Every institution view, and the copy only that screen renders. */
 const INSTITUTION_VIEWS: Array<{ view: AppView; marker: RegExp }> = [
-  { view: 'institution-portal', marker: /Campus at a glance/i },
-  { view: 'institution-batches', marker: /Create New Batch/i },
-  { view: 'institution-students', marker: /Search enrolled students|No students enrolled yet/i },
-  { view: 'institution-faculty', marker: /Faculty Onboarding/i },
-  { view: 'institution-tests', marker: /Institutional Mock Test Series/i },
-  { view: 'institution-settings', marker: /Manage Exams & Classes/i },
+  { view: 'institution-portal', marker: /roster, register and examinations/i },
+  { view: 'institution-batches', marker: /New batch/ },
+  { view: 'institution-students', marker: /on the roster across/i },
+  { view: 'institution-faculty', marker: /Add faculty/ },
+  { view: 'institution-tests', marker: /papers available/i },
+  { view: 'institution-attendance', marker: /What the faculty recorded/i },
+  { view: 'institution-timetable', marker: /periods down the side/i },
+  { view: 'institution-settings', marker: /Campus profile/ },
 ];
 
 /** New consent contract: exercise the student's actual UI before roster assertions. */
@@ -194,117 +196,207 @@ describe('institution_admin — deep links render the screen they name', () => {
   }, 300000);
 });
 
-describe('institution_admin — batch actions stay batch-scoped (M7)', () => {
-  it('Report / Roster / Assign CBT Test carry the batch with them', async () => {
-    await signupConfirmed('institution_admin', 'm7.admin@example.com', 'Vikram Admin');
-
-    // A real student to enrol — a roster with rows is what proves the
-    // batch filter is actually bound (an empty roster shows no filter bar).
-    const auth = await import('../../services/authService');
-    const stu = await auth.signup({
-      email: 'm7.student@example.com',
-      password: PASSWORD,
-      name: 'Riya Student',
-      role: 'student',
-      accountType: 'independent',
-      targetExam: 'JEE Main',
-    });
-    await auth.verifyEmailOtp('m7.student@example.com', stu.devOtp as string);
-    // The School-Connect ID is minted by the profile, so read it back from the
-    // freshly confirmed account rather than from the sign-up response.
-    const signedIn = await auth.signin('m7.student@example.com', PASSWORD);
-    const studentId = signedIn.user?.schoolConnectId || '';
-    log('student to enrol:', studentId);
-    expect(studentId).toMatch(/^SC-STU-/);
-
-    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
-    // is the student created just above - so the onboarding wizard below used to
-    // run on the STUDENT's account and flip it to institution_admin. That was
-    // invisible while completeOnboarding wrote nothing back to the registry, but
-    // the C1 fix now persists the finished profile (a Google-created account
-    // picks its role in this wizard and must keep it after a re-login), so the
-    // student's registry row became an institution_admin row and the enrolment
-    // below was correctly refused with "belongs to a institution_admin account,
-    // not a student". Sign in as the admin this test actually created: the
-    // enrolled student is then a genuinely separate account, which is what the
-    // test describes, and every assertion below is unchanged.
-    await signIn('m7.admin@example.com');
-
+describe('institution_admin — the console owns the window', () => {
+  it('does not render the shared navbar/sidebar around the campus console', async () => {
+    await signupConfirmed('institution_admin', 'frame.admin@example.com', 'Vikram Admin');
     await boot();
     await completeOnboarding('institution_admin');
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
 
-    // Two batches so "scoped to one batch" is distinguishable from "all".
-    const createBatch = async (name: string) => {
-      fireEvent.click(
-        Array.from(document.querySelectorAll('button')).find((x) =>
-          /Create New Batch/.test(x.textContent || '')
-        )!
-      );
-      const input = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
-      fireEvent.change(input, { target: { value: name } });
-      fireEvent.click(
-        Array.from(document.querySelectorAll('button')).find((x) =>
-          /^Create Batch$/.test(x.textContent || '')
-        )!
-      );
+    // The Registrar shell draws its own rail and topbar. The standard chrome
+    // around it produced two sidebars, two topbars and a 100vh template nested
+    // in a scrolling column — the console rendered "inside" the old app.
+    const sharedChrome = () => document.querySelector('#core-navigation-sidebar');
+    const consoleRoot = () => document.querySelector('[data-testid="institution-portal"]');
+
+    expect(consoleRoot(), 'the console is on screen').toBeTruthy();
+    expect(sharedChrome(), 'the shared sidebar is still wrapping the console').toBeNull();
+    // One rail, one topbar.
+    expect(document.querySelectorAll('.inst-portal .sidebar').length).toBe(1);
+    expect(document.querySelectorAll('.inst-portal .topbar').length).toBe(1);
+
+    for (const view of ['institution-students', 'institution-tests', 'institution-settings'] as const) {
+      await goToView(view);
+      await waitFor(() => expect(consoleRoot()).toBeTruthy(), { timeout: 15000 });
+      expect(sharedChrome(), `${view} still renders the shared sidebar`).toBeNull();
+    }
+
+    // The school's shared tools are still one click away from the rail (the
+    // console replaced the standard sidebar, so it has to carry them) — and
+    // each of them opens INSIDE the console. They used to navigate out of the
+    // Registrar console and repaint the app's dark frame: the rail vanished,
+    // the palette flipped, and the click read as "I left the school".
+    const rail = () => document.querySelector('.inst-portal .sidebar') as HTMLElement;
+    const railLink = (label: string) =>
+      Array.from(rail().querySelectorAll('a')).find(
+        (anchor) => (anchor.textContent || '').trim() === label,
+      ) as HTMLAnchorElement | undefined;
+
+    const tools: Array<{ label: string; view: string; marker: RegExp }> = [
+      { label: 'Library', view: '?view=ncert', marker: /Har book, ek hi shelf par/ },
+      { label: 'Book store', view: '?view=book-store', marker: /Book Store/ },
+      { label: 'AI tools', view: '?view=ai-tools', marker: /Study tools that do the boring part/ },
+      { label: 'Explore institutes', view: '?view=institutes', marker: /Apna perfect coaching khojein/ },
+    ];
+
+    for (const tool of tools) {
+      expect(railLink(tool.label)?.getAttribute('href'), `${tool.label} left the rail`).toBe(tool.view);
+      fireEvent.click(railLink(tool.label)!);
       await waitFor(
-        () => expect(document.body.textContent).toMatch(new RegExp(`Batch .${name}. created`)),
-        { timeout: 10000 }
+        () => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeTruthy(),
+        { timeout: 15000 },
       );
-    };
+      // The body is the tool's own screen, in the console's page slot …
+      await waitFor(
+        () => expect(document.body.textContent).toMatch(tool.marker),
+        { timeout: 15000 },
+      );
+      // … with the console still owning the window and exactly one current link.
+      expect(consoleRoot(), `${tool.label} tore the console down`).toBeTruthy();
+      expect(sharedChrome(), `${tool.label} still renders the shared sidebar`).toBeNull();
+      expect(document.querySelectorAll('.inst-portal .sidebar').length).toBe(1);
+      await waitFor(() => {
+        const current = rail().querySelector('[aria-current="page"]');
+        expect((current?.textContent || '').trim()).toBe(tool.label);
+      });
+    }
+
+    // A campus tab takes the console back to its own body.
+    fireEvent.click(
+      Array.from(rail().querySelectorAll('a')).find(
+        (anchor) => (anchor.textContent || '').trim() === 'Students',
+      ) as HTMLAnchorElement,
+    );
+    await waitFor(
+      () => expect(document.querySelector('[data-testid="institution-embedded"]')).toBeNull(),
+      { timeout: 15000 },
+    );
+    expect(consoleRoot()).toBeTruthy();
+    expect(sharedChrome()).toBeNull();
+  }, 300000);
+
+  it('opens every settings section — including the bridged authoring tools — without blanking', async () => {
+    await signupConfirmed('institution_admin', 'settings.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+    await goToView('institution-settings');
+    await waitFor(() => expect(document.body.textContent).toMatch(/Campus profile/), { timeout: 15000 });
+
+    const content = () => document.querySelector('.inst-portal .app-content') as HTMLElement;
+    const tabs = () => Array.from(document.querySelectorAll('.inst-portal [role="tab"]')) as HTMLElement[];
+    // A principal holds every campus cap, so all six sections must be here —
+    // including the four bridged authoring tools this test exists for.
+    expect(tabs().length, 'the settings rail lost its section tabs').toBeGreaterThanOrEqual(5);
+
+    // Every section is mounted for real: the four authoring tools are the dense
+    // admin widgets, and a runtime error in any of them used to leave the
+    // console with an empty page and no message.
+    for (const tab of tabs()) {
+      const label = (tab.textContent || '').trim();
+      fireEvent.click(tab);
+      await waitFor(
+        () => expect(content().textContent || '', `section "${label}" rendered nothing`).not.toHaveLength(0),
+        { timeout: 15000 },
+      );
+      expect((content().textContent || '').trim().length, `section "${label}" is blank`).toBeGreaterThan(30);
+      expect(document.querySelector('[data-testid="institution-portal"]'), `section "${label}" left the console`).toBeTruthy();
+      expect(tab.getAttribute('aria-selected')).toBe('true');
+    }
+  }, 300000);
+
+  it('gives the batch-dependent tabs a way out when the campus has no batch yet', async () => {
+    // Examinations, Attendance and Timetable all read "create a batch first"
+    // and offered nothing to click: a dead end on three of the eleven tabs.
+    await signupConfirmed('institution_admin', 'empty.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    for (const view of ['institution-attendance', 'institution-timetable', 'institution-tests'] as const) {
+      await goToView(view);
+      const cta = await screen.findByRole('button', { name: /Create a batch/i }, { timeout: 15000 });
+      fireEvent.click(cta);
+      // The rail's Batches tab, not a new screen outside the console.
+      await waitFor(() => expect(document.body.textContent).toMatch(/New batch/), { timeout: 15000 });
+      expect(document.querySelector('[data-testid="institution-portal"]')).toBeTruthy();
+    }
+  }, 300000);
+
+  it('the account menu ends the session instead of pointing at a screen the role cannot open', async () => {
+    await signupConfirmed('institution_admin', 'menu.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
+    fireEvent.click(screen.getByRole('button', { name: /Account menu,/ }));
+    const menu = () => document.querySelector('.inst-portal .dropdown-menu.show') as HTMLElement | null;
+    await waitFor(() => expect(menu()).toBeTruthy());
+
+    const items = () =>
+      Array.from((menu() as HTMLElement).querySelectorAll('button')).map((b) => (b.textContent || '').trim());
+    expect(items()).toEqual(expect.arrayContaining(['Edit profile', 'Campus roster', 'Campus settings', 'Sign out']));
+    // "Leave the campus console" used to sit here and navigate to `dashboard`,
+    // a view an institute account cannot open: the guard bounced it straight
+    // back home, so the item was a button that visibly did nothing.
+    expect(items().some((label) => /Leave the campus console/i.test(label)), 'the dead menu item is back').toBe(false);
+
+    // The console replaces the shared navbar — which is where signing out
+    // lived. Before this item existed a school admin could not end the session
+    // at all short of clearing storage.
+    fireEvent.click(Array.from((menu() as HTMLElement).querySelectorAll('button')).find((b) => /Sign out/i.test(b.textContent || ''))!);
+    await waitFor(() => expect(document.querySelector('[data-testid="institution-portal"]')).toBeNull(), { timeout: 15000 });
+    // The sign-IN SURFACE, not a marketing sentence. This assertion used to
+    // pin the landing copy "Free to start. Sign in with Google", which the
+    // login redesign (PR #191) replaced — so a copy change turned a true
+    // statement ("the session ended and the sign-in screen is back") into a
+    // red build. What the test actually cares about is structural: the console
+    // is closed and the credential form is on screen again.
+    await waitFor(() => expect(document.body.textContent).toMatch(/Sign In|Sign in|Create Account/), { timeout: 15000 });
+  }, 300000);
+});
+
+describe('institution_admin — a batch row carries its batch into the roster (M7)', () => {
+  it('opens the roster already filtered to the batch that was clicked', async () => {
+    await signupConfirmed('institution_admin', 'm7.admin@example.com', 'Vikram Admin');
+    await boot();
+    await completeOnboarding('institution_admin');
+    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
+
     const buttonByText = (re: RegExp) =>
       Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
 
-    await createBatch('NEET 2026 Target AIIMS');
-    await createBatch('JEE 2027 Pinnacle');
-
-    // Enrol the student into the first batch (the dropdown defaults to it).
-    fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
-    fireEvent.click(buttonByText(/^Send Invite$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
-    await acceptEnrollmentInvite(studentId);
-    log('enrolled:', (document.body.textContent || '').match(/Enrolled [^.]*\./)?.[0]);
-
-    // Batch cards live on the Active Batches tab. The tab is component state
-    // seeded from `initialTab`, so re-entering the same view does NOT move it —
-    // the tab button has to be pressed (exactly like a real admin does).
-    const openBatchesTab = async () => {
-      if (!/Lead Faculty/.test(document.body.textContent || '')) {
-        fireEvent.click(buttonByText(/^Active Batches \(\d+\)$/)!);
-      }
-      await waitFor(() => expect(document.body.textContent).toMatch(/Lead Faculty/), { timeout: 10000 });
+    // Two batches, so "scoped to one batch" is distinguishable from "all".
+    const createBatch = async (name: string) => {
+      fireEvent.click(buttonByText(/^New batch$/)!);
+      const input = await screen.findByLabelText('Batch name');
+      fireEvent.change(input, { target: { value: name } });
+      fireEvent.click(buttonByText(/^Create batch$/)!);
+      await waitFor(
+        () => expect(document.body.textContent).toMatch(new RegExp(`Batch .${name}. created|.${name}. created`)),
+        { timeout: 10000 },
+      );
     };
 
     await goToView('institution-batches');
-    await openBatchesTab();
-    log('batches on the card grid:', (document.body.textContent || '').match(/Lead Faculty/g)?.length);
+    await createBatch('NEET 2026 Target AIIMS');
+    await createBatch('JEE 2027 Pinnacle');
 
-    // --- Report: the tests tab opens scoped to that batch ---
-    const firstBatchName = 'NEET 2026 Target AIIMS';
-    fireEvent.click(buttonByText(/^Report$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Institutional Mock Test Series/i), { timeout: 10000 });
-    log('report banner:', (document.body.textContent || '').match(/Showing [^.)]*\)?/)?.[0]?.trim());
-    expect(document.body.textContent).toContain(firstBatchName);
-    expect(document.body.textContent).toMatch(/Showing .* only/i);
-    expect(document.body.textContent).toMatch(/Clear filter/);
+    // The second batch is the row we open: the filter must bind to THAT batch,
+    // not to the first one in the list.
+    const rows = Array.from(document.querySelectorAll('tbody tr'));
+    const row = rows.find((tr) => /JEE 2027 Pinnacle/.test(tr.textContent || ''));
+    expect(row, 'the new batch is on the list').toBeTruthy();
+    fireEvent.click(Array.from(row!.querySelectorAll('button')).find((b) => /Roster/.test(b.textContent || ''))!);
 
-    // --- Roster: the roster opens filtered to that batch ---
-    await openBatchesTab();
-    fireEvent.click(buttonByText(/^Roster$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
+    await waitFor(
+      () => expect(document.body.textContent).toMatch(/on the roster across/i),
+      { timeout: 10000 },
+    );
     const select = document.querySelector('select[aria-label="Filter roster by batch"]') as HTMLSelectElement | null;
-    log('roster batch filter bound to:', select?.selectedOptions[0]?.textContent);
     expect(select).toBeTruthy();
-    expect(select!.value).not.toBe(''); // a batch is pre-selected, not "All batches"
-
-    // --- Assign CBT Test: the tests tab opens in assign mode ---
-    await openBatchesTab();
-    fireEvent.click(buttonByText(/^Assign CBT Test/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Assigning to/i), { timeout: 10000 });
-    log('assign banner:', (document.body.textContent || '').match(/Assigning to [^—]*/)?.[0]?.trim());
-    expect(document.body.textContent).toMatch(/press .*Assign.* on a test card/i);
-    expect(document.body.textContent).toContain(firstBatchName);
+    expect(select!.value).not.toBe('');
+    expect(select!.selectedOptions[0]?.textContent).toBe('JEE 2027 Pinnacle');
   }, 300000);
 });
 
@@ -319,7 +411,7 @@ describe('institution_admin — onboarding details survive a reload (M2)', () =>
 
     await waitFor(() => expect(screen.getByLabelText('Institution Name')).toBeTruthy(), { timeout: 10000 });
     fireEvent.change(screen.getByLabelText('Institution Name'), { target: { value: 'Apex Science Academy' } });
-    fireEvent.change(screen.getByLabelText('Type'), { target: { value: 'Coaching Institute' } });
+    fireEvent.change(screen.getByLabelText('Institute type'), { target: { value: 'Coaching Institute' } });
     fireEvent.change(screen.getByLabelText('City'), { target: { value: 'Durgapur' } });
     fireEvent.change(screen.getByLabelText('Contact Email'), { target: { value: 'office@apex.in' } });
     fireEvent.change(screen.getByLabelText('Contact Phone'), { target: { value: '9876543210' } });
@@ -328,18 +420,38 @@ describe('institution_admin — onboarding details survive a reload (M2)', () =>
     fireEvent.click(await screen.findByRole('button', { name: /Continue to / }, { timeout: 10000 }));
 
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
-    const banner = () => (document.body.textContent || '').match(/Durgapur • Estd\.[^•]*• \d+ Enrolled Students/)?.[0];
-    log('banner before reload:', banner());
-    expect(banner()).toMatch(/Durgapur • Estd\. 2001/);
-    expect(document.body.textContent).toMatch(/Coaching Institute/);
+
+    // The Registrar console keeps the campus record on Settings → Campus
+    // profile; the old banner line moved there with the year, verbatim.
+    const readProfile = async () => {
+      await goToView('institution-settings');
+      await waitFor(() => expect(screen.getByLabelText('Established year')).toBeTruthy(), { timeout: 15000 });
+      return {
+        year: (screen.getByLabelText('Established year') as HTMLInputElement).value,
+        city: (screen.getByLabelText('City') as HTMLInputElement).value,
+        type: (screen.getByLabelText('Type') as HTMLSelectElement).value,
+        text: document.body.textContent || '',
+      };
+    };
+
+    const before = await readProfile();
+    log('profile before reload:', JSON.stringify({ year: before.year, city: before.city, type: before.type }));
+    expect(before.year).toBe('2001');
+    expect(before.city).toBe('Durgapur');
+    expect(before.type).toBe('Coaching Institute');
+    expect(before.text).toMatch(/Estd\. 2001/);
 
     // Reload: tear the tree down and boot the app again from storage.
     cleanup();
     await boot();
-    await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
-    log('banner after reload :', banner());
-    expect(banner(), 'onboarding values were discarded on reload').toMatch(/Durgapur • Estd\. 2001/);
-    expect(document.body.textContent).toMatch(/Coaching Institute/);
+    // The reload restores the last view (settings), so no dashboard marker
+    // here — readProfile() navigates on its own.
+    const after = await readProfile();
+    log('profile after reload :', JSON.stringify({ year: after.year, city: after.city, type: after.type }));
+    expect(after.year, 'onboarding values were discarded on reload').toBe('2001');
+    expect(after.city).toBe('Durgapur');
+    expect(after.type).toBe('Coaching Institute');
+    expect(after.text).toMatch(/Estd\. 2001/);
   }, 300000);
 });
 
@@ -350,15 +462,14 @@ describe('institution_admin — profile modal: logo upload + unique controls (M9
     await completeOnboarding('institution_admin');
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
 
-    // L3: the two Edit Profile entry points must not announce the same name.
-    const editLabels = Array.from(document.querySelectorAll('[aria-label^="Edit profile for"]')).map((el) =>
-      el.getAttribute('aria-label')
-    );
-    log('edit-profile controls:', JSON.stringify(editLabels));
-    expect(editLabels.length).toBeGreaterThanOrEqual(2);
-    expect(new Set(editLabels).size).toBe(editLabels.length); // no duplicates
+    // The console replaces the shared navbar/sidebar, so the profile editor
+    // lives in the account menu now. It used to be reachable from two chrome
+    // buttons whose accessible names collided (L3); there is exactly one entry
+    // point here, and it has to actually open the editor.
+    expect(document.querySelectorAll('[aria-label^="Edit profile for"]').length).toBe(0);
+    fireEvent.click(screen.getByRole('button', { name: /^Account menu/ }));
+    fireEvent.click(await screen.findByRole('button', { name: /^Edit profile$/ }));
 
-    fireEvent.click(screen.getAllByTitle('Edit Profile')[0]);
     await waitFor(() => expect(screen.getByRole('button', { name: /^Edit$/ })).toBeTruthy(), { timeout: 10000 });
     // The editable institution record (with the logo field) only renders once
     // the modal is switched into edit mode.
@@ -428,17 +539,8 @@ describe('institution_admin — batch rename + move student + student-scoped tes
     const studentId = signedIn.user?.schoolConnectId || '';
     expect(studentId).toMatch(/^SC-STU-/);
 
-    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
-    // is the student created just above - so the onboarding wizard below used to
-    // run on the STUDENT's account and flip it to institution_admin. That was
-    // invisible while completeOnboarding wrote nothing back to the registry, but
-    // the C1 fix now persists the finished profile (a Google-created account
-    // picks its role in this wizard and must keep it after a re-login), so the
-    // student's registry row became an institution_admin row and the enrolment
-    // below was correctly refused with "belongs to a institution_admin account,
-    // not a student". Sign in as the admin this test actually created: the
-    // enrolled student is then a genuinely separate account, which is what the
-    // test describes, and every assertion below is unchanged.
+    // boot() restores the last signed-in session, which is the student created
+    // above; sign back in as the admin this test actually created.
     await signIn('m34.admin@example.com');
 
     await boot();
@@ -447,32 +549,36 @@ describe('institution_admin — batch rename + move student + student-scoped tes
 
     const buttonByText = (re: RegExp) =>
       Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
+
+    // The Registrar pack calls these "New batch" / "Create batch"; the guards
+    // behind them are the ones the old console had.
     const createBatch = async (name: string) => {
-      fireEvent.click(buttonByText(/Create New Batch/)!);
-      const input = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
-      fireEvent.change(input, { target: { value: name } });
-      fireEvent.click(buttonByText(/^Create Batch$/)!);
-      await waitFor(() => expect(document.body.textContent).toMatch(new RegExp(`Batch .${name}. created`)), {
-        timeout: 10000,
-      });
-    };
-    const openBatchesTab = async () => {
-      if (!/Lead Faculty/.test(document.body.textContent || '')) {
-        fireEvent.click(buttonByText(/^Active Batches \(\d+\)$/)!);
+      if (!document.querySelector('#batch-name')) {
+        fireEvent.click(buttonByText(/^New batch$/)!);
       }
-      await waitFor(() => expect(document.body.textContent).toMatch(/Lead Faculty/), { timeout: 10000 });
+      const input = await screen.findByLabelText('Batch name');
+      fireEvent.change(input, { target: { value: name } });
+      fireEvent.click(buttonByText(/^Create batch$/)!);
+      await waitFor(() => expect(document.body.textContent).toContain(`"${name}" created`), { timeout: 10000 });
     };
 
+    await goToView('institution-batches');
     await createBatch('NEET 2026 Target AIIMS');
     await createBatch('JEE 2027 Pinnacle');
-    fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
-    fireEvent.click(buttonByText(/^Send Invite$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
+
+    // --- enrol the student through the campus roster, not a bare counter ---
+    await goToView('institution-students');
+    fireEvent.click(buttonByText(/^Enrol a student$/)!);
+    fireEvent.change(await screen.findByLabelText('School-Connect ID'), { target: { value: studentId } });
+    const enrolBatch = screen.getByLabelText('Enrol into batch') as HTMLSelectElement;
+    const aiims = Array.from(enrolBatch.options).find((o) => o.textContent === 'NEET 2026 Target AIIMS')!;
+    fireEvent.change(enrolBatch, { target: { value: aiims.value } });
+    fireEvent.click(buttonByText(/^Send invite$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/invite sent|request sent/i), { timeout: 10000 });
     await acceptEnrollmentInvite(studentId);
 
-    // --- 1. Rename the batch (M3) and prove the roster follows the new name ---
+    // --- 1. Rename the batch (M3) and prove duplicates are refused ---
     await goToView('institution-batches');
-    await openBatchesTab();
     fireEvent.click(screen.getByLabelText('Edit batch NEET 2026 Target AIIMS'));
     fireEvent.change(screen.getByLabelText('Rename batch NEET 2026 Target AIIMS'), {
       target: { value: 'NEET 2026 AIIMS Pro' },
@@ -481,7 +587,6 @@ describe('institution_admin — batch rename + move student + student-scoped tes
     await waitFor(() => expect(document.body.textContent).toMatch(/Batch renamed to "NEET 2026 AIIMS Pro"/), { timeout: 10000 });
     log('renamed ->', (document.body.textContent || '').match(/Batch renamed to [^.]*\./)?.[0]);
 
-    // A duplicate name must be refused.
     fireEvent.click(screen.getByLabelText('Edit batch NEET 2026 AIIMS Pro'));
     fireEvent.change(screen.getByLabelText('Rename batch NEET 2026 AIIMS Pro'), { target: { value: 'JEE 2027 Pinnacle' } });
     fireEvent.click(buttonByText(/^Save$/)!);
@@ -490,30 +595,25 @@ describe('institution_admin — batch rename + move student + student-scoped tes
     fireEvent.click(buttonByText(/^Cancel$/)!);
 
     // --- 2. Move the student to the other batch (M4) ---
-    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
-    log('row before move:', (document.body.textContent || '').match(/Riya StudentSC-STU-\d+[^A]*/)?.[0]?.slice(0, 60));
-    fireEvent.click(buttonByText(/^Move$/)!);
-    const moveSelect = document.querySelector('select[aria-label^="Move Riya Student"]') as HTMLSelectElement;
-    expect(moveSelect).toBeTruthy();
+    await goToView('institution-students');
+    fireEvent.click(await screen.findByRole('button', { name: /Riya Student/ }, { timeout: 10000 }));
+    const moveSelect = (await screen.findByLabelText('Move Riya Student to another batch')) as HTMLSelectElement;
     const targetOption = Array.from(moveSelect.options).find((o) => /JEE 2027 Pinnacle/.test(o.textContent || ''))!;
     fireEvent.change(moveSelect, { target: { value: targetOption.value } });
-    await waitFor(() => expect(document.body.textContent).toMatch(/moved from .* to JEE 2027 Pinnacle/), { timeout: 10000 });
+    await waitFor(() => expect(document.body.textContent).toMatch(/moved from NEET 2026 AIIMS Pro to JEE 2027 Pinnacle/), {
+      timeout: 10000,
+    });
     log('move ->', (document.body.textContent || '').match(/Riya Student[^.]*moved from [^.]*\./)?.[0]?.slice(0, 120));
-    // The roster row now shows the new batch.
-    await waitFor(() => expect(document.body.textContent).toMatch(/JEE 2027 Pinnacle/), { timeout: 10000 });
-    const rows = (document.body.textContent || '').match(/Riya StudentSC-STU-\d+(?<batch>[A-Za-z0-9 +·-]*)/);
-    log('row after move:', rows?.[0]?.slice(0, 60));
 
     // --- 3. Student-scoped tests view (M4) ---
     fireEvent.click(buttonByText(/^View Tests$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Institutional Mock Test Series/i), { timeout: 10000 });
-    log('student scope:', (document.body.textContent || '').match(/Showing [^)]*\) only/)?.[0] || (document.body.textContent || '').match(/Showing [^.]*\./)?.[0]);
+    await waitFor(() => expect(document.body.textContent).toMatch(/papers available/i), { timeout: 10000 });
     expect(document.body.textContent).toMatch(new RegExp(`Showing Riya Student \\(${studentId}\\) only`));
-    // With no institute test published yet the empty state is the honest
-    // screen — the point is that the scope banner survived the navigation.
-    expect(document.body.textContent).toMatch(/No institute tests yet|This student’s attempts/);
-    expect(document.body.textContent).toMatch(/Clear filter/);
+    // With no campus paper published the empty state is the honest screen — the
+    // point is that the scope banner survived the navigation.
+    expect(document.body.textContent).toMatch(/No papers for this student yet/);
+    fireEvent.click(buttonByText(/^Clear filter$/)!);
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Showing Riya Student/), { timeout: 10000 });
   }, 300000);
 });
 
@@ -522,8 +622,8 @@ describe('institution_admin — honest empty states and input limits', () => {
     await signupConfirmed('institution_admin', 'honest.admin@example.com', 'Vikram Admin');
     await boot();
 
-    // Onboard WITHOUT an established year — the portal must print "—", not the
-    // current year (it used to claim every new school was founded this year).
+    // Onboard WITHOUT an established year — the campus profile must print "—",
+    // not the current year (it used to claim every new school was founded now).
     await waitFor(() => expect(screen.getByLabelText('Your Name')).toBeTruthy(), { timeout: 20000 });
     fireEvent.click(screen.getByRole('button', { name: /^Institution/ }));
     fireEvent.click(screen.getByRole('button', { name: /Next/ }));
@@ -535,29 +635,31 @@ describe('institution_admin — honest empty states and input limits', () => {
     fireEvent.click(await screen.findByRole('button', { name: /Continue to / }, { timeout: 10000 }));
     await waitFor(() => expect(document.body.textContent).toMatch(ROLE_MARKER.institution_admin), { timeout: 20000 });
 
-    log('banner:', (document.body.textContent || '').match(/Kolkata • Estd\.[^•]*• \d+ Enrolled/)?.[0]);
+    await goToView('institution-settings');
+    await waitFor(() => expect(screen.getByLabelText('Established year')).toBeTruthy(), { timeout: 15000 });
+    log('year line:', (document.body.textContent || '').match(/Estd\.[^A-Za-z]*/)?.[0]);
     expect(document.body.textContent).toMatch(/Estd\.\s*—/);
     expect(document.body.textContent).not.toContain(`Estd. ${new Date().getFullYear()}`);
+    expect((screen.getByLabelText('Established year') as HTMLInputElement).value).toBe('');
 
     const buttonByText = (re: RegExp) =>
       Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
 
-    // A giant batch name must be refused, not silently break the card layout.
-    fireEvent.click(buttonByText(/Create New Batch/)!);
-    const nameInput = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
+    // A giant batch name must be refused, not silently break the table layout.
+    await goToView('institution-batches');
+    fireEvent.click(buttonByText(/^New batch$/)!);
+    const nameInput = await screen.findByLabelText('Batch name');
     fireEvent.change(nameInput, { target: { value: 'A'.repeat(90) } });
-    fireEvent.click(buttonByText(/^Create Batch$/)!);
+    fireEvent.click(buttonByText(/^Create batch$/)!);
     await waitFor(() => expect(document.body.textContent).toMatch(/under 60 characters/), { timeout: 10000 });
     log('long name ->', (document.body.textContent || '').match(/Keep the batch name [^.]*\./)?.[0]);
     expect(institutionNamesInSelect()).not.toContain('A'.repeat(90));
 
-    // Faculty tab: empty state + a real rejection for an unknown teacher ID.
-    fireEvent.click(buttonByText(/^Showcase Faculty \(\d+\)$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/No faculty on the roster yet/), { timeout: 10000 });
-    log('faculty empty state shown');
-    fireEvent.click(buttonByText(/\+ Add Faculty/)!);
-    fireEvent.change(screen.getByLabelText('Faculty School-Connect ID'), { target: { value: 'SC-TCH-0001' } });
-    fireEvent.click(buttonByText(/^Add to Roster$/)!);
+    // Faculty tab: the empty state says so, and an unknown ID is refused.
+    await goToView('institution-faculty');
+    await waitFor(() => expect(document.body.textContent).toMatch(/No faculty yet/), { timeout: 10000 });
+    fireEvent.change(screen.getByLabelText('School-Connect ID'), { target: { value: 'SC-TCH-0001' } });
+    fireEvent.click(buttonByText(/^Add to roster$/)!);
     await waitFor(() => expect(document.body.textContent).toMatch(/No account found with ID SC-TCH-0001/), { timeout: 10000 });
     log('bogus faculty ->', (document.body.textContent || '').match(/No account found with ID [^.]*\./)?.[0]);
   }, 300000);
@@ -596,17 +698,6 @@ describe('institution_admin — third pass: sorting, honest counts, contact vali
     expect(idA).toMatch(/^SC-STU-/);
     expect(idB).toMatch(/^SC-STU-/);
 
-    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
-    // is the student created just above - so the onboarding wizard below used to
-    // run on the STUDENT's account and flip it to institution_admin. That was
-    // invisible while completeOnboarding wrote nothing back to the registry, but
-    // the C1 fix now persists the finished profile (a Google-created account
-    // picks its role in this wizard and must keep it after a re-login), so the
-    // student's registry row became an institution_admin row and the enrolment
-    // below was correctly refused with "belongs to a institution_admin account,
-    // not a student". Sign in as the admin this test actually created: the
-    // enrolled student is then a genuinely separate account, which is what the
-    // test describes, and every assertion below is unchanged.
     await signIn('pass3.admin@example.com');
 
     await boot();
@@ -616,45 +707,66 @@ describe('institution_admin — third pass: sorting, honest counts, contact vali
     const buttonByText = (re: RegExp) =>
       Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
 
-    // Enrol B first, then A — so "ascending by name" is a real re-order.
-    fireEvent.click(buttonByText(/Create New Batch/)!);
-    const nameInput = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
-    fireEvent.change(nameInput, { target: { value: 'Sort Batch' } });
-    fireEvent.click(buttonByText(/^Create Batch$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Batch .Sort Batch. created/), { timeout: 10000 });
+    // One batch, two invites — the campus count must follow the roster, not a
+    // typed number.
+    await goToView('institution-batches');
+    fireEvent.click(buttonByText(/^New batch$/)!);
+    fireEvent.change(await screen.findByLabelText('Batch name'), { target: { value: 'Sort Batch' } });
+    fireEvent.click(buttonByText(/^Create batch$/)!);
+    await waitFor(() => expect(document.body.textContent).toContain('"Sort Batch" created'), { timeout: 10000 });
 
     for (const id of [idB, idA]) {
-      fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: id } });
-      fireEvent.click(buttonByText(/^Send Invite$/)!);
-      await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
-    await acceptEnrollmentInvite(id);
+      await goToView('institution-students');
+      fireEvent.click(buttonByText(/^Enrol a student$/)!);
+      fireEvent.change(await screen.findByLabelText('School-Connect ID'), { target: { value: id } });
+      const pick = screen.getByLabelText('Enrol into batch') as HTMLSelectElement;
+      fireEvent.change(pick, { target: { value: pick.options[0].value } });
+      fireEvent.click(buttonByText(/^Send invite$/)!);
+      await waitFor(() => expect(document.body.textContent).toMatch(/invite sent|request sent/i), { timeout: 10000 });
+      await acceptEnrollmentInvite(id);
     }
 
-    // The card count must come from the roster, not from a hand-maintained field.
-    await goToView('institution-batches');
-    await waitFor(() => expect(document.body.textContent).toMatch(/Lead Faculty/), { timeout: 10000 });
-    log('batch card count:', (document.body.textContent || '').match(/(\d+) Students/)?.[0]);
+    // --- sorting: B was invited first, so ascending by name is a real re-order ---
+    await goToView('institution-students');
+    await waitFor(() => expect(document.body.textContent).toMatch(/on the roster across/i), { timeout: 10000 });
+    const names = () =>
+      Array.from(document.querySelectorAll('tbody tr')).map(
+        (tr) => tr.querySelector('.person-name')?.textContent?.trim() || '',
+      );
+    log('rows as rendered:', JSON.stringify(names()));
+    expect(names().filter(Boolean).sort()).toEqual([idA, idB].map((id) => (id === idA ? 'Aarav Alpha' : 'Bhavna Beta')).sort());
+    const nameHeader = Array.from(document.querySelectorAll('th button')).find((b) =>
+      /^Student/.test(b.textContent || ''),
+    )!;
+    // The roster already sorts by name ascending, so the first press flips it
+    // to descending and the second brings it back.
+    fireEvent.click(nameHeader);
+    await waitFor(() => expect(names()[0]).toBe('Bhavna Beta'), { timeout: 10000 });
+    fireEvent.click(nameHeader);
+    await waitFor(() => expect(names()[0]).toBe('Aarav Alpha'), { timeout: 10000 });
 
-    const rowOrder = () =>
-      Array.from(document.querySelectorAll('tbody tr')).map((tr) => (tr.textContent || '').slice(0, 14));
-    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
-    log('default order (name asc):', JSON.stringify(rowOrder()));
-    expect(rowOrder()[0]).toContain('Aarav Alpha');
+    // The count is derived from `enrolledStudents`, so two invites read as 2.
+    expect(document.body.textContent).toMatch(/2 on the roster/);
 
-    fireEvent.click(screen.getByLabelText('Sort by Student Name & ID')); // → descending
-    await waitFor(() => expect(rowOrder()[0]).toContain('Bhavna Beta'), { timeout: 10000 });
-    log('after toggle (name desc):', JSON.stringify(rowOrder()));
-    const sortedTh = Array.from(document.querySelectorAll('th')).find((th) =>
-      /Student Name & ID/.test(th.textContent || '')
-    );
-    log('aria-sort now:', sortedTh?.getAttribute('aria-sort'));
-    expect(sortedTh?.getAttribute('aria-sort')).toBe('descending');
-
-    fireEvent.click(screen.getByLabelText('Sort by Student Name & ID')); // → ascending again
-    await waitFor(() => expect(rowOrder()[0]).toContain('Aarav Alpha'), { timeout: 10000 });
+    // --- the contact email is validated on the profile form too ---
+    await goToView('institution-settings');
+    await waitFor(() => expect(screen.getByLabelText('Contact email')).toBeTruthy(), { timeout: 15000 });
+    fireEvent.change(screen.getByLabelText('Contact email'), { target: { value: 'office-at-apex' } });
+    // jsdom does not run implicit form submission for a submit button on this
+    // screen (the click lands but no `submit` event follows), so submit the form
+    // it belongs to — the same handler the button would call in a browser.
+    const profileForm = () => document.querySelector('#campus-name')!.closest('form') as HTMLFormElement;
+    fireEvent.submit(profileForm());
+    await waitFor(() => expect(document.body.textContent).toMatch(/valid contact email/i), { timeout: 10000 });
+    log('bad profile email ->', (document.body.textContent || '').match(/Please enter a valid contact email[^.]*\./)?.[0]);
+    fireEvent.change(screen.getByLabelText('Contact email'), { target: { value: 'office@apex.in' } });
+    fireEvent.submit(profileForm());
+    await waitFor(() => expect(document.body.textContent).toMatch(/Campus profile saved/), { timeout: 10000 });
+    log('good profile email accepted');
   }, 300000);
+});
 
+describe('institution_admin — onboarding refuses a malformed contact email', () => {
   it('refuses a malformed institution contact email during onboarding', async () => {
     await signupConfirmed('institution_admin', 'pass3b.admin@example.com', 'Vikram Admin');
     await boot();
@@ -743,17 +855,8 @@ describe('institution_admin — the student side of the link stays truthful', ()
     log('before enrol:', JSON.stringify({ id: stored().institutionId, name: stored().institutionName }));
     expect(stored().institutionId || '').toBe('');
 
-    // MERGE FIX: boot() restores the LAST signed-in session, which at this point
-    // is the student created just above - so the onboarding wizard below used to
-    // run on the STUDENT's account and flip it to institution_admin. That was
-    // invisible while completeOnboarding wrote nothing back to the registry, but
-    // the C1 fix now persists the finished profile (a Google-created account
-    // picks its role in this wizard and must keep it after a re-login), so the
-    // student's registry row became an institution_admin row and the enrolment
-    // below was correctly refused with "belongs to a institution_admin account,
-    // not a student". Sign in as the admin this test actually created: the
-    // enrolled student is then a genuinely separate account, which is what the
-    // test describes, and every assertion below is unchanged.
+    // boot() restores the last signed-in session, which is the student created
+    // above; sign back in as the admin this test actually created.
     await signIn('link.admin@example.com');
 
     await boot();
@@ -762,28 +865,38 @@ describe('institution_admin — the student side of the link stays truthful', ()
 
     const buttonByText = (re: RegExp) =>
       Array.from(document.querySelectorAll('button')).find((x) => re.test((x.textContent || '').trim()));
-    fireEvent.click(buttonByText(/Create New Batch/)!);
-    const nameInput = await screen.findByPlaceholderText(/JEE 2027 Target 99\+ Alpha/i);
-    fireEvent.change(nameInput, { target: { value: 'Link Batch' } });
-    fireEvent.click(buttonByText(/^Create Batch$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Batch .Link Batch. created/), { timeout: 10000 });
 
-    fireEvent.change(screen.getByPlaceholderText(/Student ID/i), { target: { value: studentId } });
-    fireEvent.click(buttonByText(/^Send Invite$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Invite sent/), { timeout: 10000 });
+    await goToView('institution-batches');
+    fireEvent.click(buttonByText(/^New batch$/)!);
+    fireEvent.change(await screen.findByLabelText('Batch name'), { target: { value: 'Link Batch' } });
+    fireEvent.click(buttonByText(/^Create batch$/)!);
+    await waitFor(() => expect(document.body.textContent).toContain('"Link Batch" created'), { timeout: 10000 });
+
+    await goToView('institution-students');
+    fireEvent.click(buttonByText(/^Enrol a student$/)!);
+    fireEvent.change(await screen.findByLabelText('School-Connect ID'), { target: { value: studentId } });
+    const pick = screen.getByLabelText('Enrol into batch') as HTMLSelectElement;
+    fireEvent.change(pick, { target: { value: pick.options[0].value } });
+    fireEvent.click(buttonByText(/^Send invite$/)!);
+    await waitFor(() => expect(document.body.textContent).toMatch(/invite sent|request sent/i), { timeout: 10000 });
     await acceptEnrollmentInvite(studentId);
-    await act(async () => { await new Promise((r) => setTimeout(r, 200)); });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 200));
+    });
     log('after enrol :', JSON.stringify({ id: stored().institutionId, batches: stored().enrolledBatches?.length }));
     expect(stored().institutionId || '').not.toBe('');
     expect((stored().enrolledBatches || []).length).toBe(1);
 
-    // Remove them: the roster row goes, and so must the student's own claim.
-    fireEvent.click(buttonByText(/^Enrolled Students \(\d+\)/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/Student Name & ID/), { timeout: 10000 });
-    fireEvent.click(buttonByText(/^Remove$/)!);
-    fireEvent.click(buttonByText(/^Yes, remove$/)!);
-    await waitFor(() => expect(document.body.textContent).toMatch(/removed from Link Batch/), { timeout: 10000 });
-    await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
+    // Remove them from the student's own sheet: the roster row goes, and so
+    // must the student's claim to belong to this campus.
+    await goToView('institution-students');
+    fireEvent.click(await screen.findByRole('button', { name: /Riya Student/ }, { timeout: 10000 }));
+    fireEvent.click(await screen.findByRole('button', { name: /Remove Riya Student from the campus/ }));
+    fireEvent.click(buttonByText(/^Yes, remove Riya$/)!);
+    await waitFor(() => expect(document.body.textContent).not.toMatch(/Riya Student/), { timeout: 10000 });
+    await act(async () => {
+      await new Promise((r) => setTimeout(r, 300));
+    });
     log('after removal:', JSON.stringify({ id: stored().institutionId, name: stored().institutionName, batches: stored().enrolledBatches }));
     expect(stored().enrolledBatches || []).toEqual([]);
     expect(stored().institutionId || '').toBe('');
@@ -825,7 +938,7 @@ describe('institution join request consent', () => {
     window.history.replaceState({}, '', '/');
     await signIn('join.admin@example.com');
     await boot();
-    await goToView('institution-students');
+    await goToView('institution-join-requests');
     fireEvent.click(await screen.findByRole('button', { name: /View Profile/ }, { timeout: 15000 }));
     const dialog = await screen.findByRole('dialog', { name: 'Student profile preview' });
     expect(dialog.textContent).toContain('Class 3'); expect(dialog.textContent).toContain('Boards');

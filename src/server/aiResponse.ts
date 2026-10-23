@@ -34,21 +34,6 @@ const hasAny = (parsed: Record<string, any>, keys: string[]): boolean =>
     return v != null;
   });
 
-// ---------------------------------------------------------------------------
-// progress-report
-// ---------------------------------------------------------------------------
-
-export const PROGRESS_REPORT_KEYS = [
-  'reportTitle',
-  'generatedDate',
-  'executiveSummary',
-  'attendanceAndEffort',
-  'keyStrengths',
-  'areasNeedingSupport',
-  'parentActionableAdvice',
-  'institutionRating',
-] as const;
-
 /**
  * Normalise a model-authored progress report. Required keys are
  * `reportTitle`, `executiveSummary`, and the two array fields — a response

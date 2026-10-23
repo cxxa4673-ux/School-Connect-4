@@ -1,6 +1,8 @@
 import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
+import { ownSyllabusRecord, withOwnProgress, topicProgress } from '../../lib/syllabusProgress';
 import { useApp } from '../../context/AppContext';
+import { createTestAudienceGate } from '../../lib/testListAudience';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
 import {
   SITE_URL,
@@ -13,7 +15,7 @@ import {
   websiteNode,
 } from '../../lib/seo';
 import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check } from 'lucide-react';
+import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen } from 'lucide-react';
 import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
@@ -33,10 +35,12 @@ import {
   fireGoalConfetti,
 } from '../ui/animations';
 import { LibraryQuickCard } from './LibraryQuickCard';
+import { LearnerCampusCard } from './LearnerCampusCard';
 import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
+import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests } from '../../lib/trackRules';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
   Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
@@ -81,6 +85,7 @@ export const StudentDashboard: React.FC = () => {
     questions,
     institution,
     syllabus,
+    studentSyllabusRecords,
     dailyGoals,
     toggleGoal,
     testAttempts,
@@ -211,10 +216,40 @@ export const StudentDashboard: React.FC = () => {
   // An independent aspirant may still choose to take a test, but their home
   // dashboard must not imply that they belong to an institution's CBT setup.
   const isIndependentAspirant = currentUser.accountType === 'independent' || !currentUser.institutionId;
-  const accuracyMetricLabel = isIndependentAspirant ? 'Recent Practice Accuracy' : 'Recent Test Accuracy';
-  const emptyAccuracyHint = isIndependentAspirant ? 'Try a practice set' : 'Take your first test';
-  const browseTestsCtaLabel = isIndependentAspirant ? 'Explore Practice Tests' : 'Browse Test Series';
-  const latestAttemptLabel = isIndependentAspirant ? 'practice attempt' : 'mock test';
+  // Prep track (UserProfile.enrolledExams). A school-only student has no exam
+  // track at all, so every PYQ surface below stays hidden and the numbers are
+  // framed as class/school work rather than "exam prep" they never opted into.
+  const schoolOnly = isSchoolOnly(currentUser);
+  const schoolLinked = isSchoolLinked(currentUser);
+  const onExamTrack = hasExamTrack(currentUser);
+  // Labels follow the TRACK, not "do you belong to an institution?": a
+  // school-only student's numbers come from class papers and practice sets, and
+  // calling that "Recent Test Accuracy" next to a JEE countdown was the kind of
+  // label the exam switch audit flagged.
+  const accuracyMetricLabel = schoolOnly && schoolLinked
+    ? 'Recent School Test Accuracy'
+    : isIndependentAspirant
+      ? 'Recent Practice Accuracy'
+      : 'Recent Test Accuracy';
+  const emptyAccuracyHint = schoolOnly
+    ? schoolLinked
+      ? 'Attempt a school paper'
+      : 'Try a practice set'
+    : isIndependentAspirant
+      ? 'Try a practice set'
+      : 'Take your first test';
+  const browseTestsCtaLabel = schoolOnly
+    ? schoolLinked
+      ? 'School Tests'
+      : 'Explore Practice Tests'
+    : isIndependentAspirant
+      ? 'Explore Practice Tests'
+      : 'Browse Test Series';
+  const latestAttemptLabel = schoolOnly
+    ? 'practice attempt'
+    : isIndependentAspirant
+      ? 'practice attempt'
+      : 'mock test';
 
   // The "AI Weakness Alert" must never invent a topic for a user with no data.
   // Derive the weakest subject from the latest attempt's own subject scores;
@@ -260,12 +295,15 @@ export const StudentDashboard: React.FC = () => {
     return filtered.length > 0 ? filtered : num >= 11 ? examScoped : [];
   }, [syllabus, currentUser?.standardClass, currentExam]);
 
-  const totalTopics = scopedSyllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
-  const completedTopics = scopedSyllabus.reduce(
-    (acc, ch) => acc + ch.topics.filter((t) => t.completed).length,
-    0
-  );
-  const syllabusPercent = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+  /**
+   * Shared curriculum + the STUDENT'S own ticks (see lib/syllabusProgress).
+   * Without the overlay this card said "0% · 0/490" for a student who had
+   * finished more than half of their topics, because completion is stored on
+   * `student_syllabus_records`, never on the published chapter row.
+   */
+  const myOwnRecord = ownSyllabusRecord(studentSyllabusRecords, currentUser);
+  const myScopedSyllabus = withOwnProgress(scopedSyllabus, myOwnRecord);
+  const { done: completedTopics, total: totalTopics, percent: syllabusPercent } = topicProgress(myScopedSyllabus);
 
   // PYQ launcher cards: per-subject counts + year span from the loaded bank.
   // Only this student's exam counts here — a NEET aspirant must not see JEE
@@ -374,9 +412,14 @@ export const StudentDashboard: React.FC = () => {
   // Test" for students with no Full Mock on file — the mislabel the AI-Booster
   // card below had already stopped doing. Same rule now: no Full Mock, no fake
   // launch; the CTA routes to Test Series instead and says so.
-  const mockTest = tests.find((t) => t.testType === 'Full Mock');
+  // The dashboard launches a paper directly, so it must honour the same
+  // audience gate as the catalogue: without it, a draft or a paper targeted at
+  // another batch could be started from the home card even though the list
+  // correctly hid it.
+  const homeAudience = createTestAudienceGate(currentUser, institution, testAttempts);
+  const mockTest = tests.find((t) => t.testType === 'Full Mock' && homeAudience.canSit(t));
   // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
-  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster');
+  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster' && homeAudience.canSit(t));
   const mockCtaLabel = mockTest
     ? isIndependentAspirant
       ? 'Start Practice Test'
@@ -526,7 +569,9 @@ export const StudentDashboard: React.FC = () => {
         <div className="space-y-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
-              {currentExam} Target
+              {schoolOnly
+                ? `School track${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`
+                : `${currentExam} Target`}
             </span>
             <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
           </div>
@@ -540,8 +585,12 @@ export const StudentDashboard: React.FC = () => {
           <p className="text-xs sm:text-sm text-slate-300">
             Welcome back, {currentUser.name}!{' '}
             {currentUser.institutionName
-              ? `Enrolled at ${currentUser.institutionName}${currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ''}`
-              : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
+              ? `Enrolled at ${currentUser.institutionName}${
+                  onExamTrack && currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ' • School track'
+                }`
+              : schoolOnly
+                ? 'School / class study • Exam prep is off'
+                : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
           </p>
         </div>
 
@@ -554,8 +603,13 @@ export const StudentDashboard: React.FC = () => {
             <Play className="w-4 h-4 fill-white" aria-hidden="true" />
             <span>{mockCtaLabel}</span>
           </Button>
-          <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
-            <span>Solve PYQs</span>
+          {/* School-only students have no PYQ screen (trackRules.seesPYQ), so
+              the CTA points at the school side instead of a refused view. */}
+          <Button
+            variant="secondary"
+            onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
+          >
+            <span>{schoolOnly ? 'My Syllabus' : 'Solve PYQs'}</span>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
           </Button>
           {/* WhatsApp share progress */}
@@ -877,11 +931,16 @@ export const StudentDashboard: React.FC = () => {
 
         <StaggerItem className="h-full">
         <AnimatedCard
-          onClick={() => setCurrentView('pyq')}
+          onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
           className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
         >
           <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Solved PYQs Bank</span>
+            <span className="text-xs font-semibold text-slate-300">
+              {/* A school-only student never sits PYQ papers, so the tile
+                  reports their own attempts instead of an exam bank they do
+                  not have. */}
+              {schoolOnly ? 'Solved Questions' : 'Solved PYQs Bank'}
+            </span>
             <Award className="w-4 h-4 text-purple-400" />
           </div>
           <div className="mt-3">
@@ -932,12 +991,14 @@ export const StudentDashboard: React.FC = () => {
           </Chip>
           </StaggerItem>
         ))}
+        {!schoolOnly && (
         <StaggerItem>
         <Chip onClick={() => setCurrentView('pyq')}>
           <Target className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
           <span className="text-cyan-300">Solved Papers</span>
         </Chip>
         </StaggerItem>
+        )}
         <StaggerItem>
         <Chip onClick={() => setCurrentView('mind-maps')}>
           <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
@@ -953,7 +1014,47 @@ export const StudentDashboard: React.FC = () => {
           {/* Library / Book Store / Meri Study — ek tap me (Library hi base hai) */}
           <LibraryQuickCard />
 
-          {/* Quick PYQ Launcher Box */}
+          {/* Quick PYQ Launcher Box — prep track only. A school-only student
+              gets the school-side panel instead: their own class subjects and
+              how much of the syllabus is done, which is the work they are
+              actually doing. */}
+          {schoolOnly && (
+            <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
+              <div className="flex items-start gap-2">
+                <BookOpen className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold leading-snug text-white">
+                    School track{schoolLinked ? ` · ${currentUser.institutionName || 'your school'}` : ''}
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    {currentUser.standardClass ? `${currentUser.standardClass} · ` : ''}
+                    {syllabusPercent}% of your syllabus ticked off.{' '}
+                    {/* Class 1–8 cannot hold an entrance track at all
+                        (canSelectExam), so pointing them at Profile → Exam prep
+                        would send them looking for a control that is not there. */}
+                    {canSelectExam(currentUser.standardClass)
+                      ? 'Exam prep (PYQ) add karni ho to Profile → Exam prep se koi exam chuno.'
+                      : 'Class 1–8 ka scope school / board syllabus hi hai.'}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 flex flex-wrap gap-2">
+                <Chip onClick={() => setCurrentView('syllabus')}>
+                  <span className="text-emerald-300">Syllabus Tracker</span>
+                </Chip>
+                <Chip onClick={() => setCurrentView('study')}>
+                  <span className="text-sky-300">Study chapters</span>
+                </Chip>
+                {seesClassroomTests(currentUser) && (
+                  <Chip onClick={() => setCurrentView('test-series')}>
+                    <span className="text-amber-300">Classroom Tests</span>
+                  </Chip>
+                )}
+              </div>
+            </div>
+          )}
+
+          {!schoolOnly && (
           <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-3">
               <div className="min-w-0 flex items-start gap-2">
@@ -1000,6 +1101,7 @@ export const StudentDashboard: React.FC = () => {
               })}
             </StaggerList>
           </div>
+          )}
 
           {/* Daily Goals Checklist Section */}
           <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
@@ -1061,6 +1163,21 @@ export const StudentDashboard: React.FC = () => {
               ))}
             </StaggerList>
           </div>
+
+          {/* School records: attendance, today's periods, homework. Its own card
+              decides what to show — data, or an honest explanation of why there
+              is none (no campus yet / no batch yet / the load failed). It must
+              never vanish silently: a student who is not in a batch still needs
+              to know that they are not, and what to do about it.
+
+              PLACEMENT: it used to sit full-width at the very top of the
+              dashboard, above every other card. A five-block school record
+              there pushed the whole page down and broke the two-column rhythm —
+              the daily work (goals, PYQ) belongs first. It now closes the main
+              column, under Today's Preparation Goals and beside Daily
+              Challenges, which also fills the empty band that used to sit below
+              the goals on a wide screen. */}
+          {currentUser.role === 'student' && <LearnerCampusCard />}
         </div>
 
         {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}

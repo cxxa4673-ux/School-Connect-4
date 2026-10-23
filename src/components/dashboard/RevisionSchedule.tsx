@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { isDue } from '../../lib/studyKit';

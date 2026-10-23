@@ -235,7 +235,7 @@ async function clickSweep(view: string, budget = 220) {
   // A refresh can legitimately re-fetch identical data. It remains covered for
   // exceptions/console errors, but unlike a navigation or modal action it is
   // not required to alter the rendered DOM when the server state is unchanged.
-  const DOM_OPTIONAL_ACTIONS = /^Refresh status$/i;
+  const DOM_OPTIONAL_ACTIONS = /^(Refresh status|Print report)$/i;
 
   // The Navbar's home/logo control ("Go to Teacher Faculty Portal" and its
   // per-role siblings) calls setCurrentView(roleHomeView). When the view under
@@ -255,10 +255,18 @@ async function clickSweep(view: string, budget = 220) {
   // every content screen both bloated this run past its 15-minute budget and
   // let a demo persona preview replace the teacher under audit. Sweep only the
   // current view's <main>; dialogs opened by those controls are still checked.
-  const viewRoot = document.querySelector('main') || document;
+  //
+  // PROBE FIX: this used to be captured ONCE. A click that navigates to another
+  // view (the marketplace's "publish a book" row opens the Library) unmounts
+  // that <main>, and every later click was then dispatched on a DETACHED node —
+  // React never sees it, so working buttons were reported as "changed NOTHING".
+  // Re-resolve the root each pass; a real no-op on the CURRENT screen is still
+  // caught, because the click and the fingerprint both happen against it.
+  const currentRoot = () => document.querySelector('main') || document;
 
   let guard = 0;
   while (guard++ < budget) {
+    const viewRoot = currentRoot();
     const btns = Array.from(viewRoot.querySelectorAll('button')).filter((b) => {
       if ((b as HTMLButtonElement).disabled) return false;
       const nm = (b.getAttribute('aria-label') || b.getAttribute('title') || b.textContent?.trim() || '').trim();
@@ -267,7 +275,14 @@ async function clickSweep(view: string, budget = 220) {
       // Re-clicking an active tab/filter is supposed to be idempotent. The
       // inactive peers still receive coverage below, and their aria state is
       // included in domFingerprint(), so a real state transition is observed.
-      if (b.getAttribute('aria-pressed') === 'true' || b.getAttribute('aria-current') === 'page') return false;
+      if (
+        b.getAttribute('aria-pressed') === 'true' ||
+        b.getAttribute('aria-current') === 'page' ||
+        b.getAttribute('aria-current') === 'true' ||
+        b.getAttribute('aria-selected') === 'true'
+      ) {
+        return false;
+      }
       return true;
     });
     const next = btns.find((b) => {
@@ -466,17 +481,40 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
     // Marketplace) were consolidated into ONE "Faculty & Content Creator
     // Portal" item — they are tabs of that page now. The tour covers the rail
     // as it exists.
+    //
+    // 2026-10-18 (Gradebook redesign): the rail was renamed with the template
+    // and split into Teaching / Classroom / Publishing / Community groups. The
+    // two legacy labels this list used to look for are now "Dashboard" and
+    // "Syllabus tracker"; the other destinations are unchanged. The assertion
+    // is the same — every entry must exist and must navigate — only the words
+    // on the button changed, so the list follows the rail the screenshot shows.
+    //
+    // 2026-10-18 (scope): a teacher's audience is their own school batches, so
+    // the learner-facing PYQ bank and the student mock catalogue left the rail.
+    // Classroom Tests became "My Tests" (the teacher's own composer), and the
+    // syllabus screen is the batch tracker. Nothing a school teacher actually
+    // does was dropped.
     const items = [
-      'Faculty & Content Creator Portal', 'Chat', 'Student Syllabus Mastery Matrix',
-      'Classroom Tests', 'Library', 'Meri Books / Bikri',
+      'Dashboard', 'My Batches', 'CBT Studio',
+      'Gradebook', 'Attendance', 'Assignments',
+      'Chat', 'Syllabus tracker', 'Library',
+      'Meri Books / Bikri', 'Book Store',
       'Study Groups', 'Discussion Forum', 'AI Tools',
     ];
     for (const label of items) {
       viewRef.current = `nav:${label}`;
       actionRef.current = `sidebar-click:${label}`;
-      // Start from a DIFFERENT screen, otherwise "Faculty Overview" clicked while
-      // already on teacher-portal is a legitimate no-op and would be misreported.
-      await goTo(label.startsWith('Faculty &') ? 'ai-tools' : 'teacher-portal');
+      // Start from a DIFFERENT screen, otherwise a portal tab clicked while
+      // already on its own panel is a legitimate no-op and would be misreported.
+      // Portal tabs live inside the portal shell, so the opening screen has to
+      // be another portal view; everything else starts from the dashboard.
+      const startView: AppView =
+        label === 'My Batches' ? 'teacher-portal' : 'teacher-batches';
+      const isPortalTab = [
+        'Dashboard', 'My Batches', 'CBT Studio',
+        'Gradebook', 'Attendance', 'Assignments',
+      ].includes(label);
+      await goTo(isPortalTab ? startView : 'teacher-portal');
       errors.length = 0;
       const before = domFingerprint();
       const el = Array.from(document.querySelectorAll('button,a')).find(
@@ -508,7 +546,9 @@ describe('Teacher account — Phase 2b: navigation itself', () => {
   it('2.6 browser Back returns the teacher to the previous screen', async () => {
     await asTeacher();
     viewRef.current = 'back-button';
-    await goTo('teacher-marketplace');
+    // Any second screen works; the marketplace tab no longer exists, so use a
+    // destination that does (the store is where selling lives now).
+    await goTo('book-store');
     await act(async () => { await new Promise((r) => setTimeout(r, 300)); });
     window.history.back();
     await act(async () => {

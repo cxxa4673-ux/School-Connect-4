@@ -53,12 +53,6 @@ export interface TestTemplate {
   count: number;
   minutes: number;
 }
-export interface ReadingPosition {
-  book: string;
-  chapter: number;
-  page: number;
-  completed: boolean;
-}
 export const chapterKey = (exam: string, subject: string, chapter: string) =>
   JSON.stringify([exam, subject, chapter]);
 export const questionHasKey = (q: Question) =>

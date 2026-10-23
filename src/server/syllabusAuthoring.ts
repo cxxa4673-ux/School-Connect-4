@@ -55,6 +55,10 @@ export interface SyllabusChapterRow {
   status: string;
   is_high_yield: boolean;
   formula_sheet_available: boolean;
+  /** NULL = the shared platform syllabus. Set = this school's own copy. */
+  institution_id?: string | null;
+  /** Set on a school's copy: the platform chapter it came from. */
+  source_chapter_id?: string | null;
 }
 
 /**
@@ -136,6 +140,11 @@ export function normalizeChapterPayload(
         : 'Not Started',
       is_high_yield: (body.isHighYield ?? body.is_high_yield) === true,
       formula_sheet_available: (body.formulaSheetAvailable ?? body.formula_sheet_available) !== false,
+      // NEVER taken from the client — `registerSyllabusAuthoring` stamps it from
+      // the caller's profile below. A client-supplied institution_id would let
+      // one school write into another's curriculum (or into the platform's).
+      institution_id: null,
+      source_chapter_id: sanitize(body.sourceChapterId ?? body.source_chapter_id, 120) || null,
     },
   };
 }
@@ -161,14 +170,24 @@ export function registerSyllabusAuthoring(
   const authorize = async (
     db: SupabaseClient,
     req: Request
-  ): Promise<{ ok: true; role: string } | { ok: false; code: string; message: string }> => {
+  ): Promise<
+    | { ok: true; role: string; uid: string; institutionId: string }
+    | { ok: false; code: string; message: string }
+  > => {
     const email = String((req as any).user?.email || '');
     const uid = String((req as any).user?.id || '');
-    if (isPlatformAdminEmail(email)) return { ok: true, role: 'platform_admin' };
+    if (isPlatformAdminEmail(email)) return { ok: true, role: 'platform_admin', uid, institutionId: '' };
     if (!uid) return { ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' };
-    const { data } = await db.from('profiles').select('role').eq('id', uid).maybeSingle();
+    const { data } = await db
+      .from('profiles')
+      .select('role, institution_id')
+      .eq('id', uid)
+      .maybeSingle();
     const role = (data as { role?: string } | null)?.role || '';
-    if (role === 'teacher' || role === 'institution_admin') return { ok: true, role };
+    const institutionId = (data as { institution_id?: string | null } | null)?.institution_id || '';
+    if (role === 'teacher' || role === 'institution_admin') {
+      return { ok: true, role, uid, institutionId };
+    }
     return {
       ok: false,
       code: 'NOT_STAFF',
@@ -192,9 +211,33 @@ export function registerSyllabusAuthoring(
 
     const action = req.body?.action === 'remove' ? 'remove' : 'publish';
 
+    /**
+     * Who owns the row already stored under this id?
+     *
+     * Returns '' for a platform row, the owning school's id for a school copy,
+     * and `null` when no such row exists (a brand-new chapter).
+     *
+     * Upsert/delete by id is a blind write: without this check a school that
+     * learned another school's chapter id could overwrite — or delete — that
+     * school's curriculum, and a school could delete a shared default.
+     */
+    const storedOwner = async (id: string): Promise<string | null> => {
+      const { data } = await db
+        .from('syllabus_chapters')
+        .select('id, institution_id')
+        .eq('id', id)
+        .maybeSingle();
+      if (!data) return null;
+      return ((data as { institution_id?: string | null }).institution_id || '') as string;
+    };
+
     if (action === 'remove') {
       const id = sanitize(req.body?.id, 120);
       if (!id) return bad(res, 'BAD_REQUEST', 'Chapter id missing.');
+      const owner = await storedOwner(id);
+      if (owner && owner !== who.institutionId && who.role !== 'platform_admin') {
+        return bad(res, 'NOT_YOURS', 'Yeh chapter aapke school ka nahi hai — delete nahi kar sakte.', 403);
+      }
       const { error } = await db.from('syllabus_chapters').delete().eq('id', id);
       if (error) return bad(res, 'DB_ERROR', 'Chapter delete nahi hua. Thodi der baad try karein.', 500);
       return res.json({ ok: true, id, message: 'Chapter delete ho gaya — ab kisi student ko nahi dikhega.' });
@@ -202,6 +245,29 @@ export function registerSyllabusAuthoring(
 
     const parsed = normalizeChapterPayload(req.body?.chapter);
     if (!parsed.ok) return bad(res, 'BAD_REQUEST', parsed.error);
+
+    // WHO OWNS THE ROW (copy-on-write).
+    //
+    //   platform owner  → NULL  (the shared NCERT/default curriculum)
+    //   school staff    → their institution id, and the row is a COPY
+    //
+    // The client cannot choose this: `normalizeChapterPayload` always returns
+    // institution_id: null and the value below is the only thing that sets it.
+    // A school that edits "Ray Optics" therefore never changes the default that
+    // every other school (and every independent student) reads.
+    parsed.row.institution_id = who.institutionId || null;
+
+    // Same rule on write: a school may only replace a row it owns. A platform
+    // default (owner '') is replaced only by the platform admin — everyone else
+    // writes their own copy on a fresh id (see AppContext#updateSyllabusChapter).
+    const existingOwner = await storedOwner(parsed.row.id);
+    if (
+      existingOwner &&
+      existingOwner !== (who.institutionId || '') &&
+      who.role !== 'platform_admin'
+    ) {
+      return bad(res, 'NOT_YOURS', 'Yeh chapter aapke school ka nahi hai — edit nahi kar sakte.', 403);
+    }
 
     // Upsert on the chapter id: re-publishing an existing chapter edits it
     // instead of creating a duplicate row with the same id (which Postgres

@@ -1,0 +1,272 @@
+/* Colorlib Login Page V08-inspired sign-in surface. Kept scoped so public
+   landing embeds and the rest of the application retain their own themes. */
+.school-login-v08 {
+  --login-ink: #292b28;
+  --login-muted: #777a73;
+  --login-peach: #ffe4d7;
+  --login-coral: #d9482d;
+  --login-green: #328961;
+  min-height: 100vh;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(20px, 5vw, 64px);
+  color: var(--login-ink);
+  background: #e1f5eb;
+  isolation: isolate;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.school-login-v08::before,
+.school-login-v08::after {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  border-radius: 50%;
+  pointer-events: none;
+}
+.school-login-v08::before {
+  width: clamp(170px, 25vw, 340px);
+  height: clamp(170px, 25vw, 340px);
+  right: -100px;
+  top: -125px;
+  background: #ccd5ff;
+}
+.school-login-v08::after {
+  width: clamp(135px, 21vw, 280px);
+  height: clamp(135px, 21vw, 280px);
+  left: -80px;
+  bottom: -115px;
+  background: #ffdd68;
+}
+
+.school-login-shell {
+  width: min(100%, 980px);
+  min-height: 550px;
+  display: grid;
+  grid-template-columns: 0.92fr 1.08fr;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgb(37 88 63 / 15%), 0 4px 14px rgb(37 88 63 / 7%);
+  animation: school-login-arrive 520ms cubic-bezier(.2,.8,.2,1) both;
+}
+
+.school-login-art {
+  min-width: 0;
+  padding: 30px 34px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--login-peach);
+  position: relative;
+}
+.school-login-art::before,
+.school-login-art::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid rgb(206 106 84 / 13%);
+  pointer-events: none;
+}
+.school-login-art::before { width: 240px; height: 240px; left: -145px; top: 145px; }
+.school-login-art::after { width: 165px; height: 165px; right: -102px; bottom: 8px; }
+.school-login-art-brand {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  position: relative;
+  z-index: 1;
+}
+.school-login-brand-mark {
+  width: 42px;
+  height: 42px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: white;
+  background: var(--login-green);
+  box-shadow: 0 7px 16px rgb(50 137 97 / 20%);
+}
+.school-login-brand-mark svg { width: 23px; height: 23px; }
+.school-login-brand-caption {
+  display: block;
+  margin-top: 4px;
+  color: #92766c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .15em;
+}
+.school-login-art-brand h1,
+.school-login-art-brand h2 {
+  margin: 0;
+  color: #2f483a;
+  font-size: 20px;
+  font-weight: 850;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.school-login-illustration {
+  width: min(100%, 360px);
+  margin: 20px 0 8px;
+  position: relative;
+  z-index: 1;
+}
+.school-login-illustration svg { width: 100%; height: auto; overflow: visible; }
+/* Plant eyes close while the password is hidden and focused, then open when
+   Show password is toggled, matching the playful interaction in the reference. */
+.school-login-plant-eyes { transform-box: fill-box; transform-origin: center; transition: transform .18s ease; }
+.school-login-v08:has(input[type="password"]:focus) .school-login-plant-eyes { transform: scaleY(.15); }
+.school-login-art-note {
+  width: min(100%, 255px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 68%);
+  box-shadow: 0 7px 20px rgb(123 83 66 / 7%);
+  position: relative;
+  z-index: 1;
+}
+.school-login-note-check {
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
+  background: #50a36e;
+}
+.school-login-art-note strong,
+.school-login-art-note small { display: block; }
+.school-login-art-note strong { color: #425a48; font-size: 11px; }
+.school-login-art-note small { margin-top: 2px; color: #868a7f; font-size: 10px; }
+
+.school-login-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(28px, 5vw, 58px) clamp(26px, 5.5vw, 66px) 24px;
+  background: #fff;
+}
+.school-login-content > div {
+  width: 100%;
+  max-width: 470px;
+  margin-inline: auto;
+}
+/* Remove the former dark auth-card shell; the white split panel is the card. */
+.school-login-content > div:has(> div > .school-login-authcard),
+.school-login-content > div:has(.school-login-authcard) {
+  max-width: 470px;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  backdrop-filter: none !important;
+}
+.school-login-content .school-login-authcard { width: 100%; }
+.school-login-content .text-slate-50,
+.school-login-content .text-slate-100,
+.school-login-content .text-slate-200,
+.school-login-content .text-slate-300,
+.school-login-content .text-slate-400,
+.school-login-content .text-slate-500 {
+  color: var(--login-ink) !important;
+}
+.school-login-content .text-slate-500 { color: var(--login-muted) !important; }
+.school-login-content .text-blue-400,
+.school-login-content .text-cyan-400 { color: var(--login-coral) !important; }
+.school-login-content .bg-slate-700\/70,
+.school-login-content .bg-slate-700\/60 { background: #e8e3dc !important; }
+.school-login-content .border-slate-700,
+.school-login-content .border-slate-700\/60,
+.school-login-content .border-slate-700\/50,
+.school-login-content .border-slate-800 { border-color: #eee9e3 !important; }
+.school-login-content input,
+.school-login-content select {
+  min-height: 48px;
+  border: 1px solid #e7e3dd !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #343631 !important;
+  box-shadow: 0 2px 7px rgb(60 49 41 / 4%);
+}
+.school-login-content input::placeholder { color: #a1a19b !important; opacity: 1; }
+.school-login-content input:focus,
+.school-login-content select:focus {
+  border-color: #e68a69 !important;
+  outline: 0;
+  box-shadow: 0 0 0 3px rgb(230 138 105 / 14%) !important;
+}
+.school-login-content input + p { color: var(--login-muted); }
+.school-login-content button[class*="bg-blue-600"] {
+  border-color: transparent !important;
+  border-radius: 999px !important;
+  background: var(--login-coral) !important;
+  color: white !important;
+  box-shadow: 0 7px 15px rgb(217 72 45 / 17%);
+}
+.school-login-content button[class*="bg-blue-600"]:hover { background: #c43b24 !important; }
+.school-login-content button[class*="bg-slate-800"] {
+  border: 1px solid #ebe6df !important;
+  border-radius: 999px !important;
+  background: #fff !important;
+  color: #4e524d !important;
+}
+.school-login-content button[class*="bg-slate-800"]:hover { background: #fff8f4 !important; }
+.school-login-content button[class*="bg-transparent"] { color: var(--login-coral) !important; }
+.school-login-content [role="tablist"] { padding: 3px; border-radius: 999px; background: #f7f4f0; }
+.school-login-content [role="tab"] { border-radius: 999px !important; }
+.school-login-content [role="tab"][aria-selected="true"] {
+  border-color: transparent !important;
+  background: #fff !important;
+  color: var(--login-coral) !important;
+  box-shadow: 0 2px 8px rgb(67 57 46 / 10%);
+}
+.school-login-content .school-login-links { margin-top: 8px; }
+.school-login-content .school-login-links > a { color: #547c63 !important; }
+.school-login-content nav[aria-label="Legal information"] { color: #8a8b85; }
+.school-login-content nav[aria-label="Legal information"] a { color: #858981 !important; }
+.school-login-content > div > p:last-child { color: #92948c !important; }
+
+@keyframes school-login-arrive {
+  from { opacity: 0; transform: translateY(12px) scale(.992); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 760px) {
+  .school-login-v08 { align-items: flex-start; padding: 16px; }
+  .school-login-shell { width: min(100%, 510px); min-height: 0; grid-template-columns: 1fr; border-radius: 20px; }
+  .school-login-art { min-height: 168px; padding: 19px 22px 16px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; }
+  .school-login-art-brand { align-self: start; gap: 9px; }
+  .school-login-brand-mark { width: 36px; height: 36px; border-radius: 12px; }
+  .school-login-art-brand h1, .school-login-art-brand h2 { font-size: 18px; }
+  .school-login-brand-caption { font-size: 8px; }
+  .school-login-illustration { width: 146px; grid-column: 2; grid-row: 1 / span 2; margin: -2px -8px -15px 0; }
+  .school-login-art-note { width: auto; justify-self: start; padding: 7px 10px; gap: 7px; }
+  .school-login-art-note small { display: none; }
+  .school-login-art-note strong { font-size: 10px; }
+  .school-login-content { padding: 25px 24px 19px; }
+}
+@media (max-width: 400px) {
+  .school-login-v08 { padding: 10px; }
+  .school-login-art { min-height: 145px; padding: 16px; }
+  .school-login-illustration { width: 118px; }
+  .school-login-content { padding: 22px 17px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .school-login-shell { animation: none; }
+}

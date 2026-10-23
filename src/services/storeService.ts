@@ -1,5 +1,6 @@
 import { fetchCollection, upsertCollection, upsertCollectionResult } from './dataService';
 import { getStorageMode } from '../lib/config';
+import { authorizedFetch } from './serverAuth';
 import {
   PLATFORM_FEE_PCT,
   type OrderStatus,
@@ -223,21 +224,6 @@ export const updateOrderStatus = (
     o.id === orderId ? { ...o, ...patch, status, updatedAt: now } : o,
   );
 
-/** Gateway checkout se aaya payload verify karo (manual me always ok). */
-export const verifyOrderPayment = async (
-  order: StoreOrder,
-  payload?: Record<string, unknown>,
-): Promise<{ ok: boolean; paymentId?: string; error?: string }> => {
-  const gateway = getActiveGateway();
-  if (order.amountPaise === 0) return { ok: true, paymentId: `free_${order.id}` };
-  if (!gateway.verifyPayment) return { ok: true };
-  return gateway.verifyPayment({
-    orderId: order.id,
-    gatewayOrderId: order.gatewayOrderId,
-    payload,
-  });
-};
-
 /* --------------------------------------------------------- entitlements */
 
 /** Jin items ka access mil gaya (free turant, paid payment ke baad). */
@@ -410,13 +396,43 @@ export const fetchItemContentUrl = async (itemId: string): Promise<string | null
 };
 
 /**
- * Item kholne ka URL: private content pehle (cloud), warna listing ka url.
- * UI ko sirf yahi call karna hai — kahin bhi seedha `item.url` use na ho.
+ * Fresh download link from the server, or null if this deployment cannot give
+ * one.
+ *
+ * The URL saved on a listing is a *stored* signed link. That was fine when the
+ * backend was Supabase (a link can be signed for a year), but an S3-compatible
+ * bucket caps a presigned URL at 7 days — and a book bought last year must
+ * still open. Asking the server re-signs on demand AND re-checks that this
+ * account is entitled, which a stored URL can never do.
+ *
+ * Every failure path returns null on purpose: the caller then falls back to the
+ * stored URL, so an older deployment (no /api/storage/link route) or a local
+ * mode still opens files exactly as before.
+ */
+export const fetchFreshContentUrl = async (itemId: string): Promise<string | null> => {
+  if (!itemId || getStorageMode() !== 'supabase') return null;
+  try {
+    const res = await authorizedFetch(
+      `/api/storage/link?listingId=${encodeURIComponent(itemId)}`,
+    );
+    if (!res.ok) return null;
+    const body = (await res.json().catch(() => null)) as { url?: string } | null;
+    return body?.url ? String(body.url) : null;
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * Item kholne ka URL: fresh link pehle, phir private content, warna listing ka
+ * url. UI ko sirf yahi call karna hai — kahin bhi seedha `item.url` use na ho.
  */
 export const contentUrlFor = async (item: {
   id: string;
   url?: string;
 }): Promise<string | null> => {
+  const fresh = await fetchFreshContentUrl(item.id);
+  if (fresh) return fresh;
   const privateUrl = await fetchItemContentUrl(item.id);
   if (privateUrl) return privateUrl;
   const inline = String(item.url || '').trim();

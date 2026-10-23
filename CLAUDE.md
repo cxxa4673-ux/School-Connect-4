@@ -5,9 +5,17 @@ working on **School-Connect**. Read this before making changes.
 
 ## What this is
 
-A SaaS education platform for competitive-exam prep (JEE / NEET / SSC / UPSC /
-CBSE). React 19 + TypeScript + Vite frontend, Express backend, Gemini AI
-(server-side), Supabase (optional behind a localStorage fallback).
+A SaaS education platform: school (Class 1–12) **and** competitive-exam prep
+(Boards, JEE Main, JEE Advanced, WBJEE, NEET UG, CUET UG, NDA/CDS). React 19 +
+TypeScript + Vite frontend, Express backend, a server-side AI chain
+(Groq → NVIDIA → Gemini → free.ai), Supabase (optional, behind a localStorage
+fallback).
+
+Four portals — **student, teacher, parent, institution** — plus a platform-admin
+console. Student and institution/teacher surfaces are deliberately separate
+components with separate shells; the theme follows the role (teaching
+designation → teacher theme, principal/non-teaching → institution theme).
+Do not merge them.
 
 ## Critical: TWO operating modes
 
@@ -16,7 +24,7 @@ The app auto-detects its mode. **Never hardcode env reads in a component.**
 | Mode | Trigger | Auth | Data |
 |------|---------|------|------|
 | **supabase** | `VITE_SUPABASE_URL` **and** `VITE_SUPABASE_ANON_KEY` are set | Real (Supabase Auth) | Supabase tables (localStorage = cache) |
-| **local** | neither is set (default) | Demo (validated email+password shape) | localStorage only |
+| **local** | neither is set (default) | Local accounts (validated email+password shape) | localStorage only |
 
 - Mode detection lives in `src/lib/config.ts` (`getStorageMode()`).
 - All data reads/writes go through `src/services/dataService.ts` (write-through
@@ -35,15 +43,58 @@ The app auto-detects its mode. **Never hardcode env reads in a component.**
 - Passwords are never stored in localStorage.
 - `.env` and all variants are git-ignored. Only `.env.example` is committed.
 
+## Schema compatibility (v1 must keep working) — MUST follow
+
+This repository ships **frozen release tags** (`v1.0.0`, `v2.0.0`, … — see
+`docs/VERSIONING.md`). Rolling the code back is instant (`git checkout v1.0.0`,
+or "Promote to Production" on the host) — but the **database is shared**, so an
+old build must keep working against the newest schema. That is only true if
+every migration is additive.
+
+**The rule: `v2` may ADD. `v2` may never SUBTRACT, RENAME or NARROW.**
+
+| Never in a migration | Why rolling back breaks |
+|---|---|
+| `DROP TABLE`, `TRUNCATE`, unscoped `DELETE FROM` | the rows v1 reads are gone |
+| `DROP COLUMN` | v1 still `SELECT`s/`INSERT`s it → PostgREST 400 on every call that names it |
+| `ALTER COLUMN … TYPE` / `SET NOT NULL` | rewrites values, or rejects rows v1 already leaves null |
+| `RENAME TO` / `RENAME COLUMN` | v1 asks for the old name |
+| `DROP SCHEMA/TYPE/DOMAIN/EXTENSION` | objects v1 depends on disappear |
+
+Allowed, and how to change a shape instead: **add** a new nullable (or
+`DEFAULT`ed) column and write both; **add** a new table and start reading it
+when the old one is retired; `DROP POLICY/INDEX/VIEW/FUNCTION IF EXISTS` + the
+matching `CREATE` (idempotent re-declare, used everywhere in this repo).
+A `CHECK` constraint or a `NOT NULL` on existing data is legal but must be
+backfilled first — it can reject rows the old build still writes.
+
+**This is enforced, not remembered:**
+`npm run check:additive` (also the last step of `npm run check:schema`) scans
+`supabase/migrations/**`, and `src/lib/__tests__/additiveMigrations.test.ts` pins
+it. Pre-existing exceptions live in `scripts/additive-sql-baseline.json`, each
+with a written reason, under a ratchet that only lets the list shrink.
+
+- **Never edit `scripts/additive-sql-baseline.json` to silence the gate.** If a
+  new migration trips it, the migration is wrong — rewrite it additively.
+- Need a genuinely destructive change? Don't ship it against a live tag. It
+  waits for a release where the old tag is retired (documented in
+  `docs/VERSIONING.md`), and lands as its own reviewed migration.
+- A new migration still needs its `dashboard_setup.sql` `-- FILE:` block and
+  `npm run sync:setup-sql` (see "Where to add code"); the additive rule applies
+  to both copies.
+
 ## Commands
 
 ```
 npm install      # install deps
-npm run dev      # dev server http://0.0.0.0:3000
+npm run dev      # dev server http://0.0.0.0:3000 (Vite middleware + Express)
+npm run preview  # build, then serve the REAL production bundle
 npm run lint     # tsc --noEmit type-check
-npm test         # vitest unit tests
+npm test         # vitest unit tests (346 files / 3,681 tests, ~16 min)
 npm run check:schema   # drift + migrations<->setup coverage + auth DDL + sync + apply/converge
 npm run check:sql-applies # dono SQL paths ko PGlite par chala kar verify karo
+npm run check:demo-purge  # demo data purge SQL still deletes every demo table
+npm run check:buttons     # button inventory budget (no dead/unlabelled buttons)
 npm run build    # production build -> dist/
 npm start        # serve production build
 ```
@@ -81,6 +132,26 @@ npm start        # serve production build
   NotFoundView, EmptyState, LegalPages, ErrorBoundary.
 - The floating AI bot (`ConnectAIAssistant`) is intentionally **not mounted** in
   chat views (`doubt-chat`, `chat`, `teacher-doubts`) — see `App.tsx`.
+- `AppView` in `src/context/AppContext.tsx` is the route union (53 views). Deep
+  links are `?view=…`; the public institute profile also carries `ins=<id>`.
+
+## Demo school (v2.1.6) — do not regress
+
+- The demo is **in-browser only**: `src/lib/demoLocalStore.ts` builds the seed
+  (in memory) and `dataService` reads demo tables from it. Only the session
+  ticket (`sc_demo_session`: owner, lens, school name) touches storage, so a
+  reload rebuilds an identical school. **Never** write demo rows to Supabase,
+  and never send a demo lens header to `/api/*`.
+- Signing out clears the in-memory store (otherwise the next account on the same
+  tab reads the previous visitor's school) but keeps the owner-scoped ticket.
+- A demo lens ALWAYS lands on a console shell, so `DemoLensBar` is mounted in
+  the faculty and campus console branches too — without it the lens is a
+  one-way door.
+- Access is server-granted: `DEMO_ACCESS_EMAILS` ∪ platform admins ∪
+  `demo_access_grants` (`src/server/demoSchool.ts`, `/api/demo/status`).
+  There is no public demo login and no demo credentials in the UI.
+- "Remove demo" must delete only the demo keys; `supabase/DELETE_DEMO_DATA.sql`
+  is the operator-side purge for rows created by the older server-seeded demo.
 
 ## SEO / AEO / GEO (read before touching metadata)
 
@@ -167,6 +238,8 @@ See `docs/ARCHITECTURE.md`, `docs/INFRASTRUCTURE.md`, `docs/SYLLABUS_MULTI_EXAM_
 
 Any AI that writes or edits code in this repository MUST treat the 16-phase workflow as a required engineering process, not optional advice. Before editing, inspect the relevant architecture, contracts, roles, services, schema, security rules, and tests. Implement the smallest complete change, preserve existing behavior and public contracts, and do not rewrite working code without a concrete requirement. After editing, run the relevant tests, type-check, build, security/schema checks, and a clean diff review. Add regression coverage for changed behavior, report every skipped or environment-blocked check honestly, and never claim a line-by-line review or production verification that was not actually performed. Never expose secrets, bypass service boundaries, weaken permissions/RLS, force dependency updates, or leave unrelated/generated changes in the diff.
 
+**Migrations are additive — always.** `v1` stays deployable against the same database (see "Schema compatibility" above). Never drop, rename or narrow anything a released tag reads, and never move `scripts/additive-sql-baseline.json` to make the gate pass.
+
 ---
 
 ## 2026-09-08 agent notes (branch `arena/01a0815d-school-connect-4`)
@@ -180,5 +253,5 @@ Any AI that writes or edits code in this repository MUST treat the 16-phase work
 - `SyllabusTracker.tsx` duplicates its tail under `edit_file` — always
   grep-verify EOF after edits. Python `str.replace` with assert-counts is the
   reliable edit path in this repo.
-- Gate before handoff: `tsc --noEmit`, `npx vitest run` (479), `npm run build`,
-  dev-server smoke (`/api/health` + OTP round-trip).
+- Gate before handoff: `npx tsc --noEmit`, `npx vitest run`, `npm run build`,
+  `npm run check:schema`, dev-server smoke (`/api/health` + OTP round-trip).

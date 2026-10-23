@@ -1,5 +1,6 @@
 import { Institution, SubjectName, UserRole } from '../../types';
 
+
 export type AuthIdentifierKind = 'email' | 'phone' | null;
 
 export const AUTH_ROLES: { value: UserRole; label: string }[] = [
@@ -10,7 +11,6 @@ export const AUTH_ROLES: { value: UserRole; label: string }[] = [
 
 export const AUTH_TEACHER_SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
 export const AUTH_INSTITUTION_TYPES: Institution['type'][] = ['School', 'Coaching Institute', 'Tuition Center'];
-export const AUTH_DESIGNATIONS = ['Principal', 'Director', 'Coordinator', 'Administrator', 'Owner'];
 
 /** Detect whether the user is typing an email address, a mobile number, or neither yet. */
 export function detectIdentifierKind(raw: string): AuthIdentifierKind {

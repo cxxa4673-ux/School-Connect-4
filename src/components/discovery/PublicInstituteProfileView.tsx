@@ -10,12 +10,10 @@
  * unlisted institute 404s here, which is the point.
  */
 import React from 'react';
-import {
-  MapPin, Phone, ShieldCheck, GraduationCap, Users, CalendarDays,
-  ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle,
-} from 'lucide-react';
+import { MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays, ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } from '../../services/discoveryService';
+import { demoInstituteListings, demoInstituteReviews } from '../../lib/demoInstitutes';
 import type { InstitutionReview, PublicInstitutionListing } from '../../types';
 import { useSEOMeta } from '../../lib/seo';
 import { openInstitutesDirectory, readInstituteParam, locationLine, feesLine, waEnquiryLink, starsOf, averageRating } from './discoveryHelpers';
@@ -69,6 +67,14 @@ export const PublicInstituteProfileView: React.FC = () => {
     }
     setLoading(true);
     setError('');
+    // DEMO: same rule as the directory — the demo rows live in this browser.
+    const demo = demoInstituteListings()?.find((listing) => listing.id === id);
+    if (demo) {
+      setInst(demo);
+      setReviews(demoInstituteReviews(id) || []);
+      setLoading(false);
+      return;
+    }
     const res = await fetchPublicInstitutionDetail(id);
     if (res.ok && res.data) {
       setInst(res.data.institution);
@@ -203,9 +209,19 @@ export const PublicInstituteProfileView: React.FC = () => {
         <div className="flex-1 min-w-0">
           <h1 className="text-xl sm:text-2xl font-extrabold text-slate-100 flex items-center gap-2 flex-wrap">
             {inst.name}
-            <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-0.5 rounded-md">
-              <ShieldCheck className="w-3 h-3" /> VERIFIED
-            </span>
+            {/* The VERIFIED badge is the PLATFORM's endorsement. A tuition that
+                listed itself is visible and searchable — it just does not
+                carry the badge until the platform admin approves it. */}
+            {inst.verified !== false && (
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-300 bg-emerald-500/10 border border-emerald-500/40 px-2 py-0.5 rounded-md">
+                <ShieldCheck className="w-3 h-3" /> VERIFIED
+              </span>
+            )}
+            {inst.verified === false && (
+              <span className="inline-flex items-center gap-1 text-xs font-bold text-slate-300 bg-slate-700/40 border border-slate-600/60 px-2 py-0.5 rounded-md">
+                <ShieldCheck className="w-3 h-3" /> LISTED
+              </span>
+            )}
           </h1>
           <p className="text-xs sm:text-sm text-slate-400 mt-1 flex items-center gap-1.5 flex-wrap">
             <MapPin className="w-3.5 h-3.5" /> {locationLine([inst.city, inst.district, inst.state])}

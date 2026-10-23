@@ -1,0 +1,174 @@
+/*!
+ * Institution sign-up — the Registrar skin for the onboarding wizard.
+ *
+ * The wizard is shared by every role and was written against the app's dark
+ * shell: navy page, white headings, blue→cyan gradient badge. A school that
+ * signed up for the Registrar console met that dark sheet first, before the
+ * light console it had just chosen.
+ *
+ * This file maps the wizard's utilities onto the Registrar tokens when the
+ * selected role is `institution_admin`. Nothing in the component's behaviour
+ * changes — the classes stay where they are, and every rule is scoped to
+ * `.inst-onboarding-skin`, which is only applied for that role.
+ *
+ * The palette lives here (rather than referencing `--rg-*`) because the wizard
+ * renders outside `.inst-portal`; the values are the template's light set.
+ */
+
+.inst-onboarding-skin {
+  --rg-primary: #0e5e61;
+  --rg-primary-btn: #0e5e61;
+  --rg-primary-btn-hover: #0a4b4e;
+  --rg-primary-soft: #e2f0ef;
+  --rg-ring: rgba(14, 94, 97, .22);
+  --rg-bg: #f2f5f6;
+  --rg-surface: #ffffff;
+  --rg-surface-2: #f6f8f9;
+  --rg-ink: #15222b;
+  --rg-ink-2: #3a4853;
+  --rg-muted: #5c6a75;
+  --rg-faint: #a3adb5;
+  --rg-line: #e2e7eb;
+  --rg-line-2: #cfd7dd;
+  --rg-good: #17703f;
+  --rg-good-soft: #e1f3e8;
+  --rg-good-fill: #22804b;
+  --rg-warn: #8a5300;
+  --rg-warn-soft: #fcefd3;
+  --rg-bad: #b1261d;
+  --rg-bad-soft: #fbe5e2;
+  --rg-bad-fill: #c73e32;
+  --rg-radius: 14px;
+  --rg-radius-sm: 10px;
+  --inst-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  background: var(--rg-bg);
+  color: var(--rg-ink);
+  font-family: var(--inst-font);
+}
+
+/* Surfaces */
+.inst-onboarding-skin [class*='bg-slate-9'] { background-color: var(--rg-surface) !important; }
+.inst-onboarding-skin [class*='bg-slate-8'] { background-color: var(--rg-surface-2) !important; }
+.inst-onboarding-skin [class*='bg-slate-7'] { background-color: var(--rg-line) !important; }
+
+/* Ink */
+.inst-onboarding-skin [class*='text-white'],
+.inst-onboarding-skin .text-slate-100 { color: var(--rg-ink) !important; }
+.inst-onboarding-skin .text-slate-300,
+.inst-onboarding-skin .text-slate-400 { color: var(--rg-ink-2) !important; }
+.inst-onboarding-skin .text-slate-500,
+.inst-onboarding-skin .text-slate-600 { color: var(--rg-muted) !important; }
+
+/* Semantic accents */
+.inst-onboarding-skin [class*='text-emerald-'],
+.inst-onboarding-skin [class*='text-green-'] { color: var(--rg-good) !important; }
+.inst-onboarding-skin [class*='text-rose-'],
+.inst-onboarding-skin [class*='text-red-'] { color: var(--rg-bad) !important; }
+.inst-onboarding-skin [class*='text-blue-'],
+.inst-onboarding-skin [class*='text-cyan-'],
+.inst-onboarding-skin [class*='text-indigo-'] { color: var(--rg-primary) !important; }
+
+/* Borders, corners, shadows */
+.inst-onboarding-skin [class*='border-slate-'] { border-color: var(--rg-line) !important; }
+.inst-onboarding-skin [class*='border-rose-'] { border-color: color-mix(in srgb, var(--rg-bad) 32%, transparent) !important; }
+.inst-onboarding-skin [class*='border-emerald-'] { border-color: color-mix(in srgb, var(--rg-good) 32%, transparent) !important; }
+.inst-onboarding-skin [class*='rounded-2xl'],
+.inst-onboarding-skin [class*='rounded-xl'] { border-radius: var(--rg-radius) !important; }
+.inst-onboarding-skin [class*='shadow'] { box-shadow: 0 1px 2px rgba(21, 34, 43, .05), 0 10px 28px -14px rgba(21, 34, 43, .18) !important; }
+.inst-onboarding-skin [class*='uppercase'] { text-transform: none !important; letter-spacing: 0 !important; }
+.inst-onboarding-skin [class*='tracking-wide'] { letter-spacing: 0 !important; }
+
+/* Soft tints used by the validation notes */
+.inst-onboarding-skin [class*='bg-rose-5'] { background-color: var(--rg-bad-soft) !important; }
+.inst-onboarding-skin [class*='bg-emerald-9'] { background-color: var(--rg-good-soft) !important; }
+
+/* The badge was a blue→cyan gradient: one solid teal tile in this palette. */
+.inst-onboarding-skin [class*='bg-gradient'] {
+  background-image: none !important;
+  background-color: var(--rg-primary-btn) !important;
+}
+
+/* An icon ON a filled surface stays white. */
+.inst-onboarding-skin [class*='bg-gradient'] [class*='text-white'],
+.inst-onboarding-skin [aria-pressed='true'] [class*='text-white'],
+.inst-onboarding-skin button[class*='bg-blue-6'] [class*='text-white'] { color: #ffffff !important; }
+
+/* Controls */
+.inst-onboarding-skin input,
+.inst-onboarding-skin select,
+.inst-onboarding-skin textarea {
+  background-color: var(--rg-surface) !important;
+  color: var(--rg-ink) !important;
+  border: 1px solid var(--rg-line-2) !important;
+  border-radius: var(--rg-radius-sm) !important;
+  font-family: var(--inst-font);
+}
+
+.inst-onboarding-skin input:focus,
+.inst-onboarding-skin select:focus,
+.inst-onboarding-skin textarea:focus {
+  border-color: var(--rg-focus, #1f8589) !important;
+  box-shadow: 0 0 0 3px var(--rg-ring) !important;
+  outline: none !important;
+}
+
+.inst-onboarding-skin input::placeholder,
+.inst-onboarding-skin textarea::placeholder { color: var(--rg-faint) !important; }
+
+/* Buttons (the shared primitive still speaks the old Tailwind vocabulary) */
+.inst-onboarding-skin button[class] {
+  border-radius: var(--rg-radius-sm);
+  font-family: var(--inst-font);
+  font-weight: 700;
+}
+
+.inst-onboarding-skin button[class*='bg-slate-8'] {
+  background-color: var(--rg-surface) !important;
+  border-color: var(--rg-line-2) !important;
+  color: var(--rg-ink) !important;
+}
+
+.inst-onboarding-skin button[class*='bg-slate-8']:hover { background-color: var(--rg-surface-2) !important; }
+
+.inst-onboarding-skin button[class*='bg-blue-6'] {
+  background-color: var(--rg-primary-btn) !important;
+  border-color: var(--rg-primary-btn) !important;
+  color: #ffffff !important;
+}
+
+.inst-onboarding-skin button[class*='bg-blue-6']:hover {
+  background-color: var(--rg-primary-btn-hover) !important;
+  border-color: var(--rg-primary-btn-hover) !important;
+}
+
+.inst-onboarding-skin button[class*='bg-emerald-6'] {
+  background-color: var(--rg-good-fill) !important;
+  border-color: var(--rg-good-fill) !important;
+  color: #ffffff !important;
+}
+
+.inst-onboarding-skin button[class*='bg-rose-6'] {
+  background-color: var(--rg-bad-fill) !important;
+  border-color: var(--rg-bad-fill) !important;
+  color: #ffffff !important;
+}
+
+.inst-onboarding-skin button[class*='bg-transparent'] {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  color: var(--rg-ink-2) !important;
+}
+
+/* Selected role card */
+.inst-onboarding-skin button[aria-pressed='true'] {
+  background-color: var(--rg-primary-soft) !important;
+  border-color: var(--rg-primary) !important;
+  color: var(--rg-primary) !important;
+}
+
+.inst-onboarding-skin button[aria-pressed='true'] [class*='text-slate-4'] { color: var(--rg-primary) !important; }
+
+/* Progress dots: the active one is a teal pill, done ones a soft teal dot. */
+.inst-onboarding-skin [class*='bg-blue-5'] { background-color: var(--rg-primary-btn) !important; }
+.inst-onboarding-skin [class*='bg-blue-4'] { background-color: var(--rg-primary-soft) !important; }

@@ -1,4 +1,4 @@
-import React, { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { useApp } from '../../context/AppContext';
 import type { InstitutionLinkRequest } from '../../types';
 import { Button } from '../ui/Button';

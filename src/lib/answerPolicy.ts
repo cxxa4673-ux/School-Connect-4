@@ -49,8 +49,4 @@ export function answerHonestyNote({ text, timeSensitive, openEnded }: AnswerPoli
   return `\n\n${lines.join(' ')}`;
 }
 
-/** Shown next to an answer when the model itself flagged uncertainty. */
-export const UNCERTAIN_STUDENT_NOTE =
-  'The tutor was not fully sure about part of this — check it against your textbook or teacher before you rely on it in an exam.';
-
 export default answerHonestyNote;

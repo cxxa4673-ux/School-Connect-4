@@ -1,6 +1,35 @@
+import type { InstituteDesignation } from './lib/designations';
+
 export type UserRole = 'student' | 'parent' | 'teacher' | 'institution_admin';
 
 export type AccountType = 'independent' | 'institution';
+
+/**
+ * The INSTITUTE-side designation of an institute account.
+ *
+ * A fifth user role ("teacher who also runs the place") was deliberately NOT
+ * added: the role string is load-bearing in ~130 places (RLS policies, server
+ * routes, the view allowlist, the sidebar, the platform-admin directory), and a
+ * new one would have to be re-implemented in every one of them. Instead the
+ * role stays `institution_admin` — which is what the DATA layer already trusts
+ * for "this account owns an institute" — and this designation says what the
+ * person does INSIDE it:
+ *
+ *   'owner'         → founder of the institute: the whole campus + the teaching
+ *                     desk (papers, tests, doubts, store, syllabus).
+ *   'teacher'       → teaches here AND runs it: the same two halves, which is
+ *                     the tuition/coaching owner who teaches their own batch.
+ *   'director'      → academic head: the campus + papers/tests/doubts.
+ *   'principal'     → school head: the campus, no teaching desk. This is what
+ *                     every institute admin could do before designations
+ *                     existed, so legacy rows keep exactly their behaviour.
+ *   'coordinator'   → batches, students, tests.
+ *   'administrator' → admissions and records.
+ *
+ * The designation also decides the PROFILE: a principal is never asked for a
+ * subject, an owner-teacher always is. See `src/lib/designations.ts`.
+ */
+export type { InstituteDesignation };
 
 export type ExamType =
   | 'Boards'
@@ -100,9 +129,40 @@ export interface UserProfile {
   email: string;
   role: UserRole;
   accountType: AccountType;
+  /**
+   * Institute-side designation of an institute account. Absent = `principal`
+   * (a plain campus admin — exactly what every legacy row could do). See
+   * `InstituteDesignation` and `src/lib/designations.ts`.
+   */
+  instituteDesignation?: InstituteDesignation;
   schoolConnectId: string; // e.g. "SC-STU-4821"
   avatar: string;
   targetExam?: ExamType;
+  /**
+   * PREP TRACK — the exams this learner is actually preparing for.
+   *
+   * `standardClass` above is the SCHOOL track and every student has it; this
+   * list is the exam-preparation track and it is deliberately OPTIONAL and
+   * PLURAL. Three states, and the difference matters on every screen:
+   *
+   *   - `undefined`  → legacy/un-migrated profile. The exam track falls back to
+   *                    `targetExam` (old behaviour) so nobody loses PYQ on the
+   *                    first load after this field shipped.
+   *   - `[]`         → SCHOOL ONLY. The student studies their own class /
+   *                    board syllabus: no PYQ Explorer, no exam switcher, no
+   *                    "exam select" nagging. Class 1–8 lands here by design
+   *                    (no entrance track), and a Class 9–12 student whose
+   *                    sign-up said "not preparing for any exam" lands here
+   *                    too.
+   *   - `['JEE Main', …]` → one or more exam tracks. A school-linked student
+   *                    keeps their school screens AND these; switching the
+   *                    active exam in the navbar only re-scopes the view, it
+   *                    does not throw the other exams away.
+   *
+   * Read it through `trackRules.enrolledExamsFor()` — never branch on the raw
+   * field, or a legacy profile silently becomes a school-only one.
+   */
+  enrolledExams?: ExamType[];
   standardClass?: string; // e.g. "Class 12", "Class 11", "Dropper Batch"
   institutionId?: string;
   institutionName?: string;
@@ -265,8 +325,18 @@ export interface PublicInstitutionListing {
   about?: string;
   facilities?: string[];
   results?: string[];
-  /** ReviewedAt drives the VERIFIED badge; the endpoint only returns approved rows. */
+  /** ReviewedAt drives the VERIFIED badge. */
   listingReviewedAt?: string;
+  /**
+   * The VERIFIED badge is the platform's endorsement.
+   *
+   * A tuition can put ITSELF in the directory ('listed'); it is visible, it
+   * is searchable, it is not hidden — it simply is not endorsed yet. Only a
+   * platform-approved institute carries the badge.
+   */
+  verified?: boolean;
+  /** The listing lifecycle state of this row. */
+  listingStatus?: string;
   /** Directory me sabse upar pinned (platform admin choose karta hai). */
   featured?: boolean;
   batches: Array<{
@@ -298,6 +368,11 @@ export interface EnrolledStudent {
   batchId: string;
   batchName?: string;
   enrolledAt: string; // ISO timestamp
+  /** Who signs for the child. Used when no parent account is linked yet. */
+  guardianName?: string;
+  /** Roll number inside the batch, when the school assigned one. */
+  rollNo?: string;
+  avatar?: string;
 }
 
 export interface Batch {
@@ -336,7 +411,25 @@ export interface Batch {
  *   'approved' → live in the public directory with the VERIFIED badge.
  *   'rejected' → the platform admin said no; `listingNote` carries the reason.
  */
-export type InstitutionListingStatus = 'off' | 'pending' | 'approved' | 'rejected';
+/**
+ * Public listing lifecycle.
+ *
+ *   off      → PRIVATE. The tuition is not in the directory — but it is NOT
+ *              hidden: its own students see it, and the SC code finds it.
+ *   listed   → LISTED. The owner put it in the directory themselves; it shows
+ *              up in search WITHOUT the verified badge.
+ *   pending  → UNDER REVIEW. The owner asked for the verified badge and the
+ *              platform admin is looking at it.
+ *   approved → VERIFIED. The platform admin approved it; the badge shows.
+ *   rejected → the admin sent it back with a note; the owner fixes it and
+ *              re-requests.
+ */
+export type InstitutionListingStatus =
+  | 'off'
+  | 'listed'
+  | 'pending'
+  | 'approved'
+  | 'rejected';
 
 export interface Question {
   id: string;
@@ -351,7 +444,13 @@ export interface Question {
    * `multi_correct` = WBJEE Category III: one OR MORE options are correct and
    * the student ticks a set (see src/lib/multiCorrect.ts for the marking rule).
    */
-  questionType: 'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason';
+  /**
+   * `subjective` is a written answer: it has no machine-checkable key, so it is
+   * NEVER auto-scored. The attempt is submitted with a text answer and lands in
+   * the teacher's grading queue, where a suggested mark must be confirmed by a
+   * human (decision #2 in docs/QUESTION_BANK_AND_LIBRARY_PLAN.md).
+   */
+  questionType: 'single_correct' | 'multi_correct' | 'numerical' | 'assertion_reason' | 'subjective';
   options: string[];
   /**
    * The first correct option. Every single-answer reader, the
@@ -397,6 +496,30 @@ export interface Question {
   /** Optional class level tag (e.g. 'Class 10', 'Class 12') for class-scoped filtering. */
   standardClass?: string;
   classLevel?: string;
+  /**
+   * Whose bank this row lives in (migration 20261021150000).
+   *
+   *   platform     the paid platform bank — admin console + student practice,
+   *                never a school's picker
+   *   institution  a school's own bank, shared with that school's faculty
+   *   teacher      an independent teacher's own rows
+   *
+   * Optional because rows written before the column existed have no value;
+   * `questionScopeOf()` derives one from the author instead of guessing
+   * "platform", which would hand a school the paid bank.
+   */
+  ownerScope?: 'platform' | 'institution' | 'teacher';
+  ownerId?: string;
+  institutionId?: string;
+  /** Subjective only: the answer a teacher would accept, used to suggest marks. */
+  modelAnswer?: string;
+  /** Subjective only: a cap on how much the answer is worth on its own. */
+  subjectiveMarks?: number;
+  /** Canonical syllabus link; the text `chapter`/`topic` stay for display. */
+  chapterId?: string;
+  topicId?: string;
+  source?: 'authored' | 'import' | 'pyq';
+  contentHash?: string;
 }
 
 /** An image attached to an AI chat message (base64 data + MIME type). */
@@ -436,6 +559,21 @@ export interface Test {
   standardClass?: string;
   classLevel?: string;
   batchId?: string;
+  /**
+   * Batches this paper targets. Empty/absent = the whole class.
+   * A teacher picks from batches they actually teach; the campus admin's
+   * "Assign CBT Test" adds a batch on the institution side. The one rule that
+   * reads this is `src/lib/testAudience.ts`.
+   */
+  batchIds?: string[];
+  /** draft = not published (author + campus staff only), closed = window over. */
+  status?: 'draft' | 'published' | 'closed';
+  /** End of the window. `scheduledAt` is the start (migration 043 embargo). */
+  closesAt?: string;
+  /** 0 / absent = unlimited. */
+  maxAttempts?: number;
+  /** One line the teacher can leave on a batch-scoped paper. */
+  audienceNote?: string;
   difficulty: 'Easy' | 'Moderate' | 'Challenging';
   /** Marks for a correct answer (default 4, JEE pattern). */
   marksPerQuestion?: number;
@@ -462,6 +600,14 @@ export interface QuestionResponse {
    */
   selectedOptions?: number[];
   numericalAnswer?: number;
+  /** `subjective` answers: what the student typed. Never auto-scored. */
+  textAnswer?: string;
+  /** Set once a teacher (or the AI suggestion route) has finalised a mark. */
+  gradedMarks?: number;
+  gradedBy?: string;
+  gradedAt?: string;
+  /** `pending` = waiting for a human; absent on auto-scored questions. */
+  gradingStatus?: 'pending' | 'graded';
   isMarkedForReview: boolean;
   status: 'not_visited' | 'not_answered' | 'answered' | 'marked_for_review' | 'answered_and_marked';
   timeSpentSeconds: number;
@@ -568,19 +714,15 @@ export interface TestAttempt {
    * analysis section simply missing with no explanation.
    */
   aiAnalysisError?: string;
+  /**
+   * Subjective grading state of the whole attempt:
+   *   none     no subjective question in the paper
+   *   pending  at least one written answer has no confirmed mark
+   *   graded   a teacher has confirmed every written answer
+   */
+  gradingStatus?: 'none' | 'pending' | 'graded';
   /** Explicit preview data; never counted as this user's progress or analytics. */
   isSample?: boolean;
-}
-
-export interface MasterExamOption {
-  id: string;
-  label: string;
-  category?: 'Engineering' | 'Medical' | 'Defence' | 'Civil Services' | 'Board' | 'Other';
-  subjects?: SubjectName[];
-  markingScheme?: { correct: number; incorrect: number };
-  durationMinutes?: number;
-  isActive?: boolean;
-  createdAt?: string;
 }
 
 export interface SyllabusTopic {
@@ -608,6 +750,16 @@ export interface SyllabusChapter {
   expectedQuestions?: number;
   targetExam?: string;
   exams?: string[];
+  /**
+   * NULL/absent = the shared platform (NCERT) syllabus. A school that edits a
+   * default chapter stores a COPY under its own id, so no other school's
+   * curriculum changes (migration 20261021150000).
+   */
+  institutionId?: string | null;
+  /** Topic-level rows, when a flat chapter row is not fine-grained enough. */
+  parentId?: string | null;
+  /** Set on a school's copy: the default chapter it was created from. */
+  sourceChapterId?: string;
 }
 
 export interface DailyGoal {
@@ -1081,18 +1233,6 @@ export interface MindMapNode {
   parentId: string | null;
   color?: 'blue' | 'emerald' | 'amber' | 'rose' | 'purple' | 'cyan';
   note?: string;
-}
-
-export interface MindMap {
-  id: string;
-  userId: string;
-  title: string;
-  subject: SubjectName | 'General';
-  chapter?: string;
-  nodes: MindMapNode[];
-  isPublic?: boolean;
-  createdAt: string;
-  updatedAt: string;
 }
 
 /** Where a logged study block came from — keeps analytics honest. */

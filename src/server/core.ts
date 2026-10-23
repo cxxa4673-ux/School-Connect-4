@@ -215,6 +215,17 @@ export function requireAuth(resolve: TokenResolver) {
       next(ApiError.unauthorized('Your session has expired. Please sign in again.', 'SESSION_INVALID'));
       return;
     }
+    // DEMO LENS. `src/server/demoSchool.ts` verifies the caller's real token,
+    // checks demo access, and then stamps the persona this request should run
+    // as. The token above is STILL the real account's — this only replaces the
+    // identity the route sees, and only for a request the lens middleware
+    // already vetted. Without that stamp nothing here changes.
+    const lens = (req as RbacRequest & { demoLens?: { callerId: string; user: AuthedUser } }).demoLens;
+    if (lens && lens.callerId === user.id) {
+      req.user = lens.user;
+      next();
+      return;
+    }
     req.user = user;
     next();
   };
@@ -238,80 +249,6 @@ export function requireRole(...roles: string[]) {
     }
     next();
   };
-}
-
-// ---------------------------------------------------------------------------
-// 3. PAGINATION — page/limit in, PostgREST range out. Clamped so a client can
-//    never ask for 10,000 rows in one call.
-// ---------------------------------------------------------------------------
-
-export interface PaginationParams {
-  page: number;
-  limit: number;
-  offset: number;
-  /** Inclusive lower bound for Supabase `.range(from, to)`. */
-  from: number;
-  /** Inclusive upper bound for Supabase `.range(from, to)`. */
-  to: number;
-}
-
-export function parsePagination(
-  query: Record<string, unknown>,
-  opts: { defaultLimit?: number; maxLimit?: number } = {}
-): PaginationParams {
-  const defaultLimit = opts.defaultLimit ?? 20;
-  const maxLimit = opts.maxLimit ?? 100;
-
-  const toInt = (v: unknown): number => {
-    const n = typeof v === 'number' ? Math.floor(v) : parseInt(String(v ?? ''), 10);
-    return Number.isFinite(n) ? n : NaN;
-  };
-
-  let page = toInt(query.page);
-  if (!Number.isFinite(page) || page < 1) page = 1;
-
-  let limit = toInt(query.limit);
-  if (!Number.isFinite(limit) || limit < 1) limit = defaultLimit;
-  if (limit > maxLimit) limit = maxLimit;
-
-  const offset = (page - 1) * limit;
-  return { page, limit, offset, from: offset, to: offset + limit - 1 };
-}
-
-export function paginatedResponse<T>(
-  rows: T[],
-  p: PaginationParams,
-  total: number | null
-): Record<string, unknown> {
-  return {
-    data: rows,
-    page: p.page,
-    limit: p.limit,
-    total: total ?? undefined,
-    totalPages: total != null ? Math.max(1, Math.ceil(total / p.limit)) : undefined,
-    hasMore: total != null ? p.offset + rows.length < total : rows.length === p.limit,
-  };
-}
-
-// ---------------------------------------------------------------------------
-// 4. SORTING — whitelist only. Arbitrary client-chosen column names would let
-//    callers probe for hidden columns and break on non-sortable types.
-// ---------------------------------------------------------------------------
-
-export interface SortParams {
-  column: string;
-  order: 'asc' | 'desc';
-}
-
-export function parseSort(
-  query: Record<string, unknown>,
-  allowed: readonly string[],
-  fallback: string
-): SortParams {
-  const requested = typeof query.sort === 'string' ? query.sort : '';
-  const column = allowed.includes(requested) ? requested : fallback;
-  const order = String(query.order ?? '').toLowerCase() === 'desc' ? 'desc' : 'asc';
-  return { column, order };
 }
 
 // ---------------------------------------------------------------------------

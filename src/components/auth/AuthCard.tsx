@@ -21,7 +21,14 @@ import {
   AlertTriangle,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType, SubjectName, Institution } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
+import {
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  DESIGNATION_HINTS,
+  designationTeaches,
+  designationTitle,
+} from '../../lib/designations';
 import { getStorageMode, isFirebaseConfigured } from '../../lib/config';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
@@ -40,7 +47,6 @@ import { DeploymentNotice } from './DeploymentNotice';
 import { GoogleLoginDoctor } from './GoogleLoginDoctor';
 import { PhoneOtpForm } from './PhoneOtpForm';
 import {
-  AUTH_DESIGNATIONS,
   AUTH_INSTITUTION_TYPES,
   AUTH_ROLES,
   AUTH_TEACHER_SUBJECTS,
@@ -54,7 +60,8 @@ import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
 
 /**
- * The auth card (screenshot design): one dark card that handles everything.
+ * The shared auth card handles sign-in, signup and recovery. LoginPage supplies
+ * its presentation skin; the fields and auth actions remain the same everywhere.
  *
  *   - "Continue with Google" (the ONLY social button — no Apple/Facebook).
  *   - Create Account / Sign In toggle.
@@ -76,7 +83,7 @@ type Kind = AuthIdentifierKind;
 const CARD_TITLE: Record<View, Record<Mode, { title: string; sub: string }>> = {
   form: {
     signup: { title: 'Create your free account', sub: 'Takes under a minute. No institute needed.' },
-    signin: { title: 'Welcome back', sub: 'Sign in to pick up your revision where you left it.' },
+    signin: { title: 'Hello again, future achiever!', sub: 'Your next big breakthrough is waiting for you.' },
   },
   forgot: {
     signup: { title: 'Reset your password', sub: 'We will email you a 6-digit code.' },
@@ -95,7 +102,6 @@ const CARD_TITLE: Record<View, Record<Mode, { title: string; sub: string }>> = {
 const ROLES = AUTH_ROLES;
 const TEACHER_SUBJECTS = AUTH_TEACHER_SUBJECTS;
 const INSTITUTION_TYPES = AUTH_INSTITUTION_TYPES;
-const DESIGNATIONS = AUTH_DESIGNATIONS;
 const detectKind = detectIdentifierKind;
 
 // Fields are 48px tall with 16px text on purpose: iOS Safari zooms the whole
@@ -109,7 +115,7 @@ const selectCls =
 /** Helper copy under a field. slate-400 (not 500) so it clears AA contrast on the card. */
 const hintCls = 'text-xs leading-relaxed text-slate-400 mt-1.5';
 
-export const AuthCard: React.FC = () => {
+export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'signup' }) => {
   const { loginAccount, registerAccount, loginWithGoogle, applyAuthResult, classes } = useApp();
   // Independent candidates study from Class 6 upwards (same ordering as onboarding).
   // Same class list as onboarding: the curated Class 1–12 catalogue first,
@@ -117,18 +123,21 @@ export const AuthCard: React.FC = () => {
   const classOptions: string[] = mergeCatalogWithDefaults(classes, DEFAULT_CLASS_CATALOG);
 
   const [mode, setMode] = useState<Mode>(() => {
-    if (typeof window === 'undefined') return 'signup';
+    if (typeof window === 'undefined') return defaultMode;
     const params = new URLSearchParams(window.location.search);
     if (params.get('signup') === '1') return 'signup';
     const requestedMode = (params.get('mode') || '').toLowerCase();
     if (requestedMode === 'signin' || requestedMode === 'login') return 'signin';
     if (requestedMode === 'signup') return 'signup';
-    return 'signup';
+    return defaultMode;
   });
   const [view, setView] = useState<View>('form');
   const [entryType, setEntryType] = useState<'independent' | 'institution'>('independent');
   const [role, setRole] = useState<UserRole>('student');
-  const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  // '' = "only my school / class" (see UserProfile.enrolledExams). Exam prep is
+  // optional: leaving this pre-answered as JEE Main is how a Class 12
+  // school-only student ended up on a competitive-exam track they never chose.
+  const [targetExam, setTargetExam] = useState<ExamType | ''>('');
   const [standardClass, setStandardClass] = useState<string>('Class 12');
   const [institutionName, setInstitutionName] = useState('');
   const [name, setName] = useState('');
@@ -138,7 +147,16 @@ export const AuthCard: React.FC = () => {
   const [teacherExp, setTeacherExp] = useState('');
   const [parentChildId, setParentChildId] = useState('');
   const [instType, setInstType] = useState<Institution['type']>('School');
-  const [designation, setDesignation] = useState('Principal');
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Asked at sign-up because it decides which
+   * portal this account lands in — the campus console, the teaching desk, or
+   * both. See `src/lib/designations.ts`.
+   *
+   * This ONE control answers "what are you in this institute". The profile
+   * title ("Owner", "Principal", …) FOLLOWS it — see `designationTitle()`.
+   */
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
   const [instCity, setInstCity] = useState('');
   const [instYear, setInstYear] = useState('');
 
@@ -256,6 +274,13 @@ export const AuthCard: React.FC = () => {
 
   const strength = validatePassword(password);
   const effectiveRole: UserRole = entryType === 'institution' ? 'institution_admin' : role;
+  /**
+   * The founder: an institute account that also teaches. Its role string is
+   * still 'institution_admin' — that is what owns the institute row — and the
+   * institute role is what adds the teaching desk on top of the campus.
+   */
+  const isFounder =
+    effectiveRole === 'institution_admin' && designationTeaches(instituteDesignation);
 
   const clearMessages = () => {
     setError('');
@@ -424,15 +449,38 @@ export const AuthCard: React.FC = () => {
       role: effectiveRole,
       accountType: entryType,
       institutionName: entryType === 'institution' ? institutionName.trim() || undefined : undefined,
-      // Class 1–8 has no entrance track — never stamp the picker's default
-      // (JEE Main) on a junior student; they work in Boards.
+      // Class 1–8 has no entrance track — never stamp an entrance exam on a
+      // junior student; they work in Boards. `''` (no exam) is a real answer.
       targetExam:
-        effectiveRole === 'student' && !canSelectExam(standardClass) ? 'Boards' : targetExam,
+        effectiveRole === 'student'
+          ? canSelectExam(standardClass) && targetExam
+            ? targetExam
+            : 'Boards'
+          : targetExam || undefined,
+      enrolledExams:
+        effectiveRole === 'student'
+          ? canSelectExam(standardClass) && targetExam
+            ? [targetExam]
+            : []
+          : undefined,
       standardClass: effectiveRole === 'student' ? standardClass : undefined,
-      subject: effectiveRole === 'teacher' ? teacherSubject : undefined,
-      qualifications: effectiveRole === 'teacher' ? teacherQual.trim() || undefined : undefined,
-      experience: effectiveRole === 'teacher' ? teacherExp.trim() || undefined : undefined,
-      designation: effectiveRole === 'institution_admin' ? designation : undefined,
+      subject: effectiveRole === 'teacher' || isFounder ? teacherSubject : undefined,
+      qualifications:
+        effectiveRole === 'teacher' || isFounder ? teacherQual.trim() || undefined : undefined,
+      experience:
+        effectiveRole === 'teacher' || isFounder ? teacherExp.trim() || undefined : undefined,
+      // The title follows the role — one question, one answer. A second
+      // dropdown that could disagree with the role above only produced
+      // accounts whose displayed title contradicted their actual powers.
+      designation:
+        effectiveRole === 'institution_admin'
+          ? designationTitle(instituteDesignation)
+          : undefined,
+      // The founder shape: an institute account that also teaches. The role
+      // string stays 'institution_admin' (that is what owns the institute row
+      // in the data layer) and this flag adds the teaching desk on top.
+      instituteDesignation:
+        effectiveRole === 'institution_admin' ? instituteDesignation : undefined,
       city: effectiveRole === 'institution_admin' ? instCity.trim() || undefined : undefined,
       institutionType: effectiveRole === 'institution_admin' ? instType : undefined,
       establishedYear,
@@ -553,7 +601,7 @@ export const AuthCard: React.FC = () => {
 
   // ----------------------------------------------------------------- UI ----
   return (
-    <div className="w-full space-y-4">
+    <div className="school-login-authcard w-full space-y-4">
       {/* Nothing on this host can send a code (no backend at all) — say it
           before the visitor types an address and waits. Renders only for that
           verdict; a transient network failure never triggers it. */}
@@ -814,7 +862,7 @@ export const AuthCard: React.FC = () => {
                     <label className={labelCls} htmlFor="ac-exam">
                       Target exam
                     </label>
-                    <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} className={selectCls} />
+                    <ExamTrackPicker id="ac-exam" value={targetExam} onChange={setTargetExam} allowNone className={selectCls} />
                   </div>
                   )}
                   <div>
@@ -898,64 +946,144 @@ export const AuthCard: React.FC = () => {
                 </div>
               )}
 
-              {/* Institution: type, your designation, city, year */}
+              {/* Institution: role in this institute, type, city, year */}
               {entryType === 'institution' && (
-                <div className="grid grid-cols-2 gap-2">
+                <div className="space-y-3">
+                  {/* The question the whole feature hangs on: "which role is
+                      this account for?" A tuition owner who teaches their own
+                      batch must not have to lie in a designation dropdown —
+                      they pick Teacher / Founder here and get BOTH portals. */}
                   <div>
-                    <label className={labelCls} htmlFor="ac-inst-type">
-                      Type
+                    <label className={labelCls} htmlFor="ac-inst-role">
+                      Your role in this institute
                     </label>
                     <select
-                      id="ac-inst-type"
-                      aria-label="Institution type"
-                      value={instType}
-                      onChange={(e) => setInstType(e.target.value as Institution['type'])}
+                      id="ac-inst-role"
+                      aria-label="Your role in this institute"
+                      value={instituteDesignation}
+                      onChange={(e) =>
+                        setInstituteDesignation(e.target.value as InstituteDesignation)
+                      }
                       className={selectCls}
                     >
-                      {INSTITUTION_TYPES.map((t) => (
-                        <option key={t} value={t}>
-                          {t}
+                      {DESIGNATION_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
                         </option>
                       ))}
                     </select>
+                    <p className={hintCls}>{DESIGNATION_HINTS[instituteDesignation]}</p>
+                    {/* One question, one answer: the title on the profile
+                        follows the role picked above, so the account can never
+                        be "Coordinator by role, Director by title". */}
+                    <p className={hintCls}>
+                      You are signing up as the{' '}
+                      <span
+                        className="font-semibold text-slate-300"
+                        data-designation-title=""
+                      >
+                        {designationTitle(instituteDesignation)}
+                      </span>
+                      . This decides which screens you get — change it above any
+                      time.
+                    </p>
                   </div>
-                  <div>
-                    <label className={labelCls} htmlFor="ac-designation">
-                      Your designation
-                    </label>
-                    <select
-                      id="ac-designation"
-                      aria-label="Your designation"
-                      value={designation}
-                      onChange={(e) => setDesignation(e.target.value)}
-                      className={selectCls}
-                    >
-                      {DESIGNATIONS.map((d) => (
-                        <option key={d} value={d}>
-                          {d}
-                        </option>
-                      ))}
-                    </select>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className={labelCls} htmlFor="ac-inst-type">
+                        Institute type
+                      </label>
+                      <select
+                        id="ac-inst-type"
+                        aria-label="Institution type"
+                        value={instType}
+                        onChange={(e) => setInstType(e.target.value as Institution['type'])}
+                        className={selectCls}
+                      >
+                        {INSTITUTION_TYPES.map((t) => (
+                          <option key={t} value={t}>
+                            {t}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor="ac-inst-city">
+                        City
+                      </label>
+                      <input
+                        id="ac-inst-city"
+                        aria-label="City"
+                        type="text"
+                        maxLength={60}
+                        placeholder="City (optional)"
+                        value={instCity}
+                        onChange={(e) => setInstCity(e.target.value)}
+                        className={`${inputCls} pl-3`}
+                      />
+                    </div>
+                    <div>
+                      <label className={labelCls} htmlFor="ac-inst-year">
+                        Est. year
+                      </label>
+                      <input
+                        id="ac-inst-year"
+                        aria-label="Established year"
+                        type="text"
+                        inputMode="numeric"
+                        maxLength={4}
+                        placeholder="Est. year (optional)"
+                        value={instYear}
+                        onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
+                        className={`${inputCls} pl-3`}
+                      />
+                    </div>
                   </div>
-                  <input
-                    aria-label="City"
-                    type="text"
-                    maxLength={60}
-                    placeholder="City (optional)"
-                    value={instCity}
-                    onChange={(e) => setInstCity(e.target.value)}
-                    className={`${inputCls} pl-3`}
-                  />
-                  <input
-                    aria-label="Established year"
-                    type="text"
-                    inputMode="numeric"
-                    maxLength={4}
-                    placeholder="Est. year (optional)"
-                    value={instYear}
-                    onChange={(e) => setInstYear(e.target.value.replace(/\D/g, ''))}
-                    className={`${inputCls} pl-3`}
-                  />
+
+                  {/* A founder teaches: the same subject / qualification
+                      fields the teacher sign-up asks for, so the teaching desk
+                      knows what they teach from day one. */}
+                  {designationTeaches(instituteDesignation) && (
+                    <div className="space-y-2">
+                      <div>
+                        <label className={labelCls} htmlFor="ac-inst-subject">
+                          Teaching subject
+                        </label>
+                        <select
+                          id="ac-inst-subject"
+                          aria-label="Teaching subject"
+                          value={teacherSubject}
+                          onChange={(e) => setTeacherSubject(e.target.value as SubjectName)}
+                          className={selectCls}
+                        >
+                          {TEACHER_SUBJECTS.map((sub) => (
+                            <option key={sub} value={sub}>
+                              {sub}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                      <input
+                        aria-label="Qualifications"
+                        type="text"
+                        maxLength={120}
+                        placeholder="Qualifications (e.g. M.Sc Physics, B.Ed) — optional"
+                        value={teacherQual}
+                        onChange={(e) => setTeacherQual(e.target.value)}
+                        className={`${inputCls} pl-3`}
+                      />
+                      <input
+                        aria-label="Experience"
+                        type="text"
+                        maxLength={120}
+                        placeholder="Experience (e.g. 6 years teaching JEE) — optional"
+                        value={teacherExp}
+                        onChange={(e) => setTeacherExp(e.target.value)}
+                        className={`${inputCls} pl-3`}
+                      />
+                    </div>
+                  )}
                 </div>
               )}
             </>
@@ -1007,13 +1135,13 @@ export const AuthCard: React.FC = () => {
                 placeholder={mode === 'signup' ? 'Password (min 8 chars, letter + number)' : 'Password'}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className={inputCls}
+                className={`${inputCls} pr-12`}
               />
             <Button
               variant="ghost"
               type="button"
               data-glyph-cell="password-toggle"
-              className="absolute right-1 top-1/2 -translate-y-1/2 grid h-10 w-10 place-items-center rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-10 w-10 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
               onClick={() => setShowPassword((v) => !v)}
               aria-label={showPassword ? 'Hide password' : 'Show password'}
             >

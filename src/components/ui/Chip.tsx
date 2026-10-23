@@ -43,15 +43,28 @@ const UNSELECTED_CLASSES = 'bg-slate-800 text-slate-200 border-slate-700 hover:b
 export interface ChipProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {
   /** Selected (pressed) state — also sets `aria-pressed`. */
   selected?: boolean;
+  /** Let a long label (or hint) wrap onto further lines instead of being clipped. */
+  wrap?: boolean;
   /** LAYOUT ONLY (margins, widths, flex placement). Never colour/padding/type. */
   className?: string;
 }
 
-export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', children, ...rest }) => {
+export const Chip: React.FC<ChipProps> = ({ selected = false, wrap = false, className = '', children, ...rest }) => {
   const reduceMotion = useReducedMotion();
+  const callerWantsWrap =
+    wrap ||
+    /\bwhitespace-(?:normal|pre-wrap|break-spaces)\b/.test(className) ||
+    /\bbreak-(?:words|all)\b/.test(className);
   const base = CALLER_HIDES.test(className)
     ? BASE_CLASSES.replace(/\binline-flex\s/, '')
     : BASE_CLASSES;
+  const baseClasses = callerWantsWrap
+    ? base.replace(/\bwhitespace-nowrap\b/, '')
+    : base;
+  const wrapClasses =
+    callerWantsWrap && !/\bwhitespace-(?:normal|pre-wrap|break-spaces)\b/.test(className)
+      ? 'whitespace-normal break-words'
+      : '';
   return (
     <motion.button
       type="button"
@@ -62,7 +75,8 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, className = '', ch
       whileHover={reduceMotion ? undefined : { scale: 1.015 }}
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}
       transition={buttonSpring}
-      className={[base, selected ? SELECTED_CLASSES : UNSELECTED_CLASSES, className]
+      data-chip={selected ? 'selected' : 'default'}
+      className={[baseClasses, selected ? SELECTED_CLASSES : UNSELECTED_CLASSES, className, wrapClasses]
         .filter(Boolean)
         .join(' ')}
       {...rest}

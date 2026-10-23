@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
+import { clickableProps } from '../../lib/a11yClickable';
 
 /**
  * Daily Targets page ke sajje hue tukde — "Automatic daily targets" aur
@@ -37,8 +38,6 @@ const TONE: Record<GoalTone, { bar: string; text: string; soft: string; border: 
     border: 'border-emerald-500/30',
   },
 };
-
-export const goalTone = (tone: GoalTone) => TONE[tone];
 
 /** Page ka har block isi card me baithta hai. */
 export const GoalCard: React.FC<{
@@ -203,10 +202,23 @@ export const GoalRow: React.FC<{
   testId?: string;
 }> = ({ title, meta, tone, done = false, onToggle, right, progress, testId }) => {
   const clickable = Boolean(onToggle);
+  // A goal row IS a checkbox: it has an on/off state and one action. It used to
+  // be a bare <div onClick>, which meant a keyboard user could neither reach the
+  // row nor tick a goal, and a screen reader announced plain text with no state.
+  // `role="checkbox"` + aria-checked is the honest semantic; the Enter/Space
+  // handler comes from the shared helper so every card-like control in the app
+  // behaves the same way.
+  const interaction = clickable
+    ? {
+        ...clickableProps(() => onToggle?.()),
+        role: 'checkbox' as const,
+        'aria-checked': done,
+      }
+    : {};
   return (
     <div
       data-testid={testId}
-      onClick={onToggle}
+      {...interaction}
       className={`p-3.5 rounded-xl border flex flex-col gap-2.5 transition ${
         done
           ? 'bg-slate-900/60 border-slate-800 text-slate-500'

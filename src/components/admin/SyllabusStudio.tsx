@@ -1,23 +1,13 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
-import {
-  BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles,
-  ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert, ArrowRight, RefreshCw, Tag, SlidersHorizontal,
-} from 'lucide-react';
+import { BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles, ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert } from 'lucide-react';
 import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
-import {
-  extractAndMatchSyllabus,
-  convertToSyllabusChapters,
-  cleanTopicLine,
-  detectReducedStatus,
-  type ExtractionResult,
-  type ExtractedChapter,
-} from '../../lib/syllabusAiExtractor';
+import { clickableProps } from '../../lib/a11yClickable';
+import { extractAndMatchSyllabus, convertToSyllabusChapters, cleanTopicLine, detectReducedStatus, type ExtractionResult } from '../../lib/syllabusAiExtractor';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 const DIFFICULTIES: SyllabusTopic['difficulty'][] = ['Easy', 'Medium', 'Hard'];
-const STATUSES: Array<'in' | 'reduced' | 'out'> = ['in', 'reduced', 'out'];
 
 const field =
   'w-full py-2 px-3 rounded-lg bg-slate-950 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
@@ -117,7 +107,24 @@ export const SyllabusStudio: React.FC = () => {
 
   /** Chapters matching the current class / exam / subject filters. */
   const visible = useMemo(() => {
+    const mine = currentUser?.institutionId || '';
+    // A school that edited a default chapter owns a private copy of it. Showing
+    // the default as well would put two "Ray Optics" rows in front of the
+    // teacher and one of them would silently be the other one.
+    const shadowedDefaults = new Set(
+      syllabus
+        .filter((ch) => {
+          const row = ch as SyllabusChapter & { institutionId?: string; sourceChapterId?: string };
+          return Boolean(mine) && row.institutionId === mine && row.sourceChapterId;
+        })
+        .map((ch) => (ch as SyllabusChapter & { sourceChapterId?: string }).sourceChapterId as string)
+    );
+
     return syllabus.filter((ch) => {
+      const row = ch as SyllabusChapter & { institutionId?: string };
+      if (shadowedDefaults.has(ch.id)) return false;
+      // Another school's curriculum is not this school's business.
+      if (row.institutionId && row.institutionId !== mine && !platformAdmin) return false;
       if (classFilter && ch.standardClass !== classFilter) return false;
       if (subjectFilter !== 'All' && ch.subject !== subjectFilter) return false;
       if (examFilter) {
@@ -126,7 +133,7 @@ export const SyllabusStudio: React.FC = () => {
       }
       return true;
     });
-  }, [syllabus, classFilter, subjectFilter, examFilter]);
+  }, [syllabus, classFilter, subjectFilter, examFilter, currentUser?.institutionId, platformAdmin]);
 
   const toggleCardExpanded = (id: string) => {
     setExpandedCards((prev) => ({ ...prev, [id]: !prev[id] }));
@@ -904,7 +911,14 @@ export const SyllabusStudio: React.FC = () => {
               <div key={ch.id} className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm">
                 {/* Chapter Card Header */}
                 <div className="p-3.5 flex items-start justify-between gap-3 flex-wrap">
-                  <div className="min-w-0 flex-1 cursor-pointer" onClick={() => toggleCardExpanded(ch.id)}>
+                  <div
+                    className="min-w-0 flex-1 cursor-pointer"
+                    {...clickableProps(
+                      () => toggleCardExpanded(ch.id),
+                      `${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`,
+                    )}
+                    aria-expanded={isExpanded}
+                  >
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-bold text-white break-words">{ch.name}</p>
                       {ch.isHighYield && (
@@ -912,6 +926,14 @@ export const SyllabusStudio: React.FC = () => {
                           🔥 High-yield
                         </span>
                       )}
+                      {(ch as SyllabusChapter & { institutionId?: string }).institutionId ? (
+                        <span
+                          className="px-1.5 py-0.5 rounded text-xs font-bold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30"
+                          title="Aapke school ka apna copy — default syllabus par koi asar nahi"
+                        >
+                          School copy
+                        </span>
+                      ) : null}
                     </div>
 
                     <div className="text-xs text-slate-400 mt-1 flex flex-wrap items-center gap-1.5">

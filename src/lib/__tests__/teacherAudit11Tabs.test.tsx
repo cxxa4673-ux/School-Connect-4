@@ -42,11 +42,14 @@ const NAME = 'Tabs Teacher';
 const TABS: Array<{ id: string; match: RegExp }> = [
   { id: 'overview', match: /^Dashboard/i },
   { id: 'batches', match: /^My Batches/i },
-  { id: 'create-question', match: /^Add Question\b/i },
-  { id: 'my-questions', match: /^Question Bank/i },
-  { id: 'create-test', match: /^Create Test\b/i },
-  { id: 'doubts', match: /^Doubts/i },
-  { id: 'marketplace', match: /^Marketplace/i },
+  { id: 'create-test', match: /^CBT Studio\b/i },
+  { id: 'gradebook', match: /^Gradebook/i },
+  { id: 'attendance', match: /^Attendance/i },
+  { id: 'assignments', match: /^Assignments/i },
+  { id: 'performance', match: /^Class performance/i },
+  /* Doubts and the marketplace are not tabs any more: a doubt is answered in
+     Chat and selling happens in the Book Store. Both are swept in their new
+     homes instead (11.2). */
 ];
 
 beforeEach(() => {
@@ -77,7 +80,10 @@ const accName = (b: Element) =>
 
 const mainButtons = () => Array.from(document.querySelectorAll('main button'));
 const findBtn = (re: RegExp) =>
-  mainButtons().find(
+  // The desk no longer prints a second copy of its navigation in the page: the
+  // rail is the only surface that switches sections, so the sweep looks there
+  // (and anywhere else a tab might live) rather than in `main` alone.
+  (Array.from(document.querySelectorAll('button')) as HTMLButtonElement[]).find(
     (b) =>
       re.test((b.textContent || '').replace(/\s+/g, ' ').trim()) ||
       re.test(b.getAttribute('aria-label') || '') ||
@@ -252,7 +258,7 @@ function auditSurface(surface: string, root: ParentNode = document) {
 }
 
 describe('Phase 11 — the surfaces no route reaches', () => {
-  it('11.1 every dashboard tab is reachable from the tab bar and sweeps clean', async () => {
+  it('11.1 every dashboard section is reachable from the rail and sweeps clean', async () => {
     await asTeacher();
 
     const reached: string[] = [];
@@ -282,7 +288,12 @@ describe('Phase 11 — the surfaces no route reaches', () => {
       // is a click on the ALREADY-SELECTED tab — the panel cannot change, and that
       // is correct, not a dead control. aria-current (added to the tab bar for real
       // a11y reasons) tells us which tab was already selected.
-      const wasAlreadyActive = btn.getAttribute('aria-current') === 'true';
+      // The rail marks its active destination with aria-current="page" (a
+      // navigation landmark), the old in-page tab strip used "true" (a tab).
+      // Either spelling means "this control already shows this panel".
+      const wasAlreadyActive = ['true', 'page'].includes(
+        btn.getAttribute('aria-current') || '',
+      );
       fireEvent.click(btn);
       await settle(900);
       const after = (document.querySelector('main')?.textContent || '').replace(/\s+/g, ' ');
@@ -329,149 +340,22 @@ describe('Phase 11 — the surfaces no route reaches', () => {
   it('11.2 every inline editor is opened and sweeps clean', async () => {
     await asTeacher();
 
-    // ---- make some content so the editors have something to edit ----
-    const addQ = findBtn(/^Add Question\b/i);
-    expect(addQ, 'the dashboard must offer + Add Question / PYQ').toBeTruthy();
-    fireEvent.click(addQ!);
-    await settle(700);
-
-    const chapter = fieldByLabel(/Chapter Name/i) as HTMLInputElement | null;
-    expect(chapter, 'the Chapter Name box must exist').toBeTruthy();
-    fireEvent.change(chapter!, { target: { value: 'Thermodynamics' } });
-    await settle(80);
-    const qText = fieldByLabel(/Question Text/i) as HTMLTextAreaElement | null;
-    expect(qText, 'the Question Text box must exist').toBeTruthy();
-    fireEvent.change(qText!, {
-      target: { value: 'Phase 11 probe question: which law gives entropy its direction?' },
-    });
-    for (let i = 1; i <= 4; i++) {
-      const o = fieldByLabel(new RegExp(`^Option ${i}$`)) as HTMLInputElement | null;
-      expect(o, `Option ${i} must exist`).toBeTruthy();
-      fireEvent.change(o!, { target: { value: `Choice ${i}` } });
-      await settle(30);
-    }
-    fireEvent.click(screen.getByRole('button', { name: /Publish to Question Bank/i }));
-    await settle(900);
-
-    // ---- 1. the QUESTION editor (My Question Bank → Edit) ----
-    const bankTab = findBtn(/^Question Bank/i);
-    expect(bankTab, 'the My Question Bank tab must exist').toBeTruthy();
-    fireEvent.click(bankTab!);
-    await settle(700);
-
-    // 11.1 walks the tabs on a FRESH account, so every list is in its empty state
-    // and the row-level controls (Edit / Delete / Preview / Remove) never render.
-    // Sweep the POPULATED surfaces too — those rows are the ones a returning
-    // teacher actually lives in.
-    auditSurface('teacher-portal#my-questions:populated');
-
-    const qEdit = findBtn(/^Edit$/i) || findBtn(/Edit this question/i);
-    if (!qEdit) {
-      record({
-        severity: 'major',
-        area: 'crud-no-management-surface',
-        view: 'teacher-portal#my-questions',
-        title: 'REGRESSION: a listed question no longer offers Edit',
-        detail: 'The My Question Bank tab rendered but no Edit control was found on the question row.',
-      });
-    } else {
-      fireEvent.click(qEdit);
-      await settle(600);
-      // Sweep only the editor, not the whole tab.
-      const qEditor =
-        fieldByLabel(/Question text/i)?.closest('div[class*="border-t"]') || document.querySelector('main');
-      auditSurface('editor:question', qEditor || document);
-      count('editors:question-opened', 1);
-      fireEvent.click(findBtn(/^Cancel$/i)!);
-      await settle(400);
-    }
-
-    // ---- 2. the TEST editor (Create Test → My Published Tests → Edit) ----
-    const ctTab = findBtn(/^Create Test\b/i);
+    // Question authoring and the standalone bank are admin surfaces now, so
+    // this phase sweeps the panels a teacher still owns without seeded
+    // content: the composer (empty picker) and the Book Store's sell desk.
+    const ctTab = findBtn(/^CBT Studio\b/i);
+    expect(ctTab, 'the CBT Studio tab must exist').toBeTruthy();
     fireEvent.click(ctTab!);
-    await settle(800);
-    const tTitle = fieldByLabel(/Test Title/i) as HTMLInputElement | null;
-    if (tTitle) {
-      fireEvent.change(tTitle, { target: { value: 'Phase 11 Probe Test' } });
-      const boxes = Array.from(
-        document.querySelectorAll('main input[type="checkbox"]')
-      ) as HTMLInputElement[];
-      if (boxes.length) {
-        fireEvent.click(boxes[0]);
-        await settle(200);
-        const publish = findBtn(/Publish Test to Test Series/i);
-        const form = publish?.closest('form');
-        if (form) fireEvent.submit(form);
-        else if (publish) fireEvent.click(publish);
-        await settle(1000);
-      }
-    }
-    auditSurface('teacher-portal#create-test:populated');
-    const tEdit = findBtn(/Edit this test/i) || findBtn(/^Edit$/i);
-    if (!tEdit) {
-      record({
-        severity: 'major',
-        area: 'crud-no-management-surface',
-        view: 'teacher-portal#create-test',
-        title: 'REGRESSION: a published test no longer offers Edit',
-        detail:
-          'The My Published Tests list rendered but no Edit control was found. Panel text: ' +
-          (document.querySelector('main')?.textContent || '').replace(/\s+/g, ' ').slice(0, 200),
-      });
-    } else {
-      fireEvent.click(tEdit);
-      await settle(600);
-      const tEditor =
-        findBtn(/Save changes/i)?.closest('div[class*="border-t"]') || document.querySelector('main');
-      auditSurface('editor:test', tEditor || document);
-      count('editors:test-opened', 1);
-      fireEvent.click(findBtn(/Cancel/i)!);
-      await settle(400);
-    }
+    await settle(900);
+    auditSurface('teacher-portal#create-test:empty');
 
-    // ---- 3. the LISTING editor (Marketplace → publish → Edit) ----
-    const mkTab = findBtn(/^Marketplace/i);
-    fireEvent.click(mkTab!);
-    await settle(800);
-    const addRes = findBtn(/Add New Resource/i);
-    if (addRes) {
-      fireEvent.click(addRes);
-      await settle(600);
-      const titleBox = document.querySelector(
-        'main input[placeholder*="Rotational Motion Formula Sheet"]'
-      ) as HTMLInputElement | null;
-      const priceBox = document.querySelector('main input[placeholder*="free"]') as HTMLInputElement | null;
-      if (titleBox && priceBox) {
-        fireEvent.change(titleBox, { target: { value: 'Phase 11 Probe Notes' } });
-        fireEvent.change(priceBox, { target: { value: '₹99' } });
-        const publish = findBtn(/Publish Resource/i);
-        const form = publish?.closest('form');
-        if (form) fireEvent.submit(form);
-        else if (publish) fireEvent.click(publish);
-        await settle(1000);
-      }
-    }
-    auditSurface('teacher-portal#marketplace:populated');
-    const iEdit = findBtn(/Edit this listing/i) || findBtn(/^Edit$/i);
-    if (!iEdit) {
-      record({
-        severity: 'major',
-        area: 'crud-no-management-surface',
-        view: 'teacher-portal#marketplace',
-        title: 'REGRESSION: an owned listing no longer offers Edit',
-        detail:
-          'The marketplace tab rendered but no Edit control was found on a listing this teacher owns.',
-      });
-    } else {
-      fireEvent.click(iEdit);
-      await settle(600);
-      const iEditor =
-        fieldByLabel(/^Title$/i)?.closest('div[class*="space-y-2"]') || document.querySelector('main');
-      auditSurface('editor:listing', iEditor || document);
-      count('editors:listing-opened', 1);
-      fireEvent.click(findBtn(/^Cancel$/i)!);
-      await settle(400);
-    }
+    await act(async () => {
+      window.history.pushState({}, '', '/?view=book-store');
+      window.dispatchEvent(new PopStateEvent('popstate'));
+      await new Promise((r) => setTimeout(r, 900));
+    });
+    await waitForViewSettled();
+    auditSurface('teacher-portal#book-store:sell');
 
     expect(true).toBe(true);
   }, 900000);
@@ -479,7 +363,7 @@ describe('Phase 11 — the surfaces no route reaches', () => {
   it('11.3 the tab that no route selects is still deep-linkable or clearly in-app only', async () => {
     await asTeacher();
     // "My Question Bank" has no ?view= route. That is acceptable ONLY because the
-    // tab bar reaches it — so assert the tab bar does, and that arriving on the
+    // rail reaches it — so assert the rail does, and that arriving on the
     // dashboard from a deep link still lands somewhere usable rather than blank.
     await act(async () => {
       window.history.pushState({}, '', '/?view=teacher-portal');
@@ -499,11 +383,15 @@ describe('Phase 11 — the surfaces no route reaches', () => {
         detail: text.slice(0, 200) || '(empty)',
       });
     }
-    const bankTab = findBtn(/^Question Bank/i);
-    count('tabs:my-questions-reachable-from-dashboard', bankTab ? 1 : 0);
-    expect(bankTab, 'My Question Bank must be reachable from the dashboard tab bar').toBeTruthy();
-    fireEvent.click(bankTab!);
-    await settle(800);
-    expect((document.querySelector('main')?.textContent || '')).toMatch(/Question Bank/i);
+    const reportTab = findBtn(/^Class performance/i);
+    count('tabs:performance-reachable-from-dashboard', reportTab ? 1 : 0);
+    expect(reportTab, 'Class performance must be reachable from the rail').toBeTruthy();
+    fireEvent.click(reportTab!);
+    await settle(900);
+    // A fresh audit account has no batch yet, so the honest empty state is the
+    // contract here: the report page renders its own head, never a blank tab.
+    const reportText = (document.querySelector('main')?.textContent || '').replace(/\s+/g, ' ');
+    expect(reportText).toMatch(/Class performance\./i);
+    expect(reportText).toMatch(/Print report/i);
   }, 600000);
 });

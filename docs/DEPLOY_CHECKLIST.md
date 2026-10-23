@@ -25,7 +25,27 @@ SUPABASE_ANON_KEY=YOUR_SUPABASE_ANON_KEY
 SUPABASE_SERVICE_ROLE_KEY=YOUR_SERVICE_ROLE_KEY
 SUPABASE_STORAGE_BUCKET=uploads
 SUPABASE_SUBSCRIBE=false
+# Optional. Supabase's free plan has 1 GB of file storage; setting this makes
+# the API answer "storage full" in words instead of the bucket answering
+# 400 with nothing to act on. Leave it out on a paid bucket (= no ceiling).
+STORAGE_BUCKET_LIMIT_MB=950
+
+# Where the files live. Omit this line for Supabase Storage (default).
+# STORAGE_PROVIDER=b2
+# B2_REGION=us-west-004
+# B2_BUCKET=school-connect-books
+# B2_KEY_ID=your-application-key-id
+# B2_APP_KEY=your-application-key
+# B2_ENDPOINT=https://s3.us-west-004.backblazeb2.com   # optional, derived from region
 ```
+
+> B2 full walk-through (bucket private, encryption choice, CORS, app key,
+> redeploy, verify): **docs/B2_SETUP.md**. Env badalne ke baad **Redeploy**
+> zaroori hai.
+>
+> **Database migrations:** saari pending migrations ek paste me —
+> `supabase/RUN_PENDING_MIGRATIONS.sql`, phir
+> `supabase/CHECK_PENDING_MIGRATIONS.sql`. Detail: **docs/MIGRATIONS_TO_RUN.md**.
 
 > **Ye do lines sabse zaroori hain.** `VITE_SUPABASE_URL` aur
 > `VITE_SUPABASE_ANON_KEY` build ke waqt bundle me bake hote hain. Agar Vercel me
@@ -36,8 +56,25 @@ SUPABASE_SUBSCRIBE=false
 > Inhe add karne ke baad **Redeploy** zaroor karein — sirf variable save karne se
 > purana bundle nahi badalta.
 >
-> (Demo mode ab app se hata diya gaya hai: koi `?demo=1` auto-login ya demo
-> dashboard button nahi hai. Backend na hone par bhi ab demo session nahi banta.)
+> **Demo school (v2.1.6+):** koi public demo login ya `?demo=1` auto-login
+> nahi hai. Demo sirf un accounts ko dikhta hai jo server se granted hain —
+> `DEMO_ACCESS_EMAILS` (comma-separated) ∪ platform admin ∪
+> `demo_access_grants` table. Load karne par poora school **browser me** banta
+> hai (in memory: `src/lib/demoLocalStore.ts`; sirf session ticket
+> `sc_demo_session`), Supabase me ek bhi row nahi likhi jaati; "Remove demo"
+> store + ticket delete karta hai. Sidebar me entry:
+> **Demo school → Load demo school**.
+>
+> ```env
+> # Optional. In accounts ke liye demo school card + Load button dikhta hai.
+> DEMO_ACCESS_EMAILS=you@example.com,test@example.com
+> ```
+>
+> Server-side grant table chahiye to migration `20261023120000_demo_school.sql`
+> run karo (warna `/api/demo/status` `migrationMissing: true` bolega); bina
+> migration ke env list phir bhi kaam karti hai. Purane server-seeded demo ki
+> rows hataane ke liye: `supabase/DELETE_DEMO_DATA.sql`
+> (`npm run check:demo-purge` us file ko test karta hai).
 
 ### Firebase (real SMS OTP)
 
@@ -124,6 +161,55 @@ CORS_ORIGIN=https://school-connect-4-bvtv.vercel.app
 ```
 
 Without this, the API will reject requests coming from the live domain.
+
+Optional, only if the browser has to reach another host (self-hosted Supabase on
+your own domain, a second API domain, a school portal calling this API):
+
+```env
+# Extra origins the browser may call. Full origins, comma-separated.
+# A https:// entry automatically also allows its wss:// twin (Supabase realtime).
+ALLOWED_CONNECT_ORIGINS=https://db.yourschool.in
+```
+
+### Preview / embed dikh raha hai par khaali box (\"refused to connect\")
+
+Do alag cheezein hain — pehle ye pata karo kaunsi hai:
+
+1. **Vercel deployment protection.** Preview URL Vercel ka login maangta hai.
+   Wo page Vercel ka hai, is app ka nahi, aur wo khud framing refuse karta hai
+   (`X-Frame-Options: DENY`) — iframe me \"refused to connect\" dikhta hai.
+   Fix: Vercel → Project → **Settings → Deployment Protection** →
+   \"Vercel Authentication\" ko Preview ke liye off karo, ya link us browser me
+   kholo jo pehle se Vercel me signed-in hai. App ise code se change nahi kar
+   sakta.
+
+2. **App ki apni framing policy.** Production server
+   `X-Frame-Options: SAMEORIGIN` + `frame-ancestors 'self'` bhejta hai, yaani
+   sirf same-origin page hi ise frame kar sakta hai. Vercel previews
+   (`VERCEL_ENV=preview`) automatically allowed hote hain (`*.vercel.app` +
+   `*.e2b.app`). Koi aur embed host ho to:
+
+   ```env
+   # Full origins only, comma-separated. `*` / paths / quotes ignore ho jaate hain.
+   ALLOWED_FRAME_ANCESTORS=https://portal.yourschool.in, https://*.arena.ai
+   ```
+
+   Isse `X-Frame-Options` hat jaata hai (wo list express nahi kar sakta) aur boot
+   par `[Security] framing: configured …` log hota hai. Default se kuch nahi
+   badalta: bina config ke production same-origin-only hi rehta hai.
+
+**Vercel par pehle ye check karo:** `https://<domain>/api/health` kholo. Usme
+`build.commit` + `build.branch` likha hota hai — yahi batata hai kaunsa commit
+live hai. `build.commit: null` = ye deployment Vercel ka nahi hai (local/Docker).
+Isi response me `security.framing` bhi hota hai (`default` / `configured` /
+`preview` / `development`).
+
+> ⚠️ `vercel.json` ke `headers` me **kabhi** `X-Frame-Options` ya
+> `frame-ancestors` mat daalo. Wahan ke headers har deployment (preview samet)
+> par lagte hain aur static HTML kabhi Express se guzarta nahi, isliye wo
+> hamesha ke liye previews block kar dega — wahi "refused to connect" jo yahan
+> fix hua hai. Static HTML ke liye sirf `nosniff` / `Referrer-Policy` /
+> `Permissions-Policy` set hain.
 
 ### AI (study tools / doubt chat)
 
@@ -280,8 +366,8 @@ Firebase now doubles as Google login fallback when Supabase is not configured
 
 - After saving Environment Variables and dashboard settings, go to
   **Deployments → Latest → Redeploy**.
-- Make sure changes are pushed from `arena/01a076ad-school-connect-4` or the
-  deployment branch used by Vercel.
+- Make sure changes are pushed to the branch Vercel tracks (currently `main`,
+  released as a tag — see `docs/VERSIONING.md`).
 - Wait for the production build to finish, then open
   `https://school-connect-4-bvtv.vercel.app`.
 
@@ -331,7 +417,7 @@ If a channel is broken, the login page also opens its own diagnosis panel
 
 ---
 
-## Status — 2026-09-08 (branch `arena/01a0815d-school-connect-4`)
+## Status — 2026-09-08 (branch `arena/01a0815d-school-connect-4`) — historical, see `docs/VERIFICATION_2026-09-17.md` and the v2.1.6 run
 
 - `tsc --noEmit`: 0 errors · `npx vitest run`: 479/479 (39 files) ·
   `npm run build` (vite + esbuild `dist/server.cjs`): PASS.

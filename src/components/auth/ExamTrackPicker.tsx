@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useApp } from '../../context/AppContext';
 import { DEFAULT_EXAM_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import type { ExamType } from '../../types';
@@ -20,7 +20,31 @@ const EXAM_HINT: Partial<Record<string, string>> = {
   'CBSE Class 10': 'Boards',
 };
 
-export function ExamTrackPicker({ value, onChange, id, className }: { value: string; onChange: (exam: ExamType) => void; id?: string; className?: string }) {
+/** The "no exam" answer — school/class study only. */
+export const NO_EXAM_VALUE = '';
+export const NO_EXAM_LABEL = 'No exam — school / class only';
+
+export function ExamTrackPicker({
+  value,
+  onChange,
+  id,
+  className,
+  allowNone = false,
+  noneLabel = NO_EXAM_LABEL,
+}: {
+  value: string;
+  onChange: (exam: ExamType | typeof NO_EXAM_VALUE) => void;
+  id?: string;
+  className?: string;
+  /**
+   * Offer the school-only answer. Exam prep is OPTIONAL (see
+   * `trackRules.enrolledExamsFor`): a student who is only studying their class
+   * syllabus must not be parked on a competitive-exam default they never chose,
+   * and "no exam" hides the PYQ surfaces instead of showing an empty one.
+   */
+  allowNone?: boolean;
+  noneLabel?: string;
+}) {
   const { exams, availableExams } = useApp();
   const catalog = mergeCatalogWithDefaults(availableExams?.length ? availableExams : exams, DEFAULT_EXAM_CATALOG);
   // Never lose the current value (e.g. a legacy label) — show it even if the catalogue lacks it.
@@ -30,9 +54,10 @@ export function ExamTrackPicker({ value, onChange, id, className }: { value: str
       id={id}
       aria-label="Target exam"
       value={value}
-      onChange={(e) => onChange(e.target.value as ExamType)}
+      onChange={(e) => onChange(e.target.value as ExamType | typeof NO_EXAM_VALUE)}
       className={className || 'w-full bg-slate-800/80 border border-slate-700 rounded-xl px-3 py-2.5 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500/40'}
     >
+      {allowNone && <option value={NO_EXAM_VALUE}>{noneLabel}</option>}
       {options.map((ex) => (
         <option key={ex} value={ex}>
           {ex}

@@ -14,32 +14,76 @@ import { Button } from '../ui/Button';
 import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
 import { examMatches } from '../../lib/pyqExamMatch';
+import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trackRules';
+import { createTestAudienceGate } from '../../lib/testListAudience';
+import { attemptsLabel, audienceReasonText, paperStatus } from '../../lib/testAudience';
 
-export const TestSeriesList: React.FC<{
-  /** 'classroom' = school-side scheduled tests; 'prep' = independent exam prep. */
-  context?: 'classroom' | 'prep';
-}> = ({ context = 'classroom' }) => {
-  const { tests, startCBTTest, currentUser, currentExam, setCurrentView, testPaperNotice, clearTestPaperNotice } = useApp();
+/**
+ * The test catalogue is TWO feeds, and they must not be merged.
+ *
+ * School feed  — the papers a school publishes for its batches + class-tagged
+ *                practice. Matched by INSTITUTION and CLASS.
+ * Prep feed    — exam mocks / PYQ papers for the exam the student is working in.
+ *                Matched by EXAM.
+ * All          — staff and parents previewing everything (previous behaviour).
+ *
+ * They used to be one list filtered by `examMatches(...) || school || class`, so
+ * a school-only student was served another exam's public papers, and the mock
+ * builder sat on the classroom screen. `source` picks the feed; leaving it out
+ * asks `trackRules.testFeedFor` for the one this account belongs to.
+ */
+export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }) => {
+  const {
+    tests,
+    startCBTTest,
+    currentUser,
+    currentExam,
+    setCurrentView,
+    testPaperNotice,
+    clearTestPaperNotice,
+    institution,
+    testAttempts,
+  } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
 
   const [selectedType, setSelectedType] = useState<'All' | 'Full Mock' | 'Chapter Test' | 'Topic Test' | 'Part Test' | 'PYQ Paper' | 'AI Booster'>('All');
   const [visibility, setVisibility] = useState('All');
-  const affiliated = !!currentUser.institutionId && currentUser.institutionId !== 'indep';
+  // ONE school rule (trackRules.isSchoolLinked) — this was a hand-written
+  // `!!institutionId && !== 'indep'` copy of it.
+  const affiliated = isSchoolLinked(currentUser);
+  const feed: TestFeedSource = source ?? testFeedFor(currentUser);
   const [searchQuery, setSearchQuery] = useState('');
+
+  /*
+   * WHO MAY SEE WHICH PAPER — the same gate the desk list uses.
+   *
+   * `filterScopedTests` already keeps a student to their own institution, so
+   * this screen never showed another school's paper. Inside that school,
+   * though, the card list had no class/batch/draft rule at all, so a paper a
+   * teacher had targeted at 12B showed up for 12A as well and could be started
+   * (`startCBTTest` checks status and the attempt cap, never targeting). The
+   * rule now lives in one place — `lib/testAudience` — and is built once per
+   * render here, exactly like the desk.
+   */
+  const audience = createTestAudienceGate(currentUser, institution, testAttempts);
+
+  const isOwnInstitutionTest = (t: (typeof tests)[number]) =>
+    affiliated && Boolean(t.institutionId) && t.institutionId === currentUser.institutionId;
+  const matchesClass = (t: (typeof tests)[number]) =>
+    Boolean(t.standardClass && currentUser.standardClass && t.standardClass === currentUser.standardClass);
+
+  const feedScope = (t: (typeof tests)[number]) => {
+    if (!audience.canSee(t)) return false;
+    if (feed === 'school') return isOwnInstitutionTest(t) || matchesClass(t);
+    if (feed === 'prep') return examMatches(t.targetExam, currentExam);
+    return examMatches(t.targetExam, currentExam) || isOwnInstitutionTest(t) || matchesClass(t);
+  };
 
   const filteredTests = tests.filter((t) => {
     if (t.id.startsWith('practice_')) return false;
-    const isOwnInstitutionTest =
-      affiliated && Boolean(t.institutionId) && t.institutionId === currentUser.institutionId;
-    const matchesClass =
-      Boolean(t.standardClass && currentUser.standardClass && t.standardClass === currentUser.standardClass);
-    const matchesExamOrSchool =
-      examMatches(t.targetExam, currentExam) ||
-      (context === 'classroom' && isOwnInstitutionTest) ||
-      matchesClass;
-    if (!matchesExamOrSchool) return false;
+    if (!feedScope(t)) return false;
     if (affiliated && visibility === 'My Institution' && t.institutionId !== currentUser.institutionId) return false;
     if (affiliated && visibility === 'Public' && t.isPublic !== true && Boolean(t.institutionId)) return false;
     if (selectedType !== 'All' && t.testType !== selectedType) return false;
@@ -49,8 +93,16 @@ export const TestSeriesList: React.FC<{
     }
     return true;
   });
+  // What the header's launch button may start — the same feed the student is
+  // looking at. It used to look for ANY exam-matching paper in the database,
+  // so a school-only student's "quick mock" was another exam's paper.
+  // A paper with no attempts left is not "startable": the Start button would
+  // only raise a notice. The card still lists it (history stays reachable).
+  const startable = tests.filter(
+    (t) => !t.id.startsWith('practice_') && feedScope(t) && audience.attemptsLeftFor(t) !== 0,
+  );
   // 24 cards a page: the catalogue now carries hundreds of PYQ papers.
-  const testPage = useClientPage(filteredTests, 24, `${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
+  const testPage = useClientPage(filteredTests, 24, `${feed}|${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
 
   return (
     <PageLoadFade>
@@ -60,17 +112,23 @@ export const TestSeriesList: React.FC<{
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-              {context === 'prep' ? 'Mock Tests & Series' : 'Classroom Tests'}
+              {feed === 'prep' ? 'Mock Tests & Series' : feed === 'school' ? 'Classroom Tests' : 'Test Series'}
             </span>
             <span className="text-xs text-slate-400 font-mono">Authentic NTA CBT Interface</span>
           </div>
           <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
-            {context === 'prep'
+            {feed === 'prep'
               ? 'Standard Mock Tests & AI Boosters'
-              : "Your school's tests, series & CBT engine"}
+              : feed === 'school'
+                ? affiliated
+                  ? "Your school's tests, series & CBT engine"
+                  : 'Your class & board practice papers'
+                : 'Every published test you can see'}
           </h1>
           <p className="text-xs text-slate-300">
-            Real-time timer countdowns, negative marking simulation (+4 / -1), and instant AI weakness diagnosis.
+            {feed === 'school'
+              ? 'Papers your school (or a class-tagged public paper) publishes, in the same NTA CBT interface — timer, +4 / -1 marking and a full analysis afterwards.'
+              : 'Real-time timer countdowns, negative marking simulation (+4 / -1), and instant AI weakness diagnosis.'}
           </p>
         </div>
 
@@ -82,17 +140,16 @@ export const TestSeriesList: React.FC<{
           ) : (
             <Button
               variant="primary"
-              disabled={!tests.some(t => examMatches(t.targetExam, currentExam) && !t.id.startsWith('practice_'))}
-              title={tests.some(t => examMatches(t.targetExam, currentExam) && !t.id.startsWith('practice_')) ? 'Start an available mock' : 'No published tests for this exam yet. Use the custom-test builder below.'}
+              disabled={!startable.length}
+              title={startable.length ? 'Start an available paper' : feed === 'school' ? 'No school / class paper is open to you yet.' : 'No published tests for this exam yet. Use the custom-test builder below.'}
               onClick={() => {
-                const available = tests.filter(t => examMatches(t.targetExam, currentExam) && !t.id.startsWith('practice_'));
-                const fullMock = available.find(t => t.testType === 'Full Mock') || available[0];
+                const fullMock = startable.find(t => t.testType === 'Full Mock') || startable[0];
                 if (fullMock) startCBTTest(fullMock);
               }}
               className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30"
             >
               <Play className="w-4 h-4 fill-white" />
-              <span>Launch Quick Mock Test</span>
+              <span>{feed === 'school' ? 'Launch a School Paper' : 'Launch Quick Mock Test'}</span>
             </Button>
           )}
         </div>
@@ -113,8 +170,14 @@ export const TestSeriesList: React.FC<{
       )}
 
       {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <Button variant="ghost" type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-amber-950 border-amber-400 text-amber-200' : 'border-slate-700 text-slate-300'}`} stateful>{v}</Button>)}</div>}
-      {context === 'prep' && <CustomTestBuilder />}
-      <StructuredSeries />
+      {/* Exam-side tools. The custom builder assembles a paper from the EXAM
+          question bank, so it belongs to the prep feed only (that is also how
+          it was gated as `context === 'prep'` before). */}
+      {feed === 'prep' && <CustomTestBuilder />}
+      {/* "Explore test collections" groups papers by the CURRENT EXAM label —
+          exam content, so it is hidden in the school feed and lives with the
+          mocks instead (PYQ → Mocks renders this component with source="prep"). */}
+      {feed !== 'school' && <StructuredSeries />}
       {/* Filter & Search Bar */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
@@ -141,6 +204,7 @@ export const TestSeriesList: React.FC<{
           <input
             type="text"
             placeholder="Search test name..."
+            aria-label="Search test name"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
@@ -163,8 +227,27 @@ export const TestSeriesList: React.FC<{
       {/* Test Cards Grid — ZERO-FAKE */}
       {filteredTests.length === 0 ? (
         <div className="p-8 text-center bg-slate-900 border border-slate-800 rounded-xl space-y-2">
-          <p className="text-slate-200 text-sm font-bold">Test Series khali hai — koi fake test nahi</p>
-          <p className="text-slate-500 text-xs">Aapne koi test publish nahi kiya. Admin console → Test Composer se test publish hote hi yahan dikhega. Fresh deploy = 0.</p>
+          {/* The old copy ("Aapne koi test publish nahi kiya") was written for the
+              PUBLISHER, so a student staring at an empty list was told they had
+              not published anything. Say what is actually missing, per feed. */}
+          <p className="text-slate-200 text-sm font-bold">
+            {feed === 'prep'
+              ? `${currentExam} ke liye abhi koi test publish nahi hua`
+              : feed === 'school' && !affiliated
+                ? 'Koi school paper nahi mila — aur ye account kisi school se juda nahi hai'
+                : feed === 'school'
+                  ? 'Abhi koi school / class paper publish nahi hua'
+                  : 'Test Series khali hai — koi fake test nahi'}
+          </p>
+          <p className="text-slate-500 text-xs">
+            {feed === 'prep'
+              ? 'Mock bank sirf published papers dikhata hai — fresh deploy me 0. Exam ya chapter choose karke apna custom paper banao (Custom Test Builder upar hai).'
+              : feed === 'school' && !affiliated
+                ? 'Classroom Tests usi paper ko dikhate hain jo aapke school ne aapke batch ke liye publish kiya ho. School-Connect ID se school join karne par wo papers yahan aa jayenge.'
+                : feed === 'school'
+                  ? 'Aapke school ne abhi is class ke liye koi paper publish nahi kiya. Publish hote hi yahan dikhega — fresh deploy = 0.'
+                  : 'Aapne koi test publish nahi kiya. Admin console → Test Composer se test publish hote hi yahan dikhega. Fresh deploy = 0.'}
+          </p>
         </div>
       ) : (
       <>
@@ -175,6 +258,16 @@ export const TestSeriesList: React.FC<{
           // the author and staff preview it as before (see lib/testEmbargo).
           const locked = isTestEmbargoed(test, currentUser);
           const opensAt = embargoOpensAt(test);
+          // Lifecycle + attempt policy. A closed or capped-out paper keeps its
+          // card (the reason is useful) but its Start control must be disabled:
+          // the attempt cannot be created, and a live button that always fails
+          // is a dead end.
+          const closeMs = test.closesAt ? Date.parse(test.closesAt) : NaN;
+          const closed =
+            paperStatus(test) === 'closed' || (Number.isFinite(closeMs) && closeMs < Date.now());
+          const used = audience.attemptsUsed(test.id);
+          const left = audience.attemptsLeftFor(test);
+          const exhausted = left !== null && left <= 0;
           return (
             <StaggerItem key={test.id} className="h-full">
             <AnimatedCard
@@ -229,7 +322,27 @@ export const TestSeriesList: React.FC<{
                   </div>
                 </div>
 
-                {locked && opensAt !== null ? (
+                {closed ? (
+                  <Button variant="ghost"
+                    type="button"
+                    disabled
+                    title={audienceReasonText('closed')}
+                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-400 cursor-not-allowed"
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Closed</span>
+                  </Button>
+                ) : exhausted ? (
+                  <Button variant="ghost"
+                    type="button"
+                    disabled
+                    title={`This paper allows ${test.maxAttempts} attempt${test.maxAttempts === 1 ? '' : 's'} and you have used them.`}
+                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-400 cursor-not-allowed"
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>All attempts used</span>
+                  </Button>
+                ) : locked && opensAt !== null ? (
                   <Button variant="ghost"
                     type="button"
                     disabled
@@ -250,6 +363,9 @@ export const TestSeriesList: React.FC<{
                     <Play className={`w-3.5 h-3.5 ${isAIBooster ? 'fill-slate-950' : 'fill-white'}`} />
                     <span>Start CBT Test</span>
                   </Button>
+                )}
+                {!closed && !exhausted && attemptsLabel(test.maxAttempts, used) && (
+                  <p className="text-xs text-center text-slate-400">{attemptsLabel(test.maxAttempts, used)}</p>
                 )}
               </div>
             </AnimatedCard>

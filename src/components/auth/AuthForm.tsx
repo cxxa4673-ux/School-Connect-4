@@ -7,7 +7,14 @@ import { useApp } from '../../context/AppContext';
 import { PhoneOtpForm, SmsOwnerSetup } from './PhoneOtpForm';
 import { resolvePhoneProvider } from '../../services/phoneAuthService';
 import { isDevPanelEnabled } from '../../lib/devPanel';
-import { UserRole } from '../../types';
+import { UserRole, InstituteDesignation, SubjectName } from '../../types';
+import {
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  DESIGNATION_HINTS,
+  designationTeaches,
+  designationTitle,
+} from '../../lib/designations';
 import { validatePassword, validateLinkedId } from '../../lib/validate';
 import {
   requestPasswordReset,
@@ -81,7 +88,9 @@ export const AuthForm: React.FC<{
   const [confirm, setConfirm] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [rememberMe, setRemember] = useState(true);
-  const [targetExam, setTargetExam] = useState<import('../../types').ExamType>('JEE Main');
+  // '' = "only my school / class" (see UserProfile.enrolledExams). Exam prep is
+  // optional, so the form must not pre-answer it with JEE Main.
+  const [targetExam, setTargetExam] = useState<import('../../types').ExamType | ''>('');
 
   // Password Recovery States
   const [otp, setOtp] = useState('');
@@ -131,6 +140,12 @@ export const AuthForm: React.FC<{
   // explicit "Skip for now" so nobody drifts past verification unlinked.
   const [childIdSkipped, setChildIdSkipped] = useState(false);
   const [instName, setInstName] = useState('');
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Same question the main auth card asks — see
+   * `src/lib/designations.ts`.
+   */
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -335,8 +350,30 @@ export const AuthForm: React.FC<{
           password,
           role: entryType === 'institution' ? 'institution_admin' : selectedRole,
           accountType: entryType,
-          targetExam,
+          targetExam: targetExam || undefined,
+          // An explicit (possibly empty) prep list: [] = school / class only.
+          enrolledExams:
+            entryType === 'institution' || selectedRole !== 'student'
+              ? undefined
+              : targetExam
+                ? [targetExam]
+                : [],
           institutionName: entryType === 'institution' ? instName.trim() : undefined,
+          // A founder is an institute account that also teaches — the flag is
+          // what adds the teaching desk on top of the campus console.
+          instituteDesignation:
+            entryType === 'institution' ? instituteDesignation : undefined,
+          // The profile title follows the role — the same rule the sign-up
+          // card and the onboarding wizard follow, so all three doors write
+          // the same title for the same designation.
+          designation:
+            entryType === 'institution'
+              ? designationTitle(instituteDesignation)
+              : undefined,
+          subject:
+            entryType === 'institution' && designationTeaches(instituteDesignation)
+              ? (teacherSubject as SubjectName)
+              : undefined,
         });
 
         if (!result.ok) {
@@ -1190,10 +1227,17 @@ export const AuthForm: React.FC<{
                 placeholder="New password (min 8 chars, letter + number)"
                 value={newPassword}
                 onChange={(e) => setNewPassword(e.target.value)}
-                className={inputCls + ' pl-9 pr-10'}
+                className={inputCls + ' pl-9 pr-11'}
                 required
               />
-              <Button variant="ghost" className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
+              <Button
+                variant="ghost"
+                type="button"
+                data-glyph-cell="password-toggle"
+                className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                onClick={() => setShowPassword(!showPassword)}
+              >
                 {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
               </Button>
             </div>
@@ -1322,14 +1366,60 @@ export const AuthForm: React.FC<{
                 </div>
               </div>
             ) : (
-              <input aria-label="Institution Name (e.g. Delhi Public School)"
-                type="text"
-                placeholder="Institution Name (e.g. Delhi Public School)"
-                value={instName}
-                onChange={(e) => setInstName(e.target.value)}
-                className={inputCls}
-                required
-              />
+              <div className="space-y-2">
+                {/* The institute path needs the person's name too — the name
+                    field used to render for the independent path only, so an
+                    institute sign-up here could never get past "Please enter
+                    your full name." */}
+                <input aria-label="Full Name"
+                  type="text"
+                  maxLength={80}
+                  placeholder="Full Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className={inputCls}
+                  autoComplete="name"
+                  required
+                />
+                <input aria-label="Institution Name (e.g. Delhi Public School)"
+                  type="text"
+                  placeholder="Institution Name (e.g. Delhi Public School)"
+                  value={instName}
+                  onChange={(e) => setInstName(e.target.value)}
+                  className={inputCls}
+                  required
+                />
+                {/* Which role is this account for inside the institute? A
+                    tuition owner who teaches their own batch picks
+                    "Teacher / Founder" and gets both portals. */}
+                <div>
+                  <label className="block text-slate-400 mb-1 text-xs" htmlFor="af-inst-role">
+                    Your role in this institute
+                  </label>
+                  <select
+                    id="af-inst-role"
+                    aria-label="Your role in this institute"
+                    value={instituteDesignation}
+                    onChange={(e) => setInstituteDesignation(e.target.value as InstituteDesignation)}
+                    className={inputCls}
+                  >
+                    {DESIGNATION_OPTIONS.map((opt) => (
+                      <option key={opt.value} value={opt.value}>
+                        {opt.label}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="text-xs text-slate-500 mt-1">{DESIGNATION_HINTS[instituteDesignation]}</p>
+                </div>
+                {designationTeaches(instituteDesignation) && (
+                  <select aria-label="Teaching subject" value={teacherSubject} onChange={(e) => setTeacherSubject(e.target.value)} className={inputCls}>
+                    <option value="Physics">Physics</option>
+                    <option value="Chemistry">Chemistry</option>
+                    <option value="Mathematics">Mathematics</option>
+                    <option value="Biology">Biology</option>
+                  </select>
+                )}
+              </div>
             )}
 
             {entryType === 'independent' && (
@@ -1351,7 +1441,7 @@ export const AuthForm: React.FC<{
                 <label className="block text-xs font-semibold text-slate-400 mb-1" htmlFor="af-exam">
                   Target exam
                 </label>
-                <ExamTrackPicker id="af-exam" value={targetExam} onChange={setTargetExam} />
+                <ExamTrackPicker id="af-exam" value={targetExam} onChange={setTargetExam} allowNone />
               </div>
             )}
 
@@ -1420,11 +1510,18 @@ export const AuthForm: React.FC<{
             placeholder="Password (min 8 chars, letter + number)"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className={inputCls + ' pl-9 pr-10'}
+            className={inputCls + ' pl-9 pr-11'}
             autoComplete={mode === 'signup' ? 'new-password' : 'current-password'}
             required
           />
-          <Button variant="ghost" className="absolute right-3 top-1/2 -translate-y-1/2" aria-label={showPassword ? 'Hide password' : 'Show password'} onClick={() => setShowPassword(!showPassword)}>
+          <Button
+            variant="ghost"
+            type="button"
+            data-glyph-cell="password-toggle"
+            className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+            aria-label={showPassword ? 'Hide password' : 'Show password'}
+            onClick={() => setShowPassword(!showPassword)}
+          >
             {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
           </Button>
         </div>

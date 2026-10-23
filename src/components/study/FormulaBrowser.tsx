@@ -4,6 +4,7 @@ import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
 import { defaultKnowledgeClass, knowledgeClassOptions } from '../../lib/knowledgeScope';
+import { seesPYQ } from '../../lib/trackRules';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import type { ExamChapterScope } from '../../lib/examChapterScope';
 import { buildChapterDeck, libraryCardId } from '../../lib/revisionContent';
@@ -40,6 +41,9 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   showGeneral = false,
 }) => {
   const { currentUser, institution, currentExam, setCurrentView, triggerAIQuickPrompt } = useApp();
+  // Prep-track only — see the note in ChapterLinks (the PYQ view is refused for
+  // a school-only student, so this link must not be rendered for them).
+  const pyqAllowed = seesPYQ(currentUser);
   const { flashcards, importLibraryCards } = useStudy();
   const { items, ready } = useChapterKnowledge();
   const uid = currentUser.id;
@@ -193,6 +197,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
           <input
             className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
             placeholder="Search a formula, e.g. Nernst, torque, King's property…"
+            aria-label="Search formulas"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />
@@ -337,7 +342,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                 <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                   <Network className="w-3.5 h-3.5 text-purple-300" /> Mind map
                 </Button>
-                {(pyqIndex.get(selected.id)?.count || 0) > 0 && (
+                {pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && (
                   <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
                     <Target className="w-3.5 h-3.5 text-rose-300" /> Solve {pyqIndex.get(selected.id)?.count} PYQs
                   </Button>

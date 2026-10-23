@@ -1,0 +1,262 @@
+/**
+ * Staff paper preview (see src/components/teacher/PaperPreview.tsx).
+ *
+ * Self-contained on purpose: the dialog is opened from the faculty desk AND
+ * from the campus console, and those two palettes are scoped differently
+ * (`.gb-portal` vs `.inst-portal`). Reading the shared token names with
+ * fallbacks keeps one sheet correct in both, with no host-specific override.
+ */
+
+.paper-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  background: rgba(10, 18, 15, 0.55);
+  backdrop-filter: blur(3px);
+  animation: paper-preview-in 0.18s ease-out;
+}
+
+.paper-preview-card {
+  display: flex;
+  flex-direction: column;
+  width: min(680px, 100%);
+  max-height: min(88dvh, 920px);
+  overflow: hidden;
+  border-radius: 18px;
+  border: 1px solid var(--line, #e3ddcf);
+  background: var(--surface, #fffdf7);
+  color: var(--ink, #1e2620);
+  box-shadow: 0 28px 60px rgba(10, 20, 15, 0.32);
+}
+
+.paper-preview-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.05rem 1.15rem 0.9rem;
+  border-bottom: 1px solid var(--line, #e3ddcf);
+}
+
+.paper-preview-heading { min-width: 0; }
+
+.paper-preview-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.25rem;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted, #6b736b);
+}
+
+.paper-preview-title {
+  margin: 0;
+  font-family: var(--serif, Georgia, 'Times New Roman', serif);
+  font-size: clamp(1.25rem, 2.4vw, 1.65rem);
+  font-weight: 500;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.paper-preview-sub {
+  margin: 0.3rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-2, #4a544c);
+}
+
+.paper-preview .paper-preview-close {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  min-width: 36px;
+  height: 36px;
+  min-height: 36px;
+  padding: 0;
+  margin-left: auto;
+  border: 1px solid var(--line, #e3ddcf);
+  border-radius: 10px;
+  background: var(--surface-2, #f6f2e8);
+  color: var(--ink-2, #4a544c);
+  cursor: pointer;
+}
+
+.paper-preview .paper-preview-close:hover { background: var(--surface-3, #eee7d8); }
+
+/* The shared Button ships the app's indigo primary; on the cream letterhead
+   the dialog's own accent is the honest one. Selector carries the dialog, so
+   it wins over the primitive's utility classes without touching them. */
+.paper-preview [data-variant='primary'] {
+  background: var(--brand-fill, #2f5d46);
+  border-color: transparent;
+  color: var(--on-brand, #fffdf7);
+}
+.paper-preview [data-variant='primary']:hover { filter: brightness(0.94); }
+
+.paper-preview-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1.1rem;
+  margin: 0;
+  padding: 0.65rem 1.15rem;
+  list-style: none;
+  font-size: 0.78rem;
+  color: var(--ink-2, #4a544c);
+  background: var(--surface-2, #f6f2e8);
+  border-bottom: 1px solid var(--line, #e3ddcf);
+}
+
+.paper-preview-facts strong { font-size: 0.95rem; color: var(--ink, #1e2620); }
+.paper-preview-facts .is-quiet { margin-left: auto; color: var(--muted, #6b736b); }
+
+.paper-preview-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 1rem 1.15rem 0.4rem;
+  scrollbar-width: thin;
+}
+
+.paper-preview-empty {
+  margin: 0.5rem 0 1rem;
+  padding: 1rem 1.1rem;
+  border: 1px dashed var(--line, #e3ddcf);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  color: var(--ink-2, #4a544c);
+}
+
+.paper-preview-list {
+  display: grid;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-preview-q {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line, #e3ddcf);
+  border-radius: 12px;
+  background: var(--surface, #fffdf7);
+}
+
+.paper-preview-q-head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.paper-preview-q-no {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  background: var(--accent-soft, #f3e3d6);
+  color: var(--accent-ink, #8a3f1e);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.paper-preview-q-meta { font-size: 0.7rem; color: var(--muted, #6b736b); }
+
+.paper-preview-q-text {
+  margin: 0 0 0.55rem;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+}
+
+.paper-preview-options {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paper-preview-options li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  padding: 0.32rem 0.5rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  color: var(--ink-2, #4a544c);
+}
+
+.paper-preview-options li.is-correct {
+  background: color-mix(in srgb, #2f7a4f 12%, transparent);
+  color: var(--ink, #1e2620);
+  font-weight: 600;
+}
+
+.paper-preview-opt-letter {
+  flex: 0 0 auto;
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  border: 1px solid var(--line, #e3ddcf);
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+.paper-preview-key {
+  margin-left: auto;
+  padding: 0 0.35rem;
+  border-radius: 5px;
+  background: color-mix(in srgb, #2f7a4f 18%, transparent);
+  color: #24633f;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.paper-preview-why {
+  margin: 0.5rem 0 0;
+  padding-top: 0.45rem;
+  border-top: 1px dotted var(--line, #e3ddcf);
+  font-size: 0.78rem;
+  color: var(--muted, #6b736b);
+}
+
+.paper-preview-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.8rem 1.15rem;
+  border-top: 1px solid var(--line, #e3ddcf);
+  background: var(--surface-2, #f6f2e8);
+}
+
+.paper-preview-foot p {
+  margin: 0;
+  font-size: 0.74rem;
+  color: var(--muted, #6b736b);
+}
+
+@keyframes paper-preview-in {
+  from { opacity: 0; transform: translateY(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .paper-preview { animation: none; }
+}
+
+@media (max-width: 560px) {
+  .paper-preview-facts .is-quiet { margin-left: 0; }
+  .paper-preview-card { max-height: 92dvh; border-radius: 14px; }
+}

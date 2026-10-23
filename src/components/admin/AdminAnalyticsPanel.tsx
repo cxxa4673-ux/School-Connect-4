@@ -10,7 +10,7 @@
  * Naye platform pe 0 hona normal hai.
  */
 import React from 'react';
-import { BarChart3, RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
+import { RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';

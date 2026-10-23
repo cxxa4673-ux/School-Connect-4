@@ -1,6 +1,6 @@
 {
-  "name": "Remix school-connect-4",
-  "description": "Imported from GitHub: kartik2685/school-connect-4",
+  "name": "School-Connect",
+  "description": "School and exam-prep platform for Classes 1-12 plus Boards, JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE and NDA/CDS: four portals (student, parent, teacher, institute), CBT mocks, PYQ banks, AI study tools, library, book store.",
   "requestFramePermissions": [
     "microphone"
   ],

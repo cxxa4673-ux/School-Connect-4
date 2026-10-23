@@ -11,9 +11,10 @@
  * institute is ever invented to make the page look busy.
  */
 import React from 'react';
-import { Search, MapPin, Phone, ShieldCheck, ChevronRight, RefreshCw, GraduationCap } from 'lucide-react';
+import { Search, Phone, ShieldCheck, ChevronRight, RefreshCw, GraduationCap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutions } from '../../services/discoveryService';
+import { demoInstituteListings } from '../../lib/demoInstitutes';
 import type { PublicInstitutionListing } from '../../types';
 import { useSEOMeta } from '../../lib/seo';
 import {
@@ -47,6 +48,15 @@ export const PublicInstitutesView: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
+    // DEMO: the directory is server-backed (RLS keeps other institutes private),
+    // so a demo session — which has no server session — could only show "not
+    // available". The demo school builds its own listing in the browser.
+    const demo = demoInstituteListings();
+    if (demo) {
+      setListings(demo);
+      setLoading(false);
+      return;
+    }
     const res = await fetchPublicInstitutions();
     if (res.ok && res.data) setListings(res.data.institutions);
     else setError(res.message || 'Directory load nahi ho payi.');
@@ -106,6 +116,7 @@ export const PublicInstitutesView: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Institute ka naam, subject ya area…"
+              aria-label="Search institutes"
               className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
             />
           </div>
@@ -166,7 +177,7 @@ export const PublicInstitutesView: React.FC = () => {
         <>
           <div className="flex items-center justify-between text-xs text-slate-500 mb-3 px-1">
             <span>
-              {visible.length} institute{visible.length !== 1 ? 's' : ''} · sab platform-verified
+              {visible.length} institute{visible.length !== 1 ? 's' : ''} · platform-verified + self-listed
             </span>
           </div>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">

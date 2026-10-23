@@ -1,14 +1,17 @@
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
-import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, FilePlus, Circle as HelpCircle, ShoppingBag, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, Circle as HelpCircle, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
 import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
+import { ownSyllabusRecord, topicProgress } from '../../lib/syllabusProgress';
+import { isOwnerTeacher, hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS } from '../../lib/designations';
 import { Button } from '../ui/Button';
+import { DemoSchoolCard } from '../demo/DemoSchoolCard';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
 
 /**
@@ -69,13 +72,26 @@ export const Sidebar: React.FC = () => {
     setIsSidebarOpen,
     setIsProfileModalOpen,
     syllabus,
+    studentSyllabusRecords,
     institution,
     marketplaceItems,
     channels,
     childDisplayName,
     childMirror,
     platformAdmin,
-    platformAdminPreview } = useApp();
+    platformAdminPreview,
+    demo } = useApp();
+  /**
+   * Inside a demo lens the rail must not offer the DEVELOPER role switcher.
+   *
+   * `switchRole` swaps in `INITIAL_PROFILES[role]` — the local mock profile, not
+   * the demo persona. Tapping it while wearing the demo's Student lens dropped
+   * the visitor out of the demo into a fake account that looked like “my main
+   * account”, which is exactly what happened in the walk-through. The demo strip
+   * at the top of the window carries the four personas; this control is only for
+   * a real local account previewing another role.
+   */
+  const inDemoLens = Boolean(demo?.activeLens);
 
   /**
    * Which nav groups the user folded away (audit #14). Seeded from the device so
@@ -131,9 +147,24 @@ export const Sidebar: React.FC = () => {
 
   // -- Real computed badge values (no hardcoded/misleading numbers) --
   // Syllabus completion % from the actual syllabus chapter/topic state.
-  const totalTopics = syllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
-  const completedTopics = syllabus.reduce((acc, ch) => acc + ch.topics.filter((tp) => tp.completed).length, 0);
-  const syllabusPct = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+  /**
+   * The badge counts the LEARNER's own ticks, not the shared catalogue.
+   *
+   * `syllabus_chapters` is the published curriculum and every one of its topics
+   * ships `completed: false`; a student's ticks live on their own record. Reading
+   * the catalogue alone is why the demo student's rail said "Syllabus Tracker 0%"
+   * while their tracker showed 53% — the two numbers are computed from different
+   * rows and only one of them is the student's.
+   */
+  const ownRecord = ownSyllabusRecord(studentSyllabusRecords, currentUser);
+  // The record already carries THIS learner's chapters; the shared catalogue
+  // spans every published class (11 and 8), so counting it would dilute the
+  // student's own percentage with another class's untouched chapters.
+  const syllabusProgress = topicProgress(
+    ownRecord?.chapters?.length ? ownRecord.chapters : syllabus,
+  );
+  const totalTopics = syllabusProgress.total;
+  const syllabusPct = syllabusProgress.percent;
   const syllabusBadge = totalTopics > 0 ? `${syllabusPct}%` : undefined;
 
   // Marketplace earnings = sum of real item prices (parses the ₹ amount).
@@ -282,17 +313,60 @@ export const Sidebar: React.FC = () => {
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
   ];
 
+  /**
+   * The founder's second group: the teaching desk.
+   *
+   * Only the entries the campus list does NOT already carry — the library,
+   * the store and the seller's panel are in `institutionMenuItems` as well,
+   * and listing them twice would put the same destination in two groups. The
+   * teaching desk itself (questions, tests, doubts) is the one destination
+   * an institute account could not open before, which is exactly what the
+   * founder flag adds.
+   */
+  const founderTeachingItems: NavItem[] = [
+    { id: 'teacher-portal', label: 'Teaching Desk', icon: LayoutDashboard, badge: teacherDoubtBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-300/30' },
+    ...(hasTeachCap(currentUser, 'T3')
+      ? [{ id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge, badgeColor: 'bg-rose-500/20 text-rose-300 border-rose-300/30' } as NavItem]
+      : []),
+    ...(hasTeachCap(currentUser, 'T2')
+      ? [{ id: 'test-series', label: 'Classroom Tests', icon: ListChecks } as NavItem]
+      : []),
+    ...(hasTeachCap(currentUser, 'T5')
+      ? [{ id: 'syllabus', label: 'Student Syllabus Mastery Matrix', icon: MapPin, badge: primarySubject(currentUser), badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' } as NavItem]
+      : []),
+  ];
+
   // Institution Admin Navigation Items
+  //
+  // DESIGNATION-AWARE (2026-10-15): which campus screens a person sees is
+  // decided by their institute designation, not by their role alone. A
+  // coordinator runs batches, students and tests — they are not shown the
+  // faculty roster or the public listing, because they may not open them, and
+  // a visible-but-dead entry is worse than an absent one.
   const institutionMenuItems: NavItem[] = [
     { id: 'institution-portal', label: 'Campus Overview', icon: LayoutDashboard, badge: institution.type, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
-    { id: 'institution-batches', label: 'Active Batches', icon: Building2, badge: institutionBatchBadge, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
-    { id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' },
-    { id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' },
-    { id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award },
-    { id: 'institution-public-profile', label: 'Public Profile', icon: Globe, badge: (institution.listingStatus || 'off') === 'approved' ? 'LIVE' : (institution.listingStatus || 'off') === 'pending' ? '⏳' : 'New', badgeColor: (institution.listingStatus || 'off') === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' },
-    { id: 'institution-join-requests', label: 'Join Requests', icon: UserPlus },
+    ...(hasCampusCap(currentUser, 'C1')
+      ? [{ id: 'institution-batches', label: 'Active Batches', icon: Building2, badge: institutionBatchBadge, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C2')
+      ? [{ id: 'institution-students', label: 'Enrolled Students', icon: Users, badge: institutionStudentBadge, badgeColor: 'bg-blue-500/20 text-blue-300 border-blue-500/30' } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C3')
+      ? [{ id: 'institution-tests', label: 'Campus CBT Exams & Ranks', icon: Award } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C4')
+      ? [{ id: 'institution-faculty', label: 'Faculty Showcase', icon: GraduationCap, badge: institutionTeacherBadge, badgeColor: 'bg-purple-500/20 text-purple-300 border-purple-500/30' } as NavItem]
+      : []),
+    ...(hasCampusCap(currentUser, 'C5')
+      ? [
+        { id: 'institution-public-profile', label: 'Public Profile', icon: Globe, badge: (institution.listingStatus || 'off') === 'approved' ? 'LIVE' : (institution.listingStatus || 'off') === 'pending' ? '⏳' : 'New', badgeColor: (institution.listingStatus || 'off') === 'approved' ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30' : 'bg-indigo-500/20 text-indigo-300 border-indigo-500/30' } as NavItem,
+        { id: 'institution-join-requests', label: 'Join Requests', icon: UserPlus } as NavItem,
+      ]
+      : []),
+    ...(hasCampusCap(currentUser, 'C6')
+      ? [{ id: 'institution-settings', label: 'Exams & Classes', icon: Settings } as NavItem]
+      : []),
     { id: 'institutes', label: 'Explore Institutes', icon: Compass },
-    { id: 'institution-settings', label: 'Exams & Classes', icon: Settings },
     { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
     { id: 'ncert', label: 'Library', icon: Library },
     { id: 'seller-panel', label: 'Meri Books / Bikri', icon: BadgeIndianRupee },
@@ -492,7 +566,7 @@ export const Sidebar: React.FC = () => {
           </Button>
 
           {/* Quick Role Switcher in Sidebar (Demo Mode only — hidden for real users) */}
-          {canSwitchRoles() && isDemoUser(currentUser) && (
+          {canSwitchRoles() && isDemoUser(currentUser) && !inDemoLens && (
             <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-700/60 space-y-1.5">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-xs font-bold text-slate-400 flex items-center gap-1">
@@ -605,15 +679,32 @@ export const Sidebar: React.FC = () => {
 
         {/* 4. INSTITUTION ADMIN ONLY NAVIGATION */}
         {currentUser.role === 'institution_admin' && (
-          <div className={NAV_GROUP}>
-            {renderSectionHeading(
-              'sidebar-campus-heading',
-              'Institutional Command',
-              'text-amber-400',
-              <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+          <>
+            <div className={NAV_GROUP}>
+              {renderSectionHeading(
+                'sidebar-campus-heading',
+                'Institutional Command',
+                'text-amber-400',
+                <Building2 className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />,
+              )}
+              {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
+            </div>
+
+            {/* A FOUNDER (an admin who also teaches) gets a second group for
+                the teaching desk. The entries here are the ones the campus
+                role does not already carry, so nothing is listed twice. */}
+            {isOwnerTeacher(currentUser) && (
+              <div className={NAV_GROUP}>
+                {renderSectionHeading(
+                  'sidebar-founder-heading',
+                  'Teaching Desk',
+                  'text-purple-400',
+                  <GraduationCap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />,
+                )}
+                {renderNavList(founderTeachingItems, 'sidebar-founder-heading')}
+              </div>
             )}
-            {renderNavList(institutionMenuItems, 'sidebar-campus-heading')}
-          </div>
+          </>
         )}
 
       </div>
@@ -647,12 +738,17 @@ export const Sidebar: React.FC = () => {
         {currentUser.role === 'institution_admin' && (
           <div className="p-2.5 rounded-lg bg-amber-950/40 border border-amber-500/20 text-xs">
             <div className="flex items-center gap-1.5 text-amber-300 font-semibold mb-1">
-              <Building2 className="w-3.5 h-3.5 text-amber-400" />
-              <span>Institute Hub</span>
+              {isOwnerTeacher(currentUser) ? (
+                <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
+              ) : (
+                <Building2 className="w-3.5 h-3.5 text-amber-400" />
+              )}
+              <span>{isOwnerTeacher(currentUser) ? 'Founder Hub' : `${DESIGNATION_LABELS[designationOf(currentUser)]} Hub`}</span>
             </div>
             <p className="text-xs text-slate-400 leading-snug">
               {/* Real institution name + live roster count — no hardcoded academy/figures. */}
-              Managing <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
+              {isOwnerTeacher(currentUser) ? 'Teaching and running ' : 'Managing '}
+              <strong className="text-slate-200">{currentUser.institutionName || institution?.name || 'your institution'}</strong>
               {institution?.totalStudents > 0 && <> • {institution.totalStudents.toLocaleString('en-IN')} enrolled aspirants</>}.
             </p>
           </div>
@@ -692,6 +788,11 @@ export const Sidebar: React.FC = () => {
         {/* The real capability is server-verified; the opt-in local preview
             only reveals this UI shortcut and never grants API access. Keep its
             single entry pinned outside the scrolling nav. */}
+        {/* The demo lives here because it belongs to the ACCOUNT, not to a
+            role: whoever may load it finds the same three buttons in the same
+            place, and the card hides itself for everyone else. */}
+        <DemoSchoolCard />
+
         {(platformAdmin || platformAdminPreview) && (
           <nav aria-label="Platform administration" className="mt-2 border-t border-slate-800/70 pt-2">
             <Button

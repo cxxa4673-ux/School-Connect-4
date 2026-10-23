@@ -40,27 +40,3 @@ export interface AuthedRequest extends Request {
   /** Set by multer; present on file-upload routes. */
   file?: Express.Multer.File;
 }
-
-/**
- * A request that is GUARANTEED to have a resolved user (post-auth middleware).
- *
- * Use this for routes where the auth middleware ran AND you want to skip the
- * null check on `req.user`. The middleware should have already rejected the
- * request with 401 if no user was present — so by the time this handler runs,
- * `user` is non-null.
- *
- * CAUTION: only use this when the route IS behind `requireAppAuth` / `requireAuth`.
- * Using it on a public route would be a type lie.
- */
-export interface guaranteedAuthRequest extends Request {
-  correlationId: string;
-  user: AuthedUser;
-  file?: Express.Multer.File;
-}
-
-/** Helper type for the file field on upload routes. */
-export interface UploadRequest extends Request {
-  correlationId?: string;
-  user?: AuthedUser;
-  file: Express.Multer.File;
-}

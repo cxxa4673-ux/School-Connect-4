@@ -1,0 +1,136 @@
+{
+  "_comment": "Grandfathered statements that shipped before the additive rule (CLAUDE.md → Schema compatibility). Every entry must say WHY it is safe to run against a v1 database. Shrink this file; never grow it without a review.",
+  "hard": [
+    {
+      "file": "supabase/migrations/20260920120000_dashboard_user_roles.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS role",
+      "why": "auth.users cleanup inside a DO block guarded by an insufficient_privilege catch; public data untouched, and v1 never reads auth.users.role"
+    },
+    {
+      "file": "supabase/migrations/20260920120000_dashboard_user_roles.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS role",
+      "why": "auth.users cleanup inside a DO block guarded by an insufficient_privilege catch; public data untouched, and v1 never reads auth.users.role"
+    },
+    {
+      "file": "supabase/migrations/20261013100000_retire_legacy_objects_and_lock_server_tables.sql",
+      "rule": "DROP TABLE",
+      "snippet": "DROP TABLE IF EXISTS public.colors",
+      "why": "public.colors is a retired showcase table with no reader or writer in v1 (that is what this migration is named for)"
+    },
+    {
+      "file": "supabase/migrations/20261020090000_teacher_assignments_type_and_set_on.sql",
+      "rule": "SET NOT NULL",
+      "snippet": "ALTER COLUMN set_on SET NOT NULL",
+      "why": "set_on is backfilled in the same block before the constraint; the teacher-assignments route always writes it"
+    }
+  ],
+  "advisory": [
+    {
+      "file": "supabase/migrations/041_store_order_amount_integrity.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.store_orders ADD CONSTRAINT store_orders_money_split_chk CHECK ( amount_paise >= 0 AND platform_fee_paise >= 0 AND seller_earning_paise >= 0 AND platform_fee_paise + seller_earning_paise = amount_paise )"
+    },
+    {
+      "file": "supabase/migrations/20260921090000_weak_topic_pack.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.preparation_records ADD CONSTRAINT preparation_records_kind_check CHECK (kind IN ('practice','stages','collection','template','reading','goal','weakpack'))"
+    },
+    {
+      "file": "supabase/migrations/20260922120000_remove_preparation_stages.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.preparation_records ADD CONSTRAINT preparation_records_kind_check CHECK (kind IN ('practice','collection','template','reading','goal','weakpack'))"
+    },
+    {
+      "file": "supabase/migrations/20260923090000_preparation_kinds_session_reset_note.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.preparation_records ADD CONSTRAINT preparation_records_kind_check CHECK (kind IN ('practice','collection','template','reading','goal','weakpack','session','reset','note'))"
+    },
+    {
+      "file": "supabase/migrations/20260930090000_store_order_support_refund.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE store_orders ADD CONSTRAINT store_orders_support_status_check CHECK (support_status IN ('none', 'open', 'resolved'))"
+    },
+    {
+      "file": "supabase/migrations/20261007120000_questions_multi_correct_answer_keys.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.questions ADD CONSTRAINT questions_correct_option_indices_valid CHECK ( correct_option_indices IS NULL OR ( coalesce(array_length(correct_option_indices, 1), 0) BETWEEN 1 AND 4 AND correct_option_indices <@ ARRAY[0, 1, 2, 3] ) )"
+    },
+    {
+      "file": "supabase/migrations/20261010100000_platform_commerce_ops.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.store_orders ADD CONSTRAINT store_orders_failure_reason_status_check CHECK ( (status = 'failed' AND nullif(btrim(payment_failure_reason), '') IS NOT NULL) OR (status <> 'failed' AND payment_failure_reason IS NULL) )"
+    },
+    {
+      "file": "supabase/migrations/20261010100000_platform_commerce_ops.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.platform_commerce_audit ADD CONSTRAINT platform_commerce_audit_action_check CHECK (action IN ('refund', 'resolve_support', 'settle_payout'))"
+    },
+    {
+      "file": "supabase/migrations/20261010110000_platform_review_moderation.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.institution_reviews ADD CONSTRAINT institution_reviews_moderation_status_check CHECK (moderation_status IN ('visible', 'hidden'))"
+    },
+    {
+      "file": "supabase/migrations/20261010120000_platform_notification_retraction.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.platform_notifications ADD CONSTRAINT platform_notifications_retraction_complete_check CHECK ( (retracted_at IS NULL AND retracted_by IS NULL AND retracted_by_email IS NULL AND retraction_reason IS NULL) OR ( retracted_at IS NOT NULL AND nullif(btrim(retracted_by), '') IS NOT NULL AND nullif(btrim(retracted_by_email), '') IS NOT NULL AND retraction_reason IS NOT NULL AND char_length(btrim(retraction_reason)) BETWEEN 3 AND 500 ) )"
+    },
+    {
+      "file": "supabase/migrations/20261010140000_platform_refund_reconciliation.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.platform_commerce_audit ADD CONSTRAINT platform_commerce_audit_action_check CHECK (action IN ('refund', 'resolve_support', 'settle_payout', 'reconcile_refund'))"
+    },
+    {
+      "file": "supabase/migrations/20261013090000_expand_school_connect_ids.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.profiles ADD CONSTRAINT profiles_school_connect_id_format CHECK ( school_connect_id IS NULL OR school_connect_id = '' OR school_connect_id ~ '^SC-(STU|PAR|TCH|INS)-([0-9]{4}|[0-9]{6}|[0-9]{8})$' )"
+    },
+    {
+      "file": "supabase/migrations/20261015090000_institute_designation.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.profiles ADD CONSTRAINT profiles_institute_designation_check CHECK (institute_designation IS NULL OR institute_designation IN ('owner', 'teacher', 'director', 'principal', 'coordinator', 'administrator'))"
+    },
+    {
+      "file": "supabase/migrations/20261020090000_teacher_assignments_type_and_set_on.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.teacher_assignments ADD CONSTRAINT teacher_assignments_type_valid CHECK (type IN ('Homework', 'Practical', 'Test', 'Quiz', 'Essay'))"
+    },
+    {
+      "file": "supabase/migrations/20261020090000_teacher_assignments_type_and_set_on.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.teacher_assignments ADD CONSTRAINT teacher_assignments_due_after_set CHECK (due_date IS NULL OR due_date >= set_on)"
+    },
+    {
+      "file": "supabase/migrations/20261020110000_cbt_audience.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.tests ADD CONSTRAINT tests_status_valid CHECK (status IN ('draft', 'published', 'closed'))"
+    },
+    {
+      "file": "supabase/migrations/20261020110000_cbt_audience.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.tests ADD CONSTRAINT tests_max_attempts_valid CHECK (max_attempts >= 0)"
+    },
+    {
+      "file": "supabase/migrations/20261021150000_question_bank_scope.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE questions ADD CONSTRAINT questions_owner_scope_check CHECK (owner_scope IN ('platform', 'institution', 'teacher'))"
+    },
+    {
+      "file": "supabase/migrations/20261021150000_question_bank_scope.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE questions ADD CONSTRAINT questions_visibility_check CHECK (visibility IN ('private', 'institution', 'platform_bank'))"
+    },
+    {
+      "file": "supabase/migrations/20261021150000_question_bank_scope.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE questions ADD CONSTRAINT questions_source_check CHECK (source IN ('authored', 'import', 'pyq'))"
+    },
+    {
+      "file": "supabase/migrations/20261021170000_storage_object_provider.sql",
+      "rule": "ADD CONSTRAINT … CHECK",
+      "snippet": "ALTER TABLE public.storage_objects ADD CONSTRAINT storage_objects_provider_valid CHECK (provider IN ('supabase', 'b2'))"
+    }
+  ]
+}

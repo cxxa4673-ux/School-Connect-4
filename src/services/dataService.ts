@@ -21,6 +21,7 @@
 import { logger } from '../lib/logger';
 import { beginWrite } from '../lib/writeStatus';
 import { getStorageMode } from '../lib/config';
+import { deleteDemoRow, readDemoTable, writeDemoTable } from '../lib/demoLocalStore';
 import { getSupabase } from '../lib/supabase';
 import type { ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId, persistWithUniqueSchoolConnectId } from '../lib/schoolConnectId';
@@ -202,10 +203,21 @@ export function __resetSoftDeleteProbeForTests(): void {
 export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   currentUser: [
     'id', 'name', 'email', 'role', 'accountType', 'schoolConnectId', 'avatar',
-    'targetExam', 'standardClass', 'institutionId', 'institutionName',
+    'targetExam', 'enrolledExams', 'standardClass', 'institutionId', 'institutionName',
     'bio', 'qualifications', 'rating', 'totalRatings',
     'bloodGroup', 'phone', 'city', 'createdAt', 'enrolledBatches',
     'subject', 'subjects', 'experience', 'department', 'designation',
+    // What the person does INSIDE the campus: 'owner' | 'teacher' |
+    // 'director' | 'principal' | 'coordinator' | 'administrator'. Absent on
+    // legacy rows = a principal (the pre-existing behaviour).
+    //
+    // The column is still sent, because the SIGN-UP insert has to carry the
+    // designation the person picked. It is NOT the browser's to change: an
+    // UPDATE that touches it is reverted by the database (trigger
+    // `lock_profile_designation`, migration 20261015090000) — the server route
+    // `POST /api/institution/designation` is the only writer. Verified on a
+    // real engine: scripts/check-designation-guard.mjs.
+    'instituteDesignation',
     'availability', 'attemptYear', 'attemptStatus', 'relationship', 'notificationPrefs',
     'purchasedItems',
     // Deliberately NOT here — every affiliation column is owned by a
@@ -227,6 +239,11 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'subject', 'chapter', 'year', 'questions', 'instructions', 'authorName',
     'authorId', 'institutionId', 'isPublic', 'difficulty', 'attemptsCount',
     'avgScore', 'createdAt', 'seriesTitle', 'scheduledAt',
+    // CBT Studio (migration 20261020110000): class + batch targeting and the
+    // draft/published/closed lifecycle. Without these in the allow-list the
+    // composer's choices were dropped on write — the bug the migration fixes.
+    'standardClass', 'classLevel', 'batchIds', 'status',
+    'closesAt', 'maxAttempts', 'audienceNote',
     // M1: the authoritative marking scheme (submit scores from these columns).
     'marksPerQuestion', 'negativeMarks',
   ],
@@ -239,6 +256,12 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'correctOptionIndices',
     'numericalAnswer', 'numericalTolerance', 'explanation', 'formulaUsed',
     'keyConcept', 'difficulty', 'tags', 'authorId', 'teacherId',
+    // Migration 20261021150000: whose bank the row is in, and the canonical
+    // syllabus link. `ownerScope`/`ownerId`/`institutionId` are also re-stamped
+    // by a trigger from the author's profile — sending them is what keeps a
+    // local/demo session (no trigger) consistent with the cloud.
+    'ownerScope', 'ownerId', 'institutionId', 'chapterId', 'topicId',
+    'source', 'contentHash',
   ],
   testAttempts: [
     'id', 'testId', 'testTitle', 'userId', 'userName', 'userSchoolConnectId',
@@ -254,6 +277,10 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
   syllabus: [
     'id', 'subject', 'name', 'standardClass', 'targetExam', 'exams', 'weightagePercent',
     'expectedQuestions', 'topics', 'status', 'isHighYield', 'formulaSheetAvailable', 'createdAt',
+    // Migration 20261021150000/160000: NULL institution_id = the shared
+    // platform syllabus; a school's edit is stored as a copy pointing back at
+    // the default it came from.
+    'institutionId', 'parentId', 'sourceChapterId',
   ],
   preparation: ['id', 'userId', 'kind', 'data', 'updatedAt'],
   dailyGoals: [
@@ -1306,7 +1333,13 @@ export async function upsertCollectionResult<RowType extends Record<string, unkn
   collection: CollectionKey,
   rows: RowType[]
 ): Promise<UpsertResult> {
-  if (getStorageMode() !== 'supabase' || rows.length === 0) return { ok: true, skipped: true };
+  if (rows.length === 0) return { ok: true, skipped: true };
+  // Demo: keep the change in the sandbox, never in the database. Reported as a
+  // completed write (not `skipped`) so the UI keeps its optimistic state.
+  if (writeDemoTable(TABLE_MAP[collection], rows as Array<Record<string, unknown>>)) {
+    return { ok: true };
+  }
+  if (getStorageMode() !== 'supabase') return { ok: true, skipped: true };
   // The local cache is already authoritative while disconnected. Report a
   // skipped write so chat keeps its pending ids, but do not start a guaranteed-
   // failing auth/PostgREST request (or paint it as a schema/sync error).
@@ -1507,6 +1540,34 @@ export interface DirectoryProfile {
 export async function findProfileDirectory(
   role: 'teacher' | 'student', search = '', limit = 50
 ): Promise<DirectoryProfile[]> {
+  /**
+   * The demo directory is the demo school's own staff/students. Without this,
+   * the SELECT below runs against the REAL profiles table while a visitor is
+   * inside the demo — showing real people in a fake school.
+   */
+  const demoRows = readDemoTable('profiles', { role });
+  if (demoRows !== null) {
+    const term = search.trim().toLowerCase();
+    return demoRows
+      .map((row) => ({
+        id: String(row.id),
+        name: String(row.name || 'Member'),
+        avatar: String(row.avatar || ''),
+        schoolConnectId: String(row.school_connect_id || ''),
+        standardClass: (row.standard_class as string) || undefined,
+        institutionName: (row.institution_name as string) || undefined,
+      }))
+      .filter((row) => row.schoolConnectId)
+      .filter(
+        (row) =>
+          !term ||
+          row.name.toLowerCase().includes(term) ||
+          row.schoolConnectId.toLowerCase().includes(term) ||
+          (row.institutionName || '').toLowerCase().includes(term)
+      )
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .slice(0, Math.max(1, Math.min(limit, 100)));
+  }
   const supabase = getSupabase();
   if (getStorageMode() !== 'supabase' || !supabase) return [];
   const controller = new AbortController();
@@ -1604,13 +1665,38 @@ export async function fetchCollection<RowType>(
    */
   maxPages: number = FETCH_MAX_PAGES
 ): Promise<RowType[]> {
+  const table = TABLE_MAP[collection];
+
+  /**
+   * THE DEMO NEVER TOUCHES THE DATABASE.
+   *
+   * A loaded demo answers from `demoLocalStore` — the same rows the seeder used
+   * to write, built in ~13 ms by a pure function. That is what finally ended the
+   * four different ways seeding failed: a missing table, a CHECK on
+   * `institute_designation`, the serverless deadline, and
+   * `profiles_school_connect_id_format` rejecting the demo's own SC codes.
+   *
+   * The filter semantics match the `eq` loop below, so a caller cannot tell the
+   * difference. `null` means "no demo is loaded", not "empty table".
+   */
+  const demoRows = readDemoTable(table, filter as Record<string, unknown> | undefined);
+  if (demoRows !== null) {
+    /**
+     * Same shape as a real read. The demo stores rows exactly like Postgres
+     * (snake_case), so returning them unmapped handed every screen
+     * `duration_minutes` where it reads `durationMinutes` — the crash behind
+     * "Something went wrong" on each demo lens. `dbToRow` is the same mapper
+     * the Supabase path ends with, so a demo screen and a real screen see
+     * identical objects.
+     */
+    return demoRows.map((row) => dbToRow<RowType>(row));
+  }
+
   // An offline read is a cache hit, not a backend/schema failure. AppContext
   // re-runs hydration on the browser's next online event.
   if (getStorageMode() !== 'supabase' || !isBrowserOnline()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
-
-  const table = TABLE_MAP[collection];
   // Use a read-only view when available (migration 004 restricted table-level
   // SELECT on `questions`; the `questions_safe` view exposes only safe columns).
   const readSource = READ_VIEW_MAP[collection] || table;
@@ -1874,21 +1960,24 @@ export async function logAdminAction(
   actorId?: string,
   actorRole?: UserRole
 ): Promise<void> {
+  const entry = {
+    id: `audit_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    actor_id: actorId || 'anon',
+    actor_role: actorRole || 'student',
+    action,
+    target_table: targetTable,
+    target_id: targetId,
+    before_data: before === undefined ? null : before,
+    after_data: after === undefined ? null : after,
+  };
+  // Demo: the trail is part of the school, and the school is in this browser.
+  if (writeDemoTable('audit_logs', [entry])) return;
   if (getStorageMode() !== 'supabase') return;
   const supabase = getSupabase();
   if (!supabase) return;
 
   try {
-    await supabase.from('audit_logs').insert({
-      id: `audit_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
-      actor_id: actorId || 'anon',
-      actor_role: actorRole || 'student',
-      action,
-      target_table: targetTable,
-      target_id: targetId,
-      before_data: before === undefined ? null : before,
-      after_data: after === undefined ? null : after,
-    });
+    await supabase.from('audit_logs').insert(entry);
   } catch (err) {
     logger.warn('[dataService] Audit write failed:', err);
   }
@@ -1910,7 +1999,11 @@ export function supportsSoftDelete(collection: CollectionKey): boolean {
  * accounts' data.
  */
 export async function deleteRow(collection: CollectionKey, rowId: string): Promise<void> {
-  if (getStorageMode() !== 'supabase' || !rowId) return;
+  if (!rowId) return;
+  // A demo row lives in this browser: deleting it from Postgres would match
+  // nothing and silently leave the row on screen.
+  if (deleteDemoRow(TABLE_MAP[collection], rowId)) return;
+  if (getStorageMode() !== 'supabase') return;
   const supabase = getSupabase();
   if (!supabase) return;
 
@@ -1936,7 +2029,9 @@ export async function deleteRowResult(
   collection: CollectionKey,
   rowId: string
 ): Promise<{ ok: boolean; skipped?: boolean; error?: string }> {
-  if (getStorageMode() !== 'supabase' || !rowId) return { ok: true, skipped: true };
+  if (!rowId) return { ok: true, skipped: true };
+  if (deleteDemoRow(TABLE_MAP[collection], rowId)) return { ok: true };
+  if (getStorageMode() !== 'supabase') return { ok: true, skipped: true };
   if (!isBrowserOnline()) return { ok: false, skipped: true, error: 'Offline — the delete did not run. Retry once you are back online.' };
   const supabase = getSupabase();
   if (!supabase) return { ok: true, skipped: true };
@@ -2115,6 +2210,14 @@ const CHAT_CHANNEL_LIST_COLUMNS = [
 
 /** The signed-in account's channels (newest activity first). Empty in local mode. */
 export async function fetchMyChannels(): Promise<ChatChannel[]> {
+  // Demo: the school's channels live in this browser (see demoLocalStore).
+  const demoChannels = readDemoTable('chat_channels');
+  if (demoChannels) {
+    return demoChannels
+      .map((row) => dbToRow<ChatChannel>(row))
+      .map((c) => ({ ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) }))
+      .sort((a, b) => String(b.lastMessageTime || '').localeCompare(String(a.lastMessageTime || '')));
+  }
   if (getStorageMode() !== 'supabase' || !canAttemptChatRead()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
@@ -2159,6 +2262,12 @@ function toDisplayClock(value: unknown): string {
 
 /** Fetch one channel by id (RLS returns null unless the caller is a member). */
 export async function fetchChannelById(channelId: string): Promise<ChatChannel | null> {
+  const demoChannel = readDemoTable('chat_channels', { id: channelId });
+  if (demoChannel) {
+    if (!demoChannel.length) return null;
+    const c = dbToRow<ChatChannel>(demoChannel[0]);
+    return { ...c, lastMessageTime: toDisplayClock(c.lastMessageTime) };
+  }
   if (getStorageMode() !== 'supabase' || !channelId || !canAttemptChatRead()) return null;
   const supabase = getSupabase();
   if (!supabase) return null;
@@ -2194,6 +2303,13 @@ export async function fetchRecentChannelMessages(
   channelId: string,
   limit = 200
 ): Promise<ChatMessage[]> {
+  const demoMessages = readDemoTable('chat_messages', { channel_id: channelId });
+  if (demoMessages) {
+    return demoMessages
+      .map((row) => dbToRow<ChatMessage>(row))
+      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) }))
+      .slice(-limit);
+  }
   if (getStorageMode() !== 'supabase' || !channelId || !canAttemptChatRead()) return [];
   const supabase = getSupabase();
   if (!supabase) return [];
@@ -2335,6 +2451,14 @@ export async function fetchTestPaper(testId: string): Promise<TestPaperResult> {
         opensAt: lockedUntil,
         message: `This paper opens on ${new Date(lockedUntil).toLocaleString()}.`,
       };
+    }
+    // Lifecycle refusals (migration 20261020110000) carry their own sentence,
+    // so a student is told the truth instead of "no access".
+    if (/paper_closed/i.test(error.message || '')) {
+      return { ok: false, reason: 'denied', message: 'This paper has closed. Your earlier attempts are in My Tests History.' };
+    }
+    if (/paper_not_published/i.test(error.message || '')) {
+      return { ok: false, reason: 'denied', message: 'This paper has not been published yet.' };
     }
     if (/not_allowed|not_signed_in|permission denied/i.test(error.message || '')) {
       return { ok: false, reason: 'denied', message: 'You do not have access to this paper.' };

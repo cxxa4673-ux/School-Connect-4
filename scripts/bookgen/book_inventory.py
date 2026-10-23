@@ -65,10 +65,34 @@ def collect():
         out.setdefault(cn, {})[group] = {
             'subject': book.get('subject', group), 'level': book.get('level', ''),
             'tagline': book.get('tagline', ''), 'chapters': chapters,
-            'pdf': os.path.join(os.path.dirname(man),
-                                '%s-%s.pdf' % (os.path.basename(os.path.dirname(man)), group)),
+            'pdf': _book_pdf(man, group),
         }
     return out
+
+
+def _book_pdf(manifest_path, group):
+    """The book's real PDF file, straight off disk.
+
+    The builder names the compiled book after the SUBJECT
+    (`class1-mathematics.pdf`), not after the folder slug (`class1-maths.pdf`),
+    so a guessed name printed a path that did not exist. Prefer an exact match,
+    then any non-chapter PDF in the folder, then the guess (a not-yet-built book
+    still shows where it will land).
+    """
+    folder = os.path.dirname(manifest_path)
+    stem = os.path.basename(folder)
+    class_stem = os.path.basename(os.path.dirname(folder)) or stem
+    guess = os.path.join(folder, '%s-%s.pdf' % (class_stem, group))
+    if os.path.exists(guess):
+        return guess
+    for prefix in (class_stem, stem):
+        candidates = sorted(
+            f for f in glob.glob(os.path.join(folder, '%s-*.pdf' % prefix))
+            if not os.path.basename(f).startswith('ch')
+        )
+        if candidates:
+            return candidates[0]
+    return guess
 
 
 def main(argv):

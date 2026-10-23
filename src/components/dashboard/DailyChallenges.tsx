@@ -134,8 +134,3 @@ export const DailyChallenges: React.FC = () => {
     </div>
   );
 };
-
-/** Fire a one-time achievement notification on the day a challenge completes. */
-export function notifyChallengeAchieved(title: string): void {
-  notificationService.notifyAchievement(title);
-}

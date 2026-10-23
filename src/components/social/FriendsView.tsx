@@ -261,6 +261,7 @@ export const FriendsView: React.FC = () => {
             <input
               className={`${inputCls} w-full pl-9`}
               placeholder="Search friends by name or ID…"
+              aria-label="Search friends"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />

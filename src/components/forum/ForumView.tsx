@@ -21,6 +21,7 @@ import {
   CornerDownLeft,
   Tag,
 } from 'lucide-react';
+import { clickableProps } from '../../lib/a11yClickable';
 
 /**
  * Discussion Forum — threaded, searchable, persistent.
@@ -144,7 +145,7 @@ export const ForumView: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input className={`${inputCls} w-full pl-9`} placeholder="Search titles, bodies, tags and replies…" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input className={`${inputCls} w-full pl-9`} placeholder="Search titles, bodies, tags and replies…" aria-label="Search discussions" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
             {(['recent', 'top', 'active', 'unanswered'] as const).map((s) => (
@@ -192,8 +193,8 @@ export const ForumView: React.FC = () => {
             return (
               <div
                 key={t.id}
+                {...clickableProps(() => setOpenId(t.id), `Open thread: ${t.title}`)}
                 className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex gap-4 cursor-pointer"
-                onClick={() => setOpenId(t.id)}
               >
                 <div className="flex flex-col items-center gap-1 shrink-0 w-14">
                   <Chip selected={voted} className="w-10 h-10 flex-col" onClick={(e) => {

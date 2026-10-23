@@ -1,5 +1,6 @@
 import type { AppView } from '../context/AppContext';
-import type { UserRole } from '../types';
+import type { UserProfile, UserRole } from '../types';
+import { viewsForDesignation } from './designations';
 
 /**
  * Address-bar <-> view synchronisation.
@@ -29,7 +30,13 @@ export const ALL_APP_VIEWS = [
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
-  'institution-faculty', 'institution-tests', 'institution-settings', 'ai-tools',
+  'institution-faculty', 'institution-tests', 'institution-settings',
+  // The register and the week. Both are reachable as `?view=` deep links, so
+  // they MUST be listed here — `isAppView()` is what turns a query string into
+  // a view, and a screen missing from this array is silently ignored by the
+  // popstate handler and by the boot read of the address bar (it renders the
+  // console's default tab instead, with no error anywhere).
+  'institution-attendance', 'institution-timetable', 'ai-tools',
   'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
   'book-store', 'seller-panel',
   // Institute Discovery (main): the public directory + one institute's public
@@ -133,6 +140,12 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   teacher: [
     'teacher-portal', 'teacher-batches', 'teacher-create-question',
     'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
+    // NOTE: `pyq` is deliberately absent. A teacher's learners are their own
+    // school batches — an independent candidate grinding JEE Main / NEET
+    // previous-year papers is the STUDENT-role story, not a faculty one. The
+    // teacher still authors previous-year questions from Create Question, and
+    // reads a paper's history while authoring; they just do not get the
+    // learner-facing bank with its "attempt this paper" flow.
     // Apni book bechne/earning dekhne ke liye store pages (sidebar me bhi hain).
     'book-store', 'seller-panel',
     // Library: teacher apne school ka material upload/manage karta hai (aur
@@ -144,6 +157,7 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
     'institution-faculty', 'institution-tests', 'institution-settings',
+    'institution-attendance', 'institution-timetable',
     // Admins live on the independent-candidate side: PYQ yes, Classroom
     // Tests (the school's scheduled series) no. Scorecards + engine stay so
     // their own practice attempts still open. (test-series deliberately nahi.)
@@ -159,6 +173,53 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
 /** True when `role` may open `view`. Unknown roles see nothing but legal. */
 export function isViewAllowedForRole(view: AppView, role: UserRole): boolean {
   return (VIEW_ROLES[role] || LEGAL_VIEWS).includes(view);
+}
+
+/**
+ * The USER-aware twin of `isViewAllowedForRole`.
+ *
+ * The role map alone cannot express "this admin also teaches" — or "this
+ * admin only runs admissions". The role string is the same for a principal and
+ * for the tuition owner, and adding a fifth role would have meant
+ * re-implementing RLS, the service routes and every nav map for one extra
+ * capability. So the map stays role-based and ONE more field — the institute
+ * DESIGNATION — decides what the owner of an institute may actually open.
+ *
+ * Three branches, three reasons:
+ *
+ *   institution_admin → the designation matrix (`viewsForDesignation`). A
+ *     principal gets the campus, the tuition owner gets the campus AND the
+ *     teaching desk, a coordinator gets batches/students/tests, and nobody
+ *     gets a screen their designation does not grant.
+ *   teacher           → a faculty member: the whole teaching desk and the
+ *     school-side extras (library, store, syllabus tracker, community). NOT
+ *     the PYQ bank: that screen belongs to an independent candidate, and the
+ *     desk is for a school's own students.
+ *   student / parent  → unchanged.
+ */
+export function isViewAllowedForUser(
+  user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined,
+  view: AppView
+): boolean {
+  if (!user?.role) return false;
+  if (user.role === 'institution_admin') {
+    return viewsForDesignation(user).includes(view);
+  }
+  if (user.role === 'teacher') {
+    // The teaching desk. No extra view is bolted on here: the role map above
+    // is the single place that decides what a faculty member may open.
+    return isViewAllowedForRole(view, 'teacher');
+  }
+  return isViewAllowedForRole(view, user.role);
+}
+
+/** The router-side spelling of the user-aware rule. */
+export function canUserAccessView(
+  user: Pick<UserProfile, 'role' | 'instituteDesignation'> | null | undefined,
+  view: AppView | null | undefined
+): boolean {
+  if (!user || !view) return false;
+  return isViewAllowedForUser(user, view);
 }
 
 /**

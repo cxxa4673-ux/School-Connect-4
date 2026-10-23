@@ -17,6 +17,7 @@ import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
 import { isValidIdFormat } from '../lib/validate';
 import { isDemoUser, stripDemoRecords } from '../lib/userScope';
+import { demoAppData } from '../lib/demoLocalStore';
 import { generateStudyContent } from '../services/aiService';
 import {
   dayKey,
@@ -339,6 +340,28 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   // -------------------------------------------------------------------- Forum
   const [forumThreads, setForumThreads] = useState<ForumThread[]>(() => loadLocal<ForumThread[]>(storageKey('forumThreads'), []));
+
+  /**
+   * THE DEMO SCHOOL'S STUDY HISTORY.
+   *
+   * Same bug as the app shell: these five buckets were read from the device
+   * keys, which a production build never seeds — so a demo visitor saw an empty
+   * study heatmap, zero flashcards, no friends, no groups and an empty forum
+   * while the demo school held a full twelve-week history. Runs whenever the
+   * persona changes (a lens switch is a new persona), and never for a real
+   * account.
+   */
+  useEffect(() => {
+    if (!isDemoUser(currentUser)) return;
+    const demo = demoAppData();
+    if (!demo) return;
+    commitCards(scopeStarterCardIds(demo.flashcards as unknown as Flashcard[], uid));
+    commitSessions(demo.studySessions as unknown as StudySession[]);
+    setFriendRows(demo.friends as unknown as FriendEntry[]);
+    setStudyGroups(demo.studyGroups as unknown as StudyGroup[]);
+    setForumThreads(demo.forumThreads as unknown as ForumThread[]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id]);
 
   // A hydration or an account switch can replace a bucket wholesale; re-sync the
   // mirrors so the next action reads what is really on screen.

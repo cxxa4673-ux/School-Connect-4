@@ -1,26 +1,44 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { ownAttempts } from "../../lib/preparation";
 import { Panel, button, field, secondary } from "./PrepUI";
 import { Button } from '../ui/Button';
 import { examMatches } from '../../lib/pyqExamMatch';
+import { createTestAudienceGate } from '../../lib/testListAudience';
 export function StructuredSeries() {
   const {
     tests,
     currentExam,
     currentUser,
     testAttempts,
+    institution,
     startCBTTest,
     setCurrentView,
   } = useApp();
   const [selected, setSelected] = useState(""),
     [status, setStatus] = useState("All");
+  /**
+   * WHO MAY SEE WHICH PAPER.
+   *
+   * This list used to filter by exam only. Inside a school that meant a student
+   * in 12A saw — and could start — a paper a teacher had targeted at 12B, a
+   * draft nobody published, or a class-tagged paper for another class: the
+   * catalogue and the Classroom Tests tab disagreed about the same paper. The
+   * rule lives in `lib/testAudience` and is built once here, exactly like
+   * `TestSeriesList` / `TestSeriesListDesk`, so every list answers the same way.
+   */
+  const audience = createTestAudienceGate(currentUser, institution, testAttempts);
   // Existing authored papers form truthful exam/type collections, not invented paid products or schedules.
   const papers = tests.filter(
     (t) =>
       examMatches(t.targetExam, currentExam) &&
       !t.id.startsWith("practice_") &&
-      !t.localOnly,
+      !t.localOnly &&
+      // The audience rule is a SCHOOL rule. A platform/prep paper (no
+      // institution, e.g. a custom test this device created) belongs to the
+      // catalogue exactly as before; a school paper must pass the gate, or a
+      // 12B-targeted paper would still be listed — and startable — for 12A.
+      (!t.institutionId || audience.canSee(t)),
   );
   const groupKey = (t: (typeof papers)[number]) =>
     t.seriesTitle ? `${t.authorId || "public"}::${t.seriesTitle}` : t.testType;
@@ -174,20 +192,28 @@ export function StructuredSeries() {
                       {done.length} attempt(s)
                     </p>
                   )}
-                  <Button variant="ghost"
-                    className={button}
-                    onClick={() =>
-                      currentUser.role === "parent"
-                        ? setCurrentView("parent-mirror")
-                        : startCBTTest(test)
-                    }
-                  >
-                    {currentUser.role === "parent"
-                      ? "View child results"
-                      : done.length
-                        ? "Retake test"
-                        : "Start test"}
-                  </Button>
+                  {currentUser.role !== "parent" && audience.attemptsLeftFor(test) === 0 ? (
+                    // A capped paper must not offer a live Start: the server
+                    // refuses the attempt, so the button was a dead end.
+                    <p className="text-xs font-semibold text-amber-300" role="status">
+                      All {test.maxAttempts} attempts used
+                    </p>
+                  ) : (
+                    <Button variant="ghost"
+                      className={button}
+                      onClick={() =>
+                        currentUser.role === "parent"
+                          ? setCurrentView("parent-mirror")
+                          : startCBTTest(test)
+                      }
+                    >
+                      {currentUser.role === "parent"
+                        ? "View child results"
+                        : done.length
+                          ? "Retake test"
+                          : "Start test"}
+                    </Button>
+                  )}
                 </details>
               );
             })}

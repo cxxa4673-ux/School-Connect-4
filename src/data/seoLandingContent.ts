@@ -107,7 +107,7 @@ const REVISE: PublicLandingContent = {
   definition:
     'Revision on School-Connect is a closed loop: attempt → diagnose → revise → re-test. Each attempt writes its wrong answers to a mistake notebook, the notebook decides which chapter deck comes back tomorrow, and a short drill checks that the fix held.',
   audience:
-    'Who it is for: Class 11–12 students and dropper-batch aspirants preparing for JEE Main, JEE Advanced, NEET UG, CUET UG and CBSE Boards, plus the teachers and parents who track the same dashboard through their own portals.',
+    'Who it is for: Class 11–12 students and dropper-batch aspirants preparing for JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE and CBSE Boards, plus the teachers and parents who track the same dashboard through their own portals.',
   useCases: [
     'The 15-minute loop before a class test or a weekly mock.',
     'Next-morning repair after a full-length CBT paper: convert every negative-mark question into a drill.',
@@ -342,7 +342,7 @@ const DASHBOARD: PublicLandingContent = {
   definition:
     'A preparation dashboard is the screen that turns practice data into a decision. School-Connect computes it only from attempts you have actually made: coverage is measured against the question bank available for your exam, accuracy is the latest verdict per question, and no predicted percentile, rank or “readiness score” is ever manufactured.',
   audience:
-    'Who it is for: Class 10–12 students and dropper-batch aspirants preparing for JEE Main, JEE Advanced, NEET UG, CUET UG and CBSE Boards; parents who read the same numbers in a read-only Parent Mirror; and teachers tracking a whole batch from the teacher portal.',
+    'Who it is for: Class 10–12 students and dropper-batch aspirants preparing for JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE and CBSE Boards; parents who read the same numbers in a read-only Parent Mirror; and teachers tracking a whole batch from the teacher portal.',
   useCases: [
     'The two-minute morning check: today’s goals, the streak, and what is due for revision.',
     'The weekly review: coverage and accuracy over the last 7, 30 or 90 days.',
@@ -479,7 +479,7 @@ const DASHBOARD: PublicLandingContent = {
     },
     {
       q: 'Which exams does the dashboard cover?',
-      a: 'JEE Main, JEE Advanced, NEET UG, CUET UG, NDA/CDS and CBSE Boards from Class 1 to Class 12, including dropper batches. Coverage is always measured against the question bank for your selected exam.',
+      a: 'Class 1 to Class 12, including dropper batches: CBSE/ICSE/State Boards, JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE and NDA/CDS. Coverage is always measured against the question bank for your selected exam.',
     },
   ],
   internalLinks: [
@@ -778,5 +778,3 @@ export function landingForView(view: string | undefined | null): PublicLandingCo
   if (!view) return DEFAULT;
   return BY_VIEW[view] || DEFAULT;
 }
-
-export const PUBLIC_LANDINGS = { DASHBOARD, REVISE, PYQ, TEST_SERIES, DEFAULT };

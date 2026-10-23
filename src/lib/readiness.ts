@@ -15,7 +15,6 @@ import { chapterKey, ownAttempts, questionStats, type PracticeEvent } from './pr
 import { examMatches } from './pyqExamMatch';
 
 export const READINESS_PERIODS = [7, 30, 90] as const;
-export type ReadinessPeriod = (typeof READINESS_PERIODS)[number];
 
 /** Selector ke liye labels — ek jagah, taaki dono page par same rahein. */
 export const periodLabel = (days: number): string =>
@@ -31,10 +30,16 @@ export type ReadinessChapter = {
   total: number;
 };
 
+/**
+ * Where the recommendation sends the student. `syllabus` is in the union because
+ * a SCHOOL-ONLY student (`trackRules.seesPYQ` false) has no PYQ view to send
+ * them to — the caller swaps `pyq` for their class/board scope rather than
+ * bouncing them off a locked screen.
+ */
 export type ReadinessNextAction = {
   text: string;
-  /** Jahan bhejna hai — `pyq` ya `test-series`. */
-  view: 'pyq' | 'test-series';
+  /** Jahan bhejna hai — `pyq`, `test-series`, ya school track ka syllabus. */
+  view: 'pyq' | 'test-series' | 'syllabus';
   label: string;
 };
 

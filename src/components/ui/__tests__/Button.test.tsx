@@ -26,3 +26,36 @@ describe('shared Button legacy palette bridge', () => {
     expect(screen.getByRole('button', { name: 'Publish' }).className.split(/\s+/)).toContain('bg-blue-600');
   });
 });
+
+describe('shared Button positioning', () => {
+  /**
+   * Tailwind v4 emits the position utilities as
+   * `.absolute → .fixed → .relative → .static → .sticky`, so a base recipe
+   * that carries `relative` beats a caller's `absolute` on equal
+   * specificity. The "show password" eye therefore sat in the normal flow
+   * BELOW its input instead of floating over the right edge. The base
+   * `relative` is dropped when the caller supplies a position of its own.
+   */
+  it('lets a caller that positions the button own the position', () => {
+    render(
+      <Button
+        variant="ghost"
+        data-glyph-cell="password-toggle"
+        className="absolute right-1.5 top-1/2 -translate-y-1/2 h-9 w-9"
+        aria-label="Show password"
+      >
+        eye
+      </Button>
+    );
+    const classes = screen.getByRole('button', { name: 'Show password' }).className.split(/\s+/);
+    expect(classes).toContain('absolute');
+    expect(classes).not.toContain('relative');
+  });
+
+  it('keeps the base position for a button the caller did not position', () => {
+    render(<Button variant="primary">Save</Button>);
+    const classes = screen.getByRole('button', { name: 'Save' }).className.split(/\s+/);
+    expect(classes).toContain('relative');
+    expect(classes).not.toContain('absolute');
+  });
+});

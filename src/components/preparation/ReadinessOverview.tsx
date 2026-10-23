@@ -12,6 +12,7 @@ import {
 } from '../analytics/AnalyticsUI';
 import { BarChart3, ArrowRight, AlertTriangle, CircleCheck as CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { seesPYQ } from '../../lib/trackRules';
 
 /**
  * Exam readiness — Study Analytics ka hissa, alag page nahi.
@@ -33,7 +34,7 @@ import { Button } from '../ui/Button';
 export const useReadiness = (days: number) => {
   const { currentExam, currentUser, questions, testAttempts } = useApp();
   const { events } = usePreparation();
-  return useMemo(
+  const readiness = useMemo(
     () =>
       computeReadiness({
         questions,
@@ -44,6 +45,19 @@ export const useReadiness = (days: number) => {
         days,
       }),
     [questions, events, testAttempts, currentExam, currentUser.id, days],
+  );
+  // Track check, not in `computeReadiness` (that module is pure): the weakest
+  // chapter is reviewed in the PYQ bank for a prep-track student, and a
+  // school-only student has no PYQ view at all — so the same button used to
+  // redirect them to their dashboard with a "screen stayed locked" notice. Send
+  // them to their own class/board scope instead.
+  const pyqAllowed = seesPYQ(currentUser);
+  return useMemo(
+    () =>
+      !pyqAllowed && readiness.nextAction.view === 'pyq'
+        ? { ...readiness, nextAction: { ...readiness.nextAction, view: 'syllabus' as const } }
+        : readiness,
+    [readiness, pyqAllowed],
   );
 };
 

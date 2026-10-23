@@ -13,7 +13,6 @@ import { useEffect } from 'react';
 /** Canonical production origin. Every absolute URL in metadata is built from it. */
 export const SITE_URL = 'https://school-connect-4-bvtv.vercel.app';
 export const SITE_NAME = 'School-Connect';
-export const SITE_TAGLINE = 'CBT & AI Academic Ecosystem';
 export const SITE_LOCALE = 'en_IN';
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -222,7 +221,7 @@ export function organizationNode(): Record<string, unknown> {
     },
     image: DEFAULT_OG_IMAGE,
     description:
-      'Exam-preparation platform for JEE, NEET, CUET and CBSE: NTA-standard CBT mock tests, a chapter-wise previous-year question bank, AI revision decks and separate student, parent, teacher and institute portals.',
+      'School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE.',
     areaServed: { '@type': 'Country', name: 'India' },
     // Only URLs that verifiably exist — an invented social profile would
     // disambiguate the entity in exactly the wrong direction.
@@ -232,6 +231,7 @@ export function organizationNode(): Record<string, unknown> {
       'JEE Advanced preparation',
       'NEET UG preparation',
       'CUET UG preparation',
+      'WBJEE preparation',
       'CBSE board preparation',
       'Computer-based testing',
       'Previous-year exam questions',
@@ -247,7 +247,7 @@ export function websiteNode(): Record<string, unknown> {
     '@id': WEBSITE_ID,
     url: `${SITE_URL}/`,
     name: SITE_NAME,
-    description: 'CBT mock tests, PYQ bank and AI revision workspace for JEE, NEET, CUET and CBSE.',
+    description: 'CBT mock tests, PYQ bank, AI revision and book store for Classes 1–12, Boards, JEE Main, JEE Advanced, NEET UG, CUET UG and WBJEE.',
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: 'en-IN',
   };
@@ -272,7 +272,7 @@ export function softwareApplicationNode(): Record<string, unknown> {
     url: `${SITE_URL}/`,
     image: DEFAULT_OG_IMAGE,
     description:
-      'NTA-standard CBT mock papers, a chapter-wise previous-year question bank, a mistake-driven revision engine, spaced-repetition flashcards, syllabus tracking and a server-side AI tutor for JEE, NEET, CUET and CBSE.',
+      'NTA-style CBT mock papers, a chapter-wise previous-year question bank, a mistake-driven revision engine, spaced-repetition flashcards, syllabus tracking, a book store and a server-side AI tutor for Classes 1–12, Boards, JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE and NDA/CDS.',
     provider: { '@id': ORGANIZATION_ID },
     publisher: { '@id': ORGANIZATION_ID },
     audience: {
@@ -288,6 +288,8 @@ export function softwareApplicationNode(): Record<string, unknown> {
       'Chapter formula sheets and short notes',
       'Syllabus and readiness tracking',
       'Separate student, parent, teacher and institute portals',
+      'Book store with free NCERT books and paid teacher-published books',
+      'Classroom tools: attendance, timetable, assignments, gradebook, CBT studio',
       'Server-side AI tutor (Connect AI)',
     ],
   };

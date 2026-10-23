@@ -3,7 +3,16 @@ import { registerPlatformContent } from './src/server/platformContent';
 import { registerPlatformNotifications } from './src/server/platformNotifications';
 import { registerPlatformCommerce } from './src/server/platformCommerce';
 import { registerPlatformAdminDirectory } from './src/server/platformAdminDirectory';
+import { DESIGNATION_CAPS, INSTITUTE_DESIGNATIONS, isInstituteDesignation } from './src/lib/designations';
+import { decideDesignationChange, decideFacultyLink } from './src/server/institutionPolicy';
+import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
+import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
 import { registerPlatformSafety } from './src/server/platformSafety';
+import { registerStorageUpload } from './src/server/storageUpload';
+import { registerGrading } from './src/server/grading';
+import { registerTeacherClassroom } from './src/server/teacherClassroom';
+import { registerInstitutionTimetable } from './src/server/institutionTimetable';
+import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
@@ -72,6 +81,14 @@ import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes'
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
+import { registerDemoSchool, createDemoLensMiddleware, removeDemoDataset } from './src/server/demoSchool';
+import { resolveStorageProvider, supabaseStorageProvider } from './src/server/storageProvider';
+import {
+  DELETE_PERMIT_TTL_MS,
+  deletePermitKey,
+  mintDeletePermit,
+  verifyDeletePermit,
+} from './src/server/deletePermit';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { getRoleFromId, validatePassword } from './src/lib/validate';
@@ -100,6 +117,11 @@ import { isFactLookup } from './src/lib/answerPolicy';
 import { PRESENTATION_CONTRACT } from './src/lib/answerPresentation';
 import { CHAT_BUDGET_MS, EXPLAIN_BUDGET_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from './src/lib/aiTimeBudget';
 import helmet from 'helmet';
+import {
+  buildContentSecurityPolicy,
+  readConnectOriginListEnv,
+  resolveFramePolicy,
+} from './src/server/securityHeaders';
 import {
   ApiError,
   MemoryKVStore,
@@ -479,12 +501,95 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // the user is bounced back to the login screen. COOP buys nothing for this app
 // (no SharedArrayBuffer / cross-origin isolation — COEP is already off), so it
 // stays disabled on purpose.
+/*
+ * Framing + CSP are deployment-dependent, so they live in
+ * `src/server/securityHeaders.ts` (pure, unit-tested):
+ *
+ *   • production default      → frame-ancestors 'self' + X-Frame-Options,
+ *                               exactly as before.
+ *   • ALLOWED_FRAME_ANCESTORS → those origins may also frame the app, and the
+ *                               legacy header is dropped (it cannot express a
+ *                               list and would keep the embed blocked).
+ *   • VERCEL_ENV=preview      → *.vercel.app and *.e2b.app are allowed too, so
+ *                               a preview surface is not a blank box. Never
+ *                               applied to a production deployment.
+ *
+ * The CSP also names the origins the browser really calls (Supabase REST +
+ * realtime, Firebase/Google auth, storage images). Helmet's `default-src
+ * 'self'` used to govern `connect-src` and `img-src` too, which refused those
+ * requests before they left the page — a school on a self-hosted/Docker
+ * deployment saw "blocked" requests and missing avatars.
+ */
+// Read RAW (`process.env`), not through `envValue`: both are comma-separated
+// lists, and `envValue` rejects any value containing whitespace — so the normal
+// `https://a, https://b` spelling would have been read as unset and the setting
+// would have done nothing. `readOriginListEnv` validates each entry instead.
+const FRAME_POLICY = resolveFramePolicy({
+  production: IS_PROD,
+  allowedFrameAncestors: process.env.ALLOWED_FRAME_ANCESTORS,
+  vercelEnv: process.env.VERCEL_ENV,
+});
+const CSP_CONNECT_ORIGINS = [
+  process.env.SUPABASE_URL,
+  process.env.VITE_SUPABASE_URL,
+  process.env.ALLOWED_CONNECT_ORIGINS,
+].flatMap((value) => readConnectOriginListEnv(value));
+
+// Razorpay's checkout is a script the BROWSER loads (`checkout.js`), which then
+// opens its own iframe on api.razorpay.com. Under helmet's default
+// `script-src 'self'` that script never ran, so "Pay online" silently did
+// nothing on every self-hosted deployment that had payment keys configured.
+// Only added when payments are actually on, so a plain school install keeps the
+// tightest possible script policy.
+const PAYMENTS_ENABLED = Boolean(
+  (process.env.RAZORPAY_KEY_ID || process.env.VITE_RAZORPAY_KEY_ID || '').trim(),
+);
+const CSP_SCRIPT_ORIGINS = PAYMENTS_ENABLED
+  ? ['https://checkout.razorpay.com']
+  : [];
+const CSP_PAYMENT_CONNECT = PAYMENTS_ENABLED
+  ? ['https://api.razorpay.com', 'https://lumberjack.razorpay.com']
+  : [];
+
+// The optional analytics SDK is also an injected third-party script; allow it
+// only for the provider that is actually configured. Without this the SDK was
+// loaded by `src/lib/analytics.ts` and then refused by the CSP, so a school
+// that switched analytics on got silence instead of stats.
+const ANALYTICS_ORIGINS: Record<string, { script: string[]; connect: string[] }> = {
+  ga4: {
+    script: ['https://www.googletagmanager.com'],
+    connect: ['https://www.google-analytics.com', 'https://region1.google-analytics.com'],
+  },
+  posthog: { script: ['https://app.posthog.com'], connect: ['https://app.posthog.com'] },
+  plausible: { script: ['https://plausible.io'], connect: ['https://plausible.io'] },
+};
+const ANALYTICS_PROVIDER = (process.env.VITE_ANALYTICS_PROVIDER || '').trim().toLowerCase();
+const ANALYTICS_SETUP = (process.env.VITE_ANALYTICS_KEY || '').trim()
+  ? ANALYTICS_ORIGINS[ANALYTICS_PROVIDER]
+  : undefined;
+const ANALYTICS_SCRIPT_ORIGINS = ANALYTICS_SETUP?.script ?? [];
+const ANALYTICS_CONNECT_ORIGINS = ANALYTICS_SETUP?.connect ?? [];
+
+if (IS_PROD) {
+  console.log(
+    `[Security] framing: ${FRAME_POLICY.reason} — ` +
+      (FRAME_POLICY.ancestors.length ? FRAME_POLICY.ancestors.join(' ') : 'unrestricted') +
+      (FRAME_POLICY.xFrameOptions ? ` (+ X-Frame-Options: ${FRAME_POLICY.xFrameOptions})` : ''),
+  );
+}
+
 app.use(
   helmet({
-    contentSecurityPolicy: IS_PROD ? undefined : false,
-    // The development preview is embedded on another origin; production
-    // keeps Helmet's clickjacking protection unchanged.
-    frameguard: IS_PROD ? { action: 'sameorigin' } : false,
+    contentSecurityPolicy: IS_PROD
+      ? {
+          directives: buildContentSecurityPolicy({
+            ancestors: FRAME_POLICY.ancestors,
+            connectOrigins: [...CSP_CONNECT_ORIGINS, ...CSP_PAYMENT_CONNECT, ...ANALYTICS_CONNECT_ORIGINS],
+            scriptOrigins: [...CSP_SCRIPT_ORIGINS, ...ANALYTICS_SCRIPT_ORIGINS],
+          }),
+        }
+      : false,
+    frameguard: FRAME_POLICY.xFrameOptions ? { action: 'sameorigin' } : false,
     crossOriginEmbedderPolicy: false,
     crossOriginOpenerPolicy: false,
   })
@@ -707,8 +812,40 @@ const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too man
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
+
+// ── Demo school ─────────────────────────────────────────────────────────────
+// `X-Demo-Lens` is honoured only after the lens middleware verifies the REAL
+// token and this account's demo access (src/server/demoSchool.ts). Routes below
+// then run as the persona, which is why nothing else in this file needs to know
+// the demo exists.
+// 45 a minute, not 12: loading a demo is now a STEP CHAIN (14 small calls, see
+// DEMO_SEED_SEQUENCE) plus one retry per step — a 12/min limit rejected the
+// build halfway through and looked like a broken button. It still stops abuse
+// (45 requests a minute cannot seed anyone else's account) and the message says
+// what to do.
+const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 60, 'The demo is being set up. Please wait a minute and retry.');
+app.use(
+  '/api',
+  createDemoLensMiddleware(requireAppAuth, {
+    getDb: () => getSupabaseRest(),
+    isPlatformAdminEmail: (email: string) => isPlatformAdminEmail(email),
+    requireAuth: requireAppAuth,
+    limiter: demoLimiter,
+    env: (name: string) => envValue(name) || '',
+  })
+);
+registerDemoSchool(app, {
+  getDb: () => getSupabaseRest(),
+  isPlatformAdminEmail: (email: string) => isPlatformAdminEmail(email),
+  requireAuth: requireAppAuth,
+  limiter: demoLimiter,
+  env: (name: string) => envValue(name) || '',
+});
 const notificationLimiter = makeLimiter('rl:platform-notification', 60 * 1000, 40, 'Too many notification requests. Please wait a minute and retry.');
 const platformDiagnosticsLimiter = makeLimiter('rl:platform-diagnostics', 60 * 1000, 12, 'Too many diagnostics checks. Please wait a minute and retry.');
+// Direct uploads: a presign + a complete per file, so a handful per minute is
+// already a lot of books. Downloads do not pass through this endpoint.
+const uploadDirectLimiter = makeLimiter('rl:upload-direct', 60 * 1000, 40, 'Too many upload requests. Please wait a minute and retry.');
 // Institute Discovery — public read-only directory (no session needed, so it
 // still gets its own budget instead of riding PUBLIC_BY_DESIGN).
 const directoryLimiter = makeLimiter('rl:dir', 60 * 1000, 60, 'Too many directory requests. Please wait a moment and retry.');
@@ -884,7 +1021,12 @@ async function claimAiBudgetMw(req: Request, res: Response, next: NextFunction):
   });
 }
 
-// --- free.ai proxies (TTS / image / translate). Enabled only with a key. ---
+// --- free.ai proxies. Enabled only with a key. ------------------------------
+//
+// Image generation and translation used to live here too; their only callers
+// were the three "More AI tools" cards, which were removed from the product for
+// every role (2026-10-23). TTS stays because the study tools read a generated
+// answer aloud with it.
 app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
@@ -910,42 +1052,6 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
       return res.status(504).json({ error: 'free.ai TTS request timed out.', detail });
     }
     return res.status(502).json({ error: 'free.ai TTS request failed.', detail });
-  }
-});
-
-app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
-  try {
-    const prompt = sanitizeString(req.body?.prompt, 1000);
-    if (!prompt) return res.status(400).json({ error: 'prompt is required' });
-    const model = sanitizeString(req.body?.model, 80) || 'sdxl';
-    const up = await freeaiFetch('/v1/image/generate/', { prompt, model });
-    return res.json(await up.json());
-  } catch (err) {
-    const detail = String((err as Error)?.message || err).slice(0, 300);
-    console.warn('[freeai/image] upstream failed:', detail);
-    if (err instanceof FreeaiTimeoutError) {
-      return res.status(504).json({ error: 'free.ai image request timed out.', detail });
-    }
-    return res.status(502).json({ error: 'free.ai image request failed.', detail });
-  }
-});
-
-app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
-  try {
-    const text = sanitizeString(req.body?.text, 4000);
-    const target = sanitizeString(req.body?.target, 10) || 'en';
-    if (!text) return res.status(400).json({ error: 'text is required' });
-    const up = await freeaiFetch('/v1/translate/', { text, target });
-    return res.json(await up.json());
-  } catch (err) {
-    const detail = String((err as Error)?.message || err).slice(0, 300);
-    console.warn('[freeai/translate] upstream failed:', detail);
-    if (err instanceof FreeaiTimeoutError) {
-      return res.status(504).json({ error: 'free.ai translate request timed out.', detail });
-    }
-    return res.status(502).json({ error: 'free.ai translate request failed.', detail });
   }
 });
 
@@ -1908,6 +2014,21 @@ app.get('/api/health', (req: Request, res: Response) => {
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
     correlationId: (req as AuthedRequest).correlationId,
+    // WHICH build is answering. When someone says "the preview is blocked" or
+    // "it still shows the old app", this answers it in one request instead of
+    // opening the Vercel dashboard: Vercel injects these at build time, so a
+    // null commit means the deployment is not on Vercel at all.
+    build: {
+      commit: (process.env.VERCEL_GIT_COMMIT_SHA || '').trim().slice(0, 7) || null,
+      branch: (process.env.VERCEL_GIT_COMMIT_REF || '').trim() || null,
+      vercelEnv: (process.env.VERCEL_ENV || '').trim() || null,
+    },
+    // The framing policy this process actually chose, so "can this be framed?"
+    // is checkable without reading response headers.
+    security: {
+      framing: FRAME_POLICY.reason,
+      frameAncestors: FRAME_POLICY.ancestors,
+    },
     ai: aiProviderStatus(),
     queue: jobQueue.getStats(),
   });
@@ -3259,6 +3380,13 @@ function getProfileLookup(): ProfileLookup | null {
           avatar: candidate.avatar,
           target_exam: candidate.targetExam,
           created_at: candidate.createdAt,
+          // The institute-side designation, when the sign-up picked one. The
+          // column is server-owned for UPDATES (the DB trigger), but the
+          // INSERT that creates the account has to carry it — otherwise the
+          // founder lands on a campus-only account.
+          ...(isInstituteDesignation(candidate.instituteDesignation)
+            ? { institute_designation: String(candidate.instituteDesignation).trim() }
+            : {}),
         }),
         (candidate) => ({ ...candidate, schoolConnectId: nextSchoolConnectId(role) })
       );
@@ -4727,6 +4855,7 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
         designation: recoveredMeta.designation,
         city: recoveredMeta.city,
         institutionName: recoveredMeta.institutionName,
+        instituteDesignation: recoveredMeta.instituteDesignation,
       });
       const supabaseSession = await mintSupabaseSession(cleanEmail);
       return res.json({
@@ -4797,6 +4926,33 @@ app.post('/api/auth/confirm-signup-otp', loginOtpVerifyLimiter, async (req: Requ
         });
       }
       confirmedUserId = String(created.user.id);
+    }
+
+    // --- Residue cleanup: a `profiles` row for this address under ANOTHER id ---
+    //
+    // One email makes one account, and the auth user for it is `confirmedUserId`.
+    // Any other row holding this email is left over from an earlier deletion
+    // that could not finish; leaving it in place is what let a re-used Gmail
+    // inherit the previous identity's role. Removing it here makes the
+    // confirmation a genuinely FRESH start.
+    if (confirmedUserId) {
+      try {
+        const { data: sameEmail } = await supabase
+          .from('profiles')
+          .select('id')
+          .ilike('email', cleanEmail);
+        for (const row of (sameEmail || []) as Array<{ id?: string }>) {
+          if (!row?.id || row.id === confirmedUserId) continue;
+          const { error: rmErr } = await supabase.from('profiles').delete().eq('id', row.id);
+          if (rmErr) {
+            console.warn('[confirm-signup-otp] residue profile delete failed:', rmErr.message);
+          } else {
+            console.info(`[confirm-signup-otp] removed residue profile ${row.id} for ${cleanEmail}`);
+          }
+        }
+      } catch (err: any) {
+        console.warn('[confirm-signup-otp] residue cleanup threw:', err?.message || err);
+      }
     }
 
     const supabaseSession = await mintSupabaseSession(cleanEmail);
@@ -4927,10 +5083,24 @@ interface DeleteTokenEntry {
 }
 const deleteTokenStore = makeSharedStore<DeleteTokenEntry>('token:delete', 15 * 60 * 1000);
 
+/**
+ * Mint the permit that the DELETE call spends.
+ *
+ * The token is SIGNED and self-contained (see src/server/deletePermit.ts), not
+ * just a store key. Without Redis the store is per-process, and on a serverless
+ * host the verify request and the delete request routinely land on different
+ * instances — the lookup then found nothing and a correct code still answered
+ * "Verification required. Confirm your password or the deletion code first."
+ * The signature makes any instance able to accept the permit on its own; the
+ * store entry is kept so single use can still be enforced where it is shared.
+ */
 async function mintDeleteToken(userId: string): Promise<string> {
-  const token = crypto.randomBytes(32).toString('base64url');
   const now = Date.now();
-  await deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + 10 * 60 * 1000 });
+  const key = deletePermitKey(envValue);
+  const token = key
+    ? mintDeletePermit({ userId, key }).token
+    : crypto.randomBytes(32).toString('base64url');
+  await deleteTokenStore.set(token, { userId, createdAt: now, expiresAt: now + DELETE_PERMIT_TTL_MS });
   return token;
 }
 
@@ -5224,6 +5394,19 @@ app.post('/api/auth/delete-account/verify-code', accountDeleteLimiter, async (re
 
     const check = await consumeOtpAsync(deleteOtpStore, cleanContact, String(code || ''));
     if (!check.ok) {
+      // The store miss is expected on a serverless host without REDIS_URL: the
+      // code was mailed (and its record written) by ANOTHER instance, so this
+      // one has nothing to compare against. The address is already proven to be
+      // the caller's OWN, so asking Supabase whether this code is valid for it
+      // is both safe and the only way such a deployment can verify a code it
+      // did not mint. A genuinely wrong code still fails there.
+      if (cleanContact.includes('@') && canVerifySupabaseTokens()) {
+        const verdict = await verifyOtpEmailViaSupabase(cleanContact, String(code || ''));
+        if (verdict.ok) {
+          await deleteOtpStore.delete(cleanContact);
+          return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
+        }
+      }
       return res.status(check.status).json({ ok: false, error: check.error });
     }
 
@@ -5290,18 +5473,37 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     if (!user) return;
 
     const deleteToken = String(req.body?.deleteToken || '');
+    // Accept the permit from EITHER source:
+    //   • the shared store (single use, burned below), or
+    //   • its own signature — no shared state needed, so a serverless hop
+    //     between "verify" and "delete" no longer invalidates it.
+    // Both are bound to the caller: a store entry carries `userId`, and the
+    // signed payload carries `uid`, compared below.
     const permit = deleteToken ? await deleteTokenStore.get(deleteToken) : undefined;
-    if (!permit || permit.userId !== user.id) {
+    const permitKey = deletePermitKey(envValue);
+    const signed = permitKey
+      ? verifyDeletePermit(deleteToken, { userId: user.id, key: permitKey })
+      : null;
+    const permitAccepted = Boolean(permit && permit.userId === user.id) || Boolean(signed?.ok);
+    if (!deleteToken || !permitAccepted) {
+      if (permit && permit.userId !== user.id) {
+        console.warn('[delete-account] permit belongs to a different account — refused');
+      } else if (signed && !signed.ok) {
+        console.warn('[delete-account] permit refused:', signed.reason);
+      }
       return res.status(403).json({
         ok: false,
+        code: 'DELETE_PERMIT_INVALID',
         error: 'Verification required. Confirm your password or the deletion code first.',
       });
     }
-    if (Date.now() > permit.expiresAt) {
+    if (permit && Date.now() > permit.expiresAt) {
       await deleteTokenStore.delete(deleteToken);
       return res.status(403).json({
         ok: false,
-        error: 'That verification has expired. Confirm again to delete your account.',
+        code: 'DELETE_PERMIT_INVALID',
+        error:
+          'That verification has expired. Confirm again to delete your account.',
       });
     }
     // Check the server can actually perform the wipe BEFORE burning the permit.
@@ -5319,6 +5521,10 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     if (!admin) {
       return res.status(503).json({
         ok: false,
+        // Stable code: the browser only falls back to its own row-by-row wipe
+        // for THIS answer. Any other failure means "deletion did not happen",
+        // and must never be reported to the user as success.
+        code: 'DELETE_UNAVAILABLE',
         error:
           'Account deletion is not available on this server right now. Please contact an administrator.',
         ...deployerDetail(
@@ -5336,6 +5542,52 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     const uid = user.id;
     const wiped: Record<string, number> = {};
     const failures: string[] = [];
+
+    // The address this account owns (auth email + profile email). Read BEFORE
+    // any wipe, so residue cleanup below still knows which address to look for.
+    const contacts = await ownedDeleteContacts(uid, user.email);
+    const accountEmail = contacts.emails[0] || String(user.email || '').trim();
+
+    // --- Scrub the auth identity's metadata BEFORE anything else ---
+    //
+    // `profiles` is wiped below, but Supabase keeps `auth.users.user_metadata`
+    // forever unless it is rewritten or the user itself is deleted. That blob
+    // carries `role`, `name` and `accountType` from the FIRST sign-up, and the
+    // delete that follows can fail (best-effort in older builds), so a re-signup
+    // on the same Gmail used to hydrate a brand-new account from the OLD role —
+    // a teacher account flipping back to "student" minutes later.
+    //
+    // Clearing it first means an identity that survives this request can no
+    // longer carry a stale role into the next sign-up.
+    try {
+      const { data: identity, error: identityReadError } = await admin.auth.admin.getUserById(uid);
+      if (identityReadError && /not\s*found|does not exist/i.test(identityReadError.message || '')) {
+        // Already gone (deleted from the dashboard, or a retried request):
+        // there is no metadata left to scrub, and that is a SUCCESS state.
+        wiped.authMetadata = 0;
+      } else {
+        const meta = (identity?.user?.user_metadata || {}) as Record<string, unknown>;
+        const blanked: Record<string, null> = {};
+        for (const key of Object.keys(meta)) blanked[key] = null;
+        // Always stamp the keys the client reads, even when the identity is
+        // older than this code and carried none of them.
+        blanked.role = null;
+        blanked.accountType = null;
+        blanked.name = null;
+        const { error: metaError } = await (admin.auth.admin as any).updateUserById(uid, {
+          user_metadata: blanked,
+        });
+        if (metaError) {
+          console.warn('[delete-account] metadata scrub failed:', metaError.message);
+          failures.push('authMetadata');
+        } else {
+          wiped.authMetadata = 1;
+        }
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] metadata scrub threw:', err?.message || err);
+      failures.push('authMetadata');
+    }
 
     /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`, minus `keep` rows. */
     const wipe = async (table: string, column: string, label: string, keep?: { column: string; value: boolean }) => {
@@ -5534,7 +5786,43 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('study_groups', 'user_id', 'studyGroups');
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
+    await wipe('student_syllabus_progress', 'student_id', 'syllabusProgress');
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
+    // Classroom records (migration 20261018090000). These are keyed by the
+    // teacher's AUTH UID, so an unfinished delete left a departed teacher's
+    // registers and homework in the campus forever. `teacher_assignments`
+    // cascades to its marks/submissions, so wiping it covers both.
+    await wipe('teacher_attendance', 'teacher_id', 'teacherAttendance');
+    await wipe('teacher_assignments', 'teacher_id', 'teacherAssignments');
+    // A departed student's own applications and reviews. `join_requests.student_id`
+    // / `institution_id` are auth uids (see the table comment).
+    await wipe('join_requests', 'student_id', 'joinRequests');
+    await wipe('join_requests', 'institution_id', 'joinRequestsForInstitution');
+    await wipe('institution_reviews', 'author_id', 'institutionReviews');
+    // The demo school this account owns is a whole dataset of rows — remove it
+    // through the same teardown the UI's "remove demo" button uses, instead of
+    // leaving a sandbox behind for the next person on this Gmail.
+    try {
+      const { data: dataset, error: datasetErr } = await admin
+        .from('demo_datasets')
+        .select('id')
+        .eq('owner_id', uid)
+        .maybeSingle();
+      if (datasetErr) {
+        // The demo migration may not be applied yet — that is not a failure.
+        if (!/does not exist|schema cache|could not find/i.test(datasetErr.message || '')) {
+          failures.push('demoDataset');
+        }
+      } else if ((dataset as { id?: string } | null)?.id) {
+        const result = await removeDemoDataset(admin, String((dataset as { id: string }).id), uid);
+        const left = Object.values(result.leftovers).reduce((sum, n) => sum + Number(n || 0), 0);
+        wiped.demoDataset = Object.values(result.removed).reduce((sum, n) => sum + Math.max(0, Number(n || 0)), 0);
+        if (left > 0) failures.push('demoDatasetLeftovers');
+      }
+    } catch (err: any) {
+      console.warn('[delete-account] demo teardown failed:', err?.message || err);
+      failures.push('demoDataset');
+    }
     // F5: scrub me from every SURVIVING profile's link JSON — before my own
     // profile row is wiped, because that row holds my school_connect_id. The
     // parent mirror renders purely from link state and never re-validates
@@ -5544,6 +5832,41 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       const myCode = String((me as { school_connect_id?: string } | null)?.school_connect_id || '')
         .trim()
         .toUpperCase();
+      // Roster-keyed records use the School-Connect code, not the auth uid: a
+      // register the student was marked in, their submissions and their marks.
+      // Without this a deleted student stayed on every teacher's register.
+      if (myCode) {
+        const wipeCode = async (table: string, column: string, label: string) => {
+          try {
+            const { error, count } = await admin
+              .from(table)
+              .delete({ count: 'exact' })
+              .eq(column, myCode);
+            if (error) {
+              console.warn(`[delete-account] wipe ${label} failed:`, error.message);
+              failures.push(label);
+            } else {
+              wiped[label] = count ?? 0;
+            }
+          } catch (err: any) {
+            console.warn(`[delete-account] wipe ${label} threw:`, err?.message || err);
+            failures.push(label);
+          }
+        };
+        await wipeCode('teacher_attendance', 'student_id', 'attendanceOfStudent');
+        await wipeCode('teacher_assignment_marks', 'student_id', 'assignmentMarks');
+        await wipeCode('teacher_assignment_submissions', 'student_id', 'assignmentSubmissions');
+        // A timetable slot belongs to the CAMPUS (the class still happens), so
+        // the slot stays — but the departed teacher must come off it.
+        try {
+          await admin
+            .from('institution_timetable_slots')
+            .update({ teacher_id: '', teacher_name: '' })
+            .eq('teacher_id', uid);
+        } catch (err: any) {
+          console.warn('[delete-account] timetable scrub threw:', err?.message || err);
+        }
+      }
       if (myCode) {
         const { data: rows } = await admin
           .from('profiles')
@@ -5591,6 +5914,42 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('institution_profile', 'id', 'institution');
     await wipe('profiles', 'id', 'profile');
 
+    // --- Residue rows for this address that carry a DIFFERENT id ---
+    //
+    // One email makes one account, so any other `profiles` row holding this
+    // address is left over from an earlier delete that could not finish (the
+    // very bug this handler now guards against). Leaving it behind is what let a
+    // re-used Gmail inherit an old role, so the departing account takes those
+    // orphan rows with it.
+    if (accountEmail) {
+      try {
+        const { data: orphans, error: orphanErr } = await admin
+          .from('profiles')
+          .select('id')
+          .ilike('email', accountEmail);
+        if (orphanErr) {
+          console.warn('[delete-account] residue lookup failed:', orphanErr.message);
+          failures.push('profileResidue');
+        } else {
+          let removed = 0;
+          for (const row of (orphans || []) as Array<{ id?: string }>) {
+            if (!row?.id || row.id === uid) continue;
+            const { error: rmErr } = await admin.from('profiles').delete().eq('id', row.id);
+            if (rmErr) {
+              console.warn('[delete-account] residue profile delete failed:', rmErr.message);
+              failures.push('profileResidue');
+            } else {
+              removed += 1;
+            }
+          }
+          if (removed > 0) wiped.profileResidue = removed;
+        }
+      } catch (err: any) {
+        console.warn('[delete-account] residue cleanup threw:', err?.message || err);
+        failures.push('profileResidue');
+      }
+    }
+
     // --- Uploaded files under the user's own folder (best-effort) ---
     try {
       const bucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
@@ -5610,15 +5969,115 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       failures.push('uploads');
     }
 
-    // --- The auth identity itself, LAST — after this the account is gone ---
+    // --- The storage LEDGER (migration 20261021090000) ---
+    //
+    // Uploads are recorded in `storage_objects` with their provider. The folder
+    // listing above only sees the Supabase bucket and only its top level, so a
+    // deleted account used to leave ledger rows behind — still counted against
+    // its quota and still pointing at bytes (in B2 too) that nobody will ever
+    // open again. `retained` rows are deliberately KEPT: those are files a
+    // buyer paid for, and "seller deleted their account" must not take the
+    // buyer's copy away (same rule as deleting a listing).
     try {
-      const { error } = await (admin.auth.admin as any).deleteUser(uid);
-      if (error) {
-        console.warn('[delete-account] admin.deleteUser failed:', error.message);
-        failures.push('authUser');
+      const { data: objects, error: objErr } = await admin
+        .from('storage_objects')
+        .select('id, object_path, provider, status')
+        .eq('owner_id', uid);
+      if (objErr) {
+        if (!/does not exist|schema cache|could not find/i.test(objErr.message || '')) {
+          failures.push('storageLedger');
+        }
+      } else {
+        const supabaseBucket = process.env.SUPABASE_STORAGE_BUCKET || 'uploads';
+        const supabaseProvider = supabaseStorageProvider(() => admin, supabaseBucket);
+        let b2Provider: ReturnType<typeof resolveStorageProvider> | null | undefined;
+        let removedObjects = 0;
+        for (const row of (objects || []) as Array<{
+          id?: string;
+          object_path?: string;
+          provider?: string | null;
+          status?: string;
+        }>) {
+          const path = String(row.object_path || '');
+          if (!row.id || !path) continue;
+          if (row.status === 'retained') continue;
+          let provider: ReturnType<typeof resolveStorageProvider> = supabaseProvider;
+          if (String(row.provider || '').toLowerCase() === 'b2') {
+            if (b2Provider === undefined) {
+              b2Provider = resolveStorageProvider({
+                env: { ...process.env, STORAGE_PROVIDER: 'b2' },
+                getClient: () => admin,
+                supabaseBucket,
+              });
+            }
+            provider = b2Provider;
+          }
+          try {
+            await provider?.remove(path);
+          } catch (err: any) {
+            console.warn('[delete-account] object remove failed:', path, err?.message || err);
+          }
+          const { error: markErr } = await admin
+            .from('storage_objects')
+            .update({ status: 'deleted', deleted_at: new Date().toISOString() })
+            .eq('id', row.id);
+          if (markErr) {
+            failures.push('storageLedger');
+          } else {
+            removedObjects += 1;
+          }
+        }
+        if (removedObjects > 0) wiped.storageObjects = removedObjects;
       }
     } catch (err: any) {
-      console.warn('[delete-account] admin.deleteUser threw:', err?.message || err);
+      console.warn('[delete-account] storage ledger wipe threw:', err?.message || err);
+      failures.push('storageLedger');
+    }
+
+    // --- The auth identity itself, LAST — after this the account is gone ---
+    //
+    // This must actually SUCCEED. It used to be best-effort: a failure was
+    // pushed to `failures` and the client still got `{ ok: true }`, so the
+    // account looked deleted while Supabase kept the identity (and its
+    // metadata). Signing up again on that Gmail then attached the NEW signup to
+    // the OLD identity — the "delete ke baad bhi role wapas student" bug.
+    // Deletion is only reported as done once the identity is verifiably gone.
+    let identityRemoved = false;
+    let identityError = '';
+    for (let attempt = 0; attempt < 2 && !identityRemoved; attempt++) {
+      try {
+        const { error } = await (admin.auth.admin as any).deleteUser(uid);
+        if (error) {
+          identityError = error.message;
+          console.warn(`[delete-account] admin.deleteUser failed (attempt ${attempt + 1}):`, error.message);
+        }
+      } catch (err: any) {
+        identityError = err?.message || String(err);
+        console.warn(`[delete-account] admin.deleteUser threw (attempt ${attempt + 1}):`, identityError);
+      }
+      // A missing error is NOT proof of success — ask the auth server directly.
+      try {
+        const { data: still, error: readErr } = await admin.auth.admin.getUserById(uid);
+        if (readErr) {
+          // "User not found" is the success answer; anything else means we
+          // cannot confirm, so do not claim the identity was removed.
+          if (/not\s*found|does not exist/i.test(readErr.message || '')) {
+            identityRemoved = true;
+          } else {
+            identityError = readErr.message || identityError;
+          }
+        } else {
+          identityRemoved = !still?.user;
+        }
+      } catch (err: any) {
+        identityError = err?.message || String(err);
+      }
+    }
+
+    if (identityRemoved) {
+      wiped.authUser = 1;
+    } else {
+      console.error('[delete-account] identity survived deletion:', identityError);
       failures.push('authUser');
     }
 
@@ -5627,6 +6086,26 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
         (failures.length ? `, failures=${failures.join(',')}` : ', clean') +
         ')'
     );
+
+    // A surviving identity means the account was NOT deleted: the login would
+    // still work (as a blank, role-less profile). Say so instead of pretending,
+    // so the user can retry and the deployer sees it in `failures`.
+    if (!identityRemoved) {
+      return res.status(502).json({
+        ok: false,
+        partial: true,
+        wiped,
+        failures,
+        error:
+          'Your data was erased, but the sign-in identity could not be removed. Please retry in a minute — do not sign up again on this email until then. If it keeps happening, contact support.',
+        ...deployerDetail(
+          req,
+          'delete-account',
+          `auth.admin.deleteUser did not remove ${uid}: ${identityError || 'unknown error'}`
+        ),
+      });
+    }
+
     res.json({ ok: true, wiped, failures });
   } catch (err: any) {
     console.error('[delete-account] Error:', err);
@@ -6035,9 +6514,59 @@ registerInstitutionLinks(app, requireAppAuth, institutionLimiter, getSupabaseRes
 //                client-side flag is cosmetic only.
 // ---------------------------------------------------------------------------
 registerPlatformNotifications(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Teacher classroom records — attendance registers and assignments. Server-only
+// tables; every write re-checks that the caller teaches the batch.
+registerTeacherClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
+// Campus timetable — one row per (batch, day, period). Server-only table; the
+// school is resolved from the caller's profile, never from the body.
+registerInstitutionTimetable(app, requireAppAuth, institutionLimiter, getSupabaseRest);
+// The learner's own classroom — attendance, timetable and homework for a
+// student, and for a parent's linked child. Read-only except the submit/
+// withdraw pair; the learner is always resolved from the session.
+registerLearnerClassroom(app, requireAppAuth, notificationLimiter, getSupabaseRest);
 registerPlatformCommerce(app, requireAppAuth, storePayLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDirectory(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformSafety(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
+// Direct (presigned) uploads — the only path that can carry a real textbook
+// past Vercel's 4.5 MB function-body cap. Quota is enforced from a ledger.
+// Where the bytes live: Supabase Storage by default, Backblaze B2 (or any S3)
+// when STORAGE_PROVIDER=b2. Resolved once, at boot, so a half-configured
+// deployment fails loudly here instead of splitting uploads across backends.
+const storageProvider = resolveStorageProvider({
+  env: process.env,
+  getClient: getSupabaseRest,
+  supabaseBucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+});
+if (!storageProvider) {
+  console.error(
+    '[storage] STORAGE_PROVIDER is set but B2_REGION/B2_BUCKET/B2_KEY_ID/B2_APP_KEY are incomplete — uploads will be refused.',
+  );
+} else {
+  // One line, so "which backend and which bucket is live?" is answerable from
+  // the deployment log — the same question /api/storage/quota answers.
+  console.log(`[storage] provider=${storageProvider.kind} bucket=${storageProvider.bucket}`);
+}
+
+registerStorageUpload(app, {
+  requireAppAuth,
+  limiter: uploadDirectLimiter,
+  provider: storageProvider,
+  // Reads can come from an older backend: switching STORAGE_PROVIDER does not
+  // move the files already stored, and a buyer's book must keep opening.
+  providers: {
+    supabase: supabaseStorageProvider(getSupabaseRest, process.env.SUPABASE_STORAGE_BUCKET || 'uploads'),
+    ...(storageProvider?.kind === 'b2' ? { b2: storageProvider } : {}),
+  },
+  getSupabaseRest,
+  bucket: process.env.SUPABASE_STORAGE_BUCKET || 'uploads',
+  // Whole-bucket ceiling. Unset = no ceiling (a paid bucket). Supabase's free
+  // plan has 1 GB of file storage, so a free deployment should set
+  // STORAGE_BUCKET_LIMIT_MB=950 and let the API say "storage full" in words
+  // instead of letting the storage layer answer 400 with nothing to act on.
+  bucketLimitBytes: Math.max(0, Number(process.env.STORAGE_BUCKET_LIMIT_MB || 0)) * 1024 * 1024,
+});
+// Written answers: a teacher confirms the mark (the AI only suggests it).
+registerGrading(app, { requireAppAuth, limiter: notificationLimiter, getSupabaseRest });
 registerPlatformAdminAudit(app, requireAppAuth, notificationLimiter, getSupabaseRest, isPlatformAdminEmail);
 registerPlatformAdminDiagnostics(app, requireAppAuth, platformDiagnosticsLimiter, getSupabaseRest, isPlatformAdminEmail, envValue);
 
@@ -6087,6 +6616,9 @@ const publicListingFromRow = (row: Record<string, unknown>) => {
     facilities: Array.isArray(row.facilities) ? (row.facilities as string[]).map(String) : [],
     results: Array.isArray(row.results) ? (row.results as string[]).map(String) : [],
     listingStatus: String(row.listing_status || 'off'),
+    // The VERIFIED badge is the platform's endorsement. A 'listed' institute
+    // is in the directory; it is simply not endorsed yet.
+    verified: isVerifiedListing(String(row.listing_status || 'off')),
     listingNote: row.listing_note ? String(row.listing_note) : undefined,
     listingSubmittedAt: row.listing_submitted_at ? String(row.listing_submitted_at) : undefined,
     listingReviewedAt: row.listing_reviewed_at ? String(row.listing_reviewed_at) : undefined,
@@ -6225,7 +6757,7 @@ app.get('/api/platform-admin/listings', requireAppAuth, async (req: Request, res
   const { data, error } = await supabase
     .from('institution_profile')
     .select(LISTING_COLUMNS)
-    .in('listing_status', ['pending', 'approved', 'rejected', 'off'])
+    .in('listing_status', ['pending', 'approved', 'rejected', 'off', 'listed'])
     .order('listing_submitted_at', { ascending: true, nullsFirst: false });
   if (error) {
     // A deployment that has not applied migration 032 yet reports the missing
@@ -6289,10 +6821,13 @@ app.get('/api/institutions/public', directoryLimiter, async (req: Request, res: 
       error: 'The public directory is not available on this deployment yet. Please try again later.',
     });
   }
+  // THREE LEVELS (D5): a tuition that put itself in the directory ('listed')
+  // is visible next to a platform-verified one ('approved'). The VERIFIED
+  // badge is the difference — the platform's endorsement, not visibility.
   const { data, error } = await supabase
     .from('institution_profile')
     .select(LISTING_COLUMNS)
-    .eq('listing_status', 'approved')
+    .in('listing_status', ['approved', 'listed'])
     .order('featured', { ascending: false })
     .order('listing_reviewed_at', { ascending: false });
   if (error) {
@@ -6332,7 +6867,7 @@ app.get('/api/institutions/public/detail', directoryLimiter, async (req: Request
     return res.status(500).json({ ok: false, code: 'DB_ERROR', error: 'Could not load the profile.' });
   }
   const row = (rows as unknown[] | null)?.[0] as Record<string, unknown> | undefined;
-  if (!row || String(row.listing_status || '') !== 'approved') {
+  if (!row || !isPubliclyListed(String(row.listing_status || ''))) {
     return res.status(404).json({ ok: false, code: 'NOT_LISTED', error: 'This institute is not listed publicly.' });
   }
   const { contactEmail: _omit, ...listing } = publicListingFromRow(row);
@@ -6431,7 +6966,7 @@ app.post('/api/institution-join/request', requireAppAuth, institutionLimiter, as
   if (caller.role !== 'student' && caller.role !== 'parent') {
     return res.status(403).json({ ok: false, code: 'NOT_A_STUDENT', message: 'Only a student or parent account can send a join request.' });
   }
-  if (!inst?.id || inst.listing_status !== 'approved') {
+  if (!inst?.id || !isPubliclyListed(String(inst.listing_status || ''))) {
     return res.status(404).json({ ok: false, code: 'NOT_LISTED', message: 'This institute is not accepting join requests right now.' });
   }
   if ((caller.institution_id || '') === (inst.school_connect_id || '')) {
@@ -6617,7 +7152,7 @@ app.post('/api/institution-review', requireAppAuth, institutionLimiter, async (r
   if (caller.role !== 'student' && caller.role !== 'parent') {
     return res.status(403).json({ ok: false, code: 'NOT_ELIGIBLE', message: 'Only students and parents can review.' });
   }
-  if (!inst?.school_connect_id || inst.listing_status !== 'approved') {
+  if (!inst?.school_connect_id || !isPubliclyListed(String(inst.listing_status || ''))) {
     return res.status(404).json({ ok: false, code: 'NOT_LISTED', message: 'This institute is not listed publicly.' });
   }
   // Verified reviewers only: the caller's profile is stamped with THIS
@@ -6773,68 +7308,32 @@ app.post('/api/platform-admin/listings/feature', requireAppAuth, institutionLimi
 });
 
 app.post('/api/institution/enroll', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
-  try {
-    const supabase = getSupabaseRest();
-    if (!supabase) {
-      return res.status(503).json({
-        ok: false,
-        code: 'BACKEND_NOT_CONFIGURED',
-        message: 'Enrollment sync is not available on this server right now. Please try again later.',
-        ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
-      });
-    }
-
-    const studentCode = sanitizeString(req.body?.studentCode, 20).toUpperCase();
-    const institutionId = sanitizeString(req.body?.institutionId, 120);
-    const batchId = sanitizeString(req.body?.batchId, 120);
-    if (!studentCode || !institutionId) {
-      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'studentCode and institutionId are required.' });
-    }
-
-    // The caller must be an institution_admin, and may only write its OWN
-    // institution id. Without both checks any signed-in student could park
-    // themselves inside (or out of) any school.
-    const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '');
-    if (!callerId) {
-      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
-    }
-    const { data: callerRow } = await supabase
-      .from('profiles')
-      .select('id,role,institution_id')
-      .eq('id', callerId)
-      .maybeSingle();
-    const caller = callerRow as { id?: string; role?: string; institution_id?: string | null } | null;
-    if (!caller || caller.role !== 'institution_admin') {
-      return res.status(403).json({ ok: false, code: 'NOT_AN_ADMIN', message: 'Only an institution admin can enrol students.' });
-    }
-    if ((caller.institution_id || `inst_${callerId}`) !== institutionId) {
-      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'You can only enrol students into your own institution.' });
-    }
-
-    const { data: studentRows } = await supabase
-      .from('profiles')
-      .select('id,role,enrolled_batches')
-      .eq('school_connect_id', studentCode)
-      .limit(1);
-    const student = (studentRows as unknown[] | null)?.[0] as
-      | { id?: string; role?: string; enrolled_batches?: string[] | null }
-      | undefined;
-    if (!student?.id) {
-      return res.status(404).json({ ok: false, code: 'STUDENT_NOT_FOUND', message: `No account found with ID ${studentCode}.` });
-    }
-    if (student.role !== 'student') {
-      return res.status(400).json({
-        ok: false,
-        code: 'NOT_A_STUDENT',
-        message: `${studentCode} belongs to a ${student.role} account, not a student.`,
-      });
-    }
-
-    return res.status(409).json({ ok: false, message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.' });
-  } catch (err: unknown) {
-    console.error('[institution-enroll] error:', (err as Error)?.message);
-    res.status(500).json({ ok: false, code: 'ENROLL_FAILED', message: 'Could not complete the enrollment. Please retry.' });
+  // DISABLED — and disabled BEFORE any lookup.
+  //
+  // This route used to resolve the caller, read their profiles row, then look
+  // the target student up by School-Connect ID and answer 404 ("no account
+  // found") or 400 ("belongs to a teacher account") — before finally returning
+  // 409 "Direct enrollment is disabled". Those two answers made a switched-off
+  // endpoint a free oracle: any institution admin could probe arbitrary
+  // SC-… IDs and learn whether an account exists and what role it has.
+  //
+  // Enrolment now happens through the approval flow (an invite the student
+  // accepts, or a join request the office approves), so there is nothing to
+  // look up here. The 409 and its wording are unchanged for honest callers.
+  const supabase = getSupabaseRest();
+  if (!supabase) {
+    return res.status(503).json({
+      ok: false,
+      code: 'BACKEND_NOT_CONFIGURED',
+      message: 'Enrollment sync is not available on this server right now. Please try again later.',
+      ...deployerDetail(req, 'institution-enroll', 'SUPABASE_SERVICE_ROLE_KEY is not set.'),
+    });
   }
+  return res.status(409).json({
+    ok: false,
+    code: 'ENROLL_DISABLED',
+    message: 'Direct enrollment is disabled. Send an invite or approve a pending join request.',
+  });
 });
 
 // POST /api/institution/move
@@ -7025,6 +7524,623 @@ app.post('/api/institution/unenroll', requireAppAuth, institutionLimiter, async 
   } catch (err: unknown) {
     console.error('[institution-unenroll] error:', (err as Error)?.message);
     res.status(500).json({ ok: false, code: 'UNENROLL_FAILED', message: 'Could not remove the student. Please retry.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// POST /api/institution/become-founder
+//
+// The "Independent Teacher" upgrade: a teacher who runs their own tuition or
+// coaching centre turns their account into the institute that teaches it.
+//
+// WHY THIS NEEDS THE SERVER
+// --------------------------
+// `profiles.role` is immutable to PostgREST clients (migration 016 — a
+// student must not be able to promote themselves to teacher/admin), so the
+// browser cannot do this write. The service-role client can, and this route
+// is the ONLY place that promotion happens.
+//
+// The guard is deliberately narrow: the caller must be a TEACHER who does not
+// already own an institute. It grants exactly what creating an institute
+// account at sign-up already grants (an institute row the caller owns, and
+// the campus console) — it is the same product shape, one step later, so a
+// teacher is never forced to abandon the account they already built their
+// students' links into.
+//
+// The role string becomes 'institution_admin' (that is what the data layer
+// trusts for "owns an institution row"); `institute_designation = 'teacher'` is
+// what marks them as a FOUNDER — an admin who also teaches, and therefore
+// gets the teaching desk on top of the campus console.
+// ---------------------------------------------------------------------------
+/**
+ * POST /api/institution/designation — change an institute designation.
+ *
+ * A designation grants permissions, so it is NOT a profile field the browser
+ * may write: `profiles` has a permissive UPDATE policy, and a coordinator who
+ * could set their own designation could hand themselves the faculty roster
+ * (C4) and the public listing (C5).
+ *
+ * The rules the product wants:
+ *   - YOU may change YOUR OWN designation only when the new one does not
+ *     grant more CAMPUS power than the one you already hold. Teaching power
+ *     is yours to take — it is your own craft, not the institute's.
+ *   - SOMEBODY ELSE's designation may only be changed by the owner of the
+ *     institute, and only for somebody inside that institute.
+ */
+app.post('/api/institution/designation', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Changing a designation needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const next = sanitizeString(req.body?.instituteDesignation, 40).trim() as
+      | (typeof INSTITUTE_DESIGNATIONS)[number];
+    if (!next || !INSTITUTE_DESIGNATIONS.includes(next)) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please pick a valid designation.' });
+    }
+    const targetUid = sanitizeString(req.body?.targetUid, 64).trim() || callerId;
+
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,institute_designation,institution_id,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institute_designation?: string | null; institution_id?: string | null; school_connect_id?: string | null }
+      | undefined;
+    if (!caller) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find your account.' });
+    }
+
+    const { data: targetRows } = await supabase
+      .from('profiles')
+      .select('id,role,institute_designation,institution_id')
+      .eq('id', targetUid)
+      .limit(1);
+    const target = (targetRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; institute_designation?: string | null; institution_id?: string | null }
+      | undefined;
+    if (!target) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find that account.' });
+    }
+    // The permission rules live in `src/server/institutionPolicy.ts` (pure
+    // functions, unit-tested) — the route only fetches the rows and asks.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const callerInstitute = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; school_connect_id?: string }
+      | undefined;
+    const decision = decideDesignationChange({
+      callerId,
+      targetUid,
+      targetRole: target.role,
+      targetInstitutionCode: target.institution_id,
+      next,
+      actor: {
+        ownsInstitute: !!callerInstitute,
+        instituteCode: callerInstitute?.school_connect_id,
+        designation: caller.institute_designation,
+      },
+    });
+    if (!decision.ok) {
+      return res.status(decision.status).json({
+        ok: false,
+        code: decision.code,
+        message: decision.message,
+      });
+    }
+
+    const { error: updateError } = await supabase
+      .from('profiles')
+      .update({ institute_designation: next })
+      .eq('id', targetUid);
+    if (updateError) {
+      console.error('[institution/designation] update failed:', (updateError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not change the designation. Please retry.' });
+    }
+
+    // The faculty count follows the designation: a teaching owner IS a
+    // faculty member, so the campus never advertises "0 teachers".
+    const { data: ownedRows } = await supabase
+      .from('institution_profile')
+      .select('id,enrolled_teachers,teachers')
+      .eq('id', targetUid)
+      .limit(1);
+    const owned = (ownedRows as unknown[] | null)?.[0] as
+      | { id?: string; enrolled_teachers?: unknown; teachers?: unknown }
+      | undefined;
+    if (owned) {
+      const hired = Array.isArray(owned.enrolled_teachers)
+        ? (owned.enrolled_teachers as unknown[]).length
+        : Array.isArray(owned.teachers)
+          ? (owned.teachers as unknown[]).length
+          : 0;
+      const nextCaps = DESIGNATION_CAPS[next];
+      const ownerIsFaculty = nextCaps.teaching.length > 0;
+      await supabase
+        .from('institution_profile')
+        .update({ total_teachers: hired + (ownerIsFaculty ? 1 : 0) })
+        .eq('id', targetUid);
+    }
+    return res.json({
+      ok: true,
+      instituteDesignation: next,
+      message: 'Designation updated.',
+    });
+  } catch (err: unknown) {
+    console.error('[institution/designation] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'DESIGNATION_FAILED', message: 'Could not change the designation. Please retry.' });
+  }
+});
+
+app.post('/api/institution/become-founder', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Setting up an institute needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId, email: callerEmail } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+
+    const name = sanitizeString(req.body?.name, 120).trim();
+    const type = sanitizeString(req.body?.type, 40).trim() || 'Coaching Institute';
+    const city = sanitizeString(req.body?.city, 60).trim();
+    const rawYear = Number(req.body?.establishedYear);
+    const establishedYear =
+      Number.isInteger(rawYear) && rawYear >= 1800 && rawYear <= new Date().getFullYear()
+        ? rawYear
+        : undefined;
+    if (!name) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please enter your institute name.' });
+    }
+    if (!['School', 'Coaching Institute', 'Tuition Center'].includes(type)) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Please pick a valid institute type.' });
+    }
+
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id,institution_name,account_type,school_connect_id,email,city,designation,subject')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | {
+          id?: string;
+          role?: string;
+          institution_id?: string | null;
+          institution_name?: string | null;
+          account_type?: string | null;
+          school_connect_id?: string | null;
+          email?: string | null;
+          city?: string | null;
+          designation?: string | null;
+          subject?: string | null;
+        }
+      | undefined;
+    if (!caller) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'We could not find your account.' });
+    }
+    // Already an institute owner: this is a no-op, not an error — the button
+    // can be pressed twice (double tap, a retry after a flaky network).
+    if (caller.role === 'institution_admin') {
+      // The button can be pressed twice (double tap, a retry after a flaky
+      // network). Answer with the CURRENT profile too — the browser may still
+      // be holding a stale "teacher" role from before the first press, and
+      // the client needs the truth to open the campus console.
+      return res.json({
+        ok: true,
+        alreadyFounder: true,
+        instituteDesignation: 'teacher',
+        role: 'institution_admin',
+        accountType: 'institution',
+        institutionId: caller.institution_id || '',
+        institutionName: caller.institution_name || '',
+        schoolConnectId: caller.school_connect_id || '',
+        city: caller.city || undefined,
+        profile: {
+          role: 'institution_admin',
+          accountType: 'institution',
+          instituteDesignation: 'teacher',
+          institutionId: caller.institution_id || '',
+          institutionName: caller.institution_name || '',
+          schoolConnectId: caller.school_connect_id || '',
+          city: caller.city || undefined,
+        },
+        message: 'You already run this institute.',
+      });
+    }
+    if (caller.role !== 'teacher') {
+      return res.status(403).json({
+        ok: false,
+        code: 'NOT_A_TEACHER',
+        message: 'Only a teacher account can turn into an institute.',
+      });
+    }
+    const ownsInstitute = !!caller.institution_id && caller.institution_id !== 'indep';
+    if (ownsInstitute) {
+      return res.status(409).json({
+        ok: false,
+        code: 'ALREADY_ATTACHED',
+        message: 'You are already attached to an institute.',
+      });
+    }
+
+    // A fresh SC-INS code: the account's role code changes from TCH to INS,
+    // and the code is unique across every account (the DB enforces it).
+    const candidate = makeSchoolConnectId('INS');
+    const { profile: written, error: idError } = await persistWithUniqueSchoolConnectId(
+      { schoolConnectId: candidate },
+      (row) => supabase.from('profiles').update({ school_connect_id: row.schoolConnectId }).eq('id', callerId),
+      (row) => ({ schoolConnectId: makeSchoolConnectId('INS') })
+    );
+    if (idError || !written) {
+      console.error('[become-founder] school connect id failed:', (idError as { message?: string })?.message);
+      return res.status(500).json({ ok: false, code: 'ID_FAILED', message: 'Could not finish setting up. Please retry.' });
+    }
+    const instituteCode = written.schoolConnectId;
+
+    // The institute row the caller owns. RLS keys it on `id = auth.uid()`, so
+    // the business id (the SC-INS code) lives in school_connect_id.
+    const { error: instError } = await supabase.from('institution_profile').upsert(
+      {
+        id: callerId,
+        name,
+        type,
+        school_connect_id: instituteCode,
+        city,
+        contact_email: caller.email || callerEmail || '',
+        total_students: 0,
+        // The founder TEACHES — the whole point of the upgrade. A tuition
+        // that runs on one person must not advertise "0 teachers".
+        total_teachers: 1,
+        established_year: establishedYear || 0,
+        batches: [],
+        teachers: [],
+      },
+      { onConflict: 'id' }
+    );
+    if (instError) {
+      console.error('[become-founder] institution row failed:', (instError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not create your institute. Please retry.' });
+    }
+
+    // The promotion itself. `role` moves teacher → institution_admin (the
+    // data layer's "owns an institution" role) and `institute_designation` records
+    // that this admin ALSO teaches — that is what opens the teaching desk.
+    const { error: profileError } = await supabase
+      .from('profiles')
+      .update({
+        role: 'institution_admin',
+        account_type: 'institution',
+        institute_designation: 'teacher',
+        institution_id: instituteCode,
+        institution_name: name,
+        designation: caller.designation || 'Teacher',
+        city: city || caller.city || null,
+      })
+      .eq('id', callerId);
+    if (profileError) {
+      console.error('[become-founder] profile update failed:', (profileError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not finish setting up. Please retry.' });
+    }
+
+    // The client reads `profile` to move its own state (the role changed in
+    // this very tick, so the browser still holds "teacher" until it does).
+    // Both shapes are sent: the nested one for the app, the flat one for
+    // anything else that reads the answer.
+    const promoted = {
+      role: 'institution_admin' as const,
+      accountType: 'institution' as const,
+      instituteDesignation: 'teacher' as const,
+      institutionId: instituteCode,
+      institutionName: name,
+      schoolConnectId: instituteCode,
+      city,
+      type,
+    };
+    return res.json({
+      ok: true,
+      alreadyFounder: false,
+      ...promoted,
+      profile: promoted,
+      message: `${name} is set up — you now have the campus console and the teaching desk.`,
+    });
+  } catch (err: unknown) {
+    console.error('[become-founder] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'BECOME_FOUNDER_FAILED', message: 'Could not set up your institute. Please retry.' });
+  }
+});
+
+/* ---------------------------------------------------------------------------
+ * INSTITUTION FACULTY + BATCH READS
+ *
+ * Three gaps this block closes, all found while building the "tuition owner"
+ * flow (an admin who also teaches):
+ *
+ *  1. ADD FACULTY NEVER LINKED THE TEACHER. The roster row was written on the
+ *     OWNER's institute row, but the teacher's own profile kept an empty
+ *     `institution_id` — so the teacher never knew they had joined, their
+ *     "My Batches" stayed empty, and the app even told them "Independent (no
+ *     institution) — jab admin aapko campus se jodega". The link is a write on
+ *     ANOTHER account's row, so it has to run with the service role and be
+ *     guarded by ownership.
+ *
+ *  2. A FACULTY MEMBER COULD NOT READ THE INSTITUTE ROW AT ALL. RLS scopes
+ *     `institution_profile` to `id = auth.uid()`, which is right for the row
+ *     (it holds every student's name) — but it also meant a teacher could
+ *     never see the batch they were teaching. Widening the RLS would leak the
+ *     whole roster, so instead this route returns ONLY the caller's own
+ *     batches and the students in them.
+ *
+ *  3. THE BATCH'S `teacher_id` NEVER MATCHED THE TEACHER. The roster stores a
+ *     teacher's School-Connect ID ("SC-TCH-4412") while the teacher dashboard
+ *     compared it with the account uid — two different strings, so the filter
+ *     could never match and "My Batches" was empty for EVERYONE, owner
+ *     included. The comparison now accepts either identifier.
+ * ------------------------------------------------------------------------- */
+
+/**
+ * POST /api/institution/faculty — put a teacher ON the faculty roster AND
+ * link their account to this institute.
+ *
+ * The owner is the only caller who may do this, and only for the institute
+ * they own (the row's id IS their uid).
+ */
+app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Adding faculty needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const teacherCode = sanitizeString(req.body?.teacherCode, 24).trim().toUpperCase();
+    if (!teacherCode) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Enter the teacher\u2019s School-Connect ID.' });
+    }
+
+    // The caller must own an institute row. This is the ownership check, not
+    // a role string — "you own this row" is the real permission.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,name,school_connect_id,enrolled_teachers,teachers')
+      .eq('id', callerId)
+      .limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; name?: string; school_connect_id?: string; enrolled_teachers?: unknown; teachers?: unknown }
+      | undefined;
+    const { data: teacherRows } = await supabase
+      .from('profiles')
+      .select('id,name,role,school_connect_id,subject,qualifications,experience,avatar,institution_id,institution_name')
+      .eq('school_connect_id', teacherCode)
+      .limit(1);
+    const teacher = (teacherRows as unknown[] | null)?.[0] as
+      | {
+          id?: string; name?: string; role?: string; school_connect_id?: string;
+          subject?: string; qualifications?: string; experience?: string; avatar?: string;
+          institution_id?: string | null; institution_name?: string | null;
+        }
+      | undefined;
+    // The roster rules live in `src/server/institutionPolicy.ts` (pure
+    // functions, unit-tested): only the owner may touch the roster, the
+    // person must be a teacher, the owner is already on it, and a teacher
+    // belongs to one campus at a time.
+    const linkDecision = decideFacultyLink({
+      callerId,
+      ownsInstitute: !!inst,
+      instituteCode: inst?.school_connect_id,
+      teacherId: teacher?.id,
+      teacherRole: teacher?.role,
+      teacherInstitutionCode: teacher?.institution_id,
+      teacherCode,
+    });
+    if (!linkDecision.ok) {
+      return res.status(linkDecision.status).json({
+        ok: false,
+        code: linkDecision.code,
+        message: linkDecision.message,
+      });
+    }
+    // The policy only allows this when the teacher was found and is a
+    // teacher — the narrowing the compiler needs, and a safety net.
+    if (!teacher?.id) {
+      return res.status(404).json({ ok: false, code: 'TEACHER_NOT_FOUND', message: `No account found with ID ${teacherCode}.` });
+    }
+
+    // The policy only allows this when the caller owns the institute row.
+    const instituteCode = inst?.school_connect_id || null;
+    const instituteName = inst?.name || null;
+
+    // The one write that matters: the teacher's own account now knows which
+    // campus it belongs to, so their teaching desk can show their batches.
+    const { error: linkError } = await supabase
+      .from('profiles')
+      .update({
+        institution_id: instituteCode,
+        institution_name: instituteName,
+      })
+      .eq('id', teacher.id);
+    if (linkError) {
+      console.error('[institution/faculty] link failed:', (linkError as { message?: string }).message);
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not link the teacher. Please retry.' });
+    }
+
+    return res.json({
+      ok: true,
+      teacher: {
+        id: teacher.id,
+        name: teacher.name || teacherCode,
+        schoolConnectId: teacher.school_connect_id || teacherCode,
+        subject: teacher.subject || undefined,
+        qualifications: teacher.qualifications || undefined,
+        experience: teacher.experience || undefined,
+        avatar: teacher.avatar || undefined,
+      },
+      message: `${teacher.name || teacherCode} is now on the faculty roster and linked to ${instituteName || 'this institute'}.`,
+    });
+  } catch (err: unknown) {
+    console.error('[institution/faculty] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'FACULTY_LINK_FAILED', message: 'Could not add the teacher. Please retry.' });
+  }
+});
+
+/**
+ * POST /api/institution/faculty/remove — take a teacher OFF the roster and
+ * unlink their account.
+ */
+app.post('/api/institution/faculty/remove', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Removing faculty needs the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const teacherCode = sanitizeString(req.body?.teacherCode, 24).trim().toUpperCase();
+    if (!teacherCode) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'Enter the teacher\u2019s School-Connect ID.' });
+    }
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,name,school_connect_id')
+      .eq('id', callerId)
+      .limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; name?: string; school_connect_id?: string }
+      | undefined;
+    if (!inst) {
+      return res.status(403).json({
+        ok: false,
+        code: 'NOT_INSTITUTION_OWNER',
+        message: 'Only the owner of an institute can remove faculty from it.',
+      });
+    }
+    const { data: teacherRows } = await supabase
+      .from('profiles')
+      .select('id,school_connect_id,institution_id')
+      .eq('school_connect_id', teacherCode)
+      .limit(1);
+    const teacher = (teacherRows as unknown[] | null)?.[0] as
+      | { id?: string; school_connect_id?: string; institution_id?: string | null }
+      | undefined;
+    if (!teacher?.id) {
+      return res.status(404).json({ ok: false, code: 'TEACHER_NOT_FOUND', message: `No account found with ID ${teacherCode}.` });
+    }
+    // Only unlink if they are linked to THIS institute — never take a teacher
+    // away from a different campus.
+    if (teacher.institution_id && teacher.institution_id === inst.school_connect_id) {
+      const { error: unlinkError } = await supabase
+        .from('profiles')
+        .update({ institution_id: null, institution_name: null })
+        .eq('id', teacher.id);
+      if (unlinkError) {
+        console.error('[institution/faculty/remove] unlink failed:', (unlinkError as { message?: string }).message);
+      }
+    }
+    return res.json({ ok: true, message: `${teacherCode} was removed from the faculty roster.` });
+  } catch (err: unknown) {
+    console.error('[institution/faculty/remove] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'FACULTY_REMOVE_FAILED', message: 'Could not remove the teacher. Please retry.' });
+  }
+});
+
+/**
+ * GET /api/institution/my-batches — the batches THIS teacher teaches, and
+ * the students in them. Nothing else.
+ *
+ * A faculty member cannot read the institute row (RLS: `id = auth.uid()`), so
+ * this route hands them exactly what their own work needs and nothing more:
+ * their batches, and the roster of the students in those batches. Every other
+ * batch and every other student in the campus stays out of the response.
+ */
+app.get('/api/institution/my-batches', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({
+        ok: false,
+        code: 'BACKEND_NOT_CONFIGURED',
+        message: 'Your batches need the live backend. Please try again later.',
+      });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const { data: callerRows } = await supabase
+      .from('profiles')
+      .select('id,role,school_connect_id,institution_id,institution_name')
+      .eq('id', callerId)
+      .limit(1);
+    const caller = (callerRows as unknown[] | null)?.[0] as
+      | { id?: string; role?: string; school_connect_id?: string; institution_id?: string | null; institution_name?: string | null }
+      | undefined;
+    if (!caller?.id) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    if (!caller.institution_id) {
+      return res.json({ ok: true, batches: [], students: [], institutionName: null });
+    }
+    // The institute row is found by the code the teacher is linked with. An
+    // owner (whose own id IS the row id) is handled by the same lookup, so
+    // both sides read one place.
+    const { data: instRows } = await supabase
+      .from('institution_profile')
+      .select('id,name,school_connect_id,batches,enrolled_students')
+      .eq('school_connect_id', caller.institution_id)
+      .limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as
+      | { id?: string; name?: string; school_connect_id?: string; batches?: unknown; enrolled_students?: unknown }
+      | undefined;
+    if (!inst) {
+      return res.json({ ok: true, batches: [], students: [], institutionName: caller.institution_name || null });
+    }
+    // ONLY their own batches, and only the students in those batches. The
+    // shared helper is the same one the tests pin, so the privacy rule has
+    // one implementation.
+    const { batches: mine, students: myStudents } = batchesAndStudentsForTeacher(
+      (inst.batches as Record<string, unknown>[]) || [],
+      (inst.enrolled_students as Record<string, unknown>[]) || [],
+      { id: caller.id, schoolConnectId: caller.school_connect_id }
+    );
+    return res.json({
+      ok: true,
+      batches: mine,
+      students: myStudents,
+      institutionName: inst.name || caller.institution_name || null,
+      institutionId: inst.school_connect_id || null,
+    });
+  } catch (err: unknown) {
+    console.error('[institution/my-batches] error:', (err as Error)?.message);
+    res.status(500).json({ ok: false, code: 'MY_BATCHES_FAILED', message: 'Could not load your batches. Please retry.' });
   }
 });
 
@@ -7305,6 +8421,27 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       .select('name,school_connect_id,institution_id').eq('id', userId).maybeSingle();
     if (profileError || !profile) {
       return res.status(503).json({ evaluated: false, code: 'ATTEMPT_SAVE_FAILED', message: 'Your profile could not be loaded. Your answers are kept on this device; please retry.' });
+    }
+    // Attempt policy (migration 20261020110000). `max_attempts` 0 = unlimited,
+    // which is what every paper written before the migration has. A retry of
+    // the SAME sitting must not be refused, so the already-stored id is checked
+    // before the count decides anything.
+    const maxAttemptsRaw = Number((testMeta as any)?.max_attempts);
+    if (Number.isFinite(maxAttemptsRaw) && maxAttemptsRaw > 0) {
+      const { data: mine } = await supabase
+        .from('test_attempts')
+        .select('id')
+        .eq('test_id', testId)
+        .eq('user_id', userId);
+      const rows = Array.isArray(mine) ? mine : [];
+      const alreadyStored = rows.some((row: any) => String(row?.id) === attemptId);
+      if (!alreadyStored && rows.length >= maxAttemptsRaw) {
+        return res.status(409).json({
+          evaluated: false,
+          code: 'ATTEMPTS_EXHAUSTED',
+          message: `This paper allows ${maxAttemptsRaw} attempt${maxAttemptsRaw === 1 ? '' : 's'} — you have already used ${rows.length}.`,
+        });
+      }
     }
     const questionResponses = submittedResponses(qRows, responses, perQuestion);
     const { error: saveError } = await supabase.from('test_attempts').upsert({
@@ -8968,7 +10105,13 @@ This particular question asks about something in the world that can change: give
     return res.json(guard.value as any);
   } catch (err: any) {
     console.error('[AI Chat Error]:', err?.message);
-    // Even if Gemini is unreachable, give a useful, role-aware answer.
+    // WHY the fallback answered goes to the LOG, never to `reply`:
+    // aiUnavailableReason() names provider keys and quotes provider errors, and
+    // apiResponseBody.test.ts pins that no credential name reaches a client.
+    // It used to be computed here and then dropped, so a chat route that threw
+    // left the operator with the exception and nothing about the provider.
+    console.error('[AI Chat Fallback reason]:', aiUnavailableReason().note);
+    // Even if the provider is unreachable, give a useful, role-aware answer.
     const fb = fallbackRoleReply(req.body?.message, {
       role: req.body?.context?.role,
       targetExam: req.body?.context?.targetExam,
@@ -8978,7 +10121,6 @@ This particular question asks about something in the world that can change: give
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    const why = aiUnavailableReason();
     res.json({
       ...fb,
       reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(

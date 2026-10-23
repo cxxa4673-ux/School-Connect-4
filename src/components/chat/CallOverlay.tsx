@@ -9,18 +9,8 @@
  * directly; it only calls the actions exposed by `useCalls()`.
  */
 
-import React, { useEffect, useRef, useState } from 'react';
-import {
-  Phone,
-  PhoneOff,
-  Mic,
-  MicOff,
-  Video,
-  VideoOff,
-  User,
-  Users,
-  Loader2,
-} from 'lucide-react';
+import React, { useEffect, useRef } from 'react';
+import { Phone, PhoneOff, Mic, MicOff, Video, VideoOff, User, Loader2 } from 'lucide-react';
 import { useCalls } from '../../context/CallContext';
 
 /**

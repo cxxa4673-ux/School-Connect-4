@@ -331,6 +331,7 @@ export const StudyGroupsView: React.FC = () => {
                 className={`${inputCls} flex-1 uppercase font-mono tracking-widest`}
                 maxLength={6}
                 placeholder="ABC123"
+                aria-label="Group join code"
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                 onKeyDown={async (e) => {

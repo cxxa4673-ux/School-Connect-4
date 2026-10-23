@@ -61,6 +61,9 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_currentAttempt: 'in-progress attempt on this device, cleared on sign-out',
   sc_activeChannelId: 'last opened chat channel, cleared on sign-out',
   sc_currentExam: 'selected exam, cleared on sign-out',
+  sc_demo_lens: 'which demo lens this browser last wore — read ONLY when its ownerId is the signed-in account, so it cannot leak to the next login',
+  sc_demo_journal: 'sessionStorage edit journal for the demo school — carries its own ownerId and is ignored unless that owner is the signed-in account, so it cannot leak to the next login',
+  sc_demo_allowed_: 'base for `sc_demo_allowed_<uid>` — "the server already said yes to THIS account", so a failed status call cannot hide a demo that works offline',
   sc_legal_lang: 'which language (English/हिंदी) the legal pages were last read in — a device reading preference, no personal data',
   sc_monetization_config_v3: 'platform pricing, school slabs, and 24-feature quota configuration cache — no personal data',
   sc_global_pyq_ai_cache_v1: 'shared PYQ AI solution cache keyed by question id — no personal data',
@@ -81,6 +84,10 @@ const PER_ACCOUNT: Record<string, string> = {
   sc_tests: 'base for `sc_tests_<uid>`',
   sc_pomodoro_stats_u_123: 'fixture id used by a doc example',
   sc_user_subscription_v3_: 'base for `sc_user_subscription_v3_<uid>`',
+  sc_teacher_records: 'scoped via accountScopedStorage',
+  sc_teacher_notif_seen: 'base for `sc_teacher_notif_seen_<uid>` (portal notifications)',
+  sc_aiChatHistory: 'base for `sc_aiChatHistory_<uid>` (AI assistant history)',
+  sc_teacher_sidebar_collapsed: 'sidebar rail state — a device preference, no personal data',
 };
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

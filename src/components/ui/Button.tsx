@@ -113,6 +113,30 @@ const CALLER_HIDES = /(?:^|\s)hidden(?=\s|$)/;
 const withoutBaseDisplay = (base: string): string => base.replace(/\binline-flex\s/, '');
 
 /**
+ * A caller that positions the control itself owns the position too.
+ *
+ * The same story as `hidden` above, one level down. The base recipe carries
+ * `relative` so that a button's own absolutely-positioned children have a
+ * positioning context. But Tailwind v4 emits the position utilities in the
+ * order `.absolute → .fixed → .relative → .static → .sticky` (verified in the
+ * built stylesheet), so `.relative` lands AFTER `.absolute` and wins on equal
+ * specificity. A caller who asked for `absolute right-1 top-1/2` therefore
+ * silently got `position: relative` — the control stayed in the normal flow
+ * instead of floating over its input. That is exactly what put the "show
+ * password" eye BELOW the password field instead of on its right edge.
+ *
+ * So when the caller supplies a position of its own, the base `relative` is
+ * DROPPED rather than stacked — the same rule the `hidden` case follows.
+ *
+ * Only a BARE position token counts: a responsive `md:absolute` still leaves
+ * the base breakpoint on `relative`, which is what that caller asked for.
+ */
+const CALLER_POSITION = /(?:^|\s)(?:absolute|fixed|sticky|static)(?=\s|$)/;
+
+/** The base recipe minus its position token — for callers that own `position`. */
+const withoutBasePosition = (base: string): string => base.replace(/\brelative\b\s*/, '');
+
+/**
  * A glyph cell supplies its own deliberate geometry, palette and hit target
  * (a circular launcher, call disc, emoji cell, etc.). It still gets the same
  * semantic button behaviour, but never inherits the rectangular default's
@@ -226,14 +250,20 @@ export const Button: React.FC<ButtonProps> = ({
   // Visibility is the caller's decision: `hidden` drops the base display token
   // rather than losing to it (see CALLER_HIDES for why stacking cannot work).
   const callerHidesControl = CALLER_HIDES.test(layoutClassName);
+  const callerOwnsPosition = CALLER_POSITION.test(layoutClassName);
   const baseClasses = isGlyphCell ? GLYPH_BASE_CLASSES : BASE_CLASSES;
   const activeBaseClasses = callerHidesControl ? withoutBaseDisplay(baseClasses) : baseClasses;
+  // The caller that positions the button owns the position: the base
+  // `relative` is dropped, not stacked (see CALLER_POSITION).
+  const positionedBaseClasses = callerOwnsPosition
+    ? withoutBasePosition(activeBaseClasses)
+    : activeBaseClasses;
 
   // A glyph cell owns its geometry and palette outright, so it takes the
   // stripped base recipe (no `rounded-md`/padding) and skips the variant and
   // size tokens entirely; every other button keeps the closed vocabulary.
   const classList = [
-    activeBaseClasses,
+    positionedBaseClasses,
     isGlyphCell ? '' : VARIANT_CLASSES[resolvedVariant],
     isGlyphCell ? '' : SIZE_CLASSES[size],
     fullWidth ? 'w-full' : '',
@@ -262,6 +292,13 @@ export const Button: React.FC<ButtonProps> = ({
       transition={buttonSpring}
       disabled={isDisabled}
       aria-busy={loading || undefined}
+      // The visual vocabulary is exposed as data, not baked in: a host surface
+      // with its own design system (the Gradebook portals) restyles these
+      // attributes and every button inside that surface follows, while the
+      // rest of the app keeps this primitive's default look.
+      data-variant={isGlyphCell || stateful ? undefined : resolvedVariant}
+      data-size={isGlyphCell || stateful ? undefined : size}
+      data-full={fullWidth ? '' : undefined}
       {...rest}
     >
       {children}

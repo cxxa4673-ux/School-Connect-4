@@ -86,7 +86,9 @@ export const ROLE_MARKER: Record<string, RegExp> = {
   student: /Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
   parent: /Child Live Overview|Link child to view details/i,
   teacher: /Faculty Dashboard|Faculty Overview|\+ Compose Test|My Batches/i,
-  institution_admin: /Campus dashboard|Invite a student/i,
+  // The campus console is the Registrar template: its dashboard greets the
+  // admin by name and closes with the campus summary line.
+  institution_admin: /at a glance — roster, register and examinations|Campus dashboard|Invite a student/i,
 };
 
 /**
@@ -136,8 +138,30 @@ export function assertLinksReal() {
 
 /** The golden assertion bundle run after every click and every view visit. */
 export function assertCleanScreen() {
+  // A per-screen boundary keeps the shell alive, which is the right behaviour —
+  // but a screen that fell back is still a failure. Catch it structurally
+  // instead of by copy, so the fallback's own text is free to change.
+  expect(
+    document.querySelector('[data-testid="view-error"]'),
+    'a screen crashed into the contained view-error fallback'
+  ).toBeNull();
   expect(document.body.textContent, 'dead-end copy on screen').not.toMatch(DEAD_END_TEXT);
   assertLinksReal();
+  // An id is a DOM-wide name: two elements sharing one break `label[for]`,
+  // `aria-labelledby` and every `getElementById` (a modal that reuses its
+  // trigger's id steals the focus the label was pointing at). Counting them
+  // after every click catches the pairs that only coexist while a sheet is
+  // open — the case a source scan cannot see.
+  const idCounts = new Map<string, number>();
+  for (const el of Array.from(document.querySelectorAll('[id]'))) {
+    const id = el.getAttribute('id') || '';
+    if (!id) continue;
+    idCounts.set(id, (idCounts.get(id) || 0) + 1);
+  }
+  const duplicateIds = [...idCounts.entries()]
+    .filter(([, count]) => count > 1)
+    .map(([id, count]) => `${id}×${count}`);
+  expect(duplicateIds, 'duplicate DOM ids on screen').toEqual([]);
 }
 
 /** A stable identity for a button across re-renders (element objects are recreated). */

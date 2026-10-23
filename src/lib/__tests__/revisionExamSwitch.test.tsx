@@ -83,5 +83,16 @@ describe('Revision Studio follows an exam switch (real app)', () => {
     // The general JEE/NEET material is still reachable — as an explicit choice.
     fireEvent.click(screen.getByTestId('exam-scope-general'));
     await waitFor(() => expect(formulaTab().textContent).not.toBe('Formula Sheets (0)'), { timeout: 15000 });
+
+    // …and the switch did not OVERWRITE the profile's prep track: an exam picked
+    // from "Add another exam" JOINS the list (prep track, 2026-10-15), so the
+    // switcher must now offer both — the new one first, because the head of the
+    // list is the exam the app works in (trackRules.effectiveExamFor).
+    fireEvent.click(screen.getByTitle('Change Target Exam'));
+    const enrolledSection = await screen.findByText('Your exams');
+    const dropdown = enrolledSection.parentElement as HTMLElement;
+    expect(dropdown.textContent).toMatch(/Your exams.*IIT JAM.*JEE Main/s);
+    expect(dropdown.textContent).toMatch(/Add another exam/);
+    expect(dropdown.textContent).toMatch(/Add another exam.*NEET UG/s);
   }, 60000);
 });

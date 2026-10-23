@@ -34,7 +34,7 @@
 
 import { logger } from '../lib/logger';
 import type { Session, User } from '@supabase/supabase-js';
-import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution } from '../types';
+import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution, InstituteDesignation } from '../types';
 import {
   getStorageMode,
   isFirebaseConfigured,
@@ -45,6 +45,7 @@ import {
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword, type ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
+import { isInstituteDesignation } from '../lib/designations';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
 import {
@@ -149,7 +150,7 @@ function sessionProfilePayload(profile: UserProfile): Record<string, unknown> {
   const p = profile as unknown as Record<string, unknown>;
   const keys = [
     'id', 'name', 'email', 'phone', 'role', 'accountType', 'schoolConnectId', 'avatar',
-    'targetExam', 'standardClass', 'subject', 'subjects', 'institutionId',
+    'targetExam', 'enrolledExams', 'standardClass', 'subject', 'subjects', 'institutionId',
     'institutionName', 'linkedChildIds', 'purchasedItems', 'createdAt',
   ];
   const out: Record<string, unknown> = {};
@@ -256,6 +257,12 @@ export interface SignupPayload {
   role: UserRole;
   accountType: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  /**
+   * Prep track as a LIST, so "no exam" (`[]`) survives the sign-up hop the same
+   * way a chosen exam does. Without it, a school-only student was rebuilt from
+   * the JEE Main default on hydration — the exact bug this field exists to end.
+   */
+  enrolledExams?: ExamType[];
   /** Student's class at sign-up (Class 6 … 12 / Dropper / Graduate) — drives NCERT / syllabus defaults. */
   standardClass?: string;
   institutionName?: string;
@@ -265,6 +272,11 @@ export interface SignupPayload {
   experience?: string;
   /** Institution admin: their designation + the institution's basics. */
   designation?: string;
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Only meaningful for an institute account.
+   */
+  instituteDesignation?: InstituteDesignation;
   city?: string;
   institutionType?: Institution['type'];
   establishedYear?: number;
@@ -282,15 +294,19 @@ function signupMetadata(p: SignupPayload): Record<string, unknown> {
     experience: p.experience,
     designation: p.designation,
     city: p.city,
+    instituteDesignation: p.instituteDesignation,
   };
   for (const [k, v] of Object.entries(extras)) {
     if (typeof v === 'string' && v.trim()) out[k] = v.trim();
   }
+  // Arrays (the prep track) are copied verbatim — INCLUDING `[]`, which is the
+  // deliberate "only my school / class" answer and must not read as "unset".
+  if (Array.isArray(p.enrolledExams)) out.enrolledExams = [...p.enrolledExams];
   return out;
 }
 
 /** Read the optional profile strings a sign-up parked in user metadata. */
-function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): Partial<UserProfile> {
+export function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): Partial<UserProfile> {
   const str = (...keys: string[]): string | undefined => {
     for (const k of keys) {
       const v = userMetadata?.[k];
@@ -299,7 +315,16 @@ function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): P
     return undefined;
   };
   const subject = str('subject');
+  const instituteRole = str('instituteDesignation', 'institute_designation');
+  // Prep track (see UserProfile.enrolledExams): `[]` is a real answer, so this
+  // is read as an ARRAY and NOT filtered for emptiness — a school-only signup
+  // must survive hydration instead of being rebuilt as a JEE aspirant.
+  const rawExams = userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams;
+  const enrolledExams = Array.isArray(rawExams)
+    ? ([...new Set(rawExams.filter((e): e is ExamType => typeof e === 'string' && !!e.trim()))] as ExamType[])
+    : undefined;
   return {
+    enrolledExams,
     standardClass: str('standardClass', 'standard_class'),
     institutionName: str('institutionName', 'institution_name'),
     subject: subject && ['Physics', 'Chemistry', 'Mathematics', 'Biology'].includes(subject) ? (subject as SubjectName) : undefined,
@@ -307,7 +332,37 @@ function metadataProfileExtras(userMetadata?: Record<string, unknown> | null): P
     experience: str('experience'),
     designation: str('designation'),
     city: str('city'),
+    // Only the SIX known designations are honoured — a hand-edited metadata
+    // blob must not be able to invent a seventh, and a real one must never be
+    // dropped: a 'director' read back as "no designation" silently demoted
+    // them to a legacy principal on the next page load.
+    instituteDesignation: isInstituteDesignation(instituteRole) ? instituteRole : undefined,
   };
+}
+
+/**
+ * The four roles an account may actually have.
+ *
+ * `user_metadata` is CLIENT-WRITABLE (anyone can call
+ * `supabase.auth.updateUser({ data: { role: … } })`), so it is untrusted input:
+ * a value read out of it must be narrowed to this list before it can become a
+ * `profiles.role`. Anything else — `'admin'`, an object, a 200-char string —
+ * normalises to `null` and the caller falls back to a real role.
+ */
+export const APP_ROLES: readonly UserRole[] = ['student', 'parent', 'teacher', 'institution_admin'];
+
+/** Narrow an untrusted value (auth metadata, cached JSON) to a real app role. */
+export function normalizeUserRole(value: unknown): UserRole | null {
+  if (typeof value !== 'string') return null;
+  const clean = value.trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return (APP_ROLES as readonly string[]).includes(clean) ? (clean as UserRole) : null;
+}
+
+/** Narrow an untrusted account type to the two the app understands. */
+export function normalizeAccountType(value: unknown): 'independent' | 'institution' {
+  if (typeof value !== 'string') return 'independent';
+  const clean = value.trim().toLowerCase();
+  return clean === 'institution' ? 'institution' : 'independent';
 }
 
 // ---------------------------------------------------------------------------
@@ -648,19 +703,26 @@ export function defaultAvatarFor(seed: string): string {
 function buildProfile(p: SignupPayload, id?: string): UserProfile {
   const schoolConnectId = makeSchoolConnectId(roleCode(p.role));
   const suffix = schoolConnectId.slice(-8);
+  // A founder is an institute account that also TEACHES — so the teaching
+  // fields (subject / qualifications / experience) belong on the profile even
+  // though the role string stays 'institution_admin'.
+  const isFounder = p.role === 'institution_admin' && p.instituteDesignation === 'teacher';
+  const teaches = p.role === 'teacher' || isFounder;
   return {
     id: id || `user_${Date.now()}`,
     name: p.name.trim(),
     email: p.email.trim().toLowerCase(),
     role: p.role,
     accountType: p.accountType,
+    instituteDesignation: p.role === 'institution_admin' ? p.instituteDesignation : undefined,
     schoolConnectId,
     avatar: defaultAvatarFor(p.email),
     targetExam: (p.targetExam || 'JEE Main') as ExamType,
+    enrolledExams: Array.isArray(p.enrolledExams) ? [...p.enrolledExams] : undefined,
     standardClass: p.role === 'student' ? p.standardClass || undefined : undefined,
-    subject: p.role === 'teacher' ? p.subject : undefined,
-    qualifications: p.role === 'teacher' ? p.qualifications?.trim() || undefined : undefined,
-    experience: p.role === 'teacher' ? p.experience?.trim() || undefined : undefined,
+    subject: teaches ? p.subject : undefined,
+    qualifications: teaches ? p.qualifications?.trim() || undefined : undefined,
+    experience: teaches ? p.experience?.trim() || undefined : undefined,
     designation: p.role === 'institution_admin' ? p.designation?.trim() || undefined : undefined,
     city: p.city?.trim() || undefined,
     institutionName: p.institutionName,
@@ -669,17 +731,33 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
   };
 }
 
-/** Map a Supabase `profiles` row (snake_case) to the app's UserProfile. */
-function mapProfileRow(p: Record<string, unknown>): UserProfile {
+/**
+ * Map a Supabase `profiles` row (snake_case) to the app's UserProfile.
+ *
+ * Exported so the read path can be pinned by a test: a designation that the
+ * server stored must survive the trip back into the app, or a director
+ * silently becomes a legacy principal after a reload.
+ */
+export function mapProfileRow(p: Record<string, unknown>): UserProfile {
   return {
     id: String(p.id ?? ''),
     name: String(p.name ?? ''),
     email: String(p.email ?? ''),
     role: (p.role as UserRole) || 'student',
     accountType: (p.account_type as 'independent' | 'institution') || 'independent',
+    // The founder flag. A row that predates the column (or carries anything
+    // else) is a plain admin — the flag is opt-in, never inferred.
+    // The same six-key rule as the metadata path: every real designation
+    // survives the round trip, a junk value never becomes one.
+    instituteDesignation: isInstituteDesignation(p.institute_designation)
+      ? p.institute_designation
+      : undefined,
     schoolConnectId: String(p.school_connect_id ?? ''),
     avatar: String(p.avatar ?? ''),
     targetExam: (p.target_exam as ExamType) || undefined,
+    // NULL (never set) and '{}' (school-only) are different states — only a
+    // real array becomes a list, so a legacy row keeps the targetExam fallback.
+    enrolledExams: Array.isArray(p.enrolled_exams) ? (p.enrolled_exams as ExamType[]) : undefined,
     standardClass: p.standard_class ? String(p.standard_class) : undefined,
     institutionName: p.institution_name ? String(p.institution_name) : undefined,
     institutionId: p.institution_id ? String(p.institution_id) : undefined,
@@ -710,6 +788,13 @@ export interface PendingSignup {
   name: string;
   role?: UserRole;
   accountType?: 'independent' | 'institution';
+  /**
+   * The institute-side designation the visitor picked at sign-up. It is parked
+   * with the rest of the identity so a cold start (the server lost the code
+   * record) still stamps the account with the right designation instead of
+   * dropping it.
+   */
+  instituteDesignation?: InstituteDesignation;
   /** Epoch ms when the attempt was parked (0 = written by an older build). */
   at?: number;
 }
@@ -721,7 +806,13 @@ export interface PendingSignup {
  */
 const PENDING_IDENTITY_TTL_MS = 24 * 60 * 60 * 1000;
 
-function writePendingSignup(email: string, name: string, role?: UserRole, accountType?: PendingSignup['accountType']): void {
+function writePendingSignup(
+  email: string,
+  name: string,
+  role?: UserRole,
+  accountType?: PendingSignup['accountType'],
+  instituteDesignation?: InstituteDesignation
+): void {
   try {
     const payload: PendingSignup = {
       email: email.trim().toLowerCase(),
@@ -730,6 +821,7 @@ function writePendingSignup(email: string, name: string, role?: UserRole, accoun
     };
     if (role) payload.role = role;
     if (accountType) payload.accountType = accountType;
+    if (instituteDesignation) payload.instituteDesignation = instituteDesignation;
     localStorage.setItem(PENDING_SIGNUP_KEY, JSON.stringify(payload));
   } catch {
     /* ignore */
@@ -748,6 +840,9 @@ function readPendingSignup(): PendingSignup | null {
         name: parsed.name,
         role: typeof parsed.role === 'string' ? (parsed.role as UserRole) : undefined,
         accountType: parsed.accountType === 'independent' || parsed.accountType === 'institution' ? parsed.accountType : undefined,
+        instituteDesignation: isInstituteDesignation(parsed.instituteDesignation)
+          ? parsed.instituteDesignation
+          : undefined,
         at: typeof parsed.at === 'number' && Number.isFinite(parsed.at) ? parsed.at : 0,
       };
     }
@@ -880,7 +975,7 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
         // Park the typed identity ONLY now that this attempt is the live one
         // (no conflict above, no duplicate here), so a failed/duplicate
         // signup can never overwrite another attempt's name.
-        writePendingSignup(email, payload.name, payload.role, payload.accountType);
+        writePendingSignup(email, payload.name, payload.role, payload.accountType, payload.instituteDesignation);
         // PERMANENT FIX for "Gmail par OTP hi nahi aata": also ask OUR server to
         // mail its own 6-digit code. Supabase's built-in mailer is rate-limited
         // and its default "Confirm signup" template has no `{{ .Token }}`, so
@@ -902,6 +997,16 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
 
       const profile = buildProfile(payload, data.user.id);
       const saved = await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
+      // Keep the auth identity's metadata in step with the row just written.
+      // If this profile is ever lost (or deleted from the dashboard), the next
+      // hydration rebuilds it from `user_metadata` — which must therefore carry
+      // the identity the user actually chose, not an older one from the same
+      // address. Best-effort: the account is already usable.
+      try {
+        await supabase.auth.updateUser({ data: signupMetadata(payload) });
+      } catch (err) {
+        logger.warn('[authService] signup metadata refresh failed (best-effort):', err);
+      }
       writeSession(JSON.stringify({ mode: 'supabase', userId: data.user.id, email }));
       // Immediate session (confirmation disabled): the account exists, so any
       // parked payload for it is consumed, not left to haunt a later flow.
@@ -939,7 +1044,7 @@ export async function signup(payload: SignupPayload): Promise<AuthResult> {
   // minted.
   const profile = buildProfile(payload);
   await saveDemoAccount(email, profile, payload.password, existing, false);
-  writePendingSignup(email, payload.name, payload.role, payload.accountType);
+  writePendingSignup(email, payload.name, payload.role, payload.accountType, payload.instituteDesignation);
   // Register the account on the server too, so the API knows this login exists
   // (and so the protected endpoints have a credential once the code is
   // redeemed). Best effort — an unreachable server must not block sign-up.
@@ -1320,15 +1425,6 @@ function rememberGoogleRoute(route: 'supabase' | 'firebase'): void {
     sessionStorage.setItem(GOOGLE_ROUTE_KEY, route);
   } catch {
     /* private mode — the fallback still works, it just cannot be labelled */
-  }
-}
-
-/** Which provider started the Google attempt the browser is returning from. */
-export function lastGoogleRoute(): string {
-  try {
-    return sessionStorage.getItem(GOOGLE_ROUTE_KEY) || '';
-  } catch {
-    return '';
   }
 }
 
@@ -1860,11 +1956,10 @@ export function buildProfileHydrationFallback(
 
   const cleanEmail = String(email || '').trim().toLowerCase();
   const pending = cleanEmail ? readPendingSignupFor(cleanEmail) : null;
-  const metadataRole = userMetadata?.role;
-  const role: UserRole = pending?.role ||
-    (metadataRole === 'student' || metadataRole === 'parent' || metadataRole === 'teacher' || metadataRole === 'institution_admin'
-      ? metadataRole
-      : 'student');
+  // The parked sign-up wins: it is THIS attempt's choice. Auth metadata is only
+  // the fallback, because Supabase keeps `user_metadata` from an older identity
+  // that used the same address (see ensureProfile).
+  const role: UserRole = normalizeUserRole(pending?.role) ?? normalizeUserRole(userMetadata?.role) ?? 'student';
   const accountType = pending?.accountType ||
     (userMetadata?.accountType === 'institution' || userMetadata?.account_type === 'institution' ? 'institution' : 'independent');
   const metadataScId = String(userMetadata?.schoolConnectId || userMetadata?.school_connect_id || '').trim().toUpperCase();
@@ -1961,20 +2056,64 @@ export async function ensureProfile(
       return existing;
     }
 
-    // No row yet — create one from the best name source we have.
+    // No row yet — create one from the best identity source we have.
+    //
+    // ROLE ORDER MATTERS (live bug): a deleted account used to leave Supabase's
+    // `auth.users.user_metadata` behind (`role: 'student'`). Re-signing up on the
+    // same Gmail as a teacher then created the row from that STALE metadata, so
+    // the brand-new teacher account silently turned back into a student "kuch
+    // der baad" — the moment hydration ran. The parked sign-up payload is the
+    // current attempt's own choice and is gated to this exact email (see
+    // readPendingSignupFor), so it wins; auth metadata is only the fallback and
+    // is now narrowed to a real role instead of being cast blindly.
+    const role = normalizeUserRole(pending?.role) ?? normalizeUserRole(userMetadata?.role) ?? 'student';
+    const accountType = pending?.accountType || normalizeAccountType(userMetadata?.accountType ?? userMetadata?.account_type);
     const profile: UserProfile = {
       id: userId,
       name: better,
       email: existingEmail || '',
-      role: ((userMetadata?.role as UserRole) || 'student'),
-      accountType: ((userMetadata?.accountType as 'independent' | 'institution') || 'independent'),
-      schoolConnectId: makeSchoolConnectId(roleCode(((userMetadata?.role as UserRole) || 'student'))),
+      role,
+      accountType,
+      schoolConnectId: makeSchoolConnectId(roleCode(role)),
       avatar: defaultAvatarFor(existingEmail || userId),
-      targetExam: ((userMetadata?.targetExam as ExamType) || 'JEE Main'),
+      targetExam: ((userMetadata?.targetExam as ExamType) ||
+        (Array.isArray(userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams)
+          ? ((userMetadata?.enrolledExams ?? userMetadata?.enrolled_exams) as ExamType[])[0]
+          : undefined) ||
+        'JEE Main'),
       ...metadataProfileExtras(userMetadata),
+      // The designation the visitor picked at sign-up, when the code flow parked
+      // it on this device (it is not part of the auth metadata on every path).
+      ...(pending?.instituteDesignation && !isInstituteDesignation(userMetadata?.instituteDesignation)
+        ? { instituteDesignation: pending.instituteDesignation }
+        : {}),
       createdAt: new Date().toISOString(),
     };
-    return await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
+    const created = await insertNewProfileWithIdRetry(profile, roleCode(profile.role));
+    // Make the choice survive on OTHER devices too. The row is now the truth,
+    // but a device that has never seen this profile builds it from
+    // `user_metadata` — which still carries the old identity when the parked
+    // payload supplied a different role. The caller owns this session, so the
+    // update is allowed; failures are cosmetic (the row already exists).
+    const metadataRole = normalizeUserRole(userMetadata?.role);
+    if (created && pending && pending.role && metadataRole !== role) {
+      try {
+        await supabase.auth.updateUser({
+          data: {
+            ...(userMetadata || {}),
+            name: better,
+            role,
+            accountType,
+            ...(pending.instituteDesignation
+              ? { instituteDesignation: pending.instituteDesignation }
+              : {}),
+          },
+        });
+      } catch (err) {
+        logger.warn('[authService] metadata refresh after profile creation failed (best-effort):', err);
+      }
+    }
+    return created;
   } catch (err) {
     logger.warn('[authService] ensureProfile failed:', err);
     return null;
@@ -2372,6 +2511,8 @@ export interface SignupCodeMeta {
   experience?: string;
   designation?: string;
   city?: string;
+  /** The institute-side designation (the six keys) — see `src/lib/designations`. */
+  instituteDesignation?: string;
 }
 
 /**
@@ -2452,7 +2593,16 @@ async function confirmSignupOtpViaServer(email: string, code: string): Promise<A
   }>('/api/auth/confirm-signup-otp', {
     email: cleanEmail,
     otp: code,
-    ...(parked ? { profile: { name: parked.name, role: parked.role, accountType: parked.accountType } } : {}),
+    ...(parked
+      ? {
+          profile: {
+            name: parked.name,
+            role: parked.role,
+            accountType: parked.accountType,
+            instituteDesignation: parked.instituteDesignation,
+          },
+        }
+      : {}),
   });
 
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
@@ -3109,7 +3259,6 @@ export async function updatePassword(newPassword: string): Promise<{ ok: boolean
   }
 }
 
-
 // ---------------------------------------------------------------------------
 // Account deletion — verified wipe (GDPR Right to Erasure)
 //
@@ -3312,19 +3461,41 @@ export async function verifyDeleteAccountPassword(password: string): Promise<Del
  */
 export async function deleteAccountOnServer(
   deleteToken: string
-): Promise<{ ok: boolean; error?: string; failures?: string[] }> {
+): Promise<{
+  ok: boolean;
+  error?: string;
+  failures?: string[];
+  /** Rows erased, auth identity survived — the account still exists. */
+  partial?: boolean;
+  /** The deployment cannot delete accounts at all (no service-role key). */
+  unavailable?: boolean;
+  /** Server-defined reason code (e.g. DELETE_PERMIT_INVALID). */
+  code?: string;
+}> {
   const token = await getDeleteAuthToken();
   if (!token) {
     return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
   }
-  const data = await authedFetch<{ ok: boolean; error?: string; failures?: string[] }>(
-    '/api/auth/account',
-    'DELETE',
-    token,
-    { deleteToken }
-  );
+  const data = await authedFetch<{
+    ok: boolean;
+    error?: string;
+    code?: string;
+    failures?: string[];
+    partial?: boolean;
+  }>('/api/auth/account', 'DELETE', token, { deleteToken });
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
-  if (data.ok === false) return { ok: false, error: data.error || 'Account deletion failed.' };
+  if (data.ok === false) {
+    // `partial` = the rows were erased but the auth identity survived. The
+    // account still exists, so the caller must NOT sign out and claim success.
+    return {
+      ok: false,
+      partial: data.partial === true,
+      unavailable: data.code === 'DELETE_UNAVAILABLE',
+      code: data.code,
+      error: data.error || 'Account deletion failed.',
+      failures: data.failures,
+    };
+  }
   return { ok: true, failures: data.failures };
 }
 
@@ -3632,6 +3803,8 @@ export interface SignUpInput {
   role?: UserRole;
   accountType?: 'independent' | 'institution';
   targetExam?: ExamType | string;
+  /** Prep track; `[]` = "school / class only" (see UserProfile.enrolledExams). */
+  enrolledExams?: ExamType[];
   standardClass?: string;
   institutionName?: string;
   subject?: SubjectName;
@@ -3639,6 +3812,8 @@ export interface SignUpInput {
   experience?: string;
   designation?: string;
   city?: string;
+  /** The institute-side designation (the six keys) — see `src/lib/designations`. */
+  instituteDesignation?: InstituteDesignation;
 }
 
 /** Auth failure with the UI-relevant flags already parsed out of the message. */
@@ -3694,6 +3869,7 @@ export async function signUpWithEmail(
       role: input.role || 'student',
       accountType: input.accountType || 'independent',
       targetExam: input.targetExam,
+      enrolledExams: input.enrolledExams,
       standardClass: input.standardClass,
       institutionName: input.institutionName,
       subject: input.subject,
@@ -3701,6 +3877,7 @@ export async function signUpWithEmail(
       experience: input.experience,
       designation: input.designation,
       city: input.city,
+      instituteDesignation: input.instituteDesignation,
     });
     if (!res.ok) {
       throw new AuthError(res.error || 'Sign up failed.', {
@@ -3745,6 +3922,7 @@ export async function signUpWithEmail(
         role: input.role,
         account_type: input.accountType,
         target_exam: input.targetExam,
+        enrolled_exams: input.enrolledExams,
         standard_class: input.standardClass,
         institution_name: input.institutionName,
         subject: input.subject,
@@ -3752,6 +3930,9 @@ export async function signUpWithEmail(
         experience: input.experience,
         designation: input.designation,
         city: input.city,
+        // The institute-side designation travels in the user metadata, so the
+        // profile row the browser creates carries it (see metadataProfileExtras).
+        instituteDesignation: input.instituteDesignation,
       },
       // Confirm link comes back to this app's origin, not just the Site URL.
       emailRedirectTo: window.location.origin + '/',
@@ -3779,7 +3960,8 @@ export async function signUpWithEmail(
   // row for an identity that has not been proven. Park the typed identity so
   // the confirmation device can repair a placeholder name (same as signup()).
   if (!data.session || !data.user) {
-    if (input.name) writePendingSignup(cleanEmail, input.name, input.role, input.accountType);
+    if (input.name)
+      writePendingSignup(cleanEmail, input.name, input.role, input.accountType, input.instituteDesignation);
     // PERMANENT FIX, same as signup(): ask OUR server to mail the 6-digit code
     // too. Otherwise this second signup door would still depend on Supabase's
     // rate-limited mailer and its `{{ .Token }}`-less default template — the
@@ -3797,6 +3979,7 @@ export async function signUpWithEmail(
       experience: input.experience,
       designation: input.designation,
       city: input.city,
+      instituteDesignation: input.instituteDesignation,
     });
     return {
       session: null,

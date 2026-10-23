@@ -1,14 +1,5 @@
-import {
-  UserProfile,
-  Test,
-  TestAttempt,
-  ChatChannel,
-  BookmarkItem,
-  DailyGoal,
-  StudentSyllabusProgress,
-  ResourceItem,
-  SyllabusChapter,
-} from '../types';
+import { UserProfile, Test, TestAttempt, ChatChannel, StudentSyllabusProgress, ResourceItem, SyllabusChapter } from '../types';
+import { isSchoolLinked } from './trackRules';
 
 /**
  * Known seed/demo user IDs and emails used solely for local sandbox testing.
@@ -38,6 +29,12 @@ export const DEMO_EMAILS = new Set<string>([
 export function isDemoUser(user?: Partial<UserProfile> | null): boolean {
   if (!user || !user.id) return false;
   if (DEMO_USER_IDS.has(user.id)) return true;
+  // The SERVER-BUILT demo school (`src/lib/demoSchool.ts`) stamps every row
+  // with a `demo_<hex>` prefix so one delete can remove exactly one account's
+  // sandbox. Those personas are demo identities in every sense: their data must
+  // not be write-through-pushed to the real backend, and their profile must not
+  // be cached as "who is signed in on this device".
+  if (user.id.startsWith('demo_')) return true;
   if (user.email && DEMO_EMAILS.has(user.email.toLowerCase().trim())) return true;
   return false;
 }
@@ -197,7 +194,12 @@ export function filterScopedTests(tests: Test[], user: UserProfile): Test[] {
 
     // Role: Student
     if (user.role === 'student') {
-      if (user.accountType === 'institution') {
+      // School side is decided by `institutionId` (trackRules.isSchoolLinked),
+      // NOT by `accountType`: that column is stamped at sign-up and is never
+      // updated when a student joins an institution later, so an independent
+      // sign-up who later linked a school was shown the Classroom Tests menu
+      // and an empty list — every paper filtered out by this very branch.
+      if (isSchoolLinked(user)) {
         const userInstId = user.institutionId;
         // Institutional student: can see tests from their specific institution OR public non-institutional tests
         if (userInstId && t.institutionId === userInstId) return true;
@@ -323,30 +325,6 @@ export function filterScopedChannels(channels: ChatChannel[], user: UserProfile)
 }
 
 /**
- * Scope and filter Bookmarks for the active user.
- */
-export function filterScopedBookmarks(bookmarks: BookmarkItem[], user: UserProfile): BookmarkItem[] {
-  if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return bookmarks.filter((b) => {
-    if (!isDemo && DEMO_USER_IDS.has(b.userId)) return false;
-    return b.userId === user.id;
-  });
-}
-
-/**
- * Scope and filter Daily Goals for the active user.
- */
-export function filterScopedDailyGoals(goals: DailyGoal[], user: UserProfile): DailyGoal[] {
-  if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return goals.filter((g) => {
-    if (!isDemo && DEMO_USER_IDS.has(g.userId)) return false;
-    return g.userId === user.id;
-  });
-}
-
-/**
  * Scope and filter Student Syllabus Records for the active user's organization.
  */
 export function filterScopedSyllabusRecords(
@@ -439,7 +417,10 @@ export function getScopedQueryFilter(collection: string, user: UserProfile): Rec
       if (user.role === 'teacher') {
         return instId ? { institution_id: instId } : { author_id: user.id };
       }
-      if (user.role === 'student' && user.accountType === 'institution' && instId) {
+      if (user.role === 'student' && isSchoolLinked(user) && instId) {
+        // Same school rule as `filterScopedTests` — this used to ask the server
+        // for school papers only when `accountType === 'institution'`, so a
+        // student who joined a school after signing up never received them.
         return { institution_id: instId };
       }
       return undefined;

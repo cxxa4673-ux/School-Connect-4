@@ -24,7 +24,9 @@ describe('per-path budgets', () => {
   it('gives the AI families room and leaves data queries at the default', () => {
     const DEFAULT = 30_000;
     expect(requestTimeoutMsFor('/api/freeai/study', DEFAULT)).toBe(130_000);
-    expect(requestTimeoutMsFor('/api/freeai/image', DEFAULT)).toBe(95_000);
+    // /api/freeai/image was removed with the "More AI tools" cards; its old
+    // 95 s budget must be gone too, so the path falls back to the default.
+    expect(requestTimeoutMsFor('/api/freeai/image', DEFAULT)).toBe(DEFAULT);
     // TTS scales to ~90 s upstream for a 2000-char clip; the client waits 100 s.
     expect(requestTimeoutMsFor('/api/freeai/tts', DEFAULT)).toBe(105_000);
     expect(requestTimeoutMsFor('/api/ai/chat', DEFAULT)).toBe(75_000);
@@ -37,6 +39,24 @@ describe('per-path budgets', () => {
 
   it('ignores the query string when matching', () => {
     expect(requestTimeoutMsFor('/api/freeai/study?x=1', 30_000)).toBe(130_000);
+  });
+
+  /**
+   * "Load demo school" answered "Request took too long. Please try again."
+   *
+   * The seed writes a whole campus (~5,000 rows across 12 tables) and the
+   * default budget is 30 s — a cold serverless start plus a slow database is
+   * enough to cross it, and the button looked broken while the rows were still
+   * landing. The route now gets 55 s, which is under the 60 s `maxDuration` in
+   * vercel.json so the function answers instead of being killed.
+   */
+  it('gives the demo seed/remove a budget inside the function limit', () => {
+    const seed = requestTimeoutMsFor('/api/demo/seed', 30_000);
+    expect(seed).toBe(55_000);
+    expect(requestTimeoutMsFor('/api/demo', 30_000)).toBe(55_000);
+    const vercel = JSON.parse(read('vercel.json'));
+    const limitMs = Number(vercel.functions['api/index.mjs'].maxDuration) * 1000;
+    expect(seed).toBeLessThan(limitMs);
   });
 
   it('every AI client deadline is SHORTER than the server budget above it', () => {

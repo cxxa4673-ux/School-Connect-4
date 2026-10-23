@@ -76,18 +76,19 @@ describe('the URL cannot outrun the role', () => {
     await settle(200);
     expect(document.querySelector('[data-blocked-view]')).toBeNull();
 
-    // Track rules: an independent student (no institution) keeps the exam-prep
-    // track open, and the school's Classroom Tests stay locked with a notice.
+    // Track rules, second half: their OWN views are never refused. This student
+    // is an independent aspirant on JEE Main, so PYQ is theirs; and the Test
+    // Series view now serves the PREP feed to an account with no school, which
+    // is why it must not be locked any more (gating it bounced aspirants off
+    // their own mock list and off every "back to tests" button). "Classroom
+    // Tests" stays a NAVIGATION rule — see trackRules.seesClassroomTests.
     await goToView('pyq' as never);
     await settle(600);
     expect(document.body.textContent).not.toMatch(/stayed locked for your student account/i);
     await goToView('test-series' as never);
-    await settle(400);
-    expect(document.querySelector('[data-blocked-view]')).toBeTruthy();
-    await act(async () => {
-      (document.querySelector('[data-blocked-view]')?.querySelector('button') as HTMLButtonElement).click();
-    });
-    await settle(200);
+    await settle(600);
+    expect(document.querySelector('[data-blocked-view]')).toBeNull();
+    expect(text()).toMatch(/Mock Tests & Series/);
 
     // Their own portal still works afterwards.
     await goToView('history' as never);
@@ -103,7 +104,9 @@ describe('the URL cannot outrun the role', () => {
 
     await goToView('institution-students' as never);
     await settle(1500);
-    expect(text()).toMatch(/Invite a student/i);
+    // The Registrar console calls the action "Enrol a student"; "Invite" is the
+    // older dashboard's label for the same flow and stays accepted here.
+    expect(text()).toMatch(/Enrol a student|Invite a student/i);
     expect(screen.queryByText(/This screen is for/i)).toBeNull();
   }, 180000);
 });

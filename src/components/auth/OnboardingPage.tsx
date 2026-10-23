@@ -2,9 +2,18 @@
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { ExamTrackPicker } from './ExamTrackPicker';
+import './institutionOnboardingSkin.css';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
-import { UserRole, ExamType, SubjectName, Institution } from '../../types';
+import { UserRole, ExamType, SubjectName, Institution, InstituteDesignation } from '../../types';
+import {
+  DEFAULT_INSTITUTE_DESIGNATION,
+  DESIGNATION_OPTIONS,
+  DESIGNATION_HINTS,
+  DESIGNATION_LABELS,
+  designationTeaches,
+  designationTitle,
+} from '../../lib/designations';
 import { validateLinkedId } from '../../lib/validate';
 import { canSelectExam } from '../../lib/trackRules';
 import {
@@ -40,7 +49,21 @@ export const OnboardingPage: React.FC = () => {
   } = useApp();
 
   const [role, setRole] = useState<UserRole>('student');
-  const [targetExam, setTargetExam] = useState<ExamType>('JEE Main');
+  // Prep track is OPTIONAL: '' = "only my school / class", which is what a
+  // student who is not preparing for an entrance exam should be able to say
+  // without being parked on the JEE Main default. See trackRules.enrolledExamsFor.
+  //
+  // It STARTS from the profile, because the wizard rewrites the track when it
+  // finishes: a student who picked NEET UG on the sign-up form and then tapped
+  // through the wizard used to have that choice silently replaced by whatever
+  // this field defaulted to ("JEE Main" before, "no exam" in the first cut of
+  // the prep-track change). Mirroring the profile means tapping through changes
+  // nothing — an explicit "No exam" is a deliberate click.
+  const [targetExam, setTargetExam] = useState<ExamType | ''>(() => {
+    const list = currentUser.enrolledExams;
+    if (Array.isArray(list)) return list[0] ?? '';
+    return currentUser.targetExam ?? '';
+  });
   const [standardClass, setStandardClass] = useState('Class 12');
   // Exam track is for Class 9-12 + Dropper only; younger students never see
   // the target-exam field (trackRules.canSelectExam).
@@ -68,7 +91,15 @@ export const OnboardingPage: React.FC = () => {
   const [instEmail, setInstEmail] = useState('');
   const [instPhone, setInstPhone] = useState('');
   const [instYear, setInstYear] = useState('');
-  const [designation, setDesignation] = useState('Principal');
+  /**
+   * Institute-side role: 'admin' runs the campus, 'teacher' is a founder who
+   * teaches there AND runs it. Google sign-ups reach this wizard without the
+   * sign-up form, so the question is asked here too.
+   *
+   * This ONE control answers "what are you in this institute"; the profile
+   * title follows it (see `designationTitle()`).
+   */
+  const [instituteDesignation, setInstituteDesignation] = useState<InstituteDesignation>(DEFAULT_INSTITUTE_DESIGNATION);
 
   /**
    * Institution contact details. A contact email that is not an email (or a
@@ -176,13 +207,41 @@ export const OnboardingPage: React.FC = () => {
       completeOnboarding({
         role,
         targetExam:
-          role === 'student' ? (examEligible ? targetExam : 'Boards') : undefined,
+          role === 'student'
+            ? examEligible && targetExam
+              ? targetExam
+              : 'Boards'
+            : undefined,
+        // Explicit prep list — an empty list is the school-only answer, and it
+        // is what hides the PYQ Explorer for this student.
+        enrolledExams:
+          role === 'student'
+            ? examEligible && targetExam
+              ? [targetExam]
+              : []
+            : undefined,
         standardClass: role === 'student' ? standardClass : undefined,
         name: name.trim(),
-        subject: role === 'teacher' ? teacherSubject : undefined,
-        qualifications: role === 'teacher' ? teacherQual.trim() : undefined,
-        experience: role === 'teacher' ? teacherExp.trim() : undefined,
-        designation: role === 'institution_admin' ? designation : undefined,
+        // The title follows the role — one question, one answer.
+        designation:
+          role === 'institution_admin' ? designationTitle(instituteDesignation) : undefined,
+        // 'teacher' = a founder: this account runs the campus AND teaches in
+        // it, so it gets the campus console and the teaching desk.
+        instituteDesignation: role === 'institution_admin' ? instituteDesignation : undefined,
+        // A founder's teaching fields are real — the teaching desk needs the
+        // subject to scope the papers they prepare.
+        subject:
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
+            ? teacherSubject
+            : undefined,
+        qualifications:
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
+            ? teacherQual.trim() || undefined
+            : undefined,
+        experience:
+          role === 'teacher' || (role === 'institution_admin' && instituteDesignation === 'teacher')
+            ? teacherExp.trim() || undefined
+            : undefined,
         institution:
           role === 'institution_admin'
             ? {
@@ -261,8 +320,20 @@ export const OnboardingPage: React.FC = () => {
 
   const roleTitle = roleCards.find((r) => r.id === role)?.title || 'Student';
 
+  /*
+   * A school that picks "Institute" sees the Registrar palette from that click
+   * onwards: the wizard is the first screen its admin meets, and the dark shell
+   * was the one piece of the old theme they still had to walk through before
+   * the light console. Every other role keeps the original dark sheet.
+   */
+  const campusSkin = role === 'institution_admin' || currentUser.role === 'institution_admin';
+
   return (
-    <div className="min-h-dvh bg-slate-950 text-slate-100 flex items-center justify-center p-4 font-sans">
+    <div
+      className={`min-h-dvh flex items-center justify-center p-4 font-sans${
+        campusSkin ? ' inst-onboarding-skin' : ' bg-slate-950 text-slate-100'
+      }`}
+    >
       <div className="w-full max-w-lg">
         {/* Header */}
         <div className="text-center mb-6">
@@ -363,9 +434,15 @@ export const OnboardingPage: React.FC = () => {
                     >
                       Target Exam
                     </label>
-                    <ExamTrackPicker id="onboarding-field-2" value={targetExam} onChange={setTargetExam} className={inputCls} />
+                    <ExamTrackPicker
+                      id="onboarding-field-2"
+                      value={targetExam}
+                      onChange={setTargetExam}
+                      allowNone
+                      className={inputCls}
+                    />
                     <p className="mt-1 text-xs text-slate-500">
-                      Exam prep (PYQ) isi exam ke liye khulega.
+                      Exam prep (PYQ) isi exam ke liye khulega. Sirf class padhte ho? &quot;No exam&quot; chuno.
                     </p>
                   </div>
                   )}
@@ -482,6 +559,72 @@ export const OnboardingPage: React.FC = () => {
 
               {role === 'institution_admin' && (
                 <div className="space-y-3">
+                  {/* Which role is this account for inside the institute? The
+                      tuition owner who teaches their own batch picks
+                      "Teacher / Founder" and gets the campus console AND the
+                      teaching desk. */}
+                  <div>
+                    <label className="block text-slate-400 mb-1 text-xs font-semibold">
+                      Your role in this institute
+                    </label>
+                    <select
+                      id="onboarding-field-designation"
+                      aria-label="Your role in this institute"
+                      value={instituteDesignation}
+                      onChange={(e) => setInstituteDesignation(e.target.value as InstituteDesignation)}
+                      className={inputCls}
+                    >
+                      {DESIGNATION_OPTIONS.map((opt) => (
+                        <option key={opt.value} value={opt.value}>
+                          {opt.label}
+                        </option>
+                      ))}
+                    </select>
+                    <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
+                      {DESIGNATION_HINTS[instituteDesignation]}
+                    </p>
+                    {/* One question, one answer: the title on the profile
+                        follows the role picked above. */}
+                    <p className="text-xs leading-relaxed text-slate-400 mt-1.5">
+                      You are signing up as the{' '}
+                      <span
+                        className="font-semibold text-slate-300"
+                        data-designation-title=""
+                      >
+                        {designationTitle(instituteDesignation)}
+                      </span>
+                      . This decides which screens you get — change it above any
+                      time.
+                    </p>
+                  </div>
+                  {/* A founder teaches — the teaching desk needs the subject to
+                      scope the papers they prepare. */}
+                  {designationTeaches(instituteDesignation) && (
+                    <div>
+                      <label
+                        htmlFor="onboarding-field-founder-subject"
+                        className="block text-slate-400 mb-1 text-xs font-semibold"
+                      >
+                        Subject you teach
+                      </label>
+                      <select
+                        id="onboarding-field-founder-subject"
+                        value={teacherSubject}
+                        onChange={(e) =>
+                          setTeacherSubject(e.target.value as SubjectName)
+                        }
+                        className={inputCls}
+                      >
+                        {(
+                          ['Physics', 'Chemistry', 'Mathematics', 'Biology'] as SubjectName[]
+                        ).map((s) => (
+                          <option key={s} value={s}>
+                            {s}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  )}
                   <div>
                     <label
                       htmlFor="onboarding-field-7"
@@ -504,7 +647,7 @@ export const OnboardingPage: React.FC = () => {
                         htmlFor="onboarding-field-8"
                         className="block text-slate-400 mb-1 text-xs font-semibold"
                       >
-                        Type
+                        Institute type
                       </label>
                       <select
                         id="onboarding-field-8"
@@ -585,32 +728,6 @@ export const OnboardingPage: React.FC = () => {
                         className={inputCls}
                       />
                     </div>
-                    <div>
-                      <label
-                        htmlFor="onboarding-field-13"
-                        className="block text-slate-400 mb-1 text-xs font-semibold"
-                      >
-                        Your Designation
-                      </label>
-                      <select
-                        id="onboarding-field-13"
-                        value={designation}
-                        onChange={(e) => setDesignation(e.target.value)}
-                        className={inputCls}
-                      >
-                        {[
-                          'Principal',
-                          'Director',
-                          'Coordinator',
-                          'Administrator',
-                          'Owner',
-                        ].map((d) => (
-                          <option key={d} value={d}>
-                            {d}
-                          </option>
-                        ))}
-                      </select>
-                    </div>
                   </div>
                 </div>
               )}
@@ -631,9 +748,13 @@ export const OnboardingPage: React.FC = () => {
               {role === 'student' && (
                 <>
                   {examEligible && (
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">Target Exam</span>
-                    <span className="text-white">{targetExam}</span>
+                  <div className="flex justify-between gap-4">
+                    <span className="text-slate-400 shrink-0">Target Exam</span>
+                    {/* `''` is a real answer ("no exam"), so the review step has
+                        to SAY so instead of printing an empty cell. */}
+                    <span className="text-white text-right">
+                      {targetExam || 'No exam — school / class only'}
+                    </span>
                   </div>
                   )}
                   <div className="flex justify-between">
@@ -670,10 +791,22 @@ export const OnboardingPage: React.FC = () => {
                 </>
               )}
               {role === 'institution_admin' && (
-                <div className="flex justify-between">
-                  <span className="text-slate-400">Institution</span>
-                  <span className="text-white">{instName || '—'}</span>
-                </div>
+                <>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">Institution</span>
+                    <span className="text-white">{instName || '—'}</span>
+                  </div>
+                  {/* The role they picked decides which portal opens — so the
+                      review screen has to show it. */}
+                  <div className="flex justify-between gap-3">
+                    <span className="text-slate-400">Your role</span>
+                    <span className="text-white text-right">
+                      {designationTeaches(instituteDesignation)
+                        ? `${DESIGNATION_LABELS[instituteDesignation]} — you teach here and run it`
+                        : `${DESIGNATION_LABELS[instituteDesignation]} — you run the campus`}
+                    </span>
+                  </div>
+                </>
               )}
               {/* NH8 (+NM4 bonus): the typed child ID is reviewable here before
                   finish — previously it never appeared on this screen, so a

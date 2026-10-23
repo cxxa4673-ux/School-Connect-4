@@ -96,15 +96,6 @@ export function checkLocalCode(
   return { ok: true };
 }
 
-/** Drop a pending code without validating it (e.g. after the flow completed). */
-export function clearLocalCode(key: string): void {
-  const map = readStore();
-  if (key in map) {
-    delete map[key];
-    writeStore(map);
-  }
-}
-
 /**
  * Drop EVERY pending code (account deletion). A departing account must not
  * leave a live confirmation/linking code behind that a later session on the

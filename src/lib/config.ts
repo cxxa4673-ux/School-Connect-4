@@ -342,10 +342,6 @@ export const getFirebaseProjectId = (): string =>
  */
 export const getFirebaseAuthDomain = (): string => readEnv('VITE_FIREBASE_AUTH_DOMAIN');
 
-/** Supabase storage bucket name for uploads (default 'uploads'). */
-export const getStorageBucket = (): string =>
-  readEnv('VITE_SUPABASE_STORAGE_BUCKET') || 'uploads';
-
 /**
  * Storage mode for the data layer.
  *   - 'supabase' : real backend is active (localStorage is only an offline cache).

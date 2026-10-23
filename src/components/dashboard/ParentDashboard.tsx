@@ -17,8 +17,12 @@ import { motion } from 'motion/react';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { isDemoUser } from '../../lib/userScope';
+import { currentDemoSchool } from '../../lib/demoLocalStore';
+import { appToday } from '../../lib/appDate';
+import { buildDemoProgressReport } from '../../lib/demoParentReport';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { LearnerCampusCard } from './LearnerCampusCard';
 import { Chip } from '../ui/Chip';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
@@ -100,6 +104,25 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   }, [roster]);
   const linkedId = activeChildId || currentUser.linkedChildIds?.[0] || null;
 
+  /**
+   * The demo school's student names, by School-Connect ID.
+   *
+   * A demo persona's children exist only inside the demo school: no accepted
+   * link request names them and no on-device account row does either, so the
+   * dashboard printed the raw `SC-STU-…` code for every child. The roster in
+   * the demo school IS the source of truth here.
+   */
+  const demoChildNames = useMemo(() => {
+    const map = new Map<string, string>();
+    if (!isDemoUser(currentUser)) return map;
+    for (const profile of currentDemoSchool()?.profiles || []) {
+      if (profile.role === 'student' && profile.schoolConnectId) {
+        map.set(profile.schoolConnectId.toUpperCase(), profile.name);
+      }
+    }
+    return map;
+  }, [currentUser.id, currentUser.email]);
+
   /** Accepted sent-entries carry the server-stamped child name (H17). */
   const nameForChild = (code: string): string => {
     const fromLink = (currentUser.sentChildRequests || []).find(
@@ -108,6 +131,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         ((r.studentSchoolConnectId || r.childId || '').trim().toUpperCase() === code)
     )?.childName;
     if (fromLink) return fromLink;
+    if (demoChildNames.has(code)) return demoChildNames.get(code) as string;
+    // A scorecard carries its author's name — a linked child who has sat a test
+    // is named even when nothing else on this device knows them.
+    const fromAttempt = (testAttempts || []).find(
+      (a) => (a.userSchoolConnectId || '').trim().toUpperCase() === code
+    )?.userName;
+    if (fromAttempt) return fromAttempt;
     if (code === currentUser.linkedChildIds?.[0]) return childDisplayName;
     return code;
   };
@@ -139,10 +169,17 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       return all.filter((a) => !a.userSchoolConnectId);
     }
     const localAttempts = childMirror[linkedId]?.testAttempts || [];
-    // The four development personas are one connected school story. Their
-    // shared seed lives in mockData.ts rather than the local account registry,
-    // so the parent preview mirrors the linked demo student's seeded rows.
-    if (localAttempts.length === 0 && import.meta.env.DEV && isDemoUser(currentUser)) {
+    /**
+     * A DEMO parent reads the demo CHILD's scorecards.
+     *
+     * The device mirror is empty for a persona (the child never signed in on
+     * this device), and the old fallback was gated on `import.meta.env.DEV` —
+     * so in the deployed build the parent lens said "no test results yet" while
+     * the demo student it is linked to had a dozen attempts. The demo school's
+     * attempts arrive in `testAttempts` already (AppContext hydrates them), and
+     * every row carries the author's SC-ID, which is exactly the link.
+     */
+    if (localAttempts.length === 0 && isDemoUser(currentUser)) {
       return (testAttempts || []).filter(
         (a) => (a.userSchoolConnectId || '').trim().toUpperCase() === linkedId
       );
@@ -158,7 +195,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       return rec?.chapters || [];
     }
     const localSyllabus = childMirror[linkedId]?.syllabus || [];
-    if (localSyllabus.length === 0 && import.meta.env.DEV && isDemoUser(currentUser)) {
+    if (localSyllabus.length === 0 && isDemoUser(currentUser)) {
       const seeded = (studentSyllabusRecords || []).find(
         (r) => (r.schoolConnectId || '').trim().toUpperCase() === linkedId
       );
@@ -178,6 +215,24 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const avgAccuracy = attempts.length
     ? Math.round(attempts.reduce((s, a) => s + (a.accuracy || 0), 0) / attempts.length)
     : 0;
+  /**
+   * The CHILD's exam, read off the child's OWN scorecards.
+   *
+   * The progress report used to print `currentUser.targetExam` — the PARENT's
+   * profile field, which every parent account carries as a leftover sign-up
+   * default ("JEE Main"). So a parent of a Class 8 school student could export a
+   * report crediting their child with a JEE Main target. The parent's profile
+   * has no idea what the child studies; their attempts do. No attempts → no
+   * label, and the report simply omits the row.
+   */
+  const childExamLabel = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const a of attempts) {
+      const label = (a.targetExam || '').trim();
+      if (label) counts.set(label, (counts.get(label) ?? 0) + 1);
+    }
+    return [...counts.entries()].sort((x, y) => y[1] - x[1])[0]?.[0] || '';
+  }, [attempts]);
 
   const [isLinking, setIsLinking] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -298,7 +353,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   }, [childSyllabus, attempts]);
 
   const buildPdfInput = (): ProgressReportInput => ({
-    targetExam: currentUser.targetExam,
+    targetExam: childExamLabel || undefined,
     totalTests: attempts.length,
     avgScore: attempts.length ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length) : 0,
     avgAccuracy,
@@ -310,6 +365,29 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     activeDays: shareStats.activeDays,
   });
 
+  /**
+   * Demo mode has no server session, so `/api/ai/progress-report` can only
+   * answer 401 — the Reports tab was a dead end for the one role that demos it.
+   * Build the same data-derived report on-device instead; it is tagged
+   * `source: 'local'` so nobody reads it as model output.
+   */
+  const demoReport = () =>
+    buildDemoProgressReport({
+      studentName: childName,
+      attempts,
+      syllabus: childSyllabus,
+      today: appToday(),
+    });
+
+  // A demo parent lands on Reports with the report already written from the
+  // child's real rows, rather than an empty card telling them to press a button.
+  useEffect(() => {
+    if (!isDemoUser(currentUser) || !linkedId) return;
+    setAiReport(demoReport());
+    // `demoReport` closes over the same values its dependencies name.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [currentUser.id, currentUser.email, linkedId, attempts.length, childSyllabus.length]);
+
   const generateAIProgressGuard = async () => {
     // Keep the result visible even when the parent launches this from another
     // section; the previous action could finish off-screen and look unwired.
@@ -318,6 +396,11 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     // PARENT's own syllabus under the child's name (C3).
     if (!linkedId) {
       setReportError('Link your child first — there is no student data to analyse yet.');
+      return;
+    }
+    if (isDemoUser(currentUser)) {
+      setReportError(null);
+      setAiReport(demoReport());
       return;
     }
     setIsGeneratingReport(true);
@@ -606,6 +689,17 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
               <h2 id="parent-overview-heading" className="mt-0.5 break-words text-lg font-black text-white">Child Live Overview</h2>
               <p className="mt-0.5 text-xs text-slate-400">A truthful snapshot from {childName === 'No child linked yet' ? 'your linked student' : childName}’s recorded activity.</p>
+              {/* Which track the numbers come from. Without this the parent read
+                  "Test accuracy" without knowing whether those were school
+                  papers or entrance-exam mocks — and the exam label on the
+                  report used to be the PARENT's own profile default. */}
+              {linkedId && (
+                <p className="mt-0.5 text-xs text-slate-400">
+                  {childExamLabel
+                    ? <>Track from {childName}’s own scorecards: <strong className="font-semibold text-slate-200">{childExamLabel}</strong></>
+                    : <>No scorecard yet, so no exam track can be claimed for {childName}.</>}
+                </p>
+              )}
             </div>
             {linkedId && <span className="text-xs text-slate-500">{isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}</span>}
           </div>
@@ -820,6 +914,16 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       )}
 
       {(activeTab === 'tests' || activeTab === 'overview') && (
+        /*
+         * OVERVIEW LAYOUT — the scorecards own the main column and "Meri class"
+         * closes it; the notification settings become the right rail, exactly
+         * like the student dashboard's right column. The school record used to
+         * sit ABOVE the overview stats, full width, which pushed the child's
+         * actual numbers below the fold; and the notification panel used to sit
+         * full width under everything, where it looked like a footer.
+         */
+        <div className={activeTab === 'overview' ? 'grid min-w-0 grid-cols-1 items-start gap-4 lg:grid-cols-3' : 'min-w-0'}>
+        <div className={activeTab === 'overview' ? 'min-w-0 space-y-4 lg:col-span-2' : 'min-w-0'}>
         <section className="min-w-0 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:p-5">
           <div className="mb-4 flex min-w-0 flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="min-w-0">
@@ -928,13 +1032,26 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
             </>
           )}
         </section>
-      )}
 
-      {/* NH3: parent-mirror events (test scores, link updates, child doubts)
-          honour quiet-hours, but until now a parent had no path to the
-          browser-permission button, quiet-hours editor, or Test alert — the
-          panel only existed on the student dashboard. */}
-      {activeTab === 'overview' && <NotificationSettings />}
+        {/* The child's own school record — attendance, today's periods,
+            homework. Placed under Recent CBT scorecards (not above the
+            overview) so the page opens with the child's numbers and the
+            day-to-day school record follows them. */}
+        {activeTab === 'overview' && <LearnerCampusCard childId={linkedId || undefined} />}
+        </div>
+
+        {/* NH3: parent-mirror events (test scores, link updates, child doubts)
+            honour quiet-hours, but until now a parent had no path to the
+            browser-permission button, quiet-hours editor, or Test alert — the
+            panel only existed on the student dashboard. Right rail on the
+            overview tab, the same position the student dashboard gives it. */}
+        {activeTab === 'overview' && (
+          <aside className="min-w-0" aria-label="Notification settings">
+            <NotificationSettings />
+          </aside>
+        )}
+        </div>
+      )}
     </div>
     </PageLoadFade>
   );

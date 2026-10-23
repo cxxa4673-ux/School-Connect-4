@@ -1,3 +1,24 @@
+import {
+  clearDemoSession,
+  planRealProfileAdoption,
+  platformAdminAccountFor,
+  readDemoSession,
+  writeDemoSession,
+  type DemoLens,
+} from '../lib/demoSession';
+import {
+  fetchDemoStatus,
+  removeDemoSchool as removeDemoSchoolApi,
+  type DemoDatasetSummary,
+} from '../services/demoSchoolService';
+import {
+  clearDemoStore,
+  currentDemoSchool,
+  demoAppData,
+  demoStoreLoaded,
+  ensureDemoStore,
+  syncDemoAppData,
+} from '../lib/demoLocalStore';
 import { logger } from '../lib/logger';
 import { PreparationProvider } from './PreparationContext';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
@@ -27,6 +48,8 @@ import {
   EnrolledStudent,
   EnrolledTeacher,
   ParentRelationship,
+  InstituteDesignation,
+  Batch,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -55,22 +78,34 @@ import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platf
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { moveStudentOnServer, unenrollStudentOnServer } from '../services/institutionService';
+import { hasCampusCap, designationOf, canSelfChangeDesignation } from '../lib/designations';
+import { batchBelongsToTeacher } from '../lib/batchOwnership';
+import { facultyCountWithOwner } from '../lib/faculty';
+import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer, linkFacultyOnServer, unlinkFacultyOnServer, fetchMyBatchesOnServer, changeDesignationOnServer } from '../services/institutionService';
 import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
 import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, MAX_EXAM_NAME_LENGTH, catalogEntryId, mergeCatalogWithDefaults, normalizeExamName } from '../lib/examCatalog';
+import { startRefusalFor } from '../lib/testListAudience';
 import {
-  canAccessView,
   isViewAllowedForRole,
+  isViewAllowedForUser,
   ROLE_HOME,
   VIEW_ROLES,
   syncViewToUrl,
   viewFromUrl,
 } from '../lib/viewRoute';
-import { trackViewAllowed, effectiveExamFor } from '../lib/trackRules';
+import {
+  trackViewAllowed,
+  effectiveExamFor,
+  canSelectExam,
+  enrolledExamsFor,
+  hasExamTrack,
+  isSchoolLinked,
+} from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
+import { copyOnWriteChapter } from '../lib/syllabusMapping';
 import {
   isDemoUser,
   isDemoRecord,
@@ -87,6 +122,9 @@ import {
 import { dropRetiredRecords } from '../lib/retiredContent';
 import { deriveAvailableExams } from '../lib/examCatalog';
 import { hydrateSyllabusChapter, mergePublishedSyllabus } from '../lib/syllabusHydration';
+import { canManageQuestion, scopeQuestion } from '../lib/questionScope';
+import { applyGrades } from '../lib/grading';
+import { authorizedFetch } from '../services/serverAuth';
 import { UpsertResult } from '../services/dataService';
 import { mergeRemoteMessages } from '../lib/chatMerge';
 import { chatPollIntervalMs, chatRealtimeHealth, type ChatStreamStatus } from '../lib/chatPolling';
@@ -95,7 +133,7 @@ import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
 import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub } from '../services/pyqBank';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRow, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -199,6 +237,8 @@ export type AppView =
   | 'institution-students'
   | 'institution-faculty'
   | 'institution-tests'
+  | 'institution-attendance'
+  | 'institution-timetable'
   | 'institution-settings'
   | 'institution-public-profile'
   | 'institution-join-requests'
@@ -243,6 +283,29 @@ export type DeleteVerification =
 export interface CatalogMutationResult {
   ok: boolean;
   message: string;
+}
+
+/**
+ * What the UI knows about the demo school.
+ *
+ * `identity` tags the verdict with the account it was computed for, exactly
+ * like `platformAdminStatus` — a stale "yes" from the previous login must never
+ * light up the button for the next one.
+ */
+export interface DemoUiState {
+  canUseDemo: boolean;
+  dataset: DemoDatasetSummary | null;
+  /** Migration 20261023120000 has not been run on this deployment. */
+  migrationMissing: boolean;
+  activeLens: DemoLens | null;
+  loading: boolean;
+  error: string;
+  /** "8/14 · attendance" while the step chain runs. Empty when idle. */
+  progress: string;
+  /** The person who owns the demo (the REAL account, never a persona). */
+  ownerId: string;
+  /** Their email — the identity the platform-admin verdict belongs to. */
+  ownerEmail: string;
 }
 
 interface AppContextType {
@@ -291,6 +354,25 @@ interface AppContextType {
   /** Local-only visual preview switch; never authorizes a server action. */
   platformAdminPreview: boolean;
   /**
+   * THE DEMO SCHOOL.
+   *
+   * `canUseDemo` and `dataset` are the server's verdicts, mirrored. `activeLens`
+   * is the persona the UI is currently wearing — the server receives it as
+   * `X-Demo-Lens` on every API call and re-verifies it there, so this flag is
+   * presentation state, never permission.
+   */
+  demo: DemoUiState;
+  /** Load (or rebuild) the demo school and enter it. */
+  loadDemoSchool: () => Promise<{ ok: boolean; message?: string }>;
+  /** Remove every demo row for this account and step back out of it. */
+  removeDemoSchool: () => Promise<{ ok: boolean; message?: string }>;
+  /** Wear a different persona of the SAME demo school. */
+  switchDemoLens: (lens: DemoLens) => Promise<{ ok: boolean; message?: string }>;
+  /** Step back into the real account, leaving the demo loaded. */
+  exitDemoLens: () => void;
+  /** Re-read the server's demo status (after sign-in, or after a failure). */
+  refreshDemoStatus: () => Promise<void>;
+  /**
    * True while a signed-in shell has no Supabase session behind it, i.e. the
    * repair attempts have not succeeded yet. The UI says so honestly instead of
    * letting every server-backed feature fail with a mystery error.
@@ -310,12 +392,20 @@ interface AppContextType {
   completeOnboarding: (data: {
     role: UserRole;
     targetExam?: ExamType;
+    /**
+     * Prep track chosen in the wizard — an EMPTY list is the legitimate
+     * "not preparing for any exam" answer (school/class only); `undefined`
+     * leaves whatever the profile already had.
+     */
+    enrolledExams?: ExamType[];
     standardClass?: string;
     name?: string;
     subject?: SubjectName;
     qualifications?: string;
     experience?: string;
     designation?: string;
+    /** Institute-side role: 'teacher' = a founder who teaches AND runs it. */
+    instituteDesignation?: InstituteDesignation;
     /** Parent onboarding: how they are related to the child (M7). */
     relationship?: ParentRelationship;
     institution?: {
@@ -337,13 +427,39 @@ interface AppContextType {
 
   // Exam Target
   currentExam: ExamType;
+  /**
+   * VIEW switch only — changes which exam's screens this session renders, and
+   * NOTHING on the profile. Picking an exam to look at it never enrols the
+   * student in it (see `enrollExam` for the explicit "add this exam" action).
+   */
   setCurrentExam: (exam: ExamType) => void;
+  /**
+   * Adds an exam to the prep track (`enrolledExams`) and switches the view to
+   * it — the navbar's "Add another exam" and nothing else. An exam already on
+   * the track keeps its place; a new one joins the list instead of replacing it.
+   */
+  enrollExam: (exam: ExamType) => void;
   /** Class/exam profile edit that keeps the working exam consistent with the class. */
   updateStudentTrack: (updates: Partial<UserProfile>) => void;
 
   // Institutions & Relationships
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
+  /** The batches THIS account teaches (owner or faculty member). */
+  myBatches: Batch[];
+  /** The students sitting in those batches. */
+  myBatchStudents: EnrolledStudent[];
+  /**
+   * The Independent Teacher upgrade: turn this teacher account into the
+   * institute they run (campus console + teaching desk). See
+   * `src/lib/designations.ts`.
+   */
+  becomeInstituteFounder: (payload: {
+    name: string;
+    type: Institution['type'];
+    city?: string;
+    establishedYear?: number;
+  }) => Promise<{ ok: boolean; message: string }>;
   sendChildLinkRequest: (schoolConnectId: string) => Promise<{ ok: boolean; message: string }>;
   acceptChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
   rejectChildLinkRequest: (requestId: string) => Promise<{ ok: boolean; message: string }>;
@@ -379,7 +495,9 @@ interface AppContextType {
   addStudentToInstitution: (studentId: string, batchId: string) => Promise<{ ok: boolean; message: string }>;
   addTeacherToInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
   /** Inverse of `addTeacherToInstitution` — removes a roster row. */
-  removeTeacherFromInstitution: (teacherId: string) => { ok: boolean; message: string };
+  removeTeacherFromInstitution: (teacherId: string) => Promise<{ ok: boolean; message: string }>;
+  /** Change THIS account's institute designation (server-guarded). */
+  changeInstituteDesignation: (next: InstituteDesignation) => Promise<{ ok: boolean; message: string }>;
   /** Inverse of `addStudentToInstitution` — unenrol a student from a batch. */
   removeStudentFromInstitution: (studentId: string) => { ok: boolean; message: string };
   /** Move an enrolled student to another batch of this institution. */
@@ -488,6 +606,41 @@ interface AppContextType {
   // Content creation (teacher / institution)
   createTest: (test: Test) => void;
   deleteTest: (testId: string) => void;
+  /**
+   * Copy a paper into a fresh DRAFT owned by the caller.
+   *
+   * The only way to change a published paper: a live paper already has
+   * recorded attempts scored against its questions, marks and duration, so
+   * editing it would silently rewrite the meaning of results students
+   * already received. "Duplicate & edit" moves the change to a copy and
+   * leaves the original — and its history — untouched.
+   */
+  duplicateTest: (testId: string) => Test | null;
+  /**
+   * Confirm marks for the written answers in one attempt (grading queue).
+   *
+   * Only the paper's author (or an institution admin) may grade it, and only
+   * questions that are actually `pending` are touched. Returns the updated
+   * attempt, or null when the caller is not allowed / nothing was pending.
+   * The AI suggestion is never written here — `grades` is the teacher's number.
+   */
+  gradeAttempt: (
+    attemptId: string,
+    grades: Record<string, number>,
+  ) => Promise<TestAttempt | null>;
+  /**
+   * Point every question carrying `fromChapter` at a canonical syllabus row.
+   *
+   * The mapping report confirms one free-text chapter at a time; this writes
+   * the id AND the official display name, so the coverage counts and the
+   * picker's chips agree from then on. Returns how many rows changed.
+   */
+  mapQuestionChapter: (fromChapter: string, target: {
+    id: string;
+    name: string;
+    subject?: Question['subject'];
+    standardClass?: string;
+  }) => number;
   /**
    * FIX(T-003): edit a test the current user owns.
    *
@@ -855,6 +1008,51 @@ function hashCode(str: string): number {
   return h;
 }
 
+/**
+ * Remember that this account was allowed the demo.
+ *
+ * The permission is the server's, but the demo data is local now, so a dead
+ * database must not hide a feature that works. Stored per account, cleared by
+ * "Remove".
+ */
+const DEMO_ALLOWED_BASE = 'sc_demo_allowed_';
+
+/**
+ * One key PER ACCOUNT (`sc_demo_allowed_<uid>`), never a shared one.
+ *
+ * A single device-wide key holding `{ ownerId }` would be account data in
+ * a device-wide slot — the exact mistake the browser-key policy test exists to
+ * catch (a shared lab machine would carry one visitor's verdict to the next).
+ */
+const demoAllowedKey = (ownerId: string): string => `${DEMO_ALLOWED_BASE}${ownerId}`;
+
+function readDemoAllowed(ownerId: string): boolean {
+  if (!ownerId) return false;
+  try {
+    return localStorage.getItem(demoAllowedKey(ownerId)) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function rememberDemoAllowed(ownerId: string): void {
+  if (!ownerId) return;
+  try {
+    localStorage.setItem(demoAllowedKey(ownerId), '1');
+  } catch {
+    /* storage disabled — the server verdict still applies */
+  }
+}
+
+function forgetDemoAllowed(ownerId?: string): void {
+  try {
+    if (!ownerId) return;
+    localStorage.removeItem(demoAllowedKey(ownerId));
+  } catch {
+    /* nothing to clear */
+  }
+}
+
 export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   // Local persistence helpers
   const loadLocal = <T,>(key: string, fallback: T): T => {
@@ -952,11 +1150,94 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isSessionDegraded, setIsSessionDegraded] = useState(false);
 
   /**
+   * THE DEMO STATE (declared up here so the platform-admin verdict below can be
+   * keyed to the OWNER of the demo rather than to the persona being worn).
+   */
+  const [demo, setDemo] = useState<DemoUiState>({
+    canUseDemo: false,
+    dataset: null,
+    migrationMissing: false,
+    activeLens: null,
+    loading: false,
+    error: '',
+    progress: '',
+    ownerId: '',
+    ownerEmail: '',
+  });
+
+  /** The profile to restore when the lens ends. Null while no lens is active. */
+  const realProfileRef = useRef<UserProfile | null>(null);
+  /**
+   * The signed-in account, always current.
+   *
+   * `removeDemoSchool` has an empty dependency list (it must stay stable for the
+   * sidebar), so reading `currentUser` directly would capture whatever the FIRST
+   * render saw — a boot profile that may be null, or a demo persona. That is how
+   * a per-account key ends up cleared for the wrong account.
+   */
+  const realUserIdRef = useRef<string>('');
+  /** Read by async callbacks that must not close over a stale lens. */
+  const demoLensRef = useRef<DemoLens | null>(null);
+  demoLensRef.current = demo.activeLens;
+  /**
+   * WHICH DEMO SCHOOL IS ALREADY ON SCREEN (by owner id).
+   *
+   * The bootstrap effect below re-hydrates every collection when the identity
+   * changes — that is right for a real account switch and wrong for a lens
+   * switch inside one demo. Switching Principal → Teacher → Principal changes
+   * `currentUser.id` (personas have their own ids), so the effect ran again and
+   * re-seeded the app from `demoAppData()` — the pristine generated school —
+   * throwing away the batch/paper/register the visitor had just created. That
+   * is the "tab change karta hoon to data reset ho jaata hai" report.
+   *
+   * The school's data is the same for all four lenses, so one hydration per
+   * owner is enough; a new owner (or a rebuilt school) clears this.
+   */
+  const demoHydratedRef = useRef<string | null>(null);
+  /**
+   * Which render committed the last demo seed.
+   *
+   * The seed effect calls `setInstitution(...)` etc., but this same commit's
+   * OTHER effects still read the state from BEFORE those setters ran — which,
+   * at boot, is the real account's placeholder (`Independent Candidate`, Apex in
+   * the dev seed). A write-through effect that runs in that commit would copy
+   * the placeholder into the demo store and call it the visitor's work. Tagging
+   * the commit lets the mirror step skip exactly that one pass (StrictMode's
+   * double-invoke included: both calls share the same render).
+   */
+  const renderTickRef = useRef(0);
+  renderTickRef.current += 1;
+  const demoSeedTickRef = useRef(-1);
+  /**
+   * The first mirror after a seed ADOPTS the seed instead of journalling it.
+   *
+   * Seeding runs the app's own transforms over the generated rows
+   * (`dropRetiredRecords`, `normalizeInstitution`), which allocate fresh arrays;
+   * a plain reference comparison would call those "edits" and write ~600 KB of
+   * untouched demo data into the journal. Only real changes after that are
+   * recorded, which keeps the journal in the tens of kilobytes.
+   */
+  const demoAdoptRef = useRef(false);
+  /** The profile on screen right now (persona or real), for async guards. */
+  const currentUserRef = useRef<UserProfile | null>(null);
+  currentUserRef.current = currentUser;
+
+  /**
    * The server's admin verdict is tagged with the exact signed-in identity that
    * was checked. If accounts switch, the previous account's UI capability is
    * not reused while the next status request is pending.
+   *
+   * Inside a demo lens `currentUser` is a PERSONA, but the console is the real
+   * account's capability — and the server agrees: `/api/platform-admin/*` is
+   * exempt from the lens. So the verdict is keyed to the owner while a lens is
+   * active, and to the signed-in account otherwise.
    */
-  const platformAdminIdentity = `${currentUser?.id || ''}:${(currentUser?.email || '').trim().toLowerCase()}`;
+  const platformAdminAccount = platformAdminAccountFor(currentUser, {
+    activeLens: demo.activeLens,
+    ownerId: demo.ownerId,
+    ownerEmail: demo.ownerEmail,
+  });
+  const platformAdminIdentity = `${platformAdminAccount.id}:${platformAdminAccount.email.trim().toLowerCase()}`;
   const [platformAdminStatus, setPlatformAdminStatus] = useState<{ identity: string; isAdmin: boolean }>({
     identity: '',
     isAdmin: false,
@@ -966,6 +1247,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     platformAdminStatus.identity === platformAdminIdentity &&
     platformAdminStatus.isAdmin
   );
+
 
   // Explicit local-only demo mode lets signed-in preview visitors inspect the
   // Admin shell. Production builds cannot enable it, and this flag never
@@ -1007,7 +1289,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const setCurrentView = React.useCallback(
     (view: AppView) => {
       const role = currentUser.role;
-      if (isViewAllowedForRole(view, role) && trackViewAllowed(view, currentUser)) {
+      // The USER-aware rule: a founder (an admin who also teaches) may open the
+      // teaching desk on top of the campus console. A plain admin still cannot
+      // — the role map is unchanged, the founder flag only adds the teaching
+      // screens for that one account. See `isViewAllowedForUser`.
+      if (isViewAllowedForUser(currentUser, view) && trackViewAllowed(view, currentUser)) {
         setCurrentViewState(view);
         // A legitimate navigation is exactly when the refusal notice has done
         // its job. (Clearing it from the correction effect instead would wipe it
@@ -1026,8 +1312,488 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setBlockedView(view);
       syncViewToUrl(home, { replace: true });
     },
-    [currentUser.role]
+    // The whole profile is a dependency on purpose: the founder flag lives on
+    // it, so a profile that gains (or loses) the flag must re-bind this guard
+    // — otherwise the teaching desk would stay closed (or open) until a reload.
+    [currentUser]
   );
+  /* ---------------------------------------------------------------------- */
+  /* Demo school                                                             */
+  /* ---------------------------------------------------------------------- */
+
+  /**
+   * The demo is an ACCOUNT-WIDE sandbox, not a mode of the session:
+   *  - the server decides whether this account may have one (`canUseDemo`),
+   *  - the lens decides which persona the screens show,
+   *  - `realProfileRef` is who to give the app back to when the lens ends.
+   *
+   * Nothing here grants access. If `canUseDemo` is false the button is hidden
+   * AND `/api/demo/seed` answers 403 — a hidden button is not the security
+   * boundary, the server is.
+   */
+
+  /** The persona row → the shape every screen already reads. */
+  const personaToProfile = (persona: {
+    id: string;
+    name: string;
+    email: string;
+    role: string;
+    schoolConnectId: string;
+    avatar?: string;
+    targetExam?: string;
+    standardClass?: string;
+    institutionId: string;
+    institutionName: string;
+    linkedChildIds?: string[];
+    instituteDesignation?: string;
+    notificationPrefs?: Record<string, boolean>;
+  }): UserProfile =>
+    ({
+      id: persona.id,
+      name: persona.name,
+      email: persona.email,
+      role: persona.role as UserRole,
+      accountType: 'institution',
+      schoolConnectId: persona.schoolConnectId,
+      avatar: persona.avatar || '',
+      targetExam: (persona.targetExam || undefined) as ExamType | undefined,
+      standardClass: persona.standardClass || undefined,
+      institutionId: persona.institutionId,
+      institutionName: persona.institutionName,
+      linkedChildIds: persona.linkedChildIds || [],
+      instituteDesignation: (persona.instituteDesignation || undefined) as InstituteDesignation | undefined,
+      notificationPrefs: persona.notificationPrefs || undefined,
+    }) as UserProfile;
+
+  /**
+   * Is a DEMO persona the profile on screen?
+   *
+   * Hydration runs asynchronously and often finishes AFTER a lens was entered
+   * (a token refresh, a retried profile read, the local session restore). Every
+   * one of those paths ends in `setCurrentUser(realProfile)`, which silently
+   * replaced the persona with the owner's account while the demo strip still
+   * claimed "Principal". The visible result was a reload inside the demo that
+   * dumped the visitor on their own student dashboard. Those setters ask this
+   * first and leave a persona alone.
+   */
+  const demoPersonaOnScreen = (): boolean =>
+    Boolean(demoLensRef.current) || isDemoUser(currentUserRef.current);
+
+  const demoHomeFor = (lens: DemoLens): AppView =>
+    lens === 'admin' ? 'institution-portal' : lens === 'teacher' ? 'teacher-portal' : lens === 'parent' ? 'parent-mirror' : 'dashboard';
+
+  /**
+   * Wear a lens. `ownerId` is the REAL account id, captured before the swap —
+   * the demo session is stored against it so it can never follow a different
+   * login into their screens.
+   */
+  const enterDemoLens = useCallback(
+    async (lens: DemoLens, ownerId: string, ownerEmail: string): Promise<{ ok: boolean; message?: string }> => {
+      /**
+       * LOCAL. The persona comes from `demoLocalStore`, which built the whole
+       * school in this browser — no fetch, no 409, no database. That is what
+       * finally ended "koi bhi profile par click kar raha hoon, kuch nahi ho
+       * raha": there is no server answer left to be missing.
+       */
+      const school = demoStoreLoaded(ownerId) ? currentDemoSchool(ownerId) : ensureDemoStore(ownerId);
+      const persona = school?.personas?.[lens];
+      if (!persona) {
+        setDemo((prev) => ({
+          ...prev,
+          activeLens: null,
+          error: 'The demo school is not loaded in this browser. Tap Load demo school.',
+        }));
+        return { ok: false, message: 'The demo school is not loaded here.' };
+      }
+      const profile = personaToProfile(persona);
+      // Optimistic refs: hydration that lands in the same tick must already see
+      // that a persona is on screen.
+      demoLensRef.current = lens;
+      currentUserRef.current = profile;
+      setCurrentUser((previous) => {
+        if (!realProfileRef.current) realProfileRef.current = previous;
+        return profile;
+      });
+      writeDemoSession({
+        lens,
+        ownerId,
+        institutionCode: persona.institutionId,
+        schoolName: persona.institutionName,
+        personaId: persona.id,
+      });
+      setDemo((prev) => ({
+        ...prev,
+        activeLens: lens,
+        ownerId,
+        ownerEmail,
+        error: '',
+        progress: '',
+        // A restored lens (page reload) never went through `loadDemoSchool`, so
+        // it had no dataset — and the card, which needs one, disappeared. Paint
+        // the same summary the Load path paints.
+        canUseDemo: true,
+        dataset: prev.dataset || {
+          id: school?.datasetId || '',
+          institutionCode: school?.institutionCode || '',
+          schoolName: school?.schoolName || 'Demo school',
+          counts: school?.counts || {},
+          stages: {},
+          ready: true,
+          failures: [],
+          createdAt: new Date().toISOString(),
+        },
+      }));
+      /**
+       * Navigate on the NEXT task, not in this commit.
+       *
+       * The role guard runs as an effect of the same render and still sees the
+       * PROFILE FROM BEFORE the swap (React committed `setCurrentUser` and
+       * `setCurrentView` together). `teacher-portal` is not a student's screen,
+       * so the guard bounced the new persona straight back to `dashboard` — and
+       * a teacher cannot open a student dashboard, so the visitor landed on a
+       * "that screen stayed locked" notice every time they switched lens.
+       * By the next task the persona is the current user and its own home is
+       * allowed, so the switch lands where it should.
+       */
+      const home = demoHomeFor(lens);
+      setCurrentViewState(home);
+      syncViewToUrl(home, { replace: true });
+      setTimeout(() => {
+        if (demoLensRef.current !== lens) return;
+        setBlockedView(null);
+        setCurrentViewState(home);
+        syncViewToUrl(home, { replace: true });
+      }, 0);
+      return { ok: true };
+    },
+    // `personaToProfile`/`demoHomeFor` are pure; the setters are stable.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    []
+  );
+
+  /**
+   * Put the REAL account's profile in place — unless a demo persona owns the
+   * screen.
+   *
+   * Every auth path (boot, token refresh, a retried profile read, a focus-time
+   * session check) ends in "here is the real user". Calling `setCurrentUser`
+   * with it inside a demo replaced the persona with the owner's own account:
+   * the visitor saw their student dashboard flash and the lens re-apply, which
+   * read as "account refresh ho gaya". This is the single gate every one of
+   * those paths now goes through — see `planRealProfileAdoption`.
+   */
+  const adoptRealProfile = useCallback(
+    (profile: UserProfile): void => {
+      const stored = readDemoSession();
+      const personaOnScreen =
+        Boolean(demoLensRef.current) || String(currentUserRef.current?.id || '').startsWith('demo_');
+      const plan = planRealProfileAdoption({
+        personaOnScreen,
+        ownerId: String(realProfileRef.current?.id || stored?.ownerId || ''),
+        realId: String(profile?.id || ''),
+        stored,
+      });
+
+      if (plan === 'keep-persona') {
+        // Keep the persona exactly as it is; only the profile "Exit demo"
+        // restores gets freshened.
+        realProfileRef.current = profile;
+        return;
+      }
+      if (plan === 'restore-lens' && stored) {
+        // A reload inside the demo: reseat the lens now, before the owner's
+        // dashboard paints even once.
+        realProfileRef.current = profile;
+        void enterDemoLens(stored.lens, stored.ownerId, profile.email || '');
+        return;
+      }
+      setCurrentUser(profile);
+    },
+    [enterDemoLens]
+  );
+
+  /**
+   * What this account may do.
+   *
+   * ACCESS is still the server's decision (`/api/demo/status`) — it is a product
+   * gate, not a data source. But the SCHOOL now lives in this browser, so:
+   *
+   *   • a loaded local demo always shows its card, even with the backend down;
+   *   • the last "yes" is remembered, so a failed status call cannot take the
+   *     demo away from an account that was already allowed.
+   */
+  const refreshDemoStatus = useCallback(async () => {
+    if (!isAuthenticated) {
+      setDemo((prev) => (prev.canUseDemo ? { ...prev, canUseDemo: false, dataset: null } : prev));
+      return;
+    }
+    /**
+     * WHOSE demo permission is this?
+     *
+     * `currentUser` is the seeded guest profile for the first paint
+     * (`user_stu_1`) and a PERSONA while a lens is active. Asking the server
+     * for the guest's permission wrote "not allowed" over a demo that had just
+     * loaded, and it hid the card for the rest of the session. Only a real,
+     * non-demo profile may answer.
+     */
+    if (isDemoUser(currentUser)) return;
+    const ownerId =
+      realProfileRef.current?.id ||
+      (currentUser?.id && currentUser.id !== INITIAL_PROFILES.student.id ? currentUser.id : '');
+    if (!ownerId) return;
+
+    // Owner-scoped: a demo session left by a previous login must not build a
+    // school for this account.
+    const localLoaded = demoStoreLoaded(ownerId);
+    const school = localLoaded ? currentDemoSchool(ownerId) : null;
+    const localDataset: DemoDatasetSummary | null = school
+      ? {
+          id: school.datasetId,
+          institutionCode: school.institutionCode,
+          schoolName: school.schoolName,
+          counts: school.counts,
+          stages: {},
+          ready: true,
+          failures: [],
+          createdAt: new Date().toISOString(),
+        }
+      : null;
+
+    const remembered = readDemoAllowed(ownerId);
+
+    // Paint the local truth FIRST: the demo works without the network, so its
+    // card must not wait for one.
+    setDemo((prev) => ({
+      ...prev,
+      ownerId,
+      canUseDemo: remembered || localLoaded || prev.canUseDemo,
+      dataset: localDataset || prev.dataset,
+      migrationMissing: false,
+    }));
+
+    // Then confirm the permission with the server (and pick up legacy rows a
+    // previous version may have left in the database so they can be removed).
+    const status = await fetchDemoStatus();
+    if (status.canUseDemo) rememberDemoAllowed(ownerId);
+    setDemo((prev) => ({
+      ...prev,
+      ownerId,
+      /**
+       * A slow status answer must never take away a demo that is already on
+       * screen. `prev` is read at write time, so a lens entered while the
+       * request was in flight keeps its card.
+       */
+      canUseDemo: status.canUseDemo || remembered || localLoaded || prev.canUseDemo || Boolean(prev.dataset),
+      dataset: localDataset || prev.dataset || status.dataset,
+      migrationMissing: false,
+    }));
+  }, [isAuthenticated, currentUser?.id]);
+
+  /**
+   * Boot: a stored lens belongs to this account, so resume it. This is what
+   * makes a reload land back inside the school instead of showing the persona's
+   * old screens with the real account's data.
+   */
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    const stored = readDemoSession();
+    if (!stored) return;
+    // Still inside the lens the visitor chose? Nothing to do.
+    if (demo.activeLens === stored.lens && isDemoUser(currentUser)) return;
+    /**
+     * Re-apply, not just "enter on boot".
+     *
+     * Hydration is asynchronous and can finish AFTER the lens was restored (a
+     * token refresh, a retried profile read, the local session restore). Those
+     * paths end in `setCurrentUser(realProfile)`, so a reload inside the demo
+     * landed on the owner's own dashboard while the demo strip still said
+     * "Principal". Re-applying the stored lens whenever the real profile wins
+     * makes the restore self-heal instead of depending on which promise
+     * resolved last.
+     */
+    const realId = isDemoUser(currentUser) ? stored.ownerId : String(currentUser?.id || '');
+    if (!realId || stored.ownerId !== realId) return;
+    const ownerEmail = isDemoUser(currentUser) ? demo.ownerEmail : currentUser?.email || '';
+    void enterDemoLens(stored.lens, realId, ownerEmail);
+  }, [isAuthenticated, currentUser, demo.activeLens, demo.ownerEmail, enterDemoLens]);
+
+  /**
+   * Sign-out tears the DEMO down but keeps its ticket.
+   *
+   * The demo school lives in a module-level store, not in React state, so
+   * signing out did not remove it: the next account to sign in on the same tab
+   * found `readDemoTable()` answering with the previous visitor's fake school
+   * (349 profiles, a register, assignments) for an account that had never been
+   * granted the demo. Clearing the in-memory store makes every demo read fall
+   * back to that account's own data.
+   *
+   * The session ticket is deliberately NOT removed: a transient auth blip must
+   * not cost the visitor their lens, and the ticket is owner-scoped — another
+   * account can never pick it up (`demoStoreLoaded(ownerId)` refuses it), so
+   * signing back in as the same owner restores the school and the role.
+   */
+  const wasAuthenticatedRef = useRef(false);
+  useEffect(() => {
+    if (isAuthenticated) {
+      wasAuthenticatedRef.current = true;
+      return;
+    }
+    // First paint is signed out by definition; there is nothing to tear down
+    // yet, and clearing here would wipe a demo that is about to be restored.
+    if (!wasAuthenticatedRef.current) return;
+    wasAuthenticatedRef.current = false;
+    demoLensRef.current = null;
+    realProfileRef.current = null;
+    demoHydratedRef.current = null;
+    clearDemoStore();
+    setDemo((prev) =>
+      prev.activeLens || prev.dataset
+        ? { ...prev, activeLens: null, ownerEmail: '', dataset: null, progress: '', error: '' }
+        : prev
+    );
+  }, [isAuthenticated]);
+
+  /** Sign-in / sign-out / account switch → re-ask. */
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    if (demo.activeLens) return; // already inside; owner is pinned
+    void refreshDemoStatus();
+    // `currentUser.id` changes on sign-in, which is exactly when to re-ask.
+  }, [isAuthenticated, currentUser?.id, demo.activeLens, refreshDemoStatus]);
+
+  /**
+   * Load the demo school — ENTIRELY in this browser.
+   *
+   * Four versions of this button failed, and each failure had the same shape: the
+   * demo's first job was to satisfy a database (a migration, a CHECK, a deadline,
+   * `profiles_school_connect_id_format`) before it could show the product. It no
+   * longer has that job. `ensureDemoStore` runs the pure builder (~13 ms), which
+   * produces the same rows the seeder used to write, and the lenses read them
+   * from memory. No request, so nothing to time out; no table, so nothing to be
+   * missing; no constraint, so nothing to violate.
+   */
+  const loadDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
+    const ownerId = realProfileRef.current?.id || currentUser?.id || '';
+    if (!ownerId) return { ok: false, message: 'Sign in first.' };
+    // "Load demo school" is an explicit rebuild: drop the previous school's
+    // hydration flag so the fresh dataset is seeded (its journal, if any, is
+    // replayed on top by `ensureDemoStore`).
+    demoHydratedRef.current = null;
+    setDemo((prev) => ({ ...prev, loading: true, error: '', progress: 'Building the school…' }));
+
+    let school: ReturnType<typeof ensureDemoStore>;
+    try {
+      school = ensureDemoStore(ownerId);
+    } catch (err) {
+      setDemo((prev) => ({
+        ...prev,
+        loading: false,
+        progress: '',
+        error: `The demo school could not be built: ${(err as Error)?.message || 'unknown error'}`,
+      }));
+      return { ok: false, message: 'The demo school could not be built.' };
+    }
+
+    setDemo((prev) => ({
+      ...prev,
+      loading: false,
+      progress: '',
+      canUseDemo: true,
+      dataset: {
+        id: school.datasetId,
+        institutionCode: school.institutionCode,
+        schoolName: school.schoolName,
+        counts: school.counts,
+        stages: {},
+        ready: true,
+        failures: [],
+        createdAt: new Date().toISOString(),
+      },
+    }));
+    rememberDemoAllowed(ownerId);
+
+    const entered = await enterDemoLens('admin', ownerId, realProfileRef.current?.email || currentUser?.email || '');
+    if (!entered.ok) {
+      setDemo((prev) => ({
+        ...prev,
+        loading: false,
+        error: entered.message || 'The demo loaded but could not be opened.',
+      }));
+      return entered;
+    }
+    return { ok: true };
+  }, [currentUser?.id, enterDemoLens]);
+
+  const exitDemoLens = useCallback(() => {
+    const real = realProfileRef.current;
+    realProfileRef.current = null;
+    demoHydratedRef.current = null;
+    demoLensRef.current = null;
+    clearDemoSession();
+    setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
+    if (real) {
+      setCurrentUser(real);
+      setCurrentViewState(ROLE_HOME[real.role] || 'dashboard');
+    }
+  }, []);
+
+  /**
+   * Wear another lens.
+   *
+   * Local and synchronous underneath (the personas were built with the school),
+   * so there is nothing left to fail — the old version could answer 409 here and
+   * leave every button dead.
+   */
+  const switchDemoLens = useCallback(
+    async (lens: DemoLens): Promise<{ ok: boolean; message?: string }> => {
+      if (demoLensRef.current === lens) return { ok: true };
+      const ownerId = realProfileRef.current?.id || currentUser?.id || '';
+      if (!ownerId) return { ok: false, message: 'The demo is not loaded.' };
+      // `realProfileRef` holds the real profile once a lens is active; before
+      // that, the current user IS the real account.
+      const ownerEmail = realProfileRef.current?.email || currentUser?.email || '';
+      return enterDemoLens(lens, ownerId, ownerEmail);
+    },
+    [currentUser?.id, enterDemoLens]
+  );
+
+  // Track the REAL account id for callbacks that intentionally have no deps.
+  // A persona (`demo_…`) is skipped: it is a lens, not the account.
+  useEffect(() => {
+    if (currentUser?.id && !isDemoUser(currentUser)) realUserIdRef.current = currentUser.id;
+  }, [currentUser]);
+
+  const removeDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
+    setDemo((prev) => ({ ...prev, loading: true, error: '' }));
+    /**
+     * LOCAL first — removing the demo must never depend on the network.
+     *
+     * The server call is kept only to clean up rows written by an OLDER version
+     * of the app (before the demo moved into this browser). It is best-effort:
+     * a failure changes nothing the visitor can see, and
+     * `supabase/DELETE_DEMO_DATA.sql` is the operator's way to purge the rest.
+     */
+    demoHydratedRef.current = null;
+    clearDemoStore();
+    forgetDemoAllowed(realProfileRef.current?.id || realUserIdRef.current);
+    // Fire-and-forget: this only cleans rows written by an OLDER version. The
+    // visitor's "Remove" must be instant, not a 30-second wait on a network.
+    void removeDemoSchoolApi().catch(() => undefined);
+    if (realProfileRef.current) {
+      const real = realProfileRef.current;
+      realProfileRef.current = null;
+      clearDemoSession();
+      setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
+      setCurrentUser(real);
+      setCurrentViewState(ROLE_HOME[real.role] || 'dashboard');
+    } else {
+      clearDemoSession();
+      setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
+    }
+    setDemo((prev) => ({ ...prev, loading: false, dataset: null, error: '', canUseDemo: false }));
+    return { ok: true };
+  }, []);
+
   // QA-STU-11 (2026-09-14 student sweep): the exam a student is working towards
   // used to live in the device-wide `sc_currentExam`, so whoever signed in next
   // on a shared lab machine was quietly answering for the previous student's
@@ -1038,16 +1804,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     loadLocal(bootIsDemo || !bootProfile ? 'currentExam' : `currentExam_${bootProfile.id}`, 'JEE Main')
   );
   /**
-   * The exam a learner works in is the one on their profile (chosen at
-   * sign-up / onboarding, or set by their batch) — not a separate device-side
-   * setting that silently stayed on "JEE Main" for a NEET student. Switching
-   * exams from the navbar therefore writes the profile, so every screen (Test
-   * Series, PYQ Explorer, Study, syllabus) follows the same value everywhere.
+   * THE view switch. Which exam's screens this session is looking at — PYQ
+   * Explorer, Test Series, Study, syllabus — every screen follows it.
+   *
+   * Prep track (2026-10-15): **it never writes the profile.** The previous
+   * single-field design wrote `targetExam` here, so looking at another exam
+   * silently REPLACED the one the student was preparing for. Writing the track
+   * from a switch is wrong for the same reason even when it only adds: a JEE
+   * student who opens NEET once out of curiosity was then permanently enrolled
+   * in NEET, and the navbar counted it as one of "your exams".
+   *
+   * The choice is still remembered per account (the `currentExam_<uid>`
+   * device key below), so a refresh keeps the view — it just stays a VIEW.
+   * Nothing here is reachable by a school-only student: their prep list is
+   * empty, so `seesPYQ` hides the switcher entirely (`trackRules`).
    */
   const setCurrentExam = (exam: ExamType) => {
     setCurrentExamState(exam);
-    if (currentUser?.role === 'student' && currentUser.targetExam !== exam) {
-      updateUserProfile({ targetExam: exam });
+  };
+
+  /**
+   * Prep-track ENROLMENT — the explicit "I am also preparing for this" action
+   * (navbar → "Add another exam", and the profile chips go through
+   * `updateStudentTrack`).
+   *
+   * The exam goes to the HEAD of the list: `trackRules.effectiveExamFor` reads
+   * the head as the profile's active exam, and the profile→currentExam sync
+   * effect re-derives from it, so appending instead would have been reverted on
+   * the next profile change and the switcher would look dead. A second exam
+   * still JOINS the list — nothing is overwritten.
+   */
+  const enrollExam = (exam: ExamType) => {
+    setCurrentExamState(exam);
+    if (currentUser?.role !== 'student') return;
+    const enrolled = enrolledExamsFor(currentUser);
+    const nextList = [exam, ...enrolled.filter((e) => e !== exam)];
+    const listChanged =
+      !Array.isArray(currentUser.enrolledExams) ||
+      nextList.length !== currentUser.enrolledExams.length ||
+      nextList.some((e, i) => e !== currentUser.enrolledExams?.[i]);
+    if (currentUser.targetExam !== exam || listChanged) {
+      updateUserProfile({ targetExam: exam, enrolledExams: nextList });
     }
   };
 
@@ -1056,13 +1853,34 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * entrance track, so the profile's exam is re-derived from the class (see
    * trackRules.effectiveExamFor) and written back — otherwise a stale
    * "JEE Main" from signup keeps driving every exam-scoped screen.
+   *
+   * Prep track: `enrolledExams` is the source of truth when the caller supplies
+   * it. Moving a student into Class 1–8 (or choosing "no exam" in their
+   * profile) clears the prep list, so the app stops showing an exam they are no
+   * longer preparing for — which is the whole point of a separate school track.
    */
   const updateStudentTrack = (updates: Partial<UserProfile>) => {
     const nextClass = updates.standardClass ?? currentUser.standardClass;
-    const nextExam = updates.targetExam ?? currentUser.targetExam;
-    const resolved = effectiveExamFor({ standardClass: nextClass, targetExam: nextExam });
+    const explicitList = Array.isArray(updates.enrolledExams)
+      ? updates.enrolledExams
+      : undefined;
+    const nextExam = explicitList
+      ? explicitList[0]
+      : (updates.targetExam ?? currentUser.targetExam);
     const patch: Partial<UserProfile> = { ...updates };
-    if (resolved && resolved !== nextExam) patch.targetExam = resolved;
+    // A junior class has no entrance track at all.
+    const juniorClass = !!nextClass && !canSelectExam(nextClass);
+    if (explicitList) {
+      patch.enrolledExams = juniorClass ? [] : explicitList;
+    } else if (juniorClass && hasExamTrack(currentUser)) {
+      patch.enrolledExams = [];
+    }
+    const resolved = effectiveExamFor({
+      standardClass: nextClass,
+      targetExam: juniorClass ? undefined : nextExam,
+      enrolledExams: patch.enrolledExams,
+    });
+    if (resolved && resolved !== patch.targetExam) patch.targetExam = resolved;
     updateUserProfile(patch);
     if (resolved) setCurrentExamState(resolved);
   };
@@ -1073,6 +1891,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       seedIfDemo(INITIAL_INSTITUTION, EMPTY_INSTITUTION)
     )
   );
+
+  /**
+   * The batches THIS teacher teaches, when they teach for somebody else.
+   *
+   * A faculty member cannot read the institute row (RLS keeps `institution_profile`
+   * to its owner), so their batches are fetched by a narrow server route that
+   * returns only their own batches and the students in them. The owner of an
+   * institute reads the same batches from the row they already own.
+   */
+  const [linkedBatches, setLinkedBatches] = useState<Batch[]>([]);
+  const [linkedBatchStudents, setLinkedBatchStudents] = useState<EnrolledStudent[]>([]);
 
   const [tests, setTests] = useState<Test[]>(() =>
     dropRetiredRecords(loadLocal(bootIsDemo ? 'tests' : `tests_${bootProfile?.id}`, seedIfDemo(INITIAL_TESTS, [] as Test[])))
@@ -1610,7 +2439,75 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Real users must NEVER see Aarav Sharma's seeded attempts, bookmarks, or Apex Academy's internal data.
   useEffect(() => {
     const isDemo = isDemoUser(currentUser);
-    if (isDemo) {
+    /**
+     * THE DEMO SCHOOL IS THE DATA.
+     *
+     * This branch used to read the DEVICE keys (`loadLocal('tests')`,
+     * `loadLocal('bookmarks')`, …). Those keys carry the old hard-coded mock
+     * story, and a production build never seeds them — so a demo visitor got a
+     * fully built school in `demoLocalStore` and an EMPTY app shell on top of
+     * it: no scorecards, no syllabus, no bookmarks, an empty store, an empty
+     * chat, and a parent dashboard that said "no test results yet". The teacher
+     * and Principal lenses looked alive only because they read the school's own
+     * tables through the classroom services.
+     *
+     * `demoAppData()` hands over exactly the collections those screens render,
+     * in the app's own shape, so all four lenses now tell the same story.
+     */
+    const demo = isDemo ? demoAppData() : null;
+    /**
+     * One hydration per DEMO SCHOOL, not per persona.
+     *
+     * `currentUser.id` changes on a lens switch, which re-ran this whole effect
+     * and put the generated seed back over whatever the visitor had done. The
+     * school is one dataset worn by four personas, so after the first
+     * hydration the live state is the truth (and `syncDemoAppData` has already
+     * written it into the store, so a later rebuild cannot lose it either).
+     */
+    const demoOwnerKey = isDemo ? readDemoSession()?.ownerId || currentUser.id : '';
+    const demoAlreadyHydrated = isDemo && demoHydratedRef.current === demoOwnerKey;
+    if (isDemo && demo && demoAlreadyHydrated) {
+      // Same school, different lens: only the per-persona preference moves.
+      setActiveChannelId((prev) => {
+        if (prev && demo.channels.some((channel) => channel.id === prev)) return prev;
+        const preferred =
+          currentUser.role === 'parent'
+            ? demo.channels.find((channel) => channel.type === 'student_parent')?.id
+            : currentUser.role === 'student'
+            ? demo.channels.find((channel) => channel.type === 'class_group')?.id
+            : demo.channels.find((channel) => channel.isPinned)?.id;
+        return preferred || demo.channels[0]?.id || '';
+      });
+    } else if (isDemo && demo) {
+      demoHydratedRef.current = demoOwnerKey;
+      demoSeedTickRef.current = renderTickRef.current;
+      demoAdoptRef.current = true;
+      setTestAttempts(demo.testAttempts as unknown as TestAttempt[]);
+      setBookmarks(demo.bookmarks as unknown as BookmarkItem[]);
+      setDailyGoals(demo.dailyGoals as unknown as DailyGoal[]);
+      setChannels(demo.channels as unknown as ChatChannel[]);
+      setChatMessages(demo.chatMessages as unknown as Record<string, ChatMessage[]>);
+      setTests(dropRetiredRecords(demo.tests as unknown as Test[]));
+      setInstitution(currentDemoSchool()?.appInstitution || loadLocal('institution', INITIAL_INSTITUTION));
+      setCurrentExamState(loadLocal<ExamType>('currentExam', 'JEE Main'));
+      // Open the demo student's class group — a lens that lands on an empty
+      // messenger teaches nothing. The Principal/teacher stays on the notice
+      // board, the parent on the parent–teacher thread.
+      const preferred =
+        currentUser.role === 'parent'
+          ? demo.channels.find((channel) => channel.type === 'student_parent')?.id
+          : currentUser.role === 'student'
+          ? demo.channels.find((channel) => channel.type === 'class_group')?.id
+          : demo.channels.find((channel) => channel.isPinned)?.id;
+      setActiveChannelId(preferred || demo.channels[0]?.id || '');
+      setStudentSyllabusRecords(demo.studentSyllabusRecords as unknown as StudentSyllabusProgress[]);
+      setMarketplaceItems(demo.marketplaceItems as unknown as ResourceItem[]);
+      setQuestions(dropRetiredRecords(demo.questions as unknown as Question[]));
+      setSyllabus(demo.syllabus as unknown as SyllabusChapter[]);
+    } else if (isDemo) {
+      // A persona with no school loaded (the DEV-only mock story). Kept so the
+      // development logins that predate the in-browser demo still work.
+      demoHydratedRef.current = null;
       setTestAttempts(loadLocal('testAttempts', INITIAL_TEST_ATTEMPTS));
       setBookmarks(loadLocal('bookmarks', INITIAL_BOOKMARKS));
       setDailyGoals(loadLocal('dailyGoals', INITIAL_DAILY_GOALS));
@@ -1625,6 +2522,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setQuestions(dropRetiredRecords(loadLocal('questions', SAMPLE_QUESTIONS)));
       setSyllabus(loadLocal('syllabus', INITIAL_SYLLABUS));
     } else {
+      /**
+       * A REAL identity just hydrated over the demo.
+       *
+       * This branch rewrites every collection from the account's own buckets —
+       * so if a persona is entered again (the demo-session restore runs after a
+       * late auth hydration), the demo MUST be re-seeded from its store.
+       * Clearing the flag is what makes the next lens entry authoritative again.
+       */
+      demoHydratedRef.current = null;
       // Real user: strictly isolate mock data!
       setTestAttempts(filterScopedAttempts(stripDemoRecords(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []), currentUser), currentUser));
       setBookmarks(stripDemoRecords(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []), currentUser).filter(b => b.userId === currentUser.id));
@@ -1775,7 +2681,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [currentUser.id, currentUser.role, currentUser.accountType]);
 
   // Sync to local storage (user-scoped for real users, shared keys for demo testing)
-  useEffect(() => saveLocal('currentUser', currentUser), [currentUser]);
+  useEffect(() => {
+    // A demo persona is a VIEW of a sandbox, never "who is signed in here".
+    // Caching it would make the next reload boot into a fake identity for a
+    // moment before the real session is restored (and, worse, onto a shared
+    // lab machine the next visitor would see that persona first).
+    if (isDemoUser(currentUser)) return;
+    saveLocal('currentUser', currentUser);
+  }, [currentUser]);
   // QA-STU-10 (2026-09-14 student sweep): `notificationService` scopes its two
   // keys (`sc_notification_prefs`, `sc_notifications_fired`) by whatever id is
   // set here — prefs were device-global, so one student's muting and their
@@ -1956,6 +2869,65 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
     }
   }, [marketplaceItems, currentUser, accountDataReady]);
+  /**
+   * WRITE THE DEMO BACK INTO ITS OWN STORE.
+   *
+   * Everything above persists the demo to device keys (`sc_institution`,
+   * `sc_tests`, …), which is what a reload of the *same* seed reads — but
+   * `demoAppData()` (the thing that re-seeds the app on a lens switch) reads the
+   * generated store, not those keys. So a batch created as Principal existed in
+   * React state and in localStorage, and nowhere the next hydration looked. One
+   * effect now mirrors every collection the demo can edit into the store, which
+   * also journals it (see `syncDemoAppData`) so a reload keeps it.
+   *
+   * Reference comparison means a boot where nothing changed writes nothing.
+   */
+  useEffect(() => {
+    if (!accountDataReady || !isDemoUser(currentUser)) return;
+    /**
+     * Only mirror data that CAME from the demo school.
+     *
+     * A late auth hydration can leave the real account's institution in state
+     * for one commit while the persona is already on screen. Writing that into
+     * the store poisoned the demo (Apex Science Academy appeared inside Sunrise
+     * Public School) — and the journal made the poison survive a reload. The
+     * hydration flag is set exactly when the demo seeded this identity, so
+     * requiring it means the first write always follows a real seed.
+     */
+    const ownerKey = readDemoSession()?.ownerId || currentUser.id;
+    if (demoHydratedRef.current !== ownerKey) return;
+    if (demoSeedTickRef.current === renderTickRef.current) return;
+    const adopt = demoAdoptRef.current;
+    demoAdoptRef.current = false;
+    syncDemoAppData({
+      institution,
+      tests,
+      questions,
+      testAttempts,
+      syllabus,
+      studentSyllabusRecords,
+      bookmarks,
+      dailyGoals,
+      marketplaceItems,
+      channels,
+      chatMessages,
+    }, { journal: !adopt });
+  }, [
+    accountDataReady,
+    currentUser,
+    institution,
+    tests,
+    questions,
+    testAttempts,
+    syllabus,
+    studentSyllabusRecords,
+    bookmarks,
+    dailyGoals,
+    marketplaceItems,
+    channels,
+    chatMessages,
+  ]);
+
   useEffect(() => { saveLocal('exams', exams); try{ window.dispatchEvent(new CustomEvent('sc:exams-updated')); }catch{} }, [exams]);
 
   // DERIVED EXAM CATALOGUE — see src/lib/examCatalog.ts. The admin-managed
@@ -2714,13 +3686,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (cancelled) return;
 
         if (isDemo) {
-          // Demo mode: load records if DB populated, otherwise preserve demo seed data
-          if (testsDb.length) setTests(testsDb as Test[]);
-          if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
+          /**
+           * DEMO: the store in memory is the truth — do NOT re-read over it.
+           *
+           * This block used to push `institutionDb` / `testsDb` / … back into
+           * state whenever this effect ran, and it runs on every identity change
+           * — including a lens switch. So a batch created as Principal, or a
+           * paper published from Examinations, existed in React state and in the
+           * edit journal, and was then replaced by the generated row the next
+           * time the visitor changed lens. That is the second half of "data
+           * reset ho ja raha hai".
+           *
+           * The seed itself still comes from `demoAppData()` (see the isolation
+           * effect) and the visitor's writes go back into that same store
+           * through `syncDemoAppData`, so nothing here needs to fetch. Only the
+           * shared catalogues (exams, classes) are merged, because they are
+           * platform content rather than the school's own rows.
+           */
           if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
           if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
-          if (institutionDb.length) setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
-          if (ssrDb.length) setStudentSyllabusRecords(ssrDb as StudentSyllabusProgress[]);
         } else {
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
@@ -2814,6 +3798,57 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       cancelled = true;
     };
   }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, currentUser.accountType, isAuthenticated, syncRetryCount]);
+  /**
+   * Load the batches a FACULTY member teaches.
+   *
+   * A teacher who is hired by an institute is linked to it (their profile
+   * carries the campus code), but the institute row itself is owner-only, so
+   * their batches have to come from the server. Without this their teaching
+   * desk said "Independent (no institution)" and showed no batches at all.
+   */
+  useEffect(() => {
+    let cancelled = false;
+    const isFaculty = currentUser.role === 'teacher' && !!currentUser.institutionId && currentUser.institutionId !== 'indep';
+    if (!isFaculty || getStorageModeFromConfig() !== 'supabase') {
+      setLinkedBatches([]);
+      setLinkedBatchStudents([]);
+      return;
+    }
+    fetchMyBatchesOnServer(currentUser as unknown as Record<string, unknown>)
+      .then((res) => {
+        if (cancelled || !res.ok) return;
+        setLinkedBatches((res.batches || []) as unknown as Batch[]);
+        setLinkedBatchStudents((res.students || []) as unknown as EnrolledStudent[]);
+      })
+      .catch(() => {
+        /* The desk simply stays empty — no invented numbers. */
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [currentUser.role, currentUser.institutionId, currentUser.id]);
+
+  /**
+   * MY batches — the ones this account teaches.
+   *
+   * The owner of an institute reads them from the row they own; a faculty
+   * member reads them from the server. The ownership check accepts the
+   * account uid OR the School-Connect ID, because the roster stores the
+   * latter (see `src/lib/batchOwnership.ts`).
+   */
+  const myBatches = React.useMemo(() => {
+    const source = currentUser.role === 'teacher' && linkedBatches.length ? linkedBatches : institution.batches;
+    if (!source?.length) return [] as Batch[];
+    return source.filter((b) => batchBelongsToTeacher(b, currentUser));
+  }, [institution.batches, linkedBatches, currentUser]);
+
+  /** The students sitting in MY batches. */
+  const myBatchStudents = React.useMemo(() => {
+    if (linkedBatchStudents.length) return linkedBatchStudents;
+    const ids = new Set(myBatches.map((b) => b.id));
+    return (institution.enrolledStudents || []).filter((r) => ids.has(r.batchId));
+  }, [myBatches, linkedBatchStudents, institution.enrolledStudents]);
+
 
   // ── Compact question bank (cloud mode) ───────────────────────────────────
   // id + tags for the current exam, from ONE `pyq_bank_stubs` RPC, cached in
@@ -3207,7 +4242,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const fallback = restoreLocalSession();
         if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
-          setCurrentUser(fallback);
+          adoptRealProfile(fallback);
           setIsAuthenticated(true);
           setNeedsOnboarding(!isOnboardingComplete(fallback.id));
           kept = true;
@@ -3321,7 +4356,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!mounted) return true;
 
       if (profile) {
-        setCurrentUser(profile);
+        // Never yank a demo persona off the screen for a token refresh.
+        adoptRealProfile(profile);
         setIsAuthenticated(true);
         // D: only send the user to onboarding when it genuinely was never
         // completed for THIS account — not on every token refresh.
@@ -3342,7 +4378,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         activeSession.user.email,
         (activeSession.user.user_metadata as Record<string, unknown>) || null
       );
-      setCurrentUser(fallback);
+      adoptRealProfile(fallback);
       setIsAuthenticated(true);
       setNeedsOnboarding(false);
       if (mounted) setIsAuthLoading(false);
@@ -3389,7 +4425,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             const fallback = restoreLocalSession();
             if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
               logger.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
-              setCurrentUser(fallback);
+              adoptRealProfile(fallback);
               setIsAuthenticated(true);
               // Say out loud what this shell is backed by, so the session
               // watchdog reads "device-only session" instead of "the server
@@ -3424,7 +4460,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               try {
                 const fb2 = restoreLocalSession();
                 if (fb2 && !shouldClearStaleDemoOnMount(fb2, false)) {
-                  setCurrentUser(fb2);
+                  adoptRealProfile(fb2);
                   setIsAuthenticated(true);
                   noteSessionBacking('local');
                   setNeedsOnboarding(!isOnboardingComplete(fb2.id));
@@ -3648,7 +4684,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // portal that the state guard refuses to render (that silent divergence was
       // QA-STU-17 — `return` here looked safe but left URL, history and the user's
       // understanding all out of sync).
-      if (!canAccessView(currentUser?.role, next)) {
+      if (!isViewAllowedForUser(currentUser, next)) {
         setCurrentView(next);
         return;
       }
@@ -3686,43 +4722,67 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // name). `sidebarNavMatchesViewRoles.test.tsx` pins the map against the
   // Sidebar's own menus, and `studentRoleGuard.test.ts` pins that every
   // `AppView` has an owner and that the aliases cannot drift apart.
+  /**
+   * The identity whose view has already been reconciled once.
+   *
+   * Boot and a role/persona switch both arrive with a view that belonged to the
+   * PREVIOUS identity (the demo's stored URL, the last sidebar entry, the
+   * default `dashboard`). Correcting that is the point of the effect below —
+   * but announcing it is not: a demo visitor who switched to the teacher lens
+   * was greeted by "dashboard is a screen for another part of School-Connect…
+   * stayed locked for your teacher account" before they had asked for
+   * anything. A refusal is only news when the visitor actually asked for that
+   * screen on purpose — and that path (`setCurrentView` / popstate) sets the
+   * notice itself.
+   */
+  const reconciledIdentityRef = useRef('');
+
   useEffect(() => {
     if (!isAuthenticated || needsOnboarding) return;
     if (
-      !isViewAllowedForRole(currentView, currentUser.role) ||
+      !isViewAllowedForUser(currentUser, currentView) ||
       !trackViewAllowed(currentView, currentUser)
     ) {
       // Boot / role-change path (a stale or hand-typed `?view=` the setter never
-      // saw). Notice first, then the state+URL correction — and NOT via
-      // `setCurrentView`, whose allowed branch would clear it in the same batch.
-      setBlockedView(currentView);
+      // saw). Correct the state + URL — and NOT via `setCurrentView`, whose
+      // allowed branch would clear a notice in the same batch.
+      const identity = `${currentUser.id}|${currentUser.role}`;
+      const isSettling = reconciledIdentityRef.current !== identity;
+      reconciledIdentityRef.current = identity;
+      if (!isSettling) setBlockedView(currentView);
       const home = ROLE_HOME[currentUser.role];
       setCurrentViewState(home);
       syncViewToUrl(home, { replace: true });
       return;
     }
-  }, [isAuthenticated, needsOnboarding, currentUser.role, currentView, setCurrentView]);
+    reconciledIdentityRef.current = `${currentUser.id}|${currentUser.role}`;
+  }, [isAuthenticated, needsOnboarding, currentUser.id, currentUser.role, currentView, setCurrentView]);
 
   // Institute Discovery: ask the server, once per signed-in identity, whether
   // this account holds the platform-admin capability. Failures stay silent and
   // keep the flag false — the capability is invisible-by-default, and every
   // admin API re-verifies regardless of what this UI flag says.
   React.useEffect(() => {
-    if (!isAuthenticated || !currentUser?.id) {
+    if (!isAuthenticated || !platformAdminAccount.id) {
       setPlatformAdminStatus({ identity: '', isAdmin: false });
       return;
     }
-    const identity = `${currentUser.id}:${(currentUser.email || '').trim().toLowerCase()}`;
-    // Seeded demo profiles are not server-authorized owners. Keep the real
-    // capability false; the separate local preview flag controls shell visibility.
-    if (isDemoUser(currentUser)) {
+    const identity = `${platformAdminAccount.id}:${platformAdminAccount.email.trim().toLowerCase()}`;
+    // A DEMO LENS is not an account: the request's bearer token is still the
+    // owner's, and `/api/platform-admin/status` answers from that token (the
+    // route is lens-exempt). So the question stays "is the OWNER the platform
+    // admin?" — otherwise entering the demo as a teacher would hide the one
+    // screen where demo access is granted.
+    if (!demo.activeLens && isDemoUser(currentUser)) {
+      // Seeded local demo profiles are not server-authorized owners. Keep the
+      // real capability false; the local preview flag controls shell visibility.
       setPlatformAdminStatus({ identity, isAdmin: false });
       return;
     }
     // Real registered users must be verified against server-side PLATFORM_ADMIN_EMAIL(S)
     let alive = true;
     setPlatformAdminStatus({ identity, isAdmin: false });
-    fetchPlatformAdminStatus({ id: currentUser.id, email: currentUser.email })
+    fetchPlatformAdminStatus({ id: platformAdminAccount.id, email: platformAdminAccount.email })
       .then((isAdmin) => {
         if (alive) setPlatformAdminStatus({ identity, isAdmin });
       })
@@ -3732,7 +4792,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return () => {
       alive = false;
     };
-  }, [isAuthenticated, currentUser?.id, currentUser?.email]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isAuthenticated, platformAdminAccount.id, platformAdminAccount.email, demo.activeLens]);
 
   // B3: the name to show when a parent/teacher screen refers to "the child".
   // Derived from the linked child directory; falls back to the signed-in user so
@@ -3758,6 +4819,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           CLASSMATE_DIRECTORY.find((c) => c.schoolConnectId === linkedId)?.name
         : undefined;
       if (fromDirectory) return fromDirectory;
+      /**
+       * The DEMO school's own roster.
+       *
+       * The two fixtures above are static sample rows; the demo school builds
+       * its 195 students fresh on every load, so none of them is listed there.
+       * A demo parent therefore saw "SC-STU-51788140's learning overview" under
+       * their own child's scorecards while the roster right beside it had the
+       * name, the class and the guardian.
+       */
+      if (isDemoUser(currentUser)) {
+        const fromSchool = currentDemoSchool()
+          ?.profiles.find((p) => p.schoolConnectId === linkedId)?.name;
+        if (fromSchool) return fromSchool;
+      }
       // Linked but name unknown (e.g. fresh link on another device): show the
       // code rather than a wrong name.
       return linkedId;
@@ -3833,13 +4908,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             noteSessionBacking('supabase');
             markSessionSupabaseBacked(authUser.id, authUser.email);
             if (profile) {
-              setCurrentUser(profile);
+              // Boot is a hydration path too: a reload inside the demo must not
+              // paint the owner's dashboard for a frame (that flash is the
+              // "account refresh ho gaya" the visitor reported).
+              adoptRealProfile(profile);
               setIsAuthenticated(true);
               setNeedsOnboarding(!isOnboardingComplete(profile.id));
             } else {
               // JWT is valid but the profile row is temporarily unreadable. Keep
               // the real auth uid — never authenticate the seeded guest profile.
-              setCurrentUser(
+              adoptRealProfile(
                 buildProfileHydrationFallback(
                   authUser.id,
                   authUser.email,
@@ -3862,7 +4940,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             const fallback = restoreLocalSession();
             if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
               if (cancelled) return;
-              setCurrentUser(fallback);
+              adoptRealProfile(fallback);
               setIsAuthenticated(true);
               // Device-only session: the watchdog must read it as "no Supabase
               // session to validate" and NEVER as "the server rejected this
@@ -3936,7 +5014,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // will ever hydrate it — `subscribeAuth` is a no-op without a client — so
     // the stored profile is applied here.
     if (restored) {
-      setCurrentUser(restored);
+      adoptRealProfile(restored);
       setIsAuthenticated(true);
       noteSessionBacking('local');
       setNeedsOnboarding(!isOnboardingComplete(restored.id));
@@ -3991,7 +5069,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return;
         }
         clearPendingSignup(profile.email);
-        setCurrentUser(profile);
+        adoptRealProfile(profile);
         setNeedsOnboarding(!isOnboardingComplete(profile.id));
         if (import.meta.env.DEV) logger.info('[auth] delayed profile hydration recovered; durable sync resumed');
       } catch {
@@ -4045,6 +5123,142 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return next;
     });
+  };
+
+  /**
+   * CHANGE THE INSTITUTE DESIGNATION.
+   *
+   * A designation grants permissions, so it is NOT a profile field the browser
+   * may write: the `profiles` UPDATE policy is permissive, and a coordinator
+   * who could set their own designation could hand themselves the faculty
+   * roster and the public listing.
+   *
+   * The change therefore goes through the server (service role), which
+   * enforces the product rule:
+   *   - you may take TEACHING power for yourself (it is your own craft);
+   *   - you may not take CAMPUS power you do not already hold;
+   *   - the owner of the institute may set any designation on themselves.
+   */
+  const changeInstituteDesignation = async (
+    next: InstituteDesignation
+  ): Promise<{ ok: boolean; message: string }> => {
+    if (currentUser.role !== 'institution_admin') {
+      return { ok: false, message: 'Only an institute account has a designation.' };
+    }
+    if (designationOf(currentUser) === next) {
+      return { ok: true, message: 'No change to save.' };
+    }
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await changeDesignationOnServer(
+        next,
+        undefined,
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+    } else {
+      // Local (demo) mode: the same rule, applied on the device. There is one
+      // admin account per demo institute, so the owner may set any
+      // designation on themselves.
+      if (!canSelfChangeDesignation(currentUser, next) && designationOf(currentUser) !== 'owner') {
+        return {
+          ok: false,
+          message: 'You cannot give yourself more campus powers. Ask the institute owner for that.',
+        };
+      }
+    }
+    updateUserProfile({ instituteDesignation: next });
+    return { ok: true, message: 'Designation updated.' };
+  };
+
+  /**
+   * "Become a founder" — the Independent Teacher upgrade.
+   *
+   * A teacher who runs their own tuition or coaching centre needs the campus
+   * console (batches, roster, staff, public listing) AND the teaching desk
+   * (papers, tests, doubts) from ONE account. This turns the account they
+   * already have into the institute they run — no second login, no lost
+   * history.
+   *
+   * The role string becomes 'institution_admin' (that is what the data layer
+   * trusts for "owns an institution row") and `instituteDesignation` becomes
+   * 'teacher' — the FOUNDER flag that opens the teaching desk on top of the
+   * campus console. See `src/lib/designations.ts`.
+   *
+   * In Supabase mode the promotion runs on the server: `profiles.role` is
+   * immutable to browser clients (migration 016 — a student must not be able
+   * to promote themselves), so the browser cannot write this row itself.
+   */
+  const becomeInstituteFounder = async (payload: {
+    name: string;
+    type: Institution['type'];
+    city?: string;
+    establishedYear?: number;
+  }): Promise<{ ok: boolean; message: string }> => {
+    const name = payload.name.trim();
+    if (!name) return { ok: false, message: 'Please enter your institute name.' };
+    const city = payload.city?.trim() || undefined;
+
+    // The institution basics are parked under the account's email, exactly
+    // like the sign-up path does — the institution scaffold effect reads this
+    // key to pick the type and city of the new record.
+    const parkBasics = () => {
+      saveLocal(`pendingInstitution_${(currentUser.email || '').trim().toLowerCase()}`, {
+        type: payload.type,
+        city,
+        establishedYear: payload.establishedYear,
+      });
+    };
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      const res = await becomeInstituteFounderOnServer(
+        { name, type: payload.type, city, establishedYear: payload.establishedYear },
+        currentUser as unknown as Record<string, unknown>
+      );
+      if (!res.ok) return { ok: false, message: res.message };
+      const promoted = res.profile;
+      if (promoted) {
+        updateUserProfile({
+          role: promoted.role,
+          accountType: promoted.accountType,
+          instituteDesignation: promoted.instituteDesignation,
+          institutionId: promoted.institutionId,
+          institutionName: promoted.institutionName,
+          schoolConnectId: promoted.schoolConnectId,
+          city: promoted.city || city,
+        });
+      }
+      parkBasics();
+      // The role changed in THIS tick, so the guarded setter would still see
+      // the old (teacher) role and bounce the navigation back to the Faculty
+      // Desk. The view is legitimate for the NEW role, so write it directly
+      // and keep the address bar honest.
+      setCurrentViewState('institution-portal');
+      syncViewToUrl('institution-portal', { replace: true });
+      setBlockedView(null);
+      return { ok: true, message: res.message };
+    }
+
+    // Local (demo) mode: there is no backend to protect, so the promotion is
+    // a plain profile edit on this device.
+    const instituteCode = makeSchoolConnectId('INS');
+    updateUserProfile({
+      role: 'institution_admin',
+      accountType: 'institution',
+      instituteDesignation: 'teacher',
+      institutionId: instituteCode,
+      institutionName: name,
+      schoolConnectId: instituteCode,
+      city,
+      designation: currentUser.designation || 'Teacher',
+    });
+    parkBasics();
+    setCurrentViewState('institution-portal');
+    syncViewToUrl('institution-portal', { replace: true });
+    setBlockedView(null);
+    return {
+      ok: true,
+      message: `${name} is set up — you now have the campus console and the teaching desk.`,
+    };
   };
 
   // --- Auth handlers (Supabase when configured, local demo otherwise) ---
@@ -4196,6 +5410,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         qualifications: payload.qualifications || prev.qualifications,
         experience: payload.experience || prev.experience,
         designation: payload.designation || prev.designation,
+        // The institute-side designation the person picked — the confirmation
+        // screen shows the identity they typed, and the account that is
+        // created carries the same one.
+        instituteDesignation:
+          payload.role === 'institution_admin'
+            ? payload.instituteDesignation || prev.instituteDesignation
+            : prev.instituteDesignation,
         city: payload.city || prev.city,
         schoolConnectId: `SC-${roleCode}-0000`,
       }));
@@ -4236,12 +5457,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const completeOnboarding = (data: {
     role: UserRole;
     targetExam?: ExamType;
+    /**
+     * Prep track chosen in the wizard. `[]` = "not preparing for any exam"
+     * (school/class only) and is a real answer, not a missing one: it hides
+     * every exam surface instead of parking the student on the JEE Main
+     * default. `undefined` keeps whatever the profile already had.
+     */
+    enrolledExams?: ExamType[];
     standardClass?: string;
     name?: string;
     subject?: SubjectName;
     qualifications?: string;
     experience?: string;
     designation?: string;
+    instituteDesignation?: InstituteDesignation;
     relationship?: ParentRelationship;
     /** Institution-admin onboarding: the institution record they run. */
     institution?: {
@@ -4260,12 +5489,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // D: remember that this account finished onboarding, so a later token
       // refresh cannot bounce it back to the Welcome screen.
       markOnboardingComplete(prev.id);
+      // Prep track: an explicit list wins (an empty list is the school-only
+      // answer); otherwise the wizard's single exam choice becomes the list.
+      // `targetExam` stays the ACTIVE exam so every exam-scoped screen, the SEO
+      // copy and the exam-schedule helper keep working unchanged.
+      const nextEnrolledExams = Array.isArray(data.enrolledExams)
+        ? data.enrolledExams
+        : data.targetExam
+          ? [data.targetExam]
+          : prev.enrolledExams;
       const next = {
         ...prev,
         name: data.name?.trim() || prev.name,
         role: data.role,
         accountType: data.role === 'institution_admin' ? 'institution' : prev.accountType || 'independent',
-        targetExam: data.targetExam || prev.targetExam,
+        // The institute-side role. 'teacher' = a founder: this account runs
+        // the campus AND teaches there, so it gets both portals.
+        instituteDesignation:
+          data.role === 'institution_admin'
+            ? data.instituteDesignation || prev.instituteDesignation
+            : prev.instituteDesignation,
+        targetExam:
+          (nextEnrolledExams && nextEnrolledExams.length ? nextEnrolledExams[0] : undefined) ||
+          data.targetExam ||
+          prev.targetExam,
+        enrolledExams: nextEnrolledExams,
         standardClass: data.standardClass || prev.standardClass,
         subject: data.subject || prev.subject,
         qualifications: data.qualifications?.trim() || prev.qualifications,
@@ -4290,7 +5538,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           name: next.name,
           role: next.role,
           accountType: next.accountType,
+          instituteDesignation: next.instituteDesignation,
           targetExam: next.targetExam,
+          enrolledExams: next.enrolledExams,
           standardClass: next.standardClass,
           subject: next.subject,
           qualifications: next.qualifications,
@@ -4400,8 +5650,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (deleteToken) {
         const res = await deleteAccountOnServer(deleteToken);
         serverWiped = res.ok;
+        if (!res.ok && res.partial) {
+          // The rows are gone but the AUTH IDENTITY survived. Signing out here
+          // would tell the user the account is deleted while that identity can
+          // still log in — and, worse, the next sign-up on the same Gmail would
+          // inherit it (the "role student me wapas chala gaya" bug). Keep the
+          // session and report the truth so the user can retry.
+          logger.warn('[delete] server erased the data but could not remove the identity:', res.error);
+          return {
+            ok: false,
+            error:
+              res.error ||
+              'Your data was erased, but the sign-in identity could not be removed. Please retry in a minute.',
+          };
+        }
+        if (!res.ok && res.code === 'DELETE_PERMIT_INVALID') {
+          // The ownership proof did not reach this server instance (or expired).
+          // Nothing was deleted; the code was already spent, so the way forward
+          // is a FRESH code — say exactly that instead of the bare 403 text.
+          logger.warn('[delete] permit rejected by the server:', res.error);
+          return {
+            ok: false,
+            error:
+              'That verification is no longer valid. Tap "Resend code", enter the fresh 6-digit code and try again.',
+          };
+        }
+        if (!res.ok && !res.unavailable) {
+          // The server has a working service key but the wipe failed. Falling
+          // back here would delete the rows the owner is allowed to delete and
+          // then sign out — telling the user the account is gone while it is
+          // not. Report it and let them retry.
+          logger.warn('[delete] server wipe failed:', res.error);
+          return { ok: false, error: res.error || 'Account deletion failed. Please try again.' };
+        }
         if (!res.ok) {
-          logger.warn('[delete] server wipe failed, falling back to client-side wipe:', res.error);
+          logger.warn('[delete] server wipe unavailable, falling back to client-side wipe:', res.error);
         } else if (res.failures?.length) {
           logger.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
         }
@@ -4428,14 +5711,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ]);
       }
     } else {
-      // Local/demo mode: the account itself lives in the on-device registry —
-      // remove it, or the "deleted" account could sign straight back in.
-      purgeLocalAccountRecords(departingProfile);
-      // F5: also scrub me from every SURVIVING profile's link state, or the
-      // other side keeps a ghost (an accepted entry + roster code pointing at
-      // an account that no longer exists).
+      // F5: scrub me from every SURVIVING profile's link state, or the other
+      // side keeps a ghost (an accepted entry + roster code pointing at an
+      // account that no longer exists).
       purgeLinkCounterparts(departingProfile);
     }
+
+    // Local/demo mode: the account itself lives in the on-device registry —
+    // remove it, or the "deleted" account could sign straight back in. This runs
+    // in Supabase mode too: a device that once held a local-mode (or Firebase
+    // Google fallback) record for this email would otherwise keep a whole
+    // second copy of the account — with its old role — after the server copy is
+    // gone. Deletion must leave NOTHING that can rebuild the account.
+    purgeLocalAccountRecords(departingProfile);
 
     // --- Phase 2b: purge EVERYTHING this account owns on this device ---
     // Keep the institution write-through effect quiet from here on: one render
@@ -4502,6 +5790,17 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       } catch {
         /* ignore */
       }
+      // CATCH-ALL: every per-account bucket the isolation layer writes ends in
+      // `_<uid>` (`sc_aiChatHistory_<uid>`, `sc_teacher_records_<uid>`, …). The
+      // explicit lists above drift — the AI chat HISTORY key was missed for
+      // exactly this reason and survived a delete (found by the teacher audit:
+      // "1 data bucket(s) for the deleted teacher were NOT purged"). Sweeping
+      // the suffix closes the whole class instead of one key at a time.
+      if (!wasDemo) {
+        for (const key of Object.keys(localStorage)) {
+          if (key.endsWith(`_${uid}`)) localStorage.removeItem(key);
+        }
+      }
       // No live code may survive on a browser the account just left.
       clearAllLocalCodes();
       clearPendingSignup();
@@ -4550,10 +5849,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateInstitution = (updates: Partial<Institution>) => {
-    // F2: admin-only. Both real callers are already admin-gated at the UI
+    // F2: campus-only. Both real callers are already view-gated at the UI
     // (InstitutionDashboard + ProfileModal's isAdmin section); this stops any
     // future cross-role path from rewriting the shared institution.
-    if (currentUser.role !== 'institution_admin') return;
+    // The gate is the CAPABILITY (any campus cap), not the role string: a
+    // coordinator runs the campus, so they may edit it.
+    if (!hasCampusCap(currentUser, 'C1')) return;
     setInstitution((prev) => ({ ...prev, ...updates }));
   };
 
@@ -4875,6 +6176,26 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           notifyParentEvent('linkUpdates', 'Link request declined', `The student ${code} declined your link request. You can send it again later.`, '/?view=parent-link');
         }
       }
+      /**
+       * Re-check WHOM we are about to write.
+       *
+       * The read above starts on the real account, but a demo lens can be
+       * entered while it is in flight (this is exactly what happens on boot:
+       * the resume effect wears the persona before the link poll's write
+       * lands). A demo persona has no row in the on-device account registry, so
+       * `fresh.linkedChildIds` is `undefined` — and writing it here overwrote
+       * the persona's two children with an empty list. The parent lens then
+       * said "No child linked yet" while the demo school had a full student
+       * behind it. The demo's links are rows in the demo school; the registry
+       * has no opinion on them.
+       */
+      const live = currentUserRef.current;
+      if (isDemoUser(live) || demoLensRef.current) {
+        return {
+          ok: true,
+          message: 'Demo school: the linked children come from the demo roster, not a device account.',
+        };
+      }
       const linkedChanged =
         JSON.stringify([...(currentUser.linkedChildIds || [])].sort()) !==
         JSON.stringify([...(fresh.linkedChildIds || [])].sort());
@@ -5102,6 +6423,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const local = findLocalProfileById(req.studentId);
       if (local) patchLocalProfileById(req.studentId, {
         institutionId: institution.id, institutionName: institution.name,
+        // The student joined AFTER signing up, so the signup-time `accountType`
+        // was never updated — it stayed 'independent' while `institutionId` was
+        // set. Every school-side rule now reads `institutionId` (see
+        // trackRules.isSchoolLinked), but stamp the column too so the profile
+        // is not internally contradictory in the admin directory.
+        accountType: local.role === 'student' ? 'institution' : local.accountType,
         enrolledBatches: batch ? [batch.id] : [], sentInstitutionRequest: null,
         incomingInstitutionInvites: (local.incomingInstitutionInvites || []).filter(i => i.id !== req.id),
       });
@@ -5123,9 +6450,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     studentId: string,
     batchId: string
   ): Promise<{ ok: boolean; message: string }> => {
-    // F2: admin-only (the InstitutionDashboard caller is now view-guarded too).
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can enroll students.' };
+    // C2 (Students) — the capability, not the role: a coordinator runs the
+    // roster, a principal does not need a second rule to remember.
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include managing students.' };
     }
     const cleanId = studentId.trim().toUpperCase();
     const batch = institution.batches.find((b) => b.id === batchId);
@@ -5447,6 +6775,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         sentInstitutionRequest: null,
         institutionId: invite.institutionId,
         institutionName: invite.institutionName,
+        // A student who ACCEPTS an invite joined after signup; keep the
+        // account-type column consistent with the school link (see the same
+        // stamp in the admin-approval path).
+        accountType: currentUser.role === 'student' ? 'institution' : currentUser.accountType,
         enrolledBatches: invite.batchId
           ? Array.from(new Set([...(currentUser.enrolledBatches || []), invite.batchId]))
           : currentUser.enrolledBatches,
@@ -5468,8 +6800,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     requestId: string,
     batchId?: string
   ): Promise<{ ok: boolean; message: string }> => {
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can approve join requests.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include approving join requests.' };
     }
     const req = (institution.joinRequests || []).find((r) => r.id === requestId);
     if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
@@ -5497,8 +6829,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const rejectStudentJoinRequest = async (
     requestId: string
   ): Promise<{ ok: boolean; message: string }> => {
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can reject join requests.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include rejecting join requests.' };
     }
     const req = (institution.joinRequests || []).find((r) => r.id === requestId);
     if (!req) return { ok: false, message: 'This request no longer exists.' };
@@ -5576,13 +6908,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * has something true to render (the old version returned a bare boolean and
    * stored only an ID, so no name ever appeared).
    */
+  /**
+   * The faculty count of this campus.
+   *
+   * The owner counts as faculty when their designation makes them teach — a
+   * one-person tuition must never advertise "0 teachers".
+   */
+  const facultyCountNow = facultyCountWithOwner(institution, currentUser);
+
   const addTeacherToInstitution = async (
     teacherId: string
   ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = teacherId.trim().toUpperCase();
-    // Role gate — see addStudentToInstitution.
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can manage the faculty roster.' };
+    // Capability gate — hiring faculty is C4. The role alone is not enough
+    // any more: a coordinator runs batches and students, but not the roster.
+    if (!hasCampusCap(currentUser, 'C4')) {
+      return { ok: false, message: 'Your designation does not include managing the faculty roster.' };
     }
     if (!cleanId) return { ok: false, message: 'Enter the teacher’s School-Connect ID.' };
 
@@ -5604,6 +6945,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       avatar?: string;
     };
     let profile: FacultyHit | null = null;
+    /** The teacher's own account id — needed to link them to this campus. */
+    let teacherUid: string | null = null;
     if (getStorageModeFromConfig() === 'supabase') {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
@@ -5611,6 +6954,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         return { ok: false, message: `${cleanId} belongs to a ${hit.role} account, not a teacher.` };
       }
       profile = hit as unknown as FacultyHit;
+      teacherUid = (hit as { id?: string }).id || null;
     } else {
       const local = findLocalProfileBySchoolConnectId(cleanId);
       if (local) {
@@ -5618,6 +6962,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return { ok: false, message: `${cleanId} belongs to a ${local.role} account, not a teacher.` };
         }
         profile = local as unknown as FacultyHit;
+        teacherUid = local.id || null;
       } else if (isDemoUser(currentUser)) {
         const dirHit = TEACHERS_DIRECTORY.find((t) => (t.schoolConnectId || '').toUpperCase() === cleanId);
         if (!dirHit) return { ok: false, message: `No account found with ID ${cleanId}.` };
@@ -5628,6 +6973,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           message: `No account found with ID ${cleanId}. The teacher must register on this device first.`,
         };
       }
+    }
+
+    // LINK THE TEACHER TO THE INSTITUTE.
+    //
+    // The roster row below lives on the OWNER's institute row, but the
+    // teacher's own account has to learn that it now belongs to a campus —
+    // otherwise their teaching desk still says "Independent (no institution)"
+    // and their batches stay invisible. That is a write on ANOTHER account's
+    // profile, so it goes through the server's service role.
+    if (getStorageModeFromConfig() === 'supabase') {
+      const linked = await linkFacultyOnServer(cleanId, currentUser as unknown as Record<string, unknown>);
+      if (!linked.ok) return { ok: false, message: linked.message };
+    } else if (teacherUid) {
+      patchLocalProfileById(teacherUid, {
+        institutionId: institution.schoolConnectId || institution.id,
+        institutionName: institution.name,
+      });
     }
 
     const record: EnrolledTeacher = {
@@ -5644,7 +7006,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const prevTeachers = Array.isArray(prev.teachers) ? prev.teachers : [];
       return {
         ...prev,
-        totalTeachers: prevTeachers.length + 1,
+        // The owner counts as faculty when they teach, so the campus never
+        // advertises "0 teachers" for a tuition that runs on one person.
+        totalTeachers: facultyCountWithOwner({ enrolledTeachers: prev.enrolledTeachers }, currentUser) + 1,
         teachers: [...prevTeachers, record.teacherId],
         enrolledTeachers: [...(prev.enrolledTeachers || []), record],
       };
@@ -5654,13 +7018,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   /** Remove a faculty member from this institution's roster (the inverse). */
-  const removeTeacherFromInstitution = (teacherId: string): { ok: boolean; message: string } => {
+  const removeTeacherFromInstitution = async (
+    teacherId: string
+  ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = teacherId.trim().toUpperCase();
+    if (!hasCampusCap(currentUser, 'C4')) {
+      return { ok: false, message: 'Your designation does not include managing the faculty roster.' };
+    }
     const row = (institution.enrolledTeachers || []).find((r) => (r.teacherId || '').toUpperCase() === cleanId);
     if (!row) return { ok: false, message: `${cleanId} is not on the faculty roster.` };
+
+    // Unlink the teacher's account too, so they are not left pointing at a
+    // campus that no longer has them on its roster.
+    if (getStorageModeFromConfig() === 'supabase') {
+      await unlinkFacultyOnServer(cleanId, currentUser as unknown as Record<string, unknown>);
+    } else {
+      const local = findLocalProfileBySchoolConnectId(cleanId);
+      if (local?.id) {
+        patchLocalProfileById(local.id, { institutionId: undefined, institutionName: undefined });
+      }
+    }
     setInstitution((prev) => ({
       ...prev,
-      totalTeachers: Math.max(0, (Array.isArray(prev.teachers) ? prev.teachers : []).length - 1),
+      totalTeachers: Math.max(0, facultyCountNow - 1),
       teachers: (Array.isArray(prev.teachers) ? prev.teachers : []).filter((id) => (id || '').toUpperCase() !== cleanId),
       enrolledTeachers: (prev.enrolledTeachers || []).filter((r) => (r.teacherId || '').toUpperCase() !== cleanId),
     }));
@@ -5685,8 +7065,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     toBatchId: string
   ): Promise<{ ok: boolean; message: string }> => {
     const cleanId = studentId.trim().toUpperCase();
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can move students between batches.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include moving students.' };
     }
     const roster = institution.enrolledStudents || [];
     const row = roster.find((r) => (r.studentId || '').toUpperCase() === cleanId);
@@ -5697,7 +7077,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, message: `${cleanId} is already in ${target.name}.` };
     }
     const fromBatchId = row.batchId;
-    const fromName = row.batchName || row.batchId;
+    // Prefer the live batch list over the row's copy of the name: a batch can be
+    // renamed after a student joined it.
+    const fromName =
+      institution.batches.find((b) => String(b.id) === String(fromBatchId))?.name ||
+      row.batchName ||
+      row.batchId;
 
     setInstitution((prev) => ({
       ...prev,
@@ -5768,8 +7153,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const removeStudentFromInstitution = (studentId: string): { ok: boolean; message: string } => {
     const cleanId = studentId.trim().toUpperCase();
-    if (currentUser.role !== 'institution_admin') {
-      return { ok: false, message: 'Only an institution admin can unenrol students.' };
+    if (!hasCampusCap(currentUser, 'C2')) {
+      return { ok: false, message: 'Your designation does not include removing students.' };
     }
     const row = (institution.enrolledStudents || []).find((r) => (r.studentId || '').toUpperCase() === cleanId);
     if (!row) return { ok: false, message: `${cleanId} is not on this institution’s roster.` };
@@ -5829,6 +7214,41 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // instead of a failed request). Author + staff preview as before.
     if (isTestEmbargoed(test, currentUser)) {
       setTestPaperNotice(embargoMessage(test));
+      return;
+    }
+    // Lifecycle + attempt policy (migration 20261020110000). Students only —
+    // staff preview is a rehearsal and never counts against the paper.
+    if (currentUser.role === 'student') {
+      if (test.status === 'closed') {
+        setTestPaperNotice('This paper has closed. Earlier attempts are in My Tests History.');
+        return;
+      }
+      const closeMs = test.closesAt ? Date.parse(test.closesAt) : NaN;
+      if (Number.isFinite(closeMs) && closeMs < Date.now()) {
+        setTestPaperNotice('This paper closed on ' + new Date(closeMs).toLocaleString() + '.');
+        return;
+      }
+      const cap = Number(test.maxAttempts);
+      if (Number.isFinite(cap) && cap > 0) {
+        const used = (testAttempts || []).filter(
+          (attempt) => attempt.testId === test.id && attempt.userId === currentUser.id,
+        ).length;
+        if (used >= cap) {
+          setTestPaperNotice(
+            `This paper allows ${cap} attempt${cap === 1 ? '' : 's'} — you have already used ${used}.`,
+          );
+          return;
+        }
+      }
+    }
+    // Class / batch / draft targeting — the SAME rule the lists build. The
+    // lists hide what this viewer may not see, but a card can outlive a batch
+    // change or arrive from a stale quick-launch, and this function never
+    // checked targeting: a student could sit a paper aimed at another batch.
+    // (Server RLS stays the final authority; this makes the refusal legible.)
+    const refusal = startRefusalFor(currentUser, institution, test);
+    if (refusal) {
+      setTestPaperNotice(refusal);
       return;
     }
     setTestPaperNotice(null);
@@ -5896,7 +7316,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const addNewQuestion = (q: Question) => {
-    setQuestions((prev) => [q, ...prev]);
+    // Stamp the BANK the row belongs to before it is stored. The server's
+    // trigger is authoritative (migration 20261021150000), but a local/demo
+    // session has no trigger, and the picker's "whose question is this?" test
+    // must behave identically in both. Platform scope is never set here — only
+    // the admin importer, which runs as the service role, may write it.
+    setQuestions((prev) => [scopeQuestion(q, currentUser) as Question, ...prev]);
   };
 
   /**
@@ -5909,9 +7334,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
    * rule `deleteTest` already applies.
    */
   const ownsQuestion = (q: Question): boolean =>
-    q.authorId === currentUser.id ||
-    q.teacherId === currentUser.id ||
-    currentUser.role === 'institution_admin';
+    canManageQuestion(q, {
+      id: currentUser.id,
+      institutionId: currentUser.institutionId,
+      role: currentUser.role,
+    });
 
   // FIX(T-001): edit an owned question. Mutating `questions` state is enough to
   // persist — the existing `upsertCollection('questions', questions)` effect
@@ -6057,6 +7484,123 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     logAdminAction('delete_test', 'tests', testId, before, undefined, currentUser.id, currentUser.role);
   };
 
+  /**
+   * Duplicate a test as a private draft.
+   *
+   * Everything that made it a paper is copied (questions, duration, marks,
+   * negative marking, exam, audience scope); everything that belonged to the
+   * ORIGINAL is reset (id, attempt statistics, schedule, published status).
+   * A copy that inherited `attemptsCount` would report a history it never had.
+   */
+  const duplicateTest = (testId: string): Test | null => {
+    const source = tests.find((t) => t.id === testId);
+    if (!source) return null;
+    const isOwner =
+      source.authorId === currentUser.id || currentUser.role === 'institution_admin';
+    if (!isOwner) return null;
+    const copy: Test = {
+      ...source,
+      id: `test-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`,
+      title: `${source.title} (copy)`,
+      status: 'draft',
+      authorId: currentUser.id,
+      authorName: currentUser.name,
+      institutionId: currentUser.institutionId ?? source.institutionId,
+      createdAt: new Date().toISOString(),
+      attemptsCount: 0,
+      avgScore: 0,
+      // A copy is not live: a schedule and an audience would make it appear to
+      // students the moment it is saved.
+      scheduledAt: undefined,
+      closesAt: undefined,
+    };
+    setTests((prev) => [copy, ...prev]);
+    logAdminAction('duplicate_test', 'tests', copy.id, { from: testId, title: source.title }, { title: copy.title }, currentUser.id, currentUser.role);
+    return copy;
+  };
+
+  /**
+   * Grade the written answers of one attempt.
+   *
+   * Cloud mode PATCHes through the server route, because a teacher is not the
+   * author of the student's attempt row and RLS would (correctly) refuse a
+   * browser write. Local/demo mode has no server, so the same rule is applied
+   * locally: the caller must own the paper.
+   */
+  const gradeAttempt = async (
+    attemptId: string,
+    grades: Record<string, number>,
+  ): Promise<TestAttempt | null> => {
+    const target = testAttempts.find((row) => row.id === attemptId);
+    if (!target) return null;
+    const paper = tests.find((row) => row.id === target.testId);
+    const isOwner =
+      paper?.authorId === currentUser.id || currentUser.role === 'institution_admin';
+    if (!isOwner) return null;
+
+    let updated: TestAttempt | null = null;
+    if (getStorageModeFromConfig() === 'supabase') {
+      try {
+        const res = await authorizedFetch('/api/grading/marks', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ attemptId, grades }),
+        });
+        const data = await res.json().catch(() => null);
+        if (!res.ok || !data?.ok) return null;
+        if (data.attempt) updated = data.attempt as TestAttempt;
+      } catch {
+        return null;
+      }
+    }
+    if (!updated) {
+      updated = applyGrades(target, grades, currentUser.id, Number(paper?.marksPerQuestion) || 5);
+    }
+    setTestAttempts((prev) => prev.map((row) => (row.id === attemptId ? updated! : row)));
+    setCurrentAttempt((prev) => (prev?.id === attemptId ? updated! : prev));
+    logAdminAction('grade_attempt', 'test_attempts', attemptId, undefined, { graded: Object.keys(grades).length }, currentUser.id, currentUser.role);
+    return updated;
+  };
+
+  /**
+   * File the questions tagged with a free-text chapter under the canonical one.
+   *
+   * OWNERSHIP IS PART OF THE RULE. The question list is the union of the
+   * platform bank and every school's rows, so the previous version rewrote a
+   * PLATFORM question when a school admin mapped "Ray Optics" — a school
+   * tidying its own curriculum must never rewrite what every other school (and
+   * every independent student) reads. `canManageQuestion` is the same guard the
+   * authoring form uses, so "may I edit this" has one answer.
+   *
+   * The return value is what actually changed, not what matched, so the panel
+   * can tell "nothing to do" apart from "these rows are not yours".
+   */
+  const mapQuestionChapter = (
+    fromChapter: string,
+    target: { id: string; name: string; subject?: Question['subject']; standardClass?: string },
+  ): number => {
+    const wanted = String(fromChapter || '').trim().toLowerCase();
+    if (!wanted || !target.id) return 0;
+    const viewer = { id: currentUser.id, institutionId: currentUser.institutionId, role: currentUser.role };
+    let changed = 0;
+    setQuestions((prev) =>
+      prev.map((row) => {
+        if (String(row.chapter || '').trim().toLowerCase() !== wanted) return row;
+        if ((row as Question & { chapterId?: string }).chapterId === target.id) return row;
+        if (!canManageQuestion(row, viewer)) return row;
+        changed += 1;
+        return {
+          ...row,
+          chapter: target.name,
+          ...(target.subject ? { subject: target.subject } : {}),
+          ...(target.standardClass ? { standardClass: target.standardClass } : {}),
+          chapterId: target.id,
+        } as Question;
+      }),
+    );
+    return changed;
+  };
+
   // FIX(T-003): edit an owned test in place. Ownership mirrors deleteTest exactly
   // so the two helpers can never disagree about who may touch a row. Persistence
   // rides the existing `upsertCollection('tests', ...)` effect.
@@ -6071,6 +7615,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       target.authorId === currentUser.id ||
       currentUser.role === 'institution_admin';
     if (!isOwner) return false;
+    // A published paper is immutable in the fields that define scoring. The
+    // caller offers "duplicate & edit" instead; allowing this would rewrite
+    // what already-recorded attempts were scored against.
+    if (target.status === 'published') {
+      const paperFields: (keyof Test)[] = [
+        'questions',
+        'questionCount',
+        'durationMinutes',
+        'totalMarks',
+        'negativeMarks',
+        'difficulty',
+        'testType',
+        'targetExam',
+      ];
+      if (paperFields.some((field) => field in patch)) return false;
+    }
     const safe: Partial<Test> = { ...patch };
     delete safe.id;
     delete safe.authorId;
@@ -6302,15 +7862,64 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return saved;
   };
 
+  /**
+   * Whose syllabus row is this, and may the current user write to it?
+   *
+   *   platform row (no owner)  → only the platform admin edits it in place
+   *   another school's row     → nobody but that school (and the admin)
+   *   my school's row          → me
+   *
+   * School staff editing a PLATFORM chapter get a copy instead (copy-on-write),
+   * because "Ray Optics" belongs to every school at once: one admin tidying up
+   * the topic list must not rewrite the curriculum the others bought.
+   */
+  const syllabusWriteMode = (
+    chapter: SyllabusChapter | undefined
+  ): 'in_place' | 'copy' | 'foreign' | 'missing' => {
+    if (!chapter) return 'missing';
+    const owner = (chapter as SyllabusChapter & { institutionId?: string | null }).institutionId || '';
+    const mine = currentUser?.institutionId || '';
+    if (!owner) return platformAdmin || !mine ? 'in_place' : 'copy';
+    if (owner === mine) return 'in_place';
+    return platformAdmin ? 'in_place' : 'foreign';
+  };
+
   const updateSyllabusChapter = async (
     chapterId: string,
     updates: Partial<SyllabusChapter>
   ): Promise<CatalogMutationResult> => {
+    const existing = syllabus.find((c) => c.id === chapterId);
+    const mode = syllabusWriteMode(existing);
+    if (mode === 'missing') return { ok: true, message: '' };
+    if (mode === 'foreign') {
+      return {
+        ok: false,
+        message: 'Yeh chapter kisi doosre school ka hai — ise edit nahi kar sakte.',
+      };
+    }
+    if (mode === 'copy' && existing) {
+      // A school editing the shared syllabus: save its own copy, leave the
+      // platform row exactly as every other reader sees it.
+      const freshId = `ch_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
+      const copy = copyOnWriteChapter(existing, currentUser.institutionId || '', {
+        id: freshId,
+        name: (updates.name || existing.name) as string,
+      });
+      const merged = { ...copy, ...updates, id: freshId } as SyllabusChapter;
+      // Topics edited here are the school's own; their ids must not collide with
+      // the platform row's topic ids in any aggregate view.
+      merged.topics = (updates.topics || copy.topics).map((topic) => ({ ...topic }));
+      merged.institutionId = currentUser.institutionId;
+      merged.sourceChapterId = existing.id;
+      const saved = await addSyllabusChapter(merged);
+      if (!saved.ok) return saved;
+      return {
+        ok: true,
+        message: `"${merged.name}" aapke school ka apna chapter ban gaya — default syllabus waise hi rahega.`,
+      };
+    }
     const previous = syllabus;
-    const merged = (() => {
-      const existing = previous.find((c) => c.id === chapterId);
-      return existing ? { ...existing, ...updates } : null;
-    })();
+    const merged = existing ? { ...existing, ...updates } : null;
     setSyllabus((prev) => prev.map((ch) => (ch.id === chapterId ? { ...ch, ...updates } : ch)));
     if (!merged) return { ok: true, message: '' };
     const saved = await persistSyllabusChapter('publish', merged);
@@ -6319,6 +7928,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const deleteSyllabusChapter = async (chapterId: string): Promise<CatalogMutationResult> => {
+    const existing = syllabus.find((ch) => ch.id === chapterId);
+    const mode = syllabusWriteMode(existing);
+    if (mode === 'foreign') {
+      return {
+        ok: false,
+        message: 'Yeh chapter kisi doosre school ka hai — ise delete nahi kar sakte.',
+      };
+    }
+    if (mode === 'copy') {
+      // Deleting a platform chapter must never remove it for everybody; a
+      // school that does not want it can simply leave it alone.
+      return {
+        ok: false,
+        message: 'Yeh default (platform) chapter hai — school ise delete nahi kar sakta.',
+      };
+    }
     const previous = syllabus;
     setSyllabus((prev) => prev.filter((ch) => ch.id !== chapterId));
     const saved = await persistSyllabusChapter('remove', chapterId);
@@ -8037,6 +9662,12 @@ id: uniqueLocalId('msg_ai'),
         sessionBacking,
         platformAdmin,
         platformAdminPreview,
+        demo,
+        loadDemoSchool,
+        removeDemoSchool,
+        switchDemoLens,
+        exitDemoLens,
+        refreshDemoStatus,
         isSessionDegraded,
         retrySessionUpgrade,
         registerAccount,
@@ -8054,9 +9685,13 @@ id: uniqueLocalId('msg_ai'),
         setIsRoleSheetOpen,
         currentExam,
         setCurrentExam,
+        enrollExam,
         updateStudentTrack,
         institution,
         updateInstitution,
+        myBatches,
+        myBatchStudents,
+        becomeInstituteFounder,
         sendChildLinkRequest,
         acceptChildLinkRequest,
         rejectChildLinkRequest,
@@ -8065,6 +9700,7 @@ id: uniqueLocalId('msg_ai'),
         refreshLinkStatus,
         childMirror,
         refreshChildMirror,
+        changeInstituteDesignation,
         addStudentToInstitution,
         addTeacherToInstitution,
         removeTeacherFromInstitution,
@@ -8104,6 +9740,9 @@ id: uniqueLocalId('msg_ai'),
         importQuestionBank,
         createTest,
         deleteTest,
+        duplicateTest,
+        gradeAttempt,
+        mapQuestionChapter,
         updateTest,
         marketplaceItems: accountDataReady ? marketplaceItems : [],
         addMarketplaceItem,

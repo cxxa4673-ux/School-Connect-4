@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -26,6 +26,7 @@ import { MindMapView } from '../mindmap/MindMapView';
 import { buildChapterDeck } from '../../lib/revisionContent';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
+import { seesPYQ } from '../../lib/trackRules';
 import { requestPyqOpen, requestRevisionOpen, requestStudyOpen, LAST_DECK_KEY } from '../../lib/studyHandoff';
 
 /**
@@ -58,7 +59,10 @@ export const MapsWithCards: React.FC = () => {
     importLibraryCards,
     generateCardsWithAI,
   } = useStudy();
-  const { bookmarks, questions, currentExam, setCurrentView, triggerAIQuickPrompt } = useApp();
+  const { bookmarks, questions, currentExam, setCurrentView, triggerAIQuickPrompt, currentUser } = useApp();
+  // Prep-track only — the PYQ view is refused for a school-only student
+  // (trackRules.seesPYQ), so the button is hidden instead of bouncing them.
+  const pyqAllowed = seesPYQ(currentUser);
   const { items: knowledge } = useChapterKnowledge();
 
   const [tab, setTab] = useState<Tab>('map');
@@ -635,12 +639,14 @@ export const MapsWithCards: React.FC = () => {
                   <Button variant="ghost" onClick={() => setTab('map')}>
                     <Network className="w-3 h-3" /> Mind map
                   </Button>
-                  <Button variant="ghost" onClick={() => {
-                      requestPyqOpen({ subject: currentChapter.subject, chapter: currentChapter.chapter });
-                      setCurrentView('pyq');
-                    }}>
-                    <Target className="w-3 h-3 text-rose-300" /> PYQs
-                  </Button>
+                  {pyqAllowed && (
+                    <Button variant="ghost" onClick={() => {
+                        requestPyqOpen({ subject: currentChapter.subject, chapter: currentChapter.chapter });
+                        setCurrentView('pyq');
+                      }}>
+                      <Target className="w-3 h-3 text-rose-300" /> PYQs
+                    </Button>
+                  )}
                 </div>
               )}
 

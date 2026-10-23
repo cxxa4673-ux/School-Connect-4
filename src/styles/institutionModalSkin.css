@@ -1,0 +1,118 @@
+/*!
+ * Institution console — the account sheet, in Registrar colours.
+ *
+ * The profile sheet is shared by every role and is driven entirely by the
+ * Gradebook desk tokens (`--surface`, `--ink`, `--line`, …). The campus console
+ * is a light Registrar page, so a dark-green sheet on top of it was the last
+ * old-theme surface an institution admin could reach (Account → Edit profile).
+ *
+ * Rather than fork a 2,400-line component, this sheet re-points the desk tokens
+ * at the Registrar palette for `.inst-modal-skin` only — applied when the
+ * signed-in role is `institution_admin`. Every rule is scoped to that class, so
+ * students, teachers and parents keep the sheet they already had.
+ */
+
+.gb-portal.inst-modal-skin,
+.gb-portal.inst-modal-skin[data-bs-theme='dark'] {
+  --bg: #f2f5f6;
+  --surface: #ffffff;
+  --surface-2: #f6f8f9;
+  --surface-3: #eef2f4;
+  --line: #e2e8ec;
+  --line-2: #cfd7dd;
+  --line-soft: #eef2f4;
+  --rule: rgba(21, 34, 43, .07);
+
+  --ink: #15222b;
+  --ink-2: #33454f;
+  --muted: #5b6b75;
+  --faint: #a3adb5;
+
+  --brand: #0e5e61;
+  --brand-strong: #0a4b4e;
+  --brand-ink: #0e5e61;
+  --brand-soft: #e2eff0;
+  --brand-fill: #0e5e61;
+  --on-brand: #ffffff;
+
+  --accent: #8a5300;
+  --accent-fill: #e3a52b;
+  --accent-hover: #c9891b;
+  --accent-soft: #fcefd3;
+  --accent-ink: #8a5300;
+  --on-accent: #3b2600;
+
+  --warn-soft: #fcefd3;
+  --warn-ink: #8a5300;
+  --danger: #b1261d;
+
+  --phys: #0e5e61;
+  --phys-soft: #e2eff0;
+  --phys-ink: #0e5e61;
+
+  font-family: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+/* The shared Button primitive still speaks the old Tailwind vocabulary
+ * (blue primary / slate secondary / emerald success / rose danger). Inside the
+ * sheet those become the console's own button styles. */
+.gb-portal.inst-modal-skin button[class] {
+  border-radius: 10px;
+  font-family: inherit;
+  font-weight: 700;
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-slate-8'] {
+  background: #ffffff;
+  border-color: var(--line-2);
+  color: var(--ink);
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-slate-8']:hover {
+  background: var(--surface-2);
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-blue-6'] {
+  background: var(--brand-fill);
+  border-color: var(--brand-fill);
+  color: #ffffff;
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-blue-6']:hover {
+  background: var(--brand-strong);
+  border-color: var(--brand-strong);
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-emerald-6'] {
+  background: #22804b;
+  border-color: #22804b;
+  color: #ffffff;
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-rose-6'] {
+  background: #c73e32;
+  border-color: #c73e32;
+  color: #ffffff;
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-transparent'] {
+  background: transparent;
+  border-color: transparent;
+  color: var(--ink-2);
+}
+
+.gb-portal.inst-modal-skin button[class*='bg-transparent']:hover {
+  background: var(--surface-2);
+  color: var(--brand-ink);
+}
+
+/* Chips in the sheet carry the same dark slate fill. */
+.gb-portal.inst-modal-skin [class*='bg-slate-8'] {
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.gb-portal.inst-modal-skin [class*='border-slate-7'],
+.gb-portal.inst-modal-skin [class*='border-slate-8'] {
+  border-color: var(--line);
+}

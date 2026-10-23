@@ -19,11 +19,12 @@
     "preview:ai-formatting": "esbuild scripts/render-ai-preview.tsx --bundle --platform=node --format=cjs --loader:.css=empty --external:@tailwindcss/node --external:@tailwindcss/oxide --outfile=node_modules/.cache/ai-formatting-preview.cjs --log-level=warning && node node_modules/.cache/ai-formatting-preview.cjs",
     "check:chat": "node scripts/check-chat-schema.mjs",
     "check:question-assets": "node scripts/check-question-assets.mjs",
-    "check:schema": "node scripts/audit-schema-drift.mjs && node scripts/audit-schema-drift.mjs --setup && node scripts/audit-setup-coverage.mjs && node scripts/check-auth-schema-ddl.mjs && node scripts/sync-setup-sql.mjs --check && node scripts/check-sql-applies.mjs",
+    "check:schema": "node scripts/audit-schema-drift.mjs && node scripts/audit-schema-drift.mjs --setup && node scripts/audit-setup-coverage.mjs && node scripts/check-auth-schema-ddl.mjs && node scripts/sync-setup-sql.mjs --check && node scripts/check-sql-applies.mjs && node scripts/check-additive-sql.mjs",
     "check:setup-coverage": "node scripts/audit-setup-coverage.mjs",
     "check:sql-applies": "node scripts/check-sql-applies.mjs",
     "test:store-db": "node scripts/check-store-migrations.mjs",
     "test:parent-link-db": "node scripts/check-parent-link-guard.mjs",
+    "test:designation-db": "node scripts/check-designation-guard.mjs",
     "test:embargo-db": "node scripts/check-test-embargo.mjs",
     "audit:teacher": "TEACHER_AUDIT_FILE=/tmp/audit-all.json vitest run --config vitest.audit.config.ts",
     "check:auth-schema": "node scripts/check-auth-schema-ddl.mjs",
@@ -33,9 +34,15 @@
     "check:preparation": "node scripts/check-preparation-deployment.mjs",
     "check:design": "node scripts/audit-design-tokens.mjs",
     "check:buttons": "node scripts/button-inventory.mjs --check",
-    "legal:export": "tsx scripts/export-legal-content.ts"
+    "legal:export": "tsx scripts/export-legal-content.ts",
+    "check:pending-batch": "node scripts/check-pending-batch.mjs",
+    "check:additive": "node scripts/check-additive-sql.mjs",
+    "check:additive:strict": "node scripts/check-additive-sql.mjs --strict",
+    "check:demo-purge": "node scripts/check-demo-purge.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1153.0",
+    "@aws-sdk/s3-request-presigner": "^3.1153.0",
     "@google/genai": "^2.4.0",
     "@sentry/node": "^10.72.0",
     "@sentry/react": "^10.73.0",
@@ -60,9 +67,11 @@
     "lucide-react": "^0.546.0",
     "motion": "^12.23.24",
     "multer": "^2.4.0",
+    "pdfjs-dist": "^4.10.38",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
     "recharts": "^3.10.1",
+    "tesseract.js": "^5.1.1",
     "zod": "^4.5.4"
   },
   "devDependencies": {

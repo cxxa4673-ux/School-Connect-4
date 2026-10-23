@@ -4,6 +4,7 @@ import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, M
 import { Button } from '../ui/Button';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { isViewAllowedForRole } from '../../lib/viewRoute';
+import { seesPYQ } from '../../lib/trackRules';
 
 export const MobileBottomNavigation: React.FC = () => {
   const { currentView, setCurrentView, currentUser, setIsAIAssistantOpen } = useApp();
@@ -90,7 +91,20 @@ export const MobileBottomNavigation: React.FC = () => {
       <Button
         id="mobile-nav-study-tab"
         variant={isStudyActive ? 'primary' : 'ghost'}
-        onClick={() => setCurrentView(currentUser.role === 'student' ? (currentUser.targetExam ? 'pyq' : 'syllabus') : currentUser.role === 'institution_admin' ? 'pyq' : 'syllabus')}
+        // A school-only student (`seesPYQ` false) has no PYQ screen: the tap
+        // used to open it anyway and the role/track guard bounced them home
+        // with a refusal notice. Send them to the syllabus tracker instead.
+        onClick={() =>
+          setCurrentView(
+            currentUser.role === 'student'
+              ? seesPYQ(currentUser)
+                ? 'pyq'
+                : 'syllabus'
+              : currentUser.role === 'institution_admin'
+                ? 'pyq'
+                : 'syllabus',
+          )
+        }
         aria-current={isStudyActive ? 'page' : undefined}
         size="sm"
         className="min-w-0 flex-1 flex-col gap-0.5"
