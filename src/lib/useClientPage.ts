@@ -10,7 +10,20 @@
 import { useEffect, useMemo, useState } from 'react';
 import { clampPage, totalPagesFor } from './pagination';
 
-export function useClientPage<T>(items: readonly T[], pageSize: number, resetKey = '') {
+/** Everything a page footer needs, independent of the rows themselves. */
+export type ClientPageState = {
+  page: number;
+  setPage: (page: number) => void;
+  total: number;
+  totalPages: number;
+  pageSize: number;
+};
+
+export function useClientPage<T>(
+  items: readonly T[],
+  pageSize: number,
+  resetKey = '',
+): ClientPageState & { visible: T[] } {
   const [page, setPage] = useState(0);
   useEffect(() => {
     setPage(0);

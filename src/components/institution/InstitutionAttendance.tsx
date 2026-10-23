@@ -8,7 +8,16 @@ import {
   studentsNeedingFollowUp,
 } from '../../lib/institutionPortalData';
 import { dateInAppZone } from '../../lib/appDate';
-import { EmptyState, InstitutionPageHead, LoadingRows, Panel, RosterAvatar } from './InstitutionUi';
+import { useClientPage } from '../../lib/useClientPage';
+import { PAGE_SIZE } from '../../lib/pageSizes';
+import {
+  ClientPager,
+  EmptyState,
+  InstitutionPageHead,
+  LoadingRows,
+  Panel,
+  RosterAvatar,
+} from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 
 // The register's "today" is the SCHOOL's day (Asia/Kolkata), not UTC's.
@@ -80,6 +89,11 @@ const InstitutionAttendance: React.FC = () => {
     );
     return studentsNeedingFollowUp(classroom.records, 3).filter((row) => scoped.has(row.studentId.toUpperCase()));
   }, [classroom.records, institution.enrolledStudents, activeBatch]);
+
+  // The register is read one page at a time: a 40-child batch should not push
+  // the "call home" panel a screen and a half down.
+  const rosterPages = useClientPage(roster, PAGE_SIZE.register, `${activeBatch?.id || ''}|${date}`);
+  const pagedRoster = rosterPages.visible;
 
   const batchNames = useMemo(
     () => new Map(batches.map((batch) => [String(batch.id), String(batch.name)])),
@@ -182,7 +196,7 @@ const InstitutionAttendance: React.FC = () => {
                     </tr>
                   </thead>
                   <tbody>
-                    {roster.map((row) => {
+                    {pagedRoster.map((row) => {
                       const status = statusFor(row.studentId);
                       return (
                         <tr key={`${row.studentId}-${row.batchId}`}>
@@ -212,6 +226,7 @@ const InstitutionAttendance: React.FC = () => {
                 </table>
               </div>
             )}
+            {roster.length > 0 ? <ClientPager p={rosterPages} label="students" /> : null}
           </Panel>
 
           <div className="inst-stack">

@@ -958,7 +958,21 @@
    9. Tables, badges, avatars
    ------------------------------------------------------------------------ */
 .inst-portal .table-wrap { overflow-x: auto; }
-.inst-portal .table-scroll { max-height: 262px; overflow: auto; border: 1px solid var(--rg-line); border-radius: var(--rg-radius-sm); }
+/*
+ * NO vertical clamp.
+ *
+ * This used to be `max-height: 262px; overflow: auto` — four rows, then a
+ * scrollbar inside a panel that already sits inside a scrolling page. Every
+ * list of more than four rows (papers, results, faculty, batches) looked cut
+ * off, and a nested scrollbar is the one thing a table should never have when
+ * the page can scroll instead.
+ *
+ * Lists are now paged (see `Pager` in InstitutionUi.tsx, used with a page size
+ * chosen per tab), and whatever fits on screen is shown in full. Horizontal
+ * overflow stays: a wide table still needs it on a laptop.
+ */
+.inst-portal .table-scroll { overflow-x: auto; border: 1px solid var(--rg-line); border-radius: var(--rg-radius-sm); }
+.inst-portal .table-scroll table { margin-bottom: 0; }
 .inst-portal .table-data { width: 100%; border-collapse: separate; border-spacing: 0; font-size: .875rem; font-variant-numeric: tabular-nums; }
 .inst-portal .table-data th,
 .inst-portal .table-data td { padding: 11px 14px; border-bottom: 1px solid var(--rg-line); text-align: left; vertical-align: middle; }

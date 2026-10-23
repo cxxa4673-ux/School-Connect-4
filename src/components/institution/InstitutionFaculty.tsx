@@ -3,7 +3,10 @@ import { GraduationCap, Search, Trash2, UserPlus } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyRosterWithOwner } from '../../lib/faculty';
 import { hasCampusCap } from '../../lib/designations';
+import { useClientPage } from '../../lib/useClientPage';
+import { PAGE_SIZE } from '../../lib/pageSizes';
 import {
+  ClientPager,
   EmptyState,
   InstitutionPageHead,
   Panel,
@@ -49,6 +52,9 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
         entry.subject.toLowerCase().includes(needle),
     );
   }, [roster, query]);
+
+  const staffPages = useClientPage(visible, PAGE_SIZE.staff, query);
+  const paged = staffPages.visible;
 
   const batchLoad = useMemo(() => {
     const load = new Map<string, number>();
@@ -174,7 +180,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
                 </tr>
               </thead>
               <tbody>
-                {visible.map((entry) => (
+                {paged.map((entry) => (
                   <tr key={entry.id}>
                     <td>
                       <span className="person">
@@ -217,6 +223,7 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
             </table>
           </div>
         )}
+        {visible.length > 0 ? <ClientPager p={staffPages} label="staff" /> : null}
       </Panel>
     </div>
   );

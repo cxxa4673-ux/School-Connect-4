@@ -22,8 +22,7 @@ import {
 import { useCampusClassroom } from './useCampusClassroom';
 import InstitutionStudentProfile from './InstitutionStudentProfile';
 import { dateInAppZone } from '../../lib/appDate';
-
-const PAGE_SIZE = 25;
+import { PAGE_SIZE } from '../../lib/pageSizes';
 
 /**
  * The campus directory.
@@ -86,7 +85,7 @@ const InstitutionStudents: React.FC<{
     [roster, query, batchId, classLevel],
   );
   const sorted = useMemo(() => sortRoster(filtered, sortKey, sortDir), [filtered, sortKey, sortDir]);
-  const pageRows = useMemo(() => paginate(sorted, page, PAGE_SIZE), [sorted, page]);
+  const pageRows = useMemo(() => paginate(sorted, page, PAGE_SIZE.roster), [sorted, page]);
 
   const attemptCount = useMemo(() => {
     const counts = new Map<string, number>();

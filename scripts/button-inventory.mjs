@@ -58,6 +58,10 @@ const TEMPLATE_BUTTON_CLASSES = [
   // `.class-title-link` right beside it.
   'class-title-link',
   'reg-chip',
+  // The faculty desk's page footer (TeacherPager). The campus console's `.pager-btn`
+  // is the same control in the Registrar sheet; this is its Gradebook twin,
+  // styled by `.gb-portal .gb-pager-btn` in teacherPortalExtras.css.
+  'gb-pager-btn',
   // A template tone chip used as a hit target (chapter library material,
   // filter pills). The tone class carries the whole look.
   'chip',

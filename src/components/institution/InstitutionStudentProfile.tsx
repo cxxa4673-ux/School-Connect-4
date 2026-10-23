@@ -6,7 +6,9 @@ import {
   studentAttendancePct,
   type AttendanceRecord,
 } from '../../lib/institutionPortalData';
-import { EmptyState, Panel, RosterAvatar } from './InstitutionUi';
+import { useClientPage } from '../../lib/useClientPage';
+import { PAGE_SIZE } from '../../lib/pageSizes';
+import { ClientPager, EmptyState, Panel, RosterAvatar } from './InstitutionUi';
 import { dateInAppZone, recentDays } from '../../lib/appDate';
 
 
@@ -51,6 +53,12 @@ const InstitutionStudentProfile: React.FC<{
         .sort((a, b) => String(b.completedAt || '').localeCompare(String(a.completedAt || ''))),
     [testAttempts, key],
   );
+
+  // One page of papers, in line with the Examinations tab: a child with two
+  // terms of mocks should not push the attendance and guardian panels off the
+  // screen.
+  const attemptPages = useClientPage(attempts, PAGE_SIZE.results, key);
+  const pagedAttempts = attemptPages.visible;
 
   const mine = useMemo(
     () => records.filter((record) => String(record.studentId || '').toUpperCase() === key),
@@ -230,7 +238,7 @@ const InstitutionStudentProfile: React.FC<{
                         </tr>
                       </thead>
                       <tbody>
-                        {attempts.map((attempt) => (
+                        {pagedAttempts.map((attempt) => (
                           <tr key={attempt.id}>
                             <td>{attempt.testTitle}</td>
                             <td>
@@ -248,6 +256,7 @@ const InstitutionStudentProfile: React.FC<{
                     </table>
                   </div>
                 )}
+                {attempts.length > 0 ? <ClientPager p={attemptPages} label="papers" /> : null}
               </Panel>
             </div>
           </div>

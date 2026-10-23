@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { History, RefreshCw, Search } from 'lucide-react';
+import { PAGE_SIZE } from '../../lib/pageSizes';
 import { CsvButton, downloadCsv, EmptyState, InstitutionPageHead, LoadingRows, Panel, Pager } from './InstitutionUi';
 import { useInstitutionAudit, type InstitutionAuditEntry } from './useInstitutionAudit';
 import { dateInAppZone } from '../../lib/appDate';
@@ -33,8 +34,6 @@ const auditCsv = (rows: InstitutionAuditEntry[]): string => {
   return lines.join('\r\n');
 };
 
-const PAGE_SIZE = 20;
-
 /**
  * The activity log.
  *
@@ -66,10 +65,10 @@ const InstitutionAudit: React.FC = () => {
   }, [entries, query, actor]);
 
   const pageRows = useMemo(() => {
-    const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+    const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE.audit));
     const current = Math.min(page, pages);
-    const start = (current - 1) * PAGE_SIZE;
-    const rows = filtered.slice(start, start + PAGE_SIZE);
+    const start = (current - 1) * PAGE_SIZE.audit;
+    const rows = filtered.slice(start, start + PAGE_SIZE.audit);
     return {
       rows,
       page: current,

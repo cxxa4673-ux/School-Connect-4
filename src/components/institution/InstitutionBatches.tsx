@@ -4,7 +4,9 @@ import { useApp } from '../../context/AppContext';
 import type { Batch, ExamType } from '../../types';
 import { hasCampusCap } from '../../lib/designations';
 import { facultyRosterWithOwner } from '../../lib/faculty';
-import { EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
+import { useClientPage } from '../../lib/useClientPage';
+import { PAGE_SIZE } from '../../lib/pageSizes';
+import { ClientPager, EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
 
 const BATCH_NAME_MAX = 60;
 
@@ -45,6 +47,8 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
   const canManage = hasCampusCap(currentUser, 'C1');
   const faculty = useMemo(() => facultyRosterWithOwner(institution, currentUser), [institution, currentUser]);
   const batches = institution.batches || [];
+  const batchPages = useClientPage(batches, PAGE_SIZE.batches);
+  const pagedBatches = batchPages.visible;
 
   const strength = useMemo(() => {
     const counts = new Map<string, number>();
@@ -225,7 +229,7 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
                 </tr>
               </thead>
               <tbody>
-                {batches.map((batch) => {
+                {pagedBatches.map((batch) => {
                   const count = strength.get(String(batch.id)) || 0;
                   const cap = batch.totalSeats;
                   return (
@@ -341,6 +345,7 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
               </tbody>
             </table>
           </div>
+          <ClientPager p={batchPages} label="batches" />
         </Panel>
       )}
 
