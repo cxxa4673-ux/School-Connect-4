@@ -111,22 +111,24 @@ describe('demo console edits persist', () => {
     expect(currentDemoSchool()?.appInstitution?.batches?.length).toBe(14);
   }, 60_000);
 
-  it('survives a Teacher → Principal lens round trip', async () => {
+  it('survives a walk through every lens', async () => {
     const { ownerId } = await bootDemo('admin');
     await createBatch('PERSIST LENS');
     expect(currentDemoSchool()?.appInstitution?.batches?.length).toBe(14);
 
-    const teacher = within(document.querySelector('[aria-label="Demo role"]') as HTMLElement);
-    fireEvent.click(teacher.getByRole('button', { name: /Teacher/i }));
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-    });
-
-    const principal = within(document.querySelector('[aria-label="Demo role"]') as HTMLElement);
-    fireEvent.click(principal.getByRole('button', { name: /Principal/i }));
-    await act(async () => {
-      await new Promise((resolve) => setTimeout(resolve, 1500));
-    });
+    /** Walk every persona the strip offers, checking the school each time. */
+    const wear = async (lens: RegExp) => {
+      const strip = within(document.querySelector('[aria-label="Demo role"]') as HTMLElement);
+      fireEvent.click(strip.getByRole('button', { name: lens }));
+      await act(async () => {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+      });
+      expect(currentDemoSchool()?.appInstitution?.batches?.length).toBe(14);
+    };
+    await wear(/Teacher/i);
+    await wear(/Student/i);
+    await wear(/Parent/i);
+    await wear(/Principal/i);
 
     // Same school, same owner: a lens is a view, not a second account.
     expect(demoStoreOwner()).toBe(ownerId);
