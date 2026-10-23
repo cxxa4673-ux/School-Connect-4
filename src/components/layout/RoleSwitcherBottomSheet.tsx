@@ -15,6 +15,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { clickableProps } from '../../lib/a11yClickable';
 
 export const RoleSwitcherBottomSheet: React.FC = () => {
   const {
@@ -217,7 +218,8 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
             return (
               <div
                 key={r.id}
-                onClick={() => handleSelectRole(r.id)}
+                {...clickableProps(() => handleSelectRole(r.id), `${r.title} — ${r.badge}${isSelected ? ' (selected)' : ''}`)}
+                aria-pressed={isSelected}
                 className={`p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
                   isSelected
                     ? `${r.activeBorder} ${r.activeGlow}`
@@ -277,10 +279,10 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
           {/* Platform Admin Console Option (Available in demo sessions or for verified platform admins) */}
           {(isDemoUser(currentUser) || platformAdmin) && (
             <div
-              onClick={() => {
+              {...clickableProps(() => {
                 setIsRoleSheetOpen(false);
                 setCurrentView('admin-console');
-              }}
+              }, 'Open the platform admin console')}
               className="p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-900/30 text-slate-300 transition-all duration-200 cursor-pointer active:scale-[0.98]"
             >
               <div className="flex items-start justify-between gap-3">

@@ -9,7 +9,9 @@
  * actually calls it.
  */
 import { describe, expect, it } from 'vitest';
-import { createTestAudienceGate, viewerBatchesFor } from '../testListAudience';
+import { createTestAudienceGate, startRefusalFor, viewerBatchesFor } from '../testListAudience';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import type { Institution, Test, TestAttempt, UserProfile } from '../../types';
 
 const student = (over: Partial<UserProfile> = {}): UserProfile =>
@@ -129,5 +131,59 @@ describe('createTestAudienceGate — the student feed', () => {
   it('viewerBatchesFor tolerates a missing roster and a missing profile list', () => {
     expect(viewerBatchesFor({ enrolledBatches: undefined, schoolConnectId: '' }, null)).toEqual([]);
     expect(viewerBatchesFor({ enrolledBatches: ['a'], schoolConnectId: 'x' }, undefined)).toEqual(['a']);
+  });
+});
+
+/**
+ * THE SECOND LINE OF DEFENCE.
+ *
+ * The lists hide papers the viewer cannot see, but `startCBTTest` is also
+ * reachable from a stale quick-launch card, a deep link with a paper already in
+ * state, or a batch change that happened after the card rendered. It checked
+ * the embargo, the closed state and the attempt cap — never class/batch
+ * targeting — so the wrong student's paper could be started.
+ */
+describe('startRefusalFor — starting a school paper', () => {
+  it('allows a paper the student may see', () => {
+    expect(startRefusalFor(student(), institution(), paper({}))).toBeNull();
+  });
+
+  it('refuses a draft, with a sentence that says why', () => {
+    const msg = startRefusalFor(student(), institution(), paper({ status: 'draft' }));
+    expect(msg).toMatch(/draft/i);
+  });
+
+  it('refuses another batch and names the action', () => {
+    const msg = startRefusalFor(student(), institution(), paper({ batchIds: ['b-12b'] }));
+    expect(msg).toMatch(/not assigned to your batch/i);
+    expect(msg).toMatch(/teacher/i);
+  });
+
+  it('refuses another class and names the class', () => {
+    const msg = startRefusalFor(student(), institution(), paper({ standardClass: 'Class 12' }));
+    expect(msg).toContain('Class 12');
+  });
+
+  it('refuses another school’s paper', () => {
+    const msg = startRefusalFor(student(), institution(), paper({ institutionId: 'inst-2' }));
+    expect(msg).toMatch(/another school/i);
+  });
+
+  it('never gates a platform/prep paper or a non-student', () => {
+    expect(startRefusalFor(student(), institution(), paper({ institutionId: undefined }))).toBeNull();
+    const teacher = student({ id: 't-1', role: 'teacher' });
+    expect(startRefusalFor(teacher, institution(), paper({ status: 'draft' }))).toBeNull();
+    const parent = student({ id: 'p-1', role: 'parent' });
+    expect(startRefusalFor(parent, institution(), paper({ batchIds: ['b-12b'] }))).toBeNull();
+  });
+
+  it('is still wired into startCBTTest (a hidden card is not a guard)', () => {
+    const source = readFileSync(resolve(process.cwd(), 'src/context/AppContext.tsx'), 'utf8');
+    expect(source).toContain('startRefusalFor(currentUser, institution, test)');
+    // …and it must refuse BEFORE the engine opens.
+    const refusalAt = source.indexOf('startRefusalFor(currentUser, institution, test)');
+    const openAt = source.indexOf("setCurrentView('cbt-engine')", refusalAt);
+    expect(refusalAt).toBeGreaterThan(-1);
+    expect(openAt).toBeGreaterThan(refusalAt);
   });
 });

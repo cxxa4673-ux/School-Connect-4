@@ -124,3 +124,61 @@ export function createTestAudienceGate(
     canSit: (test: Test) => canSee(test) && attemptsLeftFor(test) !== 0,
   };
 }
+
+/**
+ * Why a STUDENT may not start this paper — or `null` when they may.
+ *
+ * The lists hide papers the viewer cannot see, so this is the second line of
+ * defence: a card can outlive a batch change (the roster moves a student the
+ * same day), arrive from a stale dashboard quick-launch, or be reached through
+ * `?view=cbt-engine` with a paper already in state. `startCBTTest` checked the
+ * embargo, the closed state and the attempt cap — never class/batch targeting,
+ * so the wrong student's paper could still be started.
+ *
+ * The returned sentence is what the student reads in `testPaperNotice`; a
+ * generic "not allowed" would leave them with nothing to do. Staff and parents
+ * are never refused here: their paths are preview / mirror and are handled
+ * before this is called.
+ */
+export function startRefusalFor(
+  currentUser: Pick<
+    UserProfile,
+    'id' | 'role' | 'institutionId' | 'standardClass' | 'schoolConnectId' | 'enrolledBatches'
+  >,
+  institution: Pick<Institution, 'enrolledStudents' | 'batches'> | null | undefined,
+  test: Test,
+): string | null {
+  if (currentUser.role !== 'student') return null;
+  // Platform / prep papers carry no school and are not classroom-targeted —
+  // exactly the rule the Structured Series catalogue applies.
+  if (!test.institutionId) return null;
+
+  const viewer: AudienceViewer = {
+    id: currentUser.id,
+    role: currentUser.role,
+    institutionId: currentUser.institutionId,
+    standardClass: currentUser.standardClass,
+    schoolConnectId: currentUser.schoolConnectId,
+    batchIds: viewerBatchesFor(currentUser, institution),
+  };
+  const assignedBatchIds = (Array.isArray(institution?.batches) ? institution.batches : [])
+    .filter((batch) => Array.isArray(batch.assignedTests) && batch.assignedTests.includes(test.id))
+    .map((batch) => batch.id);
+  const verdict = resolveAudience({ paper: test, viewer, assignedBatchIds });
+  if (verdict.visible) return null;
+
+  switch (verdict.reason) {
+    case 'draft':
+      return 'This paper is still a draft — your teacher has not published it yet.';
+    case 'other-class':
+      return `This paper is for ${test.standardClass || 'another class'}, not your class. Ask your teacher to share it with your class.`;
+    case 'other-batch':
+      return 'This paper is not assigned to your batch. Ask your teacher to assign it to your batch.';
+    case 'other-school':
+      return 'This paper belongs to another school.';
+    case 'closed':
+      return 'This paper has closed. Earlier attempts are in My Tests History.';
+    default:
+      return 'This paper is not available for your account right now.';
+  }
+}

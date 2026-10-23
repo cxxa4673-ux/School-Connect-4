@@ -21,6 +21,7 @@ import {
   CornerDownLeft,
   Tag,
 } from 'lucide-react';
+import { clickableProps } from '../../lib/a11yClickable';
 
 /**
  * Discussion Forum — threaded, searchable, persistent.
@@ -192,8 +193,8 @@ export const ForumView: React.FC = () => {
             return (
               <div
                 key={t.id}
+                {...clickableProps(() => setOpenId(t.id), `Open thread: ${t.title}`)}
                 className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition flex gap-4 cursor-pointer"
-                onClick={() => setOpenId(t.id)}
               >
                 <div className="flex flex-col items-center gap-1 shrink-0 w-14">
                   <Chip selected={voted} className="w-10 h-10 flex-col" onClick={(e) => {

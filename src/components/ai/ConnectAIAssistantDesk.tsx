@@ -38,6 +38,7 @@ import {
   Layers,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
@@ -1028,7 +1029,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               return (
                                 <div
                                   key={att.id}
-                                  onClick={() => handleAnalyzeAttempt(att)}
+                                  {...clickableProps(() => handleAnalyzeAttempt(att), `Analyse ${att.testTitle || 'this test'}`)}
                                   className="p-2.5 rounded-xl bg-[var(--ai-bg)] hover:bg-[var(--ai-brand-soft)] border border-[var(--ai-line)] cursor-pointer transition group"
                                 >
                                   <div className="flex items-center justify-between text-xs">
@@ -1621,13 +1622,15 @@ export const ConnectAIAssistant: React.FC = () => {
                                 </span>
                                 <span
                                   className="text-xs text-[var(--ai-brand)] underline cursor-pointer hover:text-[var(--ai-accent)]"
-                                  onClick={() =>
-                                    setSelectedPreviewImage(
-                                      msg.image?.previewUrl ||
-                                        msg.image?.data ||
-                                        null,
-                                    )
-                                  }
+                                  {...clickableProps(
+                                    () =>
+                                      setSelectedPreviewImage(
+                                        msg.image?.previewUrl ||
+                                          msg.image?.data ||
+                                          null,
+                                      ),
+                                    'Zoom the question image',
+                                  )}
                                 >
                                   Zoom
                                 </span>
@@ -1964,7 +1967,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               {visibleMessages.slice(-3).map((msg) => (
                                 <div
                                   key={msg.id}
-                                  onClick={() => setIsFullChatView(true)}
+                                  {...clickableProps(() => setIsFullChatView(true), 'Open the full chat')}
                                   className="p-2.5 rounded-xl hover:bg-[var(--ai-bg)] cursor-pointer transition flex items-center justify-between border-b border-[var(--ai-line)] last:border-none"
                                 >
                                   <div className="flex items-center gap-2 overflow-hidden">
@@ -1989,10 +1992,10 @@ export const ConnectAIAssistant: React.FC = () => {
                               {aiChatHistory.map((thread) => (
                                 <div
                                   key={thread.id}
-                                  onClick={() => {
+                                  {...clickableProps(() => {
                                     openAiChatThread(thread.id);
                                     setIsFullChatView(true);
-                                  }}
+                                  }, 'Open this previous chat')}
                                   className="group p-2.5 rounded-xl hover:bg-[var(--ai-bg)] cursor-pointer transition flex items-center justify-between gap-2 border-b border-[var(--ai-line)] last:border-none"
                                 >
                                   <div className="flex items-center gap-2 overflow-hidden">
@@ -2056,11 +2059,10 @@ export const ConnectAIAssistant: React.FC = () => {
                 <div className="flex items-center gap-2 p-2 bg-[var(--ai-surface)] rounded-2xl border border-[var(--ai-brand)]/50 shadow-lg animate-fadeIn">
                   <div
                     className="relative w-12 h-12 rounded-xl overflow-hidden bg-[var(--ai-surface-2)] shrink-0 cursor-pointer border border-[var(--ai-brand)]/40"
-                    onClick={() =>
-                      setSelectedPreviewImage(
-                        attachedImage.previewUrl || attachedImage.data,
-                      )
-                    }
+                    {...clickableProps(
+                      () => setSelectedPreviewImage(attachedImage.previewUrl || attachedImage.data),
+                      'Preview the attached image',
+                    )}
                   >
                     <img
                       src={attachedImage.previewUrl || attachedImage.data}
