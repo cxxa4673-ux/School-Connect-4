@@ -20,11 +20,6 @@ export interface BatchOwnerRef {
   schoolConnectId?: string | null;
 }
 
-/** The identifier a batch should STORE for this teacher. */
-export function batchTeacherKey(user: BatchOwnerRef): string {
-  return String(user.schoolConnectId || user.id || '').trim();
-}
-
 /**
  * True when this batch is taught by this teacher.
  *

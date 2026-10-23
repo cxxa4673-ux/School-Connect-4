@@ -38,8 +38,6 @@ const TONE: Record<GoalTone, { bar: string; text: string; soft: string; border: 
   },
 };
 
-export const goalTone = (tone: GoalTone) => TONE[tone];
-
 /** Page ka har block isi card me baithta hai. */
 export const GoalCard: React.FC<{
   children: React.ReactNode;

@@ -9,7 +9,7 @@ import {
 import { useClientPage } from '../../lib/useClientPage';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { ClientPager, EmptyState, Panel, RosterAvatar } from './InstitutionUi';
-import { dateInAppZone, recentDays } from '../../lib/appDate';
+import { recentDays } from '../../lib/appDate';
 
 
 /**

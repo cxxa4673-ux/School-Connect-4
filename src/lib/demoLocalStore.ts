@@ -444,12 +444,6 @@ export function demoPersonaFor(lens: DemoLens): DemoPersona | null {
   return store.school.personas[lens] || null;
 }
 
-/** Every persona row the demo owns (used to recognise a demo identity). */
-export function demoPersonaIds(): string[] {
-  if (!store) return [];
-  return store.school.profiles.map((persona) => persona.id);
-}
-
 /** Is this id one of the demo's personas? Cheap prefix test, no store needed. */
 export function isDemoId(id: string | null | undefined): boolean {
   return typeof id === 'string' && id.startsWith('demo_');
@@ -587,11 +581,6 @@ export function clearDemoStore(): void {
       /* ignore */
     }
   }
-}
-
-/** Counts for the card — the same numbers the school was built with. */
-export function demoCounts(): Record<string, number> {
-  return currentDemoSchool()?.counts || {};
 }
 
 /**

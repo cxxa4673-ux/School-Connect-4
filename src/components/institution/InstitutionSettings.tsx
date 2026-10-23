@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { BookOpen, Building2, FileUp, GraduationCap, Link2, Settings as SettingsIcon } from 'lucide-react';
+import { BookOpen, Building2, FileUp, GraduationCap, Link2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { InstituteDesignation, Institution } from '../../types';
 import { DESIGNATION_LABELS, INSTITUTE_DESIGNATIONS, hasCampusCap } from '../../lib/designations';

@@ -1428,15 +1428,6 @@ function rememberGoogleRoute(route: 'supabase' | 'firebase'): void {
   }
 }
 
-/** Which provider started the Google attempt the browser is returning from. */
-export function lastGoogleRoute(): string {
-  try {
-    return sessionStorage.getItem(GOOGLE_ROUTE_KEY) || '';
-  } catch {
-    return '';
-  }
-}
-
 /** Clear the route marker once an attempt has been fully resolved. */
 export function clearGoogleRoute(): void {
   try {
@@ -3267,7 +3258,6 @@ export async function updatePassword(newPassword: string): Promise<{ ok: boolean
     return { ok: false, error: (err as Error)?.message || 'Failed to update password.' };
   }
 }
-
 
 // ---------------------------------------------------------------------------
 // Account deletion — verified wipe (GDPR Right to Erasure)

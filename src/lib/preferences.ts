@@ -19,23 +19,10 @@
  */
 
 import { logger } from './logger';
-import { useState, useEffect } from 'react';
+
 import { storage, STORES } from './storage';
 import { getSupabase } from './supabase';
 import { isMissingColumnError, isGrantRejection, isFunctionMissingError } from '../services/dataService';
-
-// Preference keys
-export const PREF_KEYS = {
-  THEME: 'theme',
-  FONT_SIZE: 'fontSize',
-  LANGUAGE: 'language',
-  NOTIFICATIONS: 'notifications',
-  SIDEBAR_COLLAPSED: 'sidebarCollapsed',
-  COMPACT_MODE: 'compactMode',
-  AUTO_PLAY_AUDIO: 'autoPlayAudio',
-  SHOW_HINTS: 'showHints',
-  TEST_TIMER_STYLE: 'testTimerStyle',
-} as const;
 
 export type Theme = 'light' | 'dark' | 'auto';
 export type FontSize = 'small' | 'medium' | 'large';
@@ -391,64 +378,7 @@ class PreferencesManager {
 
 // Singleton instance
 export const preferencesManager = new PreferencesManager();
-
-// ============================================================================
-// React Hook
-// ============================================================================
-
-/**
- * React hook for using preferences in components
- */
-export function usePreferences() {
-  const [preferences, setPreferences] = useState<UserPreferences>(
-    preferencesManager.get()
-  );
-
-  useEffect(() => {
-    const unsubscribe = preferencesManager.subscribe((prefs) => {
-      setPreferences(prefs);
-    });
-    return unsubscribe;
-  }, []);
-
-  const setPreference = async <K extends keyof UserPreferences>(
-    key: K,
-    value: UserPreferences[K]
-  ) => {
-    await preferencesManager.set(key, value);
-  };
-
-  const updatePreferences = async (updates: Partial<UserPreferences>) => {
-    await preferencesManager.update(updates);
-  };
-
-  const resetPreferences = async () => {
-    await preferencesManager.reset();
-  };
-
-  return {
-    preferences,
-    setPreference,
-    updatePreferences,
-    resetPreferences,
-  };
-}
-
-// ============================================================================
-// Convenience functions
-// ============================================================================
-
-/** Legacy profile metadata only; use ThemeContext to change the rendered theme. */
-export const getTheme = () => preferencesManager.getValue('theme');
 export const setTheme = (theme: Theme) => preferencesManager.set('theme', theme);
-
-export const getFontSize = () => preferencesManager.getValue('fontSize');
 export const setFontSize = (size: FontSize) => preferencesManager.set('fontSize', size);
-
-// F9: getLanguage/setLanguage removed — they were write-only placebos with
-// zero readers (no applyLanguage exists anywhere). The stored `language` key
-// stays in the schema untouched so existing persisted prefs keep parsing.
-
-export const getNotifications = () => preferencesManager.getValue('notifications');
 export const setNotifications = (notif: UserPreferences['notifications']) =>
   preferencesManager.set('notifications', notif);

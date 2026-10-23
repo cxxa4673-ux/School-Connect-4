@@ -1292,4 +1292,3 @@ export default TeacherPortalShell;
 /* Small helpers shared by the teacher pages. */
 export const teacherInitials = initials;
 export const teacherSubjectTone = subjectTone;
-export const teacherTabLabels = TAB_LABELS;

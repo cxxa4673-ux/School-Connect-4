@@ -23,7 +23,7 @@ import {
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
-import { formatPaise, formatPrice, type StoreItem, type StoreOrder } from '../../types.store';
+import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
 import {
   BadgeIndianRupee,

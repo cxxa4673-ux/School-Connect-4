@@ -15,7 +15,6 @@ import { chapterKey, ownAttempts, questionStats, type PracticeEvent } from './pr
 import { examMatches } from './pyqExamMatch';
 
 export const READINESS_PERIODS = [7, 30, 90] as const;
-export type ReadinessPeriod = (typeof READINESS_PERIODS)[number];
 
 /** Selector ke liye labels — ek jagah, taaki dono page par same rahein. */
 export const periodLabel = (days: number): string =>

@@ -29,9 +29,3 @@ export const SUBSCRIPT_MAP: Record<string, string> = {
   '\u208A': '+', '\u208B': '-', '\u208C': '=', '\u208D': '(', '\u208E': ')',
   '\u1D67': 'i', '\u1D68': 'r', '\u1D69': 'u', '\u1D6A': 'v', '\u2C7D': 's',
 };
-
-export const isSuperscript = (ch: string | undefined): boolean =>
-  ch !== undefined && SUPERSCRIPT_MAP[ch] !== undefined;
-
-export const isSubscript = (ch: string | undefined): boolean =>
-  ch !== undefined && SUBSCRIPT_MAP[ch] !== undefined;

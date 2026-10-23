@@ -11,7 +11,7 @@
  * institute is ever invented to make the page look busy.
  */
 import React from 'react';
-import { Search, MapPin, Phone, ShieldCheck, ChevronRight, RefreshCw, GraduationCap } from 'lucide-react';
+import { Search, Phone, ShieldCheck, ChevronRight, RefreshCw, GraduationCap } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutions } from '../../services/discoveryService';
 import { demoInstituteListings } from '../../lib/demoInstitutes';

@@ -35,20 +35,6 @@ function readBucket<T>(key: string, fallback: T): T {
 }
 
 /**
- * Resolve a child SC-ID (e.g. `SC-STU-4821`) to the on-device profile id, or
- * null when no account with that code registered on this device/browser.
- */
-export function resolveLocalChildUid(childSchoolConnectId: string): string | null {
-  const clean = (childSchoolConnectId || '').trim().toUpperCase();
-  if (!clean) return null;
-  try {
-    return findLocalProfileBySchoolConnectId(clean)?.id || null;
-  } catch {
-    return null;
-  }
-}
-
-/**
  * Read one linked child's local snapshot. Never throws; unknown codes and
  * unreadable buckets come back as empty arrays so the UI renders an honest
  * empty state instead of crashing.

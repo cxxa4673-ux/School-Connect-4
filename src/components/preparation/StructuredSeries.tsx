@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { ownAttempts } from "../../lib/preparation";
 import { Panel, button, field, secondary } from "./PrepUI";

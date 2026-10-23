@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { AudioLines, Image as ImageIcon, Languages, Loader2, Sparkles } from 'lucide-react';
+import { AudioLines, Image as ImageIcon, Languages, Loader2 } from 'lucide-react';
 import { freeaiTts, freeaiImage, freeaiTranslate } from '../../services/freeaiService';
 import { AIStudyTools } from './AIStudyToolsDesk';
 import { isDevPanelEnabled } from '../../lib/devPanel';

@@ -32,12 +32,7 @@
 
 import { logger } from '../lib/logger';
 import { demoHeaders } from '../lib/demoSession';
-import {
-  ensureServerToken,
-  getServerTokenSync,
-  readStoredServerSession,
-  recoverServerToken,
-} from '../lib/appSessionClient';
+import { ensureServerToken, getServerTokenSync, recoverServerToken } from '../lib/appSessionClient';
 
 /** The current Supabase session, refreshed if its access token has expired. */
 async function currentSupabaseSession(): Promise<import('@supabase/supabase-js').Session | null> {
@@ -86,11 +81,6 @@ export async function getAccessToken(): Promise<string | null> {
   return (await ensureServerToken()) ?? getServerTokenSync();
 }
 
-/** The token we already hold, without waiting on a refresh (sync callers). */
-export function getAccessTokenSync(): string | null {
-  return getServerTokenSync();
-}
-
 /**
  * The profile this browser is signed in as, for session recovery.
  *
@@ -118,39 +108,6 @@ export async function authJsonHeaders(): Promise<Record<string, string>> {
   return token
     ? { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` }
     : { 'Content-Type': 'application/json' };
-}
-
-/** True when the browser holds ANY credential the API can accept. */
-export function hasAnySessionToken(): boolean {
-  return Boolean(getServerTokenSync());
-}
-
-/**
- * Which credential would be sent right now? Used by the login doctor so a
- * "why is this button 401ing?" question has a factual answer instead of a guess.
- */
-export async function sessionDiagnostics(): Promise<{
-  kind: 'supabase' | 'app-session' | 'none';
-  appSessionStored: boolean;
-  appSessionExpired: boolean;
-  canRecover: boolean;
-}> {
-  const stored = readStoredServerSession();
-  const supabaseToken = (await currentSupabaseSession())?.access_token ?? null;
-  if (supabaseToken) {
-    return {
-      kind: 'supabase',
-      appSessionStored: Boolean(stored?.token),
-      appSessionExpired: Boolean(stored?.expiresAt && stored.expiresAt <= Date.now()),
-      canRecover: true,
-    };
-  }
-  return {
-    kind: stored?.token ? 'app-session' : 'none',
-    appSessionStored: Boolean(stored?.token),
-    appSessionExpired: Boolean(stored?.expiresAt && stored.expiresAt <= Date.now()),
-    canRecover: Boolean(stored?.refreshToken),
-  };
 }
 
 /**

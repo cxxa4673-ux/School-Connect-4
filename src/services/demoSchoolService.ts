@@ -9,7 +9,7 @@
  */
 
 import { authorizedFetch } from './serverAuth';
-import type { DemoLens } from '../lib/demoSession';
+
 
 export interface DemoDatasetSummary {
   id: string;
@@ -29,38 +29,6 @@ export interface DemoStatus {
   canUseDemo: boolean;
   dataset: DemoDatasetSummary | null;
   migrationMissing?: boolean;
-}
-
-export interface DemoPersonaProfile {
-  id: string;
-  name: string;
-  email: string;
-  role: string;
-  accountType: string;
-  schoolConnectId: string;
-  avatar: string;
-  targetExam: string;
-  standardClass: string;
-  institutionId: string;
-  institutionName: string;
-  linkedChildIds: string[];
-  instituteDesignation: string;
-  notificationPrefs: Record<string, boolean>;
-  createdAt: string;
-}
-
-export interface DemoSeedResult {
-  datasetId: string;
-  counts: Record<string, number>;
-  planned: Record<string, number>;
-  failures: Array<{ stage: string; message: string }>;
-  institutionCode: string;
-  schoolName: string;
-  personas: Record<DemoLens, DemoPersonaProfile>;
-  /** True when the server found a complete school and wrote nothing. */
-  reused?: boolean;
-  /** How long the build took server-side, for the "it is slow" conversations. */
-  durationMs?: number;
 }
 
 interface Envelope {
@@ -95,44 +63,6 @@ export async function fetchDemoStatus(): Promise<DemoStatus> {
   }
 }
 
-export async function seedDemoSchool(schoolName?: string): Promise<
-  | { ok: true; result: DemoSeedResult }
-  | { ok: false; code: string; message: string; migrationMissing?: boolean }
-> {
-  try {
-    const res = await authorizedFetch('/api/demo/seed', {
-      method: 'POST',
-      body: JSON.stringify({ schoolName: schoolName || '' }),
-    });
-    const body = await json<DemoSeedResult>(res);
-    if (!res.ok || body.ok === false) {
-      const code = body.code || 'SEED_FAILED';
-      return {
-        ok: false,
-        code,
-        // Passed through so the card can say WHICH setup step is missing
-        // instead of leaving a button that silently snaps back.
-        migrationMissing: Boolean((body as { migrationMissing?: boolean }).migrationMissing),
-        // The server cuts its own work at 55 s (see requestTimeout.ts). That is
-        // not a dead end: a retry either finds the finished ledger row (instant)
-        // or clears the half-written rows by their prefix and rebuilds. Say so,
-        // instead of the generic sentence that made the button look broken.
-        message:
-          code === 'REQUEST_TIMEOUT'
-            ? 'The school took too long to build. Tap Load demo school again — it resumes instead of starting over.'
-            : body.message || 'The demo school could not be created.',
-      };
-    }
-    return { ok: true, result: body as unknown as DemoSeedResult };
-  } catch {
-    return {
-      ok: false,
-      code: 'NETWORK',
-      message: 'Could not reach the server. Check your connection and try again.',
-    };
-  }
-}
-
 export async function removeDemoSchool(): Promise<
   | { ok: true; leftovers: Record<string, number> }
   | { ok: false; code: string; message: string }
@@ -148,26 +78,6 @@ export async function removeDemoSchool(): Promise<
       };
     }
     return { ok: true, leftovers: body.leftovers || {} };
-  } catch {
-    return { ok: false, code: 'NETWORK', message: 'Could not reach the server. Try again.' };
-  }
-}
-
-/** The full profile the app boots as for one lens. */
-export async function fetchDemoPersona(
-  lens: DemoLens
-): Promise<{ ok: true; profile: DemoPersonaProfile } | { ok: false; code: string; message: string }> {
-  try {
-    const res = await authorizedFetch(`/api/demo/persona?lens=${encodeURIComponent(lens)}`);
-    const body = await json<{ profile: DemoPersonaProfile }>(res);
-    if (!res.ok || body.ok === false || !body.profile) {
-      return {
-        ok: false,
-        code: body.code || 'DEMO_PERSONA_FAILED',
-        message: body.message || 'That demo persona is not available.',
-      };
-    }
-    return { ok: true, profile: body.profile };
   } catch {
     return { ok: false, code: 'NETWORK', message: 'Could not reach the server. Try again.' };
   }
@@ -235,73 +145,4 @@ export async function seedDemoStep(stage: string, schoolName?: string): Promise<
     migrationMissing: Boolean(body.migrationMissing),
     failures: Array.isArray(body.failures) ? body.failures : [],
   };
-}
-
-/** Which steps this account already has recorded (from `/api/demo/status`). */
-export async function fetchSeedProgress(): Promise<{ stages: Record<string, number>; ready: boolean }> {
-  const status = await fetchDemoStatus();
-  const dataset = status.dataset as (DemoDatasetSummary & { stages?: Record<string, number>; ready?: boolean }) | null;
-  return { stages: dataset?.stages || {}, ready: Boolean(dataset?.ready) };
-}
-
-export interface RunSeedResult {
-  ok: boolean;
-  message?: string;
-  failures: Array<{ stage: string; message: string }>;
-  /** The step that stopped the run, when one did. */
-  failedStage?: string;
-  migrationMissing?: boolean;
-}
-
-/**
- * Walk the whole chain, resuming from whatever the ledger already holds.
- *
- * A failed step is retried ONCE after a short pause (a cold Postgres connection
- * or a rate limiter needs a breath); if it still fails the run stops and reports
- * that step with the server's own message — never a generic "try again".
- */
-export async function runDemoSeed(opts: {
-  schoolName?: string;
-  onProgress?: (done: number, total: number, stage: string) => void;
-  skip?: Record<string, number>;
-  /** Stop after this many consecutive failures (default 1). */
-  maxFailures?: number;
-} = {}): Promise<RunSeedResult> {
-  const { schoolName = '', onProgress, skip = {}, maxFailures = 1 } = opts;
-  const total = DEMO_SEED_STEPS.length;
-  const failures: Array<{ stage: string; message: string }> = [];
-  let done = 0;
-
-  for (const stage of DEMO_SEED_STEPS) {
-    // A data stage already in the ledger is skipped; `prepare` and `finish`
-    // always run (prepare is idempotent, finish verifies).
-    if (stage !== 'prepare' && stage !== 'finish' && (skip[stage] || 0) > 0) {
-      done += 1;
-      onProgress?.(done, total, stage);
-      continue;
-    }
-    let result = await seedDemoStep(stage, schoolName);
-    if (!result.ok) {
-      await new Promise((resolve) => setTimeout(resolve, 700));
-      result = await seedDemoStep(stage, schoolName);
-    }
-    done += 1;
-    onProgress?.(done, total, stage);
-    if (!result.ok) {
-      failures.push(...(result.failures.length ? result.failures : [{ stage, message: result.message || 'failed' }]));
-      if (failures.length >= maxFailures) {
-        return {
-          ok: false,
-          failedStage: stage,
-          failures,
-          migrationMissing: Boolean(result.migrationMissing),
-          message:
-            result.code === 'MIGRATION_MISSING'
-              ? result.message || 'Run supabase/RUN_PENDING_MIGRATIONS.sql and retry.'
-              : `${stage}: ${result.message || 'did not load'}`.slice(0, 400),
-        };
-      }
-    }
-  }
-  return { ok: true, failures };
 }

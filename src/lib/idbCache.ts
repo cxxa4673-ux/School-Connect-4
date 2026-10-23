@@ -90,14 +90,3 @@ export async function idbDelete(key: string): Promise<void> {
   memory.delete(key);
   await tx('readwrite', (s) => s.delete(key));
 }
-
-/** Remove every key with the given prefix (e.g. on sign-out). */
-export async function idbClearPrefix(prefix: string): Promise<void> {
-  for (const k of [...memory.keys()]) if (k.startsWith(prefix)) memory.delete(k);
-  const keys = (await tx<IDBValidKey[]>('readonly', (s) => s.getAllKeys())) || [];
-  await Promise.all(
-    keys
-      .filter((k): k is string => typeof k === 'string' && k.startsWith(prefix))
-      .map((k) => tx('readwrite', (s) => s.delete(k))),
-  );
-}

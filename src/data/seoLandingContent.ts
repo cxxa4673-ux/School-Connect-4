@@ -778,5 +778,3 @@ export function landingForView(view: string | undefined | null): PublicLandingCo
   if (!view) return DEFAULT;
   return BY_VIEW[view] || DEFAULT;
 }
-
-export const PUBLIC_LANDINGS = { DASHBOARD, REVISE, PYQ, TEST_SERIES, DEFAULT };

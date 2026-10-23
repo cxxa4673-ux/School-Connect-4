@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import type { Question } from "../../types";
 import { useApp } from "../../context/AppContext";
 import { usePreparation } from "../../context/PreparationContext";
@@ -10,7 +10,7 @@ import {
   type TestTemplate,
 } from "../../lib/preparation";
 import { examMatches } from "../../lib/pyqExamMatch";
-import { Panel, button, field, secondary, PrepSyncNotice } from "./PrepUI";
+import { Panel, button, field, PrepSyncNotice } from "./PrepUI";
 
 interface BuilderProps {
   /** A separately scoped NEET safe-bank read, when the all-exam 5,000-row cap is hit. */

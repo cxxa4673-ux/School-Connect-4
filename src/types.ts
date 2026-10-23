@@ -725,17 +725,6 @@ export interface TestAttempt {
   isSample?: boolean;
 }
 
-export interface MasterExamOption {
-  id: string;
-  label: string;
-  category?: 'Engineering' | 'Medical' | 'Defence' | 'Civil Services' | 'Board' | 'Other';
-  subjects?: SubjectName[];
-  markingScheme?: { correct: number; incorrect: number };
-  durationMinutes?: number;
-  isActive?: boolean;
-  createdAt?: string;
-}
-
 export interface SyllabusTopic {
   id: string;
   name: string;
@@ -1244,18 +1233,6 @@ export interface MindMapNode {
   parentId: string | null;
   color?: 'blue' | 'emerald' | 'amber' | 'rose' | 'purple' | 'cyan';
   note?: string;
-}
-
-export interface MindMap {
-  id: string;
-  userId: string;
-  title: string;
-  subject: SubjectName | 'General';
-  chapter?: string;
-  nodes: MindMapNode[];
-  isPublic?: boolean;
-  createdAt: string;
-  updatedAt: string;
 }
 
 /** Where a logged study block came from — keeps analytics honest. */

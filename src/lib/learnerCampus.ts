@@ -141,8 +141,6 @@ export function weekdayIndex(date: Date = new Date()): number {
   return day === 0 ? 7 : day;
 }
 
-export const WEEKDAY_NAMES = ['', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'] as const;
-
 export function slotsForDay(
   slots: LearnerTimetableSlot[],
   day: number,

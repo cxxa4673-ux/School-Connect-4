@@ -45,7 +45,3 @@ export const PAGE_SIZE = {
   /** Generic list fallback (one-line rows). */
   list: 12,
 } as const;
-
-export type PageSizeName = keyof typeof PAGE_SIZE;
-
-export const pageSizeOf = (name: PageSizeName): number => PAGE_SIZE[name];

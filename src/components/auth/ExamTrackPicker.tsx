@@ -1,4 +1,4 @@
-import React from 'react';
+
 import { useApp } from '../../context/AppContext';
 import { DEFAULT_EXAM_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import type { ExamType } from '../../types';

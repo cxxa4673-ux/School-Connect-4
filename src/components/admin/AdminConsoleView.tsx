@@ -4,46 +4,7 @@
  * responsive admin navigation.
  */
 import React from 'react';
-import {
-  Activity,
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  BarChart3,
-  BellRing,
-  BookMarked,
-  BookOpen,
-  Building2,
-  CalendarDays,
-  Check,
-  ChevronRight,
-  CircleHelp,
-  ClipboardList,
-  CreditCard,
-  FileQuestion,
-  FlaskConical,
-  GraduationCap,
-  Inbox,
-  Info,
-  LayoutDashboard,
-  Link2,
-  LockKeyhole,
-  LogOut,
-  MapPin,
-  Megaphone,
-  Menu,
-  Phone,
-  RefreshCw,
-  ShieldAlert,
-  ShieldCheck,
-  Sun,
-  Moon,
-  UserRound,
-  Users,
-  UsersRound,
-  X,
-  type LucideIcon,
-} from 'lucide-react';
+import { Activity, ArrowLeft, ArrowUpRight, BarChart3, BellRing, BookMarked, BookOpen, Building2, CalendarDays, Check, ChevronRight, CircleHelp, CreditCard, FileQuestion, FlaskConical, GraduationCap, Inbox, Info, LayoutDashboard, Link2, LockKeyhole, LogOut, MapPin, Menu, Phone, RefreshCw, ShieldAlert, ShieldCheck, Sun, Moon, UserRound, Users, UsersRound, X, type LucideIcon } from 'lucide-react';
 import { ROLE_HOME, useApp } from '../../context/AppContext';
 import { useTheme } from '../../context/ThemeContext';
 import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '../../services/discoveryService';
