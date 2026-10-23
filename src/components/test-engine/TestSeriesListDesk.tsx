@@ -22,8 +22,8 @@ import {
   audienceLabel,
   audienceReasonText,
   paperStatus,
-  resolveAudience,
 } from '../../lib/testAudience';
+import { createTestAudienceGate } from '../../lib/testListAudience';
 
 /**
  * The test catalogue is TWO feeds, and they must not be merged.
@@ -63,54 +63,17 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
   const feed: TestFeedSource = source ?? testFeedFor(currentUser);
 
   /*
-   * WHO MAY SEE WHICH PAPER — `src/lib/testAudience.ts`, not this file.
+   * WHO MAY SEE WHICH PAPER — `src/lib/testAudience.ts` via
+   * `src/lib/testListAudience.ts`, not this file.
    *
    * A paper can target a class and, inside it, specific batches (12A but not
-   * 12B) or a batch the campus admin assigned it to. Before this, the feed only
-   * matched `institutionId` (and a `standardClass` that the database never
-   * stored), so every batch saw every paper.
+   * 12B) or a batch the campus admin assigned it to. Both the desk list and the
+   * student list build the SAME gate, so a batch-scoped paper cannot appear on
+   * one screen and stay hidden on the other.
    */
-  const viewerBatches = React.useMemo(() => {
-    const fromProfile = Array.isArray(currentUser.enrolledBatches) ? [...currentUser.enrolledBatches] : [];
-    const roster = Array.isArray(institution?.enrolledStudents) ? institution.enrolledStudents : [];
-    const code = String(currentUser.schoolConnectId || '').trim().toUpperCase();
-    for (const row of roster) {
-      if (!row?.batchId) continue;
-      if (code && String(row.studentId || '').trim().toUpperCase() === code && !fromProfile.includes(row.batchId)) {
-        fromProfile.push(row.batchId);
-      }
-    }
-    return fromProfile;
-  }, [currentUser.enrolledBatches, currentUser.schoolConnectId, institution?.enrolledStudents]);
-
-  const viewer = {
-    id: currentUser.id,
-    role: currentUser.role,
-    institutionId: currentUser.institutionId,
-    standardClass: currentUser.standardClass,
-    schoolConnectId: currentUser.schoolConnectId,
-    batchIds: viewerBatches,
-  };
-
-  /** Batches the campus admin explicitly assigned this paper to. */
-  const assignedBatchesFor = (testId: string): string[] =>
-    (Array.isArray(institution?.batches) ? institution.batches : [])
-      .filter((batch) => Array.isArray(batch.assignedTests) && batch.assignedTests.includes(testId))
-      .map((batch) => batch.id);
-
-  /** Only a student is gated by the new rule; staff/parent paths are unchanged. */
-  const canSee = (test: (typeof tests)[number]): boolean => {
-    if (currentUser.role !== 'student') return true;
-    return resolveAudience({
-      paper: test,
-      viewer,
-      assignedBatchIds: assignedBatchesFor(test.id),
-    }).visible;
-  };
-
-  /** How many attempts this student has already recorded for a paper. */
-  const attemptsUsed = (testId: string): number =>
-    (testAttempts || []).filter((attempt) => attempt.testId === testId && attempt.userId === currentUser.id).length;
+  const audience = createTestAudienceGate(currentUser, institution, testAttempts);
+  const canSee = audience.canSee;
+  const attemptsUsed = audience.attemptsUsed;
   const [searchQuery, setSearchQuery] = useState('');
 
   const isOwnInstitutionTest = (t: (typeof tests)[number]) =>

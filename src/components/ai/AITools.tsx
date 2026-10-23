@@ -108,7 +108,7 @@ export const AITools: React.FC = () => {
           <h2 className="text-base font-bold text-white flex items-center gap-2">
             <AudioLines className="text-cyan-400" /> Text-to-Speech
           </h2>
-          <textarea className={`${input} mt-3`} rows={3} value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
+          <textarea className={`${input} mt-3`} rows={3} aria-label="Text to read aloud" value={ttsText} onChange={(e) => setTtsText(e.target.value)} />
           <Button variant="primary" className="mt-3" onClick={runTts} disabled={busyTts || !ttsText.trim()}>
             {busyTts ? <Loader2 className="animate-spin" /> : <AudioLines />} Sunen
           </Button>
@@ -120,7 +120,7 @@ export const AITools: React.FC = () => {
           <h2 className="text-base font-bold text-white flex items-center gap-2">
             <ImageIcon className="text-emerald-400" /> Image Generator
           </h2>
-          <textarea className={`${input} mt-3`} rows={3} value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
+          <textarea className={`${input} mt-3`} rows={3} aria-label="Describe the image" value={imgPrompt} onChange={(e) => setImgPrompt(e.target.value)} />
           <Button variant="primary" className="mt-3" onClick={runImg} disabled={busyImg || !imgPrompt.trim()}>
             {busyImg ? <Loader2 className="animate-spin" /> : <ImageIcon />} Generate
           </Button>
@@ -141,9 +141,9 @@ export const AITools: React.FC = () => {
           <h2 className="text-base font-bold text-white flex items-center gap-2">
             <Languages className="text-amber-400" /> Translator
           </h2>
-          <textarea className={`${input} mt-3`} rows={3} value={trText} onChange={(e) => setTrText(e.target.value)} />
+          <textarea className={`${input} mt-3`} rows={3} aria-label="Text to translate" value={trText} onChange={(e) => setTrText(e.target.value)} />
           <div className="flex gap-2 mt-3">
-            <select className={input} value={trTarget} onChange={(e) => setTrTarget(e.target.value)}>
+            <select className={input} aria-label="Translate to" value={trTarget} onChange={(e) => setTrTarget(e.target.value)}>
               <option value="hi">Hindi</option>
               <option value="en">English</option>
               <option value="es">Spanish</option>

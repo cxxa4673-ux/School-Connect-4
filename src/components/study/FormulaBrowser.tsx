@@ -197,6 +197,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
           <input
             className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
             placeholder="Search a formula, e.g. Nernst, torque, King's property…"
+            aria-label="Search formulas"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
           />

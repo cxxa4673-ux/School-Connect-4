@@ -334,6 +334,7 @@ export const StudyAnalyticsView: React.FC = () => {
                 <input
                   className={`${inputCls} flex-1 min-w-[120px]`}
                   placeholder="Topic (e.g. Ray Optics)"
+                  aria-label="Topic for this study log"
                   value={manual.topic}
                   onChange={(e) => setManual({ ...manual, topic: e.target.value })}
                 />

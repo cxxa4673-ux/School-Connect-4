@@ -372,30 +372,56 @@ export function buildDemoStudyData(input: StudySeedInput): DemoStudyData {
   });
 
   /* ── Papers: classroom + series + PYQ, scoped to the hero's class ─────── */
-  const tests: Test[] = papers.map((paper) => ({
-    id: String(paper.id),
-    title: String(paper.title),
-    durationMinutes: Number(paper.duration_minutes) || 60,
-    totalMarks: Number(paper.total_marks) || 40,
-    targetExam: (paper.target_exam as Test['targetExam']) || 'CBSE',
-    testType: (paper.test_type as Test['testType']) || 'Institution Assessment',
-    subject: (paper.subject as Test['subject']) || 'All',
-    instructions: (paper.instructions as string[]) || [],
-    questions: [],
-    authorName: String(paper.author_name || teacher.name),
-    authorId: teacher.schoolConnectId,
-    institutionId: input.institutionCode,
-    standardClass: String(paper.standard_class || student.standardClass),
-    classLevel: String(paper.class_level || student.standardClass),
-    batchIds: (paper.batch_ids as string[]) || [],
-    status: 'published',
-    isPublic: false,
-    questionCount: 10,
-    createdAt: String(paper.created_at || isoAt(today, 6)),
-    difficulty: 'Moderate',
-    attemptsCount: 0,
-    avgScore: 0,
-  } as unknown as Test));
+
+  /**
+   * TEN REAL QUESTIONS PER PAPER.
+   *
+   * The papers used to ship `questions: []` while still advertising
+   * `questionCount: 10` and `status: 'published'`. In demo mode
+   * `hydrateTestPaper()` returns early (there is no server to ask), so pressing
+   * "Start CBT Test" opened the engine on a paper with no questions — the
+   * screen told the visitor to run migration 013. A demo whose one job is to
+   * show the CBT engine cannot have a paper that cannot start.
+   *
+   * The bank is the same generated PYQ set the learner screens already use, so
+   * the questions, options and answer key are the ones the rest of the demo
+   * shows. `subject: 'All'` (a full mock) draws from the whole bank.
+   */
+  const paperQuestions = (subject: string, seed: number): Question[] => {
+    const pool = subject === 'All' ? questions : questions.filter((q) => q.subject === subject);
+    const source = pool.length ? pool : questions;
+    if (!source.length) return [];
+    const count = Math.min(10, source.length);
+    return Array.from({ length: count }, (_, index) => source[(seed * 7 + index) % source.length]);
+  };
+
+  const tests: Test[] = papers.map((paper, index) => {
+    const questionsForPaper = paperQuestions(String(paper.subject || 'All'), index);
+    return {
+      id: String(paper.id),
+      title: String(paper.title),
+      durationMinutes: Number(paper.duration_minutes) || 60,
+      totalMarks: Number(paper.total_marks) || 40,
+      targetExam: (paper.target_exam as Test['targetExam']) || 'CBSE',
+      testType: (paper.test_type as Test['testType']) || 'Institution Assessment',
+      subject: (paper.subject as Test['subject']) || 'All',
+      instructions: (paper.instructions as string[]) || [],
+      questions: questionsForPaper,
+      authorName: String(paper.author_name || teacher.name),
+      authorId: teacher.schoolConnectId,
+      institutionId: input.institutionCode,
+      standardClass: String(paper.standard_class || student.standardClass),
+      classLevel: String(paper.class_level || student.standardClass),
+      batchIds: (paper.batch_ids as string[]) || [],
+      status: 'published',
+      isPublic: false,
+      questionCount: questionsForPaper.length,
+      createdAt: String(paper.created_at || isoAt(today, 6)),
+      difficulty: 'Moderate',
+      attemptsCount: 0,
+      avgScore: 0,
+    } as unknown as Test;
+  });
 
   const extraPapers: Array<{ title: string; subject: string; marks: number; minutes: number; type: Test['testType']; exam: Test['targetExam'] }> = [
     { title: 'JEE Main 2027 All India Open CBT Mock — 01', subject: 'All', marks: 300, minutes: 180, type: 'Full Mock', exam: 'JEE Main' },
@@ -408,6 +434,7 @@ export function buildDemoStudyData(input: StudySeedInput): DemoStudyData {
     { title: 'Part Test 2 — Mechanics + Optics', subject: 'Physics', marks: 80, minutes: 90, type: 'Part Test', exam: 'JEE Main' },
   ];
   extraPapers.forEach((spec, index) => {
+    const questionsForPaper = paperQuestions(spec.subject, 20 + index);
     tests.push({
       id: id(`series_test_${index + 1}`),
       title: spec.title,
@@ -418,7 +445,7 @@ export function buildDemoStudyData(input: StudySeedInput): DemoStudyData {
       seriesTitle: spec.type === 'Full Mock' ? 'All India Open CBT Series' : spec.type === 'PYQ Paper' ? 'Previous Year Papers' : 'School Series',
       subject: spec.subject as Test['subject'],
       instructions: ['All questions are compulsory.', 'Calculators are not allowed.', 'Write answers in the answer sheet provided.'],
-      questions: [],
+      questions: questionsForPaper,
       authorName: teacher.name,
       authorId: teacher.schoolConnectId,
       institutionId: input.institutionCode,
@@ -427,7 +454,7 @@ export function buildDemoStudyData(input: StudySeedInput): DemoStudyData {
       batchIds: [student.batchId],
       status: 'published',
       isPublic: true,
-      questionCount: 10,
+      questionCount: questionsForPaper.length,
       createdAt: isoAt(days[Math.min(days.length - 1, 14 + index)], 6),
       difficulty: 'Moderate',
       attemptsCount: 0,

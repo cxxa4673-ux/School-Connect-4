@@ -576,6 +576,12 @@ export const AdminQuestionBankPanel: React.FC = () => {
           They used to render after the large Single Add and Bulk Import panels;
           opening either one pushed the controls below the fold and made the
           filtered-purge feature look absent. */}
+      {/* The exam filter's descriptive label. `QuestionFilterBar` renders the
+          select (id `question-filter-exam`) with a terse "Exam filter"
+          aria-label; this sr-only label names it the same way the NEET paper
+          select below is named ("Filter bank by NEET paper"), because a screen
+          reader must be able to tell the two filters apart. It is a real
+          `<label for>`, not decoration — do not delete it. */}
       <label htmlFor="question-filter-exam" className="sr-only">Filter bank by exam</label>
       <QuestionFilterBar
         filters={f.filters}

@@ -15,6 +15,8 @@ import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trackRules';
+import { createTestAudienceGate } from '../../lib/testListAudience';
+import { attemptsLabel, audienceReasonText, paperStatus } from '../../lib/testAudience';
 
 /**
  * The test catalogue is TWO feeds, and they must not be merged.
@@ -31,7 +33,17 @@ import { isSchoolLinked, testFeedFor, type TestFeedSource } from '../../lib/trac
  * asks `trackRules.testFeedFor` for the one this account belongs to.
  */
 export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }) => {
-  const { tests, startCBTTest, currentUser, currentExam, setCurrentView, testPaperNotice, clearTestPaperNotice } = useApp();
+  const {
+    tests,
+    startCBTTest,
+    currentUser,
+    currentExam,
+    setCurrentView,
+    testPaperNotice,
+    clearTestPaperNotice,
+    institution,
+    testAttempts,
+  } = useApp();
   // NH4: a parent can open this screen via URL even though it is not in the
   // sidebar — the old Start buttons silently bounced back to the dashboard.
   const isParent = currentUser.role === 'parent';
@@ -44,12 +56,26 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
   const feed: TestFeedSource = source ?? testFeedFor(currentUser);
   const [searchQuery, setSearchQuery] = useState('');
 
+  /*
+   * WHO MAY SEE WHICH PAPER — the same gate the desk list uses.
+   *
+   * `filterScopedTests` already keeps a student to their own institution, so
+   * this screen never showed another school's paper. Inside that school,
+   * though, the card list had no class/batch/draft rule at all, so a paper a
+   * teacher had targeted at 12B showed up for 12A as well and could be started
+   * (`startCBTTest` checks status and the attempt cap, never targeting). The
+   * rule now lives in one place — `lib/testAudience` — and is built once per
+   * render here, exactly like the desk.
+   */
+  const audience = createTestAudienceGate(currentUser, institution, testAttempts);
+
   const isOwnInstitutionTest = (t: (typeof tests)[number]) =>
     affiliated && Boolean(t.institutionId) && t.institutionId === currentUser.institutionId;
   const matchesClass = (t: (typeof tests)[number]) =>
     Boolean(t.standardClass && currentUser.standardClass && t.standardClass === currentUser.standardClass);
 
   const feedScope = (t: (typeof tests)[number]) => {
+    if (!audience.canSee(t)) return false;
     if (feed === 'school') return isOwnInstitutionTest(t) || matchesClass(t);
     if (feed === 'prep') return examMatches(t.targetExam, currentExam);
     return examMatches(t.targetExam, currentExam) || isOwnInstitutionTest(t) || matchesClass(t);
@@ -70,7 +96,11 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
   // What the header's launch button may start — the same feed the student is
   // looking at. It used to look for ANY exam-matching paper in the database,
   // so a school-only student's "quick mock" was another exam's paper.
-  const startable = tests.filter((t) => !t.id.startsWith('practice_') && feedScope(t));
+  // A paper with no attempts left is not "startable": the Start button would
+  // only raise a notice. The card still lists it (history stays reachable).
+  const startable = tests.filter(
+    (t) => !t.id.startsWith('practice_') && feedScope(t) && audience.attemptsLeftFor(t) !== 0,
+  );
   // 24 cards a page: the catalogue now carries hundreds of PYQ papers.
   const testPage = useClientPage(filteredTests, 24, `${feed}|${currentExam}|${selectedType}|${visibility}|${searchQuery}`);
 
@@ -174,6 +204,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
           <input
             type="text"
             placeholder="Search test name..."
+            aria-label="Search test name"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
@@ -227,6 +258,16 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
           // the author and staff preview it as before (see lib/testEmbargo).
           const locked = isTestEmbargoed(test, currentUser);
           const opensAt = embargoOpensAt(test);
+          // Lifecycle + attempt policy. A closed or capped-out paper keeps its
+          // card (the reason is useful) but its Start control must be disabled:
+          // the attempt cannot be created, and a live button that always fails
+          // is a dead end.
+          const closeMs = test.closesAt ? Date.parse(test.closesAt) : NaN;
+          const closed =
+            paperStatus(test) === 'closed' || (Number.isFinite(closeMs) && closeMs < Date.now());
+          const used = audience.attemptsUsed(test.id);
+          const left = audience.attemptsLeftFor(test);
+          const exhausted = left !== null && left <= 0;
           return (
             <StaggerItem key={test.id} className="h-full">
             <AnimatedCard
@@ -281,7 +322,27 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                   </div>
                 </div>
 
-                {locked && opensAt !== null ? (
+                {closed ? (
+                  <Button variant="ghost"
+                    type="button"
+                    disabled
+                    title={audienceReasonText('closed')}
+                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-400 cursor-not-allowed"
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Closed</span>
+                  </Button>
+                ) : exhausted ? (
+                  <Button variant="ghost"
+                    type="button"
+                    disabled
+                    title={`This paper allows ${test.maxAttempts} attempt${test.maxAttempts === 1 ? '' : 's'} and you have used them.`}
+                    className="w-full py-2.5 rounded-lg font-bold text-xs flex items-center justify-center gap-2 bg-slate-800 border border-slate-700 text-slate-400 cursor-not-allowed"
+                  >
+                    <Lock className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>All attempts used</span>
+                  </Button>
+                ) : locked && opensAt !== null ? (
                   <Button variant="ghost"
                     type="button"
                     disabled
@@ -302,6 +363,9 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                     <Play className={`w-3.5 h-3.5 ${isAIBooster ? 'fill-slate-950' : 'fill-white'}`} />
                     <span>Start CBT Test</span>
                   </Button>
+                )}
+                {!closed && !exhausted && attemptsLabel(test.maxAttempts, used) && (
+                  <p className="text-xs text-center text-slate-400">{attemptsLabel(test.maxAttempts, used)}</p>
                 )}
               </div>
             </AnimatedCard>

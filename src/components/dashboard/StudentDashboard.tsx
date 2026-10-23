@@ -2,6 +2,7 @@ import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { ownSyllabusRecord, withOwnProgress, topicProgress } from '../../lib/syllabusProgress';
 import { useApp } from '../../context/AppContext';
+import { createTestAudienceGate } from '../../lib/testListAudience';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
 import {
   SITE_URL,
@@ -410,9 +411,14 @@ export const StudentDashboard: React.FC = () => {
   // Test" for students with no Full Mock on file — the mislabel the AI-Booster
   // card below had already stopped doing. Same rule now: no Full Mock, no fake
   // launch; the CTA routes to Test Series instead and says so.
-  const mockTest = tests.find((t) => t.testType === 'Full Mock');
+  // The dashboard launches a paper directly, so it must honour the same
+  // audience gate as the catalogue: without it, a draft or a paper targeted at
+  // another batch could be started from the home card even though the list
+  // correctly hid it.
+  const homeAudience = createTestAudienceGate(currentUser, institution, testAttempts);
+  const mockTest = tests.find((t) => t.testType === 'Full Mock' && homeAudience.canSit(t));
   // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
-  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster');
+  const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster' && homeAudience.canSit(t));
   const mockCtaLabel = mockTest
     ? isIndependentAspirant
       ? 'Start Practice Test'

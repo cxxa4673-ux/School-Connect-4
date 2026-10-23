@@ -116,6 +116,7 @@ export const PublicInstitutesView: React.FC = () => {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Institute ka naam, subject ya area…"
+              aria-label="Search institutes"
               className="w-full bg-slate-900 border border-slate-700 rounded-xl pl-9 pr-3 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
             />
           </div>

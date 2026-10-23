@@ -144,7 +144,7 @@ export const ForumView: React.FC = () => {
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-1/2 -translate-y-1/2" />
-            <input className={`${inputCls} w-full pl-9`} placeholder="Search titles, bodies, tags and replies…" value={query} onChange={(e) => setQuery(e.target.value)} />
+            <input className={`${inputCls} w-full pl-9`} placeholder="Search titles, bodies, tags and replies…" aria-label="Search discussions" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
             {(['recent', 'top', 'active', 'unanswered'] as const).map((s) => (

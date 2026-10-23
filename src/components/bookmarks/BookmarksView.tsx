@@ -230,6 +230,7 @@ export const BookmarksView: React.FC = () => {
             <input
               className={`${inputCls} w-full pl-9`}
               placeholder="Search question text, chapter, note or tag…"
+              aria-label="Search bookmarks"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
