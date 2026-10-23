@@ -88,6 +88,7 @@ import TeacherPlans from '../teacher/TeacherPlans';
 import TeacherPerformance from '../teacher/TeacherPerformance';
 import TeacherBatches from '../teacher/TeacherBatches';
 import { CbtMaterialPane, CbtPublishedPane } from '../teacher/TeacherCbtStudio';
+import PaperPreview from '../teacher/PaperPreview';
 import { buildCbtPaper } from '../../lib/cbtPaper';
 
 interface TeacherDashboardProps {
@@ -144,7 +145,6 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     tests,
     testAttempts,
     deleteTest,
-    startCBTTest,
     availableExams,
     // The school's syllabus maps chapter → class, which is what lets the picker
     // filter by Class without storing a class on every question.
@@ -210,6 +210,12 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
      Delete, so fixing a title or a duration meant rebuilding the test and
      orphaning the attempts already recorded against it. */
   const [editingTestId, setEditingTestId] = useState<string | null>(null);
+  /**
+   * Staff paper preview opens here, in the desk, instead of handing the window
+   * to the exam engine. Previewing your own paper must never look like a role
+   * switch — see PaperPreview.tsx.
+   */
+  const [paperPreview, setPaperPreview] = useState<Test | null>(null);
   const [editT, setEditT] = useState({
     title: '',
     durationMinutes: 30,
@@ -762,7 +768,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
             // faculty member there gave them "Start test" buttons on public
             // mock papers, which is not theirs to take.
             openClassroomTests={() => setActiveTab('create-test')}
-            previewTest={(test) => startCBTTest(test)}
+            previewTest={(test) => setPaperPreview(test)}
             founderSlot={<BecomeFounderCard />}
           />
         )}
@@ -1441,7 +1447,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
                                 Edit
                               </Button>
                             )}
-                            <Button variant="secondary" onClick={() => startCBTTest(t)} title="Preview this test in the CBT engine">
+                            <Button variant="secondary" onClick={() => setPaperPreview(t)} title="Preview this paper here — no attempt is recorded">
                               Preview
                             </Button>
                             {pendingDeleteTestId === t.id ? (
@@ -1617,6 +1623,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
           </div>
         )}
 
+        <PaperPreview test={paperPreview} onClose={() => setPaperPreview(null)} />
       </TeacherPortalShell>
     </PageLoadFade>
   );

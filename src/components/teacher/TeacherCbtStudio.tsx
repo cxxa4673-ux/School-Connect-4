@@ -7,6 +7,7 @@ import { uploadBookFile } from '../../services/uploadService';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { saveItemContent } from '../../services/storeService';
+import PaperPreview from './PaperPreview';
 
 /**
  * CBT Studio — the two panes beside the composer.
@@ -293,8 +294,14 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
   students,
   onEdit,
 }) => {
-  const { updateTest, deleteTest, startCBTTest } = useApp();
+  const { updateTest, deleteTest } = useApp();
   const [confirmId, setConfirmId] = React.useState('');
+  /**
+   * Preview stays INSIDE this desk. `startCBTTest` handed the whole window to
+   * the exam engine, so checking your own paper looked like a role switch —
+   * see PaperPreview.tsx.
+   */
+  const [preview, setPreview] = React.useState<Test | null>(null);
   const batchName = (id: string) => batches.find((batch) => batch.id === id)?.name;
 
   if (!tests.length) {
@@ -350,8 +357,8 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => startCBTTest(test)}
-                  title="Preview the paper in the CBT engine"
+                  onClick={() => setPreview(test)}
+                  title="Preview the paper here — no attempt is recorded"
                 >
                   <Play className="ic" aria-hidden="true" />
                   Preview
@@ -415,6 +422,7 @@ export const CbtPublishedPane: React.FC<PublishedPaneProps> = ({
             </section>
           );
         })}
+      <PaperPreview test={preview} onClose={() => setPreview(null)} />
     </div>
   );
 };

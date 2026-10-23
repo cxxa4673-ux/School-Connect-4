@@ -343,6 +343,22 @@ describe('TeacherAttendance', () => {
     expect(localStorage.getItem('sc_teacher_records_teacher-1')).toContain('SC-1');
   });
 
+  it('fills the rest of the tab with the week and the follow-up panel', () => {
+    // One card left the page half empty on a laptop. The side column is
+    // derived from the same local record, so it can never disagree with the
+    // tally inside the register.
+    render(<TeacherAttendance batches={[batch]} students={students} />);
+    expect(document.querySelector('.att-layout')).toBeTruthy();
+    expect(document.querySelectorAll('.att-week li')).toHaveLength(7);
+    expect(document.querySelector('.att-side')?.textContent).toMatch(/This week/i);
+    expect(document.querySelector('.att-side')?.textContent).toMatch(/Needs follow-up/i);
+    // A dashboard card stays ONE card — no side panels in that slot.
+    const { container } = render(
+      <TeacherAttendance batches={[batch]} students={students} variant="card" />,
+    );
+    expect(container.querySelector('.att-layout')).toBeNull();
+  });
+
   it('shows an unmarked register as empty rather than assuming present', () => {
     render(<TeacherAttendance batches={[batch]} students={students} />);
     expect(screen.getAllByText('Not marked')).toHaveLength(2);

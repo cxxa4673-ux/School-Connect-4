@@ -212,6 +212,61 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     .filter(Boolean)
     .join(' · ');
 
+  /**
+   * THE PANELS BESIDE THE REGISTER.
+   *
+   * The page is one card tall, so on a laptop the register ended halfway up the
+   * window and the rest of the tab was empty paper. The Registrar template
+   * answers that with two small panels — the week's attendance and the children
+   * who need a conversation — and both are already in `records`, so nothing new
+   * is fetched and nothing is invented: a day with no register reads "—".
+   */
+  const batchLog = records.attendance[batch?.id || ''] || {};
+  const week = React.useMemo(() => {
+    const base = new Date(`${todayKey()}T00:00:00`);
+    const rows: Array<{ key: string; label: string; pct: number | null; isToday: boolean }> = [];
+    for (let offset = 6; offset >= 0; offset -= 1) {
+      const day = new Date(base);
+      day.setDate(base.getDate() - offset);
+      const key = `${day.getFullYear()}-${String(day.getMonth() + 1).padStart(2, '0')}-${String(
+        day.getDate(),
+      ).padStart(2, '0')}`;
+      const log = batchLog[key] || {};
+      const statuses = Object.values(log);
+      const present = statuses.filter((value) => value === 'present' || value === 'late').length;
+      rows.push({
+        key,
+        label: day.toLocaleDateString('en-GB', { weekday: 'short' }),
+        pct: statuses.length ? Math.round((present / statuses.length) * 100) : null,
+        isToday: key === todayKey(),
+      });
+    }
+    return rows;
+    // `todayKey()` is a pure read of the clock; `batchLog` is the real input.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [batchLog]);
+
+  const followUp = React.useMemo(() => {
+    const absences = new Map<string, number>();
+    for (const log of Object.values(batchLog)) {
+      for (const [studentId, status] of Object.entries(log)) {
+        if (status === 'absent') absences.set(studentId, (absences.get(studentId) || 0) + 1);
+      }
+    }
+    return [...absences.entries()]
+      .filter(([, count]) => count >= 2)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 5)
+      .map(([studentId, count]) => {
+        const student = students.find((row) => row.studentId === studentId);
+        return {
+          studentId,
+          name: student?.studentName || studentId,
+          count,
+        };
+      });
+  }, [batchLog, students]);
+
   // No account, no register: writing attendance under an empty id would be
   // exactly the kind of phantom record this screen avoids.
   if (!currentUser) return null;
@@ -234,7 +289,7 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     );
   }
 
-  return (
+  const register = (
     <section className="card-desk h-100" aria-labelledby="attendance-title">
       <header className="card-desk-head register-head">
         <div>
@@ -371,6 +426,68 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
         </p>
       )}
     </section>
+  );
+
+  // The dashboard card stays a single card; only the full tab gets the panels.
+  if (variant !== 'page') return register;
+
+  return (
+    <div className="att-layout">
+      {register}
+      <aside className="att-side" aria-label="Attendance this week">
+        <section className="card-desk">
+          <header className="card-desk-head">
+            <div>
+              <p className="card-eyebrow">This week</p>
+              <h2 className="card-title">Attendance trend</h2>
+            </div>
+          </header>
+          <ol className="att-week">
+            {week.map((day) => (
+              <li key={day.key} className={day.isToday ? 'is-today' : undefined}>
+                <span className="att-week-day">{day.label}</span>
+                <span className="att-week-track" aria-hidden="true">
+                  <span style={{ width: `${day.pct ?? 0}%` }} />
+                </span>
+                <span className="att-week-pct">{day.pct === null ? '—' : `${day.pct}%`}</span>
+              </li>
+            ))}
+          </ol>
+          <p className="card-foot-note">
+            <CalendarCheck className="ic" aria-hidden="true" />
+            Present and late both count as in class. A day with no register shows a dash.
+          </p>
+        </section>
+
+        <section className="card-desk">
+          <header className="card-desk-head">
+            <div>
+              <p className="card-eyebrow">Needs follow-up</p>
+              <h2 className="card-title">Missed classes</h2>
+            </div>
+          </header>
+          {followUp.length === 0 ? (
+            <p className="empty-note">
+              Nobody has missed two classes yet. The list fills as absences are recorded.
+            </p>
+          ) : (
+            <ul className="att-follow">
+              {followUp.map((row) => (
+                <li key={row.studentId}>
+                  <span className="avatar av-3" aria-hidden="true">
+                    {teacherInitials(row.name)}
+                  </span>
+                  <span className="att-follow-name">{row.name}</span>
+                  <span className="chip chip-danger">
+                    {row.count} absent{row.count === 1 ? '' : 's'}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      </aside>
+    </div>
   );
 };
 

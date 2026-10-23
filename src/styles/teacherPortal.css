@@ -749,8 +749,13 @@
 /* ------------------------------------------------------------------
    4. App shell: sidebar, topbar, footer
 ------------------------------------------------------------------ */
-.gb-portal .app { min-height: 100vh; }
-.gb-portal .app-main { display: flex; flex-direction: column; flex: 1 1 0%; min-height: 100vh; min-width: 0; }
+/* The desk is mounted BELOW the demo strip (and any global notice), so a
+   literal 100vh makes the document taller than the window: the sidebar stops
+   one strip short of the bottom and a band of page background shows under it.
+   `--portal-offset` is measured by the shell (see TeacherPortalShell) and is
+   the distance from the top of the window to the desk. */
+.gb-portal .app { min-height: calc(100dvh - var(--portal-offset, 0px)); }
+.gb-portal .app-main { display: flex; flex-direction: column; flex: 1 1 0%; min-height: calc(100dvh - var(--portal-offset, 0px)); min-width: 0; }
 .gb-portal .app-main > main { flex: 1 0 auto; }
 
 .gb-portal .sidebar {
@@ -766,7 +771,8 @@
   .gb-portal .app { display: flex; background: linear-gradient(to right, var(--side-bg) var(--side-w), transparent 0); }
   .gb-portal.sidebar-collapsed .app { background: linear-gradient(to right, var(--side-bg) var(--side-w-mini), transparent 0); }
   .gb-portal .sidebar {
-    position: sticky; top: 0; height: 100vh; width: var(--side-w); flex: 0 0 var(--side-w);
+    position: sticky; top: var(--portal-offset, 0px); height: calc(100dvh - var(--portal-offset, 0px));
+    width: var(--side-w); flex: 0 0 var(--side-w);
     overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; scrollbar-color: var(--side-line) transparent;
     transition: width .22s var(--ease), flex-basis .22s var(--ease);
     z-index: 1030;
@@ -984,6 +990,18 @@
 .gb-portal .page-head h1 { font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem); font-weight: 500; letter-spacing: -.022em; line-height: 1.05; }
 .gb-portal .page-head h1 em { font-style: italic; color: var(--accent); }
 .gb-portal .lede { margin-top: .75rem; color: var(--ink-2); font-size: 1.02rem; max-width: 62ch; }
+/* A quiet second line under the lede — a sync note, a "refreshed from cloud"
+   confirmation. It belongs to the letterhead, not to a floating paragraph
+   between two cards. */
+.gb-portal .page-head-note {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  margin: .55rem 0 0;
+  font-size: .82rem;
+  color: var(--muted);
+}
+.gb-portal .page-head-note .ic { width: 14px; height: 14px; color: var(--brand-ink); }
 .gb-portal .page-head-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
 
 .gb-portal .card-desk {
@@ -1601,8 +1619,14 @@
 
 .gb-portal .board {
   position: relative;
-  display: grid; grid-template-columns: repeat(5, minmax(206px, 1fr)); gap: .8rem; align-items: start;
-  overflow-x: auto; padding-bottom: .75rem; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--line-2) transparent;
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .8rem; align-items: start;
+  /* Five days, always inside the page. The old `minmax(206px, 1fr)` forced a
+     1,076px board into any desk narrower than that, so Friday hung off the
+     right edge behind a horizontal scrollbar nobody noticed — the week board
+     is a glance, not a carousel. Columns now shrink to the space available
+     and the cards wrap their text; below the desk breakpoint the board
+     collapses to one column instead of scrolling sideways. */
+  overflow: visible; padding-bottom: .75rem;
 }
 .gb-portal .day-col { scroll-snap-align: start; background: color-mix(in srgb, var(--surface-2) 70%, var(--bg)); border: 1px solid var(--line); border-radius: var(--radius); padding: .65rem; min-width: 0; }
 .gb-portal .board-wrap { position: relative; }
@@ -1663,10 +1687,19 @@
 }
 .gb-portal .plan-add:hover { border-color: var(--brand-fill); color: var(--brand-ink); background: var(--surface); }
 .gb-portal .plan-add .ic { width: 16px; height: 16px; }
-@media (min-width: 1400px) { .gb-portal .board { grid-template-columns: repeat(5, minmax(0, 1fr)); overflow: visible; } }
-@media (max-width: 767.98px) {
-  .gb-portal .board { grid-template-columns: minmax(0, 1fr); overflow: visible; }
+/* Below the desk breakpoint a five-column week is unreadable, so the days
+   stack — never a sideways scroll. */
+@media (max-width: 991.98px) {
+  .gb-portal .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (max-width: 640px) {
+  .gb-portal .board { grid-template-columns: minmax(0, 1fr); }
+}
+/* Narrow boards: a plan title is prose, let it break instead of forcing the
+   column wider than its share. */
+.gb-portal .board .plan-title,
+.gb-portal .board .plan-obj li,
+.gb-portal .board .plan-res li { overflow-wrap: anywhere; }
 
 .gb-portal .desk-dialog {
   width: min(580px, calc(100vw - 24px)); max-height: calc(100vh - 32px); padding: 0; border: 0; border-radius: 18px;
@@ -1683,7 +1716,25 @@
 /* ------------------------------------------------------------------
    11. Reports
 ------------------------------------------------------------------ */
-.gb-portal .br-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .95rem; }
+.gb-portal .br-list {
+  list-style: none; margin: 0; padding: 0; display: grid; gap: .95rem;
+  /* A class can sit twenty papers, and every one of them used to stretch this
+     card — which stretched the whole row and pushed "Top of the class" and
+     "Needs support" below the fold. The list scrolls inside the card instead,
+     so the breakdown stays the same height as the chart beside it. */
+  max-height: 22rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: .45rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.gb-portal .br-list:focus-visible { outline: 2px solid var(--brand-fill); outline-offset: 2px; border-radius: 6px; }
+@media (max-width: 1199.98px) {
+  /* Stacked layout: the chart is above, so the list may breathe a little more
+     on a phone without hiding the rest of the page. */
+  .gb-portal .br-list { max-height: 18rem; }
+}
 .gb-portal .br-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1rem; align-items: center; }
 .gb-portal .br-title { display: flex; align-items: center; gap: .5rem; font-size: .88rem; font-weight: 500; min-width: 0; }
 .gb-portal .br-bar { grid-column: 1 / -1; grid-row: 2; height: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }

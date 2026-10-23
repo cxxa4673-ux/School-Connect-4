@@ -461,14 +461,19 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
           <section className="card-desk h-100" aria-labelledby="br-title">
             <header className="card-desk-head">
               <div>
-                <p className="card-eyebrow">Mean score per task</p>
+                <p className="card-eyebrow">
+                  Mean score per task
+                  {breakdown.length ? ` · ${breakdown.length} papers` : ''}
+                </p>
                 <h2 id="br-title" className="card-title">
                   Assessment breakdown
                 </h2>
               </div>
             </header>
             {breakdown.length ? (
-              <ul className="br-list">
+              /* Focusable so a keyboard can scroll the list without tabbing
+                 through every row; the card itself stays one fixed height. */
+              <ul className="br-list" tabIndex={0} aria-label="Assessment breakdown">
                 {breakdown.map((row) => (
                   <li className="br-item" key={row.test.id}>
                     <span className="br-title">
