@@ -147,6 +147,38 @@ const InstitutionOverview: React.FC<{
   );
 
   const pending = (institution.joinRequests || []).filter((request) => request.status === 'pending');
+  const byId = useMemo(() => new Map(roster.map((row) => [row.studentId.toUpperCase(), row])), [roster]);
+
+  /**
+   * TODAY BY GRADE — the template's dashboard card.
+   *
+   * The office's morning question is not "what is the campus average", it is
+   * "which year group is short today". One row per class with the share of that
+   * class in school, drawn with the design layer's `.bar-list` + `.meter` so it
+   * matches the panels around it.
+   */
+  const today = useMemo(() => {
+    const rows = attendanceByDate(classroom.records);
+    const latest = rows.length ? rows[rows.length - 1] : null;
+    if (!latest) return [];
+    const byClass = new Map<string, { present: number; total: number }>();
+    for (const record of classroom.records) {
+      if (record.classDate !== latest.date) continue;
+      const student = byId.get(String(record.studentId).toUpperCase());
+      const grade = student?.classLevel || 'Unassigned';
+      const bucket = byClass.get(grade) || { present: 0, total: 0 };
+      bucket.total += 1;
+      if (record.status !== 'absent') bucket.present += 1;
+      byClass.set(grade, bucket);
+    }
+    return [...byClass.entries()]
+      .map(([grade, bucket]) => ({
+        grade,
+        total: bucket.total,
+        pct: bucket.total ? Math.round((bucket.present / bucket.total) * 100) : 0,
+      }))
+      .sort((a, b) => a.grade.localeCompare(b.grade, undefined, { numeric: true }));
+  }, [classroom.records, byId]);
   const lastDay = dayRows.length ? dayRows[dayRows.length - 1] : null;
   const upcoming = useMemo(
     () =>
@@ -165,7 +197,6 @@ const InstitutionOverview: React.FC<{
   );
 
   const firstName = String(currentUser?.name || 'there').split(/\s+/)[0];
-  const byId = useMemo(() => new Map(roster.map((row) => [row.studentId.toUpperCase(), row])), [roster]);
 
   return (
     <div className="inst-stack">
@@ -278,6 +309,50 @@ const InstitutionOverview: React.FC<{
 
         <div className="inst-stack">
           <Panel
+            title="Today by grade"
+            id="inst-grade-title"
+            sub="Share of each class in school, latest register"
+            tools={
+              <button type="button" className="link-btn" onClick={() => onTabChange('attendance')}>
+                Open registers →
+              </button>
+            }
+          >
+            {today.length === 0 ? (
+              <EmptyState icon={ClipboardCheck} title="No register today" text="Once a class is marked, its share appears here." />
+            ) : (
+              <ul className="bar-list">
+                {today.map((row) => (
+                  <li key={row.grade}>
+                    <span className="bar-label">{row.grade}</span>
+                    <span
+                      className={`meter ${row.pct >= 95 ? 'meter-good' : row.pct >= 90 ? 'meter-ok' : 'meter-low'}`}
+                      aria-hidden="true"
+                    >
+                      <span style={{ width: `${Math.max(2, row.pct)}%` }} />
+                    </span>
+                    <span className="bar-value">{row.pct}%</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+            <ul className="split-legend" style={{ padding: '0 20px 18px' }}>
+              <li>
+                <span className="split-key" style={{ background: 'var(--rg-good-fill)' }} aria-hidden="true" />
+                Present <strong>{lastDay?.present ?? 0}</strong>
+              </li>
+              <li>
+                <span className="split-key" style={{ background: 'var(--rg-warn-fill)' }} aria-hidden="true" />
+                Late <strong>{lastDay?.late ?? 0}</strong>
+              </li>
+              <li>
+                <span className="split-key" style={{ background: 'var(--rg-bad-fill)' }} aria-hidden="true" />
+                Absent <strong>{lastDay?.absent ?? 0}</strong>
+              </li>
+            </ul>
+          </Panel>
+
+          <Panel
             title="Waiting on the office"
             id="inst-waiting-title"
             tools={
@@ -299,7 +374,7 @@ const InstitutionOverview: React.FC<{
                 <button type="button" className="inst-row-link" onClick={() => onTabChange('attendance')}>
                   <span className="inst-tag-soft">
                     <ClipboardCheck size={14} aria-hidden="true" />
-                    {followUp.length ? `${followUp.length} students below 3 absences` : 'No follow-ups'}
+                    {followUp.length ? `${followUp.length} need a call home` : 'No follow-ups'}
                   </span>
                 </button>
               </li>

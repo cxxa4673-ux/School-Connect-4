@@ -645,21 +645,33 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
   for (const student of students) {
     const rate = studentRate(student.ability);
     days.forEach((date, dayIndex) => {
-      // The last three days are always complete: a register that ends in a hole
-      // looks like a broken feature, not an irregular child.
-      if (dayIndex > 2) {
-        const draw = random();
-        if (draw > rate) {
-          attendance.push({
-            id: id(`att_${student.key}_${date.replace(/-/g, '')}`),
-            teacher_id: staffScIds.get(DEMO_STAFF[2 + (student.key.length % 10)].key) || staffScIds.get('arun'),
-            batch_id: id(`b_${student.section.key}`),
-            student_id: student.profile.schoolConnectId,
-            class_date: date,
-            status: draw > rate + 0.055 ? 'absent' : 'late',
-          });
-          return;
-        }
+      const draw = random();
+      // The last three days are COMPLETE — every child has a row, so no batch
+      // opens on an unmarked register — but not perfect: the same draw decides
+      // present / late / absent. Marking those three days all-present made the
+      // office dashboard read "100%, 0 absent, 0 late" for the one day the demo
+      // opens on, which is the least believable number in the school.
+      if (dayIndex <= 2) {
+        attendance.push({
+          id: id(`att_${student.key}_${date.replace(/-/g, '')}`),
+          teacher_id: staffScIds.get(DEMO_STAFF[2 + (student.key.length % 10)].key) || staffScIds.get('arun'),
+          batch_id: id(`b_${student.section.key}`),
+          student_id: student.profile.schoolConnectId,
+          class_date: date,
+          status: draw > rate + 0.075 ? 'absent' : draw > rate ? 'late' : 'present',
+        });
+        return;
+      }
+      if (draw > rate) {
+        attendance.push({
+          id: id(`att_${student.key}_${date.replace(/-/g, '')}`),
+          teacher_id: staffScIds.get(DEMO_STAFF[2 + (student.key.length % 10)].key) || staffScIds.get('arun'),
+          batch_id: id(`b_${student.section.key}`),
+          student_id: student.profile.schoolConnectId,
+          class_date: date,
+          status: draw > rate + 0.055 ? 'absent' : 'late',
+        });
+        return;
       }
       attendance.push({
         id: id(`att_${student.key}_${date.replace(/-/g, '')}`),

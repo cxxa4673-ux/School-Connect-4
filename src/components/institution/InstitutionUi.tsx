@@ -93,10 +93,25 @@ export const RosterAvatar: React.FC<{ name: string; src?: string; size?: number 
  *
  * It always states the range ("9–16 of 58 papers") — that line is the only
  * thing on the page that tells a reader the list is longer than what they see,
- * and it is why a 195-student roster no longer looks like a four-row table. The
- * buttons only appear when there is somewhere to go, so a 6-row list does not
- * wear a dead pager.
+ * and it is why a 195-student roster no longer looks like a four-row table.
+ *
+ * The buttons are the Registrar template's own: numbered pages with an
+ * ellipsis window (`1 2 3 … 44`), a current page filled in the brand colour,
+ * and arrows at each end. The old footer said "Page 2 of 5" and made a reader
+ * click Next twice to reach page 4; a school office counts in page numbers.
  */
+const pageWindow = (page: number, pages: number): Array<number | 'gap'> => {
+  if (pages <= 7) return Array.from({ length: pages }, (_, index) => index + 1);
+  const first = Math.max(2, Math.min(page - 1, pages - 4));
+  const last = Math.min(pages - 1, Math.max(page + 1, 5));
+  const window: Array<number | 'gap'> = [1];
+  if (first > 2) window.push('gap');
+  for (let n = first; n <= last; n += 1) window.push(n);
+  if (last < pages - 1) window.push('gap');
+  window.push(pages);
+  return window;
+};
+
 export const Pager: React.FC<{
   page: number;
   pages: number;
@@ -111,32 +126,80 @@ export const Pager: React.FC<{
       {total === 0 ? `No ${label}` : `${from}–${to} of ${total} ${label}`}
     </p>
     {pages > 1 ? (
-      <div className="pager" role="group" aria-label="Pagination">
-        <button
-          type="button"
-          className="pager-btn"
-          onClick={() => onPage(page - 1)}
-          disabled={page <= 1}
-          aria-label="Previous page"
-        >
-          <ChevronLeft size={16} aria-hidden="true" />
-        </button>
-        <span className="pager-page" aria-live="polite">
-          Page {page} of {pages}
-        </span>
-        <button
-          type="button"
-          className="pager-btn"
-          onClick={() => onPage(page + 1)}
-          disabled={page >= pages}
-          aria-label="Next page"
-        >
-          <ChevronRight size={16} aria-hidden="true" />
-        </button>
-      </div>
+      <nav className="pager-wrap" aria-label="Pagination">
+        <ul className="pager">
+          <li>
+            <button
+              type="button"
+              className="pager-btn"
+              onClick={() => onPage(page - 1)}
+              disabled={page <= 1}
+              aria-label="Previous page"
+            >
+              <ChevronLeft size={16} aria-hidden="true" />
+            </button>
+          </li>
+          {pageWindow(page, pages).map((slot, index) =>
+            slot === 'gap' ? (
+              <li key={`gap-${index}`} className="pager-gap" aria-hidden="true">
+                …
+              </li>
+            ) : (
+              <li key={slot}>
+                <button
+                  type="button"
+                  className={`pager-btn${slot === page ? ' is-current' : ''}`}
+                  onClick={() => onPage(slot)}
+                  aria-label={`Page ${slot}`}
+                  aria-current={slot === page ? 'page' : undefined}
+                >
+                  {slot}
+                </button>
+              </li>
+            ),
+          )}
+          <li>
+            <button
+              type="button"
+              className="pager-btn"
+              onClick={() => onPage(page + 1)}
+              disabled={page >= pages}
+              aria-label="Next page"
+            >
+              <ChevronRight size={16} aria-hidden="true" />
+            </button>
+          </li>
+        </ul>
+      </nav>
     ) : null}
   </div>
 );
+
+/**
+ * A status pill in the template's vocabulary.
+ *
+ * `.status-*` already ships in the design layer (green/amber/red/blue/grey with
+ * the 6px dot); screens were writing `.badge badge-good` instead, which is the
+ * Bootstrap fallback and looks nothing like the template.
+ */
+export const StatusPill: React.FC<{
+  tone: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
+  children: React.ReactNode;
+}> = ({ tone, children }) => <span className={`status status-${tone}`}>{children}</span>;
+
+/** A 0–100 meter; the template's attendance column. */
+export const Meter: React.FC<{ value: number | null; title?: string }> = ({ value, title }) => {
+  if (value === null) return <span className="num-muted" title={title || 'No register recorded'}>—</span>;
+  const tone = value >= 90 ? 'meter-good' : value >= 75 ? 'meter-ok' : 'meter-low';
+  return (
+    <span className="att">
+      <span className={`meter ${tone}`} aria-hidden="true">
+        <span style={{ width: `${Math.max(2, Math.min(100, value))}%` }} />
+      </span>
+      <span className="num">{value}%</span>
+    </span>
+  );
+};
 
 export type { ClientPageState } from '../../lib/useClientPage';
 

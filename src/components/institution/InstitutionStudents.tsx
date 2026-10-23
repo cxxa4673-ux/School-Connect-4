@@ -15,9 +15,11 @@ import {
   downloadCsv,
   EmptyState,
   InstitutionPageHead,
+  Meter,
   Pager,
   Panel,
   RosterAvatar,
+  StatusPill,
 } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import InstitutionStudentProfile from './InstitutionStudentProfile';
@@ -87,6 +89,52 @@ const InstitutionStudents: React.FC<{
   const sorted = useMemo(() => sortRoster(filtered, sortKey, sortDir), [filtered, sortKey, sortDir]);
   const pageRows = useMemo(() => paginate(sorted, page, PAGE_SIZE.roster), [sorted, page]);
 
+  /**
+   * THE GRADE STRIP, exactly like the template's Students screen.
+   *
+   * One tile per class with its head count and today's attendance, and a click
+   * that filters the table. The office's first question on this screen is
+   * "which year group am I looking at", and a `<select>` three rows down is a
+   * worse answer than six numbers it can read without touching anything.
+   */
+  const today = dateInAppZone();
+  const gradeTiles = useMemo(() => {
+    const todayRows = new Map<string, 'present' | 'absent' | 'late'>();
+    for (const record of classroom.records) {
+      if (record.classDate !== today) continue;
+      todayRows.set(String(record.studentId).toUpperCase(), record.status);
+    }
+    const byGrade = new Map<string, { count: number; marked: number; present: number }>();
+    for (const row of roster) {
+      const grade = row.classLevel || 'Unassigned';
+      const bucket = byGrade.get(grade) || { count: 0, marked: 0, present: 0 };
+      bucket.count += 1;
+      const status = todayRows.get(row.studentId.toUpperCase());
+      if (status) {
+        bucket.marked += 1;
+        if (status !== 'absent') bucket.present += 1;
+      }
+      byGrade.set(grade, bucket);
+    }
+    return [...byGrade.entries()]
+      .map(([grade, bucket]) => ({
+        grade,
+        ...bucket,
+        pct: bucket.marked ? Math.round((bucket.present / bucket.marked) * 100) : null,
+      }))
+      .sort((a, b) => a.grade.localeCompare(b.grade, undefined, { numeric: true }));
+  }, [roster, classroom.records, today]);
+
+  /** Today's register for the status column — the same row the strip reads. */
+  const todayStatus = useMemo(() => {
+    const map = new Map<string, 'present' | 'absent' | 'late'>();
+    for (const record of classroom.records) {
+      if (record.classDate !== today) continue;
+      map.set(String(record.studentId).toUpperCase(), record.status);
+    }
+    return map;
+  }, [classroom.records, today]);
+
   const attemptCount = useMemo(() => {
     const counts = new Map<string, number>();
     for (const attempt of testAttempts || []) {
@@ -140,33 +188,48 @@ const InstitutionStudents: React.FC<{
         }
       />
 
-      <Panel title="Roster" id="inst-roster-title" sub="Search by name, School-Connect ID or batch.">
-        <div className="inst-toolbar">
-          <div className="inst-toolbar-grow">
-            <label className="form-label" htmlFor="roster-search">
-              Search
+      {gradeTiles.length > 1 ? (
+        <section className="grade-strip" aria-label="Students by class">
+          {gradeTiles.map((tile) => (
+            <button
+              key={tile.grade}
+              type="button"
+              className={`grade-tile${classLevel === tile.grade ? ' is-active' : ''}`}
+              aria-pressed={classLevel === tile.grade}
+              onClick={() => {
+                setClassLevel((current) => (current === tile.grade ? '' : tile.grade));
+                setPage(1);
+              }}
+            >
+              <span className="grade-tile-label">{tile.grade}</span>
+              <span className="grade-tile-value">{tile.count}</span>
+              <span className="grade-tile-meta">
+                {tile.pct === null ? 'No register today' : `${tile.pct}% in today`}
+              </span>
+            </button>
+          ))}
+        </section>
+      ) : null}
+
+      <Panel title="Students" id="inst-roster-title" sub="Search by name, School-Connect ID or batch. Filters narrow the roster; the footer pages through it.">
+        <div className="filter-bar filter-bar-inv" role="group" aria-label="Roster filters">
+          <div className="filter-field filter-search">
+            <label className="visually-hidden" htmlFor="roster-search">
+              Search students
             </label>
-            <div style={{ position: 'relative' }}>
-              <Search
-                size={16}
-                aria-hidden="true"
-                style={{ position: 'absolute', left: 12, top: 12, color: 'var(--rg-muted)' }}
-              />
-              <input
-                id="roster-search"
-                type="search"
-                className="form-control"
-                style={{ paddingLeft: 34 }}
-                placeholder="Name, ID or batch"
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setPage(1);
-                }}
-              />
-            </div>
+            <input
+              id="roster-search"
+              type="search"
+              className="form-control"
+              placeholder="Name, ID or guardian"
+              value={query}
+              onChange={(event) => {
+                setQuery(event.target.value);
+                setPage(1);
+              }}
+            />
           </div>
-          <div>
+          <div className="filter-field">
             <label className="form-label" htmlFor="roster-batch">
               Batch
             </label>
@@ -188,7 +251,7 @@ const InstitutionStudents: React.FC<{
               ))}
             </select>
           </div>
-          <div>
+          <div className="filter-field">
             <label className="form-label" htmlFor="roster-class">
               Class
             </label>
@@ -213,6 +276,20 @@ const InstitutionStudents: React.FC<{
           <p className="inst-count" aria-live="polite">
             {sorted.length} match{sorted.length === 1 ? '' : 'es'}
           </p>
+          {query || batchId || classLevel ? (
+            <button
+              type="button"
+              className="btn btn-clear"
+              onClick={() => {
+                setQuery('');
+                setBatchId('');
+                setClassLevel('');
+                setPage(1);
+              }}
+            >
+              Clear filters
+            </button>
+          ) : null}
         </div>
 
         {roster.length === 0 ? (
@@ -253,7 +330,8 @@ const InstitutionStudents: React.FC<{
                         Batch{sortMark('batch')}
                       </button>
                     </th>
-                    <th scope="col" className="text-end">
+                    <th scope="col">Primary guardian</th>
+                    <th scope="col">
                       <button type="button" className="th-sort" onClick={() => toggleSort('attendance')}>
                         Attendance{sortMark('attendance')}
                       </button>
@@ -261,6 +339,7 @@ const InstitutionStudents: React.FC<{
                     <th scope="col" className="text-end">
                       Papers
                     </th>
+                    <th scope="col">Status</th>
                     <th scope="col">
                       <span className="visually-hidden">Actions</span>
                     </th>
@@ -286,16 +365,22 @@ const InstitutionStudents: React.FC<{
                         <span className="class-tag">{row.classLevel || '—'}</span>
                       </td>
                       <td>{row.batchName}</td>
-                      <td className="num">
-                        {row.attendancePct === null ? (
-                          <span className="num-muted" title="No register recorded for this student">
-                            —
-                          </span>
-                        ) : (
-                          `${row.attendancePct}%`
-                        )}
+                      <td>
+                        <span className="cell-sub">{row.guardian || '—'}</span>
+                      </td>
+                      <td>
+                        <Meter value={row.attendancePct} />
                       </td>
                       <td className="num">{attemptCount.get(row.studentId.toUpperCase()) || 0}</td>
+                      <td>
+                        {(() => {
+                          const status = todayStatus.get(row.studentId.toUpperCase());
+                          if (status === 'present') return <StatusPill tone="success">Present</StatusPill>;
+                          if (status === 'late') return <StatusPill tone="warning">Late</StatusPill>;
+                          if (status === 'absent') return <StatusPill tone="danger">Absent</StatusPill>;
+                          return <StatusPill tone="neutral">Active</StatusPill>;
+                        })()}
+                      </td>
                       <td className="cell-actions">
                         <button
                           type="button"
