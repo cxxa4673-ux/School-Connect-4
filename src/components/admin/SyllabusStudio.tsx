@@ -3,6 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 import { BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles, ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert } from 'lucide-react';
 import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
+import { clickableProps } from '../../lib/a11yClickable';
 import { extractAndMatchSyllabus, convertToSyllabusChapters, cleanTopicLine, detectReducedStatus, type ExtractionResult } from '../../lib/syllabusAiExtractor';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
@@ -910,7 +911,14 @@ export const SyllabusStudio: React.FC = () => {
               <div key={ch.id} className="rounded-xl bg-slate-900 border border-slate-800 overflow-hidden shadow-sm">
                 {/* Chapter Card Header */}
                 <div className="p-3.5 flex items-start justify-between gap-3 flex-wrap">
-                  <div className="min-w-0 flex-1 cursor-pointer" onClick={() => toggleCardExpanded(ch.id)}>
+                  <div
+                    className="min-w-0 flex-1 cursor-pointer"
+                    {...clickableProps(
+                      () => toggleCardExpanded(ch.id),
+                      `${isExpanded ? 'Collapse' : 'Expand'} ${ch.name}`,
+                    )}
+                    aria-expanded={isExpanded}
+                  >
                     <div className="flex items-center gap-2">
                       <p className="text-sm font-bold text-white break-words">{ch.name}</p>
                       {ch.isHighYield && (

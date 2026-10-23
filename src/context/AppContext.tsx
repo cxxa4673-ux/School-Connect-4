@@ -84,6 +84,7 @@ import { facultyCountWithOwner } from '../lib/faculty';
 import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer, linkFacultyOnServer, unlinkFacultyOnServer, fetchMyBatchesOnServer, changeDesignationOnServer } from '../services/institutionService';
 import { institutionLinkPost, requestInstitutionJoinOnServer, respondInstitutionJoinOnServer, inviteStudentOnServer, respondInstitutionInviteOnServer } from '../services/institutionLinkService';
 import { DEFAULT_EXAM_CATALOG, DEFAULT_CLASS_CATALOG, MAX_EXAM_NAME_LENGTH, catalogEntryId, mergeCatalogWithDefaults, normalizeExamName } from '../lib/examCatalog';
+import { startRefusalFor } from '../lib/testListAudience';
 import {
   isViewAllowedForRole,
   isViewAllowedForUser,
@@ -7239,6 +7240,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return;
         }
       }
+    }
+    // Class / batch / draft targeting — the SAME rule the lists build. The
+    // lists hide what this viewer may not see, but a card can outlive a batch
+    // change or arrive from a stale quick-launch, and this function never
+    // checked targeting: a student could sit a paper aimed at another batch.
+    // (Server RLS stays the final authority; this makes the refusal legible.)
+    const refusal = startRefusalFor(currentUser, institution, test);
+    if (refusal) {
+      setTestPaperNotice(refusal);
+      return;
     }
     setTestPaperNotice(null);
     setActiveTest(test);
