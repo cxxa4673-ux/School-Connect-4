@@ -625,8 +625,11 @@
 /* ------------------------------------------------------------------------
    5. App shell & sidebar
    ------------------------------------------------------------------------ */
-.inst-portal .app { min-height: 100vh; }
-.inst-portal .app-main { min-height: 100vh; display: flex; flex-direction: column; min-width: 0; }
+/* The console is mounted below the demo strip, so 100vh overflows the window
+   by exactly that strip: the sidebar column stopped short and a band of page
+   background showed underneath. `--portal-offset` is measured by the shell. */
+.inst-portal .app { min-height: calc(100dvh - var(--portal-offset, 0px)); }
+.inst-portal .app-main { min-height: calc(100dvh - var(--portal-offset, 0px)); display: flex; flex-direction: column; min-width: 0; }
 .inst-portal .app-content { flex: 1 0 auto; width: 100%; max-width: 1640px; padding: 20px 16px 28px; }
 .inst-portal .app-content > * { margin-bottom: var(--rg-gap); }
 .inst-portal .app-content > *:last-child { margin-bottom: 0; }
@@ -677,7 +680,7 @@
   /* The sidebar is a grid column that runs the full page height; its contents stick to the viewport. */
   .inst-portal .app { display: grid; grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
   .inst-portal .sidebar { position: relative; z-index: 1035; background-image: linear-gradient(var(--rg-sb-bottom), var(--rg-sb-bottom)); }
-  .inst-portal .sidebar-inner { position: sticky; top: 0; height: 100vh; }
+  .inst-portal .sidebar-inner { position: sticky; top: var(--portal-offset, 0px); height: calc(100dvh - var(--portal-offset, 0px)); }
   .inst-portal .sidebar-collapsed .app { grid-template-columns: var(--sidebar-w-collapsed) minmax(0, 1fr); }
   .inst-portal .sidebar-anim .app { transition: grid-template-columns .2s ease; }
   .inst-portal .sidebar-collapsed .sidebar-head { padding: 12px 0 8px; justify-content: center; }

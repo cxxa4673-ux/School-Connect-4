@@ -257,8 +257,27 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
 
   const unread = notifications.length;
 
+  // Same measurement as the faculty desk: the demo strip sits above the
+  // console, and 100vh ignores it (see `.inst-portal .app` in the sheet).
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    const sync = () => {
+      const top = Math.max(0, Math.round(node.getBoundingClientRect().top + window.scrollY));
+      node.style.setProperty('--portal-offset', `${top}px`);
+    };
+    sync();
+    const frame = window.requestAnimationFrame(sync);
+    window.addEventListener('resize', sync);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', sync);
+    };
+  }, []);
+
   return (
-    <div className="inst-portal" data-bs-theme={theme} data-testid="institution-portal">
+    <div ref={rootRef} className="inst-portal" data-bs-theme={theme} data-testid="institution-portal">
       <div className={collapsed ? 'sidebar-collapsed' : undefined}>
         <div className="app">
           <a className="skip-link" href="#institution-main">

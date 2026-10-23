@@ -169,7 +169,10 @@ describe('CbtPublishedPane', () => {
     expect(deleteTest).toHaveBeenCalledWith('t-1');
   });
 
-  it('previews through the real CBT engine', () => {
+  it('previews the paper in place, without handing the window to the engine', () => {
+    // Preview used to call startCBTTest, which swaps the whole window for the
+    // learner's exam engine — a teacher checking their own paper looked like
+    // they had switched role. The preview is now a dialog in this desk.
     render(
       <CbtPublishedPane
         onFlash={vi.fn()}
@@ -181,7 +184,13 @@ describe('CbtPublishedPane', () => {
       />,
     );
     fireEvent.click(screen.getByRole('button', { name: /Preview/ }));
-    expect(startCBTTest).toHaveBeenCalled();
+    expect(startCBTTest).not.toHaveBeenCalled();
+    const dialog = screen.getByRole('dialog');
+    expect(dialog.getAttribute('aria-modal')).toBe('true');
+    expect(dialog.textContent).toMatch(/Paper preview/);
+    expect(dialog.textContent).toMatch(/no attempt is recorded/i);
+    fireEvent.click(screen.getByRole('button', { name: /Close preview/ }));
+    expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('says so when there is nothing yet', () => {

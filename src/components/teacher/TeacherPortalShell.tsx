@@ -625,8 +625,36 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
     }
   };
 
+  /**
+   * How far down the window the desk starts.
+   *
+   * The demo strip (and the global notice banners) sit above this portal, so a
+   * literal `100vh` made the document one strip taller than the window — the
+   * sidebar ended early and left a band of page background under it. Measure
+   * the real offset into `--portal-offset`; the sheet uses it for the shell
+   * height and the sticky rail. `offsetTop` is document-relative, so scrolling
+   * cannot change it.
+   */
+  const rootRef = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const node = rootRef.current;
+    if (!node) return;
+    const sync = () => {
+      const top = Math.max(0, Math.round(node.getBoundingClientRect().top + window.scrollY));
+      node.style.setProperty('--portal-offset', `${top}px`);
+    };
+    sync();
+    const frame = window.requestAnimationFrame(sync);
+    window.addEventListener('resize', sync);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener('resize', sync);
+    };
+  }, []);
+
   return (
     <div
+      ref={rootRef}
       className={`gb-portal${collapsed ? ' sidebar-collapsed' : ''}${
         showTopbar ? '' : ' no-topbar'
       }${isChatView ? ' is-chat-view' : ''}`}

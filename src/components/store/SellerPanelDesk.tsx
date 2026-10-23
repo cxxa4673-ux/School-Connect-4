@@ -79,6 +79,32 @@ const Btn: React.FC<SellerButtonProps> = ({
 );
 
 /**
+ * ONE ROW IN A STATUS CARD.
+ *
+ * Every list used to put its own `inset-panel` inside the card — a box in a
+ * box — which spent a border, a radius and 24px of padding per row on nothing
+ * and still left the cards half empty. A row is a title, a meta line and its
+ * action, separated by a hairline, so four cards line up as one table-like
+ * block and the space goes to the content.
+ */
+const SellerRow: React.FC<{
+  title: React.ReactNode;
+  meta?: React.ReactNode;
+  note?: React.ReactNode;
+  block?: boolean;
+  children?: React.ReactNode;
+}> = ({ title, meta, note, block, children }) => (
+  <li className={`seller-row${block ? ' is-block' : ''}`}>
+    <span className="seller-row-text">
+      <span className="seller-row-title">{title}</span>
+      {meta ? <span className="seller-row-meta">{meta}</span> : null}
+    </span>
+    {children ? <span className="seller-row-actions">{children}</span> : null}
+    {note ? <span className="seller-row-note">{note}</span> : null}
+  </li>
+);
+
+/**
  * Seller panel — teacher/admin apni books ki bikri, rating aur earning dekhte
  * hain. Manual (offline) payment par yahin se "Payment received" mark hota hai,
  * aur kaunsa payment gateway live hai wo bhi yahin dikhta hai.
@@ -349,6 +375,14 @@ export const SellerPanel: React.FC = () => {
             </p>
             <h1 className="page-title">Meri Books / Bikri</h1>
             <p className="lede">Aapki publish ki hui books, unki bikri, rating aur earning.</p>
+            {refreshed && (
+              <p className="page-head-note">
+                <CheckCircle2 className="ic" aria-hidden="true" />
+                {myOrders.length === 0
+                  ? 'Abhi koi order nahi aaya — cloud sync on hone par orders yahin dikhenge.'
+                  : 'Cloud se taaza kiya gaya.'}
+              </p>
+            )}
           </div>
           <div className="page-head-actions">
             <Btn
@@ -506,14 +540,6 @@ export const SellerPanel: React.FC = () => {
           </div>
         </div>
 
-        {refreshed && (
-          <p className="text-sm text-[var(--muted)]">
-            {myOrders.length === 0
-              ? 'Abhi koi order nahi aaya. (Cloud sync on hone par orders yahin dikhenge.)'
-              : 'Cloud se taaza kiya gaya.'}
-          </p>
-        )}
-
         {/* The four status cards sit in ONE row — every desk width. They used
             to fall into a 2×2 block below 1200px, which is the two-row layout
             the desk must not have. Narrow desks scroll the row sideways. */}
@@ -533,37 +559,34 @@ export const SellerPanel: React.FC = () => {
                   Sab clear hai — koi payment pending nahi.
                 </p>
               ) : (
-                <ul className="space-y-2">
+                <ul className="seller-list">
                   {pending.map((o) => (
-                    <li
+                    <SellerRow
                       key={o.id}
-                      className="inset-panel flex flex-col gap-1.5 px-3 py-2"
+                      title={o.itemTitle}
+                      meta={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)} · ${String(
+                        o.createdAt || '',
+                      ).slice(0, 10)}`}
+                      block
                     >
-                      <span className="text-sm text-[var(--ink-2)]">{o.itemTitle}</span>
-                      <span className="text-xs text-[var(--muted)]">
-                        {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
-                        {String(o.createdAt || '').slice(0, 10)}
-                      </span>
-                      <span className="flex flex-wrap items-center gap-1.5">
-                        <Btn
-                          variant="primary"
-                          size="sm"
-                          onClick={() => void markPaid(o)}
-                          disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
-                        >
-                          {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
-                        </Btn>
-                        <Btn
-                          variant="ghost"
-                          size="sm"
-                          onClick={() => void cancelPending(o)}
-                          disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
-                          aria-label={`Cancel ${o.itemTitle}`}
-                        >
-                          {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
-                        </Btn>
-                      </span>
-                    </li>
+                      <Btn
+                        variant="primary"
+                        size="sm"
+                        onClick={() => void markPaid(o)}
+                        disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
+                      >
+                        {markPaidBusyId === o.id ? 'Mark ho raha…' : 'Payment received'}
+                      </Btn>
+                      <Btn
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => void cancelPending(o)}
+                        disabled={markPaidBusyId === o.id || cancelBusyId === o.id}
+                        aria-label={`Cancel ${o.itemTitle}`}
+                      >
+                        {cancelBusyId === o.id ? 'Cancel ho raha…' : 'Cancel'}
+                      </Btn>
+                    </SellerRow>
                   ))}
                 </ul>
               )}
@@ -583,43 +606,36 @@ export const SellerPanel: React.FC = () => {
               {openIssues.length === 0 ? (
                 <p className="text-sm text-[var(--muted)]">Koi open complaint nahi hai.</p>
               ) : (
-                <ul className="space-y-2">
+                <ul className="seller-list">
                   {openIssues.map((o) => (
-                    <li key={o.id} className="inset-panel px-3 py-2">
-                      <p className="text-sm text-[var(--ink-2)]">
-                        <span className="font-semibold">{o.buyerName || 'Student'}</span> —{' '}
-                        {o.itemTitle}
-                      </p>
-                      <p className="mt-1 text-sm text-[var(--muted)]">“{o.supportNote}”</p>
-                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                        <input
-                          type="text"
-                          value={resolveDraft[o.id] || ''}
-                          onChange={(e) =>
-                            setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))
-                          }
-                          placeholder="Apna jawab likho…"
-                          className="form-control form-control-sm min-w-[180px] flex-1"
-                        />
+                    <SellerRow
+                      key={o.id}
+                      title={`${o.buyerName || 'Student'} — ${o.itemTitle}`}
+                      note={`“${o.supportNote}”`}
+                      block
+                    >
+                      <input
+                        type="text"
+                        value={resolveDraft[o.id] || ''}
+                        onChange={(e) => setResolveDraft((d) => ({ ...d, [o.id]: e.target.value }))}
+                        placeholder="Apna jawab likho…"
+                        aria-label={`Reply to ${o.buyerName || 'student'}`}
+                        className="form-control form-control-sm min-w-[150px] flex-1"
+                      />
+                      <Btn variant="primary" size="sm" onClick={() => void resolveIssue(o)}>
+                        Resolve
+                      </Btn>
+                      {o.status === 'paid' && (
                         <Btn
-                          variant="primary"
+                          variant="danger"
                           size="sm"
-                          onClick={() => void resolveIssue(o)}
+                          onClick={() => void refundOrder(o)}
+                          disabled={refundBusyId === o.id}
                         >
-                          Resolve
+                          Refund
                         </Btn>
-                        {o.status === 'paid' && (
-                          <Btn
-                            variant="danger"
-                            size="sm"
-                            onClick={() => void refundOrder(o)}
-                            disabled={refundBusyId === o.id}
-                          >
-                            Refund
-                          </Btn>
-                        )}
-                      </div>
-                    </li>
+                      )}
+                    </SellerRow>
                   ))}
                 </ul>
               )}
@@ -643,16 +659,13 @@ export const SellerPanel: React.FC = () => {
                   Koi paid order nahi hai refund karne ke liye.
                 </p>
               ) : (
-                <ul className="space-y-1.5">
+                <ul className="seller-list">
                   {refundable.slice(0, 8).map((o) => (
-                    <li
+                    <SellerRow
                       key={o.id}
-                      className="inset-panel flex flex-col gap-1.5 px-3 py-2"
+                      title={o.itemTitle}
+                      meta={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)} · ${o.gateway}`}
                     >
-                      <span className="text-sm text-[var(--ink-2)]">{o.itemTitle}</span>
-                      <span className="text-xs text-[var(--muted)]">
-                        {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} · {o.gateway}
-                      </span>
                       <Btn
                         variant="danger"
                         size="sm"
@@ -661,7 +674,7 @@ export const SellerPanel: React.FC = () => {
                       >
                         {refundBusyId === o.id ? 'Refund ho raha…' : 'Refund'}
                       </Btn>
-                    </li>
+                    </SellerRow>
                   ))}
                 </ul>
               )}
@@ -683,24 +696,19 @@ export const SellerPanel: React.FC = () => {
                   Abhi koi rating nahi — jo khareedenge wahi rate kar payenge.
                 </p>
               ) : (
-                <ul className="space-y-1.5">
+                <ul className="seller-list">
                   {recentRatings.map((r) => (
-                    <li
+                    <SellerRow
                       key={r.id}
-                      className="inset-panel flex flex-col gap-1 px-3 py-2"
+                      title={r.userName || 'Student'}
+                      meta={String(r.createdAt).slice(0, 10)}
+                      note={r.text ? `“${r.text}”` : undefined}
                     >
-                      <span className="text-sm text-[var(--ink-2)]">{r.userName || 'Student'}</span>
                       <span className="chip chip-marking">
                         {r.rating}
                         <Star className="ic" aria-hidden="true" />
                       </span>
-                      {r.text && (
-                        <span className="text-sm text-[var(--muted)]">“{r.text}”</span>
-                      )}
-                      <span className="text-xs text-[var(--muted)]">
-                        {String(r.createdAt).slice(0, 10)}
-                      </span>
-                    </li>
+                    </SellerRow>
                   ))}
                 </ul>
               )}
@@ -722,7 +730,7 @@ export const SellerPanel: React.FC = () => {
               Abhi kuch publish nahi kiya — upar “Nayi book publish karo” se apni pehli book daalo.
             </p>
           ) : (
-            <StaggerList className="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <StaggerList className="seller-catalogue grid grid-cols-1 md:grid-cols-2 gap-2">
               {myBooks.map((item) => {
                 const badge = storeBadge(item);
                 const rating = ratingForItem(reviews, item.id);
@@ -731,7 +739,7 @@ export const SellerPanel: React.FC = () => {
                 ).length;
                 return (
                   <StaggerItem key={item.id}>
-                    <div className="inset-panel h-100 p-3">
+                    <div className="inset-panel h-100 p-3 seller-book">
                       <div className="flex items-start gap-2">
                         <div className="min-w-0">
                           <p className="text-sm font-semibold text-[var(--ink)] line-clamp-2">

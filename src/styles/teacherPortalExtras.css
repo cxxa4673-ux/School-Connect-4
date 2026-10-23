@@ -1780,10 +1780,13 @@
  * ------------------------------------------------------------------ */
 .gb-portal .seller-stats {
   display: grid;
-  grid-template-columns: repeat(4, minmax(15rem, 1fr));
+  /* One row when the desk has room for four (≥ ~1,050px of content), two when
+     it does not. The old fixed four-column grid plus `overflow-x: auto` put a
+     sideways scrollbar under the cards on every laptop narrower than that —
+     the one scroller on this page nobody could find a use for. */
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
   gap: .9rem;
-  overflow-x: auto;
-  padding-bottom: .25rem;
+  align-items: stretch;
 }
 .gb-portal .seller-stats > * { min-width: 0; }
 
@@ -2002,3 +2005,118 @@
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
+
+/* ------------------------------------------------------------------
+ * Attendance tab — the register plus its two side panels
+ *
+ * One card made the tab look half-finished on a laptop: the register ended
+ * and the rest of the page was empty paper. The panels are derived from the
+ * same local record, so they never disagree with the count in the card.
+ * ------------------------------------------------------------------ */
+.gb-portal .att-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+@media (min-width: 1180px) {
+  .gb-portal .att-layout { grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); }
+}
+.gb-portal .att-side { display: grid; gap: 1rem; min-width: 0; }
+.gb-portal .att-side .card-desk { position: relative; }
+
+.gb-portal .att-week { list-style: none; margin: .2rem 0 .6rem; padding: 0; display: grid; gap: .5rem; }
+.gb-portal .att-week li {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: .55rem;
+  font-size: .8rem;
+  color: var(--ink-2);
+}
+.gb-portal .att-week-day { font-weight: 600; color: var(--muted); font-size: .72rem; letter-spacing: .06em; text-transform: uppercase; }
+.gb-portal .att-week-track { height: 8px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.gb-portal .att-week-track span { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--chart-1); min-width: 2px; }
+.gb-portal .att-week li.is-today .att-week-day { color: var(--brand-ink); }
+.gb-portal .att-week li.is-today .att-week-track { box-shadow: inset 0 0 0 1px var(--brand-fill); }
+.gb-portal .att-week-pct { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+.gb-portal .att-follow { list-style: none; margin: 0 0 .4rem; padding: 0; display: grid; gap: .45rem; }
+.gb-portal .att-follow li {
+  display: flex;
+  align-items: center;
+  gap: .55rem;
+  padding: .4rem .5rem;
+  border-radius: 10px;
+  background: var(--surface-2);
+  border: 1px solid var(--line-soft);
+  font-size: .84rem;
+  min-width: 0;
+}
+.gb-portal .att-follow .avatar { width: 26px; height: 26px; font-size: .66rem; }
+.gb-portal .att-follow-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gb-portal .att-follow .chip { margin-left: auto; flex: 0 0 auto; }
+
+/* ------------------------------------------------------------------
+ * Seller panel — status rows and the catalogue
+ *
+ * The four status cards used to wrap every row in its own inset panel: a box
+ * inside a box that ate a border, a radius and 24px of padding per row and
+ * still left each card half empty. Rows are now hairline-separated, which
+ * reads as one block across all four cards and lets four items fit without
+ * a scrollbar. The catalogue is the one list that genuinely is long, so it
+ * gets its own bounded scroller instead of stretching the page.
+ * ------------------------------------------------------------------ */
+.gb-portal .seller-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 17rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.gb-portal .seller-list > li + li { border-top: 1px solid var(--line-soft); }
+.gb-portal .seller-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .3rem .75rem;
+  padding: .5rem 0;
+}
+.gb-portal .seller-row-text { display: grid; gap: .1rem; min-width: 0; }
+.gb-portal .seller-row-title {
+  font-size: .84rem;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.3;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+.gb-portal .seller-row-meta { font-size: .71rem; color: var(--muted); overflow-wrap: anywhere; }
+.gb-portal .seller-row-note {
+  grid-column: 1 / -1;
+  font-size: .78rem;
+  color: var(--ink-2);
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gb-portal .seller-row-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; justify-self: end; }
+.gb-portal .seller-row.is-block .seller-row-actions { grid-column: 1 / -1; justify-self: stretch; }
+.gb-portal .seller-row.is-block .seller-row-actions .form-control { min-width: 0; }
+.gb-portal .seller-row .chip { font-size: .68rem; }
+
+.gb-portal .seller-catalogue {
+  max-height: 26rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding-right: .35rem;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-2) transparent;
+}
+.gb-portal .seller-catalogue .seller-book { padding: .65rem .75rem; }
