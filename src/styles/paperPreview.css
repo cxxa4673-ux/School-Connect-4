@@ -22,7 +22,7 @@
 .paper-preview-card {
   display: flex;
   flex-direction: column;
-  width: min(760px, 100%);
+  width: min(680px, 100%);
   max-height: min(88dvh, 920px);
   overflow: hidden;
   border-radius: 18px;

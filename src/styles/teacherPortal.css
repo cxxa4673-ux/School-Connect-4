@@ -1687,13 +1687,24 @@
 }
 .gb-portal .plan-add:hover { border-color: var(--brand-fill); color: var(--brand-ink); background: var(--surface); }
 .gb-portal .plan-add .ic { width: 16px; height: 16px; }
-/* Below the desk breakpoint a five-column week is unreadable, so the days
-   stack — never a sideways scroll. */
-@media (max-width: 991.98px) {
+/* BELOW A FULL DESK the five-column week is narrower than the cards can be
+   read at, so the days WRAP instead. Container queries, not media queries:
+   what matters is how wide the page slot is, and the rail changes width on its
+   own (collapsed rail, phone drawer) without the window changing at all. */
+.gb-portal .board-wrap { container-type: inline-size; }
+@container (max-width: 999px) {
+  .gb-portal .board { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@container (max-width: 699px) {
   .gb-portal .board { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 640px) {
+@container (max-width: 459px) {
   .gb-portal .board { grid-template-columns: minmax(0, 1fr); }
+}
+/* The cards give back their padding before they give back their words. */
+@container (max-width: 999px) {
+  .gb-portal .plan-card { padding: .65rem .6rem .6rem; }
+  .gb-portal .day-col { padding: .5rem; }
 }
 /* Narrow boards: a plan title is prose, let it break instead of forcing the
    column wider than its share. */
