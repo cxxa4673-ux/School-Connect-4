@@ -982,6 +982,7 @@ export const SyllabusTracker: React.FC = () => {
                   <input
                     type="text"
                     placeholder="Search enrolled student..."
+                    aria-label="Search enrolled student"
                     value={teacherSearch}
                     onChange={(e) => setTeacherSearch(e.target.value)}
                     className="w-full pl-8 pr-3 py-1.5 bg-[var(--surface-2)] border border-[var(--line)] rounded-lg text-xs text-[var(--ink)]"

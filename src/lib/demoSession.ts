@@ -64,6 +64,47 @@ export function writeDemoSession(session: DemoSession): void {
   }
 }
 
+/**
+ * What to do when auth hands us the REAL account's profile.
+ *
+ * The reported bug: inside a demo lens, switching browser tabs (or any token
+ * refresh) re-hydrated the owner's profile and put their own student dashboard
+ * on screen for a beat — then the stored lens restored itself and the demo came
+ * back. The visitor read that flash as "mera account refresh ho gaya".
+ *
+ * Three outcomes, decided from facts only (no React state):
+ *
+ *   keep-persona   a persona is on screen and this profile IS its owner —
+ *                  leave the screen alone and only freshen the profile that
+ *                  "Exit demo" will restore.
+ *   restore-lens   no persona is on screen, but this account left a lens
+ *                  behind (a reload inside the demo) — reseat it BEFORE the
+ *                  real dashboard paints, so the reload never flashes it.
+ *   take-real      anything else: no stored lens, or a different account
+ *                  signed in. A demo must never follow another login.
+ */
+export type RealProfileAdoption = 'keep-persona' | 'restore-lens' | 'take-real';
+
+export function planRealProfileAdoption(args: {
+  /** A demo persona (not the seeded guest profile) is the screen's user. */
+  personaOnScreen: boolean;
+  /** The real account the lens belongs to, if known (in-memory ref first). */
+  ownerId: string;
+  /** The account auth just hydrated. */
+  realId: string;
+  stored: DemoSession | null;
+}): RealProfileAdoption {
+  const { personaOnScreen, ownerId, realId, stored } = args;
+  if (personaOnScreen) {
+    // An owner we cannot name (storage disabled) must not cost the visitor
+    // their lens; a KNOWN different owner always wins.
+    if (!ownerId || ownerId === realId) return 'keep-persona';
+    return 'take-real';
+  }
+  if (stored && stored.ownerId && stored.ownerId === realId) return 'restore-lens';
+  return 'take-real';
+}
+
 export function clearDemoSession(): void {
   try {
     localStorage.removeItem(KEY);

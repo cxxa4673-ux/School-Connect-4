@@ -1341,6 +1341,7 @@ export const DoubtChatSystem: React.FC = () => {
               <input
                 id="search-chat-input"
                 type="text"
+                aria-label="Search chats"
                 placeholder={
                   currentUser.role === 'parent'
                     ? "Search child's teachers & doubts..."

@@ -1,4 +1,11 @@
-import { clearDemoSession, platformAdminAccountFor, readDemoSession, writeDemoSession, type DemoLens } from '../lib/demoSession';
+import {
+  clearDemoSession,
+  planRealProfileAdoption,
+  platformAdminAccountFor,
+  readDemoSession,
+  writeDemoSession,
+  type DemoLens,
+} from '../lib/demoSession';
 import {
   fetchDemoStatus,
   removeDemoSchool as removeDemoSchoolApi,
@@ -1461,6 +1468,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // `personaToProfile`/`demoHomeFor` are pure; the setters are stable.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     []
+  );
+
+  /**
+   * Put the REAL account's profile in place — unless a demo persona owns the
+   * screen.
+   *
+   * Every auth path (boot, token refresh, a retried profile read, a focus-time
+   * session check) ends in "here is the real user". Calling `setCurrentUser`
+   * with it inside a demo replaced the persona with the owner's own account:
+   * the visitor saw their student dashboard flash and the lens re-apply, which
+   * read as "account refresh ho gaya". This is the single gate every one of
+   * those paths now goes through — see `planRealProfileAdoption`.
+   */
+  const adoptRealProfile = useCallback(
+    (profile: UserProfile): void => {
+      const stored = readDemoSession();
+      const personaOnScreen =
+        Boolean(demoLensRef.current) || String(currentUserRef.current?.id || '').startsWith('demo_');
+      const plan = planRealProfileAdoption({
+        personaOnScreen,
+        ownerId: String(realProfileRef.current?.id || stored?.ownerId || ''),
+        realId: String(profile?.id || ''),
+        stored,
+      });
+
+      if (plan === 'keep-persona') {
+        // Keep the persona exactly as it is; only the profile "Exit demo"
+        // restores gets freshened.
+        realProfileRef.current = profile;
+        return;
+      }
+      if (plan === 'restore-lens' && stored) {
+        // A reload inside the demo: reseat the lens now, before the owner's
+        // dashboard paints even once.
+        realProfileRef.current = profile;
+        void enterDemoLens(stored.lens, stored.ownerId, profile.email || '');
+        return;
+      }
+      setCurrentUser(profile);
+    },
+    [enterDemoLens]
   );
 
   /**
@@ -4193,7 +4241,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       try {
         const fallback = restoreLocalSession();
         if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
-          setCurrentUser(fallback);
+          adoptRealProfile(fallback);
           setIsAuthenticated(true);
           setNeedsOnboarding(!isOnboardingComplete(fallback.id));
           kept = true;
@@ -4307,7 +4355,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (!mounted) return true;
 
       if (profile) {
-        setCurrentUser(profile);
+        // Never yank a demo persona off the screen for a token refresh.
+        adoptRealProfile(profile);
         setIsAuthenticated(true);
         // D: only send the user to onboarding when it genuinely was never
         // completed for THIS account — not on every token refresh.
@@ -4328,7 +4377,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         activeSession.user.email,
         (activeSession.user.user_metadata as Record<string, unknown>) || null
       );
-      setCurrentUser(fallback);
+      adoptRealProfile(fallback);
       setIsAuthenticated(true);
       setNeedsOnboarding(false);
       if (mounted) setIsAuthLoading(false);
@@ -4375,7 +4424,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             const fallback = restoreLocalSession();
             if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
               logger.info('[auth] subscribeAuth: no Supabase session, restoring local fallback');
-              setCurrentUser(fallback);
+              adoptRealProfile(fallback);
               setIsAuthenticated(true);
               // Say out loud what this shell is backed by, so the session
               // watchdog reads "device-only session" instead of "the server
@@ -4410,7 +4459,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
               try {
                 const fb2 = restoreLocalSession();
                 if (fb2 && !shouldClearStaleDemoOnMount(fb2, false)) {
-                  setCurrentUser(fb2);
+                  adoptRealProfile(fb2);
                   setIsAuthenticated(true);
                   noteSessionBacking('local');
                   setNeedsOnboarding(!isOnboardingComplete(fb2.id));
@@ -4858,13 +4907,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             noteSessionBacking('supabase');
             markSessionSupabaseBacked(authUser.id, authUser.email);
             if (profile) {
-              setCurrentUser(profile);
+              // Boot is a hydration path too: a reload inside the demo must not
+              // paint the owner's dashboard for a frame (that flash is the
+              // "account refresh ho gaya" the visitor reported).
+              adoptRealProfile(profile);
               setIsAuthenticated(true);
               setNeedsOnboarding(!isOnboardingComplete(profile.id));
             } else {
               // JWT is valid but the profile row is temporarily unreadable. Keep
               // the real auth uid — never authenticate the seeded guest profile.
-              setCurrentUser(
+              adoptRealProfile(
                 buildProfileHydrationFallback(
                   authUser.id,
                   authUser.email,
@@ -4887,7 +4939,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             const fallback = restoreLocalSession();
             if (fallback && !shouldClearStaleDemoOnMount(fallback, false)) {
               if (cancelled) return;
-              setCurrentUser(fallback);
+              adoptRealProfile(fallback);
               setIsAuthenticated(true);
               // Device-only session: the watchdog must read it as "no Supabase
               // session to validate" and NEVER as "the server rejected this
@@ -4961,7 +5013,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // will ever hydrate it — `subscribeAuth` is a no-op without a client — so
     // the stored profile is applied here.
     if (restored) {
-      setCurrentUser(restored);
+      adoptRealProfile(restored);
       setIsAuthenticated(true);
       noteSessionBacking('local');
       setNeedsOnboarding(!isOnboardingComplete(restored.id));
@@ -5016,7 +5068,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           return;
         }
         clearPendingSignup(profile.email);
-        setCurrentUser(profile);
+        adoptRealProfile(profile);
         setNeedsOnboarding(!isOnboardingComplete(profile.id));
         if (import.meta.env.DEV) logger.info('[auth] delayed profile hydration recovered; durable sync resumed');
       } catch {

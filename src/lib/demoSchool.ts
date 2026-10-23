@@ -881,15 +881,20 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
   /* — Tests and attempts --------------------------------------------------- */
   const tests: Record<string, unknown>[] = [];
   const attempts: Record<string, unknown>[] = [];
+  // Every paper's subject must exist in the demo question bank
+  // (`demoStudyData` seeds Physics / Chemistry / Mathematics). A paper whose
+  // subject had no questions was still published, so Start opened the CBT
+  // engine on an EMPTY paper with a "run migration 013" message — a dead end
+  // in the middle of the demo.
   const paperSpecs = [
     { title: 'Unit Test 2 — Physics', subject: 'Physics', marks: 40, minutes: 60, cls: 'Class 11', key: '11a' },
     { title: 'Half-Yearly Examination — Mathematics', subject: 'Mathematics', marks: 80, minutes: 180, cls: 'Class 10', key: '10a' },
     { title: 'Pre-Board 1 — Chemistry', subject: 'Chemistry', marks: 70, minutes: 180, cls: 'Class 12', key: '12a' },
     { title: 'JEE Main Mock 3', subject: 'All', marks: 300, minutes: 180, cls: 'Class 12', key: '12a' },
-    { title: 'NEET Mock 2 — Biology', subject: 'Biology', marks: 180, minutes: 120, cls: 'Class 12', key: '12b' },
-    { title: 'Unit Test 1 — English', subject: 'English', marks: 30, minutes: 45, cls: 'Class 9', key: '9a' },
-    { title: 'Periodic Test — Accountancy', subject: 'Accountancy', marks: 40, minutes: 60, cls: 'Class 11', key: '11c' },
-    { title: 'Half-Yearly — Science', subject: 'Science', marks: 80, minutes: 150, cls: 'Class 10', key: '10b' },
+    { title: 'NEET Mock 2 — Full Syllabus', subject: 'All', marks: 180, minutes: 120, cls: 'Class 12', key: '12b' },
+    { title: 'Unit Test 1 — Mathematics', subject: 'Mathematics', marks: 30, minutes: 45, cls: 'Class 9', key: '9a' },
+    { title: 'Periodic Test — Physics', subject: 'Physics', marks: 40, minutes: 60, cls: 'Class 11', key: '11b' },
+    { title: 'Half-Yearly — Mathematics', subject: 'Mathematics', marks: 80, minutes: 150, cls: 'Class 10', key: '10b' },
   ];
   paperSpecs.forEach((spec, index) => {
     tests.push({

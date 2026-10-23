@@ -29,6 +29,17 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
   } = useApp();
 
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
+  /**
+   * MUST live above the `if (!isRoleSheetOpen) return null` below.
+   *
+   * It used to sit after that early return, so the component rendered 2 hooks
+   * while closed and 3 the moment the sheet opened — React answers that with
+   * "Rendered more hooks than during the previous render" and tears the overlay
+   * down. The sheet is only reachable from the Navbar on a phone (<768 px), so
+   * neither the desktop sweeps nor jsdom's 1024 px viewport ever saw it: the
+   * role switcher simply crashed on mobile.
+   */
+  const [pendingRole, setPendingRole] = useState<UserRole | null>(null);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -116,7 +127,6 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
   // the account registry still said "teacher" — so a reload flipped the portal
   // back and any role check read a different answer depending on which copy it
   // looked at. Ask first, and say plainly what happens.
-  const [pendingRole, setPendingRole] = useState<UserRole | null>(null);
   const isRealAccount = !isDemoUser(currentUser);
 
   const handleSelectRole = (roleId: UserRole) => {
