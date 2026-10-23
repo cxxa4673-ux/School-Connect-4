@@ -13,25 +13,6 @@ import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingE
 const AI_SIGNIN_FAILURE =
   'AI features ke liye valid sign-in zaroori hai. Logout karke dobara sign-in karein (Google ya email/phone OTP se).';
 
-export interface FreeaiImageResult {
-  url?: string;
-  image?: string; // base64 data or url, depending on provider
-  images?: string[];
-  [key: string]: unknown;
-}
-
-export interface FreeaiTranslateResult {
-  translated?: string;
-  translation?: string;
-  text?: string;
-  [key: string]: unknown;
-}
-
-export interface FreeAIResponse {
-  response: string;
-  success: boolean;
-}
-
 /**
  * Turn a failed proxy call into a message worth showing.
  *
@@ -128,31 +109,3 @@ export async function freeaiTts(text: string, opts?: { voice?: string; model?: s
   return res.blob();
 }
 
-/** Generate an image (free: sdxl; premium models need paid tokens). */
-export async function freeaiImage(prompt: string, model = 'sdxl'): Promise<FreeaiImageResult> {
-  const res = await callProxy('/api/freeai/image', { prompt, model }, 'Image');
-  return res.json();
-}
-
-/** Translate text to a target language code (e.g. 'es', 'hi'). */
-export async function freeaiTranslate(text: string, target = 'en'): Promise<FreeaiTranslateResult> {
-  const res = await callProxy('/api/freeai/translate', { text, target }, 'Translate');
-  return res.json();
-}
-
-/**
- * Legacy one-shot free AI helper (kept for compatibility with older imports).
- *
- * It used to swallow every failure into "service is currently unavailable",
- * which hid the actual cause — the same mistake the TTS button made. It now
- * throws the real message and lets the caller show it.
- *
- * @deprecated Prefer freeaiTranslate() / freeaiImage() / freeaiTts().
- */
-export const freeAI = async (prompt: string): Promise<FreeAIResponse> => {
-  const res = await callProxy('/api/freeai/translate', { text: prompt, target: 'en' }, 'Translate');
-  const data = (await res.json()) as FreeaiTranslateResult;
-  return { response: String(data?.translated || data?.translation || data?.text || ''), success: true };
-};
-
-export default freeAI;

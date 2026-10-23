@@ -24,7 +24,9 @@ describe('per-path budgets', () => {
   it('gives the AI families room and leaves data queries at the default', () => {
     const DEFAULT = 30_000;
     expect(requestTimeoutMsFor('/api/freeai/study', DEFAULT)).toBe(130_000);
-    expect(requestTimeoutMsFor('/api/freeai/image', DEFAULT)).toBe(95_000);
+    // /api/freeai/image was removed with the "More AI tools" cards; its old
+    // 95 s budget must be gone too, so the path falls back to the default.
+    expect(requestTimeoutMsFor('/api/freeai/image', DEFAULT)).toBe(DEFAULT);
     // TTS scales to ~90 s upstream for a 2000-char clip; the client waits 100 s.
     expect(requestTimeoutMsFor('/api/freeai/tts', DEFAULT)).toBe(105_000);
     expect(requestTimeoutMsFor('/api/ai/chat', DEFAULT)).toBe(75_000);

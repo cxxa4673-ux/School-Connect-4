@@ -187,8 +187,10 @@ describe('API response bodies carry no deployment internals', () => {
   it('the AI proxy endpoints no longer name FREEAI_API_KEY in the body', () => {
     const server = read('server.ts');
     expect(server).not.toContain("error: 'FREEAI_API_KEY is not configured on the server.'");
-    // All four proxies answer with the neutral constant.
-    expect(server.match(/res\.status\(503\)\.json\(\{ error: AI_NOT_CONFIGURED \}\)/g)?.length).toBe(4);
+    // Two proxies answer with the neutral constant. It used to be four: the
+    // image and translate proxies were removed with the "More AI tools" cards
+    // (2026-10-23) and their 503 bodies went with them.
+    expect(server.match(/res\.status\(503\)\.json\(\{ error: AI_NOT_CONFIGURED \}\)/g)?.length).toBe(2);
     expect(server).toContain("const AI_NOT_CONFIGURED = 'AI_SERVICE_UNAVAILABLE';");
   });
 

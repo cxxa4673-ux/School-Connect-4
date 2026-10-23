@@ -1020,7 +1020,12 @@ async function claimAiBudgetMw(req: Request, res: Response, next: NextFunction):
   });
 }
 
-// --- free.ai proxies (TTS / image / translate). Enabled only with a key. ---
+// --- free.ai proxies. Enabled only with a key. ------------------------------
+//
+// Image generation and translation used to live here too; their only callers
+// were the three "More AI tools" cards, which were removed from the product for
+// every role (2026-10-23). TTS stays because the study tools read a generated
+// answer aloud with it.
 app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
   if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
   try {
@@ -1046,42 +1051,6 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
       return res.status(504).json({ error: 'free.ai TTS request timed out.', detail });
     }
     return res.status(502).json({ error: 'free.ai TTS request failed.', detail });
-  }
-});
-
-app.post('/api/freeai/image', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
-  try {
-    const prompt = sanitizeString(req.body?.prompt, 1000);
-    if (!prompt) return res.status(400).json({ error: 'prompt is required' });
-    const model = sanitizeString(req.body?.model, 80) || 'sdxl';
-    const up = await freeaiFetch('/v1/image/generate/', { prompt, model });
-    return res.json(await up.json());
-  } catch (err) {
-    const detail = String((err as Error)?.message || err).slice(0, 300);
-    console.warn('[freeai/image] upstream failed:', detail);
-    if (err instanceof FreeaiTimeoutError) {
-      return res.status(504).json({ error: 'free.ai image request timed out.', detail });
-    }
-    return res.status(502).json({ error: 'free.ai image request failed.', detail });
-  }
-});
-
-app.post('/api/freeai/translate', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!FREEAI_API_KEY) return res.status(503).json({ error: AI_NOT_CONFIGURED });
-  try {
-    const text = sanitizeString(req.body?.text, 4000);
-    const target = sanitizeString(req.body?.target, 10) || 'en';
-    if (!text) return res.status(400).json({ error: 'text is required' });
-    const up = await freeaiFetch('/v1/translate/', { text, target });
-    return res.json(await up.json());
-  } catch (err) {
-    const detail = String((err as Error)?.message || err).slice(0, 300);
-    console.warn('[freeai/translate] upstream failed:', detail);
-    if (err instanceof FreeaiTimeoutError) {
-      return res.status(504).json({ error: 'free.ai translate request timed out.', detail });
-    }
-    return res.status(502).json({ error: 'free.ai translate request failed.', detail });
   }
 });
 
