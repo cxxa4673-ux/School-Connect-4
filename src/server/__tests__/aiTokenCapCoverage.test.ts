@@ -27,7 +27,11 @@ describe('AI daily token cap covers every AI route', () => {
       .map((line, i) => ({ line, i }))
       .filter(({ line }) => /^app\.post\('\/api\/(ai|freeai)\//.test(line));
 
-    expect(routes.length).toBeGreaterThanOrEqual(11);
+    // 9 today. It was 11 before /api/freeai/image and /api/freeai/translate
+    // were removed with the "More AI tools" cards (2026-10-23); every route
+    // that is still registered must still be capped, which is what the
+    // assertion below checks. Raise this number when a new AI route lands.
+    expect(routes.length).toBeGreaterThanOrEqual(9);
 
     const uncapped = routes
       .filter(({ line, i }) => {

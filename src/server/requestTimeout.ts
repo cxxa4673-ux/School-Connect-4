@@ -64,7 +64,6 @@ const LONG_RUNNING_PATHS: ReadonlyArray<{ prefix: string; timeoutMs: number; why
   // answers with a real message instead of being killed by the platform.
   { prefix: '/api/demo', timeoutMs: 55_000, why: 'seed/remove a whole demo school; the function itself is capped at 60 s' },
   { prefix: '/api/freeai/study', timeoutMs: 130_000, why: 'multi-tool study generation; the client waits 120 s' },
-  { prefix: '/api/freeai/image', timeoutMs: 95_000, why: 'image generation is polled through a slow free tier' },
   { prefix: '/api/freeai/tts', timeoutMs: 105_000, why: 'long clips scale to ~90 s upstream; the client waits 100 s' },
   { prefix: '/api/ai/', timeoutMs: 75_000, why: 'chat / weakness-analysis / study-content; client waits 60 s' },
 ];
