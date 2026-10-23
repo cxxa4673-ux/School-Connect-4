@@ -53,6 +53,9 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
         ...DEFAULT_MONETIZATION_CONFIG.institutionLicenses,
         ...(parsed.institutionLicenses || {}),
       },
+      communityByokKeys: Array.isArray(parsed.communityByokKeys)
+        ? parsed.communityByokKeys
+        : DEFAULT_MONETIZATION_CONFIG.communityByokKeys,
     };
   } catch {
     return DEFAULT_MONETIZATION_CONFIG;
@@ -366,15 +369,92 @@ export function purchaseAiBoosterPack(userId: string): UserSubscriptionState {
 
 /**
  * Save user's optional BYOK (Bring Your Own Gemini API Key).
+ * When contributeToCommunity is true, the key is also added to the community AI key pool
+ * so that other users without their own key can benefit from unlimited AI.
  */
-export function saveUserByokGeminiKey(userId: string, apiKey: string): UserSubscriptionState {
+export function saveUserByokGeminiKey(
+  userId: string,
+  apiKey: string,
+  contributeToCommunity = false,
+): UserSubscriptionState {
   const current = loadUserSubscription(userId);
   const clean = apiKey.trim();
   const next: UserSubscriptionState = {
     ...current,
     byokGeminiKey: clean || undefined,
   };
-  return saveUserSubscription(next);
+  saveUserSubscription(next);
+  if (contributeToCommunity && clean && clean.length >= 12) {
+    addToCommunityKeyPool(clean, userId);
+  }
+  return next;
+}
+
+/**
+ * Community AI Key Pool — user-contributed keys that are shared across all users.
+ * When a user adds their key and opts in to share, other users without their own
+ * key can use any available community key for unlimited AI.
+ */
+const COMMUNITY_KEY_STORAGE = 'sc_community_byok_pool_v1';
+
+export function getCommunityKeyPool(): string[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(COMMUNITY_KEY_STORAGE);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as string[];
+    return Array.isArray(parsed) ? parsed.filter((k) => k.length >= 12) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function addToCommunityKeyPool(apiKey: string, contributorId?: string): void {
+  const clean = apiKey.trim();
+  if (!clean || clean.length < 12) return;
+  if (typeof window === 'undefined') return;
+  const pool = getCommunityKeyPool();
+  if (!pool.includes(clean)) {
+    pool.push(clean);
+    try {
+      window.localStorage.setItem(COMMUNITY_KEY_STORAGE, JSON.stringify(pool));
+    } catch {
+      /* storage quota fallback */
+    }
+  }
+  // Also sync to platform config so admin console can see the community pool
+  const config = loadMonetizationConfig();
+  const updated: PlatformMonetizationConfig = {
+    ...config,
+    communityByokKeys: Array.from(new Set([...config.communityByokKeys, ...getCommunityKeyPool()])),
+  };
+  saveMonetizationConfig(updated);
+  emitChanged();
+}
+
+export function removeFromCommunityKeyPool(apiKey: string): void {
+  const clean = apiKey.trim();
+  if (typeof window === 'undefined') return;
+  const pool = getCommunityKeyPool().filter((k) => k !== clean);
+  try {
+    window.localStorage.setItem(COMMUNITY_KEY_STORAGE, JSON.stringify(pool));
+  } catch {
+    /* ignore */
+  }
+  const config = loadMonetizationConfig();
+  saveMonetizationConfig({
+    ...config,
+    communityByokKeys: pool,
+  });
+  emitChanged();
+}
+
+/**
+ * Get a valid community key from the pool (first available).
+ */
+export function getCommunityKey(): string | undefined {
+  const pool = getCommunityKeyPool();
+  return pool[0] || undefined;
 }
 
 /**
@@ -402,7 +482,9 @@ export function checkAndConsumeAiQuota(
 
   const userKey = sub.byokGeminiKey?.trim();
   const schoolKey = eff.license?.schoolByokGeminiKey?.trim();
-  const activeByok = userKey || schoolKey;
+  // Community key pool: if user has no own key and school has no key, fall back to community pool
+  const communityKey = !userKey && !schoolKey ? getCommunityKey() : undefined;
+  const activeByok = userKey || schoolKey || communityKey;
 
   // Lock 4: Parent Portal is 100% Free for monitoring; interactive AI chat & tools are locked unless BYOK is provided
   if (user.role === 'parent' && !activeByok) {

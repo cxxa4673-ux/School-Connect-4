@@ -29,6 +29,7 @@ import {
   purchaseAiBoosterPack,
   saveUserByokGeminiKey,
   checkAndConsumeAiQuota,
+  getCommunityKey,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
@@ -39,6 +40,7 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [expandedPlans, setExpandedPlans] = useState(false);
   const [showByokBox, setShowByokBox] = useState(false);
   const [byokDraft, setByokDraft] = useState('');
+  const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
@@ -184,7 +186,7 @@ export const PlanEntitlementBanner: React.FC = () => {
             onClick={() => setShowByokBox((v) => !v)}
           >
             <KeyRound className="h-3.5 w-3.5" />
-            <span>{eff.subscription.byokGeminiKey ? 'Own AI Key Active ✓' : 'Use Own AI Key (Free AI)'}</span>
+            <span>{eff.subscription.byokGeminiKey ? 'Own AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Use Own AI Key (Free AI)'}</span>
           </Button>
 
           {!eff.schoolActiveAndLicensed && (
@@ -254,13 +256,21 @@ export const PlanEntitlementBanner: React.FC = () => {
           <span>
             💬 <b>AI Chat:</b>{' '}
             {aiChatMeter.usingByok
-              ? 'Unlimited (Own AI Key)'
+              ? eff.subscription.byokGeminiKey
+                ? 'Unlimited (Own Key)'
+                : eff.license?.schoolByokGeminiKey
+                  ? 'Unlimited (Campus Key)'
+                  : 'Unlimited (Community Key 🌍)'
               : `${aiChatMeter.dailyUsed}/${aiChatMeter.dailyLimit} today (${aiChatMeter.monthlyUsed}/${aiChatMeter.monthlyLimit} mo)`}
           </span>
           <span>
             ⚡ <b>10 AI Study Tools:</b>{' '}
             {aiToolsMeter.usingByok
-              ? 'Unlimited (Own AI Key)'
+              ? eff.subscription.byokGeminiKey
+                ? 'Unlimited (Own Key)'
+                : eff.license?.schoolByokGeminiKey
+                  ? 'Unlimited (Campus Key)'
+                  : 'Unlimited (Community Key 🌍)'
               : `${aiToolsMeter.dailyUsed}/${aiToolsMeter.dailyLimit} today (${aiToolsMeter.monthlyUsed}/${aiToolsMeter.monthlyLimit} mo)`}
           </span>
           {eff.subscription.aiBoosterCredits > 0 && (
@@ -309,12 +319,14 @@ export const PlanEntitlementBanner: React.FC = () => {
               variant="success"
               size="sm"
               onClick={() => {
-                saveUserByokGeminiKey(currentUser.id, byokDraft);
+                saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity);
                 setTick((t) => t + 1);
                 showFlash(
                   true,
                   byokDraft.trim()
-                    ? 'Your personal AI access key is saved! Unlimited AI unlocked.'
+                    ? byokShareCommunity
+                      ? 'Your personal AI key is saved and shared with the community! Unlimited AI unlocked for you and others.'
+                      : 'Your personal AI access key is saved! Unlimited AI unlocked.'
                     : 'Removed personal AI access key; using platform AI quota.',
                 );
                 setShowByokBox(false);
@@ -323,6 +335,15 @@ export const PlanEntitlementBanner: React.FC = () => {
               Save Key
             </Button>
           </div>
+          <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
+            <input
+              type="checkbox"
+              checked={byokShareCommunity}
+              onChange={(e) => setByokShareCommunity(e.target.checked)}
+              className="h-3.5 w-3.5 accent-cyan-400"
+            />
+            <span>🌍 Share my key with community — other users without their own key can use it for unlimited AI too!</span>
+          </label>
         </div>
       )}
 

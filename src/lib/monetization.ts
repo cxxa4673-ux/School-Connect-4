@@ -153,6 +153,8 @@ export interface InstitutionLicenseConfig {
   customSwapCapPct: number;
   extraTeachersPurchased: number;
   schoolByokGeminiKey?: string;
+  /** When true, the campus key is also contributed to the community AI key pool. */
+  schoolByokContributeCommunity?: boolean;
   featureOverrides: Partial<Record<MonetizationFeatureKey, InstitutionCustomFeatureOverride>>;
   offlinePayments: OfflinePaymentRecord[];
   updatedAt: string;
@@ -212,6 +214,8 @@ export interface PlatformMonetizationConfig {
   schoolSlabs: SchoolSlabConfig[];
   globalQuotas: Record<MonetizationFeatureKey, FeatureQuotaValue>;
   institutionLicenses: Record<string, InstitutionLicenseConfig>;
+  /** Community AI key pool — user-contributed keys available to all users without their own key. */
+  communityByokKeys: string[];
 }
 
 /**
@@ -695,6 +699,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
   ],
   globalQuotas: buildDefaultGlobalQuotas(),
   institutionLicenses: {},
+  communityByokKeys: [],
 };
 
 /** Determine whether a class string belongs to Junior (1–8) or Senior (9–12/Dropper). */
