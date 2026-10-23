@@ -49,6 +49,8 @@ vi.mock('../../../services/teacherClassroomService', async (importOriginal) => {
   };
 });
 
+import { readTeacherRecords, writeTeacherRecords, todayKey } from '../../../lib/teacherRecords';
+import { PAGE_SIZE } from '../../../lib/pageSizes';
 import TeacherGradebook from '../TeacherGradebook';
 import TeacherAttendance from '../TeacherAttendance';
 import TeacherAssignments from '../TeacherAssignments';
@@ -456,5 +458,59 @@ describe('TeacherAssignments', () => {
     render(<TeacherAssignments batches={[batch]} students={students} />);
     fireEvent.click(screen.getByRole('button', { name: /create assignment/i }));
     expect(screen.getByRole('alert').textContent).toMatch(/title/i);
+  });
+});
+
+/**
+ * THE FOUR-ROW CROP, ON THE FACULTY DESK.
+ *
+ * The campus console cropped every table to 262px; the faculty desk had the
+ * mirror problem in its own sheet — a term of marking sheets ran down the page
+ * past the form beside it. Assignments are now paged like every console tab,
+ * with the page size chosen for a card (not a table row). The rule is the same
+ * in both skins: a list either fits, or it says how many more there are and
+ * offers a way to reach them.
+ */
+describe('TeacherAssignments — paged, never an endless card stack', () => {
+  const seed = (count: number) => {
+    const base = readTeacherRecords('teacher-1');
+    writeTeacherRecords('teacher-1', {
+      ...base,
+      assignments: Array.from({ length: count }, (_, i) => ({
+        id: `asg-${i + 1}`,
+        batchId: 'b1',
+        title: `Marking sheet ${String(i + 1).padStart(2, '0')}`,
+        subject: 'Physics',
+        type: 'Homework' as const,
+        setOn: todayKey(),
+        instructions: '',
+        dueDate: '2026-12-31',
+        criteria: [{ id: 'c1', label: 'Accuracy', maxMarks: 10 }],
+        records: {},
+        createdAt: '2026-10-01T00:00:00.000Z',
+      })),
+    });
+  };
+
+  it('renders one page of cards and states how many are behind it', () => {
+    seed(9);
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+
+    expect(document.querySelectorAll('.assign-item')).toHaveLength(PAGE_SIZE.assignments);
+    expect(screen.getByText(`1–${PAGE_SIZE.assignments} of 9 assignments`)).toBeTruthy();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
+
+    expect(document.querySelectorAll('.assign-item')).toHaveLength(9 - PAGE_SIZE.assignments);
+    expect(screen.getByText(`7–9 of 9 assignments`)).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Previous page' })).toBeTruthy();
+  });
+
+  it('leaves a short list alone — no dead pager', () => {
+    seed(3);
+    render(<TeacherAssignments batches={[batch]} students={students} />);
+
+    expect(document.querySelectorAll('.assign-item')).toHaveLength(3);
+    expect(screen.queryByRole('button', { name: 'Next page' })).toBeNull();
   });
 });

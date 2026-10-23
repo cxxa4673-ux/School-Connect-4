@@ -3,7 +3,9 @@ import { Award, Search, Trash2, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { Test } from '../../types';
 import { hasCampusCap } from '../../lib/designations';
-import { EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
+import { ClientPager, EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
+import { useClientPage } from '../../lib/useClientPage';
+import { PAGE_SIZE } from '../../lib/pageSizes';
 
 interface RankRow {
   attemptId: string;
@@ -96,19 +98,47 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [scopeKey, testAttempts, batches, scopedRow?.batchId]);
 
+  /**
+   * Everything this view may show, before the search box narrows it.
+   *
+   * The page header counts from HERE, not from the global `tests` array: the
+   * header used to say "8 papers available" over a scoped or filtered panel
+   * that had four rows in it, which is exactly the mismatch the user reported
+   * ("8 dikha rha hai baki sb khali"). The header states the campus total, the
+   * footer states the page range, and both are computed from this list.
+   */
+  const campusAll = useMemo(
+    () =>
+      (tests || [])
+        .filter((test) => (scopedTestIds ? scopedTestIds.has(test.id) : true))
+        .sort((a, b) => String(b.scheduledAt || '').localeCompare(String(a.scheduledAt || ''))),
+    [tests, scopedTestIds],
+  );
+
   const campusTests = useMemo(() => {
     const needle = query.trim().toLowerCase();
-    return (tests || [])
-      .filter((test) => (scopedTestIds ? scopedTestIds.has(test.id) : true))
-      .filter((test) =>
-        !needle
-          ? true
-          : `${test.title} ${test.subject || ''} ${test.targetExam} ${test.authorName || ''}`
-              .toLowerCase()
-              .includes(needle),
-      )
-      .sort((a, b) => String(b.scheduledAt || '').localeCompare(String(a.scheduledAt || '')));
-  }, [tests, query, scopedTestIds]);
+    if (!needle) return campusAll;
+    return campusAll.filter((test) =>
+      `${test.title} ${test.subject || ''} ${test.targetExam} ${test.authorName || ''}`
+        .toLowerCase()
+        .includes(needle),
+    );
+  }, [campusAll, query]);
+
+  const campusAttemptCount = useMemo(() => {
+    const ids = new Set(campusAll.map((test) => test.id));
+    return (testAttempts || []).filter((attempt) => ids.has(attempt.testId)).length;
+  }, [campusAll, testAttempts]);
+
+  /**
+   * Papers and results are PAGED, not cropped.
+   *
+   * Both lists used to render inside `.table-scroll`, which capped the panel at
+   * 262px — four rows and an inner scrollbar. A campus with a term of papers
+   * (and 60 attempts on the selected one) could not be read at all.
+   */
+  const paperPages = useClientPage(campusTests, PAGE_SIZE.papers, `${query}|${scopeKey}`);
+  const pagedTests = paperPages.visible;
 
   const selected = useMemo(
     () => campusTests.find((test) => test.id === selectedId) || campusTests[0] || null,
@@ -133,6 +163,8 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
     // accuracy so two 40/50 papers are not announced in arbitrary order.
     return rows.sort((a, b) => b.score - a.score || b.accuracy - a.accuracy);
   }, [selected, testAttempts, scopeKey]);
+
+  const rankPages = useClientPage(ranks, PAGE_SIZE.results, selected?.id || '');
 
   const assignedBatches = useMemo(() => {
     if (!selected) return new Set<string>();
@@ -173,7 +205,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
       <InstitutionPageHead
         eyebrow="Campus · Academics"
         title="Examinations"
-        sub={`${(tests || []).length} paper${(tests || []).length === 1 ? '' : 's'} available · ${testAttempts?.length || 0} attempts recorded`}
+        sub={`${campusAll.length} paper${campusAll.length === 1 ? '' : 's'} available · ${campusAttemptCount} attempts recorded`}
       />
 
       {message ? (
@@ -251,7 +283,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
                   </tr>
                 </thead>
                 <tbody>
-                  {campusTests.map((test) => {
+                  {pagedTests.map((test) => {
                     const attemptCount = (testAttempts || []).filter((attempt) => attempt.testId === test.id).length;
                     return (
                       <tr key={test.id} aria-selected={selected?.id === test.id}>
@@ -295,6 +327,9 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
               </table>
             </div>
           )}
+          {campusTests.length > 0 ? (
+            <ClientPager p={paperPages} label="papers" />
+          ) : null}
         </Panel>
 
         <div className="inst-stack">
@@ -328,9 +363,9 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
                     </tr>
                   </thead>
                   <tbody>
-                    {ranks.map((row, index) => (
+                    {rankPages.visible.map((row, index) => (
                       <tr key={row.attemptId}>
-                        <td className="num">{index + 1}</td>
+                        <td className="num">{rankPages.page * rankPages.pageSize + index + 1}</td>
                         <td>
                           <span className="person-name">{row.userName}</span>
                           {row.studentId ? <span className="person-meta">{row.studentId}</span> : null}
@@ -345,6 +380,9 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
                 </table>
               </div>
             )}
+            {ranks.length > 0 ? (
+              <ClientPager p={rankPages} label="attempts" />
+            ) : null}
           </Panel>
 
           {selected ? (

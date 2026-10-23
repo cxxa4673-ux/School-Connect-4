@@ -1,5 +1,6 @@
 import React from 'react';
 import { ChevronLeft, ChevronRight, Download, Inbox } from 'lucide-react';
+import type { ClientPageState } from '../../lib/useClientPage';
 
 /**
  * The furniture every campus screen repeats.
@@ -87,6 +88,15 @@ export const RosterAvatar: React.FC<{ name: string; src?: string; size?: number 
   );
 };
 
+/**
+ * The footer of every paged table.
+ *
+ * It always states the range ("9–16 of 58 papers") — that line is the only
+ * thing on the page that tells a reader the list is longer than what they see,
+ * and it is why a 195-student roster no longer looks like a four-row table. The
+ * buttons only appear when there is somewhere to go, so a 6-row list does not
+ * wear a dead pager.
+ */
 export const Pager: React.FC<{
   page: number;
   pages: number;
@@ -100,30 +110,51 @@ export const Pager: React.FC<{
     <p className="table-count">
       {total === 0 ? `No ${label}` : `${from}–${to} of ${total} ${label}`}
     </p>
-    <div className="pager" role="group" aria-label="Pagination">
-      <button
-        type="button"
-        className="pager-btn"
-        onClick={() => onPage(page - 1)}
-        disabled={page <= 1}
-        aria-label="Previous page"
-      >
-        <ChevronLeft size={16} aria-hidden="true" />
-      </button>
-      <span className="pager-page" aria-live="polite">
-        Page {page} of {pages}
-      </span>
-      <button
-        type="button"
-        className="pager-btn"
-        onClick={() => onPage(page + 1)}
-        disabled={page >= pages}
-        aria-label="Next page"
-      >
-        <ChevronRight size={16} aria-hidden="true" />
-      </button>
-    </div>
+    {pages > 1 ? (
+      <div className="pager" role="group" aria-label="Pagination">
+        <button
+          type="button"
+          className="pager-btn"
+          onClick={() => onPage(page - 1)}
+          disabled={page <= 1}
+          aria-label="Previous page"
+        >
+          <ChevronLeft size={16} aria-hidden="true" />
+        </button>
+        <span className="pager-page" aria-live="polite">
+          Page {page} of {pages}
+        </span>
+        <button
+          type="button"
+          className="pager-btn"
+          onClick={() => onPage(page + 1)}
+          disabled={page >= pages}
+          aria-label="Next page"
+        >
+          <ChevronRight size={16} aria-hidden="true" />
+        </button>
+      </div>
+    ) : null}
   </div>
+);
+
+export type { ClientPageState } from '../../lib/useClientPage';
+
+/**
+ * Footer for a list paged with `useClientPage` (0-based in code, 1-based on
+ * screen). Every console tab uses this instead of hand-wiring from/to maths,
+ * so the range line can never drift from what is actually rendered.
+ */
+export const ClientPager: React.FC<{ p: ClientPageState; label?: string }> = ({ p, label }) => (
+  <Pager
+    page={p.page + 1}
+    pages={Math.max(1, p.totalPages)}
+    total={p.total}
+    from={p.total === 0 ? 0 : p.page * p.pageSize + 1}
+    to={Math.min(p.total, (p.page + 1) * p.pageSize)}
+    onPage={(next) => p.setPage(next - 1)}
+    label={label}
+  />
 );
 
 /**

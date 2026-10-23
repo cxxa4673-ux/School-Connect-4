@@ -130,6 +130,7 @@ Two tracks decide what a learner sees:
 - **Settings → Exams & Classes** — the catalog used by signup/onboarding dropdowns.
 - **Activity log** — every admin write, with before/after.
 - **School tools** — Library, Book store, AI tools and Explore institutes open *inside* the console, not in the student shell.
+- **Every tab pages its own list** — papers 8, results 8, roster 10, staff 10, batches 9, register 10, activity log 14. Each tab picks the size that fits its own row height, states the range (`1–10 of 195 students`) and puts the rest behind real previous/next buttons. Nothing is clipped to a fixed-height box any more: the old `.table-scroll { max-height: 262px }` showed four rows and looked like missing data.
 
 ### Platform admin (control room)
 
@@ -137,7 +138,7 @@ Two tracks decide what a learner sees:
 
 ---
 
-## Demo school (v2.1.9)
+## Demo school (v2.1.11)
 
 There is **no public demo login** — every visitor signs in with a real account. But an account that the operator allowed (see below) gets one extra card in the sidebar: **Demo school → Load demo school**.
 
@@ -447,7 +448,12 @@ Every release is an annotated git tag on `main`; rollback = deploy that tag.
 | `v1.0.0` | Last `main` before the v2 line — QA sweep, classroom records, timetable, uploads |
 | `v2.0.0` | Demo school + versioning setup |
 | `v2.1.5` | Demo seeding fixes |
-| **`v2.1.6`** | **Demo moved into the browser; `DELETE_DEMO_DATA.sql`; demo codes in the real SC format** |
+| `v2.1.6` | Demo moved into the browser; `DELETE_DEMO_DATA.sql`; demo codes in the real SC format |
+| `v2.1.7` | Demo completeness sweep |
+| `v2.1.8` | Demo dataset corrections |
+| `v2.1.9` | Demo hero personas — every feature filled for the viewed persona |
+| `v2.1.10` | Demo separated from the real account |
+| **`v2.1.11`** | **Per-tab paging: no console table is cropped to four rows; teacher desk assignments paged** |
 
 Details and the rollback commands: [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
@@ -457,12 +463,13 @@ Details and the rollback commands: [`docs/VERSIONING.md`](docs/VERSIONING.md).
 
 | Doc | For |
 | --- | --- |
-| [docs/README.md](docs/README.md) | Index of every doc (84 files) |
+| [docs/README.md](docs/README.md) | Index of every doc (86 files) |
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the pieces fit |
 | [docs/LIBRARY_AND_STORE.md](docs/LIBRARY_AND_STORE.md) | Library → Book Store → Study (ek hi base) |
 | [docs/INSTITUTE_DISCOVERY.md](docs/INSTITUTE_DISCOVERY.md) | Public directory, join requests, reviews |
 | [docs/DEMO_HERO_PERSONA_PLAN.md](docs/DEMO_HERO_PERSONA_PLAN.md) · [docs/DEMO_SCHOOL_PLAN.md](docs/DEMO_SCHOOL_PLAN.md) · [docs/DEMO_SCHOOL_DATASET.md](docs/DEMO_SCHOOL_DATASET.md) | The demo school — the hero-persona plan, the build plan, and exactly what is inside it |
 | [docs/TEACHER_PORTAL_GRADEBOOK.md](docs/TEACHER_PORTAL_GRADEBOOK.md) | Faculty desk design + tabs |
+| [docs/CONSOLE_PAGING.md](docs/CONSOLE_PAGING.md) | One page size per tab — why the four-row crop happened and the rule that keeps it gone |
 | [docs/CBT_STUDIO_PLAN.md](docs/CBT_STUDIO_PLAN.md) | One exam pipeline for teacher/student/institution |
 | [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) | Env vars, deploy targets, what breaks when something is missing |
 | [docs/DEPLOY_CHECKLIST.md](docs/DEPLOY_CHECKLIST.md) | Production go-live |

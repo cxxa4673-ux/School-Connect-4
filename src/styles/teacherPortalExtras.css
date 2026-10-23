@@ -1957,3 +1957,48 @@
 
 /* Same rule on the desk's rail: a long name is ellipsised, never clipped mid-letter. */
 .gb-portal .side-profile-name { overflow: hidden; text-overflow: ellipsis; }
+
+/* ------------------------------------------------------------------
+   Faculty desk pager.
+   The assignment list is a stack of marking sheets, so it gets a page
+   footer instead of an endless scroll. Same anatomy as the campus
+   console's `.table-foot`, in this sheet's tokens.
+------------------------------------------------------------------ */
+.gb-portal .gb-pager {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 1rem;
+  margin-top: 0.9rem;
+}
+.gb-portal .gb-pager-count {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.gb-portal .gb-pager-nav { display: flex; align-items: center; gap: 0.4rem; }
+.gb-portal .gb-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.gb-portal .gb-pager-btn:hover:not(:disabled) { border-color: var(--line-2); background: var(--surface-2); }
+.gb-portal .gb-pager-btn:disabled { opacity: 0.45; cursor: default; }
+.gb-portal .gb-pager-btn .ic { width: 16px; height: 16px; }
+.gb-portal .gb-pager-page {
+  padding: 0 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

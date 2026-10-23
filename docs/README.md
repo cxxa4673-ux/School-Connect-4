@@ -4,7 +4,7 @@ Everything in this folder, grouped by what you are trying to do.
 
 **Status marks:** ✅ describes the shipped product · 📝 plan (not built, or partly) · 🗄 historical record (explains *why*, not *what is*). Files in `reports/` are session logs — when a report and the code disagree, **the code wins**.
 
-Last swept against the code at **v2.1.6**.
+Last swept against the code at **v2.1.11**.
 
 ---
 
@@ -30,6 +30,7 @@ Last swept against the code at **v2.1.6**.
 | [DEMO_SCHOOL_DATASET.md](DEMO_SCHOOL_DATASET.md) ✅ | Exactly what is inside the demo (195 students / 13 sections / 24 staff / 130 parents, register, timetable, coursework, marks, chat) |
 | [TEACHER_PORTAL_GRADEBOOK.md](TEACHER_PORTAL_GRADEBOOK.md) ✅ | Faculty desk: design layer, tabs (Batches, CBT Studio, Gradebook, Attendance, Assignments, Lesson plans, Class performance) |
 | [INSTITUTION_PORTAL_THEME_PLAN.md](INSTITUTION_PORTAL_THEME_PLAN.md) ✅ | Registrar campus console: shell, tabs, the school-tools embedding, why the console owns its window |
+| [CONSOLE_PAGING.md](CONSOLE_PAGING.md) ✅ | One page size per tab: the four-row crop, the row-height arithmetic, how to page a new tab, and the tests that pin it |
 | [CBT_STUDIO_PLAN.md](CBT_STUDIO_PLAN.md) ✅ (P1–P2 shipped, P3–P6 open) | One exam pipeline for teacher, student and institution: compose class/batch-wise, upload material, results, ranking |
 | [INDEPENDENT_TEACHER.md](INDEPENDENT_TEACHER.md) ✅ | The tuition owner: six institute designations, capability matrix, Campus ⇄ Teaching switcher, listing levels, server routes |
 | [PLAN_FINAL_TUITION_OWNER.md](PLAN_FINAL_TUITION_OWNER.md) ✅ (plan of record, implemented) | The audit, gaps and decisions behind the tuition-owner model |

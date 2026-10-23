@@ -17,6 +17,9 @@ import {
   type AssignmentType,
 } from '../../lib/teacherRecords';
 import { teacherInitials } from './TeacherPortalShell';
+import { TeacherPager } from './TeacherPager';
+import { useClientPage } from '../../lib/useClientPage';
+import { PAGE_SIZE } from '../../lib/pageSizes';
 import { authorizedFetch } from '../../services/serverAuth';
 import {
   createAssignmentOnServer,
@@ -411,6 +414,11 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
       .includes(q);
   });
 
+  // A term of assignments is a long stack of marking sheets; page it rather
+  // than letting the column run past the form beside it.
+  const assignPages = useClientPage(visibleRows, PAGE_SIZE.assignments, `${statusFilter}|${q}`);
+  const pagedRows = assignPages.visible;
+
   const STATUS_PILL: Record<'open' | 'marking' | 'returned', { cls: string; label: string }> = {
     open: { cls: 'pill pill-open', label: 'Open' },
     marking: { cls: 'pill pill-marking', label: 'To mark' },
@@ -479,7 +487,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
             <p className="empty-note">No assignments match. Try another filter.</p>
           ) : (
             <ul className="assign-list">
-              {visibleRows.map(({ assignment, batchLabel, roster, handed, graded, marks, status }) => (
+              {pagedRows.map(({ assignment, batchLabel, roster, handed, graded, marks, status }) => (
                 <li key={assignment.id} className="assign-item">
                   <div className="assign-main">
                     <p className="assign-kicker">
@@ -545,6 +553,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
               ))}
             </ul>
           )}
+          {visibleRows.length > 0 ? <TeacherPager p={assignPages} label="assignments" /> : null}
         </section>
       </div>
 
