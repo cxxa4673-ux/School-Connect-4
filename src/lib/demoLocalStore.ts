@@ -34,6 +34,7 @@
 
 import { buildDemoSchool, type DemoBuiltSchool, type DemoPersona } from './demoSchool';
 import { readDemoSession, type DemoLens } from './demoSession';
+import { clearDemoExtras, plantDemoExtras } from './demoStoreSeed';
 import { dateInAppZone } from './appDate';
 
 /** Tables the demo fills. Keys are the REAL table names (see TABLE_MAP). */
@@ -180,6 +181,10 @@ export function ensureDemoStore(ownerId: string, schoolName = ''): DemoBuiltScho
     return store.school;
   }
   store = buildStore(ownerId, schoolName);
+  // The Book Store's orders/reviews/payouts and the teacher desk's planner live
+  // in their own buckets (see demoStoreSeed.ts) — they are not Supabase tables,
+  // so the pure generator cannot fill them.
+  plantDemoExtras(store.school);
   return store.school;
 }
 
@@ -287,6 +292,7 @@ export function deleteDemoRow(table: string, id: string): boolean {
 
 /** Throw the whole sandbox away. Also called by "Remove". */
 export function clearDemoStore(): void {
+  clearDemoExtras(store?.school?.personas?.teacher?.id);
   store = null;
 }
 

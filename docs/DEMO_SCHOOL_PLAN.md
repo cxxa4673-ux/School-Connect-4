@@ -20,7 +20,8 @@
 >
 > **Live row counts:** the sections below still carry the RETIRED seed's numbers
 > (45 channels, ~15,600 rows). What the builder produces today — 349 profiles,
-> 9 channels / 39 messages, the whole learner half — is in
+> 15 channels / 67 messages, the whole learner half, and hero-scoped depth per
+> [`DEMO_HERO_PERSONA_PLAN.md`](DEMO_HERO_PERSONA_PLAN.md) — is in
 > [`DEMO_SCHOOL_DATASET.md`](DEMO_SCHOOL_DATASET.md).
 >
 > `src/server/demoSchool.ts` and the migration stay for the legacy `/api/demo/*`

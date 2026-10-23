@@ -1,19 +1,36 @@
-# Demo School — dataset spec (v2.1.8: "learner lenses bhi bhare hue")
+# Demo School — dataset spec (v2.1.9: "hero personas, poora bhara")
 
 > **Where it is built:** `src/lib/demoLocalStore.ts` → `src/lib/demoSchool.ts` →
-> `src/lib/demoStudyData.ts`. Everything is generated **in this browser** (≈13 ms,
+> `src/lib/demoStudyData.ts` (+ `src/lib/demoStoreSeed.ts` for the Book Store and
+> the teacher desk). Everything is generated **in this browser** (≈15 ms,
 > deterministic `mulberry32(hash(ownerId))`), stored in a module-level table map
 > shaped exactly like Postgres, and read through the normal data layer. No network
 > call, no Supabase row. `supabase/DELETE_DEMO_DATA.sql` cleans up rows written by
 > the older server-side seeder.
 
-Plan: `docs/DEMO_SCHOOL_PLAN.md`. This document is only the **data** spec — how
-much, where, and of what kind. Target: demo kholte hi **har screen, har tab, har
-badge** par asli jaisa data ho; khaali state kahin na dikhe.
+Plan: `docs/DEMO_HERO_PERSONA_PLAN.md`. This document is only the **data** spec —
+how much, where, and of what kind.
+
+## The one rule that shapes everything
+
+The demo can only ever *view* four accounts:
+
+| Lens | Persona | Section | What it needs |
+|---|---|---|---|
+| Student | Student **A** | 11-A (PCM) | every learner tab, deep |
+| Parent | Parent **P** | — | two children: A (11-A) and B (8-A) |
+| Teacher | Teacher **T** (Arun, Physics) | class teacher of 11-A, 11-B, 12-A | roster, gradebook, register, planner, seller panel |
+| Institution | Principal | — | the whole campus: 195 students / 24 staff / 13 sections |
+
+So the generator is **deep for A, B, T and P, and roster-only for the other 193
+students**. A previous version filled a study history for twenty classmates who
+had no lens to open it — 15 syllabus records, 20 attempts, 40 daily-goal rows and
+about 30 MB of duplicated catalogue that no screen could reach. That is gone.
 
 Every number below was read out of `buildDemoSchool()` on 2026-10-22 and is
-pinned by tests (`src/lib/__tests__/demoSchool.test.ts`,
-`demoLocalStore.test.ts`, `demoLearnerLenses.test.tsx`).
+pinned by `demoSchool.test.ts`, `demoHeroScopes.test.ts`,
+`demoCompleteness.test.ts`, `demoHeroTeacher.test.ts`, `demoLearnerLenses.test.tsx`
+and `demoLocalStore.test.ts`.
 
 **349 profiles · 195 students · 13 sections (classes 6–12) · 24 staff · 130 parents**
 
@@ -56,67 +73,74 @@ pinned by tests (`src/lib/__tests__/demoSchool.test.ts`,
 | 22–23 | Sanjay Gupta, Farah Khan | teacher | pgt / pgt | Accountancy / Business Studies |
 | 24 | Alok Banerjee | teacher | pgt | Economics |
 
-Har section ka ek **class teacher** (attendance + register usi ka), teacher
-subjects ke hisaab se rotate karke. Sirf principal ke paas poora campus skin hai;
-VP/coordinator ke permissions kam — jaisa asli school me hota hai.
+**Arun Prakash is the Teacher persona** and the class teacher of **11-A, 11-B and
+12-A** — three batches, 45 students. One batch made the gradebook, the register
+and the planner look like a single lesson.
 
 ### Parents — 130
 
-- 195 students ke liye 130 parents: har teesre student ka ek **sibling** hai, isliye
-  ~65 parents ke 2 bachche hain. Demo parent persona unhi me se ek hai.
-- `linked_child_ids` dono taraf se sahi; family channel dono bachchon ke liye same.
+- 195 students ke liye 130 parents: har teesre student ka ek **sibling** hai.
+- The **Parent persona has exactly two children**: A (11-A, the Student persona)
+  and B (8-A, parent-lens only). A Class-8 child whose previous parent already
+  had two children is moved here, so no other parent is left childless.
+- `linked_child_ids` is consistent both ways.
 
 ---
 
-## 2. Feature × data — "har jagah kuch dikhe"
+## 2. Feature × data — "har tab poori list"
 
-### 2.1 Student lens
-
-| Screen | Kya dikhega | Count |
-|---|---|---|
-| Dashboard | attendance 13/15, aaj ke 4 periods, 3 homework (2 pending), 1/2 goals done, syllabus **57% · 279/490**, streak 4 din | computed |
-| Chat | 9 channels: class group, 3 teacher doubts (1 resolved), family, notice board, 2 parent-teacher, peer study | 9 ch / 39 msg |
-| Syllabus tracker | 6 subjects × NCERT chapters, own ticks overlaid (57%) | 5 records / 490 topics |
-| Mind Map & Flashcards | every chapter has a concept map + notes; 11 due cards | 16 cards / 155 maps |
-| Revise | 29 chapter decks, formulas, short notes, mistake notebook | computed |
-| PYQ | 90 questions (Physics/Chemistry/Maths, 2019–2026), filters, bookmarks | 90 |
-| Book store | 12 listings (free + paid) by this school's teachers | 12 |
-| Classrooms Tests | 8 published school papers + 18 study tests | 26 |
-| Test history | 15 scorecards with per-question review | 15 |
-| Bookmarks | 10 saved questions with notes + 6 tags | 10 |
-| Daily goals | 14 (2 per day × 7 days); streak and today's progress are real | 14 |
-| Friends | 9 entries (8 friends, 1 outgoing request) | 9 |
-| Study groups | 3 groups with members, join code, announcements | 3 |
-| Forum | 4 threads with replies and upvotes | 4 |
-| Analytics | readiness, heatmap (83h58m over 182 days), 19 blocks, **PYQ coverage 33% of 90** | computed |
-| Library | 499 resources: NCERT + 155 concept maps + 185 notes + 90 formula sheets | 499 |
-| Institute directory | 4 demo listings (this school + 3 coachings), verified + self-listed | 4 |
-
-### 2.2 Teacher lens
+### 2.1 Student lens (Student A)
 
 | Screen | Kya dikhega | Count |
 |---|---|---|
-| Overview | 2 batches (11-A, 12-A), 30 students, aaj ke periods, open doubts, avg attendance | computed |
+| Dashboard | attendance, aaj ke periods, homework, goals, syllabus %, streak | computed |
+| Chat | 15 channels: class group, **5 subject-teacher doubts**, family, notice board, **4 parent–teacher** (two about the younger child), peer study | 15 ch / 67 msg |
+| Syllabus tracker | **5 subjects × 41 chapters / 204 micro-topics** — Physics 67% · Chemistry 53% · Maths 56% · English 73% · CS 73% | 41 ch |
+| Mind Map & Flashcards | 12 decks × 5 cards, 20 due today | 60 cards |
+| PYQ | **180** previous-year questions (Physics / Chemistry / Maths, 2019–2026) | 180 |
+| Test series | 8 school papers + 8 series/PYQ papers | 16 |
+| Test history | **24 scorecards**, each with **all five subjects** in different marks | 24 |
+| Bookmarks | 24 saved questions, 6 tags, a note on each | 24 |
+| Daily goals | **60** — 2 per day × 30 days (streak and trend are real) | 60 |
+| Study sessions | 90 blocks over 30 days (heatmap + analytics) | 90 |
+| Friends | 14 (12 friends, 2 incoming requests) — the whole 11-A class | 14 |
+| Study groups | 4 groups with members, join codes, announcements | 4 |
+| Forum | 8 threads / 16 replies, 3 resolved, 1 pinned by faculty | 8 |
+| Library | chapter mind map + notes + formula sheet per chapter (PDF papers every 5th) | 120 |
+| Book store | 12 listings (free + paid), 4 of them Arun's | 12 |
+| My orders | 6 orders: 3 paid, 1 pending, 1 refunded, 1 with a support ticket | 6 |
+
+**Report-card rule:** every attempt carries `Physics · Chemistry · Mathematics ·
+English · Computer Science`, each with its own marks. No subject is ever 0 (a
+blank row) or 100% (a perfect demo teaches nothing). Subject percentages differ
+inside the same paper and across papers.
+
+### 2.2 Teacher lens (Arun)
+
+| Screen | Kya dikhega | Count |
+|---|---|---|
+| Overview | 3 batches, 45 students, today's periods, open doubts, class target | computed |
 | Batches / roster | 13 sections, 195 students, class-teacher badges | 195 |
-| Gradebook | 52 assignments, 629 marks, 502 submissions | 1,183 |
-| Attendance | 15 school days × 195 students (Sundays excluded) | 2,925 |
+| Gradebook | **18 assignments** (6 per class) inside a campus-wide set of 58 | 58 |
+| Attendance | 15 school days × 195 students + a planted week for his 3 batches | 2,925 |
 | Timetable | 13 sections × 34 periods/week, clash-free | 442 |
-| Tests / question bank | 8 papers + 90 chapter questions | 98 |
-| Doubts | 3 student↔teacher channels, one resolved | 3 ch |
-| Library | every chapter of every class has notes + maps + formula sheets | 378 uploads |
-| Seller panel | 12 listings (2 free), ratings, downloads | 12 |
+| Tests / question bank | 8 papers, 16 total, behind them a 180-question bank | 16 / 180 |
+| Doubts | 6 subject threads, one resolved | 6 |
+| Planner | **36 lesson plans** over four weeks (taught / ready / draft) | 36 |
+| Library | every chapter of the two hero classes has notes, maps and formula sheets | 120 |
+| Seller panel | 4 listings / 6 orders / 4 reviews / 1 paid payout | 15 |
 | Audit | 8 actions: add_student, add_teacher, create_batch, publish_test, move_student, reject_join_request | 8 |
 
-### 2.3 Parent lens
+### 2.3 Parent lens (Parent P)
 
 | Screen | Kya dikhega | Count |
 |---|---|---|
-| Overview | 2 linked children (names from the roster), attendance, last test, next PTM, teacher remark | computed |
-| AI reports | report **already generated** on-device from the child's rows, tagged "Offline estimate" + Regenerate + PDF + Share | computed |
-| Scorecards | the child's 15 attempts, subject-wise break-up | 15 |
-| Link child | 2 linked (Unlink each), form for a third, honest demo message on refresh | 2 |
-| Chat | child's class teacher + Maths teacher + family channel with a real transcript | 3 ch |
-| Syllabus (child) | per-subject cards, **56% · 275/490** | 5 records |
+| Overview | **2 children** with a "Switch child" control, both by NAME | 2 |
+| Scorecards | child A 24 attempts · child B 8 attempts, subject-wise break-up | 32 |
+| Syllabus (child) | per-subject cards from the child's OWN record (41 or 33 chapters) | 2 records |
+| AI reports | report already generated on-device from that child's rows, tagged "Offline estimate" | 2 |
+| Chat | child's class teacher (Physics), Maths teacher, family channel, PTM thread | 5 ch |
+| Link child | 2 linked (Unlink each) + form for a third | 2 |
 | AI tools / Study groups / Test series / Forum / Institutes | sab bhari | — |
 
 ### 2.4 Campus console (11 tabs)
@@ -145,26 +169,36 @@ VP/coordinator ke permissions kam — jaisa asli school me hota hai.
 | `institution_profile` | 1 | batches / enrolled_students / enrolled_teachers inside |
 | `institution_timetable_slots` | 442 | 13 sections × 34 periods/week |
 | `teacher_attendance` | 2,925 | 15 school days × 195 students |
-| `teacher_assignments` | 52 | 4 per section |
-| `teacher_assignment_submissions` | 502 | ~66% submitted |
-| `teacher_assignment_marks` | 629 | graded rows, some blank (absent) |
+| `teacher_assignments` | 58 | 6 per Arun section, 4 elsewhere |
+| `teacher_assignment_submissions` | 600 | ~66% submitted |
+| `teacher_assignment_marks` | 726 | graded rows, some blank (absent) |
 | `tests` | 8 | published + scheduled |
 | `test_attempts` | 3 | seeded school attempts |
-| `chat_channels` | 9 | 1 class, 3 student-teacher, 2 parent-teacher, 1 announcement, 1 peer, 1 family |
-| `chat_messages` | 39 | scripted Hinglish-English threads |
+| `chat_channels` | 15 | class, 6 doubts, 4 parent–teacher (two about the younger child), family, notice, peer |
+| `chat_messages` | 67 | scripted Hinglish-English threads |
 | `audit_logs` | 8 | |
-| **`syllabus_chapters`** | 503 | shared NCERT catalogue (never carries ticks) |
-| **`student_syllabus_records`** | 15 | one per learner with own progress |
-| **`bookmarks`** | 10 | |
-| **`daily_goals`** | 14 | 2/day × 7 days |
-| **`flashcards`** | 16 | |
-| **`study_sessions`** | 45 | 30 days of study blocks |
-| **`study_friends`** | 9 | 8 friends + 1 outgoing |
-| **`study_groups`** | 3 | members + join codes |
-| **`forum_threads`** | 4 | replies + upvotes |
-| **`questions`** | 90 | 3 subjects × 30 |
-| **study `tests` / `test_attempts`** | 18 / 29 | 15 for the demo student |
-| **`marketplace_items`** | 378 | 12 shop listings + 366 library uploads |
+| **`syllabus_chapters`** | **74** | shared catalogue for Class 11 + Class 8 only (was 503 across 13 sections) |
+| **`student_syllabus_records`** | **2** | Student A + sibling B — nobody else has a lens |
+| **`bookmarks`** | 24 | 8 per science subject, with notes and tags |
+| **`daily_goals`** | 60 | 2/day × 30 days |
+| **`flashcards`** | 60 | 12 decks × 5 |
+| **`study_sessions`** | 90 | 30 days × 3 blocks |
+| **`study_friends`** | 14 | 12 friends + 2 incoming |
+| **`study_groups`** | 4 | members + join codes + announcements |
+| **`forum_threads`** | 8 | 16 replies, upvotes |
+| **`questions`** | 180 | 3 subjects × 60 |
+| **study `tests` / `test_attempts`** | 16 / 60 | 24 for A, 8 for B, 2 per classmate |
+| **`marketplace_items`** | 132 | 12 shop listings + 120 library uploads |
+
+Not inside the table map (planted through the app's own writers, see
+`src/lib/demoStoreSeed.ts`):
+
+| Bucket | Rows | Note |
+|---|---|---|
+| `sc_store_orders_v1_all` | 6 | 3 paid, 1 pending, 1 refunded, 1 with a support ticket — all sold by Arun |
+| `sc_store_reviews_v1_all` | 4 | one per paid order, 4–5★ with written text |
+| `sc_store_payouts_v1_<teacher>` | 1 | paid, net of platform fee |
+| `sc_teacher_records_<teacher>` | 1 | 36 plans + 3 batches × 5 days of register + class target |
 
 `student_syllabus_records` is the ONLY place a learner's ticks live
 (`src/lib/syllabusProgress.ts` merges them over the catalogue). Deriving a
@@ -181,16 +215,16 @@ percentage straight from `syllabus_chapters` is always 0% — that was the bug.
 3. **Marks** — student ke ability percentile ke aas-paas; kuch papers me absent
    (blank marks), kuch late submissions.
 4. **Timetable** — 8 periods × 6 days, teacher clash **zero**, Saturday half-day.
-5. **Chat** — scripted threads: class group homework/PTM reminder, doubt
-   "Q14 me image virtual kyun hai?" → teacher reply → "samajh gaya, thanks sir",
-   parent-teacher attendance baat, principal announcement, family good-night.
-   Membership is by **account id**; the School-Connect codes live in
-   `participant_school_connect_ids` for display only.
+5. **Chat** — scripted threads: class-group homework/PTM reminder, six doubts
+   (Physics virtual image, Maths by parts, Chemistry Nernst, CS SQL, English
+   notice, Maths matrices), parent–teacher attendance baat, principal
+   announcement, family good-night. Membership is by **account id**; the
+   School-Connect codes live in `participant_school_connect_ids` for display only.
 6. **Papers** — published, scheduled and draft states, real windows.
 7. **Assignments** — subject-wise titles, due dates across the last three weeks,
    rubric, late and ungraded submissions.
-8. **Money** — 12 store listings, 2 free; orders/reviews live in the store
-   service. No payment gateway call in the demo.
+8. **Money** — 12 store listings, 4 free; six orders, four reviews, one payout,
+   written through `storeService`'s own local writers. No payment gateway call.
 9. **Mind maps** — a real image per chapter, drawn as an inline SVG data URL
    (renders in the same viewer and zooms like an uploaded file, needs no storage).
 10. **Parent report** — computed on-device from the child's own attempts and
@@ -205,24 +239,30 @@ percentage straight from `syllabus_chapters` is always 0% — that was the bug.
 |---|---|
 | Uploaded PDF/photo files | demo has no storage bucket; library notes are text (`sections`), maps are SVG data URLs |
 | Real public directory rows | demo school kabhi platform directory me nahi jaata; 4 listings demo ke andar hi rehti hain |
-| Payment / payout rows | demo me paisa move nahi hota |
+| Real payment gateway calls | orders are local records; no UPI/card intent is created |
 | Stored AI report text | report child ke asli rows se compute hoti hai; AI service off hone par "Offline estimate" |
-| Duplicate PYQ / NCERT catalog | pehle se real data hai; demo sirf 90 sample questions add karta hai |
+| Study history for classmates | unka koi lens nahi khulta — roster + 2 scorecards is all they get, by design |
+| Syllabus for classes 6/7/9/10/12 | wahi reason: nobody can open those classes' learner screens |
 | Fake join requests | koi visitor request nahi bhejta, isliye list khaali rehti hai |
 
 ---
 
 ## 6. Acceptance (kaise pata chalega ki "bhara hua" hai)
 
-Pinned by `src/lib/__tests__/demoLearnerLenses.test.tsx`:
+Pinned by tests:
 
-1. student lens — dashboard has non-zero syllabus, book store has stock, chat
-   lists threads, mind maps have chapters, analytics PYQ coverage > 0;
-2. parent lens — child is linked **by name** (not `SC-STU-…`), scorecards exist,
-   report is already on screen and tagged "Offline estimate";
-3. institute directory — 4 listings, both badge states;
-4. `buildDemoProgressReport` — counts the ticks, names the weakest subject, and
-   says "no attempts" honestly when there are none.
+1. **`demoHeroScopes.test.ts`** — exactly two syllabus records; the parent has two
+   children; no other student has a goal, card or session; the catalogue covers
+   Class 8 + Class 11 only and stays under 200 rows.
+2. **`demoCompleteness.test.ts`** — every scorecard carries all five subjects, no
+   subject at 0 or 100%, marks differ between subjects and between papers, every
+   chapter is partially ticked, and each learner collection is at plan depth.
+3. **`demoHeroTeacher.test.ts`** — three batches, 18 assignments, six doubt
+   threads, 36 plans, a planted register, and a store seed with paid / pending /
+   refunded orders, an open support ticket and a payout.
+4. **`demoLearnerLenses.test.tsx`** — student lens: non-zero syllabus, stock in
+   the store, threads in chat, chapters with mind maps, PYQ coverage > 0. Parent
+   lens: child by name, scorecards, report already on screen.
 
 Manual check: open each lens, then each tab — no screen may show a zero where a
 number is meant to be, and no screen may say "nothing yet" for a feature the
@@ -235,10 +275,14 @@ demo school obviously has.
 | File | Kya |
 |---|---|
 | `src/lib/demoSchool.ts` | pure builder: school, staff, students, parents, timetable, register, assignments, marks, tests, chat, audit, personas |
-| `src/lib/demoStudyData.ts` | learner half: syllabus catalogue + own records, bookmarks, goals, flashcards, sessions, friends, groups, forum, questions, tests, attempts, library/marketplace uploads |
-| `src/lib/demoLocalStore.ts` | in-memory Postgres-shaped table map + `demoAppData()` |
+| `src/lib/demoStudyData.ts` | learner half: syllabus catalogue + hero records, bookmarks, goals, flashcards, sessions, friends, groups, forum, questions, tests, attempts, library/store uploads |
+| `src/lib/demoStoreSeed.ts` | orders / reviews / payouts + the teacher's planner and register, written through the app's own writers |
+| `src/lib/demoLocalStore.ts` | in-memory Postgres-shaped table map + `demoAppData()` + the plant/clear hooks |
 | `src/lib/syllabusProgress.ts` | catalogue + learner's own ticks → the only correct way to read syllabus % |
 | `src/lib/demoParentReport.ts` | on-device Progress Guard report for the parent lens |
 | `src/lib/demoInstitutes.ts` | 4 demo directory listings + reviews |
+| `src/lib/__tests__/demoHeroScopes.test.ts` | who gets depth and who gets a roster |
+| `src/lib/__tests__/demoCompleteness.test.ts` | every tab filled, no subject perfect |
+| `src/lib/__tests__/demoHeroTeacher.test.ts` | the teacher desk and the store seed |
 | `src/lib/__tests__/demoLensRegression.test.tsx` | all four lenses boot and render every screen without the error boundary |
-| `src/lib/__tests__/demoLearnerLenses.test.tsx` | student + parent screens have real rows (the file above) |
+| `src/lib/__tests__/demoLearnerLenses.test.tsx` | student + parent screens have real rows |

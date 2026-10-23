@@ -27,7 +27,7 @@
 
 // Type-only: erased at build time, so this module stays dependency-free.
 import type { InstituteDesignation } from './designations';
-import type { ChatChannel, ChatMessage, Institution } from '../types';
+import type { ChatChannel, ChatMessage, Institution, SubjectName } from '../types';
 import { buildDemoStudyData, type DemoStudyData } from './demoStudyData';
 
 /** Monday = 1 … Sunday = 7, the convention the timetable and UI both use. */
@@ -200,6 +200,54 @@ export const DEMO_CHAT_SCRIPTS = {
     'Sabhi parents ko suchit kiya jaata hai: winter break 24 December se 2 January tak.',
     'Second term fees ki last date 15 December hai. School office me ya online.',
     'Annual day audition Friday 2 pm, auditorium me.',
+  ],
+  /**
+   * One thread per subject teacher.
+   *
+   * The plan asks for five subject DMs so the student's message list shows the
+   * whole faculty they actually study with — not one Physics thread and silence.
+   * Each script is a real doubt that gets answered, because a channel with only
+   * "hello" teaches nothing about how the messenger works.
+   */
+  doubtChemistry: [
+    'Sir, Electrochemistry me Nernst equation ka sign kaise decide karein?',
+    'Reduction potential ke liye likho to E = E° − (0.0591/n) log Q. Q me products upar, reactants neeche.',
+    'Agar cell ka E positive aaye to reaction spontaneous hai?',
+    'Haan — positive E matlab ΔG negative, aur reaction khud chalega.',
+    'Clear hai sir, ab numericals solve karta hoon.',
+  ],
+  doubtComputer: [
+    'Ma’am, SQL me GROUP BY ke saath WHERE chalega?',
+    'Nahi — WHERE grouping se PEHLE filter karta hai. Group ke baad HAVING lagao.',
+    'To phir dono ek saath likh sakte hain?',
+    'Haan: WHERE condition GROUP BY column HAVING condition. Board me isi order ke marks hain.',
+    'Samajh gayi ma’am, thanks.',
+  ],
+  doubtEnglish: [
+    'Ma’am, notice writing me word limit kitna hai?',
+    '50 words, box ke andar. Heading, date, salutation, body aur signature — chaar cheezein zaroori hain.',
+    'Date format kya rahega?',
+    '5 December 2026 — poora likhna hai, 5/12/26 nahi.',
+    'Theek hai ma’am.',
+  ],
+  parentSibling: [
+    'Namaste, Class 8 ke half-yearly me Science thoda kam aaya hai — 68%. Kya karein?',
+    'Ji, concepts clear hain, par diagram labelling me marks kat rahe hain. Main worksheet bhej deta hoon.',
+    'Ghar par roz 20 minute likhwa denge.',
+    'Bilkul — hafte me ek baar main check kar lunga. Aur haan, Maths me bahut accha kar raha hai.',
+  ],
+  parentScience: [
+    'Sir, bete ko Science ka practical file poochna tha — kab tak jama karni hai?',
+    'Agle somvar tak. 12 experiments likhne hain, format library me upload hai.',
+    'Uska handwriting thoda slow hai, extra ek din mil sakta hai?',
+    'Ji, ek din aur de dete hain — Tuesday tak. Par observation table khud likhni chahiye.',
+  ],
+  doubtMathsAlgebra: [
+    'Sir, matrices me inverse nikalte waqt adjoint pehle ya determinant?',
+    'Pehle determinant — agar |A| = 0 hai to inverse exist hi nahi karta, adjoint nikalna waste hai.',
+    'Aur 2×2 me shortcut hai?',
+    'Haan: diagonal swap, off-diagonal ka sign badlo, poora 1/|A| se multiply. 3×3 me cofactors hi lagao.',
+    'Ab clear hai sir.',
   ],
 } as const;
 
@@ -486,6 +534,38 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     parents.find((row) => row.linkedChildIds?.includes(studentPersona.schoolConnectId)) ||
     parents[0];
 
+  /**
+   * The parent lens shows TWO children: the Student-lens persona (Class 11-A) and
+   * a second child in Class 8-A who exists only so the parent has somebody else
+   * to switch to. The generator binds both to the same parent record; without this
+   * the "switch child" control had one option and the second report card was
+   * empty. A Class-8 child is chosen whose current parent already has two
+   * children, so moving them here never leaves another parent childless.
+   */
+  const demoChildIds = (Array.isArray(demoParent.linkedChildIds) ? demoParent.linkedChildIds : [])
+    .filter((sc) => sc !== studentPersona.schoolConnectId);
+  const siblingCandidates = students
+    .filter((row) => row.section.key === '8a')
+    .map((row) => ({
+      row,
+      parent: parents.find((p) => (p.linkedChildIds || []).includes(row.profile.schoolConnectId)),
+    }))
+    .filter((entry) => entry.parent && entry.parent.id !== demoParent.id);
+  const siblingEntry =
+    siblingCandidates.find((entry) => (entry.parent?.linkedChildIds || []).length >= 2) ||
+    siblingCandidates.find(() => demoChildIds.length > 0) ||
+    siblingCandidates[0];
+  const siblingSeed = siblingEntry?.row || students.find((row) => row.section.key === '8a') || students[0];
+  const siblingPersona = siblingSeed.profile;
+  const siblingSection = siblingSeed.section;
+  if (siblingEntry?.parent) {
+    siblingEntry.parent.linkedChildIds = [
+      ...(siblingEntry.parent.linkedChildIds || []).filter((sc) => sc !== siblingPersona.schoolConnectId),
+      ...demoChildIds,
+    ];
+  }
+  demoParent.linkedChildIds = [studentPersona.schoolConnectId, siblingPersona.schoolConnectId];
+
   /* — Batches (institution_profile.batches) -------------------------------- */
   const batches = DEMO_SECTIONS.map((section, sectionIndex) => {
     // The class teacher is a real teacher of one of this section's subjects,
@@ -498,8 +578,13 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     // desk resolves its batches from `batches[].teacherId`, so without this the
     // teacher lens would open onto an empty desk while the timetable said he
     // teaches that class.
+    // 11-A, 11-B and 12-A belong to Arun (Physics). The teacher lens shows one
+    // desk — the gradebook, attendance and planner need more than a single class
+    // to be worth opening, and all three sections are PCM/PCB where he teaches.
     const classTeacherKey =
-      section.key === '11a' ? 'arun' : eligible[sectionIndex % Math.max(1, eligible.length)] || 'ananya';
+      ['11a', '11b', '12a'].includes(section.key)
+        ? 'arun'
+        : eligible[sectionIndex % Math.max(1, eligible.length)] || 'ananya';
     const classTeacher = DEMO_STAFF.find((person) => person.key === classTeacherKey) || DEMO_STAFF[2];
     return {
       id: id(`b_${section.key}`),
@@ -707,9 +792,14 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       person.role === 'teacher' && section.subjects.some((subject) => person.subjects.includes(subject))
     )!;
     const subject = section.subjects[Math.floor(random() * section.subjects.length)];
-    // Four pieces of work per section: index 0 is still open (due in a few
-    // days), the rest are in the past — graded, late, or missed.
-    for (let index = 0; index < 4; index += 1) {
+    /**
+     * Six pieces of work for the three sections Arun owns (18 on his desk) and
+     * four for everybody else. The teacher's assignment board needs a week of
+     * real coursework — four items left it looking like a single lesson.
+     * Index 0 is still open, the rest are in the past: graded, late, or missed.
+     */
+    const perSection = ['11a', '11b', '12a'].includes(section.key) ? 6 : 4;
+    for (let index = 0; index < perSection; index += 1) {
       const junior = ['Class 6', 'Class 7', 'Class 8'].includes(section.standardClass);
       const titles =
         (junior ? juniorTitles[subject] : assignmentTitles[subject]) || assignmentTitles.Science;
@@ -967,6 +1057,49 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     [studentSender, { id: staffScIds.get('ritu') || '', name: 'Ritu Agarwal', role: 'teacher' }],
     3
   );
+  // The other four subject teachers — one doubt thread each, so the student's
+  // message list mirrors the timetable instead of stopping at Physics.
+  const subjectThreads: Array<{
+    suffix: string;
+    staffKey: string;
+    subject: string;
+    title: string;
+    script: readonly string[];
+    day: number;
+    unread: number;
+  }> = [
+    { suffix: 'chem', staffKey: 'raman', subject: 'Chemistry', title: 'Chemistry — Nernst equation ka sign', script: DEMO_CHAT_SCRIPTS.doubtChemistry, day: 1, unread: 2 },
+    { suffix: 'cs', staffKey: 'karan', subject: 'Computer Science', title: 'Computer Science — GROUP BY aur HAVING', script: DEMO_CHAT_SCRIPTS.doubtComputer, day: 2, unread: 1 },
+    { suffix: 'eng', staffKey: 'ananya', subject: 'English', title: 'English — notice writing format', script: DEMO_CHAT_SCRIPTS.doubtEnglish, day: 4, unread: 0 },
+    { suffix: 'maths2', staffKey: 'imran', subject: 'Mathematics', title: 'Maths — matrices me inverse', script: DEMO_CHAT_SCRIPTS.doubtMathsAlgebra, day: 5, unread: 3 },
+  ];
+  for (const thread of subjectThreads) {
+    const staff = DEMO_STAFF.find((person) => person.key === thread.staffKey);
+    const staffSc = staffScIds.get(thread.staffKey) || '';
+    pushThread(
+      {
+        id: id(`ch_doubt_${thread.suffix}`),
+        type: 'doubt',
+        title: thread.title,
+        subtitle: thread.subject,
+        subject: thread.subject,
+        teacher_id: staffSc,
+        teacher_name: staff?.name || '',
+        teacher_subject: thread.subject,
+        student_id: studentPersona.schoolConnectId,
+        student_name: studentPersona.name,
+        participant_ids: [studentPersona.schoolConnectId, staffSc],
+        last_message: thread.script[thread.script.length - 1],
+        last_message_time: stamp(thread.day, 17, 10),
+        unread_count: thread.unread,
+        is_doubt_channel: true,
+        is_resolved: false,
+      },
+      thread.script,
+      [studentSender, { id: staffSc, name: staff?.name || '', role: 'teacher' }],
+      thread.day
+    );
+  }
   pushThread(
     {
       id: id('ch_parent_teacher'),
@@ -1020,6 +1153,71 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
     [teacherSender, parentSender],
     3
   );
+  /**
+   * Two threads about the YOUNGER child (Class 8-A).
+   *
+   * The parent has two children; a chat list that only ever mentions the elder
+   * one makes the second child look like a linked ID and nothing more. These use
+   * 8-A's own class teacher, read off the batch row the campus already has.
+   */
+  const siblingTeacherSc = String(
+    (batches.find((batch) => batch.id === id('b_8a')) || {}).teacherId || staffScIds.get('pooja') || ''
+  );
+  const siblingTeacher =
+    DEMO_STAFF.find((person) => staffScIds.get(person.key) === siblingTeacherSc) ||
+    DEMO_STAFF.find((person) => person.key === 'pooja')!;
+  const siblingTeacherSender = { id: siblingTeacherSc, name: siblingTeacher.name, role: 'teacher' as const };
+  const siblingScienceSc = staffScIds.get('pooja') || '';
+  pushThread(
+    {
+      id: id('ch_parent_sibling'),
+      type: 'parent_teacher',
+      title: `${siblingPersona.name} — class teacher (8-A)`,
+      subtitle: finalSchoolName,
+      subject: 'Science',
+      teacher_id: siblingTeacherSc,
+      teacher_name: siblingTeacher.name,
+      teacher_subject: 'Science',
+      parent_id: demoParent.schoolConnectId,
+      parent_name: demoParent.name,
+      student_id: siblingPersona.schoolConnectId,
+      student_name: siblingPersona.name,
+      participant_ids: [demoParent.schoolConnectId, siblingTeacherSc, siblingPersona.schoolConnectId],
+      last_message: DEMO_CHAT_SCRIPTS.parentSibling[3],
+      last_message_time: stamp(2, 18, 20),
+      unread_count: 1,
+      is_doubt_channel: false,
+      is_resolved: false,
+    },
+    DEMO_CHAT_SCRIPTS.parentSibling,
+    [parentSender, siblingTeacherSender],
+    2
+  );
+  pushThread(
+    {
+      id: id('ch_parent_science'),
+      type: 'parent_teacher',
+      title: `${siblingPersona.name} — Science teacher (8-A)`,
+      subtitle: 'Practical file',
+      subject: 'Science',
+      teacher_id: siblingScienceSc,
+      teacher_name: DEMO_STAFF.find((person) => person.key === 'pooja')?.name || '',
+      teacher_subject: 'Science',
+      parent_id: demoParent.schoolConnectId,
+      parent_name: demoParent.name,
+      student_id: siblingPersona.schoolConnectId,
+      student_name: siblingPersona.name,
+      participant_ids: [demoParent.schoolConnectId, siblingScienceSc],
+      last_message: DEMO_CHAT_SCRIPTS.parentScience[3],
+      last_message_time: stamp(3, 16, 5),
+      unread_count: 0,
+      is_doubt_channel: false,
+      is_resolved: false,
+    },
+    DEMO_CHAT_SCRIPTS.parentScience,
+    [parentSender, { id: siblingScienceSc, name: DEMO_STAFF.find((person) => person.key === 'pooja')?.name || '', role: 'teacher' }],
+    3
+  );
   pushThread(
     {
       id: id('ch_notice'),
@@ -1066,7 +1264,35 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       batchId: id('b_11a'),
       batchName: '11-A',
       avatar: studentPersona.avatar,
+      subjects: DEMO_SECTIONS.find((row) => row.key === '11a')?.subjects || ['Physics', 'Chemistry', 'Mathematics', 'English', 'Computer Science'],
     },
+    sibling: {
+      id: siblingPersona.id,
+      name: siblingPersona.name,
+      schoolConnectId: siblingPersona.schoolConnectId,
+      standardClass: siblingSection.standardClass,
+      targetExam: 'Boards',
+      batchId: id(`b_${siblingSection.key}`),
+      batchName: siblingSection.name,
+      avatar: siblingPersona.avatar,
+      subjects: ['Mathematics', 'Science', 'English', 'Social Science', 'Computer Science'],
+    },
+    subjectTeachers: ([
+      ['Physics', 'arun'],
+      ['Chemistry', 'raman'],
+      ['Mathematics', 'imran'],
+      ['English', 'ananya'],
+      ['Computer Science', 'karan'],
+      ['Biology', 'meena'],
+    ] as Array<[SubjectName, string]>).map(([subject, key]) => {
+      const person = DEMO_STAFF.find((row) => row.key === key) || DEMO_STAFF[2];
+      return {
+        subject,
+        id: staffIds.get(person.key) || '',
+        name: person.name,
+        schoolConnectId: staffScIds.get(person.key) || '',
+      };
+    }),
     teacher: {
       id: teacherPersona.id,
       name: teacherPersona.name,
@@ -1085,12 +1311,19 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       schoolConnectId: staffScIds.get(person.key) || '',
       subjects: person.subjects,
     })),
-    sections: DEMO_SECTIONS.map((section) => ({
-      key: section.key,
-      name: section.name,
-      standardClass: section.standardClass,
-      subjects: section.subjects,
-    })),
+    /**
+     * Only two classes' curricula are published: Class 11 (the student) and
+     * Class 8 (the sibling). Publishing all thirteen sections would add ~1,400
+     * syllabus rows, ~7,000 topics and 3,900 library files for classes no lens can
+     * open — the storage the plan explicitly rules out.
+     */
+    focusSections: DEMO_SECTIONS.filter((section) => section.key === '11a' || section.key === '8a')
+      .map((section) => ({
+        key: section.key,
+        name: section.name,
+        standardClass: section.standardClass,
+        subjects: section.subjects,
+      })),
     random,
     papers: tests,
     id,
