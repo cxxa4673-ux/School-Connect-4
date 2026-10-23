@@ -22,11 +22,22 @@ const ICON: Record<DemoLens, React.ElementType> = {
  * Rendered in the app shell (not the sidebar) so it appears on phones too.
  */
 export const DemoLensBar: React.FC = () => {
-  const { demo, switchDemoLens, exitDemoLens, removeDemoSchool } = useApp();
+  const { demo, currentUser, switchDemoLens, exitDemoLens, removeDemoSchool } = useApp();
   // No provider state (or no demo) ⇒ nothing to announce.
   if (!demo?.activeLens) return null;
 
   const schoolName = demo.dataset?.schoolName || 'Demo school';
+  /**
+   * WHO you are inside the demo.
+   *
+   * "Demo" alone was not enough: a visitor who opened the Student or Parent lens
+   * saw a learner workspace with the persona's name, ID and target exam and read
+   * it as *their own account* — the one thing the demo must never look like. The
+   * strip now names the fake persona and says, in the same line, that the real
+   * account is untouched.
+   */
+  const personaName = String(currentUser?.name || '').trim();
+  const personaRole = (demo.activeLens === 'admin' ? 'Principal' : DEMO_LENS_LABEL[demo.activeLens]).trim();
 
   return (
     <div className="sticky top-0 z-40 border-b border-violet-400/30 bg-violet-950/95 px-3 py-1.5 text-violet-50 backdrop-blur">
@@ -35,7 +46,17 @@ export const DemoLensBar: React.FC = () => {
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-violet-300" aria-hidden="true" />
           Demo
         </span>
-        <span className="hidden truncate text-xs text-violet-100/80 sm:inline">{schoolName}</span>
+        <span className="hidden truncate text-xs text-violet-100/80 md:inline">{schoolName}</span>
+        {personaName && (
+          <>
+            <span className="hidden shrink-0 text-xs text-violet-300/70 md:inline" aria-hidden="true">·</span>
+            <span className="truncate text-xs font-semibold text-violet-50" title="This is a generated persona, not your account">
+              {personaName}
+              <span className="font-normal text-violet-200/80"> ({personaRole})</span>
+            </span>
+          </>
+        )}
+        <span className="hidden shrink-0 text-xs text-violet-300/60 xl:inline">— your own account is untouched</span>
         <div className="ml-auto flex flex-wrap items-center gap-1" role="group" aria-label="Demo role">
           {DEMO_LENSES.map((lens) => {
             const Icon = ICON[lens];

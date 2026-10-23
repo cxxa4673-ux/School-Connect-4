@@ -8,6 +8,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
 import { primarySubject } from '../../lib/teacherSubject';
+import { ownSyllabusRecord, topicProgress } from '../../lib/syllabusProgress';
 import { isOwnerTeacher, hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS } from '../../lib/designations';
 import { Button } from '../ui/Button';
 import { DemoSchoolCard } from '../demo/DemoSchoolCard';
@@ -71,13 +72,26 @@ export const Sidebar: React.FC = () => {
     setIsSidebarOpen,
     setIsProfileModalOpen,
     syllabus,
+    studentSyllabusRecords,
     institution,
     marketplaceItems,
     channels,
     childDisplayName,
     childMirror,
     platformAdmin,
-    platformAdminPreview } = useApp();
+    platformAdminPreview,
+    demo } = useApp();
+  /**
+   * Inside a demo lens the rail must not offer the DEVELOPER role switcher.
+   *
+   * `switchRole` swaps in `INITIAL_PROFILES[role]` — the local mock profile, not
+   * the demo persona. Tapping it while wearing the demo's Student lens dropped
+   * the visitor out of the demo into a fake account that looked like “my main
+   * account”, which is exactly what happened in the walk-through. The demo strip
+   * at the top of the window carries the four personas; this control is only for
+   * a real local account previewing another role.
+   */
+  const inDemoLens = Boolean(demo?.activeLens);
 
   /**
    * Which nav groups the user folded away (audit #14). Seeded from the device so
@@ -133,9 +147,24 @@ export const Sidebar: React.FC = () => {
 
   // -- Real computed badge values (no hardcoded/misleading numbers) --
   // Syllabus completion % from the actual syllabus chapter/topic state.
-  const totalTopics = syllabus.reduce((acc, ch) => acc + ch.topics.length, 0);
-  const completedTopics = syllabus.reduce((acc, ch) => acc + ch.topics.filter((tp) => tp.completed).length, 0);
-  const syllabusPct = totalTopics > 0 ? Math.round((completedTopics / totalTopics) * 100) : 0;
+  /**
+   * The badge counts the LEARNER's own ticks, not the shared catalogue.
+   *
+   * `syllabus_chapters` is the published curriculum and every one of its topics
+   * ships `completed: false`; a student's ticks live on their own record. Reading
+   * the catalogue alone is why the demo student's rail said "Syllabus Tracker 0%"
+   * while their tracker showed 53% — the two numbers are computed from different
+   * rows and only one of them is the student's.
+   */
+  const ownRecord = ownSyllabusRecord(studentSyllabusRecords, currentUser);
+  // The record already carries THIS learner's chapters; the shared catalogue
+  // spans every published class (11 and 8), so counting it would dilute the
+  // student's own percentage with another class's untouched chapters.
+  const syllabusProgress = topicProgress(
+    ownRecord?.chapters?.length ? ownRecord.chapters : syllabus,
+  );
+  const totalTopics = syllabusProgress.total;
+  const syllabusPct = syllabusProgress.percent;
   const syllabusBadge = totalTopics > 0 ? `${syllabusPct}%` : undefined;
 
   // Marketplace earnings = sum of real item prices (parses the ₹ amount).
@@ -537,7 +566,7 @@ export const Sidebar: React.FC = () => {
           </Button>
 
           {/* Quick Role Switcher in Sidebar (Demo Mode only — hidden for real users) */}
-          {canSwitchRoles() && isDemoUser(currentUser) && (
+          {canSwitchRoles() && isDemoUser(currentUser) && !inDemoLens && (
             <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-700/60 space-y-1.5">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-xs font-bold text-slate-400 flex items-center gap-1">

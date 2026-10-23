@@ -263,6 +263,10 @@ Pinned by tests:
 4. **`demoLearnerLenses.test.tsx`** — student lens: non-zero syllabus, stock in
    the store, threads in chat, chapters with mind maps, PYQ coverage > 0. Parent
    lens: child by name, scorecards, report already on screen.
+5. **`demoLensChrome.test.tsx`** — the frame, not the data: the Student and
+   Parent rails keep their full navigation inside a demo lens, the strip names
+   the persona and promises the real account is untouched, and the learner's
+   syllabus badge reads their own record (never the 0% shared catalogue).
 
 Manual check: open each lens, then each tab — no screen may show a zero where a
 number is meant to be, and no screen may say "nothing yet" for a feature the
@@ -286,3 +290,4 @@ demo school obviously has.
 | `src/lib/__tests__/demoHeroTeacher.test.ts` | the teacher desk and the store seed |
 | `src/lib/__tests__/demoLensRegression.test.tsx` | all four lenses boot and render every screen without the error boundary |
 | `src/lib/__tests__/demoLearnerLenses.test.tsx` | student + parent screens have real rows |
+| `src/lib/__tests__/demoLensChrome.test.tsx` | the demo strip + the learner sidebar inside a lens |

@@ -81,6 +81,88 @@ export const DemoSchoolCard: React.FC = () => {
     setNote(result.ok ? 'Demo school removed. Your own account is untouched.' : result.message || '');
   };
 
+  /**
+   * INSIDE A LENS the card collapses.
+   *
+   * The sidebar is a flex column: the nav is the scrollable part and this card
+   * lives in the fixed footer. With the full card (a stack of four full-width
+   * role rows + Exit/Remove ≈ 230px) plus the legal row, a parent's footer grew
+   * to ~430px — on a 700px-tall window that left the NAV about 150px, so a
+   * student or parent opening the demo saw the "Navigation Menu" heading and
+   * then the footer: no links, nowhere to go. The teacher and principal desks
+   * have their own rail, which is why only the learner lenses looked broken.
+   *
+   * The compact card keeps every control — the same four lenses, the same
+   * Exit/Remove, the same counts — as a four-up icon grid instead of four rows.
+   */
+  const compact = Boolean(demo.dataset && active);
+  const shortLabel: Record<DemoLens, string> = {
+    admin: 'Office',
+    teacher: 'Teacher',
+    student: 'Student',
+    parent: 'Parent',
+  };
+
+  if (compact) {
+    return (
+      <section
+        aria-label="Demo school"
+        className="mt-2 rounded-lg border border-violet-400/25 bg-violet-500/5 p-2"
+      >
+        <div className="flex items-center gap-2">
+          <span className="rounded-md bg-violet-500/15 p-1 text-violet-300" aria-hidden="true">
+            <Building2 className="h-3.5 w-3.5" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-xs font-semibold text-violet-100">Demo school</p>
+            <p className="truncate text-xs text-slate-400">{demo.dataset?.schoolName}</p>
+          </div>
+        </div>
+
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          <Stat label="students" value={demo.dataset?.counts.students} />
+          <Stat label="staff" value={demo.dataset?.counts.staff} />
+          <Stat label="sections" value={demo.dataset?.counts.sections} />
+        </div>
+
+        <div className="mt-1.5 grid grid-cols-4 gap-1" role="group" aria-label="Demo role">
+          {DEMO_LENSES.map((lens) => {
+            const Icon = LENS_ICON[lens];
+            const isActive = active === lens;
+            return (
+              <Button
+                key={lens}
+                variant={isActive ? 'primary' : 'ghost'}
+                fullWidth
+                onClick={() => void switchDemoLens(lens)}
+                aria-pressed={isActive}
+                title={LENS_HINT[lens]}
+                disabled={loading}
+              >
+                <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                <span className="text-xs">{shortLabel[lens]}</span>
+              </Button>
+            );
+          })}
+        </div>
+
+        <div className="mt-1.5 flex gap-1.5">
+          <Button variant="secondary" fullWidth onClick={exitDemoLens} disabled={loading}>
+            <LogOut className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+            <span className="truncate">Exit</span>
+          </Button>
+          <Button variant="danger" fullWidth onClick={() => void onRemove()} disabled={loading}>
+            {loading ? <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" /> : <Trash2 className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />}
+            <span className="truncate">Remove</span>
+          </Button>
+        </div>
+        <p aria-live="polite" className="mt-1 text-xs leading-snug text-slate-400">
+          {note || demo.error || ''}
+        </p>
+      </section>
+    );
+  }
+
   return (
     <section
       aria-label="Demo school"
