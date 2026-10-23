@@ -30,6 +30,10 @@ describe('desk layout regressions', () => {
     expect(board).toContain('repeat(5, minmax(0, 1fr))');
     expect(board).not.toContain('minmax(206px');
     expect(board).toContain('overflow: visible');
+    // A narrower page slot WRAPS the week instead of hiding Friday behind a
+    // sideways scroll, so the rule has to survive as a container query.
+    expect(css).toContain('container-type: inline-size');
+    expect(css).toMatch(/@container \(max-width: 999px\) \{\s*\.gb-portal \.board \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\); \}/);
   });
 
   it('bounds the assessment breakdown instead of stretching the row', () => {
