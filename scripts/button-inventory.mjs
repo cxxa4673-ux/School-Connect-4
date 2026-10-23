@@ -100,6 +100,12 @@ const TEMPLATE_BUTTON_CLASSES = [
   'tt-cell-edit',
   'tt-day-btn',
   'sidebar-close',
+  // The Registrar pack's own hit targets: a class tile filters the roster, and
+  // an empty timetable cell IS the "add a lesson" button.
+  'grade-tile',
+  'tt-free',
+  'tt-lesson',
+  'seg-opt',
 ];
 
 const SHARED_BUTTON_HOSTS = new Set([

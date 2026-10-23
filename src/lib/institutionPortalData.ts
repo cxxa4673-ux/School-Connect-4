@@ -282,7 +282,18 @@ export function buildRoster(
       batchName: String(row?.batchName || batchNames.get(batchId) || 'Unassigned'),
       // The batch already knows its standard; a profile only refines it.
       classLevel: String(profile?.standardClass || batchClasses.get(batchId) || ''),
-      guardian: parentsByChild.get(key) || '',
+      /**
+       * The guardian is the linked parent account when there is one, and the
+       * name the enrolment recorded otherwise.
+       *
+       * `EnrolledStudent` carries `guardianName` (the demo school fills it for
+       * all 195 children, and the enrol form collects it). Reading only linked
+       * parent PROFILES left the column empty for every child except the one
+       * deep-data demo family — a roster of "—" under "Primary guardian".
+       */
+      guardian:
+        parentsByChild.get(key) ||
+        String((row as EnrolledStudent & { guardianName?: string })?.guardianName || ''),
       avatar: profile?.avatar || undefined,
       attendancePct: studentAttendancePct(records, studentId),
     };

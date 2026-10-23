@@ -368,6 +368,11 @@ export interface EnrolledStudent {
   batchId: string;
   batchName?: string;
   enrolledAt: string; // ISO timestamp
+  /** Who signs for the child. Used when no parent account is linked yet. */
+  guardianName?: string;
+  /** Roll number inside the batch, when the school assigned one. */
+  rollNo?: string;
+  avatar?: string;
 }
 
 export interface Batch {

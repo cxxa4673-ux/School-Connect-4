@@ -7,6 +7,7 @@
  * comes from the signed-in profile, not from the browser.
  */
 import { authorizedFetch, authFailureMessage, explainAuthFailure } from './serverAuth';
+import { deleteDemoRow, isDemoId, readDemoTable, writeDemoTable } from '../lib/demoLocalStore';
 import type { TimetableSlot } from '../lib/institutionPortalData';
 
 export interface TimetableResult<T = undefined> {
@@ -65,10 +66,40 @@ async function request<T>(
   };
 }
 
+/**
+ * THE DEMO'S OWN GRID.
+ *
+ * The timetable had no demo branch at all, so in the demo school every cell was
+ * an empty "+ add" box and saving one failed with a network error — the one
+ * screen of the Registrar pack that never showed a lesson, even though
+ * `demoSchool.ts` seeds a full week of slots per batch. These three helpers are
+ * the same contract the API answers with, served from the local school.
+ */
+function demoSlots(batchId: string): TimetableSlot[] {
+  const rows = readDemoTable('institution_timetable_slots') || [];
+  return rows
+    .filter((row) => !batchId || String(row.batch_id || '') === batchId)
+    .map((row) => ({
+      id: String(row.id),
+      batchId: String(row.batch_id || ''),
+      dayOfWeek: Number(row.day_of_week) || 1,
+      periodNo: Number(row.period_no) || 1,
+      subject: String(row.subject || ''),
+      teacherId: String(row.teacher_id || ''),
+      teacherName: String(row.teacher_name || ''),
+      room: String(row.room || ''),
+      startTime: row.start_time ? String(row.start_time) : null,
+      endTime: row.end_time ? String(row.end_time) : null,
+    }));
+}
+
 export async function fetchTimetable(
   batchId: string,
   profile?: Profile,
 ): Promise<TimetableResult<TimetableSlot[]>> {
+  if (isDemoId(String(profile?.id || ''))) {
+    return { ok: true, message: 'Loaded.', data: demoSlots(batchId) };
+  }
   const query = batchId ? `?batchId=${encodeURIComponent(batchId)}` : '';
   const result = await request<{ slots?: TimetableSlot[] }>(
     `/api/institution/timetable${query}`,
@@ -84,6 +115,26 @@ export async function saveTimetableSlot(
   slot: Omit<TimetableSlot, 'id'> & { id?: string },
   profile?: Profile,
 ): Promise<TimetableResult<TimetableSlot>> {
+  if (isDemoId(String(profile?.id || ''))) {
+    // One row per (batch, day, period) — the same key the API upserts on, so a
+    // second save replaces the cell instead of stacking two lessons in it.
+    const id = slot.id || `demo_slot_${slot.batchId}_${slot.dayOfWeek}_${slot.periodNo}`;
+    writeDemoTable('institution_timetable_slots', [
+      {
+        id,
+        batch_id: slot.batchId,
+        day_of_week: slot.dayOfWeek,
+        period_no: slot.periodNo,
+        subject: slot.subject,
+        teacher_id: slot.teacherId,
+        teacher_name: slot.teacherName,
+        room: slot.room,
+        start_time: slot.startTime || null,
+        end_time: slot.endTime || null,
+      },
+    ]);
+    return { ok: true, message: 'Slot saved.', data: { ...slot, id } as TimetableSlot };
+  }
   const result = await request<{ slot?: TimetableSlot }>('/api/institution/timetable', 'PUT', slot, profile);
   if (!result.ok) return result as TimetableResult<TimetableSlot>;
   return { ok: true, message: 'Slot saved.', data: result.data?.slot };
@@ -93,5 +144,9 @@ export async function deleteTimetableSlot(
   slotId: string,
   profile?: Profile,
 ): Promise<TimetableResult> {
+  if (isDemoId(String(profile?.id || ''))) {
+    deleteDemoRow('institution_timetable_slots', slotId);
+    return { ok: true, message: 'Slot cleared.' };
+  }
   return request(`/api/institution/timetable/${encodeURIComponent(slotId)}`, 'DELETE', undefined, profile);
 }

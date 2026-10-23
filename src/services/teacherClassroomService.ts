@@ -119,9 +119,27 @@ export function demoTeacherClassroom(profile?: Profile): ServerClassroom | null 
   // server stores), so match either that or the profile id — never only one,
   // or a persona without a code would open an empty portal.
   const mine = new Set([String(profile?.schoolConnectId || ''), id].filter(Boolean));
-  const batches = new Set<string>();
+  /**
+   * THE OFFICE READS THE WHOLE CAMPUS.
+   *
+   * `/api/teacher/classroom` serves an `institution_admin` every row on campus
+   * (`campusWide` in src/server/teacherClassroom.ts) — a principal does not
+   * teach a batch, so filtering by their own id returned NOTHING. The demo
+   * followed the teacher rule for every persona, so the Principal lens opened a
+   * campus console with "No register recorded yet" on every attendance screen
+   * while 2,925 register rows sat in the demo school. The office's own screens
+   * are built on this payload, so the whole console looked empty.
+   */
+  const campusWide = String(profile?.role || '') === 'institution_admin';
+  const matches = (row: Record<string, unknown>, column: string) =>
+    campusWide || mine.has(String(row[column] || ''));
+  const school = (readDemoTable('institution_profile') || [])[0];
+  const schoolBatches = ((school?.batches as Array<Record<string, unknown>>) || []).map((batch) =>
+    String(batch.id),
+  );
+  const batches = new Set<string>(campusWide ? schoolBatches : []);
   const attendance = (readDemoTable('teacher_attendance') || [])
-    .filter((row) => mine.has(String(row.teacher_id || '')))
+    .filter((row) => matches(row, 'teacher_id'))
     .map((row) => {
       batches.add(String(row.batch_id));
       return {
@@ -132,7 +150,7 @@ export function demoTeacherClassroom(profile?: Profile): ServerClassroom | null 
       };
     });
   const assignments = (readDemoTable('teacher_assignments') || [])
-    .filter((row) => mine.has(String(row.teacher_id || '')))
+    .filter((row) => matches(row, 'teacher_id'))
     .map((row) => {
       batches.add(String(row.batch_id));
       return {

@@ -9,28 +9,59 @@ import {
   type TimetableSlot,
 } from '../../lib/institutionPortalData';
 import { deleteTimetableSlot, fetchTimetable, saveTimetableSlot } from '../../services/timetableService';
+import { dateInAppZone } from '../../lib/appDate';
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel } from './InstitutionUi';
 
 const DAYS = [
-  { value: 1, label: 'Mon' },
-  { value: 2, label: 'Tue' },
-  { value: 3, label: 'Wed' },
-  { value: 4, label: 'Thu' },
-  { value: 5, label: 'Fri' },
-  { value: 6, label: 'Sat' },
+  { value: 1, label: 'Monday', short: 'Mon' },
+  { value: 2, label: 'Tuesday', short: 'Tue' },
+  { value: 3, label: 'Wednesday', short: 'Wed' },
+  { value: 4, label: 'Thursday', short: 'Thu' },
+  { value: 5, label: 'Friday', short: 'Fri' },
+  { value: 6, label: 'Saturday', short: 'Sat' },
 ];
 
-const PERIODS = Array.from({ length: 8 }).map((_, index) => {
-  const startHour = 8 + (index > 0 ? Math.floor((index * 50) / 60) : 0);
-  const startMinute = index === 0 ? 50 : (index * 50) % 60;
-  const endTotal = startHour * 60 + startMinute + 45;
-  const fmt = (total: number) => `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
-  return {
-    no: index + 1,
-    start: fmt(startHour * 60 + startMinute),
-    end: fmt(endTotal),
-  };
-});
+const PERIOD_MINUTES = 45;
+const DAY_START_MINUTES = 8 * 60;
+
+const clock = (total: number): string =>
+  `${String(Math.floor(total / 60)).padStart(2, '0')}:${String(total % 60).padStart(2, '0')}`;
+
+/**
+ * The period slots, with their real times.
+ *
+ * The old table built its own times with `8 + floor(index*50/60)` and produced
+ * the same `08:50–09:35` for period 1 AND period 2 — arithmetic, not a
+ * timetable. Times now come from the saved slots (the demo school seeds them)
+ * and fall back to a plain 45-minute grid from 08:00.
+ */
+const periodRows = (slots: TimetableSlot[]) => {
+  const highest = Math.max(6, ...slots.map((slot) => Number(slot.periodNo) || 0));
+  return Array.from({ length: highest }, (_, index) => {
+    const no = index + 1;
+    const onGrid = slots.filter((slot) => Number(slot.periodNo) === no && slot.startTime);
+    const start = onGrid.length ? String(onGrid[0].startTime) : clock(DAY_START_MINUTES + index * PERIOD_MINUTES);
+    const end = onGrid.length && onGrid[0].endTime ? String(onGrid[0].endTime) : clock(DAY_START_MINUTES + (index + 1) * PERIOD_MINUTES);
+    return { no, start, end };
+  });
+};
+
+/** Subject → the template's colour token (`.subj-ma`, `.subj-en`, …). */
+const SUBJECT_CLASS: Array<[RegExp, string]> = [
+  [/math/i, 'subj-ma'],
+  [/english/i, 'subj-en'],
+  [/science|physics|chemistry|biology/i, 'subj-sc'],
+  [/french/i, 'subj-fr'],
+  [/hindi/i, 'subj-hi'],
+  [/geograph/i, 'subj-ge'],
+  [/phys(ical)?\s*ed|sport|games/i, 'subj-pe'],
+  [/art/i, 'subj-ar'],
+  [/music/i, 'subj-mu'],
+  [/comput|information tech|\bIT\b/i, 'subj-cs'],
+];
+
+const subjectClass = (subject: string): string =>
+  SUBJECT_CLASS.find(([pattern]) => pattern.test(subject))?.[1] || 'subj-cs';
 
 interface DraftSlot {
   dayOfWeek: number;
@@ -48,6 +79,9 @@ interface DraftSlot {
  * slot replaces the cell's content, and the same (day, period) can never hold
  * two rows because the API upserts on that key.
  *
+ * Layout is the Registrar pack's Timetable screen: a coloured lesson card per
+ * cell with the subject, the teacher and the room; a homeroom band across the
+ * top; recess and lunch bands between the periods; today's column marked.
  * Editing is a campus-admin right (C6); everyone else reads the grid. That is
  * the same split the register uses — staff data, one writer, many readers.
  */
@@ -92,6 +126,35 @@ const InstitutionTimetable: React.FC = () => {
 
   const activeBatch = batches.find((batch) => String(batch.id) === batchId);
   const load_ = useMemo(() => teacherPeriodLoad(slots), [slots]);
+  const periods = useMemo(() => periodRows(slots), [slots]);
+
+  const todayIndex = useMemo(() => {
+    const day = new Date(`${dateInAppZone()}T00:00:00`).getDay();
+    return day === 0 ? -1 : day - 1; // Monday = 0 … Saturday = 5, Sunday = none
+  }, []);
+
+  const subjects = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const slot of slots) {
+      const subject = String(slot.subject || '').trim();
+      if (!subject) continue;
+      counts.set(subject, (counts.get(subject) || 0) + 1);
+    }
+    return [...counts.entries()].sort((a, b) => b[1] - a[1]);
+  }, [slots]);
+
+  const team = useMemo(() => {
+    const byTeacher = new Map<string, { name: string; subjects: Set<string> }>();
+    for (const slot of slots) {
+      const key = String(slot.teacherId || slot.teacherName || '').trim();
+      if (!key) continue;
+      const entry = byTeacher.get(key) || { name: String(slot.teacherName || ''), subjects: new Set<string>() };
+      if (slot.teacherName) entry.name = String(slot.teacherName);
+      if (slot.subject) entry.subjects.add(String(slot.subject));
+      byTeacher.set(key, entry);
+    }
+    return [...byTeacher.values()].sort((a, b) => a.name.localeCompare(b.name));
+  }, [slots]);
 
   const openCell = (dayOfWeek: number, periodNo: number) => {
     if (!canEdit) return;
@@ -110,7 +173,7 @@ const InstitutionTimetable: React.FC = () => {
     event.preventDefault();
     if (!draft || !batchId) return;
     setSaving(true);
-    const period = PERIODS.find((row) => row.no === draft.periodNo);
+    const period = periods.find((row) => row.no === draft.periodNo);
     const result = await saveTimetableSlot(
       {
         batchId,
@@ -154,32 +217,8 @@ const InstitutionTimetable: React.FC = () => {
       <InstitutionPageHead
         eyebrow="Campus · Academics"
         title="Timetable"
-        sub="One week per batch — periods down the side, days across."
+        sub="One week per batch — periods down the side, days across. Today's column is marked."
       />
-
-      <div className="inst-toolbar">
-        <div>
-          <label className="form-label" htmlFor="tt-batch">
-            Batch
-          </label>
-          <select
-            id="tt-batch"
-            className="form-select"
-            value={batchId}
-            onChange={(event) => setBatchId(event.target.value)}
-            disabled={batches.length === 0}
-          >
-            {batches.length === 0 ? <option value="">No batches yet</option> : null}
-            {batches.map((batch) => (
-              <option key={batch.id} value={batch.id}>
-                {batch.name}
-              </option>
-            ))}
-          </select>
-        </div>
-        {activeBatch?.schedule ? <span className="inst-tag-soft">{activeBatch.schedule}</span> : null}
-        {!canEdit ? <span className="inst-tag-soft">Read-only</span> : null}
-      </div>
 
       {notice ? (
         <div className="notice notice-ok" role="status">
@@ -210,51 +249,123 @@ const InstitutionTimetable: React.FC = () => {
           />
         </Panel>
       ) : (
-        <div className="inst-split">
+        <div className="inst-split" style={{ alignItems: 'start' }}>
           <Panel
             title={`Week · ${activeBatch?.name || ''}`}
             id="inst-tt-title"
-            sub="Click a period to set the subject, teacher and room."
+            sub={canEdit ? 'Click a period to set the subject, teacher and room.' : 'Read-only — a campus admin edits the grid.'}
             flush
+            tools={
+              <div className="tt-controls" style={{ padding: 0 }}>
+                <div className="filter-field" style={{ maxWidth: 200 }}>
+                  <label className="form-label" htmlFor="tt-batch">
+                    Class
+                  </label>
+                  <select
+                    id="tt-batch"
+                    className="form-select form-select-sm"
+                    value={batchId}
+                    onChange={(event) => setBatchId(event.target.value)}
+                  >
+                    {batches.map((batch) => (
+                      <option key={batch.id} value={batch.id}>
+                        {batch.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+            }
           >
+            {subjects.length ? (
+              <ul className="tt-legend" style={{ padding: '12px 20px 0' }}>
+                {subjects.map(([subject]) => (
+                  <li key={subject}>
+                    <span className={`subj-dot ${subjectClass(subject)}`} aria-hidden="true" />
+                    {subject}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
+
             {loading ? (
               <div style={{ padding: 16 }}>
                 <LoadingRows rows={5} />
               </div>
             ) : (
-              <div className="table-scroll">
-                <table className="table-data table-compact inst-timetable">
+              <div className="tt-frame overflow-x-auto">
+                <table className="tt-table">
                   <caption className="visually-hidden">Weekly timetable for {activeBatch?.name}</caption>
                   <thead>
                     <tr>
-                      <th scope="col">Period</th>
-                      {DAYS.map((day) => (
-                        <th key={day.value} scope="col">
-                          {day.label}
+                      <th scope="col" className="tt-corner">
+                        <span className="visually-hidden">Period</span>
+                      </th>
+                      {DAYS.map((day, index) => (
+                        <th key={day.value} scope="col" className={index === todayIndex ? 'is-today' : undefined}>
+                          {day.short}
+                          {index === todayIndex ? <span className="tt-today">Today</span> : null}
                         </th>
                       ))}
                     </tr>
                   </thead>
                   <tbody>
-                    {PERIODS.map((period) => (
-                      <tr key={period.no}>
-                        <th scope="row">
-                          <span className="tt-period">
-                            {period.no}
-                            <span className="person-meta">
+                    <tr className="tt-homeroom">
+                      <th scope="row">
+                        <span className="tt-period">Homeroom</span>
+                        <span className="tt-time">07:45–08:00</span>
+                      </th>
+                      <td colSpan={DAYS.length}>
+                        Registration with {activeBatch?.teacherName || 'the homeroom teacher'} ·{' '}
+                        {activeBatch?.schedule || activeBatch?.name || 'class'}
+                      </td>
+                    </tr>
+                    {periods.map((period, index) => (
+                      <React.Fragment key={period.no}>
+                        {index === 2 ? (
+                          <tr className="tt-break">
+                            <td colSpan={DAYS.length + 1}>Recess · 10:30–10:45</td>
+                          </tr>
+                        ) : null}
+                        {index === 4 ? (
+                          <tr className="tt-break">
+                            <td colSpan={DAYS.length + 1}>Lunch · 12:15–12:45</td>
+                          </tr>
+                        ) : null}
+                        <tr>
+                          <th scope="row">
+                            <span className="tt-period">Period {period.no}</span>
+                            <span className="tt-time">
                               {period.start}–{period.end}
                             </span>
-                          </span>
-                        </th>
-                        {DAYS.map((day) => {
-                          const slot = slotAt(slots, day.value, period.no);
-                          return (
-                            <td key={`${day.value}-${period.no}`}>
-                              {slot ? (
-                                <span className="tt-slot">
-                                  <strong>{slot.subject || 'Lesson'}</strong>
-                                  <span>{slot.teacherName || teacherNameFor(slot.teacherId) || 'Unassigned'}</span>
-                                  {slot.room ? <span>Room {slot.room}</span> : null}
+                          </th>
+                          {DAYS.map((day, dayIndex) => {
+                            const slot = slotAt(slots, day.value, period.no);
+                            const today = dayIndex === todayIndex ? ' is-today' : '';
+                            if (!slot) {
+                              return (
+                                <td key={`${day.value}-${period.no}`} className={`tt-cell d-${dayIndex}${today}`}>
+                                  <button
+                                    type="button"
+                                    className="tt-free"
+                                    onClick={() => openCell(day.value, period.no)}
+                                    disabled={!canEdit}
+                                    aria-label={`Set ${day.label} period ${period.no}`}
+                                  >
+                                    {canEdit ? '+ add' : 'Free'}
+                                  </button>
+                                </td>
+                              );
+                            }
+                            const subject = slot.subject || 'Lesson';
+                            return (
+                              <td key={`${day.value}-${period.no}`} className={`tt-cell d-${dayIndex}${today}`}>
+                                <div className={`tt-lesson ${subjectClass(subject)}`}>
+                                  <span className="tt-subject">{subject}</span>
+                                  <span className="tt-who">
+                                    {slot.teacherName || teacherNameFor(slot.teacherId) || 'Unassigned'}
+                                  </span>
+                                  {slot.room ? <span className="tt-room">Room {slot.room}</span> : null}
                                   {canEdit ? (
                                     <span style={{ display: 'flex', gap: 4, marginTop: 2 }}>
                                       <button
@@ -275,22 +386,12 @@ const InstitutionTimetable: React.FC = () => {
                                       </button>
                                     </span>
                                   ) : null}
-                                </span>
-                              ) : (
-                                <button
-                                  type="button"
-                                  className="tt-cell-edit num-muted"
-                                  onClick={() => openCell(day.value, period.no)}
-                                  disabled={!canEdit}
-                                  aria-label={`Set ${day.label} period ${period.no}`}
-                                >
-                                  {canEdit ? '+ add' : '—'}
-                                </button>
-                              )}
-                            </td>
-                          );
-                        })}
-                      </tr>
+                                </div>
+                              </td>
+                            );
+                          })}
+                        </tr>
+                      </React.Fragment>
                     ))}
                   </tbody>
                 </table>
@@ -298,23 +399,68 @@ const InstitutionTimetable: React.FC = () => {
             )}
           </Panel>
 
-          <Panel title="Teaching load" id="inst-tt-load-title" sub="Periods per teacher this week">
-            {load_.length === 0 ? (
-              <EmptyState icon={CalendarDays} title="Nothing scheduled" text="Assign a period and the load appears here." />
-            ) : (
-              <ul className="inst-stack" style={{ gap: 8 }}>
-                {load_.map((row) => (
-                  <li key={row.teacherId} style={{ display: 'flex', justifyContent: 'space-between', gap: 12 }}>
-                    <span>
-                      <span className="person-name">{teacherNameFor(row.teacherId) || row.teacherId}</span>
-                      <span className="person-meta">{row.subjects.join(', ')}</span>
-                    </span>
-                    <span className="badge badge-soft">{row.periods} periods</span>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </Panel>
+          <div className="inst-stack">
+            <Panel title="Periods per week" id="inst-tt-load-title" sub="How the week is shared out">
+              {subjects.length === 0 ? (
+                <EmptyState icon={CalendarDays} title="Nothing scheduled" text="Assign a period and the load appears here." />
+              ) : (
+                <ul className="bar-list">
+                  {subjects.map(([subject, count]) => (
+                    <li key={subject}>
+                      <span className="bar-label">
+                        <span className={`subj-dot ${subjectClass(subject)}`} aria-hidden="true" /> {subject}
+                      </span>
+                      <span
+                        className={`meter meter-subj ${subjectClass(subject)}`}
+                        aria-hidden="true"
+                      >
+                        <span style={{ width: `${Math.round((count / Math.max(1, subjects[0][1])) * 100)}%` }} />
+                      </span>
+                      <span className="bar-value">{count}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+
+            <Panel title="Teaching team" id="inst-tt-team-title" sub={`${team.length} teachers on this grid`}>
+              {team.length === 0 ? (
+                <EmptyState icon={CalendarDays} title="No lessons assigned" text="Pick a teacher in a period and they appear here." />
+              ) : (
+                <ul className="team-list">
+                  {team.map((entry) => (
+                    <li key={entry.name}>
+                      <span className={`subj-dot ${subjectClass([...entry.subjects][0] || '')}`} aria-hidden="true" />
+                      <span className="team-subject">{[...entry.subjects].join(', ')}</span>
+                      <span className="person-name">{entry.name}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+
+            <Panel title="Teaching load" id="inst-tt-teacher-load-title" sub="Periods per teacher this week">
+              {load_.length === 0 ? (
+                <EmptyState icon={CalendarDays} title="Nothing scheduled" text="Assign a period and the load appears here." />
+              ) : (
+                <ul className="bar-list">
+                  {load_.slice(0, 8).map((row) => (
+                    <li key={row.teacherId}>
+                      <span className="bar-label">{teacherNameFor(row.teacherId) || row.teacherId}</span>
+                      <span className="meter" aria-hidden="true">
+                        <span
+                          style={{
+                            width: `${Math.round((row.periods / Math.max(1, ...load_.map((entry) => entry.periods))) * 100)}%`,
+                          }}
+                        />
+                      </span>
+                      <span className="bar-value">{row.periods}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </Panel>
+          </div>
         </div>
       )}
 
@@ -323,9 +469,12 @@ const InstitutionTimetable: React.FC = () => {
           <div className="modal-dialog modal-dialog-centered">
             <form className="modal-content" onSubmit={save}>
               <div className="modal-header">
-                <h2 className="modal-title" id="inst-slot-title">
-                  {DAYS.find((day) => day.value === draft.dayOfWeek)?.label} · period {draft.periodNo}
-                </h2>
+                <div>
+                  <h2 className="modal-title" id="inst-slot-title">
+                    {DAYS.find((day) => day.value === draft.dayOfWeek)?.label} · period {draft.periodNo}
+                  </h2>
+                  <p className="modal-sub">Changes apply to this batch’s week only.</p>
+                </div>
                 <button type="button" className="icon-btn" onClick={() => setDraft(null)} aria-label="Close">
                   <X aria-hidden="true" />
                 </button>
