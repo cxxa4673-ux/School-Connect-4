@@ -137,13 +137,14 @@ Two tracks decide what a learner sees:
 
 ---
 
-## Demo school (v2.1.6)
+## Demo school (v2.1.9)
 
 There is **no public demo login** — every visitor signs in with a real account. But an account that the operator allowed (see below) gets one extra card in the sidebar: **Demo school → Load demo school**.
 
-- The school is **built in the browser** by `src/lib/demoSchool.ts` + `src/lib/demoLocalStore.ts` — ~13 ms, 349 profiles (195 students, 13 sections across classes 6–12, 24 staff, 130 parents), register, timetable, assignments, submissions, marks, tests, attempts, chat and an audit trail.
+- The school is **built in the browser** by `src/lib/demoSchool.ts` + `src/lib/demoLocalStore.ts` — ~15 ms, 349 profiles (195 students, 13 sections across classes 6–12, 24 staff, 130 parents), register, timetable, 58 assignments, 600 submissions, 726 marks, 15 chat channels, a 180-question bank and an audit trail.
 - It **never writes to Supabase**. Reads answer from the in-browser table map, writes (attendance, submissions, chat, audit) stay in the sandbox, and **Remove** clears it instantly.
-- Four lenses — **Principal (office) · Teacher · Student · Parent** — so every screen can be demonstrated without touching real data. The two learner lenses are as full as the staff ones: scorecards, syllabus ticks, bookmarks, daily goals, flashcards, study sessions, friends, groups, the forum, the book store, chapter mind maps, a 90-question PYQ bank and chat threads for both the student and the parent. Exact counts live in [`docs/DEMO_SCHOOL_DATASET.md`](docs/DEMO_SCHOOL_DATASET.md).
+- Four lenses — **Principal (office) · Teacher · Student · Parent** — so every screen can be demonstrated without touching real data. Exact counts live in [`docs/DEMO_SCHOOL_DATASET.md`](docs/DEMO_SCHOOL_DATASET.md).
+- **Depth is spent on the personas a lens can open**, not on the other 193 students: the Student persona has 24 scorecards (each with all five subjects, in different marks — never a perfect 100% row), 41 chapters with ticks, 60 goals, 60 flashcards, 90 study sessions, 24 bookmarks, 180 PYQs, 8 forum threads with 16 replies, 4 study groups, 120 library files and 6 store orders. The Parent has **two children** (11-A and 8-A) with a switch control and both report cards. The Teacher owns **three batches** (11-A, 11-B, 12-A), 18 assignments, a four-week planner, a week of register, 6 doubt threads and a seller panel with 6 orders, 4 reviews and a payout. Classmates beyond the two hero children keep roster rows and two scorecards each — enough for class averages, with no study history nobody can open.
 - The **Institute Directory** also works offline in the demo: 4 demo listings (the demo school plus three coachings) with both verified and self-listed badges, so search, filters, the profile page and a Join Request can all be tried.
 - Access is still the server’s decision: `DEMO_ACCESS_EMAILS`, a row in `demo_access_grants` (added through `/api/platform-admin/demo-access`), or a platform admin (always allowed). The last “yes” is remembered per account, so a dead backend cannot hide a demo that works offline.
 - Rows written by **older** versions are removed with [`supabase/DELETE_DEMO_DATA.sql`](supabase/DELETE_DEMO_DATA.sql) (Supabase → SQL Editor → paste → Run). It is guarded, re-runnable, and prints a proof table. `npm run check:demo-purge` proves it on a real PostgreSQL engine.
@@ -459,7 +460,7 @@ Details and the rollback commands: [`docs/VERSIONING.md`](docs/VERSIONING.md).
 | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | How the pieces fit |
 | [docs/LIBRARY_AND_STORE.md](docs/LIBRARY_AND_STORE.md) | Library → Book Store → Study (ek hi base) |
 | [docs/INSTITUTE_DISCOVERY.md](docs/INSTITUTE_DISCOVERY.md) | Public directory, join requests, reviews |
-| [docs/DEMO_SCHOOL_PLAN.md](docs/DEMO_SCHOOL_PLAN.md) · [docs/DEMO_SCHOOL_DATASET.md](docs/DEMO_SCHOOL_DATASET.md) | The demo school, and what is inside it |
+| [docs/DEMO_HERO_PERSONA_PLAN.md](docs/DEMO_HERO_PERSONA_PLAN.md) · [docs/DEMO_SCHOOL_PLAN.md](docs/DEMO_SCHOOL_PLAN.md) · [docs/DEMO_SCHOOL_DATASET.md](docs/DEMO_SCHOOL_DATASET.md) | The demo school — the hero-persona plan, the build plan, and exactly what is inside it |
 | [docs/TEACHER_PORTAL_GRADEBOOK.md](docs/TEACHER_PORTAL_GRADEBOOK.md) | Faculty desk design + tabs |
 | [docs/CBT_STUDIO_PLAN.md](docs/CBT_STUDIO_PLAN.md) | One exam pipeline for teacher/student/institution |
 | [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) | Env vars, deploy targets, what breaks when something is missing |
