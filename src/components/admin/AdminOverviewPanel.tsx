@@ -2,6 +2,7 @@ import React from 'react';
 import {
   Activity,
   ArrowUpRight,
+  BadgeIndianRupee,
   BookOpen,
   Building2,
   ClipboardList,
@@ -347,7 +348,8 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
           </div>
           <span className="text-xs text-slate-500">Connected tools only—no demo records</span>
         </div>
-        <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-5">
+          <QuickAction icon={<BadgeIndianRupee className="h-4 w-4" />} title="Plans & monetization" detail="Independent & school pricing" onClick={() => onNavigate('plans')} />
           <QuickAction icon={<Building2 className="h-4 w-4" />} title="Review institutes" detail="Public directory requests" onClick={() => onNavigate('approvals')} />
           <QuickAction icon={<GraduationCap className="h-4 w-4" />} title="Edit curriculum" detail="Exams, classes, syllabus" onClick={() => onNavigate('curriculum')} />
           <QuickAction icon={<FileQuestion className="h-4 w-4" />} title="Manage questions" detail="PYQ and question bank" onClick={() => onNavigate('questions')} />

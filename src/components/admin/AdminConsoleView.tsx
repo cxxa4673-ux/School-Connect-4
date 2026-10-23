@@ -9,6 +9,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  BadgeIndianRupee,
   BarChart3,
   BellRing,
   BookMarked,
@@ -50,6 +51,7 @@ import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '..
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminCommercePanel } from './AdminCommercePanel';
+import { AdminMonetizationPanel } from './AdminMonetizationPanel';
 import { AdminUserDirectory } from './AdminUserDirectory';
 import { AdminReviewModerationPanel } from './AdminReviewModerationPanel';
 import { AdminAuditPanel } from './AdminAuditPanel';
@@ -72,7 +74,7 @@ type AdminModule =
   | 'users' | 'institutes' | 'family' | 'approvals'
   | 'curriculum' | 'questions' | 'tests' | 'library'
   | 'notifications'
-  | 'commerce' | 'safety' | 'audit'
+  | 'plans' | 'commerce' | 'safety' | 'audit'
   | 'analytics' | 'system';
 type PreviewModule = Extract<AdminModule, 'family'>;
 type Availability = 'connected' | 'preview' | 'server' | 'secure';
@@ -144,6 +146,7 @@ const MODULE_META: Record<AdminModule, ModuleMeta> = {
   tests: { id: 'tests', area: 'learning', label: 'Test studio', description: 'Compose official practice papers', icon: FlaskConical, availability: 'connected', color: 'text-fuchsia-300', tile: 'border-fuchsia-400/15 bg-fuchsia-400/[0.04]' },
   library: { id: 'library', area: 'learning', label: 'Study library', description: 'Publish verified notes and resources', icon: BookMarked, availability: 'connected', color: 'text-teal-300', tile: 'border-teal-400/15 bg-teal-400/[0.04]' },
   notifications: { id: 'notifications', area: 'communications', label: 'Notices & notifications', description: 'Send to everyone or one role; review history and retract active notices', icon: BellRing, availability: 'server', color: 'text-amber-300', tile: 'border-amber-400/20 bg-amber-400/[0.06]' },
+  plans: { id: 'plans', area: 'operations', label: 'Plans & monetization', description: 'Independent & school plans, 24-feature quotas, custom SC-INS builder, and usage X-ray', icon: BadgeIndianRupee, availability: 'connected', color: 'text-amber-300', tile: 'border-amber-400/15 bg-amber-400/[0.04]' },
   commerce: { id: 'commerce', area: 'operations', label: 'Store & payments', description: 'Orders, failures, refunds, support, and payouts', icon: CreditCard, availability: 'secure', color: 'text-emerald-300', tile: 'border-emerald-400/15 bg-emerald-400/[0.04]' },
   safety: { id: 'safety', area: 'operations', label: 'Review moderation', description: 'Moderate public institute reviews; report intake is not connected', icon: ShieldAlert, availability: 'secure', color: 'text-rose-300', tile: 'border-rose-400/15 bg-rose-400/[0.04]' },
   audit: { id: 'audit', area: 'operations', label: 'Action audit', description: 'Commerce, review, and notice events', icon: LockKeyhole, availability: 'secure', color: 'text-slate-300', tile: 'border-slate-600/60 bg-slate-800/30' },
@@ -155,7 +158,7 @@ const AREA_MODULES: Record<Exclude<AdminArea, 'overview'>, AdminModule[]> = {
   people: ['users', 'institutes', 'family', 'approvals'],
   learning: ['curriculum', 'questions', 'tests', 'library'],
   communications: ['notifications'],
-  operations: ['commerce', 'safety', 'audit'],
+  operations: ['plans', 'commerce', 'safety', 'audit'],
   insights: ['analytics', 'system'],
 };
 
@@ -449,6 +452,7 @@ export const AdminConsoleView: React.FC = () => {
     if (selected === 'library') return <AdminNotesPublisherPanel />;
     if (selected === 'users') return <AdminUserDirectory />;
     if (selected === 'notifications') return <AdminNotificationsPanel />;
+    if (selected === 'plans') return <AdminMonetizationPanel />;
     if (selected === 'commerce') return <AdminCommercePanel />;
     if (selected === 'safety') return <AdminReviewModerationPanel />;
     if (selected === 'audit') return <AdminAuditPanel />;

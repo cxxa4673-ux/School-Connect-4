@@ -62,6 +62,8 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_activeChannelId: 'last opened chat channel, cleared on sign-out',
   sc_currentExam: 'selected exam, cleared on sign-out',
   sc_legal_lang: 'which language (English/हिंदी) the legal pages were last read in — a device reading preference, no personal data',
+  sc_monetization_config_v3: 'platform pricing, school slabs, and 24-feature quota configuration cache — no personal data',
+  sc_global_pyq_ai_cache_v1: 'shared PYQ AI solution cache keyed by question id — no personal data',
 };
 
 /**
@@ -78,6 +80,7 @@ const PER_ACCOUNT: Record<string, string> = {
   sc_studyGroups: 'base for `sc_studyGroups_<uid>`',
   sc_tests: 'base for `sc_tests_<uid>`',
   sc_pomodoro_stats_u_123: 'fixture id used by a doc example',
+  sc_user_subscription_v3_: 'base for `sc_user_subscription_v3_<uid>`',
 };
 
 function sourceFiles(dir: string, out: string[] = []): string[] {

@@ -1,4 +1,5 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
+import { InstitutionSeatControlPanel } from '../institution/InstitutionSeatControlPanel';
 import React, { useState, useEffect, useMemo } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Users, Plus, CircleCheck as CheckCircle2, Star, Award, CircleAlert as AlertCircle, Settings, History, Building2, Search, Globe, ArrowRight, UserPlus, GraduationCap, ChartBar as BarChart3 } from 'lucide-react';
@@ -1636,6 +1637,7 @@ export const InstitutionDashboard: React.FC<InstitutionDashboardProps> = ({ init
       {activeTab === 'students' && (
         <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
           <AffiliationPanel />
+          <InstitutionSeatControlPanel />
           {rosterMsg && (
             <p role="status" className={`text-xs ${rosterMsg.ok ? 'text-emerald-300' : 'text-amber-300'}`}>
               {rosterMsg.text}
