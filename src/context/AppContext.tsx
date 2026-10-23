@@ -17,6 +17,7 @@ import {
   demoAppData,
   demoStoreLoaded,
   ensureDemoStore,
+  syncDemoAppData,
 } from '../lib/demoLocalStore';
 import { logger } from '../lib/logger';
 import { PreparationProvider } from './PreparationContext';
@@ -1177,6 +1178,45 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   /** Read by async callbacks that must not close over a stale lens. */
   const demoLensRef = useRef<DemoLens | null>(null);
   demoLensRef.current = demo.activeLens;
+  /**
+   * WHICH DEMO SCHOOL IS ALREADY ON SCREEN (by owner id).
+   *
+   * The bootstrap effect below re-hydrates every collection when the identity
+   * changes — that is right for a real account switch and wrong for a lens
+   * switch inside one demo. Switching Principal → Teacher → Principal changes
+   * `currentUser.id` (personas have their own ids), so the effect ran again and
+   * re-seeded the app from `demoAppData()` — the pristine generated school —
+   * throwing away the batch/paper/register the visitor had just created. That
+   * is the "tab change karta hoon to data reset ho jaata hai" report.
+   *
+   * The school's data is the same for all four lenses, so one hydration per
+   * owner is enough; a new owner (or a rebuilt school) clears this.
+   */
+  const demoHydratedRef = useRef<string | null>(null);
+  /**
+   * Which render committed the last demo seed.
+   *
+   * The seed effect calls `setInstitution(...)` etc., but this same commit's
+   * OTHER effects still read the state from BEFORE those setters ran — which,
+   * at boot, is the real account's placeholder (`Independent Candidate`, Apex in
+   * the dev seed). A write-through effect that runs in that commit would copy
+   * the placeholder into the demo store and call it the visitor's work. Tagging
+   * the commit lets the mirror step skip exactly that one pass (StrictMode's
+   * double-invoke included: both calls share the same render).
+   */
+  const renderTickRef = useRef(0);
+  renderTickRef.current += 1;
+  const demoSeedTickRef = useRef(-1);
+  /**
+   * The first mirror after a seed ADOPTS the seed instead of journalling it.
+   *
+   * Seeding runs the app's own transforms over the generated rows
+   * (`dropRetiredRecords`, `normalizeInstitution`), which allocate fresh arrays;
+   * a plain reference comparison would call those "edits" and write ~600 KB of
+   * untouched demo data into the journal. Only real changes after that are
+   * recorded, which keeps the journal in the tens of kilobytes.
+   */
+  const demoAdoptRef = useRef(false);
   /** The profile on screen right now (persona or real), for async guards. */
   const currentUserRef = useRef<UserProfile | null>(null);
   currentUserRef.current = currentUser;
@@ -1562,6 +1602,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     wasAuthenticatedRef.current = false;
     demoLensRef.current = null;
     realProfileRef.current = null;
+    demoHydratedRef.current = null;
     clearDemoStore();
     setDemo((prev) =>
       prev.activeLens || prev.dataset
@@ -1592,6 +1633,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const loadDemoSchool = useCallback(async (): Promise<{ ok: boolean; message?: string }> => {
     const ownerId = realProfileRef.current?.id || currentUser?.id || '';
     if (!ownerId) return { ok: false, message: 'Sign in first.' };
+    // "Load demo school" is an explicit rebuild: drop the previous school's
+    // hydration flag so the fresh dataset is seeded (its journal, if any, is
+    // replayed on top by `ensureDemoStore`).
+    demoHydratedRef.current = null;
     setDemo((prev) => ({ ...prev, loading: true, error: '', progress: 'Building the school…' }));
 
     let school: ReturnType<typeof ensureDemoStore>;
@@ -1640,6 +1685,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const exitDemoLens = useCallback(() => {
     const real = realProfileRef.current;
     realProfileRef.current = null;
+    demoHydratedRef.current = null;
     demoLensRef.current = null;
     clearDemoSession();
     setDemo((prev) => ({ ...prev, activeLens: null, ownerEmail: '' }));
@@ -1685,6 +1731,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
      * a failure changes nothing the visitor can see, and
      * `supabase/DELETE_DEMO_DATA.sql` is the operator's way to purge the rest.
      */
+    demoHydratedRef.current = null;
     clearDemoStore();
     forgetDemoAllowed(realProfileRef.current?.id || realUserIdRef.current);
     // Fire-and-forget: this only cleans rows written by an OLDER version. The
@@ -2366,7 +2413,33 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
      * in the app's own shape, so all four lenses now tell the same story.
      */
     const demo = isDemo ? demoAppData() : null;
-    if (isDemo && demo) {
+    /**
+     * One hydration per DEMO SCHOOL, not per persona.
+     *
+     * `currentUser.id` changes on a lens switch, which re-ran this whole effect
+     * and put the generated seed back over whatever the visitor had done. The
+     * school is one dataset worn by four personas, so after the first
+     * hydration the live state is the truth (and `syncDemoAppData` has already
+     * written it into the store, so a later rebuild cannot lose it either).
+     */
+    const demoOwnerKey = isDemo ? readDemoSession()?.ownerId || currentUser.id : '';
+    const demoAlreadyHydrated = isDemo && demoHydratedRef.current === demoOwnerKey;
+    if (isDemo && demo && demoAlreadyHydrated) {
+      // Same school, different lens: only the per-persona preference moves.
+      setActiveChannelId((prev) => {
+        if (prev && demo.channels.some((channel) => channel.id === prev)) return prev;
+        const preferred =
+          currentUser.role === 'parent'
+            ? demo.channels.find((channel) => channel.type === 'student_parent')?.id
+            : currentUser.role === 'student'
+            ? demo.channels.find((channel) => channel.type === 'class_group')?.id
+            : demo.channels.find((channel) => channel.isPinned)?.id;
+        return preferred || demo.channels[0]?.id || '';
+      });
+    } else if (isDemo && demo) {
+      demoHydratedRef.current = demoOwnerKey;
+      demoSeedTickRef.current = renderTickRef.current;
+      demoAdoptRef.current = true;
       setTestAttempts(demo.testAttempts as unknown as TestAttempt[]);
       setBookmarks(demo.bookmarks as unknown as BookmarkItem[]);
       setDailyGoals(demo.dailyGoals as unknown as DailyGoal[]);
@@ -2392,6 +2465,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     } else if (isDemo) {
       // A persona with no school loaded (the DEV-only mock story). Kept so the
       // development logins that predate the in-browser demo still work.
+      demoHydratedRef.current = null;
       setTestAttempts(loadLocal('testAttempts', INITIAL_TEST_ATTEMPTS));
       setBookmarks(loadLocal('bookmarks', INITIAL_BOOKMARKS));
       setDailyGoals(loadLocal('dailyGoals', INITIAL_DAILY_GOALS));
@@ -2406,6 +2480,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setQuestions(dropRetiredRecords(loadLocal('questions', SAMPLE_QUESTIONS)));
       setSyllabus(loadLocal('syllabus', INITIAL_SYLLABUS));
     } else {
+      /**
+       * A REAL identity just hydrated over the demo.
+       *
+       * This branch rewrites every collection from the account's own buckets —
+       * so if a persona is entered again (the demo-session restore runs after a
+       * late auth hydration), the demo MUST be re-seeded from its store.
+       * Clearing the flag is what makes the next lens entry authoritative again.
+       */
+      demoHydratedRef.current = null;
       // Real user: strictly isolate mock data!
       setTestAttempts(filterScopedAttempts(stripDemoRecords(loadLocal<TestAttempt[]>(`testAttempts_${currentUser.id}`, []), currentUser), currentUser));
       setBookmarks(stripDemoRecords(loadLocal<BookmarkItem[]>(`bookmarks_${currentUser.id}`, []), currentUser).filter(b => b.userId === currentUser.id));
@@ -2744,6 +2827,65 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       saveLocal(`marketplaceItems_${currentUser.id}`, marketplaceItems);
     }
   }, [marketplaceItems, currentUser, accountDataReady]);
+  /**
+   * WRITE THE DEMO BACK INTO ITS OWN STORE.
+   *
+   * Everything above persists the demo to device keys (`sc_institution`,
+   * `sc_tests`, …), which is what a reload of the *same* seed reads — but
+   * `demoAppData()` (the thing that re-seeds the app on a lens switch) reads the
+   * generated store, not those keys. So a batch created as Principal existed in
+   * React state and in localStorage, and nowhere the next hydration looked. One
+   * effect now mirrors every collection the demo can edit into the store, which
+   * also journals it (see `syncDemoAppData`) so a reload keeps it.
+   *
+   * Reference comparison means a boot where nothing changed writes nothing.
+   */
+  useEffect(() => {
+    if (!accountDataReady || !isDemoUser(currentUser)) return;
+    /**
+     * Only mirror data that CAME from the demo school.
+     *
+     * A late auth hydration can leave the real account's institution in state
+     * for one commit while the persona is already on screen. Writing that into
+     * the store poisoned the demo (Apex Science Academy appeared inside Sunrise
+     * Public School) — and the journal made the poison survive a reload. The
+     * hydration flag is set exactly when the demo seeded this identity, so
+     * requiring it means the first write always follows a real seed.
+     */
+    const ownerKey = readDemoSession()?.ownerId || currentUser.id;
+    if (demoHydratedRef.current !== ownerKey) return;
+    if (demoSeedTickRef.current === renderTickRef.current) return;
+    const adopt = demoAdoptRef.current;
+    demoAdoptRef.current = false;
+    syncDemoAppData({
+      institution,
+      tests,
+      questions,
+      testAttempts,
+      syllabus,
+      studentSyllabusRecords,
+      bookmarks,
+      dailyGoals,
+      marketplaceItems,
+      channels,
+      chatMessages,
+    }, { journal: !adopt });
+  }, [
+    accountDataReady,
+    currentUser,
+    institution,
+    tests,
+    questions,
+    testAttempts,
+    syllabus,
+    studentSyllabusRecords,
+    bookmarks,
+    dailyGoals,
+    marketplaceItems,
+    channels,
+    chatMessages,
+  ]);
+
   useEffect(() => { saveLocal('exams', exams); try{ window.dispatchEvent(new CustomEvent('sc:exams-updated')); }catch{} }, [exams]);
 
   // DERIVED EXAM CATALOGUE — see src/lib/examCatalog.ts. The admin-managed
@@ -3502,13 +3644,25 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (cancelled) return;
 
         if (isDemo) {
-          // Demo mode: load records if DB populated, otherwise preserve demo seed data
-          if (testsDb.length) setTests(testsDb as Test[]);
-          if (marketplaceDb.length) setMarketplaceItems(marketplaceDb as unknown as ResourceItem[]);
+          /**
+           * DEMO: the store in memory is the truth — do NOT re-read over it.
+           *
+           * This block used to push `institutionDb` / `testsDb` / … back into
+           * state whenever this effect ran, and it runs on every identity change
+           * — including a lens switch. So a batch created as Principal, or a
+           * paper published from Examinations, existed in React state and in the
+           * edit journal, and was then replaced by the generated row the next
+           * time the visitor changed lens. That is the second half of "data
+           * reset ho ja raha hai".
+           *
+           * The seed itself still comes from `demoAppData()` (see the isolation
+           * effect) and the visitor's writes go back into that same store
+           * through `syncDemoAppData`, so nothing here needs to fetch. Only the
+           * shared catalogues (exams, classes) are merged, because they are
+           * platform content rather than the school's own rows.
+           */
           if (examsDb.length) setExams(mergeCatalogWithDefaults(examsDb.map((r: unknown) => (r as { label: string }).label) as ExamType[], DEFAULT_EXAMS));
           if (classesDb.length) setClasses(mergeCatalogWithDefaults(classesDb.map((r: unknown) => (r as { label: string }).label), DEFAULT_CLASSES));
-          if (institutionDb.length) setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
-          if (ssrDb.length) setStudentSyllabusRecords(ssrDb as StudentSyllabusProgress[]);
         } else {
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
