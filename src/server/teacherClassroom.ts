@@ -25,7 +25,6 @@ const MAX_TITLE = 140;
 const MAX_SUBJECT = 40;
 const MAX_INSTRUCTIONS = 1500;
 const MAX_FEEDBACK = 240;
-const MAX_FEEDBACK_TOTAL = 500;
 const MAX_CRITERION_LABEL = 80;
 const MAX_CRITERION_MARKS = 100;
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;

@@ -77,10 +77,6 @@ const SCOPES = {
     // both role dashboards are in scope (they share the palette, so the union
     // is still the same 9 / 5 / 5).
     'src/components/dashboard/ParentDashboard.tsx',
-    // The institution dashboard's two tabs (public profile, join requests).
-    // The dashboard itself is the next instalment; its tabs are already clean.
-    'src/components/dashboard/PublicProfilePanel.tsx',
-    'src/components/dashboard/JoinRequestsPanel.tsx',
     'src/components/dashboard/TeacherDashboard.tsx',
     // The campus console is no longer a Tailwind surface: it renders the
     // school's own Registrar pack under `.inst-portal`, which is measured as a

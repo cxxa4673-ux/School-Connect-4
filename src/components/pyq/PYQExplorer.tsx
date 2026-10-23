@@ -94,18 +94,8 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
     },
   };
 
-const rowPrimary =
-  'shrink-0 rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
-const rowGhost =
-  'shrink-0 flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-800 px-2.5 py-1.5 text-xs font-medium text-slate-300 hover:border-blue-500 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
-const rowAmber =
-  'shrink-0 flex items-center gap-1 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 transition';
-const selectCls =
-  'px-2.5 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 focus:outline-none focus:border-blue-500 text-xs';
 const statChip =
   'rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 font-medium text-slate-300';
-const iconBtn =
-  'p-1.5 rounded-lg border border-slate-700 bg-slate-800 text-slate-400 hover:text-white hover:border-blue-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 transition';
 
 interface PaperEntry {
   label: string;

@@ -2474,4 +2474,3 @@ export const INITIAL_MARKETPLACE_ITEMS = [
   },
 ];
 
-export type DevActivityRole = 'institution_admin' | 'teacher' | 'parent' | 'student';

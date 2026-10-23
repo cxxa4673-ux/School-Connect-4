@@ -35,12 +35,6 @@ interface TeacherAssignmentsProps {
   students: EnrolledStudent[];
 }
 
-const STATUS_LABEL: Record<AssignmentStatus, string> = {
-  pending: 'Not submitted',
-  submitted: 'Submitted',
-  graded: 'Graded',
-};
-
 const blankCriterion = (index: number): AssignmentCriterion => ({
   id: newId('crit'),
   label: `Criterion ${index}`,

@@ -145,9 +145,6 @@ const LIGATURES: Record<string, string> = {
   '\uFB01': 'fi', '\uFB02': 'fl', '\uFB00': 'ff', '\uFB03': 'ffi', '\uFB04': 'ffl', '\uFB05': 'st', '\uFB06': 'st',
 };
 
-/** Inside a group only maths-ish tokens may sit for us to trust a reversal. */
-const SAFE_GROUP = /^[A-Za-z0-9_+\-*/^.,=\s]{1,24}$/;
-
 export interface DeMangleResult {
   text: string;
   /** Human-readable record of every mechanical rewrite that was applied. */
