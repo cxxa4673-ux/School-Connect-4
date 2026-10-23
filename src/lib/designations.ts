@@ -151,25 +151,6 @@ export function designationTitle(
 export type CampusCap = 'C1' | 'C2' | 'C3' | 'C4' | 'C5' | 'C6';
 export type TeachCap = 'T1' | 'T2' | 'T3' | 'T4' | 'T5';
 
-/** What each campus capability covers (for the UI copy + the API guard). */
-export const CAMPUS_CAP_MEANING: Record<CampusCap, string> = {
-  C1: 'Batches',
-  C2: 'Students',
-  C3: 'Tests',
-  C4: 'Faculty',
-  C5: 'Public listing & join requests',
-  C6: 'Exams, classes & audit',
-};
-
-/** What each teaching capability covers. */
-export const TEACH_CAP_MEANING: Record<TeachCap, string> = {
-  T1: 'Author questions & PYQs',
-  T2: 'Compose tests & classroom tests',
-  T3: 'Resolve student doubts',
-  T4: 'Marketplace & library',
-  T5: 'Syllabus mastery tracking',
-};
-
 /**
  * THE MATRIX.
  *
@@ -350,15 +331,6 @@ export const PROFILE_FIELDS_BY_DESIGNATION: Record<
   coordinator: ['name', 'phone', 'city', 'bio', 'availability'],
   administrator: ['name', 'phone', 'city'],
 };
-
-/** The heading the profile form uses for the teaching half of the profile. */
-export const TEACHING_PROFILE_FIELDS: DesignationProfileField[] = [
-  'subject',
-  'subjects',
-  'qualifications',
-  'experience',
-  'availability',
-];
 
 /* -------------------------------------------------------------------------- */
 /* Helpers                                                                     */

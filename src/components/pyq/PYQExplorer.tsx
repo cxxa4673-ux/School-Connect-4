@@ -1,6 +1,6 @@
 import { logger } from '../../lib/logger';
 import { usePreparation } from '../../context/PreparationContext';
-import { chapterKey, questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
+import { questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -25,12 +25,7 @@ import {
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { consumePyqOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
-import {
-  AnimatedCard,
-  AnimatedButton,
-  StaggerList,
-  StaggerItem,
-} from '../ui/animations';
+import { AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { useApp } from '../../context/AppContext';
 import { SubjectName, type Question } from '../../types';
 import {

@@ -10,10 +10,7 @@
  * unlisted institute 404s here, which is the point.
  */
 import React from 'react';
-import {
-  MapPin, Phone, ShieldCheck, GraduationCap, Users, CalendarDays,
-  ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle,
-} from 'lucide-react';
+import { MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays, ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } from '../../services/discoveryService';
 import { demoInstituteListings, demoInstituteReviews } from '../../lib/demoInstitutes';

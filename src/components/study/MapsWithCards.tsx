@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';

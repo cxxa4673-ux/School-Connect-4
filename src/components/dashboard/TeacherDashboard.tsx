@@ -62,33 +62,13 @@ const ASSERTION_REASON_OPTIONS = [
   'A is true but R is false',
   'A is false but R is true',
 ] as const;
-import {
-  Plus,
-  Search,
-  CircleCheck as CheckCircle2,
-  CircleAlert as AlertCircle,
-  Circle as HelpCircle,
-  Award,
-  FilePlus,
-  Timer,
-  Users,
-  Sparkles,
-  ArrowRight,
-  ChevronRight,
-  BookOpen,
-  FileText,
-  ListChecks,
-  Printer,
-  Calendar,
-  MessageCircle,
-  GraduationCap,
-} from 'lucide-react';
-import { avatarSrc } from '../../lib/avatar';
+import { Plus, FileText, Printer, GraduationCap } from 'lucide-react';
+
 import { isOwnerTeacher, hasTeachCap } from '../../lib/designations';
 import type { TeachCap } from '../../lib/designations';
 import { PortalSwitcher } from './PortalSwitcher';
 import { BecomeFounderCard } from './BecomeFounderCard';
-import { RichText } from '../../utils/mathRenderer';
+
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';

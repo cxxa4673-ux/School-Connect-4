@@ -19,7 +19,7 @@
  * behaviour the rest of the app is built on.
  */
 
-import type { Session, SupabaseClient, User } from '@supabase/supabase-js';
+import type { SupabaseClient } from '@supabase/supabase-js';
 import { getSupabase } from './lib/supabase';
 import { isSupabaseConfigured } from './lib/config';
 
@@ -32,31 +32,6 @@ export function getSupabaseClient(): SupabaseClientOrNull {
 
 /** Convenience for `import { isSupabaseEnabled } from '../supabaseClient'`. */
 export const isSupabaseEnabled = (): boolean => isSupabaseConfigured() && getSupabase() !== null;
-
-/**
- * The current session, or `null`. Reads the persisted/detected session from the
- * SAME client the rest of the app writes through, so "am I signed in?" has one
- * answer. Never `localStorage.getItem('sb-...-auth-token')` from a component:
- * that key is Supabase's private storage format and it changes between SDK
- * versions.
- */
-export async function readSupabaseSession(): Promise<Session | null> {
-  const client = getSupabase();
-  if (!client) return null;
-  try {
-    const { data } = await client.auth.getSession();
-    return data.session ?? null;
-  } catch {
-    // A malformed/expired stored session must not crash the shell. The caller
-    // treats null as "not signed in", which is also the truth here.
-    return null;
-  }
-}
-
-export async function readSupabaseUser(): Promise<User | null> {
-  const session = await readSupabaseSession();
-  return session?.user ?? null;
-}
 
 /**
  * Import-shaped alias so call sites read like the Supabase docs. It is a

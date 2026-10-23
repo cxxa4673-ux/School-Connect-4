@@ -60,11 +60,6 @@ export function getLegalDoc(id: LegalDocId, lang: LegalLang): LegalDoc {
   return LEGAL_DOCS[id][lang];
 }
 
-/** True when the string names one of the four legal documents. */
-export function isLegalDocId(value: string | null | undefined): value is LegalDocId {
-  return value === 'privacy' || value === 'terms' || value === 'contact' || value === 'refund';
-}
-
 /** Language tabs, in display order. */
 export const LEGAL_LANGS: readonly { id: LegalLang; label: string; aria: string }[] = [
   { id: 'en', label: 'English', aria: 'Read this page in English' },

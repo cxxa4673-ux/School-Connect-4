@@ -1,11 +1,4 @@
-import {
-  clearDemoSession,
-  demoLensFor,
-  platformAdminAccountFor,
-  readDemoSession,
-  writeDemoSession,
-  type DemoLens,
-} from '../lib/demoSession';
+import { clearDemoSession, platformAdminAccountFor, readDemoSession, writeDemoSession, type DemoLens } from '../lib/demoSession';
 import {
   fetchDemoStatus,
   removeDemoSchool as removeDemoSchoolApi,
@@ -78,7 +71,7 @@ import { mutatePlatformCatalog, mutatePlatformSyllabus } from '../services/platf
 import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
-import { hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS, canSelfChangeDesignation } from '../lib/designations';
+import { hasCampusCap, designationOf, canSelfChangeDesignation } from '../lib/designations';
 import { batchBelongsToTeacher } from '../lib/batchOwnership';
 import { facultyCountWithOwner } from '../lib/faculty';
 import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer, linkFacultyOnServer, unlinkFacultyOnServer, fetchMyBatchesOnServer, changeDesignationOnServer } from '../services/institutionService';
@@ -132,7 +125,7 @@ import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
 import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub } from '../services/pyqBank';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRow, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';

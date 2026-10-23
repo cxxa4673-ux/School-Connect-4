@@ -235,15 +235,6 @@ export function todayKey(date = new Date()): string {
   return local.toISOString().slice(0, 10);
 }
 
-/** The seven date keys ending today, oldest first. */
-export function weekKeys(end = new Date()): string[] {
-  return Array.from({ length: 7 }, (_, index) => {
-    const day = new Date(end);
-    day.setDate(end.getDate() - (6 - index));
-    return todayKey(day);
-  });
-}
-
 export const newId = (prefix: string): string =>
   `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 

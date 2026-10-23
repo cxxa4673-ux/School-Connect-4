@@ -145,8 +145,3 @@ export function setupGracefulShutdown(
     void shutdown('SIGINT');
   });
 }
-
-/** Test hook: reset the shutdown state (for unit tests). */
-export function __resetShutdownStateForTests(): void {
-  isShuttingDown = false;
-}

@@ -678,5 +678,3 @@ export function registerLearnerClassroom(
     }
   });
 }
-
-export const LEARNER_CLASSROOM_LIMITS = { MAX_NOTE, MAX_PATH, MAX_FILE_NAME };

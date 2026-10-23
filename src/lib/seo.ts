@@ -13,7 +13,6 @@ import { useEffect } from 'react';
 /** Canonical production origin. Every absolute URL in metadata is built from it. */
 export const SITE_URL = 'https://school-connect-4-bvtv.vercel.app';
 export const SITE_NAME = 'School-Connect';
-export const SITE_TAGLINE = 'CBT & AI Academic Ecosystem';
 export const SITE_LOCALE = 'en_IN';
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;

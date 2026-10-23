@@ -508,8 +508,6 @@ export const DEMO_SEED_STAGE_NAMES = [
   'messages',
 ] as const;
 
-export type DemoSeedStageName = (typeof DEMO_SEED_STAGE_NAMES)[number];
-
 /** `prepare` + stages + `finish` — the exact order the client must call. */
 export const DEMO_SEED_SEQUENCE: readonly string[] = ['prepare', ...DEMO_SEED_STAGE_NAMES, 'finish'];
 
@@ -902,7 +900,6 @@ export async function seedDemoDataset(
   failures.sort((a, b) => a.stage.localeCompare(b.stage));
   return { datasetId, counts: school.counts, stages: done, failures, school };
 }
-
 
 /* -------------------------------------------------------------------------- */
 /* Lens                                                                        */

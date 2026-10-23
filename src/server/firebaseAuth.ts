@@ -213,8 +213,3 @@ export async function verifyFirebaseIdToken(
     },
   };
 }
-
-/** Test seam: force the next verification to refetch certificates. */
-export function __clearCertCacheForTests(): void {
-  certCache = null;
-}

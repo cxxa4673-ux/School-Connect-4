@@ -224,21 +224,6 @@ export const updateOrderStatus = (
     o.id === orderId ? { ...o, ...patch, status, updatedAt: now } : o,
   );
 
-/** Gateway checkout se aaya payload verify karo (manual me always ok). */
-export const verifyOrderPayment = async (
-  order: StoreOrder,
-  payload?: Record<string, unknown>,
-): Promise<{ ok: boolean; paymentId?: string; error?: string }> => {
-  const gateway = getActiveGateway();
-  if (order.amountPaise === 0) return { ok: true, paymentId: `free_${order.id}` };
-  if (!gateway.verifyPayment) return { ok: true };
-  return gateway.verifyPayment({
-    orderId: order.id,
-    gatewayOrderId: order.gatewayOrderId,
-    payload,
-  });
-};
-
 /* --------------------------------------------------------- entitlements */
 
 /** Jin items ka access mil gaya (free turant, paid payment ke baad). */

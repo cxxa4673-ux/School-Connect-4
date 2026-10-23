@@ -29,8 +29,6 @@ export const LISTING_STATUSES = [
   'rejected',
 ] as const;
 
-export type ListingStatus = (typeof LISTING_STATUSES)[number];
-
 /** True when the institute appears in the public directory. */
 export function isPubliclyListed(status: string | null | undefined): boolean {
   return status === 'listed' || status === 'approved';

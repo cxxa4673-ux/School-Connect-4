@@ -57,24 +57,3 @@ export async function fetchMyEntitlements(): Promise<Entitlement[]> {
   if (error || !Array.isArray(data)) return [];
   return (data as EntitlementRow[]).map(toEntitlement);
 }
-
-/** Grant a right after a verified payment (service-role route; kept here for the seller-side tests). */
-export function newEntitlement(input: {
-  userId: string;
-  itemId: string;
-  itemTitle: string;
-  sellerName?: string;
-  orderId?: string;
-  version?: number;
-  grantedAt?: string;
-}): Entitlement {
-  return {
-    userId: input.userId,
-    itemId: input.itemId,
-    itemTitle: input.itemTitle,
-    sellerName: input.sellerName || '',
-    orderId: input.orderId,
-    versionPinned: Math.max(1, Number(input.version) || 1),
-    grantedAt: input.grantedAt || new Date().toISOString(),
-  };
-}

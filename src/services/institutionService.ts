@@ -102,15 +102,6 @@ export function moveStudentOnServer(
   );
 }
 
-export function enrollStudentOnServer(
-  studentCode: string,
-  institutionId: string,
-  batchId: string,
-  profile?: Record<string, unknown> | null
-): Promise<InstitutionEnrollResult> {
-  return postJson('/api/institution/enroll', { studentCode, institutionId, batchId }, profile);
-}
-
 /* -------------------------------------------------------------------------- *
  * "Become a founder" — the Independent Teacher upgrade.
  *

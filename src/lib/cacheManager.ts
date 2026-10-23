@@ -301,31 +301,5 @@ export class CacheManager {
 // ============================================================================
 
 export const questionsCache = new CacheManager(STORES.QUESTIONS, 24 * 60 * 60 * 1000); // 24 hours
-export const testsCache = new CacheManager(STORES.TESTS, 12 * 60 * 60 * 1000); // 12 hours
-export const attemptsCache = new CacheManager(STORES.ATTEMPTS, 7 * 24 * 60 * 60 * 1000); // 7 days
-export const userProgressCache = new CacheManager(STORES.PROGRESS, 7 * 24 * 60 * 60 * 1000); // 7 days
-
-/**
- * Cache all questions for a test (for offline use)
- */
-export async function cacheTestQuestions(
-  testId: string,
-  questions: any[]
-): Promise<void> {
-  for (const question of questions) {
-    await questionsCache.set(question.id, question);
-  }
-  logger.info(`[cache] Cached ${questions.length} questions for test ${testId}`);
-}
-
-/**
- * Get all cached questions for a test
- */
-export async function getCachedTestQuestions(testId: string): Promise<any[]> {
-  // Entries are stored as { id, data, version, ... } wrappers (see set()),
-  // so match on both the wrapped and unwrapped shapes.
-  const all = await storage.getAll<any>(STORES.QUESTIONS);
-  return all
-    .filter((q: any) => q?.testId === testId || q?.data?.testId === testId)
-    .map((q: any) => (q && 'data' in q ? q.data : q));
-}
+export const testsCache = new CacheManager(STORES.TESTS, 12 * 60 * 60 * 1000); // 7 days
+export const userProgressCache = new CacheManager(STORES.PROGRESS, 7 * 24 * 60 * 60 * 1000);

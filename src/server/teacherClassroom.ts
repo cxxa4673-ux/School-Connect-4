@@ -647,13 +647,3 @@ export function registerTeacherClassroom(
     }
   });
 }
-
-export const TEACHER_CLASSROOM_LIMITS = {
-  MAX_ENTRIES,
-  MAX_CRITERIA,
-  MAX_TITLE,
-  MAX_SUBJECT,
-  MAX_INSTRUCTIONS,
-  MAX_FEEDBACK,
-  MAX_FEEDBACK_TOTAL,
-};

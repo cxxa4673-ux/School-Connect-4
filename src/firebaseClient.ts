@@ -434,8 +434,3 @@ function wrapRecaptchaVerifier(
     }
   };
 }
-
-/** Drop the cached module — used by tests and by a hard reconfigure. */
-export function __resetFirebaseClientForTests(): void {
-  cachedModule = null;
-}

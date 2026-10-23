@@ -1,14 +1,4 @@
-import {
-  UserProfile,
-  Test,
-  TestAttempt,
-  ChatChannel,
-  BookmarkItem,
-  DailyGoal,
-  StudentSyllabusProgress,
-  ResourceItem,
-  SyllabusChapter,
-} from '../types';
+import { UserProfile, Test, TestAttempt, ChatChannel, StudentSyllabusProgress, ResourceItem, SyllabusChapter } from '../types';
 import { isSchoolLinked } from './trackRules';
 
 /**
@@ -331,30 +321,6 @@ export function filterScopedChannels(channels: ChatChannel[], user: UserProfile)
     // restored from localStorage or delivered by an accidentally broad realtime
     // feed, where RLS is not available as the final boundary.
     return canReadChannel(ch, user.id);
-  });
-}
-
-/**
- * Scope and filter Bookmarks for the active user.
- */
-export function filterScopedBookmarks(bookmarks: BookmarkItem[], user: UserProfile): BookmarkItem[] {
-  if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return bookmarks.filter((b) => {
-    if (!isDemo && DEMO_USER_IDS.has(b.userId)) return false;
-    return b.userId === user.id;
-  });
-}
-
-/**
- * Scope and filter Daily Goals for the active user.
- */
-export function filterScopedDailyGoals(goals: DailyGoal[], user: UserProfile): DailyGoal[] {
-  if (!user || !user.id) return [];
-  const isDemo = isDemoUser(user);
-  return goals.filter((g) => {
-    if (!isDemo && DEMO_USER_IDS.has(g.userId)) return false;
-    return g.userId === user.id;
   });
 }
 

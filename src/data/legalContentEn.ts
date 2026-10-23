@@ -718,5 +718,3 @@ export const LEGAL_DOCS_EN: Record<LegalDocId, LegalDoc> = {
     ],
   },
 };
-
-export type LegalDocsEn = typeof LEGAL_DOCS_EN;

@@ -28,7 +28,7 @@ import {
   StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
-import { GoalCard, GoalRow, Pill, ProgressBar, RadialProgress, SectionHead } from './GoalUI';
+import { GoalCard, Pill, ProgressBar, RadialProgress, SectionHead } from './GoalUI';
 import { Button } from '../ui/Button';
 
 /**

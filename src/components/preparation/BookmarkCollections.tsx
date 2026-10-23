@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { useApp } from "../../context/AppContext";
 import { usePreparation } from "../../context/PreparationContext";
 import { type Collection } from "../../lib/preparation";

@@ -1,19 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
-import {
-  BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles,
-  ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert, ArrowRight, RefreshCw, Tag, SlidersHorizontal,
-} from 'lucide-react';
+import { BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles, ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert } from 'lucide-react';
 import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
-import {
-  extractAndMatchSyllabus,
-  convertToSyllabusChapters,
-  cleanTopicLine,
-  detectReducedStatus,
-  type ExtractionResult,
-  type ExtractedChapter,
-} from '../../lib/syllabusAiExtractor';
+import { extractAndMatchSyllabus, convertToSyllabusChapters, cleanTopicLine, detectReducedStatus, type ExtractionResult } from '../../lib/syllabusAiExtractor';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 const DIFFICULTIES: SyllabusTopic['difficulty'][] = ['Easy', 'Medium', 'Hard'];

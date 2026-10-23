@@ -14,19 +14,7 @@ import {
   LIBRARY_SHELVES,
   LibraryShelf,
 } from '../../lib/libraryScope';
-import {
-  Library as LibraryIcon,
-  BookOpen,
-  FileText,
-  Network,
-  Sigma,
-  ClipboardList,
-  GraduationCap,
-  ChevronDown,
-  X,
-  ExternalLink,
-  Upload,
-} from 'lucide-react';
+import { Library as LibraryIcon, BookOpen, FileText, Network, Sigma, ClipboardList, GraduationCap, X, ExternalLink, Upload } from 'lucide-react';
 import { NCERTHub } from './NCERTHubDesk';
 import {
   takeLibraryFocus,

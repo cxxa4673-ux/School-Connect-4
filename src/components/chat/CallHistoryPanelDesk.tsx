@@ -8,7 +8,7 @@
  */
 
 import React, { useCallback, useEffect, useState } from 'react';
-import { Phone, PhoneIncoming, PhoneOutgoing, PhoneMissed, Video, X, Loader2 } from 'lucide-react';
+import { PhoneIncoming, PhoneOutgoing, PhoneMissed, Video, X, Loader2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { fetchCallHistory } from '../../services/callService';
 import { areCallsAvailable } from '../../services/callService';

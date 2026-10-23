@@ -46,13 +46,3 @@ export function primarySubject(
     opts?.fallback
   );
 }
-
-/** True when the teacher never told us a subject — so the UI can say so
- *  honestly instead of silently inventing "Physics". */
-export function hasKnownSubject(
-  user: Pick<UserProfile, 'subject' | 'subjects' | 'department'> | null | undefined
-): boolean {
-  return primarySubject(user) !== undefined;
-}
-
-export const SUBJECT_CHOICES = VALID_SUBJECTS;

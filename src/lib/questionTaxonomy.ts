@@ -76,11 +76,6 @@ export function normalizeTestDifficulty(raw: unknown): TestDifficulty {
   return TEST_DIFFICULTY_ALIASES[key] || 'Moderate';
 }
 
-/** True when the stored label is already canonical — used to report how many
- *  legacy rows still need rewriting, without guessing. */
-export const isCanonicalQuestionDifficulty = (raw: unknown): raw is QuestionDifficulty =>
-  (QUESTION_DIFFICULTIES as readonly string[]).includes(String(raw ?? ''));
-
 /* ── Exams ────────────────────────────────────────────────────────────────── */
 
 /**

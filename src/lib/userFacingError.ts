@@ -133,10 +133,6 @@ export function displayError(raw?: string | null, fallback?: string): string {
 export const GOOGLE_UNAVAILABLE =
   'Google sign-in could not complete. Please try again, or sign in with your email and password.';
 
-/** Email bhejne wala provider kaam nahi kar raha. */
-export const EMAIL_UNAVAILABLE =
-  "We could not send that code right now. Please try again in a little while, or sign in with your mobile number instead.";
-
 /** SMS bhejne ka koi rasta nahi. */
 export const SMS_UNAVAILABLE =
   'Mobile OTP is not available right now. Please sign in with your email and password instead.';
@@ -147,7 +143,3 @@ export const AI_UNAVAILABLE =
 
 /** Success/notice strip ka fallback — jab poora message hi dev-only nikle. */
 export const NOTICE_OK = 'Done — you can continue.';
-
-/** Backend (database) connect nahi — data sirf isi device par. */
-export const OFFLINE_DEVICE_ONLY =
-  'You are seeing data saved on this device only. Changes will sync once the connection is back.';

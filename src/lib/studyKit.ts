@@ -33,13 +33,6 @@ export function parseDayKey(key: string): Date {
   return new Date(y || 1970, (m || 1) - 1, d || 1);
 }
 
-/** Whole days from `a` to `b` (`b - a`); negative when `b` is in the past. */
-export function daysBetween(a: Date | string, b: Date | string): number {
-  const toDay = (v: Date | string) => (typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? parseDayKey(v) : new Date(v));
-  const ms = toDay(b).setHours(0, 0, 0, 0) - toDay(a).setHours(0, 0, 0, 0);
-  return Math.round(ms / 86_400_000);
-}
-
 /** Consecutive days (ending today or yesterday) that carry at least one session. */
 export function computeStreak(sessions: StudySession[], today: Date = new Date()): number {
   const days = new Set(sessions.map((s) => s.day));
@@ -160,14 +153,6 @@ export function resetCardSchedule<T extends Flashcard>(card: T, now: Date = new 
     mastered: false,
     lastReviewedAt: undefined,
   };
-}
-
-/** Split a deck into what is studyable now vs. what is scheduled for later. */
-export function partitionDeck<T extends Pick<Flashcard, 'dueAt' | 'mastered'>>(cards: T[], now: Date = new Date()) {
-  const due: T[] = [];
-  const later: T[] = [];
-  for (const c of cards) (isDue(c, now) ? due : later).push(c);
-  return { due, later };
 }
 
 /**
@@ -625,21 +610,6 @@ export function sortThreads<T extends ForumThread>(threads: T[], sort: ForumSort
 function lastActivity(t: ForumThread): number {
   const replies = t.replies?.length ? Math.max(...t.replies.map((r) => new Date(r.createdAt).getTime())) : 0;
   return Math.max(new Date(t.createdAt).getTime(), replies);
-}
-
-/** Toggle an upvote for `userId`, for threads and replies alike. */
-export function toggleUpvote<T extends { upvotes: string[] }>(row: T, userId: string): T {
-  const has = row.upvotes.includes(userId);
-  return { ...row, upvotes: has ? row.upvotes.filter((u) => u !== userId) : [...row.upvotes, userId] };
-}
-
-/** Only the thread author may mark an answer as accepted. */
-export function canAcceptAnswer(thread: ForumThread, userId: string): boolean {
-  return thread.userId === userId && !thread.replies.some((r) => r.isAcceptedAnswer);
-}
-
-export function replyCount(thread: ForumThread): number {
-  return (thread.replies || []).length;
 }
 
 export function acceptReply(replies: ForumReply[], replyId: string): ForumReply[] {
