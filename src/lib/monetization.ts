@@ -214,8 +214,26 @@ export interface PlatformMonetizationConfig {
   schoolSlabs: SchoolSlabConfig[];
   globalQuotas: Record<MonetizationFeatureKey, FeatureQuotaValue>;
   institutionLicenses: Record<string, InstitutionLicenseConfig>;
-  /** Community AI key pool — user-contributed keys available to all users without their own key. */
-  communityByokKeys: string[];
+  /** Community AI key pool — user-contributed keys with daily usage tracking. */
+  communityByokKeys: CommunityKeyEntry[];
+}
+
+export interface CommunityKeyEntry {
+  key: string;
+  contributorId: string;
+  contributorName: string;
+  /** Daily request limit per key (from Google AI Studio free tier: ~100-1500 req/day). */
+  dailyLimit: number;
+  /** Requests consumed today. */
+  dailyUsed: number;
+  /** YYYY-MM-DD when dailyUsed resets. */
+  dailyResetDate: string;
+  /** 'active' = available in pool; 'cooldown' = limit reached, removed until recalled. */
+  status: 'active' | 'cooldown';
+  /** ISO timestamp when key entered cooldown. */
+  cooldownSince?: string;
+  /** Whether auto-recall has been attempted for this cooldown cycle. */
+  recallAttempted?: boolean;
 }
 
 /**

@@ -319,7 +319,7 @@ export const PlanEntitlementBanner: React.FC = () => {
               variant="success"
               size="sm"
               onClick={() => {
-                saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity);
+                saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity, currentUser.email);
                 setTick((t) => t + 1);
                 showFlash(
                   true,

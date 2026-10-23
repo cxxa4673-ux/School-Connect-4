@@ -215,7 +215,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                   schoolByokContributeCommunity: campusKey.length >= 12,
                 });
                 if (campusKey.length >= 12) {
-                  addToCommunityKeyPool(campusKey, license.schoolConnectId);
+                  addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
                 }
                 setConfig(loadMonetizationConfig());
                 flash(
