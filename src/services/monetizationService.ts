@@ -709,6 +709,8 @@ export function checkAndConsumeAiQuota(
     const USER_KEY_DAILY_LIMIT = 200;
     const dU = sub.dailyUsage[kind] || 0;
     const mU = sub.monthlyUsage[kind] || 0;
+    // Check if user's own key daily limit is reached
+    // (we track user's own key usage separately in dailyUsage)
     const totalDailyUsed =
       (sub.dailyUsage.aiChat || 0) +
       (sub.dailyUsage.aiTools || 0) +
@@ -732,12 +734,13 @@ export function checkAndConsumeAiQuota(
         boosterRemaining: sub.aiBoosterCredits || 0,
       };
     }
+    // User's own key limit reached → try community pool or campus key
   }
 
   // ── Priority 3: Campus/School key (LAST BYOK priority) ─────────
-  // Available to ALL users — school paid for it.
+  // Campus key has a daily limit of 300 requests.
+  const CAMPUS_KEY_DAILY_LIMIT = 300;
   if (schoolKey && schoolKey.length >= 12) {
-    const CAMPUS_KEY_DAILY_LIMIT = 300;
     const dU = sub.dailyUsage[kind] || 0;
     const mU = sub.monthlyUsage[kind] || 0;
     const totalDailyUsed =
