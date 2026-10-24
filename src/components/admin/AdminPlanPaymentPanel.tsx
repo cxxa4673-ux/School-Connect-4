@@ -516,10 +516,50 @@ const PaymentsSubTab: React.FC = () => {
 const AnalyticsSubTab: React.FC = () => {
   const allAnalytics = useMemo(() => getAllPlanAnalytics(), []);
   const [selectedPlan, setSelectedPlan] = useState<string>('');
+  const [serverAnalytics, setServerAnalytics] = useState<Array<{ planId: string; date: string; purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }>>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/platform-admin/monetization/analytics')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (active && data?.analytics) setServerAnalytics(data.analytics);
+      })
+      .catch(() => { /* server analytics optional */ });
+    return () => { active = false; };
+  }, []);
+
+  // Merge server analytics (from KV) with localStorage analytics — server wins for revenue/purchases
+  const mergedAnalytics = useMemo(() => {
+    const local = getPlanAnalytics();
+    if (!serverAnalytics.length) return local;
+    // Aggregate server entries per plan
+    const serverByPlan: Record<string, { purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }> = {};
+    for (const e of serverAnalytics) {
+      if (!serverByPlan[e.planId]) serverByPlan[e.planId] = { purchases: 0, revenueInr: 0, refundsInr: 0, upgradesFromFree: 0, freeUsersStarted: 0, freeUsersSeen: 0 };
+      serverByPlan[e.planId].purchases += e.purchases || 0;
+      serverByPlan[e.planId].revenueInr += e.revenueInr || 0;
+      serverByPlan[e.planId].refundsInr += e.refundsInr || 0;
+      serverByPlan[e.planId].upgradesFromFree += e.upgradesFromFree || 0;
+      serverByPlan[e.planId].freeUsersStarted += e.freeUsersStarted || 0;
+      serverByPlan[e.planId].freeUsersSeen += e.freeUsersSeen || 0;
+    }
+    // Take max of local vs server for each metric
+    const merged = {
+      ...local,
+      totalPurchases: Math.max(local.totalPurchases, Object.values(serverByPlan).reduce((s, v) => s + v.purchases, 0)),
+      totalRevenueInr: Math.max(local.totalRevenueInr, Object.values(serverByPlan).reduce((s, v) => s + v.revenueInr, 0)),
+      totalRefundsInr: Math.max(local.totalRefundsInr, Object.values(serverByPlan).reduce((s, v) => s + v.refundsInr, 0)),
+      freeToPaidUpgrades: Math.max(local.freeToPaidUpgrades, Object.values(serverByPlan).reduce((s, v) => s + v.upgradesFromFree, 0)),
+      freeUsersStarted: Math.max(local.freeUsersStarted, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersStarted, 0)),
+      freeUsersSeen: Math.max(local.freeUsersSeen, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersSeen, 0)),
+    };
+    return merged;
+  }, [serverAnalytics]);
 
   const planAnalytics = selectedPlan
     ? allAnalytics.find((a) => a.planId === selectedPlan) || getPlanAnalytics(selectedPlan)
-    : getPlanAnalytics();
+    : mergedAnalytics;
 
   return (
     <div className="space-y-5">
