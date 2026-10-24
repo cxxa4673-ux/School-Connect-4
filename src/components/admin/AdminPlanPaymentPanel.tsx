@@ -95,32 +95,6 @@ const AllPlansSubTab: React.FC<{
       ...p,
       analytics: getPlanAnalytics(p.id),
     }));
-    plans.push({
-      id: 'teacher_pro_1m',
-      band: 'senior' as const,
-      durationId: '1m' as const,
-      durationLabel: 'Teacher Pro (1 Month)',
-      durationDays: 30,
-      priceInr: config.teacherPlan.monthlyPriceInr,
-      mrpInr: config.teacherPlan.monthlyMrpInr,
-      badge: 'Pro',
-      visible: true,
-      enabled: config.teacherPlan.enabled,
-      analytics: getPlanAnalytics('teacher_pro_1m'),
-    });
-    plans.push({
-      id: 'teacher_pro_1y',
-      band: 'senior' as const,
-      durationId: '1y' as const,
-      durationLabel: 'Teacher Pro (1 Year)',
-      durationDays: 365,
-      priceInr: config.teacherPlan.yearlyPriceInr,
-      mrpInr: config.teacherPlan.yearlyMrpInr,
-      badge: 'Pro Yearly',
-      visible: true,
-      enabled: config.teacherPlan.enabled,
-      analytics: getPlanAnalytics('teacher_pro_1y'),
-    });
     return plans;
   }, [config]);
 
@@ -132,20 +106,12 @@ const AllPlansSubTab: React.FC<{
   const pausedCount = allPlans.filter((p) => !p.enabled).length;
 
   const togglePlan = (planId: string) => {
-    const isStudent = config.independentPlans.some((p) => p.id === planId);
-    if (isStudent) {
-      setConfig({
-        ...config,
-        independentPlans: config.independentPlans.map((p) =>
-          p.id === planId ? { ...p, enabled: !p.enabled } : p
-        ),
-      });
-    } else {
-      setConfig({
-        ...config,
-        teacherPlan: { ...config.teacherPlan, enabled: !config.teacherPlan.enabled },
-      });
-    }
+    setConfig({
+      ...config,
+      independentPlans: config.independentPlans.map((p) =>
+        p.id === planId ? { ...p, enabled: !p.enabled } : p
+      ),
+    });
     saveMonetizationConfig(config);
   };
 

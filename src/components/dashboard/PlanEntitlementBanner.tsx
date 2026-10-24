@@ -144,18 +144,20 @@ export const PlanEntitlementBanner: React.FC = () => {
               <>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-bold text-slate-100">
-                    {eff.subscription.band === 'teacher_pro'
-                      ? '🔥 Teacher Pro Plan Active'
-                      : '👨‍🏫 Teacher Free Starter Plan'}
+                    {eff.schoolActiveAndLicensed
+                      ? '🏫 Institution-Linked Teacher'
+                      : '👨‍🏫 Teacher (Free Student Limits)'}
                   </span>
                   <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-bold text-indigo-300">
-                    {eff.subscription.band === 'teacher_pro'
-                      ? `Up to ${config.teacherPlan.proMaxStudents} Students · ${config.teacherPlan.proStoreCommissionPct}% Store Fee`
-                      : `1 Batch (${config.teacherPlan.freeMaxStudents} Students) · ${config.teacherPlan.freeStorageMb} MB`}
+                    {eff.schoolActiveAndLicensed
+                      ? 'Full access via institution license'
+                      : 'Free student limits active'}
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-slate-400">
-                  Upgrade to Teacher Pro (₹{config.teacherPlan.monthlyPriceInr}/mo or ₹{config.teacherPlan.yearlyPriceInr}/yr) for 10 batches, 1 GB storage, PYQ bank import &amp; lower 10% Book Store fee.
+                  {eff.schoolActiveAndLicensed
+                    ? 'You have full access through your institution license. All features unlocked.'
+                    : 'Solo teachers get free student limits on all study features. Connect to an institution to unlock student management, batch creation & classroom tests.'}
                 </p>
               </>
             ) : (
@@ -206,7 +208,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                 {eff.hasFullProAccess
                   ? 'Extend / Manage Pass'
                   : currentUser.role === 'teacher'
-                    ? `Upgrade Teacher Pro (₹${config.teacherPlan.monthlyPriceInr}/mo)`
+                    ? `Connect to Institution for Full Access`
                     : `Unlock 3-in-1 Pro Pass (From ₹${visiblePlans[0]?.priceInr || 35}/mo)`}
               </span>
               {expandedPlans ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
@@ -361,43 +363,15 @@ export const PlanEntitlementBanner: React.FC = () => {
       {expandedPlans && (
         <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-4">
           {currentUser.role === 'teacher' ? (
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <div className="rounded-xl border border-indigo-500/30 bg-slate-900 p-4 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-slate-100">Teacher Pro · 1 Month</p>
-                  <p className="text-xs text-slate-400">10 Batches · 300 Students · 1 GB Storage · 10% Store Fee</p>
-                </div>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  onClick={() => {
-                    const res = activateIndependentPlan(currentUser, 'teacher_pro_1m', institution);
-                    setTick((t) => t + 1);
-                    showFlash(res.ok, res.message);
-                    setExpandedPlans(false);
-                  }}
-                >
-                  Activate ₹{config.teacherPlan.monthlyPriceInr}/mo
-                </Button>
-              </div>
-              <div className="rounded-xl border border-emerald-500/30 bg-slate-900 p-4 flex items-center justify-between">
-                <div>
-                  <p className="text-sm font-bold text-slate-100">Teacher Pro · 1 Year ⭐</p>
-                  <p className="text-xs text-slate-400">Full Academic Session · Save 44%</p>
-                </div>
-                <Button
-                  variant="success"
-                  size="sm"
-                  onClick={() => {
-                    const res = activateIndependentPlan(currentUser, 'teacher_pro_1y', institution);
-                    setTick((t) => t + 1);
-                    showFlash(res.ok, res.message);
-                    setExpandedPlans(false);
-                  }}
-                >
-                  Activate ₹{config.teacherPlan.yearlyPriceInr}/yr
-                </Button>
-              </div>
+            <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 space-y-2">
+              <p className="text-sm font-bold text-amber-200">🔗 Connect to an Institution</p>
+              <p className="text-xs text-slate-400">
+                Teacher Pro plans have been removed. As a solo teacher, you get free student limits on all study features.
+                Connect to an institution to unlock student management, batch creation, classroom tests & full AI access.
+              </p>
+              <p className="text-xs text-slate-500">
+                📚 Books · 📝 PYQ · 🤖 AI Chat · 📸 Photo Doubt · 🔊 Voice AI — all available with free limits.
+              </p>
             </div>
           ) : (
             <>

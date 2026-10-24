@@ -1,9 +1,8 @@
 import type { Institution, Question, Test, TestAttempt, UserProfile } from '../types';
 
-export type PlanBand = 'free' | 'junior' | 'senior' | 'teacher_pro';
+export type PlanBand = 'free' | 'junior' | 'senior';
 export type PlanDurationId = '1m' | '3m' | '6m' | '1y';
-export type SchoolTrackId = 'track1_junior' | 'track2_senior';
-export type SchoolSlabId = 'trial' | 'slab_1_small' | 'slab_2_medium' | 'slab_3_mega';
+export type SchoolPlanTier = 'A' | 'B' | 'C';
 export type LicenseStatus = 'trial' | 'active' | 'grace_period' | 'paused' | 'expired';
 export type StudentSeatStatus = 'active' | 'hold' | 'removed';
 export type FeatureOverrideMode = 'on' | 'off' | 'free';
@@ -54,6 +53,8 @@ export interface MonetizationFeatureSpec {
   /** Estimated monthly server/AI cost in INR per unit (used by Loss-Guard calculator). */
   estMonthlyCostPerUnitInr: number;
   isBoolean?: boolean;
+  /** True = only institution-linked accounts can access this feature. */
+  institutionOnly?: boolean;
 }
 
 export interface IndependentPlanCardConfig {
@@ -70,44 +71,22 @@ export interface IndependentPlanCardConfig {
   enabled: boolean;
 }
 
-export interface IndependentTeacherPlanConfig {
-  monthlyPriceInr: number;
-  monthlyMrpInr: number;
-  yearlyPriceInr: number;
-  yearlyMrpInr: number;
-  freeMaxBatches: number;
-  freeMaxStudents: number;
-  freeMaxTestsTotal: number;
-  freeStorageMb: number;
-  freeStoreCommissionPct: number;
-  proMaxBatches: number;
-  proMaxStudents: number;
-  proMaxTestsPerBatchMo: number;
-  proStorageMb: number;
-  proStoreCommissionPct: number;
-  proAiChatDaily: number;
-  proAiChatMonthly: number;
-  proAiToolsDaily: number;
-  proAiToolsMonthly: number;
-  /** When false, new Teacher Pro purchases are blocked (paused). */
-  enabled: boolean;
-}
-
-export interface SchoolSlabConfig {
-  id: SchoolSlabId;
+export interface SchoolPlanConfig {
+  id: 'plan_a' | 'plan_b' | 'plan_c';
+  tier: SchoolPlanTier;
   name: string;
-  minSeats: number;
-  maxSeats: number;
-  trialDays?: number;
-  track1MonthlyPerSeatInr: number;
-  track1YearlyPerSeatInr: number;
-  track2MonthlyPerSeatInr: number;
-  track2YearlyPerSeatInr: number;
-  freeTeachersPer50Seats: number;
-  extraTeacherYearlyInr: number;
-  classroomTestsPerBatchMo: number;
-  storageMbPer50Seats: number;
-  directoryBadge: 'none' | 'verified' | 'featured';
+  monthlyPricePerSeatInr: number;
+  yearlyPricePerSeatInr: number;
+  teacherCount: number;
+  booksChaptersPerSubject: number;
+  pyqDailyLimit: number;
+  aiChatDaily: number;
+  aiStudyToolsDaily: number;
+  photoDoubtDaily: number;
+  aiVoiceDaily: number;
+  callsDailyMinutes: number;
+  customTestsPerMonth: number;
+  analyticsHistoryDays: number;
 }
 
 export interface FeatureQuotaValue {
@@ -141,8 +120,7 @@ export interface InstitutionLicenseConfig {
   schoolConnectId: string;
   institutionName: string;
   planMode: 'standard' | 'custom';
-  track: SchoolTrackId;
-  slabId: SchoolSlabId;
+  planTier: SchoolPlanTier;
   status: LicenseStatus;
   totalSeats: number;
   startDate: string;
@@ -214,8 +192,7 @@ export interface PlatformMonetizationConfig {
   inactivityDeleteDays: number;
   chatMediaExpireDays: number;
   independentPlans: IndependentPlanCardConfig[];
-  teacherPlan: IndependentTeacherPlanConfig;
-  schoolSlabs: SchoolSlabConfig[];
+  schoolPlans: SchoolPlanConfig[];
   globalQuotas: Record<MonetizationFeatureKey, FeatureQuotaValue>;
   institutionLicenses: Record<string, InstitutionLicenseConfig>;
   /** Community AI key pool — user-contributed keys with daily usage tracking. */
@@ -293,6 +270,7 @@ export const MONETIZATION_FEATURES: MonetizationFeatureSpec[] = [
     freeDefault: 15,
     paidDefault: 200,
     estMonthlyCostPerUnitInr: 0.15,
+    institutionOnly: true,
   },
   {
     number: 2,
@@ -326,6 +304,7 @@ export const MONETIZATION_FEATURES: MonetizationFeatureSpec[] = [
     freeDefault: 1,
     paidDefault: 10,
     estMonthlyCostPerUnitInr: 0.05,
+    institutionOnly: true,
   },
   {
     number: 5,
@@ -472,6 +451,7 @@ export const MONETIZATION_FEATURES: MonetizationFeatureSpec[] = [
     freeDefault: 2,
     paidDefault: 25,
     estMonthlyCostPerUnitInr: 0.05,
+    institutionOnly: true,
   },
   {
     number: 18,
@@ -683,88 +663,57 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       enabled: true,
     },
   ],
-  teacherPlan: {
-    monthlyPriceInr: 149,
-    monthlyMrpInr: 299,
-    yearlyPriceInr: 999,
-    yearlyMrpInr: 1999,
-    freeMaxBatches: 1,
-    freeMaxStudents: 15,
-    freeMaxTestsTotal: 3,
-    freeStorageMb: 25,
-    freeStoreCommissionPct: 15,
-    proMaxBatches: 10,
-    proMaxStudents: 300,
-    proMaxTestsPerBatchMo: 30,
-    proStorageMb: 1024,
-    proStoreCommissionPct: 10,
-    proAiChatDaily: 50,
-    proAiChatMonthly: 500,
-    proAiToolsDaily: 20,
-    proAiToolsMonthly: 150,
-    enabled: true,
-  },
-  schoolSlabs: [
+  schoolPlans: [
     {
-      id: 'trial',
-      name: '7-Day Campus Demo Trial',
-      minSeats: 1,
-      maxSeats: 15,
-      trialDays: 7,
-      track1MonthlyPerSeatInr: 0,
-      track1YearlyPerSeatInr: 0,
-      track2MonthlyPerSeatInr: 0,
-      track2YearlyPerSeatInr: 0,
-      freeTeachersPer50Seats: 1,
-      extraTeacherYearlyInr: 249,
-      classroomTestsPerBatchMo: 2,
-      storageMbPer50Seats: 50,
-      directoryBadge: 'none',
+      id: 'plan_a',
+      tier: 'A',
+      name: 'Starter',
+      monthlyPricePerSeatInr: 49,
+      yearlyPricePerSeatInr: 499,
+      teacherCount: 2,
+      booksChaptersPerSubject: 2,
+      pyqDailyLimit: 15,
+      aiChatDaily: 10,
+      aiStudyToolsDaily: 3,
+      photoDoubtDaily: 0,
+      aiVoiceDaily: 0,
+      callsDailyMinutes: 10,
+      customTestsPerMonth: 0,
+      analyticsHistoryDays: 7,
     },
     {
-      id: 'slab_1_small',
-      name: 'Slab 1 · Small Institute (30–150 Seats)',
-      minSeats: 30,
-      maxSeats: 150,
-      track1MonthlyPerSeatInr: 12,
-      track1YearlyPerSeatInr: 129,
-      track2MonthlyPerSeatInr: 18,
-      track2YearlyPerSeatInr: 179,
-      freeTeachersPer50Seats: 5,
-      extraTeacherYearlyInr: 249,
-      classroomTestsPerBatchMo: 25,
-      storageMbPer50Seats: 400,
-      directoryBadge: 'verified',
+      id: 'plan_b',
+      tier: 'B',
+      name: 'Complete',
+      monthlyPricePerSeatInr: 99,
+      yearlyPricePerSeatInr: 999,
+      teacherCount: 5,
+      booksChaptersPerSubject: 999,
+      pyqDailyLimit: 9999,
+      aiChatDaily: 50,
+      aiStudyToolsDaily: 15,
+      photoDoubtDaily: 4,
+      aiVoiceDaily: 4,
+      callsDailyMinutes: 30,
+      customTestsPerMonth: 10,
+      analyticsHistoryDays: 30,
     },
     {
-      id: 'slab_2_medium',
-      name: 'Slab 2 · Medium School (151–500 Seats)',
-      minSeats: 151,
-      maxSeats: 500,
-      track1MonthlyPerSeatInr: 10,
-      track1YearlyPerSeatInr: 99,
-      track2MonthlyPerSeatInr: 15,
-      track2YearlyPerSeatInr: 149,
-      freeTeachersPer50Seats: 5,
-      extraTeacherYearlyInr: 249,
-      classroomTestsPerBatchMo: 25,
-      storageMbPer50Seats: 400,
-      directoryBadge: 'verified',
-    },
-    {
-      id: 'slab_3_mega',
-      name: 'Slab 3 · Mega Campus (501+ Seats)',
-      minSeats: 501,
-      maxSeats: 10000,
-      track1MonthlyPerSeatInr: 8,
-      track1YearlyPerSeatInr: 79,
-      track2MonthlyPerSeatInr: 12,
-      track2YearlyPerSeatInr: 119,
-      freeTeachersPer50Seats: 5,
-      extraTeacherYearlyInr: 249,
-      classroomTestsPerBatchMo: 30,
-      storageMbPer50Seats: 500,
-      directoryBadge: 'featured',
+      id: 'plan_c',
+      tier: 'C',
+      name: 'Pro',
+      monthlyPricePerSeatInr: 149,
+      yearlyPricePerSeatInr: 1499,
+      teacherCount: 10,
+      booksChaptersPerSubject: 999,
+      pyqDailyLimit: 9999,
+      aiChatDaily: 50,
+      aiStudyToolsDaily: 15,
+      photoDoubtDaily: 4,
+      aiVoiceDaily: 4,
+      callsDailyMinutes: 30,
+      customTestsPerMonth: 30,
+      analyticsHistoryDays: 90,
     },
   ],
   globalQuotas: buildDefaultGlobalQuotas(),
@@ -867,14 +816,7 @@ export function ensureInstitutionLicense(
   const now = new Date();
   const currentMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
   const seatCount = Math.max(inst.enrolledStudents?.length || inst.totalStudents || 15, 15);
-  const slabId: SchoolSlabId =
-    seatCount > 500
-      ? 'slab_3_mega'
-      : seatCount > 150
-        ? 'slab_2_medium'
-        : seatCount >= 30
-          ? 'slab_1_small'
-          : 'trial';
+  const planTier: SchoolPlanTier = seatCount > 500 ? 'C' : seatCount > 150 ? 'B' : 'A';
 
   const seatStates: Record<string, StudentSeatStatus> = {};
   for (const stu of inst.enrolledStudents || []) {
@@ -887,10 +829,9 @@ export function ensureInstitutionLicense(
     schoolConnectId: code,
     institutionName: inst.name || 'Institution',
     planMode: 'standard',
-    track: 'track2_senior',
-    slabId,
-    status: slabId === 'trial' ? 'trial' : 'active',
-    totalSeats: Math.max(seatCount, slabId === 'trial' ? 15 : 50),
+    planTier,
+    status: planTier === 'A' ? 'trial' : 'active',
+    totalSeats: Math.max(seatCount, planTier === 'A' ? 15 : 50),
     startDate: new Date(now.getTime() - 15 * 86400000).toISOString().slice(0, 10),
     expiryDate: new Date(now.getTime() + 350 * 86400000).toISOString().slice(0, 10),
     seatStates,
@@ -997,16 +938,13 @@ export function calculateRoundMonthTopUp(
     : 180;
   const wholeMonthsRemaining = Math.max(1, Math.min(12, Math.round(diffDays / 30)));
 
-  const slab =
-    config.schoolSlabs.find((s) => s.id === license.slabId) || config.schoolSlabs[1];
-  const defaultMo =
-    license.track === 'track1_junior'
-      ? slab.track1MonthlyPerSeatInr
-      : slab.track2MonthlyPerSeatInr;
+  const plan =
+    config.schoolPlans.find((s) => s.tier === license.planTier) || config.schoolPlans[0];
+  const defaultMo = plan.monthlyPricePerSeatInr;
   const monthlyRatePerSeatInr =
     license.planMode === 'custom' && license.customPricePerStudentMoInr !== undefined
       ? license.customPricePerStudentMoInr
-      : defaultMo || 15;
+      : defaultMo || 99;
 
   const cleanSeats = Math.max(1, Math.floor(extraSeats));
   const totalTopUpAmountInr = cleanSeats * monthlyRatePerSeatInr * wholeMonthsRemaining;
@@ -1224,26 +1162,19 @@ export function computeInstituteUsageXRay(
   const ownBooksUsedPct = Math.min(90, Math.max(2, (activityLevel * 5) % 35));
   const callMinutesUsed = (activityLevel * 3) % 25;
 
-  const storageCapMb =
-    license.featureOverrides.cloudStorageAndParentAi?.limit ??
-    Math.ceil(license.totalSeats / 50) * 400;
-  const storageUsedMb = Math.min(
-    storageCapMb,
-    Math.round(classroomTestsCreated * 4.5 + (safeQuestions.length > 0 ? 45 : 15)),
-  );
-  const storageUtilizationPct = Math.min(
-    100,
-    Math.round((storageUsedMb / Math.max(1, storageCapMb)) * 100),
-  );
-
-  const slab =
-    config.schoolSlabs.find((s) => s.id === license.slabId) || config.schoolSlabs[1];
+  const plan =
+    config.schoolPlans.find((s) => s.tier === license.planTier) || config.schoolPlans[0];
   const ratePerStudentMo =
     license.planMode === 'custom' && license.customPricePerStudentMoInr !== undefined
       ? license.customPricePerStudentMoInr
-      : license.track === 'track1_junior'
-        ? slab.track1MonthlyPerSeatInr
-        : slab.track2MonthlyPerSeatInr;
+      : plan.monthlyPricePerSeatInr;
+
+  // Storage is unlimited — no cap
+  const storageCapMb = Infinity;
+  const storageUsedMb = Math.round(
+    classroomTestsCreated * 4.5 + (safeQuestions.length > 0 ? 45 : 15),
+  );
+  const storageUtilizationPct = 0; // No limit — always 0% used vs unlimited
 
   const monthlyFeePaidInr = activeSeats * (ratePerStudentMo || 15);
   const realCostPerActiveStudent =

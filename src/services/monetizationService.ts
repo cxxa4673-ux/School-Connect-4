@@ -41,14 +41,10 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
         Array.isArray(parsed.independentPlans) && parsed.independentPlans.length > 0
           ? parsed.independentPlans.map((p) => ({ ...p, enabled: p.enabled ?? true }))
           : DEFAULT_MONETIZATION_CONFIG.independentPlans,
-      teacherPlan: {
-        ...DEFAULT_MONETIZATION_CONFIG.teacherPlan,
-        ...(parsed.teacherPlan || {}),
-      },
-      schoolSlabs:
-        Array.isArray(parsed.schoolSlabs) && parsed.schoolSlabs.length > 0
-          ? parsed.schoolSlabs
-          : DEFAULT_MONETIZATION_CONFIG.schoolSlabs,
+      schoolPlans:
+        Array.isArray(parsed.schoolPlans) && parsed.schoolPlans.length > 0
+          ? parsed.schoolPlans
+          : DEFAULT_MONETIZATION_CONFIG.schoolPlans,
       globalQuotas: {
         ...DEFAULT_MONETIZATION_CONFIG.globalQuotas,
         ...(parsed.globalQuotas || {}),
@@ -298,41 +294,7 @@ export function activateIndependentPlan(
   const current = loadUserSubscription(user.id);
   const now = new Date();
 
-  if (planId === 'teacher_pro_1m' || planId === 'teacher_pro_1y') {
-    // ── Guard: Teacher Pro plan must be enabled for new purchases ──
-    if (!config.teacherPlan.enabled) {
-      return {
-        ok: false,
-        message:
-          'Teacher Pro plan is currently paused for new purchases. Please try again later or contact support.',
-        subscription: current,
-      };
-    }
-    const days = planId === 'teacher_pro_1y' ? 365 : 30;
-    const price =
-      planId === 'teacher_pro_1y'
-        ? config.teacherPlan.yearlyPriceInr
-        : config.teacherPlan.monthlyPriceInr;
-    const next: UserSubscriptionState = {
-      ...current,
-      planId,
-      band: 'teacher_pro',
-      status: 'active',
-      lockedPriceInr: price,
-      startedAt: now.toISOString(),
-      expiresAt: new Date(now.getTime() + days * 86400000).toISOString(),
-    };
-    saveUserSubscription(next);
-    // Track analytics: teacher plan purchase
-    try {
-      trackPlanPurchase(planId, price);
-    } catch { /* analytics tracking failure should not break purchase */ }
-    return {
-      ok: true,
-      message: `Teacher Pro Plan (${days} days) activated at locked price ₹${price}!`,
-      subscription: next,
-    };
-  }
+  // Teacher Pro plans removed — solo teachers use free student limits.
 
   const card = config.independentPlans.find((p) => p.id === planId);
   if (!card) {
@@ -840,16 +802,8 @@ export function checkAndConsumeAiQuota(
     ? globalQ.monthlyPaidCap ?? globalQ.paidLimit * 8
     : globalQ.monthlyFreeCap ?? globalQ.freeLimit * 5;
 
-  // Honor Teacher Pro configured AI limits from Tab 1 -> Section 1B
-  if (user?.role === 'teacher' && eff.hasFullProAccess) {
-    if (kind === 'aiChat') {
-      dailyLimit = config.teacherPlan.proAiChatDaily || dailyLimit;
-      monthlyLimit = config.teacherPlan.proAiChatMonthly || monthlyLimit;
-    } else if (kind === 'aiTools') {
-      dailyLimit = config.teacherPlan.proAiToolsDaily || dailyLimit;
-      monthlyLimit = config.teacherPlan.proAiToolsMonthly || monthlyLimit;
-    }
-  }
+  // Teacher Pro removed — teachers use global paid limits (same as students)
+  // Solo teachers get free limits; institution-linked teachers get paid limits via school license.
 
   if (eff.schoolActiveAndLicensed && schoolOverride) {
     if (schoolOverride.mode === 'off') {
@@ -1331,8 +1285,6 @@ export function getAllPlanAnalytics(): Array<PlanAnalyticsSummary & { planLabel:
   const config = loadMonetizationConfig();
   const planIds = new Set<string>();
   for (const p of config.independentPlans) planIds.add(p.id);
-  planIds.add('teacher_pro_1m');
-  planIds.add('teacher_pro_1y');
 
   const results = [];
   for (const planId of planIds) {
@@ -1341,8 +1293,8 @@ export function getAllPlanAnalytics(): Array<PlanAnalyticsSummary & { planLabel:
     results.push({
       ...summary,
       planId,
-      planLabel: plan?.durationLabel || (planId === 'teacher_pro_1m' ? 'Teacher Pro (1 Month)' : planId === 'teacher_pro_1y' ? 'Teacher Pro (1 Year)' : planId),
-      priceInr: plan?.priceInr || config.teacherPlan.monthlyPriceInr,
+      planLabel: plan?.durationLabel || planId,
+      priceInr: plan?.priceInr || 0,
     });
   }
   return results;

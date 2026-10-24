@@ -35,8 +35,8 @@ import {
   type LicenseStatus,
   type MonetizationFeatureKey,
   type PlatformMonetizationConfig,
-  type SchoolSlabId,
-  type SchoolTrackId,
+  type SchoolPlanTier,
+  type SchoolPlanConfig,
   type StudentSeatStatus,
 } from '../../lib/monetization';
 import {
@@ -48,7 +48,7 @@ import {
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
-type MainTab = 'student' | 'teacher' | 'dependent';
+type MainTab = 'student' | 'dependent';
 type DependentSection = 'standard_slabs' | 'custom_builder' | 'usage_xray';
 
 const CATEGORY_LABELS: Record<FeatureCategory, { title: string; subtitle: string }> = {
@@ -176,12 +176,9 @@ export const AdminMonetizationPanel: React.FC = () => {
   }, [config]);
 
   const customSchoolEcon = useMemo(() => {
-    const slab =
-      config.schoolSlabs.find((s) => s.id === currentSchoolLicense.slabId) || config.schoolSlabs[1];
-    const baseMo =
-      currentSchoolLicense.track === 'track1_junior'
-        ? slab.track1MonthlyPerSeatInr
-        : slab.track2MonthlyPerSeatInr;
+    const plan =
+      config.schoolPlans.find((s) => s.tier === currentSchoolLicense.planTier) || config.schoolPlans[1];
+    const baseMo = plan.monthlyPricePerSeatInr;
     const effectiveMo =
       currentSchoolLicense.planMode === 'custom' &&
       currentSchoolLicense.customPricePerStudentMoInr !== undefined
@@ -191,7 +188,7 @@ export const AdminMonetizationPanel: React.FC = () => {
       config,
       effectiveMo,
       currentSchoolLicense.featureOverrides,
-      currentSchoolLicense.track === 'track1_junior',
+      false,
     );
   }, [config, currentSchoolLicense]);
 
@@ -310,14 +307,6 @@ export const AdminMonetizationPanel: React.FC = () => {
           >
             <Sparkles className="h-4 w-4" />
             <span>Student Plans</span>
-          </Chip>
-          <Chip
-            selected={mainTab === 'teacher'}
-            onClick={() => setMainTab('teacher')}
-            className="justify-center py-3 text-xs font-bold"
-          >
-            <Users className="h-4 w-4" />
-            <span>Teacher Plan</span>
           </Chip>
           <Chip
             selected={mainTab === 'dependent'}
@@ -524,6 +513,10 @@ export const AdminMonetizationPanel: React.FC = () => {
                 <p className="text-xs text-slate-400">
                   Set the global Free limit, Paid limit, Monthly Dual-Cap, or mark any feature Free/Off across the platform.
                 </p>
+                <p className="text-xs text-amber-300/80 mt-1">
+                  🔒 Features marked "Institution Only" are locked for solo teachers — they unlock only when a teacher links to an institution.
+                  Solo teachers automatically get free student limits on all other features.
+                </p>
               </div>
               <div className="flex flex-wrap gap-1.5">
                 {(['all', 'seats_access', 'content_pyq', 'tests_analytics', 'ai_storage_calls'] as const).map(
@@ -620,6 +613,11 @@ export const AdminMonetizationPanel: React.FC = () => {
                         <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs text-amber-300">
                           Unit: {spec.unit}
                         </span>
+                        {spec.institutionOnly && (
+                          <span className="rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-semibold text-amber-300">
+                            🔒 Institution Only
+                          </span>
+                        )}
                       </div>
                       <p className="mt-1.5 text-xs leading-4 text-slate-400">{spec.description}</p>
                     </div>
@@ -731,271 +729,6 @@ export const AdminMonetizationPanel: React.FC = () => {
         </div>
       )}
 
-      {/* =====================================================================
-          TAB 2: TEACHER PLAN
-         ===================================================================== */}
-      {mainTab === 'teacher' && (
-        <div className="space-y-5" data-testid="monetization-tab-teacher">
-
-                    {/* SECTION 1B: INDEPENDENT TEACHER PLAN */}
-          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
-            <div>
-              <h3 className="text-base font-bold text-slate-100">
-                👨‍🏫 Section 1B · Independent Teacher Plan (Free Demo vs Teacher Pro)
-              </h3>
-              <p className="text-xs text-slate-400">
-                Controls for solo teachers running private tuition batches without an institution license.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-              {/* Free Teacher Tier */}
-              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
-                <h4 className="text-sm font-bold text-slate-200">🟢 Teacher Free Tier (₹0)</h4>
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="text-xs text-slate-400">
-                    Max Batches
-                    <input
-                      type="number"
-                      min={1}
-                      value={config.teacherPlan.freeMaxBatches}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            freeMaxBatches: Math.max(1, Number(e.target.value) || 1),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Max Students Total
-                    <input
-                      type="number"
-                      min={1}
-                      value={config.teacherPlan.freeMaxStudents}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            freeMaxStudents: Math.max(1, Number(e.target.value) || 15),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Demo Classroom Tests
-                    <input
-                      type="number"
-                      min={1}
-                      value={config.teacherPlan.freeMaxTestsTotal}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            freeMaxTestsTotal: Math.max(1, Number(e.target.value) || 3),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Cloud Storage (MB)
-                    <input
-                      type="number"
-                      min={5}
-                      value={config.teacherPlan.freeStorageMb}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            freeStorageMb: Math.max(5, Number(e.target.value) || 25),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400 col-span-2">
-                    Book Store Platform Commission (%)
-                    <input
-                      type="number"
-                      min={0}
-                      max={50}
-                      value={config.teacherPlan.freeStoreCommissionPct}
-                      onChange={(e) => {
-                        const n = Number(e.target.value);
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            freeStoreCommissionPct: Number.isFinite(n) ? Math.max(0, n) : 15,
-                          },
-                        });
-                      }}
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                </div>
-              </div>
-
-              {/* Pro Teacher Tier */}
-              <div className="rounded-2xl border border-indigo-500/30 bg-slate-950 p-4 space-y-3">
-                <div className="flex items-center justify-between gap-2">
-                  <h4 className="text-sm font-bold text-indigo-300">
-                    🔥 Teacher Pro Plan (Live Editable Price &amp; Quotas)
-                  </h4>
-                  <Chip
-                    selected={config.teacherPlan.enabled}
-                    onClick={() =>
-                      setConfig({
-                        ...config,
-                        teacherPlan: {
-                          ...config.teacherPlan,
-                          enabled: !config.teacherPlan.enabled,
-                        },
-                      })
-                    }
-                  >
-                    {config.teacherPlan.enabled ? 'Active' : 'Paused'}
-                  </Chip>
-                </div>
-                {!config.teacherPlan.enabled && (
-                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
-                    <Power className="w-3.5 h-3.5" />
-                    Paused — new Teacher Pro purchases blocked. Existing subscribers keep access.
-                  </div>
-                )}
-                <div className="grid grid-cols-2 gap-3">
-                  <label className="text-xs text-slate-400">
-                    Monthly Price (₹)
-                    <input
-                      type="number"
-                      min={19}
-                      value={config.teacherPlan.monthlyPriceInr}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            monthlyPriceInr: Math.max(19, Number(e.target.value) || 149),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1 font-bold'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Yearly Price (₹)
-                    <input
-                      type="number"
-                      min={99}
-                      value={config.teacherPlan.yearlyPriceInr}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            yearlyPriceInr: Math.max(99, Number(e.target.value) || 999),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1 font-bold'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Max Batches
-                    <input
-                      type="number"
-                      min={1}
-                      value={config.teacherPlan.proMaxBatches}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            proMaxBatches: Math.max(1, Number(e.target.value) || 10),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Max Students Total
-                    <input
-                      type="number"
-                      min={10}
-                      value={config.teacherPlan.proMaxStudents}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            proMaxStudents: Math.max(10, Number(e.target.value) || 300),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Cloud Storage (MB)
-                    <input
-                      type="number"
-                      min={50}
-                      value={config.teacherPlan.proStorageMb}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            proStorageMb: Math.max(50, Number(e.target.value) || 1024),
-                          },
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Book Store Fee (%)
-                    <input
-                      type="number"
-                      min={0}
-                      max={50}
-                      value={config.teacherPlan.proStoreCommissionPct}
-                      onChange={(e) => {
-                        const n = Number(e.target.value);
-                        setConfig({
-                          ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            proStoreCommissionPct: Number.isFinite(n) ? Math.max(0, n) : 10,
-                          },
-                        });
-                      }}
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                </div>
-              </div>
-            </div>
-          </section>
-        </div>
-      )}
-
-      {/* =====================================================================
-          TAB 2: DEPENDENT (SCHOOL / INSTITUTE) MANAGER — 3 SECTIONS
-         ===================================================================== */}
       {mainTab === 'dependent' && (
         <div className="space-y-5" data-testid="monetization-tab-dependent">
           {/* 3-Section Switcher inside Tab 2 */}
@@ -1037,10 +770,10 @@ export const AdminMonetizationPanel: React.FC = () => {
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <h3 className="text-base font-bold text-slate-100">
-                    🏫 Section 1 · Standard School &amp; Coaching Slabs (Live Editable Global Rates)
+                    🏫 Section 1 · School Plans — 3 Tiers (A / B / C)
                   </h3>
                   <p className="text-xs text-slate-400">
-                    Change any seat slab price (e.g., 151–500 seats ₹10/mo or ₹15/mo) and click Publish Live Changes to update the default rate for all schools across the platform.
+                    3 plans per student. School assigns each student to a plan tier. Plan B is the most popular.
                   </p>
                 </div>
                 <Button
@@ -1049,120 +782,111 @@ export const AdminMonetizationPanel: React.FC = () => {
                   onClick={() =>
                     handleSaveLiveConfig(
                       config,
-                      'Standard School Slab prices & bundled teacher/storage limits updated live!',
+                      'School Plans (A/B/C) updated live!',
                     )
                   }
                 >
                   <CheckCircle2 className="h-3.5 w-3.5" />
-                  Save Standard School Slabs
+                  Save School Plans
                 </Button>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-                {config.schoolSlabs.map((slab) => (
+              <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+                {config.schoolPlans.map((plan) => (
                   <div
-                    key={slab.id}
-                    className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3"
+                    key={plan.id}
+                    className={`rounded-2xl border p-5 space-y-3 ${
+                      plan.tier === 'B'
+                        ? 'border-2 border-emerald-600/50 bg-emerald-950/20'
+                        : 'border-slate-800 bg-slate-950'
+                    }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-sm font-bold text-slate-100">{slab.name}</span>
-                      <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-semibold text-indigo-300">
-                        {slab.minSeats} – {slab.maxSeats} Seats
+                    {plan.tier === 'B' && (
+                      <span className="inline-block rounded-full bg-emerald-600 px-2.5 py-0.5 text-xs font-bold text-white">
+                        ⭐ MOST POPULAR
                       </span>
+                    )}
+                    <div className="flex items-center justify-between">
+                      <h4 className="text-sm font-bold text-slate-100">
+                        {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
+                      </h4>
+                      <span className="text-xs text-slate-500">Plan {plan.tier}</span>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                      <label className="text-xs text-slate-400">
-                        Track 1 (1–10) ₹/Mo
-                        <input
-                          aria-label={`${slab.id} track1 monthly`}
-                          type="number"
-                          min={0}
-                          value={slab.track1MonthlyPerSeatInr}
-                          onChange={(e) => {
-                            const val = Math.max(0, Number(e.target.value) || 0);
-                            setConfig({
-                              ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, track1MonthlyPerSeatInr: val } : s,
-                              ),
-                            });
-                          }}
-                          className={inputCls + ' mt-1 font-bold'}
-                        />
-                      </label>
-                      <label className="text-xs text-slate-400">
-                        Track 1 (1–10) ₹/Yr
-                        <input
-                          aria-label={`${slab.id} track1 yearly`}
-                          type="number"
-                          min={0}
-                          value={slab.track1YearlyPerSeatInr}
-                          onChange={(e) => {
-                            const val = Math.max(0, Number(e.target.value) || 0);
-                            setConfig({
-                              ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, track1YearlyPerSeatInr: val } : s,
-                              ),
-                            });
-                          }}
-                          className={inputCls + ' mt-1 font-bold'}
-                        />
-                      </label>
-                      <label className="text-xs text-slate-400">
-                        Track 2 (9–12) ₹/Mo
-                        <input
-                          aria-label={`${slab.id} track2 monthly`}
-                          type="number"
-                          min={0}
-                          value={slab.track2MonthlyPerSeatInr}
-                          onChange={(e) => {
-                            const val = Math.max(0, Number(e.target.value) || 0);
-                            setConfig({
-                              ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, track2MonthlyPerSeatInr: val } : s,
-                              ),
-                            });
-                          }}
-                          className={inputCls + ' mt-1 font-bold'}
-                        />
-                      </label>
-                      <label className="text-xs text-slate-400">
-                        Track 2 (9–12) ₹/Yr
-                        <input
-                          aria-label={`${slab.id} track2 yearly`}
-                          type="number"
-                          min={0}
-                          value={slab.track2YearlyPerSeatInr}
-                          onChange={(e) => {
-                            const val = Math.max(0, Number(e.target.value) || 0);
-                            setConfig({
-                              ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, track2YearlyPerSeatInr: val } : s,
-                              ),
-                            });
-                          }}
-                          className={inputCls + ' mt-1 font-bold'}
-                        />
-                      </label>
+                    <div className="flex items-baseline gap-1">
+                      <span className="text-2xl font-extrabold text-slate-100">
+                        ₹{plan.monthlyPricePerSeatInr}
+                      </span>
+                      <span className="text-xs text-slate-500">/student/mo</span>
+                    </div>
+                    <p className="text-xs text-slate-500">
+                      ₹{plan.yearlyPricePerSeatInr}/yr
+                    </p>
+
+                    <div className="space-y-1 text-xs text-slate-400">
+                      <p>👥 {plan.teacherCount} teachers</p>
+                      <p>📚 {plan.booksChaptersPerSubject >= 999 ? 'All chapters' : plan.booksChaptersPerSubject + ' chapters'}</p>
+                      <p>📝 {plan.pyqDailyLimit >= 9999 ? 'Unlimited PYQ' : plan.pyqDailyLimit + ' PYQ/day'}</p>
+                      <p>🤖 {plan.aiChatDaily} AI msgs/day</p>
+                      {plan.photoDoubtDaily > 0 && <p>📸 {plan.photoDoubtDaily} photo doubts/day</p>}
+                      {plan.aiVoiceDaily > 0 && <p>🔊 {plan.aiVoiceDaily} voice clips/day</p>}
+                      <p>📞 {plan.callsDailyMinutes} min calls/day</p>
+                      {plan.customTestsPerMonth > 0 && <p>📝 {plan.customTestsPerMonth} tests/month</p>}
+                      <p>📊 {plan.analyticsHistoryDays}-day analytics</p>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 pt-1">
+                    <div className="grid grid-cols-2 gap-2 pt-2">
                       <label className="text-xs text-slate-400">
-                        Free Teachers / 50 Seats
+                        Monthly ₹
                         <input
+                          aria-label={`Plan ${plan.tier} monthly price`}
+                          type="number"
+                          min={0}
+                          value={plan.monthlyPricePerSeatInr}
+                          onChange={(e) => {
+                            const val = Math.max(0, Number(e.target.value) || 0);
+                            setConfig({
+                              ...config,
+                              schoolPlans: config.schoolPlans.map((s) =>
+                                s.id === plan.id ? { ...s, monthlyPricePerSeatInr: val } : s,
+                              ),
+                            });
+                          }}
+                          className={inputCls + ' mt-1 font-bold'}
+                        />
+                      </label>
+                      <label className="text-xs text-slate-400">
+                        Yearly ₹
+                        <input
+                          aria-label={`Plan ${plan.tier} yearly price`}
+                          type="number"
+                          min={0}
+                          value={plan.yearlyPricePerSeatInr}
+                          onChange={(e) => {
+                            const val = Math.max(0, Number(e.target.value) || 0);
+                            setConfig({
+                              ...config,
+                              schoolPlans: config.schoolPlans.map((s) =>
+                                s.id === plan.id ? { ...s, yearlyPricePerSeatInr: val } : s,
+                              ),
+                            });
+                          }}
+                          className={inputCls + ' mt-1 font-bold'}
+                        />
+                      </label>
+                      <label className="text-xs text-slate-400">
+                        Teachers
+                        <input
+                          aria-label={`Plan ${plan.tier} teacher count`}
                           type="number"
                           min={1}
-                          value={slab.freeTeachersPer50Seats}
+                          value={plan.teacherCount}
                           onChange={(e) => {
                             const val = Math.max(1, Number(e.target.value) || 1);
                             setConfig({
                               ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, freeTeachersPer50Seats: val } : s,
+                              schoolPlans: config.schoolPlans.map((s) =>
+                                s.id === plan.id ? { ...s, teacherCount: val } : s,
                               ),
                             });
                           }}
@@ -1170,35 +894,18 @@ export const AdminMonetizationPanel: React.FC = () => {
                         />
                       </label>
                       <label className="text-xs text-slate-400">
-                        Tests / Batch / Mo
+                        AI Chat/day
                         <input
+                          aria-label={`Plan ${plan.tier} AI chat daily`}
                           type="number"
-                          min={1}
-                          value={slab.classroomTestsPerBatchMo}
+                          min={0}
+                          value={plan.aiChatDaily}
                           onChange={(e) => {
-                            const val = Math.max(1, Number(e.target.value) || 2);
+                            const val = Math.max(0, Number(e.target.value) || 0);
                             setConfig({
                               ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, classroomTestsPerBatchMo: val } : s,
-                              ),
-                            });
-                          }}
-                          className={inputCls + ' mt-1'}
-                        />
-                      </label>
-                      <label className="text-xs text-slate-400">
-                        Storage MB / 50 Seats
-                        <input
-                          type="number"
-                          min={25}
-                          value={slab.storageMbPer50Seats}
-                          onChange={(e) => {
-                            const val = Math.max(25, Number(e.target.value) || 50);
-                            setConfig({
-                              ...config,
-                              schoolSlabs: config.schoolSlabs.map((s) =>
-                                s.id === slab.id ? { ...s, storageMbPer50Seats: val } : s,
+                              schoolPlans: config.schoolPlans.map((s) =>
+                                s.id === plan.id ? { ...s, aiChatDaily: val } : s,
                               ),
                             });
                           }}
@@ -1209,12 +916,17 @@ export const AdminMonetizationPanel: React.FC = () => {
                   </div>
                 ))}
               </div>
+
+              <div className="rounded-xl border border-slate-800 bg-slate-950 p-4">
+                <p className="text-xs text-slate-400">
+                  📊 <b>Per-Student Assignment:</b> Each student in the school is assigned to one plan tier (A, B, or C).
+                  The school pays the plan price per student per month. Students get the features of their assigned plan.
+                  Plan B (₹99/mo) is the most popular — it includes all books, unlimited PYQ, full AI (chat + photo + voice),
+                  and 10 custom tests per month.
+                </p>
+              </div>
             </section>
           )}
-
-          {/* -----------------------------------------------------------------
-              SECTION 2: CUSTOM SCHOOL BUILDER & SEAT MANAGER (PLAN C BY SC-INS)
-             ----------------------------------------------------------------- */}
           {depSection === 'custom_builder' && (
             <div className="space-y-5" data-testid="dependent-section-custom-builder">
               {/* Lookup bar by SC-INS-xxxx ID */}
@@ -1318,17 +1030,18 @@ export const AdminMonetizationPanel: React.FC = () => {
                   </label>
 
                   <label className="text-xs text-slate-400">
-                    Campus Track
+                    Plan Tier
                     <select
-                      aria-label="Campus track"
-                      value={currentSchoolLicense.track}
+                      aria-label="School plan tier"
+                      value={currentSchoolLicense.planTier}
                       onChange={(e) =>
-                        updateCurrentSchoolLicense({ track: e.target.value as SchoolTrackId })
+                        updateCurrentSchoolLicense({ planTier: e.target.value as SchoolPlanTier })
                       }
                       className={inputCls + ' mt-1'}
                     >
-                      <option value="track1_junior">Track 1 · Junior/Board (1–10)</option>
-                      <option value="track2_senior">Track 2 · Senior/JEE-NEET (9–12)</option>
+                      <option value="A">Plan A · Starter (₹49/mo)</option>
+                      <option value="B">Plan B · Complete (₹99/mo)</option>
+                      <option value="C">Plan C · Pro (₹149/mo)</option>
                     </select>
                   </label>
 
