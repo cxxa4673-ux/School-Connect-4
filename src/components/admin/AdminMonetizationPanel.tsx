@@ -17,7 +17,6 @@ import {
   Clock,
   Trash2,
   Zap,
-  GraduationCap,
   Power,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -338,86 +337,44 @@ export const AdminMonetizationPanel: React.FC = () => {
         <div className="space-y-5" data-testid="monetization-tab-student">
           {/* SECTION 1A: STUDENT PLANS & LIVE PRICING */}
           <div className="space-y-5">
-            {/* Live Loss-Guard Status Strip */}
+            {/* Simplified Overview Cards */}
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">
-                  Junior Pass (Class 1–8) 1M Economics
+                  👶 Junior Pass
                 </p>
                 <p className="mt-1 text-lg font-extrabold text-slate-100">
-                  Price ₹{junior1MEcon.effectiveMonthlyPriceInr} · Cost ₹{junior1MEcon.estMonthlyCostInr}
+                  ₹{junior1MEcon.effectiveMonthlyPriceInr}/mo
                 </p>
-                <p
-                  className={`mt-1 text-xs font-semibold ${
-                    junior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
-                  }`}
-                >
-                  {junior1MEcon.isLossWarning
-                    ? junior1MEcon.warningMessage
-                    : `Safe Net Profit: +₹${junior1MEcon.netMonthlyProfitInr}/mo (${junior1MEcon.marginPct}% Margin)`}
+                <p className={`mt-1 text-xs font-semibold ${junior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'}`}>
+                  {junior1MEcon.isLossWarning ? '⚠️ Low Margin' : `✓ +₹${junior1MEcon.netMonthlyProfitInr}/mo profit`}
                 </p>
               </div>
-
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                  Senior Pass (Class 9–12/Dropper) 1M Economics
+                  🚀 Senior Pass
                 </p>
                 <p className="mt-1 text-lg font-extrabold text-slate-100">
-                  Price ₹{senior1MEcon.effectiveMonthlyPriceInr} · Cost ₹{senior1MEcon.estMonthlyCostInr}
+                  ₹{senior1MEcon.effectiveMonthlyPriceInr}/mo
                 </p>
-                <p
-                  className={`mt-1 text-xs font-semibold ${
-                    senior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
-                  }`}
-                >
-                  {senior1MEcon.isLossWarning
-                    ? senior1MEcon.warningMessage
-                    : `Safe Net Profit: +₹${senior1MEcon.netMonthlyProfitInr}/mo (${senior1MEcon.marginPct}% Margin)`}
+                <p className={`mt-1 text-xs font-semibold ${senior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'}`}>
+                  {senior1MEcon.isLossWarning ? '⚠️ Low Margin' : `✓ +₹${senior1MEcon.netMonthlyProfitInr}/mo profit`}
                 </p>
               </div>
-
               <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                  AI Booster Top-Up Pack (Live Editable)
+                  ⚡ AI Booster Pack
                 </p>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  <label className="text-xs text-slate-400">
-                    Price (₹)
-                    <input
-                      aria-label="AI Booster Price INR"
-                      type="number"
-                      min={9}
-                      value={config.aiBoosterPriceInr}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          aiBoosterPriceInr: Math.max(9, Number(e.target.value) || 29),
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                  <label className="text-xs text-slate-400">
-                    Extra AI Runs
-                    <input
-                      aria-label="AI Booster Credits"
-                      type="number"
-                      min={10}
-                      value={config.aiBoosterCredits}
-                      onChange={(e) =>
-                        setConfig({
-                          ...config,
-                          aiBoosterCredits: Math.max(10, Number(e.target.value) || 100),
-                        })
-                      }
-                      className={inputCls + ' mt-1'}
-                    />
-                  </label>
-                </div>
+                <p className="mt-1 text-lg font-extrabold text-slate-100">
+                  ₹{config.aiBoosterPriceInr}
+                </p>
+                <p className="mt-1 text-xs text-slate-400">
+                  {config.aiBoosterCredits} AI credits
+                </p>
               </div>
             </div>
 
-            {/* Junior & Senior Plan Editable Grid */}
+            {/* Plan Cards */}
             {(['junior', 'senior'] as const).map((band) => {
               const bandPlans = config.independentPlans.filter((p) => p.band === band);
               return (
@@ -429,11 +386,11 @@ export const AdminMonetizationPanel: React.FC = () => {
                     <div>
                       <h3 className="text-base font-bold text-slate-100">
                         {band === 'junior'
-                          ? '👶 Junior All-in-One Pro Pass (Class 1 to 8 — Boards, 69 Books, Mind Maps, AI)'
-                          : '🚀 Senior & Exam All-in-One Pro Pass (Class 9–12 & Dropper — 6-Tab PYQ, CBT, SQPs, 69 Books, AI)'}
+                          ? '👶 Junior Pro Pass (Class 1–8)'
+                          : '🚀 Senior Pro Pass (Class 9–12 & Dropper)'}
                       </h3>
                       <p className="text-xs text-slate-400">
-                        Edit any price or MRP below and click Publish Live Changes to update the website immediately.
+                        Edit prices below and click Publish Live Changes to update the website.
                       </p>
                     </div>
                     <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">
@@ -453,56 +410,37 @@ export const AdminMonetizationPanel: React.FC = () => {
                       return (
                         <div
                           key={plan.id}
-                          className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3"
+                          className={`rounded-2xl border p-4 space-y-3 ${plan.enabled ? 'border-slate-800 bg-slate-950' : 'border-amber-800 bg-amber-950/20'}`}
                         >
                           <div className="flex items-center justify-between gap-2">
                             <span className="text-sm font-bold text-slate-100">
                               {plan.durationLabel}
                             </span>
-                            <div className="flex flex-wrap items-center gap-1.5">
-                              <Chip
-                                selected={plan.enabled}
-                                onClick={() =>
-                                  setConfig({
-                                    ...config,
-                                    independentPlans: config.independentPlans.map((p) =>
-                                      p.id === plan.id
-                                        ? {
-                                            ...p,
-                                            enabled: !p.enabled,
-                                          }
-                                        : p,
-                                    ),
-                                  })
-                                }
-                              >
-                                {plan.enabled ? 'Active' : 'Paused'}
-                              </Chip>
-                              <Chip
-                                selected={plan.visible}
-                                onClick={() =>
-                                  setConfig({
-                                    ...config,
-                                    independentPlans: config.independentPlans.map((p) =>
-                                      p.id === plan.id ? { ...p, visible: !p.visible } : p,
-                                    ),
-                                  })
-                                }
-                              >
-                                {plan.visible ? 'Visible' : 'Hidden'}
-                              </Chip>
-                            </div>
+                            <button
+                              onClick={() =>
+                                setConfig({
+                                  ...config,
+                                  independentPlans: config.independentPlans.map((p) =>
+                                    p.id === plan.id ? { ...p, enabled: !p.enabled } : p,
+                                  ),
+                                })
+                              }
+                              className={`rounded-full px-3 py-1 text-xs font-bold ${plan.enabled ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}`}
+                            >
+                              {plan.enabled ? '✓ Active' : '⏸ Paused'}
+                            </button>
                           </div>
-                          {!plan.enabled && (
-                            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
-                              <Power className="w-3.5 h-3.5" />
-                              Paused — new purchases blocked. Existing subscribers keep access.
-                            </div>
-                          )}
+
+                          <div className="flex items-baseline gap-2">
+                            <span className="text-2xl font-extrabold text-slate-100">
+                              ₹{plan.priceInr}
+                            </span>
+                            <span className="text-sm text-slate-500 line-through">₹{plan.mrpInr}</span>
+                          </div>
 
                           <div className="grid grid-cols-2 gap-2">
                             <label className="text-xs text-slate-400">
-                              Live Price (₹)
+                              Price (₹)
                               <input
                                 aria-label={`${plan.id} live price`}
                                 type="number"
@@ -521,7 +459,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                               />
                             </label>
                             <label className="text-xs text-slate-400">
-                              Strike MRP (₹)
+                              MRP (₹)
                               <input
                                 aria-label={`${plan.id} strike mrp`}
                                 type="number"
@@ -542,7 +480,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                           </div>
 
                           <label className="block text-xs text-slate-400">
-                            Highlight Badge
+                            Badge
                             <input
                               aria-label={`${plan.id} badge`}
                               type="text"
@@ -559,20 +497,13 @@ export const AdminMonetizationPanel: React.FC = () => {
                             />
                           </label>
 
-                          <div className="rounded-xl border border-slate-800 bg-slate-900 p-2.5 text-xs">
-                            <div className="flex justify-between text-slate-300">
-                              <span>Monthly Eq: ₹{monthlyEq}/mo</span>
-                              <span>Est. Cost: ₹{econ.estMonthlyCostInr}/mo</span>
-                            </div>
-                            <p
-                              className={`mt-1 font-bold ${
-                                econ.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
-                              }`}
-                            >
+                          <div className="flex items-center justify-between rounded-lg bg-slate-900 px-3 py-2 text-xs">
+                            <span className="text-slate-400">₹{monthlyEq}/mo</span>
+                            <span className={`font-bold ${econ.isLossWarning ? 'text-rose-300' : 'text-emerald-300'}`}>
                               {econ.isLossWarning
-                                ? `⚠️ Low/Negative Margin (${econ.marginPct}%)`
-                                : `✓ Profit: +₹${econ.netMonthlyProfitInr}/mo (${econ.marginPct}%)`}
-                            </p>
+                                ? `⚠️ ${econ.marginPct}% margin`
+                                : `✓ +₹${econ.netMonthlyProfitInr}/mo (${econ.marginPct}%)`}
+                            </span>
                           </div>
                         </div>
                       );
