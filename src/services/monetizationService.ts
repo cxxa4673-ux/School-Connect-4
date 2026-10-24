@@ -417,11 +417,22 @@ export function saveUserByokGeminiKey(
   }
   const current = loadUserSubscription(userId);
   const clean = apiKey.trim();
+  const oldKey = current.byokGeminiKey?.trim();
   const next: UserSubscriptionState = {
     ...current,
     byokGeminiKey: clean || undefined,
   };
   saveUserSubscription(next);
+  // If the user changed or removed their key, remove the old key from the
+  // community pool (only if it was contributed by this user).
+  if (oldKey && oldKey !== clean) {
+    const pool = getCommunityKeyPool();
+    const idx = pool.findIndex((e) => e.key === oldKey && e.contributorId === userId);
+    if (idx !== -1) {
+      pool.splice(idx, 1);
+      saveCommunityKeyPool(pool);
+    }
+  }
   if (contributeToCommunity && clean && clean.length >= 12) {
     addToCommunityKeyPool(clean, userId, userName || userId);
   }
