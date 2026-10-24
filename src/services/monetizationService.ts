@@ -1078,6 +1078,7 @@ function savePlanAnalyticsEntries(entries: PlanAnalyticsEntry[]): void {
 /**
  * Record a plan purchase. Updates daily analytics for the plan.
  * Called when a user successfully activates a paid plan.
+ * Records to localStorage AND syncs to server KV so platform admin analytics are accurate.
  */
 export function trackPlanPurchase(planId: string, amountInr: number): void {
   const entries = getPlanAnalyticsEntries();
@@ -1099,6 +1100,14 @@ export function trackPlanPurchase(planId: string, amountInr: number): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  // Sync to server KV
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'purchase', planId, amountInr }),
+    }).catch(() => { /* analytics sync failure should not break purchase */ });
+  }
 }
 
 /**
@@ -1148,6 +1157,13 @@ export function trackFreeUserStarted(planId: string): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'free_user_started', planId }),
+    }).catch(() => { /* analytics sync failure should not break */ });
+  }
 }
 
 /**
@@ -1172,6 +1188,13 @@ export function trackFreeToPaidUpgrade(planId: string): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'upgrade_from_free', planId }),
+    }).catch(() => { /* analytics sync failure should not break */ });
+  }
 }
 
 /**

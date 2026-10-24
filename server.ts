@@ -6728,6 +6728,84 @@ app.put('/api/institution/license/:code', requireAppAuth, institutionLimiter, as
   }
 });
 
+/** POST /api/plan-analytics — track a plan purchase/refund/upgrade event to server KV. */
+app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const eventType = sanitizeString(req.body?.eventType, 20);
+    const planId = sanitizeString(req.body?.planId, 60);
+    const amountInr = Number(req.body?.amountInr) || 0;
+    if (!eventType || !planId) return res.status(400).json({ ok: false, error: 'Missing eventType or planId.' });
+    if (!['purchase', 'refund', 'upgrade_from_free', 'free_user_started', 'free_user_seen'].includes(eventType)) {
+      return res.status(400).json({ ok: false, error: 'Invalid eventType.' });
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    // Load current config from KV, update planAnalytics, save back
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const entries = Array.isArray(currentConfig.planAnalytics) ? currentConfig.planAnalytics : [];
+    const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+    if (idx >= 0) {
+      if (eventType === 'purchase') { entries[idx].purchases += 1; entries[idx].revenueInr += amountInr; }
+      else if (eventType === 'refund') { entries[idx].refundsInr += amountInr; }
+      else if (eventType === 'upgrade_from_free') { entries[idx].upgradesFromFree += 1; }
+      else if (eventType === 'free_user_started') { entries[idx].freeUsersStarted += 1; }
+      else if (eventType === 'free_user_seen') { entries[idx].freeUsersSeen += 1; }
+    } else {
+      entries.push({
+        planId,
+        date: today,
+        freeUsersSeen: eventType === 'free_user_seen' ? 1 : 0,
+        freeUsersStarted: eventType === 'free_user_started' ? 1 : 0,
+        purchases: eventType === 'purchase' ? 1 : 0,
+        revenueInr: eventType === 'purchase' ? amountInr : 0,
+        refundsInr: eventType === 'refund' ? amountInr : 0,
+        upgradesFromFree: eventType === 'upgrade_from_free' ? 1 : 0,
+      });
+    }
+    const nextConfig: PlatformMonetizationConfig = {
+      ...currentConfig,
+      planAnalytics: entries,
+      version: (Number(currentConfig.version) || 1) + 1,
+      updatedAt: new Date().toISOString(),
+    };
+    await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+    return res.json({ ok: true });
+  } catch (err: unknown) {
+    console.error('[plan-analytics] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to record analytics event.' });
+  }
+});
+
+/** GET /api/platform-admin/monetization/analytics — platform admin reads aggregated analytics from server KV. */
+app.get('/api/platform-admin/monetization/analytics', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { email } = sessionUser(req);
+    if (!isPlatformAdminEmail(email)) {
+      return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+    }
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const config: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    return res.json({ ok: true, analytics: config.planAnalytics || [], earnings: getPlatformEarningsFromKV(config) });
+  } catch (err: unknown) {
+    console.error('[platform-admin/analytics] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to load analytics.' });
+  }
+});
+
+function getPlatformEarningsFromKV(config: PlatformMonetizationConfig) {
+  const planEntries = config.planAnalytics || [];
+  const planRevenueInr = planEntries.reduce((sum, e) => sum + (e.revenueInr || 0), 0);
+  let seatRevenueInr = 0;
+  for (const code in config.institutionLicenses) {
+    const lic = config.institutionLicenses[code];
+    seatRevenueInr += (lic.offlinePayments || []).reduce((sum, p) => sum + (p.amountInr || 0), 0);
+  }
+  const totalRevenueInr = planRevenueInr + seatRevenueInr;
+  return { totalRevenueInr, planRevenueInr, seatRevenueInr, planAnalytics: planEntries };
+}
+
 /** PUT /api/community-keys — sync community AI key pool to server (any authenticated user can contribute). */
 app.put('/api/community-keys', requireAppAuth, async (req: Request, res: Response) => {
   try {
