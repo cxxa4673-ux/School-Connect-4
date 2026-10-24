@@ -982,7 +982,7 @@ export function recordInstitutionSeatPayment(
   const current = ensureInstitutionLicense(inst, config);
   const entry: OfflinePaymentRecord = {
     ...payment,
-    id: `pay_${Date.now()}`,
+    id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     date: new Date().toISOString(),
   };
   const updated: InstitutionLicenseConfig = {
