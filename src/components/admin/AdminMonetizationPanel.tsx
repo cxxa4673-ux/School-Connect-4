@@ -810,8 +810,31 @@ export const AdminMonetizationPanel: React.FC = () => {
                       <h4 className="text-sm font-bold text-slate-100">
                         {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
                       </h4>
-                      <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            setConfig({
+                              ...config,
+                              schoolPlans: config.schoolPlans.map((s) =>
+                                s.id === plan.id ? { ...s, enabled: !s.enabled } : s
+                              ),
+                            });
+                          }}
+                          className={`rounded-full px-3 py-0.5 text-xs font-bold ${
+                            plan.enabled ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
+                          }`}
+                        >
+                          {plan.enabled ? '✓ Active' : '⏸ Paused'}
+                        </button>
+                      </div>
                     </div>
+                    {!plan.enabled && (
+                      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
+                        Paused — new enrollments blocked
+                      </div>
+                    )}
 
                     <div className="flex items-baseline gap-1">
                       <span className="text-2xl font-extrabold text-slate-100">

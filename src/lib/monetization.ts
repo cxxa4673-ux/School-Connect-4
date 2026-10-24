@@ -87,6 +87,8 @@ export interface SchoolPlanConfig {
   callsDailyMinutes: number;
   customTestsPerMonth: number;
   analyticsHistoryDays: number;
+  /** When false, new enrollments in this plan tier are blocked (paused). Existing students keep access. */
+  enabled: boolean;
 }
 
 export interface FeatureQuotaValue {
@@ -158,6 +160,36 @@ export interface UserSubscriptionState {
   frozenBand?: PlanBand;
   aiBoosterCredits: number;
   byokGeminiKey?: string;
+  /** BYOK key usage tracked separately from plan quota — BYOK keys are free. */
+  byokDailyUsage: {
+    date: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
+  byokMonthlyUsage: {
+    month: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
+  /** Campus/school BYOK key usage — independent from user's own BYOK counter. */
+  campusByokDailyUsage: {
+    date: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
+  campusByokMonthlyUsage: {
+    month: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
   registeredDevices: string[];
   activeSessionId?: string;
   dailyUsage: {
@@ -680,6 +712,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       callsDailyMinutes: 10,
       customTestsPerMonth: 0,
       analyticsHistoryDays: 7,
+      enabled: true,
     },
     {
       id: 'plan_b',
@@ -697,6 +730,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       callsDailyMinutes: 30,
       customTestsPerMonth: 10,
       analyticsHistoryDays: 30,
+      enabled: true,
     },
     {
       id: 'plan_c',
@@ -714,6 +748,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       callsDailyMinutes: 30,
       customTestsPerMonth: 30,
       analyticsHistoryDays: 90,
+      enabled: true,
     },
   ],
   globalQuotas: buildDefaultGlobalQuotas(),
@@ -1282,6 +1317,34 @@ export function createDefaultUserSubscription(userId: string): UserSubscriptionS
     lockedPriceInr: 0,
     frozenRemainingDays: 0,
     aiBoosterCredits: 0,
+    byokDailyUsage: {
+      date: today,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
+    byokMonthlyUsage: {
+      month,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
+    campusByokDailyUsage: {
+      date: today,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
+    campusByokMonthlyUsage: {
+      month,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
     registeredDevices: ['web-primary'],
     dailyUsage: {
       date: today,

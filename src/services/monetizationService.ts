@@ -43,7 +43,7 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
           : DEFAULT_MONETIZATION_CONFIG.independentPlans,
       schoolPlans:
         Array.isArray(parsed.schoolPlans) && parsed.schoolPlans.length > 0
-          ? parsed.schoolPlans
+          ? parsed.schoolPlans.map((p) => ({ ...p, enabled: p.enabled ?? true }))
           : DEFAULT_MONETIZATION_CONFIG.schoolPlans,
       globalQuotas: {
         ...DEFAULT_MONETIZATION_CONFIG.globalQuotas,
@@ -81,7 +81,7 @@ function normalizeKeyEntry(raw: Partial<CommunityKeyEntry>): CommunityKeyEntry {
   };
 }
 
-export function saveMonetizationConfig(next: PlatformMonetizationConfig): PlatformMonetizationConfig {
+export function saveMonetizationConfig(next: PlatformMonetizationConfig, syncToServer = true): PlatformMonetizationConfig {
   const stamped: PlatformMonetizationConfig = {
     ...next,
     updatedAt: new Date().toISOString(),
@@ -94,7 +94,10 @@ export function saveMonetizationConfig(next: PlatformMonetizationConfig): Platfo
     }
   }
   emitChanged();
-  if (typeof fetch === 'function') {
+  // Only sync to server if explicitly requested. Most callers that need server
+  // sync already fire their own specific endpoint (e.g., /api/institution/license/:code).
+  // The platform-admin config endpoint returns 403 for non-platform-admins.
+  if (syncToServer && typeof fetch === 'function') {
     void fetch('/api/platform-admin/monetization/config', {
       method: 'PUT',
       credentials: 'include',
@@ -148,6 +151,22 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
       parsed.monthlyUsage?.month === month
         ? { ...base.monthlyUsage, ...parsed.monthlyUsage }
         : base.monthlyUsage;
+    const byokDailyUsage =
+      parsed.byokDailyUsage?.date === today
+        ? { ...base.byokDailyUsage, ...parsed.byokDailyUsage }
+        : base.byokDailyUsage;
+    const byokMonthlyUsage =
+      parsed.byokMonthlyUsage?.month === month
+        ? { ...base.byokMonthlyUsage, ...parsed.byokMonthlyUsage }
+        : base.byokMonthlyUsage;
+    const campusByokDailyUsage =
+      parsed.campusByokDailyUsage?.date === today
+        ? { ...base.campusByokDailyUsage, ...parsed.campusByokDailyUsage }
+        : base.campusByokDailyUsage;
+    const campusByokMonthlyUsage =
+      parsed.campusByokMonthlyUsage?.month === month
+        ? { ...base.campusByokMonthlyUsage, ...parsed.campusByokMonthlyUsage }
+        : base.campusByokMonthlyUsage;
 
     return {
       ...base,
@@ -155,6 +174,10 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
       userId: cleanId,
       dailyUsage,
       monthlyUsage,
+      byokDailyUsage,
+      byokMonthlyUsage,
+      campusByokDailyUsage,
+      campusByokMonthlyUsage,
     };
   } catch {
     return createDefaultUserSubscription(cleanId);
@@ -407,11 +430,22 @@ export function saveUserByokGeminiKey(
   }
   const current = loadUserSubscription(userId);
   const clean = apiKey.trim();
+  const oldKey = current.byokGeminiKey?.trim();
   const next: UserSubscriptionState = {
     ...current,
     byokGeminiKey: clean || undefined,
   };
   saveUserSubscription(next);
+  // If the user changed or removed their key, remove the old key from the
+  // community pool (only if it was contributed by this user).
+  if (oldKey && oldKey !== clean) {
+    const pool = getCommunityKeyPool();
+    const idx = pool.findIndex((e) => e.key === oldKey && e.contributorId === userId);
+    if (idx !== -1) {
+      pool.splice(idx, 1);
+      saveCommunityKeyPool(pool);
+    }
+  }
   if (contributeToCommunity && clean && clean.length >= 12) {
     addToCommunityKeyPool(clean, userId, userName || userId);
   }
@@ -453,16 +487,17 @@ export function getCommunityKeyPool(): CommunityKeyEntry[] {
       .map(normalizeKeyEntry)
       .filter((e) => e.key.length >= 12)
       .map((e) => {
-        // Auto-reset daily counter if the reset date has passed
+        // Auto-reset daily counter if the reset date has passed.
+        // After the daily reset, ALL cooldown keys are recalled regardless of
+        // recallAttempted — that flag only blocks recall BEFORE the reset.
         if (e.dailyResetDate !== today) {
           return {
             ...e,
             dailyUsed: 0,
             dailyResetDate: today,
-            // If in cooldown and daily reset happened, recall it
-            status: e.status === 'cooldown' && e.recallAttempted ? 'cooldown' : 'active' as CommunityKeyEntry['status'],
-            recallAttempted: e.recallAttempted ? false : e.recallAttempted,
-            cooldownSince: e.status === 'cooldown' && e.recallAttempted ? undefined : e.cooldownSince,
+            status: 'active' as CommunityKeyEntry['status'],
+            recallAttempted: false,
+            cooldownSince: undefined,
           };
         }
         return e;
@@ -472,7 +507,7 @@ export function getCommunityKeyPool(): CommunityKeyEntry[] {
   }
 }
 
-/** Save the community key pool to localStorage and sync to platform config. */
+/** Save the community key pool to localStorage and sync to server. */
 function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   if (typeof window === 'undefined') return;
   try {
@@ -480,12 +515,15 @@ function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   } catch {
     /* storage quota fallback */
   }
-  // Sync to platform config so admin console can see the community pool
-  const config = loadMonetizationConfig();
-  saveMonetizationConfig({
-    ...config,
-    communityByokKeys: entries,
-  });
+  // Sync to server via the community-keys endpoint (not platform-admin)
+  if (typeof fetch === 'function') {
+    void fetch('/api/community-keys', {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keys: entries }),
+    }).catch(() => {});
+  }
   emitChanged();
 }
 
@@ -668,34 +706,30 @@ export function checkAndConsumeAiQuota(
       if (consume) {
         const updated = consumeCommunityKey(communityEntry);
         if (updated) {
-          const dU = sub.dailyUsage[kind] || 0;
-          const mU = sub.monthlyUsage[kind] || 0;
-          sub.dailyUsage[kind] = dU + 1;
-          sub.monthlyUsage[kind] = mU + 1;
-          saveUserSubscription(sub);
+          // Community keys are FREE — do NOT consume the user's plan quota.
+          // The community key tracks its own dailyUsed internally.
           return {
             allowed: true,
             usingByok: true,
             byokKey: communityEntry.key,
             byokSource: 'community',
-            dailyUsed: dU + 1,
-            dailyLimit: communityEntry.dailyLimit,
-            monthlyUsed: mU + 1,
+            dailyUsed: updated.dailyUsed,
+            dailyLimit: updated.dailyLimit,
+            monthlyUsed: 0,
             monthlyLimit: 99999,
             boosterRemaining: sub.aiBoosterCredits || 0,
           };
         }
       } else {
-        const dU = sub.dailyUsage[kind] || 0;
-        const mU = sub.monthlyUsage[kind] || 0;
+        // Don't consume plan quota when just checking — community key is free
         return {
           allowed: true,
           usingByok: true,
           byokKey: communityEntry.key,
           byokSource: 'community',
-          dailyUsed: dU,
+          dailyUsed: communityEntry.dailyUsed,
           dailyLimit: communityEntry.dailyLimit,
-          monthlyUsed: mU,
+          monthlyUsed: 0,
           monthlyLimit: 99999,
           boosterRemaining: sub.aiBoosterCredits || 0,
         };
@@ -705,21 +739,21 @@ export function checkAndConsumeAiQuota(
 
   // ── Priority 2: User's own BYOK key (Class 9+ students & teachers only) ──
   // User's own key has a daily limit of 200 requests.
+  // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
   if (canUseOwnKey && userKey && userKey.length >= 12) {
     const USER_KEY_DAILY_LIMIT = 200;
-    const dU = sub.dailyUsage[kind] || 0;
-    const mU = sub.monthlyUsage[kind] || 0;
+    const dU = sub.byokDailyUsage[kind] || 0;
+    const mU = sub.byokMonthlyUsage[kind] || 0;
     // Check if user's own key daily limit is reached
-    // (we track user's own key usage separately in dailyUsage)
     const totalDailyUsed =
-      (sub.dailyUsage.aiChat || 0) +
-      (sub.dailyUsage.aiTools || 0) +
-      (sub.dailyUsage.aiPhoto || 0) +
-      (sub.dailyUsage.aiVoice || 0);
+      (sub.byokDailyUsage.aiChat || 0) +
+      (sub.byokDailyUsage.aiTools || 0) +
+      (sub.byokDailyUsage.aiPhoto || 0) +
+      (sub.byokDailyUsage.aiVoice || 0);
     if (totalDailyUsed < USER_KEY_DAILY_LIMIT) {
       if (consume) {
-        sub.dailyUsage[kind] = dU + 1;
-        sub.monthlyUsage[kind] = mU + 1;
+        sub.byokDailyUsage[kind] = dU + 1;
+        sub.byokMonthlyUsage[kind] = mU + 1;
         saveUserSubscription(sub);
       }
       return {
@@ -739,19 +773,21 @@ export function checkAndConsumeAiQuota(
 
   // ── Priority 3: Campus/School key (LAST BYOK priority) ─────────
   // Campus key has a daily limit of 300 requests.
+  // Campus key usage is tracked in campusByokDailyUsage/campusByokMonthlyUsage —
+  // independent from the user's own BYOK counters. Does NOT consume plan quota.
   const CAMPUS_KEY_DAILY_LIMIT = 300;
   if (schoolKey && schoolKey.length >= 12) {
-    const dU = sub.dailyUsage[kind] || 0;
-    const mU = sub.monthlyUsage[kind] || 0;
+    const dU = sub.campusByokDailyUsage[kind] || 0;
+    const mU = sub.campusByokMonthlyUsage[kind] || 0;
     const totalDailyUsed =
-      (sub.dailyUsage.aiChat || 0) +
-      (sub.dailyUsage.aiTools || 0) +
-      (sub.dailyUsage.aiPhoto || 0) +
-      (sub.dailyUsage.aiVoice || 0);
+      (sub.campusByokDailyUsage.aiChat || 0) +
+      (sub.campusByokDailyUsage.aiTools || 0) +
+      (sub.campusByokDailyUsage.aiPhoto || 0) +
+      (sub.campusByokDailyUsage.aiVoice || 0);
     if (totalDailyUsed < CAMPUS_KEY_DAILY_LIMIT) {
       if (consume) {
-        sub.dailyUsage[kind] = dU + 1;
-        sub.monthlyUsage[kind] = mU + 1;
+        sub.campusByokDailyUsage[kind] = dU + 1;
+        sub.campusByokMonthlyUsage[kind] = mU + 1;
         saveUserSubscription(sub);
       }
       return {
@@ -928,7 +964,17 @@ export function saveInstitutionLicense(license: InstitutionLicenseConfig): Platf
       },
     },
   };
-  return saveMonetizationConfig(next);
+  saveMonetizationConfig(next, false); // Don't sync to platform-admin endpoint — we sync via /api/institution/license/:code below
+  // Sync to server via the institution-specific endpoint (not the platform-admin endpoint)
+  if (typeof fetch === 'function') {
+    void fetch(`/api/institution/license/${code}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ license }),
+    }).catch(() => {});
+  }
+  return next;
 }
 
 /**
@@ -964,7 +1010,7 @@ export function recordInstitutionSeatPayment(
   const current = ensureInstitutionLicense(inst, config);
   const entry: OfflinePaymentRecord = {
     ...payment,
-    id: `pay_${Date.now()}`,
+    id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     date: new Date().toISOString(),
   };
   const updated: InstitutionLicenseConfig = {
@@ -1035,6 +1081,7 @@ function savePlanAnalyticsEntries(entries: PlanAnalyticsEntry[]): void {
 /**
  * Record a plan purchase. Updates daily analytics for the plan.
  * Called when a user successfully activates a paid plan.
+ * Records to localStorage AND syncs to server KV so platform admin analytics are accurate.
  */
 export function trackPlanPurchase(planId: string, amountInr: number): void {
   const entries = getPlanAnalyticsEntries();
@@ -1056,6 +1103,14 @@ export function trackPlanPurchase(planId: string, amountInr: number): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  // Sync to server KV
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'purchase', planId, amountInr }),
+    }).catch(() => { /* analytics sync failure should not break purchase */ });
+  }
 }
 
 /**
@@ -1105,6 +1160,13 @@ export function trackFreeUserStarted(planId: string): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'free_user_started', planId }),
+    }).catch(() => { /* analytics sync failure should not break */ });
+  }
 }
 
 /**
@@ -1129,6 +1191,13 @@ export function trackFreeToPaidUpgrade(planId: string): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'upgrade_from_free', planId }),
+    }).catch(() => { /* analytics sync failure should not break */ });
+  }
 }
 
 /**

@@ -6689,6 +6689,147 @@ const handleSavePlatformMonetizationConfig = async (req: Request, res: Response)
 app.put('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 app.post('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 
+/** PUT /api/institution/license/:code — Institution admin updates their own license (seat payments, seat states). */
+app.put('/api/institution/license/:code', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'License updates need the live backend. Please try again later.' });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const code = sanitizeString(req.params.code, 24).trim().toUpperCase();
+    if (!code) return res.status(400).json({ ok: false, error: 'Institution code required.' });
+    const license = req.body?.license as Partial<InstitutionLicenseConfig> | undefined;
+    if (!license || typeof license !== 'object') return res.status(400).json({ ok: false, error: 'Missing license payload.' });
+    // Verify caller owns this institution
+    const { data: instRows } = await supabase.from('institution_profile').select('id,school_connect_id').eq('id', callerId).limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as { id?: string; school_connect_id?: string } | undefined;
+    if (!inst || inst.school_connect_id?.toUpperCase() !== code) {
+      return res.status(403).json({ ok: false, code: 'NOT_INSTITUTION_OWNER', message: 'You can only update your own institution license.' });
+    }
+    // Load current config from KV, update this institution's license, save back
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const nextConfig: PlatformMonetizationConfig = {
+      ...currentConfig,
+      institutionLicenses: {
+        ...currentConfig.institutionLicenses,
+        [code]: { ...license, schoolConnectId: code, updatedAt: new Date().toISOString() } as InstitutionLicenseConfig,
+      },
+      version: (Number(currentConfig.version) || 1) + 1,
+      updatedAt: new Date().toISOString(),
+    };
+    await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+    return res.json({ ok: true, config: nextConfig });
+  } catch (err: unknown) {
+    console.error('[institution/license] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to update institution license.' });
+  }
+});
+
+/** POST /api/plan-analytics — track a plan purchase/refund/upgrade event to server KV. */
+app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const eventType = sanitizeString(req.body?.eventType, 20);
+    const planId = sanitizeString(req.body?.planId, 60);
+    const amountInr = Number(req.body?.amountInr) || 0;
+    if (!eventType || !planId) return res.status(400).json({ ok: false, error: 'Missing eventType or planId.' });
+    if (!['purchase', 'refund', 'upgrade_from_free', 'free_user_started', 'free_user_seen'].includes(eventType)) {
+      return res.status(400).json({ ok: false, error: 'Invalid eventType.' });
+    }
+    const today = new Date().toISOString().slice(0, 10);
+    // Load current config from KV, update planAnalytics, save back
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const entries = Array.isArray(currentConfig.planAnalytics) ? currentConfig.planAnalytics : [];
+    const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+    if (idx >= 0) {
+      if (eventType === 'purchase') { entries[idx].purchases += 1; entries[idx].revenueInr += amountInr; }
+      else if (eventType === 'refund') { entries[idx].refundsInr += amountInr; }
+      else if (eventType === 'upgrade_from_free') { entries[idx].upgradesFromFree += 1; }
+      else if (eventType === 'free_user_started') { entries[idx].freeUsersStarted += 1; }
+      else if (eventType === 'free_user_seen') { entries[idx].freeUsersSeen += 1; }
+    } else {
+      entries.push({
+        planId,
+        date: today,
+        freeUsersSeen: eventType === 'free_user_seen' ? 1 : 0,
+        freeUsersStarted: eventType === 'free_user_started' ? 1 : 0,
+        purchases: eventType === 'purchase' ? 1 : 0,
+        revenueInr: eventType === 'purchase' ? amountInr : 0,
+        refundsInr: eventType === 'refund' ? amountInr : 0,
+        upgradesFromFree: eventType === 'upgrade_from_free' ? 1 : 0,
+      });
+    }
+    const nextConfig: PlatformMonetizationConfig = {
+      ...currentConfig,
+      planAnalytics: entries,
+      version: (Number(currentConfig.version) || 1) + 1,
+      updatedAt: new Date().toISOString(),
+    };
+    await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+    return res.json({ ok: true });
+  } catch (err: unknown) {
+    console.error('[plan-analytics] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to record analytics event.' });
+  }
+});
+
+/** GET /api/platform-admin/monetization/analytics — platform admin reads aggregated analytics from server KV. */
+app.get('/api/platform-admin/monetization/analytics', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { email } = sessionUser(req);
+    if (!isPlatformAdminEmail(email)) {
+      return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+    }
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const config: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    return res.json({ ok: true, analytics: config.planAnalytics || [], earnings: getPlatformEarningsFromKV(config) });
+  } catch (err: unknown) {
+    console.error('[platform-admin/analytics] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to load analytics.' });
+  }
+});
+
+function getPlatformEarningsFromKV(config: PlatformMonetizationConfig) {
+  const planEntries = config.planAnalytics || [];
+  const planRevenueInr = planEntries.reduce((sum, e) => sum + (e.revenueInr || 0), 0);
+  let seatRevenueInr = 0;
+  for (const code in config.institutionLicenses) {
+    const lic = config.institutionLicenses[code];
+    seatRevenueInr += (lic.offlinePayments || []).reduce((sum, p) => sum + (p.amountInr || 0), 0);
+  }
+  const totalRevenueInr = planRevenueInr + seatRevenueInr;
+  return { totalRevenueInr, planRevenueInr, seatRevenueInr, planAnalytics: planEntries };
+}
+
+/** PUT /api/community-keys — sync community AI key pool to server (any authenticated user can contribute). */
+app.put('/api/community-keys', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const keys = req.body?.keys as unknown;
+    if (!Array.isArray(keys)) return res.status(400).json({ ok: false, error: 'Missing keys array.' });
+    // Load current config from KV, update communityByokKeys, save back
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const nextConfig: PlatformMonetizationConfig = {
+      ...currentConfig,
+      communityByokKeys: keys as PlatformMonetizationConfig['communityByokKeys'],
+      version: (Number(currentConfig.version) || 1) + 1,
+      updatedAt: new Date().toISOString(),
+    };
+    await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+    return res.json({ ok: true, config: nextConfig });
+  } catch (err: unknown) {
+    console.error('[community-keys] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to sync community keys.' });
+  }
+});
+
 const SETUP_GUIDE_FILES = new Set([
   'setup.html',
   'dashboard_setup.sql',

@@ -90,28 +90,53 @@ const AllPlansSubTab: React.FC<{
   const [config, setConfig] = useState(() => loadMonetizationConfig());
   const [search, setSearch] = useState('');
 
-  const allPlans = useMemo(() => {
-    const plans = config.independentPlans.map((p) => ({
-      ...p,
+  // Combine independent plans + school plans into a unified list
+  type UnifiedPlan =
+    | { kind: 'independent'; plan: typeof config.independentPlans[0]; analytics: ReturnType<typeof getPlanAnalytics> }
+    | { kind: 'school'; plan: typeof config.schoolPlans[0]; analytics: ReturnType<typeof getPlanAnalytics> };
+
+  const allPlans = useMemo<UnifiedPlan[]>(() => {
+    const independent: UnifiedPlan[] = config.independentPlans.map((p) => ({
+      kind: 'independent' as const,
+      plan: p,
       analytics: getPlanAnalytics(p.id),
     }));
-    return plans;
+    const school: UnifiedPlan[] = config.schoolPlans.map((p) => ({
+      kind: 'school' as const,
+      plan: p,
+      analytics: getPlanAnalytics(p.id),
+    }));
+    return [...independent, ...school];
   }, [config]);
 
-  const filtered = allPlans.filter((p) =>
-    p.durationLabel.toLowerCase().includes(search.toLowerCase())
-  );
+  const filtered = allPlans.filter((entry) => {
+    const label =
+      entry.kind === 'independent'
+        ? entry.plan.durationLabel
+        : `${entry.plan.tier} · ${entry.plan.name}`;
+    return label.toLowerCase().includes(search.toLowerCase());
+  });
 
-  const activeCount = allPlans.filter((p) => p.enabled).length;
-  const pausedCount = allPlans.filter((p) => !p.enabled).length;
+  const activeCount = allPlans.filter((e) => e.plan.enabled).length;
+  const pausedCount = allPlans.filter((e) => !e.plan.enabled).length;
 
   const togglePlan = (planId: string) => {
-    setConfig({
-      ...config,
-      independentPlans: config.independentPlans.map((p) =>
-        p.id === planId ? { ...p, enabled: !p.enabled } : p
-      ),
-    });
+    const isSchool = planId.startsWith('plan_');
+    if (isSchool) {
+      setConfig({
+        ...config,
+        schoolPlans: config.schoolPlans.map((p) =>
+          p.id === planId ? { ...p, enabled: !p.enabled } : p
+        ),
+      });
+    } else {
+      setConfig({
+        ...config,
+        independentPlans: config.independentPlans.map((p) =>
+          p.id === planId ? { ...p, enabled: !p.enabled } : p
+        ),
+      });
+    }
     saveMonetizationConfig(config);
   };
 
@@ -145,73 +170,171 @@ const AllPlansSubTab: React.FC<{
         />
       </div>
 
-      {/* Plan cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {filtered.map((plan) => (
-          <div
-            key={plan.id}
-            className={`rounded-2xl border bg-slate-950 p-4 space-y-3 transition-colors ${
-              plan.enabled
-                ? 'border-slate-800'
-                : 'border-amber-500/30 bg-amber-500/[0.02]'
-            }`}
-          >
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-sm font-bold text-slate-100">{plan.durationLabel}</span>
-              <div className="flex gap-1">
-                <Chip
-                  selected={plan.enabled}
-                  onClick={() => togglePlan(plan.id)}
-                >
-                  {plan.enabled ? 'Active' : 'Paused'}
-                </Chip>
-              </div>
-            </div>
-            {!plan.enabled && (
-              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
-                <Power className="w-3.5 h-3.5" />
-                Paused — new purchases blocked
-              </div>
-            )}
-            <div className="grid grid-cols-2 gap-2 text-xs">
-              <div>
-                <span className="text-slate-500">Price:</span>
-                <p className="font-bold text-slate-100">₹{plan.priceInr}</p>
-              </div>
-              <div>
-                <span className="text-slate-500">MRP:</span>
-                <p className="text-slate-400 line-through">₹{plan.mrpInr}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-2 text-center">
-              <div className="rounded-lg bg-slate-900 p-2">
-                <p className="text-xs font-bold text-cyan-300">{plan.analytics.totalPurchases}</p>
-                <p className="text-[10px] text-slate-500">Purchases</p>
-              </div>
-              <div className="rounded-lg bg-slate-900 p-2">
-                <p className="text-xs font-bold text-emerald-300">₹{plan.analytics.totalRevenueInr}</p>
-                <p className="text-[10px] text-slate-500">Revenue</p>
-              </div>
-              <div className="rounded-lg bg-slate-900 p-2">
-                <p className="text-xs font-bold text-indigo-300">{plan.analytics.activeSubscribers}</p>
-                <p className="text-[10px] text-slate-500">Active</p>
-              </div>
-            </div>
-            <div className="flex items-center justify-between text-xs">
-              <span className="text-slate-500">
-                Conversion: <span className="font-bold text-cyan-300">{plan.analytics.freeConversionRate}%</span>
-              </span>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={onNavigateAnalytics}
-              >
-                Details
-              </Button>
-            </div>
+      {/* Independent Plans section */}
+      {filtered.filter((e) => e.kind === 'independent').length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+            👤 Independent Student Plans
+          </h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered
+              .filter((e) => e.kind === 'independent')
+              .map((entry) => {
+                const plan = entry.plan as typeof config.independentPlans[0];
+                return (
+                  <div
+                    key={plan.id}
+                    className={`rounded-2xl border bg-slate-950 p-4 space-y-3 transition-colors ${
+                      plan.enabled
+                        ? 'border-slate-800'
+                        : 'border-amber-500/30 bg-amber-500/[0.02]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-slate-100">{plan.durationLabel}</span>
+                      <div className="flex gap-1">
+                        <Chip selected={plan.enabled} onClick={() => togglePlan(plan.id)}>
+                          {plan.enabled ? 'Active' : 'Paused'}
+                        </Chip>
+                      </div>
+                    </div>
+                    {!plan.enabled && (
+                      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
+                        <Power className="w-3.5 h-3.5" />
+                        Paused — new purchases blocked
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div>
+                        <span className="text-slate-500">Price:</span>
+                        <p className="font-bold text-slate-100">₹{plan.priceInr}</p>
+                      </div>
+                      <div>
+                        <span className="text-slate-500">MRP:</span>
+                        <p className="text-slate-400 line-through">₹{plan.mrpInr}</p>
+                      </div>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="rounded-lg bg-slate-900 p-2">
+                        <p className="text-xs font-bold text-cyan-300">{entry.analytics.totalPurchases}</p>
+                        <p className="text-[10px] text-slate-500">Purchases</p>
+                      </div>
+                      <div className="rounded-lg bg-slate-900 p-2">
+                        <p className="text-xs font-bold text-emerald-300">₹{entry.analytics.totalRevenueInr}</p>
+                        <p className="text-[10px] text-slate-500">Revenue</p>
+                      </div>
+                      <div className="rounded-lg bg-slate-900 p-2">
+                        <p className="text-xs font-bold text-indigo-300">{entry.analytics.activeSubscribers}</p>
+                        <p className="text-[10px] text-slate-500">Active</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-500">
+                        Conversion: <span className="font-bold text-cyan-300">{entry.analytics.freeConversionRate}%</span>
+                      </span>
+                      <Button variant="ghost" size="sm" onClick={onNavigateAnalytics}>
+                        Details
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
           </div>
-        ))}
-      </div>
+        </div>
+      )}
+
+      {/* School Plans section */}
+      {filtered.filter((e) => e.kind === 'school').length > 0 && (
+        <div className="space-y-2">
+          <h3 className="text-sm font-bold uppercase tracking-wider text-slate-400">
+            🏫 Institute Plans (A / B / C) — School Subscription
+          </h3>
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+            {filtered
+              .filter((e) => e.kind === 'school')
+              .map((entry) => {
+                const plan = entry.plan as typeof config.schoolPlans[0];
+                return (
+                  <div
+                    key={plan.id}
+                    className={`rounded-2xl border bg-slate-950 p-4 space-y-3 transition-colors ${
+                      plan.enabled
+                        ? plan.tier === 'B'
+                          ? 'border-2 border-emerald-600/50 bg-emerald-950/20'
+                          : 'border-slate-800'
+                        : 'border-amber-500/30 bg-amber-500/[0.02]'
+                    }`}
+                  >
+                    {plan.tier === 'B' && plan.enabled && (
+                      <span className="inline-block rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
+                        ⭐ MOST POPULAR
+                      </span>
+                    )}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-bold text-slate-100">
+                        {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
+                      </span>
+                      <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                    </div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex gap-1">
+                        <Chip selected={plan.enabled} onClick={() => togglePlan(plan.id)}>
+                          {plan.enabled ? 'Active' : 'Paused'}
+                        </Chip>
+                      </div>
+                    </div>
+                    {!plan.enabled && (
+                      <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
+                        <Power className="w-3.5 h-3.5" />
+                        Paused — new enrollments blocked
+                      </div>
+                    )}
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div>
+                        <span className="text-slate-500">Monthly:</span>
+                        <p className="font-bold text-slate-100">₹{plan.monthlyPricePerSeatInr}/seat/mo</p>
+                      </div>
+                      <div>
+                        <span className="text-slate-500">Yearly:</span>
+                        <p className="font-bold text-slate-100">₹{plan.yearlyPricePerSeatInr}/seat/yr</p>
+                      </div>
+                    </div>
+                    <div className="space-y-1 text-xs text-slate-400">
+                      <p>👥 {plan.teacherCount} teachers</p>
+                      <p>📚 {plan.booksChaptersPerSubject >= 999 ? 'All books' : plan.booksChaptersPerSubject + ' chapters'}</p>
+                      <p>📝 {plan.pyqDailyLimit >= 9999 ? 'Unlimited PYQ' : plan.pyqDailyLimit + ' PYQ/day'}</p>
+                      <p>🤖 {plan.aiChatDaily} AI msgs/day</p>
+                      {plan.customTestsPerMonth > 0 && <p>📊 {plan.customTestsPerMonth} tests/month</p>}
+                      <p>📊 {plan.analyticsHistoryDays}-day analytics</p>
+                    </div>
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="rounded-lg bg-slate-900 p-2">
+                        <p className="text-xs font-bold text-cyan-300">{entry.analytics.totalPurchases}</p>
+                        <p className="text-[10px] text-slate-500">Purchases</p>
+                      </div>
+                      <div className="rounded-lg bg-slate-900 p-2">
+                        <p className="text-xs font-bold text-emerald-300">₹{entry.analytics.totalRevenueInr}</p>
+                        <p className="text-[10px] text-slate-500">Revenue</p>
+                      </div>
+                      <div className="rounded-lg bg-slate-900 p-2">
+                        <p className="text-xs font-bold text-indigo-300">{entry.analytics.activeSubscribers}</p>
+                        <p className="text-[10px] text-slate-500">Active</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-slate-500">
+                        Conversion: <span className="font-bold text-cyan-300">{entry.analytics.freeConversionRate}%</span>
+                      </span>
+                      <Button variant="ghost" size="sm" onClick={onNavigateAnalytics}>
+                        Details
+                      </Button>
+                    </div>
+                  </div>
+                );
+              })}
+          </div>
+        </div>
+      )}
 
       {/* Full editor link */}
       <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-4 text-center">
@@ -393,10 +516,50 @@ const PaymentsSubTab: React.FC = () => {
 const AnalyticsSubTab: React.FC = () => {
   const allAnalytics = useMemo(() => getAllPlanAnalytics(), []);
   const [selectedPlan, setSelectedPlan] = useState<string>('');
+  const [serverAnalytics, setServerAnalytics] = useState<Array<{ planId: string; date: string; purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }>>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/platform-admin/monetization/analytics')
+      .then((r) => r.ok ? r.json() : null)
+      .then((data) => {
+        if (active && data?.analytics) setServerAnalytics(data.analytics);
+      })
+      .catch(() => { /* server analytics optional */ });
+    return () => { active = false; };
+  }, []);
+
+  // Merge server analytics (from KV) with localStorage analytics — server wins for revenue/purchases
+  const mergedAnalytics = useMemo(() => {
+    const local = getPlanAnalytics();
+    if (!serverAnalytics.length) return local;
+    // Aggregate server entries per plan
+    const serverByPlan: Record<string, { purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }> = {};
+    for (const e of serverAnalytics) {
+      if (!serverByPlan[e.planId]) serverByPlan[e.planId] = { purchases: 0, revenueInr: 0, refundsInr: 0, upgradesFromFree: 0, freeUsersStarted: 0, freeUsersSeen: 0 };
+      serverByPlan[e.planId].purchases += e.purchases || 0;
+      serverByPlan[e.planId].revenueInr += e.revenueInr || 0;
+      serverByPlan[e.planId].refundsInr += e.refundsInr || 0;
+      serverByPlan[e.planId].upgradesFromFree += e.upgradesFromFree || 0;
+      serverByPlan[e.planId].freeUsersStarted += e.freeUsersStarted || 0;
+      serverByPlan[e.planId].freeUsersSeen += e.freeUsersSeen || 0;
+    }
+    // Take max of local vs server for each metric
+    const merged = {
+      ...local,
+      totalPurchases: Math.max(local.totalPurchases, Object.values(serverByPlan).reduce((s, v) => s + v.purchases, 0)),
+      totalRevenueInr: Math.max(local.totalRevenueInr, Object.values(serverByPlan).reduce((s, v) => s + v.revenueInr, 0)),
+      totalRefundsInr: Math.max(local.totalRefundsInr, Object.values(serverByPlan).reduce((s, v) => s + v.refundsInr, 0)),
+      freeToPaidUpgrades: Math.max(local.freeToPaidUpgrades, Object.values(serverByPlan).reduce((s, v) => s + v.upgradesFromFree, 0)),
+      freeUsersStarted: Math.max(local.freeUsersStarted, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersStarted, 0)),
+      freeUsersSeen: Math.max(local.freeUsersSeen, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersSeen, 0)),
+    };
+    return merged;
+  }, [serverAnalytics]);
 
   const planAnalytics = selectedPlan
     ? allAnalytics.find((a) => a.planId === selectedPlan) || getPlanAnalytics(selectedPlan)
-    : getPlanAnalytics();
+    : mergedAnalytics;
 
   return (
     <div className="space-y-5">
