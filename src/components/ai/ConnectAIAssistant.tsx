@@ -36,8 +36,13 @@ import {
   Minimize2,
   Zap,
   Layers,
+  KeyRound,
+  Loader2,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { bandForClass, createDefaultUserSubscription } from '../../lib/monetization';
+import { saveUserByokGeminiKey, loadUserSubscription } from '../../services/monetizationService';
+import { isQuotaExhaustionError } from '../../lib/quotaError';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
@@ -182,6 +187,21 @@ export const ConnectAIAssistant: React.FC = () => {
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [isFullChatView, setIsFullChatView] = useState(false);
   const [isExpandedWidth, setIsExpandedWidth] = useState(false);
+
+  // ── BYOK (Bring Your Own Key) state ───────────────────────────────
+  // Class 9+ students and teachers can add their own Gemini API key for
+  // free, unlimited AI. When a quota error occurs in chat, we surface a
+  // clickable "Add your API key" button that opens this drawer.
+  const canUseByok =
+    currentUser?.role === 'teacher' ||
+    (currentUser?.role === 'student' && bandForClass(currentUser.standardClass) === 'senior');
+  const sub = currentUser?.id ? loadUserSubscription(currentUser.id) : createDefaultUserSubscription('');
+  const [showByokDrawer, setShowByokDrawer] = useState(false);
+  const [byokKeyDraft, setByokKeyDraft] = useState('');
+  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  const [byokSaving, setByokSaving] = useState(false);
+  const [byokSaved, setByokSaved] = useState(false);
+  const [showByokInstructions, setShowByokInstructions] = useState(false);
 
   // Attached Image state for Vision / Multimodal Doubt Solving
   const [attachedImage, setAttachedImage] = useState<ChatImagePayload | null>(
@@ -655,16 +675,28 @@ export const ConnectAIAssistant: React.FC = () => {
         (err as Error)?.message || 'the AI service did not respond',
       ).slice(0, 160);
       const why = forViewer(rawWhy, userFacingMessage(rawWhy, 'the AI service did not respond'));
-      let fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
-      if (currentUser.role === 'parent') {
-        fallbackText = `I couldn't reach the AI service just now (${why}). Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
-      } else if (currentUser.role === 'teacher') {
-        fallbackText = `The AI service is temporarily unreachable (${why}). When it's back I can draft remedial DPPs and analyse batch weak spots from real attempt data. Meanwhile, consider a short revision quiz on the topic your students struggled with most.`;
+      // Quota exhaustion → show "Add your API key" CTA instead of generic fallback
+      const isQuotaErr = isQuotaExhaustionError(rawWhy) && canUseByok;
+      let fallbackText: string;
+      let byokCta = false;
+      if (isQuotaErr) {
+        byokCta = true;
+        fallbackText = sub.byokGeminiKey
+          ? `Your AI quota is exhausted for today. You can add or replace your own API key for unlimited free AI — click "Add your API key" below to manage your key.`
+          : `Your AI quota is exhausted for today. Add your own free Gemini API key to get unlimited AI — click "Add your API key" below to get started.`;
+      } else {
+        fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
+        if (currentUser.role === 'parent') {
+          fallbackText = `I couldn't reach the AI service just now (${why}). Once back online I can analyse ${childDisplayName}'s recent ${currentExam} tests and pinpoint weak chapters. In the meantime, encourage consistent revision and adequate sleep — steady daily practice beats last-minute cramming.`;
+        } else if (currentUser.role === 'teacher') {
+          fallbackText = `The AI service is temporarily unreachable (${why}). When it's back I can draft remedial DPPs and analyse batch weak spots from real attempt data. Meanwhile, consider a short revision quiz on the topic your students struggled with most.`;
+        }
       }
       const errorMsg = {
         id: `msg_err_${Date.now()}`,
         sender: 'ai' as const,
         text: fallbackText,
+        byokCta,
         timestamp: new Date().toLocaleTimeString([], {
           hour: '2-digit',
           minute: '2-digit',
@@ -1792,6 +1824,24 @@ export const ConnectAIAssistant: React.FC = () => {
                               </div>
                             )}
 
+                          {/* BYOK CTA — shows on quota error messages for eligible users */}
+                          {!isUser && msg.byokCta && canUseByok && (
+                            <div className="flex flex-wrap gap-2 pt-2">
+                              <Button
+                                variant="success"
+                                size="sm"
+                                onClick={() => {
+                                  setByokSaved(false);
+                                  setShowByokDrawer(true);
+                                  setShowByokInstructions(false);
+                                }}
+                              >
+                                <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                                {sub.byokGeminiKey ? 'Change Key' : 'Add Your API Key'}
+                              </Button>
+                            </div>
+                          )}
+
                           {!isUser && (
                             <div className="flex items-center justify-between pt-1.5 border-t border-[var(--ai-line)] text-xs text-[var(--ai-muted)]">
                               <span className="font-mono">{msg.timestamp}</span>
@@ -2168,7 +2218,10 @@ export const ConnectAIAssistant: React.FC = () => {
                 <Zap className="h-3 w-3 text-[var(--ai-accent)]" aria-hidden="true" />
                 <span>Ultra-Fast AI &middot; Multi-modal Image &amp; Voice Enabled</span>
               </div>
-            </div>
+
+              {/* BYOK Drawer — opens from the quota-error CTA or the persistent
+                  bottom button. Class 9+ students and teachers only. */}
+              {canUseByok && showByokDrawer && (\n                <div className="mt-3 rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/10 to-cyan-900/15 p-4">\n                  <div className="flex items-center gap-2 mb-3">\n                    <KeyRound className="w-4 h-4 text-cyan-400" />\n                    <h5 className="text-sm font-bold text-slate-200">Add Your Gemini API Key</h5>\n                  </div>\n                  <Button variant="ghost" size="sm" onClick={() => setShowByokInstructions(!showByokInstructions)}>\n                    {showByokInstructions ? 'Hide instructions' : 'How to get a free key?'}\n                  </Button>\n                  {showByokInstructions && (\n                    <ol className="mt-2 space-y-1.5 text-xs text-slate-300">\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">1.</span> Open <span className="font-mono text-cyan-300">aistudio.google.com</span> and sign in with Google.</li>\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">2.</span> Click <span className="font-semibold">Get API key</span> → <span className="font-semibold">Create key</span>.</li>\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">3.</span> Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).</li>\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>\n                    </ol>\n                  )}\n                  <div className="mt-3 space-y-2">\n                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400">Your Google AI Studio Access Key</label>\n                    <div className="flex flex-wrap gap-2">\n                      <input\n                        aria-label="Your Personal AI Access Key"\n                        type="password"\n                        placeholder="Paste AIzaSy… key here"\n                        value={byokKeyDraft}\n                        onChange={(e) => setByokKeyDraft(e.target.value)}\n                        className="flex-1 min-w-[200px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"\n                      />\n                      <Button\n                        variant="success"\n                        size="sm"\n                        disabled={byokSaving}\n                        onClick={() => {\n                          setByokSaving(true);\n                          setByokSaved(false);\n                          try {\n                            saveUserByokGeminiKey(\n                              currentUser.id,\n                              byokKeyDraft,\n                              byokShareCommunity,\n                              currentUser.email,\n                              currentUser.standardClass,\n                            );\n                            setByokSaved(true);\n                            setByokKeyDraft('');\n                            setTimeout(() => setShowByokDrawer(false), 1800);\n                          } finally {\n                            setByokSaving(false);\n                          }\n                        }}\n                      >\n                        {byokSaving ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5 mr-1.5" />}\n                        {byokSaved ? 'Saved ✓' : 'Save Key'}\n                      </Button>\n                    </div>\n                    {byokSaved && <p className="text-xs text-emerald-400">Key saved! Your AI is now unlimited and free.</p>}\n                    <label className="flex items-center gap-2 text-xs text-slate-400">\n                      <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />\n                      Share with community (other users can use this key when theirs is unavailable)\n                    </label>\n                  </div>\n                </div>\n              )}\n            </div>
           </div>
         </>
       )}

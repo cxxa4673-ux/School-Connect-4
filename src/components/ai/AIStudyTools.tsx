@@ -427,26 +427,8 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
  * cooldown notices. Anything else (network errors, provider 500s, bad input)
  * stays a plain error and does NOT surface the BYOK panel.
  */
-const QUOTA_ERROR_PATTERNS: RegExp[] = [
-  /used\s+\d[\d,]*\s+of\s+the\s+\d[\d,]*\s+AI tokens/i,
-  /AI request rate limit reached/i,
-  /rate limit exceeded/i,
-  /quota/i,
-  /limit reached/i,
-  /limit exceeded/i,
-  /daily limit/i,
-  /daily quota/i,
-  /usage limit/i,
-  /too many requests/i,
-  /cooldown/i,
-  /exhausted/i,
-  /paused until midnight/i,
-  /budget.*exceeded/i,
-];
-
-function isQuotaExhaustionError(message: string): boolean {
-  return QUOTA_ERROR_PATTERNS.some((re) => re.test(message));
-}
+// Quota error detection is shared with the AI chat assistant — see src/lib/quotaError.ts
+import { isQuotaExhaustionError } from '../../lib/quotaError';
 
 // ---------------------------------------------------------------------------
 // Main component
