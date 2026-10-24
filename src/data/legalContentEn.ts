@@ -213,6 +213,23 @@ export const LEGAL_DOCS_EN: Record<LegalDocId, LegalDoc> = {
         ],
       },
       {
+        id: 'plan-availability',
+        h: 'Plan Availability & Pricing',
+        p: [
+          'School-Connect offers free and paid plans. Paid plans may be paused temporarily for maintenance, price updates, or feature changes. When a plan is paused, new purchases of that plan are blocked, but existing subscribers keep full access to their plan benefits until the end of their subscription period.',
+          'Prices may change over time. Active subscribers keep the price they paid (grandfathering) until their subscription renews at the new price.',
+        ],
+        note: 'If you are in the middle of a purchase and the plan is paused, your payment will be processed at the price and plan shown at the time you started checkout.',
+      },
+      {
+        id: 'analytics',
+        h: 'Usage Analytics Collection',
+        p: [
+          'We collect anonymous, aggregated usage data to understand how our platform is used and to improve our services. This includes data such as how many users view a plan, how many start using free features, and how many upgrade to a paid plan.',
+          'This data is collected at the plan and feature level. We do not collect sensitive personal information for analytics purposes. Your name, email, and other personal details are never included in analytics data.',
+        ],
+      },
+      {
         id: 'contact',
         h: 'Contact us',
         p: [
@@ -444,8 +461,17 @@ export const LEGAL_DOCS_EN: Record<LegalDocId, LegalDoc> = {
         ],
       },
       {
+        id: 'plan-management',
+        h: '18. Plan Management',
+        p: [
+          'We reserve the right to pause, modify, or discontinue any plan, feature, or pricing at any time, without prior notice. Existing subscribers retain their plan benefits and locked price until the end of their current subscription period.',
+          'When a plan is paused, new purchases of that plan are blocked. If you started a purchase before the plan was paused, your order will be processed at the price and plan shown at the time you began checkout.',
+          'We collect anonymous usage data (plan views, free usage, purchases, and conversions) to improve our platform. This data is aggregated and does not include your personal information.',
+        ],
+      },
+      {
         id: 'contact',
-        h: '18. Contact',
+        h: '19. Contact',
         p: [
           'Questions about these Terms? Write to support@school-connect.app. For any complaint about content or conduct, please include the name of the page or the user, and a screenshot if possible.',
         ],
@@ -700,6 +726,20 @@ export const LEGAL_DOCS_EN: Record<LegalDocId, LegalDoc> = {
         b: [
           'Reply to the same email with the subject "Grievance" and explain why you disagree. A senior person will re-check the order.',
           'Nothing in this policy takes away the rights you have under the Consumer Protection Act, 2019 or any other law that protects you.',
+        ],
+      },
+      {
+        id: 'plan-purchases',
+        h: 'Subscription Plan Purchases',
+        p: [
+          'This policy applies to Book Store digital material. Subscription plans (Pro Pass, Teacher Pro, AI Booster) have their own cancellation and refund rules described below.',
+        ],
+        b: [
+          'Plan Paused Mid-Payment: If a plan is paused during your checkout, your payment is processed at the price and plan shown at the time of order creation. The order completes normally and you receive the plan benefits.',
+          'Plan Paused Before Payment: If the plan was paused before you started checkout, you will be unable to complete the purchase and no money is taken.',
+          'Price Changes: Prices may change. Active subscribers keep their locked price until renewal (grandfathering).',
+          'Plan Cancellation: Subscription plans can be cancelled from your account settings. Refunds for unused subscription days are calculated based on the locked price and remaining days.',
+          'AI Booster Packs: AI Booster credits are non-refundable once consumed. Unused credits are refundable within 7 days of purchase if no credits have been used.',
         ],
       },
       {

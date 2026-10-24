@@ -51,7 +51,7 @@ import { fetchAdminListings, reviewAdminListing, type AdminListingRow } from '..
 import { AdminAnalyticsPanel } from './AdminAnalyticsPanel';
 import { AdminBadgesPanel } from './AdminBadgesPanel';
 import { AdminCommercePanel } from './AdminCommercePanel';
-import { AdminMonetizationPanel } from './AdminMonetizationPanel';
+import { AdminPlanPaymentPanel } from './AdminPlanPaymentPanel';
 import { AdminUserDirectory } from './AdminUserDirectory';
 import { AdminReviewModerationPanel } from './AdminReviewModerationPanel';
 import { AdminAuditPanel } from './AdminAuditPanel';
@@ -453,7 +453,7 @@ export const AdminConsoleView: React.FC = () => {
     if (selected === 'library') return <AdminNotesPublisherPanel />;
     if (selected === 'users') return <AdminUserDirectory />;
     if (selected === 'notifications') return <AdminNotificationsPanel />;
-    if (selected === 'plans') return <AdminMonetizationPanel />;
+    if (selected === 'plans') return <AdminPlanPaymentPanel />;
     if (selected === 'commerce') return <AdminCommercePanel />;
     if (selected === 'safety') return <AdminReviewModerationPanel />;
     if (selected === 'audit') return <AdminAuditPanel />;
