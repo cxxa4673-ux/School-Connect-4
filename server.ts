@@ -6689,6 +6689,45 @@ const handleSavePlatformMonetizationConfig = async (req: Request, res: Response)
 app.put('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 app.post('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 
+/** PUT /api/institution/license/:code — Institution admin updates their own license (seat payments, seat states). */
+app.put('/api/institution/license/:code', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'License updates need the live backend. Please try again later.' });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const code = sanitizeString(req.params.code, 24).trim().toUpperCase();
+    if (!code) return res.status(400).json({ ok: false, error: 'Institution code required.' });
+    const license = req.body?.license as Partial<InstitutionLicenseConfig> | undefined;
+    if (!license || typeof license !== 'object') return res.status(400).json({ ok: false, error: 'Missing license payload.' });
+    // Verify caller owns this institution
+    const { data: instRows } = await supabase.from('institution_profile').select('id,school_connect_id').eq('id', callerId).limit(1);
+    const inst = (instRows as unknown[] | null)?.[0] as { id?: string; school_connect_id?: string } | undefined;
+    if (!inst || inst.school_connect_id?.toUpperCase() !== code) {
+      return res.status(403).json({ ok: false, code: 'NOT_INSTITUTION_OWNER', message: 'You can only update your own institution license.' });
+    }
+    // Load current config from KV, update this institution's license, save back
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const nextConfig: PlatformMonetizationConfig = {
+      ...currentConfig,
+      institutionLicenses: {
+        ...currentConfig.institutionLicenses,
+        [code]: { ...license, schoolConnectId: code, updatedAt: new Date().toISOString() } as InstitutionLicenseConfig,
+      },
+      version: (Number(currentConfig.version) || 1) + 1,
+      updatedAt: new Date().toISOString(),
+    };
+    await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+    return res.json({ ok: true, config: nextConfig });
+  } catch (err: unknown) {
+    console.error('[institution/license] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to update institution license.' });
+  }
+});
+
 const SETUP_GUIDE_FILES = new Set([
   'setup.html',
   'dashboard_setup.sql',

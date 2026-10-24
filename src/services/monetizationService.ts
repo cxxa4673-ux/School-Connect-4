@@ -947,7 +947,17 @@ export function saveInstitutionLicense(license: InstitutionLicenseConfig): Platf
       },
     },
   };
-  return saveMonetizationConfig(next);
+  saveMonetizationConfig(next);
+  // Sync to server via the institution-specific endpoint (not the platform-admin endpoint)
+  if (typeof fetch === 'function') {
+    void fetch(`/api/institution/license/${code}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ license }),
+    }).catch(() => {});
+  }
+  return next;
 }
 
 /**
