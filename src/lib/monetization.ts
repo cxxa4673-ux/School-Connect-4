@@ -160,6 +160,21 @@ export interface UserSubscriptionState {
   frozenBand?: PlanBand;
   aiBoosterCredits: number;
   byokGeminiKey?: string;
+  /** BYOK key usage tracked separately from plan quota — BYOK keys are free. */
+  byokDailyUsage: {
+    date: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
+  byokMonthlyUsage: {
+    month: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
   registeredDevices: string[];
   activeSessionId?: string;
   dailyUsage: {
@@ -1287,6 +1302,20 @@ export function createDefaultUserSubscription(userId: string): UserSubscriptionS
     lockedPriceInr: 0,
     frozenRemainingDays: 0,
     aiBoosterCredits: 0,
+    byokDailyUsage: {
+      date: today,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
+    byokMonthlyUsage: {
+      month,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
     registeredDevices: ['web-primary'],
     dailyUsage: {
       date: today,

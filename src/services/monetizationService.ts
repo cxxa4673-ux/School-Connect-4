@@ -148,6 +148,14 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
       parsed.monthlyUsage?.month === month
         ? { ...base.monthlyUsage, ...parsed.monthlyUsage }
         : base.monthlyUsage;
+    const byokDailyUsage =
+      parsed.byokDailyUsage?.date === today
+        ? { ...base.byokDailyUsage, ...parsed.byokDailyUsage }
+        : base.byokDailyUsage;
+    const byokMonthlyUsage =
+      parsed.byokMonthlyUsage?.month === month
+        ? { ...base.byokMonthlyUsage, ...parsed.byokMonthlyUsage }
+        : base.byokMonthlyUsage;
 
     return {
       ...base,
@@ -155,6 +163,8 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
       userId: cleanId,
       dailyUsage,
       monthlyUsage,
+      byokDailyUsage,
+      byokMonthlyUsage,
     };
   } catch {
     return createDefaultUserSubscription(cleanId);
@@ -701,21 +711,21 @@ export function checkAndConsumeAiQuota(
 
   // ── Priority 2: User's own BYOK key (Class 9+ students & teachers only) ──
   // User's own key has a daily limit of 200 requests.
+  // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
   if (canUseOwnKey && userKey && userKey.length >= 12) {
     const USER_KEY_DAILY_LIMIT = 200;
-    const dU = sub.dailyUsage[kind] || 0;
-    const mU = sub.monthlyUsage[kind] || 0;
+    const dU = sub.byokDailyUsage[kind] || 0;
+    const mU = sub.byokMonthlyUsage[kind] || 0;
     // Check if user's own key daily limit is reached
-    // (we track user's own key usage separately in dailyUsage)
     const totalDailyUsed =
-      (sub.dailyUsage.aiChat || 0) +
-      (sub.dailyUsage.aiTools || 0) +
-      (sub.dailyUsage.aiPhoto || 0) +
-      (sub.dailyUsage.aiVoice || 0);
+      (sub.byokDailyUsage.aiChat || 0) +
+      (sub.byokDailyUsage.aiTools || 0) +
+      (sub.byokDailyUsage.aiPhoto || 0) +
+      (sub.byokDailyUsage.aiVoice || 0);
     if (totalDailyUsed < USER_KEY_DAILY_LIMIT) {
       if (consume) {
-        sub.dailyUsage[kind] = dU + 1;
-        sub.monthlyUsage[kind] = mU + 1;
+        sub.byokDailyUsage[kind] = dU + 1;
+        sub.byokMonthlyUsage[kind] = mU + 1;
         saveUserSubscription(sub);
       }
       return {
@@ -735,19 +745,20 @@ export function checkAndConsumeAiQuota(
 
   // ── Priority 3: Campus/School key (LAST BYOK priority) ─────────
   // Campus key has a daily limit of 300 requests.
+  // Campus key usage is tracked in byokDailyUsage — does NOT consume plan quota.
   const CAMPUS_KEY_DAILY_LIMIT = 300;
   if (schoolKey && schoolKey.length >= 12) {
-    const dU = sub.dailyUsage[kind] || 0;
-    const mU = sub.monthlyUsage[kind] || 0;
+    const dU = sub.byokDailyUsage[kind] || 0;
+    const mU = sub.byokMonthlyUsage[kind] || 0;
     const totalDailyUsed =
-      (sub.dailyUsage.aiChat || 0) +
-      (sub.dailyUsage.aiTools || 0) +
-      (sub.dailyUsage.aiPhoto || 0) +
-      (sub.dailyUsage.aiVoice || 0);
+      (sub.byokDailyUsage.aiChat || 0) +
+      (sub.byokDailyUsage.aiTools || 0) +
+      (sub.byokDailyUsage.aiPhoto || 0) +
+      (sub.byokDailyUsage.aiVoice || 0);
     if (totalDailyUsed < CAMPUS_KEY_DAILY_LIMIT) {
       if (consume) {
-        sub.dailyUsage[kind] = dU + 1;
-        sub.monthlyUsage[kind] = mU + 1;
+        sub.byokDailyUsage[kind] = dU + 1;
+        sub.byokMonthlyUsage[kind] = mU + 1;
         saveUserSubscription(sub);
       }
       return {
