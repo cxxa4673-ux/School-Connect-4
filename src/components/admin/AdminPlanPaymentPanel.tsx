@@ -1,0 +1,612 @@
+import React, { useState, useMemo, useEffect } from 'react';
+import {
+  CreditCard,
+  BarChart3,
+  WalletCards,
+  LayoutGrid,
+  Power,
+  TrendingUp,
+  Users,
+  ArrowUpRight,
+  ArrowDownRight,
+  Clock,
+  Search,
+  Download,
+} from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { Button } from '../ui/Button';
+import { Chip } from '../ui/Chip';
+import {
+  loadMonetizationConfig,
+  saveMonetizationConfig,
+  getPlanAnalytics,
+  getPlatformEarningsSummary,
+  getAllPlanAnalytics,
+  trackPlanView,
+} from '../../services/monetizationService';
+import { AdminMonetizationPanel } from './AdminMonetizationPanel';
+import type { PlanAnalyticsSummary, PlatformEarningsSummary } from '../../lib/monetization';
+
+type SubTab = 'all_plans' | 'payments' | 'analytics' | 'earnings';
+
+const SUB_TABS: { id: SubTab; label: string; icon: React.FC<{ className?: string }> }[] = [
+  { id: 'all_plans', label: 'All Plans', icon: LayoutGrid },
+  { id: 'payments', label: 'Payments', icon: CreditCard },
+  { id: 'analytics', label: 'Analytics', icon: BarChart3 },
+  { id: 'earnings', label: 'Earnings', icon: WalletCards },
+];
+
+const inputCls = 'w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-100 focus:border-indigo-500 focus:outline-none';
+
+export const AdminPlanPaymentPanel: React.FC = () => {
+  const [subTab, setSubTab] = useState<SubTab>('all_plans');
+  const [showFullEditor, setShowFullEditor] = useState(false);
+
+  if (showFullEditor) {
+    return <AdminMonetizationPanel />;
+  }
+
+  return (
+    <div className="space-y-5" data-testid="plan-payment-panel">
+      {/* Sub-tab navigation */}
+      <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900 p-1.5">
+        {SUB_TABS.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            onClick={() => setSubTab(tab.id)}
+            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
+              subTab === tab.id
+                ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/40'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
+            }`}
+          >
+            <tab.icon className="w-3.5 h-3.5" />
+            {tab.label}
+          </button>
+        ))}
+      </div>
+
+      {subTab === 'all_plans' && (
+        <AllPlansSubTab
+          onNavigateAnalytics={() => setSubTab('analytics')}
+          onOpenFullEditor={() => setShowFullEditor(true)}
+        />
+      )}
+      {subTab === 'payments' && <PaymentsSubTab />}
+      {subTab === 'analytics' && <AnalyticsSubTab />}
+      {subTab === 'earnings' && <EarningsSubTab />}
+    </div>
+  );
+};
+
+/* ─── Sub-Tab A: All Plans ────────────────────────────────────────────── */
+
+const AllPlansSubTab: React.FC<{
+  onNavigateAnalytics: () => void;
+  onOpenFullEditor: () => void;
+}> = ({ onNavigateAnalytics, onOpenFullEditor }) => {
+  const { currentUser } = useApp();
+  const [config, setConfig] = useState(() => loadMonetizationConfig());
+  const [search, setSearch] = useState('');
+
+  const allPlans = useMemo(() => {
+    const plans = config.independentPlans.map((p) => ({
+      ...p,
+      analytics: getPlanAnalytics(p.id),
+    }));
+    plans.push({
+      id: 'teacher_pro_1m',
+      band: 'senior' as const,
+      durationId: '1m' as const,
+      durationLabel: 'Teacher Pro (1 Month)',
+      durationDays: 30,
+      priceInr: config.teacherPlan.monthlyPriceInr,
+      mrpInr: config.teacherPlan.monthlyMrpInr,
+      badge: 'Pro',
+      visible: true,
+      enabled: config.teacherPlan.enabled,
+      analytics: getPlanAnalytics('teacher_pro_1m'),
+    });
+    plans.push({
+      id: 'teacher_pro_1y',
+      band: 'senior' as const,
+      durationId: '1y' as const,
+      durationLabel: 'Teacher Pro (1 Year)',
+      durationDays: 365,
+      priceInr: config.teacherPlan.yearlyPriceInr,
+      mrpInr: config.teacherPlan.yearlyMrpInr,
+      badge: 'Pro Yearly',
+      visible: true,
+      enabled: config.teacherPlan.enabled,
+      analytics: getPlanAnalytics('teacher_pro_1y'),
+    });
+    return plans;
+  }, [config]);
+
+  const filtered = allPlans.filter((p) =>
+    p.durationLabel.toLowerCase().includes(search.toLowerCase())
+  );
+
+  const activeCount = allPlans.filter((p) => p.enabled).length;
+  const pausedCount = allPlans.filter((p) => !p.enabled).length;
+
+  const togglePlan = (planId: string) => {
+    const isStudent = config.independentPlans.some((p) => p.id === planId);
+    if (isStudent) {
+      setConfig({
+        ...config,
+        independentPlans: config.independentPlans.map((p) =>
+          p.id === planId ? { ...p, enabled: !p.enabled } : p
+        ),
+      });
+    } else {
+      setConfig({
+        ...config,
+        teacherPlan: { ...config.teacherPlan, enabled: !config.teacherPlan.enabled },
+      });
+    }
+    saveMonetizationConfig(config);
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Status strip */}
+      <div className="grid grid-cols-3 gap-3">
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Active</p>
+          <p className="text-2xl font-extrabold text-white">{activeCount}</p>
+        </div>
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-amber-300">Paused</p>
+          <p className="text-2xl font-extrabold text-white">{pausedCount}</p>
+        </div>
+        <div className="rounded-xl border border-slate-700 bg-slate-800 p-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Plans</p>
+          <p className="text-2xl font-extrabold text-white">{allPlans.length}</p>
+        </div>
+      </div>
+
+      {/* Search */}
+      <div className="relative">
+        <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
+        <input
+          type="text"
+          placeholder="Search plans…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className={inputCls + ' pl-9'}
+        />
+      </div>
+
+      {/* Plan cards */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        {filtered.map((plan) => (
+          <div
+            key={plan.id}
+            className={`rounded-2xl border bg-slate-950 p-4 space-y-3 transition-colors ${
+              plan.enabled
+                ? 'border-slate-800'
+                : 'border-amber-500/30 bg-amber-500/[0.02]'
+            }`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-sm font-bold text-slate-100">{plan.durationLabel}</span>
+              <div className="flex gap-1">
+                <Chip
+                  selected={plan.enabled}
+                  onClick={() => togglePlan(plan.id)}
+                >
+                  {plan.enabled ? 'Active' : 'Paused'}
+                </Chip>
+              </div>
+            </div>
+            {!plan.enabled && (
+              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
+                <Power className="w-3.5 h-3.5" />
+                Paused — new purchases blocked
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-2 text-xs">
+              <div>
+                <span className="text-slate-500">Price:</span>
+                <p className="font-bold text-slate-100">₹{plan.priceInr}</p>
+              </div>
+              <div>
+                <span className="text-slate-500">MRP:</span>
+                <p className="text-slate-400 line-through">₹{plan.mrpInr}</p>
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-2 text-center">
+              <div className="rounded-lg bg-slate-900 p-2">
+                <p className="text-xs font-bold text-cyan-300">{plan.analytics.totalPurchases}</p>
+                <p className="text-[10px] text-slate-500">Purchases</p>
+              </div>
+              <div className="rounded-lg bg-slate-900 p-2">
+                <p className="text-xs font-bold text-emerald-300">₹{plan.analytics.totalRevenueInr}</p>
+                <p className="text-[10px] text-slate-500">Revenue</p>
+              </div>
+              <div className="rounded-lg bg-slate-900 p-2">
+                <p className="text-xs font-bold text-indigo-300">{plan.analytics.activeSubscribers}</p>
+                <p className="text-[10px] text-slate-500">Active</p>
+              </div>
+            </div>
+            <div className="flex items-center justify-between text-xs">
+              <span className="text-slate-500">
+                Conversion: <span className="font-bold text-cyan-300">{plan.analytics.freeConversionRate}%</span>
+              </span>
+              <Button
+                variant="ghost"
+                size="sm"
+                onClick={onNavigateAnalytics}
+              >
+                Details
+              </Button>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Full editor link */}
+      <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/5 p-4 text-center">
+        <p className="text-xs text-slate-400">
+          Need to edit prices, quotas, or school licenses? Open the full plan editor.
+        </p>
+        <Button variant="secondary" size="sm" onClick={onOpenFullEditor} className="mt-2">
+          Open Full Plan Editor →
+        </Button>
+      </div>
+    </div>
+  );
+};
+
+/* ─── Sub-Tab B: Payments ─────────────────────────────────────────────── */
+
+const PaymentsSubTab: React.FC = () => {
+  const [config] = useState(() => loadMonetizationConfig());
+  const [filter, setFilter] = useState<'all' | 'plan' | 'seat' | 'booster'>('all');
+  const [search, setSearch] = useState('');
+
+  // Collect payments from all sources
+  const payments = useMemo(() => {
+    const all: Array<{
+      id: string;
+      user: string;
+      item: string;
+      amount: number;
+      status: string;
+      date: string;
+      source: string;
+    }> = [];
+
+    // Plan purchases from analytics
+    for (const entry of config.planAnalytics || []) {
+      if (entry.purchases > 0) {
+        all.push({
+          id: `plan_${entry.planId}_${entry.date}`,
+          user: '—',
+          item: entry.planId,
+          amount: entry.revenueInr,
+          status: 'paid',
+          date: entry.date,
+          source: 'plan',
+        });
+      }
+    }
+
+    // Seat payments from institution licenses
+    for (const code in config.institutionLicenses) {
+      const lic = config.institutionLicenses[code];
+      for (const pay of lic.offlinePayments || []) {
+        all.push({
+          id: pay.id,
+          user: code,
+          item: `${lic.institutionName} — ${pay.seatsAdded} seats`,
+          amount: pay.amountInr || 0,
+          status: 'paid',
+          date: pay.date,
+          source: 'seat',
+        });
+      }
+    }
+
+    // Sort by date descending
+    return all.sort((a, b) => b.date.localeCompare(a.date));
+  }, [config]);
+
+  const filtered = payments.filter((p) => {
+    if (filter !== 'all' && p.source !== filter) return false;
+    if (search && !p.item.toLowerCase().includes(search.toLowerCase()) && !p.user.toLowerCase().includes(search.toLowerCase())) return false;
+    return true;
+  });
+
+  const totalAmount = filtered.reduce((sum, p) => sum + p.amount, 0);
+
+  const exportCsv = () => {
+    const csv = 'Date,Source,Item,User,Amount (₹),Status\n' +
+      filtered.map(p => `${p.date},${p.source},${p.item},${p.user},${p.amount},${p.status}`).join('\n');
+    const blob = new Blob([csv], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'plan-payments-export.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <div className="space-y-4">
+      {/* Summary bar */}
+      <div className="grid grid-cols-3 gap-3">
+        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-slate-400">Total Payments</p>
+          <p className="text-2xl font-extrabold text-white">{filtered.length}</p>
+        </div>
+        <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+          <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Total Amount</p>
+          <p className="text-2xl font-extrabold text-white">₹{totalAmount}</p>
+        </div>
+        <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 flex items-center justify-center">
+          <Button variant="secondary" size="sm" onClick={exportCsv}>
+            <Download className="w-3.5 h-3.5 mr-1.5" />
+            Export CSV
+          </Button>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <div className="flex flex-wrap items-center gap-2">
+        {(['all', 'plan', 'seat', 'booster'] as const).map((f) => (
+          <Chip key={f} selected={filter === f} onClick={() => setFilter(f)}>
+            {f === 'all' ? 'All' : f === 'plan' ? 'Plans' : f === 'seat' ? 'Seats' : 'Booster'}
+          </Chip>
+        ))}
+        <input
+          type="text"
+          placeholder="Search…"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          className={inputCls + ' max-w-xs ml-auto'}
+        />
+      </div>
+
+      {/* Payment table */}
+      <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+        <table className="w-full text-xs">
+          <thead className="bg-slate-900 text-slate-400">
+            <tr>
+              <th className="text-left px-4 py-3 font-semibold">Date</th>
+              <th className="text-left px-4 py-3 font-semibold">Source</th>
+              <th className="text-left px-4 py-3 font-semibold">Item</th>
+              <th className="text-left px-4 py-3 font-semibold">User</th>
+              <th className="text-right px-4 py-3 font-semibold">Amount</th>
+              <th className="text-center px-4 py-3 font-semibold">Status</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-800">
+            {filtered.length === 0 ? (
+              <tr>
+                <td colSpan={6} className="px-4 py-8 text-center text-slate-500">
+                  No payments recorded yet.
+                </td>
+              </tr>
+            ) : (
+              filtered.slice(0, 100).map((p) => (
+                <tr key={p.id} className="hover:bg-slate-900/50">
+                  <td className="px-4 py-2.5 text-slate-400">{p.date}</td>
+                  <td className="px-4 py-2.5">
+                    <span className={`font-mono text-[10px] uppercase ${p.source === 'plan' ? 'text-cyan-300' : p.source === 'seat' ? 'text-indigo-300' : 'text-slate-400'}`}>
+                      {p.source}
+                    </span>
+                  </td>
+                  <td className="px-4 py-2.5 text-slate-200">{p.item}</td>
+                  <td className="px-4 py-2.5 text-slate-400">{p.user}</td>
+                  <td className="px-4 py-2.5 text-right font-bold text-emerald-300">₹{p.amount}</td>
+                  <td className="px-4 py-2.5 text-center">
+                    <span className="inline-flex items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                      {p.status}
+                    </span>
+                  </td>
+                </tr>
+              ))
+            )}
+          </tbody>
+        </table>
+      </div>
+      {filtered.length > 100 && (
+        <p className="text-xs text-slate-500 text-center">
+          Showing first 100 of {filtered.length} payments. Use Export CSV for full data.
+        </p>
+      )}
+    </div>
+  );
+};
+
+/* ─── Sub-Tab C: Analytics ────────────────────────────────────────────── */
+
+const AnalyticsSubTab: React.FC = () => {
+  const allAnalytics = useMemo(() => getAllPlanAnalytics(), []);
+  const [selectedPlan, setSelectedPlan] = useState<string>('');
+
+  const planAnalytics = selectedPlan
+    ? allAnalytics.find((a) => a.planId === selectedPlan) || getPlanAnalytics(selectedPlan)
+    : getPlanAnalytics();
+
+  return (
+    <div className="space-y-5">
+      {/* Plan selector */}
+      <div className="flex flex-wrap gap-1.5">
+        <Chip selected={!selectedPlan} onClick={() => setSelectedPlan('')}>All Plans</Chip>
+        {allAnalytics.map((a) => (
+          <Chip key={a.planId} selected={selectedPlan === a.planId} onClick={() => setSelectedPlan(a.planId || '')}>
+            {a.planLabel}
+          </Chip>
+        ))}
+      </div>
+
+      {/* Summary cards */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <StatCard label="Total Purchases" value={planAnalytics.totalPurchases} icon={TrendingUp} tone="cyan" />
+        <StatCard label="Total Revenue" value={`₹${planAnalytics.totalRevenueInr}`} icon={WalletCards} tone="emerald" />
+        <StatCard label="Free→Paid Upgrades" value={planAnalytics.freeToPaidUpgrades} icon={ArrowUpRight} tone="indigo" />
+        <StatCard label="Free Conversion Rate" value={`${planAnalytics.freeConversionRate}%`} icon={Users} tone="amber" />
+      </div>
+
+      {/* Per-plan breakdown */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 overflow-hidden">
+        <div className="border-b border-slate-800 px-4 py-3">
+          <h3 className="text-sm font-bold text-slate-200">Per-Plan Breakdown</h3>
+        </div>
+        <table className="w-full text-xs">
+          <thead className="bg-slate-900 text-slate-400">
+            <tr>
+              <th className="text-left px-4 py-3 font-semibold">Plan</th>
+              <th className="text-right px-4 py-3 font-semibold">Purchases</th>
+              <th className="text-right px-4 py-3 font-semibold">Revenue</th>
+              <th className="text-right px-4 py-3 font-semibold">Upgrades</th>
+              <th className="text-right px-4 py-3 font-semibold">Active</th>
+              <th className="text-right px-4 py-3 font-semibold">Conv. Rate</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-slate-800">
+            {allAnalytics.map((a) => (
+              <tr key={a.planId} className="hover:bg-slate-900/50">
+                <td className="px-4 py-2.5 text-slate-200 font-medium">
+                  {a.planLabel}
+                  <span className="text-slate-500 ml-2">₹{a.priceInr}/mo</span>
+                </td>
+                <td className="px-4 py-2.5 text-right text-slate-300">{a.totalPurchases}</td>
+                <td className="px-4 py-2.5 text-right font-bold text-emerald-300">₹{a.totalRevenueInr}</td>
+                <td className="px-4 py-2.5 text-right text-indigo-300">{a.freeToPaidUpgrades}</td>
+                <td className="px-4 py-2.5 text-right text-slate-300">{a.activeSubscribers}</td>
+                <td className="px-4 py-2.5 text-right">
+                  <span className={`font-bold ${a.freeConversionRate > 10 ? 'text-emerald-300' : 'text-amber-300'}`}>
+                    {a.freeConversionRate}%
+                  </span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {/* Monthly trend */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+        <h3 className="text-sm font-bold text-slate-200 mb-3">Monthly Revenue Trend</h3>
+        <div className="flex flex-wrap gap-2">
+          {getPlatformEarningsSummary().monthlyTrend.map((m) => (
+            <div key={m.month} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 min-w-[120px]">
+              <p className="text-xs font-bold text-slate-400">{m.month}</p>
+              <p className="text-lg font-extrabold text-emerald-300">₹{m.revenueInr}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ─── Sub-Tab D: Earnings ────────────────────────────────────────────── */
+
+const EarningsSubTab: React.FC = () => {
+  const [summary, setSummary] = useState<PlatformEarningsSummary>(() => getPlatformEarningsSummary());
+  const [refreshKey, setRefreshKey] = useState(0);
+
+  useEffect(() => {
+    setSummary(getPlatformEarningsSummary());
+  }, [refreshKey]);
+
+  return (
+    <div className="space-y-5">
+      {/* Total earnings */}
+      <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 to-emerald-900/10 p-6">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Total Platform Earnings</p>
+            <p className="text-4xl font-extrabold text-white mt-1">₹{summary.totalRevenueInr}</p>
+          </div>
+          <Button variant="ghost" size="sm" onClick={() => setRefreshKey(k => k + 1)}>
+            <Clock className="w-3.5 h-3.5" /> Refresh
+          </Button>
+        </div>
+      </div>
+
+      {/* Revenue by source */}
+      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+        <StatCard label="Plan Purchases" value={`₹${summary.planRevenueInr}`} icon={CreditCard} tone="cyan" />
+        <StatCard label="Store Sales" value={`₹${summary.storeRevenueInr}`} icon={WalletCards} tone="indigo" />
+        <StatCard label="Seat Payments" value={`₹${summary.seatRevenueInr}`} icon={Users} tone="amber" />
+        <StatCard label="AI Booster" value={`₹${Math.round(summary.boosterRevenueInr)}`} icon={TrendingUp} tone="emerald" />
+      </div>
+
+      {/* Top plans */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+        <h3 className="text-sm font-bold text-slate-200 mb-3">Top Earning Plans</h3>
+        {summary.topPlans.length === 0 ? (
+          <p className="text-xs text-slate-500 text-center py-4">No data yet — purchases will appear here.</p>
+        ) : (
+          <div className="space-y-2">
+            {summary.topPlans.map((p, i) => (
+              <div key={p.planId} className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-900 px-4 py-2.5">
+                <div className="flex items-center gap-3">
+                  <span className="grid h-7 w-7 place-items-center rounded-lg bg-indigo-500/15 text-xs font-bold text-indigo-300">
+                    #{i + 1}
+                  </span>
+                  <span className="text-xs font-medium text-slate-200">{p.planId}</span>
+                </div>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-slate-400">{p.purchases} purchases</span>
+                  <span className="text-xs font-bold text-emerald-300">₹{p.revenueInr}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Monthly trend */}
+      <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4">
+        <h3 className="text-sm font-bold text-slate-200 mb-3">Monthly Earnings Trend</h3>
+        <div className="flex flex-wrap gap-2">
+          {summary.monthlyTrend.map((m) => (
+            <div key={m.month} className="rounded-lg border border-slate-700 bg-slate-900 px-4 py-3 min-w-[120px]">
+              <p className="text-xs font-bold text-slate-400">{m.month}</p>
+              <p className="text-lg font-extrabold text-emerald-300">₹{m.revenueInr}</p>
+            </div>
+          ))}
+          {summary.monthlyTrend.length === 0 && (
+            <p className="text-xs text-slate-500">No monthly data yet.</p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+/* ─── Shared components ──────────────────────────────────────────────── */
+
+const StatCard: React.FC<{
+  label: string;
+  value: string | number;
+  icon: React.FC<{ className?: string }>;
+  tone: 'cyan' | 'emerald' | 'indigo' | 'amber';
+}> = ({ label, value, icon: Icon, tone }) => {
+  const toneCls = {
+    cyan: 'border-cyan-500/30 bg-cyan-500/10 text-cyan-300',
+    emerald: 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300',
+    indigo: 'border-indigo-500/30 bg-indigo-500/10 text-indigo-300',
+    amber: 'border-amber-500/30 bg-amber-500/10 text-amber-300',
+  }[tone];
+
+  return (
+    <div className={`rounded-xl border p-4 ${toneCls}`}>
+      <div className="flex items-center justify-between mb-1">
+        <p className="text-xs font-bold uppercase tracking-wider opacity-80">{label}</p>
+        <Icon className="w-4 h-4 opacity-60" />
+      </div>
+      <p className="text-2xl font-extrabold text-white">{value}</p>
+    </div>
+  );
+};
+
+export default AdminPlanPaymentPanel;
