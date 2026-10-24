@@ -72,10 +72,15 @@ import '../../styles/aiAssistant.css';
  * even though the shape stays.
  */
 const AI_GLASS_ICON =
-  'grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/20 text-[var(--ai-on-brand)] backdrop-blur-md transition hover:bg-white/30 focus-visible:bg-white/30';
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full bg-white/20 text-[var(--ai-on-band)] backdrop-blur-md transition hover:bg-white/30 focus-visible:bg-white/30';
 /** Same, but the caller appends its own state classes (e.g. the confirm-clear red). */
 const AI_GLASS_ICON_STATE =
-  'grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--ai-on-brand)] backdrop-blur-md transition focus-visible:bg-white/20';
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--ai-on-band)] backdrop-blur-md transition focus-visible:bg-white/20';
+/** A circular control that sits on a PANEL SURFACE (not on the band): the
+ *  notice toast's dismiss. It borrows the notice's own accent, because the band
+ *  ink is light and would vanish on paper. */
+const AI_SURFACE_ICON =
+  'grid h-10 w-10 shrink-0 place-items-center rounded-full text-[var(--ai-accent)] transition hover:bg-[var(--ai-accent)]/10 focus-visible:bg-[var(--ai-accent)]/10';
 const AI_COMPOSER_ICON =
   'grid h-11 w-11 shrink-0 place-items-center rounded-full border border-[var(--ai-line)] bg-[var(--ai-surface-2)] text-[var(--ai-ink-2)] transition hover:bg-[var(--ai-brand-soft)] hover:text-[var(--ai-brand)]';
 const AI_VOICE_ICON =
@@ -87,7 +92,7 @@ const AI_SEND_ICON =
 const AI_LAUNCHER =
   'group relative grid h-16 w-16 shrink-0 place-items-center rounded-full border border-white/50 bg-gradient-to-br from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] p-0 text-[var(--ai-on-brand)] shadow-2xl shadow-[var(--ai-brand)]/25 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:from-[var(--ai-brand)] hover:via-[var(--ai-brand)] hover:to-[var(--ai-brand-strong)] hover:shadow-[var(--ai-brand)]/40 active:scale-95 focus-visible:ring-4 focus-visible:ring-[var(--ai-brand)]/40';
 const AI_IMAGE_CLOSE =
-  'absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-[var(--ai-on-brand)] transition hover:bg-black/80';
+  'absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-[#fdf8ec] transition hover:bg-black/80';
 
 export const ConnectAIAssistant: React.FC = () => {
   const {
@@ -892,7 +897,7 @@ export const ConnectAIAssistant: React.FC = () => {
               alt="Expanded view"
               className="max-w-full max-h-[85vh] object-contain mx-auto"
             />
-            <div className="p-3 bg-[#0b100d]/85 text-center text-xs text-[var(--ai-ink-2)]">
+            <div className="border-t border-[var(--ai-line)] bg-[var(--ai-surface-3)] p-3 text-center text-xs text-[var(--ai-ink-2)]">
               📸 Question Image Preview · Analyzed by Connect AI Vision
             </div>
           </div>
@@ -901,7 +906,10 @@ export const ConnectAIAssistant: React.FC = () => {
 
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
-        <div className="fixed bottom-20 right-4 z-50 hidden items-center gap-3 select-none pointer-events-auto md:flex lg:bottom-6 sm:right-6">
+        <div
+          className="ai-theme fixed bottom-20 right-4 z-50 hidden items-center gap-3 select-none pointer-events-auto md:flex lg:bottom-6 sm:right-6"
+          data-ai-role={currentUser?.role ?? 'student'}
+        >
           <Button
             variant="ghost"
             type="button"
@@ -949,8 +957,9 @@ export const ConnectAIAssistant: React.FC = () => {
 
           <div
             id="ai-mentor-sheet"
+            data-ai-role={currentUser?.role ?? 'student'}
             onPaste={handlePaste}
-            className={`ai-sheet fixed inset-y-0 right-0 z-[60] bg-[var(--ai-bg)] shadow-2xl flex flex-col justify-between select-none overflow-hidden transition-all duration-300 font-sans border-l border-[var(--ai-line)] ${
+            className={`ai-sheet ai-theme fixed inset-y-0 right-0 z-[60] bg-[var(--ai-bg)] shadow-2xl flex flex-col justify-between select-none overflow-hidden transition-all duration-300 font-sans border-l border-[var(--ai-line)] ${
               isExpandedWidth
                 ? 'w-full sm:w-[680px] md:w-[760px] lg:w-[860px]'
                 : 'w-full sm:w-[480px] md:w-[520px] lg:w-[560px]'
@@ -964,7 +973,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 className="absolute top-3 left-1/2 -translate-x-1/2 z-[70] max-w-[90%] px-3.5 py-2 rounded-xl bg-[var(--ai-surface)] border border-[var(--ai-accent)]/40 text-[var(--ai-accent)] text-xs font-medium shadow-2xl flex items-center gap-2 animate-fadeIn"
               >
                 <span>{notice}</span>
-                <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setNotice(null)} aria-label="Dismiss notice" className={AI_GLASS_ICON}>
+                <Button variant="ghost" type="button" data-glyph-cell="" onClick={() => setNotice(null)} aria-label="Dismiss notice" className={AI_SURFACE_ICON}>
                   <X className="w-4 h-4" />
                 </Button>
               </div>
@@ -972,7 +981,7 @@ export const ConnectAIAssistant: React.FC = () => {
             {/* 1. TOP HEADER REGION */}
             {!isFullChatView ? (
               /* HOME / HUB HEADER WITH GRADIENT, GREETING, START CHAT & MASCOT */
-              <div className="relative bg-gradient-to-b from-[var(--ai-brand-strong)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] text-[var(--ai-on-brand)] p-4 sm:p-5 pt-4 pb-6 rounded-b-[2rem] shadow-lg shrink-0">
+              <div className="ai-band relative bg-gradient-to-b from-[var(--ai-band-2)] via-[var(--ai-band-1)] to-[var(--ai-band-2)] text-[var(--ai-on-band)] p-4 sm:p-5 pt-4 pb-6 rounded-b-[2rem] shadow-lg shrink-0">
                 {/* Top Row: Role Pill Dropdown + Search + Calendar + Close */}
                 <div className="flex items-center justify-between gap-2 relative z-20">
                   {/* Left: Role-aware Pill */}
@@ -1114,7 +1123,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 }}
                                 selected={currentExam === exam}
                                 className="text-left">
-                                <span className="text-sm">{exam}</span>
+                                <span className="ai-chip-label">{exam}</span>
                               </Chip>
                             ))}
                           </div>
@@ -1206,20 +1215,20 @@ export const ConnectAIAssistant: React.FC = () => {
                           setIsSearchOpen(false);
                         }
                       }}
-                      className="w-full px-3.5 py-2 rounded-xl bg-white/90 text-[var(--ai-ink)] text-xs placeholder-[var(--ai-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--ai-brand)]/40"
+                      className="w-full rounded-xl border border-[var(--ai-line)] bg-[var(--ai-surface)] px-3.5 py-2 text-xs text-[var(--ai-ink)] placeholder-[var(--ai-muted)] focus:outline-none focus:ring-2 focus:ring-[var(--ai-brand)]/40"
                       autoFocus
                     />
                   </div>
                 )}
 
-                {/* HERO WHITE CARD: Role-aware Greeting + "+ Start Chat" + Mascot */}
+                {/* HERO CARD: role-aware greeting + the primary action + mascot, on the panel surface */}
                 <div className="mt-4 overflow-hidden rounded-2xl border border-[var(--ai-line)] bg-[var(--ai-surface)] p-4 text-[var(--ai-ink)] shadow-xl sm:p-5 flex items-center justify-between relative">
                   <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1 bg-[var(--ai-brand)]/70" />
                   <div className="space-y-3 z-10">
                     <div>
-                      <h2 className="ai-display text-xl sm:text-2xl font-semibold text-[var(--ai-ink)]">
+                      <h2 className="ai-display ai-hero-title text-[var(--ai-ink)]">
                         {getGreeting()},{' '}
-                        <span className="text-[var(--ai-brand)] font-extrabold">
+                        <span className="ai-hero-name text-[var(--ai-brand)]">
                           {currentUser?.name
                             ? currentUser.name.split(' ')[0]
                             : currentUser?.role === 'parent'
@@ -1229,7 +1238,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 : 'Aspirant'}
                         </span>
                       </h2>
-                      <p className="text-xs text-[var(--ai-muted)] mt-0.5">
+                      <p className="ai-hero-sub mt-1 text-[var(--ai-ink-2)]">
                         {currentUser?.role === 'parent'
                           ? `Tracking ${childDisplayName}'s preparation for ${currentExam}`
                           : currentUser?.role === 'teacher'
@@ -1452,7 +1461,7 @@ export const ConnectAIAssistant: React.FC = () => {
               </div>
             ) : (
               /* CLEAN DEDICATED TOP BAR DURING ACTIVE CHAT SESSION (MAX SPACE FOR CHAT) */
-              <div className="bg-gradient-to-r from-[var(--ai-brand-strong)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] text-[var(--ai-on-brand)] p-3.5 px-4 flex items-center justify-between shadow-md shrink-0">
+              <div className="ai-band bg-gradient-to-r from-[var(--ai-band-2)] via-[var(--ai-band-1)] to-[var(--ai-band-2)] text-[var(--ai-on-band)] p-3.5 px-4 flex items-center justify-between shadow-md shrink-0">
                 <div className="flex items-center gap-3">
                   <Button variant="ghost" onClick={() => setIsFullChatView(false)} title="Back to Hub">
                     <ArrowLeft className="w-4 h-4" />
@@ -1478,7 +1487,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                 ? 'Institutional AI'
                                 : 'AI Mentor'}
                         </span>
-                        <span className="text-xs px-1.5 py-0.2 bg-black/25 rounded-full font-mono text-[var(--ai-brand)]">
+                        <span className="text-xs px-1.5 py-0.2 bg-[var(--ai-on-band)]/15 rounded-full font-mono text-[var(--ai-on-band)]">
                           {currentUser?.role === 'parent'
                             ? `Child: ${childDisplayName}`
                             : currentUser?.role === 'teacher'
@@ -1486,7 +1495,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               : currentExam}
                         </span>
                       </div>
-                      <span className="text-xs text-[var(--ai-on-brand)] block -mt-0.5">
+                      <span className="text-xs text-[var(--ai-on-band)] block -mt-0.5">
                         {currentUser?.role === 'parent'
                           ? 'Academic & Well-being Advisor'
                           : currentUser?.role === 'teacher'
@@ -1612,16 +1621,16 @@ export const ConnectAIAssistant: React.FC = () => {
                                   loading="lazy"
                                   className="w-full max-h-48 object-cover bg-[#0b100d]/60 transition group-hover:opacity-90 group-focus-visible:opacity-90"
                                 />
-                                <div className="absolute inset-0 bg-black/30 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition flex items-center justify-center text-[var(--ai-on-brand)]">
+                                <div className="absolute inset-0 bg-black/30 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-visible:opacity-100 transition flex items-center justify-center text-[#fdf8ec]">
                                   <Maximize2 className="w-5 h-5 drop-shadow" />
                                 </div>
                               </div>
-                              <div className="p-1.5 px-2.5 bg-black/50 text-xs text-white/90 flex items-center justify-between font-mono">
+                              <div className="flex items-center justify-between bg-black/60 p-1.5 px-2.5 font-mono text-xs text-[#fdf8ec]">
                                 <span className="truncate max-w-[150px]">
                                   📸 {msg.image.fileName || 'Question image'}
                                 </span>
                                 <span
-                                  className="text-xs text-[var(--ai-brand)] underline cursor-pointer hover:text-[var(--ai-accent)]"
+                                  className="cursor-pointer text-xs text-[#fdf8ec] underline hover:text-[#ffffff]"
                                   {...clickableProps(
                                     () =>
                                       setSelectedPreviewImage(
@@ -1773,11 +1782,10 @@ export const ConnectAIAssistant: React.FC = () => {
                                           handleSuggestedAction(resolved)
                                         }>
                                         <Zap className="w-3.5 h-3.5" />
-                                        {/* The span carries the size: Chip's own
-                                            text-xs sits later in the stylesheet
-                                            than text-sm, so a class override on
-                                            the chip would lose. */}
-                                        <span className="text-sm">{act.label}</span>
+                                        {/* The label span owns the type: a chip is
+                                            a shortcut, so it sits one step under the
+                                            section head (`ai-chip-label`, 12px). */}
+                                        <span className="ai-chip-label">{act.label}</span>
                                       </Chip>
                                     );
                                   })}
@@ -1847,7 +1855,7 @@ export const ConnectAIAssistant: React.FC = () => {
                   {/* RECENT EXAM MISTAKE HELPER CARD (If tests exist) */}
                   {attemptsForDisplay.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[var(--ai-brand)]/10 via-[var(--ai-brand)]/5 to-transparent border border-[var(--ai-brand)]/30 text-[var(--ai-ink)]">
-                      <div className="flex items-center justify-between text-xs font-bold text-[var(--ai-brand)] mb-1.5">
+                      <div className="ai-card-title mb-2 flex items-center justify-between text-[var(--ai-brand)]">
                         <div className="flex items-center gap-1.5">
                           <TrendingUp className="w-4 h-4" />
                           <span>
@@ -1862,7 +1870,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           Auto-Diagnose
                         </span>
                       </div>
-                      <p className="text-xs text-[var(--ai-muted)] leading-snug">
+                      <p className="ai-card-body mb-2.5 text-[var(--ai-ink-2)]">
                         {currentUser?.role === 'parent' ? (
                           <>
                             {childDisplayName} recently completed{' '}
@@ -1912,12 +1920,12 @@ export const ConnectAIAssistant: React.FC = () => {
                     </div>
                   )}
 
-                  {/* PROMPT ASSIST SECTION (Exact Cyan Vertical Bar + Chips) */}
+                  {/* PROMPT ASSIST — a brand tick, a section head, then the shortcut chips */}
                   <div className="space-y-2.5">
                     <div className="flex items-center gap-2">
-                      {/* Cyan bar | */}
+                      {/* The brand tick that opens a section */}
                       <div className="w-1 h-4 bg-[var(--ai-brand-fill)] rounded-full" />
-                      <h3 className="text-sm font-bold text-[var(--ai-ink)] tracking-tight">
+                      <h3 className="ai-section-title text-[var(--ai-ink)]">
                         Prompt Assist
                       </h3>
                     </div>
@@ -1925,7 +1933,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     <div className="flex flex-wrap gap-2">
                       {getPromptAssistList().map((prompt, idx) => (
                         <Chip key={idx} onClick={() => handleSendMessage(prompt)}>
-                          <span className="text-sm">{prompt}</span>
+                          <span className="ai-chip-label">{prompt}</span>
                         </Chip>
                       ))}
                     </div>
@@ -1938,9 +1946,9 @@ export const ConnectAIAssistant: React.FC = () => {
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        {/* Cyan bar | */}
+                        {/* The brand tick that opens a section */}
                         <div className="w-1 h-4 bg-[var(--ai-brand-fill)] rounded-full" />
-                        <h3 className="text-sm font-bold text-[var(--ai-ink)] tracking-tight">
+                        <h3 className="ai-section-title text-[var(--ai-ink)]">
                           History
                         </h3>
                       </div>
@@ -2048,7 +2056,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 <div className="flex gap-1.5 overflow-x-auto no-scrollbar pb-0.5 -mx-1 px-1">
                   {getQuickActions().map((a) => (
                     <Chip key={a.label} onClick={() => handleSendMessage(a.prompt)}>
-                      <span className="text-sm">{a.label}</span>
+                      <span className="ai-chip-label">{a.label}</span>
                     </Chip>
                   ))}
                 </div>
@@ -2070,7 +2078,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/20 hover:bg-black/0 transition flex items-center justify-center">
-                      <Maximize2 className="w-3.5 h-3.5 text-[var(--ai-on-brand)] drop-shadow" />
+                      <Maximize2 className="w-3.5 h-3.5 text-[#fdf8ec] drop-shadow" />
                     </div>
                   </div>
                   <div className="flex-1 min-w-0">

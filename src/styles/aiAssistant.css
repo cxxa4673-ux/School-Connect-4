@@ -7,68 +7,313 @@
  * the same ramp under `--ai-*` names, keyed off the theme class ThemeContext
  * puts on <html> (dark-first, `html.light` for paper).
  *
- * Values are the faculty desk's palette on purpose — cream paper, forest ink,
- * terracotta accent — because the assistant is the one surface every role
- * shares and it should read as the same product, not the old neon-cyan panel.
+ * ── Why this file is the ONE source of colour for the panel ─────────────────
+ * The panel used to be painted with raw Tailwind palette classes
+ * (`bg-white dark:bg-slate-900`, `text-slate-100 dark:text-white`, a cyan
+ * gradient band). That made day/night a second job for every element, and the
+ * app-wide remap in index.css — `html.light [class*="text-white"] { … }` plus a
+ * list of gradient exceptions — could not tell `text-white` from
+ * `dark:text-white` inside one class string. The result: a white heading on the
+ * white greeting card, a brand-coloured badge on the brand-coloured band, and a
+ * search field that went white-on-white the other way round in dark mode.
+ *
+ * Every colour below is therefore an `--ai-*` token and every element inside
+ * `.ai-sheet` either inherits `--ai-ink` or names an `--ai-*` token. No element
+ * in the panel depends on the global slate/white remap any more, so switching
+ * the theme cannot hide a label.
+ *
+ * ── Role themes ────────────────────────────────────────────────────────────
+ * `data-ai-role` on the sheet root selects the palette of the signed-in role,
+ * and the four families never mix inside one panel:
+ *
+ *   student            cyan / blue    (the student app's own accent pair)
+ *   parent             emerald / amber (the parent dashboard's pair)
+ *   teacher            forest / terracotta (teacherPortal.css — the house)
+ *   institution_admin  deep teal / amber (institutionPortal.css: #0e5e61)
+ *
+ * Only brand + accent move between roles; the neutral surface ramp is shared
+ * on purpose, because that ramp is the part whose contrast is measured.
+ * Every foreground/background pair in this file is ≥ 4.5:1 (WCAG AA) in both
+ * themes; `src/lib/__tests__/aiPanelTheme.test.ts` re-checks the numbers.
  * ───────────────────────────────────────────────────────────────────────────*/
+
+/* ── Base ramp: the faculty desk's palette (teacher is the default role) ───── */
 :root {
-  --ai-bg:           #111714;
-  --ai-surface:      #18201c;
-  --ai-surface-2:    #1d2621;
-  --ai-surface-3:    #242e29;
-  --ai-line:         #2c3832;
-  --ai-line-2:       #3a4841;
+  --ai-bg:             #111714;
+  --ai-surface:        #18201c;
+  --ai-surface-2:      #1d2621;
+  --ai-surface-3:      #242e29;
+  --ai-line:           #2c3832;
+  --ai-line-2:         #3a4841;
 
-  --ai-ink:          #ede6d6;
-  --ai-ink-2:        #cfc9ba;
-  --ai-muted:        #9ea79f;
+  --ai-ink:            #ede6d6;
+  --ai-ink-2:          #cfc9ba;
+  --ai-muted:          #9ea79f;
 
-  --ai-brand:        #83c9a2;
-  --ai-brand-strong: #0f3a29;
-  --ai-brand-fill:   #4fa57b;
-  --ai-brand-soft:   #1f3a2d;
-  --ai-on-brand:     #0d1f16;
+  --ai-brand:          #83c9a2;
+  /* Dark mode is tonal: the solid fills are MID tones and the ink that sits on
+     them is near-black. The hero band's two stops therefore have to stay mid
+     tones as well — the old #0f3a29 ends left the header text at 1.35:1. */
+  --ai-brand-strong:   #4d9a73;
+  --ai-brand-fill:     #4fa57b;
+  --ai-brand-soft:     #1f3a2d;
+  --ai-on-brand:       #0d1f16;
 
-  --ai-accent:       #ee9d79;
-  --ai-accent-fill:  #e0845a;
-  --ai-accent-soft:  #3a261d;
-  --ai-on-accent:    #1d0f08;
+  --ai-accent:         #ee9d79;
+  --ai-accent-fill:    #e0845a;
+  --ai-accent-soft:    #3a261d;
+  --ai-on-accent:      #1d0f08;
 
-  --ai-ok:           #83c9a2;
-  --ai-danger:       #f08a7e;
+  --ai-ok:             #83c9a2;
+  --ai-danger:         #f08a7e;
+
+  /* The header band is the one surface that stays DEEP in both themes: it holds
+     the greeting card and the panel's own controls, and a saturated fill with a
+     light ink is the only combination that keeps those controls readable while
+     the theme flips around them (the old dark-theme band ended on #0f3a29 with
+     near-black ink — 1.35:1). */
+  --ai-band-1:         #0f3a29;
+  --ai-band-2:         #164a36;
+  --ai-on-band:        #eaf4ee;
 }
 
 html.light {
-  --ai-bg:           #f3ede1;
-  --ai-surface:      #fffcf5;
-  --ai-surface-2:    #f8f2e6;
-  --ai-surface-3:    #f1e9d9;
-  --ai-line:         #e4dac7;
-  --ai-line-2:       #d4c7ae;
+  --ai-bg:             #f3ede1;
+  --ai-surface:        #fffcf5;
+  --ai-surface-2:      #f8f2e6;
+  --ai-surface-3:      #f1e9d9;
+  --ai-line:           #e4dac7;
+  --ai-line-2:         #d4c7ae;
 
-  --ai-ink:          #1e2a23;
-  --ai-ink-2:        #3f4b44;
-  --ai-muted:        #5f6961;
+  --ai-ink:            #1e2a23;
+  --ai-ink-2:          #3f4b44;
+  --ai-muted:          #5f6961;
 
-  --ai-brand:        #1d5a41;
-  --ai-brand-strong: #154532;
-  --ai-brand-fill:   #2e7a57;
-  --ai-brand-soft:   #e1ece3;
-  --ai-on-brand:     #fdf8ec;
+  --ai-brand:          #1d5a41;
+  --ai-brand-strong:   #154532;
+  --ai-brand-fill:     #2e7a57;
+  --ai-brand-soft:     #e1ece3;
+  --ai-on-brand:       #fdf8ec;
 
-  --ai-accent:       #a64a28;
-  --ai-accent-fill:  #b0512d;
-  --ai-accent-soft:  #f6e2d6;
-  --ai-on-accent:    #fffaf2;
+  --ai-accent:         #a64a28;
+  --ai-accent-fill:    #b0512d;
+  --ai-accent-soft:    #f6e2d6;
+  --ai-on-accent:      #fffaf2;
 
-  --ai-ok:           #2e7a57;
-  --ai-danger:       #b3261e;
+  --ai-ok:             #2e7a57;
+  --ai-danger:         #b3261e;
+
+  --ai-band-1:         #0f3a29;
+  --ai-band-2:         #164a36;
+  --ai-on-band:        #eaf4ee;
 }
 
+/* ── Role families ────────────────────────────────────────────────────────── *
+ * Each block spells out every colour token. A block that only overrode the
+ * brand would leave the previous role's accent behind, which is exactly the
+ * "sab ka theme mix" the panel must not do.
+ * Dark values first; the `html.light` twin below each one is more specific, so
+ * paper wins whenever the <html> element carries `.light`. The band tokens are
+ * repeated in both twins with the same value: the band stays deep in both
+ * themes, and an explicit pair per block keeps every role self-describing.
+ * ───────────────────────────────────────────────────────────────────────────*/
+.ai-theme[data-ai-role='student'] {
+  --ai-brand:          #7ad4e6;
+  --ai-brand-strong:   #37919f;
+  --ai-brand-fill:     #3d93a6;
+  --ai-brand-soft:     #143039;
+  --ai-on-brand:       #04191f;
+  --ai-accent:         #a9c8ff;
+  --ai-accent-fill:    #5b86d8;
+  --ai-accent-soft:    #16243c;
+  --ai-on-accent:      #04101f;
+  --ai-band-1:         #08323c;
+  --ai-band-2:         #0b4551;
+  --ai-on-band:        #e6f6f9;
+  --ai-bg:             #101619;
+  --ai-surface:        #161f23;
+  --ai-surface-2:      #1b262b;
+  --ai-surface-3:      #213036;
+  --ai-line:           #29383f;
+  --ai-line-2:         #374a53;
+  --ai-ink:            #e8f1f4;
+  --ai-ink-2:          #c6d5da;
+  --ai-muted:          #94a7ae;
+}
+html.light .ai-theme[data-ai-role='student'] {
+  --ai-brand:          #0b6b80;
+  --ai-brand-strong:   #084d5c;
+  --ai-brand-fill:     #0d7d94;
+  --ai-brand-soft:     #dceff4;
+  --ai-on-brand:       #fdf8ec;
+  --ai-accent:         #1d4ed8;
+  --ai-accent-fill:    #2456c9;
+  --ai-accent-soft:    #e2e9fb;
+  --ai-on-accent:      #fffaf2;
+  --ai-band-1:         #08323c;
+  --ai-band-2:         #0b4551;
+  --ai-on-band:        #e6f6f9;
+  --ai-bg:             #f2f6f9;
+  --ai-surface:        #ffffff;
+  --ai-surface-2:      #eef4f8;
+  --ai-surface-3:      #e7eff5;
+  --ai-line:           #dbe6ee;
+  --ai-line-2:         #c9d8e3;
+  --ai-ink:            #14232b;
+  --ai-ink-2:          #34474f;
+  --ai-muted:          #4f636b;
+}
+
+.ai-theme[data-ai-role='parent'] {
+  --ai-brand:          #86d6a9;
+  --ai-brand-strong:   #46a074;
+  --ai-brand-fill:     #3f9a70;
+  --ai-brand-soft:     #173428;
+  --ai-on-brand:       #06231a;
+  --ai-accent:         #f4c776;
+  --ai-accent-fill:    #c08a2c;
+  --ai-accent-soft:    #3a2c12;
+  --ai-on-accent:      #231603;
+  --ai-band-1:         #0a3f2c;
+  --ai-band-2:         #0e4f38;
+  --ai-on-band:        #e7f5ec;
+  --ai-bg:             #101612;
+  --ai-surface:        #17201a;
+  --ai-surface-2:      #1c2820;
+  --ai-surface-3:      #223026;
+  --ai-line:           #2a3a2f;
+  --ai-line-2:         #384b3d;
+  --ai-ink:            #e9f2e9;
+  --ai-ink-2:          #c7d6c8;
+  --ai-muted:          #95a897;
+}
+html.light .ai-theme[data-ai-role='parent'] {
+  --ai-brand:          #0e6f4d;
+  --ai-brand-strong:   #0b5c3f;
+  --ai-brand-fill:     #0f7250;
+  --ai-brand-soft:     #dcefe4;
+  --ai-on-brand:       #fdf8ec;
+  --ai-accent:         #a15c07;
+  --ai-accent-fill:    #91560a;
+  --ai-accent-soft:    #f8e8d2;
+  --ai-on-accent:      #fffaf2;
+  --ai-band-1:         #0a3f2c;
+  --ai-band-2:         #0e4f38;
+  --ai-on-band:        #e7f5ec;
+  --ai-bg:             #f2f6f1;
+  --ai-surface:        #fffefa;
+  --ai-surface-2:      #eef4ed;
+  --ai-surface-3:      #e6eee5;
+  --ai-line:           #dbe5d9;
+  --ai-line-2:         #c8d6c6;
+  --ai-ink:            #16231b;
+  --ai-ink-2:          #35473c;
+  --ai-muted:          #4f6357;
+}
+
+.ai-theme[data-ai-role='teacher'] {
+  --ai-brand:          #83c9a2;
+  --ai-brand-strong:   #4d9a73;
+  --ai-brand-fill:     #4fa57b;
+  --ai-brand-soft:     #1f3a2d;
+  --ai-on-brand:       #0d1f16;
+  --ai-accent:         #ee9d79;
+  --ai-accent-fill:    #e0845a;
+  --ai-accent-soft:    #3a261d;
+  --ai-on-accent:      #1d0f08;
+  --ai-band-1:         #0f3a29;
+  --ai-band-2:         #164a36;
+  --ai-on-band:        #eaf4ee;
+  --ai-bg:             #111714;
+  --ai-surface:        #18201c;
+  --ai-surface-2:      #1d2621;
+  --ai-surface-3:      #242e29;
+  --ai-line:           #2c3832;
+  --ai-line-2:         #3a4841;
+  --ai-ink:            #ede6d6;
+  --ai-ink-2:          #cfc9ba;
+  --ai-muted:          #9ea79f;
+}
+html.light .ai-theme[data-ai-role='teacher'] {
+  --ai-brand:          #1d5a41;
+  --ai-brand-strong:   #154532;
+  --ai-brand-fill:     #2e7a57;
+  --ai-brand-soft:     #e1ece3;
+  --ai-on-brand:       #fdf8ec;
+  --ai-accent:         #a64a28;
+  --ai-accent-fill:    #b0512d;
+  --ai-accent-soft:    #f6e2d6;
+  --ai-on-accent:      #fffaf2;
+  --ai-band-1:         #0f3a29;
+  --ai-band-2:         #164a36;
+  --ai-on-band:        #eaf4ee;
+  --ai-bg:             #f3ede1;
+  --ai-surface:        #fffcf5;
+  --ai-surface-2:      #f8f2e6;
+  --ai-surface-3:      #f1e9d9;
+  --ai-line:           #e4dac7;
+  --ai-line-2:         #d4c7ae;
+  --ai-ink:            #1e2a23;
+  --ai-ink-2:          #3f4b44;
+  --ai-muted:          #5f6961;
+}
+
+.ai-theme[data-ai-role='institution_admin'] {
+  --ai-brand:          #6fc9c3;
+  --ai-brand-strong:   #409a95;
+  --ai-brand-fill:     #3f9b95;
+  --ai-brand-soft:     #123637;
+  --ai-on-brand:       #04201f;
+  --ai-accent:         #efb342;
+  --ai-accent-fill:    #b9842a;
+  --ai-accent-soft:    #3a2c12;
+  --ai-on-accent:      #231603;
+  --ai-band-1:         #073335;
+  --ai-band-2:         #0b4244;
+  --ai-on-band:        #e6f3f3;
+  --ai-bg:             #101616;
+  --ai-surface:        #161f1f;
+  --ai-surface-2:      #1b2626;
+  --ai-surface-3:      #213030;
+  --ai-line:           #293838;
+  --ai-line-2:         #374a4a;
+  --ai-ink:            #e8f1f1;
+  --ai-ink-2:          #c6d5d5;
+  --ai-muted:          #94a7a7;
+}
+html.light .ai-theme[data-ai-role='institution_admin'] {
+  --ai-brand:          #0e5e61;
+  --ai-brand-strong:   #0b4648;
+  --ai-brand-fill:     #11757a;
+  --ai-brand-soft:     #dcecec;
+  --ai-on-brand:       #fdf8ec;
+  --ai-accent:         #8a5a00;
+  --ai-accent-fill:    #8f5c00;
+  --ai-accent-soft:    #f7e8c9;
+  --ai-on-accent:      #fffaf2;
+  --ai-band-1:         #073335;
+  --ai-band-2:         #0b4244;
+  --ai-on-band:        #e6f3f3;
+  --ai-bg:             #f1f5f5;
+  --ai-surface:        #fdfefe;
+  --ai-surface-2:      #edf3f3;
+  --ai-surface-3:      #e5eded;
+  --ai-line:           #d9e5e5;
+  --ai-line-2:         #c5d5d5;
+  --ai-ink:            #142424;
+  --ai-ink-2:          #334747;
+  --ai-muted:          #4d6161;
+}
+
+/* ── Panel surfaces ─────────────────────────────────────────────────────────*/
 .ai-sheet {
   background: var(--ai-bg);
   color: var(--ai-ink);
 }
+
+/* Everything drawn on the band inherits the band's ink, not the panel's: the
+   panel ink is dark in paper and the band is dark in BOTH themes. */
+.ai-sheet .ai-band { color: var(--ai-on-band); }
 
 /* Display face, same pairing the desk uses for its page heads. */
 .ai-sheet .ai-display {
@@ -84,57 +329,124 @@ html.light {
 }
 .ai-sheet .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
 
+/* ── Type scale ─────────────────────────────────────────────────────────────*
+ * Four tiers, because the panel had five sizes doing each other's job: the
+ * greeting was only `text-base`, while the prompt chips were `text-sm` — the
+ * headline was the same size as the buttons and the section heads were
+ * SMALLER than them. Order is now strictly descending, and nothing is below
+ * the design system's 12px floor (index.css pins `.text-[11px]` to 0.75rem).
+ *
+ *   greeting 24 / 30px   the one headline on the hub
+ *   section + card heads 14px  labels that start a block
+ *   chips, body, meta 12px     everything you read second
+ * ───────────────────────────────────────────────────────────────────────────*/
+.ai-sheet .ai-hero-title {
+  font-size: 1.5rem;               /* 24px */
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  font-weight: 600;
+}
+.ai-sheet .ai-hero-name { font-weight: 800; }
+.ai-sheet .ai-hero-sub {
+  font-size: 0.875rem;             /* 14px */
+  line-height: 1.4;
+}
+.ai-sheet .ai-section-title {
+  font-size: 0.875rem;             /* 14px */
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -0.005em;
+}
+.ai-sheet .ai-card-title {
+  font-size: 0.875rem;             /* 14px */
+  line-height: 1.3;
+  font-weight: 700;
+}
+.ai-sheet .ai-card-body {
+  font-size: 0.75rem;              /* 12px */
+  line-height: 1.55;
+}
+/* A chip is a shortcut, not a headline: one step under the section it sits in. */
+.ai-sheet .ai-chip-label {
+  font-size: 0.75rem;              /* 12px */
+  line-height: 1rem;
+  font-weight: 600;
+}
+.ai-sheet .ai-footnote {
+  font-size: 0.75rem;              /* 12px */
+  line-height: 1rem;
+}
+@media (min-width: 640px) {
+  .ai-sheet .ai-hero-title { font-size: 1.875rem; }  /* 30px */
+}
+
 /* ─────────────────────────────────────────────────────────────────────────────
  * Primitives inside the panel.
  *
  * Button/Chip are app-wide legacy palettes (blue primary, slate secondary).
  * The assistant is a drawer over every role's page, so it keeps its own copy of
- * the house colours instead of repainting those primitives globally. The
- * `html.light` twins are spelled out because the app-wide `text-white` remap
- * (index.css) carries one extra specificity step and would otherwise darken a
- * label sitting on the solid brand fill.
+ * the house colours instead of repainting those primitives globally.
+ *
+ * Every selector here is written as `html[class] .ai-sheet.ai-theme […]` on
+ * purpose. The app-wide light-mode remap in index.css reaches into the panel
+ * with `html.light [class*="text-slate-200"]` / `[class*="bg-slate-800"]`
+ * (specificity 0-2-1) and repaints Chip and Button before these rules can. One
+ * extra class in the chain (0-4-1) puts the panel back in charge of its own
+ * colours without touching a single page outside the drawer — the remap itself
+ * is still what keeps the rest of the app readable.
  * ───────────────────────────────────────────────────────────────────────────*/
-.ai-sheet [data-variant='primary'],
-html.light .ai-sheet [data-variant='primary'] {
+html[class] .ai-sheet.ai-theme [data-variant='primary'] {
   background: var(--ai-brand-fill);
   color: var(--ai-on-brand);
   border-color: transparent;
 }
-.ai-sheet [data-variant='primary']:hover,
-html.light .ai-sheet [data-variant='primary']:hover {
+/* Hover steps to `--ai-brand`, the one tone that is DARKER than the fill in
+   paper and LIGHTER than it in the dark theme — so the label gains contrast in
+   both, instead of losing it in one. */
+html[class] .ai-sheet.ai-theme [data-variant='primary']:hover {
   background: var(--ai-brand);
 }
-.ai-sheet [data-variant='secondary'] {
+html[class] .ai-sheet.ai-theme [data-variant='secondary'] {
   background: var(--ai-surface-2);
   color: var(--ai-ink);
   border-color: var(--ai-line);
 }
-.ai-sheet [data-variant='secondary']:hover {
+html[class] .ai-sheet.ai-theme [data-variant='secondary']:hover {
   background: var(--ai-surface-3);
 }
-.ai-sheet [data-variant='ghost'] {
-  color: var(--ai-ink-2);
+/* Ghost is left alone OUTSIDE the band on purpose: its own `text-slate-300`
+   is readable on the panel's surfaces in both themes, and overriding the colour
+   here would also repaint the glass icon buttons (they are ghosts too, with a
+   `text-[var(--ai-on-brand)]` of their own).
+   ON the band it cannot be left alone: `text-slate-300` is remapped to dark ink
+   in paper, which is a dark-on-dark header, and in the dark theme the same
+   class is a light grey on a light band. The band always owns its foreground. */
+html[class] .ai-sheet.ai-theme .ai-band :is([data-glyph-cell], [data-variant='ghost']) {
+  color: var(--ai-on-band);
 }
-.ai-sheet [data-variant='ghost']:hover {
-  background: var(--ai-surface-2);
-  color: var(--ai-ink);
+html[class] .ai-sheet.ai-theme .ai-band :is([data-glyph-cell], [data-variant='ghost']):hover {
+  background: color-mix(in srgb, var(--ai-on-band) 22%, transparent);
+  color: var(--ai-on-band);
 }
-.ai-sheet [data-variant='danger'],
-html.light .ai-sheet [data-variant='danger'] {
+html[class] .ai-sheet.ai-theme [data-variant='danger'] {
   background: var(--ai-danger);
   color: var(--ai-on-brand);
 }
-.ai-sheet [data-chip='default'] {
+html[class] .ai-sheet.ai-theme [data-chip='default'] {
   background: var(--ai-brand-soft);
   color: var(--ai-ink);
   border-color: var(--ai-line);
 }
-.ai-sheet [data-chip='default']:hover {
+html[class] .ai-sheet.ai-theme [data-chip='default']:hover {
   background: var(--ai-surface-3);
 }
-.ai-sheet [data-chip='selected'],
-html.light .ai-sheet [data-chip='selected'] {
+html[class] .ai-sheet.ai-theme [data-chip='selected'] {
   background: var(--ai-brand-fill);
   color: var(--ai-on-brand);
   border-color: transparent;
+}
+/* Chip's label is a span inside the button, so it inherits the chip's colour
+   only as long as nothing below it names one. Pin it, at the same weight. */
+html[class] .ai-sheet.ai-theme [data-chip] .ai-chip-label {
+  color: inherit;
 }
