@@ -668,34 +668,30 @@ export function checkAndConsumeAiQuota(
       if (consume) {
         const updated = consumeCommunityKey(communityEntry);
         if (updated) {
-          const dU = sub.dailyUsage[kind] || 0;
-          const mU = sub.monthlyUsage[kind] || 0;
-          sub.dailyUsage[kind] = dU + 1;
-          sub.monthlyUsage[kind] = mU + 1;
-          saveUserSubscription(sub);
+          // Community keys are FREE — do NOT consume the user's plan quota.
+          // The community key tracks its own dailyUsed internally.
           return {
             allowed: true,
             usingByok: true,
             byokKey: communityEntry.key,
             byokSource: 'community',
-            dailyUsed: dU + 1,
-            dailyLimit: communityEntry.dailyLimit,
-            monthlyUsed: mU + 1,
+            dailyUsed: updated.dailyUsed,
+            dailyLimit: updated.dailyLimit,
+            monthlyUsed: 0,
             monthlyLimit: 99999,
             boosterRemaining: sub.aiBoosterCredits || 0,
           };
         }
       } else {
-        const dU = sub.dailyUsage[kind] || 0;
-        const mU = sub.monthlyUsage[kind] || 0;
+        // Don't consume plan quota when just checking — community key is free
         return {
           allowed: true,
           usingByok: true,
           byokKey: communityEntry.key,
           byokSource: 'community',
-          dailyUsed: dU,
+          dailyUsed: communityEntry.dailyUsed,
           dailyLimit: communityEntry.dailyLimit,
-          monthlyUsed: mU,
+          monthlyUsed: 0,
           monthlyLimit: 99999,
           boosterRemaining: sub.aiBoosterCredits || 0,
         };
