@@ -5,6 +5,7 @@ import {
   mutateInstitutionSeatState,
   syncSubscriptionWithSchoolSeat,
   bandForClass,
+  type CommunityKeyEntry,
   type InstitutionLicenseConfig,
   type OfflinePaymentRecord,
   type PlatformMonetizationConfig,
@@ -53,10 +54,29 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
         ...DEFAULT_MONETIZATION_CONFIG.institutionLicenses,
         ...(parsed.institutionLicenses || {}),
       },
+      communityByokKeys: Array.isArray(parsed.communityByokKeys)
+        ? parsed.communityByokKeys.map(normalizeKeyEntry)
+        : DEFAULT_MONETIZATION_CONFIG.communityByokKeys,
     };
   } catch {
     return DEFAULT_MONETIZATION_CONFIG;
   }
+}
+
+/** Normalize a stored CommunityKeyEntry to ensure all fields exist. */
+function normalizeKeyEntry(raw: Partial<CommunityKeyEntry>): CommunityKeyEntry {
+  const today = new Date().toISOString().slice(0, 10);
+  return {
+    key: raw.key || '',
+    contributorId: raw.contributorId || 'unknown',
+    contributorName: raw.contributorName || 'Unknown',
+    dailyLimit: raw.dailyLimit || 100,
+    dailyUsed: raw.dailyUsed || 0,
+    dailyResetDate: raw.dailyResetDate || today,
+    status: raw.status || 'active',
+    cooldownSince: raw.cooldownSince,
+    recallAttempted: raw.recallAttempted || false,
+  };
 }
 
 export function saveMonetizationConfig(next: PlatformMonetizationConfig): PlatformMonetizationConfig {
@@ -366,19 +386,249 @@ export function purchaseAiBoosterPack(userId: string): UserSubscriptionState {
 
 /**
  * Save user's optional BYOK (Bring Your Own Gemini API Key).
+ * When contributeToCommunity is true, the key is also added to the community AI key pool
+ * so that other users without their own key can benefit from AI at ₹0 platform cost.
+ * The key has a daily limit (100 requests) — when reached, it goes into cooldown
+ * until the daily reset or the contributor recalls it.
+ *
+ * Class 1-8 students cannot save a personal AI key — this feature is only for
+ * Class 9+ students and teachers.
  */
-export function saveUserByokGeminiKey(userId: string, apiKey: string): UserSubscriptionState {
+export function saveUserByokGeminiKey(
+  userId: string,
+  apiKey: string,
+  contributeToCommunity = false,
+  userName?: string,
+  standardClass?: string,
+): UserSubscriptionState {
+  // Guard: Class 1-8 students cannot add personal AI keys
+  if (standardClass && bandForClass(standardClass) === 'junior') {
+    throw new Error('Personal AI key feature is available for Class 9+ students only');
+  }
   const current = loadUserSubscription(userId);
   const clean = apiKey.trim();
   const next: UserSubscriptionState = {
     ...current,
     byokGeminiKey: clean || undefined,
   };
-  return saveUserSubscription(next);
+  saveUserSubscription(next);
+  if (contributeToCommunity && clean && clean.length >= 12) {
+    addToCommunityKeyPool(clean, userId, userName || userId);
+  }
+  return next;
 }
 
 /**
- * Check and consume Dual-Cap AI Quota (Daily Speed Limit + Monthly Cap + BYOK Bypass + Booster Credits).
+ * Community AI Key Pool — user-contributed keys with daily usage tracking.
+ * Each key has a daily request limit. When the limit is reached, the key goes
+ * into cooldown (removed from pool). It can be recalled by:
+ *   1. The contributor using their own key again (manual recall)
+ *   2. Auto-recall after the daily reset date passes
+ *
+ * Priority when consuming AI quota:
+ *   1. Community pool key (random available key)
+ *   2. User's own BYOK key
+ *   3. Campus/School key (LAST priority)
+ *   4. Platform paid quota limits
+ *
+ * No user gets truly "unlimited" — each key has daily limits, and when all
+ * keys are exhausted, the user falls back to their plan's quota limits.
+ */
+const COMMUNITY_KEY_STORAGE = 'sc_community_byok_pool_v1';
+
+function todayKey(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/** Load all community key entries, normalizing and resetting daily counters. */
+export function getCommunityKeyPool(): CommunityKeyEntry[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(COMMUNITY_KEY_STORAGE);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as Partial<CommunityKeyEntry>[];
+    if (!Array.isArray(parsed)) return [];
+    const today = todayKey();
+    return parsed
+      .map(normalizeKeyEntry)
+      .filter((e) => e.key.length >= 12)
+      .map((e) => {
+        // Auto-reset daily counter if the reset date has passed
+        if (e.dailyResetDate !== today) {
+          return {
+            ...e,
+            dailyUsed: 0,
+            dailyResetDate: today,
+            // If in cooldown and daily reset happened, recall it
+            status: e.status === 'cooldown' && e.recallAttempted ? 'cooldown' : 'active' as CommunityKeyEntry['status'],
+            recallAttempted: e.recallAttempted ? false : e.recallAttempted,
+            cooldownSince: e.status === 'cooldown' && e.recallAttempted ? undefined : e.cooldownSince,
+          };
+        }
+        return e;
+      });
+  } catch {
+    return [];
+  }
+}
+
+/** Save the community key pool to localStorage and sync to platform config. */
+function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(COMMUNITY_KEY_STORAGE, JSON.stringify(entries));
+  } catch {
+    /* storage quota fallback */
+  }
+  // Sync to platform config so admin console can see the community pool
+  const config = loadMonetizationConfig();
+  saveMonetizationConfig({
+    ...config,
+    communityByokKeys: entries,
+  });
+  emitChanged();
+}
+
+/**
+ * Add a key to the community pool. If the key already exists, update its
+ * contributor info and reset daily counters.
+ */
+export function addToCommunityKeyPool(
+  apiKey: string,
+  contributorId: string,
+  contributorName: string,
+): CommunityKeyEntry {
+  const clean = apiKey.trim();
+  if (!clean || clean.length < 12) {
+    throw new Error('Access key too short to be valid');
+  }
+  if (typeof window === 'undefined') {
+    return normalizeKeyEntry({ key: clean, contributorId, contributorName });
+  }
+  const pool = getCommunityKeyPool();
+  const existing = pool.find((e) => e.key === clean);
+  if (existing) {
+    // Update contributor info and reset to active
+    existing.contributorId = contributorId;
+    existing.contributorName = contributorName;
+    existing.status = 'active';
+    existing.cooldownSince = undefined;
+    existing.recallAttempted = false;
+    saveCommunityKeyPool(pool);
+    return existing;
+  }
+  const entry: CommunityKeyEntry = {
+    key: clean,
+    contributorId,
+    contributorName,
+    dailyLimit: 100, // Google AI Studio free tier: ~100 req/day per key
+    dailyUsed: 0,
+    dailyResetDate: todayKey(),
+    status: 'active',
+  };
+  pool.push(entry);
+  saveCommunityKeyPool(pool);
+  return entry;
+}
+
+/** Remove a key from the community pool entirely. */
+export function removeFromCommunityKeyPool(apiKey: string): void {
+  const clean = apiKey.trim();
+  if (typeof window === 'undefined') return;
+  const pool = getCommunityKeyPool().filter((e) => e.key !== clean);
+  saveCommunityKeyPool(pool);
+}
+
+/**
+ * Get a random active community key (not in cooldown, daily limit not reached).
+ * Returns undefined if no key is available.
+ */
+export function getRandomCommunityKey(): CommunityKeyEntry | undefined {
+  const pool = getCommunityKeyPool();
+  const active = pool.filter(
+    (e) => e.status === 'active' && e.dailyUsed < e.dailyLimit,
+  );
+  if (active.length === 0) return undefined;
+  // Pick a random key to distribute load across contributors
+  return active[Math.floor(Math.random() * active.length)];
+}
+
+/**
+ * Consume one request from a community key entry.
+ * Returns the updated entry, or undefined if the key is now in cooldown.
+ */
+export function consumeCommunityKey(entry: CommunityKeyEntry): CommunityKeyEntry | undefined {
+  const pool = getCommunityKeyPool();
+  const idx = pool.findIndex((e) => e.key === entry.key);
+  if (idx === -1) return undefined;
+  const updated = { ...pool[idx], dailyUsed: pool[idx].dailyUsed + 1 };
+  if (updated.dailyUsed >= updated.dailyLimit) {
+    // Limit reached → cooldown
+    updated.status = 'cooldown' as const;
+    updated.cooldownSince = new Date().toISOString();
+    updated.recallAttempted = false;
+  }
+  pool[idx] = updated;
+  saveCommunityKeyPool(pool);
+  return updated;
+}
+
+/**
+ * Recall a cooldown key — check if the daily reset has happened.
+ * If yes, reset the key and put it back in the pool.
+ * Returns true if the key was recalled, false if it stays in cooldown.
+ */
+export function recallCommunityKey(apiKey: string): boolean {
+  const clean = apiKey.trim();
+  if (typeof window === 'undefined') return false;
+  const pool = getCommunityKeyPool();
+  const idx = pool.findIndex((e) => e.key === clean);
+  if (idx === -1) return false;
+  const entry = pool[idx];
+  if (entry.status !== 'cooldown') return true; // Already active
+  // Check if daily reset date has passed
+  if (entry.dailyResetDate !== todayKey()) {
+    // Daily reset happened → recall
+    pool[idx] = {
+      ...entry,
+      dailyUsed: 0,
+      dailyResetDate: todayKey(),
+      status: 'active' as const,
+      cooldownSince: undefined,
+      recallAttempted: true,
+    };
+    saveCommunityKeyPool(pool);
+    return true;
+  }
+  // Mark recall as attempted for this cooldown cycle
+  if (!entry.recallAttempted) {
+    pool[idx] = { ...entry, recallAttempted: true };
+    saveCommunityKeyPool(pool);
+  }
+  return false;
+}
+
+/**
+ * Get a simple community key string for display purposes.
+ * Returns undefined if no active key is available.
+ */
+export function getCommunityKey(): string | undefined {
+  return getRandomCommunityKey()?.key;
+}
+
+/**
+ * Check and consume AI Quota with Priority-Based BYOK Key Selection.
+ *
+ * Priority order (first available wins):
+ *   1. Community pool key (random available key with daily capacity)
+ *   2. User's own BYOK key (daily limit: 200)
+ *   3. Campus/School key (LAST priority, daily limit: 300)
+ *   4. Platform paid plan quota limits (daily + monthly caps)
+ *   5. AI Booster Credits (₹29 for +100 runs)
+ *
+ * No "unlimited" — every key has daily limits. When all keys are exhausted,
+ * the user falls back to their plan's quota. If the plan quota is also
+ * exhausted, AI is unavailable for that day.
  */
 export function checkAndConsumeAiQuota(
   user: Pick<UserProfile, 'id' | 'role' | 'schoolConnectId' | 'institutionId' | 'standardClass'>,
@@ -389,6 +639,7 @@ export function checkAndConsumeAiQuota(
   allowed: boolean;
   usingByok: boolean;
   byokKey?: string;
+  byokSource?: 'community' | 'user' | 'campus';
   dailyUsed: number;
   dailyLimit: number;
   monthlyUsed: number;
@@ -402,10 +653,121 @@ export function checkAndConsumeAiQuota(
 
   const userKey = sub.byokGeminiKey?.trim();
   const schoolKey = eff.license?.schoolByokGeminiKey?.trim();
-  const activeByok = userKey || schoolKey;
 
-  // Lock 4: Parent Portal is 100% Free for monitoring; interactive AI chat & tools are locked unless BYOK is provided
-  if (user.role === 'parent' && !activeByok) {
+  // ── Guard: Class 1-8 students cannot use their OWN BYOK key ──
+  // Community and campus keys are available to all users (school paid for them).
+  // Only personal key ADDING is restricted to Class 9+ students and teachers.
+  const isJuniorStudent = user.role === 'student' && bandForClass(user.standardClass) === 'junior';
+  const canUseOwnKey = !isJuniorStudent || eff.schoolActiveAndLicensed;
+
+  // ── Priority 1: Community pool key ──────────────────────────────
+  // Available to ALL users — community keys are shared and free.
+  const communityEntry = getRandomCommunityKey();
+  if (communityEntry) {
+    if (communityEntry.dailyUsed < communityEntry.dailyLimit) {
+      if (consume) {
+        const updated = consumeCommunityKey(communityEntry);
+        if (updated) {
+          const dU = sub.dailyUsage[kind] || 0;
+          const mU = sub.monthlyUsage[kind] || 0;
+          sub.dailyUsage[kind] = dU + 1;
+          sub.monthlyUsage[kind] = mU + 1;
+          saveUserSubscription(sub);
+          return {
+            allowed: true,
+            usingByok: true,
+            byokKey: communityEntry.key,
+            byokSource: 'community',
+            dailyUsed: dU + 1,
+            dailyLimit: communityEntry.dailyLimit,
+            monthlyUsed: mU + 1,
+            monthlyLimit: 99999,
+            boosterRemaining: sub.aiBoosterCredits || 0,
+          };
+        }
+      } else {
+        const dU = sub.dailyUsage[kind] || 0;
+        const mU = sub.monthlyUsage[kind] || 0;
+        return {
+          allowed: true,
+          usingByok: true,
+          byokKey: communityEntry.key,
+          byokSource: 'community',
+          dailyUsed: dU,
+          dailyLimit: communityEntry.dailyLimit,
+          monthlyUsed: mU,
+          monthlyLimit: 99999,
+          boosterRemaining: sub.aiBoosterCredits || 0,
+        };
+      }
+    }
+  }
+
+  // ── Priority 2: User's own BYOK key (Class 9+ students & teachers only) ──
+  // User's own key has a daily limit of 200 requests.
+  if (canUseOwnKey && userKey && userKey.length >= 12) {
+    const USER_KEY_DAILY_LIMIT = 200;
+    const dU = sub.dailyUsage[kind] || 0;
+    const mU = sub.monthlyUsage[kind] || 0;
+    const totalDailyUsed =
+      (sub.dailyUsage.aiChat || 0) +
+      (sub.dailyUsage.aiTools || 0) +
+      (sub.dailyUsage.aiPhoto || 0) +
+      (sub.dailyUsage.aiVoice || 0);
+    if (totalDailyUsed < USER_KEY_DAILY_LIMIT) {
+      if (consume) {
+        sub.dailyUsage[kind] = dU + 1;
+        sub.monthlyUsage[kind] = mU + 1;
+        saveUserSubscription(sub);
+      }
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: userKey,
+        byokSource: 'user',
+        dailyUsed: dU + (consume ? 1 : 0),
+        dailyLimit: USER_KEY_DAILY_LIMIT,
+        monthlyUsed: mU + (consume ? 1 : 0),
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+  }
+
+  // ── Priority 3: Campus/School key (LAST BYOK priority) ─────────
+  // Available to ALL users — school paid for it.
+  if (schoolKey && schoolKey.length >= 12) {
+    const CAMPUS_KEY_DAILY_LIMIT = 300;
+    const dU = sub.dailyUsage[kind] || 0;
+    const mU = sub.monthlyUsage[kind] || 0;
+    const totalDailyUsed =
+      (sub.dailyUsage.aiChat || 0) +
+      (sub.dailyUsage.aiTools || 0) +
+      (sub.dailyUsage.aiPhoto || 0) +
+      (sub.dailyUsage.aiVoice || 0);
+    if (totalDailyUsed < CAMPUS_KEY_DAILY_LIMIT) {
+      if (consume) {
+        sub.dailyUsage[kind] = dU + 1;
+        sub.monthlyUsage[kind] = mU + 1;
+        saveUserSubscription(sub);
+      }
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: schoolKey,
+        byokSource: 'campus',
+        dailyUsed: dU + (consume ? 1 : 0),
+        dailyLimit: CAMPUS_KEY_DAILY_LIMIT,
+        monthlyUsed: mU + (consume ? 1 : 0),
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+  }
+
+  // ── Lock 4: Parent Portal is 100% Free ──────────────────────────
+  // Parent can only use AI if they have BYOK or a community key is available
+  if (user.role === 'parent') {
     return {
       allowed: false,
       usingByok: false,
@@ -419,6 +781,7 @@ export function checkAndConsumeAiQuota(
     };
   }
 
+  // ── Priority 4: Platform paid plan quota limits ─────────────────
   const featureKey =
     kind === 'aiChat'
       ? 'aiChatLimits'
@@ -460,25 +823,6 @@ export function checkAndConsumeAiQuota(
   const dailyUsed = sub.dailyUsage[kind] || 0;
   const monthlyUsed = sub.monthlyUsage[kind] || 0;
 
-  // If user or school has configured their own Gemini API key -> Unlimited AI at ₹0 server cost!
-  if (activeByok && activeByok.length >= 12) {
-    if (consume) {
-      sub.dailyUsage[kind] = dailyUsed + 1;
-      sub.monthlyUsage[kind] = monthlyUsed + 1;
-      saveUserSubscription(sub);
-    }
-    return {
-      allowed: true,
-      usingByok: true,
-      byokKey: activeByok,
-      dailyUsed: dailyUsed + (consume ? 1 : 0),
-      dailyLimit: 9999,
-      monthlyUsed: monthlyUsed + (consume ? 1 : 0),
-      monthlyLimit: 99999,
-      boosterRemaining: sub.aiBoosterCredits || 0,
-    };
-  }
-
   if (dailyLimit <= 0) {
     return {
       allowed: false,
@@ -489,60 +833,59 @@ export function checkAndConsumeAiQuota(
       monthlyLimit,
       boosterRemaining: sub.aiBoosterCredits || 0,
       reason: eff.hasFullProAccess
-        ? 'This AI feature is disabled in your current plan. Paste your free personal AI access key to unlock unlimited AI!'
-        : `Unlock ${kind === 'aiPhoto' ? 'Photo Doubt Solving' : 'AI Voice Audio'} with the Pro Pass (starting at ₹${bandForClass(user.standardClass) === 'junior' ? 25 : 35}/mo) or paste your free personal AI key!`,
+        ? 'This AI feature is disabled in your current plan. Connect a personal AI access key or wait for community keys to refresh!'
+        : `Unlock ${kind === 'aiPhoto' ? 'Photo Doubt Solving' : 'AI Voice Audio'} with the Pro Pass (starting at ₹${bandForClass(user.standardClass) === 'junior' ? 25 : 35}/mo) or connect a personal AI key!`,
     };
   }
 
-  if (dailyUsed >= dailyLimit || monthlyUsed >= monthlyLimit) {
-    // Check if user has AI Booster Credits
-    if ((sub.aiBoosterCredits || 0) > 0) {
-      if (consume) {
-        sub.aiBoosterCredits -= 1;
-        sub.dailyUsage[kind] = dailyUsed + 1;
-        sub.monthlyUsage[kind] = monthlyUsed + 1;
-        saveUserSubscription(sub);
-      }
-      return {
-        allowed: true,
-        usingByok: false,
-        dailyUsed: dailyUsed + (consume ? 1 : 0),
-        dailyLimit,
-        monthlyUsed: monthlyUsed + (consume ? 1 : 0),
-        monthlyLimit,
-        boosterRemaining: sub.aiBoosterCredits,
-      };
+  if (dailyUsed < dailyLimit && monthlyUsed < monthlyLimit) {
+    if (consume) {
+      sub.dailyUsage[kind] = dailyUsed + 1;
+      sub.monthlyUsage[kind] = monthlyUsed + 1;
+      saveUserSubscription(sub);
     }
-
     return {
-      allowed: false,
+      allowed: true,
       usingByok: false,
-      dailyUsed,
+      dailyUsed: dailyUsed + (consume ? 1 : 0),
       dailyLimit,
-      monthlyUsed,
+      monthlyUsed: monthlyUsed + (consume ? 1 : 0),
       monthlyLimit,
-      boosterRemaining: 0,
-      reason:
-        dailyUsed >= dailyLimit
-          ? `Today's high-speed quota (${dailyUsed}/${dailyLimit}) reached! Resets at 12:00 AM — or paste your free personal AI key / add an AI Booster Pack (₹${config.aiBoosterPriceInr}) to continue immediately.`
-          : `Monthly fair-use AI quota (${monthlyUsed}/${monthlyLimit}) reached! Paste your free personal AI key or add a ₹${config.aiBoosterPriceInr} AI Booster Pack (+${config.aiBoosterCredits} runs).`,
+      boosterRemaining: sub.aiBoosterCredits || 0,
     };
   }
 
-  if (consume) {
-    sub.dailyUsage[kind] = dailyUsed + 1;
-    sub.monthlyUsage[kind] = monthlyUsed + 1;
-    saveUserSubscription(sub);
+  // ── Priority 5: AI Booster Credits ──────────────────────────────
+  if ((sub.aiBoosterCredits || 0) > 0) {
+    if (consume) {
+      sub.aiBoosterCredits -= 1;
+      sub.dailyUsage[kind] = dailyUsed + 1;
+      sub.monthlyUsage[kind] = monthlyUsed + 1;
+      saveUserSubscription(sub);
+    }
+    return {
+      allowed: true,
+      usingByok: false,
+      dailyUsed: dailyUsed + (consume ? 1 : 0),
+      dailyLimit,
+      monthlyUsed: monthlyUsed + (consume ? 1 : 0),
+      monthlyLimit,
+      boosterRemaining: sub.aiBoosterCredits,
+    };
   }
 
+  // ── All keys and quotas exhausted ───────────────────────────────
   return {
-    allowed: true,
+    allowed: false,
     usingByok: false,
-    dailyUsed: dailyUsed + (consume ? 1 : 0),
+    dailyUsed,
     dailyLimit,
-    monthlyUsed: monthlyUsed + (consume ? 1 : 0),
+    monthlyUsed,
     monthlyLimit,
-    boosterRemaining: sub.aiBoosterCredits || 0,
+    boosterRemaining: 0,
+    reason: dailyUsed >= dailyLimit
+      ? `Today's AI quota (${dailyUsed}/${dailyLimit}) reached! Resets at 12:00 AM — or connect your free personal AI key / add an AI Booster Pack (₹${config.aiBoosterPriceInr}) to continue immediately.`
+      : `Monthly AI quota (${monthlyUsed}/${monthlyLimit}) reached! Connect a personal AI key or add a ₹${config.aiBoosterPriceInr} AI Booster Pack (+${config.aiBoosterCredits} runs).`,
   };
 }
 

@@ -67,6 +67,7 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_legal_lang: 'which language (English/हिंदी) the legal pages were last read in — a device reading preference, no personal data',
   sc_monetization_config_v3: 'platform pricing, school slabs, and 24-feature quota configuration cache — no personal data',
   sc_global_pyq_ai_cache_v1: 'shared PYQ AI solution cache keyed by question id — no personal data',
+  sc_community_byok_pool_v1: 'user-contributed AI API keys shared across all users for unlimited AI — no personal data beyond the key string itself',
 };
 
 /**

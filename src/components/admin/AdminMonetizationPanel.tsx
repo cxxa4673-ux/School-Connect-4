@@ -907,9 +907,9 @@ export const AdminMonetizationPanel: React.FC = () => {
                   return (
                     <div
                       key={spec.key}
-                      className="rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between"
+                      className="rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between"
                     >
-                      <div className="max-w-xl">
+                      <div className="min-w-0 flex-1 max-w-xl">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-mono font-bold text-indigo-300">
                             #{spec.number}
@@ -919,13 +919,13 @@ export const AdminMonetizationPanel: React.FC = () => {
                             Unit: {spec.unit}
                           </span>
                         </div>
-                        <p className="mt-1 text-xs text-slate-400">{spec.description}</p>
+                        <p className="mt-1.5 text-xs leading-4 text-slate-400">{spec.description}</p>
                       </div>
 
-                      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4 items-end">
-                        <div>
-                          <span className="block text-xs text-slate-400 mb-1">Mode</span>
-                          <div className="flex gap-1">
+                      <div className="flex flex-wrap gap-3 items-end w-full xl:w-auto xl:min-w-[520px] xl:max-w-[580px] xl:justify-end">
+                        <div className="min-w-[148px] flex-1 sm:flex-none">
+                          <span className="block text-xs font-medium text-slate-400 mb-1.5">Mode</span>
+                          <div className="flex flex-wrap gap-1.5">
                             {(['on', 'free', 'off'] as FeatureOverrideMode[]).map((m) => (
                               <Chip
                                 key={m}
@@ -946,7 +946,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                           </div>
                         </div>
 
-                        <label className="text-xs text-slate-400">
+                        <label className="min-w-[110px] flex-1 sm:flex-none sm:w-[120px] text-xs font-medium text-slate-400">
                           Free Tier Limit
                           <input
                             aria-label={`${spec.key} free limit`}
@@ -965,11 +965,11 @@ export const AdminMonetizationPanel: React.FC = () => {
                                 },
                               })
                             }
-                            className={inputCls + ' mt-1'}
+                            className={inputCls + ' mt-1.5'}
                           />
                         </label>
 
-                        <label className="text-xs text-slate-400">
+                        <label className="min-w-[120px] flex-1 sm:flex-none sm:w-[130px] text-xs font-medium text-slate-400">
                           Paid / School Limit
                           <input
                             aria-label={`${spec.key} paid limit`}
@@ -993,7 +993,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                         </label>
 
                         {spec.monthlyCapPaid !== undefined ? (
-                          <label className="text-xs text-slate-400">
+                          <label className="min-w-[110px] flex-1 sm:flex-none sm:w-[120px] text-xs font-medium text-slate-400">
                             Paid Monthly Cap
                             <input
                               aria-label={`${spec.key} monthly paid cap`}
@@ -1012,12 +1012,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                                   },
                                 })
                               }
-                              className={inputCls + ' mt-1'}
+                              className={inputCls + ' mt-1.5'}
                             />
                           </label>
                         ) : (
-                          <div className="rounded-xl border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-slate-400">
-                            Est. unit cost: ₹{spec.estMonthlyCostPerUnitInr}/mo
+                          <div className="min-w-[120px] flex items-center rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-xs text-slate-400">
+                            Est. cost: ₹{spec.estMonthlyCostPerUnitInr}/mo
                           </div>
                         )}
                       </div>
