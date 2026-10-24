@@ -175,6 +175,21 @@ export interface UserSubscriptionState {
     aiPhoto: number;
     aiVoice: number;
   };
+  /** Campus/school BYOK key usage — independent from user's own BYOK counter. */
+  campusByokDailyUsage: {
+    date: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
+  campusByokMonthlyUsage: {
+    month: string;
+    aiChat: number;
+    aiTools: number;
+    aiPhoto: number;
+    aiVoice: number;
+  };
   registeredDevices: string[];
   activeSessionId?: string;
   dailyUsage: {
@@ -1310,6 +1325,20 @@ export function createDefaultUserSubscription(userId: string): UserSubscriptionS
       aiVoice: 0,
     },
     byokMonthlyUsage: {
+      month,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
+    campusByokDailyUsage: {
+      date: today,
+      aiChat: 0,
+      aiTools: 0,
+      aiPhoto: 0,
+      aiVoice: 0,
+    },
+    campusByokMonthlyUsage: {
       month,
       aiChat: 0,
       aiTools: 0,

@@ -156,6 +156,14 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
       parsed.byokMonthlyUsage?.month === month
         ? { ...base.byokMonthlyUsage, ...parsed.byokMonthlyUsage }
         : base.byokMonthlyUsage;
+    const campusByokDailyUsage =
+      parsed.campusByokDailyUsage?.date === today
+        ? { ...base.campusByokDailyUsage, ...parsed.campusByokDailyUsage }
+        : base.campusByokDailyUsage;
+    const campusByokMonthlyUsage =
+      parsed.campusByokMonthlyUsage?.month === month
+        ? { ...base.campusByokMonthlyUsage, ...parsed.campusByokMonthlyUsage }
+        : base.campusByokMonthlyUsage;
 
     return {
       ...base,
@@ -165,6 +173,8 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
       monthlyUsage,
       byokDailyUsage,
       byokMonthlyUsage,
+      campusByokDailyUsage,
+      campusByokMonthlyUsage,
     };
   } catch {
     return createDefaultUserSubscription(cleanId);
@@ -760,20 +770,21 @@ export function checkAndConsumeAiQuota(
 
   // ── Priority 3: Campus/School key (LAST BYOK priority) ─────────
   // Campus key has a daily limit of 300 requests.
-  // Campus key usage is tracked in byokDailyUsage — does NOT consume plan quota.
+  // Campus key usage is tracked in campusByokDailyUsage/campusByokMonthlyUsage —
+  // independent from the user's own BYOK counters. Does NOT consume plan quota.
   const CAMPUS_KEY_DAILY_LIMIT = 300;
   if (schoolKey && schoolKey.length >= 12) {
-    const dU = sub.byokDailyUsage[kind] || 0;
-    const mU = sub.byokMonthlyUsage[kind] || 0;
+    const dU = sub.campusByokDailyUsage[kind] || 0;
+    const mU = sub.campusByokMonthlyUsage[kind] || 0;
     const totalDailyUsed =
-      (sub.byokDailyUsage.aiChat || 0) +
-      (sub.byokDailyUsage.aiTools || 0) +
-      (sub.byokDailyUsage.aiPhoto || 0) +
-      (sub.byokDailyUsage.aiVoice || 0);
+      (sub.campusByokDailyUsage.aiChat || 0) +
+      (sub.campusByokDailyUsage.aiTools || 0) +
+      (sub.campusByokDailyUsage.aiPhoto || 0) +
+      (sub.campusByokDailyUsage.aiVoice || 0);
     if (totalDailyUsed < CAMPUS_KEY_DAILY_LIMIT) {
       if (consume) {
-        sub.byokDailyUsage[kind] = dU + 1;
-        sub.byokMonthlyUsage[kind] = mU + 1;
+        sub.campusByokDailyUsage[kind] = dU + 1;
+        sub.campusByokMonthlyUsage[kind] = mU + 1;
         saveUserSubscription(sub);
       }
       return {
