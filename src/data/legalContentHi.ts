@@ -204,6 +204,23 @@ export const LEGAL_DOCS_HI: Record<LegalDocId, LegalDoc> = {
         ],
       },
       {
+        id: 'plan-availability',
+        h: 'Plan उपलब्धता और price',
+        p: [
+          'School-Connect में free और paid plan available हैं। Paid plans को maintenance, price update या feature changes के लिए थोड़े समय के लिए pause किया जा सकता है। Plan pause होने पर उस plan की new purchases block हो जाती हैं, लेकिन मौजूदा subscribers कोplan benefitsTheir subscription period के अंत तक पूरी तरह मिलती रहती है।',
+          'Price समय के साथ बदल सकते हैं। मौजूदा subscribers को price मिलता है (grandfathering) जब तक उनको renewal पर नया price लागू न हो।',
+        ],
+        note: 'अगर आप purchase कर रहे हों और plan pause हो जाए, तो आपके payment की processing आप check-out शुरू करने के समय दिखाई गई price और plan के अनुसार होगी।',
+      },
+      {
+        id: 'analytics',
+        h: 'Usage Analytics collect',
+        p: [
+          'हम platform के इस्तेमाल को समझने और service improve करने के लिए anonymised, aggregated usage data collect करते हैं। इसमें कितना user plan dekhता है, कितना free features use करता है, और कितना paid plan में upgrade करता है — इस तरह का data शामिल है।',
+          'यह data plan और feature level पर collect होता है। Analytics के लिए हम sensitive personal information collect नहीं करते। आपका name, email, और अन्य personal details analytics data में नहीं होते।',
+        ],
+      },
+      {
         id: 'contact',
         h: 'हमसे संपर्क करें',
         p: [
@@ -435,8 +452,17 @@ export const LEGAL_DOCS_HI: Record<LegalDocId, LegalDoc> = {
         ],
       },
       {
+        id: 'plan-management',
+        h: '18. Plan Management',
+        p: [
+          'हम किसी भी plan, feature या price को jederzeit pause, modify या discontinue करने का अधिकार रखते हैं, बिना पहले notice के। मौजूदा subscribers को plan benefits और locked price उनकी current subscription period के अंत तक मिलती रहती है।',
+          'Plan pause होने पर उस plan की new purchases block हो जाती हैं। अगर आप plan pause होने से पहले purchase शुरू कर चुके हों, तो आपका order start time पर दिखाई गई price और plan के अनुसार process होगा।',
+          'Platform improve करने के लिए हम anonymised usage data (plan views, free usage, purchases, conversions) collect करते हैं। यह data aggregated होता है और आपकी personal information शामिल नहीं होती।',
+        ],
+      },
+      {
         id: 'contact',
-        h: '18. संपर्क',
+        h: '19. संपर्क',
         p: [
           'इन Terms के बारे में सवाल हो? support@school-connect.app पर लिखें। किसी content या व्यवहार की शिकायत के लिए page या user का नाम लिखें, और हो सके तो screenshot भेजें।',
         ],
@@ -691,6 +717,20 @@ export const LEGAL_DOCS_HI: Record<LegalDocId, LegalDoc> = {
         b: [
           'उसी email पर subject "Grievance" के साथ जवाब दें और बताएं कि आप क्यों असहमत हैं। एक वरिष्ठ व्यक्ति order दोबारा जाँचेगा।',
           'यह नीति Consumer Protection Act, 2019 या आपकी रक्षा करने वाले किसी अन्य कानून से मिले अधिकारों को नहीं छीनती।',
+        ],
+      },
+      {
+        id: 'plan-purchases',
+        h: 'Subscription Plan खरीदारी',
+        p: [
+          'यह नीति Book Store digital material के लिए है। Subscription plans (Pro Pass, Teacher Pro, AI Booster) की cancellation और refund rules नीचे दी गई हैं।',
+        ],
+        b: [
+          'Plan payment के बीच pause: अगर plan checkout के दौरान pause हो जाए, तो payment order creation के समय दिखाई गई price और plan के अनुसार process होगा। Order normal तरीके से complete होगा और आपको plan benefits मिलेगी।',
+          'Payment से पहले plan pause: अगर plan checkout शुरू होने से पहले pause हो गया हो, तो purchase पूरा नहीं कर पाएंगे और कोई money नहीं ली जाएगी।',
+          'Price बदलाव: कीमतें बदल सकती हैं। मौजूदा subscribers को price मिलता है (grandfathering) जब तक renewal पर नया price लागू न हो।',
+          'Plan cancellation: Subscription plans को account settings से cancel किया जा सकता है। Unused subscription days का refund locked price और remaining days के आधार पर निकाला जाता है।',
+          'AI Booster Packs: AI Booster credits use होने के बाद non-refundable हैं। Unused credits purchase के 7 दिनों के अंदर refundable हैं jika कोई credit use नहीं हुआ है।',
         ],
       },
       {
