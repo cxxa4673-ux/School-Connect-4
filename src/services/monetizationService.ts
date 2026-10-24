@@ -6,6 +6,9 @@ import {
   syncSubscriptionWithSchoolSeat,
   bandForClass,
   type CommunityKeyEntry,
+  type PlanAnalyticsEntry,
+  type PlanAnalyticsSummary,
+  type PlatformEarningsSummary,
   type InstitutionLicenseConfig,
   type OfflinePaymentRecord,
   type PlatformMonetizationConfig,
@@ -57,6 +60,9 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
       communityByokKeys: Array.isArray(parsed.communityByokKeys)
         ? parsed.communityByokKeys.map(normalizeKeyEntry)
         : DEFAULT_MONETIZATION_CONFIG.communityByokKeys,
+      planAnalytics: Array.isArray(parsed.planAnalytics)
+        ? parsed.planAnalytics
+        : DEFAULT_MONETIZATION_CONFIG.planAnalytics,
     };
   } catch {
     return DEFAULT_MONETIZATION_CONFIG;
@@ -317,6 +323,10 @@ export function activateIndependentPlan(
       expiresAt: new Date(now.getTime() + days * 86400000).toISOString(),
     };
     saveUserSubscription(next);
+    // Track analytics: teacher plan purchase
+    try {
+      trackPlanPurchase(planId, price);
+    } catch { /* analytics tracking failure should not break purchase */ }
     return {
       ok: true,
       message: `Teacher Pro Plan (${days} days) activated at locked price ₹${price}!`,
@@ -363,14 +373,21 @@ export function activateIndependentPlan(
     next = syncSubscriptionWithSchoolSeat(next, true, now);
   }
 
-  saveUserSubscription(next);
-  return {
-    ok: true,
-    message:
-      next.status === 'frozen_by_school'
-        ? `${card.durationLabel} purchased and safely frozen (${next.frozenRemainingDays} days in your Personal Pass Bank) while your School Seat is active!`
-        : `${card.durationLabel} (${card.band === 'junior' ? 'Junior Class 1–8' : 'Senior Class 9–12'}) activated at locked price ₹${card.priceInr}!`,
-    subscription: next,
+    saveUserSubscription(next);
+    // Track analytics: plan purchase + free→paid upgrade if user had free access
+    try {
+      trackPlanPurchase(card.id, card.priceInr);
+      if (current.status !== 'active' || !current.expiresAt || Date.parse(current.expiresAt) <= now.getTime()) {
+        trackFreeToPaidUpgrade(card.id);
+      }
+    } catch { /* analytics tracking failure should not break purchase */ }
+    return {
+      ok: true,
+      message:
+        next.status === 'frozen_by_school'
+          ? `${card.durationLabel} purchased and safely frozen (${next.frozenRemainingDays} days in your Personal Pass Bank) while your School Seat is active!`
+          : `${card.durationLabel} (${card.band === 'junior' ? 'Junior Class 1–8' : 'Senior Class 9–12'}) activated at locked price ₹${card.priceInr}!`,
+      subscription: next,
   };
 }
 
@@ -1006,4 +1023,327 @@ export function recordInstitutionSeatPayment(
   };
   saveInstitutionLicense(updated);
   return updated;
+}
+
+/* ── Plan & Payment Analytics ───────────────────────────────────────── */
+
+const PLAN_ANALYTICS_STORAGE = 'sc_plan_analytics_v1';
+
+function todayStr(): string {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/**
+ * Get or create today's analytics entry for a plan.
+ * Merges with existing record if one already exists for today.
+ */
+function getTodayEntry(planId: string): PlanAnalyticsEntry {
+  const pool = getPlanAnalyticsEntries();
+  const today = todayStr();
+  const existing = pool.find((e) => e.planId === planId && e.date === today);
+  if (existing) return existing;
+  return {
+    planId,
+    date: today,
+    freeUsersSeen: 0,
+    freeUsersStarted: 0,
+    purchases: 0,
+    revenueInr: 0,
+    refundsInr: 0,
+    upgradesFromFree: 0,
+  };
+}
+
+/** Load all analytics entries from localStorage + config. */
+function getPlanAnalyticsEntries(): PlanAnalyticsEntry[] {
+  if (typeof window === 'undefined') return [];
+  try {
+    const raw = window.localStorage.getItem(PLAN_ANALYTICS_STORAGE);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed as PlanAnalyticsEntry[];
+    }
+  } catch { /* ignore */ }
+  return [];
+}
+
+/** Save analytics entries to localStorage + sync to config. */
+function savePlanAnalyticsEntries(entries: PlanAnalyticsEntry[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(PLAN_ANALYTICS_STORAGE, JSON.stringify(entries));
+  } catch { /* storage quota fallback */ }
+  const config = loadMonetizationConfig();
+  saveMonetizationConfig({ ...config, planAnalytics: entries });
+  emitChanged();
+}
+
+/**
+ * Record a plan purchase. Updates daily analytics for the plan.
+ * Called when a user successfully activates a paid plan.
+ */
+export function trackPlanPurchase(planId: string, amountInr: number): void {
+  const entries = getPlanAnalyticsEntries();
+  const today = todayStr();
+  const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+  if (idx >= 0) {
+    entries[idx].purchases += 1;
+    entries[idx].revenueInr += amountInr;
+  } else {
+    entries.push({
+      planId,
+      date: today,
+      freeUsersSeen: 0,
+      freeUsersStarted: 0,
+      purchases: 1,
+      revenueInr: amountInr,
+      refundsInr: 0,
+      upgradesFromFree: 0,
+    });
+  }
+  savePlanAnalyticsEntries(entries);
+}
+
+/**
+ * Record a plan refund. Updates daily analytics for the plan.
+ */
+export function trackPlanRefund(planId: string, amountInr: number): void {
+  const entries = getPlanAnalyticsEntries();
+  const today = todayStr();
+  const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+  if (idx >= 0) {
+    entries[idx].refundsInr += amountInr;
+  } else {
+    entries.push({
+      planId,
+      date: today,
+      freeUsersSeen: 0,
+      freeUsersStarted: 0,
+      purchases: 0,
+      revenueInr: 0,
+      refundsInr: amountInr,
+      upgradesFromFree: 0,
+    });
+  }
+  savePlanAnalyticsEntries(entries);
+}
+
+/**
+ * Record a free user starting to use plan features (e.g., first AI query).
+ * Tracks free-tier engagement per plan.
+ */
+export function trackFreeUserStarted(planId: string): void {
+  const entries = getPlanAnalyticsEntries();
+  const today = todayStr();
+  const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+  if (idx >= 0) {
+    entries[idx].freeUsersStarted += 1;
+  } else {
+    entries.push({
+      planId,
+      date: today,
+      freeUsersSeen: 0,
+      freeUsersStarted: 1,
+      purchases: 0,
+      revenueInr: 0,
+      refundsInr: 0,
+      upgradesFromFree: 0,
+    });
+  }
+  savePlanAnalyticsEntries(entries);
+}
+
+/**
+ * Record a free → paid upgrade. Tracks conversion from free tier to paid plan.
+ */
+export function trackFreeToPaidUpgrade(planId: string): void {
+  const entries = getPlanAnalyticsEntries();
+  const today = todayStr();
+  const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+  if (idx >= 0) {
+    entries[idx].upgradesFromFree += 1;
+  } else {
+    entries.push({
+      planId,
+      date: today,
+      freeUsersSeen: 0,
+      freeUsersStarted: 0,
+      purchases: 0,
+      revenueInr: 0,
+      refundsInr: 0,
+      upgradesFromFree: 1,
+    });
+  }
+  savePlanAnalyticsEntries(entries);
+}
+
+/**
+ * Record a plan card view (free user saw the plan).
+ */
+export function trackPlanView(planId: string): void {
+  const entries = getPlanAnalyticsEntries();
+  const today = todayStr();
+  const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
+  if (idx >= 0) {
+    entries[idx].freeUsersSeen += 1;
+  } else {
+    entries.push({
+      planId,
+      date: today,
+      freeUsersSeen: 1,
+      freeUsersStarted: 0,
+      purchases: 0,
+      revenueInr: 0,
+      refundsInr: 0,
+      upgradesFromFree: 0,
+    });
+  }
+  savePlanAnalyticsEntries(entries);
+}
+
+/**
+ * Get analytics summary for a specific plan or all plans combined.
+ */
+export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
+  const entries = getPlanAnalyticsEntries();
+  const filtered = planId ? entries.filter((e) => e.planId === planId) : entries;
+
+  const totalPurchases = filtered.reduce((sum, e) => sum + e.purchases, 0);
+  const totalRevenueInr = filtered.reduce((sum, e) => sum + e.revenueInr, 0);
+  const totalRefundsInr = filtered.reduce((sum, e) => sum + e.refundsInr, 0);
+  const freeToPaidUpgrades = filtered.reduce((sum, e) => sum + e.upgradesFromFree, 0);
+  const totalFreeStarted = filtered.reduce((sum, e) => sum + e.freeUsersStarted, 0);
+  const totalFreeSeen = filtered.reduce((sum, e) => sum + e.freeUsersSeen, 0);
+
+  const freeConversionRate =
+    totalFreeStarted > 0 ? Math.round((freeToPaidUpgrades / totalFreeStarted) * 100) : 0;
+
+  // Count active subscribers from user subscriptions
+  let activeSubscribers = 0;
+  let churnRate = 0;
+  try {
+    const rawSubs = window.localStorage.getItem('sc_user_subscription');
+    if (rawSubs) {
+      const subs = JSON.parse(rawSubs);
+      const now = Date.now();
+      for (const userId in subs) {
+        const sub = subs[userId];
+        if (sub && sub.status === 'active' && sub.expiresAt) {
+          if (Date.parse(sub.expiresAt) > now) {
+            if (!planId || sub.planId === planId || sub.band === planId) {
+              activeSubscribers++;
+            }
+          }
+        }
+      }
+    }
+  } catch { /* ignore */ }
+
+  if (totalPurchases > 0) {
+    churnRate = Math.round(((totalPurchases - activeSubscribers) / totalPurchases) * 100);
+  }
+
+  return {
+    planId,
+    totalPurchases,
+    totalRevenueInr,
+    totalRefundsInr,
+    freeToPaidUpgrades,
+    freeConversionRate,
+    activeSubscribers,
+    churnRate,
+  };
+}
+
+/**
+ * Get platform earnings summary across all sources.
+ * Combines plan analytics + institution seat payments + AI booster purchases.
+ */
+export function getPlatformEarningsSummary(): PlatformEarningsSummary {
+  const config = loadMonetizationConfig();
+  const planEntries = config.planAnalytics || [];
+
+  const planRevenueInr = planEntries.reduce((sum, e) => sum + e.revenueInr, 0);
+  const boosterRevenueInr = planEntries.length > 0
+    ? planEntries.reduce((sum, e) => sum + e.revenueInr * 0.05, 0) // approx booster share
+    : 0;
+
+  // Seat revenue from institution offline payments
+  let seatRevenueInr = 0;
+  for (const code in config.institutionLicenses) {
+    const lic = config.institutionLicenses[code];
+    seatRevenueInr += (lic.offlinePayments || []).reduce((sum, p) => sum + (p.amountInr || 0), 0);
+  }
+
+  // Store revenue is separate — stored in platformCommerceService
+  let storeRevenueInr = 0;
+  try {
+    const rawStore = window.localStorage.getItem('sc_store_orders');
+    if (rawStore) {
+      const orders = JSON.parse(rawStore);
+      if (Array.isArray(orders)) {
+        storeRevenueInr = orders
+          .filter((o: any) => o.status === 'paid' || o.status === 'succeeded')
+          .reduce((sum: number, o: any) => sum + (o.amountPaise || 0) / 100, 0);
+      }
+    }
+  } catch { /* ignore */ }
+
+  const totalRevenueInr = planRevenueInr + storeRevenueInr + seatRevenueInr + boosterRevenueInr;
+
+  // Top plans by revenue
+  const planTotals: Record<string, { revenueInr: number; purchases: number }> = {};
+  for (const e of planEntries) {
+    if (!planTotals[e.planId]) planTotals[e.planId] = { revenueInr: 0, purchases: 0 };
+    planTotals[e.planId].revenueInr += e.revenueInr;
+    planTotals[e.planId].purchases += e.purchases;
+  }
+  const topPlans = Object.entries(planTotals)
+    .map(([planId, val]) => ({ planId, ...val }))
+    .sort((a, b) => b.revenueInr - a.revenueInr)
+    .slice(0, 5);
+
+  // Monthly trend
+  const monthMap: Record<string, number> = {};
+  for (const e of planEntries) {
+    const month = e.date.slice(0, 7); // YYYY-MM
+    monthMap[month] = (monthMap[month] || 0) + e.revenueInr;
+  }
+  const monthlyTrend = Object.entries(monthMap)
+    .map(([month, revenueInr]) => ({ month, revenueInr }))
+    .sort((a, b) => a.month.localeCompare(b.month));
+
+  return {
+    totalRevenueInr,
+    planRevenueInr,
+    storeRevenueInr,
+    seatRevenueInr,
+    boosterRevenueInr,
+    topPlans,
+    monthlyTrend,
+  };
+}
+
+/**
+ * Get per-plan analytics breakdown for all plans.
+ */
+export function getAllPlanAnalytics(): Array<PlanAnalyticsSummary & { planLabel: string; priceInr: number }> {
+  const config = loadMonetizationConfig();
+  const planIds = new Set<string>();
+  for (const p of config.independentPlans) planIds.add(p.id);
+  planIds.add('teacher_pro_1m');
+  planIds.add('teacher_pro_1y');
+
+  const results = [];
+  for (const planId of planIds) {
+    const summary = getPlanAnalytics(planId);
+    const plan = config.independentPlans.find((p) => p.id === planId);
+    results.push({
+      ...summary,
+      planId,
+      planLabel: plan?.durationLabel || (planId === 'teacher_pro_1m' ? 'Teacher Pro (1 Month)' : planId === 'teacher_pro_1y' ? 'Teacher Pro (1 Year)' : planId),
+      priceInr: plan?.priceInr || config.teacherPlan.monthlyPriceInr,
+    });
+  }
+  return results;
 }

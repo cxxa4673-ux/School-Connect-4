@@ -220,6 +220,8 @@ export interface PlatformMonetizationConfig {
   institutionLicenses: Record<string, InstitutionLicenseConfig>;
   /** Community AI key pool — user-contributed keys with daily usage tracking. */
   communityByokKeys: CommunityKeyEntry[];
+  /** Plan & payment analytics — daily records for per-plan tracking. */
+  planAnalytics: PlanAnalyticsEntry[];
 }
 
 export interface CommunityKeyEntry {
@@ -238,6 +240,43 @@ export interface CommunityKeyEntry {
   cooldownSince?: string;
   /** Whether auto-recall has been attempted for this cooldown cycle. */
   recallAttempted?: boolean;
+}
+
+/* ── Plan & Payment Analytics ────────────────────────────────────────── */
+
+/** Daily analytics record for a plan (purchases, revenue, free usage). */
+export interface PlanAnalyticsEntry {
+  planId: string;
+  date: string;          // YYYY-MM-DD
+  freeUsersSeen: number; // Users who viewed the plan card
+  freeUsersStarted: number; // Free users who used plan features
+  purchases: number;     // New paid purchases
+  revenueInr: number;    // Total revenue from purchases
+  refundsInr: number;    // Refund amount
+  upgradesFromFree: number; // Free → Paid conversions
+}
+
+/** Summary analytics for a single plan or all plans. */
+export interface PlanAnalyticsSummary {
+  planId?: string;
+  totalPurchases: number;
+  totalRevenueInr: number;
+  totalRefundsInr: number;
+  freeToPaidUpgrades: number;
+  freeConversionRate: number; // percentage
+  activeSubscribers: number;
+  churnRate: number; // percentage
+}
+
+/** Platform earnings summary across all sources. */
+export interface PlatformEarningsSummary {
+  totalRevenueInr: number;
+  planRevenueInr: number;
+  storeRevenueInr: number;
+  seatRevenueInr: number;
+  boosterRevenueInr: number;
+  topPlans: Array<{ planId: string; revenueInr: number; purchases: number }>;
+  monthlyTrend: Array<{ month: string; revenueInr: number }>;
 }
 
 /**
@@ -731,6 +770,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
   globalQuotas: buildDefaultGlobalQuotas(),
   institutionLicenses: {},
   communityByokKeys: [],
+  planAnalytics: [],
 };
 
 /** Determine whether a class string belongs to Junior (1–8) or Senior (9–12/Dropper). */
