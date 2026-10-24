@@ -120,21 +120,25 @@ export const MobileBottomNavigation: React.FC = () => {
       {/* Only offer the assistant on views where the shell mounts it. */}
       {!NO_ASSISTANT_VIEWS.has(currentView) && (
       /* A raised, circular centre action — its shape is the control, like the
-         call discs in CallOverlay, so it stays a marked glyph cell. */
+         call discs in CallOverlay, so it stays a marked glyph cell. It is also
+         Connect AI's front door on a phone, so it wears the same role family as
+         the panel it opens (student cyan, parent emerald, teacher forest, campus
+         teal) instead of the old neon teal→blue gradient. */
       <Button variant="ghost"
         id="mobile-nav-ai-mentor-tab"
         type="button"
         data-glyph-cell=""
+        data-ai-role={currentUser.role}
         onClick={() => setIsAIAssistantOpen(true)}
-        className="group relative -mt-4 flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center active:scale-95"
+        className="ai-theme group relative -mt-4 flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center active:scale-95"
         title="Open Connect AI Mentor"
         aria-label="Open Connect AI Mentor"
       >
         {/* Glow Ring */}
-        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-teal-500 via-cyan-500 to-blue-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
-          <Sparkles className="w-6 h-6 text-amber-300" />
+        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] flex items-center justify-center text-[var(--ai-on-brand)] shadow-md shadow-[var(--ai-brand)]/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
+          <Sparkles className="w-6 h-6" />
         </div>
-        <span className="mt-0.5 text-xs font-bold tracking-tight text-cyan-300">
+        <span className="mt-0.5 text-xs font-bold tracking-tight text-[var(--ai-brand)]">
           AI
         </span>
       </Button>
