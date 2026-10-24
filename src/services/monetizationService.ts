@@ -43,7 +43,7 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
           : DEFAULT_MONETIZATION_CONFIG.independentPlans,
       schoolPlans:
         Array.isArray(parsed.schoolPlans) && parsed.schoolPlans.length > 0
-          ? parsed.schoolPlans
+          ? parsed.schoolPlans.map((p) => ({ ...p, enabled: p.enabled ?? true }))
           : DEFAULT_MONETIZATION_CONFIG.schoolPlans,
       globalQuotas: {
         ...DEFAULT_MONETIZATION_CONFIG.globalQuotas,

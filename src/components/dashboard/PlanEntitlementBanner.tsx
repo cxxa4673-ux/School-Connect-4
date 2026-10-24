@@ -63,7 +63,7 @@ export const PlanEntitlementBanner: React.FC = () => {
 
   const classBand = bandForClass(currentUser?.standardClass);
   const visiblePlans = useMemo(
-    () => config.independentPlans.filter((p) => p.band === classBand && p.visible),
+    () => config.independentPlans.filter((p) => p.band === classBand && p.visible && p.enabled),
     [config.independentPlans, classBand],
   );
 
