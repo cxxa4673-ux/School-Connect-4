@@ -2221,7 +2221,70 @@ export const ConnectAIAssistant: React.FC = () => {
 
               {/* BYOK Drawer — opens from the quota-error CTA or the persistent
                   bottom button. Class 9+ students and teachers only. */}
-              {canUseByok && showByokDrawer && (\n                <div className="mt-3 rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/10 to-cyan-900/15 p-4">\n                  <div className="flex items-center gap-2 mb-3">\n                    <KeyRound className="w-4 h-4 text-cyan-400" />\n                    <h5 className="text-sm font-bold text-slate-200">Add Your Gemini API Key</h5>\n                  </div>\n                  <Button variant="ghost" size="sm" onClick={() => setShowByokInstructions(!showByokInstructions)}>\n                    {showByokInstructions ? 'Hide instructions' : 'How to get a free key?'}\n                  </Button>\n                  {showByokInstructions && (\n                    <ol className="mt-2 space-y-1.5 text-xs text-slate-300">\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">1.</span> Open <span className="font-mono text-cyan-300">aistudio.google.com</span> and sign in with Google.</li>\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">2.</span> Click <span className="font-semibold">Get API key</span> → <span className="font-semibold">Create key</span>.</li>\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">3.</span> Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).</li>\n                      <li className="flex gap-2"><span className="font-bold text-cyan-400">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>\n                    </ol>\n                  )}\n                  <div className="mt-3 space-y-2">\n                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400">Your Google AI Studio Access Key</label>\n                    <div className="flex flex-wrap gap-2">\n                      <input\n                        aria-label="Your Personal AI Access Key"\n                        type="password"\n                        placeholder="Paste AIzaSy… key here"\n                        value={byokKeyDraft}\n                        onChange={(e) => setByokKeyDraft(e.target.value)}\n                        className="flex-1 min-w-[200px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"\n                      />\n                      <Button\n                        variant="success"\n                        size="sm"\n                        disabled={byokSaving}\n                        onClick={() => {\n                          setByokSaving(true);\n                          setByokSaved(false);\n                          try {\n                            saveUserByokGeminiKey(\n                              currentUser.id,\n                              byokKeyDraft,\n                              byokShareCommunity,\n                              currentUser.email,\n                              currentUser.standardClass,\n                            );\n                            setByokSaved(true);\n                            setByokKeyDraft('');\n                            setTimeout(() => setShowByokDrawer(false), 1800);\n                          } finally {\n                            setByokSaving(false);\n                          }\n                        }}\n                      >\n                        {byokSaving ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5 mr-1.5" />}\n                        {byokSaved ? 'Saved ✓' : 'Save Key'}\n                      </Button>\n                    </div>\n                    {byokSaved && <p className="text-xs text-emerald-400">Key saved! Your AI is now unlimited and free.</p>}\n                    <label className="flex items-center gap-2 text-xs text-slate-400">\n                      <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />\n                      Share with community (other users can use this key when theirs is unavailable)\n                    </label>\n                  </div>\n                </div>\n              )}\n            </div>
+              {canUseByok && showByokDrawer && (
+                <div className="mt-3 rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/10 to-cyan-900/15 p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <KeyRound className="w-4 h-4 text-cyan-400" />
+                    <h5 className="text-sm font-bold text-slate-200">Add Your Gemini API Key</h5>
+                  </div>
+                  <Button variant="ghost" size="sm" onClick={() => setShowByokInstructions(!showByokInstructions)}>
+                    {showByokInstructions ? 'Hide instructions' : 'How to get a free key?'}
+                  </Button>
+                  {showByokInstructions && (
+                    <ol className="mt-2 space-y-1.5 text-xs text-slate-300">
+                      <li className="flex gap-2"><span className="font-bold text-cyan-400">1.</span> Open <span className="font-mono text-cyan-300">aistudio.google.com</span> and sign in with Google.</li>
+                      <li className="flex gap-2"><span className="font-bold text-cyan-400">2.</span> Click <span className="font-semibold">Get API key</span> → <span className="font-semibold">Create key</span>.</li>
+                      <li className="flex gap-2"><span className="font-bold text-cyan-400">3.</span> Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).</li>
+                      <li className="flex gap-2"><span className="font-bold text-cyan-400">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>
+                    </ol>
+                  )}
+                  <div className="mt-3 space-y-2">
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400">Your Google AI Studio Access Key</label>
+                    <div className="flex flex-wrap gap-2">
+                      <input
+                        aria-label="Your Personal AI Access Key"
+                        type="password"
+                        placeholder="Paste AIzaSy… key here"
+                        value={byokKeyDraft}
+                        onChange={(e) => setByokKeyDraft(e.target.value)}
+                        className="flex-1 min-w-[200px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
+                      />
+                      <Button
+                        variant="success"
+                        size="sm"
+                        disabled={byokSaving}
+                        onClick={() => {
+                          setByokSaving(true);
+                          setByokSaved(false);
+                          try {
+                            saveUserByokGeminiKey(
+                              currentUser.id,
+                              byokKeyDraft,
+                              byokShareCommunity,
+                              currentUser.email,
+                              currentUser.standardClass,
+                            );
+                            setByokSaved(true);
+                            setByokKeyDraft('');
+                            setTimeout(() => setShowByokDrawer(false), 1800);
+                          } finally {
+                            setByokSaving(false);
+                          }
+                        }}
+                      >
+                        {byokSaving ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5 mr-1.5" />}
+                        {byokSaved ? 'Saved ✓' : 'Save Key'}
+                      </Button>
+                    </div>
+                    {byokSaved && <p className="text-xs text-emerald-400">Key saved! Your AI is now unlimited and free.</p>}
+                    <label className="flex items-center gap-2 text-xs text-slate-400">
+                      <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
+                      Share with community (other users can use this key when theirs is unavailable)
+                    </label>
+                  </div>
+                </div>
+              )}
+            </div>
           </div>
         </>
       )}
