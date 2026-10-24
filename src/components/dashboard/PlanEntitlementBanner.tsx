@@ -359,20 +359,63 @@ export const PlanEntitlementBanner: React.FC = () => {
         </div>
       )}
 
-      {/* Expandable 3-in-1 Pro Pass Checkout Cards */}
+      {/* Expandable Plans Section */}
       {expandedPlans && (
         <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-4">
           {currentUser.role === 'teacher' ? (
-            <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 space-y-2">
-              <p className="text-sm font-bold text-amber-200">🔗 Connect to an Institution</p>
-              <p className="text-xs text-slate-400">
-                Teacher Pro plans have been removed. As a solo teacher, you get free student limits on all study features.
-                Connect to an institution to unlock student management, batch creation, classroom tests & full AI access.
-              </p>
-              <p className="text-xs text-slate-500">
-                📚 Books · 📝 PYQ · 🤖 AI Chat · 📸 Photo Doubt · 🔊 Voice AI — all available with free limits.
-              </p>
-            </div>
+            <>
+              {/* Institute Plans for Teachers */}
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+                  🏫 Institute Plans (A / B / C) — School Subscription
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {config.schoolPlans.map((plan) => (
+                  <div
+                    key={plan.id}
+                    className={`rounded-xl border p-4 flex flex-col justify-between gap-3 ${
+                      plan.tier === 'B'
+                        ? 'border-2 border-emerald-600/50 bg-emerald-950/20'
+                        : 'border-slate-800 bg-slate-900'
+                    }`}
+                  >
+                    {plan.tier === 'B' && (
+                      <span className="inline-block self-start rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
+                        ⭐ MOST POPULAR
+                      </span>
+                    )}
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-sm font-bold text-slate-100">
+                          {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
+                        </span>
+                        <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                      </div>
+                      <div className="mt-2 flex items-baseline gap-2">
+                        <span className="text-2xl font-extrabold text-white">₹{plan.monthlyPricePerSeatInr}</span>
+                        <span className="text-xs text-slate-500">/student/mo</span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-400">₹{plan.yearlyPricePerSeatInr}/yr</p>
+                    </div>
+                    <div className="space-y-1 text-xs text-slate-400">
+                      <p>👥 {plan.teacherCount} teachers</p>
+                      <p>📚 {plan.booksChaptersPerSubject >= 999 ? 'All books' : plan.booksChaptersPerSubject + ' chapters'}</p>
+                      <p>📝 {plan.pyqDailyLimit >= 9999 ? 'Unlimited PYQ' : plan.pyqDailyLimit + ' PYQ/day'}</p>
+                      <p>🤖 {plan.aiChatDaily} AI msgs/day</p>
+                      {plan.photoDoubtDaily > 0 && <p>📸 {plan.photoDoubtDaily} photo doubts/day</p>}
+                      {plan.aiVoiceDaily > 0 && <p>🔊 {plan.aiVoiceDaily} voice clips/day</p>}
+                      <p>📞 {plan.callsDailyMinutes} min calls/day</p>
+                      {plan.customTestsPerMonth > 0 && <p>📝 {plan.customTestsPerMonth} tests/month</p>}
+                      <p>📊 {plan.analyticsHistoryDays}-day analytics</p>
+                    </div>
+                    <p className="text-xs text-slate-500">
+                      Connect your institution to this plan tier.
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -434,6 +477,58 @@ export const PlanEntitlementBanner: React.FC = () => {
                     >
                       Unlock for ₹{plan.priceInr}
                     </Button>
+                  </div>
+                ))}
+              </div>
+
+              {/* Institute Plans for Students (School Subscription) */}
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-2">
+                <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+                  🏫 Institute Plans (A / B / C) — School Subscription
+                </p>
+              </div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {config.schoolPlans.map((plan) => (
+                  <div
+                    key={plan.id}
+                    className={`rounded-xl border p-4 flex flex-col justify-between gap-3 ${
+                      plan.tier === 'B'
+                        ? 'border-2 border-emerald-600/50 bg-emerald-950/20'
+                        : 'border-slate-800 bg-slate-900'
+                    }`}
+                  >
+                    {plan.tier === 'B' && (
+                      <span className="inline-block self-start rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
+                        ⭐ MOST POPULAR
+                      </span>
+                    )}
+                    <div>
+                      <div className="flex items-center justify-between gap-1">
+                        <span className="text-sm font-bold text-slate-100">
+                          {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
+                        </span>
+                        <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                      </div>
+                      <div className="mt-2 flex items-baseline gap-2">
+                        <span className="text-2xl font-extrabold text-white">₹{plan.monthlyPricePerSeatInr}</span>
+                        <span className="text-xs text-slate-500">/student/mo</span>
+                      </div>
+                      <p className="mt-1 text-xs text-slate-400">₹{plan.yearlyPricePerSeatInr}/yr</p>
+                    </div>
+                    <div className="space-y-1 text-xs text-slate-400">
+                      <p>👥 {plan.teacherCount} teachers</p>
+                      <p>📚 {plan.booksChaptersPerSubject >= 999 ? 'All books' : plan.booksChaptersPerSubject + ' chapters'}</p>
+                      <p>📝 {plan.pyqDailyLimit >= 9999 ? 'Unlimited PYQ' : plan.pyqDailyLimit + ' PYQ/day'}</p>
+                      <p>🤖 {plan.aiChatDaily} AI msgs/day</p>
+                      {plan.photoDoubtDaily > 0 && <p>📸 {plan.photoDoubtDaily} photo doubts/day</p>}
+                      {plan.aiVoiceDaily > 0 && <p>🔊 {plan.aiVoiceDaily} voice clips/day</p>}
+                      <p>📞 {plan.callsDailyMinutes} min calls/day</p>
+                      {plan.customTestsPerMonth > 0 && <p>📝 {plan.customTestsPerMonth} tests/month</p>}
+                      <p>📊 {plan.analyticsHistoryDays}-day analytics</p>
+                    </div>
+                    <p className="text-xs text-slate-500">
+                      Your school assigns students to plan tiers.
+                    </p>
                   </div>
                 ))}
               </div>
