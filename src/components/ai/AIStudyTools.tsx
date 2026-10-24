@@ -59,7 +59,8 @@ import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
 import { bandForClass } from '../../lib/monetization';
-import { saveUserByokGeminiKey } from '../../services/monetizationService';
+import { saveUserByokGeminiKey, loadUserSubscription } from '../../services/monetizationService';
+import { createDefaultUserSubscription } from '../../lib/monetization';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -426,26 +427,8 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
  * cooldown notices. Anything else (network errors, provider 500s, bad input)
  * stays a plain error and does NOT surface the BYOK panel.
  */
-const QUOTA_ERROR_PATTERNS: RegExp[] = [
-  /used\s+\d[\d,]*\s+of\s+the\s+\d[\d,]*\s+AI tokens/i,
-  /AI request rate limit reached/i,
-  /rate limit exceeded/i,
-  /quota/i,
-  /limit reached/i,
-  /limit exceeded/i,
-  /daily limit/i,
-  /daily quota/i,
-  /usage limit/i,
-  /too many requests/i,
-  /cooldown/i,
-  /exhausted/i,
-  /paused until midnight/i,
-  /budget.*exceeded/i,
-];
-
-function isQuotaExhaustionError(message: string): boolean {
-  return QUOTA_ERROR_PATTERNS.some((re) => re.test(message));
-}
+// Quota error detection is shared with the AI chat assistant — see src/lib/quotaError.ts
+import { isQuotaExhaustionError } from '../../lib/quotaError';
 
 // ---------------------------------------------------------------------------
 // Main component
@@ -462,6 +445,9 @@ export const AIStudyTools: React.FC = () => {
   const canUseByok =
     currentUser?.role === 'teacher' ||
     (currentUser?.role === 'student' && bandForClass(currentUser.standardClass) === 'senior');
+
+  /** Current user's subscription state (for BYOK key status display). */
+  const sub = userId ? loadUserSubscription(userId) : createDefaultUserSubscription(userId);
 
   const [toolId, setToolId] = useState<StudyToolId>('explain');
   const [subject, setSubject] = useState('');
@@ -1624,6 +1610,147 @@ export const AIStudyTools: React.FC = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      {/* Persistent BYOK entry — always visible at the bottom of the AI tool
+          for Class 9+ students and teachers, so they can add their key anytime,
+          not only when quota is exhausted. */}
+      {canUseByok && (
+        <div className="mt-6 rounded-xl border border-slate-700/60 bg-slate-900/40 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300">
+                <KeyRound className="w-5 h-5" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-200">
+                  Bring Your Own AI Key — Free & Unlimited
+                </h4>
+                <p className="text-xs text-slate-400">
+                  {sub.byokGeminiKey
+                    ? 'Your key is saved. You can replace it anytime.'
+                    : 'Get a free Google AI Studio key in 2 minutes — no credit card needed.'}
+                </p>
+              </div>
+            </div>
+            <Button
+              variant={sub.byokGeminiKey ? 'outline' : 'success'}
+              size="sm"
+              onClick={() => {
+                setByokSaved(false);
+                setShowByokDrawer(true);
+                setShowInstructions(false);
+              }}
+            >
+              <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+              {sub.byokGeminiKey ? 'Change Key' : 'Add Your Key'}
+            </Button>
+          </div>
+
+          {/* BYOK Drawer — opens from the bottom section too */}
+          <AnimatePresence>
+            {showByokDrawer && (
+              <motion.div
+                initial={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                className="mt-4 space-y-4"
+              >
+                <div className="rounded-xl border border-slate-700 bg-slate-950 p-4">
+                  <div className="flex items-center gap-2 mb-3">
+                    <KeyRound className="w-4 h-4 text-cyan-400" />
+                    <h5 className="text-sm font-bold text-slate-200">Add Your Gemini API Key</h5>
+                  </div>
+                  <Button variant="ghost" size="sm" onClick={() => setShowInstructions(!showInstructions)}>
+                    {showInstructions ? 'Hide' : 'How to get a free key?'}
+                  </Button>
+                  {showInstructions && (
+                    <ol className="mt-3 space-y-2 text-xs text-slate-300">
+                      <li className="flex gap-2">
+                        <span className="font-bold text-cyan-400">1.</span>
+                        Open <span className="font-mono text-cyan-300">aistudio.google.com</span> and sign in with Google.
+                      </li>
+                      <li className="flex gap-2">
+                        <span className="font-bold text-cyan-400">2.</span>
+                        Click <span className="font-semibold">Get API key</span> → <span className="font-semibold">Create key</span>.
+                      </li>
+                      <li className="flex gap-2">
+                        <span className="font-bold text-cyan-400">3.</span>
+                        Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).
+                      </li>
+                      <li className="flex gap-2">
+                        <span className="font-bold text-cyan-400">4.</span>
+                        Paste it below and click <span className="font-semibold">Save Key</span>.
+                      </li>
+                    </ol>
+                  )}
+                </div>
+                <div className="rounded-xl border border-slate-700 bg-slate-950 p-4 space-y-3">
+                  <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5">
+                    Your Google AI Studio Access Key
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    <input
+                      aria-label="Your Personal AI Access Key"
+                      type="password"
+                      placeholder="Paste AIzaSy… key here"
+                      value={byokKeyDraft}
+                      onChange={(e) => setByokKeyDraft(e.target.value)}
+                      className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
+                    />
+                    <Button
+                      variant="success"
+                      size="sm"
+                      disabled={byokSaving}
+                      onClick={() => {
+                        setByokSaving(true);
+                        setByokSaved(false);
+                        try {
+                          saveUserByokGeminiKey(
+                            currentUser.id,
+                            byokKeyDraft,
+                            byokShareCommunity,
+                            currentUser.email,
+                            currentUser.standardClass,
+                          );
+                          setByokSaved(true);
+                          setByokKeyDraft('');
+                          setTimeout(() => {
+                            setShowByokDrawer(false);
+                            setShowInstructions(false);
+                          }, 1800);
+                        } finally {
+                          setByokSaving(false);
+                        }
+                      }}
+                    >
+                      {byokSaving ? (
+                        <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                      ) : (
+                        <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                      )}
+                      {byokSaved ? 'Saved ✓' : 'Save Key'}
+                    </Button>
+                  </div>
+                  {byokSaved && (
+                    <p className="text-xs text-emerald-400">
+                      Key saved! Your AI is now unlimited and free.
+                    </p>
+                  )}
+                  <label className="flex items-center gap-2 text-xs text-slate-400">
+                    <input
+                      type="checkbox"
+                      checked={byokShareCommunity}
+                      onChange={(e) => setByokShareCommunity(e.target.checked)}
+                      className="rounded"
+                    />
+                    Share with community (other users can use this key when theirs is unavailable)
+                  </label>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </div>
+      )}
 
       {/* FIX(M12): this footer was ungated, so EVERY user in production saw the
           internal vendor/model name ("free.ai (qwen7b)") plus a deployment

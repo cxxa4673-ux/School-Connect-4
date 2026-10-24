@@ -912,6 +912,8 @@ export interface AIChatMessage {
     payload?: any;
   }[];
   weaknessTag?: string;
+  /** True when this error message is an AI quota exhaustion — shows "Add your API key" CTA */
+  byokCta?: boolean;
 }
 
 /**
