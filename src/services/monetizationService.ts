@@ -81,7 +81,7 @@ function normalizeKeyEntry(raw: Partial<CommunityKeyEntry>): CommunityKeyEntry {
   };
 }
 
-export function saveMonetizationConfig(next: PlatformMonetizationConfig): PlatformMonetizationConfig {
+export function saveMonetizationConfig(next: PlatformMonetizationConfig, syncToServer = true): PlatformMonetizationConfig {
   const stamped: PlatformMonetizationConfig = {
     ...next,
     updatedAt: new Date().toISOString(),
@@ -94,7 +94,10 @@ export function saveMonetizationConfig(next: PlatformMonetizationConfig): Platfo
     }
   }
   emitChanged();
-  if (typeof fetch === 'function') {
+  // Only sync to server if explicitly requested. Most callers that need server
+  // sync already fire their own specific endpoint (e.g., /api/institution/license/:code).
+  // The platform-admin config endpoint returns 403 for non-platform-admins.
+  if (syncToServer && typeof fetch === 'function') {
     void fetch('/api/platform-admin/monetization/config', {
       method: 'PUT',
       credentials: 'include',
@@ -961,7 +964,7 @@ export function saveInstitutionLicense(license: InstitutionLicenseConfig): Platf
       },
     },
   };
-  saveMonetizationConfig(next);
+  saveMonetizationConfig(next, false); // Don't sync to platform-admin endpoint — we sync via /api/institution/license/:code below
   // Sync to server via the institution-specific endpoint (not the platform-admin endpoint)
   if (typeof fetch === 'function') {
     void fetch(`/api/institution/license/${code}`, {
