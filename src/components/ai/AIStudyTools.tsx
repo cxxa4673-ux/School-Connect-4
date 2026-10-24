@@ -1,15 +1,20 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
+  AlertTriangle,
   AlignLeft,
   BookOpen,
   Calculator,
   Check,
+  ChevronDown,
+  ChevronUp,
   Copy,
   Download,
+  ExternalLink,
   FileQuestion,
   FileText,
   History,
+  KeyRound,
   Layers,
   Lightbulb,
   ListChecks,
@@ -53,6 +58,8 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
+import { bandForClass } from '../../lib/monetization';
+import { saveUserByokGeminiKey } from '../../services/monetizationService';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -412,6 +419,34 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
   return next;
 }
 
+/* ── Quota-error detector ───────────────────────────────────────────────
+ * Matches the server's 429 messages ("You have used … of the … AI tokens
+ * allowed today …", "AI request rate limit reached …"), the monetization
+ * service's "quota" / "limit" / "exceeded" reasons, and community-key
+ * cooldown notices. Anything else (network errors, provider 500s, bad input)
+ * stays a plain error and does NOT surface the BYOK panel.
+ */
+const QUOTA_ERROR_PATTERNS: RegExp[] = [
+  /used\s+\d[\d,]*\s+of\s+the\s+\d[\d,]*\s+AI tokens/i,
+  /AI request rate limit reached/i,
+  /rate limit exceeded/i,
+  /quota/i,
+  /limit reached/i,
+  /limit exceeded/i,
+  /daily limit/i,
+  /daily quota/i,
+  /usage limit/i,
+  /too many requests/i,
+  /cooldown/i,
+  /exhausted/i,
+  /paused until midnight/i,
+  /budget.*exceeded/i,
+];
+
+function isQuotaExhaustionError(message: string): boolean {
+  return QUOTA_ERROR_PATTERNS.some((re) => re.test(message));
+}
+
 // ---------------------------------------------------------------------------
 // Main component
 // ---------------------------------------------------------------------------
@@ -421,6 +456,12 @@ export const AIStudyTools: React.FC = () => {
   const reduceMotion = useReducedMotion();
 
   const userId = currentUser?.id;
+
+  /* BYOK eligibility: Class 9+ students and teachers only.
+   * Class 1-8 students must never see the BYOK button/drawer. */
+  const canUseByok =
+    currentUser?.role === 'teacher' ||
+    (currentUser?.role === 'student' && bandForClass(currentUser.standardClass) === 'senior');
 
   const [toolId, setToolId] = useState<StudyToolId>('explain');
   const [subject, setSubject] = useState('');
@@ -447,6 +488,17 @@ export const AIStudyTools: React.FC = () => {
    */
   const [aiStatus, setAiStatus] = useState<{ configured: boolean; model?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  /* ── Inline BYOK (Bring Your Own Key) panel state ───────────────── */
+  /** True when the current error looks like a quota/rate-limit exhaustion. */
+  const isQuotaError = error ? isQuotaExhaustionError(error) : false;
+  /** Whether the BYOK drawer is open inside the AI tool (not the dashboard). */
+  const [showByokDrawer, setShowByokDrawer] = useState(false);
+  const [byokKeyDraft, setByokKeyDraft] = useState('');
+  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  const [byokSaving, setByokSaving] = useState(false);
+  const [byokSaved, setByokSaved] = useState(false);
+  const [showInstructions, setShowInstructions] = useState(false);
   const [result, setResult] = useState<StudyResult | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
@@ -1160,17 +1212,232 @@ export const AIStudyTools: React.FC = () => {
         </div>
       </motion.div>
 
-      {/* Errors */}
+      {/* Errors — quota exhaustion surfaces an inline BYOK CTA + drawer */}
       <AnimatePresence>
         {error && (
           <motion.div
             initial={reduceMotion ? undefined : { opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={reduceMotion ? undefined : { opacity: 0, y: -6 }}
-            className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm px-4 py-3"
+            className="space-y-3"
             role="alert"
           >
-            {error}
+            {/* Error message */}
+            <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 text-rose-200 text-sm px-4 py-3 flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-rose-400" />
+              <span className="flex-1">{error}</span>
+            </div>
+
+            {/* BYOK CTA — only for Class 9+ students and teachers */}
+            {isQuotaError && canUseByok && (
+              <motion.div
+                initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/15 to-cyan-900/20 p-4"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300">
+                      <KeyRound className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <h4 className="text-sm font-bold text-cyan-200">
+                        Your AI limit is reached — add your own FREE key for Unlimited AI
+                      </h4>
+                      <p className="text-xs text-slate-400">
+                        Get a free Google AI Studio key in 2 minutes — no credit card needed.
+                      </p>
+                    </div>
+                  </div>
+                  <Button
+                    variant="success"
+                    size="sm"
+                    onClick={() => {
+                      setByokSaved(false);
+                      setShowByokDrawer(true);
+                      setShowInstructions(false);
+                    }}
+                  >
+                    <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                    Add Your Key
+                  </Button>
+                </div>
+
+                {/* BYOK Drawer */}
+                <AnimatePresence>
+                  {showByokDrawer && (
+                    <motion.div
+                      initial={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+                      className="mt-4 space-y-4"
+                    >
+                      {/* Step-by-step instructions */}
+                      <div className="rounded-xl border border-slate-700 bg-slate-950 p-4">
+                        <button
+                          type="button"
+                          onClick={() => setShowInstructions((v) => !v)}
+                          className="flex w-full items-center justify-between text-left"
+                        >
+                          <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                            How to get your FREE AI key — 3 simple steps
+                          </span>
+                          {showInstructions ? (
+                            <ChevronUp className="w-4 h-4 text-slate-500" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 text-slate-500" />
+                          )}
+                        </button>
+                        <AnimatePresence>
+                          {showInstructions && (
+                            <motion.ol
+                              initial={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+                              animate={{ opacity: 1, height: 'auto' }}
+                              exit={reduceMotion ? undefined : { opacity: 0, height: 0 }}
+                              className="mt-3 space-y-2 text-xs text-slate-300"
+                            >
+                              <li className="flex gap-2">
+                                <span className="font-bold text-cyan-400">1.</span>
+                                <span>
+                                  Go to{' '}
+                                  <a
+                                    href="https://aistudio.google.com/app/apikey"
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="text-cyan-400 underline hover:text-cyan-300 inline-flex items-center gap-1"
+                                  >
+                                    aistudio.google.com/app/apikey
+                                    <ExternalLink className="w-3 h-3" />
+                                  </a>
+                                  and sign in with your Google account.
+                                </span>
+                              </li>
+                              <li className="flex gap-2">
+                                <span className="font-bold text-cyan-400">2.</span>
+                                <span>
+                                  Click <b>Create Access Key</b> and accept the terms. The key is
+                                  shown immediately — copy it (it starts with <code className="text-cyan-300">AIzaSy</code>).
+                                </span>
+                              </li>
+                              <li className="flex gap-2">
+                                <span className="font-bold text-cyan-400">3.</span>
+                                <span>
+                                  Paste it in the box below and click <b>Save Key</b>. You now have
+                                  Unlimited AI Chat & Study Tools — even after your daily quota ends!
+                                </span>
+                              </li>
+                            </motion.ol>
+                          )}
+                        </AnimatePresence>
+
+                        {/* YouTube video embeds */}
+                        <div className="mt-3 flex flex-wrap gap-3">
+                          <a
+                            href="https://www.youtube.com/watch?v=gfUd7l0WJr0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            Watch: How to Get Google AI Studio API Key (FREE)
+                          </a>
+                          <a
+                            href="https://www.youtube.com/watch?v=YHFMrZD-_3g"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5"
+                          >
+                            <ExternalLink className="w-3 h-3" />
+                            Video Tutorial: Create Access Key (2026)
+                          </a>
+                        </div>
+                      </div>
+
+                      {/* API key input + save */}
+                      <div className="rounded-xl border border-slate-700 bg-slate-950 p-4 space-y-3">
+                        <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400 mb-1.5">
+                          Your Google AI Studio Access Key
+                        </label>
+                        <div className="flex flex-wrap gap-2">
+                          <input
+                            aria-label="Your Personal AI Access Key"
+                            type="password"
+                            placeholder="Paste AIzaSy… key here"
+                            value={byokKeyDraft}
+                            onChange={(e) => setByokKeyDraft(e.target.value)}
+                            className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
+                          />
+                          <Button
+                            variant="success"
+                            size="sm"
+                            disabled={byokSaving}
+                            onClick={() => {
+                              setByokSaving(true);
+                              setByokSaved(false);
+                              try {
+                                saveUserByokGeminiKey(
+                                  currentUser.id,
+                                  byokKeyDraft,
+                                  byokShareCommunity,
+                                  currentUser.email,
+                                  currentUser.standardClass,
+                                );
+                                setByokSaved(true);
+                                setByokKeyDraft('');
+                                setTimeout(() => {
+                                  setShowByokDrawer(false);
+                                  setShowInstructions(false);
+                                }, 1800);
+                              } finally {
+                                setByokSaving(false);
+                              }
+                            }}
+                          >
+                            {byokSaving ? (
+                              <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                            ) : (
+                              <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                            )}
+                            {byokSaved ? 'Saved ✓' : 'Save Key'}
+                          </Button>
+                        </div>
+                        {byokSaved && (
+                          <p className="text-xs text-emerald-400 flex items-center gap-1.5">
+                            <Check className="w-3.5 h-3.5" />
+                            Key saved! Unlimited AI unlocked — try generating again.
+                          </p>
+                        )}
+                        <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
+                          <input
+                            type="checkbox"
+                            checked={byokShareCommunity}
+                            onChange={(e) => setByokShareCommunity(e.target.checked)}
+                            className="h-3.5 w-3.5 accent-cyan-400"
+                          />
+                          <span>
+                            🌍 Share my key with community — other users without their own key can
+                            use it for unlimited AI too!
+                          </span>
+                        </label>
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </motion.div>
+            )}
+
+            {/* Quota error but NOT BYOK-eligible (Class 1-8 student, parent) */}
+            {isQuotaError && !canUseByok && (
+              <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200 flex items-start gap-2">
+                <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-400" />
+                <span>
+                  Your daily AI limit is reached. It resets at midnight — come back tomorrow, or
+                  ask your teacher/school admin to add an AI key.
+                </span>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
