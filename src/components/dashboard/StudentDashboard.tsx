@@ -36,6 +36,7 @@ import {
 } from '../ui/animations';
 import { LibraryQuickCard } from './LibraryQuickCard';
 import { LearnerCampusCard } from './LearnerCampusCard';
+import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
@@ -1266,6 +1267,9 @@ export const StudentDashboard: React.FC = () => {
           <NotificationSettings />
         </div>
       </div>
+
+      {/* Live 3-in-1 Pro Pass, Auto-Freeze Personal Pass Bank, AI Quota & BYOK Gemini Key */}
+      <PlanEntitlementBanner />
     </div>
     </PageLoadFade>
   );

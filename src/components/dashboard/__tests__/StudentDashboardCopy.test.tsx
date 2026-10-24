@@ -67,6 +67,7 @@ vi.mock('../DailyChallenges', () => ({ DailyChallenges: () => <div /> }));
 vi.mock('../../settings/NotificationSettings', () => ({ NotificationSettings: () => <div /> }));
 vi.mock('../LibraryQuickCard', () => ({ LibraryQuickCard: () => <div /> }));
 vi.mock('../RevisionSchedule', () => ({ RevisionSchedule: () => <div /> }));
+vi.mock('../PlanEntitlementBanner', () => ({ PlanEntitlementBanner: () => <div /> }));
 
 beforeEach(() => {
   state.currentUser = {

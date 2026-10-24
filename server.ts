@@ -16,6 +16,7 @@ import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
+import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig } from './src/lib/monetization';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
@@ -6645,6 +6646,48 @@ app.get('/api/platform-admin/status', requireAppAuth, async (req: Request, res: 
   const configured = platformAdminEmails().length > 0;
   res.json({ ok: true, configured, isAdmin: configured && isPlatformAdminEmail(email) });
 });
+
+const MONETIZATION_KV_KEY = 'monetization:config:v3';
+const YEAR_TTL_MS = 365 * 24 * 60 * 60 * 1000;
+
+/** GET /api/monetization/config — public live pricing, school slabs, and 24-feature quota config. */
+app.get('/api/monetization/config', rateLimiter, async (_req: Request, res: Response) => {
+  try {
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as PlatformMonetizationConfig;
+      res.setHeader('Cache-Control', 'no-store');
+      return res.json({ ok: true, config: { ...DEFAULT_MONETIZATION_CONFIG, ...parsed } });
+    }
+  } catch {
+    // Fall through to default config
+  }
+  res.setHeader('Cache-Control', 'no-store');
+  return res.json({ ok: true, config: DEFAULT_MONETIZATION_CONFIG });
+});
+
+/** PUT/POST /api/platform-admin/monetization/config — Platform Admin updates live pricing, slabs, or custom SC-INS-xxxx plans. */
+const handleSavePlatformMonetizationConfig = async (req: Request, res: Response) => {
+  const { email } = sessionUser(req);
+  if (!isPlatformAdminEmail(email)) {
+    return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+  }
+  const incoming = req.body?.config as Partial<PlatformMonetizationConfig> | undefined;
+  if (!incoming || typeof incoming !== 'object') {
+    return res.status(400).json({ ok: false, error: 'Missing config payload.' });
+  }
+  const nextConfig: PlatformMonetizationConfig = {
+    ...DEFAULT_MONETIZATION_CONFIG,
+    ...incoming,
+    version: (Number(incoming.version) || DEFAULT_MONETIZATION_CONFIG.version) + 1,
+    updatedAt: new Date().toISOString(),
+    updatedBy: email || 'platform_admin',
+  };
+  await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+  return res.json({ ok: true, config: nextConfig });
+};
+app.put('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
+app.post('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 
 const SETUP_GUIDE_FILES = new Set([
   'setup.html',

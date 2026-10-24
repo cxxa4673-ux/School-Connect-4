@@ -23,6 +23,7 @@ import {
 } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import InstitutionStudentProfile from './InstitutionStudentProfile';
+import { InstitutionSeatControlPanel } from './InstitutionSeatControlPanel';
 import { dateInAppZone } from '../../lib/appDate';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 
@@ -187,6 +188,8 @@ const InstitutionStudents: React.FC<{
           </>
         }
       />
+
+      <InstitutionSeatControlPanel />
 
       {gradeTiles.length > 1 ? (
         <section className="grade-strip" aria-label="Students by class">
