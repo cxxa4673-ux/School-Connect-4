@@ -73,6 +73,7 @@ import TeacherBatches from '../teacher/TeacherBatches';
 import { CbtMaterialPane, CbtPublishedPane } from '../teacher/TeacherCbtStudio';
 import PaperPreview from '../teacher/PaperPreview';
 import { buildCbtPaper } from '../../lib/cbtPaper';
+import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 
 interface TeacherDashboardProps {
   /**
@@ -1607,6 +1608,9 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
         )}
 
         <PaperPreview test={paperPreview} onClose={() => setPaperPreview(null)} />
+
+        {/* Institute Plans (A/B/C) + Student Plans + AI Entitlement */}
+        <PlanEntitlementBanner />
       </TeacherPortalShell>
     </PageLoadFade>
   );
