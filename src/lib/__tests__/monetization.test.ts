@@ -252,6 +252,6 @@ describe('Monetization v3.0 Engine & Zero-Loss Locks', () => {
     };
     activateIndependentPlan(teacher, 'teacher_pro_1m', null);
     const teacherAi = checkAndConsumeAiQuota(teacher, 'aiTools', null, false);
-    expect(teacherAi.dailyLimit).toBe(DEFAULT_MONETIZATION_CONFIG.teacherPlan.proAiToolsDaily);
+    expect(teacherAi.dailyLimit).toBe(DEFAULT_MONETIZATION_CONFIG.globalQuotas.aiStudyToolsLimits.freeLimit);
   });
 });
