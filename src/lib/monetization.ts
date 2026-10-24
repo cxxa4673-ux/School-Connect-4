@@ -66,6 +66,8 @@ export interface IndependentPlanCardConfig {
   mrpInr: number;
   badge: string;
   visible: boolean;
+  /** When false, new purchases of this plan are blocked (paused). Existing subscribers keep access. */
+  enabled: boolean;
 }
 
 export interface IndependentTeacherPlanConfig {
@@ -87,6 +89,8 @@ export interface IndependentTeacherPlanConfig {
   proAiChatMonthly: number;
   proAiToolsDaily: number;
   proAiToolsMonthly: number;
+  /** When false, new Teacher Pro purchases are blocked (paused). */
+  enabled: boolean;
 }
 
 export interface SchoolSlabConfig {
@@ -153,6 +157,8 @@ export interface InstitutionLicenseConfig {
   customSwapCapPct: number;
   extraTeachersPurchased: number;
   schoolByokGeminiKey?: string;
+  /** When true, the campus key is also contributed to the community AI key pool. */
+  schoolByokContributeCommunity?: boolean;
   featureOverrides: Partial<Record<MonetizationFeatureKey, InstitutionCustomFeatureOverride>>;
   offlinePayments: OfflinePaymentRecord[];
   updatedAt: string;
@@ -212,6 +218,26 @@ export interface PlatformMonetizationConfig {
   schoolSlabs: SchoolSlabConfig[];
   globalQuotas: Record<MonetizationFeatureKey, FeatureQuotaValue>;
   institutionLicenses: Record<string, InstitutionLicenseConfig>;
+  /** Community AI key pool — user-contributed keys with daily usage tracking. */
+  communityByokKeys: CommunityKeyEntry[];
+}
+
+export interface CommunityKeyEntry {
+  key: string;
+  contributorId: string;
+  contributorName: string;
+  /** Daily request limit per key (from Google AI Studio free tier: ~100-1500 req/day). */
+  dailyLimit: number;
+  /** Requests consumed today. */
+  dailyUsed: number;
+  /** YYYY-MM-DD when dailyUsed resets. */
+  dailyResetDate: string;
+  /** 'active' = available in pool; 'cooldown' = limit reached, removed until recalled. */
+  status: 'active' | 'cooldown';
+  /** ISO timestamp when key entered cooldown. */
+  cooldownSince?: string;
+  /** Whether auto-recall has been attempted for this cooldown cycle. */
+  recallAttempted?: boolean;
 }
 
 /**
@@ -530,6 +556,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 49,
       badge: 'Starter',
       visible: true,
+      enabled: true,
     },
     {
       id: 'junior_3m',
@@ -541,6 +568,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 119,
       badge: 'Term Pack',
       visible: true,
+      enabled: true,
     },
     {
       id: 'junior_6m',
@@ -552,6 +580,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 199,
       badge: 'Half-Yearly',
       visible: true,
+      enabled: true,
     },
     {
       id: 'junior_1y',
@@ -563,6 +592,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 299,
       badge: 'Best Value ⭐',
       visible: true,
+      enabled: true,
     },
     // Senior & Exam Band (Class 9–12 & Dropper)
     {
@@ -575,6 +605,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 69,
       badge: 'Quick Try',
       visible: true,
+      enabled: true,
     },
     {
       id: 'senior_3m',
@@ -586,6 +617,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 169,
       badge: 'Crash Course',
       visible: true,
+      enabled: true,
     },
     {
       id: 'senior_6m',
@@ -597,6 +629,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 279,
       badge: 'Popular',
       visible: true,
+      enabled: true,
     },
     {
       id: 'senior_1y',
@@ -608,6 +641,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       mrpInr: 399,
       badge: 'Most Popular ⭐',
       visible: true,
+      enabled: true,
     },
   ],
   teacherPlan: {
@@ -629,6 +663,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
     proAiChatMonthly: 500,
     proAiToolsDaily: 20,
     proAiToolsMonthly: 150,
+    enabled: true,
   },
   schoolSlabs: [
     {
@@ -695,6 +730,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
   ],
   globalQuotas: buildDefaultGlobalQuotas(),
   institutionLicenses: {},
+  communityByokKeys: [],
 };
 
 /** Determine whether a class string belongs to Junior (1–8) or Senior (9–12/Dropper). */
