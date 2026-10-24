@@ -49,8 +49,7 @@ import {
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
-type MainTab = 'independent' | 'dependent';
-type IndependentSubTab = 'student_plans' | 'teacher_plan' | 'global_quotas';
+type MainTab = 'student' | 'teacher' | 'dependent';
 type DependentSection = 'standard_slabs' | 'custom_builder' | 'usage_xray';
 
 const CATEGORY_LABELS: Record<FeatureCategory, { title: string; subtitle: string }> = {
@@ -79,8 +78,7 @@ export const AdminMonetizationPanel: React.FC = () => {
   const { institution, tests, testAttempts, questions, currentUser } = useApp();
 
   const [config, setConfig] = useState<PlatformMonetizationConfig>(() => loadMonetizationConfig());
-  const [mainTab, setMainTab] = useState<MainTab>('independent');
-  const [indepSection, setIndepSection] = useState<IndependentSubTab>('student_plans');
+  const [mainTab, setMainTab] = useState<MainTab>('student');
   const [depSection, setDepSection] = useState<DependentSection>('standard_slabs');
   const [notice, setNotice] = useState<{ ok: boolean; text: string } | null>(null);
   const [featureCatFilter, setFeatureCatFilter] = useState<'all' | FeatureCategory>('all');
@@ -304,15 +302,23 @@ export const AdminMonetizationPanel: React.FC = () => {
           </div>
         )}
 
-        {/* Primary 2-Tab Switcher: Independent vs Dependent */}
-        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        {/* Primary 3-Tab Switcher: Student | Teacher | Dependent */}
+        <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
           <Chip
-            selected={mainTab === 'independent'}
-            onClick={() => setMainTab('independent')}
+            selected={mainTab === 'student'}
+            onClick={() => setMainTab('student')}
             className="justify-center py-3 text-xs font-bold"
           >
-            <GraduationCap className="h-4 w-4" />
-            <span>Tab 1 · Independent Plans Manager (Students &amp; Teachers)</span>
+            <Sparkles className="h-4 w-4" />
+            <span>Student Plans</span>
+          </Chip>
+          <Chip
+            selected={mainTab === 'teacher'}
+            onClick={() => setMainTab('teacher')}
+            className="justify-center py-3 text-xs font-bold"
+          >
+            <Users className="h-4 w-4" />
+            <span>Teacher Plan</span>
           </Chip>
           <Chip
             selected={mainTab === 'dependent'}
@@ -320,688 +326,451 @@ export const AdminMonetizationPanel: React.FC = () => {
             className="justify-center py-3 text-xs font-bold"
           >
             <Building2 className="h-4 w-4" />
-            <span>Tab 2 · Dependent School / Institute Manager (3 Sections)</span>
+            <span>School / Institute</span>
           </Chip>
         </div>
       </section>
 
       {/* =====================================================================
-          TAB 1: INDEPENDENT PLANS MANAGER (Direct Students + Teachers + 24 Quotas)
+          TAB 1: STUDENT PLANS (Junior 1-8 + Senior 9-12 + 24-Feature Quotas)
          ===================================================================== */}
-      {mainTab === 'independent' && (
-        <div className="space-y-5" data-testid="monetization-tab-independent">
-          {/* Sub-navigation inside Tab 1 */}
-          <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-slate-800 bg-slate-900 p-2">
-            <Chip
-              selected={indepSection === 'student_plans'}
-              onClick={() => setIndepSection('student_plans')}
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              <span>1A · Student 3-in-1 Pro Pass (Junior 1–8 &amp; Senior 9–12)</span>
-            </Chip>
-            <Chip
-              selected={indepSection === 'teacher_plan'}
-              onClick={() => setIndepSection('teacher_plan')}
-            >
-              <Users className="h-3.5 w-3.5" />
-              <span>1B · Independent Teacher Plan (Free vs Pro)</span>
-            </Chip>
-            <Chip
-              selected={indepSection === 'global_quotas'}
-              onClick={() => setIndepSection('global_quotas')}
-            >
-              <Sliders className="h-3.5 w-3.5" />
-              <span>1C · All 24 Features &amp; Global Quotas (Free vs Paid)</span>
-            </Chip>
-          </div>
-
+      {mainTab === 'student' && (
+        <div className="space-y-5" data-testid="monetization-tab-student">
           {/* SECTION 1A: STUDENT PLANS & LIVE PRICING */}
-          {indepSection === 'student_plans' && (
-            <div className="space-y-5">
-              {/* Live Loss-Guard Status Strip */}
-              <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
-                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">
-                    Junior Pass (Class 1–8) 1M Economics
-                  </p>
-                  <p className="mt-1 text-lg font-extrabold text-slate-100">
-                    Price ₹{junior1MEcon.effectiveMonthlyPriceInr} · Cost ₹{junior1MEcon.estMonthlyCostInr}
-                  </p>
-                  <p
-                    className={`mt-1 text-xs font-semibold ${
-                      junior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
-                    }`}
-                  >
-                    {junior1MEcon.isLossWarning
-                      ? junior1MEcon.warningMessage
-                      : `Safe Net Profit: +₹${junior1MEcon.netMonthlyProfitInr}/mo (${junior1MEcon.marginPct}% Margin)`}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                    Senior Pass (Class 9–12/Dropper) 1M Economics
-                  </p>
-                  <p className="mt-1 text-lg font-extrabold text-slate-100">
-                    Price ₹{senior1MEcon.effectiveMonthlyPriceInr} · Cost ₹{senior1MEcon.estMonthlyCostInr}
-                  </p>
-                  <p
-                    className={`mt-1 text-xs font-semibold ${
-                      senior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
-                    }`}
-                  >
-                    {senior1MEcon.isLossWarning
-                      ? senior1MEcon.warningMessage
-                      : `Safe Net Profit: +₹${senior1MEcon.netMonthlyProfitInr}/mo (${senior1MEcon.marginPct}% Margin)`}
-                  </p>
-                </div>
-
-                <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
-                  <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                    AI Booster Top-Up Pack (Live Editable)
-                  </p>
-                  <div className="mt-2 grid grid-cols-2 gap-2">
-                    <label className="text-xs text-slate-400">
-                      Price (₹)
-                      <input
-                        aria-label="AI Booster Price INR"
-                        type="number"
-                        min={9}
-                        value={config.aiBoosterPriceInr}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            aiBoosterPriceInr: Math.max(9, Number(e.target.value) || 29),
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Extra AI Runs
-                      <input
-                        aria-label="AI Booster Credits"
-                        type="number"
-                        min={10}
-                        value={config.aiBoosterCredits}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            aiBoosterCredits: Math.max(10, Number(e.target.value) || 100),
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                  </div>
-                </div>
-              </div>
-
-              {/* Junior & Senior Plan Editable Grid */}
-              {(['junior', 'senior'] as const).map((band) => {
-                const bandPlans = config.independentPlans.filter((p) => p.band === band);
-                return (
-                  <section
-                    key={band}
-                    className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4"
-                  >
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <div>
-                        <h3 className="text-base font-bold text-slate-100">
-                          {band === 'junior'
-                            ? '👶 Junior All-in-One Pro Pass (Class 1 to 8 — Boards, 69 Books, Mind Maps, AI)'
-                            : '🚀 Senior & Exam All-in-One Pro Pass (Class 9–12 & Dropper — 6-Tab PYQ, CBT, SQPs, 69 Books, AI)'}
-                        </h3>
-                        <p className="text-xs text-slate-400">
-                          Edit any price or MRP below and click Publish Live Changes to update the website immediately.
-                        </p>
-                      </div>
-                      <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">
-                        Grandfathering Active
-                      </span>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                      {bandPlans.map((plan) => {
-                        const monthlyEq = Math.round(plan.priceInr / (plan.durationDays / 30));
-                        const econ = computePlanEconomics(
-                          config,
-                          monthlyEq,
-                          undefined,
-                          band === 'junior',
-                        );
-                        return (
-                          <div
-                            key={plan.id}
-                            className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3"
-                          >
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="text-sm font-bold text-slate-100">
-                                {plan.durationLabel}
-                              </span>
-                              <div className="flex flex-wrap items-center gap-1.5">
-                                <Chip
-                                  selected={plan.enabled}
-                                  onClick={() =>
-                                    setConfig({
-                                      ...config,
-                                      independentPlans: config.independentPlans.map((p) =>
-                                        p.id === plan.id
-                                          ? {
-                                              ...p,
-                                              enabled: !p.enabled,
-                                            }
-                                          : p,
-                                      ),
-                                    })
-                                  }
-                                >
-                                  {plan.enabled ? 'Active' : 'Paused'}
-                                </Chip>
-                                <Chip
-                                  selected={plan.visible}
-                                  onClick={() =>
-                                    setConfig({
-                                      ...config,
-                                      independentPlans: config.independentPlans.map((p) =>
-                                        p.id === plan.id ? { ...p, visible: !p.visible } : p,
-                                      ),
-                                    })
-                                  }
-                                >
-                                  {plan.visible ? 'Visible' : 'Hidden'}
-                                </Chip>
-                              </div>
-                            </div>
-                            {!plan.enabled && (
-                              <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
-                                <Power className="w-3.5 h-3.5" />
-                                Paused — new purchases blocked. Existing subscribers keep access.
-                              </div>
-                            )}
-
-                            <div className="grid grid-cols-2 gap-2">
-                              <label className="text-xs text-slate-400">
-                                Live Price (₹)
-                                <input
-                                  aria-label={`${plan.id} live price`}
-                                  type="number"
-                                  min={1}
-                                  value={plan.priceInr}
-                                  onChange={(e) => {
-                                    const val = Math.max(1, Number(e.target.value) || 0);
-                                    setConfig({
-                                      ...config,
-                                      independentPlans: config.independentPlans.map((p) =>
-                                        p.id === plan.id ? { ...p, priceInr: val } : p,
-                                      ),
-                                    });
-                                  }}
-                                  className={inputCls + ' mt-1 font-bold'}
-                                />
-                              </label>
-                              <label className="text-xs text-slate-400">
-                                Strike MRP (₹)
-                                <input
-                                  aria-label={`${plan.id} strike mrp`}
-                                  type="number"
-                                  min={1}
-                                  value={plan.mrpInr}
-                                  onChange={(e) => {
-                                    const val = Math.max(1, Number(e.target.value) || 0);
-                                    setConfig({
-                                      ...config,
-                                      independentPlans: config.independentPlans.map((p) =>
-                                        p.id === plan.id ? { ...p, mrpInr: val } : p,
-                                      ),
-                                    });
-                                  }}
-                                  className={inputCls + ' mt-1'}
-                                />
-                              </label>
-                            </div>
-
-                            <label className="block text-xs text-slate-400">
-                              Highlight Badge
-                              <input
-                                aria-label={`${plan.id} badge`}
-                                type="text"
-                                value={plan.badge}
-                                onChange={(e) =>
-                                  setConfig({
-                                    ...config,
-                                    independentPlans: config.independentPlans.map((p) =>
-                                      p.id === plan.id ? { ...p, badge: e.target.value } : p,
-                                    ),
-                                  })
-                                }
-                                className={inputCls + ' mt-1'}
-                              />
-                            </label>
-
-                            <div className="rounded-xl border border-slate-800 bg-slate-900 p-2.5 text-xs">
-                              <div className="flex justify-between text-slate-300">
-                                <span>Monthly Eq: ₹{monthlyEq}/mo</span>
-                                <span>Est. Cost: ₹{econ.estMonthlyCostInr}/mo</span>
-                              </div>
-                              <p
-                                className={`mt-1 font-bold ${
-                                  econ.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
-                                }`}
-                              >
-                                {econ.isLossWarning
-                                  ? `⚠️ Low/Negative Margin (${econ.marginPct}%)`
-                                  : `✓ Profit: +₹${econ.netMonthlyProfitInr}/mo (${econ.marginPct}%)`}
-                              </p>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </section>
-                );
-              })}
-            </div>
-          )}
-
-          {/* SECTION 1B: INDEPENDENT TEACHER PLAN */}
-          {indepSection === 'teacher_plan' && (
-            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
-              <div>
-                <h3 className="text-base font-bold text-slate-100">
-                  👨‍🏫 Section 1B · Independent Teacher Plan (Free Demo vs Teacher Pro)
-                </h3>
-                <p className="text-xs text-slate-400">
-                  Controls for solo teachers running private tuition batches without an institution license.
+          <div className="space-y-5">
+            {/* Live Loss-Guard Status Strip */}
+            <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">
+                  Junior Pass (Class 1–8) 1M Economics
+                </p>
+                <p className="mt-1 text-lg font-extrabold text-slate-100">
+                  Price ₹{junior1MEcon.effectiveMonthlyPriceInr} · Cost ₹{junior1MEcon.estMonthlyCostInr}
+                </p>
+                <p
+                  className={`mt-1 text-xs font-semibold ${
+                    junior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
+                  }`}
+                >
+                  {junior1MEcon.isLossWarning
+                    ? junior1MEcon.warningMessage
+                    : `Safe Net Profit: +₹${junior1MEcon.netMonthlyProfitInr}/mo (${junior1MEcon.marginPct}% Margin)`}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                {/* Free Teacher Tier */}
-                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
-                  <h4 className="text-sm font-bold text-slate-200">🟢 Teacher Free Tier (₹0)</h4>
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="text-xs text-slate-400">
-                      Max Batches
-                      <input
-                        type="number"
-                        min={1}
-                        value={config.teacherPlan.freeMaxBatches}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              freeMaxBatches: Math.max(1, Number(e.target.value) || 1),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Max Students Total
-                      <input
-                        type="number"
-                        min={1}
-                        value={config.teacherPlan.freeMaxStudents}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              freeMaxStudents: Math.max(1, Number(e.target.value) || 15),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Demo Classroom Tests
-                      <input
-                        type="number"
-                        min={1}
-                        value={config.teacherPlan.freeMaxTestsTotal}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              freeMaxTestsTotal: Math.max(1, Number(e.target.value) || 3),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Cloud Storage (MB)
-                      <input
-                        type="number"
-                        min={5}
-                        value={config.teacherPlan.freeStorageMb}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              freeStorageMb: Math.max(5, Number(e.target.value) || 25),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400 col-span-2">
-                      Book Store Platform Commission (%)
-                      <input
-                        type="number"
-                        min={0}
-                        max={50}
-                        value={config.teacherPlan.freeStoreCommissionPct}
-                        onChange={(e) => {
-                          const n = Number(e.target.value);
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              freeStoreCommissionPct: Number.isFinite(n) ? Math.max(0, n) : 15,
-                            },
-                          });
-                        }}
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                  </div>
-                </div>
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+                  Senior Pass (Class 9–12/Dropper) 1M Economics
+                </p>
+                <p className="mt-1 text-lg font-extrabold text-slate-100">
+                  Price ₹{senior1MEcon.effectiveMonthlyPriceInr} · Cost ₹{senior1MEcon.estMonthlyCostInr}
+                </p>
+                <p
+                  className={`mt-1 text-xs font-semibold ${
+                    senior1MEcon.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
+                  }`}
+                >
+                  {senior1MEcon.isLossWarning
+                    ? senior1MEcon.warningMessage
+                    : `Safe Net Profit: +₹${senior1MEcon.netMonthlyProfitInr}/mo (${senior1MEcon.marginPct}% Margin)`}
+                </p>
+              </div>
 
-                {/* Pro Teacher Tier */}
-                <div className="rounded-2xl border border-indigo-500/30 bg-slate-950 p-4 space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <h4 className="text-sm font-bold text-indigo-300">
-                      🔥 Teacher Pro Plan (Live Editable Price &amp; Quotas)
-                    </h4>
-                    <Chip
-                      selected={config.teacherPlan.enabled}
-                      onClick={() =>
+              <div className="rounded-2xl border border-slate-800 bg-slate-900 p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
+                  AI Booster Top-Up Pack (Live Editable)
+                </p>
+                <div className="mt-2 grid grid-cols-2 gap-2">
+                  <label className="text-xs text-slate-400">
+                    Price (₹)
+                    <input
+                      aria-label="AI Booster Price INR"
+                      type="number"
+                      min={9}
+                      value={config.aiBoosterPriceInr}
+                      onChange={(e) =>
                         setConfig({
                           ...config,
-                          teacherPlan: {
-                            ...config.teacherPlan,
-                            enabled: !config.teacherPlan.enabled,
-                          },
+                          aiBoosterPriceInr: Math.max(9, Number(e.target.value) || 29),
                         })
                       }
-                    >
-                      {config.teacherPlan.enabled ? 'Active' : 'Paused'}
-                    </Chip>
-                  </div>
-                  {!config.teacherPlan.enabled && (
-                    <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
-                      <Power className="w-3.5 h-3.5" />
-                      Paused — new Teacher Pro purchases blocked. Existing subscribers keep access.
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Extra AI Runs
+                    <input
+                      aria-label="AI Booster Credits"
+                      type="number"
+                      min={10}
+                      value={config.aiBoosterCredits}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          aiBoosterCredits: Math.max(10, Number(e.target.value) || 100),
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            {/* Junior & Senior Plan Editable Grid */}
+            {(['junior', 'senior'] as const).map((band) => {
+              const bandPlans = config.independentPlans.filter((p) => p.band === band);
+              return (
+                <section
+                  key={band}
+                  className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-base font-bold text-slate-100">
+                        {band === 'junior'
+                          ? '👶 Junior All-in-One Pro Pass (Class 1 to 8 — Boards, 69 Books, Mind Maps, AI)'
+                          : '🚀 Senior & Exam All-in-One Pro Pass (Class 9–12 & Dropper — 6-Tab PYQ, CBT, SQPs, 69 Books, AI)'}
+                      </h3>
+                      <p className="text-xs text-slate-400">
+                        Edit any price or MRP below and click Publish Live Changes to update the website immediately.
+                      </p>
                     </div>
-                  )}
-                  <div className="grid grid-cols-2 gap-3">
-                    <label className="text-xs text-slate-400">
-                      Monthly Price (₹)
-                      <input
-                        type="number"
-                        min={19}
-                        value={config.teacherPlan.monthlyPriceInr}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              monthlyPriceInr: Math.max(19, Number(e.target.value) || 149),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1 font-bold'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Yearly Price (₹)
-                      <input
-                        type="number"
-                        min={99}
-                        value={config.teacherPlan.yearlyPriceInr}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              yearlyPriceInr: Math.max(99, Number(e.target.value) || 999),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1 font-bold'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Max Batches
-                      <input
-                        type="number"
-                        min={1}
-                        value={config.teacherPlan.proMaxBatches}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              proMaxBatches: Math.max(1, Number(e.target.value) || 10),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Max Students Total
-                      <input
-                        type="number"
-                        min={10}
-                        value={config.teacherPlan.proMaxStudents}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              proMaxStudents: Math.max(10, Number(e.target.value) || 300),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Cloud Storage (MB)
-                      <input
-                        type="number"
-                        min={50}
-                        value={config.teacherPlan.proStorageMb}
-                        onChange={(e) =>
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              proStorageMb: Math.max(50, Number(e.target.value) || 1024),
-                            },
-                          })
-                        }
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
-                    <label className="text-xs text-slate-400">
-                      Book Store Fee (%)
-                      <input
-                        type="number"
-                        min={0}
-                        max={50}
-                        value={config.teacherPlan.proStoreCommissionPct}
-                        onChange={(e) => {
-                          const n = Number(e.target.value);
-                          setConfig({
-                            ...config,
-                            teacherPlan: {
-                              ...config.teacherPlan,
-                              proStoreCommissionPct: Number.isFinite(n) ? Math.max(0, n) : 10,
-                            },
-                          });
-                        }}
-                        className={inputCls + ' mt-1'}
-                      />
-                    </label>
+                    <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">
+                      Grandfathering Active
+                    </span>
                   </div>
-                </div>
-              </div>
-            </section>
-          )}
 
-          {/* SECTION 1C: GLOBAL 24-FEATURE QUOTA CONTROLLER */}
-          {indepSection === 'global_quotas' && (
-            <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <h3 className="text-base font-bold text-slate-100">
-                    🎛️ Section 1C · Complete 24-Feature Master List &amp; Global Units (Free vs Paid)
-                  </h3>
-                  <p className="text-xs text-slate-400">
-                    Set the global Free limit, Paid limit, Monthly Dual-Cap, or mark any feature Free/Off across the platform.
-                  </p>
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {(['all', 'seats_access', 'content_pyq', 'tests_analytics', 'ai_storage_calls'] as const).map(
-                    (cat) => (
-                      <Chip
-                        key={cat}
-                        selected={featureCatFilter === cat}
-                        onClick={() => setFeatureCatFilter(cat)}
-                      >
-                        {cat === 'all'
-                          ? 'All 24 Features'
-                          : cat === 'seats_access'
-                            ? 'Seats & Access'
-                            : cat === 'content_pyq'
-                              ? 'Books & PYQ'
-                              : cat === 'tests_analytics'
-                                ? 'Tests & Stats'
-                                : 'AI, Calls & Storage'}
-                      </Chip>
-                    ),
-                  )}
-                </div>
-              </div>
-
-              {/* Auto-Clean & Inactive Account Storage Saver Controls */}
-              <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-slate-950 p-4 sm:grid-cols-3">
-                <label className="text-xs text-slate-400">
-                  <span className="font-bold text-amber-300">📧 Inactivity Warning Email (Days)</span>
-                  <input
-                    type="number"
-                    min={30}
-                    value={config.inactivityWarningDays}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        inactivityWarningDays: Math.max(30, Number(e.target.value) || 80),
-                      })
-                    }
-                    className={inputCls + ' mt-1'}
-                  />
-                </label>
-                <label className="text-xs text-slate-400">
-                  <span className="font-bold text-rose-300">🗑️ Inactive Free/Expired Auto-Delete (Days)</span>
-                  <input
-                    type="number"
-                    min={45}
-                    value={config.inactivityDeleteDays}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        inactivityDeleteDays: Math.max(45, Number(e.target.value) || 90),
-                      })
-                    }
-                    className={inputCls + ' mt-1'}
-                  />
-                </label>
-                <label className="text-xs text-slate-400">
-                  <span className="font-bold text-cyan-300">🧹 Chat Media (Photo/Voice) Auto-Clean (Days)</span>
-                  <input
-                    type="number"
-                    min={7}
-                    value={config.chatMediaExpireDays}
-                    onChange={(e) =>
-                      setConfig({
-                        ...config,
-                        chatMediaExpireDays: Math.max(7, Number(e.target.value) || 30),
-                      })
-                    }
-                    className={inputCls + ' mt-1'}
-                  />
-                </label>
-              </div>
-
-              <div className="space-y-3">
-                {filteredFeatures.map((spec) => {
-                  const qVal = config.globalQuotas[spec.key] || {
-                    mode: 'on',
-                    freeLimit: spec.freeDefault,
-                    paidLimit: spec.paidDefault,
-                    monthlyFreeCap: spec.monthlyCapFree,
-                    monthlyPaidCap: spec.monthlyCapPaid,
-                  };
-                  return (
-                    <div
-                      key={spec.key}
-                      className="rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between"
-                    >
-                      <div className="min-w-0 flex-1 max-w-xl">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-mono font-bold text-indigo-300">
-                            #{spec.number}
-                          </span>
-                          <span className="text-sm font-bold text-slate-100">{spec.name}</span>
-                          <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs text-amber-300">
-                            Unit: {spec.unit}
-                          </span>
-                        </div>
-                        <p className="mt-1.5 text-xs leading-4 text-slate-400">{spec.description}</p>
-                      </div>
-
-                      <div className="flex flex-wrap gap-3 items-end w-full xl:w-auto xl:min-w-[520px] xl:max-w-[580px] xl:justify-end">
-                        <div className="min-w-[148px] flex-1 sm:flex-none">
-                          <span className="block text-xs font-medium text-slate-400 mb-1.5">Mode</span>
-                          <div className="flex flex-wrap gap-1.5">
-                            {(['on', 'free', 'off'] as FeatureOverrideMode[]).map((m) => (
+                  <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    {bandPlans.map((plan) => {
+                      const monthlyEq = Math.round(plan.priceInr / (plan.durationDays / 30));
+                      const econ = computePlanEconomics(
+                        config,
+                        monthlyEq,
+                        undefined,
+                        band === 'junior',
+                      );
+                      return (
+                        <div
+                          key={plan.id}
+                          className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <span className="text-sm font-bold text-slate-100">
+                              {plan.durationLabel}
+                            </span>
+                            <div className="flex flex-wrap items-center gap-1.5">
                               <Chip
-                                key={m}
-                                selected={qVal.mode === m}
+                                selected={plan.enabled}
                                 onClick={() =>
                                   setConfig({
                                     ...config,
-                                    globalQuotas: {
-                                      ...config.globalQuotas,
-                                      [spec.key]: { ...qVal, mode: m },
-                                    },
+                                    independentPlans: config.independentPlans.map((p) =>
+                                      p.id === plan.id
+                                        ? {
+                                            ...p,
+                                            enabled: !p.enabled,
+                                          }
+                                        : p,
+                                    ),
                                   })
                                 }
                               >
-                                {m.toUpperCase()}
+                                {plan.enabled ? 'Active' : 'Paused'}
                               </Chip>
-                            ))}
+                              <Chip
+                                selected={plan.visible}
+                                onClick={() =>
+                                  setConfig({
+                                    ...config,
+                                    independentPlans: config.independentPlans.map((p) =>
+                                      p.id === plan.id ? { ...p, visible: !p.visible } : p,
+                                    ),
+                                  })
+                                }
+                              >
+                                {plan.visible ? 'Visible' : 'Hidden'}
+                              </Chip>
+                            </div>
+                          </div>
+                          {!plan.enabled && (
+                            <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
+                              <Power className="w-3.5 h-3.5" />
+                              Paused — new purchases blocked. Existing subscribers keep access.
+                            </div>
+                          )}
+
+                          <div className="grid grid-cols-2 gap-2">
+                            <label className="text-xs text-slate-400">
+                              Live Price (₹)
+                              <input
+                                aria-label={`${plan.id} live price`}
+                                type="number"
+                                min={1}
+                                value={plan.priceInr}
+                                onChange={(e) => {
+                                  const val = Math.max(1, Number(e.target.value) || 0);
+                                  setConfig({
+                                    ...config,
+                                    independentPlans: config.independentPlans.map((p) =>
+                                      p.id === plan.id ? { ...p, priceInr: val } : p,
+                                    ),
+                                  });
+                                }}
+                                className={inputCls + ' mt-1 font-bold'}
+                              />
+                            </label>
+                            <label className="text-xs text-slate-400">
+                              Strike MRP (₹)
+                              <input
+                                aria-label={`${plan.id} strike mrp`}
+                                type="number"
+                                min={1}
+                                value={plan.mrpInr}
+                                onChange={(e) => {
+                                  const val = Math.max(1, Number(e.target.value) || 0);
+                                  setConfig({
+                                    ...config,
+                                    independentPlans: config.independentPlans.map((p) =>
+                                      p.id === plan.id ? { ...p, mrpInr: val } : p,
+                                    ),
+                                  });
+                                }}
+                                className={inputCls + ' mt-1'}
+                              />
+                            </label>
+                          </div>
+
+                          <label className="block text-xs text-slate-400">
+                            Highlight Badge
+                            <input
+                              aria-label={`${plan.id} badge`}
+                              type="text"
+                              value={plan.badge}
+                              onChange={(e) =>
+                                setConfig({
+                                  ...config,
+                                  independentPlans: config.independentPlans.map((p) =>
+                                    p.id === plan.id ? { ...p, badge: e.target.value } : p,
+                                  ),
+                                })
+                              }
+                              className={inputCls + ' mt-1'}
+                            />
+                          </label>
+
+                          <div className="rounded-xl border border-slate-800 bg-slate-900 p-2.5 text-xs">
+                            <div className="flex justify-between text-slate-300">
+                              <span>Monthly Eq: ₹{monthlyEq}/mo</span>
+                              <span>Est. Cost: ₹{econ.estMonthlyCostInr}/mo</span>
+                            </div>
+                            <p
+                              className={`mt-1 font-bold ${
+                                econ.isLossWarning ? 'text-rose-300' : 'text-emerald-300'
+                              }`}
+                            >
+                              {econ.isLossWarning
+                                ? `⚠️ Low/Negative Margin (${econ.marginPct}%)`
+                                : `✓ Profit: +₹${econ.netMonthlyProfitInr}/mo (${econ.marginPct}%)`}
+                            </p>
                           </div>
                         </div>
+                      );
+                    })}
+                  </div>
+                </section>
+              );
+            })}
+          </div>
 
+          {/* SECTION 1C: GLOBAL 24-FEATURE QUOTA CONTROLLER */}
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 className="text-base font-bold text-slate-100">
+                  🎛️ Section 1C · Complete 24-Feature Master List &amp; Global Units (Free vs Paid)
+                </h3>
+                <p className="text-xs text-slate-400">
+                  Set the global Free limit, Paid limit, Monthly Dual-Cap, or mark any feature Free/Off across the platform.
+                </p>
+              </div>
+              <div className="flex flex-wrap gap-1.5">
+                {(['all', 'seats_access', 'content_pyq', 'tests_analytics', 'ai_storage_calls'] as const).map(
+                  (cat) => (
+                    <Chip
+                      key={cat}
+                      selected={featureCatFilter === cat}
+                      onClick={() => setFeatureCatFilter(cat)}
+                    >
+                      {cat === 'all'
+                        ? 'All 24 Features'
+                        : cat === 'seats_access'
+                          ? 'Seats & Access'
+                          : cat === 'content_pyq'
+                            ? 'Books & PYQ'
+                            : cat === 'tests_analytics'
+                              ? 'Tests & Stats'
+                              : 'AI, Calls & Storage'}
+                    </Chip>
+                  ),
+                )}
+              </div>
+            </div>
+
+            {/* Auto-Clean & Inactive Account Storage Saver Controls */}
+            <div className="grid grid-cols-1 gap-3 rounded-2xl border border-slate-800 bg-slate-950 p-4 sm:grid-cols-3">
+              <label className="text-xs text-slate-400">
+                <span className="font-bold text-amber-300">📧 Inactivity Warning Email (Days)</span>
+                <input
+                  type="number"
+                  min={30}
+                  value={config.inactivityWarningDays}
+                  onChange={(e) =>
+                    setConfig({
+                      ...config,
+                      inactivityWarningDays: Math.max(30, Number(e.target.value) || 80),
+                    })
+                  }
+                  className={inputCls + ' mt-1'}
+                />
+              </label>
+              <label className="text-xs text-slate-400">
+                <span className="font-bold text-rose-300">🗑️ Inactive Free/Expired Auto-Delete (Days)</span>
+                <input
+                  type="number"
+                  min={45}
+                  value={config.inactivityDeleteDays}
+                  onChange={(e) =>
+                    setConfig({
+                      ...config,
+                      inactivityDeleteDays: Math.max(45, Number(e.target.value) || 90),
+                    })
+                  }
+                  className={inputCls + ' mt-1'}
+                />
+              </label>
+              <label className="text-xs text-slate-400">
+                <span className="font-bold text-cyan-300">🧹 Chat Media (Photo/Voice) Auto-Clean (Days)</span>
+                <input
+                  type="number"
+                  min={7}
+                  value={config.chatMediaExpireDays}
+                  onChange={(e) =>
+                    setConfig({
+                      ...config,
+                      chatMediaExpireDays: Math.max(7, Number(e.target.value) || 30),
+                    })
+                  }
+                  className={inputCls + ' mt-1'}
+                />
+              </label>
+            </div>
+
+            <div className="space-y-3">
+              {filteredFeatures.map((spec) => {
+                const qVal = config.globalQuotas[spec.key] || {
+                  mode: 'on',
+                  freeLimit: spec.freeDefault,
+                  paidLimit: spec.paidDefault,
+                  monthlyFreeCap: spec.monthlyCapFree,
+                  monthlyPaidCap: spec.monthlyCapPaid,
+                };
+                return (
+                  <div
+                    key={spec.key}
+                    className="rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col gap-4 xl:flex-row xl:items-start xl:justify-between"
+                  >
+                    <div className="min-w-0 flex-1 max-w-xl">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <span className="rounded-md bg-slate-800 px-2 py-0.5 text-xs font-mono font-bold text-indigo-300">
+                          #{spec.number}
+                        </span>
+                        <span className="text-sm font-bold text-slate-100">{spec.name}</span>
+                        <span className="rounded-full border border-slate-700 bg-slate-900 px-2.5 py-0.5 text-xs text-amber-300">
+                          Unit: {spec.unit}
+                        </span>
+                      </div>
+                      <p className="mt-1.5 text-xs leading-4 text-slate-400">{spec.description}</p>
+                    </div>
+
+                    <div className="flex flex-wrap gap-3 items-end w-full xl:w-auto xl:min-w-[520px] xl:max-w-[580px] xl:justify-end">
+                      <div className="min-w-[148px] flex-1 sm:flex-none">
+                        <span className="block text-xs font-medium text-slate-400 mb-1.5">Mode</span>
+                        <div className="flex flex-wrap gap-1.5">
+                          {(['on', 'free', 'off'] as FeatureOverrideMode[]).map((m) => (
+                            <Chip
+                              key={m}
+                              selected={qVal.mode === m}
+                              onClick={() =>
+                                setConfig({
+                                  ...config,
+                                  globalQuotas: {
+                                    ...config.globalQuotas,
+                                    [spec.key]: { ...qVal, mode: m },
+                                  },
+                                })
+                              }
+                            >
+                              {m.toUpperCase()}
+                            </Chip>
+                          ))}
+                        </div>
+                      </div>
+
+                      <label className="min-w-[110px] flex-1 sm:flex-none sm:w-[120px] text-xs font-medium text-slate-400">
+                        Free Tier Limit
+                        <input
+                          aria-label={`${spec.key} free limit`}
+                          type="number"
+                          min={0}
+                          value={qVal.freeLimit}
+                          onChange={(e) =>
+                            setConfig({
+                              ...config,
+                              globalQuotas: {
+                                ...config.globalQuotas,
+                                [spec.key]: {
+                                  ...qVal,
+                                  freeLimit: Math.max(0, Number(e.target.value) || 0),
+                                },
+                              },
+                            })
+                          }
+                          className={inputCls + ' mt-1.5'}
+                        />
+                      </label>
+
+                      <label className="min-w-[120px] flex-1 sm:flex-none sm:w-[130px] text-xs font-medium text-slate-400">
+                        Paid / School Limit
+                        <input
+                          aria-label={`${spec.key} paid limit`}
+                          type="number"
+                          min={0}
+                          value={qVal.paidLimit}
+                          onChange={(e) =>
+                            setConfig({
+                              ...config,
+                              globalQuotas: {
+                                ...config.globalQuotas,
+                                [spec.key]: {
+                                  ...qVal,
+                                  paidLimit: Math.max(0, Number(e.target.value) || 0),
+                                },
+                              },
+                            })
+                          }
+                          className={inputCls + ' mt-1 font-bold'}
+                        />
+                      </label>
+
+                      {spec.monthlyCapPaid !== undefined ? (
                         <label className="min-w-[110px] flex-1 sm:flex-none sm:w-[120px] text-xs font-medium text-slate-400">
-                          Free Tier Limit
+                          Paid Monthly Cap
                           <input
-                            aria-label={`${spec.key} free limit`}
+                            aria-label={`${spec.key} monthly paid cap`}
                             type="number"
                             min={0}
-                            value={qVal.freeLimit}
+                            value={qVal.monthlyPaidCap ?? spec.monthlyCapPaid}
                             onChange={(e) =>
                               setConfig({
                                 ...config,
@@ -1009,7 +778,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                                   ...config.globalQuotas,
                                   [spec.key]: {
                                     ...qVal,
-                                    freeLimit: Math.max(0, Number(e.target.value) || 0),
+                                    monthlyPaidCap: Math.max(0, Number(e.target.value) || 0),
                                   },
                                 },
                               })
@@ -1017,65 +786,279 @@ export const AdminMonetizationPanel: React.FC = () => {
                             className={inputCls + ' mt-1.5'}
                           />
                         </label>
-
-                        <label className="min-w-[120px] flex-1 sm:flex-none sm:w-[130px] text-xs font-medium text-slate-400">
-                          Paid / School Limit
-                          <input
-                            aria-label={`${spec.key} paid limit`}
-                            type="number"
-                            min={0}
-                            value={qVal.paidLimit}
-                            onChange={(e) =>
-                              setConfig({
-                                ...config,
-                                globalQuotas: {
-                                  ...config.globalQuotas,
-                                  [spec.key]: {
-                                    ...qVal,
-                                    paidLimit: Math.max(0, Number(e.target.value) || 0),
-                                  },
-                                },
-                              })
-                            }
-                            className={inputCls + ' mt-1 font-bold'}
-                          />
-                        </label>
-
-                        {spec.monthlyCapPaid !== undefined ? (
-                          <label className="min-w-[110px] flex-1 sm:flex-none sm:w-[120px] text-xs font-medium text-slate-400">
-                            Paid Monthly Cap
-                            <input
-                              aria-label={`${spec.key} monthly paid cap`}
-                              type="number"
-                              min={0}
-                              value={qVal.monthlyPaidCap ?? spec.monthlyCapPaid}
-                              onChange={(e) =>
-                                setConfig({
-                                  ...config,
-                                  globalQuotas: {
-                                    ...config.globalQuotas,
-                                    [spec.key]: {
-                                      ...qVal,
-                                      monthlyPaidCap: Math.max(0, Number(e.target.value) || 0),
-                                    },
-                                  },
-                                })
-                              }
-                              className={inputCls + ' mt-1.5'}
-                            />
-                          </label>
-                        ) : (
-                          <div className="min-w-[120px] flex items-center rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-xs text-slate-400">
-                            Est. cost: ₹{spec.estMonthlyCostPerUnitInr}/mo
-                          </div>
-                        )}
-                      </div>
+                      ) : (
+                        <div className="min-w-[120px] flex items-center rounded-xl border border-slate-800 bg-slate-900 px-3 py-2.5 text-xs text-slate-400">
+                          Est. cost: ₹{spec.estMonthlyCostPerUnitInr}/mo
+                        </div>
+                      )}
                     </div>
-                  );
-                })}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+        </div>
+      )}
+
+      {/* =====================================================================
+          TAB 2: TEACHER PLAN
+         ===================================================================== */}
+      {mainTab === 'teacher' && (
+        <div className="space-y-5" data-testid="monetization-tab-teacher">
+
+                    {/* SECTION 1B: INDEPENDENT TEACHER PLAN */}
+          <section className="rounded-2xl border border-slate-800 bg-slate-900 p-5 space-y-4">
+            <div>
+              <h3 className="text-base font-bold text-slate-100">
+                👨‍🏫 Section 1B · Independent Teacher Plan (Free Demo vs Teacher Pro)
+              </h3>
+              <p className="text-xs text-slate-400">
+                Controls for solo teachers running private tuition batches without an institution license.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+              {/* Free Teacher Tier */}
+              <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
+                <h4 className="text-sm font-bold text-slate-200">🟢 Teacher Free Tier (₹0)</h4>
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="text-xs text-slate-400">
+                    Max Batches
+                    <input
+                      type="number"
+                      min={1}
+                      value={config.teacherPlan.freeMaxBatches}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            freeMaxBatches: Math.max(1, Number(e.target.value) || 1),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Max Students Total
+                    <input
+                      type="number"
+                      min={1}
+                      value={config.teacherPlan.freeMaxStudents}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            freeMaxStudents: Math.max(1, Number(e.target.value) || 15),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Demo Classroom Tests
+                    <input
+                      type="number"
+                      min={1}
+                      value={config.teacherPlan.freeMaxTestsTotal}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            freeMaxTestsTotal: Math.max(1, Number(e.target.value) || 3),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Cloud Storage (MB)
+                    <input
+                      type="number"
+                      min={5}
+                      value={config.teacherPlan.freeStorageMb}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            freeStorageMb: Math.max(5, Number(e.target.value) || 25),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400 col-span-2">
+                    Book Store Platform Commission (%)
+                    <input
+                      type="number"
+                      min={0}
+                      max={50}
+                      value={config.teacherPlan.freeStoreCommissionPct}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            freeStoreCommissionPct: Number.isFinite(n) ? Math.max(0, n) : 15,
+                          },
+                        });
+                      }}
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                </div>
               </div>
-            </section>
-          )}
+
+              {/* Pro Teacher Tier */}
+              <div className="rounded-2xl border border-indigo-500/30 bg-slate-950 p-4 space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <h4 className="text-sm font-bold text-indigo-300">
+                    🔥 Teacher Pro Plan (Live Editable Price &amp; Quotas)
+                  </h4>
+                  <Chip
+                    selected={config.teacherPlan.enabled}
+                    onClick={() =>
+                      setConfig({
+                        ...config,
+                        teacherPlan: {
+                          ...config.teacherPlan,
+                          enabled: !config.teacherPlan.enabled,
+                        },
+                      })
+                    }
+                  >
+                    {config.teacherPlan.enabled ? 'Active' : 'Paused'}
+                  </Chip>
+                </div>
+                {!config.teacherPlan.enabled && (
+                  <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 flex items-center gap-1.5">
+                    <Power className="w-3.5 h-3.5" />
+                    Paused — new Teacher Pro purchases blocked. Existing subscribers keep access.
+                  </div>
+                )}
+                <div className="grid grid-cols-2 gap-3">
+                  <label className="text-xs text-slate-400">
+                    Monthly Price (₹)
+                    <input
+                      type="number"
+                      min={19}
+                      value={config.teacherPlan.monthlyPriceInr}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            monthlyPriceInr: Math.max(19, Number(e.target.value) || 149),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1 font-bold'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Yearly Price (₹)
+                    <input
+                      type="number"
+                      min={99}
+                      value={config.teacherPlan.yearlyPriceInr}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            yearlyPriceInr: Math.max(99, Number(e.target.value) || 999),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1 font-bold'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Max Batches
+                    <input
+                      type="number"
+                      min={1}
+                      value={config.teacherPlan.proMaxBatches}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            proMaxBatches: Math.max(1, Number(e.target.value) || 10),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Max Students Total
+                    <input
+                      type="number"
+                      min={10}
+                      value={config.teacherPlan.proMaxStudents}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            proMaxStudents: Math.max(10, Number(e.target.value) || 300),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Cloud Storage (MB)
+                    <input
+                      type="number"
+                      min={50}
+                      value={config.teacherPlan.proStorageMb}
+                      onChange={(e) =>
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            proStorageMb: Math.max(50, Number(e.target.value) || 1024),
+                          },
+                        })
+                      }
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                  <label className="text-xs text-slate-400">
+                    Book Store Fee (%)
+                    <input
+                      type="number"
+                      min={0}
+                      max={50}
+                      value={config.teacherPlan.proStoreCommissionPct}
+                      onChange={(e) => {
+                        const n = Number(e.target.value);
+                        setConfig({
+                          ...config,
+                          teacherPlan: {
+                            ...config.teacherPlan,
+                            proStoreCommissionPct: Number.isFinite(n) ? Math.max(0, n) : 10,
+                          },
+                        });
+                      }}
+                      className={inputCls + ' mt-1'}
+                    />
+                  </label>
+                </div>
+              </div>
+            </div>
+          </section>
         </div>
       )}
 
@@ -1764,133 +1747,204 @@ export const AdminMonetizationPanel: React.FC = () => {
                 </p>
               </div>
 
-              {allSchoolReports.map((rep) => (
-                <div
-                  key={rep.schoolConnectId}
-                  className="rounded-2xl border border-slate-800 bg-slate-950 p-5 space-y-4"
-                >
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <div>
-                      <p className="text-sm font-bold text-slate-100">
-                        {rep.institutionName}{' '}
-                        <span className="font-mono text-xs text-indigo-300">
-                          ({rep.schoolConnectId})
-                        </span>
-                      </p>
-                      <p className="text-xs text-slate-400">
-                        Mode: <b>{rep.planMode.toUpperCase()}</b> · Status:{' '}
-                        <b>{rep.status.toUpperCase()}</b> · Active Seats: {rep.activeSeats}/
-                        {rep.totalSeats}
-                      </p>
+              {/* School Search Box */}
+              <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-slate-700 bg-slate-950 p-4">
+                <div className="flex-1 min-w-[200px]">
+                  <label className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                    Search by School / Institute ID
+                  </label>
+                  <div className="mt-1.5 flex gap-2">
+                    <div className="relative flex-1">
+                      <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500" />
+                      <input
+                        type="text"
+                        value={schoolSearchInput}
+                        onChange={(e) => setSchoolSearchInput(e.target.value.toUpperCase())}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter') {
+                            const code = schoolSearchInput.trim().toUpperCase();
+                            const found = allSchoolReports.find((r) => r.schoolConnectId === code);
+                            if (found) {
+                              setActiveSchoolCode(found.schoolConnectId);
+                            }
+                          }
+                        }}
+                        placeholder="e.g. SC-INS-9001"
+                        className="w-full rounded-lg border border-slate-700 bg-slate-900 px-9 py-2.5 text-sm text-slate-100 placeholder:text-slate-600 focus:border-indigo-500 focus:outline-none focus:ring-1 focus:ring-indigo-500"
+                      />
                     </div>
-                    <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs">
-                      <span className="text-slate-300">
-                        Fee Paid: <b>₹{rep.monthlyFeePaidInr}/mo</b> · Real Server Cost:{' '}
-                        <b>₹{rep.estimatedRealCostInr}/mo</b>
-                      </span>
-                      <span className="ml-3 font-extrabold text-emerald-300">
-                        Profit: +₹{rep.netMonthlyProfitInr}/mo ({rep.profitMarginPct}%)
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Utilization Metric Tiles */}
-                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-                    <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                      <span className="text-xs text-slate-400">🪑 Seats Used</span>
-                      <p className="mt-1 text-sm font-bold text-slate-100">
-                        {rep.seatUtilizationPct}% ({rep.activeSeats}/{rep.totalSeats})
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                      <span className="text-xs text-slate-400">📝 Classroom Tests</span>
-                      <p className="mt-1 text-sm font-bold text-slate-100">
-                        {rep.testUtilizationPct}% ({rep.classroomTestsCreated}/{rep.classroomTestsCap})
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                      <span className="text-xs text-slate-400">🎯 PYQ Solved</span>
-                      <p className="mt-1 text-sm font-bold text-slate-100">
-                        {rep.pyqQuestionsSolved} Qs
-                      </p>
-                    </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                      <span className="text-xs text-slate-400">🤖 AI Quota Used</span>
-                      <p className="mt-1 text-sm font-bold text-amber-300">{rep.aiQuotaUsedPct}%</p>
-                    </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                      <span className="text-xs text-slate-400">📚 69 Books Used</span>
-                      <p className="mt-1 text-sm font-bold text-cyan-300">{rep.ownBooksUsedPct}%</p>
-                    </div>
-                    <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
-                      <span className="text-xs text-slate-400">💾 Storage Used</span>
-                      <p className="mt-1 text-sm font-bold text-slate-100">
-                        {rep.storageUsedMb}/{rep.storageCapMb} MB
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Smart Recommended Offers */}
-                  <div className="space-y-2.5">
-                    <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
-                      💡 Smart Recommended Offers for {rep.institutionName}
-                    </p>
-                    <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
-                      {rep.smartOffers.map((offer) => (
-                        <div
-                          key={offer.id}
-                          className="rounded-xl border border-slate-800 bg-slate-900 p-3.5 flex flex-col justify-between gap-3"
-                        >
-                          <div>
-                            <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-amber-300">
-                              {offer.badge}
-                            </span>
-                            <h5 className="mt-2 text-xs font-bold text-slate-100">{offer.title}</h5>
-                            <p className="mt-1 text-xs leading-5 text-slate-400">
-                              {offer.description}
-                            </p>
-                          </div>
-                          <Button
-                            variant="secondary"
-                            size="sm"
-                            fullWidth
-                            onClick={() => {
-                              setActiveSchoolCode(rep.schoolConnectId);
-                              const targetLic =
-                                config.institutionLicenses[rep.schoolConnectId] ||
-                                currentSchoolLicense;
-                              const nextLic: InstitutionLicenseConfig = {
-                                ...targetLic,
-                                planMode: 'custom',
-                                customPricePerStudentMoInr: offer.suggestedCustomPriceMoInr,
-                                featureOverrides: {
-                                  ...targetLic.featureOverrides,
-                                  ...offer.overridesToApply,
-                                },
-                                updatedAt: new Date().toISOString(),
-                              };
-                              handleSaveLiveConfig(
-                                {
-                                  ...config,
-                                  institutionLicenses: {
-                                    ...config.institutionLicenses,
-                                    [rep.schoolConnectId]: nextLic,
-                                  },
-                                },
-                                `Applied "${offer.title}" to ${rep.institutionName} (${rep.schoolConnectId})!`,
-                              );
-                              setDepSection('custom_builder');
-                            }}
-                          >
-                            <Zap className="h-3.5 w-3.5" />
-                            Apply Offer in Custom Builder
-                          </Button>
-                        </div>
-                      ))}
-                    </div>
+                    <Button
+                      variant="primary"
+                      size="sm"
+                      onClick={() => {
+                        const code = schoolSearchInput.trim().toUpperCase();
+                        const found = allSchoolReports.find((r) => r.schoolConnectId === code);
+                        if (found) {
+                          setActiveSchoolCode(found.schoolConnectId);
+                        }
+                      }}
+                    >
+                      <Search className="h-4 w-4" />
+                      Search
+                    </Button>
                   </div>
                 </div>
-              ))}
+                <div className="text-xs text-slate-500">
+                  {allSchoolReports.length} schools in system
+                </div>
+              </div>
+
+              {/* Search Results */}
+              {schoolSearchInput.trim() === '' ? (
+                <div className="rounded-2xl border border-slate-800 bg-slate-950 p-8 text-center">
+                  <Search className="mx-auto h-8 w-8 text-slate-600" />
+                  <p className="mt-3 text-sm text-slate-400">
+                    Enter a School / Institute ID above to view detailed usage analytics.
+                  </p>
+                </div>
+              ) : (() => {
+                const searchCode = schoolSearchInput.trim().toUpperCase();
+                const foundReport = allSchoolReports.find((r) => r.schoolConnectId === searchCode);
+                if (!foundReport) {
+                  return (
+                    <div className="rounded-2xl border border-red-800 bg-red-950/40 p-8 text-center">
+                      <AlertTriangle className="mx-auto h-8 w-8 text-red-400" />
+                      <p className="mt-3 text-sm font-bold text-red-300">School Not Found</p>
+                      <p className="mt-1 text-xs text-red-400">
+                        No account found for ID <code className="font-mono text-slate-200">{searchCode}</code>.
+                        <br />
+                        Please check the ID and try again.
+                      </p>
+                    </div>
+                  );
+                }
+                return (
+                  <div
+                    className="rounded-2xl border border-slate-800 bg-slate-950 p-5 space-y-4"
+                  >
+                    <div className="flex flex-wrap items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-bold text-slate-100">
+                          {foundReport.institutionName}{' '}
+                          <span className="font-mono text-xs text-indigo-300">
+                            ({foundReport.schoolConnectId})
+                          </span>
+                        </p>
+                        <p className="text-xs text-slate-400">
+                          Mode: <b>{foundReport.planMode.toUpperCase()}</b> · Status:{' '}
+                          <b>{foundReport.status.toUpperCase()}</b> · Active Seats: {foundReport.activeSeats}/
+                          {foundReport.totalSeats}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs">
+                        <span className="text-slate-300">
+                          Fee Paid: <b>₹{foundReport.monthlyFeePaidInr}/mo</b> · Real Server Cost:{' '}
+                          <b>₹{foundReport.estimatedRealCostInr}/mo</b>
+                        </span>
+                        <span className="ml-3 font-extrabold text-emerald-300">
+                          Profit: +₹{foundReport.netMonthlyProfitInr}/mo ({foundReport.profitMarginPct}%)
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Utilization Metric Tiles */}
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+                        <span className="text-xs text-slate-400">🪑 Seats Used</span>
+                        <p className="mt-1 text-sm font-bold text-slate-100">
+                          {foundReport.seatUtilizationPct}% ({foundReport.activeSeats}/{foundReport.totalSeats})
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+                        <span className="text-xs text-slate-400">📝 Classroom Tests</span>
+                        <p className="mt-1 text-sm font-bold text-slate-100">
+                          {foundReport.testUtilizationPct}% ({foundReport.classroomTestsCreated}/{foundReport.classroomTestsCap})
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+                        <span className="text-xs text-slate-400">🎯 PYQ Solved</span>
+                        <p className="mt-1 text-sm font-bold text-slate-100">
+                          {foundReport.pyqQuestionsSolved} Qs
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+                        <span className="text-xs text-slate-400">🤖 AI Quota Used</span>
+                        <p className="mt-1 text-sm font-bold text-amber-300">{foundReport.aiQuotaUsedPct}%</p>
+                      </div>
+                      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+                        <span className="text-xs text-slate-400">📚 69 Books Used</span>
+                        <p className="mt-1 text-sm font-bold text-cyan-300">{foundReport.ownBooksUsedPct}%</p>
+                      </div>
+                      <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
+                        <span className="text-xs text-slate-400">💾 Storage Used</span>
+                        <p className="mt-1 text-sm font-bold text-slate-100">
+                          {foundReport.storageUsedMb}/{foundReport.storageCapMb} MB
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Smart Recommended Offers */}
+                    <div className="space-y-2.5">
+                      <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+                        💡 Smart Recommended Offers for {foundReport.institutionName}
+                      </p>
+                      <div className="grid grid-cols-1 gap-3 lg:grid-cols-3">
+                        {foundReport.smartOffers.map((offer) => (
+                          <div
+                            key={offer.id}
+                            className="rounded-xl border border-slate-800 bg-slate-900 p-3.5 flex flex-col justify-between gap-3"
+                          >
+                            <div>
+                              <span className="inline-block rounded-full border border-amber-500/30 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-amber-300">
+                                {offer.badge}
+                              </span>
+                              <h5 className="mt-2 text-xs font-bold text-slate-100">{offer.title}</h5>
+                              <p className="mt-1 text-xs leading-5 text-slate-400">
+                                {offer.description}
+                              </p>
+                            </div>
+                            <Button
+                              variant="secondary"
+                              size="sm"
+                              fullWidth
+                              onClick={() => {
+                                setActiveSchoolCode(foundReport.schoolConnectId);
+                                const targetLic =
+                                  config.institutionLicenses[foundReport.schoolConnectId] ||
+                                  currentSchoolLicense;
+                                const nextLic: InstitutionLicenseConfig = {
+                                  ...targetLic,
+                                  planMode: 'custom',
+                                  customPricePerStudentMoInr: offer.suggestedCustomPriceMoInr,
+                                  featureOverrides: {
+                                    ...targetLic.featureOverrides,
+                                    ...offer.overridesToApply,
+                                  },
+                                  updatedAt: new Date().toISOString(),
+                                };
+                                handleSaveLiveConfig(
+                                  {
+                                    ...config,
+                                    institutionLicenses: {
+                                      ...config.institutionLicenses,
+                                      [foundReport.schoolConnectId]: nextLic,
+                                    },
+                                  },
+                                  `Applied "${offer.title}" to ${foundReport.institutionName} (${foundReport.schoolConnectId})!`,
+                                );
+                                setDepSection('custom_builder');
+                              }}
+                            >
+                              <Zap className="h-3.5 w-3.5" />
+                              Apply Offer in Custom Builder
+                            </Button>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
             </section>
           )}
         </div>
