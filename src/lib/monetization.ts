@@ -87,6 +87,8 @@ export interface SchoolPlanConfig {
   callsDailyMinutes: number;
   customTestsPerMonth: number;
   analyticsHistoryDays: number;
+  /** When false, new enrollments in this plan tier are blocked (paused). Existing students keep access. */
+  enabled: boolean;
 }
 
 export interface FeatureQuotaValue {
@@ -680,6 +682,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       callsDailyMinutes: 10,
       customTestsPerMonth: 0,
       analyticsHistoryDays: 7,
+      enabled: true,
     },
     {
       id: 'plan_b',
@@ -697,6 +700,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       callsDailyMinutes: 30,
       customTestsPerMonth: 10,
       analyticsHistoryDays: 30,
+      enabled: true,
     },
     {
       id: 'plan_c',
@@ -714,6 +718,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
       callsDailyMinutes: 30,
       customTestsPerMonth: 30,
       analyticsHistoryDays: 90,
+      enabled: true,
     },
   ],
   globalQuotas: buildDefaultGlobalQuotas(),
