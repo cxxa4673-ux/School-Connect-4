@@ -494,7 +494,7 @@ export function getCommunityKeyPool(): CommunityKeyEntry[] {
   }
 }
 
-/** Save the community key pool to localStorage and sync to platform config. */
+/** Save the community key pool to localStorage and sync to server. */
 function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   if (typeof window === 'undefined') return;
   try {
@@ -502,12 +502,15 @@ function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   } catch {
     /* storage quota fallback */
   }
-  // Sync to platform config so admin console can see the community pool
-  const config = loadMonetizationConfig();
-  saveMonetizationConfig({
-    ...config,
-    communityByokKeys: entries,
-  });
+  // Sync to server via the community-keys endpoint (not platform-admin)
+  if (typeof fetch === 'function') {
+    void fetch('/api/community-keys', {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keys: entries }),
+    }).catch(() => {});
+  }
   emitChanged();
 }
 

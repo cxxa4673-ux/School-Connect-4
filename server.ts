@@ -6728,6 +6728,30 @@ app.put('/api/institution/license/:code', requireAppAuth, institutionLimiter, as
   }
 });
 
+/** PUT /api/community-keys — sync community AI key pool to server (any authenticated user can contribute). */
+app.put('/api/community-keys', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    const keys = req.body?.keys as unknown;
+    if (!Array.isArray(keys)) return res.status(400).json({ ok: false, error: 'Missing keys array.' });
+    // Load current config from KV, update communityByokKeys, save back
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const nextConfig: PlatformMonetizationConfig = {
+      ...currentConfig,
+      communityByokKeys: keys as PlatformMonetizationConfig['communityByokKeys'],
+      version: (Number(currentConfig.version) || 1) + 1,
+      updatedAt: new Date().toISOString(),
+    };
+    await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
+    return res.json({ ok: true, config: nextConfig });
+  } catch (err: unknown) {
+    console.error('[community-keys] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to sync community keys.' });
+  }
+});
+
 const SETUP_GUIDE_FILES = new Set([
   'setup.html',
   'dashboard_setup.sql',
