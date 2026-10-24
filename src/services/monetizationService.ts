@@ -474,16 +474,17 @@ export function getCommunityKeyPool(): CommunityKeyEntry[] {
       .map(normalizeKeyEntry)
       .filter((e) => e.key.length >= 12)
       .map((e) => {
-        // Auto-reset daily counter if the reset date has passed
+        // Auto-reset daily counter if the reset date has passed.
+        // After the daily reset, ALL cooldown keys are recalled regardless of
+        // recallAttempted — that flag only blocks recall BEFORE the reset.
         if (e.dailyResetDate !== today) {
           return {
             ...e,
             dailyUsed: 0,
             dailyResetDate: today,
-            // If in cooldown and daily reset happened, recall it
-            status: e.status === 'cooldown' && e.recallAttempted ? 'cooldown' : 'active' as CommunityKeyEntry['status'],
-            recallAttempted: e.recallAttempted ? false : e.recallAttempted,
-            cooldownSince: e.status === 'cooldown' && e.recallAttempted ? undefined : e.cooldownSince,
+            status: 'active' as CommunityKeyEntry['status'],
+            recallAttempted: false,
+            cooldownSince: undefined,
           };
         }
         return e;
