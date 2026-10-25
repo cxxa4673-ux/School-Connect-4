@@ -1,4 +1,5 @@
 import {
+  AI_BOOSTER_PLAN_ID,
   DEFAULT_MONETIZATION_CONFIG,
   createDefaultUserSubscription,
   ensureInstitutionLicense,
@@ -400,11 +401,21 @@ export function upgradeJuniorToSeniorPass(
 export function purchaseAiBoosterPack(userId: string): UserSubscriptionState {
   const config = loadMonetizationConfig();
   const current = loadUserSubscription(userId);
+  const credits = config.aiBoosterCredits || 100;
   const next: UserSubscriptionState = {
     ...current,
-    aiBoosterCredits: (current.aiBoosterCredits || 0) + (config.aiBoosterCredits || 100),
+    aiBoosterCredits: (current.aiBoosterCredits || 0) + credits,
   };
-  return saveUserSubscription(next);
+  saveUserSubscription(next);
+  // Record the sale. The Earnings tab used to guess booster income as a flat
+  // 5% of plan revenue; this row is the real amount, so that guess is gone.
+  // A pack bought while a plan is active is an add-on, not a conversion.
+  try {
+    trackPlanPurchase(AI_BOOSTER_PLAN_ID, Number(config.aiBoosterPriceInr) || 0);
+  } catch {
+    /* analytics must never block the credits the user just bought */
+  }
+  return next;
 }
 
 /**
@@ -1229,7 +1240,11 @@ export function trackPlanView(planId: string): void {
  */
 export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
   const entries = getPlanAnalyticsEntries();
-  const filtered = planId ? entries.filter((e) => e.planId === planId) : entries;
+  // A subscription summary ("All Plans") counts plans, not one-off top-ups:
+  // booster packs have their own line in the Earnings tab.
+  const filtered = planId
+    ? entries.filter((e) => e.planId === planId)
+    : entries.filter((e) => e.planId !== AI_BOOSTER_PLAN_ID);
 
   const totalPurchases = filtered.reduce((sum, e) => sum + e.purchases, 0);
   const totalRevenueInr = filtered.reduce((sum, e) => sum + e.revenueInr, 0);
@@ -1241,29 +1256,62 @@ export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
   const freeConversionRate =
     totalFreeStarted > 0 ? Math.round((freeToPaidUpgrades / totalFreeStarted) * 100) : 0;
 
-  // Count active subscribers from user subscriptions
+  // Count active subscribers from user subscriptions.
+  //
+  // Subscriptions are written per account under `sc_user_subscription_v3_<id>`
+  // (see SUB_STORAGE_PREFIX). This block used to read only the old
+  // `sc_user_subscription` map, which today's build never writes — so
+  // `activeSubscribers` was always 0 and every plan reported 100% churn. Read
+  // the current keys, and keep the legacy map as a fallback for old browsers
+  // that still hold one.
   let activeSubscribers = 0;
   let churnRate = 0;
   try {
+    const now = Date.now();
+    const seenUsers = new Set<string>();
+    const countsForSlice = (sub: { planId?: unknown; band?: unknown } | null | undefined): boolean => {
+      if (!sub) return false;
+      if (!planId) return true;
+      if (sub.planId === planId) return true;
+      return typeof sub.band === 'string' && sub.band === planId;
+    };
+    const isLive = (sub: { status?: unknown; expiresAt?: unknown } | null | undefined): boolean =>
+      Boolean(sub) &&
+      sub?.status === 'active' &&
+      typeof sub?.expiresAt === 'string' &&
+      Date.parse(sub.expiresAt) > now;
+
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith(SUB_STORAGE_PREFIX)) continue;
+      try {
+        const sub = JSON.parse(window.localStorage.getItem(key) || 'null');
+        if (isLive(sub) && countsForSlice(sub)) {
+          activeSubscribers += 1;
+          seenUsers.add(key.slice(SUB_STORAGE_PREFIX.length));
+        }
+      } catch { /* skip one corrupt record, keep counting the rest */ }
+    }
+
     const rawSubs = window.localStorage.getItem('sc_user_subscription');
     if (rawSubs) {
       const subs = JSON.parse(rawSubs);
-      const now = Date.now();
       for (const userId in subs) {
+        if (seenUsers.has(userId)) continue;
         const sub = subs[userId];
-        if (sub && sub.status === 'active' && sub.expiresAt) {
-          if (Date.parse(sub.expiresAt) > now) {
-            if (!planId || sub.planId === planId || sub.band === planId) {
-              activeSubscribers++;
-            }
-          }
-        }
+        if (isLive(sub) && countsForSlice(sub)) activeSubscribers += 1;
       }
     }
   } catch { /* ignore */ }
 
   if (totalPurchases > 0) {
-    churnRate = Math.round(((totalPurchases - activeSubscribers) / totalPurchases) * 100);
+    // A subscriber whose plan is not in this slice (or a school seat that is
+    // still active) could push the raw ratio below zero or past 100 — a
+    // "-40% churn" tile is nonsense. Clamp to the only range a rate can have.
+    churnRate = Math.min(
+      100,
+      Math.max(0, Math.round(((totalPurchases - activeSubscribers) / totalPurchases) * 100)),
+    );
   }
 
   return {
@@ -1273,6 +1321,8 @@ export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
     totalRefundsInr,
     freeToPaidUpgrades,
     freeConversionRate,
+    freeUsersStarted: totalFreeStarted,
+    freeUsersSeen: totalFreeSeen,
     activeSubscribers,
     churnRate,
   };
@@ -1286,10 +1336,15 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   const config = loadMonetizationConfig();
   const planEntries = config.planAnalytics || [];
 
-  const planRevenueInr = planEntries.reduce((sum, e) => sum + e.revenueInr, 0);
-  const boosterRevenueInr = planEntries.length > 0
-    ? planEntries.reduce((sum, e) => sum + e.revenueInr * 0.05, 0) // approx booster share
-    : 0;
+  // Plan revenue and booster revenue are different lines: a pass is a
+  // subscription, a booster pack is a one-off top-up. Counting a made-up 5%
+  // share here used to inflate both the booster tile and the grand total.
+  const planRevenueInr = planEntries
+    .filter((e) => e.planId !== AI_BOOSTER_PLAN_ID)
+    .reduce((sum, e) => sum + e.revenueInr, 0);
+  const boosterRevenueInr = planEntries
+    .filter((e) => e.planId === AI_BOOSTER_PLAN_ID)
+    .reduce((sum, e) => sum + e.revenueInr, 0);
 
   // Seat revenue from institution offline payments
   let seatRevenueInr = 0;
@@ -1317,6 +1372,7 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   // Top plans by revenue
   const planTotals: Record<string, { revenueInr: number; purchases: number }> = {};
   for (const e of planEntries) {
+    if (e.planId === AI_BOOSTER_PLAN_ID) continue;
     if (!planTotals[e.planId]) planTotals[e.planId] = { revenueInr: 0, purchases: 0 };
     planTotals[e.planId].revenueInr += e.revenueInr;
     planTotals[e.planId].purchases += e.purchases;
@@ -1329,6 +1385,8 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   // Monthly trend
   const monthMap: Record<string, number> = {};
   for (const e of planEntries) {
+    // The trend line is "subscription revenue this month".
+    if (e.planId === AI_BOOSTER_PLAN_ID) continue;
     const month = e.date.slice(0, 7); // YYYY-MM
     monthMap[month] = (monthMap[month] || 0) + e.revenueInr;
   }

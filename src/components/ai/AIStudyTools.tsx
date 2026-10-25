@@ -1260,10 +1260,14 @@ export const AIStudyTools: React.FC = () => {
                     >
                       {/* Step-by-step instructions */}
                       <div className="rounded-xl border border-slate-700 bg-slate-950 p-4">
-                        <button
+                        <Button
                           type="button"
+                          variant="ghost"
+                          size="sm"
                           onClick={() => setShowInstructions((v) => !v)}
-                          className="flex w-full items-center justify-between text-left"
+                          aria-expanded={showInstructions}
+                          aria-controls="byok-instructions"
+                          className="w-full justify-between text-left"
                         >
                           <span className="text-xs font-bold uppercase tracking-wider text-cyan-300">
                             How to get your FREE AI key — 3 simple steps
@@ -1273,7 +1277,7 @@ export const AIStudyTools: React.FC = () => {
                           ) : (
                             <ChevronDown className="w-4 h-4 text-slate-500" />
                           )}
-                        </button>
+                        </Button>
                         <AnimatePresence>
                           {showInstructions && (
                             <motion.ol
@@ -1633,7 +1637,7 @@ export const AIStudyTools: React.FC = () => {
               </div>
             </div>
             <Button
-              variant={sub.byokGeminiKey ? 'outline' : 'success'}
+              variant={sub.byokGeminiKey ? 'secondary' : 'success'}
               size="sm"
               onClick={() => {
                 setByokSaved(false);

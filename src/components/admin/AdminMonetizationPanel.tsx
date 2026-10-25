@@ -405,7 +405,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                             <span className="text-sm font-bold text-slate-100">
                               {plan.durationLabel}
                             </span>
-                            <button
+                            <Button
+                              type="button"
+                              variant={plan.enabled ? 'success' : 'secondary'}
+                              size="sm"
+                              aria-pressed={plan.enabled}
+                              aria-label={`${plan.durationLabel} plan: ${plan.enabled ? 'active, click to pause' : 'paused, click to activate'}`}
                               onClick={() =>
                                 setConfig({
                                   ...config,
@@ -414,10 +419,9 @@ export const AdminMonetizationPanel: React.FC = () => {
                                   ),
                                 })
                               }
-                              className={`rounded-full px-3 py-1 text-xs font-bold ${plan.enabled ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}`}
                             >
                               {plan.enabled ? '✓ Active' : '⏸ Paused'}
-                            </button>
+                            </Button>
                           </div>
 
                           <div className="flex items-baseline gap-2">
@@ -812,8 +816,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                       </h4>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-slate-500">Plan {plan.tier}</span>
-                        <button
+                        <Button
                           type="button"
+                          variant={plan.enabled ? 'success' : 'secondary'}
+                          size="sm"
+                          aria-pressed={plan.enabled}
+                          aria-label={`Plan ${plan.tier}: ${plan.enabled ? 'active, click to pause' : 'paused, click to activate'}`}
                           onClick={() => {
                             setConfig({
                               ...config,
@@ -822,12 +830,9 @@ export const AdminMonetizationPanel: React.FC = () => {
                               ),
                             });
                           }}
-                          className={`rounded-full px-3 py-0.5 text-xs font-bold ${
-                            plan.enabled ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
-                          }`}
                         >
                           {plan.enabled ? '✓ Active' : '⏸ Paused'}
-                        </button>
+                        </Button>
                       </div>
                     </div>
                     {!plan.enabled && (

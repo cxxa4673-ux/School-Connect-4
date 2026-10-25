@@ -21,6 +21,7 @@ import {
   checkInactivityStatus,
   type PlatformMonetizationConfig,
 } from '../../lib/monetization';
+import { getActiveGateway } from '../../services/payments';
 import {
   loadMonetizationConfig,
   getEffectiveUserSubscription,
@@ -30,6 +31,7 @@ import {
   saveUserByokGeminiKey,
   checkAndConsumeAiQuota,
   getCommunityKey,
+  trackPlanView,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
@@ -42,6 +44,21 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [byokDraft, setByokDraft] = useState('');
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  /**
+   * Nothing in this banner collects money: a pass/booster click only writes a
+   * LOCAL subscription + an order line in the payment ledger. The old buttons
+   * said "Unlock for ₹199" / "Added +100 credits for ₹29" and activated on a
+   * single tap, so a student could believe a card had been charged when the
+   * amount was still due offline. Every paid action now passes through this
+   * confirmation, which names the amount, the payment mode and what happens.
+   */
+  const [confirmPurchase, setConfirmPurchase] = useState<null | {
+    title: string;
+    amountInr: number;
+    note: string;
+    confirmLabel: string;
+    run: () => void;
+  }>(null);
 
   useEffect(() => {
     const refresh = () => {
@@ -61,11 +78,41 @@ export const PlanEntitlementBanner: React.FC = () => {
     setByokDraft(eff.subscription.byokGeminiKey || '');
   }, [eff.subscription.byokGeminiKey]);
 
+
+  useEffect(() => {
+    if (!confirmPurchase) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setConfirmPurchase(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [confirmPurchase]);
+
   const classBand = bandForClass(currentUser?.standardClass);
   const visiblePlans = useMemo(
     () => config.independentPlans.filter((p) => p.band === classBand && p.visible && p.enabled),
     [config.independentPlans, classBand],
   );
+
+  /**
+   * Funnel top: a plan card was actually put in front of the student.
+   *
+   * `trackPlanView()` existed and was even imported by the admin panel, but no
+   * screen ever called it, so `freeUsersSeen` stayed 0 and every funnel
+   * percentage in the admin Analytics tab had no denominator. One view is
+   * recorded per plan each time the picker is opened, and only for a viewer who
+   * does not already own a pass (an owner is not a "free user").
+   */
+  const trackedPlanViews = React.useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!expandedPlans) return;
+    if (eff.hasFullProAccess || eff.schoolActiveAndLicensed) return;
+    for (const plan of visiblePlans) {
+      if (trackedPlanViews.current.has(plan.id)) continue;
+      trackedPlanViews.current.add(plan.id);
+      trackPlanView(plan.id);
+    }
+  }, [expandedPlans, visiblePlans, eff.hasFullProAccess, eff.schoolActiveAndLicensed]);
 
   const classSwitchUpgrade = useMemo(
     () => checkClassSwitchUpgradeNeeded(eff.subscription, currentUser?.standardClass, config),
@@ -85,6 +132,18 @@ export const PlanEntitlementBanner: React.FC = () => {
     () => checkAndConsumeAiQuota(currentUser, 'aiTools', institution, false),
     [currentUser, institution, config, tick],
   );
+
+  /**
+   * What the confirm step tells the buyer about money. It must be true on every
+   * deployment: plans are not run through the book-store gateway yet, so the
+   * amount is always an offline order — never a card charge.
+   */
+  const paymentModeNote = (() => {
+    const gateway = getActiveGateway();
+    return gateway.id === 'manual'
+      ? 'Payment mode: offline (UPI / cash / school counter). No card is charged inside the app — the amount is recorded as an order on the payment ledger for collection.'
+      : `Payment mode: offline order. A ${gateway.label} gateway is configured for book sales, but plan checkout is not connected to it yet, so no card is charged inside the app — the amount is recorded for collection.`;
+  })();
 
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
@@ -233,18 +292,26 @@ export const PlanEntitlementBanner: React.FC = () => {
           <Button
             variant="success"
             size="sm"
-            onClick={() => {
-              upgradeJuniorToSeniorPass(
-                currentUser.id,
-                classSwitchUpgrade.targetPlanId,
-                classSwitchUpgrade.differenceInr,
-              );
-              setTick((t) => t + 1);
-              showFlash(
-                true,
-                `Upgraded to Senior Exam Pro Pass for ₹${classSwitchUpgrade.differenceInr}! Full JEE/NEET/WBJEE 6-Tab PYQs unlocked.`,
-              );
-            }}
+            onClick={() =>
+              setConfirmPurchase({
+                title: 'Switch to the Senior Exam Pro Pass',
+                amountInr: classSwitchUpgrade.differenceInr,
+                note: 'Only the pro-rata difference is charged. JEE/NEET/WBJEE 6-Tab PYQs unlock the moment the pass is active.',
+                confirmLabel: `Confirm switch`,
+                run: () => {
+                  upgradeJuniorToSeniorPass(
+                    currentUser.id,
+                    classSwitchUpgrade.targetPlanId,
+                    classSwitchUpgrade.differenceInr,
+                  );
+                  setTick((t) => t + 1);
+                  showFlash(
+                    true,
+                    `Senior Exam Pro Pass activated. ₹${classSwitchUpgrade.differenceInr} recorded as an offline order — full JEE/NEET/WBJEE 6-Tab PYQs are unlocked.`,
+                  );
+                },
+              })
+            }
           >
             Pay ₹{classSwitchUpgrade.differenceInr} Difference &amp; Upgrade
           </Button>
@@ -439,14 +506,22 @@ export const PlanEntitlementBanner: React.FC = () => {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => {
-                    purchaseAiBoosterPack(currentUser.id);
-                    setTick((t) => t + 1);
-                    showFlash(
-                      true,
-                      `Added +${config.aiBoosterCredits} AI Booster Credits for ₹${config.aiBoosterPriceInr}!`,
-                    );
-                  }}
+                  onClick={() =>
+                    setConfirmPurchase({
+                      title: 'Add AI Booster credits',
+                      amountInr: config.aiBoosterPriceInr,
+                      note: `+${config.aiBoosterCredits} extra AI generations, added on top of this month's quota.`,
+                      confirmLabel: 'Confirm add-on',
+                      run: () => {
+                        purchaseAiBoosterPack(currentUser.id);
+                        setTick((t) => t + 1);
+                        showFlash(
+                          true,
+                          `+${config.aiBoosterCredits} AI Booster Credits added. ₹${config.aiBoosterPriceInr} recorded as an offline order.`,
+                        );
+                      },
+                    })
+                  }
                 >
                   <Zap className="h-3.5 w-3.5" />
                   +Add {config.aiBoosterCredits} AI Booster Credits (₹{config.aiBoosterPriceInr})
@@ -480,12 +555,20 @@ export const PlanEntitlementBanner: React.FC = () => {
                       variant={plan.durationId === '1y' ? 'success' : 'primary'}
                       size="sm"
                       fullWidth
-                      onClick={() => {
-                        const res = activateIndependentPlan(currentUser, plan.id, institution);
-                        setTick((t) => t + 1);
-                        showFlash(res.ok, res.message);
-                        setExpandedPlans(false);
-                      }}
+                      onClick={() =>
+                        setConfirmPurchase({
+                          title: `${plan.durationLabel} pass`,
+                          amountInr: plan.priceInr,
+                          note: `Valid for ${plan.durationDays} days from today. Everything unlocked — books, PYQ, custom CBT and the AI tools.`,
+                          confirmLabel: `Confirm ₹${plan.priceInr}`,
+                          run: () => {
+                            const res = activateIndependentPlan(currentUser, plan.id, institution);
+                            setTick((t) => t + 1);
+                            showFlash(res.ok, res.message);
+                            setExpandedPlans(false);
+                          },
+                        })
+                      }
                     >
                       Unlock for ₹{plan.priceInr}
                     </Button>
@@ -494,6 +577,51 @@ export const PlanEntitlementBanner: React.FC = () => {
               </div>
             </>
           )}
+        </div>
+      )}
+
+      {confirmPurchase && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-4 sm:items-center"
+          onClick={() => setConfirmPurchase(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="plan-confirm-title"
+            aria-describedby="plan-confirm-note"
+            className="w-full max-w-md space-y-3 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h3 id="plan-confirm-title" className="text-sm font-bold text-white">
+                {confirmPurchase.title}
+              </h3>
+              <span className="text-lg font-extrabold text-emerald-300">₹{confirmPurchase.amountInr}</span>
+            </div>
+            <p id="plan-confirm-note" className="text-xs text-slate-300">
+              {confirmPurchase.note}
+            </p>
+            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+              {paymentModeNote}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button variant="ghost" size="sm" onClick={() => setConfirmPurchase(null)} autoFocus>
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                onClick={() => {
+                  const action = confirmPurchase;
+                  setConfirmPurchase(null);
+                  action.run();
+                }}
+              >
+                {confirmPurchase.confirmLabel}
+              </Button>
+            </div>
+          </div>
         </div>
       )}
     </section>

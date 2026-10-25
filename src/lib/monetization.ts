@@ -253,6 +253,16 @@ export interface CommunityKeyEntry {
 
 /* ── Plan & Payment Analytics ────────────────────────────────────────── */
 
+/**
+ * The AI Booster top-up is sold per-pack (₹29 for +100 generations), not as a
+ * time pass — but its money is still real money. It is recorded as a plan
+ * analytics entry under this reserved id so the admin "Earnings" tab can add it
+ * up from actual purchases instead of guessing a share of plan revenue.
+ *
+ * Reserved id: never add a purchasable plan with this id in the catalogue.
+ */
+export const AI_BOOSTER_PLAN_ID = 'ai-booster';
+
 /** Daily analytics record for a plan (purchases, revenue, free usage). */
 export interface PlanAnalyticsEntry {
   planId: string;
@@ -273,6 +283,10 @@ export interface PlanAnalyticsSummary {
   totalRefundsInr: number;
   freeToPaidUpgrades: number;
   freeConversionRate: number; // percentage
+  /** Free users who actually used the plan's features (denominator of the funnel). */
+  freeUsersStarted: number;
+  /** Free users who merely viewed the plan card (top of the funnel). */
+  freeUsersSeen: number;
   activeSubscribers: number;
   churnRate: number; // percentage
 }

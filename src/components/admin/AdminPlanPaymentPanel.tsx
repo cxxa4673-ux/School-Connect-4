@@ -22,10 +22,9 @@ import {
   getPlanAnalytics,
   getPlatformEarningsSummary,
   getAllPlanAnalytics,
-  trackPlanView,
 } from '../../services/monetizationService';
 import { AdminMonetizationPanel } from './AdminMonetizationPanel';
-import type { PlanAnalyticsSummary, PlatformEarningsSummary } from '../../lib/monetization';
+import { AI_BOOSTER_PLAN_ID, type PlanAnalyticsSummary, type PlatformEarningsSummary } from '../../lib/monetization';
 
 type SubTab = 'all_plans' | 'payments' | 'analytics' | 'earnings';
 
@@ -51,19 +50,18 @@ export const AdminPlanPaymentPanel: React.FC = () => {
       {/* Sub-tab navigation */}
       <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900 p-1.5">
         {SUB_TABS.map((tab) => (
-          <button
+          <Button
             key={tab.id}
             type="button"
+            variant={subTab === tab.id ? 'secondary' : 'ghost'}
+            size="sm"
+            aria-pressed={subTab === tab.id}
             onClick={() => setSubTab(tab.id)}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-              subTab === tab.id
-                ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/40'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-            }`}
+            className="flex-1"
           >
             <tab.icon className="w-3.5 h-3.5" />
             {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -368,17 +366,20 @@ const PaymentsSubTab: React.FC = () => {
       source: string;
     }> = [];
 
-    // Plan purchases from analytics
+    // Plan purchases from analytics. A booster pack is a one-off top-up, so it
+    // gets its own source — the "Booster" filter chip existed but nothing ever
+    // produced a row for it, and packs were being listed as plan sales.
     for (const entry of config.planAnalytics || []) {
       if (entry.purchases > 0) {
+        const isBooster = entry.planId === AI_BOOSTER_PLAN_ID;
         all.push({
-          id: `plan_${entry.planId}_${entry.date}`,
+          id: `${isBooster ? 'booster' : 'plan'}_${entry.planId}_${entry.date}`,
           user: '—',
-          item: entry.planId,
+          item: isBooster ? 'AI Booster pack' : entry.planId,
           amount: entry.revenueInr,
           status: 'paid',
           date: entry.date,
-          source: 'plan',
+          source: isBooster ? 'booster' : 'plan',
         });
       }
     }
@@ -412,15 +413,24 @@ const PaymentsSubTab: React.FC = () => {
   const totalAmount = filtered.reduce((sum, p) => sum + p.amount, 0);
 
   const exportCsv = () => {
-    const csv = 'Date,Source,Item,User,Amount (₹),Status\n' +
-      filtered.map(p => `${p.date},${p.source},${p.item},${p.user},${p.amount},${p.status}`).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
+    // RFC 4180 quoting: an institution or plan name with a comma, quote or
+    // newline used to shift every later column by one in the exported sheet.
+    const cell = (value: string | number) => {
+      const text = String(value ?? '');
+      return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+    const csv = 'Date,Source,Item,User,Amount (INR),Status\n' +
+      filtered.map((p) => [p.date, p.source, p.item, p.user, p.amount, p.status].map(cell).join(',')).join('\n');
+    // A BOM keeps ₹/Hindi text readable when the sheet is opened in Excel.
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'plan-payments-export.csv';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
   return (

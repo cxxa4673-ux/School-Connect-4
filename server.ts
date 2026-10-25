@@ -16,7 +16,7 @@ import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
-import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig } from './src/lib/monetization';
+import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type InstitutionLicenseConfig } from './src/lib/monetization';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
