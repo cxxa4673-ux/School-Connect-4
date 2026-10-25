@@ -2260,7 +2260,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 <div className="mt-3 rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/10 to-cyan-900/15 p-4">
                   <div className="flex items-center gap-2 mb-3">
                     <KeyRound className="w-4 h-4 text-cyan-400" />
-                    <h5 className="text-sm font-bold text-slate-200">Add Your Gemini API Key</h5>
+                    <h5 className="text-sm font-bold text-slate-200">Add Your Own AI Key</h5>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => setShowByokInstructions(!showByokInstructions)}>
                     {showByokInstructions ? 'Hide instructions' : 'How to get a free key?'}
@@ -2268,7 +2268,7 @@ export const ConnectAIAssistant: React.FC = () => {
                   {showByokInstructions && (
                     <ol className="mt-2 space-y-1.5 text-xs text-slate-300">
                       <li className="flex gap-2"><span className="font-bold text-cyan-400">1.</span> Open <span className="font-mono text-cyan-300">aistudio.google.com</span> and sign in with Google.</li>
-                      <li className="flex gap-2"><span className="font-bold text-cyan-400">2.</span> Click <span className="font-semibold">Get API key</span> → <span className="font-semibold">Create key</span>.</li>
+                      <li className="flex gap-2"><span className="font-bold text-cyan-400">2.</span> Click <span className="font-semibold">Create key</span> — a free key appears instantly.</li>
                       <li className="flex gap-2"><span className="font-bold text-cyan-400">3.</span> Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).</li>
                       <li className="flex gap-2"><span className="font-bold text-cyan-400">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>
                     </ol>

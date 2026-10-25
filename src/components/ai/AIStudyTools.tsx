@@ -59,7 +59,11 @@ import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
 import { bandForClass } from '../../lib/monetization';
-import { saveUserByokGeminiKey, loadUserSubscription } from '../../services/monetizationService';
+import {
+  saveUserByokGeminiKey,
+  loadUserSubscription,
+  checkAndConsumeAiQuota,
+} from '../../services/monetizationService';
 import { createDefaultUserSubscription } from '../../lib/monetization';
 
 /**
@@ -434,7 +438,7 @@ import { isQuotaExhaustionError } from '../../lib/quotaError';
 // Main component
 // ---------------------------------------------------------------------------
 export const AIStudyTools: React.FC = () => {
-  const { currentUser, syllabus, testAttempts, questions, childMirror, childDisplayName, setCurrentView } = useApp();
+  const { currentUser, institution, syllabus, testAttempts, questions, childMirror, childDisplayName, setCurrentView } = useApp();
   const { addFlashcard } = useStudy();
   const reduceMotion = useReducedMotion();
 
@@ -625,6 +629,24 @@ export const AIStudyTools: React.FC = () => {
     setAutoSavedCount(null);
     setAutoSavedDeck(null);
     try {
+      /**
+       * Spend the plan's AI-tools allowance, exactly like the chat assistant.
+       *
+       * These ten tools are a separate quota (`aiStudyToolsLimits`) from chat and
+       * used to run on the platform key with no accounting at all: the
+       * "3 tools/day free / 15 paid" the pricing page advertises never applied,
+       * and a student's own key was never used here either. Peek first, spend
+       * only after an answer arrives, so a failed run costs nothing.
+       */
+      const quota = checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, false);
+      if (!quota.allowed) {
+        setError(
+          quota.reason ||
+            'Aaj ke AI Study Tools ka quota poora ho gaya. Apni free AI key add karein, ya kal dobara try karein.',
+        );
+        setBusy(false);
+        return;
+      }
       const data = await runStudyTool({
         task: toolId,
         subject,
@@ -632,8 +654,9 @@ export const AIStudyTools: React.FC = () => {
         topic: topic.trim(),
         language,
         count: tool.countable ? count : undefined,
-      }, { signal: controller.signal });
+      }, { signal: controller.signal, byokKey: quota.byokKey });
       if (controller.signal.aborted || inFlightRef.current !== controller) return;
+      checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true);
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
@@ -1330,7 +1353,7 @@ export const AIStudyTools: React.FC = () => {
                             className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-300 hover:border-cyan-500/50 hover:text-cyan-300 transition-colors inline-flex items-center gap-1.5"
                           >
                             <ExternalLink className="w-3 h-3" />
-                            Watch: How to Get Google AI Studio API Key (FREE)
+                            Watch: how to get a free AI key (2 min)
                           </a>
                           <a
                             href="https://www.youtube.com/watch?v=YHFMrZD-_3g"
@@ -1662,7 +1685,7 @@ export const AIStudyTools: React.FC = () => {
                 <div className="rounded-xl border border-slate-700 bg-slate-950 p-4">
                   <div className="flex items-center gap-2 mb-3">
                     <KeyRound className="w-4 h-4 text-cyan-400" />
-                    <h5 className="text-sm font-bold text-slate-200">Add Your Gemini API Key</h5>
+                    <h5 className="text-sm font-bold text-slate-200">Add Your Own AI Key</h5>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => setShowInstructions(!showInstructions)}>
                     {showInstructions ? 'Hide' : 'How to get a free key?'}
@@ -1675,7 +1698,7 @@ export const AIStudyTools: React.FC = () => {
                       </li>
                       <li className="flex gap-2">
                         <span className="font-bold text-cyan-400">2.</span>
-                        Click <span className="font-semibold">Get API key</span> → <span className="font-semibold">Create key</span>.
+                        Click <span className="font-semibold">Create key</span> — a free key appears instantly.
                       </li>
                       <li className="flex gap-2">
                         <span className="font-bold text-cyan-400">3.</span>

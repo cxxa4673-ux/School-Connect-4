@@ -22,6 +22,7 @@ import {
   getPlanAnalytics,
   getPlatformEarningsSummary,
   getAllPlanAnalytics,
+  trackPlanRefund,
 } from '../../services/monetizationService';
 import { AdminMonetizationPanel } from './AdminMonetizationPanel';
 import { AI_BOOSTER_PLAN_ID, type PlanAnalyticsSummary, type PlatformEarningsSummary } from '../../lib/monetization';
@@ -350,9 +351,18 @@ const AllPlansSubTab: React.FC<{
 /* ─── Sub-Tab B: Payments ─────────────────────────────────────────────── */
 
 const PaymentsSubTab: React.FC = () => {
-  const [config] = useState(() => loadMonetizationConfig());
+  const [config, setConfig] = useState(() => loadMonetizationConfig());
   const [filter, setFilter] = useState<'all' | 'plan' | 'seat' | 'booster'>('all');
   const [search, setSearch] = useState('');
+  // Manual refund bookkeeping: plan passes are paid offline (the store dialog
+  // says so), so refunds also happen outside the app and someone has to record
+  // them. Without this the revenue figures only ever went up.
+  const [refundOpen, setRefundOpen] = useState(false);
+  const [refundPlanId, setRefundPlanId] = useState('');
+  const [refundAmount, setRefundAmount] = useState('');
+  const [refundNote, setRefundNote] = useState('');
+  const [refundNotice, setRefundNotice] = useState('');
+  const [refundError, setRefundError] = useState('');
 
   // Collect payments from all sources
   const payments = useMemo(() => {
@@ -378,6 +388,21 @@ const PaymentsSubTab: React.FC = () => {
           item: isBooster ? 'AI Booster pack' : entry.planId,
           amount: entry.revenueInr,
           status: 'paid',
+          date: entry.date,
+          source: isBooster ? 'booster' : 'plan',
+        });
+      }
+      // Refunds are listed as their own (negative) rows, so the running total
+      // in this tab matches the net figure in Earnings instead of ignoring
+      // money that was handed back.
+      if ((entry.refundsInr || 0) > 0) {
+        const isBooster = entry.planId === AI_BOOSTER_PLAN_ID;
+        all.push({
+          id: `refund_${entry.planId}_${entry.date}`,
+          user: '—',
+          item: isBooster ? 'AI Booster pack refund' : `${entry.planId} refund`,
+          amount: -(entry.refundsInr || 0),
+          status: 'refunded',
           date: entry.date,
           source: isBooster ? 'booster' : 'plan',
         });
@@ -433,6 +458,33 @@ const PaymentsSubTab: React.FC = () => {
     window.setTimeout(() => URL.revokeObjectURL(url), 0);
   };
 
+  const submitRefund = (event: React.FormEvent) => {
+    event.preventDefault();
+    setRefundNotice('');
+    setRefundError('');
+    const amount = Number(refundAmount);
+    if (!refundPlanId) {
+      setRefundError('Pick the plan the refund belongs to.');
+      return;
+    }
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setRefundError('Enter the amount actually refunded, in rupees.');
+      return;
+    }
+    if (refundNote.trim().length < 3) {
+      setRefundError('Add a short reason so the refund can be traced later.');
+      return;
+    }
+    trackPlanRefund(refundPlanId, Math.round(amount));
+    // Re-read the config so the table and tiles show the refund immediately.
+    setConfig(loadMonetizationConfig());
+    setRefundNotice(`Refund of ₹${Math.round(amount)} recorded for ${refundPlanId}. Revenue is now reported net of it.`);
+    setRefundAmount('');
+    setRefundNote('');
+    setRefundPlanId('');
+    setRefundOpen(false);
+  };
+
   return (
     <div className="space-y-4">
       {/* Summary bar */}
@@ -469,6 +521,58 @@ const PaymentsSubTab: React.FC = () => {
         />
       </div>
 
+      {/* Manual refund bookkeeping */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Recorded a refund?</p>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Plan passes are paid outside the app, so refunds are too. Record them here so Earnings shows net money.
+            </p>
+          </div>
+          <Button variant="secondary" size="sm" onClick={() => setRefundOpen((v) => !v)}>
+            {refundOpen ? 'Cancel' : 'Record refund'}
+          </Button>
+        </div>
+        {refundOpen && (
+          <form onSubmit={submitRefund} className="grid gap-2 md:grid-cols-[1fr_140px_1.4fr_auto]">
+            <select
+              value={refundPlanId}
+              onChange={(e) => setRefundPlanId(e.target.value)}
+              className={inputCls}
+              aria-label="Plan"
+            >
+              <option value="">Select plan…</option>
+              {config.independentPlans.map((plan) => (
+                <option key={plan.id} value={plan.id}>{plan.durationLabel || plan.id} — ₹{plan.priceInr}</option>
+              ))}
+              <option value={AI_BOOSTER_PLAN_ID}>AI Booster pack</option>
+            </select>
+            <input
+              type="number"
+              min={1}
+              inputMode="numeric"
+              placeholder="Amount ₹"
+              value={refundAmount}
+              onChange={(e) => setRefundAmount(e.target.value)}
+              className={inputCls}
+              aria-label="Refund amount in rupees"
+            />
+            <input
+              type="text"
+              placeholder="Reason (what was refunded and why)"
+              value={refundNote}
+              onChange={(e) => setRefundNote(e.target.value)}
+              className={inputCls}
+              aria-label="Refund reason"
+            />
+            <Button type="submit" size="sm">Save</Button>
+          </form>
+        )}
+        {refundError && <p className="text-xs font-medium text-rose-300">{refundError}</p>}
+        {refundNotice && <p className="text-xs font-medium text-emerald-300">{refundNotice}</p>}
+      </div>
+
       {/* Payment table */}
       <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
         <table className="w-full text-xs">
@@ -500,9 +604,17 @@ const PaymentsSubTab: React.FC = () => {
                   </td>
                   <td className="px-4 py-2.5 text-slate-200">{p.item}</td>
                   <td className="px-4 py-2.5 text-slate-400">{p.user}</td>
-                  <td className="px-4 py-2.5 text-right font-bold text-emerald-300">₹{p.amount}</td>
+                  <td className={`px-4 py-2.5 text-right font-bold ${p.amount < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>
+                    {p.amount < 0 ? `−₹${Math.abs(p.amount)}` : `₹${p.amount}`}
+                  </td>
                   <td className="px-4 py-2.5 text-center">
-                    <span className="inline-flex items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                        p.status === 'refunded'
+                          ? 'border-violet-400/20 bg-violet-400/10 text-violet-200'
+                          : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200'
+                      }`}
+                    >
                       {p.status}
                     </span>
                   </td>
@@ -661,8 +773,15 @@ const EarningsSubTab: React.FC = () => {
       <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 to-emerald-900/10 p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Total Platform Earnings</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Net Platform Earnings</p>
             <p className="text-4xl font-extrabold text-white mt-1">₹{summary.totalRevenueInr}</p>
+            {/* Gross and refunds are shown next to the net figure so an admin can
+                reconcile the total instead of trusting one number: the tile used
+                to show gross collected and call it earnings. */}
+            <p className="mt-1 text-xs text-slate-300">
+              Collected ₹{summary.grossRevenueInr}
+              {summary.refundsInr > 0 ? ` − ₹${summary.refundsInr} refunded` : ' · no refunds'}
+            </p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => setRefreshKey(k => k + 1)}>
             <Clock className="w-3.5 h-3.5" /> Refresh

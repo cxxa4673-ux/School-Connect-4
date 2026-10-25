@@ -156,6 +156,12 @@ export interface StudyRequest {
    * clamps it, so a client cannot ask for an unbounded request.
    */
   deadlineMs?: number;
+  /**
+   * A key the caller brought (own BYOK / community / campus), validated by the
+   * route. It answers this one study-tool call instead of the platform's Gemini
+   * key — the same contract `/api/ai/chat` uses. Never stored, never logged.
+   */
+  geminiKeyOverride?: string;
 }
 
 export interface StudyQuizQuestion {
@@ -469,6 +475,8 @@ export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
 
   const attempt = (prompt: string) =>
     generateWithFallback({
+      // The caller's key (when the quota engine picked one) answers this call.
+      geminiKeyOverride: req.geminiKeyOverride,
       system,
       prompt,
       json: wantJson,

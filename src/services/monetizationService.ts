@@ -1,5 +1,6 @@
 import {
   AI_BOOSTER_PLAN_ID,
+  FREE_USAGE_PLAN_ID,
   DEFAULT_MONETIZATION_CONFIG,
   createDefaultUserSubscription,
   ensureInstitutionLicense,
@@ -885,6 +886,14 @@ export function checkAndConsumeAiQuota(
       sub.dailyUsage[kind] = dailyUsed + 1;
       sub.monthlyUsage[kind] = monthlyUsed + 1;
       saveUserSubscription(sub);
+      // This is the Free→Paid denominator: a learner without a pass actually
+      // used a paid feature. Recorded once per account per day (`todayStr()`
+      // bucket in the analytics row, plus this per-user marker) so a chatty
+      // user does not turn one engaged free user into fifty "starts" and push
+      // the conversion rate toward zero.
+      if (!eff.hasFullProAccess && !eff.schoolActiveAndLicensed) {
+        markFreeUsageStarted(user.id);
+      }
     }
     return {
       allowed: true,
@@ -1038,6 +1047,30 @@ export function recordInstitutionSeatPayment(
 
 /* ── Plan & Payment Analytics ───────────────────────────────────────── */
 
+/**
+ * Record "this free account started using paid features today", at most once
+ * per account per day. The analytics row itself is per-plan-per-day, so the
+ * extra marker is what keeps one busy learner from counting as many.
+ */
+function markFreeUsageStarted(userId: string): void {
+  if (typeof window === 'undefined') return;
+  const id = String(userId || '').trim();
+  if (!id) return;
+  const key = `sc_free_usage_marked_${id}`;
+  const today = todayStr();
+  try {
+    if (window.localStorage.getItem(key) === today) return;
+    window.localStorage.setItem(key, today);
+  } catch {
+    /* storage full / private mode — better to record than to lose the event */
+  }
+  try {
+    trackFreeUserStarted(FREE_USAGE_PLAN_ID);
+  } catch {
+    /* analytics must never block the feature the learner asked for */
+  }
+}
+
 const PLAN_ANALYTICS_STORAGE = 'sc_plan_analytics_v1';
 
 function todayStr(): string {
@@ -1146,6 +1179,15 @@ export function trackPlanRefund(planId: string, amountInr: number): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  // Purchases and upgrades were mirrored to the server, refunds were not — so
+  // the platform dashboard showed every refund as money still in the bank.
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'refund', planId, amountInr }),
+    }).catch(() => { /* analytics sync failure should not break the refund */ });
+  }
 }
 
 /**
@@ -1233,6 +1275,13 @@ export function trackPlanView(planId: string): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventType: 'free_user_seen', planId }),
+    }).catch(() => { /* analytics sync failure should not break the page */ });
+  }
 }
 
 /**
@@ -1241,17 +1290,24 @@ export function trackPlanView(planId: string): void {
 export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
   const entries = getPlanAnalyticsEntries();
   // A subscription summary ("All Plans") counts plans, not one-off top-ups:
-  // booster packs have their own line in the Earnings tab.
+  // booster packs have their own line in the Earnings tab, and the free-tier
+  // row is a funnel measurement (it has no purchases or revenue at all).
   const filtered = planId
     ? entries.filter((e) => e.planId === planId)
-    : entries.filter((e) => e.planId !== AI_BOOSTER_PLAN_ID);
+    : entries.filter((e) => e.planId !== AI_BOOSTER_PLAN_ID && e.planId !== FREE_USAGE_PLAN_ID);
+  /**
+   * Top-of-funnel numbers are read from EVERY row (including the reserved
+   * free-tier one): "how many free users started using the product" is not a
+   * property of any single plan.
+   */
+  const funnel = planId ? filtered : entries;
 
   const totalPurchases = filtered.reduce((sum, e) => sum + e.purchases, 0);
   const totalRevenueInr = filtered.reduce((sum, e) => sum + e.revenueInr, 0);
   const totalRefundsInr = filtered.reduce((sum, e) => sum + e.refundsInr, 0);
   const freeToPaidUpgrades = filtered.reduce((sum, e) => sum + e.upgradesFromFree, 0);
-  const totalFreeStarted = filtered.reduce((sum, e) => sum + e.freeUsersStarted, 0);
-  const totalFreeSeen = filtered.reduce((sum, e) => sum + e.freeUsersSeen, 0);
+  const totalFreeStarted = funnel.reduce((sum, e) => sum + e.freeUsersStarted, 0);
+  const totalFreeSeen = funnel.reduce((sum, e) => sum + e.freeUsersSeen, 0);
 
   const freeConversionRate =
     totalFreeStarted > 0 ? Math.round((freeToPaidUpgrades / totalFreeStarted) * 100) : 0;
@@ -1367,7 +1423,15 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
     }
   } catch { /* ignore */ }
 
-  const totalRevenueInr = planRevenueInr + storeRevenueInr + seatRevenueInr + boosterRevenueInr;
+  const grossRevenueInr = planRevenueInr + storeRevenueInr + seatRevenueInr + boosterRevenueInr;
+
+  /**
+   * Refunds are money that came in and then went back out. The tab used to show
+   * gross only, so a fully refunded pass still looked like profit. Both numbers
+   * are exposed: gross is what was collected, net is what the platform kept.
+   */
+  const refundsInr = planEntries.reduce((sum, e) => sum + (e.refundsInr || 0), 0);
+  const totalRevenueInr = Math.max(0, grossRevenueInr - refundsInr);
 
   // Top plans by revenue
   const planTotals: Record<string, { revenueInr: number; purchases: number }> = {};
@@ -1396,6 +1460,8 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
 
   return {
     totalRevenueInr,
+    grossRevenueInr,
+    refundsInr,
     planRevenueInr,
     storeRevenueInr,
     seatRevenueInr,

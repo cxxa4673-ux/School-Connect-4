@@ -1100,12 +1100,19 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     const studyLanguage: StudyLanguage =
       language === 'english' || language === 'hindi' ? language : 'hinglish';
 
+    // BYOK / community / campus key: the client's quota engine picks one for
+    // this run and the tool spends it instead of the platform key. Same shape
+    // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
+    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
+    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+
     const result = await runFreeaiStudy({
       task,
       subject: subject || undefined,
       level: level || undefined,
       topic,
       language: studyLanguage,
+      geminiKeyOverride: byokKey,
       count: clampInt(req.body?.count, 3, 15, 5),
       deadlineMs,
     });

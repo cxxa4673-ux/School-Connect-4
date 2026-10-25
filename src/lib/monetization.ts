@@ -263,6 +263,17 @@ export interface CommunityKeyEntry {
  */
 export const AI_BOOSTER_PLAN_ID = 'ai-booster';
 
+/**
+ * Reserved analytics id for "a free user actually used a paid-plan feature".
+ *
+ * This is the denominator of the Free→Paid funnel: `freeConversionRate` is
+ * upgrades ÷ free users who started, and `trackFreeUserStarted()` existed with
+ * no call site, so the rate was always 0 % and read as "nobody converts" rather
+ * than "nobody measured". It carries no money, so it is kept out of plan revenue
+ * and out of the plan leaderboard, and never becomes a purchasable plan.
+ */
+export const FREE_USAGE_PLAN_ID = 'free-tier';
+
 /** Daily analytics record for a plan (purchases, revenue, free usage). */
 export interface PlanAnalyticsEntry {
   planId: string;
@@ -293,7 +304,12 @@ export interface PlanAnalyticsSummary {
 
 /** Platform earnings summary across all sources. */
 export interface PlatformEarningsSummary {
+  /** What the platform actually kept: gross collected minus refunds. */
   totalRevenueInr: number;
+  /** Everything collected before refunds. */
+  grossRevenueInr: number;
+  /** Money refunded to customers (plan passes; store refunds live in commerce). */
+  refundsInr: number;
   planRevenueInr: number;
   storeRevenueInr: number;
   seatRevenueInr: number;
