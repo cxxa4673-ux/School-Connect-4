@@ -1,6 +1,7 @@
 import express, { Request, Response, NextFunction } from 'express';
 import crypto from 'crypto';
 import type { PlatformMonetizationConfig } from '../lib/monetization';
+import { createPlanLedger, type PlanLedger } from './planLedger';
 
 /**
  * Plan / booster checkout — the money half of "Unlock for ₹X".
@@ -40,6 +41,13 @@ export interface PlanPaymentDeps {
   kv?: () => { get(key: string): Promise<string | null>; set(key: string, value: string, ttlMs: number): Promise<void> };
   /** Injectable clock (tests). */
   now?: () => number;
+  /**
+   * Durable record of what was sold (`plan_payments`) and what happened
+   * (`plan_analytics_events`). Best-effort: a ledger write can never fail a
+   * payment the gateway has already captured, and with no service key it simply
+   * answers `unavailable`. Injectable so tests can assert what was written.
+   */
+  ledger?: PlanLedger;
 }
 
 type RazorpayCredentials = { keyId: string; keySecret: string };
@@ -105,6 +113,44 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
   const router = express.Router();
   const { requireAuth, limiter, env } = deps;
   const httpFetch: typeof fetch = deps.fetchImpl || fetch;
+  const ledger: PlanLedger = deps.ledger || createPlanLedger({ env });
+
+  const ledgerPaymentId = (gateway: string, reference: string): string =>
+    `scpay_${gateway}_${crypto.createHash('sha1').update(reference).digest('hex').slice(0, 20)}`;
+
+  /**
+   * One payment, one analytics event — both keyed off the gateway reference, so
+   * a retried verify (or a duplicated webhook) cannot add a second sale.
+   */
+  const recordPaidPurchase = async (input: {
+    userId: string;
+    planId: string;
+    kind: PlanPurchaseKind;
+    amountPaise: number;
+    gateway: 'razorpay' | 'upi';
+    providerOrderId: string;
+    providerPaymentId?: string | null;
+  }): Promise<void> => {
+    await ledger.recordPayment({
+      id: ledgerPaymentId(input.gateway, input.providerOrderId),
+      userId: input.userId,
+      planId: input.planId,
+      kind: input.kind,
+      amountPaise: input.amountPaise,
+      gateway: input.gateway,
+      providerOrderId: input.providerOrderId,
+      providerPaymentId: input.providerPaymentId || null,
+      status: 'paid',
+    });
+    await ledger.recordEvent({
+      id: `pay_${input.gateway}_${input.providerPaymentId || input.providerOrderId}`,
+      eventType: 'purchase',
+      planId: input.planId,
+      userId: input.userId,
+      amountPaise: input.amountPaise,
+      source: 'payment_route',
+    });
+  };
 
   const readPurchase = async (
     body: Record<string, unknown>,
@@ -162,6 +208,23 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
           ok: false,
           error: 'gateway_error',
           message: String((data.error as { description?: string })?.description || 'Razorpay order could not be created.'),
+        });
+      }
+      const callerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+      // An abandoned checkout is money that did NOT arrive — but it is also the
+      // denominator every conversion rate needs, so the attempt is recorded as
+      // `created` and the capture later UPDATES this same row (unique on
+      // gateway + order id) instead of adding a second one.
+      if (callerId && data.id) {
+        await ledger.recordPayment({
+          id: ledgerPaymentId('razorpay', String(data.id)),
+          userId: callerId,
+          planId: parsed.purchase.planId,
+          kind: parsed.kind,
+          amountPaise: Number(data.amount) || parsed.purchase.amountPaise,
+          gateway: 'razorpay',
+          providerOrderId: String(data.id),
+          status: 'created',
         });
       }
       return res.json({
@@ -271,6 +334,19 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
       });
     }
 
+    const buyerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+    if (buyerId) {
+      await recordPaidPurchase({
+        userId: buyerId,
+        planId: parsed.purchase.planId,
+        kind: parsed.kind,
+        amountPaise: Number(captured.amount) || parsed.purchase.amountPaise,
+        gateway: 'razorpay',
+        providerOrderId: gatewayOrderId,
+        providerPaymentId: paymentId,
+      });
+    }
+
     return res.json({
       ok: true,
       gateway: 'razorpay',
@@ -298,24 +374,30 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
   const ORDER_TTL_MS = 48 * 60 * 60 * 1000;
   const orderKey = (ref: string) => `plan:upi:${ref}`;
   const now = deps.now || (() => Date.now());
-  const store = deps.kv || (() => {
-    // Single-instance fallback so the feature works without wiring anything.
-    const map = new Map<string, { value: string; expiresAt: number }>();
-    return {
-      async get(key: string) {
-        const hit = map.get(key);
-        if (!hit) return null;
-        if (hit.expiresAt <= Date.now()) {
-          map.delete(key);
-          return null;
-        }
-        return hit.value;
-      },
-      async set(key: string, value: string, ttlMs: number) {
-        map.set(key, { value, expiresAt: Date.now() + ttlMs });
-      },
-    };
-  });
+  /**
+   * Single-instance fallback so the feature works without wiring anything.
+   *
+   * The backing map lives OUTSIDE the accessor: it used to be created inside
+   * it, so every `store()` call handed back a brand-new empty map. A UPI intent
+   * wrote its order into one map and the webhook read a different, empty one —
+   * `no_matching_order` for a reference the server had just created, which in
+   * production only stayed hidden because `server.ts` always injects `kv`.
+   */
+  const fallbackOrders = new Map<string, { value: string; expiresAt: number }>();
+  const store = deps.kv || (() => ({
+    async get(key: string) {
+      const hit = fallbackOrders.get(key);
+      if (!hit) return null;
+      if (hit.expiresAt <= Date.now()) {
+        fallbackOrders.delete(key);
+        return null;
+      }
+      return hit.value;
+    },
+    async set(key: string, value: string, ttlMs: number) {
+      fallbackOrders.set(key, { value, expiresAt: Date.now() + ttlMs });
+    },
+  }));
 
   interface UpiPlanOrder {
     ref: string;
@@ -374,6 +456,18 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
     } catch {
       return res.status(503).json({ ok: false, error: 'store_unavailable' });
     }
+    // The SCP reference IS the order id for a UPI transfer (the money carries
+    // no other identifier), so it is what the paid row is keyed on later.
+    await ledger.recordPayment({
+      id: ledgerPaymentId('upi', ref),
+      userId: callerId,
+      planId: order.planId,
+      kind: order.kind,
+      amountPaise: order.amountPaise,
+      gateway: 'upi',
+      providerOrderId: ref,
+      status: 'created',
+    });
 
     return res.json({
       ok: true,
@@ -464,6 +558,22 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
     } catch {
       return res.status(503).json({ ok: false, error: 'store_unavailable' });
     }
+    // The webhook is the ONLY proof a UPI transfer arrived, so this is where the
+    // sale becomes a ledger row. The UTR (when the automation app sends one) is
+    // the provider payment id, which also de-duplicates a replayed notification
+    // that arrives under a slightly different ref.
+    const utr = String(body.utr || body.providerPaymentId || '')
+      .replace(/[^A-Za-z0-9]/g, '')
+      .slice(0, 60);
+    await recordPaidPurchase({
+      userId: order.userId,
+      planId: order.planId,
+      kind: order.kind,
+      amountPaise: order.amountPaise,
+      gateway: 'upi',
+      providerOrderId: ref,
+      providerPaymentId: utr || null,
+    });
     return res.json({ ok: true, ref, status: 'paid', planId: order.planId, kind: order.kind });
   });
 

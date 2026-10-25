@@ -75,6 +75,7 @@ import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { createPaymentRouter } from './src/server/paymentRoutes';
 import { createPlanPaymentRouter } from './src/server/planPaymentRoutes';
+import { createPlanLedger } from './src/server/planLedger';
 import { screenUpload } from './src/lib/uploadGuard';
 import { fetchNcertPdf } from './src/server/ncertProxy';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
@@ -220,6 +221,15 @@ const SOURCE_DOWNLOAD_ENABLED =
 // general AI chat is served by free.ai, and the /api/freeai/* proxies (tts,
 // image, translate) are enabled. The key lives ONLY on the server (env var);
 // it is never sent to the browser.
+/**
+ * The durable half of plan money: `plan_payments` (a ledger row per order, so a
+ * cleared cache cannot erase a sale) and `plan_analytics_events` (one row per
+ * event instead of a mutable counter). Both live behind the service role, so the
+ * browser can neither write nor forge them; with no key configured the ledger
+ * answers `unavailable` and every caller falls back to the local copy.
+ */
+const planLedger = createPlanLedger({ env: envValue });
+
 const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
 /**
  * Response body for "the AI provider is not wired up on this server".
@@ -6706,6 +6716,10 @@ app.use(
     limiter: storePayLimiter,
     env: envValue,
     loadConfig: loadMonetizationConfigForPayment,
+    // The durable half of a plan sale: `plan_payments` + `plan_analytics_events`
+    // (migration 20261025120000). Best-effort — an unconfigured or unreachable
+    // database leaves the checkout working exactly as before.
+    ledger: planLedger,
     // Direct-UPI plan orders must survive a reload and be readable by the
     // webhook, so they live in the shared store (Redis when configured). The
     // accessor is used lazily because `kvStore` is created further down.
@@ -6831,6 +6845,26 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
     // Bounded memory: only the most recent ids matter (a retry arrives within
     // seconds or minutes, not weeks), and an unbounded list would grow in KV
     // forever.
+    /**
+     * From here on the event is also a ROW, not just a counter.
+     *
+     * The KV blob stays (it is what an installation without Supabase can
+     * serve), but the durable copy is `plan_analytics_events`: one row per
+     * event, idempotent by its own id, readable by a second instance, and not
+     * bounded by a 500-id window. `stored` tells the caller which of the two
+     * actually happened.
+     */
+    const ledgerEventId =
+      eventId ||
+      `evt_${today.replace(/-/g, '')}_${crypto.createHash('sha1').update(`${planId}|${eventType}|${amountInr}|${callerId}|${Date.now()}|${Math.random()}`).digest('hex').slice(0, 16)}`;
+    const ledgerOutcome = await planLedger.recordEvent({
+      id: ledgerEventId,
+      eventType: eventType as Parameters<typeof planLedger.recordEvent>[0]['eventType'],
+      planId,
+      userId: callerId,
+      amountPaise: Math.round(amountInr * 100),
+      source: 'client',
+    });
     const nextEventIds = eventId ? [...seenEventIds, eventId].slice(-500) : seenEventIds;
     const nextConfig: PlatformMonetizationConfig = {
       ...currentConfig,
@@ -6840,14 +6874,41 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
       updatedAt: new Date().toISOString(),
     };
     await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
-    return res.json({ ok: true });
+    return res.json({ ok: true, stored: ledgerOutcome === 'written' || ledgerOutcome === 'duplicate' ? 'ledger' : 'kv' });
   } catch (err: unknown) {
     console.error('[plan-analytics] error:', (err as Error)?.message);
     return res.status(500).json({ ok: false, error: 'Failed to record analytics event.' });
   }
 });
 
-/** GET /api/platform-admin/monetization/analytics — platform admin reads aggregated analytics from server KV. */
+/**
+ * GET /api/platform-admin/monetization/plan-payments — the payment LEDGER.
+ *
+ * The payments tab used to be able to show only what the browser itself had
+ * recorded (`sc_plan_payment_history_v1`), i.e. one device's receipts. This is
+ * the durable, server-written list: every checkout attempt with its final
+ * status, so "what was actually sold" is answerable from any machine.
+ */
+app.get('/api/platform-admin/monetization/plan-payments', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { email } = sessionUser(req);
+    if (!isPlatformAdminEmail(email)) {
+      return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+    }
+    const rows = await planLedger.recentPayments(Number(req.query.limit) || 200);
+    if (rows === null) {
+      // No service key / unreachable database: say so, do not invent an empty
+      // ledger that reads as "nothing was ever sold".
+      return res.json({ ok: false, code: 'LEDGER_UNAVAILABLE', payments: [], message: 'The payment ledger is not available right now.' });
+    }
+    return res.json({ ok: true, payments: rows, count: rows.length });
+  } catch (err: unknown) {
+    console.error('[platform-admin/plan-payments] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to load the payment ledger.' });
+  }
+});
+
+/** GET /api/platform-admin/monetization/analytics — platform admin reads aggregated analytics (event table first). */
 app.get('/api/platform-admin/monetization/analytics', requireAppAuth, async (req: Request, res: Response) => {
   try {
     const { email } = sessionUser(req);
@@ -6856,7 +6917,20 @@ app.get('/api/platform-admin/monetization/analytics', requireAppAuth, async (req
     }
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const config: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
-    return res.json({ ok: true, analytics: config.planAnalytics || [], earnings: getPlatformEarningsFromKV(config) });
+    /**
+     * The event table wins whenever it exists, because it is the only copy that
+     * is per-event and therefore cannot drift: the KV array is a running total
+     * that a second instance never sees and a 500-id window eventually forgets.
+     * `source` is returned so the panel can say which copy it is showing
+     * instead of silently mixing two numbers.
+     */
+    const ledgerDays = await planLedger.analyticsDaily(400);
+    return res.json({
+      ok: true,
+      analytics: ledgerDays ?? config.planAnalytics ?? [],
+      earnings: getPlatformEarningsFromKV(config),
+      source: ledgerDays ? 'ledger' : 'kv',
+    });
   } catch (err: unknown) {
     console.error('[platform-admin/analytics] error:', (err as Error)?.message);
     return res.status(500).json({ ok: false, error: 'Failed to load analytics.' });

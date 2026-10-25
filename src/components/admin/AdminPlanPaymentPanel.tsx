@@ -354,6 +354,45 @@ const PaymentsSubTab: React.FC = () => {
   const [config, setConfig] = useState(() => loadMonetizationConfig());
   const [filter, setFilter] = useState<'all' | 'plan' | 'seat' | 'booster'>('all');
   const [search, setSearch] = useState('');
+  /**
+   * The server's payment ledger (`plan_payments`, written by the checkout routes).
+   *
+   * Every row below used to be reconstructed here — one synthetic line per
+   * plan per day from the analytics counters — so this tab could only ever show
+   * what THIS browser had counted. The ledger is the durable copy: each
+   * checkout attempt with its true status, readable from any machine. When it
+   * is reachable it replaces the synthetic lines (not both, or every sale would
+   * be listed twice); when it is not, the tab says which copy it is showing.
+   */
+  const [ledgerRows, setLedgerRows] = useState<Array<{
+    id: string;
+    user_id?: string;
+    plan_id?: string;
+    kind?: string;
+    amount_paise?: number;
+    gateway?: string;
+    provider_order_id?: string;
+    provider_payment_id?: string;
+    status?: string;
+    created_at?: string;
+  }> | null>(null);
+  const [ledgerUnavailable, setLedgerUnavailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/platform-admin/monetization/plan-payments?limit=200')
+      .then(async (res) => ({ ok: res.ok, body: (await res.json().catch(() => null)) as Record<string, unknown> | null }))
+      .then(({ ok, body }) => {
+        if (!active) return;
+        if (ok && body?.ok === true && Array.isArray(body.payments)) {
+          setLedgerRows(body.payments as never[]);
+        } else {
+          setLedgerUnavailable(true);
+        }
+      })
+      .catch(() => { if (active) setLedgerUnavailable(true); });
+    return () => { active = false; };
+  }, []);
   // Manual refund bookkeeping: plan passes are paid offline (the store dialog
   // says so), so refunds also happen outside the app and someone has to record
   // them. Without this the revenue figures only ever went up.
@@ -376,10 +415,33 @@ const PaymentsSubTab: React.FC = () => {
       source: string;
     }> = [];
 
-    // Plan purchases from analytics. A booster pack is a one-off top-up, so it
-    // gets its own source — the "Booster" filter chip existed but nothing ever
-    // produced a row for it, and packs were being listed as plan sales.
-    for (const entry of config.planAnalytics || []) {
+    // Durable rows first: one line per checkout attempt, with the gateway and
+    // its reference, straight from the server.
+    for (const row of ledgerRows || []) {
+      const planId = String(row.plan_id || '');
+      const isBooster = planId === AI_BOOSTER_PLAN_ID || row.kind === 'booster';
+      const status = String(row.status || 'created');
+      all.push({
+        id: String(row.id || `${planId}_${row.created_at || ''}`),
+        user: String(row.user_id || '—').slice(0, 12),
+        item:
+          `${isBooster ? 'AI Booster pack' : planId}` +
+          (row.gateway ? ` · ${String(row.gateway)}` : '') +
+          (row.provider_payment_id ? ` · ${String(row.provider_payment_id).slice(0, 18)}` : ''),
+        // An unpaid attempt is not revenue: only `paid` counts, and a refunded
+        // row is money that came back.
+        amount: Number(row.amount_paise || 0) / 100,
+        status,
+        date: String(row.created_at || '').slice(0, 10),
+        source: isBooster ? 'booster' : 'plan',
+      });
+    }
+
+    // Plan purchases from analytics ONLY when the ledger is not readable. A
+    // booster pack is a one-off top-up, so it gets its own source — the
+    // "Booster" filter chip existed but nothing ever produced a row for it, and
+    // packs were being listed as plan sales.
+    for (const entry of ledgerRows && ledgerRows.length ? [] : config.planAnalytics || []) {
       if (entry.purchases > 0) {
         const isBooster = entry.planId === AI_BOOSTER_PLAN_ID;
         all.push({
@@ -427,7 +489,7 @@ const PaymentsSubTab: React.FC = () => {
 
     // Sort by date descending
     return all.sort((a, b) => b.date.localeCompare(a.date));
-  }, [config]);
+  }, [config, ledgerRows]);
 
   const filtered = payments.filter((p) => {
     if (filter !== 'all' && p.source !== filter) return false;
@@ -435,7 +497,16 @@ const PaymentsSubTab: React.FC = () => {
     return true;
   });
 
-  const totalAmount = filtered.reduce((sum, p) => sum + p.amount, 0);
+  /**
+   * Net, not gross: a `created` attempt never charged anyone and a `refunded`
+   * row is money that went back. Counting the attempt as revenue is how a
+   * dashboard ends up richer than the bank account.
+   */
+  const totalAmount = filtered.reduce(
+    (sum, p) =>
+      p.status === 'paid' ? sum + p.amount : p.status === 'refunded' ? sum - Math.abs(p.amount) : sum,
+    0,
+  );
 
   const exportCsv = () => {
     // RFC 4180 quoting: an institution or plan name with a comma, quote or
@@ -572,6 +643,14 @@ const PaymentsSubTab: React.FC = () => {
         {refundError && <p className="text-xs font-medium text-rose-300">{refundError}</p>}
         {refundNotice && <p className="text-xs font-medium text-emerald-300">{refundNotice}</p>}
       </div>
+
+      <p className="text-xs text-slate-500">
+        {ledgerRows && ledgerRows.length
+          ? 'Every row is a checkout recorded on the server (payment ledger) — plan, gateway and reference included.'
+          : ledgerUnavailable
+            ? 'The server payment ledger is not reachable right now, so these rows are this browser\u2019s own records.'
+            : 'These rows are built from this browser\u2019s records; the server ledger has no entries yet.'}
+      </p>
 
       {/* Payment table */}
       <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
