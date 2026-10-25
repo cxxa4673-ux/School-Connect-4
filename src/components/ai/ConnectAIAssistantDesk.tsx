@@ -225,6 +225,18 @@ export const ConnectAIAssistant: React.FC = () => {
     setIsSearchOpen(false);
   };
 
+  // Reopening the panel is a new session, including its composer and filters.
+  // The context resets the transcript synchronously (also for quick prompts).
+  useEffect(() => {
+    if (!isAIAssistantOpen) return;
+    setInputMessage('');
+    setAttachedImage(null);
+    setSearchQuery('');
+    setIsSearchOpen(false);
+    setIsFullChatView(false);
+    setConfirmClear(false);
+  }, [isAIAssistantOpen, currentUser.id]);
+
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);

@@ -1,3 +1,4 @@
+import { AI_HISTORY_SWEEP_MS, expireStoredStudyHistory, isRecentAiHistory, pruneAiThreads } from '../lib/aiHistoryRetention';
 import {
   clearDemoSession,
   planRealProfileAdoption,
@@ -2288,7 +2289,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [isProfileModalOpen, setIsProfileModalOpen] = useState(false);
   const [isRoleSheetOpen, setIsRoleSheetOpen] = useState(false);
-  const [isAIAssistantOpen, setIsAIAssistantOpen] = useState(false);
+  const [isAIAssistantOpen, setAiAssistantOpenState] = useState(false);
+  const aiPanelOpenRef = useRef(false);
+  const aiGenerationRef = useRef(0);
   // Onboarding flag — true right after a fresh Google sign-in.
   const [needsOnboarding, setNeedsOnboarding] = useState(false);
   // Used by the AI assistant to show a "working..." state while it fetches a
@@ -2323,17 +2326,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     image: m.image && m.image.data && !String(m.image.data).startsWith('blob:') ? m.image : undefined,
   });
 
-  // Conversation history used to be pure component state: closing the drawer was
-  // fine, but a refresh wiped everything. It is now persisted per user (never
-  // across accounts) with blob object-URLs dropped, since those die with the tab.
-  const [aiMessages, setAiMessages] = useState<AIChatMessage[]>(() => {
-    const saved = loadLocal<AIChatMessage[]>(aiHistoryKey, []);
-    const restored = (Array.isArray(saved) ? saved : [])
-      .filter((m) => m && typeof m.text === 'string' && (m.sender === 'user' || m.sender === 'ai'))
-      .slice(-60)
-      .map(dropDeadImages);
-    return [makeAiGreeting(), ...restored];
-  });
+  // Never restore a previous session as the active conversation.
+  const [aiMessages, setAiMessages] = useState<AIChatMessage[]>(() => [makeAiGreeting()]);
+  const aiMessagesRef = useRef<AIChatMessage[]>(aiMessages);
+  const aiOwnerRef = useRef(currentUser.id);
+  const [aiLoadedOwner, setAiLoadedOwner] = useState(currentUser.id);
+  const readAiArchive = (): AIChatThread[] => {
+    const saved = loadLocal<AIChatThread[]>(aiChatHistoryKey, []);
+    const active = loadLocal<AIChatMessage[]>(aiHistoryKey, []);
+    const turns = (Array.isArray(active) ? active : []).filter(
+      (m) => m && typeof m.text === 'string' && (m.sender === 'user' || m.sender === 'ai') && isRecentAiHistory(m.createdAt),
+    ).slice(-60).map(dropDeadImages);
+    const archived: AIChatThread[] = turns.length ? [{
+      id: uniqueLocalId('aithread'),
+      title: (turns.find((m) => m.sender === 'user') || turns[0]).text.trim().slice(0, 60) || 'Chat',
+      messages: turns,
+      createdAt: turns[0].createdAt!,
+      updatedAt: turns[turns.length - 1].createdAt!,
+    }] : [];
+    return pruneAiThreads([...archived, ...(Array.isArray(saved) ? saved : [])])
+      .filter((t) => typeof t.id === 'string' && Array.isArray(t.messages))
+      .map((t) => ({ ...t, messages: t.messages.filter((m) => m && typeof m.text === 'string').map((m) => dropDeadImages({ ...m, createdAt: m.createdAt ?? t.createdAt })) }))
+      .slice(0, AI_CHAT_HISTORY_LIMIT);
+  };
   // The greeting names the target exam; after a navbar/profile exam switch it
   // must say the new one, not the exam it was built for at boot.
   useEffect(() => {
@@ -2355,34 +2370,65 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // soon as the assistant panel was reopened because nothing persisted the cut
   // point). `startNewAiChat` below moves the current thread here and opens a
   // genuinely empty one; this list is what "chat history" means now.
-  const [aiChatHistory, setAiChatHistory] = useState<AIChatThread[]>(() => {
-    const saved = loadLocal<AIChatThread[]>(aiChatHistoryKey, []);
-    return (Array.isArray(saved) ? saved : [])
-      .filter((t) => t && typeof t.id === 'string' && Array.isArray(t.messages))
-      .map((t) => ({ ...t, messages: t.messages.map(dropDeadImages) }))
-      .slice(0, AI_CHAT_HISTORY_LIMIT);
-  });
+  const [aiChatHistory, setAiChatHistory] = useState<AIChatThread[]>(readAiArchive);
+
+  // On account switches, load only the new owner's archive before persisting.
+  useEffect(() => {
+    if (aiOwnerRef.current === currentUser.id) return;
+    aiOwnerRef.current = currentUser.id;
+    aiGenerationRef.current += 1;
+    const archive = readAiArchive();
+    aiMessagesRef.current = [makeAiGreeting()];
+    setAiMessages(aiMessagesRef.current);
+    setAiChatHistory(archive);
+    saveLocal(aiHistoryKey, []);
+    saveLocal(aiChatHistoryKey, archive);
+    aiPanelOpenRef.current = false;
+    setAiAssistantOpenState(false);
+    setAiLoadedOwner(currentUser.id);
+  }, [currentUser.id]);
 
   useEffect(() => {
-    if (aiMessages.length <= 1) {
-      saveLocal(aiHistoryKey, []);
-      return;
+    if (aiLoadedOwner !== currentUser.id) return;
+    saveLocal(aiHistoryKey, aiMessages.slice(1).slice(-60).map(dropDeadImages));
+  }, [aiMessages, aiHistoryKey, aiLoadedOwner]);
+
+  useEffect(() => {
+    if (aiLoadedOwner === currentUser.id) {
+      saveLocal(aiChatHistoryKey, pruneAiThreads(aiChatHistory));
     }
-    saveLocal(
-      aiHistoryKey,
-      aiMessages
-        .slice(1)
-        .slice(-60)
-        .map(dropDeadImages)
-    );
-  }, [aiMessages, aiHistoryKey]);
+  }, [aiChatHistory, aiChatHistoryKey, aiLoadedOwner]);
 
   useEffect(() => {
-    saveLocal(aiChatHistoryKey, aiChatHistory);
-  }, [aiChatHistory, aiChatHistoryKey]);
+    if (aiLoadedOwner !== currentUser.id) return;
+    const sweep = () => {
+      const turns = aiMessagesRef.current.slice(1);
+      if (turns.length && !isRecentAiHistory(turns[0].createdAt)) {
+        aiGenerationRef.current += 1;
+        aiMessagesRef.current = [makeAiGreeting()];
+        setAiMessages(aiMessagesRef.current);
+        saveLocal(aiHistoryKey, []);
+      }
+      setAiChatHistory((prev) => {
+        const next = pruneAiThreads(prev);
+        saveLocal(aiChatHistoryKey, next);
+        return next.length === prev.length ? prev : next;
+      });
+      expireStoredStudyHistory(currentUser.id);
+    };
+    sweep();
+    const timer = window.setInterval(sweep, AI_HISTORY_SWEEP_MS);
+    window.addEventListener('focus', sweep);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', sweep);
+    };
+  }, [currentUser.id, aiLoadedOwner]);
 
   const clearAiChat = () => {
-    setAiMessages([makeAiGreeting()]);
+    aiGenerationRef.current += 1;
+    aiMessagesRef.current = [makeAiGreeting()];
+    setAiMessages(aiMessagesRef.current);
     saveLocal(aiHistoryKey, []);
     // "Clear" is the destructive one (two-step confirm in the UI) — it wipes the
     // archived shelf too, unlike `startNewAiChat` which only ever adds to it.
@@ -2392,7 +2438,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   /** Builds an archive entry from the conversation open right now, or null if it has no real turns yet. */
   const archiveActiveThreadIfAny = (): AIChatThread | null => {
-    const realTurns = aiMessages.slice(1); // drop the rebuilt-every-boot greeting
+    const realTurns = aiMessagesRef.current.slice(1); // drop the rebuilt-every-boot greeting
     if (realTurns.length === 0) return null;
     const firstUserTurn = realTurns.find((m) => m.sender === 'user');
     const titleSource = (firstUserTurn || realTurns[0]).text || 'Chat';
@@ -2401,30 +2447,40 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       id: uniqueLocalId('aithread'),
       title: titleSource.trim().slice(0, 60) || 'Chat',
       messages: realTurns,
-      createdAt: now,
+      createdAt: realTurns[0].createdAt || now,
       updatedAt: now,
     };
   };
 
   const startNewAiChat = () => {
+    aiGenerationRef.current += 1;
     const archived = archiveActiveThreadIfAny();
     if (archived) {
-      setAiChatHistory((prev) => [archived, ...prev].slice(0, AI_CHAT_HISTORY_LIMIT));
+      setAiChatHistory((prev) => pruneAiThreads([archived, ...prev]).slice(0, AI_CHAT_HISTORY_LIMIT));
     }
-    setAiMessages([makeAiGreeting()]);
+    aiMessagesRef.current = [makeAiGreeting()];
+    setAiMessages(aiMessagesRef.current);
     saveLocal(aiHistoryKey, []);
   };
 
   const openAiChatThread = (threadId: string) => {
-    const thread = aiChatHistory.find((t) => t.id === threadId);
+    const thread = pruneAiThreads(aiChatHistory).find((t) => t.id === threadId);
     if (!thread) return;
+    aiGenerationRef.current += 1;
     const archived = archiveActiveThreadIfAny();
     setAiChatHistory((prev) => {
       const withoutOpened = prev.filter((t) => t.id !== threadId);
       const next = archived ? [archived, ...withoutOpened] : withoutOpened;
-      return next.slice(0, AI_CHAT_HISTORY_LIMIT);
+      return pruneAiThreads(next).slice(0, AI_CHAT_HISTORY_LIMIT);
     });
-    setAiMessages([makeAiGreeting(), ...thread.messages]);
+    aiMessagesRef.current = [makeAiGreeting(), ...thread.messages.map((m) => ({ ...m, createdAt: m.createdAt ?? thread.createdAt }))];
+    setAiMessages(aiMessagesRef.current);
+  };
+
+  const setIsAIAssistantOpen = (open: boolean) => {
+    if (open && !aiPanelOpenRef.current) startNewAiChat();
+    aiPanelOpenRef.current = open;
+    setAiAssistantOpenState(open);
   };
 
   const deleteAiChatThread = (threadId: string) => {
@@ -8021,7 +8077,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Always-current transcript for building AI request history. Reading
   // `aiMessages` inside an async handler captures the render it started in, which
   // silently drops the messages that arrived since.
-  const aiMessagesRef = useRef<AIChatMessage[]>(aiMessages);
   useEffect(() => {
     aiMessagesRef.current = aiMessages;
   }, [aiMessages]);
@@ -9566,13 +9621,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // AI Chat
-  const addAIMessage = (msg: Omit<AIChatMessage, 'id' | 'timestamp'>) => {
+  const renderedAiGeneration = aiGenerationRef.current;
+  const addAIMessage = (msg: Omit<AIChatMessage, 'id' | 'timestamp'>, generation = renderedAiGeneration) => {
+    // Ignore late replies from a conversation that was closed/cleared/switched.
+    if (msg.sender === 'ai' && generation !== aiGenerationRef.current) return;
     const newMsg: AIChatMessage = {
       ...msg,
-id: uniqueLocalId('msg_ai'),
+      id: uniqueLocalId('msg_ai'),
+      createdAt: Date.now(),
       timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
     };
-    setAiMessages((prev) => [...prev, newMsg]);
+    aiMessagesRef.current = [...aiMessagesRef.current, newMsg];
+    setAiMessages(aiMessagesRef.current);
   };
 
   // POST the prompt to the server-side AI (full history so it keeps context) and
@@ -9580,12 +9640,13 @@ id: uniqueLocalId('msg_ai'),
   // button so they ALWAYS produce a real response (previously they only added the
   // user message and never got an answer).
   const runAIAssistant = async (promptText: string) => {
+    const requestGeneration = aiGenerationRef.current;
     const userMsg: Omit<AIChatMessage, 'id' | 'timestamp'> = { sender: 'user', text: promptText };
     addAIMessage(userMsg);
     setIsAILoading(true);
     try {
       const answer = await sendAIChatMessage(
-        [...aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'), { ...userMsg, id: uniqueLocalId('msg_ai_request'), timestamp: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) } as AIChatMessage],
+        aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'),
         currentUser.role,
         currentExam,
         currentUser.id
@@ -9596,7 +9657,7 @@ id: uniqueLocalId('msg_ai'),
         source: answer.source,
         note: answer.note,
         check: answer.check,
-      });
+      }, requestGeneration);
     } catch (err) {
       // Honest failure, not a made-up "quick take" dressed up as an answer.
       const why = String((err as Error)?.message || 'the AI service did not respond').slice(0, 160);
@@ -9608,7 +9669,7 @@ id: uniqueLocalId('msg_ai'),
           `That request did not go through — ${why}. Ask again, or set GEMINI_API_KEY / FREEAI_API_KEY in .env and restart the server.`,
           `That request did not go through — ${userFacingMessage(why, 'the AI service did not respond')}. Please ask again in a moment.`
         ),
-      });
+      }, requestGeneration);
     } finally {
       setIsAILoading(false);
     }

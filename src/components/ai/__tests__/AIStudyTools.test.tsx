@@ -43,6 +43,7 @@ vi.mock('../../../services/freeaiService', () => ({
 }));
 
 import { AIStudyTools } from '../AIStudyTools';
+import { AIStudyTools as AIStudyToolsDesk } from '../AIStudyToolsDesk';
 
 beforeEach(() => {
   runStudyTool.mockReset();
@@ -151,6 +152,8 @@ describe('AIStudyTools', () => {
     const oldSignal = runStudyTool.mock.calls[0][1].signal as AbortSignal;
     fireEvent.click(screen.getByRole('button', { name: /Step-by-Step Solve/ }));
     expect(oldSignal.aborted).toBe(true);
+    expect((screen.getByLabelText('Topic / Question') as HTMLTextAreaElement).value).toBe('');
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'Solve 2x = 6' } });
     runStudyTool.mockResolvedValueOnce({ task: 'solve', kind: 'text', subject: 'Mathematics', text: '## Solution\nx = 3' });
     fireEvent.click(screen.getByRole('button', { name: 'Generate Step-by-Step Solve' }));
     await screen.findByText('Solution');
@@ -323,5 +326,32 @@ describe('AIStudyTools', () => {
 
     // "Listen" should actually start playback, not just mount a <audio> tag.
     await waitFor(() => expect((window as any).HTMLMediaElement.prototype.play).toHaveBeenCalled());
+  });
+});
+
+
+describe.each([['standard', AIStudyTools], ['desk', AIStudyToolsDesk]] as const)('%s study history sessions', (_name, Tools) => {
+  it('prunes persisted expired results on entry without automatically opening a result', () => {
+    const now = Date.now();
+    const recent = { id: 'recent', task: 'explain', topic: 'Recent topic', subject: '', level: '', at: new Date(now).toISOString(), result: { task: 'explain', kind: 'text', text: 'Saved answer' } };
+    localStorage.setItem('sc_ai_study_history_stu-1', JSON.stringify([
+      recent, { ...recent, id: 'old', topic: 'Expired topic', at: new Date(now - 7 * 86400000).toISOString() },
+    ]));
+    render(<Tools />);
+    expect(JSON.parse(localStorage.getItem('sc_ai_study_history_stu-1')!)).toEqual([recent]);
+    expect(screen.queryByText('Saved answer')).toBeNull();
+    expect((screen.getByLabelText('Topic / Question') as HTMLTextAreaElement).value).toBe('');
+  });
+
+  it('clicking even the currently selected tool starts a blank session', async () => {
+    runStudyTool.mockResolvedValueOnce({ task: 'explain', kind: 'text', text: 'Previous answer' });
+    render(<Tools />);
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'Old question' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate Explain' }));
+    await screen.findByText('Previous answer');
+    fireEvent.click(screen.getByRole('button', { name: /^Explain /, pressed: true }));
+    await waitFor(() => expect(screen.queryByText('Previous answer')).toBeNull());
+    expect((screen.getByLabelText('Topic / Question') as HTMLTextAreaElement).value).toBe('');
+    expect(JSON.parse(localStorage.getItem('sc_ai_study_history_stu-1')!)).toHaveLength(1);
   });
 });

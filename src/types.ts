@@ -875,6 +875,8 @@ export interface ResourceItem {
 }
 
 export interface AIChatMessage {
+  /** Absolute creation time for the 7-day browser-history retention policy. */
+  createdAt?: number;
   id: string;
   sender: 'user' | 'ai' | 'system';
   text: string;
