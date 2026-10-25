@@ -1,4 +1,5 @@
 import { getActiveGateway } from './payments';
+import { buildUpiCheckoutFromNote } from './payments/adapters/upi';
 
 /**
  * Plan / booster checkout from the browser.
@@ -53,13 +54,21 @@ const loadRazorpayScript = (): Promise<boolean> =>
  * built for store orders), so it stays on the offline path instead of showing a
  * QR the app could not verify.
  */
-export const planCheckoutAvailable = (): boolean => {
+export const planCheckoutMode = (): 'razorpay' | 'upi' | 'offline' => {
   try {
-    return getActiveGateway().id === 'razorpay';
+    const id = getActiveGateway().id;
+    if (id === 'razorpay') return 'razorpay';
+    // Direct UPI has no signature to verify, but the app can create a pending
+    // SERVER-side order and confirm it from the UPI automation webhook — so a
+    // plan can be paid by UPI and confirmed automatically.
+    if (id === 'upi') return 'upi';
+    return 'offline';
   } catch {
-    return false;
+    return 'offline';
   }
 };
+
+export const planCheckoutAvailable = (): boolean => planCheckoutMode() !== 'offline';
 
 const post = async (path: string, body: Record<string, unknown>): Promise<Record<string, unknown>> => {
   try {
@@ -204,4 +213,109 @@ export const purchasePlanOnline = async (opts: {
       });
     }
   });
+};
+
+/* ------------------------------------------------------------------ direct UPI */
+
+export interface UpiPlanIntent {
+  ok: boolean;
+  error?: string;
+  offline?: boolean;
+  ref?: string;
+  amountPaise?: number;
+  amountInr?: number;
+  upiVpa?: string;
+  payeeName?: string;
+  title?: string;
+  autoConfirm?: boolean;
+  /** `upi://pay?...` deep link for the phone. */
+  link?: string;
+  /** QR image encoding the same link. */
+  qrImage?: string;
+}
+
+/**
+ * Start a UPI plan purchase: the SERVER creates the pending order and hands back
+ * a reference that travels in the UPI note. The browser never invents the
+ * amount — it renders whatever the server quoted.
+ */
+export const createUpiPlanIntent = async (opts: {
+  planId: string;
+  kind: PlanPurchaseKind;
+}): Promise<UpiPlanIntent> => {
+  const res = await post('/api/payments/plan/upi-intent', { planId: opts.planId, kind: opts.kind });
+  if (!res.ok) {
+    const error = String(res.error || '');
+    if (error === 'upi_not_configured') return { ok: false, offline: true };
+    return {
+      ok: false,
+      error: String(res.message || '') || error || 'Could not start the UPI payment.',
+    };
+  }
+  const ref = String(res.ref || '');
+  const amountPaise = Number(res.amountPaise) || 0;
+  const upiVpa = String(res.upiVpa || '');
+  if (!ref || !amountPaise || !upiVpa) {
+    return { ok: false, error: 'The payment could not be prepared. Please try again.' };
+  }
+  const payload = buildUpiCheckoutFromNote({
+    vpa: upiVpa,
+    payeeName: String(res.payeeName || 'School Connect'),
+    amountPaise,
+    note: ref,
+  });
+  return {
+    ok: true,
+    ref,
+    amountPaise,
+    amountInr: amountPaise / 100,
+    upiVpa,
+    payeeName: payload.payeeName,
+    title: String(res.title || ''),
+    autoConfirm: Boolean(res.autoConfirm),
+    link: payload.link,
+    qrImage: payload.qrImage,
+  };
+};
+
+/**
+ * Poll the server until the UPI payment is confirmed.
+ *
+ * UPI has no callback in the browser, so the page has to ask. It stops on the
+ * caller's abort signal, on a hard timeout, or as soon as the server says
+ * `paid` — and it never grants anything itself: the plan is unlocked by the
+ * caller only after `paid: true` comes back from the server.
+ */
+export const waitForUpiPlanPayment = async (
+  ref: string,
+  opts: { signal?: AbortSignal; timeoutMs?: number; intervalMs?: number } = {},
+): Promise<{ paid: boolean; error?: string; amountInr?: number }> => {
+  const timeoutMs = opts.timeoutMs ?? 10 * 60 * 1000;
+  const intervalMs = opts.intervalMs ?? 4000;
+  const startedAt = Date.now();
+
+  while (Date.now() - startedAt < timeoutMs) {
+    if (opts.signal?.aborted) return { paid: false, error: 'Cancelled.' };
+    try {
+      const res = await fetch(`/api/payments/plan/upi-status?ref=${encodeURIComponent(ref)}`, {
+        signal: opts.signal,
+      });
+      const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
+      if (data.ok && data.status === 'paid') {
+        return { paid: true, amountInr: (Number(data.amountPaise) || 0) / 100 };
+      }
+      if (res.status === 404) {
+        return { paid: false, error: 'This payment request has expired. Please start again.' };
+      }
+    } catch (err) {
+      if (opts.signal?.aborted) return { paid: false, error: 'Cancelled.' };
+      // A transient failure is not a "no": keep polling until the timeout.
+      void err;
+    }
+    await new Promise((resolve) => setTimeout(resolve, intervalMs));
+  }
+  return {
+    paid: false,
+    error: 'We have not seen the UPI payment yet. If money was debited, it will be confirmed shortly — reopen this screen and check again.',
+  };
 };

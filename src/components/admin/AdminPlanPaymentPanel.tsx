@@ -651,37 +651,55 @@ const AnalyticsSubTab: React.FC = () => {
     return () => { active = false; };
   }, []);
 
-  // Merge server analytics (from KV) with localStorage analytics — server wins for revenue/purchases
+  /**
+   * Server analytics are the SOURCE OF TRUTH; the local copy is only a fallback.
+   *
+   * This used to `Math.max(local, server)` per metric, which quietly invented
+   * numbers: a browser with an extra local row (or a stale one from testing)
+   * could show more revenue than the platform had ever recorded. Now the server
+   * rows win whenever they exist — they are the idempotent, de-duplicated copy —
+   * and localStorage is used only when the server has nothing at all (offline /
+   * single-device demo), with a visible note saying which one is being shown.
+   */
   const mergedAnalytics = useMemo(() => {
     const local = getPlanAnalytics();
-    if (!serverAnalytics.length) return local;
-    // Aggregate server entries per plan
-    const serverByPlan: Record<string, { purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }> = {};
+    if (!serverAnalytics.length) return { summary: local, source: 'local' as const };
+    let purchases = 0;
+    let revenueInr = 0;
+    let refundsInr = 0;
+    let upgradesFromFree = 0;
+    let freeUsersStarted = 0;
+    let freeUsersSeen = 0;
     for (const e of serverAnalytics) {
-      if (!serverByPlan[e.planId]) serverByPlan[e.planId] = { purchases: 0, revenueInr: 0, refundsInr: 0, upgradesFromFree: 0, freeUsersStarted: 0, freeUsersSeen: 0 };
-      serverByPlan[e.planId].purchases += e.purchases || 0;
-      serverByPlan[e.planId].revenueInr += e.revenueInr || 0;
-      serverByPlan[e.planId].refundsInr += e.refundsInr || 0;
-      serverByPlan[e.planId].upgradesFromFree += e.upgradesFromFree || 0;
-      serverByPlan[e.planId].freeUsersStarted += e.freeUsersStarted || 0;
-      serverByPlan[e.planId].freeUsersSeen += e.freeUsersSeen || 0;
+      purchases += e.purchases || 0;
+      revenueInr += e.revenueInr || 0;
+      refundsInr += e.refundsInr || 0;
+      upgradesFromFree += e.upgradesFromFree || 0;
+      freeUsersStarted += e.freeUsersStarted || 0;
+      freeUsersSeen += e.freeUsersSeen || 0;
     }
-    // Take max of local vs server for each metric
-    const merged = {
-      ...local,
-      totalPurchases: Math.max(local.totalPurchases, Object.values(serverByPlan).reduce((s, v) => s + v.purchases, 0)),
-      totalRevenueInr: Math.max(local.totalRevenueInr, Object.values(serverByPlan).reduce((s, v) => s + v.revenueInr, 0)),
-      totalRefundsInr: Math.max(local.totalRefundsInr, Object.values(serverByPlan).reduce((s, v) => s + v.refundsInr, 0)),
-      freeToPaidUpgrades: Math.max(local.freeToPaidUpgrades, Object.values(serverByPlan).reduce((s, v) => s + v.upgradesFromFree, 0)),
-      freeUsersStarted: Math.max(local.freeUsersStarted, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersStarted, 0)),
-      freeUsersSeen: Math.max(local.freeUsersSeen, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersSeen, 0)),
+    const started = Math.max(freeUsersStarted, local.freeUsersStarted);
+    return {
+      summary: {
+        ...local,
+        totalPurchases: purchases,
+        totalRevenueInr: revenueInr,
+        totalRefundsInr: refundsInr,
+        freeToPaidUpgrades: upgradesFromFree,
+        freeUsersStarted: started,
+        // The denominator mixes the server count with whatever this browser
+        // itself measured; the conversion rate is only meaningful if it cannot
+        // read 300%.
+        freeUsersSeen: Math.max(freeUsersSeen, local.freeUsersSeen),
+        freeConversionRate: started > 0 ? Math.min(100, Math.round((upgradesFromFree / started) * 100)) : 0,
+      },
+      source: 'server' as const,
     };
-    return merged;
   }, [serverAnalytics]);
 
   const planAnalytics = selectedPlan
     ? allAnalytics.find((a) => a.planId === selectedPlan) || getPlanAnalytics(selectedPlan)
-    : mergedAnalytics;
+    : mergedAnalytics.summary;
 
   return (
     <div className="space-y-5">
@@ -694,6 +712,14 @@ const AnalyticsSubTab: React.FC = () => {
           </Chip>
         ))}
       </div>
+
+      <p className="text-xs text-slate-500">
+        {selectedPlan
+          ? 'Figures for the selected plan come from this browser’s records.'
+          : mergedAnalytics.source === 'server'
+            ? 'Figures come from the platform server (the authoritative, de-duplicated copy).'
+            : 'Server analytics are unavailable, so these figures come from this browser only.'}
+      </p>
 
       {/* Summary cards */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">

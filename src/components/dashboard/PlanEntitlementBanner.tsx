@@ -22,7 +22,14 @@ import {
   type PlatformMonetizationConfig,
 } from '../../lib/monetization';
 import { getActiveGateway } from '../../services/payments';
-import { planCheckoutAvailable, purchasePlanOnline } from '../../services/planCheckoutService';
+import {
+  createUpiPlanIntent,
+  planCheckoutAvailable,
+  planCheckoutMode,
+  purchasePlanOnline,
+  waitForUpiPlanPayment,
+  type UpiPlanIntent,
+} from '../../services/planCheckoutService';
 import {
   loadMonetizationConfig,
   getEffectiveUserSubscription,
@@ -63,6 +70,18 @@ export const PlanEntitlementBanner: React.FC = () => {
   }>(null);
   /** True while the online payment window/verification is in flight. */
   const [paying, setPaying] = useState(false);
+  /**
+   * Direct-UPI purchase in progress: the server-created reference, the QR/link
+   * to pay it, and the action to run once the SERVER confirms the money.
+   */
+  const [upiPurchase, setUpiPurchase] = useState<null | {
+    intent: UpiPlanIntent;
+    title: string;
+    onPaid: (ref: string, amountInr: number) => void;
+  }>(null);
+  const [upiStatus, setUpiStatus] = useState<string>('');
+  /** Bumped by "I have paid" so the poll restarts immediately instead of waiting. */
+  const [upiRecheck, setUpiRecheck] = useState(0);
 
   useEffect(() => {
     const refresh = () => {
@@ -81,6 +100,35 @@ export const PlanEntitlementBanner: React.FC = () => {
   useEffect(() => {
     setByokDraft(eff.subscription.byokGeminiKey || '');
   }, [eff.subscription.byokGeminiKey]);
+
+  // Poll the server while a UPI purchase is open. The plan is granted only when
+  // the server reports `paid`, never from the browser's own belief.
+  useEffect(() => {
+    const pending = upiPurchase;
+    if (!pending?.intent.ref) return;
+    const controller = new AbortController();
+    let cancelled = false;
+    void (async () => {
+      const result = await waitForUpiPlanPayment(pending.intent.ref!, {
+        signal: controller.signal,
+        // A deployment without the automation webhook waits for a human, so
+        // polling forever would just drain battery — give it an hour.
+        timeoutMs: pending.intent.autoConfirm ? 15 * 60 * 1000 : 60 * 60 * 1000,
+      });
+      if (cancelled) return;
+      if (result.paid) {
+        setUpiStatus('Payment received. Unlocking your pass…');
+        pending.onPaid(pending.intent.ref!, result.amountInr ?? (pending.intent.amountPaise || 0) / 100);
+        setUpiPurchase(null);
+        return;
+      }
+      setUpiStatus(result.error || 'Payment not confirmed yet.');
+    })();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [upiPurchase, upiRecheck]);
 
 
   useEffect(() => {
@@ -144,16 +192,17 @@ export const PlanEntitlementBanner: React.FC = () => {
    */
   const onlineCheckout = planCheckoutAvailable();
   const paymentModeNote = (() => {
-    if (onlineCheckout) {
+    const mode = planCheckoutMode();
+    if (mode === 'razorpay') {
       return `Payment mode: online. ₹${confirmPurchase?.amountInr ?? 0} is charged through Razorpay, and the plan unlocks only after the server confirms the payment.`;
+    }
+    if (mode === 'upi') {
+      return 'Payment mode: direct UPI (0% fee). You will get a QR / UPI link for the exact amount; the pass unlocks only after the payment is confirmed.';
     }
     const gateway = getActiveGateway();
     return gateway.id === 'manual'
       ? 'Payment mode: offline (UPI / cash / school counter). No card is charged inside the app — the amount is recorded as an order on the payment ledger for collection.'
-      : gateway.id === 'upi'
-        ? 'Payment mode: offline order. A UPI ID is configured, but UPI confirms only book-store orders automatically (by note match) — a plan pass cannot be verified that way yet, so nothing is charged in the app and ₹' +
-          `${confirmPurchase?.amountInr ?? 0} is recorded for collection. On the server this is a payments configuration change, not a code change.`
-        : `Payment mode: offline order. The ${gateway.label} gateway is configured for books but cannot confirm plan passes yet, so no card is charged inside the app — the amount is recorded for collection.`;
+      : `Payment mode: offline order. The ${gateway.label} gateway is configured for books but cannot confirm plan passes yet, so no card is charged inside the app — the amount is recorded for collection.`;
   })();
 
   /**
@@ -175,6 +224,48 @@ export const PlanEntitlementBanner: React.FC = () => {
       setExpandedPlans(false);
       return;
     }
+    const mode = planCheckoutMode();
+
+    if (mode === 'upi') {
+      // Direct UPI: create a server-side order, show the QR, and let the
+      // webhook (or the platform owner) confirm it. Nothing unlocks on tap.
+      setPaying(true);
+      const intent = await createUpiPlanIntent({ planId: opts.planId, kind: opts.kind });
+      setPaying(false);
+      if (intent.offline) {
+        opts.offlineRun();
+        showFlash(true, opts.offlineSuccess);
+        setExpandedPlans(false);
+        return;
+      }
+      if (!intent.ok || !intent.ref) {
+        showFlash(false, intent.error || 'Could not start the UPI payment.');
+        return;
+      }
+      setUpiStatus(
+        intent.autoConfirm
+          ? 'Waiting for the payment to be confirmed…'
+          : 'Pay with any UPI app, then tap “I have paid — check now”. If the money has left your account, the pass unlocks as soon as the payment reaches us.',
+      );
+      setUpiPurchase({
+        intent,
+        title: opts.title,
+        onPaid: (ref, amountInr) => {
+          currentUser && recordPlanPayment(currentUser.id, {
+            gateway: 'upi',
+            paymentId: ref,
+            planId: opts.planId,
+            amountInr,
+          });
+          opts.offlineRun();
+          setTick((t) => t + 1);
+          showFlash(true, `UPI payment received. ${opts.title} is now active on this account.`);
+          setExpandedPlans(false);
+        },
+      });
+      return;
+    }
+
     setPaying(true);
     const result = await purchasePlanOnline({
       planId: opts.planId,
@@ -718,6 +809,75 @@ export const PlanEntitlementBanner: React.FC = () => {
                 }}
               >
                 {paying ? 'Processing…' : confirmPurchase.confirmLabel}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+      {upiPurchase && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-4 sm:items-center"
+          onClick={() => setUpiPurchase(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="upi-plan-title"
+            aria-describedby="upi-plan-note"
+            className="w-full max-w-md space-y-3 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h3 id="upi-plan-title" className="text-sm font-bold text-white">
+                Pay for {upiPurchase.title}
+              </h3>
+              <span className="text-lg font-extrabold text-emerald-300">
+                ₹{((upiPurchase.intent.amountPaise || 0) / 100).toFixed(0)}
+              </span>
+            </div>
+            <p id="upi-plan-note" className="text-xs text-slate-300">
+              Scan this QR with any UPI app (GPay / PhonePe / Paytm), or open it directly on your phone.
+              Pay exactly ₹{((upiPurchase.intent.amountPaise || 0) / 100).toFixed(0)} — a different amount
+              will not unlock the pass.
+            </p>
+            {upiPurchase.intent.qrImage && (
+              <img
+                src={upiPurchase.intent.qrImage}
+                alt={`UPI QR code for ${upiPurchase.title}`}
+                className="mx-auto h-48 w-48 rounded-xl bg-white p-2"
+              />
+            )}
+            <p className="text-center text-xs text-slate-400">
+              UPI ID: <span className="font-mono text-slate-200">{upiPurchase.intent.upiVpa}</span>
+              <br />
+              Note / reference: <span className="font-mono text-slate-200">{upiPurchase.intent.ref}</span>
+            </p>
+            <p role="status" className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-300">
+              {upiStatus}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button variant="ghost" size="sm" onClick={() => setUpiPurchase(null)}>
+                Cancel
+              </Button>
+              {upiPurchase.intent.link && (
+                <a
+                  href={upiPurchase.intent.link}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                >
+                  Open UPI app
+                </a>
+              )}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setUpiStatus('Checking with the bank… if money was debited it will show up in a moment.');
+                  // Restart the poll right away — the student just told us the
+                  // money left their account.
+                  setUpiRecheck((n) => n + 1);
+                }}
+              >
+                I have paid — check now
               </Button>
             </div>
           </div>

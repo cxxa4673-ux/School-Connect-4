@@ -6705,6 +6705,10 @@ app.use(
     limiter: storePayLimiter,
     env: envValue,
     loadConfig: loadMonetizationConfigForPayment,
+    // Direct-UPI plan orders must survive a reload and be readable by the
+    // webhook, so they live in the shared store (Redis when configured). The
+    // accessor is used lazily because `kvStore` is created further down.
+    kv: () => kvStore,
   }),
 );
 

@@ -20,7 +20,12 @@ vi.mock('../payments', () => ({
   }),
 }));
 
-import { planCheckoutAvailable, purchasePlanOnline } from '../planCheckoutService';
+import {
+  createUpiPlanIntent,
+  planCheckoutAvailable,
+  planCheckoutMode,
+  purchasePlanOnline,
+} from '../planCheckoutService';
 
 type Handler = (response: Record<string, unknown>) => void | Promise<void>;
 
@@ -145,5 +150,45 @@ describe('purchasePlanOnline', () => {
     const result = await purchasePlanOnline(baseArgs(vi.fn()));
     expect(result.ok).toBe(false);
     expect(String(result.error)).toMatch(/gateway/i);
+  });
+});
+
+describe('direct UPI', () => {
+  it('reports the upi mode only when the UPI adapter is active', () => {
+    gatewayId.current = 'upi';
+    expect(planCheckoutMode()).toBe('upi');
+    expect(planCheckoutAvailable()).toBe(true);
+  });
+
+  it('builds the QR/link from the SERVER-quoted amount and reference', async () => {
+    gatewayId.current = 'upi';
+    stubFetch({
+      '/api/payments/plan/upi-intent': () =>
+        jsonResponse(200, {
+          ok: true,
+          ref: 'SCPABC123',
+          amountPaise: 39900,
+          upiVpa: 'school@okhdfcbank',
+          payeeName: 'School Connect',
+          autoConfirm: true,
+          title: 'Senior 1 Month Pass',
+        }),
+    });
+
+    const intent = await createUpiPlanIntent({ planId: 'senior_1m', kind: 'plan' });
+    expect(intent.ok).toBe(true);
+    expect(intent.amountInr).toBe(399);
+    expect(intent.link).toContain('scpabc123'.toUpperCase());
+    expect(intent.link).toContain('am=399.00');
+    expect(intent.qrImage).toContain('qrserver');
+  });
+
+  it('falls back to offline when UPI is not configured on the server', async () => {
+    gatewayId.current = 'upi';
+    stubFetch({
+      '/api/payments/plan/upi-intent': () => jsonResponse(501, { ok: false, error: 'upi_not_configured' }),
+    });
+    const intent = await createUpiPlanIntent({ planId: 'senior_1m', kind: 'plan' });
+    expect(intent).toMatchObject({ ok: false, offline: true });
   });
 });

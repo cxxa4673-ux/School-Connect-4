@@ -32,10 +32,19 @@ const envNoKeys = () => '';
 
 let config: PlatformMonetizationConfig;
 
-const startServer = (env: (n: string) => string, fetchImpl?: typeof fetch) =>
+const startServer = (
+  env: (n: string) => string,
+  fetchImpl?: typeof fetch,
+  opts: { userId?: string; kv?: any; now?: () => number } = {},
+) =>
   new Promise<{ server: http.Server; base: string }>((resolve) => {
     const app = express();
     app.use(express.json());
+    // The router reads `req.user.id`; tests control it per server.
+    app.use((req: any, _res, next) => {
+      req.user = { id: opts.userId ?? 'stu_1' };
+      next();
+    });
     app.use(
       '/api/payments',
       createPlanPaymentRouter({
@@ -44,6 +53,8 @@ const startServer = (env: (n: string) => string, fetchImpl?: typeof fetch) =>
         env,
         loadConfig: async () => config,
         fetchImpl,
+        kv: opts.kv ? () => opts.kv : undefined,
+        now: opts.now,
       }),
     );
     const server = app.listen(0, '127.0.0.1', () => {
@@ -233,5 +244,133 @@ describe('POST /plan/verify', () => {
     const res = await post(`${baseKeys}/plan/verify`, verifyBody());
     expect(res.status).toBe(400);
     expect(res.body.error).toBe('order_mismatch');
+  });
+});
+
+/** A tiny KV stand-in, so the UPI tests can inspect what the server wrote. */
+const makeKv = () => {
+  const map = new Map<string, string>();
+  return {
+    map,
+    async get(key: string) {
+      return map.get(key) ?? null;
+    },
+    async set(key: string, value: string) {
+      map.set(key, value);
+    },
+  };
+};
+
+const envUpi = (name: string) =>
+  name === 'UPI_VPA' ? 'school@okhdfcbank' : name === 'UPI_WEBHOOK_SECRET' ? 'hook_secret' : '';
+
+describe('direct UPI plan checkout', () => {
+  let upiServer: http.Server;
+  let upiBase = '';
+  let kv: ReturnType<typeof makeKv>;
+
+  beforeAll(async () => {
+    kv = makeKv();
+    const started = await startServer(envUpi, undefined, { kv, userId: 'stu_1' });
+    upiServer = started.server;
+    upiBase = started.base;
+  });
+
+  afterAll(() => upiServer?.close());
+
+  const getJson = async (url: string) => {
+    const res = await fetch(url);
+    return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+  };
+
+  const intent = async (over: Record<string, unknown> = {}) =>
+    post(`${upiBase}/plan/upi-intent`, { planId: PLAN_ID, kind: 'plan', ...over });
+
+  const webhook = async (body: Record<string, unknown>, secret = 'hook_secret') => {
+    const res = await fetch(`${upiBase}/plan/upi-webhook`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-upi-webhook-secret': secret },
+      body: JSON.stringify(body),
+    });
+    return { status: res.status, body: (await res.json()) as Record<string, unknown> };
+  };
+
+  it('creates a pending order at the server price with an unguessable ref', async () => {
+    const res = await intent();
+    expect(res.status).toBe(200);
+    expect(res.body.ok).toBe(true);
+    expect(res.body.amountPaise).toBe(
+      config.independentPlans.find((p) => p.id === PLAN_ID)!.priceInr * 100,
+    );
+    expect(String(res.body.ref)).toMatch(/^SCP[0-9A-F]{16}$/);
+    expect(res.body.upiVpa).toBe('school@okhdfcbank');
+    // The webhook secret must never be shipped to the browser.
+    expect(JSON.stringify(res.body)).not.toContain('hook_secret');
+  });
+
+  it('reports pending until the webhook confirms the money', async () => {
+    const created = await intent();
+    const ref = String(created.body.ref);
+
+    const pending = await getJson(`${upiBase}/plan/upi-status?ref=${ref}`);
+    expect(pending.body.status).toBe('pending');
+
+    const hook = await webhook({ ref, amountPaise: created.body.amountPaise });
+    expect(hook.status).toBe(200);
+    expect(hook.body).toMatchObject({ ok: true, status: 'paid', planId: PLAN_ID });
+
+    const paid = await getJson(`${upiBase}/plan/upi-status?ref=${ref}`);
+    expect(paid.body.status).toBe('paid');
+  });
+
+  it('will not confirm without the shared secret', async () => {
+    const created = await intent();
+    const ref = String(created.body.ref);
+    const bad = await webhook({ ref, amountPaise: created.body.amountPaise }, 'wrong');
+    expect(bad.status).toBe(401);
+    expect(bad.body.error).toBe('bad_secret');
+    expect((await getJson(`${upiBase}/plan/upi-status?ref=${ref}`)).body.status).toBe('pending');
+  });
+
+  it('refuses a short payment instead of granting the pass', async () => {
+    const created = await intent();
+    const ref = String(created.body.ref);
+    const short = await webhook({ ref, amountPaise: 100 });
+    expect(short.status).toBe(400);
+    expect(short.body.error).toBe('amount_mismatch');
+    expect((await getJson(`${upiBase}/plan/upi-status?ref=${ref}`)).body.status).toBe('pending');
+  });
+
+  it('is idempotent: a retried notification does not grant twice', async () => {
+    const created = await intent();
+    const ref = String(created.body.ref);
+    const amountPaise = created.body.amountPaise;
+    await webhook({ ref, amountPaise });
+    const again = await webhook({ ref, amountPaise });
+    expect(again.body).toMatchObject({ ok: true, alreadyProcessed: true });
+  });
+
+  it('does not reveal another account\'s order', async () => {
+    const created = await intent();
+    const ref = String(created.body.ref);
+    const other = await startServer(envUpi, undefined, { kv, userId: 'stu_2' });
+    try {
+      const res = await fetch(`${other.base}/plan/upi-status?ref=${ref}`);
+      expect(res.status).toBe(404);
+    } finally {
+      other.server.close();
+    }
+  });
+
+  it('cannot be bought through a paused plan', async () => {
+    config = {
+      ...config,
+      independentPlans: config.independentPlans.map((p) =>
+        p.id === PLAN_ID ? { ...p, enabled: false } : p,
+      ),
+    };
+    const res = await intent();
+    expect(res.status).toBe(400);
+    expect(res.body.error).toBe('not_purchasable');
   });
 });

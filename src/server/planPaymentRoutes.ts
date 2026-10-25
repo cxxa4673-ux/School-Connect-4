@@ -31,6 +31,15 @@ export interface PlanPaymentDeps {
   /** Live platform config (KV in production, defaults otherwise). */
   loadConfig: () => Promise<PlatformMonetizationConfig>;
   fetchImpl?: typeof fetch;
+  /**
+   * Key-value store for direct-UPI plan orders. A UPI payment has no signature
+   * to verify — the confirmation arrives out of band — so the pending order has
+   * to live on the SERVER; a browser-held order id would let anyone "confirm"
+   * their own pass. Defaults to an in-process memory store (single instance).
+   */
+  kv?: () => { get(key: string): Promise<string | null>; set(key: string, value: string, ttlMs: number): Promise<void> };
+  /** Injectable clock (tests). */
+  now?: () => number;
 }
 
 type RazorpayCredentials = { keyId: string; keySecret: string };
@@ -273,6 +282,189 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
       amountPaise: captured.amount,
       amountInr: Math.round(captured.amount) / 100,
     });
+  });
+
+  /* ------------------------------------------------------------------------
+   DIRECT UPI — 0% fee, no aggregator.
+   ------------------------------------------------------------------------
+   UPI returns no signature and no webhook by itself: the money lands in the
+   platform's bank account and the app learns about it from a phone-automation
+   app (or from a human checking the statement). So a UPI plan order has to be
+   created and remembered SERVER-side, keyed by an unguessable reference that
+   travels inside the UPI note. The browser can poll that reference, but it can
+   never mark it paid — only the webhook (shared secret) or an admin can.
+   ---------------------------------------------------------------------- */
+
+  const ORDER_TTL_MS = 48 * 60 * 60 * 1000;
+  const orderKey = (ref: string) => `plan:upi:${ref}`;
+  const now = deps.now || (() => Date.now());
+  const store = deps.kv || (() => {
+    // Single-instance fallback so the feature works without wiring anything.
+    const map = new Map<string, { value: string; expiresAt: number }>();
+    return {
+      async get(key: string) {
+        const hit = map.get(key);
+        if (!hit) return null;
+        if (hit.expiresAt <= Date.now()) {
+          map.delete(key);
+          return null;
+        }
+        return hit.value;
+      },
+      async set(key: string, value: string, ttlMs: number) {
+        map.set(key, { value, expiresAt: Date.now() + ttlMs });
+      },
+    };
+  });
+
+  interface UpiPlanOrder {
+    ref: string;
+    planId: string;
+    kind: PlanPurchaseKind;
+    amountPaise: number;
+    status: 'pending' | 'paid';
+    createdAt: string;
+    paidAt?: string;
+    userId: string;
+  }
+
+  const readOrder = async (ref: string): Promise<UpiPlanOrder | null> => {
+    try {
+      const raw = await store().get(orderKey(ref));
+      if (!raw) return null;
+      const parsed = JSON.parse(raw) as UpiPlanOrder;
+      return parsed && parsed.ref === ref ? parsed : null;
+    } catch {
+      return null;
+    }
+  };
+
+  const callerIdOf = (req: Request): string =>
+    String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+
+  /** Create the pending order the QR/link points at. */
+  router.post('/plan/upi-intent', requireAuth, limiter, async (req: Request, res: Response) => {
+    const vpa = (env('UPI_VPA') || env('VITE_UPI_VPA') || '').trim();
+    if (!vpa) {
+      return res.status(501).json({
+        ok: false,
+        error: 'upi_not_configured',
+        message: 'No UPI ID is configured, so UPI checkout is unavailable.',
+      });
+    }
+    const callerId = callerIdOf(req);
+    if (!callerId) return res.status(401).json({ ok: false, error: 'session_missing' });
+
+    const parsed = await readPurchase((req.body || {}) as Record<string, unknown>);
+    if (!parsed.ok) return res.status(400).json({ ok: false, error: parsed.error, message: parsed.message });
+
+    // Unguessable, and safe inside a UPI note (letters + digits only).
+    const ref = `SCP${crypto.randomBytes(8).toString('hex').toUpperCase()}`;
+    const order: UpiPlanOrder = {
+      ref,
+      planId: parsed.purchase.planId,
+      kind: parsed.kind,
+      amountPaise: parsed.purchase.amountPaise,
+      status: 'pending',
+      createdAt: new Date(now()).toISOString(),
+      userId: callerId,
+    };
+    try {
+      await store().set(orderKey(ref), JSON.stringify(order), ORDER_TTL_MS);
+    } catch {
+      return res.status(503).json({ ok: false, error: 'store_unavailable' });
+    }
+
+    return res.json({
+      ok: true,
+      gateway: 'upi',
+      ref,
+      planId: order.planId,
+      kind: order.kind,
+      title: parsed.purchase.title,
+      amountPaise: order.amountPaise,
+      upiVpa: vpa,
+      payeeName: (env('VITE_UPI_PAYEE_NAME') || 'School Connect').trim(),
+      expiresAt: new Date(now() + ORDER_TTL_MS).toISOString(),
+      // Whether confirmation can be automatic at all. Without the automation
+      // secret the student is told a human will confirm, instead of the page
+      // spinning forever.
+      autoConfirm: Boolean((env('UPI_WEBHOOK_SECRET') || '').trim()),
+    });
+  });
+
+  /** Poll: has this order been paid? Only the buyer may ask. */
+  router.get('/plan/upi-status', requireAuth, async (req: Request, res: Response) => {
+    const ref = cleanId(req.query?.ref, 40);
+    if (!ref) return res.status(400).json({ ok: false, error: 'missing_ref' });
+    const order = await readOrder(ref);
+    if (!order) return res.status(404).json({ ok: false, error: 'order_not_found' });
+    if (order.userId !== callerIdOf(req)) {
+      // Do not even confirm that somebody else's reference exists.
+      return res.status(404).json({ ok: false, error: 'order_not_found' });
+    }
+    return res.json({
+      ok: true,
+      ref: order.ref,
+      status: order.status,
+      planId: order.planId,
+      kind: order.kind,
+      amountPaise: order.amountPaise,
+      paidAt: order.paidAt,
+    });
+  });
+
+  /**
+   * Confirmation from the automation app (or the platform owner by hand).
+   *
+   * Rules that keep this from becoming a free-pass machine:
+   *   - a shared secret is required (`UPI_WEBHOOK_SECRET`), compared in constant
+   *     time;
+   *   - the reference must exist, be under 48h old and still pending;
+   *   - the amount must cover the plan price the server quoted;
+   *   - a repeat call is a no-op, not a second grant.
+   */
+  router.post('/plan/upi-webhook', limiter, async (req: Request, res: Response) => {
+    const secret = (env('UPI_WEBHOOK_SECRET') || '').trim();
+    if (!secret) return res.status(404).json({ ok: false, error: 'not_enabled' });
+    const given = String(req.header('x-upi-webhook-secret') || (req.body || {}).secret || '');
+    if (!safeEquals(given, secret)) return res.status(401).json({ ok: false, error: 'bad_secret' });
+
+    const body = (req.body || {}) as Record<string, unknown>;
+    const ref = cleanId(body.ref || body.note, 40);
+    const amountPaise = Math.round(Number(body.amountPaise));
+    if (!ref) return res.status(400).json({ ok: false, error: 'missing_ref' });
+    if (!Number.isFinite(amountPaise) || amountPaise <= 0) {
+      return res.status(400).json({ ok: false, error: 'invalid_amount' });
+    }
+
+    const order = await readOrder(ref);
+    if (!order) return res.status(404).json({ ok: false, error: 'no_matching_order' });
+    if (order.status === 'paid') {
+      // Retried notification — the pass is already granted; say so plainly.
+      return res.json({ ok: true, ref, status: 'paid', alreadyProcessed: true });
+    }
+    const ageMs = now() - Date.parse(order.createdAt);
+    if (!Number.isFinite(ageMs) || ageMs > ORDER_TTL_MS) {
+      return res.status(409).json({ ok: false, error: 'order_expired', ref });
+    }
+    if (amountPaise < order.amountPaise) {
+      // Short payment must not unlock a full pass.
+      return res.status(400).json({
+        ok: false,
+        error: 'amount_mismatch',
+        message: 'The amount received is less than the plan price.',
+        expectedPaise: order.amountPaise,
+      });
+    }
+
+    const paid: UpiPlanOrder = { ...order, status: 'paid', paidAt: new Date(now()).toISOString() };
+    try {
+      await store().set(orderKey(ref), JSON.stringify(paid), Math.max(60_000, ORDER_TTL_MS - ageMs));
+    } catch {
+      return res.status(503).json({ ok: false, error: 'store_unavailable' });
+    }
+    return res.json({ ok: true, ref, status: 'paid', planId: order.planId, kind: order.kind });
   });
 
   return router;
