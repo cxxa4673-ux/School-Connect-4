@@ -150,7 +150,10 @@ export const PlanEntitlementBanner: React.FC = () => {
     const gateway = getActiveGateway();
     return gateway.id === 'manual'
       ? 'Payment mode: offline (UPI / cash / school counter). No card is charged inside the app — the amount is recorded as an order on the payment ledger for collection.'
-      : `Payment mode: offline order. A ${gateway.label} gateway is configured for books, but plan checkout is not connected to it yet, so no card is charged inside the app — the amount is recorded for collection.`;
+      : gateway.id === 'upi'
+        ? 'Payment mode: offline order. A UPI ID is configured, but UPI confirms only book-store orders automatically (by note match) — a plan pass cannot be verified that way yet, so nothing is charged in the app and ₹' +
+          `${confirmPurchase?.amountInr ?? 0} is recorded for collection. On the server this is a payments configuration change, not a code change.`
+        : `Payment mode: offline order. The ${gateway.label} gateway is configured for books but cannot confirm plan passes yet, so no card is charged inside the app — the amount is recorded for collection.`;
   })();
 
   /**
@@ -425,13 +428,33 @@ export const PlanEntitlementBanner: React.FC = () => {
         </span>
       </div>
 
+      {/*
+        A failed payment used to be rendered in the same green box as a
+        success — a student whose card was declined saw what looked like a
+        confirmation. Colour, role and icon now follow `feedback.ok`.
+      */}
       {feedback && (
         <div
-          role="status"
-          className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200"
+          role={feedback.ok ? 'status' : 'alert'}
+          className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
+            feedback.ok
+              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+              : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+          }`}
         >
+          {feedback.ok ? '✓ ' : '⚠ '}
           {feedback.text}
         </div>
+      )}
+
+      {/* Receipt for the last verified online payment — what support asks for. */}
+      {eff.subscription.lastPayment && (
+        <p className="text-xs text-slate-500">
+          Last payment: ₹{eff.subscription.lastPayment.amountInr} for{' '}
+          {eff.subscription.lastPayment.planId} · ref{' '}
+          <span className="font-mono">{eff.subscription.lastPayment.paymentId}</span> ·{' '}
+          {new Date(eff.subscription.lastPayment.paidAt).toLocaleDateString()}
+        </p>
       )}
 
       {/* Institute Plans — Always Visible */}
