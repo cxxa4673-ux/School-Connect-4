@@ -150,6 +150,7 @@ import {
   aiProviderStatus,
   generateWithFallback,
   hasAnyAiProvider,
+  hasAnyAiProviderForRequest,
   type AiProviderName,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
@@ -1069,8 +1070,6 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
 // working), the study tools run through the standard provider chain — NVIDIA
 // → Gemini → free.ai by default — so they need ANY one key, not free.ai's.
 app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!hasAnyAiProvider()) return res.status(503).json({ error: AI_NOT_CONFIGURED });
-
   // The browser's deadline, clamped. One deadline shared by both sides is what
   // stops the server spending its budget on a request nobody is waiting for any
   // more (and stops the browser giving up on an answer that was about to
@@ -1105,6 +1104,13 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
     const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
     const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+
+    // Asked AFTER the key is known: a student's own key is a provider too, so a
+    // server with no platform key must not answer "AI is not configured" to
+    // somebody who just supplied one.
+    if (!hasAnyAiProviderForRequest({ geminiKeyOverride: byokKey })) {
+      return res.status(503).json({ error: AI_NOT_CONFIGURED });
+    }
 
     const result = await runFreeaiStudy({
       task,

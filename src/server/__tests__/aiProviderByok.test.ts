@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it } from 'vitest';
-import { aiProviderConfig, configForRequest } from '../aiProvider';
+import { aiProviderConfig, configForRequest, hasAnyAiProvider, hasAnyAiProviderForRequest } from '../aiProvider';
 
 /**
  * BYOK / community / campus keys.
@@ -51,5 +51,19 @@ describe('configForRequest — caller-supplied Gemini key', () => {
     expect(configForRequest({ geminiKeyOverride: '  AIzaPadded  ' }).gemini.key).toBe('AIzaPadded');
     expect(configForRequest({ geminiKeyOverride: '   ' }).gemini.key).toBe('platform-gemini-key');
     expect(configForRequest({}).gemini.key).toBe('platform-gemini-key');
+  });
+});
+
+describe('hasAnyAiProviderForRequest — a student key is a provider', () => {
+  it('answers yes for a BYOK request even when the server holds no key', () => {
+    // The study route used to gate on the platform config alone and answered 503
+    // "AI not configured" to a learner who had just supplied their own key.
+    expect(hasAnyAiProvider()).toBe(false);
+    expect(hasAnyAiProviderForRequest({ geminiKeyOverride: 'AIzaUserSuppliedKey1234567890abcdefghij' })).toBe(true);
+  });
+
+  it('still answers no when neither side has a key', () => {
+    expect(hasAnyAiProviderForRequest({})).toBe(false);
+    expect(hasAnyAiProviderForRequest({ geminiKeyOverride: '   ' })).toBe(false);
   });
 });

@@ -1193,6 +1193,21 @@ export function hasAnyAiProvider(cfg: ProviderConfig = aiProviderConfig()): bool
   return cfg.order.some((name) => isProviderConfigured(name, cfg));
 }
 
+/**
+ * "Can this REQUEST be answered?" — the same question as `hasAnyAiProvider()`,
+ * asked about the config the caller's own key produces.
+ *
+ * A route that checked only the platform config answered 503 to a student who
+ * had just pasted their own AI key: the whole point of BYOK on a free platform
+ * is that the platform key may not exist. Gate on the request, not on the box.
+ */
+export function hasAnyAiProviderForRequest(
+  req: Pick<AiRequest, 'geminiKeyOverride'>,
+  cfg: ProviderConfig = aiProviderConfig()
+): boolean {
+  return hasAnyAiProvider(configForRequest(req, cfg));
+}
+
 /** Env var behind each provider key — for the "you DID paste it" diagnostic. */
 const KEY_ENV: Record<AiProviderName, string> = {
   groq: 'GROQ_API_KEY',
