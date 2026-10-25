@@ -2257,24 +2257,24 @@ export const ConnectAIAssistant: React.FC = () => {
               {/* BYOK Drawer — opens from the quota-error CTA or the persistent
                   bottom button. Class 9+ students and teachers only. */}
               {canUseByok && showByokDrawer && (
-                <div className="mt-3 rounded-xl border border-cyan-500/40 bg-gradient-to-br from-cyan-500/10 to-cyan-900/15 p-4">
+                <div className="mt-3 rounded-xl border border-[var(--ai-line)] bg-[var(--ai-surface-2)] p-4">
                   <div className="flex items-center gap-2 mb-3">
-                    <KeyRound className="w-4 h-4 text-cyan-400" />
-                    <h5 className="text-sm font-bold text-slate-200">Add Your Own AI Key</h5>
+                    <KeyRound className="w-4 h-4 text-[var(--ai-accent)]" />
+                    <h5 className="text-sm font-bold text-[var(--ai-ink)]">Add Your Own AI Key</h5>
                   </div>
                   <Button variant="ghost" size="sm" onClick={() => setShowByokInstructions(!showByokInstructions)}>
                     {showByokInstructions ? 'Hide instructions' : 'How to get a free key?'}
                   </Button>
                   {showByokInstructions && (
-                    <ol className="mt-2 space-y-1.5 text-xs text-slate-300">
-                      <li className="flex gap-2"><span className="font-bold text-cyan-400">1.</span> Open <span className="font-mono text-cyan-300">aistudio.google.com</span> and sign in with Google.</li>
-                      <li className="flex gap-2"><span className="font-bold text-cyan-400">2.</span> Click <span className="font-semibold">Create key</span> — a free key appears instantly.</li>
-                      <li className="flex gap-2"><span className="font-bold text-cyan-400">3.</span> Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).</li>
-                      <li className="flex gap-2"><span className="font-bold text-cyan-400">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>
+                    <ol className="mt-2 space-y-1.5 text-xs text-[var(--ai-ink-2)]">
+                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">1.</span> Open <span className="font-mono text-[var(--ai-accent)]">aistudio.google.com</span> and sign in with Google.</li>
+                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">2.</span> Click <span className="font-semibold">Create key</span> — a free key appears instantly.</li>
+                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">3.</span> Copy the key (starts with <span className="font-mono text-[var(--ai-accent)]">AIza…</span>).</li>
+                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>
                     </ol>
                   )}
                   <div className="mt-3 space-y-2">
-                    <label className="block text-xs font-semibold uppercase tracking-wide text-slate-400">Your Google AI Studio Access Key</label>
+                    <label className="block text-xs font-semibold uppercase tracking-wide text-[var(--ai-muted)]">Your Google AI Studio Access Key</label>
                     <div className="flex flex-wrap gap-2">
                       <input
                         aria-label="Your Personal AI Access Key"
@@ -2282,7 +2282,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         placeholder="Paste AIzaSy… key here"
                         value={byokKeyDraft}
                         onChange={(e) => setByokKeyDraft(e.target.value)}
-                        className="flex-1 min-w-[200px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
+                        className="flex-1 min-w-[200px] rounded-xl border border-[var(--ai-line)] bg-[var(--ai-bg)] px-3 py-2 text-xs text-[var(--ai-ink)] font-mono"
                       />
                       <Button
                         variant="success"
@@ -2311,8 +2311,8 @@ export const ConnectAIAssistant: React.FC = () => {
                         {byokSaved ? 'Saved ✓' : 'Save Key'}
                       </Button>
                     </div>
-                    {byokSaved && <p className="text-xs text-emerald-400">Key saved! Your AI is now unlimited and free.</p>}
-                    <label className="flex items-center gap-2 text-xs text-slate-400">
+                    {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved! Your AI is now unlimited and free.</p>}
+                    <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
                       Share with community (other users can use this key when theirs is unavailable)
                     </label>

@@ -517,7 +517,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                 <p className="text-xs text-slate-400">
                   Set the global Free limit, Paid limit, Monthly Dual-Cap, or mark any feature Free/Off across the platform.
                 </p>
-                <p className="text-xs text-amber-300/80 mt-1">
+                <p className="text-xs text-amber-300 mt-1">
                   🔒 Features marked "Institution Only" are locked for solo teachers — they unlock only when a teacher links to an institution.
                   Solo teachers automatically get free student limits on all other features.
                 </p>
