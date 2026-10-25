@@ -216,15 +216,15 @@ const AllPlansSubTab: React.FC<{
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-cyan-300">{entry.analytics.totalPurchases}</p>
-                        <p className="text-[10px] text-slate-500">Purchases</p>
+                        <p className="text-xs text-slate-500">Purchases</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-emerald-300">₹{entry.analytics.totalRevenueInr}</p>
-                        <p className="text-[10px] text-slate-500">Revenue</p>
+                        <p className="text-xs text-slate-500">Revenue</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-indigo-300">{entry.analytics.activeSubscribers}</p>
-                        <p className="text-[10px] text-slate-500">Active</p>
+                        <p className="text-xs text-slate-500">Active</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -309,15 +309,15 @@ const AllPlansSubTab: React.FC<{
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-cyan-300">{entry.analytics.totalPurchases}</p>
-                        <p className="text-[10px] text-slate-500">Purchases</p>
+                        <p className="text-xs text-slate-500">Purchases</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-emerald-300">₹{entry.analytics.totalRevenueInr}</p>
-                        <p className="text-[10px] text-slate-500">Revenue</p>
+                        <p className="text-xs text-slate-500">Revenue</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-indigo-300">{entry.analytics.activeSubscribers}</p>
-                        <p className="text-[10px] text-slate-500">Active</p>
+                        <p className="text-xs text-slate-500">Active</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -575,6 +575,7 @@ const PaymentsSubTab: React.FC = () => {
 
       {/* Payment table */}
       <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+        <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
@@ -598,7 +599,7 @@ const PaymentsSubTab: React.FC = () => {
                 <tr key={p.id} className="hover:bg-slate-900/50">
                   <td className="px-4 py-2.5 text-slate-400">{p.date}</td>
                   <td className="px-4 py-2.5">
-                    <span className={`font-mono text-[10px] uppercase ${p.source === 'plan' ? 'text-cyan-300' : p.source === 'seat' ? 'text-indigo-300' : 'text-slate-400'}`}>
+                    <span className={`font-mono text-xs uppercase ${p.source === 'plan' ? 'text-cyan-300' : p.source === 'seat' ? 'text-indigo-300' : 'text-slate-400'}`}>
                       {p.source}
                     </span>
                   </td>
@@ -609,7 +610,7 @@ const PaymentsSubTab: React.FC = () => {
                   </td>
                   <td className="px-4 py-2.5 text-center">
                     <span
-                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[10px] font-bold ${
+                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-bold ${
                         p.status === 'refunded'
                           ? 'border-violet-400/20 bg-violet-400/10 text-violet-200'
                           : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200'
@@ -623,6 +624,7 @@ const PaymentsSubTab: React.FC = () => {
             )}
           </tbody>
         </table>
+        </div>
       </div>
       {filtered.length > 100 && (
         <p className="text-xs text-slate-500 text-center">
@@ -734,6 +736,7 @@ const AnalyticsSubTab: React.FC = () => {
         <div className="border-b border-slate-800 px-4 py-3">
           <h3 className="text-sm font-bold text-slate-200">Per-Plan Breakdown</h3>
         </div>
+        <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
@@ -765,6 +768,7 @@ const AnalyticsSubTab: React.FC = () => {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Monthly trend */}

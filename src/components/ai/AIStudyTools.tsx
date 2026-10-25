@@ -1430,8 +1430,8 @@ export const AIStudyTools: React.FC = () => {
                             className="h-3.5 w-3.5 accent-cyan-400"
                           />
                           <span>
-                            🌍 Share my key with community — other users without their own key can
-                            use it for unlimited AI too!
+                            🌍 Share my key with community — other students without their own key
+                            can use it within its daily limit.
                           </span>
                         </label>
                       </div>
@@ -1760,7 +1760,7 @@ export const AIStudyTools: React.FC = () => {
                   </div>
                   {byokSaved && (
                     <p className="text-xs text-emerald-400">
-                      Key saved! Your AI is now unlimited and free.
+                      Key saved. Your own key now carries your AI requests, up to 200 a day.
                     </p>
                   )}
                   <label className="flex items-center gap-2 text-xs text-slate-400">

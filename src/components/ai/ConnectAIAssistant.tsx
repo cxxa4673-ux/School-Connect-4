@@ -195,7 +195,7 @@ export const ConnectAIAssistant: React.FC = () => {
 
   // ── BYOK (Bring Your Own Key) state ───────────────────────────────
   // Class 9+ students and teachers can add their own Gemini API key for
-  // free, unlimited AI. When a quota error occurs in chat, we surface a
+  // free AI on their own key (capped at 200 requests a day, not unlimited).
   // clickable "Add your API key" button that opens this drawer.
   const canUseByok =
     currentUser?.role === 'teacher' ||
@@ -717,8 +717,8 @@ export const ConnectAIAssistant: React.FC = () => {
       if (isQuotaErr) {
         byokCta = true;
         fallbackText = sub.byokGeminiKey
-          ? `Your AI quota is exhausted for today. You can add or replace your own API key for unlimited free AI — click "Add your API key" below to manage your key.`
-          : `Your AI quota is exhausted for today. Add your own free Gemini API key to get unlimited AI — click "Add your API key" below to get started.`;
+          ? `Your AI quota is exhausted for today. Your own key gives you up to 200 AI requests a day — click "Add your API key" below to manage it.`
+          : `Your AI quota is exhausted for today. Add your own free Gemini API key — it gives you up to 200 AI requests a day — click "Add your API key" below to get started.`;
       } else {
         fallbackText = `I'm having trouble reaching the AI service right now (${why}), but I can still guide you for ${currentExam}. Try: (1) review your last mock's incorrect questions topic-by-topic, (2) spend 20 minutes on spaced revision of those topics, and (3) attempt a short booster test. Tap "Diagnose My Mistakes" above once you've taken a mock.`;
         if (currentUser.role === 'parent') {
@@ -2311,7 +2311,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         {byokSaved ? 'Saved ✓' : 'Save Key'}
                       </Button>
                     </div>
-                    {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved! Your AI is now unlimited and free.</p>}
+                    {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
                       Share with community (other users can use this key when theirs is unavailable)

@@ -47,6 +47,15 @@ class OfflineSyncService {
   /** Sync actions that permanently failed — surfaced to the user, not just the log. */
   private dropped: string[] = [];
   private isProcessing: boolean = false;
+  /**
+   * A pass that starts while another one is running must not be dropped on the
+   * floor. `getQueue()` is read ONCE at the top of a pass, so an action queued
+   * mid-pass was never seen by the running one and — because the offline branch
+   * of `queue()` skipped the call while `isProcessing` was true — nothing else
+   * ever picked it up. It sat in the queue until an `online` flap or a brand new
+   * queue write happened to poke the service again.
+   */
+  private rerunRequested = false;
   private listeners: Set<(status: SyncStatus) => void> = new Set();
 
   constructor() {
@@ -93,9 +102,10 @@ class OfflineSyncService {
     logSyncInfo(`[sync] Queued action: ${action.type}`);
     this.notifyListeners();
 
-    // Process immediately if online
-    if (this.isOnline && !this.isProcessing) {
-      this.processQueue();
+    // Process immediately if online. `processQueue` guards itself, and it
+    // remembers a request that arrives mid-pass so the new row is not stranded.
+    if (this.isOnline) {
+      void this.processQueue();
     }
 
     return syncAction.id;
@@ -105,7 +115,13 @@ class OfflineSyncService {
    * Process all queued actions
    */
   async processQueue(): Promise<void> {
-    if (this.isProcessing || !this.isOnline) return;
+    if (!this.isOnline) return;
+    if (this.isProcessing) {
+      // Do not lose the wake-up: the running pass has already snapshotted the
+      // queue, so anything queued after that snapshot needs a second pass.
+      this.rerunRequested = true;
+      return;
+    }
 
     this.isProcessing = true;
     let nextWakeAt = 0;
@@ -161,12 +177,21 @@ class OfflineSyncService {
       logger.error('[sync] Queue processing failed:', error);
     } finally {
       this.isProcessing = false;
-      // Retry-after-backoff must actually happen even without another online
-      // event; a timer per pass is bounded by MAX_ATTEMPTS (each failure
-      // increments attempts, the action is dropped at the budget).
-      if (nextWakeAt && this.isOnline) {
-        const delay = Math.max(1000, nextWakeAt - Date.now());
-        window.setTimeout(() => { void this.processQueue(); }, Math.min(delay, MAX_DELAY));
+      if (this.rerunRequested && this.isOnline) {
+        // Actions arrived while the snapshot was being worked through — run
+        // again immediately so a message sent during a sync is not waiting for
+        // an unrelated event to be delivered.
+        this.rerunRequested = false;
+        void this.processQueue();
+      } else {
+        this.rerunRequested = false;
+        // Retry-after-backoff must actually happen even without another online
+        // event; a timer per pass is bounded by MAX_ATTEMPTS (each failure
+        // increments attempts, the action is dropped at the budget).
+        if (nextWakeAt && this.isOnline) {
+          const delay = Math.max(1000, nextWakeAt - Date.now());
+          window.setTimeout(() => { void this.processQueue(); }, Math.min(delay, MAX_DELAY));
+        }
       }
     }
   }

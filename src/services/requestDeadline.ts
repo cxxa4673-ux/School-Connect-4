@@ -12,10 +12,37 @@ import { forViewer, userFacingMessage } from '../lib/userFacingError';
 /** Generous but finite: long enough for a slow model, short enough to notice. */
 export const DEFAULT_AI_TIMEOUT_MS = 60_000;
 
-/** Returns an abort signal for `fetch`, or undefined on ancient browsers. */
+/**
+ * Returns an abort signal for `fetch`, or undefined when the browser has no way
+ * to make one.
+ *
+ * `AbortSignal.timeout` is the right primitive but it only exists from Safari 16
+ * (2022) — and on every older browser this module's whole reason for existing
+ * was missing: the signal came back `undefined`, `fetch` had no deadline, and a
+ * stalled server left the spinner turning forever. The fallback builds the same
+ * deadline out of `AbortController` + `setTimeout`, so "60 s and then a real
+ * message" holds everywhere the app runs. The timer is deliberately not cleared:
+ * it fires at most once, long after the request has settled, and aborting a
+ * finished request is a no-op.
+ */
 export function deadlineSignal(ms: number = DEFAULT_AI_TIMEOUT_MS): AbortSignal | undefined {
   const ctor = (globalThis as { AbortSignal?: { timeout?: (ms: number) => AbortSignal } }).AbortSignal;
-  return typeof ctor?.timeout === 'function' ? ctor.timeout(ms) : undefined;
+  if (typeof ctor?.timeout === 'function') return ctor.timeout(ms);
+
+  const controller =
+    typeof AbortController === 'function' ? new AbortController() : null;
+  if (!controller) return undefined;
+  const timer = setTimeout(() => {
+    try {
+      controller.abort();
+    } catch {
+      /* already aborted / engine refused — the caller still fails its fetch */
+    }
+  }, Math.max(0, ms));
+  // Node keeps the process alive for a pending timer, and `unref` exists there
+  // only; in the browser this is simply absent.
+  (timer as unknown as { unref?: () => void }).unref?.();
+  return controller.signal;
 }
 
 /** True when a fetch failed because our own deadline (or the caller) fired. */

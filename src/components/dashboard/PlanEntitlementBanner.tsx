@@ -651,7 +651,7 @@ export const PlanEntitlementBanner: React.FC = () => {
               onChange={(e) => setByokShareCommunity(e.target.checked)}
               className="h-3.5 w-3.5 accent-cyan-400"
             />
-            <span>🌍 Share my key with community — other users without their own key can use it for unlimited AI too!</span>
+            <span>🌍 Share my key with community — other students without their own key can use it within its daily limit.</span>
           </label>
         </div>
       )}

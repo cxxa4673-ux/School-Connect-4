@@ -169,6 +169,13 @@ export async function uploadDirectFile(
   if (!isAllowedUploadType(file.type)) {
     return { ok: false, error: 'Only PDF, image, audio or video files can be uploaded.' };
   }
+  // Already-cancelled upload: the signal was aborted before we got here (the
+  // chooser was dismissed, the sheet closed), so do not spend the user's data
+  // on bytes nobody is waiting for. The PUT below does listen for abort, but
+  // only from that point on.
+  if (options.signal?.aborted) {
+    return { ok: false, error: 'Upload cancelled.' };
+  }
   if (!serverDataPlaneAvailable()) {
     // Demo/local mode has no server to sign anything — keep the preview.
     return uploadChatFile(file);

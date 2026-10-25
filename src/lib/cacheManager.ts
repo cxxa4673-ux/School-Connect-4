@@ -169,11 +169,21 @@ export class CacheManager {
   }
 
   /**
-   * Clear all cache for this store
+   * Clear all cache for this store.
+   *
+   * The metadata rows live in their own store (`CACHE_META`, keyed
+   * `meta_<store>_<key>`), so clearing this store alone left one orphan row per
+   * cached key behind — forever, because nothing else ever reads or prunes
+   * them. Both `clearAll` and the quota auto-cleanup now delete the matching
+   * metadata with the entry it describes.
    */
   async clearAll(): Promise<boolean> {
     try {
+      const all = await storage.getAll<CacheEntry<any> & { id: string }>(this.store);
       await storage.clear(this.store);
+      for (const entry of all) {
+        await this.deleteMeta(entry.id);
+      }
       return true;
     } catch {
       return false;
@@ -264,6 +274,7 @@ export class CacheManager {
 
       for (const entry of toRemove) {
         await storage.del(this.store, entry.id);
+        await this.deleteMeta(entry.id);
       }
 
       logger.info(`[cache] Auto-cleaned ${removeCount} old entries`);
