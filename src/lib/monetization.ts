@@ -211,6 +211,19 @@ export interface UserSubscriptionState {
     parentAiReports: number;
   };
   lastActiveAt: string;
+  /**
+   * The most recent ONLINE payment for this account — what support needs when a
+   * student says "I paid but have no pass". Written only after the server
+   * verified the capture; an offline order leaves it unset.
+   */
+  lastPayment?: {
+    gateway: string;
+    paymentId: string;
+    gatewayOrderId?: string;
+    planId: string;
+    amountInr: number;
+    paidAt: string;
+  };
 }
 
 export interface PlatformMonetizationConfig {
@@ -231,6 +244,16 @@ export interface PlatformMonetizationConfig {
   communityByokKeys: CommunityKeyEntry[];
   /** Plan & payment analytics — daily records for per-plan tracking. */
   planAnalytics: PlanAnalyticsEntry[];
+  /**
+   * Ids of analytics events the server has already counted (bounded, oldest
+   * dropped first).
+   *
+   * Every event POST now carries an id, so a retried request — flaky network, a
+   * reload mid-flight, a double-tap — updates the totals once instead of twice.
+   * The browser cannot make this idempotent on its own: it is the server that
+   * has to remember what it already counted.
+   */
+  planAnalyticsEventIds?: string[];
 }
 
 export interface CommunityKeyEntry {
@@ -308,8 +331,12 @@ export interface PlatformEarningsSummary {
   totalRevenueInr: number;
   /** Everything collected before refunds. */
   grossRevenueInr: number;
-  /** Money refunded to customers (plan passes; store refunds live in commerce). */
+  /** Money refunded to customers, plan passes plus book-store orders. */
   refundsInr: number;
+  /** The plan-pass part of `refundsInr`. */
+  planRefundsInr: number;
+  /** The book-store part of `refundsInr` (local-mode order log). */
+  storeRefundsInr: number;
   planRevenueInr: number;
   storeRevenueInr: number;
   seatRevenueInr: number;
@@ -785,6 +812,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
   institutionLicenses: {},
   communityByokKeys: [],
   planAnalytics: [],
+  planAnalyticsEventIds: [],
 };
 
 /** Determine whether a class string belongs to Junior (1–8) or Senior (9–12/Dropper). */

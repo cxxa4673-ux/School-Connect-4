@@ -57,7 +57,9 @@ describe('free → paid funnel', () => {
     // The reserved row is a measurement, never a sellable plan.
     expect(getPlanAnalytics(FREE_USAGE_PLAN_ID).totalPurchases).toBe(0);
     expect(getPlanAnalytics(FREE_USAGE_PLAN_ID).totalRevenueInr).toBe(0);
-    expect(postedEvents()).toContainEqual({ eventType: 'free_user_started', planId: FREE_USAGE_PLAN_ID });
+    expect(postedEvents()).toContainEqual(
+      expect.objectContaining({ eventType: 'free_user_started', planId: FREE_USAGE_PLAN_ID }),
+    );
   });
 
   it('counts one free user once per day, not once per AI message', () => {
@@ -110,7 +112,9 @@ describe('refund bookkeeping', () => {
 
   it('mirrors a refund to the server so other devices see it', () => {
     trackPlanRefund('senior_1m', 25);
-    expect(postedEvents()).toContainEqual({ eventType: 'refund', planId: 'senior_1m', amountInr: 25 });
+    expect(postedEvents()).toContainEqual(
+      expect.objectContaining({ eventType: 'refund', planId: 'senior_1m', amountInr: 25 }),
+    );
   });
 
   it('never reports negative earnings when refunds exceed sales', () => {
@@ -133,6 +137,69 @@ describe('plan view funnel', () => {
   it('mirrors a plan view to the server', () => {
     trackPlanView('senior_1m');
     expect(getPlanAnalytics('senior_1m').freeUsersSeen).toBe(1);
-    expect(postedEvents()).toContainEqual({ eventType: 'free_user_seen', planId: 'senior_1m' });
+    expect(postedEvents()).toContainEqual(
+      expect.objectContaining({ eventType: 'free_user_seen', planId: 'senior_1m' }),
+    );
+  });
+});
+
+describe('each event carries an id the server can de-duplicate', () => {
+  it('sends a unique eventId with every analytics event', async () => {
+    trackPlanPurchase('senior_1m', 35);
+    trackPlanRefund('senior_1m', 35);
+    trackFreeUserStarted(FREE_USAGE_PLAN_ID);
+    trackFreeToPaidUpgrade('senior_1m');
+    trackPlanView('senior_1m');
+
+    const events = postedEvents();
+    expect(events).toHaveLength(5);
+    const ids = events.map((e) => e.eventId);
+    expect(ids.every((id) => typeof id === 'string' && id.length >= 8)).toBe(true);
+    // Two different retries must never share an id; that would make the second
+    // event silently disappear.
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});
+
+describe('book-store revenue in the Earnings summary', () => {
+  const order = (over: Record<string, unknown> = {}) => ({
+    id: `ord_${Math.random().toString(36).slice(2)}`,
+    amountPaise: 50_000,
+    status: 'paid',
+    ...over,
+  });
+
+  it('counts the device order log the store actually writes', () => {
+    // The summary used to read `sc_store_orders`, a key no code writes, so a
+    // device with real sales still reported ₹0 store revenue.
+    window.localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([order({ id: 'ord_a' }), order({ id: 'ord_b' })]),
+    );
+    const summary = getPlatformEarningsSummary();
+    expect(summary.storeRevenueInr).toBe(1000);
+    expect(summary.grossRevenueInr).toBe(1000);
+  });
+
+  it('does not double-count the same order from both keys', () => {
+    const row = order({ id: 'ord_dup' });
+    window.localStorage.setItem('sc_store_orders_v1_all', JSON.stringify([row]));
+    window.localStorage.setItem('sc_store_orders', JSON.stringify([row]));
+    expect(getPlatformEarningsSummary().storeRevenueInr).toBe(500);
+  });
+
+  it('takes refunded store orders back out of earnings', () => {
+    window.localStorage.setItem(
+      'sc_store_orders_v1_all',
+      JSON.stringify([
+        order({ id: 'ord_paid' }),
+        order({ id: 'ord_refunded', status: 'refunded' }),
+      ]),
+    );
+    const summary = getPlatformEarningsSummary();
+    expect(summary.storeRevenueInr).toBe(500);
+    expect(summary.storeRefundsInr).toBe(500);
+    expect(summary.refundsInr).toBe(500);
+    expect(summary.totalRevenueInr).toBe(0);
   });
 });

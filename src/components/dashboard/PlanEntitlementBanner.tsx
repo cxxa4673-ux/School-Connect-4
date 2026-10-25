@@ -22,6 +22,7 @@ import {
   type PlatformMonetizationConfig,
 } from '../../lib/monetization';
 import { getActiveGateway } from '../../services/payments';
+import { planCheckoutAvailable, purchasePlanOnline } from '../../services/planCheckoutService';
 import {
   loadMonetizationConfig,
   getEffectiveUserSubscription,
@@ -32,6 +33,7 @@ import {
   checkAndConsumeAiQuota,
   getCommunityKey,
   trackPlanView,
+  recordPlanPayment,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
@@ -57,8 +59,10 @@ export const PlanEntitlementBanner: React.FC = () => {
     amountInr: number;
     note: string;
     confirmLabel: string;
-    run: () => void;
+    run: () => void | Promise<void>;
   }>(null);
+  /** True while the online payment window/verification is in flight. */
+  const [paying, setPaying] = useState(false);
 
   useEffect(() => {
     const refresh = () => {
@@ -138,12 +142,70 @@ export const PlanEntitlementBanner: React.FC = () => {
    * deployment: plans are not run through the book-store gateway yet, so the
    * amount is always an offline order — never a card charge.
    */
+  const onlineCheckout = planCheckoutAvailable();
   const paymentModeNote = (() => {
+    if (onlineCheckout) {
+      return `Payment mode: online. ₹${confirmPurchase?.amountInr ?? 0} is charged through Razorpay, and the plan unlocks only after the server confirms the payment.`;
+    }
     const gateway = getActiveGateway();
     return gateway.id === 'manual'
       ? 'Payment mode: offline (UPI / cash / school counter). No card is charged inside the app — the amount is recorded as an order on the payment ledger for collection.'
-      : `Payment mode: offline order. A ${gateway.label} gateway is configured for book sales, but plan checkout is not connected to it yet, so no card is charged inside the app — the amount is recorded for collection.`;
+      : `Payment mode: offline order. A ${gateway.label} gateway is configured for books, but plan checkout is not connected to it yet, so no card is charged inside the app — the amount is recorded for collection.`;
   })();
+
+  /**
+   * Buy a pass/booster: pay online when a gateway is configured, otherwise fall
+   * back to the offline order this app has always used — saying which one
+   * happened, never implying a card was charged when it was not.
+   */
+  const buy = async (opts: {
+    planId: string;
+    kind: 'plan' | 'booster';
+    title: string;
+    offlineRun: () => void;
+    offlineSuccess: string;
+  }) => {
+    if (!currentUser) return;
+    if (!onlineCheckout) {
+      opts.offlineRun();
+      showFlash(true, opts.offlineSuccess);
+      setExpandedPlans(false);
+      return;
+    }
+    setPaying(true);
+    const result = await purchasePlanOnline({
+      planId: opts.planId,
+      kind: opts.kind,
+      title: opts.title,
+      buyerName: currentUser.name,
+      buyerEmail: currentUser.email,
+      activate: ({ paymentId, gatewayOrderId, amountInr }) => {
+        opts.offlineRun();
+        recordPlanPayment(currentUser.id, {
+          gateway: 'razorpay',
+          paymentId,
+          gatewayOrderId,
+          planId: opts.planId,
+          amountInr,
+        });
+      },
+    });
+    setPaying(false);
+    if (result.ok) {
+      showFlash(true, `Payment received. ${opts.title} is now active on this account.`);
+      setExpandedPlans(false);
+      setTick((t) => t + 1);
+      return;
+    }
+    if (result.offline) {
+      // Gateway vanished between render and click (config changed, offline).
+      opts.offlineRun();
+      showFlash(true, opts.offlineSuccess);
+      setExpandedPlans(false);
+      return;
+    }
+    showFlash(false, result.error || 'Payment was not completed, so nothing was unlocked.');
+  };
 
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
@@ -511,15 +573,20 @@ export const PlanEntitlementBanner: React.FC = () => {
                       title: 'Add AI Booster credits',
                       amountInr: config.aiBoosterPriceInr,
                       note: `+${config.aiBoosterCredits} extra AI generations, added on top of this month's quota.`,
-                      confirmLabel: 'Confirm add-on',
-                      run: () => {
-                        purchaseAiBoosterPack(currentUser.id);
-                        setTick((t) => t + 1);
-                        showFlash(
-                          true,
-                          `+${config.aiBoosterCredits} AI Booster Credits added. ₹${config.aiBoosterPriceInr} recorded as an offline order.`,
-                        );
-                      },
+                      confirmLabel: onlineCheckout
+                        ? `Pay ₹${config.aiBoosterPriceInr}`
+                        : 'Confirm add-on',
+                      run: () =>
+                        buy({
+                          planId: 'ai-booster',
+                          kind: 'booster',
+                          title: `AI Booster (+${config.aiBoosterCredits} generations)`,
+                          offlineRun: () => {
+                            purchaseAiBoosterPack(currentUser.id);
+                            setTick((t) => t + 1);
+                          },
+                          offlineSuccess: `+${config.aiBoosterCredits} AI Booster Credits added. ₹${config.aiBoosterPriceInr} recorded as an offline order.`,
+                        }),
                     })
                   }
                 >
@@ -560,13 +627,19 @@ export const PlanEntitlementBanner: React.FC = () => {
                           title: `${plan.durationLabel} pass`,
                           amountInr: plan.priceInr,
                           note: `Valid for ${plan.durationDays} days from today. Everything unlocked — books, PYQ, custom CBT and the AI tools.`,
-                          confirmLabel: `Confirm ₹${plan.priceInr}`,
-                          run: () => {
-                            const res = activateIndependentPlan(currentUser, plan.id, institution);
-                            setTick((t) => t + 1);
-                            showFlash(res.ok, res.message);
-                            setExpandedPlans(false);
-                          },
+                          confirmLabel: onlineCheckout ? `Pay ₹${plan.priceInr}` : `Confirm ₹${plan.priceInr}`,
+                          run: () =>
+                            buy({
+                              planId: plan.id,
+                              kind: 'plan',
+                              title: plan.durationLabel,
+                              offlineRun: () => {
+                                const res = activateIndependentPlan(currentUser, plan.id, institution);
+                                setTick((t) => t + 1);
+                                if (!res.ok) showFlash(false, res.message);
+                              },
+                              offlineSuccess: `${plan.durationLabel} activated at ₹${plan.priceInr} — recorded as an offline order for collection.`,
+                            }),
                         })
                       }
                     >
@@ -612,13 +685,16 @@ export const PlanEntitlementBanner: React.FC = () => {
               <Button
                 variant="primary"
                 size="sm"
+                disabled={paying}
                 onClick={() => {
                   const action = confirmPurchase;
                   setConfirmPurchase(null);
-                  action.run();
+                  // `run` may open a payment window; its own result is reported
+                  // through the banner flash, so nothing is awaited here.
+                  void action.run();
                 }}
               >
-                {confirmPurchase.confirmLabel}
+                {paying ? 'Processing…' : confirmPurchase.confirmLabel}
               </Button>
             </div>
           </div>

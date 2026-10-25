@@ -379,6 +379,38 @@ export function activateIndependentPlan(
 }
 
 /**
+ * Record a VERIFIED online payment against the account.
+ *
+ * Called only after `/api/payments/plan/verify` confirmed the capture, so the
+ * browser never writes a payment reference it made up. It is deliberately a
+ * receipt, not an entitlement: the pass itself is granted by
+ * `activateIndependentPlan()`, which the caller runs first.
+ */
+export function recordPlanPayment(
+  userId: string,
+  payment: {
+    gateway: string;
+    paymentId: string;
+    gatewayOrderId?: string;
+    planId: string;
+    amountInr: number;
+  },
+): UserSubscriptionState {
+  const current = loadUserSubscription(userId);
+  return saveUserSubscription({
+    ...current,
+    lastPayment: {
+      gateway: payment.gateway || 'razorpay',
+      paymentId: payment.paymentId,
+      gatewayOrderId: payment.gatewayOrderId,
+      planId: payment.planId,
+      amountInr: payment.amountInr,
+      paidAt: new Date().toISOString(),
+    },
+  });
+}
+
+/**
  * Upgrade a Junior Pass (Class 1–8) to Senior Pass (Class 9–12/Dropper) by paying only the difference.
  */
 export function upgradeJuniorToSeniorPass(
@@ -1123,6 +1155,19 @@ function savePlanAnalyticsEntries(entries: PlanAnalyticsEntry[]): void {
 }
 
 /**
+ * A unique id for one analytics event, so the server can count it exactly once.
+ *
+ * Each analytics POST from this file used to be a blind "increment" that a retry
+ * could apply twice (flaky network, a reload mid-flight, a double-tap). The id
+ * travels with the event and lives in a bounded list on the server config.
+ */
+function newAnalyticsEventId(): string {
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID().replace(/-/g, '');
+  return `ev_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+}
+
+/**
  * Record a plan purchase. Updates daily analytics for the plan.
  * Called when a user successfully activates a paid plan.
  * Records to localStorage AND syncs to server KV so platform admin analytics are accurate.
@@ -1152,7 +1197,7 @@ export function trackPlanPurchase(planId: string, amountInr: number): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'purchase', planId, amountInr }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'purchase', planId, amountInr }),
     }).catch(() => { /* analytics sync failure should not break purchase */ });
   }
 }
@@ -1185,7 +1230,7 @@ export function trackPlanRefund(planId: string, amountInr: number): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'refund', planId, amountInr }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'refund', planId, amountInr }),
     }).catch(() => { /* analytics sync failure should not break the refund */ });
   }
 }
@@ -1217,7 +1262,7 @@ export function trackFreeUserStarted(planId: string): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'free_user_started', planId }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'free_user_started', planId }),
     }).catch(() => { /* analytics sync failure should not break */ });
   }
 }
@@ -1248,7 +1293,7 @@ export function trackFreeToPaidUpgrade(planId: string): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'upgrade_from_free', planId }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'upgrade_from_free', planId }),
     }).catch(() => { /* analytics sync failure should not break */ });
   }
 }
@@ -1279,7 +1324,7 @@ export function trackPlanView(planId: string): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'free_user_seen', planId }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'free_user_seen', planId }),
     }).catch(() => { /* analytics sync failure should not break the page */ });
   }
 }
@@ -1409,19 +1454,49 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
     seatRevenueInr += (lic.offlinePayments || []).reduce((sum, p) => sum + (p.amountInr || 0), 0);
   }
 
-  // Store revenue is separate — stored in platformCommerceService
+  /**
+   * Store revenue is separate — the book store keeps its own order log.
+   *
+   * The key read here used to be `sc_store_orders`, which no code has ever
+   * written: the store writes a per-buyer list (`sc_store_orders_v1_<uid>`) and
+   * a device-wide log (`sc_store_orders_v1_all`). So this tile was always ₹0 on
+   * a device with real sales, while the Payments tab could show them. Both keys
+   * are read now (legacy one last, for old browsers), de-duplicated by order id,
+   * and refunded orders come off the total instead of staying counted as
+   * revenue forever.
+   */
   let storeRevenueInr = 0;
+  let storeRefundsInr = 0;
   try {
-    const rawStore = window.localStorage.getItem('sc_store_orders');
-    if (rawStore) {
-      const orders = JSON.parse(rawStore);
-      if (Array.isArray(orders)) {
-        storeRevenueInr = orders
-          .filter((o: any) => o.status === 'paid' || o.status === 'succeeded')
-          .reduce((sum: number, o: any) => sum + (o.amountPaise || 0) / 100, 0);
+    const seen = new Set<string>();
+    const orders: any[] = [];
+    const pushRows = (raw: string | null) => {
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return;
+      for (const row of parsed) {
+        if (!row || typeof row !== 'object') continue;
+        const id = String((row as any).id || '');
+        if (id) {
+          if (seen.has(id)) continue;
+          seen.add(id);
+        }
+        orders.push(row);
       }
+    };
+    pushRows(window.localStorage.getItem('sc_store_orders_v1_all'));
+    pushRows(window.localStorage.getItem('sc_store_orders'));
+    // Gross store sales vs money handed back are counted separately; the net
+    // figure is derived once, below, together with plan refunds.
+    let grossStore = 0;
+    for (const o of orders) {
+      const paise = Number(o?.amountPaise) || 0;
+      if (!Number.isFinite(paise) || paise <= 0) continue;
+      if (o?.status === 'refunded') storeRefundsInr += paise / 100;
+      else if (o?.status === 'paid' || o?.status === 'succeeded') grossStore += paise / 100;
     }
-  } catch { /* ignore */ }
+    storeRevenueInr = grossStore;
+  } catch { /* ignore a corrupt log — revenue is not worth crashing a dashboard */ }
 
   const grossRevenueInr = planRevenueInr + storeRevenueInr + seatRevenueInr + boosterRevenueInr;
 
@@ -1430,7 +1505,8 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
    * gross only, so a fully refunded pass still looked like profit. Both numbers
    * are exposed: gross is what was collected, net is what the platform kept.
    */
-  const refundsInr = planEntries.reduce((sum, e) => sum + (e.refundsInr || 0), 0);
+  const planRefundsInr = planEntries.reduce((sum, e) => sum + (e.refundsInr || 0), 0);
+  const refundsInr = planRefundsInr + storeRefundsInr;
   const totalRevenueInr = Math.max(0, grossRevenueInr - refundsInr);
 
   // Top plans by revenue
@@ -1462,6 +1538,8 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
     totalRevenueInr,
     grossRevenueInr,
     refundsInr,
+    planRefundsInr,
+    storeRefundsInr,
     planRevenueInr,
     storeRevenueInr,
     seatRevenueInr,

@@ -73,6 +73,7 @@ import { evaluateObjectiveAnswer, normalizeIndices, optionLetters } from './src/
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { createPaymentRouter } from './src/server/paymentRoutes';
+import { createPlanPaymentRouter } from './src/server/planPaymentRoutes';
 import { screenUpload } from './src/lib/uploadGuard';
 import { fetchNcertPdf } from './src/server/ncertProxy';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
@@ -6679,6 +6680,34 @@ app.get('/api/monetization/config', rateLimiter, async (_req: Request, res: Resp
   return res.json({ ok: true, config: DEFAULT_MONETIZATION_CONFIG });
 });
 
+/**
+ * Plan checkout — the money half of "Unlock for ₹X".
+ *
+ * Mounted here (not with the book-store router) because it prices the purchase
+ * from the same live config the admin edits: the price must never come from the
+ * browser. With no Razorpay keys both routes answer `gateway_not_configured`
+ * and the plan dialog keeps using the offline flow.
+ */
+const loadMonetizationConfigForPayment = async (): Promise<PlatformMonetizationConfig> => {
+  try {
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    if (raw) return { ...DEFAULT_MONETIZATION_CONFIG, ...(JSON.parse(raw) as Partial<PlatformMonetizationConfig>) };
+  } catch {
+    /* corrupt KV record — fall back to the shipped prices rather than 500 */
+  }
+  return DEFAULT_MONETIZATION_CONFIG;
+};
+
+app.use(
+  '/api/payments',
+  createPlanPaymentRouter({
+    requireAuth: requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void,
+    limiter: storePayLimiter,
+    env: envValue,
+    loadConfig: loadMonetizationConfigForPayment,
+  }),
+);
+
 /** PUT/POST /api/platform-admin/monetization/config — Platform Admin updates live pricing, slabs, or custom SC-INS-xxxx plans. */
 const handleSavePlatformMonetizationConfig = async (req: Request, res: Response) => {
   const { email } = sessionUser(req);
@@ -6758,6 +6787,20 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
     const entries = Array.isArray(currentConfig.planAnalytics) ? currentConfig.planAnalytics : [];
+
+    /**
+     * Idempotency: the browser retries this POST (a reload, a flaky connection,
+     * a double-tap), and each body carries a unique `eventId`. Counting the same
+     * id twice is how an analytics number stops being a fact — so a repeated id
+     * only reports the current totals back.
+     */
+    const eventId = sanitizeString(req.body?.eventId, 60);
+    const seenEventIds = Array.isArray(currentConfig.planAnalyticsEventIds)
+      ? currentConfig.planAnalyticsEventIds.filter((id): id is string => typeof id === 'string')
+      : [];
+    if (eventId && seenEventIds.includes(eventId)) {
+      return res.json({ ok: true, duplicate: true });
+    }
     const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
     if (idx >= 0) {
       if (eventType === 'purchase') { entries[idx].purchases += 1; entries[idx].revenueInr += amountInr; }
@@ -6777,9 +6820,14 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
         upgradesFromFree: eventType === 'upgrade_from_free' ? 1 : 0,
       });
     }
+    // Bounded memory: only the most recent ids matter (a retry arrives within
+    // seconds or minutes, not weeks), and an unbounded list would grow in KV
+    // forever.
+    const nextEventIds = eventId ? [...seenEventIds, eventId].slice(-500) : seenEventIds;
     const nextConfig: PlatformMonetizationConfig = {
       ...currentConfig,
       planAnalytics: entries,
+      planAnalyticsEventIds: nextEventIds,
       version: (Number(currentConfig.version) || 1) + 1,
       updatedAt: new Date().toISOString(),
     };
