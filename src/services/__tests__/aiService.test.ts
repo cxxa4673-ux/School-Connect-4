@@ -48,6 +48,48 @@ describe('sendAIChatMessage', () => {
   });
 
   /**
+   * BYOK / community / campus keys: the quota engine picks one, and the server
+   * must receive it — otherwise "Unlimited (Own Key)" is a lie and the platform
+   * key pays for every call.
+   */
+  it('forwards the caller-supplied AI key the quota engine selected', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(200, { reply: 'ok' }));
+    vi.stubGlobal('fetch', fetchMock);
+    const key = `AIza${'a'.repeat(35)}`;
+
+    await sendAIChatMessage(
+      [{ id: 'm1', sender: 'user', text: 'hi', timestamp: 'now' }],
+      'student',
+      'JEE Main',
+      'u1',
+      undefined,
+      undefined,
+      key,
+    );
+
+    const body = JSON.parse(String((fetchMock.mock.calls[0] as unknown[])[1] && ((fetchMock.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(body.byokKey).toBe(key);
+  });
+
+  it('drops a key that is not shaped like a Google AI Studio key', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(200, { reply: 'ok' }));
+    vi.stubGlobal('fetch', fetchMock);
+
+    await sendAIChatMessage(
+      [{ id: 'm1', sender: 'user', text: 'hi', timestamp: 'now' }],
+      'student',
+      'JEE Main',
+      'u1',
+      undefined,
+      undefined,
+      'sk-not-a-google-key',
+    );
+
+    const body = JSON.parse(String(((fetchMock.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(body.byokKey).toBeUndefined();
+  });
+
+  /**
    * A canned offline reply has to be identifiable as DATA, not only as prose:
    * the bubble renders a "canned reply" band from `source`/`note`, so a student
    * cannot mistake generic "3-step approach" text for a solved question.

@@ -9670,6 +9670,18 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const bodyUserId = sanitizeString(req.body?.userId, 120);
     const userId = sessionUserId || bodyUserId;
 
+    /**
+     * BYOK / community / campus key, selected and rate-limited by the client's
+     * quota engine (`checkAndConsumeAiQuota`). It replaces the platform's Gemini
+     * key for THIS request only.
+     *
+     * Rules: it must look like a Google AI Studio key, it is never logged, never
+     * echoed and never stored — and it is ignored when the body carries anything
+     * else, so a malformed value cannot smuggle a different provider URL in.
+     */
+    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
+    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
     // normalisation, a 12k ceiling instead of 4k — see `sanitizeChatMessage`).
@@ -10090,6 +10102,7 @@ Answer hygiene (applies to every reply you write):
         // `temperature` sits at 0.2: this route answers maths/doubt questions
         // where 0.6 buys fluent nonsense instead of a cleaner step order.
         const result = await generateWithFallback({
+          geminiKeyOverride: byokKey,
           // One deadline for the whole chain walk. Without it the first slow
           // provider can consume the entire serverless function window (60s) and
           // a big question ends in a platform kill — a dead spinner with nothing

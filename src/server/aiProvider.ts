@@ -73,6 +73,16 @@ export interface AiRequest {
   /** Reserve time for a configured backup instead of letting the first stall consume the deadline. */
   reserveFallbackMs?: number;
   /**
+   * A key the CALLER brought (BYOK / community pool / campus key), used for
+   * this one request instead of the platform's Gemini key.
+   *
+   * `checkAndConsumeAiQuota()` on the client already enforces the per-key daily
+   * limits and hands back the key it selected; the server only needs to spend
+   * that key for the duration of this call. It is never persisted, never
+   * echoed in a response and never logged — see `configForRequest()`.
+   */
+  geminiKeyOverride?: string;
+  /**
    * Wall-clock budget for the WHOLE chain walk, as an absolute epoch ms.
    *
    * Why a deadline and not just a per-call timeout: on a serverless platform the
@@ -208,6 +218,29 @@ export function aiProviderConfig(): ProviderConfig {
     timeoutMs: envNumber('AI_TIMEOUT_MS', 45_000, 5_000, 180_000),
     order: aiProviderOrder(),
   };
+}
+
+/**
+ * The provider config for ONE request, with a caller-supplied Gemini key patched
+ * in when the request carries one.
+ *
+ * Why this exists: the client has always had a BYOK box ("add your own free
+ * Gemini key for unlimited AI") and a shared community/campus key pool, and the
+ * quota engine picked one of those keys for every chat. Nothing ever sent it,
+ * so the platform key paid for every call while the UI said "Unlimited (Own
+ * Key)". The override only replaces `gemini.key`; provider order, models,
+ * search grounding and every other provider stay exactly as configured.
+ *
+ * Callers pass a value that already passed shape validation server-side, and it
+ * is used transiently: no storage, no logging.
+ */
+export function configForRequest(
+  req: Pick<AiRequest, 'geminiKeyOverride'>,
+  cfg: ProviderConfig = aiProviderConfig()
+): ProviderConfig {
+  const override = String(req.geminiKeyOverride || '').trim();
+  if (!override) return cfg;
+  return { ...cfg, gemini: { ...cfg.gemini, key: override } };
 }
 
 /**
@@ -1056,7 +1089,7 @@ async function dispatch(name: AiProviderName, req: AiRequest, cfg: ProviderConfi
  * photo question from the caption alone is worse than not answering.
  */
 export async function generateWithFallback(req: AiRequest): Promise<AiResult | null> {
-  const cfg = aiProviderConfig();
+  const cfg = configForRequest(req);
   const label = req.label || 'ai';
   const attempts: string[] = [];
   const order = aiProviderOrderForRequest(req, cfg.order);
@@ -1124,7 +1157,7 @@ export interface AiAttemptReport {
  */
 export async function generateAndReport(req: AiRequest): Promise<AiAttemptReport> {
   const started = Date.now();
-  const cfg = aiProviderConfig();
+  const cfg = configForRequest(req);
   const label = req.label || 'ai-probe';
   const attempts: string[] = [];
   const order = aiProviderOrderForRequest(req, cfg.order);

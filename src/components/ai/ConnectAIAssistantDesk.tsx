@@ -41,7 +41,11 @@ import {
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { bandForClass, createDefaultUserSubscription } from '../../lib/monetization';
-import { saveUserByokGeminiKey, loadUserSubscription } from '../../services/monetizationService';
+import {
+  saveUserByokGeminiKey,
+  loadUserSubscription,
+  checkAndConsumeAiQuota,
+} from '../../services/monetizationService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
@@ -123,6 +127,7 @@ export const ConnectAIAssistant: React.FC = () => {
     deleteAiChatThread,
     childDisplayName,
     childMirror,
+    institution,
   } = useApp();
   const { addFlashcard } = useStudy();
   /** Deck names already imported from mentor replies this session (avoid re-saving). */
@@ -587,6 +592,33 @@ export const ConnectAIAssistant: React.FC = () => {
         recentWrong: recentMistakes(realAttempts),
       };
 
+      /**
+       * Spend the plan's AI-chat allowance.
+       *
+       * `checkAndConsumeAiQuota()` was only ever called with `consume = false`
+       * from the dashboard banner, so the free "10 chats/day" cap never
+       * decremented, the meters never moved, and booster credits were never
+       * used. It also decides WHICH key answers: the student's own key, a
+       * community key, or the campus key — that key is handed to the server for
+       * this request instead of the platform key.
+       *
+       * Peek first, spend only after the reply lands: a network failure must not
+       * burn a student's last message.
+       */
+      const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+      if (!quota.allowed) {
+        addAIMessage({
+          sender: 'ai',
+          text:
+            quota.reason ||
+            'Your AI quota for now is used up. Add your own free AI key from the panel below, or come back after the daily reset.',
+          byokCta: canUseByok,
+        });
+        setIsLoading(false);
+        setIsAILoading(false);
+        return;
+      }
+
       const answer = await sendAIChatMessage(
         [
           ...aiMessages.filter((m) => m.sender === 'user' || m.sender === 'ai'),
@@ -597,7 +629,10 @@ export const ConnectAIAssistant: React.FC = () => {
         currentUser.id,
         imageToSend || undefined,
         roleContext,
+        quota.byokKey,
       );
+      // The reply is in hand, so the unit is really spent.
+      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
 
       // When the mentor returns a topic/revision deck as a table (or numbered
       // Q/A pairs), persist those cards into Revision Hub immediately. Without

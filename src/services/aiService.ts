@@ -185,6 +185,11 @@ async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortS
  * @param userId     best-effort user id for per-user token capping
  * @param image      optional image payload for vision questions
  * @param roleContext optional persona context (childName, batchName, accuracy, weakTopics, …)
+ * @param byokKey    the Gemini key the quota engine selected for this call — the
+ *                   student's own key, a community key or the campus key. The
+ *                   server spends it instead of the platform key for this one
+ *                   request (see `configForRequest()` in src/server/aiProvider.ts).
+ *                   Omit it and the platform key answers.
  */
 export async function sendAIChatMessage(
   messages: AIChatMessage[],
@@ -192,7 +197,8 @@ export async function sendAIChatMessage(
   exam: ExamType,
   userId: string,
   image?: { data: string; mimeType: string; previewUrl?: string; fileName?: string } | null,
-  roleContext?: Record<string, unknown>
+  roleContext?: Record<string, unknown>,
+  byokKey?: string
 ): Promise<{
   text: string;
   source?: string;
@@ -222,6 +228,10 @@ export async function sendAIChatMessage(
   if (image && image.data) {
     body.image = { data: image.data, mimeType: image.mimeType, fileName: image.fileName };
   }
+  // Only the shape the server accepts; anything else is dropped here rather
+  // than sent and rejected there.
+  const key = typeof byokKey === 'string' ? byokKey.trim() : '';
+  if (/^AIza[0-9A-Za-z_-]{30,70}$/.test(key)) body.byokKey = key;
 
   const data = await postJson<{
     reply?: string;
