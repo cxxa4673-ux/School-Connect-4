@@ -18,6 +18,7 @@ import {
   type UserSubscriptionState,
 } from '../lib/monetization';
 import type { Institution, UserProfile } from '../types';
+import { dateInAppZone } from '../lib/appDate';
 
 const CONFIG_STORAGE_KEY = 'sc_monetization_config_v3';
 const SUB_STORAGE_PREFIX = 'sc_user_subscription_v3_';
@@ -69,7 +70,7 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
 
 /** Normalize a stored CommunityKeyEntry to ensure all fields exist. */
 function normalizeKeyEntry(raw: Partial<CommunityKeyEntry>): CommunityKeyEntry {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dateInAppZone();
   return {
     key: raw.key || '',
     contributorId: raw.contributorId || 'unknown',
@@ -142,7 +143,9 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
     if (!raw) return createDefaultUserSubscription(cleanId);
     const parsed = JSON.parse(raw) as Partial<UserSubscriptionState>;
     const base = createDefaultUserSubscription(cleanId);
-    const today = new Date().toISOString().slice(0, 10);
+    // Same day/month keys the default state writes (Asia/Kolkata), so the
+    // counters reset when the student's own day changes — not at 05:30 IST.
+    const today = dateInAppZone();
     const month = today.slice(0, 7);
 
     const dailyUsage =
@@ -515,7 +518,9 @@ export function saveUserByokGeminiKey(
 const COMMUNITY_KEY_STORAGE = 'sc_community_byok_pool_v1';
 
 function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
+  // Community keys reset on the product's day (Asia/Kolkata), like the plan
+  // quotas — a UTC key handed a shared key a fresh allowance at 05:30 IST.
+  return dateInAppZone();
 }
 
 /** Load all community key entries, normalizing and resetting daily counters. */
@@ -1106,7 +1111,9 @@ function markFreeUsageStarted(userId: string): void {
 const PLAN_ANALYTICS_STORAGE = 'sc_plan_analytics_v1';
 
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  // Analytics buckets use the same day the admin dashboard is read in; a UTC
+  // bucket split one IST evening's sales across two rows.
+  return dateInAppZone();
 }
 
 /**

@@ -1,4 +1,5 @@
 import type { Institution, Question, Test, TestAttempt, UserProfile } from '../types';
+import { dateInAppZone } from './appDate';
 
 export type PlanBand = 'free' | 'junior' | 'senior';
 export type PlanDurationId = '1m' | '3m' | '6m' | '1y';
@@ -1365,7 +1366,11 @@ export function computeInstituteUsageXRay(
 
 export function createDefaultUserSubscription(userId: string): UserSubscriptionState {
   const now = new Date();
-  const today = now.toISOString().slice(0, 10);
+  // The product's day is Asia/Kolkata (see `src/lib/appDate.ts`). A UTC key
+  // here rolled the AI counters over at 05:30 IST, so a student studying at
+  // 01:00 was either still blocked from "yesterday" or silently given a second
+  // day's allowance compared with the day the UI showed them.
+  const today = dateInAppZone(now);
   const month = today.slice(0, 7);
   return {
     userId,

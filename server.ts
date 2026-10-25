@@ -17,6 +17,7 @@ import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type InstitutionLicenseConfig } from './src/lib/monetization';
+import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
@@ -6786,7 +6787,10 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
     if (!['purchase', 'refund', 'upgrade_from_free', 'free_user_started', 'free_user_seen'].includes(eventType)) {
       return res.status(400).json({ ok: false, error: 'Invalid eventType.' });
     }
-    const today = new Date().toISOString().slice(0, 10);
+    // The product's calendar day (Asia/Kolkata), matching the client's own
+    // bucket key — a UTC key here split one IST evening's purchases across two
+    // rows, and the client's IST rows would never merge with them.
+    const today = dateInAppZone();
     // Load current config from KV, update planAnalytics, save back
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
