@@ -23,7 +23,7 @@
  */
 
 import { logger } from '../lib/logger';
-import { getSupabase } from '../lib/supabase';
+import { getSupabase, closeChannelSettled } from '../lib/supabase';
 import { getStorageMode } from '../lib/config';
 import { uniqueLocalId } from '../lib/localId';
 import { isBrowserOnline } from '../lib/networkStatus';
@@ -432,6 +432,7 @@ export function subscribeToIncomingCalls(
   }
 
   const channel = supabase.channel(`calls_incoming_${userId}`);
+  const lifecycle: { status: string | null } = { status: null };
   let active = true;
 
   channel.on(
@@ -448,12 +449,16 @@ export function subscribeToIncomingCalls(
   );
 
   channel.subscribe((status) => {
+    lifecycle.status = String(status);
     if (active) handlers.onStatus?.(realtimeLabel(status));
   });
 
   return () => {
     active = false;
-    void supabase.removeChannel(channel);
+    // A ring subscription that is still dialling must not be hung up
+    // mid-handshake: that is the "WebSocket is closed before the connection is
+    // established" error, and in a call it means the phone never rings.
+    closeChannelSettled(supabase, channel, lifecycle);
   };
 }
 
@@ -466,6 +471,7 @@ export function subscribeToCall(callId: string, handlers: CallEventHandlers): ()
   }
 
   const channel = supabase.channel(`call_${callId}`);
+  const lifecycle: { status: string | null } = { status: null };
   let active = true;
 
   channel.on(
@@ -493,12 +499,16 @@ export function subscribeToCall(callId: string, handlers: CallEventHandlers): ()
   );
 
   channel.subscribe((status) => {
+    lifecycle.status = String(status);
     if (active) handlers.onStatus?.(realtimeLabel(status));
   });
 
   return () => {
     active = false;
-    void supabase.removeChannel(channel);
+    // A ring subscription that is still dialling must not be hung up
+    // mid-handshake: that is the "WebSocket is closed before the connection is
+    // established" error, and in a call it means the phone never rings.
+    closeChannelSettled(supabase, channel, lifecycle);
   };
 }
 

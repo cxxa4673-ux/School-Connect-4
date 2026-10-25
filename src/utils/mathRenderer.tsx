@@ -3,6 +3,7 @@ import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import { tokenizeMath } from './mathTokenizer';
 import { normalizeMathDelimiters, plainMath } from './aiText';
+import { normalizeTexCharacters } from './mathTex';
 
 // The text-side rules (delimiter normalisation, the plain-text echo pass and the
 // one-line flattening used by previews) live in `aiText.ts` — pure and unit-tested
@@ -22,10 +23,17 @@ export { normalizeMathDelimiters, plainMath };
  * unit-tested without loading KaTeX's fonts.
  */
 
-/** Render a single LaTeX expression with KaTeX (never throws). */
+/**
+ * Render a single LaTeX expression with KaTeX (never throws).
+ *
+ * `normalizeTexCharacters` runs first: pasted text carries typographic spaces
+ * (U+2009 THIN SPACE and friends) that KaTeX has no glyph metrics for, and each
+ * one logs `No character metrics for ' ' in style 'Main-Regular'` — a console
+ * full of warnings for what the student typed perfectly reasonably.
+ */
 export function renderTex(tex: string, displayMode: boolean, key: string | number): React.ReactNode {
   try {
-    const html = katex.renderToString(tex, {
+    const html = katex.renderToString(normalizeTexCharacters(tex), {
       throwOnError: false,
       displayMode,
       strict: false,
