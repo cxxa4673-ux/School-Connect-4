@@ -16,7 +16,8 @@ import { registerLearnerClassroom } from './src/server/learnerClassroom';
 import { registerPlatformAdminAudit } from './src/server/platformAdminAudit';
 import { registerPlatformAdminDiagnostics } from './src/server/platformAdminDiagnostics';
 import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
-import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig } from './src/lib/monetization';
+import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type InstitutionLicenseConfig } from './src/lib/monetization';
+import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import express, { Request, Response, NextFunction } from 'express';
@@ -73,6 +74,8 @@ import { evaluateObjectiveAnswer, normalizeIndices, optionLetters } from './src/
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { createPaymentRouter } from './src/server/paymentRoutes';
+import { createPlanPaymentRouter } from './src/server/planPaymentRoutes';
+import { createPlanLedger } from './src/server/planLedger';
 import { screenUpload } from './src/lib/uploadGuard';
 import { fetchNcertPdf } from './src/server/ncertProxy';
 import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
@@ -150,6 +153,7 @@ import {
   aiProviderStatus,
   generateWithFallback,
   hasAnyAiProvider,
+  hasAnyAiProviderForRequest,
   type AiProviderName,
 } from './src/server/aiProvider';
 import { jobQueue } from './src/server/queue';
@@ -217,6 +221,15 @@ const SOURCE_DOWNLOAD_ENABLED =
 // general AI chat is served by free.ai, and the /api/freeai/* proxies (tts,
 // image, translate) are enabled. The key lives ONLY on the server (env var);
 // it is never sent to the browser.
+/**
+ * The durable half of plan money: `plan_payments` (a ledger row per order, so a
+ * cleared cache cannot erase a sale) and `plan_analytics_events` (one row per
+ * event instead of a mutable counter). Both live behind the service role, so the
+ * browser can neither write nor forge them; with no key configured the ledger
+ * answers `unavailable` and every caller falls back to the local copy.
+ */
+const planLedger = createPlanLedger({ env: envValue });
+
 const FREEAI_API_KEY = envValue('FREEAI_API_KEY') || '';
 /**
  * Response body for "the AI provider is not wired up on this server".
@@ -1069,8 +1082,6 @@ app.post('/api/freeai/tts', requireAiAuth, claimAiBudgetMw, async (req: Request,
 // working), the study tools run through the standard provider chain — NVIDIA
 // → Gemini → free.ai by default — so they need ANY one key, not free.ai's.
 app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Request, res: Response) => {
-  if (!hasAnyAiProvider()) return res.status(503).json({ error: AI_NOT_CONFIGURED });
-
   // The browser's deadline, clamped. One deadline shared by both sides is what
   // stops the server spending its budget on a request nobody is waiting for any
   // more (and stops the browser giving up on an answer that was about to
@@ -1100,12 +1111,26 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     const studyLanguage: StudyLanguage =
       language === 'english' || language === 'hindi' ? language : 'hinglish';
 
+    // BYOK / community / campus key: the client's quota engine picks one for
+    // this run and the tool spends it instead of the platform key. Same shape
+    // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
+    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
+    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+
+    // Asked AFTER the key is known: a student's own key is a provider too, so a
+    // server with no platform key must not answer "AI is not configured" to
+    // somebody who just supplied one.
+    if (!hasAnyAiProviderForRequest({ geminiKeyOverride: byokKey })) {
+      return res.status(503).json({ error: AI_NOT_CONFIGURED });
+    }
+
     const result = await runFreeaiStudy({
       task,
       subject: subject || undefined,
       level: level || undefined,
       topic,
       language: studyLanguage,
+      geminiKeyOverride: byokKey,
       count: clampInt(req.body?.count, 3, 15, 5),
       deadlineMs,
     });
@@ -6666,6 +6691,42 @@ app.get('/api/monetization/config', rateLimiter, async (_req: Request, res: Resp
   return res.json({ ok: true, config: DEFAULT_MONETIZATION_CONFIG });
 });
 
+/**
+ * Plan checkout — the money half of "Unlock for ₹X".
+ *
+ * Mounted here (not with the book-store router) because it prices the purchase
+ * from the same live config the admin edits: the price must never come from the
+ * browser. With no Razorpay keys both routes answer `gateway_not_configured`
+ * and the plan dialog keeps using the offline flow.
+ */
+const loadMonetizationConfigForPayment = async (): Promise<PlatformMonetizationConfig> => {
+  try {
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    if (raw) return { ...DEFAULT_MONETIZATION_CONFIG, ...(JSON.parse(raw) as Partial<PlatformMonetizationConfig>) };
+  } catch {
+    /* corrupt KV record — fall back to the shipped prices rather than 500 */
+  }
+  return DEFAULT_MONETIZATION_CONFIG;
+};
+
+app.use(
+  '/api/payments',
+  createPlanPaymentRouter({
+    requireAuth: requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void,
+    limiter: storePayLimiter,
+    env: envValue,
+    loadConfig: loadMonetizationConfigForPayment,
+    // The durable half of a plan sale: `plan_payments` + `plan_analytics_events`
+    // (migration 20261025120000). Best-effort — an unconfigured or unreachable
+    // database leaves the checkout working exactly as before.
+    ledger: planLedger,
+    // Direct-UPI plan orders must survive a reload and be readable by the
+    // webhook, so they live in the shared store (Redis when configured). The
+    // accessor is used lazily because `kvStore` is created further down.
+    kv: () => kvStore,
+  }),
+);
+
 /** PUT/POST /api/platform-admin/monetization/config — Platform Admin updates live pricing, slabs, or custom SC-INS-xxxx plans. */
 const handleSavePlatformMonetizationConfig = async (req: Request, res: Response) => {
   const { email } = sessionUser(req);
@@ -6740,11 +6801,28 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
     if (!['purchase', 'refund', 'upgrade_from_free', 'free_user_started', 'free_user_seen'].includes(eventType)) {
       return res.status(400).json({ ok: false, error: 'Invalid eventType.' });
     }
-    const today = new Date().toISOString().slice(0, 10);
+    // The product's calendar day (Asia/Kolkata), matching the client's own
+    // bucket key — a UTC key here split one IST evening's purchases across two
+    // rows, and the client's IST rows would never merge with them.
+    const today = dateInAppZone();
     // Load current config from KV, update planAnalytics, save back
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
     const entries = Array.isArray(currentConfig.planAnalytics) ? currentConfig.planAnalytics : [];
+
+    /**
+     * Idempotency: the browser retries this POST (a reload, a flaky connection,
+     * a double-tap), and each body carries a unique `eventId`. Counting the same
+     * id twice is how an analytics number stops being a fact — so a repeated id
+     * only reports the current totals back.
+     */
+    const eventId = sanitizeString(req.body?.eventId, 60);
+    const seenEventIds = Array.isArray(currentConfig.planAnalyticsEventIds)
+      ? currentConfig.planAnalyticsEventIds.filter((id): id is string => typeof id === 'string')
+      : [];
+    if (eventId && seenEventIds.includes(eventId)) {
+      return res.json({ ok: true, duplicate: true });
+    }
     const idx = entries.findIndex((e) => e.planId === planId && e.date === today);
     if (idx >= 0) {
       if (eventType === 'purchase') { entries[idx].purchases += 1; entries[idx].revenueInr += amountInr; }
@@ -6764,21 +6842,73 @@ app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Respon
         upgradesFromFree: eventType === 'upgrade_from_free' ? 1 : 0,
       });
     }
+    // Bounded memory: only the most recent ids matter (a retry arrives within
+    // seconds or minutes, not weeks), and an unbounded list would grow in KV
+    // forever.
+    /**
+     * From here on the event is also a ROW, not just a counter.
+     *
+     * The KV blob stays (it is what an installation without Supabase can
+     * serve), but the durable copy is `plan_analytics_events`: one row per
+     * event, idempotent by its own id, readable by a second instance, and not
+     * bounded by a 500-id window. `stored` tells the caller which of the two
+     * actually happened.
+     */
+    const ledgerEventId =
+      eventId ||
+      `evt_${today.replace(/-/g, '')}_${crypto.createHash('sha1').update(`${planId}|${eventType}|${amountInr}|${callerId}|${Date.now()}|${Math.random()}`).digest('hex').slice(0, 16)}`;
+    const ledgerOutcome = await planLedger.recordEvent({
+      id: ledgerEventId,
+      eventType: eventType as Parameters<typeof planLedger.recordEvent>[0]['eventType'],
+      planId,
+      userId: callerId,
+      amountPaise: Math.round(amountInr * 100),
+      source: 'client',
+    });
+    const nextEventIds = eventId ? [...seenEventIds, eventId].slice(-500) : seenEventIds;
     const nextConfig: PlatformMonetizationConfig = {
       ...currentConfig,
       planAnalytics: entries,
+      planAnalyticsEventIds: nextEventIds,
       version: (Number(currentConfig.version) || 1) + 1,
       updatedAt: new Date().toISOString(),
     };
     await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
-    return res.json({ ok: true });
+    return res.json({ ok: true, stored: ledgerOutcome === 'written' || ledgerOutcome === 'duplicate' ? 'ledger' : 'kv' });
   } catch (err: unknown) {
     console.error('[plan-analytics] error:', (err as Error)?.message);
     return res.status(500).json({ ok: false, error: 'Failed to record analytics event.' });
   }
 });
 
-/** GET /api/platform-admin/monetization/analytics — platform admin reads aggregated analytics from server KV. */
+/**
+ * GET /api/platform-admin/monetization/plan-payments — the payment LEDGER.
+ *
+ * The payments tab used to be able to show only what the browser itself had
+ * recorded (`sc_plan_payment_history_v1`), i.e. one device's receipts. This is
+ * the durable, server-written list: every checkout attempt with its final
+ * status, so "what was actually sold" is answerable from any machine.
+ */
+app.get('/api/platform-admin/monetization/plan-payments', requireAppAuth, async (req: Request, res: Response) => {
+  try {
+    const { email } = sessionUser(req);
+    if (!isPlatformAdminEmail(email)) {
+      return res.status(403).json({ ok: false, code: 'NOT_PLATFORM_ADMIN', error: 'This account is not the platform admin.' });
+    }
+    const rows = await planLedger.recentPayments(Number(req.query.limit) || 200);
+    if (rows === null) {
+      // No service key / unreachable database: say so, do not invent an empty
+      // ledger that reads as "nothing was ever sold".
+      return res.json({ ok: false, code: 'LEDGER_UNAVAILABLE', payments: [], message: 'The payment ledger is not available right now.' });
+    }
+    return res.json({ ok: true, payments: rows, count: rows.length });
+  } catch (err: unknown) {
+    console.error('[platform-admin/plan-payments] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, error: 'Failed to load the payment ledger.' });
+  }
+});
+
+/** GET /api/platform-admin/monetization/analytics — platform admin reads aggregated analytics (event table first). */
 app.get('/api/platform-admin/monetization/analytics', requireAppAuth, async (req: Request, res: Response) => {
   try {
     const { email } = sessionUser(req);
@@ -6787,7 +6917,20 @@ app.get('/api/platform-admin/monetization/analytics', requireAppAuth, async (req
     }
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const config: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
-    return res.json({ ok: true, analytics: config.planAnalytics || [], earnings: getPlatformEarningsFromKV(config) });
+    /**
+     * The event table wins whenever it exists, because it is the only copy that
+     * is per-event and therefore cannot drift: the KV array is a running total
+     * that a second instance never sees and a 500-id window eventually forgets.
+     * `source` is returned so the panel can say which copy it is showing
+     * instead of silently mixing two numbers.
+     */
+    const ledgerDays = await planLedger.analyticsDaily(400);
+    return res.json({
+      ok: true,
+      analytics: ledgerDays ?? config.planAnalytics ?? [],
+      earnings: getPlatformEarningsFromKV(config),
+      source: ledgerDays ? 'ledger' : 'kv',
+    });
   } catch (err: unknown) {
     console.error('[platform-admin/analytics] error:', (err as Error)?.message);
     return res.status(500).json({ ok: false, error: 'Failed to load analytics.' });
@@ -9670,6 +9813,18 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const bodyUserId = sanitizeString(req.body?.userId, 120);
     const userId = sessionUserId || bodyUserId;
 
+    /**
+     * BYOK / community / campus key, selected and rate-limited by the client's
+     * quota engine (`checkAndConsumeAiQuota`). It replaces the platform's Gemini
+     * key for THIS request only.
+     *
+     * Rules: it must look like a Google AI Studio key, it is never logged, never
+     * echoed and never stored — and it is ignored when the body carries anything
+     * else, so a malformed value cannot smuggle a different provider URL in.
+     */
+    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
+    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
     // normalisation, a 12k ceiling instead of 4k — see `sanitizeChatMessage`).
@@ -10090,6 +10245,7 @@ Answer hygiene (applies to every reply you write):
         // `temperature` sits at 0.2: this route answers maths/doubt questions
         // where 0.6 buys fluent nonsense instead of a cleaner step order.
         const result = await generateWithFallback({
+          geminiKeyOverride: byokKey,
           // One deadline for the whole chain walk. Without it the first slow
           // provider can consume the entire serverless function window (60s) and
           // a big question ends in a platform kill — a dead spinner with nothing

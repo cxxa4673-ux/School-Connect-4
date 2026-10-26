@@ -106,9 +106,29 @@ function firedStore(): Record<string, boolean> {
     return {};
   }
 }
-function markFired(key: string) {
+/**
+ * The stamp this process considers "today" (local wall clock, the same clock the
+ * reminder windows use).
+ */
+function localDayStamp(at: Date = new Date()): string {
+  return `${at.getFullYear()}-${String(at.getMonth() + 1).padStart(2, '0')}-${String(at.getDate()).padStart(2, '0')}`;
+}
+
+/**
+ * Mark one alert as fired for today.
+ *
+ * The store used to keep every day's key forever — one entry per type per day,
+ * re-serialised on every write, so after a year a student carried ~1000 dead
+ * keys and every `runScheduledChecks()` tick rewrote the whole blob. Only the
+ * current day's stamps are kept now.
+ */
+function markFired(key: string, stamp: string = localDayStamp()) {
   try {
-    const store = firedStore();
+    const store: Record<string, boolean> = {};
+    for (const past of Object.keys(firedStore())) {
+      // Keys are `<type>-<YYYY-MM-DD>`; anything not stamped today is dead.
+      if (past.endsWith(stamp)) store[past] = true;
+    }
     store[key] = true;
     localStorage.setItem(scopedKey(FIRED_KEY), JSON.stringify(store));
   } catch {
@@ -159,10 +179,16 @@ export const notificationService = {
     const prefs = prefsArg || this.getPreferences();
     const now = new Date();
     const cur = now.getHours() * 60 + now.getMinutes();
-    const [sh, sm] = prefs.quiet_hours_start.split(':').map(Number);
-    const [eh, em] = prefs.quiet_hours_end.split(':').map(Number);
-    const start = sh * 60 + sm;
-    const end = eh * 60 + em;
+    const [sh, sm] = String(prefs.quiet_hours_start || '').split(':').map(Number);
+    const [eh, em] = String(prefs.quiet_hours_end || '').split(':').map(Number);
+    const start0 = sh * 60 + sm;
+    const end0 = eh * 60 + em;
+    if (!Number.isFinite(start0) || !Number.isFinite(end0)) return false;
+    const start = start0;
+    const end = end0;
+    // start === end is how a user says "no quiet hours" (e.g. 00:00–00:00);
+    // treating it as a window made exactly one minute of the day silent.
+    if (start === end) return false;
     if (start > end) return cur >= start || cur <= end; // overnight
     return cur >= start && cur <= end;
   },
@@ -247,6 +273,21 @@ export const notificationService = {
   /**
    * Scheduled checks — call on app mount and periodically (e.g. every minute).
    * Fires each daily alert at most once per day.
+   *
+   * WINDOWS: each alert used to fire only inside a 10-minute slot
+   * (`20:00 <= hhmm < 20:10`). Background tabs are throttled or suspended, and
+   * a student who opens the app at 20:15 never saw that day's reminder at all —
+   * a missed minute meant a missed day. Each alert now has a realistic window,
+   * and the once-per-day stamp (not the slot) prevents repeats:
+   *
+   *   • daily challenge  09:00 → 12:00  (still "ready", before the afternoon)
+   *   • study reminder   20:00 → 21:59  (before the default quiet hours)
+   *   • streak warning   21:30 → 23:59, and it IGNORES quiet hours
+   *
+   * The streak warning used to be scheduled at 22:00 — exactly when the default
+   * quiet hours (22:00–08:00) begin — and `show()` respects quiet hours, so with
+   * default settings the one alert with a deadline (a streak dies at midnight)
+   * could never appear. It now fires before midnight and is forced through.
    */
   runScheduledChecks(studentName: string, streakDays: number, activeToday: boolean): void {
     const prefs = this.getPreferences();
@@ -258,12 +299,13 @@ export const notificationService = {
     // DST) the same local day could map to a stamp that had already been used,
     // silently swallowing that day's reminder. Same rule as
     // `localDayKey()` in src/lib/dailyGoals.ts and the Pomodoro day key.
-    const dayStamp = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
+    const dayStamp = localDayStamp(now);
     const fired = firedStore();
+    const between = (from: string, to: string) => hhmm >= from && hhmm < to;
 
-    // 09:00 daily challenge ready
-    if (prefs.daily_challenge && hhmm >= '09:00' && hhmm < '09:10' && !fired[`challenge-${dayStamp}`]) {
-      markFired(`challenge-${dayStamp}`);
+    // 09:00–12:00 daily challenge ready ("fresh today" still true at noon).
+    if (prefs.daily_challenge && between('09:00', '12:00') && !fired[`challenge-${dayStamp}`]) {
+      markFired(`challenge-${dayStamp}`, dayStamp);
       this.show('daily_challenge', '🎯 Daily Challenge Ready!', {
         body: `${studentName}, aaj ka challenge ready hai. XP aur coins kamao! 🚀`,
         tag: 'daily-challenge',
@@ -271,9 +313,9 @@ export const notificationService = {
       });
     }
 
-    // 20:00 daily reminder
-    if (prefs.daily_reminder && !activeToday && hhmm >= '20:00' && hhmm < '20:10' && !fired[`reminder-${dayStamp}`]) {
-      markFired(`reminder-${dayStamp}`);
+    // 20:00–21:59 study reminder (quiet hours silence it after that, on purpose).
+    if (prefs.daily_reminder && !activeToday && between('20:00', '22:00') && !fired[`reminder-${dayStamp}`]) {
+      markFired(`reminder-${dayStamp}`, dayStamp);
       this.show('daily_reminder', '📚 School-Connect', {
         body: `${studentName}, aaj ka goal abhi tak complete nahi? Padhai ka time! 🎯`,
         tag: 'daily-reminder',
@@ -281,20 +323,21 @@ export const notificationService = {
       });
     }
 
-    // 22:00 streak warning (only if streak at risk)
+    // 21:30–23:59 streak warning. Forced: the streak expires at midnight, so a
+    // quiet-hours preference must not be the reason the student loses it.
     if (
       prefs.streak_warning &&
       !activeToday &&
       streakDays > 0 &&
-      hhmm >= '22:00' &&
-      hhmm < '22:10' &&
+      between('21:30', '24:00') &&
       !fired[`streak-${dayStamp}`]
     ) {
-      markFired(`streak-${dayStamp}`);
+      markFired(`streak-${dayStamp}`, dayStamp);
       this.show('streak_warning', '🔥 Streak Alert!', {
         body: `${studentName}, ${streakDays}-day streak tutne wala hai! Abhi thodi padhai kar lo. 📖`,
         tag: 'streak-warning',
         url: '/?view=daily-goals',
+        force: true,
       });
     }
   },

@@ -1925,16 +1925,19 @@ export const ProfileModal: React.FC = () => {
                             </label>
                           );
                         })}
-                    {/* NH2: no attendance data source exists anywhere in the app,
-                        so a working toggle is impossible — shown disabled and
-                        labelled instead of the old placebo switch that silently
-                        did nothing when flipped. Parent-only: this row was written
-                        for the parent block, and the teacher list above already
-                        carries its own disabled attendance row. */}
+                    {/* NH2: the campus console records attendance, but no
+                        notification job reads it for a parent — so a working
+                        toggle is still impossible. Shown disabled and labelled
+                        instead of the old placebo switch that silently did
+                        nothing when flipped. (The earlier note here claimed no
+                        attendance data existed anywhere, which stopped being
+                        true once the campus console shipped.) Parent-only: this
+                        row was written for the parent block, and the teacher
+                        list above already carries its own disabled row. */}
                     {isParent && (
                       <label
                         className="flex cursor-not-allowed items-center justify-between rounded-lg bg-slate-900 px-2.5 py-2 opacity-60"
-                        title="Attendance tracking is not available yet — this alert cannot fire until the app records attendance."
+                        title="Your school records attendance in the campus console, but this alert is not wired to it yet — it cannot fire until parent attendance alerts ship."
                       >
                         <span className="text-slate-400">
                           Low attendance alert{' '}
@@ -1945,7 +1948,7 @@ export const ProfileModal: React.FC = () => {
                           className="h-4 w-4 accent-blue-500"
                           checked={false}
                           disabled
-                          aria-label="Low attendance alert (unavailable — no attendance data yet)"
+                          aria-label="Low attendance alert (unavailable — attendance alerts are not wired yet)"
                         />
                       </label>
                     )}

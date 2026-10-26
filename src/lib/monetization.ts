@@ -1,4 +1,5 @@
 import type { Institution, Question, Test, TestAttempt, UserProfile } from '../types';
+import { dateInAppZone } from './appDate';
 
 export type PlanBand = 'free' | 'junior' | 'senior';
 export type PlanDurationId = '1m' | '3m' | '6m' | '1y';
@@ -211,6 +212,19 @@ export interface UserSubscriptionState {
     parentAiReports: number;
   };
   lastActiveAt: string;
+  /**
+   * The most recent ONLINE payment for this account — what support needs when a
+   * student says "I paid but have no pass". Written only after the server
+   * verified the capture; an offline order leaves it unset.
+   */
+  lastPayment?: {
+    gateway: string;
+    paymentId: string;
+    gatewayOrderId?: string;
+    planId: string;
+    amountInr: number;
+    paidAt: string;
+  };
 }
 
 export interface PlatformMonetizationConfig {
@@ -231,6 +245,16 @@ export interface PlatformMonetizationConfig {
   communityByokKeys: CommunityKeyEntry[];
   /** Plan & payment analytics — daily records for per-plan tracking. */
   planAnalytics: PlanAnalyticsEntry[];
+  /**
+   * Ids of analytics events the server has already counted (bounded, oldest
+   * dropped first).
+   *
+   * Every event POST now carries an id, so a retried request — flaky network, a
+   * reload mid-flight, a double-tap — updates the totals once instead of twice.
+   * The browser cannot make this idempotent on its own: it is the server that
+   * has to remember what it already counted.
+   */
+  planAnalyticsEventIds?: string[];
 }
 
 export interface CommunityKeyEntry {
@@ -253,6 +277,27 @@ export interface CommunityKeyEntry {
 
 /* ── Plan & Payment Analytics ────────────────────────────────────────── */
 
+/**
+ * The AI Booster top-up is sold per-pack (₹29 for +100 generations), not as a
+ * time pass — but its money is still real money. It is recorded as a plan
+ * analytics entry under this reserved id so the admin "Earnings" tab can add it
+ * up from actual purchases instead of guessing a share of plan revenue.
+ *
+ * Reserved id: never add a purchasable plan with this id in the catalogue.
+ */
+export const AI_BOOSTER_PLAN_ID = 'ai-booster';
+
+/**
+ * Reserved analytics id for "a free user actually used a paid-plan feature".
+ *
+ * This is the denominator of the Free→Paid funnel: `freeConversionRate` is
+ * upgrades ÷ free users who started, and `trackFreeUserStarted()` existed with
+ * no call site, so the rate was always 0 % and read as "nobody converts" rather
+ * than "nobody measured". It carries no money, so it is kept out of plan revenue
+ * and out of the plan leaderboard, and never becomes a purchasable plan.
+ */
+export const FREE_USAGE_PLAN_ID = 'free-tier';
+
 /** Daily analytics record for a plan (purchases, revenue, free usage). */
 export interface PlanAnalyticsEntry {
   planId: string;
@@ -273,13 +318,26 @@ export interface PlanAnalyticsSummary {
   totalRefundsInr: number;
   freeToPaidUpgrades: number;
   freeConversionRate: number; // percentage
+  /** Free users who actually used the plan's features (denominator of the funnel). */
+  freeUsersStarted: number;
+  /** Free users who merely viewed the plan card (top of the funnel). */
+  freeUsersSeen: number;
   activeSubscribers: number;
   churnRate: number; // percentage
 }
 
 /** Platform earnings summary across all sources. */
 export interface PlatformEarningsSummary {
+  /** What the platform actually kept: gross collected minus refunds. */
   totalRevenueInr: number;
+  /** Everything collected before refunds. */
+  grossRevenueInr: number;
+  /** Money refunded to customers, plan passes plus book-store orders. */
+  refundsInr: number;
+  /** The plan-pass part of `refundsInr`. */
+  planRefundsInr: number;
+  /** The book-store part of `refundsInr` (local-mode order log). */
+  storeRefundsInr: number;
   planRevenueInr: number;
   storeRevenueInr: number;
   seatRevenueInr: number;
@@ -502,7 +560,7 @@ export const MONETIZATION_FEATURES: MonetizationFeatureSpec[] = [
     category: 'ai_storage_calls',
     name: 'Connect AI Chatbot (Text Doubts)',
     unit: 'Msgs / Day (Dual Cap)',
-    description: 'Daily speed limit + Monthly cap for Connect AI assistant (+ BYOK for unlimited).',
+    description: 'Daily speed limit + Monthly cap for Connect AI assistant (+ own key: 200 requests a day).',
     freeDefault: 10,
     paidDefault: 50,
     monthlyCapFree: 50,
@@ -515,7 +573,7 @@ export const MONETIZATION_FEATURES: MonetizationFeatureSpec[] = [
     category: 'ai_storage_calls',
     name: '10 AI Study Tools (Notes, Quiz, Solve, Cards)',
     unit: 'Runs / Day (Dual Cap)',
-    description: 'Daily speed limit + Monthly cap across all 10 AI study tools (+ BYOK for unlimited).',
+    description: 'Daily speed limit + Monthly cap across all 10 AI study tools (+ own key: 200 requests a day).',
     freeDefault: 3,
     paidDefault: 15,
     monthlyCapFree: 15,
@@ -755,6 +813,7 @@ export const DEFAULT_MONETIZATION_CONFIG: PlatformMonetizationConfig = {
   institutionLicenses: {},
   communityByokKeys: [],
   planAnalytics: [],
+  planAnalyticsEventIds: [],
 };
 
 /** Determine whether a class string belongs to Junior (1–8) or Senior (9–12/Dropper). */
@@ -1307,7 +1366,11 @@ export function computeInstituteUsageXRay(
 
 export function createDefaultUserSubscription(userId: string): UserSubscriptionState {
   const now = new Date();
-  const today = now.toISOString().slice(0, 10);
+  // The product's day is Asia/Kolkata (see `src/lib/appDate.ts`). A UTC key
+  // here rolled the AI counters over at 05:30 IST, so a student studying at
+  // 01:00 was either still blocked from "yesterday" or silently given a second
+  // day's allowance compared with the day the UI showed them.
+  const today = dateInAppZone(now);
   const month = today.slice(0, 7);
   return {
     userId,

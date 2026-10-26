@@ -43,6 +43,7 @@ import {
   saveLastSelection,
 } from '../../lib/studyToolOptions';
 import { freeaiTts } from '../../services/freeaiService';
+import { checkAndConsumeAiQuota } from '../../services/monetizationService';
 import { getStorageMode } from '../../lib/config';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
@@ -417,7 +418,7 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
 // Main component
 // ---------------------------------------------------------------------------
 export const AIStudyTools: React.FC = () => {
-  const { currentUser, syllabus, testAttempts, questions, childMirror, childDisplayName, setCurrentView } = useApp();
+  const { currentUser, institution, syllabus, testAttempts, questions, childMirror, childDisplayName, setCurrentView } = useApp();
   const { addFlashcard } = useStudy();
   const reduceMotion = useReducedMotion();
 
@@ -615,6 +616,24 @@ export const AIStudyTools: React.FC = () => {
     setAutoSavedCount(null);
     setAutoSavedDeck(null);
     try {
+      /**
+       * Spend the plan's AI-tools allowance, exactly like the chat assistant.
+       *
+       * The ten tools are a separate quota (`aiStudyToolsLimits`) from chat and
+       * used to run on the platform key with no accounting at all: the
+       * "3 tools/day free / 15 paid" on the pricing page never applied, and the
+       * caller's own key was never used here either. Peek first, spend only
+       * after an answer arrives, so a failed run costs nothing.
+       */
+      const quota = checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, false);
+      if (!quota.allowed) {
+        setError(
+          quota.reason ||
+            'Aaj ke AI Study Tools ka quota poora ho gaya. Apni free AI key add karein, ya kal dobara try karein.',
+        );
+        setBusy(false);
+        return;
+      }
       const data = await runStudyTool({
         task: toolId,
         subject,
@@ -622,9 +641,13 @@ export const AIStudyTools: React.FC = () => {
         topic: topic.trim(),
         language,
         count: tool.countable ? count : undefined,
-      }, { signal: controller.signal });
+      }, { signal: controller.signal, byokKey: quota.byokKey });
       if (controller.signal.aborted || inFlightRef.current !== controller) return;
+      // Two independent facts, both needed: the run happened now (history
+      // retention) and it counted against the quota (the call above only
+      // CHECKED the quota; charging it is what makes the daily cap real).
       resultAtRef.current = new Date().toISOString();
+      checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true);
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,

@@ -199,7 +199,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
             <input
               aria-label="Campus Personal AI Access Key"
               type="password"
-              placeholder="Paste AIzaSy... access key for campus-wide unlimited AI"
+              placeholder="Paste AIzaSy... key for campus-wide AI (300 requests a day, shared)"
               value={schoolByokDraft}
               onChange={(e) => setSchoolByokDraft(e.target.value)}
               className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"

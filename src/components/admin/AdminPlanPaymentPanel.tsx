@@ -22,10 +22,10 @@ import {
   getPlanAnalytics,
   getPlatformEarningsSummary,
   getAllPlanAnalytics,
-  trackPlanView,
+  trackPlanRefund,
 } from '../../services/monetizationService';
 import { AdminMonetizationPanel } from './AdminMonetizationPanel';
-import type { PlanAnalyticsSummary, PlatformEarningsSummary } from '../../lib/monetization';
+import { AI_BOOSTER_PLAN_ID, type PlanAnalyticsSummary, type PlatformEarningsSummary } from '../../lib/monetization';
 
 type SubTab = 'all_plans' | 'payments' | 'analytics' | 'earnings';
 
@@ -51,19 +51,18 @@ export const AdminPlanPaymentPanel: React.FC = () => {
       {/* Sub-tab navigation */}
       <div className="flex flex-wrap gap-1.5 rounded-xl border border-slate-800 bg-slate-900 p-1.5">
         {SUB_TABS.map((tab) => (
-          <button
+          <Button
             key={tab.id}
             type="button"
+            variant={subTab === tab.id ? 'secondary' : 'ghost'}
+            size="sm"
+            aria-pressed={subTab === tab.id}
             onClick={() => setSubTab(tab.id)}
-            className={`flex flex-1 items-center justify-center gap-2 rounded-lg px-3 py-2 text-xs font-semibold transition-colors ${
-              subTab === tab.id
-                ? 'bg-indigo-500/20 text-indigo-200 border border-indigo-500/40'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800'
-            }`}
+            className="flex-1"
           >
             <tab.icon className="w-3.5 h-3.5" />
             {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -217,15 +216,15 @@ const AllPlansSubTab: React.FC<{
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-cyan-300">{entry.analytics.totalPurchases}</p>
-                        <p className="text-[10px] text-slate-500">Purchases</p>
+                        <p className="text-xs text-slate-500">Purchases</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-emerald-300">₹{entry.analytics.totalRevenueInr}</p>
-                        <p className="text-[10px] text-slate-500">Revenue</p>
+                        <p className="text-xs text-slate-500">Revenue</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-indigo-300">{entry.analytics.activeSubscribers}</p>
-                        <p className="text-[10px] text-slate-500">Active</p>
+                        <p className="text-xs text-slate-500">Active</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -310,15 +309,15 @@ const AllPlansSubTab: React.FC<{
                     <div className="grid grid-cols-3 gap-2 text-center">
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-cyan-300">{entry.analytics.totalPurchases}</p>
-                        <p className="text-[10px] text-slate-500">Purchases</p>
+                        <p className="text-xs text-slate-500">Purchases</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-emerald-300">₹{entry.analytics.totalRevenueInr}</p>
-                        <p className="text-[10px] text-slate-500">Revenue</p>
+                        <p className="text-xs text-slate-500">Revenue</p>
                       </div>
                       <div className="rounded-lg bg-slate-900 p-2">
                         <p className="text-xs font-bold text-indigo-300">{entry.analytics.activeSubscribers}</p>
-                        <p className="text-[10px] text-slate-500">Active</p>
+                        <p className="text-xs text-slate-500">Active</p>
                       </div>
                     </div>
                     <div className="flex items-center justify-between text-xs">
@@ -352,9 +351,57 @@ const AllPlansSubTab: React.FC<{
 /* ─── Sub-Tab B: Payments ─────────────────────────────────────────────── */
 
 const PaymentsSubTab: React.FC = () => {
-  const [config] = useState(() => loadMonetizationConfig());
+  const [config, setConfig] = useState(() => loadMonetizationConfig());
   const [filter, setFilter] = useState<'all' | 'plan' | 'seat' | 'booster'>('all');
   const [search, setSearch] = useState('');
+  /**
+   * The server's payment ledger (`plan_payments`, written by the checkout routes).
+   *
+   * Every row below used to be reconstructed here — one synthetic line per
+   * plan per day from the analytics counters — so this tab could only ever show
+   * what THIS browser had counted. The ledger is the durable copy: each
+   * checkout attempt with its true status, readable from any machine. When it
+   * is reachable it replaces the synthetic lines (not both, or every sale would
+   * be listed twice); when it is not, the tab says which copy it is showing.
+   */
+  const [ledgerRows, setLedgerRows] = useState<Array<{
+    id: string;
+    user_id?: string;
+    plan_id?: string;
+    kind?: string;
+    amount_paise?: number;
+    gateway?: string;
+    provider_order_id?: string;
+    provider_payment_id?: string;
+    status?: string;
+    created_at?: string;
+  }> | null>(null);
+  const [ledgerUnavailable, setLedgerUnavailable] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+    fetch('/api/platform-admin/monetization/plan-payments?limit=200')
+      .then(async (res) => ({ ok: res.ok, body: (await res.json().catch(() => null)) as Record<string, unknown> | null }))
+      .then(({ ok, body }) => {
+        if (!active) return;
+        if (ok && body?.ok === true && Array.isArray(body.payments)) {
+          setLedgerRows(body.payments as never[]);
+        } else {
+          setLedgerUnavailable(true);
+        }
+      })
+      .catch(() => { if (active) setLedgerUnavailable(true); });
+    return () => { active = false; };
+  }, []);
+  // Manual refund bookkeeping: plan passes are paid offline (the store dialog
+  // says so), so refunds also happen outside the app and someone has to record
+  // them. Without this the revenue figures only ever went up.
+  const [refundOpen, setRefundOpen] = useState(false);
+  const [refundPlanId, setRefundPlanId] = useState('');
+  const [refundAmount, setRefundAmount] = useState('');
+  const [refundNote, setRefundNote] = useState('');
+  const [refundNotice, setRefundNotice] = useState('');
+  const [refundError, setRefundError] = useState('');
 
   // Collect payments from all sources
   const payments = useMemo(() => {
@@ -368,17 +415,58 @@ const PaymentsSubTab: React.FC = () => {
       source: string;
     }> = [];
 
-    // Plan purchases from analytics
-    for (const entry of config.planAnalytics || []) {
+    // Durable rows first: one line per checkout attempt, with the gateway and
+    // its reference, straight from the server.
+    for (const row of ledgerRows || []) {
+      const planId = String(row.plan_id || '');
+      const isBooster = planId === AI_BOOSTER_PLAN_ID || row.kind === 'booster';
+      const status = String(row.status || 'created');
+      all.push({
+        id: String(row.id || `${planId}_${row.created_at || ''}`),
+        user: String(row.user_id || '—').slice(0, 12),
+        item:
+          `${isBooster ? 'AI Booster pack' : planId}` +
+          (row.gateway ? ` · ${String(row.gateway)}` : '') +
+          (row.provider_payment_id ? ` · ${String(row.provider_payment_id).slice(0, 18)}` : ''),
+        // An unpaid attempt is not revenue: only `paid` counts, and a refunded
+        // row is money that came back.
+        amount: Number(row.amount_paise || 0) / 100,
+        status,
+        date: String(row.created_at || '').slice(0, 10),
+        source: isBooster ? 'booster' : 'plan',
+      });
+    }
+
+    // Plan purchases from analytics ONLY when the ledger is not readable. A
+    // booster pack is a one-off top-up, so it gets its own source — the
+    // "Booster" filter chip existed but nothing ever produced a row for it, and
+    // packs were being listed as plan sales.
+    for (const entry of ledgerRows && ledgerRows.length ? [] : config.planAnalytics || []) {
       if (entry.purchases > 0) {
+        const isBooster = entry.planId === AI_BOOSTER_PLAN_ID;
         all.push({
-          id: `plan_${entry.planId}_${entry.date}`,
+          id: `${isBooster ? 'booster' : 'plan'}_${entry.planId}_${entry.date}`,
           user: '—',
-          item: entry.planId,
+          item: isBooster ? 'AI Booster pack' : entry.planId,
           amount: entry.revenueInr,
           status: 'paid',
           date: entry.date,
-          source: 'plan',
+          source: isBooster ? 'booster' : 'plan',
+        });
+      }
+      // Refunds are listed as their own (negative) rows, so the running total
+      // in this tab matches the net figure in Earnings instead of ignoring
+      // money that was handed back.
+      if ((entry.refundsInr || 0) > 0) {
+        const isBooster = entry.planId === AI_BOOSTER_PLAN_ID;
+        all.push({
+          id: `refund_${entry.planId}_${entry.date}`,
+          user: '—',
+          item: isBooster ? 'AI Booster pack refund' : `${entry.planId} refund`,
+          amount: -(entry.refundsInr || 0),
+          status: 'refunded',
+          date: entry.date,
+          source: isBooster ? 'booster' : 'plan',
         });
       }
     }
@@ -401,7 +489,7 @@ const PaymentsSubTab: React.FC = () => {
 
     // Sort by date descending
     return all.sort((a, b) => b.date.localeCompare(a.date));
-  }, [config]);
+  }, [config, ledgerRows]);
 
   const filtered = payments.filter((p) => {
     if (filter !== 'all' && p.source !== filter) return false;
@@ -409,18 +497,63 @@ const PaymentsSubTab: React.FC = () => {
     return true;
   });
 
-  const totalAmount = filtered.reduce((sum, p) => sum + p.amount, 0);
+  /**
+   * Net, not gross: a `created` attempt never charged anyone and a `refunded`
+   * row is money that went back. Counting the attempt as revenue is how a
+   * dashboard ends up richer than the bank account.
+   */
+  const totalAmount = filtered.reduce(
+    (sum, p) =>
+      p.status === 'paid' ? sum + p.amount : p.status === 'refunded' ? sum - Math.abs(p.amount) : sum,
+    0,
+  );
 
   const exportCsv = () => {
-    const csv = 'Date,Source,Item,User,Amount (₹),Status\n' +
-      filtered.map(p => `${p.date},${p.source},${p.item},${p.user},${p.amount},${p.status}`).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
+    // RFC 4180 quoting: an institution or plan name with a comma, quote or
+    // newline used to shift every later column by one in the exported sheet.
+    const cell = (value: string | number) => {
+      const text = String(value ?? '');
+      return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+    };
+    const csv = 'Date,Source,Item,User,Amount (INR),Status\n' +
+      filtered.map((p) => [p.date, p.source, p.item, p.user, p.amount, p.status].map(cell).join(',')).join('\n');
+    // A BOM keeps ₹/Hindi text readable when the sheet is opened in Excel.
+    const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
     a.download = 'plan-payments-export.csv';
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  };
+
+  const submitRefund = (event: React.FormEvent) => {
+    event.preventDefault();
+    setRefundNotice('');
+    setRefundError('');
+    const amount = Number(refundAmount);
+    if (!refundPlanId) {
+      setRefundError('Pick the plan the refund belongs to.');
+      return;
+    }
+    if (!Number.isFinite(amount) || amount <= 0) {
+      setRefundError('Enter the amount actually refunded, in rupees.');
+      return;
+    }
+    if (refundNote.trim().length < 3) {
+      setRefundError('Add a short reason so the refund can be traced later.');
+      return;
+    }
+    trackPlanRefund(refundPlanId, Math.round(amount));
+    // Re-read the config so the table and tiles show the refund immediately.
+    setConfig(loadMonetizationConfig());
+    setRefundNotice(`Refund of ₹${Math.round(amount)} recorded for ${refundPlanId}. Revenue is now reported net of it.`);
+    setRefundAmount('');
+    setRefundNote('');
+    setRefundPlanId('');
+    setRefundOpen(false);
   };
 
   return (
@@ -459,8 +592,69 @@ const PaymentsSubTab: React.FC = () => {
         />
       </div>
 
+      {/* Manual refund bookkeeping */}
+      <div className="rounded-xl border border-slate-800 bg-slate-900/60 p-4 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-300">Recorded a refund?</p>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Plan passes are paid outside the app, so refunds are too. Record them here so Earnings shows net money.
+            </p>
+          </div>
+          <Button variant="secondary" size="sm" onClick={() => setRefundOpen((v) => !v)}>
+            {refundOpen ? 'Cancel' : 'Record refund'}
+          </Button>
+        </div>
+        {refundOpen && (
+          <form onSubmit={submitRefund} className="grid gap-2 md:grid-cols-[1fr_140px_1.4fr_auto]">
+            <select
+              value={refundPlanId}
+              onChange={(e) => setRefundPlanId(e.target.value)}
+              className={inputCls}
+              aria-label="Plan"
+            >
+              <option value="">Select plan…</option>
+              {config.independentPlans.map((plan) => (
+                <option key={plan.id} value={plan.id}>{plan.durationLabel || plan.id} — ₹{plan.priceInr}</option>
+              ))}
+              <option value={AI_BOOSTER_PLAN_ID}>AI Booster pack</option>
+            </select>
+            <input
+              type="number"
+              min={1}
+              inputMode="numeric"
+              placeholder="Amount ₹"
+              value={refundAmount}
+              onChange={(e) => setRefundAmount(e.target.value)}
+              className={inputCls}
+              aria-label="Refund amount in rupees"
+            />
+            <input
+              type="text"
+              placeholder="Reason (what was refunded and why)"
+              value={refundNote}
+              onChange={(e) => setRefundNote(e.target.value)}
+              className={inputCls}
+              aria-label="Refund reason"
+            />
+            <Button type="submit" size="sm">Save</Button>
+          </form>
+        )}
+        {refundError && <p className="text-xs font-medium text-rose-300">{refundError}</p>}
+        {refundNotice && <p className="text-xs font-medium text-emerald-300">{refundNotice}</p>}
+      </div>
+
+      <p className="text-xs text-slate-500">
+        {ledgerRows && ledgerRows.length
+          ? 'Every row is a checkout recorded on the server (payment ledger) — plan, gateway and reference included.'
+          : ledgerUnavailable
+            ? 'The server payment ledger is not reachable right now, so these rows are this browser\u2019s own records.'
+            : 'These rows are built from this browser\u2019s records; the server ledger has no entries yet.'}
+      </p>
+
       {/* Payment table */}
       <div className="rounded-xl border border-slate-800 bg-slate-950 overflow-hidden">
+        <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
@@ -484,15 +678,23 @@ const PaymentsSubTab: React.FC = () => {
                 <tr key={p.id} className="hover:bg-slate-900/50">
                   <td className="px-4 py-2.5 text-slate-400">{p.date}</td>
                   <td className="px-4 py-2.5">
-                    <span className={`font-mono text-[10px] uppercase ${p.source === 'plan' ? 'text-cyan-300' : p.source === 'seat' ? 'text-indigo-300' : 'text-slate-400'}`}>
+                    <span className={`font-mono text-xs uppercase ${p.source === 'plan' ? 'text-cyan-300' : p.source === 'seat' ? 'text-indigo-300' : 'text-slate-400'}`}>
                       {p.source}
                     </span>
                   </td>
                   <td className="px-4 py-2.5 text-slate-200">{p.item}</td>
                   <td className="px-4 py-2.5 text-slate-400">{p.user}</td>
-                  <td className="px-4 py-2.5 text-right font-bold text-emerald-300">₹{p.amount}</td>
+                  <td className={`px-4 py-2.5 text-right font-bold ${p.amount < 0 ? 'text-rose-300' : 'text-emerald-300'}`}>
+                    {p.amount < 0 ? `−₹${Math.abs(p.amount)}` : `₹${p.amount}`}
+                  </td>
                   <td className="px-4 py-2.5 text-center">
-                    <span className="inline-flex items-center rounded-full border border-emerald-400/20 bg-emerald-400/10 px-2 py-0.5 text-[10px] font-bold text-emerald-200">
+                    <span
+                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-bold ${
+                        p.status === 'refunded'
+                          ? 'border-violet-400/20 bg-violet-400/10 text-violet-200'
+                          : 'border-emerald-400/20 bg-emerald-400/10 text-emerald-200'
+                      }`}
+                    >
                       {p.status}
                     </span>
                   </td>
@@ -501,6 +703,7 @@ const PaymentsSubTab: React.FC = () => {
             )}
           </tbody>
         </table>
+        </div>
       </div>
       {filtered.length > 100 && (
         <p className="text-xs text-slate-500 text-center">
@@ -529,37 +732,55 @@ const AnalyticsSubTab: React.FC = () => {
     return () => { active = false; };
   }, []);
 
-  // Merge server analytics (from KV) with localStorage analytics — server wins for revenue/purchases
+  /**
+   * Server analytics are the SOURCE OF TRUTH; the local copy is only a fallback.
+   *
+   * This used to `Math.max(local, server)` per metric, which quietly invented
+   * numbers: a browser with an extra local row (or a stale one from testing)
+   * could show more revenue than the platform had ever recorded. Now the server
+   * rows win whenever they exist — they are the idempotent, de-duplicated copy —
+   * and localStorage is used only when the server has nothing at all (offline /
+   * single-device demo), with a visible note saying which one is being shown.
+   */
   const mergedAnalytics = useMemo(() => {
     const local = getPlanAnalytics();
-    if (!serverAnalytics.length) return local;
-    // Aggregate server entries per plan
-    const serverByPlan: Record<string, { purchases: number; revenueInr: number; refundsInr: number; upgradesFromFree: number; freeUsersStarted: number; freeUsersSeen: number }> = {};
+    if (!serverAnalytics.length) return { summary: local, source: 'local' as const };
+    let purchases = 0;
+    let revenueInr = 0;
+    let refundsInr = 0;
+    let upgradesFromFree = 0;
+    let freeUsersStarted = 0;
+    let freeUsersSeen = 0;
     for (const e of serverAnalytics) {
-      if (!serverByPlan[e.planId]) serverByPlan[e.planId] = { purchases: 0, revenueInr: 0, refundsInr: 0, upgradesFromFree: 0, freeUsersStarted: 0, freeUsersSeen: 0 };
-      serverByPlan[e.planId].purchases += e.purchases || 0;
-      serverByPlan[e.planId].revenueInr += e.revenueInr || 0;
-      serverByPlan[e.planId].refundsInr += e.refundsInr || 0;
-      serverByPlan[e.planId].upgradesFromFree += e.upgradesFromFree || 0;
-      serverByPlan[e.planId].freeUsersStarted += e.freeUsersStarted || 0;
-      serverByPlan[e.planId].freeUsersSeen += e.freeUsersSeen || 0;
+      purchases += e.purchases || 0;
+      revenueInr += e.revenueInr || 0;
+      refundsInr += e.refundsInr || 0;
+      upgradesFromFree += e.upgradesFromFree || 0;
+      freeUsersStarted += e.freeUsersStarted || 0;
+      freeUsersSeen += e.freeUsersSeen || 0;
     }
-    // Take max of local vs server for each metric
-    const merged = {
-      ...local,
-      totalPurchases: Math.max(local.totalPurchases, Object.values(serverByPlan).reduce((s, v) => s + v.purchases, 0)),
-      totalRevenueInr: Math.max(local.totalRevenueInr, Object.values(serverByPlan).reduce((s, v) => s + v.revenueInr, 0)),
-      totalRefundsInr: Math.max(local.totalRefundsInr, Object.values(serverByPlan).reduce((s, v) => s + v.refundsInr, 0)),
-      freeToPaidUpgrades: Math.max(local.freeToPaidUpgrades, Object.values(serverByPlan).reduce((s, v) => s + v.upgradesFromFree, 0)),
-      freeUsersStarted: Math.max(local.freeUsersStarted, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersStarted, 0)),
-      freeUsersSeen: Math.max(local.freeUsersSeen, Object.values(serverByPlan).reduce((s, v) => s + v.freeUsersSeen, 0)),
+    const started = Math.max(freeUsersStarted, local.freeUsersStarted);
+    return {
+      summary: {
+        ...local,
+        totalPurchases: purchases,
+        totalRevenueInr: revenueInr,
+        totalRefundsInr: refundsInr,
+        freeToPaidUpgrades: upgradesFromFree,
+        freeUsersStarted: started,
+        // The denominator mixes the server count with whatever this browser
+        // itself measured; the conversion rate is only meaningful if it cannot
+        // read 300%.
+        freeUsersSeen: Math.max(freeUsersSeen, local.freeUsersSeen),
+        freeConversionRate: started > 0 ? Math.min(100, Math.round((upgradesFromFree / started) * 100)) : 0,
+      },
+      source: 'server' as const,
     };
-    return merged;
   }, [serverAnalytics]);
 
   const planAnalytics = selectedPlan
     ? allAnalytics.find((a) => a.planId === selectedPlan) || getPlanAnalytics(selectedPlan)
-    : mergedAnalytics;
+    : mergedAnalytics.summary;
 
   return (
     <div className="space-y-5">
@@ -572,6 +793,14 @@ const AnalyticsSubTab: React.FC = () => {
           </Chip>
         ))}
       </div>
+
+      <p className="text-xs text-slate-500">
+        {selectedPlan
+          ? 'Figures for the selected plan come from this browser’s records.'
+          : mergedAnalytics.source === 'server'
+            ? 'Figures come from the platform server (the authoritative, de-duplicated copy).'
+            : 'Server analytics are unavailable, so these figures come from this browser only.'}
+      </p>
 
       {/* Summary cards */}
       <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
@@ -586,6 +815,7 @@ const AnalyticsSubTab: React.FC = () => {
         <div className="border-b border-slate-800 px-4 py-3">
           <h3 className="text-sm font-bold text-slate-200">Per-Plan Breakdown</h3>
         </div>
+        <div className="overflow-x-auto">
         <table className="w-full text-xs">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
@@ -617,6 +847,7 @@ const AnalyticsSubTab: React.FC = () => {
             ))}
           </tbody>
         </table>
+        </div>
       </div>
 
       {/* Monthly trend */}
@@ -651,8 +882,15 @@ const EarningsSubTab: React.FC = () => {
       <div className="rounded-2xl border border-emerald-500/30 bg-gradient-to-br from-emerald-500/15 to-emerald-900/10 p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Total Platform Earnings</p>
+            <p className="text-xs font-bold uppercase tracking-wider text-emerald-300">Net Platform Earnings</p>
             <p className="text-4xl font-extrabold text-white mt-1">₹{summary.totalRevenueInr}</p>
+            {/* Gross and refunds are shown next to the net figure so an admin can
+                reconcile the total instead of trusting one number: the tile used
+                to show gross collected and call it earnings. */}
+            <p className="mt-1 text-xs text-slate-300">
+              Collected ₹{summary.grossRevenueInr}
+              {summary.refundsInr > 0 ? ` − ₹${summary.refundsInr} refunded` : ' · no refunds'}
+            </p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => setRefreshKey(k => k + 1)}>
             <Clock className="w-3.5 h-3.5" /> Refresh

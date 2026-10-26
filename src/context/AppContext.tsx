@@ -103,6 +103,7 @@ import {
   isSchoolLinked,
 } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
+import { checkAndConsumeAiQuota } from '../services/monetizationService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
@@ -9645,12 +9646,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     addAIMessage(userMsg);
     setIsAILoading(true);
     try {
+      // Same gate as the full assistant: quick prompts are AI chat too, so they
+      // share the plan's daily allowance and can be answered by the caller's own
+      // key. Without this branch a booster/formula button was a free bypass of
+      // the quota the meters advertise.
+      const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+      if (!quota.allowed) {
+        addAIMessage({
+          sender: 'ai',
+          text:
+            quota.reason ||
+            'Your AI quota for now is used up. Add your own free AI key from the assistant panel, or try again after the daily reset.',
+        });
+        setIsAILoading(false);
+        return;
+      }
       const answer = await sendAIChatMessage(
         aiMessagesRef.current.filter((m) => m.sender === 'user' || m.sender === 'ai'),
         currentUser.role,
         currentExam,
-        currentUser.id
+        currentUser.id,
+        undefined,
+        undefined,
+        quota.byokKey
       );
+      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
       addAIMessage({
         sender: 'ai',
         text: answer.text,

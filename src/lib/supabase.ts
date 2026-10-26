@@ -14,6 +14,7 @@ import { createClient, SupabaseClient, Session } from '@supabase/supabase-js';
 import { getSupabaseUrl, getSupabaseAnonKey } from './config';
 import { ChatChannel, ChatMessage } from '../types';
 import { isBrowserOnline } from './networkStatus';
+import { planChannelClose } from './realtimeClose';
 
 let client: SupabaseClient | null = null;
 /** The credentials the cached client was built with, so a runtime config
@@ -33,6 +34,17 @@ export function getSupabase(): SupabaseClient | null {
     return null;
   }
   if (client && clientUrl === url && clientKey === key) return client;
+
+  if (client) {
+    // A rebuilt client must not leave the previous socket open: the old
+    // connection would keep reconnecting to a project the app is no longer
+    // using, and its channels would stay bound to dead handlers.
+    try {
+      void client.removeAllChannels();
+    } catch {
+      /* already gone */
+    }
+  }
 
   client = createClient(url, key, {
     auth: {
@@ -95,6 +107,37 @@ function snakeToCamelRow(row: Record<string, unknown>): Record<string, unknown> 
  * Realtime socket/channel.
  */
 /**
+ * Remove a channel without hanging up a socket mid-handshake.
+ *
+ * `supabase.removeChannel()` on a JOINING channel is what produced
+ * `WebSocket is closed before the connection is established`: the chat
+ * subscriptions sit behind `isAuthenticated`, which flips during the auth
+ * bootstrap, and every flip destroyed a socket that had only just started
+ * dialling. The removal now waits for the channel to settle (see
+ * `realtimeClose.ts`).
+ */
+export function closeChannelSettled(
+  supabase: SupabaseClient,
+  channel: ReturnType<SupabaseClient['channel']>,
+  state: { status: string | null }
+): void {
+  const startedAt = Date.now();
+  const step = () => {
+    const plan = planChannelClose(state.status, Date.now() - startedAt);
+    if (plan.action === 'remove') {
+      try {
+        void supabase.removeChannel(channel);
+      } catch {
+        /* already removed */
+      }
+      return;
+    }
+    setTimeout(step, plan.delayMs);
+  };
+  step();
+}
+
+/**
  * Map a Realtime channel status onto the three states the UI can explain.
  * Anything that is not a healthy subscription means the socket is not carrying
  * chat traffic, so the app falls back to polling and says so.
@@ -116,6 +159,7 @@ export function subscribeToChatMessages(
   }
 
   const channel = supabase.channel('chat_messages_changes');
+  const lifecycle: { status: string | null } = { status: null };
   let active = true;
   const handle = (
     payload: { new?: Record<string, unknown> | null },
@@ -142,12 +186,13 @@ export function subscribeToChatMessages(
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'INSERT'))
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_messages' }, (p) => handle(p, 'UPDATE'))
     .subscribe((status) => {
+      lifecycle.status = String(status);
       if (active) onStatus?.(realtimeStatusLabel(status));
     });
 
   return () => {
     active = false;
-    void supabase.removeChannel(channel);
+    closeChannelSettled(supabase, channel, lifecycle);
   };
 }
 
@@ -175,6 +220,7 @@ export function subscribeToNewChannels(
   }
 
   const channel = supabase.channel('chat_channels_changes');
+  const lifecycle: { status: string | null } = { status: null };
   let active = true;
   const handle = (payload: { new?: Record<string, unknown> | null }) => {
     if (!payload?.new) return;
@@ -184,12 +230,13 @@ export function subscribeToNewChannels(
     .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'chat_channels' }, handle)
     .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'chat_channels' }, handle)
     .subscribe((status) => {
+      lifecycle.status = String(status);
       if (active) onStatus?.(realtimeStatusLabel(status));
     });
 
   return () => {
     active = false;
-    void supabase.removeChannel(channel);
+    closeChannelSettled(supabase, channel, lifecycle);
   };
 }
 
@@ -230,7 +277,10 @@ export function createTypingPresence(opts: {
     opts.onPeer(peer);
   });
 
-  const subscription = channel.subscribe();
+  const lifecycle: { status: string | null } = { status: null };
+  const subscription = channel.subscribe((status: string) => {
+    lifecycle.status = String(status);
+  });
 
   return {
     publish: (channelId: string, name?: string) => {
@@ -245,15 +295,11 @@ export function createTypingPresence(opts: {
       }
     },
     close: () => {
-      try {
-        void supabase.removeChannel(channel);
-        const sub = subscription as { unsubscribe?: () => void } | null;
-        if (sub && typeof sub.unsubscribe === 'function') {
-          sub.unsubscribe();
-        }
-      } catch {
-        /* already removed */
+      const sub = subscription as { unsubscribe?: () => void } | null;
+      if (sub && typeof sub.unsubscribe === 'function') {
+        sub.unsubscribe();
       }
+      closeChannelSettled(supabase, channel, lifecycle);
     },
   };
 }
@@ -297,8 +343,10 @@ export function createOnlinePresence(opts: {
     }
   };
 
+  const lifecycle: { status: string | null } = { status: null };
   channel.on('presence', { event: 'sync' }, emit);
   channel.subscribe((status) => {
+    lifecycle.status = String(status);
     if (status === 'SUBSCRIBED') {
       try {
         void channel.track({ user_id: opts.userId, at: Date.now() });
@@ -309,13 +357,7 @@ export function createOnlinePresence(opts: {
   });
 
   return {
-    close: () => {
-      try {
-        void supabase.removeChannel(channel);
-      } catch {
-        /* already removed */
-      }
-    },
+    close: () => closeChannelSettled(supabase, channel, lifecycle),
   };
 };
 

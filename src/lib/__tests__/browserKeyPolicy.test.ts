@@ -68,6 +68,10 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_monetization_config_v3: 'platform pricing, school slabs, and 24-feature quota configuration cache — no personal data',
   sc_global_pyq_ai_cache_v1: 'shared PYQ AI solution cache keyed by question id — no personal data',
   sc_community_byok_pool_v1: 'user-contributed AI API keys shared across all users for unlimited AI — no personal data beyond the key string itself',
+  sc_plan_analytics_v1:
+    'platform-level plan/purchase counters that the admin dashboard reads — money and counts, never a person',
+  sc_store_orders:
+    'local-mode device order log (the pre-v1 literal still read by the earnings summary); readers filter by buyerId',
 };
 
 /**
@@ -85,6 +89,8 @@ const PER_ACCOUNT: Record<string, string> = {
   sc_tests: 'base for `sc_tests_<uid>`',
   sc_pomodoro_stats_u_123: 'fixture id used by a doc example',
   sc_user_subscription_v3_: 'base for `sc_user_subscription_v3_<uid>`',
+  sc_user_subscription:
+    'legacy `{ userId: subscription }` map kept as a read-only fallback for old browsers; written by the per-user v3 key',
   sc_teacher_records: 'scoped via accountScopedStorage',
   sc_teacher_notif_seen: 'base for `sc_teacher_notif_seen_<uid>` (portal notifications)',
   sc_aiChatHistory: 'base for `sc_aiChatHistory_<uid>` (AI assistant history)',

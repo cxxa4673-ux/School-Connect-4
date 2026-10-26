@@ -21,6 +21,15 @@ import {
   checkInactivityStatus,
   type PlatformMonetizationConfig,
 } from '../../lib/monetization';
+import { getActiveGateway } from '../../services/payments';
+import {
+  createUpiPlanIntent,
+  planCheckoutAvailable,
+  planCheckoutMode,
+  purchasePlanOnline,
+  waitForUpiPlanPayment,
+  type UpiPlanIntent,
+} from '../../services/planCheckoutService';
 import {
   loadMonetizationConfig,
   getEffectiveUserSubscription,
@@ -30,6 +39,8 @@ import {
   saveUserByokGeminiKey,
   checkAndConsumeAiQuota,
   getCommunityKey,
+  trackPlanView,
+  recordPlanPayment,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
@@ -42,6 +53,35 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [byokDraft, setByokDraft] = useState('');
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
+  /**
+   * Nothing in this banner collects money: a pass/booster click only writes a
+   * LOCAL subscription + an order line in the payment ledger. The old buttons
+   * said "Unlock for ₹199" / "Added +100 credits for ₹29" and activated on a
+   * single tap, so a student could believe a card had been charged when the
+   * amount was still due offline. Every paid action now passes through this
+   * confirmation, which names the amount, the payment mode and what happens.
+   */
+  const [confirmPurchase, setConfirmPurchase] = useState<null | {
+    title: string;
+    amountInr: number;
+    note: string;
+    confirmLabel: string;
+    run: () => void | Promise<void>;
+  }>(null);
+  /** True while the online payment window/verification is in flight. */
+  const [paying, setPaying] = useState(false);
+  /**
+   * Direct-UPI purchase in progress: the server-created reference, the QR/link
+   * to pay it, and the action to run once the SERVER confirms the money.
+   */
+  const [upiPurchase, setUpiPurchase] = useState<null | {
+    intent: UpiPlanIntent;
+    title: string;
+    onPaid: (ref: string, amountInr: number) => void;
+  }>(null);
+  const [upiStatus, setUpiStatus] = useState<string>('');
+  /** Bumped by "I have paid" so the poll restarts immediately instead of waiting. */
+  const [upiRecheck, setUpiRecheck] = useState(0);
 
   useEffect(() => {
     const refresh = () => {
@@ -61,11 +101,70 @@ export const PlanEntitlementBanner: React.FC = () => {
     setByokDraft(eff.subscription.byokGeminiKey || '');
   }, [eff.subscription.byokGeminiKey]);
 
+  // Poll the server while a UPI purchase is open. The plan is granted only when
+  // the server reports `paid`, never from the browser's own belief.
+  useEffect(() => {
+    const pending = upiPurchase;
+    if (!pending?.intent.ref) return;
+    const controller = new AbortController();
+    let cancelled = false;
+    void (async () => {
+      const result = await waitForUpiPlanPayment(pending.intent.ref!, {
+        signal: controller.signal,
+        // A deployment without the automation webhook waits for a human, so
+        // polling forever would just drain battery — give it an hour.
+        timeoutMs: pending.intent.autoConfirm ? 15 * 60 * 1000 : 60 * 60 * 1000,
+      });
+      if (cancelled) return;
+      if (result.paid) {
+        setUpiStatus('Payment received. Unlocking your pass…');
+        pending.onPaid(pending.intent.ref!, result.amountInr ?? (pending.intent.amountPaise || 0) / 100);
+        setUpiPurchase(null);
+        return;
+      }
+      setUpiStatus(result.error || 'Payment not confirmed yet.');
+    })();
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
+  }, [upiPurchase, upiRecheck]);
+
+
+  useEffect(() => {
+    if (!confirmPurchase) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setConfirmPurchase(null);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [confirmPurchase]);
+
   const classBand = bandForClass(currentUser?.standardClass);
   const visiblePlans = useMemo(
     () => config.independentPlans.filter((p) => p.band === classBand && p.visible && p.enabled),
     [config.independentPlans, classBand],
   );
+
+  /**
+   * Funnel top: a plan card was actually put in front of the student.
+   *
+   * `trackPlanView()` existed and was even imported by the admin panel, but no
+   * screen ever called it, so `freeUsersSeen` stayed 0 and every funnel
+   * percentage in the admin Analytics tab had no denominator. One view is
+   * recorded per plan each time the picker is opened, and only for a viewer who
+   * does not already own a pass (an owner is not a "free user").
+   */
+  const trackedPlanViews = React.useRef<Set<string>>(new Set());
+  useEffect(() => {
+    if (!expandedPlans) return;
+    if (eff.hasFullProAccess || eff.schoolActiveAndLicensed) return;
+    for (const plan of visiblePlans) {
+      if (trackedPlanViews.current.has(plan.id)) continue;
+      trackedPlanViews.current.add(plan.id);
+      trackPlanView(plan.id);
+    }
+  }, [expandedPlans, visiblePlans, eff.hasFullProAccess, eff.schoolActiveAndLicensed]);
 
   const classSwitchUpgrade = useMemo(
     () => checkClassSwitchUpgradeNeeded(eff.subscription, currentUser?.standardClass, config),
@@ -85,6 +184,122 @@ export const PlanEntitlementBanner: React.FC = () => {
     () => checkAndConsumeAiQuota(currentUser, 'aiTools', institution, false),
     [currentUser, institution, config, tick],
   );
+
+  /**
+   * What the confirm step tells the buyer about money. It must be true on every
+   * deployment: plans are not run through the book-store gateway yet, so the
+   * amount is always an offline order — never a card charge.
+   */
+  const onlineCheckout = planCheckoutAvailable();
+  const paymentModeNote = (() => {
+    const mode = planCheckoutMode();
+    if (mode === 'razorpay') {
+      return `Payment mode: online. ₹${confirmPurchase?.amountInr ?? 0} is charged through Razorpay, and the plan unlocks only after the server confirms the payment.`;
+    }
+    if (mode === 'upi') {
+      return 'Payment mode: direct UPI (0% fee). You will get a QR / UPI link for the exact amount; the pass unlocks only after the payment is confirmed.';
+    }
+    const gateway = getActiveGateway();
+    return gateway.id === 'manual'
+      ? 'Payment mode: offline (UPI / cash / school counter). No card is charged inside the app — the amount is recorded as an order on the payment ledger for collection.'
+      : `Payment mode: offline order. The ${gateway.label} gateway is configured for books but cannot confirm plan passes yet, so no card is charged inside the app — the amount is recorded for collection.`;
+  })();
+
+  /**
+   * Buy a pass/booster: pay online when a gateway is configured, otherwise fall
+   * back to the offline order this app has always used — saying which one
+   * happened, never implying a card was charged when it was not.
+   */
+  const buy = async (opts: {
+    planId: string;
+    kind: 'plan' | 'booster';
+    title: string;
+    offlineRun: () => void;
+    offlineSuccess: string;
+  }) => {
+    if (!currentUser) return;
+    if (!onlineCheckout) {
+      opts.offlineRun();
+      showFlash(true, opts.offlineSuccess);
+      setExpandedPlans(false);
+      return;
+    }
+    const mode = planCheckoutMode();
+
+    if (mode === 'upi') {
+      // Direct UPI: create a server-side order, show the QR, and let the
+      // webhook (or the platform owner) confirm it. Nothing unlocks on tap.
+      setPaying(true);
+      const intent = await createUpiPlanIntent({ planId: opts.planId, kind: opts.kind });
+      setPaying(false);
+      if (intent.offline) {
+        opts.offlineRun();
+        showFlash(true, opts.offlineSuccess);
+        setExpandedPlans(false);
+        return;
+      }
+      if (!intent.ok || !intent.ref) {
+        showFlash(false, intent.error || 'Could not start the UPI payment.');
+        return;
+      }
+      setUpiStatus(
+        intent.autoConfirm
+          ? 'Waiting for the payment to be confirmed…'
+          : 'Pay with any UPI app, then tap “I have paid — check now”. If the money has left your account, the pass unlocks as soon as the payment reaches us.',
+      );
+      setUpiPurchase({
+        intent,
+        title: opts.title,
+        onPaid: (ref, amountInr) => {
+          currentUser && recordPlanPayment(currentUser.id, {
+            gateway: 'upi',
+            paymentId: ref,
+            planId: opts.planId,
+            amountInr,
+          });
+          opts.offlineRun();
+          setTick((t) => t + 1);
+          showFlash(true, `UPI payment received. ${opts.title} is now active on this account.`);
+          setExpandedPlans(false);
+        },
+      });
+      return;
+    }
+
+    setPaying(true);
+    const result = await purchasePlanOnline({
+      planId: opts.planId,
+      kind: opts.kind,
+      title: opts.title,
+      buyerName: currentUser.name,
+      buyerEmail: currentUser.email,
+      activate: ({ paymentId, gatewayOrderId, amountInr }) => {
+        opts.offlineRun();
+        recordPlanPayment(currentUser.id, {
+          gateway: 'razorpay',
+          paymentId,
+          gatewayOrderId,
+          planId: opts.planId,
+          amountInr,
+        });
+      },
+    });
+    setPaying(false);
+    if (result.ok) {
+      showFlash(true, `Payment received. ${opts.title} is now active on this account.`);
+      setExpandedPlans(false);
+      setTick((t) => t + 1);
+      return;
+    }
+    if (result.offline) {
+      // Gateway vanished between render and click (config changed, offline).
+      opts.offlineRun();
+      showFlash(true, opts.offlineSuccess);
+      setExpandedPlans(false);
+      return;
+    }
+    showFlash(false, result.error || 'Payment was not completed, so nothing was unlocked.');
+  };
 
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
@@ -233,18 +448,26 @@ export const PlanEntitlementBanner: React.FC = () => {
           <Button
             variant="success"
             size="sm"
-            onClick={() => {
-              upgradeJuniorToSeniorPass(
-                currentUser.id,
-                classSwitchUpgrade.targetPlanId,
-                classSwitchUpgrade.differenceInr,
-              );
-              setTick((t) => t + 1);
-              showFlash(
-                true,
-                `Upgraded to Senior Exam Pro Pass for ₹${classSwitchUpgrade.differenceInr}! Full JEE/NEET/WBJEE 6-Tab PYQs unlocked.`,
-              );
-            }}
+            onClick={() =>
+              setConfirmPurchase({
+                title: 'Switch to the Senior Exam Pro Pass',
+                amountInr: classSwitchUpgrade.differenceInr,
+                note: 'Only the pro-rata difference is charged. JEE/NEET/WBJEE 6-Tab PYQs unlock the moment the pass is active.',
+                confirmLabel: `Confirm switch`,
+                run: () => {
+                  upgradeJuniorToSeniorPass(
+                    currentUser.id,
+                    classSwitchUpgrade.targetPlanId,
+                    classSwitchUpgrade.differenceInr,
+                  );
+                  setTick((t) => t + 1);
+                  showFlash(
+                    true,
+                    `Senior Exam Pro Pass activated. ₹${classSwitchUpgrade.differenceInr} recorded as an offline order — full JEE/NEET/WBJEE 6-Tab PYQs are unlocked.`,
+                  );
+                },
+              })
+            }
           >
             Pay ₹{classSwitchUpgrade.differenceInr} Difference &amp; Upgrade
           </Button>
@@ -296,13 +519,33 @@ export const PlanEntitlementBanner: React.FC = () => {
         </span>
       </div>
 
+      {/*
+        A failed payment used to be rendered in the same green box as a
+        success — a student whose card was declined saw what looked like a
+        confirmation. Colour, role and icon now follow `feedback.ok`.
+      */}
       {feedback && (
         <div
-          role="status"
-          className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-3 py-2 text-xs font-semibold text-emerald-200"
+          role={feedback.ok ? 'status' : 'alert'}
+          className={`rounded-xl border px-3 py-2 text-xs font-semibold ${
+            feedback.ok
+              ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
+              : 'border-rose-500/40 bg-rose-500/10 text-rose-200'
+          }`}
         >
+          {feedback.ok ? '✓ ' : '⚠ '}
           {feedback.text}
         </div>
+      )}
+
+      {/* Receipt for the last verified online payment — what support asks for. */}
+      {eff.subscription.lastPayment && (
+        <p className="text-xs text-slate-500">
+          Last payment: ₹{eff.subscription.lastPayment.amountInr} for{' '}
+          {eff.subscription.lastPayment.planId} · ref{' '}
+          <span className="font-mono">{eff.subscription.lastPayment.paymentId}</span> ·{' '}
+          {new Date(eff.subscription.lastPayment.paidAt).toLocaleDateString()}
+        </p>
       )}
 
       {/* Institute Plans — Always Visible */}
@@ -408,7 +651,7 @@ export const PlanEntitlementBanner: React.FC = () => {
               onChange={(e) => setByokShareCommunity(e.target.checked)}
               className="h-3.5 w-3.5 accent-cyan-400"
             />
-            <span>🌍 Share my key with community — other users without their own key can use it for unlimited AI too!</span>
+            <span>🌍 Share my key with community — other students without their own key can use it within its daily limit.</span>
           </label>
         </div>
       )}
@@ -439,14 +682,27 @@ export const PlanEntitlementBanner: React.FC = () => {
                 <Button
                   variant="secondary"
                   size="sm"
-                  onClick={() => {
-                    purchaseAiBoosterPack(currentUser.id);
-                    setTick((t) => t + 1);
-                    showFlash(
-                      true,
-                      `Added +${config.aiBoosterCredits} AI Booster Credits for ₹${config.aiBoosterPriceInr}!`,
-                    );
-                  }}
+                  onClick={() =>
+                    setConfirmPurchase({
+                      title: 'Add AI Booster credits',
+                      amountInr: config.aiBoosterPriceInr,
+                      note: `+${config.aiBoosterCredits} extra AI generations, added on top of this month's quota.`,
+                      confirmLabel: onlineCheckout
+                        ? `Pay ₹${config.aiBoosterPriceInr}`
+                        : 'Confirm add-on',
+                      run: () =>
+                        buy({
+                          planId: 'ai-booster',
+                          kind: 'booster',
+                          title: `AI Booster (+${config.aiBoosterCredits} generations)`,
+                          offlineRun: () => {
+                            purchaseAiBoosterPack(currentUser.id);
+                            setTick((t) => t + 1);
+                          },
+                          offlineSuccess: `+${config.aiBoosterCredits} AI Booster Credits added. ₹${config.aiBoosterPriceInr} recorded as an offline order.`,
+                        }),
+                    })
+                  }
                 >
                   <Zap className="h-3.5 w-3.5" />
                   +Add {config.aiBoosterCredits} AI Booster Credits (₹{config.aiBoosterPriceInr})
@@ -480,12 +736,26 @@ export const PlanEntitlementBanner: React.FC = () => {
                       variant={plan.durationId === '1y' ? 'success' : 'primary'}
                       size="sm"
                       fullWidth
-                      onClick={() => {
-                        const res = activateIndependentPlan(currentUser, plan.id, institution);
-                        setTick((t) => t + 1);
-                        showFlash(res.ok, res.message);
-                        setExpandedPlans(false);
-                      }}
+                      onClick={() =>
+                        setConfirmPurchase({
+                          title: `${plan.durationLabel} pass`,
+                          amountInr: plan.priceInr,
+                          note: `Valid for ${plan.durationDays} days from today. Everything unlocked — books, PYQ, custom CBT and the AI tools.`,
+                          confirmLabel: onlineCheckout ? `Pay ₹${plan.priceInr}` : `Confirm ₹${plan.priceInr}`,
+                          run: () =>
+                            buy({
+                              planId: plan.id,
+                              kind: 'plan',
+                              title: plan.durationLabel,
+                              offlineRun: () => {
+                                const res = activateIndependentPlan(currentUser, plan.id, institution);
+                                setTick((t) => t + 1);
+                                if (!res.ok) showFlash(false, res.message);
+                              },
+                              offlineSuccess: `${plan.durationLabel} activated at ₹${plan.priceInr} — recorded as an offline order for collection.`,
+                            }),
+                        })
+                      }
                     >
                       Unlock for ₹{plan.priceInr}
                     </Button>
@@ -494,6 +764,123 @@ export const PlanEntitlementBanner: React.FC = () => {
               </div>
             </>
           )}
+        </div>
+      )}
+
+      {confirmPurchase && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-4 sm:items-center"
+          onClick={() => setConfirmPurchase(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="plan-confirm-title"
+            aria-describedby="plan-confirm-note"
+            className="w-full max-w-md space-y-3 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h3 id="plan-confirm-title" className="text-sm font-bold text-white">
+                {confirmPurchase.title}
+              </h3>
+              <span className="text-lg font-extrabold text-emerald-300">₹{confirmPurchase.amountInr}</span>
+            </div>
+            <p id="plan-confirm-note" className="text-xs text-slate-300">
+              {confirmPurchase.note}
+            </p>
+            <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+              {paymentModeNote}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button variant="ghost" size="sm" onClick={() => setConfirmPurchase(null)} autoFocus>
+                Cancel
+              </Button>
+              <Button
+                variant="primary"
+                size="sm"
+                disabled={paying}
+                onClick={() => {
+                  const action = confirmPurchase;
+                  setConfirmPurchase(null);
+                  // `run` may open a payment window; its own result is reported
+                  // through the banner flash, so nothing is awaited here.
+                  void action.run();
+                }}
+              >
+                {paying ? 'Processing…' : confirmPurchase.confirmLabel}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+      {upiPurchase && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-slate-950/70 p-4 sm:items-center"
+          onClick={() => setUpiPurchase(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="upi-plan-title"
+            aria-describedby="upi-plan-note"
+            className="w-full max-w-md space-y-3 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-xl"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <h3 id="upi-plan-title" className="text-sm font-bold text-white">
+                Pay for {upiPurchase.title}
+              </h3>
+              <span className="text-lg font-extrabold text-emerald-300">
+                ₹{((upiPurchase.intent.amountPaise || 0) / 100).toFixed(0)}
+              </span>
+            </div>
+            <p id="upi-plan-note" className="text-xs text-slate-300">
+              Scan this QR with any UPI app (GPay / PhonePe / Paytm), or open it directly on your phone.
+              Pay exactly ₹{((upiPurchase.intent.amountPaise || 0) / 100).toFixed(0)} — a different amount
+              will not unlock the pass.
+            </p>
+            {upiPurchase.intent.qrImage && (
+              <img
+                src={upiPurchase.intent.qrImage}
+                alt={`UPI QR code for ${upiPurchase.title}`}
+                className="mx-auto h-48 w-48 rounded-xl bg-white p-2"
+              />
+            )}
+            <p className="text-center text-xs text-slate-400">
+              UPI ID: <span className="font-mono text-slate-200">{upiPurchase.intent.upiVpa}</span>
+              <br />
+              Note / reference: <span className="font-mono text-slate-200">{upiPurchase.intent.ref}</span>
+            </p>
+            <p role="status" className="rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-xs text-slate-300">
+              {upiStatus}
+            </p>
+            <div className="flex flex-wrap items-center justify-end gap-2 pt-1">
+              <Button variant="ghost" size="sm" onClick={() => setUpiPurchase(null)}>
+                Cancel
+              </Button>
+              {upiPurchase.intent.link && (
+                <a
+                  href={upiPurchase.intent.link}
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                >
+                  Open UPI app
+                </a>
+              )}
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={() => {
+                  setUpiStatus('Checking with the bank… if money was debited it will show up in a moment.');
+                  // Restart the poll right away — the student just told us the
+                  // money left their account.
+                  setUpiRecheck((n) => n + 1);
+                }}
+              >
+                I have paid — check now
+              </Button>
+            </div>
+          </div>
         </div>
       )}
     </section>

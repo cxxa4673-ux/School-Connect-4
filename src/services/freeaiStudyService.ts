@@ -61,6 +61,9 @@ export interface StudyToolInput {
   count?: number;
 }
 
+/** Google AI Studio key shape. Anything else is dropped before it is sent. */
+const BYOK_SHAPE = /^AIza[0-9A-Za-z_-]{30,70}$/;
+
 /**
  * What a student reads when a study-tool call is rejected for auth reasons and
  * the server gave no machine-readable cause.
@@ -109,9 +112,13 @@ function messageFor(status: number, payload: unknown): string {
 /** Run one study tool. Throws an Error whose `message` is safe to show in the UI. */
 export async function runStudyTool(
   input: StudyToolInput,
-  opts?: { signal?: AbortSignal }
+  opts?: { signal?: AbortSignal; byokKey?: string }
 ): Promise<StudyResult> {
   const callerSignal = opts?.signal;
+  // The key the quota engine selected for this run (own / community / campus).
+  // Only the accepted shape travels; the server re-checks and never logs it.
+  const byokKey = (opts?.byokKey || '').trim();
+  const acceptedKey = BYOK_SHAPE.test(byokKey) ? byokKey : undefined;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), STUDY_BROWSER_WAIT_MS);
   const relayAbort = () => controller.abort();
@@ -141,6 +148,7 @@ export async function runStudyTool(
         // Absolute deadline, so the server plans its provider attempts to fit
         // inside the time this browser is still waiting.
         deadlineMs: Date.now() + STUDY_BUDGET_MS,
+        ...(acceptedKey ? { byokKey: acceptedKey } : {}),
       }),
     });
     try {

@@ -405,7 +405,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                             <span className="text-sm font-bold text-slate-100">
                               {plan.durationLabel}
                             </span>
-                            <button
+                            <Button
+                              type="button"
+                              variant={plan.enabled ? 'success' : 'secondary'}
+                              size="sm"
+                              aria-pressed={plan.enabled}
+                              aria-label={`${plan.durationLabel} plan: ${plan.enabled ? 'active, click to pause' : 'paused, click to activate'}`}
                               onClick={() =>
                                 setConfig({
                                   ...config,
@@ -414,10 +419,9 @@ export const AdminMonetizationPanel: React.FC = () => {
                                   ),
                                 })
                               }
-                              className={`rounded-full px-3 py-1 text-xs font-bold ${plan.enabled ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'}`}
                             >
                               {plan.enabled ? '✓ Active' : '⏸ Paused'}
-                            </button>
+                            </Button>
                           </div>
 
                           <div className="flex items-baseline gap-2">
@@ -513,7 +517,7 @@ export const AdminMonetizationPanel: React.FC = () => {
                 <p className="text-xs text-slate-400">
                   Set the global Free limit, Paid limit, Monthly Dual-Cap, or mark any feature Free/Off across the platform.
                 </p>
-                <p className="text-xs text-amber-300/80 mt-1">
+                <p className="text-xs text-amber-300 mt-1">
                   🔒 Features marked "Institution Only" are locked for solo teachers — they unlock only when a teacher links to an institution.
                   Solo teachers automatically get free student limits on all other features.
                 </p>
@@ -812,8 +816,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                       </h4>
                       <div className="flex items-center gap-2">
                         <span className="text-xs text-slate-500">Plan {plan.tier}</span>
-                        <button
+                        <Button
                           type="button"
+                          variant={plan.enabled ? 'success' : 'secondary'}
+                          size="sm"
+                          aria-pressed={plan.enabled}
+                          aria-label={`Plan ${plan.tier}: ${plan.enabled ? 'active, click to pause' : 'paused, click to activate'}`}
                           onClick={() => {
                             setConfig({
                               ...config,
@@ -822,12 +830,9 @@ export const AdminMonetizationPanel: React.FC = () => {
                               ),
                             });
                           }}
-                          className={`rounded-full px-3 py-0.5 text-xs font-bold ${
-                            plan.enabled ? 'bg-emerald-600 text-white' : 'bg-amber-600 text-white'
-                          }`}
                         >
                           {plan.enabled ? '✓ Active' : '⏸ Paused'}
-                        </button>
+                        </Button>
                       </div>
                     </div>
                     {!plan.enabled && (

@@ -1,4 +1,6 @@
 import {
+  AI_BOOSTER_PLAN_ID,
+  FREE_USAGE_PLAN_ID,
   DEFAULT_MONETIZATION_CONFIG,
   createDefaultUserSubscription,
   ensureInstitutionLicense,
@@ -16,6 +18,7 @@ import {
   type UserSubscriptionState,
 } from '../lib/monetization';
 import type { Institution, UserProfile } from '../types';
+import { dateInAppZone } from '../lib/appDate';
 
 const CONFIG_STORAGE_KEY = 'sc_monetization_config_v3';
 const SUB_STORAGE_PREFIX = 'sc_user_subscription_v3_';
@@ -67,7 +70,7 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
 
 /** Normalize a stored CommunityKeyEntry to ensure all fields exist. */
 function normalizeKeyEntry(raw: Partial<CommunityKeyEntry>): CommunityKeyEntry {
-  const today = new Date().toISOString().slice(0, 10);
+  const today = dateInAppZone();
   return {
     key: raw.key || '',
     contributorId: raw.contributorId || 'unknown',
@@ -140,7 +143,9 @@ export function loadUserSubscription(userId: string): UserSubscriptionState {
     if (!raw) return createDefaultUserSubscription(cleanId);
     const parsed = JSON.parse(raw) as Partial<UserSubscriptionState>;
     const base = createDefaultUserSubscription(cleanId);
-    const today = new Date().toISOString().slice(0, 10);
+    // Same day/month keys the default state writes (Asia/Kolkata), so the
+    // counters reset when the student's own day changes — not at 05:30 IST.
+    const today = dateInAppZone();
     const month = today.slice(0, 7);
 
     const dailyUsage =
@@ -377,6 +382,38 @@ export function activateIndependentPlan(
 }
 
 /**
+ * Record a VERIFIED online payment against the account.
+ *
+ * Called only after `/api/payments/plan/verify` confirmed the capture, so the
+ * browser never writes a payment reference it made up. It is deliberately a
+ * receipt, not an entitlement: the pass itself is granted by
+ * `activateIndependentPlan()`, which the caller runs first.
+ */
+export function recordPlanPayment(
+  userId: string,
+  payment: {
+    gateway: string;
+    paymentId: string;
+    gatewayOrderId?: string;
+    planId: string;
+    amountInr: number;
+  },
+): UserSubscriptionState {
+  const current = loadUserSubscription(userId);
+  return saveUserSubscription({
+    ...current,
+    lastPayment: {
+      gateway: payment.gateway || 'razorpay',
+      paymentId: payment.paymentId,
+      gatewayOrderId: payment.gatewayOrderId,
+      planId: payment.planId,
+      amountInr: payment.amountInr,
+      paidAt: new Date().toISOString(),
+    },
+  });
+}
+
+/**
  * Upgrade a Junior Pass (Class 1–8) to Senior Pass (Class 9–12/Dropper) by paying only the difference.
  */
 export function upgradeJuniorToSeniorPass(
@@ -400,11 +437,21 @@ export function upgradeJuniorToSeniorPass(
 export function purchaseAiBoosterPack(userId: string): UserSubscriptionState {
   const config = loadMonetizationConfig();
   const current = loadUserSubscription(userId);
+  const credits = config.aiBoosterCredits || 100;
   const next: UserSubscriptionState = {
     ...current,
-    aiBoosterCredits: (current.aiBoosterCredits || 0) + (config.aiBoosterCredits || 100),
+    aiBoosterCredits: (current.aiBoosterCredits || 0) + credits,
   };
-  return saveUserSubscription(next);
+  saveUserSubscription(next);
+  // Record the sale. The Earnings tab used to guess booster income as a flat
+  // 5% of plan revenue; this row is the real amount, so that guess is gone.
+  // A pack bought while a plan is active is an add-on, not a conversion.
+  try {
+    trackPlanPurchase(AI_BOOSTER_PLAN_ID, Number(config.aiBoosterPriceInr) || 0);
+  } catch {
+    /* analytics must never block the credits the user just bought */
+  }
+  return next;
 }
 
 /**
@@ -471,7 +518,9 @@ export function saveUserByokGeminiKey(
 const COMMUNITY_KEY_STORAGE = 'sc_community_byok_pool_v1';
 
 function todayKey(): string {
-  return new Date().toISOString().slice(0, 10);
+  // Community keys reset on the product's day (Asia/Kolkata), like the plan
+  // quotas — a UTC key handed a shared key a fresh allowance at 05:30 IST.
+  return dateInAppZone();
 }
 
 /** Load all community key entries, normalizing and resetting daily counters. */
@@ -874,6 +923,14 @@ export function checkAndConsumeAiQuota(
       sub.dailyUsage[kind] = dailyUsed + 1;
       sub.monthlyUsage[kind] = monthlyUsed + 1;
       saveUserSubscription(sub);
+      // This is the Free→Paid denominator: a learner without a pass actually
+      // used a paid feature. Recorded once per account per day (`todayStr()`
+      // bucket in the analytics row, plus this per-user marker) so a chatty
+      // user does not turn one engaged free user into fifty "starts" and push
+      // the conversion rate toward zero.
+      if (!eff.hasFullProAccess && !eff.schoolActiveAndLicensed) {
+        markFreeUsageStarted(user.id);
+      }
     }
     return {
       allowed: true,
@@ -1027,10 +1084,36 @@ export function recordInstitutionSeatPayment(
 
 /* ── Plan & Payment Analytics ───────────────────────────────────────── */
 
+/**
+ * Record "this free account started using paid features today", at most once
+ * per account per day. The analytics row itself is per-plan-per-day, so the
+ * extra marker is what keeps one busy learner from counting as many.
+ */
+function markFreeUsageStarted(userId: string): void {
+  if (typeof window === 'undefined') return;
+  const id = String(userId || '').trim();
+  if (!id) return;
+  const key = `sc_free_usage_marked_${id}`;
+  const today = todayStr();
+  try {
+    if (window.localStorage.getItem(key) === today) return;
+    window.localStorage.setItem(key, today);
+  } catch {
+    /* storage full / private mode — better to record than to lose the event */
+  }
+  try {
+    trackFreeUserStarted(FREE_USAGE_PLAN_ID);
+  } catch {
+    /* analytics must never block the feature the learner asked for */
+  }
+}
+
 const PLAN_ANALYTICS_STORAGE = 'sc_plan_analytics_v1';
 
 function todayStr(): string {
-  return new Date().toISOString().slice(0, 10);
+  // Analytics buckets use the same day the admin dashboard is read in; a UTC
+  // bucket split one IST evening's sales across two rows.
+  return dateInAppZone();
 }
 
 /**
@@ -1079,6 +1162,19 @@ function savePlanAnalyticsEntries(entries: PlanAnalyticsEntry[]): void {
 }
 
 /**
+ * A unique id for one analytics event, so the server can count it exactly once.
+ *
+ * Each analytics POST from this file used to be a blind "increment" that a retry
+ * could apply twice (flaky network, a reload mid-flight, a double-tap). The id
+ * travels with the event and lives in a bounded list on the server config.
+ */
+function newAnalyticsEventId(): string {
+  const c = (globalThis as { crypto?: Crypto }).crypto;
+  if (c && typeof c.randomUUID === 'function') return c.randomUUID().replace(/-/g, '');
+  return `ev_${Date.now().toString(36)}${Math.random().toString(36).slice(2, 12)}`;
+}
+
+/**
  * Record a plan purchase. Updates daily analytics for the plan.
  * Called when a user successfully activates a paid plan.
  * Records to localStorage AND syncs to server KV so platform admin analytics are accurate.
@@ -1108,7 +1204,7 @@ export function trackPlanPurchase(planId: string, amountInr: number): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'purchase', planId, amountInr }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'purchase', planId, amountInr }),
     }).catch(() => { /* analytics sync failure should not break purchase */ });
   }
 }
@@ -1135,6 +1231,15 @@ export function trackPlanRefund(planId: string, amountInr: number): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  // Purchases and upgrades were mirrored to the server, refunds were not — so
+  // the platform dashboard showed every refund as money still in the bank.
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'refund', planId, amountInr }),
+    }).catch(() => { /* analytics sync failure should not break the refund */ });
+  }
 }
 
 /**
@@ -1164,7 +1269,7 @@ export function trackFreeUserStarted(planId: string): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'free_user_started', planId }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'free_user_started', planId }),
     }).catch(() => { /* analytics sync failure should not break */ });
   }
 }
@@ -1195,7 +1300,7 @@ export function trackFreeToPaidUpgrade(planId: string): void {
     void fetch('/api/plan-analytics', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ eventType: 'upgrade_from_free', planId }),
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'upgrade_from_free', planId }),
     }).catch(() => { /* analytics sync failure should not break */ });
   }
 }
@@ -1222,6 +1327,13 @@ export function trackPlanView(planId: string): void {
     });
   }
   savePlanAnalyticsEntries(entries);
+  if (typeof fetch === 'function') {
+    void fetch('/api/plan-analytics', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ eventId: newAnalyticsEventId(), eventType: 'free_user_seen', planId }),
+    }).catch(() => { /* analytics sync failure should not break the page */ });
+  }
 }
 
 /**
@@ -1229,41 +1341,85 @@ export function trackPlanView(planId: string): void {
  */
 export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
   const entries = getPlanAnalyticsEntries();
-  const filtered = planId ? entries.filter((e) => e.planId === planId) : entries;
+  // A subscription summary ("All Plans") counts plans, not one-off top-ups:
+  // booster packs have their own line in the Earnings tab, and the free-tier
+  // row is a funnel measurement (it has no purchases or revenue at all).
+  const filtered = planId
+    ? entries.filter((e) => e.planId === planId)
+    : entries.filter((e) => e.planId !== AI_BOOSTER_PLAN_ID && e.planId !== FREE_USAGE_PLAN_ID);
+  /**
+   * Top-of-funnel numbers are read from EVERY row (including the reserved
+   * free-tier one): "how many free users started using the product" is not a
+   * property of any single plan.
+   */
+  const funnel = planId ? filtered : entries;
 
   const totalPurchases = filtered.reduce((sum, e) => sum + e.purchases, 0);
   const totalRevenueInr = filtered.reduce((sum, e) => sum + e.revenueInr, 0);
   const totalRefundsInr = filtered.reduce((sum, e) => sum + e.refundsInr, 0);
   const freeToPaidUpgrades = filtered.reduce((sum, e) => sum + e.upgradesFromFree, 0);
-  const totalFreeStarted = filtered.reduce((sum, e) => sum + e.freeUsersStarted, 0);
-  const totalFreeSeen = filtered.reduce((sum, e) => sum + e.freeUsersSeen, 0);
+  const totalFreeStarted = funnel.reduce((sum, e) => sum + e.freeUsersStarted, 0);
+  const totalFreeSeen = funnel.reduce((sum, e) => sum + e.freeUsersSeen, 0);
 
   const freeConversionRate =
     totalFreeStarted > 0 ? Math.round((freeToPaidUpgrades / totalFreeStarted) * 100) : 0;
 
-  // Count active subscribers from user subscriptions
+  // Count active subscribers from user subscriptions.
+  //
+  // Subscriptions are written per account under `sc_user_subscription_v3_<id>`
+  // (see SUB_STORAGE_PREFIX). This block used to read only the old
+  // `sc_user_subscription` map, which today's build never writes — so
+  // `activeSubscribers` was always 0 and every plan reported 100% churn. Read
+  // the current keys, and keep the legacy map as a fallback for old browsers
+  // that still hold one.
   let activeSubscribers = 0;
   let churnRate = 0;
   try {
+    const now = Date.now();
+    const seenUsers = new Set<string>();
+    const countsForSlice = (sub: { planId?: unknown; band?: unknown } | null | undefined): boolean => {
+      if (!sub) return false;
+      if (!planId) return true;
+      if (sub.planId === planId) return true;
+      return typeof sub.band === 'string' && sub.band === planId;
+    };
+    const isLive = (sub: { status?: unknown; expiresAt?: unknown } | null | undefined): boolean =>
+      Boolean(sub) &&
+      sub?.status === 'active' &&
+      typeof sub?.expiresAt === 'string' &&
+      Date.parse(sub.expiresAt) > now;
+
+    for (let i = 0; i < window.localStorage.length; i += 1) {
+      const key = window.localStorage.key(i);
+      if (!key || !key.startsWith(SUB_STORAGE_PREFIX)) continue;
+      try {
+        const sub = JSON.parse(window.localStorage.getItem(key) || 'null');
+        if (isLive(sub) && countsForSlice(sub)) {
+          activeSubscribers += 1;
+          seenUsers.add(key.slice(SUB_STORAGE_PREFIX.length));
+        }
+      } catch { /* skip one corrupt record, keep counting the rest */ }
+    }
+
     const rawSubs = window.localStorage.getItem('sc_user_subscription');
     if (rawSubs) {
       const subs = JSON.parse(rawSubs);
-      const now = Date.now();
       for (const userId in subs) {
+        if (seenUsers.has(userId)) continue;
         const sub = subs[userId];
-        if (sub && sub.status === 'active' && sub.expiresAt) {
-          if (Date.parse(sub.expiresAt) > now) {
-            if (!planId || sub.planId === planId || sub.band === planId) {
-              activeSubscribers++;
-            }
-          }
-        }
+        if (isLive(sub) && countsForSlice(sub)) activeSubscribers += 1;
       }
     }
   } catch { /* ignore */ }
 
   if (totalPurchases > 0) {
-    churnRate = Math.round(((totalPurchases - activeSubscribers) / totalPurchases) * 100);
+    // A subscriber whose plan is not in this slice (or a school seat that is
+    // still active) could push the raw ratio below zero or past 100 — a
+    // "-40% churn" tile is nonsense. Clamp to the only range a rate can have.
+    churnRate = Math.min(
+      100,
+      Math.max(0, Math.round(((totalPurchases - activeSubscribers) / totalPurchases) * 100)),
+    );
   }
 
   return {
@@ -1273,6 +1429,8 @@ export function getPlanAnalytics(planId?: string): PlanAnalyticsSummary {
     totalRefundsInr,
     freeToPaidUpgrades,
     freeConversionRate,
+    freeUsersStarted: totalFreeStarted,
+    freeUsersSeen: totalFreeSeen,
     activeSubscribers,
     churnRate,
   };
@@ -1286,10 +1444,15 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   const config = loadMonetizationConfig();
   const planEntries = config.planAnalytics || [];
 
-  const planRevenueInr = planEntries.reduce((sum, e) => sum + e.revenueInr, 0);
-  const boosterRevenueInr = planEntries.length > 0
-    ? planEntries.reduce((sum, e) => sum + e.revenueInr * 0.05, 0) // approx booster share
-    : 0;
+  // Plan revenue and booster revenue are different lines: a pass is a
+  // subscription, a booster pack is a one-off top-up. Counting a made-up 5%
+  // share here used to inflate both the booster tile and the grand total.
+  const planRevenueInr = planEntries
+    .filter((e) => e.planId !== AI_BOOSTER_PLAN_ID)
+    .reduce((sum, e) => sum + e.revenueInr, 0);
+  const boosterRevenueInr = planEntries
+    .filter((e) => e.planId === AI_BOOSTER_PLAN_ID)
+    .reduce((sum, e) => sum + e.revenueInr, 0);
 
   // Seat revenue from institution offline payments
   let seatRevenueInr = 0;
@@ -1298,25 +1461,65 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
     seatRevenueInr += (lic.offlinePayments || []).reduce((sum, p) => sum + (p.amountInr || 0), 0);
   }
 
-  // Store revenue is separate — stored in platformCommerceService
+  /**
+   * Store revenue is separate — the book store keeps its own order log.
+   *
+   * The key read here used to be `sc_store_orders`, which no code has ever
+   * written: the store writes a per-buyer list (`sc_store_orders_v1_<uid>`) and
+   * a device-wide log (`sc_store_orders_v1_all`). So this tile was always ₹0 on
+   * a device with real sales, while the Payments tab could show them. Both keys
+   * are read now (legacy one last, for old browsers), de-duplicated by order id,
+   * and refunded orders come off the total instead of staying counted as
+   * revenue forever.
+   */
   let storeRevenueInr = 0;
+  let storeRefundsInr = 0;
   try {
-    const rawStore = window.localStorage.getItem('sc_store_orders');
-    if (rawStore) {
-      const orders = JSON.parse(rawStore);
-      if (Array.isArray(orders)) {
-        storeRevenueInr = orders
-          .filter((o: any) => o.status === 'paid' || o.status === 'succeeded')
-          .reduce((sum: number, o: any) => sum + (o.amountPaise || 0) / 100, 0);
+    const seen = new Set<string>();
+    const orders: any[] = [];
+    const pushRows = (raw: string | null) => {
+      if (!raw) return;
+      const parsed = JSON.parse(raw);
+      if (!Array.isArray(parsed)) return;
+      for (const row of parsed) {
+        if (!row || typeof row !== 'object') continue;
+        const id = String((row as any).id || '');
+        if (id) {
+          if (seen.has(id)) continue;
+          seen.add(id);
+        }
+        orders.push(row);
       }
+    };
+    pushRows(window.localStorage.getItem('sc_store_orders_v1_all'));
+    pushRows(window.localStorage.getItem('sc_store_orders'));
+    // Gross store sales vs money handed back are counted separately; the net
+    // figure is derived once, below, together with plan refunds.
+    let grossStore = 0;
+    for (const o of orders) {
+      const paise = Number(o?.amountPaise) || 0;
+      if (!Number.isFinite(paise) || paise <= 0) continue;
+      if (o?.status === 'refunded') storeRefundsInr += paise / 100;
+      else if (o?.status === 'paid' || o?.status === 'succeeded') grossStore += paise / 100;
     }
-  } catch { /* ignore */ }
+    storeRevenueInr = grossStore;
+  } catch { /* ignore a corrupt log — revenue is not worth crashing a dashboard */ }
 
-  const totalRevenueInr = planRevenueInr + storeRevenueInr + seatRevenueInr + boosterRevenueInr;
+  const grossRevenueInr = planRevenueInr + storeRevenueInr + seatRevenueInr + boosterRevenueInr;
+
+  /**
+   * Refunds are money that came in and then went back out. The tab used to show
+   * gross only, so a fully refunded pass still looked like profit. Both numbers
+   * are exposed: gross is what was collected, net is what the platform kept.
+   */
+  const planRefundsInr = planEntries.reduce((sum, e) => sum + (e.refundsInr || 0), 0);
+  const refundsInr = planRefundsInr + storeRefundsInr;
+  const totalRevenueInr = Math.max(0, grossRevenueInr - refundsInr);
 
   // Top plans by revenue
   const planTotals: Record<string, { revenueInr: number; purchases: number }> = {};
   for (const e of planEntries) {
+    if (e.planId === AI_BOOSTER_PLAN_ID) continue;
     if (!planTotals[e.planId]) planTotals[e.planId] = { revenueInr: 0, purchases: 0 };
     planTotals[e.planId].revenueInr += e.revenueInr;
     planTotals[e.planId].purchases += e.purchases;
@@ -1329,6 +1532,8 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   // Monthly trend
   const monthMap: Record<string, number> = {};
   for (const e of planEntries) {
+    // The trend line is "subscription revenue this month".
+    if (e.planId === AI_BOOSTER_PLAN_ID) continue;
     const month = e.date.slice(0, 7); // YYYY-MM
     monthMap[month] = (monthMap[month] || 0) + e.revenueInr;
   }
@@ -1338,6 +1543,10 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
 
   return {
     totalRevenueInr,
+    grossRevenueInr,
+    refundsInr,
+    planRefundsInr,
+    storeRefundsInr,
     planRevenueInr,
     storeRevenueInr,
     seatRevenueInr,

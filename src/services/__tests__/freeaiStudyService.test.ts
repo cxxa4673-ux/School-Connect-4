@@ -85,6 +85,38 @@ describe('runStudyTool', () => {
     expect(sent.deadlineMs).toBeLessThan(Date.now() + STUDY_BROWSER_WAIT_MS);
   });
 
+  it('forwards a well-formed BYOK key so the user pays for their own call', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (_url: string, init: RequestInit = {}) => {
+        lastInit = init;
+        return jsonResponse(200, { task: 'explain', kind: 'text', text: 'ok' });
+      })
+    );
+
+    const key = `AIza${'a'.repeat(35)}`;
+    await runStudyTool(input, { byokKey: key });
+    expect(JSON.parse(String(lastInit?.body)).byokKey).toBe(key);
+  });
+
+  it.each(['', 'not-a-key', 'sk-1234567890', 'AIzaShort'])(
+    'never sends a malformed key upstream: %j',
+    async (bad) => {
+      vi.stubGlobal(
+        'fetch',
+        vi.fn(async (_url: string, init: RequestInit = {}) => {
+          lastInit = init;
+          return jsonResponse(200, { task: 'explain', kind: 'text', text: 'ok' });
+        })
+      );
+
+      await runStudyTool(input, { byokKey: bad });
+      // A junk key must not travel at all: the server would only reject the
+      // whole request and the student would lose the answer they paid for.
+      expect(JSON.parse(String(lastInit?.body))).not.toHaveProperty('byokKey');
+    }
+  );
+
   it.each([null, {}, { task: 'explain', kind: 'text', text: '   ' }, { task: 'solve', kind: 'text', text: 'Wrong tool' }])(
     'rejects an empty or mismatched success payload: %j', async (body) => {
       vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, body)));
