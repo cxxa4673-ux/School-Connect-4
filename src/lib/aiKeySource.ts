@@ -1,0 +1,111 @@
+/**
+ * "Kaunsi key se jawab aa raha hai?" — one honest badge for the AI chat.
+ *
+ * The quota engine already decides WHICH key answers a request (the caller's own
+ * BYOK key, a community key somebody donated, the campus key the school bought,
+ * or the platform's own key inside the plan allowance). Until now that decision
+ * was invisible: a student saw the same panel whether their own key was being
+ * spent or the school's, and a teacher who had pasted a key could not tell
+ * whether it was actually being used. This module turns the quota result into
+ * the three things a person can act on — whose key, how much of it is left, and
+ * what happens when it runs out.
+ *
+ * Pure and dependency-free so both assistant components (mobile + desk) can
+ * share one answer, and so the mapping is testable without a DOM.
+ */
+
+export type AiKeySource = 'own' | 'community' | 'campus' | 'platform';
+
+export interface AiKeyQuotaLike {
+  allowed?: boolean;
+  usingByok?: boolean;
+  byokSource?: 'community' | 'user' | 'campus';
+  dailyUsed?: number;
+  dailyLimit?: number;
+  monthlyUsed?: number;
+  monthlyLimit?: number;
+  reason?: string;
+}
+
+export interface AiKeyBadge {
+  /** Whose key will answer the next message. */
+  source: AiKeySource;
+  /** Short label for the chip. */
+  label: string;
+  /** Two-or-three word label that fits a narrow header chip. */
+  short: string;
+  /** One line of detail: the meter, or why nothing can answer. */
+  detail: string;
+  /** Tooltip: where the key comes from and what happens when it runs out. */
+  title: string;
+  /** True when this source's own daily allowance is used up. */
+  exhausted: boolean;
+}
+
+const meter = (used: number, limit: number): string => {
+  const cap = Math.max(0, Math.round(limit));
+  if (!cap) return '';
+  return `${Math.max(0, Math.round(used))} / ${cap} today`;
+};
+
+/**
+ * Map a `checkAndConsumeAiQuota()` result (peek or consumed) onto a badge.
+ *
+ * Deliberately driven by `byokSource` and not by "does a key exist in storage":
+ * a key that exists but whose daily limit is spent is NOT the key answering the
+ * request — the engine has already fallen through to the next source — and
+ * telling the student "your own key" then would be a lie about whose money is
+ * being spent.
+ */
+export function describeAiKeySource(quota: AiKeyQuotaLike | null | undefined): AiKeyBadge {
+  const q = quota || {};
+  const used = Number(q.dailyUsed) || 0;
+  const limit = Number(q.dailyLimit) || 0;
+  const exhausted = limit > 0 && used >= limit;
+
+  if (q.usingByok && q.byokSource === 'user') {
+    return {
+      source: 'own',
+      label: 'Your own key',
+      short: 'Own key',
+      detail: meter(used, limit) || 'your own AI key',
+      title:
+        'Answered with the AI key you added. It is private to your account, it has its own daily limit, and it does not use your plan quota.',
+      exhausted: false,
+    };
+  }
+
+  if (q.usingByok && q.byokSource === 'community') {
+    return {
+      source: 'community',
+      label: 'Community key',
+      short: 'Community',
+      detail: meter(used, limit) || 'shared pool',
+      title:
+        'Answered with a key another student or teacher chose to share. It is free for you, its daily limit is shared by everyone using the pool, and it does not use your plan quota.',
+      exhausted: false,
+    };
+  }
+
+  if (q.usingByok && q.byokSource === 'campus') {
+    return {
+      source: 'campus',
+      label: 'Campus key',
+      short: 'Campus',
+      detail: meter(used, limit) || "your school's key",
+      title:
+        "Answered with the key your institution configured, so nothing is charged to you. Its daily limit is shared by the whole campus.",
+      exhausted: false,
+    };
+  }
+
+  return {
+    source: 'platform',
+    label: 'Platform AI',
+    short: exhausted ? 'Limit used' : 'Platform',
+    detail: exhausted ? 'daily limit used up' : meter(used, limit) || 'on your plan',
+    title:
+      'Answered by the platform’s own AI within your plan allowance. Add your own free key from this panel to keep chatting past the daily limit.',
+    exhausted,
+  };
+}

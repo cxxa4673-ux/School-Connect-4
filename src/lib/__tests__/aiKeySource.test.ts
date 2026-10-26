@@ -1,0 +1,115 @@
+import { describe, expect, it } from 'vitest';
+import { describeAiKeySource } from '../aiKeySource';
+
+/**
+ * The badge is the only place a student can see WHOSE key answers their
+ * question, so a wrong label is not cosmetic — it tells them someone else's
+ * allowance is being spent. These tests pin the mapping from the quota result
+ * (which the server/monetization engine already computed) onto the four
+ * sources a person can act on.
+ */
+describe('describeAiKeySource', () => {
+  it('reports the user’s own key when BYOK came from their account', () => {
+    const badge = describeAiKeySource({
+      allowed: true,
+      usingByok: true,
+      byokSource: 'user',
+      dailyUsed: 12,
+      dailyLimit: 200,
+    });
+
+    expect(badge.source).toBe('own');
+    expect(badge.label).toMatch(/own key/i);
+    expect(badge.detail).toBe('12 / 200 today');
+    expect(badge.title).toMatch(/does not use your plan quota/i);
+    expect(badge.exhausted).toBe(false);
+  });
+
+  it('reports a community key as a shared pool, not the user’s own', () => {
+    const badge = describeAiKeySource({
+      allowed: true,
+      usingByok: true,
+      byokSource: 'community',
+      dailyUsed: 40,
+      dailyLimit: 100,
+    });
+
+    expect(badge.source).toBe('community');
+    expect(badge.detail).toBe('40 / 100 today');
+    expect(badge.title).toMatch(/shared/i);
+  });
+
+  it('reports the campus key for institution-configured keys', () => {
+    const badge = describeAiKeySource({
+      allowed: true,
+      usingByok: true,
+      byokSource: 'campus',
+      dailyUsed: 0,
+      dailyLimit: 300,
+    });
+
+    expect(badge.source).toBe('campus');
+    expect(badge.detail).toBe('0 / 300 today');
+    expect(badge.title).toMatch(/campus/i);
+  });
+
+  it('falls back to the platform key with the plan allowance meter', () => {
+    const badge = describeAiKeySource({ allowed: true, dailyUsed: 3, dailyLimit: 10 });
+
+    expect(badge.source).toBe('platform');
+    expect(badge.detail).toBe('3 / 10 today');
+    expect(badge.exhausted).toBe(false);
+  });
+
+  it('marks the platform key exhausted once the daily allowance is spent', () => {
+    const badge = describeAiKeySource({ allowed: false, dailyUsed: 10, dailyLimit: 10 });
+
+    expect(badge.source).toBe('platform');
+    expect(badge.exhausted).toBe(true);
+    expect(badge.short).toBe('Limit used');
+    expect(badge.detail).toMatch(/used up/i);
+    expect(badge.title).toMatch(/add your own/i);
+  });
+
+  /**
+   * The engine falls through to the next source when a key's daily limit is
+   * spent, and reports the fallthrough by simply dropping `usingByok`. A badge
+   * that guessed from stored keys instead of this flag would claim the student's
+   * own key was in use while the platform's was paying.
+   */
+  it('does not claim BYOK when the engine explicitly did not use it', () => {
+    const badge = describeAiKeySource({
+      allowed: true,
+      usingByok: false,
+      dailyUsed: 5,
+      dailyLimit: 10,
+    });
+
+    expect(badge.source).toBe('platform');
+  });
+
+  it('survives a missing or empty quota result', () => {
+    for (const input of [null, undefined, {}]) {
+      const badge = describeAiKeySource(input);
+      expect(badge.source).toBe('platform');
+      expect(badge.detail).toBe('on your plan');
+      expect(badge.exhausted).toBe(false);
+      expect(badge.short.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('never divides by a zero/absent daily limit', () => {
+    const badge = describeAiKeySource({ allowed: true, dailyUsed: 7, dailyLimit: 0 });
+    expect(badge.source).toBe('platform');
+    expect(badge.detail).toBe('on your plan');
+    expect(badge.exhausted).toBe(false);
+  });
+
+  it('gives every source a distinct short chip label', () => {
+    const shorts = (['user', 'community', 'campus'] as const).map(
+      (byokSource) => describeAiKeySource({ usingByok: true, byokSource }).short,
+    );
+    shorts.push(describeAiKeySource({}).short);
+    expect(new Set(shorts).size).toBe(shorts.length);
+  });
+});
