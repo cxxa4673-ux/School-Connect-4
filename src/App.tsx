@@ -554,8 +554,18 @@ const useActiveViewElement = (): React.ReactNode => {
  * with nothing in it (the failure mode of wrapping Suspense in AnimatePresence).
  */
 const AppShell: React.FC = () => {
-  const { currentView, isAuthLoading, isAuthenticated, needsOnboarding, currentUser, dailyGoals, platformAdmin, platformAdminPreview } =
-    useApp();
+  const {
+    currentView,
+    isAuthLoading,
+    isAuthenticated,
+    needsOnboarding,
+    currentUser,
+    dailyGoals,
+    platformAdmin,
+    platformAdminPreview,
+    isAIAssistantOpen,
+    setIsAIAssistantOpen,
+  } = useApp();
   // Platform Admin is a dedicated control-room surface: it owns its navigation
   // and workspace chrome instead of nesting a second dashboard inside the
   // student/teacher app shell.
@@ -620,6 +630,26 @@ const AppShell: React.FC = () => {
     const id = setInterval(run, 60_000);
     return () => clearInterval(id);
   }, [isAuthenticated, currentUser?.id, currentUser?.name, dailyGoals]);
+
+  /**
+   * Closing the assistant when its host view hides it.
+   *
+   * Chat views and the admin console do not mount the assistant at all, but the
+   * "open" flag (and the ref behind it) used to survive that unmount. Coming
+   * back to a normal screen and tapping any "solve this with AI" button then
+   * found the panel "already open", so `setIsAIAssistantOpen(true)` skipped
+   * `startNewAiChat()` and the OLD conversation reappeared with the new question
+   * appended — reported as "it always opens my old chat, never a new one".
+   *
+   * Declared above the full-screen gates so the hook order never depends on
+   * which branch renders.
+   */
+  React.useEffect(() => {
+    const visible =
+      !(currentView === 'admin-console' && (platformAdmin || platformAdminPreview)) &&
+      !NO_ASSISTANT_VIEWS.has(currentView);
+    if (!visible && isAIAssistantOpen) setIsAIAssistantOpen(false);
+  }, [currentView, platformAdmin, platformAdminPreview, isAIAssistantOpen, setIsAIAssistantOpen]);
 
   // Full-screen gates take over the whole window (no sidebar/navbar chrome).
   if (isAuthLoading) {
@@ -718,6 +748,7 @@ const AppShell: React.FC = () => {
   }
 
   const showAssistant = !isPlatformAdminConsole && !NO_ASSISTANT_VIEWS.has(currentView);
+
   // Chat views and the platform control room fill the viewport and own their
   // internal scroll areas.
   const isFullHeightView = FULL_HEIGHT_VIEWS.has(currentView);

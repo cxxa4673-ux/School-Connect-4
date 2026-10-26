@@ -148,6 +148,7 @@ import { primarySubject } from '../lib/teacherSubject';
 import { accountScopedKeysFor } from '../lib/accountScopedStorage';
 import { embargoMessage, isTestEmbargoed } from '../lib/testEmbargo';
 import { isBrowserOnline, subscribeToBrowserNetwork } from '../lib/networkStatus';
+import { NO_ASSISTANT_VIEWS } from '../lib/assistantVisibility';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -818,7 +819,14 @@ interface AppContextType {
   openAiChatThread: (threadId: string) => void;
   /** Deletes one archived thread without touching the active conversation. */
   deleteAiChatThread: (threadId: string) => void;
-  triggerAIQuickPrompt: (promptText: string) => void;
+  /**
+   * Open the assistant and answer `promptText` in a NEW conversation.
+   *
+   * The default is a fresh thread on purpose: every caller is a "solve this with
+   * AI" button, and appending those to whatever conversation happened to be open
+   * is what made them look like they "just reopened the old chat".
+   */
+  triggerAIQuickPrompt: (promptText: string, options?: { fresh?: boolean }) => void;
   isAILoading: boolean;
   setIsAILoading: (loading: boolean) => void;
   launchAIBoosterPractice: (attempt: Partial<TestAttempt> & { testTitle?: string; weakTopics?: string[]; topicStats?: Record<string, { accuracy?: number }>; subjectStats?: Record<string, { accuracy?: number }> }) => void;
@@ -9640,7 +9648,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // append the assistant reply. Used by every quick-prompt / booster / formula
   // button so they ALWAYS produce a real response (previously they only added the
   // user message and never got an answer).
-  const runAIAssistant = async (promptText: string) => {
+  const runAIAssistant = async (promptText: string, options: { fresh?: boolean } = {}) => {
+    /**
+     * A quick prompt is a NEW question, not a continuation.
+     *
+     * `startNewAiChat()` runs BEFORE the generation is captured, so the reply to
+     * this prompt belongs to the thread it is actually shown in — archiving the
+     * old conversation while a request was in flight used to make the answer
+     * vanish into the previous generation.
+     */
+    if (options.fresh !== false) startNewAiChat();
     const requestGeneration = aiGenerationRef.current;
     const userMsg: Omit<AIChatMessage, 'id' | 'timestamp'> = { sender: 'user', text: promptText };
     addAIMessage(userMsg);
@@ -9695,15 +9712,31 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
-  const triggerAIQuickPrompt = (promptText: string) => {
+  /**
+   * Open the panel where it can actually mount.
+   *
+   * `chat`, `doubt-chat`, `teacher-doubts` and the two CBT views render
+   * full-screen and deliberately do not mount the assistant (a live test must
+   * not have a second panel over it). A launcher that fires there used to set
+   * the open flag, answer into a thread nobody could see, and then have that
+   * thread archived by the next real open — a silent no-op. These views do not
+   * render any "solve with AI" button today; this keeps that true if one is ever
+   * added, instead of losing the student's answer.
+   */
+  const openAssistantForQuickPrompt = () => {
+    if (NO_ASSISTANT_VIEWS.has(currentView)) setCurrentView(ROLE_HOME[currentUser.role]);
     setIsAIAssistantOpen(true);
+  };
+
+  const triggerAIQuickPrompt = (promptText: string, options: { fresh?: boolean } = {}) => {
+    openAssistantForQuickPrompt();
     // Fire-and-forget — the reply is appended when it resolves.
-    runAIAssistant(promptText);
+    runAIAssistant(promptText, { fresh: options.fresh !== false });
   };
 
   // Launch a targeted "booster practice" analysis for a given test attempt.
   const launchAIBoosterPractice: AppContextType['launchAIBoosterPractice'] = (attempt) => {
-    setIsAIAssistantOpen(true);
+    openAssistantForQuickPrompt();
     const testTitle = attempt?.testTitle || 'Mock Test';
     // M2: a parent tapping "Analyze" on the child's attempt must not send a
     // first-person ("my performance / I scored") message as if they took it.
@@ -9715,14 +9748,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         : `Analyze my performance in "${testTitle}" for ${currentExam}. ` +
           `I scored ${attempt?.score ?? '?'} with ${attempt?.correctAnswers ?? 0} correct. ` +
           `Give me targeted booster practice and a mistake-revision plan for my weak topics.`;
-    runAIAssistant(prompt);
+    runAIAssistant(prompt, { fresh: true });
   };
 
   // Launch a "formula sheet" request for a topic (or the current exam).
   const launchAIFormulaSheet = (topic?: string) => {
-    setIsAIAssistantOpen(true);
+    openAssistantForQuickPrompt();
     const prompt = `Give me a compact formula sheet / cheat sheet for ${topic || currentExam} covering all high-yield formulas with their conditions.`;
-    runAIAssistant(prompt);
+    runAIAssistant(prompt, { fresh: true });
   };
 
   return (

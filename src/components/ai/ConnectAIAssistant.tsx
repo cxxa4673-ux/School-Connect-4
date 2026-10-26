@@ -47,6 +47,7 @@ import {
   checkAndConsumeAiQuota,
 } from '../../services/monetizationService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
+import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
@@ -122,6 +123,7 @@ export const ConnectAIAssistant: React.FC = () => {
     launchAIFormulaSheet,
     clearAiChat,
     startNewAiChat,
+    triggerAIQuickPrompt,
     aiChatHistory,
     openAiChatThread,
     deleteAiChatThread,
@@ -233,6 +235,23 @@ export const ConnectAIAssistant: React.FC = () => {
     setIsSearchOpen(false);
   };
 
+  /**
+   * WHICH KEY IS ANSWERING?
+   *
+   * The quota engine already picks one of four sources (your own key, a
+   * community key, the campus key, or the platform's). Nothing showed that
+   * choice, so a student could not tell whose key was being spent and a teacher
+   * who pasted a key could not tell whether it was being used at all. The badge
+   * is refreshed on open, after every reply (with the quota that actually
+   * answered) and when a key is saved.
+   */
+  const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
+  const refreshKeyBadge = () => {
+    if (!currentUser?.id) return;
+    // Peek only — consulting the allowance must never spend a message.
+    setKeyBadge(describeAiKeySource(checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false)));
+  };
+
   // Reopening the panel is a new session, including its composer and filters.
   // The context resets the transcript synchronously (also for quick prompts).
   useEffect(() => {
@@ -244,6 +263,33 @@ export const ConnectAIAssistant: React.FC = () => {
     setIsFullChatView(false);
     setConfirmClear(false);
   }, [isAIAssistantOpen, currentUser.id]);
+
+  useEffect(() => {
+    if (!isAIAssistantOpen) return;
+    refreshKeyBadge();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- the badge reads the
+    // live subscription/localStorage, so a new turn is what re-reads it.
+  }, [isAIAssistantOpen, aiMessages.length, currentUser?.id]);
+
+  /**
+   * "Whose key is answering?" — one chip, no extra screens.
+   *
+   * Deliberately a plain status span, not a button: it reports a fact and a
+   * clickable-looking control that only shows a tooltip would be a dead button.
+   * The full sentence lives in `title`, which is also the accessible name so a
+   * screen reader gets the source instead of the abbreviation.
+   */
+  const keyBadgeChip = keyBadge ? (
+    <span
+      data-ai-key-source={keyBadge.source}
+      title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.title}`}
+      aria-label={`AI key in use: ${keyBadge.label}, ${keyBadge.detail}`}
+      className="inline-flex items-center gap-1 rounded-full border border-[var(--ai-on-band)]/30 bg-[var(--ai-on-band)]/15 px-2 py-0.5 text-xs font-mono uppercase tracking-wide text-[var(--ai-on-band)] whitespace-nowrap"
+    >
+      <KeyRound className="w-2.5 h-2.5" aria-hidden="true" />
+      {keyBadge.short}
+    </span>
+  ) : null;
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const recognitionRef = useRef<any>(null);
@@ -621,6 +667,8 @@ export const ConnectAIAssistant: React.FC = () => {
        * burn a student's last message.
        */
       const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+      // The badge reports the key that answered this very message, not a guess.
+      setKeyBadge(describeAiKeySource(quota));
       if (!quota.allowed) {
         addAIMessage({
           sender: 'ai',
@@ -1328,28 +1376,38 @@ export const ConnectAIAssistant: React.FC = () => {
                               ? `Campus Performance & Cohort Analytics`
                               : `Ready for ${currentExam} preparation?`}
                       </p>
+                      {keyBadgeChip && <div className="mt-2">{keyBadgeChip}</div>}
                     </div>
 
                     <Button variant="primary" onClick={() => {
-                        setIsFullChatView(true);
+                        const opener =
+                          currentUser?.role === 'parent'
+                            ? `Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`
+                            : currentUser?.role === 'teacher'
+                              ? `Hello Assistant! How is my batch progressing${
+                                  currentUser?.subject ? ` in ${currentUser.subject}` : ''
+                                }?`
+                              : `Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`;
                         if (visibleMessages.length === 0) {
-                          if (currentUser?.role === 'parent') {
-                            handleSendMessage(
-                              `Hello Counselor! Please provide a performance overview for ${childDisplayName} in ${currentExam}.`,
-                            );
-                          } else if (currentUser?.role === 'teacher') {
-                            handleSendMessage(
-                              `Hello Assistant! How is my batch progressing${
-                                currentUser?.subject
-                                  ? ` in ${currentUser.subject}`
-                                  : ''
-                              }?`,
-                            );
-                          } else {
-                            handleSendMessage(
-                              `Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`,
-                            );
-                          }
+                          setIsFullChatView(true);
+                          handleSendMessage(opener);
+                        } else {
+                          /**
+                           * "Start Chat" on a thread that already has turns has to
+                           * actually START one. It used to switch to the chat view
+                           * and leave the old conversation on screen — reported as
+                           * "start chat se naya chat nahi khulta, purana hi khulta
+                           * hai". `startNewTopic()` archives the old thread, and the
+                           * context `triggerAIQuickPrompt` then answers the opener
+                           * in the new, empty one (it uses refs, so the archived
+                           * turns are not sent as context).
+                           */
+                          startNewTopic();
+                          triggerAIQuickPrompt(opener);
+                          // `startNewTopic()` drops back to the hub, so the chat
+                          // view is re-entered here — otherwise "Start Chat"
+                          // blanked the panel instead of showing the new thread.
+                          setIsFullChatView(true);
                         }
                       }}>
                       <Plus className="w-4 h-4 stroke-[3]" />
@@ -1573,6 +1631,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               ? 'My batches'
                               : currentExam}
                         </span>
+                        {keyBadgeChip}
                       </div>
                       <span className="text-xs text-[var(--ai-on-band)] block -mt-0.5">
                         {currentUser?.role === 'parent'
