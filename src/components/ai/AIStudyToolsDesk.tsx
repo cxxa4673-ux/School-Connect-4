@@ -1,3 +1,4 @@
+import { AI_HISTORY_SWEEP_MS, isRecentAiHistory, pruneStudyHistory } from '../../lib/aiHistoryRetention';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import {
@@ -397,14 +398,14 @@ function loadHistory(userId?: string): HistoryEntry[] {
     if (typeof localStorage === 'undefined') return [];
     const raw = localStorage.getItem(HISTORY_KEY(userId));
     const parsed = raw ? (JSON.parse(raw) as HistoryEntry[]) : [];
-    return Array.isArray(parsed) ? parsed.slice(0, HISTORY_MAX) : [];
+    return saveHistory(userId, Array.isArray(parsed) ? parsed : []);
   } catch {
     return [];
   }
 }
 
 function saveHistory(userId: string | undefined, entries: HistoryEntry[]): HistoryEntry[] {
-  const next = entries.slice(0, HISTORY_MAX);
+  const next = pruneStudyHistory(entries).slice(0, HISTORY_MAX);
   try {
     if (typeof localStorage !== 'undefined') localStorage.setItem(HISTORY_KEY(userId), JSON.stringify(next));
   } catch {
@@ -449,6 +450,7 @@ export const AIStudyTools: React.FC = () => {
   const [aiStatus, setAiStatus] = useState<{ configured: boolean; model?: string } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [result, setResult] = useState<StudyResult | null>(null);
+  const resultAtRef = useRef<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
   const [speaking, setSpeaking] = useState(false);
@@ -460,9 +462,35 @@ export const AIStudyTools: React.FC = () => {
   const tool = studyToolMeta(toolId);
 
   useEffect(() => {
+    inFlightRef.current?.abort();
+    inFlightRef.current = null;
+    setBusy(false);
+    resultAtRef.current = null;
     setCustom(loadCustomOptions(userId));
     setHistory(loadHistory(userId));
     setSubject('');
+    setTopic('');
+    setResult(null);
+    setError(null);
+  }, [userId]);
+
+  useEffect(() => {
+    const sweep = () => {
+      setHistory(loadHistory(userId));
+      if (resultAtRef.current && !isRecentAiHistory(resultAtRef.current)) {
+        resultAtRef.current = null;
+        setResult(null);
+        setTopic('');
+        setAutoSavedCount(null);
+        setAutoSavedDeck(null);
+      }
+    };
+    const timer = window.setInterval(sweep, AI_HISTORY_SWEEP_MS);
+    window.addEventListener('focus', sweep);
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('focus', sweep);
+    };
   }, [userId]);
 
   // Remember the student's last tool / language / count, per account. Subject
@@ -615,6 +643,10 @@ export const AIStudyTools: React.FC = () => {
         count: tool.countable ? count : undefined,
       }, { signal: controller.signal, byokKey: quota.byokKey });
       if (controller.signal.aborted || inFlightRef.current !== controller) return;
+      // Two independent facts, both needed: the run happened now (history
+      // retention) and it counted against the quota (the call above only
+      // CHECKED the quota; charging it is what makes the daily cap real).
+      resultAtRef.current = new Date().toISOString();
       checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true);
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
@@ -858,9 +890,11 @@ export const AIStudyTools: React.FC = () => {
                 data-study-tool={t.id}
                 aria-pressed={active}
                 onClick={() => {
-                  if (t.id === toolId) return;
                   cancelGeneration();
                   setToolId(t.id);
+                  setTopic('');
+                  setAutoSavedCount(null);
+                  setAutoSavedDeck(null);
                   setResult(null);
                   setError(null);
                 }}
@@ -1334,10 +1368,16 @@ export const AIStudyTools: React.FC = () => {
                   transition={cardSpring}
                   onClick={() => {
                     cancelGeneration();
+                    if (!isRecentAiHistory(entry.at)) {
+                      setHistory(loadHistory(userId));
+                      return;
+                    }
                     setToolId(entry.task);
                     setSubject(entry.subject);
                     setLevel(entry.level);
                     setTopic(entry.topic);
+                    cancelGeneration();
+                    resultAtRef.current = entry.at;
                     setResult(entry.result);
                     setError(null);
                   }}
