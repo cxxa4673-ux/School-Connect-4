@@ -16,13 +16,23 @@
  */
 import type { Test } from '../types';
 
-type PaperShape = Pick<Test, 'questions' | 'questionCount' | 'status'>;
+export type PaperShape = Pick<Test, 'questions' | 'questionCount' | 'status'>;
 
-/** True when the row declares no questions AND embeds none. */
+/**
+ * True only when we have POSITIVE evidence the paper is empty.
+ *
+ * `questionCount` is the authoritative signal in cloud mode: `tests_readable`
+ * deliberately hides `tests.questions` (migration 043), so a client-side
+ * `questions: []` on its own proves nothing — that is the normal shape of a
+ * perfectly good published paper. Only an EXPLICIT, defined zero count plus an
+ * empty embedded array is evidence of a failed bank install. An absent count
+ * (older rows, local/demo fixtures, teacher drafts) must never hide a paper.
+ */
 export function hasNoPaperContent(test: PaperShape): boolean {
   const embedded = Array.isArray(test.questions) ? test.questions.length : 0;
-  const declared = Number(test.questionCount ?? 0);
-  return embedded === 0 && (!Number.isFinite(declared) || declared <= 0);
+  const declared = test.questionCount;
+  if (typeof declared !== 'number' || !Number.isFinite(declared) || declared > 0) return false;
+  return embedded === 0;
 }
 
 /**
