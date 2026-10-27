@@ -9675,6 +9675,41 @@ app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Respons
       }
     }
     if (!allowed) {
+      // BRANDING. An avatar, an institution logo or its banner is, by
+      // definition, shown to people who did not upload it: a teacher's face on a
+      // student's chat list, a school's crest on its public profile. Those
+      // pictures are stored as signed URLs on the record, and when the signature
+      // lapsed only the uploader could renew it — every other viewer saw a blank
+      // box forever. Re-signing one is safe: the object is already published on a
+      // record any signed-in user may read, and the window is short.
+      const admin = getSupabaseRest();
+      if (admin) {
+        // LIKE finds candidates (it treats `_` as a wildcard), the exact
+        // `includes()` below decides — a looser SQL match must never widen who
+        // may read a file.
+        const needle = `%${objectPath}%`;
+        const rowsWith = async (
+          table: string,
+          columns: string,
+          column: string,
+        ): Promise<boolean> => {
+          const { data } = await admin.from(table).select(columns).like(column, needle).limit(5);
+          const rows = Array.isArray(data) ? (data as unknown as Record<string, unknown>[]) : [];
+          return rows.some((row) =>
+            Object.values(row).some(
+              (value) => typeof value === 'string' && value.includes(objectPath),
+            ),
+          );
+        };
+        const [avatar, logo, banner] = await Promise.all([
+          rowsWith('profiles', 'avatar', 'avatar'),
+          rowsWith('institution_profile', 'logo', 'logo'),
+          rowsWith('institution_profile', 'banner', 'banner'),
+        ]);
+        allowed = avatar || logo || banner;
+      }
+    }
+    if (!allowed) {
       return res.status(403).json({ ok: false, error: 'You do not have access to this file.' });
     }
     const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);

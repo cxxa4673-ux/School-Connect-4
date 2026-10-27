@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
-  availableForPayout,
+  payoutPosition,
   buildPayout,
   computeSellerStats,
   fetchOrders,
@@ -146,10 +146,11 @@ export const SellerPanel: React.FC = () => {
         .slice(0, 5),
     [reviews, myItemIds],
   );
-  const claimablePaise = useMemo(
-    () => availableForPayout(orders, payouts, sellerId),
+  const payoutStanding = useMemo(
+    () => payoutPosition(orders, payouts, sellerId),
     [orders, payouts, sellerId],
   );
+  const claimablePaise = payoutStanding.availablePaise;
 
   /**
    * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
@@ -384,6 +385,15 @@ export const SellerPanel: React.FC = () => {
               : 'Payout ke liye kuch pending nahi'}
           </Button>
         </p>
+
+        {payoutStanding.debtPaise > 0 && (
+          /* Payout ho chuka, phir wahi order refund hua — kamai gir gayi par diya
+             hua paisa wahi raha. Pehle ye farq `max(0, …)` me chhup jata tha. */
+          <p className="mt-2 text-xs text-amber-300" role="status">
+            {formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par us order ka
+            refund ho gaya — ye rakam agli kamai se kat jayegi.
+          </p>
+        )}
 
         {refreshed && (
           <p className="mt-2 text-xs text-slate-500">

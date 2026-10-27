@@ -7797,3 +7797,76 @@ REVOKE ALL ON TABLE public.plan_analytics_events FROM anon, authenticated;
 GRANT ALL ON TABLE public.plan_analytics_events TO service_role;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261027120000_channel_reads.sql
+-- Unread badges are per-viewer: `channel_reads`.
+--
+-- `chat_channels.unread_count` / `last_read_at` live on the SHARED conversation
+-- row, so they fight last-write-wins between the two people in it (one person
+-- reading clears the other's badge; a second device shows 0 unread because the
+-- peer's position overwrote mine). docs/CHAT_DELIVERY_2026-09-11.md §4.1 names
+-- the fix — per-viewer rows. Additive: the old columns stay exactly as they are
+-- and are only used as a fallback when no row exists here yet.
+-- ============================================================================
+
+CREATE TABLE IF NOT EXISTS public.channel_reads (
+  -- Profile id + channel id. text like every other id column in this schema, so
+  -- local/demo ids and uuid ids both fit.
+  user_id     text NOT NULL,
+  channel_id  text NOT NULL,
+  -- The instant up to which this user has seen the conversation.
+  last_read_at timestamptz NOT NULL DEFAULT now(),
+  updated_at  timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (user_id, channel_id)
+);
+
+-- Counting unread for one conversation (the hot path on login).
+CREATE INDEX IF NOT EXISTS channel_reads_channel_idx
+  ON public.channel_reads (channel_id);
+
+ALTER TABLE public.channel_reads ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "channel_reads_select_own" ON public.channel_reads;
+CREATE POLICY "channel_reads_select_own" ON public.channel_reads FOR SELECT
+  TO authenticated
+  USING (user_id = (SELECT auth.uid())::text);
+
+DROP POLICY IF EXISTS "channel_reads_insert_own" ON public.channel_reads;
+CREATE POLICY "channel_reads_insert_own" ON public.channel_reads FOR INSERT
+  TO authenticated
+  WITH CHECK (user_id = (SELECT auth.uid())::text);
+
+DROP POLICY IF EXISTS "channel_reads_update_own" ON public.channel_reads;
+CREATE POLICY "channel_reads_update_own" ON public.channel_reads FOR UPDATE
+  TO authenticated
+  USING (user_id = (SELECT auth.uid())::text)
+  WITH CHECK (user_id = (SELECT auth.uid())::text);
+
+DROP POLICY IF EXISTS "channel_reads_delete_own" ON public.channel_reads;
+CREATE POLICY "channel_reads_delete_own" ON public.channel_reads FOR DELETE
+  TO authenticated
+  USING (user_id = (SELECT auth.uid())::text);
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE public.channel_reads TO authenticated;
+GRANT ALL ON TABLE public.channel_reads TO service_role;
+
+-- Live badge clearing: when this user reads a chat on their phone, the same
+-- account's other open tab should drop the badge without a reload. Tables
+-- outside the publication are invisible to Realtime (migration 20260908120000
+-- learned that the hard way).
+DO $$
+BEGIN
+  IF EXISTS (SELECT 1 FROM pg_publication WHERE pubname = 'supabase_realtime') THEN
+    BEGIN
+      ALTER PUBLICATION supabase_realtime ADD TABLE public.channel_reads;
+    EXCEPTION WHEN duplicate_object THEN
+      NULL; -- already a member
+    END;
+  END IF;
+END $$;
+
+COMMENT ON TABLE public.channel_reads IS
+  'Per-viewer chat read position. chat_channels.unread_count/last_read_at are shared by every participant, so they cannot answer "is this unread FOR ME".';
+
+NOTIFY pgrst, 'reload schema';

@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import {
-  availableForPayout,
+  payoutPosition,
   buildPayout,
   computeSellerStats,
   fetchOrders,
@@ -205,10 +205,11 @@ export const SellerPanel: React.FC = () => {
         .slice(0, 5),
     [reviews, myItemIds],
   );
-  const claimablePaise = useMemo(
-    () => availableForPayout(orders, payouts, sellerId),
+  const payoutStanding = useMemo(
+    () => payoutPosition(orders, payouts, sellerId),
     [orders, payouts, sellerId],
   );
+  const claimablePaise = payoutStanding.availablePaise;
 
   /**
    * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
@@ -483,6 +484,17 @@ export const SellerPanel: React.FC = () => {
                   settle karke &lsquo;paid&rsquo; mark karta hai.
                 </span>
               </p>
+              {payoutStanding.debtPaise > 0 && (
+                /* Payout ho chuka, phir wahi order refund hua: kamai gir gayi par
+                   diya hua paisa wahi raha. Pehle ye farq `max(0, …)` me chhup
+                   jata tha, isliye seller ko pata bhi nahi chalta tha. */
+                <p className="card-foot-note" role="status">
+                  <span>
+                    {formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par
+                    us order ka refund ho gaya — ye rakam agli kamai se kat jayegi.
+                  </span>
+                </p>
+              )}
             </section>
           </div>
 

@@ -576,7 +576,7 @@ export const CBTTestEngine: React.FC = () => {
           };
         }
         const fullAttempt: TestAttempt = {
-          id: r.attemptId || `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+          id: r.attemptId || `attempt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
           testId: activeTest.id,
           testTitle: activeTest.title,
           userId: currentUser.id,
@@ -752,7 +752,7 @@ export const CBTTestEngine: React.FC = () => {
     // provider must never prevent finishing a test or creating its history row.
     const fullAttempt: TestAttempt = {
       ...(partialAttempt as TestAttempt),
-      id: `attempt_${Date.now()}_${Math.random().toString(36).substr(2, 6)}`,
+      id: `attempt_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
       questionResponses: Object.fromEntries(activeTest.questions.map((question) => [question.id, {
         ...responses[question.id], questionSnapshot: question,
       }])),

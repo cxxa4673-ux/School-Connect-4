@@ -84,7 +84,7 @@ class OfflineSyncService {
    */
   async queue(action: Omit<SyncAction, 'id' | 'timestamp' | 'attempts'>): Promise<string> {
     const syncAction: SyncAction = {
-      id: `sync_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+      id: `sync_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`,
       timestamp: Date.now(),
       attempts: 0,
       ...action,

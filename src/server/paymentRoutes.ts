@@ -882,16 +882,31 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       version_pinned: 1,
     };
     try {
-      await fetch(`${url}/rest/v1/entitlements`, {
+      // UPSERT on (user_id, item_id), not `ignore-duplicates`.
+      //
+      // A buyer who was refunded earlier still has their old row — with
+      // `revoked_at` set and `order_id` pointing at the refunded order. Buying the
+      // book again sent a fresh INSERT that the unique constraint invited PostgREST
+      // to ignore, so the new payment granted NOTHING: the row stayed revoked
+      // forever. Merging clears the revocation and re-points the row at the order
+      // that just paid.
+      await fetch(`${url}/rest/v1/entitlements?on_conflict=user_id,item_id`, {
         method: 'POST',
         headers: {
           ...headers,
           'Content-Type': 'application/json',
           // A missing table (migration not applied yet) must not fail the
           // payment confirmation — the legacy order path still grants access.
-          Prefer: 'resolution=ignore-duplicates,return=minimal',
+          Prefer: 'resolution=merge-duplicates,return=minimal',
         },
-        body: JSON.stringify([row]),
+        body: JSON.stringify([
+          {
+            ...row,
+            granted_at: new Date().toISOString(),
+            revoked_at: null,
+            revoke_reason: null,
+          },
+        ]),
       });
     } catch {
       /* best-effort: the paid order remains the source of truth */

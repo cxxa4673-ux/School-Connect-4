@@ -144,9 +144,16 @@ had the same flaw.
 
 ## 4. Known limitations (not bugs introduced here)
 
-1. `unread_count` / `is_online` / `last_message` live on one shared
+1. ~~`unread_count` / `is_online` / `last_message` live on one shared
    `chat_channels` row, so two devices last-write-win on those cosmetic fields.
-   Per-viewer state needs its own table (`channel_reads`), not a client fix.
+   Per-viewer state needs its own table (`channel_reads`), not a client fix.~~
+   **Fixed 2026-10-27** — migration `20261027120000_channel_reads.sql` adds
+   `channel_reads (user_id, channel_id, last_read_at)`, RLS-scoped to the caller.
+   `markChannelRead` writes my own row, sign-in merges my positions onto the
+   channel list (`src/lib/chatUnread.ts`) and counts what arrived after them
+   (`countUnreadSince`). The old shared columns stay as a fallback for a project
+   that has not applied the migration, and `is_online` / `last_message` remain
+   cosmetic shared fields.
 2. No read receipts: the tick stops at “Delivered to the server”.
 3. Local/demo mode has no directory to resolve IDs against — by design, the
    modal now says so.

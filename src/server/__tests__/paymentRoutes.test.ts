@@ -462,6 +462,33 @@ describe('POST /store/orders/mark-paid — seller offline/manual settlement', ()
     }
   });
 
+  it('paid hote hi entitlement UPSERT hota hai — purani revoked row naye kharid ko nahi rok sakti', async () => {
+    // Refund ke baad buyer ne dobara kharida. Purana row (user_id, item_id) par
+    // maujood hai aur `revoked_at` set hai; `ignore-duplicates` ke saath naya
+    // INSERT chup-chaap ignore ho jata tha, matlab paisa liya aur book nahi mili.
+    const calls = stubCloud((_url, init) =>
+      init?.method === 'PATCH'
+        ? { ok: true, status: 200, json: async () => ([{ id: 'o1', status: 'ok' }]) }
+        : orderRow({ buyer_id: 'stu-1' }),
+    );
+    const { server, base } = await startAsSeller('tea-1');
+    try {
+      const res = await post(`${base}/store/orders/mark-paid`, { orderId: 'o1' });
+      expect(res.body.status).toBe('paid');
+      const grant = calls.find((c) => c.method === 'POST' && c.url.includes('/rest/v1/entitlements'));
+      expect(grant).toBeTruthy();
+      expect(grant!.url).toContain('on_conflict=user_id,item_id');
+      const row = (JSON.parse(String(grant!.body)) as Record<string, unknown>[])[0];
+      expect(row.revoked_at).toBeNull();
+      expect(row.revoke_reason).toBeNull();
+      expect(row.order_id).toBe('o1');
+      expect(row.item_id).toBe('bk-1');
+    } finally {
+      server.close();
+      vi.unstubAllGlobals();
+    }
+  });
+
   // SECURITY — caller sirf 'manual'/'upi' bol sakta hai, 'razorpay' kabhi
   // self-report se nahi likha jaata (uski apni cryptographic verify /razorpay
   // /verify route par hoti hai). Warna ek offline order "razorpay" ban kar

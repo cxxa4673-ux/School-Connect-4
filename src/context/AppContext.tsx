@@ -104,6 +104,10 @@ import {
 } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { checkAndConsumeAiQuota } from '../services/monetizationService';
+import { healBrokenImage } from '../services/uploadService';
+import { saveChatMessageBuckets } from '../lib/localChatStorage';
+import { applyReadPositions, applyUnreadCounts, channelsNeedingUnreadCount } from '../lib/chatUnread';
+import { countUnreadSince, fetchMyChannelReads, saveChannelRead } from '../services/chatReadService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
@@ -1600,6 +1604,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [isAuthenticated, currentUser?.id]);
 
   /**
+   * Broken pictures heal themselves — everywhere, once.
+   *
+   * Uploads live in a private bucket and are served as time-boxed signed URLs,
+   * but the URL is what gets saved on an avatar, an institution logo/banner or a
+   * book cover. Those records outlive the signature, so the face of every
+   * teacher in the app turned into a blank box after the window elapsed.
+   * Chat bubbles already re-signed on click; nothing else ever did.
+   *
+   * One capture-phase listener (the `error` event does not bubble) re-signs the
+   * object and retries once per element, so no call site has to know that an
+   * `<img src>` can expire. Anything that is not an upload URL — data:, blob:, a
+   * plain link — is left untouched.
+   */
+  useEffect(() => {
+    const onImageError = (event: Event) => {
+      const target = event.target as HTMLImageElement | null;
+      if (!target || target.tagName !== 'IMG') return;
+      void healBrokenImage(target);
+    };
+    document.addEventListener('error', onImageError, true);
+    return () => document.removeEventListener('error', onImageError, true);
+  }, []);
+
+  /**
    * Boot: a stored lens belongs to this account, so resume it. This is what
    * makes a reload land back inside the school instead of showing the persona's
    * old screens with the real account's data.
@@ -2905,9 +2933,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
+      // The demo transcript is seeded, synthetic and already lives in a
+      // device-wide bucket (like `sc_institution` / `sc_exams`); it is small, so
+      // it keeps the plain write and the key stays out of the quota path.
       saveLocal('chatMessages', chatMessages);
-    } else {
-      saveLocal(`chatMessages_${currentUser.id}`, chatMessages);
+      return;
+    }
+    // Unbounded chat used to blow the ~5 MB origin quota, after which `saveLocal`
+    // swallowed the failure and NOTHING was persisted any more. Persist the newest
+    // tail instead of losing the whole bucket.
+    const result = saveChatMessageBuckets(
+      `sc_chatMessages_${currentUser.id}`,
+      chatMessages,
+      (k, v) => localStorage.setItem(k, v),
+    );
+    if (result.trimmed) {
+      logger.warn('[chat] local transcript was trimmed to fit browser storage');
     }
   }, [chatMessages, currentUser.id, accountDataReady]);
   useEffect(() => {
@@ -3377,6 +3418,68 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // without a stale closure over `channels`.
   const channelsRef = useRef<ChatChannel[]>(channels);
   useEffect(() => { channelsRef.current = channels; }, [channels]);
+
+  /**
+   * "Unread FOR ME" — restored on every sign-in, not only for live traffic.
+   *
+   * A message that arrives while the app is closed only ever bumped the shared
+   * `chat_channels.unread_count`, which the other participant's mark-read wipes.
+   * So a student opening the app the next morning saw a clean slate. The
+   * per-viewer positions in `channel_reads` are the authority now: they are
+   * merged onto the channel list, and the few conversations with newer activity
+   * than my marker get an exact count from the server.
+   */
+  const readPositionsRef = useRef<{ uid: string; positions: Record<string, string> } | null>(null);
+  const readCountedRef = useRef<{ uid: string; ids: Set<string> }>({ uid: '', ids: new Set() });
+  useEffect(() => {
+    if (!isAuthenticated || isDemoUser(currentUser)) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !browserOnline) return;
+    const uid = String(currentUser.id || '');
+    if (!uid) return;
+    if (readCountedRef.current.uid !== uid) {
+      readCountedRef.current = { uid, ids: new Set() };
+      readPositionsRef.current = null;
+    }
+    let cancelled = false;
+    void (async () => {
+      const cached = readPositionsRef.current;
+      const positions = cached && cached.uid === uid ? cached.positions : await fetchMyChannelReads(uid);
+      if (cancelled) return;
+      if (!cached || cached.uid !== uid) readPositionsRef.current = { uid, positions };
+      if (Object.keys(positions).length > 0) {
+        setChannels((prev) => applyReadPositions(prev, positions));
+      }
+      // Only channels with activity newer than my marker, each counted once per
+      // session — re-running this as channels arrive must not re-query them all.
+      const counted = readCountedRef.current.ids;
+      const pending = channelsNeedingUnreadCount(channelsRef.current, positions).filter(
+        (channel) => !counted.has(String(channel.id)),
+      );
+      if (pending.length === 0) return;
+      for (const channel of pending) counted.add(String(channel.id));
+      const entries = await Promise.all(
+        pending.map(async (channel) => {
+          const count = await countUnreadSince(
+            channel.id,
+            positions[channel.id] || channel.lastReadAt,
+            uid,
+          );
+          return [channel.id, count] as const;
+        }),
+      );
+      if (cancelled) return;
+      const counts: Record<string, number> = {};
+      for (const [id, count] of entries) {
+        if (typeof count === 'number' && count >= 0) counts[id] = count;
+      }
+      if (Object.keys(counts).length > 0) {
+        setChannels((prev) => applyUnreadCounts(prev, counts));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, currentUser, browserOnline, channels.length]);
 
   /**
    * A conversation that exists in Supabase but is missing from this client's
@@ -8483,14 +8586,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const markChannelRead = (channelId: string) => {
+    const at = new Date().toISOString();
     setChannels((prev) => {
       const target = prev.find((c) => c.id === channelId);
       if (!target) return prev;
       if (!target.unreadCount && target.lastReadAt) return prev; // nothing to clear
       return prev.map((c) =>
-        c.id === channelId ? { ...c, unreadCount: 0, lastReadAt: new Date().toISOString() } : c
+        c.id === channelId ? { ...c, unreadCount: 0, lastReadAt: at } : c
       );
     });
+    // MY position, in my own row — never on the shared conversation row, where it
+    // would clear the other participant's badge.
+    void saveChannelRead(currentUser.id, channelId, at);
   };
 
   const [typingPeers, setTypingPeers] = useState<Record<string, { name: string; at: number }[]>>({});

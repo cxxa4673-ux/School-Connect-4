@@ -11,6 +11,7 @@ import { logger } from '../lib/logger';
 import { serverDataPlaneAvailable } from '../lib/config';
 import { authorizedFetch, authFailureMessage } from './serverAuth';
 import { isAllowedUploadType } from '../lib/storageQuota';
+import { parseSignedUploadUrl } from '../lib/uploadUrl';
 
 const MAX_BYTES = 10 * 1024 * 1024; // 10MB
 
@@ -415,24 +416,60 @@ export async function uploadChatFile(file: File): Promise<UploadResult> {
  * links, data/blob previews) need no renewal and come back unchanged.
  */
 export async function refreshUploadUrl(storedUrl: string, channelId: string): Promise<string> {
+  const ref = parseSignedUploadUrl(storedUrl);
+  if (!ref) return storedUrl;
+  return (await resignUploadObject(ref.path, channelId)) || storedUrl;
+}
+
+/**
+ * Ask the server for a fresh signature on an object path.
+ *
+ * `channelId` is only needed when the caller is not the uploader (a chat
+ * attachment someone else sent). Branding images — avatars, institution
+ * logo/banner — are authorised by the server on their own, because they are
+ * shown to every signed-in user. Returns null when the server refuses, so the
+ * caller keeps whatever URL it had instead of blanking the picture.
+ */
+export async function resignUploadObject(objectPath: string, channelId?: string): Promise<string | null> {
+  const path = String(objectPath || '').trim();
+  if (!path || path.includes('..')) return null;
   try {
-    const marker = '/storage/v1/object/sign/';
-    const at = storedUrl.indexOf(marker);
-    if (at === -1) return storedUrl;
-    const after = storedUrl.slice(at + marker.length);
-    const q = after.indexOf('?');
-    const full = (q === -1 ? after : after.slice(0, q)).split('/').filter(Boolean);
-    if (full.length < 2) return storedUrl;
-    const objectPath = full.slice(1).join('/');
+    const query = `path=${encodeURIComponent(path)}${
+      channelId ? `&channelId=${encodeURIComponent(channelId)}` : ''
+    }`;
     // authorizedFetch attaches the credential and refreshes a stale session
-    // before giving up — a media bubble stays viewable instead of dying on an
+    // before giving up — a picture stays viewable instead of dying on an
     // expired access token.
-    const res = await authorizedFetch(
-      `/api/uploads/signed?path=${encodeURIComponent(objectPath)}&channelId=${encodeURIComponent(channelId)}`
-    );
+    const res = await authorizedFetch(`/api/uploads/signed?${query}`);
+    if (!res.ok) return null;
     const data = (await res.json().catch(() => null)) as { ok?: boolean; url?: string } | null;
-    return data?.ok && data.url ? data.url : storedUrl;
+    return data?.ok && data.url ? data.url : null;
   } catch {
-    return storedUrl;
+    return null;
   }
+}
+
+/**
+ * Heal a picture whose signed URL has expired — once per element.
+ *
+ * Uploaded files are private and go out as time-boxed signatures, but the URL
+ * is what gets stored on an avatar, a logo, a banner or a book cover. Nothing
+ * renewed those, so ~400 days after the upload (seven days on an S3 backend)
+ * every face in the app silently became a blank box.
+ *
+ * Called from ONE capture-phase `error` listener (see AppContext), so it covers
+ * every `<img>` in the app without each call site knowing about signatures.
+ * Safe for anything else: a non-upload URL (data:, blob:, a plain link) returns
+ * false and the element is left exactly as it was.
+ */
+export async function healBrokenImage(img: HTMLImageElement | null | undefined): Promise<boolean> {
+  if (!img || typeof img.tagName !== 'string' || img.tagName.toUpperCase() !== 'IMG') return false;
+  if (img.dataset.resignAttempted === '1') return false;
+  const ref = parseSignedUploadUrl(img.currentSrc || img.src);
+  if (!ref) return false;
+  img.dataset.resignAttempted = '1';
+  const fresh = await resignUploadObject(ref.path);
+  if (!fresh) return false;
+  img.src = fresh;
+  return true;
 }

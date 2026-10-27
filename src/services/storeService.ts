@@ -645,20 +645,40 @@ export const buildPayout = (
 });
 
 /**
- * Kitna paisa payout ke liye taiyar hai = kamai (net) − jo pehle se maanga/
- * bheja gaya. Kabhi negative nahi — paisa aage nahi khinch sakte.
+ * Seller ka payout hisaab — aur uska ulta bhi.
+ *
+ * `available = max(0, earned − claimed)` par rukna aadha sach tha: agar seller
+ * ka payout pehle ho chuka ho aur baad me wahi order refund ho jaye, to earned
+ * gir jata hai, claimed wahi rehta hai, aur farq `max(0, …)` me gayab ho jata
+ * tha — platform ne jitna zyada diya, wo kahin dikhta hi nahi tha. Isliye ab
+ * `debtPaise` bhi lautate hain, aur seller ko app me dikhta hai.
  */
+export const payoutPosition = (
+  orders: StoreOrder[],
+  payouts: StorePayout[],
+  sellerId: string,
+): { earnedPaise: number; claimedPaise: number; availablePaise: number; debtPaise: number } => {
+  const earnedPaise = computeSellerStats(orders, [], sellerId).netPaise;
+  const claimedPaise = payouts
+    .filter((p) => p.sellerId === sellerId)
+    // `pending` bhi "claimed" hai: wo paisa maanga ja chuka hai, dobara nahi
+    // maanga ja sakta — warna ek hi kamai par do payout requests ban jatin.
+    .reduce((acc, p) => acc + p.amountPaise, 0);
+  const diff = earnedPaise - claimedPaise;
+  return {
+    earnedPaise,
+    claimedPaise,
+    availablePaise: Math.max(0, diff),
+    debtPaise: Math.max(0, -diff),
+  };
+};
+
+/** Kitna paisa payout ke liye taiyar hai (kabhi negative nahi). */
 export const availableForPayout = (
   orders: StoreOrder[],
   payouts: StorePayout[],
   sellerId: string,
-): number => {
-  const net = computeSellerStats(orders, [], sellerId).netPaise;
-  const claimed = payouts
-    .filter((p) => p.sellerId === sellerId)
-    .reduce((acc, p) => acc + p.amountPaise, 0);
-  return Math.max(0, net - claimed);
-};
+): number => payoutPosition(orders, payouts, sellerId).availablePaise;
 
 export const payoutSummary = (payouts: StorePayout[]) => ({
   pendingPaise: payouts
