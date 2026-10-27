@@ -29,6 +29,18 @@ export interface SyncAction {
   error?: string;
 }
 
+/**
+ * Postgres `unique_violation`. Queued inserts carry a client-generated id, so a
+ * duplicate means "this row already exists" — the write succeeded somewhere else
+ * (the live path, another tab, a parallel sync pass), not that data was lost.
+ */
+export function isDuplicateRowError(error: unknown): boolean {
+  const code = String((error as { code?: unknown } | null)?.code || '');
+  if (code === '23505') return true;
+  const message = String((error as { message?: unknown } | null)?.message || '');
+  return /duplicate key|already exists|unique constraint/i.test(message);
+}
+
 // Maximum retry attempts
 const MAX_ATTEMPTS = 5;
 
@@ -308,7 +320,7 @@ class OfflineSyncService {
     if (!supabase) return false;
 
     const { error } = await supabase.from('test_attempts').insert(data);
-    return !error;
+    return !error || isDuplicateRowError(error);
   }
 
   private async sendMessage(data: Record<string, unknown>): Promise<boolean> {
@@ -316,7 +328,11 @@ class OfflineSyncService {
     if (!supabase) return false;
 
     const { error } = await supabase.from('chat_messages').insert(data);
-    return !error;
+    // A row that is ALREADY in the database is not a lost write. The live path
+    // (or a parallel pass) may have delivered it first; retrying then failed on the
+    // primary key five times and the user was told their offline message could not
+    // be saved — while it was sitting in the conversation the whole time.
+    return !error || isDuplicateRowError(error);
   }
 
   private async saveBookmark(data: Record<string, unknown>): Promise<boolean> {
