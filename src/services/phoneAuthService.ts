@@ -81,6 +81,8 @@ import {
   absorbLoginServerSession,
   ensureProfile,
   findLocalPhoneAccount,
+  localSchoolConnectIds,
+  pickUnusedScId,
   rememberLocalPhoneAccount,
   requestLoginOtp,
   syncServerSession,
@@ -676,7 +678,9 @@ export async function verifySmsOtp(code: string): Promise<PhoneOtpVerifyResult> 
         phone,
         role: 'student',
         accountType: 'independent',
-        schoolConnectId: `SC-STU-${Math.floor(1000 + Math.random() * 9000)}`,
+        // Four random digits have 9000 values, so a second demo account could
+        // land on an id a parent already linked. Never mint a taken one.
+        schoolConnectId: pickUnusedScId(localSchoolConnectIds()),
         avatar: '',
         targetExam: 'JEE Main',
         createdAt: new Date().toISOString(),
