@@ -11286,10 +11286,27 @@ NOTIFY pgrst, 'reload schema';
 -- columns added later, which is why the view still said "permission denied for
 -- table tests" even after it was granted back. Same list as `authenticated`;
 -- the paper column (`tests.questions`) stays out for everyone.
-GRANT SELECT (
-  standard_class, class_level, batch_ids, status,
-  closes_at, max_attempts, audience_note
-) ON public.tests TO anon;
+--
+-- Guarded per column on purpose: a project that has not run
+-- 20261020110000 yet has neither the column nor a view that selects it, and an
+-- unconditional GRANT would fail that whole paste with
+-- `42703 column "standard_class" does not exist`.
+DO $$
+DECLARE
+  col text;
+BEGIN
+  FOREACH col IN ARRAY ARRAY[
+    'standard_class', 'class_level', 'batch_ids', 'status',
+    'closes_at', 'max_attempts', 'audience_note'
+  ] LOOP
+    IF EXISTS (
+      SELECT 1 FROM information_schema.columns
+       WHERE table_schema = 'public' AND table_name = 'tests' AND column_name = col
+    ) THEN
+      EXECUTE format('GRANT SELECT (%I) ON public.tests TO anon', col);
+    END IF;
+  END LOOP;
+END $$;
 
 GRANT SELECT ON public.tests_readable TO anon;
 
