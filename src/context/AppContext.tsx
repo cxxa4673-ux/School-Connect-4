@@ -105,7 +105,7 @@ import {
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { checkAndConsumeAiQuota } from '../services/monetizationService';
 import { healBrokenImage } from '../services/uploadService';
-import { saveChatMessageBuckets } from '../lib/localChatStorage';
+import { saveAiChatArchive, saveChatMessageBuckets } from '../lib/localChatStorage';
 import { applyReadPositions, applyUnreadCounts, channelsNeedingUnreadCount } from '../lib/chatUnread';
 import { countUnreadSince, fetchMyChannelReads, saveChannelRead } from '../services/chatReadService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
@@ -2431,8 +2431,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [aiMessages, aiHistoryKey, aiLoadedOwner]);
 
   useEffect(() => {
-    if (aiLoadedOwner === currentUser.id) {
-      saveLocal(aiChatHistoryKey, pruneAiThreads(aiChatHistory));
+    if (aiLoadedOwner !== currentUser.id) return;
+    // Not `saveLocal`: ten threads of unbounded length can exceed the ~5 MB
+    // origin quota, and a swallowed error means the archive silently stops
+    // persisting from that day on. Shrink it (newest messages, then newest
+    // threads) instead of losing it whole.
+    const result = saveAiChatArchive(pruneAiThreads(aiChatHistory), (value) =>
+      localStorage.setItem(`sc_${aiChatHistoryKey}`, value),
+    );
+    if (result.trimmed) {
+      logger.warn('[ai] local chat archive was trimmed to fit browser storage');
     }
   }, [aiChatHistory, aiChatHistoryKey, aiLoadedOwner]);
 

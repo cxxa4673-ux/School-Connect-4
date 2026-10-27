@@ -72,3 +72,71 @@ export function saveChatMessageBuckets<T>(
   }
   return { buckets: empty, trimmed: true };
 }
+
+/**
+ * The AI chat archive (`sc_aiChatHistory_<uid>`) has the same failure mode as the
+ * transcript above: ten threads of unbounded length, written through a `saveLocal`
+ * that swallows a quota error — so one long year of questions means the archive
+ * silently stops persisting, and the "New chat" promise (the previous threads are
+ * still listed) quietly becomes a lie.
+ *
+ * Trim progressively instead: newest messages of each thread first, then the
+ * number of threads, and never write nothing while something still fits.
+ */
+export interface TrimmedAiArchive<T> {
+  threads: T[];
+  trimmed: boolean;
+}
+
+export interface AiArchiveStep {
+  /** How many of the newest conversations to keep. */
+  threads: number;
+  /** How many of the newest messages per conversation to keep. */
+  messages: number;
+}
+
+export const AI_ARCHIVE_STEPS: readonly AiArchiveStep[] = [
+  { threads: Number.MAX_SAFE_INTEGER, messages: Number.MAX_SAFE_INTEGER },
+  { threads: Number.MAX_SAFE_INTEGER, messages: 120 },
+  { threads: 5, messages: 60 },
+  { threads: 3, messages: 30 },
+  { threads: 1, messages: 20 },
+];
+
+export function trimAiThreads<T extends { messages: unknown[] }>(
+  threads: T[],
+  keepThreads: number,
+  keepMessages: number,
+): T[] {
+  const list = Array.isArray(threads) ? threads.filter(Boolean) : [];
+  const threadLimit = Math.max(1, Math.floor(keepThreads));
+  const messageLimit = Math.max(1, Math.floor(keepMessages));
+  return list.slice(0, threadLimit).map((thread) => {
+    const messages = Array.isArray(thread.messages) ? thread.messages : [];
+    if (messages.length <= messageLimit) return { ...thread, messages };
+    return { ...thread, messages: messages.slice(messages.length - messageLimit) };
+  });
+}
+
+export function saveAiChatArchive<T extends { messages: unknown[] }>(
+  threads: T[],
+  write: (value: string) => void,
+  steps: readonly AiArchiveStep[] = AI_ARCHIVE_STEPS,
+): TrimmedAiArchive<T> {
+  for (let index = 0; index < steps.length; index += 1) {
+    const step = steps[index];
+    const candidate = trimAiThreads(threads, step.threads, step.messages);
+    try {
+      write(JSON.stringify(candidate));
+      return { threads: candidate, trimmed: index > 0 };
+    } catch {
+      /* try the next, smaller shape */
+    }
+  }
+  try {
+    write('[]');
+  } catch {
+    /* storage unusable — the in-memory archive still works this session */
+  }
+  return { threads: [], trimmed: true };
+}
