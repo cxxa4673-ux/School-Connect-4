@@ -64,6 +64,47 @@ describe('merging old orders', () => {
   });
 });
 
+describe('a refund takes the right back', () => {
+  // The entitlement row is written once, when the order turns paid, and a refund
+  // used to leave it alone — so a fully refunded book stayed on the shelf. The
+  // order's current status must win over a stale "active" row.
+  const active = row({ itemId: 'book-1', orderId: 'ord-1' });
+
+  it('drops an entitlement whose order was refunded', () => {
+    const merged = mergeWithOrders([active], [
+      { id: 'ord-1', itemId: 'book-1', status: 'refunded' },
+    ]);
+    expect(merged).toHaveLength(0);
+    expect(isEntitled(merged, 'book-1')).toBe(false);
+  });
+
+  it('drops it for a cancelled or failed order too', () => {
+    expect(mergeWithOrders([active], [{ id: 'ord-1', status: 'cancelled' }])).toHaveLength(0);
+    expect(mergeWithOrders([active], [{ id: 'ord-1', status: 'failed' }])).toHaveLength(0);
+  });
+
+  it('keeps access while a gateway refund outcome is still under review', () => {
+    // Money may still be with the seller; locking a paying buyer out would be the
+    // worse mistake, so only a settled refund revokes.
+    const merged = mergeWithOrders([active], [{ id: 'ord-1', status: 'refund_review' }]);
+    expect(merged).toHaveLength(1);
+  });
+
+  it('keeps access when the order is not in the list at all (partial cache)', () => {
+    const merged = mergeWithOrders([active], []);
+    expect(merged).toHaveLength(1);
+  });
+
+  it('keeps the book when it was bought again after the refund', () => {
+    const merged = mergeWithOrders([active], [
+      { id: 'ord-1', itemId: 'book-1', status: 'refunded' },
+      { id: 'ord-2', itemId: 'book-1', status: 'paid' },
+    ]);
+    expect(merged).toHaveLength(1);
+    expect(merged[0].itemId).toBe('book-1');
+  });
+});
+
 describe('the shelf after the listing is deleted', () => {
   it('separates books still in the catalogue from books that vanished', () => {
     const shelf = splitShelf(

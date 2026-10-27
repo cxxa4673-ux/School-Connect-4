@@ -19,6 +19,8 @@ import {
   cancelledOrderFor,
   contentUrlFor,
   entitledItemIds,
+  ownedItemIds,
+  revokedItemIds,
   isExpiredPending,
   loadAllOrders,
   loadOrders,
@@ -132,9 +134,7 @@ export const BookStore: React.FC = () => {
   // Apne paas kya hai: paid orders + profile ki library (purane/legacy purchases).
   const ownedIds = useMemo(
     () =>
-      Array.from(
-        new Set([...entitledItemIds(orders), ...(currentUser?.purchasedItems || [])]),
-      ),
+      ownedItemIds(currentUser?.purchasedItems, orders),
     [orders, currentUser?.purchasedItems],
   );
   const isOwned = (item: StoreItem) => ownedIds.includes(item.id) || item.isBundled === true;
@@ -242,11 +242,7 @@ export const BookStore: React.FC = () => {
         setOrders(fresh);
         saveOrders(currentUser?.id || 'guest', fresh, { cloud: false });
         const owned = entitledItemIds(fresh);
-        updateUserProfile({
-          purchasedItems: Array.from(
-            new Set([...(currentUser?.purchasedItems || []), ...owned]),
-          ),
-        });
+        updateUserProfile({ purchasedItems: ownedItemIds(currentUser?.purchasedItems, fresh) });
         return true;
       }
     } catch {
@@ -286,7 +282,12 @@ export const BookStore: React.FC = () => {
     setOrders(next);
     saveOrders(currentUser?.id || 'guest', next);
     const owned = entitledItemIds(next);
-    const merged = Array.from(new Set([...(currentUser?.purchasedItems || []), ...owned]));
+    // Refund/cancel hue item profile ke append-only array se bhi hatao, warna
+    // badge aur "Meri Study" refund ke baad bhi "Owned" dikhate rehte hain.
+    const revoked = new Set(revokedItemIds(next));
+    const merged = Array.from(
+      new Set([...(currentUser?.purchasedItems || []).filter((id) => !revoked.has(id)), ...owned]),
+    );
     updateUserProfile({ purchasedItems: merged });
   };
 

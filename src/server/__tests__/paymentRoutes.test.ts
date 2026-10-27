@@ -1283,6 +1283,32 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
       }
     });
 
+    it('refund ke saath entitlement revoke hota hai (warna book hamesha ke liye khuli rehti thi)', async () => {
+      // `grantEntitlement` order paid hote hi row likh deta hai. Pehle refund sirf
+      // `store_orders` badalta tha, isliye "Meri Library" me refunded book bani
+      // rehti thi aur file khulti rehti thi.
+      const calls = stubCloud((_url, init) =>
+        init?.method === 'PATCH' ? { ok: true, status: 200, json: async () => [{ id: 'o1' }] } : orderRow({}),
+      );
+      const { server, base } = await startAs('tea-1');
+      try {
+        const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
+        expect(res.body.status).toBe('refunded');
+        const revoke = calls.find(
+          (c) => c.method === 'PATCH' && c.url.includes('/rest/v1/entitlements') && c.url.includes('order_id=eq.o1'),
+        );
+        expect(revoke).toBeTruthy();
+        const body = JSON.parse(String(revoke!.body));
+        expect(body.revoked_at).toBeTruthy();
+        expect(body.revoke_reason).toBe('order_refunded');
+        // Sirf active rows hi chhui jati hain — dobara refund idempotent rahe.
+        expect(revoke!.url).toContain('revoked_at=is.null');
+      } finally {
+        server.close();
+        vi.unstubAllGlobals();
+      }
+    });
+
     it('Platform Admin can refund another seller order only with a reason and an audited offline confirmation', async () => {
       const calls = stubCloud((url, init) => {
         if (init?.method === 'POST' && url.includes('platform_commerce_audit')) {
@@ -1608,10 +1634,16 @@ describe('POST /store/orders/refund, /support, /support/resolve, /expire', () =>
           const res = await post(`${base}/store/orders/refund`, { orderId: 'o1' });
           expect(res.status).toBe(200);
           expect(res.body.status).toBe('refunded');
-          const patches = calls.filter((call) => call.method === 'PATCH');
+          // Order state machine: claim → finalize. A third PATCH now revokes the
+          // buyer's entitlement (see the dedicated test above), so scope this to
+          // store_orders instead of every write the refund makes.
+          const patches = calls.filter((call) => call.method === 'PATCH' && call.url.includes('store_orders'));
           expect(patches).toHaveLength(2);
           expect(JSON.parse(String(patches[0].body)).status).toBe('refund_review');
           expect(JSON.parse(String(patches[1].body)).status).toBe('refunded');
+          const revoke = calls.find((call) => call.method === 'PATCH' && call.url.includes('/rest/v1/entitlements'));
+          expect(revoke).toBeTruthy();
+          expect(JSON.parse(String(revoke!.body)).revoke_reason).toBe('order_refunded_gateway');
         } finally {
           server.close();
           vi.unstubAllGlobals();

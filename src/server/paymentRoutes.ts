@@ -898,6 +898,42 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
     }
   };
 
+  /**
+   * A refund must take the right away, not just change the order.
+   *
+   * `grantEntitlement` created the buyer's row the moment an order became paid,
+   * and NOTHING ever revoked it. The shelf (`PurchasedShelf` →
+   * `mergeWithOrders`) renders every entitlement whose `revoked_at` is null, so a
+   * fully refunded book stayed readable forever — and the delisted shelf kept
+   * offering its file. The order comment "access turant chala jaata hai
+   * (status !== 'paid')" was true only for the order-derived grant, not for the
+   * entitlement it had just written.
+   *
+   * Best-effort, like the grant: a missing table (migration not applied) must not
+   * fail the refund, and re-running a refund is idempotent because the filter is
+   * `revoked_at=is.null`.
+   */
+  const revokeEntitlement = async (
+    url: string,
+    headers: Record<string, string>,
+    orderId: string,
+    reason: string,
+  ): Promise<void> => {
+    if (!orderId) return;
+    try {
+      await fetch(`${url}/rest/v1/entitlements?order_id=eq.${encodeURIComponent(orderId)}&revoked_at=is.null`, {
+        method: 'PATCH',
+        headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+        body: JSON.stringify({
+          revoked_at: new Date().toISOString(),
+          revoke_reason: reason.slice(0, 120),
+        }),
+      });
+    } catch {
+      /* best-effort: the order status is still the source of truth for the grid */
+    }
+  };
+
   // ------------------------------------------------------------- refund
   // Paid order wapas — Razorpay ho to gateway se asli refund (paisa buyer ke
   // card/UPI me wapas jaata hai); manual/UPI/kisi aur gateway ke liye online
@@ -955,6 +991,8 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         order = found.order;
       }
       if (String(order.status || '') === 'refunded') {
+        // Heal a refund recorded before entitlements were revoked.
+        await revokeEntitlement(url, headers, orderId, 'order_refunded');
         return res.json({ ok: true, orderId, status: 'refunded', alreadyProcessed: true }); // idempotent retry
       }
       if (String(order.status || '') === 'refund_review') {
@@ -1093,6 +1131,12 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
           error: 'not_refundable',
           status: latestStatus,
         });
+      }
+
+      // Offline / free refunds are final right here (the gateway path finalizes
+      // below), so the buyer's right goes with the money.
+      if (!gatewayRefund) {
+        await revokeEntitlement(url, headers, orderId, 'order_refunded');
       }
 
       let externalRefundReference = '';
@@ -1239,6 +1283,9 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         const finalized = await casUpdateOrder(url, headers, orderId, ['refund_review'], {
           status: 'refunded', refund_reference: externalRefundReference, refunded_at: finalizedAt, updated_at: finalizedAt,
         });
+        if (finalized.ok) {
+          await revokeEntitlement(url, headers, orderId, 'order_refunded_gateway');
+        }
         if (!finalized.ok) {
           const recheck = await select(`store_orders?id=eq.${orderId}&select=status`);
           if (String(recheck?.[0]?.status || '') !== 'refunded') {
@@ -1398,6 +1445,19 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       if (!Array.isArray(updatedRows) || updatedRows.length === 0) {
         const auditRecorded = await auditOutcome('conflict', { result: 'order_no_longer_in_review', providerOutcome });
         return res.status(409).json({ ok: false, code: 'ORDER_NOT_IN_REFUND_REVIEW', message: 'This order was changed in another session. Refresh the finance feed.', auditRecorded });
+      }
+      // A reconciliation that lands on 'refunded' is the same money event as a
+      // fresh refund: the right goes with it.
+      if (reconciledStatus === 'refunded') {
+        try {
+          await fetch(`${url}/rest/v1/entitlements?order_id=eq.${encodeURIComponent(orderId)}&revoked_at=is.null`, {
+            method: 'PATCH',
+            headers: { ...headers, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+            body: JSON.stringify({ revoked_at: new Date().toISOString(), revoke_reason: 'order_refunded_reconciled' }),
+          });
+        } catch {
+          /* best-effort: the order status still reflects the refund */
+        }
       }
       const auditRecorded = await auditOutcome('succeeded', { reconciledStatus, providerOutcome, externalReference });
       return res.json({ ok: true, orderId, status: reconciledStatus, auditRecorded });

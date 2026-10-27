@@ -79,10 +79,11 @@ const isDefended = (r: Route): boolean =>
 const PUBLIC_BY_DESIGN: Record<string, string> = {
   'GET /api/health': 'liveness probe; a single header read',
   'GET /api/public-config': 'static client config; cached, no secrets',
-  'POST /api/auth/verify-otp':
-    'code guessing is bounded by MAX_OTP_ATTEMPTS in src/server/authCore.ts (consumeOtpAsync deletes the entry after 5 wrong tries)',
-  'POST /api/auth/reset-password':
-    'same guard — every path through it calls consumeOtpAsync, which caps attempts and expires the code',
+  // /api/auth/verify-otp and /api/auth/reset-password used to be listed here:
+  // MAX_OTP_ATTEMPTS bounded the guesses, but that counter is read-modify-write
+  // on the shared store, so a parallel burst all read `attempts: 0`. Both now
+  // carry `resetVerifyLimiter`, so they are no longer public-and-unthrottled and
+  // the list (which asserts it is not stale) must not claim otherwise.
 };
 
 describe('route registration hardening', () => {

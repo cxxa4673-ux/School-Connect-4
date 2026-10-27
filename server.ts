@@ -963,6 +963,24 @@ const authMailLimiter = makeLimiter(
   'Too many mail requests for this address. Please wait a few minutes and try again.',
   mailBodyKey
 );
+/**
+ * Password-reset code verification is the one unauthenticated route that can turn
+ * a 6-digit code into a changed credential, and it had NO budget of its own:
+ * `consumeOtpAsync` counts wrong guesses on the shared store, but the count is
+ * read-modify-write, so a burst of parallel guesses all read `attempts: 0` and
+ * the 5-attempt cap never bites. A request-level cap (IP + address, so neither
+ * rotating the address nor a shared NAT helps the attacker) closes that.
+ *
+ * 15 per five minutes: a real user needs one or two, and the address cooldown in
+ * /forgot-password already limits how many fresh codes exist to guess against.
+ */
+const resetVerifyLimiter = makeLimiter(
+  'rl:resetverify',
+  5 * 60 * 1000,
+  15,
+  'Too many reset-code attempts. Please wait a few minutes and request a new code.',
+  mailBodyKey
+);
 const accountDeleteLimiter = makeLimiter(
   'rl:accdel',
   5 * 60 * 1000,
@@ -3765,7 +3783,7 @@ app.post('/api/auth/forgot-password', authMailLimiter, async (req: Request, res:
   }
 });
 
-app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
+app.post('/api/auth/verify-otp', resetVerifyLimiter, async (req: Request, res: Response) => {
   try {
     const { email, otp } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -3860,7 +3878,7 @@ app.post('/api/auth/check-verified', checkVerifiedLimiter, async (req: Request, 
   }
 });
 
-app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
+app.post('/api/auth/reset-password', resetVerifyLimiter, async (req: Request, res: Response) => {
   try {
     const { email, otp, newPassword } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();

@@ -235,6 +235,44 @@ export const entitledItemIds = (orders: StoreOrder[]): string[] =>
 export const ownsItem = (orders: StoreOrder[], itemId: string): boolean =>
   orders.some((o) => o.itemId === itemId && o.status === 'paid');
 
+/**
+ * Jin items ka right khatam ho gaya — refund settle, order cancel, payment fail.
+ *
+ * `refund_review` jaan-boojh kar chhoda hai: gateway ka jawab atka hua hai, paisa
+ * abhi seller ke paas hai, isliye buyer ko tab tak access se lock nahi karte.
+ */
+const REVOKING_ORDER_STATUSES: ReadonlyArray<StoreOrder['status']> = ['refunded', 'cancelled', 'failed'];
+
+export const revokedItemIds = (orders: StoreOrder[]): string[] =>
+  Array.from(
+    new Set(
+      orders
+        .filter((o) => REVOKING_ORDER_STATUSES.includes(o.status))
+        // Ek hi item ke do order ho sakte hain: refund wala purana, dobara kharida
+        // naya. Paid order ho to right zinda hai.
+        .filter((o) => !orders.some((other) => other.itemId === o.itemId && other.status === 'paid'))
+        .map((o) => o.itemId),
+    ),
+  );
+
+/**
+ * "Mere paas hai" ka single sach.
+ *
+ * Profile ka `purchasedItems` array append-only hai — kharidne par judta hai,
+ * refund par kabhi nahi hatte — isliye refund ke baad bhi book grid me "Owned"
+ * dikhti rehti thi, Meri Study me ginti me bani rehti thi, aur file khulti rehti
+ * thi. Yahan refunded `purchasedItems` ko order status se kaat dete hain.
+ */
+export const ownedItemIds = (
+  purchasedItems: ReadonlyArray<string> | undefined,
+  orders: StoreOrder[],
+): string[] => {
+  const revoked = new Set(revokedItemIds(orders));
+  return Array.from(
+    new Set([...entitledItemIds(orders), ...(purchasedItems || [])].filter((id) => !revoked.has(id))),
+  );
+};
+
 export const pendingOrderFor = (
   orders: StoreOrder[],
   itemId: string,

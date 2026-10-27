@@ -14,7 +14,7 @@ import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
-import { entitledItemIds } from '../../services/storeService';
+import { ownedItemIds } from '../../services/storeService';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -171,10 +171,7 @@ export const StudyHub: React.FC = () => {
   // Meri Study = student ne jo liya/kharida (Book Store orders + purchasedItems).
   useEffect(() => {
     const local = loadOrders(currentUser?.id || 'guest');
-    const merged = Array.from(
-      new Set([...(currentUser?.purchasedItems || []), ...entitledItemIds(local)]),
-    );
-    setOwnedIds(merged);
+    setOwnedIds(ownedItemIds(currentUser?.purchasedItems, local));
   }, [currentUser?.id, currentUser?.purchasedItems]);
 
   /**
