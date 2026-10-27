@@ -89,8 +89,18 @@ const INLINE_CLASSES: Record<InlineTone, { strong: string; em: string; code: str
  * app's own version-controlled `public/question-assets/` directory. Keep this
  * deliberately narrow: arbitrary image hosts can track students or hotlink
  * unexpected content, and the `/blob/` GitHub page is HTML rather than an image.
+ *
+ * The two extra hosts are not arbitrary: six figures in the shipped NEET PYQ
+ * bank live on the ASI/neetprep asset bucket and on Google's image CDN, and the
+ * bank cannot be re-hosted without downloading them. Before this, the renderer
+ * refused those URLs and printed the raw `![fig](https://…)` markdown into the
+ * question — so students saw a URL instead of the figure, and one question whose
+ * four OPTIONS are images was unanswerable. Re-hosting into
+ * `public/question-assets/` remains the end state; until then these two hosts
+ * are allowed, and `scripts/check-question-assets.mjs` checks the same list.
  */
-const IMAGE_HOST_ALLOWLIST = /(^|\.)cdn\.examgoal\.net$/i;
+const IMAGE_HOST_ALLOWLIST =
+  /(^|\.)(cdn\.examgoal\.net|d1rhszi3q7ul2h\.cloudfront\.net|blogger\.googleusercontent\.com)$/i;
 const LOCAL_QUESTION_ASSET_ROOT = '/question-assets/';
 const LOCAL_QUESTION_ASSET_ORIGIN = 'https://school-connect-assets.invalid';
 
@@ -153,24 +163,40 @@ export function renderMarkdownInline(
     const image = part.startsWith('![') ? part.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/) : null;
     if (image) {
       const src = allowedImageSrc(image[2]);
-      if (src) {
+      if (!src) {
+        /**
+         * A figure from a host we refuse used to fall through to
+         * `nodes.push(part)` — i.e. the literal text
+         * `![fig](https://…)` was rendered inside the question, options
+         * included. Say what happened instead of leaking a URL into the paper.
+         */
         nodes.push(
-          // White backing on purpose: the figures are PNGs with dark strokes on
-          // a transparent background — invisible on the app's dark cards.
-          <img
+          <span
             key={key}
-            src={src}
-            alt={image[1] || 'Question figure'}
-            loading="lazy"
-            decoding="async"
-            referrerPolicy="no-referrer"
-            className="my-2 inline-block max-w-full rounded-lg bg-white p-1.5 align-middle"
-            style={{ maxHeight: '22rem' }}
-          />
+            role="note"
+            data-figure-blocked=""
+            className="my-2 inline-flex items-center gap-1.5 rounded-lg border border-dashed border-slate-500/60 bg-slate-500/10 px-2 py-1 align-middle text-xs text-slate-400"
+          >
+            <span aria-hidden="true">🖼️</span>
+            {image[1] ? `Figure “${image[1]}” unavailable` : 'Figure unavailable'}
+          </span>
         );
-      } else {
-        nodes.push(part);
+        return;
       }
+      nodes.push(
+        // White backing on purpose: the figures are PNGs with dark strokes on
+        // a transparent background — invisible on the app's dark cards.
+        <img
+          key={key}
+          src={src}
+          alt={image[1] || 'Question figure'}
+          loading="lazy"
+          decoding="async"
+          referrerPolicy="no-referrer"
+          className="my-2 inline-block max-w-full rounded-lg bg-white p-1.5 align-middle"
+          style={{ maxHeight: '22rem' }}
+        />
+      );
       return;
     }
     if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {

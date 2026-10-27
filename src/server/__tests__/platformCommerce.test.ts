@@ -276,3 +276,69 @@ describe('Platform Admin commerce read routes', () => {
     expect(database.calls).toHaveLength(0);
   });
 });
+
+/**
+ * The Earnings tab used to net book-store money from a browser's local order
+ * log. `/commerce/summary` is the authoritative answer, aggregated from
+ * `store_orders`, and it must never blur "collected", "refunded" and "held".
+ */
+describe('Platform Admin commerce summary (store ledger totals)', () => {
+  const summaryPath = '/api/platform-admin/commerce/summary';
+
+  it('totals only collected and refunded orders from store_orders', async () => {
+    const result = await invoke(summaryPath, {
+      db: fakeDb({
+        rows: [
+          { id: 'o1', status: 'paid', amount_paise: 49900 },
+          { id: 'o2', status: 'succeeded', amount_paise: 10000 },
+          { id: 'o3', status: 'refunded', amount_paise: 49900 },
+          { id: 'o4', status: 'pending', amount_paise: 99900 },
+          { id: 'o5', status: 'refund_review', amount_paise: 25000 },
+          { id: 'o6', status: 'failed', amount_paise: 30000 },
+        ],
+      }),
+    });
+
+    expect(result.out.status).toBe(200);
+    expect(result.out.body.ok).toBe(true);
+    expect(result.out.body.grossPaise).toBe(59900);
+    expect(result.out.body.refundedPaise).toBe(49900);
+    expect(result.out.body.paidOrders).toBe(2);
+    expect(result.out.body.refundedOrders).toBe(1);
+    expect(result.out.body.refundReviewOrders).toBe(1);
+    expect(result.out.body.pendingOrders).toBe(1);
+    expect(result.out.body.truncated).toBe(false);
+  });
+
+  it('never counts an abandoned checkout as revenue', async () => {
+    const result = await invoke(summaryPath, {
+      db: fakeDb({ rows: [{ id: 'p1', status: 'pending', amount_paise: 100000 }] }),
+    });
+    expect(result.out.body.grossPaise).toBe(0);
+    expect(result.out.body.paidOrders).toBe(0);
+  });
+
+  it('refuses a non-platform account before querying the ledger', async () => {
+    const database = fakeDb();
+    const result = await invoke(summaryPath, {
+      user: { id: 'teacher-1', email: 'teacher@example.test' },
+      db: database,
+    });
+    expect(result.out.status).toBe(403);
+    expect(database.calls.filter((c) => c.table === 'store_orders')).toHaveLength(0);
+  });
+
+  it('says the backend is missing instead of reporting zero sales', async () => {
+    const result = await invoke(summaryPath, { db: null });
+    expect(result.out.status).toBe(503);
+    expect(result.out.body.code).toBe('BACKEND_NOT_CONFIGURED');
+  });
+
+  it('reports a missing migration rather than an empty ledger', async () => {
+    const result = await invoke(summaryPath, {
+      db: fakeDb({ failTables: { store_orders: 'relation "public.store_orders" does not exist' } }),
+    });
+    expect(result.out.status).toBe(503);
+    expect(result.out.body.code).toBe('MIGRATION_MISSING');
+  });
+});

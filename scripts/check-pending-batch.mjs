@@ -145,16 +145,27 @@ try {
   );
   console.log(`   base schema: ${tables[0].n} tables`);
 
-  // B. the checks must be dark before the batch — otherwise they prove nothing.
+  // B. Every check must be in the state its own row declares BEFORE the batch.
+  // A pending check that already passes proves nothing; a precondition (a
+  // migration applied long ago and folded into dashboard_setup.sql) is supposed
+  // to pass and says so with `expects = 'OK'`. Comparing each row against its
+  // own expectation is what keeps the guard honest without deleting the
+  // precondition assertion.
   const before = await statuses(db);
-  const wrongBefore = before.filter((row) => row.status !== 'MISSING');
+  const pendingBefore = before.filter((row) => row.expects === 'MISSING');
+  const wrongBefore = before.filter((row) => row.status !== row.expects);
   if (wrongBefore.length) {
     fail(
-      `these checks already passed before the batch, so they cannot prove it worked: ` +
-        wrongBefore.map((r) => r.migration).join(', '),
+      `these checks were not in their expected state before the batch, so they prove nothing: ` +
+        wrongBefore.map((r) => `${r.migration} (expected ${r.expects}, got ${r.status})`).join(', '),
     );
   } else {
-    console.log(`✅ all ${before.length} checks report MISSING before the batch`);
+    console.log(
+      `✅ all ${pendingBefore.length} pending checks report MISSING before the batch` +
+        (before.length > pendingBefore.length
+          ? ` (plus ${before.length - pendingBefore.length} precondition check(s) already OK)`
+          : ''),
+    );
   }
 
   // The paste is a COPY of the migration files, so it can silently drift when

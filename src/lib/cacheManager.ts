@@ -233,7 +233,9 @@ export class CacheManager {
   // ========================================================================
 
   private generateVersion(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    // `substr` is deprecated and its length argument counts from the start;
+    // `slice` is the same call with the semantics everyone actually means.
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
   }
 
   private estimateSize(data: any): number {
@@ -312,5 +314,5 @@ export class CacheManager {
 // ============================================================================
 
 export const questionsCache = new CacheManager(STORES.QUESTIONS, 24 * 60 * 60 * 1000); // 24 hours
-export const testsCache = new CacheManager(STORES.TESTS, 12 * 60 * 60 * 1000); // 7 days
+export const testsCache = new CacheManager(STORES.TESTS, 12 * 60 * 60 * 1000); // 12 hours (the comment said 7 days, the TTL never was)
 export const userProgressCache = new CacheManager(STORES.PROGRESS, 7 * 24 * 60 * 60 * 1000);

@@ -172,6 +172,58 @@ export async function fetchPlatformCommerceOrders(
   };
 }
 
+/**
+ * Authoritative book-store totals for the Earnings tab.
+ *
+ * Returns the same shape the server aggregates from `store_orders`, so the tab
+ * can stop treating a browser's local order log as the record. `unavailable`
+ * responses (no backend on a local install) are surfaced as `ok: false` and the
+ * caller keeps showing the local view with its own label.
+ */
+export async function fetchPlatformCommerceSummary(
+  profile?: Record<string, unknown> | null,
+): Promise<
+  CommerceResult<{
+    grossPaise: number;
+    refundedPaise: number;
+    paidOrders: number;
+    refundedOrders: number;
+    refundReviewOrders: number;
+    pendingOrders: number;
+    truncated: boolean;
+    generatedAt: string;
+  }>
+> {
+  const result = await request<{
+    grossPaise?: unknown;
+    refundedPaise?: unknown;
+    paidOrders?: unknown;
+    refundedOrders?: unknown;
+    refundReviewOrders?: unknown;
+    pendingOrders?: unknown;
+    truncated?: unknown;
+    generatedAt?: unknown;
+  }>('/api/platform-admin/commerce/summary', { profile });
+  if (!result.ok || !result.data) return { ok: false, code: result.code, message: result.message };
+  const count = (value: unknown) => {
+    const n = Number(value);
+    return Number.isFinite(n) && n > 0 ? Math.floor(n) : 0;
+  };
+  return {
+    ok: true,
+    data: {
+      grossPaise: count(result.data.grossPaise),
+      refundedPaise: count(result.data.refundedPaise),
+      paidOrders: count(result.data.paidOrders),
+      refundedOrders: count(result.data.refundedOrders),
+      refundReviewOrders: count(result.data.refundReviewOrders),
+      pendingOrders: count(result.data.pendingOrders),
+      truncated: result.data.truncated === true,
+      generatedAt: text(result.data.generatedAt),
+    },
+  };
+}
+
 export async function fetchPlatformCommercePayouts(
   offset: number,
   profile?: Record<string, unknown> | null,
