@@ -106,6 +106,7 @@ import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
 import { checkAndConsumeAiQuota } from '../services/monetizationService';
 import { healBrokenImage } from '../services/uploadService';
 import { saveAiChatArchive, saveChatMessageBuckets } from '../lib/localChatStorage';
+import { newestFirstVariants, writeWithinBudget } from '../lib/quotaSafeStorage';
 import { applyReadPositions, applyUnreadCounts, channelsNeedingUnreadCount } from '../lib/chatUnread';
 import { countUnreadSince, fetchMyChannelReads, saveChannelRead } from '../services/chatReadService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
@@ -1078,11 +1079,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  /**
+   * Persist one bucket.
+   *
+   * A quota failure is reported ONCE per key instead of being swallowed: the old
+   * silent catch meant "nothing from here on is saved" and no way to notice. The
+   * big growing buckets go through `writeWithinBudget` instead (see the
+   * questions / testAttempts effects), so this is the last line of defence.
+   */
+  /** Keys already reported as unsaveable, so a full browser logs once, not per render. */
+  const quotaWarnedRef = React.useRef<Set<string>>(new Set());
+
   const saveLocal = (key: string, data: unknown) => {
     try {
       localStorage.setItem(`sc_${key}`, JSON.stringify(data));
-    } catch {
-      // Fail silently without exposing data to console
+    } catch (err) {
+      if (!quotaWarnedRef.current.has(key)) {
+        quotaWarnedRef.current.add(key);
+        logger.warn(
+          `[storage] could not save "${key}" — this browser's storage is full:`,
+          (err as Error)?.message || err,
+        );
+      }
     }
   };
 
@@ -2893,20 +2911,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return;
     }
+    // A bank can be thousands of rows; the browser refuses the whole write long
+    // before it refuses the syllabus. Keep as much as fits, newest first, and say
+    // so — the alternative was a thrown error nobody saw, followed by every other
+    // bucket on this origin silently failing too.
+    const persistQuestions = (key: string, list: Question[]) => {
+      const result = writeWithinBudget(
+        (json) => localStorage.setItem(`sc_${key}`, json),
+        newestFirstVariants(list, [1500, 500, 150]),
+      );
+      if (result.trimmed) {
+        logger.warn(`[storage] question cache trimmed to "${result.written ?? 'nothing'}" to fit this browser`);
+      }
+    };
     if (isDemoUser(currentUser)) {
-      saveLocal('questions', questions);
+      persistQuestions('questions', questions);
     } else {
-      saveLocal(`questions_${currentUser.id}`, questions);
+      persistQuestions(`questions_${currentUser.id}`, questions);
     }
   }, [questions, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    // Every attempt carries a response per question, so this bucket is the other
+    // one that can fill the origin on its own. Newest attempts are the ones the
+    // dashboard, streak and results screens actually read; a cloud project still
+    // has all of them server-side.
+    const persistAttempts = (key: string, list: TestAttempt[]) => {
+      const result = writeWithinBudget(
+        (json) => localStorage.setItem(`sc_${key}`, json),
+        newestFirstVariants(list, [60, 25, 10]),
+      );
+      if (result.trimmed) {
+        logger.warn(`[storage] attempt history trimmed to "${result.written ?? 'nothing'}" to fit this browser`);
+      }
+    };
     if (isDemoUser(currentUser)) {
-      saveLocal('testAttempts', testAttempts);
+      persistAttempts('testAttempts', testAttempts);
     } else {
-      saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
+      persistAttempts(`testAttempts_${currentUser.id}`, testAttempts);
     }
-  }, [testAttempts, currentUser.id, accountDataReady]);
+  }, [testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {

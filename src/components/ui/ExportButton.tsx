@@ -72,13 +72,23 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
           ? Math.round(testAttempts.reduce((s, a) => s + a.accuracy, 0) / testAttempts.length)
           : 0;
         const bestPercentile = testAttempts.reduce((m, a) => Math.max(m, a.percentile || 0), 0);
+        // `testAttempts` arrives NEWEST first (AppContext sorts by
+        // `completedAt` descending and prepends each new attempt), so `[0]` is
+        // the latest paper, not the first one. Reading the ends in that order
+        // inverted the sign: a student who went 100 → 150 was exported as
+        // "−50%" growth. Sort a chronological copy, then compare first → last.
+        const chronological = [...testAttempts].sort((a, b) =>
+          String(a.completedAt || '').localeCompare(String(b.completedAt || '')),
+        );
+        const firstAttempt = chronological[0];
+        const lastAttempt = chronological[chronological.length - 1];
         const growth =
-          testAttempts.length >= 2
-            ? Math.round(
-                ((testAttempts[testAttempts.length - 1].score - testAttempts[0].score) /
-                  Math.max(1, testAttempts[0].score)) *
-                  100
-              )
+          chronological.length >= 2
+            ? firstAttempt.score > 0
+              ? Math.round(((lastAttempt.score - firstAttempt.score) / firstAttempt.score) * 100)
+              : lastAttempt.score > 0
+                ? 100
+                : 0
             : 0;
 
         // Subject mastery from real subjectScores

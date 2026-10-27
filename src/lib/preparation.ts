@@ -123,7 +123,11 @@ export function questionStats(
       latest.set(id, { correct, at });
   };
   for (const e of events) put(e.questionId, e.correct, e.at);
-  for (const a of attempts)
+  for (const a of attempts) {
+    // A row with no parseable `completedAt` cannot be ordered: `at > undefined`
+    // is always false, so one untimed attempt would win nothing and, worse, the
+    // question would keep whatever verdict it already had.
+    if (activityDay(a.completedAt) === "") continue;
     for (const [id, r] of Object.entries(a.questionResponses || {})) {
       if (
         typeof r.isCorrect === "boolean" &&
@@ -133,6 +137,7 @@ export function questionStats(
       )
         put(id, r.isCorrect, a.completedAt);
     }
+  }
   const correct = [...latest.values()].filter((v) => v.correct).length;
   return {
     total: ids.size,

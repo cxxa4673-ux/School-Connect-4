@@ -23,7 +23,6 @@ import {
   ownedItemIds,
   revokedItemIds,
   isExpiredPending,
-  loadAllOrders,
   loadOrders,
   loadReviews,
   reviewsForItem,
@@ -300,12 +299,16 @@ export const BookStore: React.FC = () => {
    */
   const syncAfterVerified = async (orderId: string, paymentId?: string): Promise<boolean> => {
     try {
+      const uid = currentUser?.id || 'guest';
       const fresh = await fetchOrders();
-      if (fresh.length > 0) {
-        setOrders(fresh);
-        saveOrders(currentUser?.id || 'guest', fresh, { cloud: false });
-        const owned = entitledItemIds(fresh);
-        updateUserProfile({ purchasedItems: ownedItemIds(currentUser?.purchasedItems, fresh) });
+      // The feed is RLS-scoped, which for a teacher/seller viewer can include
+      // rows for THEIR items; only this buyer's copies may land in this buyer's
+      // state (and in `ownedItemIds`, which decides what the shelf shows).
+      const mine = fresh.filter((order) => order.buyerId === uid);
+      if (mine.length > 0) {
+        setOrders(mine);
+        saveOrders(uid, mine, { cloud: false });
+        updateUserProfile({ purchasedItems: ownedItemIds(currentUser?.purchasedItems, mine) });
         return true;
       }
     } catch {
@@ -313,7 +316,16 @@ export const BookStore: React.FC = () => {
     }
     // Local fallback: order state me ho ya device log me (checkout ke waqt
     // commit ho chuka hota hai) — dono me se jahan mile wahan 'paid' mark karo.
-    const known = orders.some((o) => o.id === orderId) ? orders : loadAllOrders();
+    //
+    // `loadOrders(uid)`, never `loadAllOrders()`: the device log holds every
+    // buyer who ever used this browser, and copying it into `orders` did two
+    // things — the buyer's "My orders"/refund panel listed other students'
+    // purchases, and `revokedItemIds()` ran over their rows too, so another
+    // buyer's refund could take THIS buyer's book away. An order can only be
+    // created while signed in (`handleGet` returns without `currentUser.id`), so
+    // every row this buyer owns is already scoped by id.
+    const uid = currentUser?.id || 'guest';
+    const known = orders.some((o) => o.id === orderId) ? orders : loadOrders(uid);
     const next = updateOrderStatus(known, orderId, 'paid', new Date().toISOString(), {
       gatewayPaymentId: paymentId,
     });
