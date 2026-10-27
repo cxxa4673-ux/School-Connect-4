@@ -41,6 +41,9 @@ const SUPABASE_SHIM = `
 CREATE ROLE anon;
 CREATE ROLE authenticated;
 CREATE ROLE service_role;
+-- Supabase's service key bypasses RLS entirely; without this the harness returns
+-- ZERO rows for a service-role read and looks like a policy bug.
+ALTER ROLE service_role BYPASSRLS;
 CREATE ROLE supabase_admin;
 CREATE SCHEMA auth;
 CREATE SCHEMA storage;
@@ -76,6 +79,15 @@ await db.exec(SUPABASE_SHIM);
 await db.exec(`ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT ALL ON TABLES TO anon, authenticated;`);
 await db.exec(read('supabase/dashboard_setup.sql'));
 
+// Supabase's `service_role` is the server key: it holds broad table privileges
+// (and BYPASSRLS) in a real project. Without modelling that, `SET ROLE
+// service_role` dies on "permission denied for table tests" before the function
+// under test is ever reached — the harness would be measuring its own shim.
+await db.exec(`
+  GRANT ALL ON ALL TABLES IN SCHEMA public TO service_role;
+  GRANT ALL ON ALL SEQUENCES IN SCHEMA public TO service_role;
+`);
+
 await db.exec(`SET request.jwt.claims = '{"role":"service_role"}';`);
 await db.exec(`
 INSERT INTO auth.users (id, email) VALUES
@@ -102,8 +114,14 @@ const as = (uid) => db.exec(
   `RESET ROLE; SET ROLE authenticated; SET request.jwt.claim.sub = '${uid}';
    SET request.jwt.claim.role = 'authenticated'; SET request.jwt.claims = '{"role":"authenticated"}';`
 );
+// Models what CURRENT PostgREST does for a service-role request: it switches the
+// database role and publishes the claims as ONE json (the per-claim
+// `request.jwt.claim.role` GUC is an older form that newer versions no longer
+// set). Proving the function works this way is the point — checking only the
+// old GUC would pass here and still 503 on a real project.
 const asService = () => db.exec(
-  `RESET ROLE; SET request.jwt.claim.sub = ''; SET request.jwt.claim.role = 'service_role';
+  `RESET ROLE; SET ROLE service_role;
+   SET request.jwt.claim.sub = ''; SET request.jwt.claim.role = '';
    SET request.jwt.claims = '{"role":"service_role"}';`
 );
 

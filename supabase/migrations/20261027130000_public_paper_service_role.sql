@@ -78,10 +78,21 @@ DECLARE
   caller_institution text;
   is_staff boolean;
   -- The server's own client (see server.ts `/api/tests/:testId/start`). It
-  -- carries no end-user identity, and PostgREST sets this claim from the key it
-  -- verified — a browser cannot forge it.
+  -- carries no end-user identity, and PostgREST derives every signal below from
+  -- the key it verified — a browser cannot forge any of them.
+  --
+  -- All three forms are checked because PostgREST has shipped more than one:
+  -- older versions set a `request.jwt.claim.<name>` GUC per claim, newer ones set
+  -- only the `request.jwt.claims` JSON, and every version issues `SET LOCAL ROLE
+  -- service_role`. Depending on just the first would have looked fixed in a
+  -- harness and stayed broken on a current Supabase project.
   is_server boolean :=
-    coalesce(current_setting('request.jwt.claim.role', true), '') = 'service_role';
+    coalesce(current_setting('request.jwt.claim.role', true), '') = 'service_role'
+    OR coalesce(current_setting('role', true), '') = 'service_role'
+    OR coalesce(
+         (nullif(current_setting('request.jwt.claims', true), '')::jsonb) ->> 'role',
+         ''
+       ) = 'service_role';
 BEGIN
   IF (caller_id IS NULL OR caller_id = '') AND NOT is_server THEN
     RAISE EXCEPTION 'not_signed_in' USING ERRCODE = '42501';
