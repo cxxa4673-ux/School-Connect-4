@@ -227,12 +227,17 @@ export const ConnectAIAssistant: React.FC = () => {
   // archives the old conversation into History and starts an empty one, so
   // there is nothing left to leak back in.
   const startNewTopic = () => {
+    const hadTurns = aiMessages.length > 1; // more than the greeting
     startNewAiChat();
     setIsFullChatView(false); // back to the hub with a fresh greeting
     setInputMessage('');
     setAttachedImage(null);
     setSearchQuery('');
     setIsSearchOpen(false);
+    // Say it out loud: the reset is otherwise invisible (same greeting, same
+    // panel), which is exactly why a fresh chat kept being reported as "the old
+    // session again".
+    if (hadTurns) setNotice('New chat started — the old conversation is saved in History.');
   };
 
   /**
@@ -302,6 +307,18 @@ export const ConnectAIAssistant: React.FC = () => {
   // moved anything earlier into `aiChatHistory`, so there is no separate cut
   // point to track here any more.
   const visibleMessages = aiMessages;
+
+  /**
+   * Real turns, i.e. everything except the rebuilt-every-open greeting.
+   *
+   * `visibleMessages` is NEVER empty — it always carries the greeting — so every
+   * "is there a conversation?" test written against it was silently always true:
+   * a brand-new chat still announced "Continue this chat" under the History
+   * card with the greeting listed as a message, and "Start Chat" never took its
+   * empty-thread branch. That is why a fresh chat still *looked* like the old
+   * session it had just replaced.
+   */
+  const conversationTurns = visibleMessages.slice(1);
 
   // Auto-switch to full chat view when a reply is being generated or this topic
   // already has an exchange (a user message beyond the initial greeting).
@@ -1388,7 +1405,7 @@ export const ConnectAIAssistant: React.FC = () => {
                                   currentUser?.subject ? ` in ${currentUser.subject}` : ''
                                 }?`
                               : `Hello Mentor! I am preparing for ${currentExam}. Guide me with today's high-yield study plan.`;
-                        if (visibleMessages.length === 0) {
+                        if (conversationTurns.length === 0) {
                           setIsFullChatView(true);
                           handleSendMessage(opener);
                         } else {
@@ -2109,7 +2126,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         </h3>
                       </div>
 
-                      {visibleMessages.length > 0 && (
+                      {conversationTurns.length > 0 && (
                         <Button variant="ghost" onClick={() => setIsFullChatView(true)}>
                           <span>View All</span>
                           <span className="text-sm">→</span>
@@ -2119,16 +2136,16 @@ export const ConnectAIAssistant: React.FC = () => {
 
                     {/* Chat History Container Card */}
                     <div className="bg-[var(--ai-surface)] rounded-2xl p-5 border border-[var(--ai-line)] shadow-sm text-center">
-                      {visibleMessages.length > 0 || aiChatHistory.length > 0 ? (
+                      {conversationTurns.length > 0 || aiChatHistory.length > 0 ? (
                         <div className="space-y-3 text-left">
-                          {visibleMessages.length > 0 && (
+                          {conversationTurns.length > 0 && (
                             <div className="space-y-2">
                               {aiChatHistory.length > 0 && (
                                 <p className="text-xs font-bold uppercase tracking-wide text-[var(--ai-brand)]">
                                   Continue this chat
                                 </p>
                               )}
-                              {visibleMessages.slice(-3).map((msg) => (
+                              {conversationTurns.slice(-3).map((msg) => (
                                 <div
                                   key={msg.id}
                                   {...clickableProps(() => setIsFullChatView(true), 'Open the full chat')}

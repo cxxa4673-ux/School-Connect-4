@@ -629,11 +629,20 @@ export function removeFromCommunityKeyPool(apiKey: string): void {
 /**
  * Get a random active community key (not in cooldown, daily limit not reached).
  * Returns undefined if no key is available.
+ *
+ * `excludeContributorId` keeps a user from being handed back their OWN key as a
+ * "community" key. That was a real mislabel: a user who shared their key also
+ * had their own key served from the pool, so the panel said "community" while
+ * their own key was answering — and the shared pool's daily counter was spent
+ * instead of their personal 200/day allowance.
  */
-export function getRandomCommunityKey(): CommunityKeyEntry | undefined {
+export function getRandomCommunityKey(excludeContributorId?: string): CommunityKeyEntry | undefined {
   const pool = getCommunityKeyPool();
   const active = pool.filter(
-    (e) => e.status === 'active' && e.dailyUsed < e.dailyLimit,
+    (e) =>
+      e.status === 'active' &&
+      e.dailyUsed < e.dailyLimit &&
+      !(excludeContributorId && e.contributorId === excludeContributorId),
   );
   if (active.length === 0) return undefined;
   // Pick a random key to distribute load across contributors
@@ -707,8 +716,12 @@ export function getCommunityKey(): string | undefined {
  * Check and consume AI Quota with Priority-Based BYOK Key Selection.
  *
  * Priority order (first available wins):
- *   1. Community pool key (random available key with daily capacity)
- *   2. User's own BYOK key (daily limit: 200)
+ *   1. User's own BYOK key (daily limit: 200) — the key the user typed in is
+ *      always the one that answers. Community first meant a student who had
+ *      just added their own key was told "community" and had someone else's
+ *      pool spent instead of their own key.
+ *   2. Community pool key (random available key with daily capacity, never the
+ *      caller's own contribution)
  *   3. Campus/School key (LAST priority, daily limit: 300)
  *   4. Platform paid plan quota limits (daily + monthly caps)
  *   5. AI Booster Credits (₹29 for +100 runs)
@@ -747,9 +760,45 @@ export function checkAndConsumeAiQuota(
   const isJuniorStudent = user.role === 'student' && bandForClass(user.standardClass) === 'junior';
   const canUseOwnKey = !isJuniorStudent || eff.schoolActiveAndLicensed;
 
-  // ── Priority 1: Community pool key ──────────────────────────────
+  // ── Priority 1: User's own BYOK key (Class 9+ students & teachers only) ──
+  // User's own key has a daily limit of 200 requests.
+  // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
+  if (canUseOwnKey && userKey && userKey.length >= 12) {
+    const USER_KEY_DAILY_LIMIT = 200;
+    const dU = sub.byokDailyUsage[kind] || 0;
+    const mU = sub.byokMonthlyUsage[kind] || 0;
+    // Check if user's own key daily limit is reached
+    const totalDailyUsed =
+      (sub.byokDailyUsage.aiChat || 0) +
+      (sub.byokDailyUsage.aiTools || 0) +
+      (sub.byokDailyUsage.aiPhoto || 0) +
+      (sub.byokDailyUsage.aiVoice || 0);
+    if (totalDailyUsed < USER_KEY_DAILY_LIMIT) {
+      if (consume) {
+        sub.byokDailyUsage[kind] = dU + 1;
+        sub.byokMonthlyUsage[kind] = mU + 1;
+        saveUserSubscription(sub);
+      }
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: userKey,
+        byokSource: 'user',
+        dailyUsed: dU + (consume ? 1 : 0),
+        dailyLimit: USER_KEY_DAILY_LIMIT,
+        monthlyUsed: mU + (consume ? 1 : 0),
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+    // User's own key limit reached → try community pool or campus key
+  }
+
+  // ── Priority 2: Community pool key ──────────────────────────────
   // Available to ALL users — community keys are shared and free.
-  const communityEntry = getRandomCommunityKey();
+  // Never hand a user their own shared key back as "community": that is
+  // still their key, and it must spend their personal allowance.
+  const communityEntry = getRandomCommunityKey(user.id);
   if (communityEntry) {
     if (communityEntry.dailyUsed < communityEntry.dailyLimit) {
       if (consume) {
@@ -784,40 +833,6 @@ export function checkAndConsumeAiQuota(
         };
       }
     }
-  }
-
-  // ── Priority 2: User's own BYOK key (Class 9+ students & teachers only) ──
-  // User's own key has a daily limit of 200 requests.
-  // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
-  if (canUseOwnKey && userKey && userKey.length >= 12) {
-    const USER_KEY_DAILY_LIMIT = 200;
-    const dU = sub.byokDailyUsage[kind] || 0;
-    const mU = sub.byokMonthlyUsage[kind] || 0;
-    // Check if user's own key daily limit is reached
-    const totalDailyUsed =
-      (sub.byokDailyUsage.aiChat || 0) +
-      (sub.byokDailyUsage.aiTools || 0) +
-      (sub.byokDailyUsage.aiPhoto || 0) +
-      (sub.byokDailyUsage.aiVoice || 0);
-    if (totalDailyUsed < USER_KEY_DAILY_LIMIT) {
-      if (consume) {
-        sub.byokDailyUsage[kind] = dU + 1;
-        sub.byokMonthlyUsage[kind] = mU + 1;
-        saveUserSubscription(sub);
-      }
-      return {
-        allowed: true,
-        usingByok: true,
-        byokKey: userKey,
-        byokSource: 'user',
-        dailyUsed: dU + (consume ? 1 : 0),
-        dailyLimit: USER_KEY_DAILY_LIMIT,
-        monthlyUsed: mU + (consume ? 1 : 0),
-        monthlyLimit: 99999,
-        boosterRemaining: sub.aiBoosterCredits || 0,
-      };
-    }
-    // User's own key limit reached → try community pool or campus key
   }
 
   // ── Priority 3: Campus/School key (LAST BYOK priority) ─────────

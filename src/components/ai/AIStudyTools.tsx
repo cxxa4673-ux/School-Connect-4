@@ -66,6 +66,7 @@ import {
   checkAndConsumeAiQuota,
 } from '../../services/monetizationService';
 import { createDefaultUserSubscription } from '../../lib/monetization';
+import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -500,7 +501,31 @@ export const AIStudyTools: React.FC = () => {
   const [autoSavedCount, setAutoSavedCount] = useState<number | null>(null);
   const [autoSavedDeck, setAutoSavedDeck] = useState<string | null>(null);
 
+  /**
+   * WHICH KEY IS ANSWERING? (same badge as the AI chat)
+   *
+   * These ten tools spend the `aiTools` allowance and can be answered by the
+   * student's own key, a community key, the campus key or the platform key —
+   * `checkAndConsumeAiQuota()` decides, and this page used to throw that away.
+   * A student who had just added their own key could not tell whether it was
+   * being used, and the panel had the same blind spot.
+   */
+  const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
+  const quotaUser = currentUser ?? { id: userId || '', role: 'student' as const };
+  const refreshKeyBadge = () => {
+    // Peek only — showing the source must never spend a tool run.
+    setKeyBadge(describeAiKeySource(checkAndConsumeAiQuota(quotaUser, 'aiTools', institution ?? null, false)));
+  };
+
   const tool = studyToolMeta(toolId);
+
+  // Keep the badge honest when the account, its saved key or the campus key
+  // changes (all of those are read fresh by the quota engine).
+  useEffect(() => {
+    refreshKeyBadge();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- reads live storage
+  }, [userId, currentUser?.id, institution?.id]);
+
 
   useEffect(() => {
     inFlightRef.current?.abort();
@@ -667,6 +692,8 @@ export const AIStudyTools: React.FC = () => {
        * only after an answer arrives, so a failed run costs nothing.
        */
       const quota = checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, false);
+      // The source that will answer THIS run, not a guess from stored keys.
+      setKeyBadge(describeAiKeySource(quota));
       if (!quota.allowed) {
         setError(
           quota.reason ||
@@ -688,7 +715,13 @@ export const AIStudyTools: React.FC = () => {
       // retention) and it counted against the quota (the call above only
       // CHECKED the quota; charging it is what makes the daily cap real).
       resultAtRef.current = new Date().toISOString();
-      checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true);
+      // Re-read after charging: the engine may fall through to the next
+      // source once this one's counter is spent.
+      setKeyBadge(
+        describeAiKeySource(
+          checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true),
+        ),
+      );
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
@@ -909,6 +942,18 @@ export const AIStudyTools: React.FC = () => {
             {subjects.length > 0 && (
               <span className="rounded-full bg-slate-900/70 border border-slate-700 px-2.5 py-1 text-slate-400">
                 {subjects.length} subjects on file
+              </span>
+            )}
+            {keyBadge && (
+              <span
+                data-ai-key-source={keyBadge.source}
+                title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.title}`}
+                aria-label={`AI key in use: ${keyBadge.label}, ${keyBadge.detail}`}
+                className="inline-flex items-center gap-1 rounded-full border border-slate-600 bg-slate-900/70 px-2.5 py-1 text-xs text-slate-200"
+              >
+                <KeyRound className="w-3 h-3" aria-hidden="true" />
+                <span className="font-semibold">{keyBadge.label}</span>
+                <span className="text-slate-400">· {keyBadge.detail}</span>
               </span>
             )}
           </div>
