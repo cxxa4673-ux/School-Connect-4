@@ -63,6 +63,6 @@ if (!process.env.SUPABASE_SERVICE_ROLE_KEY) {
     "INFO: server service-role variable is present (its validity and deployed API are not verified by this check).",
   );
 console.log(
-  "Next: run supabase/verify_preparation.sql, then the two-account browser checklist in docs/PRODUCTION_PREPARATION_CHECKLIST.md.",
+  "Next: run the two-account browser checklist in docs/PRODUCTION_PREPARATION_CHECKLIST.md (the one-off verify_preparation.sql paste is retired; its checks live in supabase/migrations).",
 );
 process.exitCode = failed ? 1 : 0;

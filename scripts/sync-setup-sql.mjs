@@ -2,13 +2,14 @@
 /**
  * sync-setup-sql.mjs — keep the SETUP SQL copies honest (FIX 2026-09-19/S-5).
  *
- * `public/dashboard_setup.sql` and `public/setup_part1..4.sql` are what the
- * in-app setup page (/setup.html) actually hands to the user, but they were
- * hand-copied from `supabase/dashboard_setup.sql` and had drifted (the public
- * copies were missing the whole 015b→022 hardening round while the canonical
- * file moved on). Two sources of truth with no tool = drift guaranteed.
+ * `setup_part1..4.sql` are what the in-app setup page (/setup.html) hands to
+ * the user, but they were hand-copied from `supabase/dashboard_setup.sql` and
+ * had drifted (the copies were missing the whole 015b→022 hardening round while
+ * the canonical file moved on). Two sources of truth with no tool = drift
+ * guaranteed. The full `dashboard_setup.sql` is served from the canonical file
+ * itself — there is NO second copy any more.
  *
- * This script REGENERATES all five public files from the canonical one, and
+ * This script REGENERATES the four split parts from the canonical one, and
  * `--check` verifies they are in sync (used by `npm run check:setup-sql`).
  *
  * Part boundaries follow the shipped layout: the parts split BEFORE the FILEs
@@ -87,8 +88,11 @@ for (let p = 0; p < 4; p++) {
   parts.push(lines.slice(from, to).join('\n').trimEnd() + '\n');
 }
 
+// `dashboard_setup.sql` is the ONE canonical source of truth. An exact copy
+// used to live in supabase/setup/ as well (497 KB of pure duplication); the
+// setup page now serves the canonical file directly (see server.ts). Only the
+// four split parts are generated here.
 const expected = {
-  'dashboard_setup.sql': src,
   'setup_part1.sql': partHeader(1) + parts[0],
   'setup_part2.sql': partHeader(2) + parts[1],
   'setup_part3.sql': partHeader(3) + parts[2],

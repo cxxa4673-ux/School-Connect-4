@@ -359,7 +359,7 @@ export function bankToRows(bank: QuestionBank, installedBy: string | null): { te
     difficulty: q.difficulty,
     tags: q.tags || [],
     // Dated NEET-UG/AIPMT papers (catalog-style sitting labels) are guarded by a DB
-    // trigger that requires a real author profile (supabase/NEET_PYQ_ONE_SHOT.sql), so
+    // trigger that requires a real author profile (require_dated_neet_pyq_details(), now shipped in migration 20261027143010), so
     // those rows are attributed to the installing staff account like the tests are.
     author_id: isDatedNeetPaperLabel(q.examType, q.shiftOrSet) ? installedBy : null,
     platform_owned: true,
@@ -427,6 +427,28 @@ export async function installBank(
   installedBy: string | null
 ): Promise<{ tests: number; questions: number }> {
   const { tests, questions } = bankToRows(bank, installedBy);
+
+  // PREFLIGHT (audit 2026-10-27): a lazy JSON import that resolves to an empty
+  // question list used to leave 149 published `tests` shells behind — the test
+  // rows were written first and the question chunks either failed or were
+  // empty. Those empty papers then reached students as 0-question CBTs.
+  // Nothing is written until we know the bank is complete.
+  if (!bank.questions || bank.questions.length === 0) {
+    throw new Error('Question bank is empty — nothing was installed. Rebuild the bank bundle before installing.');
+  }
+  if (!tests.length) {
+    throw new Error('Question bank has no papers — nothing was installed.');
+  }
+  const emptyPapers = tests.filter(
+    (t) => !Array.isArray(t.questions) || t.questions.length === 0,
+  );
+  if (emptyPapers.length) {
+    const preview = emptyPapers.slice(0, 3).map((t) => t.id).join(', ');
+    throw new Error(
+      `${emptyPapers.length} paper(s) resolved to zero questions (${preview}${emptyPapers.length > 3 ? ', …' : ''}). ` +
+        'Nothing was installed — fix the bank bundle before retrying.',
+    );
+  }
 
   for (let i = 0; i < tests.length; i += INSTALL_TEST_CHUNK) {
     const chunk = tests.slice(i, i + INSTALL_TEST_CHUNK) as unknown as Record<string, unknown>[];

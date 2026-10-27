@@ -108,3 +108,30 @@ npm run test:user-roles-db  # dashboard user-roles view
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
 Aaj ka baseline: **32 tables · 526 columns · 106 policies · 17 triggers · 26 functions.**
+
+---
+
+## Retired one-off paste files (2026-10-27 cleanup)
+
+Ye files `supabase/` ke root se hata di gayi hain. Inka kaam ab **migrations**
+ya `dashboard_setup.sql` karta hai — kisi ko alag se paste karne ki zaroorat
+nahi. Purane docs me inke naam historical references ke taur par mil sakte hain:
+
+| Removed file | Ab kahan hai |
+|---|---|
+| `APPLY_CALLS_NOW.sql` | `025_voice_calls.sql` + `dashboard_setup.sql` |
+| `APPLY_CHAT_SYNC_FIX_NOW.sql` | `021` / `024` / `030` + `dashboard_setup.sql` |
+| `APPLY_STORE_NOW.sql` | `035_book_store.sql` … `041` |
+| `run-cbt-studio.sql` | `20261020110000_cbt_audience.sql` |
+| `run-teacher-classroom.sql` | `20261018090000` / `20261020090000` |
+| `verify_preparation.sql` | `20260920090000` … `20260923090000` (checks ab `npm run check:preparation` me) |
+| `audit_seller_identity_spoofing.sql` | `20260930120000` + `scripts/check-store-migrations.mjs` |
+| `setup/dashboard_setup.sql` (497 KB duplicate) | canonical `supabase/dashboard_setup.sql` — setup page ab yahi serve karta hai (`server.ts`) |
+| `setup/reset_public.sql` (duplicate) | canonical `supabase/reset_public.sql` |
+
+**Jo files jaan-boojhkar rakhi gayi hain** (ye "faltu" nahi hain, inhe scripts
+actually padhte/chalate hain):
+
+- `DELETE_DEMO_DATA.sql` — `npm run check:demo-purge` isko PGlite par do baar chalata hai.
+- `NEET_PYQ_ONE_SHOT.sql` — `src/lib/__tests__/neetPyqSql.test.ts` iske preflight guard ko test karta hai; 23 paper references ka seed yahi hai. (Lekin iska `require_dated_neet_pyq_details()` trigger ab migration `20261027143010` me bhi hai, to fresh install me guard missing nahi rahega.)
+- `RUN_PENDING_MIGRATIONS.sql` / `CHECK_PENDING_MIGRATIONS.sql` — `scripts/check-pending-batch.mjs` in dono ko PGlite par execute karke pending batch ki idempotency prove karta hai.

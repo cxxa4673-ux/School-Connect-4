@@ -19,6 +19,7 @@
  */
 import type { Institution, Test, TestAttempt, UserProfile } from '../types';
 import { attemptsLeft, resolveAudience, type AudienceViewer } from './testAudience';
+import { isRenderablePaper, hasNoPaperContent } from './emptyPaper';
 
 /**
  * Batches this viewer sits in.
@@ -106,6 +107,10 @@ export function createTestAudienceGate(
 
   const canSee = (test: Test): boolean => {
     if (currentUser.role !== 'student') return true;
+    // A published paper with zero questions is a failed bank install, not a
+    // test. Hide it everywhere the gate is used (both lists, structured series
+    // and the dashboard quick-launch cards) — see lib/emptyPaper.ts.
+    if (!isRenderablePaper(test, false)) return false;
     return resolveAudience({
       paper: test,
       viewer,
@@ -149,6 +154,11 @@ export function startRefusalFor(
   test: Test,
 ): string | null {
   if (currentUser.role !== 'student') return null;
+  // Second line of defence behind `canSee`: a stale card or a deep link must not
+  // start a paper that has no questions at all.
+  if (hasNoPaperContent(test) && (test.status ?? 'published') !== 'draft') {
+    return 'This paper has no questions yet. Ask your teacher to publish the full paper, or pick another paper.';
+  }
   // Platform / prep papers carry no school and are not classroom-targeted —
   // exactly the rule the Structured Series catalogue applies.
   if (!test.institutionId) return null;
