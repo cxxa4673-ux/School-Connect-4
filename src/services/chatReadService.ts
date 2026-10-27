@@ -107,7 +107,12 @@ export async function countUnreadSince(
       .eq('channel_id', id);
     if (myUserId) query = query.neq('sender_id', myUserId);
     if (since && Number.isFinite(Date.parse(since))) {
-      query = query.gt('created_at', new Date(since).toISOString());
+      // `chat_messages` has no `created_at` — the send time is `timestamp`
+      // (`src/context/AppContext.tsx` maps it to `sentAtIso`). Asking PostgREST
+      // for the wrong column fails the whole query with `42703`, which this
+      // function reports as "no count", so the exact badge silently never
+      // arrived and a fresh device showed 0 unread.
+      query = query.gt('timestamp', new Date(since).toISOString());
     }
     const { count, error } = await query;
     if (error) return null;
