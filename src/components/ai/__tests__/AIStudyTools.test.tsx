@@ -44,6 +44,7 @@ vi.mock('../../../services/freeaiService', () => ({
 
 import { AIStudyTools } from '../AIStudyTools';
 import { AIStudyTools as AIStudyToolsDesk } from '../AIStudyToolsDesk';
+import { saveUserByokGeminiKey } from '../../../services/monetizationService';
 
 beforeEach(() => {
   runStudyTool.mockReset();
@@ -355,3 +356,42 @@ describe.each([['standard', AIStudyTools], ['desk', AIStudyToolsDesk]] as const)
     expect(JSON.parse(localStorage.getItem('sc_ai_study_history_stu-1')!)).toHaveLength(1);
   });
 });
+
+
+/**
+ * "AI tool me bhi btao ki kon sa key use ho rha hai" (2026-10-27).
+ *
+ * The page spends the `aiTools` allowance and can be answered by the student's
+ * own key, a community key, the campus key or the platform key — and it showed
+ * none of that. Both layouts must carry the same badge the AI chat does.
+ */
+describe.each([['standard', AIStudyTools], ['desk', AIStudyToolsDesk]] as const)(
+  '%s AI Study Tools key badge',
+  (_name, Tools) => {
+    it('names the student’s own key when one is saved', async () => {
+      saveUserByokGeminiKey('stu-1', 'AIzaSyOwnKeyForStudyTools123');
+      render(<Tools />);
+
+      const chip = await waitFor(() => {
+        const el = document.querySelector('[data-ai-key-source]');
+        expect(el).toBeTruthy();
+        return el as HTMLElement;
+      });
+      expect(chip.getAttribute('data-ai-key-source')).toBe('own');
+      expect(chip.textContent).toMatch(/own key/i);
+      // The meter is real, not a claim of "unlimited".
+      expect(chip.getAttribute('title')).not.toMatch(/unlimited/i);
+    });
+
+    it('falls back to the platform key when no key of any kind is saved', async () => {
+      render(<Tools />);
+      const chip = await waitFor(() => {
+        const el = document.querySelector('[data-ai-key-source]');
+        expect(el).toBeTruthy();
+        return el as HTMLElement;
+      });
+      expect(chip.getAttribute('data-ai-key-source')).toBe('platform');
+      expect(chip.textContent).toMatch(/platform/i);
+    });
+  },
+);

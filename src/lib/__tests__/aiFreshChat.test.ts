@@ -88,6 +88,25 @@ describe('AI chat freshness', () => {
     expect(CONTEXT.match(/openAssistantForQuickPrompt\(\)/g) || []).toHaveLength(3);
   });
 
+  it.each([
+    ['mobile', MOBILE],
+    ['desk', DESK],
+  ])('%s never treats the greeting as a conversation', (_name, source) => {
+    // `visibleMessages` always carries the greeting, so the hub used to announce
+    // "Continue this chat" on a brand-new empty thread and Start Chat could
+    // never take its empty-thread branch.
+    expect(source).toContain('const conversationTurns = visibleMessages.slice(1);');
+    expect(source).toMatch(/\{conversationTurns\.length > 0 && \(\s*<div className="space-y-2">/);
+    expect(source).toMatch(/conversationTurns\.slice\(-3\)/);
+    expect(source).toMatch(/if \(conversationTurns\.length === 0\) \{/);
+  });
+
+  it('says so when a new chat actually starts', () => {
+    // An invisible reset is indistinguishable from "nothing happened".
+    expect(MOBILE).toMatch(/New chat started — the old conversation is saved in History/);
+    expect(DESK).toMatch(/New chat started — the old conversation is saved in History/);
+  });
+
   it('closes the panel when its host view stops mounting it', () => {
     // Without this, the open flag survives an unmount on the chat views and the
     // next launcher believes the panel is already open.

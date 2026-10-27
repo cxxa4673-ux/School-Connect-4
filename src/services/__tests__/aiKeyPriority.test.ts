@@ -1,0 +1,103 @@
+/** @vitest-environment jsdom */
+import { beforeEach, describe, expect, it } from 'vitest';
+import {
+  addToCommunityKeyPool,
+  checkAndConsumeAiQuota,
+  getCommunityKeyPool,
+  saveUserByokGeminiKey,
+} from '../monetizationService';
+import { describeAiKeySource } from '../../lib/aiKeySource';
+import type { UserProfile } from '../../types';
+
+/**
+ * "Maine apni key daali, phir bhi community dikha raha hai" (2026-10-27).
+ *
+ * The BYOK picker used to try the community pool FIRST, so a student who had
+ * just saved their own key:
+ *   - was answered by somebody else's key,
+ *   - was told "community" in the panel (the badge reads this result),
+ *   - and never spent their own 200/day allowance at all.
+ *
+ * It was worse when they had shared their key: `getRandomCommunityKey()` could
+ * hand them back their OWN key as a "community" key, spending the shared pool's
+ * counter instead of their personal one.
+ *
+ * The order is now: own key → community (never your own contribution) → campus
+ * → plan allowance → booster.
+ */
+
+const makeStudent = (over: Partial<UserProfile> = {}): UserProfile => ({
+  id: 'stu-priority',
+  name: 'Aarav Sharma',
+  email: 'aarav@student.in',
+  role: 'student',
+  accountType: 'independent',
+  standardClass: 'Class 12',
+  targetExam: 'JEE Main',
+  schoolConnectId: 'SC-STU-1001',
+  avatar: '',
+  createdAt: '2026-01-01T00:00:00.000Z',
+  ...over,
+});
+
+const OTHER_KEY = 'AIzaSySomebodyElsesCommunityKey123';
+const MY_KEY = 'AIzaSyMyOwnPersonalKey987654321';
+
+describe('AI key priority', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('answers with the user’s own key even when a community key is available', () => {
+    addToCommunityKeyPool(OTHER_KEY, 'someone-else', 'Someone Else');
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY);
+
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, true);
+
+    expect(quota.allowed).toBe(true);
+    expect(quota.byokSource).toBe('user');
+    expect(quota.byokKey).toBe(MY_KEY);
+    // …and the badge says "Your own key", which is what the student expected
+    // after pasting it in.
+    expect(describeAiKeySource(quota).source).toBe('own');
+    // The community pool was not touched.
+    expect(getCommunityKeyPool()[0].dailyUsed).toBe(0);
+  });
+
+  it('never hands a user their own shared key back as a community key', () => {
+    const student = makeStudent();
+    // Saved AND shared: the key exists in both places.
+    saveUserByokGeminiKey(student.id, MY_KEY, true);
+    addToCommunityKeyPool(MY_KEY, student.id, student.name);
+
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, true);
+
+    expect(quota.byokSource).toBe('user');
+    expect(quota.byokKey).toBe(MY_KEY);
+    // The shared-pool counter for their own key stayed untouched: their personal
+    // allowance is the honest meter for their own key.
+    const ownPoolEntry = getCommunityKeyPool().find((e) => e.key === MY_KEY)!;
+    expect(ownPoolEntry.dailyUsed).toBe(0);
+  });
+
+  it('falls back to the community pool once the own key’s daily limit is spent', () => {
+    addToCommunityKeyPool(OTHER_KEY, 'someone-else', 'Someone Else');
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY);
+
+    // Burn the personal 200/day allowance across all four AI kinds.
+    const sub = window.localStorage;
+    const key = Object.keys(sub).find((k) => k.includes('subscription') && k.includes(student.id))!;
+    const parsed = JSON.parse(sub.getItem(key) || '{}');
+    const state = parsed.subscription ?? parsed;
+    state.byokDailyUsage = { aiChat: 200, aiTools: 0, aiPhoto: 0, aiVoice: 0 };
+    sub.setItem(key, JSON.stringify(parsed.subscription ? parsed : { subscription: state }));
+
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, false);
+
+    expect(quota.byokSource).toBe('community');
+    expect(quota.byokKey).toBe(OTHER_KEY);
+    expect(describeAiKeySource(quota).source).toBe('community');
+  });
+});

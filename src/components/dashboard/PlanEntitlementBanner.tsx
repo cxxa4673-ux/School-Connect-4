@@ -490,10 +490,10 @@ export const PlanEntitlementBanner: React.FC = () => {
               ? '🔒 Available in Class 9+ — upgrade to Pro Pass for AI Study Tools'
               : aiChatMeter.usingByok
                 ? eff.subscription.byokGeminiKey
-                  ? 'Unlimited (Own Key)'
+                  ? 'Own key · 200/day'
                   : eff.license?.schoolByokGeminiKey
-                    ? 'Unlimited (Campus Key)'
-                    : 'Unlimited (Community Key 🌍)'
+                    ? 'Campus key · 300/day'
+                    : 'Community key · 100/day'
                 : `${aiChatMeter.dailyUsed}/${aiChatMeter.dailyLimit} today (${aiChatMeter.monthlyUsed}/${aiChatMeter.monthlyLimit} mo)`}
           </span>
           <span>
@@ -502,10 +502,10 @@ export const PlanEntitlementBanner: React.FC = () => {
               ? '🔒 Available in Class 9+ — upgrade to Pro Pass for AI Study Tools'
               : aiToolsMeter.usingByok
                 ? eff.subscription.byokGeminiKey
-                  ? 'Unlimited (Own Key)'
+                  ? 'Own key · 200/day'
                   : eff.license?.schoolByokGeminiKey
-                    ? 'Unlimited (Campus Key)'
-                    : 'Unlimited (Community Key 🌍)'
+                    ? 'Campus key · 300/day'
+                    : 'Community key · 100/day'
                 : `${aiToolsMeter.dailyUsed}/${aiToolsMeter.dailyLimit} today (${aiToolsMeter.monthlyUsed}/${aiToolsMeter.monthlyLimit} mo)`}
           </span>
           {eff.subscription.aiBoosterCredits > 0 && (
@@ -608,10 +608,10 @@ export const PlanEntitlementBanner: React.FC = () => {
           <div className="flex flex-wrap items-start justify-between gap-2">
             <div>
               <h4 className="text-xs font-bold uppercase tracking-wider text-cyan-300">
-                🔑 Optional: Connect Your Free Personal AI Studio Key (Unlimited AI)
+                🔑 Optional: Connect Your Free Personal AI Studio Key (200 AI runs/day)
               </h4>
               <p className="mt-1 text-xs text-slate-400">
-                1. Open <b>aistudio.google.com/app/apikey</b> · 2. Click <b>Create Access Key</b> · 3. Paste below to enjoy Unlimited AI Chat &amp; Study Tools even after your daily quota ends!
+                1. Open <b>aistudio.google.com/app/apikey</b> · 2. Click <b>Create Access Key</b> · 3. Paste below to keep using AI Chat &amp; Study Tools on your own key (200 runs/day) after your plan's daily quota ends!
               </p>
             </div>
           </div>
@@ -634,8 +634,8 @@ export const PlanEntitlementBanner: React.FC = () => {
                   true,
                   byokDraft.trim()
                     ? byokShareCommunity
-                      ? 'Your personal AI key is saved and shared with the community! Unlimited AI unlocked for you and others.'
-                      : 'Your personal AI access key is saved! Unlimited AI unlocked.'
+                      ? 'Your personal AI key is saved and shared with the community — 200 AI runs/day on your key, for you and for others in the pool.'
+                      : 'Your personal AI access key is saved — 200 AI runs/day on your own key.'
                     : 'Removed personal AI access key; using platform AI quota.',
                 );
                 setShowByokBox(false);
