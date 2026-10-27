@@ -20,7 +20,8 @@
  * function of (plan, used, incoming) and nothing else.
  */
 
-export type StoragePlan = 'free' | 'paid' | 'institution';
+/** Paid plans no longer buy extra storage — storage is a cost guard, not a plan perk. */
+export type StoragePlan = 'free' | 'institution';
 
 export interface QuotaLimits {
   /** Largest single file, in bytes. */
@@ -45,13 +46,11 @@ const GB = 1024 * MB;
  */
 export const STORAGE_QUOTA: Record<StoragePlan, QuotaLimits> = {
   free: { perFileBytes: 25 * MB, totalBytes: 100 * MB, maxFiles: 10 },
-  paid: { perFileBytes: 60 * MB, totalBytes: 1 * GB, maxFiles: 100 },
   institution: { perFileBytes: 150 * MB, totalBytes: 20 * GB, maxFiles: 2000 },
 };
 
 export const STORAGE_PLAN_LABELS: Record<StoragePlan, string> = {
   free: 'Free',
-  paid: 'Teacher Pro',
   institution: 'School',
 };
 
@@ -62,14 +61,11 @@ export const STORAGE_PLAN_LABELS: Record<StoragePlan, string> = {
  * otherwise the role decides, because an institution admin's uploads belong to
  * the school's pool and not to their personal allowance.
  */
-export function resolveStoragePlan(input: {
-  role?: string | null;
-  plan?: string | null;
-}): StoragePlan {
-  const explicit = String(input.plan || '').trim().toLowerCase();
-  if (explicit === 'paid' || explicit === 'pro' || explicit === 'teacher_pro') return 'paid';
-  if (explicit === 'institution' || explicit === 'school') return 'institution';
-  if (explicit === 'free') return 'free';
+export function resolveStoragePlan(input: { role?: string | null }): StoragePlan {
+  // A school admin's uploads belong to the campus pool; everybody else (students,
+  // parents, independent teachers — paying or not) gets the personal allowance.
+  // There is deliberately NO paid tier: buying a pass does not buy storage, so
+  // `profiles.storage_plan` was retired (migration 20261027173512).
   return input.role === 'institution_admin' ? 'institution' : 'free';
 }
 

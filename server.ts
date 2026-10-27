@@ -5811,7 +5811,8 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('study_groups', 'user_id', 'studyGroups');
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
-    await wipe('student_syllabus_progress', 'student_id', 'syllabusProgress');
+    // `student_syllabus_progress` was retired (migration 20261027173512):
+    // it never held a row and no screen ever read it.
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
     // Classroom records (migration 20261018090000). These are keyed by the
     // teacher's AUTH UID, so an unfinished delete left a departed teacher's

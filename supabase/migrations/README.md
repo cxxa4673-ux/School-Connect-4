@@ -107,7 +107,8 @@ npm run test:user-roles-db  # dashboard user-roles view
    me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline: **32 tables · 526 columns · 106 policies · 17 triggers · 26 functions.**
+Aaj ka baseline (`npm run check:sql-applies`): **48 tables · 763 columns · 114 policies · 23 triggers · 41 functions.**
+Round 3 me `syllabus_master_catalog`, `student_syllabus_progress` aur 6 dead columns retire kiye gaye; `user_roles` view **rakha gaya** kyunki wo operator dashboard ka diagnostics view hai (`scripts/check-user-roles-migration.mjs` uski security prove karta hai).
 
 ---
 

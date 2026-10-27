@@ -1308,14 +1308,16 @@ export function computeInstituteUsageXRay(
       },
     },
     {
-      id: 'storage_bonus_offer',
-      title: `Keep Price at ₹${ratePerStudentMo || 15}/seat + Double Storage (${storageCapMb * 2} MB Free)`,
+      // Storage is unlimited now (paid plans no longer buy it), so the old
+      // "Double Storage (Infinity MB Free)" offer printed `Infinity` in the
+      // admin console. Sell the thing we actually meter: extra classroom tests.
+      id: 'classroom_tests_bonus_offer',
+      title: `Keep Price at ₹${ratePerStudentMo || 15}/seat + 10 Extra Classroom Tests`,
       badge: 'Zero Cash Discount',
-      description: `Instead of cutting price, gift +${storageCapMb} MB extra cloud storage & 10 extra Classroom Tests/month. Extra server cost to you is <₹15/month, while perceived value to the school is high!`,
+      description: `Instead of cutting price, gift 10 extra Classroom Tests/month. Cloud storage is already unlimited, so the perceived value is high and the extra server cost stays under ₹15/month.`,
       suggestedCustomPriceMoInr: ratePerStudentMo || 15,
       projectedProfitInr: Math.max(50, netMonthlyProfitInr - 15),
       overridesToApply: {
-        cloudStorageAndParentAi: { mode: 'on', limit: storageCapMb * 2 },
         classroomTestsPerBatchMo: { mode: 'on', limit: 35 },
       },
     },
