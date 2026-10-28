@@ -20,16 +20,32 @@ import {
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel, RosterAvatar } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import { useInstitutionAudit } from './useInstitutionAudit';
+import { dateInAppZone, minutesInAppZone } from '../../lib/appDate';
 
 const DAY_NAMES = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
+/**
+ * The campus day, on the SCHOOL's clock.
+ *
+ * The register, the timetable and every date the console writes moved to
+ * `dateInAppZone()`; this header was the last one still reading the device, so a
+ * laptop left on UTC at 01:00 IST announced "Tuesday 27" above a register that
+ * had already opened on "Wednesday 28".
+ */
 const todayLabel = (): string => {
-  const now = new Date();
-  return `${DAY_NAMES[now.getDay()]} ${now.getDate()} ${now.toLocaleString('en-GB', { month: 'long' })} ${now.getFullYear()}`;
+  const iso = dateInAppZone();
+  const date = iso ? new Date(`${iso}T00:00:00Z`) : new Date();
+  const weekday = DAY_NAMES[iso ? date.getUTCDay() : date.getDay()];
+  const day = iso ? date.getUTCDate() : date.getDate();
+  const month = date.toLocaleString('en-GB', { month: 'long', timeZone: iso ? 'UTC' : undefined });
+  const year = iso ? date.getUTCFullYear() : date.getFullYear();
+  return `${weekday} ${day} ${month} ${year}`;
 };
 
 const greeting = (): string => {
-  const hour = new Date().getHours();
+  // Same clock as the header: "Good morning" from the device while the date line
+  // showed the school's afternoon was its own small contradiction.
+  const hour = Math.floor(minutesInAppZone() / 60);
   if (hour < 12) return 'Good morning';
   if (hour < 17) return 'Good afternoon';
   return 'Good evening';
