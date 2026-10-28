@@ -11920,9 +11920,13 @@ DELETE FROM public.tests
 -- 2. #3 — reversible archive for orphan rows
 -- ---------------------------------------------------------------------------
 -- A schema outside `public` is not exposed by PostgREST, so the archived
--- personal data is not reachable through the API. Drop it after the retention
--- window if the rows are not needed:
+-- personal data is not reachable through the API. This is a SHORT-TERM undo
+-- snapshot, not a store: keep it for the retention window, then remove it with
 --   DROP TABLE IF EXISTS audit_archive.orphaned_rows_20261028;
+-- On the live project the owner reviewed the snapshot on 2026-10-28 and it was
+-- dropped the same day (`DROP TABLE` + `DROP SCHEMA audit_archive`), so a fresh
+-- apply of this file on an existing project leaves an empty archive behind.
+-- No other object depends on it — `public` schema is untouched by the drop.
 CREATE SCHEMA IF NOT EXISTS audit_archive;
 REVOKE ALL ON SCHEMA audit_archive FROM PUBLIC;
 CREATE TABLE IF NOT EXISTS audit_archive.orphaned_rows_20261028 (
