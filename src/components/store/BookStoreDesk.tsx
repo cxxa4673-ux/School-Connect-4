@@ -210,6 +210,25 @@ export const BookStore: React.FC = () => {
   /** "Free me lo" / "Kharido" — order banao aur access do. */
   const handleGet = async (item: StoreItem) => {
     if (!currentUser?.id) return;
+    // Two entry points open the same order flow (the grid card and the detail
+    // sheet) and only one of them disabled its button, so a double click created
+    // two orders and two gateway intents for one book. One guard, here, covers
+    // both — and re-checks ownership/pending because the rendered decision can be
+    // a render behind after a previous purchase.
+    if (busyItemId) return;
+    if (isOwned(item)) {
+      setNotice('Ye item aapke paas pehle se hai — Meri Study me khol lo.');
+      return;
+    }
+    const earlier = activeOrderFor(item);
+    if (earlier) {
+      setNotice(
+        earlier.status === 'refund_review'
+          ? 'Is item ka refund review chal raha hai — naya order tab banega jab wo resolve ho jaye.'
+          : 'Is item ka order pehle se pending hai — payment complete karo ya 48 ghante me apne aap expire hoga.',
+      );
+      return;
+    }
     setBusyItemId(item.id);
     setNotice('');
     try {
