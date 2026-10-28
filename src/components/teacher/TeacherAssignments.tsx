@@ -293,7 +293,13 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     const current = assignment.records[studentId] || { status: 'pending' as const, marks: null, feedback: '' };
     const merged = { ...current, ...patch };
     if (merged.marks !== null && merged.marks !== undefined) {
-      merged.marks = Math.max(0, Math.min(total, Number(merged.marks) || 0));
+      // Clamp only a real number. An empty marks box stays `null` so the saved
+      // row reads "graded, mark not recorded" instead of a bare 0 (and so a
+      // rubric with no criteria cannot quietly turn every mark into 0).
+      const numeric = Number(merged.marks);
+      merged.marks = Number.isFinite(numeric)
+        ? Math.max(0, total > 0 ? Math.min(total, numeric) : numeric)
+        : null;
     }
     const next = {
       ...records,
@@ -893,7 +899,12 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                             onChange={(event) =>
                               updateRecord(selected, student.studentId, {
                                 status: event.target.value as AssignmentStatus,
-                                marks: event.target.value === 'graded' ? row.marks ?? 0 : null,
+                                // Switching to Graded used to write a 0 immediately —
+                                // the student saw "0/5" (or 0/0 on a paper with no
+                                // rubric) before the teacher had typed anything, and
+                                // that 0 was pushed to their account. An empty box
+                                // stays empty until a mark is entered.
+                                marks: event.target.value === 'graded' ? row.marks ?? null : null,
                               })
                             }
                           >
