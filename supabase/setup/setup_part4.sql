@@ -8754,3 +8754,66 @@ $fn$;
 REVOKE ALL ON FUNCTION public.test_paper(text) FROM PUBLIC, anon;
 GRANT EXECUTE ON FUNCTION public.test_paper(text) TO authenticated, service_role;
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261028161000_guard_empty_paper_rows.sql
+-- Log-free guard against published 0-question bank papers (the 149 shells
+-- came back on 2026-10-28 while the old build was still live). Skips the
+-- bad row in the trigger; creates no log table, so #2 stays deleted.
+-- ============================================================================
+
+CREATE OR REPLACE FUNCTION public.sc_guard_empty_bank_paper()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+BEGIN
+  -- A teacher may legitimately build a paper one question at a time.
+  IF coalesce(NEW.status, 'published') = 'draft' THEN RETURN NEW; END IF;
+  -- Only the bundled bank namespaces produced the empty shells.
+  IF NOT (NEW.id LIKE 'jee-eg-%' OR NEW.id LIKE 'neet-pyq-%'
+          OR NEW.id LIKE 'pyq-jee-%' OR NEW.id LIKE 'wbjee-%') THEN
+    RETURN NEW;
+  END IF;
+  -- Order matters: `sync_test_question_count` is an alphabetically earlier
+  -- BEFORE trigger, so `question_count` is already recomputed from the embedded
+  -- paper by the time this runs (trigger name `zz_…` sorts last on purpose).
+  IF coalesce(NEW.question_count, 0) > 0 THEN RETURN NEW; END IF;
+  IF jsonb_typeof(NEW.questions) IS DISTINCT FROM 'array'
+     OR jsonb_array_length(NEW.questions) > 0 THEN
+    RETURN NEW;
+  END IF;
+  -- Already an empty shell (legacy row): keep it writable so it can be fixed
+  -- to a draft or deleted instead of being frozen in place.
+  IF TG_OP = 'UPDATE'
+     AND coalesce(OLD.question_count, 0) = 0
+     AND jsonb_typeof(OLD.questions) = 'array'
+     AND jsonb_array_length(OLD.questions) = 0 THEN
+    RETURN NEW;
+  END IF;
+
+  -- No log table, no trace row: the deployer's Postgres log is the only trail.
+  RAISE WARNING '[empty-paper] skipped % of empty bank paper % — no questions attached',
+    TG_OP, NEW.id;
+  -- Skip ONLY this row. A bulk upsert still installs its real papers.
+  RETURN NULL;
+END;
+$fn$;
+
+DROP TRIGGER IF EXISTS zz_guard_empty_bank_paper ON public.tests;
+CREATE TRIGGER zz_guard_empty_bank_paper
+  BEFORE INSERT OR UPDATE ON public.tests
+  FOR EACH ROW EXECUTE FUNCTION public.sc_guard_empty_bank_paper();
+
+-- Clean any shell that landed while the guard was absent (2026-10-28 15:46).
+-- Scoped DELETE of bundled-bank ids only — never a whole-table wipe.
+DELETE FROM public.tests
+ WHERE coalesce(status, 'published') <> 'draft'
+   AND coalesce(question_count, 0) = 0
+   AND jsonb_typeof(questions) = 'array'
+   AND jsonb_array_length(questions) = 0
+   AND (id LIKE 'jee-eg-%' OR id LIKE 'neet-pyq-%'
+        OR id LIKE 'pyq-jee-%' OR id LIKE 'wbjee-%');
+
+NOTIFY pgrst, 'reload schema';
