@@ -48,7 +48,7 @@ import {
 } from '../../services/monetizationService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
 import { geminiKeyProblem } from '../../lib/geminiKey';
-import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
+import { BYOK_SKIPPED_NOTICE, describeSkippedByok, describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
@@ -265,10 +265,21 @@ export const ConnectAIAssistant: React.FC = () => {
    * answered) and when a key is saved.
    */
   const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
+  /**
+   * True once the server has told us it refused the saved key.
+   *
+   * The chip is re-derived on every turn (`refreshKeyBadge`), so a one-off
+   * "skipped" badge would be overwritten by the next peek and the panel would go
+   * back to claiming a key that cannot answer. Sticky until the user saves a new
+   * key.
+   */
+  const [byokSkipped, setByokSkipped] = useState(false);
+  const [byokNotice, setByokNotice] = useState<string | null>(null);
   const refreshKeyBadge = () => {
     if (!currentUser?.id) return;
     // Peek only — consulting the allowance must never spend a message.
-    setKeyBadge(describeAiKeySource(checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false)));
+    const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+    setKeyBadge(byokSkipped ? describeSkippedByok(quota) : describeAiKeySource(quota));
   };
 
   // Reopening the panel is a new session, including its composer and filters.
@@ -301,6 +312,7 @@ export const ConnectAIAssistant: React.FC = () => {
   const keyBadgeChip = keyBadge ? (
     <span
       data-ai-key-source={keyBadge.source}
+      data-byok-skipped={byokSkipped ? 'true' : undefined}
       title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.title}`}
       aria-label={`AI key in use: ${keyBadge.label}, ${keyBadge.detail}`}
       className="inline-flex items-center gap-1 rounded-full border border-[var(--ai-on-band)]/30 bg-[var(--ai-on-band)]/15 px-2 py-0.5 text-xs font-mono uppercase tracking-wide text-[var(--ai-on-band)] whitespace-nowrap"
@@ -728,9 +740,13 @@ export const ConnectAIAssistant: React.FC = () => {
       // The reply is in hand, so the unit is really spent — and the meter the
       // header shows comes from THIS result, not from the pre-send peek, which
       // was always one message behind ("4 / 20" after the fifth).
-      setKeyBadge(
-        describeAiKeySource(checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true)),
-      );
+      // The server re-checks the key's shape. If it refused it, the plan/community
+      // key answered while the badge above says "your own" — so re-label the badge
+      // and let the bubble say it out loud.
+      const consumed = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      setByokSkipped(answer.byokIgnored === true);
+      setKeyBadge(answer.byokIgnored ? describeSkippedByok(consumed) : describeAiKeySource(consumed));
+      setByokNotice(answer.byokIgnored ? BYOK_SKIPPED_NOTICE : null);
 
       // When the mentor returns a topic/revision deck as a table (or numbered
       // Q/A pairs), persist those cards into Revision Hub immediately. Without
@@ -2409,6 +2425,10 @@ export const ConnectAIAssistant: React.FC = () => {
                             );
                             setByokSaved(true);
                             setByokKeyDraft('');
+                            // A freshly saved key is a fresh chance: stop saying the
+                            // previous one was skipped.
+                            setByokSkipped(false);
+                            setByokNotice(null);
                             setTimeout(() => setShowByokDrawer(false), 1800);
                           } catch (err) {
                             // A thrown message can name a backend, a bucket or a source file — the
@@ -2425,6 +2445,9 @@ export const ConnectAIAssistant: React.FC = () => {
                       </Button>
                     </div>
                     {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
+                    {byokNotice && (
+                      <p role="status" className="text-xs text-[var(--ai-accent)]">{byokNotice}</p>
+                    )}
                     {byokError && <p role="alert" className="text-xs text-[var(--ai-danger)]">{byokError}</p>}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />

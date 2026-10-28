@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { describeAiKeySource } from '../aiKeySource';
+import { BYOK_SKIPPED_NOTICE, describeAiKeySource, describeSkippedByok } from '../aiKeySource';
 
 /**
  * The badge is the only place a student can see WHOSE key answers their
@@ -111,5 +111,24 @@ describe('describeAiKeySource', () => {
     );
     shorts.push(describeAiKeySource({}).short);
     expect(new Set(shorts).size).toBe(shorts.length);
+  });
+});
+
+describe('describeSkippedByok — the key the badge promised did not answer', () => {
+  it('stops claiming the saved key was spent, and names the skip', () => {
+    // /api/freeai/study refused the shape of the key the quota engine had just
+    // counted as BYOK. Leaving the "Your own key" badge up would tell the
+    // student their own allowance paid for a run that used the platform key.
+    const badge = describeSkippedByok({ allowed: true, usingByok: true, byokSource: 'user', dailyUsed: 4, dailyLimit: 200 });
+    expect(badge.source).toBe('platform');
+    expect(badge.label).toContain('skipped');
+    expect(badge.detail).toBe('saved key skipped');
+    expect(badge.title).toBe(BYOK_SKIPPED_NOTICE);
+  });
+
+  it('survives an empty quota result', () => {
+    const badge = describeSkippedByok(null);
+    expect(badge.source).toBe('platform');
+    expect(badge.exhausted).toBe(false);
   });
 });

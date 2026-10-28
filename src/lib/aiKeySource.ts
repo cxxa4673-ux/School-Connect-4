@@ -109,3 +109,32 @@ export function describeAiKeySource(quota: AiKeyQuotaLike | null | undefined): A
     exhausted,
   };
 }
+
+/**
+ * The sentence a student must see when the key they saved did not answer.
+ *
+ * The quota engine counted the saved key as BYOK and the badge said "Your own
+ * key", but the server refused the key's shape and answered with the platform or
+ * community key instead. Reporting the badge alone in that case tells them their
+ * own quota was spent when it was not — and, worse, hides that their saved key is
+ * dead. Say it plainly, next to the badge.
+ */
+export const BYOK_SKIPPED_NOTICE =
+  'Aapki saved AI key server ne accept nahi ki (format purana ya adhoora hai), isliye ye jawab platform/community key se aaya. Panel se key dobara paste karein.';
+
+/**
+ * The badge for a run whose BYOK key was refused.
+ *
+ * `describeAiKeySource({ ...quota, usingByok: false })` answers "who actually
+ * paid", and the detail says the saved key was skipped rather than repeating a
+ * meter for a key that was never spent.
+ */
+export function describeSkippedByok(quota: AiKeyQuotaLike | null | undefined): AiKeyBadge {
+  const answered = describeAiKeySource({ ...(quota || {}), usingByok: false, byokSource: undefined });
+  return {
+    ...answered,
+    label: `${answered.label} · your key skipped`,
+    detail: 'saved key skipped',
+    title: BYOK_SKIPPED_NOTICE,
+  };
+}

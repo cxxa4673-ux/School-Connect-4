@@ -4,6 +4,7 @@ import { registerPlatformNotifications } from './src/server/platformNotification
 import { registerPlatformCommerce } from './src/server/platformCommerce';
 import { registerPlatformAdminDirectory } from './src/server/platformAdminDirectory';
 import { DESIGNATION_CAPS, INSTITUTE_DESIGNATIONS, isInstituteDesignation } from './src/lib/designations';
+import { readByokKey } from './src/server/byokKey';
 import { decideDesignationChange, decideFacultyLink } from './src/server/institutionPolicy';
 import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
@@ -1008,6 +1009,7 @@ function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
   if (!supabaseAuthConfigured() && !hasCredential) return next();
   (requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
 }
+
 // M3: per-route budget claim for the AI/freeai routes that call the paid model
 // directly (only /api/ai/chat went through aiGuard). Over budget → honest 429,
 // never a model call. A budget-store hiccup fails OPEN (warn + allow) so a
@@ -1130,10 +1132,11 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
       language === 'english' || language === 'hindi' ? language : 'hinglish';
 
     // BYOK / community / campus key: the client's quota engine picks one for
-    // this run and the tool spends it instead of the platform key. Same shape
-    // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
-    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+    // this run and the tool spends it instead of the platform key. `readByokKey`
+    // is the same predicate `/api/ai/chat` uses; an unshaped value is never
+    // forwarded, and the reply says it was skipped.
+    const byok = readByokKey(req.body?.byokKey);
+    const byokKey = byok.key;
 
     // Asked AFTER the key is known: a student's own key is a provider too, so a
     // server with no platform key must not answer "AI is not configured" to
@@ -1152,7 +1155,10 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
       count: clampInt(req.body?.count, 3, 15, 5),
       deadlineMs,
     });
-    return res.json(result);
+    // The panel said "your own key answers this run". If the shape was refused
+    // here it did not, and the reply has to say so — silently spending the
+    // platform/community key under a "your key" badge is the bug, not a detail.
+    return res.json(byok.ignored ? { ...result, byokIgnored: true } : result);
   } catch (err) {
     console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
     // Distinguish "the providers were too slow for this question" from "the
@@ -9848,6 +9854,23 @@ const offlineReplySuffix = (fb: { verified?: boolean }): string =>
     : aiUnavailableReason().replySuffix;
 
 app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
+  /**
+   * BYOK / community / campus key, selected and rate-limited by the client's
+   * quota engine (`checkAndConsumeAiQuota`). It replaces the platform's Gemini
+   * key for THIS request only.
+   *
+   * Rules: it must look like a Google AI Studio key, it is never logged, never
+   * echoed and never stored — and an unshaped value is refused by the one shared
+   * predicate (`readByokKey`), then *reported* rather than dropped quietly.
+   */
+  const byok = readByokKey(req.body?.byokKey);
+  /**
+   * Every exit from this route goes through here, so the "your key was not
+   * used" flag cannot be forgotten on one branch (the cached reply and the
+   * catch-all especially).
+   */
+  const sendReply = (payload: Record<string, unknown>) =>
+    res.json(byok.ignored ? { ...payload, byokIgnored: true } : payload);
   try {
     const rawMessage = req.body?.message;
     const rawImage = req.body?.image; // { data: string, mimeType: string, fileName?: string }
@@ -9866,17 +9889,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const bodyUserId = sanitizeString(req.body?.userId, 120);
     const userId = sessionUserId || bodyUserId;
 
-    /**
-     * BYOK / community / campus key, selected and rate-limited by the client's
-     * quota engine (`checkAndConsumeAiQuota`). It replaces the platform's Gemini
-     * key for THIS request only.
-     *
-     * Rules: it must look like a Google AI Studio key, it is never logged, never
-     * echoed and never stored — and it is ignored when the body carries anything
-     * else, so a malformed value cannot smuggle a different provider URL in.
-     */
-    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+    const byokKey = byok.key;
 
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
@@ -10404,7 +10417,7 @@ This particular question asks about something in the world that can change: give
     if (guard.servedFallback || guard.value === null) {
       if (hasImage) {
         if (role === 'teacher') {
-          return res.json({
+          return sendReply({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
@@ -10415,7 +10428,7 @@ This particular question asks about something in the world that can change: give
           });
         }
         if (role === 'parent') {
-          return res.json({
+          return sendReply({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
@@ -10425,7 +10438,7 @@ This particular question asks about something in the world that can change: give
             ],
           });
         }
-        return res.json({
+        return sendReply({
           reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
           source: 'fallback',
           suggestedActions: [
@@ -10437,7 +10450,7 @@ This particular question asks about something in the world that can change: give
       const fb = fallbackRoleReply(echoText || message, fullRoleContext);
       const why = aiUnavailableReason();
       const budgetHit = guard.fallbackReason === 'budget';
-      return res.json({
+      return sendReply({
         ...fb,
         check: fb.check ?? 'skip',
         tail: weakness.matches.length ? weakness.matches : undefined,
@@ -10452,7 +10465,7 @@ This particular question asks about something in the world that can change: give
         note: budgetHit ? 'per-IP AI budget exhausted' : why.note,
       });
     }
-    return res.json(guard.value as any);
+    return sendReply(guard.value as any);
   } catch (err: any) {
     console.error('[AI Chat Error]:', err?.message);
     // WHY the fallback answered goes to the LOG, never to `reply`:
@@ -10471,7 +10484,7 @@ This particular question asks about something in the world that can change: give
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    res.json({
+    sendReply({
       ...fb,
       reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(
         err?.message || 'unknown error'

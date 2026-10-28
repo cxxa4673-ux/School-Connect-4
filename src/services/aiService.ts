@@ -208,6 +208,8 @@ export async function sendAIChatMessage(
   weakness?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
   weaknessKind?: 'linked' | 'pattern';
   suggestedActions?: Array<{ label: string; action: string }>;
+  /** A key was sent and the server refused its shape, so it did not answer. */
+  byokIgnored?: boolean;
 }> {
   const history = Array.isArray(messages) ? messages : [];
   const last = history[history.length - 1];
@@ -243,6 +245,7 @@ export async function sendAIChatMessage(
     tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
     weaknessKind?: 'linked' | 'pattern';
     suggestedActions?: Array<{ label?: string; action?: string }>;
+    byokIgnored?: boolean;
   }>(
     '/api/ai/chat',
     body
@@ -270,6 +273,7 @@ export async function sendAIChatMessage(
     weaknessKind:
       Array.isArray(data.tail) && data.tail.length ? (data.weaknessKind === 'pattern' ? 'pattern' : 'linked') : undefined,
     suggestedActions,
+    byokIgnored: data.byokIgnored === true,
   };
 }
 

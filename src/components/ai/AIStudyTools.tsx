@@ -67,7 +67,7 @@ import {
 } from '../../services/monetizationService';
 import { createDefaultUserSubscription } from '../../lib/monetization';
 import { geminiKeyProblem } from '../../lib/geminiKey';
-import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
+import { BYOK_SKIPPED_NOTICE, describeAiKeySource, describeSkippedByok, type AiKeyBadge } from '../../lib/aiKeySource';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -493,6 +493,8 @@ export const AIStudyTools: React.FC = () => {
   const [byokSaved, setByokSaved] = useState(false);
   /** Why the pasted key was refused — shown under the field that was typed in. */
   const [byokError, setByokError] = useState<string | null>(null);
+  /** Set when the server refused the saved key, so the badge cannot lie. */
+  const [byokNotice, setByokNotice] = useState<string | null>(null);
   const [showInstructions, setShowInstructions] = useState(false);
   const [result, setResult] = useState<StudyResult | null>(null);
   const resultAtRef = useRef<string | null>(null);
@@ -726,6 +728,15 @@ export const AIStudyTools: React.FC = () => {
         ),
       );
       setResult(data);
+      // The run happened with a key the server refused: say so instead of leaving
+      // the "Your own key" badge from the peek above standing over somebody
+      // else's key.
+      if (data.byokIgnored) {
+        setKeyBadge(describeSkippedByok(quota));
+        setByokNotice(BYOK_SKIPPED_NOTICE);
+      } else {
+        setByokNotice(null);
+      }
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
       // so generated decks never appeared in the study workspace.
@@ -958,6 +969,11 @@ export const AIStudyTools: React.FC = () => {
                 <span className="font-semibold">{keyBadge.label}</span>
                 <span className="text-slate-400">· {keyBadge.detail}</span>
               </span>
+            )}
+            {byokNotice && (
+              <p role="status" className="basis-full text-xs text-amber-200">
+                {byokNotice}
+              </p>
             )}
           </div>
         )}

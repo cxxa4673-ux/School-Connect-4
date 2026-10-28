@@ -362,6 +362,11 @@ export const PYQExplorer: React.FC = () => {
 
   /** Chapter page shows question text: hydrate that chapter's rows on entry. */
   const [chapterHydrating, setChapterHydrating] = useState(false);
+  // A failed hydration used to be swallowed: the chapter opened, the spinner
+  // stopped, and every question row stayed blank with no explanation and no way
+  // to try again — indistinguishable from "this chapter has no questions".
+  const [chapterHydrateFailed, setChapterHydrateFailed] = useState(false);
+  const [chapterHydrateAttempt, setChapterHydrateAttempt] = useState(0);
   useEffect(() => {
     if (level.t !== 'chapter' || typeof hydrateQuestions !== 'function') return;
     const rows = directoryQuestions.filter(
@@ -370,11 +375,12 @@ export const PYQExplorer: React.FC = () => {
     if (!rows.length) return;
     let active = true;
     setChapterHydrating(true);
+    setChapterHydrateFailed(false);
     hydrateQuestions(rows)
-      .catch(() => {})
+      .catch(() => { if (active) setChapterHydrateFailed(true); })
       .finally(() => { if (active) setChapterHydrating(false); });
     return () => { active = false; };
-  }, [level.t, level.t === 'chapter' ? level.subject : '', level.t === 'chapter' ? level.chapter : '', directoryQuestions.length]);
+  }, [level.t, level.t === 'chapter' ? level.subject : '', level.t === 'chapter' ? level.chapter : '', directoryQuestions.length, chapterHydrateAttempt]);
 
 
   /** ExamGoal statistics popover payload (subject scope, reset-aware). */
@@ -433,6 +439,14 @@ export const PYQExplorer: React.FC = () => {
         <PrepSyncNotice />
         {chapterHydrating && (
           <p role="status" className="mb-2 text-xs text-slate-400">Loading questions…</p>
+        )}
+        {!chapterHydrating && chapterHydrateFailed && (
+          <div role="alert" className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-100">
+            <span>Question text load nahi hua — rows khaali dikh rahi hain. Connection check karke dobara try karein.</span>
+            <Button variant="secondary" size="sm" onClick={() => setChapterHydrateAttempt((n) => n + 1)}>
+              Retry
+            </Button>
+          </div>
         )}
         <ChapterPage
           subject={level.subject}

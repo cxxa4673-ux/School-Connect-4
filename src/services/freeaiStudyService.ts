@@ -43,6 +43,15 @@ export interface StudyResult {
   model: string;
   /** The provider hit its output cap, so this material stops mid-flow. */
   truncated?: boolean;
+  /**
+   * The key the panel promised was not the key that answered.
+   *
+   * Set by `/api/freeai/study` when the request carried a saved key whose shape
+   * the server refuses: the run still answers (with the platform/community key),
+   * but the "your own key" badge would be a lie, so the UI says the key was
+   * skipped instead of quietly spending somebody else's quota.
+   */
+  byokIgnored?: boolean;
   /** Which provider of the chain answered — must stay in sync with
    *  `StudyProvider` in src/server/freeaiStudy.ts (groq was added to the
    *  chain but not to this client type, so a Groq-served result failed
