@@ -224,6 +224,33 @@ describe('campus timetable API', () => {
     expect(out.body.code).toBe('BAD_SLOT');
   });
 
+  it('refuses a slot with no subject', async () => {
+    // A blank subject renders as an unreadable cell on every student's timetable.
+    const { out } = await invoke('PUT', '/api/institution/timetable', {
+      body: { batchId: 'b1', dayOfWeek: 1, periodNo: 1, subject: '   ' },
+    });
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('SUBJECT_REQUIRED');
+  });
+
+  it('refuses a period that ends before it starts', async () => {
+    const { out } = await invoke('PUT', '/api/institution/timetable', {
+      body: { batchId: 'b1', dayOfWeek: 1, periodNo: 1, subject: 'Physics', startTime: '12:05', endTime: '11:20' },
+    });
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('BAD_TIME');
+  });
+
+  it('accepts a period with no times at all (a slot can be ordered by number)', async () => {
+    const database = fakeDb({ profiles: [principal], institution_profile: [institution], institution_timetable_slots: [] });
+    const { out } = await invoke('PUT', '/api/institution/timetable', {
+      db: database,
+      body: { batchId: 'b1', dayOfWeek: 3, periodNo: 5, subject: 'Chemistry' },
+    });
+    expect(out.status).toBe(200);
+    expect(database.written[0].rows[0].start_time).toBeNull();
+  });
+
   it('refuses a slot on another campus’s batch', async () => {
     const { out } = await invoke('PUT', '/api/institution/timetable', {
       body: { batchId: 'b-other', dayOfWeek: 1, periodNo: 1, subject: 'Physics' },

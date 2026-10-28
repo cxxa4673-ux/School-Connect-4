@@ -10,6 +10,7 @@ import {
 } from '../../lib/institutionPortalData';
 import { deleteTimetableSlot, fetchTimetable, saveTimetableSlot } from '../../services/timetableService';
 import { dateInAppZone } from '../../lib/appDate';
+import { displayError } from '../../lib/userFacingError';
 import { EmptyState, InstitutionPageHead, LoadingRows, Panel } from './InstitutionUi';
 
 const DAYS = [
@@ -172,41 +173,60 @@ const InstitutionTimetable: React.FC = () => {
   const save = async (event: React.FormEvent) => {
     event.preventDefault();
     if (!draft || !batchId) return;
-    setSaving(true);
-    const period = periods.find((row) => row.no === draft.periodNo);
-    const result = await saveTimetableSlot(
-      {
-        batchId,
-        dayOfWeek: draft.dayOfWeek,
-        periodNo: draft.periodNo,
-        subject: draft.subject.trim(),
-        teacherId: draft.teacherId,
-        teacherName: draft.teacherName,
-        room: draft.room.trim(),
-        startTime: period?.start || null,
-        endTime: period?.end || null,
-      },
-      currentUser as unknown as Record<string, unknown>,
-    );
-    setSaving(false);
-    if (!result.ok) {
-      setError(result.message);
+    if (!draft.subject.trim()) {
+      setError('Which subject is this period? A slot without one shows as a blank cell.');
       return;
     }
-    setDraft(null);
-    setNotice('Slot saved.');
-    void load();
+    setSaving(true);
+    const period = periods.find((row) => row.no === draft.periodNo);
+    try {
+      const result = await saveTimetableSlot(
+        {
+          batchId,
+          dayOfWeek: draft.dayOfWeek,
+          periodNo: draft.periodNo,
+          subject: draft.subject.trim(),
+          teacherId: draft.teacherId,
+          teacherName: draft.teacherName,
+          room: draft.room.trim(),
+          startTime: period?.start || null,
+          endTime: period?.end || null,
+        },
+        currentUser as unknown as Record<string, unknown>,
+      );
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setDraft(null);
+      setNotice('Slot saved.');
+      void load();
+    } catch (err) {
+      // Without this a throw left `saving` true for good: the Save button stayed
+      // disabled and the slot could never be saved again in that session.
+      setError(
+        displayError(String((err as Error)?.message || err), 'Slot save nahi hua. Dobara try karein.'),
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const clear = async (slot: TimetableSlot) => {
     if (!canEdit) return;
-    const result = await deleteTimetableSlot(slot.id, currentUser as unknown as Record<string, unknown>);
-    if (!result.ok) {
-      setError(result.message);
-      return;
+    try {
+      const result = await deleteTimetableSlot(slot.id, currentUser as unknown as Record<string, unknown>);
+      if (!result.ok) {
+        setError(result.message);
+        return;
+      }
+      setNotice('Slot cleared.');
+      void load();
+    } catch (err) {
+      setError(
+        displayError(String((err as Error)?.message || err), 'Slot clear nahi hua. Dobara try karein.'),
+      );
     }
-    setNotice('Slot cleared.');
-    void load();
   };
 
   const teacherNameFor = (teacherId: string) =>

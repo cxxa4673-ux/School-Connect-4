@@ -210,17 +210,39 @@ export function registerInstitutionTimetable(
         return res.status(400).json({ ok: false, code: 'BAD_SLOT', message: 'Pick a day (1–7) and a period (1–12).' });
       }
 
+      // A slot with no subject renders as an empty cell that a student cannot
+      // read, and a period that ends before it starts draws backwards on the
+      // grid. Both were accepted (the grid only computed times, it never checked
+      // the pair) — so the order was silently savable straight from the API.
+      const subject = text(body.subject, MAX_SUBJECT);
+      if (!subject) {
+        return res.status(400).json({
+          ok: false,
+          code: 'SUBJECT_REQUIRED',
+          message: 'Which subject is this period? A slot without one shows as a blank cell.',
+        });
+      }
+      const startTime = timeOf(body.startTime);
+      const endTime = timeOf(body.endTime);
+      if (startTime && endTime && endTime <= startTime) {
+        return res.status(400).json({
+          ok: false,
+          code: 'BAD_TIME',
+          message: 'The period cannot end before it starts.',
+        });
+      }
+
       const row = {
         institution_id: campus.code,
         batch_id: batchId,
         day_of_week: dayOfWeek,
         period_no: periodNo,
-        subject: text(body.subject, MAX_SUBJECT),
+        subject,
         teacher_id: safeId(body.teacherId),
         teacher_name: text(body.teacherName, MAX_TEACHER_NAME),
         room: text(body.room, MAX_ROOM),
-        start_time: timeOf(body.startTime),
-        end_time: timeOf(body.endTime),
+        start_time: startTime,
+        end_time: endTime,
         updated_at: new Date().toISOString(),
       };
 
