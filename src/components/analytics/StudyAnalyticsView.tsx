@@ -72,6 +72,16 @@ export const StudyAnalyticsView: React.FC = () => {
   const [selectedDay, setSelectedDay] = useState<string | null>(dayKey());
   const [tick, setTick] = useState(0);
   const [manual, setManual] = useState({ minutes: '45', subject: 'Physics' as SubjectName | 'General', topic: '' });
+  /**
+   * Why the "Log block" click did nothing.
+   *
+   * The handler used to `return` silently on a blank or zero minute field, so the
+   * button looked dead: no row, no message, nothing to correct. And there was no
+   * ceiling at all, so one fat-fingered `99999` claimed 69 days of study on a
+   * single click (`max={600}` on the input is only an arrow-key hint — typed text
+   * ignores it). Now the form says what it wants.
+   */
+  const [manualError, setManualError] = useState('');
   const [timerForm, setTimerForm] = useState({ minutes: 25, subject: 'Physics' as SubjectName | 'General', topic: '' });
   const [flash, setFlash] = useState<string | null>(null);
   const tickRef = useRef<number | null>(null);
@@ -343,7 +353,15 @@ export const StudyAnalyticsView: React.FC = () => {
                   size="sm"
                   onClick={() => {
                     const minutes = parseInt(manual.minutes, 10);
-                    if (!minutes || minutes < 1) return;
+                    if (!Number.isFinite(minutes) || minutes < 1) {
+                      setManualError('Kitne minute padhe? 1 ya usse zyada likhein.');
+                      return;
+                    }
+                    if (minutes > 1440) {
+                      setManualError('Ek din me 1440 minute (24 ghante) se zyada nahi ho sakta.');
+                      return;
+                    }
+                    setManualError('');
                     logSession({
                       minutes,
                       subject: manual.subject,
@@ -356,6 +374,11 @@ export const StudyAnalyticsView: React.FC = () => {
                 >
                   <Plus className="w-3.5 h-3.5" /> Log block
                 </Button>
+                {manualError && (
+                  <p role="alert" className="w-full text-xs text-amber-300">
+                    {manualError}
+                  </p>
+                )}
               </div>
             </div>
 

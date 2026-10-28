@@ -725,8 +725,12 @@ export const ConnectAIAssistant: React.FC = () => {
         roleContext,
         quota.byokKey,
       );
-      // The reply is in hand, so the unit is really spent.
-      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      // The reply is in hand, so the unit is really spent — and the meter the
+      // header shows comes from THIS result, not from the pre-send peek, which
+      // was always one message behind ("4 / 20" after the fifth).
+      setKeyBadge(
+        describeAiKeySource(checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true)),
+      );
 
       // When the mentor returns a topic/revision deck as a table (or numbered
       // Q/A pairs), persist those cards into Revision Hub immediately. Without

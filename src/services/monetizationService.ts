@@ -661,6 +661,10 @@ export function getRandomCommunityKey(excludeContributorId?: string): CommunityK
     (e) =>
       e.status === 'active' &&
       e.dailyUsed < e.dailyLimit &&
+      // A junk entry added before the shape check existed burns the pool's
+      // counter and shows "community" while the platform key silently answers,
+      // because every request builder drops a key it cannot send.
+      isGeminiKey(e.key) &&
       !(excludeContributorId && e.contributorId === excludeContributorId),
   );
   if (active.length === 0) return undefined;

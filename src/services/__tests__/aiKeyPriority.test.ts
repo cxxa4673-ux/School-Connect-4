@@ -81,6 +81,26 @@ describe('AI key priority', () => {
     expect(ownPoolEntry.dailyUsed).toBe(0);
   });
 
+  it('never picks a pool entry that is not a sendable key', () => {
+    // A junk entry saved before the shape check existed: the pool would have
+    // spent its own counter while the platform key answered, and the badge would
+    // have said "community".
+    addToCommunityKeyPool(OTHER_KEY, 'someone-else', 'Someone Else');
+    const pool = getCommunityKeyPool();
+    pool.push({ ...pool[0], key: 'not-a-real-gemini-key-1234', contributorId: 'junk' });
+    // (the saved copy is only a convenience cache — reset it to what we hold)
+    window.localStorage.setItem(
+      Object.keys(window.localStorage).find((k) => k.includes('community'))!,
+      JSON.stringify(pool),
+    );
+
+    const student = makeStudent();
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, true);
+
+    expect(quota.byokSource).toBe('community');
+    expect(quota.byokKey).toBe(OTHER_KEY);
+  });
+
   it('falls back to the community pool once the own key’s daily limit is spent', () => {
     addToCommunityKeyPool(OTHER_KEY, 'someone-else', 'Someone Else');
     const student = makeStudent();

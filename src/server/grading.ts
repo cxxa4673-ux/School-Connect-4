@@ -157,7 +157,13 @@ export function registerGrading(app: Express, deps: GradingDeps): void {
         incorrect_answers: updated.incorrectAnswers,
         attempted_questions: updated.attemptedQuestions,
         accuracy: updated.accuracy,
-        grading_status: updated.gradingStatus,
+        // No `grading_status` here: `test_attempts` has no such column (the
+        // schema check now proves it), and PostgREST rejects the WHOLE update
+        // with `42703` when one payload key does not exist — so every teacher
+        // press of "Confirm" answered 502 "The marks could not be saved" and
+        // the paper stayed in the queue forever. The attempt-level status is
+        // derived from `question_responses` by `lib/grading.ts`, which is what
+        // the queue and the scorecard read anyway.
       })
       .eq('id', attemptId);
     if (write.error) {

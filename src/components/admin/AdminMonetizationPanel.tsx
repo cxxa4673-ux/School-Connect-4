@@ -1246,7 +1246,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                       size="sm"
                       onClick={() => {
                         const stuKey = newStudentSeatInput.trim().toUpperCase();
-                        if (!stuKey) return;
+                        // A silent return on an empty field reads as a dead button:
+                        // say what it needs instead of doing nothing at all.
+                        if (!stuKey) {
+                          flash(false, 'Enter the student’s School-Connect ID (SC-STU-…) to assign a seat.');
+                          return;
+                        }
                         const res = updateInstitutionStudentSeat(
                           {
                             id: currentSchoolLicense.institutionId,
