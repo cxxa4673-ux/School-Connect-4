@@ -14,7 +14,7 @@ import {
   staggerItemVariants,
 } from '../ui/animations';
 import { motion } from 'motion/react';
-import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { isDemoUser } from '../../lib/userScope';
 import { currentDemoSchool } from '../../lib/demoLocalStore';
@@ -251,6 +251,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     try {
       const res = await refreshLinkStatus();
       flashLinkMsg(res.message, !res.ok);
+    } catch (err) {
+      // "Refresh" is how a parent finds out their child accepted the link. A
+      // throw left the button idle with nothing said, so the stale "pending"
+      // stayed on screen and looked like the child had not answered.
+      flashLinkMsg(
+        displayError(String((err as Error)?.message || err), 'Link status refresh nahi hua. Dobara try karein.'),
+        true,
+      );
     } finally {
       setIsRefreshing(false);
     }

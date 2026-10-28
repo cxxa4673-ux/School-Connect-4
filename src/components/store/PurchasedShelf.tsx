@@ -5,6 +5,7 @@ import { mergeWithOrders, splitShelf, type Entitlement } from '../../lib/entitle
 import { fetchMyEntitlements } from '../../services/entitlementService';
 import { contentUrlFor, loadOrders } from '../../services/storeService';
 import { Button } from '../ui/Button';
+import { displayError } from '../../lib/userFacingError';
 
 /**
  * "Meri Library" — the books you paid for, whether or not the seller kept them.
@@ -66,6 +67,16 @@ export const PurchasedShelf: React.FC<{ catalogueIds: string[] }> = ({ catalogue
         return;
       }
       window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      // A throw here (offline, expired session, storage hiccup) used to leave the
+      // button idle with no message at all — the buyer pressed Open and nothing
+      // happened, so "my book is gone" was the only conclusion available.
+      setError(
+        displayError(
+          String((err as Error)?.message || err),
+          `“${row.itemTitle || 'That book'}” could not be opened just now. It is still yours — check the connection and try again.`,
+        ),
+      );
     } finally {
       setOpening(null);
     }

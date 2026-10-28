@@ -4,6 +4,7 @@ import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
+import { displayError } from '../../lib/userFacingError';
 import type { Flashcard, ReviewGrade } from '../../types';
 import { isDue, studyQueue } from '../../lib/studyKit';
 import {
@@ -214,6 +215,13 @@ export const MapsWithCards: React.FC = () => {
         setAiTopic('');
         setAddOpen(false);
       }
+    } catch (err) {
+      // The generator throws on a network/provider failure; without a catch the
+      // "Generate with AI" button just stopped spinning and said nothing.
+      setToast({
+        kind: 'err',
+        text: displayError(String((err as Error)?.message || err), 'AI cards nahi bane. Dobara try karein.'),
+      });
     } finally {
       setIsGenerating(false);
     }

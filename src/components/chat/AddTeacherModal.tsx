@@ -6,6 +6,7 @@ import { TEACHERS_DIRECTORY, TeacherDirectoryItem } from '../../data/mockData';
 import { SubjectName } from '../../types';
 import { useApp } from '../../context/AppContext';
 import { isDemoUser } from '../../lib/userScope';
+import { displayError } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { listLocalProfilesByRole } from '../../services/authService';
 import { findTeacherDirectory } from '../../services/dataService';
@@ -147,6 +148,13 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
       } else {
         setFeedback({ type: 'error', message: result.message });
       }
+    } catch (err) {
+      // A rejected add (offline, expired session) used to look like a wrong ID:
+      // the spinner stopped and no message was shown.
+      setFeedback({
+        type: 'error',
+        message: displayError(String((err as Error)?.message || err), 'Teacher ko add nahi kar paye. Connection check karke dobara try karein.'),
+      });
     } finally {
       setConnecting(false);
     }

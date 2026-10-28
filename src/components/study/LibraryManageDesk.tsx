@@ -6,6 +6,7 @@ import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
 import { uploadBookFile, uploadChatFile } from '../../services/uploadService';
+import { displayError } from '../../lib/userFacingError';
 import { StorageAllowance } from './StorageAllowance';
 import {
   contentUrlFor,
@@ -187,8 +188,15 @@ export const LibraryManage: React.FC<{
         setDraft((d) => ({ ...d, url: res.url as string }));
         setMsg({ kind: 'ok', text: `File upload ho gayi: ${file.name}` });
       } else {
-        setMsg({ kind: 'err', text: res.error || 'Upload fail ho gaya.' });
+        setMsg({ kind: 'err', text: displayError(res.error, 'Upload fail ho gaya.') });
       }
+    } catch (err) {
+      // Uploads throw on a dropped connection; without this the spinner stopped
+      // and the file silently did not appear in the list.
+      setMsg({
+        kind: 'err',
+        text: displayError(String((err as Error)?.message || err), 'Upload fail ho gaya. Internet check karke dobara try karein.'),
+      });
     } finally {
       setUploading(false);
     }
