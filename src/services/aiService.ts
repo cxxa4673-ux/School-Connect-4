@@ -273,7 +273,9 @@ export async function sendAIChatMessage(
     weaknessKind:
       Array.isArray(data.tail) && data.tail.length ? (data.weaknessKind === 'pattern' ? 'pattern' : 'linked') : undefined,
     suggestedActions,
-    byokIgnored: data.byokIgnored === true,
+    // Only when it actually happened: every other caller compares this result
+    // shape field-for-field, and an always-present `undefined` is noise.
+    ...(data.byokIgnored === true ? { byokIgnored: true as const } : {}),
   };
 }
 

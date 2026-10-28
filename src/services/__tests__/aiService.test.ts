@@ -47,6 +47,24 @@ describe('sendAIChatMessage', () => {
       });
   });
 
+  it('reports when the server refused the key it was sent', async () => {
+    // The badge said "your own key", the quota engine charged it as BYOK, and the
+    // route refused the shape and answered with the platform key. The reply has
+    // to carry that fact or the panel keeps the wrong badge.
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => jsonResponse(200, { reply: 'ok', byokIgnored: true })),
+    );
+    const answer = await call();
+    expect(answer.byokIgnored).toBe(true);
+  });
+
+  it('leaves the flag off when the key was used', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => jsonResponse(200, { reply: 'ok' })));
+    // Not `false`: existing callers compare the whole result object.
+    expect('byokIgnored' in (await call())).toBe(false);
+  });
+
   /**
    * BYOK / community / campus keys: the quota engine picks one, and the server
    * must receive it — otherwise "Unlimited (Own Key)" is a lie and the platform
