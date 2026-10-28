@@ -57,7 +57,7 @@ import { PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from
 import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
-import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { AI_UNAVAILABLE, displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
 import { bandForClass } from '../../lib/monetization';
 import {
@@ -1495,7 +1495,10 @@ export const AIStudyTools: React.FC = () => {
                                   setShowInstructions(false);
                                 }, 1800);
                               } catch (err) {
-                                setByokError(String((err as Error)?.message || err));
+                                // A thrown message can name a backend, a bucket or a source file — the
+                                // student cannot act on any of it. Sanitise at the
+                                // capture site, raw text only behind ?dev=1.
+                                setByokError(displayError(String((err as Error)?.message || err), 'Key save nahi hui. Dobara try karein.'));
                               } finally {
                                 setByokSaving(false);
                               }
@@ -1516,7 +1519,7 @@ export const AIStudyTools: React.FC = () => {
                           </p>
                         )}
                         {byokError && (
-                          <p role="alert" className="text-xs text-amber-300 flex items-start gap-1.5">
+                          <p role="alert" className="text-xs text-[var(--ai-danger)] flex items-start gap-1.5">
                             <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
                             <span>{byokError}</span>
                           </p>
@@ -1858,7 +1861,10 @@ export const AIStudyTools: React.FC = () => {
                             setShowInstructions(false);
                           }, 1800);
                         } catch (err) {
-                          setByokError(String((err as Error)?.message || err));
+                          // A thrown message can name a backend, a bucket or a source file — the
+                                // student cannot act on any of it. Sanitise at the
+                                // capture site, raw text only behind ?dev=1.
+                                setByokError(displayError(String((err as Error)?.message || err), 'Key save nahi hui. Dobara try karein.'));
                         } finally {
                           setByokSaving(false);
                         }
@@ -1878,7 +1884,7 @@ export const AIStudyTools: React.FC = () => {
                     </p>
                   )}
                   {byokError && (
-                    <p role="alert" className="text-xs text-amber-300">
+                    <p role="alert" className="text-xs text-[var(--ai-danger)]">
                       {byokError}
                     </p>
                   )}

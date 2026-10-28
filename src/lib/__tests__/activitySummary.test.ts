@@ -7,7 +7,7 @@
  * three times the truth. Weight belongs to the colour, not the count.
  */
 import { describe, expect, it } from 'vitest';
-import { buildActivitySummary, localDayKey } from '../activity';
+import { buildActivitySummary, dayKeyOf, localDayKey } from '../activity';
 import type { DailyGoal, TestAttempt } from '../../types';
 
 const today = new Date();
@@ -73,5 +73,26 @@ describe('buildActivitySummary', () => {
     );
     expect(summary.currentStreak).toBe(3);
     expect(summary.longestStreak).toBeGreaterThanOrEqual(3);
+  });
+});
+
+describe('dayKeyOf — a calendar date is not an instant', () => {
+  it('keeps a bare YYYY-MM-DD on the day it names', () => {
+    // `new Date('2026-10-27')` is UTC midnight; west of Greenwich `new
+    // Date(...).getDate()` is the 26th, so a done goal slid onto the wrong
+    // square of the heatmap.
+    expect(dayKeyOf('2026-10-27')).toBe('2026-10-27');
+  });
+
+  it('still converts real timestamps to the viewer\'s day', () => {
+    const noon = new Date(2026, 9, 27, 12, 0, 0);
+    expect(dayKeyOf(noon.toISOString())).toBe('2026-10-27');
+    expect(dayKeyOf(noon)).toBe('2026-10-27');
+  });
+
+  it('answers an empty key for junk instead of throwing', () => {
+    expect(dayKeyOf('')).toBe('');
+    expect(dayKeyOf(null)).toBe('');
+    expect(dayKeyOf(undefined)).toBe('');
   });
 });

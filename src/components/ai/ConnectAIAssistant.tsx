@@ -54,7 +54,7 @@ import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
 import { latestAttempt } from '../../lib/preparation';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
-import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { getRoleFromId } from '../../lib/validate';
 import {
@@ -2421,7 +2421,10 @@ export const ConnectAIAssistant: React.FC = () => {
                             setByokKeyDraft('');
                             setTimeout(() => setShowByokDrawer(false), 1800);
                           } catch (err) {
-                            setByokError(String((err as Error)?.message || err));
+                            // A thrown message can name a backend, a bucket or a source file — the
+                                // student cannot act on any of it. Sanitise at the
+                                // capture site, raw text only behind ?dev=1.
+                                setByokError(displayError(String((err as Error)?.message || err), 'Key save nahi hui. Dobara try karein.'));
                           } finally {
                             setByokSaving(false);
                           }
@@ -2432,7 +2435,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       </Button>
                     </div>
                     {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
-                    {byokError && <p role="alert" className="text-xs text-amber-300">{byokError}</p>}
+                    {byokError && <p role="alert" className="text-xs text-[var(--ai-danger)]">{byokError}</p>}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
                       Share with community (other users can use this key when theirs is unavailable)
