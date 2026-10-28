@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Button } from './Button';
 import { useApp } from '../../context/AppContext';
 import { buildActivitySummary } from '../../lib/activity';
+import { latestAttempt } from '../../lib/preparation';
 import { exportTestResults, exportProgressReport } from '../../utils/pdfExport';
 
 type ExportKind = 'test' | 'progress';
@@ -51,7 +52,10 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
     await new Promise((r) => setTimeout(r, 60));
     try {
       if (kind === 'test') {
-        const attempt = testAttempts[0];
+        // Newest by `completedAt`, not by array position: a restored local
+        // bucket is not guaranteed newest-first, and exporting someone's first
+        // mock as "test result" is the wrong paper.
+        const attempt = latestAttempt(testAttempts);
         if (!attempt) {
           setToast('No test attempts to export yet');
           return;

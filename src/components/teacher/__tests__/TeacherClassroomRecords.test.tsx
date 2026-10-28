@@ -141,6 +141,38 @@ describe('TeacherGradebook', () => {
     expect(cells).not.toContain('0%');
   });
 
+  it('shows the LATEST re-attempt, not the first one it happened to read', () => {
+    render(
+      <TeacherGradebook
+        batches={[batch]}
+        students={students}
+        tests={[test('t1', 'Kinematics')]}
+        attempts={[
+          attempt({
+            id: 'first',
+            testId: 't1',
+            userSchoolConnectId: 'SC-1',
+            accuracy: 40,
+            completedAt: '2026-02-01T01:00:00.000Z',
+          }),
+          attempt({
+            id: 'retake',
+            testId: 't1',
+            userSchoolConnectId: 'SC-1',
+            accuracy: 90,
+            completedAt: '2026-03-01T01:00:00.000Z',
+          }),
+        ]}
+      />,
+    );
+    const row = Array.from(document.querySelectorAll('.gb-table tbody tr')).find((el) =>
+      el.textContent?.includes('Aarav'),
+    ) as HTMLElement;
+    // The column header already says March, so the cell must be March's score.
+    expect(within(row).getAllByText('90%').length).toBeGreaterThan(0);
+    expect(within(row).queryAllByText('40%')).toHaveLength(0);
+  });
+
   it('offers a CSV export once there is something to export', () => {
     render(
       <TeacherGradebook

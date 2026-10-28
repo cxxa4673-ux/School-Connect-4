@@ -9,7 +9,9 @@ import {
   dateInAppZone,
   daysBetweenIso,
   isIsoDate,
+  mondayOfIso,
   recentDays,
+  weekdayOfIso,
 } from '../appDate';
 
 /** A real UTC instant, written out so the case reads like the clock. */
@@ -87,5 +89,40 @@ describe('isIsoDate', () => {
     expect(isIsoDate('22/10/2026')).toBe(false);
     expect(isIsoDate(20261022)).toBe(false);
     expect(isIsoDate(undefined)).toBe(false);
+  });
+});
+
+describe('weekdayOfIso / mondayOfIso — the week grid is a calendar fact', () => {
+  it('reads the weekday of the DATE, not of the device clock', () => {
+    // 2026-10-27 was a Tuesday in Kolkata, whatever timezone the test runs in.
+    expect(weekdayOfIso('2026-10-27')).toBe(2);
+    expect(weekdayOfIso('2026-10-25')).toBe(0); // Sunday
+    expect(weekdayOfIso('2026-10-26')).toBe(1); // Monday
+    expect(weekdayOfIso('2026-10-31')).toBe(6); // Saturday
+  });
+
+  it('refuses anything that is not a real date key', () => {
+    expect(weekdayOfIso('27/10/2026')).toBeNull();
+    expect(weekdayOfIso('2026-10-27T00:00:00Z')).toBeNull();
+    expect(mondayOfIso('nope')).toBe('');
+  });
+
+  it('lands on the Monday of the week — Sunday belongs to the week before', () => {
+    expect(mondayOfIso('2026-10-27')).toBe('2026-10-26'); // Tue → Mon
+    expect(mondayOfIso('2026-10-26')).toBe('2026-10-26'); // Mon → itself
+    expect(mondayOfIso('2026-10-30')).toBe('2026-10-26'); // Fri
+    expect(mondayOfIso('2026-10-25')).toBe('2026-10-19'); // Sun → previous Mon
+  });
+
+  it('keeps the Mon–Fri columns consecutive across a month end', () => {
+    const monday = mondayOfIso('2026-10-01'); // Thu 1 Oct 2026
+    expect(monday).toBe('2026-09-28');
+    expect([0, 1, 2, 3, 4].map((i) => addDaysIso(monday, i))).toEqual([
+      '2026-09-28',
+      '2026-09-29',
+      '2026-09-30',
+      '2026-10-01',
+      '2026-10-02',
+    ]);
   });
 });

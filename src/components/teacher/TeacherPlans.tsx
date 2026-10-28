@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, Pencil, Plus, Trash2, X } from 'lucide-react';
 import type { Batch } from '../../types';
 import { useApp } from '../../context/AppContext';
+import { addDaysIso, mondayOfIso } from '../../lib/appDate';
 import {
   newId,
   normalisePlan,
@@ -43,21 +44,23 @@ const STATUS_LABEL: Record<LessonStatus, string> = {
   taught: 'Taught',
 };
 
-/** Monday of the week that contains `date`, as a local date key. */
+/**
+ * Monday of the week that contains `date`, as the SCHOOL's date key.
+ *
+ * Both halves used to be device-local: `date.getDay()` read the browser's
+ * weekday while the key was written in IST, and `addDays` turned a date key into
+ * local midnight and formatted it back through IST. On a laptop east of IST
+ * (Auckland is UTC+13) that combination started the board on a Sunday and
+ * shifted every column by a day; on a device in the Americas it could clip a
+ * plan at the edge of the week. A week grid is a calendar fact about the campus,
+ * so it is computed from the date string alone.
+ */
 const mondayOf = (date: Date): string => {
-  const day = new Date(date);
-  const weekday = day.getDay(); // 0 = Sunday
-  const backToMonday = weekday === 0 ? 6 : weekday - 1;
-  day.setDate(day.getDate() - backToMonday);
-  return todayKey(day);
+  const key = todayKey(date);
+  return mondayOfIso(key) || key;
 };
 
-const addDays = (dateKey: string, days: number): string => {
-  const [year, month, day] = dateKey.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  date.setDate(date.getDate() + days);
-  return todayKey(date);
-};
+const addDays = (dateKey: string, days: number): string => addDaysIso(dateKey, days) || dateKey;
 
 const dayLabel = (dateKey: string): string => {
   const [year, month, day] = dateKey.split('-').map(Number);

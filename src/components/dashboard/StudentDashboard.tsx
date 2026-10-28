@@ -40,6 +40,7 @@ import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
+import { latestAttempt as latestAttemptOf } from '../../lib/preparation';
 import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests } from '../../lib/trackRules';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
@@ -212,7 +213,15 @@ export const StudentDashboard: React.FC = () => {
 
   const [activeSubjectTab, setActiveSubjectTab] = useState<DashboardSubjectTab>('All');
 
-  const latestAttempt = testAttempts[0];
+  /**
+   * The scorecard the "latest attempt" cards talk about.
+   *
+   * `testAttempts[0]` assumed the array is newest-first. Supabase mode sorts it,
+   * but the local buckets (restored backups, seeded demo data, an account that
+   * came back from another device) keep insertion order — so the dashboard could
+   * headline a months-old mock. `latestAttempt()` sorts by `completedAt`.
+   */
+  const latestAttempt = useMemo(() => latestAttemptOf(testAttempts), [testAttempts]);
   // An independent aspirant may still choose to take a test, but their home
   // dashboard must not imply that they belong to an institution's CBT setup.
   const isIndependentAspirant = currentUser.accountType === 'independent' || !currentUser.institutionId;

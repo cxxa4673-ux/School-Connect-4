@@ -105,6 +105,26 @@ describe('TeacherPerformance', () => {
     expect(screen.queryAllByText('Meera Rao')).toHaveLength(0); // no marks → not ranked
   });
 
+  it('counts a re-sat paper once when reporting missing work', () => {
+    // Same student sits t1 twice: two attempts, but only two (student, paper)
+    // cells are filled — the class total must not shrink because of a retake.
+    render(
+      <TeacherPerformance
+        {...props}
+        attempts={[
+          attempt('s1', 't1', 80),
+          { ...attempt('s1', 't1', 60), id: 'a-retake', completedAt: '2026-09-03T00:00:00.000Z' },
+          attempt('s1', 't2', 90),
+        ]}
+      />,
+    );
+    const stats = Array.from(document.querySelectorAll('.stat-value')).map((el) =>
+      (el.textContent || '').replace(/\s+/g, ' ').trim(),
+    );
+    // 3 students × 2 sat papers = 6 expected, 2 distinct submitted.
+    expect(stats[3]).toBe('4');
+  });
+
   it('moves the target and with it the "at or above" count', () => {
     render(<TeacherPerformance {...props} />);
     const target = screen.getByLabelText('Target percentage') as HTMLInputElement;

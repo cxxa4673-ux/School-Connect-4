@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
+import { geminiKeyProblem } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
 import {
   bandForClass,
@@ -628,7 +629,20 @@ export const PlanEntitlementBanner: React.FC = () => {
               variant="success"
               size="sm"
               onClick={() => {
-                saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity, currentUser.email, currentUser.standardClass);
+                // Validate before saving: the flash used to say "your key is
+                // saved" for any 12+ character string, while the request
+                // builders dropped it and the platform key answered.
+                const problem = geminiKeyProblem(byokDraft);
+                if (problem) {
+                  showFlash(false, problem);
+                  return;
+                }
+                try {
+                  saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity, currentUser.email, currentUser.standardClass);
+                } catch (err) {
+                  showFlash(false, String((err as Error)?.message || err));
+                  return;
+                }
                 setTick((t) => t + 1);
                 showFlash(
                   true,

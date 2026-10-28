@@ -66,6 +66,7 @@ import {
   checkAndConsumeAiQuota,
 } from '../../services/monetizationService';
 import { createDefaultUserSubscription } from '../../lib/monetization';
+import { geminiKeyProblem } from '../../lib/geminiKey';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 
 /**
@@ -490,6 +491,8 @@ export const AIStudyTools: React.FC = () => {
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
+  /** Why the pasted key was refused — shown under the field that was typed in. */
+  const [byokError, setByokError] = useState<string | null>(null);
   const [showInstructions, setShowInstructions] = useState(false);
   const [result, setResult] = useState<StudyResult | null>(null);
   const resultAtRef = useRef<string | null>(null);
@@ -1468,6 +1471,15 @@ export const AIStudyTools: React.FC = () => {
                             onClick={() => {
                               setByokSaving(true);
                               setByokSaved(false);
+                              setByokError(null);
+                              // Refuse an unusable key here, where the promise is
+                              // made — never save it and claim it is answering.
+                              const problem = geminiKeyProblem(byokKeyDraft);
+                              if (problem) {
+                                setByokError(problem);
+                                setByokSaving(false);
+                                return;
+                              }
                               try {
                                 saveUserByokGeminiKey(
                                   currentUser.id,
@@ -1482,6 +1494,8 @@ export const AIStudyTools: React.FC = () => {
                                   setShowByokDrawer(false);
                                   setShowInstructions(false);
                                 }, 1800);
+                              } catch (err) {
+                                setByokError(String((err as Error)?.message || err));
                               } finally {
                                 setByokSaving(false);
                               }
@@ -1498,7 +1512,13 @@ export const AIStudyTools: React.FC = () => {
                         {byokSaved && (
                           <p className="text-xs text-emerald-400 flex items-center gap-1.5">
                             <Check className="w-3.5 h-3.5" />
-                            Key saved! Unlimited AI unlocked — try generating again.
+                            Key saved. Your own key now answers your AI runs, up to 200 a day.
+                          </p>
+                        )}
+                        {byokError && (
+                          <p role="alert" className="text-xs text-amber-300 flex items-start gap-1.5">
+                            <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
+                            <span>{byokError}</span>
                           </p>
                         )}
                         <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
@@ -1816,6 +1836,13 @@ export const AIStudyTools: React.FC = () => {
                       onClick={() => {
                         setByokSaving(true);
                         setByokSaved(false);
+                        setByokError(null);
+                        const problem = geminiKeyProblem(byokKeyDraft);
+                        if (problem) {
+                          setByokError(problem);
+                          setByokSaving(false);
+                          return;
+                        }
                         try {
                           saveUserByokGeminiKey(
                             currentUser.id,
@@ -1830,6 +1857,8 @@ export const AIStudyTools: React.FC = () => {
                             setShowByokDrawer(false);
                             setShowInstructions(false);
                           }, 1800);
+                        } catch (err) {
+                          setByokError(String((err as Error)?.message || err));
                         } finally {
                           setByokSaving(false);
                         }
@@ -1846,6 +1875,11 @@ export const AIStudyTools: React.FC = () => {
                   {byokSaved && (
                     <p className="text-xs text-emerald-400">
                       Key saved. Your own key now carries your AI requests, up to 200 a day.
+                    </p>
+                  )}
+                  {byokError && (
+                    <p role="alert" className="text-xs text-amber-300">
+                      {byokError}
                     </p>
                   )}
                   <label className="flex items-center gap-2 text-xs text-slate-400">

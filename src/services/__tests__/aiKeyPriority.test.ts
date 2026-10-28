@@ -40,8 +40,8 @@ const makeStudent = (over: Partial<UserProfile> = {}): UserProfile => ({
   ...over,
 });
 
-const OTHER_KEY = 'AIzaSySomebodyElsesCommunityKey123';
-const MY_KEY = 'AIzaSyMyOwnPersonalKey987654321';
+const OTHER_KEY = 'AIzaSyD-somebodyElsesCommunityKey1234567890ab';
+const MY_KEY = 'AIzaSyD-myOwnPersonalKey1234567890abcdefghij';
 
 describe('AI key priority', () => {
   beforeEach(() => {

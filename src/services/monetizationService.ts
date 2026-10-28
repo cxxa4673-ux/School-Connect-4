@@ -19,6 +19,7 @@ import {
 } from '../lib/monetization';
 import type { Institution, UserProfile } from '../types';
 import { dateInAppZone } from '../lib/appDate';
+import { GEMINI_KEY_REFUSED, isGeminiKey } from '../lib/geminiKey';
 
 const CONFIG_STORAGE_KEY = 'sc_monetization_config_v3';
 const SUB_STORAGE_PREFIX = 'sc_user_subscription_v3_';
@@ -477,6 +478,19 @@ export function saveUserByokGeminiKey(
   }
   const current = loadUserSubscription(userId);
   const clean = apiKey.trim();
+  /**
+   * A key that no request builder will send is not a saved key.
+   *
+   * The engine accepted any 12+ character string, the panel said "Saved! Your
+   * own key now carries your AI requests", and then `sendAIChatMessage` /
+   * `runStudyTool` dropped it before sending because it was not shaped like a
+   * Gemini key — the platform key answered while the badge claimed "Your own
+   * key". Refusing here (and saying why in the same form) is the only honest
+   * option: either the key works, or nothing was saved.
+   */
+  if (clean && !isGeminiKey(clean)) {
+    throw new Error(GEMINI_KEY_REFUSED);
+  }
   const oldKey = current.byokGeminiKey?.trim();
   const next: UserSubscriptionState = {
     ...current,
@@ -588,6 +602,11 @@ export function addToCommunityKeyPool(
   const clean = apiKey.trim();
   if (!clean || clean.length < 12) {
     throw new Error('Access key too short to be valid');
+  }
+  // A shared key that cannot answer a request just burns the pool's daily
+  // counter and shows other students "community" while the platform key replies.
+  if (!isGeminiKey(clean)) {
+    throw new Error(GEMINI_KEY_REFUSED);
   }
   if (typeof window === 'undefined') {
     return normalizeKeyEntry({ key: clean, contributorId, contributorName });
@@ -763,7 +782,10 @@ export function checkAndConsumeAiQuota(
   // ── Priority 1: User's own BYOK key (Class 9+ students & teachers only) ──
   // User's own key has a daily limit of 200 requests.
   // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
-  if (canUseOwnKey && userKey && userKey.length >= 12) {
+  // Shape-checked, not length-checked: a stored value that is not a Gemini key
+  // cannot answer (the request builders drop it), so letting it win here made
+  // the panel promise "your own key" while the platform key replied.
+  if (canUseOwnKey && isGeminiKey(userKey)) {
     const USER_KEY_DAILY_LIMIT = 200;
     const dU = sub.byokDailyUsage[kind] || 0;
     const mU = sub.byokMonthlyUsage[kind] || 0;
@@ -840,7 +862,7 @@ export function checkAndConsumeAiQuota(
   // Campus key usage is tracked in campusByokDailyUsage/campusByokMonthlyUsage —
   // independent from the user's own BYOK counters. Does NOT consume plan quota.
   const CAMPUS_KEY_DAILY_LIMIT = 300;
-  if (schoolKey && schoolKey.length >= 12) {
+  if (isGeminiKey(schoolKey)) {
     const dU = sub.campusByokDailyUsage[kind] || 0;
     const mU = sub.campusByokMonthlyUsage[kind] || 0;
     const totalDailyUsed =

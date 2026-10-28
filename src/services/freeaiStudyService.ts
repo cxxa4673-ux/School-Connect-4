@@ -18,6 +18,7 @@
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
+import { usableGeminiKey } from '../lib/geminiKey';
 import { STUDY_BROWSER_WAIT_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from '../lib/aiTimeBudget';
 
 export interface StudyQuizQuestion {
@@ -61,8 +62,11 @@ export interface StudyToolInput {
   count?: number;
 }
 
-/** Google AI Studio key shape. Anything else is dropped before it is sent. */
-const BYOK_SHAPE = /^AIza[0-9A-Za-z_-]{30,70}$/;
+/**
+ * Google AI Studio key shape. Anything else is dropped before it is sent — the
+ * definition lives in `lib/geminiKey` so the save form, the quota engine and
+ * this request builder can never disagree about what "a key" is.
+ */
 
 /**
  * What a student reads when a study-tool call is rejected for auth reasons and
@@ -117,8 +121,7 @@ export async function runStudyTool(
   const callerSignal = opts?.signal;
   // The key the quota engine selected for this run (own / community / campus).
   // Only the accepted shape travels; the server re-checks and never logs it.
-  const byokKey = (opts?.byokKey || '').trim();
-  const acceptedKey = BYOK_SHAPE.test(byokKey) ? byokKey : undefined;
+  const acceptedKey = usableGeminiKey(opts?.byokKey);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), STUDY_BROWSER_WAIT_MS);
   const relayAbort = () => controller.abort();

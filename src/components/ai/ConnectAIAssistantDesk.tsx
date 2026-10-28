@@ -47,10 +47,12 @@ import {
   checkAndConsumeAiQuota,
 } from '../../services/monetizationService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
+import { geminiKeyProblem } from '../../lib/geminiKey';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
+import { latestAttempt } from '../../lib/preparation';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
@@ -149,6 +151,19 @@ export const ConnectAIAssistant: React.FC = () => {
       : testAttempts || [];
 
   /**
+   * The paper the "Last Attempted Test Analysis" card is about.
+   *
+   * `testAttempts` is kept newest-FIRST, so `attemptsForDisplay[length - 1]` was
+   * the student's very first paper — the card said "you recently completed" and
+   * the Diagnose button then analysed a months-old test. Sorted copy, newest
+   * first, so the card and the button agree with the label.
+   */
+  const latestAttemptForDisplay = React.useMemo(
+    () => latestAttempt(attemptsForDisplay),
+    [attemptsForDisplay],
+  );
+
+  /**
    * This is the destructive one: wipes the active conversation AND every
    * archived thread in the History list (context + localStorage), so nothing
    * is replayed as memory on the next login. Two-step confirm because it is
@@ -205,6 +220,8 @@ export const ConnectAIAssistant: React.FC = () => {
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
+  /** Why the pasted key was refused — shown under the field it was typed in. */
+  const [byokError, setByokError] = useState<string | null>(null);
   const [showByokInstructions, setShowByokInstructions] = useState(false);
 
   // Attached Image state for Vision / Multimodal Doubt Solving
@@ -2023,7 +2040,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 /* HOMEPAGE SECTIONS: MISTAKE CARD + PROMPT ASSIST + CHAT HISTORY */
                 <>
                   {/* RECENT EXAM MISTAKE HELPER CARD (If tests exist) */}
-                  {attemptsForDisplay.length > 0 && (
+                  {latestAttemptForDisplay && (
                     <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[var(--ai-brand)]/10 via-[var(--ai-brand)]/5 to-transparent border border-[var(--ai-brand)]/30 text-[var(--ai-ink)]">
                       <div className="ai-card-title mb-2 flex items-center justify-between text-[var(--ai-brand)]">
                         <div className="flex items-center gap-1.5">
@@ -2045,7 +2062,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             {childDisplayName} recently completed{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1]
+                              {latestAttemptForDisplay!
                                 .testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to review mistake patterns and get guided
@@ -2055,7 +2072,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             Batch recently attempted{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1]
+                              {latestAttemptForDisplay!
                                 .testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to analyze class error distribution and
@@ -2065,7 +2082,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             You recently completed{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1]
+                              {latestAttemptForDisplay!
                                 .testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to get instant solutions and explanation for
@@ -2075,7 +2092,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       </p>
                       <Button variant="primary" fullWidth onClick={() =>
                           handleAnalyzeAttempt(
-                            attemptsForDisplay[attemptsForDisplay.length - 1],
+                            latestAttemptForDisplay!,
                           )
                         }>
                         <Sparkles className="w-3.5 h-3.5 text-[var(--ai-accent)]" />
@@ -2369,6 +2386,15 @@ export const ConnectAIAssistant: React.FC = () => {
                         onClick={() => {
                           setByokSaving(true);
                           setByokSaved(false);
+                          setByokError(null);
+                          // A key that no request builder would send must not be
+                          // stored and announced as "your own key is answering".
+                          const problem = geminiKeyProblem(byokKeyDraft);
+                          if (problem) {
+                            setByokError(problem);
+                            setByokSaving(false);
+                            return;
+                          }
                           try {
                             saveUserByokGeminiKey(
                               currentUser.id,
@@ -2380,6 +2406,8 @@ export const ConnectAIAssistant: React.FC = () => {
                             setByokSaved(true);
                             setByokKeyDraft('');
                             setTimeout(() => setShowByokDrawer(false), 1800);
+                          } catch (err) {
+                            setByokError(String((err as Error)?.message || err));
                           } finally {
                             setByokSaving(false);
                           }
@@ -2390,6 +2418,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       </Button>
                     </div>
                     {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
+                    {byokError && <p role="alert" className="text-xs text-amber-300">{byokError}</p>}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
                       Share with community (other users can use this key when theirs is unavailable)

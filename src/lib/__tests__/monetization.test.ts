@@ -181,7 +181,7 @@ describe('Monetization v3.0 Engine & Zero-Loss Locks', () => {
 
     // Student with personal BYOK Gemini key gets unlimited AI
     const student = makeStudent({ id: 'stu-byok' });
-    saveUserByokGeminiKey(student.id, 'AIzaSyTestUserKey123456');
+    saveUserByokGeminiKey(student.id, 'AIzaSyD-ownKeyForStudyTools1234567890abcdefgh');
     const byokCheck = checkAndConsumeAiQuota(student, 'aiTools', null, true);
     expect(byokCheck.allowed).toBe(true);
     expect(byokCheck.usingByok).toBe(true);

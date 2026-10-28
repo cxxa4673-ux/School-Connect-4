@@ -11,6 +11,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
+import { geminiKeyProblem } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
 import {
   ensureInstitutionLicense,
@@ -209,21 +210,32 @@ export const InstitutionSeatControlPanel: React.FC = () => {
               size="sm"
               onClick={() => {
                 const campusKey = schoolByokDraft.trim();
-                saveInstitutionLicense({
-                  ...license,
-                  schoolByokGeminiKey: campusKey || undefined,
-                  schoolByokContributeCommunity: campusKey.length >= 12,
-                });
-                if (campusKey.length >= 12) {
-                  addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
+                // A campus key has to be one the AI requests can actually send,
+                // otherwise hundreds of students are promised "campus AI" that
+                // the platform key silently answers instead.
+                const problem = geminiKeyProblem(campusKey);
+                if (problem) {
+                  flash(false, problem);
+                  return;
+                }
+                try {
+                  saveInstitutionLicense({
+                    ...license,
+                    schoolByokGeminiKey: campusKey || undefined,
+                    schoolByokContributeCommunity: !!campusKey,
+                  });
+                  if (campusKey) {
+                    addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
+                  }
+                } catch (err) {
+                  flash(false, String((err as Error)?.message || err));
+                  return;
                 }
                 setConfig(loadMonetizationConfig());
                 flash(
                   true,
                   campusKey
-                    ? campusKey.length >= 12
-                      ? 'Campus AI key saved and shared with community! All students, teachers, and community members now have Unlimited AI.'
-                      : 'Campus AI key saved! All active students and teachers now have Unlimited AI.'
+                    ? 'Campus AI key saved and shared with community! All students, teachers, and community members now have Unlimited AI.'
                     : 'Cleared campus AI key; using standard campus AI quotas.',
                 );
                 setShowSchoolByok(false);

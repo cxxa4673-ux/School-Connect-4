@@ -10,6 +10,7 @@
  */
 
 import { logger } from '../lib/logger';
+import { usableGeminiKey } from '../lib/geminiKey';
 import { UserRole, ExamType, TestAttempt, UserProfile, SyllabusChapter, SubjectName, AIChatMessage } from '../types';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
@@ -230,8 +231,8 @@ export async function sendAIChatMessage(
   }
   // Only the shape the server accepts; anything else is dropped here rather
   // than sent and rejected there.
-  const key = typeof byokKey === 'string' ? byokKey.trim() : '';
-  if (/^AIza[0-9A-Za-z_-]{30,70}$/.test(key)) body.byokKey = key;
+  const key = usableGeminiKey(byokKey);
+  if (key) body.byokKey = key;
 
   const data = await postJson<{
     reply?: string;

@@ -140,7 +140,13 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     rosterAttempts.forEach((list, studentId) => {
       for (const attempt of list) {
         const bucket = byTest.get(attempt.testId) || new Map<string, TestAttempt>();
-        if (!bucket.has(studentId)) bucket.set(studentId, attempt);
+        // Re-attempts: keep the LATEST paper, not the first one seen. The
+        // column header already prints the newest `completedAt`, so keeping the
+        // first attempt showed a student's old score under the new date (and
+        // dragged the row/class average with it).
+        const prev = bucket.get(studentId);
+        const stamp = String(attempt.completedAt || '');
+        if (!prev || stamp >= String(prev.completedAt || '')) bucket.set(studentId, attempt);
         byTest.set(attempt.testId, bucket);
       }
     });

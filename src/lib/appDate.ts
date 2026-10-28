@@ -90,6 +90,36 @@ export function daysBetweenIso(from: string, to: string): number | null {
   return Math.round((b - a) / 86_400_000);
 }
 
+/**
+ * Weekday of a calendar date — 0 = Sunday … 6 = Saturday.
+ *
+ * Parsed as UTC midnight on purpose: the weekday of `2026-10-27` is a property
+ * of the date, not of the device. `new Date('2026-10-27T00:00:00').getDay()`
+ * reads the browser's local date, so a laptop in Auckland or Los Angeles
+ * answered a different weekday for the same school date — and the lesson-plan
+ * board then started its week on a Sunday.
+ *
+ * Returns null for anything that is not a real `YYYY-MM-DD`.
+ */
+export function weekdayOfIso(iso: string): number | null {
+  if (!isIsoDate(iso)) return null;
+  const stamp = Date.parse(`${iso}T00:00:00Z`);
+  if (!Number.isFinite(stamp)) return null;
+  return new Date(stamp).getUTCDay();
+}
+
+/**
+ * The Monday of the week containing `iso` (a school week runs Mon–Fri).
+ *
+ * Uses `weekdayOfIso` + `addDaysIso` so the answer depends only on the date.
+ */
+export function mondayOfIso(iso: string): string {
+  const weekday = weekdayOfIso(iso);
+  if (weekday === null) return '';
+  const backToMonday = weekday === 0 ? 6 : weekday - 1;
+  return addDaysIso(iso, -backToMonday);
+}
+
 /** The last `count` calendar dates ending today (school days, oldest first). */
 export function recentDays(count: number, today = appToday()): string[] {
   if (!isIsoDate(today) || !Number.isFinite(count) || count <= 0) return [];

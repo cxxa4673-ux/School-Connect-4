@@ -70,6 +70,32 @@ export function activityDay(at: string) {
   const d = new Date(at);
   return Number.isNaN(d.getTime()) ? "" : localDayKey(d);
 }
+/**
+ * The newest attempt in a list — the one "Last Attempted Test Analysis" means.
+ *
+ * `testAttempts` is stored newest-FIRST, and the assistant panel used to read
+ * `attempts[attempts.length - 1]` for both the card text and the Diagnose
+ * button. That is the student's *first* paper, so the card said "you recently
+ * completed <months-old mock>" and the analysis ran on the wrong attempt.
+ *
+ * Sorted by `completedAt` (descending) instead of trusting array order, so the
+ * card and the button agree no matter how the list arrived — localStorage,
+ * Supabase, the parent mirror (which flattens several children into one list),
+ * or a merged offline queue. Rows without a readable date keep their relative
+ * order at the end rather than jumping to the top.
+ */
+export function latestAttempt<T extends { completedAt?: string }>(
+  attempts: T[] | null | undefined,
+): T | null {
+  const list = (Array.isArray(attempts) ? attempts : []).filter(Boolean);
+  if (!list.length) return null;
+  const stamp = (row: T) => {
+    const t = Date.parse(String(row?.completedAt || ""));
+    return Number.isFinite(t) ? t : Number.NEGATIVE_INFINITY;
+  };
+  return list.reduce((best, row) => (stamp(row) > stamp(best) ? row : best), list[0]);
+}
+
 export function ownAttempts(
   attempts: TestAttempt[],
   uid: string,
