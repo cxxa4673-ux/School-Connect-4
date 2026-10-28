@@ -128,14 +128,17 @@ describe('timetable helpers', () => {
   });
 
   it('finds the next class today, then rolls into the week', () => {
-    const mondayMorning = new Date('2026-10-26T08:00:00');
+    // Written as IST instants on purpose: a period time is the SCHOOL's clock, so
+    // "08:00 on Monday" means 08:00 at the campus, not 08:00 wherever the
+    // browser happens to be.
+    const mondayMorning = new Date('2026-10-26T08:00:00+05:30');
     const slots = [
       slot({ id: 'm1', dayOfWeek: 1, periodNo: 1, startTime: '09:00' }),
       slot({ id: 't1', dayOfWeek: 2, periodNo: 1, startTime: '10:00' }),
     ];
     expect(nextClass(slots, mondayMorning)?.slot.id).toBe('m1');
 
-    const mondayNoon = new Date('2026-10-26T12:00:00');
+    const mondayNoon = new Date('2026-10-26T12:00:00+05:30');
     const rolled = nextClass(slots, mondayNoon);
     expect(rolled?.slot.id).toBe('t1');
     expect(rolled?.inDays).toBe(1);

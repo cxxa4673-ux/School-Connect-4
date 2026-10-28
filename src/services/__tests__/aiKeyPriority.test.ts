@@ -81,6 +81,20 @@ describe('AI key priority', () => {
     expect(ownPoolEntry.dailyUsed).toBe(0);
   });
 
+  it('still lets the field be cleared, and refuses a key that cannot answer', () => {
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY);
+    expect(checkAndConsumeAiQuota(student, 'aiChat', null, false).byokSource).toBe('user');
+
+    // Clearing the field is how a key is removed — never an error.
+    saveUserByokGeminiKey(student.id, '');
+    expect(checkAndConsumeAiQuota(student, 'aiChat', null, false).usingByok).toBe(false);
+
+    // A string the request builders would drop must not be stored as a key.
+    expect(() => saveUserByokGeminiKey(student.id, 'not-a-gemini-key-1234')).toThrow(/AIza/);
+    expect(checkAndConsumeAiQuota(student, 'aiChat', null, false).usingByok).toBe(false);
+  });
+
   it('never picks a pool entry that is not a sendable key', () => {
     // A junk entry saved before the shape check existed: the pool would have
     // spent its own counter while the platform key answered, and the badge would

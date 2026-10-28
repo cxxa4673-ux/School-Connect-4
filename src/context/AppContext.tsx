@@ -9778,7 +9778,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addDailyGoal = (goal: Omit<DailyGoal, 'id' | 'userId'>) => {
     const newGoal: DailyGoal = {
       ...goal,
-      id: `dg_${Date.now()}`,
+      id: uniqueLocalId('dg'),
       userId: currentUser.id,
     };
     setDailyGoals((prev) => [newGoal, ...prev]);

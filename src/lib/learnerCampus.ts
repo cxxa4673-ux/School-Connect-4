@@ -8,7 +8,7 @@
  * The shapes mirror `GET /api/learner/classroom` (src/server/learnerClassroom.ts).
  */
 
-import { dateInAppZone } from './appDate';
+import { dateInAppZone, minutesInAppZone } from './appDate';
 
 export type AttendanceStatus = 'present' | 'absent' | 'late';
 
@@ -171,7 +171,10 @@ export function nextClass(
   const list = Array.isArray(slots) ? slots : [];
   if (!list.length) return null;
   const today = weekdayIndex(now);
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  // The SCHOOL's clock, not the device's: a slot is "11:00 at the campus", so a
+  // student in another timezone must not be told a class that already started is
+  // the next one (or that tomorrow's is today's).
+  const nowMinutes = minutesInAppZone(now);
 
   for (let offset = 0; offset < 7; offset += 1) {
     const day = ((today - 1 + offset) % 7) + 1;

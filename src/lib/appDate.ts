@@ -59,6 +59,38 @@ export function dateInAppZone(date: Date = new Date()): string {
   return year && month && day ? `${year}-${month}-${day}` : '';
 }
 
+const clockFormatter = new Intl.DateTimeFormat('en-GB', {
+  timeZone: APP_TIME_ZONE,
+  hour: '2-digit',
+  minute: '2-digit',
+  hour12: false,
+});
+
+/**
+ * Minutes since midnight *in the school's day* — 0…1439.
+ *
+ * A timetable slot is a wall-clock fact about the campus ("Period 3 starts at
+ * 11:00"), so "is 11:00 still ahead of us?" has to be asked on the school's
+ * clock. `now.getHours()` asks the DEVICE's clock: a student in Dubai at 10:00
+ * local was told an 11:00 IST class was still to come when it had already
+ * started, and one in London was pushed a day ahead.
+ *
+ * Returns 0 for an invalid date rather than `NaN` (which would make every
+ * comparison false and hide the whole day's timetable).
+ */
+export function minutesInAppZone(date: Date = new Date()): number {
+  if (!(date instanceof Date) || Number.isNaN(date.getTime())) return 0;
+  const parts = clockFormatter.formatToParts(date);
+  const pick = (type: Intl.DateTimeFormatPartTypes): number => {
+    const raw = parts.find((part) => part.type === type)?.value || '';
+    const n = Number(raw);
+    return Number.isFinite(n) ? n : 0;
+  };
+  // `hour12: false` can render midnight as "24" in some ICU versions.
+  const hours = pick('hour') % 24;
+  return hours * 60 + pick('minute');
+}
+
 /** Today, as the school records it. */
 export function appToday(): string {
   return dateInAppZone(new Date());

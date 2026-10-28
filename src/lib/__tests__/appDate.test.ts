@@ -10,6 +10,7 @@ import {
   daysBetweenIso,
   isIsoDate,
   mondayOfIso,
+  minutesInAppZone,
   recentDays,
   weekdayOfIso,
 } from '../appDate';
@@ -124,5 +125,20 @@ describe('weekdayOfIso / mondayOfIso — the week grid is a calendar fact', () =
       '2026-10-01',
       '2026-10-02',
     ]);
+  });
+});
+
+describe('minutesInAppZone — the school clock, not the device clock', () => {
+  it('reads IST minutes regardless of where the device thinks it is', () => {
+    // 09:00 UTC = 14:30 IST
+    expect(minutesInAppZone(new Date('2026-10-27T09:00:00Z'))).toBe(14 * 60 + 30);
+    // 18:30 UTC = 00:00 IST the next day
+    expect(minutesInAppZone(new Date('2026-10-27T18:30:00Z'))).toBe(0);
+    // 18:29 UTC = 23:59 IST
+    expect(minutesInAppZone(new Date('2026-10-27T18:29:00Z'))).toBe(23 * 60 + 59);
+  });
+
+  it('answers 0 for junk instead of NaN (which would silence every comparison)', () => {
+    expect(minutesInAppZone(new Date('nope'))).toBe(0);
   });
 });

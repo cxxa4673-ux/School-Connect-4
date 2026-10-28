@@ -30,6 +30,7 @@ import {
 } from '../ui/animations';
 import { GoalCard, Pill, ProgressBar, RadialProgress, SectionHead } from './GoalUI';
 import { Button } from '../ui/Button';
+import { uniqueLocalId } from '../../lib/localId';
 
 /**
  * Daily Targets — EK page, EK design.
@@ -61,7 +62,9 @@ export const DailyGoalsTracker: React.FC = () => {
     e.preventDefault();
     if (!title.trim() || !Number.isInteger(targetCount) || targetCount < 1 || targetCount > 10000) return;
     const newGoal: DailyGoal = {
-      id: `goal_${Date.now()}`,
+      // Two goals added in the same millisecond shared an id, and the list
+      // de-dupes/keys by id — the second one replaced the first.
+      id: uniqueLocalId('goal'),
       userId: currentUser.id,
       title,
       targetCount,

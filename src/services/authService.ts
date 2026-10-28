@@ -45,6 +45,7 @@ import {
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword, type ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
+import { uniqueLocalId } from '../lib/localId';
 import { isInstituteDesignation } from '../lib/designations';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
@@ -745,7 +746,10 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
   const isFounder = p.role === 'institution_admin' && p.instituteDesignation === 'teacher';
   const teaches = p.role === 'teacher' || isFounder;
   return {
-    id: id || `user_${Date.now()}`,
+    // `Date.now()` alone gave two accounts created in the same millisecond the
+    // same id — and an id is the storage key for every bucket this app writes,
+    // so the two sign-ups would share each other's attempts and chats.
+    id: id || uniqueLocalId('user'),
     name: p.name.trim(),
     email: p.email.trim().toLowerCase(),
     role: p.role,
