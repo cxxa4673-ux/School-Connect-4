@@ -12150,7 +12150,7 @@ GRANT EXECUTE ON FUNCTION public.test_paper(text) TO authenticated, service_role
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- FILE: 20261028161000_guard_empty_paper_rows.sql
+-- FILE: 20261028154842_guard_empty_paper_rows.sql
 -- Log-free guard against published 0-question bank papers (the 149 shells
 -- came back on 2026-10-28 while the old build was still live). Skips the
 -- bad row in the trigger; creates no log table, so #2 stays deleted.
