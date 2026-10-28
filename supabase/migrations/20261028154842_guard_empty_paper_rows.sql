@@ -1,5 +1,5 @@
 -- ============================================================================
--- 20261028161000 — Empty published bank paper: log-free row guard
+-- 20261028154842 — Empty published bank paper: log-free row guard
 -- ============================================================================
 -- WHY THIS EXISTS (regression, 2026-10-28 15:46 UTC):
 -- Round 4 deleted the whole #2 subsystem (log table + `zz_reject_empty_bank_paper`
