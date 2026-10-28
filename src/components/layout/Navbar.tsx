@@ -384,7 +384,8 @@ export const Navbar: React.FC = () => {
                 <span>{examYearLabel}</span>
                 {examDaysLeft !== null && (
                   <span className="hidden xl:inline font-mono text-emerald-300">
-                    · {examDaysLeft}d left
+                    {/* "0d left" reads like a stopped counter on exam day. */}
+                    {examDaysLeft === 0 ? '· today' : `· ${examDaysLeft}d left`}
                   </span>
                 )}
                 <ChevronDown className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />

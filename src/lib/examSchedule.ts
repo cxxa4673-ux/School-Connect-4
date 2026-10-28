@@ -27,17 +27,32 @@ export function nextExamDate(exam: string, now: Date = new Date()): Date | null 
   const w = EXAM_WINDOWS[exam];
   if (!w) return null;
   let d = new Date(now.getFullYear(), w.month, w.day, 12, 0, 0, 0);
-  if (d.getTime() < now.getTime()) {
+  // Roll forward only once the window's DAY is over — comparing against the
+  // instant meant that at 12:01 on exam day the noon anchor was already in the
+  // past, so the navbar jumped from "today" straight to next year's date while
+  // the student was sitting the paper.
+  const windowDayEnd = new Date(now.getFullYear(), w.month, w.day, 23, 59, 59, 999);
+  if (windowDayEnd.getTime() < now.getTime()) {
     d = new Date(now.getFullYear() + 1, w.month, w.day, 12, 0, 0, 0);
   }
   return d;
 }
 
-/** Whole days remaining until the exam window, or null when unknown. */
+/**
+ * Whole DAYS remaining until the exam window, or null when unknown.
+ *
+ * Calendar days, not a millisecond division: the window is anchored at noon, so
+ * dividing an instant difference reported "1 day left" at 09:00 on exam day and
+ * would report "0" only after lunch. Both ends are normalised to midnight before
+ * subtracting, so exam day reads 0 all day and yesterday's window reads 0, never
+ * a negative.
+ */
 export function daysUntilExam(exam: string, now: Date = new Date()): number | null {
   const d = nextExamDate(exam, now);
   if (!d) return null;
-  return Math.max(0, Math.ceil((d.getTime() - now.getTime()) / 86_400_000));
+  const todayUtc = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+  const windowUtc = Date.UTC(d.getFullYear(), d.getMonth(), d.getDate());
+  return Math.max(0, Math.round((windowUtc - todayUtc) / 86_400_000));
 }
 
 /**
