@@ -66,6 +66,12 @@
       "rule": "DROP COLUMN",
       "snippet": "DROP COLUMN IF EXISTS period_end",
       "why": "Reviewed 2026-10-27: plan_payments.period_end was never written (always NULL) and never read. v1 does not select it."
+    },
+    {
+      "file": "supabase/migrations/20261028135412_zero_bug_cleanup.sql",
+      "rule": "DROP TABLE",
+      "snippet": "DROP TABLE IF EXISTS public.empty_paper_rejections",
+      "why": "Reviewed 2026-10-28: operator asked to delete the #2 external-writer trace subsystem. The table held 0 rows, was service-role-only and had ZERO references in src/, server.ts or scripts/. v1 never selects or writes it, so rolling code back is safe."
     }
   ],
   "advisory": [

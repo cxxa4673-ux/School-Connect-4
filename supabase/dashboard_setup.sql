@@ -11868,3 +11868,279 @@ END
 $fk_guard$;
 
 NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261028135412_zero_bug_cleanup.sql
+-- Delete the #2 writer-trace subsystem; archive/purge #3 orphans and
+-- validate every personal-data foreign key.
+
+-- ============================================================================
+-- 20261028135412 — Round 4 (2026-10-28): #2 delete, #3 fix, integrity closed
+-- ============================================================================
+-- Operator instruction: "1 aur 3 ko thik karo, 2 ko delete kar do, baaki
+-- jitne bug hain khud se theek kar do, tab tak mat rukna jab tak 0 bug na ho."
+--
+--  #1  Question bank: the install PATH was verified (all 149 shipped papers
+--      across the 3 bundled + 1 NEET + 3 ExamGOAL banks carry real questions;
+--      zero unresolved ids). Content install is deliberately NOT done here —
+--      the owner installs it from the repo / Admin Console later.
+--  #2  The external-writer trace subsystem is DELETED: log table, trigger and
+--      function. Its log stayed empty — no writer returned after the guard
+--      shipped. Protection now lives in code only: `installBank()` preflight
+--      (src/server/questionBanks.ts) and the `emptyPaper` client gate
+--      (src/lib/emptyPaper.ts). A fresh deploy of this branch cannot emit
+--      empty papers, so the DB-level row-skip is no longer needed.
+--  #3  Orphan personal-data rows (904 flashcards, 14 ai_usage_log, 3 mind_maps,
+--      3 chat messages) are archived in a non-API schema and purged; every
+--      unvalidated public FK is VALIDATEd, so 0 `NOT VALID` FKs remain.
+--  #4  Dangling nullable chat-channel owner refs are neutralised.
+--
+-- Idempotent. The single DROP TABLE is a reviewed exception in
+-- scripts/additive-sql-baseline.json.
+-- ============================================================================
+
+-- ---------------------------------------------------------------------------
+-- 1. #2 — delete the empty-paper rejection / writer-trace subsystem
+-- ---------------------------------------------------------------------------
+DROP TRIGGER IF EXISTS zz_reject_empty_bank_paper ON public.tests;
+DROP FUNCTION IF EXISTS public.sc_reject_empty_bank_paper();
+DROP TABLE IF EXISTS public.empty_paper_rejections;
+
+-- Any shell that landed before the guard (or while it was being removed) goes
+-- too. Scoped DELETE — never a whole-table wipe. Idempotent.
+DELETE FROM public.tests
+ WHERE coalesce(status, 'published') <> 'draft'
+   AND coalesce(question_count, 0) = 0
+   AND jsonb_typeof(questions) = 'array'
+   AND jsonb_array_length(questions) = 0
+   AND (id LIKE 'jee-eg-%' OR id LIKE 'neet-pyq-%'
+        OR id LIKE 'pyq-jee-%' OR id LIKE 'wbjee-%');
+
+-- ---------------------------------------------------------------------------
+-- 2. #3 — reversible archive for orphan rows
+-- ---------------------------------------------------------------------------
+-- A schema outside `public` is not exposed by PostgREST, so the archived
+-- personal data is not reachable through the API. Drop it after the retention
+-- window if the rows are not needed:
+--   DROP TABLE IF EXISTS audit_archive.orphaned_rows_20261028;
+CREATE SCHEMA IF NOT EXISTS audit_archive;
+REVOKE ALL ON SCHEMA audit_archive FROM PUBLIC;
+CREATE TABLE IF NOT EXISTS audit_archive.orphaned_rows_20261028 (
+  source_table text NOT NULL,
+  row_data     jsonb NOT NULL,
+  archived_at  timestamptz NOT NULL DEFAULT now()
+);
+
+-- Archive + purge every row whose personal-data column points at a profile
+-- that no longer exists. Covers all 17 FK tables plus chat_messages (which has
+-- no FK but held the same stale account ids).
+DO $orphan_purge$
+DECLARE
+  r record;
+BEGIN
+  FOR r IN SELECT * FROM (VALUES
+    ('ai_usage_log',             'user_id'),
+    ('bookmarks',                'user_id'),
+    ('chat_messages',            'sender_id'),
+    ('daily_goals',              'user_id'),
+    ('entitlements',             'user_id'),
+    ('flashcards',               'user_id'),
+    ('forum_threads',            'user_id'),
+    ('institution_reviews',      'author_id'),
+    ('join_requests',            'student_id'),
+    ('mind_maps',                'user_id'),
+    ('plan_analytics_events',    'user_id'),
+    ('plan_payments',            'user_id'),
+    ('store_reviews',            'user_id'),
+    ('student_syllabus_records', 'student_id'),
+    ('study_friends',            'user_id'),
+    ('study_groups',             'user_id'),
+    ('study_sessions',           'user_id'),
+    ('test_attempts',            'user_id')
+  ) AS v(tbl, col)
+  LOOP
+    IF to_regclass('public.' || r.tbl) IS NOT NULL
+       AND EXISTS (
+         SELECT 1 FROM information_schema.columns c
+          WHERE c.table_schema = 'public' AND c.table_name = r.tbl AND c.column_name = r.col
+       )
+    THEN
+      EXECUTE format(
+        'INSERT INTO audit_archive.orphaned_rows_20261028 (source_table, row_data) '
+        || 'SELECT %L, to_jsonb(x) FROM public.%I x '
+        || 'WHERE x.%I IS NOT NULL AND NOT EXISTS '
+        || '(SELECT 1 FROM public.profiles p WHERE p.id = x.%I)',
+        r.tbl, r.tbl, r.col, r.col
+      );
+      EXECUTE format(
+        'DELETE FROM public.%I x WHERE x.%I IS NOT NULL AND NOT EXISTS '
+        || '(SELECT 1 FROM public.profiles p WHERE p.id = x.%I)',
+        r.tbl, r.col, r.col
+      );
+    END IF;
+  END LOOP;
+END
+$orphan_purge$;
+
+-- ---------------------------------------------------------------------------
+-- 3. #4 — dangling (but nullable) chat-channel owner references
+-- ---------------------------------------------------------------------------
+-- These columns are intentionally FK-free (guest/demo channels), but a stale
+-- id from a deleted account should not be left pointing at nobody.
+INSERT INTO audit_archive.orphaned_rows_20261028 (source_table, row_data)
+SELECT 'chat_channels', to_jsonb(c) FROM public.chat_channels c
+ WHERE (c.student_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = c.student_id))
+    OR (c.teacher_id IS NOT NULL AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = c.teacher_id));
+
+UPDATE public.chat_channels c SET student_id = NULL
+ WHERE c.student_id IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = c.student_id);
+UPDATE public.chat_channels c SET teacher_id = NULL
+ WHERE c.teacher_id IS NOT NULL
+   AND NOT EXISTS (SELECT 1 FROM public.profiles p WHERE p.id = c.teacher_id);
+
+-- ---------------------------------------------------------------------------
+-- 4. #3 — fully enforce referential integrity
+-- ---------------------------------------------------------------------------
+-- After the purge there are no violating rows, so every NOT VALID FK can be
+-- validated. This loop is generic: any future NOT VALID public FK is picked up
+-- too, so the invariant "0 unvalidated FKs" is self-maintaining.
+DO $validate_fks$
+DECLARE
+  r record;
+BEGIN
+  FOR r IN
+    SELECT n.nspname AS sch, c.relname AS tbl, co.conname
+      FROM pg_constraint co
+      JOIN pg_class c ON c.oid = co.conrelid
+      JOIN pg_namespace n ON n.oid = c.relnamespace
+     WHERE co.contype = 'f' AND NOT co.convalidated AND n.nspname = 'public'
+  LOOP
+    EXECUTE format('ALTER TABLE %I.%I VALIDATE CONSTRAINT %I', r.sch, r.tbl, r.conname);
+  END LOOP;
+END
+$validate_fks$;
+
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261028143602_fix_public_start.sql
+-- Restore signed-out public test start: anon metadata view grant +
+-- service-role branch in test_paper() (no direct anon EXECUTE).
+
+-- ============================================================================
+-- 20261028143602 — Fix signed-out public test start (audit round 4)
+-- ============================================================================
+-- `server.ts` `/api/tests/:id/start` is public by design: it checks public
+-- scope and schedule on metadata with the anon client, then calls
+-- `test_paper()` with the SERVER-ONLY service-role client.
+--
+-- Migration `20261020110000_cbt_audience` rewrote `test_paper()` to hard-fail
+-- with `not_signed_in` whenever `auth.uid()` is NULL — which is ALWAYS true for
+-- a service-role call (no `sub` claim) — and revoked anon SELECT on
+-- `tests_readable` (added by migration 045 for signed-out browsing). Together
+-- those two changes broke the documented signed-out flow, and
+-- `npm run test:embargo-db` had been failing since then.
+--
+-- Restoring the view grant is safe: `tests` has an anon RLS policy exposing
+-- ONLY `is_public AND NOT deleted` rows, and `tests_readable` is
+-- `security_invoker = true`, so anon still sees public metadata only — never
+-- the `questions` paper column (not in anon's column grants).
+--
+-- The service-role branch re-applies the same public + schedule + status
+-- contract the HTTP route already enforces, in the DB as a second line of
+-- defence. Direct anon EXECUTE on `test_paper()` stays revoked.
+-- ============================================================================
+
+GRANT SELECT ON public.tests_readable TO anon;
+
+-- `tests_readable` is security_invoker, so the invoking role also needs the
+-- columns the view reads. `20261020110000` added seven audience columns to the
+-- view but granted them only to `authenticated`; without these, anon's SELECT
+-- on the view dies with "permission denied for table tests". RLS still limits
+-- anon to `is_public AND NOT deleted` rows, so no private row is exposed.
+GRANT SELECT (
+  standard_class, class_level, batch_ids, status,
+  closes_at, max_attempts, audience_note
+) ON public.tests TO anon;
+
+CREATE OR REPLACE FUNCTION public.test_paper(p_test_id text)
+RETURNS jsonb
+LANGUAGE plpgsql
+STABLE SECURITY DEFINER
+SET search_path TO 'public', 'pg_temp'
+AS $fn$
+DECLARE
+  t public.tests%ROWTYPE;
+  caller_id text := (SELECT auth.uid())::text;
+  caller_role text;
+  caller_institution text;
+  is_staff boolean;
+  jwt_role text := coalesce(nullif(current_setting('request.jwt.claims', true), '')::jsonb ->> 'role', '');
+BEGIN
+  SELECT * INTO t FROM public.tests WHERE id = p_test_id AND deleted_at IS NULL;
+  IF NOT FOUND THEN RETURN NULL; END IF;
+
+  IF caller_id IS NULL OR caller_id = '' THEN
+    -- Only the server's private service-role client may fetch a paper for a
+    -- signed-out visitor. Anon cannot execute this function at all (grants).
+    IF jwt_role IS DISTINCT FROM 'service_role' THEN
+      RAISE EXCEPTION 'not_signed_in' USING ERRCODE = '42501';
+    END IF;
+    IF NOT (coalesce(t.is_public, false) AND t.institution_id IS NULL) THEN
+      RAISE EXCEPTION 'not_allowed' USING ERRCODE = '42501';
+    END IF;
+    IF coalesce(t.status, 'published') <> 'published' THEN
+      RAISE EXCEPTION 'paper_not_published' USING ERRCODE = '42501';
+    END IF;
+    IF t.closes_at IS NOT NULL AND t.closes_at < now() THEN
+      RAISE EXCEPTION 'paper_closed' USING ERRCODE = '42501';
+    END IF;
+    IF t.scheduled_at IS NOT NULL AND t.scheduled_at > now() THEN
+      RAISE EXCEPTION 'paper_locked_until %', to_char(t.scheduled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+        USING ERRCODE = '42501';
+    END IF;
+    IF jsonb_typeof(t.questions) = 'array' AND jsonb_array_length(t.questions) = 0 THEN
+      RETURN NULL;
+    END IF;
+    RETURN coalesce(t.questions, '[]'::jsonb);
+  END IF;
+
+  -- Signed-in path: unchanged visibility / lifecycle / embargo rules.
+  SELECT role, institution_id INTO caller_role, caller_institution
+    FROM public.profiles WHERE id = caller_id;
+  is_staff := coalesce(caller_role, 'student') IN ('teacher', 'institution_admin');
+
+  IF NOT (coalesce(t.is_public, false) OR t.author_id = caller_id
+          OR (t.institution_id IS NOT NULL AND t.institution_id = caller_institution)) THEN
+    RAISE EXCEPTION 'not_allowed' USING ERRCODE = '42501';
+  END IF;
+  IF coalesce(t.status, 'published') = 'draft'
+     AND t.author_id IS DISTINCT FROM caller_id AND NOT is_staff THEN
+    RAISE EXCEPTION 'paper_not_published' USING ERRCODE = '42501';
+  END IF;
+  IF coalesce(t.status, 'published') = 'closed'
+     AND t.author_id IS DISTINCT FROM caller_id AND NOT is_staff THEN
+    RAISE EXCEPTION 'paper_closed' USING ERRCODE = '42501';
+  END IF;
+  IF t.closes_at IS NOT NULL AND t.closes_at < now()
+     AND t.author_id IS DISTINCT FROM caller_id AND NOT is_staff THEN
+    RAISE EXCEPTION 'paper_closed' USING ERRCODE = '42501';
+  END IF;
+  IF t.scheduled_at IS NOT NULL AND t.scheduled_at > now()
+     AND t.author_id IS DISTINCT FROM caller_id AND NOT is_staff THEN
+    RAISE EXCEPTION 'paper_locked_until %', to_char(t.scheduled_at AT TIME ZONE 'UTC', 'YYYY-MM-DD"T"HH24:MI:SS"Z"')
+      USING ERRCODE = '42501';
+  END IF;
+  IF coalesce(t.status, 'published') <> 'draft'
+     AND jsonb_typeof(t.questions) = 'array'
+     AND jsonb_array_length(t.questions) = 0 AND NOT is_staff THEN
+    RETURN NULL;
+  END IF;
+  RETURN coalesce(t.questions, '[]'::jsonb);
+END
+$fn$;
+
+REVOKE ALL ON FUNCTION public.test_paper(text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.test_paper(text) TO authenticated, service_role;
+NOTIFY pgrst, 'reload schema';
