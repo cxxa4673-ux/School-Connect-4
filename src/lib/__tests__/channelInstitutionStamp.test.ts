@@ -109,13 +109,12 @@ function executableSql(sql: string): string {
 /** A join whose ON clause names both relations is fine; that is not what this guards. */
 const UNJOINABLE_FULL_JOIN = /\bFULL\s+(?:OUTER\s+)?JOIN\b/i;
 
-/** The five places `stamp_channel_institution()` is defined in this repo. */
+/** The four canonical places `stamp_channel_institution()` is defined in this repo. */
 const DEFINERS = [
   'supabase/migrations/021_staff_institution_scoping.sql',
   'supabase/migrations/024_backfill_missing_columns.sql',
   'supabase/migrations/030_fix_channel_institution_stamp.sql',
   'supabase/dashboard_setup.sql',
-  'supabase/APPLY_CHAT_SYNC_FIX_NOW.sql',
 ];
 
 const read = (rel: string) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
@@ -169,7 +168,7 @@ describe('A) no SQL file can re-introduce the unjoinable FULL JOIN', () => {
 /*  B) every definition of the function is join-free and teacher-then-moderator */
 /* ------------------------------------------------------------------------- */
 
-describe('B) stamp_channel_institution() is join-free in all five definitions', () => {
+describe('B) stamp_channel_institution() is join-free in all four definitions', () => {
   it.each(DEFINERS)('%s defines the function', (rel) => {
     expect(channelStampBody(read(rel))).not.toBe('');
   });

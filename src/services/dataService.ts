@@ -2467,5 +2467,16 @@ export async function fetchTestPaper(testId: string): Promise<TestPaperResult> {
     // the caller falls back to whatever copy it already holds.
     return { ok: false, reason: 'unavailable', message: error.message || 'Paper unavailable.' };
   }
-  return { ok: true, questions: Array.isArray(data) ? (data as Record<string, unknown>[]) : [] };
+  // Migration 20261027143010 makes `test_paper()` return NULL for a published
+  // paper with zero questions (and an empty array for staff). Starting the CBT
+  // engine with either produces a blank test — report it instead.
+  const questions = Array.isArray(data) ? (data as Record<string, unknown>[]) : [];
+  if (data === null || questions.length === 0) {
+    return {
+      ok: false,
+      reason: 'unavailable',
+      message: 'This paper has no questions yet. Ask your teacher to publish the full paper, or pick another paper.',
+    };
+  }
+  return { ok: true, questions };
 }

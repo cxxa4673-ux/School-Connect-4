@@ -98,8 +98,11 @@ VALUES ('demo_abc123_sub_1', 'demo_abc123_asg_1', 'SC-STU-1234', now());
 INSERT INTO tests (id, title, subject, institution_id)
 VALUES ('demo_abc123_test_1', 'Demo paper', 'Physics', 'DEMO-ABC123');
 
-INSERT INTO test_attempts (id, test_id, test_title, user_id, user_name)
-VALUES ('demo_abc123_attempt_1', 'demo_abc123_test_1', 'Demo paper', 'SC-STU-1234', 'Sahil Shah');
+-- Round 4 (2026-10-28): test_attempts_user_id_fkey is now VALIDATED, so
+-- user_id must be a real profiles.id; the old seeder put the SC code there.
+-- Keep the SC code in user_school_connect_id, which is what the app does.
+INSERT INTO test_attempts (id, test_id, test_title, user_id, user_name, user_school_connect_id)
+VALUES ('demo_abc123_attempt_1', 'demo_abc123_test_1', 'Demo paper', 'demo_abc123_stu_11a_1', 'Sahil Shah', 'SC-STU-1234');
 
 INSERT INTO chat_channels (id, type, title, teacher_id)
 VALUES ('demo_abc123_ch_1', 'doubt', 'Doubt · Rotational motion', 'SC-TCH-1234');

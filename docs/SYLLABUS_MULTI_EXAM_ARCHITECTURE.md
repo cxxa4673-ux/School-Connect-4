@@ -91,3 +91,9 @@ npm run check:schema
 - Do not add a client payload column without adding it to both an incremental migration and the fresh-project setup.
 - Do not introduce broad `FOR ALL ... USING (true)` policies for authoring tables.
 - A deployment missing migration 047 should fail visibly; it must not fake a successful publish.
+
+---
+
+## Retired 2026-10-27 (migration 20261027173512)
+
+`syllabus_master_catalog` aur `student_syllabus_progress` kabhi app code se read/write nahi hue — `syllabus_chapters` + `src/lib/syllabusHydration.ts` hi asli path hai. Dono tables (aur unke policies/indexes) hata diye gaye hain. Niche unka zikr historical context ke liye bacha hai; naye code me inhe mat use karna.

@@ -22,22 +22,24 @@ describe('resolveStoragePlan', () => {
     expect(resolveStoragePlan({ role: 'institution_admin' })).toBe('institution');
   });
 
-  it('lets an explicit plan win — a paying teacher is not "free"', () => {
-    expect(resolveStoragePlan({ role: 'teacher', plan: 'pro' })).toBe('paid');
-    expect(resolveStoragePlan({ role: 'institution_admin', plan: 'free' })).toBe('free');
+  it('a paid pass does NOT buy storage any more', () => {
+    // `profiles.storage_plan` is retired. A paying teacher stays on the
+    // personal allowance; only a campus admin reaches the school pool.
+    expect(resolveStoragePlan({ role: 'teacher' })).toBe('free');
+    expect(resolveStoragePlan({ role: 'institution_admin' })).toBe('institution');
   });
 
   it('never leaks the institution pool to a student', () => {
-    expect(resolveStoragePlan({ role: 'student', plan: 'school' })).toBe('institution');
     expect(resolveStoragePlan({ role: 'student' })).toBe('free');
+    expect(resolveStoragePlan({ role: 'parent' })).toBe('free');
   });
 });
 
 describe('canStore — the quota table', () => {
-  it('keeps the paid tier smaller than the first draft', () => {
-    // First draft had 75 MB / 1.5 GB; the trimmed table is the locked one.
-    expect(STORAGE_QUOTA.paid.perFileBytes).toBe(60 * MB);
-    expect(STORAGE_QUOTA.paid.totalBytes).toBe(1 * GB);
+  it('has exactly two scopes — no paid tier', () => {
+    expect(Object.keys(STORAGE_QUOTA).sort()).toEqual(['free', 'institution']);
+    expect(STORAGE_QUOTA.free.totalBytes).toBe(100 * MB);
+    expect(STORAGE_QUOTA.institution.totalBytes).toBe(20 * GB);
   });
 
   it('allows a book that fits both the file cap and the remaining pool', () => {
@@ -83,9 +85,8 @@ describe('canStore — the quota table', () => {
     expect(canStore('free', { usedBytes: 0, usedFiles: 0 }, 0).ok).toBe(false);
   });
 
-  it('lets the school pool hold a 120 MB scan that free and paid both refuse', () => {
+  it('lets the school pool hold a 120 MB scan that the personal allowance refuses', () => {
     expect(canStore('free', { usedBytes: 0, usedFiles: 0 }, 120 * MB).ok).toBe(false);
-    expect(canStore('paid', { usedBytes: 0, usedFiles: 0 }, 120 * MB).ok).toBe(false);
     expect(canStore('institution', { usedBytes: 0, usedFiles: 0 }, 120 * MB).ok).toBe(true);
   });
 });

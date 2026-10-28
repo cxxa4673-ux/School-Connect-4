@@ -11,7 +11,7 @@
  * Ye test teen cheezein pin karta hai: SQL policy, service helper, aur UI wiring.
  */
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import {
   contentUrlFor,
@@ -52,13 +52,17 @@ describe('store_content RLS — link sirf haq wale ko', () => {
     }
   });
 
-  it('dono SQL copies same hain', () => {
-    const other = read('supabase/setup/dashboard_setup.sql');
-    const a = other.slice(
-      other.indexOf('CREATE TABLE IF NOT EXISTS store_content'),
-      other.indexOf('-- Payouts: seller apna record dekh sakta hai'),
-    );
-    expect(a).toBe(block);
+  it('generated setup parts me bhi yahi block hai (koi doosri copy nahi)', () => {
+    // supabase/setup/dashboard_setup.sql was an exact 497 KB duplicate. The
+    // canonical file is now the only source; the setup page's four generated
+    // parts must still carry the same policies.
+    const parts = [1, 2, 3, 4]
+      .map((n) => read(`supabase/setup/setup_part${n}.sql`))
+      .join('\n');
+    expect(parts).toContain('CREATE TABLE IF NOT EXISTS store_content');
+    expect(parts).toContain('sc_select_entitled');
+    expect(parts).toContain("o.status = 'paid'");
+    expect(existsSync(resolve(process.cwd(), 'supabase/setup/dashboard_setup.sql'))).toBe(false);
   });
 });
 

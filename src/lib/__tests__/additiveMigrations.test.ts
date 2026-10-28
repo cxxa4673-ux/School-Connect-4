@@ -135,6 +135,12 @@ describe('additive migrations — the repository is clean today', () => {
   it('keeps the baseline from growing silently', () => {
     // A ratchet, like button-budget.json: this number may go DOWN, never up.
     // Adding an exception is a review decision, so it must be visible in a diff.
-    expect(baseline.hard.length).toBeLessThanOrEqual(4);
+    //
+    // History: 4 original grandfathered statements → 11 after the 2026-10-27
+    // round-3 retirement (7 reviewed DROP COLUMN/TABLE exceptions, each with a
+    // written "why" in the baseline) → 12 after the 2026-10-28 round-4 removal
+    // of the empty_paper_rejections trace table (1 reviewed DROP TABLE).
+    // Any NEW exception must be reviewed AND bump this number explicitly.
+    expect(baseline.hard.length).toBeLessThanOrEqual(12);
   });
 });
