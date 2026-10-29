@@ -23,6 +23,7 @@ import {
 import {
   loadMonetizationConfig,
   saveInstitutionLicense,
+  syncInstitutionLicense,
   updateInstitutionStudentSeat,
   recordInstitutionSeatPayment,
   getCommunityKey,
@@ -38,6 +39,16 @@ export const InstitutionSeatControlPanel: React.FC = () => {
   const [extraSeatsDraft, setExtraSeatsDraft] = useState(25);
   const [showSchoolByok, setShowSchoolByok] = useState(false);
   const [schoolByokDraft, setSchoolByokDraft] = useState('');
+  /**
+   * Sharing the campus key with the public pool is OPT-IN.
+   *
+   * It used to be automatic (`schoolByokContributeCommunity: !!campusKey`), so a
+   * college that pasted the key it pays for donated it to every stranger using
+   * this app — and the daily counter is this app's own, not Google's, so their
+   * students competed with people the campus never enrolled.
+   */
+  const [shareCampusKey, setShareCampusKey] = useState(false);
+  const [campusKeySaving, setCampusKeySaving] = useState(false);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   useEffect(() => {
@@ -53,11 +64,18 @@ export const InstitutionSeatControlPanel: React.FC = () => {
 
   useEffect(() => {
     setSchoolByokDraft(license.schoolByokGeminiKey || '');
-  }, [license.schoolByokGeminiKey]);
+    // Reflect what is actually stored: a key shared before this option existed
+    // must not appear "off" (which would silently un-share it on the next save).
+    setShareCampusKey(!!license.schoolByokContributeCommunity);
+  }, [license.schoolByokGeminiKey, license.schoolByokContributeCommunity]);
 
+  const flashTimer = React.useRef<number | null>(null);
   const flash = (ok: boolean, text: string) => {
+    // One timer for the panel: the old code armed a fresh 5s timer per message,
+    // so an early notice cleared the one that replaced it.
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ ok, text });
-    window.setTimeout(() => setMsg(null), 5000);
+    flashTimer.current = window.setTimeout(() => setMsg(null), 5000) as unknown as number;
   };
 
   // Merge enrolledStudents with license.seatStates so every enrolled student is visible and manageable
@@ -179,7 +197,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
 
       {msg && (
         <div
-          role="status"
+          role={msg.ok ? 'status' : 'alert'}
           className={`rounded-xl border px-3.5 py-2 text-xs font-semibold ${
             msg.ok
               ? 'border-emerald-500/40 bg-emerald-500/10 text-emerald-200'
@@ -194,13 +212,18 @@ export const InstitutionSeatControlPanel: React.FC = () => {
       {showSchoolByok && (
         <div className="rounded-2xl border border-slate-700 bg-slate-950 p-4 space-y-2.5">
           <p className="text-xs font-bold text-cyan-300">
-            🔑 Connect School&apos;s Personal AI Studio Key (Optional — Unlocks Unlimited AI for All Enrolled Students &amp; Faculty)
+            🔑 Connect School&apos;s Personal AI Studio Key (Optional — gives your enrolled
+            students &amp; faculty priority access to campus AI)
+          </p>
+          <p className="text-xs text-slate-500">
+            The key is billed by Google, not by us: each student gets up to 300 campus-key
+            requests a day while the key&apos;s own free tier lasts. This is not unlimited.
           </p>
           <div className="flex flex-wrap gap-2">
             <input
               aria-label="Campus Personal AI Access Key"
               type="password"
-              placeholder="Paste AIzaSy... key for campus-wide AI (300 requests a day, shared)"
+              placeholder="Paste AIzaSy... key for campus-wide AI"
               value={schoolByokDraft}
               onChange={(e) => setSchoolByokDraft(e.target.value)}
               className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
@@ -208,7 +231,8 @@ export const InstitutionSeatControlPanel: React.FC = () => {
             <Button
               variant="success"
               size="sm"
-              onClick={() => {
+              disabled={campusKeySaving}
+              onClick={async () => {
                 const campusKey = schoolByokDraft.trim();
                 // A campus key has to be one the AI requests can actually send,
                 // otherwise hundreds of students are promised "campus AI" that
@@ -218,32 +242,68 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                   flash(false, problem);
                   return;
                 }
+                setCampusKeySaving(true);
+                let saved;
                 try {
-                  saveInstitutionLicense({
-                    ...license,
-                    schoolByokGeminiKey: campusKey || undefined,
-                    schoolByokContributeCommunity: !!campusKey,
-                  });
-                  if (campusKey) {
-                    addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
-                  }
+                  saved = saveInstitutionLicense(
+                    {
+                      ...license,
+                      schoolByokGeminiKey: campusKey || undefined,
+                      // Opt-in, and only while a key is actually set.
+                      schoolByokContributeCommunity: !!campusKey && shareCampusKey,
+                    },
+                    { sync: false },
+                  );
                 } catch (err) {
+                  setCampusKeySaving(false);
                   flash(false, String((err as Error)?.message || err));
                   return;
                 }
+                if (campusKey && shareCampusKey) {
+                  addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
+                }
+                // A key only on this browser is not a campus key. Say which one
+                // happened instead of always claiming success.
+                const savedCode = (license.schoolConnectId || license.institutionId).toUpperCase();
+                const synced = await syncInstitutionLicense(
+                  saved.institutionLicenses[savedCode] || license,
+                );
+                setCampusKeySaving(false);
                 setConfig(loadMonetizationConfig());
+                if (!campusKey) {
+                  flash(synced.ok, synced.ok
+                    ? 'Campus AI key cleared everywhere; students use the standard quotas.'
+                    : `Campus AI key cleared on this device only. ${synced.message}`);
+                  setShowSchoolByok(false);
+                  return;
+                }
+                const shareNote = shareCampusKey
+                  ? ' It is also in the community pool for other users.'
+                  : ' It is for your campus only.';
                 flash(
-                  true,
-                  campusKey
-                    ? 'Campus AI key saved and shared with community! All students, teachers, and community members now have Unlimited AI.'
-                    : 'Cleared campus AI key; using standard campus AI quotas.',
+                  synced.ok,
+                  synced.ok
+                    ? `Campus AI key saved for your campus.${shareNote} Each student gets up to 300 campus-key requests a day while Google's free tier lasts.`
+                    : `Campus AI key saved on THIS device only — other devices will not see it. ${synced.message}`,
                 );
                 setShowSchoolByok(false);
               }}
             >
-              Save Campus Key
+              {campusKeySaving ? 'Saving…' : 'Save Campus Key'}
             </Button>
           </div>
+          <label className="flex cursor-pointer items-start gap-2 text-xs text-slate-400">
+            <input
+              type="checkbox"
+              className="mt-0.5 h-3.5 w-3.5 accent-cyan-500"
+              checked={shareCampusKey}
+              onChange={(e) => setShareCampusKey(e.target.checked)}
+            />
+            <span>
+              Also share this key with the community pool — other users of this app may spend
+              its daily limit (off by default).
+            </span>
+          </label>
         </div>
       )}
 

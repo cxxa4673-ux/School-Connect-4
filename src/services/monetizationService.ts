@@ -1048,9 +1048,55 @@ export function setCachedQuestionAiExplanation(questionId: string, explanation: 
 }
 
 /**
- * Update an institution's license record inside PlatformMonetizationConfig.
+ * Push one institution's license to its own endpoint.
+ *
+ * This used to be a fire-and-forget `.catch(() => {})` inside
+ * `saveInstitutionLicense`, so the college office saw "Campus AI key saved — all
+ * students now have AI" while the PUT was still in flight (and after it failed
+ * with a 401/403, which it does for anyone who is not the licensed owner). The
+ * key then existed on ONE browser, and every student on every other device fell
+ * back to the platform key. Callers that can report the outcome now await this.
  */
-export function saveInstitutionLicense(license: InstitutionLicenseConfig): PlatformMonetizationConfig {
+export async function syncInstitutionLicense(
+  license: InstitutionLicenseConfig,
+): Promise<{ ok: boolean; message: string }> {
+  if (typeof fetch !== 'function') {
+    return { ok: false, message: 'This browser cannot reach the server.' };
+  }
+  const code = (license.schoolConnectId || license.institutionId).toUpperCase();
+  try {
+    const res = await fetch(`/api/institution/license/${encodeURIComponent(code)}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ license }),
+    });
+    if (res.ok) return { ok: true, message: 'Saved to the campus account.' };
+    if (res.status === 401 || res.status === 403) {
+      return {
+        ok: false,
+        message: 'Only the licensed campus account can save this on the server — it is on this device only.',
+      };
+    }
+    return { ok: false, message: `The server did not accept the change (${res.status}). It is on this device only.` };
+  } catch {
+    return {
+      ok: false,
+      message: 'Could not reach the server. The change is on this device only — retry when you are back online.',
+    };
+  }
+}
+
+/**
+ * Update an institution's license record inside PlatformMonetizationConfig.
+ *
+ * `sync: false` skips the background PUT so the caller can await
+ * `syncInstitutionLicense` and report what actually happened.
+ */
+export function saveInstitutionLicense(
+  license: InstitutionLicenseConfig,
+  options: { sync?: boolean } = {},
+): PlatformMonetizationConfig {
   const config = loadMonetizationConfig();
   const code = (license.schoolConnectId || license.institutionId).toUpperCase();
   const next: PlatformMonetizationConfig = {
@@ -1064,15 +1110,11 @@ export function saveInstitutionLicense(license: InstitutionLicenseConfig): Platf
       },
     },
   };
-  saveMonetizationConfig(next, false); // Don't sync to platform-admin endpoint — we sync via /api/institution/license/:code below
-  // Sync to server via the institution-specific endpoint (not the platform-admin endpoint)
-  if (typeof fetch === 'function') {
-    void fetch(`/api/institution/license/${code}`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ license }),
-    }).catch(() => {});
+  saveMonetizationConfig(next, false); // Don't sync to platform-admin endpoint — we sync via /api/institution/license/:code
+  if (options.sync !== false) {
+    // Background by default for callers that have no UI to report failures; the
+    // campus console awaits `syncInstitutionLicense` instead.
+    void syncInstitutionLicense(license);
   }
   return next;
 }
