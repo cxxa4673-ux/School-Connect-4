@@ -1180,12 +1180,24 @@ export interface InstituteUsageXRayReport {
   classroomTestsCap: number;
   testUtilizationPct: number;
   pyqQuestionsSolved: number;
-  aiQuotaUsedPct: number;
-  ownBooksUsedPct: number;
-  callMinutesUsed: number;
-  storageUsedMb: number;
-  storageCapMb: number;
-  storageUtilizationPct: number;
+  /**
+   * `null` means "not measured", and the admin panel prints "—".
+   *
+   * These used to be invented: `(activityLevel * 7) % 45` under the label "AI
+   * Quota Used %", `(activityLevel * 5) % 35` for books, `(activityLevel * 3) %
+   * 25` minutes of calls, and a made-up "storage used" derived from the test
+   * count. Nothing in the product records per-school AI usage, book reads or
+   * call minutes, so every number in that X-Ray was a function of how many tests
+   * existed — presented to the platform admin as measured usage, and feeding the
+   * "real server cost" and every retention offer built on it.
+   */
+  aiQuotaUsedPct: number | null;
+  ownBooksUsedPct: number | null;
+  callMinutesUsed: number | null;
+  storageUsedMb: number | null;
+  /** `null` = no cap in the product, so there is no percentage to show. */
+  storageCapMb: number | null;
+  storageUtilizationPct: number | null;
   monthlyFeePaidInr: number;
   estimatedRealCostInr: number;
   netMonthlyProfitInr: number;
@@ -1250,11 +1262,11 @@ export function computeInstituteUsageXRay(
     0,
   );
 
-  // Derive realistic deterministic signals from actual activity volume
-  const activityLevel = schoolAttempts.length + classroomTestsCreated;
-  const aiQuotaUsedPct = Math.min(95, Math.max(4, (activityLevel * 7) % 45));
-  const ownBooksUsedPct = Math.min(90, Math.max(2, (activityLevel * 5) % 35));
-  const callMinutesUsed = (activityLevel * 3) % 25;
+  // Only what the product actually records. See the interface note: these were
+  // pseudo-random percentages of the test count, shown as measured usage.
+  const aiQuotaUsedPct: number | null = null;
+  const ownBooksUsedPct: number | null = null;
+  const callMinutesUsed: number | null = null;
 
   const plan =
     config.schoolPlans.find((s) => s.tier === license.planTier) || config.schoolPlans[0];
@@ -1263,31 +1275,34 @@ export function computeInstituteUsageXRay(
       ? license.customPricePerStudentMoInr
       : plan.monthlyPricePerSeatInr;
 
-  // Storage is unlimited — no cap
-  const storageCapMb = Infinity;
-  const storageUsedMb = Math.round(
-    classroomTestsCreated * 4.5 + (safeQuestions.length > 0 ? 45 : 15),
-  );
-  const storageUtilizationPct = 0; // No limit — always 0% used vs unlimited
+  // Storage is unlimited in the product, so there is no cap and nothing to
+  // measure against; an "Infinity MB" tile was the only thing that produced.
+  const storageCapMb: number | null = null;
+  const storageUsedMb: number | null = null;
+  const storageUtilizationPct: number | null = null;
 
   const monthlyFeePaidInr = activeSeats * (ratePerStudentMo || 15);
-  const realCostPerActiveStudent =
-    1.8 +
-    (aiQuotaUsedPct / 100) * 4.5 +
-    (ownBooksUsedPct / 100) * 0.6 +
-    (callMinutesUsed > 0 ? 0.4 : 0) +
-    (storageUtilizationPct / 100) * 0.5;
-  const estimatedRealCostInr = Math.round(activeSeats * realCostPerActiveStudent);
+  /**
+   * A FLOOR, not a measurement: the per-seat infrastructure baseline only.
+   *
+   * The old figure added `aiQuotaUsedPct / 100 * 4.5` and friends, i.e. it
+   * multiplied the fake percentages above by invented unit costs and labelled
+   * the result "Real Server Cost". A number this repo cannot measure must be
+   * named for what it is.
+   */
+  const estimatedRealCostInr = Math.round(activeSeats * 1.8);
   const netMonthlyProfitInr = Math.max(0, monthlyFeePaidInr - estimatedRealCostInr);
   const profitMarginPct =
     monthlyFeePaidInr > 0
       ? Math.round((netMonthlyProfitInr / monthlyFeePaidInr) * 100)
       : 0;
 
+  // Built only from what is measured — a school is never told a feature is
+  // "unused" on the strength of a number nobody collected.
   const unusedFeatures: string[] = [];
-  if (aiQuotaUsedPct < 15) unusedFeatures.push(`AI Tools & Chatbot (${aiQuotaUsedPct}% used)`);
-  if (ownBooksUsedPct < 12) unusedFeatures.push(`69 Original Books (${ownBooksUsedPct}% used)`);
-  if (callMinutesUsed < 5) unusedFeatures.push(`Audio/Video Doubt Calls (${callMinutesUsed}m used)`);
+  if (classroomTestsCreated === 0) unusedFeatures.push('Classroom Tests (none created yet)');
+  if (pyqQuestionsSolved === 0) unusedFeatures.push('PYQ practice (no question solved yet)');
+  if (activeSeats === 0) unusedFeatures.push('Seats (nobody enrolled yet)');
 
   const discountedRate = Math.max(7, Math.round((ratePerStudentMo || 15) * 0.72));
   const discountedRevenue = activeSeats * discountedRate;
@@ -1298,7 +1313,7 @@ export function computeInstituteUsageXRay(
       id: 'cost_saver_custom',
       title: `Cost-Saver Custom Plan (₹${discountedRate}/student/mo)`,
       badge: 'Best Renewal Retention',
-      description: `This institute mainly uses Classroom Tests & PYQs while ${unusedFeatures.join(', ') || 'secondary modules'} have low usage. Trim AI/Call quotas to actual usage and offer ₹${discountedRate}/seat/mo — retaining the school with ₹${discountedProfit}/mo net profit!`,
+      description: `Measured usage: ${classroomTestsCreated} classroom test${classroomTestsCreated === 1 ? '' : 's'} created (${testUtilizationPct}% of the ${classroomTestsCap}/mo cap) and ${pyqQuestionsSolved} PYQ question${pyqQuestionsSolved === 1 ? '' : 's'} solved.${unusedFeatures.length ? ` Not used yet: ${unusedFeatures.join(', ')}.` : ''} Offer ₹${discountedRate}/seat/mo — an estimated ₹${discountedProfit}/mo net profit.`,
       suggestedCustomPriceMoInr: discountedRate,
       projectedProfitInr: discountedProfit,
       overridesToApply: {
@@ -1308,15 +1323,21 @@ export function computeInstituteUsageXRay(
       },
     },
     {
-      id: 'storage_bonus_offer',
-      title: `Keep Price at ₹${ratePerStudentMo || 15}/seat + Double Storage (${storageCapMb * 2} MB Free)`,
+      // Was a "double storage (Infinity MB free)" offer: storage has no cap in the
+      // product, so the gift was literally infinite and the tile read
+      // "Infinity MB". This one gives something the quota system can actually
+      // hand over — more classroom tests per batch, beyond the current cap.
+      id: 'classroom_tests_bonus_offer',
+      title: `Keep Price at ₹${ratePerStudentMo || 15}/seat + 10 extra Classroom Tests/batch/mo`,
       badge: 'Zero Cash Discount',
-      description: `Instead of cutting price, gift +${storageCapMb} MB extra cloud storage & 10 extra Classroom Tests/month. Extra server cost to you is <₹15/month, while perceived value to the school is high!`,
+      description: `Instead of cutting price, raise the classroom-test quota from ${Math.max(1, Math.round(classroomTestsCap / batchCount))} to ${Math.max(1, Math.round(classroomTestsCap / batchCount)) + 10} per batch per month. Extra server cost to you is <₹15/month, while perceived value to the school is high!`,
       suggestedCustomPriceMoInr: ratePerStudentMo || 15,
       projectedProfitInr: Math.max(50, netMonthlyProfitInr - 15),
       overridesToApply: {
-        cloudStorageAndParentAi: { mode: 'on', limit: storageCapMb * 2 },
-        classroomTestsPerBatchMo: { mode: 'on', limit: 35 },
+        classroomTestsPerBatchMo: {
+          mode: 'on',
+          limit: Math.max(1, Math.round(classroomTestsCap / batchCount)) + 10,
+        },
       },
     },
     {

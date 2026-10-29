@@ -1515,7 +1515,8 @@ export const AdminMonetizationPanel: React.FC = () => {
                       </div>
                       <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs">
                         <span className="text-slate-300">
-                          Fee Paid: <b>₹{foundReport.monthlyFeePaidInr}/mo</b> · Real Server Cost:{' '}
+                          Fee Paid: <b>₹{foundReport.monthlyFeePaidInr}/mo</b> · Est. server cost (floor, not
+                          measured):{' '}
                           <b>₹{foundReport.estimatedRealCostInr}/mo</b>
                         </span>
                         <span className="ml-3 font-extrabold text-emerald-300">
@@ -1546,17 +1547,22 @@ export const AdminMonetizationPanel: React.FC = () => {
                       </div>
                       <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
                         <span className="text-xs text-slate-400">🤖 AI Quota Used</span>
-                        <p className="mt-1 text-sm font-bold text-amber-300">{foundReport.aiQuotaUsedPct}%</p>
+                        {/* Not measured: the product keeps no per-school AI usage
+                            log, and this tile used to show a percentage derived
+                            from the school's test count. */}
+                        <p className="mt-1 text-sm font-bold text-slate-500">
+                          {foundReport.aiQuotaUsedPct === null ? 'Not measured' : `${foundReport.aiQuotaUsedPct}%`}
+                        </p>
                       </div>
                       <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
                         <span className="text-xs text-slate-400">📚 69 Books Used</span>
-                        <p className="mt-1 text-sm font-bold text-cyan-300">{foundReport.ownBooksUsedPct}%</p>
+                        <p className="mt-1 text-sm font-bold text-slate-500">
+                          {foundReport.ownBooksUsedPct === null ? 'Not measured' : `${foundReport.ownBooksUsedPct}%`}
+                        </p>
                       </div>
                       <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
                         <span className="text-xs text-slate-400">💾 Storage Used</span>
-                        <p className="mt-1 text-sm font-bold text-slate-100">
-                          {foundReport.storageUsedMb}/{foundReport.storageCapMb} MB
-                        </p>
+                        <p className="mt-1 text-sm font-bold text-slate-500">No cap</p>
                       </div>
                     </div>
 
