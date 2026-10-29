@@ -27,12 +27,21 @@ export function BookmarkCollections({
     put("collection", id.split(":collection:")[1], data);
   const transfer = (move: boolean) => {
     const dest = groups.find((g) => g.id === destination);
-    if (
-      !dest ||
-      !selectedQuestions.length ||
-      (move && (!selected || selected.id === dest.id))
-    )
+    // Each refusal gets its own sentence: the old shared `return` made
+    // "Copy"/"Move" do nothing at all for an empty selection, a missing
+    // destination, or a move into the collection the questions are already in.
+    if (!selectedQuestions.length) {
+      setMessage("Select at least one question below first.");
       return;
+    }
+    if (!dest) {
+      setMessage("Choose a destination collection first.");
+      return;
+    }
+    if (move && (!selected || selected.id === dest.id)) {
+      setMessage("Those questions are already in this collection.");
+      return;
+    }
     update(dest.id, {
       ...(dest.data as unknown as Collection),
       questionIds: [
@@ -118,22 +127,35 @@ export function BookmarkCollections({
           <Button variant="ghost"
             className="text-blue-300"
             onClick={() => {
-              const value = window
-                .prompt("Rename collection", String(selected.data.name))
-                ?.trim();
+              const answer = window.prompt("Rename collection", String(selected.data.name));
+              // Cancel is not a failure — but every REFUSED rename has to say why.
+              // All of these used to fall through to the same silent no-op, so
+              // "Rename collection" looked like a dead button.
+              if (answer === null) return;
+              const value = answer.trim();
+              if (!value) {
+                setMessage("A collection needs a name.");
+                return;
+              }
+              if (value.length > 80) {
+                setMessage("Collection names are at most 80 characters.");
+                return;
+              }
               if (
-                value &&
-                value.length <= 80 &&
-                !groups.some(
+                groups.some(
                   (g) =>
                     g.id !== selected.id &&
                     String(g.data.name).toLowerCase() === value.toLowerCase(),
                 )
-              )
-                update(selected.id, {
-                  ...(selected.data as unknown as Collection),
-                  name: value,
-                });
+              ) {
+                setMessage("A collection with this name already exists.");
+                return;
+              }
+              update(selected.id, {
+                ...(selected.data as unknown as Collection),
+                name: value,
+              });
+              setMessage(`Collection renamed to “${value}”.`);
             }}
           >
             Rename collection
@@ -194,6 +216,15 @@ export function BookmarkCollections({
           Move selected
         </Button>
       </div>
+      {/* Say why the two buttons are greyed out. A disabled control with no
+          explanation is the same dead end the messages above were added for. */}
+      {(!selectedQuestions.length || !destination) && (
+        <p className="text-xs text-slate-400">
+          {!selectedQuestions.length
+            ? "Select questions below to copy or move them."
+            : "Pick a destination collection above to copy or move them."}
+        </p>
+      )}
       {message && (
         <p role="status" className="text-sm text-blue-300">
           {message}
