@@ -43,6 +43,30 @@ const makeStudent = (over: Partial<UserProfile> = {}): UserProfile => ({
 const OTHER_KEY = 'AIzaSyD-somebodyElsesCommunityKey1234567890ab';
 const MY_KEY = 'AIzaSyD-myOwnPersonalKey1234567890abcdefghij';
 
+describe('sharing your own key with the pool is opt-in', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('saves the key without putting it in the pool by default', () => {
+    // The panel used to ship with the checkbox pre-ticked, so a student pasting
+    // their own (possibly paid) key quietly donated it to a global pool where
+    // everyone else's usage ate the 200-a-day the panel had just promised them.
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY);
+    expect(getCommunityKeyPool()).toHaveLength(0);
+
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, false);
+    expect(quota.byokSource).toBe('user');
+  });
+
+  it('adds it to the pool only when the contributor asks', () => {
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY, true, 'Aarav Sharma', student.standardClass);
+    expect(getCommunityKeyPool().map((entry) => entry.key)).toEqual([MY_KEY]);
+  });
+});
+
 describe('AI key priority', () => {
   beforeEach(() => {
     window.localStorage.clear();

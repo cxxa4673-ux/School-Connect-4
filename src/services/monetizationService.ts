@@ -507,7 +507,9 @@ export function saveUserByokGeminiKey(
       saveCommunityKeyPool(pool);
     }
   }
-  if (contributeToCommunity && clean && clean.length >= 12) {
+  // Shape already guaranteed by the refusal above; the old `length >= 12` rule
+  // was the same "any long string is a key" assumption that let unusable keys in.
+  if (contributeToCommunity && isGeminiKey(clean)) {
     addToCommunityKeyPool(clean, userId, userName || userId);
   }
   return next;
@@ -520,9 +522,9 @@ export function saveUserByokGeminiKey(
  *   1. The contributor using their own key again (manual recall)
  *   2. Auto-recall after the daily reset date passes
  *
- * Priority when consuming AI quota:
- *   1. Community pool key (random available key)
- *   2. User's own BYOK key
+ * Priority when consuming AI quota (see `checkAndConsumeAiQuota`):
+ *   1. The user's OWN key — the key they pasted is always the one that answers
+ *   2. Community pool key (random available key, never the caller's own)
  *   3. Campus/School key (LAST priority)
  *   4. Platform paid quota limits
  *

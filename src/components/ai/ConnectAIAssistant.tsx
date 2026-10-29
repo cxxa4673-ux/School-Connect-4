@@ -220,7 +220,16 @@ export const ConnectAIAssistant: React.FC = () => {
   const sub = currentUser?.id ? loadUserSubscription(currentUser.id) : createDefaultUserSubscription('');
   const [showByokDrawer, setShowByokDrawer] = useState(false);
   const [byokKeyDraft, setByokKeyDraft] = useState('');
-  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  /**
+   * Sharing a personal API key with the pool is OPT-IN.
+   *
+   * It used to default to on, so pasting your own key (which the panel right
+   * above promises will answer "up to 200 a day") quietly donated it to a global
+   * pool where every other user spends it. The pool counter is not Google's
+   * quota, so someone else's usage silently ate the allowance the user was
+   * promised — for a credential they may be paying for.
+   */
+  const [byokShareCommunity, setByokShareCommunity] = useState(false);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
   /** Why the pasted key was refused — shown under the field it was typed in. */
@@ -2461,7 +2470,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     {byokError && <p role="alert" className="text-xs text-[var(--ai-danger)]">{byokError}</p>}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
-                      Share with community (other users can use this key when theirs is unavailable)
+                      Share with community — other users may spend this key's daily limit (off by default)
                     </label>
                   </div>
                 </div>
