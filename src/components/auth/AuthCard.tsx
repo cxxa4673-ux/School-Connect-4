@@ -1,4 +1,5 @@
 import { canSelectExam } from '../../lib/trackRules';
+import { copyText } from '../../lib/clipboard';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import { DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import React, { useEffect, useRef, useState } from 'react';
@@ -196,6 +197,8 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState('');
+  /** True for a few seconds when the clipboard refused the copy. */
+  const [copyFailed, setCopyFailed] = useState(false);
 
   // Landing-page wiring: the marketing page's "Create free account" form
   // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — prefill the
@@ -392,8 +395,21 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
     }
   };
 
+  /**
+   * Copy with a real result. `navigator.clipboard.writeText` rejects (or does
+   * not exist) outside a secure context, and the old `catch {}` left the button
+   * showing a copy icon with nothing on the clipboard — the developer pasted an
+   * empty URI list into Google Cloud.
+   */
   const handleCopy = async (text: string) => {
-    try { await navigator.clipboard.writeText(text); setCopied(text); setTimeout(()=>setCopied(''), 2000);} catch {}
+    const ok = await copyText(text);
+    if (!ok) {
+      setCopyFailed(true);
+      window.setTimeout(() => setCopyFailed(false), 3000);
+      return;
+    }
+    setCopied(text);
+    window.setTimeout(() => setCopied(''), 2000);
   };
 
   const isRedirectMismatch = isOAuthRedirectMismatchError(error);
@@ -705,6 +721,11 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
                 <p className="text-xs text-slate-500">{row.why}</p>
               </div>
             ))}
+            {copyFailed && (
+              <p role="alert" className="text-xs text-amber-300">
+                The browser blocked the clipboard — select the URI above and copy it by hand.
+              </p>
+            )}
             <p className="text-xs text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
             <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
           </div>

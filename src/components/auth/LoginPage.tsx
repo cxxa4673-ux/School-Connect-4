@@ -499,13 +499,22 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   clearOAuthUrl();
                   setOauthPhase('switching');
                   void (async () => {
-                    const { signInWithGoogleViaFirebase } = await import('../../services/authService');
-                    const r = await signInWithGoogleViaFirebase();
-                    if (r.ok && r.user) {
-                      app?.applyAuthResult(r);
-                      setOauthPhase('idle');
-                    } else if (!r.ok) {
-                      setOauthError(r.error || 'Firebase Google bhi fail ho gaya. Email/Password se try karo.');
+                    // The chrome sat on "switching…" forever when either the
+                    // dynamic import or the sign-in threw: no error, no retry,
+                    // no way back to the email/password form.
+                    try {
+                      const { signInWithGoogleViaFirebase } = await import('../../services/authService');
+                      const r = await signInWithGoogleViaFirebase();
+                      if (r.ok && r.user) {
+                        app?.applyAuthResult(r);
+                        setOauthPhase('idle');
+                      } else if (!r.ok) {
+                        setOauthError(r.error || 'Firebase Google bhi fail ho gaya. Email/Password se try karo.');
+                        setOauthPhase('error');
+                      }
+                    } catch {
+                      setOauthError('Firebase Google bhi fail ho gaya. Email/Password se try karo.');
+                      setOauthErrorCode('firebase_fallback_failed');
                       setOauthPhase('error');
                     }
                   })();

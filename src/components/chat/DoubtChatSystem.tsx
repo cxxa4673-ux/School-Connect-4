@@ -1,4 +1,5 @@
 import { logger } from '../../lib/logger';
+import { copyText } from '../../lib/clipboard';
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
@@ -355,6 +356,8 @@ export const DoubtChatSystem: React.FC = () => {
    */
   const [actionMenuId, setActionMenuId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  /** Set when the clipboard refused — the menu item must not look successful. */
+  const [copyNotice, setCopyNotice] = useState<string | null>(null);
   /** The message the next send will quote (`chat_messages.reply_to`). */
   const [replyTo, setReplyTo] = useState<{ senderName: string; text: string } | null>(null);
   const longPressRef = useRef<number | null>(null);
@@ -1020,9 +1023,16 @@ export const DoubtChatSystem: React.FC = () => {
       setCopiedId(msg.id);
       window.setTimeout(() => setCopiedId((cur) => (cur === msg.id ? null : cur)), 1400);
     };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(flash).catch(() => { /* clipboard blocked — no fake success */ });
-    }
+    // In an insecure context (http, some WebViews) `navigator.clipboard` does not
+    // exist and this branch simply fell through: "Copy text" did nothing. The
+    // shared helper falls back to the legacy textarea path and reports the truth.
+    void copyText(text).then((ok) => {
+      if (ok) flash();
+      else {
+        setCopyNotice('Clipboard blocked — select the message text and copy it by hand.');
+        window.setTimeout(() => setCopyNotice(null), 4000);
+      }
+    });
   };
 
   /** Grow the composer with its content, up to ~4 lines. */
@@ -2151,6 +2161,11 @@ export const DoubtChatSystem: React.FC = () => {
                           >
                             {copiedId === msg.id && (
                               <span className="font-bold text-emerald-400">Copied</span>
+                            )}
+                            {copyNotice && (
+                              <span role="alert" className="font-bold text-amber-300">
+                                {copyNotice}
+                              </span>
                             )}
                             <span>{msg.timestamp}</span>
                             {msg.isEdited && <span className="italic opacity-80">(edited)</span>}
