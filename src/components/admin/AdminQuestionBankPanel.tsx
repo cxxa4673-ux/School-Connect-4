@@ -350,8 +350,17 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const handlePurge = async () => {
     if (!purgeArmed || purgeMatched === 0) return;
     setPurging(true);
-    const res = await purgeQuestionBank({ scope: purgeScope, confirm: purgePhrase, filters: purgeFilters }, me);
-    setPurging(false);
+    let res: Awaited<ReturnType<typeof purgeQuestionBank>>;
+    try {
+      res = await purgeQuestionBank({ scope: purgeScope, confirm: purgePhrase, filters: purgeFilters }, me);
+    } catch {
+      // A throw skipped setPurging(false): the destructive Purge button stayed
+      // disabled with no message about whether anything was deleted.
+      flash(false, 'Purge request server tak nahi pahunch payi. Kuch delete nahi hua — dobara try karein.');
+      return;
+    } finally {
+      setPurging(false);
+    }
     if (res.ok) {
       closePurge();
       flash(true, (res.data as any)?.message || `${(res.data as any)?.deleted || 0} questions delete ho gaye.`);
@@ -380,18 +389,27 @@ export const AdminQuestionBankPanel: React.FC = () => {
     const neetError = datedNeetPyqError({ ...draft, options: filledOptions, correctOptionIndex: key[0] });
     if (neetError) { flash(false, neetError); return; }
     setUploading(true);
-    const res = await uploadPlatformQuestions(
-      {
-        ...draft,
-        options: filledOptions,
-        // The scalar key is the FIRST correct option — the server derives the
-        // same value, this keeps the pre-migration schema readable too.
-        correctOptionIndex: key[0],
-        correctOptionIndices: isMulti ? key : undefined,
-      },
-      me
-    );
-    setUploading(false);
+    let res: Awaited<ReturnType<typeof uploadPlatformQuestions>>;
+    try {
+      res = await uploadPlatformQuestions(
+        {
+          ...draft,
+          options: filledOptions,
+          // The scalar key is the FIRST correct option — the server derives the
+          // same value, this keeps the pre-migration schema readable too.
+          correctOptionIndex: key[0],
+          correctOptionIndices: isMulti ? key : undefined,
+        },
+        me
+      );
+    } catch {
+      // Without this the Add form stayed on "Saving…" and the admin could not
+      // tell whether the question landed.
+      flash(false, 'Question server tak nahi pahuncha. Kuch add nahi hua — dobara try karein.');
+      return;
+    } finally {
+      setUploading(false);
+    }
     if (res.ok) {
       flash(true, res.message || 'Question add ho gaya.');
       setShowAdd(false);
@@ -405,8 +423,17 @@ export const AdminQuestionBankPanel: React.FC = () => {
   const submitBulk = async () => {
     if (!parsed?.items.length || parsed.errors.length) return;
     setUploading(true);
-    const res = await uploadPlatformQuestions(parsed.items, me);
-    setUploading(false);
+    let res: Awaited<ReturnType<typeof uploadPlatformQuestions>>;
+    try {
+      res = await uploadPlatformQuestions(parsed.items, me);
+    } catch {
+      // "Import ho gaya!" could never be printed here, but the panel stayed
+      // disabled with the parsed list still on screen and no explanation.
+      flash(false, 'Import server tak nahi pahuncha. Kuch add nahi hua — dobara try karein.');
+      return;
+    } finally {
+      setUploading(false);
+    }
     if (res.ok) {
       const inserted = res.data?.inserted ?? parsed.items.length;
       const dupes = (res.data?.duplicates ?? 0) + parsed.duplicates;
@@ -463,22 +490,31 @@ export const AdminQuestionBankPanel: React.FC = () => {
     const neetError = datedNeetPyqError({ ...editDraft, options, correctOptionIndex: editKey[0] });
     if (neetError) { flash(false, neetError); return; }
     setSavingEdit(true);
-    const res = await updatePlatformQuestion(
-      q.id,
-      {
-        ...editDraft,
-        options,
-        correctOptionIndex: editKey[0],
-        // [] demotes a question back to single-answer on the server (the
-        // questionType sent alongside says single_correct).
-        correctOptionIndices: isMulti ? editKey : [],
-        // The row's owner is visible on screen; sending this says the admin
-        // saw the warning and still means to rewrite someone else's question.
-        ...(q.authorId && q.authorId !== currentUser.id ? { confirmOther: true } : {}),
-      },
-      me,
-    );
-    setSavingEdit(false);
+    let res: Awaited<ReturnType<typeof updatePlatformQuestion>>;
+    try {
+      res = await updatePlatformQuestion(
+        q.id,
+        {
+          ...editDraft,
+          options,
+          correctOptionIndex: editKey[0],
+          // [] demotes a question back to single-answer on the server (the
+          // questionType sent alongside says single_correct).
+          correctOptionIndices: isMulti ? editKey : [],
+          // The row's owner is visible on screen; sending this says the admin
+          // saw the warning and still means to rewrite someone else's question.
+          ...(q.authorId && q.authorId !== currentUser.id ? { confirmOther: true } : {}),
+        },
+        me,
+      );
+    } catch {
+      // The edit stayed open on "Saving…" with no word about whether the change
+      // reached the bank.
+      flash(false, 'Update server tak nahi pahuncha. Kuch badla nahi — dobara try karein.');
+      return;
+    } finally {
+      setSavingEdit(false);
+    }
     if (res.ok) {
       flash(true, 'Update ho gaya.');
       setEditId('');
@@ -497,7 +533,13 @@ export const AdminQuestionBankPanel: React.FC = () => {
       return;
     }
     setConfirmWithdrawId('');
-    const res = await withdrawPlatformQuestion(q.id, { confirmOther: isOthers }, me);
+    let res: Awaited<ReturnType<typeof withdrawPlatformQuestion>>;
+    try {
+      res = await withdrawPlatformQuestion(q.id, { confirmOther: isOthers }, me);
+    } catch {
+      flash(false, 'Withdraw server tak nahi pahuncha. Question abhi bhi bank me hai.');
+      return;
+    }
     if (res.ok) {
       flash(true, `"${q.questionText.slice(0, 40)}…" withdraw ho gaya.`);
       refresh();

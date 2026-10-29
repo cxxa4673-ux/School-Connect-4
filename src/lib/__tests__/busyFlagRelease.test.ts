@@ -68,3 +68,24 @@ describe('file uploads cannot strand their panel', () => {
     expect(source).not.toMatch(/void saveItemContent\(/);
   });
 });
+
+describe('the question bank console cannot strand a destructive or editing action', () => {
+  const source = read('../../components/admin/AdminQuestionBankPanel.tsx');
+
+  it('releases the busy flags and reports the throw path', () => {
+    for (const call of [
+      'await purgeQuestionBank(',
+      'await uploadPlatformQuestions(',
+      'await updatePlatformQuestion(',
+      'await withdrawPlatformQuestion(',
+    ]) {
+      const at = source.indexOf(call);
+      expect(at, `${call} should exist`).toBeGreaterThan(-1);
+      const around = source.slice(Math.max(0, at - 500), at + 900);
+      expect(around, `${call} needs a catch`).toMatch(/catch \{/);
+    }
+    expect(source).toMatch(/Kuch delete nahi hua/);
+    expect(source).toMatch(/Kuch add nahi hua/);
+    expect(source).toMatch(/Question abhi bhi bank me hai/);
+  });
+});
