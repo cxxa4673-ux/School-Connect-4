@@ -141,7 +141,13 @@ export const BookStore: React.FC = () => {
   const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
   const [openItem, setOpenItem] = useState<StoreItem | null>(null);
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string>('');
+  const [notice, setNoticeText] = useState<string>('');
+  /** Same split as the mobile store: failures must not read as success. */
+  const [noticeTone, setNoticeTone] = useState<'ok' | 'err'>('ok');
+  const setNotice = (text: string, tone: 'ok' | 'err' = 'ok') => {
+    setNoticeText(text);
+    setNoticeTone(tone);
+  };
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [stars, setStars] = useState(0);
   const [reviewText, setReviewText] = useState('');
@@ -209,7 +215,12 @@ export const BookStore: React.FC = () => {
 
   /** "Free me lo" / "Kharido" — order banao aur access do. */
   const handleGet = async (item: StoreItem) => {
-    if (!currentUser?.id) return;
+    // Was a silent early return: on the storefront a signed-out visitor pressed
+    // "Kharido" and nothing at all happened. Say what is missing.
+    if (!currentUser?.id) {
+      setNotice('Order dene ke liye pehle sign in karein.', 'err');
+      return;
+    }
     // Two entry points open the same order flow (the grid card and the detail
     // sheet) and only one of them disabled its button, so a double click created
     // two orders and two gateway intents for one book. One guard, here, covers
@@ -259,12 +270,12 @@ export const BookStore: React.FC = () => {
                 { paymentFailureReason: verified.failureReason },
               );
               commitOrders(next);
-              setNotice(`Razorpay ne payment fail confirm kiya: ${verified.failureReason || verified.error || 'payment was not captured'}. Aap dobara try kar sakte hain.`);
+              setNotice(`Razorpay ne payment fail confirm kiya: ${verified.failureReason || verified.error || 'payment was not captured'}. Aap dobara try kar sakte hain.`, 'err');
             } else {
               // A lookup outage, signature issue, or amount mismatch does not
               // prove a payment failure. Leave the order pending for retry and
               // keep it out of the failed-payment admin queue.
-              setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}. Order pending rahega jab tak gateway ka final status confirm na ho.`);
+              setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}. Order pending rahega jab tak gateway ka final status confirm na ho.`, 'err');
             }
             return;
           }
@@ -362,7 +373,7 @@ export const BookStore: React.FC = () => {
     try {
       const url = await contentUrlFor(item);
       if (!url) {
-        setNotice('Is book ka file link abhi upload nahi hua — author se poocho.');
+        setNotice('Is book ka file link abhi upload nahi hua — author se poocho.', 'err');
         return;
       }
       window.open(url, '_blank', 'noopener,noreferrer');
@@ -460,7 +471,7 @@ export const BookStore: React.FC = () => {
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
       if (!data.ok) {
-        setNotice(`Complaint bhej nahi payi: ${data.message || data.error || 'try again'}`);
+        setNotice(`Complaint bhej nahi payi: ${data.message || data.error || 'try again'}`, 'err');
         return;
       }
       const next = raiseOrderIssueLocal(orders, order.id, note);
@@ -470,7 +481,7 @@ export const BookStore: React.FC = () => {
       setIssueDraft((d) => ({ ...d, [order.id]: '' }));
       setNotice('Complaint seller tak pahunch gayi — jawab yahin dikhega.');
     } catch {
-      setNotice('Complaint bhejne me dikkat aayi — dobara try karo.');
+      setNotice('Complaint bhejne me dikkat aayi — dobara try karo.', 'err');
     } finally {
       setIssueBusyId(null);
     }
@@ -665,8 +676,12 @@ export const BookStore: React.FC = () => {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className="rounded-xl border border-[var(--brand)] bg-[var(--ok-soft)] px-3 py-2 text-xs text-[var(--brand-ink)]"
-            role="status"
+            className={`rounded-xl border px-3 py-2 text-xs ${
+              noticeTone === 'err'
+                ? 'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger-ink)]'
+                : 'border-[var(--brand)] bg-[var(--ok-soft)] text-[var(--brand-ink)]'
+            }`}
+            role={noticeTone === 'err' ? 'alert' : 'status'}
           >
             {notice}
           </motion.div>
