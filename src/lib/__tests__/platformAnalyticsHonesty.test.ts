@@ -38,6 +38,10 @@ describe('platform analytics', () => {
     expect(ui).toMatch(/attemptsScanned\.toLocaleString\(\)/);
   });
 
+  it('the downloads total is summed across pages, not one capped response', () => {
+    expect(server).toMatch(/marketplace_items'\)\s*\n?\s*\.select\('downloads'\)\s*\n?\s*\.range\(offset, offset \+ 999\)/);
+  });
+
   it('"no attempts yet" is derived from students, not from attempt rows', () => {
     // A bucket counted from users who by definition have attempts can only ever
     // be 0 — the tile said "0 students have no attempts" forever.

@@ -1092,7 +1092,23 @@ export function registerPlatformContent(
       db.from('questions').select('id', { count: 'exact', head: true }).is('deleted_at', null).then((r: any) => r.count || 0),
       count('marketplace_items', '*', ['is_official', true]),
       db.from('marketplace_items').select('id', { count: 'exact', head: true }).eq('is_official', false).then((r: any) => r.count || 0),
-      db.from('marketplace_items').select('downloads').then((r: any) => ((r.data as any[]) || []).reduce((a, b) => a + (Number(b.downloads) || 0), 0)),
+      // Paged: 1000 rows per response means an unpaged sum silently stopped
+      // counting after the first thousand items, so the "downloads" tile was
+      // wrong on any real catalogue.
+      (async () => {
+        let total = 0;
+        for (let offset = 0; offset < 20000; offset += 1000) {
+          const { data, error } = await db
+            .from('marketplace_items')
+            .select('downloads')
+            .range(offset, offset + 999);
+          if (error) break;
+          const rows = (Array.isArray(data) ? data : []) as unknown as { downloads?: unknown }[];
+          for (const row of rows) total += Number(row.downloads) || 0;
+          if (rows.length < 1000) break;
+        }
+        return total;
+      })(),
     ]);
     /**
      * PostgREST answers at most 1000 rows for a plain SELECT, so these three
