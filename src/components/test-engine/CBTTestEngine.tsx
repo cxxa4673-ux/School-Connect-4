@@ -42,6 +42,26 @@ function saveState(testId: string, s: SavedState) {
     // ignore quota/parse errors
   }
 }
+/**
+ * Paper length in minutes, always a usable number.
+ *
+ * `durationMinutes` is typed as required but arrives from a mapped DB row and
+ * from question-bank bundles, so it can be absent, null or 0 on an older paper.
+ * Every use below multiplies it into a deadline or an ISO date, and the failure
+ * modes were both silent and severe:
+ *   · the countdown's `endTimeRef` became NaN, so `secondsRemaining` was NaN and
+ *     `secs <= 0` never fired — the paper never expired, the header read "NaN:NaN";
+ *   · on submit, `new Date(NaN).toISOString()` THROWS RangeError, so the attempt
+ *     was never recorded and the student lost their paper.
+ * A missing duration therefore falls back to the standard 180-minute paper
+ * rather than producing a NaN exam.
+ */
+const DEFAULT_PAPER_MINUTES = 180;
+function paperMinutes(test: { durationMinutes?: number | null } | null | undefined): number {
+  const minutes = Number(test?.durationMinutes);
+  return Number.isFinite(minutes) && minutes > 0 ? minutes : DEFAULT_PAPER_MINUTES;
+}
+
 function clearSaved(testId: string) {
   try {
     localStorage.removeItem(persistKey(testId));
@@ -122,10 +142,19 @@ export const CBTTestEngine: React.FC = () => {
         // changed between sessions) can never point past the end of the array.
         const clampedIdx = Math.max(0, Math.min(saved.currentIdx || 0, safeQuestions(activeTest).length - 1));
         setCurrentIdx(clampedIdx);
-        setSecondsRemaining(saved.secondsRemaining ?? activeTest.durationMinutes * 60);
+        const minutes = paperMinutes(activeTest);
+        // The stored seconds are only a first-paint hint; the deadline is rebuilt
+        // from the real start stamp, and a hint longer than the paper itself is
+        // clamped so a corrupt value cannot outlive the exam.
+        const storedSeconds = Number(saved.secondsRemaining);
+        setSecondsRemaining(
+          Number.isFinite(storedSeconds) && storedSeconds > 0
+            ? Math.min(storedSeconds, minutes * 60)
+            : minutes * 60,
+        );
         setResponses(saved.responses);
         startTsRef.current = saved.startTimestamp || Date.now();
-        endTimeRef.current = startTsRef.current + activeTest.durationMinutes * 60 * 1000;
+        endTimeRef.current = startTsRef.current + minutes * 60 * 1000;
       } else {
         const initial: { [qId: string]: QuestionResponse } = {};
         safeQuestions(activeTest).forEach((q, idx) => {
@@ -140,8 +169,8 @@ export const CBTTestEngine: React.FC = () => {
         });
         setResponses(initial);
         startTsRef.current = Date.now();
-        endTimeRef.current = startTsRef.current + activeTest.durationMinutes * 60 * 1000;
-        setSecondsRemaining(activeTest.durationMinutes * 60);
+        endTimeRef.current = startTsRef.current + paperMinutes(activeTest) * 60 * 1000;
+        setSecondsRemaining(paperMinutes(activeTest) * 60);
       }
       setInitialized(true);
     }
@@ -598,7 +627,7 @@ export const CBTTestEngine: React.FC = () => {
           maxScore: r.maxScore,
           accuracy: r.accuracy,
           percentile: r.percentile,
-          timeSpentSeconds: Math.max(0, activeTest.durationMinutes * 60 - secondsRemaining),
+          timeSpentSeconds: Math.max(0, paperMinutes(activeTest) * 60 - (Number(secondsRemaining) || 0)),
           subjectScores: r.subjectScores,
           questionResponses: r.questionResponses || mergedResponses,
         } as TestAttempt;
@@ -726,7 +755,9 @@ export const CBTTestEngine: React.FC = () => {
       institutionId: currentUser.institutionId,
       userName: currentUser.name,
       targetExam: activeTest.targetExam,
-      startedAt: new Date(Date.now() - (activeTest.durationMinutes * 60 - secondsRemaining) * 1000).toISOString(),
+      startedAt: new Date(
+        Date.now() - Math.max(0, paperMinutes(activeTest) * 60 - (Number(secondsRemaining) || 0)) * 1000,
+      ).toISOString(),
       completedAt: new Date().toISOString(),
       totalQuestions,
       attemptedQuestions: attemptedCount,
@@ -739,7 +770,7 @@ export const CBTTestEngine: React.FC = () => {
       percentile,
       // Clamped like the server path: an expired timer must not record a
       // negative duration on the attempt.
-      timeSpentSeconds: Math.max(0, activeTest.durationMinutes * 60 - secondsRemaining),
+      timeSpentSeconds: Math.max(0, paperMinutes(activeTest) * 60 - (Number(secondsRemaining) || 0)),
       subjectScores,
       questionResponses: responses,
       // Persisted alongside the attempt: this is the list the AI chat reads to say
