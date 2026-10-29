@@ -273,9 +273,16 @@ export const AdminAnalyticsPanel: React.FC = () => {
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.heavy || 0}</b><span className="block text-slate-500">Heavy (25+ attempts)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.active || 0}</b><span className="block text-slate-500">Active (6–25)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.light || 0}</b><span className="block text-slate-500">Light (1–5)</span></div>
-                <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero || 0}</b><span className="block text-slate-500">No attempts yet</span></div>
+                <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero ?? '—'}</b><span className="block text-slate-500">No attempts yet</span></div>
               </div>
               <p className="text-xs text-slate-600 mt-2">Aggregates only — individual user names or emails are not exposed here.</p>
+              {data.attemptsTruncated && (
+                <p className="text-xs text-amber-300/80 mt-1">
+                  Built from the first {data.attemptsScanned.toLocaleString()} of {data.attempts.toLocaleString()} attempts —
+                  the buckets and the top-tests list below describe that scan, not the whole table.
+                  {data.userActivityBuckets.zero === null && ' "No attempts yet" cannot be counted until the scan covers every attempt.'}
+                </p>
+              )}
             </section>
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
               <h4 className="text-xs font-bold text-slate-300 mb-2">Top tests (attempts)</h4>
@@ -283,6 +290,11 @@ export const AdminAnalyticsPanel: React.FC = () => {
                 <p className="text-xs text-slate-500">No test attempts recorded yet.</p>
               ) : (
                 <div className="space-y-1.5">
+                  {data.attemptsTruncated && (
+                    <p className="text-xs text-amber-300/80 mb-1.5">
+                      Counts are from the first {data.attemptsScanned.toLocaleString()} attempts scanned.
+                    </p>
+                  )}
                   {data.topTests.map((t, i) => (
                     <div key={t.id} className="flex items-center gap-2 text-xs">
                       <span className="text-slate-500 font-mono">#{i + 1}</span>

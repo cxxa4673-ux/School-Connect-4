@@ -1094,13 +1094,36 @@ export function registerPlatformContent(
       db.from('marketplace_items').select('id', { count: 'exact', head: true }).eq('is_official', false).then((r: any) => r.count || 0),
       db.from('marketplace_items').select('downloads').then((r: any) => ((r.data as any[]) || []).reduce((a, b) => a + (Number(b.downloads) || 0), 0)),
     ]);
-    // Attempts by exam + activity buckets (kaun kitna active hai → paid-plan
-    // targeting BAAD me; ab sirf aggregates, koi personal data nahi).
-    const [{ data: byExamRows }, { data: buckets }, { data: topTests }] = await Promise.all([
-      db.from('test_attempts').select('target_exam'),
-      db.from('test_attempts').select('user_id'),
-      db.from('test_attempts').select('test_id,test_title'),
+    /**
+     * PostgREST answers at most 1000 rows for a plain SELECT, so these three
+     * "read the whole table" queries were aggregates over an arbitrary first
+     * slice — the badges and the "Top tests" list quietly described the oldest
+     * ~1000 attempts and nothing after them. Read in explicit pages up to a
+     * stated cap instead, and tell the console how many attempts the answer is
+     * actually based on (it already knows the true total from `attempts`).
+     */
+    const ATTEMPT_SCAN_CAP = 20000;
+    const ATTEMPT_PAGE = 1000;
+    const readAttempts = async (columns: string): Promise<Record<string, unknown>[]> => {
+      const out: Record<string, unknown>[] = [];
+      for (let offset = 0; offset < ATTEMPT_SCAN_CAP; offset += ATTEMPT_PAGE) {
+        const { data, error } = await db
+          .from('test_attempts')
+          .select(columns)
+          .range(offset, offset + ATTEMPT_PAGE - 1);
+        if (error) break;
+        const rows = (Array.isArray(data) ? data : []) as unknown as Record<string, unknown>[];
+        out.push(...rows);
+        if (rows.length < ATTEMPT_PAGE) break;
+      }
+      return out;
+    };
+    const [byExamRows, buckets, topTests] = await Promise.all([
+      readAttempts('target_exam'),
+      readAttempts('user_id'),
+      readAttempts('test_id,test_title'),
     ]);
+    const attemptsScanned = Math.max(byExamRows.length, buckets.length, topTests.length);
     const examCounts: Record<string, number> = {};
     ((byExamRows as unknown[]) || []).forEach((r) => {
       const ex = String((r as Record<string, unknown>).target_exam || 'Unknown');
@@ -1111,12 +1134,31 @@ export function registerPlatformContent(
       const u = String((r as Record<string, unknown>).user_id || '?');
       perUser[u] = (perUser[u] || 0) + 1;
     });
-    const bucket = { zero: 0, light: 0, active: 0, heavy: 0 };
+    const bucket: { zero: number | null; light: number; active: number; heavy: number } = {
+      zero: 0,
+      light: 0,
+      active: 0,
+      heavy: 0,
+    };
     for (const n of Object.values(perUser)) {
-      if (n === 0) bucket.zero++;
+      // perUser only ever holds users WITH attempts, so there is no zero row to
+      // count here — the "no attempts yet" figure is derived from the student
+      // count below, not from these rows.
+      if (n <= 0) continue;
       else if (n <= 5) bucket.light++;
       else if (n <= 25) bucket.active++;
       else bucket.heavy++;
+    }
+    // "No attempts yet" used to be counted from the attempt rows themselves, so
+    // it was structurally always 0 — a tile that could never show anything but
+    // zero. It is students who have no attempt at all.
+    if (attemptsScanned < attempts) {
+      // The scan saw only part of the table, so "how many students have no
+      // attempt at all" is unknowable here. `null` says that; 0 would claim
+      // every student has tried a test.
+      bucket.zero = null;
+    } else {
+      bucket.zero = Math.max(0, students - Object.keys(perUser).length);
     }
     const testCounts: Record<string, { title: string; count: number }> = {};
     ((topTests as unknown[]) || []).forEach((r) => {
@@ -1141,6 +1183,10 @@ export function registerPlatformContent(
         totalDownloads,
         attemptsByExam: examCounts,
         userActivityBuckets: bucket,
+        // How many attempt rows the three aggregate blocks above were built
+        // from, and whether that is the whole table.
+        attemptsScanned,
+        attemptsTruncated: attemptsScanned < attempts,
         topTests: Object.entries(testCounts)
           .map(([id, v]) => ({ id, title: v.title, attempts: v.count }))
           .sort((a, b) => b.attempts - a.attempts)
