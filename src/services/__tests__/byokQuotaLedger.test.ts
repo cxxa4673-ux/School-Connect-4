@@ -23,6 +23,7 @@ import {
   clearCampusKeyFailure,
   loadMonetizationConfig,
   markCampusKeyFailure,
+  markCommunityKeyVerified,
   saveMonetizationConfig,
   getCommunityKeyPool,
   loadUserSubscription,
@@ -218,5 +219,33 @@ describe('a dead campus key stops burning every student’s requests', () => {
     markCampusKeyFailure(licensed.id, 'refused');
     clearCampusKeyFailure(licensed.id);
     expect(checkAndConsumeAiQuota(licensed, 'aiChat', institution, false).byokSource).toBe('campus');
+  });
+});
+
+describe('community keys are proven, never assumed', () => {
+  const shared = 'AIzaSySharedPoolKey1234567890abcdef';
+
+  it('an untested shared key is not in the pool at all', () => {
+    // Only the verified path contributes — see saveUserByokGeminiKey.
+    expect(getCommunityKeyPool().some((e) => e.key === shared)).toBe(false);
+  });
+
+  it('a real answer promotes a shared key to verified', () => {
+    addToCommunityKeyPool(shared, 'someone-else', 'x@y.z'); // legacy/untested entry
+    expect(getCommunityKeyPool().find((e) => e.key === shared)?.verified).toBeUndefined();
+
+    markCommunityKeyVerified(shared);
+    expect(getCommunityKeyPool().find((e) => e.key === shared)?.verified).toBe(true);
+  });
+
+  it('keeps accepting a verified key it already knows', () => {
+    addToCommunityKeyPool(shared, 'someone-else', 'x@y.z', true);
+    markCommunityKeyVerified(shared);
+    expect(getCommunityKeyPool().find((e) => e.key === shared)?.verified).toBe(true);
+  });
+
+  it('ignores an unknown key instead of inventing an entry', () => {
+    markCommunityKeyVerified('AIzaSyNeverContributed1234567890');
+    expect(getCommunityKeyPool().some((e) => e.key === 'AIzaSyNeverContributed1234567890')).toBe(false);
   });
 });

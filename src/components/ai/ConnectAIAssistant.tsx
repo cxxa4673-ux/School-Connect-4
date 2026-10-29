@@ -2399,7 +2399,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     <ol className="mt-2 space-y-1.5 text-xs text-[var(--ai-ink-2)]">
                       <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">1.</span> Open <span className="font-mono text-[var(--ai-accent)]">aistudio.google.com</span> and sign in with Google.</li>
                       <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">2.</span> Click <span className="font-semibold">Create key</span> — a free key appears instantly.</li>
-                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">3.</span> Copy the key (starts with <span className="font-mono text-[var(--ai-accent)]">AIza…</span>).</li>
+                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">3.</span> Copy the key (it may look like <span className="font-mono text-[var(--ai-accent)]">AIza…</span> or <span className="font-mono text-[var(--ai-accent)]">AQ…</span>).</li>
                       <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>
                     </ol>
                   )}
@@ -2409,7 +2409,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       <input
                         aria-label="Your Personal AI Access Key"
                         type="password"
-                        placeholder="Paste AIzaSy… key here"
+                        placeholder="Paste your AI Studio key here (AIza… / AQ…)"
                         value={byokKeyDraft}
                         onChange={(e) => setByokKeyDraft(e.target.value)}
                         className="flex-1 min-w-[200px] rounded-xl border border-[var(--ai-line)] bg-[var(--ai-bg)] px-3 py-2 text-xs text-[var(--ai-ink)] font-mono"

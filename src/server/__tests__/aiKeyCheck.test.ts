@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   checkGeminiKey,
-  GEMINI_KEY_SHAPE,
+  API_KEY_SHAPE,
+  KEY_CHECK_QUESTION,
   keyFingerprint,
-  looksLikeGeminiKey,
+  looksLikeApiKey,
   redactApiKey,
 } from '../aiKeyCheck';
 
@@ -15,6 +16,11 @@ import {
  * and the app still showed "your own key" for every answer. Shape validation
  * alone cannot catch that — only a real round-trip can.
  *
+ * Second report (same day): a real key was refused with "this does not look
+ * like a key", because the check demanded the `AIza` prefix — but AI Studio also
+ * issues `AQ.Ab8RN6…` keys. So the shape test is now prefix-agnostic, and the
+ * ONLY thing that makes a key valid is the AI answering a question.
+ *
  * Everything here runs offline: Google's two calls are faked, and the point of
  * each case is the VERDICT (what the UI is allowed to claim), not the transport.
  */
@@ -24,15 +30,31 @@ const MODEL = 'gemini-test-flash';
 
 type Reply = { status: number; body: any };
 
-function mockGoogle(opts: {
-  models?: Reply;
-  generate?: Reply;
-  throwOn?: 'models' | 'generate';
-}): typeof fetch {
-  return (async (url: any) => {
+interface MockCalls {
+  headers: Record<string, string>[];
+  bodies: any[];
+}
+
+function mockGoogle(
+  opts: {
+    models?: Reply;
+    generate?: Reply;
+    throwOn?: 'models' | 'generate';
+  },
+  calls: MockCalls = { headers: [], bodies: [] },
+): typeof fetch {
+  return (async (url: any, init: any = {}) => {
     const href = String(url);
-    const isModels = /\/models\?/.test(href) || href.endsWith('/models');
+    const isModels = /\/models(\?|$)/.test(href);
     const reply = isModels ? opts.models : opts.generate;
+    calls.headers.push({ ...(init.headers || {}) });
+    if (init.body) {
+      try {
+        calls.bodies.push(JSON.parse(String(init.body)));
+      } catch {
+        calls.bodies.push(String(init.body));
+      }
+    }
     if (opts.throwOn === (isModels ? 'models' : 'generate')) {
       throw Object.assign(new Error('getaddrinfo ENOTFOUND generativelanguage.googleapis.com'), {
         name: 'TypeError',
@@ -52,7 +74,7 @@ const okModels: Reply = {
 };
 const okGenerate: Reply = {
   status: 200,
-  body: { candidates: [{ content: { parts: [{ text: 'OK' }] } }] },
+  body: { candidates: [{ content: { parts: [{ text: '42' }] } }] },
 };
 
 afterEach(() => {
@@ -60,15 +82,22 @@ afterEach(() => {
 });
 
 describe('key shape + redaction helpers', () => {
-  it('accepts a real-looking AI Studio key and rejects the rest', () => {
-    expect(looksLikeGeminiKey(KEY)).toBe(true);
-    expect(looksLikeGeminiKey(`  ${KEY}  `)).toBe(true);
-    expect(looksLikeGeminiKey('sk-proj-something')).toBe(false);
-    expect(looksLikeGeminiKey('AIza short')).toBe(false);
-    expect(looksLikeGeminiKey('')).toBe(false);
-    expect(looksLikeGeminiKey(undefined)).toBe(false);
-    // The regex is exported so the server route and the browser agree.
-    expect(GEMINI_KEY_SHAPE.test(KEY)).toBe(true);
+  const NEW_FORMAT_KEY = 'AQ.Ab8RN6Lkx9Q2vT3mW1pZ0aBcDeFgHiJkLmN'; // what AI Studio now issues
+
+  it('does NOT demand the AIza prefix — newer AI Studio keys must work', () => {
+    // The reported bug: a real key was rejected before Google was even asked.
+    expect(looksLikeApiKey(NEW_FORMAT_KEY)).toBe(true);
+    expect(looksLikeApiKey(KEY)).toBe(true);
+    expect(API_KEY_SHAPE.test(NEW_FORMAT_KEY)).toBe(true);
+  });
+
+  it('still rejects what is always a broken paste', () => {
+    expect(looksLikeApiKey(`  ${KEY}  `)).toBe(true); // outer whitespace is trimmed
+    expect(looksLikeApiKey('AIzaSy Key With Spaces 1234567890abcdef')).toBe(false);
+    expect(looksLikeApiKey('AIza short')).toBe(false);
+    expect(looksLikeApiKey('')).toBe(false);
+    expect(looksLikeApiKey(undefined)).toBe(false);
+    expect(looksLikeApiKey('x'.repeat(400))).toBe(false);
   });
 
   it('shows only the last four characters', () => {
@@ -99,6 +128,76 @@ describe('checkGeminiKey — a key is valid ONLY after a real generation', () =>
     expect(result.message).toMatch(/pass/i);
     // The response must never carry the key itself.
     expect(JSON.stringify(result)).not.toContain(KEY);
+  });
+
+  it('ASKS A QUESTION and shows the answer as the proof', async () => {
+    const calls: MockCalls = { headers: [], bodies: [] };
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl: mockGoogle({ models: okModels, generate: okGenerate }, calls),
+    });
+
+    // The prompt sent to Google is a real question, not "reply with OK".
+    const sent = JSON.stringify(calls.bodies.at(-1));
+    expect(sent).toContain('19 + 23');
+    expect(result.question).toBe(KEY_CHECK_QUESTION);
+    expect(result.answer).toBe('42');
+    expect(result.answeredCorrectly).toBe(true);
+    // …and the student is shown the exchange, not just a claim.
+    expect(result.message).toContain('42');
+  });
+
+  it('sends the key in a header, never in the URL (access logs stay clean)', async () => {
+    const urls: string[] = [];
+    const fetchImpl = (async (url: any, init: any = {}) => {
+      urls.push(String(url));
+      expect(String(init.headers?.['x-goog-api-key'])).toBe(KEY);
+      const isModels = /\/models(\?|$)/.test(String(url));
+      const body = isModels ? okModels.body : okGenerate.body;
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as unknown as typeof fetch;
+
+    await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(url).not.toContain(KEY);
+  });
+
+  it('works for a newer-format (AQ…) key end to end', async () => {
+    const newKey = 'AQ.Ab8RN6Lkx9Q2vT3mW1pZ0aBcDeFgHiJkLmN';
+    const result = await checkGeminiKey(newKey, {
+      model: MODEL,
+      fetchImpl: mockGoogle({ models: okModels, generate: okGenerate }),
+    });
+    expect(result.ok).toBe(true);
+    expect(result.verdict).toBe('valid');
+    expect(result.fingerprint).toBe(`…${newKey.slice(-4)}`);
+  });
+
+  it('refuses to call a key valid when nothing answered', async () => {
+    // 200 with no candidate text = request accepted, but no answer. By the
+    // agreed rule ("AI reply diya to key kaam kar rahi hai"), that is NOT proof.
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl: mockGoogle({ models: okModels, generate: { status: 200, body: { candidates: [] } } }),
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.verdict).toBe('noreply');
+    expect(result.retryable).toBe(true);
+    expect(result.message).toMatch(/jawab nahi diya/i);
+  });
+
+  it('accepts an answer that is right in words, and says so honestly', async () => {
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl: mockGoogle({
+        models: okModels,
+        generate: { status: 200, body: { candidates: [{ content: { parts: [{ text: '19 + 23 = 42' }] } }] } },
+      }),
+    });
+    expect(result.ok).toBe(true);
+    expect(result.answeredCorrectly).toBe(true);
+    expect(result.answer).toBe('19 + 23 = 42');
   });
 
   it('reports invalid (and does NOT save) when Google says the key is not valid', async () => {

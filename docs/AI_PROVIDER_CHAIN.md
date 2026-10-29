@@ -149,14 +149,23 @@ paste key → POST /api/ai/key-check → verdict
                                       └─ others  → kuch save nahi, reason dikhta hai
 ```
 
-- `POST /api/ai/key-check` body `{ "key": "AIza…" }`. Server pehle shape check
-  karta hai (`^AIza[0-9A-Za-z_-]{30,70}$`), phir **asli** call: Gemini model list
-  + ek chhoti `generateContent` request. Sirf tab `ok: true` (verdict `valid`)
-  milta hai jab Google ne key accept ki **aur** jawab wapas aaya.
+- `POST /api/ai/key-check` body `{ "key": "<paste>" }`. Server koi **prefix**
+  nahi maangta — AI Studio `AIza…` aur `AQ.Ab8RN6…` dono formats deta hai, aur
+  pehle `AIza` demand karne se asli key "ye key jaisi nahi dikhti" bol kar bina
+  Google se poochhe reject ho rahi thi. Sirf itna dekha jata hai: khaali nahi,
+  space/newline nahi, 20–300 characters.
+- Uske baad **asli test**: `GET /models` (key accept hui? kaunsa model chalta
+  hai?) aur phir ek asli sawal — *"What is 19 + 23? Reply with the number only."*
+  — `generateContent` se. `ok: true` (verdict `valid`) sirf tab milta hai jab AI
+  ne **jawab diya** ho, aur wahi jawab (`answer`) UI par proof ke roop me dikhta
+  hai. Khaali jawab accept nahi hota (`noreply`).
+- Key `x-goog-api-key` header me jaati hai, URL me nahi (query strings access
+  logs me pahunch jaati hain).
 - Verdicts: `valid` · `invalid` (key deleted/revoked/galat) · `blocked` (API
   disabled / key restriction) · `quota` (429) · `model` (key theek, koi usable
-  model nahi) · `network` · `shape`. `retryable` batata hai ki dobara try karna
-  chahiye ya nahi.
+  model nahi) · `noreply` (request accept hui par AI ne jawab nahi diya) ·
+  `network` · `shape` (space/too short/empty). `retryable` batata hai ki dobara
+  try karna chahiye ya nahi.
 - Response me key kabhi nahi jaati — sirf `fingerprint` (`…abcd`) aur latency.
   Route par auth + 20/min AI limit + 30/hour key-check limit lagi hai.
 - `verifyAndSaveByokKey()` (client) sirf `valid` par save karta hai, aur proof
@@ -183,7 +192,10 @@ paste key → POST /api/ai/key-check → verdict
   nahi hai — community → campus → plan par chala jata hai. Isse "koi bhi 12
   character string = 200 free AI runs" wala loophole band hota hai.
 - Community pool me sirf tested (`verified: true`) key share hoti hai, aur pool
-  selection tested keys ko pehle chunta hai.
+  selection tested keys ko pehle chunta hai. Kisi shared key se jab **asli jawab**
+  aata hai to wo `verified: true` stamp ho jati hai (`markCommunityKeyVerified`);
+  refuse hone par pool se retire ho jati hai. Yaani community key bhi "asli
+  jawab" se prove hoti hai — string dekh kar assume nahi.
 
 Related files: `src/server/aiKeyCheck.ts`, `src/services/byokKeyService.ts`,
 `src/lib/aiKeySource.ts` (`describeSavedKeyStatus`), `src/services/monetizationService.ts`.
@@ -282,7 +294,8 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 | `nvidia 429` | Free tier rate limit. Model replacement intentionally nahi hota; Gemini key daalo backup ke liye — chain automatically shift karegi. |
 | `nvidia 400` (JSON mode) | Handle ho gaya: bina JSON mode ke retry hota hai. Model-specific `not found` / `unavailable` 400 par auto recovery bhi apply hoti hai. |
 | Badge "Platform AI" par aa gaya jabki apni key saved thi | Key ne jawab nahi diya — amber warning me reason dikhega. "Test key" dabao; `invalid` aaye to AI Studio me nayi key banao. Purani key ka proof `byokKeyStatus` me dikhta hai. |
-| "Test & Save Key" par `invalid` verdict | Key delete/revoke ho chuki hai, ya galat paste hui, ya us project me Generative Language API off hai (`blocked`). `shape` aaye to poori key copy karo (space/newline nahi). |
+| "Test & Save Key" par `invalid` verdict | Key delete/revoke ho chuki hai, ya galat paste hui, ya us project me Generative Language API off hai (`blocked`). `shape` aaye to poori key copy karo (space/newline nahi) — format se matlab nahi, `AIza…` aur `AQ…` dono chalte hain. |
+| `noreply` verdict | Google ne request accept ki par AI ne jawab nahi diya (safety/empty stop). Key activate nahi hoti — thodi der baad dobara "Test key". |
 | `quota` verdict key check par | Key-check ka 30/hour limit laga hai — kuch minute ruk kar dobara try karo. |
 | `gemini 503` ("high demand") | Free-tier pe temporary load spike — kuch minute me thik hota hai; tab tak chain ka agla provider jawab deta hai. |
 | Bot purana/galat current-affairs jawab de raha hai | `lastSuccessProvider` dekho: `"groq"`, `"nvidia"` ya `"freeai"` ka matlab Gemini search-grounding nahi chala. Current-affairs ke liye order me Gemini aage karo. `"gemini"` pe bhi galat ho to check karo `GEMINI_ENABLE_SEARCH` false to nahi. |

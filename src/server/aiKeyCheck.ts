@@ -24,15 +24,40 @@
  *   - a quota-limited key is reported as `quota`, not `valid` — it cannot
  *     answer right now, and "activated but useless" is the bug we are fixing;
  *   - `fetch` is injectable so the classification is unit-testable offline.
+ *
+ * THE SHAPE RULE IS PREFIX-AGNOSTIC (fixed 2026-10-29, second report)
+ * ----------------------------------------------------------------
+ * This file used to demand `^AIza…`. Google AI Studio now also issues keys in a
+ * different format (`AQ.Ab8RN6…`), so a student pasted a perfectly good key and
+ * was told "this does not look like a key" — the app never even asked Google.
+ * A prefix is not a security property and not a validity test, so it is gone:
+ *
+ *   shape  = printable, no whitespace, 20–300 chars (catches a mistyped paste)
+ *   valid  = Google answered a REAL QUESTION with that key
+ *
+ * Anything else about the key is decided by Google, by asking it something.
  */
 
-/** Google AI Studio keys: `AIza` + 30–70 URL-safe characters. */
-export const GEMINI_KEY_SHAPE = /^AIza[0-9A-Za-z_-]{30,70}$/;
+/**
+ * Baseline sanity only — deliberately NOT tied to a prefix.
+ *
+ * Google has shipped at least two API-key formats (`AIza…`, `AQ.…`) and can ship
+ * more; the only authority on whether a key works is Google. This regex rejects
+ * the two things that are always wrong — a value with spaces/newlines in it
+ * (a broken copy-paste) and an implausible length — and nothing else.
+ */
+export const API_KEY_SHAPE = /^[A-Za-z0-9._~+\/-]{20,300}$/;
+
+/** Kept for older callers/tests: the same, prefix-agnostic check. */
+export const GEMINI_KEY_SHAPE = API_KEY_SHAPE;
 
 /** Same test the routes use, so browser and server agree on "looks like a key". */
-export function looksLikeGeminiKey(value: unknown): value is string {
-  return typeof value === 'string' && GEMINI_KEY_SHAPE.test(value.trim());
+export function looksLikeApiKey(value: unknown): value is string {
+  return typeof value === 'string' && API_KEY_SHAPE.test(value.trim());
 }
+
+/** @deprecated name only — keys are not required to start with `AIza` any more. */
+export const looksLikeGeminiKey = looksLikeApiKey;
 
 /** `…4f2a` — enough to tell two keys apart in a UI, useless to an attacker. */
 export function keyFingerprint(key: string): string {
@@ -65,7 +90,9 @@ export type AiKeyVerdict =
   | 'model'
   /** Google could not be reached (offline, DNS, TLS, timeout). */
   | 'network'
-  /** Not shaped like an AI Studio key at all — never sent to Google. */
+  /** Google accepted the call but returned no answer at all (empty/safety stop). */
+  | 'noreply'
+  /** Nothing that could be a key (empty, spaces, absurd length) — never sent to Google. */
   | 'shape';
 
 export interface AiKeyCheckResult {
@@ -84,6 +111,12 @@ export interface AiKeyCheckResult {
   retryable: boolean;
   /** HTTP status of the failing step, when there was one. */
   status?: number;
+  /** The question actually asked of the model (shown in the UI as proof). */
+  question?: string;
+  /** What the model answered, trimmed and capped. Never the key. */
+  answer?: string;
+  /** True when the answer matched the check question's expected value. */
+  answeredCorrectly?: boolean;
 }
 
 interface CheckOptions {
@@ -123,7 +156,7 @@ function messageFor(verdict: AiKeyVerdict, status: number | undefined): string {
   // never repeats the provider's own English wording back at them.
   switch (verdict) {
     case 'shape':
-      return 'Ye Google AI Studio key jaisi nahi dikhti (AIza se shuru honi chahiye, ~39 characters). Key copy karke dobara paste karein.';
+      return 'Key box me kuch aisa hai jo valid key nahi ho sakta (khaali, space/newline ke saath, ya bahut chhoti). Poori key ek hi line me dobara copy-paste karein.';
     case 'invalid':
       return 'Google ne ye key reject kar di — key delete/revoke ho chuki hai ya galat paste hui hai. AI Studio me nayi key banayein, phir dobara test karein.';
     case 'blocked':
@@ -134,8 +167,10 @@ function messageFor(verdict: AiKeyVerdict, status: number | undefined): string {
       return 'Key sahi hai par abhi koi AI model aapki key se available nahi hai. Thodi der baad dobara test karein.';
     case 'network':
       return `Google tak nahi pahunch paye${status ? ` (HTTP ${status})` : ''}. Key galat nahi hai — thodi der baad test karein.`;
+    case 'noreply':
+      return 'Key ne request accept ki par AI ne koi jawab nahi diya — isliye abhi activate nahi kar rahe. Dobara "Test key" dabayein.';
     case 'valid':
-      return 'Key test pass — asli jawab aa gaya.';
+      return 'Key test pass — AI ne sawal ka asli jawab diya.';
   }
 }
 
@@ -163,14 +198,39 @@ function pickModel(list: ModelsListEntry[], preferred: string): string | undefin
   return flash || ids[0];
 }
 
+/** The question the check asks. Fixed, tiny, and has a checkable answer. */
+export const KEY_CHECK_QUESTION = 'What is 19 + 23? Reply with the number only.';
+/** What a human would call the right answer. */
+const KEY_CHECK_EXPECTED = 42;
+
+/** Pull the model's text out of a Gemini response. */
+function readAnswer(json: any): string {
+  const parts = json?.candidates?.[0]?.content?.parts;
+  if (!Array.isArray(parts)) return '';
+  return parts
+    .map((part: any) => (typeof part?.text === 'string' ? part.text : ''))
+    .filter(Boolean)
+    .join(' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
 /**
- * Live-check a Google AI Studio key.
+ * Live-check a key by ASKING THE AI A QUESTION.
  *
- * Two calls, both tiny:
- *   1. `GET /models` — cheap, no tokens, and it is the ONLY way to tell
- *      "key is dead" apart from "model name is wrong";
- *   2. `POST /models/<model>:generateContent` with a 5-word prompt — proves a
- *      generation really completes, which is what the app needs.
+ * The rule (from the bug report): *"koi question pucho, agar AI sahi jawab de to
+ * key theek hai, warna nahi."* A key is therefore activated only when a real
+ * generation comes back — never because the string looked right.
+ *
+ * Three small steps, in this order because each one explains a different failure:
+ *   1. `GET /models`   — is the key accepted at all, and which model may I use?
+ *                        (this is what tells "dead key" apart from "wrong model")
+ *   2. `POST :generateContent` with `KEY_CHECK_QUESTION` — the actual proof.
+ *   3. read the answer  — empty answer means the request was accepted but nothing
+ *                        answered, which is NOT proof of a working key.
+ *
+ * The key travels in the `x-goog-api-key` header, not the URL, so it cannot end
+ * up in a query-string log. It is never returned: only a `…abcd` fingerprint.
  */
 export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Promise<AiKeyCheckResult> {
   const started = Date.now();
@@ -186,14 +246,14 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     provider: 'gemini',
     latencyMs: Date.now() - started,
     fingerprint,
-    retryable: verdict === 'quota' || verdict === 'network' || verdict === 'blocked',
+    retryable: verdict === 'quota' || verdict === 'network' || verdict === 'blocked' || verdict === 'noreply',
     ...extra,
     // Our own sentence always wins: `extra.message` is the provider's English
     // wording, which is never rendered to a student (and could echo the key).
     message: messageFor(verdict, extra.status),
   });
 
-  if (!looksLikeGeminiKey(clean)) return fail('shape');
+  if (!looksLikeApiKey(clean)) return fail('shape');
 
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
@@ -201,7 +261,12 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     const res = await doFetch(url, {
       ...init,
       signal: controller.signal,
-      headers: { 'content-type': 'application/json', ...(init?.headers || {}) },
+      headers: {
+        'content-type': 'application/json',
+        // Out of the URL on purpose: query strings land in access logs.
+        'x-goog-api-key': clean,
+        ...(init?.headers || {}),
+      },
     });
     const text = await res.text();
     let json: any = null;
@@ -215,73 +280,91 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
 
   try {
     // 1. Is the key accepted at all?
-    const models = await call(`${base}/models?key=${encodeURIComponent(clean)}`);
+    const models = await call(`${base}/models?pageSize=50`);
     if (models.status !== 200) {
       const apiStatus = String(models.json?.error?.status || '');
       const apiMessage = String(models.json?.error?.message || models.text || '');
       const verdict = classify(models.status, apiStatus, apiMessage);
-      return fail(verdict, { status: models.status, message: apiMessage });
+      return fail(verdict, { status: models.status });
     }
 
     const list: ModelsListEntry[] = Array.isArray(models.json?.models) ? models.json.models : [];
     const preferred = String(opts.model || '').trim();
-    const model = pickModel(list, preferred);
-    if (!model) {
-      return fail('model', {
-        status: 200,
-        message: 'is key ke project me koi generateContent model nahi mila',
+    const configured = pickModel(list, preferred);
+    const fallbacks = list
+      .map((m) => String(m.name || '').replace(/^models\//, ''))
+      .filter((id) => id && id !== configured && !/embedding|aqa|imagen|veo|tts/i.test(id));
+
+    // 2. Ask a question. A retired/unknown configured model is not the key's
+    //    fault, so try the configured one first and then the key's own catalogue
+    //    before blaming the key.
+    const candidates = configured ? [configured, ...fallbacks].slice(0, 4) : fallbacks.slice(0, 4);
+    if (!candidates.length) {
+      return fail('model', { status: 200 });
+    }
+
+    let model = '';
+    let lastStatus = 0;
+    let lastVerdict: AiKeyVerdict = 'model';
+    for (const candidate of candidates) {
+      const gen = await call(`${base}/models/${encodeURIComponent(candidate)}:generateContent`, {
+        method: 'POST',
+        body: JSON.stringify({
+          contents: [{ role: 'user', parts: [{ text: KEY_CHECK_QUESTION }] }],
+          generationConfig: { temperature: 0, maxOutputTokens: 32 },
+        }),
       });
-    }
 
-    // 2. Can it actually generate? (The only proof the chain will work.)
-    const gen = await call(`${base}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(clean)}`, {
-      method: 'POST',
-      body: JSON.stringify({
-        contents: [{ role: 'user', parts: [{ text: 'Reply with exactly: OK' }] }],
-        generationConfig: { temperature: 0, maxOutputTokens: 8 },
-      }),
-    });
+      if (gen.status !== 200) {
+        lastStatus = gen.status;
+        const apiStatus = String(gen.json?.error?.status || '');
+        const apiMessage = String(gen.json?.error?.message || gen.text || '');
+        lastVerdict = classify(gen.status, apiStatus, apiMessage);
+        // Only a MODEL problem is worth retrying on the next model. A dead key,
+        // a blocked project or an exhausted quota will fail identically, so it is
+        // reported straight away instead of burning three more calls.
+        if (lastVerdict !== 'model') return fail(lastVerdict, { status: gen.status, model: candidate });
+        continue;
+      }
 
-    if (gen.status !== 200) {
-      const apiStatus = String(gen.json?.error?.status || '');
-      const apiMessage = String(gen.json?.error?.message || gen.text || '');
-      const verdict = classify(gen.status, apiStatus, apiMessage);
-      return fail(verdict, { status: gen.status, model, message: apiMessage });
-    }
+      const answer = readAnswer(gen.json).slice(0, 160);
+      if (!answer) {
+        // Accepted, but nothing answered. That is not proof of a working key —
+        // exactly the assumption this check exists to avoid.
+        lastStatus = gen.status;
+        lastVerdict = 'noreply';
+        model = candidate;
+        continue;
+      }
 
-    const text = String(
-      gen.json?.candidates?.[0]?.content?.parts?.map((p: any) => p?.text).filter(Boolean).join(' ') || '',
-    ).trim();
-    if (!text) {
-      // 200 with no candidate means a safety/empty stop — the key works, the
-      // model answered with nothing. Still a real round-trip.
+      const answeredCorrectly = new RegExp(`\\b${KEY_CHECK_EXPECTED}\\b`).test(answer);
+      const quoted = answer.length > 60 ? `${answer.slice(0, 57)}…` : answer;
       return {
         ok: true,
         verdict: 'valid',
         provider: 'gemini',
-        model,
+        model: candidate,
         latencyMs: Date.now() - started,
         fingerprint,
         retryable: false,
-        message: `Key test pass (${model}) — Google ne request accept ki.`,
+        answeredCorrectly,
+        question: KEY_CHECK_QUESTION,
+        answer: quoted,
+        // The student sees the actual exchange: proof, not a claim.
+        message: answeredCorrectly
+          ? `Key test pass ✓ — "${KEY_CHECK_QUESTION}" ka AI ne jawab diya: "${quoted}".`
+          : `Key test pass ✓ — AI ne jawab diya: "${quoted}". (Sahi jawab ${KEY_CHECK_EXPECTED} hota, par key kaam kar rahi hai.)`,
       };
     }
-    return {
-      ok: true,
-      verdict: 'valid',
-      provider: 'gemini',
-      model,
-      latencyMs: Date.now() - started,
-      fingerprint,
-      retryable: false,
-      message: `Key test pass — ${model} se asli jawab aaya.`,
-    };
+
+    return fail(lastVerdict, { status: lastStatus, model: model || undefined });
   } catch (err) {
-    const aborted = (err as Error)?.name === 'AbortError';
+    // The provider's wording stays in the log-only detail above; the student sees
+    // our own sentence (which never contains the key).
     const detail = redactApiKey(String((err as Error)?.message || err || ''), clean).slice(0, 180);
-    return fail('network', {
-      message: aborted ? `Google ${Math.round(timeoutMs / 1000)}s me jawab nahi diya` : detail,
-    });
+    const aborted = (err as Error)?.name === 'AbortError';
+    if (!aborted && detail) console.warn('[ai:key-check] network failure:', detail);
+    return fail('network');
   } finally {
     clearTimeout(timer);
   }

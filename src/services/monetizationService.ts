@@ -631,6 +631,25 @@ function campusKeyCoolingDown(sub: { campusKeyFailedAt?: string }): boolean {
   return Date.now() - failedAt < CAMPUS_KEY_COOLDOWN_MS;
 }
 
+/**
+ * Record that a SHARED key really answered someone's question.
+ *
+ * The same rule as everywhere else in BYOK: proof comes from a real answer, not
+ * from the string looking plausible. A community key enters the pool only after
+ * the contributor's key-check passed, but that was minutes/hours ago — the first
+ * live reply that it produces is a second, independent proof, so it is stamped
+ * here and the pool prefers proven keys when handing one out.
+ */
+export function markCommunityKeyVerified(apiKey: string): void {
+  const clean = String(apiKey || '').trim();
+  if (!clean || typeof window === 'undefined') return;
+  const pool = getCommunityKeyPool();
+  const entry = pool.find((e) => e.key === clean);
+  if (!entry || entry.verified === true) return;
+  entry.verified = true;
+  saveCommunityKeyPool(pool);
+}
+
 /** Remove a community key that a live request proved dead. */
 export function retireCommunityKey(apiKey: string): void {
   if (!apiKey) return;

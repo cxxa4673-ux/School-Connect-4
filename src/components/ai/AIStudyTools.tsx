@@ -1442,7 +1442,7 @@ export const AIStudyTools: React.FC = () => {
                                 <span className="font-bold text-cyan-400">2.</span>
                                 <span>
                                   Click <b>Create Access Key</b> and accept the terms. The key is
-                                  shown immediately — copy it (it starts with <code className="text-cyan-300">AIzaSy</code>).
+                                  shown immediately — copy it (it may start with <code className="text-cyan-300">AIza…</code> or <code className="text-cyan-300">AQ…</code>).
                                 </span>
                               </li>
                               <li className="flex gap-2">
@@ -1490,7 +1490,7 @@ export const AIStudyTools: React.FC = () => {
                           <input
                             aria-label="Your Personal AI Access Key"
                             type="password"
-                            placeholder="Paste AIzaSy… key here"
+                            placeholder="Paste your AI Studio key here (AIza… / AQ…)"
                             value={byokKeyDraft}
                             onChange={(e) => setByokKeyDraft(e.target.value)}
                             className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
@@ -1881,7 +1881,7 @@ export const AIStudyTools: React.FC = () => {
                       </li>
                       <li className="flex gap-2">
                         <span className="font-bold text-cyan-400">3.</span>
-                        Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).
+                        Copy the key (it may look like <span className="font-mono text-cyan-300">AIza…</span> or <span className="font-mono text-cyan-300">AQ…</span>).
                       </li>
                       <li className="flex gap-2">
                         <span className="font-bold text-cyan-400">4.</span>
@@ -1898,7 +1898,7 @@ export const AIStudyTools: React.FC = () => {
                     <input
                       aria-label="Your Personal AI Access Key"
                       type="password"
-                      placeholder="Paste AIzaSy… key here"
+                      placeholder="Paste your AI Studio key here (AIza… / AQ…)"
                       value={byokKeyDraft}
                       onChange={(e) => setByokKeyDraft(e.target.value)}
                       className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"

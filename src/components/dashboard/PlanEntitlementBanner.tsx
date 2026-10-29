@@ -640,7 +640,7 @@ export const PlanEntitlementBanner: React.FC = () => {
             <input
               aria-label="Your Personal AI Access Key"
               type="password"
-              placeholder="Paste AIzaSy... personal AI key here (optional)"
+              placeholder="Paste your AI Studio key here (AIza… / AQ…) — optional"
               value={byokDraft}
               onChange={(e) => setByokDraft(e.target.value)}
               className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
