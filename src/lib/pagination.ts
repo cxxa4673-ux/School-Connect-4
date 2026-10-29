@@ -63,13 +63,24 @@ export function pageRangeLabel(page: number, pageSize: number, total: number): s
  * the rest of the URL. Pages are 1-based in the URL (human friendly) and
  * 0-based in code. Safe in non-browser environments (tests, SSR).
  */
+/**
+ * Highest page a link may ask for (1-based). Anything deeper is a typo, a
+ * truncated copy-paste or a hand-edited URL — not a page this product has.
+ *
+ * Without a cap, `?page=1e21` produced an offset of 1e21 * pageSize and the
+ * server answered with an out-of-range error, so a stale bookmark left the list
+ * stuck on "load failed" instead of simply opening page 1.
+ */
+const MAX_PAGE_PARAM = 10_000;
+
 export function readPageParam(key: string): number | null {
   if (typeof window === 'undefined') return null;
   try {
     const raw = new URLSearchParams(window.location.search).get(key);
     if (!raw) return null;
     const n = Number(raw);
-    return Number.isInteger(n) && n >= 1 ? n - 1 : null;
+    if (!Number.isInteger(n) || n < 1 || n > MAX_PAGE_PARAM) return null;
+    return n - 1;
   } catch {
     return null;
   }
