@@ -908,7 +908,10 @@ export function ensureInstitutionLicense(
   if (existing) return existing;
 
   const now = new Date();
-  const currentMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  // The swap month is the school's month. UTC rolled the counter over at 05:30
+  // IST on the 1st, so a school that swapped seats on the morning of the 1st was
+  // still spending last month's allowance.
+  const currentMonth = dateInAppZone(now).slice(0, 7);
   const seatCount = Math.max(inst.enrolledStudents?.length || inst.totalStudents || 15, 15);
   const planTier: SchoolPlanTier = seatCount > 500 ? 'C' : seatCount > 150 ? 'B' : 'A';
 
@@ -926,8 +929,11 @@ export function ensureInstitutionLicense(
     planTier,
     status: planTier === 'A' ? 'trial' : 'active',
     totalSeats: Math.max(seatCount, planTier === 'A' ? 15 : 50),
-    startDate: new Date(now.getTime() - 15 * 86400000).toISOString().slice(0, 10),
-    expiryDate: new Date(now.getTime() + 350 * 86400000).toISOString().slice(0, 10),
+    // The school's calendar day, not the UTC one. At 02:00 IST the UTC slice is
+    // still yesterday, so a licence created then started (and expired) a day
+    // early — and a "expires today" email would fire on the wrong date.
+    startDate: dateInAppZone(new Date(now.getTime() - 15 * 86400000)),
+    expiryDate: dateInAppZone(new Date(now.getTime() + 350 * 86400000)),
     seatStates,
     monthlySwapMonth: currentMonth,
     monthlySwapsUsed: 0,
