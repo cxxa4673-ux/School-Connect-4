@@ -159,8 +159,16 @@ export const GoogleLoginDoctor: React.FC = () => {
     if (!devPanel) return;
     setBusy(true);
     setFailed(false);
-    const fresh = await fetchAuthPanel({ refresh: true });
-    setBusy(false);
+    let fresh: Awaited<ReturnType<typeof fetchAuthPanel>>;
+    try {
+      fresh = await fetchAuthPanel({ refresh: true });
+    } catch {
+      // A throw used to skip setBusy(false) and leave the Check button stuck on
+      // "Checking…" with no report, which is indistinguishable from a hung probe.
+      fresh = null;
+    } finally {
+      setBusy(false);
+    }
     if (fresh) {
       setPanel(fresh);
       setOpen(true);

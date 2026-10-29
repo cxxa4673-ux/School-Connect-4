@@ -78,16 +78,30 @@ const InstitutionFaculty: React.FC<{ onOpenBatches: () => void }> = ({ onOpenBat
       return;
     }
     setBusy(true);
-    const result = await addTeacherToInstitution(id);
-    setBusy(false);
+    let result: Awaited<ReturnType<typeof addTeacherToInstitution>>;
+    try {
+      result = await addTeacherToInstitution(id);
+    } catch {
+      setMessage({ ok: false, text: 'The roster did not answer. Retry the add.' });
+      return;
+    } finally {
+      setBusy(false);
+    }
     setMessage({ ok: result.ok, text: result.message });
     if (result.ok) setTeacherId('');
   };
 
   const remove = async (id: string) => {
     setBusy(true);
-    const result = await removeTeacherFromInstitution(id);
-    setBusy(false);
+    let result: Awaited<ReturnType<typeof removeTeacherFromInstitution>>;
+    try {
+      result = await removeTeacherFromInstitution(id);
+    } catch {
+      setMessage({ ok: false, text: 'The roster did not answer. Retry the removal.' });
+      return;
+    } finally {
+      setBusy(false);
+    }
     setMessage({ ok: result.ok, text: result.message });
   };
 

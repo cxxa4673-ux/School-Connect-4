@@ -56,9 +56,18 @@ export const QuestionBankManager: React.FC = () => {
   const load = async (showStatus = false) => {
     setLoading(true);
     setMsg(showStatus ? { ok: true, text: 'Refreshing question bank status…' } : null);
-    const result = await listQuestionBanks();
+    let result: Awaited<ReturnType<typeof listQuestionBanks>>;
+    try {
+      result = await listQuestionBanks();
+    } catch {
+      if (!alive.current) return;
+      setBanks([]);
+      setMsg({ ok: false, text: 'Could not load the question banks. Retry.' });
+      return;
+    } finally {
+      if (alive.current) setLoading(false);
+    }
     if (!alive.current) return;
-    setLoading(false);
     if (!result.ok) {
       setBanks([]);
       setMsg({ ok: false, text: result.message || 'Could not load the question banks.' });
@@ -78,9 +87,19 @@ export const QuestionBankManager: React.FC = () => {
   const install = async (bank: QuestionBankSummary) => {
     setInstalling(bank.id);
     setMsg(null);
-    const result = await installQuestionBank(bank.id);
+    let result: Awaited<ReturnType<typeof installQuestionBank>>;
+    try {
+      result = await installQuestionBank(bank.id);
+    } catch {
+      if (!alive.current) return;
+      setMsg({ ok: false, text: 'Install did not reach the server. Retry.' });
+      return;
+    } finally {
+      // Left `setInstalling(null)` unsaid, the Install button for this bank
+      // stayed disabled after a throw while the panel showed nothing.
+      if (alive.current) setInstalling(null);
+    }
     if (!alive.current) return;
-    setInstalling(null);
     if (!result.ok) {
       setMsg({ ok: false, text: result.message });
       return;

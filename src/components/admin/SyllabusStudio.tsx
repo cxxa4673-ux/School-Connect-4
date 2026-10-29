@@ -236,10 +236,17 @@ export const SyllabusStudio: React.FC = () => {
       topics,
     };
     const existing = syllabus.some((c) => c.id === draft.id);
-    const result = existing
-      ? await updateSyllabusChapter(draft.id, chapter)
-      : await addSyllabusChapter(chapter);
-    setBusy(false);
+    let result: Awaited<ReturnType<typeof addSyllabusChapter>>;
+    try {
+      result = existing
+        ? await updateSyllabusChapter(draft.id, chapter)
+        : await addSyllabusChapter(chapter);
+    } catch {
+      setMsg({ ok: false, text: 'Syllabus save did not reach the store. Retry.' });
+      return;
+    } finally {
+      setBusy(false);
+    }
 
     if (!result.ok) {
       setMsg({ ok: false, text: result.message });
@@ -254,8 +261,15 @@ export const SyllabusStudio: React.FC = () => {
     const target = pendingDelete;
     setPendingDelete(null);
     setBusy(true);
-    const result = await deleteSyllabusChapter(target.id);
-    setBusy(false);
+    let result: Awaited<ReturnType<typeof deleteSyllabusChapter>>;
+    try {
+      result = await deleteSyllabusChapter(target.id);
+    } catch {
+      setMsg({ ok: false, text: 'Delete did not reach the store. Retry.' });
+      return;
+    } finally {
+      setBusy(false);
+    }
     setMsg({ ok: result.ok, text: result.message });
   };
 

@@ -83,21 +83,31 @@ export const AdminNotesPublisherPanel: React.FC = () => {
       return flash(false, 'Description, sections ya link — kuch content to do.');
     }
     setBusy(true);
-    const res = await publishPlatformNotes(
-      {
-        title: title.trim(),
-        contentType,
-        tag: tag.trim(),
-        classLevel: classLevel || undefined,
-        subject: subject.trim() || undefined,
-        chapter: chapter.trim() || undefined,
-        description: description.trim() || undefined,
-        url: url.trim() || undefined,
-        sections: cleaned,
-      },
-      me
-    );
-    setBusy(false);
+    // A throw here used to skip `setBusy(false)` entirely, leaving the Publish
+    // button disabled until the panel was remounted — and the rejection went
+    // nowhere the publisher could see.
+    let res: Awaited<ReturnType<typeof publishPlatformNotes>>;
+    try {
+      res = await publishPlatformNotes(
+        {
+          title: title.trim(),
+          contentType,
+          tag: tag.trim(),
+          classLevel: classLevel || undefined,
+          subject: subject.trim() || undefined,
+          chapter: chapter.trim() || undefined,
+          description: description.trim() || undefined,
+          url: url.trim() || undefined,
+          sections: cleaned,
+        },
+        me
+      );
+    } catch {
+      flash(false, 'Server tak nahi pahunch paye. Dobara try karein.');
+      return;
+    } finally {
+      setBusy(false);
+    }
     if (res.ok) {
       if (typeof addMarketplaceItem === 'function') {
         addMarketplaceItem({

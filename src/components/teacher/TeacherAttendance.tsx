@@ -183,8 +183,19 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     setSaving(true);
 
     const entries = Object.entries(draft).map(([studentId, status]) => ({ studentId, status }));
-    const result = await saveAttendanceDay(batch.id, date, entries, profile);
-    setSaving(false);
+    let result: Awaited<ReturnType<typeof saveAttendanceDay>>;
+    try {
+      result = await saveAttendanceDay(batch.id, date, entries, profile);
+    } catch {
+      // The register is already stored on this device above; a throw here used
+      // to leave the Save button stuck on "Saving…" with the teacher unable to
+      // retry, and no indication that the server copy is the one missing.
+      setMsgTone('warn');
+      setMsg('Saved on this device only — the server copy could not be reached. Retry to sync.');
+      return;
+    } finally {
+      setSaving(false);
+    }
 
     if (result.ok) {
       setStorage('account');
