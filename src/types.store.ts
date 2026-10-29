@@ -111,7 +111,13 @@ export const parsePriceToPaise = (price?: string | number | null): number => {
   if (typeof price === 'number') return Number.isFinite(price) ? Math.round(price) : 0;
   const raw = String(price ?? '').trim().toLowerCase();
   if (!raw || raw === 'free' || raw === '0') return 0;
-  const num = Number(raw.replace(/[^0-9.]/g, ''));
+  // FIRST number only. Stripping every non-digit used to glue the two halves of
+  // a range together: a seller typing "₹299 – ₹499" had a ₹2,99,499 order
+  // created for it (and the rail's earnings badge showed the same invention).
+  // A range means "starting at", so the first figure is the asking price.
+  const match = raw.replace(/,/g, '').match(/\d+(?:\.\d+)?/);
+  if (!match) return 0;
+  const num = Number(match[0]);
   if (!Number.isFinite(num) || num <= 0) return 0;
   return Math.round(num * 100);
 };

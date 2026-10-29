@@ -11,6 +11,7 @@ import { primarySubject } from '../../lib/teacherSubject';
 import { ownSyllabusRecord, topicProgress } from '../../lib/syllabusProgress';
 import { isOwnerTeacher, hasCampusCap, hasTeachCap, designationOf, DESIGNATION_LABELS } from '../../lib/designations';
 import { Button } from '../ui/Button';
+import { parsePriceToPaise } from '../../types.store';
 import { DemoSchoolCard } from '../demo/DemoSchoolCard';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
 
@@ -168,11 +169,13 @@ export const Sidebar: React.FC = () => {
   const syllabusBadge = totalTopics > 0 ? `${syllabusPct}%` : undefined;
 
   // Marketplace earnings = sum of real item prices (parses the ₹ amount).
-  const parsePrice = (p: string) => {
-    const digits = (p || '').replace(/[^\d]/g, '');
-    return digits ? parseInt(digits, 10) : 0;
-  };
-  const marketplaceEarnings = marketplaceItems.reduce((sum, it) => sum + parsePrice(it.price), 0);
+  // Uses the store's own parser instead of a local digit-stripper. The old one
+  // glued every digit in the string together, so a range like "₹299 – ₹499"
+  // became ₹299499 (and "₹1,499 – ₹1,999" became ₹14991999) in the rail's
+  // earnings badge — a made-up number next to real items.
+  const marketplaceEarnings = Math.round(
+    marketplaceItems.reduce((sum, it) => sum + parsePriceToPaise(it.price), 0) / 100,
+  );
   const marketplaceBadge =
     marketplaceEarnings > 0
       ? `₹${marketplaceEarnings >= 1000 ? `${(marketplaceEarnings / 1000).toFixed(1)}k` : marketplaceEarnings}`

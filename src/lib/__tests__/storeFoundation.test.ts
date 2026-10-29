@@ -81,6 +81,10 @@ describe('paisa ka hisaab (float ki galti na ho)', () => {
     expect(parsePriceToPaise('₹299')).toBe(29900);
     expect(parsePriceToPaise('299')).toBe(29900);
     expect(parsePriceToPaise('Rs 1,499')).toBe(149900);
+    // A range is "starting at": the first figure is the price. Gluing the two
+    // halves together used to turn this into a ₹2,99,499 order.
+    expect(parsePriceToPaise('₹299 – ₹499')).toBe(29900);
+    expect(parsePriceToPaise('₹1,499 - ₹1,999')).toBe(149900);
     expect(parsePriceToPaise('Free')).toBe(0);
     expect(parsePriceToPaise('')).toBe(0);
     expect(parsePriceToPaise(null)).toBe(0);

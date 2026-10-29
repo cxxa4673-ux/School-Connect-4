@@ -3,6 +3,7 @@ import { getStorageMode } from '../lib/config';
 import { authorizedFetch } from './serverAuth';
 import {
   PLATFORM_FEE_PCT,
+  parsePriceToPaise,
   type OrderStatus,
   type SellerStats,
   type StoreOrder,
@@ -407,8 +408,10 @@ export const usesPrivateContent = (opts: {
 };
 
 const isFreePrice = (price?: string): boolean => {
-  const digits = String(price ?? '').replace(/[^0-9]/g, '');
-  return digits === '' || Number(digits) === 0;
+  // Same parser the checkout charges with. A local digit-stripper disagreed with
+  // it on text like "Free for class 9" (digits "9" → "paid"), which hid a free
+  // item's file behind the paid-material gate.
+  return parsePriceToPaise(price) === 0;
 };
 
 /** Apne material ka file URL (owner) private table me likho. */
