@@ -85,9 +85,18 @@ export const AdminTestComposerPanel: React.FC = () => {
     setNegativeMarks(String(scheme.negativeMarks));
   }, [exam, markingTouched]);
 
+  /**
+   * One timer per panel.
+   *
+   * The old `flash` armed a fresh timeout for every message, so a message that
+   * replaced another was cleared by the EARLIER timer — the teacher/office saw a
+   * confirmation blink away in a few hundred milliseconds.
+   */
+  const flashTimer = React.useRef<number | null>(null);
   const flash = (ok: boolean, text: string) => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ ok, text });
-    setTimeout(() => setMsg(null), 6000);
+    flashTimer.current = window.setTimeout(() => setMsg(null), 6000) as unknown as number;
   };
 
   const { apiFilters, onlyMine, ingestQuestions, reloadFacets } = f;

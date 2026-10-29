@@ -100,6 +100,8 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
 }) => {
   const [batchId, setBatchId] = React.useState('');
   const [msg, setMsg] = React.useState<string | null>(null);
+  /** Single dismiss timer for `msg`. */
+  const msgTimer = React.useRef<number | null>(null);
   const [query, setQuery] = React.useState('');
   const [show, setShow] = React.useState<'all' | 'missing' | 'low'>('all');
   const [display, setDisplay] = React.useState<'marks' | 'pct'>('pct');
@@ -297,7 +299,8 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     link.remove();
     URL.revokeObjectURL(url);
     setMsg(`Exported ${roster.length} student${roster.length === 1 ? '' : 's'} to CSV.`);
-    window.setTimeout(() => setMsg(null), 3500);
+    if (msgTimer.current) window.clearTimeout(msgTimer.current);
+    msgTimer.current = window.setTimeout(() => setMsg(null), 3500) as unknown as number;
   };
 
   if (batches.length === 0) {

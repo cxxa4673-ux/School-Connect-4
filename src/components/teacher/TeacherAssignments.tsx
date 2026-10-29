@@ -91,9 +91,18 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     [currentUser.id, currentUser.email, currentUser.role],
   );
 
+  /**
+   * One timer per panel.
+   *
+   * The old `flash` armed a fresh timeout for every message, so a message that
+   * replaced another was cleared by the EARLIER timer — the teacher/office saw a
+   * confirmation blink away in a few hundred milliseconds.
+   */
+  const flashTimer = React.useRef<number | null>(null);
   const flash = (text: string, kind: 'ok' | 'err' = 'ok') => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ text, kind });
-    window.setTimeout(() => setMsg(null), 4000);
+    flashTimer.current = window.setTimeout(() => setMsg(null), 4000) as unknown as number;
   };
 
   /**

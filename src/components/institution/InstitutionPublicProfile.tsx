@@ -46,6 +46,8 @@ const InstitutionPublicProfile: React.FC = () => {
     Object.fromEntries((institution.batches || []).map((b) => [b.id, b.totalSeats ? String(b.totalSeats) : ''])),
   );
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  /** Single dismiss timer for `msg` — see the save/submit handlers below. */
+  const msgTimer = React.useRef<number | null>(null);
   const [busy] = useState(false);
 
   // Re-seed when the underlying record changes identity (account switch).
@@ -78,8 +80,12 @@ const InstitutionPublicProfile: React.FC = () => {
       batches: nextBatches,
       ...overrides,
     });
-    if (note) setMsg({ ok: true, text: note });
-    setTimeout(() => setMsg(null), 4000);
+    if (note) {
+      setMsg({ ok: true, text: note });
+      // One timer: a second save must not be cleared by the first one's timeout.
+      if (msgTimer.current) window.clearTimeout(msgTimer.current);
+      msgTimer.current = window.setTimeout(() => setMsg(null), 4000) as unknown as number;
+    }
     return true;
   };
 
@@ -103,7 +109,8 @@ const InstitutionPublicProfile: React.FC = () => {
   const submitForReview = () => {
     if (missing.length) {
       setMsg({ ok: false, text: `Pehle ye bharo: ${missing.join(', ')}` });
-      setTimeout(() => setMsg(null), 5000);
+      if (msgTimer.current) window.clearTimeout(msgTimer.current);
+      msgTimer.current = window.setTimeout(() => setMsg(null), 5000) as unknown as number;
       return;
     }
     save(
