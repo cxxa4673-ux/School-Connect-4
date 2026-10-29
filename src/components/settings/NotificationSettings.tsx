@@ -10,6 +10,7 @@ import React, { useState } from 'react';
 import { Button } from '../ui/Button';
 import { Bell, BellOff, Check, Clock } from 'lucide-react';
 import { motion } from 'motion/react';
+import { rearmTimer } from '../../lib/dismissTimer';
 import {
   notificationService,
   DEFAULT_PREFS,
@@ -30,6 +31,7 @@ export const NotificationSettings: React.FC = () => {
   const [prefs, setPrefs] = useState<NotificationPreferences>(() => notificationService.getPreferences());
   const [permission, setPermission] = useState<NotificationPermission>(() => notificationService.permission());
   const [tested, setTested] = useState(false);
+  const testedTimer = React.useRef<number | null>(null);
 
   const update = (patch: Partial<NotificationPreferences>) => {
     setPrefs(notificationService.updatePreferences(patch));
@@ -47,7 +49,7 @@ export const NotificationSettings: React.FC = () => {
       { body: 'Yeh raha aapka test notification — sab sahi kaam kar raha hai. ✅', tag: 'test', force: true }
     );
     setTested(true);
-    setTimeout(() => setTested(false), 2500);
+    rearmTimer(testedTimer, () => setTested(false), 2500);
   };
 
   return (

@@ -13,6 +13,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /**
  * `dataSyncErrors` is keyed by the SUPABASE TABLE NAME and its `message` is the
@@ -52,6 +53,7 @@ const SYNC_FALLBACK = 'it could not be reached just now.';
 export function SyncErrorBanner(): React.ReactElement | null {
   const { dataSyncErrors, refreshSyncErrors } = useApp();
   const [retrying, setRetrying] = useState(false);
+  const retryTimer = React.useRef<number | null>(null);
   const entries = Object.entries(dataSyncErrors || {});
   if (entries.length === 0) return null;
 
@@ -67,7 +69,9 @@ export function SyncErrorBanner(): React.ReactElement | null {
       refreshSyncErrors();
     } finally {
       // Give the UI a moment to reflect the new state
-      setTimeout(() => setRetrying(false), 1500);
+      // One re-armed timer: two retries in a row used to re-enable the button
+      // while the second retry was still running.
+      rearmTimer(retryTimer, () => setRetrying(false), 1500);
     }
   };
 

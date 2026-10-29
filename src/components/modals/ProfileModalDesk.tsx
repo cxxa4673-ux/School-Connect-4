@@ -72,6 +72,7 @@ import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
 import { forViewer } from '../../lib/userFacingError';
 import { useOptionalTheme } from '../../context/ThemeContext';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 const SUBJECT_OPTIONS: SubjectName[] = [
   'Physics',
@@ -144,6 +145,7 @@ export const ProfileModal: React.FC = () => {
   // never appeared. Keep this block above the guard.
   // -------------------------------------------------------------------------
   const [copied, setCopied] = useState(false);
+  const copiedTimer = React.useRef<number | null>(null);
   /** QA-STU-12: format feedback for the profile phone field, which had none. */
   const [phoneError, setPhoneError] = useState('');
   /** The answer of the last designation change (server-guarded). */
@@ -464,7 +466,7 @@ export const ProfileModal: React.FC = () => {
     const ok = await copyText(currentUser.schoolConnectId);
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      rearmTimer(copiedTimer, () => setCopied(false), 2000);
     }
   };
 

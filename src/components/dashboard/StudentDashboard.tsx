@@ -42,6 +42,7 @@ import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { latestAttempt as latestAttemptOf } from '../../lib/preparation';
 import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests } from '../../lib/trackRules';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
   Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
@@ -111,13 +112,14 @@ export const StudentDashboard: React.FC = () => {
   // School-Connect ID so it can be sent to the parent.
   const parentLinked = !!(parentChannel || linkedParent);
   const [idCopied, setIdCopied] = useState(false);
+  const idCopiedTimer = React.useRef<number | null>(null);
   const copyStudentId = async () => {
     const id = currentUser.schoolConnectId || '';
     try {
       await navigator.clipboard.writeText(id);
       setIdCopied(true);
       setPeopleMsg('Your School-Connect ID was copied — send it to your parent so they can link you.');
-      window.setTimeout(() => setIdCopied(false), 2500);
+      rearmTimer(idCopiedTimer, () => setIdCopied(false), 2500);
     } catch {
       setPeopleMsg(`Copy this ID and send it to your parent: ${id}`);
     }

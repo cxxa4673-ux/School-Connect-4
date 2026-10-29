@@ -36,6 +36,7 @@ import StandaloneAuthForm from '../AuthForm';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
+import { rearmTimer } from '../../lib/dismissTimer';
 import './LoginPage.css';
 
 /** Full titles, as shown in the sign-in footer (the sidebar uses short ones). */
@@ -126,6 +127,9 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   const [copied, setCopied] = useState('');
   /** The checklist key whose copy was refused by the browser. */
   const [copyFailed, setCopyFailed] = useState('');
+  // Re-armed, not stacked — see lib/dismissTimer.
+  const copiedTimer = React.useRef<number | null>(null);
+  const copyFailedTimer = React.useRef<number | null>(null);
 
   const app = useContext(AppContext);
 
@@ -246,11 +250,11 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
     const ok = await copyText(text);
     if (!ok) {
       setCopyFailed(key);
-      window.setTimeout(() => setCopyFailed(''), 3000);
+      rearmTimer(copyFailedTimer, () => setCopyFailed(''), 3000);
       return;
     }
     setCopied(key);
-    window.setTimeout(() => setCopied(''), 2000);
+    rearmTimer(copiedTimer, () => setCopied(''), 2000);
   };
 
   const isMismatch = isRedirectUriMismatch(oauthErrorCode, oauthError);

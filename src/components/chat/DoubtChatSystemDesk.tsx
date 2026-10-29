@@ -34,6 +34,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { CallHistoryPanel } from './CallHistoryPanelDesk';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /* -------------------------------------------------------------------------- *
  * Feed render model
@@ -370,6 +371,7 @@ export const DoubtChatSystem: React.FC = () => {
   const [copiedId, setCopiedId] = useState<string | null>(null);
   /** Set when the clipboard refused — the menu item must not look successful. */
   const [copyNotice, setCopyNotice] = useState<string | null>(null);
+  const copyNoticeTimer = React.useRef<number | null>(null);
   /** The message the next send will quote (`chat_messages.reply_to`). */
   const [replyTo, setReplyTo] = useState<{ senderName: string; text: string } | null>(null);
   const longPressRef = useRef<number | null>(null);
@@ -1042,7 +1044,7 @@ export const DoubtChatSystem: React.FC = () => {
       if (ok) flash();
       else {
         setCopyNotice('Clipboard blocked — select the message text and copy it by hand.');
-        window.setTimeout(() => setCopyNotice(null), 4000);
+        rearmTimer(copyNoticeTimer, () => setCopyNotice(null), 4000);
       }
     });
   };

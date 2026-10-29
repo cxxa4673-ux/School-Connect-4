@@ -30,6 +30,7 @@ import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
 import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
 import { isOwnerTeacher, designationOf, DESIGNATION_BADGES } from '../../lib/designations';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /** Short, contextual labels for the compact signed-in mobile header. */
 const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
@@ -104,6 +105,7 @@ export const Navbar: React.FC = () => {
   } = useApp();
 
   const [copiedId, setCopiedId] = useState(false);
+  const copiedTimer = useRef<number | null>(null);
   const [isRoleDropdownOpen, setIsRoleDropdownOpen] = useState(false);
   // FIX(M11, second surface): the bottom-sheet switcher got the honest copy and
   // the confirmation gate, but THIS navbar dropdown is a separate control and it
@@ -214,7 +216,7 @@ export const Navbar: React.FC = () => {
     const ok = await copyText(currentUser.schoolConnectId);
     if (ok) {
       setCopiedId(true);
-      setTimeout(() => setCopiedId(false), 2000);
+      rearmTimer(copiedTimer, () => setCopiedId(false), 2000);
     }
   };
 

@@ -66,6 +66,7 @@ import {
   parseFlashcardDeck,
 } from '../../lib/parseFlashcardDeck';
 import { canSelectExam } from '../../lib/trackRules';
+import { rearmTimer } from '../../lib/dismissTimer';
 import '../../styles/aiAssistant.css';
 
 /**
@@ -171,10 +172,13 @@ export const ConnectAIAssistant: React.FC = () => {
    * everyday action that keeps old conversations instead of deleting them.
    */
   const [confirmClear, setConfirmClear] = useState(false);
+  const confirmClearTimer = useRef<number | null>(null);
   const handleClearHistory = () => {
     if (!confirmClear) {
       setConfirmClear(true);
-      setTimeout(() => setConfirmClear(false), 4000);
+      // Re-armed: a second "clear history" press used to be undone by the
+      // first press's timer landing mid-decision.
+      rearmTimer(confirmClearTimer, () => setConfirmClear(false), 4000);
       return;
     }
     clearAiChat();
@@ -187,6 +191,8 @@ export const ConnectAIAssistant: React.FC = () => {
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
+  const copiedTimer = useRef<number | null>(null);
+  const byokDrawerTimer = useRef<number | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   // Non-blocking inline notice — replaces the old window.alert() calls, which
@@ -598,7 +604,7 @@ export const ConnectAIAssistant: React.FC = () => {
     if (ok) {
       // Only flip to the "copied" tick when the copy actually landed.
       setCopiedMsgId(msgId);
-      setTimeout(() => setCopiedMsgId(null), 2500);
+      rearmTimer(copiedTimer, () => setCopiedMsgId(null), 2500);
     } else {
       showNotice(
         'Could not copy automatically. Please long-press the text and copy manually.',
@@ -2448,7 +2454,7 @@ export const ConnectAIAssistant: React.FC = () => {
                             // previous one was skipped.
                             setByokSkipped(false);
                             setByokNotice(null);
-                            setTimeout(() => setShowByokDrawer(false), 1800);
+                            rearmTimer(byokDrawerTimer, () => setShowByokDrawer(false), 1800);
                           } catch (err) {
                             // A thrown message can name a backend, a bucket or a source file — the
                                 // student cannot act on any of it. Sanitise at the

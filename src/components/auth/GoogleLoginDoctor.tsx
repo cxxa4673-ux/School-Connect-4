@@ -26,6 +26,7 @@ import { isBackendMissing } from '../../lib/config';
 import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /**
  * "Login check" — the on-screen half of the server-side diagnostics
@@ -93,6 +94,7 @@ export const GoogleLoginDoctor: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState('');
+  const copiedTimer = React.useRef<number | null>(null);
   const [failed, setFailed] = useState(false);
 
   // Warm the route cache as soon as the auth screen is on screen:
@@ -182,7 +184,7 @@ export const GoogleLoginDoctor: React.FC = () => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(text);
-      setTimeout(() => setCopied(''), 2000);
+      rearmTimer(copiedTimer, () => setCopied(''), 2000);
     } catch {
       /* clipboard blocked — the text is on screen and can be selected by hand */
     }

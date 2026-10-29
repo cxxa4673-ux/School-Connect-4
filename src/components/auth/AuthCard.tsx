@@ -59,6 +59,7 @@ import {
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /**
  * The shared auth card handles sign-in, signup and recovery. LoginPage supplies
@@ -199,6 +200,10 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
   const [copied, setCopied] = useState('');
   /** True for a few seconds when the clipboard refused the copy. */
   const [copyFailed, setCopyFailed] = useState(false);
+  // One timer per flag: two quick copies used to leave the first timer running,
+  // which cleared the second copy's tick (or its refusal) almost immediately.
+  const copiedTimer = React.useRef<number | null>(null);
+  const copyFailedTimer = React.useRef<number | null>(null);
 
   // Landing-page wiring: the marketing page's "Create free account" form
   // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — prefill the
@@ -405,11 +410,11 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
     const ok = await copyText(text);
     if (!ok) {
       setCopyFailed(true);
-      window.setTimeout(() => setCopyFailed(false), 3000);
+      rearmTimer(copyFailedTimer, () => setCopyFailed(false), 3000);
       return;
     }
     setCopied(text);
-    window.setTimeout(() => setCopied(''), 2000);
+    rearmTimer(copiedTimer, () => setCopied(''), 2000);
   };
 
   const isRedirectMismatch = isOAuthRedirectMismatchError(error);

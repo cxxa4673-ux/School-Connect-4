@@ -436,6 +436,7 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
  */
 // Quota error detection is shared with the AI chat assistant — see src/lib/quotaError.ts
 import { isQuotaExhaustionError } from '../../lib/quotaError';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 // ---------------------------------------------------------------------------
 // Main component
@@ -509,6 +510,8 @@ export const AIStudyTools: React.FC = () => {
   const resultAtRef = useRef<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // Copying twice quickly must not have the first tick's timer blank the second.
+  const copiedTimer = useRef<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory(userId));
   /** How many cards were auto-saved into the Revision Hub for the latest result. */
@@ -813,7 +816,7 @@ export const AIStudyTools: React.FC = () => {
     const ok = await copyText(resultText);
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      rearmTimer(copiedTimer, () => setCopied(false), 2000);
     } else {
       setError('Clipboard access was blocked — select the text and copy it manually.');
     }
