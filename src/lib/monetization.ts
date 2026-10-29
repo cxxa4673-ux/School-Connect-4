@@ -955,7 +955,11 @@ export function mutateInstitutionSeatState(
   nextState: StudentSeatStatus,
   now = new Date(),
 ): { ok: boolean; message: string; updated: InstitutionLicenseConfig } {
-  const currentMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  // Must be the SAME month key the licence was created with (`dateInAppZone`).
+  // While this read UTC and the writer used UTC, the first 5.5 hours of every
+  // month matched; the moment either side moved to the school's calendar, a
+  // mismatch here would read `swapsUsed = 0` and hand out unlimited swaps.
+  const currentMonth = dateInAppZone(now).slice(0, 7);
   const swapsUsed = license.monthlySwapMonth === currentMonth ? license.monthlySwapsUsed : 0;
   const maxSwapsAllowed = Math.max(1, Math.floor((license.totalSeats * (license.customSwapCapPct || 10)) / 100));
 
