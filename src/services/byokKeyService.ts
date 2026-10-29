@@ -24,6 +24,7 @@ import {
   clearCampusKeyFailure,
   loadUserSubscription,
   markCampusKeyFailure,
+  markCommunityKeyVerified,
   refundByokUsage,
   retireCommunityKey,
   saveUserByokGeminiKey,
@@ -36,8 +37,21 @@ import {
 } from '../lib/aiKeySource';
 import type { UserProfile } from '../types';
 
-/** Google AI Studio key shape — same regex the server enforces. */
-export const GEMINI_KEY_SHAPE = /^AIza[0-9A-Za-z_-]{30,70}$/;
+/**
+ * Baseline sanity only — deliberately NOT tied to a prefix.
+ *
+ * This used to be `^AIza…`, and that rejected real keys: Google AI Studio now
+ * also issues keys in the `AQ.Ab8RN6…` format, so a student with a perfectly
+ * good key was told "this does not look like a key" before Google was ever
+ * asked. A prefix proves nothing — only a real answer from the model does.
+ *
+ * So: printable, no whitespace (a broken copy-paste always has one), plausible
+ * length. Everything else is Google's verdict via `/api/ai/key-check`.
+ */
+export const API_KEY_SHAPE = /^[A-Za-z0-9._~+\/-]{20,300}$/;
+
+/** Kept for existing imports/tests: same prefix-agnostic check. */
+export const GEMINI_KEY_SHAPE = API_KEY_SHAPE;
 
 export type AiKeyVerdict = 'valid' | 'invalid' | 'blocked' | 'quota' | 'model' | 'network' | 'shape';
 
@@ -50,10 +64,19 @@ export interface AiKeyCheckResponse {
   message: string;
   fingerprint?: string;
   retryable?: boolean;
+  /** The question the server put to the model (proof for the UI). */
+  question?: string;
+  /** The model's actual answer, trimmed. */
+  answer?: string;
+  answeredCorrectly?: boolean;
 }
 
 export interface ByokSaveResult {
   ok: boolean;
+  /** The question the server asked the model, when the check actually ran. */
+  question?: string;
+  /** What the model answered — the proof shown to the student. */
+  answer?: string;
   /** True when the user emptied the box (key removed, nothing to verify). */
   removed?: boolean;
   /** Message the UI shows verbatim (Hinglish, names the next action). */
@@ -76,12 +99,12 @@ export async function verifyAiKey(apiKey: string): Promise<AiKeyCheckResponse> {
   if (!key) {
     return { ok: false, verdict: 'shape', message: 'Key box khaali hai — AI Studio se key paste karein.' };
   }
-  if (!GEMINI_KEY_SHAPE.test(key)) {
+  if (!API_KEY_SHAPE.test(key)) {
     return {
       ok: false,
       verdict: 'shape',
       message:
-        'Ye Google AI Studio key jaisi nahi dikhti (AIza se shuru, ~39 characters, koi space nahi). Poori key dobara copy karein.',
+        'Key me kuch galat hai — space/newline aa gaya lagta hai, ya key bahut chhoti hai. Poori key ek hi line me dobara copy karein (AI Studio jo bhi format de: AIza… ya AQ…, dono chalte hain).',
     };
   }
   try {
@@ -154,6 +177,7 @@ export async function verifyAndSaveByokKey(opts: {
       verdict: check.verdict,
       message: check.message,
       retryable: check.retryable,
+      question: check.question,
     };
   }
 
@@ -188,7 +212,13 @@ export async function verifyAndSaveByokKey(opts: {
     verdict: 'valid',
     model: check.model,
     fingerprint: check.fingerprint,
-    message: 'Key tested ✓ — Google se asli jawab aa gaya. Ab aapki AI requests isi key se jayengi.',
+    question: check.question,
+    answer: check.answer,
+    // Show the exchange, not just a claim: "asks a question and the AI answered"
+    // is the whole definition of a working key.
+    message: check.answer
+      ? `Key tested ✓ — AI ne "${check.question}" ka jawab diya: "${check.answer}". Ab aapki AI requests isi key se jayengi.`
+      : 'Key tested ✓ — AI ne asli jawab diya. Ab aapki AI requests isi key se jayengi.',
   };
 }
 
@@ -268,6 +298,9 @@ export function settleAiReplyKeySource(opts: {
       }
     }
     if (user && pickedSource === 'campus') clearCampusKeyFailure(user.id);
+    // A shared key that just produced a real answer is proven — same standard as
+    // the paste-time check, but from an actual conversation.
+    if (pickedSource === 'community' && peeked?.byokKey) markCommunityKeyVerified(String(peeked.byokKey));
     const quota = user
       ? checkAndConsumeAiQuota(user, kind, institution ?? null, false)
       : peeked || {};

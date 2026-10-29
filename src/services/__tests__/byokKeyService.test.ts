@@ -28,6 +28,7 @@ const mocks = vi.hoisted(() => ({
   retireCommunityKey: vi.fn(),
   markCampusKeyFailure: vi.fn(),
   clearCampusKeyFailure: vi.fn(),
+  markCommunityKeyVerified: vi.fn(),
 }));
 
 vi.mock('../serverAuth', () => ({ authorizedFetch: mocks.authorizedFetch }));
@@ -41,6 +42,7 @@ vi.mock('../monetizationService', () => ({
   retireCommunityKey: mocks.retireCommunityKey,
   markCampusKeyFailure: mocks.markCampusKeyFailure,
   clearCampusKeyFailure: mocks.clearCampusKeyFailure,
+  markCommunityKeyVerified: mocks.markCommunityKeyVerified,
 }));
 
 const { verifyAiKey, verifyAndSaveByokKey, retestSavedByokKey, settleAiReplyKeySource } = await import(
@@ -60,11 +62,25 @@ beforeEach(() => {
 });
 
 describe('verifyAiKey — the server really runs the key', () => {
-  it('refuses an obviously wrong paste without spending a request', async () => {
-    const result = await verifyAiKey('sk-not-a-google-key');
+  it('refuses an obviously broken paste without spending a request', async () => {
+    // A key with a space in it is always a bad copy-paste — and nothing else is
+    // rejected locally any more (see the next test).
+    const result = await verifyAiKey('sk not a google key at all 1234567890');
     expect(result.ok).toBe(false);
     expect(result.verdict).toBe('shape');
     expect(mocks.authorizedFetch).not.toHaveBeenCalled();
+  });
+
+  it('does NOT reject a newer-format key for lacking the AIza prefix', async () => {
+    // Reported: a real key was refused with "AIza se shuru". AI Studio now also
+    // issues AQ… keys, so the shape gate must stay prefix-agnostic.
+    const newKey = 'AQ.Ab8RN6Lkx9Q2vT3mW1pZ0aBcDeFgHiJkLmN';
+    mocks.authorizedFetch.mockResolvedValue(
+      jsonResponse(200, { ok: true, verdict: 'valid', model: 'gemini-2.5-flash', message: 'done', question: 'q', answer: '42' }),
+    );
+    const result = await verifyAiKey(newKey);
+    expect(result.ok).toBe(true);
+    expect(JSON.parse((mocks.authorizedFetch.mock.calls[0][1] as any).body)).toEqual({ key: newKey });
   });
 
   it('posts the key to /api/ai/key-check and returns the verdict', async () => {
@@ -128,6 +144,8 @@ describe('verifyAndSaveByokKey — save only what was proven', () => {
         verdict: 'valid',
         model: 'gemini-2.5-flash',
         fingerprint: '…cdefg',
+        question: 'What is 19 + 23? Reply with the number only.',
+        answer: '42',
         message: 'tested',
       }),
     );
@@ -140,6 +158,8 @@ describe('verifyAndSaveByokKey — save only what was proven', () => {
     });
 
     expect(result.ok).toBe(true);
+    // The success message quotes the model's real answer, not a promise.
+    expect(result.message).toContain('42');
     const [, savedKey, shared, , , status] = mocks.saveUserByokGeminiKey.mock.calls[0];
     expect(savedKey).toBe(KEY);
     expect(shared).toBe(true);
@@ -315,5 +335,18 @@ describe('policy refusals stay human, not stack traces', () => {
     await verifyAndSaveByokKey({ userId: 'u-1', apiKey: '', standardClass: 'Class 5' });
     const [, , , , standardClass] = mocks.saveUserByokGeminiKey.mock.calls[0];
     expect(standardClass).toBeUndefined();
+  });
+});
+
+describe('a shared (community) key is proven by real answers too', () => {
+  it('stamps verified as soon as that key answers a real question', () => {
+    mocks.checkAndConsumeAiQuota.mockReturnValue({ allowed: true, usingByok: true, byokSource: 'community', dailyUsed: 2 });
+    settleAiReplyKeySource({
+      user,
+      kind: 'aiChat',
+      peeked: { usingByok: true, byokSource: 'community', byokKey: 'AIzaCommunityKey1234567890abcdefgh' },
+      actual: 'byok',
+    });
+    expect(mocks.markCommunityKeyVerified).toHaveBeenCalledWith('AIzaCommunityKey1234567890abcdefgh');
   });
 });

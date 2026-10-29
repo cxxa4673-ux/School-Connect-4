@@ -157,7 +157,7 @@ import {
   hasAnyAiProviderForRequest,
   type AiProviderName,
 } from './src/server/aiProvider';
-import { checkGeminiKey, looksLikeGeminiKey } from './src/server/aiKeyCheck';
+import { checkGeminiKey, looksLikeApiKey } from './src/server/aiKeyCheck';
 import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
 // helper cannot work here (this middleware is mounted on `/api/` long before the
@@ -1128,7 +1128,7 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     // this run and the tool spends it instead of the platform key. Same shape
     // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
     const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = looksLikeGeminiKey(rawByok) ? rawByok : undefined;
+    const byokKey = looksLikeApiKey(rawByok) ? rawByok : undefined;
 
     // Asked AFTER the key is known: a student's own key is a provider too, so a
     // server with no platform key must not answer "AI is not configured" to
@@ -2151,8 +2151,11 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
         message: 'Key box khaali hai — AI Studio se key copy karke paste karein.',
       });
     }
-    // Shape first: never send an obviously malformed value to Google.
-    if (!looksLikeGeminiKey(raw)) {
+    // Baseline sanity only — never a prefix test. Google AI Studio hands out
+    // `AIza…` AND `AQ.Ab8RN6…` keys, so demanding `AIza` told students with a
+    // perfectly good key "this does not look like a key" without asking Google.
+    // Whatever gets past this is decided by Google, by asking it a question.
+    if (!looksLikeApiKey(raw)) {
       return res.json({
         ok: false,
         verdict: 'shape',
@@ -2161,7 +2164,7 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
         fingerprint: '',
         retryable: false,
         message:
-          'Ye Google AI Studio key jaisi nahi dikhti (AIza se shuru honi chahiye, ~39 characters, koi space nahi).',
+          'Key me space/newline aa gaya lagta hai, ya ye bahut chhoti hai. Poori key ek hi line me dobara copy karein (AIza… aur AQ… dono formats chalte hain).',
       });
     }
     // Test against the model the chain will actually use, so a "valid" verdict
@@ -9912,7 +9915,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
      * else, so a malformed value cannot smuggle a different provider URL in.
      */
     const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = looksLikeGeminiKey(rawByok) ? rawByok : undefined;
+    const byokKey = looksLikeApiKey(rawByok) ? rawByok : undefined;
 
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot

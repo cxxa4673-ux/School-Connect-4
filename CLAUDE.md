@@ -223,6 +223,53 @@ npm start        # serve production build
   3. Student & Parent UI (`src/components/syllabus/SyllabusTracker.tsx`, `RevisionHub.tsx`, `FormulaBrowser.tsx`): 1-tap class and exam filters with 0% progress loss on switching.
   4. Admin Bulk Uploader (`src/components/admin/BulkContentUpload.tsx` & `src/lib/bulkUpload.ts`): No-code CSV/JSON syllabus publishing.
 
+## Deployment: commit identity decides whether Vercel builds
+
+Production deploys from GitHub `main` through Vercel's **Git integration**, on a
+**Hobby** account — one developer seat. Vercel resolves deploy permission from
+the **commit author's email**, so a commit written by anyone/anything else is
+**refused before the build starts**:
+
+> "Deployment was blocked — the commit author does not have contributing access
+> to the project on Vercel. Hobby teams do not support collaboration."
+
+Symptom to look for: the PR's checks say **"Deployment was blocked"** with no
+build log at all, while every test passes. This happened on 2026-10-29 (fixes
+authored as `Arena Agent <agent@arena.ai>`); production silently stopped
+updating even though `main` was green.
+
+**Rule — every commit that lands on `main` must be authored by the owner:**
+
+```bash
+git config user.name  "cxxa4673-ux"
+git config user.email "321337344+cxxa4673-ux@users.noreply.github.com"
+# (cxxa4673@gmail.com is also accepted — both are verified on that GitHub account)
+```
+
+- Do not create commits as `Arena Agent`, `arena`, `Claude`, `copilot`, or any
+  machine identity — not even if the tool sets it by default. Set the config
+  above before the first commit of a branch.
+- For a branch whose commits were already authored with the wrong identity,
+  re-author and force-push **that branch only**:
+
+```bash
+git rebase --exec 'git commit --amend --no-edit --reset-author' origin/main
+git push --force-with-lease origin <your-branch>
+```
+
+- **Never force-push `main`.** Historical commits stay as they are; the gate
+  below only enforces the commits a branch would actually land.
+- Check it before every push/merge — offline, no network, exit 1 = deploy
+  would be blocked:
+
+```bash
+npm run check:commit-identity                      # origin/main..HEAD
+node scripts/check-commit-identity.mjs --range a..b
+```
+
+A merge commit GitHub itself creates keeps its author (the owner who clicked
+merge) and is allowed to carry `GitHub <noreply@github.com>` as committer.
+
 ## Compulsory PR & Merging Rules (Change Notes Required)
 
 - Every PR merged into `main` or release branches **MUST** use the mandatory PR template (`.github/pull_request_template.md`).
