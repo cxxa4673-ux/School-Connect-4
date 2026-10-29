@@ -159,8 +159,13 @@ export const BookmarksView: React.FC = () => {
     const a = document.createElement('a');
     a.href = url;
     a.download = `school-connect-bookmarks-${dateInAppZone()}.csv`;
+    // Must be in the document for Firefox, and the object URL must outlive the
+    // click — revoking synchronously (as this did) cancels the download on
+    // Safari and anything else that reads the blob asynchronously.
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     say('ok', 'CSV exported.');
   };
 

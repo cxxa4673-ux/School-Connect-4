@@ -17,8 +17,12 @@ function downloadCsv(name: string, text: string) {
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = name;
+  // In the document (Firefox ignores a detached anchor) and revoked on a later
+  // tick (Safari reads the blob after the click handler returns).
+  document.body.appendChild(anchor);
   anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export const AdminNeetPaperCatalog: React.FC<{

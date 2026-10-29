@@ -297,7 +297,9 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    // Not synchronously: Safari starts reading the blob after the click
+    // handler returns, so an immediate revoke can produce an empty file.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setMsg(`Exported ${roster.length} student${roster.length === 1 ? '' : 's'} to CSV.`);
     if (msgTimer.current) window.clearTimeout(msgTimer.current);
     msgTimer.current = window.setTimeout(() => setMsg(null), 3500) as unknown as number;
