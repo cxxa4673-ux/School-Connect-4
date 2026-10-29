@@ -2315,11 +2315,20 @@ export async function fetchRecentChannelMessages(
   if (!supabase) return [];
   const abort = chatReadAbort();
   try {
+    // NEWEST `limit` messages, returned in chronological order.
+    //
+    // This used to ask for `ascending: true` + `.limit(200)` — i.e. the FIRST
+    // 200 messages of the conversation. In a channel longer than that, the load
+    // on open and the background catch-up poll both returned the same oldest
+    // window forever, so anything a student missed while the tab was closed
+    // never appeared (the transcript looked frozen at the day the channel was
+    // created). Fetch from the tail and reverse it instead.
     let query = supabase
       .from('chat_messages')
       .select('*')
       .eq('channel_id', channelId)
-      .order('timestamp', { ascending: true })
+      .order('timestamp', { ascending: false })
+      .order('id', { ascending: false })
       .limit(limit);
     if (abort.controller) query = query.abortSignal(abort.controller.signal);
     const { data, error } = await query;
@@ -2330,7 +2339,10 @@ export async function fetchRecentChannelMessages(
     chatReadSucceeded();
     return ((data || []) as Record<string, unknown>[])
       .map((r) => dbToRow<ChatMessage>(r))
-      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) }));
+      .map((m) => ({ ...m, timestamp: toDisplayClock(m.timestamp) }))
+      // Back to oldest-first: every caller appends/merges this into a
+      // chronological thread.
+      .reverse();
   } catch (err) {
     chatReadFailed('fetchRecentChannelMessages', err);
     return [];
