@@ -36,13 +36,14 @@ import {
   activateIndependentPlan,
   upgradeJuniorToSeniorPass,
   purchaseAiBoosterPack,
-  saveUserByokGeminiKey,
   checkAndConsumeAiQuota,
   getCommunityKey,
   trackPlanView,
   recordPlanPayment,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
+import { retestSavedByokKey, verifyAndSaveByokKey } from '../../services/byokKeyService';
+import { describeSavedKeyStatus } from '../../lib/aiKeySource';
 
 export const PlanEntitlementBanner: React.FC = () => {
   const { currentUser, institution } = useApp();
@@ -52,6 +53,9 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [showByokBox, setShowByokBox] = useState(false);
   const [byokDraft, setByokDraft] = useState('');
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  /** Live-check feedback under the key box; `saving` disables double clicks. */
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [byokSaving, setByokSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   /**
    * Nothing in this banner collects money: a pass/booster click only writes a
@@ -100,6 +104,13 @@ export const PlanEntitlementBanner: React.FC = () => {
   useEffect(() => {
     setByokDraft(eff.subscription.byokGeminiKey || '');
   }, [eff.subscription.byokGeminiKey]);
+
+  /**
+   * What we PROVED about the saved key. "Own AI Key Active ✓" used to be printed
+   * for any string in storage — including a key the student had already deleted
+   * in Google AI Studio, which is exactly the report this fixed.
+   */
+  const savedKeyStatus = describeSavedKeyStatus(eff.subscription.byokKeyStatus);
 
   // Poll the server while a UPI purchase is open. The plan is granted only when
   // the server reports `paid`, never from the browser's own belief.
@@ -408,7 +419,17 @@ export const PlanEntitlementBanner: React.FC = () => {
               onClick={() => setShowByokBox((v) => !v)}
             >
               <KeyRound className="h-3.5 w-3.5" />
-              <span>{eff.subscription.byokGeminiKey ? 'Own AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Use Own AI Key (Free AI)'}</span>
+              <span>
+                {eff.subscription.byokGeminiKey
+                  ? savedKeyStatus?.tone === 'invalid'
+                    ? 'Own AI Key rejected — test again'
+                    : savedKeyStatus?.tone === 'valid'
+                      ? 'Own AI Key tested ✓'
+                      : 'Own AI Key — not tested yet'
+                  : getCommunityKey()
+                    ? 'Community AI Key Active ✓'
+                    : 'Use Own AI Key (Free AI)'}
+              </span>
             </Button>
           )}
 
@@ -627,23 +648,82 @@ export const PlanEntitlementBanner: React.FC = () => {
             <Button
               variant="success"
               size="sm"
-              onClick={() => {
-                saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity, currentUser.email, currentUser.standardClass);
-                setTick((t) => t + 1);
-                showFlash(
-                  true,
-                  byokDraft.trim()
-                    ? byokShareCommunity
-                      ? 'Your personal AI key is saved and shared with the community — 200 AI runs/day on your key, for you and for others in the pool.'
-                      : 'Your personal AI access key is saved — 200 AI runs/day on your own key.'
-                    : 'Removed personal AI access key; using platform AI quota.',
-                );
-                setShowByokBox(false);
+              disabled={byokSaving}
+              onClick={async () => {
+                // Verify BEFORE saving: the server runs a real generation with
+                // this key, so a dead/revoked key can never be shown as active.
+                setByokSaving(true);
+                setByokNotice(null);
+                try {
+                  const result = await verifyAndSaveByokKey({
+                    userId: currentUser.id,
+                    apiKey: byokDraft,
+                    contributeToCommunity: byokShareCommunity,
+                    userName: currentUser.email,
+                    standardClass: currentUser.standardClass,
+                  });
+                  setByokNotice({ ok: result.ok, text: result.message });
+                  setTick((t) => t + 1);
+                  if (result.ok) {
+                    showFlash(true, result.message);
+                    setShowByokBox(false);
+                  }
+                } finally {
+                  setByokSaving(false);
+                }
               }}
             >
-              Save Key
+              {byokSaving ? 'Testing key…' : byokDraft.trim() ? 'Test & Save Key' : 'Remove Key'}
             </Button>
+            {eff.subscription.byokGeminiKey && (
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={byokSaving}
+                title="Saved key ko Google par dobara test karein"
+                onClick={async () => {
+                  setByokSaving(true);
+                  setByokNotice(null);
+                  try {
+                    const result = await retestSavedByokKey(currentUser.id);
+                    setByokNotice({ ok: result.ok, text: result.message });
+                    setTick((t) => t + 1);
+                  } finally {
+                    setByokSaving(false);
+                  }
+                }}
+              >
+                Test saved key
+              </Button>
+            )}
           </div>
+          {byokSaving && (
+            <p className="text-xs text-slate-400">
+              Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
+            </p>
+          )}
+          {byokNotice && (
+            <p
+              data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+              className={`text-xs ${byokNotice.ok ? 'text-emerald-400' : 'text-rose-300'}`}
+            >
+              {byokNotice.text}
+            </p>
+          )}
+          {savedKeyStatus && (
+            <p
+              data-byok-status={savedKeyStatus.tone}
+              className={`text-xs ${
+                savedKeyStatus.tone === 'invalid'
+                  ? 'text-rose-300'
+                  : savedKeyStatus.tone === 'valid'
+                    ? 'text-emerald-300'
+                    : 'text-slate-400'
+              }`}
+            >
+              {savedKeyStatus.label} — {savedKeyStatus.detail}
+            </p>
+          )}
           <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
             <input
               type="checkbox"

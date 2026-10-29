@@ -42,10 +42,14 @@ import {
 import { Button } from '../ui/Button';
 import { bandForClass, createDefaultUserSubscription } from '../../lib/monetization';
 import {
-  saveUserByokGeminiKey,
   loadUserSubscription,
   checkAndConsumeAiQuota,
 } from '../../services/monetizationService';
+import {
+  retestSavedByokKey,
+  settleAiReplyKeySource,
+  verifyAndSaveByokKey,
+} from '../../services/byokKeyService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
@@ -208,6 +212,14 @@ export const ConnectAIAssistant: React.FC = () => {
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
+  /** Live-check result shown under the key box (success or refusal reason). */
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  /**
+   * True when this reply proved the saved key dead. The chip then says
+   * "Platform" and this line explains why — before the fix the chip kept saying
+   * "Own key" while the answer block said `groq`.
+   */
+  const [keyWarning, setKeyWarning] = useState<string | null>(null);
   const [showByokInstructions, setShowByokInstructions] = useState(false);
 
   // Attached Image state for Vision / Multimodal Doubt Solving
@@ -287,7 +299,7 @@ export const ConnectAIAssistant: React.FC = () => {
   const keyBadgeChip = keyBadge ? (
     <span
       data-ai-key-source={keyBadge.source}
-      title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.title}`}
+      title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.warning || keyBadge.title}`}
       aria-label={`AI key in use: ${keyBadge.label}, ${keyBadge.detail}`}
       className="inline-flex items-center gap-1 rounded-full border border-[var(--ai-on-band)]/30 bg-[var(--ai-on-band)]/15 px-2 py-0.5 text-xs font-mono uppercase tracking-wide text-[var(--ai-on-band)] whitespace-nowrap"
     >
@@ -711,8 +723,20 @@ export const ConnectAIAssistant: React.FC = () => {
         roleContext,
         quota.byokKey,
       );
-      // The reply is in hand, so the unit is really spent.
-      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      // The reply is in hand, so the unit is really spent. Then reconcile the
+      // badge with the key that ACTUALLY answered (`answer.keySource`): a dead
+      // stored key is refunded, marked invalid, and the plan pays for this one.
+      const charged = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      const settled = settleAiReplyKeySource({
+        user: currentUser,
+        kind: 'aiChat',
+        peeked: charged,
+        actual: answer.keySource,
+        keyError: answer.keyError,
+        institution: institution ?? null,
+      });
+      setKeyBadge(settled.badge);
+      setKeyWarning(settled.warning ?? null);
 
       // When the mentor returns a topic/revision deck as a table (or numbered
       // Q/A pairs), persist those cards into Revision Hub immediately. Without
@@ -1702,6 +1726,24 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* MAIN CONTENT AREA */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-[var(--ai-bg)]">
+              {/* Honest attribution band: a key was picked but a platform key
+                  answered (usually a key deleted in AI Studio). Without this the
+                  chip said "Own key" while the reply came from Groq. */}
+              {keyWarning && (
+                <p
+                  data-ai-key-warning
+                  // Panel-owned tokens only: the warning has to stay readable in
+                  // both themes and for all four role palettes.
+                  className="rounded-xl px-3 py-2 text-xs"
+                  style={{
+                    border: '1px solid var(--ai-accent)',
+                    background: 'var(--ai-accent-soft)',
+                    color: 'var(--ai-ink)',
+                  }}
+                >
+                  ⚠️ {keyWarning}
+                </p>
+              )}
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
@@ -2376,30 +2418,80 @@ export const ConnectAIAssistant: React.FC = () => {
                         variant="success"
                         size="sm"
                         disabled={byokSaving}
-                        onClick={() => {
+                        onClick={async () => {
                           setByokSaving(true);
                           setByokSaved(false);
+                          setByokNotice(null);
                           try {
-                            saveUserByokGeminiKey(
-                              currentUser.id,
-                              byokKeyDraft,
-                              byokShareCommunity,
-                              currentUser.email,
-                              currentUser.standardClass,
-                            );
-                            setByokSaved(true);
-                            setByokKeyDraft('');
-                            setTimeout(() => setShowByokDrawer(false), 1800);
+                            // A key is activated only after Google answers a real
+                            // request with it (`/api/ai/key-check`).
+                            const result = await verifyAndSaveByokKey({
+                              userId: currentUser.id,
+                              apiKey: byokKeyDraft,
+                              contributeToCommunity: byokShareCommunity,
+                              userName: currentUser.email,
+                              standardClass: currentUser.standardClass,
+                            });
+                            setByokNotice({ ok: result.ok, text: result.message });
+                            if (result.ok) {
+                              setByokSaved(true);
+                              setByokKeyDraft('');
+                              setKeyWarning(null);
+                              setKeyBadge(
+                                describeAiKeySource(
+                                  checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),
+                                ),
+                              );
+                              setTimeout(() => setShowByokDrawer(false), 2200);
+                            }
                           } finally {
                             setByokSaving(false);
                           }
                         }}
                       >
                         {byokSaving ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5 mr-1.5" />}
-                        {byokSaved ? 'Saved ✓' : 'Save Key'}
+                        {byokSaving ? 'Testing key…' : byokSaved ? 'Saved ✓' : 'Test & Save Key'}
                       </Button>
                     </div>
-                    {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
+                    {byokSaving && (
+                      <p className="text-xs text-[var(--ai-muted)]">
+                        Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
+                      </p>
+                    )}
+                    {byokNotice && (
+                      <p
+                        data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                        className={`text-xs ${byokNotice.ok ? 'text-[var(--ai-ok)]' : 'text-[var(--ai-danger)]'}`}
+                      >
+                        {byokNotice.text}
+                      </p>
+                    )}
+                    {sub.byokGeminiKey && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={byokSaving}
+                        onClick={async () => {
+                          setByokSaving(true);
+                          setByokNotice(null);
+                          try {
+                            const result = await retestSavedByokKey(currentUser.id);
+                            setByokNotice({ ok: result.ok, text: result.message });
+                            setKeyBadge(
+                              describeAiKeySource(
+                                checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),
+                              ),
+                            );
+                          } finally {
+                            setByokSaving(false);
+                          }
+                        }}
+                        title="Saved key ko Google par dobara test karein"
+                      >
+                        <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                        Test saved key
+                      </Button>
+                    )}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
                       Share with community (other users can use this key when theirs is unavailable)

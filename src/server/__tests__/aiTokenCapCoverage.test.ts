@@ -36,6 +36,12 @@ describe('AI daily token cap covers every AI route', () => {
     const uncapped = routes
       .filter(({ line, i }) => {
         if (line.includes('claimAiBudgetMw')) return false;
+        // `/api/ai/key-check` deliberately sits outside the token cap: it makes
+        // one tiny generation with the CALLER's BYOK key, so it spends the
+        // caller's Google quota, not platform tokens. It has its own 30/hour
+        // limiter (`aiKeyCheckLimiter`) so it still cannot be used as a free
+        // relay. Every other AI route must remain capped.
+        if (line.includes("'/api/ai/key-check'")) return false;
         // The chat route keeps its own inline check (it also reports the
         // numbers in the 429 body) — accept that, but only that.
         const body = lines.slice(i, i + 220).join('\n');

@@ -1,0 +1,324 @@
+/**
+ * BYOK key verification + honest attribution — client side.
+ *
+ * Two jobs, both from the same bug report (2026-10-29):
+ *
+ *  1. **Prove the key before trusting it.** `/api/ai/key-check` really calls
+ *     Google with the pasted key; only a `valid` verdict saves it. A deleted,
+ *     revoked, restricted, quota-hit or wrongly-pasted key is refused with a
+ *     reason the student can act on, so "Own AI Key Active ✓" can no longer be
+ *     said about a key that nothing has ever used.
+ *
+ *  2. **Label the answer from what actually answered.** The server tags every
+ *     reply with `keySource` (`byok` / `platform`) and, when the caller's key
+ *     was refused, `keyError`. `settleAiReplyKeySource()` turns that into three
+ *     honest things: the badge, a warning line, and the bookkeeping (refund the
+ *     BYOK unit, charge the plan, retire the dead key). Without it a student saw
+ *     "Your own key" while the answer block said `groq`.
+ */
+
+import { authorizedFetch } from './serverAuth';
+import {
+  chargePlanForAiReply,
+  checkAndConsumeAiQuota,
+  clearCampusKeyFailure,
+  loadUserSubscription,
+  markCampusKeyFailure,
+  refundByokUsage,
+  retireCommunityKey,
+  saveUserByokGeminiKey,
+  setByokKeyStatus,
+} from './monetizationService';
+import {
+  describeAiKeySource,
+  type AiKeyBadge,
+  type AiKeyQuotaLike,
+} from '../lib/aiKeySource';
+import type { UserProfile } from '../types';
+
+/** Google AI Studio key shape — same regex the server enforces. */
+export const GEMINI_KEY_SHAPE = /^AIza[0-9A-Za-z_-]{30,70}$/;
+
+export type AiKeyVerdict = 'valid' | 'invalid' | 'blocked' | 'quota' | 'model' | 'network' | 'shape';
+
+export interface AiKeyCheckResponse {
+  ok: boolean;
+  verdict: AiKeyVerdict;
+  provider?: 'gemini';
+  model?: string;
+  latencyMs?: number;
+  message: string;
+  fingerprint?: string;
+  retryable?: boolean;
+}
+
+export interface ByokSaveResult {
+  ok: boolean;
+  /** True when the user emptied the box (key removed, nothing to verify). */
+  removed?: boolean;
+  /** Message the UI shows verbatim (Hinglish, names the next action). */
+  message: string;
+  model?: string;
+  fingerprint?: string;
+  verdict?: AiKeyVerdict;
+  /** True when retrying later could succeed (quota/network), false otherwise. */
+  retryable?: boolean;
+}
+
+/**
+ * Ask the server to run a real generation with this key.
+ *
+ * Never throws: a network failure becomes `verdict: 'network'` so the save
+ * button always has something honest to say.
+ */
+export async function verifyAiKey(apiKey: string): Promise<AiKeyCheckResponse> {
+  const key = String(apiKey || '').trim();
+  if (!key) {
+    return { ok: false, verdict: 'shape', message: 'Key box khaali hai — AI Studio se key paste karein.' };
+  }
+  if (!GEMINI_KEY_SHAPE.test(key)) {
+    return {
+      ok: false,
+      verdict: 'shape',
+      message:
+        'Ye Google AI Studio key jaisi nahi dikhti (AIza se shuru, ~39 characters, koi space nahi). Poori key dobara copy karein.',
+    };
+  }
+  try {
+    const res = await authorizedFetch('/api/ai/key-check', {
+      method: 'POST',
+      body: JSON.stringify({ key }),
+    });
+    if (res.status === 429) {
+      return {
+        ok: false,
+        verdict: 'quota',
+        retryable: true,
+        message: 'Bahut zyada key checks ho gaye. Kuch minute baad dobara try karein.',
+      };
+    }
+    const data = (await res.json().catch(() => null)) as AiKeyCheckResponse | null;
+    if (!data || typeof data.message !== 'string') {
+      return {
+        ok: false,
+        verdict: 'network',
+        retryable: true,
+        message: 'Server ne key check ka jawab nahi diya. Thodi der baad dobara try karein.',
+      };
+    }
+    // Trust the verdict, not the flag: `ok` must mean "Google really answered".
+    return { ...data, ok: data.ok === true && data.verdict === 'valid' };
+  } catch (err) {
+    return {
+      ok: false,
+      verdict: 'network',
+      retryable: true,
+      message: `Key check nahi chal paya (${String((err as Error)?.message || 'network').slice(0, 80)}). Internet check karke dobara try karein.`,
+    };
+  }
+}
+
+/**
+ * Verify, then save. A key is NEVER activated on trust.
+ *
+ * - empty box → the key is removed (that is a valid action, not an error);
+ * - bad shape → refused before a request is wasted;
+ * - anything but `valid` → refused, nothing saved, the reason is returned;
+ * - `valid` → saved WITH its proof (`byokKeyStatus`), so the quota engine and
+ *   the badge can both tell a proven key from a hopeful one.
+ */
+export async function verifyAndSaveByokKey(opts: {
+  userId: string;
+  apiKey: string;
+  contributeToCommunity?: boolean;
+  userName?: string;
+  standardClass?: string;
+}): Promise<ByokSaveResult> {
+  const key = String(opts.apiKey || '').trim();
+  if (!key) {
+    // No `standardClass` here: removing a key must never be blocked by the
+    // Class 9+ guard (a junior who somehow has one still needs to clear it).
+    saveUserByokGeminiKey(opts.userId, '', false, opts.userName, undefined, null);
+    return {
+      ok: true,
+      removed: true,
+      message: 'Key hata di gayi — ab platform AI aapke plan quota se chalega.',
+    };
+  }
+
+  const check = await verifyAiKey(key);
+  if (!check.ok) {
+    // Do not overwrite a working key with a broken one; just report the truth.
+    return {
+      ok: false,
+      verdict: check.verdict,
+      message: check.message,
+      retryable: check.retryable,
+    };
+  }
+
+  const checkedAt = new Date().toISOString();
+  try {
+    saveUserByokGeminiKey(
+      opts.userId,
+      key,
+      Boolean(opts.contributeToCommunity),
+      opts.userName,
+      opts.standardClass,
+      {
+        state: 'valid',
+        checkedAt,
+        model: check.model,
+        fingerprint: check.fingerprint,
+      },
+    );
+  } catch (err) {
+    // `saveUserByokGeminiKey` refuses personal keys for Class 1-8 students.
+    // The check already passed, so this is a policy refusal, not a bad key —
+    // say so instead of leaving an unhandled rejection in the click handler.
+    return {
+      ok: false,
+      verdict: 'blocked',
+      message:
+        'Ye key valid hai, lekin Class 1-8 ke liye personal key allowed nahi hai. Apne school se licensed AI use karein.',
+    };
+  }
+  return {
+    ok: true,
+    verdict: 'valid',
+    model: check.model,
+    fingerprint: check.fingerprint,
+    message: 'Key tested ✓ — Google se asli jawab aa gaya. Ab aapki AI requests isi key se jayengi.',
+  };
+}
+
+/** Re-test the key already saved for this user (the "Test key" button). */
+export async function retestSavedByokKey(userId: string): Promise<ByokSaveResult> {
+  const sub = loadUserSubscription(userId);
+  const key = sub.byokGeminiKey?.trim();
+  if (!key) {
+    return { ok: false, verdict: 'shape', message: 'Koi saved key nahi hai — pehle key add karein.' };
+  }
+  const result = await verifyAndSaveByokKey({ userId, apiKey: key });
+  if (!result.ok) {
+    setByokKeyStatus(userId, {
+      state: 'invalid',
+      checkedAt: new Date().toISOString(),
+      reason: result.message.slice(0, 240),
+    });
+  }
+  return result;
+}
+
+export type AiReplyKeySource = 'platform' | 'byok' | undefined;
+
+export interface AiReplySettlement {
+  /** Badge to show for the answer that just arrived (already honest). */
+  badge: AiKeyBadge;
+  /** Amber warning to render next to the badge, when the key did not answer. */
+  warning?: string;
+  /** True when this reply proved the stored key dead. */
+  keyInvalidated: boolean;
+  /** Fresh quota snapshot after refund/charge, for meters. */
+  quota: AiKeyQuotaLike;
+}
+
+/**
+ * Reconcile the badge with the key that ACTUALLY answered.
+ *
+ * `peeked` is the quota the UI selected before the request (what the old code
+ * also displayed as the final answer). When the server says a platform key
+ * answered anyway:
+ *   - the reply is charged to the plan (not to the free BYOK allowance),
+ *   - the dead own key is marked invalid / the dead community key is retired,
+ *   - and the badge + warning tell the student the truth.
+ */
+export function settleAiReplyKeySource(opts: {
+  user: Pick<UserProfile, 'id' | 'role' | 'schoolConnectId' | 'institutionId' | 'standardClass'> | null | undefined;
+  kind: 'aiChat' | 'aiTools' | 'aiPhoto' | 'aiVoice';
+  peeked: AiKeyQuotaLike | null | undefined;
+  actual: AiReplyKeySource;
+  keyError?: string;
+  institution?: Parameters<typeof checkAndConsumeAiQuota>[2];
+}): AiReplySettlement {
+  const { user, kind, peeked, actual, keyError, institution } = opts;
+  const pickedSource = peeked?.usingByok ? peeked.byokSource : undefined;
+
+  // No verdict from the server (older deployment, or a cached/local reply):
+  // keep the pre-call badge rather than inventing one.
+  if (actual === undefined) {
+    return {
+      badge: describeAiKeySource(peeked),
+      quota: peeked || {},
+      keyInvalidated: false,
+    };
+  }
+
+  // The key we picked really answered — the promise was kept.
+  if (actual === 'byok') {
+    if (user && pickedSource === 'user' && loadUserSubscription(user.id).byokKeyStatus?.state !== 'valid') {
+      // First real success on an unverified (legacy) key: record the proof.
+      const sub = loadUserSubscription(user.id);
+      if (sub.byokGeminiKey) {
+        setByokKeyStatus(user.id, {
+          state: 'valid',
+          checkedAt: new Date().toISOString(),
+          fingerprint: sub.byokGeminiKey.slice(-4) ? `…${sub.byokGeminiKey.slice(-4)}` : undefined,
+        });
+      }
+    }
+    if (user && pickedSource === 'campus') clearCampusKeyFailure(user.id);
+    const quota = user
+      ? checkAndConsumeAiQuota(user, kind, institution ?? null, false)
+      : peeked || {};
+    return { badge: describeAiKeySource(quota), quota, keyInvalidated: false };
+  }
+
+  // A platform key answered. Undo the BYOK bookkeeping and tell the truth.
+  let keyInvalidated = false;
+  if (user) {
+    if (pickedSource === 'user') {
+      refundByokUsage(user.id, kind, 'user');
+      const sub = loadUserSubscription(user.id);
+      if (sub.byokGeminiKey && sub.byokKeyStatus?.state !== 'invalid') {
+        setByokKeyStatus(user.id, {
+          state: 'invalid',
+          checkedAt: new Date().toISOString(),
+          reason: (keyError || 'Google ne ye key accept nahi ki').slice(0, 240),
+        });
+        keyInvalidated = true;
+      }
+    } else if (pickedSource === 'community' && peeked?.byokKey) {
+      // The pool handed out a dead key: retire it so nobody else draws it.
+      retireCommunityKey(String(peeked.byokKey));
+    } else if (pickedSource === 'campus') {
+      refundByokUsage(user.id, kind, 'campus');
+      // The school owns this key; skip it for a while instead of retrying a
+      // dead key on every request from every student at that campus.
+      markCampusKeyFailure(user.id, keyError);
+    }
+    if (pickedSource) chargePlanForAiReply(user.id, kind);
+  }
+
+  const quota = user ? checkAndConsumeAiQuota(user, kind, institution ?? null, false) : peeked || {};
+  const badge = describeAiKeySource(quota);
+  const pickedLabel =
+    pickedSource === 'user'
+      ? 'Aapki apni saved key'
+      : pickedSource === 'community'
+        ? 'Community key'
+        : pickedSource === 'campus'
+          ? 'Campus key'
+          : 'Aapki key';
+
+  return {
+    badge,
+    quota,
+    keyInvalidated,
+    // Only a request that EXPECTED a key needs this notice; a normal
+    // platform-plan reply is not a mismatch and must not nag the student.
+    warning: pickedSource
+      ? `${pickedLabel} ne jawab nahi diya${keyError ? ` (${keyError})` : ''}, isliye ye jawab platform AI ne diya aur aapke plan quota me gina gaya. Key hataiye ya badal kar "Test key" dabaiye.`
+      : undefined,
+  };
+}

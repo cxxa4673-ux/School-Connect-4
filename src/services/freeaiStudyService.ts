@@ -42,6 +42,14 @@ export interface StudyResult {
   model: string;
   /** The provider hit its output cap, so this material stops mid-flow. */
   truncated?: boolean;
+  /**
+   * Whose key answered: `byok` = the caller's own / community / campus key,
+   * `platform` = a platform key (possibly after the caller key was refused, in
+   * which case `keyError` says why). The AI Tools panel labels from this.
+   */
+  keySource?: 'platform' | 'byok';
+  /** Redacted reason a caller key was refused. */
+  keyError?: string;
   /** Which provider of the chain answered — must stay in sync with
    *  `StudyProvider` in src/server/freeaiStudy.ts (groq was added to the
    *  chain but not to this client type, so a Groq-served result failed

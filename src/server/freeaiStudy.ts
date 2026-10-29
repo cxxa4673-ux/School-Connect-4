@@ -189,6 +189,15 @@ export interface StudyResult {
   model: string;
   provider: StudyProvider;
   /**
+   * Whose key answered this run — `byok` when the caller's own / community /
+   * campus key did, `platform` when a platform key answered (or when the caller
+   * key was refused, then `keyError` says why). The panel labels the run from
+   * this, never from "a key exists in storage".
+   */
+  keySource?: 'platform' | 'byok';
+  /** Redacted reason the caller's key was refused, when it was tried. */
+  keyError?: string;
+  /**
    * The provider stopped at the output cap, so the material is cut mid-flow.
    * A truncated "complete notes" set ends like a finished one — the student has
    * no way to tell, so the flag travels to the UI and it says so.
@@ -387,7 +396,8 @@ function finalise(
   text: string,
   model: string,
   provider: StudyProvider,
-  truncated = false
+  truncated = false,
+  key: Pick<StudyResult, 'keySource' | 'keyError'> = {}
 ): StudyResult {
   const def = studyTaskDef(req.task);
   // Auto is per question, not a sticky selection. Keep metadata out of the
@@ -402,6 +412,8 @@ function finalise(
     level: req.level || '',
     model,
     provider,
+    ...(key.keySource ? { keySource: key.keySource } : {}),
+    ...(key.keyError ? { keyError: key.keyError } : {}),
     // `|| undefined` keeps the JSON payload clean when it is false.
     truncated: truncated || undefined,
   };
@@ -513,7 +525,10 @@ export async function runFreeaiStudy(req: StudyRequest): Promise<StudyResult> {
   }
 
   if (!res) throw new Error('No AI provider could answer this request.');
-  return finalise(req, res.text, res.model, res.provider, Boolean(res.truncated));
+  return finalise(req, res.text, res.model, res.provider, Boolean(res.truncated), {
+    keySource: res.keySource,
+    keyError: res.byokError,
+  });
 }
 
 export default runFreeaiStudy;

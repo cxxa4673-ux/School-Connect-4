@@ -46,6 +46,7 @@ import {
 import { freeaiTts } from '../../services/freeaiService';
 import { checkAndConsumeAiQuota } from '../../services/monetizationService';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
+import { settleAiReplyKeySource } from '../../services/byokKeyService';
 import { getStorageMode } from '../../lib/config';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
@@ -471,6 +472,8 @@ export const AIStudyTools: React.FC = () => {
    * being used, and the panel had the same blind spot.
    */
   const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
+  /** Amber line when the answer did not come from the key the chip promised. */
+  const [keyWarning, setKeyWarning] = useState<string | null>(null);
   const quotaUser = currentUser ?? { id: userId || '', role: 'student' as const };
   const refreshKeyBadge = () => {
     // Peek only — showing the source must never spend a tool run.
@@ -675,13 +678,25 @@ export const AIStudyTools: React.FC = () => {
       // retention) and it counted against the quota (the call above only
       // CHECKED the quota; charging it is what makes the daily cap real).
       resultAtRef.current = new Date().toISOString();
-      // Re-read after charging: the engine may fall through to the next
-      // source once this one's counter is spent.
-      setKeyBadge(
-        describeAiKeySource(
-          checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true),
-        ),
+      // Charge the run, then label it from what ACTUALLY answered (`keySource`
+      // from the server). A dead stored key is refunded + marked invalid here,
+      // and the plan is charged instead — see settleAiReplyKeySource.
+      const charged = checkAndConsumeAiQuota(
+        currentUser ?? { id: userId || '', role: 'student' },
+        'aiTools',
+        institution ?? null,
+        true,
       );
+      const settled = settleAiReplyKeySource({
+        user: currentUser ?? { id: userId || '', role: 'student' },
+        kind: 'aiTools',
+        peeked: charged,
+        actual: data.keySource,
+        keyError: data.keyError,
+        institution: institution ?? null,
+      });
+      setKeyBadge(settled.badge);
+      setKeyWarning(settled.warning ?? null);
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
@@ -917,6 +932,14 @@ export const AIStudyTools: React.FC = () => {
               </span>
             )}
           </div>
+        )}
+        {(keyWarning || keyBadge?.warning) && (
+          <p
+            data-ai-key-warning
+            className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200"
+          >
+            ⚠️ {keyWarning || keyBadge?.warning}
+          </p>
         )}
       </motion.div>
 

@@ -147,6 +147,7 @@ import {
 } from './src/server/freeaiStudy';
 import {
   aiLastProviderErrors,
+  aiProviderConfig,
   aiProviderKeyStates,
   generateAndReport,
   aiProviderOrder,
@@ -156,6 +157,7 @@ import {
   hasAnyAiProviderForRequest,
   type AiProviderName,
 } from './src/server/aiProvider';
+import { checkGeminiKey, looksLikeGeminiKey } from './src/server/aiKeyCheck';
 import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
 // helper cannot work here (this middleware is mounted on `/api/` long before the
@@ -836,6 +838,17 @@ const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many insti
 // build halfway through and looked like a broken button. It still stops abuse
 // (45 requests a minute cannot seed anyone else's account) and the message says
 // what to do.
+// BYOK "does this key really work?" checks. Each one is a cheap pair of calls
+// to Google on the CALLER's key (never the platform's), but the endpoint must
+// not become a free key-validity oracle, so it is capped per IP on top of the
+// AI-wide 20/minute limiter.
+const aiKeyCheckLimiter = makeLimiter(
+  'rl:aikey',
+  60 * 60 * 1000,
+  30,
+  'Too many AI key checks. Please wait a few minutes and try again.'
+);
+
 const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 60, 'The demo is being set up. Please wait a minute and retry.');
 app.use(
   '/api',
@@ -1115,7 +1128,7 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     // this run and the tool spends it instead of the platform key. Same shape
     // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
     const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+    const byokKey = looksLikeGeminiKey(rawByok) ? rawByok : undefined;
 
     // Asked AFTER the key is known: a student's own key is a provider too, so a
     // server with no platform key must not answer "AI is not configured" to
@@ -2104,6 +2117,74 @@ app.post('/api/ai/probe', requireAiAuth, claimAiBudgetMw, async (req: Request, r
     });
   } catch (err: any) {
     res.status(500).json({ ok: false, error: String(err?.message || 'probe failed').slice(0, 200) });
+  }
+});
+
+/**
+ * Live BYOK key check — POST /api/ai/key-check  (body: { key: "AIza…" })
+ *
+ * "Kisi ki key active karne se pehle system me kuch run karke dekho." That is
+ * exactly what this does: the key is accepted only after Google accepts it AND
+ * a real generation comes back with a model this deployment can use. The result
+ * is a verdict the UI can explain (`invalid` / `blocked` / `quota` / `model` /
+ * `network` / `shape`), so a dead key can never again be saved as "Active ✓".
+ *
+ * Safety:
+ *   - the key only ever lives in this request; it is never logged, stored or
+ *     echoed — the response carries a `…abcd` fingerprint instead;
+ *   - the check runs on the CALLER's key, so it spends no platform quota;
+ *   - auth (where configured) + 20/min AI limit + 30/hour key-check limit;
+ *   - the body is a single bounded string, so this cannot be used to relay
+ *     arbitrary provider traffic.
+ */
+app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Request, res: Response) => {
+  try {
+    const raw = sanitizeString(req.body?.key, 200).trim();
+    if (!raw) {
+      return res.json({
+        ok: false,
+        verdict: 'shape',
+        provider: 'gemini',
+        latencyMs: 0,
+        fingerprint: '',
+        retryable: false,
+        message: 'Key box khaali hai — AI Studio se key copy karke paste karein.',
+      });
+    }
+    // Shape first: never send an obviously malformed value to Google.
+    if (!looksLikeGeminiKey(raw)) {
+      return res.json({
+        ok: false,
+        verdict: 'shape',
+        provider: 'gemini',
+        latencyMs: 0,
+        fingerprint: '',
+        retryable: false,
+        message:
+          'Ye Google AI Studio key jaisi nahi dikhti (AIza se shuru honi chahiye, ~39 characters, koi space nahi).',
+      });
+    }
+    // Test against the model the chain will actually use, so a "valid" verdict
+    // means this deployment can answer with this key.
+    let preferredModel: string | undefined;
+    try {
+      preferredModel = aiProviderConfig().gemini.model;
+    } catch {
+      // A broken config must not turn a key check into a 500 — the check falls
+      // back to the first generateContent model the key can reach.
+      preferredModel = undefined;
+    }
+    const result = await checkGeminiKey(raw, { model: preferredModel });
+    return res.json(result);
+  } catch (err: any) {
+    console.warn('[ai:key-check] unexpected failure:', String(err?.message || err).slice(0, 200));
+    return res.status(500).json({
+      ok: false,
+      verdict: 'network',
+      provider: 'gemini',
+      retryable: true,
+      message: 'Key check could not run. Please try again in a moment.',
+    });
   }
 });
 
@@ -9831,7 +9912,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
      * else, so a malformed value cannot smuggle a different provider URL in.
      */
     const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = /^AIza[0-9A-Za-z_-]{30,70}$/.test(rawByok) ? rawByok : undefined;
+    const byokKey = looksLikeGeminiKey(rawByok) ? rawByok : undefined;
 
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
@@ -10335,6 +10416,15 @@ This particular question asks about something in the world that can change: give
           // that renders only the reply.
           reply: caveat.length ? `${result.text}\n\n${caveat.map((c) => c.trim()).join('\n\n')}` : result.text,
           source: result.provider,
+          /**
+           * WHOSE key answered. `byok` means the caller's own / community /
+           * campus key did; `platform` means a platform key did — possibly
+           * because the caller's key was refused, which `keyError` explains.
+           * The panel labels the reply from this, so it can no longer say
+           * "your own key" while Groq on the platform key answered.
+           */
+          keySource: result.keySource || 'platform',
+          keyError: result.keySource === 'platform' ? result.byokError : undefined,
           check: check.verdict,
           // The labels the tail was built from, so the UI can mark that block as
           // data-derived (and a test can prove nothing was invented).
