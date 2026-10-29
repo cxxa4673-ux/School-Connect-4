@@ -1,4 +1,5 @@
 import { logger } from '../../lib/logger';
+import { copyText } from '../../lib/clipboard';
 import React, { useState, useEffect, useContext } from 'react';
 import { GraduationCap, Loader2, RotateCcw, ShieldCheck, Sparkles, XCircle, Copy, ExternalLink, AlertTriangle, CheckCircle } from 'lucide-react';
 import { AuthCard } from './AuthCard';
@@ -123,6 +124,8 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   const [oauthError, setOauthError] = useState('');
   const [oauthErrorCode, setOauthErrorCode] = useState('');
   const [copied, setCopied] = useState('');
+  /** The checklist key whose copy was refused by the browser. */
+  const [copyFailed, setCopyFailed] = useState('');
 
   const app = useContext(AppContext);
 
@@ -238,11 +241,16 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
   }, [oauthPhase, finishWithFirebase]);
 
   const handleCopy = async (text: string, key: string) => {
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopied(key);
-      setTimeout(() => setCopied(''), 2000);
-    } catch { /* ignore */ }
+    // Same rule as the chat menus: the legacy path exists for insecure contexts,
+    // and a refused copy must not leave a green tick over an empty clipboard.
+    const ok = await copyText(text);
+    if (!ok) {
+      setCopyFailed(key);
+      window.setTimeout(() => setCopyFailed(''), 3000);
+      return;
+    }
+    setCopied(key);
+    window.setTimeout(() => setCopied(''), 2000);
   };
 
   const isMismatch = isRedirectUriMismatch(oauthErrorCode, oauthError);
@@ -415,13 +423,28 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   <div key={row.route} className="space-y-1">
                     <div className="flex items-center gap-2 p-2.5 rounded-xl bg-slate-800 border border-slate-700">
                       <code className="flex-1 text-xs font-mono text-cyan-300 break-all leading-relaxed">{row.url}</code>
-                      <Button variant="secondary" onClick={() => handleCopy(row.url, row.route)} title="Copy URL">
-                        {copied === row.route ? <CheckCircle className="w-4 h-4 text-emerald-300" /> : <Copy className="w-4 h-4" />}
+                      <Button
+                        variant="secondary"
+                        onClick={() => handleCopy(row.url, row.route)}
+                        title={copyFailed === row.route ? 'Clipboard blocked — select and copy by hand' : 'Copy URL'}
+                      >
+                        {copied === row.route ? (
+                          <CheckCircle className="w-4 h-4 text-emerald-300" />
+                        ) : copyFailed === row.route ? (
+                          <AlertTriangle className="w-4 h-4 text-amber-300" />
+                        ) : (
+                          <Copy className="w-4 h-4" />
+                        )}
                       </Button>
                     </div>
                     <p className="text-xs text-slate-500">{row.why}</p>
                   </div>
                 ))}
+                {copyFailed && (
+                  <p role="alert" className="text-xs text-amber-300">
+                    Browser ne clipboard block kiya — URL ko select karke haath se copy karo.
+                  </p>
+                )}
                 <p className="text-xs text-slate-500">Google Cloud Console → Credentials → tumhara Web OAuth client → "Authorized redirect URIs" me paste karo (dono add karna safe hai)</p>
               </div>
 
@@ -442,8 +465,18 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                   {originChecklist.map((origin) => (
                     <div key={origin} className="flex items-center gap-2 p-1.5 rounded-lg bg-slate-900/60 border border-slate-700/40">
                       <code className="flex-1 text-xs font-mono text-slate-300">{origin}</code>
-                      <Button variant="secondary" onClick={() => handleCopy(origin, origin)}>
-                        {copied === origin ? <CheckCircle className="w-3.5 h-3.5 text-emerald-300" /> : <Copy className="w-3.5 h-3.5" />}
+                      <Button
+                        variant="secondary"
+                        onClick={() => handleCopy(origin, origin)}
+                        title={copyFailed === origin ? 'Clipboard blocked — select and copy by hand' : 'Copy origin'}
+                      >
+                        {copied === origin ? (
+                          <CheckCircle className="w-3.5 h-3.5 text-emerald-300" />
+                        ) : copyFailed === origin ? (
+                          <AlertTriangle className="w-3.5 h-3.5 text-amber-300" />
+                        ) : (
+                          <Copy className="w-3.5 h-3.5" />
+                        )}
                       </Button>
                     </div>
                   ))}

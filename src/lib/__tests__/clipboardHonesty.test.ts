@@ -21,6 +21,7 @@ const FILES = [
   '../../components/chat/DoubtChatSystem.tsx',
   '../../components/chat/DoubtChatSystemDesk.tsx',
   '../../components/auth/AuthCard.tsx',
+  '../../components/auth/LoginPage.tsx',
 ];
 
 describe('copy buttons tell the truth', () => {
@@ -40,6 +41,13 @@ describe('copy buttons tell the truth', () => {
       expect(source).toContain('Clipboard blocked — select the message text and copy it by hand.');
       expect(source).toMatch(/\{copyNotice && \(/);
     }
+  });
+
+  it('the login page checklist marks the refused URI', () => {
+    const source = read('../../components/auth/LoginPage.tsx');
+    expect(source).toContain('setCopyFailed(key)');
+    expect(source).toMatch(/Browser ne clipboard block kiya/);
+    expect(source).not.toMatch(/navigator\.clipboard\.writeText/);
   });
 
   it('the redirect-URI list shows a copy failure', () => {
