@@ -279,7 +279,20 @@ export const StudentDashboard: React.FC = () => {
     }
     return worst;
   })();
-  const showWeaknessCard = testAttempts.length > 0;
+  /**
+   * Only when the latest attempt actually had a miss.
+   *
+   * This used to render for any student with at least one attempt, so a student
+   * who scored full marks on their latest test was still told "You missed
+   * questions in a few topics on your latest test" under a "Spaced Repetition
+   * Due" badge. A perfect paper has no weakness to diagnose.
+   */
+  const latestHadMiss =
+    !!latestAttempt &&
+    Number.isFinite(latestAttempt.correctAnswers) &&
+    Number.isFinite(latestAttempt.totalQuestions) &&
+    latestAttempt.correctAnswers < latestAttempt.totalQuestions;
+  const showWeaknessCard = testAttempts.length > 0 && latestHadMiss;
 
   // Calculate syllabus stats — scoped to student's class if set, otherwise all syllabus
   const scopedSyllabus = useMemo(() => {
@@ -702,7 +715,15 @@ export const StudentDashboard: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your latest {latestAttemptLabel}.{' '}
+                {weakSubject ? (
+                  <>
+                    You missed questions in{' '}
+                    <strong className="text-amber-200">{weakSubject}</strong> on your latest{' '}
+                    {latestAttemptLabel}.{' '}
+                  </>
+                ) : (
+                  <>You missed questions on your latest {latestAttemptLabel}.{' '}</>
+                )}
                 {aiBoosterTest
                   ? 'A 10-minute targeted booster test is ready.'
                   : `No booster test is published yet — ask the tutor below or ${browseTestsCtaLabel.toLowerCase()}.`}
