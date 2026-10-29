@@ -61,12 +61,44 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
         ? parsed.communityByokKeys.map(normalizeKeyEntry)
         : DEFAULT_MONETIZATION_CONFIG.communityByokKeys,
       planAnalytics: Array.isArray(parsed.planAnalytics)
-        ? parsed.planAnalytics
+        ? parsed.planAnalytics.map(normalizePlanAnalyticsEntry)
         : DEFAULT_MONETIZATION_CONFIG.planAnalytics,
     };
   } catch {
     return DEFAULT_MONETIZATION_CONFIG;
   }
+}
+
+/**
+ * Normalize a stored PlanAnalyticsEntry.
+ *
+ * These rows arrive from three places that can all be older or hand-edited: the
+ * `sc_plan_analytics_v1` localStorage log, the monetization config blob, and the
+ * server copy of that blob. `loadMonetizationConfig` only checked
+ * `Array.isArray`, so a row missing `revenueInr` made every earnings total
+ * `NaN` — the admin console showed "₹NaN" as platform revenue — and a row
+ * missing `date` threw inside the monthly trend (`e.date.slice`), which is where
+ * the whole earnings tab renders.
+ */
+export function normalizePlanAnalyticsEntry(raw: Partial<PlanAnalyticsEntry> | null | undefined): PlanAnalyticsEntry {
+  const row = (raw || {}) as Partial<PlanAnalyticsEntry>;
+  const num = (value: unknown): number => {
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  };
+  const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) ? row.date : '';
+  return {
+    planId: typeof row.planId === 'string' ? row.planId : '',
+    // An undated row is kept (its money still counts) but sorts first and never
+    // contributes a bogus month bucket.
+    date,
+    freeUsersSeen: num(row.freeUsersSeen),
+    freeUsersStarted: num(row.freeUsersStarted),
+    purchases: num(row.purchases),
+    revenueInr: num(row.revenueInr),
+    refundsInr: num(row.refundsInr),
+    upgradesFromFree: num(row.upgradesFromFree),
+  };
 }
 
 /** Normalize a stored CommunityKeyEntry to ensure all fields exist. */
@@ -1229,7 +1261,7 @@ function getPlanAnalyticsEntries(): PlanAnalyticsEntry[] {
     const raw = window.localStorage.getItem(PLAN_ANALYTICS_STORAGE);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed as PlanAnalyticsEntry[];
+      if (Array.isArray(parsed)) return parsed.map(normalizePlanAnalyticsEntry);
     }
   } catch { /* ignore */ }
   return [];
@@ -1619,6 +1651,10 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   for (const e of planEntries) {
     // The trend line is "subscription revenue this month".
     if (e.planId === AI_BOOSTER_PLAN_ID) continue;
+    // A row with no usable date cannot be placed on a monthly line. It still
+    // counts in the "this period" totals above; inventing a month for it would
+    // put revenue on the chart that nobody can trace.
+    if (!e.date) continue;
     const month = e.date.slice(0, 7); // YYYY-MM
     monthMap[month] = (monthMap[month] || 0) + e.revenueInr;
   }
