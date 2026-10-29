@@ -64,7 +64,12 @@ export function readQuestionBankFilters(source: unknown): QuestionBankFilters {
     chapter: sanitizeString(q.chapter, 120).trim(),
     topic: sanitizeString(q.topic, 120).trim(),
     difficulty: sanitizeString(q.difficulty, 20).trim(),
-    year: Number(q.year) || 0,
+    // `Number('1e400')` is Infinity and `Number('20233')` is a year no paper
+    // has; both used to reach `.eq('year', …)`, where PostgREST answered
+    // 500/22003 and the bank looked broken. A year outside the exam range is
+    // simply not a filter — the console only ever sends years from its own
+    // dropdown, so this guard only ever sees crafted or stale URLs.
+    year: sanitizeQuestionYear(q.year) || 0,
     paper: sanitizeString(q.paper, 120).trim(),
     search: sanitizeString(q.search, 120).trim(),
     authorId: sanitizeString(q.authorId, 120).trim(),
@@ -161,9 +166,19 @@ export function registerPlatformContent(
     // change — the list, then an identical count-only call — which doubled the
     // latency of every keystroke for a number shown in a badge.
     const mineOf = sanitizeString(req.query?.mineOf, 120).trim();
-    const year = Number(req.query?.year) || 0;
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
-    const offset = Math.max(0, Number(req.query?.offset) || 0);
+    // `Number('1e12')` is finite and `Math.max(0, …)` keeps it, so a crafted
+    // `?offset=1000000000000` went straight into `.range()`: PostgREST either
+    // skipped millions of rows on the database (the bank has a few thousand) or
+    // answered 416, and the console showed "Bank load nahi hua" with no clue
+    // why. Anything deeper than the whole bank is a client bug or abuse, so say
+    // so instead of serving a page that is not the one the caller asked for.
+    const MAX_OFFSET = 100_000;
+    const rawOffset = Number(req.query?.offset);
+    const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.floor(rawOffset)) : 0;
+    if (offset > MAX_OFFSET) {
+      return bad(res, 'BAD_OFFSET', 'Itna aage koi page nahi hai — filter lagakar dobara try karein.', 400);
+    }
     // `count=none` skips the exact COUNT(*) (and the `mineOf` badge count).
     // A numbered pager only needs the total once per filter change — page 0 —
     // so every later page click is a single cheap range read instead of a

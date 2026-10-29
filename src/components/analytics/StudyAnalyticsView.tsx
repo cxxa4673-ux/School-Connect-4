@@ -85,6 +85,7 @@ export const StudyAnalyticsView: React.FC = () => {
   const [timerForm, setTimerForm] = useState({ minutes: 25, subject: 'Physics' as SubjectName | 'General', topic: '' });
   const [flash, setFlash] = useState<string | null>(null);
   const tickRef = useRef<number | null>(null);
+  const flashTimer = useRef<number | null>(null);
 
   // The timer must not re-render the whole app every second — this view's local
   // clock is enough, and the context only stores start/pause marks.
@@ -544,7 +545,8 @@ export const StudyAnalyticsView: React.FC = () => {
                       } else {
                         setFlash('Nothing to log — the timer never started, or ran under a minute.');
                       }
-                      window.setTimeout(() => setFlash(null), 4000);
+                      if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+                      flashTimer.current = window.setTimeout(() => setFlash(null), 4000) as unknown as number;
                     }}
                   >
                     <Square className="w-4 h-4" /> Stop &amp; log

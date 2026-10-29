@@ -25,6 +25,7 @@ export const AdminBadgesPanel: React.FC = () => {
   const [error, setError] = React.useState('');
   const [busyId, setBusyId] = React.useState('');
   const [flash, setFlash] = React.useState('');
+  const flashTimer = React.useRef<number | null>(null);
 
   const load = React.useCallback(async () => {
     setLoading(true);
@@ -65,7 +66,10 @@ export const AdminBadgesPanel: React.FC = () => {
       );
       load();
     } else setFlash(res.message || MESSAGES.admin.badges.actionFailed);
-    setTimeout(() => setFlash(''), 6000);
+    // One timer per panel: without this, the confirmation for the action just
+    // taken was wiped by the PREVIOUS action's timer firing late.
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlash(''), 6000) as unknown as number;
   };
 
   const Badge: React.FC<{ status: string }> = ({ status }) => (

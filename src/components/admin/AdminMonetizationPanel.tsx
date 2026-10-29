@@ -102,9 +102,14 @@ export const AdminMonetizationPanel: React.FC = () => {
     return () => window.removeEventListener(MONETIZATION_CHANGED_EVENT, sync);
   }, []);
 
+  // One dismiss timer, cancelled and re-armed: two quick saves used to leave
+  // the first timer running, which cleared the second save's confirmation
+  // seconds early (or instantly).
+  const noticeTimer = React.useRef<number | null>(null);
   const flash = (ok: boolean, text: string) => {
     setNotice({ ok, text });
-    window.setTimeout(() => setNotice(null), 5000);
+    if (noticeTimer.current !== null) window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 5000) as unknown as number;
   };
 
   const handleSaveLiveConfig = (nextConfig = config, msg = 'Live pricing & feature quotas published across the platform! Existing active subscribers remain grandfathered at their locked price until renewal.') => {

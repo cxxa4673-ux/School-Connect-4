@@ -110,9 +110,13 @@ export const BookmarksView: React.FC = () => {
 
   const checkedIds = Object.keys(checked).filter((k) => checked[k]);
 
+  const toastTimer = React.useRef<number | null>(null);
   const say = (kind: 'ok' | 'err', text: string) => {
     setToast({ kind, text });
-    window.setTimeout(() => setToast(null), 3500);
+    // Bulk actions fire `say` several times in a row; each call used to arm its
+    // own timer, so the LAST message was the one cleared first.
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3500) as unknown as number;
   };
 
   const toFlashcard = (q: Question) => {

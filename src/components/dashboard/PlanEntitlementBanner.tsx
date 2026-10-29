@@ -302,9 +302,13 @@ export const PlanEntitlementBanner: React.FC = () => {
     showFlash(false, result.error || 'Payment was not completed, so nothing was unlocked.');
   };
 
+  const flashTimer = React.useRef<number | null>(null);
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
-    window.setTimeout(() => setFeedback(null), 5000);
+    // A failed payment followed by a successful one must not have its message
+    // cleared by the first attempt's timer.
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFeedback(null), 5000) as unknown as number;
   };
 
   const role = currentUser?.role || 'student';
