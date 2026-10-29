@@ -203,6 +203,14 @@ export async function sendAIChatMessage(
   text: string;
   source?: string;
   note?: string;
+  /**
+   * WHOSE key answered (`byok` = own/community/campus, `platform` = platform
+   * key). The chat panel labels the reply from this — never from "a key exists
+   * in storage", which is how a deleted key kept showing "your own key".
+   */
+  keySource?: 'platform' | 'byok';
+  /** Redacted reason the caller's key was refused, when it was tried. */
+  keyError?: string;
   check?: 'agree' | 'mismatch' | 'skip';
   weakness?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
   weaknessKind?: 'linked' | 'pattern';
@@ -237,6 +245,8 @@ export async function sendAIChatMessage(
     reply?: string;
     error?: string;
     source?: string;
+    keySource?: 'platform' | 'byok';
+    keyError?: string;
     note?: string;
     check?: 'agree' | 'mismatch' | 'skip';
     tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
@@ -259,6 +269,10 @@ export async function sendAIChatMessage(
   return {
     text: data.reply,
     source: data.source,
+    // Only the two values the server can mean; anything else stays unknown so
+    // the panel keeps whatever badge it had rather than guessing.
+    keySource: data.keySource === 'byok' || data.keySource === 'platform' ? data.keySource : undefined,
+    keyError: typeof data.keyError === 'string' ? data.keyError.slice(0, 200) : undefined,
     note: data.note,
     check: data.check === 'agree' || data.check === 'mismatch' ? data.check : 'skip',
     // A malformed `tail` from any provider of this endpoint is dropped rather than

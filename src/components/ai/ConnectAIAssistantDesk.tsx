@@ -42,10 +42,14 @@ import {
 import { Button } from '../ui/Button';
 import { bandForClass, createDefaultUserSubscription } from '../../lib/monetization';
 import {
-  saveUserByokGeminiKey,
   loadUserSubscription,
   checkAndConsumeAiQuota,
 } from '../../services/monetizationService';
+import {
+  retestSavedByokKey,
+  settleAiReplyKeySource,
+  verifyAndSaveByokKey,
+} from '../../services/byokKeyService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
@@ -205,6 +209,10 @@ export const ConnectAIAssistant: React.FC = () => {
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
+  /** Live-check result shown under the key box (success or refusal reason). */
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  /** Amber band when a picked key did not answer and the platform key did. */
+  const [keyWarning, setKeyWarning] = useState<string | null>(null);
   const [showByokInstructions, setShowByokInstructions] = useState(false);
 
   // Attached Image state for Vision / Multimodal Doubt Solving
@@ -709,7 +717,19 @@ export const ConnectAIAssistant: React.FC = () => {
         quota.byokKey,
       );
       // The reply is in hand, so the unit is really spent.
-      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      const charged = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      // Label the reply from the key that ACTUALLY answered (server `keySource`),
+      // refunding/marking a dead stored key instead of still claiming it.
+      const settled = settleAiReplyKeySource({
+        user: currentUser,
+        kind: 'aiChat',
+        peeked: charged,
+        actual: answer.keySource,
+        keyError: answer.keyError,
+        institution: institution ?? null,
+      });
+      setKeyBadge(settled.badge);
+      setKeyWarning(settled.warning ?? null);
 
       // When the mentor returns a topic/revision deck as a table (or numbered
       // Q/A pairs), persist those cards into Revision Hub immediately. Without
@@ -1699,6 +1719,21 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* MAIN CONTENT AREA */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-[var(--ai-bg)]">
+              {keyWarning && (
+                <p
+                  data-ai-key-warning
+                  // Panel-owned tokens only: the warning has to stay readable in
+                  // both themes and for all four role palettes.
+                  className="rounded-xl px-3 py-2 text-xs"
+                  style={{
+                    border: '1px solid var(--ai-accent)',
+                    background: 'var(--ai-accent-soft)',
+                    color: 'var(--ai-ink)',
+                  }}
+                >
+                  ⚠️ {keyWarning}
+                </p>
+              )}
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
@@ -2366,30 +2401,80 @@ export const ConnectAIAssistant: React.FC = () => {
                         variant="success"
                         size="sm"
                         disabled={byokSaving}
-                        onClick={() => {
+                        onClick={async () => {
                           setByokSaving(true);
                           setByokSaved(false);
+                          setByokNotice(null);
                           try {
-                            saveUserByokGeminiKey(
-                              currentUser.id,
-                              byokKeyDraft,
-                              byokShareCommunity,
-                              currentUser.email,
-                              currentUser.standardClass,
-                            );
-                            setByokSaved(true);
-                            setByokKeyDraft('');
-                            setTimeout(() => setShowByokDrawer(false), 1800);
+                            // Verify first: a key is activated only after Google
+                            // answers a real request with it.
+                            const result = await verifyAndSaveByokKey({
+                              userId: currentUser.id,
+                              apiKey: byokKeyDraft,
+                              contributeToCommunity: byokShareCommunity,
+                              userName: currentUser.email,
+                              standardClass: currentUser.standardClass,
+                            });
+                            setByokNotice({ ok: result.ok, text: result.message });
+                            if (result.ok) {
+                              setByokSaved(true);
+                              setByokKeyDraft('');
+                              setKeyWarning(null);
+                              setKeyBadge(
+                                describeAiKeySource(
+                                  checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),
+                                ),
+                              );
+                              setTimeout(() => setShowByokDrawer(false), 2200);
+                            }
                           } finally {
                             setByokSaving(false);
                           }
                         }}
                       >
                         {byokSaving ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5 mr-1.5" />}
-                        {byokSaved ? 'Saved ✓' : 'Save Key'}
+                        {byokSaving ? 'Testing key…' : byokSaved ? 'Saved ✓' : 'Test & Save Key'}
                       </Button>
                     </div>
-                    {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
+                    {byokSaving && (
+                      <p className="text-xs text-[var(--ai-muted)]">
+                        Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
+                      </p>
+                    )}
+                    {byokNotice && (
+                      <p
+                        data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                        className={`text-xs ${byokNotice.ok ? 'text-[var(--ai-ok)]' : 'text-[var(--ai-danger)]'}`}
+                      >
+                        {byokNotice.text}
+                      </p>
+                    )}
+                    {sub.byokGeminiKey && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={byokSaving}
+                        onClick={async () => {
+                          setByokSaving(true);
+                          setByokNotice(null);
+                          try {
+                            const result = await retestSavedByokKey(currentUser.id);
+                            setByokNotice({ ok: result.ok, text: result.message });
+                            setKeyBadge(
+                              describeAiKeySource(
+                                checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),
+                              ),
+                            );
+                          } finally {
+                            setByokSaving(false);
+                          }
+                        }}
+                        title="Saved key ko Google par dobara test karein"
+                      >
+                        <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                        Test saved key
+                      </Button>
+                    )}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
                       Share with community (other users can use this key when theirs is unavailable)

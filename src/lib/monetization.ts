@@ -145,6 +145,28 @@ export interface InstitutionLicenseConfig {
   updatedAt: string;
 }
 
+/**
+ * What the system last PROVED about the user's own AI key.
+ *
+ * Until 2026-10-29 a key was "active" simply because a 12+ character string sat
+ * in storage. A student deleted their key in Google AI Studio, the app kept
+ * saying "Your own key", and every answer actually came from the platform's Groq
+ * key. A key is now trusted only after `/api/ai/key-check` really called Google
+ * with it (`state: 'valid'`); a refusal marks it `invalid` and the quota engine
+ * stops treating it as a source, so accounting and the badge stay honest.
+ */
+export interface ByokKeyStatus {
+  state: 'valid' | 'invalid';
+  /** ISO timestamp of the check that produced `state`. */
+  checkedAt: string;
+  /** Model the check actually answered with (proves a real generation ran). */
+  model?: string;
+  /** `…abcd` — never the key itself. */
+  fingerprint?: string;
+  /** Short, already-redacted reason for an `invalid` verdict. */
+  reason?: string;
+}
+
 export interface UserSubscriptionState {
   userId: string;
   planId: string;
@@ -161,6 +183,17 @@ export interface UserSubscriptionState {
   frozenBand?: PlanBand;
   aiBoosterCredits: number;
   byokGeminiKey?: string;
+  /** Proof that the saved key was really tested (see `ByokKeyStatus`). */
+  byokKeyStatus?: ByokKeyStatus;
+  /**
+   * When a live request proved the CAMPUS key dead. The school owns that key,
+   * so a student cannot delete it — the engine instead stops handing it out for
+   * a while (every attempt on it used to waste a provider call and then bill
+   * the student's plan, request after request, across the whole campus).
+   */
+  campusKeyFailedAt?: string;
+  /** Redacted reason the campus key was refused, for the settings panel. */
+  campusKeyFailureReason?: string;
   /** BYOK key usage tracked separately from plan quota — BYOK keys are free. */
   byokDailyUsage: {
     date: string;
@@ -273,6 +306,12 @@ export interface CommunityKeyEntry {
   cooldownSince?: string;
   /** Whether auto-recall has been attempted for this cooldown cycle. */
   recallAttempted?: boolean;
+  /**
+   * `true` = this key passed the live check when it was contributed.
+   * `undefined` = legacy entry from before the check existed (still usable, but
+   * removed the first time a request on it is refused).
+   */
+  verified?: boolean;
 }
 
 /* ── Plan & Payment Analytics ────────────────────────────────────────── */
