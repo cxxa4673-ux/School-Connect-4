@@ -16,6 +16,40 @@ collision ko database par kuch apply karne se pehle fail karta hai.
 
 ---
 
+## 0b. Filename ka version = database ka version
+
+Supabase CLI aur uski GitHub integration **remote history** se compare karte
+hain: har remote version ka local file hona chahiye. Mismatch par check fail
+hota hai:
+
+> Remote migration versions not found in local migrations directory.
+
+Ye tab hota hai jab SQL kisi aise raaste se apply ho jaye jo **apna timestamp**
+record karta hai (dashboard SQL editor + Supabase connector ka
+`create_migration`, jo aaj ka `YYYYMMDDHHMMSS` leta hai), aur repo me file kisi
+doosre number se commit ho jaye. 2026-10-28 ko exactly yahi hua:
+`20261028154842_guard_empty_paper_rows` live record hui, par repo me
+`20261028161000_…` naam se merge ho gayi — PR ka Supabase Preview red ho gaya
+(PR #231 ne filename remote version par rename karke theek kiya).
+
+**Rule:** jo version database ne likha, wahi filename banao — ulta nahi. SQL
+bilkul same rehta hai, sirf naam match karna hota hai.
+
+Verify (Supabase SQL editor):
+
+```sql
+select version from supabase_migrations.schema_migrations order by version;
+```
+
+Aur repo side par version = filename ka pehla numeric prefix:
+
+```bash
+ls supabase/migrations | grep -E '^[0-9]{3,}_.*\.sql$' | cut -d_ -f1 | sort | uniq -d
+# khaali output = koi duplicate version nahi
+```
+
+---
+
 ## 1. Filename order ≠ apply order
 
 `ls` / `supabase db push` files ko naam se sort karta hai, aur is folder me **do
@@ -107,4 +141,32 @@ npm run test:user-roles-db  # dashboard user-roles view
    me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline: **32 tables · 526 columns · 106 policies · 17 triggers · 26 functions.**
+Aaj ka baseline (`npm run check:sql-applies`): **47 tables · 757 columns · 114 policies · 23 triggers · 41 functions** (102 migrations).
+Round 3 me `syllabus_master_catalog`, `student_syllabus_progress` aur 6 dead columns retire kiye gaye; `user_roles` view **rakha gaya** kyunki wo operator dashboard ka diagnostics view hai (`scripts/check-user-roles-migration.mjs` uski security prove karta hai).
+
+---
+
+## Retired one-off paste files (2026-10-27 cleanup)
+
+Ye files `supabase/` ke root se hata di gayi hain. Inka kaam ab **migrations**
+ya `dashboard_setup.sql` karta hai — kisi ko alag se paste karne ki zaroorat
+nahi. Purane docs me inke naam historical references ke taur par mil sakte hain:
+
+| Removed file | Ab kahan hai |
+|---|---|
+| `APPLY_CALLS_NOW.sql` | `025_voice_calls.sql` + `dashboard_setup.sql` |
+| `APPLY_CHAT_SYNC_FIX_NOW.sql` | `021` / `024` / `030` + `dashboard_setup.sql` |
+| `APPLY_STORE_NOW.sql` | `035_book_store.sql` … `041` |
+| `run-cbt-studio.sql` | `20261020110000_cbt_audience.sql` |
+| `run-teacher-classroom.sql` | `20261018090000` / `20261020090000` |
+| `verify_preparation.sql` | `20260920090000` … `20260923090000` (checks ab `npm run check:preparation` me) |
+| `audit_seller_identity_spoofing.sql` | `20260930120000` + `scripts/check-store-migrations.mjs` |
+| `setup/dashboard_setup.sql` (497 KB duplicate) | canonical `supabase/dashboard_setup.sql` — setup page ab yahi serve karta hai (`server.ts`) |
+| `setup/reset_public.sql` (duplicate) | canonical `supabase/reset_public.sql` |
+
+**Jo files jaan-boojhkar rakhi gayi hain** (ye "faltu" nahi hain, inhe scripts
+actually padhte/chalate hain):
+
+- `DELETE_DEMO_DATA.sql` — `npm run check:demo-purge` isko PGlite par do baar chalata hai.
+- `NEET_PYQ_ONE_SHOT.sql` — `src/lib/__tests__/neetPyqSql.test.ts` iske preflight guard ko test karta hai; 23 paper references ka seed yahi hai. (Lekin iska `require_dated_neet_pyq_details()` trigger ab migration `20261027143010` me bhi hai, to fresh install me guard missing nahi rahega.)
+- `RUN_PENDING_MIGRATIONS.sql` / `CHECK_PENDING_MIGRATIONS.sql` — `scripts/check-pending-batch.mjs` in dono ko PGlite par execute karke pending batch ki idempotency prove karta hai.

@@ -24,6 +24,54 @@
       "rule": "SET NOT NULL",
       "snippet": "ALTER COLUMN set_on SET NOT NULL",
       "why": "set_on is backfilled in the same block before the constraint; the teacher-assignments route always writes it"
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP TABLE",
+      "snippet": "DROP TABLE IF EXISTS public.syllabus_master_catalog",
+      "why": "Reviewed 2026-10-27: 5 seed rows, ZERO references in src/, server.ts, api/ or scripts/. The app reads syllabus_chapters + syllabusHydration instead. No FK, view or policy outside the table depends on it. v1 never queries it, so rolling code back is safe."
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP TABLE",
+      "snippet": "DROP TABLE IF EXISTS public.student_syllabus_progress",
+      "why": "Reviewed 2026-10-27: empty table, only reference was a wipe() call in the account-delete route (removed). handle_auth_user_delete() guards the table name with a column-exists check. v1 never selects it."
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS storage_plan",
+      "why": "Reviewed 2026-10-27: paid plans no longer grant storage; no writer ever existed and the only reader (src/server/storageUpload.ts planFor) was removed. Not in WRITABLE_COLUMNS, so v1 does not send it."
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS sort_order",
+      "why": "Reviewed 2026-10-27: no application code, policy, view or function reads sort_order. The one index using it (idx_exam_options_active) is rebuilt on is_active alone in the same migration. v1 does not select it."
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS standard_classes",
+      "why": "Reviewed 2026-10-27: zero references in code AND in database objects. Data was a JSON array of class labels never read. v1 does not select it."
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS period_start",
+      "why": "Reviewed 2026-10-27: plan_payments.period_start was never written (always NULL) and never read. v1 does not select it."
+    },
+    {
+      "file": "supabase/migrations/20261027173512_followup_cleanup.sql",
+      "rule": "DROP COLUMN",
+      "snippet": "DROP COLUMN IF EXISTS period_end",
+      "why": "Reviewed 2026-10-27: plan_payments.period_end was never written (always NULL) and never read. v1 does not select it."
+    },
+    {
+      "file": "supabase/migrations/20261028135412_zero_bug_cleanup.sql",
+      "rule": "DROP TABLE",
+      "snippet": "DROP TABLE IF EXISTS public.empty_paper_rejections",
+      "why": "Reviewed 2026-10-28: operator asked to delete the #2 external-writer trace subsystem. The table held 0 rows, was service-role-only and had ZERO references in src/, server.ts or scripts/. v1 never selects or writes it, so rolling code back is safe."
     }
   ],
   "advisory": [

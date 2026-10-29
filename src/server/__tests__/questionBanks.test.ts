@@ -457,6 +457,38 @@ describe('installBank', () => {
     expect(questionCalls.reduce((n, c) => n + c.rows.length, 0)).toBe(6520);
   }, 60_000);
 
+  // Regression (audit 2026-10-27/28): a lazy JSON import that resolved to an
+  // empty question list once left 149 published `tests` shells behind. The DB
+  // row-skip guard was removed in migration 20261028135412, so this preflight
+  // is now the ONLY thing standing between a broken bundle and empty papers.
+  it('refuses to install an empty bank before writing any row', async () => {
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
+    const { client, calls } = fakeClient();
+    await expect(installBank(client, { ...bank, questions: [] }, 'staff-1'))
+      .rejects.toThrow(/Question bank is empty/);
+    expect(calls).toHaveLength(0);
+  });
+
+  it('refuses to install a bank with no papers', async () => {
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
+    const { client, calls } = fakeClient();
+    await expect(installBank(client, { ...bank, tests: [] }, 'staff-1'))
+      .rejects.toThrow(/no papers/);
+    expect(calls).toHaveLength(0);
+  });
+
+  it('refuses to install a bank whose paper resolves to zero questions', async () => {
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
+    const { client, calls } = fakeClient();
+    const broken = {
+      ...bank,
+      tests: bank.tests.map((t) => ({ ...t, questionIds: [] as string[] })),
+    };
+    await expect(installBank(client, broken, 'staff-1'))
+      .rejects.toThrow(/zero questions/);
+    expect(calls).toHaveLength(0);
+  });
+
   it('stops at the first failing write and surfaces which table failed', async () => {
     const bank = getQuestionBank('jee-main-pyq-2025')!;
     const { client, calls } = fakeClient({ table: 'questions', call: 1 });

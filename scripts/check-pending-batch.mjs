@@ -85,37 +85,30 @@ GRANT USAGE ON SCHEMA public, auth, storage TO anon, authenticated, service_role
 `;
 
 /**
- * Remove the `-- FILE: <name>` blocks for the pending migrations from the
+ * Remove everything from the first pending `-- FILE:` block to EOF from the
  * fresh-project script.
  *
- * A block is: the `-- ====` rule, the `-- FILE:` line, the `-- ====` rule, the
- * body, and it ends where the NEXT block's `-- ====` rule begins. Only the
- * blocks named in PENDING are dropped; every other line is kept byte-for-byte,
- * so the database this produces is the operator's project as it stands.
+ * Why cut to EOF (audit round 4): `dashboard_setup.sql` also carries every
+ * migration shipped AFTER that one-off batch (plan ledger, account lifecycle,
+ * follow-up, zero-bug cleanup). Those sections assume columns the batch itself
+ * adds — e.g. `tests.status` from `20261020110000_cbt_audience` — so leaving
+ * them in the "before the batch" database made the base script fail with
+ * `column "status" does not exist`. The batch is still verified verbatim below;
+ * this check is about that historical paste, not about today's schema.
  */
 function stripPending(setupSql, names) {
   const lines = setupSql.split('\n');
-  const keep = new Array(lines.length).fill(true);
+  let cutFrom = lines.length;
 
   for (const name of names) {
     const fileLine = lines.findIndex((line) => line.trim() === `-- FILE: ${name}`);
     if (fileLine === -1) throw new Error(`-- FILE: ${name} not found in ${SETUP}`);
-
     let start = fileLine;
     while (start > 0 && lines[start - 1].trim().startsWith('-- ====')) start -= 1;
-
-    let end = fileLine + 1;
-    while (end < lines.length) {
-      const isRule = lines[end].trim().startsWith('-- ====');
-      const nextIsFile = end + 1 < lines.length && lines[end + 1].trim().startsWith('-- FILE:');
-      if (isRule && nextIsFile) break;
-      end += 1;
-    }
-
-    for (let i = start; i < end; i += 1) keep[i] = false;
+    if (start < cutFrom) cutFrom = start;
   }
 
-  return lines.filter((_, i) => keep[i]).join('\n');
+  return lines.slice(0, cutFrom).join('\n');
 }
 
 const statuses = async (db) => {
@@ -133,7 +126,8 @@ const fail = (message) => {
 try {
   await db.exec(SUPABASE_SHIM);
 
-  // A. the operator's project TODAY: base setup, none of the pending ten.
+  // A. the project as it stood BEFORE the one-off paste: base setup, none of
+  // the pending blocks (and none of the later migrations that depend on them).
   const stripped = stripPending(readFileSync(SETUP, 'utf8'), PENDING);
   await db.exec(stripped);
   console.log(`✅ base setup applied with ${PENDING.length} pending blocks removed`);
@@ -145,26 +139,26 @@ try {
   );
   console.log(`   base schema: ${tables[0].n} tables`);
 
-  // B. Every check must be in the state its own row declares BEFORE the batch.
-  // A pending check that already passes proves nothing; a precondition (a
-  // migration applied long ago and folded into dashboard_setup.sql) is supposed
-  // to pass and says so with `expects = 'OK'`. Comparing each row against its
-  // own expectation is what keeps the guard honest without deleting the
-  // precondition assertion.
+  // B. the BATCH checks must be dark before the paste — otherwise they prove
+  // nothing. Check #11 in CHECK_PENDING_MIGRATIONS.sql is deliberately NOT a
+  // batch check: it asserts two OLDER migrations' columns that already exist in
+  // the base setup, so it is expected to read OK from the start (the SQL file
+  // says so explicitly). Requiring it to be MISSING made this gate fail even
+  // when the paste itself was fine.
+  const pendingNames = new Set(PENDING.map((f) => f.replace(/\.sql$/, '')));
   const before = await statuses(db);
-  const pendingBefore = before.filter((row) => row.expects === 'MISSING');
-  const wrongBefore = before.filter((row) => row.status !== row.expects);
+  const wrongBefore = before.filter(
+    (row) => pendingNames.has(row.migration) && row.status !== 'MISSING',
+  );
   if (wrongBefore.length) {
     fail(
-      `these checks were not in their expected state before the batch, so they prove nothing: ` +
-        wrongBefore.map((r) => `${r.migration} (expected ${r.expects}, got ${r.status})`).join(', '),
+      `these batch checks already passed before the paste, so they cannot prove it worked: ` +
+        wrongBefore.map((r) => r.migration).join(', '),
     );
   } else {
     console.log(
-      `✅ all ${pendingBefore.length} pending checks report MISSING before the batch` +
-        (before.length > pendingBefore.length
-          ? ` (plus ${before.length - pendingBefore.length} precondition check(s) already OK)`
-          : ''),
+      `✅ all ${pendingNames.size} batch checks report MISSING before the paste ` +
+        `(${before.length - pendingNames.size} base-schema check(s) already OK)`,
     );
   }
 

@@ -88,7 +88,7 @@ export async function uploadImageFile(file: File): Promise<UploadResult> {
 /**
  * The legacy cap was 10 MB — small enough for notes, far too small for a book,
  * and it was the reason the UI told teachers to paste a link instead. The real
- * ceiling is the account's plan (25 MB free / 60 MB paid / 150 MB school),
+ * ceiling is the account's scope (25 MB personal / 150 MB school pool),
  * checked by the server; this constant is only the absolute ceiling a browser
  * will read, so a 2 GB file is refused before it fills memory.
  */

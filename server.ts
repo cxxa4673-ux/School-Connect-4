@@ -5835,7 +5835,8 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('study_groups', 'user_id', 'studyGroups');
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
-    await wipe('student_syllabus_progress', 'student_id', 'syllabusProgress');
+    // `student_syllabus_progress` was retired (migration 20261027173512):
+    // it never held a row and no screen ever read it.
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
     // Classroom records (migration 20261018090000). These are keyed by the
     // teacher's AUTH UID, so an unfinished delete left a departed teacher's
@@ -7012,7 +7013,14 @@ const serveSetupGuideFile = (req: Request, res: Response, fileName: string) => {
     res.status(404).json({ error: 'Not Found', correlationId: (req as AuthedRequest).correlationId });
     return;
   }
-  const filePath = path.join(process.cwd(), 'supabase', 'setup', fileName);
+  // `dashboard_setup.sql` and `reset_public.sql` used to be byte-for-byte
+  // duplicated inside supabase/setup/. Serve the canonical copies from
+  // supabase/ instead; only the four generated parts + setup.html live in
+  // supabase/setup/ now (see scripts/sync-setup-sql.mjs).
+  const canonical = fileName === 'dashboard_setup.sql' || fileName === 'reset_public.sql';
+  const filePath = canonical
+    ? path.join(process.cwd(), 'supabase', fileName)
+    : path.join(process.cwd(), 'supabase', 'setup', fileName);
   if (!fs.existsSync(filePath)) {
     res.status(404).json({ error: 'Not Found', correlationId: (req as AuthedRequest).correlationId });
     return;

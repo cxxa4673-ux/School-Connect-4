@@ -141,7 +141,7 @@ async function main() {
   // liye 025. Ek hi hint sabko dena galat salha hota (025 lagane se chat ke
   // missing columns theek nahi hote, aur ulta).
   const FIX_CHAT = 'supabase/migrations/023_chat_delivery_guard.sql ko Supabase → SQL Editor me paste karke Run karo (idempotent hai, 2 baar chalane se kuch nahi bigdega).';
-  const FIX_CALLS = 'supabase/APPLY_CALLS_NOW.sql ko Supabase → SQL Editor me poora paste karke Run karo — bucket + 025 dono isi ek file me hain, idempotent hai (do baar chalane se kuch nahi bigdega). Iske bina call button dabane par "Could not find the table \'public.calls\'" aayega. (Calling chahiye hi nahi to ye check ignore kar do.)';
+  const FIX_CALLS = 'supabase/migrations/025_voice_calls.sql (aur `public/dashboard_setup.sql` ka 025 wala hissa) SQL Editor me Run karo — idempotent hai (do baar chalane se kuch nahi bigdega). Iske bina call button dabane par "Could not find the table \'public.calls\'" aayega. (Calling chahiye hi nahi to ye check ignore kar do.)';
 
   const columnChecks = [
     // --- chat (migration 023 + usse pehle ke) ---
@@ -212,7 +212,7 @@ async function main() {
   //    jo `get()` pehle se bhejta hai. Bina is bucket ke upload "Bucket not
   //    found" deta hai jabki message khud save ho jata hai.
   const FIX_BUCKET =
-    'supabase/APPLY_CALLS_NOW.sql run karo — usi file me `uploads` bucket bhi banaya gaya hai (private).';
+    'supabase/migrations/025_voice_calls.sql run karo — usi migration me `uploads` bucket bhi banaya gaya hai (private).';
   const bucketRes = await get(`${url}/storage/v1/bucket/uploads`);
   if (bucketRes.ok) {
     let bucket = null;

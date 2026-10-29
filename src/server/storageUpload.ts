@@ -112,10 +112,10 @@ function num(value: unknown): number {
 /**
  * Which plan the caller is on.
  *
- * The role comes from the verified session. An explicit paid plan would live on
- * the account row; reading it is optional — if the table or column is missing
- * (older project), the role-based default is used instead of failing the
- * upload. A quota question must never be the reason a teacher cannot upload.
+ * The role comes from the verified session. Reading the profile is optional —
+ * if the table is missing (older project), the role-based default is used
+ * instead of failing the upload. A quota question must never be the reason a
+ * teacher cannot upload.
  */
 async function planFor(
   client: SupabaseClient,
@@ -126,13 +126,12 @@ async function planFor(
   try {
     const { data } = await client
       .from('profiles')
-      .select('storage_plan, institution_id')
+      .select('institution_id')
       .eq('id', id)
       .maybeSingle();
-    const plan = resolveStoragePlan({
-      role,
-      plan: (data as { storage_plan?: string } | null)?.storage_plan,
-    });
+    // No `storage_plan`: paid plans no longer grant storage. The column was
+    // retired (migration 20261027173512) and reading it would 400 on PostgREST.
+    const plan = resolveStoragePlan({ role });
     return {
       plan,
       institutionId: (data as { institution_id?: string } | null)?.institution_id || null,

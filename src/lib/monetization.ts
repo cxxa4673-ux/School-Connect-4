@@ -1323,21 +1323,17 @@ export function computeInstituteUsageXRay(
       },
     },
     {
-      // Was a "double storage (Infinity MB free)" offer: storage has no cap in the
-      // product, so the gift was literally infinite and the tile read
-      // "Infinity MB". This one gives something the quota system can actually
-      // hand over — more classroom tests per batch, beyond the current cap.
+      // Storage is unlimited now (paid plans no longer buy it), so the old
+      // "Double Storage (Infinity MB Free)" offer printed `Infinity` in the
+      // admin console. Sell the thing we actually meter: extra classroom tests.
       id: 'classroom_tests_bonus_offer',
-      title: `Keep Price at ₹${ratePerStudentMo || 15}/seat + 10 extra Classroom Tests/batch/mo`,
+      title: `Keep Price at ₹${ratePerStudentMo || 15}/seat + 10 Extra Classroom Tests`,
       badge: 'Zero Cash Discount',
-      description: `Instead of cutting price, raise the classroom-test quota from ${Math.max(1, Math.round(classroomTestsCap / batchCount))} to ${Math.max(1, Math.round(classroomTestsCap / batchCount)) + 10} per batch per month. Extra server cost to you is <₹15/month, while perceived value to the school is high!`,
+      description: `Instead of cutting price, gift 10 extra Classroom Tests/month. Cloud storage is already unlimited, so the perceived value is high and the extra server cost stays under ₹15/month.`,
       suggestedCustomPriceMoInr: ratePerStudentMo || 15,
       projectedProfitInr: Math.max(50, netMonthlyProfitInr - 15),
       overridesToApply: {
-        classroomTestsPerBatchMo: {
-          mode: 'on',
-          limit: Math.max(1, Math.round(classroomTestsCap / batchCount)) + 10,
-        },
+        classroomTestsPerBatchMo: { mode: 'on', limit: 35 },
       },
     },
     {

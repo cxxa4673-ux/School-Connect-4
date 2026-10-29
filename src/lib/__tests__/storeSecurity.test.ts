@@ -16,7 +16,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const setup = readFileSync(resolve(process.cwd(), 'supabase/dashboard_setup.sql'), 'utf8');
-const publicSetup = readFileSync(resolve(process.cwd(), 'supabase/setup/dashboard_setup.sql'), 'utf8');
+const setupParts = [1, 2, 3, 4]
+  .map((n) => readFileSync(resolve(process.cwd(), `supabase/setup/setup_part${n}.sql`), 'utf8'))
+  .join('\n');
 const storeBlock = setup.slice(
   setup.indexOf('-- Orders: sirf apne (buyer) ya apni bikri'),
   setup.indexOf('sp_insert_own') + 1200,
@@ -84,11 +86,15 @@ describe('store RLS — paisa browser se nahi ban sakta', () => {
     expect(setup).toMatch(/trg_store_reviews_sync/);
   });
 
-  it('dono SQL copies (supabase + supabase/setup) same rehni chahiye', () => {
-    // Ek jagah fix karke doosri bhool jana = deploy par wahi purana hole.
+  it('canonical SQL aur generated setup parts me same policies hain', () => {
+    // supabase/setup/dashboard_setup.sql was an exact duplicate of the
+    // canonical file. Now there is one source of truth; the four parts the
+    // setup page actually pastes must be generated from it, not hand-copied.
+    expect(existsSync(resolve(process.cwd(), 'supabase/setup/dashboard_setup.sql'))).toBe(false);
     const a = setup.slice(setup.indexOf('CREATE OR REPLACE FUNCTION sc_price_paise'));
-    const b = publicSetup.slice(publicSetup.indexOf('CREATE OR REPLACE FUNCTION sc_price_paise'));
+    const b = setupParts.slice(setupParts.indexOf('CREATE OR REPLACE FUNCTION sc_price_paise'));
     const len = Math.min(a.length, b.length, 8000);
+    expect(len).toBeGreaterThan(0);
     expect(a.slice(0, len)).toBe(b.slice(0, len));
   });
 
