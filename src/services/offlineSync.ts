@@ -18,6 +18,7 @@ import { logger } from '../lib/logger';
 import { useState, useEffect } from 'react';
 import { storage, STORES } from '../lib/storage';
 import { getSupabase } from '../lib/supabase';
+import { isBrowserOnline } from '../lib/networkStatus';
 
 export interface SyncAction {
   id: string;
@@ -55,7 +56,9 @@ const logSyncInfo = (...args: unknown[]) => {
 };
 
 class OfflineSyncService {
-  private isOnline: boolean = navigator.onLine;
+  // Same rule as cacheManager: assume online outside a browser rather than
+  // throwing a ReferenceError on module import in Node.
+  private isOnline: boolean = isBrowserOnline();
   /** Sync actions that permanently failed — surfaced to the user, not just the log. */
   private dropped: string[] = [];
   private isProcessing: boolean = false;
@@ -403,7 +406,7 @@ export const offlineSync = new OfflineSyncService();
  */
 export function useSyncStatus() {
   const [status, setStatus] = useState<SyncStatus>({
-    isOnline: navigator.onLine,
+    isOnline: isBrowserOnline(),
     isProcessing: false,
     queueLength: 0,
     pendingActions: [],

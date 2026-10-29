@@ -15,6 +15,7 @@
  */
 
 import { logger } from './logger';
+import { isBrowserOnline } from './networkStatus';
 import { storage, STORES, get, put, getStorageInfo } from './storage';
 
 export interface CacheOptions {
@@ -86,7 +87,9 @@ export class CacheManager {
         return cached.data;
       }
       // If offline or useStaleCache, return stale data
-      if (cached && (useStaleCache || !navigator.onLine)) {
+      // `navigator` does not exist in Node/SSR; the helper answers "assume
+      // online" there instead of throwing a ReferenceError inside an async read.
+      if (cached && (useStaleCache || !isBrowserOnline())) {
         logger.info(`[cache] Using stale cache for ${key} (offline mode)`);
         return cached.data;
       }
