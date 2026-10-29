@@ -4836,6 +4836,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // hardSignOutDeadSession() clears the stored session and stamps the
         // backing 'none', nothing restores it, so it cannot loop.
         await hardSignOutDeadSession(verdict.reason);
+      } catch (err) {
+        // `check()` is fired with `void` from a timer, focus and visibility
+        // listener. Anything thrown here was an unhandled rejection on every
+        // tick; the watchdog can simply try again next time.
+        logger.warn('[auth] session watchdog tick failed', err);
       } finally {
         inFlight = false;
       }

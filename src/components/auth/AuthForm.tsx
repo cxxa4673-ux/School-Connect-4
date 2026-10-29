@@ -444,6 +444,11 @@ export const AuthForm: React.FC<{
         }
         done();
       }
+    } catch {
+      // A rejected sign-in/sign-up used to escape the form: the spinner cleared
+      // via `finally`, but nothing was written to `error`, so a dead connection
+      // looked like a button that simply ignored the click.
+      setError('Could not reach the sign-in service. Check your connection and try again.');
     } finally {
       setLoading(false);
     }

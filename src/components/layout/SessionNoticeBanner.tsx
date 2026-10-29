@@ -28,6 +28,9 @@ export function SessionNoticeBanner(): React.ReactElement | null {
     setBusy(true);
     try {
       await retrySessionUpgrade();
+    } catch {
+      // The banner already states what a stuck device session means; this only
+      // stops the rejection becoming an uncaught promise on the click.
     } finally {
       // The banner disappears on its own once the upgrade lands (context flips
       // isSessionDegraded); this just releases the button.

@@ -131,7 +131,14 @@ async function ocrPdf(
     }
   } finally {
     await worker.terminate().catch(() => undefined);
-    await doc.destroy();
+    // A cleanup failure must never replace the real error (or look like a
+    // successful OCR run). Tesseract/pdf.js keep the exception for their own
+    // teardown; the caller only needs to know the import failed.
+    try {
+      await doc.destroy();
+    } catch {
+      /* already torn down */
+    }
   }
   onProgress(total, total, 'Done');
   const text = pages.join('\n');

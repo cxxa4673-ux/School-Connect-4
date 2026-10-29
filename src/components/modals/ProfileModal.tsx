@@ -725,6 +725,10 @@ export const ProfileModal: React.FC = () => {
       }
       setDeleteCodeSent(true);
       setDeleteDevOtp(res.devOtp || '');
+    } catch {
+      // Without a catch the send failed in total silence: no code, no message,
+      // and the user waiting for an OTP that was never requested.
+      setDeleteError('Could not send the code. Check your connection and try again.');
     } finally {
       setDeleteSending(false);
     }
@@ -773,6 +777,10 @@ export const ProfileModal: React.FC = () => {
       // Success: the context signs the account out, purges everything and lands
       // on the login page (and closes this modal). Nothing left to do here.
       resetDeleteFlow();
+    } catch {
+      // A throw during account deletion used to clear the spinner and say
+      // nothing at all — the most destructive button in the app went quiet.
+      setDeleteError('Deletion did not go through. Nothing was removed — try again.');
     } finally {
       setDeleteLoading(false);
     }
