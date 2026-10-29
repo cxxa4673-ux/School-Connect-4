@@ -38,6 +38,7 @@ import {
   upgradeJuniorToSeniorPass,
   purchaseAiBoosterPack,
   saveUserByokGeminiKey,
+  pushCommunityKeysToServer,
   checkAndConsumeAiQuota,
   getCommunityKey,
   trackPlanView,
@@ -632,7 +633,7 @@ export const PlanEntitlementBanner: React.FC = () => {
             <Button
               variant="success"
               size="sm"
-              onClick={() => {
+              onClick={async () => {
                 // Validate before saving: the flash used to say "your key is
                 // saved" for any 12+ character string, while the request
                 // builders dropped it and the platform key answered.
@@ -648,15 +649,25 @@ export const PlanEntitlementBanner: React.FC = () => {
                   return;
                 }
                 setTick((t) => t + 1);
-                showFlash(
-                  true,
-                  byokDraft.trim()
-                    ? byokShareCommunity
-                      ? 'Your personal AI key is saved and shared with the community — 200 AI runs/day on your key, for you and for others in the pool.'
-                      : 'Your personal AI access key is saved — 200 AI runs/day on your own key.'
-                    : 'Removed personal AI access key; using platform AI quota.',
-                );
                 setShowByokBox(false);
+                if (!byokDraft.trim()) {
+                  showFlash(true, 'Removed personal AI access key; using platform AI quota.');
+                  return;
+                }
+                if (!byokShareCommunity) {
+                  showFlash(true, 'Your personal AI access key is saved — 200 AI runs/day on your own key.');
+                  return;
+                }
+                // "Shared with the community" is a claim about OTHER devices.
+                // Check that the push actually landed instead of asserting it.
+                showFlash(true, 'Key saved — pushing it to the community pool…');
+                const shared = await pushCommunityKeysToServer();
+                showFlash(
+                  shared,
+                  shared
+                    ? 'Your personal AI key is saved and shared with the community — 200 AI runs/day on your key, for you and for others in the pool.'
+                    : 'Your key is saved on THIS device, but the community share did not reach the server — other students cannot use it yet. Uncheck sharing if that is not what you wanted.',
+                );
               }}
             >
               Save Key

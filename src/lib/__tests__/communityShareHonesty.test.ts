@@ -1,0 +1,36 @@
+/**
+ * communityShareHonesty — "shared with the community" is a claim about OTHER
+ * devices, so it may only be made after the server accepted the key.
+ *
+ * `saveCommunityKeyPool` pushed the pool with a fire-and-forget
+ * `.catch(() => {})`. A 401 (no server session), a demo device, or an offline
+ * laptop left the key in ONE browser's localStorage while the panel said "saved
+ * and shared with the community — for you and for others in the pool". Nobody
+ * else could ever get it.
+ */
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { describe, expect, it } from 'vitest';
+
+const read = (p: string) => readFileSync(resolve(process.cwd(), p), 'utf8');
+
+describe('community key sharing', () => {
+  const service = read('src/services/monetizationService.ts');
+  const panel = read('src/components/dashboard/PlanEntitlementBanner.tsx');
+
+  it('the push reports whether the server accepted it', () => {
+    expect(service).toMatch(/export async function pushCommunityKeysToServer/);
+    expect(service).toMatch(/communitySyncOk = res\.ok/);
+    expect(service).toMatch(/export function communityKeySyncReachedServer/);
+  });
+
+  it('the panel awaits the push before promising a shared key', () => {
+    const at = panel.indexOf('pushCommunityKeysToServer()');
+    expect(at).toBeGreaterThan(-1);
+    // It must be awaited…
+    expect(panel.slice(at - 20, at)).toMatch(/await\s/);
+    // …and the refusal must be a different sentence, not the happy path.
+    expect(panel).toMatch(/did not reach the server/);
+    expect(panel).toMatch(/THIS device/);
+  });
+});

@@ -604,6 +604,46 @@ export function getCommunityKeyPool(): CommunityKeyEntry[] {
   }
 }
 
+/**
+ * Last result of pushing the community pool to the server.
+ *
+ * `null` = never attempted, `false` = the last push failed. The panel used to say
+ * "saved and shared with the community — for you and for others in the pool"
+ * while this PUT was fire-and-forget: a 401 or an offline device left the key in
+ * ONE browser's localStorage and the promise on screen was simply untrue.
+ */
+let communitySyncOk: boolean | null = null;
+
+/** Did the last community-pool push reach the server? */
+export function communityKeySyncReachedServer(): boolean | null {
+  return communitySyncOk;
+}
+
+/**
+ * Push the community pool to the server and report whether it landed.
+ *
+ * Callers that promise a key is shared with other people must await this; a
+ * device-local pool is not a shared pool.
+ */
+export async function pushCommunityKeysToServer(
+  entries: CommunityKeyEntry[] = getCommunityKeyPool(),
+): Promise<boolean> {
+  if (typeof fetch !== 'function') return false;
+  try {
+    const res = await fetch('/api/community-keys', {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keys: entries }),
+    });
+    communitySyncOk = res.ok;
+    return res.ok;
+  } catch {
+    communitySyncOk = false;
+    return false;
+  }
+}
+
 /** Save the community key pool to localStorage and sync to server. */
 function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   if (typeof window === 'undefined') return;
@@ -612,15 +652,10 @@ function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   } catch {
     /* storage quota fallback */
   }
-  // Sync to server via the community-keys endpoint (not platform-admin)
-  if (typeof fetch === 'function') {
-    void fetch('/api/community-keys', {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ keys: entries }),
-    }).catch(() => {});
-  }
+  // Sync to server via the community-keys endpoint (not platform-admin).
+  // Fire-and-forget is fine for counter bookkeeping; the result is recorded so a
+  // caller that promised a SHARED key can check it (see pushCommunityKeysToServer).
+  void pushCommunityKeysToServer(entries);
   emitChanged();
 }
 
