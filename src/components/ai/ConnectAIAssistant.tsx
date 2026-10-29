@@ -213,7 +213,7 @@ export const ConnectAIAssistant: React.FC = () => {
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
   /** Live-check result shown under the key box (success or refusal reason). */
-  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
   /**
    * True when this reply proved the saved key dead. The chip then says
    * "Platform" and this line explains why — before the fix the chip kept saying
@@ -2432,7 +2432,7 @@ export const ConnectAIAssistant: React.FC = () => {
                               userName: currentUser.email,
                               standardClass: currentUser.standardClass,
                             });
-                            setByokNotice({ ok: result.ok, text: result.message });
+                            setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                             if (result.ok) {
                               setByokSaved(true);
                               setByokKeyDraft('');
@@ -2459,12 +2459,27 @@ export const ConnectAIAssistant: React.FC = () => {
                       </p>
                     )}
                     {byokNotice && (
-                      <p
-                        data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
-                        className={`text-xs ${byokNotice.ok ? 'text-[var(--ai-ok)]' : 'text-[var(--ai-danger)]'}`}
-                      >
-                        {byokNotice.text}
-                      </p>
+                      <div>
+                        <p
+                          data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                          // Amber = "could not test right now" (not the key's
+                          // fault); red is reserved for an actual rejection.
+                          className={`text-xs ${
+                            byokNotice.ok
+                              ? 'text-[var(--ai-ok)]'
+                              : byokNotice.retryable
+                                ? 'text-[var(--ai-accent)]'
+                                : 'text-[var(--ai-danger)]'
+                          }`}
+                        >
+                          {byokNotice.text}
+                        </p>
+                        {byokNotice.detail && (
+                          <p data-key-check-detail className="mt-0.5 text-xs text-[var(--ai-muted)]">
+                            {byokNotice.detail}
+                          </p>
+                        )}
+                      </div>
                     )}
                     {sub.byokGeminiKey && (
                       <Button
@@ -2476,7 +2491,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           setByokNotice(null);
                           try {
                             const result = await retestSavedByokKey(currentUser.id);
-                            setByokNotice({ ok: result.ok, text: result.message });
+                            setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                             setKeyBadge(
                               describeAiKeySource(
                                 checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),

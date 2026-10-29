@@ -45,9 +45,8 @@ vi.mock('../monetizationService', () => ({
   markCommunityKeyVerified: mocks.markCommunityKeyVerified,
 }));
 
-const { verifyAiKey, verifyAndSaveByokKey, retestSavedByokKey, settleAiReplyKeySource } = await import(
-  '../byokKeyService'
-);
+const { verifyAiKey, verifyAndSaveByokKey, retestSavedByokKey, settleAiReplyKeySource, isTransientKeyVerdict } =
+  await import('../byokKeyService');
 
 const user = { id: 'u-1', role: 'student' as const, schoolConnectId: 'SC-1', institutionId: undefined, standardClass: '10' };
 
@@ -348,5 +347,54 @@ describe('a shared (community) key is proven by real answers too', () => {
       actual: 'byok',
     });
     expect(mocks.markCommunityKeyVerified).toHaveBeenCalledWith('AIzaCommunityKey1234567890abcdefgh');
+  });
+});
+
+describe('a key is only "rejected" when Google actually said no', () => {
+  // The reported screen: header said "Key rejected" while the line under the box
+  // said "Key galat nahi hai — thodi der baad test karein". Both cannot be true.
+  const transient = ['network', 'quota', 'noreply'] as const;
+
+  it.each(transient)('%s clears the proof instead of marking the key rejected', async (verdict) => {
+    mocks.loadUserSubscription.mockReturnValue({ byokGeminiKey: KEY, byokKeyStatus: { state: 'invalid' } });
+    mocks.authorizedFetch.mockResolvedValue(
+      jsonResponse(200, { ok: false, verdict, message: 'try later', detail: 'DNS: ENOTFOUND' }),
+    );
+
+    const result = await retestSavedByokKey('u-1');
+    expect(result.ok).toBe(false);
+    expect(isTransientKeyVerdict(result.verdict)).toBe(true);
+    // Proof cleared → the panel says "not tested yet", not "rejected".
+    expect(mocks.setByokKeyStatus).toHaveBeenCalledWith('u-1', null);
+  });
+
+  it.each(['invalid', 'blocked'] as const)('%s is a real rejection and is recorded', async (verdict) => {
+    mocks.loadUserSubscription.mockReturnValue({ byokGeminiKey: KEY, byokKeyStatus: { state: 'valid' } });
+    mocks.authorizedFetch.mockResolvedValue(
+      jsonResponse(200, { ok: false, verdict, message: 'Google said no' }),
+    );
+
+    const result = await retestSavedByokKey('u-1');
+    expect(result.ok).toBe(false);
+    expect(mocks.setByokKeyStatus).toHaveBeenCalledWith(
+      'u-1',
+      expect.objectContaining({ state: 'invalid' }),
+    );
+  });
+
+  it('carries the technical cause through to the UI', async () => {
+    mocks.authorizedFetch.mockResolvedValue(
+      jsonResponse(200, { ok: false, verdict: 'network', message: 'try later', detail: 'DNS: ENOTFOUND' }),
+    );
+    const result = await verifyAndSaveByokKey({ userId: 'u-1', apiKey: KEY });
+    expect(result.detail).toBe('DNS: ENOTFOUND');
+    expect(result.verdict).toBe('network');
+  });
+
+  it('does not blame the key when our own server is unreachable', async () => {
+    mocks.authorizedFetch.mockRejectedValue(new TypeError('Failed to fetch'));
+    const result = await verifyAiKey(KEY);
+    expect(result.verdict).toBe('network');
+    expect(result.message).toMatch(/galat nahi hai/i);
   });
 });

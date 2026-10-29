@@ -501,7 +501,7 @@ export const AIStudyTools: React.FC = () => {
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
   /** Result of the live check — shown under the box (error or success). */
-  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
   const [showInstructions, setShowInstructions] = useState(false);
   const [result, setResult] = useState<StudyResult | null>(null);
   const resultAtRef = useRef<string | null>(null);
@@ -1513,7 +1513,7 @@ export const AIStudyTools: React.FC = () => {
                                   userName: currentUser.email,
                                   standardClass: currentUser.standardClass,
                                 });
-                                setByokNotice({ ok: result.ok, text: result.message });
+                                setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                                 if (result.ok) {
                                   setByokSaved(true);
                                   setByokKeyDraft('');
@@ -1542,12 +1542,25 @@ export const AIStudyTools: React.FC = () => {
                           </p>
                         )}
                         {byokNotice && (
-                          <p
-                            data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
-                            className={`text-xs ${byokNotice.ok ? 'text-emerald-400' : 'text-rose-300'}`}
-                          >
-                            {byokNotice.text}
-                          </p>
+                          <div>
+                            <p
+                              data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                              className={`text-xs ${
+                                byokNotice.ok
+                                  ? 'text-emerald-400'
+                                  : byokNotice.retryable
+                                    ? 'text-amber-300'
+                                    : 'text-rose-300'
+                              }`}
+                            >
+                              {byokNotice.text}
+                            </p>
+                            {byokNotice.detail && (
+                              <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                                {byokNotice.detail}
+                              </p>
+                            )}
+                          </div>
                         )}
                         <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
                           <input
@@ -1812,7 +1825,7 @@ export const AIStudyTools: React.FC = () => {
                     setByokNotice(null);
                     try {
                       const result = await retestSavedByokKey(currentUser.id);
-                      setByokNotice({ ok: result.ok, text: result.message });
+                      setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                       refreshKeyBadge();
                     } finally {
                       setByokSaving(false);
@@ -1844,12 +1857,21 @@ export const AIStudyTools: React.FC = () => {
             </div>
           </div>
           {byokNotice && !showByokDrawer && (
-            <p
-              data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
-              className={`mt-2 text-xs ${byokNotice.ok ? 'text-emerald-400' : 'text-rose-300'}`}
-            >
-              {byokNotice.text}
-            </p>
+            <div className="mt-2">
+              <p
+                data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                className={`text-xs ${
+                  byokNotice.ok ? 'text-emerald-400' : byokNotice.retryable ? 'text-amber-300' : 'text-rose-300'
+                }`}
+              >
+                {byokNotice.text}
+              </p>
+              {byokNotice.detail && (
+                <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                  {byokNotice.detail}
+                </p>
+              )}
+            </div>
           )}
 
           {/* BYOK Drawer — opens from the bottom section too */}
@@ -1925,7 +1947,7 @@ export const AIStudyTools: React.FC = () => {
                             userName: currentUser.email,
                             standardClass: currentUser.standardClass,
                           });
-                          setByokNotice({ ok: result.ok, text: result.message });
+                          setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                           if (result.ok) {
                             setByokSaved(true);
                             setByokKeyDraft('');
@@ -1954,12 +1976,21 @@ export const AIStudyTools: React.FC = () => {
                     </p>
                   )}
                   {byokNotice && (
-                    <p
-                      data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
-                      className={`text-xs ${byokNotice.ok ? 'text-emerald-400' : 'text-rose-300'}`}
-                    >
-                      {byokNotice.text}
-                    </p>
+                    <div>
+                      <p
+                        data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                        className={`text-xs ${
+                          byokNotice.ok ? 'text-emerald-400' : byokNotice.retryable ? 'text-amber-300' : 'text-rose-300'
+                        }`}
+                      >
+                        {byokNotice.text}
+                      </p>
+                      {byokNotice.detail && (
+                        <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                          {byokNotice.detail}
+                        </p>
+                      )}
+                    </div>
                   )}
                   <label className="flex items-center gap-2 text-xs text-slate-400">
                     <input

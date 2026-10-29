@@ -252,20 +252,34 @@ describe('checkGeminiKey — a key is valid ONLY after a real generation', () =>
     expect(result.retryable).toBe(true);
   });
 
-  it('reports model trouble when the key works but no usable model exists', async () => {
+  it('reports model trouble when every model on the key fails as "not found"', async () => {
     const result = await checkGeminiKey(KEY, {
       model: MODEL,
-      fetchImpl: mockGoogle({ models: { status: 200, body: { models: [] } } }),
+      fetchImpl: mockGoogle({
+        models: { status: 200, body: { models: [{ name: `models/${MODEL}`, supportedGenerationMethods: ['generateContent'] }] } },
+        generate: { status: 404, body: { error: { code: 404, status: 'NOT_FOUND', message: 'model not found' } } },
+      }),
     });
 
     expect(result.ok).toBe(false);
     expect(result.verdict).toBe('model');
   });
 
+  it('falls back to well-known models when the catalogue comes back empty', async () => {
+    // An empty catalogue is not an answer; the question still has to be asked.
+    const calls: MockCalls = { headers: [], bodies: [] };
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl: mockGoogle({ models: { status: 200, body: { models: [] } }, generate: okGenerate }, calls),
+    });
+    expect(result.ok).toBe(true);
+    expect(calls.bodies.length).toBeGreaterThan(0);
+  });
+
   it('survives an offline network and says the key is not the problem', async () => {
     const result = await checkGeminiKey(KEY, {
       model: MODEL,
-      fetchImpl: mockGoogle({ throwOn: 'models' }),
+      fetchImpl: mockGoogle({ throwOn: 'generate' }),
     });
 
     expect(result.ok).toBe(false);
@@ -296,23 +310,131 @@ describe('checkGeminiKey — a key is valid ONLY after a real generation', () =>
   });
 
   it('falls back to another generateContent model instead of failing on a retired model id', async () => {
-    const result = await checkGeminiKey(KEY, {
-      model: 'gemini-retired-model',
-      fetchImpl: mockGoogle({
-        models: {
-          status: 200,
-          body: {
+    // The configured model id is retired (404) — the catalogue names a live one.
+    const fetchImpl = (async (url: any) => {
+      const href = String(url);
+      if (/\/models(\?|$)/.test(href)) {
+        return new Response(
+          JSON.stringify({
             models: [
               { name: 'models/text-embedding-004', supportedGenerationMethods: ['embedContent'] },
               { name: 'models/gemini-live-flash', supportedGenerationMethods: ['generateContent'] },
             ],
-          },
-        },
-        generate: okGenerate,
-      }),
-    });
+          }),
+          { status: 200 },
+        );
+      }
+      if (href.includes('gemini-retired-model')) {
+        return new Response(JSON.stringify({ error: { code: 404, status: 'NOT_FOUND', message: 'not found' } }), {
+          status: 404,
+        });
+      }
+      return new Response(JSON.stringify(okGenerate.body), { status: 200 });
+    }) as unknown as typeof fetch;
 
+    const result = await checkGeminiKey(KEY, { model: 'gemini-retired-model', fetchImpl });
     expect(result.ok).toBe(true);
     expect(result.model).toBe('gemini-live-flash');
+  });
+});
+
+describe('a flaky hop is not a verdict about the key', () => {
+  const flaky = (failTimes: number, mode: 'throw' | 'timeout' = 'throw'): typeof fetch => {
+    let seen = 0;
+    return (async (url: any) => {
+      const isModels = /\/models(\?|$)/.test(String(url));
+      seen += 1;
+      if (isModels && seen <= failTimes) {
+        if (mode === 'timeout') throw Object.assign(new Error('The operation was aborted'), { name: 'AbortError' });
+        throw new TypeError('fetch failed: getaddrinfo ENOTFOUND generativelanguage.googleapis.com');
+      }
+      const body = isModels ? okModels.body : okGenerate.body;
+      return new Response(JSON.stringify(body), { status: 200 });
+    }) as unknown as typeof fetch;
+  };
+
+  it('retries a failed call once and still proves the key', async () => {
+    // First /models call throws (DNS/connection blip) — the retry succeeds.
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl: flaky(1) });
+    expect(result.ok).toBe(true);
+    expect(result.verdict).toBe('valid');
+  });
+
+  it('proves the key even when the catalogue cannot be reached', async () => {
+    // The configured model id is unknown (404), and /models is unreachable — the
+    // catalogue is a convenience, so the known model names must still be asked.
+    let modelsCalls = 0;
+    const fetchImpl = (async (url: any) => {
+      const href = String(url);
+      if (/\/models(\?|$)/.test(href)) {
+        modelsCalls += 1;
+        throw new TypeError('fetch failed: getaddrinfo ENOTFOUND');
+      }
+      if (href.includes(encodeURIComponent(MODEL)) || href.includes(MODEL)) {
+        return new Response(JSON.stringify({ error: { code: 404, status: 'NOT_FOUND' } }), { status: 404 });
+      }
+      return new Response(JSON.stringify(okGenerate.body), { status: 200 });
+    }) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
+    expect(modelsCalls).toBeGreaterThan(0); // the catalogue WAS consulted
+    expect(result.ok).toBe(true);
+    expect(result.answer).toBe('42');
+  });
+
+  it('reports network WITH a cause when nothing answers at all', async () => {
+    const fetchImpl = (async () => {
+      throw new TypeError('fetch failed: getaddrinfo ENOTFOUND generativelanguage.googleapis.com');
+    }) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
+    expect(result.verdict).toBe('network');
+    expect(result.ok).toBe(false);
+    expect(result.detail).toMatch(/DNS|ENOTFOUND/);
+    // The key is never echoed back in the diagnostic.
+    expect(JSON.stringify(result)).not.toContain(KEY);
+  });
+
+  it('names a timeout as a timeout', async () => {
+    const fetchImpl = (async () => {
+      throw Object.assign(new Error('The operation was aborted'), { name: 'AbortError' });
+    }) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, timeoutMs: 2_000, fetchImpl });
+    expect(result.verdict).toBe('network');
+    expect(result.detail).toMatch(/timeout/i);
+  });
+});
+
+describe('the question is the test — nothing else is on the critical path', () => {
+  it('proves a healthy key with a single request (no catalogue round-trip)', async () => {
+    // The reported failure came from an extra `/models` call that could fail on
+    // its own; it is now a fallback, so a working key costs exactly one call.
+    const urls: string[] = [];
+    const fetchImpl = (async (url: any) => {
+      urls.push(String(url));
+      return new Response(JSON.stringify(okGenerate.body), { status: 200 });
+    }) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
+    expect(result.ok).toBe(true);
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toContain(':generateContent');
+  });
+
+  it('a catalogue called later never overwrites a real verdict', async () => {
+    // Key rejected on the question → reported at once, no catalogue detour.
+    const urls: string[] = [];
+    const fetchImpl = (async (url: any) => {
+      urls.push(String(url));
+      return new Response(
+        JSON.stringify({ error: { code: 400, status: 'INVALID_ARGUMENT', message: 'API key not valid' } }),
+        { status: 400 },
+      );
+    }) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
+    expect(result.verdict).toBe('invalid');
+    expect(urls).toHaveLength(1);
   });
 });

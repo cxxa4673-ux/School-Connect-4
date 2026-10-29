@@ -53,7 +53,28 @@ export const API_KEY_SHAPE = /^[A-Za-z0-9._~+\/-]{20,300}$/;
 /** Kept for existing imports/tests: same prefix-agnostic check. */
 export const GEMINI_KEY_SHAPE = API_KEY_SHAPE;
 
-export type AiKeyVerdict = 'valid' | 'invalid' | 'blocked' | 'quota' | 'model' | 'network' | 'shape';
+export type AiKeyVerdict = 'valid' | 'invalid' | 'blocked' | 'quota' | 'model' | 'network' | 'noreply' | 'shape';
+
+/**
+ * Verdicts that say NOTHING about the key itself.
+ *
+ * `network` (we could not reach Google), `quota` (rate limited) and `noreply`
+ * (the request was accepted but no answer came back) are all "try again later".
+ * Treating them as a rejection is what produced the reported screen: the small
+ * print said "Key galat nahi hai — thodi der baad test karein" while the line
+ * above it said "Key rejected". A key may only be called rejected when Google
+ * actually said no.
+ */
+export const TRANSIENT_KEY_VERDICTS: ReadonlySet<AiKeyVerdict> = new Set<AiKeyVerdict>([
+  'network',
+  'quota',
+  'noreply',
+]);
+
+/** True when this verdict is a "could not test right now", not a verdict on the key. */
+export function isTransientKeyVerdict(verdict: AiKeyVerdict | undefined): boolean {
+  return Boolean(verdict && TRANSIENT_KEY_VERDICTS.has(verdict));
+}
 
 export interface AiKeyCheckResponse {
   ok: boolean;
@@ -69,6 +90,8 @@ export interface AiKeyCheckResponse {
   /** The model's actual answer, trimmed. */
   answer?: string;
   answeredCorrectly?: boolean;
+  /** Redacted technical cause when the check could not reach Google. */
+  detail?: string;
 }
 
 export interface ByokSaveResult {
@@ -77,6 +100,8 @@ export interface ByokSaveResult {
   question?: string;
   /** What the model answered — the proof shown to the student. */
   answer?: string;
+  /** Redacted technical cause (network/DNS/timeout) — small print, never the key. */
+  detail?: string;
   /** True when the user emptied the box (key removed, nothing to verify). */
   removed?: boolean;
   /** Message the UI shows verbatim (Hinglish, names the next action). */
@@ -132,11 +157,15 @@ export async function verifyAiKey(apiKey: string): Promise<AiKeyCheckResponse> {
     // Trust the verdict, not the flag: `ok` must mean "Google really answered".
     return { ...data, ok: data.ok === true && data.verdict === 'valid' };
   } catch (err) {
+    // The browser could not even reach OUR server: that is not a statement about
+    // the key, so the wording must not blame it.
     return {
       ok: false,
       verdict: 'network',
       retryable: true,
-      message: `Key check nahi chal paya (${String((err as Error)?.message || 'network').slice(0, 80)}). Internet check karke dobara try karein.`,
+      detail: String((err as Error)?.message || 'network').slice(0, 120),
+      message:
+        'Server tak pahunch nahi paye — key galat nahi hai. Internet check karke "Test key" dobara dabayein.',
     };
   }
 }
@@ -178,6 +207,7 @@ export async function verifyAndSaveByokKey(opts: {
       message: check.message,
       retryable: check.retryable,
       question: check.question,
+      detail: check.detail,
     };
   }
 
@@ -231,11 +261,18 @@ export async function retestSavedByokKey(userId: string): Promise<ByokSaveResult
   }
   const result = await verifyAndSaveByokKey({ userId, apiKey: key });
   if (!result.ok) {
-    setByokKeyStatus(userId, {
-      state: 'invalid',
-      checkedAt: new Date().toISOString(),
-      reason: result.message.slice(0, 240),
-    });
+    if (isTransientKeyVerdict(result.verdict)) {
+      // Google was unreachable / rate-limited / silent. We learned nothing about
+      // the key, so the stored proof is cleared (back to "not tested yet") — and
+      // the key is definitely NOT marked rejected.
+      setByokKeyStatus(userId, null);
+    } else {
+      setByokKeyStatus(userId, {
+        state: 'invalid',
+        checkedAt: new Date().toISOString(),
+        reason: result.message.slice(0, 240),
+      });
+    }
   }
   return result;
 }

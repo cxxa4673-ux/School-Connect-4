@@ -54,7 +54,7 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [byokDraft, setByokDraft] = useState('');
   const [byokShareCommunity, setByokShareCommunity] = useState(true);
   /** Live-check feedback under the key box; `saving` disables double clicks. */
-  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string } | null>(null);
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
   const [byokSaving, setByokSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   /**
@@ -662,7 +662,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                     userName: currentUser.email,
                     standardClass: currentUser.standardClass,
                   });
-                  setByokNotice({ ok: result.ok, text: result.message });
+                  setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                   setTick((t) => t + 1);
                   if (result.ok) {
                     showFlash(true, result.message);
@@ -686,7 +686,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                   setByokNotice(null);
                   try {
                     const result = await retestSavedByokKey(currentUser.id);
-                    setByokNotice({ ok: result.ok, text: result.message });
+                    setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
                     setTick((t) => t + 1);
                   } finally {
                     setByokSaving(false);
@@ -703,12 +703,21 @@ export const PlanEntitlementBanner: React.FC = () => {
             </p>
           )}
           {byokNotice && (
-            <p
-              data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
-              className={`text-xs ${byokNotice.ok ? 'text-emerald-400' : 'text-rose-300'}`}
-            >
-              {byokNotice.text}
-            </p>
+            <div>
+              <p
+                data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                className={`text-xs ${
+                  byokNotice.ok ? 'text-emerald-400' : byokNotice.retryable ? 'text-amber-300' : 'text-rose-300'
+                }`}
+              >
+                {byokNotice.text}
+              </p>
+              {byokNotice.detail && (
+                <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                  {byokNotice.detail}
+                </p>
+              )}
+            </div>
           )}
           {savedKeyStatus && (
             <p

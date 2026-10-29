@@ -121,6 +121,13 @@ describe('describeAiKeySource', () => {
  * derived from what the last live check proved.
  */
 describe('describeSavedKeyStatus', () => {
+  it('ignores a proof written by the old check (it rejected real keys over their prefix)', () => {
+    // These entries exist in real browsers: "Key rejected — AIza se shuru…".
+    const legacy = describeSavedKeyStatus({ state: 'invalid', checkedAt: '2026-10-29T10:00:00Z', reason: 'AIza se shuru' });
+    expect(legacy?.tone).toBe('unverified');
+    expect(legacy?.detail).toMatch(/Test key/);
+  });
+
   it('says a saved-but-untested key is untested, not active', () => {
     const status = describeSavedKeyStatus(undefined);
     expect(status?.tone).toBe('unverified');
@@ -129,14 +136,14 @@ describe('describeSavedKeyStatus', () => {
   });
 
   it('says exactly which model proved the key', () => {
-    const status = describeSavedKeyStatus({ state: 'valid', model: 'gemini-2.5-flash' });
+    const status = describeSavedKeyStatus({ version: 2, state: 'valid', checkedAt: 'now', model: 'gemini-2.5-flash' });
     expect(status?.tone).toBe('valid');
     expect(status?.label).toMatch(/tested/i);
     expect(status?.detail).toContain('gemini-2.5-flash');
   });
 
   it('shows the rejection reason Google gave', () => {
-    const status = describeSavedKeyStatus({ state: 'invalid', reason: 'API key not valid' });
+    const status = describeSavedKeyStatus({ version: 2, state: 'invalid', checkedAt: 'now', reason: 'API key not valid' });
     expect(status?.tone).toBe('invalid');
     expect(status?.label).toMatch(/rejected/i);
     expect(status?.detail).toBe('API key not valid');

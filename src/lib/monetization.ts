@@ -156,6 +156,16 @@ export interface InstitutionLicenseConfig {
  * stops treating it as a source, so accounting and the badge stay honest.
  */
 export interface ByokKeyStatus {
+  /**
+   * Version of the check that produced this proof.
+   *
+   * `2` = "the AI answered a question" (current definition of valid) and "a key
+   * is only rejected when Google said no". Entries written by the first version
+   * of the check are treated as UNVERIFIED instead of believed: they were
+   * produced by a gate that rejected real keys over their prefix, and that could
+   * mark a key "rejected" after nothing worse than a network blip.
+   */
+  version?: 2;
   state: 'valid' | 'invalid';
   /** ISO timestamp of the check that produced `state`. */
   checkedAt: string;
