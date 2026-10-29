@@ -16,6 +16,40 @@ collision ko database par kuch apply karne se pehle fail karta hai.
 
 ---
 
+## 0b. Filename ka version = database ka version
+
+Supabase CLI aur uski GitHub integration **remote history** se compare karte
+hain: har remote version ka local file hona chahiye. Mismatch par check fail
+hota hai:
+
+> Remote migration versions not found in local migrations directory.
+
+Ye tab hota hai jab SQL kisi aise raaste se apply ho jaye jo **apna timestamp**
+record karta hai (dashboard SQL editor + Supabase connector ka
+`create_migration`, jo aaj ka `YYYYMMDDHHMMSS` leta hai), aur repo me file kisi
+doosre number se commit ho jaye. 2026-10-28 ko exactly yahi hua:
+`20261028154842_guard_empty_paper_rows` live record hui, par repo me
+`20261028161000_…` naam se merge ho gayi — PR ka Supabase Preview red ho gaya
+(PR #231 ne filename remote version par rename karke theek kiya).
+
+**Rule:** jo version database ne likha, wahi filename banao — ulta nahi. SQL
+bilkul same rehta hai, sirf naam match karna hota hai.
+
+Verify (Supabase SQL editor):
+
+```sql
+select version from supabase_migrations.schema_migrations order by version;
+```
+
+Aur repo side par version = filename ka pehla numeric prefix:
+
+```bash
+ls supabase/migrations | grep -E '^[0-9]{3,}_.*\.sql$' | cut -d_ -f1 | sort | uniq -d
+# khaali output = koi duplicate version nahi
+```
+
+---
+
 ## 1. Filename order ≠ apply order
 
 `ls` / `supabase db push` files ko naam se sort karta hai, aur is folder me **do
@@ -107,7 +141,7 @@ npm run test:user-roles-db  # dashboard user-roles view
    me maujood hona chahiye. (Isi ne `questions.created_at` pakda — poora
    platform-admin question bank 500 de raha tha; migration 037 ne theek kiya.)
 
-Aaj ka baseline (`npm run check:sql-applies`): **48 tables · 763 columns · 114 policies · 23 triggers · 41 functions.**
+Aaj ka baseline (`npm run check:sql-applies`): **47 tables · 757 columns · 114 policies · 23 triggers · 41 functions** (102 migrations).
 Round 3 me `syllabus_master_catalog`, `student_syllabus_progress` aur 6 dead columns retire kiye gaye; `user_roles` view **rakha gaya** kyunki wo operator dashboard ka diagnostics view hai (`scripts/check-user-roles-migration.mjs` uski security prove karta hai).
 
 ---
