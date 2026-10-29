@@ -52,3 +52,19 @@ describe('a failed request never leaves a button disabled', () => {
     expect(source).toContain('Saved on this device only — the server copy could not be reached.');
   });
 });
+
+describe('file uploads cannot strand their panel', () => {
+  it('BulkContentUpload releases the PDF picker and refuses to publish an unlinked file', () => {
+    const source = read('../../components/admin/BulkContentUpload.tsx');
+    const at = source.indexOf('await uploadBookFile(file)');
+    expect(at).toBeGreaterThan(-1);
+    const around = source.slice(at - 300, at + 800);
+    expect(around).toContain('finally {');
+    expect(around).toContain('setMatUploading(false)');
+    // School-scoped material's link lives in the private table: if that write
+    // fails nothing may be announced as published.
+    expect(source).toMatch(/const saved = await saveItemContent\(id, matPdfUrl\)/);
+    expect(source).toMatch(/this was not published/);
+    expect(source).not.toMatch(/void saveItemContent\(/);
+  });
+});
