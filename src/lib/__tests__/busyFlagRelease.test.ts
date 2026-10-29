@@ -89,3 +89,30 @@ describe('the question bank console cannot strand a destructive or editing actio
     expect(source).toMatch(/Question abhi bhi bank me hai/);
   });
 });
+
+describe('loaders and publishers release their flags on a throw', () => {
+  const surfaces: Array<[string, string]> = [
+    ['admin analytics', '../../components/admin/AdminAnalyticsPanel.tsx'],
+    ['admin audit', '../../components/admin/AdminAuditPanel.tsx'],
+    ['admin console listings', '../../components/admin/AdminConsoleView.tsx'],
+    ['admin notifications', '../../components/admin/AdminNotificationsPanel.tsx'],
+    ['review moderation', '../../components/admin/AdminReviewModerationPanel.tsx'],
+    ['admin badges', '../../components/admin/AdminBadgesPanel.tsx'],
+    ['public institutes', '../../components/discovery/PublicInstitutesView.tsx'],
+    ['public institutes desk', '../../components/discovery/PublicInstitutesViewDesk.tsx'],
+    ['public institute profile', '../../components/discovery/PublicInstituteProfileView.tsx'],
+    ['public institute profile desk', '../../components/discovery/PublicInstituteProfileViewDesk.tsx'],
+    ['institution inbox', '../../components/institution/InstitutionServerInbox.tsx'],
+    ['institution timetable', '../../components/institution/InstitutionTimetable.tsx'],
+    ['teacher cbt studio upload', '../../components/teacher/TeacherCbtStudio.tsx'],
+    ['admin test composer publish', '../../components/admin/AdminTestComposerPanel.tsx'],
+  ];
+
+  for (const [label, path] of surfaces) {
+    it(`${label}: a rejected fetch cannot leave the spinner or button stuck`, () => {
+      const src = read(path);
+      expect(src, `${label} needs a catch`).toMatch(/catch \{/);
+      expect(src, `${label} needs to release the flag regardless`).toMatch(/finally \{[\s\S]{0,120}set(Loading|Publishing|Uploading)\(false\)|set(Loading|Publishing|Uploading)\(false\)[\s\S]{0,200}return;/);
+    });
+  }
+});

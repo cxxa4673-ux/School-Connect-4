@@ -54,7 +54,14 @@ export const AdminReviewModerationPanel: React.FC = () => {
   const load = React.useCallback(async (nextFilter = filter, nextOffset = 0) => {
     setLoading(true);
     setError('');
-    const result = await fetchPlatformSafetyReviews(nextFilter, nextOffset, profile);
+    let result: Awaited<ReturnType<typeof fetchPlatformSafetyReviews>>;
+    try {
+      result = await fetchPlatformSafetyReviews(nextFilter, nextOffset, profile);
+    } catch {
+      setError('Reviews load nahi hue — server ne jawab nahi diya. Dobara try karein.');
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (!result.ok || !result.data) {
       setError(result.message || 'The public review moderation queue could not be loaded.');

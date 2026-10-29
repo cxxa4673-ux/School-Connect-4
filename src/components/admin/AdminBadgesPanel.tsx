@@ -30,10 +30,15 @@ export const AdminBadgesPanel: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchAdminListings(me);
-    if (res.ok && res.data) setRows(res.data.listings);
-    else setError(res.message || MESSAGES.admin.badges.loadFailed);
-    setLoading(false);
+    try {
+      const res = await fetchAdminListings(me);
+      if (res.ok && res.data) setRows(res.data.listings);
+      else setError(res.message || MESSAGES.admin.badges.loadFailed);
+    } catch {
+      setError(MESSAGES.admin.badges.loadFailed);
+    } finally {
+      setLoading(false);
+    }
   }, [me]);
 
   React.useEffect(() => {
@@ -43,19 +48,29 @@ export const AdminBadgesPanel: React.FC = () => {
   const act = async (row: AdminListingRow, action: 'approve' | 'reject' | 'revoke' | 'feature' | 'unfeature') => {
     setBusyId(row.id + action);
     setFlash('');
-    let res;
-    if (action === 'feature' || action === 'unfeature') {
-      res = await toggleInstituteFeatured(row.id, action === 'feature', me);
-    } else {
-      const note =
-        action === 'reject'
-          ? MESSAGES.admin.badges.rejectDefaultNote
-          : action === 'revoke'
-            ? MESSAGES.admin.badges.revokeDefaultNote
-            : '';
-      res = await reviewAdminListing(row.id, action === 'approve', note, me, action === 'revoke');
+    let res: Awaited<ReturnType<typeof reviewAdminListing>>;
+    try {
+      if (action === 'feature' || action === 'unfeature') {
+        res = await toggleInstituteFeatured(row.id, action === 'feature', me);
+      } else {
+        const note =
+          action === 'reject'
+            ? MESSAGES.admin.badges.rejectDefaultNote
+            : action === 'revoke'
+              ? MESSAGES.admin.badges.revokeDefaultNote
+              : '';
+        res = await reviewAdminListing(row.id, action === 'approve', note, me, action === 'revoke');
+      }
+    } catch {
+      // Revoke stays "busy" for every other row while this one has already
+      // failed — say it failed instead of freezing the row.
+      setFlash(MESSAGES.admin.badges.actionFailed);
+      if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+      flashTimer.current = window.setTimeout(() => setFlash(''), 6000) as unknown as number;
+      return;
+    } finally {
+      setBusyId('');
     }
-    setBusyId('');
     if (res.ok) {
       setFlash(
         action === 'approve' ? MESSAGES.admin.badges.verifiedSuccess(row.name) :

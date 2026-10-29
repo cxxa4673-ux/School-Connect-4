@@ -109,7 +109,16 @@ const InstitutionTimetable: React.FC = () => {
     }
     setLoading(true);
     setError(null);
-    const result = await fetchTimetable(batchId, currentUser as unknown as Record<string, unknown>);
+    let result: Awaited<ReturnType<typeof fetchTimetable>>;
+    try {
+      result = await fetchTimetable(batchId, currentUser as unknown as Record<string, unknown>);
+    } catch {
+      // Otherwise the grid sat on its skeleton for the rest of the session.
+      setSlots([]);
+      setError('Timetable load nahi hua — server se connection nahi bana.');
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (!result.ok) {
       // A project that has not run the migration yet shows an empty grid with

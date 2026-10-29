@@ -77,14 +77,19 @@ export const PublicInstituteProfileView: React.FC = () => {
       setLoading(false);
       return;
     }
-    const res = await fetchPublicInstitutionDetail(id);
-    if (res.ok && res.data) {
-      setInst(res.data.institution);
-      setReviews(res.data.reviews);
-    } else {
-      setError(res.message || 'Profile load nahi hui.');
+    try {
+      const res = await fetchPublicInstitutionDetail(id);
+      if (res.ok && res.data) {
+        setInst(res.data.institution);
+        setReviews(res.data.reviews);
+      } else {
+        setError(res.message || 'Profile load nahi hui.');
+      }
+    } catch {
+      setError('Profile load nahi hui — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   React.useEffect(() => {

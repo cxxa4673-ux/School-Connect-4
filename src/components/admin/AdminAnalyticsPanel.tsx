@@ -57,10 +57,17 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchPlatformAnalytics(me);
-    if (res.ok && res.data) setData(res.data.analytics);
-    else setError(res.message || MESSAGES.admin.analytics.loadFailed);
-    setLoading(false);
+    try {
+      const res = await fetchPlatformAnalytics(me);
+      if (res.ok && res.data) setData(res.data.analytics);
+      else setError(res.message || MESSAGES.admin.analytics.loadFailed);
+    } catch {
+      // A rejected request must not leave the panel on its loading skeleton
+      // forever — that reads as "the platform has no data", not "the call died".
+      setError(MESSAGES.admin.analytics.loadFailed);
+    } finally {
+      setLoading(false);
+    }
   }, [me]);
 
   React.useEffect(() => {

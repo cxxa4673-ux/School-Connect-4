@@ -190,14 +190,20 @@ const AdminApprovalsPanel: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchAdminListings({ id: currentUser.id, email: currentUser.email, role: currentUser.role });
-    if (res.ok && res.data) {
-      setRows(res.data.listings);
-      setAdminConfigured(res.data.pendingConfigured);
-    } else {
-      setError(res.message || 'Queue load nahi hui.');
+    try {
+      const res = await fetchAdminListings({ id: currentUser.id, email: currentUser.email, role: currentUser.role });
+      if (res.ok && res.data) {
+        setRows(res.data.listings);
+        setAdminConfigured(res.data.pendingConfigured);
+      } else {
+        setError(res.message || 'Queue load nahi hui.');
+      }
+    } catch {
+      // Was an endless spinner with no rows and no reason.
+      setError('Queue load nahi hui — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [currentUser.id, currentUser.email, currentUser.role]);
 
   React.useEffect(() => {

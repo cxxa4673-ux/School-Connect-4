@@ -73,18 +73,26 @@ export const AdminNotificationsPanel: React.FC = () => {
     setLoading(true);
     setLoadError('');
     setHistoryMoreError('');
-    const result = await fetchAdminNotifications(profile, 0);
-    if (result.ok && result.data) {
-      setNotifications(result.data.notifications);
-      setHistoryOffset((Number.isFinite(result.data.offset) ? result.data.offset : 0) + result.data.notifications.length);
-      setHistoryHasMore(result.data.hasMore === true);
-      setHistoryTruncated(result.data.truncated === true);
-    } else {
-      setLoadError(displayError(result.message || '', 'Notification backend abhi ready nahi hai.'));
+    try {
+      const result = await fetchAdminNotifications(profile, 0);
+      if (result.ok && result.data) {
+        setNotifications(result.data.notifications);
+        setHistoryOffset((Number.isFinite(result.data.offset) ? result.data.offset : 0) + result.data.notifications.length);
+        setHistoryHasMore(result.data.hasMore === true);
+        setHistoryTruncated(result.data.truncated === true);
+      } else {
+        setLoadError(displayError(result.message || '', 'Notification backend abhi ready nahi hai.'));
+        setHistoryHasMore(false);
+        setHistoryTruncated(false);
+      }
+    } catch {
+      // Verified-or-nothing: a rejected call must say so, not spin.
+      setLoadError('Notification history load nahi hui — server ne jawab nahi diya.');
       setHistoryHasMore(false);
       setHistoryTruncated(false);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [profile]);
 
   const loadMore = async () => {

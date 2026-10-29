@@ -31,14 +31,19 @@ const InstitutionServerInbox: React.FC = () => {
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchIncomingJoinRequests({
-      id: currentUser.id,
-      email: currentUser.email,
-      role: currentUser.role,
-    });
-    if (res.ok && res.data) setRequests(res.data.requests);
-    else setError(res.message || 'Requests load nahi hui.');
-    setLoading(false);
+    try {
+      const res = await fetchIncomingJoinRequests({
+        id: currentUser.id,
+        email: currentUser.email,
+        role: currentUser.role,
+      });
+      if (res.ok && res.data) setRequests(res.data.requests);
+      else setError(res.message || 'Requests load nahi hui.');
+    } catch {
+      setError('Requests load nahi hui — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
+    }
   }, [currentUser.id, currentUser.email, currentUser.role]);
 
   useEffect(() => {

@@ -91,8 +91,15 @@ export const CbtMaterialPane: React.FC<MaterialPaneProps> = ({
   const pickFile = async (file: File | null | undefined) => {
     if (!file) return;
     setUploading(true);
-    const res = await uploadBookFile(file);
-    setUploading(false);
+    let res: Awaited<ReturnType<typeof uploadBookFile>>;
+    try {
+      res = await uploadBookFile(file);
+    } catch {
+      onFlash(`Upload fail hua: ${file.name}. File select karke dobara try karein.`);
+      return;
+    } finally {
+      setUploading(false);
+    }
     if (res.ok && res.url) {
       setUrl(res.url);
       setFileName(file.name);
