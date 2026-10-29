@@ -8773,7 +8773,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
 
-  const openChatWithTeacher = async (
+  const openChatWithTeacherUnsafe = async (
     subject: SubjectName,
     _teacherName?: string,
     doubtText?: string,
@@ -8841,6 +8841,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     }
     return { ok: true, message: exact ? 'opened' : `No ${subject} faculty chat — routed via “${chan.title}”.` };
+  };
+
+  /** Subject-doubt → teacher chat; never rejects (see openDirectChat). */
+  const openChatWithTeacher = async (
+    subject: SubjectName,
+    teacherName?: string,
+    doubtText?: string,
+    questionRef?: Question
+  ): Promise<{ ok: boolean; message: string }> => {
+    try {
+      return await openChatWithTeacherUnsafe(subject, teacherName, doubtText, questionRef);
+    } catch {
+      return {
+        ok: false,
+        message: 'Could not reach the chat service. Check your connection and try again.',
+      };
+    }
   };
 
   /**
@@ -8940,7 +8957,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return first;
   };
 
-  const openDirectChat = async (
+  /**
+   * The raw implementation. Called only through `openDirectChat` below, which
+   * converts a throw into a reportable failure: the peer lookup goes to the
+   * network in Supabase mode, and a rejected promise used to travel straight out
+   * of the click handler — every "Message" button that awaited this became a
+   * dead button on a flaky connection, with nothing on screen to explain it.
+   */
+  const openDirectChatUnsafe = async (
     peerSchoolConnectId: string,
     displayName?: string,
     seedText?: string
@@ -9139,6 +9163,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (peerUid) mirrorChatToLocalPeer(peerUid, newPeerChannel, initialMsg);
     reconcilePeerOnChannel(newPeerChannel, cleanId);
     return { ok: true, message: 'Chat with ' + peerName + ' opened.' };
+  };
+
+  /** Open-or-create a direct chat; never rejects. */
+  const openDirectChat = async (
+    peerSchoolConnectId: string,
+    displayName?: string,
+    seedText?: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    try {
+      return await openDirectChatUnsafe(peerSchoolConnectId, displayName, seedText);
+    } catch {
+      return {
+        ok: false,
+        message: 'Could not reach the chat service. Check your connection and try again.',
+      };
+    }
   };
 
   const openClassGroupChat = (subject: SubjectName = 'Physics') => {

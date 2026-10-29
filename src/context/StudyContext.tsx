@@ -1129,47 +1129,54 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           return { ok: false, message: 'Could not join the group. Check the code and your connection, then retry.' };
         }
       }
-      const me = { id: uid, name: currentUser.name || 'You', avatar: currentUser.avatar, role: currentUser.role };
-      const group = studyGroups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
-      if (group) {
-        if ((group.memberIds || []).includes(uid)) return { ok: false, message: 'You are already in this group.' };
-        const joined: StudyGroup = {
-          ...group,
-          memberIds: [...group.memberIds, uid],
-          members: [...(group.members || []), me],
-        };
-        setStudyGroups((prev) => prev.map((g) => (g.id === group.id ? joined : g)));
-        return { ok: true, message: `Joined “${group.name}”.` };
-      }
-      // ---- LOCAL-mode cross-bucket join (H11) ----
-      // The code may belong to another user's group on this same device —
-      // scan their buckets. Membership is written into the OWNER's bucket
-      // (or the owner never sees the new member) and a copy is kept locally.
-      const ownKey = `sc_${storageKey('studyGroups')}`;
-      for (const bucket of scanLocalGroupBuckets(ownKey)) {
-        const found = bucket.groups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
-        if (!found) continue;
-        if ((found.memberIds || []).includes(uid)) {
-          // On the roster but not in my list (I removed it locally before) —
-          // re-adopt it instead of erroring.
-          setStudyGroups((prev) => (prev.some((g) => g.id === found.id) ? prev : [found, ...prev]));
-          return { ok: true, message: `Rejoined “${found.name}”.` };
+      // Local-mode scans read other users' buckets off localStorage; a corrupt
+      // bucket used to throw straight out of the click handler, so Join looked
+      // like a dead button.
+      try {
+        const me = { id: uid, name: currentUser.name || 'You', avatar: currentUser.avatar, role: currentUser.role };
+        const group = studyGroups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
+        if (group) {
+          if ((group.memberIds || []).includes(uid)) return { ok: false, message: 'You are already in this group.' };
+          const joined: StudyGroup = {
+            ...group,
+            memberIds: [...group.memberIds, uid],
+            members: [...(group.members || []), me],
+          };
+          setStudyGroups((prev) => prev.map((g) => (g.id === group.id ? joined : g)));
+          return { ok: true, message: `Joined “${group.name}”.` };
         }
-        const joined: StudyGroup = {
-          ...found,
-          memberIds: [...found.memberIds, uid],
-          members: [...(found.members || []), me],
-        };
-        try {
-          const ownerGroups = readGroupBucket(bucket.key).map((g) => (g.id === found.id ? joined : g));
-          localStorage.setItem(bucket.key, JSON.stringify(ownerGroups));
-        } catch {
-          return { ok: false, message: 'Could not save the membership on this device. Try again.' };
+        // ---- LOCAL-mode cross-bucket join (H11) ----
+        // The code may belong to another user's group on this same device —
+        // scan their buckets. Membership is written into the OWNER's bucket
+        // (or the owner never sees the new member) and a copy is kept locally.
+        const ownKey = `sc_${storageKey('studyGroups')}`;
+        for (const bucket of scanLocalGroupBuckets(ownKey)) {
+          const found = bucket.groups.find((g) => (g.joinCode || '').toUpperCase() === wanted);
+          if (!found) continue;
+          if ((found.memberIds || []).includes(uid)) {
+            // On the roster but not in my list (I removed it locally before) —
+            // re-adopt it instead of erroring.
+            setStudyGroups((prev) => (prev.some((g) => g.id === found.id) ? prev : [found, ...prev]));
+            return { ok: true, message: `Rejoined “${found.name}”.` };
+          }
+          const joined: StudyGroup = {
+            ...found,
+            memberIds: [...found.memberIds, uid],
+            members: [...(found.members || []), me],
+          };
+          try {
+            const ownerGroups = readGroupBucket(bucket.key).map((g) => (g.id === found.id ? joined : g));
+            localStorage.setItem(bucket.key, JSON.stringify(ownerGroups));
+          } catch {
+            return { ok: false, message: 'Could not save the membership on this device. Try again.' };
+          }
+          setStudyGroups((prev) => [joined, ...prev]);
+          return { ok: true, message: `Joined “${found.name}”.` };
         }
-        setStudyGroups((prev) => [joined, ...prev]);
-        return { ok: true, message: `Joined “${found.name}”.` };
+        return { ok: false, message: 'No group with that code on this device. Codes are shown on the group card.' };
+      } catch {
+        return { ok: false, message: 'Could not read the saved groups on this device. Retry.' };
       }
-      return { ok: false, message: 'No group with that code on this device. Codes are shown on the group card.' };
     },
     [studyGroups, uid, currentUser, storageKey]
   );
