@@ -117,6 +117,12 @@ export interface AiKeyCheckResult {
   answer?: string;
   /** True when the answer matched the check question's expected value. */
   answeredCorrectly?: boolean;
+  /**
+   * Short, redacted technical cause (`fetch failed`, `ENOTFOUND`, `timeout 12000ms`).
+   * Shown as small print so a network problem can be told apart from a bad key
+   * instead of the student being told their key is wrong.
+   */
+  detail?: string;
 }
 
 interface CheckOptions {
@@ -124,6 +130,8 @@ interface CheckOptions {
   model?: string;
   /** Per-request timeout. A key check must never hang a save button. */
   timeoutMs?: number;
+  /** Wall-clock budget for the WHOLE check (all attempts). Defaults to 25s. */
+  totalBudgetMs?: number;
   /** Injectable for tests. */
   fetchImpl?: typeof fetch;
   /** Override the API root (tests). */
@@ -131,7 +139,9 @@ interface CheckOptions {
 }
 
 const DEFAULT_BASE = 'https://generativelanguage.googleapis.com/v1beta';
-const DEFAULT_TIMEOUT_MS = 12_000;
+const DEFAULT_TIMEOUT_MS = 15_000;
+/** Whole check must fit inside a serverless request; retries included. */
+const DEFAULT_TOTAL_BUDGET_MS = 25_000;
 
 /** Google's own wording → our verdict. Kept as data so it is reviewable. */
 function classify(status: number, apiStatus: string, apiMessage: string): AiKeyVerdict {
@@ -239,6 +249,9 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
   const base = (opts.baseUrl || DEFAULT_BASE).replace(/\/+$/, '');
   const doFetch = opts.fetchImpl || fetch;
   const timeoutMs = Math.max(2_000, Math.min(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS, 30_000));
+  // Retries must not push the request past the function's budget: every attempt
+  // gets `min(per-call timeout, what is left of the total)`.
+  const deadline = started + Math.max(timeoutMs, opts.totalBudgetMs ?? DEFAULT_TOTAL_BUDGET_MS);
 
   const fail = (verdict: AiKeyVerdict, extra: Partial<AiKeyCheckResult> = {}): AiKeyCheckResult => ({
     ok: false,
@@ -255,119 +268,258 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
 
   if (!looksLikeApiKey(clean)) return fail('shape');
 
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  const call = async (url: string, init?: RequestInit) => {
-    const res = await doFetch(url, {
-      ...init,
-      signal: controller.signal,
-      headers: {
-        'content-type': 'application/json',
-        // Out of the URL on purpose: query strings land in access logs.
-        'x-goog-api-key': clean,
-        ...(init?.headers || {}),
-      },
-    });
-    const text = await res.text();
-    let json: any = null;
-    try {
-      json = text ? JSON.parse(text) : null;
-    } catch {
-      json = null;
+  /** Fetch failure we could not turn into an HTTP status. */
+  class TransportError extends Error {
+    constructor(
+      message: string,
+      readonly timedOut: boolean,
+    ) {
+      super(message);
+      this.name = 'TransportError';
     }
-    return { status: res.status, json, text: redactApiKey(text, clean) };
+  }
+
+  /**
+   * One HTTP call with its OWN abort timer.
+   *
+   * The first version shared a single 12-second budget across both calls, so a
+   * slow cold start on the first request could abort the second one and the
+   * student was told "Google tak nahi pahunch paye" for a perfectly good key.
+   * Each call now gets a fresh deadline, and a transport hiccup is retried once
+   * before it is reported — a flaky hop is not evidence about the key.
+   */
+  const call = async (url: string, init?: RequestInit, retries = 1) => {
+    let lastError: TransportError | undefined;
+    for (let attempt = 0; attempt <= retries; attempt += 1) {
+      const remaining = deadline - Date.now();
+      if (remaining < 1_000) {
+        throw lastError || new TransportError('timeout: out of time budget', true);
+      }
+      const perCall = Math.min(timeoutMs, remaining);
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), perCall);
+      try {
+        const res = await doFetch(url, {
+          ...init,
+          signal: controller.signal,
+          headers: {
+            'content-type': 'application/json',
+            // Out of the URL on purpose: query strings land in access logs.
+            'x-goog-api-key': clean,
+            ...(init?.headers || {}),
+          },
+        });
+        const text = await res.text();
+        let json: any = null;
+        try {
+          json = text ? JSON.parse(text) : null;
+        } catch {
+          json = null;
+        }
+        return { status: res.status, json, text: redactApiKey(text, clean) };
+      } catch (err) {
+        const aborted =
+          (err as Error)?.name === 'AbortError' || (err as Error)?.name === 'TimeoutError';
+        const raw = String((err as Error)?.message || err || 'network error');
+        lastError = new TransportError(
+          redactApiKey(aborted ? `timeout ${perCall}ms` : raw, clean).slice(0, 160),
+          aborted,
+        );
+        // A timeout is retried too: the second attempt often lands on a warm
+        // connection. Only genuine "no" answers from Google are not retried.
+        if (attempt < retries) await new Promise((r) => setTimeout(r, 350));
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+    throw lastError as TransportError;
   };
 
-  try {
-    // 1. Is the key accepted at all?
-    const models = await call(`${base}/models?pageSize=50`);
-    if (models.status !== 200) {
-      const apiStatus = String(models.json?.error?.status || '');
-      const apiMessage = String(models.json?.error?.message || models.text || '');
-      const verdict = classify(models.status, apiStatus, apiMessage);
-      return fail(verdict, { status: models.status });
-    }
+  const describeTransport = (err: unknown): string => {
+    const e = err as TransportError;
+    const message = String(e?.message || 'network error');
+    const code = /ENOTFOUND|EAI_AGAIN/.test(message)
+      ? 'DNS'
+      : /ECONNRESET|ECONNREFUSED|socket hang up/i.test(message)
+        ? 'connection'
+        : /timeout/i.test(message)
+          ? 'timeout'
+          : /certificate|TLS/i.test(message)
+            ? 'TLS'
+            : 'network';
+    return `${code}: ${message}`.slice(0, 160);
+  };
 
-    const list: ModelsListEntry[] = Array.isArray(models.json?.models) ? models.json.models : [];
-    const preferred = String(opts.model || '').trim();
-    const configured = pickModel(list, preferred);
-    const fallbacks = list
-      .map((m) => String(m.name || '').replace(/^models\//, ''))
-      .filter((id) => id && id !== configured && !/embedding|aqa|imagen|veo|tts/i.test(id));
+  /** The answer text + verdict for one generation attempt. */
+  const ask = async (model: string) =>
+    call(`${base}/models/${encodeURIComponent(model)}:generateContent`, {
+      method: 'POST',
+      body: JSON.stringify({
+        contents: [{ role: 'user', parts: [{ text: KEY_CHECK_QUESTION }] }],
+        generationConfig: { temperature: 0, maxOutputTokens: 32 },
+      }),
+    });
 
-    // 2. Ask a question. A retired/unknown configured model is not the key's
-    //    fault, so try the configured one first and then the key's own catalogue
-    //    before blaming the key.
-    const candidates = configured ? [configured, ...fallbacks].slice(0, 4) : fallbacks.slice(0, 4);
-    if (!candidates.length) {
-      return fail('model', { status: 200 });
-    }
+  const configured = String(opts.model || '').trim();
+  /** Model ids to guess when the catalogue is unavailable. */
+  const WELL_KNOWN_MODELS = [configured, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'].filter(
+    Boolean,
+  ) as string[];
 
-    let model = '';
-    let lastStatus = 0;
-    let lastVerdict: AiKeyVerdict = 'model';
-    for (const candidate of candidates) {
-      const gen = await call(`${base}/models/${encodeURIComponent(candidate)}:generateContent`, {
-        method: 'POST',
-        body: JSON.stringify({
-          contents: [{ role: 'user', parts: [{ text: KEY_CHECK_QUESTION }] }],
-          generationConfig: { temperature: 0, maxOutputTokens: 32 },
-        }),
-      });
+  type PassKind = 'result' | 'model' | 'noreply' | 'transport';
+  interface Pass {
+    kind: PassKind;
+    result?: AiKeyCheckResult;
+    /** Kept so the final report can say WHY nothing answered. */
+    error?: unknown;
+  }
+
+  /**
+   * Ask the question of every model in `models`, in order.
+   *
+   * Returns as soon as there is a real verdict (a proof, a rejected key, a
+   * blocked project…). Model-level misses are collected so the caller can try
+   * another source of model ids; a transport failure is remembered too, because
+   * "we never reached Google" is a different statement from "the key is wrong".
+   */
+  const runModels = async (models: string[]): Promise<Pass> => {
+    let sawModelMiss = false;
+    let sawEmptyAnswer = false;
+    let transportError: unknown;
+
+    for (const model of models) {
+      let gen;
+      try {
+        gen = await ask(model);
+      } catch (err) {
+        transportError = err;
+        continue;
+      }
 
       if (gen.status !== 200) {
-        lastStatus = gen.status;
         const apiStatus = String(gen.json?.error?.status || '');
         const apiMessage = String(gen.json?.error?.message || gen.text || '');
-        lastVerdict = classify(gen.status, apiStatus, apiMessage);
-        // Only a MODEL problem is worth retrying on the next model. A dead key,
-        // a blocked project or an exhausted quota will fail identically, so it is
-        // reported straight away instead of burning three more calls.
-        if (lastVerdict !== 'model') return fail(lastVerdict, { status: gen.status, model: candidate });
-        continue;
+        const verdict = classify(gen.status, apiStatus, apiMessage);
+        if (verdict === 'model') {
+          sawModelMiss = true;
+          continue;
+        }
+        // A dead key, a blocked project or an exhausted quota fails everywhere,
+        // so it is reported immediately instead of burning more attempts.
+        return {
+          kind: 'result',
+          result: fail(verdict, { status: gen.status, model, detail: `${gen.status} ${apiStatus}`.trim() }),
+        };
       }
 
       const answer = readAnswer(gen.json).slice(0, 160);
       if (!answer) {
-        // Accepted, but nothing answered. That is not proof of a working key —
-        // exactly the assumption this check exists to avoid.
-        lastStatus = gen.status;
-        lastVerdict = 'noreply';
-        model = candidate;
+        // Accepted, but nothing answered — not proof of a working key.
+        sawEmptyAnswer = true;
         continue;
       }
 
       const answeredCorrectly = new RegExp(`\\b${KEY_CHECK_EXPECTED}\\b`).test(answer);
       const quoted = answer.length > 60 ? `${answer.slice(0, 57)}…` : answer;
       return {
-        ok: true,
-        verdict: 'valid',
-        provider: 'gemini',
-        model: candidate,
-        latencyMs: Date.now() - started,
-        fingerprint,
-        retryable: false,
-        answeredCorrectly,
-        question: KEY_CHECK_QUESTION,
-        answer: quoted,
-        // The student sees the actual exchange: proof, not a claim.
-        message: answeredCorrectly
-          ? `Key test pass ✓ — "${KEY_CHECK_QUESTION}" ka AI ne jawab diya: "${quoted}".`
-          : `Key test pass ✓ — AI ne jawab diya: "${quoted}". (Sahi jawab ${KEY_CHECK_EXPECTED} hota, par key kaam kar rahi hai.)`,
+        kind: 'result',
+        result: {
+          ok: true,
+          verdict: 'valid',
+          provider: 'gemini',
+          model,
+          latencyMs: Date.now() - started,
+          fingerprint,
+          retryable: false,
+          answeredCorrectly,
+          question: KEY_CHECK_QUESTION,
+          answer: quoted,
+          // The student sees the actual exchange: proof, not a claim.
+          message: answeredCorrectly
+            ? `Key test pass ✓ — "${KEY_CHECK_QUESTION}" ka AI ne jawab diya: "${quoted}".`
+            : `Key test pass ✓ — AI ne jawab diya: "${quoted}". (Sahi jawab ${KEY_CHECK_EXPECTED} hota, par key kaam kar rahi hai.)`,
+        },
       };
     }
 
-    return fail(lastVerdict, { status: lastStatus, model: model || undefined });
-  } catch (err) {
-    // The provider's wording stays in the log-only detail above; the student sees
-    // our own sentence (which never contains the key).
-    const detail = redactApiKey(String((err as Error)?.message || err || ''), clean).slice(0, 180);
-    const aborted = (err as Error)?.name === 'AbortError';
-    if (!aborted && detail) console.warn('[ai:key-check] network failure:', detail);
-    return fail('network');
-  } finally {
-    clearTimeout(timer);
+    if (transportError) return { kind: 'transport', error: transportError };
+    if (sawEmptyAnswer) return { kind: 'noreply' };
+    if (sawModelMiss) return { kind: 'model' };
+    return { kind: 'transport' };
+  };
+
+  /** Model ids this key can actually use (may fail: it is only a helper). */
+  const catalogueIds = async (exclude: string[]): Promise<{ ids: string[]; httpFailure?: AiKeyCheckResult }> => {
+    try {
+      const models = await call(`${base}/models?pageSize=50`);
+      if (models.status !== 200) {
+        const apiStatus = String(models.json?.error?.status || '');
+        const apiMessage = String(models.json?.error?.message || models.text || '');
+        return {
+          ids: [],
+          httpFailure: fail(classify(models.status, apiStatus, apiMessage), {
+            status: models.status,
+            detail: `${models.status} ${apiStatus}`.trim(),
+          }),
+        };
+      }
+      const list: ModelsListEntry[] = Array.isArray(models.json?.models) ? models.json.models : [];
+      return {
+        ids: list
+          .map((m) => String(m.name || '').replace(/^models\//, ''))
+          .filter((id) => id && !/embedding|aqa|imagen|veo|tts/i.test(id))
+          .filter((id) => !exclude.includes(id)),
+      };
+    } catch {
+      return { ids: [] };
+    }
+  };
+
+  // ── 1. Ask the question with the model this deployment would actually use.
+  //      This is the test; everything below only helps when that model id is
+  //      unknown, so a healthy deployment needs exactly one call.
+  const first = await runModels([configured].filter(Boolean) as string[]);
+  if (first.kind === 'result') return first.result as AiKeyCheckResult;
+
+  const tried = new Set<string>(configured ? [configured] : []);
+
+  // ── 2. The configured model id is unknown/empty: ask the key what it can run.
+  if (first.kind === 'model' || first.kind === 'noreply') {
+    const catalogue = await catalogueIds([...tried]);
+    if (catalogue.httpFailure) return catalogue.httpFailure;
+    const fromCatalogue = catalogue.ids.slice(0, 3);
+    if (fromCatalogue.length) {
+      fromCatalogue.forEach((id) => tried.add(id));
+      const viaCatalogue = await runModels(fromCatalogue);
+      if (viaCatalogue.kind === 'result') return viaCatalogue.result as AiKeyCheckResult;
+      if (viaCatalogue.kind === 'transport') {
+        return fail('network', { detail: describeTransport(viaCatalogue.error) });
+      }
+    }
   }
+
+  // ── 3. Still nothing conclusive: guess the app's own model names. A single
+  //      odd model id must never be reported as "your key does not work".
+  const guesses = WELL_KNOWN_MODELS.filter((id) => !tried.has(id)).slice(0, 2);
+  if (guesses.length) {
+    guesses.forEach((id) => tried.add(id));
+    const viaGuess = await runModels(guesses);
+    if (viaGuess.kind === 'result') return viaGuess.result as AiKeyCheckResult;
+    if (viaGuess.kind === 'transport') {
+      return fail('network', { detail: describeTransport(viaGuess.error) });
+    }
+    if (viaGuess.kind === 'noreply') return fail('noreply');
+    return fail('model', { status: 200 });
+  }
+
+  // ── 4. Nothing answered at all.
+  if (first.kind === 'transport') {
+    // We never got an HTTP answer from Google: that is plumbing, not a verdict
+    // about the key — and the message must not blame it.
+    return fail('network', { detail: describeTransport(first.error) });
+  }
+  if (first.kind === 'noreply') return fail('noreply');
+  return fail('model', { status: 200 });
 }
 
 export default checkGeminiKey;

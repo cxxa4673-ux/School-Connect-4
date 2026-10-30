@@ -127,8 +127,18 @@ export function describeAiKeySource(quota: AiKeyQuotaLike | null | undefined): A
  * claim a student could disprove by deleting the key in AI Studio.
  */
 export function describeSavedKeyStatus(
-  status?: { state: 'valid' | 'invalid'; model?: string; reason?: string } | null,
+  status?: { version?: 2; state: 'valid' | 'invalid'; checkedAt?: string; model?: string; reason?: string } | null,
 ): { tone: 'valid' | 'invalid' | 'unverified'; label: string; detail: string } | null {
+  // A proof from the first version of the check is not evidence: that gate
+  // rejected real keys over their prefix and could mark a key "rejected" after a
+  // network blip. Showing it as "not tested yet" is the honest reading.
+  if (status && status.version !== 2) {
+    return {
+      tone: 'unverified',
+      label: 'Key saved — not tested yet',
+      detail: 'Ek baar "Test key" dabayein: hum AI se ek sawal poochh kar dekhenge ki ye key sach me jawab deti hai.',
+    };
+  }
   if (!status) {
     return {
       tone: 'unverified',

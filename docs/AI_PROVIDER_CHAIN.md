@@ -154,11 +154,19 @@ paste key → POST /api/ai/key-check → verdict
   pehle `AIza` demand karne se asli key "ye key jaisi nahi dikhti" bol kar bina
   Google se poochhe reject ho rahi thi. Sirf itna dekha jata hai: khaali nahi,
   space/newline nahi, 20–300 characters.
-- Uske baad **asli test**: `GET /models` (key accept hui? kaunsa model chalta
-  hai?) aur phir ek asli sawal — *"What is 19 + 23? Reply with the number only."*
-  — `generateContent` se. `ok: true` (verdict `valid`) sirf tab milta hai jab AI
-  ne **jawab diya** ho, aur wahi jawab (`answer`) UI par proof ke roop me dikhta
-  hai. Khaali jawab accept nahi hota (`noreply`).
+- Uske baad **asli test = ek sawal**: *"What is 19 + 23? Reply with the number
+  only."* `generateContent` se, seedha. `ok: true` (verdict `valid`) sirf tab
+  milta hai jab AI ne **jawab diya** ho, aur wahi jawab (`answer`) UI par proof ke
+  roop me dikhta hai. Khaali jawab accept nahi hota (`noreply`).
+- `/models` ab **fallback** hai, pehli shart nahi (ye 2026-10-29 ki doosri
+  report thi: catalogue call khud fail ho jaye to key "Google tak nahi pahunch
+  paye" ban jati thi). Healthy key = **ek hi call**. Configured model id retired
+  ho (404) to catalogue se live model liya jata hai; catalogue bhi na chale to
+  app ke jaane-maane model naam try hote hain.
+- Har call ka apna timeout (15s) hai + ek retry + 25s ka overall budget, taaki
+  ek slow hop poore check ko na girade. Jo bhi technically fail hua wo response
+  ke `detail` field me aata hai (`DNS: ENOTFOUND`, `timeout: 15000ms`), UI me
+  chhote grey text me — isse "network ki dikkat" aur "galat key" alag dikhte hain.
 - Key `x-goog-api-key` header me jaati hai, URL me nahi (query strings access
   logs me pahunch jaati hain).
 - Verdicts: `valid` · `invalid` (key deleted/revoked/galat) · `blocked` (API
@@ -168,6 +176,16 @@ paste key → POST /api/ai/key-check → verdict
   try karna chahiye ya nahi.
 - Response me key kabhi nahi jaati — sirf `fingerprint` (`…abcd`) aur latency.
   Route par auth + 20/min AI limit + 30/hour key-check limit lagi hai.
+- **Sirf Google ka "na" hi rejection hai.** `network`, `quota` aur `noreply`
+  "abhi test nahi ho payi" hain — un par key ko `invalid` mark NAHI kiya jata,
+  stored proof clear hota hai (panel "not tested yet" dikhata hai) aur button
+  dobara dabane ko kehta hai. Pehle ek network blip header me "Key rejected"
+  likh deta tha jabki neeche "key galat nahi hai" — dono ek saath sach nahi ho
+  sakte the.
+- Purani (version-1) check ki likhi hui proof `version: 2` ke bina hoti hai, isliye
+  wo ignore hoti hai — kai users ke browser me "Key rejected — AIza se shuru…"
+  jaisa galat status pada hua tha. Naya proof hamesha `version: 2` ke saath
+  likha jata hai, aur quota engine sirf wahi rejection maanta hai.
 - `verifyAndSaveByokKey()` (client) sirf `valid` par save karta hai, aur proof
   ke saath: `byokKeyStatus = { state: 'valid', checkedAt, model, fingerprint }`.
   Galat key purani chal rahi key ko overwrite nahi karti. Khaali box = key

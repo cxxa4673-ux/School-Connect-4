@@ -511,7 +511,7 @@ export function saveUserByokGeminiKey(
   const next: UserSubscriptionState = {
     ...current,
     byokGeminiKey: clean || undefined,
-    byokKeyStatus: nextStatus,
+    byokKeyStatus: nextStatus ? { ...nextStatus, version: 2 } : undefined,
   };
   saveUserSubscription(next);
   // If the user changed or removed their key, remove the old key from the
@@ -547,7 +547,10 @@ export function setByokKeyStatus(
   const current = loadUserSubscription(userId);
   const next: UserSubscriptionState = {
     ...current,
-    byokKeyStatus: status || undefined,
+    // Every proof written from here on carries the current check version, so a
+    // proof produced by the old (prefix-based, false-negative-prone) gate is
+    // never mistaken for this one.
+    byokKeyStatus: status ? { ...status, version: 2 } : undefined,
   };
   return saveUserSubscription(next);
 }
@@ -928,7 +931,11 @@ export function checkAndConsumeAiQuota(
    * verdict are still tried once (and marked invalid when refused), but a key
    * already proven invalid falls through to community → campus → plan.
    */
-  const ownKeyRejected = sub.byokKeyStatus?.state === 'invalid';
+  // Only a rejection recorded by the current check counts. A `state: 'invalid'`
+  // with no `version` came from the first version of the gate, which could mark a
+  // key rejected because Google was momentarily unreachable — that must not
+  // permanently disable a working key (nor show it as "rejected").
+  const ownKeyRejected = sub.byokKeyStatus?.state === 'invalid' && sub.byokKeyStatus?.version === 2;
   const schoolKey = eff.license?.schoolByokGeminiKey?.trim();
 
   // ── Guard: Class 1-8 students cannot use their OWN BYOK key ──

@@ -249,3 +249,29 @@ describe('community keys are proven, never assumed', () => {
     expect(getCommunityKeyPool().some((e) => e.key === 'AIzaSyNeverContributed1234567890')).toBe(false);
   });
 });
+
+describe('legacy proofs (from the first key check) are not treated as verdicts', () => {
+  it('a stale "invalid" without a version does not permanently disable a working key', () => {
+    // Written by the old gate: rejected over the AIza prefix, or after a blip.
+    saveUserByokGeminiKey(student.id, KEY, false, 'a@b.c', student.standardClass, null);
+    const sub = loadUserSubscription(student.id);
+    window.localStorage.setItem(
+      `sc_user_subscription_v3_${student.id}`,
+      JSON.stringify({ ...sub, byokKeyStatus: { state: 'invalid', checkedAt: '2026-10-29T10:00:00Z', reason: 'AIza se shuru' } }),
+    );
+
+    const quota = checkAndConsumeAiQuota(student, 'aiTools', null, false);
+    expect(quota.byokSource).toBe('user'); // still tried; a real refusal will stamp it
+  });
+
+  it('a current-version rejection still removes the key as a source', () => {
+    saveUserByokGeminiKey(student.id, KEY, false, 'a@b.c', student.standardClass, {
+      version: 2,
+      state: 'invalid',
+      checkedAt: new Date().toISOString(),
+      reason: 'Google ne reject kiya',
+    } as any);
+    const quota = checkAndConsumeAiQuota(student, 'aiTools', null, false);
+    expect(quota.byokSource).not.toBe('user');
+  });
+});
