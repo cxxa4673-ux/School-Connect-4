@@ -163,8 +163,20 @@ paste key → POST /api/ai/key-check → verdict
   paye" ban jati thi). Healthy key = **ek hi call**. Configured model id retired
   ho (404) to catalogue se live model liya jata hai; catalogue bhi na chale to
   app ke jaane-maane model naam try hote hain.
+- **Thinking models ka jaal (2026-10-30):** deployment `gemini-3.7-flash` jaisa
+  "thinking" model use karta hai, jo sochne me hi poora output budget kha jata
+  hai — request 200 aati thi par `finishReason: MAX_TOKENS` ke saath **zero text**,
+  isliye ek valid key bhi "jawab nahi aaya" dikhti thi. Ab check `thinkingConfig.
+  thinkingBudget = 0` bhejta hai (model na maane to 400 par bina uske retry) aur
+  chhota budget aane par bada budget (512 → 2048 → 4096) try karta hai. Model ke
+  `thought: true` parts ko jawab nahi gina jata.
 - Har call ka apna timeout (15s) hai + ek retry + 25s ka overall budget, taaki
-  ek slow hop poore check ko na girade. Jo bhi technically fail hua wo response
+  ek slow hop poore check ko na girade. Credential `x-goog-api-key` header se
+  jati hai; agar Google us par 401/403 de to wahi call `?key=` se ek baar retry
+  hoti hai — key kis raaste gayi, usse verdict nahi badalna chahiye.
+- `GET /api/ai/status` me `lastKeyCheck` field hai (`verdict`, `status`, `model`,
+  `detail`, `answeredCorrectly`) — "key Google me chalti hai par site par nahi"
+  wala case server logs ke bina debug ho sake. Isme key kabhi nahi hoti. Jo bhi technically fail hua wo response
   ke `detail` field me aata hai (`DNS: ENOTFOUND`, `timeout: 15000ms`), UI me
   chhote grey text me — isse "network ki dikkat" aur "galat key" alag dikhte hain.
 - Key `x-goog-api-key` header me jaati hai, URL me nahi (query strings access

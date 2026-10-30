@@ -842,6 +842,25 @@ const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many insti
 // to Google on the CALLER's key (never the platform's), but the endpoint must
 // not become a free key-validity oracle, so it is capped per IP on top of the
 // AI-wide 20/minute limiter.
+/**
+ * Last BYOK key-check outcome, for diagnosis.
+ *
+ * `/api/ai/key-check` already returns the verdict to the caller, but when a
+ * student reports "my key is fine, the app says it is wrong" there was no way to
+ * see WHY without Vercel logs. This records the non-sensitive parts of the last
+ * check (verdict, HTTP status, model, redacted detail) and `/api/ai/status`
+ * publishes them. No key, no fingerprint, no body.
+ */
+let lastAiKeyCheck: {
+  at: string;
+  verdict: string;
+  status?: number;
+  model?: string;
+  latencyMs?: number;
+  detail?: string;
+  answeredCorrectly?: boolean;
+} | null = null;
+
 const aiKeyCheckLimiter = makeLimiter(
   'rl:aikey',
   60 * 60 * 1000,
@@ -2178,6 +2197,16 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
       preferredModel = undefined;
     }
     const result = await checkGeminiKey(raw, { model: preferredModel });
+    // Diagnosis only — never the key, never the raw body.
+    lastAiKeyCheck = {
+      at: new Date().toISOString(),
+      verdict: result.verdict,
+      status: result.status,
+      model: result.model,
+      latencyMs: result.latencyMs,
+      detail: result.detail,
+      answeredCorrectly: result.answeredCorrectly,
+    };
     return res.json(result);
   } catch (err: any) {
     console.warn('[ai:key-check] unexpected failure:', String(err?.message || err).slice(0, 200));
@@ -2195,7 +2224,13 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
 // wired up, which chain is configured, and which provider actually answered
 // last (rather than the fallback). No key value is ever included.
 app.get('/api/ai/status', (_req: Request, res: Response) => {
-  res.json(aiProviderStatus());
+  res.json({
+    ...aiProviderStatus(),
+    // Why the last pasted key was accepted or refused (`null` = never checked on
+    // this instance). Lets "my key works in Google but not here" be debugged
+    // without server logs — and contains no key material.
+    lastKeyCheck: lastAiKeyCheck,
+  });
 });
 
 // 6a-i. Google login doctor — GET /api/auth/google-check
