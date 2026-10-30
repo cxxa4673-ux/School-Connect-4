@@ -38,6 +38,10 @@
  * Anything else about the key is decided by Google, by asking it something.
  */
 
+import dns from 'node:dns';
+import https from 'node:https';
+import net from 'node:net';
+
 /**
  * Baseline sanity only — deliberately NOT tied to a prefix.
  *
@@ -134,14 +138,23 @@ interface CheckOptions {
   totalBudgetMs?: number;
   /** Injectable for tests. */
   fetchImpl?: typeof fetch;
+  /** Injectable IPv4-pinned https transport (tests). */
+  httpsImpl?: typeof nodeHttpsText;
+  /** Injectable reachability probe (tests). */
+  probeImpl?: () => Promise<string>;
   /** Override the API root (tests). */
   baseUrl?: string;
 }
 
 const DEFAULT_BASE = 'https://generativelanguage.googleapis.com/v1beta';
-const DEFAULT_TIMEOUT_MS = 15_000;
-/** Whole check must fit inside a serverless request; retries included. */
-const DEFAULT_TOTAL_BUDGET_MS = 25_000;
+const DEFAULT_TIMEOUT_MS = 12_000;
+/**
+ * Whole check must fit inside a serverless request; retries included.
+ * Production measurement (2026-10-30): a hung route used the entire 25s budget
+ * and the student waited half a minute for a "try again" sentence. 12s per
+ * attempt / 20s total answers the same questions and gives up sooner.
+ */
+const DEFAULT_TOTAL_BUDGET_MS = 20_000;
 
 /** Google's own wording → our verdict. Kept as data so it is reviewable. */
 function classify(status: number, apiStatus: string, apiMessage: string): AiKeyVerdict {
@@ -233,6 +246,131 @@ function finishReasonOf(json: any): string {
   return String(json?.candidates?.[0]?.finishReason || json?.promptFeedback?.blockReason || '').trim();
 }
 
+/** A raw HTTP exchange, independent of `fetch`. */
+interface RawHttp {
+  status: number;
+  text: string;
+}
+
+/**
+ * One request over `node:https`, optionally pinned to an IP family.
+ *
+ * This exists because `fetch` cannot choose a family. On a host that publishes
+ * AAAA records but has no working IPv6 route, the connection does not fail — it
+ * HANGS until the timeout. That looks exactly like "Google tak nahi pahunch
+ * paye" for a key that answers instantly in AI Studio, which is the report this
+ * was written for (2026-10-30): the server sent two attempts, both sat until the
+ * budget was gone, and the student was told their (working) key could not be
+ * tested. Pinning IPv4 gives the request a path that actually exists.
+ */
+export function nodeHttpsText(
+  url: string,
+  opts: {
+    method?: string;
+    headers?: Record<string, string>;
+    body?: string;
+    timeoutMs: number;
+    family?: 4 | 6;
+  },
+): Promise<RawHttp> {
+  return new Promise((resolve, reject) => {
+    let target: URL;
+    try {
+      target = new URL(url);
+    } catch (err) {
+      reject(err);
+      return;
+    }
+
+    let settled = false;
+    const finish = (fn: () => void) => {
+      if (settled) return;
+      settled = true;
+      fn();
+    };
+
+    const req = https.request(
+      {
+        protocol: target.protocol,
+        hostname: target.hostname,
+        port: target.port || 443,
+        path: `${target.pathname}${target.search}`,
+        method: opts.method || 'GET',
+        headers: opts.headers,
+        ...(opts.family ? { family: opts.family } : {}),
+      },
+      (res) => {
+        const chunks: Buffer[] = [];
+        res.on('data', (chunk) => chunks.push(Buffer.from(chunk)));
+        res.on('end', () =>
+          finish(() =>
+            resolve({ status: res.statusCode || 0, text: Buffer.concat(chunks).toString('utf8') }),
+          ),
+        );
+        res.on('error', (err) => finish(() => reject(err)));
+      },
+    );
+
+    req.setTimeout(Math.max(1_000, opts.timeoutMs), () => {
+      req.destroy(new Error(`timeout ${Math.max(1_000, opts.timeoutMs)}ms`));
+    });
+    req.on('error', (err) => finish(() => reject(err)));
+    if (opts.body) req.write(opts.body);
+    req.end();
+  });
+}
+
+/** TCP reachability for one address, so a hang can be attributed to v4 or v6. */
+function tcpProbe(host: string, port: number, capMs: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = net.connect({ host, port });
+    let settled = false;
+    const done = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      socket.removeAllListeners();
+      socket.destroy();
+      resolve(ok);
+    };
+    socket.setTimeout(capMs, () => done(false));
+    socket.once('connect', () => done(true));
+    socket.once('error', () => done(false));
+  });
+}
+
+/**
+ * `dns 2x4/2x6 tcp4 ok 41ms tcp6 no 3500ms` — why the connection went nowhere.
+ *
+ * Deliberately key-free and short: it is shown as small print and published on
+ * `/api/ai/status` so "works in AI Studio, not on the site" can be diagnosed
+ * without reading server logs.
+ */
+export async function transportProfile(host: string, capMs = 3_500): Promise<string> {
+  const parts: string[] = [];
+  let addrs: Array<{ address: string; family: number }> = [];
+  try {
+    addrs = (await dns.promises.lookup(host, { all: true, verbatim: true })) as Array<{
+      address: string;
+      family: number;
+    }>;
+    const v4 = addrs.filter((a) => a.family === 4).length;
+    const v6 = addrs.filter((a) => a.family === 6).length;
+    parts.push(`dns ${v4}x4/${v6}x6`);
+  } catch (err) {
+    parts.push(`dns ${(err as NodeJS.ErrnoException)?.code || 'fail'}`);
+    return parts.join(' ');
+  }
+
+  for (const family of [4, 6] as const) {
+    const address = addrs.find((a) => a.family === family)?.address;
+    if (!address) continue;
+    const startedAt = Date.now();
+    const reached = await tcpProbe(address, 443, capMs);
+    parts.push(`tcp${family} ${reached ? 'ok' : 'no'} ${Date.now() - startedAt}ms`);
+  }
+  return parts.join(' ');
+}
+
 /**
  * Live-check a key by ASKING THE AI A QUESTION.
  *
@@ -256,6 +394,14 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
   const fingerprint = keyFingerprint(clean);
   const base = (opts.baseUrl || DEFAULT_BASE).replace(/\/+$/, '');
   const doFetch = opts.fetchImpl || fetch;
+  // Tests inject `fetchImpl` and must stay offline, so the real transports and
+  // the live DNS/TCP probe are only installed when nothing was injected.
+  const httpsImpl = opts.httpsImpl || (opts.fetchImpl ? undefined : nodeHttpsText);
+  const probeImpl =
+    opts.probeImpl ||
+    (opts.fetchImpl ? undefined : () => transportProfile(new URL(base).hostname));
+  /** Whether the IPv4-pinned second transport already ran for this call. */
+  let usedHttpsFallback = false;
   const timeoutMs = Math.max(2_000, Math.min(opts.timeoutMs ?? DEFAULT_TIMEOUT_MS, 30_000));
   // Retries must not push the request past the function's budget: every attempt
   // gets `min(per-call timeout, what is left of the total)`.
@@ -370,6 +516,44 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
           redactApiKey(aborted ? `timeout ${perCall}ms` : raw, clean).slice(0, 160),
           aborted,
         );
+
+        // Second transport, tried once per call: the SAME request over
+        // `node:https` pinned to IPv4. `fetch` cannot pick a family, so a host
+        // whose IPv6 route is blackholed hangs instead of erroring — the exact
+        // shape of "Google tak nahi pahunch paye" for a key that answers in AI
+        // Studio. Running out of time budget also lands here: the budget only
+        // ends when the attempts did.
+        const leftForFallback = deadline - Date.now();
+        if (httpsImpl && !usedHttpsFallback && leftForFallback > 1_000) {
+          usedHttpsFallback = true;
+          try {
+            const raw2 = await httpsImpl(url, {
+              method: (init as RequestInit | undefined)?.method,
+              headers: {
+                'content-type': 'application/json',
+                'x-goog-api-key': clean,
+                ...(((init as RequestInit | undefined)?.headers as Record<string, string>) || {}),
+              },
+              body: typeof init?.body === 'string' ? init.body : undefined,
+              timeoutMs: Math.min(timeoutMs, leftForFallback),
+              family: 4,
+            });
+            const text2 = raw2.text;
+            let json2: any = null;
+            try {
+              json2 = text2 ? JSON.parse(text2) : null;
+            } catch {
+              json2 = null;
+            }
+            return { status: raw2.status, json: json2, text: redactApiKey(text2, clean) };
+          } catch (fallbackErr) {
+            lastError = new TransportError(
+              redactApiKey(String((fallbackErr as Error)?.message || 'network error'), clean).slice(0, 160),
+              true,
+            );
+          }
+        }
+
         // A timeout is retried too: the second attempt often lands on a warm
         // connection. Only genuine "no" answers from Google are not retried.
         if (attempt < retries) await new Promise((r) => setTimeout(r, 350));
@@ -392,7 +576,25 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
           : /certificate|TLS/i.test(message)
             ? 'TLS'
             : 'network';
-    return `${code}: ${message}`.slice(0, 160);
+    // Our own budget message already reads like `timeout: out of time budget`;
+    // prefixing it again produced `timeout: timeout: out of time budget` in the
+    // production status payload.
+    const labelled = new RegExp(`^${code}:`, 'i').test(message);
+    return (labelled ? message : `${code}: ${message}`).slice(0, 160);
+  };
+
+  /**
+   * The `network` verdict, with the reachability picture attached.
+   *
+   * "Google tak nahi pahunch paye" on its own is unactionable — it was printed for
+   * a key that worked. The profile says whether DNS resolved, and whether IPv4 or
+   * IPv6 could open a socket, which is the difference between "our network cannot
+   * reach Google" and "Google is slow right now".
+   */
+  const networkFail = async (transportDetail: string): Promise<AiKeyCheckResult> => {
+    const profile = probeImpl ? await probeImpl().catch(() => '') : '';
+    const detail = (profile ? `${transportDetail} · ${profile}` : transportDetail).slice(0, 240);
+    return fail('network', { detail });
   };
 
   /** One generation request with a given output budget / thinking setting. */
@@ -577,7 +779,7 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
       const viaCatalogue = await runModels(fromCatalogue);
       if (viaCatalogue.kind === 'result') return viaCatalogue.result as AiKeyCheckResult;
       if (viaCatalogue.kind === 'transport') {
-        return fail('network', { detail: describeTransport(viaCatalogue.error) });
+        return networkFail(describeTransport(viaCatalogue.error));
       }
     }
   }
@@ -590,7 +792,7 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     const viaGuess = await runModels(guesses);
     if (viaGuess.kind === 'result') return viaGuess.result as AiKeyCheckResult;
     if (viaGuess.kind === 'transport') {
-      return fail('network', { detail: describeTransport(viaGuess.error) });
+      return networkFail(describeTransport(viaGuess.error));
     }
     if (viaGuess.kind === 'empty') return fail('noreply', { detail: viaGuess.reason });
     return fail('model', { status: 200 });
@@ -600,7 +802,7 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
   if (first.kind === 'transport') {
     // We never got an HTTP answer from Google: that is plumbing, not a verdict
     // about the key — and the message must not blame it.
-    return fail('network', { detail: describeTransport(first.error) });
+    return networkFail(describeTransport(first.error));
   }
   if (first.kind === 'empty') return fail('noreply', { detail: first.reason });
   return fail('model', { status: 200, detail: first.reason || undefined });

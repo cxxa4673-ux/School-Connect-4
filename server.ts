@@ -20,6 +20,7 @@ import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type Inst
 import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
+import dns from 'node:dns';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -82,6 +83,7 @@ import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { resolveRequestOrigin } from './src/server/requestOrigin';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
+import { probeOutbound } from './src/server/netProbe';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { registerDemoSchool, createDemoLensMiddleware, removeDemoDataset } from './src/server/demoSchool';
@@ -189,6 +191,25 @@ if (SENTRY_DSN) {
     tracesSampleRate: 0.2,
     environment: process.env.NODE_ENV || 'development',
   });
+}
+
+/**
+ * Prefer IPv4 for outbound DNS, process-wide.
+ *
+ * Bug (2026-10-30): `POST /api/ai/key-check` spent its whole budget without
+ * getting an answer from Google and told the student "Google tak nahi pahunch
+ * paye" — for a key that answered instantly in AI Studio. Both attempt sockets
+ * hung instead of failing, which is what an unroutable IPv6 path to a host that
+ * publishes AAAA records looks like: no error, just silence until the timeout.
+ * Node's Happy-Eyeballs only helps when a connection *fails*; a blackholed
+ * route never fails. Resolving A first gives every outbound call (Gemini chat,
+ * BYOK key check, Supabase, SMS) a path that actually exists, and dual-stack
+ * hosts still work — the AAAA record is simply tried second.
+ */
+try {
+  dns.setDefaultResultOrder('ipv4first');
+} catch {
+  // Older runtimes without the switch keep their default order.
 }
 
 const app = express();
@@ -2223,6 +2244,25 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
 // 6a. AI status — lets the client / Settings verify that a real API key is
 // wired up, which chain is configured, and which provider actually answered
 // last (rather than the fallback). No key value is ever included.
+// Reachability probe: "can this deployment reach Google at all?" Public on
+// purpose (it is what a student is told to open when the key check says
+// "Google tak nahi pahunch paye"), read-only, fixed hosts, no keys, no DB.
+// Rate-limited because each run opens sockets.
+const netProbeLimiter = makeLimiter('rl:ai-net-probe', 60 * 1000, 6, 'Too many probes. Please wait a minute and retry.');
+
+app.get('/api/ai/net-probe', netProbeLimiter, async (_req: Request, res: Response) => {
+  try {
+    res.json(await probeOutbound());
+  } catch (err) {
+    res.status(200).json({
+      ok: false,
+      node: process.version,
+      hosts: {},
+      detail: String((err as Error)?.message || err).slice(0, 160),
+    });
+  }
+});
+
 app.get('/api/ai/status', (_req: Request, res: Response) => {
   res.json({
     ...aiProviderStatus(),

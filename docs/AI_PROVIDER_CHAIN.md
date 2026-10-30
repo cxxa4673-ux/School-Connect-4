@@ -174,6 +174,20 @@ paste key → POST /api/ai/key-check → verdict
   ek slow hop poore check ko na girade. Credential `x-goog-api-key` header se
   jati hai; agar Google us par 401/403 de to wahi call `?key=` se ek baar retry
   hoti hai — key kis raaste gayi, usse verdict nahi badalna chahiye.
+- **Reachability, not guesswork (2026-10-30, doosri report):** production ne
+  `verdict: network`, `detail: timeout: timeout: out of time budget`, `25s`
+  diya — yaani dono attempts bina koi error ke latak gaye. Ye ek unroutable IPv6
+  path ka shape hai (Happy Eyeballs sirf *fail* hone par bachata hai, blackhole
+  par nahi). Isliye ab: (a) `server.ts` boot par `dns.setDefaultResultOrder('ipv4first')`,
+  (b) key check ek baar wahi request `node:https` se **IPv4 pin** karke bhejta hai,
+  (c) har attempt 12s / total 20s (pehle 15s/25s).
+- **`GET /api/ai/net-probe`** — bina key: DNS (kitne A/AAAA), TCP 443 per family
+  (v4/v6) aur ek key-less `GET /v1beta/models` (Google ka 403 bhi proof hai ki
+  TLS+HTTP chal rahe hain), saath me `api.groq.com` control. Yahi endpoint batata
+  hai "server Google tak pahunch sakta hai ya nahi" — student ko bhi yahi kholne
+  ko kaha ja sakta hai.
+- `detail` ab `timeout: timeout:` double-label nahi karta, aur network verdict me
+  reachability profile add hoti hai (`DNS: … · dns 2x4/2x6 tcp4 no 3500ms`).
 - `GET /api/ai/status` me `lastKeyCheck` field hai (`verdict`, `status`, `model`,
   `detail`, `answeredCorrectly`) — "key Google me chalti hai par site par nahi"
   wala case server logs ke bina debug ho sake. Isme key kabhi nahi hoti. Jo bhi technically fail hua wo response
