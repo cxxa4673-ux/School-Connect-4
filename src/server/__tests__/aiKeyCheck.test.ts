@@ -184,7 +184,7 @@ describe('checkGeminiKey — a key is valid ONLY after a real generation', () =>
     expect(result.ok).toBe(false);
     expect(result.verdict).toBe('noreply');
     expect(result.retryable).toBe(true);
-    expect(result.message).toMatch(/jawab nahi diya/i);
+    expect(result.message).toMatch(/khaali jawab|jawab nahi diya/i);
   });
 
   it('accepts an answer that is right in words, and says so honestly', async () => {
@@ -436,5 +436,102 @@ describe('the question is the test — nothing else is on the critical path', ()
     const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
     expect(result.verdict).toBe('invalid');
     expect(urls).toHaveLength(1);
+  });
+});
+
+describe('thinking models must not make a valid key look dead', () => {
+  /**
+   * The production failure (2026-10-30): the deployment answers with
+   * `gemini-3.7-flash`, a THINKING model. The check asked its question with
+   * `maxOutputTokens: 32`, the model spent the whole budget thinking and returned
+   * `finishReason: MAX_TOKENS` with zero text — so a key Google had just accepted
+   * came back as "no answer". Verified against Google: the same key listed models
+   * and `gemini-3.7-flash` fine; only the answer was missing.
+   */
+  const thinkingModel = (opts: { honourThinkingConfig: boolean }): typeof fetch =>
+    (async (url: any, init: any = {}) => {
+      const body = JSON.parse(String(init.body || '{}'));
+      const cfg = body.generationConfig || {};
+      if (cfg.thinkingConfig && !opts.honourThinkingConfig) {
+        return new Response(
+          JSON.stringify({ error: { code: 400, status: 'INVALID_ARGUMENT', message: 'Unknown name "thinkingConfig"' } }),
+          { status: 400 },
+        );
+      }
+      const thinkingBudget = cfg.thinkingConfig ? 0 : Number(cfg.maxOutputTokens || 0);
+      // A thinking model with a small budget writes its reasoning and stops.
+      if (thinkingBudget < 200) {
+        return new Response(
+          JSON.stringify({
+            candidates: [
+              {
+                finishReason: 'MAX_TOKENS',
+                content: { parts: [{ text: 'Let me think about 19 + 23. Nineteen plus twenty', thought: true }] },
+              },
+            ],
+          }),
+          { status: 200 },
+        );
+      }
+      return new Response(
+        JSON.stringify({ candidates: [{ finishReason: 'STOP', content: { parts: [{ text: '42' }] } }] }),
+        { status: 200 },
+      );
+    }) as unknown as typeof fetch;
+
+  it('turns thinking off, so the question gets a real answer', async () => {
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl: thinkingModel({ honourThinkingConfig: true }) });
+    expect(result.ok).toBe(true);
+    expect(result.answer).toBe('42');
+    expect(result.answeredCorrectly).toBe(true);
+  });
+
+  it('retries without thinkingConfig when the model rejects it', async () => {
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl: thinkingModel({ honourThinkingConfig: false }) });
+    expect(result.ok).toBe(true);
+    expect(result.answer).toBe('42');
+  });
+
+  it('never counts the model\'s private reasoning as an answer', async () => {
+    // Only thought parts came back → that is NOT proof the key can answer.
+    const fetchImpl = (async () =>
+      new Response(
+        JSON.stringify({
+          candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [{ text: 'thinking…', thought: true }] } }],
+        }),
+        { status: 200 },
+      )) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl,
+      totalBudgetMs: 6_000,
+    });
+    expect(result.ok).toBe(false);
+    expect(['noreply', 'model']).toContain(result.verdict);
+    expect(result.detail).toMatch(/MAX_TOKENS|NOT_FOUND|model/i);
+  });
+});
+
+describe('credential transport must never decide the verdict', () => {
+  it('retries with ?key= when header auth is refused for credential reasons', async () => {
+    const urls: string[] = [];
+    const fetchImpl = (async (url: any, init: any = {}) => {
+      const href = String(url);
+      urls.push(href);
+      const hasQueryKey = /[?&]key=/.test(href);
+      const hasHeader = Boolean(init.headers?.['x-goog-api-key']);
+      if (hasHeader && !hasQueryKey) {
+        return new Response(
+          JSON.stringify({ error: { code: 401, status: 'UNAUTHENTICATED', message: 'API key not valid' } }),
+          { status: 401 },
+        );
+      }
+      return new Response(JSON.stringify(okGenerate.body), { status: 200 });
+    }) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
+    expect(result.ok).toBe(true);
+    expect(result.answer).toBe('42');
   });
 });

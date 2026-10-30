@@ -178,7 +178,7 @@ function messageFor(verdict: AiKeyVerdict, status: number | undefined): string {
     case 'network':
       return `Google tak nahi pahunch paye${status ? ` (HTTP ${status})` : ''}. Key galat nahi hai — thodi der baad test karein.`;
     case 'noreply':
-      return 'Key ne request accept ki par AI ne koi jawab nahi diya — isliye abhi activate nahi kar rahe. Dobara "Test key" dabayein.';
+      return 'Google ne request accept ki par AI ne is baar khaali jawab diya (thinking/limit ki wajah se) — isliye abhi activate nahi kar rahe. Dobara "Test key" dabayein.';
     case 'valid':
       return 'Key test pass — AI ne sawal ka asli jawab diya.';
   }
@@ -218,11 +218,19 @@ function readAnswer(json: any): string {
   const parts = json?.candidates?.[0]?.content?.parts;
   if (!Array.isArray(parts)) return '';
   return parts
+    // Thinking models put their reasoning in parts flagged `thought: true`.
+    // Reading those would "prove" the key with the model talking to itself.
+    .filter((part: any) => part?.thought !== true)
     .map((part: any) => (typeof part?.text === 'string' ? part.text : ''))
     .filter(Boolean)
     .join(' ')
     .replace(/\s+/g, ' ')
     .trim();
+}
+
+/** Why a 200 response carried no text (MAX_TOKENS, SAFETY, RECITATION…). */
+function finishReasonOf(json: any): string {
+  return String(json?.candidates?.[0]?.finishReason || json?.promptFeedback?.blockReason || '').trim();
 }
 
 /**
@@ -288,6 +296,18 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
    * Each call now gets a fresh deadline, and a transport hiccup is retried once
    * before it is reported — a flaky hop is not evidence about the key.
    */
+  /**
+   * Send a request, with a defensive fallback for credentials.
+   *
+   * The normal path puts the key in `x-goog-api-key` (never in the URL, so it
+   * cannot reach an access log). If Google ever answers 401/403 with a
+   * key/credential complaint for a HEADER-authenticated call, the same request is
+   * retried once with `?key=` — a working key must never be reported as wrong
+   * because of how the credential travelled.
+   */
+  const withQueryKey = (url: string) =>
+    `${url}${url.includes('?') ? '&' : '?'}key=${encodeURIComponent(clean)}`;
+
   const call = async (url: string, init?: RequestInit, retries = 1) => {
     let lastError: TransportError | undefined;
     for (let attempt = 0; attempt <= retries; attempt += 1) {
@@ -316,6 +336,31 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
         } catch {
           json = null;
         }
+
+        // Header auth refused for credential reasons → try the documented
+        // `?key=` form once before drawing any conclusion about the key.
+        const apiMessage = String(json?.error?.message || '');
+        const credentialComplaint =
+          (res.status === 401 || res.status === 403) &&
+          /api key|api_key|credential|unauthenticated|missing/i.test(`${apiMessage} ${json?.error?.status || ''}`);
+        if (credentialComplaint && !url.includes('key=')) {
+          const retryRes = await doFetch(withQueryKey(url), {
+            ...init,
+            signal: controller.signal,
+            headers: { 'content-type': 'application/json', ...(init?.headers || {}) },
+          });
+          const retryText = await retryRes.text();
+          let retryJson: any = null;
+          try {
+            retryJson = retryText ? JSON.parse(retryText) : null;
+          } catch {
+            retryJson = null;
+          }
+          if (retryRes.status === 200) {
+            return { status: retryRes.status, json: retryJson, text: redactApiKey(retryText, clean) };
+          }
+        }
+
         return { status: res.status, json, text: redactApiKey(text, clean) };
       } catch (err) {
         const aborted =
@@ -350,15 +395,49 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     return `${code}: ${message}`.slice(0, 160);
   };
 
-  /** The answer text + verdict for one generation attempt. */
-  const ask = async (model: string) =>
+  /** One generation request with a given output budget / thinking setting. */
+  const generate = (model: string, budget: number, thinkingOff: boolean) =>
     call(`${base}/models/${encodeURIComponent(model)}:generateContent`, {
       method: 'POST',
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: KEY_CHECK_QUESTION }] }],
-        generationConfig: { temperature: 0, maxOutputTokens: 32 },
+        generationConfig: {
+          temperature: 0,
+          maxOutputTokens: budget,
+          // Thinking models (every `gemini-3.x` / `2.5` "thinking" model) spend
+          // the OUTPUT budget on internal reasoning. With a small budget they
+          // answer with zero text and `finishReason: MAX_TOKENS` — which made a
+          // perfectly good key look dead ("Google ne accept kiya par jawab nahi
+          // aaya"). Turning thinking off, and keeping a real budget anyway, is
+          // what makes the question answerable.
+          ...(thinkingOff ? { thinkingConfig: { thinkingBudget: 0 } } : {}),
+        },
       }),
     });
+
+  /**
+   * Ask the question, avoiding the two ways a valid key looks silent:
+   *   - `thinkingConfig` unsupported by an older model → 400, retried without it;
+   *   - thinking ate the whole budget → empty text, retried with a bigger budget.
+   */
+  const ask = async (model: string) => {
+    let gen = await generate(model, 512, true);
+
+    if (gen.status === 400) {
+      const blob = `${gen.json?.error?.message || gen.text || ''}`.toLowerCase();
+      const thinkingRejected =
+        blob.includes('thinking') || blob.includes('unknown name') || blob.includes('invalid json payload');
+      if (thinkingRejected) gen = await generate(model, 2048, false);
+    }
+
+    if (gen.status === 200 && !readAnswer(gen.json)) {
+      const reason = finishReasonOf(gen.json);
+      // MAX_TOKENS means "it was still writing/thinking" — give it room once.
+      if (reason === 'MAX_TOKENS' || !reason) gen = await generate(model, 4096, false);
+    }
+
+    return gen;
+  };
 
   const configured = String(opts.model || '').trim();
   /** Model ids to guess when the catalogue is unavailable. */
@@ -366,12 +445,14 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     Boolean,
   ) as string[];
 
-  type PassKind = 'result' | 'model' | 'noreply' | 'transport';
+  type PassKind = 'result' | 'model' | 'empty' | 'transport';
   interface Pass {
     kind: PassKind;
     result?: AiKeyCheckResult;
     /** Kept so the final report can say WHY nothing answered. */
     error?: unknown;
+    /** `MAX_TOKENS` / `SAFETY` … when the request was accepted but silent. */
+    reason?: string;
   }
 
   /**
@@ -386,6 +467,7 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     let sawModelMiss = false;
     let sawEmptyAnswer = false;
     let transportError: unknown;
+    let emptyReason = '';
 
     for (const model of models) {
       let gen;
@@ -416,6 +498,8 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
       if (!answer) {
         // Accepted, but nothing answered — not proof of a working key.
         sawEmptyAnswer = true;
+        const why = finishReasonOf(gen.json) || 'no text';
+        emptyReason = `${model}: ${why}`;
         continue;
       }
 
@@ -443,8 +527,8 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     }
 
     if (transportError) return { kind: 'transport', error: transportError };
-    if (sawEmptyAnswer) return { kind: 'noreply' };
-    if (sawModelMiss) return { kind: 'model' };
+    if (sawEmptyAnswer) return { kind: 'empty', reason: emptyReason };
+    if (sawModelMiss) return { kind: 'model', reason: emptyReason };
     return { kind: 'transport' };
   };
 
@@ -484,7 +568,7 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
   const tried = new Set<string>(configured ? [configured] : []);
 
   // ── 2. The configured model id is unknown/empty: ask the key what it can run.
-  if (first.kind === 'model' || first.kind === 'noreply') {
+  if (first.kind === 'model' || first.kind === 'empty') {
     const catalogue = await catalogueIds([...tried]);
     if (catalogue.httpFailure) return catalogue.httpFailure;
     const fromCatalogue = catalogue.ids.slice(0, 3);
@@ -508,7 +592,7 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     if (viaGuess.kind === 'transport') {
       return fail('network', { detail: describeTransport(viaGuess.error) });
     }
-    if (viaGuess.kind === 'noreply') return fail('noreply');
+    if (viaGuess.kind === 'empty') return fail('noreply', { detail: viaGuess.reason });
     return fail('model', { status: 200 });
   }
 
@@ -518,8 +602,8 @@ export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Prom
     // about the key — and the message must not blame it.
     return fail('network', { detail: describeTransport(first.error) });
   }
-  if (first.kind === 'noreply') return fail('noreply');
-  return fail('model', { status: 200 });
+  if (first.kind === 'empty') return fail('noreply', { detail: first.reason });
+  return fail('model', { status: 200, detail: first.reason || undefined });
 }
 
 export default checkGeminiKey;
