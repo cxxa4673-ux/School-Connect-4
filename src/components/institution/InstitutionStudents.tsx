@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { Search, UserPlus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -54,6 +55,8 @@ const InstitutionStudents: React.FC<{
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [page, setPage] = useState(1);
   const [enrolOpen, setEnrolOpen] = useState(false);
+  // Escape closes the enrol sheet.
+  useEscapeClose(enrolOpen, () => setEnrolOpen(false));
   const [enrolId, setEnrolId] = useState('');
   const [enrolBatch, setEnrolBatch] = useState(() => initialBatchId || String(batches[0]?.id || ''));
   const [enrolBusy, setEnrolBusy] = useState(false);

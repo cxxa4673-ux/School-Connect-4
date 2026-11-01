@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { CalendarDays, Pencil, Trash2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyRosterWithOwner } from '../../lib/faculty';
@@ -98,6 +99,8 @@ const InstitutionTimetable: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [draft, setDraft] = useState<DraftSlot | null>(null);
+  // Escape closes the slot editor (it has no backdrop click).
+  useEscapeClose(Boolean(draft), () => setDraft(null), !saving);
 
   const faculty = useMemo(() => facultyRosterWithOwner(institution, currentUser), [institution, currentUser]);
 

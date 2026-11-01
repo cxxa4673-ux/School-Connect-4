@@ -1,4 +1,5 @@
 import { logger } from '../../lib/logger';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
@@ -170,6 +171,10 @@ export const PYQExplorer: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [builderOpen, setBuilderOpen] = useState(false);
+  // Escape closes the test builder.
+  useEscapeClose(builderOpen, () => setBuilderOpen(false));
+  // Escape closes the chapter statistics modal.
+  useEscapeClose(statsTarget !== null, () => setStatsTarget(null));
   const [builderPrefill, setBuilderPrefill] = useState<Partial<TestTemplate> | undefined>();
 
   /** The home filter panel is gone — the chapter flow owns filtering now,

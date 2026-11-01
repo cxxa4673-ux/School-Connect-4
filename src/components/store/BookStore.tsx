@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
@@ -82,6 +83,8 @@ export const BookStore: React.FC = () => {
   const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders(currentUser?.id || 'guest'));
   const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
   const [openItem, setOpenItem] = useState<StoreItem | null>(null);
+  // Escape closes the book detail sheet (the backdrop already clicks closed).
+  useEscapeClose(Boolean(openItem), () => setOpenItem(null));
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
   const [notice, setNoticeText] = useState<string>('');
   /**

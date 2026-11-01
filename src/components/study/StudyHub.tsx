@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import type { ResourceItem, SubjectName } from '../../types';
@@ -105,6 +106,8 @@ export const StudyHub: React.FC = () => {
   // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
   const [usageTick, setUsageTick] = useState(0);
   const [openItem, setOpenItem] = useState<StudyItem | null>(null);
+  // Escape closes the study-item sheet.
+  useEscapeClose(Boolean(openItem), () => setOpenItem(null));
   const [openFileNote, setOpenFileNote] = useState('');
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
 

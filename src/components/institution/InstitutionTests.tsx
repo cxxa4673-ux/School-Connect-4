@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { Award, Search, Trash2, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { Test } from '../../types';
@@ -48,6 +49,8 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
   const [query, setQuery] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [confirmDelete, setConfirmDelete] = useState<Test | null>(null);
+  // Escape dismisses the delete confirmation instead of forcing a mouse hunt.
+  useEscapeClose(Boolean(confirmDelete), () => setConfirmDelete(null));
   const [message, setMessage] = useState<{ ok: boolean; text: string } | null>(null);
 
   const canManage = hasCampusCap(currentUser, 'C3');

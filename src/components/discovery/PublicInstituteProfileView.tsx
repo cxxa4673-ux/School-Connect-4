@@ -10,6 +10,7 @@
  * unlisted institute 404s here, which is the point.
  */
 import React from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays, ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } from '../../services/discoveryService';
@@ -34,6 +35,11 @@ export const PublicInstituteProfileView: React.FC = () => {
   const [joinOpen, setJoinOpen] = React.useState(false);
   const [joinMsg, setJoinMsg] = React.useState('');
   const [joinState, setJoinState] = React.useState<{ kind: 'idle' | 'busy' | 'done' | 'error'; msg?: string }>({ kind: 'idle' });
+  // Escape closes the sheet — a keyboard user who opened it had no way out but
+  // hunting the Cancel button. Not while the request is in flight.
+  useEscapeClose(joinOpen, () => {
+    if (joinState.kind !== 'busy') setJoinOpen(false);
+  });
 
   // Review form state
   const [myRating, setMyRating] = React.useState(0);
@@ -496,9 +502,14 @@ export const PublicInstituteProfileView: React.FC = () => {
 
       {/* Join-request sheet */}
       {joinOpen && (
-        <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-4" role="dialog" aria-modal="true">
+        <div
+          className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-4"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="join-request-title"
+        >
           <div className="w-full max-w-md rounded-2xl bg-slate-900 border border-slate-700 p-5">
-            <h3 className="font-bold text-slate-100">Join Request — {inst.name}</h3>
+            <h3 id="join-request-title" className="font-bold text-slate-100">Join Request — {inst.name}</h3>
             <p className="text-xs text-slate-400 mt-1">
               Aapki profile ({currentUser.schoolConnectId}) institute admin ko dikhegi. Approve hone par aap automatic enrol ho jaoge — koi ID type karne ki zaroorat nahi.
             </p>
