@@ -644,13 +644,27 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       // office dashboard read "100%, 0 absent, 0 late" for the one day the demo
       // opens on, which is the least believable number in the school.
       if (dayIndex <= 2) {
+        // Make today's demo register visibly mixed on every load. Student A
+        // arrives present, the parent-only sibling is late, and every section
+        // has at least one present + one late learner on the latest date. The
+        // remaining statuses still follow the deterministic attendance draw.
+        const rollNumber = Number(student.key.split('_').at(-1));
+        const seededTodayStatus = dayIndex === 0
+          ? student.profile.id === siblingPersona.id
+            ? 'late'
+            : student.profile.id === studentPersona.id || rollNumber === 1
+              ? 'present'
+              : rollNumber === 2
+                ? 'late'
+                : null
+          : null;
         attendance.push({
           id: id(`att_${student.key}_${date.replace(/-/g, '')}`),
           teacher_id: staffScIds.get(DEMO_STAFF[2 + (student.key.length % 10)].key) || staffScIds.get('arun'),
           batch_id: id(`b_${student.section.key}`),
           student_id: student.profile.schoolConnectId,
           class_date: date,
-          status: draw > rate + 0.075 ? 'absent' : draw > rate ? 'late' : 'present',
+          status: seededTodayStatus || (draw > rate + 0.075 ? 'absent' : draw > rate ? 'late' : 'present'),
         });
         return;
       }
@@ -915,6 +929,54 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       status: 'published',
       is_public: false,
       created_at: new Date(Date.parse(`${days[days.length - 1]}T06:00:00Z`)).toISOString(),
+    });
+  });
+
+  // Keep the paper lifecycle visible in the teacher and campus consoles. The
+  // scheduled paper has a future opening window; the closed paper has an
+  // expired window; the draft is private to its author/staff. All three use
+  // real question-bank subjects so Preview never lands on an empty paper.
+  const lifecyclePapers = [
+    {
+      key: 'scheduled', title: 'Physics Unit Test 3 — Opens Tomorrow', subject: 'Physics',
+      cls: 'Class 11', batch: '11a', status: 'published', opensInDays: 1, closesInDays: 3,
+    },
+    {
+      key: 'draft', title: 'Chemistry Pre-Board — Draft for Review', subject: 'Chemistry',
+      cls: 'Class 12', batch: '12a', status: 'draft', opensInDays: undefined, closesInDays: undefined,
+    },
+    {
+      key: 'closed', title: 'Mathematics Unit Test 1 — Closed', subject: 'Mathematics',
+      cls: 'Class 11', batch: '11a', status: 'closed', opensInDays: undefined, closesInDays: -1,
+    },
+  ] as const;
+  lifecyclePapers.forEach((paper, index) => {
+    const opensAt = paper.opensInDays === undefined
+      ? undefined
+      : new Date(Date.parse(`${today}T08:00:00Z`) + paper.opensInDays * 86_400_000).toISOString();
+    const closesAt = paper.closesInDays === undefined
+      ? undefined
+      : new Date(Date.parse(`${today}T08:00:00Z`) + paper.closesInDays * 86_400_000).toISOString();
+    tests.push({
+      id: id(`test_lifecycle_${paper.key}`),
+      title: paper.title,
+      duration_minutes: 60,
+      total_marks: 40,
+      target_exam: 'CBSE',
+      test_type: 'Unit Test',
+      subject: paper.subject,
+      instructions: ['All questions are compulsory.', 'Calculators are not allowed.'],
+      author_name: teacherPersona.name,
+      difficulty: 'Moderate',
+      institution_id: institutionCode,
+      standard_class: paper.cls,
+      class_level: paper.cls,
+      batch_ids: [id(`b_${paper.batch}`)],
+      status: paper.status,
+      scheduled_at: opensAt,
+      closes_at: closesAt,
+      is_public: false,
+      created_at: new Date(Date.parse(`${today}T06:00:00Z`) - index * 86_400_000).toISOString(),
     });
   });
 

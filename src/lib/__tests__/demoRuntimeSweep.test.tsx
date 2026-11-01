@@ -25,6 +25,7 @@ import { markOnboardingComplete } from '../../context/AppContext';
 import { clearDemoStore, ensureDemoStore } from '../demoLocalStore';
 import { writeDemoSession, type DemoLens } from '../demoSession';
 import { listLocalProfilesByRole } from '../../services/authService';
+import { VIEW_ROLES } from '../viewRoute';
 
 /**
  * Lines the ENVIRONMENT prints, not the app. Anything else is a defect.
@@ -48,31 +49,15 @@ const BENIGN: RegExp[] = [
 
 const isBenign = (line: string) => BENIGN.some((re) => re.test(line));
 
-/** Screens each lens actually owns. The rest are another role's portal. */
+/** Route detail pages that need an explicit selected record / live session. */
+const NEEDS_RECORD = new Set(['test-result', 'cbt-live', 'institute-profile']);
+
+/** Every role-owned screen, sourced directly from the app's router allowlist. */
 const SCREENS: Record<DemoLens, string[]> = {
-  admin: [
-    'institution-portal',
-    'institution-students',
-    'institution-faculty',
-    'institution-batches',
-    'institution-tests',
-    'institution-attendance',
-    'institution-timetable',
-    'institution-audit',
-    'institution-settings',
-  ],
-  teacher: [
-    'teacher-portal',
-    'teacher-batches',
-    'teacher-create-test',
-    'teacher-gradebook',
-    'teacher-attendance',
-    'teacher-assignments',
-    'teacher-plans',
-    'teacher-performance',
-  ],
-  student: ['dashboard', 'study', 'revise', 'pyq', 'test-series', 'book-store', 'syllabus', 'ncert'],
-  parent: ['parent-mirror', 'dashboard'],
+  admin: VIEW_ROLES.institution_admin.filter((view) => !NEEDS_RECORD.has(view)),
+  teacher: VIEW_ROLES.teacher.filter((view) => !NEEDS_RECORD.has(view)),
+  student: VIEW_ROLES.student.filter((view) => !NEEDS_RECORD.has(view)),
+  parent: VIEW_ROLES.parent.filter((view) => !NEEDS_RECORD.has(view)),
 };
 
 async function bootDemo(lens: DemoLens) {
