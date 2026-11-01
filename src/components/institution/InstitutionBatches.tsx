@@ -5,6 +5,7 @@ import type { Batch, ExamType } from '../../types';
 import { hasCampusCap } from '../../lib/designations';
 import { facultyRosterWithOwner } from '../../lib/faculty';
 import { useClientPage } from '../../lib/useClientPage';
+import { feesLine } from '../discovery/discoveryHelpers';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { ClientPager, EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
 
@@ -275,7 +276,7 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
                         ) : (
                           <>
                             <span className="person-name">{batch.name}</span>
-                            {batch.fees ? <span className="person-meta">₹{batch.fees}</span> : null}
+                            {batch.fees ? <span className="person-meta">{feesLine(batch.fees)}</span> : null}
                           </>
                         )}
                       </td>

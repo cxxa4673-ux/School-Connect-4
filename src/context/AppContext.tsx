@@ -188,6 +188,16 @@ function chatDisplayClock(value: unknown): string {
 
 const onboardingKey = (userId: string) => `sc_onboarded_${userId}`;
 
+/**
+ * One ceiling for chat text, applied on every write path.
+ *
+ * The edit path limited itself to 4000 characters while `sendMessage` stored
+ * whatever it was handed, so a message posted through any non-composer caller
+ * (imports, AI helpers, future APIs) could exceed what an edit could ever
+ * reproduce — and it was written to Supabase whole.
+ */
+const CHAT_TEXT_MAX = 4000;
+
 export function isOnboardingComplete(userId?: string): boolean {
   if (!userId) return false;
   try {
@@ -8418,6 +8428,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // boundary, while this protects local mode and optimistic state.
     const targetChannel = channels.find((c) => c.id === channelId);
     if (!targetChannel || !canReadChannel(targetChannel, currentUser.id)) return;
+    // Same ceiling as `editChatMessage`: a message this device shows in full but
+    // cannot re-save identically is a lie about what was sent.
+    const bodyText = text.slice(0, CHAT_TEXT_MAX);
     pullLocalPeerDeliveries(channelId);
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newMsg: ChatMessage = {
@@ -8427,7 +8440,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderName: currentUser.name,
       senderRole: currentUser.role,
       senderAvatar: currentUser.avatar,
-      text,
+      text: bodyText,
       timestamp: timeStr,
       sentAtIso: new Date().toISOString(),
       attachments,
@@ -8453,7 +8466,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       )
     );
 
-    const previewSnippet = text || (attachments?.[0]?.title ? `📎 ${attachments[0].title}` : 'Sent an attachment');
+    const previewSnippet = bodyText || (attachments?.[0]?.title ? `📎 ${attachments[0].title}` : 'Sent an attachment');
 
     setChannels((prev) =>
       prev.map((ch) =>
@@ -8596,7 +8609,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const editChatMessage = (channelId: string, messageId: string, text: string) => {
-    const body = text.trim().slice(0, 4000);
+    const body = text.trim().slice(0, CHAT_TEXT_MAX);
     if (!body) return;
     const patchMessages = (rows: ChatMessage[] | undefined) =>
       (rows || []).map((m) => (m.id === messageId && m.senderId === currentUser.id ? { ...m, text: body, isEdited: true } : m));
