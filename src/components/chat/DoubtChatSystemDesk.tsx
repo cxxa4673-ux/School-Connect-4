@@ -2044,9 +2044,13 @@ export const DoubtChatSystem: React.FC = () => {
                                           if (el.dataset.refreshed || !activeChannel?.id) return;
                                           el.dataset.refreshed = '1';
                                           const src = att.previewUrl || att.mediaUrl || '';
-                                          void refreshUploadUrl(src, activeChannel.id).then((fresh) => {
-                                            if (fresh && fresh !== src) el.src = fresh;
-                                          });
+                                          void refreshUploadUrl(src, activeChannel.id)
+                                            .then((fresh) => {
+                                              if (fresh && fresh !== src) el.src = fresh;
+                                            })
+                                            // A refused/expired link is the normal case here;
+                                            // it must not become an unhandled rejection.
+                                            .catch(() => { /* keep the broken-image state */ });
                                         }}
                                       />
                                       <div className="absolute inset-0 bg-[var(--ink)] opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-[var(--on-brand)] text-xs font-bold gap-1">

@@ -191,6 +191,46 @@ if (SENTRY_DSN) {
 }
 
 const app = express();
+
+/**
+ * Express 4 does not catch a rejected promise returned by an `async` handler.
+ * The rejection escapes to `unhandledRejection`, and `installCrashHandlers`
+ * below treats that as fatal — so ONE transient database error inside any of the
+ * async routes that predate the try/catch convention (public institute directory,
+ * local signup/signin, admin listings and reviews, join requests, enrol…) would
+ * take the whole API process down for everybody. That is an availability bug at
+ * least as bad as the error itself.
+ *
+ * Wrapping at registration keeps every route honest without rewriting 19
+ * handlers: a rejection now reaches the central `ApiError` handler and becomes a
+ * normal 500 JSON response.
+ */
+for (const method of ['get', 'post', 'put', 'patch', 'delete', 'all'] as const) {
+  const register = app[method].bind(app) as (...args: unknown[]) => unknown;
+  (app as unknown as Record<string, unknown>)[method] = (...args: unknown[]) => {
+    // Path first, then middleware/handler functions.
+    const wrapped = args.map((arg) => {
+      if (typeof arg !== 'function') return arg;
+      // Error middleware has arity 4 — leave it alone.
+      if (arg.length >= 4) return arg;
+      const fn = arg as (req: Request, res: Response, next: NextFunction) => unknown;
+      return (req: Request, res: Response, next: NextFunction) => {
+        try {
+          const out = fn(req, res, next);
+          if (out && typeof (out as Promise<unknown>).then === 'function') {
+            (out as Promise<unknown>).catch(next);
+          }
+          return out;
+        } catch (err) {
+          next(err);
+          return undefined;
+        }
+      };
+    });
+    return register(...wrapped);
+  };
+}
+
 // Enable trusting the front reverse proxy (nginx / Cloud Run) for accurate client IP identification
 app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;

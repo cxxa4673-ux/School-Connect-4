@@ -258,13 +258,17 @@ export const PYQExplorer: React.FC = () => {
       for (const q of await fetchQuestionsSafe(exam)) merged.set(q.id, q);
       return [...merged.values()];
     };
-    void load().then((rows) => {
-      if (!active || !rows.length) return;
-      setCompleteExamBank({
-        exam: selectedExam,
-        rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
-      });
-    });
+    void load()
+      .then((rows) => {
+        if (!active || !rows.length) return;
+        setCompleteExamBank({
+          exam: selectedExam,
+          rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
+        });
+      })
+      // The chapter list is already on screen from the directory rows; a failed
+      // bank expansion must not surface as an unhandled rejection.
+      .catch(() => { /* keep the rows we already have */ });
     return () => { active = false; };
   }, [selectedExam, effectiveExam, questions.length, currentUser.id, currentUser.email, questionBankStatus]);
 

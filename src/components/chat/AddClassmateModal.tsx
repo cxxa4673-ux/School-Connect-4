@@ -29,14 +29,23 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
 
   const handleAddById = async (idToAdd: string) => {
     setFeedback(null);
-    const res = await addPeerChatByUniqueId(idToAdd);
-    if (res.success) {
-      setFeedback({ type: 'success', text: res.message });
-      setTimeout(() => {
-        onClose();
-      }, 700);
-    } else {
-      setFeedback({ type: 'error', text: res.message });
+    try {
+      const res = await addPeerChatByUniqueId(idToAdd);
+      if (res.success) {
+        setFeedback({ type: 'success', text: res.message });
+        setTimeout(() => {
+          onClose();
+        }, 700);
+      } else {
+        setFeedback({ type: 'error', text: res.message });
+      }
+    } catch (err) {
+      // A throw left the dialog with no feedback at all — the Add button simply
+      // did nothing, which reads as "this ID is broken".
+      setFeedback({
+        type: 'error',
+        text: err instanceof Error && err.message ? err.message : 'Classmate add nahi hua. Dobara try karein.',
+      });
     }
   };
 

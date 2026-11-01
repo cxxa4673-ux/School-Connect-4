@@ -18,9 +18,11 @@ export const StorageAllowance: React.FC<{ className?: string }> = ({ className }
 
   React.useEffect(() => {
     let cancelled = false;
-    void fetchStorageQuota().then((snapshot) => {
-      if (!cancelled) setQuota(snapshot);
-    });
+    void fetchStorageQuota()
+      .then((snapshot) => {
+        if (!cancelled) setQuota(snapshot);
+      })
+      .catch(() => { /* the meter simply stays hidden rather than throwing */ });
     return () => {
       cancelled = true;
     };

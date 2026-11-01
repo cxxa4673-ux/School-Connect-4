@@ -43,10 +43,14 @@ export const PurchasedShelf: React.FC<{ catalogueIds: string[] }> = ({ catalogue
     }));
     // Show the local view immediately, then swap in the authoritative table.
     setRows(mergeWithOrders([], local));
-    void fetchMyEntitlements().then((remote) => {
-      if (cancelled) return;
-      setRows(mergeWithOrders(remote, local));
-    });
+    void fetchMyEntitlements()
+      .then((remote) => {
+        if (cancelled) return;
+        setRows(mergeWithOrders(remote, local));
+      })
+      // The local view is already on screen; a cloud hiccup must not surface as
+      // an unhandled rejection (which leaves the shelf looking stale but "fine").
+      .catch(() => { /* keep the local rows and their own status line */ });
     return () => {
       cancelled = true;
     };
