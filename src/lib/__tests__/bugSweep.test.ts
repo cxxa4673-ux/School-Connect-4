@@ -594,6 +594,10 @@ describe('the server can be hosted by a platform, not just `npm start`', () => {
     const pkg = JSON.parse(read('package.json')) as { scripts?: Record<string, string> };
     expect(pkg.scripts?.['build:vercel']).toBeTruthy();
     expect(pkg.scripts?.['build:vercel']).toContain('server-build/server.cjs');
+    // Vercel includes the server-build directory in its serverless function.
+    // A 47 MB esbuild source map bloats every deployment but is never needed at
+    // runtime, so keep source maps on the container build only.
+    expect(pkg.scripts?.['build:vercel']).not.toContain('--sourcemap');
   });
 
   it('warns instead of silently corrupting OTP state on a multi-instance host', () => {

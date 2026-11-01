@@ -10,7 +10,7 @@
     "dev": "tsx server.ts",
     "preview": "bash scripts/preview.sh",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "build:vercel": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=server-build/server.cjs",
+    "build:vercel": "rm -rf server-build && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --outfile=server-build/server.cjs",
     "start": "node dist/server.cjs",
     "start:vercel": "node server-build/server.cjs",
     "clean": "rm -rf dist server-build server.js",
