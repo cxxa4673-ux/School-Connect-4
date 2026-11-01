@@ -34,8 +34,9 @@ describe('campus AI key — opt-in sharing, reported sync', () => {
     expect(panel).toContain('Also share this key with the community pool');
     // The checkbox reflects what is stored, so saving does not un-share by accident.
     expect(panel).toMatch(/setShareCampusKey\(!!license\.schoolByokContributeCommunity\)/);
-    // Pool add is behind the same flag.
-    expect(panel).toMatch(/if \(campusKey && shareCampusKey\) \{\s*addToCommunityKeyPool\(/);
+    // Pool add is behind the same flag (and, since the panel now reports the
+    // server push, inside a try/catch rather than as the first statement).
+    expect(panel).toMatch(/if \(campusKey && shareCampusKey\) \{[\s\S]{0,240}addToCommunityKeyPool\(/);
   });
 
   it('awaits the server sync and reports which outcome happened', () => {
