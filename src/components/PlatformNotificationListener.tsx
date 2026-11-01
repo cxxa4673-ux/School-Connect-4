@@ -9,6 +9,26 @@ const POLL_MS = 60_000;
 const BOOTSTRAP_LOOKBACK_MS = 30 * 24 * 60 * 60 * 1000;
 const MAX_SEEN_IDS = 120;
 
+/**
+ * How far behind "now" the cursor is allowed to creep.
+ *
+ * The cursor used to jump to the CLIENT's `new Date()` after every empty poll.
+ * Two things then vanish for good: an announcement published between the request
+ * leaving and the cursor moving (a few milliseconds, but it is a race every
+ * minute), and every notice whose `created_at` sits behind a client clock that
+ * is even slightly fast. The id `seen` list already prevents a repeat toast, so
+ * overlapping the window costs one small query and closes the gap.
+ */
+const CURSOR_OVERLAP_MS = 5 * 60 * 1000;
+
+/** Move the cursor forward only — never backwards, never past the overlap. */
+export function advanceCursor(current: string, candidateMs: number): string {
+  const floor = Date.now() - CURSOR_OVERLAP_MS;
+  const currentMs = Date.parse(current);
+  const next = Math.min(Number.isFinite(candidateMs) ? candidateMs : floor, floor);
+  return new Date(Number.isFinite(currentMs) ? Math.max(currentMs, next) : next).toISOString();
+}
+
 function readCursor(key: string): { since: string; seen: string[] } | null {
   try {
     const value = JSON.parse(localStorage.getItem(key) || 'null') as { since?: unknown; seen?: unknown } | null;
@@ -47,7 +67,7 @@ export const PlatformNotificationListener: React.FC = () => {
       const notices = result.data.notifications;
       if (!notices.length) {
         firstPoll = false;
-        since = new Date().toISOString();
+        since = advanceCursor(since, Date.now() - CURSOR_OVERLAP_MS);
         try {
           localStorage.setItem(key, JSON.stringify({ since, seen: [...seen] }));
         } catch {
@@ -76,7 +96,7 @@ export const PlatformNotificationListener: React.FC = () => {
         const time = Date.parse(notice.created_at);
         return Number.isFinite(time) ? Math.max(latest, time) : latest;
       }, Date.parse(since) || 0);
-      if (latestTime > 0) since = new Date(latestTime).toISOString();
+      if (latestTime > 0) since = advanceCursor(since, latestTime);
       const allIds = [...seen];
       if (allIds.length > MAX_SEEN_IDS) seen = new Set(allIds.slice(-MAX_SEEN_IDS));
       try {
