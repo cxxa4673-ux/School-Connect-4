@@ -3511,12 +3511,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       for (const channel of pending) counted.add(String(channel.id));
       const entries = await Promise.all(
         pending.map(async (channel) => {
-          const count = await countUnreadSince(
-            channel.id,
-            positions[channel.id] || channel.lastReadAt,
-            uid,
-          );
-          return [channel.id, count] as const;
+          try {
+            const count = await countUnreadSince(
+              channel.id,
+              positions[channel.id] || channel.lastReadAt,
+              uid,
+            );
+            return [channel.id, count] as const;
+          } catch {
+            // A failed count is not a zero, and it must not stay in `counted`:
+            // leaving it there marked the channel "already counted" for the
+            // whole session, so its badge was stuck on the last value — and one
+            // rejection also aborted the sibling counts via Promise.all.
+            counted.delete(String(channel.id));
+            return [channel.id, null] as const;
+          }
         }),
       );
       if (cancelled) return;
