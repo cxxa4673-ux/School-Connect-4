@@ -368,6 +368,45 @@ describe('ProfileModal', () => {
       state.testAttempts = [];
       openFor('student');
       expect(screen.getByText('No goals set for today.')).toBeTruthy();
+      expect(screen.getAllByText('—').length).toBeGreaterThan(0);
+    });
+
+    it('student: progress and section shortcuts use current profile data', () => {
+      state.testAttempts = [
+        { totalQuestions: 10, attemptedQuestions: 10, correctAnswers: 8, percentile: 91 },
+      ] as any[];
+      state.dailyGoals = [
+        { id: 'goal-1', title: 'Revise Newton laws', isDone: true },
+        { id: 'goal-2', title: 'Practice five questions', isDone: false },
+      ] as any[];
+      openFor('student', { standardClass: 'Class 11', targetExam: 'JEE Main' });
+
+      expect(screen.getByText('1 of 2 completed')).toBeTruthy();
+      expect(screen.getByText('Revise Newton laws')).toBeTruthy();
+      expect(screen.getByRole('progressbar', { name: "Today's study goals completed" }).getAttribute('aria-valuenow')).toBe('1');
+      expect(screen.getAllByText('Class 11').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('JEE Main').length).toBeGreaterThan(0);
+
+      const contact = document.getElementById('student-profile-contact') as HTMLElement;
+      contact.scrollIntoView = vi.fn();
+      fireEvent.click(screen.getByRole('button', { name: 'Contact' }));
+      expect(contact.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    });
+
+    it('student: light theme applies the readable profile palette', () => {
+      localStorage.setItem('sc_theme_v2', 'light');
+      state.isOpen = true;
+      state.testAttempts = [];
+      render(
+        <ThemeProvider>
+          <ProfileModal />
+        </ThemeProvider>,
+      );
+      const dialog = screen.getByRole('dialog', { name: 'My School-Connect Profile' });
+      expect(dialog.getAttribute('data-profile-theme')).toBe('light');
+      expect(dialog.classList.contains('student-profile-dialog')).toBe(true);
+      expect(screen.getByRole('region', { name: 'Student profile overview' }).getAttribute('data-profile-theme')).toBe('light');
+      localStorage.setItem('sc_theme_v2', 'dark');
     });
 
     it('parent: notification prefs default to ON and toggle into the saved draft', () => {

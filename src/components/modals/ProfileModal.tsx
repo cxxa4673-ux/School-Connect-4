@@ -1,4 +1,5 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
+import { StudentProfileOverview } from './StudentProfileOverview';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -826,7 +827,8 @@ export const ProfileModal: React.FC = () => {
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
-        className="safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6"
+        data-profile-theme={role === 'student' ? theme : undefined}
+        className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'student' ? 'student-profile-dialog' : ''}`}
       >
         <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
         {/* Header */}
@@ -845,45 +847,64 @@ export const ProfileModal: React.FC = () => {
           </Button>
         </div>
 
-        {/* User Card */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
-          <img
-            src={avatarSrc(isEditing ? draft.avatar : currentUser.avatar)}
-            alt={currentUser.name}
-            className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
+        {role === 'student' ? (
+          <StudentProfileOverview
+            profile={isEditing ? draft : currentUser}
+            schoolName={currentUser.institutionName || undefined}
+            theme={theme}
+            isEditing={isEditing}
+            copied={copied}
+            testsTaken={academics.testsTaken}
+            accuracy={academics.accuracy}
+            bestPercentile={academics.bestPercentile}
+            goals={goalsToday.map((goal) => ({
+              id: String(goal.id),
+              title: String(goal.title),
+              isDone: Boolean(goal.isDone),
+            }))}
+            onEdit={() => setIsEditing(true)}
+            onCopyId={handleCopyId}
           />
-          <div className="flex-1 min-w-0">
-            <h3 className="text-base font-bold text-white truncate">
-              {currentUser.name}
-            </h3>
-            <span className="text-xs text-blue-400 font-semibold capitalize block">
-              {currentUser.role.replace('_', ' ')}
-            </span>
-            {currentUser.email ? (
-              <a
-                href={`mailto:${currentUser.email}`}
-                className="text-xs text-slate-400 font-mono truncate block hover:text-cyan-300 transition"
-                title={`Email ${currentUser.email}`}
-              >
-                {currentUser.email}
-              </a>
-            ) : (
-              <span className="text-xs text-slate-500 font-mono truncate block">
-                No email added
+        ) : (
+          <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center gap-3.5">
+            <img
+              src={avatarSrc(isEditing ? draft.avatar : currentUser.avatar)}
+              alt={currentUser.name}
+              className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
+            />
+            <div className="flex-1 min-w-0">
+              <h3 className="text-base font-bold text-white truncate">
+                {currentUser.name}
+              </h3>
+              <span className="text-xs text-blue-400 font-semibold capitalize block">
+                {currentUser.role.replace('_', ' ')}
               </span>
+              {currentUser.email ? (
+                <a
+                  href={`mailto:${currentUser.email}`}
+                  className="text-xs text-slate-400 font-mono truncate block hover:text-cyan-300 transition"
+                  title={`Email ${currentUser.email}`}
+                >
+                  {currentUser.email}
+                </a>
+              ) : (
+                <span className="text-xs text-slate-500 font-mono truncate block">
+                  No email added
+                </span>
+              )}
+            </div>
+            {!isEditing && (
+              <Button variant="primary"
+                type="button"
+                onClick={() => setIsEditing(true)}
+                className="shrink-0"
+              >
+                <Pencil className="w-3 h-3" />
+                Edit
+              </Button>
             )}
           </div>
-          {!isEditing && (
-            <Button variant="primary"
-              type="button"
-              onClick={() => setIsEditing(true)}
-              className="shrink-0"
-            >
-              <Pencil className="w-3 h-3" />
-              Edit
-            </Button>
-          )}
-        </div>
+        )}
 
         {/* The mobile header intentionally carries only navigation + account.
             Theme selection lives here, where it does not compete for 320px of
@@ -1009,38 +1030,37 @@ export const ProfileModal: React.FC = () => {
           </div>
         )}
 
-        {/* Unique School-Connect ID Display & Copy */}
-        <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
-          <span className="text-xs font-bold text-blue-300 uppercase tracking-wider block">
-            Your Unique School-Connect ID
-            {role === 'parent'
-              ? ' (linking uses your CHILD’s Student ID, not this one)'
-              : role === 'teacher'
-                ? ' (share with your institution)'
-                : ' (Share with Parents / Coaching)'}
-            :
-          </span>
-          <div className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
-            <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
-              {currentUser.schoolConnectId}
+        {role !== 'student' && (
+          <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
+            <span className="text-xs font-bold text-blue-300 uppercase tracking-wider block">
+              Your Unique School-Connect ID
+              {role === 'parent'
+                ? ' (linking uses your CHILD’s Student ID, not this one)'
+                : role === 'teacher'
+                  ? ' (share with your institution)'
+                  : ' (Share with Parents / Coaching)'}
+              :
             </span>
-            <Button variant="primary"
-              onClick={handleCopyId}
-            >
-              {copied ? (
-                <CheckCircle2 className="w-3.5 h-3.5" />
-              ) : (
-                <Copy className="w-3.5 h-3.5" />
-              )}
-              <span>{copied ? 'Copied!' : 'Copy ID'}</span>
-            </Button>
+            <div className="flex items-center justify-between bg-slate-900 p-2 rounded-lg border border-slate-700">
+              <span className="font-mono font-bold text-sm text-emerald-400 tracking-wider">
+                {currentUser.schoolConnectId}
+              </span>
+              <Button variant="primary" onClick={handleCopyId}>
+                {copied ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                ) : (
+                  <Copy className="w-3.5 h-3.5" />
+                )}
+                <span>{copied ? 'Copied!' : 'Copy ID'}</span>
+              </Button>
+            </div>
           </div>
-        </div>
+        )}
 
         {/* --------------------------------------------------------------- */}
         {/* Contact details — attach the missing email / mobile number        */}
         {/* --------------------------------------------------------------- */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+        <div id={role === 'student' ? 'student-profile-contact' : undefined} tabIndex={role === 'student' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
             <Smartphone className="w-4 h-4 text-cyan-400" />
             <span>Contact details</span>
@@ -1203,7 +1223,7 @@ export const ProfileModal: React.FC = () => {
         {/* --------------------------------------------------------------- */}
         {/* Role-specific profile — editable                                  */}
         {/* --------------------------------------------------------------- */}
-        <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+        <div id={role === 'student' ? 'student-profile-details' : undefined} tabIndex={role === 'student' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
               {roleMeta[role].icon}
@@ -1376,87 +1396,6 @@ export const ProfileModal: React.FC = () => {
 
               {/* ---- Derived, read-only summaries ---- */}
               <div className="mt-3 space-y-3">
-                {role === 'student' && (
-                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
-                      Academic Snapshot
-                    </h4>
-                    <div className="grid grid-cols-3 gap-2 text-center">
-                      <div className="rounded-lg bg-slate-950/60 py-2">
-                        <div className="text-lg font-bold text-white">
-                          {academics.accuracy === null
-                            ? '—'
-                            : `${academics.accuracy}%`}
-                        </div>
-                        <div className="text-xs text-slate-500">
-                          Accuracy
-                        </div>
-                      </div>
-                      <div className="rounded-lg bg-slate-950/60 py-2">
-                        <div className="text-lg font-bold text-white">
-                          {academics.testsTaken}
-                        </div>
-                        <div className="text-xs text-slate-500">Tests</div>
-                      </div>
-                      <div className="rounded-lg bg-slate-950/60 py-2">
-                        <div className="text-lg font-bold text-white">
-                          {academics.bestPercentile === null
-                            ? '—'
-                            : academics.bestPercentile}
-                        </div>
-                        <div className="text-xs text-slate-500">
-                          Best %ile
-                        </div>
-                      </div>
-                    </div>
-                    <p className="mt-2 text-xs text-slate-500">
-                      Computed from your own attempts — nothing here is seeded
-                      or shared.
-                    </p>
-                  </section>
-                )}
-
-                {role === 'student' && (
-                  <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
-                    <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">
-                      Today&apos;s Goals
-                    </h4>
-                    {goalsToday.length === 0 ? (
-                      <p className="text-xs text-slate-500">
-                        No goals set for today.
-                      </p>
-                    ) : (
-                      <div className="space-y-1.5">
-                        {goalsToday.map((g) => (
-                          <div
-                            key={g.id}
-                            className="flex items-center gap-2 text-xs"
-                          >
-                            <span
-                              className={`h-1.5 w-1.5 rounded-full shrink-0 ${
-                                g.isDone ? 'bg-emerald-400' : 'bg-slate-600'
-                              }`}
-                            />
-                            <span
-                              className={
-                                g.isDone
-                                  ? 'text-slate-500 line-through'
-                                  : 'text-slate-300'
-                              }
-                            >
-                              {g.title}
-                            </span>
-                          </div>
-                        ))}
-                        <p className="pt-1 text-xs text-slate-500">
-                          {goalsToday.filter((g) => g.isDone).length}/
-                          {goalsToday.length} done today
-                        </p>
-                      </div>
-                    )}
-                  </section>
-                )}
-
                 {isParent && (
                   <section className="rounded-xl border border-slate-800 bg-slate-900/60 p-3">
                     <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2.5">
@@ -2459,7 +2398,7 @@ export const ProfileModal: React.FC = () => {
         <AffiliationPanel allowRequest />
 
         {/* Account Security / Change Password Section */}
-        <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+        <div id={role === 'student' ? 'student-profile-security' : undefined} tabIndex={role === 'student' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
               <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
