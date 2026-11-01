@@ -80,14 +80,21 @@ export const InstitutionSeatControlPanel: React.FC = () => {
   };
 
   // Merge enrolledStudents with license.seatStates so every enrolled student is visible and manageable
+  // A licence restored from an older save (or a JSONB row) may carry no
+  // `seatStates` at all; indexing it threw and took the seat panel down.
+  const seatStates = license.seatStates || {};
+  // Same for the seat count: an old record with no `totalSeats` rendered "NaN"
+  // as the campus's capacity and made "vacant" NaN too.
+  const totalSeats = Number.isFinite(license.totalSeats) ? license.totalSeats : 0;
+
   const combinedRoster = useMemo(() => {
     const map = new Map<string, { key: string; name: string; status: StudentSeatStatus }>();
     for (const s of institution.enrolledStudents || []) {
       const key = s.studentId.toUpperCase();
-      const status = license.seatStates[key] || license.seatStates[s.studentId] || 'active';
+      const status = seatStates[key] || seatStates[s.studentId] || 'active';
       map.set(key, { key, name: s.studentName || key, status });
     }
-    for (const [rawKey, st] of Object.entries(license.seatStates || {})) {
+    for (const [rawKey, st] of Object.entries(seatStates)) {
       const key = rawKey.toUpperCase();
       if (!map.has(key)) {
         map.set(key, { key, name: `Student ${key}`, status: st });
@@ -98,7 +105,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
       const q = filterText.trim().toLowerCase();
       return row.key.toLowerCase().includes(q) || row.name.toLowerCase().includes(q);
     });
-  }, [institution.enrolledStudents, license.seatStates, filterText]);
+  }, [institution.enrolledStudents, seatStates, filterText]);
 
   const metrics = useMemo(() => {
     let active = 0;
@@ -107,23 +114,23 @@ export const InstitutionSeatControlPanel: React.FC = () => {
     for (const s of institution.enrolledStudents || []) {
       const key = s.studentId.toUpperCase();
       seen.add(key);
-      const st = license.seatStates[key] || license.seatStates[s.studentId] || 'active';
+      const st = seatStates[key] || seatStates[s.studentId] || 'active';
       if (st === 'active') active++;
       else if (st === 'hold') hold++;
     }
-    for (const [k, st] of Object.entries(license.seatStates || {})) {
+    for (const [k, st] of Object.entries(seatStates)) {
       const key = k.toUpperCase();
       if (seen.has(key)) continue;
       if (st === 'active') active++;
       else if (st === 'hold') hold++;
     }
-    const vacant = Math.max(0, license.totalSeats - active);
+    const vacant = Math.max(0, totalSeats - active);
     const maxSwaps = Math.max(
       1,
-      Math.floor((license.totalSeats * (license.customSwapCapPct || 10)) / 100),
+      Math.floor((totalSeats * (license.customSwapCapPct || 10)) / 100),
     );
     return { active, hold, vacant, maxSwaps };
-  }, [institution.enrolledStudents, license]);
+  }, [institution.enrolledStudents, license, seatStates, totalSeats]);
 
   const topUpQuote = useMemo(
     () => calculateRoundMonthTopUp(license, config, extraSeatsDraft),
@@ -176,7 +183,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
           <span className="text-xs text-slate-400">🪑 Total Seats</span>
-          <p className="mt-1 text-lg font-extrabold text-white">{license.totalSeats}</p>
+          <p className="mt-1 text-lg font-extrabold text-white">{totalSeats}</p>
         </div>
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
           <span className="text-xs text-emerald-300">🟢 Active Students</span>

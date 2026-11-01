@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { BookOpen, Building2, FileUp, GraduationCap, Link2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { InstituteDesignation, Institution } from '../../types';
@@ -103,7 +104,7 @@ const InstitutionSettings: React.FC = () => {
       // could not tell whether the campus role had changed.
       setMessage({
         ok: false,
-        text: err instanceof Error && err.message ? err.message : 'Designation save nahi hua. Dobara try karein.',
+        text: userFacingMessage(String((err as Error)?.message || err), 'Designation save nahi hua. Dobara try karein.'),
       });
     } finally {
       setDesignationBusy(false);

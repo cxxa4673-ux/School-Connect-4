@@ -1139,10 +1139,16 @@ type RazorpayHandlerResponse = {
   razorpay_signature?: string;
 };
 
+/** After a blocked load, do not make every later "Buy" wait again. */
+let razorpayBlockedUntil = 0;
+
 const loadRazorpayScript = (): Promise<boolean> =>
   new Promise((resolve) => {
     const w = window as unknown as { Razorpay?: unknown };
     if (w.Razorpay) return resolve(true);
+    // A CDN this device cannot reach does not come back on the next click; the
+    // reminder is a 400ms flash rather than another full wait.
+    if (Date.now() < razorpayBlockedUntil) return resolve(false);
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
     /**
@@ -1155,9 +1161,15 @@ const loadRazorpayScript = (): Promise<boolean> =>
       if (settled) return;
       settled = true;
       window.clearTimeout(timer);
+      if (!ok) {
+        razorpayBlockedUntil = Date.now() + 60_000;
+        // A dead <script> tag that never loaded is removed too, so a later
+        // attempt is a fresh request rather than a second copy of the same node.
+        try { script.remove(); } catch { /* older DOM: leave it */ }
+      }
       resolve(ok);
     };
-    const timer = window.setTimeout(() => finish(false), 12000);
+    const timer = window.setTimeout(() => finish(false), 8000);
     script.onload = () => finish(true);
     script.onerror = () => finish(false);
     document.body.appendChild(script);

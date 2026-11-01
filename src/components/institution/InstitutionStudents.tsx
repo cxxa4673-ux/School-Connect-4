@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { getRoleFromId, isValidIdFormat } from '../../lib/validate';
 import { Search, UserPlus, Users, X } from 'lucide-react';
@@ -450,7 +451,7 @@ const InstitutionStudents: React.FC<{
                   // A throw froze the modal: "Sending…" forever, no message.
                   setEnrolNote({
                     ok: false,
-                    text: err instanceof Error && err.message ? err.message : 'Invite bheja nahi ja saka. Dobara try karein.',
+                    text: userFacingMessage(String((err as Error)?.message || err), 'Invite bheja nahi ja saka. Dobara try karein.'),
                   });
                 } finally {
                   setEnrolBusy(false);

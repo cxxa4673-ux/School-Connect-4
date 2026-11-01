@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
 import { ExamType, SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
@@ -789,7 +790,7 @@ export const SyllabusTracker: React.FC = () => {
         // silently unsaved; keep the modal open and say why.
         setChapterMsg({
           ok: false,
-          text: err instanceof Error && err.message ? err.message : 'Chapter save nahi hua. Dobara try karein.',
+          text: userFacingMessage(String((err as Error)?.message || err), 'Chapter save nahi hua. Dobara try karein.'),
         });
         return;
       } finally {

@@ -206,7 +206,7 @@ export const ProfileModal: React.FC = () => {
     } catch (err) {
       // "Send code" sat on its spinner forever when the request threw, so the
       // person could not tell whether a code had gone out.
-      setLinkErr(err instanceof Error && err.message ? err.message : 'Could not send a code. Check the connection and retry.');
+      setLinkErr(displayError(String((err as Error)?.message || err), 'Could not send a code. Check the connection and retry.'));
     } finally {
       setLinkBusy(false);
     }
@@ -230,7 +230,7 @@ export const ProfileModal: React.FC = () => {
         setLinkErr(res.error || 'Verification failed.');
       }
     } catch (err) {
-      setLinkErr(err instanceof Error && err.message ? err.message : 'Verification failed — check the code and the connection.');
+      setLinkErr(displayError(String((err as Error)?.message || err), 'Verification failed — check the code and the connection.'));
     } finally {
       setLinkBusy(false);
     }

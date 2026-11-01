@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { UserPlus, Search, Sparkles, X, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
@@ -44,7 +45,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
       // did nothing, which reads as "this ID is broken".
       setFeedback({
         type: 'error',
-        text: err instanceof Error && err.message ? err.message : 'Classmate add nahi hua. Dobara try karein.',
+        text: userFacingMessage(String((err as Error)?.message || err), 'Classmate add nahi hua. Dobara try karein.'),
       });
     }
   };

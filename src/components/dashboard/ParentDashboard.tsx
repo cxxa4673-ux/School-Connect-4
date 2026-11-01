@@ -310,7 +310,9 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     } catch (err) {
       // A thrown request used to leave the parent with no message at all after
       // they pressed "Send link request".
-      setLinkSuccess(err instanceof Error ? err.message : 'The link request could not be sent. Please try again.');
+      setLinkSuccess(
+        displayError(String((err as Error)?.message || err), 'The link request could not be sent. Please try again.'),
+      );
       setLinkSuccessIsError(true);
     } finally {
       setIsLinking(false);
