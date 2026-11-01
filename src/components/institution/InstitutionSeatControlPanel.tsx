@@ -25,7 +25,7 @@ import {
   saveInstitutionLicense,
   syncInstitutionLicense,
   updateInstitutionStudentSeat,
-  recordInstitutionSeatPayment,
+  requestInstitutionSeatTopUp,
   getCommunityKey,
   addToCommunityKeyPool,
   pushCommunityKeysToServer,
@@ -439,6 +439,16 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                 Total: ₹{topUpQuote.totalTopUpAmountInr.toLocaleString('en-IN')}
               </p>
             </div>
+            {(license.pendingSeatRequests || []).length > 0 && (
+              <ul className="space-y-1 text-xs text-amber-200" data-testid="seat-topup-requests">
+                {(license.pendingSeatRequests || []).slice(0, 3).map((request) => (
+                  <li key={request.id} className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2">
+                    +{request.seats} seats requested · ₹{request.amountInr.toLocaleString('en-IN')} · payment pending
+                    with the platform office — capacity is unchanged until they record it.
+                  </li>
+                ))}
+              </ul>
+            )}
           </div>
 
           <Button
@@ -446,23 +456,31 @@ export const InstitutionSeatControlPanel: React.FC = () => {
             size="sm"
             fullWidth
             onClick={() => {
-              const updated = recordInstitutionSeatPayment(institution, {
+              /**
+               * A REQUEST, not a purchase.
+               *
+               * This used to call `recordInstitutionSeatPayment(..., mode:
+               * 'Online')` from the campus console: no gateway ran, but the
+               * click added paid seats on the spot and wrote a payment into the
+               * platform's revenue table — money nobody had collected — while
+               * the school was told the seats were live. The request grants
+               * nothing; the seats appear when the office records the payment.
+               */
+              requestInstitutionSeatTopUp(institution, {
+                seats: extraSeatsDraft,
                 amountInr: topUpQuote.totalTopUpAmountInr,
-                mode: 'Online',
-                reference: `INST-TOPUP-${Date.now()}`,
-                seatsAdded: extraSeatsDraft,
-                monthsAdded: topUpQuote.wholeMonthsRemaining,
-                note: `Self-service round-month top-up (+${extraSeatsDraft} seats)`,
-                recordedBy: currentUser.email,
+                months: topUpQuote.wholeMonthsRemaining,
+                note: `Round-month top-up request (+${extraSeatsDraft} seats)`,
+                requestedBy: currentUser.email,
               });
               setConfig(loadMonetizationConfig());
               flash(
                 true,
-                `Added +${extraSeatsDraft} seats! Your campus now has ${updated.totalSeats} total seats valid till ${updated.expiryDate}.`,
+                `Request bhej di (+${extraSeatsDraft} seats). Seats tabhi add hongi jab platform office ₹${topUpQuote.totalTopUpAmountInr.toLocaleString('en-IN')} ka payment record karega — isliye capacity abhi nahi badhi.`,
               );
             }}
           >
-            Add +{extraSeatsDraft} Seats (₹{topUpQuote.totalTopUpAmountInr.toLocaleString('en-IN')})
+            Request +{extraSeatsDraft} Seats (₹{topUpQuote.totalTopUpAmountInr.toLocaleString('en-IN')})
           </Button>
         </div>
       </div>

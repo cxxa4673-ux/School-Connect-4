@@ -112,6 +112,26 @@ export interface OfflinePaymentRecord {
   recordedBy?: string;
 }
 
+/**
+ * What a school asks for when it needs more seats mid-year.
+ *
+ * The campus console used to call `recordInstitutionSeatPayment()` itself with
+ * `mode: 'Online'` — no gateway, no money — so pressing the button instantly
+ * granted paid capacity, wrote a "payment" into the platform's revenue table
+ * (inflating seat revenue by money nobody had collected) and told the school
+ * the seats were live. A request is the honest shape: it records what the
+ * school wants, grants nothing, and waits for the office to record the payment.
+ */
+export interface SeatTopUpRequest {
+  id: string;
+  requestedAt: string;
+  seats: number;
+  amountInr: number;
+  months: number;
+  note: string;
+  requestedBy?: string;
+}
+
 export interface InstitutionCustomFeatureOverride {
   mode: FeatureOverrideMode;
   limit: number;
@@ -142,6 +162,8 @@ export interface InstitutionLicenseConfig {
   schoolByokContributeCommunity?: boolean;
   featureOverrides: Partial<Record<MonetizationFeatureKey, InstitutionCustomFeatureOverride>>;
   offlinePayments: OfflinePaymentRecord[];
+  /** Top-ups a school has asked for; granted only when a payment is recorded. */
+  pendingSeatRequests?: SeatTopUpRequest[];
   updatedAt: string;
 }
 

@@ -1189,6 +1189,17 @@ export const AdminMonetizationPanel: React.FC = () => {
                     </label>
                   </div>
 
+                  {(currentSchoolLicense.pendingSeatRequests || []).length > 0 && (
+                    <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200 space-y-1">
+                      <b>Seat request(s) from the school:</b>
+                      {(currentSchoolLicense.pendingSeatRequests || []).slice(0, 3).map((request) => (
+                        <p key={request.id}>
+                          +{request.seats} seats · ₹{request.amountInr.toLocaleString('en-IN')} · {request.note} — click below
+                          once the money is actually received. Nothing is granted until then.
+                        </p>
+                      ))}
+                    </div>
+                  )}
                   <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-xs text-indigo-200">
                     <b>Round-Month Calculation:</b> {topUpSeatsCount} seats × ₹
                     {roundMonthTopUpPreview.monthlyRatePerSeatInr}/mo ×{' '}

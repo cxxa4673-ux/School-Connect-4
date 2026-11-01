@@ -13,6 +13,7 @@ import {
   type PlatformEarningsSummary,
   type InstitutionLicenseConfig,
   type OfflinePaymentRecord,
+  type SeatTopUpRequest,
   type PlatformMonetizationConfig,
   type StudentSeatStatus,
   type UserSubscriptionState,
@@ -1313,7 +1314,45 @@ export function recordInstitutionSeatPayment(
     totalSeats: Math.max(1, current.totalSeats + (payment.seatsAdded || 0)),
     expiryDate: extendExpiryDate || current.expiryDate,
     offlinePayments: [entry, ...(current.offlinePayments || [])],
+    // The school asked, the office has now recorded the money: the ask is spent.
+    pendingSeatRequests: [],
     updatedAt: new Date().toISOString(),
+  };
+  saveInstitutionLicense(updated);
+  return updated;
+}
+
+/**
+ * A school asks for more seats. Grants NOTHING and records NO money.
+ *
+ * This is the honest half of the mid-year top-up: the campus console used to
+ * call `recordInstitutionSeatPayment()` directly with `mode: 'Online'`, so a
+ * click instantly added paid capacity and wrote a payment into the platform's
+ * revenue table that no gateway had taken. The request is what the school can
+ * legitimately do on its own; the seats appear when the office records the
+ * payment (`recordInstitutionSeatPayment`), which also clears this queue.
+ */
+export function requestInstitutionSeatTopUp(
+  inst: Pick<Institution, 'id' | 'name' | 'schoolConnectId' | 'totalStudents' | 'enrolledStudents'>,
+  request: Omit<SeatTopUpRequest, 'id' | 'requestedAt'>,
+): InstitutionLicenseConfig {
+  const config = loadMonetizationConfig();
+  const current = ensureInstitutionLicense(inst, config);
+  const entry: SeatTopUpRequest = {
+    ...request,
+    seats: Math.max(1, Math.floor(Number(request.seats) || 0)),
+    amountInr: Math.max(0, Number(request.amountInr) || 0),
+    months: Math.max(0, Math.floor(Number(request.months) || 0)),
+    id: `seatreq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    requestedAt: new Date().toISOString(),
+  };
+  const updated: InstitutionLicenseConfig = {
+    ...current,
+    // Status, seats and expiry are untouched — a request is not a purchase.
+    pendingSeatRequests: [
+      entry,
+      ...(current.pendingSeatRequests || []).filter((item) => item.seats !== entry.seats || item.months !== entry.months),
+    ],
   };
   saveInstitutionLicense(updated);
   return updated;
