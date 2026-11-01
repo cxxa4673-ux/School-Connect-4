@@ -34,3 +34,21 @@ describe('community key sharing', () => {
     expect(panel).toMatch(/THIS device/);
   });
 });
+
+describe('key badges only claim a key that can actually answer', () => {
+  const badgeFiles = [
+    'src/components/dashboard/PlanEntitlementBanner.tsx',
+    'src/components/institution/InstitutionSeatControlPanel.tsx',
+  ];
+
+  for (const file of badgeFiles) {
+    it(`${file} shape-checks the key before saying "Active"`, () => {
+      const src = read(file);
+      expect(src).toMatch(/isGeminiKey\(/);
+      // A bare truthiness check on the stored key is exactly the bug: any
+      // 12+ character string saved by an older build read as "Active ✓".
+      expect(src).not.toMatch(/byokGeminiKey \? '/);
+      expect(src).not.toMatch(/schoolByokGeminiKey \? '/);
+    });
+  }
+});

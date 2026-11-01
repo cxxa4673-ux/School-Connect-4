@@ -11,7 +11,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
-import { geminiKeyProblem } from '../../lib/geminiKey';
+import { geminiKeyProblem, isGeminiKey } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
 import {
   ensureInstitutionLicense,
@@ -163,7 +163,9 @@ export const InstitutionSeatControlPanel: React.FC = () => {
           >
             <KeyRound className="h-3.5 w-3.5" />
             <span>
-              {license.schoolByokGeminiKey ? 'Campus AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Connect Campus AI Key'}
+              {/* Same rule as the quota engine: an unusable stored value is not
+                  a campus key and must not be advertised as one. */}
+              {isGeminiKey(license.schoolByokGeminiKey) ? 'Campus AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Connect Campus AI Key'}
             </span>
           </Button>
         </div>

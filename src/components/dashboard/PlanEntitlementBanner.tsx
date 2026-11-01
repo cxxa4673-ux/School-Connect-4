@@ -14,7 +14,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
-import { geminiKeyProblem } from '../../lib/geminiKey';
+import { geminiKeyProblem, isGeminiKey } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
 import {
   bandForClass,
@@ -414,7 +414,13 @@ export const PlanEntitlementBanner: React.FC = () => {
               onClick={() => setShowByokBox((v) => !v)}
             >
               <KeyRound className="h-3.5 w-3.5" />
-              <span>{eff.subscription.byokGeminiKey ? 'Own AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Use Own AI Key (Free AI)'}</span>
+              {/*
+                Shape-checked, like the quota engine. A stored value that is not
+                a Gemini key (saved by an older build that accepted any 12+
+                characters) is dropped by the request builders, so claiming
+                "Own AI Key Active ✓" here promised a key that never answers.
+              */}
+              <span>{isGeminiKey(eff.subscription.byokGeminiKey) ? 'Own AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Use Own AI Key (Free AI)'}</span>
             </Button>
           )}
 
