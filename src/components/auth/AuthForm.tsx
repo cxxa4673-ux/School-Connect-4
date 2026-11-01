@@ -694,6 +694,11 @@ export const AuthForm: React.FC<{
       const result = await loginWithGoogle();
       if (!result.ok && result.error) setError(result.error);
       else done();
+    } catch (err) {
+      // A thrown OAuth exception used to escape: the button stopped spinning
+      // and no message appeared, so the student was left on the login screen
+      // wondering whether anything had happened.
+      setError(err instanceof Error ? err.message : 'Google sign-in could not start. Please try again.');
     } finally {
       setGoogleLoading(false);
     }
