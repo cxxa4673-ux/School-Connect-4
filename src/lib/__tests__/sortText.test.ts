@@ -49,3 +49,20 @@ describe('dateInAppZoneFromIso', () => {
     expect(dateInAppZoneFromIso('not-a-date')).toBe('');
   });
 });
+
+describe('shortDate / daysUntil', () => {
+  it('shows an instant on the Indian day', async () => {
+    const { shortDate } = await import('../learnerCampus');
+    // 2026-10-29T20:30Z = 02:00 IST on the 30th.
+    expect(shortDate('2026-10-29T20:30:00.000Z')).toBe('30 Oct');
+    expect(shortDate('2026-10-29')).toBe('29 Oct');
+    expect(shortDate(null)).toBe('');
+  });
+
+  it('counts days to an instant from the Indian day', async () => {
+    const { daysUntil } = await import('../learnerCampus');
+    const today = new Date('2026-10-29T20:35:00.000Z'); // 02:05 IST on the 30th
+    // 20:00Z on the 31st is 01:30 IST on 1 Nov; from 30 Oct that is 2 days.
+    expect(daysUntil('2026-10-31T20:00:00.000Z', today)).toBe(2);
+  });
+});

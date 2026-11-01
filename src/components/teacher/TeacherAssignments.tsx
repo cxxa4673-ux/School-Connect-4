@@ -19,6 +19,7 @@ import {
 import { teacherInitials } from './TeacherPortalShell';
 import { TeacherPager } from './TeacherPager';
 import { useClientPage } from '../../lib/useClientPage';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { authorizedFetch } from '../../services/serverAuth';
 import {
@@ -519,7 +520,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                       </button>
                     </h3>
                     <p className="assign-meta">
-                      <span>Set {dayLabel(assignment.setOn || assignment.createdAt.slice(0, 10))}</span>
+                      {/* createdAt is an instant: slicing it takes the UTC day, so an assignment
+                          set at 03:00 IST showed "Set" the previous day. */}
+                      <span>Set {dayLabel(assignment.setOn || dateInAppZoneFromIso(assignment.createdAt))}</span>
                       <span>Due {assignment.dueDate ? dayLabel(assignment.dueDate) : '—'}</span>
                       <span>{marks} marks</span>
                       <span>
