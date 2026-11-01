@@ -180,3 +180,28 @@ describe('sort — naye / rating / daam', () => {
     expect(same.map((i) => i.id)).toEqual(['a', 'b']);
   });
 });
+
+describe('priceIsUnreadable / priceMeansFree', () => {
+  it('flags a price that would silently become a free download', async () => {
+    const { priceIsUnreadable } = await import('../storeScope');
+    // `parsePriceToPaise` keeps the digits, so "₹299" is a genuine ₹299 — only
+    // a price with NO digits at all loses its meaning and becomes free.
+    expect(priceIsUnreadable('₹?')).toBe(true);
+    expect(priceIsUnreadable('Contact me')).toBe(true);
+    expect(priceIsUnreadable('N/A')).toBe(true);
+  });
+
+  it('leaves genuinely free and genuinely paid prices alone', async () => {
+    const { priceIsUnreadable } = await import('../storeScope');
+    for (const price of ['', '   ', 'Free', 'FREE', '0', '—', '299', '₹299', '1,499']) {
+      expect(priceIsUnreadable(price)).toBe(false);
+    }
+  });
+
+  it('knows which prices mean free', async () => {
+    const { priceMeansFree } = await import('../storeScope');
+    expect(priceMeansFree('')).toBe(true);
+    expect(priceMeansFree('free')).toBe(true);
+    expect(priceMeansFree('299')).toBe(false);
+  });
+});

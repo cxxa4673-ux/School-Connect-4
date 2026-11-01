@@ -7,6 +7,7 @@ import {
   filterStoreItems,
   listedStoreItems,
   sortStoreItems,
+  priceIsUnreadable,
   STORE_SORTS,
   storeBadge,
   classNumberOf,
@@ -238,6 +239,16 @@ export const BookStore: React.FC = () => {
         earlier.status === 'refund_review'
           ? 'Is item ka refund review chal raha hai — naya order tab banega jab wo resolve ho jaye.'
           : 'Is item ka order pehle se pending hai — payment complete karo ya 48 ghante me apne aap expire hoga.',
+      );
+      return;
+    }
+    // A listing whose price the parser cannot read would create a ₹0 order, and
+    // a ₹0 order is settled on the spot — the PDF would be handed over free.
+    // Refuse it and say who has to fix it; the money side is never guessed.
+    if (priceIsUnreadable(item.price)) {
+      setNotice(
+        'Is listing ka price padha nahi ja sakta (jaise "₹299" ya "Contact me"), isliye order nahi ban sakta. Seller se kehiye ki price me sirf number likhe.',
+        'err',
       );
       return;
     }

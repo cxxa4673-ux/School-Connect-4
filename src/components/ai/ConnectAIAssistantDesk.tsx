@@ -725,7 +725,23 @@ export const ConnectAIAssistant: React.FC = () => {
        * Peek first, spend only after the reply lands: a network failure must not
        * burn a student's last message.
        */
-      const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+      /**
+       * A photo doubt is its own admin-configurable line
+       * ("Photo Doubt Solving", `aiPhotoDoubtLimits`), and every message was
+       * metered as `aiChat`: raising the photo limit changed nothing and a
+       * picture spent a chat message.
+       *
+       * A limit of 0 is "not metered on this plan" — the dashboard promises
+       * free Photo Doubt and today's default IS 0, so a picture must keep
+       * working and fall back to the chat allowance. A positive limit is a real
+       * allowance and is enforced.
+       */
+      let quotaKind: 'aiPhoto' | 'aiChat' = imageToSend ? 'aiPhoto' : 'aiChat';
+      let quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
+      if (imageToSend && quota.dailyLimit <= 0) {
+        quotaKind = 'aiChat';
+        quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
+      }
       // The badge reports the key that answered this very message, not a guess.
       setKeyBadge(describeAiKeySource(quota));
       if (!quota.allowed) {
@@ -759,7 +775,7 @@ export const ConnectAIAssistant: React.FC = () => {
       // The server re-checks the key's shape. If it refused it, the plan/community
       // key answered while the badge above says "your own" — so re-label the badge
       // and let the bubble say it out loud.
-      const consumed = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true, aiQuotaPinFrom(quota));
+      const consumed = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, true, aiQuotaPinFrom(quota));
       setByokSkipped(answer.byokIgnored === true);
       setKeyBadge(answer.byokIgnored ? describeSkippedByok(consumed) : describeAiKeySource(consumed));
       setByokNotice(answer.byokIgnored ? BYOK_SKIPPED_NOTICE : null);

@@ -107,6 +107,31 @@ export const storeBadge = (item: Pick<ResourceItem, 'price'>): StoreBadge =>
 
 /* --------------------------------------------------------- publish checklist */
 
+/**
+ * Does this listing's price text MEAN free?
+ *
+ * `parsePriceToPaise` folds unreadable text ("Contact me", "abc", "—") to 0, and
+ * 0 means settled/free in `buildOrder`. The publish checklist and the seller
+ * forms now refuse such text, but listings created BEFORE that guard are still
+ * in the store — so the buy path must not turn "₹299" or "Contact me" into a
+ * free download either. Only an empty price or an explicit free word is free;
+ * anything else must parse to a positive amount.
+ */
+export const priceMeansFree = (price?: string | null): boolean => {
+  const raw = String(price ?? '').trim();
+  if (!raw) return true;
+  if (/^(free|nil|none|0|—|-)$/i.test(raw)) return true;
+  return parsePriceToPaise(raw) === 0;
+};
+
+/** A paid-looking price the parser cannot read — the seller must be asked. */
+export const priceIsUnreadable = (price?: string | null): boolean => {
+  const raw = String(price ?? '').trim();
+  if (!raw) return false;
+  if (/^(free|nil|none|0|—|-)$/i.test(raw)) return false;
+  return parsePriceToPaise(raw) === 0;
+};
+
 export type PublishCheck = { ok: boolean; problems: string[] };
 
 /**
@@ -138,9 +163,7 @@ export const publishChecklist = (
    * the order is created settled). Same rule as the seller form: empty or the
    * word "free" means free; anything else must contain a number.
    */
-  const rawPrice = String(item.price ?? '').trim();
-  const priceIsFreeWord = !rawPrice || /^(free|nil|none|0|—|-)$/i.test(rawPrice);
-  if (!priceIsFreeWord && parsePriceToPaise(rawPrice) === 0) {
+  if (priceIsUnreadable(item.price)) {
     problems.push('Price me sirf number likho (jaise 299 ya ₹299) — warna listing free ban jayegi.');
   }
   const paise = parsePriceToPaise(item.price);
