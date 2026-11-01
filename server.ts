@@ -84,6 +84,7 @@ import { resolveRequestOrigin } from './src/server/requestOrigin';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
 import { probeOutbound } from './src/server/netProbe';
+import { normalizeApiKey } from './src/lib/apiKey';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { registerDemoSchool, createDemoLensMiddleware, removeDemoDataset } from './src/server/demoSchool';
@@ -882,11 +883,16 @@ let lastAiKeyCheck: {
   answeredCorrectly?: boolean;
 } | null = null;
 
+// A student testing a key retries while something is broken — that is exactly
+// when the limit must not become a second, unrelated failure. 30/hour became a
+// wall after ~15 presses (each press could spend two attempts); 120/hour still
+// stops abuse (every check is a real Google call, and abuse is also bounded by
+// auth + the IP budget) while never blaming a key for our own counter.
 const aiKeyCheckLimiter = makeLimiter(
   'rl:aikey',
   60 * 60 * 1000,
-  30,
-  'Too many AI key checks. Please wait a few minutes and try again.'
+  120,
+  'Abhi bahut zyada key checks ho gaye. Key galat nahi hai — kuch minute baad dobara dabayein.',
 );
 
 const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 60, 'The demo is being set up. Please wait a minute and retry.');
@@ -2179,7 +2185,12 @@ app.post('/api/ai/probe', requireAiAuth, claimAiBudgetMw, async (req: Request, r
  */
 app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Request, res: Response) => {
   try {
-    const raw = sanitizeString(req.body?.key, 200).trim();
+    // 300, not 200: the shape allows up to 300 characters, and a 250-character
+    // key used to be silently truncated here and then reported as "not a key".
+    // Invisible characters (newline, zero-width space) are stripped rather than
+    // rejected — a paste that carries one is still a valid key.
+    const parsed = normalizeApiKey(req.body?.key);
+    const raw = parsed.cleaned;
     if (!raw) {
       return res.json({
         ok: false,
@@ -2195,7 +2206,7 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
     // `AIza…` AND `AQ.Ab8RN6…` keys, so demanding `AIza` told students with a
     // perfectly good key "this does not look like a key" without asking Google.
     // Whatever gets past this is decided by Google, by asking it a question.
-    if (!looksLikeApiKey(raw)) {
+    if (!parsed.ok) {
       return res.json({
         ok: false,
         verdict: 'shape',
@@ -2203,8 +2214,13 @@ app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Requ
         latencyMs: 0,
         fingerprint: '',
         retryable: false,
+        detail: parsed.reason,
         message:
-          'Key me space/newline aa gaya lagta hai, ya ye bahut chhoti hai. Poori key ek hi line me dobara copy karein (AIza… aur AQ… dono formats chalte hain).',
+          parsed.reason === 'too-long'
+            ? 'Ye key bahut lambi hai (300 characters se zyada) — lagta hai galti se extra text copy ho gaya. Sirf key copy karein.'
+            : parsed.reason === 'too-short'
+              ? 'Ye key bahut chhoti hai — lagta hai adhoori copy hui. AI Studio se poori key dobara copy karein.'
+              : 'Key me aise characters hain jo API key me nahi hote. AI Studio se poori key dobara copy karein (AIza… aur AQ… dono formats chalte hain).',
       });
     }
     // Test against the model the chain will actually use, so a "valid" verdict

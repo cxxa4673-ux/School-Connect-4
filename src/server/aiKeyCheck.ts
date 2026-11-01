@@ -38,6 +38,12 @@
  * Anything else about the key is decided by Google, by asking it something.
  */
 
+import {
+  API_KEY_SHAPE as SHARED_KEY_SHAPE,
+  cleanApiKey,
+  keyFingerprint,
+  looksLikeApiKey as looksLikeApiKeyShared,
+} from '../lib/apiKey';
 import dns from 'node:dns';
 import https from 'node:https';
 import net from 'node:net';
@@ -50,24 +56,21 @@ import net from 'node:net';
  * the two things that are always wrong — a value with spaces/newlines in it
  * (a broken copy-paste) and an implausible length — and nothing else.
  */
-export const API_KEY_SHAPE = /^[A-Za-z0-9._~+\/-]{20,300}$/;
+export const API_KEY_SHAPE = SHARED_KEY_SHAPE;
 
 /** Kept for older callers/tests: the same, prefix-agnostic check. */
 export const GEMINI_KEY_SHAPE = API_KEY_SHAPE;
 
 /** Same test the routes use, so browser and server agree on "looks like a key". */
 export function looksLikeApiKey(value: unknown): value is string {
-  return typeof value === 'string' && API_KEY_SHAPE.test(value.trim());
+  return looksLikeApiKeyShared(value);
 }
 
 /** @deprecated name only — keys are not required to start with `AIza` any more. */
 export const looksLikeGeminiKey = looksLikeApiKey;
 
-/** `…4f2a` — enough to tell two keys apart in a UI, useless to an attacker. */
-export function keyFingerprint(key: string): string {
-  const clean = String(key || '').trim();
-  return clean.length >= 4 ? `…${clean.slice(-4)}` : '';
-}
+export { normalizeApiKey, API_KEY_MAX_CHARS } from '../lib/apiKey';
+export { cleanApiKey, keyFingerprint };
 
 /** Remove every occurrence of the key from a message we are about to return. */
 export function redactApiKey(text: string, key: string): string {
@@ -390,7 +393,10 @@ export async function transportProfile(host: string, capMs = 3_500): Promise<str
  */
 export async function checkGeminiKey(key: string, opts: CheckOptions = {}): Promise<AiKeyCheckResult> {
   const started = Date.now();
-  const clean = String(key || '').trim();
+  // Whitespace INSIDE a pasted key (a newline from the console, a zero-width
+  // space from a chat app) is removed before anything else: it is never part of
+  // a key, and it used to turn a valid paste into "key me space aa gaya".
+  const clean = cleanApiKey(key);
   const fingerprint = keyFingerprint(clean);
   const base = (opts.baseUrl || DEFAULT_BASE).replace(/\/+$/, '');
   const doFetch = opts.fetchImpl || fetch;

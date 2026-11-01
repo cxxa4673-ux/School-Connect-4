@@ -1,3 +1,7 @@
+See also: **`docs/BYOK_KEY_SCENARIOS.md`** — the complete scenario table for the
+key lifecycle (paste → verify → save → chat → stored proof), pinned by
+`src/services/__tests__/byokScenarios.test.ts`.
+
 # AI provider chain — text: Groq → NVIDIA → Gemini → free.ai
 
 Short version (Hinglish): **ek key download nahi, four-provider chain.** Text
