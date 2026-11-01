@@ -14,6 +14,7 @@ import {
   type StoreSort,
 } from '../../lib/storeScope';
 import { dateInAppZoneFromIso } from '../../lib/appDate';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
   buildReview,
   canReview,
@@ -332,6 +333,15 @@ export const BookStore: React.FC = () => {
         return;
       }
       window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      // A throw here (offline, an expired session, a storage hiccup) used to
+      // escape: the spinner stopped and NO message appeared, so the buyer
+      // pressed Open, nothing happened, and "my book is gone" was the only
+      // conclusion available.
+      setNotice(
+        `File nahi khul payi — ${userFacingMessage(String((err as Error)?.message || err), 'thodi der baad phir try karein.')}`,
+        'err',
+      );
     } finally {
       setOpeningFile(false);
     }
