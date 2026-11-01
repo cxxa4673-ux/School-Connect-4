@@ -114,6 +114,18 @@ describe('publish checklist (moderation queue nahi — bas publish ke waqt check
   });
 
   it('NCERT material paid nahi ho sakta (wo free hai)', () => {
+    // A price with no number in it is parsed as ₹0, i.e. a free download. The
+    // checklist used to pass it because it only asked "is it positive?".
+    // (\`₹ 299/-\` is deliberately NOT in this list: the parser reads the number
+    // out of it, so it is a real ₹299 listing, not a free one.)
+    for (const price of ['abc', 'Contact me', 'N/A']) {
+      const bad = publishChecklist({ ...good, price });
+      expect(bad.ok, price).toBe(false);
+      expect(bad.problems.join(' ')).toMatch(/sirf number/);
+    }
+    expect(publishChecklist({ ...good, price: 'Free' }).ok).toBe(true);
+    expect(publishChecklist({ ...good, price: '' }).ok).toBe(true);
+    expect(publishChecklist({ ...good, price: '299' }).ok).toBe(true);
     const check = publishChecklist({ ...good, title: 'NCERT Physics Class 12', price: '₹299' });
     expect(check.ok).toBe(false);
     expect(check.problems.join(' ')).toMatch(/NCERT/);

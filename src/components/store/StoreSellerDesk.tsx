@@ -152,9 +152,37 @@ export const StoreSellerDesk: React.FC = () => {
   };
 
   const saveEdit = (item: ResourceItem) => {
+    const nextTitle = draft.title.trim() || item.title;
+    if (/<[^>]*>/.test(nextTitle)) {
+      say('error', 'Title me markup nahi chalega — sirf text.');
+      return;
+    }
+    /**
+     * The EDIT form had no price check at all. `validateMarketplaceItem` runs on
+     * create, so "abc" was refused there — but an edit could rewrite a ₹299
+     * listing to "abc", and everything downstream reads a price it cannot parse
+     * as ₹0 (`parsePriceToPaise`), i.e. the paid PDF became a free download for
+     * every student. Same rule as create: empty means free, anything else must
+     * be a number.
+     */
+    const nextPrice = draft.price.trim() || item.price;
+    if (nextPrice && !/^(₹|rs\.?|inr)?\s*\d+(?:[.,]\d+)?$/i.test(nextPrice)) {
+      say('error', 'Price sirf number ho — jaise 299 ya ₹299. Khaali chhodo to free.');
+      return;
+    }
+    const check = validateMarketplaceItem({
+      title: nextTitle,
+      tag: draft.tag.trim(),
+      price: nextPrice,
+      authorName: currentUser.name,
+    });
+    if (!check.valid) {
+      say('error', check.message);
+      return;
+    }
     const ok = updateMarketplaceItem(item.id, {
-      title: draft.title.trim() || item.title,
-      price: draft.price.trim() || item.price,
+      title: nextTitle,
+      price: nextPrice,
       tag: draft.tag.trim() || item.tag,
     });
     setEditingId(null);

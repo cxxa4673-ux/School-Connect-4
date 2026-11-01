@@ -129,6 +129,20 @@ export const publishChecklist = (
     problems.push('Sahi PDF/Drive link daalo (https:// se shuru).');
   }
 
+  /**
+   * A price the parser cannot read is ZERO, and zero means free.
+   *
+   * The checklist only asked "is it positive?" — so a teacher who typed "abc",
+   * "₹ 299/-" or "Contact me" published a listing that passed every check and
+   * then handed the PDF to every student for free (`parsePriceToPaise` returns 0,
+   * the order is created settled). Same rule as the seller form: empty or the
+   * word "free" means free; anything else must contain a number.
+   */
+  const rawPrice = String(item.price ?? '').trim();
+  const priceIsFreeWord = !rawPrice || /^(free|nil|none|0|—|-)$/i.test(rawPrice);
+  if (!priceIsFreeWord && parsePriceToPaise(rawPrice) === 0) {
+    problems.push('Price me sirf number likho (jaise 299 ya ₹299) — warna listing free ban jayegi.');
+  }
   const paise = parsePriceToPaise(item.price);
   if (paise > 0 && /ncert/i.test(`${title} ${item.description || ''}`)) {
     problems.push('NCERT material free hi rahega — uski keemat nahi lag sakti.');
