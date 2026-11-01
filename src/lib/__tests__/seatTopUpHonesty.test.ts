@@ -107,3 +107,33 @@ describe('seat assignment refuses non-student IDs', () => {
     expect(res.license.seatStates['SC-STU-5772']).toBe('active');
   });
 });
+
+describe('legacy licence records are normalised', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('a licence saved before seatStates/offlinePayments existed does not blank the panel', () => {
+    // Exactly what an older build left in localStorage.
+    const legacy = {
+      institutionId: inst.id,
+      schoolConnectId: 'SC-INS-7001',
+      institutionName: 'Apex Coaching',
+      planMode: 'standard',
+      planTier: 'A',
+      status: 'active',
+      totalSeats: 40,
+      startDate: '2026-01-01',
+      expiryDate: '2027-01-01',
+    } as unknown as Parameters<typeof ensureInstitutionLicense>[1]['institutionLicenses'][string];
+    const license = ensureInstitutionLicense(inst, {
+      ...loadMonetizationConfig(),
+      institutionLicenses: { 'SC-INS-7001': legacy },
+    });
+    expect(license.seatStates).toEqual({});
+    expect(license.offlinePayments).toEqual([]);
+    expect(license.pendingSeatRequests).toEqual([]);
+    expect(() => Object.entries(license.seatStates)).not.toThrow();
+    expect(license.totalSeats).toBe(40);
+  });
+});

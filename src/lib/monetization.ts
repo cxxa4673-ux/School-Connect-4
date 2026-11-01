@@ -927,7 +927,29 @@ export function ensureInstitutionLicense(
 ): InstitutionLicenseConfig {
   const code = (inst.schoolConnectId || inst.id || 'SC-INS-0000').toUpperCase();
   const existing = config.institutionLicenses[code] || config.institutionLicenses[inst.id];
-  if (existing) return existing;
+  if (existing) {
+    /**
+     * A licence written by an older build has no `seatStates`, no
+     * `offlinePayments` and no `pendingSeatRequests`. Returning it untouched put
+     * `undefined` in front of code that does `Object.entries(license.seatStates)`
+     * or `license.offlinePayments.length` — the admin console and the campus
+     * seat panel blanked with "Cannot convert undefined or null to object".
+     * Every reader gets the same complete shape from here.
+     */
+    return {
+      ...existing,
+      seatStates: existing.seatStates && typeof existing.seatStates === 'object' ? existing.seatStates : {},
+      offlinePayments: Array.isArray(existing.offlinePayments) ? existing.offlinePayments : [],
+      pendingSeatRequests: Array.isArray(existing.pendingSeatRequests) ? existing.pendingSeatRequests : [],
+      featureOverrides:
+        existing.featureOverrides && typeof existing.featureOverrides === 'object' ? existing.featureOverrides : {},
+      totalSeats:
+        Number.isFinite(existing.totalSeats) && existing.totalSeats > 0
+          ? Math.floor(existing.totalSeats)
+          : Math.max(inst.enrolledStudents?.length || inst.totalStudents || 15, 15),
+      monthlySwapsUsed: Number.isFinite(existing.monthlySwapsUsed) ? Math.max(0, existing.monthlySwapsUsed) : 0,
+    };
+  }
 
   const now = new Date();
   // The swap month is the school's month. UTC rolled the counter over at 05:30
