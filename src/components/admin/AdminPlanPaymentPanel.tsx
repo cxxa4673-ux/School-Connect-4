@@ -26,6 +26,7 @@ import {
 } from '../../services/monetizationService';
 import { fetchPlatformCommerceSummary } from '../../services/platformCommerceService';
 import { applyStoreLedger, type StoreLedgerTotals } from '../../lib/storeLedger';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { AdminMonetizationPanel } from './AdminMonetizationPanel';
 import { AI_BOOSTER_PLAN_ID, type PlanAnalyticsSummary, type PlatformEarningsSummary } from '../../lib/monetization';
 
@@ -434,7 +435,8 @@ const PaymentsSubTab: React.FC = () => {
         // row is money that came back.
         amount: Number(row.amount_paise || 0) / 100,
         status,
-        date: String(row.created_at || '').slice(0, 10),
+        // A payment recorded at 02:00 IST must not be dated as yesterday's.
+        date: dateInAppZoneFromIso(row.created_at),
         source: isBooster ? 'booster' : 'plan',
       });
     }

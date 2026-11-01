@@ -22,6 +22,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
@@ -576,9 +577,7 @@ export const SellerPanel: React.FC = () => {
                     <SellerRow
                       key={o.id}
                       title={o.itemTitle}
-                      meta={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)} · ${String(
-                        o.createdAt || '',
-                      ).slice(0, 10)}`}
+                      meta={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)} · ${dateInAppZoneFromIso(o.createdAt)}`}
                       block
                     >
                       <Btn
@@ -713,7 +712,7 @@ export const SellerPanel: React.FC = () => {
                     <SellerRow
                       key={r.id}
                       title={r.userName || 'Student'}
-                      meta={String(r.createdAt).slice(0, 10)}
+                      meta={dateInAppZoneFromIso(r.createdAt)}
                       note={r.text ? `“${r.text}”` : undefined}
                     >
                       <span className="chip chip-marking">

@@ -13,6 +13,7 @@ import {
   storeSubjectOptions,
   type StoreSort,
 } from '../../lib/storeScope';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import {
   buildReview,
   canReview,
@@ -726,7 +727,7 @@ export const BookStore: React.FC = () => {
                         {meta.label}
                       </span>
                       <span className="text-xs text-[var(--muted)]">
-                        {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
+                        {formatPaise(o.amountPaise)} · {dateInAppZoneFromIso(o.createdAt)}
                       </span>
                       {o.status === 'cancelled' && (
                         <span className="text-xs text-[var(--muted)]">
@@ -1044,7 +1045,7 @@ export const BookStore: React.FC = () => {
                             {'★'.repeat(Math.max(1, Math.min(5, r.rating)))}
                           </span>{' '}
                           <span className="text-[var(--muted)]">
-                            {String(r.createdAt || '').slice(0, 10)}
+                            {dateInAppZoneFromIso(r.createdAt)}
                           </span>
                           <p className="text-[var(--muted)]">{r.text}</p>
                         </li>

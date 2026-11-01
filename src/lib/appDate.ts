@@ -96,6 +96,25 @@ export function appToday(): string {
   return dateInAppZone(new Date());
 }
 
+/**
+ * The school's calendar date for a stored timestamp.
+ *
+ * Order rows, purchase history and admin payment rows all carry a full ISO
+ * instant (`2026-10-29T21:30:00.000Z`), and screens printed
+ * `value.slice(0, 10)` — the **UTC** day. A purchase made at 03:00 IST was
+ * therefore shown (and in the seller's ledger, dated) as the previous day.
+ * Anything already in `YYYY-MM-DD` form is returned untouched, so callers that
+ * hold a plain calendar date keep their meaning.
+ */
+export function dateInAppZoneFromIso(value: string | null | undefined): string {
+  const raw = String(value ?? '').trim();
+  if (!raw) return '';
+  if (ISO_DATE.test(raw)) return raw;
+  const stamp = Date.parse(raw);
+  if (!Number.isFinite(stamp)) return '';
+  return dateInAppZone(new Date(stamp));
+}
+
 /** True for a real `YYYY-MM-DD` string (the shape the database stores). */
 export function isIsoDate(value: unknown): value is string {
   return typeof value === 'string' && ISO_DATE.test(value);

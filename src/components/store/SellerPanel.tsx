@@ -23,6 +23,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
@@ -477,7 +478,7 @@ export const SellerPanel: React.FC = () => {
                 <span className="text-xs text-slate-200">{o.itemTitle}</span>
                 <span className="text-xs text-slate-400">
                   {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
-                  {String(o.createdAt || '').slice(0, 10)}
+                  {dateInAppZoneFromIso(o.createdAt)}
                 </span>
                 <span className="ml-auto flex items-center gap-1.5">
                   <Button
@@ -609,7 +610,7 @@ export const SellerPanel: React.FC = () => {
                 </span>
                 {r.text && <span className="text-xs text-slate-400 truncate">“{r.text}”</span>}
                 <span className="ml-auto text-xs text-slate-500">
-                  {String(r.createdAt).slice(0, 10)}
+                  {dateInAppZoneFromIso(r.createdAt)}
                 </span>
               </li>
             ))}

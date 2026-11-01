@@ -29,3 +29,23 @@ describe('compareText', () => {
     expect(compareText(null, undefined, { emptyLast: true })).toBe(0);
   });
 });
+
+describe('dateInAppZoneFromIso', () => {
+  it('dates a late-night purchase on the Indian day, not the UTC day', async () => {
+    const { dateInAppZoneFromIso } = await import('../appDate');
+    // 21:30Z = 03:00 IST the NEXT day — `slice(0, 10)` said the 29th.
+    expect(dateInAppZoneFromIso('2026-10-29T21:30:00.000Z')).toBe('2026-10-30');
+  });
+
+  it('leaves a plain calendar date alone', async () => {
+    const { dateInAppZoneFromIso } = await import('../appDate');
+    expect(dateInAppZoneFromIso('2026-10-29')).toBe('2026-10-29');
+  });
+
+  it('returns an empty string for junk instead of "Invalid Date"', async () => {
+    const { dateInAppZoneFromIso } = await import('../appDate');
+    expect(dateInAppZoneFromIso('')).toBe('');
+    expect(dateInAppZoneFromIso(null)).toBe('');
+    expect(dateInAppZoneFromIso('not-a-date')).toBe('');
+  });
+});
