@@ -754,36 +754,47 @@ export const SyllabusTracker: React.FC = () => {
           syllabusStatus: t.syllabusStatus,
         }));
 
-      let result;
-      if (editingChapterId) {
-        result = await updateSyllabusChapter(editingChapterId, {
-          name: chapterForm.name.trim(),
-          standardClass: chapterForm.standardClass,
-          targetExam: chapterForm.targetExam,
-          exams: [chapterForm.targetExam],
-          weightagePercent: chapterForm.weightagePercent,
-          expectedQuestions: chapterForm.expectedQuestions,
-          isHighYield: chapterForm.isHighYield,
-          topics: validTopics,
+      let result: { ok: boolean; message: string };
+      try {
+        if (editingChapterId) {
+          result = await updateSyllabusChapter(editingChapterId, {
+            name: chapterForm.name.trim(),
+            standardClass: chapterForm.standardClass,
+            targetExam: chapterForm.targetExam,
+            exams: [chapterForm.targetExam],
+            weightagePercent: chapterForm.weightagePercent,
+            expectedQuestions: chapterForm.expectedQuestions,
+            isHighYield: chapterForm.isHighYield,
+            topics: validTopics,
+          });
+        } else {
+          const newChapterId = `ch_${teacherSubject.toLowerCase().slice(0, 3)}_${Date.now().toString(36)}`;
+          result = await addSyllabusChapter({
+            id: newChapterId,
+            subject: teacherSubject,
+            name: chapterForm.name.trim(),
+            standardClass: chapterForm.standardClass,
+            targetExam: chapterForm.targetExam,
+            exams: [chapterForm.targetExam],
+            weightagePercent: chapterForm.weightagePercent,
+            expectedQuestions: chapterForm.expectedQuestions,
+            isHighYield: chapterForm.isHighYield,
+            formulaSheetAvailable: true,
+            status: 'Not Started',
+            topics: validTopics,
+          });
+        }
+      } catch (err) {
+        // A throw used to leave "Saving…" on forever and the typed chapter
+        // silently unsaved; keep the modal open and say why.
+        setChapterMsg({
+          ok: false,
+          text: err instanceof Error && err.message ? err.message : 'Chapter save nahi hua. Dobara try karein.',
         });
-      } else {
-        const newChapterId = `ch_${teacherSubject.toLowerCase().slice(0, 3)}_${Date.now().toString(36)}`;
-        result = await addSyllabusChapter({
-          id: newChapterId,
-          subject: teacherSubject,
-          name: chapterForm.name.trim(),
-          standardClass: chapterForm.standardClass,
-          targetExam: chapterForm.targetExam,
-          exams: [chapterForm.targetExam],
-          weightagePercent: chapterForm.weightagePercent,
-          expectedQuestions: chapterForm.expectedQuestions,
-          isHighYield: chapterForm.isHighYield,
-          formulaSheetAvailable: true,
-          status: 'Not Started',
-          topics: validTopics,
-        });
+        return;
+      } finally {
+        setChapterBusy(false);
       }
-      setChapterBusy(false);
       // Honest outcome: the modal stays OPEN on a failure (so the typed chapter
       // is not lost) and shows why, instead of closing on a save that never
       // reached the database.

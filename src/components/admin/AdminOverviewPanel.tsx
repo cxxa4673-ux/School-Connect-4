@@ -114,12 +114,28 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
     setRefundReviewError('');
     setHealthError('');
 
-    const [analyticsResult, listingsResult, refundReviewResult, healthResult] = await Promise.all([
+    // `Promise.all` rejects on the FIRST throw: one unreachable endpoint used to
+    // skip every branch below and leave the welcome card on its skeleton for the
+    // rest of the session — no data and, worse, no error saying why. All four
+    // settle independently now, and each failure names itself.
+    const settled = await Promise.allSettled([
       fetchPlatformAnalytics(profile),
       fetchAdminListings(profile),
       fetchPlatformCommerceOrders('refund_review', '', 0, profile),
       fetchRuntimeHealth(),
-    ]);
+    ] as const);
+    const unwrap = <T,>(index: number, fallback: string): { ok: boolean; message?: string; data?: T } => {
+      const row = settled[index];
+      if (row.status === 'rejected') {
+        const reason = row.reason instanceof Error ? row.reason.message : '';
+        return { ok: false, message: reason || fallback };
+      }
+      return row.value as { ok: boolean; message?: string; data?: T };
+    };
+    const analyticsResult = unwrap<{ analytics: PlatformAnalytics }>(0, 'Analytics load nahi hui.');
+    const listingsResult = unwrap<{ listings: { listingStatus: string }[] }>(1, 'Institute approvals load nahi hui.');
+    const refundReviewResult = unwrap<{ rows: unknown[]; hasMore: boolean; truncated: boolean }>(2, 'Refund review queue could not be loaded.');
+    const healthResult = unwrap<RuntimeHealth>(3, 'System health abhi available nahi hai.');
 
     if (analyticsResult.ok && analyticsResult.data) {
       setAnalytics(analyticsResult.data.analytics);
@@ -152,11 +168,12 @@ export const AdminOverviewPanel: React.FC<{ onNavigate: (section: string) => voi
       setHealth(null);
       setHealthError(healthResult.message || 'System health abhi available nahi hai.');
     }
-    setLoading(false);
   }, [profile]);
 
   React.useEffect(() => {
-    void load();
+    // The skeleton must clear even if something unexpected escapes `load`:
+    // an unhandled rejection here is an invisible admin dashboard.
+    void load().finally(() => setLoading(false));
   }, [load]);
 
   const firstName = currentUser.name?.trim().split(/\s+/)[0] || 'Admin';

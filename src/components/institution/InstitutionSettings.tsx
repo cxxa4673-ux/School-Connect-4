@@ -95,9 +95,19 @@ const InstitutionSettings: React.FC = () => {
 
   const saveDesignation = async () => {
     setDesignationBusy(true);
-    const result = await changeInstituteDesignation(designation);
-    setDesignationBusy(false);
-    setMessage({ ok: result.ok, text: result.message });
+    try {
+      const result = await changeInstituteDesignation(designation);
+      setMessage({ ok: result.ok, text: result.message });
+    } catch (err) {
+      // A throw left the button disabled with no message at all — the office
+      // could not tell whether the campus role had changed.
+      setMessage({
+        ok: false,
+        text: err instanceof Error && err.message ? err.message : 'Designation save nahi hua. Dobara try karein.',
+      });
+    } finally {
+      setDesignationBusy(false);
+    }
   };
 
   const visibleSections = SECTIONS.filter((entry) => !entry.cap || hasCampusCap(currentUser, entry.cap));

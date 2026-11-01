@@ -195,13 +195,20 @@ export const ProfileModal: React.FC = () => {
     if (!linkKind) return;
     setLinkBusy(true);
     setLinkErr('');
-    const res = await sendContactLinkCode(linkKind, linkValue);
-    setLinkBusy(false);
-    if (res.ok) {
-      setLinkDev(res.devOtp || '');
-      setLinkStage('code');
-    } else {
-      setLinkErr(res.error || 'Could not send a code.');
+    try {
+      const res = await sendContactLinkCode(linkKind, linkValue);
+      if (res.ok) {
+        setLinkDev(res.devOtp || '');
+        setLinkStage('code');
+      } else {
+        setLinkErr(res.error || 'Could not send a code.');
+      }
+    } catch (err) {
+      // "Send code" sat on its spinner forever when the request threw, so the
+      // person could not tell whether a code had gone out.
+      setLinkErr(err instanceof Error && err.message ? err.message : 'Could not send a code. Check the connection and retry.');
+    } finally {
+      setLinkBusy(false);
     }
   };
 
@@ -209,18 +216,23 @@ export const ProfileModal: React.FC = () => {
     if (!linkKind) return;
     setLinkBusy(true);
     setLinkErr('');
-    const res = await confirmContactLink(linkKind, linkValue, linkCode);
-    setLinkBusy(false);
-    if (res.ok && res.user) {
-      updateUserProfile({ email: res.user.email, phone: res.user.phone });
-      setLinkOk(
-        linkKind === 'email'
-          ? 'Email address added to your profile.'
-          : 'Mobile number added to your profile.',
-      );
-      setLinkKind('');
-    } else {
-      setLinkErr(res.error || 'Verification failed.');
+    try {
+      const res = await confirmContactLink(linkKind, linkValue, linkCode);
+      if (res.ok && res.user) {
+        updateUserProfile({ email: res.user.email, phone: res.user.phone });
+        setLinkOk(
+          linkKind === 'email'
+            ? 'Email address added to your profile.'
+            : 'Mobile number added to your profile.',
+        );
+        setLinkKind('');
+      } else {
+        setLinkErr(res.error || 'Verification failed.');
+      }
+    } catch (err) {
+      setLinkErr(err instanceof Error && err.message ? err.message : 'Verification failed — check the code and the connection.');
+    } finally {
+      setLinkBusy(false);
     }
   };
 

@@ -217,7 +217,7 @@ export const BookStore: React.FC = () => {
 
       // Gateway ka checkout (Razorpay) — gateway configured hone par.
       if (checkout && String(checkout.provider) === 'razorpay') {
-        const launched = launchGatewayCheckout(checkout.payload, async (payload) => {
+        const launched = await launchGatewayCheckout(checkout.payload, async (payload) => {
           const verified = await verifyThroughServer({ ...(payload as object), orderId: order.id });
           if (!verified.ok) {
             if (verified.status === 'failed') {
@@ -1145,23 +1145,44 @@ const loadRazorpayScript = (): Promise<boolean> =>
     if (w.Razorpay) return resolve(true);
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
+    /**
+     * A blocked CDN (school wifi, ad-blocker, firewall) fires neither `onload`
+     * nor `onerror` — the promise never settled, so "Buy" spun forever with no
+     * message and no order. Cap the wait and let the caller say what happened.
+     */
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      resolve(ok);
+    };
+    const timer = window.setTimeout(() => finish(false), 12000);
+    script.onload = () => finish(true);
+    script.onerror = () => finish(false);
     document.body.appendChild(script);
   });
 
-const launchGatewayCheckout = (
+/**
+ * Opens the Razorpay window, loading the CDN script first if needed.
+ *
+ * Returns `false` only when the checkout genuinely could not be opened. It used
+ * to return `false` for "the script is still downloading" as well, and the
+ * caller then told the buyer *"Payment window khul nahi payi — order book ho
+ * gaya, seller confirm karega"* — while the window opened a second later. The
+ * buyer read that as "the gateway is broken, pay the seller directly" and could
+ * pay twice. Awaiting the load makes the message match what happened.
+ */
+const launchGatewayCheckout = async (
   payload: Record<string, unknown>,
   onDone: (response: RazorpayHandlerResponse) => void,
-): boolean => {
+): Promise<boolean> => {
   const w = window as unknown as {
     Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
   };
   if (!w.Razorpay) {
-    void loadRazorpayScript().then((ok) => {
-      if (ok) launchGatewayCheckout(payload, onDone);
-    });
-    return false;
+    const loaded = await loadRazorpayScript();
+    if (!loaded || !w.Razorpay) return false;
   }
   const checkout = new w.Razorpay({
     ...payload,

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useEscapeClose } from '../../lib/useEscapeClose';
+import { getRoleFromId, isValidIdFormat } from '../../lib/validate';
 import { Search, UserPlus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -426,8 +427,14 @@ const InstitutionStudents: React.FC<{
                   setEnrolNote({ ok: false, text: 'Enter the student’s School-Connect ID.' });
                   return;
                 }
-                if (!/^SC-STU-[A-Z0-9]+$/.test(studentId)) {
-                  setEnrolNote({ ok: false, text: 'A student ID looks like SC-STU-4821.' });
+                // Same shape the server and every other linking path enforce:
+                // 4, 6 or 8 digits. `[A-Z0-9]+` accepted "SC-STU-ABCD", sent an
+                // invite that could never be delivered, and said it was sent.
+                if (!isValidIdFormat(studentId) || getRoleFromId(studentId) !== 'STU') {
+                  setEnrolNote({
+                    ok: false,
+                    text: 'A student ID looks like SC-STU-4821 (or SC-STU-12345678). Check the digits and try again.',
+                  });
                   return;
                 }
                 if (!enrolBatch) {
@@ -435,10 +442,19 @@ const InstitutionStudents: React.FC<{
                   return;
                 }
                 setEnrolBusy(true);
-                const result = await addStudentToInstitution(studentId, enrolBatch);
-                setEnrolBusy(false);
-                setEnrolNote({ ok: result.ok, text: result.message });
-                if (result.ok) setEnrolId('');
+                try {
+                  const result = await addStudentToInstitution(studentId, enrolBatch);
+                  setEnrolNote({ ok: result.ok, text: result.message });
+                  if (result.ok) setEnrolId('');
+                } catch (err) {
+                  // A throw froze the modal: "Sending…" forever, no message.
+                  setEnrolNote({
+                    ok: false,
+                    text: err instanceof Error && err.message ? err.message : 'Invite bheja nahi ja saka. Dobara try karein.',
+                  });
+                } finally {
+                  setEnrolBusy(false);
+                }
               }}
             >
               <div className="modal-header">

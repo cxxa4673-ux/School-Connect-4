@@ -112,6 +112,21 @@ export const AdminMonetizationPanel: React.FC = () => {
     noticeTimer.current = window.setTimeout(() => setNotice(null), 5000) as unknown as number;
   };
 
+  /**
+   * A toggle here edits local state; nothing reaches students until "Publish
+   * Live Changes". The header claims "changes apply immediately", so an admin
+   * who pauses a plan (or repriced one) and navigates away loses the edit and
+   * keeps selling at the old price — with no hint it was never saved. Track the
+   * unsaved delta and say so.
+   */
+  const hasUnpublishedChanges = useMemo(() => {
+    try {
+      return JSON.stringify(config) !== JSON.stringify(loadMonetizationConfig());
+    } catch {
+      return false;
+    }
+  }, [config]);
+
   const handleSaveLiveConfig = (nextConfig = config, msg = 'Live pricing & feature quotas published across the platform! Existing active subscribers remain grandfathered at their locked price until renewal.') => {
     const saved = saveMonetizationConfig(nextConfig);
     setConfig(saved);
@@ -286,6 +301,14 @@ export const AdminMonetizationPanel: React.FC = () => {
               <CheckCircle2 className="h-3.5 w-3.5" />
               Publish Live Changes
             </Button>
+            {hasUnpublishedChanges && (
+              <span
+                role="status"
+                className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-200"
+              >
+                Unpublished edits — students still see the saved pricing until you publish.
+              </span>
+            )}
           </div>
         </div>
 

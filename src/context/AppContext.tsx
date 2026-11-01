@@ -7518,7 +7518,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (getStorageModeFromConfig() !== 'supabase') return;
     if (Array.isArray(test.questions) && test.questions.length > 0) return;
     setTestPaperLoading(true);
-    const result = await fetchTestPaper(test.id).finally(() => setTestPaperLoading(false));
+    let result: Awaited<ReturnType<typeof fetchTestPaper>>;
+    try {
+      result = await fetchTestPaper(test.id);
+    } catch {
+      /**
+       * The student is ALREADY sitting in the engine with a paper that has no
+       * questions (cloud mode hands them out only through `test_paper()`). A
+       * thrown fetch used to leave them there: submitting an empty paper scores
+       * zero and burns an attempt. Send them back with the reason instead.
+       */
+      setTestPaperNotice('Paper load nahi hua — server se connection nahi bana. Dobara try karein.');
+      setActiveTest(null);
+      setCurrentView('test-series');
+      return;
+    } finally {
+      setTestPaperLoading(false);
+    }
     if (!result.ok) {
       // `locked` should not happen (the caller checked), but if the clocks
       // disagree the database wins — say so rather than showing an empty paper.
