@@ -44,7 +44,7 @@ import {
   saveLastSelection,
 } from '../../lib/studyToolOptions';
 import { freeaiTts } from '../../services/freeaiService';
-import { checkAndConsumeAiQuota } from '../../services/monetizationService';
+import { aiQuotaPinFrom, checkAndConsumeAiQuota } from '../../services/monetizationService';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { getStorageMode } from '../../lib/config';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
@@ -678,11 +678,11 @@ export const AIStudyTools: React.FC = () => {
       // retention) and it counted against the quota (the call above only
       // CHECKED the quota; charging it is what makes the daily cap real).
       resultAtRef.current = new Date().toISOString();
-      // Re-read after charging: the engine may fall through to the next
-      // source once this one's counter is spent.
+      // Settle against the SAME key that answered (`aiQuotaPinFrom`), so the
+      // badge and the charged counter always describe one key.
       setKeyBadge(
         describeAiKeySource(
-          checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true),
+          checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true, aiQuotaPinFrom(quota)),
         ),
       );
       setResult(data);

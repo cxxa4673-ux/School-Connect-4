@@ -45,6 +45,7 @@ import {
   saveUserByokGeminiKey,
   loadUserSubscription,
   checkAndConsumeAiQuota,
+  aiQuotaPinFrom,
 } from '../../services/monetizationService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
 import { geminiKeyProblem } from '../../lib/geminiKey';
@@ -758,7 +759,7 @@ export const ConnectAIAssistant: React.FC = () => {
       // The server re-checks the key's shape. If it refused it, the plan/community
       // key answered while the badge above says "your own" — so re-label the badge
       // and let the bubble say it out loud.
-      const consumed = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      const consumed = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true, aiQuotaPinFrom(quota));
       setByokSkipped(answer.byokIgnored === true);
       setKeyBadge(answer.byokIgnored ? describeSkippedByok(consumed) : describeAiKeySource(consumed));
       setByokNotice(answer.byokIgnored ? BYOK_SKIPPED_NOTICE : null);

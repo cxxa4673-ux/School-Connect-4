@@ -821,12 +821,40 @@ export function getCommunityKey(): string | undefined {
  * No "unlimited" — every key has daily limits. When all keys are exhausted,
  * the user falls back to their plan's quota. If the plan quota is also
  * exhausted, AI is unavailable for that day.
+ *
+ * `pin` closes an accounting hole: the UI asks this function TWICE — once with
+ * `consume: false` to decide which key to spend for the request, then again
+ * with `consume: true` once the answer arrived. Without a pin the second call
+ * re-ran the whole selection, and because a community key is picked at RANDOM
+ * it usually charged a DIFFERENT pool key than the one that answered: the key
+ * that did the work kept a free slot, a key that never answered burned one, and
+ * an exhausted pool key could silently answer past its limit.
  */
+export type AiQuotaPin = {
+  byokSource: 'user' | 'community' | 'campus';
+  byokKey: string;
+};
+
+/**
+ * The key to settle a run against: whatever the check-time selection reported.
+ * Pass the result of the `consume: false` call into the `consume: true` one so
+ * both name the same key (see `AiQuotaPin`).
+ */
+export function aiQuotaPinFrom(result: {
+  usingByok?: boolean;
+  byokSource?: 'user' | 'community' | 'campus';
+  byokKey?: string;
+} | null | undefined): AiQuotaPin | null {
+  if (!result?.usingByok || !result.byokSource || !result.byokKey) return null;
+  return { byokSource: result.byokSource, byokKey: result.byokKey };
+}
+
 export function checkAndConsumeAiQuota(
   user: Pick<UserProfile, 'id' | 'role' | 'schoolConnectId' | 'institutionId' | 'standardClass'>,
   kind: 'aiChat' | 'aiTools' | 'aiPhoto' | 'aiVoice',
   institution?: Institution | null,
   consume = true,
+  pin?: AiQuotaPin | null,
 ): {
   allowed: boolean;
   usingByok: boolean;
@@ -845,6 +873,63 @@ export function checkAndConsumeAiQuota(
 
   const userKey = sub.byokGeminiKey?.trim();
   const schoolKey = eff.license?.schoolByokGeminiKey?.trim();
+
+  // ── Pinned charge: settle the run against the key that ACTUALLY answered ──
+  if (consume && pin?.byokKey) {
+    if (pin.byokSource === 'user' && isGeminiKey(userKey) && pin.byokKey === userKey) {
+      sub.byokDailyUsage[kind] = (sub.byokDailyUsage[kind] || 0) + 1;
+      sub.byokMonthlyUsage[kind] = (sub.byokMonthlyUsage[kind] || 0) + 1;
+      saveUserSubscription(sub);
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: userKey,
+        byokSource: 'user',
+        dailyUsed: sub.byokDailyUsage[kind],
+        dailyLimit: 200,
+        monthlyUsed: sub.byokMonthlyUsage[kind],
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+    if (pin.byokSource === 'campus' && isGeminiKey(schoolKey) && pin.byokKey === schoolKey) {
+      sub.campusByokDailyUsage[kind] = (sub.campusByokDailyUsage[kind] || 0) + 1;
+      sub.campusByokMonthlyUsage[kind] = (sub.campusByokMonthlyUsage[kind] || 0) + 1;
+      saveUserSubscription(sub);
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: schoolKey,
+        byokSource: 'campus',
+        dailyUsed: sub.campusByokDailyUsage[kind],
+        dailyLimit: 300,
+        monthlyUsed: sub.campusByokMonthlyUsage[kind],
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+    if (pin.byokSource === 'community') {
+      const entry = getCommunityKeyPool().find((candidate) => candidate.key === pin.byokKey);
+      if (entry) {
+        const updated = consumeCommunityKey(entry);
+        if (updated) {
+          return {
+            allowed: true,
+            usingByok: true,
+            byokKey: updated.key,
+            byokSource: 'community',
+            dailyUsed: updated.dailyUsed,
+            dailyLimit: updated.dailyLimit,
+            monthlyUsed: 0,
+            monthlyLimit: 99999,
+            boosterRemaining: sub.aiBoosterCredits || 0,
+          };
+        }
+      }
+    }
+    // The pinned key is gone (removed from the pool, or the plan changed) —
+    // fall through and select again rather than refusing a run that answered.
+  }
 
   // ── Guard: Class 1-8 students cannot use their OWN BYOK key ──
   // Community and campus keys are available to all users (school paid for them).

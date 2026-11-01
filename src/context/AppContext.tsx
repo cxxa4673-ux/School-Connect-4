@@ -103,7 +103,7 @@ import {
   isSchoolLinked,
 } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
-import { checkAndConsumeAiQuota } from '../services/monetizationService';
+import { aiQuotaPinFrom, checkAndConsumeAiQuota } from '../services/monetizationService';
 import { healBrokenImage } from '../services/uploadService';
 import { saveAiChatArchive, saveChatMessageBuckets } from '../lib/localChatStorage';
 import { newestFirstVariants, writeWithinBudget } from '../lib/quotaSafeStorage';
@@ -9917,7 +9917,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         undefined,
         quota.byokKey
       );
-      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true, aiQuotaPinFrom(quota));
       addAIMessage({
         sender: 'ai',
         text: answer.text,

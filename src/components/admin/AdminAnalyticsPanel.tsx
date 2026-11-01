@@ -277,7 +277,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
               </div>
               <p className="text-xs text-slate-600 mt-2">Aggregates only — individual user names or emails are not exposed here.</p>
               {data.attemptsTruncated && (
-                <p className="text-xs text-amber-300/80 mt-1">
+                <p className="text-xs text-amber-300 mt-1">
                   Built from the first {data.attemptsScanned.toLocaleString()} of {data.attempts.toLocaleString()} attempts —
                   the buckets and the top-tests list below describe that scan, not the whole table.
                   {data.userActivityBuckets.zero === null && ' "No attempts yet" cannot be counted until the scan covers every attempt.'}
@@ -291,7 +291,7 @@ export const AdminAnalyticsPanel: React.FC = () => {
               ) : (
                 <div className="space-y-1.5">
                   {data.attemptsTruncated && (
-                    <p className="text-xs text-amber-300/80 mb-1.5">
+                    <p className="text-xs text-amber-300 mb-1.5">
                       Counts are from the first {data.attemptsScanned.toLocaleString()} attempts scanned.
                     </p>
                   )}
