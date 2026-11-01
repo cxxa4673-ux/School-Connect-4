@@ -27,7 +27,7 @@ students**. A previous version filled a study history for twenty classmates who
 had no lens to open it — 15 syllabus records, 20 attempts, 40 daily-goal rows and
 about 30 MB of duplicated catalogue that no screen could reach. That is gone.
 
-Every number below was read out of `buildDemoSchool()` on 2026-10-22 and is
+Every number below was read out of `buildDemoSchool()` on 2026-11-01 and is
 pinned by `demoSchool.test.ts`, `demoHeroScopes.test.ts`,
 `demoCompleteness.test.ts`, `demoHeroTeacher.test.ts`, `demoLearnerLenses.test.tsx`
 and `demoLocalStore.test.ts`.
@@ -93,12 +93,12 @@ and the planner look like a single lesson.
 
 | Screen | Kya dikhega | Count |
 |---|---|---|
-| Dashboard | attendance, aaj ke periods, homework, goals, syllabus %, streak | computed |
+| Dashboard | attendance, aaj ke periods, homework, goals, syllabus %, streak | computed; Student A present today, sibling B late |
 | Chat | 15 channels: class group, **5 subject-teacher doubts**, family, notice board, **4 parent–teacher** (two about the younger child), peer study | 15 ch / 67 msg |
 | Syllabus tracker | **5 subjects × 41 chapters / 204 micro-topics** — Physics 67% · Chemistry 53% · Maths 56% · English 73% · CS 73% | 41 ch |
 | Mind Map & Flashcards | 12 decks × 5 cards, 20 due today | 60 cards |
 | PYQ | **180** previous-year questions (Physics / Chemistry / Maths, 2019–2026) | 180 |
-| Test series | 8 school papers + 8 series/PYQ papers | 16 |
+| Test series | 10 papers visible to Student A (8 series/PYQ + 2 matching campus papers); one opens tomorrow, no draft/closed papers leak to the student | 10 |
 | Test history | **24 scorecards**, each with **all five subjects** in different marks | 24 |
 | Bookmarks | 24 saved questions, 6 tags, a note on each | 24 |
 | Daily goals | **60** — 2 per day × 30 days (streak and trend are real) | 60 |
@@ -109,6 +109,7 @@ and the planner look like a single lesson.
 | Library | chapter mind map + notes + formula sheet per chapter (PDF papers every 5th) | 120 |
 | Book store | 12 listings (free + paid), 4 of them Arun's | 12 |
 | My orders | 6 orders: 3 paid, 1 pending, 1 refunded, 1 with a support ticket | 6 |
+| AI tools + assistant history | 2 recent sample generations (flashcards + quiz) and 3 archived AI conversations; clearly tagged offline samples | 2 + 3 |
 
 **Report-card rule:** every attempt carries `Physics · Chemistry · Mathematics ·
 English · Computer Science`, each with its own marks. No subject is ever 0 (a
@@ -124,7 +125,7 @@ inside the same paper and across papers.
 | Gradebook | **18 assignments** (6 per class) inside a campus-wide set of 58 | 58 |
 | Attendance | 15 school days × 195 students + a planted week for his 3 batches | 2,925 |
 | Timetable | 13 sections × 34 periods/week, clash-free | 442 |
-| Tests / question bank | 8 papers, 16 total, behind them a 180-question bank | 16 / 180 |
+| Tests / question bank | 11 campus papers + 8 practice-series papers; includes upcoming, draft and closed lifecycle examples | 19 / 180 |
 | Doubts | 6 subject threads, one resolved | 6 |
 | Planner | **36 lesson plans** over four weeks (taught / ready / draft) | 36 |
 | Library | every chapter of the two hero classes has notes, maps and formula sheets | 120 |
@@ -151,11 +152,11 @@ inside the same paper and across papers.
 | Students | 195 enrolled, section-wise | 195 |
 | Faculty | 24 staff, subject-wise, 2 non-teaching | 24 |
 | Batches | 13 sections, seats, class teacher | 13 |
-| Tests | 8 published papers, 3 seeded attempts | 11 |
-| Attendance | 15 school days × 195 students | 2,925 |
+| Tests | 11 papers (9 published incl. one future-opening, 1 draft, 1 closed) + 3 attempts | 14 |
+| Attendance | 15 school days × 195 students; today includes present + late examples in every section | 2,925 |
 | Timetable | 13 × 34 periods, clash-free | 442 |
 | Public profile | about, facilities, results | 1 |
-| Join requests | khaali — demo visitor koi request nahi bhejta, isliye fake request nahi | 0 |
+| Join requests | 3 pending applicant snapshots + 1 rejected history row; no account or private study data is invented for applicants | 4 |
 | Settings | exams/classes, 13 sections | — |
 | Audit | 8 actions | 8 |
 
@@ -172,7 +173,7 @@ inside the same paper and across papers.
 | `teacher_assignments` | 58 | 6 per Arun section, 4 elsewhere |
 | `teacher_assignment_submissions` | 600 | ~66% submitted |
 | `teacher_assignment_marks` | 726 | graded rows, some blank (absent) |
-| `tests` | 8 | published + scheduled |
+| `tests` | 11 | 9 published (one future-opening), 1 draft, 1 closed |
 | `test_attempts` | 3 | seeded school attempts |
 | `chat_channels` | 15 | class, 6 doubts, 4 parent–teacher (two about the younger child), family, notice, peer |
 | `chat_messages` | 67 | scripted Hinglish-English threads |
@@ -187,7 +188,7 @@ inside the same paper and across papers.
 | **`study_groups`** | 4 | members + join codes + announcements |
 | **`forum_threads`** | 8 | 16 replies, upvotes |
 | **`questions`** | 180 | 3 subjects × 60 |
-| **study `tests` / `test_attempts`** | 16 / 60 | 24 for A, 8 for B, 2 per classmate |
+| **study `tests` / `test_attempts`** | 19 / 60 | 8 practice-series papers + 11 campus lifecycle papers; 24 attempts for A, 8 for B, 2 per classmate |
 | **`marketplace_items`** | 132 | 12 shop listings + 120 library uploads |
 
 Not inside the table map (planted through the app's own writers, see
@@ -199,6 +200,8 @@ Not inside the table map (planted through the app's own writers, see
 | `sc_store_reviews_v1_all` | 4 | one per paid order, 4–5★ with written text |
 | `sc_store_payouts_v1_<teacher>` | 1 | paid, net of platform fee |
 | `sc_teacher_records_<teacher>` | 1 | 36 plans + 3 batches × 5 days of register + class target |
+| `aiChatHistory_<persona>` | 3 per viewable persona | Archived, role-relevant offline examples; no live model claims |
+| `sc_ai_study_history_<student>` | 2 | Reopenable flashcard and quiz samples in AI Study Tools' Recent shelf |
 
 `student_syllabus_records` is the ONLY place a learner's ticks live
 (`src/lib/syllabusProgress.ts` merges them over the catalogue). Deriving a
@@ -243,7 +246,7 @@ percentage straight from `syllabus_chapters` is always 0% — that was the bug.
 | Stored AI report text | report child ke asli rows se compute hoti hai; AI service off hone par "Offline estimate" |
 | Study history for classmates | unka koi lens nahi khulta — roster + 2 scorecards is all they get, by design |
 | Syllabus for classes 6/7/9/10/12 | wahi reason: nobody can open those classes' learner screens |
-| Fake join requests | koi visitor request nahi bhejta, isliye list khaali rehti hai |
+| Applicant account data | Join-request rows are privacy-safe snapshots only; no applicant account, phone, scores or private study data is included |
 
 ---
 

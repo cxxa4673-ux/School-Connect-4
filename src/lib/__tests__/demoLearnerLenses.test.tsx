@@ -102,6 +102,25 @@ describe('demo student lens — every learner screen has real rows', () => {
     expect(chat).toMatch(/doubt/i);
   }, 180_000);
 
+  it('shows the upcoming test while hiding staff-only draft and closed papers', async () => {
+    await bootLens('student');
+    await goToView('test-series' as never);
+    const series = mainText();
+    expect(series).toMatch(/Physics Unit Test 3 — Opens Tomorrow/);
+    expect(series).not.toMatch(/Chemistry Pre-Board — Draft for Review/);
+    expect(series).not.toMatch(/Mathematics Unit Test 1 — Closed/);
+  }, 180_000);
+
+  it('opens AI Tools with saved demo flashcards and quiz history', async () => {
+    await bootLens('student');
+    await goToView('ai-tools' as never);
+    const tools = mainText();
+    expect(tools).toMatch(/AI Tools/i);
+    expect(tools).toMatch(/Current Electricity — Kirchhoff laws/);
+    expect(tools).toMatch(/Electrochemistry — Nernst equation/);
+    expect(tools).not.toMatch(/No history yet|No recent/i);
+  }, 180_000);
+
   it('has chapter mind maps, a real question bank and a non-empty directory', async () => {
     await bootLens('student');
 

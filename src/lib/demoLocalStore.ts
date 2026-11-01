@@ -567,7 +567,7 @@ export function deleteDemoRow(table: string, id: string): boolean {
 
 /** Throw the whole sandbox away. Also called by "Remove". */
 export function clearDemoStore(): void {
-  clearDemoExtras(store?.school?.personas?.teacher?.id);
+  clearDemoExtras(store?.school?.personas?.teacher?.id, store?.school);
   store = null;
   journal = null;
   if (flushTimer) {
