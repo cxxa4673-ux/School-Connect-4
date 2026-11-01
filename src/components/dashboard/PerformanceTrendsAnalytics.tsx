@@ -393,16 +393,26 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Average Score</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-blue-400 font-mono">{aggregateStats.avgScore}</span>
-            <span className="text-xs text-slate-500 font-mono">pts</span>
+            {/* No attempts → no average. "0 pts" on a brand-new account reads
+                as a failed paper rather than "nothing measured yet". */}
+            <span className="text-lg font-black text-blue-400 font-mono">
+              {aggregateStats.totalTests > 0 ? aggregateStats.avgScore : '—'}
+            </span>
+            <span className="text-xs text-slate-500 font-mono">
+              {aggregateStats.totalTests > 0 ? 'pts' : 'no attempts yet'}
+            </span>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Avg Accuracy</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-emerald-400 font-mono">{aggregateStats.avgAccuracy}%</span>
-            <span className="text-xs text-slate-500 font-mono">correct</span>
+            <span className="text-lg font-black text-emerald-400 font-mono">
+              {aggregateStats.totalTests > 0 ? `${aggregateStats.avgAccuracy}%` : '—'}
+            </span>
+            <span className="text-xs text-slate-500 font-mono">
+              {aggregateStats.totalTests > 0 ? 'correct' : 'no attempts yet'}
+            </span>
           </div>
         </div>
 

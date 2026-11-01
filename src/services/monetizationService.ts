@@ -21,6 +21,7 @@ import {
 import type { Institution, UserProfile } from '../types';
 import { dateInAppZone } from '../lib/appDate';
 import { GEMINI_KEY_REFUSED, isGeminiKey } from '../lib/geminiKey';
+import { getRoleFromId, isValidIdFormat, roleTokenToUserRole } from '../lib/validate';
 
 const CONFIG_STORAGE_KEY = 'sc_monetization_config_v3';
 const SUB_STORAGE_PREFIX = 'sc_user_subscription_v3_';
@@ -1282,7 +1283,31 @@ export function updateInstitutionStudentSeat(
 ): { ok: boolean; message: string; license: InstitutionLicenseConfig } {
   const config = loadMonetizationConfig();
   const currentLicense = ensureInstitutionLicense(inst, config);
-  const res = mutateInstitutionSeatState(currentLicense, studentKey, nextState);
+  const key = String(studentKey || '').trim().toUpperCase();
+  /**
+   * A typo must not consume a paid seat.
+   *
+   * `seatStates` is keyed by whatever was typed, and an `active` entry counts
+   * against `totalSeats` — so "SC-STU-577" or a student's NAME burning a seat
+   * leaves the campus one seat short for a real child, with no way to notice
+   * which entry is junk. Anything that is not a student SC-ID is refused;
+   * 'removed' stays allowed so a bad entry recorded earlier can be cleared.
+   */
+  if (nextState !== 'removed' && !isValidIdFormat(key)) {
+    return {
+      ok: false,
+      message: `${key || 'That value'} is not a School-Connect ID — use the student's ID (SC-STU-…) so a typo cannot take up a paid seat.`,
+      license: currentLicense,
+    };
+  }
+  if (nextState !== 'removed' && getRoleFromId(key) !== 'STU') {
+    return {
+      ok: false,
+      message: `${key} is a ${roleTokenToUserRole(getRoleFromId(key)) || 'non-student'} ID — only student IDs can hold a campus seat.`,
+      license: currentLicense,
+    };
+  }
+  const res = mutateInstitutionSeatState(currentLicense, key, nextState);
   if (res.ok) {
     saveInstitutionLicense(res.updated);
   }

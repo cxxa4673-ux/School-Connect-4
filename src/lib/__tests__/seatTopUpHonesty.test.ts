@@ -15,6 +15,7 @@ import {
   loadMonetizationConfig,
   recordInstitutionSeatPayment,
   requestInstitutionSeatTopUp,
+  updateInstitutionStudentSeat,
 } from '../../services/monetizationService';
 import type { Institution } from '../../types';
 
@@ -79,5 +80,30 @@ describe('seat top-up request', () => {
     expect(panel).not.toMatch(/recordInstitutionSeatPayment\(institution, \{/);
     // …and it says the capacity did not change.
     expect(panel).toMatch(/capacity abhi nahi badhi/);
+  });
+});
+
+describe('seat assignment refuses non-student IDs', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('a typo does not burn a paid seat', () => {
+    const res = updateInstitutionStudentSeat(inst, 'SC-STU-577', 'active');
+    expect(res.ok).toBe(false);
+    expect(res.message).toMatch(/not a School-Connect ID/);
+    expect(res.license.seatStates['SC-STU-577']).toBeUndefined();
+  });
+
+  it('a parent/teacher ID cannot hold a student seat', () => {
+    const res = updateInstitutionStudentSeat(inst, 'SC-PAR-12345678', 'active');
+    expect(res.ok).toBe(false);
+    expect(res.message).toMatch(/only student IDs/);
+  });
+
+  it('a real student ID is accepted', () => {
+    const res = updateInstitutionStudentSeat(inst, 'sc-stu-5772', 'active');
+    expect(res.ok).toBe(true);
+    expect(res.license.seatStates['SC-STU-5772']).toBe('active');
   });
 });

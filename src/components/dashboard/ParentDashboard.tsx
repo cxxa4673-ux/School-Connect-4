@@ -368,8 +368,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const buildPdfInput = (): ProgressReportInput => ({
     targetExam: childExamLabel || undefined,
     totalTests: attempts.length,
-    avgScore: attempts.length ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length) : 0,
-    avgAccuracy,
+    // `undefined` when there are no attempts, so the report says "not measured
+    // yet" instead of handing a parent a 0 their child never scored.
+    avgScore: attempts.length
+      ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length)
+      : undefined,
+    avgAccuracy: attempts.length ? avgAccuracy : undefined,
     bestPercentile: shareStats.bestPercentile ?? undefined,
     syllabusPercent: shareStats.syllabusPercent,
     completedTopics: shareStats.doneTopics,

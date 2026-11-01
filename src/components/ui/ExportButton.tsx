@@ -69,12 +69,14 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
           0
         );
         const activity = buildActivitySummary(dailyGoals, testAttempts, 20);
+        // `undefined`, not 0: with no attempts there is no average, and the PDF
+        // says so instead of printing a 0 the student never scored.
         const avgScore = testAttempts.length
           ? Math.round(testAttempts.reduce((s, a) => s + a.score, 0) / testAttempts.length)
-          : 0;
+          : undefined;
         const avgAccuracy = testAttempts.length
           ? Math.round(testAttempts.reduce((s, a) => s + a.accuracy, 0) / testAttempts.length)
-          : 0;
+          : undefined;
         const bestPercentile = testAttempts.reduce((m, a) => Math.max(m, a.percentile || 0), 0);
         // `testAttempts` arrives NEWEST first (AppContext sorts by
         // `completedAt` descending and prepends each new attempt), so `[0]` is
