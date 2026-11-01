@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AlertCircle, CheckCircle2, Clock3, Globe, Save, Send, ShieldCheck, ToggleLeft, ToggleRight, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyCountWithOwner } from '../../lib/faculty';
+import { parseSeatCount } from '../../lib/validate';
 import type { Batch } from '../../types';
 import { InstitutionPageHead, Panel } from './InstitutionUi';
 
@@ -68,7 +69,9 @@ const InstitutionPublicProfile: React.FC = () => {
     const nextBatches: Batch[] = (institution.batches || []).map((b) => ({
       ...b,
       fees: fees[b.id]?.trim() || undefined,
-      totalSeats: seats[b.id]?.trim() ? Math.max(1, Math.round(Number(seats[b.id]))) : undefined,
+      // "twenty" must stay empty — not become NaN (serialised as null, which
+      // breaks every seat count) and not silently become a 1-seat batch.
+      totalSeats: parseSeatCount(seats[b.id]),
     }));
     updateInstitution({
       about: about.trim(),

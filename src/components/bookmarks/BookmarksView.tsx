@@ -3,6 +3,7 @@ import { Button } from '../ui/Button';
 import { seesPYQ } from '../../lib/trackRules';
 import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
+import { compareText } from '../../lib/sortText';
 import { Chip } from '../ui/Chip';
 import { PrepSyncNotice } from '../preparation/PrepUI';
 import { SolutionPanel } from '../study/SolutionPanel';
@@ -84,8 +85,8 @@ export const BookmarksView: React.FC = () => {
       if (tagFilter !== 'All' && b.tag !== tagFilter) return false;
       if (!q) return true;
       return (
-        b.question.questionText.toLowerCase().includes(q) ||
-        b.question.chapter.toLowerCase().includes(q) ||
+        (b.question?.questionText || '').toLowerCase().includes(q) ||
+        (b.question?.chapter || '').toLowerCase().includes(q) ||
         (b.note || '').toLowerCase().includes(q) ||
         (b.tag || '').toLowerCase().includes(q)
       );
@@ -95,7 +96,13 @@ export const BookmarksView: React.FC = () => {
         case 'oldest':
           return compareBookmarkRecency(a, b, 'oldest');
         case 'subject':
-          return a.question.subject.localeCompare(b.question.subject) || a.question.chapter.localeCompare(b.question.chapter) || compareBookmarkRecency(a, b, 'newest');
+          // Cached snapshots from older versions may lack `chapter` / `subject`;
+          // `undefined.localeCompare` used to throw inside sort() and blank the page.
+          return (
+            compareText(a.question?.subject, b.question?.subject) ||
+            compareText(a.question?.chapter, b.question?.chapter) ||
+            compareBookmarkRecency(a, b, 'newest')
+          );
         case 'year':
           return (b.question.year || 0) - (a.question.year || 0) || compareBookmarkRecency(a, b, 'newest');
         case 'newest':

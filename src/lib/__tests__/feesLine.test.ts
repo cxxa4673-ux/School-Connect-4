@@ -28,3 +28,23 @@ describe('feesLine', () => {
     expect(feesLine('₹')).toBe('Fees publish nahi ki');
   });
 });
+
+describe('parseSeatCount', () => {
+  it('reads a plain or noisy number', async () => {
+    const { parseSeatCount } = await import('../validate');
+    expect(parseSeatCount('30')).toBe(30);
+    expect(parseSeatCount(' 1,200 ')).toBe(1200);
+  });
+
+  it('never invents a number for a typo', async () => {
+    const { parseSeatCount } = await import('../validate');
+    // These used to become NaN (stored as null) or a silent 1-seat batch.
+    expect(parseSeatCount('twenty')).toBeUndefined();
+    expect(parseSeatCount('')).toBeUndefined();
+    expect(parseSeatCount('   ')).toBeUndefined();
+    expect(parseSeatCount('0')).toBeUndefined();
+    expect(parseSeatCount(undefined)).toBeUndefined();
+    expect(parseSeatCount(Number.NaN)).toBeUndefined();
+    expect(parseSeatCount(-4)).toBeUndefined();
+  });
+});

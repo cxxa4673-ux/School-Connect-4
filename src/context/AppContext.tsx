@@ -154,6 +154,7 @@ import { accountScopedKeysFor } from '../lib/accountScopedStorage';
 import { embargoMessage, isTestEmbargoed } from '../lib/testEmbargo';
 import { isBrowserOnline, subscribeToBrowserNetwork } from '../lib/networkStatus';
 import { NO_ASSISTANT_VIEWS } from '../lib/assistantVisibility';
+import { compareText } from '../lib/sortText';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -3873,7 +3874,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Keep attempts submitted while this read was in flight, and offline
           // rows waiting to sync. Never import another account's cache.
           for (const row of filterScopedAttempts(prev, currentUser)) merged.set(row.id, row);
-          return [...merged.values()].sort((a, b) => b.completedAt.localeCompare(a.completedAt));
+          // `completedAt` is a DB column: a legacy row can be missing it, and
+          // `undefined.localeCompare` throws inside sort() — which failed the
+          // whole merge and left the previous (stale) attempts on screen.
+          return [...merged.values()].sort((a, b) => compareText(b.completedAt, a.completedAt));
         });
         setDataSyncErrors({ ...getCollectionErrors() });
       }).finally(() => window.clearTimeout(timer));

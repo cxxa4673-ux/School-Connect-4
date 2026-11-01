@@ -6,6 +6,7 @@ import { hasCampusCap } from '../../lib/designations';
 import { facultyRosterWithOwner } from '../../lib/faculty';
 import { useClientPage } from '../../lib/useClientPage';
 import { feesLine } from '../discovery/discoveryHelpers';
+import { parseSeatCount } from '../../lib/validate';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { ClientPager, EmptyState, InstitutionPageHead, Panel } from './InstitutionUi';
 
@@ -84,6 +85,13 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
       setMessage({ ok: false, text: `A batch called "${clean}" already exists.` });
       return;
     }
+    // A typo in the seat box used to become a 1-seat batch (`Number(x) || 1`)
+    // without a word; say so instead of inventing a number.
+    const totalSeats = parseSeatCount(seats);
+    if (seats.trim() && totalSeats === undefined) {
+      setMessage({ ok: false, text: 'Seats ek number hona chahiye (jaise 30).' });
+      return;
+    }
     const teacher = faculty.find((entry) => entry.id === teacherId);
     const batch: Batch = {
       id: `batch_fac_${Date.now()}`,
@@ -96,7 +104,7 @@ const InstitutionBatches: React.FC<{ onOpenStudents: (batchId: string) => void }
       studentCount: 0,
       schedule: schedule.trim() || 'Mon – Fri 09:00 AM',
       ...(fees.trim() ? { fees: fees.trim() } : {}),
-      ...(seats.trim() ? { totalSeats: Math.max(1, Math.round(Number(seats)) || 1) } : {}),
+      ...(totalSeats ? { totalSeats } : {}),
     };
     updateInstitution({ batches: [...batches, batch] });
     logInstitutionEvent('create_batch', institution.id, undefined, batch);
