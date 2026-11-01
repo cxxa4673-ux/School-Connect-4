@@ -19,6 +19,12 @@
 
 import { authorizedFetch } from './serverAuth';
 import {
+  API_KEY_SHAPE as SHARED_KEY_SHAPE,
+  cleanApiKey,
+  keyFingerprint as sharedFingerprint,
+  normalizeApiKey,
+} from '../lib/apiKey';
+import {
   chargePlanForAiReply,
   checkAndConsumeAiQuota,
   clearCampusKeyFailure,
@@ -48,7 +54,7 @@ import type { UserProfile } from '../types';
  * So: printable, no whitespace (a broken copy-paste always has one), plausible
  * length. Everything else is Google's verdict via `/api/ai/key-check`.
  */
-export const API_KEY_SHAPE = /^[A-Za-z0-9._~+\/-]{20,300}$/;
+export const API_KEY_SHAPE = SHARED_KEY_SHAPE;
 
 /** Kept for existing imports/tests: same prefix-agnostic check. */
 export const GEMINI_KEY_SHAPE = API_KEY_SHAPE;
@@ -74,6 +80,62 @@ export const TRANSIENT_KEY_VERDICTS: ReadonlySet<AiKeyVerdict> = new Set<AiKeyVe
 /** True when this verdict is a "could not test right now", not a verdict on the key. */
 export function isTransientKeyVerdict(verdict: AiKeyVerdict | undefined): boolean {
   return Boolean(verdict && TRANSIENT_KEY_VERDICTS.has(verdict));
+}
+
+/**
+ * Classify a REAL chat failure the way the check classifies a test.
+ *
+ * Bug (2026-10-30, second report of the same screen): the paste-time check was
+ * taught that `network`/`quota`/`noreply` say nothing about a key, but the CHAT
+ * path was not. `settleAiReplyKeySource()` marked the stored key `invalid` with
+ * whatever the provider error said — so one flaky hop during a normal question
+ * turned a proven key into "Key rejected" everywhere (badge, quota engine,
+ * dashboard banner), and it stayed rejected until the student pasted the key
+ * again. A conversation is not a key test: it may CONFIRM a key, never condemn
+ * one.
+ *
+ * `refused` = Google actually said no to these credentials (400/401/403 about the
+ * key). Everything else — timeouts, socket errors, 429, 5xx, an empty completion —
+ * is `transient`: the key keeps its previous proof.
+ */
+export function classifyByokChatFailure(message: string | undefined): 'transient' | 'refused' {
+  const blob = String(message || '').toLowerCase();
+  if (!blob) return 'transient';
+
+  // Google's own refusal wording (400 API_KEY_INVALID / 401 / 403 for the key).
+  const credentialComplaint =
+    /api[_ -]?key[_ -]?invalid|api key not valid|key not valid|invalid api key|permission_denied|unauthenticated/.test(
+      blob,
+    );
+  if (credentialComplaint) return 'refused';
+
+  // Explicit rate limit / quota → ask again later, key is untouched.
+  if (/\b429\b|rate.?limit|quota|resource[_ -]?exhausted/.test(blob)) return 'transient';
+
+  // Transport shapes: fetch failures, sockets, DNS, TLS, timeouts, aborts.
+  if (/network|fetch failed|econn|enotfound|etimedout|timeout|abort|socket|tls|certificate|dns|offline/.test(blob)) {
+    return 'transient';
+  }
+
+  // A server-side 5xx or a provider outage: not the key's fault.
+  if (/\b5\d\d\b|unavailable|overloaded|internal|bad gateway|empty completion/.test(blob)) return 'transient';
+
+  // A bare 4xx that is not about credentials (model not found, bad request shape)
+  // is still not proof that the key is dead — a model id can change overnight.
+  if (/\b40[04]\b|not found|invalid_argument|unsupported/.test(blob)) return 'transient';
+
+  // Unknown wording: assume the key is fine. Being wrong here costs one retry;
+  // being wrong the other way disables a working key and shows "rejected".
+  return 'transient';
+}
+
+/** Hinglish explanation for a refused key, safe to render verbatim. */
+export function byokRefusalReason(message: string | undefined): string {
+  const blob = String(message || '').toLowerCase();
+  if (/permission_denied|403/.test(blob)) {
+    return 'Google is key ko use nahi karne de raha (key restriction ya API band). AI Studio me check karke phir "Test key" dabayein.';
+  }
+  return 'Google ne ye key accept nahi ki (delete/revoke ho gayi ya galat hai). AI Studio se nayi key banayein.';
 }
 
 export interface AiKeyCheckResponse {
@@ -120,16 +182,23 @@ export interface ByokSaveResult {
  * button always has something honest to say.
  */
 export async function verifyAiKey(apiKey: string): Promise<AiKeyCheckResponse> {
-  const key = String(apiKey || '').trim();
-  if (!key) {
-    return { ok: false, verdict: 'shape', message: 'Key box khaali hai — AI Studio se key paste karein.' };
-  }
-  if (!API_KEY_SHAPE.test(key)) {
+  // Newlines / zero-width spaces are never part of a key: strip them instead of
+  // refusing a paste the student cannot see anything wrong with.
+  const parsed = normalizeApiKey(apiKey);
+  const key = parsed.cleaned;
+  if (!parsed.ok) {
     return {
       ok: false,
       verdict: 'shape',
+      retryable: false,
       message:
-        'Key me kuch galat hai — space/newline aa gaya lagta hai, ya key bahut chhoti hai. Poori key ek hi line me dobara copy karein (AI Studio jo bhi format de: AIza… ya AQ…, dono chalte hain).',
+        parsed.reason === 'empty'
+          ? 'Key box khaali hai — AI Studio se key paste karein.'
+          : parsed.reason === 'too-long'
+            ? 'Ye key bahut lambi hai (300 characters se zyada) — lagta hai galti se kuch extra copy ho gaya. Sirf key copy karein.'
+            : parsed.reason === 'too-short'
+              ? 'Ye key bahut chhoti hai — lagta hai adhoori copy hui. AI Studio se poori key dobara copy karein.'
+              : 'Key me aise characters hain jo isme nahi hote. AI Studio se poori key dobara copy karein (AIza… aur AQ… dono chalte hain).',
     };
   }
   try {
@@ -138,11 +207,31 @@ export async function verifyAiKey(apiKey: string): Promise<AiKeyCheckResponse> {
       body: JSON.stringify({ key }),
     });
     if (res.status === 429) {
+      // Our OWN limiter, not Google: the key was never tested, so the wording
+      // must not imply anything about it.
       return {
         ok: false,
         verdict: 'quota',
         retryable: true,
-        message: 'Bahut zyada key checks ho gaye. Kuch minute baad dobara try karein.',
+        message: 'Bahut zyada key checks ho gaye (server limit) — key galat nahi hai. Kuch minute baad dobara dabayein.',
+      };
+    }
+    if (res.status === 401 || res.status === 403) {
+      // Session problem, not a key problem. Saying "server ne jawab nahi diya"
+      // here sent people to re-paste a perfectly good key.
+      return {
+        ok: false,
+        verdict: 'network',
+        retryable: true,
+        message: 'Aapka login session expire ho gaya lagta hai — page refresh karke dobara login karein, phir "Test key" dabayein. Key galat nahi hai.',
+      };
+    }
+    if (res.status === 503 || res.status >= 500) {
+      return {
+        ok: false,
+        verdict: 'network',
+        retryable: true,
+        message: 'Server par key check abhi chal hi nahi paaya (temporary). Key galat nahi hai — thodi der baad dobara dabayein.',
       };
     }
     const data = (await res.json().catch(() => null)) as AiKeyCheckResponse | null;
@@ -186,7 +275,10 @@ export async function verifyAndSaveByokKey(opts: {
   userName?: string;
   standardClass?: string;
 }): Promise<ByokSaveResult> {
-  const key = String(opts.apiKey || '').trim();
+  // The SAME cleaning the check uses. Storing the raw paste while verifying the
+  // cleaned one meant a wrapped key could pass the test and then be saved with a
+  // newline inside — which every later request would send as an invalid header.
+  const key = cleanApiKey(opts.apiKey);
   if (!key) {
     // No `standardClass` here: removing a key must never be blocked by the
     // Class 9+ guard (a junior who somehow has one still needs to clear it).
@@ -341,31 +433,49 @@ export function settleAiReplyKeySource(opts: {
     const quota = user
       ? checkAndConsumeAiQuota(user, kind, institution ?? null, false)
       : peeked || {};
-    return { badge: describeAiKeySource(quota), quota, keyInvalidated: false };
+    // The server said the key answered, so the label must say so even if the
+    // quota engine's re-derivation would pick something else (it looks at the
+    // STORED status, which can lag one request behind a fresh success — e.g. a
+    // key just re-tested, or a legacy key whose first success is this reply).
+    const settledQuota = pickedSource ? { ...quota, usingByok: true, byokSource: pickedSource } : quota;
+    return { badge: describeAiKeySource(settledQuota), quota: settledQuota, keyInvalidated: false };
   }
 
   // A platform key answered. Undo the BYOK bookkeeping and tell the truth.
+  //
+  // The verdict about the KEY is separate from the fact that the plan answered:
+  // only a refusal FROM GOOGLE may condemn a key. A timeout, a 429, an empty
+  // completion or a provider outage says nothing about it, and the old code
+  // marked the key `invalid` for all of those — a single flaky hop turned a
+  // proven key into a permanent "Key rejected".
+  const failureKind = classifyByokChatFailure(keyError);
+  const refused = failureKind === 'refused';
   let keyInvalidated = false;
   if (user) {
     if (pickedSource === 'user') {
       refundByokUsage(user.id, kind, 'user');
       const sub = loadUserSubscription(user.id);
-      if (sub.byokGeminiKey && sub.byokKeyStatus?.state !== 'invalid') {
+      if (refused && sub.byokGeminiKey && sub.byokKeyStatus?.state !== 'invalid') {
         setByokKeyStatus(user.id, {
           state: 'invalid',
           checkedAt: new Date().toISOString(),
-          reason: (keyError || 'Google ne ye key accept nahi ki').slice(0, 240),
+          reason: byokRefusalReason(keyError),
         });
         keyInvalidated = true;
       }
+      // Transient: the stored proof is left EXACTLY as it was. A chat failure can
+      // confirm a key, never condemn it.
     } else if (pickedSource === 'community' && peeked?.byokKey) {
-      // The pool handed out a dead key: retire it so nobody else draws it.
-      retireCommunityKey(String(peeked.byokKey));
+      // The pool handed out a dead key: retire it so nobody else draws it — but
+      // only when the failure was actually about the key.
+      if (refused) retireCommunityKey(String(peeked.byokKey));
     } else if (pickedSource === 'campus') {
       refundByokUsage(user.id, kind, 'campus');
       // The school owns this key; skip it for a while instead of retrying a
-      // dead key on every request from every student at that campus.
-      markCampusKeyFailure(user.id, keyError);
+      // dead key on every request from every student at that campus. A transient
+      // failure still backs off (the next request should not wait on it again),
+      // but it does not label the key dead.
+      markCampusKeyFailure(user.id, refused ? byokRefusalReason(keyError) : keyError);
     }
     if (pickedSource) chargePlanForAiReply(user.id, kind);
   }
@@ -388,7 +498,9 @@ export function settleAiReplyKeySource(opts: {
     // Only a request that EXPECTED a key needs this notice; a normal
     // platform-plan reply is not a mismatch and must not nag the student.
     warning: pickedSource
-      ? `${pickedLabel} ne jawab nahi diya${keyError ? ` (${keyError})` : ''}, isliye ye jawab platform AI ne diya aur aapke plan quota me gina gaya. Key hataiye ya badal kar "Test key" dabaiye.`
+      ? refused
+        ? `${pickedLabel} ne jawab nahi diya${keyError ? ` (${keyError})` : ''}, isliye ye jawab platform AI ne diya aur aapke plan quota me gina gaya. Key hataiye ya badal kar "Test key" dabaiye.`
+        : `${pickedLabel} se is baar jawab nahi aaya (network/limit — key galat nahi hai), isliye ye jawab platform AI ne diya aur aapke plan quota me gina gaya. Key reject nahi hui; dobara try karein.`
       : undefined,
   };
 }

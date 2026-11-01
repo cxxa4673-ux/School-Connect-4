@@ -6,6 +6,7 @@ import {
   keyFingerprint,
   looksLikeApiKey,
   redactApiKey,
+  transportProfile,
 } from '../aiKeyCheck';
 
 /**
@@ -533,5 +534,85 @@ describe('credential transport must never decide the verdict', () => {
     const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl });
     expect(result.ok).toBe(true);
     expect(result.answer).toBe('42');
+  });
+});
+
+describe('a hung connection is a routing fact, not a verdict about the key', () => {
+  const hung = (() => {
+    const err = new Error('This operation was aborted');
+    err.name = 'AbortError';
+    return Promise.reject(err);
+  }) as unknown as typeof fetch;
+
+  it('retries the same request over IPv4 before giving up', async () => {
+    // fetch's socket sits there until the timeout (what an unroutable IPv6 path
+    // does); the IPv4-pinned transport answers at once.
+    const calls: Array<{ family?: number; body?: string }> = [];
+    const httpsImpl = (async (url: string, opts: any) => {
+      calls.push({ family: opts.family, body: opts.body });
+      expect(url).toContain(':generateContent');
+      return { status: 200, text: JSON.stringify(okGenerate.body) };
+    }) as any;
+
+    const result = await checkGeminiKey(KEY, { model: MODEL, fetchImpl: hung, httpsImpl });
+    expect(result.ok).toBe(true);
+    expect(result.answer).toBe('42');
+    expect(calls[0].family).toBe(4);
+    // The key still travels in the header, and it is the same question.
+    expect(calls[0].body).toContain('19 + 23');
+  });
+
+  it('says which hop failed instead of blaming the student', async () => {
+    const httpsImpl = (async () => {
+      throw new Error('connect ETIMEDOUT 142.250.x.x:443');
+    }) as any;
+
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl: hung,
+      httpsImpl,
+      probeImpl: async () => 'dns 2x4/2x6 tcp4 no 3500ms tcp6 no 3500ms',
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.verdict).toBe('network');
+    expect(result.retryable).toBe(true);
+    expect(result.message).toMatch(/Google tak nahi pahunch paye/);
+    expect(result.message).toMatch(/Key galat nahi hai/);
+    // The small print names the reachability facts — that is what makes this
+    // debuggable without server logs.
+    expect(result.detail).toContain('tcp4 no');
+    expect(result.detail).toContain('tcp6 no');
+    // And the budget message is not double-labelled any more.
+    expect(result.detail).not.toMatch(/timeout: timeout:/);
+  });
+
+  it('does not run the probe when Google actually answered', async () => {
+    let probes = 0;
+    const fetchImpl = (async () =>
+      new Response(
+        JSON.stringify({ error: { code: 400, status: 'INVALID_ARGUMENT', message: 'API key not valid' } }),
+        { status: 400 },
+      )) as unknown as typeof fetch;
+
+    const result = await checkGeminiKey(KEY, {
+      model: MODEL,
+      fetchImpl,
+      probeImpl: async () => {
+        probes += 1;
+        return 'dns 2x4/2x6';
+      },
+    });
+
+    expect(result.verdict).toBe('invalid');
+    expect(probes).toBe(0);
+  });
+
+  it('profiles DNS and both families without touching the key', async () => {
+    const profile = await transportProfile('localhost', 250);
+    expect(profile).toMatch(/^dns \d+x4\/\d+x6/);
+    // Port 1 on loopback is closed in every sane environment.
+    expect(profile).toMatch(/tcp[46] (no|ok)/);
+    expect(profile).not.toMatch(/AIza|AQ\./);
   });
 });

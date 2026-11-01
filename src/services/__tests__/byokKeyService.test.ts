@@ -233,9 +233,11 @@ describe('settleAiReplyKeySource — the badge must match whoever answered', () 
     // Nobody should be billed twice for one answer.
     expect(mocks.refundByokUsage).toHaveBeenCalledWith('u-1', 'aiChat', 'user');
     expect(mocks.chargePlanForAiReply).toHaveBeenCalledWith('u-1', 'aiChat');
+    // The stored reason is our own Hinglish sentence, never Google's English
+    // error text (that string is quoted back at a student).
     expect(mocks.setByokKeyStatus).toHaveBeenCalledWith(
       'u-1',
-      expect.objectContaining({ state: 'invalid', reason: 'API key not valid' }),
+      expect.objectContaining({ state: 'invalid', reason: expect.stringMatching(/accept nahi ki|restriction/) }),
     );
     // And the student is told, in words, what actually happened.
     expect(settled.warning).toMatch(/platform AI/i);
@@ -250,6 +252,9 @@ describe('settleAiReplyKeySource — the badge must match whoever answered', () 
       kind: 'aiChat',
       peeked: { usingByok: true, byokSource: 'community', byokKey: 'AIzaCommunityDeadKey1234567890abcdef' },
       actual: 'platform',
+      // Evidence is required: a shared key is only retired when Google actually
+      // refused it (a network blip must not remove a key from the pool).
+      keyError: 'API key not valid',
     });
 
     expect(mocks.retireCommunityKey).toHaveBeenCalledWith('AIzaCommunityDeadKey1234567890abcdef');

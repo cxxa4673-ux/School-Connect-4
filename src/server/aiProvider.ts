@@ -36,6 +36,7 @@
  */
 
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { cleanApiKey } from '../lib/apiKey';
 import { envValue, envValueState } from '../lib/envValue';
 
 export type AiProviderName = 'groq' | 'nvidia' | 'gemini' | 'freeai';
@@ -264,7 +265,9 @@ export function configForRequest(
   req: Pick<AiRequest, 'geminiKeyOverride'>,
   cfg: ProviderConfig = aiProviderConfig()
 ): ProviderConfig {
-  const override = String(req.geminiKeyOverride || '').trim();
+  // Cleaned, not just trimmed: a key stored by an older build could still carry
+  // a newline, and a newline in an HTTP header throws before Google sees it.
+  const override = cleanApiKey(req.geminiKeyOverride);
   if (!override) return cfg;
   return {
     ...cfg,
