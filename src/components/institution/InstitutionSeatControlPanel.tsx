@@ -28,6 +28,7 @@ import {
   recordInstitutionSeatPayment,
   getCommunityKey,
   addToCommunityKeyPool,
+  pushCommunityKeysToServer,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
 
@@ -261,8 +262,17 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                   flash(false, String((err as Error)?.message || err));
                   return;
                 }
+                // "It is also in the community pool" is a claim about OTHER
+                // devices, so the local pool write is not enough: await the
+                // server push and let the message say what actually happened.
+                let communityShared = false;
                 if (campusKey && shareCampusKey) {
-                  addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
+                  try {
+                    addToCommunityKeyPool(campusKey, license.schoolConnectId, license.institutionName);
+                    communityShared = await pushCommunityKeysToServer();
+                  } catch (err) {
+                    flash(false, String((err as Error)?.message || err));
+                  }
                 }
                 // A key only on this browser is not a campus key. Say which one
                 // happened instead of always claiming success.
@@ -279,9 +289,11 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                   setShowSchoolByok(false);
                   return;
                 }
-                const shareNote = shareCampusKey
-                  ? ' It is also in the community pool for other users.'
-                  : ' It is for your campus only.';
+                const shareNote = !shareCampusKey
+                  ? ' It is for your campus only.'
+                  : communityShared
+                    ? ' It is also in the community pool for other users.'
+                    : ' It could NOT be shared with the community pool (server unreachable) — it works on this browser only for other users.';
                 flash(
                   synced.ok,
                   synced.ok

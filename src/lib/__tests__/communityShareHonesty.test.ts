@@ -52,3 +52,19 @@ describe('key badges only claim a key that can actually answer', () => {
     });
   }
 });
+
+describe('campus key sharing (institution seat panel)', () => {
+  const panel = read('src/components/institution/InstitutionSeatControlPanel.tsx');
+
+  it('awaits the community push before saying the key is shared', () => {
+    const at = panel.indexOf('pushCommunityKeysToServer()');
+    expect(at).toBeGreaterThan(-1);
+    expect(panel.slice(at - 20, at)).toMatch(/await\s/);
+    // The failure path must be its own sentence, not the happy path.
+    expect(panel).toMatch(/could NOT be shared with the community pool/);
+  });
+
+  it('never claims a campus-only key was shared', () => {
+    expect(panel).toMatch(/It is for your campus only/);
+  });
+});
