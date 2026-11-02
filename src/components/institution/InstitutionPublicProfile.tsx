@@ -5,6 +5,8 @@ import {
   Clock3,
   Globe,
   Image,
+  MapPin,
+  Phone,
   Save,
   Send,
   ShieldCheck,
@@ -17,33 +19,43 @@ import { facultyCountWithOwner } from '../../lib/faculty';
 import type { Batch } from '../../types';
 import { uploadImageFile } from '../../services/uploadService';
 import { InstitutionPageHead, Panel } from './InstitutionUi';
+import './institutionPublicProfile.css';
 
 const commaList = (v?: string[]): string => (v || []).join(', ');
 const toArray = (v: string): string[] => v.split(',').map((s) => s.trim()).filter(Boolean);
 
+const STATUS_CLASS: Record<string, string> = {
+  off: 'institute-public-status--private',
+  listed: 'institute-public-status--listed',
+  approved: 'institute-public-status--approved',
+  pending: 'institute-public-status--pending',
+  rejected: 'institute-public-status--rejected',
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  off: 'Private',
+  listed: 'Listed',
+  approved: 'Verified',
+  pending: 'Review',
+  rejected: 'Rejected',
+};
+
 /**
- * The ONE screen an institute admin uses to join the student-facing directory —
- * the Registrar skin.
+ * Institute Public Profile — redesigned with student-profile-style layout
+ * but keeping the institute theme (--rg-* variables).
  *
- * The panel this replaces was a dark Tailwind card. The rules below are copied
- * over verbatim, because they are the product decision, not styling:
- *
- *   • signup stays light — everything the institute ALREADY entered (name, type,
- *     city, contacts, batches, faculty) is shown here as auto-filled facts; only
- *     five things are new (About, Facilities, Results, Full address,
- *     District+State) plus fees/seats per batch and the Go-Live toggle;
- *   • nothing goes public until the platform admin approves the listing;
- *   • a SOLO TUITION gets the short form — no full address / district / state
- *     before it can be found;
- *   • three levels, never skipped: private → listed → verified.
- *
- * Copy stays exactly as it was (Hinglish included) — this port changes the
- * surfaces, not the words an admin has learnt.
+ * Layout:
+ *   • Hero — banner/logo + name + type + city + listing status badge
+ *   • Stats cards — enrolled students, faculty, batches, established
+ *   • About — 2–3 line description
+ *   • Contact & location — address, phone, email, Google Maps link
+ *   • Facilities & results — chips
+ *   • Batches — fees + seats table
+ *   • Listing controls — Private → Listed → Verified
  */
 const InstitutionPublicProfile: React.FC = () => {
   const { institution, updateInstitution, currentUser } = useApp();
   const status = institution.listingStatus || 'off';
-  /** The owner is faculty when they teach — a one-person tuition is NOT "0 teachers". */
   const facultyCount = facultyCountWithOwner(institution, currentUser);
 
   const [banner, setBanner] = useState(institution.banner || '');
@@ -61,7 +73,6 @@ const InstitutionPublicProfile: React.FC = () => {
     Object.fromEntries((institution.batches || []).map((b) => [b.id, b.totalSeats ? String(b.totalSeats) : ''])),
   );
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  const [busy] = useState(false);
 
   // Re-seed when the underlying record changes identity (account switch).
   useEffect(() => {
@@ -79,7 +90,7 @@ const InstitutionPublicProfile: React.FC = () => {
   }, [currentUser.id]);
 
   // Banner upload: one image per institute, keeps storage near-zero.
-  const [uploadBusy, setUploadBusy] = useState<'logo' | 'banner' | ''>('');
+  const [uploadBusy, setUploadBusy] = useState<'banner' | ''>('');
   const [bannerMsg, setBannerMsg] = useState<{ ok: boolean; text: string } | null>(null);
 
   const handleBannerUpload = async (file: File | null | undefined) => {
@@ -95,10 +106,7 @@ const InstitutionPublicProfile: React.FC = () => {
       setBanner(res.url as string);
       setBannerMsg({ ok: true, text: 'Banner image attached — Save dabakar rakhein.' });
     } catch (err) {
-      setBannerMsg({
-        ok: false,
-        text: 'Upload failed. Please try again.',
-      });
+      setBannerMsg({ ok: false, text: 'Upload failed. Please try again.' });
     } finally {
       setUploadBusy('');
     }
@@ -153,7 +161,7 @@ const InstitutionPublicProfile: React.FC = () => {
     }
     save(
       { listingStatus: 'pending', listingSubmittedAt: new Date().toISOString(), listingNote: undefined },
-      'Request bhej di gayi — platform admin ke review ke baad VERIFIED badge mil jayega. Listing listing live hai.',
+      'Request bhej di gayi — platform admin ke review ke baad VERIFIED badge mil jayega.',
     );
   };
 
@@ -161,51 +169,21 @@ const InstitutionPublicProfile: React.FC = () => {
     save({ listingStatus: next }, noteText);
   };
 
-  const statusChip =
-    status === 'listed' ? (
-      <span className="badge badge-info">
-        <Globe size={13} aria-hidden="true" /> LISTED — directory me dikhega (verified badge baad me)
-      </span>
-    ) : status === 'approved' ? (
-      <span className="badge badge-good">
-        <ShieldCheck size={13} aria-hidden="true" /> LIVE — search me visible + VERIFIED badge
-      </span>
-    ) : status === 'pending' ? (
-      <span className="badge badge-warn">
-        <Clock3 size={13} aria-hidden="true" /> Review me hai — platform admin dekh raha hai
-      </span>
-    ) : status === 'rejected' ? (
-      <span className="badge badge-bad">
-        <XCircle size={13} aria-hidden="true" /> Reject hui{institution.listingNote ? `: ${institution.listingNote}` : ''}
-      </span>
-    ) : (
-      <span className="badge badge-soft">
-        <ToggleLeft size={13} aria-hidden="true" /> Private — sirf aap dekh sakte hain
-      </span>
-    );
-
-  const autoFacts: Array<[string, string]> = [
-    ['Naam', institution.name || '—'],
-    ['Type', institution.type || '—'],
-    ['School-Connect ID', institution.schoolConnectId || '—'],
-    ['City', institution.city || '—'],
-    ['Phone/WhatsApp', institution.contactPhone || '—'],
-    ['Contact email', institution.contactEmail || '—'],
-    ['Established', institution.establishedYear ? String(institution.establishedYear) : '—'],
-    ['Batches', `${(institution.batches || []).length} (timing ke saath)`],
-    ['Faculty showcase', `${facultyCount} teacher(s)`],
-    ['Enrolled students', `${(institution.enrolledStudents || []).length}`],
-  ];
-
   const readOnly = currentUser.role !== 'institution_admin';
 
+  const autoFacts = [
+    { label: 'Enrolled students', value: String((institution.enrolledStudents || []).length) },
+    { label: 'Faculty', value: `${facultyCount} teacher(s)` },
+    { label: 'Batches', value: `${(institution.batches || []).length}` },
+    { label: 'Established', value: institution.establishedYear ? String(institution.establishedYear) : '—' },
+  ];
+
   return (
-    <div className="inst-stack">
+    <div className="institute-public-profile">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Public profile"
         sub="What a parent sees when they find your campus in the directory."
-        actions={statusChip}
       />
 
       {readOnly ? (
@@ -214,39 +192,81 @@ const InstitutionPublicProfile: React.FC = () => {
         </div>
       ) : null}
 
+      {/* HERO — banner/logo + identity + status */}
+      <div className="institute-public-hero">
+        {banner ? (
+          <img src={banner} alt="Institute banner" className="institute-public-banner" />
+        ) : null}
+        <div className="institute-public-logo">
+          {institution.logo ? (
+            <img src={institution.logo} alt="Institute logo" />
+          ) : (
+            <Globe size={24} aria-hidden="true" />
+          )}
+        </div>
+        <div className="institute-public-identity">
+          <div className="institute-public-eyebrow">
+            <Globe size={13} aria-hidden="true" />
+            <span>INSTITUTE PROFILE</span>
+          </div>
+          <h1>{institution.name || 'Your institute'}</h1>
+          <div className="institute-public-meta">
+            <span>{institution.type || '—'}</span>
+            <span>{institution.city || '—'}</span>
+          </div>
+        </div>
+        <div className={`institute-public-status ${STATUS_CLASS[status] || STATUS_CLASS.off}`}>
+          {STATUS_LABEL[status] || STATUS_LABEL.off}
+        </div>
+      </div>
+
+      {/* MISSING FIELDS NOTICE */}
+      {missing.length > 0 && (
+        <div className="institute-public-missing">
+          <AlertCircle size={14} aria-hidden="true" className="institute-public-missing-icon" />
+          <span className="institute-public-missing-text">
+            Mandatory bache hue: {missing.join(', ')}
+          </span>
+        </div>
+      )}
+
+      {/* STATS CARDS */}
+      <div className="institute-public-stats">
+        {autoFacts.map((fact) => (
+          <div key={fact.label} className="institute-public-stat">
+            <span className="institute-public-stat-label">{fact.label}</span>
+            <span className="institute-public-stat-value">{fact.value}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* LISTING CONTROLS */}
       <Panel
         title="Public listing"
         id="inst-public-listing-title"
         sub="Private → listed → verified. ON karne par aapka page student directory me sabko dikhega."
         tools={<Globe size={16} aria-hidden="true" />}
+        className="institute-public-section-card"
       >
-        <p className="panel-sub" style={{ marginTop: 0 }}>
+        <div className="panel-sub" style={{ margin: 0 }}>
           ON karne par aapka page student directory (<span className="font-mono">?view=institutes</span>) me sabko
           dikhega — naam, city, batches, timings aur aapke dwara bhari jankari. OFF par sirf aap dekh sakte hain.
-        </p>
+        </div>
 
-        {missing.length > 0 ? (
-          <p className="form-note is-bad" role="status" style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-            <AlertCircle size={14} aria-hidden="true" style={{ flex: 'none', marginTop: 2 }} />
-            <span>Mandatory bache hue: {missing.join(', ')}</span>
-          </p>
-        ) : null}
-
-        <div className="inst-toolbar" style={{ marginTop: 12 }}>
-          {/* THREE LEVELS: private → listed → verified. */}
+        <div className="institute-public-listing-toolbar">
           {(status === 'off' || status === 'rejected') && (
             <button
               type="button"
               className="btn btn-primary"
               onClick={() => setStatus('listed', 'Directory me live ho gaye — ab students aapko search kar sakte hain.')}
-              disabled={busy || readOnly}
+              disabled={readOnly}
             >
               <Globe size={15} aria-hidden="true" />
               <span>Directory me list karo</span>
             </button>
           )}
           {status !== 'approved' && status !== 'pending' && (
-            <button type="button" className="btn btn-outline-secondary" onClick={submitForReview} disabled={busy || readOnly}>
+            <button type="button" className="btn btn-outline-secondary" onClick={submitForReview} disabled={readOnly}>
               <Send size={15} aria-hidden="true" />
               <span>Verified badge ke liye bhejein</span>
             </button>
@@ -272,194 +292,224 @@ const InstitutionPublicProfile: React.FC = () => {
               <span>Listing OFF karein</span>
             </button>
           )}
-          {(status === 'approved' || status === 'rejected') && (
-            <span className="panel-sub" style={{ margin: 0, alignSelf: 'center' }}>
-              Approved listing turant OFF ho sakti hai; dobara ON ke liye phir review bhejein.
-            </span>
-          )}
         </div>
-
-        {msg ? (
-          <p className={`form-note ${msg.ok ? 'is-good' : 'is-bad'}`} role="status">
-            {msg.ok ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertCircle size={14} aria-hidden="true" />}
-            <span>{msg.text}</span>
-          </p>
-        ) : null}
       </Panel>
 
-      <div className="inst-split" style={{ alignItems: 'start' }}>
-        <Panel
-          title="Auto-filled — ye system me PEHLE SE hai"
-          id="inst-public-auto-title"
-          sub="Account, batches, enrollments aur faculty showcase se aata hai. Edit karne ke liye apne tabs use karein."
+      {msg && (
+        <div
+          className={`institute-public-msg ${msg.ok ? 'institute-public-msg--ok' : 'institute-public-msg--bad'}`}
+          role="status"
         >
-          <dl className="inst-fact-list">
-            {autoFacts.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Panel>
+          {msg.ok ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertCircle size={14} aria-hidden="true" />}
+          <span>{msg.text}</span>
+        </div>
+      )}
 
-        <Panel
-          title="Aapki taraf se — bas ye bharna hai (ek baar)"
-          id="inst-public-draft-title"
-          sub="Save dabate hi draft profile ban jaati hai; directory me sirf approval ke baad."
-        >
-          <div className="inst-stack" style={{ gap: 12 }}>
-            <div>
-              <label className="form-label" htmlFor="inst-public-banner">
-                Institute Banner (ek image — profile ke top pe dikhega)
-              </label>
-              {banner ? (
-                <div className="inst-stack" style={{ gap: 6 }}>
-                  <img
-                    src={banner}
-                    alt="Institute banner preview"
-                    className="banner-preview"
-                    style={{ maxWidth: '100%', height: 'auto', borderRadius: 6 }}
+      <div className="inst-split" style={{ alignItems: 'start' }}>
+        {/* LEFT COLUMN — About + Contact */}
+        <div className="inst-stack" style={{ gap: 16 }}>
+          {/* About */}
+          <section className="institute-public-section-card institute-public-section">
+            <div className="institute-public-section-head">
+              <div className="institute-public-section-title">
+                <span>About</span>
+                <span>2–3 line description</span>
+              </div>
+            </div>
+            <div className="institute-public-section-body">
+              <div>
+                <label className="institute-public-form-label" htmlFor="inst-public-about">
+                  About (2–3 line)
+                </label>
+                <textarea
+                  id="inst-public-about"
+                  className="institute-public-form-control institute-public-textarea"
+                  value={about}
+                  onChange={(e) => setAbout(e.target.value)}
+                  rows={3}
+                  maxLength={800}
+                  placeholder="Jaise: Chhote batch size, roz doubt session, monthly CBT test…"
+                  disabled={readOnly}
+                />
+              </div>
+              {about && <p className="institute-public-about" style={{ marginTop: 10 }}>{about}</p>}
+            </div>
+          </section>
+
+          {/* Contact & Location */}
+          <section className="institute-public-section-card institute-public-section">
+            <div className="institute-public-section-head">
+              <div className="institute-public-section-title">
+                <span>Contact & location</span>
+                <span>Parents ko jagah dikhne ke liye</span>
+              </div>
+            </div>
+            <div className="institute-public-section-body">
+              <div className="institute-public-detail-row">
+                <MapPin size={16} aria-hidden="true" className="institute-public-detail-icon" />
+                <div className="institute-public-detail-content">
+                  <span className="institute-public-detail-label">Full address</span>
+                  <input
+                    id="inst-public-address"
+                    className="institute-public-form-control"
+                    value={fullAddress}
+                    onChange={(e) => setFullAddress(e.target.value)}
+                    placeholder="Talwandi, Kota, Rajasthan — 324005"
+                    disabled={readOnly}
                   />
                 </div>
-              ) : null}
-              <input
-                id="inst-public-banner"
-                type="file"
-                accept="image/*"
-                onChange={(e) => handleBannerUpload(e.target.files?.[0])}
-                disabled={readOnly || uploadBusy === 'banner'}
-                className="form-control"
-              />
-              {uploadBusy === 'banner' && (
-                <p className="form-note is-bad" style={{ fontSize: '.75rem', margin: 0 }}>
-                  Banner upload ho raha hai…
-                </p>
-              )}
-              {bannerMsg && (
-                <p className={`form-note ${bannerMsg.ok ? 'is-good' : 'is-bad'}`} style={{ fontSize: '.75rem', margin: 0 }}>
-                  {bannerMsg.text}
-                </p>
-              )}
+              </div>
+              <div className="institute-public-detail-row">
+                <Phone size={16} aria-hidden="true" className="institute-public-detail-icon" />
+                <div className="institute-public-detail-content">
+                  <span className="institute-public-detail-label">Phone/WhatsApp</span>
+                  <span className="institute-public-detail-value">{institution.contactPhone || '—'}</span>
+                </div>
+              </div>
+              <div className="institute-public-detail-row">
+                <Globe size={16} aria-hidden="true" className="institute-public-detail-icon" />
+                <div className="institute-public-detail-content">
+                  <span className="institute-public-detail-label">Google Maps link</span>
+                  <input
+                    id="inst-public-maplink"
+                    className="institute-public-form-control"
+                    value={mapLink}
+                    onChange={(e) => setMapLink(e.target.value)}
+                    placeholder="https://maps.google.com/... (Google Maps link copy-paste karein)"
+                    disabled={readOnly}
+                  />
+                  {mapLink && !mapLink.startsWith('http') && (
+                    <p style={{ fontSize: '11px', color: 'var(--rg-bad)', marginTop: 4 }}>
+                      Sahi link daalein (https:// se shuru hone wala).
+                    </p>
+                  )}
+                  {mapLink && mapLink.startsWith('http') && (
+                    <a href={mapLink} target="_blank" rel="noopener noreferrer" className="institute-public-detail-value">
+                      Open in Google Maps ↗
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
+          </section>
 
-            <div>
-              <label className="form-label" htmlFor="inst-public-maplink">
-                Google Maps link (parents click karke school tak pahuchenge)
-              </label>
-              <input
-                id="inst-public-maplink"
-                className="form-control"
-                value={mapLink}
-                onChange={(e) => setMapLink(e.target.value)}
-                placeholder="https://maps.google.com/... (Google Maps link copy-paste karein)"
-                disabled={readOnly}
-              />
-              {mapLink && !mapLink.startsWith('http') && (
-                <p className="form-note is-bad" style={{ fontSize: '.75rem', margin: 0 }}>
-                  Sahi link daalein (https:// se shuru hone wala).
-                </p>
-              )}
+          {/* Banner upload */}
+          <section className="institute-public-section-card institute-public-section">
+            <div className="institute-public-section-head">
+              <div className="institute-public-section-title">
+                <span>Institute banner</span>
+                <span>Ek image — profile ke top pe dikhega</span>
+              </div>
             </div>
-
-            <div>
-              <label className="form-label" htmlFor="inst-public-about">
-                About (2–3 line)
-              </label>
-              <textarea
-                id="inst-public-about"
-                className="form-control"
-                value={about}
-                onChange={(e) => setAbout(e.target.value)}
-                rows={3}
-                maxLength={800}
-                placeholder="Jaise: Chhote batch size, roz doubt session, monthly CBT test…"
-                disabled={readOnly}
-              />
-            </div>
-
-            <div className="inst-grid-2">
+            <div className="institute-public-section-body">
               <div>
-                <label className="form-label" htmlFor="inst-public-facilities">
-                  Facilities (comma se alag)
+                <label className="institute-public-form-label" htmlFor="inst-public-banner">
+                  Institute banner (ek image)
+                </label>
+                {banner ? (
+                  <img src={banner} alt="Institute banner preview" className="institute-public-banner-preview" />
+                ) : null}
+                <input
+                  id="inst-public-banner"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleBannerUpload(e.target.files?.[0])}
+                  disabled={readOnly || uploadBusy === 'banner'}
+                  className="institute-public-file-input"
+                />
+                {uploadBusy === 'banner' && (
+                  <p style={{ fontSize: '11px', color: 'var(--rg-muted)', marginTop: 6 }}>
+                    Banner upload ho raha hai…
+                  </p>
+                )}
+                {bannerMsg && (
+                  <p
+                    style={{ fontSize: '11px', marginTop: 6 }}
+                    className={`form-note ${bannerMsg.ok ? 'is-good' : 'is-bad'}`}
+                  >
+                    {bannerMsg.text}
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* RIGHT COLUMN — Facilities, Results, Batches */}
+        <div className="inst-stack" style={{ gap: 16 }}>
+          {/* Facilities & Results */}
+          <section className="institute-public-section-card institute-public-section">
+            <div className="institute-public-section-head">
+              <div className="institute-public-section-title">
+                <span>Facilities & results</span>
+                <span>Comma se alag likhein</span>
+              </div>
+            </div>
+            <div className="institute-public-section-body">
+              <div>
+                <label className="institute-public-form-label" htmlFor="inst-public-facilities">
+                  Facilities
                 </label>
                 <input
                   id="inst-public-facilities"
-                  className="form-control"
+                  className="institute-public-form-control"
                   value={facilities}
                   onChange={(e) => setFacilities(e.target.value)}
                   placeholder="Library, Doubt counter, Transport"
                   disabled={readOnly}
                 />
               </div>
-              <div>
-                <label className="form-label" htmlFor="inst-public-results">
-                  Results / achievements (comma se alag)
+              <div style={{ marginTop: 14 }}>
+                <label className="institute-public-form-label" htmlFor="inst-public-results">
+                  Results / achievements
                 </label>
                 <input
                   id="inst-public-results"
-                  className="form-control"
+                  className="institute-public-form-control"
                   value={results}
                   onChange={(e) => setResults(e.target.value)}
                   placeholder="JEE Adv 2025: 3 IIT, 41 students 99%ile+"
                   disabled={readOnly}
                 />
               </div>
-              <div>
-                <label className="form-label" htmlFor="inst-public-district">
-                  District *
-                </label>
-                <input
-                  id="inst-public-district"
-                  className="form-control"
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
-                  placeholder="jaise Kota"
-                  disabled={readOnly}
-                />
-              </div>
-              <div>
-                <label className="form-label" htmlFor="inst-public-state">
-                  State *
-                </label>
-                <input
-                  id="inst-public-state"
-                  className="form-control"
-                  value={stateName}
-                  onChange={(e) => setStateName(e.target.value)}
-                  placeholder="jaise Rajasthan"
-                  disabled={readOnly}
-                />
-              </div>
+              {facilities && (
+                <div className="institute-public-chip-row" style={{ marginTop: 10 }}>
+                  {toArray(facilities).map((f) => (
+                    <span key={f} className="institute-public-chip">
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {results && (
+                <div className="institute-public-chip-row" style={{ marginTop: 10 }}>
+                  {toArray(results).map((r) => (
+                    <span key={r} className="institute-public-chip">
+                      {r}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
+          </section>
 
-            <div>
-              <label className="form-label" htmlFor="inst-public-address">
-                Full address * (parents ko jagah dikhne ke liye)
-              </label>
-              <input
-                id="inst-public-address"
-                className="form-control"
-                value={fullAddress}
-                onChange={(e) => setFullAddress(e.target.value)}
-                placeholder="Talwandi, Kota, Rajasthan — 324005"
-                disabled={readOnly}
-              />
-            </div>
-
-            <div>
-              <p className="form-label" style={{ marginBottom: 6 }}>
-                Har batch ka fees + total seats (optional, par bharne par profile strong dikhti hai)
-              </p>
-              {(institution.batches || []).length === 0 ? (
-                <p className="form-note is-bad">Pehle Active Batches tab se kam se kam ek batch banayein.</p>
-              ) : (
+          {/* Batches */}
+          {(institution.batches || []).length > 0 && (
+            <section className="institute-public-section-card institute-public-section">
+              <div className="institute-public-section-head">
+                <div className="institute-public-section-title">
+                  <span>Batches</span>
+                  <span>Fees + total seats</span>
+                </div>
+              </div>
+              <div className="institute-public-section-body">
                 <div className="table-scroll">
-                  <table className="table-data table-compact">
+                  <table className="institute-public-batch-table">
                     <caption className="visually-hidden">Har batch ka fees aur total seats</caption>
                     <thead>
                       <tr>
                         <th scope="col">Batch</th>
+                        <th scope="col">Schedule</th>
                         <th scope="col">Fees</th>
                         <th scope="col">Total seats</th>
                       </tr>
@@ -468,8 +518,8 @@ const InstitutionPublicProfile: React.FC = () => {
                       {(institution.batches || []).map((b) => (
                         <tr key={b.id}>
                           <td>
-                            <span className="person-name">{b.name}</span>
-                            <span className="person-meta">{b.schedule}</span>
+                            <span className="institute-public-batch-name">{b.name}</span>
+                            <span className="institute-public-batch-meta">{b.schedule}</span>
                           </td>
                           <td>
                             <input
@@ -478,7 +528,7 @@ const InstitutionPublicProfile: React.FC = () => {
                               placeholder="₹4500/mo"
                               maxLength={24}
                               aria-label={`Fees for ${b.name}`}
-                              className="form-control form-control-sm"
+                              className="institute-public-form-control"
                               disabled={readOnly}
                             />
                           </td>
@@ -490,7 +540,7 @@ const InstitutionPublicProfile: React.FC = () => {
                               inputMode="numeric"
                               maxLength={4}
                               aria-label={`Total seats for ${b.name}`}
-                              className="form-control form-control-sm"
+                              className="institute-public-form-control"
                               disabled={readOnly}
                             />
                           </td>
@@ -499,23 +549,23 @@ const InstitutionPublicProfile: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
-              )}
-            </div>
-
-            {!readOnly ? (
-              <div>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}
-                >
-                  <Save size={15} aria-hidden="true" />
-                  <span>Save draft</span>
-                </button>
               </div>
-            ) : null}
-          </div>
-        </Panel>
+            </section>
+          )}
+
+          {readOnly ? null : (
+            <div>
+              <button
+                type="button"
+                className="btn btn-primary"
+                onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}
+              >
+                <Save size={15} aria-hidden="true" />
+                <span>Save draft</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );
