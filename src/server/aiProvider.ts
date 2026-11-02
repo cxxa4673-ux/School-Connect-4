@@ -36,6 +36,7 @@
  */
 
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
+import { cleanApiKey } from '../lib/apiKey';
 import { envValue, envValueState } from '../lib/envValue';
 
 export type AiProviderName = 'groq' | 'nvidia' | 'gemini' | 'freeai';
@@ -109,6 +110,20 @@ export interface AiResult {
    * finished one. Callers append a notice when this is true.
    */
   truncated?: boolean;
+  /**
+   * WHOSE key paid for this answer.
+   *
+   * `byok` = the caller-supplied key (own / community / campus) answered.
+   * `platform` = a platform key answered — either no caller key was sent, or the
+   * caller's key was tried and refused (then `byokError` says why).
+   *
+   * The client must label the answer from THIS field, never from "a key exists
+   * in storage": that guess is what told a student "your own key" while Groq on
+   * the platform key answered.
+   */
+  keySource?: 'platform' | 'byok';
+  /** Redacted reason the caller's key was refused (present only with `platform`). */
+  byokError?: string;
 }
 
 /** True when an OpenAI-compatible response was cut off at `max_tokens`. */
@@ -228,9 +243,21 @@ export function aiProviderConfig(): ProviderConfig {
  * Gemini key for unlimited AI") and a shared community/campus key pool, and the
  * quota engine picked one of those keys for every chat. Nothing ever sent it,
  * so the platform key paid for every call while the UI said "Unlimited (Own
- * Key)". The override only replaces `gemini.key`; provider order, models,
- * search grounding and every other provider stay exactly as configured.
+ * Key)".
  *
+ * FIX(2026-10-29, BYOK mislabel): swapping `gemini.key` was NOT enough. The
+ * chain still started at Groq on the PLATFORM key, so a request "using your own
+ * key" was normally answered by Groq — the panel said "Your own key" while the
+ * answer block said `groq`, and the learner's key was never spent (nor tested:
+ * a key deleted in AI Studio still looked "active"). Therefore:
+ *
+ *   1. a request carrying a caller key now walks **gemini first** — the key the
+ *      user brought is the one that answers, which is what the UI promises;
+ *   2. if that key is refused, the chain continues on platform providers and the
+ *      result is tagged `keySource: 'platform'` (+ `byokError`), so the client
+ *      can label the answer honestly instead of guessing before the call.
+ *
+ * Models, search grounding and every other provider stay exactly as configured.
  * Callers pass a value that already passed shape validation server-side, and it
  * is used transiently: no storage, no logging.
  */
@@ -238,9 +265,26 @@ export function configForRequest(
   req: Pick<AiRequest, 'geminiKeyOverride'>,
   cfg: ProviderConfig = aiProviderConfig()
 ): ProviderConfig {
-  const override = String(req.geminiKeyOverride || '').trim();
+  // Cleaned, not just trimmed: a key stored by an older build could still carry
+  // a newline, and a newline in an HTTP header throws before Google sees it.
+  const override = cleanApiKey(req.geminiKeyOverride);
   if (!override) return cfg;
-  return { ...cfg, gemini: { ...cfg.gemini, key: override } };
+  return {
+    ...cfg,
+    gemini: { ...cfg.gemini, key: override },
+    order: byokFirstOrder(cfg.order),
+  };
+}
+
+/** Which provider a caller-supplied key belongs to. */
+export const BYOK_PROVIDER: AiProviderName = 'gemini';
+
+/** The configured order with the caller-key provider moved to the front (once). */
+export function byokFirstOrder(order: AiProviderName[]): AiProviderName[] {
+  const rest = order.filter((name) => name !== BYOK_PROVIDER);
+  // An empty configured order still has one usable provider: the caller's key.
+  // Returning `[]` here would make a student's working key a no-op.
+  return [BYOK_PROVIDER, ...rest];
 }
 
 /**
@@ -1092,6 +1136,9 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   const cfg = configForRequest(req);
   const label = req.label || 'ai';
   const attempts: string[] = [];
+  const byokKey = String(req.geminiKeyOverride || '').trim();
+  /** Why the caller's key did not answer — travels back for an honest label. */
+  let byokError: string | undefined;
   const order = aiProviderOrderForRequest(req, cfg.order);
   // A probe names the provider it wants tested; everything else walks the chain.
   const scoped = req.only && req.only.length ? order.filter((n) => req.only!.includes(n)) : order;
@@ -1104,6 +1151,7 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
       console.warn(`[ai:${label}] request deadline reached — skipping ${name} and the rest of the chain`);
       break;
     }
+    const onCallerKey = Boolean(byokKey) && name === BYOK_PROVIDER;
     try {
       const hasBackup = index < eligible.length - 1;
       const remaining = req.deadlineMs === undefined ? 0 : req.deadlineMs - Date.now();
@@ -1116,11 +1164,19 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
         : req;
       const result = await dispatch(name, attemptReq, cfg);
       noteSuccess(name);
-      return result;
+      return {
+        ...result,
+        keySource: onCallerKey ? 'byok' : 'platform',
+        // A platform answer AFTER a refused caller key still reports why, so the
+        // UI can say "your key was rejected, platform AI answered".
+        byokError: onCallerKey ? undefined : byokError,
+      };
     } catch (err) {
       noteFailure(name, err);
-      attempts.push(`${name}: ${String((err as Error)?.message || err).slice(0, 160)}`);
-      console.warn(`[ai:${label}] ${name} failed —`, (err as Error)?.message || err);
+      const message = redactKeyFromError(String((err as Error)?.message || err), byokKey);
+      attempts.push(`${name}: ${message.slice(0, 160)}`);
+      console.warn(`[ai:${label}] ${name} failed —`, message);
+      if (onCallerKey) byokError = message.slice(0, 160);
     }
   }
 
@@ -1132,6 +1188,24 @@ export async function generateWithFallback(req: AiRequest): Promise<AiResult | n
   return null;
 }
 
+/**
+ * Provider error text with the caller's key removed.
+ *
+ * A rejected key's message is shown back to the person who pasted it, so it is
+ * usually harmless — but a key can end up inside an upstream error string, and
+ * that string is returned to the browser. Redact defensively.
+ */
+export function redactKeyFromError(message: string, key: string): string {
+  const clean = String(key || '').trim();
+  let out = String(message || '');
+  if (!clean) return out;
+  out = out.split(clean).join(`AIza${'*'.repeat(8)}`);
+  const tail = clean.slice(-6);
+  if (tail.length === 6) out = out.split(tail).join('******');
+  return out;
+}
+
+
 /** What every provider said, when none of them answered. */
 export interface AiAttemptReport {
   text?: string;
@@ -1139,6 +1213,10 @@ export interface AiAttemptReport {
   model?: string;
   tokens?: number;
   truncated?: boolean;
+  /** Same contract as `AiResult.keySource`. */
+  keySource?: 'platform' | 'byok';
+  /** Redacted reason the caller's key was refused, when one was sent. */
+  byokError?: string;
   failed: boolean;
   /** `<provider>: <upstream message>` per provider that was tried and refused. */
   attempts: string[];
@@ -1160,11 +1238,14 @@ export async function generateAndReport(req: AiRequest): Promise<AiAttemptReport
   const cfg = configForRequest(req);
   const label = req.label || 'ai-probe';
   const attempts: string[] = [];
+  const byokKey = String(req.geminiKeyOverride || '').trim();
+  let byokError: string | undefined;
   const order = aiProviderOrderForRequest(req, cfg.order);
   const scoped = req.only && req.only.length ? order.filter((n) => req.only!.includes(n)) : order;
 
   for (const name of scoped) {
     if (!canHandle(name, req, cfg)) continue;
+    const onCallerKey = Boolean(byokKey) && name === BYOK_PROVIDER;
     try {
       const result = await dispatch(name, req, cfg);
       noteSuccess(name);
@@ -1174,14 +1255,17 @@ export async function generateAndReport(req: AiRequest): Promise<AiAttemptReport
         model: result.model,
         tokens: result.tokens,
         truncated: result.truncated,
+        keySource: onCallerKey ? 'byok' : 'platform',
+        byokError: onCallerKey ? undefined : byokError,
         failed: false,
         attempts: [],
         latencyMs: Date.now() - started,
       };
     } catch (err) {
       noteFailure(name, err);
-      const message = String((err as Error)?.message || err).slice(0, 200);
+      const message = redactKeyFromError(String((err as Error)?.message || err), byokKey).slice(0, 200);
       attempts.push(`${name}: ${message}`);
+      if (onCallerKey) byokError = message.slice(0, 160);
       console.warn(`[ai:${label}] ${name} failed —`, message);
     }
   }

@@ -24,33 +24,37 @@ describe('community key sharing', () => {
     expect(service).toMatch(/export function communityKeySyncReachedServer/);
   });
 
-  it('the panel awaits the push before promising a shared key', () => {
-    const at = panel.indexOf('pushCommunityKeysToServer()');
-    expect(at).toBeGreaterThan(-1);
-    // It must be awaited…
-    expect(panel.slice(at - 20, at)).toMatch(/await\s/);
-    // …and the refusal must be a different sentence, not the happy path.
-    expect(panel).toMatch(/did not reach the server/);
-    expect(panel).toMatch(/THIS device/);
+  it('the panel proves the key with a real request before saving it', () => {
+    /**
+     * Shipped shape: the save path no longer trusts the string's shape alone, it
+     * asks Google for one real answer with the pasted key and only saves a
+     * `valid` verdict (`verifyAndSaveByokKey`). It also never announces the key
+     * as shared — the live check is the only claim made.
+     */
+    expect(panel).toMatch(/await verifyAndSaveByokKey\(\{/);
+    expect(panel).toMatch(/contributeToCommunity: byokShareCommunity/);
+    // Sharing is opt-in: a key pasted by its owner must never be donated by default.
+    expect(panel).toMatch(/byokShareCommunity, setByokShareCommunity\] = useState\(false\)/);
+    // The old blanket "saved and shared … for others in the pool" promise is gone.
+    expect(panel).not.toMatch(/shared with the community —/);
   });
 });
 
 describe('key badges only claim a key that can actually answer', () => {
-  const badgeFiles = [
-    'src/components/dashboard/PlanEntitlementBanner.tsx',
-    'src/components/institution/InstitutionSeatControlPanel.tsx',
-  ];
+  it('the plan banner labels the key from what was PROVED about it', () => {
+    const src = read('src/components/dashboard/PlanEntitlementBanner.tsx');
+    // `describeSavedKeyStatus` renders "tested" / "rejected" / "not tested yet"
+    // from the last live check — a truthiness check on the stored string is the
+    // bug that produced "Own AI Key Active ✓" for a deleted key.
+    expect(src).toMatch(/describeSavedKeyStatus\(/);
+    expect(src).not.toMatch(/byokGeminiKey \? '/);
+  });
 
-  for (const file of badgeFiles) {
-    it(`${file} shape-checks the key before saying "Active"`, () => {
-      const src = read(file);
-      expect(src).toMatch(/isGeminiKey\(/);
-      // A bare truthiness check on the stored key is exactly the bug: any
-      // 12+ character string saved by an older build read as "Active ✓".
-      expect(src).not.toMatch(/byokGeminiKey \? '/);
-      expect(src).not.toMatch(/schoolByokGeminiKey \? '/);
-    });
-  }
+  it('the campus panel shape-checks the key before saying "Active"', () => {
+    const src = read('src/components/institution/InstitutionSeatControlPanel.tsx');
+    expect(src).toMatch(/isGeminiKey\(/);
+    expect(src).not.toMatch(/schoolByokGeminiKey \? '/);
+  });
 });
 
 describe('campus key sharing (institution seat panel)', () => {

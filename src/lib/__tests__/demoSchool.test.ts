@@ -119,7 +119,19 @@ describe('buildDemoSchool — dates and the register', () => {
   it('shows a mix of present, late and absent — not a perfect school', () => {
     const statuses = new Set(school.attendance.map((row) => row.status));
     expect(statuses.has('present')).toBe(true);
+    expect(statuses.has('late')).toBe(true);
     expect(statuses.has('absent')).toBe(true);
+
+    const todayRows = school.attendance.filter((row) => row.class_date === TODAY);
+    expect(todayRows.some((row) => row.status === 'present')).toBe(true);
+    expect(todayRows.some((row) => row.status === 'late')).toBe(true);
+
+    // The learner and parent lenses can both see a meaningful current-day
+    // example: the older child is present, the younger sibling is late.
+    const studentScId = school.personas.student.schoolConnectId;
+    const siblingScId = (school.personas.parent.linkedChildIds || []).find((id) => id !== studentScId);
+    expect(todayRows.find((row) => row.student_id === studentScId)?.status).toBe('present');
+    expect(todayRows.find((row) => row.student_id === siblingScId)?.status).toBe('late');
   });
 });
 
@@ -180,10 +192,33 @@ describe('buildDemoSchool — coursework and papers', () => {
     }
   });
 
-  it('publishes papers only to batches that exist, and gives the student real attempts', () => {
+  it('seeds pending and rejected admissions snapshots for the campus inbox', () => {
+    const requests = school.appInstitution.joinRequests || [];
+    expect(requests.filter((request) => request.status === 'pending')).toHaveLength(3);
+    expect(requests.filter((request) => request.status === 'rejected')).toHaveLength(1);
+    for (const request of requests) {
+      expect(request.studentName).toBeTruthy();
+      expect(request.studentSchoolConnectId).toMatch(/^SC-STU-\d{4,8}$/);
+      expect(request.studentNote).toBeTruthy();
+      if (request.status === 'pending') {
+        expect(request.studentAvatar).toMatch(/^https:\/\/api\.dicebear\.com\//);
+        expect(request.studentCity).toBeTruthy();
+        expect(request.studentMemberSince).toBeTruthy();
+        expect(request.studentMaskedEmail).toContain('***');
+        expect(request.requestedAt).toBeTruthy();
+      }
+    }
+  });
+
+  it('covers published, upcoming, draft and closed paper states with valid batches', () => {
     const batchIds = new Set(DEMO_SECTIONS.map((section) => `${school.prefix}_b_${section.key}`));
+    const statuses = new Set(school.tests.map((test) => String(test.status)));
+    expect(school.tests).toHaveLength(11);
+    expect(statuses).toEqual(new Set(['published', 'draft', 'closed']));
+    expect(school.tests.filter((test) => test.status === 'published')).toHaveLength(9);
+    expect(school.tests.some((test) => test.scheduled_at && Date.parse(String(test.scheduled_at)) > Date.parse(`${TODAY}T00:00:00Z`))).toBe(true);
+    expect(school.tests.some((test) => test.closes_at && Date.parse(String(test.closes_at)) < Date.parse(`${TODAY}T00:00:00Z`))).toBe(true);
     for (const test of school.tests) {
-      expect(test.status).toBe('published');
       for (const batchId of test.batch_ids as string[]) expect(batchIds.has(batchId)).toBe(true);
     }
     expect(school.attempts.length).toBeGreaterThan(0);

@@ -224,7 +224,7 @@ export const CAMPUS_CAP_VIEWS: Record<CampusCap, AppView[]> = {
   C3: ['institution-tests'],
   C4: ['institution-faculty'],
   C5: ['institution-public-profile', 'institution-join-requests'],
-  C6: ['institution-settings'],
+  C6: ['institution-settings', 'institution-payments'],
 };
 
 /** Which screen each teaching capability opens. */

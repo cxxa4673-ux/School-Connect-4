@@ -201,6 +201,31 @@ export interface UserProfile {
   incomingInstitutionInvites?: InstitutionLinkRequest[];
 }
 
+export type StudentFeeLedgerKind = 'charge' | 'payment';
+
+/** One school-level student fee entry; seat-plan/top-up payments live elsewhere. */
+export interface StudentFeeLedgerEntry {
+  id: string;
+  studentId: string;
+  /** Identity snapshots keep the ledger readable if a student later leaves. */
+  studentName: string;
+  classLevel?: string;
+  batchName?: string;
+  kind: StudentFeeLedgerKind;
+  amountInr: number;
+  /** Date entered by the office, in YYYY-MM-DD form. */
+  date: string;
+  /** Human-readable fee period, e.g. Apr–Jun 2026. */
+  period?: string;
+  /** Months explicitly covered by a payment; never inferred from the amount. */
+  monthsCovered?: number;
+  method?: 'cash' | 'upi' | 'bank' | 'card' | 'other';
+  reference?: string;
+  note?: string;
+  recordedAt: string;
+  recordedBy?: string;
+}
+
 export interface Institution {
   id: string;
   name: string;
@@ -221,6 +246,8 @@ export interface Institution {
    * (verified against a real profile) instead of only bumping a counter.
    */
   enrolledStudents?: EnrolledStudent[];
+  /** Private, append-only school fee charges and payments; separate from seat top-ups. */
+  studentFeeLedger?: StudentFeeLedgerEntry[];
   /**
    * Real faculty roster, written by "Add Faculty". Mirrors
    * `enrolledStudents`: an admin onboards a teacher by School-Connect ID and
@@ -240,6 +267,8 @@ export interface Institution {
   state?: string;
   /** Street-level address parents need to actually find the campus. */
   fullAddress?: string;
+  /** Google Maps link — parent clicks to open the campus in Maps. */
+  mapLink?: string;
   /** 2–3 line description the admin writes for the profile's About tab. */
   about?: string;
   /** Comma-separated facilities list (library, doubt counter, transport…). */

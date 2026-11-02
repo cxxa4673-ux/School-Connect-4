@@ -14,7 +14,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { canUserAccessView } from '../../../lib/viewRoute';
-import { fireEvent, waitFor } from '@testing-library/react';
+import { fireEvent, screen, waitFor } from '@testing-library/react';
 import {
   assertCleanScreen,
   boot,
@@ -59,6 +59,7 @@ describe('teacher portal — Gradebook shell', () => {
     // Dashboard first: the greeting is the page head, not a leftover banner.
     expect(pageTitle()).toMatch(/Good (morning|afternoon|evening), Tanay\./);
     expect(document.querySelector('.stat-row')).toBeTruthy();
+    expect(document.querySelector('[data-testid="plan-entitlement-banner"]')).toBeTruthy();
 
     // The template's dashboard closes with the averages chart (5/12) beside the
     // quick-attendance register (7/12). Both must be on the page, in that row.
@@ -87,6 +88,12 @@ describe('teacher portal — Gradebook shell', () => {
       expect(button, `sidebar is missing ${buttonLabel}`).toBeTruthy();
       fireEvent.click(button as HTMLButtonElement);
       await waitFor(() => expect(pageTitle()).toMatch(expectedTitle), { timeout: 15000 });
+      const isDashboardTab = /Dashboard/i.test(buttonLabel.source);
+      if (isDashboardTab) {
+        expect(document.querySelector('[data-testid="plan-entitlement-banner"]')).toBeTruthy();
+      } else {
+        expect(document.querySelector('[data-testid="plan-entitlement-banner"]')).toBeNull();
+      }
       assertCleanScreen();
       assertUniqueIds();
       assertLabelledByResolves();
@@ -139,6 +146,29 @@ describe('teacher portal — Gradebook shell', () => {
     await waitFor(() =>
       expect(portal.getAttribute('data-bs-theme')).not.toBe(before),
     );
+    expect(document.querySelector('[data-testid="plan-entitlement-banner"]')).toBeTruthy();
+    expect(document.querySelector('.plan-entitlement-banner')).toBeTruthy();
+  }, 300000);
+
+  it('opens the redesigned teacher profile with real teaching fields and section shortcuts', async () => {
+    await signupConfirmed('teacher', 'gradebook.profile@example.com', 'Asha Teacher');
+    await boot();
+    await completeOnboarding('teacher');
+    await waitFor(() => expect(document.querySelector('.gb-portal')).toBeTruthy(), {
+      timeout: 20000,
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Edit profile' }));
+    await waitFor(() => expect(screen.getByTestId('teacher-profile-overview')).toBeTruthy(), {
+      timeout: 15000,
+    });
+    const profileOverview = screen.getByTestId('teacher-profile-overview');
+    expect(profileOverview.querySelector('h3')?.textContent).toBe('Asha Teacher');
+    expect(profileOverview.textContent).toContain('PROFESSIONAL PROFILE');
+    expect(document.getElementById('teacher-profile-details')).toBeTruthy();
+    expect(document.getElementById('teacher-profile-contact')).toBeTruthy();
+    expect(document.getElementById('teacher-profile-security')).toBeTruthy();
+    assertCleanScreen();
   }, 300000);
 
   it('opens the store inside the desk, keeping the portal frame', async () => {
@@ -161,6 +191,7 @@ describe('teacher portal — Gradebook shell', () => {
     await waitFor(() => expect(document.querySelector('[data-embedded-view="book-store"]')).toBeTruthy(), {
       timeout: 20000,
     });
+    expect(document.querySelector('[data-testid="plan-entitlement-banner"]')).toBeNull();
     expect(document.querySelector('.gb-portal')).toBeTruthy();
     expect(document.body.textContent).toMatch(/book store/i);
     assertCleanScreen();

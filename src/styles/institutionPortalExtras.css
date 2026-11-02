@@ -131,6 +131,17 @@
 
 .inst-portal .inst-stack { display: grid; gap: var(--rg-gap, 16px); }
 
+/*
+ * The papers list is paged in React, so it must grow to show the whole page
+ * instead of opening a second, vertical scrollbar inside the panel. Keep the
+ * intentional horizontal overflow for narrow table columns.
+ */
+.inst-portal .inst-paper-table-scroll {
+  height: auto;
+  max-height: none;
+  overflow-y: hidden;
+}
+
 .inst-portal .inst-tag-soft {
   display: inline-flex;
   align-items: center;
@@ -1050,4 +1061,178 @@
 .inst-portal .inst-embedded.inst-campus .chip-marking {
   background: var(--rg-warn-soft);
   color: var(--rg-warn);
+}
+
+/* Join requests: make demo limits visible, keep request actions in one line,
+   and give the student preview enough room for the details that were shared. */
+.inst-portal .inst-demo-callout {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid color-mix(in srgb, var(--rg-info) 26%, transparent);
+  border-radius: var(--rg-radius-sm);
+  background: var(--rg-info-soft);
+  color: var(--rg-ink-2);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+.inst-portal .inst-demo-callout > svg { flex: none; margin-top: 2px; color: var(--rg-info); }
+.inst-portal .inst-demo-callout p { margin: 0; }
+.inst-portal .inst-demo-callout strong { color: var(--rg-ink); }
+
+.inst-portal .inst-request-row.inst-join-request-row { align-items: flex-start; }
+.inst-portal .inst-join-view-button { flex: none; align-self: center; white-space: nowrap; }
+
+.inst-portal .inst-join-steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.inst-portal .inst-join-steps li { display: flex; align-items: flex-start; gap: 10px; }
+.inst-portal .inst-join-step-number {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--rg-primary-soft);
+  color: var(--rg-primary);
+  font-size: .75rem;
+  font-weight: 800;
+}
+.inst-portal .inst-join-steps li > span:last-child { display: grid; gap: 2px; }
+.inst-portal .inst-join-steps strong { font-size: .8125rem; color: var(--rg-ink); }
+.inst-portal .inst-join-steps small { color: var(--rg-muted); font-size: .75rem; line-height: 1.4; }
+.inst-portal .inst-join-privacy-note {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--rg-surface-2);
+  color: var(--rg-muted);
+  font-size: .75rem;
+  line-height: 1.45;
+}
+
+.inst-portal .inst-join-preview-dialog { width: calc(100% - 32px); max-width: 1120px; }
+.inst-portal .inst-join-preview-header {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) auto 36px;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+}
+.inst-portal .inst-join-preview-header > .inst-avatar {
+  outline: 3px solid var(--rg-primary-soft);
+  outline-offset: 2px;
+}
+.inst-portal .inst-join-preview-heading { min-width: 0; }
+.inst-portal .inst-join-preview-heading .eyebrow { margin-bottom: 4px; overflow-wrap: anywhere; }
+.inst-portal .inst-join-preview-heading .modal-title { margin-bottom: 8px; font-size: clamp(1.2rem, 1rem + .7vw, 1.65rem); }
+.inst-portal .inst-join-preview-status { display: grid; justify-items: end; gap: 8px; }
+.inst-portal .inst-join-preview-status .person-meta { display: inline-flex; align-items: center; gap: 5px; }
+.inst-portal .inst-join-preview-body { padding: 18px 24px 22px; }
+.inst-portal .inst-join-preview-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: start;
+  gap: 16px;
+}
+.inst-portal .inst-join-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+  margin: 0;
+}
+.inst-portal .inst-join-facts > div {
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--rg-line);
+  border-radius: 10px;
+  background: var(--rg-surface-2);
+}
+.inst-portal .inst-join-facts dt {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--rg-muted);
+  font-size: .75rem;
+}
+.inst-portal .inst-join-facts dt svg { flex: none; color: var(--rg-primary); }
+.inst-portal .inst-join-facts dd {
+  margin: 5px 0 0;
+  color: var(--rg-ink);
+  font-size: .875rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.inst-portal .inst-join-match-list { display: grid; gap: 8px; }
+.inst-portal .inst-join-match-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--rg-line);
+  border-radius: 10px;
+  background: var(--rg-surface-2);
+}
+.inst-portal .inst-join-match-row > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.inst-portal .inst-join-match-row strong { color: var(--rg-ink); font-size: .875rem; }
+.inst-portal .inst-join-match-row small { color: var(--rg-muted); font-size: .75rem; }
+.inst-portal .inst-join-match-row .badge { flex: none; }
+.inst-portal .inst-join-no-match {
+  margin: 0;
+  padding: 11px 12px;
+  border: 1px dashed var(--rg-line-2);
+  border-radius: 10px;
+  color: var(--rg-muted);
+  font-size: .8125rem;
+  line-height: 1.45;
+}
+.inst-portal .inst-join-batch-picker { display: grid; gap: 6px; margin-top: 14px; }
+.inst-portal .inst-join-batch-picker .form-label { margin: 0; }
+.inst-portal .inst-join-privacy-copy { margin: 0 0 12px; color: var(--rg-muted); font-size: .8125rem; line-height: 1.5; }
+.inst-portal .inst-join-privacy-lock {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: var(--rg-primary-soft);
+  color: var(--rg-primary);
+  font-size: .8125rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.inst-portal .inst-join-privacy-lock svg { flex: none; }
+.inst-portal .inst-join-preview-footer { gap: 8px; padding: 14px 24px; }
+
+@media (max-width: 767.98px) {
+  .inst-portal .inst-join-preview-header {
+    grid-template-columns: 64px minmax(0, 1fr) 34px;
+    gap: 12px;
+    padding: 16px;
+  }
+  .inst-portal .inst-join-preview-header > .inst-avatar {
+    grid-column: 1;
+    grid-row: 1 / span 2;
+    width: 58px !important;
+    height: 58px !important;
+  }
+  .inst-portal .inst-join-preview-heading { grid-column: 2; grid-row: 1; }
+  .inst-portal .inst-join-preview-status { grid-column: 2; grid-row: 2; justify-items: start; }
+  .inst-portal .inst-join-preview-header > .icon-btn { grid-column: 3; grid-row: 1; }
+  .inst-portal .inst-join-preview-body { padding: 14px; }
+  .inst-portal .inst-join-preview-layout { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .inst-portal .inst-join-preview-footer { padding: 12px 14px; }
+}
+
+@media (max-width: 479.98px) {
+  .inst-portal .inst-join-facts { grid-template-columns: minmax(0, 1fr); }
+  .inst-portal .inst-join-preview-footer .btn { flex: 1 1 auto; }
+  .inst-portal .inst-join-preview-footer .btn:first-child { order: 2; }
 }

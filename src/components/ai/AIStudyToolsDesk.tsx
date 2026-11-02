@@ -44,8 +44,10 @@ import {
   saveLastSelection,
 } from '../../lib/studyToolOptions';
 import { freeaiTts } from '../../services/freeaiService';
-import { aiQuotaPinFrom, checkAndConsumeAiQuota } from '../../services/monetizationService';
+import { checkAndConsumeAiQuota } from '../../services/monetizationService';
+import { rearmTimer } from '../../lib/dismissTimer';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
+import { settleAiReplyKeySource } from '../../services/byokKeyService';
 import { getStorageMode } from '../../lib/config';
 import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyResult } from '../../services/freeaiStudyService';
 import { renderRichText } from '../../utils/mathRenderer';
@@ -57,7 +59,6 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
-import { rearmTimer } from '../../lib/dismissTimer';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -456,8 +457,6 @@ export const AIStudyTools: React.FC = () => {
   const resultAtRef = useRef<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  // Copying twice quickly must not have the first tick's timer blank the second.
-  const copiedTimer = useRef<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory(userId));
   /** How many cards were auto-saved into the Revision Hub for the latest result. */
@@ -474,6 +473,10 @@ export const AIStudyTools: React.FC = () => {
    * being used, and the panel had the same blind spot.
    */
   const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
+  /** Amber line when the answer did not come from the key the chip promised. */
+  const [keyWarning, setKeyWarning] = useState<string | null>(null);
+  // Copying twice quickly must not have the first tick's timer blank the second.
+  const copiedTimer = useRef<number | null>(null);
   const quotaUser = currentUser ?? { id: userId || '', role: 'student' as const };
   const refreshKeyBadge = () => {
     // Peek only — showing the source must never spend a tool run.
@@ -678,13 +681,25 @@ export const AIStudyTools: React.FC = () => {
       // retention) and it counted against the quota (the call above only
       // CHECKED the quota; charging it is what makes the daily cap real).
       resultAtRef.current = new Date().toISOString();
-      // Settle against the SAME key that answered (`aiQuotaPinFrom`), so the
-      // badge and the charged counter always describe one key.
-      setKeyBadge(
-        describeAiKeySource(
-          checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true, aiQuotaPinFrom(quota)),
-        ),
+      // Charge the run, then label it from what ACTUALLY answered (`keySource`
+      // from the server). A dead stored key is refunded + marked invalid here,
+      // and the plan is charged instead — see settleAiReplyKeySource.
+      const charged = checkAndConsumeAiQuota(
+        currentUser ?? { id: userId || '', role: 'student' },
+        'aiTools',
+        institution ?? null,
+        true,
       );
+      const settled = settleAiReplyKeySource({
+        user: currentUser ?? { id: userId || '', role: 'student' },
+        kind: 'aiTools',
+        peeked: charged,
+        actual: data.keySource,
+        keyError: data.keyError,
+        institution: institution ?? null,
+      });
+      setKeyBadge(settled.badge);
+      setKeyWarning(settled.warning ?? null);
       setResult(data);
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
@@ -772,33 +787,33 @@ export const AIStudyTools: React.FC = () => {
 
   const speakResult = async () => {
     if (!resultText || speaking) return;
-    /**
-     * "AI Voice Audio" (`aiVoiceTtsLimits`) is an admin-configurable line, and
-     * TTS was the one AI call that metered NOTHING: raising the limit in the
-     * admin console changed nothing, because no counter ever moved.
-     *
-     * A limit of 0 means "not metered on this plan" — the dashboard promises
-     * free Voice AI and today's default IS 0, so blocking on it would delete a
-     * working feature. A positive limit is a real allowance and is enforced.
-     * Peek first, charge only once the clip exists.
-     */
-    const voiceQuota = checkAndConsumeAiQuota(
-      currentUser ?? { id: userId || '', role: 'student' },
-      'aiVoice',
-      institution ?? null,
-      false,
-    );
-    const voiceMetered = voiceQuota.dailyLimit > 0;
-    if (voiceMetered && !voiceQuota.allowed) {
-      setError(
-        voiceQuota.reason ||
-          'Aaj ke AI Voice clips poore ho gaye. Apni free AI key add karein, ya kal dobara try karein.',
-      );
-      return;
-    }
     setSpeaking(true);
     setError(null);
     try {
+      /**
+       * "AI Voice Audio" (`aiVoiceTtsLimits`) is an admin-configurable line, and
+       * TTS was the one AI call that metered NOTHING: raising the limit in the
+       * admin console changed nothing, because no counter ever moved.
+       *
+       * A limit of 0 means "not metered on this plan" — the dashboard promises
+       * free Voice AI and today's default IS 0, so blocking on it would delete a
+       * working feature. A positive limit is a real allowance and is enforced.
+       * Peek first, charge only once the clip exists.
+       */
+      const voiceQuota = checkAndConsumeAiQuota(
+        currentUser ?? { id: userId || '', role: 'student' },
+        'aiVoice',
+        institution ?? null,
+        false,
+      );
+      const voiceMetered = voiceQuota.dailyLimit > 0;
+      if (voiceMetered && !voiceQuota.allowed) {
+        setError(
+          voiceQuota.reason ||
+            'Aaj ke AI Voice clips poore ho gaye. Apni free AI key add karein, ya kal dobara try karein.',
+        );
+        return;
+      }
       // LaTeX dollar-signs are noise for a TTS engine — read them as "formula".
       const plain = resultText.replace(/[$]{1,2}[^$]*[$]{1,2}/g, ' formula ').slice(0, 1200);
       const blob = await freeaiTts(plain);
@@ -808,7 +823,6 @@ export const AIStudyTools: React.FC = () => {
           'aiVoice',
           institution ?? null,
           true,
-          aiQuotaPinFrom(voiceQuota),
         );
       }
       setAudioUrl((old) => {
@@ -953,6 +967,14 @@ export const AIStudyTools: React.FC = () => {
               </span>
             )}
           </div>
+        )}
+        {(keyWarning || keyBadge?.warning) && (
+          <p
+            data-ai-key-warning
+            className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200"
+          >
+            ⚠️ {keyWarning || keyBadge?.warning}
+          </p>
         )}
       </motion.div>
 

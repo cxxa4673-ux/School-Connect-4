@@ -315,7 +315,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
                       src={teacher.avatar}
                       alt={teacher.name}
                       referrerPolicy="no-referrer"
-                      className="w-12 h-12 rounded-xl object-cover border border-[var(--line)] shadow-xs"
+                      className="w-12 h-12 rounded-xl object-contain border border-[var(--line)] shadow-xs"
                     />
                     <span
                       className={`absolute -bottom-1 -right-1 w-3.5 h-3.5 rounded-full border-2 border-[var(--line)] ${

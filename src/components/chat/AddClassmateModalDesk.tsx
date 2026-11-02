@@ -230,7 +230,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                     <img
                       src={cm.avatar}
                       alt={cm.name}
-                      className="w-10 h-10 rounded-xl object-cover border border-[var(--line)]"
+                      className="w-10 h-10 rounded-xl object-contain border border-[var(--line)]"
                       referrerPolicy="no-referrer"
                     />
                     <span

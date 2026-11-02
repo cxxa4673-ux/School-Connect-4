@@ -167,6 +167,28 @@ describe('ProfileModal', () => {
     expect(screen.getByText('SC-STU-4821')).toBeTruthy();
   });
 
+  it('uses the teacher-themed professional overview for a teacher account', () => {
+    state.isOpen = true;
+    state.currentUser = makeUser({
+      role: 'teacher',
+      name: 'Dr. Asha Sen',
+      designation: 'Senior Faculty',
+      subjects: ['Physics', 'Mathematics'],
+      experience: '8 years',
+      qualifications: 'M.Sc. Physics',
+      availability: 'Weekdays, 4–7 pm',
+      institutionName: 'Riverbend Academy',
+    });
+    render(<ProfileModal />);
+
+    expect(screen.getByTestId('teacher-profile-overview')).toBeTruthy();
+    expect(screen.queryByLabelText('Student profile overview')).toBeNull();
+    expect(screen.getByText('Senior Faculty')).toBeTruthy();
+    expect(screen.getByTestId('teacher-profile-overview').textContent).toContain('Physics, Mathematics');
+    expect(screen.getByTestId('teacher-profile-overview').textContent).toContain('8 years');
+    expect(document.getElementById('teacher-profile-details')).toBeTruthy();
+  });
+
   it('rejects a malformed institution code instead of linking it', async () => {
     state.isOpen = true;
     render(<ProfileModal />);
@@ -229,12 +251,21 @@ describe('ProfileModal', () => {
       state.currentUser = makeUser({ role });
       render(<Harness />);
 
+      /**
+       * A teacher's sheet deliberately draws its own hero instead of the shared
+       * header (`TeacherProfileOverview`), so the visible heading is not the
+       * proof for that role. The dialog's accessible name is — it is set on the
+       * sheet for every role.
+       */
+      const sheet = () => screen.queryByRole('dialog', { name: 'My School-Connect Profile' });
+
       // Closed first — proves the assertion below is not trivially true.
-      expect(screen.queryByText('My School-Connect Profile')).toBeNull();
+      expect(sheet()).toBeNull();
 
       fireEvent.click(screen.getByTitle('Edit Profile'));
 
-      expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
+      expect(sheet()).toBeTruthy();
+      if (role !== 'teacher') expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
       expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
     });
 
@@ -368,6 +399,45 @@ describe('ProfileModal', () => {
       state.testAttempts = [];
       openFor('student');
       expect(screen.getByText('No goals set for today.')).toBeTruthy();
+      expect(screen.getAllByText('—').length).toBeGreaterThan(0);
+    });
+
+    it('student: progress and section shortcuts use current profile data', () => {
+      state.testAttempts = [
+        { totalQuestions: 10, attemptedQuestions: 10, correctAnswers: 8, percentile: 91 },
+      ] as any[];
+      state.dailyGoals = [
+        { id: 'goal-1', title: 'Revise Newton laws', isDone: true },
+        { id: 'goal-2', title: 'Practice five questions', isDone: false },
+      ] as any[];
+      openFor('student', { standardClass: 'Class 11', targetExam: 'JEE Main' });
+
+      expect(screen.getByText('1 of 2 completed')).toBeTruthy();
+      expect(screen.getByText('Revise Newton laws')).toBeTruthy();
+      expect(screen.getByRole('progressbar', { name: "Today's study goals completed" }).getAttribute('aria-valuenow')).toBe('1');
+      expect(screen.getAllByText('Class 11').length).toBeGreaterThan(0);
+      expect(screen.getAllByText('JEE Main').length).toBeGreaterThan(0);
+
+      const contact = document.getElementById('student-profile-contact') as HTMLElement;
+      contact.scrollIntoView = vi.fn();
+      fireEvent.click(screen.getByRole('button', { name: 'Contact' }));
+      expect(contact.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
+    });
+
+    it('student: light theme applies the readable profile palette', () => {
+      localStorage.setItem('sc_theme_v2', 'light');
+      state.isOpen = true;
+      state.testAttempts = [];
+      render(
+        <ThemeProvider>
+          <ProfileModal />
+        </ThemeProvider>,
+      );
+      const dialog = screen.getByRole('dialog', { name: 'My School-Connect Profile' });
+      expect(dialog.getAttribute('data-profile-theme')).toBe('light');
+      expect(dialog.classList.contains('student-profile-dialog')).toBe(true);
+      expect(screen.getByRole('region', { name: 'Student profile overview' }).getAttribute('data-profile-theme')).toBe('light');
+      localStorage.setItem('sc_theme_v2', 'dark');
     });
 
     it('parent: notification prefs default to ON and toggle into the saved draft', () => {

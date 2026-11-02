@@ -23,6 +23,7 @@ import type { DemoBuiltSchool } from './demoSchool';
 import type { StoreOrder, StorePayout, StoreReview } from '../types.store';
 import { saveDeviceOrders, saveDeviceReviews, savePayouts, splitAmount } from '../services/storeService';
 import { writeTeacherRecords, type LessonPlan, type TeacherRecords } from './teacherRecords';
+import { clearDemoAiSeed, plantDemoAiSeed } from './demoAiSeed';
 
 /** The key `storeService` uses for one seller's payouts. Mirrored for cleanup. */
 const PAYOUT_KEY = (uid: string) => `sc_store_payouts_v1_${uid}`;
@@ -259,6 +260,11 @@ export function plantDemoExtras(school: DemoBuiltSchool): void {
 
     const records = buildDemoTeacherRecords(school);
     if (records) writeTeacherRecords(school.personas.teacher.id, records);
+
+    // AI archives and study-tool results are localStorage-backed UI features,
+    // not Supabase tables. Seed safe offline examples so their history panels
+    // are populated immediately in the corresponding demo personas.
+    plantDemoAiSeed(school);
   } catch {
     /* private mode / quota — the rest of the demo still works */
   }
@@ -272,7 +278,7 @@ export function plantDemoExtras(school: DemoBuiltSchool): void {
  * buyer's order history with it. Only rows this module created start with
  * `demo_`, so only those go.
  */
-export function clearDemoExtras(sellerId?: string): void {
+export function clearDemoExtras(sellerId?: string, school?: DemoBuiltSchool): void {
   const prune = (key: string) => {
     try {
       const raw = localStorage.getItem(key);
@@ -289,4 +295,5 @@ export function clearDemoExtras(sellerId?: string): void {
   prune('sc_store_orders_v1_all');
   prune('sc_store_reviews_v1_all');
   if (sellerId) prune(PAYOUT_KEY(sellerId));
+  clearDemoAiSeed(school);
 }

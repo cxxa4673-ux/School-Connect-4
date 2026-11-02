@@ -207,7 +207,7 @@ export const PublicInstitutesView: React.FC = () => {
                         width={44}
                         height={44}
                         loading="lazy"
-                        className="w-11 h-11 rounded-xl object-cover border border-slate-700"
+                        className="w-11 h-11 rounded-xl object-contain border border-slate-700"
                       />
                     ) : (
                       <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-extrabold text-white text-sm">

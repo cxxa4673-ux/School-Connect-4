@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { userFacingMessage } from '../../lib/userFacingError';
 import { Award, ClipboardCheck, Trash2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -11,6 +10,9 @@ import { useClientPage } from '../../lib/useClientPage';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { ClientPager, EmptyState, Panel, RosterAvatar } from './InstitutionUi';
 import { recentDays, formatAppDate } from '../../lib/appDate';
+import { userFacingMessage } from '../../lib/userFacingError';
+import { hasCampusCap } from '../../lib/designations';
+import InstitutionStudentFees from './InstitutionStudentFees';
 
 
 /**
@@ -29,7 +31,7 @@ const InstitutionStudentProfile: React.FC<{
   onOpenTests?: (studentId: string) => void;
   onClose: () => void;
 }> = ({ studentId, fallbackName, records, onOpenTests, onClose }) => {
-  const { institution, testAttempts, moveStudentToBatch, removeStudentFromInstitution } = useApp();
+  const { institution, currentUser, testAttempts, moveStudentToBatch, removeStudentFromInstitution } = useApp();
   const key = studentId.toUpperCase();
   const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
   const [moveTo, setMoveTo] = useState('');
@@ -104,7 +106,10 @@ const InstitutionStudentProfile: React.FC<{
       // still on the new value, as if the move had happened.
       setNote({
         ok: false,
-        text: userFacingMessage(String((err as Error)?.message || err), 'Student ko batch me move nahi kar paye. Dobara try karein.'),
+        text: userFacingMessage(
+          String((err as Error)?.message || err),
+          'Student ko batch me move nahi kar paye. Dobara try karein.',
+        ),
       });
       return;
     }
@@ -120,6 +125,7 @@ const InstitutionStudentProfile: React.FC<{
   };
 
   const name = rosterRow?.studentName || fallbackName || studentId;
+  const canViewPayments = hasCampusCap(currentUser, 'C6');
   const enrolled = rosterRow?.enrolledAt ? new Date(rosterRow.enrolledAt) : null;
   const days = attendanceByDate(mine).length;
 
@@ -134,7 +140,7 @@ const InstitutionStudentProfile: React.FC<{
                 {name}
               </h2>
               <p className="panel-sub">
-                {[batch?.name, batch?.standardClass, enrolled ? `joined ${enrolled.toLocaleDateString('en-GB')}` : '']
+                {[batch?.standardClass, batch?.name, enrolled ? `joined ${formatAppDate(enrolled)}` : '']
                   .filter(Boolean)
                   .join(' · ') || 'Not in a batch right now'}
               </p>
@@ -270,6 +276,15 @@ const InstitutionStudentProfile: React.FC<{
                 )}
                 {attempts.length > 0 ? <ClientPager p={attemptPages} label="papers" /> : null}
               </Panel>
+
+              {canViewPayments ? (
+                <InstitutionStudentFees
+                  studentId={studentId}
+                  studentName={name}
+                  classLevel={batch?.standardClass || ''}
+                  batchName={batch?.name || rosterRow?.batchName || ''}
+                />
+              ) : null}
             </div>
           </div>
 

@@ -1,5 +1,5 @@
 import type { Institution, Question, Test, TestAttempt, UserProfile } from '../types';
-import { dateInAppZone } from './appDate';
+import { dateInAppZone, daysBetweenIso } from './appDate';
 
 export type PlanBand = 'free' | 'junior' | 'senior';
 export type PlanDurationId = '1m' | '3m' | '6m' | '1y';
@@ -167,6 +167,38 @@ export interface InstitutionLicenseConfig {
   updatedAt: string;
 }
 
+/**
+ * What the system last PROVED about the user's own AI key.
+ *
+ * Until 2026-10-29 a key was "active" simply because a 12+ character string sat
+ * in storage. A student deleted their key in Google AI Studio, the app kept
+ * saying "Your own key", and every answer actually came from the platform's Groq
+ * key. A key is now trusted only after `/api/ai/key-check` really called Google
+ * with it (`state: 'valid'`); a refusal marks it `invalid` and the quota engine
+ * stops treating it as a source, so accounting and the badge stay honest.
+ */
+export interface ByokKeyStatus {
+  /**
+   * Version of the check that produced this proof.
+   *
+   * `2` = "the AI answered a question" (current definition of valid) and "a key
+   * is only rejected when Google said no". Entries written by the first version
+   * of the check are treated as UNVERIFIED instead of believed: they were
+   * produced by a gate that rejected real keys over their prefix, and that could
+   * mark a key "rejected" after nothing worse than a network blip.
+   */
+  version?: 2;
+  state: 'valid' | 'invalid';
+  /** ISO timestamp of the check that produced `state`. */
+  checkedAt: string;
+  /** Model the check actually answered with (proves a real generation ran). */
+  model?: string;
+  /** `…abcd` — never the key itself. */
+  fingerprint?: string;
+  /** Short, already-redacted reason for an `invalid` verdict. */
+  reason?: string;
+}
+
 export interface UserSubscriptionState {
   userId: string;
   planId: string;
@@ -183,6 +215,17 @@ export interface UserSubscriptionState {
   frozenBand?: PlanBand;
   aiBoosterCredits: number;
   byokGeminiKey?: string;
+  /** Proof that the saved key was really tested (see `ByokKeyStatus`). */
+  byokKeyStatus?: ByokKeyStatus;
+  /**
+   * When a live request proved the CAMPUS key dead. The school owns that key,
+   * so a student cannot delete it — the engine instead stops handing it out for
+   * a while (every attempt on it used to waste a provider call and then bill
+   * the student's plan, request after request, across the whole campus).
+   */
+  campusKeyFailedAt?: string;
+  /** Redacted reason the campus key was refused, for the settings panel. */
+  campusKeyFailureReason?: string;
   /** BYOK key usage tracked separately from plan quota — BYOK keys are free. */
   byokDailyUsage: {
     date: string;
@@ -295,6 +338,12 @@ export interface CommunityKeyEntry {
   cooldownSince?: string;
   /** Whether auto-recall has been attempted for this cooldown cycle. */
   recallAttempted?: boolean;
+  /**
+   * `true` = this key passed the live check when it was contributed.
+   * `undefined` = legacy entry from before the check existed (still usable, but
+   * removed the first time a request on it is refused).
+   */
+  verified?: boolean;
 }
 
 /* ── Plan & Payment Analytics ────────────────────────────────────────── */
@@ -1080,11 +1129,20 @@ export function calculateRoundMonthTopUp(
   totalTopUpAmountInr: number;
   alignedExpiryDate: string;
 } {
-  const expMs = Date.parse(license.expiryDate);
-  const diffDays = Number.isFinite(expMs)
-    ? Math.max(1, Math.ceil((expMs - now.getTime()) / 86400000))
-    : 180;
-  const wholeMonthsRemaining = Math.max(1, Math.min(12, Math.round(diffDays / 30)));
+  const today = dateInAppZone(now);
+  const expiryMs = /^\d{4}-\d{2}-\d{2}$/.test(license.expiryDate)
+    ? Date.parse(`${license.expiryDate}T00:00:00.000Z`)
+    : Number.NaN;
+  const validExpiryDate = Number.isFinite(expiryMs) && new Date(expiryMs).toISOString().slice(0, 10) === license.expiryDate;
+  const diffDays = validExpiryDate ? daysBetweenIso(today, license.expiryDate) : null;
+  const licenseCanTakeTopUp = license.status === 'active' || license.status === 'trial';
+  // Expiry is a school-calendar date, not an instant at midnight UTC. Treat
+  // the plan as valid through its displayed expiry date in Asia/Kolkata, and
+  // use whole calendar days so UTC rollover cannot expire it early. A paused,
+  // grace-period, or expired license must be reactivated/renewed first.
+  const wholeMonthsRemaining = !licenseCanTakeTopUp || diffDays === null || diffDays < 0
+    ? 0
+    : Math.max(1, Math.min(12, Math.round(diffDays / 30)));
 
   const plan =
     config.schoolPlans.find((s) => s.tier === license.planTier) || config.schoolPlans[0];
@@ -1094,8 +1152,9 @@ export function calculateRoundMonthTopUp(
       ? license.customPricePerStudentMoInr
       : defaultMo || 99;
 
-  const cleanSeats = Math.max(1, Math.floor(extraSeats));
-  const totalTopUpAmountInr = cleanSeats * monthlyRatePerSeatInr * wholeMonthsRemaining;
+  const cleanSeats = Number.isSafeInteger(extraSeats) && extraSeats > 0 ? extraSeats : 0;
+  const calculatedTotal = cleanSeats * monthlyRatePerSeatInr * wholeMonthsRemaining;
+  const totalTopUpAmountInr = Number.isFinite(calculatedTotal) && calculatedTotal > 0 ? calculatedTotal : 0;
 
   return {
     wholeMonthsRemaining,

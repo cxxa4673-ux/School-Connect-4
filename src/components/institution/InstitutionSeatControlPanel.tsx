@@ -10,6 +10,9 @@ import {
   Search,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { hasCampusCap } from '../../lib/designations';
+import { userFacingMessage } from '../../lib/userFacingError';
+import { Panel } from './InstitutionUi';
 import { Button } from '../ui/Button';
 import { geminiKeyProblem, isGeminiKey } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
@@ -494,3 +497,148 @@ export const InstitutionSeatControlPanel: React.FC = () => {
     </section>
   );
 };
+
+/**
+ * Licence/config state shared by the campus screens that render seat capacity.
+ *
+ * `InstitutionStudents` needs the same licence the console above shows, and it
+ * must follow the `MONETIZATION_CHANGED_EVENT` — a seat the office granted while
+ * the page was open has to appear without a reload.
+ */
+export function useInstitutionLicenseState() {
+  const { institution } = useApp();
+  const [config, setConfig] = useState<PlatformMonetizationConfig>(() => loadMonetizationConfig());
+
+  useEffect(() => {
+    const sync = () => setConfig(loadMonetizationConfig());
+    window.addEventListener(MONETIZATION_CHANGED_EVENT, sync);
+    return () => window.removeEventListener(MONETIZATION_CHANGED_EVENT, sync);
+  }, []);
+
+  const license = useMemo(
+    () => ensureInstitutionLicense(institution, config),
+    [institution, config],
+  );
+
+  return { institution, config, license, refresh: () => setConfig(loadMonetizationConfig()) };
+}
+
+/**
+ * Mid-session seat top-up — a REQUEST, never a self-granted purchase.
+ *
+ * The campus console cannot add paid capacity by itself: no gateway runs on this
+ * screen, so recording a "payment" here wrote revenue nobody collected and made
+ * seats live that the office had never sold. The quote is shown, the request is
+ * stamped with who asked, and the seats appear when the platform office records
+ * the money.
+ */
+export const InstitutionSeatTopUp: React.FC = () => {
+  const { currentUser } = useApp();
+  const { institution, config, license, refresh } = useInstitutionLicenseState();
+  const [seats, setSeats] = useState(25);
+  const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const quote = useMemo(
+    () => calculateRoundMonthTopUp(license, config, seats),
+    [license, config, seats],
+  );
+
+  if (!hasCampusCap(currentUser, 'C6')) return null;
+
+  const canRequest = quote.wholeMonthsRemaining > 0 && quote.totalTopUpAmountInr > 0;
+
+  return (
+    <Panel
+      title="Mid-session seat top-up"
+      id="institution-seat-topup-title"
+      sub={`Add campus seats billed in whole remaining months, through ${license.expiryDate || 'the plan expiry date'}.`}
+    >
+      <div className="space-y-3">
+        <label className="block text-xs font-semibold text-slate-300">
+          Extra seats needed
+          <input
+            aria-label="Mid-session extra seats"
+            type="number"
+            min={5}
+            step={1}
+            value={seats}
+            onChange={(event) => {
+              const value = Number(event.target.value);
+              setSeats(Number.isFinite(value) ? Math.max(5, Math.floor(value)) : 5);
+            }}
+            className="mt-1 w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100"
+          />
+        </label>
+
+        <div className="grid grid-cols-2 gap-2 text-xs text-slate-300" aria-live="polite">
+          <span>Remaining validity: <b>{quote.wholeMonthsRemaining}</b> whole months</span>
+          <span>Rate: <b>₹{quote.monthlyRatePerSeatInr}/seat/month</b></span>
+          <strong className="col-span-2 text-slate-100">
+            {`Total ₹${quote.totalTopUpAmountInr.toLocaleString('en-IN')}`}
+          </strong>
+        </div>
+
+        {!canRequest ? (
+          <p className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+            {quote.wholeMonthsRemaining === 0
+              ? 'The plan expiry is missing or has passed. Renew the campus plan before asking for seats.'
+              : 'This seat count or plan rate cannot produce a valid positive quote.'}
+          </p>
+        ) : null}
+
+        <p className="text-xs text-slate-400">
+          This screen does not process money. Send the request and the platform office adds the seats
+          once it has received and recorded the payment.
+        </p>
+
+        {(license.pendingSeatRequests || []).slice(0, 3).map((request) => (
+          <p key={request.id} className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
+            +{request.seats} seats requested · ₹{request.amountInr.toLocaleString('en-IN')} · payment
+            pending with the platform office — capacity is unchanged until they record it.
+          </p>
+        ))}
+
+        <Button
+          variant="success"
+          fullWidth
+          disabled={!canRequest}
+          onClick={() => {
+            try {
+              requestInstitutionSeatTopUp(institution, {
+                seats,
+                amountInr: quote.totalTopUpAmountInr,
+                months: quote.wholeMonthsRemaining,
+                note: `Round-month top-up request (+${seats} seats)`,
+                requestedBy: currentUser?.email || currentUser?.id || 'campus',
+              });
+            } catch (err) {
+              setMsg({
+                ok: false,
+                text: userFacingMessage(
+                  String((err as Error)?.message || err),
+                  'Request save nahi hui — dobara try karein.',
+                ),
+              });
+              return;
+            }
+            refresh();
+            setMsg({
+              ok: true,
+              text: `Request bhej di (+${seats} seats). Seats tabhi add hongi jab platform office ₹${quote.totalTopUpAmountInr.toLocaleString('en-IN')} ka payment record karega — isliye capacity abhi nahi badhi.`,
+            });
+          }}
+        >
+          Request +{seats} Seats (₹{quote.totalTopUpAmountInr.toLocaleString('en-IN')})
+        </Button>
+
+        {msg ? (
+          <p className={`text-xs ${msg.ok ? 'text-emerald-300' : 'text-rose-300'}`} role="status">
+            {msg.text}
+          </p>
+        ) : null}
+      </div>
+    </Panel>
+  );
+};
+
+export default InstitutionSeatControlPanel;

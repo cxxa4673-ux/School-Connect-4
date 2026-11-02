@@ -20,6 +20,8 @@ export interface AiKeyQuotaLike {
   allowed?: boolean;
   usingByok?: boolean;
   byokSource?: 'community' | 'user' | 'campus';
+  /** The key the engine selected for this call (needed to retire a dead one). */
+  byokKey?: string;
   dailyUsed?: number;
   dailyLimit?: number;
   monthlyUsed?: number;
@@ -40,6 +42,13 @@ export interface AiKeyBadge {
   title: string;
   /** True when this source's own daily allowance is used up. */
   exhausted: boolean;
+  /**
+   * Amber sentence to show next to the chip when the label had to be corrected
+   * (a key was picked but a platform key answered). Absent when all is well.
+   */
+  warning?: string;
+  /** True when the pre-call guess was wrong (kept for tests/telemetry). */
+  mismatch?: boolean;
 }
 
 const meter = (used: number, limit: number): string => {
@@ -136,5 +145,50 @@ export function describeSkippedByok(quota: AiKeyQuotaLike | null | undefined): A
     label: `${answered.label} · your key skipped`,
     detail: 'saved key skipped',
     title: BYOK_SKIPPED_NOTICE,
+  };
+}
+
+/**
+ * "Saved key ka status kya hai?" — one line for the key drawer / banner.
+ *
+ * `undefined` status means the key predates the live check (or was never tested):
+ * say so instead of the old unconditional "Active ✓", which is precisely the
+ * claim a student could disprove by deleting the key in AI Studio.
+ */
+export function describeSavedKeyStatus(
+  status?: { version?: 2; state: 'valid' | 'invalid'; checkedAt?: string; model?: string; reason?: string } | null,
+): { tone: 'valid' | 'invalid' | 'unverified'; label: string; detail: string } | null {
+  // A proof from the first version of the check is not evidence: that gate
+  // rejected real keys over their prefix and could mark a key "rejected" after a
+  // network blip. Showing it as "not tested yet" is the honest reading.
+  if (status && status.version !== 2) {
+    return {
+      tone: 'unverified',
+      label: 'Key saved — not tested yet',
+      detail: 'Ek baar "Test key" dabayein: hum AI se ek sawal poochh kar dekhenge ki ye key sach me jawab deti hai.',
+    };
+  }
+  if (!status) {
+    return {
+      tone: 'unverified',
+      label: 'Key saved — not tested yet',
+      detail: 'Test key dabaiye: hum Google par ek chhoti request chala kar dekhenge ki ye key sach me kaam karti hai.',
+    };
+  }
+  if (status.state === 'valid') {
+    return {
+      tone: 'valid',
+      label: 'Key tested ✓',
+      detail: status.model
+        ? `${status.model} se asli jawab aaya — ab aapki AI requests isi key se jayengi.`
+        : 'Asli jawab aa gaya — ab aapki AI requests isi key se jayengi.',
+    };
+  }
+  return {
+    tone: 'invalid',
+    label: 'Key rejected',
+    detail:
+      status.reason ||
+      'Google ne ye key accept nahi ki. AI Studio me check karein, nayi key banayein, phir dobara save karein.',
   };
 }

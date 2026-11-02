@@ -276,7 +276,7 @@ export const StudyGroupsView: React.FC = () => {
                     {g.members.slice(0, 8).map((m, index) => (
                       <span key={m.id} title={m.name} className={`avatar av-${index % 6}`}>
                         {m.avatar ? (
-                          <img src={m.avatar} alt={m.name} className="w-full h-full object-cover" />
+                          <img src={m.avatar} alt={m.name} className="w-full h-full object-contain" />
                         ) : (
                           m.name.slice(0, 1).toUpperCase()
                         )}

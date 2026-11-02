@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { BYOK_SKIPPED_NOTICE, describeAiKeySource, describeSkippedByok } from '../aiKeySource';
+import {
+  BYOK_SKIPPED_NOTICE,
+  describeAiKeySource,
+  describeSavedKeyStatus,
+  describeSkippedByok,
+} from '../aiKeySource';
 
 /**
  * The badge is the only place a student can see WHOSE key answers their
@@ -111,6 +116,42 @@ describe('describeAiKeySource', () => {
     );
     shorts.push(describeAiKeySource({}).short);
     expect(new Set(shorts).size).toBe(shorts.length);
+  });
+});
+
+/**
+ * The saved-key status line. The bug report: the panel said "Own AI Key
+ * Active ✓" about a key that had been deleted in AI Studio, because the label
+ * only looked at "is there a non-empty string in storage". Now the label is
+ * derived from what the last live check proved.
+ */
+describe('describeSavedKeyStatus', () => {
+  it('ignores a proof written by the old check (it rejected real keys over their prefix)', () => {
+    // These entries exist in real browsers: "Key rejected — AIza se shuru…".
+    const legacy = describeSavedKeyStatus({ state: 'invalid', checkedAt: '2026-10-29T10:00:00Z', reason: 'AIza se shuru' });
+    expect(legacy?.tone).toBe('unverified');
+    expect(legacy?.detail).toMatch(/Test key/);
+  });
+
+  it('says a saved-but-untested key is untested, not active', () => {
+    const status = describeSavedKeyStatus(undefined);
+    expect(status?.tone).toBe('unverified');
+    expect(status?.label).toMatch(/not tested/i);
+    expect(status?.detail).toMatch(/Test key/i);
+  });
+
+  it('says exactly which model proved the key', () => {
+    const status = describeSavedKeyStatus({ version: 2, state: 'valid', checkedAt: 'now', model: 'gemini-2.5-flash' });
+    expect(status?.tone).toBe('valid');
+    expect(status?.label).toMatch(/tested/i);
+    expect(status?.detail).toContain('gemini-2.5-flash');
+  });
+
+  it('shows the rejection reason Google gave', () => {
+    const status = describeSavedKeyStatus({ version: 2, state: 'invalid', checkedAt: 'now', reason: 'API key not valid' });
+    expect(status?.tone).toBe('invalid');
+    expect(status?.label).toMatch(/rejected/i);
+    expect(status?.detail).toBe('API key not valid');
   });
 });
 

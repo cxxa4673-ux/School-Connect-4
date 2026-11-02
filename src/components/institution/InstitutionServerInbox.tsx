@@ -163,7 +163,7 @@ const InstitutionServerInbox: React.FC = () => {
           <span className="inst-skeleton" style={{ height: 56 }} />
           <span className="visually-hidden">Loading join requests</span>
         </div>
-      ) : requests.length === 0 ? (
+      ) : error ? null : requests.length === 0 ? (
         <EmptyState
           icon={Inbox}
           title="Abhi koi join request nahi"

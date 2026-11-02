@@ -16,9 +16,9 @@
 // keys never reach the browser — this only calls a same-origin route.
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { usableGeminiKey } from '../lib/geminiKey';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
-import { usableGeminiKey } from '../lib/geminiKey';
 import { STUDY_BROWSER_WAIT_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from '../lib/aiTimeBudget';
 
 export interface StudyQuizQuestion {
@@ -44,14 +44,13 @@ export interface StudyResult {
   /** The provider hit its output cap, so this material stops mid-flow. */
   truncated?: boolean;
   /**
-   * The key the panel promised was not the key that answered.
-   *
-   * Set by `/api/freeai/study` when the request carried a saved key whose shape
-   * the server refuses: the run still answers (with the platform/community key),
-   * but the "your own key" badge would be a lie, so the UI says the key was
-   * skipped instead of quietly spending somebody else's quota.
+   * Whose key answered: `byok` = the caller's own / community / campus key,
+   * `platform` = a platform key (possibly after the caller key was refused, in
+   * which case `keyError` says why). The AI Tools panel labels from this.
    */
-  byokIgnored?: boolean;
+  keySource?: 'platform' | 'byok';
+  /** Redacted reason a caller key was refused. */
+  keyError?: string;
   /** Which provider of the chain answered — must stay in sync with
    *  `StudyProvider` in src/server/freeaiStudy.ts (groq was added to the
    *  chain but not to this client type, so a Groq-served result failed
@@ -70,12 +69,6 @@ export interface StudyToolInput {
   language?: StudyLanguageId;
   count?: number;
 }
-
-/**
- * Google AI Studio key shape. Anything else is dropped before it is sent — the
- * definition lives in `lib/geminiKey` so the save form, the quota engine and
- * this request builder can never disagree about what "a key" is.
- */
 
 /**
  * What a student reads when a study-tool call is rejected for auth reasons and
@@ -130,6 +123,11 @@ export async function runStudyTool(
   const callerSignal = opts?.signal;
   // The key the quota engine selected for this run (own / community / campus).
   // Only the accepted shape travels; the server re-checks and never logs it.
+  /**
+   * Google AI Studio key shape — one definition, shared with the save form and
+   * the quota engine (`lib/geminiKey`), so a key that was accepted at save time
+   * is exactly the key this builder will send.
+   */
   const acceptedKey = usableGeminiKey(opts?.byokKey);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), STUDY_BROWSER_WAIT_MS);

@@ -48,7 +48,13 @@ const defaultPrefs = notificationService.getPreferences();
 describe('streak warning vs quiet hours', () => {
   it('is delivered at 22:00 even though default quiet hours start at 22:00', () => {
     expect(defaultPrefs.quiet_hours_start).toBe('22:00');
-    expect(notificationService.isQuietHours(defaultPrefs)).toBe(false); // 22:00 not reached yet at real now
+
+    // Pin the clock BEFORE asking about quiet hours: the previous version asked
+    // at real wall-clock time, so this file failed for everyone between 22:00 and
+    // 08:00 — a red `main` every night for a test that had nothing to do with the
+    // change being merged.
+    at('12:00');
+    expect(notificationService.isQuietHours(defaultPrefs)).toBe(false);
 
     at('22:00');
     notificationService.runScheduledChecks('Aarav', 7, false);

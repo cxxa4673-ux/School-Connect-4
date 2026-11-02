@@ -26,7 +26,9 @@ import {
 } from './InstitutionUi';
 import { useCampusClassroom } from './useCampusClassroom';
 import InstitutionStudentProfile from './InstitutionStudentProfile';
-import { InstitutionSeatControlPanel } from './InstitutionSeatControlPanel';
+import { InstitutionSeatControlPanel, InstitutionSeatTopUp, useInstitutionLicenseState } from './InstitutionSeatControlPanel';
+import { updateInstitutionStudentSeat } from '../../services/monetizationService';
+import type { StudentSeatStatus } from '../../lib/monetization';
 import { dateInAppZone } from '../../lib/appDate';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 
@@ -49,7 +51,9 @@ const InstitutionStudents: React.FC<{
 }> = ({ initialQuery = '', openStudentId = null, onOpenStudent, initialBatchId = '', onOpenTests }) => {
   const { institution, currentUser, testAttempts, addStudentToInstitution } = useApp();
   const classroom = useCampusClassroom();
+  const { license } = useInstitutionLicenseState();
   const batches = institution.batches || [];
+  const [seatMessage, setSeatMessage] = useState<{ ok: boolean; text: string } | null>(null);
   const [query, setQuery] = useState(initialQuery);
   const [batchId, setBatchId] = useState(initialBatchId);
   const [classLevel, setClassLevel] = useState('');
@@ -131,16 +135,6 @@ const InstitutionStudents: React.FC<{
       .sort((a, b) => a.grade.localeCompare(b.grade, undefined, { numeric: true }));
   }, [roster, classroom.records, today]);
 
-  /** Today's register for the status column — the same row the strip reads. */
-  const todayStatus = useMemo(() => {
-    const map = new Map<string, 'present' | 'absent' | 'late'>();
-    for (const record of classroom.records) {
-      if (record.classDate !== today) continue;
-      map.set(String(record.studentId).toUpperCase(), record.status);
-    }
-    return map;
-  }, [classroom.records, today]);
-
   const attemptCount = useMemo(() => {
     const counts = new Map<string, number>();
     for (const attempt of testAttempts || []) {
@@ -150,6 +144,12 @@ const InstitutionStudents: React.FC<{
     }
     return counts;
   }, [testAttempts]);
+
+  const changeSeatStatus = (studentId: string, nextStatus: StudentSeatStatus) => {
+    const result = updateInstitutionStudentSeat(institution, studentId, nextStatus);
+    setSeatMessage({ ok: result.ok, text: result.message });
+    window.setTimeout(() => setSeatMessage(null), 5000);
+  };
 
   const toggleSort = (key: RosterSortKey) => {
     if (sortKey === key) {
@@ -195,6 +195,7 @@ const InstitutionStudents: React.FC<{
       />
 
       <InstitutionSeatControlPanel />
+      {seatMessage ? <p className={`notice ${seatMessage.ok ? 'notice-ok' : 'notice-bad'}`} role="status">{seatMessage.text}</p> : null}
 
       {gradeTiles.length > 1 ? (
         <section className="grade-strip" aria-label="Students by class">
@@ -333,11 +334,6 @@ const InstitutionStudents: React.FC<{
                         Class{sortMark('class')}
                       </button>
                     </th>
-                    <th scope="col">
-                      <button type="button" className="th-sort" onClick={() => toggleSort('batch')}>
-                        Batch{sortMark('batch')}
-                      </button>
-                    </th>
                     <th scope="col">Primary guardian</th>
                     <th scope="col">
                       <button type="button" className="th-sort" onClick={() => toggleSort('attendance')}>
@@ -347,7 +343,7 @@ const InstitutionStudents: React.FC<{
                     <th scope="col" className="text-end">
                       Papers
                     </th>
-                    <th scope="col">Status</th>
+                    <th scope="col">Seat status</th>
                     <th scope="col">
                       <span className="visually-hidden">Actions</span>
                     </th>
@@ -371,8 +367,8 @@ const InstitutionStudents: React.FC<{
                       </td>
                       <td>
                         <span className="class-tag">{row.classLevel || '—'}</span>
+                        <small className="cell-sub class-batch-sub">{row.batchName || 'Batch not recorded'}</small>
                       </td>
-                      <td>{row.batchName}</td>
                       <td>
                         <span className="cell-sub">{row.guardian || '—'}</span>
                       </td>
@@ -382,21 +378,34 @@ const InstitutionStudents: React.FC<{
                       <td className="num">{attemptCount.get(row.studentId.toUpperCase()) || 0}</td>
                       <td>
                         {(() => {
-                          const status = todayStatus.get(row.studentId.toUpperCase());
-                          if (status === 'present') return <StatusPill tone="success">Present</StatusPill>;
-                          if (status === 'late') return <StatusPill tone="warning">Late</StatusPill>;
-                          if (status === 'absent') return <StatusPill tone="danger">Absent</StatusPill>;
-                          return <StatusPill tone="neutral">Active</StatusPill>;
+                          const status = license.seatStates[row.studentId.toUpperCase()] || 'active';
+                          if (status === 'active') return <StatusPill tone="success">Active</StatusPill>;
+                          if (status === 'hold') return <StatusPill tone="warning">Pending / Hold</StatusPill>;
+                          return <StatusPill tone="danger">No seat</StatusPill>;
                         })()}
                       </td>
                       <td className="cell-actions">
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-outline-secondary"
-                          onClick={() => onOpenStudent(row.studentId)}
-                        >
-                          Open
-                        </button>
+                        <div className="student-row-actions">
+                          <label className="visually-hidden" htmlFor={`seat-status-${row.studentId}`}>Seat status for {row.name}</label>
+                          <select
+                            id={`seat-status-${row.studentId}`}
+                            className="form-select seat-row-select"
+                            aria-label={`Seat status for ${row.name}`}
+                            value={license.seatStates[row.studentId.toUpperCase()] || 'active'}
+                            onChange={(event) => changeSeatStatus(row.studentId, event.target.value as StudentSeatStatus)}
+                          >
+                            <option value="active">Active seat</option>
+                            <option value="hold">Pending / Hold</option>
+                            <option value="removed">Remove seat</option>
+                          </select>
+                          <button
+                            type="button"
+                            className="btn btn-sm btn-outline-secondary"
+                            onClick={() => onOpenStudent(row.studentId)}
+                          >
+                            Open
+                          </button>
+                        </div>
                       </td>
                     </tr>
                   ))}
@@ -415,6 +424,8 @@ const InstitutionStudents: React.FC<{
           </>
         )}
       </Panel>
+
+      <InstitutionSeatTopUp />
 
       {enrolOpen ? (
         <div className="modal fade show" style={{ display: 'block' }} role="dialog" aria-modal="true" aria-labelledby="inst-enrol-title">

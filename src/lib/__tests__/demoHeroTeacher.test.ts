@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { beforeEach, describe, expect, it } from 'vitest';
 import { buildDemoSchool } from '../demoSchool';
-import { buildDemoStoreSeed, buildDemoTeacherRecords, plantDemoExtras } from '../demoStoreSeed';
+import { buildDemoStoreSeed, buildDemoTeacherRecords, clearDemoExtras, plantDemoExtras } from '../demoStoreSeed';
 
 /**
  * THE TEACHER'S DESK — three classes, a week of register, a planner and a shelf.
@@ -153,5 +153,46 @@ describe('demo extras — the writers round-trip through localStorage', () => {
 
     const payouts = JSON.parse(String(localStorage.getItem(`sc_store_payouts_v1_${teacher.id}`))) as unknown[];
     expect(payouts).toHaveLength(1);
+  });
+
+  it('seeds usable offline AI chat and study-tool history for the student lens', () => {
+    plantDemoExtras(school);
+    const studentId = school.personas.student.id;
+    const chats = JSON.parse(String(localStorage.getItem(`aiChatHistory_${studentId}`))) as Array<{
+      id: string;
+      title: string;
+      messages: Array<{ text: string; note?: string }>;
+    }>;
+    expect(chats).toHaveLength(3);
+    expect(chats.every((thread) => thread.id.startsWith(`demo_${school.prefix}_`))).toBe(true);
+    expect(chats.every((thread) => thread.messages.length >= 2 && thread.messages.every((message) => message.text.trim()))).toBe(true);
+    expect(chats[0].messages[1].note).toMatch(/offline demo sample/i);
+
+    const study = JSON.parse(String(localStorage.getItem(`sc_ai_study_history_${studentId}`))) as Array<{
+      id: string;
+      task: string;
+      topic: string;
+      result: { kind: string; flashcards?: unknown[]; questions?: unknown[] };
+    }>;
+    expect(study).toHaveLength(2);
+    expect(study.map((entry) => entry.task).sort()).toEqual(['flashcards', 'quiz']);
+    expect(study.every((entry) => entry.id.startsWith(`demo_${school.prefix}_`))).toBe(true);
+    expect(study.find((entry) => entry.task === 'flashcards')?.result.flashcards?.length).toBeGreaterThanOrEqual(3);
+    expect(study.find((entry) => entry.task === 'quiz')?.result.questions?.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('removes AI demo entries without deleting other account history', () => {
+    const studentId = school.personas.student.id;
+    localStorage.setItem(`aiChatHistory_${studentId}`, JSON.stringify([{ id: 'real-thread', title: 'Keep me', messages: [] }]));
+    localStorage.setItem(`sc_ai_study_history_${studentId}`, JSON.stringify([{ id: 'real-study', topic: 'Keep me' }]));
+    plantDemoExtras(school);
+    clearDemoExtras(teacher.id, school);
+
+    expect(JSON.parse(String(localStorage.getItem(`aiChatHistory_${studentId}`)))).toEqual([
+      { id: 'real-thread', title: 'Keep me', messages: [] },
+    ]);
+    expect(JSON.parse(String(localStorage.getItem(`sc_ai_study_history_${studentId}`)))).toEqual([
+      { id: 'real-study', topic: 'Keep me' },
+    ]);
   });
 });

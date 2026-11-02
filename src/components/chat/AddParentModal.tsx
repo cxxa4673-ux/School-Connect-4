@@ -238,7 +238,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                       src={item.parentAvatar}
                       alt={item.parentName}
                       referrerPolicy="no-referrer"
-                      className="w-11 h-11 rounded-xl object-cover border border-slate-800"
+                      className="w-11 h-11 rounded-xl object-contain border border-slate-800"
                     />
                     <span
                       className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-slate-900 ${
@@ -272,7 +272,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
                           src={item.studentAvatar}
                           alt={item.studentName}
                           referrerPolicy="no-referrer"
-                          className="w-5 h-5 rounded-full object-cover border border-indigo-500/30"
+                          className="w-5 h-5 rounded-full object-contain border border-indigo-500/30"
                         />
                         {/* this name was indigo-950 on
                             an indigo-950/60 panel — about 1.1:1, effectively

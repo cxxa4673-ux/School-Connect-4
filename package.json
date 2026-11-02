@@ -10,7 +10,7 @@
     "dev": "tsx server.ts",
     "preview": "bash scripts/preview.sh",
     "build": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=dist/server.cjs",
-    "build:vercel": "vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --sourcemap --outfile=server-build/server.cjs",
+    "build:vercel": "rm -rf server-build && vite build && esbuild server.ts --bundle --platform=node --format=cjs --packages=external --outfile=server-build/server.cjs",
     "start": "node dist/server.cjs",
     "start:vercel": "node server-build/server.cjs",
     "clean": "rm -rf dist server-build server.js",
@@ -38,7 +38,8 @@
     "check:pending-batch": "node scripts/check-pending-batch.mjs",
     "check:additive": "node scripts/check-additive-sql.mjs",
     "check:additive:strict": "node scripts/check-additive-sql.mjs --strict",
-    "check:demo-purge": "node scripts/check-demo-purge.mjs"
+    "check:demo-purge": "node scripts/check-demo-purge.mjs",
+    "check:commit-identity": "node scripts/check-commit-identity.mjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1153.0",

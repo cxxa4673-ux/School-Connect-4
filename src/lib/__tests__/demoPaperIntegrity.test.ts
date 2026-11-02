@@ -25,6 +25,8 @@ const tests = school.study.tests as unknown as Array<{
   status?: string;
   totalMarks?: number;
   questionCount?: number;
+  scheduledAt?: string;
+  closesAt?: string;
   questions: Array<{
     id: string;
     subject?: string;
@@ -35,9 +37,16 @@ const tests = school.study.tests as unknown as Array<{
 }>;
 
 describe('demo papers are complete', () => {
-  it('publishes at least one classroom paper and the open series', () => {
-    expect(tests.length).toBeGreaterThanOrEqual(8);
+  it('includes the full paper lifecycle for teacher and student views', () => {
+    expect(tests.length).toBeGreaterThanOrEqual(11);
     expect(tests.some((t) => t.title.includes('JEE Main Mock'))).toBe(true);
+    expect(tests.some((test) => test.status === 'draft')).toBe(true);
+    expect(tests.some((test) => test.status === 'closed')).toBe(true);
+    const upcoming = tests.find((test) => test.title.includes('Opens Tomorrow'));
+    expect(upcoming?.status).toBe('published');
+    expect(Date.parse(String(upcoming?.scheduledAt))).toBeGreaterThan(Date.now());
+    const closed = tests.find((test) => test.status === 'closed');
+    expect(Date.parse(String(closed?.closesAt))).toBeLessThan(Date.now());
   });
 
   it('gives EVERY published paper a full question set with a usable key', () => {

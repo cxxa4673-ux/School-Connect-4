@@ -190,7 +190,105 @@ for (const pass of [1, 2]) {
     break;
   }
 }
-if (setupOk) console.log('✅ dashboard_setup.sql applies twice (fresh project + re-paste)');
+if (setupOk) {
+  console.log('✅ dashboard_setup.sql applies twice (fresh project + re-paste)');
+
+  // Exercise the C6 fee-ledger trigger as a real authenticated SQL role. A
+  // SECURITY DEFINER trigger must not accidentally treat its postgres owner as
+  // the caller; non-C6 campus profiles should be rejected, while C6 profiles
+  // can append ledger records.
+  try {
+    const adminId = '00000000-0000-4000-8000-000000000101';
+    const principalId = '00000000-0000-4000-8000-000000000102';
+    await setupDb.exec(`
+      GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
+      GRANT INSERT ON public.institution_profile TO authenticated;
+      GRANT SELECT ON public.institution_profile_safe TO authenticated;
+      SELECT set_config('request.jwt.claims', '{"role":"service_role"}', false);
+      INSERT INTO public.profiles (id, name, role, institute_designation)
+        VALUES ('${adminId}', 'Records Admin', 'institution_admin', 'administrator'),
+               ('${principalId}', 'Principal', 'institution_admin', 'principal');
+      INSERT INTO public.institution_profile (id, name)
+        VALUES ('${adminId}', 'Records Admin School'), ('${principalId}', 'Principal School');
+      SELECT set_config('request.jwt.claim.role', 'authenticated', false);
+    `);
+    await setupDb.exec(`SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub', '${adminId}', false);`);
+    let nonC6ColumnHidden = false;
+    try {
+      await setupDb.query(`SELECT student_fee_ledger FROM public.institution_profile WHERE id = '${adminId}';`);
+    } catch (err) {
+      nonC6ColumnHidden = /permission denied/i.test(String(err.message));
+    }
+    const safeProfileRows = await setupDb.query(`SELECT id, name FROM public.institution_profile_safe WHERE id = '${adminId}';`);
+    let nonC6ReadRejected = false;
+    let nonC6DirectWriteRestricted = false;
+    try {
+      await setupDb.exec(`UPDATE public.institution_profile SET student_fee_ledger = '[{"id":"test"}]'::jsonb WHERE id = '${adminId}';`);
+    } catch (err) {
+      nonC6DirectWriteRestricted = /permission denied/i.test(String(err.message));
+    }
+    try {
+      await setupDb.query('SELECT public.read_institution_student_fee_ledger();');
+    } catch (err) {
+      nonC6ReadRejected = String(err.message).includes('C6 campus capability required');
+    }
+    let nonC6AppendRejected = false;
+    try {
+      await setupDb.query(`SELECT public.append_institution_student_fee_ledger('{"id":"unauthorized","studentId":"SC-STU-X","kind":"payment","amountInr":1,"date":"2026-10-01"}'::jsonb);`);
+    } catch (err) {
+      nonC6AppendRejected = String(err.message).includes('C6 campus capability required');
+    }
+    await setupDb.exec('RESET ROLE;');
+    await setupDb.exec(`SET ROLE authenticated; SELECT set_config('request.jwt.claim.sub', '${principalId}', false);`);
+    let c6ColumnHidden = false;
+    try {
+      await setupDb.query(`SELECT student_fee_ledger FROM public.institution_profile WHERE id = '${principalId}';`);
+    } catch (err) {
+      c6ColumnHidden = /permission denied/i.test(String(err.message));
+    }
+    const entry = {
+      id: 'fee-rpc-test', studentId: 'SC-STU-TEST', studentName: 'Ledger Test',
+      kind: 'payment', amountInr: 1200, date: '2026-10-01', recordedAt: '2026-10-01T10:00:00.000Z',
+    };
+    const entryJson = JSON.stringify(entry).replace(/'/g, "''");
+    let c6DirectWriteRestricted = false;
+    try {
+      await setupDb.exec(`UPDATE public.institution_profile SET student_fee_ledger = '[]'::jsonb WHERE id = '${principalId}';`);
+    } catch (err) {
+      c6DirectWriteRestricted = /permission denied/i.test(String(err.message));
+    }
+    const appended = await setupDb.query(
+      `SELECT jsonb_array_length(public.append_institution_student_fee_ledger('${entryJson}'::jsonb)) AS count;`,
+    );
+    const replayed = await setupDb.query(
+      `SELECT jsonb_array_length(public.append_institution_student_fee_ledger('${entryJson}'::jsonb)) AS count;`,
+    );
+    const readable = await setupDb.query('SELECT public.read_institution_student_fee_ledger() AS ledger;');
+    await setupDb.exec('RESET ROLE;');
+    let appendOnlyEnforced = false;
+    try {
+      // Run as the table owner but keep the authenticated JWT claims: this
+      // isolates the trigger's append-only rule from the column UPDATE grant.
+      await setupDb.exec(`UPDATE public.institution_profile SET student_fee_ledger = '[]'::jsonb WHERE id = '${principalId}';`);
+    } catch (err) {
+      appendOnlyEnforced = String(err.message).includes('append-only');
+    }
+    if (!nonC6ColumnHidden || !nonC6ReadRejected || !nonC6AppendRejected || !nonC6DirectWriteRestricted || safeProfileRows.rows.length !== 1) {
+      throw new Error('non-C6 campus profile could read the private fee ledger or was blocked from the safe institution view');
+    }
+    if (!c6ColumnHidden || !c6DirectWriteRestricted || Number(appended.rows[0]?.count) !== 1 || Number(replayed.rows[0]?.count) !== 1) {
+      throw new Error('C6 fee ledger RPC did not hide the base column, restrict direct writes, or append idempotently');
+    }
+    if (!Array.isArray(readable.rows[0]?.ledger) || readable.rows[0].ledger.length !== 1) {
+      throw new Error('C6 campus profile could not read the fee ledger through the capability RPC');
+    }
+    if (!appendOnlyEnforced) throw new Error('a C6 campus profile was allowed to remove existing student fee records');
+    console.log('✅ student fee ledger SQL enforces private C6 reads, atomic idempotent writes, and append-only records');
+  } catch (err) {
+    try { await setupDb.exec('RESET ROLE;'); } catch { /* leave the main schema audit usable */ }
+    fail(`student_fee_ledger capability trigger behavior failed: ${err.message}`);
+  }
+}
 
 // ---------------------------------------------------------------------------
 // B. Every migration, in the documented order, applied twice.

@@ -51,6 +51,7 @@ import {
   ParentRelationship,
   InstituteDesignation,
   Batch,
+  StudentFeeLedgerEntry,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -80,6 +81,7 @@ import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
 import { hasCampusCap, designationOf, canSelfChangeDesignation } from '../lib/designations';
+import { validStudentFeeEntries } from '../lib/studentFeeLedger';
 import { batchBelongsToTeacher } from '../lib/batchOwnership';
 import { facultyCountWithOwner } from '../lib/faculty';
 import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer, linkFacultyOnServer, unlinkFacultyOnServer, fetchMyBatchesOnServer, changeDesignationOnServer } from '../services/institutionService';
@@ -140,7 +142,7 @@ import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
 import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub } from '../services/pyqBank';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction, readInstitutionStudentFeeLedger, appendInstitutionStudentFeeLedgerEntry } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -259,6 +261,7 @@ export type AppView =
   | 'institution-attendance'
   | 'institution-timetable'
   | 'institution-settings'
+  | 'institution-payments'
   | 'institution-public-profile'
   | 'institution-join-requests'
   | 'institutes'
@@ -464,6 +467,8 @@ interface AppContextType {
   // Institutions & Relationships
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
+  /** Append one campus fee record atomically in Supabase or against the latest local state. */
+  recordStudentFeeLedgerEntry: (entry: StudentFeeLedgerEntry) => Promise<boolean>;
   /** The batches THIS account teaches (owner or faculty member). */
   myBatches: Batch[];
   /** The students sitting in those batches. */
@@ -3458,7 +3463,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return;
     }
-    upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
+    const { studentFeeLedger: _privateFeeLedger, ...institutionProfile } = institution;
+    upsertCollection('institution', [{ ...institutionProfile, id: currentUser.id } as unknown as Record<string, unknown>]);
   }, [browserOnline, institution, currentUser, isAuthenticated]);
   useEffect(() => {
     if (isDemoUser(currentUser)) return;
@@ -3903,12 +3909,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // them with the owner filter that getScopedQueryFilter already defined
         // for exactly this purpose. Demo accounts keep their seeded rows.
         const ownFilter = !isDemo ? { user_id: currentUser.id } : undefined;
+        const feeLedgerRequest = !isDemo && hasCampusCap(currentUser, 'C6')
+          ? readInstitutionStudentFeeLedger()
+          : Promise.resolve<StudentFeeLedgerEntry[] | null>([]);
         // The question bank is NOT read here any more. It used to be a 5,000-row
         // full read on every boot (~4.5 MB after the JEE PYQ import, and still
         // truncated). The compact bank effect below loads id + tags for the
         // current exam once, caches it in IndexedDB under a server version, and
         // screens hydrate text on demand (`hydrateQuestions`).
-        const [testsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
+        const [testsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb, feeLedgerDb] = await Promise.all([
           fetchCollection('tests', testFilter).then((rows) => dropRetiredRecords(rows)),
           fetchCollection('marketplaceItems'),
           fetchCollection('exams'),
@@ -3925,6 +3934,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           fetchCollection('syllabus'),
           !isDemo ? fetchCollection<BookmarkItem>('bookmarks', ownFilter) : Promise.resolve([] as BookmarkItem[]),
           !isDemo ? fetchCollection<DailyGoal>('dailyGoals', ownFilter) : Promise.resolve([] as DailyGoal[]),
+          feeLedgerRequest,
         ]);
         if (cancelled) return;
 
@@ -3983,7 +3993,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           // Set real organization details if available from the backend
           if (institutionDb.length && currentUser.institutionId) {
-            setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
+            const serverInstitution: Record<string, unknown> = {
+              ...(institutionDb[0] as Record<string, unknown>),
+              id: currentUser.institutionId || institution.id,
+            };
+            if (!isDemo) {
+              // The safe view deliberately omits fee records. Only C6 obtains
+              // them through the capability-checked RPC; clear stale local
+              // snapshots when the current designation has no financial cap.
+              if (hasCampusCap(currentUser, 'C6')) {
+                if (feeLedgerDb !== null) serverInstitution.studentFeeLedger = feeLedgerDb;
+              } else {
+                serverInstitution.studentFeeLedger = [];
+              }
+            }
+            setInstitution(normalizeInstitution(serverInstitution, institution));
           }
 
           // Syllabus progress is a student's OWN work (topic ticks, revision
@@ -6103,8 +6127,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // The gate is the CAPABILITY (any campus cap), not the role string: a
     // coordinator runs the campus, so they may edit it.
     if (!hasCampusCap(currentUser, 'C1')) return;
+    // Student financial records require C6 even when a caller bypasses the
+    // Payments tab/profile UI. Keep the authority check at the shared write
+    // boundary as well as the visible component gate.
+    if (Object.prototype.hasOwnProperty.call(updates, 'studentFeeLedger') && !hasCampusCap(currentUser, 'C6')) return;
     setInstitution((prev) => ({ ...prev, ...updates }));
   };
+
+  const recordStudentFeeLedgerEntry = async (entry: StudentFeeLedgerEntry): Promise<boolean> => {
+    if (!hasCampusCap(currentUser, 'C6')) return false;
+    const [cleanEntry] = validStudentFeeEntries([entry]);
+    if (!cleanEntry) return false;
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      // Server-side row locking makes the append safe across devices; a stale
+      // client snapshot can no longer overwrite another office's new payment.
+      const updatedLedger = await appendInstitutionStudentFeeLedgerEntry(cleanEntry);
+      if (!updatedLedger) return false;
+      setInstitution((prev) => ({ ...prev, studentFeeLedger: updatedLedger }));
+      return true;
+    }
+
+    // Functional append uses the latest local snapshot. Constructing an array
+    // in the component from a captured render could drop a payment when two
+    // quick submissions happened before React committed the first update.
+    setInstitution((prev) => {
+      const rawLedger = Array.isArray(prev.studentFeeLedger) ? prev.studentFeeLedger : [];
+      const existing = validStudentFeeEntries(rawLedger);
+      if (existing.some((row) => row.id === cleanEntry.id)) return prev;
+      // Preserve legacy/malformed snapshots in place rather than silently
+      // deleting them; the UI simply excludes invalid entries from totals.
+      return { ...prev, studentFeeLedger: [...rawLedger, cleanEntry] };
+    });
+    return true;
+  };
+
+  // Never keep a previously loaded private fee ledger in a lower-capability
+  // account's context or per-user local cache after a designation switch.
+  useEffect(() => {
+    if (currentUser.profileHydrationPending || hasCampusCap(currentUser, 'C6')) return;
+    setInstitution((prev) => prev.studentFeeLedger?.length
+      ? { ...prev, studentFeeLedger: [] }
+      : prev);
+  }, [currentUser.id, currentUser.role, currentUser.instituteDesignation, currentUser.profileHydrationPending]);
 
   // Unique ID Linking
   // Validates the ID before linking. A parent may only link a real student ID
@@ -6586,7 +6651,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // directions (validation, snapshots, cross-profile stamping).
 
   const refreshInstitutionLinks = async (): Promise<{ ok: boolean; message: string }> => {
-    if (getStorageModeFromConfig() === 'supabase') {
+    // Demo personas own an in-browser sandbox even when the deployment has a
+    // Supabase backend. Never send their synthetic identity to live link APIs.
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
       const result = await institutionLinkPost('/api/institution-link/refresh', {}, currentUser as unknown as Record<string, unknown>);
       if (!result.ok) return result;
       const p = result.profile;
@@ -6637,8 +6704,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const cleanId = (req.studentSchoolConnectId || '').toUpperCase();
     if (!cleanId) return { ok: false, message: 'This request is missing the student ID.' };
     const freshStudent = req.studentId ? findLocalProfileById(req.studentId) : null;
-    if (!freshStudent || freshStudent.sentInstitutionRequest?.id !== req.id || freshStudent.sentInstitutionRequest.status !== 'pending') return { ok: false, message: 'Request no longer pending. Refresh status.' };
-    if (freshStudent.institutionId && freshStudent.institutionId !== 'indep') return { ok: false, message: 'Student is already linked.' };
+    // Demo inbox entries are deliberately profile snapshots, not invented auth
+    // accounts. Let the demo exercise the decision locally, while real local
+    // accounts still require the student's pending request to exist.
+    const demoSnapshot = isDemoUser(currentUser) && req.id.startsWith('demo_');
+    if (!freshStudent && !demoSnapshot) return { ok: false, message: 'Request no longer pending. Refresh status.' };
+    if (
+      freshStudent &&
+      (freshStudent.sentInstitutionRequest?.id !== req.id || freshStudent.sentInstitutionRequest.status !== 'pending')
+    ) {
+      return { ok: false, message: 'Request no longer pending. Refresh status.' };
+    }
+    if (freshStudent?.institutionId && freshStudent.institutionId !== 'indep') return { ok: false, message: 'Student is already linked.' };
     const roster = institution.enrolledStudents || [];
     if (roster.find((r) => (r.studentId || '').toUpperCase() === cleanId)) {
       return { ok: false, message: `${cleanId} is already enrolled.` };
@@ -6664,7 +6741,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       joinRequests: (prev.joinRequests || []).filter((r) => r.id !== req.id),
       pendingInvites: (prev.pendingInvites || []).filter((r) => r.id !== req.id),
     };
-    if (!writeLocalInstitution(institution.id, next)) return { ok: false, message: 'Could not save enrollment. Please retry.' };
+    // Demo state is persisted by the demo-store sync effect below; it is not a
+    // local institution bucket and must never be written to a live backend.
+    if (!isDemoUser(currentUser) && !writeLocalInstitution(institution.id, next)) {
+      return { ok: false, message: 'Could not save enrollment. Please retry.' };
+    }
     setInstitution(next);
 
     if (req.studentId) {
@@ -6703,6 +6784,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!hasCampusCap(currentUser, 'C2')) {
       return { ok: false, message: 'Your designation does not include managing students.' };
     }
+    const useServer = getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser);
     const cleanId = studentId.trim().toUpperCase();
     const batch = institution.batches.find((b) => b.id === batchId);
     if (!batch) return { ok: false, message: 'Please choose a valid batch first.' };
@@ -6725,7 +6807,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     /** The student's own account id — needed to deliver the invite. */
     let studentUid: string | null = null;
     let studentProfile: Partial<UserProfile> = {};
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (useServer) {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
       if (hit.role !== 'student') {
@@ -6779,7 +6861,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       status: 'pending',
     };
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (useServer) {
       // Cross-profile write: the invite lands on the STUDENT's row, which RLS
       // keeps owner-only — so it goes through the service-role endpoint.
       const res = await inviteStudentOnServer(
@@ -7054,7 +7136,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const req = (institution.joinRequests || []).find((r) => r.id === requestId);
     if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
       // Cross-profile stamp (student's institution_id) goes through the
       // service-role endpoint; the roster row is written below client-side.
       const res = await respondInstitutionJoinOnServer(
@@ -7085,7 +7167,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Tell the student their request was declined (so the UI can say so).
     try {
-      if (getStorageModeFromConfig() !== 'supabase' && req.studentId) {
+      if (getStorageModeFromConfig() !== 'supabase' && !isDemoUser(currentUser) && req.studentId) {
         const student = findLocalProfileById(req.studentId);
         if (student?.sentInstitutionRequest?.id === req.id) {
           patchLocalProfileById(req.studentId, {
@@ -7095,7 +7177,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       // Supabase mode: the student re-reads their profile; the reject route
       // marks their copy there.
-      if (getStorageModeFromConfig() === 'supabase') {
+      if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
         const res = await respondInstitutionJoinOnServer(
           currentUser.id,
           requestId,
@@ -7128,7 +7210,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const invite = (institution.pendingInvites || []).find((i) => i.id === inviteId);
     if (!invite) return { ok: false, message: 'This invite no longer exists.' };
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
       const result = await institutionLinkPost('/api/institution-link/withdraw', { inviteId }, currentUser as unknown as Record<string, unknown>);
       if (!result.ok) return result;
       await refreshInstitutionLinks();
@@ -10049,6 +10131,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateStudentTrack,
         institution,
         updateInstitution,
+        recordStudentFeeLedgerEntry,
         myBatches,
         myBatchStudents,
         becomeInstituteFounder,

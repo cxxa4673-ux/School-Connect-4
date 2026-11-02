@@ -20,6 +20,7 @@ import InstitutionPublicProfile from './InstitutionPublicProfile';
 import InstitutionJoinRequests from './InstitutionJoinRequests';
 import InstitutionSettings from './InstitutionSettings';
 import InstitutionAudit from './InstitutionAudit';
+import InstitutionPayments from './InstitutionPayments';
 import InstitutionEmbeddedScreen from './InstitutionEmbeddedScreen';
 import '../../styles/institutionPortal.css';
 import '../../styles/institutionPortalExtras.css';
@@ -61,6 +62,7 @@ const viewFromTab: Record<InstitutionTab, AppView> = {
   'public-profile': 'institution-public-profile',
   'join-requests': 'institution-join-requests',
   settings: 'institution-settings',
+  payments: 'institution-payments',
   audit: 'institution-portal',
 };
 
@@ -80,6 +82,8 @@ const tabFromView = (view: string): InstitutionTab => {
       return 'timetable';
     case 'institution-settings':
       return 'settings';
+    case 'institution-payments':
+      return 'payments';
     case 'institution-public-profile':
       return 'public-profile';
     case 'institution-join-requests':
@@ -133,6 +137,7 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
       'public-profile': 'C5',
       'join-requests': 'C5',
       settings: 'C6',
+      payments: 'C6',
       audit: 'C6',
     } as Record<InstitutionTab, CampusCap | null>)[id];
 
@@ -141,6 +146,11 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
     if (!cap || hasCampusCap(currentUser, cap)) return;
     setTab('overview');
   }, [tab, currentUser]);
+
+  // Do not mount a capability-protected screen for even one paint while the
+  // effect above redirects a stale/deep-linked tab after a designation change.
+  const selectedTabCap = capForTab(tab);
+  const visibleTab = selectedTabCap && !hasCampusCap(currentUser, selectedTabCap) ? 'overview' : tab;
 
   /**
    * The shared screens the rail offers after the campus groups.
@@ -170,6 +180,7 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
       { id: 'timetable', label: 'Timetable', cap: null },
       { id: 'public-profile', label: 'Public profile', cap: 'C5' },
       { id: 'join-requests', label: 'Join requests', count: pendingJoinRequests.length, cap: 'C5' },
+      { id: 'payments', label: 'Student payments', cap: 'C6' },
       { id: 'settings', label: 'Settings', cap: 'C6' },
       { id: 'audit', label: 'Activity log', cap: 'C6' },
     ],
@@ -263,7 +274,7 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
 
   return (
     <InstitutionPortalShell
-      activeTab={tab}
+      activeTab={visibleTab}
       activeToolView={embeddedView}
       onTabChange={(next: InstitutionTab) => {
         goTab(next);
@@ -292,10 +303,10 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
         <InstitutionEmbeddedScreen view={embeddedView}>{embeddedContent}</InstitutionEmbeddedScreen>
       ) : null}
 
-      {embeddedContent ? null : tab === 'overview' ? (
+      {embeddedContent ? null : visibleTab === 'overview' ? (
         <InstitutionOverview onTabChange={setTab} onOpenStudent={openStudent} />
       ) : null}
-      {embeddedContent ? null : tab === 'students' ? (
+      {embeddedContent ? null : visibleTab === 'students' ? (
         <InstitutionStudents
           initialQuery={studentQuery}
           initialBatchId={studentBatchId}
@@ -307,8 +318,8 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
           }}
         />
       ) : null}
-      {embeddedContent ? null : tab === 'faculty' ? <InstitutionFaculty onOpenBatches={() => setTab('batches')} /> : null}
-      {embeddedContent ? null : tab === 'batches' ? (
+      {embeddedContent ? null : visibleTab === 'faculty' ? <InstitutionFaculty onOpenBatches={() => setTab('batches')} /> : null}
+      {embeddedContent ? null : visibleTab === 'batches' ? (
         <InstitutionBatches
           onOpenStudents={(batchId) => {
             setStudentQuery('');
@@ -318,15 +329,23 @@ export const InstitutionPortal: React.FC<InstitutionPortalProps> = ({
           }}
         />
       ) : null}
-      {embeddedContent ? null : tab === 'tests' ? (
+      {embeddedContent ? null : visibleTab === 'tests' ? (
         <InstitutionTests studentId={testStudentId} onClearScope={() => setTestStudentId(null)} />
       ) : null}
-      {embeddedContent ? null : tab === 'attendance' ? <InstitutionAttendance /> : null}
-      {embeddedContent ? null : tab === 'timetable' ? <InstitutionTimetable /> : null}
-      {embeddedContent ? null : tab === 'public-profile' ? <InstitutionPublicProfile /> : null}
-      {embeddedContent ? null : tab === 'join-requests' ? <InstitutionJoinRequests /> : null}
-      {embeddedContent ? null : tab === 'settings' ? <InstitutionSettings /> : null}
-      {embeddedContent ? null : tab === 'audit' ? <InstitutionAudit /> : null}
+      {embeddedContent ? null : visibleTab === 'attendance' ? <InstitutionAttendance /> : null}
+      {embeddedContent ? null : visibleTab === 'timetable' ? <InstitutionTimetable /> : null}
+      {embeddedContent ? null : visibleTab === 'public-profile' ? <InstitutionPublicProfile /> : null}
+      {embeddedContent ? null : visibleTab === 'join-requests' ? <InstitutionJoinRequests /> : null}
+      {embeddedContent ? null : visibleTab === 'payments' ? (
+        <InstitutionPayments
+          onOpenStudent={(studentId) => {
+            setOpenStudentId(studentId);
+            // Stay on the payments tab — do not navigate away to students.
+          }}
+        />
+      ) : null}
+      {embeddedContent ? null : visibleTab === 'settings' ? <InstitutionSettings /> : null}
+      {embeddedContent ? null : visibleTab === 'audit' ? <InstitutionAudit /> : null}
     </InstitutionPortalShell>
   );
 };

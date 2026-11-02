@@ -7,6 +7,7 @@ import {
   mutateInstitutionSeatState,
   syncSubscriptionWithSchoolSeat,
   bandForClass,
+  type ByokKeyStatus,
   type CommunityKeyEntry,
   type PlanAnalyticsEntry,
   type PlanAnalyticsSummary,
@@ -116,6 +117,10 @@ function normalizeKeyEntry(raw: Partial<CommunityKeyEntry>): CommunityKeyEntry {
     status: raw.status || 'active',
     cooldownSince: raw.cooldownSince,
     recallAttempted: raw.recallAttempted || false,
+    // Proof travels with the entry: without this the flag was written on save
+    // and silently dropped on the next read, so the pool could never tell a key
+    // that really answered Google from one nobody has ever tested.
+    verified: raw.verified,
   };
 }
 
@@ -505,6 +510,12 @@ export function saveUserByokGeminiKey(
   contributeToCommunity = false,
   userName?: string,
   standardClass?: string,
+  /**
+   * Result of the live check. The UI must pass the check's verdict; omitting it
+   * stores the key as UNVERIFIED (legacy callers), which the quota engine still
+   * uses but marks invalid the first time a request on it is refused.
+   */
+  status?: ByokKeyStatus | null,
 ): UserSubscriptionState {
   // Guard: Class 1-8 students cannot add personal AI keys
   if (standardClass && bandForClass(standardClass) === 'junior') {
@@ -526,9 +537,29 @@ export function saveUserByokGeminiKey(
     throw new Error(GEMINI_KEY_REFUSED);
   }
   const oldKey = current.byokGeminiKey?.trim();
+  const keyChanged = clean !== (oldKey || '');
+  /**
+   * A verdict belongs to ONE key, so:
+   *   - no key            → no verdict;
+   *   - `status === null` → explicit "unproven" (the caller cleared it);
+   *   - a real verdict    → store it;
+   *   - a NEW key without a verdict → drop the old proof (it was about another
+   *     key), otherwise the badge would claim a test that never ran;
+   *   - the SAME key without a verdict → keep whatever proof we already had.
+   */
+  const nextStatus: ByokKeyStatus | undefined = !clean
+    ? undefined
+    : status === null
+      ? undefined
+      : status
+        ? status
+        : keyChanged
+          ? undefined
+          : current.byokKeyStatus;
   const next: UserSubscriptionState = {
     ...current,
     byokGeminiKey: clean || undefined,
+    byokKeyStatus: nextStatus ? { ...nextStatus, version: 2 } : undefined,
   };
   saveUserSubscription(next);
   // If the user changed or removed their key, remove the old key from the
@@ -541,12 +572,141 @@ export function saveUserByokGeminiKey(
       saveCommunityKeyPool(pool);
     }
   }
-  // Shape already guaranteed by the refusal above; the old `length >= 12` rule
-  // was the same "any long string is a key" assumption that let unusable keys in.
+  /**
+   * Shape-checked AND only when the live check passed: the old `length >= 12`
+   * rule treated any long string as a key, and a dead key in the pool is not
+   * "free AI" — it is a broken feature for everyone who draws it.
+   */
   if (contributeToCommunity && isGeminiKey(clean)) {
-    addToCommunityKeyPool(clean, userId, userName || userId);
+    addToCommunityKeyPool(clean, userId, userName || userId, status?.state === 'valid' ? true : undefined);
   }
   return next;
+}
+
+/**
+ * Record what the live check proved about the saved key (or clear it).
+ *
+ * Called after `/api/ai/key-check` in both directions:
+ *   - `valid`   → the key really answered Google, so it may carry requests;
+ *   - `invalid` → a request on it was refused; stop pretending it is a source.
+ */
+export function setByokKeyStatus(
+  userId: string,
+  status: ByokKeyStatus | null,
+): UserSubscriptionState {
+  const current = loadUserSubscription(userId);
+  const next: UserSubscriptionState = {
+    ...current,
+    // Every proof written from here on carries the current check version, so a
+    // proof produced by the old (prefix-based, false-negative-prone) gate is
+    // never mistaken for this one.
+    byokKeyStatus: status ? { ...status, version: 2 } : undefined,
+  };
+  return saveUserSubscription(next);
+}
+
+/**
+ * Give back the BYOK unit a peek charged when the answer did NOT come from that
+ * key.
+ *
+ * The quota engine picks a key before the call, but only the server knows which
+ * key actually answered. When a dead own/community/campus key was picked and a
+ * platform key answered instead, the old code still counted the request against
+ * the "free 200/day" BYOK allowance — i.e. platform-paid AI that never touched
+ * the plan quota. Refunding here + charging the plan in `chargePlanForAiReply()`
+ * closes that hole.
+ */
+export function refundByokUsage(
+  userId: string,
+  kind: 'aiChat' | 'aiTools' | 'aiPhoto' | 'aiVoice',
+  source: 'user' | 'community' | 'campus',
+): void {
+  const sub = loadUserSubscription(userId);
+  if (source === 'community') {
+    // Community consumption lives on the pool entry, not on the user's counters.
+    return;
+  }
+  const daily = source === 'campus' ? sub.campusByokDailyUsage : sub.byokDailyUsage;
+  const monthly = source === 'campus' ? sub.campusByokMonthlyUsage : sub.byokMonthlyUsage;
+  daily[kind] = Math.max(0, (daily[kind] || 0) - 1);
+  monthly[kind] = Math.max(0, (monthly[kind] || 0) - 1);
+  saveUserSubscription(sub, true);
+}
+
+/**
+ * Charge ONE reply to the plan allowance (used only when a platform key carried
+ * a request that had been attributed to a dead BYOK key).
+ *
+ * Deliberately does not enforce the limit: the answer already happened, and
+ * inventing a failure afterwards would be dishonest. The counters simply move,
+ * so the next request sees the real usage.
+ */
+export function chargePlanForAiReply(
+  userId: string,
+  kind: 'aiChat' | 'aiTools' | 'aiPhoto' | 'aiVoice',
+): void {
+  const sub = loadUserSubscription(userId);
+  sub.dailyUsage[kind] = (sub.dailyUsage[kind] || 0) + 1;
+  sub.monthlyUsage[kind] = (sub.monthlyUsage[kind] || 0) + 1;
+  saveUserSubscription(sub, true);
+}
+
+/** How long a campus key that refused a request is skipped. */
+const CAMPUS_KEY_COOLDOWN_MS = 30 * 60 * 1000;
+
+/**
+ * Stop handing out the campus key for a while after it refused a real request.
+ *
+ * The school (not the student) owns this key, so there is nothing to delete —
+ * without a cool-down every request on the campus retried the dead key first,
+ * paid for a failed provider call, and then charged the student's plan.
+ */
+export function markCampusKeyFailure(userId: string, reason?: string): void {
+  const sub = loadUserSubscription(userId);
+  sub.campusKeyFailedAt = new Date().toISOString();
+  if (reason) sub.campusKeyFailureReason = reason.slice(0, 200);
+  saveUserSubscription(sub);
+}
+
+/** The campus key answered again — clear the cool-down. */
+export function clearCampusKeyFailure(userId: string): void {
+  const sub = loadUserSubscription(userId);
+  if (!sub.campusKeyFailedAt && !sub.campusKeyFailureReason) return;
+  sub.campusKeyFailedAt = undefined;
+  sub.campusKeyFailureReason = undefined;
+  saveUserSubscription(sub);
+}
+
+function campusKeyCoolingDown(sub: { campusKeyFailedAt?: string }): boolean {
+  if (!sub.campusKeyFailedAt) return false;
+  const failedAt = Date.parse(sub.campusKeyFailedAt);
+  if (!Number.isFinite(failedAt)) return false;
+  return Date.now() - failedAt < CAMPUS_KEY_COOLDOWN_MS;
+}
+
+/**
+ * Record that a SHARED key really answered someone's question.
+ *
+ * The same rule as everywhere else in BYOK: proof comes from a real answer, not
+ * from the string looking plausible. A community key enters the pool only after
+ * the contributor's key-check passed, but that was minutes/hours ago — the first
+ * live reply that it produces is a second, independent proof, so it is stamped
+ * here and the pool prefers proven keys when handing one out.
+ */
+export function markCommunityKeyVerified(apiKey: string): void {
+  const clean = String(apiKey || '').trim();
+  if (!clean || typeof window === 'undefined') return;
+  const pool = getCommunityKeyPool();
+  const entry = pool.find((e) => e.key === clean);
+  if (!entry || entry.verified === true) return;
+  entry.verified = true;
+  saveCommunityKeyPool(pool);
+}
+
+/** Remove a community key that a live request proved dead. */
+export function retireCommunityKey(apiKey: string): void {
+  if (!apiKey) return;
+  removeFromCommunityKeyPool(apiKey);
 }
 
 /**
@@ -669,6 +829,8 @@ export function addToCommunityKeyPool(
   apiKey: string,
   contributorId: string,
   contributorName: string,
+  /** `true` only when the key really answered Google's live check. */
+  verified?: boolean,
 ): CommunityKeyEntry {
   const clean = apiKey.trim();
   if (!clean || clean.length < 12) {
@@ -691,6 +853,7 @@ export function addToCommunityKeyPool(
     existing.status = 'active';
     existing.cooldownSince = undefined;
     existing.recallAttempted = false;
+    if (verified !== undefined) existing.verified = verified;
     saveCommunityKeyPool(pool);
     return existing;
   }
@@ -702,6 +865,7 @@ export function addToCommunityKeyPool(
     dailyUsed: 0,
     dailyResetDate: todayKey(),
     status: 'active',
+    ...(verified !== undefined ? { verified } : {}),
   };
   pool.push(entry);
   saveCommunityKeyPool(pool);
@@ -739,8 +903,13 @@ export function getRandomCommunityKey(excludeContributorId?: string): CommunityK
       !(excludeContributorId && e.contributorId === excludeContributorId),
   );
   if (active.length === 0) return undefined;
+  // Prefer keys a live check actually proved. Untested (legacy) entries stay
+  // usable so an existing pool keeps working, but they are the fallback: a dead
+  // key handed out first burns a request for every student who draws it.
+  const proven = active.filter((e) => e.verified === true);
+  const candidates = proven.length > 0 ? proven : active;
   // Pick a random key to distribute load across contributors
-  return active[Math.floor(Math.random() * active.length)];
+  return candidates[Math.floor(Math.random() * candidates.length)];
 }
 
 /**
@@ -874,6 +1043,21 @@ export function checkAndConsumeAiQuota(
   const sub = eff.subscription;
 
   const userKey = sub.byokGeminiKey?.trim();
+  /**
+   * A key the system PROVED dead is not a source.
+   *
+   * Before this, a deleted/revoked key still picked "own key" here, so the
+   * request went out labelled as the student's while the platform key actually
+   * answered — free platform AI that never touched the plan quota (200/day of
+   * loophole from a 12-character garbage string). Now: legacy keys without a
+   * verdict are still tried once (and marked invalid when refused), but a key
+   * already proven invalid falls through to community → campus → plan.
+   */
+  // Only a rejection recorded by the current check counts. A `state: 'invalid'`
+  // with no `version` came from the first version of the gate, which could mark a
+  // key rejected because Google was momentarily unreachable — that must not
+  // permanently disable a working key (nor show it as "rejected").
+  const ownKeyRejected = sub.byokKeyStatus?.state === 'invalid' && sub.byokKeyStatus?.version === 2;
   const schoolKey = eff.license?.schoolByokGeminiKey?.trim();
 
   // ── Pinned charge: settle the run against the key that ACTUALLY answered ──
@@ -944,8 +1128,9 @@ export function checkAndConsumeAiQuota(
   // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
   // Shape-checked, not length-checked: a stored value that is not a Gemini key
   // cannot answer (the request builders drop it), so letting it win here made
-  // the panel promise "your own key" while the platform key replied.
-  if (canUseOwnKey && isGeminiKey(userKey)) {
+  // the panel promise "your own key" while the platform key replied. A key the
+  // live check rejected is skipped for the same reason.
+  if (canUseOwnKey && !ownKeyRejected && isGeminiKey(userKey)) {
     const USER_KEY_DAILY_LIMIT = 200;
     const dU = sub.byokDailyUsage[kind] || 0;
     const mU = sub.byokMonthlyUsage[kind] || 0;
@@ -1022,7 +1207,7 @@ export function checkAndConsumeAiQuota(
   // Campus key usage is tracked in campusByokDailyUsage/campusByokMonthlyUsage —
   // independent from the user's own BYOK counters. Does NOT consume plan quota.
   const CAMPUS_KEY_DAILY_LIMIT = 300;
-  if (isGeminiKey(schoolKey)) {
+  if (isGeminiKey(schoolKey) && !campusKeyCoolingDown(sub)) {
     const dU = sub.campusByokDailyUsage[kind] || 0;
     const mU = sub.campusByokMonthlyUsage[kind] || 0;
     const totalDailyUsed =
@@ -1328,8 +1513,37 @@ export function recordInstitutionSeatPayment(
 ): InstitutionLicenseConfig {
   const config = loadMonetizationConfig();
   const current = ensureInstitutionLicense(inst, config);
+  const normalizedReference = typeof payment.reference === 'string' ? payment.reference.trim() : '';
+  const allowedModes: OfflinePaymentRecord['mode'][] = ['UPI', 'NEFT', 'Cheque', 'Cash', 'Online'];
+  if (!Number.isFinite(payment.amountInr) || payment.amountInr <= 0) {
+    throw new RangeError('Payment amount must be a finite positive value.');
+  }
+  if (!Number.isSafeInteger(payment.seatsAdded) || payment.seatsAdded < 0
+    || !Number.isSafeInteger(payment.monthsAdded) || payment.monthsAdded < 0
+    || (payment.seatsAdded === 0 && payment.monthsAdded === 0)) {
+    throw new RangeError('Payment must add a valid positive number of seats or months.');
+  }
+  if (!allowedModes.includes(payment.mode) || !normalizedReference) {
+    throw new Error('Choose a supported payment channel and enter its receipt reference.');
+  }
+  if (current.offlinePayments !== undefined && !Array.isArray(current.offlinePayments)) {
+    throw new Error('The campus payment history is malformed and must be repaired before recording another payment.');
+  }
+  const paymentHistory = current.offlinePayments || [];
+  const duplicate = paymentHistory.some((existing) =>
+    existing?.mode === payment.mode
+    && typeof existing.reference === 'string'
+    && existing.reference.trim().toLowerCase() === normalizedReference.toLowerCase(),
+  );
+  if (duplicate) throw new Error('This payment reference has already been recorded for the selected channel.');
+  if (!Number.isSafeInteger(current.totalSeats) || current.totalSeats < 1
+    || !Number.isSafeInteger(current.totalSeats + payment.seatsAdded)) {
+    throw new RangeError('The campus seat total is outside the supported whole-number range.');
+  }
+
   const entry: OfflinePaymentRecord = {
     ...payment,
+    reference: normalizedReference,
     id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     date: new Date().toISOString(),
   };
@@ -1338,7 +1552,7 @@ export function recordInstitutionSeatPayment(
     status: 'active',
     totalSeats: Math.max(1, current.totalSeats + (payment.seatsAdded || 0)),
     expiryDate: extendExpiryDate || current.expiryDate,
-    offlinePayments: [entry, ...(current.offlinePayments || [])],
+    offlinePayments: [entry, ...paymentHistory],
     // The school asked, the office has now recorded the money: the ask is spent.
     pendingSeatRequests: [],
     updatedAt: new Date().toISOString(),

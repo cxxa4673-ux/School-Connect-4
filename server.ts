@@ -21,6 +21,7 @@ import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type Inst
 import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
+import dns from 'node:dns';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import fs from 'fs';
@@ -83,6 +84,8 @@ import { runGoogleLoginCheck } from './src/server/googleLoginCheck';
 import { resolveRequestOrigin } from './src/server/requestOrigin';
 import type { GoogleRouteName, GoogleVerdict } from './src/lib/googleCheckTypes';
 import { runAuthDiagnostics } from './src/server/authDiagnostics';
+import { probeOutbound } from './src/server/netProbe';
+import { normalizeApiKey } from './src/lib/apiKey';
 import { runChatDeliveryHealth } from './src/server/chatDeliveryHealth';
 import { normalizeSupabaseProjectUrl } from './src/server/supabaseUrl';
 import { registerDemoSchool, createDemoLensMiddleware, removeDemoDataset } from './src/server/demoSchool';
@@ -148,6 +151,7 @@ import {
 } from './src/server/freeaiStudy';
 import {
   aiLastProviderErrors,
+  aiProviderConfig,
   aiProviderKeyStates,
   generateAndReport,
   aiProviderOrder,
@@ -157,6 +161,7 @@ import {
   hasAnyAiProviderForRequest,
   type AiProviderName,
 } from './src/server/aiProvider';
+import { checkGeminiKey } from './src/server/aiKeyCheck';
 import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
 // helper cannot work here (this middleware is mounted on `/api/` long before the
@@ -188,6 +193,25 @@ if (SENTRY_DSN) {
     tracesSampleRate: 0.2,
     environment: process.env.NODE_ENV || 'development',
   });
+}
+
+/**
+ * Prefer IPv4 for outbound DNS, process-wide.
+ *
+ * Bug (2026-10-30): `POST /api/ai/key-check` spent its whole budget without
+ * getting an answer from Google and told the student "Google tak nahi pahunch
+ * paye" — for a key that answered instantly in AI Studio. Both attempt sockets
+ * hung instead of failing, which is what an unroutable IPv6 path to a host that
+ * publishes AAAA records looks like: no error, just silence until the timeout.
+ * Node's Happy-Eyeballs only helps when a connection *fails*; a blackholed
+ * route never fails. Resolving A first gives every outbound call (Gemini chat,
+ * BYOK key check, Supabase, SMS) a path that actually exists, and dual-stack
+ * hosts still work — the AAAA record is simply tried second.
+ */
+try {
+  dns.setDefaultResultOrder('ipv4first');
+} catch {
+  // Older runtimes without the switch keep their default order.
 }
 
 const app = express();
@@ -877,6 +901,41 @@ const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many insti
 // build halfway through and looked like a broken button. It still stops abuse
 // (45 requests a minute cannot seed anyone else's account) and the message says
 // what to do.
+// BYOK "does this key really work?" checks. Each one is a cheap pair of calls
+// to Google on the CALLER's key (never the platform's), but the endpoint must
+// not become a free key-validity oracle, so it is capped per IP on top of the
+// AI-wide 20/minute limiter.
+/**
+ * Last BYOK key-check outcome, for diagnosis.
+ *
+ * `/api/ai/key-check` already returns the verdict to the caller, but when a
+ * student reports "my key is fine, the app says it is wrong" there was no way to
+ * see WHY without Vercel logs. This records the non-sensitive parts of the last
+ * check (verdict, HTTP status, model, redacted detail) and `/api/ai/status`
+ * publishes them. No key, no fingerprint, no body.
+ */
+let lastAiKeyCheck: {
+  at: string;
+  verdict: string;
+  status?: number;
+  model?: string;
+  latencyMs?: number;
+  detail?: string;
+  answeredCorrectly?: boolean;
+} | null = null;
+
+// A student testing a key retries while something is broken — that is exactly
+// when the limit must not become a second, unrelated failure. 30/hour became a
+// wall after ~15 presses (each press could spend two attempts); 120/hour still
+// stops abuse (every check is a real Google call, and abuse is also bounded by
+// auth + the IP budget) while never blaming a key for our own counter.
+const aiKeyCheckLimiter = makeLimiter(
+  'rl:aikey',
+  60 * 60 * 1000,
+  120,
+  'Abhi bahut zyada key checks ho gaye. Key galat nahi hai — kuch minute baad dobara dabayein.',
+);
+
 const demoLimiter = makeLimiter('rl:demo', 60 * 1000, 60, 'The demo is being set up. Please wait a minute and retry.');
 app.use(
   '/api',
@@ -2171,11 +2230,127 @@ app.post('/api/ai/probe', requireAiAuth, claimAiBudgetMw, async (req: Request, r
   }
 });
 
+/**
+ * Live BYOK key check — POST /api/ai/key-check  (body: { key: "AIza…" })
+ *
+ * "Kisi ki key active karne se pehle system me kuch run karke dekho." That is
+ * exactly what this does: the key is accepted only after Google accepts it AND
+ * a real generation comes back with a model this deployment can use. The result
+ * is a verdict the UI can explain (`invalid` / `blocked` / `quota` / `model` /
+ * `network` / `shape`), so a dead key can never again be saved as "Active ✓".
+ *
+ * Safety:
+ *   - the key only ever lives in this request; it is never logged, stored or
+ *     echoed — the response carries a `…abcd` fingerprint instead;
+ *   - the check runs on the CALLER's key, so it spends no platform quota;
+ *   - auth (where configured) + 20/min AI limit + 30/hour key-check limit;
+ *   - the body is a single bounded string, so this cannot be used to relay
+ *     arbitrary provider traffic.
+ */
+app.post('/api/ai/key-check', requireAiAuth, aiKeyCheckLimiter, async (req: Request, res: Response) => {
+  try {
+    // 300, not 200: the shape allows up to 300 characters, and a 250-character
+    // key used to be silently truncated here and then reported as "not a key".
+    // Invisible characters (newline, zero-width space) are stripped rather than
+    // rejected — a paste that carries one is still a valid key.
+    const parsed = normalizeApiKey(req.body?.key);
+    const raw = parsed.cleaned;
+    if (!raw) {
+      return res.json({
+        ok: false,
+        verdict: 'shape',
+        provider: 'gemini',
+        latencyMs: 0,
+        fingerprint: '',
+        retryable: false,
+        message: 'Key box khaali hai — AI Studio se key copy karke paste karein.',
+      });
+    }
+    // Baseline sanity only — never a prefix test. Google AI Studio hands out
+    // `AIza…` AND `AQ.Ab8RN6…` keys, so demanding `AIza` told students with a
+    // perfectly good key "this does not look like a key" without asking Google.
+    // Whatever gets past this is decided by Google, by asking it a question.
+    if (!parsed.ok) {
+      return res.json({
+        ok: false,
+        verdict: 'shape',
+        provider: 'gemini',
+        latencyMs: 0,
+        fingerprint: '',
+        retryable: false,
+        detail: parsed.reason,
+        message:
+          parsed.reason === 'too-long'
+            ? 'Ye key bahut lambi hai (300 characters se zyada) — lagta hai galti se extra text copy ho gaya. Sirf key copy karein.'
+            : parsed.reason === 'too-short'
+              ? 'Ye key bahut chhoti hai — lagta hai adhoori copy hui. AI Studio se poori key dobara copy karein.'
+              : 'Key me aise characters hain jo API key me nahi hote. AI Studio se poori key dobara copy karein (AIza… aur AQ… dono formats chalte hain).',
+      });
+    }
+    // Test against the model the chain will actually use, so a "valid" verdict
+    // means this deployment can answer with this key.
+    let preferredModel: string | undefined;
+    try {
+      preferredModel = aiProviderConfig().gemini.model;
+    } catch {
+      // A broken config must not turn a key check into a 500 — the check falls
+      // back to the first generateContent model the key can reach.
+      preferredModel = undefined;
+    }
+    const result = await checkGeminiKey(raw, { model: preferredModel });
+    // Diagnosis only — never the key, never the raw body.
+    lastAiKeyCheck = {
+      at: new Date().toISOString(),
+      verdict: result.verdict,
+      status: result.status,
+      model: result.model,
+      latencyMs: result.latencyMs,
+      detail: result.detail,
+      answeredCorrectly: result.answeredCorrectly,
+    };
+    return res.json(result);
+  } catch (err: any) {
+    console.warn('[ai:key-check] unexpected failure:', String(err?.message || err).slice(0, 200));
+    return res.status(500).json({
+      ok: false,
+      verdict: 'network',
+      provider: 'gemini',
+      retryable: true,
+      message: 'Key check could not run. Please try again in a moment.',
+    });
+  }
+});
+
 // 6a. AI status — lets the client / Settings verify that a real API key is
 // wired up, which chain is configured, and which provider actually answered
 // last (rather than the fallback). No key value is ever included.
+// Reachability probe: "can this deployment reach Google at all?" Public on
+// purpose (it is what a student is told to open when the key check says
+// "Google tak nahi pahunch paye"), read-only, fixed hosts, no keys, no DB.
+// Rate-limited because each run opens sockets.
+const netProbeLimiter = makeLimiter('rl:ai-net-probe', 60 * 1000, 6, 'Too many probes. Please wait a minute and retry.');
+
+app.get('/api/ai/net-probe', netProbeLimiter, async (_req: Request, res: Response) => {
+  try {
+    res.json(await probeOutbound());
+  } catch (err) {
+    res.status(200).json({
+      ok: false,
+      node: process.version,
+      hosts: {},
+      detail: String((err as Error)?.message || err).slice(0, 160),
+    });
+  }
+});
+
 app.get('/api/ai/status', (_req: Request, res: Response) => {
-  res.json(aiProviderStatus());
+  res.json({
+    ...aiProviderStatus(),
+    // Why the last pasted key was accepted or refused (`null` = never checked on
+    // this instance). Lets "my key works in Google but not here" be debugged
+    // without server logs — and contains no key material.
+    lastKeyCheck: lastAiKeyCheck,
+  });
 });
 
 // 6a-i. Google login doctor — GET /api/auth/google-check
@@ -10441,6 +10616,15 @@ This particular question asks about something in the world that can change: give
           // that renders only the reply.
           reply: caveat.length ? `${result.text}\n\n${caveat.map((c) => c.trim()).join('\n\n')}` : result.text,
           source: result.provider,
+          /**
+           * WHOSE key answered. `byok` means the caller's own / community /
+           * campus key did; `platform` means a platform key did — possibly
+           * because the caller's key was refused, which `keyError` explains.
+           * The panel labels the reply from this, so it can no longer say
+           * "your own key" while Groq on the platform key answered.
+           */
+          keySource: result.keySource || 'platform',
+          keyError: result.keySource === 'platform' ? result.byokError : undefined,
           check: check.verdict,
           // The labels the tail was built from, so the UI can mark that block as
           // data-derived (and a test can prove nothing was invented).

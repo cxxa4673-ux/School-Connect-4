@@ -53,22 +53,25 @@ import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyRe
 import { renderRichText } from '../../utils/mathRenderer';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { copyText } from '../../lib/clipboard';
+import { rearmTimer } from '../../lib/dismissTimer';
 import { PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
 import { STUDY_TOPIC_MAX_CHARS } from '../../lib/aiTimeBudget';
-import { AI_UNAVAILABLE, displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { Button } from '../ui/Button';
 import { bandForClass } from '../../lib/monetization';
 import {
-  saveUserByokGeminiKey,
   loadUserSubscription,
   checkAndConsumeAiQuota,
-  aiQuotaPinFrom,
 } from '../../services/monetizationService';
+import {
+  retestSavedByokKey,
+  settleAiReplyKeySource,
+  verifyAndSaveByokKey,
+} from '../../services/byokKeyService';
 import { createDefaultUserSubscription } from '../../lib/monetization';
-import { geminiKeyProblem } from '../../lib/geminiKey';
-import { BYOK_SKIPPED_NOTICE, describeAiKeySource, describeSkippedByok, type AiKeyBadge } from '../../lib/aiKeySource';
+import { describeAiKeySource, describeSavedKeyStatus, type AiKeyBadge } from '../../lib/aiKeySource';
 
 /**
  * AI Study Tools — the main AI surface of the AI Tools page.
@@ -437,7 +440,6 @@ function saveHistory(userId: string | undefined, entries: HistoryEntry[]): Histo
  */
 // Quota error detection is shared with the AI chat assistant — see src/lib/quotaError.ts
 import { isQuotaExhaustionError } from '../../lib/quotaError';
-import { rearmTimer } from '../../lib/dismissTimer';
 
 // ---------------------------------------------------------------------------
 // Main component
@@ -457,6 +459,12 @@ export const AIStudyTools: React.FC = () => {
 
   /** Current user's subscription state (for BYOK key status display). */
   const sub = userId ? loadUserSubscription(userId) : createDefaultUserSubscription(userId);
+  /**
+   * What we PROVED about the saved key (or that nothing was ever proved).
+   * "Active ✓" used to be printed for any string in storage — including a key
+   * the student had already deleted in Google AI Studio.
+   */
+  const savedKeyStatus = describeSavedKeyStatus(sub.byokKeyStatus);
 
   const [toolId, setToolId] = useState<StudyToolId>('explain');
   const [subject, setSubject] = useState('');
@@ -493,19 +501,17 @@ export const AIStudyTools: React.FC = () => {
   /**
    * Sharing a personal API key with the pool is OPT-IN.
    *
-   * It used to default to on, so pasting your own key (which the panel right
-   * above promises will answer "up to 200 a day") quietly donated it to a global
-   * pool where every other user spends it. The pool counter is not Google's
-   * quota, so someone else's usage silently ate the allowance the user was
-   * promised — for a credential they may be paying for.
+   * It used to default to on, so pasting your own key (which the panel promises
+   * will answer "up to 200 a day") quietly donated it to a global pool where
+   * every other user spends it. The pool counter is not Google's quota, so
+   * someone else's usage silently ate the allowance the user was promised — for
+   * a credential they may be paying for.
    */
   const [byokShareCommunity, setByokShareCommunity] = useState(false);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
-  /** Why the pasted key was refused — shown under the field that was typed in. */
-  const [byokError, setByokError] = useState<string | null>(null);
-  /** Set when the server refused the saved key, so the badge cannot lie. */
-  const [byokNotice, setByokNotice] = useState<string | null>(null);
+  /** Result of the live check — shown under the box (error or success). */
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
   const [showInstructions, setShowInstructions] = useState(false);
   const [result, setResult] = useState<StudyResult | null>(null);
   const resultAtRef = useRef<string | null>(null);
@@ -529,6 +535,12 @@ export const AIStudyTools: React.FC = () => {
    * being used, and the panel had the same blind spot.
    */
   const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
+  /**
+   * Amber line under the badge when the answer did NOT come from the key the
+   * panel promised (dead/deleted key). Without it the label and the answer
+   * block contradicted each other — the reported bug.
+   */
+  const [keyWarning, setKeyWarning] = useState<string | null>(null);
   const quotaUser = currentUser ?? { id: userId || '', role: 'student' as const };
   const refreshKeyBadge = () => {
     // Peek only — showing the source must never spend a tool run.
@@ -733,23 +745,22 @@ export const AIStudyTools: React.FC = () => {
       // retention) and it counted against the quota (the call above only
       // CHECKED the quota; charging it is what makes the daily cap real).
       resultAtRef.current = new Date().toISOString();
-      // Settle against the SAME key that answered (`aiQuotaPinFrom`), so the
-      // badge and the charged counter always describe one key.
-      setKeyBadge(
-        describeAiKeySource(
-          checkAndConsumeAiQuota(currentUser ?? { id: userId || '', role: 'student' }, 'aiTools', institution ?? null, true, aiQuotaPinFrom(quota)),
-        ),
-      );
+      // Charge the run, then make the badge honest about what ACTUALLY answered.
+      // `data.keySource` comes from the server: `byok` only when the caller's key
+      // produced this answer. A mismatch refunds the BYOK unit, charges the plan
+      // and marks the stored key invalid (see settleAiReplyKeySource).
+      const charged = checkAndConsumeAiQuota(quotaUser, 'aiTools', institution ?? null, true);
+      const settled = settleAiReplyKeySource({
+        user: currentUser ?? quotaUser,
+        kind: 'aiTools',
+        peeked: charged,
+        actual: data.keySource,
+        keyError: data.keyError,
+        institution: institution ?? null,
+      });
+      setKeyBadge(settled.badge);
+      setKeyWarning(settled.warning ?? null);
       setResult(data);
-      // The run happened with a key the server refused: say so instead of leaving
-      // the "Your own key" badge from the peek above standing over somebody
-      // else's key.
-      if (data.byokIgnored) {
-        setKeyBadge(describeSkippedByok(quota));
-        setByokNotice(BYOK_SKIPPED_NOTICE);
-      } else {
-        setByokNotice(null);
-      }
       // Persist flashcard decks into Revision Hub immediately — previously the
       // AI panel only rendered cards and required a separate "Save all" click,
       // so generated decks never appeared in the study workspace.
@@ -836,43 +847,42 @@ export const AIStudyTools: React.FC = () => {
 
   const speakResult = async () => {
     if (!resultText || speaking) return;
-    /**
-     * "AI Voice Audio" (`aiVoiceTtsLimits`) is an admin-configurable line, and
-     * TTS was the one AI call that metered NOTHING: raising the limit in the
-     * admin console changed nothing, because no counter ever moved.
-     *
-     * A limit of 0 means "not metered on this plan" — the dashboard promises
-     * free Voice AI and today's default IS 0, so blocking on it would delete a
-     * working feature. A positive limit is a real allowance and is enforced.
-     * Peek first, charge only once the clip exists.
-     */
-    const voiceQuota = checkAndConsumeAiQuota(
-      currentUser ?? { id: userId || '', role: 'student' },
-      'aiVoice',
-      institution ?? null,
-      false,
-    );
-    const voiceMetered = voiceQuota.dailyLimit > 0;
-    if (voiceMetered && !voiceQuota.allowed) {
-      setError(
-        voiceQuota.reason ||
-          'Aaj ke AI Voice clips poore ho gaye. Apni free AI key add karein, ya kal dobara try karein.',
-      );
-      return;
-    }
     setSpeaking(true);
     setError(null);
     try {
+      /**
+       * "AI Voice Audio" (`aiVoiceTtsLimits`) is an admin-configurable line, and
+       * TTS was the one AI call that metered NOTHING: raising the limit in the
+       * admin console changed nothing, because no counter ever moved.
+       *
+       * A limit of 0 means "not metered on this plan" — the dashboard promises
+       * free Voice AI and today's default IS 0, so blocking on it would delete a
+       * working feature. A positive limit is a real allowance and is enforced.
+       * Peek first, charge only once the clip exists.
+       */
+      const voiceQuota = checkAndConsumeAiQuota(
+        quotaUser,
+        'aiVoice',
+        institution ?? null,
+        false,
+      );
+      const voiceMetered = voiceQuota.dailyLimit > 0;
+      if (voiceMetered && !voiceQuota.allowed) {
+        setError(
+          voiceQuota.reason ||
+            'Aaj ke AI Voice clips poore ho gaye. Apni free AI key add karein, ya kal dobara try karein.',
+        );
+        return;
+      }
       // LaTeX dollar-signs are noise for a TTS engine — read them as "formula".
       const plain = resultText.replace(/[$]{1,2}[^$]*[$]{1,2}/g, ' formula ').slice(0, 1200);
       const blob = await freeaiTts(plain);
       if (voiceMetered) {
         checkAndConsumeAiQuota(
-          currentUser ?? { id: userId || '', role: 'student' },
+          quotaUser,
           'aiVoice',
           institution ?? null,
           true,
-          aiQuotaPinFrom(voiceQuota),
         );
       }
       setAudioUrl((old) => {
@@ -1016,12 +1026,15 @@ export const AIStudyTools: React.FC = () => {
                 <span className="text-slate-400">· {keyBadge.detail}</span>
               </span>
             )}
-            {byokNotice && (
-              <p role="status" className="basis-full text-xs text-amber-200">
-                {byokNotice}
-              </p>
-            )}
           </div>
+        )}
+        {(keyWarning || keyBadge?.warning) && (
+          <p
+            data-ai-key-warning
+            className="mt-2 rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1.5 text-xs text-amber-200"
+          >
+            ⚠️ {keyWarning || keyBadge?.warning}
+          </p>
         )}
       </motion.div>
 
@@ -1473,7 +1486,7 @@ export const AIStudyTools: React.FC = () => {
                                 <span className="font-bold text-cyan-400">2.</span>
                                 <span>
                                   Click <b>Create Access Key</b> and accept the terms. The key is
-                                  shown immediately — copy it (it starts with <code className="text-cyan-300">AIzaSy</code>).
+                                  shown immediately — copy it (it may start with <code className="text-cyan-300">AIza…</code> or <code className="text-cyan-300">AQ…</code>).
                                 </span>
                               </li>
                               <li className="flex gap-2">
@@ -1521,7 +1534,7 @@ export const AIStudyTools: React.FC = () => {
                           <input
                             aria-label="Your Personal AI Access Key"
                             type="password"
-                            placeholder="Paste AIzaSy… key here"
+                            placeholder="Paste your AI Studio key here (AIza… / AQ…)"
                             value={byokKeyDraft}
                             onChange={(e) => setByokKeyDraft(e.target.value)}
                             className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
@@ -1530,37 +1543,30 @@ export const AIStudyTools: React.FC = () => {
                             variant="success"
                             size="sm"
                             disabled={byokSaving}
-                            onClick={() => {
+                            onClick={async () => {
                               setByokSaving(true);
                               setByokSaved(false);
-                              setByokError(null);
-                              // Refuse an unusable key here, where the promise is
-                              // made — never save it and claim it is answering.
-                              const problem = geminiKeyProblem(byokKeyDraft);
-                              if (problem) {
-                                setByokError(problem);
-                                setByokSaving(false);
-                                return;
-                              }
+                              setByokNotice(null);
                               try {
-                                saveUserByokGeminiKey(
-                                  currentUser.id,
-                                  byokKeyDraft,
-                                  byokShareCommunity,
-                                  currentUser.email,
-                                  currentUser.standardClass,
-                                );
-                                setByokSaved(true);
-                                setByokKeyDraft('');
-                                setTimeout(() => {
-                                  setShowByokDrawer(false);
-                                  setShowInstructions(false);
-                                }, 1800);
-                              } catch (err) {
-                                // A thrown message can name a backend, a bucket or a source file — the
-                                // student cannot act on any of it. Sanitise at the
-                                // capture site, raw text only behind ?dev=1.
-                                setByokError(displayError(String((err as Error)?.message || err), 'Key save nahi hui. Dobara try karein.'));
+                                // A key is only activated after Google answers a
+                                // real request with it (see verifyAndSaveByokKey).
+                                const result = await verifyAndSaveByokKey({
+                                  userId: currentUser.id,
+                                  apiKey: byokKeyDraft,
+                                  contributeToCommunity: byokShareCommunity,
+                                  userName: currentUser.email,
+                                  standardClass: currentUser.standardClass,
+                                });
+                                setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                                if (result.ok) {
+                                  setByokSaved(true);
+                                  setByokKeyDraft('');
+                                  refreshKeyBadge();
+                                  setTimeout(() => {
+                                    setShowByokDrawer(false);
+                                    setShowInstructions(false);
+                                  }, 2200);
+                                }
                               } finally {
                                 setByokSaving(false);
                               }
@@ -1571,20 +1577,34 @@ export const AIStudyTools: React.FC = () => {
                             ) : (
                               <KeyRound className="w-3.5 h-3.5 mr-1.5" />
                             )}
-                            {byokSaved ? 'Saved ✓' : 'Save Key'}
+                            {byokSaving ? 'Testing key…' : byokSaved ? 'Saved ✓' : 'Test & Save Key'}
                           </Button>
                         </div>
-                        {byokSaved && (
-                          <p className="text-xs text-emerald-400 flex items-center gap-1.5">
-                            <Check className="w-3.5 h-3.5" />
-                            Key saved. Your own key now answers your AI runs, up to 200 a day.
+                        {byokSaving && (
+                          <p className="text-xs text-slate-400">
+                            Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
                           </p>
                         )}
-                        {byokError && (
-                          <p role="alert" className="text-xs text-[var(--ai-danger)] flex items-start gap-1.5">
-                            <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                            <span>{byokError}</span>
-                          </p>
+                        {byokNotice && (
+                          <div>
+                            <p
+                              data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                              className={`text-xs ${
+                                byokNotice.ok
+                                  ? 'text-emerald-400'
+                                  : byokNotice.retryable
+                                    ? 'text-amber-300'
+                                    : 'text-rose-300'
+                              }`}
+                            >
+                              {byokNotice.text}
+                            </p>
+                            {byokNotice.detail && (
+                              <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                                {byokNotice.detail}
+                              </p>
+                            )}
+                          </div>
                         )}
                         <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
                           <input
@@ -1822,26 +1842,81 @@ export const AIStudyTools: React.FC = () => {
                 <h4 className="text-sm font-bold text-slate-200">
                   Bring Your Own AI Key — Free & Unlimited
                 </h4>
-                <p className="text-xs text-slate-400">
-                  {sub.byokGeminiKey
-                    ? 'Your key is saved. You can replace it anytime.'
+                <p
+                  className={`text-xs ${
+                    savedKeyStatus?.tone === 'invalid'
+                      ? 'text-rose-300'
+                      : savedKeyStatus?.tone === 'valid'
+                        ? 'text-emerald-300'
+                        : 'text-slate-400'
+                  }`}
+                  data-byok-status={savedKeyStatus?.tone || 'none'}
+                >
+                  {savedKeyStatus
+                    ? `${savedKeyStatus.label} — ${savedKeyStatus.detail}`
                     : 'Get a free Google AI Studio key in 2 minutes — no credit card needed.'}
                 </p>
               </div>
             </div>
-            <Button
-              variant={sub.byokGeminiKey ? 'secondary' : 'success'}
-              size="sm"
-              onClick={() => {
-                setByokSaved(false);
-                setShowByokDrawer(true);
-                setShowInstructions(false);
-              }}
-            >
-              <KeyRound className="w-3.5 h-3.5 mr-1.5" />
-              {sub.byokGeminiKey ? 'Change Key' : 'Add Your Key'}
-            </Button>
+            <div className="flex flex-wrap gap-2">
+              {sub.byokGeminiKey && (
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  disabled={byokSaving}
+                  onClick={async () => {
+                    setByokSaving(true);
+                    setByokNotice(null);
+                    try {
+                      const result = await retestSavedByokKey(currentUser.id);
+                      setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                      refreshKeyBadge();
+                    } finally {
+                      setByokSaving(false);
+                    }
+                  }}
+                  title="Saved key ko Google par dobara test karein"
+                >
+                  {byokSaving ? (
+                    <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                  ) : (
+                    <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                  )}
+                  Test key
+                </Button>
+              )}
+              <Button
+                variant={sub.byokGeminiKey ? 'secondary' : 'success'}
+                size="sm"
+                onClick={() => {
+                  setByokSaved(false);
+                  setByokNotice(null);
+                  setShowByokDrawer(true);
+                  setShowInstructions(false);
+                }}
+              >
+                <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                {sub.byokGeminiKey ? 'Change Key' : 'Add Your Key'}
+              </Button>
+            </div>
           </div>
+          {byokNotice && !showByokDrawer && (
+            <div className="mt-2">
+              <p
+                data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                className={`text-xs ${
+                  byokNotice.ok ? 'text-emerald-400' : byokNotice.retryable ? 'text-amber-300' : 'text-rose-300'
+                }`}
+              >
+                {byokNotice.text}
+              </p>
+              {byokNotice.detail && (
+                <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                  {byokNotice.detail}
+                </p>
+              )}
+            </div>
+          )}
 
           {/* BYOK Drawer — opens from the bottom section too */}
           <AnimatePresence>
@@ -1872,7 +1947,7 @@ export const AIStudyTools: React.FC = () => {
                       </li>
                       <li className="flex gap-2">
                         <span className="font-bold text-cyan-400">3.</span>
-                        Copy the key (starts with <span className="font-mono text-cyan-300">AIza…</span>).
+                        Copy the key (it may look like <span className="font-mono text-cyan-300">AIza…</span> or <span className="font-mono text-cyan-300">AQ…</span>).
                       </li>
                       <li className="flex gap-2">
                         <span className="font-bold text-cyan-400">4.</span>
@@ -1889,7 +1964,7 @@ export const AIStudyTools: React.FC = () => {
                     <input
                       aria-label="Your Personal AI Access Key"
                       type="password"
-                      placeholder="Paste AIzaSy… key here"
+                      placeholder="Paste your AI Studio key here (AIza… / AQ…)"
                       value={byokKeyDraft}
                       onChange={(e) => setByokKeyDraft(e.target.value)}
                       className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
@@ -1898,35 +1973,34 @@ export const AIStudyTools: React.FC = () => {
                       variant="success"
                       size="sm"
                       disabled={byokSaving}
-                      onClick={() => {
+                      onClick={async () => {
                         setByokSaving(true);
                         setByokSaved(false);
-                        setByokError(null);
-                        const problem = geminiKeyProblem(byokKeyDraft);
-                        if (problem) {
-                          setByokError(problem);
-                          setByokSaving(false);
-                          return;
-                        }
+                        setByokNotice(null);
                         try {
-                          saveUserByokGeminiKey(
-                            currentUser.id,
-                            byokKeyDraft,
-                            byokShareCommunity,
-                            currentUser.email,
-                            currentUser.standardClass,
-                          );
-                          setByokSaved(true);
-                          setByokKeyDraft('');
-                          setTimeout(() => {
-                            setShowByokDrawer(false);
-                            setShowInstructions(false);
-                          }, 1800);
-                        } catch (err) {
-                          // A thrown message can name a backend, a bucket or a source file — the
-                                // student cannot act on any of it. Sanitise at the
-                                // capture site, raw text only behind ?dev=1.
-                                setByokError(displayError(String((err as Error)?.message || err), 'Key save nahi hui. Dobara try karein.'));
+                          /**
+                           * NEVER activate on trust. `verifyAndSaveByokKey()` asks
+                           * the server to run a real generation with this key and
+                           * saves it only when Google actually answered — the fix
+                           * for "key deleted in AI Studio, app still says active".
+                           */
+                          const result = await verifyAndSaveByokKey({
+                            userId: currentUser.id,
+                            apiKey: byokKeyDraft,
+                            contributeToCommunity: byokShareCommunity,
+                            userName: currentUser.email,
+                            standardClass: currentUser.standardClass,
+                          });
+                          setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                          if (result.ok) {
+                            setByokSaved(true);
+                            setByokKeyDraft('');
+                            refreshKeyBadge();
+                            setTimeout(() => {
+                              setShowByokDrawer(false);
+                              setShowInstructions(false);
+                            }, 2200);
+                          }
                         } finally {
                           setByokSaving(false);
                         }
@@ -1937,18 +2011,30 @@ export const AIStudyTools: React.FC = () => {
                       ) : (
                         <KeyRound className="w-3.5 h-3.5 mr-1.5" />
                       )}
-                      {byokSaved ? 'Saved ✓' : 'Save Key'}
+                      {byokSaving ? 'Testing key…' : byokSaved ? 'Saved ✓' : 'Test & Save Key'}
                     </Button>
                   </div>
-                  {byokSaved && (
-                    <p className="text-xs text-emerald-400">
-                      Key saved. Your own key now carries your AI requests, up to 200 a day.
+                  {byokSaving && (
+                    <p className="text-xs text-slate-400">
+                      Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
                     </p>
                   )}
-                  {byokError && (
-                    <p role="alert" className="text-xs text-[var(--ai-danger)]">
-                      {byokError}
-                    </p>
+                  {byokNotice && (
+                    <div>
+                      <p
+                        data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                        className={`text-xs ${
+                          byokNotice.ok ? 'text-emerald-400' : byokNotice.retryable ? 'text-amber-300' : 'text-rose-300'
+                        }`}
+                      >
+                        {byokNotice.text}
+                      </p>
+                      {byokNotice.detail && (
+                        <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                          {byokNotice.detail}
+                        </p>
+                      )}
+                    </div>
                   )}
                   <label className="flex items-center gap-2 text-xs text-slate-400">
                     <input
@@ -1957,7 +2043,7 @@ export const AIStudyTools: React.FC = () => {
                       onChange={(e) => setByokShareCommunity(e.target.checked)}
                       className="rounded"
                     />
-                    Share with community — other users may spend this key's daily limit (off by default)
+                    Share with community (other users can use this key when theirs is unavailable)
                   </label>
                 </div>
               </motion.div>

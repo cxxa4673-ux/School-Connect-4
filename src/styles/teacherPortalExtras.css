@@ -2120,3 +2120,87 @@
   scrollbar-color: var(--line-2) transparent;
 }
 .gb-portal .seller-catalogue .seller-book { padding: .65rem .75rem; }
+
+/* Paid-plan summary: use the same warm paper / forest palette as the teacher
+   desk instead of the old permanently-dark learner card. The portal tokens
+   switch with data-bs-theme, so the same panel stays legible in both modes. */
+.gb-portal .plan-entitlement-banner {
+  color: var(--ink);
+  background: linear-gradient(135deg, var(--surface), var(--surface-2)) !important;
+  border: 1px solid var(--line-2) !important;
+  border-left: 4px solid var(--brand-fill) !important;
+  border-radius: var(--radius) !important;
+  box-shadow: var(--shadow-md);
+}
+.gb-portal .plan-entitlement-banner [class*="bg-slate-"] {
+  background-color: var(--surface-2) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="border-slate-"] {
+  border-color: var(--line-2) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-slate-100"],
+.gb-portal .plan-entitlement-banner [class*="text-slate-200"],
+.gb-portal .plan-entitlement-banner [class*="text-slate-300"] {
+  color: var(--ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-slate-400"],
+.gb-portal .plan-entitlement-banner [class*="text-slate-500"] {
+  color: var(--muted) !important;
+}
+.gb-portal .plan-entitlement-banner [class~="text-white"]:not(button):not([class*="bg-emerald-600"]) {
+  color: var(--ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="bg-indigo-500"] {
+  background-color: var(--brand-soft) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="border-indigo-"] {
+  border-color: var(--brand-fill) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-indigo-"] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="bg-emerald-500"],
+.gb-portal .plan-entitlement-banner [class*="bg-emerald-950"] {
+  background-color: var(--ok-soft) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="border-emerald-"] {
+  border-color: var(--brand-fill) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-emerald-"] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="bg-amber-"] {
+  background-color: var(--warn-soft) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="border-amber-"] {
+  border-color: var(--warn-ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-amber-"] {
+  color: var(--warn-ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="bg-cyan-"] {
+  background-color: var(--brand-soft) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="border-cyan-"] {
+  border-color: var(--brand-fill) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-cyan-"] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="bg-rose-"] {
+  background-color: var(--danger-soft) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="border-rose-"] {
+  border-color: var(--danger-ink) !important;
+}
+.gb-portal .plan-entitlement-banner [class*="text-rose-"] {
+  color: var(--danger-ink) !important;
+}
+.gb-portal[data-bs-theme="dark"] .plan-entitlement-banner {
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .22);
+}
+@media (max-width: 575.98px) {
+  .gb-portal .plan-entitlement-banner { padding: 1rem; }
+  .gb-portal .plan-entitlement-banner > div:first-child { align-items: flex-start; }
+  .gb-portal .plan-entitlement-banner > div:first-child > div:last-child { min-width: 0; }
+}

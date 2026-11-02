@@ -266,7 +266,7 @@ const InstitutionTests: React.FC<{ studentId?: string | null; onClearScope?: () 
               action={batches.length === 0 ? createBatchAction : null}
             />
           ) : (
-            <div className="table-scroll">
+            <div className="table-scroll inst-paper-table-scroll">
               <table className="table-data">
                 <caption className="visually-hidden">Campus papers</caption>
                 <thead>

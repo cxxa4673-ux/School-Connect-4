@@ -1161,7 +1161,7 @@ export const DoubtChatSystem: React.FC = () => {
                 <img
                   src={avatarSrc(currentUser.avatar)}
                   alt={currentUser.name}
-                  className="h-9 w-9 rounded-full border-2 border-[var(--brand)] object-cover"
+                  className="h-9 w-9 rounded-full border-2 border-[var(--brand)] object-contain"
                   referrerPolicy="no-referrer"
                 />
                 <span className="absolute bottom-0 right-0 h-2.5 w-2.5 rounded-full border-2 border-[var(--line)] bg-[var(--brand-fill)]" />
@@ -1540,7 +1540,7 @@ export const DoubtChatSystem: React.FC = () => {
                       <img
                         src={avatarSrc(channel.avatar)}
                         alt={channel.title}
-                        className="h-11 w-11 rounded-full border border-[var(--line)] object-cover shadow-sm"
+                        className="h-11 w-11 rounded-full border border-[var(--line)] object-contain shadow-sm"
                         referrerPolicy="no-referrer"
                       />
                       {isPeerOnline(channel) && (
@@ -1644,7 +1644,7 @@ export const DoubtChatSystem: React.FC = () => {
                     <img
                       src={avatarSrc(activeChannel.avatar)}
                       alt={activeChannel.title}
-                      className="h-10 w-10 shrink-0 rounded-full border border-[var(--line)] object-cover shadow-sm"
+                      className="h-10 w-10 shrink-0 rounded-full border border-[var(--line)] object-contain shadow-sm"
                       referrerPolicy="no-referrer"
                     />
                     {isPeerOnline(activeChannel) && (
@@ -1909,7 +1909,7 @@ export const DoubtChatSystem: React.FC = () => {
                             <img
                               src={avatarSrc(msg.senderAvatar) || PLACEHOLDER_IMAGE}
                               alt={msg.senderName}
-                              className="h-8 w-8 rounded-full border border-[var(--line)] object-cover shadow-sm"
+                              className="h-8 w-8 rounded-full border border-[var(--line)] object-contain shadow-sm"
                               referrerPolicy="no-referrer"
                             />
                           )}

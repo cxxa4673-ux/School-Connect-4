@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { formatAppDate } from '../../lib/appDate';
 import { userFacingMessage } from '../../lib/userFacingError';
 import {
   BadgeIndianRupee,
@@ -16,7 +15,6 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
-import { geminiKeyProblem, isGeminiKey } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
 import {
   bandForClass,
@@ -39,14 +37,14 @@ import {
   activateIndependentPlan,
   upgradeJuniorToSeniorPass,
   purchaseAiBoosterPack,
-  saveUserByokGeminiKey,
-  pushCommunityKeysToServer,
   checkAndConsumeAiQuota,
   getCommunityKey,
   trackPlanView,
   recordPlanPayment,
   MONETIZATION_CHANGED_EVENT,
 } from '../../services/monetizationService';
+import { retestSavedByokKey, verifyAndSaveByokKey } from '../../services/byokKeyService';
+import { describeSavedKeyStatus } from '../../lib/aiKeySource';
 
 export const PlanEntitlementBanner: React.FC = () => {
   const { currentUser, institution } = useApp();
@@ -55,7 +53,19 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [expandedPlans, setExpandedPlans] = useState(false);
   const [showByokBox, setShowByokBox] = useState(false);
   const [byokDraft, setByokDraft] = useState('');
-  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  /**
+   * Sharing a personal API key with the pool is OPT-IN.
+   *
+   * It used to default to on, so pasting your own key (which the panel promises
+   * will answer "up to 200 a day") quietly donated it to a global pool where
+   * every other user spends it. The pool counter is not Google's quota, so
+   * someone else's usage silently ate the allowance the user was promised — for
+   * a credential they may be paying for.
+   */
+  const [byokShareCommunity, setByokShareCommunity] = useState(false);
+  /** Live-check feedback under the key box; `saving` disables double clicks. */
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
+  const [byokSaving, setByokSaving] = useState(false);
   const [feedback, setFeedback] = useState<{ ok: boolean; text: string } | null>(null);
   /**
    * Nothing in this banner collects money: a pass/booster click only writes a
@@ -104,6 +114,13 @@ export const PlanEntitlementBanner: React.FC = () => {
   useEffect(() => {
     setByokDraft(eff.subscription.byokGeminiKey || '');
   }, [eff.subscription.byokGeminiKey]);
+
+  /**
+   * What we PROVED about the saved key. "Own AI Key Active ✓" used to be printed
+   * for any string in storage — including a key the student had already deleted
+   * in Google AI Studio, which is exactly the report this fixed.
+   */
+  const savedKeyStatus = describeSavedKeyStatus(eff.subscription.byokKeyStatus);
 
   // Poll the server while a UPI purchase is open. The plan is granted only when
   // the server reports `paid`, never from the browser's own belief.
@@ -285,27 +302,28 @@ export const PlanEntitlementBanner: React.FC = () => {
     let result: Awaited<ReturnType<typeof purchasePlanOnline>>;
     try {
       result = await purchasePlanOnline({
-        planId: opts.planId,
-        kind: opts.kind,
-        title: opts.title,
-        buyerName: currentUser.name,
-        buyerEmail: currentUser.email,
-        activate: ({ paymentId, gatewayOrderId, amountInr }) => {
-          opts.offlineRun();
-          recordPlanPayment(currentUser.id, {
-            gateway: 'razorpay',
-            paymentId,
-            gatewayOrderId,
-            planId: opts.planId,
-            amountInr,
-          });
-        },
+      planId: opts.planId,
+      kind: opts.kind,
+      title: opts.title,
+      buyerName: currentUser.name,
+      buyerEmail: currentUser.email,
+      activate: ({ paymentId, gatewayOrderId, amountInr }) => {
+        opts.offlineRun();
+        recordPlanPayment(currentUser.id, {
+          gateway: 'razorpay',
+          paymentId,
+          gatewayOrderId,
+          planId: opts.planId,
+          amountInr,
+        });
+      },
       });
     } catch (err) {
       /**
        * This one is about money. A throw can happen after the gateway took the
        * payment, so the message must not say "failed" — it says the outcome is
-       * unknown and where to check, and the button must not stay disabled.
+       * unknown, that a captured payment unlocks the pass by itself, and to check
+       * "Mera pass" before paying again.
        */
       showFlash(
         false,
@@ -332,13 +350,9 @@ export const PlanEntitlementBanner: React.FC = () => {
     showFlash(false, result.error || 'Payment was not completed, so nothing was unlocked.');
   };
 
-  const flashTimer = React.useRef<number | null>(null);
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
-    // A failed payment followed by a successful one must not have its message
-    // cleared by the first attempt's timer.
-    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
-    flashTimer.current = window.setTimeout(() => setFeedback(null), 5000) as unknown as number;
+    window.setTimeout(() => setFeedback(null), 5000);
   };
 
   const role = currentUser?.role || 'student';
@@ -352,7 +366,7 @@ export const PlanEntitlementBanner: React.FC = () => {
 
   return (
     <section
-      className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-3"
+      className="plan-entitlement-banner rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-3"
       data-testid="plan-entitlement-banner"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
@@ -420,7 +434,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                   </span>
                   {eff.hasFullProAccess && eff.subscription.expiresAt && (
                     <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
-                      Valid till {formatAppDate(eff.subscription.expiresAt)} · Locked ₹{eff.subscription.lockedPriceInr}
+                      Valid till {new Date(eff.subscription.expiresAt).toLocaleDateString('en-IN')} · Locked ₹{eff.subscription.lockedPriceInr}
                     </span>
                   )}
                 </div>
@@ -443,13 +457,17 @@ export const PlanEntitlementBanner: React.FC = () => {
               onClick={() => setShowByokBox((v) => !v)}
             >
               <KeyRound className="h-3.5 w-3.5" />
-              {/*
-                Shape-checked, like the quota engine. A stored value that is not
-                a Gemini key (saved by an older build that accepted any 12+
-                characters) is dropped by the request builders, so claiming
-                "Own AI Key Active ✓" here promised a key that never answers.
-              */}
-              <span>{isGeminiKey(eff.subscription.byokGeminiKey) ? 'Own AI Key Active ✓' : getCommunityKey() ? 'Community AI Key Active ✓' : 'Use Own AI Key (Free AI)'}</span>
+              <span>
+                {eff.subscription.byokGeminiKey
+                  ? savedKeyStatus?.tone === 'invalid'
+                    ? 'Own AI Key rejected — test again'
+                    : savedKeyStatus?.tone === 'valid'
+                      ? 'Own AI Key tested ✓'
+                      : 'Own AI Key — not tested yet'
+                  : getCommunityKey()
+                    ? 'Community AI Key Active ✓'
+                    : 'Use Own AI Key (Free AI)'}
+              </span>
             </Button>
           )}
 
@@ -585,7 +603,7 @@ export const PlanEntitlementBanner: React.FC = () => {
           Last payment: ₹{eff.subscription.lastPayment.amountInr} for{' '}
           {eff.subscription.lastPayment.planId} · ref{' '}
           <span className="font-mono">{eff.subscription.lastPayment.paymentId}</span> ·{' '}
-          {formatAppDate(eff.subscription.lastPayment.paidAt)}
+          {new Date(eff.subscription.lastPayment.paidAt).toLocaleDateString()}
         </p>
       )}
 
@@ -660,7 +678,7 @@ export const PlanEntitlementBanner: React.FC = () => {
             <input
               aria-label="Your Personal AI Access Key"
               type="password"
-              placeholder="Paste AIzaSy... personal AI key here (optional)"
+              placeholder="Paste your AI Studio key here (AIza… / AQ…) — optional"
               value={byokDraft}
               onChange={(e) => setByokDraft(e.target.value)}
               className="flex-1 min-w-[220px] rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-slate-100 font-mono"
@@ -668,46 +686,91 @@ export const PlanEntitlementBanner: React.FC = () => {
             <Button
               variant="success"
               size="sm"
+              disabled={byokSaving}
               onClick={async () => {
-                // Validate before saving: the flash used to say "your key is
-                // saved" for any 12+ character string, while the request
-                // builders dropped it and the platform key answered.
-                const problem = geminiKeyProblem(byokDraft);
-                if (problem) {
-                  showFlash(false, problem);
-                  return;
-                }
+                // Verify BEFORE saving: the server runs a real generation with
+                // this key, so a dead/revoked key can never be shown as active.
+                setByokSaving(true);
+                setByokNotice(null);
                 try {
-                  saveUserByokGeminiKey(currentUser.id, byokDraft, byokShareCommunity, currentUser.email, currentUser.standardClass);
-                } catch (err) {
-                  showFlash(false, String((err as Error)?.message || err));
-                  return;
+                  const result = await verifyAndSaveByokKey({
+                    userId: currentUser.id,
+                    apiKey: byokDraft,
+                    contributeToCommunity: byokShareCommunity,
+                    userName: currentUser.email,
+                    standardClass: currentUser.standardClass,
+                  });
+                  setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                  setTick((t) => t + 1);
+                  if (result.ok) {
+                    showFlash(true, result.message);
+                    setShowByokBox(false);
+                  }
+                } finally {
+                  setByokSaving(false);
                 }
-                setTick((t) => t + 1);
-                setShowByokBox(false);
-                if (!byokDraft.trim()) {
-                  showFlash(true, 'Removed personal AI access key; using platform AI quota.');
-                  return;
-                }
-                if (!byokShareCommunity) {
-                  showFlash(true, 'Your personal AI access key is saved — 200 AI runs/day on your own key.');
-                  return;
-                }
-                // "Shared with the community" is a claim about OTHER devices.
-                // Check that the push actually landed instead of asserting it.
-                showFlash(true, 'Key saved — pushing it to the community pool…');
-                const shared = await pushCommunityKeysToServer();
-                showFlash(
-                  shared,
-                  shared
-                    ? 'Your personal AI key is saved and shared with the community — 200 AI runs/day on your key, for you and for others in the pool.'
-                    : 'Your key is saved on THIS device, but the community share did not reach the server — other students cannot use it yet. Uncheck sharing if that is not what you wanted.',
-                );
               }}
             >
-              Save Key
+              {byokSaving ? 'Testing key…' : byokDraft.trim() ? 'Test & Save Key' : 'Remove Key'}
             </Button>
+            {eff.subscription.byokGeminiKey && (
+              <Button
+                variant="ghost"
+                size="sm"
+                disabled={byokSaving}
+                title="Saved key ko Google par dobara test karein"
+                onClick={async () => {
+                  setByokSaving(true);
+                  setByokNotice(null);
+                  try {
+                    const result = await retestSavedByokKey(currentUser.id);
+                    setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                    setTick((t) => t + 1);
+                  } finally {
+                    setByokSaving(false);
+                  }
+                }}
+              >
+                Test saved key
+              </Button>
+            )}
           </div>
+          {byokSaving && (
+            <p className="text-xs text-slate-400">
+              Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
+            </p>
+          )}
+          {byokNotice && (
+            <div>
+              <p
+                data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                className={`text-xs ${
+                  byokNotice.ok ? 'text-emerald-400' : byokNotice.retryable ? 'text-amber-300' : 'text-rose-300'
+                }`}
+              >
+                {byokNotice.text}
+              </p>
+              {byokNotice.detail && (
+                <p data-key-check-detail className="mt-0.5 text-xs text-slate-500">
+                  {byokNotice.detail}
+                </p>
+              )}
+            </div>
+          )}
+          {savedKeyStatus && (
+            <p
+              data-byok-status={savedKeyStatus.tone}
+              className={`text-xs ${
+                savedKeyStatus.tone === 'invalid'
+                  ? 'text-rose-300'
+                  : savedKeyStatus.tone === 'valid'
+                    ? 'text-emerald-300'
+                    : 'text-slate-400'
+              }`}
+            >
+              {savedKeyStatus.label} — {savedKeyStatus.detail}
+            </p>
+          )}
           <label className="flex items-center gap-2 rounded-xl border border-cyan-500/30 bg-cyan-500/10 px-3 py-2 text-xs text-cyan-200">
             <input
               type="checkbox"

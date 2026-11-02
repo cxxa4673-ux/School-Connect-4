@@ -121,6 +121,28 @@ describe('syncViewToUrl', () => {
   });
 });
 
+describe('student payment ledger access', () => {
+  it('checks every designation and role against the C6 payment capability', () => {
+    for (const designation of ['owner', 'teacher', 'director', 'principal']) {
+      expect(
+        canUserAccessView({ role: 'institution_admin', instituteDesignation: designation } as never, 'institution-payments' as never),
+        `${designation} should have C6 access`,
+      ).toBe(true);
+    }
+    for (const designation of ['coordinator', 'administrator']) {
+      expect(
+        canUserAccessView({ role: 'institution_admin', instituteDesignation: designation } as never, 'institution-payments' as never),
+        `${designation} should not have C6 access`,
+      ).toBe(false);
+    }
+    for (const role of ['student', 'parent', 'teacher', 'admin']) {
+      expect(canUserAccessView({ role } as never, 'institution-payments' as never), `${role} role must be blocked`).toBe(false);
+    }
+    // Legacy institution accounts resolve to principal and retain campus access.
+    expect(canUserAccessView({ role: 'institution_admin' } as never, 'institution-payments' as never)).toBe(true);
+  });
+});
+
 describe('teacher scope — a school teacher is not a JEE/NEET candidate', () => {
   const teacher = { role: 'teacher' } as never;
 

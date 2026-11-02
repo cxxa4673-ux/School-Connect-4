@@ -1,39 +1,68 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, Clock3, Globe, Save, Send, ShieldCheck, ToggleLeft, ToggleRight, XCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock3,
+  Globe,
+  MapPin,
+  Phone,
+  Save,
+  Send,
+  ShieldCheck,
+  ToggleLeft,
+  ToggleRight,
+  XCircle,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyCountWithOwner } from '../../lib/faculty';
-import { parseSeatCount } from '../../lib/validate';
 import type { Batch } from '../../types';
-import { InstitutionPageHead, Panel } from './InstitutionUi';
+import { uploadImageFile } from '../../services/uploadService';
+import { InstitutionPageHead } from './InstitutionUi';
+import './institutionPublicProfile.css';
 
 const commaList = (v?: string[]): string => (v || []).join(', ');
 const toArray = (v: string): string[] => v.split(',').map((s) => s.trim()).filter(Boolean);
 
+const STATUS_CLASS: Record<string, string> = {
+  off: 'ipp-status--private',
+  listed: 'ipp-status--listed',
+  approved: 'ipp-status--approved',
+  pending: 'ipp-status--pending',
+  rejected: 'ipp-status--rejected',
+};
+
+const STATUS_LABEL: Record<string, string> = {
+  off: 'Private',
+  listed: 'Listed',
+  approved: 'Verified',
+  pending: 'Review',
+  rejected: 'Rejected',
+};
+
 /**
- * The ONE screen an institute admin uses to join the student-facing directory —
- * the Registrar skin.
+ * Institute Public Profile — redesigned with student-profile-style layout
+ * but keeping the institute theme (--rg-* variables).
  *
- * The panel this replaces was a dark Tailwind card. The rules below are copied
- * over verbatim, because they are the product decision, not styling:
+ * Layout:
+ *   • Hero — banner/logo + name + type + city + listing status badge
+ *   • Stats cards — enrolled students, faculty, batches, established
+ *   • About — 2–3 line description
+ *   • Contact & location — address, phone, email, Google Maps link
+ *   • Facilities & results — chips
+ *   • Batches — fees + seats table
+ *   • Listing controls — Private → Listed → Verified
  *
- *   • signup stays light — everything the institute ALREADY entered (name, type,
- *     city, contacts, batches, faculty) is shown here as auto-filled facts; only
- *     five things are new (About, Facilities, Results, Full address,
- *     District+State) plus fees/seats per batch and the Go-Live toggle;
- *   • nothing goes public until the platform admin approves the listing;
- *   • a SOLO TUITION gets the short form — no full address / district / state
- *     before it can be found;
- *   • three levels, never skipped: private → listed → verified.
- *
- * Copy stays exactly as it was (Hinglish included) — this port changes the
- * surfaces, not the words an admin has learnt.
+ * No <Panel> is used — every section is a plain <section> with custom
+ * classes so the institute theme is fully controlled and never overridden
+ * by .inst-portal .panel specificity.
  */
 const InstitutionPublicProfile: React.FC = () => {
   const { institution, updateInstitution, currentUser } = useApp();
   const status = institution.listingStatus || 'off';
-  /** The owner is faculty when they teach — a one-person tuition is NOT "0 teachers". */
   const facultyCount = facultyCountWithOwner(institution, currentUser);
 
+  const [banner, setBanner] = useState(institution.banner || '');
+  const [mapLink, setMapLink] = useState(institution.mapLink || '');
   const [about, setAbout] = useState(institution.about || '');
   const [facilities, setFacilities] = useState(commaList(institution.facilities));
   const [results, setResults] = useState(commaList(institution.results));
@@ -47,12 +76,11 @@ const InstitutionPublicProfile: React.FC = () => {
     Object.fromEntries((institution.batches || []).map((b) => [b.id, b.totalSeats ? String(b.totalSeats) : ''])),
   );
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
-  /** Single dismiss timer for `msg` — see the save/submit handlers below. */
-  const msgTimer = React.useRef<number | null>(null);
-  const [busy] = useState(false);
 
   // Re-seed when the underlying record changes identity (account switch).
   useEffect(() => {
+    setBanner(institution.banner || '');
+    setMapLink(institution.mapLink || '');
     setAbout(institution.about || '');
     setFacilities(commaList(institution.facilities));
     setResults(commaList(institution.results));
@@ -64,16 +92,39 @@ const InstitutionPublicProfile: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id]);
 
+  // Banner upload: one image per institute, keeps storage near-zero.
+  const [uploadBusy, setUploadBusy] = useState<'banner' | ''>('');
+  const [bannerMsg, setBannerMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const handleBannerUpload = async (file: File | null | undefined) => {
+    if (!file) return;
+    setUploadBusy('banner');
+    setBannerMsg(null);
+    try {
+      const res = await uploadImageFile(file);
+      if (!res.ok || !res.url) {
+        setBannerMsg({ ok: false, text: res.error || 'Upload failed.' });
+        return;
+      }
+      setBanner(res.url as string);
+      setBannerMsg({ ok: true, text: 'Banner image attached — Save dabakar rakhein.' });
+    } catch (err) {
+      setBannerMsg({ ok: false, text: 'Upload failed. Please try again.' });
+    } finally {
+      setUploadBusy('');
+    }
+  };
+
   const save = (overrides?: Partial<Parameters<typeof updateInstitution>[0]>, note?: string): boolean => {
     if (currentUser.role !== 'institution_admin') return false;
     const nextBatches: Batch[] = (institution.batches || []).map((b) => ({
       ...b,
       fees: fees[b.id]?.trim() || undefined,
-      // "twenty" must stay empty — not become NaN (serialised as null, which
-      // breaks every seat count) and not silently become a 1-seat batch.
-      totalSeats: parseSeatCount(seats[b.id]),
+      totalSeats: seats[b.id]?.trim() ? Math.max(1, Math.round(Number(seats[b.id]))) : undefined,
     }));
     updateInstitution({
+      banner: banner.trim() || undefined,
+      mapLink: mapLink.trim() || undefined,
       about: about.trim(),
       facilities: toArray(facilities),
       results: toArray(results),
@@ -83,12 +134,8 @@ const InstitutionPublicProfile: React.FC = () => {
       batches: nextBatches,
       ...overrides,
     });
-    if (note) {
-      setMsg({ ok: true, text: note });
-      // One timer: a second save must not be cleared by the first one's timeout.
-      if (msgTimer.current) window.clearTimeout(msgTimer.current);
-      msgTimer.current = window.setTimeout(() => setMsg(null), 4000) as unknown as number;
-    }
+    if (note) setMsg({ ok: true, text: note });
+    setTimeout(() => setMsg(null), 4000);
     return true;
   };
 
@@ -112,13 +159,12 @@ const InstitutionPublicProfile: React.FC = () => {
   const submitForReview = () => {
     if (missing.length) {
       setMsg({ ok: false, text: `Pehle ye bharo: ${missing.join(', ')}` });
-      if (msgTimer.current) window.clearTimeout(msgTimer.current);
-      msgTimer.current = window.setTimeout(() => setMsg(null), 5000) as unknown as number;
+      setTimeout(() => setMsg(null), 5000);
       return;
     }
     save(
       { listingStatus: 'pending', listingSubmittedAt: new Date().toISOString(), listingNote: undefined },
-      'Request bhej di gayi — platform admin ke review ke baad VERIFIED badge mil jayega. Listing listing live hai.',
+      'Request bhej di gayi — platform admin ke review ke baad VERIFIED badge mil jayega.',
     );
   };
 
@@ -126,252 +172,350 @@ const InstitutionPublicProfile: React.FC = () => {
     save({ listingStatus: next }, noteText);
   };
 
-  const statusChip =
-    status === 'listed' ? (
-      <span className="badge badge-info">
-        <Globe size={13} aria-hidden="true" /> LISTED — directory me dikhega (verified badge baad me)
-      </span>
-    ) : status === 'approved' ? (
-      <span className="badge badge-good">
-        <ShieldCheck size={13} aria-hidden="true" /> LIVE — search me visible + VERIFIED badge
-      </span>
-    ) : status === 'pending' ? (
-      <span className="badge badge-warn">
-        <Clock3 size={13} aria-hidden="true" /> Review me hai — platform admin dekh raha hai
-      </span>
-    ) : status === 'rejected' ? (
-      <span className="badge badge-bad">
-        <XCircle size={13} aria-hidden="true" /> Reject hui{institution.listingNote ? `: ${institution.listingNote}` : ''}
-      </span>
-    ) : (
-      <span className="badge badge-soft">
-        <ToggleLeft size={13} aria-hidden="true" /> Private — sirf aap dekh sakte hain
-      </span>
-    );
-
-  const autoFacts: Array<[string, string]> = [
-    ['Naam', institution.name || '—'],
-    ['Type', institution.type || '—'],
-    ['School-Connect ID', institution.schoolConnectId || '—'],
-    ['City', institution.city || '—'],
-    ['Phone/WhatsApp', institution.contactPhone || '—'],
-    ['Contact email', institution.contactEmail || '—'],
-    ['Established', institution.establishedYear ? String(institution.establishedYear) : '—'],
-    ['Batches', `${(institution.batches || []).length} (timing ke saath)`],
-    ['Faculty showcase', `${facultyCount} teacher(s)`],
-    ['Enrolled students', `${(institution.enrolledStudents || []).length}`],
-  ];
-
   const readOnly = currentUser.role !== 'institution_admin';
 
+  const autoFacts = [
+    { label: 'Enrolled students', value: String((institution.enrolledStudents || []).length) },
+    { label: 'Faculty', value: `${facultyCount} teacher(s)` },
+    { label: 'Batches', value: `${(institution.batches || []).length}` },
+    { label: 'Established', value: institution.establishedYear ? String(institution.establishedYear) : '—' },
+  ];
+
   return (
-    <div className="inst-stack">
+    <div className="ipp-root">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Public profile"
         sub="What a parent sees when they find your campus in the directory."
-        actions={statusChip}
       />
 
       {readOnly ? (
-        <div className="notice notice-warn" role="status">
+        <div className="ipp-notice ipp-notice--warn" role="status">
           Sirf institute admin listing badal sakta hai — ye page aapke liye read-only hai.
         </div>
       ) : null}
 
-      <Panel
-        title="Public listing"
-        id="inst-public-listing-title"
-        sub="Private → listed → verified. ON karne par aapka page student directory me sabko dikhega."
-        tools={<Globe size={16} aria-hidden="true" />}
-      >
-        <p className="panel-sub" style={{ marginTop: 0 }}>
-          ON karne par aapka page student directory (<span className="font-mono">?view=institutes</span>) me sabko
-          dikhega — naam, city, batches, timings aur aapke dwara bhari jankari. OFF par sirf aap dekh sakte hain.
-        </p>
-
-        {missing.length > 0 ? (
-          <p className="form-note is-bad" role="status" style={{ display: 'flex', alignItems: 'flex-start', gap: 6 }}>
-            <AlertCircle size={14} aria-hidden="true" style={{ flex: 'none', marginTop: 2 }} />
-            <span>Mandatory bache hue: {missing.join(', ')}</span>
-          </p>
+      {/* HERO — banner/logo + identity + status */}
+      <header className="ipp-hero">
+        {banner ? (
+          <img src={banner} alt="Institute banner" className="ipp-banner" />
         ) : null}
-
-        <div className="inst-toolbar" style={{ marginTop: 12 }}>
-          {/* THREE LEVELS: private → listed → verified. */}
-          {(status === 'off' || status === 'rejected') && (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => setStatus('listed', 'Directory me live ho gaye — ab students aapko search kar sakte hain.')}
-              disabled={busy || readOnly}
-            >
-              <Globe size={15} aria-hidden="true" />
-              <span>Directory me list karo</span>
-            </button>
-          )}
-          {status !== 'approved' && status !== 'pending' && (
-            <button type="button" className="btn btn-outline-secondary" onClick={submitForReview} disabled={busy || readOnly}>
-              <Send size={15} aria-hidden="true" />
-              <span>Verified badge ke liye bhejein</span>
-            </button>
-          )}
-          {status === 'pending' && (
-            <button
-              type="button"
-              className="btn btn-outline-secondary"
-              disabled={readOnly}
-              onClick={() => setStatus('listed', 'Verification request wapas li gayi — listing live hai, badge nahi.')}
-            >
-              Request wapas lo
-            </button>
-          )}
-          {(status === 'listed' || status === 'approved') && (
-            <button
-              type="button"
-              className="btn btn-outline-danger"
-              disabled={readOnly}
-              onClick={() => save({ listingStatus: 'off' }, 'Listing OFF kar di gayi — ab directory me nahi dikhegi.')}
-            >
-              <ToggleRight size={15} aria-hidden="true" />
-              <span>Listing OFF karein</span>
-            </button>
-          )}
-          {(status === 'approved' || status === 'rejected') && (
-            <span className="panel-sub" style={{ margin: 0, alignSelf: 'center' }}>
-              Approved listing turant OFF ho sakti hai; dobara ON ke liye phir review bhejein.
-            </span>
+        <div className="ipp-logo">
+          {institution.logo ? (
+            <img src={institution.logo} alt="Institute logo" />
+          ) : (
+            <Globe size={24} aria-hidden="true" />
           )}
         </div>
+        <div className="ipp-identity">
+          <div className="ipp-eyebrow">
+            <Globe size={13} aria-hidden="true" />
+            <span>INSTITUTE PROFILE</span>
+          </div>
+          <h1>{institution.name || 'Your institute'}</h1>
+          <div className="ipp-meta">
+            <span>{institution.type || '—'}</span>
+            <span>{institution.city || '—'}</span>
+          </div>
+        </div>
+        <div className={`ipp-status ${STATUS_CLASS[status] || STATUS_CLASS.off}`}>
+          {STATUS_LABEL[status] || STATUS_LABEL.off}
+        </div>
+      </header>
 
-        {msg ? (
-          <p className={`form-note ${msg.ok ? 'is-good' : 'is-bad'}`} role="status">
-            {msg.ok ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertCircle size={14} aria-hidden="true" />}
-            <span>{msg.text}</span>
+      {/* MISSING FIELDS NOTICE */}
+      {missing.length > 0 && (
+        <div className="ipp-missing">
+          <AlertCircle size={14} aria-hidden="true" className="ipp-missing-icon" />
+          <span className="ipp-missing-text">
+            Mandatory bache hue: {missing.join(', ')}
+          </span>
+        </div>
+      )}
+
+      {/* STATS CARDS */}
+      <div className="ipp-stats">
+        {autoFacts.map((fact) => (
+          <div key={fact.label} className="ipp-stat">
+            <span className="ipp-stat-label">{fact.label}</span>
+            <span className="ipp-stat-value">{fact.value}</span>
+          </div>
+        ))}
+      </div>
+
+      {/* LISTING CONTROLS */}
+      <section className="ipp-section-card ipp-section">
+        <div className="ipp-section-head">
+          <div className="ipp-section-title">
+            <span>Public listing</span>
+            <span>Private &rarr; listed &rarr; verified</span>
+          </div>
+          <Globe size={16} aria-hidden="true" />
+        </div>
+        <div className="ipp-section-body">
+          <p className="ipp-section-sub">
+            ON karne par aapka page student directory (<span className="font-mono">?view=institutes</span>) me sabko
+            dikhega — naam, city, batches, timings aur aapke dwara bhari jankari. OFF par sirf aap dekh sakte hain.
           </p>
-        ) : null}
-      </Panel>
 
-      <div className="inst-split" style={{ alignItems: 'start' }}>
-        <Panel
-          title="Auto-filled — ye system me PEHLE SE hai"
-          id="inst-public-auto-title"
-          sub="Account, batches, enrollments aur faculty showcase se aata hai. Edit karne ke liye apne tabs use karein."
-        >
-          <dl className="inst-fact-list">
-            {autoFacts.map(([k, v]) => (
-              <div key={k}>
-                <dt>{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Panel>
-
-        <Panel
-          title="Aapki taraf se — bas ye bharna hai (ek baar)"
-          id="inst-public-draft-title"
-          sub="Save dabate hi draft profile ban jaati hai; directory me sirf approval ke baad."
-        >
-          <div className="inst-stack" style={{ gap: 12 }}>
-            <div>
-              <label className="form-label" htmlFor="inst-public-about">
-                About (2–3 line)
-              </label>
-              <textarea
-                id="inst-public-about"
-                className="form-control"
-                value={about}
-                onChange={(e) => setAbout(e.target.value)}
-                rows={3}
-                maxLength={800}
-                placeholder="Jaise: Chhote batch size, roz doubt session, monthly CBT test…"
+          <div className="ipp-listing-toolbar">
+            {(status === 'off' || status === 'rejected') && (
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--primary"
+                onClick={() => setStatus('listed', 'Directory me live ho gaye — ab students aapko search kar sakte hain.')}
                 disabled={readOnly}
-              />
-            </div>
+              >
+                <Globe size={15} aria-hidden="true" />
+                <span>Directory me list karo</span>
+              </button>
+            )}
+            {status !== 'approved' && status !== 'pending' && (
+              <button type="button" className="ipp-btn ipp-btn--outline" onClick={submitForReview} disabled={readOnly}>
+                <Send size={15} aria-hidden="true" />
+                <span>Verified badge ke liye bhejein</span>
+              </button>
+            )}
+            {status === 'pending' && (
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--outline"
+                disabled={readOnly}
+                onClick={() => setStatus('listed', 'Verification request wapas li gayi — listing live hai, badge nahi.')}
+              >
+                Request wapas lo
+              </button>
+            )}
+            {(status === 'listed' || status === 'approved') && (
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--danger"
+                disabled={readOnly}
+                onClick={() => save({ listingStatus: 'off' }, 'Listing OFF kar di gayi — ab directory me nahi dikhegi.')}
+              >
+                <ToggleRight size={15} aria-hidden="true" />
+                <span>Listing OFF karein</span>
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
 
-            <div className="inst-grid-2">
+      {msg && (
+        <div
+          className={`ipp-msg ${msg.ok ? 'ipp-msg--ok' : 'ipp-msg--bad'}`}
+          role="status"
+        >
+          {msg.ok ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertCircle size={14} aria-hidden="true" />}
+          <span>{msg.text}</span>
+        </div>
+      )}
+
+      <div className="ipp-split" style={{ alignItems: 'start' }}>
+        {/* LEFT COLUMN — About + Contact + Banner */}
+        <div className="ipp-stack" style={{ gap: 16 }}>
+          {/* About */}
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
+                <span>About</span>
+                <span>2–3 line description</span>
+              </div>
+            </div>
+            <div className="ipp-section-body">
               <div>
-                <label className="form-label" htmlFor="inst-public-facilities">
-                  Facilities (comma se alag)
+                <label className="ipp-form-label" htmlFor="ipp-about">
+                  About (2–3 line)
+                </label>
+                <textarea
+                  id="ipp-about"
+                  className="ipp-form-control ipp-textarea"
+                  value={about}
+                  onChange={(e) => setAbout(e.target.value)}
+                  rows={3}
+                  maxLength={800}
+                  placeholder="Jaise: Chhote batch size, roz doubt session, monthly CBT test…"
+                  disabled={readOnly}
+                />
+              </div>
+              {about && <p className="ipp-about" style={{ marginTop: 10 }}>{about}</p>}
+            </div>
+          </section>
+
+          {/* Contact & Location */}
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
+                <span>Contact & location</span>
+                <span>Parents ko jagah dikhne ke liye</span>
+              </div>
+            </div>
+            <div className="ipp-section-body">
+              <div className="ipp-detail-row">
+                <MapPin size={16} aria-hidden="true" className="ipp-detail-icon" />
+                <div className="ipp-detail-content">
+                  <span className="ipp-detail-label">Full address</span>
+                  <input
+                    id="ipp-address"
+                    className="ipp-form-control"
+                    value={fullAddress}
+                    onChange={(e) => setFullAddress(e.target.value)}
+                    placeholder="Talwandi, Kota, Rajasthan — 324005"
+                    disabled={readOnly}
+                  />
+                </div>
+              </div>
+              <div className="ipp-detail-row">
+                <Phone size={16} aria-hidden="true" className="ipp-detail-icon" />
+                <div className="ipp-detail-content">
+                  <span className="ipp-detail-label">Phone/WhatsApp</span>
+                  <span className="ipp-detail-value">{institution.contactPhone || '—'}</span>
+                </div>
+              </div>
+              <div className="ipp-detail-row">
+                <Globe size={16} aria-hidden="true" className="ipp-detail-icon" />
+                <div className="ipp-detail-content">
+                  <span className="ipp-detail-label">Google Maps link</span>
+                  <input
+                    id="ipp-maplink"
+                    className="ipp-form-control"
+                    value={mapLink}
+                    onChange={(e) => setMapLink(e.target.value)}
+                    placeholder="https://maps.google.com/... (Google Maps link copy-paste karein)"
+                    disabled={readOnly}
+                  />
+                  {mapLink && !mapLink.startsWith('http') && (
+                    <p style={{ fontSize: '11px', color: 'var(--rg-bad)', marginTop: 4 }}>
+                      Sahi link daalein (https:// se shuru hone wala).
+                    </p>
+                  )}
+                  {mapLink && mapLink.startsWith('http') && (
+                    <a href={mapLink} target="_blank" rel="noopener noreferrer" className="ipp-detail-link">
+                      Open in Google Maps ↗
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Banner upload */}
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
+                <span>Institute banner</span>
+                <span>Ek image — profile ke top pe dikhega</span>
+              </div>
+            </div>
+            <div className="ipp-section-body">
+              <div>
+                <label className="ipp-form-label" htmlFor="ipp-banner">
+                  Institute banner (ek image)
+                </label>
+                {banner ? (
+                  <img src={banner} alt="Institute banner preview" className="ipp-banner-preview" />
+                ) : null}
+                <input
+                  id="ipp-banner"
+                  type="file"
+                  accept="image/*"
+                  onChange={(e) => handleBannerUpload(e.target.files?.[0])}
+                  disabled={readOnly || uploadBusy === 'banner'}
+                  className="ipp-file-input"
+                />
+                {uploadBusy === 'banner' && (
+                  <p style={{ fontSize: '11px', color: 'var(--rg-muted)', marginTop: 6 }}>
+                    Banner upload ho raha hai…
+                  </p>
+                )}
+                {bannerMsg && (
+                  <p
+                    style={{ fontSize: '11px', marginTop: 6 }}
+                    className={`ipp-form-note ${bannerMsg.ok ? 'ipp-form-note--ok' : 'ipp-form-note--bad'}`}
+                  >
+                    {bannerMsg.text}
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* RIGHT COLUMN — Facilities, Results, Batches, Save */}
+        <div className="ipp-stack" style={{ gap: 16 }}>
+          {/* Facilities & Results */}
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
+                <span>Facilities & results</span>
+                <span>Comma se alag likhein</span>
+              </div>
+            </div>
+            <div className="ipp-section-body">
+              <div>
+                <label className="ipp-form-label" htmlFor="ipp-facilities">
+                  Facilities
                 </label>
                 <input
-                  id="inst-public-facilities"
-                  className="form-control"
+                  id="ipp-facilities"
+                  className="ipp-form-control"
                   value={facilities}
                   onChange={(e) => setFacilities(e.target.value)}
                   placeholder="Library, Doubt counter, Transport"
                   disabled={readOnly}
                 />
               </div>
-              <div>
-                <label className="form-label" htmlFor="inst-public-results">
-                  Results / achievements (comma se alag)
+              <div style={{ marginTop: 14 }}>
+                <label className="ipp-form-label" htmlFor="ipp-results">
+                  Results / achievements
                 </label>
                 <input
-                  id="inst-public-results"
-                  className="form-control"
+                  id="ipp-results"
+                  className="ipp-form-control"
                   value={results}
                   onChange={(e) => setResults(e.target.value)}
                   placeholder="JEE Adv 2025: 3 IIT, 41 students 99%ile+"
                   disabled={readOnly}
                 />
               </div>
-              <div>
-                <label className="form-label" htmlFor="inst-public-district">
-                  District *
-                </label>
-                <input
-                  id="inst-public-district"
-                  className="form-control"
-                  value={district}
-                  onChange={(e) => setDistrict(e.target.value)}
-                  placeholder="jaise Kota"
-                  disabled={readOnly}
-                />
-              </div>
-              <div>
-                <label className="form-label" htmlFor="inst-public-state">
-                  State *
-                </label>
-                <input
-                  id="inst-public-state"
-                  className="form-control"
-                  value={stateName}
-                  onChange={(e) => setStateName(e.target.value)}
-                  placeholder="jaise Rajasthan"
-                  disabled={readOnly}
-                />
-              </div>
+              {facilities && (
+                <div className="ipp-chip-row" style={{ marginTop: 10 }}>
+                  {toArray(facilities).map((f) => (
+                    <span key={f} className="ipp-chip">
+                      {f}
+                    </span>
+                  ))}
+                </div>
+              )}
+              {results && (
+                <div className="ipp-chip-row" style={{ marginTop: 10 }}>
+                  {toArray(results).map((r) => (
+                    <span key={r} className="ipp-chip">
+                      {r}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
+          </section>
 
-            <div>
-              <label className="form-label" htmlFor="inst-public-address">
-                Full address * (parents ko jagah dikhne ke liye)
-              </label>
-              <input
-                id="inst-public-address"
-                className="form-control"
-                value={fullAddress}
-                onChange={(e) => setFullAddress(e.target.value)}
-                placeholder="Talwandi, Kota, Rajasthan — 324005"
-                disabled={readOnly}
-              />
-            </div>
-
-            <div>
-              <p className="form-label" style={{ marginBottom: 6 }}>
-                Har batch ka fees + total seats (optional, par bharne par profile strong dikhti hai)
-              </p>
-              {(institution.batches || []).length === 0 ? (
-                <p className="form-note is-bad">Pehle Active Batches tab se kam se kam ek batch banayein.</p>
-              ) : (
-                <div className="table-scroll">
-                  <table className="table-data table-compact">
+          {/* Batches */}
+          {(institution.batches || []).length > 0 && (
+            <section className="ipp-section-card ipp-section">
+              <div className="ipp-section-head">
+                <div className="ipp-section-title">
+                  <span>Batches</span>
+                  <span>Fees + total seats</span>
+                </div>
+              </div>
+              <div className="ipp-section-body">
+                <div className="ipp-table-scroll">
+                  <table className="ipp-batch-table">
                     <caption className="visually-hidden">Har batch ka fees aur total seats</caption>
                     <thead>
                       <tr>
                         <th scope="col">Batch</th>
+                        <th scope="col">Schedule</th>
                         <th scope="col">Fees</th>
                         <th scope="col">Total seats</th>
                       </tr>
@@ -380,8 +524,8 @@ const InstitutionPublicProfile: React.FC = () => {
                       {(institution.batches || []).map((b) => (
                         <tr key={b.id}>
                           <td>
-                            <span className="person-name">{b.name}</span>
-                            <span className="person-meta">{b.schedule}</span>
+                            <span className="ipp-batch-name">{b.name}</span>
+                            <span className="ipp-batch-meta">{b.schedule}</span>
                           </td>
                           <td>
                             <input
@@ -390,7 +534,7 @@ const InstitutionPublicProfile: React.FC = () => {
                               placeholder="₹4500/mo"
                               maxLength={24}
                               aria-label={`Fees for ${b.name}`}
-                              className="form-control form-control-sm"
+                              className="ipp-form-control"
                               disabled={readOnly}
                             />
                           </td>
@@ -402,7 +546,7 @@ const InstitutionPublicProfile: React.FC = () => {
                               inputMode="numeric"
                               maxLength={4}
                               aria-label={`Total seats for ${b.name}`}
-                              className="form-control form-control-sm"
+                              className="ipp-form-control"
                               disabled={readOnly}
                             />
                           </td>
@@ -411,23 +555,23 @@ const InstitutionPublicProfile: React.FC = () => {
                     </tbody>
                   </table>
                 </div>
-              )}
-            </div>
-
-            {!readOnly ? (
-              <div>
-                <button
-                  type="button"
-                  className="btn btn-primary"
-                  onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}
-                >
-                  <Save size={15} aria-hidden="true" />
-                  <span>Save draft</span>
-                </button>
               </div>
-            ) : null}
-          </div>
-        </Panel>
+            </section>
+          )}
+
+          {readOnly ? null : (
+            <div>
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--primary"
+                onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}
+              >
+                <Save size={15} aria-hidden="true" />
+                <span>Save draft</span>
+              </button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

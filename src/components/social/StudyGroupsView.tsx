@@ -238,7 +238,7 @@ export const StudyGroupsView: React.FC = () => {
                   <div className="flex items-center gap-1.5 flex-wrap">
                     {g.members.slice(0, 8).map((m) => (
                       <span key={m.id} title={m.name} className="w-7 h-7 rounded-full overflow-hidden bg-slate-700 border border-slate-600 flex items-center justify-center text-xs font-black text-white">
-                        {m.avatar ? <img src={m.avatar} alt={m.name} className="w-full h-full object-cover" /> : m.name.slice(0, 1).toUpperCase()}
+                        {m.avatar ? <img src={m.avatar} alt={m.name} className="w-full h-full object-contain" /> : m.name.slice(0, 1).toUpperCase()}
                       </span>
                     ))}
                     {g.members.length > 8 && <span className="text-xs text-slate-400 font-semibold">+{g.members.length - 8}</span>}

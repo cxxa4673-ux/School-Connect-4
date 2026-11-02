@@ -1,8 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { formatAppDate } from '../../lib/appDate';
-import { Check, Clock3, RefreshCw, ShieldCheck, UserRound, X } from 'lucide-react';
+import { CalendarDays, Check, Clock3, Mail, MapPin, RefreshCw, ShieldCheck, UserRound, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { InstitutionLinkRequest } from '../../types';
+import { isDemoUser } from '../../lib/userScope';
+import { formatAppDate } from '../../lib/appDate';
+import { Button } from '../ui/Button';
 import { EmptyState, InstitutionPageHead, Panel, RosterAvatar } from './InstitutionUi';
 
 /**
@@ -25,6 +27,14 @@ import { EmptyState, InstitutionPageHead, Panel, RosterAvatar } from './Institut
  *   • approving with no batch chosen leaves the student on the roster
  *     unassigned rather than inventing a batch.
  */
+/**
+ * A request stamp in the app's own timezone. `new Date(...).toLocaleDateString`
+ * rendered "Invalid Date" for an unparseable value and used the *browser's* zone
+ * for a real one, so the same request read differently on two devices.
+ */
+const formatRequestDate = (value?: string): string =>
+  value ? formatAppDate(value, '') : '';
+
 const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const {
     institution,
@@ -33,9 +43,11 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
     rejectStudentJoinRequest,
     withdrawInstitutionInvite,
     refreshInstitutionLinks,
+    setCurrentView,
   } = useApp();
 
   const canDecide = currentUser.role === 'institution_admin';
+  const demo = isDemoUser(currentUser);
   const [selected, setSelected] = useState<InstitutionLinkRequest | null>(null);
   const [batch, setBatch] = useState('');
   const [busy, setBusy] = useState(false);
@@ -53,11 +65,24 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
   /** Batches that fit the request, offered first in the approval picker. */
   const matching = useMemo(() => {
     if (!selected) return [];
-    return (institution.batches || []).filter(
-      (row) =>
-        (selected.studentTargetExam && row.targetExam === selected.studentTargetExam) ||
-        (selected.studentClass && row.standardClass === selected.studentClass),
-    );
+    const wantedClass = String(selected.studentClass || '').trim().toLowerCase();
+    const normalizeExam = (value: string) => value
+      .trim()
+      .toLowerCase()
+      .replace(/\bjee\s+(?:main|advanced)\b/g, 'jee')
+      .replace(/\bneet\s+ug\b/g, 'neet')
+      .replace(/\s+/g, ' ');
+    const wantedExam = normalizeExam(String(selected.studentTargetExam || ''));
+    if (!wantedClass && !wantedExam) return [];
+    return (institution.batches || []).filter((row) => {
+      const classMatches = !wantedClass || String(row.standardClass || '').trim().toLowerCase() === wantedClass;
+      // Batch labels may combine boards and entrance exams, e.g. "CBSE · JEE",
+      // while a student profile says "JEE Main". Compare normalized targets
+      // independently so the exam suggestion still finds the right section.
+      const batchExams = String(row.targetExam || '').split(/[·,/|&+]/).map(normalizeExam).filter(Boolean);
+      const examMatches = !wantedExam || batchExams.includes(wantedExam);
+      return classMatches && examMatches;
+    });
   }, [institution.batches, selected]);
 
   // Escape closes the preview, the way a modal should.
@@ -164,7 +189,7 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
           ) : (
             <ul className="inst-stack" style={{ gap: 10 }}>
               {requests.map((request) => (
-                <li key={request.id} className="inst-request-row">
+                <li key={request.id} className="inst-request-row inst-join-request-row">
                   <RosterAvatar name={request.studentName || 'Student'} src={request.studentAvatar} />
                   <div className="inst-request-who">
                     <span className="person-name">{request.studentName || 'Student'}</span>
@@ -173,13 +198,20 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
                         .filter(Boolean)
                         .join(' · ') || 'No class or exam shared'}
                     </span>
+                    {request.studentCity || request.requestedAt ? (
+                      <span className="person-meta">
+                        {[request.studentCity, formatRequestDate(request.requestedAt) ? `Requested ${formatRequestDate(request.requestedAt)}` : '']
+                          .filter(Boolean)
+                          .join(' · ')}
+                      </span>
+                    ) : null}
                     {request.studentNote ? (
                       <span className="inst-request-note">&ldquo;{request.studentNote}&rdquo;</span>
                     ) : null}
                   </div>
                   <button
                     type="button"
-                    className="btn btn-sm btn-outline-secondary"
+                    className="btn btn-sm btn-outline-secondary inst-join-view-button"
                     onClick={() => {
                       setSelected(request);
                       setBatch('');
@@ -204,7 +236,22 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
               <EmptyState
                 icon={Clock3}
                 title="No invitations pending"
-                text="Enrol a student from the roster and the invite appears here until they accept it."
+                text={
+                  demo
+                    ? "This demo has no outgoing invitations. Its sample roster entries aren't login accounts that can accept one; on a live school account, invites to registered students appear here until accepted."
+                    : "A blank list is normal until the office sends an invite. Choose a registered student's School-Connect ID from Students; the invite stays here until they accept it."
+                }
+                action={
+                  canDecide ? (
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() => setCurrentView('institution-students')}
+                    >
+                      Open Students
+                    </Button>
+                  ) : null
+                }
               />
             ) : (
               <ul className="inst-stack" style={{ gap: 10 }}>
@@ -243,16 +290,25 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
           </Panel>
 
           {embedded ? null : (
-          <Panel title="What the student shares" id="inst-join-privacy-title">
-            <ul className="inst-stack" style={{ gap: 8 }}>
-              <li className="person-meta">Name, School-Connect ID, class and target exam</li>
-              <li className="person-meta">City, member-since date and a masked email</li>
-              <li className="person-meta">Their own note, if they wrote one</li>
-              <li className="person-meta inst-muted-strong">
-                Phone, scores, chats and syllabus stay private until approval.
-              </li>
-            </ul>
-          </Panel>
+            <Panel title="How approval works" id="inst-join-privacy-title">
+              <ol className="inst-join-steps">
+                <li>
+                  <span className="inst-join-step-number">1</span>
+                  <span><strong>Review fit</strong><small>Check the student's class, target exam, city and note.</small></span>
+                </li>
+                <li>
+                  <span className="inst-join-step-number">2</span>
+                  <span><strong>Choose a batch</strong><small>Optional now; no batch keeps the student unassigned.</small></span>
+                </li>
+                <li>
+                  <span className="inst-join-step-number">3</span>
+                  <span><strong>Approve or reject</strong><small>Approval links the account and adds them to the roster.</small></span>
+                </li>
+              </ol>
+              <p className="inst-join-privacy-note">
+                Phone, marks, chats and syllabus remain private until approval.
+              </p>
+            </Panel>
           )}
         </div>
       </div>
@@ -262,24 +318,39 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
       ) : null}
       {selected ? (
         <div
-          className="modal fade show"
+          className="modal fade show inst-join-preview-modal"
           style={{ display: 'block' }}
           role="dialog"
           aria-modal="true"
           aria-label="Student profile preview"
         >
-          <div className="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+          <div className="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable inst-join-preview-dialog">
             <div className="modal-content">
-              <div className="modal-header">
-                <div>
-                  <p className="eyebrow">{selected.studentSchoolConnectId || 'Join request'}</p>
+              <div className="modal-header inst-join-preview-header">
+                <RosterAvatar name={selected.studentName || 'Student'} src={selected.studentAvatar} size={82} />
+                <div className="inst-join-preview-heading">
+                  <p className="eyebrow">Student join request · {selected.studentSchoolConnectId || 'ID not shared'}</p>
                   <h2 className="modal-title" id="inst-join-preview-title">
                     {selected.studentName || 'Student'}
                   </h2>
-                  <p className="panel-sub">
-                    {[selected.studentClass, selected.studentTargetExam].filter(Boolean).join(' · ') ||
-                      'No class or exam shared'}
-                  </p>
+                  <div className="inst-chip-row">
+                    {[selected.studentClass, selected.studentTargetExam]
+                      .filter(Boolean)
+                      .map((value) => (
+                        <span key={String(value)} className="inst-tag-soft">
+                          {value}
+                        </span>
+                      ))}
+                  </div>
+                </div>
+                <div className="inst-join-preview-status">
+                  <span className="status status-warning">Waiting for decision</span>
+                  {formatRequestDate(selected.requestedAt) ? (
+                    <span className="person-meta">
+                      <CalendarDays size={14} aria-hidden="true" />
+                      Requested {formatRequestDate(selected.requestedAt)}
+                    </span>
+                  ) : null}
                 </div>
                 <button
                   type="button"
@@ -291,81 +362,122 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
                 </button>
               </div>
 
-              <div className="modal-body">
-                <div className="inst-stack" style={{ gap: 14 }}>
-                  <div className="inst-chip-row">
-                    {[selected.studentClass, selected.studentTargetExam, selected.studentAttemptStatus, selected.studentAttemptYear]
-                      .filter(Boolean)
-                      .map((value) => (
-                        <span key={String(value)} className="inst-tag-soft">
-                          {value}
-                        </span>
-                      ))}
+              <div className="modal-body inst-join-preview-body">
+                <div className="inst-join-preview-layout">
+                  <div className="inst-stack">
+                    <Panel title="Student details" id="inst-join-student-details-title">
+                      <dl className="inst-join-facts">
+                        <div>
+                          <dt>Class</dt>
+                          <dd>{selected.studentClass || 'Not shared'}</dd>
+                        </div>
+                        <div>
+                          <dt>Target exam</dt>
+                          <dd>{selected.studentTargetExam || 'Not shared'}</dd>
+                        </div>
+                        <div>
+                          <dt><MapPin size={14} aria-hidden="true" />City</dt>
+                          <dd>{selected.studentCity || 'Not shared'}</dd>
+                        </div>
+                        <div>
+                          <dt><CalendarDays size={14} aria-hidden="true" />Member since</dt>
+                          <dd>{formatRequestDate(selected.studentMemberSince) || 'Not shared'}</dd>
+                        </div>
+                        <div>
+                          <dt><Mail size={14} aria-hidden="true" />Email</dt>
+                          <dd>{selected.studentMaskedEmail || 'Not shared'}</dd>
+                        </div>
+                        {selected.studentAttemptStatus ? (
+                          <div>
+                            <dt>Preparation</dt>
+                            <dd>{selected.studentAttemptStatus}</dd>
+                          </div>
+                        ) : null}
+                        {selected.studentAttemptYear ? (
+                          <div>
+                            <dt>Target year</dt>
+                            <dd>{selected.studentAttemptYear}</dd>
+                          </div>
+                        ) : null}
+                      </dl>
+                    </Panel>
+
+                    {selected.studentNote ? (
+                      <Panel title="Message to the school" id="inst-join-student-note-title">
+                        <blockquote className="inst-quote">&ldquo;{selected.studentNote}&rdquo;</blockquote>
+                      </Panel>
+                    ) : null}
                   </div>
 
-                  <dl className="inst-fact-list">
-                    {selected.studentCity ? (
-                      <div>
-                        <dt>City</dt>
-                        <dd>{selected.studentCity}</dd>
-                      </div>
-                    ) : null}
-                    {selected.studentMemberSince ? (
-                      <div>
-                        <dt>Member since</dt>
-                        <dd>{formatAppDate(selected.studentMemberSince)}</dd>
-                      </div>
-                    ) : null}
-                    {selected.studentMaskedEmail ? (
-                      <div>
-                        <dt>Email</dt>
-                        <dd>{selected.studentMaskedEmail}</dd>
-                      </div>
-                    ) : null}
-                    <div>
-                      <dt>Fit</dt>
-                      <dd>
-                        {matching.length
-                          ? `Matching batch${matching.length === 1 ? '' : 'es'}: ${matching
-                              .map((row) => row.name)
-                              .join(', ')}`
-                          : 'No matching batch yet'}
-                      </dd>
-                    </div>
-                  </dl>
-
-                  {selected.studentNote ? (
-                    <blockquote className="inst-quote">&ldquo;{selected.studentNote}&rdquo;</blockquote>
-                  ) : null}
-
-                  <p className="panel-sub" style={{ margin: 0 }}>
-                    Scores, chats and syllabus are private before approval.
-                  </p>
-
-                  <div>
-                    <label className="form-label" htmlFor="inst-join-batch">
-                      Assign batch on approval
-                    </label>
-                    <select
-                      id="inst-join-batch"
-                      className="form-select"
-                      aria-label="Assign batch on approval"
-                      value={batch}
-                      onChange={(event) => setBatch(event.target.value)}
-                      disabled={busy}
+                  <div className="inst-stack">
+                    <Panel
+                      title={matching.length ? `Suggested batches · ${matching.length}` : 'Batch assignment'}
+                      id="inst-join-batch-match-title"
                     >
-                      <option value="">No batch yet</option>
-                      {(institution.batches || []).map((row) => (
-                        <option key={String(row.id)} value={String(row.id)}>
-                          {row.name}
-                        </option>
-                      ))}
-                    </select>
+                      {matching.length ? (
+                        <div className="inst-join-match-list">
+                          {matching.map((row) => (
+                            <div key={String(row.id)} className="inst-join-match-row">
+                              <span>
+                                <strong>{row.name}</strong>
+                                <small>{[row.standardClass, row.targetExam].filter(Boolean).join(' · ')}</small>
+                              </span>
+                              <span className="badge badge-good">{row.studentCount || 0}{row.totalSeats ? ` / ${row.totalSeats}` : ''} students</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : (
+                        <p className="inst-join-no-match">
+                          No exact batch match from the details shared. You can still choose another batch, or approve
+                          without assigning one.
+                        </p>
+                      )}
+
+                      <div className="inst-join-batch-picker">
+                        <label className="form-label" htmlFor="inst-join-batch">
+                          Assign a batch on approval <span className="person-meta">(optional)</span>
+                        </label>
+                        <select
+                          id="inst-join-batch"
+                          className="form-select"
+                          aria-label="Assign batch on approval"
+                          value={batch}
+                          onChange={(event) => setBatch(event.target.value)}
+                          disabled={busy}
+                        >
+                          <option value="">No batch — keep unassigned</option>
+                          {[
+                            ...matching,
+                            ...(institution.batches || []).filter(
+                              (row) => !matching.some((match) => String(match.id) === String(row.id)),
+                            ),
+                          ].map((row) => (
+                            <option key={String(row.id)} value={String(row.id)}>
+                              {[row.name, row.standardClass, row.targetExam].filter(Boolean).join(' · ')}
+                            </option>
+                          ))}
+                        </select>
+                        <small className="person-meta">
+                          The student joins the campus roster only after approval.
+                        </small>
+                      </div>
+                    </Panel>
+
+                    <Panel title="Privacy before approval" id="inst-join-student-privacy-title">
+                      <p className="inst-join-privacy-copy">
+                        This preview contains only details the student chose to share. Their phone, marks, chats and
+                        syllabus stay private until the request is approved.
+                      </p>
+                      <div className="inst-join-privacy-lock">
+                        <ShieldCheck size={17} aria-hidden="true" />
+                        <span>Approval links the student account and adds one roster entry.</span>
+                      </div>
+                    </Panel>
                   </div>
                 </div>
               </div>
 
-              <div className="modal-footer">
+              <div className="modal-footer inst-join-preview-footer">
                 <button
                   type="button"
                   className="btn btn-outline-secondary"
@@ -374,13 +486,18 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
                 >
                   Close
                 </button>
-                <button type="button" className="btn btn-outline-danger" onClick={() => void reject()} disabled={busy}>
+                <button
+                  type="button"
+                  className="btn btn-outline-danger"
+                  onClick={() => void reject()}
+                  disabled={busy}
+                >
                   <X size={15} aria-hidden="true" />
-                  <span>Reject</span>
+                  <span>Reject request</span>
                 </button>
                 <button type="button" className="btn btn-primary" onClick={() => void approve()} disabled={busy}>
                   <Check size={15} aria-hidden="true" />
-                  <span>{busy ? 'Saving…' : 'Approve'}</span>
+                  <span>{busy ? 'Approving…' : 'Approve request'}</span>
                 </button>
               </div>
             </div>

@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { latestAttempt } from '../../lib/preparation';
+import { rearmTimer } from '../../lib/dismissTimer';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
@@ -42,20 +44,21 @@ import {
 import { Button } from '../ui/Button';
 import { bandForClass, createDefaultUserSubscription } from '../../lib/monetization';
 import {
-  saveUserByokGeminiKey,
   loadUserSubscription,
   checkAndConsumeAiQuota,
-  aiQuotaPinFrom,
 } from '../../services/monetizationService';
+import {
+  retestSavedByokKey,
+  settleAiReplyKeySource,
+  verifyAndSaveByokKey,
+} from '../../services/byokKeyService';
 import { isQuotaExhaustionError } from '../../lib/quotaError';
-import { geminiKeyProblem } from '../../lib/geminiKey';
-import { BYOK_SKIPPED_NOTICE, describeSkippedByok, describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
+import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { clickableProps } from '../../lib/a11yClickable';
 import { Chip } from '../ui/Chip';
 import { learnerAiContext, recentMistakes } from '../../lib/studyKit';
-import { latestAttempt } from '../../lib/preparation';
 import { resolveAiAction, type ResolvedAiAction } from '../../lib/aiActions';
-import { displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { getRoleFromId } from '../../lib/validate';
 import {
@@ -67,7 +70,6 @@ import {
   parseFlashcardDeck,
 } from '../../lib/parseFlashcardDeck';
 import { canSelectExam } from '../../lib/trackRules';
-import { rearmTimer } from '../../lib/dismissTimer';
 import '../../styles/aiAssistant.css';
 
 /**
@@ -155,10 +157,9 @@ export const ConnectAIAssistant: React.FC = () => {
   /**
    * The paper the "Last Attempted Test Analysis" card is about.
    *
-   * `testAttempts` is kept newest-FIRST, so `attemptsForDisplay[length - 1]` was
-   * the student's very first paper — the card said "you recently completed" and
-   * the Diagnose button then analysed a months-old test. Sorted copy, newest
-   * first, so the card and the button agree with the label.
+   * Attempt order is not guaranteed, so `attemptsForDisplay[length - 1]` could be
+   * the student's very first paper while the card said "you recently completed".
+   * Sorted by `completedAt`, so the card and the Diagnose button agree.
    */
   const latestAttemptForDisplay = React.useMemo(
     () => latestAttempt(attemptsForDisplay),
@@ -173,12 +174,12 @@ export const ConnectAIAssistant: React.FC = () => {
    * everyday action that keeps old conversations instead of deleting them.
    */
   const [confirmClear, setConfirmClear] = useState(false);
+  // Re-armed: a second "clear history" press used to be undone by the first
+  // press's timer landing mid-decision.
   const confirmClearTimer = useRef<number | null>(null);
   const handleClearHistory = () => {
     if (!confirmClear) {
       setConfirmClear(true);
-      // Re-armed: a second "clear history" press used to be undone by the
-      // first press's timer landing mid-decision.
       rearmTimer(confirmClearTimer, () => setConfirmClear(false), 4000);
       return;
     }
@@ -192,8 +193,6 @@ export const ConnectAIAssistant: React.FC = () => {
   const [inputMessage, setInputMessage] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
-  const copiedTimer = useRef<number | null>(null);
-  const byokDrawerTimer = useRef<number | null>(null);
   const [speakingMsgId, setSpeakingMsgId] = useState<string | null>(null);
   const [isListening, setIsListening] = useState(false);
   // Non-blocking inline notice — replaces the old window.alert() calls, which
@@ -230,17 +229,23 @@ export const ConnectAIAssistant: React.FC = () => {
   /**
    * Sharing a personal API key with the pool is OPT-IN.
    *
-   * It used to default to on, so pasting your own key (which the panel right
-   * above promises will answer "up to 200 a day") quietly donated it to a global
-   * pool where every other user spends it. The pool counter is not Google's
-   * quota, so someone else's usage silently ate the allowance the user was
-   * promised — for a credential they may be paying for.
+   * It used to default to on, so pasting your own key (which the panel promises
+   * will answer "up to 200 a day") quietly donated it to a global pool where
+   * every other user spends it. The pool counter is not Google's quota, so
+   * someone else's usage silently ate the allowance the user was promised — for
+   * a credential they may be paying for.
    */
   const [byokShareCommunity, setByokShareCommunity] = useState(false);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
-  /** Why the pasted key was refused — shown under the field it was typed in. */
-  const [byokError, setByokError] = useState<string | null>(null);
+  /** Live-check result shown under the key box (success or refusal reason). */
+  const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
+  /**
+   * True when this reply proved the saved key dead. The chip then says
+   * "Platform" and this line explains why — before the fix the chip kept saying
+   * "Own key" while the answer block said `groq`.
+   */
+  const [keyWarning, setKeyWarning] = useState<string | null>(null);
   const [showByokInstructions, setShowByokInstructions] = useState(false);
 
   // Attached Image state for Vision / Multimodal Doubt Solving
@@ -284,21 +289,10 @@ export const ConnectAIAssistant: React.FC = () => {
    * answered) and when a key is saved.
    */
   const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
-  /**
-   * True once the server has told us it refused the saved key.
-   *
-   * The chip is re-derived on every turn (`refreshKeyBadge`), so a one-off
-   * "skipped" badge would be overwritten by the next peek and the panel would go
-   * back to claiming a key that cannot answer. Sticky until the user saves a new
-   * key.
-   */
-  const [byokSkipped, setByokSkipped] = useState(false);
-  const [byokNotice, setByokNotice] = useState<string | null>(null);
   const refreshKeyBadge = () => {
     if (!currentUser?.id) return;
     // Peek only — consulting the allowance must never spend a message.
-    const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
-    setKeyBadge(byokSkipped ? describeSkippedByok(quota) : describeAiKeySource(quota));
+    setKeyBadge(describeAiKeySource(checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false)));
   };
 
   // Reopening the panel is a new session, including its composer and filters.
@@ -331,8 +325,7 @@ export const ConnectAIAssistant: React.FC = () => {
   const keyBadgeChip = keyBadge ? (
     <span
       data-ai-key-source={keyBadge.source}
-      data-byok-skipped={byokSkipped ? 'true' : undefined}
-      title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.title}`}
+      title={`${keyBadge.label} — ${keyBadge.detail}. ${keyBadge.warning || keyBadge.title}`}
       aria-label={`AI key in use: ${keyBadge.label}, ${keyBadge.detail}`}
       className="inline-flex items-center gap-1 rounded-full border border-[var(--ai-on-band)]/30 bg-[var(--ai-on-band)]/15 px-2 py-0.5 text-xs font-mono uppercase tracking-wide text-[var(--ai-on-band)] whitespace-nowrap"
     >
@@ -605,7 +598,7 @@ export const ConnectAIAssistant: React.FC = () => {
     if (ok) {
       // Only flip to the "copied" tick when the copy actually landed.
       setCopiedMsgId(msgId);
-      rearmTimer(copiedTimer, () => setCopiedMsgId(null), 2500);
+      setTimeout(() => setCopiedMsgId(null), 2500);
     } else {
       showNotice(
         'Could not copy automatically. Please long-press the text and copy manually.',
@@ -728,23 +721,7 @@ export const ConnectAIAssistant: React.FC = () => {
        * Peek first, spend only after the reply lands: a network failure must not
        * burn a student's last message.
        */
-      /**
-       * A photo doubt is its own admin-configurable line
-       * ("Photo Doubt Solving", `aiPhotoDoubtLimits`), and every message was
-       * metered as `aiChat`: raising the photo limit changed nothing and a
-       * picture spent a chat message.
-       *
-       * A limit of 0 is "not metered on this plan" — the dashboard promises
-       * free Photo Doubt and today's default IS 0, so a picture must keep
-       * working and fall back to the chat allowance. A positive limit is a real
-       * allowance and is enforced.
-       */
-      let quotaKind: 'aiPhoto' | 'aiChat' = imageToSend ? 'aiPhoto' : 'aiChat';
-      let quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
-      if (imageToSend && quota.dailyLimit <= 0) {
-        quotaKind = 'aiChat';
-        quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
-      }
+      const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
       // The badge reports the key that answered this very message, not a guess.
       setKeyBadge(describeAiKeySource(quota));
       if (!quota.allowed) {
@@ -772,16 +749,20 @@ export const ConnectAIAssistant: React.FC = () => {
         roleContext,
         quota.byokKey,
       );
-      // The reply is in hand, so the unit is really spent — and the meter the
-      // header shows comes from THIS result, not from the pre-send peek, which
-      // was always one message behind ("4 / 20" after the fifth).
-      // The server re-checks the key's shape. If it refused it, the plan/community
-      // key answered while the badge above says "your own" — so re-label the badge
-      // and let the bubble say it out loud.
-      const consumed = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, true, aiQuotaPinFrom(quota));
-      setByokSkipped(answer.byokIgnored === true);
-      setKeyBadge(answer.byokIgnored ? describeSkippedByok(consumed) : describeAiKeySource(consumed));
-      setByokNotice(answer.byokIgnored ? BYOK_SKIPPED_NOTICE : null);
+      // The reply is in hand, so the unit is really spent. Then reconcile the
+      // badge with the key that ACTUALLY answered (`answer.keySource`): a dead
+      // stored key is refunded, marked invalid, and the plan pays for this one.
+      const charged = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      const settled = settleAiReplyKeySource({
+        user: currentUser,
+        kind: 'aiChat',
+        peeked: charged,
+        actual: answer.keySource,
+        keyError: answer.keyError,
+        institution: institution ?? null,
+      });
+      setKeyBadge(settled.badge);
+      setKeyWarning(settled.warning ?? null);
 
       // When the mentor returns a topic/revision deck as a table (or numbered
       // Q/A pairs), persist those cards into Revision Hub immediately. Without
@@ -1771,6 +1752,24 @@ export const ConnectAIAssistant: React.FC = () => {
 
             {/* MAIN CONTENT AREA */}
             <div className="flex-1 overflow-y-auto p-4 space-y-4 custom-scrollbar bg-[var(--ai-bg)]">
+              {/* Honest attribution band: a key was picked but a platform key
+                  answered (usually a key deleted in AI Studio). Without this the
+                  chip said "Own key" while the reply came from Groq. */}
+              {keyWarning && (
+                <p
+                  data-ai-key-warning
+                  // Panel-owned tokens only: the warning has to stay readable in
+                  // both themes and for all four role palettes.
+                  className="rounded-xl px-3 py-2 text-xs"
+                  style={{
+                    border: '1px solid var(--ai-accent)',
+                    background: 'var(--ai-accent-soft)',
+                    color: 'var(--ai-ink)',
+                  }}
+                >
+                  ⚠️ {keyWarning}
+                </p>
+              )}
               {/* IF IN ACTIVE FULL CHAT STREAM */}
               {isFullChatView ? (
                 <div className="space-y-4 pt-1">
@@ -2095,7 +2094,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 /* HOMEPAGE SECTIONS: MISTAKE CARD + PROMPT ASSIST + CHAT HISTORY */
                 <>
                   {/* RECENT EXAM MISTAKE HELPER CARD (If tests exist) */}
-                  {latestAttemptForDisplay && (
+                  {attemptsForDisplay.length > 0 && (
                     <div className="p-3.5 rounded-2xl bg-gradient-to-br from-[var(--ai-brand)]/10 via-[var(--ai-brand)]/5 to-transparent border border-[var(--ai-brand)]/30 text-[var(--ai-ink)]">
                       <div className="ai-card-title mb-2 flex items-center justify-between text-[var(--ai-brand)]">
                         <div className="flex items-center gap-1.5">
@@ -2117,8 +2116,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             {childDisplayName} recently completed{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {latestAttemptForDisplay!
-                                .testTitle || 'Full Mock Test'}
+                              {latestAttemptForDisplay?.testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to review mistake patterns and get guided
                             advice to help them improve!
@@ -2127,8 +2125,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             Batch recently attempted{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {latestAttemptForDisplay!
-                                .testTitle || 'Full Mock Test'}
+                              {latestAttemptForDisplay?.testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to analyze class error distribution and
                             create targeted remedial questions!
@@ -2137,8 +2134,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             You recently completed{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {latestAttemptForDisplay!
-                                .testTitle || 'Full Mock Test'}
+                              {latestAttemptForDisplay?.testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to get instant solutions and explanation for
                             all incorrect questions!
@@ -2146,9 +2142,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         )}
                       </p>
                       <Button variant="primary" fullWidth onClick={() =>
-                          handleAnalyzeAttempt(
-                            latestAttemptForDisplay!,
-                          )
+                          handleAnalyzeAttempt(latestAttemptForDisplay!)
                         }>
                         <Sparkles className="w-3.5 h-3.5 text-[var(--ai-accent)]" />
                         <span>
@@ -2426,7 +2420,7 @@ export const ConnectAIAssistant: React.FC = () => {
                     <ol className="mt-2 space-y-1.5 text-xs text-[var(--ai-ink-2)]">
                       <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">1.</span> Open <span className="font-mono text-[var(--ai-accent)]">aistudio.google.com</span> and sign in with Google.</li>
                       <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">2.</span> Click <span className="font-semibold">Create key</span> — a free key appears instantly.</li>
-                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">3.</span> Copy the key (starts with <span className="font-mono text-[var(--ai-accent)]">AIza…</span>).</li>
+                      <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">3.</span> Copy the key (it may look like <span className="font-mono text-[var(--ai-accent)]">AIza…</span> or <span className="font-mono text-[var(--ai-accent)]">AQ…</span>).</li>
                       <li className="flex gap-2"><span className="font-bold text-[var(--ai-accent)]">4.</span> Paste it below and click <span className="font-semibold">Save Key</span>.</li>
                     </ol>
                   )}
@@ -2436,7 +2430,7 @@ export const ConnectAIAssistant: React.FC = () => {
                       <input
                         aria-label="Your Personal AI Access Key"
                         type="password"
-                        placeholder="Paste AIzaSy… key here"
+                        placeholder="Paste your AI Studio key here (AIza… / AQ…)"
                         value={byokKeyDraft}
                         onChange={(e) => setByokKeyDraft(e.target.value)}
                         className="flex-1 min-w-[200px] rounded-xl border border-[var(--ai-line)] bg-[var(--ai-bg)] px-3 py-2 text-xs text-[var(--ai-ink)] font-mono"
@@ -2445,55 +2439,98 @@ export const ConnectAIAssistant: React.FC = () => {
                         variant="success"
                         size="sm"
                         disabled={byokSaving}
-                        onClick={() => {
+                        onClick={async () => {
                           setByokSaving(true);
                           setByokSaved(false);
-                          setByokError(null);
-                          // A key that no request builder would send must not be
-                          // stored and announced as "your own key is answering".
-                          const problem = geminiKeyProblem(byokKeyDraft);
-                          if (problem) {
-                            setByokError(problem);
-                            setByokSaving(false);
-                            return;
-                          }
+                          setByokNotice(null);
                           try {
-                            saveUserByokGeminiKey(
-                              currentUser.id,
-                              byokKeyDraft,
-                              byokShareCommunity,
-                              currentUser.email,
-                              currentUser.standardClass,
-                            );
-                            setByokSaved(true);
-                            setByokKeyDraft('');
-                            // A freshly saved key is a fresh chance: stop saying the
-                            // previous one was skipped.
-                            setByokSkipped(false);
-                            setByokNotice(null);
-                            rearmTimer(byokDrawerTimer, () => setShowByokDrawer(false), 1800);
-                          } catch (err) {
-                            // A thrown message can name a backend, a bucket or a source file — the
-                                // student cannot act on any of it. Sanitise at the
-                                // capture site, raw text only behind ?dev=1.
-                                setByokError(displayError(String((err as Error)?.message || err), 'Key save nahi hui. Dobara try karein.'));
+                            // A key is activated only after Google answers a real
+                            // request with it (`/api/ai/key-check`).
+                            const result = await verifyAndSaveByokKey({
+                              userId: currentUser.id,
+                              apiKey: byokKeyDraft,
+                              contributeToCommunity: byokShareCommunity,
+                              userName: currentUser.email,
+                              standardClass: currentUser.standardClass,
+                            });
+                            setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                            if (result.ok) {
+                              setByokSaved(true);
+                              setByokKeyDraft('');
+                              setKeyWarning(null);
+                              setKeyBadge(
+                                describeAiKeySource(
+                                  checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),
+                                ),
+                              );
+                              setTimeout(() => setShowByokDrawer(false), 2200);
+                            }
                           } finally {
                             setByokSaving(false);
                           }
                         }}
                       >
                         {byokSaving ? <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" /> : <KeyRound className="w-3.5 h-3.5 mr-1.5" />}
-                        {byokSaved ? 'Saved ✓' : 'Save Key'}
+                        {byokSaving ? 'Testing key…' : byokSaved ? 'Saved ✓' : 'Test & Save Key'}
                       </Button>
                     </div>
-                    {byokSaved && <p className="text-xs text-[var(--ai-ok)]">Key saved. Your own key now carries your AI requests, up to 200 a day.</p>}
-                    {byokNotice && (
-                      <p role="status" className="text-xs text-[var(--ai-accent)]">{byokNotice}</p>
+                    {byokSaving && (
+                      <p className="text-xs text-[var(--ai-muted)]">
+                        Google par ek chhoti request chala kar dekh rahe hain ki key sach me kaam karti hai…
+                      </p>
                     )}
-                    {byokError && <p role="alert" className="text-xs text-[var(--ai-danger)]">{byokError}</p>}
+                    {byokNotice && (
+                      <div>
+                        <p
+                          data-byok-notice={byokNotice.ok ? 'ok' : 'error'}
+                          // Amber = "could not test right now" (not the key's
+                          // fault); red is reserved for an actual rejection.
+                          className={`text-xs ${
+                            byokNotice.ok
+                              ? 'text-[var(--ai-ok)]'
+                              : byokNotice.retryable
+                                ? 'text-[var(--ai-accent)]'
+                                : 'text-[var(--ai-danger)]'
+                          }`}
+                        >
+                          {byokNotice.text}
+                        </p>
+                        {byokNotice.detail && (
+                          <p data-key-check-detail className="mt-0.5 text-xs text-[var(--ai-muted)]">
+                            {byokNotice.detail}
+                          </p>
+                        )}
+                      </div>
+                    )}
+                    {sub.byokGeminiKey && (
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        disabled={byokSaving}
+                        onClick={async () => {
+                          setByokSaving(true);
+                          setByokNotice(null);
+                          try {
+                            const result = await retestSavedByokKey(currentUser.id);
+                            setByokNotice({ ok: result.ok, text: result.message, detail: result.detail, retryable: result.retryable });
+                            setKeyBadge(
+                              describeAiKeySource(
+                                checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false),
+                              ),
+                            );
+                          } finally {
+                            setByokSaving(false);
+                          }
+                        }}
+                        title="Saved key ko Google par dobara test karein"
+                      >
+                        <KeyRound className="w-3.5 h-3.5 mr-1.5" />
+                        Test saved key
+                      </Button>
+                    )}
                     <label className="flex items-center gap-2 text-xs text-[var(--ai-muted)]">
                       <input type="checkbox" checked={byokShareCommunity} onChange={(e) => setByokShareCommunity(e.target.checked)} className="rounded" />
-                      Share with community — other users may spend this key's daily limit (off by default)
+                      Share with community (other users can use this key when theirs is unavailable)
                     </label>
                   </div>
                 </div>

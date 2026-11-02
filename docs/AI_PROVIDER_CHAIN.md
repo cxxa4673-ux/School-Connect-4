@@ -1,3 +1,7 @@
+See also: **`docs/BYOK_KEY_SCENARIOS.md`** — the complete scenario table for the
+key lifecycle (paste → verify → save → chat → stored proof), pinned by
+`src/services/__tests__/byokScenarios.test.ts`.
+
 # AI provider chain — text: Groq → NVIDIA → Gemini → free.ai
 
 Short version (Hinglish): **ek key download nahi, four-provider chain.** Text
@@ -131,12 +135,129 @@ key.
 
 ---
 
+## 3a. User ki apni (BYOK) key — pehle test, phir bharosa
+
+Student/teacher apni free Google AI Studio key add kar sakta hai. Us key ke liye
+do sach hamesha sach rehne chahiye — **jo key likhi hai wahi jawab de**, aur
+**jo jawab diya wahi label dikhe**. 2026-10-29 ka bug exactly isi jagah tha:
+badge "Your own key" dikha raha tha, aur answer block me provider `groq` tha
+(platform key). Do wajah thi — (1) chain ka `order` Groq se shuru hota tha aur
+sirf `gemini.key` replace hota tha, (2) key ko kabhi test hi nahi kiya gaya tha,
+isliye Google AI Studio se delete ki hui key bhi "Active ✓" dikhti thi.
+
+### Flow (har AI surface par same)
+
+```
+paste key → POST /api/ai/key-check → verdict
+                                      ├─ valid   → key + proof save (byokKeyStatus = valid)
+                                      └─ others  → kuch save nahi, reason dikhta hai
+```
+
+- `POST /api/ai/key-check` body `{ "key": "<paste>" }`. Server koi **prefix**
+  nahi maangta — AI Studio `AIza…` aur `AQ.Ab8RN6…` dono formats deta hai, aur
+  pehle `AIza` demand karne se asli key "ye key jaisi nahi dikhti" bol kar bina
+  Google se poochhe reject ho rahi thi. Sirf itna dekha jata hai: khaali nahi,
+  space/newline nahi, 20–300 characters.
+- Uske baad **asli test = ek sawal**: *"What is 19 + 23? Reply with the number
+  only."* `generateContent` se, seedha. `ok: true` (verdict `valid`) sirf tab
+  milta hai jab AI ne **jawab diya** ho, aur wahi jawab (`answer`) UI par proof ke
+  roop me dikhta hai. Khaali jawab accept nahi hota (`noreply`).
+- `/models` ab **fallback** hai, pehli shart nahi (ye 2026-10-29 ki doosri
+  report thi: catalogue call khud fail ho jaye to key "Google tak nahi pahunch
+  paye" ban jati thi). Healthy key = **ek hi call**. Configured model id retired
+  ho (404) to catalogue se live model liya jata hai; catalogue bhi na chale to
+  app ke jaane-maane model naam try hote hain.
+- **Thinking models ka jaal (2026-10-30):** deployment `gemini-3.7-flash` jaisa
+  "thinking" model use karta hai, jo sochne me hi poora output budget kha jata
+  hai — request 200 aati thi par `finishReason: MAX_TOKENS` ke saath **zero text**,
+  isliye ek valid key bhi "jawab nahi aaya" dikhti thi. Ab check `thinkingConfig.
+  thinkingBudget = 0` bhejta hai (model na maane to 400 par bina uske retry) aur
+  chhota budget aane par bada budget (512 → 2048 → 4096) try karta hai. Model ke
+  `thought: true` parts ko jawab nahi gina jata.
+- Har call ka apna timeout (15s) hai + ek retry + 25s ka overall budget, taaki
+  ek slow hop poore check ko na girade. Credential `x-goog-api-key` header se
+  jati hai; agar Google us par 401/403 de to wahi call `?key=` se ek baar retry
+  hoti hai — key kis raaste gayi, usse verdict nahi badalna chahiye.
+- **Reachability, not guesswork (2026-10-30, doosri report):** production ne
+  `verdict: network`, `detail: timeout: timeout: out of time budget`, `25s`
+  diya — yaani dono attempts bina koi error ke latak gaye. Ye ek unroutable IPv6
+  path ka shape hai (Happy Eyeballs sirf *fail* hone par bachata hai, blackhole
+  par nahi). Isliye ab: (a) `server.ts` boot par `dns.setDefaultResultOrder('ipv4first')`,
+  (b) key check ek baar wahi request `node:https` se **IPv4 pin** karke bhejta hai,
+  (c) har attempt 12s / total 20s (pehle 15s/25s).
+- **`GET /api/ai/net-probe`** — bina key: DNS (kitne A/AAAA), TCP 443 per family
+  (v4/v6) aur ek key-less `GET /v1beta/models` (Google ka 403 bhi proof hai ki
+  TLS+HTTP chal rahe hain), saath me `api.groq.com` control. Yahi endpoint batata
+  hai "server Google tak pahunch sakta hai ya nahi" — student ko bhi yahi kholne
+  ko kaha ja sakta hai.
+- `detail` ab `timeout: timeout:` double-label nahi karta, aur network verdict me
+  reachability profile add hoti hai (`DNS: … · dns 2x4/2x6 tcp4 no 3500ms`).
+- `GET /api/ai/status` me `lastKeyCheck` field hai (`verdict`, `status`, `model`,
+  `detail`, `answeredCorrectly`) — "key Google me chalti hai par site par nahi"
+  wala case server logs ke bina debug ho sake. Isme key kabhi nahi hoti. Jo bhi technically fail hua wo response
+  ke `detail` field me aata hai (`DNS: ENOTFOUND`, `timeout: 15000ms`), UI me
+  chhote grey text me — isse "network ki dikkat" aur "galat key" alag dikhte hain.
+- Key `x-goog-api-key` header me jaati hai, URL me nahi (query strings access
+  logs me pahunch jaati hain).
+- Verdicts: `valid` · `invalid` (key deleted/revoked/galat) · `blocked` (API
+  disabled / key restriction) · `quota` (429) · `model` (key theek, koi usable
+  model nahi) · `noreply` (request accept hui par AI ne jawab nahi diya) ·
+  `network` · `shape` (space/too short/empty). `retryable` batata hai ki dobara
+  try karna chahiye ya nahi.
+- Response me key kabhi nahi jaati — sirf `fingerprint` (`…abcd`) aur latency.
+  Route par auth + 20/min AI limit + 30/hour key-check limit lagi hai.
+- **Sirf Google ka "na" hi rejection hai.** `network`, `quota` aur `noreply`
+  "abhi test nahi ho payi" hain — un par key ko `invalid` mark NAHI kiya jata,
+  stored proof clear hota hai (panel "not tested yet" dikhata hai) aur button
+  dobara dabane ko kehta hai. Pehle ek network blip header me "Key rejected"
+  likh deta tha jabki neeche "key galat nahi hai" — dono ek saath sach nahi ho
+  sakte the.
+- Purani (version-1) check ki likhi hui proof `version: 2` ke bina hoti hai, isliye
+  wo ignore hoti hai — kai users ke browser me "Key rejected — AIza se shuru…"
+  jaisa galat status pada hua tha. Naya proof hamesha `version: 2` ke saath
+  likha jata hai, aur quota engine sirf wahi rejection maanta hai.
+- `verifyAndSaveByokKey()` (client) sirf `valid` par save karta hai, aur proof
+  ke saath: `byokKeyStatus = { state: 'valid', checkedAt, model, fingerprint }`.
+  Galat key purani chal rahi key ko overwrite nahi karti. Khaali box = key
+  hataana (error nahi).
+- "Test key" / "Test saved key" button `retestSavedByokKey()` chalata hai; fail
+  hone par status `invalid` ho jata hai aur reason save hota hai.
+
+### Kaun jawab de raha hai (runtime)
+
+- Request me caller key aaye to `configForRequest()` us key ko Gemini me daalta
+  hai **aur** `byokFirstOrder()` se Gemini ko chain me sabse aage le aata hai.
+  Baaki providers/models/search settings waise hi rehte hain.
+- Har `AiResult` me `keySource: 'byok' | 'platform'` hota hai; agar caller key
+  refuse hui to redacted `byokError` bhi. `/api/ai/chat` ye dono client ko
+  bhejta hai.
+- Client `settleAiReplyKeySource()` se badge settle karta hai:
+  - `byok` → "Your own key" (promise nibha).
+  - `platform` → BYOK unit refund, plan quota charge, apni key `invalid` mark
+    (ya community key retire, ya campus unit refund), badge "Platform AI", aur
+    amber warning: kaunsi key ne jawab nahi diya + "Test key" dabane ko.
+- Quota engine me jo key `byokKeyStatus.state === 'invalid'` hai wo source hi
+  nahi hai — community → campus → plan par chala jata hai. Isse "koi bhi 12
+  character string = 200 free AI runs" wala loophole band hota hai.
+- Community pool me sirf tested (`verified: true`) key share hoti hai, aur pool
+  selection tested keys ko pehle chunta hai. Kisi shared key se jab **asli jawab**
+  aata hai to wo `verified: true` stamp ho jati hai (`markCommunityKeyVerified`);
+  refuse hone par pool se retire ho jati hai. Yaani community key bhi "asli
+  jawab" se prove hoti hai — string dekh kar assume nahi.
+
+Related files: `src/server/aiKeyCheck.ts`, `src/services/byokKeyService.ts`,
+`src/lib/aiKeySource.ts` (`describeSavedKeyStatus`), `src/services/monetizationService.ts`.
+
+---
+
 ## 4. Code kahan hai
 
 | File | Kya karta hai |
 | --- | --- |
 | `src/server/aiProvider.ts` | Poora chain. `generateWithFallback()` ek request leta hai, chain pe chalata hai, pehla successful answer return karta hai (ya `null`). |
-| `server.ts` | 6 AI routes (`/api/ai/chat`, `weakness-analysis`, `smart-revision`, `study-content`, `progress-report`, `explain-question`) `generateWithFallback()` call karte hain (`getAIClient()` nahi). Plus `/api/ai/status` (chain + last error, keys redacted) aur `/api/ai/probe` (POST, ek provider ko live test karta hai). |
+| `server.ts` | 6 AI routes (`/api/ai/chat`, `weakness-analysis`, `smart-revision`, `study-content`, `progress-report`, `explain-question`) `generateWithFallback()` call karte hain (`getAIClient()` nahi). Plus `/api/ai/status` (chain + last error, keys redacted), `/api/ai/probe` (POST, platform provider ko live test karta hai) aur `/api/ai/key-check` (POST, **caller** ki BYOK key ko live test karta hai). |
+| `src/server/aiKeyCheck.ts` | BYOK key ka asli test: shape, model list, chhoti generation, verdict + redacted message. |
+| `src/services/byokKeyService.ts` | Client: `verifyAiKey`, `verifyAndSaveByokKey`, `retestSavedByokKey`, `settleAiReplyKeySource` (badge vs actual provider). |
 | `scripts/nvidia-models.mjs` | Model dhoondhne / test karne ka helper. |
 
 ### Ek naya provider add karna
@@ -198,9 +319,11 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
   forbidden hai.
 - **Token cap:** per-user daily token cap Groq/NVIDIA ke `usage.total_tokens`
   aur Gemini ke `usageMetadata.totalTokenCount` se count hota hai.
-- **Security:** keys sirf `process.env` se padhi jaati hain, kabhi return nahi
-  hoti. `/api/ai/status` error messages me se `gsk_…` / `nvapi-…` / `AIza…` /
-  `Bearer …` redact kar diya jata hai.
+- **Security:** keys sirf `process.env` (platform) ya request body (BYOK, transient)
+  se padhi jaati hain, kabhi return nahi hoti. `/api/ai/status` aur
+  `/api/ai/chat` ke error messages me se `gsk_…` / `nvapi-…` / `AIza…` /
+  `Bearer …` redact kar diya jata hai; BYOK key ka error bhi `redactKeyFromError()`
+  se guzarta hai, isliye `byokError` me bhi key nahi aati.
 
 ---
 
@@ -218,5 +341,9 @@ Route ko chhune ki zarurat nahi — chain automatically use karega.
 | `nvidia 404` / `410` ("Gone") | Pinned model invalid/retired. `NVIDIA_AUTO_MODEL=true` me server current text-chat model discover karke same request ek baar retry karega. Agar failure still aaye, `nvidiaResolvedModel`/`lastError` dekho and `node scripts/nvidia-models.mjs` chalao. |
 | `nvidia 429` | Free tier rate limit. Model replacement intentionally nahi hota; Gemini key daalo backup ke liye — chain automatically shift karegi. |
 | `nvidia 400` (JSON mode) | Handle ho gaya: bina JSON mode ke retry hota hai. Model-specific `not found` / `unavailable` 400 par auto recovery bhi apply hoti hai. |
+| Badge "Platform AI" par aa gaya jabki apni key saved thi | Key ne jawab nahi diya — amber warning me reason dikhega. "Test key" dabao; `invalid` aaye to AI Studio me nayi key banao. Purani key ka proof `byokKeyStatus` me dikhta hai. |
+| "Test & Save Key" par `invalid` verdict | Key delete/revoke ho chuki hai, ya galat paste hui, ya us project me Generative Language API off hai (`blocked`). `shape` aaye to poori key copy karo (space/newline nahi) — format se matlab nahi, `AIza…` aur `AQ…` dono chalte hain. |
+| `noreply` verdict | Google ne request accept ki par AI ne jawab nahi diya (safety/empty stop). Key activate nahi hoti — thodi der baad dobara "Test key". |
+| `quota` verdict key check par | Key-check ka 30/hour limit laga hai — kuch minute ruk kar dobara try karo. |
 | `gemini 503` ("high demand") | Free-tier pe temporary load spike — kuch minute me thik hota hai; tab tak chain ka agla provider jawab deta hai. |
 | Bot purana/galat current-affairs jawab de raha hai | `lastSuccessProvider` dekho: `"groq"`, `"nvidia"` ya `"freeai"` ka matlab Gemini search-grounding nahi chala. Current-affairs ke liye order me Gemini aage karo. `"gemini"` pe bhi galat ho to check karo `GEMINI_ENABLE_SEARCH` false to nahi. |

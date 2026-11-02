@@ -1,0 +1,234 @@
+.institution-profile-overview {
+  /* Institute theme — Registrar tokens (--rg-*), dark mode */
+  --rg-bg: #0c1316;
+  --rg-surface: #131c20;
+  --rg-surface-2: #182328;
+  --rg-ink: #e5ecef;
+  --rg-ink-2: #c0cbd1;
+  --rg-muted: #93a2ab;
+  --rg-faint: #52626b;
+  --rg-line: #223138;
+  --rg-line-2: #2f414a;
+  --rg-primary: #5cc2ba;
+  --rg-primary-soft: rgba(92, 194, 186, .14);
+  --rg-accent: #efb342;
+  --rg-accent-soft: rgba(239, 179, 66, .15);
+  --rg-accent-ink: #ffffff;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--rg-line);
+  border-radius: 20px;
+  background: linear-gradient(145deg, var(--rg-surface), var(--rg-bg) 76%);
+  color: var(--rg-ink);
+  box-shadow: 0 14px 36px rgba(2, 8, 23, .2);
+}
+
+.institution-profile-overview[data-profile-theme='light'] {
+  /* Institute theme — Registrar tokens (--rg-*), light mode */
+  --rg-bg: #f2f5f6;
+  --rg-surface: #ffffff;
+  --rg-surface-2: #f6f8f9;
+  --rg-ink: #15222b;
+  --rg-ink-2: #3a4853;
+  --rg-muted: #5c6a75;
+  --rg-faint: #a3adb5;
+  --rg-line: #e2e7eb;
+  --rg-line-2: #cfd7dd;
+  --rg-primary: #0e5e61;
+  --rg-primary-soft: #e2f0ef;
+  --rg-accent: #e3a52b;
+  --rg-accent-soft: #fcf0d6;
+  --rg-accent-ink: #3b2600;
+  box-shadow: 0 14px 36px rgba(30, 42, 35, .08);
+}
+
+.institution-profile-hero {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: radial-gradient(ellipse at 8% 0%, var(--rg-accent-soft), transparent 58%);
+}
+.institution-profile-avatar {
+  width: 68px;
+  height: 68px;
+  flex: 0 0 auto;
+  border: 3px solid var(--rg-primary);
+  border-radius: 20px;
+  object-fit: cover;
+  background: var(--rg-surface-2);
+}
+.institution-profile-identity { min-width: 0; flex: 1; }
+.institution-profile-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+  color: var(--rg-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.institution-profile-identity h3 {
+  margin: 0;
+  overflow: hidden;
+  color: var(--rg-ink);
+  font-size: clamp(19px, 4vw, 24px);
+  font-weight: 800;
+  line-height: 1.15;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.institution-profile-role {
+  margin-top: 6px;
+  color: var(--rg-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+.institution-profile-edit {
+  display: inline-flex;
+  min-height: 36px;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 0 11px;
+  border: 1px solid var(--rg-primary);
+  border-radius: 11px;
+  background: var(--rg-primary-soft);
+  color: var(--rg-accent-ink);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color .16s ease, transform .16s ease;
+}
+.institution-profile-edit:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.institution-profile-edit:focus-visible,
+.institution-profile-copy:focus-visible,
+.institution-profile-shortcuts button:focus-visible {
+  outline: 3px solid var(--rg-primary);
+  outline-offset: 2px;
+}
+.institution-profile-id-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 14px 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--rg-line);
+  border-radius: 13px;
+  background: var(--rg-bg);
+}
+.institution-profile-id-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
+.institution-profile-label {
+  color: var(--rg-muted);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.institution-profile-id-copy code {
+  overflow: hidden;
+  color: var(--rg-ink);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  text-overflow: ellipsis;
+}
+.institution-profile-details { padding: 0 14px 14px; }
+.institution-profile-section-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 1px 2px 9px;
+}
+.institution-profile-section-heading > span {
+  color: var(--rg-primary);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.institution-profile-section-heading strong { color: var(--rg-ink); font-size: 14px; }
+.institution-profile-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.institution-profile-detail {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  align-content: center;
+  min-width: 0;
+  min-height: 76px;
+  gap: 3px 8px;
+  padding: 10px;
+  border: 1px solid var(--rg-line);
+  border-radius: 13px;
+  background: var(--rg-surface-2);
+}
+.institution-profile-detail-icon {
+  display: grid;
+  grid-row: span 2;
+  width: 26px;
+  height: 26px;
+  place-items: center;
+  border-radius: 8px;
+  background: var(--rg-primary-soft);
+  color: var(--rg-primary);
+}
+.institution-profile-detail-label { align-self: end; color: var(--rg-muted); font-size: 10px; font-weight: 700; }
+.institution-profile-detail strong {
+  min-width: 0;
+  color: var(--rg-ink);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.institution-profile-bio {
+  margin: 0 14px 14px;
+  padding: 12px 13px;
+  border: 1px solid var(--rg-line);
+  border-radius: 14px;
+  background: var(--rg-surface-2);
+}
+.institution-profile-bio p { margin: 4px 0 0; color: var(--rg-muted); font-size: 12px; line-height: 1.5; overflow-wrap: anywhere; }
+.institution-profile-shortcuts {
+  display: flex;
+  gap: 7px;
+  padding: 0 14px 14px;
+}
+.institution-profile-shortcuts button {
+  display: inline-flex;
+  min-height: 34px;
+  width: 100%;
+  align-items: center;
+  gap: 6px;
+  padding: 0 11px;
+  border: 1px solid var(--rg-line);
+  border-radius: 999px;
+  background: var(--rg-bg);
+  color: var(--rg-muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.institution-profile-shortcuts button:hover { border-color: var(--rg-primary); color: var(--rg-ink); }
+
+@media (max-width: 480px) {
+  .institution-profile-hero { flex-wrap: wrap; gap: 11px; padding: 14px; }
+  .institution-profile-avatar { width: 58px; height: 58px; border-radius: 17px; }
+  .institution-profile-identity { flex-basis: calc(100% - 74px); }
+  .institution-profile-edit { min-height: 34px; margin-left: auto; }
+  .institution-profile-detail-grid { grid-template-columns: minmax(0, 1fr); }
+  .institution-profile-id-row { margin-right: 10px; margin-left: 10px; }
+  .institution-profile-details { padding-right: 10px; padding-left: 10px; }
+  .institution-profile-bio { margin-right: 10px; margin-left: 10px; }
+  .institution-profile-shortcuts { padding-right: 10px; padding-left: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .institution-profile-overview *,
+  .institution-profile-overview *::before,
+  .institution-profile-overview *::after { transition-duration: .01ms !important; }
+}
