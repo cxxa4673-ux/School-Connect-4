@@ -226,7 +226,7 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
       runParse(extracted.text);
     } catch (err) {
       setReadError(
-        `OCR could not run (${(err as Error)?.message || 'unknown error'}). Check the connection — the OCR engine is downloaded once — or paste the text below.`,
+        `OCR could not run (${userFacingMessage((err as Error)?.message || '', 'engine load failed')}). Check the connection — the OCR engine is downloaded once — or paste the text below.`,
       );
       setStage('pick');
     } finally {
