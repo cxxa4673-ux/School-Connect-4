@@ -199,7 +199,21 @@ export const AuthForm: React.FC<{
     setError('');
     const creds = pendingCredsRef.current;
     if (creds?.email && creds?.password) {
-      const res = await loginAccount(creds.email, creds.password);
+      let res: Awaited<ReturnType<typeof loginAccount>>;
+      try {
+        res = await loginAccount(creds.email, creds.password);
+      } catch (err) {
+        /**
+         * The confirming step used to reject straight out of the poll timer,
+         * leaving the "Completing…" chip up for good. Say it and send the person
+         * to sign-in with the credentials they already chose.
+         */
+        setError(displayError(err instanceof Error ? err.message : '', 'Email confirmed, but signing you in failed. Please sign in below.'));
+        pendingCredsRef.current = null;
+        setCrossDeviceStatus('idle');
+        setMode('login');
+        return;
+      }
       if (res.ok) {
         pendingCredsRef.current = null;
         applyAuthResult(res);
@@ -243,7 +257,16 @@ export const AuthForm: React.FC<{
     const poll = async (): Promise<boolean> => {
       if (cancelled) return false;
       tick += 1;
-      const res = await checkEmailVerifiedOnServer(target);
+      let res: Awaited<ReturnType<typeof checkEmailVerifiedOnServer>>;
+      try {
+        res = await checkEmailVerifiedOnServer(target);
+      } catch {
+        // A throw here is the same answer as "backend not reachable": stop
+        // polling and let the manual button take over, instead of an unhandled
+        // rejection every 5 seconds.
+        if (!cancelled) setCrossDeviceStatus('unsupported');
+        return false;
+      }
       if (cancelled) return false;
 
       if (!res.available) {
@@ -263,10 +286,15 @@ export const AuthForm: React.FC<{
       return true;
     };
 
-    const id = setInterval(async () => {
+    const id = setInterval(() => {
       setCrossDeviceSeconds((s) => s + 5);
-      const keepGoing = await poll();
-      if (!keepGoing) clearInterval(id);
+      // An async interval callback's rejection is nobody's: it must be handled
+      // here or not at all.
+      void poll()
+        .then((keepGoing) => {
+          if (!keepGoing) clearInterval(id);
+        })
+        .catch(() => clearInterval(id));
     }, 5000);
 
     return () => {
@@ -675,6 +703,12 @@ export const AuthForm: React.FC<{
     setLoading(true);
     try {
       const res = await resendVerificationEmail(email);
+      if (!res.ok) {
+        // Pehle `!ok` par bhi "resent" ka success dikhta tha — student inbox
+        // dekhta reh jata tha jabki koi mail gaya hi nahi.
+        setError(displayError(res.error, 'Could not resend the verification email. Please try again.'));
+        return;
+      }
       setResendCooldown(45);
       if (res.devOtp) setDevOtp(res.devOtp);
       setSuccessMsg(res.message || `Verification instructions resent to ${email}.`);
@@ -698,7 +732,7 @@ export const AuthForm: React.FC<{
       // A thrown OAuth exception used to escape: the button stopped spinning
       // and no message appeared, so the student was left on the login screen
       // wondering whether anything had happened.
-      setError(err instanceof Error ? err.message : 'Google sign-in could not start. Please try again.');
+      setError(displayError(err instanceof Error ? err.message : '', 'Google sign-in could not start. Please try again.'));
     } finally {
       setGoogleLoading(false);
     }
