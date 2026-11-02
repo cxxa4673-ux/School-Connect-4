@@ -1,4 +1,5 @@
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { CheckCircle2, ClipboardCheck, Sparkles } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -68,8 +69,20 @@ export const GradingQueue: React.FC<GradingQueueProps> = ({ onFlash }) => {
       return;
     }
     setSaving(row.questionId);
-    const updated = await gradeAttempt(row.attemptId, { [row.questionId]: value });
-    setSaving(null);
+    let updated: Awaited<ReturnType<typeof gradeAttempt>>;
+    try {
+      updated = await gradeAttempt(row.attemptId, { [row.questionId]: value });
+    } catch (err) {
+      // A throw left `saving` set: every other Save in the queue stayed
+      // disabled, and the teacher could not tell whether the mark was recorded.
+      onFlash?.(
+        `Mark save nahi hua: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karke dobara try karein.')}`,
+        'error',
+      );
+      return;
+    } finally {
+      setSaving(null);
+    }
     if (!updated) {
       onFlash?.('That mark could not be saved. It is not recorded.', 'error');
       return;
@@ -89,8 +102,18 @@ export const GradingQueue: React.FC<GradingQueueProps> = ({ onFlash }) => {
       if (Number.isFinite(value)) grades[row.questionId] = value;
     }
     setSaving(attemptId);
-    const updated = await gradeAttempt(attemptId, grades);
-    setSaving(null);
+    let updated: Awaited<ReturnType<typeof gradeAttempt>>;
+    try {
+      updated = await gradeAttempt(attemptId, grades);
+    } catch (err) {
+      onFlash?.(
+        `Marks save nahi hue: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karke dobara try karein.')}`,
+        'error',
+      );
+      return;
+    } finally {
+      setSaving(null);
+    }
     if (!updated) {
       onFlash?.('Those marks could not be saved. Nothing was recorded.', 'error');
       return;

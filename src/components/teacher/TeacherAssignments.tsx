@@ -1,4 +1,5 @@
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { ClipboardList, Paperclip, Plus, Save, Trash2, X } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -323,16 +324,28 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     writeTeacherRecords(currentUser.id, next);
 
     if (assignment.pendingSync) return; // pushed with the assignment itself
-    const result = await saveAssignmentMark(
-      assignment.id,
-      {
-        studentId,
-        status: merged.status,
-        marks: merged.marks ?? null,
-        feedback: merged.feedback,
-      },
-      profile,
-    );
+    let result: Awaited<ReturnType<typeof saveAssignmentMark>>;
+    try {
+      result = await saveAssignmentMark(
+        assignment.id,
+        {
+          studentId,
+          status: merged.status,
+          marks: merged.marks ?? null,
+          feedback: merged.feedback,
+        },
+        profile,
+      );
+    } catch (err) {
+      // The mark is already in the on-device copy; a throw here used to be an
+      // unhandled rejection with no word to the teacher.
+      setStorage('local');
+      flash(
+        `Mark is device par save hai, server par nahi: ${userFacingMessage(String((err as Error)?.message || err), 'next sync par koshish hogi.')}`,
+        'err',
+      );
+      return;
+    }
     if (result.ok) {
       setStorage('account');
     } else if (isOfflineOnly(result.code)) {
@@ -349,7 +362,17 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
       flash('Local-only assignment deleted.');
       return;
     }
-    const result = await deleteAssignmentOnServer(assignment.id, profile);
+    let result: Awaited<ReturnType<typeof deleteAssignmentOnServer>>;
+    try {
+      result = await deleteAssignmentOnServer(assignment.id, profile);
+    } catch (err) {
+      setStorage('local');
+      flash(
+        `Device se delete ho gaya, server se nahi: ${userFacingMessage(String((err as Error)?.message || err), 'next sync par koshish hogi.')}`,
+        'err',
+      );
+      return;
+    }
     if (result.ok) {
       setStorage('account');
       flash('Assignment deleted from your account.');

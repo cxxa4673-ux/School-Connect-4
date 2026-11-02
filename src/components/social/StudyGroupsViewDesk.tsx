@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
+import { userFacingMessage } from '../../lib/userFacingError';
 import type { SubjectName } from '../../types';
 import {
   Users,
@@ -50,6 +51,23 @@ export const StudyGroupsView: React.FC = () => {
   const [tab, setTab] = useState<'mine' | 'browse'>('mine');
 
   const say = (kind: 'ok' | 'err', text: string) => setToast({ kind, text });
+
+  /**
+   * Join a group by its code, always with an answer.
+   *
+   * Every call site did `const r = await joinGroupByCode(...); say(...)` with no
+   * failure path: a rejected request left the Join button doing nothing at all,
+   * so a wrong code and a dead connection looked identical.
+   */
+  const joinWithCode = async (code: string, onJoined?: () => void) => {
+    try {
+      const r = await joinGroupByCode(code);
+      say(r.ok ? 'ok' : 'err', r.message);
+      if (r.ok) onJoined?.();
+    } catch (err) {
+      say('err', userFacingMessage(String((err as Error)?.message || err), 'Group join nahi hua — connection check karke dobara try karein.'));
+    }
+  };
 
   const groupsWithChannel = useMemo(
     () =>
@@ -380,10 +398,7 @@ export const StudyGroupsView: React.FC = () => {
                       <button
                         type="button"
                         className="btn btn-sm btn-primary ml-auto"
-                        onClick={async () => {
-                          const r = await joinGroupByCode(g.joinCode);
-                          say(r.ok ? 'ok' : 'err', r.message);
-                        }}
+                        onClick={() => void joinWithCode(g.joinCode)}
                       >
                         <Plus className="ic" aria-hidden="true" />
                         Join group
@@ -417,20 +432,14 @@ export const StudyGroupsView: React.FC = () => {
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                 onKeyDown={async (e) => {
                   if (e.key === 'Enter' && joinCode.trim()) {
-                    const r = await joinGroupByCode(joinCode);
-                    say(r.ok ? 'ok' : 'err', r.message);
-                    if (r.ok) setJoinCode('');
+                    await joinWithCode(joinCode, () => setJoinCode(''));
                   }
                 }}
               />
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={async () => {
-                  const r = await joinGroupByCode(joinCode);
-                  say(r.ok ? 'ok' : 'err', r.message);
-                  if (r.ok) setJoinCode('');
-                }}
+                onClick={() => void joinWithCode(joinCode, () => setJoinCode(''))}
               >
                 Join
               </button>

@@ -3,6 +3,7 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { timeAgo } from '../../lib/studyKit';
 import { copyText } from '../../lib/clipboard';
+import { userFacingMessage } from '../../lib/userFacingError';
 import type { SubjectName } from '../../types';
 import {
   Users,
@@ -58,6 +59,23 @@ export const StudyGroupsView: React.FC = () => {
   const [tab, setTab] = useState<'mine' | 'browse'>('mine');
 
   const say = (kind: 'ok' | 'err', text: string) => setToast({ kind, text });
+
+  /**
+   * Join a group by its code, always with an answer.
+   *
+   * Every call site did `const r = await joinGroupByCode(...); say(...)` with no
+   * failure path: a rejected request left the Join button doing nothing at all,
+   * so a wrong code and a dead connection looked identical.
+   */
+  const joinWithCode = async (code: string, onJoined?: () => void) => {
+    try {
+      const r = await joinGroupByCode(code);
+      say(r.ok ? 'ok' : 'err', r.message);
+      if (r.ok) onJoined?.();
+    } catch (err) {
+      say('err', userFacingMessage(String((err as Error)?.message || err), 'Group join nahi hua — connection check karke dobara try karein.'));
+    }
+  };
 
   const groupsWithChannel = useMemo(
     () =>
@@ -309,7 +327,7 @@ export const StudyGroupsView: React.FC = () => {
                       </Button>
                     )}
                     {!isMember && (
-                      <Button variant="ghost" className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-bold transition" onClick={async () => { const r = await joinGroupByCode(g.joinCode); say(r.ok ? 'ok' : 'err', r.message); }}>
+                      <Button variant="ghost" className="inline-flex items-center gap-1.5 ml-auto bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg px-3 py-2 text-xs font-bold transition" onClick={() => void joinWithCode(g.joinCode)}>
                         <Plus className="w-3.5 h-3.5" /> Join group
                       </Button>
                     )}
@@ -336,19 +354,13 @@ export const StudyGroupsView: React.FC = () => {
                 onChange={(e) => setJoinCode(e.target.value.toUpperCase())}
                 onKeyDown={async (e) => {
                   if (e.key === 'Enter' && joinCode.trim()) {
-                    const r = await joinGroupByCode(joinCode);
-                    say(r.ok ? 'ok' : 'err', r.message);
-                    if (r.ok) setJoinCode('');
+                    await joinWithCode(joinCode, () => setJoinCode(''));
                   }
                 }}
               />
               <Button variant="ghost"
                 className={btnPrimary}
-                onClick={async () => {
-                  const r = await joinGroupByCode(joinCode);
-                  say(r.ok ? 'ok' : 'err', r.message);
-                  if (r.ok) setJoinCode('');
-                }}
+                onClick={() => void joinWithCode(joinCode, () => setJoinCode(''))}
               >
                 Join
               </Button>

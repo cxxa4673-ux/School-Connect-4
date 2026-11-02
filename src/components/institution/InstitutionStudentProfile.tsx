@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { Award, ClipboardCheck, Trash2, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import {
@@ -95,7 +96,18 @@ const InstitutionStudentProfile: React.FC<{
   );
 
   const doMove = async (toBatchId: string) => {
-    const result = await moveStudentToBatch(studentId, toBatchId);
+    let result: Awaited<ReturnType<typeof moveStudentToBatch>>;
+    try {
+      result = await moveStudentToBatch(studentId, toBatchId);
+    } catch (err) {
+      // A throw left the profile with no status line and the batch selector
+      // still on the new value, as if the move had happened.
+      setNote({
+        ok: false,
+        text: userFacingMessage(String((err as Error)?.message || err), 'Student ko batch me move nahi kar paye. Dobara try karein.'),
+      });
+      return;
+    }
     setNote({ ok: result.ok, text: result.message });
     setMoveTo('');
   };
