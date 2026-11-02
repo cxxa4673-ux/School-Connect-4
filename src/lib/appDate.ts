@@ -228,3 +228,20 @@ export function formatAppDateTime(value: string | number | Date | null | undefin
     return empty;
   }
 }
+
+/** Clock-only, for message/attempt rows: `09:05 pm`, or `—`. */
+export function formatAppTime(value: string | number | Date | null | undefined, empty = '—'): string {
+  if (value === null || value === undefined || value === '') return empty;
+  const stamp =
+    value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(String(value).trim());
+  if (!Number.isFinite(stamp)) return empty;
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: APP_TIME_ZONE,
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(stamp));
+  } catch {
+    return empty;
+  }
+}

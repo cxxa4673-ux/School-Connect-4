@@ -19,7 +19,7 @@ import {
 import { teacherInitials } from './TeacherPortalShell';
 import { TeacherPager } from './TeacherPager';
 import { useClientPage } from '../../lib/useClientPage';
-import { dateInAppZoneFromIso } from '../../lib/appDate';
+import { dateInAppZoneFromIso, formatAppDate } from '../../lib/appDate';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { authorizedFetch } from '../../services/serverAuth';
 import {
@@ -891,12 +891,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                                   <span className="chip chip-quiet">Note only</span>
                                 )}
                                 <span className="cell-sub">
-                                  {handed.submittedAt
-                                    ? new Date(handed.submittedAt).toLocaleDateString(undefined, {
-                                        day: 'numeric',
-                                        month: 'short',
-                                      })
-                                    : ''}
+                                  {handed.submittedAt ? formatAppDate(handed.submittedAt, '') : ''}
                                   {handed.note ? `${handed.submittedAt ? ' · ' : ''}${handed.note}` : ''}
                                 </span>
                               </span>

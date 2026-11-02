@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { formatAppDate } from '../../lib/appDate';
+import { formatAppDate, formatAppTime } from '../../lib/appDate';
 import { attemptKind } from '../../lib/preparation';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, prepExamsFor } from '../../lib/trackRules';
@@ -159,7 +159,7 @@ export const TestHistoryView: React.FC = () => {
                   <span className="text-slate-500">•</span>
                   <span className="text-xs text-slate-400 font-mono">
                     {formatAppDate(attempt.completedAt)} at{' '}
-                    {new Date(attempt.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {formatAppTime(attempt.completedAt)}
                   </span>
                 </div>
                 <h3 className="text-sm font-bold text-white">{attempt.testTitle || 'Untitled paper'}</h3>

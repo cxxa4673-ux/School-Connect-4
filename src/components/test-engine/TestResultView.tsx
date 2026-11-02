@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { formatAppDate } from '../../lib/appDate';
+import { formatAppDate, formatAppDateTime } from '../../lib/appDate';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
@@ -188,7 +188,7 @@ export const TestResultView: React.FC = () => {
                 Scorecard Evaluated
               </span>
               <span className="text-xs text-slate-400 font-mono">
-                {new Date(latestAttempt.completedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                {formatAppDateTime(latestAttempt.completedAt)}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">

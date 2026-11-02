@@ -6,6 +6,7 @@
  * file ko exempt karta hai — marker hataya to test fail hoga.
  */
 import React, { useCallback, useEffect, useState } from 'react';
+import { formatAppDateTime } from '../../lib/appDate';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -360,7 +361,7 @@ export const GoogleLoginDoctor: React.FC = () => {
 
               <p className="text-xs text-slate-500">
                 Raw verdict: <code className="font-mono">/api/auth/diagnostics</code>
-                {panel.checkedAt ? ` · checked ${new Date(panel.checkedAt).toLocaleTimeString()}` : ''}
+                {panel.checkedAt ? ` · checked ${formatAppDateTime(panel.checkedAt)}` : ''}
               </p>
             </>
           ) : (

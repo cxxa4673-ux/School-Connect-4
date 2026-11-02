@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
@@ -305,7 +306,7 @@ export const FriendsView: React.FC = () => {
                         </div>
                         <p className="text-xs text-slate-500 font-mono mt-0.5">{f.friendSchoolConnectId}</p>
                         <p className="text-xs text-slate-400 mt-1 line-clamp-2">
-                          {isDemoAccount && directory ? `${directory.standardClass} • ${directory.bio}` : f.since ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : 'Friend'}
+                          {isDemoAccount && directory ? `${directory.standardClass} • ${directory.bio}` : f.since ? `Friends since ${formatAppDate(f.since)}` : 'Friend'}
                         </p>
                       </div>
                       {isDemoAccount && directory?.status && (
