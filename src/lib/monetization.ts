@@ -1,5 +1,5 @@
 import type { Institution, Question, Test, TestAttempt, UserProfile } from '../types';
-import { dateInAppZone } from './appDate';
+import { dateInAppZone, daysBetweenIso } from './appDate';
 
 export type PlanBand = 'free' | 'junior' | 'senior';
 export type PlanDurationId = '1m' | '3m' | '6m' | '1y';
@@ -1075,11 +1075,20 @@ export function calculateRoundMonthTopUp(
   totalTopUpAmountInr: number;
   alignedExpiryDate: string;
 } {
-  const expMs = Date.parse(license.expiryDate);
-  const diffDays = Number.isFinite(expMs)
-    ? Math.max(1, Math.ceil((expMs - now.getTime()) / 86400000))
-    : 180;
-  const wholeMonthsRemaining = Math.max(1, Math.min(12, Math.round(diffDays / 30)));
+  const today = dateInAppZone(now);
+  const expiryMs = /^\d{4}-\d{2}-\d{2}$/.test(license.expiryDate)
+    ? Date.parse(`${license.expiryDate}T00:00:00.000Z`)
+    : Number.NaN;
+  const validExpiryDate = Number.isFinite(expiryMs) && new Date(expiryMs).toISOString().slice(0, 10) === license.expiryDate;
+  const diffDays = validExpiryDate ? daysBetweenIso(today, license.expiryDate) : null;
+  const licenseCanTakeTopUp = license.status === 'active' || license.status === 'trial';
+  // Expiry is a school-calendar date, not an instant at midnight UTC. Treat
+  // the plan as valid through its displayed expiry date in Asia/Kolkata, and
+  // use whole calendar days so UTC rollover cannot expire it early. A paused,
+  // grace-period, or expired license must be reactivated/renewed first.
+  const wholeMonthsRemaining = !licenseCanTakeTopUp || diffDays === null || diffDays < 0
+    ? 0
+    : Math.max(1, Math.min(12, Math.round(diffDays / 30)));
 
   const plan =
     config.schoolPlans.find((s) => s.tier === license.planTier) || config.schoolPlans[0];
@@ -1089,8 +1098,9 @@ export function calculateRoundMonthTopUp(
       ? license.customPricePerStudentMoInr
       : defaultMo || 99;
 
-  const cleanSeats = Math.max(1, Math.floor(extraSeats));
-  const totalTopUpAmountInr = cleanSeats * monthlyRatePerSeatInr * wholeMonthsRemaining;
+  const cleanSeats = Number.isSafeInteger(extraSeats) && extraSeats > 0 ? extraSeats : 0;
+  const calculatedTotal = cleanSeats * monthlyRatePerSeatInr * wholeMonthsRemaining;
+  const totalTopUpAmountInr = Number.isFinite(calculatedTotal) && calculatedTotal > 0 ? calculatedTotal : 0;
 
   return {
     wholeMonthsRemaining,

@@ -1661,3 +1661,90 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
+
+/* ------------------------------------------------------------------------
+   Student-seat and fee ledgers — inherit the campus role's light/dark tokens.
+   ------------------------------------------------------------------------ */
+.inst-portal .seat-summary-heading { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px 14px; margin-bottom:14px; }
+.inst-portal .seat-plan-label,
+.inst-portal .seat-swap-note { display:inline-flex; align-items:center; gap:6px; color:var(--rg-muted); font-size:.78rem; font-weight:700; }
+.inst-portal .seat-plan-label { color:var(--rg-primary); }
+.inst-portal .seat-summary-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px; }
+.inst-portal .seat-summary-tile,
+.inst-portal .fee-summary-tile { display:flex; min-width:0; flex-direction:column; gap:4px; padding:12px 14px; border:1px solid var(--rg-line); border-radius:12px; background:var(--rg-surface-2); color:var(--rg-ink); }
+.inst-portal .seat-summary-tile span,
+.inst-portal .fee-summary-tile span { color:var(--rg-muted); font-size:.72rem; font-weight:700; }
+.inst-portal .seat-summary-tile strong,
+.inst-portal .fee-summary-tile strong { overflow-wrap:anywhere; font-size:1.12rem; font-weight:800; font-variant-numeric:tabular-nums; }
+.inst-portal .seat-summary-tile.is-good,
+.inst-portal .fee-summary-tile.is-good { border-color:color-mix(in srgb,var(--rg-good) 28%,var(--rg-line)); background:var(--rg-good-soft); }
+.inst-portal .seat-summary-tile.is-good strong,
+.inst-portal .fee-summary-tile.is-good strong { color:var(--rg-good); }
+.inst-portal .seat-summary-tile.is-warn,
+.inst-portal .fee-summary-tile.is-warn { border-color:color-mix(in srgb,var(--rg-warn) 28%,var(--rg-line)); background:var(--rg-warn-soft); }
+.inst-portal .seat-summary-tile.is-warn strong,
+.inst-portal .fee-summary-tile.is-warn strong { color:var(--rg-warn); }
+.inst-portal .seat-summary-tile.is-info { border-color:color-mix(in srgb,var(--rg-info) 28%,var(--rg-line)); background:var(--rg-info-soft); }
+.inst-portal .seat-summary-tile.is-info strong { color:var(--rg-info); }
+.inst-portal .seat-summary-tile.is-accent { border-color:color-mix(in srgb,var(--rg-accent) 38%,var(--rg-line)); background:var(--rg-accent-soft); }
+.inst-portal .seat-summary-tile.is-accent strong { color:var(--rg-ink-2); font-size:.95rem; }
+.inst-portal .seat-key-box { display:grid; gap:8px; margin-top:14px; padding:14px; border:1px solid var(--rg-line); border-radius:12px; background:var(--rg-surface-2); }
+.inst-portal .seat-key-controls { display:flex; flex-wrap:wrap; gap:8px; }
+.inst-portal .seat-key-controls .form-control { flex:1 1 240px; }
+.inst-portal .seat-topup-layout { display:grid; grid-template-columns:minmax(160px,.8fr) minmax(280px,1.4fr); align-items:end; gap:14px; }
+.inst-portal .seat-topup-layout > .notice,
+.inst-portal .seat-topup-layout > .panel-sub,
+.inst-portal .seat-topup-action { grid-column:1/-1; }
+.inst-portal .seat-topup-quantity { display:block; }
+.inst-portal .seat-topup-quote { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px 14px; min-height:72px; padding:12px 14px; border:1px solid color-mix(in srgb,var(--rg-primary) 24%,var(--rg-line)); border-radius:12px; background:var(--rg-primary-soft); }
+.inst-portal .seat-topup-quote span { display:flex; flex-direction:column; gap:2px; color:var(--rg-ink-2); font-size:.78rem; }
+.inst-portal .seat-topup-quote span b { color:var(--rg-muted); font-size:.68rem; text-transform:uppercase; letter-spacing:.04em; }
+.inst-portal .seat-topup-quote strong { grid-column:1/-1; color:var(--rg-primary); font-size:1rem; }
+.inst-portal .seat-topup-action { display:grid; gap:7px; }
+.inst-portal .seat-topup-message { color:var(--rg-good); font-size:.75rem; }
+.inst-portal .class-batch-sub { max-width:150px; overflow:hidden; text-overflow:ellipsis; }
+.inst-portal .student-row-actions { display:flex; align-items:center; justify-content:flex-end; gap:7px; }
+.inst-portal .seat-row-select { min-width:128px; width:auto; padding:.35rem 1.9rem .35rem .6rem; font-size:.75rem; }
+.inst-portal .fee-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.inst-portal .fee-summary-grid-compact { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:16px; }
+.inst-portal .fee-summary-tile small { color:var(--rg-muted); font-size:.72rem; }
+.inst-portal .fee-ledger-searchbox { display:flex; align-items:center; gap:8px; }
+.inst-portal .fee-ledger-searchbox svg { color:var(--rg-muted); }
+.inst-portal .fee-student-link { display:grid; gap:2px; padding:0; border:0; background:transparent; color:var(--rg-ink); text-align:left; font:inherit; font-weight:700; cursor:pointer; }
+.inst-portal .fee-student-link:hover span { color:var(--rg-primary); text-decoration:underline; text-underline-offset:3px; }
+.inst-portal .fee-student-link small { color:var(--rg-muted); font-size:.72rem; font-weight:500; }
+.inst-portal .fee-ledger-table td,
+.inst-portal .fee-ledger-table th { white-space:nowrap; }
+.inst-portal .fee-entry-form { display:grid; gap:14px; margin:4px 0 16px; padding:16px; border:1px solid var(--rg-line); border-radius:12px; background:var(--rg-surface-2); }
+.inst-portal .fee-entry-form-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; }
+.inst-portal .fee-entry-form-head h3 { margin:0; font-size:.95rem; font-weight:800; }
+.inst-portal .fee-entry-form-head p { margin:3px 0 0; color:var(--rg-muted); font-size:.75rem; }
+.inst-portal .fee-entry-kind { display:flex; flex-wrap:wrap; gap:6px; }
+.inst-portal .fee-entry-kind .btn { display:inline-flex; align-items:center; gap:5px; }
+.inst-portal .fee-entry-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.inst-portal .fee-entry-note { grid-column:1/-1; }
+.inst-portal .fee-entry-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
+.inst-portal .fee-entry-actions .panel-sub { margin:0; }
+.inst-portal .fee-history-scroll { margin-top:10px; }
+.inst-portal .fee-entry-amount { font-weight:800; white-space:nowrap; }
+@media (max-width: 991.98px) {
+  .inst-portal .seat-summary-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .inst-portal .seat-topup-layout { grid-template-columns:1fr 1.5fr; }
+  .inst-portal .seat-topup-action { grid-column:1/-1; }
+}
+@media (max-width: 767.98px) {
+  .inst-portal .seat-summary-grid,
+  .inst-portal .fee-summary-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .inst-portal .fee-summary-grid-compact { grid-template-columns:1fr; }
+  .inst-portal .seat-topup-layout { grid-template-columns:1fr; }
+  .inst-portal .seat-topup-action { grid-column:auto; }
+  .inst-portal .fee-entry-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .inst-portal .student-row-actions { align-items:stretch; flex-direction:column; }
+}
+@media (max-width: 479.98px) {
+  .inst-portal .seat-summary-grid,
+  .inst-portal .fee-summary-grid,
+  .inst-portal .fee-entry-grid { grid-template-columns:1fr; }
+  .inst-portal .fee-entry-note { grid-column:auto; }
+  .inst-portal .fee-entry-actions { align-items:stretch; flex-direction:column; }
+}

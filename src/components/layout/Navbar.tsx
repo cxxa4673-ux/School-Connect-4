@@ -69,6 +69,7 @@ const MOBILE_VIEW_TITLES: Partial<Record<AppView, string>> = {
   'institution-faculty': 'Faculty',
   'institution-tests': 'Tests',
   'institution-settings': 'Settings',
+  'institution-payments': 'Student payments',
   'admin-console': 'Admin Console',
   contact: 'Support',
   privacy: 'Privacy',

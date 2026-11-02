@@ -89,6 +89,7 @@ const INSTITUTION_VIEWS: Array<{ view: AppView; marker: RegExp }> = [
   { view: 'institution-attendance', marker: /What the faculty recorded/i },
   { view: 'institution-timetable', marker: /periods down the side/i },
   { view: 'institution-settings', marker: /Campus profile/ },
+  { view: 'institution-payments', marker: /Student payments/ },
 ];
 
 /** New consent contract: exercise the student's actual UI before roster assertions. */

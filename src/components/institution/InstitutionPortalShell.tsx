@@ -19,6 +19,7 @@ import {
   Moon,
   UserPlus,
   Users,
+  WalletCards,
   X,
 } from 'lucide-react';
 import type { AppView } from '../../context/AppContext';
@@ -44,6 +45,7 @@ export type InstitutionTab =
   | 'public-profile'
   | 'join-requests'
   | 'settings'
+  | 'payments'
   | 'audit';
 
 export interface InstitutionRailItem {
@@ -112,6 +114,7 @@ const ICONS: Record<InstitutionTab, React.ElementType> = {
   'public-profile': Globe,
   'join-requests': UserPlus,
   settings: Settings,
+  payments: WalletCards,
   audit: History,
 };
 
@@ -119,7 +122,7 @@ const RAIL_GROUPS: Array<{ heading: string; tabs: InstitutionTab[] }> = [
   { heading: 'Overview', tabs: ['overview'] },
   { heading: 'Campus', tabs: ['students', 'faculty', 'batches'] },
   { heading: 'Academics', tabs: ['tests', 'attendance', 'timetable'] },
-  { heading: 'School office', tabs: ['public-profile', 'join-requests', 'settings', 'audit'] },
+  { heading: 'School office', tabs: ['public-profile', 'join-requests', 'payments', 'settings', 'audit'] },
 ];
 
 const THEME_KEY = 'sc-institution-theme';

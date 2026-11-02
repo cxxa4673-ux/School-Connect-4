@@ -2,6 +2,7 @@ import React from 'react';
 import { BookOpen, Check, Copy, GraduationCap, Pencil, Target } from 'lucide-react';
 import type { UserProfile } from '../../types';
 import { avatarSrc } from '../../lib/avatar';
+import { Button } from '../ui/Button';
 import './studentProfileOverview.css';
 
 export type StudentProfileGoal = {
@@ -89,10 +90,10 @@ export const StudentProfileOverview: React.FC<StudentProfileOverviewProps> = ({
           )}
         </div>
         {!isEditing && (
-          <button className="student-profile-edit" type="button" onClick={onEdit}>
+          <Button className="student-profile-edit" variant="primary" size="sm" type="button" onClick={onEdit}>
             <Pencil size={15} aria-hidden="true" />
             <span>Edit</span>
-          </button>
+          </Button>
         )}
       </div>
 
@@ -102,15 +103,17 @@ export const StudentProfileOverview: React.FC<StudentProfileOverviewProps> = ({
             <span className="student-profile-label">Your School-Connect ID</span>
             <code>{profile.schoolConnectId}</code>
           </div>
-          <button
+          <Button
             className="student-profile-copy"
+            variant="secondary"
+            size="sm"
             type="button"
             onClick={() => void onCopyId()}
             aria-label={copied ? 'School-Connect ID copied' : 'Copy School-Connect ID'}
           >
             {copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}
             <span>{copied ? 'Copied' : 'Copy ID'}</span>
-          </button>
+          </Button>
         </div>
       )}
 
@@ -176,9 +179,9 @@ export const StudentProfileOverview: React.FC<StudentProfileOverviewProps> = ({
 
       <nav className="student-profile-shortcuts" aria-label="Profile sections">
         {SECTIONS.map((section) => (
-          <button key={section.id} type="button" onClick={() => jumpTo(section.id)}>
+          <Button key={section.id} type="button" variant="ghost" size="sm" onClick={() => jumpTo(section.id)}>
             {section.label}
-          </button>
+          </Button>
         ))}
       </nav>
     </section>

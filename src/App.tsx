@@ -65,7 +65,7 @@ const TeacherDashboard = lazy(() =>
  * still lazy: the route table must know the tab name before the console's code
  * has loaded.
  */
-const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' | 'batches' | 'tests' | 'attendance' | 'timetable' | 'settings' | 'public-profile' | 'join-requests' => {
+const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' | 'batches' | 'tests' | 'attendance' | 'timetable' | 'settings' | 'payments' | 'public-profile' | 'join-requests' => {
   switch (view) {
     case 'institution-batches':
       return 'batches';
@@ -81,6 +81,8 @@ const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' |
       return 'timetable';
     case 'institution-settings':
       return 'settings';
+    case 'institution-payments':
+      return 'payments';
     case 'institution-public-profile':
       return 'public-profile';
     case 'institution-join-requests':
@@ -314,6 +316,7 @@ const INSTITUTION_PORTAL_VIEWS = new Set<AppView>([
   'institution-faculty',
   'institution-tests',
   'institution-settings',
+  'institution-payments',
   'institution-attendance',
   'institution-timetable',
   'institution-public-profile',
@@ -521,6 +524,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'institution-faculty':
     case 'institution-tests':
     case 'institution-settings':
+    case 'institution-payments':
     case 'institution-attendance':
     case 'institution-timetable':
     // Institute Discovery admin screens (same console, different initial tab)
