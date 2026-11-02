@@ -1878,7 +1878,7 @@ export const DoubtChatSystem: React.FC = () => {
                             <img
                               src={avatarSrc(msg.senderAvatar) || PLACEHOLDER_IMAGE}
                               alt={msg.senderName}
-                              className="h-8 w-8 rounded-full border border-slate-700/70 object-cover shadow-sm"
+                              className="h-8 w-8 rounded-full border border-slate-700/70 object-contain shadow-sm"
                               referrerPolicy="no-referrer"
                             />
                           )}
