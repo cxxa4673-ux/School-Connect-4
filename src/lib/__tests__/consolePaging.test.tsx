@@ -1,9 +1,8 @@
 /** @vitest-environment jsdom */
 /**
  * THE FOUR-ROW CROP —
- * "Published papers me 8 dikha rha hai baki sb khali... bas ek bar me 4 hi kyu
- * dikh rha hai... har tab ke anusar alg alg limit rkho, or baki us limit se jo
- * jyada ho use next page pr kr do".
+ * "Published papers me bas 4 hi kyu dikh rha hai... har tab ke anusar alg alg
+ * limit rkho, or baki us limit se jyada ho use next page pr kr do".
  *
  * Two defects sat behind that report, and both are pinned here:
  *
@@ -123,6 +122,15 @@ describe('per-tab page sizes — never the four-row crop', () => {
     expect(body).not.toMatch(/overflow-y\s*:\s*(auto|scroll)/);
     expect(body).toMatch(/overflow-x\s*:\s*auto/);
   });
+
+  it('lets the whole papers page render without an inner vertical scrollbar', () => {
+    const css = readFileSync(resolve(__dirname, '../../styles/institutionPortalExtras.css'), 'utf8');
+    const block = css.match(/\.inst-portal \.inst-paper-table-scroll\s*\{([^}]*)\}/);
+    expect(block, 'paper table scroll rule disappeared').toBeTruthy();
+    expect(block![1]).toMatch(/height\s*:\s*auto/);
+    expect(block![1]).toMatch(/max-height\s*:\s*none/);
+    expect(block![1]).toMatch(/overflow-y\s*:\s*hidden/);
+  });
 });
 
 describe('campus console — the staff roster pages instead of cropping', () => {
@@ -186,22 +194,25 @@ describe('campus console — papers and results page independently', () => {
     };
   });
 
-  it('renders what the header counts, eight papers at a time', () => {
+  it('shows ten papers per page and keeps the remainder behind numbered pages', () => {
     render(<InstitutionTests />);
 
     expect(rowsIn('Campus papers')).toHaveLength(PAGE_SIZE.papers);
     expect(screen.getByText(`1–${PAGE_SIZE.papers} of 16 papers`)).toBeTruthy();
-    // The header count and the footer count agree: 16, not "8 shown".
+    // The header count and footer count agree: all 16 exist, 10 are on page one.
     expect(screen.getByText(/16 papers available/i)).toBeTruthy();
 
     const papersFoot = within(
       screen.getByRole('table', { name: 'Campus papers' }).closest('.panel') as HTMLElement,
     );
-    fireEvent.click(papersFoot.getByRole('button', { name: 'Next page' }));
+    expect(papersFoot.getByRole('button', { name: 'Page 1' })).toBeTruthy();
+    expect(papersFoot.getByRole('button', { name: 'Page 2' })).toBeTruthy();
+    fireEvent.click(papersFoot.getByRole('button', { name: 'Page 2' }));
 
-    expect(screen.getByText(`9–16 of 16 papers`)).toBeTruthy();
+    expect(screen.getByText(`${PAGE_SIZE.papers + 1}–16 of 16 papers`)).toBeTruthy();
+    expect(rowsIn('Campus papers')).toHaveLength(16 - PAGE_SIZE.papers);
     const titles = rowsIn('Campus papers').map((row) => row.textContent || '');
-    expect(titles[0]).toContain('Paper 8');
+    expect(titles[0]).toContain('Paper 6');
     expect(titles[0]).not.toContain('Paper 16');
   });
 

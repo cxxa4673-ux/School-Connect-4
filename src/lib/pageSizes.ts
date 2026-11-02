@@ -17,7 +17,7 @@
  *
  * Budget: ~620px of row space under a page header on a 900px-tall window.
  *
- *   papers      two-line paper rows, half-width panel     8 × 58 = 464
+ *   papers      two-line paper rows, half-width panel    10 × 58 = 580
  *   results     compact attempt rows, half-width panel    8 × 52 = 416
  *   roster      avatar rows, full-width panel            10 × 58 = 580
  *   staff       avatar rows + action buttons             10 × 58 = 580
@@ -33,7 +33,7 @@
  * back to the CSS.
  */
 export const PAGE_SIZE = {
-  papers: 8,
+  papers: 10,
   results: 8,
   roster: 10,
   staff: 10,

@@ -1660,7 +1660,8 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
   // Admissions — a school office that shows an empty "join requests" tab looks
   // broken, so three requests are waiting and one was refused (with the reason
   // a real office would give). They are snapshots only: no auth account is
-  // created for them, and the whole list disappears with the dataset.
+  // created for them, approval/rejection updates this demo roster locally, and
+  // the whole list disappears with the dataset.
   const joinRequests = [
     {
       id: id('jr_1'),
@@ -1670,6 +1671,11 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       studentClass: 'Class 11',
       studentTargetExam: 'JEE Main',
       studentCity: 'Kolkata',
+      studentAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=harsh-vardhan-singh',
+      studentMemberSince: stamp(14, 8, 0),
+      studentMaskedEmail: 'h***@demo.schoolconnect.in',
+      studentAttemptStatus: 'Preparing for JEE Main',
+      studentAttemptYear: '2027',
       studentNote: 'PCB se PCM me shift hona chahta hoon — 11-A me seat hai?',
       institutionId: principal.id,
       institutionCode,
@@ -1685,6 +1691,11 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       studentClass: 'Class 9',
       studentTargetExam: 'CBSE',
       studentCity: 'Howrah',
+      studentAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=fatima-sheikh',
+      studentMemberSince: stamp(13, 8, 0),
+      studentMaskedEmail: 'f***@demo.schoolconnect.in',
+      studentAttemptStatus: 'CBSE student',
+      studentAttemptYear: '2030',
       studentNote: 'Bahan yahin padhti hai (9-B) — usi school me admission chahiye.',
       institutionId: principal.id,
       institutionCode,
@@ -1698,7 +1709,11 @@ export function buildDemoSchool({ ownerId, schoolName, today }: BuildOptions): D
       studentName: 'Devansh Kulkarni',
       studentSchoolConnectId: `SC-STU-${nextNumericCode()}`,
       studentClass: 'Class 6',
+      studentTargetExam: 'CBSE',
       studentCity: 'Kolkata',
+      studentAvatar: 'https://api.dicebear.com/7.x/avataaars/svg?seed=devansh-kulkarni',
+      studentMemberSince: stamp(12, 8, 0),
+      studentMaskedEmail: 'd***@demo.schoolconnect.in',
       studentNote: 'Transport route Salt Lake side chalta hai?',
       institutionId: principal.id,
       institutionCode,
