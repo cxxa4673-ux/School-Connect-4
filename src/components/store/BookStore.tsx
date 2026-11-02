@@ -217,6 +217,12 @@ export const BookStore: React.FC = () => {
 
       // Gateway ka checkout (Razorpay) — gateway configured hone par.
       if (checkout && String(checkout.provider) === 'razorpay') {
+        const launchFailed = (err: unknown) => {
+          setNotice(
+            `Payment ho gaya lagta hai, par verify karte waqt problem aayi (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). "Meri Study" check karein — access kuch minute me apne aap aa jayega. Dobara paisa na bhejein.`,
+            'err',
+          );
+        };
         const launched = await launchGatewayCheckout(checkout.payload, async (payload) => {
           const verified = await verifyThroughServer({ ...(payload as object), orderId: order.id });
           if (!verified.ok) {
@@ -248,7 +254,7 @@ export const BookStore: React.FC = () => {
               ? `Ho gaya! "${item.title}" ab Meri Study me hai.`
               : `Ho gaya! "${item.title}" ab Meri Study me hai (offline mode).`,
           );
-        });
+        }, launchFailed);
         if (!launched) {
           commitOrders([...orders, order]);
           setNotice(
@@ -273,7 +279,7 @@ export const BookStore: React.FC = () => {
     } catch (err) {
       setNotice(
         err instanceof Error && err.message
-          ? `Kuch gadbad hui: ${err.message}`
+          ? `Kuch gadbad hui: ${userFacingMessage(err.message, 'order nahi ban paya. Dobara try karo.')}`
           : 'Kuch gadbad hui. Dobara try karo.',
       );
     } finally {
@@ -1187,7 +1193,13 @@ const loadRazorpayScript = (): Promise<boolean> =>
  */
 const launchGatewayCheckout = async (
   payload: Record<string, unknown>,
-  onDone: (response: RazorpayHandlerResponse) => void,
+  onDone: (response: RazorpayHandlerResponse) => void | Promise<void>,
+  /**
+   * `onDone` is async (verify → unlock). Razorpay calls it from its own event
+   * handler, so a rejection inside it was an unhandled one: the payment window
+   * was already closed and the buyer got no word about what happened next.
+   */
+  onFailed?: (err: unknown) => void,
 ): Promise<boolean> => {
   const w = window as unknown as {
     Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
@@ -1198,7 +1210,12 @@ const launchGatewayCheckout = async (
   }
   const checkout = new w.Razorpay({
     ...payload,
-    handler: (response: RazorpayHandlerResponse) => onDone(response),
+    handler: (response: RazorpayHandlerResponse) => {
+      void Promise.resolve(onDone(response)).catch((err) => {
+        console.error('[store] post-payment step failed', err);
+        onFailed?.(err);
+      });
+    },
     theme: { color: '#2563eb' },
   });
   checkout.open();
