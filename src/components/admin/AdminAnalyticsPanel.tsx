@@ -10,6 +10,7 @@
  * Naye platform pe 0 hona normal hai.
  */
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
@@ -97,11 +98,26 @@ export const AdminAnalyticsPanel: React.FC = () => {
     if (!purgeArmed) return;
     setPurging(true);
     setPurgeMsg('');
-    const res = await purgePlatformTables(
-      Array.from(picked),
-      { confirmUserData: userDataPicked.length > 0 },
-      me,
-    );
+    let res: Awaited<ReturnType<typeof purgePlatformTables>>;
+    try {
+      res = await purgePlatformTables(
+        Array.from(picked),
+        { confirmUserData: userDataPicked.length > 0 },
+        me,
+      );
+    } catch (err) {
+      /**
+       * This is the destructive path: a thrown call left the dialog spinning
+       * with no word on whether anything was deleted — the operator has to
+       * decide whether to run it again.
+       */
+      setPurgeMsg(
+        `❌ Purge ka jawab nahi mila: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karke admin audit dekhein.')} — dobara chalane se pehle Admin audit me result dekhein.`,
+      );
+      return;
+    } finally {
+      setPurging(false);
+    }
     if (res.ok) {
       const results = (res.data as any)?.results || {};
       const summary = Object.entries(results)
@@ -113,7 +129,6 @@ export const AdminAnalyticsPanel: React.FC = () => {
     } else {
       setPurgeMsg(`❌ Purge fail: ${res.message}`);
     }
-    setPurging(false);
   };
 
   const Card: React.FC<{ icon: React.ReactNode; label: string; value: React.ReactNode; sub?: string; tone?: string }> = ({ icon, label, value, sub, tone = 'text-slate-100' }) => (

@@ -4,6 +4,7 @@
  * responsive admin navigation.
  */
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { formatAppDate } from '../../lib/appDate';
 import {
   Activity,
@@ -217,12 +218,23 @@ const AdminApprovalsPanel: React.FC = () => {
       return;
     }
     setBusyId(row.id);
-    const res = await reviewAdminListing(row.id, approve, noteFor === row.id ? note.trim() : '', {
-      id: currentUser.id,
-      email: currentUser.email,
-      role: currentUser.role,
-    });
-    setBusyId('');
+    let res: Awaited<ReturnType<typeof reviewAdminListing>>;
+    try {
+      res = await reviewAdminListing(row.id, approve, noteFor === row.id ? note.trim() : '', {
+        id: currentUser.id,
+        email: currentUser.email,
+        role: currentUser.role,
+      });
+    } catch (err) {
+      // A throw left `busyId` set, so that row's Approve/Reject stayed disabled
+      // for the rest of the session and nothing was said about the listing.
+      setFlash(
+        userFacingMessage(String((err as Error)?.message || err), 'Review save nahi hua — connection check karke dobara try karein.'),
+      );
+      return;
+    } finally {
+      setBusyId('');
+    }
     if (res.ok) {
       setFlash(approve ? `✅ ${row.name} ab public directory me live hai.` : `✖ ${row.name} reject ho gayi — reason institute ko dikhega.`);
       setNoteFor('');
