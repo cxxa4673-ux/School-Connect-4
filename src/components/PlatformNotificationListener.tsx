@@ -62,7 +62,15 @@ export const PlatformNotificationListener: React.FC = () => {
     let active = true;
 
     const poll = async () => {
-      const result = await fetchMyPlatformNotifications(since, profile);
+      let result: Awaited<ReturnType<typeof fetchMyPlatformNotifications>>;
+      try {
+        result = await fetchMyPlatformNotifications(since, profile);
+      } catch {
+        // Polling is `void`ed by an interval: a throw here was an unhandled
+        // rejection and the announcements stopped for that tick with nothing to
+        // retry. Swallow it and let the next poll try again.
+        return;
+      }
       if (!active || !result.ok || !result.data) return;
       const notices = result.data.notifications;
       if (!notices.length) {
@@ -106,8 +114,8 @@ export const PlatformNotificationListener: React.FC = () => {
       }
     };
 
-    void poll();
-    const timer = window.setInterval(() => { void poll(); }, POLL_MS);
+    void poll().catch(() => { /* never an unhandled rejection from a timer */ });
+    const timer = window.setInterval(() => { void poll().catch(() => {}); }, POLL_MS);
     return () => {
       active = false;
       window.clearInterval(timer);
