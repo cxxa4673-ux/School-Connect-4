@@ -202,7 +202,7 @@ export const LibraryManage: React.FC<{
     }
   };
 
-  const save = () => {
+  const save = async () => {
     const title = draft.title.trim();
     if (!title) {
       setMsg({ kind: 'err', text: 'Title zaruri hai.' });
@@ -267,16 +267,32 @@ export const LibraryManage: React.FC<{
       sellerId: currentUser.id,
     };
 
-    /** File URL ko sahi jagah bhejo (private table ya listing row). */
-    const persistFileUrl = async (itemId: string) => {
-      if (!privateContent) return;
-      if (fileUrl) await saveItemContent(itemId, fileUrl);
-      else await saveItemContent(itemId, '').catch(() => false);
+    /**
+     * File URL ko sahi jagah bhejo (private table ya listing row).
+     *
+     * Ye awaited hai: school-scoped content ka link private table me rehta hai,
+     * aur link row me nahi hota. Write fail hone par listing "published" dikhti
+     * thi par khulti nahi thi — isliye `false` laut kar caller ko batate hain.
+     */
+    const persistFileUrl = async (itemId: string): Promise<boolean> => {
+      if (!privateContent) return true;
+      try {
+        await saveItemContent(itemId, fileUrl || '');
+        return true;
+      } catch {
+        return false;
+      }
     };
 
     if (draft.id) {
       updateMarketplaceItem(draft.id, payload);
-      void persistFileUrl(draft.id);
+      if (!(await persistFileUrl(draft.id))) {
+        setMsg({
+          kind: 'err',
+          text: `"${title}" ki detail save ho gayi, par file link save nahi hua — students ise khol nahi payenge. Network check karke dobara save karein.`,
+        });
+        return;
+      }
       setMsg({ kind: 'ok', text: `"${title}" update ho gaya — poore app me dikhega.` });
     } else {
       const newId = `lib_${Date.now()}`;
@@ -290,7 +306,19 @@ export const LibraryManage: React.FC<{
         createdAt: new Date().toISOString(),
         ...payload,
       } as ResourceItem);
-      void persistFileUrl(newId);
+      if (!(await persistFileUrl(newId))) {
+        /**
+         * Link ke bina listing dead hai — use wapas hata do, warna library me ek
+         * aisa item reh jayega jise koi khol nahi sakta, aur teacher ko lagega
+         * sab publish ho gaya.
+         */
+        removeMarketplaceItem(newId);
+        setMsg({
+          kind: 'err',
+          text: `"${title}" publish nahi hua — file link save nahi hua. Dobara try karein.`,
+        });
+        return;
+      }
       setMsg({
         kind: 'ok',
         text: draft.publishToStore
