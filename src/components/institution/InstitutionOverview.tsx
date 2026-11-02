@@ -258,9 +258,10 @@ const InstitutionOverview: React.FC<{
           three-panel column beside it produced a card with 400px of blank
           space in it. Cards keep their own height. */}
       <div className="inst-split" style={{ alignItems: 'start' }}>
-        <Panel
-          title="Attendance, week by week"
-          id="inst-att-title"
+        <div className="inst-stack">
+          <Panel
+            title="Attendance, week by week"
+            id="inst-att-title"
           sub={
             trend.length
               ? `${trend.length} week${trend.length === 1 ? '' : 's'} · late arrivals counted as present, shown separately`
@@ -306,6 +307,43 @@ const InstitutionOverview: React.FC<{
             </>
           )}
         </Panel>
+
+          {recentAttempts.length ? (
+            <Panel title="Latest results" id="inst-results-title" sub="Completed attempts across the campus">
+              <div className="table-scroll">
+                <table className="table-data">
+                  <caption className="visually-hidden">Recent test attempts</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Student</th>
+                      <th scope="col">Paper</th>
+                      <th scope="col" className="text-end">
+                        Score
+                      </th>
+                      <th scope="col" className="text-end">
+                        Accuracy
+                      </th>
+                      <th scope="col">When</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {recentAttempts.map((attempt) => (
+                      <tr key={attempt.id}>
+                        <td>{attempt.userName}</td>
+                        <td>{attempt.testTitle}</td>
+                        <td className="num">
+                          {attempt.score} / {attempt.maxScore}
+                        </td>
+                        <td className="num">{Math.round(attempt.accuracy)}%</td>
+                        <td>{shortDate(attempt.completedAt)}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </Panel>
+          ) : null}
+        </div>
 
         <div className="inst-stack">
           <Panel
@@ -473,41 +511,6 @@ const InstitutionOverview: React.FC<{
         </div>
       </div>
 
-      {recentAttempts.length ? (
-        <Panel title="Latest results" id="inst-results-title" sub="Completed attempts across the campus">
-          <div className="table-scroll">
-            <table className="table-data">
-              <caption className="visually-hidden">Recent test attempts</caption>
-              <thead>
-                <tr>
-                  <th scope="col">Student</th>
-                  <th scope="col">Paper</th>
-                  <th scope="col" className="text-end">
-                    Score
-                  </th>
-                  <th scope="col" className="text-end">
-                    Accuracy
-                  </th>
-                  <th scope="col">When</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recentAttempts.map((attempt) => (
-                  <tr key={attempt.id}>
-                    <td>{attempt.userName}</td>
-                    <td>{attempt.testTitle}</td>
-                    <td className="num">
-                      {attempt.score} / {attempt.maxScore}
-                    </td>
-                    <td className="num">{Math.round(attempt.accuracy)}%</td>
-                    <td>{shortDate(attempt.completedAt)}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </Panel>
-      ) : null}
     </div>
   );
 };
