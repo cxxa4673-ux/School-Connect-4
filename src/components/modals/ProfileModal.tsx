@@ -902,7 +902,7 @@ export const ProfileModal: React.FC = () => {
             <img
               src={avatarSrc(isEditing ? draft.avatar : currentUser.avatar)}
               alt={currentUser.name}
-              className="w-14 h-14 rounded-full object-cover border-2 border-blue-500/50"
+              className="w-14 h-14 rounded-full object-contain border-2 border-blue-500/50"
             />
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-bold text-white truncate">
@@ -1516,7 +1516,7 @@ export const ProfileModal: React.FC = () => {
                 <img
                   src={avatarSrc(draft.avatar)}
                   alt="Avatar preview"
-                  className="w-12 h-12 rounded-full object-cover border border-slate-700 shrink-0"
+                  className="w-12 h-12 rounded-full object-contain border border-slate-700 shrink-0"
                 />
                 <div className="flex-1 min-w-0">
                   <span className={labelCls}>Profile photo</span>
@@ -2186,7 +2186,7 @@ export const ProfileModal: React.FC = () => {
                             <img
                               src={avatarSrc(instDraft.logo)}
                               alt="Institution logo preview"
-                              className="h-8 w-8 rounded object-cover border border-slate-700 shrink-0"
+                              className="h-8 w-8 rounded object-contain border border-slate-700 shrink-0"
                             />
                           ) : (
                             <span

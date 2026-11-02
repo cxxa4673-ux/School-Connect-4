@@ -236,7 +236,7 @@ export const PublicInstituteProfileView: React.FC = () => {
               alt={`${inst.name} logo`}
               width={80}
               height={80}
-              className="w-20 h-20 rounded-2xl object-cover shrink-0"
+              className="w-20 h-20 rounded-2xl object-contain shrink-0"
               style={{ border: '3px solid var(--surface)', boxShadow: 'var(--shadow-md)' }}
             />
           ) : (

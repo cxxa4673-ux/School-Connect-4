@@ -754,7 +754,7 @@ export const Navbar: React.FC = () => {
               alt={currentUser.name}
               loading="lazy"
               decoding="async"
-              className="w-7 h-7 shrink-0 rounded-full object-cover border border-blue-500/50"
+              className="w-7 h-7 shrink-0 rounded-full object-contain border border-blue-500/50"
             />
           </Button>
 

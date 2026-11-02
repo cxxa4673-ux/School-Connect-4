@@ -344,7 +344,7 @@ const WaitingRoom: React.FC<{ name: string; avatar: string; label: string }> = (
           alt={name || 'Participant avatar'}
           width={96}
           height={96}
-          className="h-full w-full rounded-full object-cover"
+          className="h-full w-full rounded-full object-contain"
         />
       ) : (
         <User className="h-10 w-10 text-slate-400" />

@@ -199,7 +199,7 @@ export const PublicInstituteProfileView: React.FC = () => {
             alt={`${inst.name} logo`}
             width={80}
             height={80}
-            className="w-20 h-20 rounded-2xl object-cover border-4 border-slate-950"
+            className="w-20 h-20 rounded-2xl object-contain border-4 border-slate-950"
           />
         ) : (
           <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 border-4 border-slate-950 flex items-center justify-center text-xl font-extrabold text-white">
