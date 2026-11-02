@@ -12,6 +12,7 @@
 import React from 'react';
 import { formatAppDate } from '../../lib/appDate';
 import { useEscapeClose } from '../../lib/useEscapeClose';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays, ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchPublicInstitutionDetail, sendJoinRequest, postInstitutionReview } from '../../services/discoveryService';
@@ -112,7 +113,20 @@ export const PublicInstituteProfileView: React.FC = () => {
   const submitJoin = async () => {
     if (!inst) return;
     setJoinState({ kind: 'busy' });
-    const res = await sendJoinRequest(inst.id, joinMsg.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    let res: Awaited<ReturnType<typeof sendJoinRequest>>;
+    try {
+      res = await sendJoinRequest(inst.id, joinMsg.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    } catch (err) {
+      /**
+       * A throw left the sheet stuck on "Bhej rahe hain…" for good (and, with the
+       * Escape guard keyed on `busy`, trapped the person in it).
+       */
+      setJoinState({
+        kind: 'error',
+        msg: userFacingMessage(String((err as Error)?.message || err), 'Request nahi bhej paye — connection check karke dobara try karein.'),
+      });
+      return;
+    }
     if (res.ok) {
       setJoinState({ kind: 'done', msg: res.message || 'Request bhej di gayi — institute approve karega to aap enrol ho jaoge.' });
       setJoinOpen(false);
@@ -127,7 +141,16 @@ export const PublicInstituteProfileView: React.FC = () => {
       return;
     }
     setReviewState({ kind: 'busy' });
-    const res = await postInstitutionReview(inst.id, myRating, myText.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    let res: Awaited<ReturnType<typeof postInstitutionReview>>;
+    try {
+      res = await postInstitutionReview(inst.id, myRating, myText.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    } catch (err) {
+      setReviewState({
+        kind: 'error',
+        msg: userFacingMessage(String((err as Error)?.message || err), 'Review save nahi hua — connection check karke dobara try karein.'),
+      });
+      return;
+    }
     if (res.ok) {
       setReviewState({ kind: 'done', msg: 'Review save ho gaya. Shukriya!' });
       setMyText('');

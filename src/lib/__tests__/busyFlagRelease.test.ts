@@ -63,8 +63,12 @@ describe('file uploads cannot strand their panel', () => {
     expect(around).toContain('setMatUploading(false)');
     // School-scoped material's link lives in the private table: if that write
     // fails nothing may be announced as published.
-    expect(source).toMatch(/const saved = await saveItemContent\(id, matPdfUrl\)/);
+    // The write is awaited inside a try (a rejection must reach the same
+    // refusal as a `false`), and the refusal says nothing was published.
+    expect(source).toMatch(/saved = await saveItemContent\(id, matPdfUrl\)/);
+    expect(source).toMatch(/try \{[\s\S]{0,200}saveItemContent\(id, matPdfUrl\)/);
     expect(source).toMatch(/this was not published/);
+    expect(source).toMatch(/if \(!saved\)/);
     expect(source).not.toMatch(/void saveItemContent\(/);
   });
 });
