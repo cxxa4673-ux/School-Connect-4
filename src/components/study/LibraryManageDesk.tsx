@@ -310,8 +310,13 @@ export const LibraryManage: React.FC<{
     // warna edit karte waqt link khaali dikhta aur save par ud jata.
     if (!item.url) {
       void (async () => {
-        const live = await contentUrlFor(item);
-        if (live) setDraft((d) => (d.id === item.id ? { ...d, url: live } : d));
+        try {
+          const live = await contentUrlFor(item);
+          if (live) setDraft((d) => (d.id === item.id ? { ...d, url: live } : d));
+        } catch {
+          // The editor simply keeps the empty link field rather than raising an
+          // unhandled rejection from a click handler.
+        }
       })();
     }
 

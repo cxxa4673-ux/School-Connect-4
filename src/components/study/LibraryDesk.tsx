@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { useApp } from '../../context/AppContext';
 import { canUserAccessView } from '../../lib/viewRoute';
 import { ExamType, ResourceItem, SubjectName } from '../../types';
@@ -335,7 +336,16 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
   // RLS-check hone wale table se aata hai.
   const [fileNote, setFileNote] = useState('');
   const openMaterialFile = async (item: ResourceItem) => {
-    const url = await contentUrlFor(item);
+    let url: string | null = null;
+    try {
+      url = await contentUrlFor(item);
+    } catch (err) {
+      // A rejected resolve (offline / expired session) left the button silent.
+      setFileNote(
+        userFacingMessage(String((err as Error)?.message || err), 'File link resolve nahi hua — connection check karke dobara try karein.'),
+      );
+      return;
+    }
     if (!url) {
       setFileNote('Is material ka koi file/link attached nahi hai.');
       return;

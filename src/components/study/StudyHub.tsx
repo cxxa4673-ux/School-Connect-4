@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
@@ -283,7 +284,17 @@ export const StudyHub: React.FC = () => {
    * nahi karte.
    */
   const openFile = async (item: StudyItem) => {
-    const url = await contentUrlFor(item);
+    let url: string | null = null;
+    try {
+      url = await contentUrlFor(item);
+    } catch (err) {
+      // Resolving a paid link needs a live session: offline or after an expired
+      // sign-in the promise rejects, and the button simply did nothing.
+      setOpenFileNote(
+        userFacingMessage(String((err as Error)?.message || err), 'File link resolve nahi hua — connection check karke dobara try karein.'),
+      );
+      return;
+    }
     if (!url) {
       setOpenFileNote('Is material ka file link abhi nahi hai — author se poocho.');
       return;
