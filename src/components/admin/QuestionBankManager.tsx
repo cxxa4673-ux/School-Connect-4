@@ -156,7 +156,16 @@ export const QuestionBankManager: React.FC = () => {
     let done = 0;
     let failed = 0;
     for (const bank of pendingBanks) {
-      const result = await installQuestionBank(bank.id);
+      let result: Awaited<ReturnType<typeof installQuestionBank>>;
+      try {
+        result = await installQuestionBank(bank.id);
+      } catch {
+        // One rejected install used to abort the whole loop with the flag still
+        // set: the button stayed disabled and the remaining banks were skipped
+        // without a word. Count it as a failure and carry on.
+        failed += 1;
+        continue;
+      }
       if (!alive.current) return;
       if (!result.ok) {
         failed += 1;

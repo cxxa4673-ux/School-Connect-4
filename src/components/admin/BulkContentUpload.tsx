@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Link2, Loader2, Upload, Layers } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { uploadBookFile } from '../../services/uploadService';
 import { saveItemContent, usesPrivateContent } from '../../services/storeService';
 import {
@@ -176,8 +177,20 @@ export const BulkContentUpload: React.FC = () => {
   const publishSyllabus = async () => {
     if (!sylPreview || !sylPreview.chapters.length || sylPublishing) return;
     setSylPublishing(true);
-    const res = await importSyllabusBatch(sylPreview.chapters);
-    setSylPublishing(false);
+    let res: Awaited<ReturnType<typeof importSyllabusBatch>>;
+    try {
+      res = await importSyllabusBatch(sylPreview.chapters);
+    } catch (err) {
+      // A throw left the Publish button stuck on its spinner and the parsed
+      // chapters unaccounted for: nobody knew whether the upload reached the
+      // database.
+      setSylError(
+        userFacingMessage(String((err as Error)?.message || err), 'Publish ka jawab nahi mila — connection check karke syllabus dobara dekhein.'),
+      );
+      return;
+    } finally {
+      setSylPublishing(false);
+    }
     if (!res.ok) {
       setSylError(res.message);
       return;
@@ -349,7 +362,16 @@ export const BulkContentUpload: React.FC = () => {
      * the save failed every student opened a resource with no file behind it.
      */
     if (privateContent) {
-      const saved = await saveItemContent(id, matPdfUrl);
+      let saved: Awaited<ReturnType<typeof saveItemContent>> = false;
+      try {
+        saved = await saveItemContent(id, matPdfUrl);
+      } catch (err) {
+        // Same promise as below, but the call threw instead of returning false.
+        setMatError(
+          `The file link could not be saved, so this was not published (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). Nothing is live yet — retry the upload.`,
+        );
+        return;
+      }
       if (!saved) {
         setMatError(
           'The file link could not be saved, so this was not published. Nothing is live yet — retry the upload.',
