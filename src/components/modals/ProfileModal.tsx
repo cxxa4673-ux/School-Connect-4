@@ -1,6 +1,8 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { StudentProfileOverview } from './StudentProfileOverview';
 import { TeacherProfileOverview } from './TeacherProfileOverview';
+import { ParentProfileOverview } from './ParentProfileOverview';
+import { InstitutionProfileOverview } from './InstitutionProfileOverview';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -832,21 +834,23 @@ export const ProfileModal: React.FC = () => {
         className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'student' ? 'student-profile-dialog' : role === 'teacher' ? 'teacher-profile-dialog' : ''}`}
       >
         <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
-        {/* Header */}
-        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-          <div className="flex items-center gap-2">
-            <User className="w-5 h-5 text-blue-400" />
-            <h2 className="text-sm font-bold text-white">
-              My School-Connect Profile
-            </h2>
+        {/* Header — hidden for teacher since TeacherProfileOverview has its own hero */}
+        {role !== 'teacher' && (
+          <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+            <div className="flex items-center gap-2">
+              <User className="w-5 h-5 text-blue-400" />
+              <h2 className="text-sm font-bold text-white">
+                My School-Connect Profile
+              </h2>
+            </div>
+            <Button variant="ghost"
+              onClick={() => setIsProfileModalOpen(false)}
+              aria-label="Close profile"
+            >
+              <X className="w-5 h-5" />
+            </Button>
           </div>
-          <Button variant="ghost"
-            onClick={() => setIsProfileModalOpen(false)}
-            aria-label="Close profile"
-          >
-            <X className="w-5 h-5" />
-          </Button>
-        </div>
+        )}
 
         {role === 'student' ? (
           <StudentProfileOverview
@@ -868,6 +872,24 @@ export const ProfileModal: React.FC = () => {
           />
         ) : role === 'teacher' ? (
           <TeacherProfileOverview
+            profile={isEditing ? draft : currentUser}
+            theme={theme}
+            isEditing={isEditing}
+            copied={copied}
+            onEdit={() => setIsEditing(true)}
+            onCopyId={handleCopyId}
+          />
+        ) : role === 'parent' ? (
+          <ParentProfileOverview
+            profile={isEditing ? draft : currentUser}
+            theme={theme}
+            isEditing={isEditing}
+            copied={copied}
+            onEdit={() => setIsEditing(true)}
+            onCopyId={handleCopyId}
+          />
+        ) : role === 'institution_admin' ? (
+          <InstitutionProfileOverview
             profile={isEditing ? draft : currentUser}
             theme={theme}
             isEditing={isEditing}
