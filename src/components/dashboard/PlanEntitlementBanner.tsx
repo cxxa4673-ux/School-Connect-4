@@ -328,7 +328,7 @@ export const PlanEntitlementBanner: React.FC = () => {
 
   return (
     <section
-      className="rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-3"
+      className="plan-entitlement-banner rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-3"
       data-testid="plan-entitlement-banner"
     >
       <div className="flex flex-wrap items-center justify-between gap-3">

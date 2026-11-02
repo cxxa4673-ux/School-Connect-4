@@ -2,6 +2,7 @@ import '../../styles/teacherPortalExtras.css';
 import '../../styles/institutionModalSkin.css';
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { StudentProfileOverview } from './StudentProfileOverview';
+import { TeacherProfileOverview } from './TeacherProfileOverview';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -842,7 +843,7 @@ export const ProfileModal: React.FC = () => {
         aria-label="My School-Connect Profile"
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
-        className="safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6"
+        className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[var(--line)] bg-[var(--surface)] p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'teacher' ? 'teacher-profile-dialog' : ''}`}
       >
         <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-[var(--surface-2)] sm:hidden" aria-hidden="true" />
         {/* Header */}
@@ -876,6 +877,15 @@ export const ProfileModal: React.FC = () => {
               title: String(goal.title),
               isDone: Boolean(goal.isDone),
             }))}
+            onEdit={() => setIsEditing(true)}
+            onCopyId={handleCopyId}
+          />
+        ) : role === 'teacher' ? (
+          <TeacherProfileOverview
+            profile={isEditing ? draft : currentUser}
+            theme={theme}
+            isEditing={isEditing}
+            copied={copied}
             onEdit={() => setIsEditing(true)}
             onCopyId={handleCopyId}
           />
@@ -1074,7 +1084,7 @@ export const ProfileModal: React.FC = () => {
         {/* --------------------------------------------------------------- */}
         {/* Contact details — attach the missing email / mobile number        */}
         {/* --------------------------------------------------------------- */}
-        <div id={role === 'student' ? 'student-profile-contact' : undefined} tabIndex={role === 'student' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
+        <div id={role === 'student' ? 'student-profile-contact' : role === 'teacher' ? 'teacher-profile-contact' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-[var(--ink)]">
             <Smartphone className="w-4 h-4 text-[var(--brand-ink)]" />
             <span>Contact details</span>
@@ -1237,7 +1247,7 @@ export const ProfileModal: React.FC = () => {
         {/* --------------------------------------------------------------- */}
         {/* Role-specific profile — editable                                  */}
         {/* --------------------------------------------------------------- */}
-        <div id={role === 'student' ? 'student-profile-details' : undefined} tabIndex={role === 'student' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
+        <div id={role === 'student' ? 'student-profile-details' : role === 'teacher' ? 'teacher-profile-details' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold text-[var(--ink)]">
               {roleMeta[role].icon}
@@ -2412,7 +2422,7 @@ export const ProfileModal: React.FC = () => {
         <AffiliationPanel allowRequest />
 
         {/* Account Security / Change Password Section */}
-        <div id={role === 'student' ? 'student-profile-security' : undefined} tabIndex={role === 'student' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-2 text-xs">
+        <div id={role === 'student' ? 'student-profile-security' : role === 'teacher' ? 'teacher-profile-security' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-[var(--bg)] border border-[var(--line)] space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-[var(--ink-2)] font-semibold text-xs">
               <KeyRound className="w-3.5 h-3.5 text-[var(--brand-ink)]" />
