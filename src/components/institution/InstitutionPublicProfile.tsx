@@ -1,8 +1,21 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { AlertCircle, CheckCircle2, Clock3, Globe, Save, Send, ShieldCheck, ToggleLeft, ToggleRight, XCircle } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock3,
+  Globe,
+  Image,
+  Save,
+  Send,
+  ShieldCheck,
+  ToggleLeft,
+  ToggleRight,
+  XCircle,
+} from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { facultyCountWithOwner } from '../../lib/faculty';
 import type { Batch } from '../../types';
+import { uploadImageFile } from '../../services/uploadService';
 import { InstitutionPageHead, Panel } from './InstitutionUi';
 
 const commaList = (v?: string[]): string => (v || []).join(', ');
@@ -33,6 +46,8 @@ const InstitutionPublicProfile: React.FC = () => {
   /** The owner is faculty when they teach — a one-person tuition is NOT "0 teachers". */
   const facultyCount = facultyCountWithOwner(institution, currentUser);
 
+  const [banner, setBanner] = useState(institution.banner || '');
+  const [mapLink, setMapLink] = useState(institution.mapLink || '');
   const [about, setAbout] = useState(institution.about || '');
   const [facilities, setFacilities] = useState(commaList(institution.facilities));
   const [results, setResults] = useState(commaList(institution.results));
@@ -50,6 +65,8 @@ const InstitutionPublicProfile: React.FC = () => {
 
   // Re-seed when the underlying record changes identity (account switch).
   useEffect(() => {
+    setBanner(institution.banner || '');
+    setMapLink(institution.mapLink || '');
     setAbout(institution.about || '');
     setFacilities(commaList(institution.facilities));
     setResults(commaList(institution.results));
@@ -61,6 +78,32 @@ const InstitutionPublicProfile: React.FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id]);
 
+  // Banner upload: one image per institute, keeps storage near-zero.
+  const [uploadBusy, setUploadBusy] = useState<'logo' | 'banner' | ''>('');
+  const [bannerMsg, setBannerMsg] = useState<{ ok: boolean; text: string } | null>(null);
+
+  const handleBannerUpload = async (file: File | null | undefined) => {
+    if (!file) return;
+    setUploadBusy('banner');
+    setBannerMsg(null);
+    try {
+      const res = await uploadImageFile(file);
+      if (!res.ok || !res.url) {
+        setBannerMsg({ ok: false, text: res.error || 'Upload failed.' });
+        return;
+      }
+      setBanner(res.url as string);
+      setBannerMsg({ ok: true, text: 'Banner image attached — Save dabakar rakhein.' });
+    } catch (err) {
+      setBannerMsg({
+        ok: false,
+        text: 'Upload failed. Please try again.',
+      });
+    } finally {
+      setUploadBusy('');
+    }
+  };
+
   const save = (overrides?: Partial<Parameters<typeof updateInstitution>[0]>, note?: string): boolean => {
     if (currentUser.role !== 'institution_admin') return false;
     const nextBatches: Batch[] = (institution.batches || []).map((b) => ({
@@ -69,6 +112,8 @@ const InstitutionPublicProfile: React.FC = () => {
       totalSeats: seats[b.id]?.trim() ? Math.max(1, Math.round(Number(seats[b.id]))) : undefined,
     }));
     updateInstitution({
+      banner: banner.trim() || undefined,
+      mapLink: mapLink.trim() || undefined,
       about: about.trim(),
       facilities: toArray(facilities),
       results: toArray(results),
@@ -264,6 +309,59 @@ const InstitutionPublicProfile: React.FC = () => {
           sub="Save dabate hi draft profile ban jaati hai; directory me sirf approval ke baad."
         >
           <div className="inst-stack" style={{ gap: 12 }}>
+            <div>
+              <label className="form-label" htmlFor="inst-public-banner">
+                Institute Banner (ek image — profile ke top pe dikhega)
+              </label>
+              {banner ? (
+                <div className="inst-stack" style={{ gap: 6 }}>
+                  <img
+                    src={banner}
+                    alt="Institute banner preview"
+                    className="banner-preview"
+                    style={{ maxWidth: '100%', height: 'auto', borderRadius: 6 }}
+                  />
+                </div>
+              ) : null}
+              <input
+                id="inst-public-banner"
+                type="file"
+                accept="image/*"
+                onChange={(e) => handleBannerUpload(e.target.files?.[0])}
+                disabled={readOnly || uploadBusy === 'banner'}
+                className="form-control"
+              />
+              {uploadBusy === 'banner' && (
+                <p className="form-note is-bad" style={{ fontSize: '.75rem', margin: 0 }}>
+                  Banner upload ho raha hai…
+                </p>
+              )}
+              {bannerMsg && (
+                <p className={`form-note ${bannerMsg.ok ? 'is-good' : 'is-bad'}`} style={{ fontSize: '.75rem', margin: 0 }}>
+                  {bannerMsg.text}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className="form-label" htmlFor="inst-public-maplink">
+                Google Maps link (parents click karke school tak pahuchenge)
+              </label>
+              <input
+                id="inst-public-maplink"
+                className="form-control"
+                value={mapLink}
+                onChange={(e) => setMapLink(e.target.value)}
+                placeholder="https://maps.google.com/... (Google Maps link copy-paste karein)"
+                disabled={readOnly}
+              />
+              {mapLink && !mapLink.startsWith('http') && (
+                <p className="form-note is-bad" style={{ fontSize: '.75rem', margin: 0 }}>
+                  Sahi link daalein (https:// se shuru hone wala).
+                </p>
+              )}
+            </div>
+
             <div>
               <label className="form-label" htmlFor="inst-public-about">
                 About (2–3 line)
