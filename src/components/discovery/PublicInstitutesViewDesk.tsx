@@ -212,7 +212,7 @@ export const PublicInstitutesView: React.FC = () => {
                       width={44}
                       height={44}
                       loading="lazy"
-                      className="w-11 h-11 rounded-xl object-cover"
+                      className="w-11 h-11 rounded-xl object-contain"
                       style={{ border: '1px solid var(--line)' }}
                     />
                   ) : (
