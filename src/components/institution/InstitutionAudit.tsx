@@ -3,7 +3,7 @@ import { History, RefreshCw, Search } from 'lucide-react';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { CsvButton, downloadCsv, EmptyState, InstitutionPageHead, LoadingRows, Panel, Pager } from './InstitutionUi';
 import { useInstitutionAudit, type InstitutionAuditEntry } from './useInstitutionAudit';
-import { dateInAppZone } from '../../lib/appDate';
+import { dateInAppZone, formatAppDateTime } from '../../lib/appDate';
 
 const csvField = (value: unknown): string => {
   const text = String(value ?? '');
@@ -204,7 +204,7 @@ const InstitutionAudit: React.FC = () => {
                     return (
                       <tr key={entry.id}>
                         <td className="num-muted">
-                          {entry.createdAt ? new Date(entry.createdAt).toLocaleString('en-GB') : '—'}
+                          {formatAppDateTime(entry.createdAt)}
                         </td>
                         <td>
                           <span className="person-name">{entry.action || 'action'}</span>

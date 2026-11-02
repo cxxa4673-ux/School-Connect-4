@@ -10,6 +10,7 @@
  * unlisted institute 404s here, which is the point.
  */
 import React from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import {
   MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays,
@@ -558,7 +559,7 @@ export const PublicInstituteProfileView: React.FC = () => {
                       </p>
                       <p className="gb-note mb-0">
                         {r.authorClass || ''}{' '}
-                        {r.createdAt ? `· ${new Date(r.createdAt).toLocaleDateString('en-IN')}` : ''}
+                        {r.createdAt ? `· ${formatAppDate(r.createdAt)}` : ''}
                       </p>
                     </div>
                     <span className="ml-auto text-xs" style={{ color: 'var(--warn-ink)' }}>

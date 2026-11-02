@@ -48,7 +48,7 @@ const when = (iso?: string) => {
   if (!iso) return '';
   const t = Date.parse(iso);
   if (!Number.isFinite(t)) return '';
-  return new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+  return Number.isFinite(Date.parse(String(t))) ? new Date(t).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }) : '—';
 };
 
 const SourceBadge: React.FC<{ source?: string }> = ({ source }) => {

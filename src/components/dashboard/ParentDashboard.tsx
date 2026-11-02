@@ -18,7 +18,7 @@ import { displayError, forViewer, userFacingMessage } from '../../lib/userFacing
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { isDemoUser } from '../../lib/userScope';
 import { currentDemoSchool } from '../../lib/demoLocalStore';
-import { appToday } from '../../lib/appDate';
+import { appToday, formatAppDate } from '../../lib/appDate';
 import { buildDemoProgressReport } from '../../lib/demoParentReport';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -638,7 +638,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 <div className="min-w-0">
                   <p className="break-words font-mono font-semibold text-white">{r.studentSchoolConnectId || r.childId}</p>
                   <p className="mt-0.5 break-words text-xs text-amber-200/80">
-                    Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — your child needs to accept on their dashboard.
+                    Sent{r.requestedAt ? ` · ${formatAppDate(r.requestedAt)}` : ''} — your child needs to accept on their dashboard.
                   </p>
                 </div>
                 <Button variant="danger" className="shrink-0" onClick={() => handleCancelRequest(r.id)} aria-label={`Cancel the request to ${r.studentSchoolConnectId || r.childId}`}>
@@ -995,7 +995,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                         <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                       </div>
                       <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 text-xs">
-                        <span className="min-w-0 text-slate-400">Date <strong className="ml-1 break-words font-mono text-slate-200">{new Date(att.startedAt).toLocaleDateString()}</strong></span>
+                        <span className="min-w-0 text-slate-400">Date <strong className="ml-1 break-words font-mono text-slate-200">{formatAppDate(att.startedAt)}</strong></span>
                         <span className="min-w-0 text-slate-400">Score <strong className="ml-1 break-words text-blue-300">{att.score}/{att.maxScore}</strong></span>
                         <span className="min-w-0 text-slate-400">Accuracy <strong className="ml-1 text-emerald-300">{att.accuracy}%</strong></span>
                         <span className="min-w-0 text-slate-400">Percentile <strong className="ml-1 break-words font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</strong></span>
@@ -1038,7 +1038,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                             <span className="min-w-0 break-words">{att.testTitle}</span>
                           </Button>
                         </td>
-                        <td className="break-words px-2 py-3 font-mono text-slate-400">{new Date(att.startedAt).toLocaleDateString()}</td>
+                        <td className="break-words px-2 py-3 font-mono text-slate-400">{formatAppDate(att.startedAt)}</td>
                         <td className="break-words px-2 py-3 font-bold text-blue-300">{att.score} / {att.maxScore}</td>
                         <td className="break-words px-2 py-3 font-bold text-emerald-300">{att.accuracy}%</td>
                         <td className="break-words px-2 py-3 font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>

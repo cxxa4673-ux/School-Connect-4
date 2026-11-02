@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import {
   BadgeIndianRupee,
   Building2,
@@ -391,7 +392,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                   </span>
                   {eff.hasFullProAccess && eff.subscription.expiresAt && (
                     <span className="rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 text-xs font-bold text-emerald-300">
-                      Valid till {new Date(eff.subscription.expiresAt).toLocaleDateString('en-IN')} · Locked ₹{eff.subscription.lockedPriceInr}
+                      Valid till {formatAppDate(eff.subscription.expiresAt)} · Locked ₹{eff.subscription.lockedPriceInr}
                     </span>
                   )}
                 </div>
@@ -556,7 +557,7 @@ export const PlanEntitlementBanner: React.FC = () => {
           Last payment: ₹{eff.subscription.lastPayment.amountInr} for{' '}
           {eff.subscription.lastPayment.planId} · ref{' '}
           <span className="font-mono">{eff.subscription.lastPayment.paymentId}</span> ·{' '}
-          {new Date(eff.subscription.lastPayment.paidAt).toLocaleDateString()}
+          {formatAppDate(eff.subscription.lastPayment.paidAt)}
         </p>
       )}
 

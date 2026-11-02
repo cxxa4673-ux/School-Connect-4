@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { Check, Clock3, Inbox, RefreshCw, UserRound, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchIncomingJoinRequests, respondJoinRequest } from '../../services/discoveryService';
@@ -92,7 +93,7 @@ const InstitutionServerInbox: React.FC = () => {
         </span>
         <span className="person-meta">
           {[request.standardClass, request.targetExam].filter(Boolean).join(' · ') || 'class/exam nahi bataya'}
-          {request.createdAt ? ` · ${new Date(request.createdAt).toLocaleDateString('en-IN')}` : ''}
+          {request.createdAt ? ` · ${formatAppDate(request.createdAt)}` : ''}
           {request.studentRole ? ` · ${request.studentRole}` : ''}
         </span>
         {request.message ? <span className="inst-request-note">&ldquo;{request.message}&rdquo;</span> : null}

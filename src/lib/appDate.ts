@@ -178,3 +178,53 @@ export function recentDays(count: number, today = appToday()): string[] {
     addDaysIso(today, -(Math.trunc(count) - 1 - index))
   ).filter(Boolean);
 }
+
+/**
+ * A stored timestamp as a short, human date — or an em dash when it is not one.
+ *
+ * `new Date(row.createdAt).toLocaleDateString()` on an unparseable value renders
+ * the literal string **"Invalid Date"** into the page. That happens for real:
+ * `createdAt` arrives from JSONB columns, restored localStorage buckets and
+ * hand-edited rows, and the parent dashboard, audit log, review list, store
+ * order history and result card all printed it as-is. A date we cannot read is
+ * missing information, not a crash and not garbage for the reader.
+ *
+ * The day is the product's day (Asia/Kolkata), for the same reason every other
+ * date in this module is.
+ */
+export function formatAppDate(value: string | number | Date | null | undefined, empty = '—'): string {
+  if (value === null || value === undefined || value === '') return empty;
+  const stamp =
+    value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(String(value).trim());
+  if (!Number.isFinite(stamp)) return empty;
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: APP_TIME_ZONE,
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    }).format(new Date(stamp));
+  } catch {
+    return empty;
+  }
+}
+
+/** Same, with the time of day — for audit rows and payment ledgers. */
+export function formatAppDateTime(value: string | number | Date | null | undefined, empty = '—'): string {
+  if (value === null || value === undefined || value === '') return empty;
+  const stamp =
+    value instanceof Date ? value.getTime() : typeof value === 'number' ? value : Date.parse(String(value).trim());
+  if (!Number.isFinite(stamp)) return empty;
+  try {
+    return new Intl.DateTimeFormat('en-IN', {
+      timeZone: APP_TIME_ZONE,
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+    }).format(new Date(stamp));
+  } catch {
+    return empty;
+  }
+}

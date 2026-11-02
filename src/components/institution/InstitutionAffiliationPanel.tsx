@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { Check, Clock3, RefreshCw, ShieldCheck, UserRound, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { InstitutionLinkRequest } from '../../types';
@@ -312,7 +313,7 @@ const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedde
                     {selected.studentMemberSince ? (
                       <div>
                         <dt>Member since</dt>
-                        <dd>{new Date(selected.studentMemberSince).toLocaleDateString('en-GB')}</dd>
+                        <dd>{formatAppDate(selected.studentMemberSince)}</dd>
                       </div>
                     ) : null}
                     {selected.studentMaskedEmail ? (

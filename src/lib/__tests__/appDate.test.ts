@@ -8,6 +8,8 @@ import {
   appToday,
   dateInAppZone,
   daysBetweenIso,
+  formatAppDate,
+  formatAppDateTime,
   isIsoDate,
   mondayOfIso,
   minutesInAppZone,
@@ -140,5 +142,40 @@ describe('minutesInAppZone — the school clock, not the device clock', () => {
 
   it('answers 0 for junk instead of NaN (which would silence every comparison)', () => {
     expect(minutesInAppZone(new Date('nope'))).toBe(0);
+  });
+});
+
+/**
+ * "Invalid Date" in the page.
+ *
+ * `new Date(row.createdAt).toLocaleDateString()` renders the literal string
+ * "Invalid Date" when the timestamp cannot be parsed — and `createdAt` arrives
+ * from JSONB columns, restored localStorage buckets and hand-edited rows. The
+ * parent dashboard, audit log, review list and result cards all printed it.
+ */
+describe('formatAppDate', () => {
+  it('formats a real timestamp in the product day', () => {
+    // 2026-10-21T19:00Z is 00:30 on the 22nd in Kolkata.
+    expect(formatAppDate('2026-10-21T19:00:00.000Z')).toBe('22 Oct 2026');
+  });
+
+  it('returns an em dash instead of "Invalid Date"', () => {
+    expect(formatAppDate('not a date')).toBe('—');
+    expect(formatAppDate('')).toBe('—');
+    expect(formatAppDate(null)).toBe('—');
+    expect(formatAppDate(undefined)).toBe('—');
+    expect(formatAppDate(Number.NaN)).toBe('—');
+    expect(formatAppDate('not a date')).not.toContain('Invalid');
+  });
+
+  it('accepts Date and epoch inputs', () => {
+    const d = new Date('2026-10-21T19:00:00.000Z');
+    expect(formatAppDate(d)).toBe('22 Oct 2026');
+    expect(formatAppDate(d.getTime())).toBe('22 Oct 2026');
+  });
+
+  it('formatAppDateTime carries the clock and the same guard', () => {
+    expect(formatAppDateTime('2026-10-21T19:00:00.000Z')).toMatch(/22 Oct 2026/);
+    expect(formatAppDateTime('garbage')).toBe('—');
   });
 });

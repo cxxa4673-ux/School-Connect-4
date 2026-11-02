@@ -9,7 +9,7 @@ import {
 import { useClientPage } from '../../lib/useClientPage';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { ClientPager, EmptyState, Panel, RosterAvatar } from './InstitutionUi';
-import { recentDays } from '../../lib/appDate';
+import { recentDays, formatAppDate } from '../../lib/appDate';
 
 
 /**
@@ -243,7 +243,7 @@ const InstitutionStudentProfile: React.FC<{
                             <td>{attempt.testTitle}</td>
                             <td>
                               {attempt.completedAt
-                                ? new Date(attempt.completedAt).toLocaleDateString('en-GB')
+                                ? formatAppDate(attempt.completedAt)
                                 : '—'}
                             </td>
                             <td className="num">

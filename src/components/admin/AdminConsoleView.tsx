@@ -4,6 +4,7 @@
  * responsive admin navigation.
  */
 import React from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import {
   Activity,
   ArrowLeft,
@@ -262,7 +263,7 @@ const AdminApprovalsPanel: React.FC = () => {
             {row.batches.length} batch(es) · {row.totalStudents || row.batches.reduce((a, b) => a + (b.studentCount || 0), 0)} students
             {row.listingSubmittedAt && (
               <span className="inline-flex items-center gap-1 ml-2">
-                <CalendarDays className="w-3.5 h-3.5" /> submitted {new Date(row.listingSubmittedAt).toLocaleDateString('en-IN')}
+                <CalendarDays className="w-3.5 h-3.5" /> submitted {formatAppDate(row.listingSubmittedAt)}
               </span>
             )}
           </p>

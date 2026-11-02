@@ -10,6 +10,7 @@
  * unlisted institute 404s here, which is the point.
  */
 import React from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays, ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -480,7 +481,7 @@ export const PublicInstituteProfileView: React.FC = () => {
                       {r.authorName} <span className="text-xs font-semibold text-emerald-300">✔ verified {r.authorRole}</span>
                     </p>
                     <p className="text-xs text-slate-500">
-                      {r.authorClass || ''} {r.createdAt ? `· ${new Date(r.createdAt).toLocaleDateString('en-IN')}` : ''}
+                      {r.authorClass || ''} {r.createdAt ? `· ${formatAppDate(r.createdAt)}` : ''}
                     </p>
                   </div>
                   <span className="ml-auto text-amber-400 text-xs">{starsOf(r.rating)}</span>

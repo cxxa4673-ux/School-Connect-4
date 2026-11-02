@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
@@ -88,7 +89,7 @@ export const TestResultView: React.FC = () => {
               <span>
                 <span className="block text-sm font-bold text-white">{att.testTitle}</span>
                 <span className="block text-xs text-slate-400 font-mono mt-0.5">
-                  {new Date(att.completedAt).toLocaleDateString()} · {att.correctAnswers}/{att.totalQuestions} correct
+                  {formatAppDate(att.completedAt)} · {att.correctAnswers}/{att.totalQuestions} correct
                 </span>
               </span>
               <span className="text-right shrink-0">

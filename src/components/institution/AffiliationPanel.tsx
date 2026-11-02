@@ -1,4 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
+import { formatAppDate, formatAppDateTime } from '../../lib/appDate';
 import { useApp } from '../../context/AppContext';
 import type { InstitutionLinkRequest } from '../../types';
 import { Button } from '../ui/Button';
@@ -92,7 +93,7 @@ export function AffiliationPanel({ allowRequest = false }: { allowRequest?: bool
           <div className="flex flex-wrap gap-2">{[selected.studentClass, selected.studentTargetExam, selected.studentAttemptStatus, selected.studentAttemptYear].filter(Boolean).map(v => <span key={v} className="text-xs bg-blue-950 text-blue-200 px-2 py-1 rounded-full">{v}</span>)}</div>
           <div className="text-sm text-slate-300 space-y-1">
             {selected.studentCity && <p>City: {selected.studentCity}</p>}
-            {selected.studentMemberSince && <p>Member since: {new Date(selected.studentMemberSince).toLocaleDateString()}</p>}
+            {selected.studentMemberSince && <p>Member since: {formatAppDate(selected.studentMemberSince)}</p>}
             {selected.studentMaskedEmail && <p>Email: {selected.studentMaskedEmail}</p>}
             {selected.studentNote && <blockquote className="italic">“{selected.studentNote}”</blockquote>}
             <p>{matching.length ? `Matching batches: ${matching.map(b => b.name).join(', ')}` : 'No matching batch yet'}</p>
@@ -105,7 +106,7 @@ export function AffiliationPanel({ allowRequest = false }: { allowRequest?: bool
           {selected.institutionBatchCount !== undefined && <p>Batches: {selected.institutionBatchCount}</p>}
           {selected.institutionStudentCount !== undefined && <p>Students: {selected.institutionStudentCount}</p>}
         </div>}
-        {selected.requestedAt && <p className="text-xs text-slate-400">Requested: {new Date(selected.requestedAt).toLocaleString()}</p>}
+        {selected.requestedAt && <p className="text-xs text-slate-400">Requested: {formatAppDateTime(selected.requestedAt)}</p>}
         <div className="flex gap-3">
           <Button variant="success" disabled={busy} onClick={() => run(() => admin ? app.approveStudentJoinRequest(selected.id, batch || undefined) : app.respondToInstitutionInvite(selected.id, true))}>Approve ✓</Button>
           <Button variant="danger" disabled={busy} onClick={() => run(() => admin ? app.rejectStudentJoinRequest(selected.id) : app.respondToInstitutionInvite(selected.id, false))}>{admin ? 'Reject' : 'Decline'} ✕</Button>
