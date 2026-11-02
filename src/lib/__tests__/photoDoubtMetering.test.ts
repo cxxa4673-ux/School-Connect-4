@@ -28,10 +28,18 @@ describe('photo doubt quota wiring', () => {
       // A plan that does not meter photos (limit 0) must keep working: the
       // picture falls back to the chat allowance instead of being refused.
       expect(src).toMatch(/if \(imageToSend && quota\.dailyLimit <= 0\) \{/);
-      // The only remaining plain 'aiChat' call is the badge peek, which has no
-      // message attached yet and must never spend anything.
+      /**
+       * The plain `'aiChat'` peeks that remain: the dashboard badge (no message
+       * attached, so it must never spend anything) and the deliberate
+       * photo→chat fallback for a plan whose photo line is 0. Anything else
+       * would be a message metered on an allowance the peek did not choose.
+       */
       const plain = src.match(/checkAndConsumeAiQuota\(currentUser, 'aiChat', institution \?\? null, false\)/g) || [];
-      expect(plain).toHaveLength(1);
+      expect(plain).toHaveLength(3);
+      // The fallback is the only reason a photo may touch the chat allowance…
+      expect(src).toMatch(/if \(imageToSend && quota\.dailyLimit <= 0\) \{\s*quotaKind = 'aiChat';/);
+      // …and nothing charges the chat allowance directly any more.
+      expect(src).not.toMatch(/checkAndConsumeAiQuota\(currentUser, 'aiChat', institution \?\? null, true/);
     });
   }
 });

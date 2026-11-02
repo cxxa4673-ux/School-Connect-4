@@ -46,6 +46,7 @@ import { bandForClass, createDefaultUserSubscription } from '../../lib/monetizat
 import {
   loadUserSubscription,
   checkAndConsumeAiQuota,
+  aiQuotaPinFrom,
 } from '../../services/monetizationService';
 import {
   retestSavedByokKey,
@@ -721,7 +722,23 @@ export const ConnectAIAssistant: React.FC = () => {
        * Peek first, spend only after the reply lands: a network failure must not
        * burn a student's last message.
        */
-      const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+      /**
+       * A PHOTO doubt spends the photo allowance.
+       *
+       * The admin console and the pricing page both sell "Photo Doubt Solving
+       * (Vision AI)" as its own metered line (`aiPhotoDoubtLimits`), but every
+       * message — picture or not — was metered as `aiChat`, so that line never
+       * moved and a picture quietly spent a chat message instead.
+       *
+       * A plan that does not meter photos at all (limit 0) keeps working: the
+       * picture falls back to the chat allowance instead of being refused.
+       */
+      let quotaKind: 'aiPhoto' | 'aiChat' = imageToSend ? 'aiPhoto' : 'aiChat';
+      let quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
+      if (imageToSend && quota.dailyLimit <= 0) {
+        quotaKind = 'aiChat';
+        quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
+      }
       // The badge reports the key that answered this very message, not a guess.
       setKeyBadge(describeAiKeySource(quota));
       if (!quota.allowed) {
@@ -752,7 +769,10 @@ export const ConnectAIAssistant: React.FC = () => {
       // The reply is in hand, so the unit is really spent. Then reconcile the
       // badge with the key that ACTUALLY answered (`answer.keySource`): a dead
       // stored key is refunded, marked invalid, and the plan pays for this one.
-      const charged = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      // Charged on the SAME allowance that was peeked (`quotaKind`), pinned to
+      // the same key (`aiQuotaPinFrom`) — the peek and the charge can never
+      // describe two different counters.
+      const charged = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, true, aiQuotaPinFrom(quota));
       const settled = settleAiReplyKeySource({
         user: currentUser,
         kind: 'aiChat',

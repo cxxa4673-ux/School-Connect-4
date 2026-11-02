@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import {
   BadgeIndianRupee,
@@ -350,9 +350,12 @@ export const PlanEntitlementBanner: React.FC = () => {
     showFlash(false, result.error || 'Payment was not completed, so nothing was unlocked.');
   };
 
+  /** Guards the dismiss timer: a second message must not be blanked by the first's tick. */
+  const flashTimer = useRef<number | null>(null);
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
-    window.setTimeout(() => setFeedback(null), 5000);
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFeedback(null), 5000) as unknown as number;
   };
 
   const role = currentUser?.role || 'student';
