@@ -167,6 +167,28 @@ describe('ProfileModal', () => {
     expect(screen.getByText('SC-STU-4821')).toBeTruthy();
   });
 
+  it('uses the teacher-themed professional overview for a teacher account', () => {
+    state.isOpen = true;
+    state.currentUser = makeUser({
+      role: 'teacher',
+      name: 'Dr. Asha Sen',
+      designation: 'Senior Faculty',
+      subjects: ['Physics', 'Mathematics'],
+      experience: '8 years',
+      qualifications: 'M.Sc. Physics',
+      availability: 'Weekdays, 4–7 pm',
+      institutionName: 'Riverbend Academy',
+    });
+    render(<ProfileModal />);
+
+    expect(screen.getByTestId('teacher-profile-overview')).toBeTruthy();
+    expect(screen.queryByLabelText('Student profile overview')).toBeNull();
+    expect(screen.getByText('Senior Faculty')).toBeTruthy();
+    expect(screen.getByTestId('teacher-profile-overview').textContent).toContain('Physics, Mathematics');
+    expect(screen.getByTestId('teacher-profile-overview').textContent).toContain('8 years');
+    expect(document.getElementById('teacher-profile-details')).toBeTruthy();
+  });
+
   it('rejects a malformed institution code instead of linking it', async () => {
     state.isOpen = true;
     render(<ProfileModal />);

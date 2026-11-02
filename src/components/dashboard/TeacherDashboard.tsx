@@ -1609,8 +1609,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
 
         <PaperPreview test={paperPreview} onClose={() => setPaperPreview(null)} />
 
-        {/* Institute Plans (A/B/C) + Student Plans + AI Entitlement */}
-        <PlanEntitlementBanner />
+        {/* Paid-plan details belong to the dashboard overview, not every teacher tab. */}
+        {!embeddedContent && activeTab === 'overview' && (
+          <PlanEntitlementBanner />
+        )}
       </TeacherPortalShell>
     </PageLoadFade>
   );
