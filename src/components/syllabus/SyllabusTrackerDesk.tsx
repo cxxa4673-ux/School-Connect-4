@@ -416,10 +416,17 @@ export const SyllabusTracker: React.FC = () => {
                   setChatError('Link a child first — there is nobody to chat with yet.');
                   return;
                 }
-                const res = await openDirectChat(
+                let res: Awaited<ReturnType<typeof openDirectChat>>;
+                try {
+                  res = await openDirectChat(
                   activeCode,
                   displayChildName
                 );
+                } catch (err) {
+                  // A throw here left the button doing nothing at all.
+                  setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                  return;
+                }
                 if (!res.ok) setChatError(res.message);
               }}
               className="px-4 py-2 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
@@ -1075,11 +1082,18 @@ export const SyllabusTracker: React.FC = () => {
                           setChatError('Pick a student first — there is nobody to message yet.');
                           return;
                         }
-                        const res = await openDirectChat(
+                        let res: Awaited<ReturnType<typeof openDirectChat>>;
+                        try {
+                          res = await openDirectChat(
                           activeStudent.schoolConnectId,
                           activeStudent.studentName,
                           'Hello ' + activeStudent.studentName + ', I was reviewing your ' + teacherSubject + ' syllabus progress.'
                         );
+                        } catch (err) {
+                          // A throw here left the button doing nothing at all.
+                          setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                          return;
+                        }
                         if (!res.ok) setChatError(res.message);
                       }}
                       className="px-3 py-1.5 bg-[var(--brand-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
@@ -2044,11 +2058,18 @@ export const SyllabusTracker: React.FC = () => {
                     <Btn variant="ghost"
                       onClick={async () => {
                         setChatError(null);
-                        const res = await openChatWithTeacher(
+                        let res: Awaited<ReturnType<typeof openChatWithTeacher>>;
+                        try {
+                          res = await openChatWithTeacher(
                           ch.subject,
                           undefined,
                           `Ma'am/Sir, I have a doubt in chapter ${ch.name}. Could you please guide me on the high-yield topics?`
                         );
+                        } catch (err) {
+                          // A throw here left the button doing nothing at all.
+                          setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                          return;
+                        }
                         if (!res.ok) setChatError(res.message);
                       }}
                       className="text-xs text-[var(--brand-ink)] hover:text-[var(--brand-ink)] font-semibold flex items-center gap-1 bg-[var(--brand-soft)] px-2.5 py-1 rounded-lg border border-[var(--line)]"

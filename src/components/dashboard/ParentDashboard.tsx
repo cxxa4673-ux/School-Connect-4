@@ -510,7 +510,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   navigateToTab('link');
                   return;
                 }
-                const res = await openDirectChat(linkedId, childName);
+                let res: Awaited<ReturnType<typeof openDirectChat>>;
+                try {
+                  res = await openDirectChat(linkedId, childName);
+                } catch (err) {
+                  // A throw here left the button doing nothing at all.
+                  setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                  return;
+                }
                 if (!res.ok) setChatError(res.message);
               }}
             >

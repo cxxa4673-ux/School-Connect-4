@@ -2,6 +2,7 @@ import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { ownSyllabusRecord, withOwnProgress, topicProgress } from '../../lib/syllabusProgress';
 import { useApp } from '../../context/AppContext';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { createTestAudienceGate } from '../../lib/testListAudience';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
 import {
@@ -850,12 +851,19 @@ export const StudentDashboard: React.FC = () => {
               // FIX(C5): openChatWithTeacher is async now — it resolves a real
               // teacher and CREATES the channel when none exists, instead of
               // dead-ending with "ask your institution".
-              if (facultyChannel) {
-                const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
-                setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
-              } else {
-                const res = await openChatWithTeacher('Physics' as never);
-                setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
+              try {
+                if (facultyChannel) {
+                  const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
+                  setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
+                } else {
+                  const res = await openChatWithTeacher('Physics' as never);
+                  setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
+                }
+              } catch (err) {
+                // A throw made this card do nothing at all when tapped.
+                setPeopleMsg(
+                  userFacingMessage(String((err as Error)?.message || err), 'Faculty chat khul nahi paya — connection check karke dobara try karein.'),
+                );
               }
             }}
             title="Open your 1-on-1 teacher doubt chat"
