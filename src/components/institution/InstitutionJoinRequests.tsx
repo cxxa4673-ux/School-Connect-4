@@ -1,30 +1,40 @@
 import React from 'react';
+import { Info } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
+import { isDemoUser } from '../../lib/userScope';
 import InstitutionAffiliationPanel from './InstitutionAffiliationPanel';
 import InstitutionServerInbox from './InstitutionServerInbox';
 
 /**
  * Students asking to join the campus.
  *
- * Two doors, both owned by the console now:
- *
- *   • `InstitutionAffiliationPanel` is the consent surface the app has always
- *     had — the SC-INS join request with its privacy-shaped preview and the
- *     batch picker on approval.
- *   • `InstitutionServerInbox` is the hosted inbox for a Supabase deployment,
- *     where a request sent from the PUBLIC profile lives on the student's own
- *     row and can only be read through the service-role endpoint.
- *
- * Local mode only has the first; rendering the second there produced an empty
- * "loading" card next to a real request, which is worse than not showing it.
- * (Before this port the two dark panels were simply dropped inside a wrapper,
- * each with its own copy of the same request.)
+ * The ID-based request list is owned by the campus record. The hosted public-
+ * profile inbox is a separate, server-backed flow and must never be queried
+ * with a synthetic demo persona. Demo decisions are saved to the demo school
+ * only; they do not contact or link a real student account.
  */
-const InstitutionJoinRequests: React.FC = () => (
-  <div className="inst-stack">
-    <InstitutionAffiliationPanel />
-    {getStorageMode() === 'supabase' ? <InstitutionServerInbox /> : null}
-  </div>
-);
+const InstitutionJoinRequests: React.FC = () => {
+  const { currentUser } = useApp();
+  const demo = isDemoUser(currentUser);
+  const showServerInbox = !demo && getStorageMode() === 'supabase';
+
+  return (
+    <div className="inst-stack">
+      {demo ? (
+        <div className="inst-demo-callout" role="note">
+          <Info size={17} aria-hidden="true" />
+          <p>
+            <strong>Demo mode.</strong> Sample requests below are interactive: approve/reject updates this demo roster
+            only; no real student account is linked. No outgoing invitations are seeded, and the public-profile server
+            inbox appears only for live school accounts.
+          </p>
+        </div>
+      ) : null}
+      <InstitutionAffiliationPanel />
+      {showServerInbox ? <InstitutionServerInbox /> : null}
+    </div>
+  );
+};
 
 export default InstitutionJoinRequests;

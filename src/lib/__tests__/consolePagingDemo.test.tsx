@@ -90,7 +90,7 @@ afterEach(() => {
 });
 
 describe('demo school — every console tab renders a full page', () => {
-  it('shows 16 papers as 8 + 8, not four rows and a broken count', async () => {
+  it('shows ten papers per page and moves the remainder behind numbered pages', async () => {
     await bootDemo('admin');
     await goToView('institution-tests');
     await waitFor(() => expect(screen.getByRole('table', { name: 'Campus papers' })).toBeTruthy(), {
@@ -98,8 +98,10 @@ describe('demo school — every console tab renders a full page', () => {
     });
 
     expect(rowsOf('Campus papers')).toBe(PAGE_SIZE.papers);
-    expect(normalised()).toMatch(/1–8 of \d+ papers/);
-    // The header count is the truth the footer repeats — no "8 papers" ceiling.
+    const firstRange = normalised().match(new RegExp(`1–${PAGE_SIZE.papers} of (\\d+) papers`));
+    expect(firstRange).not.toBeNull();
+    const total = Number(firstRange?.[1]);
+    // The total count stays visible; the page footer describes only the rows shown.
     expect(normalised()).toMatch(/papers available/);
 
     const foot = screen.getByRole('table', { name: 'Campus papers' }).closest('.panel') as HTMLElement;
@@ -107,8 +109,43 @@ describe('demo school — every console tab renders a full page', () => {
     expect(next).toBeTruthy();
     fireEvent.click(next);
 
-    expect(normalised()).toMatch(/9–16 of \d+ papers/);
-    expect(rowsOf('Campus papers')).toBe(PAGE_SIZE.papers);
+    expect(normalised()).toMatch(new RegExp(`${PAGE_SIZE.papers + 1}–${total} of ${total} papers`));
+    expect(rowsOf('Campus papers')).toBe(Math.min(PAGE_SIZE.papers, total - PAGE_SIZE.papers));
+  }, 40_000);
+
+  it('explains demo requests and applies approve/reject decisions to the demo roster', async () => {
+    const school = await bootDemo('admin');
+    await goToView('institution-join-requests');
+    await waitFor(() => expect(normalised()).toMatch(/3 waiting for a decision/i), { timeout: 20000 });
+
+    expect(normalised()).toMatch(/Demo mode/i);
+    expect(normalised()).toMatch(/no outgoing invitations/i);
+    expect(screen.queryByText('Server inbox')).toBeNull();
+    const initialRosterSize = school.appInstitution.enrolledStudents?.length || 0;
+
+    const profileButtons = await screen.findAllByRole('button', { name: 'View Profile' });
+    fireEvent.click(profileButtons[0]);
+    const dialog = await screen.findByRole('dialog', { name: 'Student profile preview' });
+    expect(dialog.textContent).toContain('Harsh Vardhan Singh');
+    expect(dialog.textContent).toContain('Kolkata');
+    expect(dialog.textContent).toContain('Suggested batches · 1');
+    expect(dialog.textContent).toContain('11-A');
+    expect(dialog.textContent).toContain('h***@demo.schoolconnect.in');
+    expect(dialog.querySelector('.inst-join-preview-header img')?.getAttribute('src')).toMatch(/api\.dicebear\.com/);
+    expect(dialog.textContent).toContain('Privacy before approval');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Approve request' }));
+    await waitFor(() => expect(normalised()).toMatch(/Harsh Vardhan Singh is on the campus roster/i));
+    await waitFor(() => expect(school.appInstitution.enrolledStudents).toHaveLength(initialRosterSize + 1));
+    expect(school.appInstitution.joinRequests?.filter((request) => request.status === 'pending')).toHaveLength(2);
+
+    const nextProfileButtons = await screen.findAllByRole('button', { name: 'View Profile' });
+    fireEvent.click(nextProfileButtons[0]);
+    const nextDialog = await screen.findByRole('dialog', { name: 'Student profile preview' });
+    expect(nextDialog.querySelector('h2')?.textContent).toBe('Fatima Sheikh');
+    fireEvent.click(screen.getByRole('button', { name: 'Reject request' }));
+    await waitFor(() => expect(normalised()).toMatch(/Fatima Sheikh was declined/i));
+    expect(school.appInstitution.joinRequests?.filter((request) => request.status === 'pending')).toHaveLength(1);
   }, 40_000);
 
   it('lists the roster, the staff and the batches a page at a time', async () => {

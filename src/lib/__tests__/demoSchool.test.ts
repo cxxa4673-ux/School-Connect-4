@@ -200,6 +200,13 @@ describe('buildDemoSchool — coursework and papers', () => {
       expect(request.studentName).toBeTruthy();
       expect(request.studentSchoolConnectId).toMatch(/^SC-STU-\d{4,8}$/);
       expect(request.studentNote).toBeTruthy();
+      if (request.status === 'pending') {
+        expect(request.studentAvatar).toMatch(/^https:\/\/api\.dicebear\.com\//);
+        expect(request.studentCity).toBeTruthy();
+        expect(request.studentMemberSince).toBeTruthy();
+        expect(request.studentMaskedEmail).toContain('***');
+        expect(request.requestedAt).toBeTruthy();
+      }
     }
   });
 

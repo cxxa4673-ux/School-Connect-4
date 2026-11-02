@@ -6403,7 +6403,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // directions (validation, snapshots, cross-profile stamping).
 
   const refreshInstitutionLinks = async (): Promise<{ ok: boolean; message: string }> => {
-    if (getStorageModeFromConfig() === 'supabase') {
+    // Demo personas own an in-browser sandbox even when the deployment has a
+    // Supabase backend. Never send their synthetic identity to live link APIs.
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
       const result = await institutionLinkPost('/api/institution-link/refresh', {}, currentUser as unknown as Record<string, unknown>);
       if (!result.ok) return result;
       const p = result.profile;
@@ -6454,8 +6456,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const cleanId = (req.studentSchoolConnectId || '').toUpperCase();
     if (!cleanId) return { ok: false, message: 'This request is missing the student ID.' };
     const freshStudent = req.studentId ? findLocalProfileById(req.studentId) : null;
-    if (!freshStudent || freshStudent.sentInstitutionRequest?.id !== req.id || freshStudent.sentInstitutionRequest.status !== 'pending') return { ok: false, message: 'Request no longer pending. Refresh status.' };
-    if (freshStudent.institutionId && freshStudent.institutionId !== 'indep') return { ok: false, message: 'Student is already linked.' };
+    // Demo inbox entries are deliberately profile snapshots, not invented auth
+    // accounts. Let the demo exercise the decision locally, while real local
+    // accounts still require the student's pending request to exist.
+    const demoSnapshot = isDemoUser(currentUser) && req.id.startsWith('demo_');
+    if (!freshStudent && !demoSnapshot) return { ok: false, message: 'Request no longer pending. Refresh status.' };
+    if (
+      freshStudent &&
+      (freshStudent.sentInstitutionRequest?.id !== req.id || freshStudent.sentInstitutionRequest.status !== 'pending')
+    ) {
+      return { ok: false, message: 'Request no longer pending. Refresh status.' };
+    }
+    if (freshStudent?.institutionId && freshStudent.institutionId !== 'indep') return { ok: false, message: 'Student is already linked.' };
     const roster = institution.enrolledStudents || [];
     if (roster.find((r) => (r.studentId || '').toUpperCase() === cleanId)) {
       return { ok: false, message: `${cleanId} is already enrolled.` };
@@ -6481,7 +6493,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       joinRequests: (prev.joinRequests || []).filter((r) => r.id !== req.id),
       pendingInvites: (prev.pendingInvites || []).filter((r) => r.id !== req.id),
     };
-    if (!writeLocalInstitution(institution.id, next)) return { ok: false, message: 'Could not save enrollment. Please retry.' };
+    // Demo state is persisted by the demo-store sync effect below; it is not a
+    // local institution bucket and must never be written to a live backend.
+    if (!isDemoUser(currentUser) && !writeLocalInstitution(institution.id, next)) {
+      return { ok: false, message: 'Could not save enrollment. Please retry.' };
+    }
     setInstitution(next);
 
     if (req.studentId) {
@@ -6520,6 +6536,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (!hasCampusCap(currentUser, 'C2')) {
       return { ok: false, message: 'Your designation does not include managing students.' };
     }
+    const useServer = getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser);
     const cleanId = studentId.trim().toUpperCase();
     const batch = institution.batches.find((b) => b.id === batchId);
     if (!batch) return { ok: false, message: 'Please choose a valid batch first.' };
@@ -6542,7 +6559,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     /** The student's own account id — needed to deliver the invite. */
     let studentUid: string | null = null;
     let studentProfile: Partial<UserProfile> = {};
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (useServer) {
       const hit = await findProfileBySchoolConnectId(cleanId);
       if (!hit) return { ok: false, message: `No account found with ID ${cleanId}.` };
       if (hit.role !== 'student') {
@@ -6596,7 +6613,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       status: 'pending',
     };
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (useServer) {
       // Cross-profile write: the invite lands on the STUDENT's row, which RLS
       // keeps owner-only — so it goes through the service-role endpoint.
       const res = await inviteStudentOnServer(
@@ -6871,7 +6888,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const req = (institution.joinRequests || []).find((r) => r.id === requestId);
     if (!req) return { ok: false, message: 'This request no longer exists. It may already be handled.' };
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
       // Cross-profile stamp (student's institution_id) goes through the
       // service-role endpoint; the roster row is written below client-side.
       const res = await respondInstitutionJoinOnServer(
@@ -6902,7 +6919,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
     // Tell the student their request was declined (so the UI can say so).
     try {
-      if (getStorageModeFromConfig() !== 'supabase' && req.studentId) {
+      if (getStorageModeFromConfig() !== 'supabase' && !isDemoUser(currentUser) && req.studentId) {
         const student = findLocalProfileById(req.studentId);
         if (student?.sentInstitutionRequest?.id === req.id) {
           patchLocalProfileById(req.studentId, {
@@ -6912,7 +6929,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       // Supabase mode: the student re-reads their profile; the reject route
       // marks their copy there.
-      if (getStorageModeFromConfig() === 'supabase') {
+      if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
         const res = await respondInstitutionJoinOnServer(
           currentUser.id,
           requestId,
@@ -6945,7 +6962,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const invite = (institution.pendingInvites || []).find((i) => i.id === inviteId);
     if (!invite) return { ok: false, message: 'This invite no longer exists.' };
 
-    if (getStorageModeFromConfig() === 'supabase') {
+    if (getStorageModeFromConfig() === 'supabase' && !isDemoUser(currentUser)) {
       const result = await institutionLinkPost('/api/institution-link/withdraw', { inviteId }, currentUser as unknown as Record<string, unknown>);
       if (!result.ok) return result;
       await refreshInstitutionLinks();
