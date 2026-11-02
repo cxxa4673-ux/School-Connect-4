@@ -47,6 +47,7 @@ const InstitutionPublicProfile: React.FC = () => {
   const facultyCount = facultyCountWithOwner(institution, currentUser);
 
   const [banner, setBanner] = useState(institution.banner || '');
+  const [mapLink, setMapLink] = useState(institution.mapLink || '');
   const [about, setAbout] = useState(institution.about || '');
   const [facilities, setFacilities] = useState(commaList(institution.facilities));
   const [results, setResults] = useState(commaList(institution.results));
@@ -65,6 +66,7 @@ const InstitutionPublicProfile: React.FC = () => {
   // Re-seed when the underlying record changes identity (account switch).
   useEffect(() => {
     setBanner(institution.banner || '');
+    setMapLink(institution.mapLink || '');
     setAbout(institution.about || '');
     setFacilities(commaList(institution.facilities));
     setResults(commaList(institution.results));
@@ -111,6 +113,7 @@ const InstitutionPublicProfile: React.FC = () => {
     }));
     updateInstitution({
       banner: banner.trim() || undefined,
+      mapLink: mapLink.trim() || undefined,
       about: about.trim(),
       facilities: toArray(facilities),
       results: toArray(results),
@@ -336,6 +339,25 @@ const InstitutionPublicProfile: React.FC = () => {
               {bannerMsg && (
                 <p className={`form-note ${bannerMsg.ok ? 'is-good' : 'is-bad'}`} style={{ fontSize: '.75rem', margin: 0 }}>
                   {bannerMsg.text}
+                </p>
+              )}
+            </div>
+
+            <div>
+              <label className="form-label" htmlFor="inst-public-maplink">
+                Google Maps link (parents click karke school tak pahuchenge)
+              </label>
+              <input
+                id="inst-public-maplink"
+                className="form-control"
+                value={mapLink}
+                onChange={(e) => setMapLink(e.target.value)}
+                placeholder="https://maps.google.com/... (Google Maps link copy-paste karein)"
+                disabled={readOnly}
+              />
+              {mapLink && !mapLink.startsWith('http') && (
+                <p className="form-note is-bad" style={{ fontSize: '.75rem', margin: 0 }}>
+                  Sahi link daalein (https:// se shuru hone wala).
                 </p>
               )}
             </div>

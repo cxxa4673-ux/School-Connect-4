@@ -240,6 +240,8 @@ export interface Institution {
   state?: string;
   /** Street-level address parents need to actually find the campus. */
   fullAddress?: string;
+  /** Google Maps link — parent clicks to open the campus in Maps. */
+  mapLink?: string;
   /** 2–3 line description the admin writes for the profile's About tab. */
   about?: string;
   /** Comma-separated facilities list (library, doubt counter, transport…). */
