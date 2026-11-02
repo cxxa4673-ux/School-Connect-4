@@ -33,6 +33,7 @@ import {
 } from '../services/authService';
 import { getStorageMode } from './config';
 import { normalizePhoneE164 } from './phoneE164';
+import { userFacingMessage } from './userFacingError';
 import { phoneChallengeCooldownLeft, readPhoneChallenge } from './phoneOtpPending';
 
 export type PhoneOtpStatus = 'idle' | 'sending' | 'sent' | 'verifying' | 'signed-in' | 'error';
@@ -217,7 +218,10 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     } catch (err) {
       res = {
         ok: false,
-        error: err instanceof Error ? err.message : 'Could not send the code. Please try again.',
+        error: userFacingMessage(
+          err instanceof Error ? err.message : '',
+          'Could not send the code. Please try again.',
+        ),
       };
     }
     if (res.ok) {
@@ -245,11 +249,33 @@ export function usePhoneOtp(opts: UsePhoneOtpOptions = {}): PhoneOtpController {
     if (statusRef.current === 'verifying') return;
     setError('');
     safeSet(setStatus, 'verifying');
-    const res = await verifyPhoneOTP(codeRef.current);
+    let res: Awaited<ReturnType<typeof verifyPhoneOTP>>;
+    try {
+      res = await verifyPhoneOTP(codeRef.current);
+    } catch (err) {
+      /**
+       * A throw used to leave the status on 'verifying': the Verify button stayed
+       * disabled on its spinner and the code could never be retried — the person
+       * had to reload the page. Back to 'sent' so a retry is possible.
+       */
+      safeSet(setStatus, 'sent');
+      safeSet(
+        setError,
+        userFacingMessage(
+          err instanceof Error ? err.message : '',
+          'Verification ka jawab nahi mila — connection check karke dobara try karein.',
+        ),
+      );
+      return;
+    }
     if (res.ok) {
       safeSet(setStatus, 'signed-in');
       safeSet(setMessage, res.user ? `Welcome back, ${res.user.name || 'there'}.` : 'Phone number verified.');
-      await onSuccessRef.current?.(res);
+      try {
+        await onSuccessRef.current?.(res);
+      } catch {
+        /* signed in already — a failing follow-up must not undo that */
+      }
       return;
     }
     // A wrong code keeps the challenge alive (the provider allows a retry);
