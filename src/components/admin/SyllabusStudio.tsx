@@ -4,6 +4,7 @@ import { Button } from '../ui/Button';
 import { BookOpen, Plus, Trash2, CheckCircle2, TriangleAlert as AlertTriangle, Layers, Save, X, Sparkles, ChevronDown, ChevronUp, Wand2, FileText, Check, ShieldAlert } from 'lucide-react';
 import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
 import { clickableProps } from '../../lib/a11yClickable';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { extractAndMatchSyllabus, convertToSyllabusChapters, cleanTopicLine, detectReducedStatus, type ExtractionResult } from '../../lib/syllabusAiExtractor';
 
 const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
@@ -290,7 +291,14 @@ export const SyllabusStudio: React.FC = () => {
     };
 
     const updatedTopics = [...chapter.topics, newTopic];
-    const res = await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    let res: Awaited<ReturnType<typeof updateSyllabusChapter>>;
+    try {
+      res = await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    } catch (err) {
+      // A throw here left the "Add topic" button doing nothing at all.
+      setMsg({ ok: false, text: userFacingMessage(String((err as Error)?.message || err), 'Topic save nahi hua — dobara try karein.') });
+      return;
+    }
     if (res.ok) {
       setQuickTopics((prev) => ({
         ...prev,
@@ -305,7 +313,15 @@ export const SyllabusStudio: React.FC = () => {
   // Quick Delete Topic from Chapter Card
   const handleInlineDeleteTopic = async (chapter: SyllabusChapter, topicId: string, topicName: string) => {
     const updatedTopics = chapter.topics.filter((t) => t.id !== topicId);
-    const res = await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    let res: Awaited<ReturnType<typeof updateSyllabusChapter>>;
+    try {
+      res = await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    } catch (err) {
+      // Delete tap karke kuch nahi hota tha — ab saaf batata hai ki delete hua
+      // ya nahi (list purani hi rehti hai isliye "nahi hua" hi sach hai).
+      setMsg({ ok: false, text: userFacingMessage(String((err as Error)?.message || err), `"${topicName}" delete nahi hua — dobara try karein.`) });
+      return;
+    }
     if (res.ok) {
       setMsg({ ok: true, text: `Topic "${topicName}" removed.` });
     } else {
@@ -323,9 +339,19 @@ export const SyllabusStudio: React.FC = () => {
       }
       return t;
     });
-    const res = await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    let res: Awaited<ReturnType<typeof updateSyllabusChapter>>;
+    try {
+      res = await updateSyllabusChapter(chapter.id, { topics: updatedTopics });
+    } catch (err) {
+      setMsg({ ok: false, text: userFacingMessage(String((err as Error)?.message || err), 'Status update nahi hua — dobara try karein.') });
+      return;
+    }
     if (res.ok) {
       setMsg({ ok: true, text: 'Topic syllabus status updated.' });
+    } else {
+      // Pehle `!ok` par bhi kuch nahi batata tha, aur UI purana status dikhata reh
+      // jata tha — operator ko lagega toggle kaam kar gaya.
+      setMsg({ ok: false, text: res.message });
     }
   };
 
