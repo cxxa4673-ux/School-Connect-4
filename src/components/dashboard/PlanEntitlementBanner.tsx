@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { formatAppDate } from '../../lib/appDate';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
   BadgeIndianRupee,
   Building2,
@@ -233,8 +234,19 @@ export const PlanEntitlementBanner: React.FC = () => {
       // Direct UPI: create a server-side order, show the QR, and let the
       // webhook (or the platform owner) confirm it. Nothing unlocks on tap.
       setPaying(true);
-      const intent = await createUpiPlanIntent({ planId: opts.planId, kind: opts.kind });
-      setPaying(false);
+      let intent: Awaited<ReturnType<typeof createUpiPlanIntent>>;
+      try {
+        intent = await createUpiPlanIntent({ planId: opts.planId, kind: opts.kind });
+      } catch (err) {
+        // A throw left the "Unlock for ₹X" button disabled with no word at all.
+        showFlash(
+          false,
+          `UPI payment shuru nahi ho paya: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karke dobara try karein.')}`,
+        );
+        return;
+      } finally {
+        setPaying(false);
+      }
       if (intent.offline) {
         opts.offlineRun();
         showFlash(true, opts.offlineSuccess);
@@ -270,24 +282,40 @@ export const PlanEntitlementBanner: React.FC = () => {
     }
 
     setPaying(true);
-    const result = await purchasePlanOnline({
-      planId: opts.planId,
-      kind: opts.kind,
-      title: opts.title,
-      buyerName: currentUser.name,
-      buyerEmail: currentUser.email,
-      activate: ({ paymentId, gatewayOrderId, amountInr }) => {
-        opts.offlineRun();
-        recordPlanPayment(currentUser.id, {
-          gateway: 'razorpay',
-          paymentId,
-          gatewayOrderId,
-          planId: opts.planId,
-          amountInr,
-        });
-      },
-    });
-    setPaying(false);
+    let result: Awaited<ReturnType<typeof purchasePlanOnline>>;
+    try {
+      result = await purchasePlanOnline({
+        planId: opts.planId,
+        kind: opts.kind,
+        title: opts.title,
+        buyerName: currentUser.name,
+        buyerEmail: currentUser.email,
+        activate: ({ paymentId, gatewayOrderId, amountInr }) => {
+          opts.offlineRun();
+          recordPlanPayment(currentUser.id, {
+            gateway: 'razorpay',
+            paymentId,
+            gatewayOrderId,
+            planId: opts.planId,
+            amountInr,
+          });
+        },
+      });
+    } catch (err) {
+      /**
+       * This one is about money. A throw can happen after the gateway took the
+       * payment, so the message must not say "failed" — it says the outcome is
+       * unknown and where to check, and the button must not stay disabled.
+       */
+      showFlash(
+        false,
+        `Payment ka jawab nahi mila (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). Paise kat gaye hain to pass kuch minute me apne aap unlock ho jayega — "Mera pass" section check karein, dobara pay karne se pehle.`,
+      );
+      setTick((t) => t + 1);
+      return;
+    } finally {
+      setPaying(false);
+    }
     if (result.ok) {
       showFlash(true, `Payment received. ${opts.title} is now active on this account.`);
       setExpandedPlans(false);
