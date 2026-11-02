@@ -101,12 +101,8 @@ export const Library: React.FC = () => {
     ].filter(examFilter.keep);
   }, [marketplaceItems, examFilter.keep]);
 
-  const theme = typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
-    ? 'dark'
-    : 'light';
-
   return (
-    <div className="space-y-5 max-w-7xl mx-auto pb-10 gb-portal" data-bs-theme={theme}>
+    <div className="space-y-5 max-w-7xl mx-auto pb-10">
       <section className="page-head">
         <div className="page-head-text">
           <p className="eyebrow">

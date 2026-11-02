@@ -87,17 +87,15 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
         <div className="filter-bar filter-bar-inv" role="group" aria-label="Student payment filters">
           <div className="filter-field filter-search">
             <label className="visually-hidden" htmlFor="fee-ledger-search">Search fee ledger</label>
-            <div className="fee-ledger-searchbox">
-              <Search size={16} aria-hidden="true" />
-              <input
-                id="fee-ledger-search"
-                type="search"
-                className="form-control"
-                placeholder="Student name or ID"
-                value={query}
-                onChange={(event) => { setQuery(event.target.value); paged.setPage(0); }}
-              />
-            </div>
+            <Search size={16} aria-hidden="true" />
+            <input
+              id="fee-ledger-search"
+              type="search"
+              className="form-control"
+              placeholder="Student name or ID"
+              value={query}
+              onChange={(event) => { setQuery(event.target.value); paged.setPage(0); }}
+            />
           </div>
           <div className="filter-field">
             <label className="form-label" htmlFor="fee-ledger-status">Payment status</label>
@@ -147,14 +145,17 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
                   {paged.visible.map((row) => (
                     <tr key={row.studentId}>
                       <th scope="row">
-                        <Button type="button" variant="ghost" size="sm" className="fee-student-link" onClick={() => onOpenStudent(row.studentId)}>
+                        <a
+                          href="#"
+                          className="fee-student-link"
+                          onClick={(e) => { e.preventDefault(); onOpenStudent(row.studentId); }}
+                        >
                           <span>{row.studentName}</span>
                           <small>{row.studentId}</small>
-                        </Button>
+                        </a>
                       </th>
                       <td>
-                        <span>{row.classLevel || '—'}</span>
-                        <small className="cell-sub">{row.batchName || 'Batch not recorded'}</small>
+                        <span>{row.classLevel || '—'}</span>{row.batchName ? ` · ${row.batchName}` : ''}
                       </td>
                       <td className="num">{row.hasCharges ? formatInr(row.totalChargedInr) : '—'}</td>
                       <td className="num">{row.hasPayments ? formatInr(row.totalPaidInr) : '—'}</td>
