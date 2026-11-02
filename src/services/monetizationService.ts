@@ -1264,8 +1264,37 @@ export function recordInstitutionSeatPayment(
 ): InstitutionLicenseConfig {
   const config = loadMonetizationConfig();
   const current = ensureInstitutionLicense(inst, config);
+  const normalizedReference = typeof payment.reference === 'string' ? payment.reference.trim() : '';
+  const allowedModes: OfflinePaymentRecord['mode'][] = ['UPI', 'NEFT', 'Cheque', 'Cash', 'Online'];
+  if (!Number.isFinite(payment.amountInr) || payment.amountInr <= 0) {
+    throw new RangeError('Payment amount must be a finite positive value.');
+  }
+  if (!Number.isSafeInteger(payment.seatsAdded) || payment.seatsAdded < 0
+    || !Number.isSafeInteger(payment.monthsAdded) || payment.monthsAdded < 0
+    || (payment.seatsAdded === 0 && payment.monthsAdded === 0)) {
+    throw new RangeError('Payment must add a valid positive number of seats or months.');
+  }
+  if (!allowedModes.includes(payment.mode) || !normalizedReference) {
+    throw new Error('Choose a supported payment channel and enter its receipt reference.');
+  }
+  if (current.offlinePayments !== undefined && !Array.isArray(current.offlinePayments)) {
+    throw new Error('The campus payment history is malformed and must be repaired before recording another payment.');
+  }
+  const paymentHistory = current.offlinePayments || [];
+  const duplicate = paymentHistory.some((existing) =>
+    existing?.mode === payment.mode
+    && typeof existing.reference === 'string'
+    && existing.reference.trim().toLowerCase() === normalizedReference.toLowerCase(),
+  );
+  if (duplicate) throw new Error('This payment reference has already been recorded for the selected channel.');
+  if (!Number.isSafeInteger(current.totalSeats) || current.totalSeats < 1
+    || !Number.isSafeInteger(current.totalSeats + payment.seatsAdded)) {
+    throw new RangeError('The campus seat total is outside the supported whole-number range.');
+  }
+
   const entry: OfflinePaymentRecord = {
     ...payment,
+    reference: normalizedReference,
     id: `pay_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
     date: new Date().toISOString(),
   };
@@ -1274,7 +1303,7 @@ export function recordInstitutionSeatPayment(
     status: 'active',
     totalSeats: Math.max(1, current.totalSeats + (payment.seatsAdded || 0)),
     expiryDate: extendExpiryDate || current.expiryDate,
-    offlinePayments: [entry, ...(current.offlinePayments || [])],
+    offlinePayments: [entry, ...paymentHistory],
     updatedAt: new Date().toISOString(),
   };
   saveInstitutionLicense(updated);

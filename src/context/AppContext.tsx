@@ -51,6 +51,7 @@ import {
   ParentRelationship,
   InstituteDesignation,
   Batch,
+  StudentFeeLedgerEntry,
 } from '../types';
 import {
   INITIAL_PROFILES,
@@ -80,6 +81,7 @@ import { readLinkedChildLocalSnapshot } from '../lib/linkedChildMirror';
 import { notificationService, setNotificationScope } from '../services/notificationService';
 import { adoptServerSessionFor } from '../services/authService';
 import { hasCampusCap, designationOf, canSelfChangeDesignation } from '../lib/designations';
+import { validStudentFeeEntries } from '../lib/studentFeeLedger';
 import { batchBelongsToTeacher } from '../lib/batchOwnership';
 import { facultyCountWithOwner } from '../lib/faculty';
 import { moveStudentOnServer, unenrollStudentOnServer, becomeInstituteFounder as becomeInstituteFounderOnServer, linkFacultyOnServer, unlinkFacultyOnServer, fetchMyBatchesOnServer, changeDesignationOnServer } from '../services/institutionService';
@@ -135,7 +137,7 @@ import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
 import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub } from '../services/pyqBank';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction, readInstitutionStudentFeeLedger, appendInstitutionStudentFeeLedgerEntry } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -243,6 +245,7 @@ export type AppView =
   | 'institution-attendance'
   | 'institution-timetable'
   | 'institution-settings'
+  | 'institution-payments'
   | 'institution-public-profile'
   | 'institution-join-requests'
   | 'institutes'
@@ -448,6 +451,8 @@ interface AppContextType {
   // Institutions & Relationships
   institution: Institution;
   updateInstitution: (updates: Partial<Institution>) => void;
+  /** Append one campus fee record atomically in Supabase or against the latest local state. */
+  recordStudentFeeLedgerEntry: (entry: StudentFeeLedgerEntry) => Promise<boolean>;
   /** The batches THIS account teaches (owner or faculty member). */
   myBatches: Batch[];
   /** The students sitting in those batches. */
@@ -3354,7 +3359,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return;
     }
-    upsertCollection('institution', [{ ...institution, id: currentUser.id } as unknown as Record<string, unknown>]);
+    const { studentFeeLedger: _privateFeeLedger, ...institutionProfile } = institution;
+    upsertCollection('institution', [{ ...institutionProfile, id: currentUser.id } as unknown as Record<string, unknown>]);
   }, [browserOnline, institution, currentUser, isAuthenticated]);
   useEffect(() => {
     if (isDemoUser(currentUser)) return;
@@ -3725,12 +3731,15 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // them with the owner filter that getScopedQueryFilter already defined
         // for exactly this purpose. Demo accounts keep their seeded rows.
         const ownFilter = !isDemo ? { user_id: currentUser.id } : undefined;
+        const feeLedgerRequest = !isDemo && hasCampusCap(currentUser, 'C6')
+          ? readInstitutionStudentFeeLedger()
+          : Promise.resolve<StudentFeeLedgerEntry[] | null>([]);
         // The question bank is NOT read here any more. It used to be a 5,000-row
         // full read on every boot (~4.5 MB after the JEE PYQ import, and still
         // truncated). The compact bank effect below loads id + tags for the
         // current exam once, caches it in IndexedDB under a server version, and
         // screens hydrate text on demand (`hydrateQuestions`).
-        const [testsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb] = await Promise.all([
+        const [testsDb, marketplaceDb, examsDb, classesDb, institutionDb, ssrDb, syllabusDb, bookmarksDb, dailyGoalsDb, feeLedgerDb] = await Promise.all([
           fetchCollection('tests', testFilter).then((rows) => dropRetiredRecords(rows)),
           fetchCollection('marketplaceItems'),
           fetchCollection('exams'),
@@ -3747,6 +3756,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           fetchCollection('syllabus'),
           !isDemo ? fetchCollection<BookmarkItem>('bookmarks', ownFilter) : Promise.resolve([] as BookmarkItem[]),
           !isDemo ? fetchCollection<DailyGoal>('dailyGoals', ownFilter) : Promise.resolve([] as DailyGoal[]),
+          feeLedgerRequest,
         ]);
         if (cancelled) return;
 
@@ -3805,7 +3815,21 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
           // Set real organization details if available from the backend
           if (institutionDb.length && currentUser.institutionId) {
-            setInstitution(normalizeInstitution({ ...(institutionDb[0] as Record<string, unknown>), id: currentUser.institutionId || institution.id }, institution));
+            const serverInstitution: Record<string, unknown> = {
+              ...(institutionDb[0] as Record<string, unknown>),
+              id: currentUser.institutionId || institution.id,
+            };
+            if (!isDemo) {
+              // The safe view deliberately omits fee records. Only C6 obtains
+              // them through the capability-checked RPC; clear stale local
+              // snapshots when the current designation has no financial cap.
+              if (hasCampusCap(currentUser, 'C6')) {
+                if (feeLedgerDb !== null) serverInstitution.studentFeeLedger = feeLedgerDb;
+              } else {
+                serverInstitution.studentFeeLedger = [];
+              }
+            }
+            setInstitution(normalizeInstitution(serverInstitution, institution));
           }
 
           // Syllabus progress is a student's OWN work (topic ticks, revision
@@ -5920,8 +5944,49 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // The gate is the CAPABILITY (any campus cap), not the role string: a
     // coordinator runs the campus, so they may edit it.
     if (!hasCampusCap(currentUser, 'C1')) return;
+    // Student financial records require C6 even when a caller bypasses the
+    // Payments tab/profile UI. Keep the authority check at the shared write
+    // boundary as well as the visible component gate.
+    if (Object.prototype.hasOwnProperty.call(updates, 'studentFeeLedger') && !hasCampusCap(currentUser, 'C6')) return;
     setInstitution((prev) => ({ ...prev, ...updates }));
   };
+
+  const recordStudentFeeLedgerEntry = async (entry: StudentFeeLedgerEntry): Promise<boolean> => {
+    if (!hasCampusCap(currentUser, 'C6')) return false;
+    const [cleanEntry] = validStudentFeeEntries([entry]);
+    if (!cleanEntry) return false;
+
+    if (getStorageModeFromConfig() === 'supabase') {
+      // Server-side row locking makes the append safe across devices; a stale
+      // client snapshot can no longer overwrite another office's new payment.
+      const updatedLedger = await appendInstitutionStudentFeeLedgerEntry(cleanEntry);
+      if (!updatedLedger) return false;
+      setInstitution((prev) => ({ ...prev, studentFeeLedger: updatedLedger }));
+      return true;
+    }
+
+    // Functional append uses the latest local snapshot. Constructing an array
+    // in the component from a captured render could drop a payment when two
+    // quick submissions happened before React committed the first update.
+    setInstitution((prev) => {
+      const rawLedger = Array.isArray(prev.studentFeeLedger) ? prev.studentFeeLedger : [];
+      const existing = validStudentFeeEntries(rawLedger);
+      if (existing.some((row) => row.id === cleanEntry.id)) return prev;
+      // Preserve legacy/malformed snapshots in place rather than silently
+      // deleting them; the UI simply excludes invalid entries from totals.
+      return { ...prev, studentFeeLedger: [...rawLedger, cleanEntry] };
+    });
+    return true;
+  };
+
+  // Never keep a previously loaded private fee ledger in a lower-capability
+  // account's context or per-user local cache after a designation switch.
+  useEffect(() => {
+    if (currentUser.profileHydrationPending || hasCampusCap(currentUser, 'C6')) return;
+    setInstitution((prev) => prev.studentFeeLedger?.length
+      ? { ...prev, studentFeeLedger: [] }
+      : prev);
+  }, [currentUser.id, currentUser.role, currentUser.instituteDesignation, currentUser.profileHydrationPending]);
 
   // Unique ID Linking
   // Validates the ID before linking. A parent may only link a real student ID
@@ -9803,6 +9868,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         updateStudentTrack,
         institution,
         updateInstitution,
+        recordStudentFeeLedgerEntry,
         myBatches,
         myBatchStudents,
         becomeInstituteFounder,

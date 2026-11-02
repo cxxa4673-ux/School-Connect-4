@@ -30,7 +30,7 @@ export const ALL_APP_VIEWS = [
   'parent-tests', 'teacher-portal', 'teacher-batches', 'teacher-create-question',
   'teacher-create-test', 'teacher-doubts', 'teacher-marketplace',
   'institution-portal', 'institution-batches', 'institution-students',
-  'institution-faculty', 'institution-tests', 'institution-settings',
+  'institution-faculty', 'institution-tests', 'institution-settings', 'institution-payments',
   // The register and the week. Both are reachable as `?view=` deep links, so
   // they MUST be listed here — `isAppView()` is what turns a query string into
   // a view, and a screen missing from this array is silently ignored by the
@@ -156,7 +156,7 @@ export const VIEW_ROLES: Record<UserRole, AppView[]> = {
   ],
   institution_admin: [
     'institution-portal', 'institution-batches', 'institution-students',
-    'institution-faculty', 'institution-tests', 'institution-settings',
+    'institution-faculty', 'institution-tests', 'institution-settings', 'institution-payments',
     'institution-attendance', 'institution-timetable',
     // Admins live on the independent-candidate side: PYQ yes, Classroom
     // Tests (the school's scheduled series) no. Scorecards + engine stay so

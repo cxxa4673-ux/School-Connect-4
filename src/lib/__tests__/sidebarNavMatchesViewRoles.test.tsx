@@ -175,7 +175,7 @@ describe('every sidebar entry is a view its role may actually open', () => {
       ],
       institution_admin: [
         'institution-portal', 'institution-batches', 'institution-students',
-        'institution-faculty', 'institution-tests', 'institution-settings',
+        'institution-faculty', 'institution-tests', 'institution-settings', 'institution-payments',
       ],
     };
     for (const owner of ROLES) {

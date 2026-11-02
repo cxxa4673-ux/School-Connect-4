@@ -156,6 +156,39 @@ describe('Monetization v3.0 Engine & Zero-Loss Locks', () => {
     expect(quote.totalTopUpAmountInr).toBe(50 * 12 * 5);
   });
 
+  it('does not quote an expired or missing campus plan as a payable seat top-up', () => {
+    const inst = makeInst({ totalStudents: 20 });
+    const base = ensureInstitutionLicense(inst, DEFAULT_MONETIZATION_CONFIG);
+    const now = new Date('2026-10-23T00:00:00.000Z');
+    const expired = calculateRoundMonthTopUp({ ...base, expiryDate: '2026-10-22' }, DEFAULT_MONETIZATION_CONFIG, 5, now);
+    const missing = calculateRoundMonthTopUp({ ...base, expiryDate: '' }, DEFAULT_MONETIZATION_CONFIG, 5, now);
+    const nearExpiry = calculateRoundMonthTopUp({ ...base, expiryDate: '2026-10-24' }, DEFAULT_MONETIZATION_CONFIG, 5, now);
+    const afterUtcMidnightOnExpiryDay = calculateRoundMonthTopUp(
+      { ...base, expiryDate: '2026-10-23' },
+      DEFAULT_MONETIZATION_CONFIG,
+      5,
+      new Date('2026-10-22T20:00:00.000Z'), // 01:30 on Oct 23 in Asia/Kolkata
+    );
+    const paused = calculateRoundMonthTopUp(
+      { ...base, status: 'paused', expiryDate: '2027-02-01' },
+      DEFAULT_MONETIZATION_CONFIG,
+      5,
+      now,
+    );
+    const invalidQuantity = calculateRoundMonthTopUp(
+      { ...base, expiryDate: '2027-02-01' },
+      DEFAULT_MONETIZATION_CONFIG,
+      Number.POSITIVE_INFINITY,
+      now,
+    );
+    expect(expired).toMatchObject({ wholeMonthsRemaining: 0, totalTopUpAmountInr: 0 });
+    expect(missing).toMatchObject({ wholeMonthsRemaining: 0, totalTopUpAmountInr: 0 });
+    expect(nearExpiry.wholeMonthsRemaining).toBe(1);
+    expect(afterUtcMidnightOnExpiryDay.wholeMonthsRemaining).toBe(1);
+    expect(paused).toMatchObject({ wholeMonthsRemaining: 0, totalTopUpAmountInr: 0 });
+    expect(invalidQuantity.totalTopUpAmountInr).toBe(0);
+  });
+
   it('Lock 2: Requires Class 8 -> Class 9-12 upgrade difference when Junior Pass user switches to Senior class', () => {
     const juniorStudent = makeStudent({ standardClass: 'Class 8' });
     const { subscription } = activateIndependentPlan(juniorStudent, 'junior_1y', null);

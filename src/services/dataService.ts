@@ -25,7 +25,7 @@ import { deleteDemoRow, readDemoTable, writeDemoTable } from '../lib/demoLocalSt
 import { getSupabase } from '../lib/supabase';
 import type { ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId, persistWithUniqueSchoolConnectId } from '../lib/schoolConnectId';
-import { Question, UserRole, ChatChannel, ChatMessage } from '../types';
+import { Question, UserRole, ChatChannel, ChatMessage, StudentFeeLedgerEntry } from '../types';
 import { parseLockedUntil } from '../lib/testEmbargo';
 import { isBrowserOnline, isNetworkFailure } from '../lib/networkStatus';
 
@@ -70,6 +70,7 @@ export const TABLE_MAP = {
  * granted back — PostgREST rejects the wildcard query.
  */
 const READ_VIEW_MAP: Partial<Record<CollectionKey, string>> = {
+  institution: 'institution_profile_safe',
   questions: 'questions_safe',
   // Migration 043 revoked SELECT on `tests.questions` (the paper selection), so
   // a scheduled mock cannot be read days early. `tests_readable` is the same
@@ -79,6 +80,42 @@ const READ_VIEW_MAP: Partial<Record<CollectionKey, string>> = {
 };
 
 export type CollectionKey = keyof typeof TABLE_MAP;
+
+/** Capability-gated access to the private JSON ledger, outside general row reads. */
+export async function readInstitutionStudentFeeLedger(): Promise<StudentFeeLedgerEntry[] | null> {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.rpc('read_institution_student_fee_ledger');
+    if (error) {
+      logger.warn('[dataService] Could not read the institution student fee ledger:', error.message);
+      return null;
+    }
+    return Array.isArray(data) ? data as StudentFeeLedgerEntry[] : [];
+  } catch (error) {
+    logger.warn('[dataService] Student fee ledger read failed:', error);
+    return null;
+  }
+}
+
+/** Atomically append one C6-authorized fee entry on the server. */
+export async function appendInstitutionStudentFeeLedgerEntry(
+  entry: StudentFeeLedgerEntry,
+): Promise<StudentFeeLedgerEntry[] | null> {
+  const supabase = getSupabase();
+  if (!supabase) return null;
+  try {
+    const { data, error } = await supabase.rpc('append_institution_student_fee_ledger', { p_entry: entry as never });
+    if (error) {
+      logger.warn('[dataService] Could not append the institution student fee ledger:', error.message);
+      return null;
+    }
+    return Array.isArray(data) ? data as StudentFeeLedgerEntry[] : null;
+  } catch (error) {
+    logger.warn('[dataService] Student fee ledger append failed:', error);
+    return null;
+  }
+}
 
 /** Tables that carry a `deleted_at` column (soft delete — see migration 009). */
 const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
@@ -322,7 +359,7 @@ export const WRITABLE_COLUMNS: Record<CollectionKey, string[]> = {
     'id', 'name', 'type', 'schoolConnectId', 'logo', 'banner', 'city',
     'contactEmail', 'contactPhone', 'totalStudents', 'totalTeachers',
     'establishedYear', 'batches', 'teachers', 'enrolledStudents',
-    'enrolledTeachers', 'joinRequests', 'pendingInvites', 'createdAt',
+    'enrolledTeachers', 'studentFeeLedger', 'joinRequests', 'pendingInvites', 'createdAt',
     // Institute Discovery (migration 032): the admin-curated public listing.
     'district', 'state', 'fullAddress', 'about', 'facilities', 'results',
     'listingStatus', 'listingNote', 'listingSubmittedAt', 'listingReviewedAt',
