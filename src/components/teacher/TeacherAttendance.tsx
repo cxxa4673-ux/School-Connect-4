@@ -93,7 +93,15 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     if (!userId) return;
     let active = true;
     (async () => {
-      const result = await fetchClassroom(profile);
+      let result: Awaited<ReturnType<typeof fetchClassroom>>;
+      try {
+        result = await fetchClassroom(profile);
+      } catch {
+        // Already running inside a void'ed IIFE: a throw was an unhandled
+        // rejection, and the register silently kept the on-device copy.
+        if (active) setStorage('local');
+        return;
+      }
       if (!active) return;
       if (!result.ok || !result.data) {
         setStorage(isOfflineOnly(result.code) ? 'local' : 'local');

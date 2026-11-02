@@ -3,6 +3,7 @@ import { Building2, Check, GraduationCap, Loader2, LogOut, Trash2, TriangleAlert
 import { useApp, type DemoUiState } from '../../context/AppContext';
 import { DEMO_LENSES, DEMO_LENS_LABEL, type DemoLens } from '../../lib/demoSession';
 import { Button } from '../ui/Button';
+import { userFacingMessage } from '../../lib/userFacingError';
 
 const LENS_ICON: Record<DemoLens, React.ElementType> = {
   admin: Building2,
@@ -73,12 +74,21 @@ export const DemoSchoolCard: React.FC = () => {
   const active = demo.activeLens;
 
   const onLoad = async () => {
-    const result = await loadDemoSchool();
-    setNote(result.ok ? 'Demo school ready — you are signed in as the principal.' : result.message || '');
+    try {
+      const result = await loadDemoSchool();
+      setNote(result.ok ? 'Demo school ready — you are signed in as the principal.' : result.message || '');
+    } catch (err) {
+      // A throw left the Load/Remove button doing nothing with no message.
+      setNote(userFacingMessage(String((err as Error)?.message || err), 'Demo school load nahi hua — dobara try karein.'));
+    }
   };
   const onRemove = async () => {
-    const result = await removeDemoSchool();
-    setNote(result.ok ? 'Demo school removed. Your own account is untouched.' : result.message || '');
+    try {
+      const result = await removeDemoSchool();
+      setNote(result.ok ? 'Demo school removed. Your own account is untouched.' : result.message || '');
+    } catch (err) {
+      setNote(userFacingMessage(String((err as Error)?.message || err), 'Demo school remove nahi hua — dobara try karein.'));
+    }
   };
 
   /**
