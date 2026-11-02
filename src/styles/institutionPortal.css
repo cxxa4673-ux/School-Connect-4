@@ -1708,13 +1708,12 @@
 .inst-portal .fee-summary-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
 .inst-portal .fee-summary-grid-compact { grid-template-columns:repeat(4,minmax(0,1fr)); margin-bottom:16px; }
 .inst-portal .fee-summary-tile small { color:var(--rg-muted); font-size:.72rem; }
-.inst-portal .fee-ledger-searchbox { display:flex; align-items:center; gap:8px; }
-.inst-portal .fee-ledger-searchbox svg { color:var(--rg-muted); }
-.inst-portal .fee-student-link { display:grid; gap:2px; padding:0; border:0; background:transparent; color:var(--rg-ink); text-align:left; font:inherit; font-weight:700; cursor:pointer; }
-.inst-portal .fee-student-link:hover span { color:var(--rg-primary); text-decoration:underline; text-underline-offset:3px; }
+.inst-portal .fee-student-link { display:grid; gap:2px; padding:0; border:0; background:transparent; color:var(--rg-ink); text-align:left; font:inherit; font-weight:700; cursor:pointer; text-decoration:none; }
+.inst-portal .fee-student-link:hover { background:color-mix(in srgb, var(--rg-primary) 8%, transparent); border-radius:6px; }
+.inst-portal .fee-student-link:hover span { color:var(--rg-primary); }
 .inst-portal .fee-student-link small { color:var(--rg-muted); font-size:.72rem; font-weight:500; }
 .inst-portal .fee-ledger-table td,
-.inst-portal .fee-ledger-table th { white-space:nowrap; }
+.inst-portal .fee-ledger-table th { white-space:normal; padding:8px 12px; }
 .inst-portal .fee-entry-form { display:grid; gap:14px; margin:4px 0 16px; padding:16px; border:1px solid var(--rg-line); border-radius:12px; background:var(--rg-surface-2); }
 .inst-portal .fee-entry-form-head { display:flex; flex-wrap:wrap; align-items:flex-start; justify-content:space-between; gap:12px; }
 .inst-portal .fee-entry-form-head h3 { margin:0; font-size:.95rem; font-weight:800; }
