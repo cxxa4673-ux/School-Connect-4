@@ -4,7 +4,6 @@ import {
   CheckCircle2,
   Clock3,
   Globe,
-  Image,
   MapPin,
   Phone,
   Save,
@@ -18,18 +17,18 @@ import { useApp } from '../../context/AppContext';
 import { facultyCountWithOwner } from '../../lib/faculty';
 import type { Batch } from '../../types';
 import { uploadImageFile } from '../../services/uploadService';
-import { InstitutionPageHead, Panel } from './InstitutionUi';
+import { InstitutionPageHead } from './InstitutionUi';
 import './institutionPublicProfile.css';
 
 const commaList = (v?: string[]): string => (v || []).join(', ');
 const toArray = (v: string): string[] => v.split(',').map((s) => s.trim()).filter(Boolean);
 
 const STATUS_CLASS: Record<string, string> = {
-  off: 'institute-public-status--private',
-  listed: 'institute-public-status--listed',
-  approved: 'institute-public-status--approved',
-  pending: 'institute-public-status--pending',
-  rejected: 'institute-public-status--rejected',
+  off: 'ipp-status--private',
+  listed: 'ipp-status--listed',
+  approved: 'ipp-status--approved',
+  pending: 'ipp-status--pending',
+  rejected: 'ipp-status--rejected',
 };
 
 const STATUS_LABEL: Record<string, string> = {
@@ -52,6 +51,10 @@ const STATUS_LABEL: Record<string, string> = {
  *   • Facilities & results — chips
  *   • Batches — fees + seats table
  *   • Listing controls — Private → Listed → Verified
+ *
+ * No <Panel> is used — every section is a plain <section> with custom
+ * classes so the institute theme is fully controlled and never overridden
+ * by .inst-portal .panel specificity.
  */
 const InstitutionPublicProfile: React.FC = () => {
   const { institution, updateInstitution, currentUser } = useApp();
@@ -179,7 +182,7 @@ const InstitutionPublicProfile: React.FC = () => {
   ];
 
   return (
-    <div className="institute-public-profile">
+    <div className="ipp-root">
       <InstitutionPageHead
         eyebrow="Campus · School office"
         title="Public profile"
@@ -187,117 +190,120 @@ const InstitutionPublicProfile: React.FC = () => {
       />
 
       {readOnly ? (
-        <div className="notice notice-warn" role="status">
+        <div className="ipp-notice ipp-notice--warn" role="status">
           Sirf institute admin listing badal sakta hai — ye page aapke liye read-only hai.
         </div>
       ) : null}
 
       {/* HERO — banner/logo + identity + status */}
-      <div className="institute-public-hero">
+      <header className="ipp-hero">
         {banner ? (
-          <img src={banner} alt="Institute banner" className="institute-public-banner" />
+          <img src={banner} alt="Institute banner" className="ipp-banner" />
         ) : null}
-        <div className="institute-public-logo">
+        <div className="ipp-logo">
           {institution.logo ? (
             <img src={institution.logo} alt="Institute logo" />
           ) : (
             <Globe size={24} aria-hidden="true" />
           )}
         </div>
-        <div className="institute-public-identity">
-          <div className="institute-public-eyebrow">
+        <div className="ipp-identity">
+          <div className="ipp-eyebrow">
             <Globe size={13} aria-hidden="true" />
             <span>INSTITUTE PROFILE</span>
           </div>
           <h1>{institution.name || 'Your institute'}</h1>
-          <div className="institute-public-meta">
+          <div className="ipp-meta">
             <span>{institution.type || '—'}</span>
             <span>{institution.city || '—'}</span>
           </div>
         </div>
-        <div className={`institute-public-status ${STATUS_CLASS[status] || STATUS_CLASS.off}`}>
+        <div className={`ipp-status ${STATUS_CLASS[status] || STATUS_CLASS.off}`}>
           {STATUS_LABEL[status] || STATUS_LABEL.off}
         </div>
-      </div>
+      </header>
 
       {/* MISSING FIELDS NOTICE */}
       {missing.length > 0 && (
-        <div className="institute-public-missing">
-          <AlertCircle size={14} aria-hidden="true" className="institute-public-missing-icon" />
-          <span className="institute-public-missing-text">
+        <div className="ipp-missing">
+          <AlertCircle size={14} aria-hidden="true" className="ipp-missing-icon" />
+          <span className="ipp-missing-text">
             Mandatory bache hue: {missing.join(', ')}
           </span>
         </div>
       )}
 
       {/* STATS CARDS */}
-      <div className="institute-public-stats">
+      <div className="ipp-stats">
         {autoFacts.map((fact) => (
-          <div key={fact.label} className="institute-public-stat">
-            <span className="institute-public-stat-label">{fact.label}</span>
-            <span className="institute-public-stat-value">{fact.value}</span>
+          <div key={fact.label} className="ipp-stat">
+            <span className="ipp-stat-label">{fact.label}</span>
+            <span className="ipp-stat-value">{fact.value}</span>
           </div>
         ))}
       </div>
 
       {/* LISTING CONTROLS */}
-      <Panel
-        title="Public listing"
-        id="inst-public-listing-title"
-        sub="Private → listed → verified. ON karne par aapka page student directory me sabko dikhega."
-        tools={<Globe size={16} aria-hidden="true" />}
-        className="institute-public-section-card"
-      >
-        <div className="panel-sub" style={{ margin: 0 }}>
-          ON karne par aapka page student directory (<span className="font-mono">?view=institutes</span>) me sabko
-          dikhega — naam, city, batches, timings aur aapke dwara bhari jankari. OFF par sirf aap dekh sakte hain.
+      <section className="ipp-section-card ipp-section">
+        <div className="ipp-section-head">
+          <div className="ipp-section-title">
+            <span>Public listing</span>
+            <span>Private &rarr; listed &rarr; verified</span>
+          </div>
+          <Globe size={16} aria-hidden="true" />
         </div>
+        <div className="ipp-section-body">
+          <p className="ipp-section-sub">
+            ON karne par aapka page student directory (<span className="font-mono">?view=institutes</span>) me sabko
+            dikhega — naam, city, batches, timings aur aapke dwara bhari jankari. OFF par sirf aap dekh sakte hain.
+          </p>
 
-        <div className="institute-public-listing-toolbar">
-          {(status === 'off' || status === 'rejected') && (
-            <button
-              type="button"
-              className="btn btn-primary"
-              onClick={() => setStatus('listed', 'Directory me live ho gaye — ab students aapko search kar sakte hain.')}
-              disabled={readOnly}
-            >
-              <Globe size={15} aria-hidden="true" />
-              <span>Directory me list karo</span>
-            </button>
-          )}
-          {status !== 'approved' && status !== 'pending' && (
-            <button type="button" className="btn btn-outline-secondary" onClick={submitForReview} disabled={readOnly}>
-              <Send size={15} aria-hidden="true" />
-              <span>Verified badge ke liye bhejein</span>
-            </button>
-          )}
-          {status === 'pending' && (
-            <button
-              type="button"
-              className="btn btn-outline-secondary"
-              disabled={readOnly}
-              onClick={() => setStatus('listed', 'Verification request wapas li gayi — listing live hai, badge nahi.')}
-            >
-              Request wapas lo
-            </button>
-          )}
-          {(status === 'listed' || status === 'approved') && (
-            <button
-              type="button"
-              className="btn btn-outline-danger"
-              disabled={readOnly}
-              onClick={() => save({ listingStatus: 'off' }, 'Listing OFF kar di gayi — ab directory me nahi dikhegi.')}
-            >
-              <ToggleRight size={15} aria-hidden="true" />
-              <span>Listing OFF karein</span>
-            </button>
-          )}
+          <div className="ipp-listing-toolbar">
+            {(status === 'off' || status === 'rejected') && (
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--primary"
+                onClick={() => setStatus('listed', 'Directory me live ho gaye — ab students aapko search kar sakte hain.')}
+                disabled={readOnly}
+              >
+                <Globe size={15} aria-hidden="true" />
+                <span>Directory me list karo</span>
+              </button>
+            )}
+            {status !== 'approved' && status !== 'pending' && (
+              <button type="button" className="ipp-btn ipp-btn--outline" onClick={submitForReview} disabled={readOnly}>
+                <Send size={15} aria-hidden="true" />
+                <span>Verified badge ke liye bhejein</span>
+              </button>
+            )}
+            {status === 'pending' && (
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--outline"
+                disabled={readOnly}
+                onClick={() => setStatus('listed', 'Verification request wapas li gayi — listing live hai, badge nahi.')}
+              >
+                Request wapas lo
+              </button>
+            )}
+            {(status === 'listed' || status === 'approved') && (
+              <button
+                type="button"
+                className="ipp-btn ipp-btn--danger"
+                disabled={readOnly}
+                onClick={() => save({ listingStatus: 'off' }, 'Listing OFF kar di gayi — ab directory me nahi dikhegi.')}
+              >
+                <ToggleRight size={15} aria-hidden="true" />
+                <span>Listing OFF karein</span>
+              </button>
+            )}
+          </div>
         </div>
-      </Panel>
+      </section>
 
       {msg && (
         <div
-          className={`institute-public-msg ${msg.ok ? 'institute-public-msg--ok' : 'institute-public-msg--bad'}`}
+          className={`ipp-msg ${msg.ok ? 'ipp-msg--ok' : 'ipp-msg--bad'}`}
           role="status"
         >
           {msg.ok ? <CheckCircle2 size={14} aria-hidden="true" /> : <AlertCircle size={14} aria-hidden="true" />}
@@ -305,25 +311,25 @@ const InstitutionPublicProfile: React.FC = () => {
         </div>
       )}
 
-      <div className="inst-split" style={{ alignItems: 'start' }}>
-        {/* LEFT COLUMN — About + Contact */}
-        <div className="inst-stack" style={{ gap: 16 }}>
+      <div className="ipp-split" style={{ alignItems: 'start' }}>
+        {/* LEFT COLUMN — About + Contact + Banner */}
+        <div className="ipp-stack" style={{ gap: 16 }}>
           {/* About */}
-          <section className="institute-public-section-card institute-public-section">
-            <div className="institute-public-section-head">
-              <div className="institute-public-section-title">
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
                 <span>About</span>
                 <span>2–3 line description</span>
               </div>
             </div>
-            <div className="institute-public-section-body">
+            <div className="ipp-section-body">
               <div>
-                <label className="institute-public-form-label" htmlFor="inst-public-about">
+                <label className="ipp-form-label" htmlFor="ipp-about">
                   About (2–3 line)
                 </label>
                 <textarea
-                  id="inst-public-about"
-                  className="institute-public-form-control institute-public-textarea"
+                  id="ipp-about"
+                  className="ipp-form-control ipp-textarea"
                   value={about}
                   onChange={(e) => setAbout(e.target.value)}
                   rows={3}
@@ -332,26 +338,26 @@ const InstitutionPublicProfile: React.FC = () => {
                   disabled={readOnly}
                 />
               </div>
-              {about && <p className="institute-public-about" style={{ marginTop: 10 }}>{about}</p>}
+              {about && <p className="ipp-about" style={{ marginTop: 10 }}>{about}</p>}
             </div>
           </section>
 
           {/* Contact & Location */}
-          <section className="institute-public-section-card institute-public-section">
-            <div className="institute-public-section-head">
-              <div className="institute-public-section-title">
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
                 <span>Contact & location</span>
                 <span>Parents ko jagah dikhne ke liye</span>
               </div>
             </div>
-            <div className="institute-public-section-body">
-              <div className="institute-public-detail-row">
-                <MapPin size={16} aria-hidden="true" className="institute-public-detail-icon" />
-                <div className="institute-public-detail-content">
-                  <span className="institute-public-detail-label">Full address</span>
+            <div className="ipp-section-body">
+              <div className="ipp-detail-row">
+                <MapPin size={16} aria-hidden="true" className="ipp-detail-icon" />
+                <div className="ipp-detail-content">
+                  <span className="ipp-detail-label">Full address</span>
                   <input
-                    id="inst-public-address"
-                    className="institute-public-form-control"
+                    id="ipp-address"
+                    className="ipp-form-control"
                     value={fullAddress}
                     onChange={(e) => setFullAddress(e.target.value)}
                     placeholder="Talwandi, Kota, Rajasthan — 324005"
@@ -359,20 +365,20 @@ const InstitutionPublicProfile: React.FC = () => {
                   />
                 </div>
               </div>
-              <div className="institute-public-detail-row">
-                <Phone size={16} aria-hidden="true" className="institute-public-detail-icon" />
-                <div className="institute-public-detail-content">
-                  <span className="institute-public-detail-label">Phone/WhatsApp</span>
-                  <span className="institute-public-detail-value">{institution.contactPhone || '—'}</span>
+              <div className="ipp-detail-row">
+                <Phone size={16} aria-hidden="true" className="ipp-detail-icon" />
+                <div className="ipp-detail-content">
+                  <span className="ipp-detail-label">Phone/WhatsApp</span>
+                  <span className="ipp-detail-value">{institution.contactPhone || '—'}</span>
                 </div>
               </div>
-              <div className="institute-public-detail-row">
-                <Globe size={16} aria-hidden="true" className="institute-public-detail-icon" />
-                <div className="institute-public-detail-content">
-                  <span className="institute-public-detail-label">Google Maps link</span>
+              <div className="ipp-detail-row">
+                <Globe size={16} aria-hidden="true" className="ipp-detail-icon" />
+                <div className="ipp-detail-content">
+                  <span className="ipp-detail-label">Google Maps link</span>
                   <input
-                    id="inst-public-maplink"
-                    className="institute-public-form-control"
+                    id="ipp-maplink"
+                    className="ipp-form-control"
                     value={mapLink}
                     onChange={(e) => setMapLink(e.target.value)}
                     placeholder="https://maps.google.com/... (Google Maps link copy-paste karein)"
@@ -384,7 +390,7 @@ const InstitutionPublicProfile: React.FC = () => {
                     </p>
                   )}
                   {mapLink && mapLink.startsWith('http') && (
-                    <a href={mapLink} target="_blank" rel="noopener noreferrer" className="institute-public-detail-value">
+                    <a href={mapLink} target="_blank" rel="noopener noreferrer" className="ipp-detail-link">
                       Open in Google Maps ↗
                     </a>
                   )}
@@ -394,28 +400,28 @@ const InstitutionPublicProfile: React.FC = () => {
           </section>
 
           {/* Banner upload */}
-          <section className="institute-public-section-card institute-public-section">
-            <div className="institute-public-section-head">
-              <div className="institute-public-section-title">
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
                 <span>Institute banner</span>
                 <span>Ek image — profile ke top pe dikhega</span>
               </div>
             </div>
-            <div className="institute-public-section-body">
+            <div className="ipp-section-body">
               <div>
-                <label className="institute-public-form-label" htmlFor="inst-public-banner">
+                <label className="ipp-form-label" htmlFor="ipp-banner">
                   Institute banner (ek image)
                 </label>
                 {banner ? (
-                  <img src={banner} alt="Institute banner preview" className="institute-public-banner-preview" />
+                  <img src={banner} alt="Institute banner preview" className="ipp-banner-preview" />
                 ) : null}
                 <input
-                  id="inst-public-banner"
+                  id="ipp-banner"
                   type="file"
                   accept="image/*"
                   onChange={(e) => handleBannerUpload(e.target.files?.[0])}
                   disabled={readOnly || uploadBusy === 'banner'}
-                  className="institute-public-file-input"
+                  className="ipp-file-input"
                 />
                 {uploadBusy === 'banner' && (
                   <p style={{ fontSize: '11px', color: 'var(--rg-muted)', marginTop: 6 }}>
@@ -425,7 +431,7 @@ const InstitutionPublicProfile: React.FC = () => {
                 {bannerMsg && (
                   <p
                     style={{ fontSize: '11px', marginTop: 6 }}
-                    className={`form-note ${bannerMsg.ok ? 'is-good' : 'is-bad'}`}
+                    className={`ipp-form-note ${bannerMsg.ok ? 'ipp-form-note--ok' : 'ipp-form-note--bad'}`}
                   >
                     {bannerMsg.text}
                   </p>
@@ -435,24 +441,24 @@ const InstitutionPublicProfile: React.FC = () => {
           </section>
         </div>
 
-        {/* RIGHT COLUMN — Facilities, Results, Batches */}
-        <div className="inst-stack" style={{ gap: 16 }}>
+        {/* RIGHT COLUMN — Facilities, Results, Batches, Save */}
+        <div className="ipp-stack" style={{ gap: 16 }}>
           {/* Facilities & Results */}
-          <section className="institute-public-section-card institute-public-section">
-            <div className="institute-public-section-head">
-              <div className="institute-public-section-title">
+          <section className="ipp-section-card ipp-section">
+            <div className="ipp-section-head">
+              <div className="ipp-section-title">
                 <span>Facilities & results</span>
                 <span>Comma se alag likhein</span>
               </div>
             </div>
-            <div className="institute-public-section-body">
+            <div className="ipp-section-body">
               <div>
-                <label className="institute-public-form-label" htmlFor="inst-public-facilities">
+                <label className="ipp-form-label" htmlFor="ipp-facilities">
                   Facilities
                 </label>
                 <input
-                  id="inst-public-facilities"
-                  className="institute-public-form-control"
+                  id="ipp-facilities"
+                  className="ipp-form-control"
                   value={facilities}
                   onChange={(e) => setFacilities(e.target.value)}
                   placeholder="Library, Doubt counter, Transport"
@@ -460,12 +466,12 @@ const InstitutionPublicProfile: React.FC = () => {
                 />
               </div>
               <div style={{ marginTop: 14 }}>
-                <label className="institute-public-form-label" htmlFor="inst-public-results">
+                <label className="ipp-form-label" htmlFor="ipp-results">
                   Results / achievements
                 </label>
                 <input
-                  id="inst-public-results"
-                  className="institute-public-form-control"
+                  id="ipp-results"
+                  className="ipp-form-control"
                   value={results}
                   onChange={(e) => setResults(e.target.value)}
                   placeholder="JEE Adv 2025: 3 IIT, 41 students 99%ile+"
@@ -473,18 +479,18 @@ const InstitutionPublicProfile: React.FC = () => {
                 />
               </div>
               {facilities && (
-                <div className="institute-public-chip-row" style={{ marginTop: 10 }}>
+                <div className="ipp-chip-row" style={{ marginTop: 10 }}>
                   {toArray(facilities).map((f) => (
-                    <span key={f} className="institute-public-chip">
+                    <span key={f} className="ipp-chip">
                       {f}
                     </span>
                   ))}
                 </div>
               )}
               {results && (
-                <div className="institute-public-chip-row" style={{ marginTop: 10 }}>
+                <div className="ipp-chip-row" style={{ marginTop: 10 }}>
                   {toArray(results).map((r) => (
-                    <span key={r} className="institute-public-chip">
+                    <span key={r} className="ipp-chip">
                       {r}
                     </span>
                   ))}
@@ -495,16 +501,16 @@ const InstitutionPublicProfile: React.FC = () => {
 
           {/* Batches */}
           {(institution.batches || []).length > 0 && (
-            <section className="institute-public-section-card institute-public-section">
-              <div className="institute-public-section-head">
-                <div className="institute-public-section-title">
+            <section className="ipp-section-card ipp-section">
+              <div className="ipp-section-head">
+                <div className="ipp-section-title">
                   <span>Batches</span>
                   <span>Fees + total seats</span>
                 </div>
               </div>
-              <div className="institute-public-section-body">
-                <div className="table-scroll">
-                  <table className="institute-public-batch-table">
+              <div className="ipp-section-body">
+                <div className="ipp-table-scroll">
+                  <table className="ipp-batch-table">
                     <caption className="visually-hidden">Har batch ka fees aur total seats</caption>
                     <thead>
                       <tr>
@@ -518,8 +524,8 @@ const InstitutionPublicProfile: React.FC = () => {
                       {(institution.batches || []).map((b) => (
                         <tr key={b.id}>
                           <td>
-                            <span className="institute-public-batch-name">{b.name}</span>
-                            <span className="institute-public-batch-meta">{b.schedule}</span>
+                            <span className="ipp-batch-name">{b.name}</span>
+                            <span className="ipp-batch-meta">{b.schedule}</span>
                           </td>
                           <td>
                             <input
@@ -528,7 +534,7 @@ const InstitutionPublicProfile: React.FC = () => {
                               placeholder="₹4500/mo"
                               maxLength={24}
                               aria-label={`Fees for ${b.name}`}
-                              className="institute-public-form-control"
+                              className="ipp-form-control"
                               disabled={readOnly}
                             />
                           </td>
@@ -540,7 +546,7 @@ const InstitutionPublicProfile: React.FC = () => {
                               inputMode="numeric"
                               maxLength={4}
                               aria-label={`Total seats for ${b.name}`}
-                              className="institute-public-form-control"
+                              className="ipp-form-control"
                               disabled={readOnly}
                             />
                           </td>
@@ -557,7 +563,7 @@ const InstitutionPublicProfile: React.FC = () => {
             <div>
               <button
                 type="button"
-                className="btn btn-primary"
+                className="ipp-btn ipp-btn--primary"
                 onClick={() => save(undefined, 'Public-profile draft save ho gayi.')}
               >
                 <Save size={15} aria-hidden="true" />
