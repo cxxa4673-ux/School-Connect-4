@@ -122,10 +122,23 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         ? `Test ${idx + 1}`
         : dateObj.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
 
-      const physicsScore = att.subjectScores?.Physics?.score ?? 0;
-      const chemistryScore = att.subjectScores?.Chemistry?.score ?? 0;
-      const mathScore = att.subjectScores?.Mathematics?.score ?? 0;
-      const biologyScore = att.subjectScores?.Biology?.score ?? 0;
+      /**
+       * `null`, not 0, for a subject this paper did not contain.
+       *
+       * A NEET mock has no Mathematics section, so `?? 0` printed "Mathematics:
+       * 0 pts" under the tooltip and drew a zero-height bar — a measured claim
+       * that the student scored nothing in a subject that was never asked. Null
+       * makes the tooltip say "—" and Recharts skip that bar.
+       */
+      const subjectScore = (name: 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology'): number | null => {
+        const entry = att.subjectScores?.[name];
+        const score = entry?.score;
+        return typeof score === 'number' && Number.isFinite(score) ? score : null;
+      };
+      const physicsScore = subjectScore('Physics');
+      const chemistryScore = subjectScore('Chemistry');
+      const mathScore = subjectScore('Mathematics');
+      const biologyScore = subjectScore('Biology');
 
       return {
         id: att.id,
@@ -291,19 +304,19 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             <div className="pt-1.5 border-t border-slate-800/80 space-y-1 text-xs">
               <div className="flex justify-between">
                 <span className="text-cyan-400">Physics:</span>
-                <span className="font-mono font-bold text-white">{data.physicsScore} pts</span>
+                <span className="font-mono font-bold text-white">{data.physicsScore === null ? '—' : `${data.physicsScore} pts`}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-emerald-400">Chemistry:</span>
-                <span className="font-mono font-bold text-white">{data.chemistryScore} pts</span>
+                <span className="font-mono font-bold text-white">{data.chemistryScore === null ? '—' : `${data.chemistryScore} pts`}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-purple-400">Mathematics:</span>
-                <span className="font-mono font-bold text-white">{data.mathScore} pts</span>
+                <span className="font-mono font-bold text-white">{data.mathScore === null ? '—' : `${data.mathScore} pts`}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-lime-400">Biology:</span>
-                <span className="font-mono font-bold text-white">{data.biologyScore} pts</span>
+                <span className="font-mono font-bold text-white">{data.biologyScore === null ? '—' : `${data.biologyScore} pts`}</span>
               </div>
             </div>
           )}
@@ -380,16 +393,26 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Average Score</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-blue-400 font-mono">{aggregateStats.avgScore}</span>
-            <span className="text-xs text-slate-500 font-mono">pts</span>
+            {/* No attempts → no average. "0 pts" on a brand-new account reads
+                as a failed paper rather than "nothing measured yet". */}
+            <span className="text-lg font-black text-blue-400 font-mono">
+              {aggregateStats.totalTests > 0 ? aggregateStats.avgScore : '—'}
+            </span>
+            <span className="text-xs text-slate-500 font-mono">
+              {aggregateStats.totalTests > 0 ? 'pts' : 'no attempts yet'}
+            </span>
           </div>
         </div>
 
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Avg Accuracy</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-emerald-400 font-mono">{aggregateStats.avgAccuracy}%</span>
-            <span className="text-xs text-slate-500 font-mono">correct</span>
+            <span className="text-lg font-black text-emerald-400 font-mono">
+              {aggregateStats.totalTests > 0 ? `${aggregateStats.avgAccuracy}%` : '—'}
+            </span>
+            <span className="text-xs text-slate-500 font-mono">
+              {aggregateStats.totalTests > 0 ? 'correct' : 'no attempts yet'}
+            </span>
           </div>
         </div>
 

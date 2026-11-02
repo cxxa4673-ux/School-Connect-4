@@ -40,8 +40,32 @@ const makeStudent = (over: Partial<UserProfile> = {}): UserProfile => ({
   ...over,
 });
 
-const OTHER_KEY = 'AIzaSySomebodyElsesCommunityKey123';
-const MY_KEY = 'AIzaSyMyOwnPersonalKey987654321';
+const OTHER_KEY = 'AIzaSyD-somebodyElsesCommunityKey1234567890ab';
+const MY_KEY = 'AIzaSyD-myOwnPersonalKey1234567890abcdefghij';
+
+describe('sharing your own key with the pool is opt-in', () => {
+  beforeEach(() => {
+    window.localStorage.clear();
+  });
+
+  it('saves the key without putting it in the pool by default', () => {
+    // The panel used to ship with the checkbox pre-ticked, so a student pasting
+    // their own (possibly paid) key quietly donated it to a global pool where
+    // everyone else's usage ate the 200-a-day the panel had just promised them.
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY);
+    expect(getCommunityKeyPool()).toHaveLength(0);
+
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, false);
+    expect(quota.byokSource).toBe('user');
+  });
+
+  it('adds it to the pool only when the contributor asks', () => {
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY, true, 'Aarav Sharma', student.standardClass);
+    expect(getCommunityKeyPool().map((entry) => entry.key)).toEqual([MY_KEY]);
+  });
+});
 
 describe('AI key priority', () => {
   beforeEach(() => {
@@ -79,6 +103,40 @@ describe('AI key priority', () => {
     // allowance is the honest meter for their own key.
     const ownPoolEntry = getCommunityKeyPool().find((e) => e.key === MY_KEY)!;
     expect(ownPoolEntry.dailyUsed).toBe(0);
+  });
+
+  it('still lets the field be cleared, and refuses a key that cannot answer', () => {
+    const student = makeStudent();
+    saveUserByokGeminiKey(student.id, MY_KEY);
+    expect(checkAndConsumeAiQuota(student, 'aiChat', null, false).byokSource).toBe('user');
+
+    // Clearing the field is how a key is removed — never an error.
+    saveUserByokGeminiKey(student.id, '');
+    expect(checkAndConsumeAiQuota(student, 'aiChat', null, false).usingByok).toBe(false);
+
+    // A string the request builders would drop must not be stored as a key.
+    expect(() => saveUserByokGeminiKey(student.id, 'not-a-gemini-key-1234')).toThrow(/AIza/);
+    expect(checkAndConsumeAiQuota(student, 'aiChat', null, false).usingByok).toBe(false);
+  });
+
+  it('never picks a pool entry that is not a sendable key', () => {
+    // A junk entry saved before the shape check existed: the pool would have
+    // spent its own counter while the platform key answered, and the badge would
+    // have said "community".
+    addToCommunityKeyPool(OTHER_KEY, 'someone-else', 'Someone Else');
+    const pool = getCommunityKeyPool();
+    pool.push({ ...pool[0], key: 'not-a-real-gemini-key-1234', contributorId: 'junk' });
+    // (the saved copy is only a convenience cache — reset it to what we hold)
+    window.localStorage.setItem(
+      Object.keys(window.localStorage).find((k) => k.includes('community'))!,
+      JSON.stringify(pool),
+    );
+
+    const student = makeStudent();
+    const quota = checkAndConsumeAiQuota(student, 'aiChat', null, true);
+
+    expect(quota.byokSource).toBe('community');
+    expect(quota.byokKey).toBe(OTHER_KEY);
   });
 
   it('falls back to the community pool once the own key’s daily limit is spent', () => {

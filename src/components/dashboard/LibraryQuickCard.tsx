@@ -3,7 +3,7 @@ import { useApp } from '../../context/AppContext';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import { visibleLibraryItems, itemsForClass, libraryClassesFor } from '../../lib/libraryScope';
 import { listedStoreItems } from '../../lib/storeScope';
-import { loadOrders, entitledItemIds } from '../../services/storeService';
+import { loadOrders, ownedItemIds } from '../../services/storeService';
 import { ArrowRight, BookOpen, Library, Store, Sparkles } from 'lucide-react';
 import { Button } from '../ui/Button';
 
@@ -42,7 +42,7 @@ export const LibraryQuickCard: React.FC = () => {
 
   const myStudyCount = useMemo(() => {
     const orders = loadOrders(currentUser?.id || 'guest');
-    return new Set([...(currentUser?.purchasedItems || []), ...entitledItemIds(orders)]).size;
+    return ownedItemIds(currentUser?.purchasedItems, orders).length;
   }, [currentUser?.id, currentUser?.purchasedItems]);
 
   // the tiles used to carry three different accent fills +

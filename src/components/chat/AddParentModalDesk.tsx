@@ -9,6 +9,7 @@ import {
 } from '../../data/mockData';
 import { useApp } from '../../context/AppContext';
 import { isDemoUser } from '../../lib/userScope';
+import { displayError } from '../../lib/userFacingError';
 
 interface AddParentModalProps {
   isOpen: boolean;
@@ -79,6 +80,13 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
       } else {
         setFeedback({ type: 'error', message: result.message });
       }
+    } catch (err) {
+      // addParentByUniqueId can reject (offline, expired session). The button
+      // stopped spinning and said nothing, which reads as "wrong ID".
+      setFeedback({
+        type: 'error',
+        message: displayError(String((err as Error)?.message || err), 'Link request nahi bheji ja saki. Connection check karke dobara try karein.'),
+      });
     } finally {
       setConnecting(false);
     }

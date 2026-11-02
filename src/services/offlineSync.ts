@@ -18,6 +18,7 @@ import { logger } from '../lib/logger';
 import { useState, useEffect } from 'react';
 import { storage, STORES } from '../lib/storage';
 import { getSupabase } from '../lib/supabase';
+import { isBrowserOnline } from '../lib/networkStatus';
 
 export interface SyncAction {
   id: string;
@@ -27,6 +28,18 @@ export interface SyncAction {
   attempts: number;
   lastAttempt?: number;
   error?: string;
+}
+
+/**
+ * Postgres `unique_violation`. Queued inserts carry a client-generated id, so a
+ * duplicate means "this row already exists" — the write succeeded somewhere else
+ * (the live path, another tab, a parallel sync pass), not that data was lost.
+ */
+export function isDuplicateRowError(error: unknown): boolean {
+  const code = String((error as { code?: unknown } | null)?.code || '');
+  if (code === '23505') return true;
+  const message = String((error as { message?: unknown } | null)?.message || '');
+  return /duplicate key|already exists|unique constraint/i.test(message);
 }
 
 // Maximum retry attempts
@@ -43,7 +56,9 @@ const logSyncInfo = (...args: unknown[]) => {
 };
 
 class OfflineSyncService {
-  private isOnline: boolean = navigator.onLine;
+  // Same rule as cacheManager: assume online outside a browser rather than
+  // throwing a ReferenceError on module import in Node.
+  private isOnline: boolean = isBrowserOnline();
   /** Sync actions that permanently failed — surfaced to the user, not just the log. */
   private dropped: string[] = [];
   private isProcessing: boolean = false;
@@ -84,7 +99,7 @@ class OfflineSyncService {
    */
   async queue(action: Omit<SyncAction, 'id' | 'timestamp' | 'attempts'>): Promise<string> {
     const syncAction: SyncAction = {
-      id: `sync_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+      id: `sync_${Date.now()}_${Math.random().toString(36).slice(2, 11)}`,
       timestamp: Date.now(),
       attempts: 0,
       ...action,
@@ -308,7 +323,7 @@ class OfflineSyncService {
     if (!supabase) return false;
 
     const { error } = await supabase.from('test_attempts').insert(data);
-    return !error;
+    return !error || isDuplicateRowError(error);
   }
 
   private async sendMessage(data: Record<string, unknown>): Promise<boolean> {
@@ -316,7 +331,11 @@ class OfflineSyncService {
     if (!supabase) return false;
 
     const { error } = await supabase.from('chat_messages').insert(data);
-    return !error;
+    // A row that is ALREADY in the database is not a lost write. The live path
+    // (or a parallel pass) may have delivered it first; retrying then failed on the
+    // primary key five times and the user was told their offline message could not
+    // be saved — while it was sitting in the conversation the whole time.
+    return !error || isDuplicateRowError(error);
   }
 
   private async saveBookmark(data: Record<string, unknown>): Promise<boolean> {
@@ -387,7 +406,7 @@ export const offlineSync = new OfflineSyncService();
  */
 export function useSyncStatus() {
   const [status, setStatus] = useState<SyncStatus>({
-    isOnline: navigator.onLine,
+    isOnline: isBrowserOnline(),
     isProcessing: false,
     queueLength: 0,
     pendingActions: [],

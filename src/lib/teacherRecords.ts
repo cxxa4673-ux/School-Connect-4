@@ -12,6 +12,7 @@
  * attempts the app already records.
  */
 import { readAccountScoped, writeAccountScoped } from './accountScopedStorage';
+import { dateInAppZone } from './appDate';
 
 export const TEACHER_RECORDS_KEY = 'sc_teacher_records';
 
@@ -229,10 +230,19 @@ export function writeTeacherRecords(userId: string, records: TeacherRecords): vo
   }
 }
 
-/** ISO date (no time) for "today" in the teacher's own timezone. */
+/**
+ * ISO date (no time) for "today" — in the SCHOOL's day, not the device's.
+ *
+ * This used to subtract the device's UTC offset, i.e. it answered "what day is
+ * it where this laptop is". A register is a fact about the campus, and the
+ * institution register (`InstitutionAttendance` → `appDate.appToday()`) already
+ * uses Asia/Kolkata. Two answers to "today" in one product means a teacher on a
+ * device set to UTC opens 27 October while the campus register shows 28, and a
+ * date the register accepts is rejected (or vice versa) as future/past. One
+ * answer now: `dateInAppZone`, the same function the rest of the app uses.
+ */
 export function todayKey(date = new Date()): string {
-  const local = new Date(date.getTime() - date.getTimezoneOffset() * 60_000);
-  return local.toISOString().slice(0, 10);
+  return dateInAppZone(date);
 }
 
 export const newId = (prefix: string): string =>

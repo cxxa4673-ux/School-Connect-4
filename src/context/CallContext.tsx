@@ -467,6 +467,10 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await connectToPeers(options.calleeIds);
 
       // Ring timeout: nobody answered, so stop burning the caller's mic.
+      // Clear any previous arming — a second startCall used to leave the first
+      // timer alive, and it then tore down the NEW call with 'no_answer'
+      // (the mesh is never connected yet when a fresh call is ringing).
+      if (ringTimerRef.current) clearTimeout(ringTimerRef.current);
       ringTimerRef.current = setTimeout(() => {
         if (meshRef.current && !meshRef.current.isConnected()) void endCall('no_answer');
       }, RING_TIMEOUT_MS);
@@ -585,6 +589,7 @@ export const CallProvider: React.FC<{ children: React.ReactNode }> = ({ children
     );
 
     // If nothing connects, say so instead of hanging silently.
+    if (ringTimerRef.current) clearTimeout(ringTimerRef.current);
     ringTimerRef.current = setTimeout(() => {
       if (meshRef.current && !meshRef.current.isConnected()) {
         setError('The call did not connect in time.');

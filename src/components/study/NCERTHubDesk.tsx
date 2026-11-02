@@ -262,6 +262,12 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
         setPdfSrc(chosen);
         rememberSource(cacheKey, chosen);
       })
+      .catch(() => {
+        // Without this the probe's rejection was unhandled and the reader sat on
+        // its spinner until the 30s cap expired with nothing said.
+        setPdfFallback(true);
+        setPdfSrc(archived);
+      })
       .finally(startPdfCap);
   };
 

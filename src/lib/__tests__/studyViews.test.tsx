@@ -410,6 +410,30 @@ describe('StudyAnalyticsView', () => {
     expect(screen.getAllByText(/Study Analytics|Heatmap|Focus Timer/i).length).toBeGreaterThan(0);
   });
 
+  it('says why a study block was not logged instead of doing nothing', () => {
+    // The button used to `return` on an empty/zero field: no row, no message —
+    // a dead button. And a typed 99999 was accepted as 69 days of study.
+    render(<PreparationProvider><StudyAnalyticsView /></PreparationProvider>);
+    const minutes = screen.getByLabelText('Minutes studied') as HTMLInputElement;
+    const log = screen.getByRole('button', { name: /Log block/i });
+
+    fireEvent.change(minutes, { target: { value: '' } });
+    fireEvent.click(log);
+    expect(screen.getByRole('alert').textContent).toMatch(/kitne minute|1 ya usse zyada/i);
+    expect(study.logSession).not.toHaveBeenCalled();
+
+    fireEvent.change(minutes, { target: { value: '99999' } });
+    fireEvent.click(log);
+    expect(screen.getByRole('alert').textContent).toMatch(/1440/);
+    expect(study.logSession).not.toHaveBeenCalled();
+
+    fireEvent.change(minutes, { target: { value: '45' } });
+    fireEvent.click(log);
+    expect(screen.queryByRole('alert')).toBeNull();
+    expect(study.logSession).toHaveBeenCalledTimes(1);
+    expect((study.logSession as any).mock.calls[0][0].minutes).toBe(45);
+  });
+
   it('counts stored sessions into the heatmap tab', () => {
     study.allSessions = [
       {

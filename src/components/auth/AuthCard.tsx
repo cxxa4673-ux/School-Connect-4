@@ -1,4 +1,5 @@
 import { canSelectExam } from '../../lib/trackRules';
+import { copyText } from '../../lib/clipboard';
 import { ExamTrackPicker } from './ExamTrackPicker';
 import { DEFAULT_CLASS_CATALOG, mergeCatalogWithDefaults } from '../../lib/examCatalog';
 import React, { useEffect, useRef, useState } from 'react';
@@ -58,6 +59,7 @@ import {
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /**
  * The shared auth card handles sign-in, signup and recovery. LoginPage supplies
@@ -196,6 +198,12 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [copied, setCopied] = useState('');
+  /** True for a few seconds when the clipboard refused the copy. */
+  const [copyFailed, setCopyFailed] = useState(false);
+  // One timer per flag: two quick copies used to leave the first timer running,
+  // which cleared the second copy's tick (or its refusal) almost immediately.
+  const copiedTimer = React.useRef<number | null>(null);
+  const copyFailedTimer = React.useRef<number | null>(null);
 
   // Landing-page wiring: the marketing page's "Create free account" form
   // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — prefill the
@@ -315,7 +323,7 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
       }
       setError(res.error || 'Sign in failed.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Sign in failed. Please try again.');
+      setError(displayError(err instanceof Error ? err.message : '', 'Sign in failed. Please try again.'));
     } finally {
       setBusy('');
     }
@@ -347,7 +355,7 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
         )
       );
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not send the login code. Please try again.');
+      setError(displayError(err instanceof Error ? err.message : '', 'Could not send the login code. Please try again.'));
     } finally {
       setBusy('');
     }
@@ -373,7 +381,7 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
       applyAuthResult(res);
       setNotice('Signed in — opening your dashboard…');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Could not verify the code. Please try again.');
+      setError(displayError(err instanceof Error ? err.message : '', 'Could not verify the code. Please try again.'));
     } finally {
       setBusy('');
     }
@@ -386,14 +394,27 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
       const res = await loginWithGoogle();
       if (!res.ok && res.error) setError(res.error);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Google sign-in could not be completed. Please try again.');
+      setError(displayError(err instanceof Error ? err.message : '', 'Google sign-in could not be completed. Please try again.'));
     } finally {
       setBusy('');
     }
   };
 
+  /**
+   * Copy with a real result. `navigator.clipboard.writeText` rejects (or does
+   * not exist) outside a secure context, and the old `catch {}` left the button
+   * showing a copy icon with nothing on the clipboard — the developer pasted an
+   * empty URI list into Google Cloud.
+   */
   const handleCopy = async (text: string) => {
-    try { await navigator.clipboard.writeText(text); setCopied(text); setTimeout(()=>setCopied(''), 2000);} catch {}
+    const ok = await copyText(text);
+    if (!ok) {
+      setCopyFailed(true);
+      rearmTimer(copyFailedTimer, () => setCopyFailed(false), 3000);
+      return;
+    }
+    setCopied(text);
+    rearmTimer(copiedTimer, () => setCopied(''), 2000);
   };
 
   const isRedirectMismatch = isOAuthRedirectMismatchError(error);
@@ -442,7 +463,9 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
       establishedYear = year;
     }
     setBusy('form');
-    const res = await registerAccount({
+    let res: Awaited<ReturnType<typeof registerAccount>>;
+    try {
+      res = await registerAccount({
       name: name.trim(),
       email: identifier.trim(),
       password,
@@ -482,9 +505,19 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
       instituteDesignation:
         effectiveRole === 'institution_admin' ? instituteDesignation : undefined,
       city: effectiveRole === 'institution_admin' ? instCity.trim() || undefined : undefined,
-      institutionType: effectiveRole === 'institution_admin' ? instType : undefined,
-      establishedYear,
-    });
+        institutionType: effectiveRole === 'institution_admin' ? instType : undefined,
+        establishedYear,
+      });
+    } catch (err) {
+      /**
+       * No failure path at all: a rejected signup left the Create-account button
+       * spinning with no word — on the very first screen a new user ever sees.
+       */
+      setError(displayError(err instanceof Error ? err.message : '', 'Could not create the account. Please try again.'));
+      return;
+    } finally {
+      setBusy('');
+    }
     if (res.ok && effectiveRole === 'parent' && childId) {
       try {
         localStorage.setItem('sc_pending_child_link', childId);
@@ -492,7 +525,6 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
         /* private mode: the parent can retype the ID on the dashboard */
       }
     }
-    setBusy('');
     if (res.ok && res.needsConfirmation) {
       // Say what actually happened, instead of the old blanket "enter the
       // 6-digit code" — which is how a student ended up waiting for a mail that
@@ -531,8 +563,15 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
     e.preventDefault();
     clearMessages();
     setBusy('form');
-    const res = await verifyEmailOtp(identifier.trim().toLowerCase(), confirmCode.trim());
-    setBusy('');
+    let res: Awaited<ReturnType<typeof verifyEmailOtp>>;
+    try {
+      res = await verifyEmailOtp(identifier.trim().toLowerCase(), confirmCode.trim());
+    } catch (err) {
+      setError(displayError(err instanceof Error ? err.message : '', 'Could not confirm the code. Please try again.'));
+      return;
+    } finally {
+      setBusy('');
+    }
     if (res.ok) {
       applyAuthResult(res);
       setNotice('Email confirmed! Opening your dashboard…');
@@ -543,8 +582,15 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
 
   const handleResendConfirmation = async () => {
     setBusy('form');
-    const res = await resendVerificationEmail(identifier.trim().toLowerCase());
-    setBusy('');
+    let res: Awaited<ReturnType<typeof resendVerificationEmail>>;
+    try {
+      res = await resendVerificationEmail(identifier.trim().toLowerCase());
+    } catch (err) {
+      setError(displayError(err instanceof Error ? err.message : '', 'Could not resend the code. Please try again.'));
+      return;
+    } finally {
+      setBusy('');
+    }
     if (res.ok) {
       if (res.devOtp) setDevCode(res.devOtp);
       setNotice(displayError(res.message || 'Confirmation code sent again.', 'Confirmation code sent again.'));
@@ -558,8 +604,15 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
     e.preventDefault();
     clearMessages();
     setBusy('form');
-    const res = await requestPasswordReset(identifier.trim().toLowerCase());
-    setBusy('');
+    let res: Awaited<ReturnType<typeof requestPasswordReset>>;
+    try {
+      res = await requestPasswordReset(identifier.trim().toLowerCase());
+    } catch (err) {
+      setError(displayError(err instanceof Error ? err.message : '', 'Could not send a reset code. Please try again.'));
+      return;
+    } finally {
+      setBusy('');
+    }
     if (res.ok) {
       setResetSent(true);
       setNotice(
@@ -585,8 +638,15 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
       return;
     }
     setBusy('form');
-    const res = await confirmPasswordReset(identifier.trim().toLowerCase(), resetCode.trim(), newPassword);
-    setBusy('');
+    let res: Awaited<ReturnType<typeof confirmPasswordReset>>;
+    try {
+      res = await confirmPasswordReset(identifier.trim().toLowerCase(), resetCode.trim(), newPassword);
+    } catch (err) {
+      setError(displayError(err instanceof Error ? err.message : '', 'Failed to reset the password. Please try again.'));
+      return;
+    } finally {
+      setBusy('');
+    }
     if (res.ok) {
       setPassword('');
       setResetCode('');
@@ -705,6 +765,11 @@ export const AuthCard: React.FC<{ defaultMode?: Mode }> = ({ defaultMode = 'sign
                 <p className="text-xs text-slate-500">{row.why}</p>
               </div>
             ))}
+            {copyFailed && (
+              <p role="alert" className="text-xs text-amber-300">
+                The browser blocked the clipboard — select the URI above and copy it by hand.
+              </p>
+            )}
             <p className="text-xs text-slate-500">Google Cloud Console → Credentials → Web OAuth client → Authorized redirect URIs → + ADD URI → paste → SAVE → 5 min wait</p>
             <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-cyan-400 hover:underline">Open Google Cloud Console <ExternalLink className="w-3 h-3"/></a>
           </div>

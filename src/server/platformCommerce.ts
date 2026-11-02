@@ -174,6 +174,84 @@ export function registerPlatformCommerce(
     }
   });
 
+  /**
+   * Authoritative book-store totals.
+   *
+   * The Earnings tab used to net store revenue and refunds out of a browser's
+   * `localStorage` order log — so a sale made on someone else's device was
+   * invisible, and a refund settled here (status `refunded` + its
+   * `refund_reference`) only came off the total on the machine that still had
+   * the local copy. This walks `store_orders` and returns the real totals.
+   *
+   * Only `paid`/`succeeded` and `refunded` rows carry money; a `pending`
+   * checkout is an intent and `refund_review` is an unresolved outcome, so both
+   * are reported separately instead of being guessed into revenue.
+   */
+  app.get('/api/platform-admin/commerce/summary', auth, limiter, async (req: Request, res: Response) => {
+    if (!platformAdmin(req)) return denied(res);
+    const db = getDb();
+    if (!db) return unavailable(res);
+    const PAGE = 1000;
+    const MAX_PAGES = 20; // 20k orders — well past what a single deployment sells in a month
+    let offset = 0;
+    let paidPaise = 0;
+    let refundedPaise = 0;
+    let paidOrders = 0;
+    let refundedOrders = 0;
+    let refundReviewOrders = 0;
+    let pendingOrders = 0;
+    let truncated = false;
+    try {
+      for (let page = 0; page < MAX_PAGES; page += 1) {
+        const { data, error } = await db
+          .from('store_orders')
+          .select('id,status,amount_paise')
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(offset, offset + PAGE - 1);
+        if (error) return migrationMissing(error) ? migrationRequired(res) : dbError(res);
+        const rows = Array.isArray(data) ? data : [];
+        for (const row of rows) {
+          const status = String((row as { status?: unknown }).status || '').toLowerCase();
+          const paise = Number((row as { amount_paise?: unknown }).amount_paise);
+          const amount = Number.isFinite(paise) && paise > 0 ? paise : 0;
+          if (status === 'paid' || status === 'succeeded') {
+            paidPaise += amount;
+            paidOrders += 1;
+          } else if (status === 'refunded') {
+            refundedPaise += amount;
+            refundedOrders += 1;
+          } else if (status === 'refund_review') {
+            refundReviewOrders += 1;
+          } else if (status === 'pending' || status === 'created') {
+            pendingOrders += 1;
+          }
+        }
+        if (rows.length < PAGE) return res.json(summaryBody());
+        offset += PAGE;
+      }
+      truncated = true;
+      return res.json(summaryBody());
+    } catch (error) {
+      return migrationMissing(error) ? migrationRequired(res) : dbError(res);
+    }
+
+    function summaryBody() {
+      return {
+        ok: true,
+        source: 'store_orders' as const,
+        grossPaise: paidPaise,
+        refundedPaise,
+        paidOrders,
+        refundedOrders,
+        refundReviewOrders,
+        pendingOrders,
+        truncated,
+        generatedAt: new Date().toISOString(),
+      };
+    }
+  });
+
   app.get('/api/platform-admin/commerce/payouts', auth, limiter, async (req: Request, res: Response) => {
     if (!platformAdmin(req)) return denied(res);
     const db = getDb();

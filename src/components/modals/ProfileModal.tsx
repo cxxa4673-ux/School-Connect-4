@@ -74,6 +74,7 @@ import { displayError } from '../../lib/userFacingError';
 import { copyText } from '../../lib/clipboard';
 import { forViewer } from '../../lib/userFacingError';
 import { useOptionalTheme } from '../../context/ThemeContext';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 const SUBJECT_OPTIONS: SubjectName[] = [
   'Physics',
@@ -146,6 +147,7 @@ export const ProfileModal: React.FC = () => {
   // never appeared. Keep this block above the guard.
   // -------------------------------------------------------------------------
   const [copied, setCopied] = useState(false);
+  const copiedTimer = React.useRef<number | null>(null);
   /** QA-STU-12: format feedback for the profile phone field, which had none. */
   const [phoneError, setPhoneError] = useState('');
   /** The answer of the last designation change (server-guarded). */
@@ -197,13 +199,20 @@ export const ProfileModal: React.FC = () => {
     if (!linkKind) return;
     setLinkBusy(true);
     setLinkErr('');
-    const res = await sendContactLinkCode(linkKind, linkValue);
-    setLinkBusy(false);
-    if (res.ok) {
-      setLinkDev(res.devOtp || '');
-      setLinkStage('code');
-    } else {
-      setLinkErr(res.error || 'Could not send a code.');
+    try {
+      const res = await sendContactLinkCode(linkKind, linkValue);
+      if (res.ok) {
+        setLinkDev(res.devOtp || '');
+        setLinkStage('code');
+      } else {
+        setLinkErr(res.error || 'Could not send a code.');
+      }
+    } catch (err) {
+      // "Send code" sat on its spinner forever when the request threw, so the
+      // person could not tell whether a code had gone out.
+      setLinkErr(displayError(String((err as Error)?.message || err), 'Could not send a code. Check the connection and retry.'));
+    } finally {
+      setLinkBusy(false);
     }
   };
 
@@ -211,18 +220,23 @@ export const ProfileModal: React.FC = () => {
     if (!linkKind) return;
     setLinkBusy(true);
     setLinkErr('');
-    const res = await confirmContactLink(linkKind, linkValue, linkCode);
-    setLinkBusy(false);
-    if (res.ok && res.user) {
-      updateUserProfile({ email: res.user.email, phone: res.user.phone });
-      setLinkOk(
-        linkKind === 'email'
-          ? 'Email address added to your profile.'
-          : 'Mobile number added to your profile.',
-      );
-      setLinkKind('');
-    } else {
-      setLinkErr(res.error || 'Verification failed.');
+    try {
+      const res = await confirmContactLink(linkKind, linkValue, linkCode);
+      if (res.ok && res.user) {
+        updateUserProfile({ email: res.user.email, phone: res.user.phone });
+        setLinkOk(
+          linkKind === 'email'
+            ? 'Email address added to your profile.'
+            : 'Mobile number added to your profile.',
+        );
+        setLinkKind('');
+      } else {
+        setLinkErr(res.error || 'Verification failed.');
+      }
+    } catch (err) {
+      setLinkErr(displayError(String((err as Error)?.message || err), 'Verification failed — check the code and the connection.'));
+    } finally {
+      setLinkBusy(false);
     }
   };
 
@@ -466,7 +480,7 @@ export const ProfileModal: React.FC = () => {
     const ok = await copyText(currentUser.schoolConnectId);
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      rearmTimer(copiedTimer, () => setCopied(false), 2000);
     }
   };
 
@@ -729,6 +743,10 @@ export const ProfileModal: React.FC = () => {
       }
       setDeleteCodeSent(true);
       setDeleteDevOtp(res.devOtp || '');
+    } catch {
+      // Without a catch the send failed in total silence: no code, no message,
+      // and the user waiting for an OTP that was never requested.
+      setDeleteError('Could not send the code. Check your connection and try again.');
     } finally {
       setDeleteSending(false);
     }
@@ -777,6 +795,10 @@ export const ProfileModal: React.FC = () => {
       // Success: the context signs the account out, purges everything and lands
       // on the login page (and closes this modal). Nothing left to do here.
       resetDeleteFlow();
+    } catch {
+      // A throw during account deletion used to clear the spinner and say
+      // nothing at all — the most destructive button in the app went quiet.
+      setDeleteError('Deletion did not go through. Nothing was removed — try again.');
     } finally {
       setDeleteLoading(false);
     }

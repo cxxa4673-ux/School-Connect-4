@@ -4,6 +4,8 @@
  * responsive admin navigation.
  */
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
+import { formatAppDate } from '../../lib/appDate';
 import {
   Activity,
   ArrowLeft,
@@ -190,14 +192,20 @@ const AdminApprovalsPanel: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchAdminListings({ id: currentUser.id, email: currentUser.email, role: currentUser.role });
-    if (res.ok && res.data) {
-      setRows(res.data.listings);
-      setAdminConfigured(res.data.pendingConfigured);
-    } else {
-      setError(res.message || 'Queue load nahi hui.');
+    try {
+      const res = await fetchAdminListings({ id: currentUser.id, email: currentUser.email, role: currentUser.role });
+      if (res.ok && res.data) {
+        setRows(res.data.listings);
+        setAdminConfigured(res.data.pendingConfigured);
+      } else {
+        setError(res.message || 'Queue load nahi hui.');
+      }
+    } catch {
+      // Was an endless spinner with no rows and no reason.
+      setError('Queue load nahi hui — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [currentUser.id, currentUser.email, currentUser.role]);
 
   React.useEffect(() => {
@@ -210,12 +218,23 @@ const AdminApprovalsPanel: React.FC = () => {
       return;
     }
     setBusyId(row.id);
-    const res = await reviewAdminListing(row.id, approve, noteFor === row.id ? note.trim() : '', {
-      id: currentUser.id,
-      email: currentUser.email,
-      role: currentUser.role,
-    });
-    setBusyId('');
+    let res: Awaited<ReturnType<typeof reviewAdminListing>>;
+    try {
+      res = await reviewAdminListing(row.id, approve, noteFor === row.id ? note.trim() : '', {
+        id: currentUser.id,
+        email: currentUser.email,
+        role: currentUser.role,
+      });
+    } catch (err) {
+      // A throw left `busyId` set, so that row's Approve/Reject stayed disabled
+      // for the rest of the session and nothing was said about the listing.
+      setFlash(
+        userFacingMessage(String((err as Error)?.message || err), 'Review save nahi hua — connection check karke dobara try karein.'),
+      );
+      return;
+    } finally {
+      setBusyId('');
+    }
     if (res.ok) {
       setFlash(approve ? `✅ ${row.name} ab public directory me live hai.` : `✖ ${row.name} reject ho gayi — reason institute ko dikhega.`);
       setNoteFor('');
@@ -256,7 +275,7 @@ const AdminApprovalsPanel: React.FC = () => {
             {row.batches.length} batch(es) · {row.totalStudents || row.batches.reduce((a, b) => a + (b.studentCount || 0), 0)} students
             {row.listingSubmittedAt && (
               <span className="inline-flex items-center gap-1 ml-2">
-                <CalendarDays className="w-3.5 h-3.5" /> submitted {new Date(row.listingSubmittedAt).toLocaleDateString('en-IN')}
+                <CalendarDays className="w-3.5 h-3.5" /> submitted {formatAppDate(row.listingSubmittedAt)}
               </span>
             )}
           </p>

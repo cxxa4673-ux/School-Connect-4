@@ -14,11 +14,11 @@ import {
   staggerItemVariants,
 } from '../ui/animations';
 import { motion } from 'motion/react';
-import { forViewer, userFacingMessage } from '../../lib/userFacingError';
+import { displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { isDemoUser } from '../../lib/userScope';
 import { currentDemoSchool } from '../../lib/demoLocalStore';
-import { appToday } from '../../lib/appDate';
+import { appToday, formatAppDate } from '../../lib/appDate';
 import { buildDemoProgressReport } from '../../lib/demoParentReport';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
@@ -251,6 +251,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     try {
       const res = await refreshLinkStatus();
       flashLinkMsg(res.message, !res.ok);
+    } catch (err) {
+      // "Refresh" is how a parent finds out their child accepted the link. A
+      // throw left the button idle with nothing said, so the stale "pending"
+      // stayed on screen and looked like the child had not answered.
+      flashLinkMsg(
+        displayError(String((err as Error)?.message || err), 'Link status refresh nahi hua. Dobara try karein.'),
+        true,
+      );
     } finally {
       setIsRefreshing(false);
     }
@@ -299,6 +307,13 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       setLinkSuccessIsError(!res.ok);
       if (res.ok) setInputChildId('');
       setTimeout(() => { setLinkSuccess(null); setLinkSuccessIsError(false); }, 5000);
+    } catch (err) {
+      // A thrown request used to leave the parent with no message at all after
+      // they pressed "Send link request".
+      setLinkSuccess(
+        displayError(String((err as Error)?.message || err), 'The link request could not be sent. Please try again.'),
+      );
+      setLinkSuccessIsError(true);
     } finally {
       setIsLinking(false);
     }
@@ -355,8 +370,12 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const buildPdfInput = (): ProgressReportInput => ({
     targetExam: childExamLabel || undefined,
     totalTests: attempts.length,
-    avgScore: attempts.length ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length) : 0,
-    avgAccuracy,
+    // `undefined` when there are no attempts, so the report says "not measured
+    // yet" instead of handing a parent a 0 their child never scored.
+    avgScore: attempts.length
+      ? Math.round(attempts.reduce((s, a) => s + (a.score || 0), 0) / attempts.length)
+      : undefined,
+    avgAccuracy: attempts.length ? avgAccuracy : undefined,
     bestPercentile: shareStats.bestPercentile ?? undefined,
     syllabusPercent: shareStats.syllabusPercent,
     completedTopics: shareStats.doneTopics,
@@ -491,7 +510,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                   navigateToTab('link');
                   return;
                 }
-                const res = await openDirectChat(linkedId, childName);
+                let res: Awaited<ReturnType<typeof openDirectChat>>;
+                try {
+                  res = await openDirectChat(linkedId, childName);
+                } catch (err) {
+                  // A throw here left the button doing nothing at all.
+                  setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                  return;
+                }
                 if (!res.ok) setChatError(res.message);
               }}
             >
@@ -619,7 +645,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                 <div className="min-w-0">
                   <p className="break-words font-mono font-semibold text-white">{r.studentSchoolConnectId || r.childId}</p>
                   <p className="mt-0.5 break-words text-xs text-amber-200/80">
-                    Sent{r.requestedAt ? ` · ${new Date(r.requestedAt).toLocaleDateString()}` : ''} — your child needs to accept on their dashboard.
+                    Sent{r.requestedAt ? ` · ${formatAppDate(r.requestedAt)}` : ''} — your child needs to accept on their dashboard.
                   </p>
                 </div>
                 <Button variant="danger" className="shrink-0" onClick={() => handleCancelRequest(r.id)} aria-label={`Cancel the request to ${r.studentSchoolConnectId || r.childId}`}>
@@ -976,7 +1002,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                         <ChevronRight className="h-4 w-4 shrink-0 text-slate-400" aria-hidden="true" />
                       </div>
                       <div className="grid min-w-0 grid-cols-2 gap-x-3 gap-y-2 text-xs">
-                        <span className="min-w-0 text-slate-400">Date <strong className="ml-1 break-words font-mono text-slate-200">{new Date(att.startedAt).toLocaleDateString()}</strong></span>
+                        <span className="min-w-0 text-slate-400">Date <strong className="ml-1 break-words font-mono text-slate-200">{formatAppDate(att.startedAt)}</strong></span>
                         <span className="min-w-0 text-slate-400">Score <strong className="ml-1 break-words text-blue-300">{att.score}/{att.maxScore}</strong></span>
                         <span className="min-w-0 text-slate-400">Accuracy <strong className="ml-1 text-emerald-300">{att.accuracy}%</strong></span>
                         <span className="min-w-0 text-slate-400">Percentile <strong className="ml-1 break-words font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</strong></span>
@@ -1019,7 +1045,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
                             <span className="min-w-0 break-words">{att.testTitle}</span>
                           </Button>
                         </td>
-                        <td className="break-words px-2 py-3 font-mono text-slate-400">{new Date(att.startedAt).toLocaleDateString()}</td>
+                        <td className="break-words px-2 py-3 font-mono text-slate-400">{formatAppDate(att.startedAt)}</td>
                         <td className="break-words px-2 py-3 font-bold text-blue-300">{att.score} / {att.maxScore}</td>
                         <td className="break-words px-2 py-3 font-bold text-emerald-300">{att.accuracy}%</td>
                         <td className="break-words px-2 py-3 font-mono text-purple-300">{att.percentile != null ? `${att.percentile} %ile` : '—'}</td>

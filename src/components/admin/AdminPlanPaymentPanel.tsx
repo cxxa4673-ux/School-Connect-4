@@ -24,6 +24,9 @@ import {
   getAllPlanAnalytics,
   trackPlanRefund,
 } from '../../services/monetizationService';
+import { fetchPlatformCommerceSummary } from '../../services/platformCommerceService';
+import { applyStoreLedger, type StoreLedgerTotals } from '../../lib/storeLedger';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { AdminMonetizationPanel } from './AdminMonetizationPanel';
 import { AI_BOOSTER_PLAN_ID, type PlanAnalyticsSummary, type PlatformEarningsSummary } from '../../lib/monetization';
 
@@ -432,7 +435,8 @@ const PaymentsSubTab: React.FC = () => {
         // row is money that came back.
         amount: Number(row.amount_paise || 0) / 100,
         status,
-        date: String(row.created_at || '').slice(0, 10),
+        // A payment recorded at 02:00 IST must not be dated as yesterday's.
+        date: dateInAppZoneFromIso(row.created_at),
         source: isBooster ? 'booster' : 'plan',
       });
     }
@@ -869,12 +873,57 @@ const AnalyticsSubTab: React.FC = () => {
 /* ─── Sub-Tab D: Earnings ────────────────────────────────────────────── */
 
 const EarningsSubTab: React.FC = () => {
-  const [summary, setSummary] = useState<PlatformEarningsSummary>(() => getPlatformEarningsSummary());
+  /**
+   * Store money comes from the server ledger, not from this device.
+   *
+   * `getPlatformEarningsSummary()` reads plan analytics from the local config and
+   * book-store sales from `localStorage`, which is a view: a book sold on a
+   * student's phone never appeared here, and a refund settled in `store_orders`
+   * only came off the total on the browser that still had the local copy. The
+   * tab keeps the local numbers as a fallback (a local install has no backend)
+   * and says which source it used, so the total is never silently invented.
+   */
+  const { currentUser } = useApp();
+  const [localSummary, setLocalSummary] = useState<PlatformEarningsSummary>(() => getPlatformEarningsSummary());
+  const [storeLedger, setStoreLedger] = useState<StoreLedgerTotals | null>(null);
+  const [storeSource, setStoreSource] = useState<'server' | 'local' | 'loading'>('loading');
+  /** Why the ledger could not be read, when it could not (shown verbatim). */
+  const [storeError, setStoreError] = useState<string | null>(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
   useEffect(() => {
-    setSummary(getPlatformEarningsSummary());
+    setLocalSummary(getPlatformEarningsSummary());
+    let active = true;
+    setStoreSource((prev) => (prev === 'local' ? 'local' : 'loading'));
+    void fetchPlatformCommerceSummary(
+      currentUser ? { id: currentUser.id, role: currentUser.role, email: currentUser.email } : null,
+    ).then((result) => {
+      if (!active) return;
+      if (!result.ok || !result.data) {
+        // No protected backend (local install / demo) — the local view stays,
+        // labelled as such instead of pretending to be the record.
+        setStoreLedger(null);
+        setStoreSource('local');
+        setStoreError(result.message || null);
+        return;
+      }
+      setStoreLedger({
+        grossInr: result.data.grossPaise / 100,
+        refundedInr: result.data.refundedPaise / 100,
+        paidOrders: result.data.paidOrders,
+        refundedOrders: result.data.refundedOrders,
+        refundReviewOrders: result.data.refundReviewOrders,
+        truncated: result.data.truncated,
+      });
+      setStoreSource('server');
+      setStoreError(null);
+    });
+    return () => {
+      active = false;
+    };
   }, [refreshKey]);
+
+  const summary = applyStoreLedger(localSummary, storeLedger);
 
   return (
     <div className="space-y-5">
@@ -890,6 +939,19 @@ const EarningsSubTab: React.FC = () => {
             <p className="mt-1 text-xs text-slate-300">
               Collected ₹{summary.grossRevenueInr}
               {summary.refundsInr > 0 ? ` − ₹${summary.refundsInr} refunded` : ' · no refunds'}
+            </p>
+            <p className="mt-1 text-xs leading-4 text-slate-400">
+              {storeSource === 'server'
+                ? 'Book-store sales and refunds are read from the server order ledger.'
+                : storeSource === 'local'
+                  ? `Book-store figures come from this device only${
+                      storeError ? ` (${storeError})` : ' — the protected backend is unavailable'
+                    }, so sales made elsewhere are not included.`
+                  : 'Loading the server order ledger…'}
+              {storeLedger?.truncated ? ' Totals cover the most recent 20,000 orders.' : ''}
+              {storeLedger && storeLedger.refundReviewOrders > 0
+                ? ` ${storeLedger.refundReviewOrders} order(s) held in Refund review are not counted either way.`
+                : ''}
             </p>
           </div>
           <Button variant="ghost" size="sm" onClick={() => setRefreshKey(k => k + 1)}>

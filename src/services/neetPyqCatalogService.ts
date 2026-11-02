@@ -30,7 +30,11 @@ export async function fetchNeetPaperReferences(): Promise<NeetPaperReference[] |
       .order('exam_date', { ascending: true }).limit(100);
     if (error || !data?.length) return null;
     return data.map((row) => ({
-      paperId: row.paper_id, year: row.year, examDate: row.exam_date,
+      paperId: row.paper_id, year: row.year,
+      // `exam_date` is nullable; the type says string and every consumer sorts
+      // or prints it, so a null became `null.localeCompare` (a TypeError that
+      // killed the admin paper list). Empty string = "no date recorded".
+      examDate: row.exam_date || '',
       historicalExam: row.historical_exam, sitting: row.sitting,
       candidateScope: row.candidate_scope, status: row.status,
       shiftOrSet: row.shift_or_set, printedQuestionSlots: row.printed_question_slots,

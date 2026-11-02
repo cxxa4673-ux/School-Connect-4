@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import React from 'react';
-import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreparationProvider } from '../../../context/PreparationContext';
 import { Library } from '../Library';
@@ -242,7 +242,7 @@ describe('Library page', () => {
     expect(screen.queryByRole('button', { name: 'Upload / manage material' })).toBeNull();
   });
 
-  it('teacher Library me material publish kar sakta hai (Books shelf par)', () => {
+  it('teacher Library me material publish kar sakta hai (Books shelf par)', async () => {
     state.currentUser = {
       id: 't1',
       name: 'Sharma Sir',
@@ -260,10 +260,12 @@ describe('Library page', () => {
     fireEvent.change(screen.getByDisplayValue('Notes'), { target: { value: 'Book' } });
     fireEvent.click(screen.getByRole('button', { name: 'Publish to Library' }));
 
-    expect(screen.getByText(/Library me publish ho gaya/)).toBeTruthy();
+    // Publish ab awaited hai: private-content link write ke baad hi "ho gaya".
+    expect(await screen.findByText(/Library me publish ho gaya/)).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Class 12' }));
     fireEvent.click(screen.getByRole('button', { name: /^Books/ }));
-    expect(screen.getByText('School Physics Book')).toBeTruthy();
+    // Naam shelf card aur "publish ho gaya" confirmation dono me aata hai.
+    expect(screen.getAllByText('School Physics Book').length).toBeGreaterThan(0);
   });
 
   it('"Nayi book publish karo" ka intent School Library + khula publish panel (Book type chuna hua) laata hai', () => {
@@ -290,7 +292,7 @@ describe('Library page', () => {
     expect(takeLibraryManageIntent()).toBeNull();
   });
 
-  it('publish ke baad confirmation batata hai ki book asli me kahan dikhegi', () => {
+  it('publish ke baad confirmation batata hai ki book asli me kahan dikhegi', async () => {
     state.currentUser = {
       id: 't1',
       name: 'Sharma Sir',
@@ -312,6 +314,7 @@ describe('Library page', () => {
     });
     fireEvent.click(screen.getByLabelText(/Book Store me publish karo/));
     fireEvent.click(screen.getByRole('button', { name: 'Publish to Library' }));
+    await screen.findByText(/ab live hai — kahan dikhegi/i);
 
     // Item asli store me gaya — store-visible listing ke saath.
     const saved = state.marketplaceItems.find((i) => i.title === 'Mera Physics Compendium');
@@ -372,7 +375,7 @@ describe('Library page', () => {
     expect(saved?.schoolId).toBeUndefined();
   });
 
-  it('apna material edit aur delete ho sakta hai', () => {
+  it('apna material edit aur delete ho sakta hai', async () => {
     state.currentUser = {
       id: 't1',
       name: 'Sharma Sir',
@@ -400,9 +403,11 @@ describe('Library page', () => {
       target: { value: 'Naya naam' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Save changes' }));
-    expect(state.marketplaceItems.find((i) => i.id === 'mine')?.title).toBe('Naya naam');
+    await waitFor(() =>
+      expect(state.marketplaceItems.find((i) => i.id === 'mine')?.title).toBe('Naya naam'),
+    );
 
-    fireEvent.click(screen.getByRole('button', { name: 'Delete Naya naam' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Delete Naya naam' }));
     expect(state.marketplaceItems.find((i) => i.id === 'mine')).toBeUndefined();
   });
 });

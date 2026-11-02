@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import type { ResourceItem, SubjectName } from '../../types';
@@ -14,7 +16,7 @@ import { consumeStudyOpen } from '../../lib/studyHandoff';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
-import { entitledItemIds } from '../../services/storeService';
+import { ownedItemIds } from '../../services/storeService';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
@@ -105,6 +107,8 @@ export const StudyHub: React.FC = () => {
   // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
   const [usageTick, setUsageTick] = useState(0);
   const [openItem, setOpenItem] = useState<StudyItem | null>(null);
+  // Escape closes the study-item sheet.
+  useEscapeClose(Boolean(openItem), () => setOpenItem(null));
   const [openFileNote, setOpenFileNote] = useState('');
   const [ownedIds, setOwnedIds] = useState<string[]>([]);
 
@@ -171,10 +175,7 @@ export const StudyHub: React.FC = () => {
   // Meri Study = student ne jo liya/kharida (Book Store orders + purchasedItems).
   useEffect(() => {
     const local = loadOrders(currentUser?.id || 'guest');
-    const merged = Array.from(
-      new Set([...(currentUser?.purchasedItems || []), ...entitledItemIds(local)]),
-    );
-    setOwnedIds(merged);
+    setOwnedIds(ownedItemIds(currentUser?.purchasedItems, local));
   }, [currentUser?.id, currentUser?.purchasedItems]);
 
   /**
@@ -283,7 +284,17 @@ export const StudyHub: React.FC = () => {
    * nahi karte.
    */
   const openFile = async (item: StudyItem) => {
-    const url = await contentUrlFor(item);
+    let url: string | null = null;
+    try {
+      url = await contentUrlFor(item);
+    } catch (err) {
+      // Resolving a paid link needs a live session: offline or after an expired
+      // sign-in the promise rejects, and the button simply did nothing.
+      setOpenFileNote(
+        userFacingMessage(String((err as Error)?.message || err), 'File link resolve nahi hua — connection check karke dobara try karein.'),
+      );
+      return;
+    }
     if (!url) {
       setOpenFileNote('Is material ka file link abhi nahi hai — author se poocho.');
       return;

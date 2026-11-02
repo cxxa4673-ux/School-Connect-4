@@ -17,8 +17,12 @@ function downloadCsv(name: string, text: string) {
   const anchor = document.createElement('a');
   anchor.href = url;
   anchor.download = name;
+  // In the document (Firefox ignores a detached anchor) and revoked on a later
+  // tick (Safari reads the blob after the click handler returns).
+  document.body.appendChild(anchor);
   anchor.click();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  anchor.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 export const AdminNeetPaperCatalog: React.FC<{
@@ -33,7 +37,11 @@ export const AdminNeetPaperCatalog: React.FC<{
   }, []);
   const papers = databasePapers
     ? [...new Map([...neetPaperReferences, ...databasePapers].map((paper) => [paper.paperId, paper])).values()]
-      .sort((a, b) => a.examDate.localeCompare(b.examDate))
+      // `exam_date` is nullable in the DB, and `fetchNeetPaperReferences` passes
+      // it through — `null.localeCompare` is a TypeError, which took down this
+      // whole admin card the moment one paper had no date. Undated papers sort
+      // first rather than pretending to have a date.
+      .sort((a, b) => String(a.examDate || '').localeCompare(String(b.examDate || '')))
     : neetPaperReferences;
   return (
     <section className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-3 text-xs space-y-2.5">
@@ -64,7 +72,7 @@ export const AdminNeetPaperCatalog: React.FC<{
             <div key={paper.paperId} className="rounded-lg bg-slate-900 border border-slate-800 p-2.5 flex items-start justify-between gap-3 flex-wrap">
               <div className="space-y-1 min-w-0">
                 <div className="font-semibold text-slate-100">
-                  {paper.examDate} · {paper.historicalExam} · {paper.sitting}{' '}
+                  {paper.examDate || 'Date not recorded'} · {paper.historicalExam} · {paper.sitting}{' '}
                   {paper.status === 'cancelled' && <span className="text-rose-300 font-bold">(CANCELLED)</span>}
                 </div>
                 <p className="text-slate-400">{paper.candidateScope} · <code className="text-sky-200 select-all break-all">{paper.shiftOrSet}</code></p>

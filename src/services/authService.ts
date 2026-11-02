@@ -45,6 +45,7 @@ import {
 import { getSupabase, createEphemeralAuthClient } from '../lib/supabase';
 import { validatePassword, type ScIdRole } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
+import { uniqueLocalId } from '../lib/localId';
 import { isInstituteDesignation } from '../lib/designations';
 import { issueLocalCode, checkLocalCode } from '../lib/localOtp';
 import { normalizePhoneE164 } from './phoneAuthService';
@@ -648,6 +649,42 @@ export function findLocalPhoneAccount(phone: string): { key: string; profile: Us
   return rec ? { key, profile: rec.profile } : null;
 }
 
+/**
+ * Every School-Connect ID already used by a local account on this device.
+ *
+ * Local sign-ups mint an ID (`SC-STU-1234` from four random digits), and four
+ * digits have only 9000 values: with a few dozen demo accounts two students end
+ * up with the SAME id, and a parent typing it links whichever record is found
+ * first. Callers that mint an id pass this set through `pickUnusedScId()` so a
+ * new account never lands on a taken one.
+ */
+export function localSchoolConnectIds(): Set<string> {
+  const ids = new Set<string>();
+  for (const record of Object.values(readDemoAccounts())) {
+    const id = String(record?.profile?.schoolConnectId || '').trim().toUpperCase();
+    if (id) ids.add(id);
+  }
+  return ids;
+}
+
+/**
+ * An `SC-STU-nnnn` id that is not in `taken`.
+ *
+ * Tries random four-digit codes (the format the product already prints), and
+ * when the space is genuinely crowded widens to six digits before giving up on
+ * the "short code" promise rather than handing back a duplicate.
+ */
+export function pickUnusedScId(taken: Set<string>, random: () => number = Math.random): string {
+  for (let attempt = 0; attempt < 400; attempt += 1) {
+    const code = String(Math.floor(1000 + random() * 9000));
+    if (!taken.has(`SC-STU-${code}`)) return `SC-STU-${code}`;
+  }
+  for (let n = 100000; n <= 999999; n += 1) {
+    if (!taken.has(`SC-STU-${n}`)) return `SC-STU-${n}`;
+  }
+  return `SC-STU-${Date.now().toString().slice(-8)}`;
+}
+
 /** Registry entry for a Google-created local account (no password). */
 export function rememberLocalGoogleAccount(profile: UserProfile): void {
   const accounts = readDemoAccounts();
@@ -709,7 +746,10 @@ function buildProfile(p: SignupPayload, id?: string): UserProfile {
   const isFounder = p.role === 'institution_admin' && p.instituteDesignation === 'teacher';
   const teaches = p.role === 'teacher' || isFounder;
   return {
-    id: id || `user_${Date.now()}`,
+    // `Date.now()` alone gave two accounts created in the same millisecond the
+    // same id — and an id is the storage key for every bucket this app writes,
+    // so the two sign-ups would share each other's attempts and chats.
+    id: id || uniqueLocalId('user'),
     name: p.name.trim(),
     email: p.email.trim().toLowerCase(),
     role: p.role,

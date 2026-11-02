@@ -45,6 +45,7 @@ import {
 } from '../../lib/studyToolOptions';
 import { freeaiTts } from '../../services/freeaiService';
 import { checkAndConsumeAiQuota } from '../../services/monetizationService';
+import { rearmTimer } from '../../lib/dismissTimer';
 import { describeAiKeySource, type AiKeyBadge } from '../../lib/aiKeySource';
 import { settleAiReplyKeySource } from '../../services/byokKeyService';
 import { getStorageMode } from '../../lib/config';
@@ -474,6 +475,8 @@ export const AIStudyTools: React.FC = () => {
   const [keyBadge, setKeyBadge] = useState<AiKeyBadge | null>(null);
   /** Amber line when the answer did not come from the key the chip promised. */
   const [keyWarning, setKeyWarning] = useState<string | null>(null);
+  // Copying twice quickly must not have the first tick's timer blank the second.
+  const copiedTimer = useRef<number | null>(null);
   const quotaUser = currentUser ?? { id: userId || '', role: 'student' as const };
   const refreshKeyBadge = () => {
     // Peek only — showing the source must never spend a tool run.
@@ -765,7 +768,7 @@ export const AIStudyTools: React.FC = () => {
     const ok = await copyText(resultText);
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      rearmTimer(copiedTimer, () => setCopied(false), 2000);
     } else {
       setError('Clipboard access was blocked — select the text and copy it manually.');
     }
@@ -787,9 +790,41 @@ export const AIStudyTools: React.FC = () => {
     setSpeaking(true);
     setError(null);
     try {
+      /**
+       * "AI Voice Audio" (`aiVoiceTtsLimits`) is an admin-configurable line, and
+       * TTS was the one AI call that metered NOTHING: raising the limit in the
+       * admin console changed nothing, because no counter ever moved.
+       *
+       * A limit of 0 means "not metered on this plan" — the dashboard promises
+       * free Voice AI and today's default IS 0, so blocking on it would delete a
+       * working feature. A positive limit is a real allowance and is enforced.
+       * Peek first, charge only once the clip exists.
+       */
+      const voiceQuota = checkAndConsumeAiQuota(
+        currentUser ?? { id: userId || '', role: 'student' },
+        'aiVoice',
+        institution ?? null,
+        false,
+      );
+      const voiceMetered = voiceQuota.dailyLimit > 0;
+      if (voiceMetered && !voiceQuota.allowed) {
+        setError(
+          voiceQuota.reason ||
+            'Aaj ke AI Voice clips poore ho gaye. Apni free AI key add karein, ya kal dobara try karein.',
+        );
+        return;
+      }
       // LaTeX dollar-signs are noise for a TTS engine — read them as "formula".
       const plain = resultText.replace(/[$]{1,2}[^$]*[$]{1,2}/g, ' formula ').slice(0, 1200);
       const blob = await freeaiTts(plain);
+      if (voiceMetered) {
+        checkAndConsumeAiQuota(
+          currentUser ?? { id: userId || '', role: 'student' },
+          'aiVoice',
+          institution ?? null,
+          true,
+        );
+      }
       setAudioUrl((old) => {
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(blob);

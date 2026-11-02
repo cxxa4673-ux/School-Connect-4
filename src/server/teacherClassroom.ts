@@ -616,10 +616,22 @@ export function registerTeacherClassroom(
         : [];
       const total = criteria.reduce((sum, item) => sum + (Number(item.maxMarks) || 0), 0);
       let marks: number | null = null;
-      if (status === 'graded') {
-        const raw = Number(req.body?.marks);
-        marks = Number.isFinite(raw) ? Math.max(0, Math.min(total, raw)) : 0;
+      if (status === 'graded' && req.body?.marks !== null && req.body?.marks !== undefined && req.body?.marks !== '') {
+        const raw = Number(req.body.marks);
+        if (!Number.isFinite(raw)) {
+          return res.status(400).json({
+            ok: false,
+            code: 'BAD_MARKS',
+            message: 'Marks must be a number.',
+          });
+        }
+        // A rubric with no criteria has no ceiling; capping at 0 there turned
+        // every entered mark into a fail.
+        marks = Math.max(0, total > 0 ? Math.min(total, raw) : raw);
       }
+      // Graded with no mark entered stays `null` — "graded, mark not recorded" —
+      // never 0. Writing 0 here showed the student a 0 out of the rubric total the
+      // moment a teacher flipped the status, before any number was typed.
 
       const { error: upsertError } = await db.from('teacher_assignment_marks').upsert(
         [

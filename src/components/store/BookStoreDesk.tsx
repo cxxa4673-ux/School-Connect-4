@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { canUserAccessView } from '../../lib/viewRoute';
@@ -7,12 +8,15 @@ import {
   filterStoreItems,
   listedStoreItems,
   sortStoreItems,
+  priceIsUnreadable,
   STORE_SORTS,
   storeBadge,
   classNumberOf,
   storeSubjectOptions,
   type StoreSort,
 } from '../../lib/storeScope';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
   buildReview,
   canReview,
@@ -20,8 +24,9 @@ import {
   cancelledOrderFor,
   contentUrlFor,
   entitledItemIds,
+  ownedItemIds,
+  revokedItemIds,
   isExpiredPending,
-  loadAllOrders,
   loadOrders,
   loadReviews,
   reviewsForItem,
@@ -139,8 +144,16 @@ export const BookStore: React.FC = () => {
   const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders(currentUser?.id || 'guest'));
   const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
   const [openItem, setOpenItem] = useState<StoreItem | null>(null);
+  // Escape closes the book detail sheet (the backdrop already clicks closed).
+  useEscapeClose(Boolean(openItem), () => setOpenItem(null));
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string>('');
+  const [notice, setNoticeText] = useState<string>('');
+  /** Same split as the mobile store: failures must not read as success. */
+  const [noticeTone, setNoticeTone] = useState<'ok' | 'err'>('ok');
+  const setNotice = (text: string, tone: 'ok' | 'err' = 'ok') => {
+    setNoticeText(text);
+    setNoticeTone(tone);
+  };
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [stars, setStars] = useState(0);
   const [reviewText, setReviewText] = useState('');
@@ -195,9 +208,7 @@ export const BookStore: React.FC = () => {
   // Apne paas kya hai: paid orders + profile ki library (purane/legacy purchases).
   const ownedIds = useMemo(
     () =>
-      Array.from(
-        new Set([...entitledItemIds(orders), ...(currentUser?.purchasedItems || [])]),
-      ),
+      ownedItemIds(currentUser?.purchasedItems, orders),
     [orders, currentUser?.purchasedItems],
   );
   const isOwned = (item: StoreItem) => ownedIds.includes(item.id) || item.isBundled === true;
@@ -210,7 +221,41 @@ export const BookStore: React.FC = () => {
 
   /** "Free me lo" / "Kharido" — order banao aur access do. */
   const handleGet = async (item: StoreItem) => {
-    if (!currentUser?.id) return;
+    // Was a silent early return: on the storefront a signed-out visitor pressed
+    // "Kharido" and nothing at all happened. Say what is missing.
+    if (!currentUser?.id) {
+      setNotice('Order dene ke liye pehle sign in karein.', 'err');
+      return;
+    }
+    // Two entry points open the same order flow (the grid card and the detail
+    // sheet) and only one of them disabled its button, so a double click created
+    // two orders and two gateway intents for one book. One guard, here, covers
+    // both — and re-checks ownership/pending because the rendered decision can be
+    // a render behind after a previous purchase.
+    if (busyItemId) return;
+    if (isOwned(item)) {
+      setNotice('Ye item aapke paas pehle se hai — Meri Study me khol lo.');
+      return;
+    }
+    const earlier = activeOrderFor(item);
+    if (earlier) {
+      setNotice(
+        earlier.status === 'refund_review'
+          ? 'Is item ka refund review chal raha hai — naya order tab banega jab wo resolve ho jaye.'
+          : 'Is item ka order pehle se pending hai — payment complete karo ya 48 ghante me apne aap expire hoga.',
+      );
+      return;
+    }
+    // A listing whose price the parser cannot read would create a ₹0 order, and
+    // a ₹0 order is settled on the spot — the PDF would be handed over free.
+    // Refuse it and say who has to fix it; the money side is never guessed.
+    if (priceIsUnreadable(item.price)) {
+      setNotice(
+        'Is listing ka price padha nahi ja sakta (jaise "₹299" ya "Contact me"), isliye order nahi ban sakta. Seller se kehiye ki price me sirf number likhe.',
+        'err',
+      );
+      return;
+    }
     setBusyItemId(item.id);
     setNotice('');
     try {
@@ -229,7 +274,13 @@ export const BookStore: React.FC = () => {
 
       // Gateway ka checkout (Razorpay) — gateway configured hone par.
       if (checkout && String(checkout.provider) === 'razorpay') {
-        const launched = launchGatewayCheckout(checkout.payload, async (payload) => {
+        const launchFailed = (err: unknown) => {
+          setNotice(
+            `Payment ho gaya lagta hai, par verify karte waqt problem aayi (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). "Meri Study" check karein — access kuch minute me apne aap aa jayega. Dobara paisa na bhejein.`,
+            'err',
+          );
+        };
+        const launched = await launchGatewayCheckout(checkout.payload, async (payload) => {
           const verified = await verifyThroughServer({ ...(payload as object), orderId: order.id });
           if (!verified.ok) {
             if (verified.status === 'failed') {
@@ -241,12 +292,12 @@ export const BookStore: React.FC = () => {
                 { paymentFailureReason: verified.failureReason },
               );
               commitOrders(next);
-              setNotice(`Razorpay ne payment fail confirm kiya: ${verified.failureReason || verified.error || 'payment was not captured'}. Aap dobara try kar sakte hain.`);
+              setNotice(`Razorpay ne payment fail confirm kiya: ${verified.failureReason || verified.error || 'payment was not captured'}. Aap dobara try kar sakte hain.`, 'err');
             } else {
               // A lookup outage, signature issue, or amount mismatch does not
               // prove a payment failure. Leave the order pending for retry and
               // keep it out of the failed-payment admin queue.
-              setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}. Order pending rahega jab tak gateway ka final status confirm na ho.`);
+              setNotice(`Payment verify nahi ho paya: ${verified.error || 'try again'}. Order pending rahega jab tak gateway ka final status confirm na ho.`, 'err');
             }
             return;
           }
@@ -260,7 +311,7 @@ export const BookStore: React.FC = () => {
               ? `Ho gaya! "${item.title}" ab Meri Study me hai.`
               : `Ho gaya! "${item.title}" ab Meri Study me hai (offline mode).`,
           );
-        });
+        }, launchFailed);
         if (!launched) {
           commitOrders([...orders, order]);
           setNotice(
@@ -285,7 +336,7 @@ export const BookStore: React.FC = () => {
     } catch (err) {
       setNotice(
         err instanceof Error && err.message
-          ? `Kuch gadbad hui: ${err.message}`
+          ? `Kuch gadbad hui: ${userFacingMessage(err.message, 'order nahi ban paya. Dobara try karo.')}`
           : 'Kuch gadbad hui. Dobara try karo.',
       );
     } finally {
@@ -300,16 +351,16 @@ export const BookStore: React.FC = () => {
    */
   const syncAfterVerified = async (orderId: string, paymentId?: string): Promise<boolean> => {
     try {
+      const uid = currentUser?.id || 'guest';
       const fresh = await fetchOrders();
-      if (fresh.length > 0) {
-        setOrders(fresh);
-        saveOrders(currentUser?.id || 'guest', fresh, { cloud: false });
-        const owned = entitledItemIds(fresh);
-        updateUserProfile({
-          purchasedItems: Array.from(
-            new Set([...(currentUser?.purchasedItems || []), ...owned]),
-          ),
-        });
+      // The feed is RLS-scoped, which for a teacher/seller viewer can include
+      // rows for THEIR items; only this buyer's copies may land in this buyer's
+      // state (and in `ownedItemIds`, which decides what the shelf shows).
+      const mine = fresh.filter((order) => order.buyerId === uid);
+      if (mine.length > 0) {
+        setOrders(mine);
+        saveOrders(uid, mine, { cloud: false });
+        updateUserProfile({ purchasedItems: ownedItemIds(currentUser?.purchasedItems, mine) });
         return true;
       }
     } catch {
@@ -317,7 +368,16 @@ export const BookStore: React.FC = () => {
     }
     // Local fallback: order state me ho ya device log me (checkout ke waqt
     // commit ho chuka hota hai) — dono me se jahan mile wahan 'paid' mark karo.
-    const known = orders.some((o) => o.id === orderId) ? orders : loadAllOrders();
+    //
+    // `loadOrders(uid)`, never `loadAllOrders()`: the device log holds every
+    // buyer who ever used this browser, and copying it into `orders` did two
+    // things — the buyer's "My orders"/refund panel listed other students'
+    // purchases, and `revokedItemIds()` ran over their rows too, so another
+    // buyer's refund could take THIS buyer's book away. An order can only be
+    // created while signed in (`handleGet` returns without `currentUser.id`), so
+    // every row this buyer owns is already scoped by id.
+    const uid = currentUser?.id || 'guest';
+    const known = orders.some((o) => o.id === orderId) ? orders : loadOrders(uid);
     const next = updateOrderStatus(known, orderId, 'paid', new Date().toISOString(), {
       gatewayPaymentId: paymentId,
     });
@@ -335,10 +395,19 @@ export const BookStore: React.FC = () => {
     try {
       const url = await contentUrlFor(item);
       if (!url) {
-        setNotice('Is book ka file link abhi upload nahi hua — author se poocho.');
+        setNotice('Is book ka file link abhi upload nahi hua — author se poocho.', 'err');
         return;
       }
       window.open(url, '_blank', 'noopener,noreferrer');
+    } catch (err) {
+      // A throw here (offline, an expired session, a storage hiccup) used to
+      // escape: the spinner stopped and NO message appeared, so the buyer
+      // pressed Open, nothing happened, and "my book is gone" was the only
+      // conclusion available.
+      setNotice(
+        `File nahi khul payi — ${userFacingMessage(String((err as Error)?.message || err), 'thodi der baad phir try karein.')}`,
+        'err',
+      );
     } finally {
       setOpeningFile(false);
     }
@@ -349,7 +418,12 @@ export const BookStore: React.FC = () => {
     setOrders(next);
     saveOrders(currentUser?.id || 'guest', next);
     const owned = entitledItemIds(next);
-    const merged = Array.from(new Set([...(currentUser?.purchasedItems || []), ...owned]));
+    // Refund/cancel hue item profile ke append-only array se bhi hatao, warna
+    // badge aur "Meri Study" refund ke baad bhi "Owned" dikhate rehte hain.
+    const revoked = new Set(revokedItemIds(next));
+    const merged = Array.from(
+      new Set([...(currentUser?.purchasedItems || []).filter((id) => !revoked.has(id)), ...owned]),
+    );
     updateUserProfile({ purchasedItems: merged });
   };
 
@@ -428,7 +502,7 @@ export const BookStore: React.FC = () => {
       });
       const data = (await res.json().catch(() => ({}))) as { ok?: boolean; message?: string; error?: string };
       if (!data.ok) {
-        setNotice(`Complaint bhej nahi payi: ${data.message || data.error || 'try again'}`);
+        setNotice(`Complaint bhej nahi payi: ${data.message || data.error || 'try again'}`, 'err');
         return;
       }
       const next = raiseOrderIssueLocal(orders, order.id, note);
@@ -438,7 +512,7 @@ export const BookStore: React.FC = () => {
       setIssueDraft((d) => ({ ...d, [order.id]: '' }));
       setNotice('Complaint seller tak pahunch gayi — jawab yahin dikhega.');
     } catch {
-      setNotice('Complaint bhejne me dikkat aayi — dobara try karo.');
+      setNotice('Complaint bhejne me dikkat aayi — dobara try karo.', 'err');
     } finally {
       setIssueBusyId(null);
     }
@@ -633,8 +707,12 @@ export const BookStore: React.FC = () => {
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -6 }}
-            className="rounded-xl border border-[var(--brand)] bg-[var(--ok-soft)] px-3 py-2 text-xs text-[var(--brand-ink)]"
-            role="status"
+            className={`rounded-xl border px-3 py-2 text-xs ${
+              noticeTone === 'err'
+                ? 'border-[var(--danger)] bg-[var(--danger-soft)] text-[var(--danger-ink)]'
+                : 'border-[var(--brand)] bg-[var(--ok-soft)] text-[var(--brand-ink)]'
+            }`}
+            role={noticeTone === 'err' ? 'alert' : 'status'}
           >
             {notice}
           </motion.div>
@@ -679,7 +757,7 @@ export const BookStore: React.FC = () => {
                         {meta.label}
                       </span>
                       <span className="text-xs text-[var(--muted)]">
-                        {formatPaise(o.amountPaise)} · {String(o.createdAt || '').slice(0, 10)}
+                        {formatPaise(o.amountPaise)} · {dateInAppZoneFromIso(o.createdAt)}
                       </span>
                       {o.status === 'cancelled' && (
                         <span className="text-xs text-[var(--muted)]">
@@ -997,7 +1075,7 @@ export const BookStore: React.FC = () => {
                             {'★'.repeat(Math.max(1, Math.min(5, r.rating)))}
                           </span>{' '}
                           <span className="text-[var(--muted)]">
-                            {String(r.createdAt || '').slice(0, 10)}
+                            {dateInAppZoneFromIso(r.createdAt)}
                           </span>
                           <p className="text-[var(--muted)]">{r.text}</p>
                         </li>
@@ -1178,33 +1256,77 @@ type RazorpayHandlerResponse = {
   razorpay_signature?: string;
 };
 
+/** After a blocked load, do not make every later "Buy" wait again. */
+let razorpayBlockedUntil = 0;
+
 const loadRazorpayScript = (): Promise<boolean> =>
   new Promise((resolve) => {
     const w = window as unknown as { Razorpay?: unknown };
     if (w.Razorpay) return resolve(true);
+    // A CDN this device cannot reach does not come back on the next click; the
+    // reminder is a 400ms flash rather than another full wait.
+    if (Date.now() < razorpayBlockedUntil) return resolve(false);
     const script = document.createElement('script');
     script.src = 'https://checkout.razorpay.com/v1/checkout.js';
-    script.onload = () => resolve(true);
-    script.onerror = () => resolve(false);
+    /**
+     * A blocked CDN (school wifi, ad-blocker, firewall) fires neither `onload`
+     * nor `onerror` — the promise never settled, so "Buy" spun forever with no
+     * message and no order. Cap the wait and let the caller say what happened.
+     */
+    let settled = false;
+    const finish = (ok: boolean) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      if (!ok) {
+        razorpayBlockedUntil = Date.now() + 60_000;
+        // A dead <script> tag that never loaded is removed too, so a later
+        // attempt is a fresh request rather than a second copy of the same node.
+        try { script.remove(); } catch { /* older DOM: leave it */ }
+      }
+      resolve(ok);
+    };
+    const timer = window.setTimeout(() => finish(false), 8000);
+    script.onload = () => finish(true);
+    script.onerror = () => finish(false);
     document.body.appendChild(script);
   });
 
-const launchGatewayCheckout = (
+/**
+ * Opens the Razorpay window, loading the CDN script first if needed.
+ *
+ * Returns `false` only when the checkout genuinely could not be opened. It used
+ * to return `false` for "the script is still downloading" as well, and the
+ * caller then told the buyer *"Payment window khul nahi payi — order book ho
+ * gaya, seller confirm karega"* — while the window opened a second later. The
+ * buyer read that as "the gateway is broken, pay the seller directly" and could
+ * pay twice. Awaiting the load makes the message match what happened.
+ */
+const launchGatewayCheckout = async (
   payload: Record<string, unknown>,
-  onDone: (response: RazorpayHandlerResponse) => void,
-): boolean => {
+  onDone: (response: RazorpayHandlerResponse) => void | Promise<void>,
+  /**
+   * `onDone` is async (verify → unlock). Razorpay calls it from its own event
+   * handler, so a rejection inside it was an unhandled one: the payment window
+   * was already closed and the buyer got no word about what happened next.
+   */
+  onFailed?: (err: unknown) => void,
+): Promise<boolean> => {
   const w = window as unknown as {
     Razorpay?: new (options: Record<string, unknown>) => { open: () => void };
   };
   if (!w.Razorpay) {
-    void loadRazorpayScript().then((ok) => {
-      if (ok) launchGatewayCheckout(payload, onDone);
-    });
-    return false;
+    const loaded = await loadRazorpayScript();
+    if (!loaded || !w.Razorpay) return false;
   }
   const checkout = new w.Razorpay({
     ...payload,
-    handler: (response: RazorpayHandlerResponse) => onDone(response),
+    handler: (response: RazorpayHandlerResponse) => {
+      void Promise.resolve(onDone(response)).catch((err) => {
+        console.error('[store] post-payment step failed', err);
+        onFailed?.(err);
+      });
+    },
     theme: { color: '#2563eb' },
   });
   checkout.open();

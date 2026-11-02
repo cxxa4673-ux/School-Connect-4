@@ -148,12 +148,23 @@ export const MindMapView: React.FC = () => {
     }
     setResolving(true);
     void (async () => {
-      const entries = await Promise.all(
-        shownMaps.map(async (m) => [m.id, await contentUrlFor(m)] as const),
-      );
-      if (!cancelled) {
-        setResolved(Object.fromEntries(entries));
-        setResolving(false);
+      try {
+        // One failing resolution must not reject the whole batch: `Promise.all`
+        // here left `setResolving(false)` unreached, so the map list sat on its
+        // loading state for the rest of the session. A map whose link cannot be
+        // resolved simply has no URL (`undefined`).
+        const entries = await Promise.all(
+          shownMaps.map(async (m) => {
+            try {
+              return [m.id, await contentUrlFor(m)] as const;
+            } catch {
+              return [m.id, null] as const;
+            }
+          }),
+        );
+        if (!cancelled) setResolved(Object.fromEntries(entries));
+      } finally {
+        if (!cancelled) setResolving(false);
       }
     })();
     return () => {

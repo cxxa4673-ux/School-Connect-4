@@ -149,6 +149,27 @@ function parsePrice(price: string): number {
 }
 
 /**
+ * Read a batch "seats" field typed by a school admin.
+ *
+ * The two writers disagreed and both were wrong: the profile form did
+ * `Math.max(1, Math.round(Number(value)))`, which is `NaN` for "twenty" and got
+ * written to Supabase as `null` (breaking every `totalSeats - enrolled` seat
+ * count), while the batch form did `Number(value) || 1`, which silently turned
+ * a typo into a 1-seat batch. Returns `undefined` when there is nothing usable,
+ * so the caller can either keep the field empty or reject it, and never invents
+ * a number.
+ */
+export function parseSeatCount(value: string | number | null | undefined): number | undefined {
+  if (typeof value === 'number') {
+    return Number.isFinite(value) && value >= 1 ? Math.floor(value) : undefined;
+  }
+  const digits = String(value ?? '').replace(/[^\d]/g, '');
+  if (!digits) return undefined;
+  const n = Number(digits);
+  return Number.isFinite(n) && n >= 1 ? n : undefined;
+}
+
+/**
  * Validate a marketplace item before save (client-side convenience — real
  * enforcement is RLS + DB CHECK constraints). Checks required fields, title
  * length, and non-negative price.

@@ -102,10 +102,30 @@ export const AdminMonetizationPanel: React.FC = () => {
     return () => window.removeEventListener(MONETIZATION_CHANGED_EVENT, sync);
   }, []);
 
+  // One dismiss timer, cancelled and re-armed: two quick saves used to leave
+  // the first timer running, which cleared the second save's confirmation
+  // seconds early (or instantly).
+  const noticeTimer = React.useRef<number | null>(null);
   const flash = (ok: boolean, text: string) => {
     setNotice({ ok, text });
-    window.setTimeout(() => setNotice(null), 5000);
+    if (noticeTimer.current !== null) window.clearTimeout(noticeTimer.current);
+    noticeTimer.current = window.setTimeout(() => setNotice(null), 5000) as unknown as number;
   };
+
+  /**
+   * A toggle here edits local state; nothing reaches students until "Publish
+   * Live Changes". The header claims "changes apply immediately", so an admin
+   * who pauses a plan (or repriced one) and navigates away loses the edit and
+   * keeps selling at the old price — with no hint it was never saved. Track the
+   * unsaved delta and say so.
+   */
+  const hasUnpublishedChanges = useMemo(() => {
+    try {
+      return JSON.stringify(config) !== JSON.stringify(loadMonetizationConfig());
+    } catch {
+      return false;
+    }
+  }, [config]);
 
   const handleSaveLiveConfig = (nextConfig = config, msg = 'Live pricing & feature quotas published across the platform! Existing active subscribers remain grandfathered at their locked price until renewal.') => {
     const saved = saveMonetizationConfig(nextConfig);
@@ -281,6 +301,14 @@ export const AdminMonetizationPanel: React.FC = () => {
               <CheckCircle2 className="h-3.5 w-3.5" />
               Publish Live Changes
             </Button>
+            {hasUnpublishedChanges && (
+              <span
+                role="status"
+                className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-2.5 py-1 text-xs font-semibold text-amber-200"
+              >
+                Unpublished edits — students still see the saved pricing until you publish.
+              </span>
+            )}
           </div>
         </div>
 
@@ -1184,6 +1212,17 @@ export const AdminMonetizationPanel: React.FC = () => {
                     </label>
                   </div>
 
+                  {(currentSchoolLicense.pendingSeatRequests || []).length > 0 && (
+                    <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200 space-y-1">
+                      <b>Seat request(s) from the school:</b>
+                      {(currentSchoolLicense.pendingSeatRequests || []).slice(0, 3).map((request) => (
+                        <p key={request.id}>
+                          +{request.seats} seats · ₹{request.amountInr.toLocaleString('en-IN')} · {request.note} — click below
+                          once the money is actually received. Nothing is granted until then.
+                        </p>
+                      ))}
+                    </div>
+                  )}
                   <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3 text-xs text-indigo-200">
                     <b>Round-Month Calculation:</b> {topUpSeatsCount} seats × ₹
                     {roundMonthTopUpPreview.monthlyRatePerSeatInr}/mo ×{' '}
@@ -1246,7 +1285,12 @@ export const AdminMonetizationPanel: React.FC = () => {
                       size="sm"
                       onClick={() => {
                         const stuKey = newStudentSeatInput.trim().toUpperCase();
-                        if (!stuKey) return;
+                        // A silent return on an empty field reads as a dead button:
+                        // say what it needs instead of doing nothing at all.
+                        if (!stuKey) {
+                          flash(false, 'Enter the student’s School-Connect ID (SC-STU-…) to assign a seat.');
+                          return;
+                        }
                         const res = updateInstitutionStudentSeat(
                           {
                             id: currentSchoolLicense.institutionId,
@@ -1510,7 +1554,8 @@ export const AdminMonetizationPanel: React.FC = () => {
                       </div>
                       <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2 text-xs">
                         <span className="text-slate-300">
-                          Fee Paid: <b>₹{foundReport.monthlyFeePaidInr}/mo</b> · Real Server Cost:{' '}
+                          Fee Paid: <b>₹{foundReport.monthlyFeePaidInr}/mo</b> · Est. server cost (floor, not
+                          measured):{' '}
                           <b>₹{foundReport.estimatedRealCostInr}/mo</b>
                         </span>
                         <span className="ml-3 font-extrabold text-emerald-300">
@@ -1541,17 +1586,22 @@ export const AdminMonetizationPanel: React.FC = () => {
                       </div>
                       <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
                         <span className="text-xs text-slate-400">🤖 AI Quota Used</span>
-                        <p className="mt-1 text-sm font-bold text-amber-300">{foundReport.aiQuotaUsedPct}%</p>
+                        {/* Not measured: the product keeps no per-school AI usage
+                            log, and this tile used to show a percentage derived
+                            from the school's test count. */}
+                        <p className="mt-1 text-sm font-bold text-slate-500">
+                          {foundReport.aiQuotaUsedPct === null ? 'Not measured' : `${foundReport.aiQuotaUsedPct}%`}
+                        </p>
                       </div>
                       <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
                         <span className="text-xs text-slate-400">📚 69 Books Used</span>
-                        <p className="mt-1 text-sm font-bold text-cyan-300">{foundReport.ownBooksUsedPct}%</p>
+                        <p className="mt-1 text-sm font-bold text-slate-500">
+                          {foundReport.ownBooksUsedPct === null ? 'Not measured' : `${foundReport.ownBooksUsedPct}%`}
+                        </p>
                       </div>
                       <div className="rounded-xl border border-slate-800 bg-slate-900 p-3">
                         <span className="text-xs text-slate-400">💾 Storage Used</span>
-                        <p className="mt-1 text-sm font-bold text-slate-100">
-                          {foundReport.storageUsedMb}/{foundReport.storageCapMb} MB
-                        </p>
+                        <p className="mt-1 text-sm font-bold text-slate-500">No cap</p>
                       </div>
                     </div>
 

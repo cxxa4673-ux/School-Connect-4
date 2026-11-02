@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { CLASSMATE_DIRECTORY } from '../../data/mockData';
@@ -150,14 +151,15 @@ export const FriendsView: React.FC = () => {
       setFeedback({ kind: 'err', text: 'Could not open the chat channel for this friend. Try Message first.' });
       return;
     }
-    const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-    const start = new Date();
-    const plan = days
-      .map((d, i) => {
-        const dt = new Date(start.getTime() + i * 86_400_000);
-        return `${d} ${dt.getDate()}/${dt.getMonth() + 1}: 45 min`;
-      })
-      .join(' • ');
+    // The weekday has to come FROM the date. A fixed Mon…Sun list starting at
+    // today sent friends a plan that said "Mon 29/10" when 29/10 was a Thursday,
+    // and adding 86 400 000 ms per day also drifts across a DST change.
+    const plan = Array.from({ length: 7 }, (_, i) => {
+      const dt = new Date();
+      dt.setDate(dt.getDate() + i);
+      const weekday = dt.toLocaleDateString('en-GB', { weekday: 'short' });
+      return `${weekday} ${dt.getDate()}/${dt.getMonth() + 1}: 45 min`;
+    }).join(' • ');
     sendMessage(
       channelId,
       `🤝 7-day study pact with ${currentUser.name?.split(' ')[0] || 'me'} — 45 focused minutes a day, logged here when done.\n${plan}\nReply "in" to accept and we both check in daily.`,
@@ -317,7 +319,7 @@ export const FriendsView: React.FC = () => {
                           {isDemoAccount && directory
                             ? `${directory.standardClass} • ${directory.bio}`
                             : f.since
-                              ? `Friends since ${new Date(f.since).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}`
+                              ? `Friends since ${formatAppDate(f.since)}`
                               : 'Friend'}
                         </p>
                       </div>

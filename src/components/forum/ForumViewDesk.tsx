@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { ForumThread } from '../../types';
@@ -41,6 +42,9 @@ export const ForumView: React.FC = () => {
   const [query, setQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
   const [isComposing, setIsComposing] = useState(false);
+  // Escape closes the compose sheet. Every other dialog in the app already can
+  // be dismissed from the keyboard; this one trapped the user.
+  useEscapeClose(isComposing, () => setIsComposing(false));
   const [draft, setDraft] = useState({ title: '', body: '', category: 'Doubts' as ForumThread['category'], tags: '' });
   const [replyText, setReplyText] = useState('');
   // H12: the forum is a student/faculty doubt space — parents read along but

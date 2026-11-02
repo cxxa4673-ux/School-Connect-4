@@ -73,7 +73,12 @@ export interface PlatformAnalytics {
   teacherItems: number;
   totalDownloads: number;
   attemptsByExam: Record<string, number>;
-  userActivityBuckets: { zero: number; light: number; active: number; heavy: number };
+  /** `zero` is null when the attempt scan could not cover the whole table. */
+  userActivityBuckets: { zero: number | null; light: number; active: number; heavy: number };
+  /** Attempt rows the aggregate blocks were actually built from. */
+  attemptsScanned: number;
+  /** True when `attemptsScanned` is smaller than the true `attempts` total. */
+  attemptsTruncated: boolean;
   topTests: Array<{ id: string; title: string; attempts: number }>;
 }
 

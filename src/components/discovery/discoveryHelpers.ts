@@ -68,8 +68,18 @@ export function locationLine(parts: Array<string | undefined>): string {
 }
 
 /** ₹4,500/mo — the fees string the admin typed is shown as-is (never invented). */
+/**
+ * Batch fees are typed by hand, so the school may have written "₹4,500",
+ * "Rs. 4500 / month", "INR 4500" or just "4500 / month". Prefix a single ₹ and
+ * drop whatever currency word they already used — printing "₹₹4,500" or
+ * "₹Rs. 4500" on a public profile makes the school look careless.
+ */
 export function feesLine(fees?: string): string {
-  return fees ? `₹${fees.replace(/^₹/, '')}` : 'Fees publish nahi ki';
+  const cleaned = (fees || '')
+    .trim()
+    .replace(/^(?:₹|Rs\.?|INR)\s*/i, '')
+    .trim();
+  return cleaned ? `₹${cleaned}` : 'Fees publish nahi ki';
 }
 
 /** Every exam tag worth filtering on, derived from the listings themselves. */

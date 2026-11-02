@@ -4,6 +4,7 @@ import { registerPlatformNotifications } from './src/server/platformNotification
 import { registerPlatformCommerce } from './src/server/platformCommerce';
 import { registerPlatformAdminDirectory } from './src/server/platformAdminDirectory';
 import { DESIGNATION_CAPS, INSTITUTE_DESIGNATIONS, isInstituteDesignation } from './src/lib/designations';
+import { readByokKey } from './src/server/byokKey';
 import { decideDesignationChange, decideFacultyLink } from './src/server/institutionPolicy';
 import { isPubliclyListed, isVerifiedListing } from './src/lib/listing';
 import { batchesAndStudentsForTeacher } from './src/lib/batchOwnership';
@@ -160,7 +161,7 @@ import {
   hasAnyAiProviderForRequest,
   type AiProviderName,
 } from './src/server/aiProvider';
-import { checkGeminiKey, looksLikeApiKey } from './src/server/aiKeyCheck';
+import { checkGeminiKey } from './src/server/aiKeyCheck';
 import { jobQueue } from './src/server/queue';
 // Only `requestTimeout()` is imported on purpose: the per-route `extendTimeout()`
 // helper cannot work here (this middleware is mounted on `/api/` long before the
@@ -214,6 +215,46 @@ try {
 }
 
 const app = express();
+
+/**
+ * Express 4 does not catch a rejected promise returned by an `async` handler.
+ * The rejection escapes to `unhandledRejection`, and `installCrashHandlers`
+ * below treats that as fatal — so ONE transient database error inside any of the
+ * async routes that predate the try/catch convention (public institute directory,
+ * local signup/signin, admin listings and reviews, join requests, enrol…) would
+ * take the whole API process down for everybody. That is an availability bug at
+ * least as bad as the error itself.
+ *
+ * Wrapping at registration keeps every route honest without rewriting 19
+ * handlers: a rejection now reaches the central `ApiError` handler and becomes a
+ * normal 500 JSON response.
+ */
+for (const method of ['get', 'post', 'put', 'patch', 'delete', 'all'] as const) {
+  const register = app[method].bind(app) as (...args: unknown[]) => unknown;
+  (app as unknown as Record<string, unknown>)[method] = (...args: unknown[]) => {
+    // Path first, then middleware/handler functions.
+    const wrapped = args.map((arg) => {
+      if (typeof arg !== 'function') return arg;
+      // Error middleware has arity 4 — leave it alone.
+      if (arg.length >= 4) return arg;
+      const fn = arg as (req: Request, res: Response, next: NextFunction) => unknown;
+      return (req: Request, res: Response, next: NextFunction) => {
+        try {
+          const out = fn(req, res, next);
+          if (out && typeof (out as Promise<unknown>).then === 'function') {
+            (out as Promise<unknown>).catch(next);
+          }
+          return out;
+        } catch (err) {
+          next(err);
+          return undefined;
+        }
+      };
+    });
+    return register(...wrapped);
+  };
+}
+
 // Enable trusting the front reverse proxy (nginx / Cloud Run) for accurate client IP identification
 app.set('trust proxy', 1);
 const PORT = Number(process.env.PORT) || 3000;
@@ -1022,6 +1063,24 @@ const authMailLimiter = makeLimiter(
   'Too many mail requests for this address. Please wait a few minutes and try again.',
   mailBodyKey
 );
+/**
+ * Password-reset code verification is the one unauthenticated route that can turn
+ * a 6-digit code into a changed credential, and it had NO budget of its own:
+ * `consumeOtpAsync` counts wrong guesses on the shared store, but the count is
+ * read-modify-write, so a burst of parallel guesses all read `attempts: 0` and
+ * the 5-attempt cap never bites. A request-level cap (IP + address, so neither
+ * rotating the address nor a shared NAT helps the attacker) closes that.
+ *
+ * 15 per five minutes: a real user needs one or two, and the address cooldown in
+ * /forgot-password already limits how many fresh codes exist to guess against.
+ */
+const resetVerifyLimiter = makeLimiter(
+  'rl:resetverify',
+  5 * 60 * 1000,
+  15,
+  'Too many reset-code attempts. Please wait a few minutes and request a new code.',
+  mailBodyKey
+);
 const accountDeleteLimiter = makeLimiter(
   'rl:accdel',
   5 * 60 * 1000,
@@ -1049,6 +1108,7 @@ function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
   if (!supabaseAuthConfigured() && !hasCredential) return next();
   (requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
 }
+
 // M3: per-route budget claim for the AI/freeai routes that call the paid model
 // directly (only /api/ai/chat went through aiGuard). Over budget → honest 429,
 // never a model call. A budget-store hiccup fails OPEN (warn + allow) so a
@@ -1171,10 +1231,11 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
       language === 'english' || language === 'hindi' ? language : 'hinglish';
 
     // BYOK / community / campus key: the client's quota engine picks one for
-    // this run and the tool spends it instead of the platform key. Same shape
-    // check as `/api/ai/chat`; an unshaped value is ignored, never forwarded.
-    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = looksLikeApiKey(rawByok) ? rawByok : undefined;
+    // this run and the tool spends it instead of the platform key. `readByokKey`
+    // is the same predicate `/api/ai/chat` uses; an unshaped value is never
+    // forwarded, and the reply says it was skipped.
+    const byok = readByokKey(req.body?.byokKey);
+    const byokKey = byok.key;
 
     // Asked AFTER the key is known: a student's own key is a provider too, so a
     // server with no platform key must not answer "AI is not configured" to
@@ -1193,7 +1254,10 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
       count: clampInt(req.body?.count, 3, 15, 5),
       deadlineMs,
     });
-    return res.json(result);
+    // The panel said "your own key answers this run". If the shape was refused
+    // here it did not, and the reply has to say so — silently spending the
+    // platform/community key under a "your key" badge is the bug, not a detail.
+    return res.json(byok.ignored ? { ...result, byokIgnored: true } : result);
   } catch (err) {
     console.warn('[freeai/study] request failed:', (err as Error)?.message || err);
     // Distinguish "the providers were too slow for this question" from "the
@@ -3940,7 +4004,7 @@ app.post('/api/auth/forgot-password', authMailLimiter, async (req: Request, res:
   }
 });
 
-app.post('/api/auth/verify-otp', async (req: Request, res: Response) => {
+app.post('/api/auth/verify-otp', resetVerifyLimiter, async (req: Request, res: Response) => {
   try {
     const { email, otp } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -4035,7 +4099,7 @@ app.post('/api/auth/check-verified', checkVerifiedLimiter, async (req: Request, 
   }
 });
 
-app.post('/api/auth/reset-password', async (req: Request, res: Response) => {
+app.post('/api/auth/reset-password', resetVerifyLimiter, async (req: Request, res: Response) => {
   try {
     const { email, otp, newPassword } = req.body || {};
     const cleanEmail = String(email || '').trim().toLowerCase();
@@ -9840,6 +9904,41 @@ app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Respons
       }
     }
     if (!allowed) {
+      // BRANDING. An avatar, an institution logo or its banner is, by
+      // definition, shown to people who did not upload it: a teacher's face on a
+      // student's chat list, a school's crest on its public profile. Those
+      // pictures are stored as signed URLs on the record, and when the signature
+      // lapsed only the uploader could renew it — every other viewer saw a blank
+      // box forever. Re-signing one is safe: the object is already published on a
+      // record any signed-in user may read, and the window is short.
+      const admin = getSupabaseRest();
+      if (admin) {
+        // LIKE finds candidates (it treats `_` as a wildcard), the exact
+        // `includes()` below decides — a looser SQL match must never widen who
+        // may read a file.
+        const needle = `%${objectPath}%`;
+        const rowsWith = async (
+          table: string,
+          columns: string,
+          column: string,
+        ): Promise<boolean> => {
+          const { data } = await admin.from(table).select(columns).like(column, needle).limit(5);
+          const rows = Array.isArray(data) ? (data as unknown as Record<string, unknown>[]) : [];
+          return rows.some((row) =>
+            Object.values(row).some(
+              (value) => typeof value === 'string' && value.includes(objectPath),
+            ),
+          );
+        };
+        const [avatar, logo, banner] = await Promise.all([
+          rowsWith('profiles', 'avatar', 'avatar'),
+          rowsWith('institution_profile', 'logo', 'logo'),
+          rowsWith('institution_profile', 'banner', 'banner'),
+        ]);
+        allowed = avatar || logo || banner;
+      }
+    }
+    if (!allowed) {
       return res.status(403).json({ ok: false, error: 'You do not have access to this file.' });
     }
     const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
@@ -9978,6 +10077,23 @@ const offlineReplySuffix = (fb: { verified?: boolean }): string =>
     : aiUnavailableReason().replySuffix;
 
 app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
+  /**
+   * BYOK / community / campus key, selected and rate-limited by the client's
+   * quota engine (`checkAndConsumeAiQuota`). It replaces the platform's Gemini
+   * key for THIS request only.
+   *
+   * Rules: it must look like a Google AI Studio key, it is never logged, never
+   * echoed and never stored — and an unshaped value is refused by the one shared
+   * predicate (`readByokKey`), then *reported* rather than dropped quietly.
+   */
+  const byok = readByokKey(req.body?.byokKey);
+  /**
+   * Every exit from this route goes through here, so the "your key was not
+   * used" flag cannot be forgotten on one branch (the cached reply and the
+   * catch-all especially).
+   */
+  const sendReply = (payload: Record<string, unknown>) =>
+    res.json(byok.ignored ? { ...payload, byokIgnored: true } : payload);
   try {
     const rawMessage = req.body?.message;
     const rawImage = req.body?.image; // { data: string, mimeType: string, fileName?: string }
@@ -9996,17 +10112,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const bodyUserId = sanitizeString(req.body?.userId, 120);
     const userId = sessionUserId || bodyUserId;
 
-    /**
-     * BYOK / community / campus key, selected and rate-limited by the client's
-     * quota engine (`checkAndConsumeAiQuota`). It replaces the platform's Gemini
-     * key for THIS request only.
-     *
-     * Rules: it must look like a Google AI Studio key, it is never logged, never
-     * echoed and never stored — and it is ignored when the body carries anything
-     * else, so a malformed value cannot smuggle a different provider URL in.
-     */
-    const rawByok = sanitizeString(req.body?.byokKey, 200).trim();
-    const byokKey = looksLikeApiKey(rawByok) ? rawByok : undefined;
+    const byokKey = byok.key;
 
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
@@ -10543,7 +10649,7 @@ This particular question asks about something in the world that can change: give
     if (guard.servedFallback || guard.value === null) {
       if (hasImage) {
         if (role === 'teacher') {
-          return res.json({
+          return sendReply({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
@@ -10554,7 +10660,7 @@ This particular question asks about something in the world that can change: give
           });
         }
         if (role === 'parent') {
-          return res.json({
+          return sendReply({
             reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
             source: 'fallback',
             note: guard.fallbackReason === 'budget' ? 'per-IP AI budget exhausted' : 'no provider answered',
@@ -10564,7 +10670,7 @@ This particular question asks about something in the world that can change: give
             ],
           });
         }
-        return res.json({
+        return sendReply({
           reply: imageNotReadableReply(role, { subject, batchName, childName, targetExam }),
           source: 'fallback',
           suggestedActions: [
@@ -10576,7 +10682,7 @@ This particular question asks about something in the world that can change: give
       const fb = fallbackRoleReply(echoText || message, fullRoleContext);
       const why = aiUnavailableReason();
       const budgetHit = guard.fallbackReason === 'budget';
-      return res.json({
+      return sendReply({
         ...fb,
         check: fb.check ?? 'skip',
         tail: weakness.matches.length ? weakness.matches : undefined,
@@ -10591,7 +10697,7 @@ This particular question asks about something in the world that can change: give
         note: budgetHit ? 'per-IP AI budget exhausted' : why.note,
       });
     }
-    return res.json(guard.value as any);
+    return sendReply(guard.value as any);
   } catch (err: any) {
     console.error('[AI Chat Error]:', err?.message);
     // WHY the fallback answered goes to the LOG, never to `reply`:
@@ -10610,7 +10716,7 @@ This particular question asks about something in the world that can change: give
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
-    res.json({
+    sendReply({
       ...fb,
       reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(
         err?.message || 'unknown error'

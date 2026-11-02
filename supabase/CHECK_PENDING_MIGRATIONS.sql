@@ -152,10 +152,27 @@ WITH checks AS (
     )
 
 )
+-- Rows that are NOT part of the pending batch are preconditions: their
+-- migration was applied long ago and is already folded into
+-- supabase/dashboard_setup.sql, so they report OK before AND after the batch.
+-- Saying so explicitly is what stops a vacuous check from being read as proof
+-- that this batch ran (row 11 did exactly that: it passed against a base schema
+-- with the batch stripped out).
+, expected AS (
+  SELECT
+    checks.*,
+    CASE WHEN ord = 11 THEN 'OK' ELSE 'MISSING' END AS expects
+  FROM checks
+)
 SELECT
   ord,
   migration,
   what,
-  CASE WHEN ok THEN 'OK' ELSE 'MISSING' END AS status
-FROM checks
+  expects,
+  CASE WHEN ok THEN 'OK' ELSE 'MISSING' END AS status,
+  -- Read EXPECTS vs STATUS: every MISSING row must flip to OK after the batch;
+  -- an expected-OK row proves the schema, not the batch.
+  CASE WHEN (CASE WHEN ok THEN 'OK' ELSE 'MISSING' END) = expects
+       THEN 'as expected' ELSE 'UNEXPECTED' END AS verdict
+FROM expected
 ORDER BY ord;

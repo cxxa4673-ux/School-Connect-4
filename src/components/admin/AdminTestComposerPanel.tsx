@@ -85,9 +85,18 @@ export const AdminTestComposerPanel: React.FC = () => {
     setNegativeMarks(String(scheme.negativeMarks));
   }, [exam, markingTouched]);
 
+  /**
+   * One timer per panel.
+   *
+   * The old `flash` armed a fresh timeout for every message, so a message that
+   * replaced another was cleared by the EARLIER timer — the teacher/office saw a
+   * confirmation blink away in a few hundred milliseconds.
+   */
+  const flashTimer = React.useRef<number | null>(null);
   const flash = (ok: boolean, text: string) => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ ok, text });
-    setTimeout(() => setMsg(null), 6000);
+    flashTimer.current = window.setTimeout(() => setMsg(null), 6000) as unknown as number;
   };
 
   const { apiFilters, onlyMine, ingestQuestions, reloadFacets } = f;
@@ -161,22 +170,31 @@ export const AdminTestComposerPanel: React.FC = () => {
     if (!title.trim()) return flash(false, 'Test ka title do.');
     if (!selected.size) return flash(false, 'Bank se kam se kam 1 question chuno.');
     setPublishing(true);
-    const res = await publishPlatformTest(
-      {
-        ...(allowPartial ? { allowPartial: true } : {}),
-        title: title.trim(),
-        targetExam: exam,
-        testType,
-        subject,
-        durationMinutes: Number(duration) || 180,
-        difficulty,
-        marksPerQuestion: marking.marksPerQuestion,
-        negativeMarks: marking.negativeMarks,
-        questionIds: Array.from(selected.keys()),
-      },
-      me
-    );
-    setPublishing(false);
+    let res: Awaited<ReturnType<typeof publishPlatformTest>>;
+    try {
+      res = await publishPlatformTest(
+        {
+          ...(allowPartial ? { allowPartial: true } : {}),
+          title: title.trim(),
+          targetExam: exam,
+          testType,
+          subject,
+          durationMinutes: Number(duration) || 180,
+          difficulty,
+          marksPerQuestion: marking.marksPerQuestion,
+          negativeMarks: marking.negativeMarks,
+          questionIds: Array.from(selected.keys()),
+        },
+        me
+      );
+    } catch {
+      // "Publish" staying disabled on "Publishing…" is the worst possible state
+      // for this button: the admin cannot tell whether a paper went live.
+      flash(false, 'Publish request server tak nahi pahunchi. Koi test publish nahi hua — dobara try karein.');
+      return;
+    } finally {
+      setPublishing(false);
+    }
     if (res.ok) {
       setMissingWarning('');
       flash(true, res.message || 'Test publish ho gaya!');

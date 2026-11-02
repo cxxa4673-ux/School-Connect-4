@@ -1,4 +1,5 @@
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { ClipboardList, Paperclip, Plus, Save, Trash2, X } from 'lucide-react';
 import type { Batch, EnrolledStudent } from '../../types';
 import { useApp } from '../../context/AppContext';
@@ -19,6 +20,7 @@ import {
 import { teacherInitials } from './TeacherPortalShell';
 import { TeacherPager } from './TeacherPager';
 import { useClientPage } from '../../lib/useClientPage';
+import { dateInAppZoneFromIso, formatAppDate } from '../../lib/appDate';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { authorizedFetch } from '../../services/serverAuth';
 import {
@@ -91,9 +93,18 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     [currentUser.id, currentUser.email, currentUser.role],
   );
 
+  /**
+   * One timer per panel.
+   *
+   * The old `flash` armed a fresh timeout for every message, so a message that
+   * replaced another was cleared by the EARLIER timer — the teacher/office saw a
+   * confirmation blink away in a few hundred milliseconds.
+   */
+  const flashTimer = React.useRef<number | null>(null);
   const flash = (text: string, kind: 'ok' | 'err' = 'ok') => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ text, kind });
-    window.setTimeout(() => setMsg(null), 4000);
+    flashTimer.current = window.setTimeout(() => setMsg(null), 4000) as unknown as number;
   };
 
   /**
@@ -293,7 +304,13 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     const current = assignment.records[studentId] || { status: 'pending' as const, marks: null, feedback: '' };
     const merged = { ...current, ...patch };
     if (merged.marks !== null && merged.marks !== undefined) {
-      merged.marks = Math.max(0, Math.min(total, Number(merged.marks) || 0));
+      // Clamp only a real number. An empty marks box stays `null` so the saved
+      // row reads "graded, mark not recorded" instead of a bare 0 (and so a
+      // rubric with no criteria cannot quietly turn every mark into 0).
+      const numeric = Number(merged.marks);
+      merged.marks = Number.isFinite(numeric)
+        ? Math.max(0, total > 0 ? Math.min(total, numeric) : numeric)
+        : null;
     }
     const next = {
       ...records,
@@ -307,16 +324,28 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
     writeTeacherRecords(currentUser.id, next);
 
     if (assignment.pendingSync) return; // pushed with the assignment itself
-    const result = await saveAssignmentMark(
-      assignment.id,
-      {
-        studentId,
-        status: merged.status,
-        marks: merged.marks ?? null,
-        feedback: merged.feedback,
-      },
-      profile,
-    );
+    let result: Awaited<ReturnType<typeof saveAssignmentMark>>;
+    try {
+      result = await saveAssignmentMark(
+        assignment.id,
+        {
+          studentId,
+          status: merged.status,
+          marks: merged.marks ?? null,
+          feedback: merged.feedback,
+        },
+        profile,
+      );
+    } catch (err) {
+      // The mark is already in the on-device copy; a throw here used to be an
+      // unhandled rejection with no word to the teacher.
+      setStorage('local');
+      flash(
+        `Mark is device par save hai, server par nahi: ${userFacingMessage(String((err as Error)?.message || err), 'next sync par koshish hogi.')}`,
+        'err',
+      );
+      return;
+    }
     if (result.ok) {
       setStorage('account');
     } else if (isOfflineOnly(result.code)) {
@@ -333,7 +362,17 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
       flash('Local-only assignment deleted.');
       return;
     }
-    const result = await deleteAssignmentOnServer(assignment.id, profile);
+    let result: Awaited<ReturnType<typeof deleteAssignmentOnServer>>;
+    try {
+      result = await deleteAssignmentOnServer(assignment.id, profile);
+    } catch (err) {
+      setStorage('local');
+      flash(
+        `Device se delete ho gaya, server se nahi: ${userFacingMessage(String((err as Error)?.message || err), 'next sync par koshish hogi.')}`,
+        'err',
+      );
+      return;
+    }
     if (result.ok) {
       setStorage('account');
       flash('Assignment deleted from your account.');
@@ -504,7 +543,9 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                       </button>
                     </h3>
                     <p className="assign-meta">
-                      <span>Set {dayLabel(assignment.setOn || assignment.createdAt.slice(0, 10))}</span>
+                      {/* createdAt is an instant: slicing it takes the UTC day, so an assignment
+                          set at 03:00 IST showed "Set" the previous day. */}
+                      <span>Set {dayLabel(assignment.setOn || dateInAppZoneFromIso(assignment.createdAt))}</span>
                       <span>Due {assignment.dueDate ? dayLabel(assignment.dueDate) : '—'}</span>
                       <span>{marks} marks</span>
                       <span>
@@ -873,12 +914,7 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                                   <span className="chip chip-quiet">Note only</span>
                                 )}
                                 <span className="cell-sub">
-                                  {handed.submittedAt
-                                    ? new Date(handed.submittedAt).toLocaleDateString(undefined, {
-                                        day: 'numeric',
-                                        month: 'short',
-                                      })
-                                    : ''}
+                                  {handed.submittedAt ? formatAppDate(handed.submittedAt, '') : ''}
                                   {handed.note ? `${handed.submittedAt ? ' · ' : ''}${handed.note}` : ''}
                                 </span>
                               </span>
@@ -893,7 +929,12 @@ const TeacherAssignments: React.FC<TeacherAssignmentsProps> = ({ batches, studen
                             onChange={(event) =>
                               updateRecord(selected, student.studentId, {
                                 status: event.target.value as AssignmentStatus,
-                                marks: event.target.value === 'graded' ? row.marks ?? 0 : null,
+                                // Switching to Graded used to write a 0 immediately —
+                                // the student saw "0/5" (or 0/0 on a paper with no
+                                // rubric) before the teacher had typed anything, and
+                                // that 0 was pushed to their account. An empty box
+                                // stays empty until a mark is entered.
+                                marks: event.target.value === 'graded' ? row.marks ?? null : null,
                               })
                             }
                           >

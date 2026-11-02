@@ -28,6 +28,25 @@ describe('renderMarkdownInline question figures', () => {
     }
   });
 
+  /**
+   * Six figures in the shipped NEET PYQ bank live on these two hosts. Refusing
+   * them printed raw `![fig](https://…)` markdown into the question — and one
+   * question whose four OPTIONS are images became unanswerable. The list is
+   * deliberately explicit (checked by scripts/check-question-assets.mjs too);
+   * re-hosting into public/question-assets/ is still the end state.
+   */
+  it('renders the two bank-asset hosts the NEET PYQ figures actually use', () => {
+    for (const url of [
+      'https://d1rhszi3q7ul2h.cloudfront.net/s3buckets/neetprep-static-assets/question-assets/key__2025-01-23%2005%3A43%3A32%20%2B0000image.png',
+      'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgbTPFSwKWem0Im03YaqUrLZ/s1600-h/Digital+circuit2-pp31-7-08.jpg',
+    ]) {
+      const out = html(`![fig](${url})`);
+      expect(out).toContain('<img');
+      expect(out).toContain(`src="${url}"`);
+      expect(out).not.toContain('data-figure-blocked');
+    }
+  });
+
   it('renders same-origin files from the repo public/question-assets directory', () => {
     const out = html('![WBJEE diagram](/question-assets/wbjee/2009/circuit.png)');
     expect(out).toContain('<img');
@@ -35,7 +54,7 @@ describe('renderMarkdownInline question figures', () => {
     expect(out).toContain('alt="WBJEE diagram"');
   });
 
-  it('keeps other local paths, protocol-relative URLs, and traversal attempts as text', () => {
+  it('refuses other local paths, protocol-relative URLs, and traversal attempts', () => {
     for (const url of [
       '/profile/avatar.png',
       '//evil.example.com/pixel.png',
@@ -45,11 +64,16 @@ describe('renderMarkdownInline question figures', () => {
     ]) {
       const out = html(`![fig](${url})`);
       expect(out).not.toContain('<img');
-      expect(out).toContain('![fig](');
+      // The literal `![fig](…)` markdown used to be printed into the question
+      // (options included) whenever a URL was refused. A refused figure now
+      // renders an honest "Figure unavailable" note instead of leaking a URL.
+      expect(out).not.toContain('![fig](');
+      expect(out).toContain('data-figure-blocked');
+      expect(out).toContain('Figure');
     }
   });
 
-  it('keeps non-allowlisted hosts as plain text', () => {
+  it('replaces a non-allowlisted host with a "figure unavailable" note', () => {
     for (const url of [
       'https://evil.example.com/pixel.png',
       'https://cdnexamgoal.net/x.png', // missing dot boundary
@@ -58,7 +82,10 @@ describe('renderMarkdownInline question figures', () => {
     ]) {
       const out = html(`![fig](${url})`);
       expect(out).not.toContain('<img');
-      expect(out).toContain('![fig](');
+      // No raw markdown in the paper, and the refused URL is never rendered.
+      expect(out).not.toContain('![fig](');
+      expect(out).not.toContain(url);
+      expect(out).toContain('data-figure-blocked');
     }
   });
 

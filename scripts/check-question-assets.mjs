@@ -14,7 +14,12 @@ const assetRoot = resolve(repoRoot, 'public/question-assets');
 const localRoot = '/question-assets/';
 const localOrigin = 'https://question-assets.invalid';
 const imageMarkdown = /!\[[^\]]*\]\(([^)\s]+)\)/g;
-const allowedCdnHost = /(^|\.)cdn\.examgoal\.net$/i;
+// Must stay in sync with IMAGE_HOST_ALLOWLIST in src/utils/mathRenderer.tsx.
+// The two extra hosts carry six figures in the shipped NEET PYQ bank; the bank
+// cannot be re-hosted here, and refusing them printed raw
+// `![fig](https://…)` markdown into the question.
+const allowedCdnHost =
+  /(^|\.)(cdn\.examgoal\.net|d1rhszi3q7ul2h\.cloudfront\.net|blogger\.googleusercontent\.com)$/i;
 const problems = [];
 let localReferences = 0;
 let cdnReferences = 0;

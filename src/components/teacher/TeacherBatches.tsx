@@ -1,4 +1,5 @@
 import React from 'react';
+import { formatAppDateTime } from '../../lib/appDate';
 import { ArrowRight, BarChart3, BookOpen, CalendarDays, FileText, MessageCircle } from 'lucide-react';
 import type { Batch, EnrolledStudent, Test, TestAttempt } from '../../types';
 import { teacherSubjectTone } from './TeacherPortalShell';
@@ -392,14 +393,11 @@ const TeacherBatches: React.FC<TeacherBatchesProps> = ({
                       <CalendarDays className="ic" aria-hidden="true" />
                       <span>
                         <span className="class-next-when">
+                          {/* A scheduled paper with an unreadable date used to
+                              print "Invalid Date" here; show the batch's own
+                              slot copy instead. */}
                           {nextTest && nextTest.scheduledAt
-                            ? new Date(nextTest.scheduledAt).toLocaleString([], {
-                                weekday: 'short',
-                                day: 'numeric',
-                                month: 'short',
-                                hour: '2-digit',
-                                minute: '2-digit',
-                              })
+                            ? formatAppDateTime(nextTest.scheduledAt, batch.schedule || 'No fixed slot published')
                             : batch.schedule || 'No fixed slot published'}
                         </span>
                         <span className="class-next-topic">

@@ -214,7 +214,7 @@ describe('Monetization v3.0 Engine & Zero-Loss Locks', () => {
 
     // Student with personal BYOK Gemini key gets unlimited AI
     const student = makeStudent({ id: 'stu-byok' });
-    saveUserByokGeminiKey(student.id, 'AIzaSyTestUserKey123456');
+    saveUserByokGeminiKey(student.id, 'AIzaSyD-ownKeyForStudyTools1234567890abcdefgh');
     const byokCheck = checkAndConsumeAiQuota(student, 'aiTools', null, true);
     expect(byokCheck.allowed).toBe(true);
     expect(byokCheck.usingByok).toBe(true);
@@ -256,6 +256,40 @@ describe('Monetization v3.0 Engine & Zero-Loss Locks', () => {
     expect(econ.estMonthlyCostInr).toBeGreaterThan(0);
     expect(econ.effectiveMonthlyPriceInr).toBeGreaterThan(econ.estMonthlyCostInr);
     expect(econ.netMonthlyProfitInr).toBeGreaterThan(0);
+  });
+
+  it('reports unmeasured usage as unknown instead of inventing percentages', () => {
+    // The X-Ray used to print `(activityLevel * 7) % 45` as "AI Quota Used %",
+    // `(activityLevel * 3) % 25` as call minutes and a made-up MB figure as
+    // storage — all of it a function of how many tests existed, presented as
+    // measured usage and feeding the "real server cost" line.
+    const inst = makeInst();
+    const lic = ensureInstitutionLicense(inst, DEFAULT_MONETIZATION_CONFIG);
+    const xray = computeInstituteUsageXRay(inst, lic, [], [], [], DEFAULT_MONETIZATION_CONFIG);
+
+    expect(xray.aiQuotaUsedPct).toBeNull();
+    expect(xray.ownBooksUsedPct).toBeNull();
+    expect(xray.callMinutesUsed).toBeNull();
+    expect(xray.storageUsedMb).toBeNull();
+    expect(xray.storageCapMb).toBeNull();
+    // A floor, and it never exceeds the fee for a normal school.
+    expect(xray.estimatedRealCostInr).toBeGreaterThanOrEqual(0);
+    expect(Number.isFinite(xray.estimatedRealCostInr)).toBe(true);
+  });
+
+  it('never offers "unlimited storage" as a gift', () => {
+    const inst = makeInst();
+    const lic = ensureInstitutionLicense(inst, DEFAULT_MONETIZATION_CONFIG);
+    const xray = computeInstituteUsageXRay(inst, lic, [], [], [], DEFAULT_MONETIZATION_CONFIG);
+    for (const offer of xray.smartOffers) {
+      expect(offer.title).not.toMatch(/Infinity|NaN/);
+      expect(offer.description).not.toMatch(/Infinity|NaN/);
+      // Nothing may promise a limit the quota engine cannot represent.
+      for (const override of Object.values(offer.overridesToApply || {})) {
+        const limit = (override as { limit?: unknown })?.limit;
+        if (limit !== undefined) expect(Number.isFinite(Number(limit))).toBe(true);
+      }
+    }
   });
 
   it('handles case-insensitive seatStates lookup, Teacher Pro AI quotas, and class band parsing', () => {

@@ -38,6 +38,20 @@ import { pickerQuestions } from '../../lib/questionScope';
 /* Template form vocabulary. Every teacher form now uses the Gradebook
    control styling (Bootstrap `form-control` / `form-select` scoped under
    `.gb-portal`), not the old slate/purple dashboard fields. */
+/**
+ * `datetime-local` value → ISO, or `undefined` when it will not parse.
+ *
+ * `new Date('2026-10-29T25:00').toISOString()` throws RangeError. Because this
+ * ran inside the publish payload, one malformed schedule field aborted paper
+ * creation entirely; the teacher saw the composer stay open with no error.
+ */
+const isoOrUndefined = (value: string | undefined): string | undefined => {
+  const raw = (value || '').trim();
+  if (!raw) return undefined;
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? undefined : parsed.toISOString();
+};
+
 const FIELD_BASE = 'form-control';
 const FIELD = FIELD_BASE;
 /** Dense variant for the inline edit rows inside a list item. */
@@ -176,18 +190,28 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     null,
   );
   const [testDeleteMsg, setTestDeleteMsg] = useState<string | null>(null);
+  // One dismiss timer for the delete/edit banner. Every call site used to arm
+  // its own, so a validation error printed two actions later was cleared by
+  // the timer of the previous message.
+  const deleteMsgTimer = React.useRef<number | null>(null);
+  const sayDelete = (message: string | null, ms = 4000) => {
+    if (deleteMsgTimer.current !== null) window.clearTimeout(deleteMsgTimer.current);
+    setTestDeleteMsg(message);
+    if (message === null) return;
+    deleteMsgTimer.current = window.setTimeout(() => setTestDeleteMsg(null), ms) as unknown as number;
+  };
   const confirmDeleteTest = (testId: string) => {
     const before = tests.length;
     deleteTest(testId);
     setPendingDeleteTestId(null);
     // `tests` is the pre-render snapshot, so compare against the state setter's
     // next value rather than reading it back synchronously.
-    setTestDeleteMsg(
+    sayDelete(
       before > 0
         ? 'Test withdrawn from the series. Recorded attempts are kept.'
         : 'Test withdrawn.',
+      4000,
     );
-    setTimeout(() => setTestDeleteMsg(null), 4000);
   };
 
   /* FIX(T-003) — edit an authored test in place. The only option before was
@@ -214,13 +238,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     // ("duplicate & edit"), leaving the live paper and its history intact.
     const target = t.status === 'published' ? duplicateTest(t.id) : null;
     if (t.status === 'published' && !target) {
-      setTestDeleteMsg('A published paper cannot be edited. Duplicate it first to make changes.');
-      setTimeout(() => setTestDeleteMsg(null), 5000);
+      sayDelete('A published paper cannot be edited. Duplicate it first to make changes.', 5000);
       return;
     }
     if (target) {
-      setTestDeleteMsg(`⧉ “${t.title}” is live — editing a draft copy instead. The published paper is unchanged.`);
-      setTimeout(() => setTestDeleteMsg(null), 6000);
+      sayDelete(`⧉ “${t.title}” is live — editing a draft copy instead. The published paper is unchanged.`, 6000);
     }
     const editable = target || t;
     setEditingTestId(editable.id);
@@ -236,15 +258,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
     if (!editingTestId) return;
     const title = editT.title.trim();
     if (title.length < 3) {
-      setTestDeleteMsg('Test title must be at least 3 characters.');
-      setTimeout(() => setTestDeleteMsg(null), 4000);
+      sayDelete('Test title must be at least 3 characters.');
       return;
     }
     if (!(editT.durationMinutes > 0) || !(editT.totalMarks >= 0)) {
-      setTestDeleteMsg(
-        'Duration must be above 0 and marks cannot be negative.',
-      );
-      setTimeout(() => setTestDeleteMsg(null), 4000);
+      sayDelete('Duration must be above 0 and marks cannot be negative.');
       return;
     }
     const ok = updateTest(editingTestId, {
@@ -254,12 +272,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       difficulty: editT.difficulty,
     });
     setEditingTestId(null);
-    setTestDeleteMsg(
+    sayDelete(
       ok
         ? 'Test updated. Recorded attempts were kept.'
         : 'That test could not be updated — it is not yours to edit.',
     );
-    setTimeout(() => setTestDeleteMsg(null), 4000);
   };
 
   // Real doubts queue: unresolved doubt channels this teacher participates
@@ -470,6 +487,7 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   const composerExamType = (resolveExamChoice(testExam, customTestExam, availableExams).exam ||
     'JEE Main') as ExamType;
   const [createTestMsg, setCreateTestMsg] = useState<string | null>(null);
+  const createMsgTimer = React.useRef<number | null>(null);
   const [createTestMsgKind, setCreateTestMsgKind] = useState<
     'success' | 'error'
   >('success');
@@ -514,7 +532,10 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
   ) => {
     setCreateTestMsgKind(kind);
     setCreateTestMsg(message);
-    setTimeout(() => setCreateTestMsg(null), ms);
+    // Re-armed, not stacked — a publish error must stay on screen while the
+    // teacher fixes the form, even if an earlier success timer is still due.
+    if (createMsgTimer.current !== null) window.clearTimeout(createMsgTimer.current);
+    createMsgTimer.current = window.setTimeout(() => setCreateTestMsg(null), ms) as unknown as number;
   };
 
   const submitPaper = (status: 'published' | 'draft') => {
@@ -607,8 +628,11 @@ export const TeacherDashboard: React.FC<TeacherDashboardProps> = ({
       durationMinutes: durationNum,
       marksPerQuestion: mpqNum,
       negativeMarks: negNum,
-      opensAt: scheduledAt ? new Date(scheduledAt).toISOString() : undefined,
-      closesAt: testClosesAt ? new Date(testClosesAt).toISOString() : undefined,
+      // A partial/garbled value in a datetime-local input parses to an Invalid
+      // Date, and `.toISOString()` on one THROWS RangeError — which aborted the
+      // whole publish, so the paper was never created and nothing was said.
+      opensAt: isoOrUndefined(scheduledAt),
+      closesAt: isoOrUndefined(testClosesAt),
       maxAttempts: Number.isFinite(Number(testMaxAttempts)) ? Number(testMaxAttempts) : 0,
       // The builder writes the marking instructions from these same numbers —
       // no second copy to drift (that drift was FIX(m7)).

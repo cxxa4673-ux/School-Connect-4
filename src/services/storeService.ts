@@ -3,6 +3,7 @@ import { getStorageMode } from '../lib/config';
 import { authorizedFetch } from './serverAuth';
 import {
   PLATFORM_FEE_PCT,
+  parsePriceToPaise,
   type OrderStatus,
   type SellerStats,
   type StoreOrder,
@@ -235,6 +236,44 @@ export const entitledItemIds = (orders: StoreOrder[]): string[] =>
 export const ownsItem = (orders: StoreOrder[], itemId: string): boolean =>
   orders.some((o) => o.itemId === itemId && o.status === 'paid');
 
+/**
+ * Jin items ka right khatam ho gaya — refund settle, order cancel, payment fail.
+ *
+ * `refund_review` jaan-boojh kar chhoda hai: gateway ka jawab atka hua hai, paisa
+ * abhi seller ke paas hai, isliye buyer ko tab tak access se lock nahi karte.
+ */
+const REVOKING_ORDER_STATUSES: ReadonlyArray<StoreOrder['status']> = ['refunded', 'cancelled', 'failed'];
+
+export const revokedItemIds = (orders: StoreOrder[]): string[] =>
+  Array.from(
+    new Set(
+      orders
+        .filter((o) => REVOKING_ORDER_STATUSES.includes(o.status))
+        // Ek hi item ke do order ho sakte hain: refund wala purana, dobara kharida
+        // naya. Paid order ho to right zinda hai.
+        .filter((o) => !orders.some((other) => other.itemId === o.itemId && other.status === 'paid'))
+        .map((o) => o.itemId),
+    ),
+  );
+
+/**
+ * "Mere paas hai" ka single sach.
+ *
+ * Profile ka `purchasedItems` array append-only hai — kharidne par judta hai,
+ * refund par kabhi nahi hatte — isliye refund ke baad bhi book grid me "Owned"
+ * dikhti rehti thi, Meri Study me ginti me bani rehti thi, aur file khulti rehti
+ * thi. Yahan refunded `purchasedItems` ko order status se kaat dete hain.
+ */
+export const ownedItemIds = (
+  purchasedItems: ReadonlyArray<string> | undefined,
+  orders: StoreOrder[],
+): string[] => {
+  const revoked = new Set(revokedItemIds(orders));
+  return Array.from(
+    new Set([...entitledItemIds(orders), ...(purchasedItems || [])].filter((id) => !revoked.has(id))),
+  );
+};
+
 export const pendingOrderFor = (
   orders: StoreOrder[],
   itemId: string,
@@ -369,8 +408,10 @@ export const usesPrivateContent = (opts: {
 };
 
 const isFreePrice = (price?: string): boolean => {
-  const digits = String(price ?? '').replace(/[^0-9]/g, '');
-  return digits === '' || Number(digits) === 0;
+  // Same parser the checkout charges with. A local digit-stripper disagreed with
+  // it on text like "Free for class 9" (digits "9" → "paid"), which hid a free
+  // item's file behind the paid-material gate.
+  return parsePriceToPaise(price) === 0;
 };
 
 /** Apne material ka file URL (owner) private table me likho. */
@@ -607,20 +648,40 @@ export const buildPayout = (
 });
 
 /**
- * Kitna paisa payout ke liye taiyar hai = kamai (net) − jo pehle se maanga/
- * bheja gaya. Kabhi negative nahi — paisa aage nahi khinch sakte.
+ * Seller ka payout hisaab — aur uska ulta bhi.
+ *
+ * `available = max(0, earned − claimed)` par rukna aadha sach tha: agar seller
+ * ka payout pehle ho chuka ho aur baad me wahi order refund ho jaye, to earned
+ * gir jata hai, claimed wahi rehta hai, aur farq `max(0, …)` me gayab ho jata
+ * tha — platform ne jitna zyada diya, wo kahin dikhta hi nahi tha. Isliye ab
+ * `debtPaise` bhi lautate hain, aur seller ko app me dikhta hai.
  */
+export const payoutPosition = (
+  orders: StoreOrder[],
+  payouts: StorePayout[],
+  sellerId: string,
+): { earnedPaise: number; claimedPaise: number; availablePaise: number; debtPaise: number } => {
+  const earnedPaise = computeSellerStats(orders, [], sellerId).netPaise;
+  const claimedPaise = payouts
+    .filter((p) => p.sellerId === sellerId)
+    // `pending` bhi "claimed" hai: wo paisa maanga ja chuka hai, dobara nahi
+    // maanga ja sakta — warna ek hi kamai par do payout requests ban jatin.
+    .reduce((acc, p) => acc + p.amountPaise, 0);
+  const diff = earnedPaise - claimedPaise;
+  return {
+    earnedPaise,
+    claimedPaise,
+    availablePaise: Math.max(0, diff),
+    debtPaise: Math.max(0, -diff),
+  };
+};
+
+/** Kitna paisa payout ke liye taiyar hai (kabhi negative nahi). */
 export const availableForPayout = (
   orders: StoreOrder[],
   payouts: StorePayout[],
   sellerId: string,
-): number => {
-  const net = computeSellerStats(orders, [], sellerId).netPaise;
-  const claimed = payouts
-    .filter((p) => p.sellerId === sellerId)
-    .reduce((acc, p) => acc + p.amountPaise, 0);
-  return Math.max(0, net - claimed);
-};
+): number => payoutPosition(orders, payouts, sellerId).availablePaise;
 
 export const payoutSummary = (payouts: StorePayout[]) => ({
   pendingPaise: payouts

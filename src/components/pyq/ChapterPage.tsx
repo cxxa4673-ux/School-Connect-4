@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { Chip, ChipChoice } from '../ui/Chip';
@@ -109,6 +110,10 @@ export const ChapterPage: React.FC<{
     'weekly',
   );
   const [sessionOpen, setSessionOpen] = useState(false);
+  // Escape closes the session configurator.
+  useEscapeClose(sessionOpen, () => setSessionOpen(false));
+  // …and the All-filters sheet.
+  useEscapeClose(sheetOpen, () => setSheetOpen(false));
   const [order, setOrder] = useState<Order>('new');
   const [sessionMode, setSessionMode] = useState<
     'resume' | 'dont' | 'fresh'

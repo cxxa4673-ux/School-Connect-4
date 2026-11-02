@@ -10,6 +10,7 @@
  * Naye platform pe 0 hona normal hai.
  */
 import React from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { RefreshCw, Users, FileQuestion, ClipboardList, BookOpen, GraduationCap, Info, Trash2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
@@ -57,10 +58,17 @@ export const AdminAnalyticsPanel: React.FC = () => {
   const load = React.useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchPlatformAnalytics(me);
-    if (res.ok && res.data) setData(res.data.analytics);
-    else setError(res.message || MESSAGES.admin.analytics.loadFailed);
-    setLoading(false);
+    try {
+      const res = await fetchPlatformAnalytics(me);
+      if (res.ok && res.data) setData(res.data.analytics);
+      else setError(res.message || MESSAGES.admin.analytics.loadFailed);
+    } catch {
+      // A rejected request must not leave the panel on its loading skeleton
+      // forever — that reads as "the platform has no data", not "the call died".
+      setError(MESSAGES.admin.analytics.loadFailed);
+    } finally {
+      setLoading(false);
+    }
   }, [me]);
 
   React.useEffect(() => {
@@ -90,11 +98,26 @@ export const AdminAnalyticsPanel: React.FC = () => {
     if (!purgeArmed) return;
     setPurging(true);
     setPurgeMsg('');
-    const res = await purgePlatformTables(
-      Array.from(picked),
-      { confirmUserData: userDataPicked.length > 0 },
-      me,
-    );
+    let res: Awaited<ReturnType<typeof purgePlatformTables>>;
+    try {
+      res = await purgePlatformTables(
+        Array.from(picked),
+        { confirmUserData: userDataPicked.length > 0 },
+        me,
+      );
+    } catch (err) {
+      /**
+       * This is the destructive path: a thrown call left the dialog spinning
+       * with no word on whether anything was deleted — the operator has to
+       * decide whether to run it again.
+       */
+      setPurgeMsg(
+        `❌ Purge ka jawab nahi mila: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karke admin audit dekhein.')} — dobara chalane se pehle Admin audit me result dekhein.`,
+      );
+      return;
+    } finally {
+      setPurging(false);
+    }
     if (res.ok) {
       const results = (res.data as any)?.results || {};
       const summary = Object.entries(results)
@@ -106,7 +129,6 @@ export const AdminAnalyticsPanel: React.FC = () => {
     } else {
       setPurgeMsg(`❌ Purge fail: ${res.message}`);
     }
-    setPurging(false);
   };
 
   const Card: React.FC<{ icon: React.ReactNode; label: string; value: React.ReactNode; sub?: string; tone?: string }> = ({ icon, label, value, sub, tone = 'text-slate-100' }) => (
@@ -266,9 +288,16 @@ export const AdminAnalyticsPanel: React.FC = () => {
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.heavy || 0}</b><span className="block text-slate-500">Heavy (25+ attempts)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.active || 0}</b><span className="block text-slate-500">Active (6–25)</span></div>
                 <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.light || 0}</b><span className="block text-slate-500">Light (1–5)</span></div>
-                <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero || 0}</b><span className="block text-slate-500">No attempts yet</span></div>
+                <div className="rounded-xl bg-slate-800/50 border border-slate-800 p-2.5"><b className="text-slate-200">{data.userActivityBuckets.zero ?? '—'}</b><span className="block text-slate-500">No attempts yet</span></div>
               </div>
               <p className="text-xs text-slate-600 mt-2">Aggregates only — individual user names or emails are not exposed here.</p>
+              {data.attemptsTruncated && (
+                <p className="text-xs text-amber-300 mt-1">
+                  Built from the first {data.attemptsScanned.toLocaleString()} of {data.attempts.toLocaleString()} attempts —
+                  the buckets and the top-tests list below describe that scan, not the whole table.
+                  {data.userActivityBuckets.zero === null && ' "No attempts yet" cannot be counted until the scan covers every attempt.'}
+                </p>
+              )}
             </section>
             <section className="rounded-2xl bg-slate-900 border border-slate-800 p-4">
               <h4 className="text-xs font-bold text-slate-300 mb-2">Top tests (attempts)</h4>
@@ -276,6 +305,11 @@ export const AdminAnalyticsPanel: React.FC = () => {
                 <p className="text-xs text-slate-500">No test attempts recorded yet.</p>
               ) : (
                 <div className="space-y-1.5">
+                  {data.attemptsTruncated && (
+                    <p className="text-xs text-amber-300 mb-1.5">
+                      Counts are from the first {data.attemptsScanned.toLocaleString()} attempts scanned.
+                    </p>
+                  )}
                   {data.topTests.map((t, i) => (
                     <div key={t.id} className="flex items-center gap-2 text-xs">
                       <span className="text-slate-500 font-mono">#{i + 1}</span>

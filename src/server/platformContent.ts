@@ -64,7 +64,12 @@ export function readQuestionBankFilters(source: unknown): QuestionBankFilters {
     chapter: sanitizeString(q.chapter, 120).trim(),
     topic: sanitizeString(q.topic, 120).trim(),
     difficulty: sanitizeString(q.difficulty, 20).trim(),
-    year: Number(q.year) || 0,
+    // `Number('1e400')` is Infinity and `Number('20233')` is a year no paper
+    // has; both used to reach `.eq('year', …)`, where PostgREST answered
+    // 500/22003 and the bank looked broken. A year outside the exam range is
+    // simply not a filter — the console only ever sends years from its own
+    // dropdown, so this guard only ever sees crafted or stale URLs.
+    year: sanitizeQuestionYear(q.year) || 0,
     paper: sanitizeString(q.paper, 120).trim(),
     search: sanitizeString(q.search, 120).trim(),
     authorId: sanitizeString(q.authorId, 120).trim(),
@@ -161,9 +166,19 @@ export function registerPlatformContent(
     // change — the list, then an identical count-only call — which doubled the
     // latency of every keystroke for a number shown in a badge.
     const mineOf = sanitizeString(req.query?.mineOf, 120).trim();
-    const year = Number(req.query?.year) || 0;
     const limit = Math.min(200, Math.max(1, Number(req.query?.limit) || 100));
-    const offset = Math.max(0, Number(req.query?.offset) || 0);
+    // `Number('1e12')` is finite and `Math.max(0, …)` keeps it, so a crafted
+    // `?offset=1000000000000` went straight into `.range()`: PostgREST either
+    // skipped millions of rows on the database (the bank has a few thousand) or
+    // answered 416, and the console showed "Bank load nahi hua" with no clue
+    // why. Anything deeper than the whole bank is a client bug or abuse, so say
+    // so instead of serving a page that is not the one the caller asked for.
+    const MAX_OFFSET = 100_000;
+    const rawOffset = Number(req.query?.offset);
+    const offset = Number.isFinite(rawOffset) ? Math.max(0, Math.floor(rawOffset)) : 0;
+    if (offset > MAX_OFFSET) {
+      return bad(res, 'BAD_OFFSET', 'Itna aage koi page nahi hai — filter lagakar dobara try karein.', 400);
+    }
     // `count=none` skips the exact COUNT(*) (and the `mineOf` badge count).
     // A numbered pager only needs the total once per filter change — page 0 —
     // so every later page click is a single cheap range read instead of a
@@ -1077,15 +1092,54 @@ export function registerPlatformContent(
       db.from('questions').select('id', { count: 'exact', head: true }).is('deleted_at', null).then((r: any) => r.count || 0),
       count('marketplace_items', '*', ['is_official', true]),
       db.from('marketplace_items').select('id', { count: 'exact', head: true }).eq('is_official', false).then((r: any) => r.count || 0),
-      db.from('marketplace_items').select('downloads').then((r: any) => ((r.data as any[]) || []).reduce((a, b) => a + (Number(b.downloads) || 0), 0)),
+      // Paged: 1000 rows per response means an unpaged sum silently stopped
+      // counting after the first thousand items, so the "downloads" tile was
+      // wrong on any real catalogue.
+      (async () => {
+        let total = 0;
+        for (let offset = 0; offset < 20000; offset += 1000) {
+          const { data, error } = await db
+            .from('marketplace_items')
+            .select('downloads')
+            .range(offset, offset + 999);
+          if (error) break;
+          const rows = (Array.isArray(data) ? data : []) as unknown as { downloads?: unknown }[];
+          for (const row of rows) total += Number(row.downloads) || 0;
+          if (rows.length < 1000) break;
+        }
+        return total;
+      })(),
     ]);
-    // Attempts by exam + activity buckets (kaun kitna active hai → paid-plan
-    // targeting BAAD me; ab sirf aggregates, koi personal data nahi).
-    const [{ data: byExamRows }, { data: buckets }, { data: topTests }] = await Promise.all([
-      db.from('test_attempts').select('target_exam'),
-      db.from('test_attempts').select('user_id'),
-      db.from('test_attempts').select('test_id,test_title'),
+    /**
+     * PostgREST answers at most 1000 rows for a plain SELECT, so these three
+     * "read the whole table" queries were aggregates over an arbitrary first
+     * slice — the badges and the "Top tests" list quietly described the oldest
+     * ~1000 attempts and nothing after them. Read in explicit pages up to a
+     * stated cap instead, and tell the console how many attempts the answer is
+     * actually based on (it already knows the true total from `attempts`).
+     */
+    const ATTEMPT_SCAN_CAP = 20000;
+    const ATTEMPT_PAGE = 1000;
+    const readAttempts = async (columns: string): Promise<Record<string, unknown>[]> => {
+      const out: Record<string, unknown>[] = [];
+      for (let offset = 0; offset < ATTEMPT_SCAN_CAP; offset += ATTEMPT_PAGE) {
+        const { data, error } = await db
+          .from('test_attempts')
+          .select(columns)
+          .range(offset, offset + ATTEMPT_PAGE - 1);
+        if (error) break;
+        const rows = (Array.isArray(data) ? data : []) as unknown as Record<string, unknown>[];
+        out.push(...rows);
+        if (rows.length < ATTEMPT_PAGE) break;
+      }
+      return out;
+    };
+    const [byExamRows, buckets, topTests] = await Promise.all([
+      readAttempts('target_exam'),
+      readAttempts('user_id'),
+      readAttempts('test_id,test_title'),
     ]);
+    const attemptsScanned = Math.max(byExamRows.length, buckets.length, topTests.length);
     const examCounts: Record<string, number> = {};
     ((byExamRows as unknown[]) || []).forEach((r) => {
       const ex = String((r as Record<string, unknown>).target_exam || 'Unknown');
@@ -1096,12 +1150,31 @@ export function registerPlatformContent(
       const u = String((r as Record<string, unknown>).user_id || '?');
       perUser[u] = (perUser[u] || 0) + 1;
     });
-    const bucket = { zero: 0, light: 0, active: 0, heavy: 0 };
+    const bucket: { zero: number | null; light: number; active: number; heavy: number } = {
+      zero: 0,
+      light: 0,
+      active: 0,
+      heavy: 0,
+    };
     for (const n of Object.values(perUser)) {
-      if (n === 0) bucket.zero++;
+      // perUser only ever holds users WITH attempts, so there is no zero row to
+      // count here — the "no attempts yet" figure is derived from the student
+      // count below, not from these rows.
+      if (n <= 0) continue;
       else if (n <= 5) bucket.light++;
       else if (n <= 25) bucket.active++;
       else bucket.heavy++;
+    }
+    // "No attempts yet" used to be counted from the attempt rows themselves, so
+    // it was structurally always 0 — a tile that could never show anything but
+    // zero. It is students who have no attempt at all.
+    if (attemptsScanned < attempts) {
+      // The scan saw only part of the table, so "how many students have no
+      // attempt at all" is unknowable here. `null` says that; 0 would claim
+      // every student has tried a test.
+      bucket.zero = null;
+    } else {
+      bucket.zero = Math.max(0, students - Object.keys(perUser).length);
     }
     const testCounts: Record<string, { title: string; count: number }> = {};
     ((topTests as unknown[]) || []).forEach((r) => {
@@ -1126,6 +1199,10 @@ export function registerPlatformContent(
         totalDownloads,
         attemptsByExam: examCounts,
         userActivityBuckets: bucket,
+        // How many attempt rows the three aggregate blocks above were built
+        // from, and whether that is the whole table.
+        attemptsScanned,
+        attemptsTruncated: attemptsScanned < attempts,
         topTests: Object.entries(testCounts)
           .map(([id, v]) => ({ id, title: v.title, attempts: v.count }))
           .sort((a, b) => b.attempts - a.attempts)

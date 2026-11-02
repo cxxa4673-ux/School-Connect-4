@@ -74,6 +74,8 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
   const [msgTone, setMsgTone] = React.useState<'ok' | 'warn'>('ok');
   const [dirty, setDirty] = React.useState(false);
   const [saving, setSaving] = React.useState(false);
+  /** Single dismiss timer for `msg`; a fresh save must not be cleared early. */
+  const msgTimer = React.useRef<number | null>(null);
   /** 'account' = server copy exists, 'local' = this device only. */
   const [storage, setStorage] = React.useState<'checking' | 'account' | 'local'>('checking');
   const profile = React.useMemo(
@@ -91,7 +93,15 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     if (!userId) return;
     let active = true;
     (async () => {
-      const result = await fetchClassroom(profile);
+      let result: Awaited<ReturnType<typeof fetchClassroom>>;
+      try {
+        result = await fetchClassroom(profile);
+      } catch {
+        // Already running inside a void'ed IIFE: a throw was an unhandled
+        // rejection, and the register silently kept the on-device copy.
+        if (active) setStorage('local');
+        return;
+      }
       if (!active) return;
       if (!result.ok || !result.data) {
         setStorage(isOfflineOnly(result.code) ? 'local' : 'local');
@@ -183,8 +193,19 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
     setSaving(true);
 
     const entries = Object.entries(draft).map(([studentId, status]) => ({ studentId, status }));
-    const result = await saveAttendanceDay(batch.id, date, entries, profile);
-    setSaving(false);
+    let result: Awaited<ReturnType<typeof saveAttendanceDay>>;
+    try {
+      result = await saveAttendanceDay(batch.id, date, entries, profile);
+    } catch {
+      // The register is already stored on this device above; a throw here used
+      // to leave the Save button stuck on "Saving…" with the teacher unable to
+      // retry, and no indication that the server copy is the one missing.
+      setMsgTone('warn');
+      setMsg('Saved on this device only — the server copy could not be reached. Retry to sync.');
+      return;
+    } finally {
+      setSaving(false);
+    }
 
     if (result.ok) {
       setStorage('account');
@@ -198,7 +219,9 @@ const TeacherAttendance: React.FC<TeacherAttendanceProps> = ({
       setMsgTone('warn');
       setMsg(result.message || 'The server rejected this register. Your local copy is safe.');
     }
-    window.setTimeout(() => setMsg(null), 5000);
+    // One dismiss timer: the previous save's timeout used to clear this message.
+    if (msgTimer.current) window.clearTimeout(msgTimer.current);
+    msgTimer.current = window.setTimeout(() => setMsg(null), 5000) as unknown as number;
   };
 
   const scheduleTime = String(batch?.schedule || '').match(

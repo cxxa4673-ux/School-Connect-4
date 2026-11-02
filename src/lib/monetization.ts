@@ -112,6 +112,26 @@ export interface OfflinePaymentRecord {
   recordedBy?: string;
 }
 
+/**
+ * What a school asks for when it needs more seats mid-year.
+ *
+ * The campus console used to call `recordInstitutionSeatPayment()` itself with
+ * `mode: 'Online'` — no gateway, no money — so pressing the button instantly
+ * granted paid capacity, wrote a "payment" into the platform's revenue table
+ * (inflating seat revenue by money nobody had collected) and told the school
+ * the seats were live. A request is the honest shape: it records what the
+ * school wants, grants nothing, and waits for the office to record the payment.
+ */
+export interface SeatTopUpRequest {
+  id: string;
+  requestedAt: string;
+  seats: number;
+  amountInr: number;
+  months: number;
+  note: string;
+  requestedBy?: string;
+}
+
 export interface InstitutionCustomFeatureOverride {
   mode: FeatureOverrideMode;
   limit: number;
@@ -142,6 +162,8 @@ export interface InstitutionLicenseConfig {
   schoolByokContributeCommunity?: boolean;
   featureOverrides: Partial<Record<MonetizationFeatureKey, InstitutionCustomFeatureOverride>>;
   offlinePayments: OfflinePaymentRecord[];
+  /** Top-ups a school has asked for; granted only when a payment is recorded. */
+  pendingSeatRequests?: SeatTopUpRequest[];
   updatedAt: string;
 }
 
@@ -954,10 +976,35 @@ export function ensureInstitutionLicense(
 ): InstitutionLicenseConfig {
   const code = (inst.schoolConnectId || inst.id || 'SC-INS-0000').toUpperCase();
   const existing = config.institutionLicenses[code] || config.institutionLicenses[inst.id];
-  if (existing) return existing;
+  if (existing) {
+    /**
+     * A licence written by an older build has no `seatStates`, no
+     * `offlinePayments` and no `pendingSeatRequests`. Returning it untouched put
+     * `undefined` in front of code that does `Object.entries(license.seatStates)`
+     * or `license.offlinePayments.length` — the admin console and the campus
+     * seat panel blanked with "Cannot convert undefined or null to object".
+     * Every reader gets the same complete shape from here.
+     */
+    return {
+      ...existing,
+      seatStates: existing.seatStates && typeof existing.seatStates === 'object' ? existing.seatStates : {},
+      offlinePayments: Array.isArray(existing.offlinePayments) ? existing.offlinePayments : [],
+      pendingSeatRequests: Array.isArray(existing.pendingSeatRequests) ? existing.pendingSeatRequests : [],
+      featureOverrides:
+        existing.featureOverrides && typeof existing.featureOverrides === 'object' ? existing.featureOverrides : {},
+      totalSeats:
+        Number.isFinite(existing.totalSeats) && existing.totalSeats > 0
+          ? Math.floor(existing.totalSeats)
+          : Math.max(inst.enrolledStudents?.length || inst.totalStudents || 15, 15),
+      monthlySwapsUsed: Number.isFinite(existing.monthlySwapsUsed) ? Math.max(0, existing.monthlySwapsUsed) : 0,
+    };
+  }
 
   const now = new Date();
-  const currentMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  // The swap month is the school's month. UTC rolled the counter over at 05:30
+  // IST on the 1st, so a school that swapped seats on the morning of the 1st was
+  // still spending last month's allowance.
+  const currentMonth = dateInAppZone(now).slice(0, 7);
   const seatCount = Math.max(inst.enrolledStudents?.length || inst.totalStudents || 15, 15);
   const planTier: SchoolPlanTier = seatCount > 500 ? 'C' : seatCount > 150 ? 'B' : 'A';
 
@@ -975,8 +1022,11 @@ export function ensureInstitutionLicense(
     planTier,
     status: planTier === 'A' ? 'trial' : 'active',
     totalSeats: Math.max(seatCount, planTier === 'A' ? 15 : 50),
-    startDate: new Date(now.getTime() - 15 * 86400000).toISOString().slice(0, 10),
-    expiryDate: new Date(now.getTime() + 350 * 86400000).toISOString().slice(0, 10),
+    // The school's calendar day, not the UTC one. At 02:00 IST the UTC slice is
+    // still yesterday, so a licence created then started (and expired) a day
+    // early — and a "expires today" email would fire on the wrong date.
+    startDate: dateInAppZone(new Date(now.getTime() - 15 * 86400000)),
+    expiryDate: dateInAppZone(new Date(now.getTime() + 350 * 86400000)),
     seatStates,
     monthlySwapMonth: currentMonth,
     monthlySwapsUsed: 0,
@@ -998,7 +1048,11 @@ export function mutateInstitutionSeatState(
   nextState: StudentSeatStatus,
   now = new Date(),
 ): { ok: boolean; message: string; updated: InstitutionLicenseConfig } {
-  const currentMonth = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}`;
+  // Must be the SAME month key the licence was created with (`dateInAppZone`).
+  // While this read UTC and the writer used UTC, the first 5.5 hours of every
+  // month matched; the moment either side moved to the school's calendar, a
+  // mismatch here would read `swapsUsed = 0` and hand out unlimited swaps.
+  const currentMonth = dateInAppZone(now).slice(0, 7);
   const swapsUsed = license.monthlySwapMonth === currentMonth ? license.monthlySwapsUsed : 0;
   const maxSwapsAllowed = Math.max(1, Math.floor((license.totalSeats * (license.customSwapCapPct || 10)) / 100));
 
@@ -1239,12 +1293,24 @@ export interface InstituteUsageXRayReport {
   classroomTestsCap: number;
   testUtilizationPct: number;
   pyqQuestionsSolved: number;
-  aiQuotaUsedPct: number;
-  ownBooksUsedPct: number;
-  callMinutesUsed: number;
-  storageUsedMb: number;
-  storageCapMb: number;
-  storageUtilizationPct: number;
+  /**
+   * `null` means "not measured", and the admin panel prints "—".
+   *
+   * These used to be invented: `(activityLevel * 7) % 45` under the label "AI
+   * Quota Used %", `(activityLevel * 5) % 35` for books, `(activityLevel * 3) %
+   * 25` minutes of calls, and a made-up "storage used" derived from the test
+   * count. Nothing in the product records per-school AI usage, book reads or
+   * call minutes, so every number in that X-Ray was a function of how many tests
+   * existed — presented to the platform admin as measured usage, and feeding the
+   * "real server cost" and every retention offer built on it.
+   */
+  aiQuotaUsedPct: number | null;
+  ownBooksUsedPct: number | null;
+  callMinutesUsed: number | null;
+  storageUsedMb: number | null;
+  /** `null` = no cap in the product, so there is no percentage to show. */
+  storageCapMb: number | null;
+  storageUtilizationPct: number | null;
   monthlyFeePaidInr: number;
   estimatedRealCostInr: number;
   netMonthlyProfitInr: number;
@@ -1309,11 +1375,11 @@ export function computeInstituteUsageXRay(
     0,
   );
 
-  // Derive realistic deterministic signals from actual activity volume
-  const activityLevel = schoolAttempts.length + classroomTestsCreated;
-  const aiQuotaUsedPct = Math.min(95, Math.max(4, (activityLevel * 7) % 45));
-  const ownBooksUsedPct = Math.min(90, Math.max(2, (activityLevel * 5) % 35));
-  const callMinutesUsed = (activityLevel * 3) % 25;
+  // Only what the product actually records. See the interface note: these were
+  // pseudo-random percentages of the test count, shown as measured usage.
+  const aiQuotaUsedPct: number | null = null;
+  const ownBooksUsedPct: number | null = null;
+  const callMinutesUsed: number | null = null;
 
   const plan =
     config.schoolPlans.find((s) => s.tier === license.planTier) || config.schoolPlans[0];
@@ -1322,31 +1388,34 @@ export function computeInstituteUsageXRay(
       ? license.customPricePerStudentMoInr
       : plan.monthlyPricePerSeatInr;
 
-  // Storage is unlimited — no cap
-  const storageCapMb = Infinity;
-  const storageUsedMb = Math.round(
-    classroomTestsCreated * 4.5 + (safeQuestions.length > 0 ? 45 : 15),
-  );
-  const storageUtilizationPct = 0; // No limit — always 0% used vs unlimited
+  // Storage is unlimited in the product, so there is no cap and nothing to
+  // measure against; an "Infinity MB" tile was the only thing that produced.
+  const storageCapMb: number | null = null;
+  const storageUsedMb: number | null = null;
+  const storageUtilizationPct: number | null = null;
 
   const monthlyFeePaidInr = activeSeats * (ratePerStudentMo || 15);
-  const realCostPerActiveStudent =
-    1.8 +
-    (aiQuotaUsedPct / 100) * 4.5 +
-    (ownBooksUsedPct / 100) * 0.6 +
-    (callMinutesUsed > 0 ? 0.4 : 0) +
-    (storageUtilizationPct / 100) * 0.5;
-  const estimatedRealCostInr = Math.round(activeSeats * realCostPerActiveStudent);
+  /**
+   * A FLOOR, not a measurement: the per-seat infrastructure baseline only.
+   *
+   * The old figure added `aiQuotaUsedPct / 100 * 4.5` and friends, i.e. it
+   * multiplied the fake percentages above by invented unit costs and labelled
+   * the result "Real Server Cost". A number this repo cannot measure must be
+   * named for what it is.
+   */
+  const estimatedRealCostInr = Math.round(activeSeats * 1.8);
   const netMonthlyProfitInr = Math.max(0, monthlyFeePaidInr - estimatedRealCostInr);
   const profitMarginPct =
     monthlyFeePaidInr > 0
       ? Math.round((netMonthlyProfitInr / monthlyFeePaidInr) * 100)
       : 0;
 
+  // Built only from what is measured — a school is never told a feature is
+  // "unused" on the strength of a number nobody collected.
   const unusedFeatures: string[] = [];
-  if (aiQuotaUsedPct < 15) unusedFeatures.push(`AI Tools & Chatbot (${aiQuotaUsedPct}% used)`);
-  if (ownBooksUsedPct < 12) unusedFeatures.push(`69 Original Books (${ownBooksUsedPct}% used)`);
-  if (callMinutesUsed < 5) unusedFeatures.push(`Audio/Video Doubt Calls (${callMinutesUsed}m used)`);
+  if (classroomTestsCreated === 0) unusedFeatures.push('Classroom Tests (none created yet)');
+  if (pyqQuestionsSolved === 0) unusedFeatures.push('PYQ practice (no question solved yet)');
+  if (activeSeats === 0) unusedFeatures.push('Seats (nobody enrolled yet)');
 
   const discountedRate = Math.max(7, Math.round((ratePerStudentMo || 15) * 0.72));
   const discountedRevenue = activeSeats * discountedRate;
@@ -1357,7 +1426,7 @@ export function computeInstituteUsageXRay(
       id: 'cost_saver_custom',
       title: `Cost-Saver Custom Plan (₹${discountedRate}/student/mo)`,
       badge: 'Best Renewal Retention',
-      description: `This institute mainly uses Classroom Tests & PYQs while ${unusedFeatures.join(', ') || 'secondary modules'} have low usage. Trim AI/Call quotas to actual usage and offer ₹${discountedRate}/seat/mo — retaining the school with ₹${discountedProfit}/mo net profit!`,
+      description: `Measured usage: ${classroomTestsCreated} classroom test${classroomTestsCreated === 1 ? '' : 's'} created (${testUtilizationPct}% of the ${classroomTestsCap}/mo cap) and ${pyqQuestionsSolved} PYQ question${pyqQuestionsSolved === 1 ? '' : 's'} solved.${unusedFeatures.length ? ` Not used yet: ${unusedFeatures.join(', ')}.` : ''} Offer ₹${discountedRate}/seat/mo — an estimated ₹${discountedProfit}/mo net profit.`,
       suggestedCustomPriceMoInr: discountedRate,
       projectedProfitInr: discountedProfit,
       overridesToApply: {

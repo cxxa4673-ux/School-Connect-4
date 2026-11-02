@@ -56,10 +56,17 @@ export const PublicInstitutesView: React.FC = () => {
       setLoading(false);
       return;
     }
-    const res = await fetchPublicInstitutions();
-    if (res.ok && res.data) setListings(res.data.institutions);
-    else setError(res.message || 'Directory load nahi ho payi.');
-    setLoading(false);
+    try {
+      const res = await fetchPublicInstitutions();
+      if (res.ok && res.data) setListings(res.data.institutions);
+      else setError(res.message || 'Directory load nahi ho payi.');
+    } catch {
+      // A public directory must say "could not load" rather than spin forever
+      // on a visitor's first impression of the site.
+      setError('Directory load nahi ho payi — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
+    }
   }, []);
 
   React.useEffect(() => {

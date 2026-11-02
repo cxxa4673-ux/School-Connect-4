@@ -21,6 +21,7 @@
  *   })
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { userFacingMessage } from './userFacingError';
 import { clampPage, readPageParam, totalPagesFor, writePageParam } from './pagination';
 
 export interface PagedFetchArgs {
@@ -180,7 +181,9 @@ export function usePagedList<Row, Extra = Record<string, never>>(
       .catch((err: unknown) => {
         if (cancelled || id !== requestId.current) return;
         if ((err as Error)?.name === 'AbortError') return;
-        setError((err as Error)?.message || 'Load failed');
+        // `err.message` on a fetch rejection is "Failed to fetch" — developer
+        // text in a user-facing panel.
+        setError(userFacingMessage((err as Error)?.message || '', 'Load failed'));
         setLoading(false);
         setStale(false);
       });

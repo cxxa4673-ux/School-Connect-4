@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { formatAppDate, formatAppDateTime } from '../../lib/appDate';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
@@ -88,7 +90,7 @@ export const TestResultView: React.FC = () => {
               <span>
                 <span className="block text-sm font-bold text-white">{att.testTitle}</span>
                 <span className="block text-xs text-slate-400 font-mono mt-0.5">
-                  {new Date(att.completedAt).toLocaleDateString()} · {att.correctAnswers}/{att.totalQuestions} correct
+                  {formatAppDate(att.completedAt)} · {att.correctAnswers}/{att.totalQuestions} correct
                 </span>
               </span>
               <span className="text-right shrink-0">
@@ -187,7 +189,7 @@ export const TestResultView: React.FC = () => {
                 Scorecard Evaluated
               </span>
               <span className="text-xs text-slate-400 font-mono">
-                {new Date(latestAttempt.completedAt).toLocaleString([], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+                {formatAppDateTime(latestAttempt.completedAt)}
               </span>
             </div>
             <h1 className="text-xl sm:text-2xl font-black text-white mt-1">
@@ -708,11 +710,18 @@ export const TestResultView: React.FC = () => {
                             setDoubtErr('This attempt has no student ID on it, so the chat cannot be opened.');
                             return;
                           }
-                          const res = await openDirectChat(
+                          let res: Awaited<ReturnType<typeof openDirectChat>>;
+                          try {
+                            res = await openDirectChat(
                             code,
                             latestAttempt.userName,
                             `Hi ${latestAttempt.userName || 'beta'}, I was looking at your “${latestAttempt.testTitle}” result — let's discuss the ${q.subject} questions.`
                           );
+                          } catch (err) {
+                            // A throw here left the button doing nothing at all.
+                            setDoubtErr(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                            return;
+                          }
                           if (!res.ok) setDoubtErr(res.message);
                         }}
                         className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
@@ -724,11 +733,18 @@ export const TestResultView: React.FC = () => {
                       <Button variant="ghost"
                         onClick={async () => {
                           setDoubtErr('');
-                          const res = await openChatWithTeacher(
+                          let res: Awaited<ReturnType<typeof openChatWithTeacher>>;
+                          try {
+                            res = await openChatWithTeacher(
                             q.subject,
                             undefined,
                             `Sir/Ma'am, I have a doubt regarding this ${q.subject} test question from chapter ${q.chapter} (${q.topic}): "${q.questionText}"`
                           );
+                          } catch (err) {
+                            // A throw here left the button doing nothing at all.
+                            setDoubtErr(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                            return;
+                          }
                           if (!res.ok) setDoubtErr(res.message);
                         }}
                         className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"

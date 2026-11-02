@@ -16,6 +16,7 @@ import { useApp } from '../../context/AppContext';
 import { publishPlatformNotes, fetchQuestionFacets } from '../../services/platformContentService';
 import { mergeExamChoices } from '../../lib/questionTaxonomy';
 import { Button } from '../ui/Button';
+import { uniqueLocalId } from '../../lib/localId';
 
 const inputCls =
   'w-full px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-slate-100 text-sm focus:outline-none focus:border-indigo-500';
@@ -64,9 +65,18 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   }, [me]);
   const examChoices = React.useMemo(() => mergeExamChoices(bankExams, tag), [bankExams, tag]);
 
+  /**
+   * One timer per panel.
+   *
+   * The old `flash` armed a fresh timeout for every message, so a message that
+   * replaced another was cleared by the EARLIER timer — the teacher/office saw a
+   * confirmation blink away in a few hundred milliseconds.
+   */
+  const flashTimer = React.useRef<number | null>(null);
   const flash = (ok: boolean, text: string) => {
+    if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ ok, text });
-    setTimeout(() => setMsg(null), 6000);
+    flashTimer.current = window.setTimeout(() => setMsg(null), 6000) as unknown as number;
   };
 
   const publish = async () => {
@@ -82,25 +92,35 @@ export const AdminNotesPublisherPanel: React.FC = () => {
       return flash(false, 'Description, sections ya link — kuch content to do.');
     }
     setBusy(true);
-    const res = await publishPlatformNotes(
-      {
-        title: title.trim(),
-        contentType,
-        tag: tag.trim(),
-        classLevel: classLevel || undefined,
-        subject: subject.trim() || undefined,
-        chapter: chapter.trim() || undefined,
-        description: description.trim() || undefined,
-        url: url.trim() || undefined,
-        sections: cleaned,
-      },
-      me
-    );
-    setBusy(false);
+    // A throw here used to skip `setBusy(false)` entirely, leaving the Publish
+    // button disabled until the panel was remounted — and the rejection went
+    // nowhere the publisher could see.
+    let res: Awaited<ReturnType<typeof publishPlatformNotes>>;
+    try {
+      res = await publishPlatformNotes(
+        {
+          title: title.trim(),
+          contentType,
+          tag: tag.trim(),
+          classLevel: classLevel || undefined,
+          subject: subject.trim() || undefined,
+          chapter: chapter.trim() || undefined,
+          description: description.trim() || undefined,
+          url: url.trim() || undefined,
+          sections: cleaned,
+        },
+        me
+      );
+    } catch {
+      flash(false, 'Server tak nahi pahunch paye. Dobara try karein.');
+      return;
+    } finally {
+      setBusy(false);
+    }
     if (res.ok) {
       if (typeof addMarketplaceItem === 'function') {
         addMarketplaceItem({
-          id: `res_pf_${Date.now()}`,
+          id: uniqueLocalId('res_pf'),
           title: title.trim(),
           tag: tag.trim() || `${classLevel} • ${subject.trim() || contentType}`,
           price: 'Free',

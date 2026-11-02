@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { BookOpen, Building2, FileUp, GraduationCap, Link2 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { InstituteDesignation, Institution } from '../../types';
@@ -95,9 +96,19 @@ const InstitutionSettings: React.FC = () => {
 
   const saveDesignation = async () => {
     setDesignationBusy(true);
-    const result = await changeInstituteDesignation(designation);
-    setDesignationBusy(false);
-    setMessage({ ok: result.ok, text: result.message });
+    try {
+      const result = await changeInstituteDesignation(designation);
+      setMessage({ ok: result.ok, text: result.message });
+    } catch (err) {
+      // A throw left the button disabled with no message at all — the office
+      // could not tell whether the campus role had changed.
+      setMessage({
+        ok: false,
+        text: userFacingMessage(String((err as Error)?.message || err), 'Designation save nahi hua. Dobara try karein.'),
+      });
+    } finally {
+      setDesignationBusy(false);
+    }
   };
 
   const visibleSections = SECTIONS.filter((entry) => !entry.cap || hasCampusCap(currentUser, entry.cap));

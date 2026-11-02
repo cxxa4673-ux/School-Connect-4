@@ -105,7 +105,12 @@ import {
   isSchoolLinked,
 } from '../lib/trackRules';
 import { sendAIChatMessage, getWeaknessAnalysis } from '../services/aiService';
-import { checkAndConsumeAiQuota } from '../services/monetizationService';
+import { aiQuotaPinFrom, checkAndConsumeAiQuota } from '../services/monetizationService';
+import { healBrokenImage } from '../services/uploadService';
+import { saveAiChatArchive, saveChatMessageBuckets } from '../lib/localChatStorage';
+import { newestFirstVariants, writeWithinBudget } from '../lib/quotaSafeStorage';
+import { applyReadPositions, applyUnreadCounts, channelsNeedingUnreadCount } from '../lib/chatUnread';
+import { countUnreadSince, fetchMyChannelReads, saveChannelRead } from '../services/chatReadService';
 import { getRoleFromId, isValidIdFormat, validateLinkedId } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { canUsePlatformAdminPreview } from '../lib/platformAdminAccess';
@@ -151,6 +156,7 @@ import { accountScopedKeysFor } from '../lib/accountScopedStorage';
 import { embargoMessage, isTestEmbargoed } from '../lib/testEmbargo';
 import { isBrowserOnline, subscribeToBrowserNetwork } from '../lib/networkStatus';
 import { NO_ASSISTANT_VIEWS } from '../lib/assistantVisibility';
+import { compareText } from '../lib/sortText';
 
 /**
  * Onboarding completion is persisted per user id (D).
@@ -184,6 +190,16 @@ function chatDisplayClock(value: unknown): string {
 
 
 const onboardingKey = (userId: string) => `sc_onboarded_${userId}`;
+
+/**
+ * One ceiling for chat text, applied on every write path.
+ *
+ * The edit path limited itself to 4000 characters while `sendMessage` stored
+ * whatever it was handed, so a message posted through any non-composer caller
+ * (imports, AI helpers, future APIs) could exceed what an edit could ever
+ * reproduce — and it was written to Supabase whole.
+ */
+const CHAT_TEXT_MAX = 4000;
 
 export function isOnboardingComplete(userId?: string): boolean {
   if (!userId) return false;
@@ -1079,11 +1095,28 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     }
   };
 
+  /**
+   * Persist one bucket.
+   *
+   * A quota failure is reported ONCE per key instead of being swallowed: the old
+   * silent catch meant "nothing from here on is saved" and no way to notice. The
+   * big growing buckets go through `writeWithinBudget` instead (see the
+   * questions / testAttempts effects), so this is the last line of defence.
+   */
+  /** Keys already reported as unsaveable, so a full browser logs once, not per render. */
+  const quotaWarnedRef = React.useRef<Set<string>>(new Set());
+
   const saveLocal = (key: string, data: unknown) => {
     try {
       localStorage.setItem(`sc_${key}`, JSON.stringify(data));
-    } catch {
-      // Fail silently without exposing data to console
+    } catch (err) {
+      if (!quotaWarnedRef.current.has(key)) {
+        quotaWarnedRef.current.add(key);
+        logger.warn(
+          `[storage] could not save "${key}" — this browser's storage is full:`,
+          (err as Error)?.message || err,
+        );
+      }
     }
   };
 
@@ -1603,6 +1636,30 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       migrationMissing: false,
     }));
   }, [isAuthenticated, currentUser?.id]);
+
+  /**
+   * Broken pictures heal themselves — everywhere, once.
+   *
+   * Uploads live in a private bucket and are served as time-boxed signed URLs,
+   * but the URL is what gets saved on an avatar, an institution logo/banner or a
+   * book cover. Those records outlive the signature, so the face of every
+   * teacher in the app turned into a blank box after the window elapsed.
+   * Chat bubbles already re-signed on click; nothing else ever did.
+   *
+   * One capture-phase listener (the `error` event does not bubble) re-signs the
+   * object and retries once per element, so no call site has to know that an
+   * `<img src>` can expire. Anything that is not an upload URL — data:, blob:, a
+   * plain link — is left untouched.
+   */
+  useEffect(() => {
+    const onImageError = (event: Event) => {
+      const target = event.target as HTMLImageElement | null;
+      if (!target || target.tagName !== 'IMG') return;
+      void healBrokenImage(target);
+    };
+    document.addEventListener('error', onImageError, true);
+    return () => document.removeEventListener('error', onImageError, true);
+  }, []);
 
   /**
    * Boot: a stored lens belongs to this account, so resume it. This is what
@@ -2408,8 +2465,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   }, [aiMessages, aiHistoryKey, aiLoadedOwner]);
 
   useEffect(() => {
-    if (aiLoadedOwner === currentUser.id) {
-      saveLocal(aiChatHistoryKey, pruneAiThreads(aiChatHistory));
+    if (aiLoadedOwner !== currentUser.id) return;
+    // Not `saveLocal`: ten threads of unbounded length can exceed the ~5 MB
+    // origin quota, and a swallowed error means the archive silently stops
+    // persisting from that day on. Shrink it (newest messages, then newest
+    // threads) instead of losing it whole.
+    const result = saveAiChatArchive(pruneAiThreads(aiChatHistory), (value) =>
+      localStorage.setItem(`sc_${aiChatHistoryKey}`, value),
+    );
+    if (result.trimmed) {
+      logger.warn('[ai] local chat archive was trimmed to fit browser storage');
     }
   }, [aiChatHistory, aiChatHistoryKey, aiLoadedOwner]);
 
@@ -2862,20 +2927,46 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return;
     }
+    // A bank can be thousands of rows; the browser refuses the whole write long
+    // before it refuses the syllabus. Keep as much as fits, newest first, and say
+    // so — the alternative was a thrown error nobody saw, followed by every other
+    // bucket on this origin silently failing too.
+    const persistQuestions = (key: string, list: Question[]) => {
+      const result = writeWithinBudget(
+        (json) => localStorage.setItem(`sc_${key}`, json),
+        newestFirstVariants(list, [1500, 500, 150]),
+      );
+      if (result.trimmed) {
+        logger.warn(`[storage] question cache trimmed to "${result.written ?? 'nothing'}" to fit this browser`);
+      }
+    };
     if (isDemoUser(currentUser)) {
-      saveLocal('questions', questions);
+      persistQuestions('questions', questions);
     } else {
-      saveLocal(`questions_${currentUser.id}`, questions);
+      persistQuestions(`questions_${currentUser.id}`, questions);
     }
   }, [questions, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
+    // Every attempt carries a response per question, so this bucket is the other
+    // one that can fill the origin on its own. Newest attempts are the ones the
+    // dashboard, streak and results screens actually read; a cloud project still
+    // has all of them server-side.
+    const persistAttempts = (key: string, list: TestAttempt[]) => {
+      const result = writeWithinBudget(
+        (json) => localStorage.setItem(`sc_${key}`, json),
+        newestFirstVariants(list, [60, 25, 10]),
+      );
+      if (result.trimmed) {
+        logger.warn(`[storage] attempt history trimmed to "${result.written ?? 'nothing'}" to fit this browser`);
+      }
+    };
     if (isDemoUser(currentUser)) {
-      saveLocal('testAttempts', testAttempts);
+      persistAttempts('testAttempts', testAttempts);
     } else {
-      saveLocal(`testAttempts_${currentUser.id}`, testAttempts);
+      persistAttempts(`testAttempts_${currentUser.id}`, testAttempts);
     }
-  }, [testAttempts, currentUser.id, accountDataReady]);
+  }, [testAttempts, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
@@ -2910,9 +3001,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
+      // The demo transcript is seeded, synthetic and already lives in a
+      // device-wide bucket (like `sc_institution` / `sc_exams`); it is small, so
+      // it keeps the plain write and the key stays out of the quota path.
       saveLocal('chatMessages', chatMessages);
-    } else {
-      saveLocal(`chatMessages_${currentUser.id}`, chatMessages);
+      return;
+    }
+    // Unbounded chat used to blow the ~5 MB origin quota, after which `saveLocal`
+    // swallowed the failure and NOTHING was persisted any more. Persist the newest
+    // tail instead of losing the whole bucket.
+    const result = saveChatMessageBuckets(
+      `sc_chatMessages_${currentUser.id}`,
+      chatMessages,
+      (k, v) => localStorage.setItem(k, v),
+    );
+    if (result.trimmed) {
+      logger.warn('[chat] local transcript was trimmed to fit browser storage');
     }
   }, [chatMessages, currentUser.id, accountDataReady]);
   useEffect(() => {
@@ -3385,6 +3489,77 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => { channelsRef.current = channels; }, [channels]);
 
   /**
+   * "Unread FOR ME" — restored on every sign-in, not only for live traffic.
+   *
+   * A message that arrives while the app is closed only ever bumped the shared
+   * `chat_channels.unread_count`, which the other participant's mark-read wipes.
+   * So a student opening the app the next morning saw a clean slate. The
+   * per-viewer positions in `channel_reads` are the authority now: they are
+   * merged onto the channel list, and the few conversations with newer activity
+   * than my marker get an exact count from the server.
+   */
+  const readPositionsRef = useRef<{ uid: string; positions: Record<string, string> } | null>(null);
+  const readCountedRef = useRef<{ uid: string; ids: Set<string> }>({ uid: '', ids: new Set() });
+  useEffect(() => {
+    if (!isAuthenticated || isDemoUser(currentUser)) return;
+    if (getStorageModeFromConfig() !== 'supabase' || !browserOnline) return;
+    const uid = String(currentUser.id || '');
+    if (!uid) return;
+    if (readCountedRef.current.uid !== uid) {
+      readCountedRef.current = { uid, ids: new Set() };
+      readPositionsRef.current = null;
+    }
+    let cancelled = false;
+    void (async () => {
+      const cached = readPositionsRef.current;
+      const positions = cached && cached.uid === uid ? cached.positions : await fetchMyChannelReads(uid);
+      if (cancelled) return;
+      if (!cached || cached.uid !== uid) readPositionsRef.current = { uid, positions };
+      if (Object.keys(positions).length > 0) {
+        setChannels((prev) => applyReadPositions(prev, positions));
+      }
+      // Only channels with activity newer than my marker, each counted once per
+      // session — re-running this as channels arrive must not re-query them all.
+      const counted = readCountedRef.current.ids;
+      const pending = channelsNeedingUnreadCount(channelsRef.current, positions).filter(
+        (channel) => !counted.has(String(channel.id)),
+      );
+      if (pending.length === 0) return;
+      for (const channel of pending) counted.add(String(channel.id));
+      const entries = await Promise.all(
+        pending.map(async (channel) => {
+          try {
+            const count = await countUnreadSince(
+              channel.id,
+              positions[channel.id] || channel.lastReadAt,
+              uid,
+            );
+            return [channel.id, count] as const;
+          } catch {
+            // A failed count is not a zero, and it must not stay in `counted`:
+            // leaving it there marked the channel "already counted" for the
+            // whole session, so its badge was stuck on the last value — and one
+            // rejection also aborted the sibling counts via Promise.all.
+            counted.delete(String(channel.id));
+            return [channel.id, null] as const;
+          }
+        }),
+      );
+      if (cancelled) return;
+      const counts: Record<string, number> = {};
+      for (const [id, count] of entries) {
+        if (typeof count === 'number' && count >= 0) counts[id] = count;
+      }
+      if (Object.keys(counts).length > 0) {
+        setChannels((prev) => applyUnreadCounts(prev, counts));
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isAuthenticated, currentUser, browserOnline, channels.length]);
+
+  /**
    * A conversation that exists in Supabase but is missing from this client's
    * list (created by the OTHER person, or a reload after it was created) must
    * be pulled in — otherwise a message never surfaces. Fetches the channel row
@@ -3705,7 +3880,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // Keep attempts submitted while this read was in flight, and offline
           // rows waiting to sync. Never import another account's cache.
           for (const row of filterScopedAttempts(prev, currentUser)) merged.set(row.id, row);
-          return [...merged.values()].sort((a, b) => b.completedAt.localeCompare(a.completedAt));
+          // `completedAt` is a DB column: a legacy row can be missing it, and
+          // `undefined.localeCompare` throws inside sort() — which failed the
+          // whole merge and left the previous (stale) attempts on screen.
+          return [...merged.values()].sort((a, b) => compareText(b.completedAt, a.completedAt));
         });
         setDataSyncErrors({ ...getCollectionErrors() });
       }).finally(() => window.clearTimeout(timer));
@@ -4705,6 +4883,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         // hardSignOutDeadSession() clears the stored session and stamps the
         // backing 'none', nothing restores it, so it cannot loop.
         await hardSignOutDeadSession(verdict.reason);
+      } catch (err) {
+        // `check()` is fired with `void` from a timer, focus and visibility
+        // listener. Anything thrown here was an unhandled rejection on every
+        // tick; the watchdog can simply try again next time.
+        logger.warn('[auth] session watchdog tick failed', err);
       } finally {
         inFlight = false;
       }
@@ -7417,7 +7600,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (getStorageModeFromConfig() !== 'supabase') return;
     if (Array.isArray(test.questions) && test.questions.length > 0) return;
     setTestPaperLoading(true);
-    const result = await fetchTestPaper(test.id).finally(() => setTestPaperLoading(false));
+    let result: Awaited<ReturnType<typeof fetchTestPaper>>;
+    try {
+      result = await fetchTestPaper(test.id);
+    } catch {
+      /**
+       * The student is ALREADY sitting in the engine with a paper that has no
+       * questions (cloud mode hands them out only through `test_paper()`). A
+       * thrown fetch used to leave them there: submitting an empty paper scores
+       * zero and burns an attempt. Send them back with the reason instead.
+       */
+      setTestPaperNotice('Paper load nahi hua — server se connection nahi bana. Dobara try karein.');
+      setActiveTest(null);
+      setCurrentView('test-series');
+      return;
+    } finally {
+      setTestPaperLoading(false);
+    }
     if (!result.ok) {
       // `locked` should not happen (the caller checked), but if the clocks
       // disagree the database wins — say so rather than showing an empty paper.
@@ -8331,6 +8530,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // boundary, while this protects local mode and optimistic state.
     const targetChannel = channels.find((c) => c.id === channelId);
     if (!targetChannel || !canReadChannel(targetChannel, currentUser.id)) return;
+    // Same ceiling as `editChatMessage`: a message this device shows in full but
+    // cannot re-save identically is a lie about what was sent.
+    const bodyText = text.slice(0, CHAT_TEXT_MAX);
     pullLocalPeerDeliveries(channelId);
     const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
     const newMsg: ChatMessage = {
@@ -8340,7 +8542,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       senderName: currentUser.name,
       senderRole: currentUser.role,
       senderAvatar: currentUser.avatar,
-      text,
+      text: bodyText,
       timestamp: timeStr,
       sentAtIso: new Date().toISOString(),
       attachments,
@@ -8366,7 +8568,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       )
     );
 
-    const previewSnippet = text || (attachments?.[0]?.title ? `📎 ${attachments[0].title}` : 'Sent an attachment');
+    const previewSnippet = bodyText || (attachments?.[0]?.title ? `📎 ${attachments[0].title}` : 'Sent an attachment');
 
     setChannels((prev) =>
       prev.map((ch) =>
@@ -8509,7 +8711,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const editChatMessage = (channelId: string, messageId: string, text: string) => {
-    const body = text.trim().slice(0, 4000);
+    const body = text.trim().slice(0, CHAT_TEXT_MAX);
     if (!body) return;
     const patchMessages = (rows: ChatMessage[] | undefined) =>
       (rows || []).map((m) => (m.id === messageId && m.senderId === currentUser.id ? { ...m, text: body, isEdited: true } : m));
@@ -8565,14 +8767,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const markChannelRead = (channelId: string) => {
+    const at = new Date().toISOString();
     setChannels((prev) => {
       const target = prev.find((c) => c.id === channelId);
       if (!target) return prev;
       if (!target.unreadCount && target.lastReadAt) return prev; // nothing to clear
       return prev.map((c) =>
-        c.id === channelId ? { ...c, unreadCount: 0, lastReadAt: new Date().toISOString() } : c
+        c.id === channelId ? { ...c, unreadCount: 0, lastReadAt: at } : c
       );
     });
+    // MY position, in my own row — never on the shared conversation row, where it
+    // would clear the other participant's badge.
+    void saveChannelRead(currentUser.id, channelId, at);
   };
 
   const [typingPeers, setTypingPeers] = useState<Record<string, { name: string; at: number }[]>>({});
@@ -8696,7 +8902,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
 
-  const openChatWithTeacher = async (
+  const openChatWithTeacherUnsafe = async (
     subject: SubjectName,
     _teacherName?: string,
     doubtText?: string,
@@ -8764,6 +8970,23 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       );
     }
     return { ok: true, message: exact ? 'opened' : `No ${subject} faculty chat — routed via “${chan.title}”.` };
+  };
+
+  /** Subject-doubt → teacher chat; never rejects (see openDirectChat). */
+  const openChatWithTeacher = async (
+    subject: SubjectName,
+    teacherName?: string,
+    doubtText?: string,
+    questionRef?: Question
+  ): Promise<{ ok: boolean; message: string }> => {
+    try {
+      return await openChatWithTeacherUnsafe(subject, teacherName, doubtText, questionRef);
+    } catch {
+      return {
+        ok: false,
+        message: 'Could not reach the chat service. Check your connection and try again.',
+      };
+    }
   };
 
   /**
@@ -8863,7 +9086,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     return first;
   };
 
-  const openDirectChat = async (
+  /**
+   * The raw implementation. Called only through `openDirectChat` below, which
+   * converts a throw into a reportable failure: the peer lookup goes to the
+   * network in Supabase mode, and a rejected promise used to travel straight out
+   * of the click handler — every "Message" button that awaited this became a
+   * dead button on a flaky connection, with nothing on screen to explain it.
+   */
+  const openDirectChatUnsafe = async (
     peerSchoolConnectId: string,
     displayName?: string,
     seedText?: string
@@ -9062,6 +9292,22 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (peerUid) mirrorChatToLocalPeer(peerUid, newPeerChannel, initialMsg);
     reconcilePeerOnChannel(newPeerChannel, cleanId);
     return { ok: true, message: 'Chat with ' + peerName + ' opened.' };
+  };
+
+  /** Open-or-create a direct chat; never rejects. */
+  const openDirectChat = async (
+    peerSchoolConnectId: string,
+    displayName?: string,
+    seedText?: string
+  ): Promise<{ ok: boolean; message: string }> => {
+    try {
+      return await openDirectChatUnsafe(peerSchoolConnectId, displayName, seedText);
+    } catch {
+      return {
+        ok: false,
+        message: 'Could not reach the chat service. Check your connection and try again.',
+      };
+    }
   };
 
   const openClassGroupChat = (subject: SubjectName = 'Physics') => {
@@ -9701,7 +9947,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const addDailyGoal = (goal: Omit<DailyGoal, 'id' | 'userId'>) => {
     const newGoal: DailyGoal = {
       ...goal,
-      id: `dg_${Date.now()}`,
+      id: uniqueLocalId('dg'),
       userId: currentUser.id,
     };
     setDailyGoals((prev) => [newGoal, ...prev]);
@@ -9769,7 +10015,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         undefined,
         quota.byokKey
       );
-      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true, aiQuotaPinFrom(quota));
       addAIMessage({
         sender: 'ai',
         text: answer.text,

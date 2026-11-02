@@ -8,7 +8,7 @@
  * The shapes mirror `GET /api/learner/classroom` (src/server/learnerClassroom.ts).
  */
 
-import { dateInAppZone } from './appDate';
+import { dateInAppZone, dateInAppZoneFromIso, minutesInAppZone } from './appDate';
 
 export type AttendanceStatus = 'present' | 'absent' | 'late';
 
@@ -171,7 +171,10 @@ export function nextClass(
   const list = Array.isArray(slots) ? slots : [];
   if (!list.length) return null;
   const today = weekdayIndex(now);
-  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  // The SCHOOL's clock, not the device's: a slot is "11:00 at the campus", so a
+  // student in another timezone must not be told a class that already started is
+  // the next one (or that tomorrow's is today's).
+  const nowMinutes = minutesInAppZone(now);
 
   for (let offset = 0; offset < 7; offset += 1) {
     const day = ((today - 1 + offset) % 7) + 1;
@@ -274,9 +277,15 @@ export function clockLabel(value: string | null): string {
   return `${hours12}:${String(mins).padStart(2, '0')} ${suffix}`;
 }
 
-/** "Mon, 21 Oct" — the form the card uses for a dated line. */
+/**
+ * "Mon, 21 Oct" — the form the card uses for a dated line.
+ *
+ * Callers pass BOTH plain `YYYY-MM-DD` dates and full ISO instants (a test's
+ * `scheduledAt`, an attempt's `completedAt`). Slicing 10 characters off an
+ * instant takes the UTC day, so an event at 02:00 IST was shown as yesterday.
+ */
 export function shortDate(iso: string | null | undefined): string {
-  const raw = String(iso || '').slice(0, 10);
+  const raw = dateInAppZoneFromIso(iso);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return '';
   const date = new Date(`${raw}T00:00:00`);
   if (Number.isNaN(date.getTime())) return '';
@@ -284,7 +293,7 @@ export function shortDate(iso: string | null | undefined): string {
 }
 
 export function daysUntil(iso: string | null | undefined, today = new Date()): number | null {
-  const raw = String(iso || '').slice(0, 10);
+  const raw = dateInAppZoneFromIso(iso);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(raw)) return null;
   const due = Date.parse(`${raw}T00:00:00Z`);
   const now = Date.parse(`${dateInAppZone(today)}T00:00:00Z`);

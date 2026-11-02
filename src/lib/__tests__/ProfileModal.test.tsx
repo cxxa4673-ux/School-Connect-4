@@ -251,12 +251,21 @@ describe('ProfileModal', () => {
       state.currentUser = makeUser({ role });
       render(<Harness />);
 
+      /**
+       * A teacher's sheet deliberately draws its own hero instead of the shared
+       * header (`TeacherProfileOverview`), so the visible heading is not the
+       * proof for that role. The dialog's accessible name is — it is set on the
+       * sheet for every role.
+       */
+      const sheet = () => screen.queryByRole('dialog', { name: 'My School-Connect Profile' });
+
       // Closed first — proves the assertion below is not trivially true.
-      expect(screen.queryByText('My School-Connect Profile')).toBeNull();
+      expect(sheet()).toBeNull();
 
       fireEvent.click(screen.getByTitle('Edit Profile'));
 
-      expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
+      expect(sheet()).toBeTruthy();
+      if (role !== 'teacher') expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
       expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
     });
 

@@ -23,6 +23,22 @@ export function localDayKey(d: Date | string | number): string {
   return `${y}-${m}-${day}`;
 }
 
+/**
+ * A bare `YYYY-MM-DD` is a calendar date, not an instant.
+ *
+ * `new Date('2026-10-27')` is parsed as **UTC midnight**, so feeding a goal's
+ * date through `localDayKey()` filed it on the 26th for any device west of
+ * Greenwich — a completed goal lit up yesterday's square and broke the streak.
+ * Timestamps (attempts) still go through the local-day conversion, because
+ * those really are instants.
+ */
+export function dayKeyOf(value: string | Date | number | null | undefined): string {
+  if (value instanceof Date) return localDayKey(value);
+  const raw = String(value ?? '');
+  if (/^\d{4}-\d{2}-\d{2}$/.test(raw)) return raw;
+  return localDayKey(raw);
+}
+
 export interface DayActivity {
   /** Local YYYY-MM-DD key. */
   key: string;
@@ -79,24 +95,27 @@ export function buildActivitySummary(
 ): ActivitySummary {
   // Points per day from real data.
   const pointsByDay = new Map<string, { goals: number; tests: number; points: number }>();
-  const bump = (key: string, goalPts: number, testPts: number) => {
+  // Counts and weights are separate numbers: a finished test is ONE test worth
+  // 3 points. Adding the weight to the counter made the heatmap tooltip say
+  // "3 tests" after a single paper (and `totalTests` triple the real count).
+  const bump = (key: string, goals: number, tests: number, points: number) => {
     if (!key) return;
     const cur = pointsByDay.get(key) || { goals: 0, tests: 0, points: 0 };
-    cur.goals += goalPts;
-    cur.tests += testPts;
-    cur.points += goalPts + testPts;
+    cur.goals += goals;
+    cur.tests += tests;
+    cur.points += points;
     pointsByDay.set(key, cur);
   };
 
   for (const g of dailyGoals) {
     if (!g.isDone || !g.date) continue;
-    bump(localDayKey(new Date(g.date)), 1, 0);
+    bump(dayKeyOf(g.date), 1, 0, 1);
   }
   for (const att of testAttempts) {
     const when = att.completedAt || att.startedAt;
     if (!when) continue;
-    // A finished test is a strong activity signal (weight 3).
-    bump(localDayKey(new Date(when)), 0, 3);
+    // A finished test is a strong activity signal (weight 3, counted once).
+    bump(dayKeyOf(when), 0, 1, 3);
   }
 
   // Window: start on the Sunday `weeks` weeks before the end of this week.

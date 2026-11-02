@@ -9,7 +9,8 @@ import {
 import { useClientPage } from '../../lib/useClientPage';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { ClientPager, EmptyState, Panel, RosterAvatar } from './InstitutionUi';
-import { recentDays } from '../../lib/appDate';
+import { recentDays, formatAppDate } from '../../lib/appDate';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { hasCampusCap } from '../../lib/designations';
 import InstitutionStudentFees from './InstitutionStudentFees';
 
@@ -97,7 +98,21 @@ const InstitutionStudentProfile: React.FC<{
   );
 
   const doMove = async (toBatchId: string) => {
-    const result = await moveStudentToBatch(studentId, toBatchId);
+    let result: Awaited<ReturnType<typeof moveStudentToBatch>>;
+    try {
+      result = await moveStudentToBatch(studentId, toBatchId);
+    } catch (err) {
+      // A throw left the profile with no status line and the batch selector
+      // still on the new value, as if the move had happened.
+      setNote({
+        ok: false,
+        text: userFacingMessage(
+          String((err as Error)?.message || err),
+          'Student ko batch me move nahi kar paye. Dobara try karein.',
+        ),
+      });
+      return;
+    }
     setNote({ ok: result.ok, text: result.message });
     setMoveTo('');
   };
@@ -125,7 +140,7 @@ const InstitutionStudentProfile: React.FC<{
                 {name}
               </h2>
               <p className="panel-sub">
-                {[batch?.standardClass, batch?.name, enrolled ? `joined ${enrolled.toLocaleDateString('en-GB')}` : '']
+                {[batch?.standardClass, batch?.name, enrolled ? `joined ${formatAppDate(enrolled)}` : '']
                   .filter(Boolean)
                   .join(' · ') || 'Not in a batch right now'}
               </p>
@@ -246,7 +261,7 @@ const InstitutionStudentProfile: React.FC<{
                             <td>{attempt.testTitle}</td>
                             <td>
                               {attempt.completedAt
-                                ? new Date(attempt.completedAt).toLocaleDateString('en-GB')
+                                ? formatAppDate(attempt.completedAt)
                                 : '—'}
                             </td>
                             <td className="num">

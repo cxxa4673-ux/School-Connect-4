@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
   BadgeIndianRupee,
   Building2,
@@ -52,7 +53,16 @@ export const PlanEntitlementBanner: React.FC = () => {
   const [expandedPlans, setExpandedPlans] = useState(false);
   const [showByokBox, setShowByokBox] = useState(false);
   const [byokDraft, setByokDraft] = useState('');
-  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  /**
+   * Sharing a personal API key with the pool is OPT-IN.
+   *
+   * It used to default to on, so pasting your own key (which the panel promises
+   * will answer "up to 200 a day") quietly donated it to a global pool where
+   * every other user spends it. The pool counter is not Google's quota, so
+   * someone else's usage silently ate the allowance the user was promised — for
+   * a credential they may be paying for.
+   */
+  const [byokShareCommunity, setByokShareCommunity] = useState(false);
   /** Live-check feedback under the key box; `saving` disables double clicks. */
   const [byokNotice, setByokNotice] = useState<{ ok: boolean; text: string; detail?: string; retryable?: boolean } | null>(null);
   const [byokSaving, setByokSaving] = useState(false);
@@ -241,8 +251,19 @@ export const PlanEntitlementBanner: React.FC = () => {
       // Direct UPI: create a server-side order, show the QR, and let the
       // webhook (or the platform owner) confirm it. Nothing unlocks on tap.
       setPaying(true);
-      const intent = await createUpiPlanIntent({ planId: opts.planId, kind: opts.kind });
-      setPaying(false);
+      let intent: Awaited<ReturnType<typeof createUpiPlanIntent>>;
+      try {
+        intent = await createUpiPlanIntent({ planId: opts.planId, kind: opts.kind });
+      } catch (err) {
+        // A throw left the "Unlock for ₹X" button disabled with no word at all.
+        showFlash(
+          false,
+          `UPI payment shuru nahi ho paya: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karke dobara try karein.')}`,
+        );
+        return;
+      } finally {
+        setPaying(false);
+      }
       if (intent.offline) {
         opts.offlineRun();
         showFlash(true, opts.offlineSuccess);
@@ -278,7 +299,9 @@ export const PlanEntitlementBanner: React.FC = () => {
     }
 
     setPaying(true);
-    const result = await purchasePlanOnline({
+    let result: Awaited<ReturnType<typeof purchasePlanOnline>>;
+    try {
+      result = await purchasePlanOnline({
       planId: opts.planId,
       kind: opts.kind,
       title: opts.title,
@@ -294,8 +317,23 @@ export const PlanEntitlementBanner: React.FC = () => {
           amountInr,
         });
       },
-    });
-    setPaying(false);
+      });
+    } catch (err) {
+      /**
+       * This one is about money. A throw can happen after the gateway took the
+       * payment, so the message must not say "failed" — it says the outcome is
+       * unknown, that a captured payment unlocks the pass by itself, and to check
+       * "Mera pass" before paying again.
+       */
+      showFlash(
+        false,
+        `Payment ka jawab nahi mila (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). Paise kat gaye hain to pass kuch minute me apne aap unlock ho jayega — "Mera pass" section check karein, dobara pay karne se pehle.`,
+      );
+      setTick((t) => t + 1);
+      return;
+    } finally {
+      setPaying(false);
+    }
     if (result.ok) {
       showFlash(true, `Payment received. ${opts.title} is now active on this account.`);
       setExpandedPlans(false);
@@ -312,9 +350,12 @@ export const PlanEntitlementBanner: React.FC = () => {
     showFlash(false, result.error || 'Payment was not completed, so nothing was unlocked.');
   };
 
+  /** Guards the dismiss timer: a second message must not be blanked by the first's tick. */
+  const flashTimer = useRef<number | null>(null);
   const showFlash = (ok: boolean, text: string) => {
     setFeedback({ ok, text });
-    window.setTimeout(() => setFeedback(null), 5000);
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFeedback(null), 5000) as unknown as number;
   };
 
   const role = currentUser?.role || 'student';

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Plus, Trash2, BookOpen, Layers, Sparkles, CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { displayError } from '../../lib/userFacingError';
 
 /**
  * Admin manager for Exams & Classes.
@@ -86,6 +87,8 @@ export const ExamClassManager: React.FC = () => {
       setExamInput('');
       setJustAdded({ kind: 'exam', value });
       flash(true, result.message || `Exam "${value}" added.`);
+    } catch (err) {
+      flash(false, displayError(String((err as Error)?.message || err), 'Exam save nahi hua. Dobara try karein.'));
     } finally {
       setBusy(false);
     }
@@ -104,6 +107,8 @@ export const ExamClassManager: React.FC = () => {
       setClassInput('');
       setJustAdded({ kind: 'class', value });
       flash(true, result.message || `Class "${value}" added.`);
+    } catch (err) {
+      flash(false, displayError(String((err as Error)?.message || err), 'Class save nahi hui. Dobara try karein.'));
     } finally {
       setBusy(false);
     }
@@ -118,6 +123,8 @@ export const ExamClassManager: React.FC = () => {
       const result =
         target.kind === 'exam' ? await removeExam(target.value) : await removeClass(target.value);
       flash(result.ok, result.message || 'Kuch nahi hua — dobara try karein.');
+    } catch (err) {
+      flash(false, displayError(String((err as Error)?.message || err), 'Remove nahi hua. Dobara try karein.'));
     } finally {
       setBusy(false);
     }

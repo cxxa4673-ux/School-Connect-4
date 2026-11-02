@@ -204,7 +204,14 @@ const TeacherPerformance: React.FC<TeacherPerformanceProps> = ({
   const classAverage = mean(averages);
   const classMedian = median(averages);
   const atOrAbove = rows.filter((row) => row.avg >= target).length;
-  const submittedPairs = rows.reduce((sum, row) => sum + row.recorded, 0);
+  // One entry per (student, paper), not per attempt. Counting attempts filled
+  // two cells for a student who re-sat the same paper, so the class total
+  // under-reported the papers nobody sat (and could claim nothing was missing
+  // while a whole paper was untouched).
+  const submittedPairs = Array.from(byStudent.values()).reduce(
+    (sum, list) => sum + new Set(list.map((attempt) => attempt.testId)).size,
+    0,
+  );
   const missingWork = Math.max(0, roster.length * assessedTests.length - submittedPairs);
 
   const histogram = React.useMemo(

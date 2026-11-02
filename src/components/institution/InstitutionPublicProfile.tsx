@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -76,6 +76,8 @@ const InstitutionPublicProfile: React.FC = () => {
     Object.fromEntries((institution.batches || []).map((b) => [b.id, b.totalSeats ? String(b.totalSeats) : ''])),
   );
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  /** Dismiss timer for `msg` — re-armed, never stacked. */
+  const msgTimer = useRef<number | null>(null);
 
   // Re-seed when the underlying record changes identity (account switch).
   useEffect(() => {
@@ -135,7 +137,10 @@ const InstitutionPublicProfile: React.FC = () => {
       ...overrides,
     });
     if (note) setMsg({ ok: true, text: note });
-    setTimeout(() => setMsg(null), 4000);
+    // One timer: a second save must not have its confirmation blanked by the
+    // first save's tick landing 4s later.
+    if (msgTimer.current !== null) window.clearTimeout(msgTimer.current);
+    msgTimer.current = window.setTimeout(() => setMsg(null), 4000) as unknown as number;
     return true;
   };
 
@@ -159,7 +164,8 @@ const InstitutionPublicProfile: React.FC = () => {
   const submitForReview = () => {
     if (missing.length) {
       setMsg({ ok: false, text: `Pehle ye bharo: ${missing.join(', ')}` });
-      setTimeout(() => setMsg(null), 5000);
+      if (msgTimer.current !== null) window.clearTimeout(msgTimer.current);
+      msgTimer.current = window.setTimeout(() => setMsg(null), 5000) as unknown as number;
       return;
     }
     save(

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { clickableProps } from '../../lib/a11yClickable';
 import { Search, WalletCards } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { hasCampusCap } from '../../lib/designations';
@@ -145,14 +146,19 @@ const InstitutionPayments: React.FC<{ onOpenStudent: (studentId: string) => void
                   {paged.visible.map((row) => (
                     <tr key={row.studentId}>
                       <th scope="row">
-                        <a
-                          href="#"
+                        {/* A span with real button semantics, not `href="#"`:
+                            a placeholder link is announced as a link by screen
+                            readers, opens a new tab on middle click, and reads
+                            as a dead link to the link sweep. The shared
+                            `clickableProps` gives it role/tabIndex/Enter+Space
+                            without leaving the closed button vocabulary. */}
+                        <span
                           className="fee-student-link"
-                          onClick={(e) => { e.preventDefault(); onOpenStudent(row.studentId); }}
+                          {...clickableProps(() => onOpenStudent(row.studentId), `Open ${row.studentName}`)}
                         >
                           <span>{row.studentName}</span>
                           <small>{row.studentId}</small>
-                        </a>
+                        </span>
                       </th>
                       <td>
                         <span>{row.classLevel || '—'}</span>{row.batchName ? ` · ${row.batchName}` : ''}

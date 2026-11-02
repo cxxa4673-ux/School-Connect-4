@@ -2,6 +2,7 @@ import React, { useMemo, useRef, useState } from 'react';
 import { AlertTriangle, BookOpen, CheckCircle2, Download, FileSpreadsheet, FileText, Link2, Loader2, Upload, Layers } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { getStorageMode } from '../../lib/config';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { uploadBookFile } from '../../services/uploadService';
 import { saveItemContent, usesPrivateContent } from '../../services/storeService';
 import {
@@ -176,8 +177,20 @@ export const BulkContentUpload: React.FC = () => {
   const publishSyllabus = async () => {
     if (!sylPreview || !sylPreview.chapters.length || sylPublishing) return;
     setSylPublishing(true);
-    const res = await importSyllabusBatch(sylPreview.chapters);
-    setSylPublishing(false);
+    let res: Awaited<ReturnType<typeof importSyllabusBatch>>;
+    try {
+      res = await importSyllabusBatch(sylPreview.chapters);
+    } catch (err) {
+      // A throw left the Publish button stuck on its spinner and the parsed
+      // chapters unaccounted for: nobody knew whether the upload reached the
+      // database.
+      setSylError(
+        userFacingMessage(String((err as Error)?.message || err), 'Publish ka jawab nahi mila — connection check karke syllabus dobara dekhein.'),
+      );
+      return;
+    } finally {
+      setSylPublishing(false);
+    }
     if (!res.ok) {
       setSylError(res.message);
       return;
@@ -279,8 +292,17 @@ export const BulkContentUpload: React.FC = () => {
     setMatError(null);
     if (!file) return;
     setMatUploading(true);
-    const res = await uploadBookFile(file);
-    setMatUploading(false);
+    let res: Awaited<ReturnType<typeof uploadBookFile>>;
+    try {
+      res = await uploadBookFile(file);
+    } catch {
+      // A throw skipped `setMatUploading(false)`, so the PDF picker showed
+      // "uploading" for the rest of the session and publish stayed blocked.
+      setMatError('PDF upload nahi hua — chhoti file chuno ya link paste kar do.');
+      return;
+    } finally {
+      setMatUploading(false);
+    }
     if (!res.ok || !res.url) {
       setMatError(res.error || 'PDF upload nahi hua — chhoti file chuno ya link paste kar do.');
       return;
@@ -300,7 +322,7 @@ export const BulkContentUpload: React.FC = () => {
     return { effectiveAudience, schoolScopeId };
   };
 
-  const publishPdfMaterial = () => {
+  const publishPdfMaterial = async () => {
     if (!matPdfUrl) return;
     const title = matTitle.trim();
     if (!title) {
@@ -333,8 +355,31 @@ export const BulkContentUpload: React.FC = () => {
       // bhi khul jata) — private content table me save hota hai.
       url: privateContent ? undefined : matPdfUrl,
     };
+    /**
+     * School-scoped material keeps its link OUT of the listing row and in the
+     * private content table, so that write IS the file. It used to be
+     * fire-and-forget: the listing appeared, the panel said it was live, and if
+     * the save failed every student opened a resource with no file behind it.
+     */
+    if (privateContent) {
+      let saved: Awaited<ReturnType<typeof saveItemContent>> = false;
+      try {
+        saved = await saveItemContent(id, matPdfUrl);
+      } catch (err) {
+        // Same promise as below, but the call threw instead of returning false.
+        setMatError(
+          `The file link could not be saved, so this was not published (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). Nothing is live yet — retry the upload.`,
+        );
+        return;
+      }
+      if (!saved) {
+        setMatError(
+          'The file link could not be saved, so this was not published. Nothing is live yet — retry the upload.',
+        );
+        return;
+      }
+    }
     addMarketplaceItem(item);
-    if (privateContent) void saveItemContent(id, matPdfUrl);
     setMatPublished(`“${title}” (PDF) is live in the Study Hub / Resource Library (${matClass}).`);
     setMatPdfUrl('');
     setMatPdfName('');
@@ -634,7 +679,7 @@ export const BulkContentUpload: React.FC = () => {
                 {matPdfName ? `PDF ready: ${matPdfName}` : 'Link ready — is material ke saath publish hoga.'}
               </div>
               <div className="flex items-center gap-2 pt-1">
-                <Button variant="ghost" type="button" onClick={publishPdfMaterial} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                <Button variant="ghost" type="button" onClick={() => void publishPdfMaterial()} className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
                   <CheckCircle2 className="w-3.5 h-3.5" /> Publish to Study Hub
                 </Button>
                 <Button variant="ghost" type="button" onClick={() => { setMatPdfUrl(''); setMatPdfName(''); if (matPdfRef.current) matPdfRef.current.value = ''; }} className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold">

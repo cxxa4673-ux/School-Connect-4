@@ -6,6 +6,7 @@ import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
 import { uploadBookFile, uploadChatFile } from '../../services/uploadService';
+import { displayError } from '../../lib/userFacingError';
 import { StorageAllowance } from './StorageAllowance';
 import {
   contentUrlFor,
@@ -187,14 +188,21 @@ export const LibraryManage: React.FC<{
         setDraft((d) => ({ ...d, url: res.url as string }));
         setMsg({ kind: 'ok', text: `File upload ho gayi: ${file.name}` });
       } else {
-        setMsg({ kind: 'err', text: res.error || 'Upload fail ho gaya.' });
+        setMsg({ kind: 'err', text: displayError(res.error, 'Upload fail ho gaya.') });
       }
+    } catch (err) {
+      // Uploads throw on a dropped connection; without this the spinner stopped
+      // and the file silently did not appear in the list.
+      setMsg({
+        kind: 'err',
+        text: displayError(String((err as Error)?.message || err), 'Upload fail ho gaya. Internet check karke dobara try karein.'),
+      });
     } finally {
       setUploading(false);
     }
   };
 
-  const save = () => {
+  const save = async () => {
     const title = draft.title.trim();
     if (!title) {
       setMsg({ kind: 'err', text: 'Title zaruri hai.' });
@@ -259,16 +267,32 @@ export const LibraryManage: React.FC<{
       sellerId: currentUser.id,
     };
 
-    /** File URL ko sahi jagah bhejo (private table ya listing row). */
-    const persistFileUrl = async (itemId: string) => {
-      if (!privateContent) return;
-      if (fileUrl) await saveItemContent(itemId, fileUrl);
-      else await saveItemContent(itemId, '').catch(() => false);
+    /**
+     * File URL ko sahi jagah bhejo (private table ya listing row).
+     *
+     * Ye awaited hai: school-scoped content ka link private table me rehta hai,
+     * aur link row me nahi hota. Write fail hone par listing "published" dikhti
+     * thi par khulti nahi thi — isliye `false` laut kar caller ko batate hain.
+     */
+    const persistFileUrl = async (itemId: string): Promise<boolean> => {
+      if (!privateContent) return true;
+      try {
+        await saveItemContent(itemId, fileUrl || '');
+        return true;
+      } catch {
+        return false;
+      }
     };
 
     if (draft.id) {
       updateMarketplaceItem(draft.id, payload);
-      void persistFileUrl(draft.id);
+      if (!(await persistFileUrl(draft.id))) {
+        setMsg({
+          kind: 'err',
+          text: `"${title}" ki detail save ho gayi, par file link save nahi hua — students ise khol nahi payenge. Network check karke dobara save karein.`,
+        });
+        return;
+      }
       setMsg({ kind: 'ok', text: `"${title}" update ho gaya — poore app me dikhega.` });
     } else {
       const newId = `lib_${Date.now()}`;
@@ -282,7 +306,19 @@ export const LibraryManage: React.FC<{
         createdAt: new Date().toISOString(),
         ...payload,
       } as ResourceItem);
-      void persistFileUrl(newId);
+      if (!(await persistFileUrl(newId))) {
+        /**
+         * Link ke bina listing dead hai — use wapas hata do, warna library me ek
+         * aisa item reh jayega jise koi khol nahi sakta, aur teacher ko lagega
+         * sab publish ho gaya.
+         */
+        removeMarketplaceItem(newId);
+        setMsg({
+          kind: 'err',
+          text: `"${title}" publish nahi hua — file link save nahi hua. Dobara try karein.`,
+        });
+        return;
+      }
       setMsg({
         kind: 'ok',
         text: draft.publishToStore
@@ -302,8 +338,13 @@ export const LibraryManage: React.FC<{
     // warna edit karte waqt link khaali dikhta aur save par ud jata.
     if (!item.url) {
       void (async () => {
-        const live = await contentUrlFor(item);
-        if (live) setDraft((d) => (d.id === item.id ? { ...d, url: live } : d));
+        try {
+          const live = await contentUrlFor(item);
+          if (live) setDraft((d) => (d.id === item.id ? { ...d, url: live } : d));
+        } catch {
+          // The editor simply keeps the empty link field rather than raising an
+          // unhandled rejection from a click handler.
+        }
       })();
     }
 

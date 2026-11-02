@@ -19,6 +19,7 @@ import {
   computeSellerStats,
   entitledItemIds,
   ownsItem,
+  payoutPosition,
   payoutSummary,
   ratingForItem,
   sellerOrders,
@@ -80,6 +81,10 @@ describe('paisa ka hisaab (float ki galti na ho)', () => {
     expect(parsePriceToPaise('₹299')).toBe(29900);
     expect(parsePriceToPaise('299')).toBe(29900);
     expect(parsePriceToPaise('Rs 1,499')).toBe(149900);
+    // A range is "starting at": the first figure is the price. Gluing the two
+    // halves together used to turn this into a ₹2,99,499 order.
+    expect(parsePriceToPaise('₹299 – ₹499')).toBe(29900);
+    expect(parsePriceToPaise('₹1,499 - ₹1,999')).toBe(149900);
     expect(parsePriceToPaise('Free')).toBe(0);
     expect(parsePriceToPaise('')).toBe(0);
     expect(parsePriceToPaise(null)).toBe(0);
@@ -215,6 +220,37 @@ describe('seller panel — bikri aur earning', () => {
       { id: 'book-2', sellerId: 'tea-2' },
     ];
     expect(sellerItems(items, 'tea-1').map((i) => i.id)).toEqual(['book-1']);
+  });
+
+  it('refund ke baad ka debt chhupta nahi (payout ho chuka, kamai gir gayi)', () => {
+    // Seller ko 25415 diya ja chuka, phir wahi order refund ho gaya. Earned = 0.
+    // `availableForPayout` ka purana max(0, …) ye farq chup kar jata tha.
+    const refunded = [order({ id: 'o1', status: 'refunded', sellerEarningPaise: 25415 })];
+    const paidOut = [{ ...buildPayout('tea-1', 25415, '2026-09-01', '2026-09-15', 'now'), status: 'paid' as const }];
+    const standing = payoutPosition(refunded, paidOut, 'tea-1');
+    expect(standing.earnedPaise).toBe(0);
+    expect(standing.claimedPaise).toBe(25415);
+    expect(standing.availablePaise).toBe(0);
+    expect(standing.debtPaise).toBe(25415);
+  });
+
+  it('pending payout dobara claim nahi hota, aur debt sirf zyada dene par banta hai', () => {
+    const paid = [order({ id: 'o1', sellerEarningPaise: 10000 })];
+    const pending = [buildPayout('tea-1', 6000, '2026-09-01', '2026-09-15', 'now')];
+    const standing = payoutPosition(paid, pending, 'tea-1');
+    expect(standing.claimedPaise).toBe(6000);
+    expect(standing.availablePaise).toBe(4000);
+    expect(standing.debtPaise).toBe(0);
+  });
+
+  it('dusre seller ka payout mere hisaab me nahi aata', () => {
+    const paid = [order({ id: 'o1', sellerEarningPaise: 10000 })];
+    const other = [buildPayout('tea-2', 9000, '2026-09-01', '2026-09-15', 'now')];
+    expect(payoutPosition(paid, other, 'tea-1')).toMatchObject({
+      claimedPaise: 0,
+      availablePaise: 10000,
+      debtPaise: 0,
+    });
   });
 
   it('payout summary', () => {

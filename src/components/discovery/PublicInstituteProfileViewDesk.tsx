@@ -10,6 +10,9 @@
  * unlisted institute 404s here, which is the point.
  */
 import React from 'react';
+import { formatAppDate } from '../../lib/appDate';
+import { useEscapeClose } from '../../lib/useEscapeClose';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
   MapPin, Phone, ShieldCheck, GraduationCap, CalendarDays,
   ArrowLeft, Share2, Hand, Star, MessageCircle, CheckCircle2, Clock3, XCircle,
@@ -36,6 +39,11 @@ export const PublicInstituteProfileView: React.FC = () => {
   const [joinOpen, setJoinOpen] = React.useState(false);
   const [joinMsg, setJoinMsg] = React.useState('');
   const [joinState, setJoinState] = React.useState<{ kind: 'idle' | 'busy' | 'done' | 'error'; msg?: string }>({ kind: 'idle' });
+  // Escape closes the sheet — a keyboard user who opened it had no way out but
+  // hunting the Cancel button. Not while the request is in flight.
+  useEscapeClose(joinOpen, () => {
+    if (joinState.kind !== 'busy') setJoinOpen(false);
+  });
 
   // Review form state
   const [myRating, setMyRating] = React.useState(0);
@@ -77,14 +85,19 @@ export const PublicInstituteProfileView: React.FC = () => {
       setLoading(false);
       return;
     }
-    const res = await fetchPublicInstitutionDetail(id);
-    if (res.ok && res.data) {
-      setInst(res.data.institution);
-      setReviews(res.data.reviews);
-    } else {
-      setError(res.message || 'Profile load nahi hui.');
+    try {
+      const res = await fetchPublicInstitutionDetail(id);
+      if (res.ok && res.data) {
+        setInst(res.data.institution);
+        setReviews(res.data.reviews);
+      } else {
+        setError(res.message || 'Profile load nahi hui.');
+      }
+    } catch {
+      setError('Profile load nahi hui — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, []);
 
   React.useEffect(() => {
@@ -102,7 +115,20 @@ export const PublicInstituteProfileView: React.FC = () => {
   const submitJoin = async () => {
     if (!inst) return;
     setJoinState({ kind: 'busy' });
-    const res = await sendJoinRequest(inst.id, joinMsg.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    let res: Awaited<ReturnType<typeof sendJoinRequest>>;
+    try {
+      res = await sendJoinRequest(inst.id, joinMsg.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    } catch (err) {
+      /**
+       * A throw left the sheet stuck on "Bhej rahe hain…" for good (and, with the
+       * Escape guard keyed on `busy`, trapped the person in it).
+       */
+      setJoinState({
+        kind: 'error',
+        msg: userFacingMessage(String((err as Error)?.message || err), 'Request nahi bhej paye — connection check karke dobara try karein.'),
+      });
+      return;
+    }
     if (res.ok) {
       setJoinState({ kind: 'done', msg: res.message || 'Request bhej di gayi — institute approve karega to aap enrol ho jaoge.' });
       setJoinOpen(false);
@@ -117,7 +143,16 @@ export const PublicInstituteProfileView: React.FC = () => {
       return;
     }
     setReviewState({ kind: 'busy' });
-    const res = await postInstitutionReview(inst.id, myRating, myText.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    let res: Awaited<ReturnType<typeof postInstitutionReview>>;
+    try {
+      res = await postInstitutionReview(inst.id, myRating, myText.trim(), { id: currentUser.id, email: currentUser.email, role: currentUser.role });
+    } catch (err) {
+      setReviewState({
+        kind: 'error',
+        msg: userFacingMessage(String((err as Error)?.message || err), 'Review save nahi hua — connection check karke dobara try karein.'),
+      });
+      return;
+    }
     if (res.ok) {
       setReviewState({ kind: 'done', msg: 'Review save ho gaya. Shukriya!' });
       setMyText('');
@@ -547,7 +582,7 @@ export const PublicInstituteProfileView: React.FC = () => {
                       </p>
                       <p className="gb-note mb-0">
                         {r.authorClass || ''}{' '}
-                        {r.createdAt ? `· ${new Date(r.createdAt).toLocaleDateString('en-IN')}` : ''}
+                        {r.createdAt ? `· ${formatAppDate(r.createdAt)}` : ''}
                       </p>
                     </div>
                     <span className="ml-auto text-xs" style={{ color: 'var(--warn-ink)' }}>
@@ -578,9 +613,10 @@ export const PublicInstituteProfileView: React.FC = () => {
           className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-black/60 p-4"
           role="dialog"
           aria-modal="true"
+          aria-labelledby="join-request-title"
         >
           <div className="card-desk w-full max-w-md">
-            <h2 className="card-title">Join request — {inst.name}</h2>
+            <h2 className="card-title" id="join-request-title">Join request — {inst.name}</h2>
             <p className="gb-note">
               Aapki profile ({currentUser.schoolConnectId}) institute admin ko dikhegi. Approve hone
               par aap automatic enrol ho jaoge — koi ID type karne ki zaroorat nahi.

@@ -100,6 +100,8 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
 }) => {
   const [batchId, setBatchId] = React.useState('');
   const [msg, setMsg] = React.useState<string | null>(null);
+  /** Single dismiss timer for `msg`. */
+  const msgTimer = React.useRef<number | null>(null);
   const [query, setQuery] = React.useState('');
   const [show, setShow] = React.useState<'all' | 'missing' | 'low'>('all');
   const [display, setDisplay] = React.useState<'marks' | 'pct'>('pct');
@@ -140,7 +142,13 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     rosterAttempts.forEach((list, studentId) => {
       for (const attempt of list) {
         const bucket = byTest.get(attempt.testId) || new Map<string, TestAttempt>();
-        if (!bucket.has(studentId)) bucket.set(studentId, attempt);
+        // Re-attempts: keep the LATEST paper, not the first one seen. The
+        // column header already prints the newest `completedAt`, so keeping the
+        // first attempt showed a student's old score under the new date (and
+        // dragged the row/class average with it).
+        const prev = bucket.get(studentId);
+        const stamp = String(attempt.completedAt || '');
+        if (!prev || stamp >= String(prev.completedAt || '')) bucket.set(studentId, attempt);
         byTest.set(attempt.testId, bucket);
       }
     });
@@ -289,9 +297,12 @@ const TeacherGradebook: React.FC<TeacherGradebookProps> = ({
     document.body.appendChild(link);
     link.click();
     link.remove();
-    URL.revokeObjectURL(url);
+    // Not synchronously: Safari starts reading the blob after the click
+    // handler returns, so an immediate revoke can produce an empty file.
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     setMsg(`Exported ${roster.length} student${roster.length === 1 ? '' : 's'} to CSV.`);
-    window.setTimeout(() => setMsg(null), 3500);
+    if (msgTimer.current) window.clearTimeout(msgTimer.current);
+    msgTimer.current = window.setTimeout(() => setMsg(null), 3500) as unknown as number;
   };
 
   if (batches.length === 0) {

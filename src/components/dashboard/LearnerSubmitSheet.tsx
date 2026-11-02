@@ -54,51 +54,65 @@ export const LearnerSubmitSheet: React.FC<{
     }
     setBusy(true);
     setError('');
-    let filePath = item.submission?.filePath || '';
-    let fileName = item.submission?.fileName || '';
-    let fileSize = item.submission?.fileSize || 0;
+    try {
+      let filePath = item.submission?.filePath || '';
+      let fileName = item.submission?.fileName || '';
+      let fileSize = item.submission?.fileSize || 0;
 
-    if (file) {
-      setProgress(0);
-      const uploaded = await uploadDirectFile(file, {
-        scope: 'material',
-        onProgress: (loaded, total) => {
-          setProgress(total ? Math.round((loaded / total) * 100) : 0);
-        },
-      });
-      if (!uploaded.ok || !uploaded.path) {
-        setProgress(null);
-        setBusy(false);
-        setError(uploaded.error || 'File upload nahi hui. Dobara try karo.');
+      if (file) {
+        setProgress(0);
+        const uploaded = await uploadDirectFile(file, {
+          scope: 'material',
+          onProgress: (loaded, total) => {
+            setProgress(total ? Math.round((loaded / total) * 100) : 0);
+          },
+        });
+        if (!uploaded.ok || !uploaded.path) {
+          setProgress(null);
+          setError(uploaded.error || 'File upload nahi hui. Dobara try karo.');
+          return;
+        }
+        filePath = uploaded.path;
+        fileName = file.name;
+        fileSize = file.size;
+      }
+
+      const result = await submitAssignmentWork(
+        assignment.id,
+        { note: note.trim(), filePath, fileName, fileSize },
+        currentUser as unknown as Record<string, unknown>,
+      );
+      if (!result.ok) {
+        setError(result.message || 'Submission save nahi hui. Dobara try karo.');
         return;
       }
-      filePath = uploaded.path;
-      fileName = file.name;
-      fileSize = file.size;
+      onDone('saved');
+    } catch {
+      // A throw in the upload/save chain used to leave the sheet busy forever
+      // with the progress bar frozen — and no message at all.
+      setError('Submission save nahi hui. Dobara try karo.');
+    } finally {
+      setProgress(null);
+      setBusy(false);
     }
-
-    const result = await submitAssignmentWork(
-      assignment.id,
-      { note: note.trim(), filePath, fileName, fileSize },
-      currentUser as unknown as Record<string, unknown>,
-    );
-    setBusy(false);
-    setProgress(null);
-    if (!result.ok) {
-      setError(result.message || 'Submission save nahi hui. Dobara try karo.');
-      return;
-    }
-    onDone('saved');
   };
 
   const withdraw = async () => {
     setBusy(true);
     setError('');
-    const result = await withdrawSubmission(
-      assignment.id,
-      currentUser as unknown as Record<string, unknown>,
-    );
-    setBusy(false);
+    let result: Awaited<ReturnType<typeof withdrawSubmission>>;
+    try {
+      result = await withdrawSubmission(
+        assignment.id,
+        currentUser as unknown as Record<string, unknown>,
+      );
+    } catch {
+      setConfirmWithdraw(false);
+      setError('Submission nahi hati. Dobara try karo.');
+      return;
+    } finally {
+      setBusy(false);
+    }
     if (!result.ok) {
       setConfirmWithdraw(false);
       setError(result.message || 'Submission nahi hati. Dobara try karo.');

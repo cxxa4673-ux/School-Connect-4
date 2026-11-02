@@ -1,5 +1,6 @@
 
 import { useStudy } from '../../context/StudyContext';
+import { formatAppDate } from '../../lib/appDate';
 import { useApp } from '../../context/AppContext';
 import { isDue } from '../../lib/studyKit';
 import { Button } from '../ui/Button';
@@ -24,7 +25,7 @@ export function RevisionSchedule() {
       {scheduled.length ? scheduled.map(({ card, due }) => (
         <div key={card.id} className="p-2.5 rounded-xl bg-slate-800/70">
           <span className={`text-xs font-semibold block ${due ? 'text-amber-400' : 'text-slate-400'}`}>
-            {due ? 'Due for review' : 'Next review'} · <time dateTime={card.dueAt!}>{new Date(card.dueAt!).toLocaleDateString()}</time>
+            {due ? 'Due for review' : 'Next review'} · <time dateTime={card.dueAt!}>{formatAppDate(card.dueAt)}</time>
           </span>
           <p className="text-slate-200 mt-1 break-words line-clamp-2">{card.front}</p>
         </div>

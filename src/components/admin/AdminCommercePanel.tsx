@@ -204,12 +204,28 @@ export const AdminCommercePanel: React.FC = () => {
     setRefundBusy(true);
     setError('');
     setNotice('');
-    const result = await requestPlatformRefund({
-      orderId: order.id,
-      reason: refundReason.trim(),
-      offlineRefundConfirmed,
-    }, profile);
-    setRefundBusy(false);
+    let result: Awaited<ReturnType<typeof requestPlatformRefund>>;
+    try {
+      result = await requestPlatformRefund({
+        orderId: order.id,
+        reason: refundReason.trim(),
+        offlineRefundConfirmed,
+      }, profile);
+    } catch (err) {
+      /**
+       * A thrown refund call is the worst case to swallow twice over: the
+       * button re-enables as if nothing happened, and the money may or may not
+       * have moved. Say it needs verification, not "try again".
+       */
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Refund request could not be sent — the outcome is unknown. Check the provider record before retrying.',
+      );
+      return;
+    } finally {
+      setRefundBusy(false);
+    }
     if (!result.ok || !result.data) {
       if (result.code === 'REFUND_OUTCOME_UNKNOWN' || result.code === 'REFUND_STATUS_PENDING') {
         setRefundOrderId('');
@@ -242,14 +258,25 @@ export const AdminCommercePanel: React.FC = () => {
     setReconcileBusy(true);
     setError('');
     setNotice('');
-    const result = await reconcilePlatformRefund({
-      orderId: order.id,
-      providerOutcome: reconcileOutcome,
-      externalReference: reconcileReference.trim(),
-      reason: reconcileReason.trim(),
-      confirmProviderChecked: reconcileProviderChecked,
-    }, profile);
-    setReconcileBusy(false);
+    let result: Awaited<ReturnType<typeof reconcilePlatformRefund>>;
+    try {
+      result = await reconcilePlatformRefund({
+        orderId: order.id,
+        providerOutcome: reconcileOutcome,
+        externalReference: reconcileReference.trim(),
+        reason: reconcileReason.trim(),
+        confirmProviderChecked: reconcileProviderChecked,
+      }, profile);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Refund reconciliation could not be saved — refresh the order before retrying.',
+      );
+      return;
+    } finally {
+      setReconcileBusy(false);
+    }
     if (!result.ok || !result.data) {
       setError(result.message || 'Refund reconciliation was not saved. Refresh the order before retrying.');
       return;
@@ -272,8 +299,22 @@ export const AdminCommercePanel: React.FC = () => {
     setSupportBusy(true);
     setError('');
     setNotice('');
-    const result = await resolvePlatformSupport({ orderId: order.id, resolution: supportResolution.trim() }, profile);
-    setSupportBusy(false);
+    let result: Awaited<ReturnType<typeof resolvePlatformSupport>>;
+    try {
+      result = await resolvePlatformSupport({ orderId: order.id, resolution: supportResolution.trim() }, profile);
+    } catch (err) {
+      // A thrown request used to leave `supportBusy` true for good: every
+      // "Reply & resolve" button in the panel stayed disabled for the session,
+      // with no message.
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Complaint resolution could not be saved — check the connection and try again.',
+      );
+      return;
+    } finally {
+      setSupportBusy(false);
+    }
     if (!result.ok || !result.data) {
       setError(result.message || 'Complaint resolution was not saved.');
       return;
@@ -292,12 +333,24 @@ export const AdminCommercePanel: React.FC = () => {
     setSettlementBusy(true);
     setError('');
     setNotice('');
-    const result = await settlePlatformPayout({
-      payoutId: payout.id,
-      settlementReference: settlementReference.trim(),
-      confirmExternalTransfer: settlementConfirmed,
-    }, profile);
-    setSettlementBusy(false);
+    let result: Awaited<ReturnType<typeof settlePlatformPayout>>;
+    try {
+      result = await settlePlatformPayout({
+        payoutId: payout.id,
+        settlementReference: settlementReference.trim(),
+        confirmExternalTransfer: settlementConfirmed,
+      }, profile);
+    } catch (err) {
+      // Same trap as the support form: a throw froze the form open-but-dead.
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Payout settlement could not be recorded — check the connection and try again.',
+      );
+      return;
+    } finally {
+      setSettlementBusy(false);
+    }
     if (!result.ok || !result.data) {
       setError(result.message || 'Payout settlement was not recorded.');
       return;

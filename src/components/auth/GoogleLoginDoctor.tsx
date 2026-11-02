@@ -6,6 +6,7 @@
  * file ko exempt karta hai — marker hataya to test fail hoga.
  */
 import React, { useCallback, useEffect, useState } from 'react';
+import { formatAppDateTime } from '../../lib/appDate';
 import {
   AlertTriangle,
   CheckCircle2,
@@ -26,6 +27,7 @@ import { isBackendMissing } from '../../lib/config';
 import type { GoogleRouteCheck } from '../../lib/googleCheckTypes';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /**
  * "Login check" — the on-screen half of the server-side diagnostics
@@ -93,6 +95,7 @@ export const GoogleLoginDoctor: React.FC = () => {
   const [busy, setBusy] = useState(false);
   const [open, setOpen] = useState(false);
   const [copied, setCopied] = useState('');
+  const copiedTimer = React.useRef<number | null>(null);
   const [failed, setFailed] = useState(false);
 
   // Warm the route cache as soon as the auth screen is on screen:
@@ -159,8 +162,16 @@ export const GoogleLoginDoctor: React.FC = () => {
     if (!devPanel) return;
     setBusy(true);
     setFailed(false);
-    const fresh = await fetchAuthPanel({ refresh: true });
-    setBusy(false);
+    let fresh: Awaited<ReturnType<typeof fetchAuthPanel>>;
+    try {
+      fresh = await fetchAuthPanel({ refresh: true });
+    } catch {
+      // A throw used to skip setBusy(false) and leave the Check button stuck on
+      // "Checking…" with no report, which is indistinguishable from a hung probe.
+      fresh = null;
+    } finally {
+      setBusy(false);
+    }
     if (fresh) {
       setPanel(fresh);
       setOpen(true);
@@ -174,7 +185,7 @@ export const GoogleLoginDoctor: React.FC = () => {
     try {
       await navigator.clipboard.writeText(text);
       setCopied(text);
-      setTimeout(() => setCopied(''), 2000);
+      rearmTimer(copiedTimer, () => setCopied(''), 2000);
     } catch {
       /* clipboard blocked — the text is on screen and can be selected by hand */
     }
@@ -350,7 +361,7 @@ export const GoogleLoginDoctor: React.FC = () => {
 
               <p className="text-xs text-slate-500">
                 Raw verdict: <code className="font-mono">/api/auth/diagnostics</code>
-                {panel.checkedAt ? ` · checked ${new Date(panel.checkedAt).toLocaleTimeString()}` : ''}
+                {panel.checkedAt ? ` · checked ${formatAppDateTime(panel.checkedAt)}` : ''}
               </p>
             </>
           ) : (

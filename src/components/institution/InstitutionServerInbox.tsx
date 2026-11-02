@@ -1,4 +1,5 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { formatAppDate } from '../../lib/appDate';
 import { Check, Clock3, Inbox, RefreshCw, UserRound, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { fetchIncomingJoinRequests, respondJoinRequest } from '../../services/discoveryService';
@@ -26,18 +27,24 @@ const InstitutionServerInbox: React.FC = () => {
   const [error, setError] = useState('');
   const [busyId, setBusyId] = useState('');
   const [flash, setFlash] = useState<{ ok: boolean; text: string } | null>(null);
+  const flashTimer = useRef<number | null>(null);
 
   const load = useCallback(async () => {
     setLoading(true);
     setError('');
-    const res = await fetchIncomingJoinRequests({
-      id: currentUser.id,
-      email: currentUser.email,
-      role: currentUser.role,
-    });
-    if (res.ok && res.data) setRequests(res.data.requests);
-    else setError(res.message || 'Requests load nahi hui.');
-    setLoading(false);
+    try {
+      const res = await fetchIncomingJoinRequests({
+        id: currentUser.id,
+        email: currentUser.email,
+        role: currentUser.role,
+      });
+      if (res.ok && res.data) setRequests(res.data.requests);
+      else setError(res.message || 'Requests load nahi hui.');
+    } catch {
+      setError('Requests load nahi hui — server se connection nahi bana.');
+    } finally {
+      setLoading(false);
+    }
   }, [currentUser.id, currentUser.email, currentUser.role]);
 
   useEffect(() => {
@@ -63,7 +70,10 @@ const InstitutionServerInbox: React.FC = () => {
     } else {
       setFlash({ ok: false, text: res.message || 'Action fail hua.' });
     }
-    setTimeout(() => setFlash(null), 6000);
+    // Re-armed, not stacked: accepting two requests quickly used to have the
+    // first banner's timer clear the second banner almost immediately.
+    if (flashTimer.current !== null) window.clearTimeout(flashTimer.current);
+    flashTimer.current = window.setTimeout(() => setFlash(null), 6000) as unknown as number;
   };
 
   const pending = requests.filter((r) => r.status === 'pending');
@@ -83,7 +93,7 @@ const InstitutionServerInbox: React.FC = () => {
         </span>
         <span className="person-meta">
           {[request.standardClass, request.targetExam].filter(Boolean).join(' · ') || 'class/exam nahi bataya'}
-          {request.createdAt ? ` · ${new Date(request.createdAt).toLocaleDateString('en-IN')}` : ''}
+          {request.createdAt ? ` · ${formatAppDate(request.createdAt)}` : ''}
           {request.studentRole ? ` · ${request.studentRole}` : ''}
         </span>
         {request.message ? <span className="inst-request-note">&ldquo;{request.message}&rdquo;</span> : null}

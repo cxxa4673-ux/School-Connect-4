@@ -386,6 +386,61 @@ describe('teacher classroom API — assignments', () => {
     expect(database?.written[0].rows[0].marks).toBe(5);
   });
 
+  it('never invents a 0 for a paper marked graded with an empty box', async () => {
+    // The gradebook's status dropdown used to send marks: 0 the instant a teacher
+    // chose "Graded", so the student's card showed "0/5" before any number was
+    // typed. An absent mark must stay absent — the student view renders that as
+    // "Graded" rather than a fail.
+    const seeded = fakeDb({
+      profiles: [profile],
+      institution_profile: [institution],
+      teacher_assignments: [
+        { id: 'asg-1', teacher_id: 'teacher-1', batch_id: 'b1', criteria: [{ maxMarks: 5 }] },
+      ],
+    });
+    const { out, database } = await invoke('PUT', '/api/teacher/assignments/asg-1/marks', {
+      db: seeded,
+      params: { assignmentId: 'asg-1' },
+      body: { studentId: 'SC-1', status: 'graded', marks: null, feedback: '' },
+    });
+    expect(out.status).toBe(200);
+    expect(out.body.marks).toBeNull();
+    expect(database?.written[0].rows[0].marks).toBeNull();
+  });
+
+  it('does not cap a mark at 0 when the rubric has no criteria', async () => {
+    const seeded = fakeDb({
+      profiles: [profile],
+      institution_profile: [institution],
+      teacher_assignments: [{ id: 'asg-1', teacher_id: 'teacher-1', batch_id: 'b1', criteria: [] }],
+    });
+    const { out } = await invoke('PUT', '/api/teacher/assignments/asg-1/marks', {
+      db: seeded,
+      params: { assignmentId: 'asg-1' },
+      body: { studentId: 'SC-1', status: 'graded', marks: 7, feedback: '' },
+    });
+    expect(out.status).toBe(200);
+    expect(out.body.marks).toBe(7);
+    expect(out.body.rubricTotal).toBe(0);
+  });
+
+  it('refuses a non-numeric mark instead of storing 0', async () => {
+    const seeded = fakeDb({
+      profiles: [profile],
+      institution_profile: [institution],
+      teacher_assignments: [
+        { id: 'asg-1', teacher_id: 'teacher-1', batch_id: 'b1', criteria: [{ maxMarks: 5 }] },
+      ],
+    });
+    const { out } = await invoke('PUT', '/api/teacher/assignments/asg-1/marks', {
+      db: seeded,
+      params: { assignmentId: 'asg-1' },
+      body: { studentId: 'SC-1', status: 'graded', marks: 'eight', feedback: '' },
+    });
+    expect(out.status).toBe(400);
+    expect(out.body.code).toBe('BAD_MARKS');
+  });
+
   it('refuses a mark on somebody else’s assignment', async () => {
     const seeded = fakeDb({
       profiles: [profile],

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { formatAppDateTime } from '../../lib/appDate';
 import { useApp } from "../../context/AppContext";
 import { ownAttempts } from "../../lib/preparation";
 import { Panel, button, field, secondary } from "./PrepUI";
@@ -177,7 +178,7 @@ export function StructuredSeries() {
                   {test.scheduledAt && (
                     <p className="text-xs text-blue-300 mb-3">
                       Recommended date:{" "}
-                      {new Date(test.scheduledAt).toLocaleString()} (practice is
+                      {formatAppDateTime(test.scheduledAt)} (practice is
                       available anytime)
                     </p>
                   )}

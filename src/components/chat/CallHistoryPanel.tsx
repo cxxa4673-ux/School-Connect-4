@@ -45,11 +45,22 @@ export const CallHistoryPanel: React.FC<{
   onClose: () => void;
 }> = ({ channelId, channelTitle, onClose }) => {
   const [calls, setCalls] = useState<CallRecord[] | null>(null);
+  const [loadFailed, setLoadFailed] = useState(false);
 
   const load = useCallback(async () => {
     if (!channelId) return;
-    const rows = await fetchCallHistory(channelId);
-    setCalls(rows);
+    try {
+      const rows = await fetchCallHistory(channelId);
+      setCalls(rows);
+    } catch {
+      /**
+       * `calls` starts as `null`, and `null` renders the spinner. A thrown fetch
+       * therefore left the panel spinning forever with no way to tell that
+       * nothing was coming.
+       */
+      setLoadFailed(true);
+      setCalls([]);
+    }
   }, [channelId]);
 
   useEffect(() => {
@@ -90,9 +101,11 @@ export const CallHistoryPanel: React.FC<{
             </div>
           ) : calls.length === 0 ? (
             <p className="px-3 py-10 text-center text-sm text-slate-400">
-              {areCallsAvailable()
-                ? 'No calls yet in this conversation.'
-                : 'Call history needs a backend connection.'}
+              {loadFailed
+                ? 'Call history load nahi hui — connection check karke dobara kholiye.'
+                : areCallsAvailable()
+                  ? 'No calls yet in this conversation.'
+                  : 'Call history needs a backend connection.'}
             </p>
           ) : (
             <ul className="space-y-1">

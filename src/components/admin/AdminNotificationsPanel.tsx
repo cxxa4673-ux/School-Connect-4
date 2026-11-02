@@ -1,6 +1,6 @@
 import React from 'react';
 import { AlertCircle, BellRing, Check, ChevronRight, Clock3, EyeOff, GraduationCap, Link2, Megaphone, RefreshCw, Send, Users, UsersRound, UserRound, Building2 } from 'lucide-react';
-import { displayError } from '../../lib/userFacingError';
+import { displayError, userFacingMessage } from '../../lib/userFacingError';
 import {
   fetchAdminNotifications,
   publishPlatformNotification,
@@ -73,26 +73,44 @@ export const AdminNotificationsPanel: React.FC = () => {
     setLoading(true);
     setLoadError('');
     setHistoryMoreError('');
-    const result = await fetchAdminNotifications(profile, 0);
-    if (result.ok && result.data) {
-      setNotifications(result.data.notifications);
-      setHistoryOffset((Number.isFinite(result.data.offset) ? result.data.offset : 0) + result.data.notifications.length);
-      setHistoryHasMore(result.data.hasMore === true);
-      setHistoryTruncated(result.data.truncated === true);
-    } else {
-      setLoadError(displayError(result.message || '', 'Notification backend abhi ready nahi hai.'));
+    try {
+      const result = await fetchAdminNotifications(profile, 0);
+      if (result.ok && result.data) {
+        setNotifications(result.data.notifications);
+        setHistoryOffset((Number.isFinite(result.data.offset) ? result.data.offset : 0) + result.data.notifications.length);
+        setHistoryHasMore(result.data.hasMore === true);
+        setHistoryTruncated(result.data.truncated === true);
+      } else {
+        setLoadError(displayError(result.message || '', 'Notification backend abhi ready nahi hai.'));
+        setHistoryHasMore(false);
+        setHistoryTruncated(false);
+      }
+    } catch {
+      // Verified-or-nothing: a rejected call must say so, not spin.
+      setLoadError('Notification history load nahi hui — server ne jawab nahi diya.');
       setHistoryHasMore(false);
       setHistoryTruncated(false);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }, [profile]);
 
   const loadMore = async () => {
     if (!historyHasMore || loadingMore || loading) return;
     setLoadingMore(true);
     setHistoryMoreError('');
-    const result = await fetchAdminNotifications(profile, historyOffset);
-    setLoadingMore(false);
+    let result: Awaited<ReturnType<typeof fetchAdminNotifications>>;
+    try {
+      result = await fetchAdminNotifications(profile, historyOffset);
+    } catch (err) {
+      // A throw left `loadingMore` true, so "Load older" stayed disabled.
+      setHistoryMoreError(
+        userFacingMessage(String((err as Error)?.message || err), 'Older notice history could not be loaded.'),
+      );
+      return;
+    } finally {
+      setLoadingMore(false);
+    }
     if (!result.ok || !result.data) {
       setHistoryMoreError(result.message || 'Older notice history could not be loaded.');
       return;
@@ -115,14 +133,28 @@ export const AdminNotificationsPanel: React.FC = () => {
     setSending(true);
     setResultMessage('');
     setConfirming(false);
-    const result = await publishPlatformNotification({
-      title: title.trim(),
-      body: body.trim(),
-      targetRole: audience,
-      clickUrl: clickUrl.trim() || '/',
-      expiresInDays,
-    }, profile);
-    setSending(false);
+    let result: Awaited<ReturnType<typeof publishPlatformNotification>>;
+    try {
+      result = await publishPlatformNotification({
+        title: title.trim(),
+        body: body.trim(),
+        targetRole: audience,
+        clickUrl: clickUrl.trim() || '/',
+        expiresInDays,
+      }, profile);
+    } catch (err) {
+      /**
+       * Publishing is a broadcast: the operator MUST know whether it went out.
+       * A throw used to freeze "Send" and say nothing.
+       */
+      setResultTone('error');
+      setResultMessage(
+        `Publish ka jawab nahi mila: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karein.')} — History refresh se pehle confirm karein ki notice gayi ya nahi, warna dobara bhejne par duplicate ja sakta hai.`,
+      );
+      return;
+    } finally {
+      setSending(false);
+    }
     if (result.ok && result.data?.notification) {
       const published = result.data.notification;
       const alreadyLoaded = notifications.some((notice) => notice.id === published.id);
@@ -148,8 +180,19 @@ export const AdminNotificationsPanel: React.FC = () => {
     if (retractingId || retractReason.trim().length < 3) return;
     setRetractingId(notice.id);
     setResultMessage('');
-    const result = await retractPlatformNotification({ notificationId: notice.id, reason: retractReason.trim() }, profile);
-    setRetractingId('');
+    let result: Awaited<ReturnType<typeof retractPlatformNotification>>;
+    try {
+      result = await retractPlatformNotification({ notificationId: notice.id, reason: retractReason.trim() }, profile);
+    } catch (err) {
+      setRetractingId('');
+      setResultTone('error');
+      setResultMessage(
+        `Retract ka jawab nahi mila: ${userFacingMessage(String((err as Error)?.message || err), 'connection check karein.')} — History refresh karke status dekhein.`,
+      );
+      return;
+    } finally {
+      setRetractingId('');
+    }
     if (result.ok && result.data?.notification) {
       setNotifications((previous) => previous.map((item) => item.id === notice.id ? result.data!.notification : item));
       setRetractFor('');
@@ -162,7 +205,9 @@ export const AdminNotificationsPanel: React.FC = () => {
     setResultMessage(displayError(result.message || '', MESSAGES.admin.notifications.retractFailed));
   };
 
-  const selectedAudience = AUDIENCES.find((item) => item.id === audience)!;
+  // Not a non-null assertion: `audience` can come back from a stale persisted
+  // value, and `.label` on undefined blanked the whole panel.
+  const selectedAudience = AUDIENCES.find((item) => item.id === audience) || AUDIENCES[0];
 
   return (
     <div className="space-y-5" data-testid="admin-notifications-panel">

@@ -14,12 +14,15 @@ import {
   type PlatformEarningsSummary,
   type InstitutionLicenseConfig,
   type OfflinePaymentRecord,
+  type SeatTopUpRequest,
   type PlatformMonetizationConfig,
   type StudentSeatStatus,
   type UserSubscriptionState,
 } from '../lib/monetization';
 import type { Institution, UserProfile } from '../types';
 import { dateInAppZone } from '../lib/appDate';
+import { GEMINI_KEY_REFUSED, isGeminiKey } from '../lib/geminiKey';
+import { getRoleFromId, isValidIdFormat, roleTokenToUserRole } from '../lib/validate';
 
 const CONFIG_STORAGE_KEY = 'sc_monetization_config_v3';
 const SUB_STORAGE_PREFIX = 'sc_user_subscription_v3_';
@@ -61,12 +64,44 @@ export function loadMonetizationConfig(): PlatformMonetizationConfig {
         ? parsed.communityByokKeys.map(normalizeKeyEntry)
         : DEFAULT_MONETIZATION_CONFIG.communityByokKeys,
       planAnalytics: Array.isArray(parsed.planAnalytics)
-        ? parsed.planAnalytics
+        ? parsed.planAnalytics.map(normalizePlanAnalyticsEntry)
         : DEFAULT_MONETIZATION_CONFIG.planAnalytics,
     };
   } catch {
     return DEFAULT_MONETIZATION_CONFIG;
   }
+}
+
+/**
+ * Normalize a stored PlanAnalyticsEntry.
+ *
+ * These rows arrive from three places that can all be older or hand-edited: the
+ * `sc_plan_analytics_v1` localStorage log, the monetization config blob, and the
+ * server copy of that blob. `loadMonetizationConfig` only checked
+ * `Array.isArray`, so a row missing `revenueInr` made every earnings total
+ * `NaN` — the admin console showed "₹NaN" as platform revenue — and a row
+ * missing `date` threw inside the monthly trend (`e.date.slice`), which is where
+ * the whole earnings tab renders.
+ */
+export function normalizePlanAnalyticsEntry(raw: Partial<PlanAnalyticsEntry> | null | undefined): PlanAnalyticsEntry {
+  const row = (raw || {}) as Partial<PlanAnalyticsEntry>;
+  const num = (value: unknown): number => {
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? n : 0;
+  };
+  const date = typeof row.date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(row.date) ? row.date : '';
+  return {
+    planId: typeof row.planId === 'string' ? row.planId : '',
+    // An undated row is kept (its money still counts) but sorts first and never
+    // contributes a bogus month bucket.
+    date,
+    freeUsersSeen: num(row.freeUsersSeen),
+    freeUsersStarted: num(row.freeUsersStarted),
+    purchases: num(row.purchases),
+    revenueInr: num(row.revenueInr),
+    refundsInr: num(row.refundsInr),
+    upgradesFromFree: num(row.upgradesFromFree),
+  };
 }
 
 /** Normalize a stored CommunityKeyEntry to ensure all fields exist. */
@@ -488,6 +523,19 @@ export function saveUserByokGeminiKey(
   }
   const current = loadUserSubscription(userId);
   const clean = apiKey.trim();
+  /**
+   * A key that no request builder will send is not a saved key.
+   *
+   * The engine accepted any 12+ character string, the panel said "Saved! Your
+   * own key now carries your AI requests", and then `sendAIChatMessage` /
+   * `runStudyTool` dropped it before sending because it was not shaped like a
+   * Gemini key — the platform key answered while the badge claimed "Your own
+   * key". Refusing here (and saying why in the same form) is the only honest
+   * option: either the key works, or nothing was saved.
+   */
+  if (clean && !isGeminiKey(clean)) {
+    throw new Error(GEMINI_KEY_REFUSED);
+  }
   const oldKey = current.byokGeminiKey?.trim();
   const keyChanged = clean !== (oldKey || '');
   /**
@@ -524,10 +572,12 @@ export function saveUserByokGeminiKey(
       saveCommunityKeyPool(pool);
     }
   }
-  if (contributeToCommunity && clean && clean.length >= 12) {
-    // Only a key that passed the live check is shared with other people: a dead
-    // key in the pool is not "free AI", it is a broken feature for everyone who
-    // draws it.
+  /**
+   * Shape-checked AND only when the live check passed: the old `length >= 12`
+   * rule treated any long string as a key, and a dead key in the pool is not
+   * "free AI" — it is a broken feature for everyone who draws it.
+   */
+  if (contributeToCommunity && isGeminiKey(clean)) {
     addToCommunityKeyPool(clean, userId, userName || userId, status?.state === 'valid' ? true : undefined);
   }
   return next;
@@ -666,9 +716,9 @@ export function retireCommunityKey(apiKey: string): void {
  *   1. The contributor using their own key again (manual recall)
  *   2. Auto-recall after the daily reset date passes
  *
- * Priority when consuming AI quota:
- *   1. Community pool key (random available key)
- *   2. User's own BYOK key
+ * Priority when consuming AI quota (see `checkAndConsumeAiQuota`):
+ *   1. The user's OWN key — the key they pasted is always the one that answers
+ *   2. Community pool key (random available key, never the caller's own)
  *   3. Campus/School key (LAST priority)
  *   4. Platform paid quota limits
  *
@@ -716,6 +766,46 @@ export function getCommunityKeyPool(): CommunityKeyEntry[] {
   }
 }
 
+/**
+ * Last result of pushing the community pool to the server.
+ *
+ * `null` = never attempted, `false` = the last push failed. The panel used to say
+ * "saved and shared with the community — for you and for others in the pool"
+ * while this PUT was fire-and-forget: a 401 or an offline device left the key in
+ * ONE browser's localStorage and the promise on screen was simply untrue.
+ */
+let communitySyncOk: boolean | null = null;
+
+/** Did the last community-pool push reach the server? */
+export function communityKeySyncReachedServer(): boolean | null {
+  return communitySyncOk;
+}
+
+/**
+ * Push the community pool to the server and report whether it landed.
+ *
+ * Callers that promise a key is shared with other people must await this; a
+ * device-local pool is not a shared pool.
+ */
+export async function pushCommunityKeysToServer(
+  entries: CommunityKeyEntry[] = getCommunityKeyPool(),
+): Promise<boolean> {
+  if (typeof fetch !== 'function') return false;
+  try {
+    const res = await fetch('/api/community-keys', {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ keys: entries }),
+    });
+    communitySyncOk = res.ok;
+    return res.ok;
+  } catch {
+    communitySyncOk = false;
+    return false;
+  }
+}
+
 /** Save the community key pool to localStorage and sync to server. */
 function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   if (typeof window === 'undefined') return;
@@ -724,15 +814,10 @@ function saveCommunityKeyPool(entries: CommunityKeyEntry[]): void {
   } catch {
     /* storage quota fallback */
   }
-  // Sync to server via the community-keys endpoint (not platform-admin)
-  if (typeof fetch === 'function') {
-    void fetch('/api/community-keys', {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ keys: entries }),
-    }).catch(() => {});
-  }
+  // Sync to server via the community-keys endpoint (not platform-admin).
+  // Fire-and-forget is fine for counter bookkeeping; the result is recorded so a
+  // caller that promised a SHARED key can check it (see pushCommunityKeysToServer).
+  void pushCommunityKeysToServer(entries);
   emitChanged();
 }
 
@@ -750,6 +835,11 @@ export function addToCommunityKeyPool(
   const clean = apiKey.trim();
   if (!clean || clean.length < 12) {
     throw new Error('Access key too short to be valid');
+  }
+  // A shared key that cannot answer a request just burns the pool's daily
+  // counter and shows other students "community" while the platform key replies.
+  if (!isGeminiKey(clean)) {
+    throw new Error(GEMINI_KEY_REFUSED);
   }
   if (typeof window === 'undefined') {
     return normalizeKeyEntry({ key: clean, contributorId, contributorName });
@@ -806,6 +896,10 @@ export function getRandomCommunityKey(excludeContributorId?: string): CommunityK
     (e) =>
       e.status === 'active' &&
       e.dailyUsed < e.dailyLimit &&
+      // A junk entry added before the shape check existed burns the pool's
+      // counter and shows "community" while the platform key silently answers,
+      // because every request builder drops a key it cannot send.
+      isGeminiKey(e.key) &&
       !(excludeContributorId && e.contributorId === excludeContributorId),
   );
   if (active.length === 0) return undefined;
@@ -898,12 +992,40 @@ export function getCommunityKey(): string | undefined {
  * No "unlimited" — every key has daily limits. When all keys are exhausted,
  * the user falls back to their plan's quota. If the plan quota is also
  * exhausted, AI is unavailable for that day.
+ *
+ * `pin` closes an accounting hole: the UI asks this function TWICE — once with
+ * `consume: false` to decide which key to spend for the request, then again
+ * with `consume: true` once the answer arrived. Without a pin the second call
+ * re-ran the whole selection, and because a community key is picked at RANDOM
+ * it usually charged a DIFFERENT pool key than the one that answered: the key
+ * that did the work kept a free slot, a key that never answered burned one, and
+ * an exhausted pool key could silently answer past its limit.
  */
+export type AiQuotaPin = {
+  byokSource: 'user' | 'community' | 'campus';
+  byokKey: string;
+};
+
+/**
+ * The key to settle a run against: whatever the check-time selection reported.
+ * Pass the result of the `consume: false` call into the `consume: true` one so
+ * both name the same key (see `AiQuotaPin`).
+ */
+export function aiQuotaPinFrom(result: {
+  usingByok?: boolean;
+  byokSource?: 'user' | 'community' | 'campus';
+  byokKey?: string;
+} | null | undefined): AiQuotaPin | null {
+  if (!result?.usingByok || !result.byokSource || !result.byokKey) return null;
+  return { byokSource: result.byokSource, byokKey: result.byokKey };
+}
+
 export function checkAndConsumeAiQuota(
   user: Pick<UserProfile, 'id' | 'role' | 'schoolConnectId' | 'institutionId' | 'standardClass'>,
   kind: 'aiChat' | 'aiTools' | 'aiPhoto' | 'aiVoice',
   institution?: Institution | null,
   consume = true,
+  pin?: AiQuotaPin | null,
 ): {
   allowed: boolean;
   usingByok: boolean;
@@ -938,6 +1060,63 @@ export function checkAndConsumeAiQuota(
   const ownKeyRejected = sub.byokKeyStatus?.state === 'invalid' && sub.byokKeyStatus?.version === 2;
   const schoolKey = eff.license?.schoolByokGeminiKey?.trim();
 
+  // ── Pinned charge: settle the run against the key that ACTUALLY answered ──
+  if (consume && pin?.byokKey) {
+    if (pin.byokSource === 'user' && isGeminiKey(userKey) && pin.byokKey === userKey) {
+      sub.byokDailyUsage[kind] = (sub.byokDailyUsage[kind] || 0) + 1;
+      sub.byokMonthlyUsage[kind] = (sub.byokMonthlyUsage[kind] || 0) + 1;
+      saveUserSubscription(sub);
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: userKey,
+        byokSource: 'user',
+        dailyUsed: sub.byokDailyUsage[kind],
+        dailyLimit: 200,
+        monthlyUsed: sub.byokMonthlyUsage[kind],
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+    if (pin.byokSource === 'campus' && isGeminiKey(schoolKey) && pin.byokKey === schoolKey) {
+      sub.campusByokDailyUsage[kind] = (sub.campusByokDailyUsage[kind] || 0) + 1;
+      sub.campusByokMonthlyUsage[kind] = (sub.campusByokMonthlyUsage[kind] || 0) + 1;
+      saveUserSubscription(sub);
+      return {
+        allowed: true,
+        usingByok: true,
+        byokKey: schoolKey,
+        byokSource: 'campus',
+        dailyUsed: sub.campusByokDailyUsage[kind],
+        dailyLimit: 300,
+        monthlyUsed: sub.campusByokMonthlyUsage[kind],
+        monthlyLimit: 99999,
+        boosterRemaining: sub.aiBoosterCredits || 0,
+      };
+    }
+    if (pin.byokSource === 'community') {
+      const entry = getCommunityKeyPool().find((candidate) => candidate.key === pin.byokKey);
+      if (entry) {
+        const updated = consumeCommunityKey(entry);
+        if (updated) {
+          return {
+            allowed: true,
+            usingByok: true,
+            byokKey: updated.key,
+            byokSource: 'community',
+            dailyUsed: updated.dailyUsed,
+            dailyLimit: updated.dailyLimit,
+            monthlyUsed: 0,
+            monthlyLimit: 99999,
+            boosterRemaining: sub.aiBoosterCredits || 0,
+          };
+        }
+      }
+    }
+    // The pinned key is gone (removed from the pool, or the plan changed) —
+    // fall through and select again rather than refusing a run that answered.
+  }
+
   // ── Guard: Class 1-8 students cannot use their OWN BYOK key ──
   // Community and campus keys are available to all users (school paid for them).
   // Only personal key ADDING is restricted to Class 9+ students and teachers.
@@ -947,7 +1126,11 @@ export function checkAndConsumeAiQuota(
   // ── Priority 1: User's own BYOK key (Class 9+ students & teachers only) ──
   // User's own key has a daily limit of 200 requests.
   // BYOK usage is tracked in byokDailyUsage — does NOT consume plan quota.
-  if (canUseOwnKey && !ownKeyRejected && userKey && userKey.length >= 12) {
+  // Shape-checked, not length-checked: a stored value that is not a Gemini key
+  // cannot answer (the request builders drop it), so letting it win here made
+  // the panel promise "your own key" while the platform key replied. A key the
+  // live check rejected is skipped for the same reason.
+  if (canUseOwnKey && !ownKeyRejected && isGeminiKey(userKey)) {
     const USER_KEY_DAILY_LIMIT = 200;
     const dU = sub.byokDailyUsage[kind] || 0;
     const mU = sub.byokMonthlyUsage[kind] || 0;
@@ -1024,7 +1207,7 @@ export function checkAndConsumeAiQuota(
   // Campus key usage is tracked in campusByokDailyUsage/campusByokMonthlyUsage —
   // independent from the user's own BYOK counters. Does NOT consume plan quota.
   const CAMPUS_KEY_DAILY_LIMIT = 300;
-  if (schoolKey && schoolKey.length >= 12 && !campusKeyCoolingDown(sub)) {
+  if (isGeminiKey(schoolKey) && !campusKeyCoolingDown(sub)) {
     const dU = sub.campusByokDailyUsage[kind] || 0;
     const mU = sub.campusByokMonthlyUsage[kind] || 0;
     const totalDailyUsed =
@@ -1204,9 +1387,55 @@ export function setCachedQuestionAiExplanation(questionId: string, explanation: 
 }
 
 /**
- * Update an institution's license record inside PlatformMonetizationConfig.
+ * Push one institution's license to its own endpoint.
+ *
+ * This used to be a fire-and-forget `.catch(() => {})` inside
+ * `saveInstitutionLicense`, so the college office saw "Campus AI key saved — all
+ * students now have AI" while the PUT was still in flight (and after it failed
+ * with a 401/403, which it does for anyone who is not the licensed owner). The
+ * key then existed on ONE browser, and every student on every other device fell
+ * back to the platform key. Callers that can report the outcome now await this.
  */
-export function saveInstitutionLicense(license: InstitutionLicenseConfig): PlatformMonetizationConfig {
+export async function syncInstitutionLicense(
+  license: InstitutionLicenseConfig,
+): Promise<{ ok: boolean; message: string }> {
+  if (typeof fetch !== 'function') {
+    return { ok: false, message: 'This browser cannot reach the server.' };
+  }
+  const code = (license.schoolConnectId || license.institutionId).toUpperCase();
+  try {
+    const res = await fetch(`/api/institution/license/${encodeURIComponent(code)}`, {
+      method: 'PUT',
+      credentials: 'include',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ license }),
+    });
+    if (res.ok) return { ok: true, message: 'Saved to the campus account.' };
+    if (res.status === 401 || res.status === 403) {
+      return {
+        ok: false,
+        message: 'Only the licensed campus account can save this on the server — it is on this device only.',
+      };
+    }
+    return { ok: false, message: `The server did not accept the change (${res.status}). It is on this device only.` };
+  } catch {
+    return {
+      ok: false,
+      message: 'Could not reach the server. The change is on this device only — retry when you are back online.',
+    };
+  }
+}
+
+/**
+ * Update an institution's license record inside PlatformMonetizationConfig.
+ *
+ * `sync: false` skips the background PUT so the caller can await
+ * `syncInstitutionLicense` and report what actually happened.
+ */
+export function saveInstitutionLicense(
+  license: InstitutionLicenseConfig,
+  options: { sync?: boolean } = {},
+): PlatformMonetizationConfig {
   const config = loadMonetizationConfig();
   const code = (license.schoolConnectId || license.institutionId).toUpperCase();
   const next: PlatformMonetizationConfig = {
@@ -1220,15 +1449,11 @@ export function saveInstitutionLicense(license: InstitutionLicenseConfig): Platf
       },
     },
   };
-  saveMonetizationConfig(next, false); // Don't sync to platform-admin endpoint — we sync via /api/institution/license/:code below
-  // Sync to server via the institution-specific endpoint (not the platform-admin endpoint)
-  if (typeof fetch === 'function') {
-    void fetch(`/api/institution/license/${code}`, {
-      method: 'PUT',
-      credentials: 'include',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ license }),
-    }).catch(() => {});
+  saveMonetizationConfig(next, false); // Don't sync to platform-admin endpoint — we sync via /api/institution/license/:code
+  if (options.sync !== false) {
+    // Background by default for callers that have no UI to report failures; the
+    // campus console awaits `syncInstitutionLicense` instead.
+    void syncInstitutionLicense(license);
   }
   return next;
 }
@@ -1243,7 +1468,31 @@ export function updateInstitutionStudentSeat(
 ): { ok: boolean; message: string; license: InstitutionLicenseConfig } {
   const config = loadMonetizationConfig();
   const currentLicense = ensureInstitutionLicense(inst, config);
-  const res = mutateInstitutionSeatState(currentLicense, studentKey, nextState);
+  const key = String(studentKey || '').trim().toUpperCase();
+  /**
+   * A typo must not consume a paid seat.
+   *
+   * `seatStates` is keyed by whatever was typed, and an `active` entry counts
+   * against `totalSeats` — so "SC-STU-577" or a student's NAME burning a seat
+   * leaves the campus one seat short for a real child, with no way to notice
+   * which entry is junk. Anything that is not a student SC-ID is refused;
+   * 'removed' stays allowed so a bad entry recorded earlier can be cleared.
+   */
+  if (nextState !== 'removed' && !isValidIdFormat(key)) {
+    return {
+      ok: false,
+      message: `${key || 'That value'} is not a School-Connect ID — use the student's ID (SC-STU-…) so a typo cannot take up a paid seat.`,
+      license: currentLicense,
+    };
+  }
+  if (nextState !== 'removed' && getRoleFromId(key) !== 'STU') {
+    return {
+      ok: false,
+      message: `${key} is a ${roleTokenToUserRole(getRoleFromId(key)) || 'non-student'} ID — only student IDs can hold a campus seat.`,
+      license: currentLicense,
+    };
+  }
+  const res = mutateInstitutionSeatState(currentLicense, key, nextState);
   if (res.ok) {
     saveInstitutionLicense(res.updated);
   }
@@ -1304,7 +1553,45 @@ export function recordInstitutionSeatPayment(
     totalSeats: Math.max(1, current.totalSeats + (payment.seatsAdded || 0)),
     expiryDate: extendExpiryDate || current.expiryDate,
     offlinePayments: [entry, ...paymentHistory],
+    // The school asked, the office has now recorded the money: the ask is spent.
+    pendingSeatRequests: [],
     updatedAt: new Date().toISOString(),
+  };
+  saveInstitutionLicense(updated);
+  return updated;
+}
+
+/**
+ * A school asks for more seats. Grants NOTHING and records NO money.
+ *
+ * This is the honest half of the mid-year top-up: the campus console used to
+ * call `recordInstitutionSeatPayment()` directly with `mode: 'Online'`, so a
+ * click instantly added paid capacity and wrote a payment into the platform's
+ * revenue table that no gateway had taken. The request is what the school can
+ * legitimately do on its own; the seats appear when the office records the
+ * payment (`recordInstitutionSeatPayment`), which also clears this queue.
+ */
+export function requestInstitutionSeatTopUp(
+  inst: Pick<Institution, 'id' | 'name' | 'schoolConnectId' | 'totalStudents' | 'enrolledStudents'>,
+  request: Omit<SeatTopUpRequest, 'id' | 'requestedAt'>,
+): InstitutionLicenseConfig {
+  const config = loadMonetizationConfig();
+  const current = ensureInstitutionLicense(inst, config);
+  const entry: SeatTopUpRequest = {
+    ...request,
+    seats: Math.max(1, Math.floor(Number(request.seats) || 0)),
+    amountInr: Math.max(0, Number(request.amountInr) || 0),
+    months: Math.max(0, Math.floor(Number(request.months) || 0)),
+    id: `seatreq_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+    requestedAt: new Date().toISOString(),
+  };
+  const updated: InstitutionLicenseConfig = {
+    ...current,
+    // Status, seats and expiry are untouched — a request is not a purchase.
+    pendingSeatRequests: [
+      entry,
+      ...(current.pendingSeatRequests || []).filter((item) => item.seats !== entry.seats || item.months !== entry.months),
+    ],
   };
   saveInstitutionLicense(updated);
   return updated;
@@ -1372,7 +1659,7 @@ function getPlanAnalyticsEntries(): PlanAnalyticsEntry[] {
     const raw = window.localStorage.getItem(PLAN_ANALYTICS_STORAGE);
     if (raw) {
       const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed)) return parsed as PlanAnalyticsEntry[];
+      if (Array.isArray(parsed)) return parsed.map(normalizePlanAnalyticsEntry);
     }
   } catch { /* ignore */ }
   return [];
@@ -1762,6 +2049,10 @@ export function getPlatformEarningsSummary(): PlatformEarningsSummary {
   for (const e of planEntries) {
     // The trend line is "subscription revenue this month".
     if (e.planId === AI_BOOSTER_PLAN_ID) continue;
+    // A row with no usable date cannot be placed on a monthly line. It still
+    // counts in the "this period" totals above; inventing a month for it would
+    // put revenue on the chart that nobody can trace.
+    if (!e.date) continue;
     const month = e.date.slice(0, 7); // YYYY-MM
     monthMap[month] = (monthMap[month] || 0) + e.revenueInr;
   }

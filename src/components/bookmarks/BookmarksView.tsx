@@ -3,6 +3,7 @@ import { Button } from '../ui/Button';
 import { seesPYQ } from '../../lib/trackRules';
 import { Pager } from '../ui/Pager';
 import { useClientPage } from '../../lib/useClientPage';
+import { compareText } from '../../lib/sortText';
 import { Chip } from '../ui/Chip';
 import { PrepSyncNotice } from '../preparation/PrepUI';
 import { SolutionPanel } from '../study/SolutionPanel';
@@ -84,8 +85,8 @@ export const BookmarksView: React.FC = () => {
       if (tagFilter !== 'All' && b.tag !== tagFilter) return false;
       if (!q) return true;
       return (
-        b.question.questionText.toLowerCase().includes(q) ||
-        b.question.chapter.toLowerCase().includes(q) ||
+        (b.question?.questionText || '').toLowerCase().includes(q) ||
+        (b.question?.chapter || '').toLowerCase().includes(q) ||
         (b.note || '').toLowerCase().includes(q) ||
         (b.tag || '').toLowerCase().includes(q)
       );
@@ -95,7 +96,13 @@ export const BookmarksView: React.FC = () => {
         case 'oldest':
           return compareBookmarkRecency(a, b, 'oldest');
         case 'subject':
-          return a.question.subject.localeCompare(b.question.subject) || a.question.chapter.localeCompare(b.question.chapter) || compareBookmarkRecency(a, b, 'newest');
+          // Cached snapshots from older versions may lack `chapter` / `subject`;
+          // `undefined.localeCompare` used to throw inside sort() and blank the page.
+          return (
+            compareText(a.question?.subject, b.question?.subject) ||
+            compareText(a.question?.chapter, b.question?.chapter) ||
+            compareBookmarkRecency(a, b, 'newest')
+          );
         case 'year':
           return (b.question.year || 0) - (a.question.year || 0) || compareBookmarkRecency(a, b, 'newest');
         case 'newest':
@@ -110,9 +117,13 @@ export const BookmarksView: React.FC = () => {
 
   const checkedIds = Object.keys(checked).filter((k) => checked[k]);
 
+  const toastTimer = React.useRef<number | null>(null);
   const say = (kind: 'ok' | 'err', text: string) => {
     setToast({ kind, text });
-    window.setTimeout(() => setToast(null), 3500);
+    // Bulk actions fire `say` several times in a row; each call used to arm its
+    // own timer, so the LAST message was the one cleared first.
+    if (toastTimer.current !== null) window.clearTimeout(toastTimer.current);
+    toastTimer.current = window.setTimeout(() => setToast(null), 3500) as unknown as number;
   };
 
   const toFlashcard = (q: Question) => {
@@ -155,8 +166,13 @@ export const BookmarksView: React.FC = () => {
     const a = document.createElement('a');
     a.href = url;
     a.download = `school-connect-bookmarks-${dateInAppZone()}.csv`;
+    // Must be in the document for Firefox, and the object URL must outlive the
+    // click — revoking synchronously (as this did) cancels the download on
+    // Safari and anything else that reads the blob asynchronously.
+    document.body.appendChild(a);
     a.click();
-    URL.revokeObjectURL(url);
+    a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     say('ok', 'CSV exported.');
   };
 

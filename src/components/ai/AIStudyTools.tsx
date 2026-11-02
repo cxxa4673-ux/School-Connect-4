@@ -53,6 +53,7 @@ import { runStudyTool, type StudyFlashcard, type StudyQuizQuestion, type StudyRe
 import { renderRichText } from '../../utils/mathRenderer';
 import { AiAnswerBody } from '../../utils/richBlocks';
 import { copyText } from '../../lib/clipboard';
+import { rearmTimer } from '../../lib/dismissTimer';
 import { PageLoadFade, StaggerItem, StaggerList, buttonSpring, cardSpring } from '../ui/animations';
 import type { SubjectName } from '../../types';
 import { isDevPanelEnabled } from '../../lib/devPanel';
@@ -497,7 +498,16 @@ export const AIStudyTools: React.FC = () => {
   /** Whether the BYOK drawer is open inside the AI tool (not the dashboard). */
   const [showByokDrawer, setShowByokDrawer] = useState(false);
   const [byokKeyDraft, setByokKeyDraft] = useState('');
-  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  /**
+   * Sharing a personal API key with the pool is OPT-IN.
+   *
+   * It used to default to on, so pasting your own key (which the panel promises
+   * will answer "up to 200 a day") quietly donated it to a global pool where
+   * every other user spends it. The pool counter is not Google's quota, so
+   * someone else's usage silently ate the allowance the user was promised — for
+   * a credential they may be paying for.
+   */
+  const [byokShareCommunity, setByokShareCommunity] = useState(false);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
   /** Result of the live check — shown under the box (error or success). */
@@ -507,6 +517,8 @@ export const AIStudyTools: React.FC = () => {
   const resultAtRef = useRef<string | null>(null);
   const [audioUrl, setAudioUrl] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
+  // Copying twice quickly must not have the first tick's timer blank the second.
+  const copiedTimer = useRef<number | null>(null);
   const [speaking, setSpeaking] = useState(false);
   const [history, setHistory] = useState<HistoryEntry[]>(() => loadHistory(userId));
   /** How many cards were auto-saved into the Revision Hub for the latest result. */
@@ -816,7 +828,7 @@ export const AIStudyTools: React.FC = () => {
     const ok = await copyText(resultText);
     if (ok) {
       setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      rearmTimer(copiedTimer, () => setCopied(false), 2000);
     } else {
       setError('Clipboard access was blocked — select the text and copy it manually.');
     }
@@ -838,9 +850,41 @@ export const AIStudyTools: React.FC = () => {
     setSpeaking(true);
     setError(null);
     try {
+      /**
+       * "AI Voice Audio" (`aiVoiceTtsLimits`) is an admin-configurable line, and
+       * TTS was the one AI call that metered NOTHING: raising the limit in the
+       * admin console changed nothing, because no counter ever moved.
+       *
+       * A limit of 0 means "not metered on this plan" — the dashboard promises
+       * free Voice AI and today's default IS 0, so blocking on it would delete a
+       * working feature. A positive limit is a real allowance and is enforced.
+       * Peek first, charge only once the clip exists.
+       */
+      const voiceQuota = checkAndConsumeAiQuota(
+        quotaUser,
+        'aiVoice',
+        institution ?? null,
+        false,
+      );
+      const voiceMetered = voiceQuota.dailyLimit > 0;
+      if (voiceMetered && !voiceQuota.allowed) {
+        setError(
+          voiceQuota.reason ||
+            'Aaj ke AI Voice clips poore ho gaye. Apni free AI key add karein, ya kal dobara try karein.',
+        );
+        return;
+      }
       // LaTeX dollar-signs are noise for a TTS engine — read them as "formula".
       const plain = resultText.replace(/[$]{1,2}[^$]*[$]{1,2}/g, ' formula ').slice(0, 1200);
       const blob = await freeaiTts(plain);
+      if (voiceMetered) {
+        checkAndConsumeAiQuota(
+          quotaUser,
+          'aiVoice',
+          institution ?? null,
+          true,
+        );
+      }
       setAudioUrl((old) => {
         if (old) URL.revokeObjectURL(old);
         return URL.createObjectURL(blob);

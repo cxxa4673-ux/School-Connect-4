@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { UserPlus, Search, Sparkles, X, ShieldCheck, ArrowRight } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { useApp } from '../../context/AppContext';
@@ -29,14 +30,23 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
 
   const handleAddById = async (idToAdd: string) => {
     setFeedback(null);
-    const res = await addPeerChatByUniqueId(idToAdd);
-    if (res.success) {
-      setFeedback({ type: 'success', text: res.message });
-      setTimeout(() => {
-        onClose();
-      }, 700);
-    } else {
-      setFeedback({ type: 'error', text: res.message });
+    try {
+      const res = await addPeerChatByUniqueId(idToAdd);
+      if (res.success) {
+        setFeedback({ type: 'success', text: res.message });
+        setTimeout(() => {
+          onClose();
+        }, 700);
+      } else {
+        setFeedback({ type: 'error', text: res.message });
+      }
+    } catch (err) {
+      // A throw left the dialog with no feedback at all — the Add button simply
+      // did nothing, which reads as "this ID is broken".
+      setFeedback({
+        type: 'error',
+        text: userFacingMessage(String((err as Error)?.message || err), 'Classmate add nahi hua. Dobara try karein.'),
+      });
     }
   };
 

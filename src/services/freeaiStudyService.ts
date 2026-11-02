@@ -16,6 +16,7 @@
 // keys never reach the browser — this only calls a same-origin route.
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
+import { usableGeminiKey } from '../lib/geminiKey';
 import type { StudyLanguageId, StudyToolId } from '../lib/studyTools';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
 import { STUDY_BROWSER_WAIT_MS, STUDY_BUDGET_MS, STUDY_TOPIC_MAX_CHARS } from '../lib/aiTimeBudget';
@@ -68,9 +69,6 @@ export interface StudyToolInput {
   language?: StudyLanguageId;
   count?: number;
 }
-
-/** Google AI Studio key shape. Anything else is dropped before it is sent. */
-const BYOK_SHAPE = /^AIza[0-9A-Za-z_-]{30,70}$/;
 
 /**
  * What a student reads when a study-tool call is rejected for auth reasons and
@@ -125,8 +123,12 @@ export async function runStudyTool(
   const callerSignal = opts?.signal;
   // The key the quota engine selected for this run (own / community / campus).
   // Only the accepted shape travels; the server re-checks and never logs it.
-  const byokKey = (opts?.byokKey || '').trim();
-  const acceptedKey = BYOK_SHAPE.test(byokKey) ? byokKey : undefined;
+  /**
+   * Google AI Studio key shape — one definition, shared with the save form and
+   * the quota engine (`lib/geminiKey`), so a key that was accepted at save time
+   * is exactly the key this builder will send.
+   */
+  const acceptedKey = usableGeminiKey(opts?.byokKey);
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), STUDY_BROWSER_WAIT_MS);
   const relayAbort = () => controller.abort();

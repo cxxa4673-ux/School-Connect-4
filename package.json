@@ -14,7 +14,7 @@
     "start": "node dist/server.cjs",
     "start:vercel": "node server-build/server.cjs",
     "clean": "rm -rf dist server-build server.js",
-    "lint": "tsc --noEmit",
+    "lint": "node --max-old-space-size=6144 ./node_modules/typescript/bin/tsc --noEmit",
     "test": "vitest run",
     "preview:ai-formatting": "esbuild scripts/render-ai-preview.tsx --bundle --platform=node --format=cjs --loader:.css=empty --external:@tailwindcss/node --external:@tailwindcss/oxide --outfile=node_modules/.cache/ai-formatting-preview.cjs --log-level=warning && node node_modules/.cache/ai-formatting-preview.cjs",
     "check:chat": "node scripts/check-chat-schema.mjs",

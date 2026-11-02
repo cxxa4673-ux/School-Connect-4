@@ -15,6 +15,7 @@ const store = vi.hoisted(() => ({
   rows: new Map<string, Record<string, unknown>>(),
   inserts: [] as unknown[],
   insertOk: true,
+  insertError: null as null | { code?: string; message?: string },
 }));
 
 vi.mock('../../lib/storage', () => ({
@@ -35,13 +36,14 @@ vi.mock('../../lib/supabase', () => ({
     from: () => ({
       insert: async (payload: unknown) => {
         store.inserts.push(payload);
-        return store.insertOk ? { error: null } : { error: { message: 'offline' } };
+        if (!store.insertOk) return { error: store.insertError || { message: 'offline' } };
+        return { error: null };
       },
     }),
   }),
 }));
 
-import { offlineSync } from '../offlineSync';
+import { offlineSync, isDuplicateRowError } from '../offlineSync';
 
 const queued = (id: string) => ({
   id,
@@ -56,6 +58,7 @@ beforeEach(() => {
   store.rows = new Map([['act_1', queued('act_1')]]);
   store.inserts = [];
   store.insertOk = true;
+  store.insertError = null;
 });
 
 describe('offlineSync.retry', () => {
@@ -84,5 +87,36 @@ describe('offlineSync.retry', () => {
   it('answers false for an action that is no longer queued', async () => {
     expect(await offlineSync.retry('nope')).toBe(false);
     expect(store.inserts).toHaveLength(0);
+  });
+});
+
+describe('a row that already exists is not a lost write', () => {
+  it('recognises a unique violation by code or message', () => {
+    expect(isDuplicateRowError({ code: '23505', message: 'duplicate key value' })).toBe(true);
+    expect(isDuplicateRowError({ message: 'duplicate key value violates unique constraint' })).toBe(true);
+    expect(isDuplicateRowError({ code: '23503', message: 'foreign key violation' })).toBe(false);
+    expect(isDuplicateRowError(null)).toBe(false);
+    expect(isDuplicateRowError('boom')).toBe(false);
+  });
+
+  it('clears the queued message instead of warning after five "failures"', async () => {
+    // The live path (or another tab) delivered this row first. The old code saw
+    // the primary-key rejection as a failure, retried it five times and then told
+    // the user their message had not been saved — while it was in the chat.
+    store.insertOk = false;
+    store.insertError = { code: '23505', message: 'duplicate key value violates unique constraint' };
+
+    const ok = await offlineSync.retry('act_1');
+
+    expect(ok).toBe(true);
+    expect(await offlineSync.getQueue()).toHaveLength(0);
+  });
+
+  it('still keeps a genuine failure queued', async () => {
+    store.insertOk = false;
+    store.insertError = { code: '08006', message: 'connection failure' };
+
+    expect(await offlineSync.retry('act_1')).toBe(false);
+    expect(await offlineSync.getQueue()).toHaveLength(1);
   });
 });

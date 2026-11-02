@@ -54,7 +54,14 @@ export const AdminReviewModerationPanel: React.FC = () => {
   const load = React.useCallback(async (nextFilter = filter, nextOffset = 0) => {
     setLoading(true);
     setError('');
-    const result = await fetchPlatformSafetyReviews(nextFilter, nextOffset, profile);
+    let result: Awaited<ReturnType<typeof fetchPlatformSafetyReviews>>;
+    try {
+      result = await fetchPlatformSafetyReviews(nextFilter, nextOffset, profile);
+    } catch {
+      setError('Reviews load nahi hue — server ne jawab nahi diya. Dobara try karein.');
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (!result.ok || !result.data) {
       setError(result.message || 'The public review moderation queue could not be loaded.');
@@ -92,8 +99,16 @@ export const AdminReviewModerationPanel: React.FC = () => {
     setBusy(true);
     setError('');
     setNotice('');
-    const result = await moderatePlatformReview({ reviewId: review.id, action, reason: reason.trim() }, profile);
-    setBusy(false);
+    let result: Awaited<ReturnType<typeof moderatePlatformReview>>;
+    try {
+      result = await moderatePlatformReview({ reviewId: review.id, action, reason: reason.trim() }, profile);
+    } catch {
+      setError('Moderation request did not reach the server. Retry before trusting the current state.');
+      return;
+    } finally {
+      // Without this the Hide/Restore buttons stayed disabled after a throw.
+      setBusy(false);
+    }
     if (!result.ok || !result.data) {
       setError(result.message || 'Moderation was not saved. Refresh before retrying.');
       return;

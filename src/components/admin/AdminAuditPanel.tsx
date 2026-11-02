@@ -90,7 +90,14 @@ export const AdminAuditPanel: React.FC = () => {
   const load = React.useCallback(async (nextOffset = 0) => {
     setLoading(true);
     setError('');
-    const result = await fetchPlatformAdminAudit(profile, nextOffset);
+    let result: Awaited<ReturnType<typeof fetchPlatformAdminAudit>>;
+    try {
+      result = await fetchPlatformAdminAudit(profile, nextOffset);
+    } catch {
+      setError('Audit log load nahi hua — server ne jawab nahi diya. Dobara try karein.');
+      setLoading(false);
+      return;
+    }
     setLoading(false);
     if (!result.ok || !result.data) {
       setError(result.message || 'Platform action history could not be loaded.');

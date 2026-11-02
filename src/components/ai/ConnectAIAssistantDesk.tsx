@@ -1,4 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { latestAttempt } from '../../lib/preparation';
+import { rearmTimer } from '../../lib/dismissTimer';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { sendAIChatMessage, ChatImagePayload } from '../../services/aiService';
@@ -44,6 +46,7 @@ import { bandForClass, createDefaultUserSubscription } from '../../lib/monetizat
 import {
   loadUserSubscription,
   checkAndConsumeAiQuota,
+  aiQuotaPinFrom,
 } from '../../services/monetizationService';
 import {
   retestSavedByokKey,
@@ -153,6 +156,18 @@ export const ConnectAIAssistant: React.FC = () => {
       : testAttempts || [];
 
   /**
+   * The paper the "Last Attempted Test Analysis" card is about.
+   *
+   * Attempt order is not guaranteed, so `attemptsForDisplay[length - 1]` could be
+   * the student's very first paper while the card said "you recently completed".
+   * Sorted by `completedAt`, so the card and the Diagnose button agree.
+   */
+  const latestAttemptForDisplay = React.useMemo(
+    () => latestAttempt(attemptsForDisplay),
+    [attemptsForDisplay],
+  );
+
+  /**
    * This is the destructive one: wipes the active conversation AND every
    * archived thread in the History list (context + localStorage), so nothing
    * is replayed as memory on the next login. Two-step confirm because it is
@@ -160,10 +175,13 @@ export const ConnectAIAssistant: React.FC = () => {
    * everyday action that keeps old conversations instead of deleting them.
    */
   const [confirmClear, setConfirmClear] = useState(false);
+  // Re-armed: a second "clear history" press used to be undone by the first
+  // press's timer landing mid-decision.
+  const confirmClearTimer = useRef<number | null>(null);
   const handleClearHistory = () => {
     if (!confirmClear) {
       setConfirmClear(true);
-      setTimeout(() => setConfirmClear(false), 4000);
+      rearmTimer(confirmClearTimer, () => setConfirmClear(false), 4000);
       return;
     }
     clearAiChat();
@@ -206,7 +224,16 @@ export const ConnectAIAssistant: React.FC = () => {
   const sub = currentUser?.id ? loadUserSubscription(currentUser.id) : createDefaultUserSubscription('');
   const [showByokDrawer, setShowByokDrawer] = useState(false);
   const [byokKeyDraft, setByokKeyDraft] = useState('');
-  const [byokShareCommunity, setByokShareCommunity] = useState(true);
+  /**
+   * Sharing a personal API key with the pool is OPT-IN.
+   *
+   * It used to default to on, so pasting your own key (which the panel promises
+   * will answer "up to 200 a day") quietly donated it to a global pool where
+   * every other user spends it. The pool counter is not Google's quota, so
+   * someone else's usage silently ate the allowance the user was promised — for
+   * a credential they may be paying for.
+   */
+  const [byokShareCommunity, setByokShareCommunity] = useState(false);
   const [byokSaving, setByokSaving] = useState(false);
   const [byokSaved, setByokSaved] = useState(false);
   /** Live-check result shown under the key box (success or refusal reason). */
@@ -688,7 +715,23 @@ export const ConnectAIAssistant: React.FC = () => {
        * Peek first, spend only after the reply lands: a network failure must not
        * burn a student's last message.
        */
-      const quota = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, false);
+      /**
+       * A PHOTO doubt spends the photo allowance.
+       *
+       * The admin console and the pricing page both sell "Photo Doubt Solving
+       * (Vision AI)" as its own metered line (`aiPhotoDoubtLimits`), but every
+       * message — picture or not — was metered as `aiChat`, so that line never
+       * moved and a picture quietly spent a chat message instead.
+       *
+       * A plan that does not meter photos at all (limit 0) keeps working: the
+       * picture falls back to the chat allowance instead of being refused.
+       */
+      let quotaKind: 'aiPhoto' | 'aiChat' = imageToSend ? 'aiPhoto' : 'aiChat';
+      let quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
+      if (imageToSend && quota.dailyLimit <= 0) {
+        quotaKind = 'aiChat';
+        quota = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, false);
+      }
       // The badge reports the key that answered this very message, not a guess.
       setKeyBadge(describeAiKeySource(quota));
       if (!quota.allowed) {
@@ -717,7 +760,10 @@ export const ConnectAIAssistant: React.FC = () => {
         quota.byokKey,
       );
       // The reply is in hand, so the unit is really spent.
-      const charged = checkAndConsumeAiQuota(currentUser, 'aiChat', institution ?? null, true);
+      // Charged on the SAME allowance that was peeked (`quotaKind`), pinned to
+      // the same key (`aiQuotaPinFrom`) — the peek and the charge can never
+      // describe two different counters.
+      const charged = checkAndConsumeAiQuota(currentUser, quotaKind, institution ?? null, true, aiQuotaPinFrom(quota));
       // Label the reply from the key that ACTUALLY answered (server `keySource`),
       // refunding/marking a dead stored key instead of still claiming it.
       const settled = settleAiReplyKeySource({
@@ -2080,8 +2126,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             {childDisplayName} recently completed{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1]
-                                .testTitle || 'Full Mock Test'}
+                              {latestAttemptForDisplay?.testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to review mistake patterns and get guided
                             advice to help them improve!
@@ -2090,8 +2135,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             Batch recently attempted{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1]
-                                .testTitle || 'Full Mock Test'}
+                              {latestAttemptForDisplay?.testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to analyze class error distribution and
                             create targeted remedial questions!
@@ -2100,8 +2144,7 @@ export const ConnectAIAssistant: React.FC = () => {
                           <>
                             You recently completed{' '}
                             <strong className="text-[var(--ai-ink)]">
-                              {attemptsForDisplay[attemptsForDisplay.length - 1]
-                                .testTitle || 'Full Mock Test'}
+                              {latestAttemptForDisplay?.testTitle || 'Full Mock Test'}
                             </strong>
                             . Click to get instant solutions and explanation for
                             all incorrect questions!
@@ -2109,9 +2152,7 @@ export const ConnectAIAssistant: React.FC = () => {
                         )}
                       </p>
                       <Button variant="primary" fullWidth onClick={() =>
-                          handleAnalyzeAttempt(
-                            attemptsForDisplay[attemptsForDisplay.length - 1],
-                          )
+                          handleAnalyzeAttempt(latestAttemptForDisplay!)
                         }>
                         <Sparkles className="w-3.5 h-3.5 text-[var(--ai-accent)]" />
                         <span>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
 import { useApp } from '../../context/AppContext';
 import { ExamType, SubjectName, SyllabusChapter, SyllabusTopic } from '../../types';
@@ -414,10 +415,17 @@ export const SyllabusTracker: React.FC = () => {
                   setChatError('Link a child first — there is nobody to chat with yet.');
                   return;
                 }
-                const res = await openDirectChat(
+                let res: Awaited<ReturnType<typeof openDirectChat>>;
+                try {
+                  res = await openDirectChat(
                   activeCode,
                   displayChildName
                 );
+                } catch (err) {
+                  // A throw here left the button doing nothing at all.
+                  setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                  return;
+                }
                 if (!res.ok) setChatError(res.message);
               }}
               className="px-4 py-2 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold flex items-center gap-2 shadow transition"
@@ -753,36 +761,47 @@ export const SyllabusTracker: React.FC = () => {
           syllabusStatus: t.syllabusStatus,
         }));
 
-      let result;
-      if (editingChapterId) {
-        result = await updateSyllabusChapter(editingChapterId, {
-          name: chapterForm.name.trim(),
-          standardClass: chapterForm.standardClass,
-          targetExam: chapterForm.targetExam,
-          exams: [chapterForm.targetExam],
-          weightagePercent: chapterForm.weightagePercent,
-          expectedQuestions: chapterForm.expectedQuestions,
-          isHighYield: chapterForm.isHighYield,
-          topics: validTopics,
+      let result: { ok: boolean; message: string };
+      try {
+        if (editingChapterId) {
+          result = await updateSyllabusChapter(editingChapterId, {
+            name: chapterForm.name.trim(),
+            standardClass: chapterForm.standardClass,
+            targetExam: chapterForm.targetExam,
+            exams: [chapterForm.targetExam],
+            weightagePercent: chapterForm.weightagePercent,
+            expectedQuestions: chapterForm.expectedQuestions,
+            isHighYield: chapterForm.isHighYield,
+            topics: validTopics,
+          });
+        } else {
+          const newChapterId = `ch_${teacherSubject.toLowerCase().slice(0, 3)}_${Date.now().toString(36)}`;
+          result = await addSyllabusChapter({
+            id: newChapterId,
+            subject: teacherSubject,
+            name: chapterForm.name.trim(),
+            standardClass: chapterForm.standardClass,
+            targetExam: chapterForm.targetExam,
+            exams: [chapterForm.targetExam],
+            weightagePercent: chapterForm.weightagePercent,
+            expectedQuestions: chapterForm.expectedQuestions,
+            isHighYield: chapterForm.isHighYield,
+            formulaSheetAvailable: true,
+            status: 'Not Started',
+            topics: validTopics,
+          });
+        }
+      } catch (err) {
+        // A throw used to leave "Saving…" on forever and the typed chapter
+        // silently unsaved; keep the modal open and say why.
+        setChapterMsg({
+          ok: false,
+          text: userFacingMessage(String((err as Error)?.message || err), 'Chapter save nahi hua. Dobara try karein.'),
         });
-      } else {
-        const newChapterId = `ch_${teacherSubject.toLowerCase().slice(0, 3)}_${Date.now().toString(36)}`;
-        result = await addSyllabusChapter({
-          id: newChapterId,
-          subject: teacherSubject,
-          name: chapterForm.name.trim(),
-          standardClass: chapterForm.standardClass,
-          targetExam: chapterForm.targetExam,
-          exams: [chapterForm.targetExam],
-          weightagePercent: chapterForm.weightagePercent,
-          expectedQuestions: chapterForm.expectedQuestions,
-          isHighYield: chapterForm.isHighYield,
-          formulaSheetAvailable: true,
-          status: 'Not Started',
-          topics: validTopics,
-        });
+        return;
+      } finally {
+        setChapterBusy(false);
       }
-      setChapterBusy(false);
       // Honest outcome: the modal stays OPEN on a failure (so the typed chapter
       // is not lost) and shows why, instead of closing on a save that never
       // reached the database.
@@ -1054,11 +1073,18 @@ export const SyllabusTracker: React.FC = () => {
                           setChatError('Pick a student first — there is nobody to message yet.');
                           return;
                         }
-                        const res = await openDirectChat(
+                        let res: Awaited<ReturnType<typeof openDirectChat>>;
+                        try {
+                          res = await openDirectChat(
                           activeStudent.schoolConnectId,
                           activeStudent.studentName,
                           'Hello ' + activeStudent.studentName + ', I was reviewing your ' + teacherSubject + ' syllabus progress.'
                         );
+                        } catch (err) {
+                          // A throw here left the button doing nothing at all.
+                          setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                          return;
+                        }
                         if (!res.ok) setChatError(res.message);
                       }}
                       className="px-3 py-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg text-xs font-bold flex items-center gap-1.5 transition"
@@ -2003,11 +2029,18 @@ export const SyllabusTracker: React.FC = () => {
                     <Button variant="ghost"
                       onClick={async () => {
                         setChatError(null);
-                        const res = await openChatWithTeacher(
+                        let res: Awaited<ReturnType<typeof openChatWithTeacher>>;
+                        try {
+                          res = await openChatWithTeacher(
                           ch.subject,
                           undefined,
                           `Ma'am/Sir, I have a doubt in chapter ${ch.name}. Could you please guide me on the high-yield topics?`
                         );
+                        } catch (err) {
+                          // A throw here left the button doing nothing at all.
+                          setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
+                          return;
+                        }
                         if (!res.ok) setChatError(res.message);
                       }}
                       className="text-xs text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1 bg-blue-500/10 px-2.5 py-1 rounded-lg border border-blue-500/20"

@@ -114,6 +114,18 @@ describe('publish checklist (moderation queue nahi — bas publish ke waqt check
   });
 
   it('NCERT material paid nahi ho sakta (wo free hai)', () => {
+    // A price with no number in it is parsed as ₹0, i.e. a free download. The
+    // checklist used to pass it because it only asked "is it positive?".
+    // (\`₹ 299/-\` is deliberately NOT in this list: the parser reads the number
+    // out of it, so it is a real ₹299 listing, not a free one.)
+    for (const price of ['abc', 'Contact me', 'N/A']) {
+      const bad = publishChecklist({ ...good, price });
+      expect(bad.ok, price).toBe(false);
+      expect(bad.problems.join(' ')).toMatch(/sirf number/);
+    }
+    expect(publishChecklist({ ...good, price: 'Free' }).ok).toBe(true);
+    expect(publishChecklist({ ...good, price: '' }).ok).toBe(true);
+    expect(publishChecklist({ ...good, price: '299' }).ok).toBe(true);
     const check = publishChecklist({ ...good, title: 'NCERT Physics Class 12', price: '₹299' });
     expect(check.ok).toBe(false);
     expect(check.problems.join(' ')).toMatch(/NCERT/);
@@ -166,5 +178,30 @@ describe('sort — naye / rating / daam', () => {
     ];
     expect(sortStoreItems(same, 'price-low').map((i) => i.id)).toEqual(['b', 'a']);
     expect(same.map((i) => i.id)).toEqual(['a', 'b']);
+  });
+});
+
+describe('priceIsUnreadable / priceMeansFree', () => {
+  it('flags a price that would silently become a free download', async () => {
+    const { priceIsUnreadable } = await import('../storeScope');
+    // `parsePriceToPaise` keeps the digits, so "₹299" is a genuine ₹299 — only
+    // a price with NO digits at all loses its meaning and becomes free.
+    expect(priceIsUnreadable('₹?')).toBe(true);
+    expect(priceIsUnreadable('Contact me')).toBe(true);
+    expect(priceIsUnreadable('N/A')).toBe(true);
+  });
+
+  it('leaves genuinely free and genuinely paid prices alone', async () => {
+    const { priceIsUnreadable } = await import('../storeScope');
+    for (const price of ['', '   ', 'Free', 'FREE', '0', '—', '299', '₹299', '1,499']) {
+      expect(priceIsUnreadable(price)).toBe(false);
+    }
+  });
+
+  it('knows which prices mean free', async () => {
+    const { priceMeansFree } = await import('../storeScope');
+    expect(priceMeansFree('')).toBe(true);
+    expect(priceMeansFree('free')).toBe(true);
+    expect(priceMeansFree('299')).toBe(false);
   });
 });

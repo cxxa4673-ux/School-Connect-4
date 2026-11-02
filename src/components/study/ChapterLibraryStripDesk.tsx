@@ -60,7 +60,18 @@ export const ChapterLibraryStrip: React.FC<{
 
   /** Item ka file kholo (link resolve karke), warna Library me le jao. */
   const openItem = async (item: ResourceItem) => {
-    const url = await contentUrlFor(item);
+    let url: string | null = null;
+    try {
+      url = await contentUrlFor(item);
+    } catch {
+      /**
+       * Resolving a protected link needs a live session. A throw here left the
+       * chip doing nothing at all — no tab, no message, no navigation. Send the
+       * student to the Library view, which shows the material and its state.
+       */
+      openLibrary();
+      return;
+    }
     if (!url) {
       openLibrary();
       return;

@@ -3,6 +3,7 @@ import { CalendarDays, Check, Clock3, Mail, MapPin, RefreshCw, ShieldCheck, User
 import { useApp } from '../../context/AppContext';
 import type { InstitutionLinkRequest } from '../../types';
 import { isDemoUser } from '../../lib/userScope';
+import { formatAppDate } from '../../lib/appDate';
 import { Button } from '../ui/Button';
 import { EmptyState, InstitutionPageHead, Panel, RosterAvatar } from './InstitutionUi';
 
@@ -26,13 +27,13 @@ import { EmptyState, InstitutionPageHead, Panel, RosterAvatar } from './Institut
  *   • approving with no batch chosen leaves the student on the roster
  *     unassigned rather than inventing a batch.
  */
-const formatRequestDate = (value?: string): string => {
-  if (!value) return '';
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? ''
-    : date.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
-};
+/**
+ * A request stamp in the app's own timezone. `new Date(...).toLocaleDateString`
+ * rendered "Invalid Date" for an unparseable value and used the *browser's* zone
+ * for a real one, so the same request read differently on two devices.
+ */
+const formatRequestDate = (value?: string): string =>
+  value ? formatAppDate(value, '') : '';
 
 const InstitutionAffiliationPanel: React.FC<{ embedded?: boolean }> = ({ embedded = false }) => {
   const {

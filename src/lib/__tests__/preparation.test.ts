@@ -10,6 +10,7 @@ import {
   validateTemplate,
   mergePrepRecords,
   attemptKind,
+  latestAttempt,
   questionHasKey,
   type PracticeEvent,
   type PrepRecord,
@@ -225,5 +226,53 @@ describe("persistence and reading", () => {
     expect(ncertPdf("https://evil", 1)).toBeNull();
     expect(ncertPdf("leph1", -1)).toBeNull();
     expect(ncertPdf("leph1", 100)).toBeNull();
+  });
+});
+
+/**
+ * "Last Attempted Test Analysis" in the AI panel.
+ *
+ * `testAttempts` is stored newest-FIRST, so reading `arr[arr.length - 1]` gave
+ * the student's very first paper. The card said "you recently completed" and
+ * the Diagnose button then analysed a months-old mock.
+ */
+describe("latestAttempt — the card and the Diagnose button agree", () => {
+  const mk = (id: string, completedAt?: string) => ({ id, completedAt });
+
+  it("returns the newest attempt even when the list is oldest-first", () => {
+    const list = [
+      mk("old", "2026-02-01T10:00:00.000Z"),
+      mk("new", "2026-03-01T10:00:00.000Z"),
+      mk("mid", "2026-02-15T10:00:00.000Z"),
+    ];
+    expect(latestAttempt(list)?.id).toBe("new");
+  });
+
+  it("is order-independent — newest-first and shuffled lists agree", () => {
+    const newestFirst = [
+      mk("a", "2026-03-01T10:00:00.000Z"),
+      mk("b", "2026-02-01T10:00:00.000Z"),
+      mk("c", "2026-01-01T10:00:00.000Z"),
+    ];
+    const shuffled = [newestFirst[2], newestFirst[0], newestFirst[1]];
+    expect(latestAttempt(newestFirst)?.id).toBe("a");
+    expect(latestAttempt(shuffled)?.id).toBe("a");
+  });
+
+  it("keeps the newest of a parent mirror that flattens several children", () => {
+    const mirror = [
+      mk("child-1", "2026-03-02T10:00:00.000Z"),
+      mk("child-2", "2026-03-09T10:00:00.000Z"),
+      mk("child-1-old", "2026-01-09T10:00:00.000Z"),
+    ];
+    expect(latestAttempt(mirror)?.id).toBe("child-2");
+  });
+
+  it("does not let an undated row win, and never returns a bogus empty card", () => {
+    expect(latestAttempt([mk("dated", "2026-02-01T10:00:00.000Z"), mk("undated")])?.id).toBe("dated");
+    expect(latestAttempt([mk("undated"), mk("also-undated")])?.id).toBe("undated");
+    expect(latestAttempt([])).toBeNull();
+    expect(latestAttempt(null)).toBeNull();
+    expect(latestAttempt(undefined)).toBeNull();
   });
 });

@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { motion } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import {
-  availableForPayout,
+  payoutPosition,
   buildPayout,
   computeSellerStats,
   fetchOrders,
@@ -23,6 +23,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
@@ -146,10 +147,11 @@ export const SellerPanel: React.FC = () => {
         .slice(0, 5),
     [reviews, myItemIds],
   );
-  const claimablePaise = useMemo(
-    () => availableForPayout(orders, payouts, sellerId),
+  const payoutStanding = useMemo(
+    () => payoutPosition(orders, payouts, sellerId),
     [orders, payouts, sellerId],
   );
+  const claimablePaise = payoutStanding.availablePaise;
 
   /**
    * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
@@ -385,6 +387,15 @@ export const SellerPanel: React.FC = () => {
           </Button>
         </p>
 
+        {payoutStanding.debtPaise > 0 && (
+          /* Payout ho chuka, phir wahi order refund hua — kamai gir gayi par diya
+             hua paisa wahi raha. Pehle ye farq `max(0, …)` me chhup jata tha. */
+          <p className="mt-2 text-xs text-amber-300" role="status">
+            {formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par us order ka
+            refund ho gaya — ye rakam agli kamai se kat jayegi.
+          </p>
+        )}
+
         {refreshed && (
           <p className="mt-2 text-xs text-slate-500">
             {myOrders.length === 0
@@ -467,7 +478,7 @@ export const SellerPanel: React.FC = () => {
                 <span className="text-xs text-slate-200">{o.itemTitle}</span>
                 <span className="text-xs text-slate-400">
                   {o.buyerName || 'Student'} · {formatPaise(o.amountPaise)} ·{' '}
-                  {String(o.createdAt || '').slice(0, 10)}
+                  {dateInAppZoneFromIso(o.createdAt)}
                 </span>
                 <span className="ml-auto flex items-center gap-1.5">
                   <Button
@@ -599,7 +610,7 @@ export const SellerPanel: React.FC = () => {
                 </span>
                 {r.text && <span className="text-xs text-slate-400 truncate">“{r.text}”</span>}
                 <span className="ml-auto text-xs text-slate-500">
-                  {String(r.createdAt).slice(0, 10)}
+                  {dateInAppZoneFromIso(r.createdAt)}
                 </span>
               </li>
             ))}

@@ -64,11 +64,44 @@ export function pinnedVersionFor(rows: Entitlement[], itemId: string): number | 
 }
 
 /**
+ * Order statuses that end the right. `refund_review` is deliberately absent: a
+ * gateway refund whose outcome is unknown must not lock a paying buyer out of a
+ * book while the money is still with the seller. Only a settled refund (or a
+ * cancelled/failed payment) takes access away.
+ */
+const REVOKING_ORDER_STATUS = new Set(['refunded', 'cancelled', 'failed']);
+
+/**
  * Older purchases predate the entitlement table. A paid order still grants the
  * right, so it is folded in — but an explicit entitlement always wins, because
  * only it knows the version and the title snapshot.
+ *
+ * The order's CURRENT status still decides, though. The entitlement row is
+ * written once, when the order becomes paid, and a refund used to leave it
+ * untouched — so the shelf kept serving a book the buyer no longer owns. An
+ * entitlement whose own order was refunded is dropped here, on the client too,
+ * so a stale row (or one written before the server began revoking) can never
+ * re-open the file.
  */
 export function mergeWithOrders(rows: Entitlement[], orders: OrderLike[]): Entitlement[] {
+  const statusById = new Map<string, string>();
+  for (const order of orders) {
+    const id = String(order.id || '');
+    if (id) statusById.set(id, String(order.status || '').toLowerCase());
+  }
+  const paidItemIds = new Set<string>();
+  for (const order of orders) {
+    const itemId = String(order.itemId || '');
+    if (itemId && String(order.status || '').toLowerCase() === 'paid') paidItemIds.add(itemId);
+  }
+  const isRevokedByOrder = (row: Entitlement): boolean => {
+    const orderId = String(row.orderId || '');
+    if (!orderId) return false;
+    // Refunded once and bought again: the newer paid order is the live right, even
+    // if the entitlement row still points at the old one.
+    if (paidItemIds.has(String(row.itemId || ''))) return false;
+    return REVOKING_ORDER_STATUS.has(statusById.get(orderId) || '');
+  };
   const merged = new Map<string, Entitlement>();
   for (const order of orders) {
     if (String(order.status || '').toLowerCase() !== 'paid') continue;
@@ -86,6 +119,11 @@ export function mergeWithOrders(rows: Entitlement[], orders: OrderLike[]): Entit
   for (const row of rows) {
     const itemId = String(row.itemId || '');
     if (!itemId) continue;
+    // A settled refund beats the entitlement row, even when it still says active.
+    if (isRevokedByOrder(row)) {
+      merged.delete(itemId);
+      continue;
+    }
     const previous = merged.get(itemId);
     merged.set(itemId, {
       ...previous,

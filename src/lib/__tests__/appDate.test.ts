@@ -8,8 +8,13 @@ import {
   appToday,
   dateInAppZone,
   daysBetweenIso,
+  formatAppDate,
+  formatAppDateTime,
   isIsoDate,
+  mondayOfIso,
+  minutesInAppZone,
   recentDays,
+  weekdayOfIso,
 } from '../appDate';
 
 /** A real UTC instant, written out so the case reads like the clock. */
@@ -87,5 +92,90 @@ describe('isIsoDate', () => {
     expect(isIsoDate('22/10/2026')).toBe(false);
     expect(isIsoDate(20261022)).toBe(false);
     expect(isIsoDate(undefined)).toBe(false);
+  });
+});
+
+describe('weekdayOfIso / mondayOfIso — the week grid is a calendar fact', () => {
+  it('reads the weekday of the DATE, not of the device clock', () => {
+    // 2026-10-27 was a Tuesday in Kolkata, whatever timezone the test runs in.
+    expect(weekdayOfIso('2026-10-27')).toBe(2);
+    expect(weekdayOfIso('2026-10-25')).toBe(0); // Sunday
+    expect(weekdayOfIso('2026-10-26')).toBe(1); // Monday
+    expect(weekdayOfIso('2026-10-31')).toBe(6); // Saturday
+  });
+
+  it('refuses anything that is not a real date key', () => {
+    expect(weekdayOfIso('27/10/2026')).toBeNull();
+    expect(weekdayOfIso('2026-10-27T00:00:00Z')).toBeNull();
+    expect(mondayOfIso('nope')).toBe('');
+  });
+
+  it('lands on the Monday of the week — Sunday belongs to the week before', () => {
+    expect(mondayOfIso('2026-10-27')).toBe('2026-10-26'); // Tue → Mon
+    expect(mondayOfIso('2026-10-26')).toBe('2026-10-26'); // Mon → itself
+    expect(mondayOfIso('2026-10-30')).toBe('2026-10-26'); // Fri
+    expect(mondayOfIso('2026-10-25')).toBe('2026-10-19'); // Sun → previous Mon
+  });
+
+  it('keeps the Mon–Fri columns consecutive across a month end', () => {
+    const monday = mondayOfIso('2026-10-01'); // Thu 1 Oct 2026
+    expect(monday).toBe('2026-09-28');
+    expect([0, 1, 2, 3, 4].map((i) => addDaysIso(monday, i))).toEqual([
+      '2026-09-28',
+      '2026-09-29',
+      '2026-09-30',
+      '2026-10-01',
+      '2026-10-02',
+    ]);
+  });
+});
+
+describe('minutesInAppZone — the school clock, not the device clock', () => {
+  it('reads IST minutes regardless of where the device thinks it is', () => {
+    // 09:00 UTC = 14:30 IST
+    expect(minutesInAppZone(new Date('2026-10-27T09:00:00Z'))).toBe(14 * 60 + 30);
+    // 18:30 UTC = 00:00 IST the next day
+    expect(minutesInAppZone(new Date('2026-10-27T18:30:00Z'))).toBe(0);
+    // 18:29 UTC = 23:59 IST
+    expect(minutesInAppZone(new Date('2026-10-27T18:29:00Z'))).toBe(23 * 60 + 59);
+  });
+
+  it('answers 0 for junk instead of NaN (which would silence every comparison)', () => {
+    expect(minutesInAppZone(new Date('nope'))).toBe(0);
+  });
+});
+
+/**
+ * "Invalid Date" in the page.
+ *
+ * `new Date(row.createdAt).toLocaleDateString()` renders the literal string
+ * "Invalid Date" when the timestamp cannot be parsed — and `createdAt` arrives
+ * from JSONB columns, restored localStorage buckets and hand-edited rows. The
+ * parent dashboard, audit log, review list and result cards all printed it.
+ */
+describe('formatAppDate', () => {
+  it('formats a real timestamp in the product day', () => {
+    // 2026-10-21T19:00Z is 00:30 on the 22nd in Kolkata.
+    expect(formatAppDate('2026-10-21T19:00:00.000Z')).toBe('22 Oct 2026');
+  });
+
+  it('returns an em dash instead of "Invalid Date"', () => {
+    expect(formatAppDate('not a date')).toBe('—');
+    expect(formatAppDate('')).toBe('—');
+    expect(formatAppDate(null)).toBe('—');
+    expect(formatAppDate(undefined)).toBe('—');
+    expect(formatAppDate(Number.NaN)).toBe('—');
+    expect(formatAppDate('not a date')).not.toContain('Invalid');
+  });
+
+  it('accepts Date and epoch inputs', () => {
+    const d = new Date('2026-10-21T19:00:00.000Z');
+    expect(formatAppDate(d)).toBe('22 Oct 2026');
+    expect(formatAppDate(d.getTime())).toBe('22 Oct 2026');
+  });
+
+  it('formatAppDateTime carries the clock and the same guard', () => {
+    expect(formatAppDateTime('2026-10-21T19:00:00.000Z')).toMatch(/22 Oct 2026/);
+    expect(formatAppDateTime('garbage')).toBe('—');
   });
 });

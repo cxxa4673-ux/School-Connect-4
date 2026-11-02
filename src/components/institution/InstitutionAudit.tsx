@@ -3,11 +3,24 @@ import { History, RefreshCw, Search } from 'lucide-react';
 import { PAGE_SIZE } from '../../lib/pageSizes';
 import { CsvButton, downloadCsv, EmptyState, InstitutionPageHead, LoadingRows, Panel, Pager } from './InstitutionUi';
 import { useInstitutionAudit, type InstitutionAuditEntry } from './useInstitutionAudit';
-import { dateInAppZone } from '../../lib/appDate';
+import { dateInAppZone, formatAppDateTime } from '../../lib/appDate';
 
 const csvField = (value: unknown): string => {
   const text = String(value ?? '');
   return /[",\n\r]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+};
+
+/**
+ * ISO timestamp for the export, or the raw value when it is unreadable.
+ *
+ * `new Date('not-a-date').toISOString()` throws RangeError. One bad `created_at`
+ * (a truncated row, a hand-edited fixture) therefore aborted the whole export:
+ * the click produced no file and no message. The export now always completes.
+ */
+const csvTimestamp = (value: string | undefined): string => {
+  if (!value) return '';
+  const parsed = new Date(value);
+  return Number.isNaN(parsed.getTime()) ? value : parsed.toISOString();
 };
 
 const auditCsv = (rows: InstitutionAuditEntry[]): string => {
@@ -20,7 +33,7 @@ const auditCsv = (rows: InstitutionAuditEntry[]): string => {
         : '';
     lines.push(
       [
-        row.createdAt ? new Date(row.createdAt).toISOString() : '',
+        csvTimestamp(row.createdAt),
         row.action || '',
         row.actorRole || '',
         row.targetTable || '',
@@ -191,7 +204,7 @@ const InstitutionAudit: React.FC = () => {
                     return (
                       <tr key={entry.id}>
                         <td className="num-muted">
-                          {entry.createdAt ? new Date(entry.createdAt).toLocaleString('en-GB') : '—'}
+                          {formatAppDateTime(entry.createdAt)}
                         </td>
                         <td>
                           <span className="person-name">{entry.action || 'action'}</span>

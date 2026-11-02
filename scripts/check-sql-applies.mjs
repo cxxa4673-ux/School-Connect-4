@@ -394,6 +394,44 @@ if (setupOk) {
     schemaCols.get(r.table_name).add(r.column_name);
   }
 
+/**
+ * Top-level keys of the object literal that starts at `start` (the index of a
+ * `{`), or of each object in an array literal. Spreads, computed keys and
+ * nested objects are skipped — this is a shape check, not a parser.
+ */
+const objectLiteralKeys = (text, start) => {
+  const keys = [];
+  const isIdent = (ch) => /[A-Za-z0-9_$]/.test(ch || '');
+  for (let i = start; i < text.length; i++) {
+    if (text[i] !== '{') continue;
+    let depth = 0;
+    for (let j = i; j < text.length; j++) {
+      const ch = text[j];
+      if (ch === '{') { depth += 1; continue; }
+      if (ch === '}') {
+        depth -= 1;
+        if (depth === 0) { i = j; break; }
+        continue;
+      }
+      // Depth 1 only: a key directly inside this object, at the start of a
+      // property (`{` / `,` then `name:`), never a spread or a call.
+      if (depth === 1 && ch === ':' ) {
+        let k = j - 1;
+        while (k > 0 && /\s/.test(text[k])) k -= 1;
+        let name = '';
+        while (k > 0 && isIdent(text[k])) { name = text[k] + name; k -= 1; }
+        let before = k;
+        while (before > 0 && /\s/.test(text[before])) before -= 1;
+        if (name && (text[before] === '{' || text[before] === ',')) keys.push(name);
+      }
+      if (ch === '}' && depth === 0) break;
+    }
+    // Only the first literal (or the wrapper array) is inspected.
+    break;
+  }
+  return keys;
+};
+
   const findings = [];
   const files = CODE_ROOTS.flatMap((root) => walk(root));
   for (const file of files) {
@@ -417,6 +455,27 @@ if (setupOk) {
         // JSON paths (`prefs->theme`) and embedded resources are out of scope.
         if (col.includes('.') || col.includes('-')) continue;
         if (!cols.has(col)) findings.push(`${file}: ${table}.${col} via .${f[1]}() — column does not exist`);
+      }
+      /**
+       * Payload columns: `.insert({ … })`, `.update({ … })`, `.upsert({ … })`,
+       * `.insert([{ … }])`.
+       *
+       * The filter/select checks above catch a READ naming a missing column; a
+       * WRITE naming one failed the same way (`42703`) and was invisible here.
+       * That whole statement aborts, so a single stale key in one payload —
+       * e.g. a column a rename migration dropped — silently stopped the row
+       * from being written while the UI said "saved".
+       */
+      for (const write of chunk.matchAll(/\.(insert|update|upsert|insertMany)\(\s*/g)) {
+        const after = chunk.slice(write.index + write[0].length);
+        const braceAt = after.search(/\{|\[/);
+        if (braceAt === -1 || braceAt > 2) continue; // a variable / a builder, not a literal
+        for (const key of objectLiteralKeys(after, braceAt)) {
+          if (key.includes('.') || key.includes('-')) continue;
+          if (!cols.has(key)) {
+            findings.push(`${file}: ${table}.${key} via .${write[1]}() payload — column does not exist`);
+          }
+        }
       }
       for (const sel of chunk.matchAll(/\.select\(\s*'([^']*)'/g)) {
         const list = sel[1];

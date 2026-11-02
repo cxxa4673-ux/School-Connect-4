@@ -1,5 +1,6 @@
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
+import { formatAppDate } from '../../lib/appDate';
 import { Chip } from '../ui/Chip';
 import React, { useMemo, useState } from 'react';
 import { Brain, ChevronDown, ChevronRight, Circle as XCircle, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
@@ -183,7 +184,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                         <span className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">{q.subject}</span>
                         <span>{q.chapter}{q.topic && q.topic !== q.chapter ? ` · ${q.topic}` : ''}</span>
                         <span>· {q.examType} {q.year}</span>
-                        <span>· wrong {new Date(at).toLocaleDateString()}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
+                        <span>· wrong {formatAppDate(at)}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
                       </div>
                       <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
                       <div className="text-xs space-y-1">
@@ -284,7 +285,7 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
                   <div>
                     <h4 className="text-xs sm:text-sm font-bold text-white">{attempt.testTitle || 'Mock test'}</h4>
                     <span className="text-xs text-slate-400 font-mono">
-                      {attempt.completedAt ? new Date(attempt.completedAt).toLocaleDateString() : '—'} · {Math.round((attempt.timeSpentSeconds || 0) / 60)} min · {attempt.targetExam}
+                      {formatAppDate(attempt.completedAt)} · {Math.round((attempt.timeSpentSeconds || 0) / 60)} min · {attempt.targetExam}
                     </span>
                   </div>
                   <span className="text-xs font-bold text-cyan-400">{attempt.score} / {attempt.maxScore} marks</span>

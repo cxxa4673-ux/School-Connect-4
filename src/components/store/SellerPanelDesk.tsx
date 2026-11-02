@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import {
-  availableForPayout,
+  payoutPosition,
   buildPayout,
   computeSellerStats,
   fetchOrders,
@@ -22,6 +22,7 @@ import {
   updateOrderStatus,
 } from '../../services/storeService';
 import { storeBadge, listedStoreItems } from '../../lib/storeScope';
+import { dateInAppZoneFromIso } from '../../lib/appDate';
 import { setLibraryManageIntent } from '../../lib/libraryFocus';
 import { formatPaise, type StoreItem, type StoreOrder } from '../../types.store';
 import { StaggerItem, StaggerList } from '../ui/animations';
@@ -205,10 +206,11 @@ export const SellerPanel: React.FC = () => {
         .slice(0, 5),
     [reviews, myItemIds],
   );
-  const claimablePaise = useMemo(
-    () => availableForPayout(orders, payouts, sellerId),
+  const payoutStanding = useMemo(
+    () => payoutPosition(orders, payouts, sellerId),
     [orders, payouts, sellerId],
   );
+  const claimablePaise = payoutStanding.availablePaise;
 
   /**
    * Payout maango: itni kamai ab tak claim nahi hui, uske liye ek pending
@@ -483,6 +485,17 @@ export const SellerPanel: React.FC = () => {
                   settle karke &lsquo;paid&rsquo; mark karta hai.
                 </span>
               </p>
+              {payoutStanding.debtPaise > 0 && (
+                /* Payout ho chuka, phir wahi order refund hua: kamai gir gayi par
+                   diya hua paisa wahi raha. Pehle ye farq `max(0, …)` me chhup
+                   jata tha, isliye seller ko pata bhi nahi chalta tha. */
+                <p className="card-foot-note" role="status">
+                  <span>
+                    {formatPaise(payoutStanding.debtPaise)} pehle hi diya ja chuka hai, par
+                    us order ka refund ho gaya — ye rakam agli kamai se kat jayegi.
+                  </span>
+                </p>
+              )}
             </section>
           </div>
 
@@ -564,9 +577,7 @@ export const SellerPanel: React.FC = () => {
                     <SellerRow
                       key={o.id}
                       title={o.itemTitle}
-                      meta={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)} · ${String(
-                        o.createdAt || '',
-                      ).slice(0, 10)}`}
+                      meta={`${o.buyerName || 'Student'} · ${formatPaise(o.amountPaise)} · ${dateInAppZoneFromIso(o.createdAt)}`}
                       block
                     >
                       <Btn
@@ -701,7 +712,7 @@ export const SellerPanel: React.FC = () => {
                     <SellerRow
                       key={r.id}
                       title={r.userName || 'Student'}
-                      meta={String(r.createdAt).slice(0, 10)}
+                      meta={dateInAppZoneFromIso(r.createdAt)}
                       note={r.text ? `“${r.text}”` : undefined}
                     >
                       <span className="chip chip-marking">

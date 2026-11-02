@@ -297,6 +297,11 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
       } else {
         write(setError, res.error || 'Could not resend the code.');
       }
+    } catch (err) {
+      // A provider crash reaches here, not the `else` above: without this the
+      // button re-enabled itself and nothing was said, so "resend" looked like
+      // it had worked while no code was ever sent.
+      write(setError, err instanceof Error ? err.message : 'Could not resend the code.');
     } finally {
       write(setLoading, false);
     }

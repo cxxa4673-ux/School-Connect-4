@@ -15,10 +15,12 @@
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 export function SessionNoticeBanner(): React.ReactElement | null {
   const { isSessionDegraded, retrySessionUpgrade } = useApp();
   const [busy, setBusy] = useState(false);
+  const busyTimer = React.useRef<number | null>(null);
   const [dismissed, setDismissed] = useState(false);
 
   if (!isSessionDegraded || dismissed) return null;
@@ -28,10 +30,15 @@ export function SessionNoticeBanner(): React.ReactElement | null {
     setBusy(true);
     try {
       await retrySessionUpgrade();
+    } catch {
+      // The banner already states what a stuck device session means; this only
+      // stops the rejection becoming an uncaught promise on the click.
     } finally {
       // The banner disappears on its own once the upgrade lands (context flips
       // isSessionDegraded); this just releases the button.
-      setTimeout(() => setBusy(false), 1200);
+      // Re-armed so a second press cannot be released twice by the first
+      // press's timer (which re-enabled the button mid-retry).
+      rearmTimer(busyTimer, () => setBusy(false), 1200);
     }
   };
 

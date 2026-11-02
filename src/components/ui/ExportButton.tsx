@@ -14,6 +14,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Button } from './Button';
 import { useApp } from '../../context/AppContext';
 import { buildActivitySummary } from '../../lib/activity';
+import { latestAttempt } from '../../lib/preparation';
 import { exportTestResults, exportProgressReport } from '../../utils/pdfExport';
 
 type ExportKind = 'test' | 'progress';
@@ -51,7 +52,10 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
     await new Promise((r) => setTimeout(r, 60));
     try {
       if (kind === 'test') {
-        const attempt = testAttempts[0];
+        // Newest by `completedAt`, not by array position: a restored local
+        // bucket is not guaranteed newest-first, and exporting someone's first
+        // mock as "test result" is the wrong paper.
+        const attempt = latestAttempt(testAttempts);
         if (!attempt) {
           setToast('No test attempts to export yet');
           return;
@@ -65,20 +69,32 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
           0
         );
         const activity = buildActivitySummary(dailyGoals, testAttempts, 20);
+        // `undefined`, not 0: with no attempts there is no average, and the PDF
+        // says so instead of printing a 0 the student never scored.
         const avgScore = testAttempts.length
           ? Math.round(testAttempts.reduce((s, a) => s + a.score, 0) / testAttempts.length)
-          : 0;
+          : undefined;
         const avgAccuracy = testAttempts.length
           ? Math.round(testAttempts.reduce((s, a) => s + a.accuracy, 0) / testAttempts.length)
-          : 0;
+          : undefined;
         const bestPercentile = testAttempts.reduce((m, a) => Math.max(m, a.percentile || 0), 0);
+        // `testAttempts` arrives NEWEST first (AppContext sorts by
+        // `completedAt` descending and prepends each new attempt), so `[0]` is
+        // the latest paper, not the first one. Reading the ends in that order
+        // inverted the sign: a student who went 100 → 150 was exported as
+        // "−50%" growth. Sort a chronological copy, then compare first → last.
+        const chronological = [...testAttempts].sort((a, b) =>
+          String(a.completedAt || '').localeCompare(String(b.completedAt || '')),
+        );
+        const firstAttempt = chronological[0];
+        const lastAttempt = chronological[chronological.length - 1];
         const growth =
-          testAttempts.length >= 2
-            ? Math.round(
-                ((testAttempts[testAttempts.length - 1].score - testAttempts[0].score) /
-                  Math.max(1, testAttempts[0].score)) *
-                  100
-              )
+          chronological.length >= 2
+            ? firstAttempt.score > 0
+              ? Math.round(((lastAttempt.score - firstAttempt.score) / firstAttempt.score) * 100)
+              : lastAttempt.score > 0
+                ? 100
+                : 0
             : 0;
 
         // Subject mastery from real subjectScores

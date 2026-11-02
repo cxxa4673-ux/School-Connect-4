@@ -10,6 +10,7 @@
  */
 
 import { logger } from '../lib/logger';
+import { usableGeminiKey } from '../lib/geminiKey';
 import { UserRole, ExamType, TestAttempt, UserProfile, SyllabusChapter, SubjectName, AIChatMessage } from '../types';
 import { AI_UNAVAILABLE, forViewer, userFacingMessage } from '../lib/userFacingError';
 
@@ -215,6 +216,8 @@ export async function sendAIChatMessage(
   weakness?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
   weaknessKind?: 'linked' | 'pattern';
   suggestedActions?: Array<{ label: string; action: string }>;
+  /** A key was sent and the server refused its shape, so it did not answer. */
+  byokIgnored?: boolean;
 }> {
   const history = Array.isArray(messages) ? messages : [];
   const last = history[history.length - 1];
@@ -238,8 +241,8 @@ export async function sendAIChatMessage(
   }
   // Only the shape the server accepts; anything else is dropped here rather
   // than sent and rejected there.
-  const key = typeof byokKey === 'string' ? byokKey.trim() : '';
-  if (/^AIza[0-9A-Za-z_-]{30,70}$/.test(key)) body.byokKey = key;
+  const key = usableGeminiKey(byokKey);
+  if (key) body.byokKey = key;
 
   const data = await postJson<{
     reply?: string;
@@ -252,6 +255,7 @@ export async function sendAIChatMessage(
     tail?: Array<{ label: string; howMany: number; example?: string; from?: string }>;
     weaknessKind?: 'linked' | 'pattern';
     suggestedActions?: Array<{ label?: string; action?: string }>;
+    byokIgnored?: boolean;
   }>(
     '/api/ai/chat',
     body
@@ -283,6 +287,9 @@ export async function sendAIChatMessage(
     weaknessKind:
       Array.isArray(data.tail) && data.tail.length ? (data.weaknessKind === 'pattern' ? 'pattern' : 'linked') : undefined,
     suggestedActions,
+    // Only when it actually happened: every other caller compares this result
+    // shape field-for-field, and an always-present `undefined` is noise.
+    ...(data.byokIgnored === true ? { byokIgnored: true as const } : {}),
   };
 }
 

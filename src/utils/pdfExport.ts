@@ -182,9 +182,27 @@ export function exportProgressReport(report: ProgressReportInput, studentName: s
     let y = drawHeader(doc, 'Progress Report', studentName);
 
     if (report.targetExam) y = drawKV(doc, y, 'Target Exam', report.targetExam);
+    /**
+     * With zero attempts there is no average: printing "0 pts / 0%" reads as
+     * "you scored nothing" instead of "not measured yet", on a report the
+     * student may hand to a parent.
+     */
+    const hasTests = (report.totalTests ?? 0) > 0;
     y = drawKV(doc, y, 'Tests Completed', `${report.totalTests ?? 0}`);
-    y = drawKV(doc, y, 'Average Score', `${report.avgScore ?? 0} pts`, BRAND.blue);
-    y = drawKV(doc, y, 'Average Accuracy', `${report.avgAccuracy ?? 0}%`, BRAND.green);
+    y = drawKV(
+      doc,
+      y,
+      'Average Score',
+      hasTests ? `${report.avgScore ?? 0} pts` : 'not measured yet (no test attempts)',
+      hasTests ? BRAND.blue : BRAND.muted,
+    );
+    y = drawKV(
+      doc,
+      y,
+      'Average Accuracy',
+      hasTests ? `${report.avgAccuracy ?? 0}%` : 'not measured yet (no test attempts)',
+      hasTests ? BRAND.green : BRAND.muted,
+    );
     if (report.bestPercentile) y = drawKV(doc, y, 'Best Percentile', `${report.bestPercentile}`, BRAND.indigo);
     if (typeof report.growthRate === 'number') {
       y = drawKV(

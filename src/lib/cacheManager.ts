@@ -15,6 +15,7 @@
  */
 
 import { logger } from './logger';
+import { isBrowserOnline } from './networkStatus';
 import { storage, STORES, get, put, getStorageInfo } from './storage';
 
 export interface CacheOptions {
@@ -86,7 +87,9 @@ export class CacheManager {
         return cached.data;
       }
       // If offline or useStaleCache, return stale data
-      if (cached && (useStaleCache || !navigator.onLine)) {
+      // `navigator` does not exist in Node/SSR; the helper answers "assume
+      // online" there instead of throwing a ReferenceError inside an async read.
+      if (cached && (useStaleCache || !isBrowserOnline())) {
         logger.info(`[cache] Using stale cache for ${key} (offline mode)`);
         return cached.data;
       }
@@ -233,7 +236,9 @@ export class CacheManager {
   // ========================================================================
 
   private generateVersion(): string {
-    return `${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+    // `substr` is deprecated and its length argument counts from the start;
+    // `slice` is the same call with the semantics everyone actually means.
+    return `${Date.now()}-${Math.random().toString(36).slice(2, 11)}`;
   }
 
   private estimateSize(data: any): number {
@@ -312,5 +317,5 @@ export class CacheManager {
 // ============================================================================
 
 export const questionsCache = new CacheManager(STORES.QUESTIONS, 24 * 60 * 60 * 1000); // 24 hours
-export const testsCache = new CacheManager(STORES.TESTS, 12 * 60 * 60 * 1000); // 7 days
+export const testsCache = new CacheManager(STORES.TESTS, 12 * 60 * 60 * 1000); // 12 hours (the comment said 7 days, the TTL never was)
 export const userProgressCache = new CacheManager(STORES.PROGRESS, 7 * 24 * 60 * 60 * 1000);

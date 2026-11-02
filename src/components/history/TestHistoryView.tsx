@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { formatAppDate, formatAppTime } from '../../lib/appDate';
 import { attemptKind } from '../../lib/preparation';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { isSchoolLinked, prepExamsFor } from '../../lib/trackRules';
@@ -21,9 +22,21 @@ export const TestHistoryView: React.FC = () => {
   const [from, setFrom] = useState(''), [to, setTo] = useState(''), [sort, setSort] = useState('newest');
   const [page, setPage] = useState(1);
   const own = testAttempts.filter(a => a.userId === currentUser.id && !a.isSample);
+  /**
+   * Search / date / sort read fields defensively.
+   *
+   * A row that reached this screen from an older client or a hand-imported
+   * backup can be missing `testTitle` or `completedAt`; `.toLowerCase()` on
+   * `undefined` threw inside render and blanked the WHOLE history screen (the
+   * error boundary, not "no attempts"). A missing title is simply a row that
+   * does not match a search, and a missing date sorts as "oldest", never as a
+   * crash.
+   */
+  const titleOf = (a: typeof own[number]) => String(a.testTitle || '');
+  const stampOf = (a: typeof own[number]) => String(a.completedAt || '');
   const filtered = own.filter(a => (kind === 'All' || attemptKind(a, tests) === kind) && (exam === 'All' || a.targetExam === exam) &&
-    a.testTitle.toLowerCase().includes(search.toLowerCase()) && (!from || new Date(a.completedAt) >= new Date(from + 'T00:00:00')) && (!to || new Date(a.completedAt) <= new Date(to + 'T23:59:59.999')))
-    .sort((a,b) => sort === 'score' ? b.score-a.score : sort === 'oldest' ? a.completedAt.localeCompare(b.completedAt) : b.completedAt.localeCompare(a.completedAt));
+    titleOf(a).toLowerCase().includes(search.toLowerCase()) && (!from || new Date(a.completedAt) >= new Date(from + 'T00:00:00')) && (!to || new Date(a.completedAt) <= new Date(to + 'T23:59:59.999')))
+    .sort((a,b) => sort === 'score' ? (Number(b.score) || 0)-(Number(a.score) || 0) : sort === 'oldest' ? stampOf(a).localeCompare(stampOf(b)) : stampOf(b).localeCompare(stampOf(a)));
   const pages = Math.max(1, Math.ceil(filtered.length/10));
   const safePage = Math.min(page, pages);
   const visible = filtered.slice((safePage-1)*10, safePage*10);
@@ -145,11 +158,11 @@ export const TestHistoryView: React.FC = () => {
                   )}
                   <span className="text-slate-500">•</span>
                   <span className="text-xs text-slate-400 font-mono">
-                    {new Date(attempt.completedAt).toLocaleDateString()} at{' '}
-                    {new Date(attempt.completedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
+                    {formatAppDate(attempt.completedAt)} at{' '}
+                    {formatAppTime(attempt.completedAt)}
                   </span>
                 </div>
-                <h3 className="text-sm font-bold text-white">{attempt.testTitle}</h3>
+                <h3 className="text-sm font-bold text-white">{attempt.testTitle || 'Untitled paper'}</h3>
                 <div className="flex items-center gap-3 text-xs text-slate-400 pt-1">
                   <span>Correct: <strong className="text-emerald-400">{attempt.correctAnswers}</strong></span>
                   <span>Wrong: <strong className="text-rose-400">{attempt.incorrectAnswers}</strong></span>

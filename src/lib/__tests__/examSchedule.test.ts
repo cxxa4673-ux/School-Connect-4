@@ -47,3 +47,30 @@ describe('examSchedule', () => {
     expect(examTargetLabel('JEE Main', new Date(2027, 0, 2))).toBe('JEE Main 2027');
   });
 });
+
+describe('exam day itself', () => {
+  it('does not roll to next year at one minute past noon on exam day', () => {
+    // The window is anchored at noon. Comparing the anchor to `now` meant that
+    // 12:01 on exam day looked "passed", so a student sitting the paper saw the
+    // countdown jump a full year.
+    const justAfterNoon = new Date(2027, 0, 20, 12, 1, 0);
+    const d = nextExamDate('JEE Main', justAfterNoon)!;
+    expect(d.getFullYear()).toBe(2027);
+    expect(d.getDate()).toBe(20);
+  });
+
+  it('reads 0 days all through exam day, not 1 in the morning', () => {
+    expect(daysUntilExam('JEE Main', new Date(2027, 0, 20, 6, 30))).toBe(0);
+    expect(daysUntilExam('JEE Main', new Date(2027, 0, 20, 23, 30))).toBe(0);
+  });
+
+  it('counts calendar days, even from the evening before', () => {
+    expect(daysUntilExam('JEE Main', new Date(2027, 0, 19, 23, 0))).toBe(1);
+    expect(daysUntilExam('JEE Main', new Date(2027, 0, 10, 8, 0))).toBe(10);
+  });
+
+  it('rolls to next year the day AFTER the window', () => {
+    // 2027-01-21 → 2028-01-20 is 364 tomorrows (2028's leap day is in February).
+    expect(daysUntilExam('JEE Main', new Date(2027, 0, 21, 9, 0))).toBe(364);
+  });
+});

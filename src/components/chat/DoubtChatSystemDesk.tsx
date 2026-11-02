@@ -6,6 +6,7 @@
 // loads, so Vite emits it once — is what makes the messenger wear the
 // template. No behaviour is touched.
 import { logger } from '../../lib/logger';
+import { copyText } from '../../lib/clipboard';
 import React, { useState, useRef, useEffect, useMemo, useLayoutEffect } from 'react';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
@@ -33,6 +34,7 @@ import { avatarSrc } from '../../lib/avatar';
 import { useCalls } from '../../context/CallContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
 import { CallHistoryPanel } from './CallHistoryPanelDesk';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 /* -------------------------------------------------------------------------- *
  * Feed render model
@@ -367,6 +369,9 @@ export const DoubtChatSystem: React.FC = () => {
    */
   const [actionMenuId, setActionMenuId] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
+  /** Set when the clipboard refused — the menu item must not look successful. */
+  const [copyNotice, setCopyNotice] = useState<string | null>(null);
+  const copyNoticeTimer = React.useRef<number | null>(null);
   /** The message the next send will quote (`chat_messages.reply_to`). */
   const [replyTo, setReplyTo] = useState<{ senderName: string; text: string } | null>(null);
   const longPressRef = useRef<number | null>(null);
@@ -1032,9 +1037,16 @@ export const DoubtChatSystem: React.FC = () => {
       setCopiedId(msg.id);
       window.setTimeout(() => setCopiedId((cur) => (cur === msg.id ? null : cur)), 1400);
     };
-    if (navigator.clipboard?.writeText) {
-      navigator.clipboard.writeText(text).then(flash).catch(() => { /* clipboard blocked — no fake success */ });
-    }
+    // In an insecure context (http, some WebViews) `navigator.clipboard` does not
+    // exist and this branch simply fell through: "Copy text" did nothing. The
+    // shared helper falls back to the legacy textarea path and reports the truth.
+    void copyText(text).then((ok) => {
+      if (ok) flash();
+      else {
+        setCopyNotice('Clipboard blocked — select the message text and copy it by hand.');
+        rearmTimer(copyNoticeTimer, () => setCopyNotice(null), 4000);
+      }
+    });
   };
 
   /** Grow the composer with its content, up to ~4 lines. */
@@ -2032,9 +2044,13 @@ export const DoubtChatSystem: React.FC = () => {
                                           if (el.dataset.refreshed || !activeChannel?.id) return;
                                           el.dataset.refreshed = '1';
                                           const src = att.previewUrl || att.mediaUrl || '';
-                                          void refreshUploadUrl(src, activeChannel.id).then((fresh) => {
-                                            if (fresh && fresh !== src) el.src = fresh;
-                                          });
+                                          void refreshUploadUrl(src, activeChannel.id)
+                                            .then((fresh) => {
+                                              if (fresh && fresh !== src) el.src = fresh;
+                                            })
+                                            // A refused/expired link is the normal case here;
+                                            // it must not become an unhandled rejection.
+                                            .catch(() => { /* keep the broken-image state */ });
                                         }}
                                       />
                                       <div className="absolute inset-0 bg-[var(--ink)] opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-[var(--on-brand)] text-xs font-bold gap-1">
@@ -2172,6 +2188,11 @@ export const DoubtChatSystem: React.FC = () => {
                           >
                             {copiedId === msg.id && (
                               <span className="font-bold text-[var(--brand-ink)]">Copied</span>
+                            )}
+                            {copyNotice && (
+                              <span role="alert" className="font-bold text-[var(--danger-ink)]">
+                                {copyNotice}
+                              </span>
                             )}
                             <span>{msg.timestamp}</span>
                             {msg.isEdited && <span className="italic opacity-80">(edited)</span>}

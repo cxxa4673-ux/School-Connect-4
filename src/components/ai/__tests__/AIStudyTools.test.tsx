@@ -369,7 +369,7 @@ describe.each([['standard', AIStudyTools], ['desk', AIStudyToolsDesk]] as const)
   '%s AI Study Tools key badge',
   (_name, Tools) => {
     it('names the student’s own key when one is saved', async () => {
-      saveUserByokGeminiKey('stu-1', 'AIzaSyOwnKeyForStudyTools123');
+      saveUserByokGeminiKey('stu-1', 'AIzaSyD-ownKeyForStudyTools1234567890abcdefgh');
       render(<Tools />);
 
       const chip = await waitFor(() => {

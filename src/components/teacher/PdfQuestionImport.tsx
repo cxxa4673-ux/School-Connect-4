@@ -131,7 +131,14 @@ async function ocrPdf(
     }
   } finally {
     await worker.terminate().catch(() => undefined);
-    await doc.destroy();
+    // A cleanup failure must never replace the real error (or look like a
+    // successful OCR run). Tesseract/pdf.js keep the exception for their own
+    // teardown; the caller only needs to know the import failed.
+    try {
+      await doc.destroy();
+    } catch {
+      /* already torn down */
+    }
   }
   onProgress(total, total, 'Done');
   const text = pages.join('\n');
@@ -219,7 +226,7 @@ export const PdfQuestionImport: React.FC<PdfQuestionImportProps> = ({
       runParse(extracted.text);
     } catch (err) {
       setReadError(
-        `OCR could not run (${(err as Error)?.message || 'unknown error'}). Check the connection — the OCR engine is downloaded once — or paste the text below.`,
+        `OCR could not run (${userFacingMessage((err as Error)?.message || '', 'engine load failed')}). Check the connection — the OCR engine is downloaded once — or paste the text below.`,
       );
       setStage('pick');
     } finally {

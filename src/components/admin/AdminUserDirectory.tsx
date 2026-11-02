@@ -39,8 +39,17 @@ export const AdminUserDirectory: React.FC = () => {
     setRows([]);
     setSearchedQuery(clean);
     setHasSearched(true);
-    const result = await searchPlatformAdminUsers(clean, profile);
-    setLoading(false);
+    let result: Awaited<ReturnType<typeof searchPlatformAdminUsers>>;
+    try {
+      result = await searchPlatformAdminUsers(clean, profile);
+    } catch {
+      // A throw skipped `setLoading(false)`, so Search stayed disabled on a
+      // query that never answered — with an empty result table and no message.
+      setError('User lookup failed. Retry the search.');
+      return;
+    } finally {
+      setLoading(false);
+    }
     if (!result.ok) {
       setError(result.message || 'User lookup failed. Retry the search.');
       return;

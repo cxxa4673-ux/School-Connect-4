@@ -2,6 +2,7 @@ import { RevisionSchedule } from './RevisionSchedule';
 import React, { useState, useEffect, useMemo } from 'react';
 import { ownSyllabusRecord, withOwnProgress, topicProgress } from '../../lib/syllabusProgress';
 import { useApp } from '../../context/AppContext';
+import { userFacingMessage } from '../../lib/userFacingError';
 import { createTestAudienceGate } from '../../lib/testListAudience';
 import { todaysGoals, currentStreakDays as computeStreak } from '../../lib/dailyGoals';
 import {
@@ -40,7 +41,9 @@ import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
+import { latestAttempt as latestAttemptOf } from '../../lib/preparation';
 import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests } from '../../lib/trackRules';
+import { rearmTimer } from '../../lib/dismissTimer';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
   Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
@@ -110,13 +113,14 @@ export const StudentDashboard: React.FC = () => {
   // School-Connect ID so it can be sent to the parent.
   const parentLinked = !!(parentChannel || linkedParent);
   const [idCopied, setIdCopied] = useState(false);
+  const idCopiedTimer = React.useRef<number | null>(null);
   const copyStudentId = async () => {
     const id = currentUser.schoolConnectId || '';
     try {
       await navigator.clipboard.writeText(id);
       setIdCopied(true);
       setPeopleMsg('Your School-Connect ID was copied — send it to your parent so they can link you.');
-      window.setTimeout(() => setIdCopied(false), 2500);
+      rearmTimer(idCopiedTimer, () => setIdCopied(false), 2500);
     } catch {
       setPeopleMsg(`Copy this ID and send it to your parent: ${id}`);
     }
@@ -212,7 +216,15 @@ export const StudentDashboard: React.FC = () => {
 
   const [activeSubjectTab, setActiveSubjectTab] = useState<DashboardSubjectTab>('All');
 
-  const latestAttempt = testAttempts[0];
+  /**
+   * The scorecard the "latest attempt" cards talk about.
+   *
+   * `testAttempts[0]` assumed the array is newest-first. Supabase mode sorts it,
+   * but the local buckets (restored backups, seeded demo data, an account that
+   * came back from another device) keep insertion order — so the dashboard could
+   * headline a months-old mock. `latestAttempt()` sorts by `completedAt`.
+   */
+  const latestAttempt = useMemo(() => latestAttemptOf(testAttempts), [testAttempts]);
   // An independent aspirant may still choose to take a test, but their home
   // dashboard must not imply that they belong to an institution's CBT setup.
   const isIndependentAspirant = currentUser.accountType === 'independent' || !currentUser.institutionId;
@@ -270,7 +282,20 @@ export const StudentDashboard: React.FC = () => {
     }
     return worst;
   })();
-  const showWeaknessCard = testAttempts.length > 0;
+  /**
+   * Only when the latest attempt actually had a miss.
+   *
+   * This used to render for any student with at least one attempt, so a student
+   * who scored full marks on their latest test was still told "You missed
+   * questions in a few topics on your latest test" under a "Spaced Repetition
+   * Due" badge. A perfect paper has no weakness to diagnose.
+   */
+  const latestHadMiss =
+    !!latestAttempt &&
+    Number.isFinite(latestAttempt.correctAnswers) &&
+    Number.isFinite(latestAttempt.totalQuestions) &&
+    latestAttempt.correctAnswers < latestAttempt.totalQuestions;
+  const showWeaknessCard = testAttempts.length > 0 && latestHadMiss;
 
   // Calculate syllabus stats — scoped to student's class if set, otherwise all syllabus
   const scopedSyllabus = useMemo(() => {
@@ -693,7 +718,15 @@ export const StudentDashboard: React.FC = () => {
                 </span>
               </div>
               <p className="text-xs text-slate-300 mt-1">
-                You missed questions in <strong className="text-amber-200">{weakSubject || 'a few topics'}</strong> on your latest {latestAttemptLabel}.{' '}
+                {weakSubject ? (
+                  <>
+                    You missed questions in{' '}
+                    <strong className="text-amber-200">{weakSubject}</strong> on your latest{' '}
+                    {latestAttemptLabel}.{' '}
+                  </>
+                ) : (
+                  <>You missed questions on your latest {latestAttemptLabel}.{' '}</>
+                )}
                 {aiBoosterTest
                   ? 'A 10-minute targeted booster test is ready.'
                   : `No booster test is published yet — ask the tutor below or ${browseTestsCtaLabel.toLowerCase()}.`}
@@ -818,12 +851,19 @@ export const StudentDashboard: React.FC = () => {
               // FIX(C5): openChatWithTeacher is async now — it resolves a real
               // teacher and CREATES the channel when none exists, instead of
               // dead-ending with "ask your institution".
-              if (facultyChannel) {
-                const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
-                setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
-              } else {
-                const res = await openChatWithTeacher('Physics' as never);
-                setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
+              try {
+                if (facultyChannel) {
+                  const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
+                  setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
+                } else {
+                  const res = await openChatWithTeacher('Physics' as never);
+                  setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
+                }
+              } catch (err) {
+                // A throw made this card do nothing at all when tapped.
+                setPeopleMsg(
+                  userFacingMessage(String((err as Error)?.message || err), 'Faculty chat khul nahi paya — connection check karke dobara try karein.'),
+                );
               }
             }}
             title="Open your 1-on-1 teacher doubt chat"
