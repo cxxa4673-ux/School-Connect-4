@@ -73,6 +73,29 @@ export const isSchoolLinked = (
 };
 
 /**
+ * The direct-to-consumer ("independent") account — the ONLY account that pays
+ * for its own plan.
+ *
+ * Everything school-linked is "dependent": the institution buys the seat, so a
+ * paid-plan ad (Pro Pass cards, AI Booster, "Unlock for ₹X", Institute Plans
+ * price grid) is noise at best and a double charge at worst. Read the LIVE
+ * `institutionId`, never just the signup-time `accountType`: a student who
+ * joined a school later still carries `accountType: 'independent'`, and the
+ * `'indep'` placeholder is not a school (see `isSchoolLinked`).
+ *
+ * `accountType === 'institution'` is treated as dependent even before the
+ * invite/approval flow stamps `institutionId`, so a pending school account is
+ * never upsold a personal pass in the meantime.
+ */
+export const isIndependentAccount = (
+  u: Pick<UserProfile, 'role' | 'accountType' | 'institutionId'> | null | undefined,
+): boolean => {
+  if (!u) return false;
+  if (u.accountType === 'institution') return false;
+  return !isSchoolLinked(u);
+};
+
+/**
  * The prep track as a list — ALWAYS use this instead of reading
  * `enrolledExams` / `targetExam` directly.
  *

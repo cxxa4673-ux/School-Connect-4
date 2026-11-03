@@ -42,6 +42,8 @@ Located inside `AdminConsoleView` (`Operations` → `Plans & Monetization`), des
 
 Instead of confusing students with separate "Practice Pass" vs "AI Pass" tiers, Independent students get **1 Free Starter Plan** and **1 Unified "All-in-One Pro Pass"** (scoped by class band: Junior Class 1–8 vs Senior Class 9–12/Dropper). All prices, MRPs, badges, and quotas are **live-editable** from Tab 1.
 
+**UI visibility rule (student dashboard):** paid-plan ads belong to **independent accounts only**. A dependent (school-linked) student's seat is bought by their school, so `PlanEntitlementBanner` never shows them the "Unlock 3-in-1 Pro Pass" CTA, the Pro Pass / AI Booster plan cards, the Class 8→9 upgrade upsell, or the Institute Plans (A/B/C) price grid — not even when their seat is on-hold or the school license is not running. They still see account facts (campus seat status, AI quota strip, BYOK key, frozen personal-pass bank, receipts). Independence is read from the live `institutionId` via `isIndependentAccount()` in `src/lib/trackRules.ts`, **not** the signup-time `accountType`: a student who joins a school later keeps `accountType: 'independent'`, and `'indep'` is a placeholder, not a school.
+
 ### 3.1 Independent Student Pricing (20–30% Low-Margin Defaults)
 
 | Validity | 👶 Junior Pro Pass (Class 1 – 8)<br>*(69 Books + Boards + Mind Maps + AI + Calls)* | 🚀 Senior & Exam Pro Pass (Class 9 – 12 & Dropper)<br>*(69 Books + Board SQPs + 6-Tab PYQ + Custom CBT + AI)* | Est. Server/AI Cost vs Net Margin |

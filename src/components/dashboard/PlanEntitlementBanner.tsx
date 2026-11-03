@@ -14,6 +14,7 @@ import {
   ChevronUp,
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
+import { isIndependentAccount } from '../../lib/trackRules';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import {
@@ -48,6 +49,15 @@ import { describeSavedKeyStatus } from '../../lib/aiKeySource';
 
 export const PlanEntitlementBanner: React.FC = () => {
   const { currentUser, institution } = useApp();
+  /**
+   * Paid-plan ads belong to INDEPENDENT accounts only. A dependent
+   * (school-linked) student's seat is bought by their school, so showing them
+   * a "Unlock 3-in-1 Pro Pass" CTA, booster/upgrade upsells or the Institute
+   * Plans price grid is both pointless and an invitation to pay twice. The
+   * status header, AI quota strip, BYOK key and existing-pass receipts stay —
+   * those are account facts, not an ad. See `isIndependentAccount`.
+   */
+  const showPaidPlans = isIndependentAccount(currentUser);
   const [config, setConfig] = useState<PlatformMonetizationConfig>(() => loadMonetizationConfig());
   const [tick, setTick] = useState(0);
   const [expandedPlans, setExpandedPlans] = useState(false);
@@ -178,14 +188,23 @@ export const PlanEntitlementBanner: React.FC = () => {
    */
   const trackedPlanViews = React.useRef<Set<string>>(new Set());
   useEffect(() => {
-    if (!expandedPlans) return;
+    if (!expandedPlans || !showPaidPlans) return;
     if (eff.hasFullProAccess || eff.schoolActiveAndLicensed) return;
     for (const plan of visiblePlans) {
       if (trackedPlanViews.current.has(plan.id)) continue;
       trackedPlanViews.current.add(plan.id);
       trackPlanView(plan.id);
     }
-  }, [expandedPlans, visiblePlans, eff.hasFullProAccess, eff.schoolActiveAndLicensed]);
+  }, [expandedPlans, showPaidPlans, visiblePlans, eff.hasFullProAccess, eff.schoolActiveAndLicensed]);
+
+  /**
+   * A school can approve a join request while this dashboard is open. The plan
+   * picker must disappear the moment the account becomes dependent instead of
+   * staying expanded behind a now-hidden button.
+   */
+  useEffect(() => {
+    if (!showPaidPlans) setExpandedPlans(false);
+  }, [showPaidPlans]);
 
   const classSwitchUpgrade = useMemo(
     () => checkClassSwitchUpgradeNeeded(eff.subscription, currentUser?.standardClass, config),
@@ -367,6 +386,11 @@ export const PlanEntitlementBanner: React.FC = () => {
   // Class 1-8 students cannot add or use personal AI keys
   const canUseByok = classBand === 'senior' || role === 'teacher';
 
+  /** A dependent junior student is never told to buy a pass for AI tools. */
+  const juniorAiLockedCopy = showPaidPlans
+    ? '🔒 Available in Class 9+ — upgrade to Pro Pass for AI Study Tools'
+    : '🔒 Available in Class 9+ — your school manages AI access';
+
   return (
     <section
       className="plan-entitlement-banner rounded-2xl border border-slate-800 bg-slate-900/90 p-4 sm:p-5 space-y-3"
@@ -396,15 +420,25 @@ export const PlanEntitlementBanner: React.FC = () => {
                   Full Classroom Tests, 69 Books, 6-Tab PYQ Explorer, Revise Hub &amp; AI Study Tools unlocked via your institution.
                 </p>
               </>
-            ) : eff.isSchoolLinked && eff.seatStatus === 'hold' ? (
+            ) : role === 'student' && !showPaidPlans ? (
+              /**
+               * Dependent student whose seat is on hold / license not running.
+               * The old copy sold them a "Personal Pro Pass" here — but their
+               * school buys the subscription, so there is nothing for them to
+               * purchase. Tell them who fixes the seat instead.
+               */
               <>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm font-bold text-amber-200">
-                    ⏸️ School Seat Currently On-Hold ({eff.license?.institutionName || 'Institution'})
+                    {eff.seatStatus === 'hold' ? '⏸️' : '🏫'}{' '}
+                    {eff.seatStatus === 'hold' ? 'School Seat On-Hold' : 'School-Managed Seat'} ({eff.license?.institutionName || currentUser.institutionName || 'Your School'})
+                  </span>
+                  <span className="rounded-full border border-amber-500/40 bg-amber-500/10 px-2.5 py-0.5 text-xs font-bold text-amber-300">
+                    School subscription
                   </span>
                 </div>
                 <p className="mt-0.5 text-xs text-slate-400">
-                  Classroom tests are paused by your school admin. You can unlock Self-Study (PYQs, 69 Books, Custom CBT &amp; AI) with a Personal Pro Pass—it will automatically freeze when your school seat resumes!
+                  Your school buys your subscription — you don't need a personal pass. Ask your school admin to reactivate your seat if classroom tests are paused.
                 </p>
               </>
             ) : currentUser.role === 'teacher' ? (
@@ -474,7 +508,7 @@ export const PlanEntitlementBanner: React.FC = () => {
             </Button>
           )}
 
-          {!eff.schoolActiveAndLicensed && (
+          {showPaidPlans && !eff.schoolActiveAndLicensed && (
             <Button
               variant="primary"
               size="sm"
@@ -503,8 +537,8 @@ export const PlanEntitlementBanner: React.FC = () => {
         </div>
       )}
 
-      {/* Lock 2: Class 8 -> Class 9–12 Switch Upgrade Alert */}
-      {classSwitchUpgrade.required && (
+      {/* Lock 2: Class 8 -> Class 9–12 Switch Upgrade Alert (independent accounts only) */}
+      {showPaidPlans && classSwitchUpgrade.required && (
         <div className="rounded-xl border border-amber-500/40 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
           <span>⚠️ {classSwitchUpgrade.message}</span>
           <Button
@@ -539,7 +573,7 @@ export const PlanEntitlementBanner: React.FC = () => {
       {/* Scenario 7: 80-Day Inactivity Warning */}
       {inactivityInfo.shouldSend80DayWarning && (
         <div className="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2 text-xs text-rose-200">
-          ⚠️ Storage Saver Notice: Accounts without an active pass that remain inactive for {config.inactivityDeleteDays} days are auto-cleaned. Your login today keeps your account active!
+          ⚠️ Storage Saver Notice: Accounts that remain inactive for {config.inactivityDeleteDays} days are auto-cleaned. Your login today keeps your account active!
         </div>
       )}
 
@@ -549,7 +583,7 @@ export const PlanEntitlementBanner: React.FC = () => {
           <span>
             💬 <b>AI Chat:</b>{' '}
             {!canUseByok && !eff.schoolActiveAndLicensed
-              ? '🔒 Available in Class 9+ — upgrade to Pro Pass for AI Study Tools'
+              ? juniorAiLockedCopy
               : aiChatMeter.usingByok
                 ? eff.subscription.byokGeminiKey
                   ? 'Own key · 200/day'
@@ -561,7 +595,7 @@ export const PlanEntitlementBanner: React.FC = () => {
           <span>
             ⚡ <b>10 AI Study Tools:</b>{' '}
             {!canUseByok && !eff.schoolActiveAndLicensed
-              ? '🔒 Available in Class 9+ — upgrade to Pro Pass for AI Study Tools'
+              ? juniorAiLockedCopy
               : aiToolsMeter.usingByok
                 ? eff.subscription.byokGeminiKey
                   ? 'Own key · 200/day'
@@ -610,59 +644,61 @@ export const PlanEntitlementBanner: React.FC = () => {
         </p>
       )}
 
-      {/* Institute Plans — Always Visible */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
-          🏫 Institute Plans (A / B / C) — School Subscription
-        </p>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          {config.schoolPlans.map((plan) => (
-            <div
-              key={plan.id}
-              className={`rounded-xl border p-4 flex flex-col justify-between gap-3 ${
-                plan.tier === 'B'
-                  ? 'border-2 border-emerald-600/50 bg-emerald-950/20'
-                  : 'border-slate-800 bg-slate-900'
-              }`}
-            >
-              {plan.tier === 'B' && (
-                <span className="inline-block self-start rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
-                  ⭐ MOST POPULAR
-                </span>
-              )}
-              <div>
-                <div className="flex items-center justify-between gap-1">
-                  <span className="text-sm font-bold text-slate-100">
-                    {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
+      {/* School-subscription prices are an ad — independent accounts only. */}
+      {showPaidPlans && (
+        <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
+          <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+            🏫 Institute Plans (A / B / C) — School Subscription
+          </p>
+          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {config.schoolPlans.map((plan) => (
+              <div
+                key={plan.id}
+                className={`rounded-xl border p-4 flex flex-col justify-between gap-3 ${
+                  plan.tier === 'B'
+                    ? 'border-2 border-emerald-600/50 bg-emerald-950/20'
+                    : 'border-slate-800 bg-slate-900'
+                }`}
+              >
+                {plan.tier === 'B' && (
+                  <span className="inline-block self-start rounded-full bg-emerald-600 px-2 py-0.5 text-xs font-bold text-white">
+                    ⭐ MOST POPULAR
                   </span>
-                  <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                )}
+                <div>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-sm font-bold text-slate-100">
+                      {plan.tier === 'A' ? '📦 Starter' : plan.tier === 'B' ? '🚀 Complete' : '🏆 Pro'}
+                    </span>
+                    <span className="text-xs text-slate-500">Plan {plan.tier}</span>
+                  </div>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="text-2xl font-extrabold text-white">₹{plan.monthlyPricePerSeatInr}</span>
+                    <span className="text-xs text-slate-500">/student/mo</span>
+                  </div>
+                  <p className="mt-1 text-xs text-slate-400">₹{plan.yearlyPricePerSeatInr}/yr</p>
                 </div>
-                <div className="mt-2 flex items-baseline gap-2">
-                  <span className="text-2xl font-extrabold text-white">₹{plan.monthlyPricePerSeatInr}</span>
-                  <span className="text-xs text-slate-500">/student/mo</span>
+                <div className="space-y-1 text-xs text-slate-400">
+                  <p>👥 {plan.teacherCount} teachers</p>
+                  <p>📚 {plan.booksChaptersPerSubject >= 999 ? 'All books' : plan.booksChaptersPerSubject + ' chapters'}</p>
+                  <p>📝 {plan.pyqDailyLimit >= 9999 ? 'Unlimited PYQ' : plan.pyqDailyLimit + ' PYQ/day'}</p>
+                  <p>🤖 {plan.aiChatDaily} AI msgs/day</p>
+                  {plan.photoDoubtDaily > 0 && <p>📸 {plan.photoDoubtDaily} photo doubts/day</p>}
+                  {plan.aiVoiceDaily > 0 && <p>🔊 {plan.aiVoiceDaily} voice clips/day</p>}
+                  <p>📞 {plan.callsDailyMinutes} min calls/day</p>
+                  {plan.customTestsPerMonth > 0 && <p>📝 {plan.customTestsPerMonth} tests/month</p>}
+                  <p>📊 {plan.analyticsHistoryDays}-day analytics</p>
                 </div>
-                <p className="mt-1 text-xs text-slate-400">₹{plan.yearlyPricePerSeatInr}/yr</p>
+                <p className="text-xs text-slate-500">
+                  {currentUser.role === 'teacher'
+                    ? 'Connect your institution to this plan tier.'
+                    : 'Joining a school? Your school picks and pays for the tier.'}
+                </p>
               </div>
-              <div className="space-y-1 text-xs text-slate-400">
-                <p>👥 {plan.teacherCount} teachers</p>
-                <p>📚 {plan.booksChaptersPerSubject >= 999 ? 'All books' : plan.booksChaptersPerSubject + ' chapters'}</p>
-                <p>📝 {plan.pyqDailyLimit >= 9999 ? 'Unlimited PYQ' : plan.pyqDailyLimit + ' PYQ/day'}</p>
-                <p>🤖 {plan.aiChatDaily} AI msgs/day</p>
-                {plan.photoDoubtDaily > 0 && <p>📸 {plan.photoDoubtDaily} photo doubts/day</p>}
-                {plan.aiVoiceDaily > 0 && <p>🔊 {plan.aiVoiceDaily} voice clips/day</p>}
-                <p>📞 {plan.callsDailyMinutes} min calls/day</p>
-                {plan.customTestsPerMonth > 0 && <p>📝 {plan.customTestsPerMonth} tests/month</p>}
-                <p>📊 {plan.analyticsHistoryDays}-day analytics</p>
-              </div>
-              <p className="text-xs text-slate-500">
-                {currentUser.role === 'teacher'
-                  ? 'Connect your institution to this plan tier.'
-                  : 'Your school assigns students to plan tiers.'}
-              </p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Optional BYOK Personal AI Access Key Drawer */}
       {showByokBox && canUseByok && (
@@ -786,8 +822,8 @@ export const PlanEntitlementBanner: React.FC = () => {
         </div>
       )}
 
-      {/* Expandable Plans Section */}
-      {expandedPlans && (
+      {/* Expandable paid plans / teacher connect — independent accounts only */}
+      {showPaidPlans && expandedPlans && (
         <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-4">
           {currentUser.role === 'teacher' ? (
             <div className="rounded-xl border border-amber-500/30 bg-amber-950/30 p-4 space-y-2">
