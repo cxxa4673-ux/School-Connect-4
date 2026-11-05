@@ -255,8 +255,27 @@ for (const method of ['get', 'post', 'put', 'patch', 'delete', 'all'] as const) 
   };
 }
 
-// Enable trusting the front reverse proxy (nginx / Cloud Run) for accurate client IP identification
-app.set('trust proxy', 1);
+// Reverse-proxy trust.
+//
+// Express reads the client IP out of `X-Forwarded-For` when this is set, and
+// every rate limiter in this file is keyed on that IP. `1` (trust the last hop)
+// is right for Vercel/Cloud Run/nginx — and WRONG for a server that is exposed
+// directly, where anyone can send `X-Forwarded-For: 1.2.3.4` and rotate their
+// way past every budget: auth, OTP, AI, signup.
+//
+// So it is configuration, not a guess: TRUST_PROXY=false | true | <hop count>.
+// The default keeps today's behaviour (1) because changing it silently would
+// collapse every self-hosted deployment behind nginx into ONE rate-limit bucket.
+const TRUST_PROXY_RAW = String(process.env.TRUST_PROXY ?? '').trim().toLowerCase();
+const TRUST_PROXY: boolean | number =
+  TRUST_PROXY_RAW === 'false' || TRUST_PROXY_RAW === '0'
+    ? false
+    : TRUST_PROXY_RAW === 'true'
+      ? true
+      : TRUST_PROXY_RAW && Number.isFinite(Number(TRUST_PROXY_RAW))
+        ? Math.max(0, Number(TRUST_PROXY_RAW))
+        : 1;
+app.set('trust proxy', TRUST_PROXY);
 const PORT = Number(process.env.PORT) || 3000;
 
 // A few managed hosts (for example, a plain Render/Railway service) do not
@@ -454,6 +473,19 @@ if (IS_PROD && envValue('VITE_GEMINI_API_KEY')) {
   console.warn(
     'WARNING: VITE_GEMINI_API_KEY is set in production — this key will be publicly ' +
     'exposed in the browser bundle. Remove it and rely on server-side GEMINI_API_KEY instead.'
+  );
+}
+
+// 9b-ii. SECURITY: the reverse-proxy setting decides what every rate limiter
+//     believes the client IP is. Left unset on a production server, a direct
+//     deployment accepts a spoofed `X-Forwarded-For` and every budget in this
+//     file (auth, OTP, AI, signup) can be rotated through at will.
+if (IS_PROD && !TRUST_PROXY_RAW) {
+  console.warn(
+    '[Config Notice] TRUST_PROXY is not set, so the server assumes ONE proxy hop. ' +
+      'Behind nginx / Cloud Run / Vercel that is correct. On a server exposed directly to the ' +
+      'internet it lets anyone spoof X-Forwarded-For and bypass every rate limit — set ' +
+      'TRUST_PROXY=false there (see .env.example).'
   );
 }
 
@@ -889,6 +921,10 @@ const pyqCheckLimiter = makeLimiter('rl:pyq', 60 * 1000, 60, 'Too many answer ch
 const bankInstallLimiter = makeLimiter('rl:bankinstall', 60 * 1000, 30, 'Too many requests. Please wait a minute and retry.');
 // H4 — parent-link endpoints.
 const parentLinkLimiter = makeLimiter('rl:plink', 60 * 1000, 20, 'Too many link requests. Please wait a minute and retry.');
+// CSP violation reports land here (Vercel's Report-Only policy). A browser sends
+// a burst on first load, so this is generous — it exists to stop a report flood
+// from becoming a log flood, not to gate anything a user does.
+const cspReportLimiter = makeLimiter('rl:csp', 60 * 1000, 60, 'Too many reports.');
 const institutionLimiter = makeLimiter('rl:inst', 60 * 1000, 30, 'Too many institution updates. Please wait a minute and retry.');
 
 // ── Demo school ─────────────────────────────────────────────────────────────
@@ -1097,6 +1133,23 @@ function supabaseAuthConfigured(): boolean {
   const anonKey = (envValue('SUPABASE_ANON_KEY') || envValue('VITE_SUPABASE_ANON_KEY') || '').trim();
   return Boolean(url && anonKey);
 }
+/**
+ * True when a deployment with no Supabase is allowed to serve AI to visitors who
+ * have not signed in at all.
+ *
+ * It used to be implied by "Supabase is not configured", which meant any public
+ * demo deployment answered every anonymous `POST /api/ai/*` — burning the
+ * platform's own model quota with no account to attribute it to and only an IP
+ * budget (which TRUST_PROXY misconfiguration makes spoofable) in the way.
+ * Dev keeps the convenience default; production has to say yes on purpose.
+ */
+function anonymousAiAllowed(): boolean {
+  const raw = String(envValue('ALLOW_ANONYMOUS_AI') ?? '').trim().toLowerCase();
+  if (raw === 'true' || raw === '1' || raw === 'yes') return true;
+  if (raw === 'false' || raw === '0' || raw === 'no') return false;
+  return !IS_PROD;
+}
+
 function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
   // Paid AI quota stays attributable + per-user-capped, so wherever a
   // credential exists it is resolved. A local/demo deploy with no Supabase and
@@ -1105,7 +1158,7 @@ function requireAiAuth(req: Request, res: Response, next: NextFunction): void {
   const hasCredential = Boolean(
     bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> })
   );
-  if (!supabaseAuthConfigured() && !hasCredential) return next();
+  if (!supabaseAuthConfigured() && !hasCredential && anonymousAiAllowed()) return next();
   (requireAppAuth as unknown as (req: Request, res: Response, next: NextFunction) => void)(req, res, next);
 }
 
@@ -3077,17 +3130,43 @@ function localAuthEnabled(): boolean {
 }
 
 /** The subset of a browser profile we are willing to store server-side. */
+/**
+ * The four roles an account may have. Anything else the browser sends is not a
+ * role — it is a string that would end up inside a signed session token.
+ */
+const APP_ROLES = ['student', 'parent', 'teacher', 'institution_admin'] as const;
+
+/** Narrow untrusted input to a real app role, or null. */
+function normalizeAppRole(value: unknown): string | null {
+  if (typeof value !== 'string') return null;
+  const clean = value.trim().toLowerCase().replace(/[\s-]+/g, '_');
+  return (APP_ROLES as readonly string[]).includes(clean) ? clean : null;
+}
+
+/**
+ * The subset of a browser profile we are willing to store server-side.
+ *
+ * SECURITY: `role` is kept but is ALWAYS re-validated through
+ * `normalizeAppRole()` by the caller — the profile object is client input, and
+ * whatever ends up here is minted into an HMAC-signed token. `id` is
+ * deliberately NOT read from here any more: see createAccount().
+ */
 function publicProfileFields(raw: unknown): Record<string, unknown> {
   const p = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
   const pick = (k: string): unknown => (p[k] === undefined || p[k] === null ? undefined : p[k]);
   const out: Record<string, unknown> = {};
   for (const key of [
-    'id', 'name', 'email', 'phone', 'role', 'accountType', 'schoolConnectId', 'avatar',
+    'name', 'email', 'phone', 'role', 'accountType', 'schoolConnectId', 'avatar',
     'targetExam', 'standardClass', 'subject', 'subjects', 'institutionId', 'institutionName',
     'linkedChildIds', 'purchasedItems', 'createdAt',
   ]) {
     const v = pick(key);
     if (v !== undefined) out[key] = v;
+  }
+  if (out.role !== undefined) {
+    const role = normalizeAppRole(out.role);
+    if (role) out.role = role;
+    else delete out.role;
   }
   return out;
 }
@@ -3128,15 +3207,24 @@ app.post('/api/auth/local/signup', localAuthLimiter, async (req: Request, res: R
         error: 'That email already has an account here. Sign in instead.',
       });
     }
+    // SECURITY: the id is chosen HERE. It used to come from `profile.id`, which
+    // let a caller name an id that already belonged to another account (the
+    // record is stored under both email and id, so the other record was
+    // overwritten). `role` is narrowed to the four real roles — an unrecognised
+    // string used to travel straight into the signed token.
+    const id = existing?.id || `local_${crypto.randomBytes(9).toString('base64url')}`;
+    const requestedRole = normalizeAppRole(profile.role) || 'student';
     const merged: Record<string, unknown> = {
       ...profile,
       email,
-      id: String(profile.id || existing?.id || `local_${crypto.randomBytes(9).toString('base64url')}`),
+      role: existing?.role || requestedRole,
+      id,
     };
     const account = await appSessions().createAccount({
       email,
       password: password || undefined,
       phone: typeof merged.phone === 'string' ? merged.phone : undefined,
+      id,
       profile: merged,
       confirmed: true,
     });
@@ -3179,13 +3267,15 @@ app.post('/api/auth/local/signin', localAuthLimiter, async (req: Request, res: R
   try {
     const account = await appSessions().verifyPassword(email, password);
     if (!account) {
-      const known = await appSessions().findAccountByEmail(email);
+      // ENUMERATION: this used to answer NO_ACCOUNT vs BAD_PASSWORD, which is a
+      // free "does this person have an account here?" oracle for anyone with a
+      // list of email addresses — bad for a school platform holding minors'
+      // data. One message, one code, and the hash work happens on both paths so
+      // the timing does not leak it either (verifyPassword already hashes).
       return res.status(401).json({
         ok: false,
-        code: known ? 'BAD_PASSWORD' : 'NO_ACCOUNT',
-        error: known
-          ? 'Incorrect password for this account.'
-          : 'No account with that email on this server. Create one first.',
+        code: 'INVALID_CREDENTIALS',
+        error: 'Email or password is incorrect.',
       });
     }
     return res.json({
@@ -3252,17 +3342,40 @@ app.post('/api/auth/local/session', localAuthLimiter, async (req: Request, res: 
     }
     const profile = publicProfileFields(req.body?.profile);
     const email = String(profile.email || '').trim().toLowerCase();
-    const id = String(profile.id || '').trim();
-    if (!id || (!email && !profile.phone)) {
-      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'A profile with an id and an email or phone is required.' });
+    const requestedId = String(req.body?.profile?.id ?? '').trim().slice(0, 120);
+    if (!email && !profile.phone) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', error: 'A profile with an email or phone is required.' });
     }
-    const account =
-      (email ? await appSessions().findAccountByEmail(email) : null) ||
-      (await appSessions().findAccountById(id));
+    // ADOPTION IS NARROW ON PURPOSE.
+    //
+    // This route exists so a browser-local identity that was ALREADY verified
+    // elsewhere (OTP / Google) can get a server session. It must not become a
+    // way to claim somebody else's account: a client-supplied id is only ever
+    // honoured when it resolves to an existing, PASSWORDLESS account (`nopw:` —
+    // the marker createAccount() writes for OTP/Google identities). Password
+    // accounts are reached through sign-in, and a brand-new profile gets a
+    // server-generated id instead of the one the browser picked.
+    const account = email ? await appSessions().findAccountByEmail(email) : null;
+    const byId = !account && requestedId ? await appSessions().findAccountById(requestedId) : null;
+    const adoptable = byId && !byId.hasPassword ? byId : null;
+    if (byId && !adoptable) {
+      return res.status(409).json({
+        ok: false,
+        code: 'ACCOUNT_HAS_PASSWORD',
+        error: 'That account is protected by a password. Sign in with it instead.',
+      });
+    }
+    const id = account?.id || adoptable?.id || `local_${crypto.randomBytes(9).toString('base64url')}`;
     const created = await appSessions().createAccount({
       email: email || `${id}@device.schoolconnect.local`,
       phone: typeof profile.phone === 'string' ? profile.phone : undefined,
-      profile: { ...(account?.profile || {}), ...profile },
+      id,
+      profile: {
+        ...(account?.profile || adoptable?.profile || {}),
+        ...profile,
+        // The stored role is the server's; the browser may only narrow within it.
+        role: account?.role || adoptable?.role || normalizeAppRole(profile.role) || 'student',
+      },
       confirmed: true,
     });
     if (!created) {
@@ -3303,12 +3416,29 @@ app.get('/api/auth/whoami', requireAppAuth, async (req: Request, res: Response) 
   res.json({ ok: true, user: { id: user.id, email: user.email, role: user.role }, profile });
 });
 
-/** POST /api/auth/local/signout — best-effort: drop the server-side account row? No. */
-app.post('/api/auth/local/signout', requireAppAuth, async (req: Request, res: Response) => {
-  // App sessions are stateless, so signing out is a client-side act (the token
-  // simply stops being sent and expires on its own). The route exists so the
-  // client's sign-out can be honest about it rather than hitting a 404.
-  res.json({ ok: true, stateless: true });
+/**
+ * POST /api/auth/local/signout — actually kill the session.
+ *
+ * This used to answer `{ ok: true, stateless: true }` and do nothing, which was
+ * honest but wrong: a token copied out of localStorage (or a shared laptop)
+ * stayed usable for its full 12 hours, and the 30-day refresh token behind it
+ * could mint a new one after that. Now the presented access token is parked in
+ * the session store and, when the client sends its refresh token too, that one
+ * is revoked as well.
+ *
+ * The route stays best-effort on the CLIENT's side (it may be called while
+ * offline), but the server does the real work when it can.
+ */
+app.post('/api/auth/local/signout', localAuthLimiter, async (req: Request, res: Response) => {
+  const token = bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> });
+  const refreshToken = typeof req.body?.refreshToken === 'string' ? req.body.refreshToken : '';
+  let revoked = 0;
+  const access = token && isAppSessionToken(token) ? appSessions().verify(token, 'access') : null;
+  if (access && (await appSessions().revoke(access, 'logout'))) revoked += 1;
+  const refresh =
+    refreshToken && isAppSessionToken(refreshToken) ? appSessions().verify(refreshToken, 'refresh') : null;
+  if (refresh && (await appSessions().revoke(refresh, 'logout'))) revoked += 1;
+  res.json({ ok: true, revoked });
 });
 
 // ---------------------------------------------------------------------------
@@ -4154,6 +4284,10 @@ app.post('/api/auth/reset-password', resetVerifyLimiter, async (req: Request, re
       }
       await resetOtpStore.delete(cleanEmail);
       await resetPermitStore.delete(cleanEmail);
+      // The password changed, so every token minted with the OLD credential (or
+      // stolen before it) must stop working. Without this a "reset my password"
+      // left the attacker's session alive for another 12 hours.
+      await revokeSessionsForAccount({ userId, email: cleanEmail });
       console.info(`[reset-password] credential updated for ${redactIdentifier(cleanEmail)} (code delivered via Supabase)`);
       return res.json({
         ok: true,
@@ -4174,6 +4308,7 @@ app.post('/api/auth/reset-password', resetVerifyLimiter, async (req: Request, re
     if (!reset.ok) {
       return res.status(reset.status).json({ ok: false, error: reset.error });
     }
+    await revokeSessionsForAccount({ email: cleanEmail });
 
     // Send confirmation email (only now — the password really did change)
     const subject = 'School-Connect · Your Password Has Been Updated';
@@ -9127,7 +9262,14 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
 // bundled papers are handed to every signed-in device at boot — the same
 // content a Supabase site gets after an admin clicks Install once. Disabled the
 // moment Supabase auth is configured (the answer key then stays server-side).
-app.get('/api/question-banks/local-seed', bankInstallLimiter, (_req: Request, res: Response) => {
+//
+// AUTH IS REQUIRED. This route answers with the FULL bank — including
+// `correctOptionIndex`, `numericalAnswer` and `explanation` — because a
+// backend-less device has to be able to score its own papers. That is fine for
+// a signed-in student and catastrophic for an anonymous `curl`: one GET used to
+// hand out every JEE/NEET/WBJEE answer key. A real session (app session or
+// Supabase JWT) is the price of entry now, and the per-IP budget still applies.
+app.get('/api/question-banks/local-seed', requireAppAuth, bankInstallLimiter, (_req: Request, res: Response) => {
   if (!localAuthEnabled()) {
     return res.status(404).json({ ok: false, code: 'NOT_AVAILABLE', message: 'Not available on this deployment.' });
   }
@@ -9140,7 +9282,10 @@ app.get('/api/question-banks/local-seed', bankInstallLimiter, (_req: Request, re
     tests.push(...payload.tests);
     questions.push(...payload.questions);
   }
-  res.setHeader('Cache-Control', 'private, max-age=300');
+  // `private` so a shared cache (CDN / corporate proxy) never hands one
+  // student's answer key to the next request. `no-store` because a revoked
+  // session must stop fetching it immediately.
+  res.setHeader('Cache-Control', 'private, no-store');
   res.json({ ok: true, mode: 'local', tests, questions });
 });
 
@@ -9515,6 +9660,36 @@ function appSessions(): AppSessionManager {
   }
   return appSessionManager;
 }
+
+/**
+ * Kill EVERY app session for an account.
+ *
+ * Called after a password change (and on account deletion): the access token an
+ * attacker may hold is not the only thing that has to die — the 30-day refresh
+ * token behind it would otherwise mint a replacement minutes later. A no-op
+ * when the id cannot be resolved, never throws.
+ */
+async function revokeSessionsForAccount(input: { userId?: string; email?: string }): Promise<void> {
+  let id = String(input.userId ?? '').trim();
+  if (!id && input.email) {
+    try {
+      const admin = getAdminAuth();
+      id = (admin ? await admin.findUserIdByEmail(input.email) : null) || '';
+    } catch {
+      /* fall through to the local registry */
+    }
+    if (!id) {
+      try {
+        id = (await appSessions().findAccountByEmail(input.email))?.id || '';
+      } catch {
+        /* ignore */
+      }
+    }
+  }
+  if (!id) return;
+  await appSessions().revokeAllForUser(id);
+  console.info('[auth] every older session was revoked for', redactIdentifier(input.email || id));
+}
 /** Test hook: drop the memoised manager (and therefore the signing key). */
 export function __resetAppSessions(): void {
   appSessionManager = null;
@@ -9556,6 +9731,23 @@ async function resolveAppUser(token: string): Promise<AuthedUser | null | ApiErr
   if (isAppSessionToken(token)) {
     const claims = appSessions().verify(token, 'access');
     if (claims) {
+      // Signing is stateless, so "logged out", "password changed" and "role
+      // revoked" have to be checked against the session store, not the token.
+      // Both checks are ONE KV read on a path that already did no I/O, and a
+      // store outage fails open (see isRevoked) so it can never lock out a
+      // whole deployment.
+      if (await appSessions().isRevoked(claims.jti)) {
+        return ApiError.unauthorized(
+          'You signed out on another device, so please sign in again.',
+          'SESSION_REVOKED'
+        );
+      }
+      if (await appSessions().issuedBeforeInvalidation(claims.id, claims.iat)) {
+        return ApiError.unauthorized(
+          'Your password was changed, so every older session was signed out. Please sign in again.',
+          'SESSION_REVOKED'
+        );
+      }
       return {
         id: claims.id,
         email: claims.email,
@@ -9669,6 +9861,24 @@ app.get(
     }
   }
 );
+
+// --- CSP violation reports (Report-Only policy) -----------------------------
+//
+// The Vercel deployment attaches a REPORT-ONLY CSP (see vercel.json), because a
+// static config cannot know which Supabase project / analytics origins a given
+// deployment uses. Reports land here so the operator can see what an enforcing
+// policy would block before flipping it on — instead of turning it on and
+// breaking sign-in for everyone.
+app.post('/api/csp-report', cspReportLimiter, express.json({ type: ['application/csp-report', 'application/json'], limit: '16kb' }), (req: Request, res: Response) => {
+  const body = (req.body || {}) as { 'csp-report'?: Record<string, unknown> } & Record<string, unknown>;
+  const report = (body['csp-report'] || body) as Record<string, unknown>;
+  const blocked = String(report['blocked-uri'] || report.blockedURL || '').slice(0, 200);
+  const directive = String(report['violated-directive'] || report.effectiveDirective || '').slice(0, 80);
+  const page = String(report['document-uri'] || report.documentURL || '').slice(0, 200);
+  if (blocked || directive) console.warn(`[csp] would block ${directive || '?'} -> ${blocked || '?'} on ${page || '?'}`);
+  // 204: reporters only care that the report was accepted.
+  res.status(204).end();
+});
 
 // --- File uploads (feature 4): multer → Firebase (preferred) or Supabase Storage --
 // Default size matches the chat UI's stated 10 MB limit (see validateUploadFile
@@ -10716,11 +10926,13 @@ This particular question asks about something in the world that can change: give
       subject: req.body?.context?.subject,
       accuracy: req.body?.context?.accuracy,
     });
+    // The correlation id, never err.message: provider exceptions carry upstream
+    // URLs, model names and sometimes a key prefix, and this string is rendered
+    // on a student's screen. The detail is already on the log line above.
+    const cid = (req as AuthedRequest).correlationId || 'n/a';
     sendReply({
       ...fb,
-      reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback because the chat route threw: ${String(
-        err?.message || 'unknown error'
-      ).slice(0, 120)}`,
+      reply: `${fb.reply}\n\n⚠️ This reply came from the offline fallback — the AI service did not answer. Reference: ${cid}`,
       source: 'fallback',
       note: 'chat route threw before a provider answered',
     });

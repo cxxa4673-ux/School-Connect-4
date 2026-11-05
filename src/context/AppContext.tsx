@@ -7754,7 +7754,11 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     let cancelled = false;
     (async () => {
       try {
-        const res = await fetch('/api/question-banks/local-seed');
+        // authorizedFetch, not fetch: the route needs a session (it hands out
+        // the answer key) and this also self-heals an expired app session.
+        const res = await authorizedFetch('/api/question-banks/local-seed', {}, {
+          profile: currentUser as unknown as Record<string, unknown>,
+        });
         if (!res.ok) return;
         const data = (await res.json()) as { ok?: boolean; tests?: Test[]; questions?: Question[] };
         const tests = Array.isArray(data?.tests) ? data.tests.filter((t) => t && typeof t.id === 'string' && Array.isArray(t.questions)) : [];
