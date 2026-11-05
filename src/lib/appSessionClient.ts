@@ -94,6 +94,32 @@ export function clearStoredServerSession(): void {
   memorySession = null;
 }
 
+/**
+ * Tell the server this session is over.
+ *
+ * Signing out used to be a purely local act — the token was forgotten by this
+ * browser and stayed valid everywere else for its full 12 hours (and its 30-day
+ * refresh token could mint a new one after that). This revokes both server-side.
+ *
+ * Fire-and-forget by design: the user is signing out, so a network failure must
+ * not hold the UI hostage. The local session is cleared either way, and the
+ * server-side copy ages out on its own even if this call never lands.
+ */
+export async function revokeStoredServerSession(): Promise<void> {
+  const s = current();
+  if (!s?.token) return;
+  try {
+    await fetch('/api/auth/local/signout', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${s.token}` },
+      body: JSON.stringify(s.refreshToken ? { refreshToken: s.refreshToken } : {}),
+      keepalive: true,
+    });
+  } catch {
+    /* offline / blocked — the token simply expires as it always did */
+  }
+}
+
 /** In-memory copy so a storage-blocked browser still authenticates this tab. */
 let memorySession: StoredServerSession | null = null;
 

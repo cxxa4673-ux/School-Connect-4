@@ -77,7 +77,14 @@ type WriteCall = { table: string; payload: Record<string, unknown> };
 function fakeSupabase(writes: WriteCall[]) {
   const from = (table: string) => {
     const filters: Array<{ column: string; value: unknown }> = [];
-    const tableRows = () => (table === 'test_attempts' ? [attemptRow] : table === 'tests' ? [{ id: 'test-1', author_id: 'uid-teacher', marks_per_question: 5 }] : []);
+    const tableRows = () =>
+      table === 'test_attempts'
+        ? [attemptRow]
+        : table === 'tests'
+          ? [{ id: 'test-1', author_id: 'uid-teacher', marks_per_question: 5, institution_id: 'inst-a' }]
+          : table === 'profiles'
+            ? [{ id: viewer.id, institution_id: callerInstitution }]
+            : [];
     const source = () => tableRows().filter((row) => filters.every((f) => (row as Record<string, unknown>)[f.column] === f.value));
     const builder: Record<string, unknown> = {
       select: () => builder,
@@ -113,6 +120,8 @@ let server: http.Server | null = null;
 let base = '';
 let writes: WriteCall[] = [];
 let viewer: { id: string; role: string } = { id: 'uid-teacher', role: 'teacher' };
+/** Which campus the caller's profile row says they belong to. */
+let callerInstitution: string | null = 'inst-a';
 
 async function start() {
   const app = express();
@@ -148,6 +157,7 @@ beforeEach(() => {
   base = '';
   writes = [];
   viewer = { id: 'uid-teacher', role: 'teacher' };
+  callerInstitution = 'inst-a';
 });
 
 afterEach(async () => {
@@ -189,6 +199,38 @@ describe('POST /api/grading/marks', () => {
     const { status, body } = await postMarks({ attemptId: 'att-1', grades: { 'q-objective': 0 } });
     expect(status).toBe(409);
     expect(body.code).toBe('NOTHING_PENDING');
+    expect(writes).toHaveLength(0);
+  });
+
+  // CROSS-TENANT ADMIN, found in the 2026-11-05 audit: the owner check was
+  // `authorId === callerId || role === 'institution_admin'` with no campus
+  // comparison, so ANY campus admin could mark — and read the answer sheet of —
+  // ANY other institution's paper.
+  it('lets an admin of the SAME institution mark the paper', async () => {
+    viewer = { id: 'uid-admin-a', role: 'institution_admin' };
+    callerInstitution = 'inst-a';
+    await start();
+    const { status, body } = await postMarks({ attemptId: 'att-1', grades: { 'q-written': 3 } });
+    expect(status).toBe(200);
+    expect(body.ok).toBe(true);
+  });
+
+  it('refuses an admin of a DIFFERENT institution', async () => {
+    viewer = { id: 'uid-admin-b', role: 'institution_admin' };
+    callerInstitution = 'inst-b';
+    await start();
+    const { status, body } = await postMarks({ attemptId: 'att-1', grades: { 'q-written': 3 } });
+    expect(status).toBe(403);
+    expect(body.code).toBe('NOT_PAPER_AUTHOR');
+    expect(writes).toHaveLength(0);
+  });
+
+  it('refuses an admin whose campus cannot be resolved (fail closed)', async () => {
+    viewer = { id: 'uid-admin-unknown', role: 'institution_admin' };
+    callerInstitution = null;
+    await start();
+    const { status } = await postMarks({ attemptId: 'att-1', grades: { 'q-written': 3 } });
+    expect(status).toBe(403);
     expect(writes).toHaveLength(0);
   });
 

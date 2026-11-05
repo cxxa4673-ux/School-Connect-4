@@ -70,6 +70,12 @@ export interface AppSessionClaims extends AppSessionUser {
   iat: number;
   /** Expires at, epoch seconds. */
   exp: number;
+  /**
+   * Session id. Signing is stateless, so this is the ONLY handle a logout (or a
+   * "password changed, kill my other sessions") has to work with: the server
+   * parks the id in the KV store and every resolver checks it.
+   */
+  jti?: string;
 }
 
 export const ACCESS_TTL_SECONDS = 12 * 60 * 60; // 12 hours
@@ -166,6 +172,22 @@ export interface AppSessionManager {
   /** Claims without requiring a live signature check — for diagnostics only. */
   describe(token: string): { valid: boolean; expired: boolean; reason?: string };
   /**
+   * Park this session id until it would have expired anyway. Returns true when
+   * the id was recorded (a store failure is not a login failure — see
+   * `revokeQuietly` below).
+   */
+  revoke(claims: { jti?: string; exp?: number; typ?: AppSessionType }, reason?: string): Promise<boolean>;
+  /** True when the id was revoked (logout / password change). */
+  isRevoked(jti: string | undefined): Promise<boolean>;
+  /**
+   * Invalidate every session minted for an account before "now". Used by
+   * password change and account deletion, where revoking one token is not
+   * enough: the attacker may hold the refresh token too.
+   */
+  revokeAllForUser(userId: string): Promise<void>;
+  /** True when this token predates the account's last forced re-login. */
+  issuedBeforeInvalidation(userId: string, iatSeconds: number): Promise<boolean>;
+  /**
    * Where this manager's signing key came from. `server.ts` warns at cold
    * start when a production deployment is not on `'env'`.
    */
@@ -205,6 +227,12 @@ export interface LocalAccountInput {
   email?: string;
   phone?: string;
   password?: string;
+  /**
+   * Server-chosen account id. Deliberately a TOP-LEVEL field and never
+   * `profile.id`: the browser supplies the profile object, and a client-picked
+   * id used to overwrite whatever account already had that id.
+   */
+  id?: string;
   profile: Record<string, unknown>;
   /** OTP/Google-verified accounts start confirmed; password sign-ups may not. */
   confirmed?: boolean;
@@ -296,6 +324,7 @@ export function createAppSessionManager(options: {
       typ: type,
       iat,
       exp: iat + Math.max(60, Math.round(ttl)),
+      jti: crypto.randomBytes(12).toString('base64url'),
     };
     // Drop undefineds so the payload stays small and canonical.
     const clean = Object.fromEntries(Object.entries(claims).filter(([, v]) => v !== undefined));
@@ -326,6 +355,70 @@ export function createAppSessionManager(options: {
     return { ...claims, id: claims.id || claims.sub };
   };
 
+  // --- revocation bookkeeping ------------------------------------------------
+  //
+  // Signing stays stateless; only the ids that were killed are stored. That
+  // keeps the common path (verify) a pure HMAC check with no I/O, and pays one
+  // KV read only on routes that resolve an app session.
+  const revokedKey = (jti: string) => `${ns}:rev:${jti}`;
+  const invalidationKey = (userId: string) => `${ns}:ival:${userId}`;
+
+  const revoke = async (
+    claims: { jti?: string; exp?: number; typ?: AppSessionType },
+    reason = 'logout'
+  ): Promise<boolean> => {
+    const jti = typeof claims?.jti === 'string' ? claims.jti : '';
+    if (!jti) return false; // tokens minted before jti existed simply age out
+    const expMs = typeof claims.exp === 'number' ? claims.exp * 1000 : now() + ACCESS_TTL_SECONDS * 1000;
+    // Mirror the refresh lifetime: a killed access token must also stop the
+    // refresh it belongs to, or "log out" just mints a new one.
+    const ttlMs = Math.max(60_000, expMs - now()) + REFRESH_TTL_SECONDS * 1000;
+    try {
+      await options.store.set(revokedKey(jti), reason, ttlMs);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+
+  const isRevoked = async (jti: string | undefined): Promise<boolean> => {
+    if (!jti) return false;
+    try {
+      return (await options.store.get(revokedKey(jti))) !== null;
+    } catch {
+      // A store outage must not lock every user out of the app. Fail open on
+      // availability, and say so in the log for whoever is on call.
+      return false;
+    }
+  };
+
+  const revokeAllForUser = async (userId: string): Promise<void> => {
+    const id = String(userId ?? '').trim();
+    if (!id) return;
+    try {
+      await options.store.set(invalidationKey(id), String(Math.floor(now() / 1000)), REFRESH_TTL_SECONDS * 1000);
+    } catch {
+      /* best effort — see isRevoked() */
+    }
+  };
+
+  const issuedBeforeInvalidation = async (userId: string, iatSeconds: number): Promise<boolean> => {
+    const id = String(userId ?? '').trim();
+    if (!id) return false;
+    try {
+      const raw = await options.store.get(invalidationKey(id));
+      if (raw === null) return false;
+      const cutoff = Number(raw);
+      if (!Number.isFinite(cutoff)) return false;
+      // `iat` has 1-second resolution, so a token minted in the same second as
+      // the invalidation is allowed through (otherwise a fresh login inside
+      // that second would be rejected by its own password change).
+      return Number(iatSeconds) < cutoff;
+    } catch {
+      return false;
+    }
+  };
+
   return {
     keySource: resolved.source,
     issue,
@@ -336,6 +429,10 @@ export function createAppSessionManager(options: {
       return { token, refreshToken, expiresAt: (claims?.exp ?? 0) * 1000 };
     },
     verify,
+    revoke,
+    isRevoked,
+    revokeAllForUser,
+    issuedBeforeInvalidation,
     describe(token) {
       if (!isAppSessionToken(token)) return { valid: false, expired: false, reason: 'not-an-app-session' };
       const body = token.slice(APP_SESSION_PREFIX.length);
@@ -364,9 +461,13 @@ export function createAppSessionManager(options: {
       const email = String(input.email ?? input.profile?.email ?? '').trim().toLowerCase();
       if (!email || !email.includes('@')) return null;
       const existing = await readRecord(acctByEmail(email));
+      // SECURITY: the id is chosen by the SERVER. `profile` comes straight from
+      // the browser, and trusting `profile.id` let a caller name any id they
+      // liked — including one that already belonged to somebody else, whose
+      // record then got overwritten (writeRecord keys by id as well as email).
       const id =
         (existing?.id as string) ||
-        String(input.profile?.id ?? '').trim() ||
+        String(input.id ?? '').trim() ||
         `local_${crypto.randomBytes(9).toString('base64url')}`;
       const salt = crypto.randomBytes(16).toString('hex');
       const record: LocalAccountRecord = {

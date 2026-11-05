@@ -84,15 +84,53 @@ export function registerGrading(app: Express, deps: GradingDeps): void {
     const row = attemptQuery.data as Record<string, unknown>;
     const testId = text(row.test_id || row.testId, 80);
 
-    const testQuery = await client.from('tests').select('author_id, marks_per_question').eq('id', testId).maybeSingle();
-    const paper = testQuery.data as { author_id?: string; marks_per_question?: number } | null;
+    // `institution_id` is read with the marks scheme so the campus-admin check
+    // below can be scoped. Older schemas without the column fall back to a
+    // second query rather than failing the whole route.
+    let testQuery = await client
+      .from('tests')
+      .select('author_id, marks_per_question, institution_id')
+      .eq('id', testId)
+      .maybeSingle();
+    if (testQuery.error) {
+      testQuery = (await client
+        .from('tests')
+        .select('author_id, marks_per_question')
+        .eq('id', testId)
+        .maybeSingle()) as typeof testQuery;
+    }
+    const paper = testQuery.data as
+      | { author_id?: string; marks_per_question?: number; institution_id?: string | null }
+      | null;
     const authorId = text(paper?.author_id, 80);
-    const isOwner = authorId === callerId || String((req as AuthedRequest).user?.role || '') === 'institution_admin';
+
+    // WHO MAY MARK THIS PAPER
+    //   • the teacher who set it, or
+    //   • an institution_admin of the SAME campus.
+    //
+    // The second clause used to be "role === 'institution_admin'" with no campus
+    // comparison at all, so the admin of one coaching centre could mark — and
+    // through these responses READ — a paper belonging to another institution.
+    // Cross-tenant by omission. Campus scope is now required on both sides, and
+    // missing scope data denies (fail closed).
+    let isOwner = Boolean(authorId) && authorId === callerId;
+    if (!isOwner && String((req as AuthedRequest).user?.role || '') === 'institution_admin') {
+      const paperInstitution = text(paper?.institution_id, 80);
+      if (paperInstitution) {
+        const callerRow = await client
+          .from('profiles')
+          .select('institution_id')
+          .eq('id', callerId)
+          .maybeSingle();
+        const callerInstitution = text((callerRow.data as { institution_id?: string } | null)?.institution_id, 80);
+        isOwner = Boolean(callerInstitution) && callerInstitution === paperInstitution;
+      }
+    }
     if (!isOwner) {
       res.status(403).json({
         ok: false,
         code: 'NOT_PAPER_AUTHOR',
-        message: 'Only the teacher who set this paper can mark it.',
+        message: 'Only the teacher who set this paper (or an admin of its institution) can mark it.',
       });
       return;
     }

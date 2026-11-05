@@ -11,70 +11,12 @@
     <meta name="theme-color" content="#020617" />
     <meta name="color-scheme" content="dark light" />
 
-    <!-- No-flash theme: set light/dark class BEFORE first paint to avoid a flash
-         of the wrong palette. Kept in sync with src/context/ThemeContext.tsx. -->
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('sc_theme_v2');
-          // Dark-first: only an explicit saved choice (made via the in-app
-          // toggle) applies. An OS "light" preference must not drop a first
-          // visitor into the remapped light theme (see ThemeContext.tsx).
-          var theme = saved === 'light' ? 'light' : 'dark';
-          var root = document.documentElement;
-          root.classList.remove('light', 'dark');
-          root.classList.add(theme);
-          root.style.colorScheme = theme;
-          var tc = document.querySelector('meta[name="theme-color"]');
-          if (tc) tc.setAttribute('content', theme === 'light' ? '#f8fafc' : '#020617');
-          var cs = document.querySelector('meta[name="color-scheme"]');
-          if (cs) cs.setAttribute('content', theme);
-        } catch (e) {
-          document.documentElement.classList.add('dark');
-        }
-      })();
-    </script>
-
-    <!-- Early signed-out redirect for bare `/`:
-         Send first-time signed-out visitors to `/landing.html` in `<head>`
-         BEFORE `#boot-loader` paints or the React bundle downloads. Any query
-         parameter (`?view=`, `?signup=1`, `?mode=`, `?code=`, `?error=`,
-         `?guide=1`) or URL hash (`#access_token=...`) is an explicit app route
-         or OAuth callback and stays in the SPA. -->
-    <script>
-      (function () {
-        try {
-          var loc = window.location;
-          if ((loc.pathname === '/' || loc.pathname === '') && !loc.search && !loc.hash) {
-            var hasSession = false;
-            var stores = [window.sessionStorage, window.localStorage];
-            for (var s = 0; s < stores.length && !hasSession; s++) {
-              var store = stores[s];
-              if (!store) continue;
-              if (store.getItem('sc_auth_session') || store.getItem('sc_server_session')) {
-                hasSession = true;
-                break;
-              }
-              for (var i = 0; i < store.length; i++) {
-                var k = store.key(i) || '';
-                if (k.indexOf('sb-') === 0 && k.slice(-11) === '-auth-token') {
-                  var v = store.getItem(k) || '';
-                  if (v.indexOf('access_token') !== -1) {
-                    hasSession = true;
-                    break;
-                  }
-                }
-              }
-            }
-            if (!hasSession) {
-              loc.replace('/landing.html');
-            }
-          }
-        } catch (e) {
-          /* storage or navigation blocked — fall through to React */
-        }
-      })();
-    </script>
+    <!-- No-flash theme + early signed-out redirect + module-load failsafe.
+         ONE external file, not inline <script> blocks: production runs a CSP
+         with `script-src 'self'`, which silently blocks inline scripts (the
+         theme flash and the `/` redirect were dead on every self-hosted build).
+         Loaded WITHOUT defer/async so it still runs before first paint. -->
+    <script src="/boot.js"></script>
 
     <!-- Primary meta.
 
@@ -264,53 +206,7 @@
       html.light .sc-boot-loader{background:#f8fafc;color:#475569}
       html.light .sc-boot-ring{border-color:#cbd5e1;border-top-color:#4f46e5}
     </style>
-    <!-- Failsafe: surface a MODULE-LOAD error (app never mounts) instead of a blank page.
-         It only acts while the boot loader is still on screen. Once React mounts it
-         removes #boot-loader, and from then on render errors are handled by the React
-         ErrorBoundary — while ordinary resource noise (a failed avatar image, font,
-         chunk prefetch, etc.) MUST NOT overwrite the running app. Resource 'error'
-         events for <img>/<link>/<script> tags bubble up to window, so without this
-         gate one blocked image would wrongly show "App failed to load". -->
-    <script>
-      function appHasMounted() {
-        // main.tsx removes #boot-loader once createRoot(...).render() has run.
-        return !document.getElementById('boot-loader');
-      }
-      function showFatal(msg) {
-        var root = document.getElementById('root');
-        var boot = document.getElementById('boot-loader');
-        if (boot) boot.style.display = 'none';
-        if (!root) return;
-        root.innerHTML = '<div style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:2rem;background:#020617;font-family:system-ui,sans-serif">'
-          + '<div style="max-width:640px;background:#1e293b;border:1px solid #475569;border-radius:12px;padding:1.5rem;color:#e2e8f0">'
-          + '<h2 style="margin:0 0 .5rem;font-size:16px;color:#f87171">⚠️ App failed to load</h2>'
-          + '<pre style="white-space:pre-wrap;word-break:break-word;font-size:12px;color:#cbd5e1;margin:0 0 1rem">' + String(msg).slice(0, 800) + '</pre>'
-          + '<button onclick="location.reload()" style="cursor:pointer;border:0;border-radius:8px;padding:.55rem 1rem;background:#2563eb;color:#fff;font-weight:700;font-size:13px">Reload</button>'
-          + '</div></div>';
-      }
-      window.addEventListener('error', function (e) {
-        // After React owns the screen, only its ErrorBoundary should react — ignore.
-        if (appHasMounted()) return;
-        // Before mount, ignore non-fatal resource noise (images/fonts/media). A real
-        // module-load failure leaves the boot loader up, which is the fatal case.
-        var t = e && e.target;
-        var isResource = t && t !== window && t.nodeType === 1 && /^(IMG|LINK|SOURCE|AUDIO|VIDEO)$/.test(t.tagName);
-        if (isResource && !(e && e.error)) return;
-        var msg = (e && (e.message || (e.error && e.error.message))) || 'The app module could not be loaded. Check your connection and reload.';
-        showFatal(msg);
-      });
-      window.addEventListener('unhandledrejection', function (e) {
-        if (appHasMounted()) return; // post-mount rejections are handled in-app
-        var m = e && e.reason && (e.reason.message || e.reason);
-        var str = String(m || '');
-        // Ignore non-fatal background noise (WebSocket disconnects, network blips, aborts, cache warmups)
-        if (/websocket|failed to fetch|networkerror|aborterror|load failed|sw\.js|indexeddb/i.test(str)) {
-          console.warn('[boot] Non-fatal background rejection ignored during boot:', str);
-          return;
-        }
-        if (m) showFatal('Promise: ' + m);
-      });
-    </script>
+    <!-- The module-load failsafe now lives in /boot.js (see the head). -->
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

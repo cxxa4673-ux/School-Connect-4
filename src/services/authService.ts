@@ -73,6 +73,7 @@ import {
   clearStoredServerSession,
   mintServerSession,
   readStoredServerSession,
+  revokeStoredServerSession,
   serverTokenIsValid,
 } from '../lib/appSessionClient';
 import { exchangeMintedTokenHash } from './supabaseSessionExchange';
@@ -1735,6 +1736,15 @@ export async function signout(): Promise<void> {
     if (typeof signOutOfFirebase === 'function') await signOutOfFirebase();
   } catch {
     /* a Firebase teardown failure must never keep the local session alive */
+  }
+  // Kill the SERVER-side session too. Without this, "sign out" only forgot the
+  // token on this device: the same string kept working everywhere else for 12
+  // hours, and its 30-day refresh token could mint a fresh one after that.
+  // Must run before clearSession(), which deletes the token we need to present.
+  try {
+    await revokeStoredServerSession();
+  } catch {
+    /* the local session is cleared regardless — the server copy ages out */
   }
   clearSession();
 }
