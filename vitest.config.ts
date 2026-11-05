@@ -24,5 +24,23 @@ export default defineConfig({
     globals: true,
     // Raises Testing Library's 1s async budget for jsdom files — see the file.
     setupFiles: ['./vitest.setup.ts'],
+    // Coverage is REPORTED, not gated — see the `test:coverage` script. A
+    // threshold was deliberately not switched on in the same change that added
+    // the tool: a red CI job on a number nobody has measured yet just teaches
+    // people to ignore red. Measure first (docs/WEAKNESS_AUDIT_2026-11-05.md),
+    // then ratchet.
+    coverage: {
+      provider: 'v8',
+      reporter: ['text-summary', 'lcov'],
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/**/__tests__/**',
+        'src/**/*.test.ts',
+        'src/**/*.test.tsx',
+        // Third-party skill docs / generated assets, not application code.
+        'src/data/mockData.ts',
+      ],
+      reportsDirectory: 'coverage',
+    },
   },
 });
