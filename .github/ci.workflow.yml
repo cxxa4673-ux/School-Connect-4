@@ -1,16 +1,18 @@
 # ============================================================================
-# ⚠️  ISE ACTIVE KARNE KE LIYE EK KADAM BAKI HAI
+# ACTIVE KARNE KE LIYE EK KADAM BAAKI HAI  (30 seconds, owner ke haath me)
 #
 #     git mv .github/ci.workflow.yml .github/workflows/ci.yml
 #     git commit -m "ci: enable the guard pipeline" && git push
 #
-# (Ye file yahan is liye padi hai kyunki jis GitHub App ne ise banaya usko
-#  `workflows` permission nahi hai — wo `.github/workflows/` me kuch likh hi
-#  nahi sakta. Content bilkul taiyar hai, sirf jagah badalni hai.)
+# KYUN YAHAN PADI HAI: jis GitHub App/token se ye repo edit hota hai uske paas
+# `workflows` permission nahi hai — GitHub `.github/workflows/**` me koi bhi
+# create/update/delete reject kar deta hai ("refusing to allow a GitHub App to
+# create or update workflow ... without `workflows` permission"). Content taiyar
+# hai; bas jagah badalni hai, aur wo ek insaan hi kar sakta hai.
 #
-# SAATH HI: `.github/workflows/npm-publish.yml` hatana chahiye. Wo release par
-# `npm publish` karti hai, par ye package `"private": true` hai — matlab wo job
-# hamesha fail hogi. Uska `npm test` wala kaam ab neeche wali CI karti hai.
+# SAATH HI: `.github/workflows/npm-publish.yml` ko delete kar dena chahiye. Wo
+# release par `npm publish` chalati hai par package `"private": true` hai, isliye
+# wo job hamesha fail hogi. Uska `npm test` wala kaam is CI se ho jaata hai.
 # ============================================================================
 
 # ============================================================================
@@ -20,8 +22,8 @@
 # --------------------
 # Is repo me pehle se achhe guards likhe hain (tsc, 2000+ vitest tests, schema
 # drift audit, setup-SQL sync check, real-Postgres migration tests) — par unhe
-# chalane wala koi nahi tha. `.github/workflows/npm-publish.yml` sirf release
-# par chalti thi, isliye:
+# chalane wala koi nahi tha. `npm-publish.yml` sirf release par chalti thi (aur
+# `"private": true` package par npm publish hamesha fail hoti thi), isliye:
 #
 #   * Book Store ki 4 tables + 9 columns hafton tak `supabase/migrations/` se
 #     missing rahin (sirf dashboard_setup.sql me thin) aur kisi ko pata nahi
@@ -70,6 +72,12 @@ jobs:
         run: npm run lint
       - name: Production build (vite + esbuild)
         run: npm run build
+      # Cheap UI guards. Inka red hona "is PR ne button/design vocabulary toda"
+      # matlab rakhta hai — build job me hi, kyunki ye seconds lete hain.
+      - name: Button inventory guard
+        run: npm run check:buttons
+      - name: Design token guard
+        run: npm run check:design
 
   # --------------------------------------------------------------------------
   # Database guards. Inhe alag rakha hai kyunki ye seconds me chalte hain aur
@@ -113,4 +121,16 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npm test
+      # Coverage is REPORTED, not gated. It answers the question this repo could
+      # never answer before ("what is actually untested?") without turning every
+      # PR red over a number nobody has agreed on yet.
+      - run: npm run test:coverage
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-lcov
+          path: coverage/lcov.info
+          if-no-files-found: ignore
+          retention-days: 14
+
