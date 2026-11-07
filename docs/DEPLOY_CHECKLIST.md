@@ -88,7 +88,7 @@ STORAGE_BUCKET_LIMIT_MB=950
 > `GET /api/auth/diagnostics` re-checks this in your region without sending an SMS.
 
 ```env
-VITE_FIREBASE_API_KEY=AIzaSyBwi0xTrF5ej5vsovuYwvjPtIgIt-uCL-8
+VITE_FIREBASE_API_KEY=YOUR_FIREBASE_WEB_API_KEY
 VITE_FIREBASE_AUTH_DOMAIN=school-connect-4-8e187.firebaseapp.com
 VITE_FIREBASE_PROJECT_ID=school-connect-4-8e187
 VITE_FIREBASE_STORAGE_BUCKET=school-connect-4-8e187.firebasestorage.app

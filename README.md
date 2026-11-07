@@ -11,6 +11,44 @@ Free to start. Sign in with **Google, email, or mobile OTP**. Independent candid
 
 ---
 
+## Production Hardening & Operational Guides
+
+| Guide | Purpose |
+| --- | --- |
+| [`MANUAL_ACTIONS.md`](./MANUAL_ACTIONS.md) | **Read first before release:** keys to rotate/restrict, RLS verification, backups, Vercel env vars |
+| [`TESTING_CHECKLIST.md`](./TESTING_CHECKLIST.md) | Step-by-step pre-merge & post-deploy verification checklist |
+| [`MONITORING.md`](./MONITORING.md) | Sentry DSN + source-map setup & Better Stack / UptimeRobot (`/api/health`) guide |
+| [`COST-PROTECTION.md`](./COST-PROTECTION.md) | AI ($10–$20 hard cap), Vercel, Supabase/Firebase, and payment fraud limits |
+| [`docs/security/production-review.md`](./docs/security/production-review.md) | Architectural security review & `docs/security/rls-inventory.sql` read-only audit |
+
+### Quick Setup & Environment Separation
+
+1. **Install & Run Locally** (Node >= 20):
+   ```bash
+   npm ci
+   cp .env.development.example .env.local   # Use a dedicated DEV Supabase project (or leave empty for local mode)
+   npm run dev                              # http://0.0.0.0:3000 (Vite + Express)
+   ```
+2. **Separate Dev vs Production Databases**:
+   - **Never** connect local development or tests to your live Production database. Use `.env.development.example` for Dev and configure `.env.production.example` variables **only** in **Vercel → Settings → Environment Variables (Production)**.
+   - Variables prefixed `VITE_` are compiled into the public browser bundle (`VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_SENTRY_DSN`, `VITE_ANALYTICS_KEY`). **Never** prefix `SUPABASE_SERVICE_ROLE_KEY`, `GEMINI_API_KEY`, `GROQ_API_KEY`, `NVIDIA_API_KEY`, `RAZORPAY_KEY_SECRET`, `TURNSTILE_SECRET_KEY`, `APP_SESSION_SECRET`, or `REDIS_URL` with `VITE_`.
+3. **Important Dashboard Reminders**:
+   - **Key Rotation**: Rotate any credential that was ever pasted into historical commits or screenshots (specifically Brevo `EMAIL_API_KEY` / `SMTP_PASS` noted in `docs/DEPLOY_CHECKLIST.md`, and restrict HTTP referrers on your Firebase Web API key in Google Cloud Console — see [`MANUAL_ACTIONS.md`](./MANUAL_ACTIONS.md)).
+   - **Daily Automated Backups**: Enable **Daily Automated Backups** (and PITR where available) in **Supabase Dashboard → Database → Backups** and Firebase/Google Cloud Console.
+   - **Sentry Error Monitoring**: Set `VITE_SENTRY_DSN` (browser) and `SENTRY_DSN` (server) in Vercel; see [`MONITORING.md`](./MONITORING.md).
+   - **Social Preview Banner**: `1200×630` Open Graph images live at `/public/og/og-default.png` and `/public/og-banner.png`. Replace either file when updating brand artwork.
+   - **Security Headers & Live Validation**: `vercel.json` and `src/server/securityHeaders.ts` preserve same-origin `camera=(self), microphone=(self)` for WebRTC calls and preview framing where required. After deploying, verify the live URL on Mozilla HTTP Observatory, W3C Nu HTML Checker, and PageSpeed Insights.
+
+### Production Dependencies Overview
+
+All 29 runtime `dependencies` in `package.json` were audited against source imports (0 unused runtime packages):
+- **Core UI & Styling**: `react`, `react-dom`, `@vitejs/plugin-react`, `@tailwindcss/vite`, `lucide-react`, `motion`, `recharts`, `canvas-confetti`
+- **Academic & Document Rendering**: `katex` (LaTeX math), `pdfjs-dist` (NCERT/PDF reader), `jspdf` (scorecard/report export), `tesseract.js` (OCR question scan)
+- **Backend, Auth, Storage & Security**: `express`, `helmet`, `cors`, `compression`, `express-rate-limit`, `ioredis` (shared atomic rate limits & OTPs), `zod` (input validation), `multer`, `@supabase/supabase-js`, `firebase`, `@aws-sdk/client-s3` & `@aws-sdk/s3-request-presigner` (B2/R2 storage), `dotenv`, `esbuild`
+- **AI & Observability**: `@google/genai`, `@sentry/react`, `@sentry/node`, `@vercel/speed-insights`
+
+---
+
 ## What the site is
 
 School-Connect is one workspace that covers the full prep loop:
@@ -481,3 +519,17 @@ Details and the rollback commands: [`docs/VERSIONING.md`](docs/VERSIONING.md).
 | [CLAUDE.md](CLAUDE.md) | Rules for AI coding agents |
 
 Historical session logs and audits live in [`docs/reports/`](docs/reports/) — useful as rationale, not as a description of today’s build. When a report and the code disagree, **the code wins**.
+
+---
+
+## Author's Note & Architectural Trade-Offs
+
+`School-Connect` grew around two real constraints from Indian schools and coaching institutes: **spotty hostel/mobile connectivity** and **shared devices** (two siblings on one phone, or a computer-lab browser shared across a batch). A few choices in the codebase look unusual until you have that context:
+
+- **Dual `supabase` / `local` runtime (`src/services/dataService.ts`):** Every feature works against Supabase Postgres + RLS in production *and* against an in-browser local store when offline or unconfigured. That keeps local development zero-setup and lets students keep studying when a hostel network drops mid-session.
+- **Strict browser-storage hygiene (`src/lib/__tests__/browserKeyPolicy.test.ts`):** Every `sc_*` storage key must be explicitly classified as device-wide or per-account (`accountScopedStorage.ts`), and transient `sc_draft_*` form drafts scrub credential fields and wipe on sign-out.
+- **Feature-first slices alongside legacy service paths (`src/features/*`, `src/shared/*`):** Newer domain logic (auth identifier detection & validation, forum thread filtering, channel read cursors, AI latency telemetry, admin health probes) lives under `src/features/` and `src/shared/`, while battle-tested entrypoints (`src/services/*`) re-export or delegate so existing imports and contract tests stay stable.
+- **Additive-only SQL (`npm run check:schema`):** Every migration is verified twice against a real embedded Postgres engine (PGlite) alongside `supabase/dashboard_setup.sql` so live deployments never suffer destructive schema drift.
+
+Known rough edges and planned follow-ups are tracked in [`KNOWN_ISSUES.md`](KNOWN_ISSUES.md).
+

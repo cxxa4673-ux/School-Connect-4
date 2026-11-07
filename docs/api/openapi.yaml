@@ -1,0 +1,224 @@
+openapi: 3.1.0
+info:
+  title: School-Connect Platform API
+  version: 1.0.0
+  description: |
+    Versioned HTTP API (`/api/v1/*`, backwards-compatible with `/api/*`) powering
+    School-Connect authentication, competitive exam testing, AI tutoring,
+    institution management, HMAC-verified payment webhooks, telemetry, and
+    GDPR / India DPDP Act self-service privacy controls.
+servers:
+  - url: /api/v1
+    description: Stable v1 API prefix (emits X-API-Version: 1.0.0)
+  - url: /api
+    description: Backwards-compatible alias
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase GoTrue HS256/RS256 JWT or HMAC `scs1.` session token.
+    cookieSession:
+      type: apiKey
+      in: cookie
+      name: sc_session
+      description: HttpOnly, SameSite=Lax, Secure session cookie.
+    csrfHeader:
+      type: apiKey
+      in: header
+      name: X-CSRF-Token
+      description: Double-submit token matching the `sc_csrf` cookie on state-changing requests.
+
+  schemas:
+    ErrorEnvelope:
+      type: object
+      required: [error, code]
+      properties:
+        error:
+          type: string
+          example: Invalid request payload.
+        code:
+          type: string
+          example: VALIDATION_ERROR
+        correlationId:
+          type: string
+          example: 8f3b2c1a-4e9d-4c11-9a0b-1d2e3f4a5b6c
+
+    CursorPageInfo:
+      type: object
+      required: [limit, hasNextPage, nextCursor]
+      properties:
+        limit:
+          type: integer
+          minimum: 1
+          maximum: 100
+          example: 25
+        hasNextPage:
+          type: boolean
+          example: true
+        nextCursor:
+          type: [string, 'null']
+          example: eyJzb3J0VmFsdWUiOiIyMDI2LTExLTA3VDEwOjAwOjAwWiIsImlkIjoiMTIzIn0
+
+paths:
+  /health:
+    get:
+      summary: Liveness, build metadata, APM percentiles, cache & queue telemetry
+      tags: [Operations]
+      responses:
+        '200':
+          description: Service liveness and operational snapshot
+  /health/ready:
+    get:
+      summary: Cached 15s deep readiness probe (KV + Supabase Auth reachability)
+      tags: [Operations]
+      responses:
+        '200':
+          description: All critical dependencies reachable
+        '503':
+          description: Critical dependency degraded
+  /openapi.json:
+    get:
+      summary: Machine-readable OpenAPI 3.1 contract
+      tags: [Operations]
+      responses:
+        '200':
+          description: OpenAPI JSON document
+  /csrf-token:
+    get:
+      summary: Issue or read double-submit CSRF token (`sc_csrf` cookie + JSON value)
+      tags: [Security]
+      responses:
+        '200':
+          description: Active CSRF token
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [ok, csrfToken]
+                properties:
+                  ok: { type: boolean }
+                  csrfToken: { type: string }
+  /auth/local/signup:
+    post:
+      summary: Register a new student, parent, teacher, or institution admin account
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [email, password, name, role]
+              properties:
+                email: { type: string, format: email }
+                password: { type: string, minLength: 8 }
+                name: { type: string, maxLength: 120 }
+                role: { type: string, enum: [student, parent, teacher, school_admin] }
+      responses:
+        '201': { description: Account created }
+        '400':
+          description: Validation error or disposable email rejected (`DISPOSABLE_EMAIL_BLOCKED`)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/ErrorEnvelope' }
+        '403':
+          description: Signups paused (`SIGNUPS_PAUSED`)
+        '429':
+          description: Rate limit exceeded
+  /auth/local/login:
+    post:
+      summary: Sign in with email, phone, or School-Connect ID + password
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [identifier, password]
+              properties:
+                identifier: { type: string }
+                password: { type: string }
+      responses:
+        '200': { description: Session established (HttpOnly `sc_session` + `sc_refresh` cookies set) }
+        '401': { description: Invalid credentials }
+        '429': { description: Brute-force limiter triggered }
+  /auth/logout:
+    post:
+      summary: Revoke active session and clear HttpOnly session/refresh cookies
+      tags: [Authentication]
+      security:
+        - cookieSession: []
+          csrfHeader: []
+        - bearerAuth: []
+      responses:
+        '200': { description: Session revoked }
+  /account/data-export:
+    get:
+      summary: Export all personal profile, role, attempt, bookmark & order records (GDPR Art. 15/20 & DPDP)
+      tags: [Privacy & GDPR]
+      security:
+        - bearerAuth: []
+        - cookieSession: []
+      responses:
+        '200':
+          description: Portable JSON attachment
+        '401': { description: Unauthorized }
+        '429': { description: Export rate limit exceeded (5/hour) }
+  /account/soft-delete-request:
+    post:
+      summary: Schedule account for 30-day soft erasure (`deleted_at`) & revoke all sessions (GDPR Art. 17)
+      tags: [Privacy & GDPR]
+      security:
+        - bearerAuth: []
+        - cookieSession: []
+          csrfHeader: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reason: { type: string, maxLength: 500 }
+      responses:
+        '200': { description: Account soft-deleted and scheduled for purge after 30 days }
+        '401': { description: Unauthorized }
+  /payments/webhook:
+    post:
+      summary: HMAC-SHA256 verified, replay-protected (5m), idempotent (72h) payment webhook receiver
+      tags: [Billing]
+      parameters:
+        - in: header
+          name: X-Razorpay-Signature
+          required: true
+          schema: { type: string }
+        - in: header
+          name: X-Razorpay-Event-Id
+          required: false
+          schema: { type: string }
+      responses:
+        '200': { description: Duplicate idempotency key acknowledged (`duplicate: true`) }
+        '202': { description: Verified event accepted onto retry/DLQ job queue }
+        '400': { description: Replay timestamp outside 5-minute tolerance (`WEBHOOK_TIMESTAMP_EXPIRED`) }
+        '401': { description: Invalid HMAC signature }
+  /telemetry/vitals:
+    post:
+      summary: Ingest client Core Web Vitals (`LCP`, `INP`, `CLS`, `FCP`, `TTFB`)
+      tags: [Observability]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [name, value]
+              properties:
+                name: { type: string, enum: [LCP, INP, CLS, FCP, TTFB] }
+                value: { type: number, minimum: 0 }
+                rating: { type: string, enum: [good, needs-improvement, poor] }
+      responses:
+        '202': { description: Metric recorded in server APM ring buffer }
