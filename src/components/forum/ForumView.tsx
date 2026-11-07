@@ -6,7 +6,15 @@ import { Chip } from '../ui/Chip';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import type { ForumThread } from '../../types';
-import { sortThreads, timeAgo, type ForumSort } from '../../lib/studyKit';
+import { timeAgo, type ForumSort } from '../../lib/studyKit';
+import {
+  countThreadsByCategory,
+  filterAndSortForumThreads,
+  FORUM_CATEGORIES,
+  MAX_FORUM_CHAT_PREVIEW_CHARS,
+  MIN_FORUM_TITLE_LENGTH,
+  useForumSearch,
+} from '../../features/forum';
 import {
   MessagesSquare,
   Plus,
@@ -34,8 +42,6 @@ import { clickableProps } from '../../lib/a11yClickable';
  * thread. Chat stays for realtime conversation; the forum is the durable record.
  */
 
-const CATEGORIES: ForumThread['category'][] = ['Doubts', 'Physics', 'Chemistry', 'Mathematics', 'Biology', 'Exam Strategy', 'General'];
-
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
@@ -46,76 +52,59 @@ export const ForumView: React.FC = () => {
   const [category, setCategory] = useState<ForumThread['category'] | 'All'>('All');
   const [sort, setSort] = useState<ForumSort>('recent');
   const [query, setQuery] = useState('');
+  const debouncedQuery = useForumSearch(query);
   const [openId, setOpenId] = useState<string | null>(null);
   const [isComposing, setIsComposing] = useState(false);
-  // Escape closes the compose sheet. Every other dialog in the app already can
-  // be dismissed from the keyboard; this one trapped the user.
   useEscapeClose(isComposing, () => setIsComposing(false));
   const [draft, setDraft] = useState({ title: '', body: '', category: 'Doubts' as ForumThread['category'], tags: '' });
   const [replyText, setReplyText] = useState('');
-  // H12: the forum is a student/faculty doubt space — parents read along but
-  // cannot post threads, post answers, vote, or push threads into class chat.
+  // H12: parents have read-only visibility — posting/voting stays student & faculty only.
   const isParent = currentUser.role === 'parent';
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const list = forumThreads.filter((t) => {
-      if (category !== 'All' && t.category !== category) return false;
-      if (!q) return true;
-      return (
-        t.title.toLowerCase().includes(q) ||
-        t.body.toLowerCase().includes(q) ||
-        t.authorName.toLowerCase().includes(q) ||
-        t.tags.some((tag) => tag.toLowerCase().includes(q)) ||
-        (t.replies || []).some((r) => r.text.toLowerCase().includes(q))
-      );
-    });
-    return sortThreads(list, sort, currentUser.id);
-  }, [forumThreads, category, query, sort, currentUser.id]);
+  const visibleThreads = useMemo(
+    () => filterAndSortForumThreads(forumThreads, category, debouncedQuery, sort, currentUser.id),
+    [forumThreads, category, debouncedQuery, sort, currentUser.id],
+  );
 
-  const openThread = useMemo(() => forumThreads.find((t) => t.id === openId) || null, [forumThreads, openId]);
+  const openThread = useMemo(() => forumThreads.find((thread) => thread.id === openId) || null, [forumThreads, openId]);
 
   React.useEffect(() => {
     if (openThread) registerThreadView(openThread.id);
   }, [openThread, registerThreadView]);
 
-  const counts = useMemo(() => {
-    const out: Record<string, number> = {};
-    for (const t of forumThreads) out[t.category] = (out[t.category] || 0) + 1;
-    return out;
-  }, [forumThreads]);
+  const threadCountsByCategory = useMemo(
+    () => countThreadsByCategory(forumThreads),
+    [forumThreads],
+  );
 
-  const publish = () => {
+  const handlePublishThread = () => {
     if (isParent) return;
-    if (!draft.title.trim() || draft.title.trim().length < 8) return;
-    const thread = createThread({
+    if (!draft.title.trim() || draft.title.trim().length < MIN_FORUM_TITLE_LENGTH) return;
+    const createdThread = createThread({
       title: draft.title,
       body: draft.body,
       category: draft.category,
-      tags: draft.tags.split(',').map((t) => t.trim()).filter(Boolean),
+      tags: draft.tags.split(',').map((tag) => tag.trim()).filter(Boolean),
     });
     setDraft({ title: '', body: '', category: 'Doubts', tags: '' });
     setIsComposing(false);
-    setOpenId(thread.id);
+    setOpenId(createdThread.id);
   };
 
-  const askInChat = (thread: ForumThread) => {
-    // This used to post into `channels[0]`, i.e. whichever conversation happened to
-    // sort first — quite often a private parent or 1:1 teacher chat. A question
-    // asked "to the class" must only ever land in a class channel.
-    const channel = channels.find((c) => c.type === 'class_group') || null;
-    if (!channel) {
+  const handleShareThreadToClassChat = (thread: ForumThread) => {
+    // Only route into a `class_group` room — channels[0] is often a private 1:1 parent/teacher DM.
+    const classChannel = channels.find((ch) => ch.type === 'class_group') || null;
+    if (!classChannel) {
       setCurrentView('doubt-chat');
       return;
     }
-    setActiveChannelId(channel.id);
+    setActiveChannelId(classChannel.id);
     setCurrentView('doubt-chat');
-    sendMessage(channel.id, `Forum thread: “${thread.title}” — ${thread.body.slice(0, 300)}`);
+    sendMessage(classChannel.id, `Forum thread: “${thread.title}” — ${thread.body.slice(0, MAX_FORUM_CHAT_PREVIEW_CHARS)}`);
   };
 
   return (
     <div className="space-y-5 max-w-[1200px] mx-auto pb-12">
-      {/* Header */}
       <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-sky-950/60 to-slate-900 border border-sky-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -144,7 +133,6 @@ export const ForumView: React.FC = () => {
         )}
       </div>
 
-      {/* Filters */}
       <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
         <div className="flex flex-col sm:flex-row gap-2">
           <div className="relative flex-1">
@@ -152,9 +140,9 @@ export const ForumView: React.FC = () => {
             <input className={`${inputCls} w-full pl-9`} placeholder="Search titles, bodies, tags and replies…" aria-label="Search discussions" value={query} onChange={(e) => setQuery(e.target.value)} />
           </div>
           <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-            {(['recent', 'top', 'active', 'unanswered'] as const).map((s) => (
-              <Chip selected={sort === s} key={s} onClick={() => setSort(s)}>
-                {s}
+            {(['recent', 'top', 'active', 'unanswered'] as const).map((sortOption) => (
+              <Chip selected={sort === sortOption} key={sortOption} onClick={() => setSort(sortOption)}>
+                {sortOption}
               </Chip>
             ))}
           </div>
@@ -164,16 +152,15 @@ export const ForumView: React.FC = () => {
           <Chip selected={category === 'All'} onClick={() => setCategory('All')}>
             All ({forumThreads.length})
           </Chip>
-          {CATEGORIES.map((c) => (
-            <Chip selected={category === c} key={c} onClick={() => setCategory(c)}>
-              {c} {counts[c] ? `(${counts[c]})` : ''}
+          {FORUM_CATEGORIES.map((categoryName) => (
+            <Chip selected={category === categoryName} key={categoryName} onClick={() => setCategory(categoryName)}>
+              {categoryName} {threadCountsByCategory[categoryName] ? `(${threadCountsByCategory[categoryName]})` : ''}
             </Chip>
           ))}
         </div>
       </div>
 
-      {/* Thread list */}
-      {filtered.length === 0 ? (
+      {visibleThreads.length === 0 ? (
         <div className={card}>
           <div className="text-center py-8">
             <MessagesSquare className="w-9 h-9 text-slate-600 mx-auto mb-2" />
@@ -192,7 +179,7 @@ export const ForumView: React.FC = () => {
         </div>
       ) : (
         <div className="space-y-3">
-          {filtered.map((t) => {
+          {visibleThreads.map((t) => {
             const voted = t.upvotes.includes(currentUser.id);
             return (
               <div
@@ -250,7 +237,6 @@ export const ForumView: React.FC = () => {
         </div>
       )}
 
-      {/* Compose */}
       {isComposing && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setIsComposing(false)}>
           <div
@@ -292,8 +278,8 @@ export const ForumView: React.FC = () => {
               <label className="block">
                 <span className="text-xs uppercase tracking-wide text-slate-400 font-bold">Category</span>
                 <select className={`${inputCls} w-full mt-1`} value={draft.category} onChange={(e) => setDraft({ ...draft, category: e.target.value as ForumThread['category'] })}>
-                  {CATEGORIES.map((c) => (
-                    <option key={c} value={c}>{c}</option>
+                  {FORUM_CATEGORIES.map((categoryName) => (
+                    <option key={categoryName} value={categoryName}>{categoryName}</option>
                   ))}
                 </select>
               </label>
@@ -312,16 +298,16 @@ export const ForumView: React.FC = () => {
               </Button>
               <div className="flex gap-2">
                 <p id="forum-title-requirement" className="self-center text-xs text-slate-500">
-                  {draft.title.trim().length < 8 ? 'Title me kam se kam 8 characters likhein to post active hoga.' : ''}
+                  {draft.title.trim().length < MIN_FORUM_TITLE_LENGTH ? `Title me kam se kam ${MIN_FORUM_TITLE_LENGTH} characters likhein to post active hoga.` : ''}
                 </p>
                 <Button variant="secondary" onClick={() => setIsComposing(false)}>
                   Cancel
                 </Button>
                 <Button
                   variant="primary"
-                  onClick={publish}
-                  disabled={draft.title.trim().length < 8}
-                  aria-describedby={draft.title.trim().length < 8 ? 'forum-title-requirement' : undefined}
+                  onClick={handlePublishThread}
+                  disabled={draft.title.trim().length < MIN_FORUM_TITLE_LENGTH}
+                  aria-describedby={draft.title.trim().length < MIN_FORUM_TITLE_LENGTH ? 'forum-title-requirement' : undefined}
                 >
                   Post thread
                 </Button>
@@ -331,7 +317,6 @@ export const ForumView: React.FC = () => {
         </div>
       )}
 
-      {/* Thread detail */}
       {openThread && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto" onClick={() => setOpenId(null)}>
           <div className="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl my-4" onClick={(e) => e.stopPropagation()}>
@@ -381,13 +366,12 @@ export const ForumView: React.FC = () => {
                   <Sparkles className="w-3.5 h-3.5" /> Explain to me
                 </Button>
                 {!isParent && (
-                  <Button variant="secondary" onClick={() => askInChat(openThread)}>
+                  <Button variant="secondary" onClick={() => handleShareThreadToClassChat(openThread)}>
                     <CornerDownLeft className="w-3.5 h-3.5" /> Push to chat
                   </Button>
                 )}
               </div>
 
-              {/* replies */}
               <div className="space-y-3 pt-3 border-t border-slate-800">
                 <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400">
                   {openThread.replies?.length || 0} answer{openThread.replies?.length === 1 ? '' : 's'}

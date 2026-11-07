@@ -1,16 +1,7 @@
+import { AI_GENERATION_TIMEOUT_MS } from '../constants/timeouts';
 import { forViewer, userFacingMessage } from '../lib/userFacingError';
-/**
- * One place that decides how long the browser waits for an AI answer, and how
- * a failure is described.
- *
- * Before this, every AI call (chat, doubt solver, study content, free.ai
- * proxies) fired a bare `fetch` with no deadline: if the server stalled the
- * spinner never stopped, and if the network was down the student saw the
- * browser's own "fetch failed" — which explains nothing.
- */
 
-/** Generous but finite: long enough for a slow model, short enough to notice. */
-export const DEFAULT_AI_TIMEOUT_MS = 60_000;
+export const DEFAULT_AI_TIMEOUT_MS = AI_GENERATION_TIMEOUT_MS;
 
 /**
  * Returns an abort signal for `fetch`, or undefined when the browser has no way

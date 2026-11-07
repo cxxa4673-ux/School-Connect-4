@@ -52,6 +52,7 @@
  */
 import React from 'react';
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
+import { BUTTON_HOVER_SCALE, BUTTON_TAP_SCALE } from '../../constants/ui';
 import { buttonSpring } from './animations';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger';
@@ -228,15 +229,77 @@ export const Button: React.FC<ButtonProps> = ({
   fullWidth = false,
   align = 'center',
   wrap = false,
-  loading = false,
+  loading: loadingProp = false,
   stateful = false,
   disabled,
+  onClick,
   className = '',
   children,
   ...rest
 }) => {
   const reduceMotion = useReducedMotion();
+  // Workaround: React 19 batches `setAsyncLoading(true)`, leaving a single-frame
+  // window on slow Android devices where a double-tap dispatches two submits
+  // before `disabled` commits to the DOM. Scope the lock to the button's current
+  // action identity so two-step confirmations ("Withdraw" -> "Are you sure?")
+  // and cancelled tool switches release immediately on re-render.
+  const inFlightRef = React.useRef(false);
+  const lockOwnerRef = React.useRef<{
+    id: number;
+    onClick: ButtonProps['onClick'];
+    title: string | undefined;
+    ariaLabel: string | undefined;
+  } | null>(null);
+  const nextLockIdRef = React.useRef(0);
+  const [activeLockId, setActiveLockId] = React.useState(0);
+
+  if (
+    lockOwnerRef.current !== null &&
+    (lockOwnerRef.current.onClick !== onClick ||
+      lockOwnerRef.current.title !== rest.title ||
+      lockOwnerRef.current.ariaLabel !== rest['aria-label'])
+  ) {
+    inFlightRef.current = false;
+    lockOwnerRef.current = null;
+  }
+
+  const loading =
+    loadingProp || (activeLockId !== 0 && lockOwnerRef.current?.id === activeLockId);
   const isDisabled = disabled || loading;
+
+  const handleButtonActivate = React.useCallback(
+    (event: React.MouseEvent<HTMLButtonElement>) => {
+      if (isDisabled || inFlightRef.current) {
+        event.preventDefault();
+        return;
+      }
+      if (!onClick) return;
+      const clickOutcome: unknown = onClick(event);
+      if (clickOutcome && typeof (clickOutcome as PromiseLike<unknown>).then === 'function') {
+        const lockId = (nextLockIdRef.current += 1);
+        inFlightRef.current = true;
+        lockOwnerRef.current = {
+          id: lockId,
+          onClick,
+          title: rest.title,
+          ariaLabel: rest['aria-label'],
+        };
+        setActiveLockId(lockId);
+        Promise.resolve(clickOutcome)
+          .catch(() => {
+            // Caller owns user-facing error handling; just release the button lock.
+          })
+          .finally(() => {
+            if (lockOwnerRef.current?.id === lockId) {
+              inFlightRef.current = false;
+              lockOwnerRef.current = null;
+              setActiveLockId(0);
+            }
+          });
+      }
+    },
+    [isDisabled, onClick, rest.title, rest['aria-label']],
+  );
   const resolvedVariant = inferLegacyVariant(variant, className);
   // Stateful answer/tab/palette controls deliberately own a fill that conveys
   // state. Glyph cells are the other intentional exception: these are compact,
@@ -287,10 +350,11 @@ export const Button: React.FC<ButtonProps> = ({
       // A 5% spring made neighbours look as though they were jumping out of
       // their row in dense toolbars. Keep tactile feedback, but inside the
       // control's visual footprint so adjacent actions stay aligned.
-      whileHover={reduceMotion || isDisabled ? undefined : { scale: 1.015 }}
-      whileTap={reduceMotion || isDisabled ? undefined : { scale: 0.985 }}
+      whileHover={reduceMotion || isDisabled ? undefined : { scale: BUTTON_HOVER_SCALE }}
+      whileTap={reduceMotion || isDisabled ? undefined : { scale: BUTTON_TAP_SCALE }}
       transition={buttonSpring}
       disabled={isDisabled}
+      onClick={onClick ? handleButtonActivate : undefined}
       aria-busy={loading || undefined}
       // The visual vocabulary is exposed as data, not baked in: a host surface
       // with its own design system (the Gradebook portals) restyles these

@@ -294,6 +294,7 @@ describe('public SEO guide (?view=revise&guide=1, signed out)', () => {
     const root = process.cwd();
     const landingHtml = fs.readFileSync(path.join(root, 'public/landing.html'), 'utf8');
     const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+    const bootJs = fs.readFileSync(path.join(root, 'public/boot.js'), 'utf8');
     const sitemapXml = fs.readFileSync(path.join(root, 'public/sitemap.xml'), 'utf8');
 
     expect(landingHtml).not.toMatch(/noindex/i);
@@ -306,11 +307,12 @@ describe('public SEO guide (?view=revise&guide=1, signed out)', () => {
     expect(landingHtml).toContain('<meta name="twitter:card" content="summary_large_image">');
 
     // index.html redirects signed-out visitors at bare / in <head> before /src/main.tsx
-    const redirectIdx = indexHtml.indexOf("loc.replace('/landing.html')");
+    const redirectIdx = indexHtml.indexOf('src="/boot.js"');
+    expect(bootJs).toContain("loc.replace('/landing.html')");
     const mainScriptIdx = indexHtml.indexOf('/src/main.tsx');
     expect(redirectIdx).toBeGreaterThan(0);
     expect(redirectIdx).toBeLessThan(mainScriptIdx);
-    expect(indexHtml).toContain('<link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html" />');
+    expect(indexHtml).toContain('<link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html">');
     expect(sitemapXml).toContain('<loc>https://school-connect-4-bvtv.vercel.app/landing.html</loc>');
   });
 });

@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <!-- Title tag: brand + the two things the page is actually about, kept
          under 60 characters. Deliberately NOT a duplicate of the H1 — the H1
          names the workspace ("One CBT, PYQ and AI Revision Workspace for JEE,
          NEET and CBSE"), the title tags it for a result list. -->
     <title>School-Connect | CBT Mocks & PYQ Bank for JEE, NEET</title>
-    <meta name="theme-color" content="#020617" />
-    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#020617">
+    <meta name="color-scheme" content="dark light">
 
     <!-- No-flash theme + early signed-out redirect + module-load failsafe.
          ONE external file, not inline <script> blocks: production runs a CSP
@@ -25,25 +25,24 @@
          exam prep ecosystem" (a category, not a benefit) and quoted a
          "15,000+ PYQ bank" that nothing in the repository supports — every
          number in the metadata is now countable from `data/`. -->
-    <meta name="description" content="School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE." />
-    <meta name="keywords" content="JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE, CBSE Boards, NDA/CDS, CBT mock test, previous year questions, PYQ bank, AI tutor, school ERP, attendance, book store, education platform" />
-    <meta name="author" content="School-Connect" />
-    <meta name="publisher" content="School-Connect" />
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
-    <meta name="referrer" content="strict-origin-when-cross-origin" />
-    <meta http-equiv="X-Content-Type-Options" content="nosniff" />
-    <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html" />
+    <meta name="description" content="School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE.">
+    <meta name="keywords" content="JEE Main, JEE Advanced, NEET UG, CUET UG, WBJEE, CBSE Boards, NDA/CDS, CBT mock test, previous year questions, PYQ bank, AI tutor, school ERP, attendance, book store, education platform">
+    <meta name="author" content="School-Connect">
+    <meta name="publisher" content="School-Connect">
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <link rel="canonical" href="https://school-connect-4-bvtv.vercel.app/landing.html">
 
     <!-- PWA / Mobile — FIX(2026-09-19/N-2): the service worker was registered
          from day one but there was no web app manifest, so "PWA installable"
          was never actually true (Chrome needs manifest+SW+icons to offer
          install). Manifest + PNG icons now live in /public/icons (generated,
          no external image hosts). -->
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="apple-mobile-web-app-title" content="School-Connect" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="School-Connect">
+    <link rel="manifest" href="/manifest.webmanifest">
 
     <!-- Social.
 
@@ -52,23 +51,23 @@
          and drop relative paths), 1200×630 PNG, and every tag a platform
          actually reads is now present: type, url, site_name, locale, image
          dimensions and alt text, plus the matching twitter:* set. -->
-    <meta property="og:site_name" content="School-Connect" />
-    <meta property="og:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET" />
-    <meta property="og:description" content="School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://school-connect-4-bvtv.vercel.app/landing.html" />
-    <meta property="og:locale" content="en_IN" />
-    <meta property="og:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
-    <meta property="og:image:secure_url" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
-    <meta property="og:image:type" content="image/png" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="School-Connect — CBT mock tests, PYQ bank and AI revision workspace on a dark blue background." />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET" />
-    <meta name="twitter:description" content="School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE." />
-    <meta name="twitter:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png" />
-    <meta name="twitter:image:alt" content="School-Connect — CBT mock tests, PYQ bank and AI revision workspace on a dark blue background." />
+    <meta property="og:site_name" content="School-Connect">
+    <meta property="og:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET">
+    <meta property="og:description" content="School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://school-connect-4-bvtv.vercel.app/landing.html">
+    <meta property="og:locale" content="en_IN">
+    <meta property="og:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png">
+    <meta property="og:image:secure_url" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png">
+    <meta property="og:image:type" content="image/png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="School-Connect — CBT mock tests, PYQ bank and AI revision workspace on a dark blue background.">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="School-Connect | CBT Mocks & PYQ Bank for JEE, NEET">
+    <meta name="twitter:description" content="School + exam prep: CBT mocks, PYQ banks, AI revision, book store and four portals — student, parent, teacher, institute — for Classes 1–12, JEE, NEET, CUET, WBJEE.">
+    <meta name="twitter:image" content="https://school-connect-4-bvtv.vercel.app/og/og-default.png">
+    <meta name="twitter:image:alt" content="School-Connect — CBT mock tests, PYQ bank and AI revision workspace on a dark blue background.">
 
     <!-- Structured data (JSON-LD).
 
@@ -182,30 +181,28 @@
       }
     </script>
 
+    <link rel="stylesheet" href="/boot.css">
+
     <!-- Icons -->
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'><path d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-8.2 8.7L12 14.3l8.2-3.6-2.2 6.7c-.3.9-1.2 1.6-2.2 1.6H8.2c-1 0-1.9-.7-2.2-1.6L3.8 10.7z'/></svg>" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%2338bdf8'%3E%3Cpath d='M12 2L1 7l11 5 9-4.09V17h2V7L12 2zm-8.2 8.7L12 14.3l8.2-3.6-2.2 6.7c-.3.9-1.2 1.6-2.2 1.6H8.2c-1 0-1.9-.7-2.2-1.6L3.8 10.7z'/%3E%3C/svg%3E">
     <!-- iOS ignores SVG touch icons; point at the real 180px PNG instead. -->
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
   </head>
   <body class="bg-slate-950 text-slate-100 antialiased selection:bg-cyan-500 selection:text-slate-950">
     <!-- Visible boot state (sibling of #root) so a slow module graph is never a blank page; removed once React mounts -->
     <div id="boot-loader" class="sc-boot-loader">
       <div class="sc-boot-ring"></div>
-      <p style="font-size:13px;letter-spacing:.04em">Loading School-Connect…</p>
+      <p class="sc-boot-text">Loading School-Connect…</p>
     </div>
     <div id="root"></div>
     <noscript>
-      <div style="color:#e2e8f0;font-family:sans-serif;padding:2rem;text-align:center">
+      <div class="sc-noscript">
         School-Connect requires JavaScript to run. Please enable JavaScript in your browser.
       </div>
     </noscript>
-    <style>
-      @keyframes spin{to{transform:rotate(360deg)}}
-      .sc-boot-loader{min-height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#020617;color:#94a3b8;font-family:system-ui,sans-serif}
-      .sc-boot-ring{width:40px;height:40px;border:3px solid #334155;border-top-color:#38bdf8;border-radius:50%;animation:spin 0.8s linear infinite}
-      html.light .sc-boot-loader{background:#f8fafc;color:#475569}
-      html.light .sc-boot-ring{border-color:#cbd5e1;border-top-color:#4f46e5}
-    </style>
     <!-- The module-load failsafe now lives in /boot.js (see the head). -->
     <script type="module" src="/src/main.tsx"></script>
   </body>

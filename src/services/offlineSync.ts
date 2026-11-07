@@ -1,19 +1,3 @@
-/**
- * Offline Sync Service
- * 
- * Manages synchronization of offline data when back online:
- * - Queues actions when offline (test submissions, chat messages, etc)
- * - Processes queue when back online
- * - Handles conflicts (server version vs local version)
- * - Retries failed syncs with exponential backoff
- * 
- * Usage:
- *   offlineSync.queue({
- *     type: 'submit-test',
- *     data: { testId, answers, timeSpent },
- *   });
- */
-
 import { logger } from '../lib/logger';
 import { useState, useEffect } from 'react';
 import { storage, STORES } from '../lib/storage';
@@ -42,14 +26,13 @@ export function isDuplicateRowError(error: unknown): boolean {
   return /duplicate key|already exists|unique constraint/i.test(message);
 }
 
-// Maximum retry attempts
+// 5 retries at 1s -> 2s -> 4s -> 8s -> 16s covers brief hostel router reboots
+// without holding stale exam answers in IndexedDB forever.
+// TODO: Register Background Sync API (`SyncManager`) on Chromium Android so
+// queued CBT submissions flush even if the student closes the tab right after finishing.
 const MAX_ATTEMPTS = 5;
-
-// Base delay for exponential backoff (1 second)
-const BASE_DELAY = 1000;
-
-// Maximum delay (5 minutes)
-const MAX_DELAY = 5 * 60 * 1000;
+const BASE_DELAY = 1_000;
+const MAX_DELAY = 5 * 60_000;
 
 const logSyncInfo = (...args: unknown[]) => {
   if (import.meta.env.DEV) logger.info(...args);

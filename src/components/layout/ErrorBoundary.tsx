@@ -13,13 +13,6 @@ interface State {
   message: string;
 }
 
-/**
- * Global React error boundary.
- *
- * Catches any runtime render error and shows a friendly recovery screen instead
- * of a blank white page. A "Reload" button resets the app; a "Reset demo data"
- * button clears localStorage so corrupted persisted state can't keep crashing it.
- */
 export class ErrorBoundary extends Component<Props, State> {
   constructor(props: Props) {
     super(props);
@@ -32,9 +25,9 @@ export class ErrorBoundary extends Component<Props, State> {
 
   componentDidCatch(error: Error, info: { componentStack?: string | null }) {
     logger.error('[ErrorBoundary]', error, info?.componentStack);
-    // Error reporting is deliberately loaded only on the exceptional path.
-    // Shipping the whole monitoring SDK in the first-screen bundle made every
-    // visitor pay for recovery code they almost never use.
+    // Lazy-import `@sentry/react` only when a render actually crashes so every
+    // normal visitor skips downloading the crash-reporting SDK upfront.
+    // TODO(kartik): Add Sentry replay/breadcrumbs opt-in once bundle budget allows.
     void import('@sentry/react')
       .then((Sentry) =>
         Sentry.captureException(error, {
@@ -42,7 +35,7 @@ export class ErrorBoundary extends Component<Props, State> {
         })
       )
       .catch(() => {
-        // ignore Sentry/network failures — never let tracking break recovery
+        // Ignore blocked telemetry endpoints
       });
   }
 
@@ -52,12 +45,12 @@ export class ErrorBoundary extends Component<Props, State> {
 
   private handleReset = () => {
     try {
-      // Remove only the app's own keys, leaving unrelated localStorage intact.
+      // Wipe only `sc_*` keys so co-hosted localhost apps don't lose state.
       Object.keys(localStorage)
-        .filter((k) => k.startsWith('sc_'))
-        .forEach((k) => localStorage.removeItem(k));
+        .filter((storageKey) => storageKey.startsWith('sc_'))
+        .forEach((storageKey) => localStorage.removeItem(storageKey));
     } catch {
-      // ignore
+      // Sandboxed storage
     }
     window.location.reload();
   };

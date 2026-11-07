@@ -24,33 +24,10 @@ import {
 } from '../../services/platformAdminDiagnosticsService';
 import { Button } from '../ui/Button';
 import { MESSAGES } from '../../lib/messages';
-
-interface ProviderStatus {
-  name: string;
-  configured?: boolean;
-  model?: string;
-  vision?: boolean;
-}
-
-interface RuntimeHealth {
-  status?: string;
-  environment?: string;
-  timestamp?: string;
-  ai?: {
-    configured?: boolean;
-    activeProvider?: string | null;
-    lastSuccessProvider?: string | null;
-    lastSuccessAt?: string | null;
-    order?: string[];
-    chain?: ProviderStatus[];
-  };
-  queue?: {
-    enqueued?: number;
-    completed?: number;
-    failed?: number;
-    pending?: number;
-  };
-}
+import {
+  fetchRuntimeHealth,
+  type RuntimeHealth,
+} from '../../features/admin';
 
 const StatusDot: React.FC<{ status: 'good' | 'warn' | 'unknown' }> = ({ status }) => (
   <span className={`relative flex h-2.5 w-2.5 ${status === 'good' ? 'text-emerald-400' : status === 'warn' ? 'text-amber-400' : 'text-slate-500'}`}>
@@ -65,19 +42,6 @@ const formatTime = (value?: string | null): string => {
   if (Number.isNaN(date.getTime())) return 'Not reported';
   return date.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
 };
-
-async function fetchRuntimeHealth(): Promise<{ ok: true; data: RuntimeHealth } | { ok: false; message: string }> {
-  try {
-    const response = await fetch('/api/health', {
-      headers: { accept: 'application/json' },
-      cache: 'no-store',
-    });
-    if (!response.ok) return { ok: false, message: `Server returned ${response.status}.` };
-    return { ok: true, data: await response.json() as RuntimeHealth };
-  } catch (error) {
-    return { ok: false, message: error instanceof Error ? error.message : '' };
-  }
-}
 
 export const AdminSystemHealthPanel: React.FC = () => {
   const { currentUser } = useApp();

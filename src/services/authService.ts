@@ -32,6 +32,7 @@
  *     restart) vs sessionStorage (cleared when the tab closes).
  */
 
+import { FORM_DRAFT_KEY_PREFIX } from '../constants/storageKeys';
 import { logger } from '../lib/logger';
 import type { Session, User } from '@supabase/supabase-js';
 import { UserProfile, UserRole, ExamType, ChildLinkRequest, SubjectName, Institution, InstituteDesignation } from '../types';
@@ -123,14 +124,25 @@ export function readSession(): string | null {
   }
 }
 
-/** Remove the session from both stores. */
 export function clearSession(): void {
-  try {
-    localStorage.removeItem(SESSION_KEY);
-    sessionStorage.removeItem(SESSION_KEY);
-  } catch {
-    /* ignore */
+  const candidateStorages = [
+    typeof localStorage !== 'undefined' ? localStorage : null,
+    typeof sessionStorage !== 'undefined' ? sessionStorage : null,
+  ];
+  for (const browserStore of candidateStorages) {
+    if (!browserStore) continue;
+    try {
+      browserStore.removeItem(SESSION_KEY);
+      for (const storageKey of Object.keys(browserStore)) {
+        if (storageKey.startsWith(FORM_DRAFT_KEY_PREFIX)) {
+          browserStore.removeItem(storageKey);
+        }
+      }
+    } catch {
+      // Storage inaccessible (sandboxed iframe / private mode)
+    }
   }
+  logger.debug('[auth] cleared browser session and transient form drafts');
   // The API credential belongs to the same login — dropping one without the
   // other left a signed-out browser still able to call protected endpoints.
   clearStoredServerSession();

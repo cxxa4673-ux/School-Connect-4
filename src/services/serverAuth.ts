@@ -30,39 +30,39 @@
  *      without any user-visible error.
  */
 
+import { SUPABASE_TOKEN_EXPIRY_BUFFER_MS } from '../constants/timeouts';
 import { logger } from '../lib/logger';
 import { demoHeaders } from '../lib/demoSession';
 import { ensureServerToken, getServerTokenSync, recoverServerToken } from '../lib/appSessionClient';
 
-/** The current Supabase session, refreshed if its access token has expired. */
 async function currentSupabaseSession(): Promise<import('@supabase/supabase-js').Session | null> {
   try {
     const { getSupabase } = await import('../lib/supabase');
     const supabase = getSupabase();
     if (!supabase) return null;
     const { data } = await supabase.auth.getSession();
-    let session = data.session ?? null;
+    let activeSession = data.session ?? null;
 
-    // Expired (or expiring within the next few seconds): one quiet refresh.
-    // Only when actually stale — refreshSession() rotates the refresh token,
-    // so calling it on every request would needlessly hammer GoTrue.
-    const expiresAtMs = session?.expires_at ? session.expires_at * 1000 : 0;
-    if (session && expiresAtMs && expiresAtMs <= Date.now() + 5_000) {
+    // Refresh only when actually stale — refreshSession() rotates the GoTrue
+    // refresh token, so calling it proactively on every fetch causes tab races.
+    const expiresAtMs = activeSession?.expires_at ? activeSession.expires_at * 1000 : 0;
+    if (activeSession && expiresAtMs && expiresAtMs <= Date.now() + SUPABASE_TOKEN_EXPIRY_BUFFER_MS) {
       try {
+        logger.debug('[auth] refreshing expiring Supabase access token');
         const { data: refreshed } = await supabase.auth.refreshSession();
-        session = refreshed.session ?? session;
+        activeSession = refreshed.session ?? activeSession;
       } catch {
-        /* keep the session we have — the app session below may still cover us */
+        // Keep current session; server app-session fallback may still cover us
       }
-    } else if (!session) {
+    } else if (!activeSession) {
       try {
         const { data: refreshed } = await supabase.auth.refreshSession();
-        session = refreshed.session ?? null;
+        activeSession = refreshed.session ?? null;
       } catch {
-        /* keep null if no refresh token */
+        // Signed out / no refresh token stored
       }
     }
-    return session;
+    return activeSession;
   } catch {
     return null;
   }
