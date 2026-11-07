@@ -72,6 +72,16 @@ const DEVICE_WIDE: Record<string, string> = {
     'platform-level plan/purchase counters that the admin dashboard reads — money and counts, never a person',
   sc_store_orders:
     'local-mode device order log (the pre-v1 literal still read by the earnings summary); readers filter by buyerId',
+  sc_analytics_consent_v1:
+    'GDPR analytics opt-in/out choice for this browser — a device privacy preference, no personal data',
+  sc_draft_:
+    'transient form draft prefix; credential fields are stripped before write and every sc_draft_* key is wiped on sign-out',
+  sc_session:
+    'HttpOnly server Set-Cookie name (src/server/sessionCookie.ts), cleared on sign-out',
+  sc_refresh:
+    'HttpOnly server Set-Cookie name scoped to /api/auth (src/server/sessionCookie.ts), cleared on sign-out',
+  sc_csrf:
+    'Double-submit CSRF cookie name (src/server/csrfProtection.ts), random nonce with no personal data',
 };
 
 /**

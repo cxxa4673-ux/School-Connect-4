@@ -46,6 +46,18 @@ import { createClient as createSupabaseClient, type SupabaseClient } from '@supa
 //      dev server into the deployed function bundle.
 import multer from 'multer';
 import {
+  MAX_PUBLIC_FORM_REQUESTS_PER_MINUTE,
+  RATE_LIMIT_MINUTE_WINDOW_MS,
+} from './src/constants/rateLimits';
+import {
+  MAX_DISPLAY_NAME_LENGTH,
+  MAX_SUPPORT_MESSAGE_CHARS,
+} from './src/constants/validation';
+import { contactSupportSchema } from './src/lib/validationSchemas';
+import { isAiUserOverCallLimit } from './src/server/aiUserRateLimit';
+import { createTurnstileMiddleware } from './src/server/turnstile';
+import { buildSessionClearCookies, buildSessionSetCookies, readCookieValue, REFRESH_COOKIE_NAME, SESSION_COOKIE_NAME } from './src/server/sessionCookie';
+import {
   consumeOtpAsync,
   makeSchoolConnectId,
   mapProfileRow,
@@ -141,7 +153,29 @@ import {
   type AuthedUser,
   type RedisLike,
 } from './src/server/core';
-import { requestLogger } from './src/server/logger';
+import { logger as serverLogger, requestLogger } from './src/server/logger';
+import {
+  CURRENT_API_VERSION,
+  createApiVersioningMiddleware,
+} from './src/server/apiVersioning';
+import { validateJwtStructureAndClaims } from './src/server/jwtValidation';
+import { validateRuntimeEnv } from './src/server/envConfig';
+import {
+  CSRF_COOKIE_NAME,
+  buildCsrfCookie,
+  createCsrfMiddleware,
+  generateCsrfToken,
+} from './src/server/csrfProtection';
+import { createApiRequestGuardMiddleware } from './src/server/requestSanitizer';
+import { createPaymentWebhookRouter } from './src/server/webhookSecurity';
+import { TieredCache } from './src/server/cacheLayer';
+import { apmCollector, createTelemetryRouter } from './src/server/observability';
+import {
+  FeatureFlagRegistry,
+  createMaintenanceModeMiddleware,
+} from './src/server/operationalControls';
+import { isDisposableEmailAddress } from './src/server/fraudPrevention';
+import { createGdprRouter } from './src/server/gdprRoutes';
 import type { AuthedRequest } from './src/server/expressTypes';
 import {
   isStudyTaskId,
@@ -569,10 +603,24 @@ const cleanObject = (obj: any): any => {
   return clean;
 };
 
+// Versioned API prefix alias (`/api/v1/*` -> `/api/*`) + `X-API-Version` header
+app.use(createApiVersioningMiddleware());
+
+const featureFlags = new FeatureFlagRegistry(envValue);
+
 // The single number both parsers and the 413 message below use, so the promise
 // the client gets cannot drift from the limit actually enforced (QA-STU-05).
 const JSON_BODY_LIMIT_MB = 10;
-app.use(express.json({ limit: `${JSON_BODY_LIMIT_MB}mb` }));
+app.use(
+  express.json({
+    limit: `${JSON_BODY_LIMIT_MB}mb`,
+    verify: (req: Request, _res: Response, buf: Buffer) => {
+      if ((req.url || '').includes('/payments/webhook')) {
+        (req as Request & { rawBody?: Buffer }).rawBody = Buffer.from(buf);
+      }
+    },
+  }),
+);
 app.use(express.urlencoded({ extended: true, limit: `${JSON_BODY_LIMIT_MB}mb` }));
 app.use((req: Request, _res: Response, next: NextFunction) => {
   if (req.body && typeof req.body === 'object') {
@@ -580,6 +628,10 @@ app.use((req: Request, _res: Response, next: NextFunction) => {
   }
   next();
 });
+
+// Route-tiered 100 KB default JSON cap (10 MB for AI/upload/admin), Content-Type
+// enforcement, and recursive control-character / inline-script sanitization.
+app.use(createApiRequestGuardMiddleware());
 
 // 6. Correlation ID Middleware (For tracing errors without leaking internals)
 app.use((req: Request, res: Response, next: NextFunction) => {
@@ -711,8 +763,25 @@ app.use(
 if (IS_PROD) app.use(compression());
 
 // 6c. Structured request logging — one searchable JSON line per request
-// (method, path, status, durationMs, correlationId). LOG_LEVEL=debug for more.
-app.use(requestLogger() as unknown as (req: Request, res: Response, next: NextFunction) => void);
+// (method, path, status, durationMs, correlationId) + APM histogram recording.
+app.use(
+  requestLogger({
+    onRequestFinish: (sample) => apmCollector.recordHttpRequest(sample),
+  }) as unknown as (req: Request, res: Response, next: NextFunction) => void,
+);
+
+// 6d. Maintenance mode circuit switch & double-submit CSRF cookie guard
+app.use(
+  createMaintenanceModeMiddleware({
+    isMaintenanceEnabled: () => envValue('MAINTENANCE_MODE') === 'true',
+  }),
+);
+app.use(
+  createCsrfMiddleware({
+    isProduction: IS_PROD,
+    requireOnAllCookieMutations: envValue('CSRF_REQUIRE_DOUBLE_SUBMIT') === 'true',
+  }),
+);
 
 // 7. Robust Security Headers
 app.use((req: Request, res: Response, next: NextFunction) => {
@@ -835,22 +904,13 @@ function sharedLimitStore(prefix: string): Store {
     },
     get: (key: string) => read(key),
     async increment(key: string): Promise<ClientRateLimitInfo> {
-      const now = Date.now();
-      const current = (await read(key)) ?? { totalHits: 0, resetTime: new Date(now + windowMs) };
-      const resetMs = current.resetTime instanceof Date ? current.resetTime.getTime() : now + windowMs;
-      const next = { totalHits: current.totalHits + 1, resetTime: new Date(resetMs) };
-      await kvStore.set(namespaced(key), JSON.stringify({ totalHits: next.totalHits, resetTime: resetMs }), Math.max(1000, resetMs - now));
-      return next;
+      if (!kvStore.changeRateCounter) throw new Error('Atomic rate counter is not configured');
+      const result = await kvStore.changeRateCounter(namespaced(key), windowMs, 1);
+      return { totalHits: result.totalHits, resetTime: new Date(result.resetTime) };
     },
     async decrement(key: string): Promise<void> {
-      const current = await read(key);
-      if (!current) return;
-      const resetMs = current.resetTime instanceof Date ? current.resetTime.getTime() : Date.now() + windowMs;
-      await kvStore.set(
-        namespaced(key),
-        JSON.stringify({ totalHits: Math.max(0, current.totalHits - 1), resetTime: resetMs }),
-        Math.max(1000, resetMs - Date.now())
-      );
+      if (!kvStore.changeRateCounter) throw new Error('Atomic rate counter is not configured');
+      await kvStore.changeRateCounter(namespaced(key), windowMs, -1);
     },
     async resetKey(key: string): Promise<void> {
       await kvStore.del(namespaced(key));
@@ -1123,6 +1183,43 @@ const accountDeleteLimiter = makeLimiter(
   10,
   'Too many account-deletion requests. Please wait a few minutes and try again.'
 );
+const csrfTokenLimiter = makeLimiter(
+  'rl:csrftok',
+  60 * 1000,
+  60,
+  'Too many security token requests. Please wait a moment and retry.'
+);
+const paymentWebhookLimiter = makeLimiter(
+  'rl:paywh',
+  60 * 1000,
+  120,
+  'Too many webhook deliveries. Please retry shortly.'
+);
+const vitalsLimiter = makeLimiter(
+  'rl:vitals',
+  60 * 1000,
+  120,
+  'Too many performance telemetry events.'
+);
+const gdprExportLimiter = makeLimiter(
+  'rl:gdprexport',
+  60 * 60 * 1000,
+  3,
+  'Data export is limited to 3 requests per hour.'
+);
+const gdprErasureLimiter = makeLimiter(
+  'rl:gdprerase',
+  60 * 60 * 1000,
+  3,
+  'Account deactivation requests are limited to 3 per hour.'
+);
+const readinessProbeLimiter = makeLimiter(
+  'rl:ready',
+  60 * 1000,
+  120,
+  'Too many readiness checks. Please retry shortly.'
+);
+const serverTieredCache = new TieredCache(() => kvStore);
 
 // M3 — AI routes burn paid quota, so on any deployment that HAS user auth they
 // require a signed-in user (abuse is then attributable + per-user-capped).
@@ -1398,6 +1495,10 @@ const aiCacheSet = (key: string, value: unknown, ttlMs = AI_CACHE_TTL_MS): void 
 
 /** True if this budget key is over its per-minute AI budget (shared store — holds serverless-wide). */
 const aiIpOverBudget = async (budgetKey: string): Promise<boolean> => {
+  if (budgetKey.startsWith('user:')) {
+    const userQuota = await isAiUserOverCallLimit(kvStore, budgetKey.slice(5));
+    if (userQuota.overLimit) return true;
+  }
   const now = Date.now();
   const storeKey = `ai:budget:${budgetKey}`;
   let rec: { windowStart: number; used: number } | null = null;
@@ -2208,10 +2309,19 @@ const fallbackRoleReply = (
   };
 };
 
-// 6. Health Check Endpoint
+// Keep `/api/health` non-blocking (no live SQL SELECT on every 60s UptimeRobot
+// ping, otherwise free-tier Supabase staging projects never auto-pause).
+// FIXME: Add an authenticated `?deep=1` probe with a 2s cached DB ping once we
+// upgrade off Hobby connection pooling limits.
 app.get('/api/health', (req: Request, res: Response) => {
+  const dbConfigured = Boolean((process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL || '').trim());
+  const maintenance = envValue('MAINTENANCE_MODE') === 'true';
   res.json({
-    status: 'healthy',
+    ok: !maintenance,
+    status: maintenance ? 'maintenance' : 'healthy',
+    apiVersion: CURRENT_API_VERSION,
+    maintenance,
+    db: dbConfigured ? 'connected' : 'local',
     environment: IS_PROD ? 'production' : 'development',
     timestamp: new Date().toISOString(),
     correlationId: (req as AuthedRequest).correlationId,
@@ -2232,8 +2342,143 @@ app.get('/api/health', (req: Request, res: Response) => {
     },
     ai: aiProviderStatus(),
     queue: jobQueue.getStats(),
+    apm: apmCollector.snapshot(),
+    cache: serverTieredCache.getStats(),
+    featureFlags: featureFlags.snapshot(),
   });
 });
+
+// Startup configuration sanity report (never logs secret values).
+{
+  const envReport = validateRuntimeEnv();
+  for (const issue of envReport.issues) {
+    if (issue.severity === 'error') {
+      serverLogger.error('startup_env_validation_error', { key: issue.key, reason: issue.reason });
+    } else if (envReport.mode === 'production') {
+      serverLogger.warn('startup_env_validation_warning', { key: issue.key, reason: issue.reason });
+    }
+  }
+}
+
+// Deep readiness probe (cached 15s to prevent amplification under probe storms).
+app.get('/api/health/ready', readinessProbeLimiter, async (_req: Request, res: Response) => {
+  try {
+    const probe = await serverTieredCache.getOrCompute(
+      'health',
+      'readiness',
+      15_000,
+      async () => {
+        const kvStart = Date.now();
+        await kvStore.set('health:ready:ping', '1', 30);
+        const kvPing = await kvStore.get('health:ready:ping');
+        const kvLatencyMs = Date.now() - kvStart;
+
+        const dbBase = supabaseAuthBase();
+        const anonKey = supabaseAnonKeyForAuth();
+        let dbReachable = true;
+        let dbLatencyMs: number | null = null;
+        if (dbBase && anonKey) {
+          const dbStart = Date.now();
+          try {
+            const resp = await fetchWithTimeout(`${dbBase}/auth/v1/health`, {
+              method: 'GET',
+              headers: { apikey: anonKey },
+            }, 3500);
+            dbReachable = Boolean(resp?.ok);
+          } catch {
+            dbReachable = false;
+          }
+          dbLatencyMs = Date.now() - dbStart;
+        }
+
+        return {
+          ready: kvPing === '1' && dbReachable,
+          checks: {
+            kv: { ok: kvPing === '1', latencyMs: kvLatencyMs },
+            database: {
+              configured: Boolean(dbBase && anonKey),
+              ok: dbReachable,
+              latencyMs: dbLatencyMs,
+            },
+          },
+          checkedAt: new Date().toISOString(),
+        };
+      },
+    );
+
+    res.status(probe.value.ready ? 200 : 503).json({
+      ok: probe.value.ready,
+      apiVersion: CURRENT_API_VERSION,
+      cached: probe.cached,
+      ...probe.value,
+    });
+  } catch {
+    res.status(503).json({
+      ok: false,
+      ready: false,
+      code: 'READINESS_CHECK_FAILED',
+    });
+  }
+});
+
+// Machine-readable OpenAPI 3.1 contract (available at /api/openapi.json & /api/v1/openapi.json).
+app.get('/api/openapi.json', readinessProbeLimiter, (_req: Request, res: Response) => {
+  res.setHeader('Cache-Control', 'public, max-age=300');
+  res.json({
+    openapi: '3.1.0',
+    info: {
+      title: 'School-Connect Platform API',
+      version: CURRENT_API_VERSION,
+      description: 'Versioned REST API for authentication, assessments, AI tutoring, billing webhooks, telemetry, and GDPR self-service.',
+    },
+    servers: [
+      { url: '/api/v1', description: 'Current stable v1 API' },
+      { url: '/api', description: 'Backwards-compatible alias' },
+    ],
+    components: {
+      securitySchemes: {
+        bearerAuth: { type: 'http', scheme: 'bearer', bearerFormat: 'JWT' },
+        cookieSession: { type: 'apiKey', in: 'cookie', name: SESSION_COOKIE_NAME },
+        csrfHeader: { type: 'apiKey', in: 'header', name: 'X-CSRF-Token' },
+      },
+    },
+    paths: {
+      '/health': { get: { summary: 'Liveness & operational telemetry snapshot', responses: { '200': { description: 'Healthy' } } } },
+      '/health/ready': { get: { summary: 'Cached deep readiness probe (KV + DB)', responses: { '200': { description: 'Ready' }, '503': { description: 'Degraded' } } } },
+      '/csrf-token': { get: { summary: 'Issue or read double-submit CSRF token cookie', responses: { '200': { description: 'CSRF token' } } } },
+      '/auth/local/login': { post: { summary: 'Authenticate with email/phone/ID + password', responses: { '200': { description: 'Authenticated' }, '401': { description: 'Invalid credentials' }, '429': { description: 'Rate limited' } } } },
+      '/auth/local/signup': { post: { summary: 'Register student/parent/teacher account', responses: { '201': { description: 'Created' }, '400': { description: 'Validation error' } } } },
+      '/auth/logout': { post: { summary: 'Revoke session and clear HttpOnly cookies', security: [{ cookieSession: [], csrfHeader: [] }], responses: { '200': { description: 'Logged out' } } } },
+      '/account/data-export': { get: { summary: 'GDPR Art. 15/20 & DPDP portable JSON data export', security: [{ bearerAuth: [] }, { cookieSession: [] }], responses: { '200': { description: 'JSON export attachment' } } } },
+      '/account/soft-delete-request': { post: { summary: 'GDPR Art. 17 & DPDP 30-day soft-erasure request', security: [{ bearerAuth: [] }, { cookieSession: [], csrfHeader: [] }], responses: { '200': { description: 'Scheduled for erasure' } } } },
+      '/payments/webhook': { post: { summary: 'HMAC-verified idempotent payment provider webhook', responses: { '202': { description: 'Accepted' }, '400': { description: 'Replay window expired' }, '401': { description: 'Invalid signature' } } } },
+      '/telemetry/vitals': { post: { summary: 'Client Core Web Vitals beacon receiver', responses: { '202': { description: 'Recorded' } } } },
+    },
+  });
+});
+
+app.get('/api/csrf-token', csrfTokenLimiter, (req: Request, res: Response) => {
+  const existing = readCookieValue(req.headers.cookie, CSRF_COOKIE_NAME);
+  const csrfToken = existing || generateCsrfToken();
+  res.setHeader('Set-Cookie', buildCsrfCookie(csrfToken, IS_PROD));
+  res.setHeader('Cache-Control', 'no-store, max-age=0');
+  res.json({ ok: true, csrfToken });
+});
+
+app.use('/api/telemetry', createTelemetryRouter({ vitalsLimiter }));
+
+app.use(
+  '/api/account',
+  createGdprRouter({
+    requireAppAuth: requireAppAuth as unknown as express.RequestHandler,
+    exportLimiter: gdprExportLimiter,
+    erasureLimiter: gdprErasureLimiter,
+    getSupabaseAdmin: getSupabaseRest,
+    revokeUserSessions: async (uid: string) => {
+      await appSessions().revokeAllForUser(uid);
+    },
+  }),
+);
 
 /**
  * Live chain probe — POST /api/ai/probe  (body: { provider?: "groq"|"nvidia"|"gemini"|"freeai" })
@@ -2570,6 +2815,16 @@ app.use(
     limiter: storePayLimiter,
     env: envValue,
     isPlatformAdminEmail,
+  }),
+);
+
+app.use(
+  '/api/payments',
+  createPaymentWebhookRouter({
+    env: envValue,
+    kv: () => kvStore,
+    queue: jobQueue,
+    limiter: paymentWebhookLimiter,
   }),
 );
 
@@ -3189,8 +3444,22 @@ app.post('/api/auth/local/signup', localAuthLimiter, async (req: Request, res: R
   const email = sanitizeString(req.body?.email, 160).toLowerCase();
   const password = typeof req.body?.password === 'string' ? req.body.password : '';
   const profile = publicProfileFields(req.body?.profile);
+  if (!featureFlags.evaluate('new_signups_enabled')) {
+    return res.status(503).json({
+      ok: false,
+      code: 'SIGNUPS_PAUSED',
+      error: 'New account registration is temporarily paused. Please try again shortly.',
+    });
+  }
   if (!email || !email.includes('@')) {
     return res.status(400).json({ ok: false, code: 'BAD_EMAIL', error: 'A valid email address is required.' });
+  }
+  if (isDisposableEmailAddress(email, envValue('BLOCKED_EMAIL_DOMAINS'))) {
+    return res.status(400).json({
+      ok: false,
+      code: 'DISPOSABLE_EMAIL_BLOCKED',
+      error: 'Temporary or disposable email addresses cannot be used to create an account.',
+    });
   }
   if (password) {
     const check = validatePassword(password);
@@ -3430,15 +3699,33 @@ app.get('/api/auth/whoami', requireAppAuth, async (req: Request, res: Response) 
  * offline), but the server does the real work when it can.
  */
 app.post('/api/auth/local/signout', localAuthLimiter, async (req: Request, res: Response) => {
-  const token = bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> });
-  const refreshToken = typeof req.body?.refreshToken === 'string' ? req.body.refreshToken : '';
-  let revoked = 0;
-  const access = token && isAppSessionToken(token) ? appSessions().verify(token, 'access') : null;
-  if (access && (await appSessions().revoke(access, 'logout'))) revoked += 1;
-  const refresh =
-    refreshToken && isAppSessionToken(refreshToken) ? appSessions().verify(refreshToken, 'refresh') : null;
-  if (refresh && (await appSessions().revoke(refresh, 'logout'))) revoked += 1;
-  res.json({ ok: true, revoked });
+  const accessToken =
+    bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> }) ||
+    readCookieValue(req.headers.cookie, SESSION_COOKIE_NAME);
+  const refreshToken =
+    (typeof req.body?.refreshToken === 'string' && req.body.refreshToken) ||
+    readCookieValue(req.headers.cookie, REFRESH_COOKIE_NAME) ||
+    '';
+  let revokedCount = 0;
+  const verifiedAccess =
+    accessToken && isAppSessionToken(accessToken)
+      ? appSessions().verify(accessToken, 'access')
+      : null;
+  if (verifiedAccess && (await appSessions().revoke(verifiedAccess, 'logout'))) {
+    revokedCount += 1;
+  }
+  const verifiedRefresh =
+    refreshToken && isAppSessionToken(refreshToken)
+      ? appSessions().verify(refreshToken, 'refresh')
+      : null;
+  if (verifiedRefresh && (await appSessions().revoke(verifiedRefresh, 'logout'))) {
+    revokedCount += 1;
+  }
+  if (revokedCount > 0) {
+    serverLogger.debug('auth.session.revoked', { revokedCount });
+  }
+  res.setHeader('Set-Cookie', buildSessionClearCookies(IS_PROD));
+  res.json({ ok: true, revoked: revokedCount });
 });
 
 // ---------------------------------------------------------------------------
@@ -5064,9 +5351,23 @@ app.post('/api/auth/verify-login-otp', loginOtpVerifyLimiter, async (req: Reques
 app.post('/api/auth/send-signup-otp', authMailLimiter, async (req: Request, res: Response) => {
   try {
     const body = (req.body || {}) as Record<string, unknown>;
+    if (!featureFlags.evaluate('new_signups_enabled')) {
+      return res.status(503).json({
+        ok: false,
+        code: 'SIGNUPS_PAUSED',
+        error: 'New account registration is temporarily paused. Please try again shortly.',
+      });
+    }
     const cleanEmail = normalizeSignupEmail(body.email);
     if (!cleanEmail) {
       return res.status(400).json({ ok: false, error: 'Please enter a valid email address.' });
+    }
+    if (isDisposableEmailAddress(cleanEmail, envValue('BLOCKED_EMAIL_DOMAINS'))) {
+      return res.status(400).json({
+        ok: false,
+        code: 'DISPOSABLE_EMAIL_BLOCKED',
+        error: 'Temporary or disposable email addresses cannot be used to create an account.',
+      });
     }
     // Accept the payload nested (`profile`) or flat — the sign-up form sends the
     // same shape it hands to signup(); older callers send nothing at all.
@@ -9519,6 +9820,12 @@ function canVerifySupabaseTokens(): boolean {
 function verifySupabaseJwtOffline(token: string): AuthedUser | null {
   const secret = envValue('SUPABASE_JWT_SECRET');
   if (!secret) return null;
+  const authBase = supabaseAuthBase();
+  const claimCheck = validateJwtStructureAndClaims(token, {
+    expectedIssuers: authBase ? [`${authBase}/auth/v1`] : undefined,
+    expectedAudiences: ['authenticated'],
+  });
+  if (!claimCheck.ok) return null;
   const parts = token.split('.');
   if (parts.length !== 3) return null;
   try {
@@ -9531,7 +9838,7 @@ function verifySupabaseJwtOffline(token: string): AuthedUser | null {
     const a = Buffer.from(expected);
     const b = Buffer.from(parts[2]);
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
-    const claims = JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8')) as {
+    const claims = claimCheck.payload as {
       sub?: string;
       email?: string;
       phone?: string;
@@ -9541,7 +9848,6 @@ function verifySupabaseJwtOffline(token: string): AuthedUser | null {
       app_metadata?: { role?: string };
     };
     if (!claims?.sub) return null;
-    if (typeof claims.exp === 'number' && claims.exp * 1000 <= Date.now()) return null;
     return {
       id: String(claims.sub),
       email: claims.email || undefined,
@@ -9696,13 +10002,17 @@ export function __resetAppSessions(): void {
 }
 
 /** Mint the token pair a login route hands back alongside its own response. */
-function issueAppSessionFor(user: {
-  id: string;
-  email?: string;
-  phone?: string;
-  role?: string;
-  name?: string;
-}, source: string): { appToken: string; appRefreshToken: string; appTokenExpiresAt: number } {
+function issueAppSessionFor(
+  user: {
+    id: string;
+    email?: string;
+    phone?: string;
+    role?: string;
+    name?: string;
+  },
+  source: string,
+  res?: Response,
+): { appToken: string; appRefreshToken: string; appTokenExpiresAt: number } {
   const identity: AppSessionUser = {
     id: String(user.id),
     email: user.email || undefined,
@@ -9712,6 +10022,9 @@ function issueAppSessionFor(user: {
     source,
   };
   const pair = appSessions().issuePair(identity);
+  if (res) {
+    res.setHeader('Set-Cookie', buildSessionSetCookies(pair.token, pair.refreshToken, IS_PROD));
+  }
   return {
     appToken: pair.token,
     appRefreshToken: pair.refreshToken,
@@ -9879,6 +10192,53 @@ app.post('/api/csp-report', cspReportLimiter, express.json({ type: ['application
   // 204: reporters only care that the report was accepted.
   res.status(204).end();
 });
+
+const contactFormLimiter = makeLimiter(
+  'rl:support:contact',
+  RATE_LIMIT_MINUTE_WINDOW_MS,
+  MAX_PUBLIC_FORM_REQUESTS_PER_MINUTE,
+  'You have sent several messages recently. Please wait a minute before sending another.'
+);
+const verifyTurnstileMw = createTurnstileMiddleware();
+
+app.post(
+  '/api/support/contact',
+  contactFormLimiter,
+  verifyTurnstileMw,
+  validate(contactSupportSchema),
+  async (req: Request, res: Response) => {
+    const { name, email, category, message } = req.body as {
+      name: string;
+      email: string;
+      category: string;
+      message: string;
+    };
+    const sanitizedSenderName = sanitizeString(name, MAX_DISPLAY_NAME_LENGTH);
+    const sanitizedCategory = sanitizeString(category, 40);
+    const sanitizedMessageBody = sanitizeString(message, MAX_SUPPORT_MESSAGE_CHARS);
+
+    // SECURITY: Redact sender email and omit message body from structured logs.
+    serverLogger.info('support.contact.received', {
+      category: sanitizedCategory,
+      senderHint: redactIdentifier(email),
+      bodyLength: sanitizedMessageBody.length,
+    });
+
+    const supportInbox = (process.env.SUPPORT_INBOX_EMAIL || process.env.EMAIL_FROM_EMAIL || '').trim();
+    if (supportInbox) {
+      await sendEmail(
+        supportInbox,
+        `[School-Connect Support] ${sanitizedCategory}: ${sanitizedSenderName}`,
+        `<p><strong>From:</strong> ${escapeHtml(sanitizedSenderName)} (${escapeHtml(email)})</p><p><strong>Category:</strong> ${escapeHtml(sanitizedCategory)}</p><p>${escapeHtml(sanitizedMessageBody)}</p>`,
+      ).catch((mailErr: unknown) => {
+        serverLogger.warn('support.contact.email_delivery_failed', {
+          reason: mailErr instanceof Error ? mailErr.message : 'mailer_rejected',
+        });
+      });
+    }
+    res.json({ ok: true });
+  }
+);
 
 // --- File uploads (feature 4): multer → Firebase (preferred) or Supabase Storage --
 // Default size matches the chat UI's stated 10 MB limit (see validateUploadFile
