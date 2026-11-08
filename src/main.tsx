@@ -6,6 +6,7 @@ import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {ThemeProvider} from './context/ThemeContext.tsx';
 import {initAnalytics} from './lib/analytics';
+import {startWebVitalsReporting} from './lib/webVitalsReporter';
 import {initializeStorage} from './lib/storage';
 import {questionsCache, testsCache, userProgressCache} from './lib/cacheManager';
 // ✨ Single global provider (auth + data + navigation) — see context/AppContext.tsx
@@ -96,7 +97,10 @@ window.addEventListener(
   () => {
     // A short post-load delay gives the browser a clean first interaction even
     // where requestIdleCallback is unavailable or aggressively throttled.
-    globalThis.setTimeout(initMonitoring, 1500);
+    globalThis.setTimeout(() => {
+      initMonitoring();
+      startWebVitalsReporting();
+    }, 1500);
   },
   { once: true }
 );

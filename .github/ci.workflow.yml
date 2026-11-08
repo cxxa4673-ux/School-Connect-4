@@ -78,6 +78,10 @@ jobs:
         run: npm run check:buttons
       - name: Design token guard
         run: npm run check:design
+      - name: Demo dataset purge guard
+        run: npm run check:demo-purge
+      - name: Production dependency vulnerability audit
+        run: npm audit --omit=dev
 
   # --------------------------------------------------------------------------
   # Database guards. Inhe alag rakha hai kyunki ye seconds me chalte hain aur
@@ -106,6 +110,12 @@ jobs:
 
       - name: Book Store schema + RLS money rules (real PostgreSQL)
         run: npm run test:store-db
+
+      - name: Parent-link & unreleased test embargo RLS guards (real PostgreSQL)
+        run: npm run test:parent-link-db && npm run test:embargo-db
+
+      - name: Full 50-table RLS negative & optimistic-locking suite (real PostgreSQL)
+        run: npx vitest run supabase/tests/rls/rlsNegativeAndHardening.test.ts
 
   # --------------------------------------------------------------------------
   # Poora unit/component suite (~13 min). Sabse aakhir me kyunki sabse lamba.

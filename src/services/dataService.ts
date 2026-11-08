@@ -117,12 +117,16 @@ export async function appendInstitutionStudentFeeLedgerEntry(
   }
 }
 
-/** Tables that carry a `deleted_at` column (soft delete — see migration 009). */
+// Tables synced by `sync_soft_delete_columns()` trigger (migrations 009 + 20261105120000).
+// HACK: Supabase JS client doesn't automatically filter soft-deleted rows via
+// PostgREST table metadata, so callers still pair this list with `.is('deleted_at', null)`.
 const SOFT_DELETE_TABLES: ReadonlySet<string> = new Set([
   'tests',
   'questions',
   'marketplace_items',
   'chat_messages',
+  'forum_threads',
+  'study_groups',
 ]);
 
 /**

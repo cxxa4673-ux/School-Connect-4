@@ -16,6 +16,7 @@ import {
   type StoreSort,
 } from '../../lib/storeScope';
 import { dateInAppZoneFromIso } from '../../lib/appDate';
+import { logger } from '../../lib/logger';
 import { userFacingMessage } from '../../lib/userFacingError';
 import {
   buildReview,
@@ -1321,10 +1322,10 @@ const launchGatewayCheckout = async (
   }
   const checkout = new w.Razorpay({
     ...payload,
-    handler: (response: RazorpayHandlerResponse) => {
-      void Promise.resolve(onDone(response)).catch((err) => {
-        console.error('[store] post-payment step failed', err);
-        onFailed?.(err);
+    handler: (gatewayResponse: RazorpayHandlerResponse) => {
+      void Promise.resolve(onDone(gatewayResponse)).catch((postPaymentErr) => {
+        logger.error('[store] post-payment verification failed', postPaymentErr);
+        onFailed?.(postPaymentErr);
       });
     },
     theme: { color: '#2563eb' },

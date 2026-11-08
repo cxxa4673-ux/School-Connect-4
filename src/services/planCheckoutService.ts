@@ -1,3 +1,5 @@
+import { API_REQUEST_TIMEOUT_MS } from '../constants/timeouts';
+import { logger } from '../lib/logger';
 import { getActiveGateway } from './payments';
 import { buildUpiCheckoutFromNote } from './payments/adapters/upi';
 
@@ -70,17 +72,35 @@ export const planCheckoutMode = (): 'razorpay' | 'upi' | 'offline' => {
 
 export const planCheckoutAvailable = (): boolean => planCheckoutMode() !== 'offline';
 
-const post = async (path: string, body: Record<string, unknown>): Promise<Record<string, unknown>> => {
+const postCheckoutJson = async (
+  endpointPath: string,
+  payload: Record<string, unknown>,
+): Promise<Record<string, unknown>> => {
+  const abortController = new AbortController();
+  const abortTimer = globalThis.setTimeout(
+    () => abortController.abort(),
+    API_REQUEST_TIMEOUT_MS,
+  );
   try {
-    const res = await fetch(path, {
+    const httpResponse = await fetch(endpointPath, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
+      signal: abortController.signal,
     });
-    const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
-    return { ...data, httpStatus: res.status };
-  } catch (err) {
-    return { ok: false, error: err instanceof Error ? err.message : 'network error' };
+    const parsedPayload = (await httpResponse.json().catch(() => ({}))) as Record<
+      string,
+      unknown
+    >;
+    return { ...parsedPayload, httpStatus: httpResponse.status };
+  } catch (networkErr) {
+    logger.warn('[payments] checkout request failed', { endpointPath });
+    return {
+      ok: false,
+      error: networkErr instanceof Error ? networkErr.message : 'network error',
+    };
+  } finally {
+    globalThis.clearTimeout(abortTimer);
   }
 };
 
@@ -123,23 +143,31 @@ export const purchasePlanOnline = async (opts: {
 }): Promise<PlanCheckoutResult> => {
   if (!planCheckoutAvailable()) return { ok: false, offline: true };
 
-  const order = await post('/api/payments/plan/order', { planId: opts.planId, kind: opts.kind });
-  if (!order.ok) {
-    const error = String(order.error || '');
-    if (error === 'gateway_not_configured') return { ok: false, offline: true };
+  const orderResponse = await postCheckoutJson('/api/payments/plan/order', {
+    planId: opts.planId,
+    kind: opts.kind,
+  });
+  if (!orderResponse.ok) {
+    const errorCode = String(orderResponse.error || '');
+    if (errorCode === 'gateway_not_configured') return { ok: false, offline: true };
+    logger.warn('[payments] plan order creation rejected', {
+      planId: opts.planId,
+      kind: opts.kind,
+      errorCode,
+    });
     return {
       ok: false,
       error:
-        String(order.message || '') ||
-        (error === 'not_purchasable'
+        String(orderResponse.message || '') ||
+        (errorCode === 'not_purchasable'
           ? 'This plan is not available for purchase right now.'
           : 'The payment could not be started. Please try again.'),
     };
   }
 
-  const gatewayOrderId = String(order.gatewayOrderId || '');
-  const amountPaise = Number(order.amountPaise) || 0;
-  const keyId = String(order.keyId || '');
+  const gatewayOrderId = String(orderResponse.gatewayOrderId || '');
+  const amountPaise = Number(orderResponse.amountPaise) || 0;
+  const keyId = String(orderResponse.keyId || '');
   if (!gatewayOrderId || !keyId) {
     return { ok: false, error: 'The payment gateway did not return a usable order. Please try again.' };
   }
@@ -164,26 +192,37 @@ export const purchasePlanOnline = async (opts: {
         // A dismissed checkout must not leave the caller waiting forever.
         modal: { ondismiss: () => finish({ ok: false, error: 'Payment window was closed before it finished.' }) },
       },
-      async (response) => {
-        const verify = await post('/api/payments/plan/verify', {
-          ...response,
+      async (gatewayResponse) => {
+        const verificationResult = await postCheckoutJson('/api/payments/plan/verify', {
+          ...gatewayResponse,
           gatewayOrderId,
           planId: opts.planId,
           kind: opts.kind,
         });
-        if (!verify.ok) {
+        if (!verificationResult.ok) {
+          logger.warn('[payments] plan capture verification failed', {
+            planId: opts.planId,
+            gatewayOrderId,
+          });
           finish({
             ok: false,
             error:
-              String(verify.message || '') ||
-              String(verify.error || '') ||
+              String(verificationResult.message || '') ||
+              String(verificationResult.error || '') ||
               'The payment could not be verified, so nothing was unlocked.',
             gatewayOrderId,
           });
           return;
         }
-        const paymentId = String(verify.paymentId || response.razorpay_payment_id || '');
-        const amountInr = Number(verify.amountInr) || amountPaise / 100;
+        const paymentId = String(
+          verificationResult.paymentId || gatewayResponse.razorpay_payment_id || '',
+        );
+        const amountInr = Number(verificationResult.amountInr) || amountPaise / 100;
+        logger.info('[payments] plan purchase verified', {
+          planId: opts.planId,
+          kind: opts.kind,
+          gatewayOrderId,
+        });
         try {
           opts.activate({ paymentId, gatewayOrderId, amountInr });
         } catch (err) {
@@ -243,24 +282,28 @@ export const createUpiPlanIntent = async (opts: {
   planId: string;
   kind: PlanPurchaseKind;
 }): Promise<UpiPlanIntent> => {
-  const res = await post('/api/payments/plan/upi-intent', { planId: opts.planId, kind: opts.kind });
-  if (!res.ok) {
-    const error = String(res.error || '');
-    if (error === 'upi_not_configured') return { ok: false, offline: true };
+  const intentResponse = await postCheckoutJson('/api/payments/plan/upi-intent', {
+    planId: opts.planId,
+    kind: opts.kind,
+  });
+  if (!intentResponse.ok) {
+    const errorCode = String(intentResponse.error || '');
+    if (errorCode === 'upi_not_configured') return { ok: false, offline: true };
     return {
       ok: false,
-      error: String(res.message || '') || error || 'Could not start the UPI payment.',
+      error:
+        String(intentResponse.message || '') || errorCode || 'Could not start the UPI payment.',
     };
   }
-  const ref = String(res.ref || '');
-  const amountPaise = Number(res.amountPaise) || 0;
-  const upiVpa = String(res.upiVpa || '');
+  const ref = String(intentResponse.ref || '');
+  const amountPaise = Number(intentResponse.amountPaise) || 0;
+  const upiVpa = String(intentResponse.upiVpa || '');
   if (!ref || !amountPaise || !upiVpa) {
     return { ok: false, error: 'The payment could not be prepared. Please try again.' };
   }
-  const payload = buildUpiCheckoutFromNote({
+  const upiQrPayload = buildUpiCheckoutFromNote({
     vpa: upiVpa,
-    payeeName: String(res.payeeName || 'School Connect'),
+    payeeName: String(intentResponse.payeeName || 'School Connect'),
     amountPaise,
     note: ref,
   });
@@ -270,11 +313,11 @@ export const createUpiPlanIntent = async (opts: {
     amountPaise,
     amountInr: amountPaise / 100,
     upiVpa,
-    payeeName: payload.payeeName,
-    title: String(res.title || ''),
-    autoConfirm: Boolean(res.autoConfirm),
-    link: payload.link,
-    qrImage: payload.qrImage,
+    payeeName: upiQrPayload.payeeName,
+    title: String(intentResponse.title || ''),
+    autoConfirm: Boolean(intentResponse.autoConfirm),
+    link: upiQrPayload.link,
+    qrImage: upiQrPayload.qrImage,
   };
 };
 

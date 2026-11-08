@@ -11,6 +11,7 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { Button } from '../ui/Button';
+import { ContactSupportForm } from '../features/ContactSupportForm';
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_LANGS,
@@ -287,6 +288,8 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
           <LegalSectionBlock key={section.id} docId={doc.id} section={section} />
         ))}
       </div>
+
+      {doc.id === 'contact' ? <ContactSupportForm lang={lang} /> : null}
 
       {/* Footer ------------------------------------------------------------- */}
       <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 text-center">

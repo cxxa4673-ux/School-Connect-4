@@ -1,37 +1,27 @@
-import { useEffect, useState } from 'react';
+import { useOnlineStatus } from '../../hooks/useOnlineStatus';
 import { useSyncStatus, offlineSync } from '../../services/offlineSync';
 import { Button } from '../ui/Button';
 
-/**
- * OfflineIndicator - Shows offline/syncing status
- * 
- * Features:
- * - Shows when user is offline
- * - Shows when data is syncing in background
- * - Auto-hides when online and synced
- */
 export function OfflineIndicator() {
   const status = useSyncStatus();
-  const [visible, setVisible] = useState(false);
+  const browserOnline = useOnlineStatus();
+  const effectivelyOnline = status.isOnline && browserOnline;
 
-  useEffect(() => {
-    // Show when offline, syncing, or when offline writes were dropped —
-    // the last one matters most: it is the only case where the user's work
-    // did NOT make it and they would otherwise never know.
-    const shouldShow = !status.isOnline || status.queueLength > 0 || status.droppedActions.length > 0;
-    setVisible(shouldShow);
-  }, [status.isOnline, status.queueLength, status.droppedActions.length]);
+  // Derived directly during render — mirroring this into useState/useEffect
+  // previously lagged by one frame and risked stale dependencies when
+  // navigator.onLine flipped independently of offlineSync.
+  const shouldShow =
+    !effectivelyOnline || status.queueLength > 0 || status.droppedActions.length > 0;
 
-  if (!visible) return null;
+  if (!shouldShow) return null;
 
-  const isOffline = !status.isOnline;
-  const isSyncing = status.queueLength > 0 && status.isOnline;
+  const isOffline = !effectivelyOnline;
+  const isSyncing = status.queueLength > 0 && effectivelyOnline;
   const hasDropped = status.droppedActions.length > 0;
 
   return (
-    // Bottom-left, above the mobile tab bar: the old `top-4 right-4 z-50`
-    // floated ON TOP of the navbar's profile / sign-out buttons and blocked
-    // them whenever the connection dropped.
+    // Anchored bottom-left above the mobile tab bar — `top-4 right-4` used to
+    // cover the navbar's profile & sign-out menu whenever hostel Wi-Fi dropped.
     <div
       role="status"
       aria-live="polite"
@@ -39,26 +29,29 @@ export function OfflineIndicator() {
         isOffline || hasDropped
           ? 'bg-red-500 animate-pulse'
           : isSyncing
-          ? 'bg-yellow-500'
-          : 'bg-green-500'
+            ? 'bg-yellow-500'
+            : 'bg-green-500'
       }`}
     >
       {isOffline && (
         <div className="flex items-center gap-2">
           <span>⚠️</span>
-          <span>Offline - Changes will sync when back online</span>
-        </div>
-      )}
-      
-      {isSyncing && (
-        <div className="flex items-center gap-2">
-          <span className="animate-spin">🔄</span>
-          <span>Syncing {status.queueLength} item{status.queueLength > 1 ? 's' : ''}...</span>
+          <span>
+            You are offline. Please check your internet connection — changes will sync when back online.
+          </span>
         </div>
       )}
 
-      {/* Offline writes that gave up after every retry — the user made them, so
-          they must be told instead of watching them vanish silently. */}
+      {isSyncing && (
+        <div className="flex items-center gap-2">
+          <span className="animate-spin">🔄</span>
+          <span>
+            Syncing {status.queueLength} item{status.queueLength > 1 ? 's' : ''}...
+          </span>
+        </div>
+      )}
+
+      {/* Retries exhausted — surface explicitly so work never vanishes silently. */}
       {!isOffline && hasDropped && (
         <div className="flex items-center gap-2">
           <span>⚠️</span>

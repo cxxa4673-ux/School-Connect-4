@@ -30,39 +30,39 @@
  *      without any user-visible error.
  */
 
+import { SUPABASE_TOKEN_EXPIRY_BUFFER_MS } from '../constants/timeouts';
 import { logger } from '../lib/logger';
 import { demoHeaders } from '../lib/demoSession';
 import { ensureServerToken, getServerTokenSync, recoverServerToken } from '../lib/appSessionClient';
 
-/** The current Supabase session, refreshed if its access token has expired. */
 async function currentSupabaseSession(): Promise<import('@supabase/supabase-js').Session | null> {
   try {
     const { getSupabase } = await import('../lib/supabase');
     const supabase = getSupabase();
     if (!supabase) return null;
     const { data } = await supabase.auth.getSession();
-    let session = data.session ?? null;
+    let activeSession = data.session ?? null;
 
-    // Expired (or expiring within the next few seconds): one quiet refresh.
-    // Only when actually stale — refreshSession() rotates the refresh token,
-    // so calling it on every request would needlessly hammer GoTrue.
-    const expiresAtMs = session?.expires_at ? session.expires_at * 1000 : 0;
-    if (session && expiresAtMs && expiresAtMs <= Date.now() + 5_000) {
+    // Refresh only when actually stale — refreshSession() rotates the GoTrue
+    // refresh token, so calling it proactively on every fetch causes tab races.
+    const expiresAtMs = activeSession?.expires_at ? activeSession.expires_at * 1000 : 0;
+    if (activeSession && expiresAtMs && expiresAtMs <= Date.now() + SUPABASE_TOKEN_EXPIRY_BUFFER_MS) {
       try {
+        logger.debug('[auth] refreshing expiring Supabase access token');
         const { data: refreshed } = await supabase.auth.refreshSession();
-        session = refreshed.session ?? session;
+        activeSession = refreshed.session ?? activeSession;
       } catch {
-        /* keep the session we have — the app session below may still cover us */
+        // Keep current session; server app-session fallback may still cover us
       }
-    } else if (!session) {
+    } else if (!activeSession) {
       try {
         const { data: refreshed } = await supabase.auth.refreshSession();
-        session = refreshed.session ?? null;
+        activeSession = refreshed.session ?? null;
       } catch {
-        /* keep null if no refresh token */
+        // Signed out / no refresh token stored
       }
     }
-    return session;
+    return activeSession;
   } catch {
     return null;
   }
@@ -126,6 +126,25 @@ export async function authJsonHeaders(): Promise<Record<string, string>> {
  * `profile` is optional: passing the signed-in profile lets a backend-less
  * deployment re-adopt its session instead of forcing a re-login.
  */
+function readBrowserCsrfToken(): string | null {
+  if (typeof document === 'undefined' || typeof document.cookie !== 'string' || !document.cookie) {
+    return null;
+  }
+  for (const part of document.cookie.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    if (part.slice(0, idx).trim() === 'sc_csrf') {
+      const val = part.slice(idx + 1).trim();
+      try {
+        return val ? decodeURIComponent(val) : null;
+      } catch {
+        return val || null;
+      }
+    }
+  }
+  return null;
+}
+
 export async function authorizedFetch(
   url: string,
   init: RequestInit = {},
@@ -134,6 +153,11 @@ export async function authorizedFetch(
   const headers = new Headers(init.headers);
   if (!headers.has('Content-Type') && typeof init.body === 'string') {
     headers.set('Content-Type', 'application/json');
+  }
+  const verb = String(init.method || 'GET').toUpperCase();
+  if (verb !== 'GET' && verb !== 'HEAD' && verb !== 'OPTIONS' && !headers.has('X-CSRF-Token')) {
+    const csrf = readBrowserCsrfToken();
+    if (csrf) headers.set('X-CSRF-Token', csrf);
   }
   const token = await getAccessToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);

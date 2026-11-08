@@ -14,6 +14,9 @@ export const NotFoundView: React.FC = () => {
   // Role-aware home: a parent/teacher/admin landing on a bad URL must return
   // to THEIR portal, not the student dashboard.
   const handleHome = () => {
+    if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+      window.history.replaceState(null, '', '/');
+    }
     switch (currentUser?.role) {
       case 'parent':
         setCurrentView('parent-mirror');

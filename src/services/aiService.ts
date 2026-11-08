@@ -73,106 +73,91 @@ export interface WeaknessAnalysis {
 
 import { authorizedFetch, explainAuthFailure } from './serverAuth';
 import { deadlineSignal, describeNetworkError, DEFAULT_AI_TIMEOUT_MS } from './requestDeadline';
+import {
+  formatAiTransportError,
+  recordAiEndpointLatency,
+} from '../features/ai-tutor';
 
+const transportErrorMessage = formatAiTransportError;
 
-/**
- * The request never reached (or never left) the route handler, so the status
- * code IS the diagnosis. Names the number, says what to do, and never pastes a
- * framework's HTML at a student.
- */
-function transportErrorMessage(status: number): string {
-  if (status === 413) {
-    return 'That attachment was too large for the server (HTTP 413). Attachments are sent base64-encoded, so images need to stay under ~7 MB — try a smaller screenshot.';
-  }
-  if (status === 429) {
-    return 'Too many requests just now. Please wait a minute and try again.';
-  }
-  if (status === 503 || status === 502 || status === 504) {
-    return 'The AI service is unreachable right now (the server could not complete the request). Please try again in a moment.';
-  }
-  if (status >= 500) {
-    return 'The server hit an unexpected error while answering. Please try again.';
-  }
-  return `The request was rejected (HTTP ${status}). Please try again or ask your teacher.`;
-}
-
-async function postJson<T>(path: string, body: unknown, opts?: { signal?: AbortSignal; timeoutMs?: number }): Promise<T> {
-  const ms = opts?.timeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), ms);
-  const relay = () => controller.abort();
-  opts?.signal?.addEventListener('abort', relay);
+async function postJson<T>(
+  endpointPath: string,
+  requestPayload: unknown,
+  opts?: { signal?: AbortSignal; timeoutMs?: number },
+): Promise<T> {
+  const timeoutMs = opts?.timeoutMs ?? DEFAULT_AI_TIMEOUT_MS;
+  const startedAtMs = Date.now();
+  const abortController = new AbortController();
+  const abortTimer = setTimeout(() => abortController.abort(), timeoutMs);
+  const relayCallerAbort = () => abortController.abort();
+  opts?.signal?.addEventListener('abort', relayCallerAbort);
 
   let res: Response;
   try {
-    res = await authorizedFetch(path, {
+    res = await authorizedFetch(endpointPath, {
       method: 'POST',
-      body: JSON.stringify(body),
+      body: JSON.stringify(requestPayload),
       // Belt and braces: our own timer aborts even where AbortSignal.timeout
       // is missing, and a caller's signal can cancel the wait early.
-      signal: opts?.signal ?? deadlineSignal(ms),
+      signal: opts?.signal ?? deadlineSignal(timeoutMs),
     });
-  } catch (err) {
+  } catch (networkErr) {
     if (opts?.signal?.aborted) {
       const cancelled = new Error('cancelled');
       cancelled.name = 'AbortError';
       throw cancelled;
     }
-    throw describeNetworkError(err, ms);
+    throw describeNetworkError(networkErr, timeoutMs);
   } finally {
-    clearTimeout(timer);
-    opts?.signal?.removeEventListener('abort', relay);
+    clearTimeout(abortTimer);
+    opts?.signal?.removeEventListener('abort', relayCallerAbort);
   }
 
-  let data: unknown = null;
+  recordAiEndpointLatency(endpointPath, startedAtMs, res.status);
+
+  let aiReplyPayload: unknown = null;
   try {
-    data = await res.json();
+    aiReplyPayload = await res.json();
   } catch {
-    // QA-STU-05 (2026-09-14 student sweep): a body that is not JSON is a
-    // framework error page, not the API's answer — an oversized inline image
-    // was rejected by `express.json({limit:'10mb'})` BEFORE the route ran, and
-    // taking "the first 300 chars of the text" meant the student read
-    // `<!DOCTYPE html><html><head><title>Error</title>…` in their chat bubble.
-    // Plain-text 5xx bodies from OUR route are still JSON, so the honest
-    // sentence below is what a student gets when it isn't.
-    const raw = (await res.text().catch(() => '')).trim();
-    // A plain-text body from our own route still carries the real reason
-    // (`upstream exploded` from a 502 proxy, an upstream detail string) — that
-    // stays. What must NOT reach a student is a framework's HTML error page,
-    // which is exactly what an express 413 for an oversized inline image is.
-    const looksLikeHtml = /^\s*<(!doctype|html|[a-z-]+[ >])/i.test(raw) || (res.headers?.get?.('content-type') || '').includes('text/html');
-    data = { error: looksLikeHtml || !raw ? transportErrorMessage(res.status) : raw.slice(0, 300) };
+    // QA-STU-05: Express rejects oversized base64 screenshots before the route
+    // handler runs and responds with HTML; never dump raw markup into chat.
+    const rawErrorBody = (await res.text().catch(() => '')).trim();
+    const looksLikeHtml =
+      /^\s*<(!doctype|html|[a-z-]+[ >])/i.test(rawErrorBody) ||
+      (res.headers?.get?.('content-type') || '').includes('text/html');
+    aiReplyPayload = {
+      error:
+        looksLikeHtml || !rawErrorBody
+          ? transportErrorMessage(res.status)
+          : rawErrorBody.slice(0, 300),
+    };
   }
 
   if (!res.ok) {
     if (res.status === 401 || res.status === 403) {
-      // authorizedFetch() already retried once with a refreshed credential, so
-      // this is a genuinely dead session — and explainAuthFailure() says WHICH
-      // kind (expired vs. a server that cannot verify logins at all) instead of
-      // blaming the student for a deployment gap. When the server sent no code
-      // at all, AI_SIGNIN_FAILURE keeps the wording actionable rather than
-      // echoing a bare diagnostic like "unauthorized".
-      throw new Error(explainAuthFailure(res.status, data, AI_SIGNIN_FAILURE));
+      throw new Error(explainAuthFailure(res.status, aiReplyPayload, AI_SIGNIN_FAILURE));
     }
     if (res.status === 429) {
-      // Kept in the app's Hinglish error voice on purpose — `src/services/
-      // __tests__/aiService.test.ts` pins this wording, and the mixed register is
-      // a deliberate product choice for this audience (see docs/reports/QA_STUDENT_REPORT.md
-      // QA-STU-15, which I have restated after finding those tests).
+      // Pinned Hinglish wording (`src/services/__tests__/aiService.test.ts`).
       throw new Error('Bahut saare requests ho gaye — thodi der baad try karein.');
     }
-    const body = data as { message?: string; error?: string; code?: string } | null;
-    if (body?.code === 'SERVER_AUTH_NOT_CONFIGURED' || body?.code === 'AUTH_UPSTREAM_UNAVAILABLE') {
-      throw new Error(explainAuthFailure(res.status, data));
+    const errorBody = aiReplyPayload as { message?: string; error?: string; code?: string } | null;
+    if (
+      errorBody?.code === 'SERVER_AUTH_NOT_CONFIGURED' ||
+      errorBody?.code === 'AUTH_UPSTREAM_UNAVAILABLE'
+    ) {
+      throw new Error(explainAuthFailure(res.status, aiReplyPayload));
     }
-    const message = body?.message || body?.error;
+    const serverMessage = errorBody?.message || errorBody?.error;
     if (res.status === 504) {
-      throw new Error(message || 'AI ne time limit ke andar jawab nahi diya. Thodi der baad try karein.');
+      throw new Error(
+        serverMessage || 'AI ne time limit ke andar jawab nahi diya. Thodi der baad try karein.',
+      );
     }
-    throw new Error(message || `AI request failed (${res.status})`);
+    throw new Error(serverMessage || `AI request failed (${res.status})`);
   }
 
-  return data as T;
+  return aiReplyPayload as T;
 }
 
 /**

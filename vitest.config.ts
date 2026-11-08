@@ -7,6 +7,7 @@ export default defineConfig({
     include: [
       'src/**/*.test.ts',
       'src/**/__tests__/**/*.test.ts',
+      'supabase/tests/**/*.test.ts',
       // Component tests (jsdom) — opted in per-file via the
       // `@vitest-environment jsdom` docblock, so pure-logic tests still run in node.
       'src/**/__tests__/**/*.test.tsx',

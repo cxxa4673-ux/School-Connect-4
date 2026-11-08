@@ -1,6 +1,7 @@
 import type { AppView } from '../context/AppContext';
 import type { UserProfile, UserRole } from '../types';
 import { viewsForDesignation } from './designations';
+import { PUBLIC_PATH_TO_VIEW, normalizePathname } from '../constants/routes';
 
 /**
  * Address-bar <-> view synchronisation.
@@ -263,7 +264,9 @@ export function isAppView(value: string | null | undefined): value is AppView {
 export function viewFromUrl(): AppView | null {
   if (typeof window === 'undefined') return null;
   const candidate = new URLSearchParams(window.location.search).get(VIEW_PARAM);
-  return isAppView(candidate) ? candidate : null;
+  if (isAppView(candidate)) return candidate;
+  const mapped = PUBLIC_PATH_TO_VIEW[normalizePathname(window.location.pathname)];
+  return mapped ?? null;
 }
 
 /**

@@ -7,7 +7,12 @@ node_modules/
 .env.*.local
 .env.production
 .env.prod
+.env*.local
+.env.development
 .env.staging
+!.env.example
+!.env.development.example
+!.env.production.example
 
 # Server-generated app-session signing key (src/server/appSession.ts).
 # Committing it would let anyone forge a session token for any account.

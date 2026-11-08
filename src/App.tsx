@@ -36,6 +36,8 @@ import { LoginPage } from './components/auth/LoginPage';
 import { OnboardingPage } from './components/auth/OnboardingPage';
 import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
+import { isUnknownPublicPathname } from './constants/routes';
+import { AnalyticsConsentBanner } from './components/features/AnalyticsConsentBanner';
 import { PublicSeoLanding } from './components/seo/PublicSeoLanding';
 import { landingForView } from './data/seoLandingContent';
 import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
@@ -664,6 +666,23 @@ const AppShell: React.FC = () => {
     );
   }
 
+  // Unknown non-root URL paths (e.g. /nonexistent-page) render a real 404 screen
+  // instead of silently pretending to be the home/login page.
+  // NOTE: Keep `?view=` excluded here so legacy deep links (`/?view=forum`) on
+  // custom subpaths don't accidentally hit the 404 branch.
+  if (
+    typeof window !== 'undefined' &&
+    !new URLSearchParams(window.location.search).has('view') &&
+    isUnknownPublicPathname(window.location.pathname)
+  ) {
+    return (
+      <main className="min-h-dvh bg-slate-950 text-slate-100 p-4 sm:p-8">
+        <OfflineIndicator />
+        <NotFoundView />
+      </main>
+    );
+  }
+
   // Legal/informational pages are public: a visitor can read the Privacy
   // Policy, Terms, Contact and Refund pages before creating an account (the
   // sign-in screen links to all four). `LEGAL_DOC_FOR_VIEW` keeps the mapping
@@ -744,7 +763,13 @@ const AppShell: React.FC = () => {
       );
     }
 
-    return <LoginPage />;
+    return (
+      <>
+        <OfflineIndicator />
+        <AnalyticsConsentBanner />
+        <LoginPage />
+      </>
+    );
   }
 
   if (needsOnboarding) {

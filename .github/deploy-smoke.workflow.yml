@@ -1,0 +1,46 @@
+# ============================================================================
+# Post-Deploy Smoke & SLO Verification Workflow
+#
+# Activate alongside `.github/ci.workflow.yml` (requires personal GitHub token
+# with `workflow` scope):
+#   git mv .github/deploy-smoke.workflow.yml .github/workflows/deploy-smoke.yml
+# ============================================================================
+
+name: Post-Deploy Smoke & SLO Check
+
+on:
+  deployment_status:
+  workflow_dispatch:
+    inputs:
+      target_url:
+        description: 'Base URL to smoke-test (staging preview or production)'
+        required: true
+        default: 'https://school-connect-4-bvtv.vercel.app'
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Health, Readiness & Latency SLO Gate
+    if: github.event_name == 'workflow_dispatch' || github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TARGET_URL: ${{ github.event.inputs.target_url || github.event.deployment_status.target_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Verify /api/v1/health liveness & X-API-Version header
+        run: |
+          test -n "$TARGET_URL"
+          curl -fsSL -D /tmp/headers.txt "${TARGET_URL%/}/api/v1/health" | tee /tmp/health.json
+          grep -iq "^x-api-version:" /tmp/headers.txt
+      - name: Verify /api/v1/health/ready deep readiness
+        run: |
+          curl -fsSL "${TARGET_URL%/}/api/v1/health/ready" | tee /tmp/ready.json
+      - name: Run latency & 5xx SLO benchmark
+        run: |
+          LOAD_TEST_BASE_URL="$TARGET_URL" LOAD_TEST_CONCURRENCY=4 LOAD_TEST_REQUESTS=20 node scripts/load-test.mjs

@@ -160,7 +160,10 @@ export interface AuthedUser {
  */
 export type TokenResolver = (token: string) => Promise<AuthedUser | null | ApiError>;
 
+import { isSafeCookieRequest, readCookieValue, SESSION_COOKIE_NAME } from './sessionCookie';
+
 export interface RbacRequest {
+  method?: string;
   headers: Record<string, string | string[] | undefined>;
   user?: AuthedUser;
 }
@@ -182,7 +185,11 @@ export function requireAuth(resolve: TokenResolver) {
     _res: ErrorHandlerResponse,
     next: RbacNext
   ): Promise<void> {
-    const token = bearerToken(req);
+    const headerToken = bearerToken(req);
+    const cookieToken = !headerToken && isSafeCookieRequest(req.method, req.headers || {})
+      ? readCookieValue(req.headers?.cookie, SESSION_COOKIE_NAME)
+      : null;
+    const token = headerToken || cookieToken;
     if (!token) {
       // Both halves of this were worth keeping: main's wording (a raw
       // 'Missing "Authorization: Bearer <token>" header' was never something a
@@ -261,6 +268,8 @@ export interface KVStore {
   get(key: string): Promise<string | null>;
   set(key: string, value: string, ttlMs: number): Promise<void>;
   del(key: string): Promise<void>;
+  /** Atomically change a fixed-window counter; used for security rate limits. */
+  changeRateCounter?(key: string, windowMs: number, delta: 1 | -1): Promise<{ totalHits: number; resetTime: number }>;
 }
 
 export class MemoryKVStore implements KVStore {
@@ -295,6 +304,22 @@ export class MemoryKVStore implements KVStore {
     this.map.delete(key);
   }
 
+  async changeRateCounter(key: string, windowMs: number, delta: 1 | -1): Promise<{ totalHits: number; resetTime: number }> {
+    const now = Date.now();
+    const entry = this.map.get(key);
+    let counter: { totalHits: number; resetTime: number } | undefined;
+    if (entry && entry.expiresAt > now) {
+      try { counter = JSON.parse(entry.value); } catch { /* discard corrupt counter */ }
+    }
+    if (!counter || typeof counter.totalHits !== 'number' || typeof counter.resetTime !== 'number' || counter.resetTime <= now) {
+      counter = { totalHits: 0, resetTime: now + windowMs };
+    }
+    counter.totalHits = Math.max(0, counter.totalHits + delta);
+    // set mutates the map synchronously before returning its promise.
+    await this.set(key, JSON.stringify(counter), counter.resetTime - now);
+    return counter;
+  }
+
   get size(): number {
     return this.map.size;
   }
@@ -305,6 +330,7 @@ export interface RedisLike {
   get(key: string): Promise<string | null>;
   set(key: string, value: string, mode: 'PX', ttlMs: number): Promise<unknown>;
   del(key: string): Promise<unknown>;
+  eval?(script: string, numberOfKeys: number, ...args: (string | number)[]): Promise<unknown>;
 }
 
 export function redisKVStore(client: RedisLike, keyPrefix = 'sc:'): KVStore {
@@ -315,6 +341,37 @@ export function redisKVStore(client: RedisLike, keyPrefix = 'sc:'): KVStore {
     },
     del: async (key) => {
       await client.del(keyPrefix + key);
+    },
+    changeRateCounter: async (key, windowMs, delta) => {
+      if (!client.eval) throw new Error('Redis atomic rate limiting requires EVAL');
+      // Before switching to Lua EVAL, burst taps on "Ask AI" raced GET -> JSON.parse -> SET
+      // across concurrent Vercel lambdas and let 12-14 requests slip past a 10/min cap.
+      // TODO: Migrate counter format from cjson blobs to native INCR + PEXPIRE once
+      // express-rate-limit read() no longer needs stored resetTime fields.
+      const luaIncrementScript = `
+        local now = tonumber(ARGV[1])
+        local window = tonumber(ARGV[2])
+        local delta = tonumber(ARGV[3])
+        local raw = redis.call('GET', KEYS[1])
+        local counter = nil
+        if raw then
+          local ok, value = pcall(cjson.decode, raw)
+          if ok and type(value) == 'table' and type(value.totalHits) == 'number' and type(value.resetTime) == 'number' and value.resetTime > now then counter = value end
+        end
+        if not counter then counter = {totalHits = 0, resetTime = now + window} end
+        counter.totalHits = math.max(0, counter.totalHits + delta)
+        redis.call('SET', KEYS[1], cjson.encode(counter), 'PX', math.max(1, counter.resetTime - now))
+        return {counter.totalHits, counter.resetTime}
+      `;
+      const evalReply = (await client.eval(
+        luaIncrementScript,
+        1,
+        keyPrefix + key,
+        Date.now(),
+        windowMs,
+        delta,
+      )) as [number, number];
+      return { totalHits: Number(evalReply[0]), resetTime: Number(evalReply[1]) };
     },
   };
 }

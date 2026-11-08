@@ -36,6 +36,8 @@ export default defineConfig(({mode}) => {
       'import.meta.env.VITE_ANALYTICS_KEY': JSON.stringify(pick('VITE_ANALYTICS_KEY')),
       'import.meta.env.VITE_ANALYTICS_PROVIDER': JSON.stringify(pick('VITE_ANALYTICS_PROVIDER')),
       'import.meta.env.VITE_SENTRY_DSN': JSON.stringify(pick('VITE_SENTRY_DSN')),
+      'import.meta.env.VITE_REQUIRE_ANALYTICS_CONSENT': JSON.stringify(pick('VITE_REQUIRE_ANALYTICS_CONSENT')),
+      'import.meta.env.VITE_TURNSTILE_SITE_KEY': JSON.stringify(pick('VITE_TURNSTILE_SITE_KEY')),
     },
     resolve: {
       alias: {
@@ -57,6 +59,8 @@ export default defineConfig(({mode}) => {
       watch: process.env.DISABLE_HMR === 'true' ? null : {},
     },
     build: {
+      // Keep source maps private ('hidden') when uploading to Sentry so bundle code is not exposed publicly.
+      sourcemap: process.env.SENTRY_UPLOAD_SOURCEMAPS === 'true' ? 'hidden' : false,
       rollupOptions: {
         output: {
           // Split heavy third-party libraries into their own cached chunks so the

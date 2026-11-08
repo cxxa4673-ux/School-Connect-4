@@ -30,7 +30,7 @@
 
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = 'sc-v5'; // bump: remove 1.4 MB login-illustration.png from shell precache; use sized icon/badge
+const CACHE_VERSION = 'sc-v6'; // bump: remove 1.4 MB login-illustration.png from shell precache; use sized icon/badge
 const CACHE_NAMES = {
   APP_SHELL: `${CACHE_VERSION}-shell`,
   ASSETS: `${CACHE_VERSION}-assets`,
@@ -44,6 +44,8 @@ const CACHE_NAMES = {
 const APP_SHELL_FILES = [
   '/',
   '/index.html',
+  '/boot.css',
+  '/boot.js',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png',
