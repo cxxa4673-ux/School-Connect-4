@@ -779,7 +779,9 @@ app.use(
 app.use(
   createCsrfMiddleware({
     isProduction: IS_PROD,
-    requireOnAllCookieMutations: envValue('CSRF_REQUIRE_DOUBLE_SUBMIT') === 'true',
+    requireOnAllCookieMutations:
+      envValue('CSRF_REQUIRE_DOUBLE_SUBMIT') === 'true' ||
+      envValue('ENFORCE_STRICT_CSRF_TOKEN') === 'true',
   }),
 );
 

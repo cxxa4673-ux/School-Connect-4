@@ -126,6 +126,25 @@ export async function authJsonHeaders(): Promise<Record<string, string>> {
  * `profile` is optional: passing the signed-in profile lets a backend-less
  * deployment re-adopt its session instead of forcing a re-login.
  */
+function readBrowserCsrfToken(): string | null {
+  if (typeof document === 'undefined' || typeof document.cookie !== 'string' || !document.cookie) {
+    return null;
+  }
+  for (const part of document.cookie.split(';')) {
+    const idx = part.indexOf('=');
+    if (idx <= 0) continue;
+    if (part.slice(0, idx).trim() === 'sc_csrf') {
+      const val = part.slice(idx + 1).trim();
+      try {
+        return val ? decodeURIComponent(val) : null;
+      } catch {
+        return val || null;
+      }
+    }
+  }
+  return null;
+}
+
 export async function authorizedFetch(
   url: string,
   init: RequestInit = {},
@@ -134,6 +153,11 @@ export async function authorizedFetch(
   const headers = new Headers(init.headers);
   if (!headers.has('Content-Type') && typeof init.body === 'string') {
     headers.set('Content-Type', 'application/json');
+  }
+  const verb = String(init.method || 'GET').toUpperCase();
+  if (verb !== 'GET' && verb !== 'HEAD' && verb !== 'OPTIONS' && !headers.has('X-CSRF-Token')) {
+    const csrf = readBrowserCsrfToken();
+    if (csrf) headers.set('X-CSRF-Token', csrf);
   }
   const token = await getAccessToken();
   if (token) headers.set('Authorization', `Bearer ${token}`);

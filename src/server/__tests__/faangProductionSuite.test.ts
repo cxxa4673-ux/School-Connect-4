@@ -17,6 +17,7 @@ import {
 import {
   createApiRequestGuardMiddleware,
   sanitizeInputString,
+  sanitizePayloadDeep,
 } from '../requestSanitizer';
 import {
   CURRENT_API_VERSION,
@@ -135,6 +136,16 @@ describe('Phase B.2, B.4, B.7 — Request Guard, Double-Submit CSRF & /api/v1 Ve
     expect(cleaned).not.toContain('<script>');
     expect(cleaned).not.toContain('\x00');
     expect(cleaned.toLowerCase()).not.toContain('javascript:');
+
+    // Opaque credential fields (password, apiKey) are never rewritten beyond NUL-byte removal
+    const credPayload = sanitizePayloadDeep({
+      email: 'student@school.edu<script>x</script>',
+      password: 'My<script>javascript:Pass!99',
+      apiKey: 'gsk_javascript:raw_token',
+    }) as Record<string, string>;
+    expect(credPayload.email).toBe('student@school.edux');
+    expect(credPayload.password).toBe('My<script>javascript:Pass!99');
+    expect(credPayload.apiKey).toBe('gsk_javascript:raw_token');
   });
 
   it('enforces 100 KB cap on standard API routes, allows large bodies on /api/ai/*, and enforces Content-Type', () => {
@@ -178,6 +189,46 @@ describe('Phase B.2, B.4, B.7 — Request Guard, Double-Submit CSRF & /api/v1 Ve
       vi.fn(),
     );
     expect(status415).toHaveBeenCalledWith(415);
+
+    // Browser CSP reports (application/csp-report), large exam submissions (/api/tests/*),
+    // and multipart uploads (/api/uploads) pass cleanly without 413/415 regressions.
+    const nextCsp = vi.fn();
+    mw(
+      {
+        path: '/api/csp-report',
+        method: 'POST',
+        headers: { 'content-type': 'application/csp-report', 'content-length': '512' },
+        body: { 'csp-report': {} },
+      } as never,
+      { status: vi.fn() } as never,
+      nextCsp,
+    );
+    expect(nextCsp).toHaveBeenCalledOnce();
+
+    const nextSubmit = vi.fn();
+    mw(
+      {
+        path: '/api/tests/neet-mock-1/submit',
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'content-length': '6000' },
+        body: { responses: Array.from({ length: 180 }, (_, i) => ({ q: i, ans: 1 })) },
+      } as never,
+      { status: vi.fn() } as never,
+      nextSubmit,
+    );
+    expect(nextSubmit).toHaveBeenCalledOnce();
+
+    const nextUpload = vi.fn();
+    mw(
+      {
+        path: '/api/uploads',
+        method: 'POST',
+        headers: { 'content-type': 'multipart/form-data; boundary=---x', 'content-length': '10490000' },
+      } as never,
+      { status: vi.fn() } as never,
+      nextUpload,
+    );
+    expect(nextUpload).toHaveBeenCalledOnce();
   });
 
   it('enforces double-submit CSRF tokens on cookie mutations and blocks forged tokens', () => {

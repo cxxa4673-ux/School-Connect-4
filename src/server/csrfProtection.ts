@@ -51,7 +51,14 @@ export interface CsrfMiddlewareOptions {
  *   present a matching `X-CSRF-Token` header verified in constant time.
  */
 export function createCsrfMiddleware(options: CsrfMiddlewareOptions) {
-  const exempt = options.exemptPathPrefixes ?? ['/api/payments/webhook', '/api/v1/payments/webhook'];
+  const exempt = options.exemptPathPrefixes ?? [
+    '/api/payments/webhook',
+    '/api/v1/payments/webhook',
+    '/api/csp-report',
+    '/api/v1/csp-report',
+    '/api/telemetry/',
+    '/api/v1/telemetry/',
+  ];
 
   return function csrfProtectionMiddleware(req: Request, res: Response, next: NextFunction): void {
     const method = String(req.method || 'GET').toUpperCase();
@@ -111,6 +118,8 @@ export function createCsrfMiddleware(options: CsrfMiddlewareOptions) {
       host: typeof req.headers.host === 'string' ? req.headers.host : undefined,
       'x-forwarded-host':
         typeof req.headers['x-forwarded-host'] === 'string' ? req.headers['x-forwarded-host'] : undefined,
+      'sec-fetch-site':
+        typeof req.headers['sec-fetch-site'] === 'string' ? req.headers['sec-fetch-site'] : undefined,
     });
 
     if (!safeOrigin || (existingCsrf && options.requireOnAllCookieMutations !== false)) {
