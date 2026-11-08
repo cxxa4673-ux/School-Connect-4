@@ -9271,6 +9271,7 @@ ALTER TABLE public.storage_objects
   ADD COLUMN IF NOT EXISTS is_deleted boolean NOT NULL DEFAULT false;
 
 ALTER TABLE public.audit_logs
+  ADD COLUMN IF NOT EXISTS institution_id text,
   ADD COLUMN IF NOT EXISTS ip_address text,
   ADD COLUMN IF NOT EXISTS user_agent text,
   ADD COLUMN IF NOT EXISTS request_id text,
@@ -9350,6 +9351,7 @@ CREATE TABLE IF NOT EXISTS public.audit_logs_archive (
   action text NOT NULL,
   target_table text,
   target_id text,
+  institution_id text,
   before_data jsonb,
   after_data jsonb,
   created_at timestamptz NOT NULL DEFAULT now(),
@@ -9361,6 +9363,9 @@ CREATE TABLE IF NOT EXISTS public.audit_logs_archive (
   archived_at timestamptz NOT NULL DEFAULT now()
 );
 
+ALTER TABLE public.audit_logs_archive
+  ADD COLUMN IF NOT EXISTS institution_id text;
+
 ALTER TABLE public.audit_logs_archive ENABLE ROW LEVEL SECURITY;
 
 DROP POLICY IF EXISTS "audit_archive_select_admin" ON public.audit_logs_archive;
@@ -9368,8 +9373,75 @@ CREATE POLICY "audit_archive_select_admin" ON public.audit_logs_archive
   FOR SELECT TO authenticated
   USING (
     coalesce((((SELECT auth.jwt()) -> 'app_metadata' ->> 'is_platform_admin'))::boolean, false)
-    OR (SELECT p.role FROM public.profiles p WHERE p.id = (SELECT auth.uid())::text) = 'institution_admin'
   );
+
+DROP POLICY IF EXISTS "audit_select_admin_or_own" ON public.audit_logs;
+CREATE POLICY "audit_select_admin_or_own" ON public.audit_logs
+  FOR SELECT TO authenticated
+  USING (
+    actor_id = (SELECT auth.uid())::text
+    OR demo_owner = (SELECT auth.uid())::text
+    OR coalesce((((SELECT auth.jwt()) -> 'app_metadata' ->> 'is_platform_admin'))::boolean, false)
+    OR (
+      institution_id IS NOT NULL
+      AND institution_id <> ''
+      AND institution_id <> 'indep'
+      AND EXISTS (
+        SELECT 1
+          FROM public.profiles me
+         WHERE me.id = (SELECT auth.uid())::text
+           AND me.role = 'institution_admin'
+           AND (
+             me.id = public.audit_logs.institution_id
+             OR (
+               me.institution_id IS NOT NULL
+               AND me.institution_id <> ''
+               AND me.institution_id <> 'indep'
+               AND me.institution_id = public.audit_logs.institution_id
+             )
+           )
+      )
+    )
+  );
+
+CREATE INDEX IF NOT EXISTS idx_audit_logs_institution_created
+  ON public.audit_logs (institution_id, created_at DESC)
+  WHERE institution_id IS NOT NULL;
+
+CREATE OR REPLACE FUNCTION public.stamp_audit_actor()
+RETURNS trigger
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public, pg_temp
+AS $fn$
+DECLARE
+  prof_role text;
+  prof_inst text;
+BEGIN
+  SELECT role, nullif(btrim(institution_id), '')
+    INTO prof_role, prof_inst
+    FROM public.profiles
+   WHERE id = NEW.actor_id;
+
+  NEW.actor_role := COALESCE(prof_role, NEW.actor_role, 'student');
+
+  IF NEW.target_table IN ('store_orders', 'store_payouts', 'plan_payments', 'entitlements') THEN
+    NEW.institution_id := NULL;
+  ELSIF NEW.institution_id IS NULL OR btrim(NEW.institution_id) = '' THEN
+    IF NEW.target_table = 'institution_profile' AND nullif(btrim(NEW.target_id), '') IS NOT NULL THEN
+      NEW.institution_id := btrim(NEW.target_id);
+    ELSIF prof_inst IS NOT NULL AND prof_inst <> 'indep' THEN
+      NEW.institution_id := prof_inst;
+    ELSIF prof_role = 'institution_admin' AND NEW.actor_id IS NOT NULL AND NEW.actor_id <> 'system' THEN
+      NEW.institution_id := NEW.actor_id;
+    END IF;
+  ELSIF btrim(NEW.institution_id) = 'indep' THEN
+    NEW.institution_id := NULL;
+  END IF;
+
+  RETURN NEW;
+END;
+$fn$;
 
 DROP POLICY IF EXISTS "audit_archive_no_client_insert" ON public.audit_logs_archive;
 CREATE POLICY "audit_archive_no_client_insert" ON public.audit_logs_archive
@@ -9739,9 +9811,63 @@ CREATE TRIGGER trg_teacher_assignment_marks_version_guard
   BEFORE INSERT OR UPDATE ON public.teacher_assignment_marks
   FOR EACH ROW EXECUTE FUNCTION public.bump_and_guard_row_version();
 
+-- Allowlisted non-PII row projection for sensitive-table audit snapshots.
+CREATE OR REPLACE FUNCTION public.redact_audit_row_snapshot(
+  p_table text,
+  p_row jsonb
+)
+RETURNS jsonb
+LANGUAGE sql
+IMMUTABLE
+SET search_path = public, pg_temp
+AS $fn$
+  SELECT CASE
+    WHEN p_row IS NULL THEN NULL
+    WHEN p_table = 'profiles' THEN jsonb_strip_nulls(jsonb_build_object(
+      'id', p_row -> 'id',
+      'role', p_row -> 'role',
+      'institute_designation', p_row -> 'institute_designation',
+      'institution_id', p_row -> 'institution_id',
+      'is_deleted', p_row -> 'is_deleted'
+    ))
+    WHEN p_table = 'institution_profile' THEN jsonb_strip_nulls(jsonb_build_object(
+      'id', p_row -> 'id',
+      'name', p_row -> 'name',
+      'type', p_row -> 'type',
+      'listing_status', p_row -> 'listing_status',
+      'is_verified', p_row -> 'is_verified'
+    ))
+    WHEN p_table = 'store_orders' THEN jsonb_strip_nulls(jsonb_build_object(
+      'id', p_row -> 'id',
+      'item_id', p_row -> 'item_id',
+      'status', p_row -> 'status',
+      'currency', p_row -> 'currency'
+    ))
+    WHEN p_table = 'store_payouts' THEN jsonb_strip_nulls(jsonb_build_object(
+      'id', p_row -> 'id',
+      'status', p_row -> 'status'
+    ))
+    WHEN p_table = 'plan_payments' THEN jsonb_strip_nulls(jsonb_build_object(
+      'id', p_row -> 'id',
+      'plan_id', p_row -> 'plan_id',
+      'kind', p_row -> 'kind',
+      'status', p_row -> 'status'
+    ))
+    WHEN p_table = 'entitlements' THEN jsonb_strip_nulls(jsonb_build_object(
+      'id', p_row -> 'id',
+      'item_id', p_row -> 'item_id',
+      'version_pinned', p_row -> 'version_pinned',
+      'revoked_at', p_row -> 'revoked_at'
+    ))
+    ELSE '{}'::jsonb
+  END;
+$fn$;
+
 -- Sensitive-table automatic audit trail (`SECURITY DEFINER` so client RLS on
 -- `audit_logs` cannot suppress or forge system audit records; skips synthetic
--- `demo_*` fixtures so `DELETE_DEMO_DATA.sql` remains zero-residue).
+-- `demo_*` fixtures so `DELETE_DEMO_DATA.sql` remains zero-residue; stores only
+-- `changed_fields` plus `redact_audit_row_snapshot()` allowlisted metadata and
+-- omits client IP/User-Agent headers).
 CREATE OR REPLACE FUNCTION public.record_sensitive_table_audit()
 RETURNS trigger
 LANGUAGE plpgsql
@@ -9749,37 +9875,38 @@ SECURITY DEFINER
 SET search_path = public, pg_temp
 AS $fn$
 DECLARE
+  v_raw_before jsonb;
+  v_raw_after jsonb;
   v_before jsonb;
   v_after jsonb;
   v_target_id text;
+  v_institution_id text;
   v_demo_owner text;
   v_actor_id text;
   v_headers jsonb;
-  v_ip text;
-  v_ua text;
   v_req_id text;
   v_changed text[];
 BEGIN
   IF TG_OP = 'DELETE' THEN
-    v_before := to_jsonb(OLD) - 'student_fee_ledger' - 'password' - 'token';
-    v_after := NULL;
-    v_target_id := coalesce(v_before ->> 'id', '');
-    v_demo_owner := v_before ->> 'demo_owner';
+    v_raw_before := to_jsonb(OLD);
+    v_raw_after := NULL;
+    v_target_id := coalesce(v_raw_before ->> 'id', '');
+    v_demo_owner := v_raw_before ->> 'demo_owner';
   ELSIF TG_OP = 'INSERT' THEN
-    v_before := NULL;
-    v_after := to_jsonb(NEW) - 'student_fee_ledger' - 'password' - 'token';
-    v_target_id := coalesce(v_after ->> 'id', '');
-    v_demo_owner := v_after ->> 'demo_owner';
+    v_raw_before := NULL;
+    v_raw_after := to_jsonb(NEW);
+    v_target_id := coalesce(v_raw_after ->> 'id', '');
+    v_demo_owner := v_raw_after ->> 'demo_owner';
   ELSE
-    v_before := to_jsonb(OLD) - 'student_fee_ledger' - 'password' - 'token';
-    v_after := to_jsonb(NEW) - 'student_fee_ledger' - 'password' - 'token';
-    v_target_id := coalesce(v_after ->> 'id', v_before ->> 'id', '');
-    v_demo_owner := coalesce(v_after ->> 'demo_owner', v_before ->> 'demo_owner');
+    v_raw_before := to_jsonb(OLD);
+    v_raw_after := to_jsonb(NEW);
+    v_target_id := coalesce(v_raw_after ->> 'id', v_raw_before ->> 'id', '');
+    v_demo_owner := coalesce(v_raw_after ->> 'demo_owner', v_raw_before ->> 'demo_owner');
     SELECT coalesce(array_agg(n.key ORDER BY n.key), ARRAY[]::text[])
       INTO v_changed
-      FROM jsonb_each(v_after) n
+      FROM jsonb_each(v_raw_after) n
      WHERE n.key NOT IN ('updated_at', 'version')
-       AND (v_before -> n.key) IS DISTINCT FROM n.value;
+       AND (v_raw_before -> n.key) IS DISTINCT FROM n.value;
     -- Skip no-op touch-only updates so heartbeat writes don't bloat audit_logs
     IF cardinality(v_changed) = 0 THEN
       RETURN NEW;
@@ -9790,12 +9917,34 @@ BEGIN
     RETURN coalesce(NEW, OLD);
   END IF;
 
+  IF TG_TABLE_NAME = 'institution_profile' THEN
+    v_institution_id := nullif(btrim(v_target_id), '');
+  ELSIF TG_TABLE_NAME = 'profiles' THEN
+    v_institution_id := coalesce(
+      nullif(btrim(v_raw_after ->> 'institution_id'), ''),
+      nullif(btrim(v_raw_before ->> 'institution_id'), '')
+    );
+    IF v_institution_id = 'indep' THEN
+      v_institution_id := NULL;
+    END IF;
+  ELSE
+    v_institution_id := NULL;
+  END IF;
+
   v_actor_id := coalesce(
     nullif((SELECT auth.uid())::text, ''),
-    nullif(v_after ->> 'id', ''),
-    nullif(v_before ->> 'id', ''),
+    CASE
+      WHEN TG_TABLE_NAME = 'profiles' THEN coalesce(
+        nullif(v_raw_after ->> 'id', ''),
+        nullif(v_raw_before ->> 'id', '')
+      )
+      ELSE NULL
+    END,
     'system'
   );
+
+  v_before := public.redact_audit_row_snapshot(TG_TABLE_NAME, v_raw_before);
+  v_after := public.redact_audit_row_snapshot(TG_TABLE_NAME, v_raw_after);
 
   BEGIN
     v_headers := coalesce(nullif(current_setting('request.headers', true), '')::jsonb, '{}'::jsonb);
@@ -9803,15 +9952,10 @@ BEGIN
     v_headers := '{}'::jsonb;
   END;
 
-  v_ip := left(coalesce(
-    nullif(split_part(coalesce(v_headers ->> 'x-forwarded-for', ''), ',', 1), ''),
-    v_headers ->> 'x-real-ip'
-  ), 64);
-  v_ua := left(v_headers ->> 'user-agent', 256);
   v_req_id := left(coalesce(v_headers ->> 'x-request-id', v_headers ->> 'x-correlation-id'), 128);
 
   INSERT INTO public.audit_logs (
-    id, actor_id, actor_role, action, target_table, target_id,
+    id, actor_id, actor_role, action, target_table, target_id, institution_id,
     before_data, after_data, ip_address, user_agent, request_id, changed_fields, created_at
   ) VALUES (
     'aud_' || replace(gen_random_uuid()::text, '-', ''),
@@ -9820,10 +9964,11 @@ BEGIN
     lower(TG_TABLE_NAME || '.' || TG_OP),
     TG_TABLE_NAME,
     v_target_id,
+    v_institution_id,
     v_before,
     v_after,
-    v_ip,
-    v_ua,
+    NULL,
+    NULL,
     v_req_id,
     v_changed,
     now()
@@ -9890,12 +10035,12 @@ BEGIN
   ),
   copied AS (
     INSERT INTO public.audit_logs_archive (
-      id, actor_id, actor_role, action, target_table, target_id,
+      id, actor_id, actor_role, action, target_table, target_id, institution_id,
       before_data, after_data, created_at, demo_owner,
       ip_address, user_agent, request_id, changed_fields, archived_at
     )
     SELECT
-      a.id, a.actor_id, a.actor_role, a.action, a.target_table, a.target_id,
+      a.id, a.actor_id, a.actor_role, a.action, a.target_table, a.target_id, a.institution_id,
       a.before_data, a.after_data, a.created_at, a.demo_owner,
       a.ip_address, a.user_agent, a.request_id, a.changed_fields, now()
     FROM public.audit_logs a
@@ -10258,4 +10403,9 @@ CREATE INDEX IF NOT EXISTS idx_ai_usage_log_created_brin
 CREATE INDEX IF NOT EXISTS idx_plan_analytics_events_created_brin
   ON public.plan_analytics_events USING brin (created_at) WITH (pages_per_range = 32);
 
+NOTIFY pgrst, 'reload schema';
+
+-- ============================================================================
+-- FILE: 20261108120000_scope_and_redact_audit_logs.sql
+-- ============================================================================
 NOTIFY pgrst, 'reload schema';
