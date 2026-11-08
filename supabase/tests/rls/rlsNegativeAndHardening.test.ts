@@ -291,6 +291,207 @@ describe('Phase A — Supabase RLS Negative Security & Schema Hardening Suite', 
     expect(inHot.rows).toHaveLength(0);
   });
 
+  it('prevents cross-tenant institution_admin audit log reads and redacts PII, payment IDs, and IP/UA headers', async () => {
+    const ADMIN_OTHER = '00000000-0000-4000-8000-000000000d04';
+    const TEACHER_CAMPUS_C = '00000000-0000-4000-8000-000000000e05';
+
+    await asOwner(db);
+    await db.exec(`
+      SELECT set_config(
+        'request.headers',
+        '{"x-forwarded-for":"203.0.113.55","user-agent":"SecretAgent/9.9","x-request-id":"req-audit-sec-01"}',
+        false
+      );
+
+      INSERT INTO public.institution_profile (id, name, type, contact_email, contact_phone)
+      VALUES
+        ('${ADMIN_ID}', 'Alpha Public School', 'School', 'office@alphaschool.edu', '+919876543210'),
+        ('${ADMIN_OTHER}', 'Rival Coaching Institute', 'Coaching', 'founder@rival.edu', '+919111111111')
+      ON CONFLICT (id) DO NOTHING;
+
+      UPDATE public.profiles
+         SET institution_id = '${ADMIN_ID}'
+       WHERE id IN ('${ADMIN_ID}', '${USER_B}');
+
+      INSERT INTO public.profiles (
+        id, name, email, phone, role, institution_id, school_connect_id,
+        linked_child_ids, sent_child_requests, incoming_child_requests
+      ) VALUES
+        ('${ADMIN_OTHER}', 'Self-Promoted Founder', 'rival@example.edu', '+919222222222', 'institution_admin', '${ADMIN_OTHER}', 'SC-INS-90000104', ARRAY[]::text[], '[]'::jsonb, '[]'::jsonb),
+        ('${TEACHER_CAMPUS_C}', 'Campus Teacher', 'teacher@alphaschool.edu', '+919333333333', 'teacher', '${ADMIN_ID}', 'SC-TCH-90000105', ARRAY[]::text[], '[]'::jsonb, '[]'::jsonb);
+
+      -- Sensitive profile update on independent USER_A with PII & child-link fields
+      UPDATE public.profiles
+         SET email = 'alpha.private@example.edu',
+             phone = '+919999988888',
+             linked_child_ids = ARRAY['child_secret_1'],
+             sent_child_requests = '[{"to":"child_secret_1"}]'::jsonb
+       WHERE id = '${USER_A}';
+
+      -- Sensitive commerce & subscription updates with provider payment/order IDs
+      UPDATE public.store_orders
+         SET gateway_order_id = 'order_LIVE_SECRET_999',
+             gateway_payment_id = 'pay_LIVE_SECRET_999',
+             buyer_name = 'Beta Private Buyer'
+       WHERE id = 'ord_b_1';
+
+      UPDATE public.plan_payments
+         SET provider_order_id = 'order_RZP_SECRET_777',
+             provider_payment_id = 'pay_RZP_SECRET_777'
+       WHERE id = 'pay_b_1';
+
+      INSERT INTO public.store_payouts (id, seller_id, amount_paise, status)
+      VALUES ('payout_b_1', '${TEACHER_CAMPUS_C}', 150000, 'paid');
+
+      INSERT INTO public.entitlements (user_id, item_id, order_id, item_title, seller_name, price_paid)
+      VALUES ('${USER_B}', 'item_1', 'ord_b_1', 'Physics Notes', 'Campus Principal', '₹199');
+    `);
+
+    // 1. Verify Defense-in-Depth Layer 1: raw PII, payment tokens, and IP/UA are NEVER stored
+    const userAAudit = await db.query<{
+      before_data: Record<string, unknown> | null;
+      after_data: Record<string, unknown> | null;
+      ip_address: string | null;
+      user_agent: string | null;
+      request_id: string | null;
+      changed_fields: string[];
+      institution_id: string | null;
+    }>(
+      `SELECT before_data, after_data, ip_address, user_agent, request_id, changed_fields, institution_id
+         FROM public.audit_logs
+        WHERE target_table = 'profiles' AND target_id = '${USER_A}' AND action = 'profiles.update'
+        ORDER BY created_at DESC LIMIT 1`,
+    );
+    expect(userAAudit.rows).toHaveLength(1);
+    const profRow = userAAudit.rows[0]!;
+    expect(profRow.ip_address).toBeNull();
+    expect(profRow.user_agent).toBeNull();
+    expect(profRow.request_id).toBe('req-audit-sec-01');
+    expect(profRow.institution_id).toBeNull();
+    expect(profRow.changed_fields).toEqual(expect.arrayContaining(['email', 'phone', 'linked_child_ids']));
+    const serializedProf = JSON.stringify({ before: profRow.before_data, after: profRow.after_data });
+    expect(serializedProf).not.toContain('alpha.private@example.edu');
+    expect(serializedProf).not.toContain('+919999988888');
+    expect(serializedProf).not.toContain('child_secret_1');
+
+    const paymentAudit = await db.query<{ before_data: unknown; after_data: unknown; institution_id: string | null }>(
+      `SELECT before_data, after_data, institution_id
+         FROM public.audit_logs
+        WHERE target_table IN ('store_orders', 'plan_payments', 'store_payouts', 'entitlements')`,
+    );
+    expect(paymentAudit.rows.length).toBeGreaterThanOrEqual(4);
+    const serializedPayments = JSON.stringify(paymentAudit.rows);
+    expect(serializedPayments).not.toContain('order_LIVE_SECRET_999');
+    expect(serializedPayments).not.toContain('pay_LIVE_SECRET_999');
+    expect(serializedPayments).not.toContain('order_RZP_SECRET_777');
+    expect(serializedPayments).not.toContain('pay_RZP_SECRET_777');
+    expect(serializedPayments).not.toContain('Beta Private Buyer');
+    for (const r of paymentAudit.rows) {
+      expect(r.institution_id).toBeNull();
+    }
+
+    // Campus teacher logs a legitimate campus action for Alpha Public School (ADMIN_ID)
+    await asUser(db, TEACHER_CAMPUS_C);
+    await db.exec(`
+      INSERT INTO public.audit_logs (id, actor_id, actor_role, action, target_table, target_id, after_data)
+      VALUES ('aud_campus_c_test', '${TEACHER_CAMPUS_C}', 'teacher', 'delete_test', 'tests', 'test_alpha_1', '{"title":"Unit Test 1"}'::jsonb);
+    `);
+
+    // 2. Verify Defense-in-Depth Layer 2: self-promoted institution_admin of Rival Institute
+    //    cannot read Alpha Public School rows, independent USER_A rows, payment rows, or archives!
+    await asUser(db, ADMIN_OTHER);
+    const rivalVisible = await db.query<{
+      id: string;
+      target_table: string;
+      target_id: string;
+      institution_id: string | null;
+    }>(`SELECT * FROM public.audit_logs`);
+
+    expect(rivalVisible.rows.length).toBeGreaterThan(0);
+    for (const row of rivalVisible.rows) {
+      const belongsToRival = row.institution_id === ADMIN_OTHER || row.target_id === ADMIN_OTHER;
+      expect(belongsToRival).toBe(true);
+      expect(['store_orders', 'store_payouts', 'plan_payments', 'entitlements']).not.toContain(row.target_table);
+    }
+    expect(rivalVisible.rows.some((r) => r.target_id === USER_A)).toBe(false);
+    expect(rivalVisible.rows.some((r) => r.id === 'aud_campus_c_test')).toBe(false);
+
+    // Neither institution_admin can read cold `audit_logs_archive`; only platform_admin can
+    expect((await db.query(`SELECT * FROM public.audit_logs_archive`)).rows).toHaveLength(0);
+
+    // 3. Verify intended behavior preserved: Alpha Public School's institution_admin CAN read
+    //    their own campus activity log (`SELECT *`), still CANNOT read personal payment rows,
+    //    and cannot read `audit_logs_archive` without `is_platform_admin`.
+    await asUser(db, ADMIN_ID);
+    const alphaVisible = await db.query<{ id: string; target_table: string; institution_id: string | null }>(
+      `SELECT * FROM public.audit_logs`,
+    );
+    expect(alphaVisible.rows.some((r) => r.id === 'aud_campus_c_test')).toBe(true);
+    expect(
+      alphaVisible.rows.some((r) =>
+        ['store_orders', 'store_payouts', 'plan_payments', 'entitlements'].includes(r.target_table),
+      ),
+    ).toBe(false);
+    expect((await db.query(`SELECT * FROM public.audit_logs_archive`)).rows).toHaveLength(0);
+
+    // Platform admin claim CAN inspect cold `audit_logs_archive`
+    await asUser(db, ADMIN_ID, { app_metadata: { is_platform_admin: true } });
+    expect((await db.query(`SELECT id FROM public.audit_logs_archive WHERE id = 'aud_old_95d'`)).rows).toHaveLength(1);
+
+    // Independent student USER_A can still read their own actor_id rows (GDPR / own-row behavior)
+    await asUser(db, USER_A);
+    const ownRows = await db.query<{ actor_id: string }>(`SELECT * FROM public.audit_logs`);
+    expect(ownRows.rows.length).toBeGreaterThanOrEqual(1);
+    expect(ownRows.rows.every((r) => r.actor_id === USER_A)).toBe(true);
+
+    // 4. Verify 20261108120000 historical backfill & scrubbing on pre-existing unredacted rows
+    await asOwner(db);
+    await db.exec(`
+      INSERT INTO public.audit_logs (
+        id, actor_id, actor_role, action, target_table, target_id, institution_id,
+        before_data, after_data, ip_address, user_agent
+      ) VALUES
+        (
+          'aud_legacy_raw_prof', '${USER_A}', 'system', 'profiles.update', 'profiles', '${USER_A}', NULL,
+          '{"id":"${USER_A}","email":"old@secret.edu","phone":"+910000011111"}'::jsonb,
+          '{"id":"${USER_A}","role":"student","email":"new@secret.edu","phone":"+910000022222","linked_child_ids":["kid_1"]}'::jsonb,
+          '198.51.100.9', 'LegacyUA/1.0'
+        ),
+        (
+          'aud_legacy_campus_action', '${ADMIN_ID}', 'institution_admin', 'add_student', 'institution_profile', '${ADMIN_ID}', NULL,
+          NULL, '{"studentId":"${USER_B}"}'::jsonb, '198.51.100.10', 'LegacyUA/1.0'
+        );
+    `);
+
+    const remediationSql = readFileSync(
+      path.resolve(process.cwd(), 'supabase/migrations/20261108120000_scope_and_redact_audit_logs.sql'),
+      'utf8',
+    );
+    await db.exec(remediationSql);
+
+    const scrubbedProf = await db.query<{
+      before_data: Record<string, unknown>;
+      after_data: Record<string, unknown>;
+      ip_address: string | null;
+      user_agent: string | null;
+      institution_id: string | null;
+    }>(`SELECT before_data, after_data, ip_address, user_agent, institution_id FROM public.audit_logs WHERE id = 'aud_legacy_raw_prof'`);
+    expect(scrubbedProf.rows[0]?.ip_address).toBeNull();
+    expect(scrubbedProf.rows[0]?.user_agent).toBeNull();
+    expect(scrubbedProf.rows[0]?.institution_id).toBeNull();
+    expect(JSON.stringify(scrubbedProf.rows[0])).not.toContain('secret.edu');
+    expect(JSON.stringify(scrubbedProf.rows[0])).not.toContain('kid_1');
+
+    const backfilledCampus = await db.query<{
+      institution_id: string | null;
+      after_data: { studentId?: string };
+      ip_address: string | null;
+    }>(`SELECT institution_id, after_data, ip_address FROM public.audit_logs WHERE id = 'aud_legacy_campus_action'`);
+    expect(backfilledCampus.rows[0]?.institution_id).toBe(ADMIN_ID);
+    expect(backfilledCampus.rows[0]?.after_data).toEqual({ studentId: USER_B });
+    expect(backfilledCampus.rows[0]?.ip_address).toBeNull();
+  });
+
   it('pins search_path on 100% of public functions, sets limits on all 5 storage buckets, and uses idx_questions_pyq_norm_stubs', async () => {
     await asOwner(db);
 
