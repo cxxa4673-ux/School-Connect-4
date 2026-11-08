@@ -1,5 +1,5 @@
 -- ============================================================================
--- 20261105120000 — Production hardening: additive soft-delete columns & indexes
+-- 20261107112459 — Production hardening: additive soft-delete columns & indexes
 -- ============================================================================
 -- Strictly additive & idempotent (safe for v1/v2 shared-DB rollback and re-runs):
 --   1. Adds `is_deleted boolean NOT NULL DEFAULT false` and `deleted_at timestamptz`

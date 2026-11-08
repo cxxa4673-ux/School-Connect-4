@@ -1,5 +1,5 @@
 -- ============================================================================
--- 20261108120000_scope_and_redact_audit_logs.sql
+-- 20261108133244_scope_and_redact_audit_logs.sql
 -- Security Remediation: Tenant-Scoped Audit RLS & PII/Payment Snapshot Redaction
 -- ============================================================================
 -- Remediates cross-tenant disclosure on `audit_logs` and `audit_logs_archive`:

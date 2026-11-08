@@ -1,7 +1,7 @@
 # Database Indexing & Query Plan Audit (`Phase A.2`)
 
 **Live Telemetry Source**: `extensions.pg_stat_statements` & `pg_constraint`/`pg_index` on `igntipwjfzrcyvzikjql` (PostgreSQL `17.6.1.166`, `ap-south-1`).
-**Migration**: `supabase/migrations/20261107120000_faang_phase_a_db_hardening.sql`
+**Migration**: `supabase/migrations/20261107112626_faang_phase_a_db_hardening.sql`
 
 ---
 
@@ -24,7 +24,7 @@ Sort  (cost=1284.15..1299.22 rows=6026 width=164)
         Filter: ((deleted_at IS NULL) AND (pyq_norm_exam(exam_type) = pyq_norm_exam($1)))
 ```
 
-**After (`20261107120000`)**:
+**After (`20261107112626`)**:
 1. Added covering partial expression index:
    ```sql
    CREATE INDEX IF NOT EXISTS idx_questions_pyq_norm_stubs
@@ -51,15 +51,15 @@ Live catalog inspection (`pg_constraint WHERE contype = 'f'` cross-checked again
 
 | Table.Column | Referenced Table | Added Index | Migration |
 |---|---|---|---|
-| `forum_threads.user_id` | `profiles(id)` | `idx_forum_threads_user_id` | `20261105120000` |
-| `neet_pyq_papers.created_by` | `auth.users(id)` | `idx_neet_pyq_papers_created_by` (partial `WHERE created_by IS NOT NULL`) | `20261107120000` |
-| `store_reviews.user_id` | `profiles(id)` | `idx_store_reviews_user_id` | `20261107120000` |
-| `plan_analytics_events.user_id` | `profiles(id)` | `idx_plan_analytics_events_user_id` (partial `WHERE user_id IS NOT NULL`) | `20261107120000` |
-| `institution_reviews.author_id` | `profiles(id)` | `idx_institution_reviews_author_id` | `20261107120000` |
+| `forum_threads.user_id` | `profiles(id)` | `idx_forum_threads_user_id` | `20261107112459` |
+| `neet_pyq_papers.created_by` | `auth.users(id)` | `idx_neet_pyq_papers_created_by` (partial `WHERE created_by IS NOT NULL`) | `20261107112626` |
+| `store_reviews.user_id` | `profiles(id)` | `idx_store_reviews_user_id` | `20261107112626` |
+| `plan_analytics_events.user_id` | `profiles(id)` | `idx_plan_analytics_events_user_id` (partial `WHERE user_id IS NOT NULL`) | `20261107112626` |
+| `institution_reviews.author_id` | `profiles(id)` | `idx_institution_reviews_author_id` | `20261107112626` |
 
 ---
 
-## 3. Partial Active-Row, GIN, and BRIN Index Catalog (`20261107120000`)
+## 3. Partial Active-Row, GIN, and BRIN Index Catalog (`20261107112626`)
 
 ### 3.1 Partial Composite Indexes (`WHERE is_deleted = false`)
 - `idx_forum_threads_active_cat_created ON forum_threads (category, created_at DESC) WHERE is_deleted = false`

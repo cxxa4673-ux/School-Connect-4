@@ -1,5 +1,5 @@
 -- ============================================================================
--- 20261107120000 — FAANG Phase A Database & Supabase Hardening
+-- 20261107112626 — FAANG Phase A Database & Supabase Hardening
 -- ============================================================================
 -- Strictly additive, idempotent, and rollback-safe across v1/v2 deployments:
 --   A.1 RLS hardening: scope `study_friends` SELECT to participants, add

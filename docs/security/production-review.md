@@ -22,7 +22,7 @@ This document summarizes the engineering changes implemented on branch `arena/bf
    - Optional Cloudflare Turnstile middleware (`TURNSTILE_SECRET_KEY`) + `POST /api/support/contact` (5 req/min IP limit + Zod validation).
    - Per-user AI rate limiter (`10 calls/min` and `100 calls/day` via `src/server/aiUserRateLimit.ts`) + `COST-PROTECTION.md` + `MONITORING.md` + `/api/health` DB status.
    - Added default-deny owner-scoped `firestore.rules` and `storage.rules`.
-   - Added strictly additive SQL migration `20261105120000_production_hardening_soft_delete_indexes.sql` (`is_deleted` + `deleted_at` trigger sync and missing `profiles`/`forum_threads` indexes), folded into `supabase/dashboard_setup.sql` and verified in real PostgreSQL (`PGlite` — all 48 public tables have RLS enabled and 118 policies).
+   - Added strictly additive SQL migration `20261107112459_production_hardening_soft_delete_indexes.sql` (`is_deleted` + `deleted_at` trigger sync and missing `profiles`/`forum_threads` indexes), folded into `supabase/dashboard_setup.sql` and verified in real PostgreSQL (`PGlite` — all 48 public tables have RLS enabled and 118 policies).
 
 ## Honest Scope Notes (Requires Live / Dashboard Verification)
 

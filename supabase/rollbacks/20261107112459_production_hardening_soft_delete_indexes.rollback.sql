@@ -1,8 +1,8 @@
 -- ============================================================================
--- ROLLBACK: 20261105120000_production_hardening_soft_delete_indexes.sql
+-- ROLLBACK: 20261107112459_production_hardening_soft_delete_indexes.sql
 -- ============================================================================
 -- Non-destructive rollback: removes soft-delete sync triggers and lookup
--- indexes introduced in 20261105120000 while keeping additive soft-delete
+-- indexes introduced in 20261107112459 while keeping additive soft-delete
 -- columns (`is_deleted`, `deleted_at`) intact so no row state is lost.
 
 DROP TRIGGER IF EXISTS trg_profiles_soft_delete_sync ON public.profiles;

@@ -1,8 +1,8 @@
 -- ============================================================================
--- ROLLBACK: 20261107120000_faang_phase_a_db_hardening.sql
+-- ROLLBACK: 20261107112626_faang_phase_a_db_hardening.sql
 -- ============================================================================
 -- Non-destructive rollback script: drops ONLY new indexes, triggers, helper
--- functions, and reverts policy definitions to their pre-20261107120000 state
+-- functions, and reverts policy definitions to their pre-20261107112626 state
 -- WITHOUT dropping user data or additive columns (preserving v1/v2 data safety;
 -- archived audit rows are restored back into `public.audit_logs` first).
 
