@@ -111,7 +111,7 @@ This refactor transformed the codebase from uniform, over-commented scaffolding 
 79. `src/server/__tests__/vercelSecurityHeaders.test.ts`
 80. `index.html`, `public/landing.html`, `public/boot.css`, `public/manifest.json`, `public/sw.js`, `public/favicon*`, `public/android-chrome-*`, `public/og-banner.png`, `public/landing-hero.webp`
 81. `vite.config.ts`, `vercel.json`, `src/index.css`, `src/styles/institutionPortal.css`, `.gitignore`, `.env.development.example`, `.env.production.example`
-82. `supabase/migrations/20261105120000_production_hardening_soft_delete_indexes.sql`, `supabase/dashboard_setup.sql`, `supabase/setup/setup_part4.sql`, `firestore.rules`, `storage.rules`
+82. `supabase/migrations/20261107112459_production_hardening_soft_delete_indexes.sql`, `supabase/dashboard_setup.sql`, `supabase/setup/setup_part4.sql`, `firestore.rules`, `storage.rules`
 83. `README.md`, `KNOWN_ISSUES.md`, `REFACTOR_REPORT.md`, `BEFORE_AFTER_SAMPLES.md`, `MANUAL_ACTIONS.md`, `TESTING_CHECKLIST.md`, `MONITORING.md`, `COST-PROTECTION.md`, `docs/DEPLOY_CHECKLIST.md`, `docs/security/*`
 
 ---

@@ -27,8 +27,8 @@ Code changes alone cannot rotate external vendor keys, configure Vercel dashboar
    - Copy `.env.development.example` → `.env.local` for local work; keep Production credentials exclusively in Vercel (**Production** environment).
 2. **Apply New Additive Hardening Migrations on Live Supabase (`igntipwjfzrcyvzikjql`)**:
    - In **Supabase Dashboard → SQL Editor** (test on Dev/Staging first, then Prod), run in order:
-     1. `supabase/migrations/20261105120000_production_hardening_soft_delete_indexes.sql`
-     2. `supabase/migrations/20261107120000_faang_phase_a_db_hardening.sql`
+     1. `supabase/migrations/20261107112459_production_hardening_soft_delete_indexes.sql`
+     2. `supabase/migrations/20261107112626_faang_phase_a_db_hardening.sql`
      *(Alternatively, re-pasting `supabase/dashboard_setup.sql` is 100% idempotent and converges to the exact same 50-table / 848-column / 123-policy schema.)*
 3. **Harden Live Supabase Auth (`GoTrue v2.197.0` on `igntipwjfzrcyvzikjql`)**:
    - Live audit confirmed email confirmation (`ON`), `jwt_exp: 3600`, and refresh token rotation (`reuse_interval: 10`) are already active, while `password_min_length` is currently `6`.

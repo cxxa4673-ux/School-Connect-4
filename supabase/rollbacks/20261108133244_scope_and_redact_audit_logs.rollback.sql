@@ -1,5 +1,5 @@
 -- ============================================================================
--- ROLLBACK: 20261108120000_scope_and_redact_audit_logs.sql
+-- ROLLBACK: 20261108133244_scope_and_redact_audit_logs.sql
 -- ============================================================================
 -- Non-destructive security rollback: preserves additive `institution_id` columns,
 -- redacted snapshots, and tenant-scoped `SELECT` RLS on `audit_logs` /

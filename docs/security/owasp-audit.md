@@ -12,7 +12,7 @@
 Every OWASP Top 10 category is enforced across **three independent layers**:
 1. **Browser & Edge Layer**: CSP (`src/server/securityHeaders.ts`), HSTS (`max-age=63072000; includeSubDomains`), `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy`, and double-submit CSRF + `Origin` validation (`src/server/csrfProtection.ts`).
 2. **Express API Layer**: Route-specific rate limiters (`src/server/__tests__/routeHardening.test.ts`), JWT claim & `alg !== 'none'` enforcement (`src/server/jwtValidation.ts`), granular RBAC (`src/server/rbac.ts`), 100 KB default JSON payload guard & control-char/XSS sanitization (`src/server/requestSanitizer.ts`), SSRF private-IP/DNS-rebinding guard (`src/server/ssrfGuard.ts`), and HMAC + replay-window + idempotent webhooks (`src/server/webhookSecurity.ts`).
-3. **PostgreSQL 17 & Storage Layer**: `100%` RLS enabled across all `50` `public` tables (`123` policies), `8` `storage.objects` policies across `5` MIME/size-restricted buckets, `52` `search_path`-pinned SQL functions, optimistic locking (`version`), and append-only audit triggers (`supabase/migrations/20261107120000_faang_phase_a_db_hardening.sql`).
+3. **PostgreSQL 17 & Storage Layer**: `100%` RLS enabled across all `50` `public` tables (`123` policies), `8` `storage.objects` policies across `5` MIME/size-restricted buckets, `52` `search_path`-pinned SQL functions, optimistic locking (`version`), and append-only audit triggers (`supabase/migrations/20261107112626_faang_phase_a_db_hardening.sql`).
 
 ---
 

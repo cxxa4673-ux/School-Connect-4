@@ -444,7 +444,7 @@ describe('Phase A — Supabase RLS Negative Security & Schema Hardening Suite', 
     expect(ownRows.rows.length).toBeGreaterThanOrEqual(1);
     expect(ownRows.rows.every((r) => r.actor_id === USER_A)).toBe(true);
 
-    // 4. Verify 20261108120000 historical backfill & scrubbing on pre-existing unredacted rows
+    // 4. Verify 20261108133244 historical backfill & scrubbing on pre-existing unredacted rows
     await asOwner(db);
     await db.exec(`
       INSERT INTO public.audit_logs (
@@ -464,7 +464,7 @@ describe('Phase A — Supabase RLS Negative Security & Schema Hardening Suite', 
     `);
 
     const remediationSql = readFileSync(
-      path.resolve(process.cwd(), 'supabase/migrations/20261108120000_scope_and_redact_audit_logs.sql'),
+      path.resolve(process.cwd(), 'supabase/migrations/20261108133244_scope_and_redact_audit_logs.sql'),
       'utf8',
     );
     await db.exec(remediationSql);

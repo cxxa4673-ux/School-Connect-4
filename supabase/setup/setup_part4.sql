@@ -2304,9 +2304,9 @@ DROP TRIGGER IF EXISTS preparation_update_guard ON public.preparation_records;
 CREATE TRIGGER preparation_update_guard BEFORE UPDATE ON public.preparation_records
   FOR EACH ROW EXECUTE FUNCTION public.guard_preparation_update();
 -- ============================================================================
--- FILE: 20261105120000_production_hardening_soft_delete_indexes.sql
+-- FILE: 20261107112459_production_hardening_soft_delete_indexes.sql
 -- ============================================================================
--- 20261105120000 — Production hardening: additive soft-delete columns & indexes
+-- 20261107112459 — Production hardening: additive soft-delete columns & indexes
 -- ============================================================================
 -- Strictly additive & idempotent (safe for v1/v2 shared-DB rollback and re-runs):
 --   1. Adds `is_deleted boolean NOT NULL DEFAULT false` and `deleted_at timestamptz`
@@ -9234,10 +9234,10 @@ GRANT EXECUTE ON FUNCTION public.append_institution_student_fee_ledger(jsonb) TO
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- FILE: 20261107120000_faang_phase_a_db_hardening.sql
+-- FILE: 20261107112626_faang_phase_a_db_hardening.sql
 -- ============================================================================
 -- ============================================================================
--- 20261107120000 — FAANG Phase A Database & Supabase Hardening
+-- 20261107112626 — FAANG Phase A Database & Supabase Hardening
 -- ============================================================================
 -- Strictly additive, idempotent, and rollback-safe across v1/v2 deployments:
 --   A.1 RLS hardening: scope `study_friends` SELECT to participants, add
@@ -10406,6 +10406,6 @@ CREATE INDEX IF NOT EXISTS idx_plan_analytics_events_created_brin
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- FILE: 20261108120000_scope_and_redact_audit_logs.sql
+-- FILE: 20261108133244_scope_and_redact_audit_logs.sql
 -- ============================================================================
 NOTIFY pgrst, 'reload schema';
