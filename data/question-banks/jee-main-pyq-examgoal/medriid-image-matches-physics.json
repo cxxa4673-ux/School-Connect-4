@@ -1,0 +1,30 @@
+[
+  {
+    "questionId": "jee-eg-1lsg5hmsr",
+    "field": "questionText",
+    "sourcePayload": "physics__314dab/semiconductors__f9a7fb/2024/shift_2/q_0043/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/6y3zli1lshj2zw0/effadbc7-0d62-48ae-bbd6-6f0968044976/a0672300-c8df-11ee-8501-bb04786aa212/file-6y3zli1lshj2zw1.png",
+    "localAsset": "medriid_67b5332a976504488879af12.png"
+  },
+  {
+    "questionId": "jee-eg-1l55k0pa7",
+    "field": "questionText",
+    "sourcePayload": "physics__314dab/thermodynamics__fa72af/2022/shift_2/q_0090/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/1l57a6hj9/7d2efa75-4c9d-407f-ad64-a4d0ee23da75/ff172e60-fbe3-11ec-9cb0-2b7fdcfae982/file-1l57a6hja.png",
+    "localAsset": "medriid_234e90d49a4d0c7293ceb190.png"
+  },
+  {
+    "questionId": "jee-eg-1l58hctw3",
+    "field": "questionText",
+    "sourcePayload": "physics__314dab/laws_of_motion__d4ce42/2022/shift_2/q_0085/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/1l5ah1ydy/4960bf07-d070-4696-a462-2d0eddf45242/3aea2f60-fda5-11ec-9375-7dc6a3ea1387/file-1l5ah1ydz.png",
+    "localAsset": "medriid_7032696554a4900d80cb5249.png"
+  },
+  {
+    "questionId": "jee-eg-RxBMe5RsZhFyNygm",
+    "field": "questionText",
+    "sourcePayload": "physics__314dab/magnetic_properties_of_matter__3d3bfd/2016/unknown_shift/q_0057/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/1l7zdpli2/e018a0a8-e34b-4a51-8692-0293b5afaeba/2edb57a0-32f0-11ed-8cf6-c1445513adbd/file-1l7zdpli3.png",
+    "localAsset": "medriid_c236634ba7ef7f057cb7e774.png"
+  }
+]
