@@ -43,6 +43,7 @@ import tgEapcetPyqManifest from '../../data/question-banks/tg-eapcet-pyq/manifes
 import gujcetPyqManifest from '../../data/question-banks/gujcet-pyq/manifest.json';
 import comedkPyqManifest from '../../data/question-banks/comedk-pyq/manifest.json';
 import viteeePyqManifest from '../../data/question-banks/viteee-pyq/manifest.json';
+import kcetBiologyPyqManifest from '../../data/question-banks/kcet-biology-pyq/manifest.json';
 import { isDatedNeetPaperLabel } from '../lib/neetPyqQuestionFormat';
 
 // --------------------------------------------------------------------------- types
@@ -207,6 +208,7 @@ const LAZY_BANKS: LazyManifestBank[] = [
   ...(gujcetPyqManifest as { banks: LazyManifestBank[] }).banks,
   ...(comedkPyqManifest as { banks: LazyManifestBank[] }).banks,
   ...(viteeePyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(kcetBiologyPyqManifest as { banks: LazyManifestBank[] }).banks,
 ];
 
 const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
@@ -236,6 +238,8 @@ const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
     import('../../data/question-banks/comedk-pyq/comedk-pyq.json') as Promise<{ default: QuestionBank }>,
   'viteee-pyq.json': () =>
     import('../../data/question-banks/viteee-pyq/viteee-pyq.json') as Promise<{ default: QuestionBank }>,
+  'kcet-biology-pyq.json': () =>
+    import('../../data/question-banks/kcet-biology-pyq/kcet-biology-pyq.json') as Promise<{ default: QuestionBank }>,
 };
 
 export function listQuestionBanks(): QuestionBankSummary[] {
