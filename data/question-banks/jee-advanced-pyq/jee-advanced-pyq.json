@@ -53113,7 +53113,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "A right-angled prism of refractive index $$\\mu$$$_{1}$ is placed in a rectangular block of refractive index $$\\mu$$$_{2}$, which is surrounded by a medium of refractive index $$\\mu$$$_{3}$, as shown in the figure. A ray of light e enters the rectangular block at normal incidence. Depending upon the relationships between $$\\mu$$$_{1}$, $$\\mu$$$_{2}$ and $$\\mu$$$_{3}$, it takes one of the four possible paths 'ef', 'eg', 'eh' or 'ei'.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qi3mce/e40bf527-89d8-43ee-9841-963f06682c72/ff3befe0-b744-11ec-885a-17f955768420/file-1l1qi3mcf.png)\n\nMatch the paths in List I with conditions of refractive indices in List II and select the correct answer using the codes given below the lists:\n\n | List I | | List II\nP. | $$e \\to f$$ | 1. | $${\\mu _1} > \\sqrt 2 {\\mu _2}$$\nQ. | $$e \\to g$$ | 2. | $${\\mu _2} > {\\mu _1}$$ and $${\\mu _2} > {\\mu _3}$$\nR. | $$e \\to h$$ | 3. | $${\\mu _1} = {\\mu _2}$$\nS. | $$e \\to i$$ | 4. | $${\\mu _2} < {\\mu _1} < \\sqrt 2 {\\mu _2}$$ and $${\\mu _2} > {\\mu _3}$$",
+      "questionText": "A right-angled prism of refractive index $$\\mu$$$_{1}$ is placed in a rectangular block of refractive index $$\\mu$$$_{2}$, which is surrounded by a medium of refractive index $$\\mu$$$_{3}$, as shown in the figure. A ray of light e enters the rectangular block at normal incidence. Depending upon the relationships between $$\\mu$$$_{1}$, $$\\mu$$$_{2}$ and $$\\mu$$$_{3}$, it takes one of the four possible paths 'ef', 'eg', 'eh' or 'ei'.\n\n![fig](/question-assets/jee-advanced-pyq/img_499a8b4ba8e2fe8d690e9007.png)\n\nMatch the paths in List I with conditions of refractive indices in List II and select the correct answer using the codes given below the lists:\n\n | List I | | List II\nP. | $$e \\to f$$ | 1. | $${\\mu _1} > \\sqrt 2 {\\mu _2}$$\nQ. | $$e \\to g$$ | 2. | $${\\mu _2} > {\\mu _1}$$ and $${\\mu _2} > {\\mu _3}$$\nR. | $$e \\to h$$ | 3. | $${\\mu _1} = {\\mu _2}$$\nS. | $$e \\to i$$ | 4. | $${\\mu _2} < {\\mu _1} < \\sqrt 2 {\\mu _2}$$ and $${\\mu _2} > {\\mu _3}$$",
       "questionType": "single_correct",
       "options": [
         "P-2, Q-3, R-1, S-4",
@@ -53122,7 +53122,7 @@
         "P-2, Q-3, R-4, S-1"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1qi687g/49bc9bee-7338-4a99-a7a0-99fc16331e65/47bda4c0-b745-11ec-81ce-714099f8cc74/file-1l1qi687h.png)\n\nFor e $$\\to$$ f\n\n$$\\mu$$$_{2}$ > $$\\mu$$$_{1}$, as ray bends towards the normal.\n\n$$\\mu$$$_{2}$ > $$\\mu$$$_{3}$, as ray bends away from the normal.\n\nP $$\\to$$ 2\n\nFor e $$\\to$$ g\n\n$$\\mu$$$_{1}$ = $$\\mu$$$_{2}$ as there is no deviation.\n\nQ $$\\to$$ 3\n\nFor e $$\\to$$ h\n\n$$\\mu$$$_{2}$ < $$\\mu$$$_{1}$, as ray bends away from the normal.\n\n$$\\mu$$$_{2}$ > $$\\mu$$$_{3}$, as ray bends away from the normal.\n\nAlso, $$\\mu$$$_{1}$ < $$\\sqrt2$$$$\\mu$$$_{2}$ (No total internal reflection)\n\nR $$\\to$$ 4\n\nFor e $$\\to$$ i\n\nTotal internal reflection takes place\n\n$$\\therefore$$ sin45$$^\\circ$$ > sinC\n\nBut $$\\sin C = {{{\\mu _2}} \\over {{\\mu _1}}}$$\n\n$$\\therefore$$ $${1 \\over {\\sqrt 2 }} > {{{\\mu _2}} \\over {{\\mu _1}}} \\Rightarrow {\\mu _1} > \\sqrt 2 {\\mu _2}$$\n\n$$S \\to 1$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_6dc0a7d365a887cdc0df271f.png)\n\nFor e $$\\to$$ f\n\n$$\\mu$$$_{2}$ > $$\\mu$$$_{1}$, as ray bends towards the normal.\n\n$$\\mu$$$_{2}$ > $$\\mu$$$_{3}$, as ray bends away from the normal.\n\nP $$\\to$$ 2\n\nFor e $$\\to$$ g\n\n$$\\mu$$$_{1}$ = $$\\mu$$$_{2}$ as there is no deviation.\n\nQ $$\\to$$ 3\n\nFor e $$\\to$$ h\n\n$$\\mu$$$_{2}$ < $$\\mu$$$_{1}$, as ray bends away from the normal.\n\n$$\\mu$$$_{2}$ > $$\\mu$$$_{3}$, as ray bends away from the normal.\n\nAlso, $$\\mu$$$_{1}$ < $$\\sqrt2$$$$\\mu$$$_{2}$ (No total internal reflection)\n\nR $$\\to$$ 4\n\nFor e $$\\to$$ i\n\nTotal internal reflection takes place\n\n$$\\therefore$$ sin45$$^\\circ$$ > sinC\n\nBut $$\\sin C = {{{\\mu _2}} \\over {{\\mu _1}}}$$\n\n$$\\therefore$$ $${1 \\over {\\sqrt 2 }} > {{{\\mu _2}} \\over {{\\mu _1}}} \\Rightarrow {\\mu _1} > \\sqrt 2 {\\mu _2}$$\n\n$$S \\to 1$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -53171,7 +53171,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "The figure below shows the variation of specific heat capacity (C) of a solid as a function of temperature (T). The temperature is increased continuously from 0 to 500 K at a constant rate. Ignoring any volume change, the following statement(s) is(are) correct to a reasonable approximation.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qh6sg7/4931062f-9775-4789-90bb-4015e8af7354/6e3fb970-b741-11ec-885a-17f955768420/file-1l1qh6sg8.png)",
+      "questionText": "The figure below shows the variation of specific heat capacity (C) of a solid as a function of temperature (T). The temperature is increased continuously from 0 to 500 K at a constant rate. Ignoring any volume change, the following statement(s) is(are) correct to a reasonable approximation.\n\n![fig](/question-assets/jee-advanced-pyq/img_4c7ed4cf36939bd5f1306618.png)",
       "questionType": "multi_correct",
       "options": [
         "The rate at which heat is absorbed in the range 0-100 K varies linearly with temperature T.",
@@ -53180,7 +53180,7 @@
         "The rate of heat absorption increases in the range 200-300 K."
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1qh998r/942416f6-c799-4a0b-975e-6ff52cdf3d02/b2d714c0-b741-11ec-885a-17f955768420/file-1l1qh998s.png)\n\nAccording to definition of specific heat capacity,\n\n$$C = {{\\Delta Q} \\over {m\\Delta T}}$$\n\n$$ \\Rightarrow \\Delta Q = mC\\Delta T$$ $$\\therefore$$ $${{\\Delta Q} \\over {\\Delta t}} = mC{{\\Delta T} \\over {\\Delta t}}$$\n\nRate of heat absorbed $$R = {{\\Delta Q} \\over {\\Delta t}}$$\n\n$$ \\Rightarrow {{\\Delta Q} \\over {\\Delta t}} \\propto C$$\n\n(a) In 0-100 K,\n\nC increases with T but not linearly. So R increases but not linearly.\n\n(b) As $$\\Delta Q = mC\\Delta T$$\n\n$$Q = m\\int {C\\Delta T} $$\n\n= m area under C-T curve\n\nFrom the graph it is clear that area under C-T is more in 400-500 K than in 0-100 K.\n\nTherefore, heat absorbed in 0-100 K is less than in 400-500 K.\n\n(c) In 400-500 K,\n\nC remains constant so there is no change in R.\n\n(d) In 200-300 K,\n\nC increases so R increases.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_91f6414b7decdfb5869a66d3.png)\n\nAccording to definition of specific heat capacity,\n\n$$C = {{\\Delta Q} \\over {m\\Delta T}}$$\n\n$$ \\Rightarrow \\Delta Q = mC\\Delta T$$ $$\\therefore$$ $${{\\Delta Q} \\over {\\Delta t}} = mC{{\\Delta T} \\over {\\Delta t}}$$\n\nRate of heat absorbed $$R = {{\\Delta Q} \\over {\\Delta t}}$$\n\n$$ \\Rightarrow {{\\Delta Q} \\over {\\Delta t}} \\propto C$$\n\n(a) In 0-100 K,\n\nC increases with T but not linearly. So R increases but not linearly.\n\n(b) As $$\\Delta Q = mC\\Delta T$$\n\n$$Q = m\\int {C\\Delta T} $$\n\n= m area under C-T curve\n\nFrom the graph it is clear that area under C-T is more in 400-500 K than in 0-100 K.\n\nTherefore, heat absorbed in 0-100 K is less than in 400-500 K.\n\n(c) In 400-500 K,\n\nC remains constant so there is no change in R.\n\n(d) In 200-300 K,\n\nC increases so R increases.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53204,7 +53204,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "One mole of a monatomic ideal gas is taken along two cyclic processes E $$\\to$$ F $$\\to$$ G $$\\to$$ E and E $$\\to$$ F $$\\to$$ H $$\\to$$ E as shown in the PV diagram. The processes involved are purely isochoric, isobaric, isothermal or adiabatic.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qhy3wh/7cab46d5-dd63-4336-9149-b4c763ed5d26/65f13b10-b744-11ec-885a-17f955768420/file-1l1qhy3wi.png)\n\nMatch the paths in List I with the magnitudes of the work done in List II and select the correct answer using the codes given below the lists :\n\n | List I | | List II\nP. | $$G \\to E$$ | 1. | 160$${P_0}{V_0}$$ln2\nQ. | $$G \\to H$$ | 2. | 36$${P_0}{V_0}$$\nR. | $$F \\to H$$ | 3. | 24$${P_0}{V_0}$$\nS. | $$F \\to G$$ | 4. | 31$${P_0}{V_0}$$",
+      "questionText": "One mole of a monatomic ideal gas is taken along two cyclic processes E $$\\to$$ F $$\\to$$ G $$\\to$$ E and E $$\\to$$ F $$\\to$$ H $$\\to$$ E as shown in the PV diagram. The processes involved are purely isochoric, isobaric, isothermal or adiabatic.\n\n![fig](/question-assets/jee-advanced-pyq/img_b142d177706526f9b2aee882.png)\n\nMatch the paths in List I with the magnitudes of the work done in List II and select the correct answer using the codes given below the lists :\n\n | List I | | List II\nP. | $$G \\to E$$ | 1. | 160$${P_0}{V_0}$$ln2\nQ. | $$G \\to H$$ | 2. | 36$${P_0}{V_0}$$\nR. | $$F \\to H$$ | 3. | 24$${P_0}{V_0}$$\nS. | $$F \\to G$$ | 4. | 31$${P_0}{V_0}$$",
       "questionType": "single_correct",
       "options": [
         "P-4, Q-3, R-2, S-1",
@@ -53271,7 +53271,7 @@
         "2BR"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Let the point charge Q is moving in a circle of constant radius R in anticlockwise direction as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qhsuc3/9bc4b3b9-19e2-46a3-b114-c31a0a6a2c48/d381be30-b743-11ec-885a-17f955768420/file-1l1qhsuc4.png)\n\nThe magnetic flux through the circular loop at time t is given by $$\\phi = B(\\overrightarrow t )\\,.\\,(\\pi {R^2}\\widehat z)\\, = \\pi B(t){R^2}$$. Faraday's law gives the induced emf e as\n\n$$e = - {{d\\phi } \\over {dt}} = - \\pi {R^2}{{dB(t)} \\over {dt}} = - \\pi {R^2}B$$ ..... (1)\n\nLenz's law gives the direction of induced current and hence electric field $$(\\overrightarrow E )$$ as clockwise. The induced emf is related to $$\\overrightarrow E $$ by\n\n$$e = \\oint {\\overrightarrow E .\\,d\\overrightarrow l = - E(2\\pi R)} $$ ..... (2)\n\nEliminate e from equations (1) and (2) to get E = BR/2.",
+      "explanation": "Let the point charge Q is moving in a circle of constant radius R in anticlockwise direction as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_7cbb304b89067a23c4a2a3b2.png)\n\nThe magnetic flux through the circular loop at time t is given by $$\\phi = B(\\overrightarrow t )\\,.\\,(\\pi {R^2}\\widehat z)\\, = \\pi B(t){R^2}$$. Faraday's law gives the induced emf e as\n\n$$e = - {{d\\phi } \\over {dt}} = - \\pi {R^2}{{dB(t)} \\over {dt}} = - \\pi {R^2}B$$ ..... (1)\n\nLenz's law gives the direction of induced current and hence electric field $$(\\overrightarrow E )$$ as clockwise. The induced emf is related to $$\\overrightarrow E $$ by\n\n$$e = \\oint {\\overrightarrow E .\\,d\\overrightarrow l = - E(2\\pi R)} $$ ..... (2)\n\nEliminate e from equations (1) and (2) to get E = BR/2.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53298,7 +53298,7 @@
         "$$\\gamma BQ{R^2}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$${M \\over L} = {Q \\over {2m}}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qhps3o/16ab49a6-84ec-4449-9f57-77bf98c855d8/7e5a9440-b743-11ec-885a-17f955768420/file-1l1qhps3p.png)\n\n$$\\therefore$$ $$M = \\left( {{Q \\over {2m}}} \\right)L$$\n\n$$ \\Rightarrow M \\propto L$$, where $$\\gamma = {Q \\over {2m}}$$\n\n$$\\left( {{Q \\over {2m}}} \\right)(I\\omega )$$\n\n$$ = \\left( {{Q \\over {2m}}} \\right)(m{R^2}\\omega ) = {{Q\\omega {R^2}} \\over 2}$$\n\nInduced electric field is opposite. Therefore,\n\n$$\\omega ' = \\omega - \\alpha t$$\n\n$$\\alpha = {\\tau \\over I} = {{(QE)R} \\over {m{R^2}}} = {{(Q)\\left( {{{BR} \\over 2}} \\right)R} \\over {m{R^2}}} = {{QB} \\over {2m}}$$\n\n$$\\therefore$$ $$\\omega ' = \\omega - {{QB} \\over {2m}}.1 = \\omega - {{QB} \\over {2m}}$$\n\n$${M_f} = {{Q\\omega '{R^2}} \\over 2} = Q\\left( {\\omega - {{QB} \\over {2m}}} \\right){{{R^2}} \\over 2}$$\n\n$$\\therefore$$ $$\\Delta M = {M_f} - {M_i} = - {{{Q^2}B{R^2}} \\over {4m}}$$\n\n$$M = - \\gamma {{QB{R^2}} \\over 2}$$ (as $$\\gamma = {Q \\over {2m}}$$)",
+      "explanation": "$${M \\over L} = {Q \\over {2m}}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_30f31149b9271610364c05e9.png)\n\n$$\\therefore$$ $$M = \\left( {{Q \\over {2m}}} \\right)L$$\n\n$$ \\Rightarrow M \\propto L$$, where $$\\gamma = {Q \\over {2m}}$$\n\n$$\\left( {{Q \\over {2m}}} \\right)(I\\omega )$$\n\n$$ = \\left( {{Q \\over {2m}}} \\right)(m{R^2}\\omega ) = {{Q\\omega {R^2}} \\over 2}$$\n\nInduced electric field is opposite. Therefore,\n\n$$\\omega ' = \\omega - \\alpha t$$\n\n$$\\alpha = {\\tau \\over I} = {{(QE)R} \\over {m{R^2}}} = {{(Q)\\left( {{{BR} \\over 2}} \\right)R} \\over {m{R^2}}} = {{QB} \\over {2m}}$$\n\n$$\\therefore$$ $$\\omega ' = \\omega - {{QB} \\over {2m}}.1 = \\omega - {{QB} \\over {2m}}$$\n\n$${M_f} = {{Q\\omega '{R^2}} \\over 2} = Q\\left( {\\omega - {{QB} \\over {2m}}} \\right){{{R^2}} \\over 2}$$\n\n$$\\therefore$$ $$\\Delta M = {M_f} - {M_i} = - {{{Q^2}B{R^2}} \\over {4m}}$$\n\n$$M = - \\gamma {{QB{R^2}} \\over 2}$$ (as $$\\gamma = {Q \\over {2m}}$$)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53325,7 +53325,7 @@
         "In the region r > 2R, the magnetic field is non-zero."
       ],
       "correctOptionIndex": 0,
-      "explanation": "We know that\n\n(i) For a cylinder, B = 0 for 0 < r < R and $$B = {{{\\mu _0}} \\over {4\\pi }} \\times {{2I} \\over r}$$ for r > R.\n\n(ii) For a solenoid, B = $$\\mu$$$_{0}$nI for 0 < r < R and B = 0 for r > R.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qhgzof/97d8c3c3-e8d9-49b9-80fa-9e9c1ffa1ab2/89ec92f0-b742-11ec-885a-17f955768420/file-1l1qhgzog.png)\n\n$$\\bullet$$ Assuming that the magnetic induction to be B$_{C}$ for cylinder and B$_{S}$ for solenoid.\n\nIn the region R > r > 0, B$_{S}$ = $$\\mu$$$_{0}$nI while B$_{C}$ = 0. Therefore, the total field is non-zero.\n\nHence, option (A) is correct.\n\n$$\\bullet$$ In the region 2R < r < R, the magnetic field is not along the axis of cylinder which is given as\n\n$$B = \\sqrt {B_S^2 + B_C^2} $$\n\nHence, option (B) is wrong.\n\n$$\\bullet$$ For checking option (C), in the region R < r < 2R, the magnetic field is tangential to the circle of radius r, centred on the axis. So this statement is wrong because magnetic field is not in the plane of circle.\n\nHence, option (C) is wrong.\n\n$$\\bullet$$ In the region r > 2, B$_{S}$ = 0; while $${B_C} = {{{\\mu _0}} \\over {4\\pi }} \\times {{2I} \\over r}$$. Therefore total field is non-zero.\n\nHence, option (D) is correct.",
+      "explanation": "We know that\n\n(i) For a cylinder, B = 0 for 0 < r < R and $$B = {{{\\mu _0}} \\over {4\\pi }} \\times {{2I} \\over r}$$ for r > R.\n\n(ii) For a solenoid, B = $$\\mu$$$_{0}$nI for 0 < r < R and B = 0 for r > R.\n\n![fig](/question-assets/jee-advanced-pyq/img_747d26a3ce901ff33faf5f89.png)\n\n$$\\bullet$$ Assuming that the magnetic induction to be B$_{C}$ for cylinder and B$_{S}$ for solenoid.\n\nIn the region R > r > 0, B$_{S}$ = $$\\mu$$$_{0}$nI while B$_{C}$ = 0. Therefore, the total field is non-zero.\n\nHence, option (A) is correct.\n\n$$\\bullet$$ In the region 2R < r < R, the magnetic field is not along the axis of cylinder which is given as\n\n$$B = \\sqrt {B_S^2 + B_C^2} $$\n\nHence, option (B) is wrong.\n\n$$\\bullet$$ For checking option (C), in the region R < r < 2R, the magnetic field is tangential to the circle of radius r, centred on the axis. So this statement is wrong because magnetic field is not in the plane of circle.\n\nHence, option (C) is wrong.\n\n$$\\bullet$$ In the region r > 2, B$_{S}$ = 0; while $${B_C} = {{{\\mu _0}} \\over {4\\pi }} \\times {{2I} \\over r}$$. Therefore total field is non-zero.\n\nHence, option (D) is correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53383,7 +53383,7 @@
         "If the wind blows from the source to the observer, f$_{2}$ < f$_{1}$."
       ],
       "correctOptionIndex": 0,
-      "explanation": "Doppler's effect gives\n\n$${f_2} = \\left[ {{{v + {u_0}} \\over {v - {u_s}}}} \\right]{f_1}$$ ..... (1)\n\nLet the wind speed be w and wind moves towards the source in case (i) and towards the observer in case (ii) (see figure).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qhjpun/f757e339-ddcb-44de-98c3-2b0980440570/d5c2a2f0-b742-11ec-885a-17f955768420/file-1l1qhjpuo.png)\n\nIn the case (i), u$_{0}$, the speed of observer w.r.t. medium considered positive when it moves towards the source is +(u $$-$$ w) and u$_{s}$, the speed of source w.r.t. medium considered positive when it moves towards observer is +(u + w). Substitute these values in equation (1) to get\n\n$${f_2} = \\left[ {{{v + (u - w)} \\over {v - (u + w)}}} \\right]{f_1}$$,\n\nwhich is greater than f$_{1}$ (assuming u > w). In the case (ii), u$_{0}$ is +(u + w) and u$_{s}$ is +(u $$-$$ w). Substitute these values in equation (1) to get\n\n$${f_2} = \\left[ {{{v + (u + w)} \\over {v - (u - w)}}} \\right]f1$$,\n\nwhich is again greater than f$_{1}$.",
+      "explanation": "Doppler's effect gives\n\n$${f_2} = \\left[ {{{v + {u_0}} \\over {v - {u_s}}}} \\right]{f_1}$$ ..... (1)\n\nLet the wind speed be w and wind moves towards the source in case (i) and towards the observer in case (ii) (see figure).\n\n![fig](/question-assets/jee-advanced-pyq/img_6fbd8618c5ddb0f2851c5e0e.png)\n\nIn the case (i), u$_{0}$, the speed of observer w.r.t. medium considered positive when it moves towards the source is +(u $$-$$ w) and u$_{s}$, the speed of source w.r.t. medium considered positive when it moves towards observer is +(u + w). Substitute these values in equation (1) to get\n\n$${f_2} = \\left[ {{{v + (u - w)} \\over {v - (u + w)}}} \\right]{f_1}$$,\n\nwhich is greater than f$_{1}$ (assuming u > w). In the case (ii), u$_{0}$ is +(u + w) and u$_{s}$ is +(u $$-$$ w). Substitute these values in equation (1) to get\n\n$${f_2} = \\left[ {{{v + (u + w)} \\over {v - (u - w)}}} \\right]f1$$,\n\nwhich is again greater than f$_{1}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53517,7 +53517,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "The major product(s) of the following reaction is(are)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qkwcmr/5f81dea6-f0e2-4a21-9991-ca8a18d2b180/f0748430-b74f-11ec-ba54-3d4992e361c3/file-1l1qkwcms.png)",
+      "questionText": "The major product(s) of the following reaction is(are)\n\n![fig](/question-assets/jee-advanced-pyq/img_6772dacceaf5b751beb341fe.png)",
       "questionType": "single_correct",
       "options": [
         "P",
@@ -53526,7 +53526,7 @@
         "S"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The reaction involved is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ql6mga/fb0a5276-6394-4b8a-a589-9cde36eba85d/0e220fb0-b751-11ec-ba54-3d4992e361c3/file-1l1ql6mgb.png)",
+      "explanation": "The reaction involved is\n\n![fig](/question-assets/jee-advanced-pyq/img_cdba2e27441b4fdf0438022d.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -53544,7 +53544,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "P and Q are isomers of dicarboxylic acid C$_{4}$H$_{4}$O$_{4}$. Both decolorise Br$_{2}$/H$_{2}$O. On heating, P forms the cyclic anhydride. Upon treatment with dilute alkaline KMnO$_{4}$, P as well as Q could produce one or more than one from S, T and U.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qlaa26/7cb6c69e-5e13-4613-9396-29d7dbd37abd/73cbe8e0-b751-11ec-ba54-3d4992e361c3/file-1l1qlaa27.png)\n\nCompounds formed from P and Q are, respectively,",
+      "questionText": "P and Q are isomers of dicarboxylic acid C$_{4}$H$_{4}$O$_{4}$. Both decolorise Br$_{2}$/H$_{2}$O. On heating, P forms the cyclic anhydride. Upon treatment with dilute alkaline KMnO$_{4}$, P as well as Q could produce one or more than one from S, T and U.\n\n![fig](/question-assets/jee-advanced-pyq/img_d8ac9341073955b20905bd86.png)\n\nCompounds formed from P and Q are, respectively,",
       "questionType": "single_correct",
       "options": [
         "Optically active S and optically active pair (T, U).",
@@ -53553,7 +53553,7 @@
         "Optically inactive pair (T, U) and optically inactive S."
       ],
       "correctOptionIndex": 1,
-      "explanation": "The reactions involved are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qld7xx/0e953f49-4a1b-49b1-80a0-3e34afeddd9a/c5967a50-b751-11ec-ba54-3d4992e361c3/file-1l1qld7xy.png)",
+      "explanation": "The reactions involved are\n\n![fig](/question-assets/jee-advanced-pyq/img_b8397e35113bb954d76da88a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53571,16 +53571,16 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "P and Q are isomers of dicarboxylic acid C$_{4}$H$_{4}$O$_{4}$. Both decolorise Br$_{2}$/H$_{2}$O. On heating, P forms the cyclic anhydride. Upon treatment with dilute alkaline KMnO$_{4}$, P as well as Q could produce one or more than one from S, T and U.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qmle27/bcbb773c-3fa9-4c0b-bc08-aea261c53eca/91eaaff0-b756-11ec-8ad4-0909082a0cae/file-1l1qmle28.png)\n\nIn the following reaction sequences V and W are, respectively,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qmmma1/2fda9c2f-f270-439d-8a18-4e343d6ff0c8/b412e390-b756-11ec-8ad4-0909082a0cae/file-1l1qmmma2.png)",
+      "questionText": "P and Q are isomers of dicarboxylic acid C$_{4}$H$_{4}$O$_{4}$. Both decolorise Br$_{2}$/H$_{2}$O. On heating, P forms the cyclic anhydride. Upon treatment with dilute alkaline KMnO$_{4}$, P as well as Q could produce one or more than one from S, T and U.\n\n![fig](/question-assets/jee-advanced-pyq/img_8500cb83f7b2d90d8a75fa6b.png)\n\nIn the following reaction sequences V and W are, respectively,\n\n![fig](/question-assets/jee-advanced-pyq/img_b43ba3b2c70648813e9afe0b.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1qmqine/7ba5ee26-33b9-4574-a461-85d9db41d556/2081fbb0-b757-11ec-8ad4-0909082a0cae/file-1l1qmqinf.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1qmrajj/6e70721f-8094-478c-80a3-317c543e3530/360de200-b757-11ec-8ad4-0909082a0cae/file-1l1qmrajk.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1qmrv7n/040617e5-c8e1-4c19-8c16-e8287e313376/46054130-b757-11ec-8ad4-0909082a0cae/file-1l1qmrv7o.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1qms85h/b5606739-59c8-41fe-915d-168ef3e60054/50042750-b757-11ec-8ad4-0909082a0cae/file-1l1qms85i.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_1a134194576004271a51e929.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2218426fed8ca86be3a1cb85.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_e81a7772433806a442c85db8.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_9b214ea6156d6694147acc9e.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reactions involved are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qn7q9q/d2a0fc96-abf2-4617-b9da-7436828e2d31/ff262de0-b758-11ec-8d7d-cfbb317f859a/file-1l1qn7q9r.png)",
+      "explanation": "The reactions involved are\n\n![fig](/question-assets/jee-advanced-pyq/img_b790f3cae43d63b095354ac0.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -53598,7 +53598,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "After completion of the reactions (I and II), the organic compound(s) in the reaction mixtures is(are)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qmdaxe/20094376-f765-4266-909c-a903c6fd7559/b105e720-b755-11ec-bcfd-c7a73361d346/file-1l1qmdaxf.png)",
+      "questionText": "After completion of the reactions (I and II), the organic compound(s) in the reaction mixtures is(are)\n\n![fig](/question-assets/jee-advanced-pyq/img_b3c81f99c4f8870cc20b7cc4.png)",
       "questionType": "single_correct",
       "options": [
         "Reaction I : P and Reaction II : P",
@@ -53607,7 +53607,7 @@
         "Reaction I : R, acetone and Reaction II : S, acetone"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In reaction I, in basic medium, with each $$\\alpha$$-halogenation the rate of reaction increases and the complete haloform reaction takes place.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qmfkgr/d6d1bbf5-13f8-4a4a-9268-b784da794632/f00252b0-b755-11ec-bcfd-c7a73361d346/file-1l1qmfkgs.png)\n\nIn reaction II, in acidic medium only one halogenated product is obtained with 1 mol of halogen.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qmg962/88201e7d-a724-4ec2-8d7d-7492ede8f9ca/031793b0-b756-11ec-8ad4-0909082a0cae/file-1l1qmg963.png)",
+      "explanation": "In reaction I, in basic medium, with each $$\\alpha$$-halogenation the rate of reaction increases and the complete haloform reaction takes place.\n\n![fig](/question-assets/jee-advanced-pyq/img_8e8b73c7fbead910107faaf6.png)\n\nIn reaction II, in acidic medium only one halogenated product is obtained with 1 mol of halogen.\n\n![fig](/question-assets/jee-advanced-pyq/img_9d153ba360d0e17a9656cf25.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -53890,7 +53890,7 @@
         "O$_{3}$ has a bent structure."
       ],
       "correctOptionIndex": 0,
-      "explanation": "As all electrons are paired, ozone is diamagnetic in nature. The structure is bent or V-shaped. The structure of ozone is resonance hybrid of the two structures with a delocalised p-orbital which covers all three atoms. Because of this, the two O-O bond lengths are equal.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qnnakd/19670a26-b57c-4ad1-bd24-61924de27b35/aff6f5e0-b75a-11ec-8d7d-cfbb317f859a/file-1l1qnnake.png)",
+      "explanation": "As all electrons are paired, ozone is diamagnetic in nature. The structure is bent or V-shaped. The structure of ozone is resonance hybrid of the two structures with a delocalised p-orbital which covers all three atoms. Because of this, the two O-O bond lengths are equal.\n\n![fig](/question-assets/jee-advanced-pyq/img_d8232517073b37bf7c54dff5.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -53967,7 +53967,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "A fixed mass m of a gas is subjected to transformation of states from K to L to M to N and back to K as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qnpmuj/13587a15-dc69-4c03-b324-f703e1c4f1a3/f111fbb0-b75a-11ec-8d7d-cfbb317f859a/file-1l1qnpmuk.png)\n\nThe succeeding operations that enable this transformation of states are",
+      "questionText": "A fixed mass m of a gas is subjected to transformation of states from K to L to M to N and back to K as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_bd28e37d78e89e089523b53e.png)\n\nThe succeeding operations that enable this transformation of states are",
       "questionType": "single_correct",
       "options": [
         "Heating, cooling, heating, cooling.",
@@ -53976,7 +53976,7 @@
         "Cooling, heating, heating, cooling."
       ],
       "correctOptionIndex": 2,
-      "explanation": "From the graph, as the term pV increases, the temperature increases; and when pV decreases the temperature decreases.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qnui3o/9e4cbcec-3a48-4163-b578-072185d6c3d6/7872f730-b75b-11ec-9370-27e75f4b6a7c/file-1l1qnui3p.png)\n\nThe term PV increases K$$\\to$$L, so this involves heating and is an isobaric process.\n\nIt increases from N$$\\to$$K, so this involves heating and is an isochoric process.\n\nIt decreases from M$$\\to$$N, so this involves cooling and is an isobaric process.\n\nIt decreases from L$$\\to$$M, so this involves cooling and is an isochoric process.",
+      "explanation": "From the graph, as the term pV increases, the temperature increases; and when pV decreases the temperature decreases.\n\n![fig](/question-assets/jee-advanced-pyq/img_b4edfa4222ccbf900226b04b.png)\n\nThe term PV increases K$$\\to$$L, so this involves heating and is an isobaric process.\n\nIt increases from N$$\\to$$K, so this involves heating and is an isochoric process.\n\nIt decreases from M$$\\to$$N, so this involves cooling and is an isobaric process.\n\nIt decreases from L$$\\to$$M, so this involves cooling and is an isochoric process.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53994,7 +53994,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "A fixed mass m of a gas is subjected to transformation of states from K to L to M to N and back to K as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qnpmuj/13587a15-dc69-4c03-b324-f703e1c4f1a3/f111fbb0-b75a-11ec-8d7d-cfbb317f859a/file-1l1qnpmuk.png)\n\nThe pair of isochoric processes among the transformation of states is",
+      "questionText": "A fixed mass m of a gas is subjected to transformation of states from K to L to M to N and back to K as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_bd28e37d78e89e089523b53e.png)\n\nThe pair of isochoric processes among the transformation of states is",
       "questionType": "single_correct",
       "options": [
         "K to L and L to M",
@@ -54142,7 +54142,7 @@
         "$${{ 2} \\over 3}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Here, $$f(x) = 2\\left| x \\right| + \\left| {x + 2} \\right| - \\left| {\\left| {x + 2} \\right| - 2\\left| x \\right|} \\right|$$\n\n$$ = \\left\\{ {\\matrix{\n { - 2x - (x + 2) + (x - 2),} & {when\\,x \\le - 2} \\cr\n { - 2x + x + 2 + 3x + 2,} & {when\\, - 2 < x \\le - {2 \\over 3}} \\cr\n { - 4x,} & {when\\, - {2 \\over 3} < x \\le 0} \\cr\n {4x,} & {when\\,0 < x \\le 2} \\cr\n {2x + 4,} & {when\\,x > 2} \\cr\n\n } } \\right.$$\n\n$$ = \\left\\{ {\\matrix{\n { - 2x - 4,} & {x \\le - 2} \\cr\n {2x + 4,} & { - 2 < x \\le - 2/3} \\cr\n { - 4x,} & { - {2 \\over 3} < x \\le 0} \\cr\n {4x,} & {0 < x \\le 2} \\cr\n {2x + 4,} & {x > 2} \\cr\n\n } } \\right.$$\n\nGraph for y = f(x) is shown as\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1qh3v5x/b0a0b2f3-d625-4e18-96b7-68e2e58e7f85/1ceb1b50-b741-11ec-9e03-1dc4faa0ba90/file-1l1qh3v5y.png)",
+      "explanation": "Here, $$f(x) = 2\\left| x \\right| + \\left| {x + 2} \\right| - \\left| {\\left| {x + 2} \\right| - 2\\left| x \\right|} \\right|$$\n\n$$ = \\left\\{ {\\matrix{\n { - 2x - (x + 2) + (x - 2),} & {when\\,x \\le - 2} \\cr\n { - 2x + x + 2 + 3x + 2,} & {when\\, - 2 < x \\le - {2 \\over 3}} \\cr\n { - 4x,} & {when\\, - {2 \\over 3} < x \\le 0} \\cr\n {4x,} & {when\\,0 < x \\le 2} \\cr\n {2x + 4,} & {when\\,x > 2} \\cr\n\n } } \\right.$$\n\n$$ = \\left\\{ {\\matrix{\n { - 2x - 4,} & {x \\le - 2} \\cr\n {2x + 4,} & { - 2 < x \\le - 2/3} \\cr\n { - 4x,} & { - {2 \\over 3} < x \\le 0} \\cr\n {4x,} & {0 < x \\le 2} \\cr\n {2x + 4,} & {x > 2} \\cr\n\n } } \\right.$$\n\nGraph for y = f(x) is shown as\n\n![fig](/question-assets/jee-advanced-pyq/img_dcbeca4a970abc6c884831a0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54631,7 +54631,7 @@
         "$${C \\over {{C_1}}} = {{2 + K} \\over K}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1chtmjz/674fc0ac-895d-41e7-a042-4e03795bc04c/f036aff0-af90-11ec-b0b3-439ca85bb50d/file-1l1chtmk0.png)\n\nLet A be area of each plate and d is the distance between the plates.\n\nThe given capacitor is equivalent to two capacitors in parallel with capacitances\n\n$${C_1} = {{K{\\varepsilon _0}(A/3)} \\over d} = {{K{\\varepsilon _0}A} \\over {3d}}$$\n\n$${C_2} = {{{\\varepsilon _0}(2A/3)} \\over d} = {{2{\\varepsilon _0}A} \\over {3d}}$$\n\n$$\\therefore$$ $$C = {C_1} + {C_2}$$\n\n$$ = {{K{\\varepsilon _0}A} \\over {3d}} + {{2{\\varepsilon _0}A} \\over {3d}} = {{{\\varepsilon _0}A} \\over {3d}}(K + 2)$$\n\n$$\\therefore$$ $${C \\over {{C_1}}} = {{K + 2} \\over K}$$\n\nHence, option (d) is correct.\n\nLet V be potential difference between the plates. Then\n\n$${E_1} = {V \\over d}$$ and $${E_2} = {V \\over d}$$\n\n$$\\therefore$$ $${{{E_1}} \\over {{E_2}}} = 1$$\n\nHence, option (a) is correct and option (b) is incorrect.\n\n$${Q_1} = {C_1}V = {{K{\\varepsilon _0}A} \\over {3d}}V$$ and $${Q_2} = {C_2}V = {{2{\\varepsilon _0}A} \\over {3d}}V$$\n\n$$\\therefore$$ $${{{Q_1}} \\over {{Q_2}}} = {K \\over 2}$$\n\nHence, option (c) is incorrect.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_6a3a7e024490f38b5d53b0f1.png)\n\nLet A be area of each plate and d is the distance between the plates.\n\nThe given capacitor is equivalent to two capacitors in parallel with capacitances\n\n$${C_1} = {{K{\\varepsilon _0}(A/3)} \\over d} = {{K{\\varepsilon _0}A} \\over {3d}}$$\n\n$${C_2} = {{{\\varepsilon _0}(2A/3)} \\over d} = {{2{\\varepsilon _0}A} \\over {3d}}$$\n\n$$\\therefore$$ $$C = {C_1} + {C_2}$$\n\n$$ = {{K{\\varepsilon _0}A} \\over {3d}} + {{2{\\varepsilon _0}A} \\over {3d}} = {{{\\varepsilon _0}A} \\over {3d}}(K + 2)$$\n\n$$\\therefore$$ $${C \\over {{C_1}}} = {{K + 2} \\over K}$$\n\nHence, option (d) is correct.\n\nLet V be potential difference between the plates. Then\n\n$${E_1} = {V \\over d}$$ and $${E_2} = {V \\over d}$$\n\n$$\\therefore$$ $${{{E_1}} \\over {{E_2}}} = 1$$\n\nHence, option (a) is correct and option (b) is incorrect.\n\n$${Q_1} = {C_1}V = {{K{\\varepsilon _0}A} \\over {3d}}V$$ and $${Q_2} = {C_2}V = {{2{\\varepsilon _0}A} \\over {3d}}V$$\n\n$$\\therefore$$ $${{{Q_1}} \\over {{Q_2}}} = {K \\over 2}$$\n\nHence, option (c) is incorrect.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54850,7 +54850,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1chne5p/5a3c81e9-8d86-4715-81b8-73c2e6bda2ea/42df61d0-af90-11ec-b0b3-439ca85bb50d/file-1l1chne5q.png)\n\nSince A observes B as moving normal to it\n\n$${v_B}\\cos 30^\\circ = {v_A}$$\n\n$${v_B}{{\\sqrt 3 } \\over 2} = 100\\sqrt 3 $$\n\n$${v_B} = 200$$ m/s\n\nTherefore, $${t_0} = {{500} \\over {200\\sin 30^\\circ }} = 5$$ s",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_36719111de0b924861f9dfae.png)\n\nSince A observes B as moving normal to it\n\n$${v_B}\\cos 30^\\circ = {v_A}$$\n\n$${v_B}{{\\sqrt 3 } \\over 2} = 100\\sqrt 3 $$\n\n$${v_B} = 200$$ m/s\n\nTherefore, $${t_0} = {{500} \\over {200\\sin 30^\\circ }} = 5$$ s",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -54874,7 +54874,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1chq1c6/b4ca0b0f-e63c-4ebe-90bc-90930a9fb4f2/8c658e60-af90-11ec-b0b3-439ca85bb50d/file-1l1chq1c7.png)\n\nConsider the motion of two balls with respect to rocket.\n\nDistance travelled by ball A from left end of the chamber is\n\n$$ = {{{u^2}} \\over {2a}} = {{{{(0.3)}^2}} \\over {2 \\times 2}} = {{0.09} \\over 4} \\approx 0.02$$ m\n\nSo, collision of two balls will take place very near to left end of the chamber.\n\nFor ball B\n\n$$S = ut{1 \\over 2}a{t^2}$$\n\n$$ - 4 = - 0.2 \\times t - {1 \\over 2} \\times 2 \\times {t^2}$$\n\n$${t^2} + 0.2t - 4 = 0$$\n\n$$t = {{ - 0.2 \\pm \\sqrt {{{(0.2)}^2} - 4(1)( - 4)} } \\over 2} = {{ - 0.2 \\pm \\sqrt {0.04 + 16} } \\over 2}$$\n\nt = 1.9 s, $$-$$2.1 s\n\nSince t can't be negative\n\n$$\\therefore$$ t = 1.9 s\n\nNearest integer is 2 s.\n\nAlso, from\n\n$$S = ut + {1 \\over 2}a{t^2}$$\n\n$${S_A} = 0.3t + {1 \\over 2}( - 2){t^2} = 0.3t - {t^2}$$\n\n$${S_B} = 0.2t + {1 \\over 2}(2){t^2} = 0.2t + {t^2}$$\n\n$$\\because$$ $${S_A} + {S_B} = 4$$\n\n$$\\Rightarrow$$ 0.5 t = 4 or t = 8 s\n\nOfficial accepted answers: 2 or 8.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_57142c803fa729786dd757b1.png)\n\nConsider the motion of two balls with respect to rocket.\n\nDistance travelled by ball A from left end of the chamber is\n\n$$ = {{{u^2}} \\over {2a}} = {{{{(0.3)}^2}} \\over {2 \\times 2}} = {{0.09} \\over 4} \\approx 0.02$$ m\n\nSo, collision of two balls will take place very near to left end of the chamber.\n\nFor ball B\n\n$$S = ut{1 \\over 2}a{t^2}$$\n\n$$ - 4 = - 0.2 \\times t - {1 \\over 2} \\times 2 \\times {t^2}$$\n\n$${t^2} + 0.2t - 4 = 0$$\n\n$$t = {{ - 0.2 \\pm \\sqrt {{{(0.2)}^2} - 4(1)( - 4)} } \\over 2} = {{ - 0.2 \\pm \\sqrt {0.04 + 16} } \\over 2}$$\n\nt = 1.9 s, $$-$$2.1 s\n\nSince t can't be negative\n\n$$\\therefore$$ t = 1.9 s\n\nNearest integer is 2 s.\n\nAlso, from\n\n$$S = ut + {1 \\over 2}a{t^2}$$\n\n$${S_A} = 0.3t + {1 \\over 2}( - 2){t^2} = 0.3t - {t^2}$$\n\n$${S_B} = 0.2t + {1 \\over 2}(2){t^2} = 0.2t + {t^2}$$\n\n$$\\because$$ $${S_A} + {S_B} = 4$$\n\n$$\\Rightarrow$$ 0.5 t = 4 or t = 8 s\n\nOfficial accepted answers: 2 or 8.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55136,7 +55136,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 1 Offline",
-      "questionText": "The reactivity of compound Z with different halogens under appropriate conditions is given below\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1anz6zy/70f61afc-1874-4524-8e87-28bf8a750c02/7086edd0-ae8f-11ec-8c7e-1b4a74698496/file-1l1anz6zz.png)\n\nThe observed pattern of electrophilic substitution can be explained by",
+      "questionText": "The reactivity of compound Z with different halogens under appropriate conditions is given below\n\n![fig](/question-assets/jee-advanced-pyq/img_7beae945c0ce9ecfc6114ad4.png)\n\nThe observed pattern of electrophilic substitution can be explained by",
       "questionType": "multi_correct",
       "options": [
         "the steric effect on the halogen",
@@ -55145,7 +55145,7 @@
         "the electronic effect of the tert-butyl group"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Steric effect of halogens are as follows Cl$_{2}$ < Br$_{2}$ < I$_{2}$\n\nElectronic effect of phenolic group directs the approaching electrophile towards ortho and para positions. Tertiary butyl group has large size so it causes steric effect around aromatic nucleus. On the basis of above factors the products of the given reactions are as follows\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ao3gox/ce548717-dad3-4e52-8b09-5b33fef71b47/e740e930-ae8f-11ec-8c7e-1b4a74698496/file-1l1ao3goz.png)\n\nHence, orientation in electrophilic substitution reaction is decided by\n\n(a) The steric effect of the halogen\n\n(b) The steric effect of the tert-butyl group\n\n(c) The electronic effect of the phenolic group\n\nSo, (a), (b) and (c) are correct choices.",
+      "explanation": "Steric effect of halogens are as follows Cl$_{2}$ < Br$_{2}$ < I$_{2}$\n\nElectronic effect of phenolic group directs the approaching electrophile towards ortho and para positions. Tertiary butyl group has large size so it causes steric effect around aromatic nucleus. On the basis of above factors the products of the given reactions are as follows\n\n![fig](/question-assets/jee-advanced-pyq/img_da99aba4622ab3b7f3b83776.png)\n\nHence, orientation in electrophilic substitution reaction is decided by\n\n(a) The steric effect of the halogen\n\n(b) The steric effect of the tert-butyl group\n\n(c) The electronic effect of the phenolic group\n\nSo, (a), (b) and (c) are correct choices.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55172,7 +55172,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Molecular weight of the ketone is 100. So, molecular formula = C$_{6}$H$_{12}$O.\nThe possible number of ketones with molecular formula C$_{6}$H$_{12}$O is six. Out of these, the total number of ketones that give a racemic product(s) on reaction with NaBH$_{4}$ is 5. The structure with chiral carbon will not give racemic product on reduction.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1axn5w5/a1e04f09-4cca-4084-acd0-f7bd2272d408/3d415c50-aeb5-11ec-a750-090dba8947a4/file-1l1axn5w6.png)",
+      "explanation": "Molecular weight of the ketone is 100. So, molecular formula = C$_{6}$H$_{12}$O.\nThe possible number of ketones with molecular formula C$_{6}$H$_{12}$O is six. Out of these, the total number of ketones that give a racemic product(s) on reaction with NaBH$_{4}$ is 5. The structure with chiral carbon will not give racemic product on reduction.\n\n![fig](/question-assets/jee-advanced-pyq/img_26d0f26f38310743483c0bcf.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -55192,11 +55192,11 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 1 Offline",
-      "questionText": "The total number(s) of stable conformers with non-zero dipole moment for the following compound is(are)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1aya05y/d59f5536-b07c-4812-b835-0eb1ebbbb727/b870ef60-aeb7-11ec-9d01-8f770d3c908f/file-1l1aya05z.png)",
+      "questionText": "The total number(s) of stable conformers with non-zero dipole moment for the following compound is(are)\n\n![fig](/question-assets/jee-advanced-pyq/img_ef96938773ca95fe1515fce9.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The conformations of the given compound are as follows\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ayfrvg/c31283e9-9c0e-4ef5-90d4-98940d83f3ca/58e411c0-aeb8-11ec-9d01-8f770d3c908f/file-1l1ayfrvh.png)\n\nThese three have non-zero dipole moment due to non-cancellation of all dipole moment created by C$$-$$Cl and C$$-$$Br bond.",
+      "explanation": "The conformations of the given compound are as follows\n\n![fig](/question-assets/jee-advanced-pyq/img_4a122dda6d252acaa6d7688a.png)\n\nThese three have non-zero dipole moment due to non-cancellation of all dipole moment created by C$$-$$Cl and C$$-$$Br bond.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55225,7 +55225,7 @@
         "iso-butyl alcohol and 2-methylpropan-1-ol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1az69h7/e30aaa23-003a-4bce-882c-65404bdc59dd/398704b0-aebb-11ec-9d01-8f770d3c908f/file-1l1az69h8.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_ab1208f0ba4c1434fb7c611e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55248,11 +55248,11 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 1 Offline",
-      "questionText": "The total number of distinct naturally occurring amino acids obtained by complete acidic hydrolysis of the peptide shown below is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ax4soe/d5d96142-fa8d-4a51-b4a2-3ea6134a0e91/3e7b74e0-aeb3-11ec-a750-090dba8947a4/file-1l1ax4sof.png)",
+      "questionText": "The total number of distinct naturally occurring amino acids obtained by complete acidic hydrolysis of the peptide shown below is\n\n![fig](/question-assets/jee-advanced-pyq/img_105b07e1a397de624eb53f9f.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Chemical reaction and product formed after hydrolysis of given peptide can be represented as\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ax8ced/ec37917b-6214-44fe-812e-caa781f3402d/a1250660-aeb3-11ec-a750-090dba8947a4/file-1l1ax8cee.png)\n\n(A) is glycine which is only naturally occurring amino acid. While (B), (C) and (D) are not the naturally occurring amino acids. Hence, correct integer is (1).",
+      "explanation": "Chemical reaction and product formed after hydrolysis of given peptide can be represented as\n\n![fig](/question-assets/jee-advanced-pyq/img_21d46b2ba961283b63d58b15.png)\n\n(A) is glycine which is only naturally occurring amino acid. While (B), (C) and (D) are not the naturally occurring amino acids. Hence, correct integer is (1).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55281,7 +55281,7 @@
         "dimerisation of acetic acid in benzene"
       ],
       "correctOptionIndex": 0,
-      "explanation": "(a) Ice floats in water due to the low density of ice as compare to water which is due to open cage like structure (formed by intermolecular H-bonding).\n\n(b) Basic strength of RNH$_{2}$ > R$_{3}$N. It is also explained by hydrogen bonding.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ayw6ai/e96cbdef-0c28-463b-a103-0aac254aeb5d/20f993a0-aeba-11ec-9d01-8f770d3c908f/file-1l1ayw6aj.png)\n\n(c)\n![fig](https://app-content.cdn.examgoal.net/image/1l1ayyo2b/399c0d0e-4034-43ce-ac41-f2a4265e9e59/66526a30-aeba-11ec-9d01-8f770d3c908f/file-1l1ayyo2c.png)\n\n(d) Dimerisation of acetic acid in benzene is due to intermolecular hydrogen bonding.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1ayzmow/cedb04c6-264f-408d-ae7a-1c4aa28428bd/81121a00-aeba-11ec-9d01-8f770d3c908f/file-1l1ayzmox.png)",
+      "explanation": "(a) Ice floats in water due to the low density of ice as compare to water which is due to open cage like structure (formed by intermolecular H-bonding).\n\n(b) Basic strength of RNH$_{2}$ > R$_{3}$N. It is also explained by hydrogen bonding.\n\n![fig](/question-assets/jee-advanced-pyq/img_2895c70b068b5772e472cf07.png)\n\n(c)\n![fig](/question-assets/jee-advanced-pyq/img_db506986de4b55e1c11dfa60.png)\n\n(d) Dimerisation of acetic acid in benzene is due to intermolecular hydrogen bonding.\n\n![fig](/question-assets/jee-advanced-pyq/img_8a9dcd2a4be8e11321885168.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55329,16 +55329,16 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 1 Offline",
-      "questionText": "In the reaction shown below, the major product(s) formed is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1aogsyn/9f632c9a-d370-472d-8d27-4e2939cb686b/5a3fe2f0-ae91-11ec-8c7e-1b4a74698496/file-1l1aogsyo.png)",
+      "questionText": "In the reaction shown below, the major product(s) formed is/are\n\n![fig](/question-assets/jee-advanced-pyq/img_43e2d4e76977efcd06e2be75.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1avsue3/da5bf727-7cd7-43d0-8dcf-e6fd22afc152/08f79ab0-aeae-11ec-b33f-bb21af84cf55/file-1l1avsue4.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1avv636/b153e765-cb7f-4334-9469-1831fcac10ab/499f1e30-aeae-11ec-b33f-bb21af84cf55/file-1l1avv637.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1avwmgv/031f8be8-b59d-44b9-805d-f3b38efa4109/72158c00-aeae-11ec-b33f-bb21af84cf55/file-1l1avwmgw.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l1avxcwv/73f21066-7e70-4630-9a4c-6106735c1376/8682e2f0-aeae-11ec-b33f-bb21af84cf55/file-1l1avxcww.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_940a4ed4c675b4849c4be05c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_3c37f2a4356123769c351a35.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_28ec4af020baab9ed9183200.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_18b800f767119f0b4d7def45.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Regioselectivity means which group will react selectively in the presence of two or more than two functional groups. Here, among two functional group $$-$$NH$_{2}$ and $$-$$CONH$_{2}$, NH$_{2}$ is more nucleophilic hence, NH$_{2}$ group will undergo reaction faster than CONH$_{2}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1aw1h0l/d1c53519-b2bc-418f-bf1c-0fcd70cce455/f8eae950-aeae-11ec-b33f-bb21af84cf55/file-1l1aw1h0m.png)\n\nHence, correct choice is (a).",
+      "explanation": "Regioselectivity means which group will react selectively in the presence of two or more than two functional groups. Here, among two functional group $$-$$NH$_{2}$ and $$-$$CONH$_{2}$, NH$_{2}$ is more nucleophilic hence, NH$_{2}$ group will undergo reaction faster than CONH$_{2}$.\n\n![fig](/question-assets/jee-advanced-pyq/img_c03363b21974944bc7868bea.png)\n\nHence, correct choice is (a).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55397,7 +55397,7 @@
         "O$_{2}$ and 2-ethylanthraquinol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Reaction of alkali metals with ammonia depends upon the physical state of ammonia whether it is in gaseous state or liquid state. If ammonia is considered as a gas then reaction will be\n\n(a) $$Na + \\mathop {N{H_3}}\\limits_{(Excess)} \\to NaN{H_2} + {1 \\over 2}{H_2}$$\n\n(NaNH$_{2}$ + 1/2H$_{2}$ are diamagnetic) If ammonia is considered as a liquid then reaction will be\n\n$$M + (x + y)N{H_3} \\to {[M{(N{H_3})_x}]^ + } + {[e{(N{H_3})_y}]^ - }$$\n\n$$\\bullet$$ ammoniated electron\n\n$$\\bullet$$ blue colour\n\n$$\\bullet$$ paramagnetic\n\n$$\\bullet$$ very strong reducing agent\n\n(b) $$K + \\mathop {{O_2}}\\limits_{(Excess)} \\to \\mathop {K{O_2}({K^ + },O_2^ - )}\\limits_{Potassium\\,\\sup eroxide\\,Paramagnetic} $$\n\n(c) $$3Cu + 8HN{O_3} \\to \\mathop {3Cu{{(N{O_3})}_2}}\\limits_{Paramagnetic} + \\mathop {2NO}\\limits_{Paramagnetic} + 4{H_2}O$$\n\n(d)\n![fig](https://app-content.cdn.examgoal.net/image/1l1ayod2g/e10947ea-2934-4ea4-be45-2a6f0a9ae86a/47bca190-aeb9-11ec-9d01-8f770d3c908f/file-1l1ayod2h.png)\n\nHence, option (a), (b) and (c) are correct choices.",
+      "explanation": "Reaction of alkali metals with ammonia depends upon the physical state of ammonia whether it is in gaseous state or liquid state. If ammonia is considered as a gas then reaction will be\n\n(a) $$Na + \\mathop {N{H_3}}\\limits_{(Excess)} \\to NaN{H_2} + {1 \\over 2}{H_2}$$\n\n(NaNH$_{2}$ + 1/2H$_{2}$ are diamagnetic) If ammonia is considered as a liquid then reaction will be\n\n$$M + (x + y)N{H_3} \\to {[M{(N{H_3})_x}]^ + } + {[e{(N{H_3})_y}]^ - }$$\n\n$$\\bullet$$ ammoniated electron\n\n$$\\bullet$$ blue colour\n\n$$\\bullet$$ paramagnetic\n\n$$\\bullet$$ very strong reducing agent\n\n(b) $$K + \\mathop {{O_2}}\\limits_{(Excess)} \\to \\mathop {K{O_2}({K^ + },O_2^ - )}\\limits_{Potassium\\,\\sup eroxide\\,Paramagnetic} $$\n\n(c) $$3Cu + 8HN{O_3} \\to \\mathop {3Cu{{(N{O_3})}_2}}\\limits_{Paramagnetic} + \\mathop {2NO}\\limits_{Paramagnetic} + 4{H_2}O$$\n\n(d)\n![fig](/question-assets/jee-advanced-pyq/img_04687b65f616a65b3feee892.png)\n\nHence, option (a), (b) and (c) are correct choices.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55475,7 +55475,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 1 Offline",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/image/1l1awkhhr/4b17f2a6-d603-4285-837b-b69cdac06d85/09a8e1f0-aeb1-11ec-b33f-bb21af84cf55/file-1l1awkhhs.png)\n\nAn ideal gas in thermally insulated vessel at internal pressure = p$_{1}$, volume = V$_{1}$ and absolute temperature = T$_{1}$ expands irreversibly against zero external pressure, as shown in the diagram.\n\nThe final internal pressure, volume and absolute temperature of the gas are p$_{2}$, V$_{2}$ and T$_{2}$, respectively. For this expansion",
+      "questionText": "![fig](/question-assets/jee-advanced-pyq/img_4e6baf2cb3b237458c31be88.png)\n\nAn ideal gas in thermally insulated vessel at internal pressure = p$_{1}$, volume = V$_{1}$ and absolute temperature = T$_{1}$ expands irreversibly against zero external pressure, as shown in the diagram.\n\nThe final internal pressure, volume and absolute temperature of the gas are p$_{2}$, V$_{2}$ and T$_{2}$, respectively. For this expansion",
       "questionType": "multi_correct",
       "options": [
         "q = 0",
@@ -55571,7 +55571,7 @@
         "H$_{2}$O is one of the products"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Oxidation half-reaction,\n\n$$2{I^ - } \\to {I_2} + 2{e^ - }$$ .... (i)\n\nHere, I$$-$$ is converted into I$_{2}$. Oxidation number of I is increasing from $$-$$1 to 0 hence, this is a type of oxidation reaction.\n\nReduction half-reaction\n\n$$6{H^ + } + ClO_3^ - + 6{e^ - } \\to C{l^ - } + 3{H_2}O$$ ..... (ii)\n\nHere, H$_{2}$O releases as a product. Hence, option (d) is correct.\n\nMultiplying equation (i) by 3 and adding in equation (ii)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1awcl0n/d8bf7f8c-6434-4eb6-ba0f-51d77c925d1a/2de8c770-aeb0-11ec-b33f-bb21af84cf55/file-1l1awcl0o.png)\n\nStoichiometric coefficient of $$HSO_4^ - $$ is 6.\n\nHence, option (a), (b) and (d) are correct.",
+      "explanation": "Oxidation half-reaction,\n\n$$2{I^ - } \\to {I_2} + 2{e^ - }$$ .... (i)\n\nHere, I$$-$$ is converted into I$_{2}$. Oxidation number of I is increasing from $$-$$1 to 0 hence, this is a type of oxidation reaction.\n\nReduction half-reaction\n\n$$6{H^ + } + ClO_3^ - + 6{e^ - } \\to C{l^ - } + 3{H_2}O$$ ..... (ii)\n\nHere, H$_{2}$O releases as a product. Hence, option (d) is correct.\n\nMultiplying equation (i) by 3 and adding in equation (ii)\n\n![fig](/question-assets/jee-advanced-pyq/img_06e88f475dad47ff37412f8a.png)\n\nStoichiometric coefficient of $$HSO_4^ - $$ is 6.\n\nHence, option (a), (b) and (d) are correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55926,7 +55926,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Concept :\n\nThe number of solutions of equations involving trigonometric functions and algebraic functions are found using graphs of the curves.\n\nWe know, $${\\cos ^{ - 1}}(\\cos x) = \\left\\{ \\matrix{\n x,\\,if\\,x \\in [0,\\pi ] \\hfill \\cr\n 2\\pi - x,\\,if\\,x \\in [\\pi ,2\\pi ] \\hfill \\cr\n - 2\\pi + x,\\,if\\,x \\in [2\\pi ,3\\pi ] \\hfill \\cr\n 4\\pi - x,\\,if\\,x \\in [3\\pi ,4\\pi ] \\hfill \\cr} \\right.$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1azmrpz/8b2b27fd-3c5d-4c90-b357-b423ef42ad56/04910e70-aebd-11ec-9d01-8f770d3c908f/file-1l1azmrq0.png)\n\n$$y = {{10 - x} \\over {10}} = 1 - {x \\over {10}}$$\n\nFrom above figure, it is clear that $$y = {{10 - x} \\over {10}}$$ and $$y = {\\cos ^{ - 1}}(\\cos x)$$ intersect at three distinct points, so number of solutions is 3.",
+      "explanation": "Concept :\n\nThe number of solutions of equations involving trigonometric functions and algebraic functions are found using graphs of the curves.\n\nWe know, $${\\cos ^{ - 1}}(\\cos x) = \\left\\{ \\matrix{\n x,\\,if\\,x \\in [0,\\pi ] \\hfill \\cr\n 2\\pi - x,\\,if\\,x \\in [\\pi ,2\\pi ] \\hfill \\cr\n - 2\\pi + x,\\,if\\,x \\in [2\\pi ,3\\pi ] \\hfill \\cr\n 4\\pi - x,\\,if\\,x \\in [3\\pi ,4\\pi ] \\hfill \\cr} \\right.$$\n\n![fig](/question-assets/jee-advanced-pyq/img_6c8f5b28b2cc7e6641ce50f6.png)\n\n$$y = {{10 - x} \\over {10}} = 1 - {x \\over {10}}$$\n\nFrom above figure, it is clear that $$y = {{10 - x} \\over {10}}$$ and $$y = {\\cos ^{ - 1}}(\\cos x)$$ intersect at three distinct points, so number of solutions is 3.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55974,7 +55974,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Concept :\n\nThe points at which the curve taken a sharp turn, are the points of non-differentiability.\n\nCurve of f(x) and g(x) are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1b05vsc/50f28c1f-e4bd-4fa2-96f5-2f036cf53e5f/1814b6c0-aebf-11ec-9d01-8f770d3c908f/file-1l1b05vsd.png)\n\nh(x) is not differentiable at x = $$\\pm$$1 and 0.\n\nAs h(x) take sharp turns at x = $$\\pm$$ 1 and 0.\n\nHence, number of points of non-differentiability of h(x) is 3.",
+      "explanation": "Concept :\n\nThe points at which the curve taken a sharp turn, are the points of non-differentiability.\n\nCurve of f(x) and g(x) are\n\n![fig](/question-assets/jee-advanced-pyq/img_079fb9e76098518dc039c271.png)\n\nh(x) is not differentiable at x = $$\\pm$$1 and 0.\n\nAs h(x) take sharp turns at x = $$\\pm$$ 1 and 0.\n\nHence, number of points of non-differentiability of h(x) is 3.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -56329,7 +56329,7 @@
         "$${E_3} > {E_2} > {E_1}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Electric field due to uniformly charged dielectric solid sphere of radius R at a point P is given by\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1cgckn4/4b5adf40-9857-4b7b-8ffb-829bec6b4811/2cd9d0f0-af8b-11ec-b0b3-439ca85bb50d/file-1l1cgckn5.png)\n\n$$E = \\left\\{ {\\matrix{\n {k\\,.\\,{Q \\over {{R^3}}}\\,.\\,r,} & {r \\le R} \\cr\n {k\\,.\\,{Q \\over {{r^2}}},} & {r > R} \\cr\n\n } } \\right.$$\n\nIn first two cases, P is outside the sphere. Therefore,\n\n$${E_1} = {1 \\over {4\\pi {E_0}}}.\\,{Q \\over {{R^2}}}$$ ..... (1)\n\n$${E_2} = {1 \\over {4\\pi {E_0}}}.\\,{{2Q} \\over {{R^2}}}$$ .... (2)\n\nIn Sphere 3, point P located is inside. Therefore,\n\n$${E_3} = \\left( {{\\rho \\over {3{E_0}}}} \\right)r$$\n\n$$\\rho = {{4Q} \\over {(4/3)\\pi {{(2R)}^3}}}$$\n\n$$ = {{12Q} \\over {4\\pi \\,.\\,8{R^3}}} = {{3Q} \\over {8\\pi }}$$\n\n$${E_3} = \\left( {{{3Q} \\over {\\pi {R^3}}}} \\right)R$$\n\n$${E_3} = {1 \\over {4\\pi {E_0}}}\\,.\\,{Q \\over {2{R^2}}}$$ ..... (3)\n\n$${E_2} > {E_1} > {E_3}$$",
+      "explanation": "Electric field due to uniformly charged dielectric solid sphere of radius R at a point P is given by\n\n![fig](/question-assets/jee-advanced-pyq/img_d068cec80d04bbf3b46c9ec2.png)\n\n$$E = \\left\\{ {\\matrix{\n {k\\,.\\,{Q \\over {{R^3}}}\\,.\\,r,} & {r \\le R} \\cr\n {k\\,.\\,{Q \\over {{r^2}}},} & {r > R} \\cr\n\n } } \\right.$$\n\nIn first two cases, P is outside the sphere. Therefore,\n\n$${E_1} = {1 \\over {4\\pi {E_0}}}.\\,{Q \\over {{R^2}}}$$ ..... (1)\n\n$${E_2} = {1 \\over {4\\pi {E_0}}}.\\,{{2Q} \\over {{R^2}}}$$ .... (2)\n\nIn Sphere 3, point P located is inside. Therefore,\n\n$${E_3} = \\left( {{\\rho \\over {3{E_0}}}} \\right)r$$\n\n$$\\rho = {{4Q} \\over {(4/3)\\pi {{(2R)}^3}}}$$\n\n$$ = {{12Q} \\over {4\\pi \\,.\\,8{R^3}}} = {{3Q} \\over {8\\pi }}$$\n\n$${E_3} = \\left( {{{3Q} \\over {\\pi {R^3}}}} \\right)R$$\n\n$${E_3} = {1 \\over {4\\pi {E_0}}}\\,.\\,{Q \\over {2{R^2}}}$$ ..... (3)\n\n$${E_2} > {E_1} > {E_3}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56437,7 +56437,7 @@
         "150 N"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given R$_{e}$ = 10R = 6 $$\\times$$ 10$^{6}$ m and g$_{e}$ = 10 m/s$^{2}$. Consider a wire element of length dr placed at a distance r from the centre O.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1cgfe2s/69700d3d-169a-4faa-afa0-8bb13966594b/7b352c40-af8b-11ec-b0b3-439ca85bb50d/file-1l1cgfe2t.png)\n\nLet $$\\rho$$ be the common mass density of the planet and the earth and m be the mass of the planet inside the sphere of radius r i.e., $$m = {4 \\over 3}\\pi {r^3}\\rho $$. The gravitational force on the wire element by the planet is equal to the force by a point mass of magnitude m placed at the centre O. Thus, force on the wire element is\n\n$$dF = {{Gm\\lambda dr} \\over {{r^2}}} = {4 \\over 3}G\\pi \\rho \\lambda rdr$$.\n\nIntegrate dF from $$r = {4 \\over 5}R$$ to r = R to get\n\n$$F = {4 \\over 3}G\\pi \\rho \\lambda \\int_{{4 \\over 5}R}^R {r\\,dr = {4 \\over 3}G\\pi \\rho \\lambda \\left( {{{9{R^2}} \\over {50}}} \\right)} $$\n\n$$ = {{{4 \\over 3}\\pi \\rho R_e^3G} \\over {R_e^2}}\\left( {{{9\\lambda {R_e}} \\over {5000}}} \\right)$$\n\n$$ = {g_e}{{9\\lambda {R_e}} \\over {5000}} = {{(10)(9)({{10}^{ - 3}})(6 \\times {{10}^6})} \\over {5000}} = 108$$ N.",
+      "explanation": "Given R$_{e}$ = 10R = 6 $$\\times$$ 10$^{6}$ m and g$_{e}$ = 10 m/s$^{2}$. Consider a wire element of length dr placed at a distance r from the centre O.\n\n![fig](/question-assets/jee-advanced-pyq/img_c6d38127c958e7a56db7eacc.png)\n\nLet $$\\rho$$ be the common mass density of the planet and the earth and m be the mass of the planet inside the sphere of radius r i.e., $$m = {4 \\over 3}\\pi {r^3}\\rho $$. The gravitational force on the wire element by the planet is equal to the force by a point mass of magnitude m placed at the centre O. Thus, force on the wire element is\n\n$$dF = {{Gm\\lambda dr} \\over {{r^2}}} = {4 \\over 3}G\\pi \\rho \\lambda rdr$$.\n\nIntegrate dF from $$r = {4 \\over 5}R$$ to r = R to get\n\n$$F = {4 \\over 3}G\\pi \\rho \\lambda \\int_{{4 \\over 5}R}^R {r\\,dr = {4 \\over 3}G\\pi \\rho \\lambda \\left( {{{9{R^2}} \\over {50}}} \\right)} $$\n\n$$ = {{{4 \\over 3}\\pi \\rho R_e^3G} \\over {R_e^2}}\\left( {{{9\\lambda {R_e}} \\over {5000}}} \\right)$$\n\n$$ = {g_e}{{9\\lambda {R_e}} \\over {5000}} = {{(10)(9)({{10}^{ - 3}})(6 \\times {{10}^6})} \\over {5000}} = 108$$ N.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56653,7 +56653,7 @@
         "P - 2, Q - 3, R - 1, S - 1"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The velocity of the efflux depends on the hydrostatic pressure difference and its given by\n\n$$v = \\sqrt {2{g_{eff}}H} $$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1cghhyk/6e00af5c-0d75-4a3a-985f-b0c6af4605a5/b5d346c0-af8b-11ec-b0b3-439ca85bb50d/file-1l1cghhyl.png)\n\nAfter comin gout the jar, water follows the projectile motion. Time taken in traversing a vertical distance h is\n\n$$t = \\sqrt {2h/{g_{eff}}} $$.\n\nThe horizontal distance covered in this time is\n\n$$d = vt = \\sqrt {2{g_{eff}}H} \\sqrt {2h/{g_{eff}}} = 2\\sqrt {Hh} $$,\n\nwhich is independent of g$_{\\text{eff}}$. In the case of free fall, hydrostatic pressure difference is zero (g$_{\\text{eff}}$ = 0) and hence the water does not come out.",
+      "explanation": "The velocity of the efflux depends on the hydrostatic pressure difference and its given by\n\n$$v = \\sqrt {2{g_{eff}}H} $$.\n\n![fig](/question-assets/jee-advanced-pyq/img_0993f7ee3c5d7c1f8e5d61ae.png)\n\nAfter comin gout the jar, water follows the projectile motion. Time taken in traversing a vertical distance h is\n\n$$t = \\sqrt {2h/{g_{eff}}} $$.\n\nThe horizontal distance covered in this time is\n\n$$d = vt = \\sqrt {2{g_{eff}}H} \\sqrt {2h/{g_{eff}}} = 2\\sqrt {Hh} $$,\n\nwhich is independent of g$_{\\text{eff}}$. In the case of free fall, hydrostatic pressure difference is zero (g$_{\\text{eff}}$ = 0) and hence the water does not come out.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56815,7 +56815,7 @@
         "no structural change is made to X."
       ],
       "correctOptionIndex": 2,
-      "explanation": "The acidic hydrolysis is fastest when two phenyl groups are replaced by two para-methoxyphenyl groups.\n\nThis is because $$-$$OCH$_{3}$ is an electron donating group which increases the stability of the carbocation.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l181gp3z/9ec78ddc-cf08-4692-8b27-8c581214b05d/d4013af0-ad1d-11ec-9281-4dfe83126473/file-1l181gp40.png)",
+      "explanation": "The acidic hydrolysis is fastest when two phenyl groups are replaced by two para-methoxyphenyl groups.\n\nThis is because $$-$$OCH$_{3}$ is an electron donating group which increases the stability of the carbocation.\n\n![fig](/question-assets/jee-advanced-pyq/img_61f1bde2cb5d8d089205ae9a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56833,16 +56833,16 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "The major product in the following reaction is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l187l0cd/480d7ab5-569a-48c3-ba08-8757a7ba7944/c2b163c0-ad35-11ec-87e6-9f5904790b2a/file-1l187l0ce.png)",
+      "questionText": "The major product in the following reaction is\n\n![fig](/question-assets/jee-advanced-pyq/img_2d9e9b0d7f2dc0ac334519b6.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l187ljno/1f2c4ec6-35eb-4d81-a346-32dec85eca97/d19cf840-ad35-11ec-87e6-9f5904790b2a/file-1l187ljnp.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l187m4f8/0b55ab51-4434-41fb-a0d1-55a9d5cc52b7/e1a76a40-ad35-11ec-87e6-9f5904790b2a/file-1l187m4f9.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l187mlxt/4d3c2a2c-6bd9-49da-88b8-f48bf1000763/ef2f7720-ad35-11ec-87e6-9f5904790b2a/file-1l187mlxu.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l187n5ue/b8e7a2ac-c600-4dfa-b888-c6b6e4e928bb/fe8f9f60-ad35-11ec-87e6-9f5904790b2a/file-1l187n5uf.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_5c693832c91a802f6be82e1b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_589ac19d28e9aaf5f7199da9.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2dd9b19f08dc59e492eb9811.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2e7d8634f700c4c8b40aae56.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The reaction is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l187rjj4/bba09652-ba10-4bb9-aa2b-9e267a86f987/785eca00-ad36-11ec-87e6-9f5904790b2a/file-1l187rjj5.png)",
+      "explanation": "The reaction is\n\n![fig](/question-assets/jee-advanced-pyq/img_755b08ab831eebab1b8c18de.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56860,7 +56860,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Different possible thermal decomposition pathways for peroxyesters are shown below. Match each pathway from List I with an appropriate structure from List II and select the correct answer using the code given below the lists.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l195jtzq/9221389b-50b4-406d-8f1c-2d9482e85f57/985e6c50-adba-11ec-bd35-a9ec30f721d1/file-1l195jtzr.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lyl6b9fq/04bd4d39-7a23-4ea1-845f-bfa71436e149/1e719260-41aa-11ef-9e4a-29b676b26404/file-jaoe38c1lyl6b9fs.png)",
+      "questionText": "Different possible thermal decomposition pathways for peroxyesters are shown below. Match each pathway from List I with an appropriate structure from List II and select the correct answer using the code given below the lists.\n\n![fig](/question-assets/jee-advanced-pyq/img_3609aa3e94937eddf7a39d41.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lyl6b9fq/04bd4d39-7a23-4ea1-845f-bfa71436e149/1e719260-41aa-11ef-9e4a-29b676b26404/file-jaoe38c1lyl6b9fs.png)",
       "questionType": "single_correct",
       "options": [
         "P-1, Q-3, R-4, S-2",
@@ -56869,7 +56869,7 @@
         "P-3, Q-2, R-1, S-4"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reactions are as follows:\n\nFrom pathway, (P) $$\\to$$ (1)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l195tasc/76808e8a-e455-485b-9f1a-a4eb62192964/9fa011c0-adbb-11ec-bd35-a9ec30f721d1/file-1l195tasd.png)\n\nFrom pathway, (Q) $$\\to$$ (3)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l196ciaq/8b798fb9-8453-4858-a233-d7047ee8e69a/b5cd2f30-adbd-11ec-bd35-a9ec30f721d1/file-1l196ciar.png)\n\nFrom pathway (R) $$\\to$$ (4)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l196e691/46f536e4-aa3e-4b18-9479-ff3513c4b2f8/e41cf550-adbd-11ec-bd35-a9ec30f721d1/file-1l196e692.png)\n\nFrom pathway, (S) $$\\to$$ (2)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l195vcw9/af9d29d4-ff03-4608-984e-231ee1b023c2/d8df5f90-adbb-11ec-bd35-a9ec30f721d1/file-1l195vcwa.png)",
+      "explanation": "The reactions are as follows:\n\nFrom pathway, (P) $$\\to$$ (1)\n\n![fig](/question-assets/jee-advanced-pyq/img_fef8f02093422a7d3009f27d.png)\n\nFrom pathway, (Q) $$\\to$$ (3)\n\n![fig](/question-assets/jee-advanced-pyq/img_1b890f3e2eb42fd850104b77.png)\n\nFrom pathway (R) $$\\to$$ (4)\n\n![fig](/question-assets/jee-advanced-pyq/img_47baa457dd0e335ac4a66b2e.png)\n\nFrom pathway, (S) $$\\to$$ (2)\n\n![fig](/question-assets/jee-advanced-pyq/img_7df5d9467d969394328ff021.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -56941,7 +56941,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Match the orbital overlap figures shown in List I with the description given in List II and select the correct answer using the code given below the lists.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l180ew0t/d6849537-4aab-4dd6-a3c2-b6196edf68e0/b898c4d0-ad19-11ec-9281-4dfe83126473/file-1l180ew0u.png)",
+      "questionText": "Match the orbital overlap figures shown in List I with the description given in List II and select the correct answer using the code given below the lists.\n\n![fig](/question-assets/jee-advanced-pyq/img_7c0cc595961588d87ea1806d.png)",
       "questionType": "single_correct",
       "options": [
         "P-2, Q-1, R-3, S-4",
@@ -56950,7 +56950,7 @@
         "P-4, Q-1, R-3, S-2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l180t6es/fa26b522-6dfb-4528-8862-d74aba981d54/45f30740-ad1b-11ec-9281-4dfe83126473/file-1l180t6et.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_8498ca50ea5d0112cd992037.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -56995,7 +56995,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "X and Y are two volatile liquids with molar weights of 10 g mol$$-$$1 and 40 g mol$$-$$1, respectively. Two cotton plugs, one soaked in X and the other soaked in Y, are simultaneously placed at the ends of a tube of length L = 24 cm, as shown in the figure. The tube is filled with an inert gas at 1 atmosphere pressure and a temperature of 300 K. Vapours of X and Y react to form a product which is first observed at a distance d cm from the plug soaked in X. Take X and Y to have equal molecular diameters and assume ideal behaviour for the inert gas and the two vapours.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l187uyfr/ad30a041-dc21-45ad-a434-f6cff8c81e22/d7500e70-ad36-11ec-87e6-9f5904790b2a/file-1l187uyfs.png)\n\nThe value of d in cm (shown in the figure), as estimated from Graham's law, is",
+      "questionText": "X and Y are two volatile liquids with molar weights of 10 g mol$$-$$1 and 40 g mol$$-$$1, respectively. Two cotton plugs, one soaked in X and the other soaked in Y, are simultaneously placed at the ends of a tube of length L = 24 cm, as shown in the figure. The tube is filled with an inert gas at 1 atmosphere pressure and a temperature of 300 K. Vapours of X and Y react to form a product which is first observed at a distance d cm from the plug soaked in X. Take X and Y to have equal molecular diameters and assume ideal behaviour for the inert gas and the two vapours.\n\n![fig](/question-assets/jee-advanced-pyq/img_5c7c17df59a0ea63868ee912.png)\n\nThe value of d in cm (shown in the figure), as estimated from Graham's law, is",
       "questionType": "single_correct",
       "options": [
         "8",
@@ -57022,7 +57022,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "X and Y are two volatile liquids with molar weights of 10 g mol$$-$$1 and 40 g mol$$-$$1, respectively. Two cotton plugs, one soaked in X and the other soaked in Y, are simultaneously placed at the ends of a tube of length L = 24 cm, as shown in the figure. The tube is filled with an inert gas at 1 atmosphere pressure and a temperature of 300 K. Vapours of X and Y react to form a product which is first observed at a distance d cm from the plug soaked in X. Take X and Y to have equal molecular diameters and assume ideal behaviour for the inert gas and the two vapours.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l187uyfr/ad30a041-dc21-45ad-a434-f6cff8c81e22/d7500e70-ad36-11ec-87e6-9f5904790b2a/file-1l187uyfs.png)\n\nThe experimental value of d is found to be smaller than the estimate obtained using Graham's law. This is due to",
+      "questionText": "X and Y are two volatile liquids with molar weights of 10 g mol$$-$$1 and 40 g mol$$-$$1, respectively. Two cotton plugs, one soaked in X and the other soaked in Y, are simultaneously placed at the ends of a tube of length L = 24 cm, as shown in the figure. The tube is filled with an inert gas at 1 atmosphere pressure and a temperature of 300 K. Vapours of X and Y react to form a product which is first observed at a distance d cm from the plug soaked in X. Take X and Y to have equal molecular diameters and assume ideal behaviour for the inert gas and the two vapours.\n\n![fig](/question-assets/jee-advanced-pyq/img_5c7c17df59a0ea63868ee912.png)\n\nThe experimental value of d is found to be smaller than the estimate obtained using Graham's law. This is due to",
       "questionType": "single_correct",
       "options": [
         "larger mean free path for X as compared to that of Y.",
@@ -57049,7 +57049,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Match the four starting materials (P, Q, R, S) given in List I with the corresponding reaction schemes (I, II, III, IV) provided in List II and select the correct answer using the code given below the lists.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l196mh1o/155a2b62-76c1-41ee-92b9-e4e06da6a98c/caecf0c0-adbe-11ec-bd35-a9ec30f721d1/file-1l196mh1p.png)",
+      "questionText": "Match the four starting materials (P, Q, R, S) given in List I with the corresponding reaction schemes (I, II, III, IV) provided in List II and select the correct answer using the code given below the lists.\n\n![fig](/question-assets/jee-advanced-pyq/img_855e5d7449ee262e5c70938e.png)",
       "questionType": "single_correct",
       "options": [
         "P-1, Q-4, R-2, S-3",
@@ -57058,7 +57058,7 @@
         "P-4, Q-1, R-3, S-2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reactions involved are as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l196vxca/99015d8f-5702-46d0-aee3-73f0a75dc0aa/d1cb8ea0-adbf-11ec-bd35-a9ec30f721d1/file-1l196vxcb.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1971mkn/b1f7b56b-958f-4bd5-859d-6a5a4499b7b5/70550970-adc0-11ec-bd35-a9ec30f721d1/file-1l1971mko.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l19786rw/83468c7b-002b-4f64-96c2-ce0fd767c2ff/26cac8c0-adc1-11ec-bd35-a9ec30f721d1/file-1l19786rx.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l196sybh/51ee1cb3-85b0-4b82-8d6b-15267bf0371e/7f1f9de0-adbf-11ec-bd35-a9ec30f721d1/file-1l196sybi.png)",
+      "explanation": "The reactions involved are as follows:\n\n![fig](/question-assets/jee-advanced-pyq/img_a1cf3f9fc95016e5afd1cd11.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_a89bd6e765c0fd9ebbfba9e9.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_5d28d39d146d8e887ca0cb78.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_50827077b93e4e39233960d2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57085,7 +57085,7 @@
         "P-1, Q-3, R-4, S-2"
       ],
       "correctOptionIndex": 1,
-      "explanation": "For [Cr(NH$_{3}$)$_{4}$Cl$_{2}$]Cl,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l198k2jr/8019ca22-b341-420c-9637-2162f155fd82/5a5dcf70-adc6-11ec-87cf-6f66ef86ef1e/file-1l198k2js.png)\n\nFor [Ti(H$_{2}$O)$_{5}$Cl](NO$_{3}$)$_{2}$,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l198xs02/401f2ac9-7ada-4d55-bd34-c5659579a087/d78c0e20-adc7-11ec-87cf-6f66ef86ef1e/file-1l198xs03.png)\n\nThe complex is paramagnetic due to presence of unpaired electron.\n\nSince the groups between the complex ion and ions outside can be exchanged, it shows ionisation isomerism.\n\nFor [Pt(en)(NH$_{3}$)Cl]NO$_{3}$,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l198z824/a2f81857-bff3-42fe-8ad2-4a668509e0c0/ffc28cc0-adc7-11ec-87cf-6f66ef86ef1e/file-1l198z825.png)\n\nThe complex is square planar and all electrons are paired. So it is diamagnetic. Since the groups between the complex ion and ions outside can be exchanged, it shows ionisation isomerism.\n\nFor [Co(NH$_{3}$)$_{4}$(NO$_{3}$)$_{2}$]NO$_{3}$, NH$_{3}$ is a strong ligand and causes pairing\n\n![fig](https://app-content.cdn.examgoal.net/image/1l19908l0/5e5a74c1-655b-44c2-a074-375a6e547119/1bf99a50-adc8-11ec-87cf-6f66ef86ef1e/file-1l19908l1.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1992ssd/357699a9-2073-4067-8bd7-2798ec4e85b9/633365e0-adc8-11ec-87cf-6f66ef86ef1e/file-1l1992sse.png)",
+      "explanation": "For [Cr(NH$_{3}$)$_{4}$Cl$_{2}$]Cl,\n\n![fig](/question-assets/jee-advanced-pyq/img_ee719402f44ed1baa92df0dd.png)\n\nFor [Ti(H$_{2}$O)$_{5}$Cl](NO$_{3}$)$_{2}$,\n\n![fig](/question-assets/jee-advanced-pyq/img_8adbf6d6c1a4394fa49f737a.png)\n\nThe complex is paramagnetic due to presence of unpaired electron.\n\nSince the groups between the complex ion and ions outside can be exchanged, it shows ionisation isomerism.\n\nFor [Pt(en)(NH$_{3}$)Cl]NO$_{3}$,\n\n![fig](/question-assets/jee-advanced-pyq/img_ea124682ef0b0d50b4f2e027.png)\n\nThe complex is square planar and all electrons are paired. So it is diamagnetic. Since the groups between the complex ion and ions outside can be exchanged, it shows ionisation isomerism.\n\nFor [Co(NH$_{3}$)$_{4}$(NO$_{3}$)$_{2}$]NO$_{3}$, NH$_{3}$ is a strong ligand and causes pairing\n\n![fig](/question-assets/jee-advanced-pyq/img_ad8eba4360c861a09ccbed2c.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_94e200de956094065370277e.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -57103,16 +57103,16 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Schemes 1 and 2 describe sequential transformation of alkynes M and N. Consider only the major products formed in each step for both the schemes.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l183b5g5/3c1409e1-637e-4de5-ad35-3ba19ce47b5c/0c076850-ad25-11ec-ab24-0fd9886f660b/file-1l183b5g6.png)\n\nThe product X is",
+      "questionText": "Schemes 1 and 2 describe sequential transformation of alkynes M and N. Consider only the major products formed in each step for both the schemes.\n\n![fig](/question-assets/jee-advanced-pyq/img_f455ba921c1ebfc6901431e9.png)\n\nThe product X is",
       "questionType": "single_correct",
       "options": [
         "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lyk7dlyj/b2274671-1375-43ba-93cd-6f0a92eac3b9/8036dca0-4121-11ef-8dc9-bdd8da6c5a87/file-jaoe38c1lyk7dlyk.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l183fje2/574e3b7c-716e-47b6-a2e4-081499966ea5/860914a0-ad25-11ec-ab24-0fd9886f660b/file-1l183fje3.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l183lahx/1470a3e6-27b2-46b7-ba98-f13633c67189/26058060-ad26-11ec-ab24-0fd9886f660b/file-1l183lahy.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l183mu43/cd094b0c-d386-41af-ba2e-1c0e211fa9ef/50fb9430-ad26-11ec-ab24-0fd9886f660b/file-1l183mu44.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_8f7cfbe07aebd2345bfb6b03.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_18e1f428fd1b8d233ea55ae7.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2d1e40940e178b0af9454428.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reactions involved are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l183ttkl/79c0fccb-8d0b-4993-9fcf-a71024b32c3c/133a7250-ad27-11ec-ab24-0fd9886f660b/file-1l183ttkm.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l183vfx3/342c972f-b05d-4a78-83f2-9e99502dabdb/404cd670-ad27-11ec-ab24-0fd9886f660b/file-1l183vfx4.png)",
+      "explanation": "The reactions involved are\n\n![fig](/question-assets/jee-advanced-pyq/img_f25cd28ea6d3f632afbf5bc5.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_aacb32a6ebf7eb53af3823ec.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57130,7 +57130,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Schemes 1 and 2 describe sequential transformation of alkynes M and N. Consider only the major products formed in each step for both the schemes.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l183b5g5/3c1409e1-637e-4de5-ad35-3ba19ce47b5c/0c076850-ad25-11ec-ab24-0fd9886f660b/file-1l183b5g6.png)\n\nThe correct statement with respect to product Y is",
+      "questionText": "Schemes 1 and 2 describe sequential transformation of alkynes M and N. Consider only the major products formed in each step for both the schemes.\n\n![fig](/question-assets/jee-advanced-pyq/img_f455ba921c1ebfc6901431e9.png)\n\nThe correct statement with respect to product Y is",
       "questionType": "single_correct",
       "options": [
         "It gives a positive Tollens test and is a functional isomer of X.",
@@ -57139,7 +57139,7 @@
         "It gives a positive iodoform test and is a geometrical isomer of X."
       ],
       "correctOptionIndex": 2,
-      "explanation": "The sequence of reactions for formation of Y are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1841etv/6dc7d350-c4a9-4f68-8ad5-6a5b285145de/e6503a30-ad27-11ec-ab24-0fd9886f660b/file-1l1841etw.png)\n\nAs it has a CH$_{3}$CO$$-$$group, it gives positive iodoform test and it is a functional isomer of X as only the functional groups are different.",
+      "explanation": "The sequence of reactions for formation of Y are\n\n![fig](/question-assets/jee-advanced-pyq/img_7b9c0d62ab662a59a2dd0c80.png)\n\nAs it has a CH$_{3}$CO$$-$$group, it gives positive iodoform test and it is a functional isomer of X as only the functional groups are different.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -57211,7 +57211,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Under ambient conditions, the total number of gases released as products in the final step of the reaction scheme shown below is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l182pd82/137fa332-48d9-4364-b6c0-e87b7de8a0a3/ae3bf120-ad22-11ec-ab24-0fd9886f660b/file-1l182pd83.png)",
+      "questionText": "Under ambient conditions, the total number of gases released as products in the final step of the reaction scheme shown below is\n\n![fig](/question-assets/jee-advanced-pyq/img_863b963ef741f8e5941d0f24.png)",
       "questionType": "single_correct",
       "options": [
         "0",
@@ -57220,7 +57220,7 @@
         "3"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction involved is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l182siul/4dcbf5f9-1b5f-42e3-a37e-1baf2778e033/060208e0-ad23-11ec-ab24-0fd9886f660b/file-1l182sium.png)",
+      "explanation": "The reaction involved is\n\n![fig](/question-assets/jee-advanced-pyq/img_a8db03593d31467ccb1b0c0e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57238,7 +57238,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "An aqueous solution of metal ion M1 reacts separately with reagents Q and R in excess to give tetrahedral and square planar complexes, respectively. An aqueous solution of another metal ion M2 always forms tetrahedral complexes with these reagents. Aqueous solution of M2 on reaction with reagent S gives white precipitate which dissolves in excess of S. The reactions are summarised in the scheme given below:\n\nSCHEME:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17zrlkq/5986d310-dff8-4adb-b5a6-446020d34041/30eaa5a0-ad17-11ec-abb2-4983f0354b7b/file-1l17zrlkr.png)\n\nM1, Q and R, respectively, are",
+      "questionText": "An aqueous solution of metal ion M1 reacts separately with reagents Q and R in excess to give tetrahedral and square planar complexes, respectively. An aqueous solution of another metal ion M2 always forms tetrahedral complexes with these reagents. Aqueous solution of M2 on reaction with reagent S gives white precipitate which dissolves in excess of S. The reactions are summarised in the scheme given below:\n\nSCHEME:\n\n![fig](/question-assets/jee-advanced-pyq/img_ca095e8ee8177a79a2732c44.png)\n\nM1, Q and R, respectively, are",
       "questionType": "single_correct",
       "options": [
         "Zn$^{2+}$, KCN and HCl",
@@ -57265,7 +57265,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "An aqueous solution of metal ion M1 reacts separately with reagents Q and R in excess to give tetrahedral and square planar complexes, respectively. An aqueous solution of another metal ion M2 always forms tetrahedral complexes with these reagents. Aqueous solution of M2 on reaction with reagent S gives white precipitate which dissolves in excess of S. The reactions are summarised in the scheme given below:\n\nSCHEME:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17zrlkq/5986d310-dff8-4adb-b5a6-446020d34041/30eaa5a0-ad17-11ec-abb2-4983f0354b7b/file-1l17zrlkr.png)\n\nReagent S is",
+      "questionText": "An aqueous solution of metal ion M1 reacts separately with reagents Q and R in excess to give tetrahedral and square planar complexes, respectively. An aqueous solution of another metal ion M2 always forms tetrahedral complexes with these reagents. Aqueous solution of M2 on reaction with reagent S gives white precipitate which dissolves in excess of S. The reactions are summarised in the scheme given below:\n\nSCHEME:\n\n![fig](/question-assets/jee-advanced-pyq/img_ca095e8ee8177a79a2732c44.png)\n\nReagent S is",
       "questionType": "single_correct",
       "options": [
         "K$_{4}$[Fe(CN)$_{6}$]",
@@ -57535,7 +57535,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Let f$_{1}$ : R $$ \\to $$ R, f$_{2}$ : [0, $$\\infty $$) $$ \\to $$ R, f$_{3}$ : R $$ \\to $$ R, and f$_{4}$ : R $$ \\to $$ [0, $$\\infty $$) be defined by\n$${f_1}\\left( x \\right) = \\left\\{ {\\matrix{\n {\\left| x \\right|} & {if\\,x < 0,} \\cr\n {{e^x}} & {if\\,x \\ge 0;} \\cr\n\n } } \\right.$$\n\nf$_{2}$(x) = x$^{2}$ ;\n\n$${f_3}\\left( x \\right) = \\left\\{ {\\matrix{\n {\\sin x} & {if\\,x < 0,} \\cr\n x & {if\\,x \\ge 0;} \\cr\n\n } } \\right.$$\nand\n\n$${f_4}\\left( x \\right) = \\left\\{ {\\matrix{\n {{f_2}\\left( {{f_1}\\left( x \\right)} \\right)} & {if\\,x < 0,} \\cr\n {{f_2}\\left( {{f_1}\\left( x \\right)} \\right) - 1} & {if\\,x \\ge 0;} \\cr\n\n } } \\right.$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1aapt42/96cebc15-689f-448f-b4bc-df01b3c97581/94d70820-ae5b-11ec-a458-a14cb955046d/file-1l1aapt43.png)",
+      "questionText": "Let f$_{1}$ : R $$ \\to $$ R, f$_{2}$ : [0, $$\\infty $$) $$ \\to $$ R, f$_{3}$ : R $$ \\to $$ R, and f$_{4}$ : R $$ \\to $$ [0, $$\\infty $$) be defined by\n$${f_1}\\left( x \\right) = \\left\\{ {\\matrix{\n {\\left| x \\right|} & {if\\,x < 0,} \\cr\n {{e^x}} & {if\\,x \\ge 0;} \\cr\n\n } } \\right.$$\n\nf$_{2}$(x) = x$^{2}$ ;\n\n$${f_3}\\left( x \\right) = \\left\\{ {\\matrix{\n {\\sin x} & {if\\,x < 0,} \\cr\n x & {if\\,x \\ge 0;} \\cr\n\n } } \\right.$$\nand\n\n$${f_4}\\left( x \\right) = \\left\\{ {\\matrix{\n {{f_2}\\left( {{f_1}\\left( x \\right)} \\right)} & {if\\,x < 0,} \\cr\n {{f_2}\\left( {{f_1}\\left( x \\right)} \\right) - 1} & {if\\,x \\ge 0;} \\cr\n\n } } \\right.$$\n\n![fig](/question-assets/jee-advanced-pyq/img_2a1db48169ff2da03731f96d.png)",
       "questionType": "single_correct",
       "options": [
         "P - 3, Q - 1, R - 4, S - 2",
@@ -57970,7 +57970,7 @@
         "![fig](/question-assets/jee-advanced-pyq/img_b2bc5a37283690aab52372ec.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1cgo4v6/2f124718-dea4-4502-aead-59a14a1f3c59/6e5fd820-af8c-11ec-b0b3-439ca85bb50d/file-1l1cgo4v7.png)\n\nStopping potential (V$_{0}$) is given by\n\n$$e{V_0} = {{hc} \\over \\lambda } - \\phi $$\n\nGraph between V$_{0}$ and $$\\lambda$$ :\n\n$$e{V_0} + \\phi = {{hc} \\over \\lambda }$$\n\n$$(e{V_0} + \\phi )\\lambda = hc$$\n\n$$(e{V_0} + \\phi )\\lambda $$ = constant\n\nHere, both e and $$\\phi$$ are also constant. It represents a hyperbola.\n\nFor, V$_{0}$ = 0, $$\\lambda = {{constant} \\over \\phi } = $$ constant\n\nSo correct option is (a).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1cgotvr/9a8b5fc3-85cc-407f-90ee-74c82c9c7605/81b2e570-af8c-11ec-b0b3-439ca85bb50d/file-1l1cgotvs.png)\n\nGraph between V$_{0}$ and $${1 \\over \\lambda }$$ :\n\n$${V_0} = \\left( {{{hc} \\over e}} \\right)\\left( {{1 \\over \\lambda }} \\right) - \\left( {{\\phi \\over e}} \\right)$$\n\nIt represents a straight line with slope $$\\left( {{{hc} \\over e}} \\right)$$ and intercept $$\\left( { - {\\phi \\over e}} \\right)$$ on V$_{0}$ axis.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_4ee5666661d1556bcbaf9384.png)\n\nStopping potential (V$_{0}$) is given by\n\n$$e{V_0} = {{hc} \\over \\lambda } - \\phi $$\n\nGraph between V$_{0}$ and $$\\lambda$$ :\n\n$$e{V_0} + \\phi = {{hc} \\over \\lambda }$$\n\n$$(e{V_0} + \\phi )\\lambda = hc$$\n\n$$(e{V_0} + \\phi )\\lambda $$ = constant\n\nHere, both e and $$\\phi$$ are also constant. It represents a hyperbola.\n\nFor, V$_{0}$ = 0, $$\\lambda = {{constant} \\over \\phi } = $$ constant\n\nSo correct option is (a).\n\n![fig](/question-assets/jee-advanced-pyq/img_feced4e70a3b9222af7f8be2.png)\n\nGraph between V$_{0}$ and $${1 \\over \\lambda }$$ :\n\n$${V_0} = \\left( {{{hc} \\over e}} \\right)\\left( {{1 \\over \\lambda }} \\right) - \\left( {{\\phi \\over e}} \\right)$$\n\nIt represents a straight line with slope $$\\left( {{{hc} \\over e}} \\right)$$ and intercept $$\\left( { - {\\phi \\over e}} \\right)$$ on V$_{0}$ axis.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -58052,7 +58052,7 @@
         "90 cm"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Apply the formula for the refraction at the spherical surface of S$_{1}$, $${{{\\mu _2}} \\over v} - {{{\\mu _1}} \\over u} = {{{\\mu _2} - {\\mu _1}} \\over R}$$, to get\n\n$${{1.0} \\over v} - {{1.5} \\over {( - 50)}} = {{1 - 1.5} \\over {( - 10)}}$$.\n\nSolve to get the image distance v = 50 cm (point Q in the figure).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1cgkain/5198282b-cfdd-441b-b65f-b496db84e85e/0380fcf0-af8c-11ec-b0b3-439ca85bb50d/file-1l1cgkaio.png)\n\nThe image Q acts as an object for refraction at the spherical surface of S$_{2}$. The object distance is $$u = - (d - 50)$$. The image distance is v = $$\\infty$$ (because rays are parallel in S$_{2}$). Apply the formula for refraction at the spherical surface of S$_{2}$, to get\n\n$${{1.5} \\over \\infty } - {1 \\over { - (d - 50)}} = {{1.5 - 1} \\over {(10)}}$$.\n\nSolve to get d = 70 cm.",
+      "explanation": "Apply the formula for the refraction at the spherical surface of S$_{1}$, $${{{\\mu _2}} \\over v} - {{{\\mu _1}} \\over u} = {{{\\mu _2} - {\\mu _1}} \\over R}$$, to get\n\n$${{1.0} \\over v} - {{1.5} \\over {( - 50)}} = {{1 - 1.5} \\over {( - 10)}}$$.\n\nSolve to get the image distance v = 50 cm (point Q in the figure).\n\n![fig](/question-assets/jee-advanced-pyq/img_7abc1df8f10166cc59b8504f.png)\n\nThe image Q acts as an object for refraction at the spherical surface of S$_{2}$. The object distance is $$u = - (d - 50)$$. The image distance is v = $$\\infty$$ (because rays are parallel in S$_{2}$). Apply the formula for refraction at the spherical surface of S$_{2}$, to get\n\n$${{1.5} \\over \\infty } - {1 \\over { - (d - 50)}} = {{1.5 - 1} \\over {(10)}}$$.\n\nSolve to get d = 70 cm.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58183,7 +58183,7 @@
         "if B is along $$\\widehat z$$, F = 0"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The force on a conducting element of length $$d\\overrightarrow l $$, carrying a current I in a magnetic field $$\\overrightarrow B $$, is given by d$$\\overrightarrow F $$ = I d$$\\overrightarrow l $$ $$\\times$$ $$\\overrightarrow B $$. If the field is uniform, the total force on the conductor is given by\n\n$$\\overrightarrow F = \\int_a^g {Id\\overrightarrow l \\times \\overrightarrow B = I\\left( {\\int_a^g {d\\overrightarrow l } } \\right) \\times \\overrightarrow B = I\\,\\overrightarrow {ag} \\times \\overrightarrow B } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1chkoex/d4df018d-7bf0-4fe4-9161-3c74c53ff9aa/f75e2890-af8f-11ec-b0b3-439ca85bb50d/file-1l1chkoey.png)\n\nNote that $$\\overrightarrow B $$ is taken out of the integral sign because it is constant. The vector $$\\overrightarrow {ag} = 2(L + R)\\widehat x$$. The magnetic forces on the conductor in the given cases are\n\nCase (A) : $$\\overrightarrow F = I(2(L + R)\\widehat x) \\times (B\\widehat z)$$\n\n$$ = - 2IB(L + R)\\widehat y$$\n\nCase (B) : $$\\overrightarrow F = I(2(L + R)\\widehat x) \\times (B\\widehat x) = \\overrightarrow 0 $$\n\nCase (C) : $$\\overrightarrow F = I(2(L + R)\\widehat x) \\times (B\\widehat y)$$\n\n$$ = 2IB(L + R)\\widehat z$$",
+      "explanation": "The force on a conducting element of length $$d\\overrightarrow l $$, carrying a current I in a magnetic field $$\\overrightarrow B $$, is given by d$$\\overrightarrow F $$ = I d$$\\overrightarrow l $$ $$\\times$$ $$\\overrightarrow B $$. If the field is uniform, the total force on the conductor is given by\n\n$$\\overrightarrow F = \\int_a^g {Id\\overrightarrow l \\times \\overrightarrow B = I\\left( {\\int_a^g {d\\overrightarrow l } } \\right) \\times \\overrightarrow B = I\\,\\overrightarrow {ag} \\times \\overrightarrow B } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_3612996927c3719066065776.png)\n\nNote that $$\\overrightarrow B $$ is taken out of the integral sign because it is constant. The vector $$\\overrightarrow {ag} = 2(L + R)\\widehat x$$. The magnetic forces on the conductor in the given cases are\n\nCase (A) : $$\\overrightarrow F = I(2(L + R)\\widehat x) \\times (B\\widehat z)$$\n\n$$ = - 2IB(L + R)\\widehat y$$\n\nCase (B) : $$\\overrightarrow F = I(2(L + R)\\widehat x) \\times (B\\widehat x) = \\overrightarrow 0 $$\n\nCase (C) : $$\\overrightarrow F = I(2(L + R)\\widehat x) \\times (B\\widehat y)$$\n\n$$ = 2IB(L + R)\\widehat z$$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -58239,7 +58239,7 @@
         "$${4 \\over 5}$$R"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1cgqljt/78f90b24-e562-456d-8050-93d420db44aa/b2e18890-af8c-11ec-b0b3-439ca85bb50d/file-1l1cgqlju.png)\n\nRing has mass M and radius R. Initial angular speed of ring = $$\\omega$$. Two point masses, each of mass are at rest at O. Initial angular momentum of ring and point masses system,\n\n$${L_i} = {I_R}\\omega + {I_m}\\omega + {I_m}\\omega $$\n\n$$ = M{R^2}\\omega + 0 + 0 = M{R^2}\\omega $$\n\nAfter some time, situation is changed as shown in the figure.\n\nAngular speed of the system, $$\\omega ' = {8 \\over 9}\\omega $$; $$OA = {{3R} \\over 5}$$; OB = r = ?\n\nMoment of inertia about O of point mass at A,\n\n$${I_A} = {M \\over 8} \\times {{9{R^2}} \\over {25}}$$\n\nMoment of inertia about O of point mass at B, $${I_B} = {M \\over 8}{r^2}$$\n\nFina angular momentum of the system\n\n$${L_f} = M{R^2}\\omega ' + {I_A}\\omega ' + {I_B}\\omega '$$\n\n$$ = M{R^2} \\times {{8\\omega } \\over 9} + {M \\over 8} \\times {{9{R^2}} \\over {25}} \\times {{8\\omega } \\over 9} + {M \\over 8}{r^2} \\times {{8\\omega } \\over 9}$$\n\nAs there is no external torque acting on the system so its angular momentum will be conserved, L$_{i}$ = L$_{f}$\n\n$$M{R^2}\\omega = M{R^2} \\times {{8\\omega } \\over 9} + {M \\over 8} \\times {{9{R^2}} \\over {25}} \\times {{8\\omega } \\over 9} + {M \\over 8}{r^2} \\times {{8\\omega } \\over 9}$$\n\n$${R^2} = {{8{R^2}} \\over 9} + {{{R^2}} \\over {25}} + {{{r^2}} \\over 9} \\Rightarrow {{{r^2}} \\over 9} = {{16} \\over {225}}{R^2}$$ $$\\therefore$$ $$r = {4 \\over 5}R$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_1fc7c7666a17febbdf588c13.png)\n\nRing has mass M and radius R. Initial angular speed of ring = $$\\omega$$. Two point masses, each of mass are at rest at O. Initial angular momentum of ring and point masses system,\n\n$${L_i} = {I_R}\\omega + {I_m}\\omega + {I_m}\\omega $$\n\n$$ = M{R^2}\\omega + 0 + 0 = M{R^2}\\omega $$\n\nAfter some time, situation is changed as shown in the figure.\n\nAngular speed of the system, $$\\omega ' = {8 \\over 9}\\omega $$; $$OA = {{3R} \\over 5}$$; OB = r = ?\n\nMoment of inertia about O of point mass at A,\n\n$${I_A} = {M \\over 8} \\times {{9{R^2}} \\over {25}}$$\n\nMoment of inertia about O of point mass at B, $${I_B} = {M \\over 8}{r^2}$$\n\nFina angular momentum of the system\n\n$${L_f} = M{R^2}\\omega ' + {I_A}\\omega ' + {I_B}\\omega '$$\n\n$$ = M{R^2} \\times {{8\\omega } \\over 9} + {M \\over 8} \\times {{9{R^2}} \\over {25}} \\times {{8\\omega } \\over 9} + {M \\over 8}{r^2} \\times {{8\\omega } \\over 9}$$\n\nAs there is no external torque acting on the system so its angular momentum will be conserved, L$_{i}$ = L$_{f}$\n\n$$M{R^2}\\omega = M{R^2} \\times {{8\\omega } \\over 9} + {M \\over 8} \\times {{9{R^2}} \\over {25}} \\times {{8\\omega } \\over 9} + {M \\over 8}{r^2} \\times {{8\\omega } \\over 9}$$\n\n$${R^2} = {{8{R^2}} \\over 9} + {{{R^2}} \\over {25}} + {{{r^2}} \\over 9} \\Rightarrow {{{r^2}} \\over 9} = {{16} \\over {225}}{R^2}$$ $$\\therefore$$ $$r = {4 \\over 5}R$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59266,7 +59266,7 @@
         "$$\\left( {1,\\sqrt 2 } \\right)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let $$P\\left( {{{t_1^2} \\over 2},{t_1}} \\right)$$ and $$Q\\left( {{{t_2^2} \\over 2},{t_2}} \\right)$$ be two distinct points on the parabola $${y^2} = 2x$$.\n\nThe circle with PQ as diameter passes through the vertex O(0, 0) of the parabola.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1di679s/6487993b-efb4-40f3-a1ff-753f34858afe/16939c10-b01f-11ec-a256-875f7050bbbf/file-1l1di679t.png)\n\nClearly, PO $$\\bot$$ OQ\n\nSo, slope of PO $$\\times$$ slope of OQ = $$-$$1\n\nor, $${{{t_1} - 0} \\over {{{t_1^2} \\over 2} - 0}} \\times {{{t_2} - 0} \\over {{{t_2^2} \\over 2} - 0}} = - 1$$\n\nor, $${2 \\over {{t_1}}} \\times {2 \\over {{t_2}}} = - 1$$\n\nor, $${t_1}{t_2} = - 4$$\n\nBy question, area of $$\\Delta OPQ = 3\\sqrt 2 $$\n\nor, $${1 \\over 2}\\left| {\\matrix{\n 0 & 0 & 1 \\cr\n {{{t_1^2} \\over 2}} & {{t_1}} & 1 \\cr\n {{{t_2^2} \\over 2}} & {{t_2}} & 1 \\cr\n\n } } \\right| = 3\\sqrt 2 $$\n\nor, $${1 \\over 2}\\left| {{{t_1^2{t_2}} \\over 2} - {{{t_1}t_2^2} \\over 2}} \\right| = 3\\sqrt 2 $$\n\nor, $$\\left| {{t_1}{t_2}} \\right|\\left| {{t_1} - {t_2}} \\right| = 12\\sqrt 2 $$\n\nor, $$\\left| {{t_1} + {4 \\over {{t_1}}}} \\right| = 3\\sqrt 2 $$ [$$\\because$$ $${t_1}{t_2} = - 4$$]\n\nor, $${t_1} + {4 \\over {{t_1}}} = 3\\sqrt 2 $$ [$$\\because$$ P lies in first quadrant]\n\nor, $$t_1^2 - 3\\sqrt 2 {t_1} + 4 = 0$$\n\nor, $${t_1} = {{3\\sqrt 2 \\pm \\sqrt {18 - 4 \\times 1 \\times 4} } \\over 2}$$\n\n$$ = {{3\\sqrt 2 \\pm \\sqrt 2 } \\over 2}$$\n\n$$ = 2\\sqrt 2 ,\\sqrt 2 $$\n\n$$\\therefore$$ coordinates of $$P = (4,2\\sqrt 2 )$$ or $$(1,\\sqrt 2 )$$.\n\nTherefore, (A) and (D) are correct options.",
+      "explanation": "Let $$P\\left( {{{t_1^2} \\over 2},{t_1}} \\right)$$ and $$Q\\left( {{{t_2^2} \\over 2},{t_2}} \\right)$$ be two distinct points on the parabola $${y^2} = 2x$$.\n\nThe circle with PQ as diameter passes through the vertex O(0, 0) of the parabola.\n\n![fig](/question-assets/jee-advanced-pyq/img_bfc8f50211ba019cdec9348d.png)\n\nClearly, PO $$\\bot$$ OQ\n\nSo, slope of PO $$\\times$$ slope of OQ = $$-$$1\n\nor, $${{{t_1} - 0} \\over {{{t_1^2} \\over 2} - 0}} \\times {{{t_2} - 0} \\over {{{t_2^2} \\over 2} - 0}} = - 1$$\n\nor, $${2 \\over {{t_1}}} \\times {2 \\over {{t_2}}} = - 1$$\n\nor, $${t_1}{t_2} = - 4$$\n\nBy question, area of $$\\Delta OPQ = 3\\sqrt 2 $$\n\nor, $${1 \\over 2}\\left| {\\matrix{\n 0 & 0 & 1 \\cr\n {{{t_1^2} \\over 2}} & {{t_1}} & 1 \\cr\n {{{t_2^2} \\over 2}} & {{t_2}} & 1 \\cr\n\n } } \\right| = 3\\sqrt 2 $$\n\nor, $${1 \\over 2}\\left| {{{t_1^2{t_2}} \\over 2} - {{{t_1}t_2^2} \\over 2}} \\right| = 3\\sqrt 2 $$\n\nor, $$\\left| {{t_1}{t_2}} \\right|\\left| {{t_1} - {t_2}} \\right| = 12\\sqrt 2 $$\n\nor, $$\\left| {{t_1} + {4 \\over {{t_1}}}} \\right| = 3\\sqrt 2 $$ [$$\\because$$ $${t_1}{t_2} = - 4$$]\n\nor, $${t_1} + {4 \\over {{t_1}}} = 3\\sqrt 2 $$ [$$\\because$$ P lies in first quadrant]\n\nor, $$t_1^2 - 3\\sqrt 2 {t_1} + 4 = 0$$\n\nor, $${t_1} = {{3\\sqrt 2 \\pm \\sqrt {18 - 4 \\times 1 \\times 4} } \\over 2}$$\n\n$$ = {{3\\sqrt 2 \\pm \\sqrt 2 } \\over 2}$$\n\n$$ = 2\\sqrt 2 ,\\sqrt 2 $$\n\n$$\\therefore$$ coordinates of $$P = (4,2\\sqrt 2 )$$ or $$(1,\\sqrt 2 )$$.\n\nTherefore, (A) and (D) are correct options.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59292,7 +59292,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Let, P(t$^{2}$, 2t) be any point on the parabola y$^{2}$ = 4x. C be the mirror image of the parabola y$^{2}$ = 4x with respect to the line UV : x + y + 4 = 0.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1di2h1p/ca61005c-c3eb-478a-8251-2f131b91d605/aee407d0-b01e-11ec-a256-875f7050bbbf/file-1l1di2h1q.png)\n\nThe curve C cuts the line KL : y = $$-$$5 at A and B.\n\nLet, B($$\\alpha$$, $$\\beta$$) be the image of the point P(t$^{2}$, 2t).\n\nClearly, PB $$\\bot$$ UV and PQ = QB.\n\n$$\\therefore$$ $${{\\alpha - {t^2}} \\over {\\beta - 2t}} \\times ( - 1) = - 1$$\n\nor, $$\\alpha - {t^2} = \\beta - 2t$$ ...... (1)\n\nThe point of intersection of the lines UV and KL is R.\n\nLet us join P and R.\n\nFrom $$\\Delta$$PQR and $$\\Delta$$BQR,\n\n(i) BQ = PQ [$$\\because$$ B is the image of P]\n\n(ii) $$\\angle$$PQR = $$\\angle$$RQB = 90$$^\\circ$$ [$$\\because$$ PB $$\\bot$$ UV]\n\n(iii) QR common\n\n$$\\therefore$$ $$\\Delta$$PQR $$ \\cong $$ $$\\Delta$$BQR [by SAS congruence criterion]\n\n$$\\therefore$$ $$\\angle$$QRP = $$\\angle$$BRQ [CPCT]\n\n$$\\because$$ slope of x + y + 4 = 0 is $$-$$1,\n\n$$\\therefore$$ $$\\angle$$UTO = 135$$^\\circ$$\n\n$$\\therefore$$ $$\\angle$$OTR = 45$$^\\circ$$\n\nAgain, X'X || KL and UV transversal.\n\n$$\\therefore$$ $$\\angle$$OTR = $$\\angle$$TRB = 45$$^\\circ$$ $$\\therefore$$ $$\\angle$$BRQ = $$\\angle$$QRP = 45$$^\\circ$$\n\n$$\\therefore$$ $$\\angle$$PRB = 90$$^\\circ$$ $$\\therefore$$ PR $$\\bot$$ KL\n\n$$\\therefore$$ coordinates of R are (t$^{2}$, $$\\beta$$).\n\n$$\\because$$ the point R lies on KL,\n\n$$\\therefore$$ $$\\beta$$ = $$-$$5\n\nAgain, the point R lies on the straight line x + y + 4 = 0.\n\n$$\\therefore$$ t$^{2}$ + $$\\beta$$ + 4 = 0\n\nor, t$^{2}$ $$-$$ 5 + 4 = 0 [$$\\because$$ $$\\beta$$ = $$-$$5]\n\nor, t$^{2}$ = 1 or, t = $$\\pm$$ 1\n\nwhen t = 1, $$\\beta$$ = $$-$$5, then (1) $$\\Rightarrow$$ $$\\alpha$$ $$-$$ 1 = $$-$$ 5 $$-$$ 2 or $$\\alpha$$ = $$-$$6\n\nwhen, t = $$-$$1, $$\\beta$$ = $$-$$5, then (1) $$\\Rightarrow$$ $$\\alpha$$ $$-$$ 1 = $$-$$ 5 + 2 or, $$\\alpha$$ = $$-$$2\n\nSo, the coordinates of A and B are ($$-$$6, $$-$$5) and ($$-$$2, $$-$$5) respectively.\n\n$$\\therefore$$ AB = 4 units\n\nSo, the distance between A and B is 4 units.",
+      "explanation": "Let, P(t$^{2}$, 2t) be any point on the parabola y$^{2}$ = 4x. C be the mirror image of the parabola y$^{2}$ = 4x with respect to the line UV : x + y + 4 = 0.\n\n![fig](/question-assets/jee-advanced-pyq/img_06a361954272c91d68d9556b.png)\n\nThe curve C cuts the line KL : y = $$-$$5 at A and B.\n\nLet, B($$\\alpha$$, $$\\beta$$) be the image of the point P(t$^{2}$, 2t).\n\nClearly, PB $$\\bot$$ UV and PQ = QB.\n\n$$\\therefore$$ $${{\\alpha - {t^2}} \\over {\\beta - 2t}} \\times ( - 1) = - 1$$\n\nor, $$\\alpha - {t^2} = \\beta - 2t$$ ...... (1)\n\nThe point of intersection of the lines UV and KL is R.\n\nLet us join P and R.\n\nFrom $$\\Delta$$PQR and $$\\Delta$$BQR,\n\n(i) BQ = PQ [$$\\because$$ B is the image of P]\n\n(ii) $$\\angle$$PQR = $$\\angle$$RQB = 90$$^\\circ$$ [$$\\because$$ PB $$\\bot$$ UV]\n\n(iii) QR common\n\n$$\\therefore$$ $$\\Delta$$PQR $$ \\cong $$ $$\\Delta$$BQR [by SAS congruence criterion]\n\n$$\\therefore$$ $$\\angle$$QRP = $$\\angle$$BRQ [CPCT]\n\n$$\\because$$ slope of x + y + 4 = 0 is $$-$$1,\n\n$$\\therefore$$ $$\\angle$$UTO = 135$$^\\circ$$\n\n$$\\therefore$$ $$\\angle$$OTR = 45$$^\\circ$$\n\nAgain, X'X || KL and UV transversal.\n\n$$\\therefore$$ $$\\angle$$OTR = $$\\angle$$TRB = 45$$^\\circ$$ $$\\therefore$$ $$\\angle$$BRQ = $$\\angle$$QRP = 45$$^\\circ$$\n\n$$\\therefore$$ $$\\angle$$PRB = 90$$^\\circ$$ $$\\therefore$$ PR $$\\bot$$ KL\n\n$$\\therefore$$ coordinates of R are (t$^{2}$, $$\\beta$$).\n\n$$\\because$$ the point R lies on KL,\n\n$$\\therefore$$ $$\\beta$$ = $$-$$5\n\nAgain, the point R lies on the straight line x + y + 4 = 0.\n\n$$\\therefore$$ t$^{2}$ + $$\\beta$$ + 4 = 0\n\nor, t$^{2}$ $$-$$ 5 + 4 = 0 [$$\\because$$ $$\\beta$$ = $$-$$5]\n\nor, t$^{2}$ = 1 or, t = $$\\pm$$ 1\n\nwhen t = 1, $$\\beta$$ = $$-$$5, then (1) $$\\Rightarrow$$ $$\\alpha$$ $$-$$ 1 = $$-$$ 5 $$-$$ 2 or $$\\alpha$$ = $$-$$6\n\nwhen, t = $$-$$1, $$\\beta$$ = $$-$$5, then (1) $$\\Rightarrow$$ $$\\alpha$$ $$-$$ 1 = $$-$$ 5 + 2 or, $$\\alpha$$ = $$-$$2\n\nSo, the coordinates of A and B are ($$-$$6, $$-$$5) and ($$-$$2, $$-$$5) respectively.\n\n$$\\therefore$$ AB = 4 units\n\nSo, the distance between A and B is 4 units.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -62212,7 +62212,7 @@
         "$$\\left( {{1 \\over 4}\\,,-{1 \\over 2}} \\right)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let, P $$\\equiv$$ (cos$$\\theta$$, sin$$\\theta$$)\n\n$$\\therefore$$ equation of tangent and normal at P\n\nx cos$$\\theta$$ + y sin$$\\theta$$ = 1 ..... (1)\n\nand y = x tan$$\\theta$$ ...... (2)\n\nNow, equation of tangent at S : x = 1 ...... (3)\n\nSolving (1) and (3), Q $$\\equiv$$ (1, cosec$$\\theta$$ $$-$$ cot$$\\theta$$)\n\n$$\\therefore$$ equation of straight line parallel to RS drawn from Q\n\ny = cosec$$\\theta$$ $$-$$ cot$$\\theta$$ ..... (4)\n\nLet, E $$\\equiv$$ (h, k)\n\n$$\\therefore$$ k = h tan$$\\theta$$ [from (2)]\n\nor, $$\\tan \\theta = {k \\over h}$$\n\nAgain, k = cosec$$\\theta$$ $$-$$ cot$$\\theta$$ [from (4)]\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1dibkzc/4a991c4a-50d8-4341-a61d-9c3e57b73870/ac365780-b01f-11ec-a256-875f7050bbbf/file-1l1dibkzd.png)\n\nor, $$k = {{1 - \\cos \\theta } \\over {\\sin \\theta }}$$\n\nor, $$k = {{1 - {h \\over {\\sqrt {{h^2} + {k^2}} }}} \\over {{k \\over {\\sqrt {{h^2} + {k^2}} }}}} = {{\\sqrt {{h^2} + {k^2}} - h} \\over k}$$\n\nor, $${k^2} = \\sqrt {{h^2} + {k^2}} - h$$\n\nor, $$h + {k^2} = \\sqrt {{h^2} + {k^2}} $$\n\n$$\\therefore$$ locus of E $$x + {y^2} = \\sqrt {{x^2} + {y^2}} $$\n\nClearly, points $$\\left( {{1 \\over 3},{1 \\over {\\sqrt 3 }}} \\right)$$ and $$\\left( {{1 \\over 3}, - {1 \\over {\\sqrt 3 }}} \\right)$$ are on locus of E.\n\nTherefore, (A) and (C) are the correct options.",
+      "explanation": "Let, P $$\\equiv$$ (cos$$\\theta$$, sin$$\\theta$$)\n\n$$\\therefore$$ equation of tangent and normal at P\n\nx cos$$\\theta$$ + y sin$$\\theta$$ = 1 ..... (1)\n\nand y = x tan$$\\theta$$ ...... (2)\n\nNow, equation of tangent at S : x = 1 ...... (3)\n\nSolving (1) and (3), Q $$\\equiv$$ (1, cosec$$\\theta$$ $$-$$ cot$$\\theta$$)\n\n$$\\therefore$$ equation of straight line parallel to RS drawn from Q\n\ny = cosec$$\\theta$$ $$-$$ cot$$\\theta$$ ..... (4)\n\nLet, E $$\\equiv$$ (h, k)\n\n$$\\therefore$$ k = h tan$$\\theta$$ [from (2)]\n\nor, $$\\tan \\theta = {k \\over h}$$\n\nAgain, k = cosec$$\\theta$$ $$-$$ cot$$\\theta$$ [from (4)]\n\n![fig](/question-assets/jee-advanced-pyq/img_662da2315a030d6c47ff0eaf.png)\n\nor, $$k = {{1 - \\cos \\theta } \\over {\\sin \\theta }}$$\n\nor, $$k = {{1 - {h \\over {\\sqrt {{h^2} + {k^2}} }}} \\over {{k \\over {\\sqrt {{h^2} + {k^2}} }}}} = {{\\sqrt {{h^2} + {k^2}} - h} \\over k}$$\n\nor, $${k^2} = \\sqrt {{h^2} + {k^2}} - h$$\n\nor, $$h + {k^2} = \\sqrt {{h^2} + {k^2}} $$\n\n$$\\therefore$$ locus of E $$x + {y^2} = \\sqrt {{x^2} + {y^2}} $$\n\nClearly, points $$\\left( {{1 \\over 3},{1 \\over {\\sqrt 3 }}} \\right)$$ and $$\\left( {{1 \\over 3}, - {1 \\over {\\sqrt 3 }}} \\right)$$ are on locus of E.\n\nTherefore, (A) and (C) are the correct options.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -62483,7 +62483,7 @@
         "area of the triangle $$P{Q_2}{Q_3}$$ is $$4\\sqrt 2 $$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In case of option (A)\n\nx$^{2}$ + y$^{2}$ = 3 and x$^{2}$ = 2y\n\nSolving we get $$P(\\sqrt 2 ,1)$$\n\nEquation of tangent at P on the circle\n\n$$x\\sqrt 2 + y = 3$$ $$\\therefore$$ $$\\tan \\alpha = - \\sqrt 2 $$\n\nAgain, $${{{Q_2}{R_2}} \\over {{Q_2}M}} = \\sin \\left( {\\alpha - {\\pi \\over 2}} \\right)$$\n\nor, $${{2\\sqrt 3 } \\over {{Q_2}M}} = - \\cos \\alpha = - {1 \\over {\\sqrt 3 }}$$ [$$\\because$$ $$\\tan \\alpha = - \\sqrt 2 $$]\n\nor, $${Q_2}M = 6$$\n\nSimilarly, $${Q_3}M = 6$$\n\n$$\\therefore$$ $${Q_2}{Q_3} = 12$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1di9n62/16355f4c-4b63-49e3-9673-84172e0a78e6/76487ea0-b01f-11ec-a256-875f7050bbbf/file-1l1di9n63.png)\n\nIn case of option (B)\n\n$${{M{R_2}} \\over {{Q_2}{R_2}}} = \\tan \\left( {\\alpha - {\\pi \\over 2}} \\right)$$\n\nor, $${{M{R_2}} \\over {2\\sqrt 3 }} = - \\tan \\alpha = \\sqrt 2 $$\n\nor, $$M{R_2} = 2\\sqrt 6 $$\n\nSimilarly, $$M{R_3} = 2\\sqrt 6 $$ $$\\therefore$$ $${R_2}{R_3} = 4\\sqrt 6 $$\n\nIn case of option (C)\n\nOP is the perpendicular drawn from O to R$_{2}$R$_{3}$\n\n$$\\therefore$$ area of $$\\Delta O{R_2}{R_3} = {1 \\over 2} \\times OP \\times {R_2}{R_3} = {1 \\over 2} \\times \\sqrt 3 \\times 4\\sqrt 6 =6\\sqrt 2 $$\n\nIn case of option (D)\n\nPT is perpendicular drawn from P to Q$_{2}$Q$_{3}$\n\n$$\\therefore$$ area of $$\\Delta P{Q_2}{Q_3} = {1 \\over 2} \\times PT \\times {Q_2}{Q_3} = {1 \\over 2} \\times \\sqrt 2 \\times 12 = 6\\sqrt 2 $$\n\nTherefore, (A), (B), (C) are correct options.",
+      "explanation": "In case of option (A)\n\nx$^{2}$ + y$^{2}$ = 3 and x$^{2}$ = 2y\n\nSolving we get $$P(\\sqrt 2 ,1)$$\n\nEquation of tangent at P on the circle\n\n$$x\\sqrt 2 + y = 3$$ $$\\therefore$$ $$\\tan \\alpha = - \\sqrt 2 $$\n\nAgain, $${{{Q_2}{R_2}} \\over {{Q_2}M}} = \\sin \\left( {\\alpha - {\\pi \\over 2}} \\right)$$\n\nor, $${{2\\sqrt 3 } \\over {{Q_2}M}} = - \\cos \\alpha = - {1 \\over {\\sqrt 3 }}$$ [$$\\because$$ $$\\tan \\alpha = - \\sqrt 2 $$]\n\nor, $${Q_2}M = 6$$\n\nSimilarly, $${Q_3}M = 6$$\n\n$$\\therefore$$ $${Q_2}{Q_3} = 12$$\n\n![fig](/question-assets/jee-advanced-pyq/img_a6890f2ac6a5cdaa9a29e6a9.png)\n\nIn case of option (B)\n\n$${{M{R_2}} \\over {{Q_2}{R_2}}} = \\tan \\left( {\\alpha - {\\pi \\over 2}} \\right)$$\n\nor, $${{M{R_2}} \\over {2\\sqrt 3 }} = - \\tan \\alpha = \\sqrt 2 $$\n\nor, $$M{R_2} = 2\\sqrt 6 $$\n\nSimilarly, $$M{R_3} = 2\\sqrt 6 $$ $$\\therefore$$ $${R_2}{R_3} = 4\\sqrt 6 $$\n\nIn case of option (C)\n\nOP is the perpendicular drawn from O to R$_{2}$R$_{3}$\n\n$$\\therefore$$ area of $$\\Delta O{R_2}{R_3} = {1 \\over 2} \\times OP \\times {R_2}{R_3} = {1 \\over 2} \\times \\sqrt 3 \\times 4\\sqrt 6 =6\\sqrt 2 $$\n\nIn case of option (D)\n\nPT is perpendicular drawn from P to Q$_{2}$Q$_{3}$\n\n$$\\therefore$$ area of $$\\Delta P{Q_2}{Q_3} = {1 \\over 2} \\times PT \\times {Q_2}{Q_3} = {1 \\over 2} \\times \\sqrt 2 \\times 12 = 6\\sqrt 2 $$\n\nTherefore, (A), (B), (C) are correct options.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
