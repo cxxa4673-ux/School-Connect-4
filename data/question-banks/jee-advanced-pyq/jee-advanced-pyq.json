@@ -56266,7 +56266,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "During an experiment with a metre bridge, the galvanometer shall a null point when the jockey is pressed at 40.0 cm using a standard resistance of 90$$\\Omega$$, as shown in the figure. The least count of the scale used in the meter bridge is 1 mm. The unknown resistance is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17mh9o2/669e3824-ca93-40fb-93af-363beef5bd89/3af28a10-ace3-11ec-b822-a5164f73cdb9/file-1l17mh9o3.png)",
+      "questionText": "During an experiment with a metre bridge, the galvanometer shall a null point when the jockey is pressed at 40.0 cm using a standard resistance of 90$$\\Omega$$, as shown in the figure. The least count of the scale used in the meter bridge is 1 mm. The unknown resistance is\n\n![fig](/question-assets/jee-advanced-pyq/img_58c51117619e91cacfbe1a0c.png)",
       "questionType": "single_correct",
       "options": [
         "60 $$\\pm$$ 0.15 $$\\Omega$$",
@@ -56275,7 +56275,7 @@
         "135 $$\\pm$$ 0.23 $$\\Omega$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l17mh9o2/669e3824-ca93-40fb-93af-363beef5bd89/3af28a10-ace3-11ec-b822-a5164f73cdb9/file-1l17mh9o3.png)\n\nwhen a metre bridge is balanced, then\n\n$${{{R_1}} \\over x} = {{{R_2}} \\over {(100 - x)}}$$ ..... (i)\n\nFrom figure,\n\nR$_{1}$ = R, R$_{2}$ = 90 $$\\Omega$$, x = 40 cm\n\nThen, $${R \\over {40}} = {{90} \\over {(100 - 40)}} = {{90} \\over {60}}$$\n\n$$\\Rightarrow$$ R = 60 $$\\Omega$$\n\nNow, for $$\\Delta$$R taking natural log on both sides of eqn. (i),\n\n$$\\ln {R_1} = \\ln {R_2} + \\ln x - \\ln (100 - x)$$\n\nor, $$\\ln R = \\ln x - \\ln (100 - x) + \\ln (90)$$\n\nOn differentiating,\n\n$${{\\Delta R} \\over R} = {{\\Delta x} \\over x} - {{\\Delta (100 - x)} \\over {(100 - x)}}$$\n\n$$ \\Rightarrow {{\\Delta R} \\over R} = {{\\Delta x} \\over x} + {{\\Delta x} \\over {(100 - x)}}$$\n\n$$ \\Rightarrow \\Delta R = \\left( {{{0.1} \\over {40}} + {{0.1} \\over {60}}} \\right) \\times 60 = {{0.5} \\over {120}} \\times 60 = 0.25\\Omega $$\n\n$$\\therefore$$ Required value of R = (60 $$\\pm$$ 0.25) $$\\Omega$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_58c51117619e91cacfbe1a0c.png)\n\nwhen a metre bridge is balanced, then\n\n$${{{R_1}} \\over x} = {{{R_2}} \\over {(100 - x)}}$$ ..... (i)\n\nFrom figure,\n\nR$_{1}$ = R, R$_{2}$ = 90 $$\\Omega$$, x = 40 cm\n\nThen, $${R \\over {40}} = {{90} \\over {(100 - 40)}} = {{90} \\over {60}}$$\n\n$$\\Rightarrow$$ R = 60 $$\\Omega$$\n\nNow, for $$\\Delta$$R taking natural log on both sides of eqn. (i),\n\n$$\\ln {R_1} = \\ln {R_2} + \\ln x - \\ln (100 - x)$$\n\nor, $$\\ln R = \\ln x - \\ln (100 - x) + \\ln (90)$$\n\nOn differentiating,\n\n$${{\\Delta R} \\over R} = {{\\Delta x} \\over x} - {{\\Delta (100 - x)} \\over {(100 - x)}}$$\n\n$$ \\Rightarrow {{\\Delta R} \\over R} = {{\\Delta x} \\over x} + {{\\Delta x} \\over {(100 - x)}}$$\n\n$$ \\Rightarrow \\Delta R = \\left( {{{0.1} \\over {40}} + {{0.1} \\over {60}}} \\right) \\times 60 = {{0.5} \\over {120}} \\times 60 = 0.25\\Omega $$\n\n$$\\therefore$$ Required value of R = (60 $$\\pm$$ 0.25) $$\\Omega$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56347,7 +56347,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Four charges Q$_{1}$, Q$_{2}$, Q$_{3}$ and Q$_{4}$ of same magnitude are fixed along the x axis at x = $$-$$2a, $$-$$a, +a and +2a, respectively. A positive charge q is placed on the positive y axis at a distance b > 0. Four options of the signs of these charges are given in List I. The direction of the forces on the charge q is given in List II. Match List I with List II and select the correct answer using the code given below the lists.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17o53xa/22ae79b5-fb70-4c9e-937e-bd29d6fc9649/bb0f6af0-ace9-11ec-915c-c385b35e7182/file-1l17o53xb.png)\n\nList I | | List II |\nP. | Q$$_1$$, Q$$_2$$, Q$$_3$$, Q$$_4$$ all positive | 1. | +x\nQ. | Q$$_1$$, Q$$_2$$ positive; Q$$_3$$, Q$$_4$$ negative | 2. | $$ - $$x\nR. | Q$$_1$$, Q$$_4$$ positive; Q$$_2$$, Q$$_3$$ negative | 3. | +y\nS. | Q$$_1$$, Q$$_3$$ positive; Q$$_2$$, Q$$_4$$ negative | 4. | $$ - $$y",
+      "questionText": "Four charges Q$_{1}$, Q$_{2}$, Q$_{3}$ and Q$_{4}$ of same magnitude are fixed along the x axis at x = $$-$$2a, $$-$$a, +a and +2a, respectively. A positive charge q is placed on the positive y axis at a distance b > 0. Four options of the signs of these charges are given in List I. The direction of the forces on the charge q is given in List II. Match List I with List II and select the correct answer using the code given below the lists.\n\n![fig](/question-assets/jee-advanced-pyq/img_93c7dcd068e07bda70ff93b1.png)\n\nList I | | List II |\nP. | Q$$_1$$, Q$$_2$$, Q$$_3$$, Q$$_4$$ all positive | 1. | +x\nQ. | Q$$_1$$, Q$$_2$$ positive; Q$$_3$$, Q$$_4$$ negative | 2. | $$ - $$x\nR. | Q$$_1$$, Q$$_4$$ positive; Q$$_2$$, Q$$_3$$ negative | 3. | +y\nS. | Q$$_1$$, Q$$_3$$ positive; Q$$_2$$, Q$$_4$$ negative | 4. | $$ - $$y",
       "questionType": "single_correct",
       "options": [
         "P-3, Q-1, R-4, S-2",
@@ -56356,7 +56356,7 @@
         "P-4, Q-2, R-1, S-3"
       ],
       "correctOptionIndex": 0,
-      "explanation": "(P) Component of forces along x-axis will vanish. Net force along positive y-axis.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17o89qg/c25449cd-b3e9-4d80-9230-672d607d46f8/12f9ac80-acea-11ec-915c-c385b35e7182/file-1l17o89qh.png)\n\n(Q) Component of forces along y-axis will vanish. Net force along positive x-axis\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17o97i4/cde64d17-14b9-4568-b005-247e968f3a43/2d0f87c0-acea-11ec-915c-c385b35e7182/file-1l17o97i5.png)\n\n(R) Component of forces along x-axis will vanish. Net force along negative y-axis.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17oaiuj/7c02b15a-92d3-48d2-96a6-35963ce28005/51a22bb0-acea-11ec-915c-c385b35e7182/file-1l17oaiuk.png)\n\n(S) Component of forces along y-axis will vanish. Net force along negative x-axis\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17oaiuj/7c02b15a-92d3-48d2-96a6-35963ce28005/51a22bb0-acea-11ec-915c-c385b35e7182/file-1l17oaiuk.png)",
+      "explanation": "(P) Component of forces along x-axis will vanish. Net force along positive y-axis.\n\n![fig](/question-assets/jee-advanced-pyq/img_84b428bae4ae7cb0ffe42db0.png)\n\n(Q) Component of forces along y-axis will vanish. Net force along positive x-axis\n\n![fig](/question-assets/jee-advanced-pyq/img_d33526cecedd51c6b2e1562b.png)\n\n(R) Component of forces along x-axis will vanish. Net force along negative y-axis.\n\n![fig](/question-assets/jee-advanced-pyq/img_5f5cd156fc7cb8f643102cd0.png)\n\n(S) Component of forces along y-axis will vanish. Net force along negative x-axis\n\n![fig](/question-assets/jee-advanced-pyq/img_5f5cd156fc7cb8f643102cd0.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -56374,7 +56374,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "A point source S is placed at the bottom of a transparent block of height 10 mm and refractive index 2.72. It is immersed in a lower refractive index liquid as shown in the below figure. It is found that the light emerging from the block to the liquid forms a circular bright spot of diameter 11.54 mm on the top of the block. The refractive index of the liquid is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17oty2u/98604cc4-2d70-4a16-a7d0-13b022195bd7/6dc5c660-acec-11ec-915c-c385b35e7182/file-1l17oty2v.png)",
+      "questionText": "A point source S is placed at the bottom of a transparent block of height 10 mm and refractive index 2.72. It is immersed in a lower refractive index liquid as shown in the below figure. It is found that the light emerging from the block to the liquid forms a circular bright spot of diameter 11.54 mm on the top of the block. The refractive index of the liquid is\n\n![fig](/question-assets/jee-advanced-pyq/img_f7432dcb575eeb0eebc4e3bf.png)",
       "questionType": "single_correct",
       "options": [
         "1.21",
@@ -56383,7 +56383,7 @@
         "1.42"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l17owclx/b4e9b811-5708-4b04-9fd2-2d3d2e060b1e/b09d9760-acec-11ec-915c-c385b35e7182/file-1l17owcly.png)\n\nIn $$\\Delta$$SAB\n\n$$\\tan \\theta = {{AB} \\over {AS}} = {{11.54/2} \\over {10}}$$\n\ntan$$\\theta$$ = 0.577\n\n$$\\theta$$ = 30$$^\\circ$$\n\nUsing $${{\\sin {\\theta _l}} \\over {\\sin 90}} = {{{n_l}} \\over {{n_B}}}$$, we get\n\n$$\\sin {\\theta _l} = {{{n_l}} \\over {{n_B}}}$$ or $${n_l} = {n_B} \\times \\sin 30 = 2.72 \\times {1 \\over 2} = 1.36$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_5b5b7993383c4ef674a8c91d.png)\n\nIn $$\\Delta$$SAB\n\n$$\\tan \\theta = {{AB} \\over {AS}} = {{11.54/2} \\over {10}}$$\n\ntan$$\\theta$$ = 0.577\n\n$$\\theta$$ = 30$$^\\circ$$\n\nUsing $${{\\sin {\\theta _l}} \\over {\\sin 90}} = {{{n_l}} \\over {{n_B}}}$$, we get\n\n$$\\sin {\\theta _l} = {{{n_l}} \\over {{n_B}}}$$ or $${n_l} = {n_B} \\times \\sin 30 = 2.72 \\times {1 \\over 2} = 1.36$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56401,7 +56401,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Four combinations of two thin lenses are given in List I. The radius of curvature of all curved surfaces is r and the refractive index of all the lenses is 1.5. Match lens combinations in List I with their focal length in List II and select the correct answer using the code given below the lists.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17quma3/fb43709f-5fc9-416b-9922-8288ac09051e/52b9d1b0-acf4-11ec-915c-c385b35e7182/file-1l17quma4.png)",
+      "questionText": "Four combinations of two thin lenses are given in List I. The radius of curvature of all curved surfaces is r and the refractive index of all the lenses is 1.5. Match lens combinations in List I with their focal length in List II and select the correct answer using the code given below the lists.\n\n![fig](/question-assets/jee-advanced-pyq/img_fb239ee066af26693dbb971d.png)",
       "questionType": "single_correct",
       "options": [
         "P - 1, Q - 2, R - 3, S - 4",
@@ -56482,7 +56482,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "In the figure a container is shown to have a movable (without friction) piston on top. The container and the piston are all made of perfectly insulating material allowing no heat transfer between outside and inside the container. The container is divided into two compartments by a rigid partition made of a thermally conducting material that allows slow transfer of heat. The lower compartment of the container is filled with 2 moles of an ideal monatomic gas at 700 K and the upper compartment is filled with 2 moles of an ideal diatomic gas at 400 K. The heat capacities per mole of an ideal monatomic gas are $${C_v} = {3 \\over 2}R$$, $${C_p} = {5 \\over 2}R$$, and those for an ideal diatomic gas are $${C_v} = {5 \\over 2}R$$, $${C_p} = {7 \\over 2}R$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17popek/6e3cb5a6-cf4c-409b-ad82-71bbf938122f/c527bdc0-acef-11ec-915c-c385b35e7182/file-1l17popel.png)\n\nConsider the partition to be rigidly fixed so that it does not move. When equilibrium is achieved, the final temperature of the gases will be",
+      "questionText": "In the figure a container is shown to have a movable (without friction) piston on top. The container and the piston are all made of perfectly insulating material allowing no heat transfer between outside and inside the container. The container is divided into two compartments by a rigid partition made of a thermally conducting material that allows slow transfer of heat. The lower compartment of the container is filled with 2 moles of an ideal monatomic gas at 700 K and the upper compartment is filled with 2 moles of an ideal diatomic gas at 400 K. The heat capacities per mole of an ideal monatomic gas are $${C_v} = {3 \\over 2}R$$, $${C_p} = {5 \\over 2}R$$, and those for an ideal diatomic gas are $${C_v} = {5 \\over 2}R$$, $${C_p} = {7 \\over 2}R$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_e6a10a179cc655f0c0dbaaaa.png)\n\nConsider the partition to be rigidly fixed so that it does not move. When equilibrium is achieved, the final temperature of the gases will be",
       "questionType": "single_correct",
       "options": [
         "550 K",
@@ -56509,7 +56509,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "In the figure a container is shown to have a movable (without friction) piston on top. The container and the piston are all made of perfectly insulating material allowing no heat transfer between outside and inside the container. The container is divided into two compartments by a rigid partition made of a thermally conducting material that allows slow transfer of heat. The lower compartment of the container is filled with 2 moles of an ideal monatomic gas at 700 K and the upper compartment is filled with 2 moles of an ideal diatomic gas at 400 K. The heat capacities per mole of an ideal monatomic gas are $${C_v} = {3 \\over 2}R$$, $${C_p} = {5 \\over 2}R$$, and those for an ideal diatomic gas are $${C_v} = {5 \\over 2}R$$, $${C_p} = {7 \\over 2}R$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17popek/6e3cb5a6-cf4c-409b-ad82-71bbf938122f/c527bdc0-acef-11ec-915c-c385b35e7182/file-1l17popel.png)\n\nNow consider the partition to be free to move without friction so that the pressure of gases in both compartments is the same. Then total work done by the gases till the time they achieve equilibrium will be",
+      "questionText": "In the figure a container is shown to have a movable (without friction) piston on top. The container and the piston are all made of perfectly insulating material allowing no heat transfer between outside and inside the container. The container is divided into two compartments by a rigid partition made of a thermally conducting material that allows slow transfer of heat. The lower compartment of the container is filled with 2 moles of an ideal monatomic gas at 700 K and the upper compartment is filled with 2 moles of an ideal diatomic gas at 400 K. The heat capacities per mole of an ideal monatomic gas are $${C_v} = {3 \\over 2}R$$, $${C_p} = {5 \\over 2}R$$, and those for an ideal diatomic gas are $${C_v} = {5 \\over 2}R$$, $${C_p} = {7 \\over 2}R$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_e6a10a179cc655f0c0dbaaaa.png)\n\nNow consider the partition to be free to move without friction so that the pressure of gases in both compartments is the same. Then total work done by the gases till the time they achieve equilibrium will be",
       "questionType": "single_correct",
       "options": [
         "250 R",
@@ -56536,7 +56536,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "A wire, which passes through the hole in a small bead, is bent in the form of quarter of a circle. The wire is fixed vertically on ground as shown in the below figure. The bead is released from near the top of the wire and it slides along the wire without friction. As the bead moves from A to B, the force it applies on the wire is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17p7vc5/b9f32ced-20af-405f-88c0-f059ac935d39/f0fbc060-aced-11ec-915c-c385b35e7182/file-1l17p7vc6.png)",
+      "questionText": "A wire, which passes through the hole in a small bead, is bent in the form of quarter of a circle. The wire is fixed vertically on ground as shown in the below figure. The bead is released from near the top of the wire and it slides along the wire without friction. As the bead moves from A to B, the force it applies on the wire is\n\n![fig](/question-assets/jee-advanced-pyq/img_00a8bb26ea76b6e332106ffe.png)",
       "questionType": "single_correct",
       "options": [
         "always radially outwards.",
@@ -56545,7 +56545,7 @@
         "radially inwards initially and radially outwards later."
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let v be speed of the bead when it makes an angle $$\\theta$$ with the vertical direction.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17pi3x7/e650938b-3633-4d38-9af8-405f375e965f/0db4b2b0-acef-11ec-915c-c385b35e7182/file-1l17pi3x8.png)\n\nThe forces acting on the bead are its weight mg and normal reaction N. Since all the forces acting on the bead are conservative, the mechanical energy of the bead is conserved i.e.,\n\n$$mgr(1 - \\cos \\theta ) = {1 \\over 2}m{v^2}$$ ..... (1)\n\nThe radially inward components of force provide centripetal acceleration to the bead i.e.,\n\n$$mg\\cos \\theta - N = m{v^2}/r$$ ...... (2)\n\nEliminate v$^{2}$ from equations (1) and (2) to get\n\n$$N = mg(3\\cos \\theta - 2)$$ ...... (3)\n\nWhen 3cos$$\\theta$$ > 2, direction of N will be same as shown in figure, i.e., radially outward.\n\nWhen 3cos$$\\theta$$ < 2, direction of N will be radially inward. Now, normal on the bead is opposite to the force applied on the wire by the bead, following Newton's third law. Therefore, the force applied on the bead by the wire is radially inwards initially and radially outwards later, as it moves from A to B.",
+      "explanation": "Let v be speed of the bead when it makes an angle $$\\theta$$ with the vertical direction.\n\n![fig](/question-assets/jee-advanced-pyq/img_5ad0323d74370e3cc8449d59.png)\n\nThe forces acting on the bead are its weight mg and normal reaction N. Since all the forces acting on the bead are conservative, the mechanical energy of the bead is conserved i.e.,\n\n$$mgr(1 - \\cos \\theta ) = {1 \\over 2}m{v^2}$$ ..... (1)\n\nThe radially inward components of force provide centripetal acceleration to the bead i.e.,\n\n$$mg\\cos \\theta - N = m{v^2}/r$$ ...... (2)\n\nEliminate v$^{2}$ from equations (1) and (2) to get\n\n$$N = mg(3\\cos \\theta - 2)$$ ...... (3)\n\nWhen 3cos$$\\theta$$ > 2, direction of N will be same as shown in figure, i.e., radially outward.\n\nWhen 3cos$$\\theta$$ < 2, direction of N will be radially inward. Now, normal on the bead is opposite to the force applied on the wire by the bead, following Newton's third law. Therefore, the force applied on the bead by the wire is radially inwards initially and radially outwards later, as it moves from A to B.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56563,7 +56563,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "A block of mass m$_{1}$ = 1 kg another mass m$_{2}$ = 2 kg, are placed together (see figure) on an inclined plane with angle of inclination $$\\theta$$. Various values of $$\\theta$$ are given in List I. The coefficient of friction between the block m$_{1}$ and the plane is always zero. The coefficient of static and dynamic friction between the block m$_{2}$ and the plane are equal to $$\\mu$$ = 0.3. In List II expressions for the friction on the block m$_{2}$ are given. Match the correct expression of the friction in List II with the angles given in List I, and choose the correct option. The acceleration due to gravity is denoted by g.\n\n[Useful information : tan (5.5$$^\\circ$$) $$\\approx$$ 0.1; tan (11.5$$^\\circ$$) $$\\approx$$ 0.2; tan (16.5$$^\\circ$$) $$\\approx$$ 0.3]\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17q9erq/bb417eee-1727-461f-b88a-b5a74ca6cbf1/04eeba60-acf2-11ec-915c-c385b35e7182/file-1l17q9err.png)\n\nList I | | List II |\nP. | $$\\theta = 5^\\circ $$ | 1. | $${m_2}g\\sin \\theta $$\nQ. | $$\\theta = 10^\\circ $$ | 2. | $$({m_1} + {m_2})g\\sin \\theta $$\nR. | $$\\theta = 15^\\circ $$ | 3. | $$\\mu {m_2}g\\cos \\theta $$\nS. | $$\\theta = 20^\\circ $$ | 4. | $$\\mu ({m_1} + {m_2})g\\cos \\theta $$",
+      "questionText": "A block of mass m$_{1}$ = 1 kg another mass m$_{2}$ = 2 kg, are placed together (see figure) on an inclined plane with angle of inclination $$\\theta$$. Various values of $$\\theta$$ are given in List I. The coefficient of friction between the block m$_{1}$ and the plane is always zero. The coefficient of static and dynamic friction between the block m$_{2}$ and the plane are equal to $$\\mu$$ = 0.3. In List II expressions for the friction on the block m$_{2}$ are given. Match the correct expression of the friction in List II with the angles given in List I, and choose the correct option. The acceleration due to gravity is denoted by g.\n\n[Useful information : tan (5.5$$^\\circ$$) $$\\approx$$ 0.1; tan (11.5$$^\\circ$$) $$\\approx$$ 0.2; tan (16.5$$^\\circ$$) $$\\approx$$ 0.3]\n\n![fig](/question-assets/jee-advanced-pyq/img_768dfc46100a653ee90198e0.png)\n\nList I | | List II |\nP. | $$\\theta = 5^\\circ $$ | 1. | $${m_2}g\\sin \\theta $$\nQ. | $$\\theta = 10^\\circ $$ | 2. | $$({m_1} + {m_2})g\\sin \\theta $$\nR. | $$\\theta = 15^\\circ $$ | 3. | $$\\mu {m_2}g\\cos \\theta $$\nS. | $$\\theta = 20^\\circ $$ | 4. | $$\\mu ({m_1} + {m_2})g\\cos \\theta $$",
       "questionType": "single_correct",
       "options": [
         "P-1, Q-1, R-1, S-3",
@@ -56572,7 +56572,7 @@
         "P-2, Q-2, R-3, S-3"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The forces on the block of mass m$_{1}$ are its weight m$_{1}$g, normal reaction from the inclined plane N$_{1}$, and the reaction from the second block R.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17q6ss8/7d4d8adc-f3c2-4fdd-abbc-79125462c167/bc54c290-acf1-11ec-915c-c385b35e7182/file-1l17q6ss9.png)\n\nSimilarly, forces on the block of mass m$_{2}$ are m$_{2}$g, N$_{2}$, R, and the frictional force f. If $$\\theta$$ is slowly increased, f starts increasing and attains its maximum value f = $$\\mu$$N$_{2}$ at $$\\theta$$ = $$\\theta$$$_{r}$ (angle of repose). The blocks are stationary if $$\\theta$$ $$\\le$$ $$\\theta$$$_{r}$ otherwise they are moving. Consider the limiting case, $$\\theta$$ = $$\\theta$$$_{r}$, when the blocks are at rest and\n\n$$f = \\mu {N_2}$$ ...... (1)\n\nApply Newton's second law to m$_{1}$,\n\n$$R = {m_1}g\\sin \\theta $$ ....... (2)\n\n$${N_1} = R = {m_2}g\\cos \\theta $$ ....... (3)\n\nand to m$_{2}$,\n\n$$f = R + {m_2}g\\sin \\theta $$ ...... (4)\n\n$${N_2} = {m_1}g\\cos \\theta $$ ...... (5)\n\nEliminate R, N$_{2}$ and f from equations (1)-(5) to get\n\n$${\\theta _r} = {\\tan ^{ - 1}}\\left( {{{\\mu {m_2}} \\over {{m_1} + {m_2}}}} \\right) = {\\tan ^{ - 1}}\\left( {{{0.3 \\times 2} \\over {1 + 2}}} \\right)$$\n\n$$ = {\\tan ^{ - 1}}(0.2) = 11.5^\\circ $$\n\nThus, for $$\\theta$$ = 5$$^\\circ$$ and $$\\theta$$ = 10$$^\\circ$$, blocks are at rest with frictional force\n\n$$f = R + {m_2}g\\sin \\theta = ({m_1} + {m_2})g\\sin \\theta $$\n\nFor $$\\theta$$ = 15$$^\\circ$$ and $$\\theta$$ = 20$$^\\circ$$, blocks are moving with frictional force\n\n$$f = \\mu {N_2} = \\mu {m_2}g\\cos \\theta $$, (limiting value).",
+      "explanation": "The forces on the block of mass m$_{1}$ are its weight m$_{1}$g, normal reaction from the inclined plane N$_{1}$, and the reaction from the second block R.\n\n![fig](/question-assets/jee-advanced-pyq/img_8db134163d8a5d3722b3e29e.png)\n\nSimilarly, forces on the block of mass m$_{2}$ are m$_{2}$g, N$_{2}$, R, and the frictional force f. If $$\\theta$$ is slowly increased, f starts increasing and attains its maximum value f = $$\\mu$$N$_{2}$ at $$\\theta$$ = $$\\theta$$$_{r}$ (angle of repose). The blocks are stationary if $$\\theta$$ $$\\le$$ $$\\theta$$$_{r}$ otherwise they are moving. Consider the limiting case, $$\\theta$$ = $$\\theta$$$_{r}$, when the blocks are at rest and\n\n$$f = \\mu {N_2}$$ ...... (1)\n\nApply Newton's second law to m$_{1}$,\n\n$$R = {m_1}g\\sin \\theta $$ ....... (2)\n\n$${N_1} = R = {m_2}g\\cos \\theta $$ ....... (3)\n\nand to m$_{2}$,\n\n$$f = R + {m_2}g\\sin \\theta $$ ...... (4)\n\n$${N_2} = {m_1}g\\cos \\theta $$ ...... (5)\n\nEliminate R, N$_{2}$ and f from equations (1)-(5) to get\n\n$${\\theta _r} = {\\tan ^{ - 1}}\\left( {{{\\mu {m_2}} \\over {{m_1} + {m_2}}}} \\right) = {\\tan ^{ - 1}}\\left( {{{0.3 \\times 2} \\over {1 + 2}}} \\right)$$\n\n$$ = {\\tan ^{ - 1}}(0.2) = 11.5^\\circ $$\n\nThus, for $$\\theta$$ = 5$$^\\circ$$ and $$\\theta$$ = 10$$^\\circ$$, blocks are at rest with frictional force\n\n$$f = R + {m_2}g\\sin \\theta = ({m_1} + {m_2})g\\sin \\theta $$\n\nFor $$\\theta$$ = 15$$^\\circ$$ and $$\\theta$$ = 20$$^\\circ$$, blocks are moving with frictional force\n\n$$f = \\mu {N_2} = \\mu {m_2}g\\cos \\theta $$, (limiting value).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56590,7 +56590,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "The figure shows a circular loop of radius a with two long parallel wires (numbered 1 and 2) all in the plane of the paper. The distance of each wire from the centre of the loop is d. The loop and the wires are carrying the same current I. The current in the loop is in the counter clockwise direction if seen from above.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17o0it8/f196d052-d401-41b6-9ad8-c1998db867e7/3b83bed0-ace9-11ec-915c-c385b35e7182/file-1l17o0it9.png)\n\nWhen d $$\\approx$$ a but wires are not touching the loop, it is found that the net magnetic field on the axis of the loop is zero at a height h above the loop. In that case",
+      "questionText": "The figure shows a circular loop of radius a with two long parallel wires (numbered 1 and 2) all in the plane of the paper. The distance of each wire from the centre of the loop is d. The loop and the wires are carrying the same current I. The current in the loop is in the counter clockwise direction if seen from above.\n\n![fig](/question-assets/jee-advanced-pyq/img_f77b4df25a2db4785232700f.png)\n\nWhen d $$\\approx$$ a but wires are not touching the loop, it is found that the net magnetic field on the axis of the loop is zero at a height h above the loop. In that case",
       "questionType": "single_correct",
       "options": [
         "current in wire 1 and wire 2 is the direction PQ and RS, respectively, and h $$\\approx$$ a.",
@@ -56599,7 +56599,7 @@
         "current in wire 1 and wire 2 is the direction PQ and RS, respectively, and h $$\\approx$$ 1.2a."
       ],
       "correctOptionIndex": 2,
-      "explanation": "B$_{R}$ = B due to ring\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17nutlw/0da06c74-b722-4f34-bf2a-60c23b2776fc/9cffc240-ace8-11ec-915c-c385b35e7182/file-1l17nutlx.png)\n\nB$_{1}$ = B due to wire-1\n\nB$_{2}$ = B due to wire-2\n\nIn magnitudes\n\n$${B_1} = {B_2} = {{{\\mu _0}I} \\over {2\\pi r}}$$\n\nResultant of B$_{1}$ and B$_{2}$\n\n$$ = 2{B_1}\\cos \\theta = 2\\left( {{{{\\mu _0}I} \\over {2\\pi r}}} \\right)\\left( {{h \\over r}} \\right)$$\n\n$$ = {{{\\mu _0}Ih} \\over {\\pi {r^2}}}$$\n\n$${B_R} = {{{\\mu _0}I{R^2}} \\over {2{{({R^2} + {x^2})}^{3/2}}}}$$\n\n$$ = {{2{\\mu _0}I\\pi {a^2}} \\over {4\\pi {r^3}}}$$\n\nAs, R = a, x = h and a$^{2}$ + h$^{2}$ = r$^{2}$\n\nFor zero magnetic field at P,\n\n$${{{\\mu _0}Ih} \\over {\\pi {r^2}}} = {{2{\\mu _0}I\\pi {a^2}} \\over {4\\pi {r^3}}}$$\n\n$$ \\Rightarrow \\pi {a^2} = 2rh \\Rightarrow h \\approx 1.2a$$",
+      "explanation": "B$_{R}$ = B due to ring\n\n![fig](/question-assets/jee-advanced-pyq/img_4602ee292d94b0da0bae0de9.png)\n\nB$_{1}$ = B due to wire-1\n\nB$_{2}$ = B due to wire-2\n\nIn magnitudes\n\n$${B_1} = {B_2} = {{{\\mu _0}I} \\over {2\\pi r}}$$\n\nResultant of B$_{1}$ and B$_{2}$\n\n$$ = 2{B_1}\\cos \\theta = 2\\left( {{{{\\mu _0}I} \\over {2\\pi r}}} \\right)\\left( {{h \\over r}} \\right)$$\n\n$$ = {{{\\mu _0}Ih} \\over {\\pi {r^2}}}$$\n\n$${B_R} = {{{\\mu _0}I{R^2}} \\over {2{{({R^2} + {x^2})}^{3/2}}}}$$\n\n$$ = {{2{\\mu _0}I\\pi {a^2}} \\over {4\\pi {r^3}}}$$\n\nAs, R = a, x = h and a$^{2}$ + h$^{2}$ = r$^{2}$\n\nFor zero magnetic field at P,\n\n$${{{\\mu _0}Ih} \\over {\\pi {r^2}}} = {{2{\\mu _0}I\\pi {a^2}} \\over {4\\pi {r^3}}}$$\n\n$$ \\Rightarrow \\pi {a^2} = 2rh \\Rightarrow h \\approx 1.2a$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -56617,7 +56617,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "The figure shows a circular loop of radius a with two long parallel wires (numbered 1 and 2) all in the plane of the paper. The distance of each wire from the centre of the loop is d. The loop and the wires are carrying the same current I. The current in the loop is in the counter clockwise direction if seen from above.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17o0it8/f196d052-d401-41b6-9ad8-c1998db867e7/3b83bed0-ace9-11ec-915c-c385b35e7182/file-1l17o0it9.png)\n\nConsider d >> a, and the loop is rotated about its diameter parallel to the wires by 30$$^\\circ$$ from the position shown in the below figure. If the currents in the wires are in the opposite directions, the torque on the loop at its new position will be (assume that the net field due to the wires is constant over the loop)",
+      "questionText": "The figure shows a circular loop of radius a with two long parallel wires (numbered 1 and 2) all in the plane of the paper. The distance of each wire from the centre of the loop is d. The loop and the wires are carrying the same current I. The current in the loop is in the counter clockwise direction if seen from above.\n\n![fig](/question-assets/jee-advanced-pyq/img_f77b4df25a2db4785232700f.png)\n\nConsider d >> a, and the loop is rotated about its diameter parallel to the wires by 30$$^\\circ$$ from the position shown in the below figure. If the currents in the wires are in the opposite directions, the torque on the loop at its new position will be (assume that the net field due to the wires is constant over the loop)",
       "questionType": "single_correct",
       "options": [
         "$${{{\\mu _0}{I^2}{a^2}} \\over d}$$",
@@ -56671,7 +56671,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "A glass capillary tube is of the shape of truncated cone with an apex angle $$\\alpha$$ so that its two ends have cross sections of different radii. When dipped in water vertically, water rises in it to a height h, where the radius of its cross section is b. If the surface tension of water is S, its density is $$\\rho$$, and its contact angle with glass is $$\\theta$$, the value of h will be (g is the acceleration due to gravity)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17mlpil/5b3a5573-4bf5-4fb2-9273-3a47cfcf7d69/b66d41d0-ace3-11ec-b822-a5164f73cdb9/file-1l17mlpim.png)",
+      "questionText": "A glass capillary tube is of the shape of truncated cone with an apex angle $$\\alpha$$ so that its two ends have cross sections of different radii. When dipped in water vertically, water rises in it to a height h, where the radius of its cross section is b. If the surface tension of water is S, its density is $$\\rho$$, and its contact angle with glass is $$\\theta$$, the value of h will be (g is the acceleration due to gravity)\n\n![fig](/question-assets/jee-advanced-pyq/img_69b0a51e63039e616497c801.png)",
       "questionType": "single_correct",
       "options": [
         "$${{2S} \\over {b\\rho g}}\\cos (\\theta - \\alpha )$$",
@@ -56680,7 +56680,7 @@
         "$${{2S} \\over {b\\rho g}}\\cos (\\theta + \\alpha /2)$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let R be the radius of the meniscus formed with a contact angle $$\\theta$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17moq2w/5d51d9dd-8923-48f9-8af2-356786c0d99f/0a4a3880-ace4-11ec-b822-a5164f73cdb9/file-1l17moq2x.png)\n\nBy geometry, this radius makes an angle $$\\theta + {\\alpha \\over 2}$$ with the horizontal where\n\n$$\\cos \\left( {\\theta + {\\alpha \\over 2}} \\right) = b/R$$. ...... (1)\n\nLet P$_{0}$ be the atmospheric pressure and P$_{1}$ be the pressure just below the meniscus. Excess pressure on the concave side of meniscus of radius R is given by\n\n$${P_0} - {P_1} = 2S/R$$ ..... (2)\n\nThe hydrostatic pressure gives\n\n$${P_0} - {P_1} = h\\rho g$$ ..... (3)\n\nFrom (2) and (3) we get,\n\n$${{2S} \\over R} = h\\rho g$$\n\nor, $$h\\rho g = {{2s} \\over b}\\cos \\left( {\\theta + {\\alpha \\over 2}} \\right)$$ (By putting value of R)\n\n$$h = {{2S} \\over {b\\rho g}}\\cos \\left( {\\theta + {\\alpha \\over 2}} \\right)$$",
+      "explanation": "Let R be the radius of the meniscus formed with a contact angle $$\\theta$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_3753d545765d2b492b741260.png)\n\nBy geometry, this radius makes an angle $$\\theta + {\\alpha \\over 2}$$ with the horizontal where\n\n$$\\cos \\left( {\\theta + {\\alpha \\over 2}} \\right) = b/R$$. ...... (1)\n\nLet P$_{0}$ be the atmospheric pressure and P$_{1}$ be the pressure just below the meniscus. Excess pressure on the concave side of meniscus of radius R is given by\n\n$${P_0} - {P_1} = 2S/R$$ ..... (2)\n\nThe hydrostatic pressure gives\n\n$${P_0} - {P_1} = h\\rho g$$ ..... (3)\n\nFrom (2) and (3) we get,\n\n$${{2S} \\over R} = h\\rho g$$\n\nor, $$h\\rho g = {{2s} \\over b}\\cos \\left( {\\theta + {\\alpha \\over 2}} \\right)$$ (By putting value of R)\n\n$$h = {{2S} \\over {b\\rho g}}\\cos \\left( {\\theta + {\\alpha \\over 2}} \\right)$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56698,7 +56698,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "A spray gun is shown in the below figure where a piston pushes air out of a nozzle. A thin tube of uniform cross-section is connected to the nozzle. The other end of the tube is in a small liquid container. As the piston pushes air through the nozzle, the liquid from the container rises into the nozzle and is sprayed out. For the spray gun shown, the radii of the piston and the nozzle are 20 mm and 1 mm, respectively. The upper end of the container is open to the atmosphere.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17pxq02/b1d578d7-622a-465a-9d2a-5472f42f856f/bfe64330-acf0-11ec-915c-c385b35e7182/file-1l17pxq03.png)\n\nIf the piston is pushed at a speed of 5 mm s$$-$$1, the air comes out of the nozzle with a speed of",
+      "questionText": "A spray gun is shown in the below figure where a piston pushes air out of a nozzle. A thin tube of uniform cross-section is connected to the nozzle. The other end of the tube is in a small liquid container. As the piston pushes air through the nozzle, the liquid from the container rises into the nozzle and is sprayed out. For the spray gun shown, the radii of the piston and the nozzle are 20 mm and 1 mm, respectively. The upper end of the container is open to the atmosphere.\n\n![fig](/question-assets/jee-advanced-pyq/img_da71ea91328234d0840c15a3.png)\n\nIf the piston is pushed at a speed of 5 mm s$$-$$1, the air comes out of the nozzle with a speed of",
       "questionType": "single_correct",
       "options": [
         "$0.1 \\mathrm{~ms}^{-1}$",
@@ -56725,7 +56725,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "A spray gun is shown in the below figure where a piston pushes air out of a nozzle. A thin tube of uniform cross-section is connected to the nozzle. The other end of the tube is in a small liquid container. As the piston pushes air through the nozzle, the liquid from the container rises into the nozzle and is sprayed out. For the spray gun shown, the radii of the piston and the nozzle are 20 mm and 1 mm, respectively. The upper end of the container is open to the atmosphere.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17pxq02/b1d578d7-622a-465a-9d2a-5472f42f856f/bfe64330-acf0-11ec-915c-c385b35e7182/file-1l17pxq03.png)\n\nIf the density of air is $$\\rho$$$_{a}$ and that of the liquid $$\\rho$$$_{l}$, then for a given piston speed the rate (volume per unit time) at which the liquid is sprayed will be proportional to",
+      "questionText": "A spray gun is shown in the below figure where a piston pushes air out of a nozzle. A thin tube of uniform cross-section is connected to the nozzle. The other end of the tube is in a small liquid container. As the piston pushes air through the nozzle, the liquid from the container rises into the nozzle and is sprayed out. For the spray gun shown, the radii of the piston and the nozzle are 20 mm and 1 mm, respectively. The upper end of the container is open to the atmosphere.\n\n![fig](/question-assets/jee-advanced-pyq/img_da71ea91328234d0840c15a3.png)\n\nIf the density of air is $$\\rho$$$_{a}$ and that of the liquid $$\\rho$$$_{l}$, then for a given piston speed the rate (volume per unit time) at which the liquid is sprayed will be proportional to",
       "questionType": "single_correct",
       "options": [
         "$\\sqrt{\\frac{\\rho_a}{\\rho_{\\ell}}}$",
@@ -56734,7 +56734,7 @@
         "$\\rho_{\\ell}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "For horizontal flow, Bernoulli's theorem becomes\n\n$${P \\over \\rho } + gh + {1 \\over 2}{v^2} = k'$$\n\n$$P + {1 \\over 2}\\rho {v^2} = k$$ (h = 0)\n\nBetween points 1 and 2 :\n\n$${P_1} - {P_2} = {1 \\over 2}{\\rho _a}v_a^2$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17q0mr6/077573bb-5a13-4160-a38a-981180278bfb/10d17120-acf1-11ec-915c-c385b35e7182/file-1l17q0mr7.png)\n\nBetween points 2 and 3 :\n\n$${P_3} - {P_2} = {1 \\over 2}{\\rho _l}v_l^2$$\n\nSince, P$_{1}$ = P$_{3}$, we have\n\n$${1 \\over 2}{\\rho _l}v_l^2 = {1 \\over 2}{\\rho _a}v_a^2$$\n\n$${{{v_l}} \\over {{v_a}}} =\\sqrt {{{{\\rho _a}} \\over {{\\rho _l}}}} $$",
+      "explanation": "For horizontal flow, Bernoulli's theorem becomes\n\n$${P \\over \\rho } + gh + {1 \\over 2}{v^2} = k'$$\n\n$$P + {1 \\over 2}\\rho {v^2} = k$$ (h = 0)\n\nBetween points 1 and 2 :\n\n$${P_1} - {P_2} = {1 \\over 2}{\\rho _a}v_a^2$$\n\n![fig](/question-assets/jee-advanced-pyq/img_9216745f75524ff3a8da44a9.png)\n\nBetween points 2 and 3 :\n\n$${P_3} - {P_2} = {1 \\over 2}{\\rho _l}v_l^2$$\n\nSince, P$_{1}$ = P$_{3}$, we have\n\n$${1 \\over 2}{\\rho _l}v_l^2 = {1 \\over 2}{\\rho _a}v_a^2$$\n\n$${{{v_l}} \\over {{v_a}}} =\\sqrt {{{{\\rho _a}} \\over {{\\rho _l}}}} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56788,7 +56788,7 @@
         "alkaline solution of $$\\beta$$-naphthol."
       ],
       "correctOptionIndex": 3,
-      "explanation": "The reaction involved is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17zisnl/1ffd7170-2add-4ac5-8592-8d2d41790aa4/3c1a6010-ad16-11ec-abb2-4983f0354b7b/file-1l17zisnm.png)",
+      "explanation": "The reaction involved is\n\n![fig](/question-assets/jee-advanced-pyq/img_f3ae5e57ee6cb46cbb138ee3.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -56887,7 +56887,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Isomers of hexane, based on their branching, can be divided into three distinct classes as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l17z24g9/3125aa02-3dfb-44a0-82db-79de7ef30122/6c75e6a0-ad14-11ec-abb2-4983f0354b7b/file-1l17z24ga.png)\n\nThe correct order of their boiling point is",
+      "questionText": "Isomers of hexane, based on their branching, can be divided into three distinct classes as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_701284bca41d0d3c209b84af.png)\n\nThe correct order of their boiling point is",
       "questionType": "single_correct",
       "options": [
         "I > II > III",
@@ -57859,7 +57859,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "Match the nuclear processes given in Column I with the\nappropriate option(s) in Column II:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l139aafw/c104d727-e608-4885-829f-e29c3a6de2d9/7f9ac9c0-aa7c-11ec-beee-7b7448e3f0ef/file-1l139aafx.png)",
+      "questionText": "Match the nuclear processes given in Column I with the\nappropriate option(s) in Column II:\n\n![fig](/question-assets/jee-advanced-pyq/img_bd5db91a3deb7f63540f75de.png)",
       "questionType": "single_correct",
       "options": [
         "(A)→(R) or (RT), (T); (B)→(P), (S); (C)→(Q), (T); (D)→(R)",
@@ -57934,7 +57934,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "In an aluminium (Al) bar of square cross section, a square hole is drilled and is filled with iron (Fe) as shown in the figure. The electrical resistivities of Al and Fe are 2.7 $$\\times$$ 10$$-$$8$$\\Omega$$ m and 1.0 $$\\times$$ 10$$-$$7 $$\\Omega$$ m, respectively. The electrical resistance between the two faces P and Q of the composite bar is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l135xfep/3d6dcbb2-bb69-472c-a8eb-7b775e1c77a2/5e892220-aa6f-11ec-95e6-830b8a9bac47/file-1l135xfeq.png)",
+      "questionText": "In an aluminium (Al) bar of square cross section, a square hole is drilled and is filled with iron (Fe) as shown in the figure. The electrical resistivities of Al and Fe are 2.7 $$\\times$$ 10$$-$$8$$\\Omega$$ m and 1.0 $$\\times$$ 10$$-$$7 $$\\Omega$$ m, respectively. The electrical resistance between the two faces P and Q of the composite bar is\n\n![fig](/question-assets/jee-advanced-pyq/img_4bbbdde801e56e106f3412b4.png)",
       "questionType": "single_correct",
       "options": [
         "$${{2475} \\over {64}}\\mu \\Omega $$",
@@ -57964,10 +57964,10 @@
       "questionText": "For photo-electric effect with incident photon wavelength $$\\lambda$$, the stopping potential is V$_{0}$. Identify the correct variation(s) of V$_{0}$ with $$\\lambda$$ and $${1 \\over \\lambda }$$.",
       "questionType": "multi_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l11u6vbl/d2b291d6-6a35-41fc-ae82-3a701e2d1e26/aee93810-a9b4-11ec-ad87-91de349ac429/file-1l11u6vbm.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l11u7cza/0c017057-91eb-4452-b6d9-f99d16163d68/bc8d3160-a9b4-11ec-ad87-91de349ac429/file-1l11u7czb.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l11u7xqp/dab9b926-4b81-4e29-a529-1d2e2e017031/cc96e010-a9b4-11ec-ad87-91de349ac429/file-1l11u7xqq.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l11u8ko0/8c8a0e42-54c6-4d80-945d-739f216c04fd/de4c6a00-a9b4-11ec-ad87-91de349ac429/file-1l11u8ko1.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_610cf46b12202fb6fcb72c72.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_c92f90333744f03f4694a11b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_0a598da263096f3f99243a47.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b2bc5a37283690aab52372ec.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1cgo4v6/2f124718-dea4-4502-aead-59a14a1f3c59/6e5fd820-af8c-11ec-b0b3-439ca85bb50d/file-1l1cgo4v7.png)\n\nStopping potential (V$_{0}$) is given by\n\n$$e{V_0} = {{hc} \\over \\lambda } - \\phi $$\n\nGraph between V$_{0}$ and $$\\lambda$$ :\n\n$$e{V_0} + \\phi = {{hc} \\over \\lambda }$$\n\n$$(e{V_0} + \\phi )\\lambda = hc$$\n\n$$(e{V_0} + \\phi )\\lambda $$ = constant\n\nHere, both e and $$\\phi$$ are also constant. It represents a hyperbola.\n\nFor, V$_{0}$ = 0, $$\\lambda = {{constant} \\over \\phi } = $$ constant\n\nSo correct option is (a).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l1cgotvr/9a8b5fc3-85cc-407f-90ee-74c82c9c7605/81b2e570-af8c-11ec-b0b3-439ca85bb50d/file-1l1cgotvs.png)\n\nGraph between V$_{0}$ and $${1 \\over \\lambda }$$ :\n\n$${V_0} = \\left( {{{hc} \\over e}} \\right)\\left( {{1 \\over \\lambda }} \\right) - \\left( {{\\phi \\over e}} \\right)$$\n\nIt represents a straight line with slope $$\\left( {{{hc} \\over e}} \\right)$$ and intercept $$\\left( { - {\\phi \\over e}} \\right)$$ on V$_{0}$ axis.",
@@ -58001,7 +58001,7 @@
         "Charge $$-q$$ executes simple harmonic motion while charge $$+q$$ continues moving in the direction of its displacement"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l1536qgt/6626267f-424e-40bc-ac74-eec871aed162/374572d0-ab7e-11ec-ba78-b5dfc62886b6/file-1l1536qgu.png)\n\n$$E = {\\lambda \\over {2\\pi {\\varepsilon _0}r}}$$\n\nCase 1 : If q is shifted towards right by x, we get\n\n$$F = {F_2} - {F_1} = {{\\lambda q} \\over {2\\pi {\\varepsilon _0}}}\\left( {{1 \\over {{d \\over 2} - x}} - {1 \\over {{d \\over 2} + x}}} \\right)$$ (towards left)\n\nCase 2 : If $$-$$q is shifted towards right by x\n\n$$F = {F_2} - {F_1} = {{\\lambda q} \\over {2\\pi {\\varepsilon _0}}}\\left( {{1 \\over {{d \\over 2} - x}} - {1 \\over {{d \\over 2} + x}}} \\right)$$ (towards right)\n\nThus, +q exhibits SHM while $$-$$q continues to move towards rightwards.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_da94b4f671cda7427655c03d.png)\n\n$$E = {\\lambda \\over {2\\pi {\\varepsilon _0}r}}$$\n\nCase 1 : If q is shifted towards right by x, we get\n\n$$F = {F_2} - {F_1} = {{\\lambda q} \\over {2\\pi {\\varepsilon _0}}}\\left( {{1 \\over {{d \\over 2} - x}} - {1 \\over {{d \\over 2} + x}}} \\right)$$ (towards left)\n\nCase 2 : If $$-$$q is shifted towards right by x\n\n$$F = {F_2} - {F_1} = {{\\lambda q} \\over {2\\pi {\\varepsilon _0}}}\\left( {{1 \\over {{d \\over 2} - x}} - {1 \\over {{d \\over 2} + x}}} \\right)$$ (towards right)\n\nThus, +q exhibits SHM while $$-$$q continues to move towards rightwards.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58019,11 +58019,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "An infinitely long uniform line charge distribution of charge per unit length $$\\lambda$$ lies parallel to the y-axis in the y-z plane at $$z = {{\\sqrt 3 } \\over 2}$$a (see figure). If the magnitude of the flux of the electric field through the rectangular surface ABCD lying in the x-y plane with its centre at the origin is $${{\\lambda L} \\over {n{\\varepsilon _0}}}$$ ($${{\\varepsilon _0}}$$ = permittivity of free space), then the value of n is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l11tz8el/c51d55d2-3cdc-47da-be26-f4aad51e5ec1/da8b86e0-a9b3-11ec-ad87-91de349ac429/file-1l11tz8em.png)",
+      "questionText": "An infinitely long uniform line charge distribution of charge per unit length $$\\lambda$$ lies parallel to the y-axis in the y-z plane at $$z = {{\\sqrt 3 } \\over 2}$$a (see figure). If the magnitude of the flux of the electric field through the rectangular surface ABCD lying in the x-y plane with its centre at the origin is $${{\\lambda L} \\over {n{\\varepsilon _0}}}$$ ($${{\\varepsilon _0}}$$ = permittivity of free space), then the value of n is\n\n![fig](/question-assets/jee-advanced-pyq/img_16d917a8e815d4e52a2dba29.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "ANBP is cross-section of a cylinder of length L. The line charge passes through the centre O and perpendicular to paper.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l153jtzw/4fc310a8-4a00-4e0e-972c-dd4b4bd68188/a3845dc0-ab7f-11ec-ba78-b5dfc62886b6/file-1l153jtzx.png)\n\n$$AM = {a \\over 2}$$, $$MO = {{\\sqrt 3 a} \\over 2}$$\n\n$$\\therefore$$ $$\\angle AOM = {\\tan ^{ - 1}}\\left( {{{AM} \\over {OM}}} \\right)$$\n\n$$ = {\\tan ^{ - 1}}\\left( {{1 \\over {\\sqrt 3 }}} \\right) = 30^\\circ $$\n\nElectric flux passing from the whole cylinder\n\n$${\\phi _1} = {{{q_{in}}} \\over {{\\varepsilon _0}}} = {{\\lambda L} \\over {{\\varepsilon _0}}}$$\n\n$$\\therefore$$ Electric flux passing through ABCD plane surface (shown only AB) = Electric flux passing through cylindrical surface ANB\n\n$$ = \\left( {{{60^\\circ } \\over {360^\\circ }}} \\right)({\\phi _1}) = {{\\lambda L} \\over {6{\\varepsilon _0}}}$$\n\n$$\\therefore$$ n = 6",
+      "explanation": "ANBP is cross-section of a cylinder of length L. The line charge passes through the centre O and perpendicular to paper.\n\n![fig](/question-assets/jee-advanced-pyq/img_3a5d448a824720ffe7971d84.png)\n\n$$AM = {a \\over 2}$$, $$MO = {{\\sqrt 3 a} \\over 2}$$\n\n$$\\therefore$$ $$\\angle AOM = {\\tan ^{ - 1}}\\left( {{{AM} \\over {OM}}} \\right)$$\n\n$$ = {\\tan ^{ - 1}}\\left( {{1 \\over {\\sqrt 3 }}} \\right) = 30^\\circ $$\n\nElectric flux passing from the whole cylinder\n\n$${\\phi _1} = {{{q_{in}}} \\over {{\\varepsilon _0}}} = {{\\lambda L} \\over {{\\varepsilon _0}}}$$\n\n$$\\therefore$$ Electric flux passing through ABCD plane surface (shown only AB) = Electric flux passing through cylindrical surface ANB\n\n$$ = \\left( {{{60^\\circ } \\over {360^\\circ }}} \\right)({\\phi _1}) = {{\\lambda L} \\over {6{\\varepsilon _0}}}$$\n\n$$\\therefore$$ n = 6",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58070,11 +58070,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "Consider a concave mirror and a convex lens (refractive index = 1.5) of focal length 10 cm each, separated by a distance of 50 cm in air (refractive index = 1) as shown in the figure. An object is placed at a distance of 15 cm from the mirror. Its erect image formed by this combination has magnification M$_{1}$. When the set-up is kept in a medium of refractive index $${7 \\over 6}$$, the magnification becomes M$_{2}$. The magnitude $$\\left| {{{{M_2}} \\over {{M_1}}}} \\right|$$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l11tsw5s/296032b1-79bc-44ea-b414-85fe2c4872ce/2a3b1d00-a9b3-11ec-ad87-91de349ac429/file-1l11tsw5t.png)",
+      "questionText": "Consider a concave mirror and a convex lens (refractive index = 1.5) of focal length 10 cm each, separated by a distance of 50 cm in air (refractive index = 1) as shown in the figure. An object is placed at a distance of 15 cm from the mirror. Its erect image formed by this combination has magnification M$_{1}$. When the set-up is kept in a medium of refractive index $${7 \\over 6}$$, the magnification becomes M$_{2}$. The magnitude $$\\left| {{{{M_2}} \\over {{M_1}}}} \\right|$$ is\n\n![fig](/question-assets/jee-advanced-pyq/img_4ea4eb6d84c2073d3c46e112.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Case I\n\nReflection from mirror\n\n$${1 \\over f} = {1 \\over v} + {1 \\over u} \\Rightarrow {1 \\over { - 10}} = {1 \\over v} + {1 \\over { - 15}}$$\n\n$$ \\Rightarrow v = - 30$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l153e53y/d68d1235-c6fe-47fc-a5c4-044f4db0ff45/053f17e0-ab7f-11ec-ba78-b5dfc62886b6/file-1l153e53z.png)\n\nFor lens $${1 \\over f} = {1 \\over v} - {1 \\over u}$$\n\n$${1 \\over {10}} = {1 \\over v} - {1 \\over { - 20}}$$\n\n$$v = 20$$\n\n$$\\left| {{M_1}} \\right| = \\left| {{{{v_1}} \\over {{u_1}}}} \\right|\\left| {{{{v_2}} \\over {{u_2}}}} \\right|$$\n\n$$ = \\left( {{{30} \\over {15}}} \\right)\\left( {{{20} \\over {20}}} \\right)$$\n\n$$ = 2 \\times 1 = 2$$ (in air)\n\nCase II :\n\nNow, consider the setup placed in a medium of refractive index $${\\mu {'_1}}$$ = 7/6. The focal length of the mirror does not change. Thus, the distance of the image formed by the mirror and its magnification does not change. The focal length of the lens changes. The refractive index of the lens material is $$\\mu$$$_{2}$ = 1.5. Apply lens maker's formula to get the new focal length of the lens\n\n$${1 \\over {f'}} = \\left( {{{{\\mu _2} - \\mu {'_1}} \\over {\\mu {'_1}}}} \\right)\\left[ {{1 \\over {{R_1}}} - {1 \\over {{R_2}}}} \\right]$$\n\n$$ = {{{\\mu _2} - \\mu {'_1}} \\over {\\mu {'_1}}}{{{\\mu _1}} \\over {{\\mu _2} - {\\mu _1}}}{{{\\mu _2} - {\\mu _1}} \\over {{\\mu _1}}}\\left[ {{1 \\over {{R_1}}} - {1 \\over {{R_2}}}} \\right]$$\n\n$$ = \\left( {{{{\\mu _2} - \\mu {'_1}} \\over {{\\mu _2} - {\\mu _1}}}} \\right)\\left( {{{{\\mu _1}} \\over {\\mu {'_1}}}} \\right){1 \\over f}$$\n\n$$ = \\left( {{{1.5 - 7/6} \\over {1.5 - 1}}} \\right)\\left( {{1 \\over {7/6}}} \\right){1 \\over {10}} = {2 \\over {35}}$$. ..... (1)\n\nAgain using lens formula, $${1 \\over v} - {1 \\over u} = {1 \\over {{f_l}'}}$$\n\n$${1 \\over v} - {1 \\over { - 20}} = {2 \\over {35}} \\Rightarrow {1 \\over v} = {2 \\over {35}} - {1 \\over {20}} = {1 \\over {140}}$$\n\n$$\\therefore$$ v = 140 cm\n\nMagnification, $${m_2}' = {v \\over u} = {{140} \\over { - 20}} = - 7$$\n\nMagnification produced by the combination,\n\n$${M_2} = {m_1} \\times {m_2}' = ( - 2) \\times ( - 7) = 14$$\n\n$$\\therefore$$ $$\\left| {{{{M_2}} \\over {{M_1}}}} \\right| = {{14} \\over 2} = 7$$",
+      "explanation": "Case I\n\nReflection from mirror\n\n$${1 \\over f} = {1 \\over v} + {1 \\over u} \\Rightarrow {1 \\over { - 10}} = {1 \\over v} + {1 \\over { - 15}}$$\n\n$$ \\Rightarrow v = - 30$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b9eecc6119b681725212653a.png)\n\nFor lens $${1 \\over f} = {1 \\over v} - {1 \\over u}$$\n\n$${1 \\over {10}} = {1 \\over v} - {1 \\over { - 20}}$$\n\n$$v = 20$$\n\n$$\\left| {{M_1}} \\right| = \\left| {{{{v_1}} \\over {{u_1}}}} \\right|\\left| {{{{v_2}} \\over {{u_2}}}} \\right|$$\n\n$$ = \\left( {{{30} \\over {15}}} \\right)\\left( {{{20} \\over {20}}} \\right)$$\n\n$$ = 2 \\times 1 = 2$$ (in air)\n\nCase II :\n\nNow, consider the setup placed in a medium of refractive index $${\\mu {'_1}}$$ = 7/6. The focal length of the mirror does not change. Thus, the distance of the image formed by the mirror and its magnification does not change. The focal length of the lens changes. The refractive index of the lens material is $$\\mu$$$_{2}$ = 1.5. Apply lens maker's formula to get the new focal length of the lens\n\n$${1 \\over {f'}} = \\left( {{{{\\mu _2} - \\mu {'_1}} \\over {\\mu {'_1}}}} \\right)\\left[ {{1 \\over {{R_1}}} - {1 \\over {{R_2}}}} \\right]$$\n\n$$ = {{{\\mu _2} - \\mu {'_1}} \\over {\\mu {'_1}}}{{{\\mu _1}} \\over {{\\mu _2} - {\\mu _1}}}{{{\\mu _2} - {\\mu _1}} \\over {{\\mu _1}}}\\left[ {{1 \\over {{R_1}}} - {1 \\over {{R_2}}}} \\right]$$\n\n$$ = \\left( {{{{\\mu _2} - \\mu {'_1}} \\over {{\\mu _2} - {\\mu _1}}}} \\right)\\left( {{{{\\mu _1}} \\over {\\mu {'_1}}}} \\right){1 \\over f}$$\n\n$$ = \\left( {{{1.5 - 7/6} \\over {1.5 - 1}}} \\right)\\left( {{1 \\over {7/6}}} \\right){1 \\over {10}} = {2 \\over {35}}$$. ..... (1)\n\nAgain using lens formula, $${1 \\over v} - {1 \\over u} = {1 \\over {{f_l}'}}$$\n\n$${1 \\over v} - {1 \\over { - 20}} = {2 \\over {35}} \\Rightarrow {1 \\over v} = {2 \\over {35}} - {1 \\over {20}} = {1 \\over {140}}$$\n\n$$\\therefore$$ v = 140 cm\n\nMagnification, $${m_2}' = {v \\over u} = {{140} \\over { - 20}} = - 7$$\n\nMagnification produced by the combination,\n\n$${M_2} = {m_1} \\times {m_2}' = ( - 2) \\times ( - 7) = 14$$\n\n$$\\therefore$$ $$\\left| {{{{M_2}} \\over {{M_1}}}} \\right| = {{14} \\over 2} = 7$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58098,7 +58098,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l15324gj/2a5394f8-bb47-44a0-a73d-0c38e6515447/b708c630-ab7d-11ec-ba78-b5dfc62886b6/file-1l15324gk.png)\n\nGiven situation is shown in the figure. Let acceleration due to gravity at the surface of the planet be g. At height h above planet's surface v = 0.\n\nAccording to question, acceleration due to gravity of the planet at height h above its surface becomes g/4.\n\n$${g_h} = {g \\over 4} = {g \\over {{{\\left( {1 + {h \\over R}} \\right)}^2}}}$$\n\n$$4 = {\\left( {1 + {h \\over R}} \\right)^2} \\Rightarrow 1 + {h \\over R} = 2$$\n\n$${h \\over R} = 1 \\Rightarrow h = R$$.\n\nSo, velocity of the bullet becomes zero at h = R.\n\nAlso, $${v_{esc}} = v\\sqrt N \\Rightarrow \\sqrt {{{2GM} \\over R}} = v\\sqrt N $$ ...... (i)\n\nApplying energy conservation principle,\n\nEnergy of bullet at surface of earth = Energy of bullet at highest point\n\n$${{ - GMm} \\over R} + {1 \\over 2}m{v^2} = {{ - GMm} \\over {2R}}$$\n\n$${1 \\over 2}m{v^2} = {{GMm} \\over {2R}}$$ $$\\therefore$$ $$v = \\sqrt {{{GM} \\over R}} $$\n\nPutting this value in eqn. (i), we get\n\n$$\\sqrt {{{2GM} \\over R}} = \\sqrt {{{NGM} \\over R}} $$\n\n$$\\therefore$$ N = 2",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_87cde61a120e17d12b4a6846.png)\n\nGiven situation is shown in the figure. Let acceleration due to gravity at the surface of the planet be g. At height h above planet's surface v = 0.\n\nAccording to question, acceleration due to gravity of the planet at height h above its surface becomes g/4.\n\n$${g_h} = {g \\over 4} = {g \\over {{{\\left( {1 + {h \\over R}} \\right)}^2}}}$$\n\n$$4 = {\\left( {1 + {h \\over R}} \\right)^2} \\Rightarrow 1 + {h \\over R} = 2$$\n\n$${h \\over R} = 1 \\Rightarrow h = R$$.\n\nSo, velocity of the bullet becomes zero at h = R.\n\nAlso, $${v_{esc}} = v\\sqrt N \\Rightarrow \\sqrt {{{2GM} \\over R}} = v\\sqrt N $$ ...... (i)\n\nApplying energy conservation principle,\n\nEnergy of bullet at surface of earth = Energy of bullet at highest point\n\n$${{ - GMm} \\over R} + {1 \\over 2}m{v^2} = {{ - GMm} \\over {2R}}$$\n\n$${1 \\over 2}m{v^2} = {{GMm} \\over {2R}}$$ $$\\therefore$$ $$v = \\sqrt {{{GM} \\over R}} $$\n\nPutting this value in eqn. (i), we get\n\n$$\\sqrt {{{2GM} \\over R}} = \\sqrt {{{NGM} \\over R}} $$\n\n$$\\therefore$$ N = 2",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58174,7 +58174,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "A conductor (shown in the figure) carrying constant current I is kept in the x-y plane in a uniform magnetic field B. If F is the magnitude of the total magnetic force acting on the conductor, then the correct statements is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l11yhz7s/58a9774a-8ace-48a0-8ade-95b02592c5d5/88562080-a9c5-11ec-a10c-2bf7170d8321/file-1l11yhz7t.png)",
+      "questionText": "A conductor (shown in the figure) carrying constant current I is kept in the x-y plane in a uniform magnetic field B. If F is the magnitude of the total magnetic force acting on the conductor, then the correct statements is/are\n\n![fig](/question-assets/jee-advanced-pyq/img_10933dea99c923be233bac8b.png)",
       "questionType": "multi_correct",
       "options": [
         "if B is along $$\\widehat z$$, F $$ \\propto $$ (L + R)",
@@ -58206,7 +58206,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "Two identical uniform discs roll without slipping on two different surfaces AB and CD (see figure) starting at A and C with linear speeds v$_{1}$ and v$_{2}$, respectively, and always remain in contact with the surfaces. If they reach B and D with the same linear speed and v$_{1}$ = 3 m/s, then v$_{2}$ in m/s is (g = 10 m/s$^{2}$)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l11ya9pf/d43fe6c9-81ad-4cbc-8d79-7308e0b2c6fb/b1f76f30-a9c4-11ec-a10c-2bf7170d8321/file-1l11ya9pg.png)",
+      "questionText": "Two identical uniform discs roll without slipping on two different surfaces AB and CD (see figure) starting at A and C with linear speeds v$_{1}$ and v$_{2}$, respectively, and always remain in contact with the surfaces. If they reach B and D with the same linear speed and v$_{1}$ = 3 m/s, then v$_{2}$ in m/s is (g = 10 m/s$^{2}$)\n\n![fig](/question-assets/jee-advanced-pyq/img_784988eede0ff80aec56c496.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -58230,7 +58230,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "A ring of mass M and radius R is rotating with angular speed $$\\omega$$ about a fixed vertical axis passing through its centre O with two point masses each of mass $${M \\over 8}$$ at rest at O. These masses can move radially outwards along two massless rods fixed on the ring as shown in the figure. At some instant, the angular speed of the system is $${8 \\over 9}$$$$\\omega$$ and one of the masses is at a distance of $${3 \\over 5}$$R from O. At this instant, the distance of the other mass from O is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l135jm1a/b804e34e-63c7-4381-ab19-3d806e6c58fb/de5396e0-aa6d-11ec-95e6-830b8a9bac47/file-1l135jm1b.png)",
+      "questionText": "A ring of mass M and radius R is rotating with angular speed $$\\omega$$ about a fixed vertical axis passing through its centre O with two point masses each of mass $${M \\over 8}$$ at rest at O. These masses can move radially outwards along two massless rods fixed on the ring as shown in the figure. At some instant, the angular speed of the system is $${8 \\over 9}$$$$\\omega$$ and one of the masses is at a distance of $${3 \\over 5}$$R from O. At this instant, the distance of the other mass from O is\n\n![fig](/question-assets/jee-advanced-pyq/img_5fd5a667cc5cf97630abdabe.png)",
       "questionType": "single_correct",
       "options": [
         "$${2 \\over 3}$$R",
@@ -58257,7 +58257,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "Two independent harmonic oscillators of equal masses are oscillating about the origin with angular frequencies $$\\omega$$$_{1}$ and $$\\omega$$$_{2}$ and have total energies E$_{1}$ and E$_{2}$, respectively. The variations of their momenta p with positions x are shown in the figures. If $${a \\over b} = {n^2}$$ and $${a \\over R} = n$$, then the correct equations is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l11z64zo/a88cca7d-3a6b-408a-99b1-cc129e548840/28377840-a9c8-11ec-8265-8513bb2a18eb/file-1l11z64zp.png)",
+      "questionText": "Two independent harmonic oscillators of equal masses are oscillating about the origin with angular frequencies $$\\omega$$$_{1}$ and $$\\omega$$$_{2}$ and have total energies E$_{1}$ and E$_{2}$, respectively. The variations of their momenta p with positions x are shown in the figures. If $${a \\over b} = {n^2}$$ and $${a \\over R} = n$$, then the correct equations is/are\n\n![fig](/question-assets/jee-advanced-pyq/img_f9e9a61e6eb6e9f25f0f6c9c.png)",
       "questionType": "multi_correct",
       "options": [
         "E$_{1}$$$\\omega$$$_{1}$ = E$_{2}$$$\\omega$$$_{2}$",
@@ -58351,11 +58351,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "A Young's double slit interference arrangement with slits S$_{1}$ and S$_{2}$ is immersed in water (refractive index = 4/3) as shown in the figure. The positions of maxima on the surface of water are given by x$^{2}$ = p$^{2}$m$^{2}$$$\\lambda$$$^{2}$ $$-$$ d$^{2}$, where $$\\lambda$$ is the wavelength of light in air (refractive index = 1). 2d is the separation between the slits and m is an integer. The value of p is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l11twg89/f045922b-1609-4d8d-9430-546159b415e3/8d293190-a9b3-11ec-ad87-91de349ac429/file-1l11twg8a.png)",
+      "questionText": "A Young's double slit interference arrangement with slits S$_{1}$ and S$_{2}$ is immersed in water (refractive index = 4/3) as shown in the figure. The positions of maxima on the surface of water are given by x$^{2}$ = p$^{2}$m$^{2}$$$\\lambda$$$^{2}$ $$-$$ d$^{2}$, where $$\\lambda$$ is the wavelength of light in air (refractive index = 1). 2d is the separation between the slits and m is an integer. The value of p is\n\n![fig](/question-assets/jee-advanced-pyq/img_ce38ee7d42cdaa4dce40906c.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l153a9i2/359ec698-d9f0-4dbb-9949-1d5def595a77/99670fa0-ab7e-11ec-ba78-b5dfc62886b6/file-1l153a9i3.png)\n\n$$\\mu ({S_2}P) - {S_1}P = m\\lambda $$\n\n$$ \\Rightarrow \\mu \\sqrt {{d^2} + {x^2}} - \\sqrt {{d^2} + {x^2}} = m\\lambda $$\n\n$$ \\Rightarrow (\\mu - 1)\\sqrt {{d^2} + {x^2}} = m\\lambda $$\n\n$$ \\Rightarrow \\left( {{4 \\over 3} - 1} \\right)\\sqrt {{d^2} + {x^2}} = m\\lambda $$\n\nor, $$\\sqrt {{d^2} + {x^2}} = 3m\\lambda $$\n\nSquaring this equation we get,\n\n$${x^2} = 9{m^2}{\\lambda ^2} - {d^2}$$\n\n$$ \\Rightarrow {p^2} = 9$$ or $$p = 3$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_1ff2697f8b1e22b6a4e1579d.png)\n\n$$\\mu ({S_2}P) - {S_1}P = m\\lambda $$\n\n$$ \\Rightarrow \\mu \\sqrt {{d^2} + {x^2}} - \\sqrt {{d^2} + {x^2}} = m\\lambda $$\n\n$$ \\Rightarrow (\\mu - 1)\\sqrt {{d^2} + {x^2}} = m\\lambda $$\n\n$$ \\Rightarrow \\left( {{4 \\over 3} - 1} \\right)\\sqrt {{d^2} + {x^2}} = m\\lambda $$\n\nor, $$\\sqrt {{d^2} + {x^2}} = 3m\\lambda $$\n\nSquaring this equation we get,\n\n$${x^2} = 9{m^2}{\\lambda ^2} - {d^2}$$\n\n$$ \\Rightarrow {p^2} = 9$$ or $$p = 3$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58375,7 +58375,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "A particle of unit mass is moving along the x-axis under the\ninfluence of a force and its total energy is conserved. Four\npossible forms of the potential energy of the particle are given\nin Column I (a and U$_{0}$\n are constants). Match the potential\nenergies in Column I to the corresponding statement(s) in\nColumn II:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l139c1wo/56d63edf-a53c-422e-8374-149260cd39a2/b0a17280-aa7c-11ec-beee-7b7448e3f0ef/file-1l139c1wp.png)",
+      "questionText": "A particle of unit mass is moving along the x-axis under the\ninfluence of a force and its total energy is conserved. Four\npossible forms of the potential energy of the particle are given\nin Column I (a and U$_{0}$\n are constants). Match the potential\nenergies in Column I to the corresponding statement(s) in\nColumn II:\n\n![fig](/question-assets/jee-advanced-pyq/img_7f4023a9885c56eed5791f09.png)",
       "questionType": "single_correct",
       "options": [
         "(A)→(P), (Q), (R); (B)→(Q), (S); (C)→(P), (Q), (R), (S); (D)→(P), (R), (T)",
@@ -58402,11 +58402,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The number of resonance structure for N is _________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13htfpf/630d275a-fa80-40ed-b203-4eac57ae6d16/dd13ea20-aa9d-11ec-9e36-1782c85ce4cb/file-1l13htfpg.png)",
+      "questionText": "The number of resonance structure for N is _________.\n\n![fig](/question-assets/jee-advanced-pyq/img_767a5dab07259ab24a4d8314.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The possible resonance structures for the given compound on loss of proton are as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13i0qo3/e4314258-049c-46d8-a617-28e0b1b831bf/a8360530-aa9e-11ec-9e36-1782c85ce4cb/file-1l13i0qo4.png)\n\nHence, the number of possible resonance structures is nine.",
+      "explanation": "The possible resonance structures for the given compound on loss of proton are as follows:\n\n![fig](/question-assets/jee-advanced-pyq/img_a7b542706b6305428cbe1e93.png)\n\nHence, the number of possible resonance structures is nine.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58426,16 +58426,16 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The major product of the following reaction is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13we3wv/f8ccbbdb-2e44-4393-9ba9-133483f2c3f9/dbc4bdf0-aad6-11ec-b70c-c9cdb7dbf989/file-1l13we3ww.png)",
+      "questionText": "The major product of the following reaction is\n\n![fig](/question-assets/jee-advanced-pyq/img_af046d1a149650af20702ae9.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13wimwd/e619c14b-07cc-409f-942d-1e62e07bd599/59ac08e0-aad7-11ec-b70c-c9cdb7dbf989/file-1l13wimwe.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13wjaes/2ddc8290-2a18-4ba1-915f-fe9b5320d859/6bd58a50-aad7-11ec-b70c-c9cdb7dbf989/file-1l13wjaet.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13wjvdi/82c173ee-949f-4b6b-8819-ad32dd811ee8/7c073360-aad7-11ec-b70c-c9cdb7dbf989/file-1l13wjvdj.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13wkfnd/c64a60cf-efc1-4be1-b175-6e4aa03dc51b/8bb07290-aad7-11ec-b70c-c9cdb7dbf989/file-1l13wkfne.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_398c9febce00a65ca26d0e08.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_506885b581bd02cdafa93a0a.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_798c8bda20a87deb3bcc0f96.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7b4e7b9ade7233f4be8a0af4.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction proceeds via intramolecular aldol condensation of the given diketone. The enolate formed on abstraction of proton adds to the second ketone group followed by cyclization to a six-membered ring.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13wrbh2/94288cdb-d94a-4500-be4c-3d12c26eba4f/4b20c760-aad8-11ec-b70c-c9cdb7dbf989/file-1l13wrbh3.png)",
+      "explanation": "The reaction proceeds via intramolecular aldol condensation of the given diketone. The enolate formed on abstraction of proton adds to the second ketone group followed by cyclization to a six-membered ring.\n\n![fig](/question-assets/jee-advanced-pyq/img_45e4661162f7d7a7b2d67bd7.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -58453,11 +58453,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The total number of stereoisomers that can exist for M is ___________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13w56j9/7d919a01-b0f8-459d-a6f3-7c50c2038591/e382f850-aad5-11ec-b70c-c9cdb7dbf989/file-1l13w56ja.png)",
+      "questionText": "The total number of stereoisomers that can exist for M is ___________.\n\n![fig](/question-assets/jee-advanced-pyq/img_8247aa62e811786ade427a5a.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The total number of stereo isomers = 2$^{n}$ = 2$^{2}$ = 4, where n is the number of chiral centres.\n\nHowever, in bridge/bicycle compounds, the number of stereo-isomers is equal to the number of chiral centres because no carbon centres rotation is possible. Therefore, two stereoisomers would be possible for the given compound.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13w918o/43682991-309b-44c0-b411-b927a39db62f/4ea8c790-aad6-11ec-b70c-c9cdb7dbf989/file-1l13w918p.png)",
+      "explanation": "The total number of stereo isomers = 2$^{n}$ = 2$^{2}$ = 4, where n is the number of chiral centres.\n\nHowever, in bridge/bicycle compounds, the number of stereo-isomers is equal to the number of chiral centres because no carbon centres rotation is possible. Therefore, two stereoisomers would be possible for the given compound.\n\n![fig](/question-assets/jee-advanced-pyq/img_6f1f52e77ddee483c5f0413a.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58477,16 +58477,16 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The structure of D-(+)-glucose is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13ihj97/e52a95ca-3610-4caa-b41b-05838a3cfd73/7b3d58b0-aaa0-11ec-9e36-1782c85ce4cb/file-1l13ihj98.png)\n\nThe structure of L-($$-$$)-glucose is",
+      "questionText": "The structure of D-(+)-glucose is\n\n![fig](/question-assets/jee-advanced-pyq/img_a0ed2e4d24a2309b356673f8.png)\n\nThe structure of L-($$-$$)-glucose is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13ikjwm/1a40c2ac-fcd4-4916-ae2d-2780809656ad/cf2b8d70-aaa0-11ec-9e36-1782c85ce4cb/file-1l13ikjwo.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13il2du/d507d360-07ce-4555-bde8-b66039fb0023/dd719320-aaa0-11ec-9e36-1782c85ce4cb/file-1l13il2dv.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13ilihs/c96f6061-cf86-473f-8b34-f70c2121155c/e9e34e00-aaa0-11ec-9e36-1782c85ce4cb/file-1l13iliht.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13ilyh8/55468259-737f-4743-8a30-e9a0f4c4b8b1/f63c50c0-aaa0-11ec-9e36-1782c85ce4cb/file-1l13ilyh9.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_6c0d1ebb568bc6f27041307f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_3669a139a10c55d15e17c326.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b3361aea0ccc602bd5db04a2.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_69e8145c4ba5fd3e49eceeda.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In D-(+)-glucose the OH group attached to the last stereocentre is on the right hand side while in L-($$-$$)-glucose it is on left hand side. The structure of L-($$-$$)-glucose is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13iny7c/ecc8e242-f9c1-484f-85ae-145b692b7b8b/2da46d90-aaa1-11ec-9e36-1782c85ce4cb/file-1l13iny7d.png)",
+      "explanation": "In D-(+)-glucose the OH group attached to the last stereocentre is on the right hand side while in L-($$-$$)-glucose it is on left hand side. The structure of L-($$-$$)-glucose is\n\n![fig](/question-assets/jee-advanced-pyq/img_b23913274b73bc022810d7d5.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -58508,7 +58508,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l14fn9zz/fec728d8-cba0-4b3d-8605-d1f2ec4b832b/2834cef0-ab22-11ec-aac4-3998acfb8613/file-1l14fna00.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l14fp6mu/230569d3-fd89-4601-99f9-97c15c246a19/5d39a760-ab22-11ec-aac4-3998acfb8613/file-1l14fp6mv.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_fad046376b403a2d6ac2bfc6.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_06b21b34077d266bda812912.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58528,13 +58528,13 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The % yield of ammonia as a function of time in the reaction\n\nN$_{2}$(g) + 3H$_{2}$(g) $$\\rightleftharpoons$$ 2NH$_{3}$(g), $$\\Delta$$H < 0 at (P, T$_{1}$) is given below:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13lh7vf/57033890-fe1f-4aa7-b7c5-cd1495c239d3/2dd58eb0-aaac-11ec-a1ba-7b8847ede30d/file-1l13lh7vg.png)\n\nIf this reactions is conducted at (P, T$_{2}$), with T$_{2}$ > T$_{1}$, the % yield of ammonia as a function of time is represented by",
+      "questionText": "The % yield of ammonia as a function of time in the reaction\n\nN$_{2}$(g) + 3H$_{2}$(g) $$\\rightleftharpoons$$ 2NH$_{3}$(g), $$\\Delta$$H < 0 at (P, T$_{1}$) is given below:\n\n![fig](/question-assets/jee-advanced-pyq/img_18eb66c3c4626b360975ae13.png)\n\nIf this reactions is conducted at (P, T$_{2}$), with T$_{2}$ > T$_{1}$, the % yield of ammonia as a function of time is represented by",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13ljvo6/c248ab7f-edb5-449c-bf39-46c1d17473a4/77d61b60-aaac-11ec-a1ba-7b8847ede30d/file-1l13ljvo7.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13lkhjh/7bc05656-5e0d-4334-89c4-c65af02a2e28/88bae7d0-aaac-11ec-a1ba-7b8847ede30d/file-1l13lkhji.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13ll0cj/3457cd56-1f2a-461c-9426-d6e76ea2ba47/97421530-aaac-11ec-a1ba-7b8847ede30d/file-1l13ll0ck.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13llo0v/d618879d-7da7-4e27-be70-2d755cdbb803/a98c3e00-aaac-11ec-a1ba-7b8847ede30d/file-1l13llo0w.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_3465f9bf6f69e17a457b2ec8.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_46c25b2d4980f775dfa1d69b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_27a74b98d356f5d001c2d05f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_c2add6de47390dc63f6a2e56.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "The equilibrium yield of ammonia gets lowered with the increase of temperature. However, at higher temperature the initial rate of forward reaction would be greater than at lower temperature that is why the percentage yield of NH$_{3}$ would be more initially.",
@@ -58555,16 +58555,16 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The major product of the reaction is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13v83u3/760e4f2c-58e4-4091-99e3-88441ba56dc1/4bb993b0-aad2-11ec-8191-0959af934e62/file-1l13v83u4.png)",
+      "questionText": "The major product of the reaction is\n\n![fig](/question-assets/jee-advanced-pyq/img_10a9d711bfdcc8bb5beca1cb.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13v9xh3/4bdc577c-4e17-48f7-8457-98f280c25054/7e6dec70-aad2-11ec-8191-0959af934e62/file-1l13v9xh4.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13vaoog/0383f6f0-1488-414e-b718-ce06efbc982d/9371de10-aad2-11ec-8191-0959af934e62/file-1l13vaooh.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13vc4dp/115a05ae-f6c5-437b-b693-5065f85b6d1e/bb61ddd0-aad2-11ec-8191-0959af934e62/file-1l13vc4dq.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13vdmgw/17e6ade9-8081-46a4-8060-ac21a079a5fc/e52a2000-aad2-11ec-8191-0959af934e62/file-1l13vdmgx.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_2530aad7cddaf7a59e1b2180.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_c987dbeb767096d74d5aaec1.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_650051c9cc0c68900e0b7044.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_ed72b2feafbf17445a389885.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l13vinc1/e4d9ba47-ff6d-4991-a42d-85e949861424/70e0e110-aad3-11ec-8191-0959af934e62/file-1l13vinc2.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_7d9b52bdebf2f21001d8021e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58586,7 +58586,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The spin only magnetic moment is given by $$\\mu = \\sqrt {n(n + 1)} $$, where n is the number of unpaired electrons.\n\nFe$^{3+}$ complex with weak field ligand SCN$$-$$ contains five unpaired electrons.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l14ehvh5/756cb51e-812a-422c-b090-ae302433b7a2/a8d00890-ab1d-11ec-aac4-3998acfb8613/file-1l14ehvh6.png)\n\nTherefore, $$\\mu$$ = 5.9 BM.\n\nFe$^{3+}$ complex with strong field ligand CN$$-$$ contains one unpaired electron.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l14eikhv/dddda4d8-358c-4936-af34-655b3465c680/bc23d930-ab1d-11ec-aac4-3998acfb8613/file-1l14eikhw.png)\n\nTherefore, $$\\mu$$ = 1.73 BM.\n\nThus, the difference in spin only magnetic moment is $$\\approx$$ 4.",
+      "explanation": "The spin only magnetic moment is given by $$\\mu = \\sqrt {n(n + 1)} $$, where n is the number of unpaired electrons.\n\nFe$^{3+}$ complex with weak field ligand SCN$$-$$ contains five unpaired electrons.\n\n![fig](/question-assets/jee-advanced-pyq/img_90f772e7f384a9a1d196cb22.png)\n\nTherefore, $$\\mu$$ = 5.9 BM.\n\nFe$^{3+}$ complex with strong field ligand CN$$-$$ contains one unpaired electron.\n\n![fig](/question-assets/jee-advanced-pyq/img_5d91ccc36300c4351f29ff3f.png)\n\nTherefore, $$\\mu$$ = 1.73 BM.\n\nThus, the difference in spin only magnetic moment is $$\\approx$$ 4.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58665,13 +58665,13 @@
       "questionText": "Compound(s) that on hydrogenation produce(s) optically inactive compound(s) is(are)",
       "questionType": "multi_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13i6nb3/11023713-daf1-488e-b7fa-8d04bbb017e6/4c785800-aa9f-11ec-9e36-1782c85ce4cb/file-1l13i6nb4.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13i7732/47ab22cd-043f-43bd-857b-f36a492de9ab/5bbf2be0-aa9f-11ec-9e36-1782c85ce4cb/file-1l13i7733.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13i7nsd/03237933-6f94-41c1-9f4e-74ee3e67f44c/68a63dd0-aa9f-11ec-9e36-1782c85ce4cb/file-1l13i7nse.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l13i82oj/793ed3f4-b36f-4789-bb00-22ae20b86bf0/7427a540-aa9f-11ec-9e36-1782c85ce4cb/file-1l13i82ok.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_abdfccb08d5916e602efe068.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_720bc012779718e55c3ec870.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_cfeb5bcf0ceb1f94eb20c362.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_71fa5c08de7c0220f46c86e0.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l13ibg2i/5524b190-6f77-466b-86e4-05efcf0442da/d1ec77a0-aa9f-11ec-9e36-1782c85ce4cb/file-1l13ibg2j.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13ibzpi/e3801ba1-96a4-44e9-b366-fba83e84a22a/e1184970-aa9f-11ec-9e36-1782c85ce4cb/file-1l13ibzpj.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13icnrz/e9bb6df7-8a10-4e2d-9178-d59db5819c8a/f3afcef0-aa9f-11ec-9e36-1782c85ce4cb/file-1l13icns0.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13iddcw/d70b6c5b-f3b7-489d-89f9-874684793e94/07728e00-aaa0-11ec-9e36-1782c85ce4cb/file-1l13iddcx.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_2abd902049cdf826617ab7a7.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_4b158222cab4896629cd08b2.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_b31740841aa97f4232e8ea26.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_3cd21bfee37e655500a55da3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58693,16 +58693,16 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "In the following reaction, the major product is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l14dxewa/02767183-fe9d-4d6c-a832-97c17b9a1ab6/6fd290a0-ab1b-11ec-aac4-3998acfb8613/file-1l14dxewb.png)",
+      "questionText": "In the following reaction, the major product is\n\n![fig](/question-assets/jee-advanced-pyq/img_dee4968851c8e24fd66d544d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l14dzc5z/e4a99b98-b613-49a5-be3c-0112b8136719/a554d670-ab1b-11ec-aac4-3998acfb8613/file-1l14dzc60.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l14e28zs/ba82a95c-d961-4954-9376-5538c0a9aefa/f64f1f90-ab1b-11ec-aac4-3998acfb8613/file-1l14e28zt.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l14e38mi/c2e64c61-3339-4484-9295-ad50d7656e87/11d52ca0-ab1c-11ec-aac4-3998acfb8613/file-1l14e38mj.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l14e47d7/c237d563-5ad8-4150-8074-929adbd8de5c/2cab71b0-ab1c-11ec-aac4-3998acfb8613/file-1l14e47d8.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_0cf6612e8854657e45ee0e59.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_50e9b9c2531932256c0ec9de.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d87723119990e24c51b0862a.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_689a2426c50a49880b3cfb8f.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "1, 4-addition is the major product as it is the result of the formation of a stable allylic carbocation.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l14e9csa/cebf3f63-2fa5-4e83-a5c3-23ee212dd127/bbe6c5a0-ab1c-11ec-aac4-3998acfb8613/file-1l14e9csb.png)",
+      "explanation": "1, 4-addition is the major product as it is the result of the formation of a stable allylic carbocation.\n\n![fig](/question-assets/jee-advanced-pyq/img_6d6fd5fe48d7b7f4cb387d2a.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -58783,7 +58783,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The structure of N$_{2}$O$_{3}$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l13v4vzh/8ba8723e-1ec0-4846-bced-d45f7fcfaf0a/f23bb9d0-aad1-11ec-8191-0959af934e62/file-1l13v4vzi.png)\n\nTherefore, the total number of lone pairs is 8.",
+      "explanation": "The structure of N$_{2}$O$_{3}$ is\n\n![fig](/question-assets/jee-advanced-pyq/img_c91305ff63a7d33dc36a4f59.png)\n\nTherefore, the total number of lone pairs is 8.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59545,7 +59545,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 2 Offline",
-      "questionText": "A parallel plate capacitor having plates of area S and plate separation d, has capacitance C$_{1}$ in air. When two dielectrics of different relative permittivities ($$\\varepsilon $$$_{1}$ = 2 and $$\\varepsilon $$$_{2}$ = 4) are introduced between the two plates as shown in the figure, the capacitance becomes C$_{2}$. The ratio $${{{C_2}} \\over {{C_1}}}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0wn7s3z/a2616b50-b1b4-4fe0-a2fa-f1eb091b0abb/7d16c100-a6d9-11ec-bd73-d1f19edd5c44/file-1l0wn7s40.png)",
+      "questionText": "A parallel plate capacitor having plates of area S and plate separation d, has capacitance C$_{1}$ in air. When two dielectrics of different relative permittivities ($$\\varepsilon $$$_{1}$ = 2 and $$\\varepsilon $$$_{2}$ = 4) are introduced between the two plates as shown in the figure, the capacitance becomes C$_{2}$. The ratio $${{{C_2}} \\over {{C_1}}}$$ is\n\n![fig](/question-assets/jee-advanced-pyq/img_3ce0e8b83eb96fb8cff49b39.png)",
       "questionType": "single_correct",
       "options": [
         "$${6 \\over 5}$$",
@@ -59572,11 +59572,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 2 Offline",
-      "questionText": "In the following circuit, the current through the resistor R(=2$$\\Omega$$) is I amperes. The value of I is :\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0wo5lvh/e4dedb79-50ac-4e93-83b4-dcb2bb1ca4ea/29c851e0-a6dd-11ec-927d-c55e47b0758b/file-1l0wo5lvi.png)",
+      "questionText": "In the following circuit, the current through the resistor R(=2$$\\Omega$$) is I amperes. The value of I is :\n\n![fig](/question-assets/jee-advanced-pyq/img_4c11dbac83e0adf00f90b0ec.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Consider the following figure:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0yma92k/6558d88f-f03d-4d17-b563-cb686a2dffdd/69fa5ac0-a7ef-11ec-82ec-9768dcc201cf/file-1l0yma92l.png)\n\nACGA constitutes a Wheatstone bridge; hence, 8 $$\\Omega$$ is redundant and hence can be removed. Therefore,\n\n$${R_{AG}} = {{3 \\times 6} \\over 9} = \\,2\\,\\Omega $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ymb1y1/620d5488-5e46-44df-94c3-6b4e67f3e5d9/80485890-a7ef-11ec-82ec-9768dcc201cf/file-1l0ymb1y2.png)\n\nAGDFA again constitutes a Wheatstone bridge 10 $$\\Omega$$ which is redundant and hence can be removed.\n\n$${R_{AB}} = {{6 \\times 18} \\over {24}} = 4.5\\,\\,\\Omega $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ymcbzr/48e20e07-a79f-456c-acb2-29e412c0358f/a3da7c70-a7ef-11ec-82ec-9768dcc201cf/file-1l0ymcbzs.png)\n\n$$I = {{6.5} \\over {6.5}} = 1\\,A$$",
+      "explanation": "Consider the following figure:\n\n![fig](/question-assets/jee-advanced-pyq/img_c2fc2bb50ad227e93a4de082.png)\n\nACGA constitutes a Wheatstone bridge; hence, 8 $$\\Omega$$ is redundant and hence can be removed. Therefore,\n\n$${R_{AG}} = {{3 \\times 6} \\over 9} = \\,2\\,\\Omega $$\n\n![fig](/question-assets/jee-advanced-pyq/img_8037f061cc91168faacfff45.png)\n\nAGDFA again constitutes a Wheatstone bridge 10 $$\\Omega$$ which is redundant and hence can be removed.\n\n$${R_{AB}} = {{6 \\times 18} \\over {24}} = 4.5\\,\\,\\Omega $$\n\n![fig](/question-assets/jee-advanced-pyq/img_b1e6a571be243184959b04b5.png)\n\n$$I = {{6.5} \\over {6.5}} = 1\\,A$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59660,7 +59660,7 @@
         "$$\\overrightarrow E $$ is uniform and both its magnitude and direction depend on $$\\overrightarrow a $$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let $$\\rho$$ be the charge density of the spherical charge distribution of radius r$_{1}$ centred at the origin O. A spherical cavity of radius r$_{2}$ centred at P with distance OP = a = r$_{1}$ $$-$$ r$_{2}$ is made in the spherical charge distribution.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ylv7iz/24858224-e5bf-4e7c-ad02-a36838e6378d/c7a5eab0-a7ed-11ec-82ec-9768dcc201cf/file-1l0ylv7j0.png)\n\nThe sphere with cavity is equivalent to a sphere of uniform charge density $$-$$$$\\rho$$ and radius r$_{2}$ centred at P embedded in the original sphere. Thus, the electric field at a point Q in the cavity is superposition of (i) electric field at Q due to the sphere of charge density $$\\rho$$ and radius r$_{1}$ centred at O (say $$\\overrightarrow E $$$_{1}$), and (ii) electric field at Q due to the sphere of charge density $$-$$$$\\rho$$ and radius r$_{2}$ centred at P (say $$\\overrightarrow E $$$_{2}$). Let $$\\overrightarrow a $$, $$\\overrightarrow r $$, and $$\\overrightarrow r $$ $$-$$ $$\\overrightarrow a $$ be the vectors as shown in the figure. The electric fields $$\\overrightarrow E $$$_{1}$, $$\\overrightarrow E $$$_{2}$, and their superposition $$\\overrightarrow E $$$_{12}$ are given by\n\n$${\\overrightarrow E _1} = {1 \\over {4\\pi { \\in _0}}}{{{4 \\over 3}\\pi |\\overrightarrow r {|^3}\\rho } \\over {|\\overrightarrow r {|^2}}}\\widehat r = {\\rho \\over {3{ \\in _0}}}\\overrightarrow r $$,\n\n$${\\overrightarrow E _2} = - {\\rho \\over {3{ \\in _0}}}(\\overrightarrow r - \\overrightarrow a )$$,\n\n$${\\overrightarrow E _{12}} = {\\overrightarrow E _1} + {\\overrightarrow E _2} = {\\rho \\over {3{ \\in _0}}}\\overrightarrow a $$.\n\nThus, the electric field at a point within the cavity is uniform and its magnitude and direction both depend on $$\\overrightarrow a $$.",
+      "explanation": "Let $$\\rho$$ be the charge density of the spherical charge distribution of radius r$_{1}$ centred at the origin O. A spherical cavity of radius r$_{2}$ centred at P with distance OP = a = r$_{1}$ $$-$$ r$_{2}$ is made in the spherical charge distribution.\n\n![fig](/question-assets/jee-advanced-pyq/img_6b641bef90734250ad2ddd10.png)\n\nThe sphere with cavity is equivalent to a sphere of uniform charge density $$-$$$$\\rho$$ and radius r$_{2}$ centred at P embedded in the original sphere. Thus, the electric field at a point Q in the cavity is superposition of (i) electric field at Q due to the sphere of charge density $$\\rho$$ and radius r$_{1}$ centred at O (say $$\\overrightarrow E $$$_{1}$), and (ii) electric field at Q due to the sphere of charge density $$-$$$$\\rho$$ and radius r$_{2}$ centred at P (say $$\\overrightarrow E $$$_{2}$). Let $$\\overrightarrow a $$, $$\\overrightarrow r $$, and $$\\overrightarrow r $$ $$-$$ $$\\overrightarrow a $$ be the vectors as shown in the figure. The electric fields $$\\overrightarrow E $$$_{1}$, $$\\overrightarrow E $$$_{2}$, and their superposition $$\\overrightarrow E $$$_{12}$ are given by\n\n$${\\overrightarrow E _1} = {1 \\over {4\\pi { \\in _0}}}{{{4 \\over 3}\\pi |\\overrightarrow r {|^3}\\rho } \\over {|\\overrightarrow r {|^2}}}\\widehat r = {\\rho \\over {3{ \\in _0}}}\\overrightarrow r $$,\n\n$${\\overrightarrow E _2} = - {\\rho \\over {3{ \\in _0}}}(\\overrightarrow r - \\overrightarrow a )$$,\n\n$${\\overrightarrow E _{12}} = {\\overrightarrow E _1} + {\\overrightarrow E _2} = {\\rho \\over {3{ \\in _0}}}\\overrightarrow a $$.\n\nThus, the electric field at a point within the cavity is uniform and its magnitude and direction both depend on $$\\overrightarrow a $$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59687,7 +59687,7 @@
         "NA of S$_{1}$ placed in air is the same as that of S$_{2}$ placed in water"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let the whole structure be placed in the medium of refractive index n$_{0}$. From geometry, if the angle of incidence at Q is $$\\theta$$ then the angle of refraction at P is 90$$^\\circ$$ $$-$$ $$\\theta$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ym6ht0/c18c24e8-91e1-4fbb-b328-94c06a5239b7/017d3d50-a7ef-11ec-82ec-9768dcc201cf/file-1l0ym6ht1.png)\n\nThe ray will undergo total internal reflection at Q if the angle of incidence at Q is greater than or equal to the critical angle i.e.,\n\n$$\\theta$$ $$\\ge$$ $$\\theta$$$_{c}$ = sin$$-$$1(n$_{2}$ / n$_{1}$). ........ (1)\n\nApply Snell's law for refraction at P to get\n\nn$_{0}$ sin i = n$_{1}$ sin(90$$^\\circ$$ $$-$$ $$\\theta$$) = n$_{1}$ cos$$\\theta$$\n\n= $${n_1}\\sqrt {1 - {{\\sin }^2}\\theta } $$. ...... (2)\n\nFrom equation (2), the angle of incidence is maximum (i = i$_{m}$) when $$\\theta$$ is minimum i.e., when $$\\theta$$ = $$\\theta$$$_{c}$ (from equation (1)). Thus, the numerical aperture is given by\n\n$$NA = \\sin {i_m} = {{{n_1}\\sqrt {1 - {{\\sin }^2}{\\theta _c}} } \\over {{n_0}}} = {{\\sqrt {n_1^2 - n_2^2} } \\over {{n_0}}}$$ ........ (3)\n\nSubstitute $${n_1} = \\sqrt {45} /4$$ and $${n_2} = 3/2$$ in equation (3) to get the numerical aperture for the structure S$_{1}$ is\n\n$$N{A_1} = {{\\sqrt {45/16 - 9/4} } \\over {{n_0}}} = {3 \\over {4{n_0}}}$$ ...... (4)\n\nSimilarly, substitute n$_{1}$ = 8/4 and n$_{2}$ = 7/5 in equation (3) to get the numerical aperture for the structure S$_{2}$ as\n\n$$N{A_2} = {{\\sqrt {64/25 - 49/25} } \\over {{n_0}}} = {{\\sqrt {15} } \\over {5{n_0}}}$$ ...... (5)\n\nIn case (A), substitute n$_{0}$ = 4/3 in equation (4) to get NA$_{1}$ = 9/16 and substitute n$_{0}$ = 16/3$$\\sqrt15$$ in equation (5) to get NA$_{2}$ = 9/16.\n\nIn case (B), substitute n$_{0}$ = 6/$$\\sqrt15$$ in equation (4) to get NA$_{1}$ = $$\\sqrt15$$/8 and substitute n$_{0}$ = 4/3 in equation (5) to get NA$_{2}$ = 3$$\\sqrt15$$/20.\n\nIn case (C), substitute n$_{0}$ = 1 in equation (4) to get NA$_{1}$ = 3/4 and substitute n$_{0}$ = 4/$$\\sqrt15$$ equation (5) to get NA$_{2}$ = 3/4.\n\nIn case (D), substitute n$_{0}$ = 1 in equation (4) to get NA$_{1}$ = 3/4 and substitute n$_{0}$ = 4/3 equation (5) to get NA$_{2}$ = 3$$\\sqrt15$$/20.",
+      "explanation": "Let the whole structure be placed in the medium of refractive index n$_{0}$. From geometry, if the angle of incidence at Q is $$\\theta$$ then the angle of refraction at P is 90$$^\\circ$$ $$-$$ $$\\theta$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_f8176feda5699e3d9faceee6.png)\n\nThe ray will undergo total internal reflection at Q if the angle of incidence at Q is greater than or equal to the critical angle i.e.,\n\n$$\\theta$$ $$\\ge$$ $$\\theta$$$_{c}$ = sin$$-$$1(n$_{2}$ / n$_{1}$). ........ (1)\n\nApply Snell's law for refraction at P to get\n\nn$_{0}$ sin i = n$_{1}$ sin(90$$^\\circ$$ $$-$$ $$\\theta$$) = n$_{1}$ cos$$\\theta$$\n\n= $${n_1}\\sqrt {1 - {{\\sin }^2}\\theta } $$. ...... (2)\n\nFrom equation (2), the angle of incidence is maximum (i = i$_{m}$) when $$\\theta$$ is minimum i.e., when $$\\theta$$ = $$\\theta$$$_{c}$ (from equation (1)). Thus, the numerical aperture is given by\n\n$$NA = \\sin {i_m} = {{{n_1}\\sqrt {1 - {{\\sin }^2}{\\theta _c}} } \\over {{n_0}}} = {{\\sqrt {n_1^2 - n_2^2} } \\over {{n_0}}}$$ ........ (3)\n\nSubstitute $${n_1} = \\sqrt {45} /4$$ and $${n_2} = 3/2$$ in equation (3) to get the numerical aperture for the structure S$_{1}$ is\n\n$$N{A_1} = {{\\sqrt {45/16 - 9/4} } \\over {{n_0}}} = {3 \\over {4{n_0}}}$$ ...... (4)\n\nSimilarly, substitute n$_{1}$ = 8/4 and n$_{2}$ = 7/5 in equation (3) to get the numerical aperture for the structure S$_{2}$ as\n\n$$N{A_2} = {{\\sqrt {64/25 - 49/25} } \\over {{n_0}}} = {{\\sqrt {15} } \\over {5{n_0}}}$$ ...... (5)\n\nIn case (A), substitute n$_{0}$ = 4/3 in equation (4) to get NA$_{1}$ = 9/16 and substitute n$_{0}$ = 16/3$$\\sqrt15$$ in equation (5) to get NA$_{2}$ = 9/16.\n\nIn case (B), substitute n$_{0}$ = 6/$$\\sqrt15$$ in equation (4) to get NA$_{1}$ = $$\\sqrt15$$/8 and substitute n$_{0}$ = 4/3 in equation (5) to get NA$_{2}$ = 3$$\\sqrt15$$/20.\n\nIn case (C), substitute n$_{0}$ = 1 in equation (4) to get NA$_{1}$ = 3/4 and substitute n$_{0}$ = 4/$$\\sqrt15$$ equation (5) to get NA$_{2}$ = 3/4.\n\nIn case (D), substitute n$_{0}$ = 1 in equation (4) to get NA$_{1}$ = 3/4 and substitute n$_{0}$ = 4/3 equation (5) to get NA$_{2}$ = 3$$\\sqrt15$$/20.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -59736,11 +59736,11 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 2 Offline",
-      "questionText": "A monochromatic beam of light is incident at 60$$^\\circ$$ on one face of an equilateral prism of refractive index n and emerges from the opposite face making an angle $$\\theta$$(n) with the normal (see figure). For n = $$\\sqrt 3 $$ the value of $$\\theta$$ is 60$$^\\circ$$ and $${{d\\theta } \\over {dn}} = m$$. The value of m is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0woalyy/dea93545-f9eb-4f7c-a55f-2e43eb0657ee/b4e6f1a0-a6dd-11ec-927d-c55e47b0758b/file-1l0woalyz.png)",
+      "questionText": "A monochromatic beam of light is incident at 60$$^\\circ$$ on one face of an equilateral prism of refractive index n and emerges from the opposite face making an angle $$\\theta$$(n) with the normal (see figure). For n = $$\\sqrt 3 $$ the value of $$\\theta$$ is 60$$^\\circ$$ and $${{d\\theta } \\over {dn}} = m$$. The value of m is\n\n![fig](/question-assets/jee-advanced-pyq/img_84bf34e8189bea4e71da1ebc.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l0ymetet/f154a723-40f5-42f5-9a6f-e6aad63e7459/e8ed4950-a7ef-11ec-82ec-9768dcc201cf/file-1l0ymeteu.png)\n\nUsing Snell's law:\n\n$$\\sin 60^\\circ = n\\sin {r_1}$$ ..... (1)\n\n$$\\sin {r_1} = {{\\sqrt 3 } \\over {2 \\times \\sqrt 3 }} = {1 \\over 2}$$\n\n$${r_1} = 30^\\circ $$\n\nAlso,\n\n$$n\\sin {r_2} = 1\\sin \\theta $$\n\nAlso\n\n$${r_1} + {r_2} = A = 60^\\circ $$\n\nTherefore,\n\n$$n\\sin (60^\\circ - {r_1}) = 1\\sin \\theta $$ ....... (2)\n\nDifferentiating on both sides, we get\n\n$$\\sin (60^\\circ - {r_1}) - n\\cos (60^\\circ - {r_1}){{d{r_1}} \\over {dn}} = \\cos \\theta {{d\\theta } \\over {dn}}$$\n\nDifferentiating Eq. (1) on both sides, we get\n\n$$0 = \\sin {r_1} + n\\cos {r_1}{{d{r_1}} \\over {dn}}$$\n\n$$0 = {1 \\over 2} + \\sqrt 3 .{{\\sqrt 3 } \\over 2}{{d{r_1}} \\over {dn}}$$\n\nTherefore,\n\n$${{d{r_1}} \\over {dn}} = {{ - 1} \\over 3}$$\n\nHence, substituting $${r_1} = 30^\\circ $$, we get\n\n$${{d{r_1}} \\over {dn}} = {{ - 1} \\over 3}$$\n\nNow, $$\\sin 30^\\circ - \\sqrt 3 \\cos 30^\\circ \\left( { - {1 \\over 3}} \\right) = \\cos 60^\\circ {{d\\theta } \\over {dn}}$$\n\n$${1 \\over 2} + {3 \\over {2 \\times 3}} = {1 \\over 2}{{d\\theta } \\over {dn}}$$\n\n$${{d\\theta } \\over {dn}} = 2$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_4e32b95c3ea846e1f03c288c.png)\n\nUsing Snell's law:\n\n$$\\sin 60^\\circ = n\\sin {r_1}$$ ..... (1)\n\n$$\\sin {r_1} = {{\\sqrt 3 } \\over {2 \\times \\sqrt 3 }} = {1 \\over 2}$$\n\n$${r_1} = 30^\\circ $$\n\nAlso,\n\n$$n\\sin {r_2} = 1\\sin \\theta $$\n\nAlso\n\n$${r_1} + {r_2} = A = 60^\\circ $$\n\nTherefore,\n\n$$n\\sin (60^\\circ - {r_1}) = 1\\sin \\theta $$ ....... (2)\n\nDifferentiating on both sides, we get\n\n$$\\sin (60^\\circ - {r_1}) - n\\cos (60^\\circ - {r_1}){{d{r_1}} \\over {dn}} = \\cos \\theta {{d\\theta } \\over {dn}}$$\n\nDifferentiating Eq. (1) on both sides, we get\n\n$$0 = \\sin {r_1} + n\\cos {r_1}{{d{r_1}} \\over {dn}}$$\n\n$$0 = {1 \\over 2} + \\sqrt 3 .{{\\sqrt 3 } \\over 2}{{d{r_1}} \\over {dn}}$$\n\nTherefore,\n\n$${{d{r_1}} \\over {dn}} = {{ - 1} \\over 3}$$\n\nHence, substituting $${r_1} = 30^\\circ $$, we get\n\n$${{d{r_1}} \\over {dn}} = {{ - 1} \\over 3}$$\n\nNow, $$\\sin 30^\\circ - \\sqrt 3 \\cos 30^\\circ \\left( { - {1 \\over 3}} \\right) = \\cos 60^\\circ {{d\\theta } \\over {dn}}$$\n\n$${1 \\over 2} + {3 \\over {2 \\times 3}} = {1 \\over 2}{{d\\theta } \\over {dn}}$$\n\n$${{d\\theta } \\over {dn}} = 2$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -59784,7 +59784,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 2 Offline",
-      "questionText": "An ideal monoatomic gas is confined in a horizontal cylinder by a spring loaded piston (as shown in the figure). Initially the gas is at temperature T$_{1}$, pressure P$_{1}$ and volume V$_{1}$ and the spring is in its relaxed state. The gas is then heated very slowly to temperature T$_{2}$, pressure P$_{2}$ and volume V$_{2}$. During this process the piston moves out by a distance x.\n\nIgnoring the friction between the piston and the cylinder, the correct statements is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0wnwxbe/ba1320d0-62d3-47c5-aa9e-3b8bd4e64920/38567990-a6dc-11ec-927d-c55e47b0758b/file-1l0wnwxbf.png)",
+      "questionText": "An ideal monoatomic gas is confined in a horizontal cylinder by a spring loaded piston (as shown in the figure). Initially the gas is at temperature T$_{1}$, pressure P$_{1}$ and volume V$_{1}$ and the spring is in its relaxed state. The gas is then heated very slowly to temperature T$_{2}$, pressure P$_{2}$ and volume V$_{2}$. During this process the piston moves out by a distance x.\n\nIgnoring the friction between the piston and the cylinder, the correct statements is/are\n\n![fig](/question-assets/jee-advanced-pyq/img_291c6637acb8354ac93b19cc.png)",
       "questionType": "multi_correct",
       "options": [
         "If V$_{2}$ = 2V$_{1}$ and T$_{2}$ = 3T$_{l}$, then the energy stored in the spring is $${1 \\over 4}{P_1}{V_1}$$",
@@ -59793,7 +59793,7 @@
         "If V$_{2}$ = 3V$_{1}$ and T$_{2}$ = 4T$_{1}$, then the heat supplied to the gas is $${17 \\over 6}{P_1}{V_1}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Initially both the compartments has same pressure as they are in equilibrium.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ym34ez/0d47c8c1-8477-411d-b0b9-e45bd44a5661/a3b7ceb0-a7ee-11ec-82ec-9768dcc201cf/file-1l0ym34f0.png)\n\nSuppose spring is compressed by x on heating the gas.\n\nLet A be the area of cross-section of piston. As gas is ideal monoatomic, so\n\n$${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}{V_2}} \\over {{T_2}}}$$ ...... (i)\n\nForce on spring by gas = kx\n\n$$\\therefore$$ $${P_2} = {P_1} + {{kx} \\over A}$$ ...... (ii)\n\nCase I : When $${V_2} = 2{V_1}$$, $${T_2} = 3{T_1}$$\n\nFrom Eqn. (i)\n\n$${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}(2{V_1})} \\over {3{T_1}}} \\Rightarrow {P_2} = {3 \\over 2}{P_1}$$\n\nPutting this value in eqn. (ii) we get\n\n$${3 \\over 2}{P_1} = {P_1} + {{kx} \\over A} \\Rightarrow kx = {{{P_1}A} \\over 2}$$\n\n$$x = {{{V_2} - {V_1}} \\over A} = {{2{V_1} - {V_1}} \\over A} = {{{V_1}} \\over A}$$\n\nEnergy stored in the spring\n\n$$ = {1 \\over 2}k{x^2} = {1 \\over 2}(kx)(x) = {{{P_1}{V_1}} \\over 4}$$\n\nSo, option (a) is correct.\n\nChange in internal energy,\n\n$$\\Delta U = {f \\over 2}({P_2}{V_2} - {P_1}{V_1}) = {3 \\over 2}\\left( {{3 \\over 2}{P_1} \\times 2{V_1} - {P_1}{V_1}} \\right) = 3{P_1}{V_1}$$\n\nSo, option (b) is correct.\n\nCase II : When $${V_2} = 3{V_1}$$ and $${T_2} = 4{T_1}$$\n\nFrom Eqn. (i),\n\n$${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}(3{V_1})} \\over {4{T_1}}} \\Rightarrow {P_2} = {4 \\over 3}{P_1}$$\n\n$$x = {{{V_2} - {V_1}} \\over A} = {{2{V_1}} \\over A}$$\n\nFrom eqn. (ii),\n\n$${4 \\over 3}{P_1} = {P_1} + {{kx} \\over A} \\Rightarrow kx = {{{P_1}A} \\over 3}$$\n\nGas is heated very slowly so pressure on the other compartment remains same.\n\nWork done by gas = Work done by gas on atmosphere + Energy stored in spring.\n\n$${W_g} = {P_1}Ax + {1 \\over 2}k{x^2} = {P_1}(2{V_1}) + {1 \\over 2}\\left( {{{{P_1}A} \\over 3}} \\right)\\left( {{{2{V_1}} \\over A}} \\right)$$\n\n$$ = 2{P_1}{V_1} + {1 \\over 3}{P_1}{V_1} = {7 \\over 3}{P_1}{V_1}$$\n\nSo, option (c) is correct.\n\nHeat supplied to the gas,\n\n$$\\Delta Q = {W_g} + \\Delta U$$\n\n$$ = {7 \\over 3}{P_1}{V_1} + {3 \\over 2}({P_2}{V_2} - {P_1}{V_1})$$\n\n$$ = {7 \\over 3}{P_1}{V_1} + {3 \\over 2}\\left( {{4 \\over 3}{P_1} \\times 3{V_1} - {P_1}{V_1}} \\right)$$\n\n$$ = {7 \\over 3}{P_1}{V_1} + {9 \\over 2}{P_1}{V_1} = {{41} \\over 6}{P_1}{V_1}$$\n\nSo, option (d) is incorrect.",
+      "explanation": "Initially both the compartments has same pressure as they are in equilibrium.\n\n![fig](/question-assets/jee-advanced-pyq/img_1fd5b7bb12887ba12020126e.png)\n\nSuppose spring is compressed by x on heating the gas.\n\nLet A be the area of cross-section of piston. As gas is ideal monoatomic, so\n\n$${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}{V_2}} \\over {{T_2}}}$$ ...... (i)\n\nForce on spring by gas = kx\n\n$$\\therefore$$ $${P_2} = {P_1} + {{kx} \\over A}$$ ...... (ii)\n\nCase I : When $${V_2} = 2{V_1}$$, $${T_2} = 3{T_1}$$\n\nFrom Eqn. (i)\n\n$${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}(2{V_1})} \\over {3{T_1}}} \\Rightarrow {P_2} = {3 \\over 2}{P_1}$$\n\nPutting this value in eqn. (ii) we get\n\n$${3 \\over 2}{P_1} = {P_1} + {{kx} \\over A} \\Rightarrow kx = {{{P_1}A} \\over 2}$$\n\n$$x = {{{V_2} - {V_1}} \\over A} = {{2{V_1} - {V_1}} \\over A} = {{{V_1}} \\over A}$$\n\nEnergy stored in the spring\n\n$$ = {1 \\over 2}k{x^2} = {1 \\over 2}(kx)(x) = {{{P_1}{V_1}} \\over 4}$$\n\nSo, option (a) is correct.\n\nChange in internal energy,\n\n$$\\Delta U = {f \\over 2}({P_2}{V_2} - {P_1}{V_1}) = {3 \\over 2}\\left( {{3 \\over 2}{P_1} \\times 2{V_1} - {P_1}{V_1}} \\right) = 3{P_1}{V_1}$$\n\nSo, option (b) is correct.\n\nCase II : When $${V_2} = 3{V_1}$$ and $${T_2} = 4{T_1}$$\n\nFrom Eqn. (i),\n\n$${{{P_1}{V_1}} \\over {{T_1}}} = {{{P_2}(3{V_1})} \\over {4{T_1}}} \\Rightarrow {P_2} = {4 \\over 3}{P_1}$$\n\n$$x = {{{V_2} - {V_1}} \\over A} = {{2{V_1}} \\over A}$$\n\nFrom eqn. (ii),\n\n$${4 \\over 3}{P_1} = {P_1} + {{kx} \\over A} \\Rightarrow kx = {{{P_1}A} \\over 3}$$\n\nGas is heated very slowly so pressure on the other compartment remains same.\n\nWork done by gas = Work done by gas on atmosphere + Energy stored in spring.\n\n$${W_g} = {P_1}Ax + {1 \\over 2}k{x^2} = {P_1}(2{V_1}) + {1 \\over 2}\\left( {{{{P_1}A} \\over 3}} \\right)\\left( {{{2{V_1}} \\over A}} \\right)$$\n\n$$ = 2{P_1}{V_1} + {1 \\over 3}{P_1}{V_1} = {7 \\over 3}{P_1}{V_1}$$\n\nSo, option (c) is correct.\n\nHeat supplied to the gas,\n\n$$\\Delta Q = {W_g} + \\Delta U$$\n\n$$ = {7 \\over 3}{P_1}{V_1} + {3 \\over 2}({P_2}{V_2} - {P_1}{V_1})$$\n\n$$ = {7 \\over 3}{P_1}{V_1} + {3 \\over 2}\\left( {{4 \\over 3}{P_1} \\times 3{V_1} - {P_1}{V_1}} \\right)$$\n\n$$ = {7 \\over 3}{P_1}{V_1} + {9 \\over 2}{P_1}{V_1} = {{41} \\over 6}{P_1}{V_1}$$\n\nSo, option (d) is incorrect.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -59887,7 +59887,7 @@
         "$${{P(r = R/2)} \\over {P(r = R/3)}} = {{20} \\over {27}}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The acceleration due to gravity at a radial distance r (r < R) from the centre of a sphere of constant mass density $$\\rho$$ is given by\n\n$$g = {{G\\left( {{4 \\over 3}\\pi {r^3}} \\right)\\rho } \\over {{r^2}}} = {{4\\pi \\rho G} \\over 3}r$$.\n\nConsider a spherical shell of radius r and thickness dr.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ym01z0/7bdf9aa3-dfb4-4499-829d-a583f0afd0e3/4e674ad0-a7ee-11ec-82ec-9768dcc201cf/file-1l0ym01z1.png)\n\nLet P and P + dP be the fluid pressures inside and outside the shell. Consider a small element of area A and mass $$dm = \\rho Adr$$ on the shell. The forces on this element are gravitational force (dm g) direted inwards, the force due to pressure of the fluid outside the shell $$((P + dP)A)$$ directed inwards, and the force due to pressure of the fluid inside the shell (PA) directed outwards. In equilibrium, net force on the element is zero, i.e.,\n\n$$(\\rho Adr){4 \\over 3}\\pi \\rho Gr + (P + dP)A = PA$$, or\n\n$$dP = - {4 \\over 3}\\pi G{\\rho ^2}r\\,dr$$.\n\nNote that the pressure decreases with increase in r. The pressure is zero at the surface of the sphere i.e., P = 0 at r = R. Integrate to get\n\n$$\\int_0^{P(r)} {dP = P(r) = - {4 \\over 3}\\pi G{\\rho ^2}\\int_R^r {rdr} } $$\n\n$$ = {2 \\over 3}\\pi G{\\rho ^2}({R^2} - {r^2})$$.\n\nNow, $$P(r = 0) = {{2\\pi } \\over 3}{\\rho ^2}G{R^2} \\ne 0$$\n\n$${{P(r = 3R/4)} \\over {P(r = 2R/3)}} = {{{R^2} - {{(3R/4)}^2}} \\over {{R^2} - {{(2R/3)}^2}}} = {7 \\over {16}} \\times {9 \\over 5} = {{63} \\over {80}}$$\n\n$${{P(r = 3R/5)} \\over {P(r = 2R/5)}} = {{{R^2} - {{(3R/5)}^2}} \\over {{R^2} - {{(2R/5)}^2}}} = {{16} \\over {25}} \\times {{25} \\over {21}} = {{16} \\over {21}}$$\n\n$${{P(r = R/2)} \\over {P(r = R/3)}} = {{{R^2} - {{(R/2)}^2}} \\over {{R^2} - {{(R/3)}^2}}} = {3 \\over 4} \\times {9 \\over 8} = {{27} \\over {32}} \\ne {{20} \\over {27}}$$",
+      "explanation": "The acceleration due to gravity at a radial distance r (r < R) from the centre of a sphere of constant mass density $$\\rho$$ is given by\n\n$$g = {{G\\left( {{4 \\over 3}\\pi {r^3}} \\right)\\rho } \\over {{r^2}}} = {{4\\pi \\rho G} \\over 3}r$$.\n\nConsider a spherical shell of radius r and thickness dr.\n\n![fig](/question-assets/jee-advanced-pyq/img_fae5ee308c7d45930ea482f0.png)\n\nLet P and P + dP be the fluid pressures inside and outside the shell. Consider a small element of area A and mass $$dm = \\rho Adr$$ on the shell. The forces on this element are gravitational force (dm g) direted inwards, the force due to pressure of the fluid outside the shell $$((P + dP)A)$$ directed inwards, and the force due to pressure of the fluid inside the shell (PA) directed outwards. In equilibrium, net force on the element is zero, i.e.,\n\n$$(\\rho Adr){4 \\over 3}\\pi \\rho Gr + (P + dP)A = PA$$, or\n\n$$dP = - {4 \\over 3}\\pi G{\\rho ^2}r\\,dr$$.\n\nNote that the pressure decreases with increase in r. The pressure is zero at the surface of the sphere i.e., P = 0 at r = R. Integrate to get\n\n$$\\int_0^{P(r)} {dP = P(r) = - {4 \\over 3}\\pi G{\\rho ^2}\\int_R^r {rdr} } $$\n\n$$ = {2 \\over 3}\\pi G{\\rho ^2}({R^2} - {r^2})$$.\n\nNow, $$P(r = 0) = {{2\\pi } \\over 3}{\\rho ^2}G{R^2} \\ne 0$$\n\n$${{P(r = 3R/4)} \\over {P(r = 2R/3)}} = {{{R^2} - {{(3R/4)}^2}} \\over {{R^2} - {{(2R/3)}^2}}} = {7 \\over {16}} \\times {9 \\over 5} = {{63} \\over {80}}$$\n\n$${{P(r = 3R/5)} \\over {P(r = 2R/5)}} = {{{R^2} - {{(3R/5)}^2}} \\over {{R^2} - {{(2R/5)}^2}}} = {{16} \\over {25}} \\times {{25} \\over {21}} = {{16} \\over {21}}$$\n\n$${{P(r = R/2)} \\over {P(r = R/3)}} = {{{R^2} - {{(R/2)}^2}} \\over {{R^2} - {{(R/3)}^2}}} = {3 \\over 4} \\times {9 \\over 8} = {{27} \\over {32}} \\ne {{20} \\over {27}}$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -59909,7 +59909,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 2 Offline",
-      "questionText": "In plotting stress versus strain curves for two materials P and Q, a student by mistake puts strain on the y-axis and stress on the x-axis as shown in the figure. Then, the correct statements is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0wn1aga/a2dae3ec-4925-4a59-bc1c-8f3f7b71f43e/c897c8a0-a6d8-11ec-bd73-d1f19edd5c44/file-1l0wn1agb.png)",
+      "questionText": "In plotting stress versus strain curves for two materials P and Q, a student by mistake puts strain on the y-axis and stress on the x-axis as shown in the figure. Then, the correct statements is/are\n\n![fig](/question-assets/jee-advanced-pyq/img_0d9110211049e5c367b33981.png)",
       "questionType": "multi_correct",
       "options": [
         "P has more tensile strength than Q",
@@ -59975,7 +59975,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Consider a spherical shell of radius r and small thickness dr.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l0ylxcla/78ae1c7b-42c4-4ffd-9bda-3ec88b712795/032da1e0-a7ee-11ec-82ec-9768dcc201cf/file-1l0ylxclb.png)\n\nThe volume of the shell is $$dV = 4\\pi {r^2}dr$$ and its mass is\n\n$$dm = \\rho dV = 4\\pi \\rho {r^2}dr$$.\n\nThe moment of inertia of the spherical shell of mass dm and radius r about an axis passing through its centre O is given by $$dI = {2 \\over 3}dm\\,{r^2}$$. Substitute the expressions for dm and $$\\rho$$ and then integrate to get the moment of inertia of the two spheres.\n\n$${I_A} = \\int_0^R {{2 \\over 3}(4\\pi {\\rho _A}{r^4})dr = {{8\\pi k} \\over {3R}}\\int_0^R {{r^5}dr = {{8\\pi k{R^5}} \\over {18}}} } $$,\n\n$${I_B} = \\int_0^R {{2 \\over 3}(4\\pi {\\rho _B}{r^4})dr = {{8\\pi k} \\over {3{R^5}}}\\int_0^R {{r^9}dr = {{8\\pi k{R^5}} \\over {30}}} } $$.\n\nDivide to get $${I_B}/{I_A} = 6/10$$.",
+      "explanation": "Consider a spherical shell of radius r and small thickness dr.\n\n![fig](/question-assets/jee-advanced-pyq/img_663a1196cd86ebc80d1ef702.png)\n\nThe volume of the shell is $$dV = 4\\pi {r^2}dr$$ and its mass is\n\n$$dm = \\rho dV = 4\\pi \\rho {r^2}dr$$.\n\nThe moment of inertia of the spherical shell of mass dm and radius r about an axis passing through its centre O is given by $$dI = {2 \\over 3}dm\\,{r^2}$$. Substitute the expressions for dm and $$\\rho$$ and then integrate to get the moment of inertia of the two spheres.\n\n$${I_A} = \\int_0^R {{2 \\over 3}(4\\pi {\\rho _A}{r^4})dr = {{8\\pi k} \\over {3R}}\\int_0^R {{r^5}dr = {{8\\pi k{R^5}} \\over {18}}} } $$,\n\n$${I_B} = \\int_0^R {{2 \\over 3}(4\\pi {\\rho _B}{r^4})dr = {{8\\pi k} \\over {3{R^5}}}\\int_0^R {{r^9}dr = {{8\\pi k{R^5}} \\over {30}}} } $$.\n\nDivide to get $${I_B}/{I_A} = 6/10$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
