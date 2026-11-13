@@ -40756,7 +40756,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "In series : When the batteries are connected in series, we have\n\n$${J_1} = {\\left( {{{2E} \\over {R + 2}}} \\right)^2}R$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31u6l57/8c558999-e772-46eb-b977-f0c45261a734/15cebcc0-d14d-11ec-a5f4-6d60b89817cd/file-1l31u6l58.png)\n\nIn parallel : When the batteries are connected in parallel, we have\n\n$${J_2} = {\\left( {{E \\over {R + (1/2)}}} \\right)^2}R$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31u7dqv/fa22bff2-fbe7-4711-bc35-677d8e7aced3/2be6b670-d14d-11ec-a5f4-6d60b89817cd/file-1l31u7dqw.png)\n\nIt is given that,\n\n$${{{J_1}} \\over {{J_2}}} = 2.25$$\n\n$$ \\Rightarrow {4 \\over {{{(R + 2)}^2}}} \\times {{{{(2R + 1)}^2}} \\over 4} = 2.25 \\Rightarrow {{2R + 1} \\over {R + 2}} = 1.5$$\n\n$$ \\Rightarrow 2R + 1 = 1.5R + 3 \\Rightarrow 0.5R = 2$$\n\nTherefore, $$R = 4\\Omega $$.",
+      "explanation": "In series : When the batteries are connected in series, we have\n\n$${J_1} = {\\left( {{{2E} \\over {R + 2}}} \\right)^2}R$$\n\n![fig](/question-assets/jee-advanced-pyq/img_afaa60b507e9d05dc477faff.png)\n\nIn parallel : When the batteries are connected in parallel, we have\n\n$${J_2} = {\\left( {{E \\over {R + (1/2)}}} \\right)^2}R$$\n\n![fig](/question-assets/jee-advanced-pyq/img_8a70d33f09b8a454945ccf4c.png)\n\nIt is given that,\n\n$${{{J_1}} \\over {{J_2}}} = 2.25$$\n\n$$ \\Rightarrow {4 \\over {{{(R + 2)}^2}}} \\times {{{{(2R + 1)}^2}} \\over 4} = 2.25 \\Rightarrow {{2R + 1} \\over {R + 2}} = 1.5$$\n\n$$ \\Rightarrow 2R + 1 = 1.5R + 3 \\Rightarrow 0.5R = 2$$\n\nTherefore, $$R = 4\\Omega $$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41234,13 +41234,13 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "Electrical resistance of certain materials, known as superconductors, changes abruptly from a non-zero value to zero as their temperature is lowered below a critical temperature T$_{c}$(0). An interesting property of superconductors is that their critical temperature becomes smaller than T$_{c}$(0), if they are placed in a magnetic field, that is, the critical temperature T$_{c}$(B) is a function of the magnetic field strength B. The dependence of T$_{c}$(B) on B is shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31tpdbq/bfceb18a-1047-41be-9274-24ee6c6dcdba/37030560-d14b-11ec-a5f4-6d60b89817cd/file-1l31tpdbr.png)\n\nIn the graph below, the resistance R of a superconductor is shown as a friction of its temperature T for two different magnetic fields B$_{1}$ (solid line) and B$_{2}$ (dashed line). If B$_{2}$ is larger than B$_{1}$ which of the following graphs shows the correct variation of R with T in these fields?",
+      "questionText": "Electrical resistance of certain materials, known as superconductors, changes abruptly from a non-zero value to zero as their temperature is lowered below a critical temperature T$_{c}$(0). An interesting property of superconductors is that their critical temperature becomes smaller than T$_{c}$(0), if they are placed in a magnetic field, that is, the critical temperature T$_{c}$(B) is a function of the magnetic field strength B. The dependence of T$_{c}$(B) on B is shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_57f3b8fc168d6fe51564a282.png)\n\nIn the graph below, the resistance R of a superconductor is shown as a friction of its temperature T for two different magnetic fields B$_{1}$ (solid line) and B$_{2}$ (dashed line). If B$_{2}$ is larger than B$_{1}$ which of the following graphs shows the correct variation of R with T in these fields?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31trwzc/6a2779ca-6f15-46c5-9059-137194e78510/7dd07a90-d14b-11ec-a5f4-6d60b89817cd/file-1l31trwzd.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31ttyea/8f45a060-453b-49f1-99dd-f97c4fc103d8/b6867420-d14b-11ec-a5f4-6d60b89817cd/file-1l31ttyeb.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31tuhuc/42a8f9f0-5b79-4747-9579-92bde55d404b/c58bf940-d14b-11ec-a5f4-6d60b89817cd/file-1l31tuhud.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31tv21e/bc9b4912-8379-49dc-9ff8-281a0bbb41e9/d525cf20-d14b-11ec-a5f4-6d60b89817cd/file-1l31tv21f.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_84f861166edde69dba1dac43.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_3258de9473793dbd185e31fc.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_e0b50fb9d828b3ad820615c5.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_aa64ce4ebc95512833c7a63f.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "From the given figure, T$_{c}$(B) is a monotonically decreasing function of B. Thus, B$_{2}$ > B$_{1}$ implies T$_{c}$(B$_{2}$) < T$_{c}$(B$_{1}$). Hence resistance with B$_{2}$ will become zero at lower temperature in comparison to B$_{1}$.",
@@ -41261,7 +41261,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "Electrical resistance of certain materials, known as superconductors, changes abruptly from a non-zero value to zero as their temperature is lowered below a critical temperature T$_{c}$(0). An interesting property of superconductors is that their critical temperature becomes smaller than T$_{c}$(0), if they are placed in a magnetic field, that is, the critical temperature T$_{c}$(B) is a function of the magnetic field strength B. The dependence of T$_{c}$(B) on B is shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31tpdbq/bfceb18a-1047-41be-9274-24ee6c6dcdba/37030560-d14b-11ec-a5f4-6d60b89817cd/file-1l31tpdbr.png)\n\nA superconductor has T$_{c}$(0) = 100 K. When a magnetic field of 7.5 T is applied, its T$_{c}$ decreases to 75 K. For this material, one can definitely say that when",
+      "questionText": "Electrical resistance of certain materials, known as superconductors, changes abruptly from a non-zero value to zero as their temperature is lowered below a critical temperature T$_{c}$(0). An interesting property of superconductors is that their critical temperature becomes smaller than T$_{c}$(0), if they are placed in a magnetic field, that is, the critical temperature T$_{c}$(B) is a function of the magnetic field strength B. The dependence of T$_{c}$(B) on B is shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_57f3b8fc168d6fe51564a282.png)\n\nA superconductor has T$_{c}$(0) = 100 K. When a magnetic field of 7.5 T is applied, its T$_{c}$ decreases to 75 K. For this material, one can definitely say that when",
       "questionType": "single_correct",
       "options": [
         "B = 5 T, T$_{c}$(B) = 80 K",
@@ -42393,7 +42393,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Case 1 :\n\nLet $$0 \\le x < 1$$\n\nthen $$\\left[ x \\right] = 0$$, which is even\n\n$$\\therefore$$ $$f(x) = 1 + \\left[ x \\right] - x$$\n\n$$ = 1 + 0 - x$$\n\n$$ = 1 - x$$\n\nCase 2 :\n\nLet $$1 \\le x < 2$$\n\nthen $$\\left[ x \\right] = 1$$, which is odd\n\n$$\\therefore$$ $$f(x) = x - \\left[ x \\right]$$\n\n$$ = x - 1$$\n\nCase 3 :\n\nLet $$2 \\le x < 3$$\n\nthen $$\\left[ x \\right] = 2$$, which is even\n\n$$\\therefore$$ $$f(x) = 1 + \\left[ x \\right] - x$$\n\n$$ = 1 + 2 - x$$\n\n$$ = 3 - x$$\n\nCase 4 :\n\nLet $$3 \\le x < 4$$\n\nthen $$\\left[ x \\right] = 3$$, which is odd\n\n$$\\therefore$$ $$f(x) = x - \\left[ x \\right]$$\n\n$$ = x - 3$$\n\n$$\\therefore$$ $$f(x) = \\left\\{ {\\matrix{\n {1 - x} & ; & {0 \\le x < 1} \\cr\n {x - 1} & ; & {1 \\le x < 2} \\cr\n {3 - x} & ; & {2 \\le x < 3} \\cr\n {x - 3} & ; & {3 \\le x < 4} \\cr\n\n } } \\right.$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l79fc2ri/bc49e861-7a20-4168-b847-928ce9f0304f/283cb1e0-24aa-11ed-8d2e-5f0df5271c2d/file-1l79fc2rj.png)\n\n$$\\therefore$$ $$f(x)$$ is periodic and period of $$f(x) = 2$$\n\nAnd period of $$\\cos \\pi x = {{2\\pi } \\over \\pi } = 2$$\n\n$$\\therefore$$ Period of $$f(x)\\cos \\pi x = 2$$\n\nNow,\n\n$$I = {{{\\pi ^2}} \\over {10}}\\int_{ - 10}^{10} {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {{{\\pi ^2}} \\over {10}}\\int_{ - 10}^{ - 10 + 10 \\times 2} {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {{{\\pi ^2}} \\over {10}}\\int_0^{10 \\times 2} {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {{{\\pi ^2}} \\over {10}} \\times 10\\int_0^2 {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {\\pi ^2}\\int_0^2 {f(x)\\cos \\pi x\\,dx} $$\n\n$$\\therefore$$ $$I = {\\pi ^2}\\left[ {\\int_0^1 {f(x)\\cos \\pi x\\,dx + \\int_1^2 {f(x)\\cos \\pi x\\,dx} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {\\int_0^1 {(1 - x)\\cos \\pi x\\,dx + \\int_1^2 {(x - 1)\\cos \\pi x\\,dx} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {\\int_0^1 {\\cos \\pi x\\,dx - \\int_0^1 {x\\cos \\pi x\\,dx + \\int_1^2 {x\\cos \\pi x\\,dx - \\int_1^2 {\\cos \\pi x\\,dx} } } } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {{1 \\over \\pi }\\left[ {\\sin \\pi x} \\right]_0^1 - \\int_0^1 {x\\cos \\pi x\\,dx + \\int_1^2 {x\\cos \\pi x\\,dx - {1 \\over \\pi }\\left[ {\\sin \\pi x} \\right]_1^2} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {0 - \\int_0^1 {x\\cos \\pi x\\,dx + \\int_1^2 {x\\cos \\pi x\\,dx - 0} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left[ {x{{\\sin \\pi x} \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi x} \\right]_0^1 + \\left[ {x{{\\sin \\pi x} \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi x} \\right]_1^2} \\right]$$\n\n$$\\left[ {\\mathrm{As}\\,\\int {x\\cos \\pi x\\,dx = x\\,.\\,\\int {\\cos \\pi x - \\int {\\left( {1\\,.\\,{{\\sin \\pi x} \\over \\pi }} \\right)dx = x\\,.\\,{{\\sin \\pi x} \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi x + c} } } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left[ {\\left( {1\\,.\\,{{\\sin \\pi } \\over \\pi } + {1 \\over {{\\pi ^2}}}\\,.\\,\\cos \\pi } \\right) - \\left( {0 + {1 \\over {{\\pi ^2}}}\\,.\\,\\cos 0} \\right)} \\right] + \\left[ {\\left( {2\\,.\\,{{\\sin 2\\pi } \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos 2\\pi } \\right) - \\left( {1\\,.\\,{{\\sin \\pi } \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi } \\right)} \\right]} \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left\\{ {\\left( { - {1 \\over {{\\pi ^2}}}} \\right) - \\left( {{1 \\over {{\\pi ^2}}}} \\right)} \\right\\} + \\left( {\\left( { + {1 \\over {{\\pi ^2}}}} \\right) - \\left( { - {1 \\over {{\\pi ^2}}}} \\right)} \\right.} \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left( { - {2 \\over {{\\pi ^2}}}} \\right) + {2 \\over {{\\pi ^2}}}} \\right]$$\n\n$$ = {\\pi ^2}\\left[ {{2 \\over {{\\pi ^2}}} + {2 \\over {{\\pi ^2}}}} \\right]$$\n\n$$ = {\\pi ^2} \\times {4 \\over {{\\pi ^2}}}$$\n\n$$ = 4$$",
+      "explanation": "Case 1 :\n\nLet $$0 \\le x < 1$$\n\nthen $$\\left[ x \\right] = 0$$, which is even\n\n$$\\therefore$$ $$f(x) = 1 + \\left[ x \\right] - x$$\n\n$$ = 1 + 0 - x$$\n\n$$ = 1 - x$$\n\nCase 2 :\n\nLet $$1 \\le x < 2$$\n\nthen $$\\left[ x \\right] = 1$$, which is odd\n\n$$\\therefore$$ $$f(x) = x - \\left[ x \\right]$$\n\n$$ = x - 1$$\n\nCase 3 :\n\nLet $$2 \\le x < 3$$\n\nthen $$\\left[ x \\right] = 2$$, which is even\n\n$$\\therefore$$ $$f(x) = 1 + \\left[ x \\right] - x$$\n\n$$ = 1 + 2 - x$$\n\n$$ = 3 - x$$\n\nCase 4 :\n\nLet $$3 \\le x < 4$$\n\nthen $$\\left[ x \\right] = 3$$, which is odd\n\n$$\\therefore$$ $$f(x) = x - \\left[ x \\right]$$\n\n$$ = x - 3$$\n\n$$\\therefore$$ $$f(x) = \\left\\{ {\\matrix{\n {1 - x} & ; & {0 \\le x < 1} \\cr\n {x - 1} & ; & {1 \\le x < 2} \\cr\n {3 - x} & ; & {2 \\le x < 3} \\cr\n {x - 3} & ; & {3 \\le x < 4} \\cr\n\n } } \\right.$$\n\n![fig](/question-assets/jee-advanced-pyq/img_76eacccafc02e71e6ef635f3.png)\n\n$$\\therefore$$ $$f(x)$$ is periodic and period of $$f(x) = 2$$\n\nAnd period of $$\\cos \\pi x = {{2\\pi } \\over \\pi } = 2$$\n\n$$\\therefore$$ Period of $$f(x)\\cos \\pi x = 2$$\n\nNow,\n\n$$I = {{{\\pi ^2}} \\over {10}}\\int_{ - 10}^{10} {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {{{\\pi ^2}} \\over {10}}\\int_{ - 10}^{ - 10 + 10 \\times 2} {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {{{\\pi ^2}} \\over {10}}\\int_0^{10 \\times 2} {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {{{\\pi ^2}} \\over {10}} \\times 10\\int_0^2 {f(x)\\cos \\pi x\\,dx} $$\n\n$$ = {\\pi ^2}\\int_0^2 {f(x)\\cos \\pi x\\,dx} $$\n\n$$\\therefore$$ $$I = {\\pi ^2}\\left[ {\\int_0^1 {f(x)\\cos \\pi x\\,dx + \\int_1^2 {f(x)\\cos \\pi x\\,dx} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {\\int_0^1 {(1 - x)\\cos \\pi x\\,dx + \\int_1^2 {(x - 1)\\cos \\pi x\\,dx} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {\\int_0^1 {\\cos \\pi x\\,dx - \\int_0^1 {x\\cos \\pi x\\,dx + \\int_1^2 {x\\cos \\pi x\\,dx - \\int_1^2 {\\cos \\pi x\\,dx} } } } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {{1 \\over \\pi }\\left[ {\\sin \\pi x} \\right]_0^1 - \\int_0^1 {x\\cos \\pi x\\,dx + \\int_1^2 {x\\cos \\pi x\\,dx - {1 \\over \\pi }\\left[ {\\sin \\pi x} \\right]_1^2} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ {0 - \\int_0^1 {x\\cos \\pi x\\,dx + \\int_1^2 {x\\cos \\pi x\\,dx - 0} } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left[ {x{{\\sin \\pi x} \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi x} \\right]_0^1 + \\left[ {x{{\\sin \\pi x} \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi x} \\right]_1^2} \\right]$$\n\n$$\\left[ {\\mathrm{As}\\,\\int {x\\cos \\pi x\\,dx = x\\,.\\,\\int {\\cos \\pi x - \\int {\\left( {1\\,.\\,{{\\sin \\pi x} \\over \\pi }} \\right)dx = x\\,.\\,{{\\sin \\pi x} \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi x + c} } } } \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left[ {\\left( {1\\,.\\,{{\\sin \\pi } \\over \\pi } + {1 \\over {{\\pi ^2}}}\\,.\\,\\cos \\pi } \\right) - \\left( {0 + {1 \\over {{\\pi ^2}}}\\,.\\,\\cos 0} \\right)} \\right] + \\left[ {\\left( {2\\,.\\,{{\\sin 2\\pi } \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos 2\\pi } \\right) - \\left( {1\\,.\\,{{\\sin \\pi } \\over \\pi } + {1 \\over {{\\pi ^2}}}\\cos \\pi } \\right)} \\right]} \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left\\{ {\\left( { - {1 \\over {{\\pi ^2}}}} \\right) - \\left( {{1 \\over {{\\pi ^2}}}} \\right)} \\right\\} + \\left( {\\left( { + {1 \\over {{\\pi ^2}}}} \\right) - \\left( { - {1 \\over {{\\pi ^2}}}} \\right)} \\right.} \\right]$$\n\n$$ = {\\pi ^2}\\left[ { - \\left( { - {2 \\over {{\\pi ^2}}}} \\right) + {2 \\over {{\\pi ^2}}}} \\right]$$\n\n$$ = {\\pi ^2}\\left[ {{2 \\over {{\\pi ^2}}} + {2 \\over {{\\pi ^2}}}} \\right]$$\n\n$$ = {\\pi ^2} \\times {4 \\over {{\\pi ^2}}}$$\n\n$$ = 4$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43074,7 +43074,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 2 Offline",
-      "questionText": "To determine the half-life of a radioactive element, a student plots a graph of $$\\ln \\left| {{{dN(t)} \\over {dt}}} \\right|$$ versus t. Here, $${{dN(t)} \\over {dt}}$$ is the rate of radioactive decay at time t. If the number of radioactive nuclei of this element decreases by a factor of p after 4.16 years, the value of p is __________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bkvlqq/29a2d0e1-d019-4bf3-9f35-b21375354ad7/c0146230-ea74-11ec-a537-3baab2e403e6/file-1l4bkvlqr.png)",
+      "questionText": "To determine the half-life of a radioactive element, a student plots a graph of $$\\ln \\left| {{{dN(t)} \\over {dt}}} \\right|$$ versus t. Here, $${{dN(t)} \\over {dt}}$$ is the rate of radioactive decay at time t. If the number of radioactive nuclei of this element decreases by a factor of p after 4.16 years, the value of p is __________.\n\n![fig](/question-assets/jee-advanced-pyq/img_838ce2207844452c0dabbfe3.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -43098,11 +43098,11 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 2 Offline",
-      "questionText": "At time t = 0, a battery of 10 V is connected across points A and B in the given circuit. If the capacitors have no charge initially, at what time (in seconds) does the voltage across them becomes 4 V? (Take ln5 = 1.6, ln3 = 1.1)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bkk5sc/a2007d7f-8210-4f9f-8582-3edd86627584/81db3c10-ea73-11ec-8508-b5ef8b5f99e9/file-1l4bkk5sh.png)",
+      "questionText": "At time t = 0, a battery of 10 V is connected across points A and B in the given circuit. If the capacitors have no charge initially, at what time (in seconds) does the voltage across them becomes 4 V? (Take ln5 = 1.6, ln3 = 1.1)\n\n![fig](/question-assets/jee-advanced-pyq/img_e32416c43f1d687096a0f975.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The equivalent resistance of the two parallel resistors is\n\n$$R = {{(2\\,M\\Omega )(2\\,M\\Omega )} \\over {(2\\,M\\Omega ) + (2\\,M\\Omega )}} = 1M\\Omega $$\n\nThe equivalent capacitance of the two parallel capacitors is\n\n$$C = 2\\mu F + 2\\mu F = 4\\mu F$$\n\nThis corresponding equivalent diagram is as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bkm823/263995f2-7f20-4d0e-8297-1bb7cab72dfc/bb39f8c0-ea73-11ec-8508-b5ef8b5f99e9/file-1l4bkm824.png)\n\nThe voltage across the equivalent capacitor is same as the voltage across the individual capacitors (parallel combination). Thus, we need to find time t at which the voltage across C become 4 V in the equivalent circuit (charging of a capacitor). The voltage across C at time t is\n\n$$V = {V_0}\\left[ {1 - {e^{ - t/(RC)}}} \\right]$$,\n\nwhich simplifies to\n\n$$t = RC\\ln \\left( {{{{V_0}} \\over {{V_0} - V}}} \\right)$$.\n\nSubstitute $${V_0} = 10$$ V, $$V = 4$$ V, $$R = 1 \\times {10^6}\\Omega $$ and $$C = 4 \\times {10^{ - 6}}F$$ to get\n\n$$t = 4\\ln (5/3) = 4(\\ln 5 - \\ln 3) = 2\\,s$$.",
+      "explanation": "The equivalent resistance of the two parallel resistors is\n\n$$R = {{(2\\,M\\Omega )(2\\,M\\Omega )} \\over {(2\\,M\\Omega ) + (2\\,M\\Omega )}} = 1M\\Omega $$\n\nThe equivalent capacitance of the two parallel capacitors is\n\n$$C = 2\\mu F + 2\\mu F = 4\\mu F$$\n\nThis corresponding equivalent diagram is as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_bce0158b4da7fe94b219f0a5.png)\n\nThe voltage across the equivalent capacitor is same as the voltage across the individual capacitors (parallel combination). Thus, we need to find time t at which the voltage across C become 4 V in the equivalent circuit (charging of a capacitor). The voltage across C at time t is\n\n$$V = {V_0}\\left[ {1 - {e^{ - t/(RC)}}} \\right]$$,\n\nwhich simplifies to\n\n$$t = RC\\ln \\left( {{{{V_0}} \\over {{V_0} - V}}} \\right)$$.\n\nSubstitute $${V_0} = 10$$ V, $$V = 4$$ V, $$R = 1 \\times {10^6}\\Omega $$ and $$C = 4 \\times {10^{ - 6}}F$$ to get\n\n$$t = 4\\ln (5/3) = 4(\\ln 5 - \\ln 3) = 2\\,s$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43131,7 +43131,7 @@
         "$$8.0 \\times {10^{ - 19}}C$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The forces acting on the oil drop are its weight, buoyant force, and electrostatic force. The buoyant force on the oil drop is very small as compared to other two forces. Thus, the weight of the spherical oil drop is balanced by the electrostatic force\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bjr7po/27a41083-2d58-4bb5-9d1a-3308ef3a70a7/5ce040c0-ea70-11ec-b00d-035ec9ed6624/file-1l4bjr7pp.png)\n\n$$qE = mg$$\n\n$$qE = {4 \\over 3}\\pi {r^3}\\rho g$$ ..... (i)\n\nwhere, r = radius of oil drop, $$\\rho$$ = density of oil, q = charge on the oil drop\n\nIN the absence of electric field,\n\nIN equilibrium,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bjt3zn/d9936afe-0757-4e20-a8e1-0ba488c655dc/919e4c30-ea70-11ec-b00d-035ec9ed6624/file-1l4bjt3zo.png)\n\nViscous force on the drop = Weight of the drop\n\n$$6\\pi \\eta r{v_T} = mg$$\n\n$$6\\pi \\eta r{v_T} = {4 \\over 3}\\pi {r^3}\\rho g$$ ...... (ii)\n\nwhere, v$_{T}$ = terminal velocity, $$\\eta $$ = coefficient of viscosity of air\n\nor $${r^2} = {{18 \\times \\eta \\times {v_T}} \\over {4 \\times \\rho \\times g}}$$\n\nSubstituting the given values, we get\n\n$${r^2} = {{18 \\times 1.8 \\times {{10}^{ - 5}} \\times 2 \\times {{10}^{ - 3}}} \\over {4 \\times 900 \\times 9.8}}$$ or $$r = {3 \\over 7} \\times {10^{ - 5}}$$ m\n\nFrom equation (i), we get $$q = {{4\\pi {r^3}\\rho g} \\over {3E}}$$\n\nSubstituting the given values, we get\n\n$$q = {{4 \\times \\pi \\times {{\\left( {{3 \\over 7} \\times {{10}^{ - 5}}} \\right)}^3} \\times 900 \\times 9.8} \\over {3 \\times \\left( {{{81\\pi } \\over 7} \\times {{10}^5}} \\right)}}$$\n\n$$ = {{4 \\times \\pi \\times 7 \\times 3 \\times 3 \\times 3 \\times {{10}^{ - 15}} \\times 900 \\times 9.8} \\over {3 \\times 81\\pi \\times {{10}^5} \\times 7 \\times 7 \\times 7}} = 8 \\times {10^{ - 19}}C$$",
+      "explanation": "The forces acting on the oil drop are its weight, buoyant force, and electrostatic force. The buoyant force on the oil drop is very small as compared to other two forces. Thus, the weight of the spherical oil drop is balanced by the electrostatic force\n\n![fig](/question-assets/jee-advanced-pyq/img_2a8fcfb7ad280714f309da5d.png)\n\n$$qE = mg$$\n\n$$qE = {4 \\over 3}\\pi {r^3}\\rho g$$ ..... (i)\n\nwhere, r = radius of oil drop, $$\\rho$$ = density of oil, q = charge on the oil drop\n\nIN the absence of electric field,\n\nIN equilibrium,\n\n![fig](/question-assets/jee-advanced-pyq/img_89d2b632d0d9bb757a3f0a80.png)\n\nViscous force on the drop = Weight of the drop\n\n$$6\\pi \\eta r{v_T} = mg$$\n\n$$6\\pi \\eta r{v_T} = {4 \\over 3}\\pi {r^3}\\rho g$$ ...... (ii)\n\nwhere, v$_{T}$ = terminal velocity, $$\\eta $$ = coefficient of viscosity of air\n\nor $${r^2} = {{18 \\times \\eta \\times {v_T}} \\over {4 \\times \\rho \\times g}}$$\n\nSubstituting the given values, we get\n\n$${r^2} = {{18 \\times 1.8 \\times {{10}^{ - 5}} \\times 2 \\times {{10}^{ - 3}}} \\over {4 \\times 900 \\times 9.8}}$$ or $$r = {3 \\over 7} \\times {10^{ - 5}}$$ m\n\nFrom equation (i), we get $$q = {{4\\pi {r^3}\\rho g} \\over {3E}}$$\n\nSubstituting the given values, we get\n\n$$q = {{4 \\times \\pi \\times {{\\left( {{3 \\over 7} \\times {{10}^{ - 5}}} \\right)}^3} \\times 900 \\times 9.8} \\over {3 \\times \\left( {{{81\\pi } \\over 7} \\times {{10}^5}} \\right)}}$$\n\n$$ = {{4 \\times \\pi \\times 7 \\times 3 \\times 3 \\times 3 \\times {{10}^{ - 15}} \\times 900 \\times 9.8} \\over {3 \\times 81\\pi \\times {{10}^5} \\times 7 \\times 7 \\times 7}} = 8 \\times {10^{ - 19}}C$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43180,7 +43180,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4bjytd4/e1a46aa7-8d84-4275-977d-028a1d54f0f5/3043da80-ea71-11ec-b00d-035ec9ed6624/file-1l4bjytd5.png)\n\nFrom the figure shown here, we have\n\n$$\\tan {i_c} = {R \\over t}$$\n\n$$\\sin {i_c} = {R \\over {\\sqrt {{R^2} + {t^2}} }} = {1 \\over \\mu } = {3 \\over 5}$$\n\n$$25{R^2} = 9{R^2} + 9{t^2}$$\n\n$$16{R^2} = 9{t^2} \\Rightarrow R = {{3t} \\over 4} = {{3 \\times 8} \\over 4} = 6$$ cm",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_4ad2f25b99e589aa8481bac8.png)\n\nFrom the figure shown here, we have\n\n$$\\tan {i_c} = {R \\over t}$$\n\n$$\\sin {i_c} = {R \\over {\\sqrt {{R^2} + {t^2}} }} = {1 \\over \\mu } = {3 \\over 5}$$\n\n$$25{R^2} = 9{R^2} + 9{t^2}$$\n\n$$16{R^2} = 9{t^2} \\Rightarrow R = {{3t} \\over 4} = {{3 \\times 8} \\over 4} = 6$$ cm",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -43233,7 +43233,7 @@
         "real and at a distance of 20 cm from the mirror."
       ],
       "correctOptionIndex": 1,
-      "explanation": "First refraction through lens\n\nHere, u = $$-$$30 cm, f = +15 cm\n\nUsing $${1 \\over v} - {1 \\over u} = {1 \\over f}$$\n\n$${1 \\over v} - {1 \\over { - 30}} = {1 \\over { + 15}}$$ or $${1 \\over v} = {1 \\over {15}} - {1 \\over {30}}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bkoud2/4f54c5c1-cdfc-4d48-988e-d455aa03185a/0412f560-ea74-11ec-8508-b5ef8b5f99e9/file-1l4bkoud3.png)\n\nv = +30 cm\n\n$$\\therefore$$ Image I$_{1}$ is real and formed at a distance of 30 cm on the right side of the lens.\n\nDistance of image I$_{1}$ from the mirror is\n\n30 cm $$-$$ 10 cm = 20 cm\n\nThe image I$_{1}$ acts as an virtual object for the mirror. The mirror forms an image I$_{2}$ at a distance of 20 cm in front of it.\n\nThe image I$_{2}$ acts as an object for the lens.\n\nSecond refraction through lens\n\nHere, u = +10 cm, f = +15 cm\n\n$${1 \\over v} - {1 \\over { + 10}} = {1 \\over { + 15}}$$ or $${1 \\over v} = {1 \\over {15}} + {1 \\over {10}}$$ $$\\Rightarrow$$ v = +6 cm\n\nThe final image I$_{3}$ is real and at a distance of 16 cm from the mirror.",
+      "explanation": "First refraction through lens\n\nHere, u = $$-$$30 cm, f = +15 cm\n\nUsing $${1 \\over v} - {1 \\over u} = {1 \\over f}$$\n\n$${1 \\over v} - {1 \\over { - 30}} = {1 \\over { + 15}}$$ or $${1 \\over v} = {1 \\over {15}} - {1 \\over {30}}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_1a55f7fc5275f3620d5c0504.png)\n\nv = +30 cm\n\n$$\\therefore$$ Image I$_{1}$ is real and formed at a distance of 30 cm on the right side of the lens.\n\nDistance of image I$_{1}$ from the mirror is\n\n30 cm $$-$$ 10 cm = 20 cm\n\nThe image I$_{1}$ acts as an virtual object for the mirror. The mirror forms an image I$_{2}$ at a distance of 20 cm in front of it.\n\nThe image I$_{2}$ acts as an object for the lens.\n\nSecond refraction through lens\n\nHere, u = +10 cm, f = +15 cm\n\n$${1 \\over v} - {1 \\over { + 10}} = {1 \\over { + 15}}$$ or $${1 \\over v} = {1 \\over {15}} + {1 \\over {10}}$$ $$\\Rightarrow$$ v = +6 cm\n\nThe final image I$_{3}$ is real and at a distance of 16 cm from the mirror.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43338,7 +43338,7 @@
         "$${{2\\pi {R^2}T} \\over r}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4bjlq5a/b1a5b710-829f-4ca5-81ba-d8b3536c8696/c442bbe0-ea6f-11ec-b00d-035ec9ed6624/file-1l4bjlq5b.png)\n\nConsider a small element of length dl on the drop-dropper interface. The force on this element is $$dF = T\\,dl$$, and it makes an angle $$\\theta$$ from the horizontal. Resolve $$dF$$ in the horizontal and the vertical directions to get, $$d{F_h} = T\\,dl\\cos \\theta $$ and $$d{F_v} = T\\,dl\\sin \\theta $$. By symmetry, the force $$d{F_h}$$ on two diametrically opposite elements on circular interface is equal and opposite. Thus, total force in the horizontal direction, $${F_h} = \\int {d{F_h} = 0} $$. Integrate the vertical component over the circular interface to get $${F_v} = T(2\\pi r)\\sin \\theta = 2\\pi rT(r/R) = 2\\pi {r^2}T/R$$.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_1b52dc7b978c997c85bbba35.png)\n\nConsider a small element of length dl on the drop-dropper interface. The force on this element is $$dF = T\\,dl$$, and it makes an angle $$\\theta$$ from the horizontal. Resolve $$dF$$ in the horizontal and the vertical directions to get, $$d{F_h} = T\\,dl\\cos \\theta $$ and $$d{F_v} = T\\,dl\\sin \\theta $$. By symmetry, the force $$d{F_h}$$ on two diametrically opposite elements on circular interface is equal and opposite. Thus, total force in the horizontal direction, $${F_h} = \\int {d{F_h} = 0} $$. Integrate the vertical component over the circular interface to get $${F_v} = T(2\\pi r)\\sin \\theta = 2\\pi rT(r/R) = 2\\pi {r^2}T/R$$.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -43419,7 +43419,7 @@
         "40 grams"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The fundamental mode in a pipe closed at one end and the second harmonic in a string are shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bjom4f/1a230e8a-295e-4bc0-8d80-a04fd58565b5/149468f0-ea70-11ec-b00d-035ec9ed6624/file-1l4bjom4g.png)\n\nFundamental frequency of a hollow pipe closed at one end is\n\n$${\\upsilon _p} = {v \\over {4L}}$$\n\nwhere, v = speed of sound, L = length of a pipe\n\nFrequency of second harmonic of a string is\n\n$${\\upsilon _s} = {2 \\over {2l}}\\sqrt {{T \\over \\mu }} = {1 \\over l}\\sqrt {{T \\over \\mu }} $$\n\nwhere, T = tension of the string, m = mass per unit length of the string, l = length of the string\n\n$${\\upsilon _s} = {1 \\over l}\\sqrt {{T \\over {{m \\over l}}}} = {1 \\over l}\\sqrt {{{Tl} \\over m}} = \\sqrt {{T \\over {ml}}} $$ ...... (i)\n\nwhere m is the mass of the string\n\nAccording to given problem, $${\\upsilon _p} = {\\upsilon _s}$$\n\n$$\\therefore$$ $${v \\over {4L}} = \\sqrt {{T \\over {ml}}} $$ or $$m = {{16{L^2}T} \\over {{v^2}l}}$$\n\nSubstituting the given values, we get\n\n$$m = {{16 \\times {{(0.8)}^2} \\times (50)} \\over {{{(320)}^2} \\times 0.5}} = 0.01$$ kg = 10 gram",
+      "explanation": "The fundamental mode in a pipe closed at one end and the second harmonic in a string are shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_e544e778f2a6bfe52300b7a4.png)\n\nFundamental frequency of a hollow pipe closed at one end is\n\n$${\\upsilon _p} = {v \\over {4L}}$$\n\nwhere, v = speed of sound, L = length of a pipe\n\nFrequency of second harmonic of a string is\n\n$${\\upsilon _s} = {2 \\over {2l}}\\sqrt {{T \\over \\mu }} = {1 \\over l}\\sqrt {{T \\over \\mu }} $$\n\nwhere, T = tension of the string, m = mass per unit length of the string, l = length of the string\n\n$${\\upsilon _s} = {1 \\over l}\\sqrt {{T \\over {{m \\over l}}}} = {1 \\over l}\\sqrt {{{Tl} \\over m}} = \\sqrt {{T \\over {ml}}} $$ ...... (i)\n\nwhere m is the mass of the string\n\nAccording to given problem, $${\\upsilon _p} = {\\upsilon _s}$$\n\n$$\\therefore$$ $${v \\over {4L}} = \\sqrt {{T \\over {ml}}} $$ or $$m = {{16{L^2}T} \\over {{v^2}l}}$$\n\nSubstituting the given values, we get\n\n$$m = {{16 \\times {{(0.8)}^2} \\times (50)} \\over {{{(320)}^2} \\times 0.5}} = 0.01$$ kg = 10 gram",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43437,7 +43437,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 2 Offline",
-      "questionText": "A block of mass 2 kg is free to move along the x-axis. It is at rest and from t = 0 onwards, it is subjected to a time-dependent force F(t) in the x-direction. The force F(t) varies with t as shown in the figure. The kinetic energy of the block after 4.5 s is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4bkrh4r/41205e7d-b7c1-4f7c-87bb-b61a42d8b283/4d47f4b0-ea74-11ec-a537-3baab2e403e6/file-1l4bkrh4s.png)",
+      "questionText": "A block of mass 2 kg is free to move along the x-axis. It is at rest and from t = 0 onwards, it is subjected to a time-dependent force F(t) in the x-direction. The force F(t) varies with t as shown in the figure. The kinetic energy of the block after 4.5 s is\n\n![fig](/question-assets/jee-advanced-pyq/img_f3e27566f099b6b4cfde994a.png)",
       "questionType": "single_correct",
       "options": [
         "4.50 J",
@@ -43971,7 +43971,7 @@
         "$$\\left( {{2 \\over 3},-{1 \\over 3}, {5 \\over 3}} \\right)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l6anahx8/331655cd-cc6b-4600-8612-f44a34e74625/d6a20ed0-1189-11ed-be43-e3f2ba4dcf27/file-1l6anahx9.png)\n\nDistance of point P from plane = 5\n\n$$\\therefore$$ $$5 = \\left| {{{1 - 4 - 2 - \\alpha } \\over 3}} \\right|$$\n\n$$\\alpha = 10$$\n\nFoot of perpendicular\n\n$${{x - 1} \\over 1} = {{y + 2} \\over 2} = {{z - 1} \\over { - 2}} = {5 \\over 3}$$\n\n$$ \\Rightarrow x = {8 \\over 3},y = {4 \\over 3},z = - {7 \\over 3}$$\n\nThus, the foot of the perpendicular is\n\n$$A\\left( {{8 \\over 3},{4 \\over 3}, - {7 \\over 3}} \\right)$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_d70e040a9752644fcbf4df5c.png)\n\nDistance of point P from plane = 5\n\n$$\\therefore$$ $$5 = \\left| {{{1 - 4 - 2 - \\alpha } \\over 3}} \\right|$$\n\n$$\\alpha = 10$$\n\nFoot of perpendicular\n\n$${{x - 1} \\over 1} = {{y + 2} \\over 2} = {{z - 1} \\over { - 2}} = {5 \\over 3}$$\n\n$$ \\Rightarrow x = {8 \\over 3},y = {4 \\over 3},z = - {7 \\over 3}$$\n\nThus, the foot of the perpendicular is\n\n$$A\\left( {{8 \\over 3},{4 \\over 3}, - {7 \\over 3}} \\right)$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44049,7 +44049,7 @@
         "$$\\left( {0,{{21} \\over {64}}} \\right)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$\\int\\limits_0^{1/2} {f(x)dx < \\int\\limits_0^t {f(x)dx < \\int\\limits_0^{3/4} {f(x)dx} } } $$\n\nNow, $$\\int\\limits_{}^{} {f(x)dx} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6anhizk/98c3344b-6900-4827-945f-e2e599e01f85/9a1e9d10-118a-11ed-be43-e3f2ba4dcf27/file-1l6anhizl.png)\n\n$$ = \\int\\limits_{}^{} {(1 + 2x + 3{x^2} + 4{x^3})dx} $$\n\n$$ = x + {x^2} + {x^3} + {x^4}$$\n\n$$ \\Rightarrow \\int\\limits_0^{1/2} {f(x)dx = {{15} \\over {16}} > {3 \\over 4}} $$\n\n$$\\int\\limits_0^{3/4} {f(x)dx = {{530} \\over {256}} < 3} $$",
+      "explanation": "$$\\int\\limits_0^{1/2} {f(x)dx < \\int\\limits_0^t {f(x)dx < \\int\\limits_0^{3/4} {f(x)dx} } } $$\n\nNow, $$\\int\\limits_{}^{} {f(x)dx} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_d1149be2ec203320aa35984d.png)\n\n$$ = \\int\\limits_{}^{} {(1 + 2x + 3{x^2} + 4{x^3})dx} $$\n\n$$ = x + {x^2} + {x^3} + {x^4}$$\n\n$$ \\Rightarrow \\int\\limits_0^{1/2} {f(x)dx = {{15} \\over {16}} > {3 \\over 4}} $$\n\n$$\\int\\limits_0^{3/4} {f(x)dx = {{530} \\over {256}} < 3} $$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -44184,7 +44184,7 @@
         "$$\\left( {{8 \\over 25},{{7} \\over 5}} \\right)$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Equation of AB is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6aoexbw/f7010636-a948-417e-8627-aa56e24c1a58/3ae667c0-118e-11ed-be43-e3f2ba4dcf27/file-1l6aoexbx.png)\n\n$$y - 0 = {{{8 \\over 5}} \\over { - {9 \\over 5} - 3}}(x - 3) = {8 \\over { - 24}}(x - 3)$$\n\n$$ \\Rightarrow y = - {1 \\over 3}(x - 3)$$\n\n$$ \\Rightarrow x + 3y = 3$$ ...... (i)\n\nEquation of the straight line perpendicular to AB through P is $$3x - y = 5$$.\n\nEquation of PA is $$x - 3 = 0$$.\n\nThe equation of straight line perpendicular to PA through $$B\\left( {{{ - 9} \\over 5},{8 \\over 5}} \\right)$$ is $$y = {8 \\over 5}$$.\n\nHence, the orthocentre is $$\\left( {{{11} \\over 5},{8 \\over 5}} \\right)$$.",
+      "explanation": "Equation of AB is\n\n![fig](/question-assets/jee-advanced-pyq/img_50dc38359ed9dc41ed243877.png)\n\n$$y - 0 = {{{8 \\over 5}} \\over { - {9 \\over 5} - 3}}(x - 3) = {8 \\over { - 24}}(x - 3)$$\n\n$$ \\Rightarrow y = - {1 \\over 3}(x - 3)$$\n\n$$ \\Rightarrow x + 3y = 3$$ ...... (i)\n\nEquation of the straight line perpendicular to AB through P is $$3x - y = 5$$.\n\nEquation of PA is $$x - 3 = 0$$.\n\nThe equation of straight line perpendicular to PA through $$B\\left( {{{ - 9} \\over 5},{8 \\over 5}} \\right)$$ is $$y = {8 \\over 5}$$.\n\nHence, the orthocentre is $$\\left( {{{11} \\over 5},{8 \\over 5}} \\right)$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44238,7 +44238,7 @@
         "decreasing in $$(-t, t)$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l6aoj36t/41130424-6e72-4616-a431-a5109c19442b/aea99150-118e-11ed-be43-e3f2ba4dcf27/file-1l6aoj36u.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_8a452a810ec233ba00e901d1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44343,7 +44343,7 @@
         "$${9 \\over 20}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "From the tree-diagram it follows that\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6an8g0e/5fe034e1-904d-44b9-9adc-972dc9dc2835/9d8982e0-1189-11ed-be43-e3f2ba4dcf27/file-1l6an8g0f.png)\n\n$$P({B_G}) = {{46} \\over {80}}$$\n\n$$P({B_G}|G) = {{10} \\over {16}} = {5 \\over 8}$$\n\n$$\\therefore$$ $$P({B_G} \\cap G) = {5 \\over 8} \\times {4 \\over 5} = {1 \\over 2}$$\n\n$$P(G|{B_G}) = {{{1 \\over 2}} \\over {P({B_G})}} = {1 \\over 2} \\times {{80} \\over {46}} = {{20} \\over {23}}$$",
+      "explanation": "From the tree-diagram it follows that\n\n![fig](/question-assets/jee-advanced-pyq/img_3e24db65ef33a540ea0469d9.png)\n\n$$P({B_G}) = {{46} \\over {80}}$$\n\n$$P({B_G}|G) = {{10} \\over {16}} = {5 \\over 8}$$\n\n$$\\therefore$$ $$P({B_G} \\cap G) = {5 \\over 8} \\times {4 \\over 5} = {1 \\over 2}$$\n\n$$P(G|{B_G}) = {{{1 \\over 2}} \\over {P({B_G})}} = {1 \\over 2} \\times {{80} \\over {46}} = {{20} \\over {23}}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44413,7 +44413,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Let $$\\theta = {\\pi \\over {2k}}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6and8ut/57e4ac77-1366-4134-8c26-e8a673a0bba3/230e6b60-118a-11ed-be43-e3f2ba4dcf27/file-1l6and8uu.png)\n\n$$\\cos \\theta = {x \\over 2}$$\n\n$$ \\Rightarrow \\cos 2\\theta = {{\\sqrt 3 + 1 - x} \\over 2}$$\n\n$$ \\Rightarrow 2{\\cos ^2}\\theta - 1 = {{\\sqrt 3 + 1 - x} \\over 2}$$\n\n$$ \\Rightarrow 2\\left( {{{{x^2}} \\over 4}} \\right) - 1 = {{\\sqrt 3 + 1 - x} \\over 2}$$\n\n$$ \\Rightarrow {x^2} + x - 3 - \\sqrt 3 = 0$$\n\n$$ \\Rightarrow x = {{ - 1 \\pm \\sqrt {1 + 12 + 4\\sqrt 3 } } \\over 2}$$\n\n$$ = {{ - 1 \\pm \\sqrt {13 + 4\\sqrt 3 } } \\over 2}$$\n\n$$ = {{ - 1 + 2\\sqrt 3 + 1} \\over 2} = \\sqrt 3 $$\n\n$$\\therefore$$ $$\\cos \\theta = {{\\sqrt 3 } \\over 2} \\Rightarrow \\theta = {\\pi \\over 6}$$\n\n$$\\therefore$$ Required angle $$ = {\\pi \\over k} = 2\\theta = {\\pi \\over 3}$$\n\n$$ \\Rightarrow k = 3$$",
+      "explanation": "Let $$\\theta = {\\pi \\over {2k}}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_52aee78e6cd0012e43dee8ee.png)\n\n$$\\cos \\theta = {x \\over 2}$$\n\n$$ \\Rightarrow \\cos 2\\theta = {{\\sqrt 3 + 1 - x} \\over 2}$$\n\n$$ \\Rightarrow 2{\\cos ^2}\\theta - 1 = {{\\sqrt 3 + 1 - x} \\over 2}$$\n\n$$ \\Rightarrow 2\\left( {{{{x^2}} \\over 4}} \\right) - 1 = {{\\sqrt 3 + 1 - x} \\over 2}$$\n\n$$ \\Rightarrow {x^2} + x - 3 - \\sqrt 3 = 0$$\n\n$$ \\Rightarrow x = {{ - 1 \\pm \\sqrt {1 + 12 + 4\\sqrt 3 } } \\over 2}$$\n\n$$ = {{ - 1 \\pm \\sqrt {13 + 4\\sqrt 3 } } \\over 2}$$\n\n$$ = {{ - 1 + 2\\sqrt 3 + 1} \\over 2} = \\sqrt 3 $$\n\n$$\\therefore$$ $$\\cos \\theta = {{\\sqrt 3 } \\over 2} \\Rightarrow \\theta = {\\pi \\over 6}$$\n\n$$\\therefore$$ Required angle $$ = {\\pi \\over k} = 2\\theta = {\\pi \\over 3}$$\n\n$$ \\Rightarrow k = 3$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44442,7 +44442,7 @@
         "$${{{4\\sqrt 5 } \\over 9}}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\overrightarrow {AB} = 2\\widehat i + 10\\widehat j + 11\\widehat k$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6amzruo/b637a299-03e1-4b19-a6ec-4dd93e8bfc5a/ac66dc00-1188-11ed-be43-e3f2ba4dcf27/file-1l6amzrup.png)\n\n$$\\overrightarrow {AD} = - \\widehat i + 2\\widehat j + 2\\widehat k$$\n\nAngle '$$\\theta$$' between $$\\overrightarrow {AB} $$ and $$\\overrightarrow {AD} $$ is\n\n$$\\cos (\\theta ) = \\left| {{{\\overrightarrow {AB} \\,.\\,\\overrightarrow {AD} } \\over {\\left| {\\overrightarrow {AB} } \\right|\\left| {\\overrightarrow {AD} } \\right|}}} \\right|$$\n\n$$ = \\left| {{{ - 2 + 20 + 22} \\over {(15)(3)}}} \\right| = {8 \\over 9}$$\n\n$$ \\Rightarrow \\sin (\\theta ) = {{\\sqrt {17} } \\over 9}$$\n\nSince, $$\\alpha + \\theta = 90^\\circ $$\n\n$$\\therefore$$ $$\\cos (\\alpha ) = \\cos (90^\\circ - \\theta )$$\n\n$$ = \\sin (\\theta ) = {{\\sqrt {17} } \\over 9}$$",
+      "explanation": "$$\\overrightarrow {AB} = 2\\widehat i + 10\\widehat j + 11\\widehat k$$\n\n![fig](/question-assets/jee-advanced-pyq/img_c215dd1db2c0f110a63a9e7e.png)\n\n$$\\overrightarrow {AD} = - \\widehat i + 2\\widehat j + 2\\widehat k$$\n\nAngle '$$\\theta$$' between $$\\overrightarrow {AB} $$ and $$\\overrightarrow {AD} $$ is\n\n$$\\cos (\\theta ) = \\left| {{{\\overrightarrow {AB} \\,.\\,\\overrightarrow {AD} } \\over {\\left| {\\overrightarrow {AB} } \\right|\\left| {\\overrightarrow {AD} } \\right|}}} \\right|$$\n\n$$ = \\left| {{{ - 2 + 20 + 22} \\over {(15)(3)}}} \\right| = {8 \\over 9}$$\n\n$$ \\Rightarrow \\sin (\\theta ) = {{\\sqrt {17} } \\over 9}$$\n\nSince, $$\\alpha + \\theta = 90^\\circ $$\n\n$$\\therefore$$ $$\\cos (\\alpha ) = \\cos (90^\\circ - \\theta )$$\n\n$$ = \\sin (\\theta ) = {{\\sqrt {17} } \\over 9}$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -44601,7 +44601,7 @@
         "$$E_A^{on\\,\\,surface} < \\,E_B^{on\\,\\,surface}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "When connected by a wire, charges on A and B are redistributed until potential on both becomes equal. After the charge redistribution, A and B are not influenced by each other because they are far apart. Thus, $$E_A^{inside} = 0$$ as field inside a conducting shell is zero.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4k39xk7/051c6a39-3597-4a18-a55e-a40d65bff0bd/f80eaa80-ef22-11ec-af85-e5c347851f91/file-1l4k39xk8.png)\n\nSo choice (a) is correct.\n\nLet Q$_{A}$ and Q$_{B}$ are the charges on metal shell A and metal sphere B after they are connected by a wire. Since their electric potentials will be equal,\n\nV$_{A}$ = V$_{B}$\n\n$$ \\Rightarrow {{{Q_A}} \\over {4\\pi {\\varepsilon _0}{R_A}}} = {{{Q_B}} \\over {4\\pi {\\varepsilon _0}{R_B}}} \\Rightarrow {{{Q_A}} \\over {{Q_B}}} = {{{R_A}} \\over {{R_B}}}$$\n\nSince $${R_B} < {R_A}$$, $${Q_A} > {Q_B}$$. So choice (b) is correct.\n\nNow, $${\\sigma _A} = {{{Q_A}} \\over {4\\pi R_A^2}}$$ and $${\\sigma _B} = {{{Q_B}} \\over {4\\pi R_B^2}}$$\n\n$$\\therefore$$ $${{{\\sigma _A}} \\over {{\\sigma _B}}} = {{{Q_A}} \\over {{Q_B}}} \\times {\\left( {{{{R_B}} \\over {{R_A}}}} \\right)^2} = {{{R_A}} \\over {{R_B}}} \\times {\\left( {{{{R_B}} \\over {{R_A}}}} \\right)^2} = {{{R_B}} \\over {{R_A}}}$$\n\nHence, choice (c) is also correct.\n\nElectric fields on the surface of shell and sphere are\n\n$${E_A} = {{{\\sigma _A}} \\over {{\\varepsilon _0}}}$$\n\nand $${E_B} = {{{\\sigma _B}} \\over {{\\varepsilon _0}}}$$\n\n$$\\therefore$$ $${{{E_A}} \\over {{E_B}}} = {{{\\sigma _A}} \\over {{\\sigma _B}}} < 1$$, i.e. $${E_A} < {E_B}$$\n\nSo, choice (d) is also correct. All the four choices are correct.",
+      "explanation": "When connected by a wire, charges on A and B are redistributed until potential on both becomes equal. After the charge redistribution, A and B are not influenced by each other because they are far apart. Thus, $$E_A^{inside} = 0$$ as field inside a conducting shell is zero.\n\n![fig](/question-assets/jee-advanced-pyq/img_77627fda7095c9d5d99cbeba.png)\n\nSo choice (a) is correct.\n\nLet Q$_{A}$ and Q$_{B}$ are the charges on metal shell A and metal sphere B after they are connected by a wire. Since their electric potentials will be equal,\n\nV$_{A}$ = V$_{B}$\n\n$$ \\Rightarrow {{{Q_A}} \\over {4\\pi {\\varepsilon _0}{R_A}}} = {{{Q_B}} \\over {4\\pi {\\varepsilon _0}{R_B}}} \\Rightarrow {{{Q_A}} \\over {{Q_B}}} = {{{R_A}} \\over {{R_B}}}$$\n\nSince $${R_B} < {R_A}$$, $${Q_A} > {Q_B}$$. So choice (b) is correct.\n\nNow, $${\\sigma _A} = {{{Q_A}} \\over {4\\pi R_A^2}}$$ and $${\\sigma _B} = {{{Q_B}} \\over {4\\pi R_B^2}}$$\n\n$$\\therefore$$ $${{{\\sigma _A}} \\over {{\\sigma _B}}} = {{{Q_A}} \\over {{Q_B}}} \\times {\\left( {{{{R_B}} \\over {{R_A}}}} \\right)^2} = {{{R_A}} \\over {{R_B}}} \\times {\\left( {{{{R_B}} \\over {{R_A}}}} \\right)^2} = {{{R_B}} \\over {{R_A}}}$$\n\nHence, choice (c) is also correct.\n\nElectric fields on the surface of shell and sphere are\n\n$${E_A} = {{{\\sigma _A}} \\over {{\\varepsilon _0}}}$$\n\nand $${E_B} = {{{\\sigma _B}} \\over {{\\varepsilon _0}}}$$\n\n$$\\therefore$$ $${{{E_A}} \\over {{E_B}}} = {{{\\sigma _A}} \\over {{\\sigma _B}}} < 1$$, i.e. $${E_A} < {E_B}$$\n\nSo, choice (d) is also correct. All the four choices are correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44704,7 +44704,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4i9qhdw/f8504293-2b64-4755-9c67-6f4ffff7eb09/a9cb1440-ee22-11ec-a735-e70f40715860/file-1l4i9qhdx.png)\n\nThe pushing force $${F_1} = mg\\sin \\theta + f$$\n\n$$\\therefore$$ $${F_1} = mg\\sin \\theta + \\mu mg\\cos \\theta = mg(\\sin \\theta + \\mu \\cos \\theta )$$\n\nThe force required to just prevent it from sliding down\n\n$${F_2} = mg\\sin \\theta - \\mu N = mg(\\sin \\theta - \\mu \\cos \\theta )$$\n\nGiven, $${F_1} = 3{F_2}$$\n\n$$\\therefore$$ $$\\sin \\theta + \\mu \\cos \\theta = 3(\\sin \\theta - \\mu \\cos \\theta )$$\n\n$$\\therefore$$ $$1 + \\mu = 3(1 - \\mu )$$ [$$\\because$$ $$\\sin \\theta = \\mu \\cos \\theta $$]\n\n$$\\therefore$$ $$4\\mu = 2$$\n\n$$\\therefore$$ $$\\mu = 0.5$$\n\n$$\\therefore$$ $$N = 10\\mu = 5$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_fc67c3176d632963d4301175.png)\n\nThe pushing force $${F_1} = mg\\sin \\theta + f$$\n\n$$\\therefore$$ $${F_1} = mg\\sin \\theta + \\mu mg\\cos \\theta = mg(\\sin \\theta + \\mu \\cos \\theta )$$\n\nThe force required to just prevent it from sliding down\n\n$${F_2} = mg\\sin \\theta - \\mu N = mg(\\sin \\theta - \\mu \\cos \\theta )$$\n\nGiven, $${F_1} = 3{F_2}$$\n\n$$\\therefore$$ $$\\sin \\theta + \\mu \\cos \\theta = 3(\\sin \\theta - \\mu \\cos \\theta )$$\n\n$$\\therefore$$ $$1 + \\mu = 3(1 - \\mu )$$ [$$\\because$$ $$\\sin \\theta = \\mu \\cos \\theta $$]\n\n$$\\therefore$$ $$4\\mu = 2$$\n\n$$\\therefore$$ $$\\mu = 0.5$$\n\n$$\\therefore$$ $$N = 10\\mu = 5$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44733,7 +44733,7 @@
         "36"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4i9sawh/452d3673-01d7-4f8b-a2a3-2e46c9ab49a3/dc672a10-ee22-11ec-a735-e70f40715860/file-1l4i9sawi.png)\n\nResolve T along the horizontal and the vertical directions. As the particle moves in a horizontal plane, net vertical fore on it is zero. Net horizontal force on it provides the necessary centripetal acceleration for circular motion. Apply Netwon's second law in the horizontal direction to get\n\n$$T\\sin \\theta = m{\\omega ^2}r = m{\\omega ^2}(l\\sin \\theta )$$\n\n$$T = m{\\omega ^2}l$$\n\n$$\\omega = \\sqrt {{T \\over {ml}}} $$\n\nSubstituting the given values, we get\n\n$$\\omega = \\sqrt {{{324} \\over {0.5 \\times 0.5}}} = 36$$ rad/s",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_c2254ef1592404753ae75adc.png)\n\nResolve T along the horizontal and the vertical directions. As the particle moves in a horizontal plane, net vertical fore on it is zero. Net horizontal force on it provides the necessary centripetal acceleration for circular motion. Apply Netwon's second law in the horizontal direction to get\n\n$$T\\sin \\theta = m{\\omega ^2}r = m{\\omega ^2}(l\\sin \\theta )$$\n\n$$T = m{\\omega ^2}l$$\n\n$$\\omega = \\sqrt {{T \\over {ml}}} $$\n\nSubstituting the given values, we get\n\n$$\\omega = \\sqrt {{{324} \\over {0.5 \\times 0.5}}} = 36$$ rad/s",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -44869,7 +44869,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The moment of inertia of each sphere about an axis passing through its centre is $${2 \\over 5}m{r^2}$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4i9um2i/2edff618-e4a6-470a-8044-f09979480e7c/1ca5d9a0-ee23-11ec-a735-e70f40715860/file-1l4i9um2j.png)\n\nThe moment of inertia of sphere B and sphere D about X $$-$$ X' is\n\n$${I_B} = {I_D} = {2 \\over 5}m{r^2}$$.\n\nUsing parallel axes theorem, the moment of inertia of sphere A and sphere C about X $$-$$ X' is\n\n$${I_A} = {I_C} = {2 \\over 5}m{r^2} + m{d^2}$$\n\nThe moment of inertia of the system about the diagonal is\n\n$$I = {I_A} + {I_B} + {I_C} + {I_D} = {8 \\over 5}m{r^2} + 2m{d^2}$$\n\n$$m = 0.5$$ kg\n\n$$d = {a \\over {\\sqrt 2 }} = {4 \\over {\\sqrt 2 }}$$ cm\n\n$$r = {{\\sqrt 5 } \\over 2}$$ cm\n\n$$\\therefore$$ $$I = {8 \\over 5} \\times 0.5 \\times {\\left( {{{\\sqrt 5 } \\over 2} \\times {{10}^{ - 2}}} \\right)^2} + 2 \\times 0.5 \\times {\\left( {{4 \\over {\\sqrt 2 }} \\times {{10}^{ - 2}}} \\right)^2}$$\n\n$$ = 9 \\times {10^{ - 4}}$$ kg m$^{2}$\n\nHence, $$N = 9$$",
+      "explanation": "The moment of inertia of each sphere about an axis passing through its centre is $${2 \\over 5}m{r^2}$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_0aaa7f656e4ba9d52d20e5d6.png)\n\nThe moment of inertia of sphere B and sphere D about X $$-$$ X' is\n\n$${I_B} = {I_D} = {2 \\over 5}m{r^2}$$.\n\nUsing parallel axes theorem, the moment of inertia of sphere A and sphere C about X $$-$$ X' is\n\n$${I_A} = {I_C} = {2 \\over 5}m{r^2} + m{d^2}$$\n\nThe moment of inertia of the system about the diagonal is\n\n$$I = {I_A} + {I_B} + {I_C} + {I_D} = {8 \\over 5}m{r^2} + 2m{d^2}$$\n\n$$m = 0.5$$ kg\n\n$$d = {a \\over {\\sqrt 2 }} = {4 \\over {\\sqrt 2 }}$$ cm\n\n$$r = {{\\sqrt 5 } \\over 2}$$ cm\n\n$$\\therefore$$ $$I = {8 \\over 5} \\times 0.5 \\times {\\left( {{{\\sqrt 5 } \\over 2} \\times {{10}^{ - 2}}} \\right)^2} + 2 \\times 0.5 \\times {\\left( {{4 \\over {\\sqrt 2 }} \\times {{10}^{ - 2}}} \\right)^2}$$\n\n$$ = 9 \\times {10^{ - 4}}$$ kg m$^{2}$\n\nHence, $$N = 9$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45707,7 +45707,7 @@
         "$${1 \\over 4}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "We can write the integral\n\n$$\\int\\limits_0^b {{{(1 - x)}^2}dx - \\int\\limits_0^1 {{{(1 - x)}^2}dx = {1 \\over 4}} } $$\n\n$$ \\Rightarrow \\left. {{{{{(x - 1)}^3}} \\over 3}} \\right|_0^b - \\left. {{{{{(x - 1)}^3}} \\over 3}} \\right|_b^1 = {1 \\over 4}$$\n\n$$ \\Rightarrow {{{{(b - 1)}^3}} \\over 3} + {1 \\over 3} - \\left( {0 - {{{{(b - 1)}^3}} \\over 3}} \\right) = {1 \\over 4}$$\n\n$$ \\Rightarrow {{2{{(b - 1)}^3}} \\over 3} = - {1 \\over {12}} \\Rightarrow {(b - 1)^3} = - {1 \\over 8} \\Rightarrow b = {1 \\over 2}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6dtq1jb/2ada1f18-5f9b-4641-9a9b-7bc737345e45/57a4c570-1349-11ed-9cc4-f300f8094d19/file-1l6dtq1jc.png)",
+      "explanation": "We can write the integral\n\n$$\\int\\limits_0^b {{{(1 - x)}^2}dx - \\int\\limits_0^1 {{{(1 - x)}^2}dx = {1 \\over 4}} } $$\n\n$$ \\Rightarrow \\left. {{{{{(x - 1)}^3}} \\over 3}} \\right|_0^b - \\left. {{{{{(x - 1)}^3}} \\over 3}} \\right|_b^1 = {1 \\over 4}$$\n\n$$ \\Rightarrow {{{{(b - 1)}^3}} \\over 3} + {1 \\over 3} - \\left( {0 - {{{{(b - 1)}^3}} \\over 3}} \\right) = {1 \\over 4}$$\n\n$$ \\Rightarrow {{2{{(b - 1)}^3}} \\over 3} = - {1 \\over {12}} \\Rightarrow {(b - 1)^3} = - {1 \\over 8} \\Rightarrow b = {1 \\over 2}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_bbc5d478d8b5ae6aa7bed79b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45729,7 +45729,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Length $$AB = {5 \\over 2} \\Rightarrow $$ Minimum value = 5.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6dtinbd/fae37b1b-73e3-44b0-a634-d1151df462e0/89fe7080-1348-11ed-9cc4-f300f8094d19/file-1l6dtinbe.png)",
+      "explanation": "Length $$AB = {5 \\over 2} \\Rightarrow $$ Minimum value = 5.\n\n![fig](/question-assets/jee-advanced-pyq/img_f7e1d63bc601eb170df5193f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45998,7 +45998,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The area of triangle formed by the three points on the parabola is twice the area of the triangle formed by the respective tangents. That is,\n\n$$\\Delta LPM = 2 \\times $$ (Area of $$\\Delta ABC$$)\n\n$${y^2} = 8x = 4 \\times 2 \\times x$$\n\n$${{\\Delta LPM} \\over {\\Delta ABC}} = 2$$\n\n$${{{\\Delta _1}} \\over {{\\Delta _2}}} = 2$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6dtl75v/bab310ad-5e87-4b37-a05f-8e906621588e/d0f1bd30-1348-11ed-9cc4-f300f8094d19/file-1l6dtl75w.png)",
+      "explanation": "The area of triangle formed by the three points on the parabola is twice the area of the triangle formed by the respective tangents. That is,\n\n$$\\Delta LPM = 2 \\times $$ (Area of $$\\Delta ABC$$)\n\n$${y^2} = 8x = 4 \\times 2 \\times x$$\n\n$${{\\Delta LPM} \\over {\\Delta ABC}} = 2$$\n\n$${{{\\Delta _1}} \\over {{\\Delta _2}}} = 2$$\n\n![fig](/question-assets/jee-advanced-pyq/img_098992183947c318de6107fe.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46183,7 +46183,7 @@
         "$$\\sqrt {3y} + x - 3 + 2\\sqrt 3 = 0$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "We have $$\\left| {{{m + \\sqrt 3 } \\over {1 - \\sqrt 3 m}}} \\right| = \\sqrt 3 $$.\n\n$$ \\Rightarrow m + \\sqrt 3 = \\pm (\\sqrt 3 - 3m)$$\n\n$$ \\Rightarrow 4m = 0 \\Rightarrow m = 0$$\n\nor $$2m = 2\\sqrt 3 \\Rightarrow m = \\sqrt 3 $$\n\nTherefore, the equation is\n\n$$y + 2 = \\sqrt 3 (x - 3)$$\n\n$$ \\Rightarrow \\sqrt 3 x - y - (2 + 3\\sqrt 3 ) = 0$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6dtnvpv/3b656be4-a236-48b5-9c56-15fb315aee8d/1b87fa30-1349-11ed-9cc4-f300f8094d19/file-1l6dtnvpw.png)",
+      "explanation": "We have $$\\left| {{{m + \\sqrt 3 } \\over {1 - \\sqrt 3 m}}} \\right| = \\sqrt 3 $$.\n\n$$ \\Rightarrow m + \\sqrt 3 = \\pm (\\sqrt 3 - 3m)$$\n\n$$ \\Rightarrow 4m = 0 \\Rightarrow m = 0$$\n\nor $$2m = 2\\sqrt 3 \\Rightarrow m = \\sqrt 3 $$\n\nTherefore, the equation is\n\n$$y + 2 = \\sqrt 3 (x - 3)$$\n\n$$ \\Rightarrow \\sqrt 3 x - y - (2 + 3\\sqrt 3 ) = 0$$\n\n![fig](/question-assets/jee-advanced-pyq/img_0dc2188095960779c335c563.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46695,7 +46695,7 @@
         "$$A,{\\pi \\over 3}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Here, $${x_1} = A\\sin \\omega t$$\n\n$${x_2} = A\\sin \\left( {\\omega t + {{2\\pi } \\over 3}} \\right)$$\n\n$$\\therefore$$ $${x_1} + {x_2} = A\\sin \\omega t + A\\sin \\left( {\\omega t + {{2\\pi } \\over 3}} \\right)$$\n\n$$ = A\\sin \\omega t + A\\left[ {\\sin \\omega t\\cos {{2\\pi } \\over 3} + \\cos \\omega t\\sin {{2\\pi } \\over 3}} \\right]$$\n\n$$ = A\\sin \\omega t + A\\left[ {\\sin \\omega t\\left( { - {1 \\over 2}} \\right) + \\cos \\omega t\\left( {{{\\sqrt 3 } \\over 2}} \\right)} \\right]$$\n\n$$ = {A \\over 2}\\sin \\omega t + {{\\sqrt 3 } \\over 2}A\\cos \\omega t = A\\left[ {\\sin \\omega t\\cos {\\pi \\over 3} + \\cos \\omega t\\sin {\\pi \\over 3}} \\right]$$\n\n$$ = A\\sin \\left( {\\omega t + {\\pi \\over 3}} \\right)$$\n\n$$\\because$$ $${x_1} + {x_2} + {x_3} = 0$$\n\n$$ \\Rightarrow {x_3} = - ({x_1} + {x_2}) = - A\\sin \\left( {\\omega t + {\\pi \\over 3}} \\right)$$\n\n$$ = A\\sin \\left( {\\omega t + \\pi + {\\pi \\over 3}} \\right)$$\n\n$${x_3} = A\\sin \\left( {\\omega t + {{4\\pi } \\over 3}} \\right)$$\n\n$$\\because$$ $${x_3} = B\\sin (\\omega t + \\phi )$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4k3ei2s/2b5d51e7-1470-473c-8957-0a8a8516f1ed/77243c40-ef23-11ec-af85-e5c347851f91/file-1l4k3ei2t.png)\n\nHence, $$B = A,\\,\\phi = {{4\\pi } \\over 3}$$",
+      "explanation": "Here, $${x_1} = A\\sin \\omega t$$\n\n$${x_2} = A\\sin \\left( {\\omega t + {{2\\pi } \\over 3}} \\right)$$\n\n$$\\therefore$$ $${x_1} + {x_2} = A\\sin \\omega t + A\\sin \\left( {\\omega t + {{2\\pi } \\over 3}} \\right)$$\n\n$$ = A\\sin \\omega t + A\\left[ {\\sin \\omega t\\cos {{2\\pi } \\over 3} + \\cos \\omega t\\sin {{2\\pi } \\over 3}} \\right]$$\n\n$$ = A\\sin \\omega t + A\\left[ {\\sin \\omega t\\left( { - {1 \\over 2}} \\right) + \\cos \\omega t\\left( {{{\\sqrt 3 } \\over 2}} \\right)} \\right]$$\n\n$$ = {A \\over 2}\\sin \\omega t + {{\\sqrt 3 } \\over 2}A\\cos \\omega t = A\\left[ {\\sin \\omega t\\cos {\\pi \\over 3} + \\cos \\omega t\\sin {\\pi \\over 3}} \\right]$$\n\n$$ = A\\sin \\left( {\\omega t + {\\pi \\over 3}} \\right)$$\n\n$$\\because$$ $${x_1} + {x_2} + {x_3} = 0$$\n\n$$ \\Rightarrow {x_3} = - ({x_1} + {x_2}) = - A\\sin \\left( {\\omega t + {\\pi \\over 3}} \\right)$$\n\n$$ = A\\sin \\left( {\\omega t + \\pi + {\\pi \\over 3}} \\right)$$\n\n$${x_3} = A\\sin \\left( {\\omega t + {{4\\pi } \\over 3}} \\right)$$\n\n$$\\because$$ $${x_3} = B\\sin (\\omega t + \\phi )$$\n\n![fig](/question-assets/jee-advanced-pyq/img_3a477bdce75858ffdfc4d054.png)\n\nHence, $$B = A,\\,\\phi = {{4\\pi } \\over 3}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46829,7 +46829,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4k3c275/e709e373-7712-4094-8945-9e512521b0cb/3341d910-ef23-11ec-af85-e5c347851f91/file-1l4k3c276.png)\n\nLoss of kinetic energy $$ = {1 \\over 2}m{V^2}$$\n\nWork done against friction $$ = \\mu mgx$$\n\nGain in potential energy $$ = {1 \\over 2}k{x^2}$$\n\nFrom work-energy principle,\n\n$${1 \\over 2}m{V^2} = \\mu mgx + {1 \\over 2}k{x^2}$$\n\n$$ \\Rightarrow {1 \\over 2} \\times 0.18 \\times {V^2} = 0.1 \\times 0.18 \\times 10 \\times 0.06 + {1 \\over 2} \\times 2 \\times {(0.06)^2}$$\n\n$$ \\Rightarrow V = 0.4 = {4 \\over {10}}$$ ms$$-$$1. Hence, N = 4.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_3082c4c41731c30aa218e768.png)\n\nLoss of kinetic energy $$ = {1 \\over 2}m{V^2}$$\n\nWork done against friction $$ = \\mu mgx$$\n\nGain in potential energy $$ = {1 \\over 2}k{x^2}$$\n\nFrom work-energy principle,\n\n$${1 \\over 2}m{V^2} = \\mu mgx + {1 \\over 2}k{x^2}$$\n\n$$ \\Rightarrow {1 \\over 2} \\times 0.18 \\times {V^2} = 0.1 \\times 0.18 \\times 10 \\times 0.06 + {1 \\over 2} \\times 2 \\times {(0.06)^2}$$\n\n$$ \\Rightarrow V = 0.4 = {4 \\over {10}}$$ ms$$-$$1. Hence, N = 4.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47449,7 +47449,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "$$L:2x - 3y - 1$$\n\n$$S:{x^2} + {y^2} - 6$$\n\nIf $${L_1} > 0$$ and $${S_1} < 0$$\n\nThe point lies in the smaller part. Therefore, $$\\left( {2,{3 \\over 4}} \\right)$$ and $$\\left( {{1 \\over 4}, - {1 \\over 4}} \\right)$$ lie inside.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6ay6s90/e32351cf-f386-4313-aa88-f546da2fbd6b/73cb4440-11b4-11ed-b4e6-1bf5709f638a/file-1l6ay6s91.png)",
+      "explanation": "$$L:2x - 3y - 1$$\n\n$$S:{x^2} + {y^2} - 6$$\n\nIf $${L_1} > 0$$ and $${S_1} < 0$$\n\nThe point lies in the smaller part. Therefore, $$\\left( {2,{3 \\over 4}} \\right)$$ and $$\\left( {{1 \\over 4}, - {1 \\over 4}} \\right)$$ lie inside.\n\n![fig](/question-assets/jee-advanced-pyq/img_6f6d5d427bca03ab180152e7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47745,7 +47745,7 @@
         "$${x^2} = 2y$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l6ay24ej/084e8dce-4b2a-4bee-9c8f-a3e249b115ea/f222f9b0-11b3-11ed-b4e6-1bf5709f638a/file-1l6ay24ek.png)\n\nNow, $${y^2} = 4x$$ and Q will lie on it.\n\n$$ \\Rightarrow {(4k)^2} = 4 \\times 4h$$\n\n$$ \\Rightarrow {k^2} = h$$\n\n$$ \\Rightarrow {y^2} = x$$ (replacing h by x and k by y)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_7441ac5f55a13bd0596898b0.png)\n\nNow, $${y^2} = 4x$$ and Q will lie on it.\n\n$$ \\Rightarrow {(4k)^2} = 4 \\times 4h$$\n\n$$ \\Rightarrow {k^2} = h$$\n\n$$ \\Rightarrow {y^2} = x$$ (replacing h by x and k by y)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -53405,7 +53405,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "A small block of mass 1 kg is released from rest at the top of a rough track. The track is circular arc of radius 40 m. The block slides along the track without toppling and a frictional force acts on it in the direction opposite to the instantaneous velocity. The work done in overcoming the friction up to the point Q, as shown in the figure, below, is 150 J. (Take the acceleration due to gravity, g = 10 m/s$^{2}$)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l723h1dh/6aa63041-1c3b-4f10-9d53-29f1524c45cd/481d1650-20a2-11ed-8b98-7f5599df755c/file-1l723h1di.png)\n\nThe magnitude of the normal reaction that acts on the block at the point Q is",
+      "questionText": "A small block of mass 1 kg is released from rest at the top of a rough track. The track is circular arc of radius 40 m. The block slides along the track without toppling and a frictional force acts on it in the direction opposite to the instantaneous velocity. The work done in overcoming the friction up to the point Q, as shown in the figure, below, is 150 J. (Take the acceleration due to gravity, g = 10 m/s$^{2}$)\n\n![fig](/question-assets/jee-advanced-pyq/img_90f55fe4bac731ede0db84de.png)\n\nThe magnitude of the normal reaction that acts on the block at the point Q is",
       "questionType": "single_correct",
       "options": [
         "7.5 N",
@@ -53432,7 +53432,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "A small block of mass 1 kg is released from rest at the top of a rough track. The track is circular arc of radius 40 m. The block slides along the track without toppling and a frictional force acts on it in the direction opposite to the instantaneous velocity. The work done in overcoming the friction up to the point Q, as shown in the figure, below, is 150 J. (Take the acceleration due to gravity, g = 10 m/s$^{2}$)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l723h1dh/6aa63041-1c3b-4f10-9d53-29f1524c45cd/481d1650-20a2-11ed-8b98-7f5599df755c/file-1l723h1di.png)\n\nThe speed of the block when it reaches the point Q is",
+      "questionText": "A small block of mass 1 kg is released from rest at the top of a rough track. The track is circular arc of radius 40 m. The block slides along the track without toppling and a frictional force acts on it in the direction opposite to the instantaneous velocity. The work done in overcoming the friction up to the point Q, as shown in the figure, below, is 150 J. (Take the acceleration due to gravity, g = 10 m/s$^{2}$)\n\n![fig](/question-assets/jee-advanced-pyq/img_90f55fe4bac731ede0db84de.png)\n\nThe speed of the block when it reaches the point Q is",
       "questionType": "single_correct",
       "options": [
         "5 ms$^{-1}$",
@@ -66187,7 +66187,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 2 Offline",
-      "questionText": "Two coherent monochromatic point sources $${S_1}$$ and $${S_2}$$ of wavelength $$\\lambda = 600\\,nm$$ are placed symmetrically on either side of the center of the circle as shown. The sources are separated by a distance $$d=1.8$$ $$mm.$$ This arrangement produces interference fringes visible as alternate bright and dark spots on the circumference of the circle. The angular separation between two consecutive bright spots is $$\\Delta \\theta .$$ Which of the following options is/are correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6t9bhrn/44be4d14-eaba-4888-a55f-9ce2bd23eab9/16da4030-1bc6-11ed-9049-19bec3ea9187/file-1l6t9bhro.png)",
+      "questionText": "Two coherent monochromatic point sources $${S_1}$$ and $${S_2}$$ of wavelength $$\\lambda = 600\\,nm$$ are placed symmetrically on either side of the center of the circle as shown. The sources are separated by a distance $$d=1.8$$ $$mm.$$ This arrangement produces interference fringes visible as alternate bright and dark spots on the circumference of the circle. The angular separation between two consecutive bright spots is $$\\Delta \\theta .$$ Which of the following options is/are correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_9a049774a851dcdc86d0eab8.png)",
       "questionType": "multi_correct",
       "options": [
         "The angular separation between two consecutive\nbright spots decreases as we move from P$_{1}$ to P$_{2}$ along\nthe first quadrant.",
@@ -70361,7 +70361,7 @@
       "examType": "JEE Advanced",
       "year": 2019,
       "shiftOrSet": "JEE Advanced 2019 Paper 1 Offline",
-      "questionText": "A thin convex lens is made of two materials with refractive indices n$_{1}$ and n$_{2}$, as shown in the figure. The radius of curvature of the left and right spherical surfaces are equal. f is the focal length of the lens when n$_{1}$ = n$_{2}$ = n. The focal length is f + $$\\Delta $$f when n$_{1}$ = n and n$_{2}$ = n + $$\\Delta $$n.\n\nAssuming $$\\Delta $$n << (n - 1) and 1 < n < 2, the correct statement(s) is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6zwo9qb/ae7d0ba2-ce5e-4db9-b9d6-a19ea2b32b66/2007a930-1f6e-11ed-8d91-a90ec8c961d9/file-1l6zwo9qc.png)",
+      "questionText": "A thin convex lens is made of two materials with refractive indices n$_{1}$ and n$_{2}$, as shown in the figure. The radius of curvature of the left and right spherical surfaces are equal. f is the focal length of the lens when n$_{1}$ = n$_{2}$ = n. The focal length is f + $$\\Delta $$f when n$_{1}$ = n and n$_{2}$ = n + $$\\Delta $$n.\n\nAssuming $$\\Delta $$n << (n - 1) and 1 < n < 2, the correct statement(s) is/are\n\n![fig](/question-assets/jee-advanced-pyq/img_2d87d5dde00166a5bf858be0.png)",
       "questionType": "multi_correct",
       "options": [
         "If $${{\\Delta n} \\over n} < 0$$ then $${{\\Delta f} \\over f}$$ > 0",
@@ -70444,7 +70444,7 @@
       "examType": "JEE Advanced",
       "year": 2019,
       "shiftOrSet": "JEE Advanced 2019 Paper 1 Offline",
-      "questionText": "One mole of a monatomic ideal gas goes through a thermodynamic cycle, as shown in the volume versus temperature (V-T) diagram. The correct statement(s) is/are [R is the gas constant]\n\n![fig](https://app-content.cdn.examgoal.net/image/1l71iiut6/83602338-b0f9-42b1-947b-b3b779d74f3e/5af2d690-2050-11ed-8203-e546d9e69fa3/file-1l71iiut7.png)",
+      "questionText": "One mole of a monatomic ideal gas goes through a thermodynamic cycle, as shown in the volume versus temperature (V-T) diagram. The correct statement(s) is/are [R is the gas constant]\n\n![fig](/question-assets/jee-advanced-pyq/img_4d5fd5e4f6571212cf843999.png)",
       "questionType": "multi_correct",
       "options": [
         "Work done in this thermodynamic cycle (1$$ \\to $$2$$ \\to $$3$$ \\to $$4$$ \\to $$1) is $$\\left| W \\right| = {1 \\over 2}R{T_0}$$.",
@@ -71035,7 +71035,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "N$_{2}$O, N$_{2}$O$_{4}$, H$_{2}$S$_{2}$O$_{3}$ and H$_{2}$S$_{2}$O$_{8}$ molecules are containing covalent bond between two atoms.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l71a8ngo/85f609d9-0662-4413-8531-e896b95d5aa4/f625fd70-202f-11ed-a0b3-b30d14c7558b/file-1l71a8ngp.png)\n\nB$_{2}$H$_{6}$ and B$_{3}$N$_{3}$H$_{6}$ have polar bond, but do not have same kind of atom.",
+      "explanation": "N$_{2}$O, N$_{2}$O$_{4}$, H$_{2}$S$_{2}$O$_{3}$ and H$_{2}$S$_{2}$O$_{8}$ molecules are containing covalent bond between two atoms.\n\n![fig](/question-assets/jee-advanced-pyq/img_1dec57735de137365cf2e90f.png)\n\nB$_{2}$H$_{6}$ and B$_{3}$N$_{3}$H$_{6}$ have polar bond, but do not have same kind of atom.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -71774,7 +71774,7 @@
       "examType": "JEE Advanced",
       "year": 2019,
       "shiftOrSet": "JEE Advanced 2019 Paper 2 Offline",
-      "questionText": "An electric dipole with dipole moment $${{{p_0}} \\over {\\sqrt 2 }}(\\widehat i + \\widehat j)$$ is held fixed at the origin O in the presence of a uniform electric field of magnitude E$_{0}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l71eqn0o/2bdc0ca3-130a-459f-bf90-91889254b6be/8ee2e170-2041-11ed-9b51-3bcb6071cf1a/file-1l71eqn0p.png)\n\nIf the potential is constant on a circle of radius R centered at the origin as shown in figure, then the correct statement(s) is/are, ($$ \\in $$$_{0}$ is the permittivity of the free space, R >> dipole size)",
+      "questionText": "An electric dipole with dipole moment $${{{p_0}} \\over {\\sqrt 2 }}(\\widehat i + \\widehat j)$$ is held fixed at the origin O in the presence of a uniform electric field of magnitude E$_{0}$.\n\n![fig](/question-assets/jee-advanced-pyq/img_1b6572f6ce6aed11b9e7b769.png)\n\nIf the potential is constant on a circle of radius R centered at the origin as shown in figure, then the correct statement(s) is/are, ($$ \\in $$$_{0}$ is the permittivity of the free space, R >> dipole size)",
       "questionType": "multi_correct",
       "options": [
         "The magnitude of total electric field on any two points of the circle will be same.",
@@ -71783,7 +71783,7 @@
         "Total electric field at point A is\n\n$${\\overrightarrow E _A} = \\sqrt 2 {E_0}(\\widehat i + \\widehat j)$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "R >> Dipole size.\n\nCircle is equipotential.\n\nSo, E$_{\\text{net}}$ should be perpendicular to surface hence,\n\n$${{k{p_0}} \\over {{r^3}}} = {E_0}$$\n\n$$ \\Rightarrow $$ $$R = {\\left( {{{k{p_0}} \\over {{E_0}}}} \\right)^{1/3}}$$\n\nAt point B, net electric field will be zero.\n\nE$_{B}$ = 0\n\n$${({E_A})_{net}} = {{2k{p_0}} \\over {{R^3}}} + {E_0} = 3{E_0}$$\n\nElectric field at point A, $${E_A} = {3 \\over {\\sqrt 2 }}{E_0}[\\widehat i + \\widehat j]$$\n\n$${({E_B})_{net}}$$ = 0\n\n![fig](https://app-content.cdn.examgoal.net/image/1l71erwcm/5a813f6b-3be4-4855-98ff-39d845f3cd59/b1e79260-2041-11ed-bbab-51526ca2050d/file-1l71erwcn.png)",
+      "explanation": "R >> Dipole size.\n\nCircle is equipotential.\n\nSo, E$_{\\text{net}}$ should be perpendicular to surface hence,\n\n$${{k{p_0}} \\over {{r^3}}} = {E_0}$$\n\n$$ \\Rightarrow $$ $$R = {\\left( {{{k{p_0}} \\over {{E_0}}}} \\right)^{1/3}}$$\n\nAt point B, net electric field will be zero.\n\nE$_{B}$ = 0\n\n$${({E_A})_{net}} = {{2k{p_0}} \\over {{R^3}}} + {E_0} = 3{E_0}$$\n\nElectric field at point A, $${E_A} = {3 \\over {\\sqrt 2 }}{E_0}[\\widehat i + \\widehat j]$$\n\n$${({E_B})_{net}}$$ = 0\n\n![fig](/question-assets/jee-advanced-pyq/img_42973cb7833572a4ff3c1b9c.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -72134,7 +72134,7 @@
       "examType": "JEE Advanced",
       "year": 2019,
       "shiftOrSet": "JEE Advanced 2019 Paper 2 Offline",
-      "questionText": "A small particle of mass m moving inside a heavy, hollow and straight tube along the tube axis undergoes elastic collision at two ends. The tube has no friction and it is closed at one end by a flat surface while the other end is fitted with a heavy movable flat piston as shown in figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l6zwya0o/bf2a747a-6a7f-4568-99cf-783f6bd524ed/3657d470-1f6f-11ed-8026-2d840eace413/file-1l6zwya0p.png)\n\nWhen the distance of the piston from closed end is L = L$_{0}$, the particle speed is v = v$_{0}$. The piston is moved inward at a very low speed V such that $$V < < {{dL} \\over L}{v_0}$$, where dL is the infinitesimal displacement of the piston. Which of the following statement(s) is/are correct?",
+      "questionText": "A small particle of mass m moving inside a heavy, hollow and straight tube along the tube axis undergoes elastic collision at two ends. The tube has no friction and it is closed at one end by a flat surface while the other end is fitted with a heavy movable flat piston as shown in figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_2fb6806380aac64bc955b885.png)\n\nWhen the distance of the piston from closed end is L = L$_{0}$, the particle speed is v = v$_{0}$. The piston is moved inward at a very low speed V such that $$V < < {{dL} \\over L}{v_0}$$, where dL is the infinitesimal displacement of the piston. Which of the following statement(s) is/are correct?",
       "questionType": "multi_correct",
       "options": [
         "After each collision with the piston, the particle speed increases by 2V.",
@@ -76193,7 +76193,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4coz6b7/edd7445e-b18f-4565-9f3a-e566d78c57c0/908fb030-eb11-11ec-911b-d36ce253a1f9/file-1l4coz6b8.png)\n\nV at B is zero if\n\n$${{kQ} \\over {(2 + R + x)}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x + R}}$$ ($$\\because$$ $$k = {1 \\over {4\\pi {\\varepsilon _0}}}$$)\n\n$$\\sqrt 3 (x + R) = 2 + R + x$$\n\n$$(\\sqrt 3 - 1)x + (\\sqrt 3 - 1)R = 2$$ .....(i)\n\nV at A is zero if\n\n$${{kQ} \\over {2 - x'}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x'}}$$\n\n$$\\sqrt 3 x' = 2 - x'$$\n\n$$x' = {2 \\over {\\sqrt 3 + 1}}$$\n\n$$x' + x = R$$\n\n$${2 \\over {\\sqrt 3 + 1}} + x = R$$\n\n$$2 + (\\sqrt 3 + 1)x = (\\sqrt 3 + 1)R$$\n\n$$x = {{(\\sqrt 3 + 1)R - 2} \\over {\\sqrt 3 + 1}}$$\n\n$$(\\sqrt 3 + 1)R - (\\sqrt 3 + 1)x = 2$$ .....(ii)\n\nUsing Eqs. (i) and (ii), we get\n\n$$R = \\sqrt 3 m = 1.73m$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_27dd4b5ae923e90983adabb5.png)\n\nV at B is zero if\n\n$${{kQ} \\over {(2 + R + x)}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x + R}}$$ ($$\\because$$ $$k = {1 \\over {4\\pi {\\varepsilon _0}}}$$)\n\n$$\\sqrt 3 (x + R) = 2 + R + x$$\n\n$$(\\sqrt 3 - 1)x + (\\sqrt 3 - 1)R = 2$$ .....(i)\n\nV at A is zero if\n\n$${{kQ} \\over {2 - x'}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x'}}$$\n\n$$\\sqrt 3 x' = 2 - x'$$\n\n$$x' = {2 \\over {\\sqrt 3 + 1}}$$\n\n$$x' + x = R$$\n\n$${2 \\over {\\sqrt 3 + 1}} + x = R$$\n\n$$2 + (\\sqrt 3 + 1)x = (\\sqrt 3 + 1)R$$\n\n$$x = {{(\\sqrt 3 + 1)R - 2} \\over {\\sqrt 3 + 1}}$$\n\n$$(\\sqrt 3 + 1)R - (\\sqrt 3 + 1)x = 2$$ .....(ii)\n\nUsing Eqs. (i) and (ii), we get\n\n$$R = \\sqrt 3 m = 1.73m$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76217,7 +76217,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4coz6b7/edd7445e-b18f-4565-9f3a-e566d78c57c0/908fb030-eb11-11ec-911b-d36ce253a1f9/file-1l4coz6b8.png)\n\nV at B is zero if\n\n$${{kQ} \\over {(2 + R + x)}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x + R}}$$ ($$\\because$$ $$k = {1 \\over {4\\pi {\\varepsilon _0}}}$$)\n\n$$\\sqrt 3 (x + R) = 2 + R + x$$\n\n$$(\\sqrt 3 - 1)x + (\\sqrt 3 - 1)R = 2$$ .....(i)\n\nV at A is zero if\n\n$${{kQ} \\over {2 - x'}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x'}}$$\n\n$$\\sqrt 3 x' = 2 - x'$$\n\n$$x' = {2 \\over {\\sqrt 3 + 1}}$$\n\n$$x' + x = R$$\n\n$${2 \\over {\\sqrt 3 + 1}} + x = R$$\n\n$$2 + (\\sqrt 3 + 1)x = (\\sqrt 3 + 1)R$$\n\n$$x = {{(\\sqrt 3 + 1)R - 2} \\over {\\sqrt 3 + 1}}$$\n\n$$(\\sqrt 3 + 1)R - (\\sqrt 3 + 1)x = 2$$ .....(ii)\n\nUsing Eqs. (i) and (ii), we get\n\n$$R = \\sqrt 3 m = 1.73m$$\n\n$$x = {{(\\sqrt 3 + 1)\\sqrt 3 - 2} \\over {\\sqrt 3 + 1}} = {{\\sqrt 3 + 1} \\over {\\sqrt 3 + 1}} = 1$$ m\n\nHence, the centre of circle is having x-coordinate\n\n= b = 2 + x = 3.00 m.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_27dd4b5ae923e90983adabb5.png)\n\nV at B is zero if\n\n$${{kQ} \\over {(2 + R + x)}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x + R}}$$ ($$\\because$$ $$k = {1 \\over {4\\pi {\\varepsilon _0}}}$$)\n\n$$\\sqrt 3 (x + R) = 2 + R + x$$\n\n$$(\\sqrt 3 - 1)x + (\\sqrt 3 - 1)R = 2$$ .....(i)\n\nV at A is zero if\n\n$${{kQ} \\over {2 - x'}} = {{{{kQ} \\over {\\sqrt 3 }}} \\over {x'}}$$\n\n$$\\sqrt 3 x' = 2 - x'$$\n\n$$x' = {2 \\over {\\sqrt 3 + 1}}$$\n\n$$x' + x = R$$\n\n$${2 \\over {\\sqrt 3 + 1}} + x = R$$\n\n$$2 + (\\sqrt 3 + 1)x = (\\sqrt 3 + 1)R$$\n\n$$x = {{(\\sqrt 3 + 1)R - 2} \\over {\\sqrt 3 + 1}}$$\n\n$$(\\sqrt 3 + 1)R - (\\sqrt 3 + 1)x = 2$$ .....(ii)\n\nUsing Eqs. (i) and (ii), we get\n\n$$R = \\sqrt 3 m = 1.73m$$\n\n$$x = {{(\\sqrt 3 + 1)\\sqrt 3 - 2} \\over {\\sqrt 3 + 1}} = {{\\sqrt 3 + 1} \\over {\\sqrt 3 + 1}} = 1$$ m\n\nHence, the centre of circle is having x-coordinate\n\n= b = 2 + x = 3.00 m.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76246,7 +76246,7 @@
         "The light ray is reflected back into the medium of refractive index n$_{1}$ if n$_{2}$ = 1"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4lbcerv/24be61fd-0ea5-4cef-99a8-7d9c99f48c3d/4ea779b0-efcf-11ec-bce3-811af8b3515c/file-1l4lbcerw.png)\n\n$$\\sin \\theta > {1 \\over {{n_1}}}$$ (Given)\n\ni.e., $$\\sin {\\theta _1} > {1 \\over {{n_1}}}$$\n\n$${n_1}\\sin {\\theta _1} = {n_2}\\sin {\\theta _2}$$\n\n$$\\sin {\\theta _2} = {{{n_1}\\sin {\\theta _1}} \\over {{n_2}}}$$\n\nif $${n_1} = {n_2}$$ then $${\\theta _2} = {\\theta _1}$$\n\n$${n_2}\\sin {\\theta _2} = (1)\\sin {\\theta _3}$$\n\n$$\\sin {\\theta _3} = {n_2}\\sin {\\theta _2}$$\n\n$$\\sin {\\theta _3} = {n_1}\\sin {\\theta _1}$$\n\n$$\\sin {\\theta _1} = {{\\sin {\\theta _3}} \\over {{n_1}}} > {1 \\over {{n_1}}}$$\n\n$$\\sin {\\theta _3} > 1$$\n\n$${\\theta _3} > 90^\\circ $$\n\nThis means ray cannot enter air.\n\nFor $${n_1} > {n_2};\\sin {\\theta _1} = {{{n_2}} \\over {{n_1}}}\\sin {\\theta _2} > {1 \\over {{n_1}}}$$\n\n$$\\sin {\\theta _2} > {1 \\over {{n_2}}}$$\n\nFor surface 2 - air interface\n\n$${n_2}\\sin {\\theta _2} = \\sin {\\theta _3}$$\n\n$$\\sin {\\theta _2} = {{\\sin {\\theta _3}} \\over {{n_2}}} > {1 \\over {{n_2}}}$$\n\n$${\\theta _2} > 90^\\circ $$\n\nIt means ray is reflected back in medium-2\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4lbgecu/1b22d095-d86f-4fa9-9781-2caec7acc698/bd917ce0-efcf-11ec-b73b-b1ffe3ba4e96/file-1l4lbgecv.png)\n\nFor surface 1 and surface 2 interface\n\n$${n_2}\\sin {\\theta _2} = {n_1}\\sin {\\theta _1}$$\n\n$$\\sin {\\theta _{2C}} = {{{n_1}} \\over {{n_2}}}$$\n\n$${\\theta _{2C}}$$ : critical angle\n\nFor ray to enter medium - 1\n\n$${\\theta _2} < {\\theta _{2C}}$$\n\n$$\\sin {\\theta _2} < \\sin 2{\\theta _C}$$\n\n$${{{n_1}} \\over {{n_2}}}\\sin {\\theta _1} < {{{n_1}} \\over {{n_2}}}$$\n\n$$\\sin {\\theta _1} < 1$$\n\n$${\\theta _1} < 90^\\circ $$, which is true.\n\nHence, ray enters medium - 1\n\nFor $${n_2} > {n_1}$$\n\n$${{{n_2}} \\over {{n_1}}}\\sin {\\theta _2} > {{{n_2}} \\over {{n_1}}}$$\n\n$$\\sin {\\theta _2} > {1 \\over {{n_2}}}$$\n\nFor surface 2 - air interface\n\n$${n_2}\\sin {\\theta _2} = \\sin {\\theta _3}$$\n\n$$\\sin {\\theta _2} = {{\\sin {\\theta _3}} \\over {{n_2}}} > {1 \\over {{n_2}}}$$\n\n$${\\theta _2} > 90$$\n\nIt means ray reflected back in medium - 2\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4lbrteh/168bac50-bb0f-4b29-83af-0351b9c8029a/fb177fa0-efd0-11ec-b73b-b1ffe3ba4e96/file-1l4lbrtei.png)\n\n$${n_2}\\sin {\\theta _2} = {n_1}\\sin {\\theta _1}$$\n\n$$\\sin {\\theta _1} = {{{n_2}} \\over {{n_1}}}\\sin {\\theta _2}$$\n\n$$\\sin {\\theta _{2C}} = {{{n_1}} \\over {{n_2}}};{\\theta _{2C}}$$ $$\\to$$ critical angle\n\nFor ray to enter medium - 1\n\n$${\\theta _2} < {\\theta _{2C}}$$\n\n$$\\sin {\\theta _2} < \\sin {\\theta _{2C}}$$\n\n$${{{n_1}} \\over {{n_2}}}\\sin {\\theta _1} < {{{n_1}} \\over {{n_2}}}$$\n\n$$\\sin {\\theta _1} < 1$$\n\n$${\\theta _1} = 90^\\circ $$, which is true.\n\nHence, ray enters medium - 1\n\nLet, n$_{2}$ = 1\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4lbzffw/809dfd3b-3075-465b-a6a7-ea356cfc3cd9/cec7b2c0-efd1-11ec-bccc-dfad6763b020/file-1l4lbzffx.png)\n\n$${n_1}\\sin {\\theta _1} = {n_2}\\sin {\\theta _2} \\Rightarrow {n_2} = 1$$\n\n$${n_1}\\sin {\\theta _1} = \\sin {\\theta _2}$$\n\n$$\\sin {\\theta _1} = {{\\sin {\\theta _2}} \\over {{n_1}}} > {1 \\over {{n_1}}}$$\n\n$$\\sin {\\theta _2} > 1 \\Rightarrow {\\theta _2} = 90^\\circ $$\n\n$$\\therefore$$ Ray is reflected back in medium.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_2aaadef41b73092c6a66a15a.png)\n\n$$\\sin \\theta > {1 \\over {{n_1}}}$$ (Given)\n\ni.e., $$\\sin {\\theta _1} > {1 \\over {{n_1}}}$$\n\n$${n_1}\\sin {\\theta _1} = {n_2}\\sin {\\theta _2}$$\n\n$$\\sin {\\theta _2} = {{{n_1}\\sin {\\theta _1}} \\over {{n_2}}}$$\n\nif $${n_1} = {n_2}$$ then $${\\theta _2} = {\\theta _1}$$\n\n$${n_2}\\sin {\\theta _2} = (1)\\sin {\\theta _3}$$\n\n$$\\sin {\\theta _3} = {n_2}\\sin {\\theta _2}$$\n\n$$\\sin {\\theta _3} = {n_1}\\sin {\\theta _1}$$\n\n$$\\sin {\\theta _1} = {{\\sin {\\theta _3}} \\over {{n_1}}} > {1 \\over {{n_1}}}$$\n\n$$\\sin {\\theta _3} > 1$$\n\n$${\\theta _3} > 90^\\circ $$\n\nThis means ray cannot enter air.\n\nFor $${n_1} > {n_2};\\sin {\\theta _1} = {{{n_2}} \\over {{n_1}}}\\sin {\\theta _2} > {1 \\over {{n_1}}}$$\n\n$$\\sin {\\theta _2} > {1 \\over {{n_2}}}$$\n\nFor surface 2 - air interface\n\n$${n_2}\\sin {\\theta _2} = \\sin {\\theta _3}$$\n\n$$\\sin {\\theta _2} = {{\\sin {\\theta _3}} \\over {{n_2}}} > {1 \\over {{n_2}}}$$\n\n$${\\theta _2} > 90^\\circ $$\n\nIt means ray is reflected back in medium-2\n\n![fig](/question-assets/jee-advanced-pyq/img_70bc28f2375189d820a0d539.png)\n\nFor surface 1 and surface 2 interface\n\n$${n_2}\\sin {\\theta _2} = {n_1}\\sin {\\theta _1}$$\n\n$$\\sin {\\theta _{2C}} = {{{n_1}} \\over {{n_2}}}$$\n\n$${\\theta _{2C}}$$ : critical angle\n\nFor ray to enter medium - 1\n\n$${\\theta _2} < {\\theta _{2C}}$$\n\n$$\\sin {\\theta _2} < \\sin 2{\\theta _C}$$\n\n$${{{n_1}} \\over {{n_2}}}\\sin {\\theta _1} < {{{n_1}} \\over {{n_2}}}$$\n\n$$\\sin {\\theta _1} < 1$$\n\n$${\\theta _1} < 90^\\circ $$, which is true.\n\nHence, ray enters medium - 1\n\nFor $${n_2} > {n_1}$$\n\n$${{{n_2}} \\over {{n_1}}}\\sin {\\theta _2} > {{{n_2}} \\over {{n_1}}}$$\n\n$$\\sin {\\theta _2} > {1 \\over {{n_2}}}$$\n\nFor surface 2 - air interface\n\n$${n_2}\\sin {\\theta _2} = \\sin {\\theta _3}$$\n\n$$\\sin {\\theta _2} = {{\\sin {\\theta _3}} \\over {{n_2}}} > {1 \\over {{n_2}}}$$\n\n$${\\theta _2} > 90$$\n\nIt means ray reflected back in medium - 2\n\n![fig](/question-assets/jee-advanced-pyq/img_8d0a9fddcb2163af1997e283.png)\n\n$${n_2}\\sin {\\theta _2} = {n_1}\\sin {\\theta _1}$$\n\n$$\\sin {\\theta _1} = {{{n_2}} \\over {{n_1}}}\\sin {\\theta _2}$$\n\n$$\\sin {\\theta _{2C}} = {{{n_1}} \\over {{n_2}}};{\\theta _{2C}}$$ $$\\to$$ critical angle\n\nFor ray to enter medium - 1\n\n$${\\theta _2} < {\\theta _{2C}}$$\n\n$$\\sin {\\theta _2} < \\sin {\\theta _{2C}}$$\n\n$${{{n_1}} \\over {{n_2}}}\\sin {\\theta _1} < {{{n_1}} \\over {{n_2}}}$$\n\n$$\\sin {\\theta _1} < 1$$\n\n$${\\theta _1} = 90^\\circ $$, which is true.\n\nHence, ray enters medium - 1\n\nLet, n$_{2}$ = 1\n\n![fig](/question-assets/jee-advanced-pyq/img_2b7121690b8a248e8db67415.png)\n\n$${n_1}\\sin {\\theta _1} = {n_2}\\sin {\\theta _2} \\Rightarrow {n_2} = 1$$\n\n$${n_1}\\sin {\\theta _1} = \\sin {\\theta _2}$$\n\n$$\\sin {\\theta _1} = {{\\sin {\\theta _2}} \\over {{n_1}}} > {1 \\over {{n_1}}}$$\n\n$$\\sin {\\theta _2} > 1 \\Rightarrow {\\theta _2} = 90^\\circ $$\n\n$$\\therefore$$ Ray is reflected back in medium.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76517,7 +76517,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4cpjapr/31978819-cc59-41ec-9022-89568563e66d/c025a000-eb13-11ec-a446-4dc9b8e120e1/file-1l4cpjaps.png)\n\nAngular momentum of disc about O is\n\n$${L_{DO}} = M\\left( {{{3a} \\over 4}} \\right)\\left( {{{3a} \\over 4}} \\right)\\Omega + {M \\over 2}{\\left( {{a \\over 4}} \\right)^2}(4\\Omega )$$\n\nAngular momentum of rod about O is\n\n$${L_{RO}} = {{M{a^2}} \\over 3}\\Omega $$\n\nSo, $${L_O} = {L_{DO}} + {L_{RO}} = {{49} \\over {48}}(M{a^2}\\Omega )$$\n\nSo, n = 49",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_f47489aca1cb170c2ac3c47d.png)\n\nAngular momentum of disc about O is\n\n$${L_{DO}} = M\\left( {{{3a} \\over 4}} \\right)\\left( {{{3a} \\over 4}} \\right)\\Omega + {M \\over 2}{\\left( {{a \\over 4}} \\right)^2}(4\\Omega )$$\n\nAngular momentum of rod about O is\n\n$${L_{RO}} = {{M{a^2}} \\over 3}\\Omega $$\n\nSo, $${L_O} = {L_{DO}} + {L_{RO}} = {{49} \\over {48}}(M{a^2}\\Omega )$$\n\nSo, n = 49",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76546,7 +76546,7 @@
         "For a thin-walled hollow cylinder, $$a = {F \\over {2m}}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l4la578h/b58da5a3-d006-4fa9-a3b0-1f9554bf3ce6/9d09a510-efca-11ec-80ad-e721019e5b7d/file-1l4la578i.png)\n\nF $$-$$ f = ma$_{c}$\n\nfR = I$_{C}$$$\\alpha$$\n\na$_{C}$ $$-$$ $$\\alpha$$R = 0\n\n$$F - {I_C}{\\alpha \\over R} = m{a_c}$$\n\n$${a_C} = {F \\over {{{{I_C}} \\over {{R^2}}} + m}}$$\n\n$$f = {{{I_C}\\alpha } \\over R} = {{{I_C}} \\over {{R^2}}},{a_C} = {{{I_C}} \\over {{R^2}}}{F \\over {\\left[ {{{{I_C}} \\over {{R^2}}} + m} \\right]}}$$\n\n$$f = {F \\over {\\left( {m + {{{I_C}} \\over {{R^2}}}} \\right)}}$$\n\nThin walled hollow cylinder,\n\nI$_{C}$ = mR$^{2}$\n\n$${a_C} = {F \\over {2m}}$$\n\n$$fR = {I_C}\\alpha = {{{I_C}{a_C}} \\over R}$$\n\n$$f = {{{I_C}{a_C}} \\over {{R^2}}} \\le \\mu mg$$\n\n$${a_C} \\le {{\\mu mg{R^2}} \\over {{I_C}}}$$\n\nFor solid cylinder, $${I_C} = {{m{R^2}} \\over 2}$$\n\n$${a_C} \\le 2\\mu g$$\n\n$${({a_C})_{\\max }} = 2\\mu g$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_0ab03152fb6fc1b75287b92b.png)\n\nF $$-$$ f = ma$_{c}$\n\nfR = I$_{C}$$$\\alpha$$\n\na$_{C}$ $$-$$ $$\\alpha$$R = 0\n\n$$F - {I_C}{\\alpha \\over R} = m{a_c}$$\n\n$${a_C} = {F \\over {{{{I_C}} \\over {{R^2}}} + m}}$$\n\n$$f = {{{I_C}\\alpha } \\over R} = {{{I_C}} \\over {{R^2}}},{a_C} = {{{I_C}} \\over {{R^2}}}{F \\over {\\left[ {{{{I_C}} \\over {{R^2}}} + m} \\right]}}$$\n\n$$f = {F \\over {\\left( {m + {{{I_C}} \\over {{R^2}}}} \\right)}}$$\n\nThin walled hollow cylinder,\n\nI$_{C}$ = mR$^{2}$\n\n$${a_C} = {F \\over {2m}}$$\n\n$$fR = {I_C}\\alpha = {{{I_C}{a_C}} \\over R}$$\n\n$$f = {{{I_C}{a_C}} \\over {{R^2}}} \\le \\mu mg$$\n\n$${a_C} \\le {{\\mu mg{R^2}} \\over {{I_C}}}$$\n\nFor solid cylinder, $${I_C} = {{m{R^2}} \\over 2}$$\n\n$${a_C} \\le 2\\mu g$$\n\n$${({a_C})_{\\max }} = 2\\mu g$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76628,7 +76628,7 @@
         "![fig](https://imagex.cdn.examgoal.net/1kufzmbac/ba251343-410e-42f3-8f72-a4658379d0b5/5f775640-26e7-11ec-976d-ad3b8bef3889/file-1kufzmbad.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Due to the intramolecular H-bonding, the gauche conformation of butane-2,3-diol is most stable one.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l742g3z7/1a06da1c-aae0-4149-89ec-5ba7bd1390e4/d67c3730-21b7-11ed-8ecf-fb22c6b3ab98/file-1l742g3z8.png)",
+      "explanation": "Due to the intramolecular H-bonding, the gauche conformation of butane-2,3-diol is most stable one.\n\n![fig](/question-assets/jee-advanced-pyq/img_d5f67baf5c34df61330806fd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76814,7 +76814,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Mg$_{2}$C$_{3}$ reacts with water to give propyne.\n\n$$M{g_2}{C_3} + 4{H_2}O \\to 2Mg{(OH)_2} + C{H_3} - \\mathop {\\mathop C\\limits_{(P)} }\\limits_{{\\mathop{\\rm Propyne}\\nolimits} } \\equiv CH$$\n\nSodium amide (NaNH$_{2}$) takes proton from alkyne to form acetylide ion which, attacks on Me$$-$$I to give an alkyne with one more carbon.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4csdyit/643523bd-ae1a-43b3-a1ed-d240f112375f/e7119c40-eb1e-11ec-9817-d3246e684daa/file-1l4csdyiu.png)\n\nMass of P formed = 4.0 g\n\nMolar mass of P formed = 40 g mol$$-$$1\n\nNumber of moles of P = $${{Mass\\,of\\,P(W)} \\over {Molar\\,mass\\,of\\,P(M)}} = {4 \\over {40}} = 0.1$$ mol\n\n1 mole of P forms 75% i.e., 0.75 = 0.075 mole of Q\n\nPolymerisation of alkyne (Butyne) occurs in presence of red hot iron tube to form benzene derivative.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l4csfgzl/55f47255-d2bc-4dab-a017-b8f7324952a8/1124a310-eb1f-11ec-a245-898dfb4c4cad/file-1l4csfgzm.png)\n\n3 moles of alkyne forms 40% i.e., 0.40 mole of benzene derivative, R.\n\n0.075 mole of Q forms $${{0.40} \\over 3} \\times 0.075 = 0.01$$ mole of R.\n\nMolar mass of R = 162 g/mol\n\nMass of R formed or value of x = Molar mass $$\\times$$ Number of moles = 162 $$\\times$$ 0.01 = 1.62 g",
+      "explanation": "Mg$_{2}$C$_{3}$ reacts with water to give propyne.\n\n$$M{g_2}{C_3} + 4{H_2}O \\to 2Mg{(OH)_2} + C{H_3} - \\mathop {\\mathop C\\limits_{(P)} }\\limits_{{\\mathop{\\rm Propyne}\\nolimits} } \\equiv CH$$\n\nSodium amide (NaNH$_{2}$) takes proton from alkyne to form acetylide ion which, attacks on Me$$-$$I to give an alkyne with one more carbon.\n\n![fig](/question-assets/jee-advanced-pyq/img_1f4d9c9dd2022cf5bcf3a4e2.png)\n\nMass of P formed = 4.0 g\n\nMolar mass of P formed = 40 g mol$$-$$1\n\nNumber of moles of P = $${{Mass\\,of\\,P(W)} \\over {Molar\\,mass\\,of\\,P(M)}} = {4 \\over {40}} = 0.1$$ mol\n\n1 mole of P forms 75% i.e., 0.75 = 0.075 mole of Q\n\nPolymerisation of alkyne (Butyne) occurs in presence of red hot iron tube to form benzene derivative.\n\n![fig](/question-assets/jee-advanced-pyq/img_2daa2f1622ed4ca40762b1f0.png)\n\n3 moles of alkyne forms 40% i.e., 0.40 mole of benzene derivative, R.\n\n0.075 mole of Q forms $${{0.40} \\over 3} \\times 0.075 = 0.01$$ mole of R.\n\nMolar mass of R = 162 g/mol\n\nMass of R formed or value of x = Molar mass $$\\times$$ Number of moles = 162 $$\\times$$ 0.01 = 1.62 g",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -77027,11 +77027,11 @@
       "examType": "JEE Advanced",
       "year": 2021,
       "shiftOrSet": "JEE Advanced 2021 Paper 1 Online",
-      "questionText": "For the reaction, X(s) $$\\rightleftharpoons$$ Y(s) + Z(g), the plot of $$\\ln {{pz} \\over {{p^\\theta }}}$$ versus $${{{{10}^4}} \\over T}$$ is given below (in solid line), where p$_{z}$ is the pressure (in bar) of the gas Z at temperature T and $${{p^\\theta }}$$ = 1 bar.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7431lh2/621b3886-e18f-4952-b307-dc2319b821c3/2bfdf250-21ba-11ed-be5c-657f2f1fbc33/file-1l7431lh3.png)\n\n(Given, $${{d(\\ln K)} \\over {d\\left( {{1 \\over T}} \\right)}} = - {{\\Delta {H^\\theta }} \\over R}$$, where the equilibrium\nconstant, $$K = {{pz} \\over {{p^\\theta }}}$$ and the gas constant, R = 8.314 J K$$-$$1 mol$$-$$1)\n\nThe value of standard enthalpy, $$\\Delta$$H$^{o}$ (in kJ mol$$-$$1) for the given reaction is _______.",
+      "questionText": "For the reaction, X(s) $$\\rightleftharpoons$$ Y(s) + Z(g), the plot of $$\\ln {{pz} \\over {{p^\\theta }}}$$ versus $${{{{10}^4}} \\over T}$$ is given below (in solid line), where p$_{z}$ is the pressure (in bar) of the gas Z at temperature T and $${{p^\\theta }}$$ = 1 bar.\n\n![fig](/question-assets/jee-advanced-pyq/img_751a2cb4b967bdc0a2334a06.png)\n\n(Given, $${{d(\\ln K)} \\over {d\\left( {{1 \\over T}} \\right)}} = - {{\\Delta {H^\\theta }} \\over R}$$, where the equilibrium\nconstant, $$K = {{pz} \\over {{p^\\theta }}}$$ and the gas constant, R = 8.314 J K$$-$$1 mol$$-$$1)\n\nThe value of standard enthalpy, $$\\Delta$$H$^{o}$ (in kJ mol$$-$$1) for the given reaction is _______.",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "For the given reaction,\n\n$$\n\\mathrm{X}(\\mathrm{s}) \\rightleftharpoons \\mathrm{X}(\\mathrm{s})+\\mathrm{Z}(\\mathrm{g})\n$$\n\nWe have\n\n$$\n\\frac{d(\\ln K)}{d(1 / T)}=\\frac{-\\Delta H^{\\circ}}{R}\n$$\n\nAnd $$\nK=\\frac{p_{z}}{p^{\\circ}}\n$$\n\nSubstituting the value of $$K$$ in Eq. (1), we get\n\n$$\n\\frac{d\\left(\\ln \\frac{p_{z}}{p^{\\circ}}\\right)}{d\\left(\\frac{1}{T}\\right)}=\\frac{-\\Delta H^{\\circ}}{R}\n$$\n\nOr\n\n$$\nd\\left(\\ln \\frac{p_{z}}{p^{\\circ}}\\right)=\\frac{-\\Delta H^{\\circ}}{R} d\\left(\\frac{1}{T}\\right)\n$$\n\nIntegrating both sides of Eq. (2), we get\n\n$$\n\\ln \\frac{p_{z}}{p^{\\circ}}=\\frac{-\\Delta H^{\\circ}}{R T}+\\ln A\n$$\n\nWhere $$\\ln A=$$ Integration constant\n\nFrom the given plot of $$\\ln \\frac{p_{z}}{p^{\\circ}} \\mathrm{vs} \\frac{10^{4}}{T}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7431lh2/621b3886-e18f-4952-b307-dc2319b821c3/2bfdf250-21ba-11ed-be5c-657f2f1fbc33/file-1l7431lh3.png)\n\nThe slope of the plot is\n\n$$\n\\text { Slope }=\\frac{-\\Delta H^{\\circ}}{R}=\\frac{y_{2}-y_{1}}{x_{2}-x_{1}}=\\frac{-7-(-3)}{\\left(\\frac{12}{10^{4}}-\\frac{10}{10^{4}}\\right)}\n$$\n\n$$\\frac{-\\Delta H^{\\circ}}{R}=\\frac{-4}{2} \\times 10^{4}$$\n\n$$\\Delta H^{\\circ}=-2 \\times 10^{4} \\times R$$\n\n$$\\Delta H^{\\circ}=2 \\times 8.314 \\times 10^{4}$$\n\n$$\\Delta H^{\\circ}=16.628 \\times 10^{4} \\mathrm{~J} \\mathrm{~mol}^{-1}$$\n\n$$\\Delta H^{\\circ}=166.28 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$$",
+      "explanation": "For the given reaction,\n\n$$\n\\mathrm{X}(\\mathrm{s}) \\rightleftharpoons \\mathrm{X}(\\mathrm{s})+\\mathrm{Z}(\\mathrm{g})\n$$\n\nWe have\n\n$$\n\\frac{d(\\ln K)}{d(1 / T)}=\\frac{-\\Delta H^{\\circ}}{R}\n$$\n\nAnd $$\nK=\\frac{p_{z}}{p^{\\circ}}\n$$\n\nSubstituting the value of $$K$$ in Eq. (1), we get\n\n$$\n\\frac{d\\left(\\ln \\frac{p_{z}}{p^{\\circ}}\\right)}{d\\left(\\frac{1}{T}\\right)}=\\frac{-\\Delta H^{\\circ}}{R}\n$$\n\nOr\n\n$$\nd\\left(\\ln \\frac{p_{z}}{p^{\\circ}}\\right)=\\frac{-\\Delta H^{\\circ}}{R} d\\left(\\frac{1}{T}\\right)\n$$\n\nIntegrating both sides of Eq. (2), we get\n\n$$\n\\ln \\frac{p_{z}}{p^{\\circ}}=\\frac{-\\Delta H^{\\circ}}{R T}+\\ln A\n$$\n\nWhere $$\\ln A=$$ Integration constant\n\nFrom the given plot of $$\\ln \\frac{p_{z}}{p^{\\circ}} \\mathrm{vs} \\frac{10^{4}}{T}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_751a2cb4b967bdc0a2334a06.png)\n\nThe slope of the plot is\n\n$$\n\\text { Slope }=\\frac{-\\Delta H^{\\circ}}{R}=\\frac{y_{2}-y_{1}}{x_{2}-x_{1}}=\\frac{-7-(-3)}{\\left(\\frac{12}{10^{4}}-\\frac{10}{10^{4}}\\right)}\n$$\n\n$$\\frac{-\\Delta H^{\\circ}}{R}=\\frac{-4}{2} \\times 10^{4}$$\n\n$$\\Delta H^{\\circ}=-2 \\times 10^{4} \\times R$$\n\n$$\\Delta H^{\\circ}=2 \\times 8.314 \\times 10^{4}$$\n\n$$\\Delta H^{\\circ}=16.628 \\times 10^{4} \\mathrm{~J} \\mathrm{~mol}^{-1}$$\n\n$$\\Delta H^{\\circ}=166.28 \\mathrm{~kJ} \\mathrm{~mol}^{-1}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -77051,7 +77051,7 @@
       "examType": "JEE Advanced",
       "year": 2021,
       "shiftOrSet": "JEE Advanced 2021 Paper 1 Online",
-      "questionText": "For the reaction, X(s) $$\\rightleftharpoons$$ Y(s) + Z(g), the plot of $$\\ln {{pz} \\over {{p^\\theta }}}$$ versus $${{{{10}^4}} \\over T}$$ is given below (in solid line), where p$_{z}$ is the pressure (in bar) of the gas Z at temperature T and $${{p^\\theta }}$$ = 1 bar.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7431lh2/621b3886-e18f-4952-b307-dc2319b821c3/2bfdf250-21ba-11ed-be5c-657f2f1fbc33/file-1l7431lh3.png)\n\n(Given, $${{d(\\ln K)} \\over {d\\left( {{1 \\over T}} \\right)}} = - {{\\Delta {H^\\theta }} \\over R}$$, where the equilibrium\nconstant, $$K = {{pz} \\over {{p^\\theta }}}$$ and the gas constant, R = 8.314 J K$$-$$1 mol$$-$$1)\n\nThe value of $$\\Delta$$S$$\\theta$$ (in J K$$-$$1 mol$$-$$1) for the given reaction, at 1000 K is _________.",
+      "questionText": "For the reaction, X(s) $$\\rightleftharpoons$$ Y(s) + Z(g), the plot of $$\\ln {{pz} \\over {{p^\\theta }}}$$ versus $${{{{10}^4}} \\over T}$$ is given below (in solid line), where p$_{z}$ is the pressure (in bar) of the gas Z at temperature T and $${{p^\\theta }}$$ = 1 bar.\n\n![fig](/question-assets/jee-advanced-pyq/img_751a2cb4b967bdc0a2334a06.png)\n\n(Given, $${{d(\\ln K)} \\over {d\\left( {{1 \\over T}} \\right)}} = - {{\\Delta {H^\\theta }} \\over R}$$, where the equilibrium\nconstant, $$K = {{pz} \\over {{p^\\theta }}}$$ and the gas constant, R = 8.314 J K$$-$$1 mol$$-$$1)\n\nThe value of $$\\Delta$$S$$\\theta$$ (in J K$$-$$1 mol$$-$$1) for the given reaction, at 1000 K is _________.",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -79216,7 +79216,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "A medium having dielectric constant $K>1$ fills the space between the plates of a parallel plate capacitor. The plates have large area, and the distance between them is $d$. The capacitor is connected to a battery of voltage $V$, as shown in Figure (a). Now, both the plates are moved by a distance of $\\frac{d}{2}$ from their original positions, as shown in Figure (b).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekltmo/e271cbc3-bd97-499a-8321-38269ea07711/b02a5400-277e-11ed-a329-f332b70f4e47/file-1l7ekltmp.png)\n\nIn the process of going from the configuration depicted in Figure (a) to that in Figure (b), which of the following statement(s) is(are) correct?",
+      "questionText": "A medium having dielectric constant $K>1$ fills the space between the plates of a parallel plate capacitor. The plates have large area, and the distance between them is $d$. The capacitor is connected to a battery of voltage $V$, as shown in Figure (a). Now, both the plates are moved by a distance of $\\frac{d}{2}$ from their original positions, as shown in Figure (b).\n\n![fig](/question-assets/jee-advanced-pyq/img_809a44bc71210e68d44cc659.png)\n\nIn the process of going from the configuration depicted in Figure (a) to that in Figure (b), which of the following statement(s) is(are) correct?",
       "questionType": "single_correct",
       "options": [
         "The electric field inside the dielectric material is reduced by a factor of $2 K$.",
@@ -79243,7 +79243,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "In the following circuit $C_{1}=12 \\mu F, C_{2}=C_{3}=4 \\mu F$ and $C_{4}=C_{5}=2 \\mu F$. The charge stored in $C_{3}$ is ____________ $\\mu C$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekam2y/3b5c40b9-cc08-400f-95a4-c088b1a08908/786f51b0-277d-11ed-b71c-5d241d666ad1/file-1l7ekam2z.png)",
+      "questionText": "In the following circuit $C_{1}=12 \\mu F, C_{2}=C_{3}=4 \\mu F$ and $C_{4}=C_{5}=2 \\mu F$. The charge stored in $C_{3}$ is ____________ $\\mu C$.\n\n![fig](/question-assets/jee-advanced-pyq/img_7a93176be21f38057767db45.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -79267,7 +79267,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "The figure shows a circuit having eight resistances of $1 \\Omega$ each, labelled $R_{1}$ to $R_{8}$, and two ideal batteries with voltages $\\varepsilon_{1}=12 \\mathrm{~V}$ and $\\varepsilon_{2}=6 \\mathrm{~V}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekpiwf/d3277f22-c3f9-405c-a554-d4438c104d56/171d4f00-277f-11ed-a329-f332b70f4e47/file-1l7ekpiwg.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "The figure shows a circuit having eight resistances of $1 \\Omega$ each, labelled $R_{1}$ to $R_{8}$, and two ideal batteries with voltages $\\varepsilon_{1}=12 \\mathrm{~V}$ and $\\varepsilon_{2}=6 \\mathrm{~V}$.\n\n![fig](/question-assets/jee-advanced-pyq/img_261f4366cb374fcc6820cb74.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "multi_correct",
       "options": [
         "The magnitude of current flowing through $R_{1}$ is $7.2 \\mathrm{~A}$.",
@@ -79324,7 +79324,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "Six charges are placed around a regular hexagon of side length $a$ as shown in the figure. Five of them have charge $q$, and the remaining one has charge $x$. The perpendicular from each charge to the nearest hexagon side passes through the center 0 of the hexagon and is bisected by the side.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekyvop/e312c872-6140-4dac-900d-bb28bd518837/1b45f4a0-2780-11ed-a329-f332b70f4e47/file-1l7ekyvoq.png)\n\nWhich of the following statement(s) is(are) correct in SI units?",
+      "questionText": "Six charges are placed around a regular hexagon of side length $a$ as shown in the figure. Five of them have charge $q$, and the remaining one has charge $x$. The perpendicular from each charge to the nearest hexagon side passes through the center 0 of the hexagon and is bisected by the side.\n\n![fig](/question-assets/jee-advanced-pyq/img_a655c49ade3ee4be80b4f228.png)\n\nWhich of the following statement(s) is(are) correct in SI units?",
       "questionType": "multi_correct",
       "options": [
         "When $x=q$, the magnitude of the electric field at 0 is zero.",
@@ -79356,7 +79356,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "Three plane mirrors form an equilateral triangle with each side of length $L$. There is a small hole at a distance $l>0$ from one of the corners as shown in the figure. A ray of light is passed through the hole at an angle $\\theta$ and can only come out through the same hole. The cross section of the mirror configuration and the ray of light lie on the same plane.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekw909/bba188db-c479-4fe4-9d7c-76814ed1797b/d222cfa0-277f-11ed-a329-f332b70f4e47/file-1l7ekw90a.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "Three plane mirrors form an equilateral triangle with each side of length $L$. There is a small hole at a distance $l>0$ from one of the corners as shown in the figure. A ray of light is passed through the hole at an angle $\\theta$ and can only come out through the same hole. The cross section of the mirror configuration and the ray of light lie on the same plane.\n\n![fig](/question-assets/jee-advanced-pyq/img_bb9707b5f0485f82efc5d544.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "multi_correct",
       "options": [
         "The ray of light will come out for $\\theta=30^{\\circ}$, for $0< l < L$.",
@@ -79387,7 +79387,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "A rod of length $2 \\mathrm{~cm}$ makes an angle $\\frac{2 \\pi}{3} \\mathrm{rad}$ with the principal axis of a thin convex lens. The lens has a focal length of $10 \\mathrm{~cm}$ and is placed at a distance of $\\frac{40}{3} \\mathrm{~cm}$ from the object as shown in the figure. The height of the image is $\\frac{30 \\sqrt{3}}{13} \\mathrm{~cm}$ and the angle made by it with respect to the principal axis is $\\alpha$ rad. The value of $\\alpha$ is $\\frac{\\pi}{n} r a d$, where $n$ is __________ .\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekd5c2/6c9abbe8-f2f2-4b5e-a68b-db0a13ec3802/beecf930-277d-11ed-a329-f332b70f4e47/file-1l7ekd5c3.png)",
+      "questionText": "A rod of length $2 \\mathrm{~cm}$ makes an angle $\\frac{2 \\pi}{3} \\mathrm{rad}$ with the principal axis of a thin convex lens. The lens has a focal length of $10 \\mathrm{~cm}$ and is placed at a distance of $\\frac{40}{3} \\mathrm{~cm}$ from the object as shown in the figure. The height of the image is $\\frac{30 \\sqrt{3}}{13} \\mathrm{~cm}$ and the angle made by it with respect to the principal axis is $\\alpha$ rad. The value of $\\alpha$ is $\\frac{\\pi}{n} r a d$, where $n$ is __________ .\n\n![fig](/question-assets/jee-advanced-pyq/img_4fb9093b4b5183143a14a029.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -79411,7 +79411,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "List I contains four combinations of two lenses (1 and 2) whose focal lengths (in $\\mathrm{cm}$ ) are indicated in the figures. In all cases, the object is placed $20 \\mathrm{~cm}$ from the first lens on the left, and the distance between the two lenses is $5 \\mathrm{~cm}$. List II contains the positions of the final images.\n\nList-I | List-II\n(I) ![fig](https://app-content.cdn.examgoal.net/image/1l7elwg5j/15101950-a183-4736-9593-196c7f71a755/c0c8fd70-2783-11ed-9304-f5e71cd05422/file-1l7elwg5k.png) | (P) Final image is formed at $7.5 \\mathrm{~cm}$ on the right side of lens 2 .\n(II) ![fig](https://app-content.cdn.examgoal.net/image/1l7elzi42/f4c051f9-71a6-442e-ae00-ba1072c8f85e/15b9d520-2784-11ed-a329-f332b70f4e47/file-1l7elzi43.png) | (Q) Final image is formed at $60.0 \\mathrm{~cm}$ on the right side of lens 2 .\n(III) ![fig](https://app-content.cdn.examgoal.net/image/1l7em11lx/122e3e37-6602-4f1d-8729-ea4fb0c14de0/40986950-2784-11ed-a329-f332b70f4e47/file-1l7em11ly.png) | (R) Final image is formed at $30.0 \\mathrm{~cm}$ on the left side of lens $2 .$\n(IV) ![fig](https://app-content.cdn.examgoal.net/image/1l7em247g/b2db42d8-4e2e-4fe5-86a0-3369ae05de5e/5e6950c0-2784-11ed-a329-f332b70f4e47/file-1l7em247h.png) | (S) Final image is formed at $6.0 \\mathrm{~cm}$ on the right side of lens 2 .\n | (T) Final image is formed at $30.0 \\mathrm{~cm}$ on the right side of lens 2 .\n\nWhich one of the following options is correct?",
+      "questionText": "List I contains four combinations of two lenses (1 and 2) whose focal lengths (in $\\mathrm{cm}$ ) are indicated in the figures. In all cases, the object is placed $20 \\mathrm{~cm}$ from the first lens on the left, and the distance between the two lenses is $5 \\mathrm{~cm}$. List II contains the positions of the final images.\n\nList-I | List-II\n(I) ![fig](/question-assets/jee-advanced-pyq/img_8b8bb3938879245e38f79a32.png) | (P) Final image is formed at $7.5 \\mathrm{~cm}$ on the right side of lens 2 .\n(II) ![fig](/question-assets/jee-advanced-pyq/img_6a71cc2ac4f084e56e321318.png) | (Q) Final image is formed at $60.0 \\mathrm{~cm}$ on the right side of lens 2 .\n(III) ![fig](/question-assets/jee-advanced-pyq/img_39f423c0f8d596f942b61ef9.png) | (R) Final image is formed at $30.0 \\mathrm{~cm}$ on the left side of lens $2 .$\n(IV) ![fig](/question-assets/jee-advanced-pyq/img_5f35950a6f0ec43114d667b7.png) | (S) Final image is formed at $6.0 \\mathrm{~cm}$ on the right side of lens 2 .\n | (T) Final image is formed at $30.0 \\mathrm{~cm}$ on the right side of lens 2 .\n\nWhich one of the following options is correct?",
       "questionType": "single_correct",
       "options": [
         "(I) $\\rightarrow$ P; (II) $\\rightarrow$ R; (III) $\\rightarrow$ Q; (IV) $\\rightarrow$ T",
@@ -79489,7 +79489,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "A small circular loop of area $A$ and resistance $R$ is fixed on a horizontal $x y$-plane with the center of the loop always on the axis $\\hat{n}$ of a long solenoid. The solenoid has $m$ turns per unit length and carries current $I$ counterclockwise as shown in the figure. The magnetic field due to the solenoid is in $\\hat{n}$ direction. List-I gives time dependences of $\\hat{n}$ in terms of a constant angular frequency $\\omega$. List-II gives the torques experienced by the circular loop at time $t=\\frac{\\pi}{6 \\omega}$. Let $\\alpha=\\frac{A^{2} \\mu_{0}^{2} m^{2} I^{2} \\omega}{2 R}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7el5xov/68c15214-4dfb-4e26-beae-b5e4cfbd218d/df7c35f0-2780-11ed-a329-f332b70f4e47/file-1l7el5xow.png)\n\nList-I | List-II\n(I) $\\frac{1}{\\sqrt{2}}(\\sin \\omega t \\hat{\\jmath}+\\cos \\omega t \\hat{k})$ | (P) 0\n(II) $\\frac{1}{\\sqrt{2}}(\\sin \\omega t \\hat{\\imath}+\\cos \\omega t \\hat{\\jmath})$ | (Q) $-\\frac{\\alpha}{4} \\hat{\\imath}$\n(III) $\\frac{1}{\\sqrt{2}}(\\sin \\omega t \\hat{\\imath}+\\cos \\omega t \\hat{k})$ | (R) $\\frac{3 \\alpha}{4} \\hat{\\imath}$\n(IV) $\\frac{1}{\\sqrt{2}}(\\cos \\omega t \\hat{\\jmath}+\\sin \\omega t \\hat{k})$ | (S) $\\frac{\\alpha}{4} \\hat{\\jmath}$\n | (T) $-\\frac{3 \\alpha}{4} \\hat{\\imath}$\n\nWhich one of the following options is correct?",
+      "questionText": "A small circular loop of area $A$ and resistance $R$ is fixed on a horizontal $x y$-plane with the center of the loop always on the axis $\\hat{n}$ of a long solenoid. The solenoid has $m$ turns per unit length and carries current $I$ counterclockwise as shown in the figure. The magnetic field due to the solenoid is in $\\hat{n}$ direction. List-I gives time dependences of $\\hat{n}$ in terms of a constant angular frequency $\\omega$. List-II gives the torques experienced by the circular loop at time $t=\\frac{\\pi}{6 \\omega}$. Let $\\alpha=\\frac{A^{2} \\mu_{0}^{2} m^{2} I^{2} \\omega}{2 R}$.\n\n![fig](/question-assets/jee-advanced-pyq/img_a312ea940898cbd5f51c3f87.png)\n\nList-I | List-II\n(I) $\\frac{1}{\\sqrt{2}}(\\sin \\omega t \\hat{\\jmath}+\\cos \\omega t \\hat{k})$ | (P) 0\n(II) $\\frac{1}{\\sqrt{2}}(\\sin \\omega t \\hat{\\imath}+\\cos \\omega t \\hat{\\jmath})$ | (Q) $-\\frac{\\alpha}{4} \\hat{\\imath}$\n(III) $\\frac{1}{\\sqrt{2}}(\\sin \\omega t \\hat{\\imath}+\\cos \\omega t \\hat{k})$ | (R) $\\frac{3 \\alpha}{4} \\hat{\\imath}$\n(IV) $\\frac{1}{\\sqrt{2}}(\\cos \\omega t \\hat{\\jmath}+\\sin \\omega t \\hat{k})$ | (S) $\\frac{\\alpha}{4} \\hat{\\jmath}$\n | (T) $-\\frac{3 \\alpha}{4} \\hat{\\imath}$\n\nWhich one of the following options is correct?",
       "questionType": "single_correct",
       "options": [
         "I $\\rightarrow$ Q, II $\\rightarrow$ P, III $\\rightarrow$ S, IV $\\rightarrow$ T",
@@ -79540,7 +79540,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "An ideal gas of density $\\rho=0.2 \\mathrm{~kg} \\mathrm{~m}^{-3}$ enters a chimney of height $h$ at the rate of $\\alpha=$ $0.8 \\mathrm{~kg} \\mathrm{~s}^{-1}$ from its lower end, and escapes through the upper end as shown in the figure. The cross-sectional area of the lower end is $A_{1}=0.1 \\mathrm{~m}^{2}$ and the upper end is $A_{2}=0.4 \\mathrm{~m}^{2}$. The pressure and the temperature of the gas at the lower end are $600 \\mathrm{~Pa}$ and $300 \\mathrm{~K}$, respectively, while its temperature at the upper end is $150 \\mathrm{~K}$. The chimney is heat insulated so that the gas undergoes adiabatic expansion. Take $g=10 \\mathrm{~m} \\mathrm{~s}^{-2}$ and the ratio of specific heats of the gas $\\gamma=2$. Ignore atmospheric pressure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7eksgu2/86215c6a-032d-429b-8a26-0cc974d394a3/68f219a0-277f-11ed-a329-f332b70f4e47/file-1l7eksgu3.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "An ideal gas of density $\\rho=0.2 \\mathrm{~kg} \\mathrm{~m}^{-3}$ enters a chimney of height $h$ at the rate of $\\alpha=$ $0.8 \\mathrm{~kg} \\mathrm{~s}^{-1}$ from its lower end, and escapes through the upper end as shown in the figure. The cross-sectional area of the lower end is $A_{1}=0.1 \\mathrm{~m}^{2}$ and the upper end is $A_{2}=0.4 \\mathrm{~m}^{2}$. The pressure and the temperature of the gas at the lower end are $600 \\mathrm{~Pa}$ and $300 \\mathrm{~K}$, respectively, while its temperature at the upper end is $150 \\mathrm{~K}$. The chimney is heat insulated so that the gas undergoes adiabatic expansion. Take $g=10 \\mathrm{~m} \\mathrm{~s}^{-2}$ and the ratio of specific heats of the gas $\\gamma=2$. Ignore atmospheric pressure.\n\n![fig](/question-assets/jee-advanced-pyq/img_16efc3b75b9d84220f3a8532.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "single_correct",
       "options": [
         "The pressure of the gas at the upper end of the chimney is $300 \\mathrm{~Pa}$.",
@@ -79567,7 +79567,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "List I describes four systems, each with two particles $A$ and $B$ in relative motion as shown in figures. List II gives possible magnitudes of their relative velocities (in $m s^{-1}$ ) at time $t=\\frac{\\pi}{3} s$.\n\nList-I | List-II\n(I) $A$ and $B$ are moving on a horizontal circle of radius $1 \\mathrm{~m}$ with uniform angular speed $\\omega=1 \\mathrm{rad} \\mathrm{s}^{-1}$. The initial angular positions of $A$ and $B$ at time $t=0$ are $\\theta=0$ and $\\theta=\\frac{\\pi}{2}$, respectively. ![fig](https://app-content.cdn.examgoal.net/image/1l7eldmyt/1c7832ba-53ea-47be-8ad8-fe08990bef90/b5acab50-2781-11ed-a329-f332b70f4e47/file-1l7eldmyu.png) | (P) $\\frac{\\sqrt{3}+1}{2}$\n(II) Projectiles $A$ and $B$ are fired (in the same vertical plane) at $t=0$ and $t=0.1 \\mathrm{~s}$ respectively, with the same speed $v=\\frac{5 \\pi}{\\sqrt{2}} \\mathrm{~m} \\mathrm{~s}^{-1}$ and at $45^{\\circ}$ from the horizontal plane. The initial separation between $A$ and $B$ is large enough so that they do not collide. $\\left(g=10 \\mathrm{~ms}^{-2}\\right)$. ![fig](https://app-content.cdn.examgoal.net/image/1l7elf5vc/077d9a6b-c7d6-404d-98f8-6718ede23ae4/e0160f80-2781-11ed-a329-f332b70f4e47/file-1l7elf5vd.png) | (Q) $\\frac{\\sqrt{3}-1}{\\sqrt{2}}$\n(III) Two harmonic oscillators $A$ and $B$ moving in the $x$ direction according to $x_{A}=x_{0} \\sin \\frac{t}{t_{0}}$ and $x_{B}=x_{0} \\sin \\left(\\frac{t}{t_{0}}+\\frac{\\pi}{2}\\right)$ respectively, starting from $t=0$. Take $x_{0}=1 \\mathrm{~m}, t_{0}=1 \\mathrm{~s}$. ![fig](https://app-content.cdn.examgoal.net/image/1l7elgi00/1e6c5398-9785-4258-a148-b4487054bbd8/0543e200-2782-11ed-a329-f332b70f4e47/file-1l7elgi01.png) | (R) $\\sqrt{10}$\n(IV) Particle $A$ is rotating in a horizontal circular path of radius $1 \\mathrm{~m}$ on the $x y$ plane, with constant angular speed $\\omega=1 \\mathrm{rad} \\mathrm{s}^{-1}$. Particle $B$ is moving up at a constant speed $3 \\mathrm{~m} \\mathrm{~s}^{-1}$ in the vertical direction as shown in the figure. (Ignore gravity.) ![fig](https://app-content.cdn.examgoal.net/image/1l7elhxjf/acce7b83-5b0b-444f-9a3a-dc976a9a3892/2d13fdb0-2782-11ed-a329-f332b70f4e47/file-1l7elhxjg.png) | (S) $\\sqrt{2}$\n | (T) $\\sqrt{25\\pi^{2}+1}$\n\nWhich one of the following options is correct?",
+      "questionText": "List I describes four systems, each with two particles $A$ and $B$ in relative motion as shown in figures. List II gives possible magnitudes of their relative velocities (in $m s^{-1}$ ) at time $t=\\frac{\\pi}{3} s$.\n\nList-I | List-II\n(I) $A$ and $B$ are moving on a horizontal circle of radius $1 \\mathrm{~m}$ with uniform angular speed $\\omega=1 \\mathrm{rad} \\mathrm{s}^{-1}$. The initial angular positions of $A$ and $B$ at time $t=0$ are $\\theta=0$ and $\\theta=\\frac{\\pi}{2}$, respectively. ![fig](/question-assets/jee-advanced-pyq/img_599d8b6d9f7a9a5175b579a2.png) | (P) $\\frac{\\sqrt{3}+1}{2}$\n(II) Projectiles $A$ and $B$ are fired (in the same vertical plane) at $t=0$ and $t=0.1 \\mathrm{~s}$ respectively, with the same speed $v=\\frac{5 \\pi}{\\sqrt{2}} \\mathrm{~m} \\mathrm{~s}^{-1}$ and at $45^{\\circ}$ from the horizontal plane. The initial separation between $A$ and $B$ is large enough so that they do not collide. $\\left(g=10 \\mathrm{~ms}^{-2}\\right)$. ![fig](/question-assets/jee-advanced-pyq/img_dd6300e5ec41f3d7dd8a2441.png) | (Q) $\\frac{\\sqrt{3}-1}{\\sqrt{2}}$\n(III) Two harmonic oscillators $A$ and $B$ moving in the $x$ direction according to $x_{A}=x_{0} \\sin \\frac{t}{t_{0}}$ and $x_{B}=x_{0} \\sin \\left(\\frac{t}{t_{0}}+\\frac{\\pi}{2}\\right)$ respectively, starting from $t=0$. Take $x_{0}=1 \\mathrm{~m}, t_{0}=1 \\mathrm{~s}$. ![fig](/question-assets/jee-advanced-pyq/img_ba701b8e4b099a7e0a48c6dd.png) | (R) $\\sqrt{10}$\n(IV) Particle $A$ is rotating in a horizontal circular path of radius $1 \\mathrm{~m}$ on the $x y$ plane, with constant angular speed $\\omega=1 \\mathrm{rad} \\mathrm{s}^{-1}$. Particle $B$ is moving up at a constant speed $3 \\mathrm{~m} \\mathrm{~s}^{-1}$ in the vertical direction as shown in the figure. (Ignore gravity.) ![fig](/question-assets/jee-advanced-pyq/img_ad2c01acd0933611af80001a.png) | (S) $\\sqrt{2}$\n | (T) $\\sqrt{25\\pi^{2}+1}$\n\nWhich one of the following options is correct?",
       "questionType": "single_correct",
       "options": [
         "I $\\rightarrow$ R, II $\\rightarrow$ T, III $\\rightarrow$ P, IV $\\rightarrow$ S",
@@ -79618,7 +79618,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "A solid sphere of mass $1 \\mathrm{~kg}$ and radius $1 \\mathrm{~m}$ rolls without slipping on a fixed inclined plane with an angle of inclination $\\theta=30^{\\circ}$ from the horizontal. Two forces of magnitude $1 \\mathrm{~N}$ each, parallel to the incline, act on the sphere, both at distance $r=0.5 \\mathrm{~m}$ from the center of the sphere, as shown in the figure. The acceleration of the sphere down the plane is _________ $m \\,s^{-2} .\\left(\\right.$ Take $g=10\\, m s^{-2}$)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ekh3xb/e3eae9d4-723e-4de5-b1cf-ac84a685cb93/2d129af0-277e-11ed-a329-f332b70f4e47/file-1l7ekh3xc.png)",
+      "questionText": "A solid sphere of mass $1 \\mathrm{~kg}$ and radius $1 \\mathrm{~m}$ rolls without slipping on a fixed inclined plane with an angle of inclination $\\theta=30^{\\circ}$ from the horizontal. Two forces of magnitude $1 \\mathrm{~N}$ each, parallel to the incline, act on the sphere, both at distance $r=0.5 \\mathrm{~m}$ from the center of the sphere, as shown in the figure. The acceleration of the sphere down the plane is _________ $m \\,s^{-2} .\\left(\\right.$ Take $g=10\\, m s^{-2}$)\n\n![fig](/question-assets/jee-advanced-pyq/img_a305efd73fdd7fe46f218437.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -79642,7 +79642,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "Considering the reaction sequence given below, the correct statement(s) is(are)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7emn7s8/56faa11d-cb2c-4304-addd-60a40d73b393/a92aaa80-2786-11ed-a329-f332b70f4e47/file-1l7emn7s9.png)",
+      "questionText": "Considering the reaction sequence given below, the correct statement(s) is(are)\n\n![fig](/question-assets/jee-advanced-pyq/img_acbd074b4e841f050c3af528.png)",
       "questionType": "multi_correct",
       "options": [
         "$\\mathbf{P}$ can be reduced to a primary alcohol using $\\mathrm{NaBH}_{4}$.",
@@ -79674,7 +79674,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "Match the rate expressions in LIST-I for the decomposition of $X$ with the corresponding profiles provided in LIST-II. $X_{\\mathrm{s}}$ and $\\mathrm{k}$ are constants having appropriate units.\n\nList-I | List-II\n(I) rate $=\\frac{\\mathrm{k}[\\mathrm{X}]}{\\mathrm{X}_{\\mathrm{s}}+[\\mathrm{X}]}$ under all possible initial concentrations of $\\mathrm{X}$ | (P) ![fig](https://app-content.cdn.examgoal.net/image/1l7en3sq5/5fb200cf-3903-4e47-be69-34696efe4f0b/764a4dd0-2788-11ed-a329-f332b70f4e47/file-1l7en3sq6.png)\n(II) rate $=\\frac{k[X]}{X_{s}+[X]}$ where initial concentrations of $X$ are much less than $X_{s}$ | (Q) ![fig](https://app-content.cdn.examgoal.net/image/1l7en38if/86b1f785-3f8b-4862-959a-ff5811cff94f/66acf580-2788-11ed-a329-f332b70f4e47/file-1l7en38ig.png)\n(III) rate $=\\frac{k[X]}{X_{s}+[X]}$ where initial concentrations of $\\mathrm{X}$ are much higher than $X_{s}$ | (R) ![fig](https://app-content.cdn.examgoal.net/image/1l7en2lme/8e8c09f6-b90d-4a08-ab2d-581cf38655d8/54fe4960-2788-11ed-a329-f332b70f4e47/file-1l7en2lmf.png)\n(IV) rate $=\\frac{k[X]^{2}}{X_{s}+[X]}$ where initial concentration of $X$ is much higher than $\\mathrm{X}_{\\mathrm{s}}$ | (S) ![fig](https://app-content.cdn.examgoal.net/image/1l7en1wqy/0d9794aa-5ce5-4eb7-ab9e-aa05035afec9/41c79db0-2788-11ed-a329-f332b70f4e47/file-1l7en1wqz.png)\n | (T) ![fig](https://app-content.cdn.examgoal.net/image/1l7en0tzj/9659a8b4-f1da-4e93-ac86-a6c990223f30/23d635f0-2788-11ed-a329-f332b70f4e47/file-1l7en0tzk.png)",
+      "questionText": "Match the rate expressions in LIST-I for the decomposition of $X$ with the corresponding profiles provided in LIST-II. $X_{\\mathrm{s}}$ and $\\mathrm{k}$ are constants having appropriate units.\n\nList-I | List-II\n(I) rate $=\\frac{\\mathrm{k}[\\mathrm{X}]}{\\mathrm{X}_{\\mathrm{s}}+[\\mathrm{X}]}$ under all possible initial concentrations of $\\mathrm{X}$ | (P) ![fig](/question-assets/jee-advanced-pyq/img_af9b9f65f35004522ae41822.png)\n(II) rate $=\\frac{k[X]}{X_{s}+[X]}$ where initial concentrations of $X$ are much less than $X_{s}$ | (Q) ![fig](/question-assets/jee-advanced-pyq/img_aff0253fb7fe24dafd7e4bc3.png)\n(III) rate $=\\frac{k[X]}{X_{s}+[X]}$ where initial concentrations of $\\mathrm{X}$ are much higher than $X_{s}$ | (R) ![fig](/question-assets/jee-advanced-pyq/img_ce838f9561a1cb26728e2848.png)\n(IV) rate $=\\frac{k[X]^{2}}{X_{s}+[X]}$ where initial concentration of $X$ is much higher than $\\mathrm{X}_{\\mathrm{s}}$ | (S) ![fig](/question-assets/jee-advanced-pyq/img_172bbd9bff224e41979b4892.png)\n | (T) ![fig](/question-assets/jee-advanced-pyq/img_173216b6f8b8ead5997df444.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{I} \\rightarrow \\mathrm{P}$; II $\\rightarrow$ Q; III $\\rightarrow \\mathrm{S}$; IV $\\rightarrow \\mathrm{T}$",
@@ -79701,13 +79701,13 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "Considering the following reaction sequence,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7empguz/72e34b87-881c-42ef-97c5-8ab1f63c6bb7/e7cbd6b0-2786-11ed-a329-f332b70f4e47/file-1l7empgv0.png)\n\nthe correct option(s) is(are)",
+      "questionText": "Considering the following reaction sequence,\n\n![fig](/question-assets/jee-advanced-pyq/img_c7b96e4f32a92a457368be0a.png)\n\nthe correct option(s) is(are)",
       "questionType": "multi_correct",
       "options": [
         "$\\mathbf{P}=\\mathrm{H}_{2} / \\mathrm{Pd}$, ethanol    \n$\\mathbf{R}=\\mathrm{NaNO}_{2} / \\mathrm{HCl}$      \n$\\mathbf{U}=1 . \\mathrm{H}_{3} \\mathrm{PO}_{2}$\n\n         2. $\\mathrm{KMnO}_{4}-\\mathrm{KOH}$, heat",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l7emuq0v/8f6af2ac-92f3-4412-9678-ed2099c6926e/79ebacf0-2787-11ed-a329-f332b70f4e47/file-1l7emuq0w.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l7emucuz/d7758fc3-2ba4-443c-8ee2-2c7835ca82e5/6fc086b0-2787-11ed-a329-f332b70f4e47/file-1l7emucv0.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l7emtwze/5d85b915-fc32-43c4-8159-84c4bc8c2eac/637cb9a0-2787-11ed-a329-f332b70f4e47/file-1l7emtwzf.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_7e84990339895098d82bc172.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_e80ccd27a9d292bd09d22f3f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7dec1882cf54da16c5432709.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1ldcp7255/4ed3491c-9484-4089-aa02-28f2893741a5/5e398890-9d40-11ed-9b41-c782a2d39bdd/file-1ldcp7256.png)\n\n$$\\to$$ P may be $$\\to$$ H$_{2}$/Pd, ethanol; Sn/HCl\n\n$$\\to$$ R may be $$\\to$$ NaNO$_{2}$/HCl; HNO$_{2}$\n\n$$\\to$$ U may be $$\\to$$ (i) H$_{3}$PO$_{2}$, (ii) KMnO$_{4}$ - KOH, $$\\Delta$$ or (i) CH$_{3}$ - CH$_{2}$ - OH, (ii) KMnO$_{4}$ - KOH, $$\\Delta$$",
@@ -79842,7 +79842,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "If the reaction sequence given below is carried out with 15 moles of acetylene, the amount of the product $\\mathbf{D}$ formed (in $\\mathrm{g}$ ) is ___________ .\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7emhk3t/8f0db7f2-a1f2-434f-9502-1b5c6a7dc886/0bd47f90-2786-11ed-a329-f332b70f4e47/file-1l7emhk3u.png)\n\nThe yields of $\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$ and $\\mathbf{D}$ are given in parentheses.\n\n[Given: Atomic mass of $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{O}=16, \\mathrm{Cl}=35$ ]",
+      "questionText": "If the reaction sequence given below is carried out with 15 moles of acetylene, the amount of the product $\\mathbf{D}$ formed (in $\\mathrm{g}$ ) is ___________ .\n\n![fig](/question-assets/jee-advanced-pyq/img_4be2f55e3f7c6b1c02ba4bd7.png)\n\nThe yields of $\\mathbf{A}, \\mathbf{B}, \\mathbf{C}$ and $\\mathbf{D}$ are given in parentheses.\n\n[Given: Atomic mass of $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{O}=16, \\mathrm{Cl}=35$ ]",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -79973,7 +79973,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "Consider the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7emd06u/6ee98ee5-10df-4120-929b-cf19cbcda562/8d357d60-2785-11ed-a329-f332b70f4e47/file-1l7emd06v.png)\n\nOn estimation of bromine in $1.00 \\mathrm{~g}$ of $\\mathbf{R}$ using Carius method, the amount of $\\mathrm{AgBr}$ formed (in $\\mathrm{g}$ ) is ___________.\n\n[Given: Atomic mass of $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{O}=16, \\mathrm{P}=31, \\mathrm{Br}=80, \\mathrm{Ag}=108]$",
+      "questionText": "Consider the following reaction.\n\n![fig](/question-assets/jee-advanced-pyq/img_ac34349cafb1b8dd6ccb0b57.png)\n\nOn estimation of bromine in $1.00 \\mathrm{~g}$ of $\\mathbf{R}$ using Carius method, the amount of $\\mathrm{AgBr}$ formed (in $\\mathrm{g}$ ) is ___________.\n\n[Given: Atomic mass of $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{O}=16, \\mathrm{P}=31, \\mathrm{Br}=80, \\mathrm{Ag}=108]$",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -79997,7 +79997,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 1 Online",
-      "questionText": "The weight percentage of hydrogen in $\\mathbf{Q}$, formed in the following reaction sequence, is ________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7emeucj/8eff274c-abd0-486e-80b1-616057d05c9e/c0508730-2785-11ed-a329-f332b70f4e47/file-1l7emeuck.png)\n\n[Given: Atomic mass of $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{~N}=14, \\mathrm{O}=16, \\mathrm{~S}=32, \\mathrm{Cl}=35$ ]",
+      "questionText": "The weight percentage of hydrogen in $\\mathbf{Q}$, formed in the following reaction sequence, is ________.\n\n![fig](/question-assets/jee-advanced-pyq/img_e0cbcba24c178993dfd39cd9.png)\n\n[Given: Atomic mass of $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{~N}=14, \\mathrm{O}=16, \\mathrm{~S}=32, \\mathrm{Cl}=35$ ]",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -80644,7 +80644,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "Two resistances $R_{1}=X \\Omega$ and $R_{2}=1 \\Omega$ are connected to a wire $A B$ of uniform resistivity, as shown in the figure. The radius of the wire varies linearly along its axis from $0.2 \\mathrm{~mm}$ at $A$ to $1 \\mathrm{~mm}$ at $B$. A galvanometer $(\\mathrm{G})$ connected to the center of the wire, $50 \\mathrm{~cm}$ from each end along its axis, shows zero deflection when $A$ and $B$ are connected to a battery. The value of $X$ is ____________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7g9h3ne/1f1b95cf-665e-45ef-bbd9-3e44ee372baf/b9bcf1a0-286c-11ed-9f19-119db30a7018/file-1l7g9h3nf.png)",
+      "questionText": "Two resistances $R_{1}=X \\Omega$ and $R_{2}=1 \\Omega$ are connected to a wire $A B$ of uniform resistivity, as shown in the figure. The radius of the wire varies linearly along its axis from $0.2 \\mathrm{~mm}$ at $A$ to $1 \\mathrm{~mm}$ at $B$. A galvanometer $(\\mathrm{G})$ connected to the center of the wire, $50 \\mathrm{~cm}$ from each end along its axis, shows zero deflection when $A$ and $B$ are connected to a battery. The value of $X$ is ____________.\n\n![fig](/question-assets/jee-advanced-pyq/img_8cfdee22239c6e290f9077b9.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -80668,7 +80668,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "In Circuit-1 and Circuit- 2 shown in the figures, $R_{1}=1 \\,\\Omega, R_{2}=2 \\,\\Omega$ and $R_{3}=3 \\,\\Omega$.\n\n$P_{1}$ and $P_{2}$ are the power dissipations in Circuit-1 and Circuit-2 when the switches $\\mathrm{S}_{1}$ and $\\mathrm{S}_{2}$ are in open conditions, respectively.\n\n$Q_{1}$ and $Q_{2}$ are the power dissipations in Circuit-1 and Circuit-2 when the switches $\\mathrm{S}_{1}$ and $\\mathrm{S}_{2}$ are in closed conditions, respectively.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7g9wyvm/7a1f4fee-5327-4293-84c2-1ebffcdd8e9c/72ff9720-286e-11ed-960a-ef6c69c8b437/file-1l7g9wyvn.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "In Circuit-1 and Circuit- 2 shown in the figures, $R_{1}=1 \\,\\Omega, R_{2}=2 \\,\\Omega$ and $R_{3}=3 \\,\\Omega$.\n\n$P_{1}$ and $P_{2}$ are the power dissipations in Circuit-1 and Circuit-2 when the switches $\\mathrm{S}_{1}$ and $\\mathrm{S}_{2}$ are in open conditions, respectively.\n\n$Q_{1}$ and $Q_{2}$ are the power dissipations in Circuit-1 and Circuit-2 when the switches $\\mathrm{S}_{1}$ and $\\mathrm{S}_{2}$ are in closed conditions, respectively.\n\n![fig](/question-assets/jee-advanced-pyq/img_8e30bdc9baff078b2c5b623a.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "multi_correct",
       "options": [
         "When a voltage source of $6 V$ is connected across $\\mathrm{A}$ and $\\mathrm{B}$ in both circuits, $P_{1} < P_{2}$.",
@@ -80727,7 +80727,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "In the figure, the inner (shaded) region $A$ represents a sphere of radius $r_{A}=1$, within which the electrostatic charge density varies with the radial distance $r$ from the center as $\\rho_{A}=k r$, where $k$ is positive. In the spherical shell $B$ of outer radius $r_{B}$, the electrostatic charge density varies as $\\rho_{B}=$ $\\frac{2 k}{r}$. Assume that dimensions are taken care of. All physical quantities are in their SI units.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7g9tmct/0c3e8ba8-8a8a-4908-a572-f47231a1052a/15e5f8e0-286e-11ed-960a-ef6c69c8b437/file-1l7g9tmcu.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "In the figure, the inner (shaded) region $A$ represents a sphere of radius $r_{A}=1$, within which the electrostatic charge density varies with the radial distance $r$ from the center as $\\rho_{A}=k r$, where $k$ is positive. In the spherical shell $B$ of outer radius $r_{B}$, the electrostatic charge density varies as $\\rho_{B}=$ $\\frac{2 k}{r}$. Assume that dimensions are taken care of. All physical quantities are in their SI units.\n\n![fig](/question-assets/jee-advanced-pyq/img_82422a43103ebaf9dffa2038.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "single_correct",
       "options": [
         "If $r_{B}=\\sqrt{\\frac{3}{2}}$, then the electric field is zero everywhere outside $B$.",
@@ -80786,11 +80786,11 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "A charge $q$ is surrounded by a closed surface consisting of an inverted cone of height $h$ and base radius $R$, and a hemisphere of radius $R$ as shown in the figure. The electric flux through the conical surface is $\\frac{n q}{6 \\epsilon_{0}}$ (in SI units). The value of $n$ is _______.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7g9lopj/09ee8389-5083-4897-8c91-e2047712dd60/393e1670-286d-11ed-960a-ef6c69c8b437/file-1l7g9lopk.png)",
+      "questionText": "A charge $q$ is surrounded by a closed surface consisting of an inverted cone of height $h$ and base radius $R$, and a hemisphere of radius $R$ as shown in the figure. The electric flux through the conical surface is $\\frac{n q}{6 \\epsilon_{0}}$ (in SI units). The value of $n$ is _______.\n\n![fig](/question-assets/jee-advanced-pyq/img_220a3ca4b9903d23f4cc27f5.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l7g9lopj/09ee8389-5083-4897-8c91-e2047712dd60/393e1670-286d-11ed-960a-ef6c69c8b437/file-1l7g9lopk.png)\n\nSol. From Gauss law,\n\n$$\n\\phi_{\\text {hemisphere }}+\\phi_{\\text {Cone }}=\\frac{\\mathrm{q}}{\\varepsilon_0}\n$$ ............(1)\n\nTotal flux produced from $\\mathrm{q}$ in $\\alpha$ angle\n\n$$\n\\phi=\\frac{\\mathrm{q}}{2 \\varepsilon_0}[1-\\cos \\alpha]\n$$\n\nFor hemisphere, $\\alpha=\\frac{\\pi}{2}$\n\n$$\n\\phi_{\\text {hemisphere }}=\\frac{\\mathrm{q}}{2 \\varepsilon_0}\n$$\n\nFrom equation (1)\n\n$$\n\\begin{aligned}\n& =\\frac{\\mathrm{q}}{2 \\varepsilon_0}+\\phi_{\\text {cone }}=\\frac{\\mathrm{q}}{\\varepsilon_0} \\\\\\\\\n& \\phi_{\\text {cone }}=\\frac{\\mathrm{q}}{2 \\varepsilon_0} \\\\\\\\\n& \\frac{4 \\mathrm{q}}{6 \\varepsilon_0}=\\frac{\\mathrm{q}}{2 \\varepsilon_0} \\\\\\\\\n& \\mathrm{n}=3\n\\end{aligned}\n$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_220a3ca4b9903d23f4cc27f5.png)\n\nSol. From Gauss law,\n\n$$\n\\phi_{\\text {hemisphere }}+\\phi_{\\text {Cone }}=\\frac{\\mathrm{q}}{\\varepsilon_0}\n$$ ............(1)\n\nTotal flux produced from $\\mathrm{q}$ in $\\alpha$ angle\n\n$$\n\\phi=\\frac{\\mathrm{q}}{2 \\varepsilon_0}[1-\\cos \\alpha]\n$$\n\nFor hemisphere, $\\alpha=\\frac{\\pi}{2}$\n\n$$\n\\phi_{\\text {hemisphere }}=\\frac{\\mathrm{q}}{2 \\varepsilon_0}\n$$\n\nFrom equation (1)\n\n$$\n\\begin{aligned}\n& =\\frac{\\mathrm{q}}{2 \\varepsilon_0}+\\phi_{\\text {cone }}=\\frac{\\mathrm{q}}{\\varepsilon_0} \\\\\\\\\n& \\phi_{\\text {cone }}=\\frac{\\mathrm{q}}{2 \\varepsilon_0} \\\\\\\\\n& \\frac{4 \\mathrm{q}}{6 \\varepsilon_0}=\\frac{\\mathrm{q}}{2 \\varepsilon_0} \\\\\\\\\n& \\mathrm{n}=3\n\\end{aligned}\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80810,7 +80810,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "Consider a configuration of $n$ identical units, each consisting of three layers. The first layer is a column of air of height $h=\\frac{1}{3} \\mathrm{~cm}$, and the second and third layers are of equal thickness $d=$ $\\frac{\\sqrt{3}-1}{2} \\mathrm{~cm}$, and refractive indices $\\mu_{1}=\\sqrt{\\frac{3}{2}}$ and $\\mu_{2}=\\sqrt{3}$, respectively. A light source 0 is placed on the top of the first unit, as shown in the figure. A ray of light from 0 is incident on the second layer of the first unit at an angle of $\\theta=60^{\\circ}$ to the normal. For a specific value of $n$, the ray of light emerges from the bottom of the configuration at a distance $l=\\frac{8}{\\sqrt{3}} \\mathrm{~cm}$, as shown in the figure. The value of $n$ is ________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7g9jzaa/c143bd80-6073-40f6-9029-bad363d14e27/09cb2d10-286d-11ed-960a-ef6c69c8b437/file-1l7g9jzab.png)",
+      "questionText": "Consider a configuration of $n$ identical units, each consisting of three layers. The first layer is a column of air of height $h=\\frac{1}{3} \\mathrm{~cm}$, and the second and third layers are of equal thickness $d=$ $\\frac{\\sqrt{3}-1}{2} \\mathrm{~cm}$, and refractive indices $\\mu_{1}=\\sqrt{\\frac{3}{2}}$ and $\\mu_{2}=\\sqrt{3}$, respectively. A light source 0 is placed on the top of the first unit, as shown in the figure. A ray of light from 0 is incident on the second layer of the first unit at an angle of $\\theta=60^{\\circ}$ to the normal. For a specific value of $n$, the ray of light emerges from the bottom of the configuration at a distance $l=\\frac{8}{\\sqrt{3}} \\mathrm{~cm}$, as shown in the figure. The value of $n$ is ________.\n\n![fig](/question-assets/jee-advanced-pyq/img_6cf00c51e67a364043c88a30.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -80834,7 +80834,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "An object and a concave mirror of focal length $f=10 \\mathrm{~cm}$ both move along the principal axis of the mirror with constant speeds. The object moves with speed $V_{0}=15 \\mathrm{~cm} \\mathrm{~s}^{-1}$ towards the mirror with respect to a laboratory frame. The distance between the object and the mirror at a given moment is denoted by $u$. When $u=30 \\mathrm{~cm}$, the speed of the mirror $V_{m}$ is such that the image is instantaneously at rest with respect to the laboratory frame, and the object forms a real image. The magnitude of $V_{m}$ is _________ $\\mathrm{cm} \\,\\mathrm{s}^{-1}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7g9rmt5/7e4c7f9c-78f0-437a-bc77-cc2317a9534f/dea14290-286d-11ed-960a-ef6c69c8b437/file-1l7g9rmt6.png)",
+      "questionText": "An object and a concave mirror of focal length $f=10 \\mathrm{~cm}$ both move along the principal axis of the mirror with constant speeds. The object moves with speed $V_{0}=15 \\mathrm{~cm} \\mathrm{~s}^{-1}$ towards the mirror with respect to a laboratory frame. The distance between the object and the mirror at a given moment is denoted by $u$. When $u=30 \\mathrm{~cm}$, the speed of the mirror $V_{m}$ is such that the image is instantaneously at rest with respect to the laboratory frame, and the object forms a real image. The magnitude of $V_{m}$ is _________ $\\mathrm{cm} \\,\\mathrm{s}^{-1}$.\n\n![fig](/question-assets/jee-advanced-pyq/img_c967bae2aac11b1e6ac3923b.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -80858,7 +80858,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "In the given $P-V$ diagram, a monoatomic gas $\\left(\\gamma=\\frac{5}{3}\\right)$ is first compressed adiabatically from state $A$ to state $B$. Then it expands isothermally from state $B$ to state $C$. [Given: $\\left(\\frac{1}{3}\\right)^{0.6} \\simeq 0.5, \\ln 2 \\simeq 0.7$ ].\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ga7vkt/02a78255-7d56-4685-a4d9-3674542b90f0/a25984d0-286f-11ed-960a-ef6c69c8b437/file-1l7ga7vku.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "In the given $P-V$ diagram, a monoatomic gas $\\left(\\gamma=\\frac{5}{3}\\right)$ is first compressed adiabatically from state $A$ to state $B$. Then it expands isothermally from state $B$ to state $C$. [Given: $\\left(\\frac{1}{3}\\right)^{0.6} \\simeq 0.5, \\ln 2 \\simeq 0.7$ ].\n\n![fig](/question-assets/jee-advanced-pyq/img_44ff266ed68a51969009264d.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "multi_correct",
       "options": [
         "The magnitude of the total work done in the process $A \\rightarrow B \\rightarrow C$ is $144 \\mathrm{~kJ}$.",
@@ -80890,7 +80890,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "Which one of the following options represents the magnetic field $\\vec{B}$ at $\\mathrm{O}$ due to the current flowing in the given wire segments lying on the $x y$ plane?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7gaik14/e03cc397-01a6-4eb1-9bea-cf310ce50b5a/cb549680-2870-11ed-960a-ef6c69c8b437/file-1l7gaik15.png)",
+      "questionText": "Which one of the following options represents the magnetic field $\\vec{B}$ at $\\mathrm{O}$ due to the current flowing in the given wire segments lying on the $x y$ plane?\n\n![fig](/question-assets/jee-advanced-pyq/img_6826e7aa47951a2438f36592.png)",
       "questionType": "single_correct",
       "options": [
         "$\\vec{B}=\\frac{-\\mu_{o} I}{L}\\left(\\frac{3}{2}+\\frac{1}{4 \\sqrt{2} \\pi}\\right) \\hat{k}$",
@@ -80948,7 +80948,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "A flat surface of a thin uniform disk $A$ of radius $R$ is glued to a horizontal table. Another thin uniform disk $B$ of mass $M$ and with the same radius $R$ rolls without slipping on the circumference of $A$, as shown in the figure. A flat surface of $B$ also lies on the plane of the table. The center of mass of $B$ has fixed angular speed $\\omega$ about the vertical axis passing through the center of $A$. The angular momentum of $B$ is $n M \\omega R^{2}$ with respect to the center of $A$. Which of the following is the value of $n$ ?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7gaaxyj/c0c96b0a-344c-4bc6-89de-f2fe8d927b5a/f79dd3b0-286f-11ed-960a-ef6c69c8b437/file-1l7gaaxyk.png)",
+      "questionText": "A flat surface of a thin uniform disk $A$ of radius $R$ is glued to a horizontal table. Another thin uniform disk $B$ of mass $M$ and with the same radius $R$ rolls without slipping on the circumference of $A$, as shown in the figure. A flat surface of $B$ also lies on the plane of the table. The center of mass of $B$ has fixed angular speed $\\omega$ about the vertical axis passing through the center of $A$. The angular momentum of $B$ is $n M \\omega R^{2}$ with respect to the center of $A$. Which of the following is the value of $n$ ?\n\n![fig](/question-assets/jee-advanced-pyq/img_5d131c22bf89e21f70f77a36.png)",
       "questionType": "single_correct",
       "options": [
         "2",
@@ -81074,7 +81074,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "A double slit setup is shown in the figure. One of the slits is in medium 2 of refractive index $n_{2}$. The other slit is at the interface of this medium with another medium 1 of refractive index $n_{1}\\left(\\neq n_{2}\\right)$. The line joining the slits is perpendicular to the interface and the distance between the slits is $d$. The slit widths are much smaller than $d$. A monochromatic parallel beam of light is incident on the slits from medium 1. A detector is placed in medium 2 at a large distance from the slits, and at an angle $\\theta$ from the line joining them, so that $\\theta$ equals the angle of refraction of the beam. Consider two approximately parallel rays from the slits received by the detector.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7ga51jp/58c339be-316e-4521-99e2-93bae6e4d7fe/53888450-286f-11ed-960a-ef6c69c8b437/file-1l7ga51jq.png)\n\nWhich of the following statement(s) is(are) correct?",
+      "questionText": "A double slit setup is shown in the figure. One of the slits is in medium 2 of refractive index $n_{2}$. The other slit is at the interface of this medium with another medium 1 of refractive index $n_{1}\\left(\\neq n_{2}\\right)$. The line joining the slits is perpendicular to the interface and the distance between the slits is $d$. The slit widths are much smaller than $d$. A monochromatic parallel beam of light is incident on the slits from medium 1. A detector is placed in medium 2 at a large distance from the slits, and at an angle $\\theta$ from the line joining them, so that $\\theta$ equals the angle of refraction of the beam. Consider two approximately parallel rays from the slits received by the detector.\n\n![fig](/question-assets/jee-advanced-pyq/img_0ec3357bacd050d9fbc32d21.png)\n\nWhich of the following statement(s) is(are) correct?",
       "questionType": "multi_correct",
       "options": [
         "The phase difference between the two rays is independent of $d$.",
@@ -81180,7 +81180,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "Consider the strong electrolytes $Z_{m} X_{n}, U_{m} Y_{p}$ and $V_{m} X_{n}$. Limiting molar conductivity ( $\\Lambda^{0}$ ) of $\\mathrm{U}_{\\mathrm{m}} \\mathrm{Y}_{\\mathrm{p}}$ and $\\mathrm{V}_{\\mathrm{m}} \\mathrm{X}_{\\mathrm{n}}$ are 250 and $440 \\mathrm{~S} \\mathrm{~cm}^{2} \\mathrm{~mol}^{-1}$, respectively. The value of $(\\mathrm{m}+\\mathrm{n}+\\mathrm{p})$ is\n\nGiven:\n\nIon | $\\mathrm{Z}^{\\mathrm{n}+}$ | $\\mathrm{U}^{\\mathrm{p}+}$ | $\\mathrm{V}^{\\mathrm{n}+}$ | $\\mathrm{X}^{\\mathrm{m}-}$ | $\\mathrm{Y}^{\\mathrm{m}-}$\n$\\lambda^{0}\\left(\\mathrm{~S} \\mathrm{~cm}^{2} \\mathrm{~mol}^{-1}\\right)$ | $50.0$ | $25.0$ | $100.0$ | $80.0$ | $100.0$\n\n$\\lambda^{0}$ is the limiting molar conductivity of ions\n\nThe plot of molar conductivity ( $\\Lambda$ ) of $\\mathrm{Z}_{\\mathrm{m}} \\mathrm{X}_{\\mathrm{n}} v s\\, \\mathrm{c}^{1 / 2}$ is given below.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7hlkiy5/19a6e5a3-bdab-48b6-84a3-de905474d908/cf2eb9d0-2928-11ed-8874-8be750058da4/file-1l7hlkiy6.png)",
+      "questionText": "Consider the strong electrolytes $Z_{m} X_{n}, U_{m} Y_{p}$ and $V_{m} X_{n}$. Limiting molar conductivity ( $\\Lambda^{0}$ ) of $\\mathrm{U}_{\\mathrm{m}} \\mathrm{Y}_{\\mathrm{p}}$ and $\\mathrm{V}_{\\mathrm{m}} \\mathrm{X}_{\\mathrm{n}}$ are 250 and $440 \\mathrm{~S} \\mathrm{~cm}^{2} \\mathrm{~mol}^{-1}$, respectively. The value of $(\\mathrm{m}+\\mathrm{n}+\\mathrm{p})$ is\n\nGiven:\n\nIon | $\\mathrm{Z}^{\\mathrm{n}+}$ | $\\mathrm{U}^{\\mathrm{p}+}$ | $\\mathrm{V}^{\\mathrm{n}+}$ | $\\mathrm{X}^{\\mathrm{m}-}$ | $\\mathrm{Y}^{\\mathrm{m}-}$\n$\\lambda^{0}\\left(\\mathrm{~S} \\mathrm{~cm}^{2} \\mathrm{~mol}^{-1}\\right)$ | $50.0$ | $25.0$ | $100.0$ | $80.0$ | $100.0$\n\n$\\lambda^{0}$ is the limiting molar conductivity of ions\n\nThe plot of molar conductivity ( $\\Lambda$ ) of $\\mathrm{Z}_{\\mathrm{m}} \\mathrm{X}_{\\mathrm{n}} v s\\, \\mathrm{c}^{1 / 2}$ is given below.\n\n![fig](/question-assets/jee-advanced-pyq/img_947a0736171ce4ee297f79f1.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -81204,7 +81204,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "The number of isomeric tetraenes (NOT containing $s p$-hybridized carbon atoms) that can be formed from the following reaction sequence is ___________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7hlpuqk/21008209-6506-460d-a62f-48370671f2ed/6355d1c0-2929-11ed-8874-8be750058da4/file-1l7hlpuql.png)",
+      "questionText": "The number of isomeric tetraenes (NOT containing $s p$-hybridized carbon atoms) that can be formed from the following reaction sequence is ___________.\n\n![fig](/question-assets/jee-advanced-pyq/img_d8bc527bd711566067a70043.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -81228,7 +81228,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "The number of $-\\mathrm{CH}_{2}-$ (methylene) groups in the product formed from the following reaction sequence is _________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7hlrkew/efc27826-d265-4a97-9a60-c18c07776112/92fa7980-2929-11ed-8874-8be750058da4/file-1l7hlrkex.png)",
+      "questionText": "The number of $-\\mathrm{CH}_{2}-$ (methylene) groups in the product formed from the following reaction sequence is _________.\n\n![fig](/question-assets/jee-advanced-pyq/img_feaa4c0c92238c022303f64b.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -81252,7 +81252,7 @@
       "examType": "JEE Advanced",
       "year": 2022,
       "shiftOrSet": "JEE Advanced 2022 Paper 2 Online",
-      "questionText": "The total number of chiral molecules formed from one molecule of $\\mathbf{P}$ on complete ozonolysis $\\left(\\mathrm{O}_{3}, \\mathrm{Zn} / \\mathrm{H}_{2} \\mathrm{O}\\right)$ is _________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l7hlt3mq/432dbd7e-a17f-4654-906c-159063117eb5/bda1f820-2929-11ed-8874-8be750058da4/file-1l7hlt3mr.png)",
+      "questionText": "The total number of chiral molecules formed from one molecule of $\\mathbf{P}$ on complete ozonolysis $\\left(\\mathrm{O}_{3}, \\mathrm{Zn} / \\mathrm{H}_{2} \\mathrm{O}\\right)$ is _________.\n\n![fig](/question-assets/jee-advanced-pyq/img_9bd1e397dfd2f0e76c1fa679.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
