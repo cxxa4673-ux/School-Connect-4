@@ -40734,7 +40734,7 @@
         "total impedance of the circuit increases."
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l31jtksa/3f63de99-dc1b-4a61-ac7a-b0f9ec689f94/90b82da0-d124-11ec-b5bf-9d106fd05fc4/file-1l31jtksb.png)\n\nImpedance of the circuit,\n\n$$Z = \\sqrt {{{({X_C})}^2} + {{(R)}^2}} = \\sqrt {{{\\left( {{1 \\over {\\omega C}}} \\right)}^2} + {R^2}} $$\n\nAs $$\\omega$$ increases, Z decreases.\n\nCurrent in the circuit, $$I = {{{V_0}} \\over Z}$$\n\nWhen $$\\omega$$ is increased, the impedance of the circuit decreases and the current through the bulb increases. Therefore the bulb glows brighter.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_0d5c688c2079e24d5d1b3361.png)\n\nImpedance of the circuit,\n\n$$Z = \\sqrt {{{({X_C})}^2} + {{(R)}^2}} = \\sqrt {{{\\left( {{1 \\over {\\omega C}}} \\right)}^2} + {R^2}} $$\n\nAs $$\\omega$$ increases, Z decreases.\n\nCurrent in the circuit, $$I = {{{V_0}} \\over Z}$$\n\nWhen $$\\omega$$ is increased, the impedance of the circuit decreases and the current through the bulb increases. Therefore the bulb glows brighter.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -40806,10 +40806,10 @@
       "questionText": "To verify Ohm's law, a student is provided with a test resitor R$_{T}$, a high resistance R$_{1}$, a small resistance R$_{2}$, two identical galvanometers G$_{1}$ and G$_{2}$, and a variable voltage source V. The correct circuit to carry out the experiment is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31snx1d/96b57a4a-9da7-4916-b2d1-4f4ca3cd3793/257dd710-d147-11ec-8987-f18bea11de09/file-1l31snx1e.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31spe24/41df48fd-f543-48df-8ac4-85f75a435537/4e72eac0-d147-11ec-a5f4-6d60b89817cd/file-1l31spe25.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31sqcak/cad00ea8-7da3-48aa-a064-813811412a11/68e4efc0-d147-11ec-a5f4-6d60b89817cd/file-1l31sqcal.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l31sr4y2/6b9f7e5d-8e88-4ef1-b5d3-b0308e358551/7f0722a0-d147-11ec-a5f4-6d60b89817cd/file-1l31sr4y3.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_4984614d248c11fdc0561ef7.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_e3096c2f1d3a109d4eabcd03.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a336ffed0af16c07d2627850.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_78b8eacc4bb5072ef2ca3fd7.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "To verify Ohm's law, we need to measure the voltage across the test resistance R$_{T}$ and current passing through it. The voltage can be measured by connecting a high resistance R$_{1}$ in series with galvanometer. This combination becomes a voltmeter and should be connected in parallel to R$_{T}$. The current can be measured by connecting a low resistance R$_{2}$ (shunt) in parallel with galvanometer. This combination becomes an ammeter and should be connected in series to measure the current through R$_{T}$.",
@@ -40830,7 +40830,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "Consider a thin square sheet of side L and thickness, made of a material of resistivity $$\\rho$$. The resistance between two opposite faces, shown by the shaded areas in the figure is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31k3zsz/96474565-8727-4227-818b-eddad4f6c2d0/b269b530-d125-11ec-b5bf-9d106fd05fc4/file-1l31k3zt0.png)",
+      "questionText": "Consider a thin square sheet of side L and thickness, made of a material of resistivity $$\\rho$$. The resistance between two opposite faces, shown by the shaded areas in the figure is\n\n![fig](/question-assets/jee-advanced-pyq/img_33b0381a26fa12b43de89404.png)",
       "questionType": "single_correct",
       "options": [
         "directly proportional to L.",
@@ -40912,7 +40912,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "A ray OP of monochromatic light is incident on the face AB of prism ABCD near vertex B at an incident angle of 60$$^\\circ$$ (see figure). If the refractive index of the material of the prism is $$\\sqrt3$$, which of the following is(are) correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31thlbm/a1264bbf-291a-4938-9964-2747d7eb3921/5eb72a10-d14a-11ec-ad1a-21b8495a9a33/file-1l31thlbn.png)",
+      "questionText": "A ray OP of monochromatic light is incident on the face AB of prism ABCD near vertex B at an incident angle of 60$$^\\circ$$ (see figure). If the refractive index of the material of the prism is $$\\sqrt3$$, which of the following is(are) correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_89e20aee14b1c6f92719fde5.png)",
       "questionType": "multi_correct",
       "options": [
         "The ray gets totally internally reflected at face CD.",
@@ -40921,7 +40921,7 @@
         "The angle between the incident ray and the emergent ray is 120$$^\\circ$$."
       ],
       "correctOptionIndex": 0,
-      "explanation": "Consider the refraction at the face AB. Snell's law,\n\n$$\\sin i/\\sin r = \\sin 60^\\circ /\\sin r = \\sqrt 3 $$,\n\ngives $$r = 30^\\circ $$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31tk4eq/9b363dfd-5691-4ff1-9eed-3cf51886502e/a5140320-d14a-11ec-ad1a-21b8495a9a33/file-1l31tk4er.png)\n\nThe geometry in BCQP gives\n\n$$\\angle BPQ = 30^\\circ + 90^\\circ = 120^\\circ $$\n\n$$\\angle CQP = 360^\\circ - (135^\\circ + 60^\\circ + 120^\\circ ) = 45^\\circ $$.\n\nThus, the angle of incidence at Q is $${i_1} = 45^\\circ $$. The critical angle for prism to air refraction is given by $$\\sin {i_c} = 1/\\sqrt 3 $$. Since $$\\sin {i_1} = 1/\\sqrt 2 > 1\\sqrt 3 $$, we get $${i_1} > {i_c}$$ i.e., the angle of incidence is greater than the critical angle. Thus, the ray undergoes total internal reflection at Q. The laws of reflection gives $${r_1} = {i_1} = 45^\\circ $$. In triangle QRD, $$\\angle QRD = 60^\\circ $$ and hence the angle of incidence at R is $${i_2} = 30^\\circ $$.\n\nApplying Snell's law at face AD, we get\n\n$$\\sqrt 3 \\times \\sin 30^\\circ = 1 \\times \\sin e$$\n\nor, $$\\sqrt 3 \\times {1 \\over 2} = \\sin e$$\n\n$$\\sin e = {{\\sqrt 3 } \\over 2}$$\n\nor, $$e = {\\sin ^{ - 1}}\\left( {{{\\sqrt 3 } \\over 2}} \\right) = 60^\\circ $$\n\nFrom figure,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31tmihm/40c9ee28-6695-4fee-8333-42f7faadfdd7/e792b7a0-d14a-11ec-a5f4-6d60b89817cd/file-1l31tmihn.png)\n\nThe angle between the incident ray and the emergent ray is 90$$^\\circ$$.\n\nHence, option (c) is correct and option (d) is incorrect.\n\nNote : Angle between incident and emergent rays is the same as the angle between the two faces = 90$$^\\circ$$.",
+      "explanation": "Consider the refraction at the face AB. Snell's law,\n\n$$\\sin i/\\sin r = \\sin 60^\\circ /\\sin r = \\sqrt 3 $$,\n\ngives $$r = 30^\\circ $$.\n\n![fig](/question-assets/jee-advanced-pyq/img_5ee7fa86d65b8101fb358c57.png)\n\nThe geometry in BCQP gives\n\n$$\\angle BPQ = 30^\\circ + 90^\\circ = 120^\\circ $$\n\n$$\\angle CQP = 360^\\circ - (135^\\circ + 60^\\circ + 120^\\circ ) = 45^\\circ $$.\n\nThus, the angle of incidence at Q is $${i_1} = 45^\\circ $$. The critical angle for prism to air refraction is given by $$\\sin {i_c} = 1/\\sqrt 3 $$. Since $$\\sin {i_1} = 1/\\sqrt 2 > 1\\sqrt 3 $$, we get $${i_1} > {i_c}$$ i.e., the angle of incidence is greater than the critical angle. Thus, the ray undergoes total internal reflection at Q. The laws of reflection gives $${r_1} = {i_1} = 45^\\circ $$. In triangle QRD, $$\\angle QRD = 60^\\circ $$ and hence the angle of incidence at R is $${i_2} = 30^\\circ $$.\n\nApplying Snell's law at face AD, we get\n\n$$\\sqrt 3 \\times \\sin 30^\\circ = 1 \\times \\sin e$$\n\nor, $$\\sqrt 3 \\times {1 \\over 2} = \\sin e$$\n\n$$\\sin e = {{\\sqrt 3 } \\over 2}$$\n\nor, $$e = {\\sin ^{ - 1}}\\left( {{{\\sqrt 3 } \\over 2}} \\right) = 60^\\circ $$\n\nFrom figure,\n\n![fig](/question-assets/jee-advanced-pyq/img_ffd36d9dfb94167052fda462.png)\n\nThe angle between the incident ray and the emergent ray is 90$$^\\circ$$.\n\nHence, option (c) is correct and option (d) is incorrect.\n\nNote : Angle between incident and emergent rays is the same as the angle between the two faces = 90$$^\\circ$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40968,7 +40968,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "A thin uniform annular disc (see figure) of mass M has outer radius 4R and inner radius 3R. The work required to take a unit mass from point P on its axis to infinity is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31jmeye/27fdfb46-7b32-44e8-902f-879d5befb0ba/c98d3d60-d123-11ec-9aee-03aecae32ba6/file-1l31jmeyf.png)",
+      "questionText": "A thin uniform annular disc (see figure) of mass M has outer radius 4R and inner radius 3R. The work required to take a unit mass from point P on its axis to infinity is\n\n![fig](/question-assets/jee-advanced-pyq/img_6fdc2a7b52b0690873a204bd.png)",
       "questionType": "single_correct",
       "options": [
         "$${{2GM} \\over {7R}}(4\\sqrt 2 - 5)$$",
@@ -40977,7 +40977,7 @@
         "$${{2GM} \\over {5R}}(\\sqrt 2 - 1)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We need to find gravitational potential energy of a unit mass placed at the point P.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31joqgd/480f9305-5b33-42d9-85e1-292436ec3e7b/0a0db0e0-d124-11ec-b5bf-9d106fd05fc4/file-1l31joqge.png)\n\nThe surface mass density of the annular disc is\n\n$$\\sigma = M/(16\\pi {R^2} - 9\\pi {R^2}) = M/(7\\pi {R^2})$$.\n\nConsider a small ring of radius r and thickness dr. The mass of the ring is dm = 2$$\\pi$$r$$\\sigma $$dr. As distance of any point of the ring from P is same, the potential at P due to the ring is\n\n$${V_P} = - {{G(2\\pi r\\sigma dr)} \\over {\\sqrt {16{R^2} + {r^2}} }}$$\n\nIntegrate from r = 3R to r = 4R to get the potential energy of the unit mass placed at P\n\n$${V_P} = \\int\\limits_{3R}^{4R} { - {{GdM} \\over {\\sqrt {{{(4R)}^2} + {{(r)}^2}} }} = - {{GM2\\pi } \\over {7\\pi {R^2}}}\\int\\limits_{3R}^{4R} {{{rdr} \\over {\\sqrt {16{R^2} + {r^2}} }}} } $$\n\nSolving, we get\n\n$${V_P} = - {{GM2\\pi } \\over {7\\pi {R^2}}}\\left[ {\\sqrt {16{R^2} + {r^2}} } \\right]_{3R}^{4R} = - {{2GM} \\over {7R}}\\left( {4\\sqrt 2 - 5} \\right)$$\n\nWork done in moving a unit mass from P to $$\\infty$$ = V$$\\infty$$ $$-$$V$_{P}$\n\n$$ = 0 - \\left( {{{ - 2GM} \\over {7R}}\\left( {4\\sqrt 2 - 5} \\right)} \\right) = {{2GM} \\over {7R}}\\left( {4\\sqrt 2 - 5} \\right)$$",
+      "explanation": "We need to find gravitational potential energy of a unit mass placed at the point P.\n\n![fig](/question-assets/jee-advanced-pyq/img_8dbd7a6b6fe6521d71605a96.png)\n\nThe surface mass density of the annular disc is\n\n$$\\sigma = M/(16\\pi {R^2} - 9\\pi {R^2}) = M/(7\\pi {R^2})$$.\n\nConsider a small ring of radius r and thickness dr. The mass of the ring is dm = 2$$\\pi$$r$$\\sigma $$dr. As distance of any point of the ring from P is same, the potential at P due to the ring is\n\n$${V_P} = - {{G(2\\pi r\\sigma dr)} \\over {\\sqrt {16{R^2} + {r^2}} }}$$\n\nIntegrate from r = 3R to r = 4R to get the potential energy of the unit mass placed at P\n\n$${V_P} = \\int\\limits_{3R}^{4R} { - {{GdM} \\over {\\sqrt {{{(4R)}^2} + {{(r)}^2}} }} = - {{GM2\\pi } \\over {7\\pi {R^2}}}\\int\\limits_{3R}^{4R} {{{rdr} \\over {\\sqrt {16{R^2} + {r^2}} }}} } $$\n\nSolving, we get\n\n$${V_P} = - {{GM2\\pi } \\over {7\\pi {R^2}}}\\left[ {\\sqrt {16{R^2} + {r^2}} } \\right]_{3R}^{4R} = - {{2GM} \\over {7R}}\\left( {4\\sqrt 2 - 5} \\right)$$\n\nWork done in moving a unit mass from P to $$\\infty$$ = V$$\\infty$$ $$-$$V$_{P}$\n\n$$ = 0 - \\left( {{{ - 2GM} \\over {7R}}\\left( {4\\sqrt 2 - 5} \\right)} \\right) = {{2GM} \\over {7R}}\\left( {4\\sqrt 2 - 5} \\right)$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40999,7 +40999,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Let stars A and B are rotating about their centre of mass with angular velocity $$\\omega$$.\n\nLet distance of stars A and B from the centre of mass be r$_{A}$ and r$_{B}$ respectively as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l3080ixp/700faf10-5acb-4873-bce1-3c303d38447e/9bc168d0-d069-11ec-bfa4-213dbe55022f/file-1l3080ixq.png)\n\nTotal angular momentum of the binary stars about the centre of mass is\n\n$$L = {M_A}r_A^2\\omega + {M_B}r_B^2\\omega $$\n\nAngular momentum of the star B about centre of mass is\n\n$${L_B} = {M_B}r_B^2\\omega $$\n\n$$\\therefore$$ $${L \\over {{L_B}}} = {{({M_A}r_A^2 + {M_B}r_B^2)\\omega } \\over {{M_B}r_B^2\\omega }} = \\left( {{{{M_A}} \\over {{M_B}}}} \\right){\\left( {{{{r_A}} \\over {{r_B}}}} \\right)^2} + 1$$\n\nSince $${M_A}{r_A} = {M_B}{r_B}$$\n\nor, $${{{r_A}} \\over {{r_B}}} = {{{M_B}} \\over {{M_A}}}$$\n\n$$\\therefore$$ $${L \\over {{L_B}}} = {{{M_B}} \\over {{M_A}}} + 1 = {{11{M_S}} \\over {2.2{M_S}}} + 1 = {{11 + 2.2} \\over {2.2}} = 6$$",
+      "explanation": "Let stars A and B are rotating about their centre of mass with angular velocity $$\\omega$$.\n\nLet distance of stars A and B from the centre of mass be r$_{A}$ and r$_{B}$ respectively as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_f243c824aa30d7db4f2d456d.png)\n\nTotal angular momentum of the binary stars about the centre of mass is\n\n$$L = {M_A}r_A^2\\omega + {M_B}r_B^2\\omega $$\n\nAngular momentum of the star B about centre of mass is\n\n$${L_B} = {M_B}r_B^2\\omega $$\n\n$$\\therefore$$ $${L \\over {{L_B}}} = {{({M_A}r_A^2 + {M_B}r_B^2)\\omega } \\over {{M_B}r_B^2\\omega }} = \\left( {{{{M_A}} \\over {{M_B}}}} \\right){\\left( {{{{r_A}} \\over {{r_B}}}} \\right)^2} + 1$$\n\nSince $${M_A}{r_A} = {M_B}{r_B}$$\n\nor, $${{{r_A}} \\over {{r_B}}} = {{{M_B}} \\over {{M_A}}}$$\n\n$$\\therefore$$ $${L \\over {{L_B}}} = {{{M_B}} \\over {{M_A}}} + 1 = {{11{M_S}} \\over {2.2{M_S}}} + 1 = {{11 + 2.2} \\over {2.2}} = 6$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41043,7 +41043,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "One mole of an ideal gas in initial state A undergoes a cyclic process ABCA, as shown in the figure. Its pressure at A is P$_{0}$. Choose the correct option(s) from the following:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31jr735/386a1b75-0e05-42d5-a07d-f2e4c1e7f2ab/4e850110-d124-11ec-b5bf-9d106fd05fc4/file-1l31jr736.png)",
+      "questionText": "One mole of an ideal gas in initial state A undergoes a cyclic process ABCA, as shown in the figure. Its pressure at A is P$_{0}$. Choose the correct option(s) from the following:\n\n![fig](/question-assets/jee-advanced-pyq/img_e1e5027234f12314a7003e5b.png)",
       "questionType": "multi_correct",
       "options": [
         "Internal energies at A and B are the same.",
@@ -41158,7 +41158,7 @@
         "Total kinetic energy of the system is 4 J"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l307tx1z/c8712c6a-fe41-492a-8f13-7f85b6d645da/e3ff7a70-d068-11ec-94f4-f735b683eca5/file-1l307tx20.png)\n\nHere, m$_{1}$ = 1 kg, m$_{2}$ = 5 kg\n\nu$_{1}$ = u, u$_{2}$ = 0\n\nv$_{1}$ = $$-$$2 m s$$-$$1, v$_{2}$ = v\n\nBy the law of conservation of linear momentum, we get\n\n$${m_1}{u_1} + {m_2}{u_2} = {m_1}{u_1} + {m_2}{u_2}$$\n\n$$1 \\times u + 5 \\times 0 = 1 \\times ( - 2) + 5 \\times v$$\n\n$$u = 5v - 2$$ ...... (i)\n\nBy the definition of coefficient of restitution,\n\n$$e = {{{v_2} - {v_1}} \\over {{u_1} - {u_2}}}$$\n\nFor a perfectly elastic collision, e = 1\n\n$$\\therefore$$ $$1 = {{v + 2} \\over u}$$ or $$u = v + 2$$ ..... (ii)\n\nSolving equations (i) and (ii), we get\n\nu = 3 m s$$-$$1, v = 1 m s$$-$$1\n\nBefore collision,\n\nTotal momentum of the system = 1 $$\\times$$ 3 + 5 $$\\times$$ 0 = 3 kg m s$$-$$1\n\nAfter collision,\n\nTotal momentum of the system = 1 $$\\times$$ ($$-$$2) + 5 $$\\times$$ (1) = 3 kg m s$$-$$1\n\nHence, option (a) is correct.\n\nMomentum of 5 kg mass after collision = 5 $$\\times$$ 1 = 5 kg m s$$-$$1.\n\nHence, option (b) is incorrect.\n\nVelocity of centre mass is $${v_{cm}} = {{1 \\times 3 + 5 \\times 0} \\over {1 + 5}} = {1 \\over 2}$$ m s $$-$$1\n\nKinetic energy of the centre of mass\n\n$$ = {1 \\over 2}{m_{system}}v_{CM}^2 = {1 \\over 2} \\times 6 \\times {\\left( {{1 \\over 2}} \\right)^2} = 0.75$$ J\n\nHence, option (c) is correct.\n\nBefore collision,\n\nTotal kinetic energy of the system\n\n$$ = {1 \\over 2} \\times 1 \\times {3^2} + {1 \\over 2} \\times 5 \\times {0^2} = 4.5$$ J\n\nAfter collision,\n\nTotal kinetic energy of the system\n\n$$ = {1 \\over 2} \\times 1 \\times {( - 2)^2} + {1 \\over 2} \\times 5 \\times {(1)^2} = 4.5$$ J\n\nHence, option (d) is incorrect.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_9c7c723315dcd7e1a51b38c3.png)\n\nHere, m$_{1}$ = 1 kg, m$_{2}$ = 5 kg\n\nu$_{1}$ = u, u$_{2}$ = 0\n\nv$_{1}$ = $$-$$2 m s$$-$$1, v$_{2}$ = v\n\nBy the law of conservation of linear momentum, we get\n\n$${m_1}{u_1} + {m_2}{u_2} = {m_1}{u_1} + {m_2}{u_2}$$\n\n$$1 \\times u + 5 \\times 0 = 1 \\times ( - 2) + 5 \\times v$$\n\n$$u = 5v - 2$$ ...... (i)\n\nBy the definition of coefficient of restitution,\n\n$$e = {{{v_2} - {v_1}} \\over {{u_1} - {u_2}}}$$\n\nFor a perfectly elastic collision, e = 1\n\n$$\\therefore$$ $$1 = {{v + 2} \\over u}$$ or $$u = v + 2$$ ..... (ii)\n\nSolving equations (i) and (ii), we get\n\nu = 3 m s$$-$$1, v = 1 m s$$-$$1\n\nBefore collision,\n\nTotal momentum of the system = 1 $$\\times$$ 3 + 5 $$\\times$$ 0 = 3 kg m s$$-$$1\n\nAfter collision,\n\nTotal momentum of the system = 1 $$\\times$$ ($$-$$2) + 5 $$\\times$$ (1) = 3 kg m s$$-$$1\n\nHence, option (a) is correct.\n\nMomentum of 5 kg mass after collision = 5 $$\\times$$ 1 = 5 kg m s$$-$$1.\n\nHence, option (b) is incorrect.\n\nVelocity of centre mass is $${v_{cm}} = {{1 \\times 3 + 5 \\times 0} \\over {1 + 5}} = {1 \\over 2}$$ m s $$-$$1\n\nKinetic energy of the centre of mass\n\n$$ = {1 \\over 2}{m_{system}}v_{CM}^2 = {1 \\over 2} \\times 6 \\times {\\left( {{1 \\over 2}} \\right)^2} = 0.75$$ J\n\nHence, option (c) is correct.\n\nBefore collision,\n\nTotal kinetic energy of the system\n\n$$ = {1 \\over 2} \\times 1 \\times {3^2} + {1 \\over 2} \\times 5 \\times {0^2} = 4.5$$ J\n\nAfter collision,\n\nTotal kinetic energy of the system\n\n$$ = {1 \\over 2} \\times 1 \\times {( - 2)^2} + {1 \\over 2} \\times 5 \\times {(1)^2} = 4.5$$ J\n\nHence, option (d) is incorrect.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41180,16 +41180,16 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "A block of mass m is on an inclined plane of angle θ. The coefficient of\nfriction between the block and the plane is μ and tan θ > μ. The block is held\nstationary by applying a force P parallel to the plane. The direction of force\npointing up the plane is taken to be positive. As P is varied from P$_{1}$ =\nmg(sinθ − μ cosθ) to P$_{2}$ = mg(sinθ + μ cosθ), the frictional force f versus P\ngraph will look like\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2y4pny3/6c18989d-795f-4d99-95d9-f36858e0868a/2109eda0-cf43-11ec-96c2-cfdd3edc6cd1/file-1l2y4pny4.png)",
+      "questionText": "A block of mass m is on an inclined plane of angle θ. The coefficient of\nfriction between the block and the plane is μ and tan θ > μ. The block is held\nstationary by applying a force P parallel to the plane. The direction of force\npointing up the plane is taken to be positive. As P is varied from P$_{1}$ =\nmg(sinθ − μ cosθ) to P$_{2}$ = mg(sinθ + μ cosθ), the frictional force f versus P\ngraph will look like\n\n![fig](/question-assets/jee-advanced-pyq/img_e44eece3504cc17fd6d27537.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2y4rnc2/c62c737d-b1b5-47bd-94ba-c5911b16e375/582f5c20-cf43-11ec-96c2-cfdd3edc6cd1/file-1l2y4rnc3.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2y4st9k/3292b7d1-6d2d-4dde-8952-022d7afac163/78937190-cf43-11ec-96c2-cfdd3edc6cd1/file-1l2y4st9l.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2y4trug/48172183-7fa2-4f0f-93f1-b19214ea0f7a/9349ab80-cf43-11ec-96c2-cfdd3edc6cd1/file-1l2y4truh.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2y4uby8/8875e6d7-21a2-4b3e-aab8-169d37c5fed6/a2d1a710-cf43-11ec-96c2-cfdd3edc6cd1/file-1l2y4uby9.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_2614a3af8d526c67805f4217.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_0a9d2fa9fae7d436403108ff.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_13c32e090161bb34b648c41d.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_8907d697d2c1a19907fe33a2.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The forces acting on the block are its weight mg, normal reaction N, applied force P and frictional force f.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l308alj0/c2fb2fa4-e2c0-4c20-b363-5b1598563c8a/b3d95bc0-d06a-11ec-bfa4-213dbe55022f/file-1l308alj1.png)\n\nResolve mg along and normal to the inclined plane and apply Newton's second law to get\n\n$$0 = P + f - mg\\sin \\theta $$,\n\nwhich gives\n\n$$f = - P + mg\\sin \\theta $$. ...... (1)\n\nThis is a straight line with slope $$-$$1. Substitute the values of P$_{1}$ and P$_{2}$ in equation (1) to get the frictional force at those points i.e.,\n\n$${f_1} = \\mu mg\\cos \\theta $$ and $${f_2} = - \\mu mg\\cos \\theta $$.",
+      "explanation": "The forces acting on the block are its weight mg, normal reaction N, applied force P and frictional force f.\n\n![fig](/question-assets/jee-advanced-pyq/img_f705d93e2279aa6c16924817.png)\n\nResolve mg along and normal to the inclined plane and apply Newton's second law to get\n\n$$0 = P + f - mg\\sin \\theta $$,\n\nwhich gives\n\n$$f = - P + mg\\sin \\theta $$. ...... (1)\n\nThis is a straight line with slope $$-$$1. Substitute the values of P$_{1}$ and P$_{2}$ in equation (1) to get the frictional force at those points i.e.,\n\n$${f_1} = \\mu mg\\cos \\theta $$ and $${f_2} = - \\mu mg\\cos \\theta $$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41207,7 +41207,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "A thin flexible wire of length L is connected to two adjacent fixed points and carries a current I in the clockwise direction, as shown in the figure. When the system is put in a uniform magnetic field of strength B going into the plane of the paper, the wire takes the shape of a circle. The tension in the wire is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31sv5ax/5a9d6177-5ecb-4d84-b1bc-2de47e09e7b9/ee8a5890-d147-11ec-a5f4-6d60b89817cd/file-1l31sv5ay.png)",
+      "questionText": "A thin flexible wire of length L is connected to two adjacent fixed points and carries a current I in the clockwise direction, as shown in the figure. When the system is put in a uniform magnetic field of strength B going into the plane of the paper, the wire takes the shape of a circle. The tension in the wire is\n\n![fig](/question-assets/jee-advanced-pyq/img_1b2554c7f850fac2b16b5697.png)",
       "questionType": "single_correct",
       "options": [
         "IBL",
@@ -41216,7 +41216,7 @@
         "$${{IBL} \\over {4\\pi }}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l31t210e/305f6765-9ca5-4192-8217-8a8356dd7ae0/ade3a2f0-d148-11ec-a5f4-6d60b89817cd/file-1l31t210f.png)\n\nConsider an small element AB of length dl of the circle of radius R subtending an angle $$\\theta$$ at the centre O.\n\nIf T is the tension in the wire, then force towards the centre will be equal to $$2T\\sin \\left( {{\\theta \\over 2}} \\right)$$ which is balanced by outward magnetic force on the current carrying element $$( = IdlB)$$\n\n$$2T\\sin \\left( {{\\theta \\over 2}} \\right) = IdlB$$\n\nFor small angle $$\\theta$$, $$\\sin {\\theta \\over 2} \\approx {\\theta \\over 2}$$\n\nor, $$T = {{IBdl} \\over \\theta } = IBR$$ ($$\\because$$ $$\\theta = {{dl} \\over R}$$)\n\n$$ = {{IBL} \\over {2\\pi }}$$ ($$\\because$$ $$R = {L \\over {2\\pi }}$$)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_eb051f7827c5cfddb7824386.png)\n\nConsider an small element AB of length dl of the circle of radius R subtending an angle $$\\theta$$ at the centre O.\n\nIf T is the tension in the wire, then force towards the centre will be equal to $$2T\\sin \\left( {{\\theta \\over 2}} \\right)$$ which is balanced by outward magnetic force on the current carrying element $$( = IdlB)$$\n\n$$2T\\sin \\left( {{\\theta \\over 2}} \\right) = IdlB$$\n\nFor small angle $$\\theta$$, $$\\sin {\\theta \\over 2} \\approx {\\theta \\over 2}$$\n\nor, $$T = {{IBdl} \\over \\theta } = IBR$$ ($$\\because$$ $$\\theta = {{dl} \\over R}$$)\n\n$$ = {{IBL} \\over {2\\pi }}$$ ($$\\because$$ $$R = {L \\over {2\\pi }}$$)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41288,7 +41288,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "When a particle of mass m moves on the x-axis in a potential of the form V(x) = kx$^{2}$, it performs simple harmonic motion. The corresponding time period is proportional to $$\\sqrt {{m \\over k}} $$, as can be seen easily using dimensional analysis. However, the motion of a particle can be periodic even when its potential energy increases on both sides of x = 0 in a way different from kx$^{2}$ and its total energy is such that the particle does not escape to infinity. Consider a particle of mass m moving on the x-axis. Its potential energy is V(x) = $$\\alpha$$x$^{4}$ ($$\\alpha$$ > 0) for | x | near the origin and becomes a constant equal to V$_{0}$ for (see figure).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31km1oy/9062ceb7-1d06-4ac8-a560-9d5ec8300523/a86fc630-d127-11ec-b5bf-9d106fd05fc4/file-1l31km1oz.png)\n\nIf the total energy of the particle is E, it will perform periodic motion only if",
+      "questionText": "When a particle of mass m moves on the x-axis in a potential of the form V(x) = kx$^{2}$, it performs simple harmonic motion. The corresponding time period is proportional to $$\\sqrt {{m \\over k}} $$, as can be seen easily using dimensional analysis. However, the motion of a particle can be periodic even when its potential energy increases on both sides of x = 0 in a way different from kx$^{2}$ and its total energy is such that the particle does not escape to infinity. Consider a particle of mass m moving on the x-axis. Its potential energy is V(x) = $$\\alpha$$x$^{4}$ ($$\\alpha$$ > 0) for | x | near the origin and becomes a constant equal to V$_{0}$ for (see figure).\n\n![fig](/question-assets/jee-advanced-pyq/img_39bba06c8ce5fe9452edbc06.png)\n\nIf the total energy of the particle is E, it will perform periodic motion only if",
       "questionType": "single_correct",
       "options": [
         "E < 0",
@@ -41297,7 +41297,7 @@
         "E > V$_{0}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The kinetic energy of the particle cannot be negative. The total energy E is the sum of the kinetic energy K(x) and potential energy V(x) i.e.,\n\nE = K(x) + V(x). ....... (1)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31krb4q/31a8bfd6-9679-4f0e-9b5b-7af2521de1ad/3ac5eeb0-d128-11ec-b5bf-9d106fd05fc4/file-1l31krb4r.png)\n\nFrom the given figure, V(x) $$\\ge$$ 0 for all x. If E $$\\le$$ 0 for some x then kinetic energy K(x) = E $$-$$ V(x) $$\\le$$ 0 for those x and hence the motion of the particle is not allowed for those x. On the other hand, if E $$\\ge$$ V$_{0}$ then K(x) = E $$-$$ V(x) $$\\ge$$ 0 for all x and particle is allowed to move for all x, including infinity (in this case the particle will escape to infinity). Thus, for the particle to have a periodic motion, V$_{0}$ > E > 0. In this case, particle is allowed at points where\n\nK(x) = E $$-$$ V(x) = E $$-$$ $$\\alpha$$x$^{4}$ $$\\ge$$ 0 i.e.,\n\n| x | $$\\le$$ (E/$$\\alpha$$)$^{\\text{1/4}}$.",
+      "explanation": "The kinetic energy of the particle cannot be negative. The total energy E is the sum of the kinetic energy K(x) and potential energy V(x) i.e.,\n\nE = K(x) + V(x). ....... (1)\n\n![fig](/question-assets/jee-advanced-pyq/img_b92b2f158ae85ce032c972b0.png)\n\nFrom the given figure, V(x) $$\\ge$$ 0 for all x. If E $$\\le$$ 0 for some x then kinetic energy K(x) = E $$-$$ V(x) $$\\le$$ 0 for those x and hence the motion of the particle is not allowed for those x. On the other hand, if E $$\\ge$$ V$_{0}$ then K(x) = E $$-$$ V(x) $$\\ge$$ 0 for all x and particle is allowed to move for all x, including infinity (in this case the particle will escape to infinity). Thus, for the particle to have a periodic motion, V$_{0}$ > E > 0. In this case, particle is allowed at points where\n\nK(x) = E $$-$$ V(x) = E $$-$$ $$\\alpha$$x$^{4}$ $$\\ge$$ 0 i.e.,\n\n| x | $$\\le$$ (E/$$\\alpha$$)$^{\\text{1/4}}$.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -41315,7 +41315,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "When a particle of mass m moves on the x-axis in a potential of the form V(x) = kx$^{2}$, it performs simple harmonic motion. The corresponding time period is proportional to $$\\sqrt {{m \\over k}} $$, as can be seen easily using dimensional analysis. However, the motion of a particle can be periodic even when its potential energy increases on both sides of x = 0 in a way different from kx$^{2}$ and its total energy is such that the particle does not escape to infinity. Consider a particle of mass m moving on the x-axis. Its potential energy is V(x) = $$\\alpha$$x$^{4}$ ($$\\alpha$$ > 0) for | x | near the origin and becomes a constant equal to V$_{0}$ for (see figure).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31km1oy/9062ceb7-1d06-4ac8-a560-9d5ec8300523/a86fc630-d127-11ec-b5bf-9d106fd05fc4/file-1l31km1oz.png)\n\nFor periodic motion of small amplitude A, the time period T of this particle is proportional to",
+      "questionText": "When a particle of mass m moves on the x-axis in a potential of the form V(x) = kx$^{2}$, it performs simple harmonic motion. The corresponding time period is proportional to $$\\sqrt {{m \\over k}} $$, as can be seen easily using dimensional analysis. However, the motion of a particle can be periodic even when its potential energy increases on both sides of x = 0 in a way different from kx$^{2}$ and its total energy is such that the particle does not escape to infinity. Consider a particle of mass m moving on the x-axis. Its potential energy is V(x) = $$\\alpha$$x$^{4}$ ($$\\alpha$$ > 0) for | x | near the origin and becomes a constant equal to V$_{0}$ for (see figure).\n\n![fig](/question-assets/jee-advanced-pyq/img_39bba06c8ce5fe9452edbc06.png)\n\nFor periodic motion of small amplitude A, the time period T of this particle is proportional to",
       "questionType": "single_correct",
       "options": [
         "$$A\\sqrt {m/\\alpha } $$",
@@ -41342,7 +41342,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "When a particle of mass m moves on the x-axis in a potential of the form V(x) = kx$^{2}$, it performs simple harmonic motion. The corresponding time period is proportional to $$\\sqrt {{m \\over k}} $$, as can be seen easily using dimensional analysis. However, the motion of a particle can be periodic even when its potential energy increases on both sides of x = 0 in a way different from kx$^{2}$ and its total energy is such that the particle does not escape to infinity. Consider a particle of mass m moving on the x-axis. Its potential energy is V(x) = $$\\alpha$$x$^{4}$ ($$\\alpha$$ > 0) for | x | near the origin and becomes a constant equal to V$_{0}$ for (see figure).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31km1oy/9062ceb7-1d06-4ac8-a560-9d5ec8300523/a86fc630-d127-11ec-b5bf-9d106fd05fc4/file-1l31km1oz.png)\n\nThe acceleration of this particle for $$|x| > {X_0}$$ is",
+      "questionText": "When a particle of mass m moves on the x-axis in a potential of the form V(x) = kx$^{2}$, it performs simple harmonic motion. The corresponding time period is proportional to $$\\sqrt {{m \\over k}} $$, as can be seen easily using dimensional analysis. However, the motion of a particle can be periodic even when its potential energy increases on both sides of x = 0 in a way different from kx$^{2}$ and its total energy is such that the particle does not escape to infinity. Consider a particle of mass m moving on the x-axis. Its potential energy is V(x) = $$\\alpha$$x$^{4}$ ($$\\alpha$$ > 0) for | x | near the origin and becomes a constant equal to V$_{0}$ for (see figure).\n\n![fig](/question-assets/jee-advanced-pyq/img_39bba06c8ce5fe9452edbc06.png)\n\nThe acceleration of this particle for $$|x| > {X_0}$$ is",
       "questionType": "single_correct",
       "options": [
         "proportional to V$_{0}$.",
@@ -41373,7 +41373,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "When mass m is pulled by a force F, the wire elongation x, length l, cross-sectional area A, and Young's modulus of wire material Y are related by $$Y = {{F/A} \\over {x/l}}$$ i.e.,\n\n$$F = (Y\\,A/l)x$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l307wq8w/a5045773-3019-4f13-b93c-1b949c70efb8/322a9e00-d069-11ec-bfa4-213dbe55022f/file-1l307wq8x.png)\n\nThe restoring force by the wire is equal but opposite to F i.e., F$_{r}$ = $$-$$F. Apply Newton's second law to get\n\n$$m{d^2}x/d{t^2} = - (YA/l)x = - {\\omega ^2}x$$.\n\nThis equation represents SHM with an angular frequency $$\\omega = \\sqrt {YA/(lm)} $$. Substitute the values to get $$Y = {\\omega ^2}lm/A = 4 \\times {10^9}$$ N/m$^{2}$.",
+      "explanation": "When mass m is pulled by a force F, the wire elongation x, length l, cross-sectional area A, and Young's modulus of wire material Y are related by $$Y = {{F/A} \\over {x/l}}$$ i.e.,\n\n$$F = (Y\\,A/l)x$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_3c1c97eff595b73c8d9d9fa3.png)\n\nThe restoring force by the wire is equal but opposite to F i.e., F$_{r}$ = $$-$$F. Apply Newton's second law to get\n\n$$m{d^2}x/d{t^2} = - (YA/l)x = - {\\omega ^2}x$$.\n\nThis equation represents SHM with an angular frequency $$\\omega = \\sqrt {YA/(lm)} $$. Substitute the values to get $$Y = {\\omega ^2}lm/A = 4 \\times {10^9}$$ N/m$^{2}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41428,7 +41428,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Let car B be the observer (moving towards S).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l31k9j59/94772fbc-256c-4f84-98c9-48fc377749b5/4c6654e0-d126-11ec-b5bf-9d106fd05fc4/file-1l31k9j5a.png)\n\nThe frequency observed is\n\n$${f_1} = {f_0}\\left( {{{c + v} \\over c}} \\right)$$\n\nWhen sound gets reflected, the frequency observed by source S is\n\n$${f_2} = {f_1}\\left( {{c \\over {c - v}}} \\right)$$\n\nwhere v is the speed of car and c is the speed of sound. Therefore,\n\n$${f_2} = {f_0}\\left( {{{c + v} \\over {c - v}}} \\right)$$\n\nNow, $$d{f_x} = {f_0}\\left[ {{{(c - v)dv - (c + v)( - dv)} \\over {{{(c - v)}^2}}}} \\right]$$\n\n$$ = {{2{f_0}c\\,dv} \\over {{{(c - v)}^2}}}$$\n\nThat is,\n\n$${{2{f_0}c\\,dv} \\over {{{(c - v)}^2}}} = \\left( {{{1.2} \\over {100}}} \\right){f_0}$$\n\n$$ \\Rightarrow dv = {{1.2} \\over {100}} \\times {{{{(c - v)}^2}} \\over {2c}}$$\n\nSince, v << c, we get c $$-$$ v $$ \\simeq $$ c.\n\nTherefore,\n\n$$dv = {{1.2} \\over {100}} \\times {c \\over 2} = 1.98$$ m/s\n\n$$ = 1.98 \\times {{18} \\over 5}$$ km/h = 7 km/h.",
+      "explanation": "Let car B be the observer (moving towards S).\n\n![fig](/question-assets/jee-advanced-pyq/img_5dcfbc4d72206b0c8151d155.png)\n\nThe frequency observed is\n\n$${f_1} = {f_0}\\left( {{{c + v} \\over c}} \\right)$$\n\nWhen sound gets reflected, the frequency observed by source S is\n\n$${f_2} = {f_1}\\left( {{c \\over {c - v}}} \\right)$$\n\nwhere v is the speed of car and c is the speed of sound. Therefore,\n\n$${f_2} = {f_0}\\left( {{{c + v} \\over {c - v}}} \\right)$$\n\nNow, $$d{f_x} = {f_0}\\left[ {{{(c - v)dv - (c + v)( - dv)} \\over {{{(c - v)}^2}}}} \\right]$$\n\n$$ = {{2{f_0}c\\,dv} \\over {{{(c - v)}^2}}}$$\n\nThat is,\n\n$${{2{f_0}c\\,dv} \\over {{{(c - v)}^2}}} = \\left( {{{1.2} \\over {100}}} \\right){f_0}$$\n\n$$ \\Rightarrow dv = {{1.2} \\over {100}} \\times {{{{(c - v)}^2}} \\over {2c}}$$\n\nSince, v << c, we get c $$-$$ v $$ \\simeq $$ c.\n\nTherefore,\n\n$$dv = {{1.2} \\over {100}} \\times {c \\over 2} = 1.98$$ m/s\n\n$$ = 1.98 \\times {{18} \\over 5}$$ km/h = 7 km/h.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42334,7 +42334,7 @@
         "Arg $$(z - {z_1})$$ = Arg$$({z_2} - {z_1})$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given, $$z = {{(1 - t){z_1} + t\\,{z_2}} \\over {(1 - t) + t}}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l308jwj2/42843899-be68-4849-8eeb-a6e97a115d78/b6a138e0-d06b-11ec-bfa4-213dbe55022f/file-1l308jwj3.png)\n\nClearly, z divides z$_{1}$ and z$_{2}$ in the ratio of t : (1 $$-$$ t), 0 < t < 1\n\n$$\\Rightarrow$$ AP + BP = AB\n\ni.e., $$|z - {z_1}| + |z - {z_2}| = |{z_1} - {z_2}|$$\n\n$$\\Rightarrow$$ Option (a) is true.\n\nand $$\\arg (z - {z_1}) = \\arg ({z_2} - z) = \\arg ({z_2} - {z_1})$$\n\n$$\\Rightarrow$$ (b) is false and (d) is true.\n\nAlso, $$\\arg (z - {z_1}) = \\arg ({z_2} - {z_1})$$\n\n$$ \\Rightarrow \\arg \\left( {{{z - {z_1}} \\over {{z_2} - {z_1}}}} \\right) = 0$$\n\n$$\\therefore$$ $${{z - {z_1}} \\over {{z_2} - {z_1}}}$$ is purely real.\n\n$$ \\Rightarrow {{z - {z_1}} \\over {{z_2} - {z_1}}} = {{\\overline z - {{\\overline z }_1}} \\over {{{\\overline z }_2} - {{\\overline z }_1}}}$$\n\nor, $$\\left| {\\matrix{\n {z - {z_1}} & {\\overline z - {{\\overline z }_1}} \\cr\n {{z_2} - {z_1}} & {{{\\overline z }_2} - {{\\overline z }_1}} \\cr\n\n } } \\right| = 0$$\n\n$$\\therefore$$ Option (c) is correct.\n\nHence, (a, c, d) is the correct option.",
+      "explanation": "Given, $$z = {{(1 - t){z_1} + t\\,{z_2}} \\over {(1 - t) + t}}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_0d862c0dad43e97ab52360fc.png)\n\nClearly, z divides z$_{1}$ and z$_{2}$ in the ratio of t : (1 $$-$$ t), 0 < t < 1\n\n$$\\Rightarrow$$ AP + BP = AB\n\ni.e., $$|z - {z_1}| + |z - {z_2}| = |{z_1} - {z_2}|$$\n\n$$\\Rightarrow$$ Option (a) is true.\n\nand $$\\arg (z - {z_1}) = \\arg ({z_2} - z) = \\arg ({z_2} - {z_1})$$\n\n$$\\Rightarrow$$ (b) is false and (d) is true.\n\nAlso, $$\\arg (z - {z_1}) = \\arg ({z_2} - {z_1})$$\n\n$$ \\Rightarrow \\arg \\left( {{{z - {z_1}} \\over {{z_2} - {z_1}}}} \\right) = 0$$\n\n$$\\therefore$$ $${{z - {z_1}} \\over {{z_2} - {z_1}}}$$ is purely real.\n\n$$ \\Rightarrow {{z - {z_1}} \\over {{z_2} - {z_1}}} = {{\\overline z - {{\\overline z }_1}} \\over {{{\\overline z }_2} - {{\\overline z }_1}}}$$\n\nor, $$\\left| {\\matrix{\n {z - {z_1}} & {\\overline z - {{\\overline z }_1}} \\cr\n {{z_2} - {z_1}} & {{{\\overline z }_2} - {{\\overline z }_1}} \\cr\n\n } } \\right| = 0$$\n\n$$\\therefore$$ Option (c) is correct.\n\nHence, (a, c, d) is the correct option.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42552,7 +42552,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "On substituting $$\\left( {{a \\over e},0} \\right)$$ in $$y = - 2x + 1$$,\n\nwe get\n\n$$0 = - {{2a} \\over e} + 1$$\n\n$$ \\Rightarrow {a \\over e} = {1 \\over 2}$$\n\nAlso, $$y = - 2x + 1$$ is tangent to hyperbola\n\n$$\\therefore$$ $$1 = 4{a^2} - {b^2}$$\n\n$$ \\Rightarrow {1 \\over {{a^2}}} = 4 - ({e^2} - 1)$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l308hvrz/f90ddd5f-1e14-4c17-b955-659e058f7767/7e6e5200-d06b-11ec-bfa4-213dbe55022f/file-1l308hvs0.png)\n\n$$ \\Rightarrow {4 \\over {{e^2}}} = 5 - {e^2}$$\n\n$$ \\Rightarrow {e^4} - 5{e^2} + 4 = 0$$\n\n$$ \\Rightarrow ({e^2} - 4)({e^2} - 1) = 0$$\n\n$$\\Rightarrow$$ e = 2, e = 1\n\ne = 1 gives the conic as parabola. But conic is given as hyperbola, hence e = 2.",
+      "explanation": "On substituting $$\\left( {{a \\over e},0} \\right)$$ in $$y = - 2x + 1$$,\n\nwe get\n\n$$0 = - {{2a} \\over e} + 1$$\n\n$$ \\Rightarrow {a \\over e} = {1 \\over 2}$$\n\nAlso, $$y = - 2x + 1$$ is tangent to hyperbola\n\n$$\\therefore$$ $$1 = 4{a^2} - {b^2}$$\n\n$$ \\Rightarrow {1 \\over {{a^2}}} = 4 - ({e^2} - 1)$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b820c7d1f63f900e418bf92a.png)\n\n$$ \\Rightarrow {4 \\over {{e^2}}} = 5 - {e^2}$$\n\n$$ \\Rightarrow {e^4} - 5{e^2} + 4 = 0$$\n\n$$ \\Rightarrow ({e^2} - 4)({e^2} - 1) = 0$$\n\n$$\\Rightarrow$$ e = 2, e = 1\n\ne = 1 gives the conic as parabola. But conic is given as hyperbola, hence e = 2.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42689,7 +42689,7 @@
         "$$ - {2 \\over r}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Let A $$\\equiv$$ (t$$_1^2$$, 2t$_{1}$) and B $$\\equiv$$ (t$$_2^2$$, 2t$_{2}$)\n\nThe centre of the circle = $$\\left( {{{t_1^2 + t_2^2} \\over 2},{t_1} + {t_2}} \\right)$$\n\nAs the circle touches the x-axis thus $${t_1} + {t_2} = \\pm \\,r$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l30xfggm/ed6f4db9-fa20-48d3-afca-72a1a07e924a/ff35bb60-d0cc-11ec-9372-d31f6f396ecf/file-1l30xfggn.png)\n\nSlope of $$AB = {2 \\over {{t_1} + {t_2}}} = \\pm \\,{2 \\over r}$$",
+      "explanation": "Let A $$\\equiv$$ (t$$_1^2$$, 2t$_{1}$) and B $$\\equiv$$ (t$$_2^2$$, 2t$_{2}$)\n\nThe centre of the circle = $$\\left( {{{t_1^2 + t_2^2} \\over 2},{t_1} + {t_2}} \\right)$$\n\nAs the circle touches the x-axis thus $${t_1} + {t_2} = \\pm \\,r$$\n\n![fig](/question-assets/jee-advanced-pyq/img_54d1de8d067fa7b011718a5b.png)\n\nSlope of $$AB = {2 \\over {{t_1} + {t_2}}} = \\pm \\,{2 \\over r}$$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -42747,7 +42747,7 @@
         "$${4 \\sqrt 3 }$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Using, $$\\cos C = {{{a^2} + {b^2} - {c^2}} \\over {2ab}}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l30xe3cl/5ada8946-4a4b-41ef-860b-c9408da9aa0c/d945aa50-d0cc-11ec-9372-d31f6f396ecf/file-1l30xe3cm.png)\n\n$$ \\Rightarrow {{\\sqrt 3 } \\over 2} = {{{{({x^2} + x + 1)}^2} + {{({x^2} - 1)}^2} - {{(2x + 1)}^2}} \\over {2({x^2} + x + 1)({x^2} - 1)}}$$\n\n$$ \\Rightarrow (x + 2)(x + 1)(x - 1)x + {({x^2} - 1)^2} = \\sqrt 3 ({x^2} + x + 1)({x^2} - 1)$$\n\n$$ \\Rightarrow {x^2} + 2x + ({x^2} - 1) = \\sqrt 3 ({x^2} + x + 1)$$\n\n$$ \\Rightarrow (2 - \\sqrt 3 ){x^2} + (2 - \\sqrt 3 )x - (\\sqrt 3 + 1) = 0$$\n\n$$ \\Rightarrow x = - (2 + \\sqrt 3 )$$ and $$x = 1 + \\sqrt 3 $$\n\nBut, $$x = - (2 + \\sqrt 3 ) \\Rightarrow c$$ is negative.\n\n$$\\therefore$$ $$x = 1 + \\sqrt 3 $$ is the only solution.\n\nHence, (b) is the correct option.",
+      "explanation": "Using, $$\\cos C = {{{a^2} + {b^2} - {c^2}} \\over {2ab}}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_ab5acdccdd571751ce24054d.png)\n\n$$ \\Rightarrow {{\\sqrt 3 } \\over 2} = {{{{({x^2} + x + 1)}^2} + {{({x^2} - 1)}^2} - {{(2x + 1)}^2}} \\over {2({x^2} + x + 1)({x^2} - 1)}}$$\n\n$$ \\Rightarrow (x + 2)(x + 1)(x - 1)x + {({x^2} - 1)^2} = \\sqrt 3 ({x^2} + x + 1)({x^2} - 1)$$\n\n$$ \\Rightarrow {x^2} + 2x + ({x^2} - 1) = \\sqrt 3 ({x^2} + x + 1)$$\n\n$$ \\Rightarrow (2 - \\sqrt 3 ){x^2} + (2 - \\sqrt 3 )x - (\\sqrt 3 + 1) = 0$$\n\n$$ \\Rightarrow x = - (2 + \\sqrt 3 )$$ and $$x = 1 + \\sqrt 3 $$\n\nBut, $$x = - (2 + \\sqrt 3 ) \\Rightarrow c$$ is negative.\n\n$$\\therefore$$ $$x = 1 + \\sqrt 3 $$ is the only solution.\n\nHence, (b) is the correct option.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42924,7 +42924,7 @@
         "rhombus, but not a square"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We have $$PS = \\sqrt {{1^2} + {3^2}} = \\sqrt {10} $$\n\n$$SR = \\sqrt {{6^2} + {1^2}} = \\sqrt {37} $$, $$RQ = \\sqrt {{1^2} + {3^2}} = \\sqrt {10} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l308fk5v/36548a69-3fb2-4efd-ab5d-cdf20d018c10/3dd72230-d06b-11ec-bfa4-213dbe55022f/file-1l308fk5w.png)\n\n$$QP = \\sqrt {{6^2} + {1^2}} = \\sqrt {37} $$\n\nThen PQRS is a parallelogram. It can be a rectangle, so let's check the product of slopes of PS and SR\n\n$$({m_{PS}})\\,.\\,({m_{SR}}) = {3 \\over { - 1}} \\times {1 \\over 6} = - {1 \\over 2} \\ne - 1$$\n\nThus PS and SR are not perpendicular. So, it's not a rectangle.\n\nAlso, $${m_{PR}}\\,.\\,{m_{QS}} = {4 \\over 5} \\times {2 \\over { - 7}} = - {8 \\over {35}} \\ne - 1$$\n\nThus, PR and QS are also not perpendicular. So it's not a rhombus either.",
+      "explanation": "We have $$PS = \\sqrt {{1^2} + {3^2}} = \\sqrt {10} $$\n\n$$SR = \\sqrt {{6^2} + {1^2}} = \\sqrt {37} $$, $$RQ = \\sqrt {{1^2} + {3^2}} = \\sqrt {10} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_1ac3b3d7b9ed157d80f6b567.png)\n\n$$QP = \\sqrt {{6^2} + {1^2}} = \\sqrt {37} $$\n\nThen PQRS is a parallelogram. It can be a rectangle, so let's check the product of slopes of PS and SR\n\n$$({m_{PS}})\\,.\\,({m_{SR}}) = {3 \\over { - 1}} \\times {1 \\over 6} = - {1 \\over 2} \\ne - 1$$\n\nThus PS and SR are not perpendicular. So, it's not a rectangle.\n\nAlso, $${m_{PR}}\\,.\\,{m_{QS}} = {4 \\over 5} \\times {2 \\over { - 7}} = - {8 \\over {35}} \\ne - 1$$\n\nThus, PR and QS are also not perpendicular. So it's not a rhombus either.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44514,7 +44514,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "A meter bridge is set up as shown, to determine an unknown resistance X using a standard 10 $$\\Omega$$ resistor. The galvanometer shows null point when tapping-key is at 52 cm mark. The end-corrections are 1 cm and 2 cm, respectively, for the ends A and B. The determined value of X is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lx84nb/d545d9dc-251f-4391-a904-5d41578e6d2d/71adb970-c88c-11ec-9050-c7c5cf4de110/file-1l2lx84nc.png)",
+      "questionText": "A meter bridge is set up as shown, to determine an unknown resistance X using a standard 10 $$\\Omega$$ resistor. The galvanometer shows null point when tapping-key is at 52 cm mark. The end-corrections are 1 cm and 2 cm, respectively, for the ends A and B. The determined value of X is\n\n![fig](/question-assets/jee-advanced-pyq/img_4c3c146b85bba2ead3bd614f.png)",
       "questionType": "single_correct",
       "options": [
         "10.2 $$\\Omega$$",
@@ -44629,7 +44629,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The net force on one of the charges due to other charges is\n\n$$F = {{2k{q^2}} \\over {{a^2}}} + {{k{q^2}} \\over {2{a^2}}} = {5 \\over 2}\\left( {{{k{q^2}} \\over {{a^2}}}} \\right)$$\n\nwhere $$k = {1 \\over {4\\pi \\varepsilon }}$$. Here, as shown in the figure, line AB divided the soap film into two equal parts. The free-body diagram of half part is also depicted in the figure here.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lyo07v/f9ede441-6671-4654-96c7-b4c6a07baa0c/145555c0-c892-11ec-9a3d-695daad02a0a/file-1l2lyo07w.png)\n\nAt equilibrium, the surface tension balances the force.\n\nTherefore,\n\n$${F_{surface}} = 2\\sqrt 2 a\\gamma $$\n\nThat is, $$2\\sqrt 2 a\\gamma = {5 \\over 2}\\left( {{{k{q^2}} \\over {{a^2}}}} \\right)$$\n\n$$ \\Rightarrow {a^3} = {5 \\over {4\\sqrt 2 }}\\left( {{{{q^2}} \\over \\gamma }} \\right)$$\n\nTherefore,\n\na = Any constant $$ \\times {\\left( {{{{q^2}} \\over \\gamma }} \\right)^{1/3}}$$\n\nHence, N = 3.",
+      "explanation": "The net force on one of the charges due to other charges is\n\n$$F = {{2k{q^2}} \\over {{a^2}}} + {{k{q^2}} \\over {2{a^2}}} = {5 \\over 2}\\left( {{{k{q^2}} \\over {{a^2}}}} \\right)$$\n\nwhere $$k = {1 \\over {4\\pi \\varepsilon }}$$. Here, as shown in the figure, line AB divided the soap film into two equal parts. The free-body diagram of half part is also depicted in the figure here.\n\n![fig](/question-assets/jee-advanced-pyq/img_e97082a0c2d2e28134f53bce.png)\n\nAt equilibrium, the surface tension balances the force.\n\nTherefore,\n\n$${F_{surface}} = 2\\sqrt 2 a\\gamma $$\n\nThat is, $$2\\sqrt 2 a\\gamma = {5 \\over 2}\\left( {{{k{q^2}} \\over {{a^2}}}} \\right)$$\n\n$$ \\Rightarrow {a^3} = {5 \\over {4\\sqrt 2 }}\\left( {{{{q^2}} \\over \\gamma }} \\right)$$\n\nTherefore,\n\na = Any constant $$ \\times {\\left( {{{{q^2}} \\over \\gamma }} \\right)^{1/3}}$$\n\nHence, N = 3.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44724,7 +44724,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "A ball of mass (m) 0.5 kg is attached to the end of a string having length (L) 0.5 m. The ball is rotated on a horizontal circular path about vertical axis. The maximum tension that the string can bear is 324 N. The\nmaximum possible value of angular velocity of ball (in radian/s) is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2jfavhj/ba33dbb3-8900-4ecf-a0c1-a084f658d040/c867d860-c72c-11ec-9e4a-bf17a41218c9/file-1l2jfavhk.png)",
+      "questionText": "A ball of mass (m) 0.5 kg is attached to the end of a string having length (L) 0.5 m. The ball is rotated on a horizontal circular path about vertical axis. The maximum tension that the string can bear is 324 N. The\nmaximum possible value of angular velocity of ball (in radian/s) is\n\n![fig](/question-assets/jee-advanced-pyq/img_91afbaccca632a76b8e20ec9.png)",
       "questionType": "single_correct",
       "options": [
         "9",
@@ -44751,7 +44751,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "A long circular tube of length 10 m and radius 0.3 m carries a current I along its curved surface as shown. A wire-loop of resistance 0.005 $$\\Omega$$ and of radius 0.1 m is placed inside the tube with its axis coinciding with the axis of the tube. The current varies as $$I = {I_0}\\cos (300t)$$, where I$_{0}$ is constant. If the magnetic moment of the loop is $$N{\\mu _0}{I_0}\\sin (300t)$$, then N is ___________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lygj4l/f54a9e6e-57d3-4ffb-9025-7b859d2e7403/4477d580-c891-11ec-9a3d-695daad02a0a/file-1l2lygj4o.png)",
+      "questionText": "A long circular tube of length 10 m and radius 0.3 m carries a current I along its curved surface as shown. A wire-loop of resistance 0.005 $$\\Omega$$ and of radius 0.1 m is placed inside the tube with its axis coinciding with the axis of the tube. The current varies as $$I = {I_0}\\cos (300t)$$, where I$_{0}$ is constant. If the magnetic moment of the loop is $$N{\\mu _0}{I_0}\\sin (300t)$$, then N is ___________.\n\n![fig](/question-assets/jee-advanced-pyq/img_6fba0825afc9f732adec97fc.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -44811,7 +44811,7 @@
         "They will come out at different times."
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$r = {{mv} \\over {Bq}}$$\n\nor, $$r \\propto m$$\n\n$$\\therefore$$ $${r_e} < {r_p}$$ as $${m_e} < {m_p}$$\n\nFurther, $$T = {{2\\pi m} \\over {Bq}}$$\n\nor $$T \\propto m$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2ln1ptp/f84fddb8-40c1-4883-99b7-380093f05f0e/a4150ad0-c864-11ec-ab2f-2fe4df0c222a/file-1l2ln1ptq.png)\n\n$$\\therefore$$ $${T_e} < {T_p}$$\n\n$${t_e} = {{{T_e}} \\over 2}$$\n\nand $${t_p} = {{{T_p}} \\over 2}$$\n\nor $${t_e} < {t_p}$$\n\n$$\\therefore$$ Correct options are (b) and (d).",
+      "explanation": "$$r = {{mv} \\over {Bq}}$$\n\nor, $$r \\propto m$$\n\n$$\\therefore$$ $${r_e} < {r_p}$$ as $${m_e} < {m_p}$$\n\nFurther, $$T = {{2\\pi m} \\over {Bq}}$$\n\nor $$T \\propto m$$\n\n![fig](/question-assets/jee-advanced-pyq/img_6da0c4a1c213819349a711aa.png)\n\n$$\\therefore$$ $${T_e} < {T_p}$$\n\n$${t_e} = {{{T_e}} \\over 2}$$\n\nand $${t_p} = {{{T_p}} \\over 2}$$\n\nor $${t_e} < {t_p}$$\n\n$$\\therefore$$ Correct options are (b) and (d).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44833,7 +44833,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "A composite block is made of slabs A, B, C, D and E of different thermal conductivities (given in terms of a constant K) and sizes (given in terms of length, L) as shown in the figure. All slabs are of same width. Heat Q flows only from left to right through the blocks. Then, in steady-state\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lyrgjp/708c7f62-2033-4280-8758-989f4eb69cc8/745fab50-c892-11ec-9a3d-695daad02a0a/file-1l2lyrgjq.png)",
+      "questionText": "A composite block is made of slabs A, B, C, D and E of different thermal conductivities (given in terms of a constant K) and sizes (given in terms of length, L) as shown in the figure. All slabs are of same width. Heat Q flows only from left to right through the blocks. Then, in steady-state\n\n![fig](/question-assets/jee-advanced-pyq/img_88a91a52666a4978af763e5d.png)",
       "questionType": "multi_correct",
       "options": [
         "heat flow through A and E slabs are same.",
@@ -44842,7 +44842,7 @@
         "heat flow through C = heat flow through B + heat flow through D."
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let T$_{1}$, T$_{2}$, T$_{3}$ and T$_{4}$ be the temperatures at slab interfaces as shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lyte3b/1e6a9b78-ec13-4e56-bbf6-f7f6076f3cc2/aa186a70-c892-11ec-9a3d-695daad02a0a/file-1l2lyte3c.png)\n\nThe rate of heat flow across a slab, with thermal conductivity $$\\kappa $$, width w, thickness l, length x, and temperature difference $$\\Delta$$T, is given by\n\n$$dQ/dt = \\kappa lw(\\Delta T/x)$$.\n\nThus, the heat flow rates through the given slabs are\n\n$${{d{Q_A}} \\over {dt}} = {{(2K)(4Lw)({T_1} - {T_2})} \\over L} = 8Kw({T_1} - {T_2})$$ ...... (1)\n\n$${{d{Q_B}} \\over {dt}} = {{(3K)(Lw)({T_2} - {T_3})} \\over {4L}} = {3 \\over 4}Kw({T_2} - {T_3})$$ ...... (2)\n\n$${{d{Q_C}} \\over {dt}} = {{(4K)(2Lw)({T_2} - {T_3})} \\over {4L}} = 2Kw({T_2} - {T_3})$$ ...... (3)\n\n$${{d{Q_D}} \\over {dt}} = {{(5K)(Lw)({T_2} - {T_3})} \\over {4L}} = {5 \\over 4}Kw({T_2} - {T_3})$$ ..... (4)\n\n$${{d{Q_E}} \\over {dt}} = {{(6K)(4Lw)({T_3} - {T_4})} \\over L} = 24Kw({T_3} - {T_4})$$ ..... (5)\n\nIn the steady state, heat flow into the system is equal to the heat flow out of the system i.e., $$d{Q_A}/dt = d{Q_E}/dt$$.\n\nUse equations (1) and (5) to get\n\n$${T_1} - {T_2} = 3({T_3} - {T_4})$$ ..... (6)\n\nSimilarly, the steady state condition for the interface at temperature T$_{2}$ is\n\n$$d{Q_A}/dt = d{Q_B}/dt + d{Q_C}/dt + d{Q_D}/dt$$,\n\nwhich gives (by using equations (1)-(4))\n\n$$2({T_1} - {T_2}) = {T_2} - {T_3}$$ ..... (7)\n\nUse equations (6) and (7) to get\n\n$${T_3} - {T_4} = (1/3)({T_1} - {T_2}) = (1/6)({T_2}/{T_3})$$.\n\nAlso, equations (2)-(4) give $$d{Q_C}/dt = d{Q_B}/dt + d{Q_D}/dt$$.",
+      "explanation": "Let T$_{1}$, T$_{2}$, T$_{3}$ and T$_{4}$ be the temperatures at slab interfaces as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_ce78ea5487e1f4a79d47e580.png)\n\nThe rate of heat flow across a slab, with thermal conductivity $$\\kappa $$, width w, thickness l, length x, and temperature difference $$\\Delta$$T, is given by\n\n$$dQ/dt = \\kappa lw(\\Delta T/x)$$.\n\nThus, the heat flow rates through the given slabs are\n\n$${{d{Q_A}} \\over {dt}} = {{(2K)(4Lw)({T_1} - {T_2})} \\over L} = 8Kw({T_1} - {T_2})$$ ...... (1)\n\n$${{d{Q_B}} \\over {dt}} = {{(3K)(Lw)({T_2} - {T_3})} \\over {4L}} = {3 \\over 4}Kw({T_2} - {T_3})$$ ...... (2)\n\n$${{d{Q_C}} \\over {dt}} = {{(4K)(2Lw)({T_2} - {T_3})} \\over {4L}} = 2Kw({T_2} - {T_3})$$ ...... (3)\n\n$${{d{Q_D}} \\over {dt}} = {{(5K)(Lw)({T_2} - {T_3})} \\over {4L}} = {5 \\over 4}Kw({T_2} - {T_3})$$ ..... (4)\n\n$${{d{Q_E}} \\over {dt}} = {{(6K)(4Lw)({T_3} - {T_4})} \\over L} = 24Kw({T_3} - {T_4})$$ ..... (5)\n\nIn the steady state, heat flow into the system is equal to the heat flow out of the system i.e., $$d{Q_A}/dt = d{Q_E}/dt$$.\n\nUse equations (1) and (5) to get\n\n$${T_1} - {T_2} = 3({T_3} - {T_4})$$ ..... (6)\n\nSimilarly, the steady state condition for the interface at temperature T$_{2}$ is\n\n$$d{Q_A}/dt = d{Q_B}/dt + d{Q_C}/dt + d{Q_D}/dt$$,\n\nwhich gives (by using equations (1)-(4))\n\n$$2({T_1} - {T_2}) = {T_2} - {T_3}$$ ..... (7)\n\nUse equations (6) and (7) to get\n\n$${T_3} - {T_4} = (1/3)({T_1} - {T_2}) = (1/6)({T_2}/{T_3})$$.\n\nAlso, equations (2)-(4) give $$d{Q_C}/dt = d{Q_B}/dt + d{Q_D}/dt$$.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -44865,7 +44865,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "Four solid spheres each of diameter $$\\sqrt 5 $$ cm and mass 0.5 kg are placed with their centers at the corners of\na square of side 4 cm. The moment of inertia of the system about the diagonal of the square is N $$ \\times $$ 10$^{\\text{−4}}$\n kg-m$^{2}$, then N is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2jmnfog/8094121c-b091-4804-8cba-c8d29a7506da/859e0af0-c749-11ec-a2bf-852b719f1924/file-1l2jmnfoh.png)",
+      "questionText": "Four solid spheres each of diameter $$\\sqrt 5 $$ cm and mass 0.5 kg are placed with their centers at the corners of\na square of side 4 cm. The moment of inertia of the system about the diagonal of the square is N $$ \\times $$ 10$^{\\text{−4}}$\n kg-m$^{2}$, then N is\n\n![fig](/question-assets/jee-advanced-pyq/img_24e054f5124686ec4a9e8a0e.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -44889,11 +44889,11 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "A boy is pushing a ring of mass 2 kg and radius 0.5 m with a stick as shown in the figure. The stick applies a force of 2 N on the ring and rolls it without slipping with an acceleration of 0.2 m/s$^{2}$. The coefficient of friction between the ground and the ring is large enough that rolling always occurs and the coefficient of friction between the stick and the ring is (P/10). The value of P is _________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lywlh4/577995e3-2fcf-4238-8311-71e522b91f0e/033a1a90-c893-11ec-9a3d-695daad02a0a/file-1l2lywlh5.png)",
+      "questionText": "A boy is pushing a ring of mass 2 kg and radius 0.5 m with a stick as shown in the figure. The stick applies a force of 2 N on the ring and rolls it without slipping with an acceleration of 0.2 m/s$^{2}$. The coefficient of friction between the ground and the ring is large enough that rolling always occurs and the coefficient of friction between the stick and the ring is (P/10). The value of P is _________.\n\n![fig](/question-assets/jee-advanced-pyq/img_af19ac4b48da3d3b91d7068c.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l2lyzrn9/cacbe13f-8870-439b-a28c-f21c928f5f07/5b6b9e50-c893-11ec-9a3d-695daad02a0a/file-1l2lyzrna.png)\n\nf = $$\\mu$$mg\n\nThe net torque about point P is\n\nF $$\\times$$ R $$-$$ fR = I$_{p}$$$\\alpha$$\n\nWhere, I$_{p}$ = mR$^{2}$ + mR$^{2}$ = 2mR$^{2}$ (parallel axes theorem)\n\nand, a = R$$\\alpha$$\n\nAlso, f = $$\\mu$$mg\n\n$$\\therefore$$ $$F \\times R - \\mu mgR = (2\\,m{R^2}) \\times \\left( {{a \\over R}} \\right) = 2maR$$\n\n$$ \\Rightarrow F - \\mu mg = 2\\,ma$$\n\n$$ \\Rightarrow 2 - \\mu \\times 2 \\times 10 = 2 \\times 2 \\times 0.3$$\n\nwhich gives $$\\mu = {{0.8} \\over {2 \\times 10}} = {{0.4} \\over {10}}$$. Hence, P = 4",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_838947d5d3b5c19c3d89da11.png)\n\nf = $$\\mu$$mg\n\nThe net torque about point P is\n\nF $$\\times$$ R $$-$$ fR = I$_{p}$$$\\alpha$$\n\nWhere, I$_{p}$ = mR$^{2}$ + mR$^{2}$ = 2mR$^{2}$ (parallel axes theorem)\n\nand, a = R$$\\alpha$$\n\nAlso, f = $$\\mu$$mg\n\n$$\\therefore$$ $$F \\times R - \\mu mgR = (2\\,m{R^2}) \\times \\left( {{a \\over R}} \\right) = 2maR$$\n\n$$ \\Rightarrow F - \\mu mg = 2\\,ma$$\n\n$$ \\Rightarrow 2 - \\mu \\times 2 \\times 10 = 2 \\times 2 \\times 0.3$$\n\nwhich gives $$\\mu = {{0.8} \\over {2 \\times 10}} = {{0.4} \\over {10}}$$. Hence, P = 4",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -44913,7 +44913,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "A metal rod of length L and mass m is pivoted at one end. A thin disk of mass M and radius R ( < L) is attached at its centre to the free end of the rod. Consider two ways the disc is attached : (case A). The disc is not free to rotate about its centre and (case B) the disc is free to rotate about its centre. The rod-disc system performs SHM in vertical plane after being released from the same displaced position. Which of the following statement(s) is(are) true?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lyk7cz/fe58dca4-7769-4cc5-bce7-8ca117e610fc/aa9cf930-c891-11ec-9a3d-695daad02a0a/file-1l2lyk7d0.png)",
+      "questionText": "A metal rod of length L and mass m is pivoted at one end. A thin disk of mass M and radius R ( < L) is attached at its centre to the free end of the rod. Consider two ways the disc is attached : (case A). The disc is not free to rotate about its centre and (case B) the disc is free to rotate about its centre. The rod-disc system performs SHM in vertical plane after being released from the same displaced position. Which of the following statement(s) is(are) true?\n\n![fig](/question-assets/jee-advanced-pyq/img_b7d4201368bb30c0181788a3.png)",
       "questionType": "multi_correct",
       "options": [
         "Restoring torque in case A = Restoring torque in case B.",
@@ -44944,13 +44944,13 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "Phase space diagrams are useful tools in analyzing all kinds of dynamical problems. They are especially useful in studying the changes in motion as initial position and momentum are changed. Here we consider some simple dynamical systems in one-dimension. For such systems, phase space is a plane in which position is plotted along horizontal axis and momentum is plotted along vertical axis. The phase space diagram is x(t) vs. p(t) curve in this plane. The arrow on the curve indicates the time flow. For example, the phase space diagram for a particle moving with constant velocity is a straight line as shown int he figure. We use the sign convention in which position or momentum upwards (or to right) is positive and downwards (or to left) is negative.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2ln55l0/f7646daa-4728-4ebf-aa79-a9de22ddbd48/03aec440-c865-11ec-a2dd-0119426654c4/file-1l2ln55l1.png)\n\nThe phase space diagram for a ball thrown vertically up from ground is",
+      "questionText": "Phase space diagrams are useful tools in analyzing all kinds of dynamical problems. They are especially useful in studying the changes in motion as initial position and momentum are changed. Here we consider some simple dynamical systems in one-dimension. For such systems, phase space is a plane in which position is plotted along horizontal axis and momentum is plotted along vertical axis. The phase space diagram is x(t) vs. p(t) curve in this plane. The arrow on the curve indicates the time flow. For example, the phase space diagram for a particle moving with constant velocity is a straight line as shown int he figure. We use the sign convention in which position or momentum upwards (or to right) is positive and downwards (or to left) is negative.\n\n![fig](/question-assets/jee-advanced-pyq/img_983d9b6d1564749f0acc7f62.png)\n\nThe phase space diagram for a ball thrown vertically up from ground is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2loccoj/ee93337f-eda4-4b79-9794-b71ea528d149/b4f59f40-c869-11ec-830c-7163a5cc8dc8/file-1l2loccok.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2loflrg/72a7db19-5fd9-4031-b48f-9b9764883daa/0f66b2c0-c86a-11ec-89fd-bbbe9a45bfc7/file-1l2loflrh.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2log2r4/d79735dd-81c2-4f73-b77f-b89adc3f12f1/1c86af00-c86a-11ec-89fd-bbbe9a45bfc7/file-1l2log2r5.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2logivt/696ea8f8-e24c-4b31-8757-fa500d7971bd/28fc8890-c86a-11ec-89fd-bbbe9a45bfc7/file-1l2logivu.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_f4754937ae7b06130154f7c6.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7db389789d9ce5452c6b39ac.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1043b8ebc89fd204c0e5b9ed.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_43c8941c693722ebfd82348c.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "Let the ball of mass m be thrown up with an initial velocity u. Its velocity v and displacement x are related by v$^{2}$ $$-$$ u$^{2}$ = $$-$$2gx, where g is the acceleration due to gravity. The momentum (p = mv) is given by\n\np$^{2}$ = m$^{2}$u$^{2}$ $$-$$ 2m$^{2}$gx,\n\nwhich gives\n\n$$p = \\pm \\sqrt {{m^2}{u^2} - 2{m^2}gx} $$.\n\nAt x = 0, the momentum is mu when the ball starts going up and it becomes $$-$$mu when the ball comes back. At the maximum height, x = u$^{2}$/(2g), the momentum becomes zero.",
@@ -44971,7 +44971,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "Phase space diagrams are useful tools in analyzing all kinds of dynamical problems. They are especially useful in studying the changes in motion as initial position and momentum are changed. Here we consider some simple dynamical systems in one-dimension. For such systems, phase space is a plane in which position is plotted along horizontal axis and momentum is plotted along vertical axis. The phase space diagram is x(t) vs. p(t) curve in this plane. The arrow on the curve indicates the time flow. For example, the phase space diagram for a particle moving with constant velocity is a straight line as shown int he figure. We use the sign convention in which position or momentum upwards (or to right) is positive and downwards (or to left) is negative.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2ln55l0/f7646daa-4728-4ebf-aa79-a9de22ddbd48/03aec440-c865-11ec-a2dd-0119426654c4/file-1l2ln55l1.png)\n\nThe phase space diagram for simple harmonic motion is a circle centred at the origin. In the figure, the two circles represent the same oscillator but for different initial conditions, and E$_{1}$ and E$_{2}$ are the total mechanical energies respectively. Then\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lo8kea/d482c3f9-f9f4-40f3-9672-ce23350bc7d9/4baea220-c869-11ec-830c-7163a5cc8dc8/file-1l2lo8keb.png)",
+      "questionText": "Phase space diagrams are useful tools in analyzing all kinds of dynamical problems. They are especially useful in studying the changes in motion as initial position and momentum are changed. Here we consider some simple dynamical systems in one-dimension. For such systems, phase space is a plane in which position is plotted along horizontal axis and momentum is plotted along vertical axis. The phase space diagram is x(t) vs. p(t) curve in this plane. The arrow on the curve indicates the time flow. For example, the phase space diagram for a particle moving with constant velocity is a straight line as shown int he figure. We use the sign convention in which position or momentum upwards (or to right) is positive and downwards (or to left) is negative.\n\n![fig](/question-assets/jee-advanced-pyq/img_983d9b6d1564749f0acc7f62.png)\n\nThe phase space diagram for simple harmonic motion is a circle centred at the origin. In the figure, the two circles represent the same oscillator but for different initial conditions, and E$_{1}$ and E$_{2}$ are the total mechanical energies respectively. Then\n\n![fig](/question-assets/jee-advanced-pyq/img_e41c8b8ad4856a5c1684d049.png)",
       "questionType": "single_correct",
       "options": [
         "E$_{1}$ = $$\\sqrt2$$E$_{2}$",
@@ -44998,13 +44998,13 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 1 Offline",
-      "questionText": "Phase space diagrams are useful tools in analyzing all kinds of dynamical problems. They are especially useful in studying the changes in motion as initial position and momentum are changed. Here we consider some simple dynamical systems in one-dimension. For such systems, phase space is a plane in which position is plotted along horizontal axis and momentum is plotted along vertical axis. The phase space diagram is x(t) vs. p(t) curve in this plane. The arrow on the curve indicates the time flow. For example, the phase space diagram for a particle moving with constant velocity is a straight line as shown int he figure. We use the sign convention in which position or momentum upwards (or to right) is positive and downwards (or to left) is negative.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2lxcliy/334ad331-8f38-4a70-b772-b558a6c1211a/edf425a0-c88c-11ec-b116-b3dd213b19fe/file-1l2lxcliz.png)\n\nConsider the spring-mass system, with the mass submerged in water, as shown in the figure. The phase space diagram for one cycle of this system is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2ly4tct/94c6ed92-13eb-4fb1-a8a3-aed02ae9445c/fea864d0-c88f-11ec-8a2d-d3d567fb7bd2/file-1l2ly4tcu.png)",
+      "questionText": "Phase space diagrams are useful tools in analyzing all kinds of dynamical problems. They are especially useful in studying the changes in motion as initial position and momentum are changed. Here we consider some simple dynamical systems in one-dimension. For such systems, phase space is a plane in which position is plotted along horizontal axis and momentum is plotted along vertical axis. The phase space diagram is x(t) vs. p(t) curve in this plane. The arrow on the curve indicates the time flow. For example, the phase space diagram for a particle moving with constant velocity is a straight line as shown int he figure. We use the sign convention in which position or momentum upwards (or to right) is positive and downwards (or to left) is negative.\n\n![fig](/question-assets/jee-advanced-pyq/img_6b2ec5a80cad5de1819338de.png)\n\nConsider the spring-mass system, with the mass submerged in water, as shown in the figure. The phase space diagram for one cycle of this system is\n\n![fig](/question-assets/jee-advanced-pyq/img_6aaa360ae64276c2c17c3a8f.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2ly9a8k/329c1307-4702-4b65-8864-891a49d68ec9/7aef9450-c890-11ec-8a2d-d3d567fb7bd2/file-1l2ly9a8l.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2ly9vzr/7f37c23f-3134-422d-ba41-89d831d131bc/8bbda470-c890-11ec-9a3d-695daad02a0a/file-1l2ly9vzs.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2lyal3n/0529dea5-c44b-49ab-9de6-d27ee5689648/9f22da30-c890-11ec-9a3d-695daad02a0a/file-1l2lyal3o.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2lyb18s/a81e3729-b230-4a38-b175-9939ac4f52fa/ab9b24c0-c890-11ec-9a3d-695daad02a0a/file-1l2lyb18t.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_dc4698968d26bf667c315d81.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_466d0aa68f06df02174b741e.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_42929e8cb76c12de4f3f98eb.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1a123c9c2c006a53afc912eb.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Due to upthrust, the spring will be compressed. Due to damping by the liquid, the final position will be smaller than the initial position. Hence choices (c) and (d) are not possible. Due to buoyancy, the block will move upwards. Hence, according to the given sign convention, position (x) is positive initially. When the system is released, x will decrease and momentum (p) will increase becoming maximum when the system reaches the mean position (x = 0) after which the momentum will decrease to zero when the oscillator reaches the extreme position, after which the momentum becomes negative. Hence the correct graph is (b).",
@@ -46365,11 +46365,11 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "Two batteries of different emfs and different internal resistance are connected as shown. The voltage across AB in volts is __________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2mlmfiy/6495944b-1798-45ee-b9ff-410be13cc54a/da8287a0-c8eb-11ec-8c2d-13f33da2fbe1/file-1l2mlmfiz.png)",
+      "questionText": "Two batteries of different emfs and different internal resistance are connected as shown. The voltage across AB in volts is __________.\n\n![fig](/question-assets/jee-advanced-pyq/img_7ba54b2ba27f893a2a5f606c.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l2mlxjp9/a2eb69f2-1387-4a24-bd11-bf135d478571/0fa2bad0-c8ed-11ec-8c2d-13f33da2fbe1/file-1l2mlxjpa.png)\n\nApplying Kirchhoff's second law for closed loop CDEFC we get\n\n$$ - 3 - 2I - I + 6 = 0$$\n\n$$I = {{6 - 3} \\over 3} = 1A$$\n\nFor the lower path\n\n$${V_A} - 3 - 2 \\times 1 = {V_B}$$\n\n$$\\therefore$$ $${V_A} - {V_B} = 5V$$\n\nWe can also find the V$_{\\text{AB}}$ by considering the upper path\n\nFor the upper path,\n\n$${V_A} - 6 + 1 \\times 1 = {V_B}$$\n\n$${V_A} - {V_B} = 5V$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_f75a1f423c48246deb670780.png)\n\nApplying Kirchhoff's second law for closed loop CDEFC we get\n\n$$ - 3 - 2I - I + 6 = 0$$\n\n$$I = {{6 - 3} \\over 3} = 1A$$\n\nFor the lower path\n\n$${V_A} - 3 - 2 \\times 1 = {V_B}$$\n\n$$\\therefore$$ $${V_A} - {V_B} = 5V$$\n\nWe can also find the V$_{\\text{AB}}$ by considering the upper path\n\nFor the upper path,\n\n$${V_A} - 6 + 1 \\times 1 = {V_B}$$\n\n$${V_A} - {V_B} = 5V$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46471,7 +46471,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "Water (with refractive index = 4/3) in a tank is 18 cm deep. Oil of refractive index 7/4 lies on water making a convex surface of radius of curvature R = 6 cm as shown. Consider oil to act a thin lens. An object S is placed 24 cm above water surface. The location of its image is at x cm above the bottom of the tank. Then x is __________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2mkqy48/0aa568f8-8c8f-4e5c-9909-6404834345f5/6efaa290-c8e8-11ec-8c2d-13f33da2fbe1/file-1l2mkqy49.png)",
+      "questionText": "Water (with refractive index = 4/3) in a tank is 18 cm deep. Oil of refractive index 7/4 lies on water making a convex surface of radius of curvature R = 6 cm as shown. Consider oil to act a thin lens. An object S is placed 24 cm above water surface. The location of its image is at x cm above the bottom of the tank. Then x is __________.\n\n![fig](/question-assets/jee-advanced-pyq/img_4a0935aba7285065c7735fd6.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -46522,7 +46522,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "One mole of a monatomic gas is taken through a cycle ABCDA as shown in the PV diagram. Column II give the characteristics involved in the cycle. Match them with each of the processes given in Column I.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2ml6be1/d9be342b-0b68-412f-bc44-60137815b547/1a5e4190-c8ea-11ec-8c2d-13f33da2fbe1/file-1l2ml6be2.png)\n\n | Column I | | Column II\n(A) | Process A$$ \\to $$ B | (P) | Internal energy decreases.\n(B) | Process B$$ \\to $$C | (Q) | Internal energy increase.\n(C) | Process C$$ \\to $$D | (R) | Heat is lost.\n(D) | Process D$$ \\to $$A | (S) | Heat is gained.\n | | (T) | Work is done on the gas.",
+      "questionText": "One mole of a monatomic gas is taken through a cycle ABCDA as shown in the PV diagram. Column II give the characteristics involved in the cycle. Match them with each of the processes given in Column I.\n\n![fig](/question-assets/jee-advanced-pyq/img_150599ffbd82c0c9f13499da.png)\n\n | Column I | | Column II\n(A) | Process A$$ \\to $$ B | (P) | Internal energy decreases.\n(B) | Process B$$ \\to $$C | (Q) | Internal energy increase.\n(C) | Process C$$ \\to $$D | (R) | Heat is lost.\n(D) | Process D$$ \\to $$A | (S) | Heat is gained.\n | | (T) | Work is done on the gas.",
       "questionType": "single_correct",
       "options": [
         "(A)$$\\to$$(P), (R), (T); (B)$$\\to$$(P), R; (C)$$\\to$$(Q), (S); (D)$$\\to$$(R), (T)",
@@ -46531,7 +46531,7 @@
         "(A)$$\\to$$(P), (R), (T); (B)$$\\to$$(P), (R); (C)$$\\to$$(Q); (D)$$\\to$$(R), (T)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l2ml6be1/d9be342b-0b68-412f-bc44-60137815b547/1a5e4190-c8ea-11ec-8c2d-13f33da2fbe1/file-1l2ml6be2.png)\n\nProcess A $$\\to$$ B,\n\nIt is a isobaric process\n\nP = constant, V $$\\propto$$ T\n\n$$\\because$$ V$_{B}$ < V$_{A}$ $$\\Rightarrow$$ T$_{B}$ < T$_{A}$\n\n$$\\Delta$$U = nC$_{V}$$$\\Delta$$T = $$-$$ve\n\nHence internal energy decreases.\n\n$$\\Delta$$Q = nC$_{P}$$$\\Delta$$T = $$-$$ve\n\nHence heat is lost.\n\n$$\\Delta$$W = nR$$\\Delta$$T = $$-$$ve\n\nHence, work is done on the gas.\n\nProcess, B $$\\to$$ C,\n\nIt is a isochoric process.\n\nV = constant, P $$\\propto$$ T\n\n$$\\because$$ P$_{C}$ < P$_{B}$ $$\\Rightarrow$$ T$_{C}$ < T$_{B}$\n\n$$\\Delta$$U = nC$_{V}$$$\\Delta$$T = $$-$$ve\n\nHence, internal energy decreases.\n\n$$\\Delta$$W = 0, $$\\Delta$$Q = $$\\Delta$$U = $$-$$ve\n\nHence, heat is lost.\n\nProcess C $$\\to$$ D,\n\nIt is a isobaric process.\n\nP = constant, V $$\\propto$$ T\n\n$$\\because$$ V$_{D}$ > V$_{C}$ $$\\Rightarrow$$ T$_{D}$ > T$_{C}$\n\n$$\\Delta$$U = nC$_{V}$$$\\Delta$$T = +ve\n\nHence internal energy increases.\n\n$$\\Delta$$Q = nC$_{P}$$$\\Delta$$T = +ve\n\nHence, heat is gained.\n\n$$\\Delta$$W = nR$$\\Delta$$T = +ve\n\nHence, work is done by the gas.\n\nProcess, D $$\\to$$ A\n\nAccording to ideal gas equation\n\n$${{{P_A}{V_A}} \\over {{T_A}}} = {{{P_D}{V_D}} \\over {{T_D}}} \\Rightarrow {{(3P)(3V)} \\over {{T_A}}} = {{(P)(9V)} \\over {{T_D}}} \\Rightarrow {T_D} = {T_A}$$\n\nHence, it is a isothermal process.\n\n$$\\therefore$$ $$\\Delta$$U = 0\n\n$$\\because$$ V$_{A}$ < V$_{D}$\n\n$$\\Delta$$W = $$-$$ve, hence work done is done on the gas.\n\n$$\\Delta$$Q = $$\\Delta$$W = $$-$$ve, hence heat is lost.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_150599ffbd82c0c9f13499da.png)\n\nProcess A $$\\to$$ B,\n\nIt is a isobaric process\n\nP = constant, V $$\\propto$$ T\n\n$$\\because$$ V$_{B}$ < V$_{A}$ $$\\Rightarrow$$ T$_{B}$ < T$_{A}$\n\n$$\\Delta$$U = nC$_{V}$$$\\Delta$$T = $$-$$ve\n\nHence internal energy decreases.\n\n$$\\Delta$$Q = nC$_{P}$$$\\Delta$$T = $$-$$ve\n\nHence heat is lost.\n\n$$\\Delta$$W = nR$$\\Delta$$T = $$-$$ve\n\nHence, work is done on the gas.\n\nProcess, B $$\\to$$ C,\n\nIt is a isochoric process.\n\nV = constant, P $$\\propto$$ T\n\n$$\\because$$ P$_{C}$ < P$_{B}$ $$\\Rightarrow$$ T$_{C}$ < T$_{B}$\n\n$$\\Delta$$U = nC$_{V}$$$\\Delta$$T = $$-$$ve\n\nHence, internal energy decreases.\n\n$$\\Delta$$W = 0, $$\\Delta$$Q = $$\\Delta$$U = $$-$$ve\n\nHence, heat is lost.\n\nProcess C $$\\to$$ D,\n\nIt is a isobaric process.\n\nP = constant, V $$\\propto$$ T\n\n$$\\because$$ V$_{D}$ > V$_{C}$ $$\\Rightarrow$$ T$_{D}$ > T$_{C}$\n\n$$\\Delta$$U = nC$_{V}$$$\\Delta$$T = +ve\n\nHence internal energy increases.\n\n$$\\Delta$$Q = nC$_{P}$$$\\Delta$$T = +ve\n\nHence, heat is gained.\n\n$$\\Delta$$W = nR$$\\Delta$$T = +ve\n\nHence, work is done by the gas.\n\nProcess, D $$\\to$$ A\n\nAccording to ideal gas equation\n\n$${{{P_A}{V_A}} \\over {{T_A}}} = {{{P_D}{V_D}} \\over {{T_D}}} \\Rightarrow {{(3P)(3V)} \\over {{T_A}}} = {{(P)(9V)} \\over {{T_D}}} \\Rightarrow {T_D} = {T_A}$$\n\nHence, it is a isothermal process.\n\n$$\\therefore$$ $$\\Delta$$U = 0\n\n$$\\because$$ V$_{A}$ < V$_{D}$\n\n$$\\Delta$$W = $$-$$ve, hence work done is done on the gas.\n\n$$\\Delta$$Q = $$\\Delta$$W = $$-$$ve, hence heat is lost.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46549,7 +46549,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "A ball of mass 0.2 kg rests on a vertical post of height 5 m. A bullet\nof mass 0.01 kg, traveling with a velocity V m/s in a horizontal\ndirection, hits the center of the ball. After the collision, the ball and\nbullet travel independently. The ball hits the ground at a distance of\n20 m and the bullet at a distance of 100 m from the foot of the post.\nThe velocity V of the bullet is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2jmg9rn/055e3b55-cec9-4572-a077-76dff48a89a5/be633c30-c748-11ec-8aaf-d9798c3d819c/file-1l2jmg9ro.png)",
+      "questionText": "A ball of mass 0.2 kg rests on a vertical post of height 5 m. A bullet\nof mass 0.01 kg, traveling with a velocity V m/s in a horizontal\ndirection, hits the center of the ball. After the collision, the ball and\nbullet travel independently. The ball hits the ground at a distance of\n20 m and the bullet at a distance of 100 m from the foot of the post.\nThe velocity V of the bullet is\n\n![fig](/question-assets/jee-advanced-pyq/img_b502cc6b111a9e0be1350765.png)",
       "questionType": "single_correct",
       "options": [
         "250 m/s",
@@ -46576,7 +46576,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "A long insulated copper wire is closely wound as a spiral of N turns. The spiral has inner radius a and outer radius b. The spiral lies in the xy-plane and a steady current I flows through the wire. The z-component of the magnetic field at the centre of the spiral is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2mkccop/cb40a41e-c61d-4653-a96a-85248c5f9f63/d9186290-c8e6-11ec-8c2d-13f33da2fbe1/file-1l2mkccoq.png)",
+      "questionText": "A long insulated copper wire is closely wound as a spiral of N turns. The spiral has inner radius a and outer radius b. The spiral lies in the xy-plane and a steady current I flows through the wire. The z-component of the magnetic field at the centre of the spiral is\n\n![fig](/question-assets/jee-advanced-pyq/img_17c3a5b290136cc68a46233f.png)",
       "questionType": "single_correct",
       "options": [
         "$${{{\\mu _0}NI} \\over {2(b - a)}}\\ln \\left( {{b \\over a}} \\right)$$",
@@ -46627,7 +46627,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "Two solid spheres A and B of equal volumes but of different densities d$_{A}$ and d$_{B}$ are connected by a string. They are fully immersed in a fluid of density d$_{F}$. They get arranged into an equilibrium state as shown in the figure with a tension in the string. The arrangement is possible only if\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2mkuwuo/bd1760f2-e07f-4ae7-9d10-bb1ad686e6ae/dd3ccd00-c8e8-11ec-8c2d-13f33da2fbe1/file-1l2mkuwup.png)",
+      "questionText": "Two solid spheres A and B of equal volumes but of different densities d$_{A}$ and d$_{B}$ are connected by a string. They are fully immersed in a fluid of density d$_{F}$. They get arranged into an equilibrium state as shown in the figure with a tension in the string. The arrangement is possible only if\n\n![fig](/question-assets/jee-advanced-pyq/img_adff85a8579dbc829b938073.png)",
       "questionType": "multi_correct",
       "options": [
         "d$_{A}$ < d$_{F}$",
@@ -46636,7 +46636,7 @@
         "d$_{A}$ + d$_{B}$ = 2d$_{F}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let V be the volume of each sphere and let T be the tension in the string.\n\nBuoyant force on sphere A is U$_{A}$ = d$_{F}$Vg\n\nBuoyant force on sphere B is U$_{B}$ = d$_{F}$Vg\n\nWeight of A is W$_{A}$ = d$_{A}$Vg\n\nWeight of B is W$_{B}$ = d$_{B}$Vg\n\nThe free body diagrams of A and B are as follows. (see Fig. 11.34)\n\nFor equilibrium,\n\nU$_{A}$ = T + W$_{A}$ and U$_{B}$ + T = W$_{B}$\n\ni.e. d$_{F}$Vg = T + d$_{A}$Vg ..... (i)\n\nand d$_{F}$Vg + T = d$_{B}$Vg .... (ii)\n\nFrom Eq. (i) $${d_F} = {T \\over {Vg}} + {d_A}$$. Hence, d$_{F}$ > d$_{A}$. So choice (a) is correct.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2ml18kb/5df75cce-7990-49d2-91e0-d215ab13af3b/8d23c6b0-c8e9-11ec-8c2d-13f33da2fbe1/file-1l2ml18kc.png)\n\nFrom Eq. (ii) $${d_B} = {T \\over {Vg}} + {d_F}$$. Hence d$_{B}$ > d$_{F}$. So choice (b) is also correct.\n\nEliminating T from Eqs. (i) and (ii) we get $$2{d_F} = {d_A} + {d_B}$$, which is choice (d).\n\nSo, the correct choices are (a), (b) and (d).",
+      "explanation": "Let V be the volume of each sphere and let T be the tension in the string.\n\nBuoyant force on sphere A is U$_{A}$ = d$_{F}$Vg\n\nBuoyant force on sphere B is U$_{B}$ = d$_{F}$Vg\n\nWeight of A is W$_{A}$ = d$_{A}$Vg\n\nWeight of B is W$_{B}$ = d$_{B}$Vg\n\nThe free body diagrams of A and B are as follows. (see Fig. 11.34)\n\nFor equilibrium,\n\nU$_{A}$ = T + W$_{A}$ and U$_{B}$ + T = W$_{B}$\n\ni.e. d$_{F}$Vg = T + d$_{A}$Vg ..... (i)\n\nand d$_{F}$Vg + T = d$_{B}$Vg .... (ii)\n\nFrom Eq. (i) $${d_F} = {T \\over {Vg}} + {d_A}$$. Hence, d$_{F}$ > d$_{A}$. So choice (a) is correct.\n\n![fig](/question-assets/jee-advanced-pyq/img_56b92732e1277d3616773a2c.png)\n\nFrom Eq. (ii) $${d_B} = {T \\over {Vg}} + {d_F}$$. Hence d$_{B}$ > d$_{F}$. So choice (b) is also correct.\n\nEliminating T from Eqs. (i) and (ii) we get $$2{d_F} = {d_A} + {d_B}$$, which is choice (d).\n\nSo, the correct choices are (a), (b) and (d).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46743,10 +46743,10 @@
       "questionText": "A light ray travelling in glass medium is incident on glass-air interface at an angle of incidence $$\\theta$$. The reflected (R) and transmitted (T) intensities, both as function of $$\\theta$$, are plotted. The correct sketch is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2mkk70q/915c3031-d677-490c-ae72-861c7c9eb8b5/b3310ea0-c8e7-11ec-8c2d-13f33da2fbe1/file-1l2mkk70r.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2mkl5ny/a5067b4d-9659-40b7-9b86-916f9eae5eed/cdf467f0-c8e7-11ec-8c2d-13f33da2fbe1/file-1l2mkl5nz.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2mklrek/813e977d-9d72-4114-a2ac-43242555ea54/debf43c0-c8e7-11ec-8c2d-13f33da2fbe1/file-1l2mklrel.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l2mkmqwg/66dfab29-6a0b-4880-9b1c-f7ccaa146afe/fa2b1210-c8e7-11ec-8c2d-13f33da2fbe1/file-1l2mkmqwh.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_0f5cfb8ca2a94a790e038217.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b773094dfef6d882c33a1998.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b364efcc38c821a24af3287d.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_040c518d11c2fcf91250f887.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "If I is the intensity of the incident light then R + T = I. Since the incident ray is travelling in a denser medium (glass), it will be totally reflected at a certain critical angle $$\\theta$$$_{c}$. For $$\\theta$$ < $$\\theta$$$_{c}$ a part of the incident intensity is reflected and the remaining part is transmitted. But for $$\\theta$$ > $$\\theta$$$_{c}$, there is no refracted ray. Hence for $$\\theta$$ > $$\\theta$$$_{c}$, the value of R is 100%. Hence the only correct option is (c).",
@@ -46767,7 +46767,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "Column I shows four systems, each of the same length L, for producing standing waves. The lowest possible natural frequency of a system is called its fundamental frequency, whose wavelength is denoted as $$\\lambda$$$_{f}$. Match each system with statements given in Column II describing the nature and wavelength of the standing waves :\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2mmkaa6/a5af4f3b-0838-4def-8e71-b3d84f3d2130/87f852e0-c8ef-11ec-8c2d-13f33da2fbe1/file-1l2mmkaa7.png)",
+      "questionText": "Column I shows four systems, each of the same length L, for producing standing waves. The lowest possible natural frequency of a system is called its fundamental frequency, whose wavelength is denoted as $$\\lambda$$$_{f}$. Match each system with statements given in Column II describing the nature and wavelength of the standing waves :\n\n![fig](/question-assets/jee-advanced-pyq/img_5b5c22e7636ef60e67d0e0ef.png)",
       "questionType": "single_correct",
       "options": [
         "(A)$$\\to$$(T); (B)$$\\to$$(P), (S); (C)$$\\to$$(Q), (S); (D)$$\\to$$(Q)",
@@ -46794,7 +46794,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "A thin ring of mass 2 kg and radius 0.5 m is rolling without on a horizontal plane with velocity 1 m/s. A small ball of mass 0.1 kg, moving with velocity 20 m/s in the opposite direction hits the ring at a height of 0.75 m and goes vertically up with velocity 10 m/s. Immediately after the collision,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2mm234u/ed37b03f-fa71-4885-9dc0-f974dcc13836/8de237e0-c8ed-11ec-8c2d-13f33da2fbe1/file-1l2mm234v.png)",
+      "questionText": "A thin ring of mass 2 kg and radius 0.5 m is rolling without on a horizontal plane with velocity 1 m/s. A small ball of mass 0.1 kg, moving with velocity 20 m/s in the opposite direction hits the ring at a height of 0.75 m and goes vertically up with velocity 10 m/s. Immediately after the collision,\n\n![fig](/question-assets/jee-advanced-pyq/img_91eb0a897018e8be5c64fdd6.png)",
       "questionType": "multi_correct",
       "options": [
         "the ring has pure rotation about its stationary CM.",
@@ -46825,7 +46825,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "A block of mass 0.18 kg is attached to a spring of force-constant 2 N/m. The\ncoefficient of friction between the block and the floor is 0.1. Initially the\nblock is at rest and the spring is un-stretched. An impulse is given to the\nblock as shown in the figure. The block slides a distance of 0.06 m and\ncomes to rest for the first time. The initial velocity of the block in m/s is\nV = N/10. Then N is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2jfj8nb/26b37588-c6bf-4721-b3f4-438fcf9c4ad0/b10ba970-c72d-11ec-9e4a-bf17a41218c9/file-1l2jfj8nc.png)",
+      "questionText": "A block of mass 0.18 kg is attached to a spring of force-constant 2 N/m. The\ncoefficient of friction between the block and the floor is 0.1. Initially the\nblock is at rest and the spring is un-stretched. An impulse is given to the\nblock as shown in the figure. The block slides a distance of 0.06 m and\ncomes to rest for the first time. The initial velocity of the block in m/s is\nV = N/10. Then N is\n\n![fig](/question-assets/jee-advanced-pyq/img_1fd1446886fb7a790b96adee.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -47571,7 +47571,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "Match the statements given in Column I with the intervals/union of intervals given in Column II :\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2wrw242/079f1721-8416-43b8-a3af-41da6c7fc897/33828740-ce84-11ec-901b-8be36c28b5b2/file-1l2wrw244.png)",
+      "questionText": "Match the statements given in Column I with the intervals/union of intervals given in Column II :\n\n![fig](/question-assets/jee-advanced-pyq/img_e13d1535a31bd47aab8ccdbd.png)",
       "questionType": "single_correct",
       "options": [
         "(A) $$\\to$$ (S), (B) $$\\to$$ (T), (C) $$\\to$$ (P), (D) $$\\to$$ (Q)",
@@ -48592,7 +48592,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The structure of aldohexose in D-configuration can be represented as\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2639n2v/c2f4dade-52ee-4183-be08-e98560e14dc3/881c1b60-bfd7-11ec-afa1-39217b76a6f3/file-1l2639n2w.png)",
+      "explanation": "The structure of aldohexose in D-configuration can be represented as\n\n![fig](/question-assets/jee-advanced-pyq/img_3a139ac87ba92201813bcedb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49578,7 +49578,7 @@
         "The voltage across 50 $$\\Omega$$ resistor = 10 V."
       ],
       "correctOptionIndex": 0,
-      "explanation": "Here, $$\\Omega$$ = 100 rad/s, L = 0.5 H, C = 100 $$\\mu$$F, V = 20 V\n\n$$\\therefore$$ $${X_L} = \\omega L = 100 \\times 0.5 = 50\\,\\Omega $$\n\n$${X_C} = {1 \\over {\\omega C}} = {1 \\over {100 \\times 100 \\times {{10}^{ - 6}}}} = 100\\,\\Omega $$\n\nImpedance across capacitor,\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26hd1xf/35bba064-d7f5-4830-bcf4-bddf6a8ab51e/a6d11c40-c00e-11ec-a044-ebcae61a6b20/file-1l26hd1xg.png)\n\n$${Z_1} = \\sqrt {{R^2} + X_C^2} $$\n\n$$ = \\sqrt {{{(100)}^2} + {{(100)}^2}} $$\n\n$${Z_1} = 100\\sqrt 2 \\,\\Omega $$\n\n$$\\therefore$$ $${I_1} = {{20} \\over {100\\sqrt 2 }} = {1 \\over {5\\sqrt 2 }}\\,A$$\n\nVoltage across 100 $$\\Omega$$\n\n$$V = {I_1} \\times 100 = {1 \\over {5\\sqrt 2 }} \\times 100 = 10\\sqrt 2 \\,V$$\n\nImpedance across inductance,\n\n$${Z_2} = \\sqrt {{R^2} + {{({X_L})}^2}} = \\sqrt {{{(50)}^2} + {{(50)}^2}} $$\n\n$${Z_2} = 50\\sqrt 2 \\,\\Omega $$\n\n$$\\therefore$$ $${I_2} = {{20} \\over {50\\sqrt 2 }} = {2 \\over {5\\sqrt 2 }} = {{\\sqrt 2 } \\over 5}$$\n\nNow, voltage across $$50\\,\\Omega = {{\\sqrt 2 } \\over 5} \\times 50 = 10\\sqrt 2 $$\n\n$${I_1} = {1 \\over {5\\sqrt 2 }}A$$ at 45$$^\\circ$$ leading\n\n$${I_2} = {{\\sqrt 2 } \\over 5}A$$ at 45$$^\\circ$$ lagging\n\n$$\\therefore$$ Current through circuit\n\n$${I_{net}} = \\sqrt {I_1^2 + I_2^2} = \\sqrt {{{\\left( {{1 \\over {5\\sqrt 2 }}} \\right)}^2} + \\left( {{{\\sqrt 2 } \\over 5}} \\right)} = 0.3\\,A$$",
+      "explanation": "Here, $$\\Omega$$ = 100 rad/s, L = 0.5 H, C = 100 $$\\mu$$F, V = 20 V\n\n$$\\therefore$$ $${X_L} = \\omega L = 100 \\times 0.5 = 50\\,\\Omega $$\n\n$${X_C} = {1 \\over {\\omega C}} = {1 \\over {100 \\times 100 \\times {{10}^{ - 6}}}} = 100\\,\\Omega $$\n\nImpedance across capacitor,\n\n![fig](/question-assets/jee-advanced-pyq/img_576f7541b162d8227a629366.png)\n\n$${Z_1} = \\sqrt {{R^2} + X_C^2} $$\n\n$$ = \\sqrt {{{(100)}^2} + {{(100)}^2}} $$\n\n$${Z_1} = 100\\sqrt 2 \\,\\Omega $$\n\n$$\\therefore$$ $${I_1} = {{20} \\over {100\\sqrt 2 }} = {1 \\over {5\\sqrt 2 }}\\,A$$\n\nVoltage across 100 $$\\Omega$$\n\n$$V = {I_1} \\times 100 = {1 \\over {5\\sqrt 2 }} \\times 100 = 10\\sqrt 2 \\,V$$\n\nImpedance across inductance,\n\n$${Z_2} = \\sqrt {{R^2} + {{({X_L})}^2}} = \\sqrt {{{(50)}^2} + {{(50)}^2}} $$\n\n$${Z_2} = 50\\sqrt 2 \\,\\Omega $$\n\n$$\\therefore$$ $${I_2} = {{20} \\over {50\\sqrt 2 }} = {2 \\over {5\\sqrt 2 }} = {{\\sqrt 2 } \\over 5}$$\n\nNow, voltage across $$50\\,\\Omega = {{\\sqrt 2 } \\over 5} \\times 50 = 10\\sqrt 2 $$\n\n$${I_1} = {1 \\over {5\\sqrt 2 }}A$$ at 45$$^\\circ$$ leading\n\n$${I_2} = {{\\sqrt 2 } \\over 5}A$$ at 45$$^\\circ$$ lagging\n\n$$\\therefore$$ Current through circuit\n\n$${I_{net}} = \\sqrt {I_1^2 + I_2^2} = \\sqrt {{{\\left( {{1 \\over {5\\sqrt 2 }}} \\right)}^2} + \\left( {{{\\sqrt 2 } \\over 5}} \\right)} = 0.3\\,A$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49690,7 +49690,7 @@
         "the emf induced in the loop is finite if the current decreases at a steady state."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The magnetic field due to an infinitely long conductor is circumferential.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26hlply/5e0ba735-e0aa-4159-9c3c-8ea9774ce8b3/97952860-c00f-11ec-8e78-8beb702b8cb9/file-1l26hlplz.png)\n\nSince this conductor is placed along the diameter of circular loop (see figure), the total magnetic flux through the circular wire loop is always zero.",
+      "explanation": "The magnetic field due to an infinitely long conductor is circumferential.\n\n![fig](/question-assets/jee-advanced-pyq/img_8fcb3f73ca38f1211bb11bb6.png)\n\nSince this conductor is placed along the diameter of circular loop (see figure), the total magnetic flux through the circular wire loop is always zero.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49892,7 +49892,7 @@
         "![fig](/question-assets/jee-advanced-pyq/img_8f86bf20ccfbd20e93b94c62.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l26hgzz6/d54aa044-c1cd-4f7f-b824-96b034db02cd/148ba020-c00f-11ec-8e78-8beb702b8cb9/file-1l26hgzz7.png)\n\nr = distance of a point from centre.\n\nFor r $$\\le$$ R/2 Using Ampere's circuital law,\n\n$$\\oint {B.\\,dl} $$\n\nor, $$Bl = {\\mu _0}({I_{in}})$$\n\n$$B(2\\pi r) = {\\mu _0}({I_{in}})$$\n\n$$B = {{{\\mu _0}} \\over {2\\pi }}{{{I_{in}}} \\over r}$$ ...... (i)\n\nSince, $${I_{in}} = 0$$ $$\\therefore$$ $$B = 0$$\n\nFor $${R \\over 2} \\le r \\le R$$\n\n$${I_{in}} = \\left[ {\\pi {r^2} - \\pi {{\\left( {{R \\over 2}} \\right)}^2}} \\right]\\sigma $$\n\nHere $$\\sigma$$ = current per unit area.\n\nSubstituting in Eq. (i), we have\n\n$$B = {{{\\mu _0}} \\over {2\\pi }}{{\\left[ {\\pi {r^2} - \\pi {{{R^2}} \\over 2}} \\right]\\sigma } \\over r}$$\n\n$$ = {{{\\mu _0}\\sigma } \\over {2r}}\\left( {{r^2} - {{{R^2}} \\over 4}} \\right)$$\n\nAt $$r = {R \\over 2},\\,B = 0$$\n\nAt $$r = R,\\,B = {{3{\\mu _0}\\sigma R} \\over 8}$$\n\nFor r $$\\ge$$ R\n\n$${I_{in}} = {I_{Total}} = I$$ (say)\n\nTherefore, substituting in Eq. (i), we have\n\n$$B = {{{\\mu _0}} \\over {2\\pi }}.\\,{I \\over r}$$\n\nor, $$B \\propto {1 \\over r}$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_2a61193e82ee056fac7c1e6b.png)\n\nr = distance of a point from centre.\n\nFor r $$\\le$$ R/2 Using Ampere's circuital law,\n\n$$\\oint {B.\\,dl} $$\n\nor, $$Bl = {\\mu _0}({I_{in}})$$\n\n$$B(2\\pi r) = {\\mu _0}({I_{in}})$$\n\n$$B = {{{\\mu _0}} \\over {2\\pi }}{{{I_{in}}} \\over r}$$ ...... (i)\n\nSince, $${I_{in}} = 0$$ $$\\therefore$$ $$B = 0$$\n\nFor $${R \\over 2} \\le r \\le R$$\n\n$${I_{in}} = \\left[ {\\pi {r^2} - \\pi {{\\left( {{R \\over 2}} \\right)}^2}} \\right]\\sigma $$\n\nHere $$\\sigma$$ = current per unit area.\n\nSubstituting in Eq. (i), we have\n\n$$B = {{{\\mu _0}} \\over {2\\pi }}{{\\left[ {\\pi {r^2} - \\pi {{{R^2}} \\over 2}} \\right]\\sigma } \\over r}$$\n\n$$ = {{{\\mu _0}\\sigma } \\over {2r}}\\left( {{r^2} - {{{R^2}} \\over 4}} \\right)$$\n\nAt $$r = {R \\over 2},\\,B = 0$$\n\nAt $$r = R,\\,B = {{3{\\mu _0}\\sigma R} \\over 8}$$\n\nFor r $$\\ge$$ R\n\n$${I_{in}} = {I_{Total}} = I$$ (say)\n\nTherefore, substituting in Eq. (i), we have\n\n$$B = {{{\\mu _0}} \\over {2\\pi }}.\\,{I \\over r}$$\n\nor, $$B \\propto {1 \\over r}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50027,7 +50027,7 @@
         "It is $$\\omega$$ for both cases."
       ],
       "correctOptionIndex": 3,
-      "explanation": "As depicted in the figure shown here, when the system, as a whole, turns by 180$$^\\circ$$, the disc also turns by 180$$^\\circ$$ about vertical axis. Hence, for both cases (a) and (b), the angular speed about the instantaneous axis that passes through the centre of mass is $$\\omega$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26h9qve/0fa9ca0b-31da-42d3-83f7-954b76e64c6c/4ad91aa0-c00e-11ec-a044-ebcae61a6b20/file-1l26h9qvf.png)",
+      "explanation": "As depicted in the figure shown here, when the system, as a whole, turns by 180$$^\\circ$$, the disc also turns by 180$$^\\circ$$ about vertical axis. Hence, for both cases (a) and (b), the angular speed about the instantaneous axis that passes through the centre of mass is $$\\omega$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_cac21f423ee01d28541b2fdb.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -50139,7 +50139,7 @@
         "![fig](/question-assets/jee-advanced-pyq/img_bc0fff8e098eafb991cd7b81.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2641eb2/8c6e9920-dc20-4625-acb8-8e9a29ce2f4f/8bfd45d0-bfda-11ec-b2a1-8f7044a30f04/file-1l2641eb3.png)",
+      "explanation": "The reaction is\n\n![fig](/question-assets/jee-advanced-pyq/img_1d3881bac4db37d8c70f73bc.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50166,7 +50166,7 @@
         "![fig](/question-assets/jee-advanced-pyq/img_b79cd560a0473129b58140be.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The $$\\beta$$-keto acid given in option (B) undergoes decarboxylation most easily because it results in formation of stable product on rearrangement. The reaction taking place is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26hyuln/a0450214-e7ea-4824-9f97-b7c8230e85fa/04f513b0-c011-11ec-8e78-8beb702b8cb9/file-1l26hyulo.png)",
+      "explanation": "The $$\\beta$$-keto acid given in option (B) undergoes decarboxylation most easily because it results in formation of stable product on rearrangement. The reaction taking place is\n\n![fig](/question-assets/jee-advanced-pyq/img_c2d1ee7f5d399cf8fea7e65f.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -50187,13 +50187,13 @@
       "questionText": "In the following reaction sequence, the compound J is an intermediate.\n\n![fig](/question-assets/jee-advanced-pyq/img_6d0ce25453327ce951627afd.png)\n\nJ(C$_{9}$H$_{8}$O$_{2}$) gives effervescence on treatment with NaHCO$_{3}$ and a positive Baeyer's test.\n\nThe compound I is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l261oq6u/bdefbf72-ca4a-479e-904e-405d2ce669f6/59647a70-bfd1-11ec-8746-dbad3dd2fa81/file-1l261oq6v.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_ec88ff58fcd569a96e215579.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_a9ec7f90992e66086d23db54.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_7dd88af543eea9ac461c47bb.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_eb62efe9efb498cf58428571.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In the given reaction, an aromatic aldehyde is condensed with an acid anhydride (Perkin condensation) in the presence of a base to form $$\\alpha$$,$$\\beta$$-unsaturated acid (cinnamic acid). This gives effervescence on reaction with NaHCO$_{3}$ and positive test with Bayer's reagent (1% alkaline KMnO$_{4}$).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26igr31/a9e79479-c703-40e8-9abf-f3c536c2cc13/f6ce43e0-c012-11ec-8e78-8beb702b8cb9/file-1l26igr32.png)",
+      "explanation": "In the given reaction, an aromatic aldehyde is condensed with an acid anhydride (Perkin condensation) in the presence of a base to form $$\\alpha$$,$$\\beta$$-unsaturated acid (cinnamic acid). This gives effervescence on reaction with NaHCO$_{3}$ and positive test with Bayer's reagent (1% alkaline KMnO$_{4}$).\n\n![fig](/question-assets/jee-advanced-pyq/img_a76d0c3c85ed7a94c7984e71.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -50214,13 +50214,13 @@
       "questionText": "In the following reaction sequence, the compound J is an intermediate.\n\n![fig](/question-assets/jee-advanced-pyq/img_6d0ce25453327ce951627afd.png)\n\nJ(C$_{9}$H$_{8}$O$_{2}$) gives effervescence on treatment with NaHCO$_{3}$ and a positive Baeyer's test.\n\nThe compound K is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1l261s0mn/5b620584-09ea-412c-8287-0e1565c59e3b/b4e21bf0-bfd1-11ec-8746-dbad3dd2fa81/file-1l261s0mo.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l261rp3u/3947a4e6-eb04-47d3-8822-75113af03877/abfb83a0-bfd1-11ec-8746-dbad3dd2fa81/file-1l261rp3v.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l261rcm7/9858f30d-3a94-47ef-9c8e-15f117fc17ee/a25592f0-bfd1-11ec-8746-dbad3dd2fa81/file-1l261rcm8.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1l261r0hn/79d61dfe-757a-4619-8fbb-23842176a5f3/98f780b0-bfd1-11ec-8746-dbad3dd2fa81/file-1l261r0ho.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_74545fadf1fc594b8193d892.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_28f10772da518293a9560bfa.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7c057b9b5c12da3db92584f7.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_96b851b55a6ab4f13e4d96c6.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction sequence is\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26ic991/7b3cc268-eb1e-4ffe-900f-753987b52794/79cb1760-c012-11ec-8e78-8beb702b8cb9/file-1l26ic992.png)",
+      "explanation": "The reaction sequence is\n\n![fig](/question-assets/jee-advanced-pyq/img_678fc6813d79167f06df1d84.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50238,7 +50238,7 @@
       "examType": "JEE Advanced",
       "year": 2012,
       "shiftOrSet": "IIT JEE 2012 Paper 2 Offline",
-      "questionText": "With reference to the scheme given, which of the given statement(s) about T, U, V and W is(are) correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26ajj93/dbf91985-3ee2-4f37-8a8a-1a5cc0edac59/fb266b80-bff3-11ec-9807-3fb7842b4dc6/file-1l26ajj94.png)",
+      "questionText": "With reference to the scheme given, which of the given statement(s) about T, U, V and W is(are) correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_dc6e5fe65389897d0334ba8f.png)",
       "questionType": "multi_correct",
       "options": [
         "T is soluble in hot aqueous NaOH.",
@@ -50247,7 +50247,7 @@
         "V gives effervescence on treatment with aqueous NaHCO$_{3}$."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reactions involved are as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26i864x/cf529531-2bbf-4f55-ade5-e01256f1c789/0826af20-c012-11ec-8e78-8beb702b8cb9/file-1l26i864y.png)",
+      "explanation": "The reactions involved are as follows:\n\n![fig](/question-assets/jee-advanced-pyq/img_7eeb529695c0627a22993128.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -50270,7 +50270,7 @@
       "examType": "JEE Advanced",
       "year": 2012,
       "shiftOrSet": "IIT JEE 2012 Paper 2 Offline",
-      "questionText": "Which of the given statement(s) about N, O, P and Q with respect to M is(are) correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26alolj/13c081c6-7f8f-431d-8d3c-1f44263a1efe/36e5ad70-bff4-11ec-9807-3fb7842b4dc6/file-1l26alolk.png)",
+      "questionText": "Which of the given statement(s) about N, O, P and Q with respect to M is(are) correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_c230b794ae6b8df4c0e6fc4b.png)",
       "questionType": "multi_correct",
       "options": [
         "M and N are non-minor image stereoisomers.",
@@ -50279,7 +50279,7 @@
         "None of these."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The relation between the given compounds can be determined assigning them R and S configuration. The given structures can be represented as\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26imx8x/73137c8d-9c35-4c4e-b1ce-c39a286f9679/a26c2230-c013-11ec-8e78-8beb702b8cb9/file-1l26imx8z.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26io5u3/cb7b53e8-fe9d-4679-bdda-5c95a8549628/c4dd45b0-c013-11ec-8e78-8beb702b8cb9/file-1l26io5u4.png)\n\nM and N are diastereomers.\n\nM and O are identical.\n\nM and P are enantiomers (non-superimposable mirror images).\n\nM and Q are diastereomers.",
+      "explanation": "The relation between the given compounds can be determined assigning them R and S configuration. The given structures can be represented as\n\n![fig](/question-assets/jee-advanced-pyq/img_ba216668b3d4c6385c2bbfe7.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_d01b979b95f243f0aff83338.png)\n\nM and N are diastereomers.\n\nM and O are identical.\n\nM and P are enantiomers (non-superimposable mirror images).\n\nM and Q are diastereomers.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50311,7 +50311,7 @@
         "see-saw."
       ],
       "correctOptionIndex": 3,
-      "explanation": "The electronic configuration of Xe is 5s$^{2}$ 5p$^{6}$; and that of Xe in excited state is 5s$^{2}$ 5p$^{5}$ 5d$^{1}$. The hybridisation is sp$^{3}$d and geometry is see-saw. The actual shape is trigonal bipyramidal but due to the preaence of lone pair it gets distorted to see-saw structure.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26hvc85/3fb52983-347e-4e04-8f07-796b439d3623/a355ed50-c010-11ec-8e78-8beb702b8cb9/file-1l26hvc86.png)",
+      "explanation": "The electronic configuration of Xe is 5s$^{2}$ 5p$^{6}$; and that of Xe in excited state is 5s$^{2}$ 5p$^{5}$ 5d$^{1}$. The hybridisation is sp$^{3}$d and geometry is see-saw. The actual shape is trigonal bipyramidal but due to the preaence of lone pair it gets distorted to see-saw structure.\n\n![fig](/question-assets/jee-advanced-pyq/img_342494ff87cfc44b730fce34.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -50338,7 +50338,7 @@
         "square planar and tetrahedral."
       ],
       "correctOptionIndex": 2,
-      "explanation": "The configuration of Ni = 3d$^{8}$ 4s$^{2}$ and that of Ni$^{2+}$ = 3d$^{8}$.\n\nIn paramagnetic state, the hybridisation is sp$^{3}$ and geometry is tetrahedral.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l2659rcs/fed4798c-0c3b-49c7-b1a5-5aa7ea33c595/5dabb8b0-bfdf-11ec-927e-3394d6caf310/file-1l2659rct.png)\n\nIn diamagnetic state, the hybridisation is dsp$^{2}$ and geometry is square planar.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l265c20u/c4a79ef7-dcb3-43fe-8e8e-6ee008d86333/9d87d5e0-bfdf-11ec-951c-b3a14118c73b/file-1l265c20v.png)",
+      "explanation": "The configuration of Ni = 3d$^{8}$ 4s$^{2}$ and that of Ni$^{2+}$ = 3d$^{8}$.\n\nIn paramagnetic state, the hybridisation is sp$^{3}$ and geometry is tetrahedral.\n\n![fig](/question-assets/jee-advanced-pyq/img_9933240e7772d8368e8d14f6.png)\n\nIn diamagnetic state, the hybridisation is dsp$^{2}$ and geometry is square planar.\n\n![fig](/question-assets/jee-advanced-pyq/img_34c4ffe02f498e835c69b88c.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -50356,7 +50356,7 @@
       "examType": "JEE Advanced",
       "year": 2012,
       "shiftOrSet": "IIT JEE 2012 Paper 2 Offline",
-      "questionText": "For the given aqueous reactions, which of the statement(s) is(are) true?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26ahj0p/f5257576-3303-4423-bce8-7aa2ed172ce9/c359e790-bff3-11ec-9807-3fb7842b4dc6/file-1l26ahj0q.png)",
+      "questionText": "For the given aqueous reactions, which of the statement(s) is(are) true?\n\n![fig](/question-assets/jee-advanced-pyq/img_0c0097f280afe71b0f754108.png)",
       "questionType": "multi_correct",
       "options": [
         "The first reaction is a redox reaction.",
@@ -50608,7 +50608,7 @@
       "examType": "JEE Advanced",
       "year": 2012,
       "shiftOrSet": "IIT JEE 2012 Paper 2 Offline",
-      "questionText": "The given graphs/data I, II, III and IV represent general trends observed for different physisorption and chemisorption processes under mild conditions of temperature and pressure. Which of the following choice(s) about I, II, III and IV is(are) correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26ant5a/6f546f7d-5142-41a0-9efb-b5b9fd88c8f1/720776e0-bff4-11ec-9807-3fb7842b4dc6/file-1l26ant5b.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26aol77/3137474a-8a64-4119-9591-09ad2470fe65/87b31a30-bff4-11ec-9807-3fb7842b4dc6/file-1l26aol78.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26apb9q/87764803-5d87-47aa-bce1-aed79b7948ea/9bd696e0-bff4-11ec-9807-3fb7842b4dc6/file-1l26apb9r.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1l26aq51p/cc2cd976-0900-4be7-b19d-f4555fdb702e/b2d742e0-bff4-11ec-9807-3fb7842b4dc6/file-1l26aq51q.png)",
+      "questionText": "The given graphs/data I, II, III and IV represent general trends observed for different physisorption and chemisorption processes under mild conditions of temperature and pressure. Which of the following choice(s) about I, II, III and IV is(are) correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_4c37a36f2a8e4b841b40cdcf.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_48c2e95f1cc54d001d928a78.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_4694e4b76588fd3447d44449.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_e0d0b5f9237a51527f975b08.png)",
       "questionType": "multi_correct",
       "options": [
         "I is physisorption and II is chemisorption.",
@@ -50639,7 +50639,7 @@
       "examType": "JEE Advanced",
       "year": 2012,
       "shiftOrSet": "IIT JEE 2012 Paper 2 Offline",
-      "questionText": "The reversible expansion of an ideal gas under adiabatic and isothermal conditions is shown in the figure. Which of the following statement(s) is(are) correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/1l269v4xb/197d8ae1-3b63-42da-b709-a7e2c0a6891c/54a9a3f0-bff1-11ec-8651-d94561061062/file-1l269v4xc.png)",
+      "questionText": "The reversible expansion of an ideal gas under adiabatic and isothermal conditions is shown in the figure. Which of the following statement(s) is(are) correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_39e9fa6daa6b9fc4cfb4d8c5.png)",
       "questionType": "multi_correct",
       "options": [
         "T$_{1}$ = T$_{2}$",
@@ -76145,7 +76145,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1l30xz9r4/5b17bc2c-6528-4339-825a-aa0e7bd70813/2635f200-d0cf-11ec-9372-d31f6f396ecf/file-1l30xz9r5.png)\n\nSwitch connected to position P\n\n$${V_A} - 1\\,.\\,{i_1} - 1 + 2 - 2{i_1} = {V_A}$$\n\n$$3{i_1} = 1$$\n\n$${i_1} = {1 \\over 3}A$$\n\nNow, $${V_A} - 1\\,.\\,{i_1} - 1 = {V_B}$$\n\n$${V_A} - {V_B} = 1 + {i_1} = {4 \\over 3}V$$\n\nPotential drop across capacitor, $$\\Delta V = {4 \\over 3}V$$\n\n$$\\therefore$$ Charge on capacitor, $${q_1} = C\\Delta V = 1 \\times {4 \\over 3}\\mu C$$\n\n$${q_1} = 1.33\\mu C$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_3658d52717dc200f316333a4.png)\n\nSwitch connected to position P\n\n$${V_A} - 1\\,.\\,{i_1} - 1 + 2 - 2{i_1} = {V_A}$$\n\n$$3{i_1} = 1$$\n\n$${i_1} = {1 \\over 3}A$$\n\nNow, $${V_A} - 1\\,.\\,{i_1} - 1 = {V_B}$$\n\n$${V_A} - {V_B} = 1 + {i_1} = {4 \\over 3}V$$\n\nPotential drop across capacitor, $$\\Delta V = {4 \\over 3}V$$\n\n$$\\therefore$$ Charge on capacitor, $${q_1} = C\\Delta V = 1 \\times {4 \\over 3}\\mu C$$\n\n$${q_1} = 1.33\\mu C$$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -76169,7 +76169,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Switch at position Q\n\n![fig](https://app-content.cdn.examgoal.net/image/1l30xuxnr/01eb16b2-4234-4562-926e-5b9db9906faa/ada1df70-d0ce-11ec-bc84-cf2f4c1919d3/file-1l30xuxns.png)\n\n$${V_A} - 1\\,.\\,{i_2} + 2 - 2{i_2} = {V_A}$$\n\n$$3{i_2} = 2$$\n\n$$ \\Rightarrow {i_2} = {2 \\over 3}A$$\n\nNow, $${V_A} - \\,{i_2} \\times 1 = {V_B}$$\n\n$${V_A} - {V_B} = {i_2} \\times 1 = {2 \\over 3}V$$\n\nPotential difference across capacitor, $$\\Delta V = {2 \\over 3}V$$\n\n$$\\therefore$$ Charge on capacitor, $${q_2} = C\\Delta V = 1 \\times {2 \\over 3} = 0.67\\mu C$$",
+      "explanation": "Switch at position Q\n\n![fig](/question-assets/jee-advanced-pyq/img_f3cb50f543f3100504790922.png)\n\n$${V_A} - 1\\,.\\,{i_2} + 2 - 2{i_2} = {V_A}$$\n\n$$3{i_2} = 2$$\n\n$$ \\Rightarrow {i_2} = {2 \\over 3}A$$\n\nNow, $${V_A} - \\,{i_2} \\times 1 = {V_B}$$\n\n$${V_A} - {V_B} = {i_2} \\times 1 = {2 \\over 3}V$$\n\nPotential difference across capacitor, $$\\Delta V = {2 \\over 3}V$$\n\n$$\\therefore$$ Charge on capacitor, $${q_2} = C\\Delta V = 1 \\times {2 \\over 3} = 0.67\\mu C$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
