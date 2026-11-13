@@ -1,0 +1,75 @@
+{
+  "banks": [
+    {
+      "id": "comedk-community-pyq",
+      "file": "comedk-pyq.json",
+      "title": "COMEDK community PYQs",
+      "exam": "COMEDK",
+      "description": "COMEDK community-source engineering PYQs: 11 shift collections and 1979 keyed questions. Coverage and keys are not independently verified; original question order is not preserved. Images use external CDN links and are not yet downloaded.",
+      "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3; source figure URLs use cdn.examgoal.net. Rights and accuracy should be verified.",
+      "questionCount": 1979,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "comedk-2020",
+          "title": "Comedk 2020 (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2021",
+          "title": "Comedk 2021 (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2022",
+          "title": "Comedk 2022 (community collection)",
+          "questionCount": 179
+        },
+        {
+          "id": "comedk-2023",
+          "title": "Comedk 2023 (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2023-evening-shift",
+          "title": "Comedk 2023 Evening Shift (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2024-afternoon-shift",
+          "title": "Comedk 2024 Afternoon Shift (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2024-evening-shift",
+          "title": "Comedk 2024 Evening Shift (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2024-morning-shift",
+          "title": "Comedk 2024 Morning Shift (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2025-afternoon-shift",
+          "title": "Comedk 2025 Afternoon Shift (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2025-evening-shift",
+          "title": "Comedk 2025 Evening Shift (community collection)",
+          "questionCount": 180
+        },
+        {
+          "id": "comedk-2025-morning-shift",
+          "title": "Comedk 2025 Morning Shift (community collection)",
+          "questionCount": 180
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/vaibhav25bcs10507-pixel/prj3",
+  "omitted": {
+    "no_or_multiple_keys": 1
+  }
+}
