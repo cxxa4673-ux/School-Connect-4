@@ -35,18 +35,18 @@ jobs:
           persist-credentials: true
       - name: Download a limited batch
         env:
-          BANK: ${{ inputs.bank || 'mht-cet-pyq' }}
+          BANK: ${{ inputs.bank || 'jee-advanced-pyq' }}
         run: |
           set -eu
           case "$BANK" in
             mht-cet-pyq|kcet-pyq|ap-eapcet-pyq|tg-eapcet-pyq|bitsat-pyq|jee-advanced-pyq) ;;
             *) echo "Invalid bank" >&2; exit 1 ;;
           esac
-          python3 scripts/localize-pyq-images.py "data/question-banks/$BANK/$BANK.json" --limit 1 --attempts 1
+          python3 scripts/localize-pyq-images.py "data/question-banks/$BANK/$BANK.json" --limit 100 --attempts 150
           node scripts/check-question-assets.mjs
       - name: Commit downloaded images to this branch
         env:
-          BANK: ${{ inputs.bank || 'mht-cet-pyq' }}
+          BANK: ${{ inputs.bank || 'jee-advanced-pyq' }}
         run: |
           set -eu
           git add "data/question-banks/$BANK/$BANK.json" "public/question-assets/$BANK"
