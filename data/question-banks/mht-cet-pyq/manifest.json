@@ -1,0 +1,337 @@
+{
+  "generatedAt": "2026-11-13T12:59:02.444764+00:00",
+  "banks": [
+    {
+      "id": "mht-cet-pyq-2019-2025",
+      "file": "mht-cet-pyq.json",
+      "title": "MHT CET PYQ 2019–2025 · 64 available shifts · 9800 questions",
+      "exam": "MHT CET",
+      "description": "MHT CET PYQs from a community dataset (2019–2025): 64 available shifts and 9,800 questions. Coverage against all official papers has not been independently verified.",
+      "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3 (MHT CET PCM & PCB PYQs; figures on cdn.examgoal.net).",
+      "questionCount": 9800,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "mht-cet-2019-2nd-may-evening-shift",
+          "title": "MHT CET 2019 2Nd May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2019-2nd-may-morning-shift",
+          "title": "MHT CET 2019 2Nd May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2019-3rd-may-morning-shift",
+          "title": "MHT CET 2019 3Rd May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2020-16th-october-evening-shift",
+          "title": "MHT CET 2020 16Th October Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2020-16th-october-morning-shift",
+          "title": "MHT CET 2020 16Th October Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2020-19th-october-evening-shift",
+          "title": "MHT CET 2020 19Th October Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-20th-september-evening-shift",
+          "title": "MHT CET 2021 20Th September Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-20th-september-morning-shift",
+          "title": "MHT CET 2021 20Th September Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-21th-september-evening-shift",
+          "title": "MHT CET 2021 21Th September Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-21th-september-morning-shift",
+          "title": "MHT CET 2021 21Th September Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-22th-september-evening-shift",
+          "title": "MHT CET 2021 22Th September Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-22th-september-morning-shift",
+          "title": "MHT CET 2021 22Th September Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-23rd-september-evening-shift",
+          "title": "MHT CET 2021 23Rd September Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-23th-septeber-morning-shift",
+          "title": "MHT CET 2021 23Th Septeber Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-24th-september-evening-shift",
+          "title": "MHT CET 2021 24Th September Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2021-24th-september-morning-shift",
+          "title": "MHT CET 2021 24Th September Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2022-11th-august-evening-shift",
+          "title": "MHT CET 2022 11Th August Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-10th-may-evening-shift",
+          "title": "MHT CET 2023 10Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-10th-may-morning-shift",
+          "title": "MHT CET 2023 10Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-11th-may-evening-shift",
+          "title": "MHT CET 2023 11Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-11th-may-morning-shift",
+          "title": "MHT CET 2023 11Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-12th-may-evening-shift",
+          "title": "MHT CET 2023 12Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-12th-may-morning-shift",
+          "title": "MHT CET 2023 12Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-13th-may-evening-shift",
+          "title": "MHT CET 2023 13Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-13th-may-morning-shift",
+          "title": "MHT CET 2023 13Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-14th-may-evening-shift",
+          "title": "MHT CET 2023 14Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-14th-may-morning-shift",
+          "title": "MHT CET 2023 14Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-9th-may-evening-shift",
+          "title": "MHT CET 2023 9Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2023-9th-may-morning-shift",
+          "title": "MHT CET 2023 9Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-10th-may-evening-shift",
+          "title": "MHT CET 2024 10Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-10th-may-morning-shift",
+          "title": "MHT CET 2024 10Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-11th-may-evening-shift",
+          "title": "MHT CET 2024 11Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-11th-may-morning-shift",
+          "title": "MHT CET 2024 11Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-15th-may-evening-shift",
+          "title": "MHT CET 2024 15Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-15th-may-morning-shift",
+          "title": "MHT CET 2024 15Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-16th-may-evening-shift",
+          "title": "MHT CET 2024 16Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-16th-may-morning-shift",
+          "title": "MHT CET 2024 16Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-2nd-may-evening-shift",
+          "title": "MHT CET 2024 2Nd May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-2nd-may-morning-shift",
+          "title": "MHT CET 2024 2Nd May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-3rd-may-evening-shift",
+          "title": "MHT CET 2024 3Rd May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-3rd-may-morning-shift",
+          "title": "MHT CET 2024 3Rd May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-4th-may-evening-shift",
+          "title": "MHT CET 2024 4Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-4th-may-morning-shift",
+          "title": "MHT CET 2024 4Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-9th-may-evening-shift",
+          "title": "MHT CET 2024 9Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2024-9th-may-morning-shift",
+          "title": "MHT CET 2024 9Th May Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-pcb-2024-22th-april-evening-shift",
+          "title": "MHT CET PCB 2024 22Th April Evening Shift",
+          "questionCount": 200
+        },
+        {
+          "id": "mht-cet-pcb-2024-22th-april-morning-shift",
+          "title": "MHT CET PCB 2024 22Th April Morning Shift",
+          "questionCount": 200
+        },
+        {
+          "id": "mht-cet-2025-19th-april-evening-shift",
+          "title": "MHT CET 2025 19Th April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-19th-april-morning-shift",
+          "title": "MHT CET 2025 19Th April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-20th-april-evening-shift",
+          "title": "MHT CET 2025 20Th April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-20th-april-morning-shift",
+          "title": "MHT CET 2025 20Th April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-21st-april-evening-shift",
+          "title": "MHT CET 2025 21St April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-21st-april-morning-shift",
+          "title": "MHT CET 2025 21St April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-22nd-april-evening-shift",
+          "title": "MHT CET 2025 22Nd April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-22nd-april-morning-shift",
+          "title": "MHT CET 2025 22Nd April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-23rd-april-evening-shift",
+          "title": "MHT CET 2025 23Rd April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-23rd-april-morning-shift",
+          "title": "MHT CET 2025 23Rd April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-25th-april-evening-shift",
+          "title": "MHT CET 2025 25Th April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-25th-april-morning-shift",
+          "title": "MHT CET 2025 25Th April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-26th-april-evening-shift",
+          "title": "MHT CET 2025 26Th April Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-26th-april-morning-shift",
+          "title": "MHT CET 2025 26Th April Morning Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-2025-5th-may-evening-shift",
+          "title": "MHT CET 2025 5Th May Evening Shift",
+          "questionCount": 150
+        },
+        {
+          "id": "mht-cet-pcb-2025-9th-april-evening-shift",
+          "title": "MHT CET PCB 2025 9Th April Evening Shift",
+          "questionCount": 200
+        },
+        {
+          "id": "mht-cet-pcb-2025-9th-april-morning-shift",
+          "title": "MHT CET PCB 2025 9Th April Morning Shift",
+          "questionCount": 200
+        }
+      ]
+    }
+  ]
+}
