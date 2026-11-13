@@ -38,6 +38,7 @@ import jeeAdvPyqManifest from '../../data/question-banks/jee-advanced-pyq/manife
 import bitsatPyqManifest from '../../data/question-banks/bitsat-pyq/manifest.json';
 import mhtCetPyqManifest from '../../data/question-banks/mht-cet-pyq/manifest.json';
 import kcetPyqManifest from '../../data/question-banks/kcet-pyq/manifest.json';
+import apEapcetPyqManifest from '../../data/question-banks/ap-eapcet-pyq/manifest.json';
 import { isDatedNeetPaperLabel } from '../lib/neetPyqQuestionFormat';
 
 // --------------------------------------------------------------------------- types
@@ -197,6 +198,7 @@ const LAZY_BANKS: LazyManifestBank[] = [
   ...(bitsatPyqManifest as { banks: LazyManifestBank[] }).banks,
   ...(mhtCetPyqManifest as { banks: LazyManifestBank[] }).banks,
   ...(kcetPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(apEapcetPyqManifest as { banks: LazyManifestBank[] }).banks,
 ];
 
 const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
@@ -216,6 +218,8 @@ const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
     import('../../data/question-banks/mht-cet-pyq/mht-cet-pyq.json') as Promise<{ default: QuestionBank }>,
   'kcet-pyq.json': () =>
     import('../../data/question-banks/kcet-pyq/kcet-pyq.json') as Promise<{ default: QuestionBank }>,
+  'ap-eapcet-pyq.json': () =>
+    import('../../data/question-banks/ap-eapcet-pyq/ap-eapcet-pyq.json') as Promise<{ default: QuestionBank }>,
 };
 
 export function listQuestionBanks(): QuestionBankSummary[] {

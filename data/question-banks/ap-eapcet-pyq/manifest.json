@@ -1,0 +1,150 @@
+{
+  "banks": [
+    {
+      "id": "ap-eapcet-community-pyq",
+      "file": "ap-eapcet-pyq.json",
+      "title": "AP EAPCET community PYQs",
+      "exam": "AP EAPCET",
+      "description": "AP EAPCET community-source engineering PYQs: 26 shift collections and 4148 keyed questions. Coverage and keys are not independently verified; original question order is not preserved. Images use external CDN links and are not yet downloaded.",
+      "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3; source figure URLs use cdn.examgoal.net. Rights and accuracy should be verified.",
+      "questionCount": 4148,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "ap-eapcet-2021-19th-august-evening-shift",
+          "title": "Ap Eapcet 2021 19Th August Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2021-19th-august-morning-shift",
+          "title": "Ap Eapcet 2021 19Th August Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2021-20th-august-evening-shift",
+          "title": "Ap Eapcet 2021 20Th August Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2021-20th-august-morning-shift",
+          "title": "Ap Eapcet 2021 20Th August Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2022-4th-july-evening-shift",
+          "title": "Ap Eapcet 2022 4Th July Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2022-4th-july-morning-shift",
+          "title": "Ap Eapcet 2022 4Th July Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2022-5th-july-morning-shift",
+          "title": "Ap Eapcet 2022 5Th July Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2024-18th-may-morning-shift",
+          "title": "Ap Eapcet 2024 18Th May Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2024-19th-may-evening-shift",
+          "title": "Ap Eapcet 2024 19Th May Evening Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2024-20th-may-evening-shift",
+          "title": "Ap Eapcet 2024 20Th May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2024-20th-may-morning-shift",
+          "title": "Ap Eapcet 2024 20Th May Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2024-21th-may-evening-shift",
+          "title": "Ap Eapcet 2024 21Th May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2024-21th-may-morning-shift",
+          "title": "Ap Eapcet 2024 21Th May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2024-22th-may-evening-shift",
+          "title": "Ap Eapcet 2024 22Th May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2024-22th-may-morning-shift",
+          "title": "Ap Eapcet 2024 22Th May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2024-23th-may-morning-shift",
+          "title": "Ap Eapcet 2024 23Th May Morning Shift (community collection)",
+          "questionCount": 158
+        },
+        {
+          "id": "ap-eapcet-2025--21st-may-morning-shift",
+          "title": "Ap Eapcet 2025  21St May Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2025-21st-may-evening-shift",
+          "title": "Ap Eapcet 2025 21St May Evening Shift (community collection)",
+          "questionCount": 158
+        },
+        {
+          "id": "ap-eapcet-2025-22nd-may-evening-shift",
+          "title": "Ap Eapcet 2025 22Nd May Evening Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2025-22nd-may-morning-shift",
+          "title": "Ap Eapcet 2025 22Nd May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2025-23rd-may-evening-shift",
+          "title": "Ap Eapcet 2025 23Rd May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2025-23rd-may-morning-shift",
+          "title": "Ap Eapcet 2025 23Rd May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2025-24th-may-morning-shift",
+          "title": "Ap Eapcet 2025 24Th May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ap-eapcet-2025-26th-may-evening-shift",
+          "title": "Ap Eapcet 2025 26Th May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2025-26th-may-morning-shift",
+          "title": "Ap Eapcet 2025 26Th May Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "ap-eapcet-2025-27th-may-morning-shift",
+          "title": "Ap Eapcet 2025 27Th May Morning Shift (community collection)",
+          "questionCount": 159
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/vaibhav25bcs10507-pixel/prj3",
+  "omitted": {
+    "no_or_multiple_keys": 12
+  }
+}
