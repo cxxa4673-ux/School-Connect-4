@@ -34,6 +34,7 @@ import { normalizeIndices } from '../lib/multiCorrect';
 import bundle from '../../data/question-banks/install-bundle.json';
 import examgoalManifest from '../../data/question-banks/jee-main-pyq-examgoal/manifest.json';
 import neetPyqManifest from '../../data/question-banks/neet-pyq/manifest.json';
+import jeeAdvPyqManifest from '../../data/question-banks/jee-advanced-pyq/manifest.json';
 import { isDatedNeetPaperLabel } from '../lib/neetPyqQuestionFormat';
 
 // --------------------------------------------------------------------------- types
@@ -189,6 +190,7 @@ interface LazyManifestBank extends QuestionBankSummary {
 const LAZY_BANKS: LazyManifestBank[] = [
   ...(examgoalManifest as { banks: LazyManifestBank[] }).banks,
   ...(neetPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(jeeAdvPyqManifest as { banks: LazyManifestBank[] }).banks,
 ];
 
 const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
@@ -200,6 +202,8 @@ const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
     import('../../data/question-banks/jee-main-pyq-examgoal/mathematics.json') as Promise<{ default: QuestionBank }>,
   'neet-ug-pyq-2000-2025.json': () =>
     import('../../data/question-banks/neet-pyq/neet-ug-pyq-2000-2025.json') as Promise<{ default: QuestionBank }>,
+  'jee-advanced-pyq.json': () =>
+    import('../../data/question-banks/jee-advanced-pyq/jee-advanced-pyq.json') as Promise<{ default: QuestionBank }>,
 };
 
 export function listQuestionBanks(): QuestionBankSummary[] {

@@ -1,0 +1,402 @@
+{
+  "generatedAt": "2026-11-13T12:43:03.018822+00:00",
+  "banks": [
+    {
+      "id": "jee-advanced-pyq-1978-2025",
+      "file": "jee-advanced-pyq.json",
+      "title": "JEE Advanced / IIT-JEE PYQ 1978–2025 · 77 papers · 3135 questions",
+      "exam": "JEE Advanced",
+      "description": "Complete CBT-gradable JEE Advanced & IIT-JEE archive (1978–2025): 77 papers and 3135 questions (Single Correct, Multi-Correct & Numerical), 100% paper-count verified across all 2006–2025 Paper 1 & Paper 2 sittings.",
+      "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (JEE Advanced PYQs; figures on cdn.examgoal.net).",
+      "questionCount": 3135,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "jee-adv-iit-jee-1978",
+          "title": "IIT JEE 1978",
+          "questionCount": 5
+        },
+        {
+          "id": "jee-adv-iit-jee-1979",
+          "title": "IIT JEE 1979",
+          "questionCount": 20
+        },
+        {
+          "id": "jee-adv-iit-jee-1980",
+          "title": "IIT JEE 1980",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-adv-iit-jee-1981",
+          "title": "IIT JEE 1981",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-adv-iit-jee-1982",
+          "title": "IIT JEE 1982",
+          "questionCount": 27
+        },
+        {
+          "id": "jee-adv-iit-jee-1983",
+          "title": "IIT JEE 1983",
+          "questionCount": 37
+        },
+        {
+          "id": "jee-adv-iit-jee-1984",
+          "title": "IIT JEE 1984",
+          "questionCount": 32
+        },
+        {
+          "id": "jee-adv-iit-jee-1985",
+          "title": "IIT JEE 1985",
+          "questionCount": 29
+        },
+        {
+          "id": "jee-adv-iit-jee-1986",
+          "title": "IIT JEE 1986",
+          "questionCount": 36
+        },
+        {
+          "id": "jee-adv-iit-jee-1987",
+          "title": "IIT JEE 1987",
+          "questionCount": 24
+        },
+        {
+          "id": "jee-adv-iit-jee-1988",
+          "title": "IIT JEE 1988",
+          "questionCount": 27
+        },
+        {
+          "id": "jee-adv-iit-jee-1989",
+          "title": "IIT JEE 1989",
+          "questionCount": 22
+        },
+        {
+          "id": "jee-adv-iit-jee-1990",
+          "title": "IIT JEE 1990",
+          "questionCount": 15
+        },
+        {
+          "id": "jee-adv-iit-jee-1991",
+          "title": "IIT JEE 1991",
+          "questionCount": 10
+        },
+        {
+          "id": "jee-adv-iit-jee-1992",
+          "title": "IIT JEE 1992",
+          "questionCount": 18
+        },
+        {
+          "id": "jee-adv-iit-jee-1993",
+          "title": "IIT JEE 1993",
+          "questionCount": 16
+        },
+        {
+          "id": "jee-adv-iit-jee-1994",
+          "title": "IIT JEE 1994",
+          "questionCount": 30
+        },
+        {
+          "id": "jee-adv-iit-jee-1995",
+          "title": "IIT JEE 1995",
+          "questionCount": 2
+        },
+        {
+          "id": "jee-adv-iit-jee-1995-screening",
+          "title": "IIT JEE 1995 Screening",
+          "questionCount": 26
+        },
+        {
+          "id": "jee-adv-iit-jee-1996",
+          "title": "IIT JEE 1996",
+          "questionCount": 12
+        },
+        {
+          "id": "jee-adv-iit-jee-1997",
+          "title": "IIT JEE 1997",
+          "questionCount": 14
+        },
+        {
+          "id": "jee-adv-iit-jee-1998",
+          "title": "IIT JEE 1998",
+          "questionCount": 46
+        },
+        {
+          "id": "jee-adv-iit-jee-1998-screening",
+          "title": "IIT JEE 1998 Screening",
+          "questionCount": 2
+        },
+        {
+          "id": "jee-adv-iit-jee-1999",
+          "title": "IIT JEE 1999",
+          "questionCount": 36
+        },
+        {
+          "id": "jee-adv-iit-jee-1999-screening",
+          "title": "IIT JEE 1999 Screening",
+          "questionCount": 3
+        },
+        {
+          "id": "jee-adv-iit-jee-2000",
+          "title": "IIT JEE 2000",
+          "questionCount": 3
+        },
+        {
+          "id": "jee-adv-iit-jee-2000-screening",
+          "title": "IIT JEE 2000 Screening",
+          "questionCount": 43
+        },
+        {
+          "id": "jee-adv-iit-jee-2001",
+          "title": "IIT JEE 2001",
+          "questionCount": 1
+        },
+        {
+          "id": "jee-adv-iit-jee-2001-screening",
+          "title": "IIT JEE 2001 Screening",
+          "questionCount": 35
+        },
+        {
+          "id": "jee-adv-iit-jee-2002",
+          "title": "IIT JEE 2002",
+          "questionCount": 6
+        },
+        {
+          "id": "jee-adv-iit-jee-2002-screening",
+          "title": "IIT JEE 2002 Screening",
+          "questionCount": 31
+        },
+        {
+          "id": "jee-adv-iit-jee-2003",
+          "title": "IIT JEE 2003",
+          "questionCount": 1
+        },
+        {
+          "id": "jee-adv-iit-jee-2003-screening",
+          "title": "IIT JEE 2003 Screening",
+          "questionCount": 25
+        },
+        {
+          "id": "jee-adv-iit-jee-2004-screening",
+          "title": "IIT JEE 2004 Screening",
+          "questionCount": 33
+        },
+        {
+          "id": "jee-adv-iit-jee-2005",
+          "title": "IIT JEE 2005",
+          "questionCount": 2
+        },
+        {
+          "id": "jee-adv-iit-jee-2005-mains",
+          "title": "IIT JEE 2005 Mains",
+          "questionCount": 37
+        },
+        {
+          "id": "jee-adv-iit-jee-2005-screening",
+          "title": "IIT JEE 2005 Screening",
+          "questionCount": 27
+        },
+        {
+          "id": "jee-adv-iit-jee-2006",
+          "title": "IIT JEE 2006",
+          "questionCount": 120
+        },
+        {
+          "id": "jee-adv-iit-jee-2007",
+          "title": "IIT JEE 2007",
+          "questionCount": 36
+        },
+        {
+          "id": "jee-adv-iit-jee-2007-paper-1-offline",
+          "title": "IIT JEE 2007 Paper 1 Offline",
+          "questionCount": 66
+        },
+        {
+          "id": "jee-adv-iit-jee-2007-paper-2-offline",
+          "title": "IIT JEE 2007 Paper 2 Offline",
+          "questionCount": 66
+        },
+        {
+          "id": "jee-adv-iit-jee-2008-paper-1-offline",
+          "title": "IIT JEE 2008 Paper 1 Offline",
+          "questionCount": 69
+        },
+        {
+          "id": "jee-adv-iit-jee-2008-paper-2-offline",
+          "title": "IIT JEE 2008 Paper 2 Offline",
+          "questionCount": 66
+        },
+        {
+          "id": "jee-adv-iit-jee-2009-paper-1-offline",
+          "title": "IIT JEE 2009 Paper 1 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-iit-jee-2009-paper-2-offline",
+          "title": "IIT JEE 2009 Paper 2 Offline",
+          "questionCount": 57
+        },
+        {
+          "id": "jee-adv-iit-jee-2010-paper-1-offline",
+          "title": "IIT JEE 2010 Paper 1 Offline",
+          "questionCount": 84
+        },
+        {
+          "id": "jee-adv-iit-jee-2010-paper-2-offline",
+          "title": "IIT JEE 2010 Paper 2 Offline",
+          "questionCount": 57
+        },
+        {
+          "id": "jee-adv-iit-jee-2011-paper-1-offline",
+          "title": "IIT JEE 2011 Paper 1 Offline",
+          "questionCount": 69
+        },
+        {
+          "id": "jee-adv-iit-jee-2011-paper-2-offline",
+          "title": "IIT JEE 2011 Paper 2 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-iit-jee-2012-paper-1-offline",
+          "title": "IIT JEE 2012 Paper 1 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-iit-jee-2012-paper-2-offline",
+          "title": "IIT JEE 2012 Paper 2 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2013-paper-1-offline",
+          "title": "JEE Advanced 2013 Paper 1 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2013-paper-2-offline",
+          "title": "JEE Advanced 2013 Paper 2 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2014-paper-1-offline",
+          "title": "JEE Advanced 2014 Paper 1 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2014-paper-2-offline",
+          "title": "JEE Advanced 2014 Paper 2 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2015-paper-1-offline",
+          "title": "JEE Advanced 2015 Paper 1 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2015-paper-2-offline",
+          "title": "JEE Advanced 2015 Paper 2 Offline",
+          "questionCount": 60
+        },
+        {
+          "id": "jee-adv-jee-advanced-2016-paper-1-offline",
+          "title": "JEE Advanced 2016 Paper 1 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2016-paper-2-offline",
+          "title": "JEE Advanced 2016 Paper 2 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2017-paper-1-offline",
+          "title": "JEE Advanced 2017 Paper 1 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2017-paper-2-offline",
+          "title": "JEE Advanced 2017 Paper 2 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2018-paper-1-offline",
+          "title": "JEE Advanced 2018 Paper 1 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2018-paper-2-offline",
+          "title": "JEE Advanced 2018 Paper 2 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2019-paper-1-offline",
+          "title": "JEE Advanced 2019 Paper 1 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2019-paper-2-offline",
+          "title": "JEE Advanced 2019 Paper 2 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2020-paper-1-offline",
+          "title": "JEE Advanced 2020 Paper 1 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2020-paper-2-offline",
+          "title": "JEE Advanced 2020 Paper 2 Offline",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2021-paper-1-online",
+          "title": "JEE Advanced 2021 Paper 1 Online",
+          "questionCount": 57
+        },
+        {
+          "id": "jee-adv-jee-advanced-2021-paper-2-online",
+          "title": "JEE Advanced 2021 Paper 2 Online",
+          "questionCount": 57
+        },
+        {
+          "id": "jee-adv-jee-advanced-2022-paper-1-online",
+          "title": "JEE Advanced 2022 Paper 1 Online",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2022-paper-2-online",
+          "title": "JEE Advanced 2022 Paper 2 Online",
+          "questionCount": 54
+        },
+        {
+          "id": "jee-adv-jee-advanced-2023-paper-1-online",
+          "title": "JEE Advanced 2023 Paper 1 Online",
+          "questionCount": 51
+        },
+        {
+          "id": "jee-adv-jee-advanced-2023-paper-2-online",
+          "title": "JEE Advanced 2023 Paper 2 Online",
+          "questionCount": 51
+        },
+        {
+          "id": "jee-adv-jee-advanced-2024-paper-1-online",
+          "title": "JEE Advanced 2024 Paper 1 Online",
+          "questionCount": 51
+        },
+        {
+          "id": "jee-adv-jee-advanced-2024-paper-2-online",
+          "title": "JEE Advanced 2024 Paper 2 Online",
+          "questionCount": 51
+        },
+        {
+          "id": "jee-adv-jee-advanced-2025-paper-1-online",
+          "title": "JEE Advanced 2025 Paper 1 Online",
+          "questionCount": 48
+        },
+        {
+          "id": "jee-adv-jee-advanced-2025-paper-2-online",
+          "title": "JEE Advanced 2025 Paper 2 Online",
+          "questionCount": 48
+        }
+      ]
+    }
+  ]
+}
