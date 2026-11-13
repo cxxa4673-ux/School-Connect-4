@@ -1,0 +1,57 @@
+name: Archive PYQ images
+
+# The branch-only push enables a first test without modifying main. Re-run the
+# job from the Actions UI to process the next batch. workflow_dispatch is also
+# provided for use if this workflow is subsequently present on the default branch.
+on:
+  push:
+    branches: [arena/061e3dfc-school-connect-4]
+    paths: [.github/workflows/archive-pyq-images.yml]
+  workflow_dispatch:
+    inputs:
+      bank:
+        description: Bank to process
+        type: choice
+        required: true
+        default: mht-cet-pyq
+        options: [mht-cet-pyq, kcet-pyq, ap-eapcet-pyq, tg-eapcet-pyq, bitsat-pyq, jee-advanced-pyq]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pyq-image-archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/arena/061e3dfc-school-connect-4'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+          persist-credentials: true
+      - name: Download a limited batch
+        env:
+          BANK: ${{ inputs.bank || 'mht-cet-pyq' }}
+        run: |
+          set -eu
+          case "$BANK" in
+            mht-cet-pyq|kcet-pyq|ap-eapcet-pyq|tg-eapcet-pyq|bitsat-pyq|jee-advanced-pyq) ;;
+            *) echo "Invalid bank" >&2; exit 1 ;;
+          esac
+          python3 scripts/localize-pyq-images.py "data/question-banks/$BANK/$BANK.json" --limit 1 --attempts 1
+          node scripts/check-question-assets.mjs
+      - name: Commit downloaded images to this branch
+        env:
+          BANK: ${{ inputs.bank || 'mht-cet-pyq' }}
+        run: |
+          set -eu
+          git add "data/question-banks/$BANK/$BANK.json" "public/question-assets/$BANK"
+          if git diff --cached --quiet; then echo "No images to commit"; exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "chore(pyq): archive $BANK images"
+          git push origin HEAD:refs/heads/arena/061e3dfc-school-connect-4
