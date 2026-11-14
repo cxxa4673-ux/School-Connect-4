@@ -21149,7 +21149,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lveum3wj/f5c3e77b-8b5c-44b3-b2d9-32a7e442b841/047cd040-02cb-11ef-a266-7d5a981af5b9/file-1lveum3wk.png?format=png)\n\nIn the figure, first the capacitors are fully charged by closing the key $$\\mathrm{K}$$. Then after opening the Key a dielectric material with dielectric constant 2 is filled in the space between the plates of both the capacitor. At this state the ratio of the Charge on the capacitor $$C_1$$ to that of $$C_2$$ is:",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_a0fea6a9da7ac3b5ebad7d7a.png)\n\nIn the figure, first the capacitors are fully charged by closing the key $$\\mathrm{K}$$. Then after opening the Key a dielectric material with dielectric constant 2 is filled in the space between the plates of both the capacitor. At this state the ratio of the Charge on the capacitor $$C_1$$ to that of $$C_2$$ is:",
       "questionType": "single_correct",
       "options": [
         "1 : 1",
@@ -21227,7 +21227,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "The current passing through the 100$$\\Omega$$ resistor in the given electrical circuit is :\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvfa0vvk/7714fed0-6502-453b-bd81-027eeb2dc1ac/485c5600-0307-11ef-b13f-4dfd27f06913/file-1lvfa0vvl.png?format=png)",
+      "questionText": "The current passing through the 100$$\\Omega$$ resistor in the given electrical circuit is :\n\n![fig](/question-assets/comedk-pyq/img_238a7cb1ad86d9a64c88cdd7.png)",
       "questionType": "single_correct",
       "options": [
         "0.08 A",
@@ -21695,7 +21695,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "An uniform sphere of mass $$M$$ and radius $$R$$ exerts a force of $$F$$ on a small mass $$m$$ placed at a distance of 3R from the centre of the sphere. A spherical portion of diameter $$R$$ is cut from the sphere as shown in the fig. The force of attraction between the remaining part of the disc and the mass $$\\mathrm{m}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lveuz6cf/da373ab3-e93e-4d51-9ae9-6a90439181c5/6fe446f0-02cc-11ef-a266-7d5a981af5b9/file-1lveuz6cg.png?format=png)",
+      "questionText": "An uniform sphere of mass $$M$$ and radius $$R$$ exerts a force of $$F$$ on a small mass $$m$$ placed at a distance of 3R from the centre of the sphere. A spherical portion of diameter $$R$$ is cut from the sphere as shown in the fig. The force of attraction between the remaining part of the disc and the mass $$\\mathrm{m}$$ is\n\n![fig](/question-assets/comedk-pyq/img_a37ec61f594641f30afc3727.png)",
       "questionType": "single_correct",
       "options": [
         "7F/12",
@@ -21851,7 +21851,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "$$\\mathrm{F}_{\\mathrm{A}}, \\mathrm{F}_{\\mathrm{B}}$$ and $$\\mathrm{F}_{\\mathrm{C}}$$ are three forces acting at point $$\\mathrm{P}$$ as shown in figure. The whole system is in equilibrium state. The magnitude of $$\\mathrm{F}_{\\mathrm{A}}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvf9dn8s/f06524ba-f739-4ad7-8837-2ef01c77c6a2/c21519d0-0304-11ef-b13f-4dfd27f06913/file-1lvf9dn8t.png?format=png)",
+      "questionText": "$$\\mathrm{F}_{\\mathrm{A}}, \\mathrm{F}_{\\mathrm{B}}$$ and $$\\mathrm{F}_{\\mathrm{C}}$$ are three forces acting at point $$\\mathrm{P}$$ as shown in figure. The whole system is in equilibrium state. The magnitude of $$\\mathrm{F}_{\\mathrm{A}}$$ is\n\n![fig](/question-assets/comedk-pyq/img_5ede3081f1a52ddaed9598f2.png)",
       "questionType": "single_correct",
       "options": [
         "100 N",
@@ -22319,7 +22319,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "In the given circuit the diode $$D_1$$ and $$D_2$$ have the forward resistance $$25 \\Omega$$ and infinite backward resistance. When they are connected to the source as shown, the current passing through the $$175 \\Omega$$ resistor is:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvf8y343/10f69aa8-3f64-4ad7-9368-0962f219fea0/1164f930-0303-11ef-b13f-4dfd27f06913/file-1lvf8y344.png?format=png)",
+      "questionText": "In the given circuit the diode $$D_1$$ and $$D_2$$ have the forward resistance $$25 \\Omega$$ and infinite backward resistance. When they are connected to the source as shown, the current passing through the $$175 \\Omega$$ resistor is:\n\n![fig](/question-assets/comedk-pyq/img_dfeb6d72bc441f7cdc2ed2f2.png)",
       "questionType": "single_correct",
       "options": [
         "0.095 A",
@@ -22582,10 +22582,10 @@
       "questionText": "Identify the final product formed during the course of the given reactions.\n\nPentan-2-one $$\\xrightarrow{\\mathrm{NaCN} / \\mathrm{HCl}}[\\mathrm{X}]$$\n\n$$[\\mathrm{X}] \\xrightarrow[95 \\% \\mathrm{H}_3 \\mathrm{PO}_4]{\\Delta \\text { with }}[Y]$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg1iifj/3044e264-4773-4194-80c5-47f218ae04c7/c906b5f0-0372-11ef-aed8-57da54345cfd/file-1lvg1iifk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg1ix8p/4dd1f11e-609c-44f0-84cb-452f7cf107a5/d4777b90-0372-11ef-aed8-57da54345cfd/file-1lvg1ix8q.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg1j6f4/117f8194-64ff-4145-a26c-23149ee686e1/db8e8400-0372-11ef-aed8-57da54345cfd/file-1lvg1j6f5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg1jgan/7b65d01d-134d-4cfe-971f-800f493694d4/e32fa400-0372-11ef-aed8-57da54345cfd/file-1lvg1jgao.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_0d16effa1b8e612982dfdc64.png)",
+        "![fig](/question-assets/comedk-pyq/img_e8fe12930f8f6fae24e0d1af.png)",
+        "![fig](/question-assets/comedk-pyq/img_15cd6759902a41cfee3f820d.png)",
+        "![fig](/question-assets/comedk-pyq/img_bf91e9d19a94ad69558bd496.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "",
@@ -22969,7 +22969,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "Given below are graphs showing the variation in velocity constant with temperature on Kelvin scale. Identify the graph which represents Arrhenius equation.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg5mzsl/4eb97285-178d-4ac6-a5e7-064eba3cc28b/ea310e50-0382-11ef-85a8-e9d862230dfd/file-1lvg5mzsm.png?format=png)",
+      "questionText": "Given below are graphs showing the variation in velocity constant with temperature on Kelvin scale. Identify the graph which represents Arrhenius equation.\n\n![fig](/question-assets/comedk-pyq/img_87580e6d5802a7669eec0565.png)",
       "questionType": "single_correct",
       "options": [
         "D",
@@ -23050,10 +23050,10 @@
       "questionText": "What would be the final product [$$\\mathbf{X}$$] formed when p-Toluidine undergoes the following series of reactions?\n\n$$\\begin{aligned}\n& \\text { P-Toluidine } \\xrightarrow[\\text { Pyridine }]{\\left\\{\\mathrm{CH}_2, \\mathrm{CO}_2 \\mathrm{O}\\right.}[\\mathrm{P}] \\\\\n& {[\\mathrm{P}] \\xrightarrow{\\mathrm{Br}_2 / \\mathrm{CH}_3 \\mathrm{COOH}}[\\mathrm{O}]} \\\\\n& {[\\mathrm{Q}] \\xrightarrow[\\Delta]{\\text { dilнG }}[\\mathrm{R}]} \\\\\n& {\\mathrm{[R]} \\xrightarrow[0^{\\circ} \\mathrm{C}]{\\mathrm{Nan}_2 / \\mathrm{HCl}}\\mathrm{[S]}} \\\\\n& {[\\mathrm{S}] \\xrightarrow{\\mathrm{H}_2 \\mathrm{PO}_2}[\\mathrm{X}]} \\\\\n\\end{aligned}$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg975uj/bc4d0b39-ede7-4c02-82bd-689249ad15b3/d67069c0-0390-11ef-a5ac-4727a9b69555/file-1lvg975uk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg97in6/1117f99e-5049-4727-8303-a22bc4cec7f5/e052a020-0390-11ef-a5ac-4727a9b69555/file-1lvg97in7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg97vy3/420969c0-f7a1-436f-b2ed-b4b40309fa81/ea9964b0-0390-11ef-a5ac-4727a9b69555/file-1lvg97vy4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg988vv/6f11a476-df9d-4cee-977f-ab845fe4c6fc/f497fcb0-0390-11ef-a5ac-4727a9b69555/file-1lvg988vw.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_8e858840f81db718aaa17e46.png)",
+        "![fig](/question-assets/comedk-pyq/img_fce1e259f4ce7248e72ed5f1.png)",
+        "![fig](/question-assets/comedk-pyq/img_753ec1f904a5894c934b5ce6.png)",
+        "![fig](/question-assets/comedk-pyq/img_9b45c2a1dc6922836baca0d6.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
@@ -23466,10 +23466,10 @@
       "questionText": "Identify the compounds A, B, C and D.\n\n$$\n\\text { 1,2,2,2-tetrachloroethane } \\xrightarrow[\\Delta]{\\mathrm{Zn}}[\\mathrm{A}]\n$$\n\n[A] $$\n\\xrightarrow[675 \\mathrm{~K}]{\\text { Fe tube }}\n$$ [B] $$\n\\xrightarrow[\\text { Conc. } \\mathrm{H}_2 \\mathrm{SO}_4]{\\text { Conc. } \\mathrm{HNO}_3}\n$$ [C] $$\n\\xrightarrow[\\text { Anhydrous } \\mathrm{AlCl}_3]{\\mathrm{Cl} /}$$ [D]",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg38mmc/735de8ca-d8f4-421b-85a0-faea910afa2d/886fa900-0379-11ef-89b5-b58c40664db5/file-1lvg38mmo.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg391fn/43f57a12-d874-40be-a7d9-05923c1002fc/93df5d30-0379-11ef-89b5-b58c40664db5/file-1lvg391fo.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg39f6b/0beb9c36-842f-400b-91bf-a399f75e4674/9e7ccd40-0379-11ef-89b5-b58c40664db5/file-1lvg39f6c.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg39sw1/719e1eb2-615b-4dd8-b53a-21d1a2c42ea0/a914bf10-0379-11ef-89b5-b58c40664db5/file-1lvg39sw2.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_f2c0a227aa9a123036e8695c.png)",
+        "![fig](/question-assets/comedk-pyq/img_31ee097297c7697be2a66929.png)",
+        "![fig](/question-assets/comedk-pyq/img_4c8608d628778c830eb014fc.png)",
+        "![fig](/question-assets/comedk-pyq/img_a107b942eeb3f7f6cceeaade.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "",
@@ -23541,7 +23541,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "Identify the reagents $$\\mathrm{X}, \\mathrm{Y}$$ and $$\\mathrm{Z}$$ used to bring out the following reactions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg0ohia/3693adda-b9c4-4c03-b715-bce7cb2e0da5/8609ff30-036f-11ef-aed8-57da54345cfd/file-1lvg0ohib.png?format=png)",
+      "questionText": "Identify the reagents $$\\mathrm{X}, \\mathrm{Y}$$ and $$\\mathrm{Z}$$ used to bring out the following reactions.\n\n![fig](/question-assets/comedk-pyq/img_6c0952c5344171f286705c76.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\mathrm{X}=\\text { Alkaline } \\mathrm{KMnO}_4 \\quad \\mathrm{Y}=\\text { dil } \\mathrm{HCl} \\quad \\mathrm{Z}=\\mathrm{CrO}_3\n$$",
@@ -23619,7 +23619,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "Structures of 3 Monosaccharides are given below. Two of them are Anomers. Identify the two Anomers.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvg7f0q6/81e97d26-f3f1-427a-9a44-45018a026fef/deb288e0-0389-11ef-aaa4-4f0a5c06a275/file-1lvg7f0q7.png?format=png)",
+      "questionText": "Structures of 3 Monosaccharides are given below. Two of them are Anomers. Identify the two Anomers.\n\n![fig](/question-assets/comedk-pyq/img_07bb62ab37c9efa559a90eea.png)",
       "questionType": "single_correct",
       "options": [
         "II is the anomer of both I and II",
@@ -25049,7 +25049,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023 Evening Shift",
-      "questionText": "18 Points are indicated on the perimeter of a triangle $$\\mathrm{ABC}$$ as shown below. If three points are chosen then probability that it will from a triangle is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lvgeuaf0/280766d8-482b-4d2b-b084-7dfbb301bbfa/e73947c0-03a6-11ef-af6c-8df6f207a070/file-1lvgeuaf1.png?format=png)",
+      "questionText": "18 Points are indicated on the perimeter of a triangle $$\\mathrm{ABC}$$ as shown below. If three points are chosen then probability that it will from a triangle is\n\n![fig](/question-assets/comedk-pyq/img_2cbbdd91931b99965e017a19.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\frac{1}{2}\n$$",
@@ -25855,7 +25855,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "A wire of uniform cross section and resistance 4 ohms is bent in the shape of square ABCD. Point A is connected to a point $$\\mathrm{P}$$ on DC by a wire AP of resistance $$1 \\mathrm{ohm}$$. When a potential difference is applied between $$\\mathrm{A}$$ and $$\\mathrm{C}$$, the points $$\\mathrm{B}$$ and $$\\mathrm{P}$$ are seen to be in same potential. What is the resistance of part $$\\mathrm{DP}$$ ?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpjglxj/10f97ac9-dff0-420a-b0da-f649ef40ae75/3da8f170-1c78-11ef-97c2-cd3da9421335/file-1lwpjglxk.png?format=png)",
+      "questionText": "A wire of uniform cross section and resistance 4 ohms is bent in the shape of square ABCD. Point A is connected to a point $$\\mathrm{P}$$ on DC by a wire AP of resistance $$1 \\mathrm{ohm}$$. When a potential difference is applied between $$\\mathrm{A}$$ and $$\\mathrm{C}$$, the points $$\\mathrm{B}$$ and $$\\mathrm{P}$$ are seen to be in same potential. What is the resistance of part $$\\mathrm{DP}$$ ?\n\n![fig](/question-assets/comedk-pyq/img_8195c5ff1e071e074b07b299.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\sqrt{2}-1\n$$ Ohm",
@@ -25910,10 +25910,10 @@
       "questionText": "An electron starting from rest and moving with the velocity $$\\mathrm{v}$$ through a potential difference $$\\mathrm{V}$$ is shown by the graphs below. Identify the correct graph.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwphxveq/e9b0a6cd-b049-4c89-a98f-4239e9ed3cbb/4b7a7220-1c72-11ef-8924-27b7a48a05af/file-1lwphxver.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwphy5e8/84844409-f202-4f6a-8519-8e7534e38d06/53313d00-1c72-11ef-8924-27b7a48a05af/file-1lwphy5e9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwphyf91/5f03636f-8228-4385-b2b8-b2fa8d021f09/5ace3e50-1c72-11ef-8924-27b7a48a05af/file-1lwphyf92.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwphyqyn/a81e2906-6660-4087-8cca-0c931ce3bd9c/63da6000-1c72-11ef-8924-27b7a48a05af/file-1lwphyqyo.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_281545d166df2ac9a068f4cb.png)",
+        "![fig](/question-assets/comedk-pyq/img_79028053128600d54a222a42.png)",
+        "![fig](/question-assets/comedk-pyq/img_e5652e0a4d34f889baac8fa7.png)",
+        "![fig](/question-assets/comedk-pyq/img_0c0725354442cee2566e9ff6.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
@@ -25933,7 +25933,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "The potential difference between the points $$\\mathrm{P}$$ and $$\\mathrm{Q}$$ of the arrangement shown in figure is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwphlqz9/72867d9e-9335-4322-9e67-0f6b9f7d05eb/fa58c050-1c70-11ef-8924-27b7a48a05af/file-1lwphlqza.png?format=png)",
+      "questionText": "The potential difference between the points $$\\mathrm{P}$$ and $$\\mathrm{Q}$$ of the arrangement shown in figure is\n\n![fig](/question-assets/comedk-pyq/img_d1e1888baa3a0f53c4900847.png)",
       "questionType": "single_correct",
       "options": [
         "$$-9.3$$ V",
@@ -26141,7 +26141,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "3 point charges each of $$-\\mathrm{q}$$ are placed on the circumference of a circle of diameter $$2 \\mathrm{a}$$ at $$\\mathrm{A}, \\mathrm{B}$$ and $$\\mathrm{C}$$ respectively as shown in figure. The electric field at $$\\mathrm{O}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpj2fww/cb48613d-2067-4556-8600-73ea78cc47f4/b3aef100-1c76-11ef-97c2-cd3da9421335/file-1lwpj2fwx.png?format=png)",
+      "questionText": "3 point charges each of $$-\\mathrm{q}$$ are placed on the circumference of a circle of diameter $$2 \\mathrm{a}$$ at $$\\mathrm{A}, \\mathrm{B}$$ and $$\\mathrm{C}$$ respectively as shown in figure. The electric field at $$\\mathrm{O}$$ is\n\n![fig](/question-assets/comedk-pyq/img_e617571f502eb984f36202f4.png)",
       "questionType": "single_correct",
       "options": [
         "Zero",
@@ -26349,7 +26349,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "An ideal gas changes its state from $$\\mathrm{A}$$ to $$\\mathrm{C}$$ in two different paths $$\\mathrm{ABC}$$ and $$\\mathrm{AC}$$. The internal energy of the gas at state $$\\mathrm{C}$$ is $$20 \\mathrm{~J}$$ and at state $$\\mathrm{B}$$ is $$10 \\mathrm{~J}$$. Heat supplied to the gas to go from $$\\mathrm{B} \\rightarrow \\mathrm{C}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwph04nu/f12b4e63-23c6-44c8-b8a6-3727dedd4524/a11d7fa0-1c6e-11ef-8924-27b7a48a05af/file-1lwph04nv.png?format=png)",
+      "questionText": "An ideal gas changes its state from $$\\mathrm{A}$$ to $$\\mathrm{C}$$ in two different paths $$\\mathrm{ABC}$$ and $$\\mathrm{AC}$$. The internal energy of the gas at state $$\\mathrm{C}$$ is $$20 \\mathrm{~J}$$ and at state $$\\mathrm{B}$$ is $$10 \\mathrm{~J}$$. Heat supplied to the gas to go from $$\\mathrm{B} \\rightarrow \\mathrm{C}$$ is\n\n![fig](/question-assets/comedk-pyq/img_5a90a6f2f031cd823f5da41c.png)",
       "questionType": "single_correct",
       "options": [
         "90 J",
@@ -26531,13 +26531,13 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "The graph of an object moving with speed v for a time t is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpg576s/803be1d1-481d-4440-901c-0a7cb02dd350/44fb8f30-1c6b-11ef-8924-27b7a48a05af/file-1lwpg576t.png?format=png)\n\nThe graph that shows the distance s travelled by the same object for a time t is",
+      "questionText": "The graph of an object moving with speed v for a time t is shown below.\n\n![fig](/question-assets/comedk-pyq/img_db318a5809c8a8a01584bc35.png)\n\nThe graph that shows the distance s travelled by the same object for a time t is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpg5k50/dcd95d5b-1fb8-4128-93e6-01690244e12d/4efcbf40-1c6b-11ef-8924-27b7a48a05af/file-1lwpg5k51.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpg5w5n/fec15e2c-fee1-474e-a723-4a3d8532b068/58454db0-1c6b-11ef-8924-27b7a48a05af/file-1lwpg5w5o.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpg67z1/67fb4136-f632-4256-a087-6f19f6c3c7d9/616608d0-1c6b-11ef-8924-27b7a48a05af/file-1lwpg67z2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpg6mph/b106d7ab-ef90-4f25-bb14-8eeddcd4efe1/6cc7da50-1c6b-11ef-8924-27b7a48a05af/file-1lwpg6mpi.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_09581d0a5d0083f4097d693c.png)",
+        "![fig](/question-assets/comedk-pyq/img_71d337264c70c62348c0c402.png)",
+        "![fig](/question-assets/comedk-pyq/img_8acb8947af716c48eba79304.png)",
+        "![fig](/question-assets/comedk-pyq/img_a7021539737d7028e7d93f45.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "",
@@ -26765,7 +26765,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "An object of mass $$1 \\mathrm{~kg}$$ is allowed to hang tangentially from the rim of the wheel of radius R. When released from the rest, the block falls vertically through $$4 \\mathrm{~m}$$ height in 2 seconds. The moment of inertia is $$1 \\mathrm{~kg} \\mathrm{~m}^2$$. The radius of the wheel $$\\mathrm{R}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpgdi0q/ecc66a5b-8d05-49d0-91a5-cdfcb264d1a0/2bd2dda0-1c6c-11ef-8924-27b7a48a05af/file-1lwpgdi0r.png?format=png)",
+      "questionText": "An object of mass $$1 \\mathrm{~kg}$$ is allowed to hang tangentially from the rim of the wheel of radius R. When released from the rest, the block falls vertically through $$4 \\mathrm{~m}$$ height in 2 seconds. The moment of inertia is $$1 \\mathrm{~kg} \\mathrm{~m}^2$$. The radius of the wheel $$\\mathrm{R}$$ is\n\n![fig](/question-assets/comedk-pyq/img_f3f716836743b1b628a03495.png)",
       "questionType": "single_correct",
       "options": [
         "0.025 m",
@@ -26973,7 +26973,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "If $$\\alpha, \\beta$$ and $$\\gamma$$ are the angles between the vectors $$\\overrightarrow{\\mathrm{P}}, \\overrightarrow{\\mathrm{Q}}$$, and $$\\overrightarrow{\\mathrm{R}}$$ and $$\\alpha=90^{\\circ}$$ as shown in figure. the product of $$(\\vec{Q} \\times \\vec{R}) \\cdot \\vec{Q}$$ is equal to\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpjrh2f/7ec89c39-fb82-45f4-9f74-998c1f5b0576/6bcd9370-1c79-11ef-97c2-cd3da9421335/file-1lwpjrh2g.png?format=png)",
+      "questionText": "If $$\\alpha, \\beta$$ and $$\\gamma$$ are the angles between the vectors $$\\overrightarrow{\\mathrm{P}}, \\overrightarrow{\\mathrm{Q}}$$, and $$\\overrightarrow{\\mathrm{R}}$$ and $$\\alpha=90^{\\circ}$$ as shown in figure. the product of $$(\\vec{Q} \\times \\vec{R}) \\cdot \\vec{Q}$$ is equal to\n\n![fig](/question-assets/comedk-pyq/img_56e2656389efa5798f16e0ce.png)",
       "questionType": "single_correct",
       "options": [
         "$$\nR Q^2 \\sin \\theta \\cos \\theta\n$$",
@@ -27311,7 +27311,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "Predict the final major product 'S' of the following reaction\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwpkxsid/4d81bd1e-eac2-48b2-8706-2b1caabff4b6/04a03540-1c7e-11ef-910c-7d5bc28337a4/file-1lwpkxsie.png?format=png)",
+      "questionText": "Predict the final major product 'S' of the following reaction\n\n![fig](/question-assets/comedk-pyq/img_871979103c670a562d231292.png)",
       "questionType": "single_correct",
       "options": [
         "Cyclohexane-1, 2-dione",
@@ -27444,10 +27444,10 @@
       "questionText": "Among the following peptides, identify the pair where the name and its structure are correctly matched.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqdupv6/1b64de26-fe2b-4acf-a4b1-725298fbdbf1/17e6d520-1cef-11ef-93b3-d30852627ead/file-1lwqdupv7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqdv6j5/03f47adf-2b3c-447e-9df9-9fc287aa2dc7/24c69410-1cef-11ef-93b3-d30852627ead/file-1lwqdv6j6.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqdvm9i/3d0e31af-3984-4052-b30a-f30822972d96/30edb160-1cef-11ef-93b3-d30852627ead/file-1lwqdvm9j.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqdw30s/05359275-f14d-4c32-85d0-c41526d212dc/3ddfbfd0-1cef-11ef-93b3-d30852627ead/file-1lwqdw30t.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_e335ab4299b184ec8342a2b6.png)",
+        "![fig](/question-assets/comedk-pyq/img_b743a1df4fe1b4e42f2de6b9.png)",
+        "![fig](/question-assets/comedk-pyq/img_592f26844b21c2532cf6e69e.png)",
+        "![fig](/question-assets/comedk-pyq/img_2cfd8e2669d009f1aafbca8b.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "",
@@ -27467,7 +27467,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "In a set of reactions, bromoethane yielded a final product 'S'.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqjc0ny/4ea5f770-e652-45fe-a081-e5d107c6f8b3/86a527e0-1d04-11ef-8341-29ca1435c2d9/file-1lwqjc0nz.png?format=png)\n\nThe compound 'S' should be",
+      "questionText": "In a set of reactions, bromoethane yielded a final product 'S'.\n\n![fig](/question-assets/comedk-pyq/img_396cbc9ae20db5c61b472ca7.png)\n\nThe compound 'S' should be",
       "questionType": "single_correct",
       "options": [
         "Prop-2-enoicacid",
@@ -27522,10 +27522,10 @@
       "questionText": "4-methyl benzamide (A) on reaction with ethanolic solution of $$\\mathrm{KOH}$$ and bromine gives another compound (B). The compound (B) on treatment with benzoyl chloride gives compound (C). Identify the correct structure of compound (C) from the following.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqmr4gh/8aeed12d-41f1-4b2a-933d-317f53fa3b60/e6196c10-1d11-11ef-9f50-dddf24a3e138/file-1lwqmr4gi.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqmriz7/e4ff2d39-d4bc-4ebb-9557-478901aa07d2/f150d230-1d11-11ef-9f50-dddf24a3e138/file-1lwqmriz8.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqmrvek/79db51b8-5475-44e8-b88b-8eb3ccfe1b5b/faea3fc0-1d11-11ef-9f50-dddf24a3e138/file-1lwqmrvel.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqmscz7/810e9a73-85e0-40e1-95f4-445c87c0221c/087d7030-1d12-11ef-9f50-dddf24a3e138/file-1lwqmscz8.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_7b8bfb6496b3e54b6e76adc4.png)",
+        "![fig](/question-assets/comedk-pyq/img_d7f7ea2a0efb28dcef394618.png)",
+        "![fig](/question-assets/comedk-pyq/img_0136ecedd6d1323690061e91.png)",
+        "![fig](/question-assets/comedk-pyq/img_873af5d2bccc41c6150d3376.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "",
@@ -27779,7 +27779,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "Arrange the following amines in the decreasing order of their solubilities in water.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqk3lt1/abfd7c57-9321-4f13-b422-10f2f14cfabc/85d2dc60-1d07-11ef-8341-29ca1435c2d9/file-1lwqk3lt2.png?format=png)",
+      "questionText": "Arrange the following amines in the decreasing order of their solubilities in water.\n\n![fig](/question-assets/comedk-pyq/img_f69cf6f33aaa6714befbaa4d.png)",
       "questionType": "single_correct",
       "options": [
         "III > II > I",
@@ -28117,7 +28117,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "Which of the following is not aromatic?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqlpeok/67d7be99-b07a-405b-b182-9150fc251f47/cd3fde30-1d0d-11ef-a2cb-512d203e6b0b/file-1lwqlpeol.png?format=png)",
+      "questionText": "Which of the following is not aromatic?\n\n![fig](/question-assets/comedk-pyq/img_ee1483e4de254da12cd21b7f.png)",
       "questionType": "single_correct",
       "options": [
         "D",
@@ -28221,13 +28221,13 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "The major product obtained in the following reaction is :\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqn3fts/89b3b798-714f-4ade-b480-0b3465483f12/3c977e00-1d13-11ef-9f50-dddf24a3e138/file-1lwqn3ftt.png?format=png)",
+      "questionText": "The major product obtained in the following reaction is :\n\n![fig](/question-assets/comedk-pyq/img_200c5d89aa1c3aaa16f121b3.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqn3thf/25cf6203-e3cf-444b-80c2-d7e49ce01a2d/47242530-1d13-11ef-9f50-dddf24a3e138/file-1lwqn3thg.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqn44di/57a855ba-39b1-46b6-9a9f-105d78c29334/4f8dec60-1d13-11ef-9f50-dddf24a3e138/file-1lwqn44dj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqn4eoz/f0141551-49df-45b9-b7b2-bb81d168abff/57867b30-1d13-11ef-9f50-dddf24a3e138/file-1lwqn4ep0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqn4qt8/1126003f-691e-4e7c-95eb-34f48b8f055e/60e2dfc0-1d13-11ef-9f50-dddf24a3e138/file-1lwqn4qt9.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_045fa8c820f0c224dd90cb32.png)",
+        "![fig](/question-assets/comedk-pyq/img_ec9682fe6bf22a4ae2a1c442.png)",
+        "![fig](/question-assets/comedk-pyq/img_2d690d3c27eccaf8fb52fc84.png)",
+        "![fig](/question-assets/comedk-pyq/img_f7c9caeb7718401d43f17b18.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "",
@@ -28302,10 +28302,10 @@
       "questionText": "Which of the following reactions is an example for incomplete combustion?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqm73ya/2f0600e0-343d-40d1-9dd3-edb3f5ac6402/b986aa20-1d0f-11ef-bcdd-5de71424bcb7/file-1lwqm73yb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqm7kzx/322d55f0-c339-4d2d-bd76-e7951c747e19/c6b17bd0-1d0f-11ef-bcdd-5de71424bcb7/file-1lwqm7kzy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqm7ykq/b053348b-faea-42dd-b3b9-1d45b4c41a9e/d12e92a0-1d0f-11ef-bcdd-5de71424bcb7/file-1lwqm7ykr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqm88zx/18db23d4-c7d7-4b27-b42a-cc52b41773e7/d93b93d0-1d0f-11ef-bcdd-5de71424bcb7/file-1lwqm88zy.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_488c3b3a60e67a6fef26c78c.png)",
+        "![fig](/question-assets/comedk-pyq/img_09f503b82838ca7a385daeca.png)",
+        "![fig](/question-assets/comedk-pyq/img_75fe32953a7cc0ee28f09edb.png)",
+        "![fig](/question-assets/comedk-pyq/img_c574cfa0af223bc5e7a354f0.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "",
@@ -28380,10 +28380,10 @@
       "questionText": "Names of some organic compounds are given. Which one is not in IUPAC system?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqi3a6g/2a375f3b-977c-4e00-9f42-9ac1d35fdca5/aa953c80-1cff-11ef-b588-c1e2a79f8a54/file-1lwqi3a6h.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqi4q49/e5c3d02f-e026-42c2-ae01-1bfeae436110/d2b525e0-1cff-11ef-b588-c1e2a79f8a54/file-1lwqi4q4e.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqi54bi/32f88097-8701-46a0-a1eb-289a03b27fe3/ddacc3e0-1cff-11ef-b588-c1e2a79f8a54/file-1lwqi54bj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqi5m7e/cc5b1237-1ba1-4c0c-a8ed-af78830e8522/eb7dc0a0-1cff-11ef-b588-c1e2a79f8a54/file-1lwqi5m7f.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_af4c83123e5a99069c5c72b9.png)",
+        "![fig](/question-assets/comedk-pyq/img_9178cd907799913166a9ab75.png)",
+        "![fig](/question-assets/comedk-pyq/img_0f49567bece5e3c715815a85.png)",
+        "![fig](/question-assets/comedk-pyq/img_697a69766642dd48670074ac.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
@@ -28819,7 +28819,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "The dimensions of the largest rectangle of side $$x$$ and $$y$$ that can be inscribed in the right angled triangle of sides $$\\mathrm{a}$$ and $$\\mathrm{b}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwqrtup2/8fc4bf18-4eb8-48de-badb-c0b77548b509/bfa1eb70-1d25-11ef-981f-efa9357d1c04/file-1lwqrtup3.png?format=png)",
+      "questionText": "The dimensions of the largest rectangle of side $$x$$ and $$y$$ that can be inscribed in the right angled triangle of sides $$\\mathrm{a}$$ and $$\\mathrm{b}$$ is\n\n![fig](/question-assets/comedk-pyq/img_458fda0fea6095441f87a605.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\frac{a}{2}, \\frac{b}{2}\n$$",
@@ -30301,7 +30301,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "In the $$\\mathrm{A} . \\mathrm{C}$$. circuit given below, voltmeters $$\\mathrm{V}_1$$ and $$\\mathrm{V}_2$$ read $$100 \\mathrm{~V}$$ each. Find the reading of the voltmeter $$\\mathrm{V}_3$$ and the ammeter $$\\mathrm{A}$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx14l05/a6946b6e-fec8-4c02-b9ac-64e15c265632/d01b0670-2096-11ef-b50f-59a96530316a/file-1lwx14l07.png?format=png)",
+      "questionText": "In the $$\\mathrm{A} . \\mathrm{C}$$. circuit given below, voltmeters $$\\mathrm{V}_1$$ and $$\\mathrm{V}_2$$ read $$100 \\mathrm{~V}$$ each. Find the reading of the voltmeter $$\\mathrm{V}_3$$ and the ammeter $$\\mathrm{A}$$.\n\n![fig](/question-assets/comedk-pyq/img_f1bfcbc9c7f6ca0ebccb88e0.png)",
       "questionType": "single_correct",
       "options": [
         "220 V, 2 A",
@@ -30509,7 +30509,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Figure below shows a network of resistors, cells, and a capacitor at steady state.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwwy8new/24b67408-5a7c-4f11-bdb5-fcb96d5669ba/85d0a080-208b-11ef-98bc-5b19ecf7659c/file-1lwwy8nex.png?format=png)\n\nWhat is the current through the resistance 4 $$\\Omega$$ ?",
+      "questionText": "Figure below shows a network of resistors, cells, and a capacitor at steady state.\n\n![fig](/question-assets/comedk-pyq/img_0a1903e06c5c07f470fff05f.png)\n\nWhat is the current through the resistance 4 $$\\Omega$$ ?",
       "questionType": "single_correct",
       "options": [
         "1.0 A",
@@ -30535,7 +30535,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "The figure shows a network of five capacitors connected to a 20 V battery. Calculate the charge acquired by each 10 $$\\mu$$F capacitor.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx59l1j/eb3c9477-4abd-4e56-a800-9b18a758fa3d/ffb24d70-20a6-11ef-8ffb-33371a3525e6/file-1lwx59l1k.png?format=png)",
+      "questionText": "The figure shows a network of five capacitors connected to a 20 V battery. Calculate the charge acquired by each 10 $$\\mu$$F capacitor.\n\n![fig](/question-assets/comedk-pyq/img_9d3d79b5008f19f2870c7902.png)",
       "questionType": "single_correct",
       "options": [
         "$$2 \\times 10^{-4} \\mathrm{C}$$",
@@ -30665,7 +30665,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Four resistors, each of resistance R, are connected as shown in the figure below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx0gbb3/8be57a21-40a8-4a81-9712-40970af48be5/2d321400-2094-11ef-b258-57f4d51eac18/file-1lwx0gbb4.png?format=png)",
+      "questionText": "Four resistors, each of resistance R, are connected as shown in the figure below.\n\n![fig](/question-assets/comedk-pyq/img_10c5421b6356d21533586a59.png)",
       "questionType": "single_correct",
       "options": [
         "The total resistance between points 1 and 3 is 0.5 R.",
@@ -30899,7 +30899,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Three point charges are located on a circular arc at $$\\mathrm{A}, \\mathrm{B}$$ and $$\\mathrm{C}$$ as shown in the figure below. The total electric field at the centre of the $$\\operatorname{arc}(\\mathrm{C})$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx35er5/cfb4f6fe-e66e-4e4d-a13e-9878f52d979f/b9580610-209e-11ef-b2ed-b9bc0fed0752/file-1lwx35er6.png?format=png)",
+      "questionText": "Three point charges are located on a circular arc at $$\\mathrm{A}, \\mathrm{B}$$ and $$\\mathrm{C}$$ as shown in the figure below. The total electric field at the centre of the $$\\operatorname{arc}(\\mathrm{C})$$ is\n\n![fig](/question-assets/comedk-pyq/img_15a353be0b4cc1f7d9343546.png)",
       "questionType": "single_correct",
       "options": [
         "$$15000 \\mathrm{~NC}^{-1}$$",
@@ -31185,7 +31185,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "A body initially at rest undergoes rectilinear motion. The forcetime (F-t) graph for the motion of the body is given below. Find the linear momentum gained by the body in $$2 \\mathrm{~s}$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx3u9cx/6b16ba43-b7a6-4d6b-b572-ee285804c53d/6c677e00-20a1-11ef-8ee6-dd7fad462461/file-1lwx3u9cy.png?format=png)",
+      "questionText": "A body initially at rest undergoes rectilinear motion. The forcetime (F-t) graph for the motion of the body is given below. Find the linear momentum gained by the body in $$2 \\mathrm{~s}$$.\n\n![fig](/question-assets/comedk-pyq/img_e4705360b9629feae0a84182.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\pi N-s\n$$",
@@ -31393,7 +31393,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Figure below shows a lens of refractive index, $$\\mu=1.4$$. $$C_1$$ and $$C_2$$ are the centres of curvature of the two faces of the lens of radii of curvature $$4 \\mathrm{~cm}$$ and $$8 \\mathrm{~cm}$$ respectively.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwwz8ycz/b81f9d6f-71d4-4a40-b703-11b9d99c7005/77669b40-208f-11ef-9350-af9c1c651b06/file-1lwwz8yd0.png?format=png)\n\nThe lens behaves as a",
+      "questionText": "Figure below shows a lens of refractive index, $$\\mu=1.4$$. $$C_1$$ and $$C_2$$ are the centres of curvature of the two faces of the lens of radii of curvature $$4 \\mathrm{~cm}$$ and $$8 \\mathrm{~cm}$$ respectively.\n\n![fig](/question-assets/comedk-pyq/img_b3196f0b58fa48ad7a96d10c.png)\n\nThe lens behaves as a",
       "questionType": "single_correct",
       "options": [
         "diverging lens of focal length $$20 \\mathrm{~cm}$$",
@@ -31497,7 +31497,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "A solid cylinder of mass $$2 \\mathrm{~kg}$$ and radius $$0.2 \\mathrm{~m}$$ is rotating about its own axis without friction with angular velocity $$5 \\mathrm{~rad} \\mathrm{s}^{-1}$$. A particle of mass $$1 \\mathrm{~kg}$$ moving with a velocity of $$5 \\mathrm{~ms}^{-1}$$ strikes the cylinder and sticks to it as shown in figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwwyl0rw/de6bf2bc-8ec2-42fd-b51e-dfeefb261299/ddd886c0-208c-11ef-9350-af9c1c651b06/file-1lwwyl0rx.png?format=png)\n\nThe angular velocity of the system after the particle sticks to it will be",
+      "questionText": "A solid cylinder of mass $$2 \\mathrm{~kg}$$ and radius $$0.2 \\mathrm{~m}$$ is rotating about its own axis without friction with angular velocity $$5 \\mathrm{~rad} \\mathrm{s}^{-1}$$. A particle of mass $$1 \\mathrm{~kg}$$ moving with a velocity of $$5 \\mathrm{~ms}^{-1}$$ strikes the cylinder and sticks to it as shown in figure.\n\n![fig](/question-assets/comedk-pyq/img_e876a4fabb7c56e95e67bf6c.png)\n\nThe angular velocity of the system after the particle sticks to it will be",
       "questionType": "single_correct",
       "options": [
         "$$\n15.0 \\mathrm{~rad~s}^{-1}\n$$",
@@ -31549,7 +31549,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "The following are the graphs of potential barrier versus width of the depletion region for a p-n junction diode.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx5ku24/cb2a9372-e6ca-43a2-96a5-ddbd56b732c0/388ffdd0-20a8-11ef-b2d9-77ab82fb002c/file-1lwx5ku25.png?format=png)\n\nWhich of the following is correct?\n\n  \n\n     | I\n     | II\n     | III\n     | IV`\n  \n\n  \n\n     | A - unbiased diode\n     | A - Forward biased diode\n     | A - unbiased diode\n     | A - unbiased diode\n  \n\n  \n\n     | B - Reverse biased\n     | B - Reverse biased\n     | B - Forward biased\n     | B - unused diode\n  \n\n  \n\n     | C - Forward biased\n     | C - unbiased\n     | C - Reverse biased\n     | C - Forward biased",
+      "questionText": "The following are the graphs of potential barrier versus width of the depletion region for a p-n junction diode.\n\n![fig](/question-assets/comedk-pyq/img_f0243cf946b043e1cd637f5d.png)\n\nWhich of the following is correct?\n\n  \n\n     | I\n     | II\n     | III\n     | IV`\n  \n\n  \n\n     | A - unbiased diode\n     | A - Forward biased diode\n     | A - unbiased diode\n     | A - unbiased diode\n  \n\n  \n\n     | B - Reverse biased\n     | B - Reverse biased\n     | B - Forward biased\n     | B - unused diode\n  \n\n  \n\n     | C - Forward biased\n     | C - unbiased\n     | C - Reverse biased\n     | C - Forward biased",
       "questionType": "single_correct",
       "options": [
         "II",
@@ -31575,7 +31575,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx4fmze/90f3c84b-893d-4c16-bc91-e24b1dbf2f6e/beebfeb0-20a3-11ef-a0bd-d12b413bf8b0/file-1lwx4fmzf.png?format=png)\n\nThe output of the given circuit is\n\nA. Negatively rectified half wave\n\nB. Positively rectified half wave\n\nC. Negatively rectified full wave\n\nD. Zero all times",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_c0c1fbd645d0910dfb7534f8.png)\n\nThe output of the given circuit is\n\nA. Negatively rectified half wave\n\nB. Positively rectified half wave\n\nC. Negatively rectified full wave\n\nD. Zero all times",
       "questionType": "single_correct",
       "options": [
         "B",
@@ -31991,11 +31991,11 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Identify the end-product [D] formed when solution salicylate undergoes the following series of reactions\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx71zee/3a3ec074-4646-487e-9824-9c180a512cfa/fe92a870-20ad-11ef-b81a-e528af8752aa/file-1lwx71zef.png?format=png)",
+      "questionText": "Identify the end-product [D] formed when solution salicylate undergoes the following series of reactions\n\n![fig](/question-assets/comedk-pyq/img_9715f94e9628dd274298fdc5.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx72hnt/aef003bf-e5cd-4d77-9213-4dd744cdb546/0cadcd90-20ae-11ef-9e02-a1c6dd660e9a/file-1lwx72hnu.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx72t2y/461da9b7-47e5-4184-a4ed-c41b3a7f6ff4/158041a0-20ae-11ef-9e02-a1c6dd660e9a/file-1lwx72t2z.png?format=png)",
+        "![fig](/question-assets/comedk-pyq/img_fb57df78f65e6a164927d441.png)",
+        "![fig](/question-assets/comedk-pyq/img_2828d19ab5d417fb623ea380.png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx7379h/f4b3604f-d894-4bca-877a-8b3bff738f84/2074ab50-20ae-11ef-9e02-a1c6dd660e9a/file-1lwx7379i.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx73hoi/05867797-16f9-4a01-976a-ca2922cb65e4/2880c220-20ae-11ef-9e02-a1c6dd660e9a/file-1lwx73hoj.png?format=png)"
       ],
@@ -35215,7 +35215,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Which of the following graph shows the variation of velocity with mass for the constant momentum?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm61qmr/476b1a8d-890e-4c2c-b88c-287e3286cc99/6f86d630-1a9d-11ef-9f0c-4b3df25a75e2/file-1lwm61qms.png?format=png)",
+      "questionText": "Which of the following graph shows the variation of velocity with mass for the constant momentum?\n\n![fig](/question-assets/comedk-pyq/img_90cdcf0e2ac4382b41d15319.png)",
       "questionType": "single_correct",
       "options": [
         "Fig 3",
@@ -35501,7 +35501,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "If the ratio of lengths, radii and Young's Moduli of steel and brass wires in the figure are $$\\mathrm{a}, \\mathrm{b}$$ and $$\\mathrm{c}$$ respectively, then the corresponding ratio of increase in their lengths would be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm8no4p/151271b5-670a-4839-a8c4-577eba2bbfb1/a3a784a0-1aa7-11ef-8beb-798eb348cfd0/file-1lwm8no4q.png?format=png)",
+      "questionText": "If the ratio of lengths, radii and Young's Moduli of steel and brass wires in the figure are $$\\mathrm{a}, \\mathrm{b}$$ and $$\\mathrm{c}$$ respectively, then the corresponding ratio of increase in their lengths would be\n\n![fig](/question-assets/comedk-pyq/img_50e5070bd3882f0696f3777a.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\frac{a}{3 b^2 c}\n$$",
@@ -35605,7 +35605,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Two charges '$$-q$$' each are fixed, separated by distance '$$2 d$$'. A third charge '$$q$$' of mass '$$m$$' placed at the mid-point is displaced slightly by '$$x$$' $$(x< < d)$$ perpendicular to the line joining the two fixed charges as shown in Fig. The time period of oscillation of '$$q$$' will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm8cyaq/e7eb4d8b-2e60-424f-945f-7bdee8042b39/799b7820-1aa6-11ef-ae7b-3945c22e7749/file-1lwm8cyar.png?format=png)",
+      "questionText": "Two charges '$$-q$$' each are fixed, separated by distance '$$2 d$$'. A third charge '$$q$$' of mass '$$m$$' placed at the mid-point is displaced slightly by '$$x$$' $$(x< < d)$$ perpendicular to the line joining the two fixed charges as shown in Fig. The time period of oscillation of '$$q$$' will be\n\n![fig](/question-assets/comedk-pyq/img_a5e3075efaf4f1ac7f11f40d.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\mathrm{T}=\\sqrt{\\frac{8 \\varepsilon_0 \\mathrm{~m} \\pi^2 \\mathrm{~d}^3}{\\mathrm{q}^2}}\n$$",
@@ -35683,7 +35683,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Five charges, '$$q$$' each are placed at the comers of a regular pentagon of side '$$a$$' as shown in figure. First, charge from '$$A$$' is removed with other charges intact, then charge at '$$A$$' is replaced with an equal opposite charge. The ratio of magnitudes of electric fields at $$\\mathrm{O}$$, without charge at $$A$$ and that with equal and opposite charge at $$A$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm79fc5/47dd2ca3-77f3-4321-a460-5e1f128cebf5/2e677150-1aa2-11ef-9f0c-4b3df25a75e2/file-1lwm79fc6.png?format=png)",
+      "questionText": "Five charges, '$$q$$' each are placed at the comers of a regular pentagon of side '$$a$$' as shown in figure. First, charge from '$$A$$' is removed with other charges intact, then charge at '$$A$$' is replaced with an equal opposite charge. The ratio of magnitudes of electric fields at $$\\mathrm{O}$$, without charge at $$A$$ and that with equal and opposite charge at $$A$$ is\n\n![fig](/question-assets/comedk-pyq/img_cb1c4c5f274db376bc59ebb3.png)",
       "questionType": "single_correct",
       "options": [
         "4 : 1",
@@ -36073,7 +36073,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Current flows through uniform, square frames as shown in the figure.\nIn which case is the magnetic field at the centre of the frame not zero?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm53nut/bebe3db2-639e-464a-aede-347259e4df2c/bbdf3260-1a99-11ef-9f0c-4b3df25a75e2/file-1lwm53nuu.png?format=png)",
+      "questionText": "Current flows through uniform, square frames as shown in the figure.\nIn which case is the magnetic field at the centre of the frame not zero?\n\n![fig](/question-assets/comedk-pyq/img_f599ffb8d2bae834829f5a0e.png)",
       "questionType": "single_correct",
       "options": [
         "A",
@@ -36619,7 +36619,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Identify the Reagents I and II to be used in the course of the given reactions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnh7gg6/4a957b19-e978-4532-8b9e-27fbedfbb037/db95c350-1b55-11ef-8a6a-013738d8cd63/file-1lwnh7gg7.png?format=png)",
+      "questionText": "Identify the Reagents I and II to be used in the course of the given reactions.\n\n![fig](/question-assets/comedk-pyq/img_6cc9ce354ee9e294cb2f0d46.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\text { Reagent I: DIBAL- } \\mathrm{H} / \\mathrm{H}_2 \\mathrm{O} \\quad \\text { Reagent II: conc. } \\mathrm{KOH} / \\text { heat }\n$$",
@@ -36645,7 +36645,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "$$\\text { Identify }[\\mathrm{B}] \\text { and }[\\mathrm{C}] \\text { formed in the reactions given below. }$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm8wonv/1590efa6-afa9-4a80-bb0b-de20b2b9d601/9e5911c0-1aa8-11ef-8beb-798eb348cfd0/file-1lwm8wonw.png?format=png)",
+      "questionText": "$$\\text { Identify }[\\mathrm{B}] \\text { and }[\\mathrm{C}] \\text { formed in the reactions given below. }$$\n\n![fig](/question-assets/comedk-pyq/img_78767d5d82f27deb814a17c5.png)",
       "questionType": "single_correct",
       "options": [
         "[B] Propene [C] Propanal",
@@ -36853,7 +36853,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Identify the product [D] formed when Reactant [A] $$(M M 78 \\mathrm{~g} / \\mathrm{mol})$$ undergoes the series of reactions shown\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwniafj4/e1c46567-b520-42e8-9b85-3611b40421cd/176ed200-1b5a-11ef-8a6a-013738d8cd63/file-1lwniafj5.png?format=png)",
+      "questionText": "Identify the product [D] formed when Reactant [A] $$(M M 78 \\mathrm{~g} / \\mathrm{mol})$$ undergoes the series of reactions shown\n\n![fig](/question-assets/comedk-pyq/img_09d0b4490c3bc405356d3377.png)",
       "questionType": "single_correct",
       "options": [
         "Benzoic acid",
@@ -37061,7 +37061,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Given below are 4 graphs [A], [B], [C] and [D]\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwmdng6f/0e4bdb3b-cc75-421b-890a-a5b56544c473/2b27f460-1abb-11ef-8dcc-098d541bbd26/file-1lwmdng6g.png?format=png)\n\nIdentify the 2 graphs that represent a Zero order reaction?",
+      "questionText": "Given below are 4 graphs [A], [B], [C] and [D]\n\n![fig](/question-assets/comedk-pyq/img_f108446b121a776c83644ca5.png)\n\nIdentify the 2 graphs that represent a Zero order reaction?",
       "questionType": "single_correct",
       "options": [
         "[A] and [D]",
@@ -37165,7 +37165,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "What is the final product formed when Toluene undergoes the following series of reactions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm9b8lm/f4eb69a2-125e-4d5f-88c2-866bed8e47bf/33139aa0-1aaa-11ef-8beb-798eb348cfd0/file-1lwm9b8ln.png?format=png)",
+      "questionText": "What is the final product formed when Toluene undergoes the following series of reactions?\n\n![fig](/question-assets/comedk-pyq/img_045c91ddb34b09ed9299f34d.png)",
       "questionType": "single_correct",
       "options": [
         "3-methylacetanilde",
@@ -37555,7 +37555,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "From the following compounds, identify the one which is most acidic.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwm9qyye/bea06255-ddde-4a00-91e2-29b04fe591b9/e8928160-1aab-11ef-8beb-798eb348cfd0/file-1lwm9qyyf.png?format=png)",
+      "questionText": "From the following compounds, identify the one which is most acidic.\n\n![fig](/question-assets/comedk-pyq/img_2b5ea3421fe332f8a99db304.png)",
       "questionType": "single_correct",
       "options": [
         "B",
@@ -37584,10 +37584,10 @@
       "questionText": "Which one of the following compounds when reacted with $$\\mathrm{NaOH}$$ (aq) undergoes Substitution Nucleophilic Bimolecular reaction with retention of configuration?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnhin5d/6fa42492-9107-4e8c-ae4a-35a8e655a0bc/12a96210-1b57-11ef-8a6a-013738d8cd63/file-1lwnhin5e.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnhwcyt/bd29b559-cdf8-4538-8032-20d7d2261686/901fcd50-1b58-11ef-8a6a-013738d8cd63/file-1lwnhwcyu.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnhwn0c/2f996f9d-53e3-4aa2-8c34-30438a06e650/97e1bbc0-1b58-11ef-8a6a-013738d8cd63/file-1lwnhwn0d.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnhwx6m/bde0d23d-758e-440f-9b38-c555781dd40a/9fbdc1e0-1b58-11ef-8a6a-013738d8cd63/file-1lwnhwx6n.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_9061b7707f4d73aca28ef04f.png)",
+        "![fig](/question-assets/comedk-pyq/img_54a1c8afbbbe7a75095757ac.png)",
+        "![fig](/question-assets/comedk-pyq/img_eef69ef26b17dd64d7cfdbf7.png)",
+        "![fig](/question-assets/comedk-pyq/img_be8223744aacc1dbf31fdc85.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "",
@@ -37610,10 +37610,10 @@
       "questionText": "An aromatic hydrocarbon $$[\\mathrm{A}]\\left(\\mathrm{Molecular}\\right.$$ formula $$\\left.\\mathrm{C}_9 \\mathrm{H}_{12}\\right)$$, undergoes air oxidation followed by reaction with dil.\n$$\\mathrm{HCl}$$ to give [B] as one of the products\n\nCompound [B] forms a white precipitate on treatment with $$\\mathrm{Br}_2(\\mathrm{aq})$$\n\nSodium salt of [B] reacts with $$\\mathrm{CO}_2$$ at $$400 \\mathrm{~K}$$ under high pressure followed by acid hydrolysis to give [C]\n\nCompound [C] reacts with acetic anhydride / conc. $$\\mathrm{H}_2 \\mathrm{SO}_4$$ to form [D]\nIdentify compound $$[\\mathrm{D}]$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwniv21b/1618e75b-3250-42ab-bc5b-a5082421ed27/550029f0-1b5c-11ef-8a6a-013738d8cd63/file-1lwniv21c.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnivf98/27eb7e50-b048-4284-b01e-27148a94c82b/5f3673c0-1b5c-11ef-8a6a-013738d8cd63/file-1lwnivf99.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnivost/fdbb391c-ecdf-46f4-b390-83bb5f9720c4/6695cfd0-1b5c-11ef-8a6a-013738d8cd63/file-1lwnivosu.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnivxj6/fff90641-a45c-4e13-8b73-a07f07bb6091/6d54a620-1b5c-11ef-8a6a-013738d8cd63/file-1lwnivxj7.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_0f0ad2bc98195341157f18ef.png)",
+        "![fig](/question-assets/comedk-pyq/img_ef072b0b7468ce8defd5d47e.png)",
+        "![fig](/question-assets/comedk-pyq/img_3ad32841acb75392aa374dbb.png)",
+        "![fig](/question-assets/comedk-pyq/img_c24a2811f73e8c14eff9c559.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "",
@@ -37789,7 +37789,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Which one of the following is the correct IUPAC name of the given compound?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnill87/bc7791af-2e1e-4ce3-9828-2653f2127ef8/4dbc1380-1b5b-11ef-8a6a-013738d8cd63/file-1lwnill88.png?format=png)",
+      "questionText": "Which one of the following is the correct IUPAC name of the given compound?\n\n![fig](/question-assets/comedk-pyq/img_8d0cc6f01fc5a3c7d951a8ba.png)",
       "questionType": "single_correct",
       "options": [
         "5-Bromo-2, 3-dimethylheptanoyl chloride",
@@ -37919,7 +37919,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwmek14r/896d9ee0-3fd2-4c22-918e-6249dd28be5b/b53c6fc0-1abe-11ef-bbd9-679378492b96/file-1lwmek14s.png?format=png)\n\nAbove figure represents Vapour pressure versus Temperature graphs of 2 pure volatile liquids and a solution formed by the 2 liquids.\n\n(i) Which curve represents the solution?\n\n(ii) Which curve represents the liquid with the strongest intermolecular forces of attraction?",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_4764be22077eb4c263649ea5.png)\n\nAbove figure represents Vapour pressure versus Temperature graphs of 2 pure volatile liquids and a solution formed by the 2 liquids.\n\n(i) Which curve represents the solution?\n\n(ii) Which curve represents the liquid with the strongest intermolecular forces of attraction?",
       "questionType": "single_correct",
       "options": [
         "(i) B (ii) C",
@@ -39326,10 +39326,10 @@
       "questionText": "$$\\begin{aligned}\n&\\begin{aligned}\n& \\text { A, B, C are subsets of the Universal set U } \\\\\n& \\text { If } \\mathrm{A}=\\{x: x \\text { is even number, } x \\leq 20\\} \\\\\n& \\mathrm{B}=\\{x: x \\text { is multiple of } 3, x \\leq 15\\} \\\\\n& \\mathrm{C}=\\{x: x \\text { is multiple of } 5, x \\leq 20\\} \\\\\n& \\mathrm{U}=\\text { Set of whole numbers }\n\\end{aligned}\\\\\n&\\text { then the Venn diagram representing } \\mathrm{U}, \\mathrm{A}, \\mathrm{B} \\text { and } \\mathrm{C} \\text { is }\n\\end{aligned}$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnmfbvk/97ffa23e-9c57-4156-86b6-1c52c38504c8/442bf6f0-1b6a-11ef-b8be-61e3c4f96eca/file-1lwnmfbvl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnmfprl/f13d2e45-df1c-46d5-9118-94322e53d51e/4ee6da10-1b6a-11ef-8c69-41b01bb2579c/file-1lwnmfprm.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnmg0tk/687a9ea4-7a8e-46b1-a59a-056844eeebc6/5770fa80-1b6a-11ef-8c69-41b01bb2579c/file-1lwnmg0tl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwnmgelw/053eed8d-237e-4aca-8950-f687ff611105/62176b40-1b6a-11ef-8c69-41b01bb2579c/file-1lwnmgelx.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_d4bf66025485a3153a08bf65.png)",
+        "![fig](/question-assets/comedk-pyq/img_7e86a7b35894de3cff94a77f.png)",
+        "![fig](/question-assets/comedk-pyq/img_b6ed7774904ce52dc3474f23.png)",
+        "![fig](/question-assets/comedk-pyq/img_bb709073d80194a2642d96a2.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
