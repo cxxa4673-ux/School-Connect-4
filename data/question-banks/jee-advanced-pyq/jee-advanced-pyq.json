@@ -19456,7 +19456,7 @@
       "examType": "JEE Advanced",
       "year": 2000,
       "shiftOrSet": "IIT JEE 2000",
-      "questionText": "A thin wire of length $L$ and uniform linear mass density $\\rho$ is bent into a circular loop with centre at $O$ as shown. The moment of inertia of the loop about the axis $XX'$ is:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lycbxqwd/be7e0c63-4f2e-478a-bc3a-7524f436b23c/0f88f1d0-3ccd-11ef-95a4-e32eea7d1df6/file-jaoe38c1lycbxqwe.png)",
+      "questionText": "A thin wire of length $L$ and uniform linear mass density $\\rho$ is bent into a circular loop with centre at $O$ as shown. The moment of inertia of the loop about the axis $XX'$ is:\n\n![fig](/question-assets/jee-advanced-pyq/img_39eaf285f9c597df385709b5.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\rho L^3}{8\\pi^2}$",
@@ -84763,7 +84763,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "The circuit shown in the figure contains an inductor $L$, a capacitor $C_0$, a resistor $R_0$ and an ideal battery. The circuit also contains two keys $\\mathrm{K}_1$ and $\\mathrm{K}_2$. Initially, both the keys are open and there is no charge on the capacitor. At an instant, key $\\mathrm{K}_1$ is closed and immediately after this the current in $R_0$ is found to be $I_1$. After a long time, the current attains a steady state value $I_2$. Thereafter, $\\mathrm{K}_2$ is closed and simultaneously $\\mathrm{K}_1$ is opened and the voltage across $C_0$ oscillates with amplitude $V_0$ and angular frequency $\\omega_0$.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxxsjt/ac44cfb6-d802-4f79-ab69-7ed73d022c11/db561b90-1cb0-11ef-853e-dba8720394f1/file-6y3zli1lwpxxsju.png)\n\nMatch the quantities mentioned in List-I with their values in List-II and choose the correct option.\n\nList-I | List-II\n(P) The value of $I_1$ in Ampere is | (1) $0$\n(Q) The value of $I_2$ in Ampere is | (2) $2$\n(R) The value of $\\omega_0$ in kilo-radians/s is | (3) $4$\n(S) The value of $V_0$ in Volt is | (4) $20$\n | (5) $200$",
+      "questionText": "The circuit shown in the figure contains an inductor $L$, a capacitor $C_0$, a resistor $R_0$ and an ideal battery. The circuit also contains two keys $\\mathrm{K}_1$ and $\\mathrm{K}_2$. Initially, both the keys are open and there is no charge on the capacitor. At an instant, key $\\mathrm{K}_1$ is closed and immediately after this the current in $R_0$ is found to be $I_1$. After a long time, the current attains a steady state value $I_2$. Thereafter, $\\mathrm{K}_2$ is closed and simultaneously $\\mathrm{K}_1$ is opened and the voltage across $C_0$ oscillates with amplitude $V_0$ and angular frequency $\\omega_0$.\n\n![fig](/question-assets/jee-advanced-pyq/img_83a8a7d08271755099fc907a.png)\n\nMatch the quantities mentioned in List-I with their values in List-II and choose the correct option.\n\nList-I | List-II\n(P) The value of $I_1$ in Ampere is | (1) $0$\n(Q) The value of $I_2$ in Ampere is | (2) $2$\n(R) The value of $\\omega_0$ in kilo-radians/s is | (3) $4$\n(S) The value of $V_0$ in Volt is | (4) $20$\n | (5) $200$",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{P} \\rightarrow 1 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 2 ; \\mathrm{S} \\rightarrow 5$",
@@ -84822,7 +84822,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "Four identical thin, square metal sheets, $S_1, S_2, S_3$ and $S_4$, each of side $a$ are kept parallel to each other with equal distance $d(\\ll a)$ between them, as shown in the figure. Let $${C_0} = {{{\\varepsilon _0}{a^2}} \\over d}$$, where $\\varepsilon_0$ is the permittivity of free space.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpwv2ta/bea0af9c-661a-474b-ba44-3b31aa43153f/a6b531e0-1cac-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpwv2tb.webp)\n\nMatch the quantities mentioned in List-I with their values in List-II and choose the correct option.\n\nList-I | List-II\n(P) The capacitance between $S_1$ and $S_4$, with $S_2$ and $S_3$ not connected, is | (1) $3C_0$\n(Q) The capacitance between $S_1$ and $S_4$, with $S_2$ shorted to $S_3$, is | (2) $\\frac{C_0}{2}$\n(R) The capacitance between $S_1$ and $S_3$, with $S_2$ shorted to $S_4$, is | (3) $\\frac{C_0}{3}$\n(S) The capacitance between $S_1$ and $S_2$, with $S_3$ shorted to $S_1$, and $S_2$ shorted to $S_4$, is | (4) $\\frac{2C_0}{3}$\n | (5) $2C_0$",
+      "questionText": "Four identical thin, square metal sheets, $S_1, S_2, S_3$ and $S_4$, each of side $a$ are kept parallel to each other with equal distance $d(\\ll a)$ between them, as shown in the figure. Let $${C_0} = {{{\\varepsilon _0}{a^2}} \\over d}$$, where $\\varepsilon_0$ is the permittivity of free space.\n\n![fig](/question-assets/jee-advanced-pyq/img_ba429b65978289173aa66dfc.png)\n\nMatch the quantities mentioned in List-I with their values in List-II and choose the correct option.\n\nList-I | List-II\n(P) The capacitance between $S_1$ and $S_4$, with $S_2$ and $S_3$ not connected, is | (1) $3C_0$\n(Q) The capacitance between $S_1$ and $S_4$, with $S_2$ shorted to $S_3$, is | (2) $\\frac{C_0}{2}$\n(R) The capacitance between $S_1$ and $S_3$, with $S_2$ shorted to $S_4$, is | (3) $\\frac{C_0}{3}$\n(S) The capacitance between $S_1$ and $S_2$, with $S_3$ shorted to $S_1$, and $S_2$ shorted to $S_4$, is | (4) $\\frac{2C_0}{3}$\n | (5) $2C_0$",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{P} \\rightarrow 3 ; \\mathrm{Q} \\rightarrow 2 ; \\mathrm{R} \\rightarrow 4 ; \\mathrm{S} \\rightarrow 5$",
@@ -84876,7 +84876,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "A glass beaker has a solid, plano-convex base of refractive index 1.60, as shown in the figure. The radius of curvature of the convex surface (SPU) is $9 \\mathrm{~cm}$, while the planar surface (STU) acts as a mirror. This beaker is filled with a liquid of refractive index $n$ up to the level QPR. If the image of a point object $\\mathrm{O}$ at a height of $h$ (OT in the figure) is formed onto itself, then, which of the following option(s) is(are) correct?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxfrv966/4a8ed557-5498-4315-ba45-3dc6699dae63/7edbb4e0-2ae5-11ef-8eaf-2b19e12f0f8b/file-jaoe38c1lxfrv967.png)",
+      "questionText": "A glass beaker has a solid, plano-convex base of refractive index 1.60, as shown in the figure. The radius of curvature of the convex surface (SPU) is $9 \\mathrm{~cm}$, while the planar surface (STU) acts as a mirror. This beaker is filled with a liquid of refractive index $n$ up to the level QPR. If the image of a point object $\\mathrm{O}$ at a height of $h$ (OT in the figure) is formed onto itself, then, which of the following option(s) is(are) correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_6f1d6f48e22ca4b9a04073be.png)",
       "questionType": "multi_correct",
       "options": [
         "For $n=1.42, h=50 \\mathrm{~cm}$.",
@@ -84958,7 +84958,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "One mole of a monatomic ideal gas undergoes the cyclic process $\\mathrm{J} \\rightarrow \\mathrm{K} \\rightarrow \\mathrm{L} \\rightarrow \\mathrm{M} \\rightarrow \\mathrm{J}$, as shown in the P-T diagram.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpwe12y/ad330026-489f-4b5e-a478-1d85650a17a0/cc9d65a0-1caa-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpwe12z.png)\n\nMatch the quantities mentioned in List-I with their values in List-II and choose the correct option.\n\n[ $\\mathcal{R}$ is the gas constant.]\n\nList-I | List-II\n(P) Work done in the complete cyclic process | (1) $RT_0 - 4RT_0 \\ln 2$\n(Q) Change in the internal energy of the gas in the process JK | (2) $0$\n(R) Heat given to the gas in the process KL | (3) $3RT_0$\n(S) Change in the internal energy of the gas in the process MJ | (4) $-2RT_0 \\ln 2$\n | (5) $-3RT_0 \\ln 2$",
+      "questionText": "One mole of a monatomic ideal gas undergoes the cyclic process $\\mathrm{J} \\rightarrow \\mathrm{K} \\rightarrow \\mathrm{L} \\rightarrow \\mathrm{M} \\rightarrow \\mathrm{J}$, as shown in the P-T diagram.\n\n![fig](/question-assets/jee-advanced-pyq/img_e9d1298e9151d2149462567e.png)\n\nMatch the quantities mentioned in List-I with their values in List-II and choose the correct option.\n\n[ $\\mathcal{R}$ is the gas constant.]\n\nList-I | List-II\n(P) Work done in the complete cyclic process | (1) $RT_0 - 4RT_0 \\ln 2$\n(Q) Change in the internal energy of the gas in the process JK | (2) $0$\n(R) Heat given to the gas in the process KL | (3) $3RT_0$\n(S) Change in the internal energy of the gas in the process MJ | (4) $-2RT_0 \\ln 2$\n | (5) $-3RT_0 \\ln 2$",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{P} \\rightarrow 1 ; \\mathrm{Q} \\rightarrow 3 ; \\mathrm{R} \\rightarrow 5 ; \\mathrm{S} \\rightarrow 4$",
@@ -85087,7 +85087,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "A thin uniform rod of length $L$ and certain mass is kept on a frictionless horizontal table with a massless string of length $L$ fixed to one end (top view is shown in the figure). The other end of the string is pivoted to a point $\\mathrm{O}$. If a horizontal impulse $P$ is imparted to the rod at a distance $x={L \\over n}$ from the mid-point of the rod (see figure), then the rod and string revolve together around the point $\\mathrm{O}$, with the rod remaining aligned with the string. In such a case, the value of $n$ is ___________.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpw4iwg/6ed26d3c-fc6f-4585-97c1-9d40785656ac/c449db00-1ca9-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpw4iwh.png)",
+      "questionText": "A thin uniform rod of length $L$ and certain mass is kept on a frictionless horizontal table with a massless string of length $L$ fixed to one end (top view is shown in the figure). The other end of the string is pivoted to a point $\\mathrm{O}$. If a horizontal impulse $P$ is imparted to the rod at a distance $x={L \\over n}$ from the mid-point of the rod (see figure), then the rod and string revolve together around the point $\\mathrm{O}$, with the rod remaining aligned with the string. In such a case, the value of $n$ is ___________.\n\n![fig](/question-assets/jee-advanced-pyq/img_3813d7123c18e713e0ff8d54.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -85162,7 +85162,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "A source (S) of sound has frequency $240 \\mathrm{~Hz}$. When the observer (O) and the source move towards each other at a speed $v$ with respect to the ground (as shown in Case 1 in the figure), the observer measures the frequency of the sound to be $288 \\mathrm{~Hz}$. However, when the observer and the source move away from each other at the same speed $v$ with respect to the ground (as shown in Case 2 in the figure), the observer measures the frequency of sound to be $n \\mathrm{~Hz}$. The value of $n$ is ___________.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpvs7oa/05f54ed9-becc-4433-bd99-762c9bca5acb/6de7dc90-1ca8-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpvs7ob.png)",
+      "questionText": "A source (S) of sound has frequency $240 \\mathrm{~Hz}$. When the observer (O) and the source move towards each other at a speed $v$ with respect to the ground (as shown in Case 1 in the figure), the observer measures the frequency of the sound to be $288 \\mathrm{~Hz}$. However, when the observer and the source move away from each other at the same speed $v$ with respect to the ground (as shown in Case 2 in the figure), the observer measures the frequency of sound to be $n \\mathrm{~Hz}$. The value of $n$ is ___________.\n\n![fig](/question-assets/jee-advanced-pyq/img_1767d338d8971ff0d3050045.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -85221,13 +85221,13 @@
       "questionText": "Reaction of iso-propylbenzene with $\\mathrm{O}_2$ followed by the treatment with $\\mathrm{H}_3 \\mathrm{O}^{+}$forms phenol and a by-product $\\mathbf{P}$. Reaction of $\\mathbf{P}$ with 3 equivalents of $\\mathrm{Cl}_2$ gives compound $\\mathbf{Q}$. Treatment of $\\mathbf{Q}$ with $\\mathrm{Ca}(\\mathrm{OH})_2$ produces compound $\\mathbf{R}$ and calcium salt $\\mathbf{S}$.\n\nThe correct statement(s) regarding $\\mathbf{P}, \\mathbf{Q}, \\mathbf{R}$ and $\\mathbf{S}$ is(are)",
       "questionType": "multi_correct",
       "options": [
-        "Reaction of $\\mathbf{P}$ with $\\mathbf{R}$ in the presence of $\\mathrm{KOH}$ followed by acidification gives\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrbaavv/6160323f-3ef2-400a-9da0-5445c4e64d1a/d689a6b0-1d71-11ef-90d0-2bede4b9420c/file-6y3zli1lwrbaavw.png)",
+        "Reaction of $\\mathbf{P}$ with $\\mathbf{R}$ in the presence of $\\mathrm{KOH}$ followed by acidification gives\n\n![fig](/question-assets/jee-advanced-pyq/img_160c0b6335147026380893c9.png)",
         "Reaction of $\\mathbf{R}$ with $\\mathrm{O}_2$ in the presence of light gives phosgene gas",
         "$\\mathbf{Q}$ reacts with aqueous $\\mathrm{NaOH}$ to produce $\\mathrm{Cl}_3 \\mathrm{CCH}_2 \\mathrm{OH}$ and $\\mathrm{Cl}_3 \\mathrm{CCOONa}$",
         "$\\mathbf{S}$ on heating gives $\\mathbf{P}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj28ewc/e9c576f0-46ea-412f-873b-7003b58f42b4/620a6ac0-2cb4-11ef-89b4-1522032c1a82/file-jaoe38c1lxj28ewd.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj28acb/6e3c7dce-f356-479f-8480-3a473eb22134/5e8562b0-2cb4-11ef-89b4-1522032c1a82/file-jaoe38c1lxj28acc.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_29e71b12fcf767f790fae054.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_c84f4fabab3bb98257a8c979.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -85250,7 +85250,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "List-I contains various reaction sequences and List-II contains the possible products. Match each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\nList-I | List-II\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre1l9e/5907962d-f636-4e6e-952e-bba3ec174274/9fa86c20-1d7c-11ef-9da7-09e5c9054b58/file-6y3zli1lwre1l9f.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre72tf/64155d53-f774-4a3c-8d1d-82fee865b389/3843f530-1d7d-11ef-b93e-e9f90f7df694/file-6y3zli1lwre72tg.png)\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre1hth/5bca26b6-c033-4c46-be76-c87005667d96/9cffba50-1d7c-11ef-9da7-09e5c9054b58/file-6y3zli1lwre1hti.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre6z23/3566d9b7-d5b6-4876-bbbd-09d2672c1edf/355c8cb0-1d7d-11ef-b93e-e9f90f7df694/file-6y3zli1lwre6z24.png)\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre1en1/a6afc32a-c404-404f-aa81-6d1121090b0c/9a8b10d0-1d7c-11ef-9da7-09e5c9054b58/file-6y3zli1lwre1en2.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre6vcn/f0ad6a22-a5fc-4db4-b52e-21c06cb55747/327f8470-1d7d-11ef-b93e-e9f90f7df694/file-6y3zli1lwre6vco.png)\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre1bb1/d722c282-eae0-4b55-94bb-db9021220736/97f7bbc0-1d7c-11ef-9da7-09e5c9054b58/file-6y3zli1lwre1bb2.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre6rpn/64267906-5609-41ee-b1f9-ada63ccaac6b/2fafe9b0-1d7d-11ef-b93e-e9f90f7df694/file-6y3zli1lwre6rpo.png)\n | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwre6nm5/06f9331d-0971-49b1-927c-4cf3d1faa914/2c8584c0-1d7d-11ef-b93e-e9f90f7df694/file-6y3zli1lwre6nm6.png)",
+      "questionText": "List-I contains various reaction sequences and List-II contains the possible products. Match each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\nList-I | List-II\n![fig](/question-assets/jee-advanced-pyq/img_1752bce10fca37bffd26a855.png) | ![fig](/question-assets/jee-advanced-pyq/img_57eee4fa6048aa9733a7370b.png)\n![fig](/question-assets/jee-advanced-pyq/img_25c01879e7d162450336bacb.png) | ![fig](/question-assets/jee-advanced-pyq/img_cd37db0f1163d940c3247498.png)\n![fig](/question-assets/jee-advanced-pyq/img_234608723091a71775c55cea.png) | ![fig](/question-assets/jee-advanced-pyq/img_9375461cc06dd8d0ce1f64d2.png)\n![fig](/question-assets/jee-advanced-pyq/img_69296c00af37720415fa7401.png) | ![fig](/question-assets/jee-advanced-pyq/img_88d01f5425157014ee13a4a5.png)\n | ![fig](/question-assets/jee-advanced-pyq/img_0a3ac3a3576f6e65b2eb81e9.png)",
       "questionType": "single_correct",
       "options": [
         "P-3, Q-5, R-4, S-1",
@@ -85259,7 +85259,7 @@
         "P-5, Q-2, R-4, S-1"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1ldle/db045768-79e7-47cc-a69e-847d568a7f3a/e16c4f20-2cb1-11ef-8c1d-efa2c9edc9a5/file-jaoe38c1lxj1ldlf.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1mac8/75bc800f-fb4e-40a4-b600-8d1fcdeead71/fab7d580-2cb1-11ef-89b4-1522032c1a82/file-jaoe38c1lxj1mac9.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1mtww/41e29794-9926-4445-a3e6-45eebe978e2b/09d6af00-2cb2-11ef-89b4-1522032c1a82/file-jaoe38c1lxj1mtwx.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1ncqq/110517f0-fef5-4c3f-bf61-1a0f92215094/18624930-2cb2-11ef-89b4-1522032c1a82/file-jaoe38c1lxj1ncqr.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_28eafaa7721468d7fb27cd50.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_601c9e3bc29e4c8195a6c6b9.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_14eb16aba94763f11dd7c3f5.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_37a29a8a4766af6e6a6557f2.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -85281,7 +85281,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj22p67/269dca9d-3940-4d4a-9012-bd4796855321/c31f47f0-2cb3-11ef-89b4-1522032c1a82/file-jaoe38c1lxj22p68.png)\n\nNumber of $\\mathrm{CH}_2$ groups in $\\mathrm{R}=14$\n\nNumber of $\\mathrm{O}$-atoms $=4$\n\nRequired Answer $=14+4=18$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_013950e039b2a66bcb3e1944.png)\n\nNumber of $\\mathrm{CH}_2$ groups in $\\mathrm{R}=14$\n\nNumber of $\\mathrm{O}$-atoms $=4$\n\nRequired Answer $=14+4=18$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -85310,7 +85310,7 @@
         "P-4, Q-2, R-5, S-3"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$\\mathrm{XeF}_2 \\Rightarrow 2$ sigma bonds and 3 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=5, \\mathrm{sp}^3 \\mathrm{~d}$ hybridisation , geometry will be trigonal bipyramidal.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxiplwqt/58948496-d82f-4a23-8430-7c39af0372a2/02aaa350-2c83-11ef-932b-e990a38d0824/file-jaoe38c1lxiplwqu.png)\n\n$\\mathrm{P}-5$\n\n$\\mathrm{XeF}_4 \\Rightarrow 4$ sigma bonds and 2 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=6, \\mathrm{sp}^3 \\mathrm{~d}^2$ hybridisation , geometry will be octahedral.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxipls5f/06f98da6-7850-447d-aa1c-a6c1aef084b3/ff1e2130-2c82-11ef-932b-e990a38d0824/file-jaoe38c1lxipls5g.png)\n\nQ-3\n\n$\\mathrm{XeO}_3 \\Rightarrow 3$ sigma bonds and 1 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=4, \\mathrm{sp}^3$ hybridisation , geometry will be tetrahedral.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxiplnoi/00ab89a9-d1cc-4b6e-9966-cfe9c14bd1a9/fbaa3020-2c82-11ef-932b-e990a38d0824/file-jaoe38c1lxiplnoj.png)\n\nR-2\n\n$\\mathrm{XeO}_3 \\mathrm{F}_2 \\Rightarrow 5$ sigma bonds and 0 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=5, \\mathrm{sp}^3 \\mathrm{~d}$ hybridisation , geometry will be trigonal bipyramidal.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxipljfc/fb10bf26-85c0-48b2-8845-9eedf6ebd9bc/f8625820-2c82-11ef-932b-e990a38d0824/file-jaoe38c1lxipljfo.png)\n\nS-4",
+      "explanation": "$\\mathrm{XeF}_2 \\Rightarrow 2$ sigma bonds and 3 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=5, \\mathrm{sp}^3 \\mathrm{~d}$ hybridisation , geometry will be trigonal bipyramidal.\n\n![fig](/question-assets/jee-advanced-pyq/img_30bd2e4d63c7d71fcbdb5246.png)\n\n$\\mathrm{P}-5$\n\n$\\mathrm{XeF}_4 \\Rightarrow 4$ sigma bonds and 2 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=6, \\mathrm{sp}^3 \\mathrm{~d}^2$ hybridisation , geometry will be octahedral.\n\n![fig](/question-assets/jee-advanced-pyq/img_14b6b6c1732366dd54f258f4.png)\n\nQ-3\n\n$\\mathrm{XeO}_3 \\Rightarrow 3$ sigma bonds and 1 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=4, \\mathrm{sp}^3$ hybridisation , geometry will be tetrahedral.\n\n![fig](/question-assets/jee-advanced-pyq/img_878fab7420e877db64322295.png)\n\nR-2\n\n$\\mathrm{XeO}_3 \\mathrm{F}_2 \\Rightarrow 5$ sigma bonds and 0 lone pairs on $\\mathrm{Xe}$, number of hybrid orbitals $=5, \\mathrm{sp}^3 \\mathrm{~d}$ hybridisation , geometry will be trigonal bipyramidal.\n\n![fig](/question-assets/jee-advanced-pyq/img_6d8da52c32a7a8bc2f54b677.png)\n\nS-4",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -85383,16 +85383,16 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "Aspartame, an artificial sweetener, is a dipeptide aspartyl phenylalanine methyl ester. The structure of aspartame is\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrajwhl/63bbb465-1897-48a4-8f9d-e3d7b5922a2f/f8610290-1d6e-11ef-9432-0dd564193bb4/file-6y3zli1lwrajwhm.png)",
+      "questionText": "Aspartame, an artificial sweetener, is a dipeptide aspartyl phenylalanine methyl ester. The structure of aspartame is\n\n![fig](/question-assets/jee-advanced-pyq/img_e1e2d7a7ade7aee72e114d16.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwran0f5/41a7a9cb-be0b-430b-9c66-16601e7ba8c4/4ed80510-1d6f-11ef-9432-0dd564193bb4/file-6y3zli1lwran0f6.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwramwzm/2f59a341-9356-4bb7-9157-bce19ea84939/4c317620-1d6f-11ef-9432-0dd564193bb4/file-6y3zli1lwramwzn.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwramtgp/e3720379-c6e3-4f6e-8d73-f2f1381c4076/49784990-1d6f-11ef-9432-0dd564193bb4/file-6y3zli1lwramtgq.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrampmz/44ddfb66-7865-4618-b882-b94d11327c7a/4683e8c0-1d6f-11ef-9432-0dd564193bb4/file-6y3zli1lwrampn0.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_5edc0d230c2ecdba8691409e.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_bc748f1c7873f4d3d4721ed4.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_f714357ad285b5c44b87b29b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_c3db61c56c2da843293686d2.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Aspartame structure is a dipeptide consisting aspartic acid and methyl ester of phenylalanine\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj2pexr/1fd53ece-664c-49bd-8389-2426c12712c4/3ad396f0-2cb6-11ef-89b4-1522032c1a82/file-jaoe38c1lxj2pexs.png)",
+      "explanation": "Aspartame structure is a dipeptide consisting aspartic acid and methyl ester of phenylalanine\n\n![fig](/question-assets/jee-advanced-pyq/img_e57f4891191ac2a9eb50e61d.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -85410,7 +85410,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "List-I contains various reaction sequences and List-II contains different phenolic compounds. Match each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\nList-I | List-II\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf638f/8af11c2e-722b-4cf3-ad37-1e1c08176081/05e846f0-1d81-11ef-92ec-2bfed168ac85/file-6y3zli1lwrf638g.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf9xq8/9f3bd986-b5d3-4c77-9c57-ccfb91b72864/70e42000-1d81-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrf9xq9.png)\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf6045/9d860da2-5b3f-43b0-bdd8-16ef44db0b15/037f8450-1d81-11ef-92ec-2bfed168ac85/file-6y3zli1lwrf6046.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf9tp8/77f548cf-abe2-46a7-bab7-ab412b55055a/6dc79dc0-1d81-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrf9tp9.png)\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf5wr0/4f4737ef-7394-4446-8731-ff05ff0a228a/00e614c0-1d81-11ef-92ec-2bfed168ac85/file-6y3zli1lwrf5wr1.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf9por/fdc52fa6-2778-4f6b-bac2-ba62ae767e75/6aae01b0-1d81-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrf9pos.png)\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf5tbk/b4d277c1-e69f-43b4-bd17-e9bcd2a97ad9/fe3ffb00-1d80-11ef-92ec-2bfed168ac85/file-6y3zli1lwrf5tbl.png) | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf9lo6/83bb0c0a-0dc1-49fc-a340-3f8e751a2f40/6793c960-1d81-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrf9lo7.png)\n | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrf9htl/9d089f7a-d149-4af3-a390-35d9bd51c72b/649a8690-1d81-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrf9htm.png)",
+      "questionText": "List-I contains various reaction sequences and List-II contains different phenolic compounds. Match each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\nList-I | List-II\n![fig](/question-assets/jee-advanced-pyq/img_340dc7b435dcab71d05baa0a.png) | ![fig](/question-assets/jee-advanced-pyq/img_1daddd5c7edb316febd70108.png)\n![fig](/question-assets/jee-advanced-pyq/img_a873210ae8713588b56f3a4e.png) | ![fig](/question-assets/jee-advanced-pyq/img_1f609ec518ab47b280772231.png)\n![fig](/question-assets/jee-advanced-pyq/img_78d20e4779d82eacc5fe76c4.png) | ![fig](/question-assets/jee-advanced-pyq/img_e119e2b36a6108cb842af925.png)\n![fig](/question-assets/jee-advanced-pyq/img_80bd2526e90368c00d32c219.png) | ![fig](/question-assets/jee-advanced-pyq/img_849e85aa46b76a2fd4f3eb96.png)\n | ![fig](/question-assets/jee-advanced-pyq/img_71102a3fa2fb8bc0172235ee.png)",
       "questionType": "single_correct",
       "options": [
         "P-2, Q-3, R-4, S-5",
@@ -85419,7 +85419,7 @@
         "P-3, Q-2, R-5, S-4"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrfkagr/c9fab08e-179b-4e72-afe4-83bdee8fab2c/90d24cb0-1d82-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrfkags.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrfk7c7/914d6189-3faf-481d-88b9-c210972675e6/8e680370-1d82-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrfk7c8.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrfk3jq/700215e1-f37a-445c-a8a8-803fcbffbed8/8b7a5960-1d82-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrfk3jr.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrfjz3v/35ee288a-ea1a-4e03-a123-824b0845eeeb/880c34b0-1d82-11ef-a2d3-43cd46fce6e9/file-6y3zli1lwrfjz3w.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_2544c76fb5fdc3ae2e4105dc.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_09e4098b09df8789efc900e1.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_e8f818f5e0ff30da653f531a.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_18e2c13fcbd73a5350d929c3.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -85494,7 +85494,7 @@
         "Set-I: $\\left[\\mathrm{Cr}\\left(\\mathrm{NH}_3\\right)_5 \\mathrm{Cl}\\right] \\mathrm{Cl}_2$ and $\\left[\\mathrm{Co}(\\mathrm{en})\\left(\\mathrm{NH}_3\\right)_2 \\mathrm{Cl}_2\\right]$\n\nSet-II: $\\left[\\mathrm{Cr}\\left(\\mathrm{H}_2 \\mathrm{O}\\right)_6\\right] \\mathrm{Cl}_3$ and $\\left[\\mathrm{Cr}\\left(\\mathrm{H}_2 \\mathrm{O}\\right)_5 \\mathrm{Cl}\\right] \\mathrm{Cl}_2 \\cdot \\mathrm{H}_2 \\mathrm{O}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj2hl8u/54cd9ef6-e7ed-4f53-abd6-35ed5f4d0a3b/6139dee0-2cb5-11ef-89b4-1522032c1a82/file-jaoe38c1lxj2hl8v.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj2hheh/988ac07f-63e9-45e8-81ab-b0b9d516a7fc/5e41d490-2cb5-11ef-89b4-1522032c1a82/file-jaoe38c1lxj2hhei.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_3e69cbe07832f52b66e10a9a.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_7530307aac6d94303398dcc1.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -85512,7 +85512,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "In a conductometric titration, small volume of titrant of higher concentration is added stepwise to a larger volume of titrate of much lower concentration, and the conductance is measured after each addition.\n\nThe limiting ionic conductivity $\\left(\\Lambda_0\\right)$ values (in $\\mathrm{mS} \\mathrm{m}{ }^2 \\mathrm{~mol}^{-1}$ ) for different ions in aqueous solutions are given below:\n\n$$ \\begin{array}{|c|c|c|c|c|c|c|c|c|c|} \\hline \\text { Ions } & \\mathrm{Ag}^{+} & \\mathrm{K}^{+} & \\mathrm{Na}^{+} & \\mathrm{H}^{+} & \\mathrm{NO}_3^{-} & \\mathrm{Cl}^{-} & \\mathrm{SO}_4^{2-} & \\mathrm{OH}^{-} & \\mathrm{CH}_3 \\mathrm{COO}^{-} \\\\ \\hline \\Lambda_0 & 6.2 & 7.4 & 5.0 & 35.0 & 7.2 & 7.6 & 16.0 & 19.9 & 4.1 \\\\ \\hline \\end{array} $$\n\nFor different combinations of titrates and titrants given in List-I, the graphs of 'conductance' versus 'volume of titrant' are given in List-II.\n\nMatch each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\nLIST-I | LIST-II\n(P) Titrate: KCl Titrant: AgNO$_3$ | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrd3fno/41209295-337b-495e-9000-084755b979be/e9d18c40-1d78-11ef-bc93-e5db3876c9c1/file-6y3zli1lwrd3fnp.png)\n(Q) Titrate: AgNO$_3$ Titrant: KCl | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrd5lj6/592f1734-6142-4ee8-bfe3-479ef63714d4/25f97b10-1d79-11ef-8c8e-6fd8a8e185a4/file-6y3zli1lwrd5lj7.png)\n(R) Titrate: NaOH Titrant: HCl | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrdcroz/cf67fd5f-d23d-4646-ae28-f9bd2fdc4796/ed660830-1d79-11ef-8c8e-6fd8a8e185a4/file-6y3zli1lwrdcrp0.png)\n(S) Titrate: NaOH Titrant: CH$_3$COOH | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrdco7x/c35f46a5-f854-451b-abf4-73a5b9698d12/eab714d0-1d79-11ef-8c8e-6fd8a8e185a4/file-6y3zli1lwrdco7y.png)\n | ![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrdckqb/a9f7056c-b907-4657-957a-ebb053dcd7d4/e8051430-1d79-11ef-8c8e-6fd8a8e185a4/file-6y3zli1lwrdckqc.png)",
+      "questionText": "In a conductometric titration, small volume of titrant of higher concentration is added stepwise to a larger volume of titrate of much lower concentration, and the conductance is measured after each addition.\n\nThe limiting ionic conductivity $\\left(\\Lambda_0\\right)$ values (in $\\mathrm{mS} \\mathrm{m}{ }^2 \\mathrm{~mol}^{-1}$ ) for different ions in aqueous solutions are given below:\n\n$$ \\begin{array}{|c|c|c|c|c|c|c|c|c|c|} \\hline \\text { Ions } & \\mathrm{Ag}^{+} & \\mathrm{K}^{+} & \\mathrm{Na}^{+} & \\mathrm{H}^{+} & \\mathrm{NO}_3^{-} & \\mathrm{Cl}^{-} & \\mathrm{SO}_4^{2-} & \\mathrm{OH}^{-} & \\mathrm{CH}_3 \\mathrm{COO}^{-} \\\\ \\hline \\Lambda_0 & 6.2 & 7.4 & 5.0 & 35.0 & 7.2 & 7.6 & 16.0 & 19.9 & 4.1 \\\\ \\hline \\end{array} $$\n\nFor different combinations of titrates and titrants given in List-I, the graphs of 'conductance' versus 'volume of titrant' are given in List-II.\n\nMatch each entry in List-I with the appropriate entry in List-II and choose the correct option.\n\nLIST-I | LIST-II\n(P) Titrate: KCl Titrant: AgNO$_3$ | ![fig](/question-assets/jee-advanced-pyq/img_a3f793ae8753fa918f26213f.png)\n(Q) Titrate: AgNO$_3$ Titrant: KCl | ![fig](/question-assets/jee-advanced-pyq/img_5e8a5083c55aa0d62d577f8d.png)\n(R) Titrate: NaOH Titrant: HCl | ![fig](/question-assets/jee-advanced-pyq/img_a0a68e32a18d7dab5591d99a.png)\n(S) Titrate: NaOH Titrant: CH$_3$COOH | ![fig](/question-assets/jee-advanced-pyq/img_1799f4b2f344bbefe07c14cd.png)\n | ![fig](/question-assets/jee-advanced-pyq/img_06a157898456a74f7ad552a2.png)",
       "questionType": "single_correct",
       "options": [
         "P-4, Q-3, R-2, S-5",
@@ -85566,11 +85566,11 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "In the following reaction sequence, the major product $\\mathbf{P}$ is formed.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrci9cc/f4713748-29f0-4a49-b20e-1813d26f5f89/9cf2a9b0-1d76-11ef-8e49-ebf8b3f9beea/file-6y3zli1lwrci9cd.png)\n\nGlycerol reacts completely with excess $\\mathbf{P}$ in the presence of an acid catalyst to form $\\mathbf{Q}$. Reaction of $\\mathbf{Q}$ with excess $\\mathrm{NaOH}$ followed by the treatment with $\\mathrm{CaCl}_2$ yields Ca-soap $\\mathbf{R}$, quantitatively. Starting with one mole of $\\mathbf{Q}$, the amount of $\\mathbf{R}$ produced in gram is __________.\n\n[Given, atomic weight: $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{~N}=14, \\mathrm{O}=16, \\mathrm{Na}=23, \\mathrm{Cl}=35, \\mathrm{Ca}=40$ ]",
+      "questionText": "In the following reaction sequence, the major product $\\mathbf{P}$ is formed.\n\n![fig](/question-assets/jee-advanced-pyq/img_e535022d0e333cae974639f7.png)\n\nGlycerol reacts completely with excess $\\mathbf{P}$ in the presence of an acid catalyst to form $\\mathbf{Q}$. Reaction of $\\mathbf{Q}$ with excess $\\mathrm{NaOH}$ followed by the treatment with $\\mathrm{CaCl}_2$ yields Ca-soap $\\mathbf{R}$, quantitatively. Starting with one mole of $\\mathbf{Q}$, the amount of $\\mathbf{R}$ produced in gram is __________.\n\n[Given, atomic weight: $\\mathrm{H}=1, \\mathrm{C}=12, \\mathrm{~N}=14, \\mathrm{O}=16, \\mathrm{Na}=23, \\mathrm{Cl}=35, \\mathrm{Ca}=40$ ]",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1v1y1/c0a60237-e955-46be-9edf-f666e79bc377/ee841890-2cb2-11ef-89b4-1522032c1a82/file-jaoe38c1lxj1v1y2.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1wwhg/5d899007-51e8-41f3-8c8c-0396a84d7849/21ea8340-2cb3-11ef-89b4-1522032c1a82/file-jaoe38c1lxj1wwhh.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj1ws8b/96c10641-44f2-42e6-be0c-ec1cf481c753/1ea14bb0-2cb3-11ef-89b4-1522032c1a82/file-jaoe38c1lxj1ws8c.png)\n\n$\\therefore 1$ mole $Q$ produce $\\frac{3}{2}$ moles $R$\n\n$\\therefore$ Mass of $R$ produce $=\\frac{3}{2} \\times 606=909 \\mathrm{~g}$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_697acb03be0de2e9722f9552.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_7b9ec26d4efbc5714697e5d6.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_7d1949f2f482381756963a4c.png)\n\n$\\therefore 1$ mole $Q$ produce $\\frac{3}{2}$ moles $R$\n\n$\\therefore$ Mass of $R$ produce $=\\frac{3}{2} \\times 606=909 \\mathrm{~g}$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -85649,7 +85649,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 1 Online",
-      "questionText": "Consider the following volume-temperature $(\\mathrm{V}-\\mathrm{T})$ diagram for the expansion of 5 moles of an ideal monoatomic gas.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrbkk54/17847fe6-4de5-4318-a41d-b27eee6adf0b/f3c7a780-1d72-11ef-90d0-2bede4b9420c/file-6y3zli1lwrbkk55.png)\n\nConsidering only $\\mathrm{P}-\\mathrm{V}$ work is involved, the total change in enthalpy (in Joule) for the transformation of state in the sequence $\\mathbf{X} \\rightarrow \\mathbf{Y} \\rightarrow \\mathbf{Z}$ is ____________.\n\n[Use the given data: Molar heat capacity of the gas for the given temperature range, $\\mathrm{C}_{\\mathrm{V}, \\mathrm{m}}=12 \\mathrm{~J} \\mathrm{~K}^{-1}$ $\\mathrm{mol}^{-1}$ and gas constant, $\\left.\\mathrm{R}=8.3 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\right]$",
+      "questionText": "Consider the following volume-temperature $(\\mathrm{V}-\\mathrm{T})$ diagram for the expansion of 5 moles of an ideal monoatomic gas.\n\n![fig](/question-assets/jee-advanced-pyq/img_f8597051d8db86955ebcdb08.png)\n\nConsidering only $\\mathrm{P}-\\mathrm{V}$ work is involved, the total change in enthalpy (in Joule) for the transformation of state in the sequence $\\mathbf{X} \\rightarrow \\mathbf{Y} \\rightarrow \\mathbf{Z}$ is ____________.\n\n[Use the given data: Molar heat capacity of the gas for the given temperature range, $\\mathrm{C}_{\\mathrm{V}, \\mathrm{m}}=12 \\mathrm{~J} \\mathrm{~K}^{-1}$ $\\mathrm{mol}^{-1}$ and gas constant, $\\left.\\mathrm{R}=8.3 \\mathrm{~J} \\mathrm{~K}^{-1} \\mathrm{~mol}^{-1}\\right]$",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -85852,7 +85852,7 @@
         "$q=1, p=6 \\sqrt{3}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwxhv0ts/83f47b16-fb99-470d-ac46-419840a7cb69/416e57f0-20d8-11ef-9cb8-55fd0c638932/file-6y3zli1lwxhv0tt.png)\n\n$\\operatorname{Ar}(\\Delta \\mathrm{ORT})=\\frac{3}{2}$\n\n$\\begin{aligned} & \\left|\\frac{1}{2} \\times 3 \\times 2 \\sin \\theta\\right|=\\frac{3}{2} \\\\\\\\ & \\sin \\theta=\\frac{1}{2} \\Rightarrow \\theta=\\frac{11 \\pi}{6} \\\\\\\\ & \\mathrm{~T}\\left(\\frac{3 \\sqrt{3}}{2},-1\\right)\\end{aligned}$\n\nTanget at $(0,2)\n$,\n\n$\\frac{x(0)}{9}+\\frac{y(2)}{4}=1 \\Rightarrow y=2$ .........(1)\n\nTangent at $\\left(\\frac{3 \\sqrt{3}}{2},-1\\right) $,\n\n$\\frac{x\\left(\\frac{3 \\sqrt{3}}{2}\\right)}{9}+\\frac{y(-1)}{4}=1$ ...........(2)\n\n$\\therefore$ By solving (1) & (2) $\\Rightarrow \\mathrm{p}=3 \\sqrt{3}, \\mathrm{q}=2$\n\n$\\Rightarrow$ Option $(\\mathrm{A})$ is Correct.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_141836534818aef7761f210b.png)\n\n$\\operatorname{Ar}(\\Delta \\mathrm{ORT})=\\frac{3}{2}$\n\n$\\begin{aligned} & \\left|\\frac{1}{2} \\times 3 \\times 2 \\sin \\theta\\right|=\\frac{3}{2} \\\\\\\\ & \\sin \\theta=\\frac{1}{2} \\Rightarrow \\theta=\\frac{11 \\pi}{6} \\\\\\\\ & \\mathrm{~T}\\left(\\frac{3 \\sqrt{3}}{2},-1\\right)\\end{aligned}$\n\nTanget at $(0,2)\n$,\n\n$\\frac{x(0)}{9}+\\frac{y(2)}{4}=1 \\Rightarrow y=2$ .........(1)\n\nTangent at $\\left(\\frac{3 \\sqrt{3}}{2},-1\\right) $,\n\n$\\frac{x\\left(\\frac{3 \\sqrt{3}}{2}\\right)}{9}+\\frac{y(-1)}{4}=1$ ...........(2)\n\n$\\therefore$ By solving (1) & (2) $\\Rightarrow \\mathrm{p}=3 \\sqrt{3}, \\mathrm{q}=2$\n\n$\\Rightarrow$ Option $(\\mathrm{A})$ is Correct.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -86157,13 +86157,13 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "A region in the form of an equilateral triangle (in $x-y$ plane) of height $L$ has a uniform magnetic field $\\vec{B}$ pointing in the $+z$-direction. A conducting loop $\\mathrm{PQR}$, in the form of an equilateral triangle of the same height $L$, is placed in the $x-y$ plane with its vertex $\\mathrm{P}$ at $x=0$ in the orientation shown in the figure. At $t=0$, the loop starts entering the region of the magnetic field with a uniform velocity $\\vec{v}$ along the $+x$-direction. The plane of the loop and its orientation remain unchanged throughout its motion.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpw4d6x/10223706-4d59-4a88-8e49-de89a0b486c2/bfe0db90-1ca9-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpw4d6y.png)\n\nWhich of the following graph best depicts the variation of the induced emf $(E)$ in the loop as a function of the distance $(x)$ starting from $x=0$ ?",
+      "questionText": "A region in the form of an equilateral triangle (in $x-y$ plane) of height $L$ has a uniform magnetic field $\\vec{B}$ pointing in the $+z$-direction. A conducting loop $\\mathrm{PQR}$, in the form of an equilateral triangle of the same height $L$, is placed in the $x-y$ plane with its vertex $\\mathrm{P}$ at $x=0$ in the orientation shown in the figure. At $t=0$, the loop starts entering the region of the magnetic field with a uniform velocity $\\vec{v}$ along the $+x$-direction. The plane of the loop and its orientation remain unchanged throughout its motion.\n\n![fig](/question-assets/jee-advanced-pyq/img_f027f7580708ea5b07ad82e3.png)\n\nWhich of the following graph best depicts the variation of the induced emf $(E)$ in the loop as a function of the distance $(x)$ starting from $x=0$ ?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpw6ycx/dd3369a2-d59e-4324-8249-b5dbe5747c4c/07d8ee10-1caa-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpw6ycy.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpw8egq/281935ff-a679-4e84-9c5c-dc974890c61b/301909a0-1caa-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpw8egr.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpw9l19/1e9d17ae-7619-4b92-8fd5-056587a062cb/50fb76d0-1caa-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpw9l1a.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpwafui/923205bd-d53a-4607-88b6-3ea03b7630a0/68c8c1a0-1caa-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpwafuj.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_f1f7a912d64f353fb13cfc03.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_0e2e84123d664e6cae5f2607.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7ee3621fdedac7a097b02329.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_219d1b8bab4828a1ed87cb67.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "0 to L\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lzgfpu7m/f6b5e43d-6421-406c-b0a9-3f1e13bd3581/321d2120-52db-11ef-a041-4983d2813081/file-jaoe38c1lzgfpu7n.png)\n\n$$\\varepsilon=\\mathrm{B} \\ell_{\\mathrm{ent}} \\mathrm{v}=\\mathrm{B} \\times \\frac{\\mathrm{x}}{\\sqrt{3}} \\mathrm{v}$$\n\nL to 2 L\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lzgfqz4g/945ad91c-81fc-4e04-b5c9-58a8b32bbeac/51b7a500-52db-11ef-a041-4983d2813081/file-jaoe38c1lzgfqz4h.png)\n\n$$\\begin{aligned}\n& |\\operatorname{emf}|=B\\left(\\frac{L}{\\sqrt{3}}-\\frac{x_0}{\\sqrt{3}}\\right) v-B \\frac{2 x_0}{\\sqrt{3}} v \\\\\n& =\\frac{B v L}{\\sqrt{3}}-\\sqrt{3} B v x_0 \\\\\n& =B v\\left[\\frac{L}{\\sqrt{3}}-\\sqrt{3}(x-L)\\right] \\\\\n& =\\frac{B v}{\\sqrt{3}}[L-3 x+3 L] \\\\\n& =\\frac{B v}{\\sqrt{3}}[4 L-3 x] \\\\\n& \\text { at } x=\\frac{4 L}{3} \\\\\n& \\text { emf }=0\n\\end{aligned}$$",
@@ -86184,7 +86184,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "A small electric dipole $\\vec{p}_0$, having a moment of inertia $I$ about its center, is kept at a distance $r$ from the center of a spherical shell of radius $R$. The surface charge density $\\sigma$ is uniformly distributed on the spherical shell. The dipole is initially oriented at a small angle $\\theta$ as shown in the figure. While staying at a distance $r$, the dipole is free to rotate about its center.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpwmowr/e80a602d-02f5-45f9-894d-4d50adc8b8eb/bd7e96b0-1cab-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpwmows.png)\n\nIf released from rest, then which of the following statement(s) is(are) correct?\n\n[ $\\varepsilon_0$ is the permittivity of free space.]",
+      "questionText": "A small electric dipole $\\vec{p}_0$, having a moment of inertia $I$ about its center, is kept at a distance $r$ from the center of a spherical shell of radius $R$. The surface charge density $\\sigma$ is uniformly distributed on the spherical shell. The dipole is initially oriented at a small angle $\\theta$ as shown in the figure. While staying at a distance $r$, the dipole is free to rotate about its center.\n\n![fig](/question-assets/jee-advanced-pyq/img_2cc883bfcd4f44adc756aaf1.png)\n\nIf released from rest, then which of the following statement(s) is(are) correct?\n\n[ $\\varepsilon_0$ is the permittivity of free space.]",
       "questionType": "multi_correct",
       "options": [
         "The dipole will undergo small oscillations at any finite value of $r$.",
@@ -86215,7 +86215,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "A charge is kept at the central point $\\mathrm{P}$ of a cylindrical region. The two edges subtend a half-angle $\\theta$ at $\\mathrm{P}$, as shown in the figure. When $\\theta=30^{\\circ}$, then the electric flux through the curved surface of the cylinder is $\\Phi$. If $\\theta=60^{\\circ}$, then the electric flux through the curved surface becomes $\\Phi / \\sqrt{n}$, where the value of $n$ is ___.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpwz485/37aa84bd-f29d-4048-be41-27e03c06328f/17092550-1cad-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpwz486.png)",
+      "questionText": "A charge is kept at the central point $\\mathrm{P}$ of a cylindrical region. The two edges subtend a half-angle $\\theta$ at $\\mathrm{P}$, as shown in the figure. When $\\theta=30^{\\circ}$, then the electric flux through the curved surface of the cylinder is $\\Phi$. If $\\theta=60^{\\circ}$, then the electric flux through the curved surface becomes $\\Phi / \\sqrt{n}$, where the value of $n$ is ___.\n\n![fig](/question-assets/jee-advanced-pyq/img_3a40b7ef0d8c4144411fcc95.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86239,7 +86239,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "An infinitely long thin wire, having a uniform charge density per unit length of $5 \\mathrm{nC} / \\mathrm{m}$, is passing through a spherical shell of radius $1 \\mathrm{~m}$, as shown in the figure. A $10 \\mathrm{nC}$ charge is distributed uniformly over the spherical shell. If the configuration of the charges remains static, the magnitude of the potential difference between points $\\mathrm{P}$ and $\\mathrm{R}$, in Volt, is ________.\n\n[Given: In SI units $\\frac{1}{4 \\pi \\epsilon_0}=9 \\times 10^9, \\ln 2=0.7$. Ignore the area pierced by the wire.]\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpx6vn9/578e82d5-01e8-4528-9808-19d31dc92cc0/eee17e50-1cad-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpx6vna.png)",
+      "questionText": "An infinitely long thin wire, having a uniform charge density per unit length of $5 \\mathrm{nC} / \\mathrm{m}$, is passing through a spherical shell of radius $1 \\mathrm{~m}$, as shown in the figure. A $10 \\mathrm{nC}$ charge is distributed uniformly over the spherical shell. If the configuration of the charges remains static, the magnitude of the potential difference between points $\\mathrm{P}$ and $\\mathrm{R}$, in Volt, is ________.\n\n[Given: In SI units $\\frac{1}{4 \\pi \\epsilon_0}=9 \\times 10^9, \\ln 2=0.7$. Ignore the area pierced by the wire.]\n\n![fig](/question-assets/jee-advanced-pyq/img_7e0fcfc9c8c6e5d68b894be5.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86263,7 +86263,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "Two equilateral-triangular prisms $\\mathrm{P}_1$ and $\\mathrm{P}_2$ are kept with their sides parallel to each other, in vacuum, as shown in the figure. A light ray enters prism $\\mathrm{P}_1$ at an angle of incidence $\\theta$ such that the outgoing ray undergoes minimum deviation in prism $\\mathrm{P}_2$. If the respective refractive indices of $\\mathrm{P}_1$ and $\\mathrm{P}_2$ are $\\sqrt{\\frac{3}{2}}$ and $\\sqrt{3}$, then $\\theta=\\sin ^{-1}\\left[\\sqrt{\\frac{3}{2}} \\sin \\left(\\frac{\\pi}{\\beta}\\right)\\right]$, where the value of $\\beta$ is ____.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpx4jkd/771b8365-f2ad-4f6c-8cf9-cf2ccef72a53/adee4bd0-1cad-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpx4jke.png)",
+      "questionText": "Two equilateral-triangular prisms $\\mathrm{P}_1$ and $\\mathrm{P}_2$ are kept with their sides parallel to each other, in vacuum, as shown in the figure. A light ray enters prism $\\mathrm{P}_1$ at an angle of incidence $\\theta$ such that the outgoing ray undergoes minimum deviation in prism $\\mathrm{P}_2$. If the respective refractive indices of $\\mathrm{P}_1$ and $\\mathrm{P}_2$ are $\\sqrt{\\frac{3}{2}}$ and $\\sqrt{3}$, then $\\theta=\\sin ^{-1}\\left[\\sqrt{\\frac{3}{2}} \\sin \\left(\\frac{\\pi}{\\beta}\\right)\\right]$, where the value of $\\beta$ is ____.\n\n![fig](/question-assets/jee-advanced-pyq/img_65a9bbb033e2cfed67192fd5.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86338,7 +86338,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "A thin stiff insulated metal wire is bent into a circular loop with its two ends extending tangentially from the same point of the loop. The wire loop has mass $m$ and radius $r$ and it is in a uniform vertical magnetic field $B_0$, as shown in the figure. Initially, it hangs vertically downwards, because of acceleration due to gravity $g$, on two conducting supports at $\\mathrm{P}$ and $\\mathrm{Q}$. When a current $I$ is passed through the loop, the loop turns about the line $\\mathrm{PQ}$ by an angle $\\theta$ given by\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpwitsv/1cb8dbae-90d0-4e58-80a9-b9c6f0f03edf/52096ef0-1cab-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpwitsw.png)",
+      "questionText": "A thin stiff insulated metal wire is bent into a circular loop with its two ends extending tangentially from the same point of the loop. The wire loop has mass $m$ and radius $r$ and it is in a uniform vertical magnetic field $B_0$, as shown in the figure. Initially, it hangs vertically downwards, because of acceleration due to gravity $g$, on two conducting supports at $\\mathrm{P}$ and $\\mathrm{Q}$. When a current $I$ is passed through the loop, the loop turns about the line $\\mathrm{PQ}$ by an angle $\\theta$ given by\n\n![fig](/question-assets/jee-advanced-pyq/img_4345d96e90f236d0d8cc4b08.png)",
       "questionType": "single_correct",
       "options": [
         "$\\tan \\theta=\\pi r I B_0 /(m g)$",
@@ -86365,7 +86365,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "A positive, singly ionized atom of mass number $A_{\\mathrm{M}}$ is accelerated from rest by the voltage $192 \\mathrm{~V}$. Thereafter, it enters a rectangular region of width $w$ with magnetic field $\\vec{B}_0=0.1 \\hat{k}$ Tesla, as shown in the figure. The ion finally hits a detector at the distance $x$ below its starting trajectory.\n\n[Given: Mass of neutron/proton $=(5 / 3) \\times 10^{-27} \\mathrm{~kg}$, charge of the electron $=1.6 \\times 10^{-19} \\mathrm{C}$.]\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpws4a7/cbba90e3-77ec-4288-acb0-204aa25d5dc6/546a73f0-1cac-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpws4a8.png)\n\nWhich of the following option(s) is(are) correct?",
+      "questionText": "A positive, singly ionized atom of mass number $A_{\\mathrm{M}}$ is accelerated from rest by the voltage $192 \\mathrm{~V}$. Thereafter, it enters a rectangular region of width $w$ with magnetic field $\\vec{B}_0=0.1 \\hat{k}$ Tesla, as shown in the figure. The ion finally hits a detector at the distance $x$ below its starting trajectory.\n\n[Given: Mass of neutron/proton $=(5 / 3) \\times 10^{-27} \\mathrm{~kg}$, charge of the electron $=1.6 \\times 10^{-19} \\mathrm{C}$.]\n\n![fig](/question-assets/jee-advanced-pyq/img_361be4a3b36182f7c2c74262.png)\n\nWhich of the following option(s) is(are) correct?",
       "questionType": "multi_correct",
       "options": [
         "The value of $x$ for $H^{+}$ion is $4 \\mathrm{~cm}$.",
@@ -86451,7 +86451,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "Two particles, 1 and 2, each of mass $m$, are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at $x_0$, are oscillating with amplitude $a$ and angular frequency $\\omega$. Thus, their positions at time $t$ are given by $x_1(t)=\\left(x_0+d\\right)+a \\sin \\omega t$ and $x_2(t)=\\left(x_0-d\\right)-a \\sin \\omega t$, respectively, where $d>2 a$. Particle 3 of mass $m$ moves towards this system with speed $u_0=a \\omega / 2$, and undergoes instantaneous elastic collision with particle 2 , at time $t_0$. Finally, particles 1 and 2 acquire a center of mass speed $v_{\\mathrm{cm}}$ and oscillate with amplitude $b$ and the same angular frequency $\\omega$.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxearx/9f300fa7-53d0-435c-a873-9f95013f4b6e/bd3b6bd0-1cae-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpxeary.png)\n\nIf the collision occurs at time $t_0=0$, the value of $v_{\\mathrm{cm}} /(a \\omega)$ will be ______.",
+      "questionText": "Two particles, 1 and 2, each of mass $m$, are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at $x_0$, are oscillating with amplitude $a$ and angular frequency $\\omega$. Thus, their positions at time $t$ are given by $x_1(t)=\\left(x_0+d\\right)+a \\sin \\omega t$ and $x_2(t)=\\left(x_0-d\\right)-a \\sin \\omega t$, respectively, where $d>2 a$. Particle 3 of mass $m$ moves towards this system with speed $u_0=a \\omega / 2$, and undergoes instantaneous elastic collision with particle 2 , at time $t_0$. Finally, particles 1 and 2 acquire a center of mass speed $v_{\\mathrm{cm}}$ and oscillate with amplitude $b$ and the same angular frequency $\\omega$.\n\n![fig](/question-assets/jee-advanced-pyq/img_3923c9a0dadc8e1faaa75ed0.png)\n\nIf the collision occurs at time $t_0=0$, the value of $v_{\\mathrm{cm}} /(a \\omega)$ will be ______.",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86475,7 +86475,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "Two particles, 1 and 2, each of mass $m$, are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at $x_0$, are oscillating with amplitude $a$ and angular frequency $\\omega$. Thus, their positions at time $t$ are given by $x_1(t)=\\left(x_0+d\\right)+a \\sin \\omega t$ and $x_2(t)=\\left(x_0-d\\right)-a \\sin \\omega t$, respectively, where $d>2 a$. Particle 3 of mass $m$ moves towards this system with speed $u_0=a \\omega / 2$, and undergoes instantaneous elastic collision with particle 2 , at time $t_0$. Finally, particles 1 and 2 acquire a center of mass speed $v_{\\mathrm{cm}}$ and oscillate with amplitude $b$ and the same angular frequency $\\omega$.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxearx/9f300fa7-53d0-435c-a873-9f95013f4b6e/bd3b6bd0-1cae-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpxeary.png)\n\nIf the collision occurs at time $t_0=\\pi /(2 \\omega)$, then the value of $4 b^2 / a^2$ will be ______.",
+      "questionText": "Two particles, 1 and 2, each of mass $m$, are connected by a massless spring, and are on a horizontal frictionless plane, as shown in the figure. Initially, the two particles, with their center of mass at $x_0$, are oscillating with amplitude $a$ and angular frequency $\\omega$. Thus, their positions at time $t$ are given by $x_1(t)=\\left(x_0+d\\right)+a \\sin \\omega t$ and $x_2(t)=\\left(x_0-d\\right)-a \\sin \\omega t$, respectively, where $d>2 a$. Particle 3 of mass $m$ moves towards this system with speed $u_0=a \\omega / 2$, and undergoes instantaneous elastic collision with particle 2 , at time $t_0$. Finally, particles 1 and 2 acquire a center of mass speed $v_{\\mathrm{cm}}$ and oscillate with amplitude $b$ and the same angular frequency $\\omega$.\n\n![fig](/question-assets/jee-advanced-pyq/img_3923c9a0dadc8e1faaa75ed0.png)\n\nIf the collision occurs at time $t_0=\\pi /(2 \\omega)$, then the value of $4 b^2 / a^2$ will be ______.",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86523,7 +86523,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of $0.8 \\mathrm{~mm}$. The distance between the slits at time $t$ is given by $d=(0.8+0.04 \\sin \\omega t) \\mathrm{mm}$, where $\\omega=0.08 \\mathrm{rad} \\mathrm{s}^{-1}$. The distance of the screen from the slits is $1 \\mathrm{~m}$ and the wavelength of the light used to illuminate the slits is $6000$ Å\n. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point $O$.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxavml/8654284c-3589-402d-a17d-6d0777ba0c03/5e1a64d0-1cae-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpxavmm.png)\n\nThe $8^{\\text {th }}$ bright fringe above the point $\\mathrm{O}$ oscillates with time between two extreme positions. The separation between these two extreme positions, in micrometer $(\\mu \\mathrm{m})$, is _________ .",
+      "questionText": "In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of $0.8 \\mathrm{~mm}$. The distance between the slits at time $t$ is given by $d=(0.8+0.04 \\sin \\omega t) \\mathrm{mm}$, where $\\omega=0.08 \\mathrm{rad} \\mathrm{s}^{-1}$. The distance of the screen from the slits is $1 \\mathrm{~m}$ and the wavelength of the light used to illuminate the slits is $6000$ Å\n. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point $O$.\n\n![fig](/question-assets/jee-advanced-pyq/img_8421e760d607eda25b789020.png)\n\nThe $8^{\\text {th }}$ bright fringe above the point $\\mathrm{O}$ oscillates with time between two extreme positions. The separation between these two extreme positions, in micrometer $(\\mu \\mathrm{m})$, is _________ .",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86547,7 +86547,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of $0.8 \\mathrm{~mm}$. The distance between the slits at time $t$ is given by $d=(0.8+0.04 \\sin \\omega t) \\mathrm{mm}$, where $\\omega=0.08 \\mathrm{rad} \\mathrm{s}^{-1}$. The distance of the screen from the slits is $1 \\mathrm{~m}$ and the wavelength of the light used to illuminate the slits is $6000$ Å\n. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point $O$.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxavml/8654284c-3589-402d-a17d-6d0777ba0c03/5e1a64d0-1cae-11ef-a7f1-8b6b33c30c4d/file-6y3zli1lwpxavmm.png)\n\nThe maximum speed in $\\mu \\mathrm{m} / \\mathrm{s}$ at which the $8^{\\text {th }}$ bright fringe will move is ______.",
+      "questionText": "In a Young's double slit experiment, each of the two slits A and B, as shown in the figure, are oscillating about their fixed center and with a mean separation of $0.8 \\mathrm{~mm}$. The distance between the slits at time $t$ is given by $d=(0.8+0.04 \\sin \\omega t) \\mathrm{mm}$, where $\\omega=0.08 \\mathrm{rad} \\mathrm{s}^{-1}$. The distance of the screen from the slits is $1 \\mathrm{~m}$ and the wavelength of the light used to illuminate the slits is $6000$ Å\n. The interference pattern on the screen changes with time, while the central bright fringe (zeroth fringe) remains fixed at point $O$.\n\n![fig](/question-assets/jee-advanced-pyq/img_8421e760d607eda25b789020.png)\n\nThe maximum speed in $\\mu \\mathrm{m} / \\mathrm{s}$ at which the $8^{\\text {th }}$ bright fringe will move is ______.",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -86571,16 +86571,16 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "In the following reaction sequence, the major product $\\mathbf{Q}$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxx8op/45c5626f-12df-42f3-b4b5-a62859bc2ad9/cbfdbb80-1cb0-11ef-853e-dba8720394f1/file-6y3zli1lwpxx8oq.png)",
+      "questionText": "In the following reaction sequence, the major product $\\mathbf{Q}$ is\n\n![fig](/question-assets/jee-advanced-pyq/img_b01677383fa90be19622e59e.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxzcuc/85a00619-586c-427c-b426-d778cc226103/06d22840-1cb1-11ef-853e-dba8720394f1/file-6y3zli1lwpxzcud.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxzh7b/73415ea2-5b53-4b75-9bd1-6a17eaf5879f/0a309580-1cb1-11ef-853e-dba8720394f1/file-6y3zli1lwpxzh7c.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxzodh/0c8d8d37-5469-48e8-bee9-030b97e1dbfb/0fbabc60-1cb1-11ef-853e-dba8720394f1/file-6y3zli1lwpxzodi.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpxzuge/447cc802-79b7-4fbf-922d-5bfd92a2e63d/146d20e0-1cb1-11ef-853e-dba8720394f1/file-6y3zli1lwpxzugf.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_57e87c153576f29a46c5328b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_341e1ef3df8c8ed22e6d75a0.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_fa60edec0ccc6f499953e43c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a1c365c41b2877bd09ad4c9f.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrv7b2t/d62ff332-6409-4243-85d0-8e08583ba866/b9d77940-1dbf-11ef-822e-992e590d1c31/file-6y3zli1lwrv7b2u.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_a5d5860b3c4a225886f62a34.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -86626,7 +86626,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj3lfi3/1bd00ece-e35d-4a24-952d-2c97ab972ad8/b527c8b0-2cb9-11ef-ac42-5fb2032377c1/file-jaoe38c1lxj3lfi4.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj3l9sz/42eff025-2a3f-43e3-ad39-cac0140bbffd/b0c6b880-2cb9-11ef-ac42-5fb2032377c1/file-jaoe38c1lxj3l9u0.png)\n\n$\\therefore$ Sum of oxygen atoms in $\\mathrm{S}$ and $\\mathrm{T}=1+1=2$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_cea9d4eb7fdc13d1446611e0.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_a3231766087e3cfe58a242dc.png)\n\n$\\therefore$ Sum of oxygen atoms in $\\mathrm{S}$ and $\\mathrm{T}=1+1=2$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -86650,7 +86650,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj3ga4r/eeee42c1-06bc-40d8-8625-3624b919ab1d/25f611b0-2cb9-11ef-97b8-c3b7559d876f/file-jaoe38c1lxj3ga4s.png)\n\n$\\begin{aligned} & \\text { Molecular mass of polymers }=(104 \\times 500)+(118 \\times 500)-18 \\times 999 \\\\\\\\ & =52000+59000-17982=93018\\end{aligned}$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_d1e788a7fa16f76a2063124f.png)\n\n$\\begin{aligned} & \\text { Molecular mass of polymers }=(104 \\times 500)+(118 \\times 500)-18 \\times 999 \\\\\\\\ & =52000+59000-17982=93018\\end{aligned}$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -86670,11 +86670,11 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "For a double strand DNA, one strand is given below:\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpydf2w/e2b61bf4-e5fa-41d3-b918-c961c3d150cf/8de0a180-1cb2-11ef-853e-dba8720394f1/file-6y3zli1lwpydf2x.png)\n\nThe amount of energy required to split the double strand DNA into two single strands is _______ kcal $\\operatorname{mol}^{-1}$.\n\n[Given: Average energy per H-bond for A-T base pair $=1.0 ~\\mathrm{kcal}~ \\mathrm{mol}^{-1}$, G-C base pair $=1.5 ~\\mathrm{kcal}$ $\\mathrm{mol}^{-1}$, and A-U base pair $=1.25 ~\\mathrm{kcal} ~\\mathrm{mol}^{-1}$. Ignore electrostatic repulsion between the phosphate groups.]",
+      "questionText": "For a double strand DNA, one strand is given below:\n\n![fig](/question-assets/jee-advanced-pyq/img_4a03b7dd9464cbfb6a8d6101.png)\n\nThe amount of energy required to split the double strand DNA into two single strands is _______ kcal $\\operatorname{mol}^{-1}$.\n\n[Given: Average energy per H-bond for A-T base pair $=1.0 ~\\mathrm{kcal}~ \\mathrm{mol}^{-1}$, G-C base pair $=1.5 ~\\mathrm{kcal}$ $\\mathrm{mol}^{-1}$, and A-U base pair $=1.25 ~\\mathrm{kcal} ~\\mathrm{mol}^{-1}$. Ignore electrostatic repulsion between the phosphate groups.]",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj3qijl/b1756b78-c360-47bd-9af4-4a0735d780be/428cfd10-2cba-11ef-ac42-5fb2032377c1/file-jaoe38c1lxj3qijm.png)\n\n$\\mathrm{A}=\\mathrm{T} \\quad \\Rightarrow 2 \\mathrm{H}$-bond\n\n$\\mathrm{G} \\equiv \\mathrm{C} \\quad \\Rightarrow 3 \\mathrm{H}$-bond\n\nNumber of $\\mathrm{A}=\\mathrm{T}$ pair $=7$\n\nNumber of $\\mathrm{G} \\equiv \\mathrm{C}$ pair $=6$\n\nNumber of $\\mathrm{H}$-bond involve in $\\mathrm{A}=\\mathrm{T}=7 \\times 2=14$\n\nNumber of $\\mathrm{H}$-bond involve in $\\mathrm{G} \\equiv \\mathrm{C}=6 \\times 3=18$\n\nEnergy required for $\\mathrm{A}=\\mathrm{T}=14 \\times 1=14$\n\nEnergy required for $\\mathrm{G} \\equiv \\mathrm{C}=18 \\times 1.5=27$\n\nTotal energy required $14+27=41$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_4e26bdfa479bb2921b1d07ff.png)\n\n$\\mathrm{A}=\\mathrm{T} \\quad \\Rightarrow 2 \\mathrm{H}$-bond\n\n$\\mathrm{G} \\equiv \\mathrm{C} \\quad \\Rightarrow 3 \\mathrm{H}$-bond\n\nNumber of $\\mathrm{A}=\\mathrm{T}$ pair $=7$\n\nNumber of $\\mathrm{G} \\equiv \\mathrm{C}$ pair $=6$\n\nNumber of $\\mathrm{H}$-bond involve in $\\mathrm{A}=\\mathrm{T}=7 \\times 2=14$\n\nNumber of $\\mathrm{H}$-bond involve in $\\mathrm{G} \\equiv \\mathrm{C}=6 \\times 3=18$\n\nEnergy required for $\\mathrm{A}=\\mathrm{T}=14 \\times 1=14$\n\nEnergy required for $\\mathrm{G} \\equiv \\mathrm{C}=18 \\times 1.5=27$\n\nTotal energy required $14+27=41$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -86718,7 +86718,7 @@
       "examType": "JEE Advanced",
       "year": 2024,
       "shiftOrSet": "JEE Advanced 2024 Paper 2 Online",
-      "questionText": "The option(s) with correct sequence of reagents for the conversion of $\\mathbf{P}$ to $\\mathbf{Q}$ is(are)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwpy6cx2/745013bc-aee5-43ea-a3ac-9ca37a3f293f/c98b1860-1cb1-11ef-853e-dba8720394f1/file-6y3zli1lwpy6cx3.png)",
+      "questionText": "The option(s) with correct sequence of reagents for the conversion of $\\mathbf{P}$ to $\\mathbf{Q}$ is(are)\n\n![fig](/question-assets/jee-advanced-pyq/img_a44ea4e8ff859c15c529b8cf.png)",
       "questionType": "multi_correct",
       "options": [
         "i) Lindlar's catalyst, $\\mathrm{H}_2$;\n\nii) $\\mathrm{SnCl}_2 / \\mathrm{HCl}$;\n\niii) $\\mathrm{NaBH}_4$;\n\niv) $\\mathrm{H}_3 \\mathrm{O}^{+}$",
@@ -86727,7 +86727,7 @@
         "i) Lindlar's catalyst, $\\mathrm{H}_2$;\n\nii) $\\mathrm{NaBH}_4$;\n\niii) $\\mathrm{SnCl}_2 / \\mathrm{HCl}$;\n\niv) $\\mathrm{H}_3 \\mathrm{O}^{+}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj4lrza/f18bc93a-7596-4daa-836b-030c693d3459/a7ec5860-2cbd-11ef-8492-452a31590566/file-jaoe38c1lxj4lrzb.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj4lofh/a4f55d02-ca7a-4c3b-a98a-3ff8d033a6b2/a52e49d0-2cbd-11ef-8492-452a31590566/file-jaoe38c1lxj4lofi.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_70df1353b7d1a6808085ba0b.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_11ac344a66d4a84bcdf70c76.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -86753,7 +86753,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "$$ [\\mathrm{Co}(\\mathrm{CN})_4]^{4-} \\Rightarrow \\mathrm{Co}^0 \\Rightarrow 3 d^7 4 s^2 $$\n\nDue to SFL, $\\mathrm{CN}^{-}$pairing and transference of electron takes place and hybridisation is $d s p^2$\n\nGeometry $\\Rightarrow$ Square planer\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxj5bgkr/0d1c43f3-6214-4ff9-a5c9-55622d47a894/7226e7b0-2cc0-11ef-8454-cd58bdc4f1de/file-jaoe38c1lxj5bgks.png)\n\nOR\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkgsh7g/40e209fa-3382-45f4-90ba-28b818f52a02/1876e5c0-2d7a-11ef-9186-4957bf033493/file-jaoe38c1lxkgsh7h.png)\n\n$\\begin{gathered}\\Rightarrow \\text { hybridisation }\\left[\\mathrm{Co}(\\mathrm{CN})_4\\right]^{4-} \\end{gathered}$ $$ \\to $$ $\\mathrm{sp}^3$\n\n$\\begin{aligned} & {\\left[\\mathrm{Co}(\\mathrm{CO})_3(\\mathrm{NO})\\right] \\rightarrow \\mathrm{Co}^{-1} \\rightarrow 3\\mathrm{d}^8 4 \\mathrm{s}^2 \\rightarrow 3 \\mathrm{d}^{10} \\text { ( In presence of S.F.L) }} \\\\\\\\ & \\quad \\text { here NO present as }+1 \\text { state } \\\\\\\\ & \\Rightarrow \\text { Hybridisation } \\rightarrow\\left[\\mathrm{Co}(\\mathrm{CO})_3(\\mathrm{NO})\\right] \\rightarrow \\mathrm{sp}^3\\end{aligned}$\n\nGeometry $=$ Tetrahedral\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkgwz0q/e4bd454e-d8eb-49d0-a018-ea70083a88d9/95761aa0-2d7a-11ef-9186-4957bf033493/file-jaoe38c1lxkgwz0r.png)\n\n$$ \\mathrm{XeF}_4 \\Rightarrow 4 \\mathrm{bp}+2 lp \\Rightarrow s p^3 d^2 $$\n\nGeometry = Square planer\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkh0g8l/fa5f2526-ae72-4797-a8d6-058d640b0137/f6308650-2d7a-11ef-9186-4957bf033493/file-jaoe38c1lxkh0g8m.png)\n\n$$ \\mathrm{PCl}_4^{+} \\Rightarrow 4 \\mathrm{lb}+0 \\mathrm{lp} $$\n\n$s p^3 \\Rightarrow$ tetrahedral\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkh3hfn/31117f05-1f8d-43ca-a95b-7ee8ea96c625/4a8a7530-2d7b-11ef-9186-4957bf033493/file-jaoe38c1lxkh3hfo.png)\n\n$\\left[\\mathrm{PdCl}_4\\right]^{2-} \\Rightarrow \\mathrm{Pd}^{2+}, \\mathrm{Cl}^{-}$behaves as $\\mathrm{SFL}$\n\n$\\mathrm{Pd}^{2+} \\Rightarrow 4 d^8 \\Rightarrow d s p^2 \\Rightarrow$ square planer\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkh5o1y/1035909f-1eb1-4e5c-857b-3f6c94da3c55/8745f170-2d7b-11ef-9186-4957bf033493/file-jaoe38c1lxkh5o1z.png)\n\n$$ \\begin{array}{r} \\mathrm{ICl}_4^{\\ominus}\\Rightarrow 4 \\mathrm{bp}+2 \\mathrm{lp} \\\\\\\\ Hybridisation = s p^3 d^2 \\end{array} $$\n\nGeometry = square planer\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkh9303/21597256-29ef-4d1c-ab5b-1fd7fb4ccf5f/e6400f80-2d7b-11ef-9186-4957bf033493/file-jaoe38c1lxkh9308.png)\n\n$\\begin{aligned} {\\left.[\\mathrm{Cu}(\\mathrm{CN}))_4\\right]^{3-} } & \\Rightarrow \\mathrm{Cu}^{+1} \\Rightarrow 3 d^{10} \\Rightarrow s p^3\\end{aligned}$\n\nGeometry = Tetrahedral\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkhfg20/8befe9a3-d2f0-4b3c-b615-38b8a4aa2d8f/972f7880-2d7c-11ef-9186-4957bf033493/file-jaoe38c1lxkhfg21.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxkhhtcu/eb27dfd1-1ca4-4862-8c7a-746e5f310221/d9140fe0-2d7c-11ef-9186-4957bf033493/file-jaoe38c1lxkhhtcw.png)\n\n$P_4$ is tetrahedral\n\nOfficial accepted answers: 4 or 5.",
+      "explanation": "$$ [\\mathrm{Co}(\\mathrm{CN})_4]^{4-} \\Rightarrow \\mathrm{Co}^0 \\Rightarrow 3 d^7 4 s^2 $$\n\nDue to SFL, $\\mathrm{CN}^{-}$pairing and transference of electron takes place and hybridisation is $d s p^2$\n\nGeometry $\\Rightarrow$ Square planer\n\n![fig](/question-assets/jee-advanced-pyq/img_8320ed0ab42d759e8a5c367c.png)\n\nOR\n\n![fig](/question-assets/jee-advanced-pyq/img_095781ba56b243dea311ea5d.png)\n\n$\\begin{gathered}\\Rightarrow \\text { hybridisation }\\left[\\mathrm{Co}(\\mathrm{CN})_4\\right]^{4-} \\end{gathered}$ $$ \\to $$ $\\mathrm{sp}^3$\n\n$\\begin{aligned} & {\\left[\\mathrm{Co}(\\mathrm{CO})_3(\\mathrm{NO})\\right] \\rightarrow \\mathrm{Co}^{-1} \\rightarrow 3\\mathrm{d}^8 4 \\mathrm{s}^2 \\rightarrow 3 \\mathrm{d}^{10} \\text { ( In presence of S.F.L) }} \\\\\\\\ & \\quad \\text { here NO present as }+1 \\text { state } \\\\\\\\ & \\Rightarrow \\text { Hybridisation } \\rightarrow\\left[\\mathrm{Co}(\\mathrm{CO})_3(\\mathrm{NO})\\right] \\rightarrow \\mathrm{sp}^3\\end{aligned}$\n\nGeometry $=$ Tetrahedral\n\n![fig](/question-assets/jee-advanced-pyq/img_f5fd0f9f32099760646f2837.png)\n\n$$ \\mathrm{XeF}_4 \\Rightarrow 4 \\mathrm{bp}+2 lp \\Rightarrow s p^3 d^2 $$\n\nGeometry = Square planer\n\n![fig](/question-assets/jee-advanced-pyq/img_b18dec845094a41fc558d317.png)\n\n$$ \\mathrm{PCl}_4^{+} \\Rightarrow 4 \\mathrm{lb}+0 \\mathrm{lp} $$\n\n$s p^3 \\Rightarrow$ tetrahedral\n\n![fig](/question-assets/jee-advanced-pyq/img_ded20de9d1e0e43d525b43dd.png)\n\n$\\left[\\mathrm{PdCl}_4\\right]^{2-} \\Rightarrow \\mathrm{Pd}^{2+}, \\mathrm{Cl}^{-}$behaves as $\\mathrm{SFL}$\n\n$\\mathrm{Pd}^{2+} \\Rightarrow 4 d^8 \\Rightarrow d s p^2 \\Rightarrow$ square planer\n\n![fig](/question-assets/jee-advanced-pyq/img_65b5c92a0efc323406feeb5e.png)\n\n$$ \\begin{array}{r} \\mathrm{ICl}_4^{\\ominus}\\Rightarrow 4 \\mathrm{bp}+2 \\mathrm{lp} \\\\\\\\ Hybridisation = s p^3 d^2 \\end{array} $$\n\nGeometry = square planer\n\n![fig](/question-assets/jee-advanced-pyq/img_ca58630ee54cf7193b235c00.png)\n\n$\\begin{aligned} {\\left.[\\mathrm{Cu}(\\mathrm{CN}))_4\\right]^{3-} } & \\Rightarrow \\mathrm{Cu}^{+1} \\Rightarrow 3 d^{10} \\Rightarrow s p^3\\end{aligned}$\n\nGeometry = Tetrahedral\n\n![fig](/question-assets/jee-advanced-pyq/img_a892d0c195496e1339d6ae43.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_fafb691466cd88e6a520bb5c.png)\n\n$P_4$ is tetrahedral\n\nOfficial accepted answers: 4 or 5.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -86840,7 +86840,7 @@
         "$\\mathrm{H}_2 \\mathrm{SO}_5$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwruf2fq/24226c4d-a6c2-4eae-8113-aa68fe46bde3/a882db60-1dbc-11ef-96c4-819c2e9c4d31/file-6y3zli1lwruf2fr.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwrueyyf/86fa2505-a883-41df-a27a-6946d1ed4269/a5d28870-1dbc-11ef-96c4-819c2e9c4d31/file-6y3zli1lwrueyyg.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwruevh1/460570f8-aba9-4995-a908-6b2a59d4380f/a321c050-1dbc-11ef-96c4-819c2e9c4d31/file-6y3zli1lwruevh2.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lwruerp4/84d476aa-891f-43c6-8629-5439e9595776/a0372380-1dbc-11ef-96c4-819c2e9c4d31/file-6y3zli1lwruerp5.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_4e2de72f6d7420354da624dd.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_e0160418e030028170107c03.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_ac48c74243a8bda6eaaa0251.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_f49d6471a40dc320058b18b2.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
