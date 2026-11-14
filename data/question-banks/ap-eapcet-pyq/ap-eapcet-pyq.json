@@ -13159,7 +13159,7 @@
       "examType": "AP EAPCET",
       "year": 2021,
       "shiftOrSet": "Ap Eapcet 2021 20Th August Evening Shift",
-      "questionText": "A ball of mass 3 kg, moving with a speed of\n100 ms$$^{-1}$$, strikes a wall at an angle 60$$^\\circ$$\n(as shown in figure). The ball rebounds at\nthe same speed and remains in contact with\nthe wall for 0.2 s, the force exerted by the\nball on the wall is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy219vq/9755dd49-69f2-456e-9ade-d7d172871831/79710e60-ad1b-11f0-a59b-09f786a34996/file-jaoe38c1mgy219vr.png?format=png)",
+      "questionText": "A ball of mass 3 kg, moving with a speed of\n100 ms$$^{-1}$$, strikes a wall at an angle 60$$^\\circ$$\n(as shown in figure). The ball rebounds at\nthe same speed and remains in contact with\nthe wall for 0.2 s, the force exerted by the\nball on the wall is\n\n![fig](/question-assets/ap-eapcet-pyq/img_fd6ade3304eb23dc0e982dbb.png)",
       "questionType": "single_correct",
       "options": [
         "1500$$\\sqrt3$$ N",
@@ -13168,7 +13168,7 @@
         "300 N"
       ],
       "correctOptionIndex": 0,
-      "explanation": "According to given diagram,\n\nMass of ball, m = 3 kg\n\nSpeed of ball, v = 100 ms$$^{-1}$$\n\nTime of contact, t = 0.2 s\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy232b6/ef9ad51c-99b4-4419-98fe-1e8d5f434d81/ab362520-ad1b-11f0-a59b-09f786a34996/file-jaoe38c1mgy232b7.png?format=png)\n\nAs we know that,\n\n$$F=\\frac{\\Delta p}{\\Delta t}$$\n\nwhere, F = force\n\n$$\\Delta p$$ = change in momentum\n\n$$\\Delta t$$ = change in time\n\n$$\\therefore \\quad F=\\frac{2mv\\cos30^\\circ}{0.2}$$\n\n$$=\\frac{2\\times3\\times100\\times\\frac{\\sqrt3}{2}}{0.2}=1500\\sqrt3$$ N",
+      "explanation": "According to given diagram,\n\nMass of ball, m = 3 kg\n\nSpeed of ball, v = 100 ms$$^{-1}$$\n\nTime of contact, t = 0.2 s\n\n![fig](/question-assets/ap-eapcet-pyq/img_7c56e3b50edecbffa7a0a02d.png)\n\nAs we know that,\n\n$$F=\\frac{\\Delta p}{\\Delta t}$$\n\nwhere, F = force\n\n$$\\Delta p$$ = change in momentum\n\n$$\\Delta t$$ = change in time\n\n$$\\therefore \\quad F=\\frac{2mv\\cos30^\\circ}{0.2}$$\n\n$$=\\frac{2\\times3\\times100\\times\\frac{\\sqrt3}{2}}{0.2}=1500\\sqrt3$$ N",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13289,7 +13289,7 @@
       "examType": "AP EAPCET",
       "year": 2021,
       "shiftOrSet": "Ap Eapcet 2021 20Th August Evening Shift",
-      "questionText": "Two charges $$10 ~\\mu \\mathrm{C}$$ and $$-10 ~\\mu \\mathrm{C}$$ are placed at points $$A$$ and $$B$$ separated by a distance of $$10 \\mathrm{~cm}$$. Find the electric field at a point $$P$$ on the perpendicular bisector of $$A B$$, at a distance of $$12 \\mathrm{~cm}$$ from its mid-point.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1tvoo/a92c75f2-b56e-4124-a2b8-0188f5253ad5/abcfc280-ad1a-11f0-a59b-09f786a34996/file-jaoe38c1mgy1tvop.png?format=png)",
+      "questionText": "Two charges $$10 ~\\mu \\mathrm{C}$$ and $$-10 ~\\mu \\mathrm{C}$$ are placed at points $$A$$ and $$B$$ separated by a distance of $$10 \\mathrm{~cm}$$. Find the electric field at a point $$P$$ on the perpendicular bisector of $$A B$$, at a distance of $$12 \\mathrm{~cm}$$ from its mid-point.\n\n![fig](/question-assets/ap-eapcet-pyq/img_10da42d91fe59b0c09567e3b.png)",
       "questionType": "single_correct",
       "options": [
         "$$16.4 \\times 10^6 \\mathrm{~NC}^{-1}$$",
@@ -13298,7 +13298,7 @@
         "$$4.1 \\times 10^6 \\mathrm{~NC}^{-1}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given, charges at point A and B are $$q_A,q_B=10\\mu$$C and $$-10\\mu$$C\n\nSeparation between A and B = 10 cm = 10 $$\\times$$ 10$$^{-2}$$ m\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1vih2/4e954672-4346-40d9-ab90-2cbfe23591fa/d9399570-ad1a-11f0-a59b-09f786a34996/file-jaoe38c1mgy1vih3.png?format=png)\n\nLet $$O$$ is mid-point of $$A B$$.\n\n$$\\begin{aligned}\n\\therefore \\quad O A & =5 \\times 10^{-2} \\mathrm{~m} \\Rightarrow O P=12 \\times 10^{-2} \\mathrm{~m} \\\\\n\\text { and } A P & =\\sqrt{12^2+5^2} \\\\\n& =\\sqrt{169}=13 \\times 10^{-2} \\mathrm{~m}\n\\end{aligned}$$\n\nAs we know that, Electric field $$(E)=\\frac{k q}{r^2}$$\n\nwhere, $$k$$ is Coulomb's constant $$=9 \\times 10^9 \\mathrm{C}^2 \\mathrm{~m}^{-2} \\mathrm{~N}^{-1}, q$$ is charge and $$r$$ is separation between $$A$$ and $$P$$.\n\n$\\therefore$ Electric field due to charge $A$\n\n$$E_A=\\frac{9 \\times 10^9 \\times 10 \\times 10^{-6}}{\\left(13 \\times 10^{-2}\\right)^2}=5.3 \\times 10^6 \\mathrm{~N} / \\mathrm{C}$$\n\nSimilarly, electric field due to charge at\n$$B, E_B=5.3 \\times 10^6 \\mathrm{~N} / \\mathrm{C}$$\n\n$$\\therefore$$ Net Electric field $$\\left(E_{\\text {net }}\\right)=2 E \\sin \\theta$$\n\n$$\\begin{aligned}\n& =2 \\times 5.3 \\times 10^6 \\times \\frac{5}{13}=\\frac{53}{13} \\times 10^6 \\\\\n& =4.07 \\times 10^6 \\mathrm{~N} / \\mathrm{C} \\\\\n& =4.1 \\times 10^6 \\mathrm{~N} / \\mathrm{C}\n\\end{aligned}$$",
+      "explanation": "Given, charges at point A and B are $$q_A,q_B=10\\mu$$C and $$-10\\mu$$C\n\nSeparation between A and B = 10 cm = 10 $$\\times$$ 10$$^{-2}$$ m\n\n![fig](/question-assets/ap-eapcet-pyq/img_81c82782ea15ceb52f2e1bfc.png)\n\nLet $$O$$ is mid-point of $$A B$$.\n\n$$\\begin{aligned}\n\\therefore \\quad O A & =5 \\times 10^{-2} \\mathrm{~m} \\Rightarrow O P=12 \\times 10^{-2} \\mathrm{~m} \\\\\n\\text { and } A P & =\\sqrt{12^2+5^2} \\\\\n& =\\sqrt{169}=13 \\times 10^{-2} \\mathrm{~m}\n\\end{aligned}$$\n\nAs we know that, Electric field $$(E)=\\frac{k q}{r^2}$$\n\nwhere, $$k$$ is Coulomb's constant $$=9 \\times 10^9 \\mathrm{C}^2 \\mathrm{~m}^{-2} \\mathrm{~N}^{-1}, q$$ is charge and $$r$$ is separation between $$A$$ and $$P$$.\n\n$\\therefore$ Electric field due to charge $A$\n\n$$E_A=\\frac{9 \\times 10^9 \\times 10 \\times 10^{-6}}{\\left(13 \\times 10^{-2}\\right)^2}=5.3 \\times 10^6 \\mathrm{~N} / \\mathrm{C}$$\n\nSimilarly, electric field due to charge at\n$$B, E_B=5.3 \\times 10^6 \\mathrm{~N} / \\mathrm{C}$$\n\n$$\\therefore$$ Net Electric field $$\\left(E_{\\text {net }}\\right)=2 E \\sin \\theta$$\n\n$$\\begin{aligned}\n& =2 \\times 5.3 \\times 10^6 \\times \\frac{5}{13}=\\frac{53}{13} \\times 10^6 \\\\\n& =4.07 \\times 10^6 \\mathrm{~N} / \\mathrm{C} \\\\\n& =4.1 \\times 10^6 \\mathrm{~N} / \\mathrm{C}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13575,7 +13575,7 @@
       "examType": "AP EAPCET",
       "year": 2021,
       "shiftOrSet": "Ap Eapcet 2021 20Th August Evening Shift",
-      "questionText": "An ideal gas is taken from state-1 to state- 2 through optional path $$A, B, C$$ and $$D$$ as shown in the $$p$$ - $$V$$ diagram. Let $$Q, W$$ and $$U$$ represent the heat supplied, work done and change in internal energy respectively, then\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1quo6/1af51c9d-5c78-4323-8711-9678eebed4fe/5799fd70-ad1a-11f0-a59b-09f786a34996/file-jaoe38c1mgy1quo7.png?format=png)",
+      "questionText": "An ideal gas is taken from state-1 to state- 2 through optional path $$A, B, C$$ and $$D$$ as shown in the $$p$$ - $$V$$ diagram. Let $$Q, W$$ and $$U$$ represent the heat supplied, work done and change in internal energy respectively, then\n\n![fig](/question-assets/ap-eapcet-pyq/img_0c9f8b0e8cd534cc6f587a90.png)",
       "questionType": "single_correct",
       "options": [
         "$$Q_A-Q_D=W_A-W_D$$",
@@ -13584,7 +13584,7 @@
         "$$Q_A < Q_B < Q_C < Q_D$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "According to given $$p$$ - $$V$$ diagram,\n\nAs we know that work is equal to area under $$p$$-$$V$$ graph.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1quo6/1af51c9d-5c78-4323-8711-9678eebed4fe/5799fd70-ad1a-11f0-a59b-09f786a34996/file-jaoe38c1mgy1quo7.png?format=png)\n\n$$\\therefore \\quad W_A > W_B > W_C > W_D$$\n\nand by using 1st law of thermodynamics,\n\n$$\\Delta Q=\\Delta U+\\Delta W$$\n\nHere, internal energy, $$\\Delta U=0$$\n\n$$\\because$$ Initial and final positions are same.\n\n$$\\therefore$$ Heat $$(\\Delta Q)$$ sequence will be\n\n$$\\Delta Q_A > \\Delta Q_B > \\Delta Q_C > \\Delta Q_D\n$$\n\nHence, $$Q_A-Q_D=W_A-W_D$$",
+      "explanation": "According to given $$p$$ - $$V$$ diagram,\n\nAs we know that work is equal to area under $$p$$-$$V$$ graph.\n\n![fig](/question-assets/ap-eapcet-pyq/img_0c9f8b0e8cd534cc6f587a90.png)\n\n$$\\therefore \\quad W_A > W_B > W_C > W_D$$\n\nand by using 1st law of thermodynamics,\n\n$$\\Delta Q=\\Delta U+\\Delta W$$\n\nHere, internal energy, $$\\Delta U=0$$\n\n$$\\because$$ Initial and final positions are same.\n\n$$\\therefore$$ Heat $$(\\Delta Q)$$ sequence will be\n\n$$\\Delta Q_A > \\Delta Q_B > \\Delta Q_C > \\Delta Q_D\n$$\n\nHence, $$Q_A-Q_D=W_A-W_D$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13682,10 +13682,10 @@
       "questionText": "An object is moving with a uniform\nacceleration which is parallel to its\ninstantaneous direction of motion. The\ndisplacement-velocity graph of this object is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1jbdw/ffbc3a76-2c30-48e9-82eb-d063eedf7621/860a1240-ad19-11f0-a59b-09f786a34996/file-jaoe38c1mgy1jbdx.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1jv20/894502ee-51ca-4f5b-bcf2-8b14058202f3/953bd780-ad19-11f0-a59b-09f786a34996/file-jaoe38c1mgy1jv21.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1kwmx/7322d2e5-3473-4d6f-87e5-305fee4a8ae2/b243a290-ad19-11f0-a59b-09f786a34996/file-jaoe38c1mgy1kwmy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy1lfuf/e2dbf297-1916-4847-ae66-8ec8c5648e35/c11a2870-ad19-11f0-a59b-09f786a34996/file-jaoe38c1mgy1lfug.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_00de8c6de2bf89d09aef1e5b.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_ffa62f963541b5a663fa669e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_2a4db0da693de72bcab9e64e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_d031813071f09bae2d1aa273.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "Given, value of uniform acceleration $$=a$$\n\nDisplacement $$=s$$\n\nVelocity $$=v$$\n\nBy using equation of parabola,\n\n$$y=m x^2+c$$\n\nand 3rd equation of motion,\n\n$$v^2-u^2  =2 as$$\n\n If $$u  =0 \\mathrm{~ms}^{-1}$$\n\n$$\\therefore$$ $$v^2  =2 a s \\Rightarrow s=\\frac{1}{2 a} v^2+0$$\n\nHence, parabola starts from origin.",
@@ -13861,7 +13861,7 @@
       "examType": "AP EAPCET",
       "year": 2021,
       "shiftOrSet": "Ap Eapcet 2021 20Th August Evening Shift",
-      "questionText": "The output current versus time curve of a\nrectifier is shown in the figure. The average\nvalue of output current in this case is ........... .\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy27wk7/8539d76a-7fc9-441b-823f-e4325188ec71/31d0ea70-ad1c-11f0-a59b-09f786a34996/file-jaoe38c1mgy27wk8.png?format=png)",
+      "questionText": "The output current versus time curve of a\nrectifier is shown in the figure. The average\nvalue of output current in this case is ........... .\n\n![fig](/question-assets/ap-eapcet-pyq/img_d790441a8ceb4b615be642fd.png)",
       "questionType": "single_correct",
       "options": [
         "0",
@@ -13896,7 +13896,7 @@
         "applied periodic force is small"
       ],
       "correctOptionIndex": 1,
-      "explanation": "As we know that, for less damping, resonance\npeak is taller and sharper.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy2ay8d/a2456a3a-5922-4a7a-9e57-7285f4c9bb6a/8688d7d0-ad1c-11f0-a59b-09f786a34996/file-jaoe38c1mgy2ay8e.png?format=png)",
+      "explanation": "As we know that, for less damping, resonance\npeak is taller and sharper.\n\n![fig](/question-assets/ap-eapcet-pyq/img_2cf5a54a4aa602a560e6e697.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14121,7 +14121,7 @@
       "examType": "AP EAPCET",
       "year": 2021,
       "shiftOrSet": "Ap Eapcet 2021 20Th August Evening Shift",
-      "questionText": "Identify the best suitable reagent for the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy3m01d/f91b879b-aa43-4bd1-939c-504416074c34/a2f58210-ad21-11f0-a59b-09f786a34996/file-jaoe38c1mgy3m01e.png?format=png)",
+      "questionText": "Identify the best suitable reagent for the following reaction.\n\n![fig](/question-assets/ap-eapcet-pyq/img_6420b8faaf2fece67c1c8199.png)",
       "questionType": "single_correct",
       "options": [
         "Concentrated sulphuric acid",
@@ -14130,7 +14130,7 @@
         "concentrated acetic acid (fuming)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy3nfx1/a0beb8bc-e9c4-4a9f-9163-b9bb9d930014/cb08e850-ad21-11f0-a59b-09f786a34996/file-jaoe38c1mgy3nfx2.png?format=png)\n\nChlorine is an ortho-para directing group. Chlorine\nis electronegative species but it has lone pair of\nelectrons which has tendency to added in\nresonance structure of benzene ring which develop\nnegative charge on ortho and para position and\nminimum electron density at meta position.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_858e2ad2a25e902b07679c87.png)\n\nChlorine is an ortho-para directing group. Chlorine\nis electronegative species but it has lone pair of\nelectrons which has tendency to added in\nresonance structure of benzene ring which develop\nnegative charge on ortho and para position and\nminimum electron density at meta position.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14312,7 +14312,7 @@
         "$$\\mathrm{ClF}_3, \\mathrm{ICl}_3$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy2uid1/0a1ba5cb-dc85-4c68-8b6c-cbb83145902c/a6753a50-ad1e-11f0-a59b-09f786a34996/file-jaoe38c1mgy2uid2.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy2vhpc/5f091826-3c98-45d7-ac7b-ea6699b3a59a/c1c23600-ad1e-11f0-a59b-09f786a34996/file-jaoe38c1mgy2vhpd.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy2x9ob/c727c1bd-9b25-4c08-8bbb-ca1cb0411ca4/f32cd0b0-ad1e-11f0-a59b-09f786a34996/file-jaoe38c1mgy2x9oc.png?format=png)\n\nTherefore, geometry of H$$_2$$O and NH$$_3$$ are different.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_1c1d3ee71780dbfd082c6cb7.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_5a93a0c89eeeb6ae5d331d31.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_1319f49ba3172ba865f18225.png)\n\nTherefore, geometry of H$$_2$$O and NH$$_3$$ are different.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14338,7 +14338,7 @@
         "$$s p^3 d^2$$, square planar"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$\\mathrm{SeF}_4$$\n\n$$\\mathrm{Se}=[\\mathrm{Ar}] 3 d^{10} 4 s^2 4 p^4\n$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy3idpg/fe453eb7-3e7e-4552-b289-74c3a001356c/3e480a40-ad21-11f0-a59b-09f786a34996/file-jaoe38c1mgy3idph.png?format=png)\n\nSelenium (Se) undergoes $$s p^3 d$$ hybridisation and form five $$s p^3 d$$ hybridised orbitals.\n\nOut of five $$s p^3 d$$ orbitals one is completely filled and four are half filled.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy3iz8o/c7944c83-6a2b-41bc-8577-bae45f90a9b4/4eea7680-ad21-11f0-a59b-09f786a34996/file-jaoe38c1mgy3iz8p.png?format=png)",
+      "explanation": "$$\\mathrm{SeF}_4$$\n\n$$\\mathrm{Se}=[\\mathrm{Ar}] 3 d^{10} 4 s^2 4 p^4\n$$\n\n![fig](/question-assets/ap-eapcet-pyq/img_de871a3d370ccec81bc1fa56.png)\n\nSelenium (Se) undergoes $$s p^3 d$$ hybridisation and form five $$s p^3 d$$ hybridised orbitals.\n\nOut of five $$s p^3 d$$ orbitals one is completely filled and four are half filled.\n\n![fig](/question-assets/ap-eapcet-pyq/img_51beda6607aa2204f3f7d62f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14537,16 +14537,16 @@
       "examType": "AP EAPCET",
       "year": 2021,
       "shiftOrSet": "Ap Eapcet 2021 20Th August Evening Shift",
-      "questionText": "The major product of the following reaction\nsequence is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy32xdb/9259532a-c392-403e-9852-4570e5083469/90862ff0-ad1f-11f0-a59b-09f786a34996/file-jaoe38c1mgy32xdc.png?format=png)",
+      "questionText": "The major product of the following reaction\nsequence is\n\n![fig](/question-assets/ap-eapcet-pyq/img_fcd33ac86a031d89e44c31e1.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy33jar/fdd7023f-2754-43d0-bc25-26f205f207cf/a176bc30-ad1f-11f0-a59b-09f786a34996/file-jaoe38c1mgy33jas.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy34h0z/b4722923-1380-40eb-977a-d10e09e57785/bb84a830-ad1f-11f0-a59b-09f786a34996/file-jaoe38c1mgy34h10.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy352j4/60d9a1ba-a52e-48f8-b70e-d8bd4b71fca2/cc212100-ad1f-11f0-a59b-09f786a34996/file-jaoe38c1mgy352j5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy35ngq/bd528005-03ba-472c-85a1-d08bfaa89e92/dc4cd6a0-ad1f-11f0-a59b-09f786a34996/file-jaoe38c1mgy35ngr.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_24b549fd772ef4dadf748123.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_fe779832c032ce07355a216b.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_890a78ac27695ad79fab2c2f.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_2fcf61155294e184671e4292.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy3899z/c594d9af-999f-4436-9838-a816e3413c90/24c4a070-ad20-11f0-a59b-09f786a34996/file-jaoe38c1mgy389a0.png?format=png)\n\nMethoxybenzene in the presence of anhydrous\naluminium chloride (anhyd. AlCl$$_3$$) reacts with\nethanoyl chloride to form 2-methoxy acetophenone\nand 4-methoxy acetophenone which is further\nconverted to 4-ethyl phenol.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_dc32779dffb85b2922202cbd.png)\n\nMethoxybenzene in the presence of anhydrous\naluminium chloride (anhyd. AlCl$$_3$$) reacts with\nethanoyl chloride to form 2-methoxy acetophenone\nand 4-methoxy acetophenone which is further\nconverted to 4-ethyl phenol.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14988,7 +14988,7 @@
         "75%"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgy3dtde/2f8396ba-ebb8-4560-9612-322e4e7b7e69/bf562d20-ad20-11f0-a59b-09f786a34996/file-jaoe38c1mgy3dtdf.png?format=png)\n\n1 mole of benzene produces 1 mole of $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCH}_3$$ $$78 \\mathrm{~g}$$ of benzene produces $$120 \\mathrm{~g}$$ of $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCH}_3$$\n\n$$\\therefore 7.8 \\mathrm{~g}$$ of benzene produce\n\n$$\\begin{aligned}\n& =\\frac{120}{78} \\times 7.8=12 \\mathrm{~g} \\\\\n\\text { Percentage yield } & =\\frac{\\text { Actual yield }}{\\text { Theoretical yield }} \\times 100 \\\\\n& =\\frac{8.4}{12} \\times 100=70 \\%\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_c648b84c92ed0192d4a7c3ae.png)\n\n1 mole of benzene produces 1 mole of $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCH}_3$$ $$78 \\mathrm{~g}$$ of benzene produces $$120 \\mathrm{~g}$$ of $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCH}_3$$\n\n$$\\therefore 7.8 \\mathrm{~g}$$ of benzene produce\n\n$$\\begin{aligned}\n& =\\frac{120}{78} \\times 7.8=12 \\mathrm{~g} \\\\\n\\text { Percentage yield } & =\\frac{\\text { Actual yield }}{\\text { Theoretical yield }} \\times 100 \\\\\n& =\\frac{8.4}{12} \\times 100=70 \\%\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76368,13 +76368,13 @@
       "questionText": "A carbonyl compound $X\\left(\\mathrm{C}_8 \\mathrm{H}_8 \\mathrm{O}\\right)$ gives yellow precipitate with NaOI .\n\nHemiacetal of $X$ with methanol/dry HCl is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcue16/ffc2df5f-4b15-4386-8b66-d0e071057a99/2d1b55b0-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcue17.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcuf4g/2ecedef8-d578-40b7-8ead-cd9b46f1ca2a/2df2f100-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcuf4h.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcufw1/c5b9a8a3-1d1b-4c5d-9d33-eaa9dba5256d/2e8a7610-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcufw2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcuh2m/c731bcb3-a27e-474b-8019-2fdb59750a0d/2f7460e0-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcuh2n.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_fc51595919216fcba8794437.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_290347c746d2f7318285761e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_72399ee75cb2c4a13b26cb84.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_1d60d0d97f5b427055ab1b26.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The carbonyl compound $(X) \\left(\\mathrm{C}_8 \\mathrm{H}_8 \\mathrm{O}\\right)$ giving yellow ppt. with NaOI indicates the presence of a methyl ketone. Also, since $X$ is a carbonyl compound not an alcohol thus $X$ must be a methyl ketone.\n\nNow, the above two conditions specifies that $X$ is acetophenone.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcvxlw/42781834-9fd2-441e-9907-d6b1db35f7da/58097a40-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcvxlx.png?format=png)\n\nThus, hemiacetal of $X$ with methanol/dry HCl is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcvyre/0fb53a48-7b3a-4217-92b9-e0eea8fa209c/58ed71a0-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcvyrf.png?format=png)",
+      "explanation": "The carbonyl compound $(X) \\left(\\mathrm{C}_8 \\mathrm{H}_8 \\mathrm{O}\\right)$ giving yellow ppt. with NaOI indicates the presence of a methyl ketone. Also, since $X$ is a carbonyl compound not an alcohol thus $X$ must be a methyl ketone.\n\nNow, the above two conditions specifies that $X$ is acetophenone.\n\n![fig](/question-assets/ap-eapcet-pyq/img_9201e8a9fbe12b82bb711adf.png)\n\nThus, hemiacetal of $X$ with methanol/dry HCl is\n\n![fig](/question-assets/ap-eapcet-pyq/img_2411d0f3468b97497480e590.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -76472,8 +76472,8 @@
       "questionText": "$$ \\text { The most acidic carboxylic acid is } $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwct5r5/396f2cd3-3469-406f-8bf4-61d0c95936e6/0ae6ed10-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwct5r6.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwct72j/95bfdff2-6720-4a32-98a6-fec4438c3140/0beb3db0-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwct72k.png?format=png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_feb480138a26553ca43d5766.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_a48e51ed8aad185e6ab70a46.png)",
         "HCOOH",
         "$\\mathrm{CH}_3 \\mathrm{COOH}$"
       ],
@@ -76810,10 +76810,10 @@
       "questionText": "Which of the following does not involve in Friedel-Craft reaction?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcx1qn/8fbb5a0f-a7a2-4cb8-bc42-c7ddf24a9b73/7709b9f0-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcx1qo.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcx2vk/9fc83826-badd-4036-809d-798e0bccf3c7/77ea7d00-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcx2vl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcx3v9/febcb76b-8906-40b4-b71d-11dfaeed5912/78ae9050-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcx3va.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mgwcx4tb/3ebff8de-5af8-4490-b294-15d97da79c69/7969a2f0-ac2c-11f0-a5d1-95f9b422c595/file-jaoe38c1mgwcx4tc.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_5286dc34ee12d5fa24369bff.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_4fbd05a8e187671da42758ca.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_68306c95acca31ef097e95de.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_0582271b517b4d8ddf87ee8b.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Aniline does not undergoes Friedel-Craft reaction due to the Lewis basicity of nitrogen atom in aniline, which react with Lewis acid catalyst $\\left(\\mathrm{AlCl}_3\\right)$, forming complex that deactivates the benzene ring and undergoes further electrophilic substitution.",
@@ -79537,7 +79537,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "Three blocks $A, B$ and $C$ are arranged as shown in the figure such that the distance between two successive blocks is 10 m . Block $A$ is displaced towards block $B$ by 2 m and block $C$ is displaced towards block $B$ by 3 m . The distance through which the block $B$ should be moved, so that the centre of mass of the system does not change is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuw93hl/aa09a600-9546-4be9-8a9f-81617b532ff9/b9a204a0-bf2a-11f0-852e-718d88f17e28/file-jaoe38c1mhuw93hm.png?format=png)",
+      "questionText": "Three blocks $A, B$ and $C$ are arranged as shown in the figure such that the distance between two successive blocks is 10 m . Block $A$ is displaced towards block $B$ by 2 m and block $C$ is displaced towards block $B$ by 3 m . The distance through which the block $B$ should be moved, so that the centre of mass of the system does not change is\n\n![fig](/question-assets/ap-eapcet-pyq/img_483974b3bb748ae761121a5b.png)",
       "questionType": "single_correct",
       "options": [
         "1.4 m , towards block C",
@@ -79546,7 +79546,7 @@
         "1 m , towards block C"
       ],
       "correctOptionIndex": 3,
-      "explanation": "First we calculate centre of mass of system let block $A$ is at origin ( $x=0$ )\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuw92uy/2d2c0131-7fbc-4919-a89e-6a8b28be02c4/b92581a0-bf2a-11f0-852e-718d88f17e28/file-jaoe38c1mhuw92uz.png?format=png)\n\n$$ \\begin{aligned} & x_{C M}=\\frac{10(0)+25(10)+15(20)}{10+25+15} \\\\ & x_{C M}=\\frac{550}{50}=11 \\mathrm{~m} \\end{aligned} $$\n\nNow, new position of block $A$ with respect to origin is $x=2 \\mathrm{~m}$ and new position of block $C, x=20-3=17 \\mathrm{~m}$.\n\nLet new position of block $B$ with respect to origin is $Y$, so that centre of mass remains at same position\n\n$$ \\begin{aligned}Then,\\,\\, x_{\\mathrm{CM}} & =11=\\frac{10(2)+25(y)+15(17)}{50} \\\\ 550 & =20+25 y+255 \\\\ 25 y & =550-275=275 \\\\ y & =\\frac{275}{25}=11 \\mathrm{~m} \\end{aligned} $$\n\nSo, block $B$ should move $11-10=1$ metre towards block $C$.",
+      "explanation": "First we calculate centre of mass of system let block $A$ is at origin ( $x=0$ )\n\n![fig](/question-assets/ap-eapcet-pyq/img_eedb1d600b9124e5620e2682.png)\n\n$$ \\begin{aligned} & x_{C M}=\\frac{10(0)+25(10)+15(20)}{10+25+15} \\\\ & x_{C M}=\\frac{550}{50}=11 \\mathrm{~m} \\end{aligned} $$\n\nNow, new position of block $A$ with respect to origin is $x=2 \\mathrm{~m}$ and new position of block $C, x=20-3=17 \\mathrm{~m}$.\n\nLet new position of block $B$ with respect to origin is $Y$, so that centre of mass remains at same position\n\n$$ \\begin{aligned}Then,\\,\\, x_{\\mathrm{CM}} & =11=\\frac{10(2)+25(y)+15(17)}{50} \\\\ 550 & =20+25 y+255 \\\\ 25 y & =550-275=275 \\\\ y & =\\frac{275}{25}=11 \\mathrm{~m} \\end{aligned} $$\n\nSo, block $B$ should move $11-10=1$ metre towards block $C$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -79745,7 +79745,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "As shown in the figure, if the values of the electric potential at three points $A, B$ and $C$ in a uniform electric field (E) are $V_A, V_B$ and $V_C$ respectively, then\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwbvgd/bd8fe566-66ce-4a0b-9937-4c60331d8276/06da8ad0-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwbvge.png?format=png)",
+      "questionText": "As shown in the figure, if the values of the electric potential at three points $A, B$ and $C$ in a uniform electric field (E) are $V_A, V_B$ and $V_C$ respectively, then\n\n![fig](/question-assets/ap-eapcet-pyq/img_dff20fe0674dbe074dfd871b.png)",
       "questionType": "single_correct",
       "options": [
         "$V_A>V_B>V_C$",
@@ -79771,7 +79771,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "As shown in the figure, the work done to move the charge ' $Q$ ' from point $C$ to point $D$ along the semicircle CRD is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwcmjm/a7b527a4-2432-4b5c-bd46-4b86c1860c24/1bc7c020-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwcmjn.png?format=png)",
+      "questionText": "As shown in the figure, the work done to move the charge ' $Q$ ' from point $C$ to point $D$ along the semicircle CRD is\n\n![fig](/question-assets/ap-eapcet-pyq/img_53e4960247e2ec3278b28098.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{q Q}{4 \\pi \\varepsilon_0 d}$",
@@ -79780,7 +79780,7 @@
         "$\\frac{-q Q}{4 \\pi \\varepsilon_0 d}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Potential at point $C$, due to charges $+q$ and $-q$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwclrx/0991b7f1-4981-42d2-aee1-59f216625cca/1b2f9ed0-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwclry.png?format=png)\n\n$$ V_C=-\\frac{k q}{d}+\\frac{k q}{d}=0 $$\n\nand potential of point $D$\n\n$$ V_0=\\frac{-k q}{d}+\\frac{k q}{3 d}=\\frac{-2 k q}{3 d} $$\n\nSo, potential difference between $C$ and $D$\n\n$$ V_D-V_C=\\frac{-2 k q}{3 d} $$\n\nSo, work done in moving charge $Q$ from $C$ to $D$\n\n$$ \\begin{aligned} & W=Q\\left(V_D-V_C\\right) \\\\ & W=\\frac{-2 k Q q}{3 d} \\end{aligned} $$\n\n$$ \\begin{aligned}Now,\\,\\, & K=\\frac{1}{4 \\pi \\varepsilon_0} \\Rightarrow W=\\frac{-2 Q q}{3\\left(4 \\pi \\varepsilon_0\\right) d} \\\\ & W=\\frac{-Q q}{6 \\pi \\varepsilon_0 d} \\end{aligned} $$",
+      "explanation": "Potential at point $C$, due to charges $+q$ and $-q$.\n\n![fig](/question-assets/ap-eapcet-pyq/img_1a14a44e980752e543791c4e.png)\n\n$$ V_C=-\\frac{k q}{d}+\\frac{k q}{d}=0 $$\n\nand potential of point $D$\n\n$$ V_0=\\frac{-k q}{d}+\\frac{k q}{3 d}=\\frac{-2 k q}{3 d} $$\n\nSo, potential difference between $C$ and $D$\n\n$$ V_D-V_C=\\frac{-2 k q}{3 d} $$\n\nSo, work done in moving charge $Q$ from $C$ to $D$\n\n$$ \\begin{aligned} & W=Q\\left(V_D-V_C\\right) \\\\ & W=\\frac{-2 k Q q}{3 d} \\end{aligned} $$\n\n$$ \\begin{aligned}Now,\\,\\, & K=\\frac{1}{4 \\pi \\varepsilon_0} \\Rightarrow W=\\frac{-2 Q q}{3\\left(4 \\pi \\varepsilon_0\\right) d} \\\\ & W=\\frac{-Q q}{6 \\pi \\varepsilon_0 d} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -79910,7 +79910,7 @@
         "525 K"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} &\\text { Work done by Carnot engine }\\\\ &W=\\left(Q_1-Q_2\\right) \\propto\\left(T_1-T_2\\right) \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwaoqq/e347ec88-dde8-4474-b2b1-f27a9dec199c/e5dc0a20-bf2a-11f0-852e-718d88f17e28/file-jaoe38c1mhuwaoqr.png?format=png)\n\nNow for engine $A$\n\n$$ W_1=\\left(Q_1-Q_2\\right) \\propto(600-T) $$\n\nand for engine $B$\n\n$$ W_2=\\left(Q_1-Q_2\\right) \\propto(T-400) $$\n\nWhen work done by both engine is same than\n\n$$ \\begin{aligned} & 600-T=T-400 \\\\ & 2 T=1000 \\Rightarrow T=500 \\mathrm{~K} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Work done by Carnot engine }\\\\ &W=\\left(Q_1-Q_2\\right) \\propto\\left(T_1-T_2\\right) \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_c578dba2d8b8ff4d7f58b5c0.png)\n\nNow for engine $A$\n\n$$ W_1=\\left(Q_1-Q_2\\right) \\propto(600-T) $$\n\nand for engine $B$\n\n$$ W_2=\\left(Q_1-Q_2\\right) \\propto(T-400) $$\n\nWhen work done by both engine is same than\n\n$$ \\begin{aligned} & 600-T=T-400 \\\\ & 2 T=1000 \\Rightarrow T=500 \\mathrm{~K} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80239,7 +80239,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "When three NAND logic gates are connected as shown in the figure, then the logic gate equivalent to the circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwecqp/752bcd03-a165-4731-8e50-669d335cc6e3/4bd36710-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwecqq.png?format=png)",
+      "questionText": "When three NAND logic gates are connected as shown in the figure, then the logic gate equivalent to the circuit is\n\n![fig](/question-assets/ap-eapcet-pyq/img_d754f37808b36e0b4bfdf11d.png)",
       "questionType": "single_correct",
       "options": [
         "NOT",
@@ -80248,7 +80248,7 @@
         "NOR"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwec1q/305f076c-db20-483d-9d09-21a7682226a6/4b4a39e0-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwec1r.png?format=png)\n\n$$ \\begin{aligned} & \\text { } \\begin{aligned} Output, \\,\\,& Y=\\overline{\\bar{A}} \\cdot \\overline{\\bar{B}} \\\\ = & \\bar{A}+\\overline{\\bar{B}}=A+B \\\\ = & \\text { Output of OR gate } \\end{aligned} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_db24fe5c70900ea989392949.png)\n\n$$ \\begin{aligned} & \\text { } \\begin{aligned} Output, \\,\\,& Y=\\overline{\\bar{A}} \\cdot \\overline{\\bar{B}} \\\\ = & \\bar{A}+\\overline{\\bar{B}}=A+B \\\\ = & \\text { Output of OR gate } \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80508,7 +80508,7 @@
         "6"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { The complete reaction sequence is as follow } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwrenw/aa8ba59b-1560-4811-874f-2da3280f06b8/b6d453c0-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwrenx.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwrfa7/2ef450e5-962c-4439-ba49-eecf72930e59/b74edaf0-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwrfa8.png?format=png)\n\n$$ \\text { So, the number of } s p^3 \\text { hybridised carbon in product } Y \\text { is } 5 \\text {. } $$",
+      "explanation": "$$ \\text { The complete reaction sequence is as follow } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_1c9b070990b804dac8a109c6.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_372fb37414e8afa6387b1854.png)\n\n$$ \\text { So, the number of } s p^3 \\text { hybridised carbon in product } Y \\text { is } 5 \\text {. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80525,7 +80525,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "$$ \\text { Match the following } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwz94w/135338d6-0357-4813-afe1-6cf90d85a3a4/91085000-bf2d-11f0-852e-718d88f17e28/file-jaoe38c1mhuwz94x.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwza7d/69faf3e4-dab9-4470-8075-2eb2cfb51dbc/91dba590-bf2d-11f0-852e-718d88f17e28/file-jaoe38c1mhuwza7e.png?format=png)\n\nThe correct answer is",
+      "questionText": "$$ \\text { Match the following } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_5c23575134795d9010c66fac.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_12958fb2cf8d461571953358.png)\n\nThe correct answer is",
       "questionType": "single_correct",
       "options": [
         "A-IV, B-III, C-II, D-I",
@@ -80655,16 +80655,16 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "What are $X$ and $Y$ respectively in the following set of reactions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo4hb/e97d4ac0-d16d-4488-8303-3731363d3ef4/5b895b00-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo4hc.png?format=png)",
+      "questionText": "What are $X$ and $Y$ respectively in the following set of reactions?\n\n![fig](/question-assets/ap-eapcet-pyq/img_f46db7342218723f312d28c1.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo59w/6cda3e4b-4336-443e-aaa7-5c131b02a36b/5c263740-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo59x.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo5un/03760e00-2455-4d94-a37a-129e8dbb47ef/5c9832f0-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo5uo.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo6qu/45554970-248c-4f92-9037-5ff4411753e2/5d490c60-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo6qv.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo7bg/99509880-7a71-4253-a392-025a11703fe1/5dba44c0-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo7bh.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_962632134d02ee7b29b47c0e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_499b0f1a57285b6f041e0b58.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_eb0a330f1c5e2ed3872b0adf.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_2a5aec0f94c33dd218834d04.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { The complete reaction is as follows, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo37o/13aaf663-6a8a-463e-ba5c-6bab89c965d7/5a8e8040-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo37p.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwo3w8/41665ef2-7ca3-49b0-a245-d14e7111ccf8/5b156380-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwo3w9.png?format=png)",
+      "explanation": "$$ \\text { The complete reaction is as follows, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_f7b4c7a478d94974284065d9.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_812587342128f9c883fddf10.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80690,7 +80690,7 @@
         "$\\mathrm{Cold} \\mathrm{KMnO}_4 ; \\mathrm{Cl}_2 ;$ Acetophenone"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { The complete reaction is as follows, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwg0j1/a069ef34-92ba-497a-abc1-3055c4e2f541/7a0285d0-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwg0j2.png?format=png)\n\n$$ \\begin{aligned} & X=\\mathrm{KMnO}_4 / \\mathrm{H}^{+}, Y=\\mathrm{SOCl}_2 \\\\ & Z=\\text { Acetophenone } \\end{aligned} $$",
+      "explanation": "$$ \\text { The complete reaction is as follows, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_61fb51d6d39faf20dba8f28b.png)\n\n$$ \\begin{aligned} & X=\\mathrm{KMnO}_4 / \\mathrm{H}^{+}, Y=\\mathrm{SOCl}_2 \\\\ & Z=\\text { Acetophenone } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80811,7 +80811,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "$$ \\text { The synthetic detergents of the following are } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwizt3/78d2aa4f-0ab1-4d55-864d-eac87e3972c2/cce16d70-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwizt4.png?format=png)\n\nB. $\\mathrm{CH}_3\\left(\\mathrm{CH}_2\\right)_{10} \\mathrm{CH}_2 \\mathrm{OSO}_3 \\mathrm{Na}$\n\nC. $\\mathrm{CH}_3\\left(\\mathrm{CH}_2\\right)_{15} \\mathrm{~N}\\left(\\mathrm{CH}_3\\right)_3 \\mathrm{Br}$\n\nD. $\\left(\\mathrm{C}_1 \\mathrm{H}_{31} \\mathrm{COO}\\right)_3 \\mathrm{C}_3 \\mathrm{H}_5$\n\nCorrect answer is",
+      "questionText": "$$ \\text { The synthetic detergents of the following are } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_4932d5ee06acab378ef26814.png)\n\nB. $\\mathrm{CH}_3\\left(\\mathrm{CH}_2\\right)_{10} \\mathrm{CH}_2 \\mathrm{OSO}_3 \\mathrm{Na}$\n\nC. $\\mathrm{CH}_3\\left(\\mathrm{CH}_2\\right)_{15} \\mathrm{~N}\\left(\\mathrm{CH}_3\\right)_3 \\mathrm{Br}$\n\nD. $\\left(\\mathrm{C}_1 \\mathrm{H}_{31} \\mathrm{COO}\\right)_3 \\mathrm{C}_3 \\mathrm{H}_5$\n\nCorrect answer is",
       "questionType": "single_correct",
       "options": [
         "A, B, C only",
@@ -80840,10 +80840,10 @@
       "questionText": "What are $X$ and $Y$ respectively in the following reaction sequence?\n\n$$ \\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{~N}_2^{+} X^{-} \\xrightarrow{\\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{OH}} X \\xrightarrow[\\text { anhy. } \\mathrm{AlCl}_3]{\\mathrm{CO}, \\mathrm{HCl}} Y $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwspeg/98b52620-32f0-4162-a270-8629a62b8e99/daeee180-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwspeh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwspvf/b52f1f0e-e55e-4c92-84b8-8be482fba9c9/db4c1cb0-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwspvg.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwsqer/8d9f9aac-da58-45e3-bd68-622973d16fdc/dbb65030-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwsqes.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwsr3q/1c2c8806-a174-492d-bb7b-8d5fbf97c7b1/dc3f7d60-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwsr3r.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_6536d2c943765d25517e8967.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_dad064444a9451d8588d408b.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_ed9a0dff9b3499542147317e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_037a76c2ab49bbc4c470a18a.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "$$ \\text { The complete reaction sequence is as follow } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhw9rs16/a4a49024-6b64-4d7a-ad48-51d88d5f2908/607bf990-bfec-11f0-8893-b561023d40b8/file-jaoe38c1mhw9rs17.png?format=png)",
@@ -80863,7 +80863,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "$$ \\text { In the given reaction sequence conversion of } Y \\text { to } Z \\text { is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwl5sk/21c17a10-29cd-47c4-9dcb-6f8913a1a90c/091f5540-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwl5sl.png?format=png)",
+      "questionText": "$$ \\text { In the given reaction sequence conversion of } Y \\text { to } Z \\text { is } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_fad6f11a3db84e0843383e62.png)",
       "questionType": "single_correct",
       "options": [
         "Wurtz reaction",
@@ -80872,7 +80872,7 @@
         "Swarts reaction"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction mentioned is a Fitting reaction, The complete reaction is as follow,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwmimw/10798a78-a349-4ced-8bbb-d4e06486555d/2eda2580-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwmimx.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwmjhn/7e15d9bc-7828-46e3-846e-758899aac2b1/2f830fb0-bf2c-11f0-852e-718d88f17e28/file-jaoe38c1mhuwmjho.png?format=png)",
+      "explanation": "The reaction mentioned is a Fitting reaction, The complete reaction is as follow,\n\n![fig](/question-assets/ap-eapcet-pyq/img_fa698912941fdf2c983c3377.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_42b4c390379494b50a3c1794.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -81279,7 +81279,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "The correct statement regarding $X$ and $Y$ in the following set of reactions is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwhbxr/455d87ee-2622-4e48-bc1c-d822b79cb72e/9ea1d3f0-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwhbxs.png?format=png)",
+      "questionText": "The correct statement regarding $X$ and $Y$ in the following set of reactions is\n\n![fig](/question-assets/ap-eapcet-pyq/img_1d035c45c9715990560d4c90.png)",
       "questionType": "single_correct",
       "options": [
         "$X$ is HDP and $Y$ is LDP.",
@@ -81288,7 +81288,7 @@
         "$X$ is used in insulation of electricity carrying wires, $Y$ is used in manufacturing of bottles."
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { Complete reaction is, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwhaxl/ccadfb0f-6649-4cb4-8306-16d297dc5b52/9ddb2890-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwhaxm.png?format=png)\n\n$$ \\text { Free radical polymerisation } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuwhbio/c240ce64-d7d4-4102-a391-558e0fe30768/9e4fbc50-bf2b-11f0-852e-718d88f17e28/file-jaoe38c1mhuwhbit.png?format=png)\n\n$$ \\text { (Ziegler - Natta polymerisation) } $$",
+      "explanation": "$$ \\text { Complete reaction is, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_badc7fe8041e3c7bcce9c56a.png)\n\n$$ \\text { Free radical polymerisation } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_853686347afd8050a92026c7.png)\n\n$$ \\text { (Ziegler - Natta polymerisation) } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -81600,7 +81600,7 @@
         "$5(\\sqrt{2}+1)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} & x^2+y^2=5^2 \\\\ & y^2=5^2-x^2 \\Rightarrow y=\\sqrt{5^2-x^2} \\\\ & 0 \\leq x \\leq 5 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuw7mzj/e33f3d73-d913-4c74-a54f-f15ec853e675/91137af0-bf2a-11f0-852e-718d88f17e28/file-jaoe38c1mhuw7mzk.png?format=png)\n\n$$ \\begin{aligned} & \\text { Area }=\\frac{1}{2} \\text { base } \\times \\text { height } \\\\ & \\begin{aligned} & A=\\frac{1}{2} x y=\\frac{1}{2} x \\sqrt{25-x^2} \\\\ & \\frac{d A}{d x}=\\frac{1}{2}\\left(25-x^2\\right)^{-\\frac{1}{2}}\\left(25-2 x^2\\right) \\\\ &=\\frac{25-2 x^2}{2 \\sqrt{25-x^2}} \\end{aligned} \\\\ & \\Rightarrow \\quad \\frac{d A}{d x}=0 \\Rightarrow \\frac{25-2 x^2}{2 \\sqrt{25-x^2}}=0 \\end{aligned} $$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad 25-2 x^2=0 \\\\ & \\Rightarrow \\quad 25=2 x^2 \\\\ & \\Rightarrow \\quad x=\\frac{5}{\\sqrt{2}}, y=\\frac{5}{\\sqrt{2}} \\\\ & \\Rightarrow \\quad A B=\\frac{5}{\\sqrt{2}}, B C=\\frac{5}{\\sqrt{2}}, A C=5 \\\\ & \\text { Perimeter }=A B+B C+A C \\\\ & =\\frac{5}{\\sqrt{2}}+\\frac{5}{\\sqrt{2}}+5=5 \\sqrt{2}+5 \\\\ & =5(\\sqrt{2}+1) \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & x^2+y^2=5^2 \\\\ & y^2=5^2-x^2 \\Rightarrow y=\\sqrt{5^2-x^2} \\\\ & 0 \\leq x \\leq 5 \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_0f03a4513ffc7b9eb1be6e33.png)\n\n$$ \\begin{aligned} & \\text { Area }=\\frac{1}{2} \\text { base } \\times \\text { height } \\\\ & \\begin{aligned} & A=\\frac{1}{2} x y=\\frac{1}{2} x \\sqrt{25-x^2} \\\\ & \\frac{d A}{d x}=\\frac{1}{2}\\left(25-x^2\\right)^{-\\frac{1}{2}}\\left(25-2 x^2\\right) \\\\ &=\\frac{25-2 x^2}{2 \\sqrt{25-x^2}} \\end{aligned} \\\\ & \\Rightarrow \\quad \\frac{d A}{d x}=0 \\Rightarrow \\frac{25-2 x^2}{2 \\sqrt{25-x^2}}=0 \\end{aligned} $$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad 25-2 x^2=0 \\\\ & \\Rightarrow \\quad 25=2 x^2 \\\\ & \\Rightarrow \\quad x=\\frac{5}{\\sqrt{2}}, y=\\frac{5}{\\sqrt{2}} \\\\ & \\Rightarrow \\quad A B=\\frac{5}{\\sqrt{2}}, B C=\\frac{5}{\\sqrt{2}}, A C=5 \\\\ & \\text { Perimeter }=A B+B C+A C \\\\ & =\\frac{5}{\\sqrt{2}}+\\frac{5}{\\sqrt{2}}+5=5 \\sqrt{2}+5 \\\\ & =5(\\sqrt{2}+1) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -82926,7 +82926,7 @@
         "$\\left(-\\infty,-\\frac{2}{3}\\right) \\cup(3, \\infty)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} & \\text {  } \\frac{8 x^2-14 x-9}{3 x^2-7 x-6}-2>0 \\\\ & \\Rightarrow \\frac{8 x^2-14 x-9-6 x^2+14 x+12}{3 x^2-7 x-6}>0 \\\\ & \\Rightarrow \\frac{2 x^2+3}{3 x^2-9 x+2 x-6}>0 \\\\ & \\Rightarrow \\frac{2 x^2+3}{3 x(x-3)+2(x-3)}>0 \\\\ & \\Rightarrow \\frac{2 x^2+3}{(x-3)(3 x+2)}>0 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuw4oxn/c8e4b6b9-7d46-4aba-b86a-797f3acda010/3f2730b0-bf2a-11f0-852e-718d88f17e28/file-jaoe38c1mhuw4oxo.png?format=png)\n\n$$ x \\in\\left(-\\infty, \\frac{-2}{3}\\right) \\cup(3, \\infty) $$",
+      "explanation": "$$ \\begin{aligned} & \\text {  } \\frac{8 x^2-14 x-9}{3 x^2-7 x-6}-2>0 \\\\ & \\Rightarrow \\frac{8 x^2-14 x-9-6 x^2+14 x+12}{3 x^2-7 x-6}>0 \\\\ & \\Rightarrow \\frac{2 x^2+3}{3 x^2-9 x+2 x-6}>0 \\\\ & \\Rightarrow \\frac{2 x^2+3}{3 x(x-3)+2(x-3)}>0 \\\\ & \\Rightarrow \\frac{2 x^2+3}{(x-3)(3 x+2)}>0 \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_ce22daef3cadb6e5332629ec.png)\n\n$$ x \\in\\left(-\\infty, \\frac{-2}{3}\\right) \\cup(3, \\infty) $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -83264,7 +83264,7 @@
         "5"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} & \\text {Point }(-\\hat{\\mathbf{i}}+p \\hat{\\mathbf{j}}-3 \\hat{\\mathbf{k}}) \\Rightarrow \\text { Point } \\\\ & \\text { (-1, p, -3) } \\\\ & \\text { Plane r } \\cdot(2 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}})=7 \\\\ & \\Rightarrow 2 x-3 y+6 z-7=0 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mhuw5n5l/40f67572-5352-4b40-bbe0-64942f50d4b3/59967690-bf2a-11f0-852e-718d88f17e28/file-jaoe38c1mhuw5n5m.png?format=png)\n\n$$ \\begin{aligned} P Q & =\\frac{|-2-3 p-18-7|}{\\sqrt{2^2+(-3)^2+6^2}} \\\\ 6 & =\\frac{|-3 p-27|}{\\sqrt{49}} \\\\ 42 & =|-3 p-27| \\\\ \\Rightarrow & (-3 p-27)= \\pm 42 \\\\ \\Rightarrow & -3 p-27=42 \\\\ \\Rightarrow & -3 p=69 \\\\ \\Rightarrow \\quad & p=-23 \\\\ \\Rightarrow & -3 p-27=-42 \\\\ \\Rightarrow & -3 p=-15 \\\\ & p=5 \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & \\text {Point }(-\\hat{\\mathbf{i}}+p \\hat{\\mathbf{j}}-3 \\hat{\\mathbf{k}}) \\Rightarrow \\text { Point } \\\\ & \\text { (-1, p, -3) } \\\\ & \\text { Plane r } \\cdot(2 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}})=7 \\\\ & \\Rightarrow 2 x-3 y+6 z-7=0 \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_b4f84b8b11ae8da1ed05af5b.png)\n\n$$ \\begin{aligned} P Q & =\\frac{|-2-3 p-18-7|}{\\sqrt{2^2+(-3)^2+6^2}} \\\\ 6 & =\\frac{|-3 p-27|}{\\sqrt{49}} \\\\ 42 & =|-3 p-27| \\\\ \\Rightarrow & (-3 p-27)= \\pm 42 \\\\ \\Rightarrow & -3 p-27=42 \\\\ \\Rightarrow & -3 p=69 \\\\ \\Rightarrow \\quad & p=-23 \\\\ \\Rightarrow & -3 p-27=-42 \\\\ \\Rightarrow & -3 p=-15 \\\\ & p=5 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -84018,7 +84018,7 @@
         "$F \\alpha R$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\begin{aligned} &\\text { Mass of each, sphere }\\\\ &M=\\frac{4}{2} \\pi R^3 \\times \\rho \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh5201zq/f4498c5e-86ac-4423-9707-44c572f5b574/d415c270-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh5201zr.png?format=png)\n\n$$ \\begin{array}{ll} \\Rightarrow & M \\propto R^3 \\\\ \\therefore & F \\propto \\frac{M_1 M_2}{(2 R)^2} \\\\  & \\propto \\frac{R^3 \\times R^3}{R^2} \\\\ \\Rightarrow & \\propto R^4 \\end{array} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Mass of each, sphere }\\\\ &M=\\frac{4}{2} \\pi R^3 \\times \\rho \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_f862c102ebf69e6f35778393.png)\n\n$$ \\begin{array}{ll} \\Rightarrow & M \\propto R^3 \\\\ \\therefore & F \\propto \\frac{M_1 M_2}{(2 R)^2} \\\\  & \\propto \\frac{R^3 \\times R^3}{R^2} \\\\ \\Rightarrow & \\propto R^4 \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -84663,12 +84663,12 @@
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{RCN} \\xrightarrow[\\mathrm{HCl}]{\\mathrm{SnCl}_2} X \\xrightarrow{\\mathrm{H}_3 \\mathrm{O}^{+}} \\mathrm{RCHO}$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh542vk9/e1d44b5f-4ee7-494b-a362-6ffa6f9e8863/f4cda390-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh542vka.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh542whl/eb364532-4f2e-453d-9aee-8aad1c7f9fea/f584be90-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh542whm.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh542xfg/541b04af-98bc-4e1f-821b-15e9452e2120/f63ebfc0-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh542xfh.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_aeb0d4eaf72af8573a1597f9.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_c7322445a64450afb5bd384e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_2e794c40b20a8ed75ecf0316.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Etard Reaction : is a method to oxidise toluene into benzaldehyde\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh548exb/cb1a0e61-1b25-42ba-b2b4-d5e8e5e678a2/8ece61f0-b0fd-11f0-be04-3fd493472bc2/file-jaoe38c1mh548exc.png?format=png)",
+      "explanation": "Etard Reaction : is a method to oxidise toluene into benzaldehyde\n\n![fig](/question-assets/ap-eapcet-pyq/img_a2161c9cf0545917edb43eda.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -84694,7 +84694,7 @@
         "It is a vinylic alcohol"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text {  Complete reaction is as follows, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh544c8s/155d8869-6b09-4a72-b971-a41ee57b753f/1d7f93c0-b0fd-11f0-be04-3fd493472bc2/file-jaoe38c1mh544c8t.png?format=png)\n\nWhen $2^{\\circ}$ alcohol is oxidised with $\\mathrm{CrO}_{3^{\\prime}}$ Ketone is obtained\n\n$$ \\mathrm{CH}_3-\\mathrm{CH}(\\mathrm{OH})-\\mathrm{C}_2 \\mathrm{H}_5 \\xrightarrow{\\mathrm{CrO}_3} \\mathrm{CH}_3 \\mathrm{COC}_2 \\mathrm{H}_5 $$",
+      "explanation": "$$ \\text {  Complete reaction is as follows, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_ec2d7b661ef22b347f77ed67.png)\n\nWhen $2^{\\circ}$ alcohol is oxidised with $\\mathrm{CrO}_{3^{\\prime}}$ Ketone is obtained\n\n$$ \\mathrm{CH}_3-\\mathrm{CH}(\\mathrm{OH})-\\mathrm{C}_2 \\mathrm{H}_5 \\xrightarrow{\\mathrm{CrO}_3} \\mathrm{CH}_3 \\mathrm{COC}_2 \\mathrm{H}_5 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -84772,7 +84772,7 @@
         "Adenine, Cytosine"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Adenine and cytosine contains purine and pyrimidine base of DNA.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53yir1/d59ecb1a-7bb2-4613-ac12-2ad997d6ed3d/7bab81d0-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53yir2.png?format=png)",
+      "explanation": "Adenine and cytosine contains purine and pyrimidine base of DNA.\n\n![fig](/question-assets/ap-eapcet-pyq/img_8955e6e1d8ac2ffa480e3285.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -84928,7 +84928,7 @@
         "2,4"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text { The structure of bithionol. } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53zart/da9d063f-8fe7-4102-8514-f1167ce238fe/9150e390-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53zaru.png?format=png)\n\n$2=\\mathrm{OH}$ group\n\n$4=\\mathrm{Cl}$ group",
+      "explanation": "$$ \\text { The structure of bithionol. } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_6e210d44feb6b3dfa1a127cd.png)\n\n$2=\\mathrm{OH}$ group\n\n$4=\\mathrm{Cl}$ group",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -85104,13 +85104,13 @@
       "questionText": "Which of the following is the product of Fittig reaction?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh5401s3/5912adc2-33df-493e-801d-b67255a22b4d/a62dc530-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh5401s4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh5403e1/731948f2-203b-4d2e-bfdd-850240a7237c/a76c1190-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh5403e2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh54045s/0c2b8f60-3a2d-4377-b1b8-13f9bf362be7/a8048100-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh54045t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh5404un/c8770995-cf6a-497d-ac73-afcf113abcd7/a88d11f0-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh5404uo.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_a4854fca8534d65e54ef9992.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_608ce6aff2421ae6e9299bc2.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_a266df17ec80987a574dd33a.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_4cf31c19952668c70317423f.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Fittig reaction : When aryl halide react with sodium in presence of dry ether to form a biaryl compound.\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh548xgf/302528eb-2317-4c34-9cb1-d3dde8197a7c/9d1eeef0-b0fd-11f0-be04-3fd493472bc2/file-jaoe38c1mh548xgg.png?format=png)",
+      "explanation": "Fittig reaction : When aryl halide react with sodium in presence of dry ether to form a biaryl compound.\n![fig](/question-assets/ap-eapcet-pyq/img_c73e95b113a5b2a8421dd0d8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -85416,13 +85416,13 @@
       "questionText": "Novolac is formed by the polymerisation of monomer ' $x$ ' in the presence of $\\mathrm{OH}^{-}$ions. What is ' $x$ '?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53uarr/1094f768-1639-490b-a131-5e9e133f460e/0644e170-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53uars.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53ubls/bda08461-c58c-4aca-a615-cce25f7c2c98/06e9d400-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53ublt.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53ucuz/480fbdb2-d16b-4bbd-bf06-be9fbb68c98e/07e23dc0-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53ucv0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53udu9/1fbf159e-93a4-4f6e-bd2d-1b0ed9b9c367/08a3e010-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53udua.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_09580cff75a830d97d4ad588.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_23e5f52f0aac89d5e8b81b37.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_388f377f2a9c66b566f0b789.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_dc030297385737f709d7d6f7.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { The complete polymerisation is, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53u7nw/b1bc0f27-294c-4135-89b9-d5bca77e0916/03de8fd0-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53u7nx.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53u8tx/320bd55b-440d-493f-a0cc-ec338f416638/04c54650-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53u8ty.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh53u9z4/dd9defd1-f2f0-49a3-aa0e-6a7d3e8496ac/05a79000-b0fc-11f0-be04-3fd493472bc2/file-jaoe38c1mh53u9z5.png?format=png)",
+      "explanation": "$$ \\text { The complete polymerisation is, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_3f0dcd44d2f137e6807e898e.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_26cefe345c853574ea4b2979.png)\n\n![fig](/question-assets/ap-eapcet-pyq/img_0b96c1adc2b04afa8cb458a5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -85786,7 +85786,7 @@
         "$\\frac{\\pi}{6}-\\frac{1}{2 \\sqrt{3}}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text {  } y=\\sqrt{4-x^2} \\text { and } y^2=3 x $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51z7vp/27eb29dc-7ae8-489b-bf01-ddd2c7b5c382/bcd2dd50-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51z7vq.png?format=png)\n\n$$ \\begin{aligned} &\\begin{array}{ll} \\Rightarrow & 3 x=4-x^2 \\\\ \\Rightarrow & x^2+3 x-4=0 \\\\ \\Rightarrow & (x+4)(x-1)=0 \\\\ & x=1,-4 \\Rightarrow y=\\sqrt{3} \\end{array}\\\\ &\\therefore \\text { Required area, }\\\\ &\\begin{aligned} & =\\frac{1}{3} \\int_0^{\\sqrt{3}} y^2 d y+\\int_{\\sqrt{3}}^2 \\sqrt{4-y^2} d y \\\\ & =\\frac{1}{3}\\left[\\frac{y^3}{3}\\right]_0^{\\sqrt{3}}+\\left[\\frac{y}{2} \\sqrt{4-y^2}+\\frac{4}{2} \\sin ^{-1} \\frac{y}{2}\\right]_{\\sqrt{3}}^2 \\\\ & =\\frac{1}{9}(3 \\sqrt{3})+2 \\frac{\\pi}{2}-\\frac{\\sqrt{3}}{2}-2\\left(\\frac{\\pi}{3}\\right) \\\\ & =\\frac{\\sqrt{3}}{3}-\\frac{\\sqrt{3}}{2}+\\frac{\\pi}{3}=\\frac{\\pi}{3}-\\frac{1}{2 \\sqrt{3}} \\end{aligned} \\end{aligned} $$",
+      "explanation": "$$ \\text {  } y=\\sqrt{4-x^2} \\text { and } y^2=3 x $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_0c8570e5b886e5d404585da8.png)\n\n$$ \\begin{aligned} &\\begin{array}{ll} \\Rightarrow & 3 x=4-x^2 \\\\ \\Rightarrow & x^2+3 x-4=0 \\\\ \\Rightarrow & (x+4)(x-1)=0 \\\\ & x=1,-4 \\Rightarrow y=\\sqrt{3} \\end{array}\\\\ &\\therefore \\text { Required area, }\\\\ &\\begin{aligned} & =\\frac{1}{3} \\int_0^{\\sqrt{3}} y^2 d y+\\int_{\\sqrt{3}}^2 \\sqrt{4-y^2} d y \\\\ & =\\frac{1}{3}\\left[\\frac{y^3}{3}\\right]_0^{\\sqrt{3}}+\\left[\\frac{y}{2} \\sqrt{4-y^2}+\\frac{4}{2} \\sin ^{-1} \\frac{y}{2}\\right]_{\\sqrt{3}}^2 \\\\ & =\\frac{1}{9}(3 \\sqrt{3})+2 \\frac{\\pi}{2}-\\frac{\\sqrt{3}}{2}-2\\left(\\frac{\\pi}{3}\\right) \\\\ & =\\frac{\\sqrt{3}}{3}-\\frac{\\sqrt{3}}{2}+\\frac{\\pi}{3}=\\frac{\\pi}{3}-\\frac{1}{2 \\sqrt{3}} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -85864,7 +85864,7 @@
         "$\\tan ^{-1}\\left(\\frac{9}{17}\\right)$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given that length of common chord of two circles $=2 \\sqrt{17}$, with same radii one circle is\n\n$$ \\begin{aligned} \\Rightarrow \\quad & x^2+y^2+6 x+4 y-12=0 \\\\ & r=\\sqrt{3^2+2^2+12}=5 \\end{aligned} $$\n\nboth circles have same radii $=5$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51v4er/ea1e91ad-900e-4afb-8a91-525ea42801b6/4ae7f630-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51v4es.png?format=png)\n\n$$ \\begin{aligned} &\\begin{aligned} & A B=2 \\sqrt{17} \\\\ & A C=\\sqrt{17} \\end{aligned}\\\\ &\\text { In } \\triangle A O^{\\prime} C\\\\ &\\begin{aligned} O^{\\prime} C & =O^{\\prime} A^2-A C^2 \\\\ & =25-17 \\Rightarrow O^{\\prime} C=2 \\sqrt{2} \\\\ O O^{\\prime} & =4 \\sqrt{2} \\\\ \\Rightarrow \\quad \\cos \\theta & =\\frac{O^{\\prime} A^2+O A^2-O^{\\prime} O^2}{2\\left(O A^{\\prime}\\right)(O A)} \\\\ \\Rightarrow \\quad \\cos \\theta & =\\frac{25+25-32}{50} \\Rightarrow \\cos \\theta=\\frac{9}{25} \\\\ \\theta & =\\cos ^{-1}\\left(\\frac{9}{25}\\right) \\end{aligned} \\end{aligned} $$",
+      "explanation": "Given that length of common chord of two circles $=2 \\sqrt{17}$, with same radii one circle is\n\n$$ \\begin{aligned} \\Rightarrow \\quad & x^2+y^2+6 x+4 y-12=0 \\\\ & r=\\sqrt{3^2+2^2+12}=5 \\end{aligned} $$\n\nboth circles have same radii $=5$\n\n![fig](/question-assets/ap-eapcet-pyq/img_15c8187fb3af31530e317a19.png)\n\n$$ \\begin{aligned} &\\begin{aligned} & A B=2 \\sqrt{17} \\\\ & A C=\\sqrt{17} \\end{aligned}\\\\ &\\text { In } \\triangle A O^{\\prime} C\\\\ &\\begin{aligned} O^{\\prime} C & =O^{\\prime} A^2-A C^2 \\\\ & =25-17 \\Rightarrow O^{\\prime} C=2 \\sqrt{2} \\\\ O O^{\\prime} & =4 \\sqrt{2} \\\\ \\Rightarrow \\quad \\cos \\theta & =\\frac{O^{\\prime} A^2+O A^2-O^{\\prime} O^2}{2\\left(O A^{\\prime}\\right)(O A)} \\\\ \\Rightarrow \\quad \\cos \\theta & =\\frac{25+25-32}{50} \\Rightarrow \\cos \\theta=\\frac{9}{25} \\\\ \\theta & =\\cos ^{-1}\\left(\\frac{9}{25}\\right) \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -86644,7 +86644,7 @@
         "30"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { In } \\triangle A D B \\text {, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51ri3x/1128883e-37d0-41ba-8f82-a7fbc27cd6ee/e64071d0-b0f3-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51ri3y.png?format=png)\n\n$$ \\begin{aligned} &\\begin{aligned} \\Rightarrow \\quad \\tan 30^{\\circ}=\\frac{x}{10 \\sqrt{3}} & \\\\ x & =10\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\\\ \\triangle C D B, \\tan 60^{\\circ} & =\\frac{x+y}{10 \\sqrt{3}} \\\\ x+y & =30 \\end{aligned}\\\\ &\\therefore \\text { Sum of height }=10+30=40 \\end{aligned} $$",
+      "explanation": "$$ \\text { In } \\triangle A D B \\text {, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_35dc64f75e3b57af2c17502b.png)\n\n$$ \\begin{aligned} &\\begin{aligned} \\Rightarrow \\quad \\tan 30^{\\circ}=\\frac{x}{10 \\sqrt{3}} & \\\\ x & =10\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\\\ \\triangle C D B, \\tan 60^{\\circ} & =\\frac{x+y}{10 \\sqrt{3}} \\\\ x+y & =30 \\end{aligned}\\\\ &\\therefore \\text { Sum of height }=10+30=40 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -86852,7 +86852,7 @@
         "$\\frac{3}{2}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { Given parabola } y^2=4 x $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51vz6c/a017101f-118e-4495-b926-8bad65721556/62ac1940-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51vz6d.png?format=png)\n\n$$ \\begin{aligned} &S \\equiv(1,0), \\quad a=1\\\\ &\\text { Other end of focal chord } Q\\\\ &\\begin{aligned} & & \\frac{1}{S P}+\\frac{1}{S Q}=\\frac{1}{a} & \\Rightarrow \\\\ \\Rightarrow & & \\frac{1}{5}+\\frac{1}{S Q}=\\frac{4}{5} & \\Rightarrow S Q=\\frac{5}{4} \\end{aligned} \\end{aligned} $$",
+      "explanation": "$$ \\text { Given parabola } y^2=4 x $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_f211f9e956539996ac3774b7.png)\n\n$$ \\begin{aligned} &S \\equiv(1,0), \\quad a=1\\\\ &\\text { Other end of focal chord } Q\\\\ &\\begin{aligned} & & \\frac{1}{S P}+\\frac{1}{S Q}=\\frac{1}{a} & \\Rightarrow \\\\ \\Rightarrow & & \\frac{1}{5}+\\frac{1}{S Q}=\\frac{4}{5} & \\Rightarrow S Q=\\frac{5}{4} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -87112,7 +87112,7 @@
         "$\\frac{39}{26}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text {  } x \\text {-coordinate of incentre }\\\\ &=\\frac{a x_1+b y_1+c z_1}{a+b+c} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51xdi0/01b2f84e-0473-4f86-8430-52003e247334/898be180-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51xdi1.png?format=png)\n\n$$ a=\\sqrt{98} $$\n\n$$ \\begin{aligned} b & =13 \\\\ c & =5 \\\\ I_x & =\\frac{\\sqrt{98} \\times 0+13 \\times 3+5 \\times 0}{18+\\sqrt{98}} \\\\ & =\\frac{39}{18+\\sqrt{98}}=\\frac{39}{18+7 \\sqrt{2}} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text {  } x \\text {-coordinate of incentre }\\\\ &=\\frac{a x_1+b y_1+c z_1}{a+b+c} \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_439a4733a64f44caee3332c5.png)\n\n$$ a=\\sqrt{98} $$\n\n$$ \\begin{aligned} b & =13 \\\\ c & =5 \\\\ I_x & =\\frac{\\sqrt{98} \\times 0+13 \\times 3+5 \\times 0}{18+\\sqrt{98}} \\\\ & =\\frac{39}{18+\\sqrt{98}}=\\frac{39}{18+7 \\sqrt{2}} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -87320,7 +87320,7 @@
         "$6 \\sqrt{10}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text { Foot of perpendicular from origin to }\\\\ &x-2 y+3=0 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51tra1/a4df9d1e-84f8-423f-b2dd-b37fc8d27dad/24f41490-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51tra2.png?format=png)\n\n$$ \\begin{gathered} \\frac{x-0}{1}=\\frac{y-0}{-2}=\\frac{-3}{5} \\\\ x=\\frac{-3}{5}, y=\\frac{6}{5} \\\\ A \\text { on }=\\sqrt{\\left(\\frac{12}{5}\\right)^2+\\left(\\frac{6}{5}\\right)^2}=\\frac{6 \\sqrt{4+1}}{5}=\\frac{6 \\sqrt{5}}{5} \\end{gathered} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Foot of perpendicular from origin to }\\\\ &x-2 y+3=0 \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_bf3761b8b96ba8286e5edfcb.png)\n\n$$ \\begin{gathered} \\frac{x-0}{1}=\\frac{y-0}{-2}=\\frac{-3}{5} \\\\ x=\\frac{-3}{5}, y=\\frac{6}{5} \\\\ A \\text { on }=\\sqrt{\\left(\\frac{12}{5}\\right)^2+\\left(\\frac{6}{5}\\right)^2}=\\frac{6 \\sqrt{4+1}}{5}=\\frac{6 \\sqrt{5}}{5} \\end{gathered} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -87346,7 +87346,7 @@
         "$3 x+2 y=6 x y$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text {  Let } R \\text { be }(h, k), A(2,3) $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51t61m/761a38ac-0cd2-4d94-a25c-d02a0b6c73b6/148d03a0-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51t61n.png?format=png)\n\n$$ P(h, 0), Q(0, k) $$\n\nEquation of line $\\frac{x}{h}+\\frac{y}{k}=1$\n\nThis is passes through $(2,3)$\n\n$$ \\begin{aligned} \\frac{2}{h}+\\frac{3}{k} & =1 \\\\ 3 h+2 k-h k & =0 \\end{aligned} $$\n\n$\\therefore$ Required locus $3 x+2 y=x y$",
+      "explanation": "$$ \\text {  Let } R \\text { be }(h, k), A(2,3) $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_c07a7fe7da9c502131475863.png)\n\n$$ P(h, 0), Q(0, k) $$\n\nEquation of line $\\frac{x}{h}+\\frac{y}{k}=1$\n\nThis is passes through $(2,3)$\n\n$$ \\begin{aligned} \\frac{2}{h}+\\frac{3}{k} & =1 \\\\ 3 h+2 k-h k & =0 \\end{aligned} $$\n\n$\\therefore$ Required locus $3 x+2 y=x y$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -87476,7 +87476,7 @@
         "$\\cos ^{-1}\\left(\\frac{\\sqrt{3}}{2}\\right)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} & |\\mathbf{O D}|=\\sqrt{0^2+0^2+a^2}=a \\\\ & |\\mathbf{O C}|=\\sqrt{a^2+a^2+a^2}=a \\sqrt{3} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51sdkp/4af9297f-c8bb-4830-a3f7-3d6bb997ebc3/fe8efa90-b0f3-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51sdkq.png?format=png)\n\n$$ \\begin{aligned} \\Rightarrow \\quad \\cos \\alpha & =\\frac{a^2}{a \\sqrt{3} \\cdot a}=\\frac{1}{\\sqrt{3}} \\\\ \\Rightarrow \\quad \\alpha & =\\cos ^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) \\\\ |O E| & =a \\sqrt{2} \\\\ \\cos \\theta & =\\frac{2 a^2}{\\sqrt{2} \\cdot \\sqrt{3} a^2} \\Rightarrow \\theta=\\cos ^{-1} \\sqrt{\\frac{2}{3}} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & |\\mathbf{O D}|=\\sqrt{0^2+0^2+a^2}=a \\\\ & |\\mathbf{O C}|=\\sqrt{a^2+a^2+a^2}=a \\sqrt{3} \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_3ce19b616ff9b7f27146418e.png)\n\n$$ \\begin{aligned} \\Rightarrow \\quad \\cos \\alpha & =\\frac{a^2}{a \\sqrt{3} \\cdot a}=\\frac{1}{\\sqrt{3}} \\\\ \\Rightarrow \\quad \\alpha & =\\cos ^{-1}\\left(\\frac{1}{\\sqrt{3}}\\right) \\\\ |O E| & =a \\sqrt{2} \\\\ \\cos \\theta & =\\frac{2 a^2}{\\sqrt{2} \\cdot \\sqrt{3} a^2} \\Rightarrow \\theta=\\cos ^{-1} \\sqrt{\\frac{2}{3}} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -87658,7 +87658,7 @@
         "$90^{\\circ}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} & \\mathbf{A B}=5 \\hat{\\mathbf{i}}-4 \\hat{\\mathbf{j}}+15 \\hat{\\mathbf{k}} \\\\ & \\mathbf{A C}=7 \\hat{\\mathbf{i}}+20 \\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mh51y6r9/c69aef1c-da0e-4c27-afef-4d0d55734dbc/a0258e50-b0f4-11f0-a7e7-873a6257f59f/file-jaoe38c1mh51y6ra.png?format=png)\n\n$$ \\begin{aligned} \\cos \\theta & =\\frac{35-80+45}{|\\mathbf{A B}||\\mathbf{A C}|}=0 \\\\ \\theta & =90^{\\circ} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & \\mathbf{A B}=5 \\hat{\\mathbf{i}}-4 \\hat{\\mathbf{j}}+15 \\hat{\\mathbf{k}} \\\\ & \\mathbf{A C}=7 \\hat{\\mathbf{i}}+20 \\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_4acc90bf94f0ab5302d8f3e2.png)\n\n$$ \\begin{aligned} \\cos \\theta & =\\frac{35-80+45}{|\\mathbf{A B}||\\mathbf{A C}|}=0 \\\\ \\theta & =90^{\\circ} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
