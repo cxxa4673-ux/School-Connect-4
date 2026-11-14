@@ -14713,7 +14713,7 @@
         "$$\\frac{V^2 R}{\\sqrt{R^2+\\omega^2 L^2}}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "We know, power dissipated in an $$A C$$ circuit. is given by $$P=V I \\cos \\phi\\quad \\text{..... (i)}$$\n\n(where, $$V=\\mathrm{rms}$$ voltage, $$I=\\mathrm{rms}$$ current, $$\\phi=$$ phase angle between $$r$$ and $$I$$ )\n\nNow from Eq. (i) we get\n\nWe can draw the impedence triangle as shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrbvghc/6c5997d3-5d67-497b-ae1a-c5924da37c3f/7cb75300-e20f-11ee-a976-edfc63bb1fc4/file-1ltrbvghd.png?format=png)\n\nFrom impedence triangle,\n\n$$\\begin{aligned}\n\\cos \\phi & =\\frac{R}{Z} \\\\\nP & =V \\times \\frac{V}{Z} \\times \\frac{R}{Z}=\\frac{V^2 R}{Z^2}=\\frac{V^2 R}{R^2+\\omega^2 L^2}\n\\end{aligned}$$\n\n(here, $$Z=$$ impedence $$=\\sqrt{R^2+\\left(L_\\omega\\right)^2})$$",
+      "explanation": "We know, power dissipated in an $$A C$$ circuit. is given by $$P=V I \\cos \\phi\\quad \\text{..... (i)}$$\n\n(where, $$V=\\mathrm{rms}$$ voltage, $$I=\\mathrm{rms}$$ current, $$\\phi=$$ phase angle between $$r$$ and $$I$$ )\n\nNow from Eq. (i) we get\n\nWe can draw the impedence triangle as shown below.\n\n![fig](/question-assets/kcet-pyq/img_dcb4d4db0bbdf646ec26cc1a.png)\n\nFrom impedence triangle,\n\n$$\\begin{aligned}\n\\cos \\phi & =\\frac{R}{Z} \\\\\nP & =V \\times \\frac{V}{Z} \\times \\frac{R}{Z}=\\frac{V^2 R}{Z^2}=\\frac{V^2 R}{R^2+\\omega^2 L^2}\n\\end{aligned}$$\n\n(here, $$Z=$$ impedence $$=\\sqrt{R^2+\\left(L_\\omega\\right)^2})$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14730,7 +14730,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "The equivalent capacitance between A and B is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqy1xru/81a67d10-ec4a-47cc-84f5-9f6d3e31eb0b/711ec9a0-e1d9-11ee-802f-cfd413b10d76/file-1ltqy1xrv.png?format=png)",
+      "questionText": "The equivalent capacitance between A and B is\n\n![fig](/question-assets/kcet-pyq/img_05e72c43f0788f48590a277b.png)",
       "questionType": "single_correct",
       "options": [
         "50 pF",
@@ -14739,7 +14739,7 @@
         "300 pF"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The circuit diagram is given as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqy3e30/345e37db-0934-462f-b3e0-ad09ededfc61/998754c0-e1d9-11ee-802f-cfd413b10d76/file-1ltqy3e31.png?format=png)\n\n$$C_2$$ and $$C_3$$ are in series,\n\nHence, $$C_{23}=\\frac{C_2 \\times C_3}{C_2+C_3}=\\frac{100 \\times 100}{100+100}=50 \\mathrm{~pF}$$\n\n$$C_1$$ is parallel to $$C_{23}$$,\n\n$$\\therefore C_{123}=C_1+C_{23}=50+50=100 \\mathrm{~pF}$$\n\nFinally, $$C_{123}$$ is series with $$C_4$$\n\n$$\\begin{aligned}\nC_{A B} & =C_{1234}=\\frac{C_{123} \\times C_4}{C_{123}+C_4}=\\frac{100 \\times 50}{100+50}=\\frac{100 \\times 50}{150} \\\\\n& =\\frac{100}{3} \\mathrm{pF}\n\\end{aligned}$$",
+      "explanation": "The circuit diagram is given as\n\n![fig](/question-assets/kcet-pyq/img_41951c460c31da40b51cfb38.png)\n\n$$C_2$$ and $$C_3$$ are in series,\n\nHence, $$C_{23}=\\frac{C_2 \\times C_3}{C_2+C_3}=\\frac{100 \\times 100}{100+100}=50 \\mathrm{~pF}$$\n\n$$C_1$$ is parallel to $$C_{23}$$,\n\n$$\\therefore C_{123}=C_1+C_{23}=50+50=100 \\mathrm{~pF}$$\n\nFinally, $$C_{123}$$ is series with $$C_4$$\n\n$$\\begin{aligned}\nC_{A B} & =C_{1234}=\\frac{C_{123} \\times C_4}{C_{123}+C_4}=\\frac{100 \\times 50}{100+50}=\\frac{100 \\times 50}{150} \\\\\n& =\\frac{100}{3} \\mathrm{pF}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14782,7 +14782,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "The readings of ammeter and voltmeter in the following circuit are respectively\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqxvs2p/e758a528-2670-4a1b-a9a0-2bb7cb5f010f/c5dd1510-e1d8-11ee-802f-cfd413b10d76/file-1ltqxvs2q.png?format=png)",
+      "questionText": "The readings of ammeter and voltmeter in the following circuit are respectively\n\n![fig](/question-assets/kcet-pyq/img_bed756f062c466342d5357d7.png)",
       "questionType": "single_correct",
       "options": [
         "$$1.2 \\mathrm{~A}, 120 \\mathrm{~V}$$",
@@ -14860,7 +14860,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "In the given circuit, the current through 2$$\\Omega$$ resistor is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrcj821/7af028cd-e0c1-451b-9035-99cc4c2ad1d7/11a09790-e212-11ee-a284-538cb5d20611/file-1ltrcj822.png?format=png)",
+      "questionText": "In the given circuit, the current through 2$$\\Omega$$ resistor is\n\n![fig](/question-assets/kcet-pyq/img_af2af0c26ae79cc9e6c3aa83.png)",
       "questionType": "single_correct",
       "options": [
         "0.2 A",
@@ -14869,7 +14869,7 @@
         "0.1 A"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The given circuit diagram is shown as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrckz0f/6a1f3d95-d1df-4edf-a41f-95cd1e0b6718/42423cf0-e212-11ee-a284-538cb5d20611/file-1ltrckz0g.png?format=png)\n\nSince, $$V_A=V_B$$\n\nSo, network of resistance becomes short, so effective circuit becomes as shown below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrclq8n/ba33dabd-2b84-4850-b0b4-8029fde30b90/574ac270-e212-11ee-a284-538cb5d20611/file-1ltrclq8o.png?format=png)\n\nCurrent in $$2 \\Omega$$ resistor, $$I=\\frac{1.2}{1+2}=\\frac{1.2}{3}=0.4 \\mathrm{~A}$$",
+      "explanation": "The given circuit diagram is shown as\n\n![fig](/question-assets/kcet-pyq/img_97c92e6607771a9e088e83e4.png)\n\nSince, $$V_A=V_B$$\n\nSo, network of resistance becomes short, so effective circuit becomes as shown below\n\n![fig](/question-assets/kcet-pyq/img_8eb2184bdc8d2cd0e733297b.png)\n\nCurrent in $$2 \\Omega$$ resistor, $$I=\\frac{1.2}{1+2}=\\frac{1.2}{3}=0.4 \\mathrm{~A}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14912,7 +14912,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "The variation of terminal potential difference $$V$$ with current flowing through a cell is as shown. The emf and internal resistance of the cell are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrcphg2/13613398-667c-4bf3-b029-b9af68c23a76/bfc71c90-e212-11ee-a284-538cb5d20611/file-1ltrcphi1.png?format=png)",
+      "questionText": "The variation of terminal potential difference $$V$$ with current flowing through a cell is as shown. The emf and internal resistance of the cell are\n\n![fig](/question-assets/kcet-pyq/img_9137fb7c5d3a779ef4aa79bf.png)",
       "questionType": "single_correct",
       "options": [
         "$$3 \\mathrm{~V}, 3 \\Omega$$",
@@ -14964,7 +14964,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "Consider the situation given in figure. The wire $$A B$$ is slid on the fixed rails with a constant velocity. If the wire $$A B$$ is replaced by a semicircular wire, the magnitude of the induced current will\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqxpqfh/00998123-0ba7-479d-97cc-5655a76aeae0/1dbcebd0-e1d8-11ee-802f-cfd413b10d76/file-1ltqxpqfi.png?format=png)",
+      "questionText": "Consider the situation given in figure. The wire $$A B$$ is slid on the fixed rails with a constant velocity. If the wire $$A B$$ is replaced by a semicircular wire, the magnitude of the induced current will\n\n![fig](/question-assets/kcet-pyq/img_072b611624ebe480a1b44d80.png)",
       "questionType": "single_correct",
       "options": [
         "increase",
@@ -15224,7 +15224,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "The figure gives the electric potential $$V$$ as a function of distance through four regions on $$x$$-axis. Which of the following is true for the magnitude of the electric field $$E$$ in these regions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltra5kv3/0d5cf908-04ff-4049-9fba-0de3a8c841aa/c3ef4e00-e208-11ee-a482-d13c47147713/file-1ltra5kv4.png?format=png)",
+      "questionText": "The figure gives the electric potential $$V$$ as a function of distance through four regions on $$x$$-axis. Which of the following is true for the magnitude of the electric field $$E$$ in these regions?\n\n![fig](/question-assets/kcet-pyq/img_efdbd0fc5c3028f26218f662.png)",
       "questionType": "single_correct",
       "options": [
         "$$E_A>E_B>E_C>E_D$$",
@@ -15458,7 +15458,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "The magnetic fields at the centre O in the given figure is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrcx13y/0e2177cf-8cc6-4af4-8603-03735e8724f9/9196cfe0-e213-11ee-a284-538cb5d20611/file-1ltrcx13z.png?format=png)",
+      "questionText": "The magnetic fields at the centre O in the given figure is\n\n![fig](/question-assets/kcet-pyq/img_c419fe2eef0b27dbd8d5925a.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{7}{14} \\frac{\\mu_0 I}{R}$$",
@@ -15562,7 +15562,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "A cylindrical container containing water has a small hole at height of $$H=8 \\mathrm{~cm}$$ from the bottom and at a depth of $$2 \\mathrm{~cm}$$ from the top surface of the liquid. The maximum horizontal distance travelled by the water before it hits the ground $$x$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr8i5ao/aa37e2fd-1578-48a8-92f6-2358884ff3a7/4f2b6500-e202-11ee-a482-d13c47147713/file-1ltr8i5ap.png?format=png)",
+      "questionText": "A cylindrical container containing water has a small hole at height of $$H=8 \\mathrm{~cm}$$ from the bottom and at a depth of $$2 \\mathrm{~cm}$$ from the top surface of the liquid. The maximum horizontal distance travelled by the water before it hits the ground $$x$$ is\n\n![fig](/question-assets/kcet-pyq/img_1ce68610a40575298201bab3.png)",
       "questionType": "single_correct",
       "options": [
         "8 cm",
@@ -15571,7 +15571,7 @@
         "6 cm"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Situation of cylindrical container is shown in the figure\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr8j88s/5a893697-e7ac-4f95-b532-b05b77e00997/6d416bc0-e202-11ee-a482-d13c47147713/file-1ltr8j88t.png?format=png)\n\nHorizontal range $$x$$ is given by, $$x=v \\sqrt{\\frac{2 H}{g}}\\quad \\text{.... (i)}$$\n\nwhere, $$v$$ is velocity of efflux.\n\n$$\\therefore \\quad v=\\sqrt{2 g h}=\\sqrt{2 \\times 10 \\times 2 \\times 10^{-2}}=2 \\sqrt{10^{-1}} \\mathrm{~m} / \\mathrm{s}$$\n\n$$\\therefore$$ From Eq (i)\n\n$$\\begin{aligned}\nx & =2 \\sqrt{\\left(10^{-1}\\right)} \\times \\sqrt{\\frac{2 \\times 8 \\times 10^{-2}}{10}}=2 \\sqrt{10^{-1} \\times 16 \\times 10^{-3}} \\\\\n& =8 \\times 10^{-2} \\mathrm{~m}=8 \\mathrm{~cm}\n\\end{aligned}$$",
+      "explanation": "Situation of cylindrical container is shown in the figure\n\n![fig](/question-assets/kcet-pyq/img_9d753d7466c0839688f6af26.png)\n\nHorizontal range $$x$$ is given by, $$x=v \\sqrt{\\frac{2 H}{g}}\\quad \\text{.... (i)}$$\n\nwhere, $$v$$ is velocity of efflux.\n\n$$\\therefore \\quad v=\\sqrt{2 g h}=\\sqrt{2 \\times 10 \\times 2 \\times 10^{-2}}=2 \\sqrt{10^{-1}} \\mathrm{~m} / \\mathrm{s}$$\n\n$$\\therefore$$ From Eq (i)\n\n$$\\begin{aligned}\nx & =2 \\sqrt{\\left(10^{-1}\\right)} \\times \\sqrt{\\frac{2 \\times 8 \\times 10^{-2}}{10}}=2 \\sqrt{10^{-1} \\times 16 \\times 10^{-3}} \\\\\n& =8 \\times 10^{-2} \\mathrm{~m}=8 \\mathrm{~cm}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15744,16 +15744,16 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "The given graph shows the variation of velocity $$v$$ with position $$x$$ for a particle moving along a straight line\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr5iwnq/8195830b-ac65-4780-baf0-a0f19bd3a827/a8eb4760-e1f6-11ee-85c8-8bd157c46335/file-1ltr5iwnr.png?format=png)\n\nWhich of the following graph shows the variation of acceleration a with position x?",
+      "questionText": "The given graph shows the variation of velocity $$v$$ with position $$x$$ for a particle moving along a straight line\n\n![fig](/question-assets/kcet-pyq/img_9c3e7824f68623f1c3995f9b.png)\n\nWhich of the following graph shows the variation of acceleration a with position x?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr5jxwt/9400fc18-5e1e-4b1a-873a-d5865667020a/c5b211d0-e1f6-11ee-85c8-8bd157c46335/file-1ltr5jxwu.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr5kc6s/3a8c32e9-b244-4c28-8d5f-564f771cf181/d0b96740-e1f6-11ee-85c8-8bd157c46335/file-1ltr5kc6t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr5kweg/a2225f37-7221-40e4-93ac-192992d78c7a/e0569880-e1f6-11ee-85c8-8bd157c46335/file-1ltr5kweh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr5lg2t/dc5fd41e-e07c-42ba-8ba5-7b48881d66a3/ef89bd50-e1f6-11ee-85c8-8bd157c46335/file-1ltr5lg2u.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_bd3b4528a7664d940bd501e9.png)",
+        "![fig](/question-assets/kcet-pyq/img_260e021f4434ff8654f5f64f.png)",
+        "![fig](/question-assets/kcet-pyq/img_c051f5a1a98f10a342cb7c99.png)",
+        "![fig](/question-assets/kcet-pyq/img_68ddb5fbb6d7d768e9398203.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "According to velocity-position graph.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr5mgtz/55c3610d-d529-4da4-85c4-61acbd4bbe7a/0bee1c70-e1f7-11ee-85c8-8bd157c46335/file-1ltr5mgu0.png?format=png)\n\n$$v=-k x+b\\quad \\text{.... (i)}$$\n\nwhere, $$k$$ and $$b$$ are constants differentiating Eq (i) w.r.t $$t$$, we have\n\n$$\\begin{gathered}\n\\frac{d v}{d t}=-k \\frac{d x}{d t}+0 \\\\\na=-k v \\quad \\text{.... (ii)}\n\\end{gathered}$$\n\n$$\\left[\\because\\right.$$ acceleration, $$\\left.a=\\frac{d v}{d t}\\right]$$\n\nFrom Eqs. (i) and (ii),\n\n$$\\begin{aligned}\n& a=-k(-k x+b) \\\\\n& a=k^2 x-k b \\quad \\text{.... (iii)}\n\\end{aligned}$$\n\nCorrect graph of equation (iii) is represented in option (c).",
+      "explanation": "According to velocity-position graph.\n\n![fig](/question-assets/kcet-pyq/img_301fd14ab0d8b282ff3fd197.png)\n\n$$v=-k x+b\\quad \\text{.... (i)}$$\n\nwhere, $$k$$ and $$b$$ are constants differentiating Eq (i) w.r.t $$t$$, we have\n\n$$\\begin{gathered}\n\\frac{d v}{d t}=-k \\frac{d x}{d t}+0 \\\\\na=-k v \\quad \\text{.... (ii)}\n\\end{gathered}$$\n\n$$\\left[\\because\\right.$$ acceleration, $$\\left.a=\\frac{d v}{d t}\\right]$$\n\nFrom Eqs. (i) and (ii),\n\n$$\\begin{aligned}\n& a=-k(-k x+b) \\\\\n& a=k^2 x-k b \\quad \\text{.... (iii)}\n\\end{aligned}$$\n\nCorrect graph of equation (iii) is represented in option (c).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15770,7 +15770,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "A particle is moving uniformly along a straight line as shown in the figure. During the motion of the particle from $$A$$ to $$B$$, the angular momentum of the particle about $$O$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr7t4lt/4217ef2c-29fd-44f6-b0d8-7244da4c20c0/97685010-e1ff-11ee-b458-0b46f9ad1420/file-1ltr7t4lu.png?format=png)",
+      "questionText": "A particle is moving uniformly along a straight line as shown in the figure. During the motion of the particle from $$A$$ to $$B$$, the angular momentum of the particle about $$O$$\n\n![fig](/question-assets/kcet-pyq/img_37a7ef005175d103500144b3.png)",
       "questionType": "single_correct",
       "options": [
         "increase",
@@ -15874,7 +15874,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "Which one of the following nuclei has shorter mean life?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqx1s81/f23b9f1f-f22f-4456-abb7-06de8c18436b/83b42910-e1d5-11ee-802f-cfd413b10d76/file-1ltqx1s82.png?format=png)",
+      "questionText": "Which one of the following nuclei has shorter mean life?\n\n![fig](/question-assets/kcet-pyq/img_112b5d472c33b5b89e9fd480.png)",
       "questionType": "single_correct",
       "options": [
         "A",
@@ -16108,7 +16108,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "In the following circuit, what are P and Q?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqxaef9/0b1129b6-9e9c-463a-8bc7-92a00ca0546d/73538b50-e1d6-11ee-802f-cfd413b10d76/file-1ltqxaefa.png?format=png)",
+      "questionText": "In the following circuit, what are P and Q?\n\n![fig](/question-assets/kcet-pyq/img_b06de2a92b930bd1402fec75.png)",
       "questionType": "single_correct",
       "options": [
         "$$P = 0, Q=0$$",
@@ -16117,7 +16117,7 @@
         "$$P=1, Q=1$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltqxcjqv/5400d010-aea4-4804-ac35-48cd1a0c35c9/af0e6070-e1d6-11ee-802f-cfd413b10d76/file-1ltqxcjqw.png?format=png)\n\nWhen, $$P=0$$ and $$Q=1$$, then above logic circuit holds.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_80b325af4e7150bb7e46329f.png)\n\nWhen, $$P=0$$ and $$Q=1$$, then above logic circuit holds.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16134,7 +16134,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "A transparent medium shows relation between $$i$$ and $$r$$ as shown. If the speed of light in vacuum is $$c$$, the Brewster angle for the medium is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr8u55q/9c20a237-9989-40ac-8c89-ac86b45f9672/9cc5ebe0-e203-11ee-a482-d13c47147713/file-1ltr8u55r.png?format=png)",
+      "questionText": "A transparent medium shows relation between $$i$$ and $$r$$ as shown. If the speed of light in vacuum is $$c$$, the Brewster angle for the medium is\n\n![fig](/question-assets/kcet-pyq/img_6b63f96c39e1da09159a1209.png)",
       "questionType": "single_correct",
       "options": [
         "30$$^\\circ$$",
@@ -16143,7 +16143,7 @@
         "90$$^\\circ$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltr8va7r/86edd579-7840-44cd-a939-801401d50984/bc7cf870-e203-11ee-a482-d13c47147713/file-1ltr8va7s.png?format=png)\n\nFrom figure $$\\tan 30^{\\circ}=\\frac{A B}{O B}$$\n\n$$\\frac{1}{\\sqrt{3}}=\\frac{\\sin r}{\\sin i} \\Rightarrow \\frac{\\sin i}{\\sin r}=\\sqrt{3}$$\n\n$$\\Rightarrow$$ By Snell's law\n\nRefractive index,\n\n$$\\begin{aligned}\n& \\mu=\\frac{\\sin i}{\\sin r}=\\sqrt{3} \\\\\n& \\mu=\\sqrt{3}\n\\end{aligned}$$\n\nBut, by Brewster's law\n\n$$\\begin{array}{lrlrl}\n\\Rightarrow & & \\mu=\\tan i_p \\quad \\left[i_p \\rightarrow \\text { Brewster angle}\\right]\n\\\\\n\\Rightarrow & & \\sqrt{3}=\\tan i_p \\\\\n\\Rightarrow & & \\tan 60^{\\circ}=\\tan i_p \\\\\n\\Rightarrow & & i_p=60^{\\circ}\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_4dfa5dab0f740e8c38103c57.png)\n\nFrom figure $$\\tan 30^{\\circ}=\\frac{A B}{O B}$$\n\n$$\\frac{1}{\\sqrt{3}}=\\frac{\\sin r}{\\sin i} \\Rightarrow \\frac{\\sin i}{\\sin r}=\\sqrt{3}$$\n\n$$\\Rightarrow$$ By Snell's law\n\nRefractive index,\n\n$$\\begin{aligned}\n& \\mu=\\frac{\\sin i}{\\sin r}=\\sqrt{3} \\\\\n& \\mu=\\sqrt{3}\n\\end{aligned}$$\n\nBut, by Brewster's law\n\n$$\\begin{array}{lrlrl}\n\\Rightarrow & & \\mu=\\tan i_p \\quad \\left[i_p \\rightarrow \\text { Brewster angle}\\right]\n\\\\\n\\Rightarrow & & \\sqrt{3}=\\tan i_p \\\\\n\\Rightarrow & & \\tan 60^{\\circ}=\\tan i_p \\\\\n\\Rightarrow & & i_p=60^{\\circ}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16160,7 +16160,7 @@
       "examType": "KCET",
       "year": 2019,
       "shiftOrSet": "KCET 2019",
-      "questionText": "A point object is moving uniformly towards the pole of a concave mirror of focal length $$25 \\mathrm{~cm}$$ along its axis as shown below. The speed of the object is $$1 \\mathrm{~ms}^{-1}$$. At $$t=0$$, the distance of the object from the mirror is $$50 \\mathrm{~cm}$$. The average velocity of the image formed by the mirror between time $$t=0$$ and $$t=0.25 \\mathrm{~s}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltrccbwj/d923a8d5-c2a7-4a6b-a777-72a03f156ca9/51ef9040-e211-11ee-a284-538cb5d20611/file-1ltrccbwk.png?format=png)",
+      "questionText": "A point object is moving uniformly towards the pole of a concave mirror of focal length $$25 \\mathrm{~cm}$$ along its axis as shown below. The speed of the object is $$1 \\mathrm{~ms}^{-1}$$. At $$t=0$$, the distance of the object from the mirror is $$50 \\mathrm{~cm}$$. The average velocity of the image formed by the mirror between time $$t=0$$ and $$t=0.25 \\mathrm{~s}$$ is\n\n![fig](/question-assets/kcet-pyq/img_dd55b27a2a71a73a4ec11f0d.png)",
       "questionType": "single_correct",
       "options": [
         "40 cm s$$^{-1}$$",
@@ -16273,7 +16273,7 @@
         "$$\\mathrm{XeOF}_4$$ square pyramidal"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\mathrm{XeF}_4$$ tetrahedral is the incorrectly matched pair as $$\\mathrm{XeF}_4$$ is actually having square plannar structure with $$s p^3 d^2$$ hybridisation.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth2qcrh/d806b043-8a02-4f39-a67e-f7275957ba74/e6243cd0-dc6b-11ee-a566-d182626deefe/file-1lth2qcri.png?format=png)",
+      "explanation": "$$\\mathrm{XeF}_4$$ tetrahedral is the incorrectly matched pair as $$\\mathrm{XeF}_4$$ is actually having square plannar structure with $$s p^3 d^2$$ hybridisation.\n\n![fig](/question-assets/kcet-pyq/img_6c6e716211520849ec5850e5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16351,7 +16351,7 @@
         "+1"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The formal charge can be calculated as:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth8k8vo/11982d43-cd9a-4df2-87d9-efe17a9c95e4/b30fcb40-dc82-11ee-a749-2bd0ef218394/file-1lth8k8vp.png?format=png)\n\nHere, formal charge on central oxygen in ozone\n\n$$=6-\\frac{1}{2}(6)-2=+1$$",
+      "explanation": "The formal charge can be calculated as:\n\n![fig](/question-assets/kcet-pyq/img_6374dcf3d560718ce49cacd5.png)\n\nHere, formal charge on central oxygen in ozone\n\n$$=6-\\frac{1}{2}(6)-2=+1$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16403,7 +16403,7 @@
         "3"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The number of stereoisomers exhibited by $$\\left[\\mathrm{Co}(\\mathrm{en})_2 \\mathrm{Cl}_2\\right]$$ is three.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth3x7iw/437c22c7-fd1a-4212-8f1f-915e28c00867/8de35d80-dc70-11ee-a566-d182626deefe/file-1lth3x7ix.png?format=png)",
+      "explanation": "The number of stereoisomers exhibited by $$\\left[\\mathrm{Co}(\\mathrm{en})_2 \\mathrm{Cl}_2\\right]$$ is three.\n\n![fig](/question-assets/kcet-pyq/img_f94e544d77105917a7e381f4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16689,7 +16689,7 @@
         "$$\\mathrm{BF}_3$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9gm80/6538e3d6-2cc8-40c0-b54a-5aa2b88160cf/3742d800-dc86-11ee-a749-2bd0ef218394/file-1lth9gm81.png?format=png)\n\nSo, the toxic gas is diborane.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_4ff042e2a456847bf7c3e041.png)\n\nSo, the toxic gas is diborane.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16793,7 +16793,7 @@
         "dehydration, addition of $$\\mathrm{HBr}$$ in presence of peroxide, heating with alc. $$\\mathrm{KOH}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The conversion of propan-2-ol and propan-1-ol shall take place as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth5sbvs/611d1643-4d29-4024-8c89-701d9da0af87/d877c190-dc77-11ee-ae06-d5d53a247af4/file-1lth5sbvt.png?format=png)",
+      "explanation": "The conversion of propan-2-ol and propan-1-ol shall take place as\n\n![fig](/question-assets/kcet-pyq/img_6c29b79ffd3b3376c707e994.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16810,16 +16810,16 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "The product 'P' is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth5xeo0/8e9faa06-d11a-4d5d-b6ad-e9201032ada5/65a9d800-dc78-11ee-ae06-d5d53a247af4/file-1lth5xeo1.png?format=png)",
+      "questionText": "The product 'P' is\n\n![fig](/question-assets/kcet-pyq/img_4b9954235ccf747a25ba594b.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth5y5nz/297c2c68-8929-443d-bfde-d52951e9b66b/7a850bf0-dc78-11ee-ae06-d5d53a247af4/file-1lth5y5o0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth5ysu7/fbe82ea3-fe95-40a8-ad5d-2a72729a6238/8c6b90f0-dc78-11ee-ae06-d5d53a247af4/file-1lth5ysu8.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth5zhoo/bb01c573-0225-431b-b1ff-c37c4e192177/9f9d0c80-dc78-11ee-ae06-d5d53a247af4/file-1lth5zhop.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth604qy/5cd11e7c-2218-4983-b604-ea03f1661832/b16de6a0-dc78-11ee-ae06-d5d53a247af4/file-1lth604qz.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_795013f86eef710d8925d048.png)",
+        "![fig](/question-assets/kcet-pyq/img_faab902e3f30cf273ed82e58.png)",
+        "![fig](/question-assets/kcet-pyq/img_c65b532735b033efbc6732b5.png)",
+        "![fig](/question-assets/kcet-pyq/img_49f2a4897e97e61fd5d25f7e.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth60vwl/d7fe8b32-9e8b-43db-9516-515bd4ec18b5/c6683b50-dc78-11ee-ae06-d5d53a247af4/file-1lth60vwm.png?format=png)\n\nHere, aldol condensation reaction is taking place.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_337485496296553c7801b7f1.png)\n\nHere, aldol condensation reaction is taking place.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16845,7 +16845,7 @@
         "acetaldehyde"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Any carbonyl compound having $$\\alpha$$-hydrogen will undergo aldol condensation.\n\nIn\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth663by/70599cfd-a6a2-4004-a8fb-184a17b24419/573097e0-dc79-11ee-ae06-d5d53a247af4/file-1lth663bz.png?format=png)\n\nthere is no $$\\alpha$$-hydrogen on trichloro acetaldehyde and hence, it will not show aldol condensation reaction.",
+      "explanation": "Any carbonyl compound having $$\\alpha$$-hydrogen will undergo aldol condensation.\n\nIn\n\n![fig](/question-assets/kcet-pyq/img_2f9624a4321d93f4dbcd6268.png)\n\nthere is no $$\\alpha$$-hydrogen on trichloro acetaldehyde and hence, it will not show aldol condensation reaction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16975,7 +16975,7 @@
         "salt"
       ],
       "correctOptionIndex": 0,
-      "explanation": "BHA-Butylated hydroxy anisole acts as a food additive, which works as antioxidant. While saccharin is a sugar substitute and sugar syrup and salt can be used a normal preservatives.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth7qdxv/d0b5ddd0-0378-49da-a4d3-5fd6258c13d7/74b26630-dc7f-11ee-a749-2bd0ef218394/file-1lth7qdxw.png?format=png)",
+      "explanation": "BHA-Butylated hydroxy anisole acts as a food additive, which works as antioxidant. While saccharin is a sugar substitute and sugar syrup and salt can be used a normal preservatives.\n\n![fig](/question-assets/kcet-pyq/img_5219b4ee2529dc90d8ab42a9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17018,16 +17018,16 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "The final product for the reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth67t23/cf1b9660-3e19-4c96-a165-f8c0ea5c3760/86df2ab0-dc79-11ee-ae06-d5d53a247af4/file-1lth67t24.png?format=png)",
+      "questionText": "The final product for the reaction is\n\n![fig](/question-assets/kcet-pyq/img_c8c4ee1042cfefaee5961b49.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth68kg1/6fd41053-9833-4b4d-9efd-1d59400478ee/9c071f10-dc79-11ee-ae06-d5d53a247af4/file-1lth68kg2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth6944x/45727d75-7569-42ad-8cf7-ab99d3259126/ab3d2a10-dc79-11ee-ae06-d5d53a247af4/file-1lth6944y.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth69rg1/509775e0-6de3-4813-9523-c136db44a397/bd3e8a10-dc79-11ee-ae06-d5d53a247af4/file-1lth69rg2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth6aetl/fce0fee1-052a-4b56-9cde-77e0641b5311/cf4d5790-dc79-11ee-ae06-d5d53a247af4/file-1lth6aetm.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_dc4c6c563e447d62fa3a939e.png)",
+        "![fig](/question-assets/kcet-pyq/img_3e3fd47c129d5c4c299c10e3.png)",
+        "![fig](/question-assets/kcet-pyq/img_8544b76c192bb9813c014d2b.png)",
+        "![fig](/question-assets/kcet-pyq/img_f3bcbaecd017a1a75a3a9e8c.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth6c95t/2764178d-1e89-4240-ab83-fed8b40ec6da/028c3d10-dc7a-11ee-ae06-d5d53a247af4/file-1lth6c95u.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_b69cd21c91095962be7661e9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17105,7 +17105,7 @@
         "$$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{Cl}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The order of reactivity of halides for $$S_N 1$$ reaction is $$3^{\\circ}>2^{\\circ}>1^{\\circ}$$ as the stability of carbocation formed in $$\\mathrm{S}_{\\mathrm{N}} 1$$ will be highest for $$3^{\\circ}$$ and lowest for $$1^{\\circ}$$. Here, $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Cl}$$ will show highest reactivity for $$\\mathrm{S}_{\\mathrm{N}} 1$$ mechanism as the carbocation left after removel of $$\\mathrm{Cl}^{-}$$ is resonance stablised.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth4y9v3/21c05f88-e150-4666-b9be-a3ad2b8f432e/94a20ff0-dc74-11ee-ae06-d5d53a247af4/file-1lth4y9x6.png?format=png)\n\nSo, $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Cl}$$ will show highest reactivity towards $$S_N 1$$ reaction.",
+      "explanation": "The order of reactivity of halides for $$S_N 1$$ reaction is $$3^{\\circ}>2^{\\circ}>1^{\\circ}$$ as the stability of carbocation formed in $$\\mathrm{S}_{\\mathrm{N}} 1$$ will be highest for $$3^{\\circ}$$ and lowest for $$1^{\\circ}$$. Here, $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Cl}$$ will show highest reactivity for $$\\mathrm{S}_{\\mathrm{N}} 1$$ mechanism as the carbocation left after removel of $$\\mathrm{Cl}^{-}$$ is resonance stablised.\n\n![fig](/question-assets/kcet-pyq/img_abcca847d43f68799fca31c5.png)\n\nSo, $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Cl}$$ will show highest reactivity towards $$S_N 1$$ reaction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17122,16 +17122,16 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "Identify 'X' in the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9r155/c86909ee-00cf-4d4f-8d31-53d142c4656e/58e0fea0-dc87-11ee-a749-2bd0ef218394/file-1lth9r156.png?format=png)",
+      "questionText": "Identify 'X' in the following reaction.\n\n![fig](/question-assets/kcet-pyq/img_9e8c1bcc2fe26cc97569a93b.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9rws3/21e6c3c3-ae9f-4f53-9b5c-ac0635dcaa8b/71514030-dc87-11ee-a749-2bd0ef218394/file-1lth9rws4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9sd4y/ea16275f-a1bb-44b6-883c-92787b4b5e9d/7df41d30-dc87-11ee-a749-2bd0ef218394/file-1lth9sd4z.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9syxo/e4c0ce48-9873-43bd-a201-8eee66cec7cf/8eca91c0-dc87-11ee-a749-2bd0ef218394/file-1lth9syxp.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9tmg3/b24b2da2-336b-457d-ad02-2c1183ee993c/a0f41330-dc87-11ee-a749-2bd0ef218394/file-1lth9tmg4.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_da0f02b4d013f6f3a1f45cba.png)",
+        "![fig](/question-assets/kcet-pyq/img_80e83e9a6d45184000215130.png)",
+        "![fig](/question-assets/kcet-pyq/img_00f2699e67b73c8369b337c9.png)",
+        "![fig](/question-assets/kcet-pyq/img_3025f8c36eb580c6c3947292.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth9u5y9/6422ddb8-18b0-4eef-ad03-1d54fc277a71/b0055820-dc87-11ee-a749-2bd0ef218394/file-1lth9u5ya.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_71daef47f60382cf62ab04be.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17148,7 +17148,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "In the reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth51jd1/e9f79398-cc8f-4874-a5cf-d7651d11815d/ef65d750-dc74-11ee-ae06-d5d53a247af4/file-1lth51jd2.png?format=png)\n\nThe number of possible isomers for the organic compound X is",
+      "questionText": "In the reaction,\n\n![fig](/question-assets/kcet-pyq/img_e1e918039760f79aff73b11f.png)\n\nThe number of possible isomers for the organic compound X is",
       "questionType": "single_correct",
       "options": [
         "4",
@@ -17157,7 +17157,7 @@
         "2"
       ],
       "correctOptionIndex": 3,
-      "explanation": "In the given reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth539c9/2cd584b2-a2d3-40ed-9666-6f2efc5b4b3a/1f464f90-dc75-11ee-ae06-d5d53a247af4/file-1lth539ca.png?format=png)\n\nSo, for X,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth547g3/69e5b866-6617-4181-a0f5-f1594620dc25/399f0030-dc75-11ee-ae06-d5d53a247af4/file-1lth547g4.png?format=png)\n\nwe can have another isomer as\n\n$$\\mathrm{H}_3 \\mathrm{C}-\\mathrm{CH}_2-\\mathrm{CH}_2-\\mathrm{CH}_3 \\text {. }$$\n\nSo, total two isomers are possible.",
+      "explanation": "In the given reaction,\n\n![fig](/question-assets/kcet-pyq/img_b61ebf639686c0063b241cea.png)\n\nSo, for X,\n\n![fig](/question-assets/kcet-pyq/img_fa5e4854a23aae0b4b241da7.png)\n\nwe can have another isomer as\n\n$$\\mathrm{H}_3 \\mathrm{C}-\\mathrm{CH}_2-\\mathrm{CH}_2-\\mathrm{CH}_3 \\text {. }$$\n\nSo, total two isomers are possible.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17235,7 +17235,7 @@
         "Propene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Glycine undergo condensation\npolymerisations while styrene, isoprene and propene undergo addition polymerisation.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth7m5dz/37287fdd-1046-43b3-991e-0df8534d385d/fedab480-dc7e-11ee-a749-2bd0ef218394/file-1lth7m5e0.png?format=png)",
+      "explanation": "Glycine undergo condensation\npolymerisations while styrene, isoprene and propene undergo addition polymerisation.\n\n![fig](/question-assets/kcet-pyq/img_280ebdbc5583fcc230374660.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17469,7 +17469,7 @@
         "$$0.01 \\mathrm{~M} \\mathrm{~BaCl}_2$$ and $$0.001 \\mathrm{~M} \\mathrm{~CaCl}_2$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "To solutions are isotonic, if their osmotic pressure are same.\n\nHere, $$0.01 \\mathrm{~M} \\mathrm{~BaCl}_2$$ and $$0.015 \\mathrm{~M} \\mathrm{~NaCl}$$ will have same value of osmotic pressure.\n\nWe know, $$\\pi=C R T$$\n\nHere, $$R$$ and $$T$$ are constant and their value is same for both the solutions.\n\n$$\\pi=C_{\\text {effective }} R T$$\n\nIf $$C_{\\text {effective}}$$ of two solutions are equal then their osmotic pressures will also be equal.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lthc4fjk/87c70c62-c56b-4733-90a6-c4e7fb24dd07/9fc78b00-dc90-11ee-baa9-1f5ead114cac/file-1lthc4fjl.png?format=png)\n\nSo, option (a) has equal value of $$C_{\\text {effective}}$$ and hence, this pair will be isotonic.",
+      "explanation": "To solutions are isotonic, if their osmotic pressure are same.\n\nHere, $$0.01 \\mathrm{~M} \\mathrm{~BaCl}_2$$ and $$0.015 \\mathrm{~M} \\mathrm{~NaCl}$$ will have same value of osmotic pressure.\n\nWe know, $$\\pi=C R T$$\n\nHere, $$R$$ and $$T$$ are constant and their value is same for both the solutions.\n\n$$\\pi=C_{\\text {effective }} R T$$\n\nIf $$C_{\\text {effective}}$$ of two solutions are equal then their osmotic pressures will also be equal.\n\n![fig](/question-assets/kcet-pyq/img_b18aebf219fe83bdd44ca707.png)\n\nSo, option (a) has equal value of $$C_{\\text {effective}}$$ and hence, this pair will be isotonic.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17495,7 +17495,7 @@
         "26"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Here, $$2.5 \\mathrm{~g} X$$ in $$100 \\mathrm{~g}$$ water is increasing boiling point by $$0.3^{\\circ} \\mathrm{C}$$ and $$X$$ is getting dimerise to the extent of $$80 \\%$$.\n\nMolar mass of $$X=$$ ?.\n\n$$K_b=0.52$$\n\nHere, \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lthcci25/65477612-291f-4d70-8912-e8fdef59be3a/803241d0-dc91-11ee-baa9-1f5ead114cac/file-1lthcci26.png?format=png)\n\n$$i=\\frac{1-\\alpha+\\frac{\\alpha}{2}}{1}=1-0.8+\\frac{0.8}{2}$$ (Due to 80% dimerisation)\n\n$$\\begin{aligned}\n& i=0.6 \\\\\n\\text { Now, } & M=K_b\\left(\\frac{w_B \\times 1000}{w_A \\times \\Delta T_b}\\right) \\times i \\\\\n& =0.52\\left(\\frac{2.5 \\times 1000}{100 \\times 0.3}\\right)=\\frac{52}{100} \\times \\frac{25}{3} \\times 10 \\times 0.6 \\\\\n& =26\n\\end{aligned}$$",
+      "explanation": "Here, $$2.5 \\mathrm{~g} X$$ in $$100 \\mathrm{~g}$$ water is increasing boiling point by $$0.3^{\\circ} \\mathrm{C}$$ and $$X$$ is getting dimerise to the extent of $$80 \\%$$.\n\nMolar mass of $$X=$$ ?.\n\n$$K_b=0.52$$\n\nHere, \n![fig](/question-assets/kcet-pyq/img_560b3409f9ae41c57c258e9e.png)\n\n$$i=\\frac{1-\\alpha+\\frac{\\alpha}{2}}{1}=1-0.8+\\frac{0.8}{2}$$ (Due to 80% dimerisation)\n\n$$\\begin{aligned}\n& i=0.6 \\\\\n\\text { Now, } & M=K_b\\left(\\frac{w_B \\times 1000}{w_A \\times \\Delta T_b}\\right) \\times i \\\\\n& =0.52\\left(\\frac{2.5 \\times 1000}{100 \\times 0.3}\\right)=\\frac{52}{100} \\times \\frac{25}{3} \\times 10 \\times 0.6 \\\\\n& =26\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17651,7 +17651,7 @@
         "45.4 L"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth7xurm/ca291c2a-5f17-4968-82d3-9c392fecebf1/445bde20-dc80-11ee-a749-2bd0ef218394/file-1lth7xurn.png?format=png)\n\n$$71 \\mathrm{~g} \\mathrm{Cl}_2$$ requires $$2 \\mathrm{~g} \\mathrm{H}_2$$, than $$7.4 \\mathrm{~g} \\mathrm{Cl}_2$$ will require, how much gram $$\\mathrm{H}_2$$.\n\n$$\\therefore \\mathrm{H}_2 \\text { required }=\\frac{2 \\times 7.4}{71}=0.208 \\mathrm{~gm}$$\n\n$$\\therefore \\mathrm{Cl}_2$$ is limiting reagent $$\\left[\\because \\mathrm{H}_2\\right.$$ is in excess $$]$$\n\n$$\\therefore$$ Amount of $$\\mathrm{HCl}$$ formed will depend on $$\\mathrm{Cl}_2$$ gas\n\n$$\\begin{array}{ll}\n71 \\mathrm{~gm} \\mathrm{~Cl}_2 & 44.8 \\mathrm{~L} \\mathrm{~HCl} \\\\\n7.4 \\mathrm{~gm} \\mathrm{~Cl}_2 & x \\mathrm{~L} \\mathrm{~HCl}\n\\end{array}$$\n\n$$\\therefore \\quad x=\\frac{7.4 \\times 44.8}{71}$$\n\n$$x=4.67 \\mathrm{~L}$$ of $$\\mathrm{HCl}$$ gas is formed.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_5d6baa51fb43e391dbe3ac37.png)\n\n$$71 \\mathrm{~g} \\mathrm{Cl}_2$$ requires $$2 \\mathrm{~g} \\mathrm{H}_2$$, than $$7.4 \\mathrm{~g} \\mathrm{Cl}_2$$ will require, how much gram $$\\mathrm{H}_2$$.\n\n$$\\therefore \\mathrm{H}_2 \\text { required }=\\frac{2 \\times 7.4}{71}=0.208 \\mathrm{~gm}$$\n\n$$\\therefore \\mathrm{Cl}_2$$ is limiting reagent $$\\left[\\because \\mathrm{H}_2\\right.$$ is in excess $$]$$\n\n$$\\therefore$$ Amount of $$\\mathrm{HCl}$$ formed will depend on $$\\mathrm{Cl}_2$$ gas\n\n$$\\begin{array}{ll}\n71 \\mathrm{~gm} \\mathrm{~Cl}_2 & 44.8 \\mathrm{~L} \\mathrm{~HCl} \\\\\n7.4 \\mathrm{~gm} \\mathrm{~Cl}_2 & x \\mathrm{~L} \\mathrm{~HCl}\n\\end{array}$$\n\n$$\\therefore \\quad x=\\frac{7.4 \\times 44.8}{71}$$\n\n$$x=4.67 \\mathrm{~L}$$ of $$\\mathrm{HCl}$$ gas is formed.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17876,7 +17876,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "The feasible region of an LPP is shown in the figure. If $$z=11 x+7 y$$, then the maximum value of $$Z$$ occurs at\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltilugub/976ab77c-1fb0-48e7-94de-969be092e9a8/6ea1f840-dd43-11ee-a15a-af8e132f1b6d/file-1ltiluguc.png?format=png)",
+      "questionText": "The feasible region of an LPP is shown in the figure. If $$z=11 x+7 y$$, then the maximum value of $$Z$$ occurs at\n\n![fig](/question-assets/kcet-pyq/img_4da202ca2a397d547a8abce6.png)",
       "questionType": "single_correct",
       "options": [
         "(0, 5)",
@@ -18535,7 +18535,7 @@
         "$$\\sqrt{14}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "We know that, the sum of three vectors of triangle is zero.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltij4zs9/7027c6fc-5aa3-4577-9d16-172bae6390dd/d7f838a0-dd38-11ee-8d62-b5d946d24cb7/file-1ltij4zsa.png?format=png)\n\n$$\\begin{array}{ll}\n\\therefore & \\mathbf{A B}+\\mathbf{B C}+\\mathbf{C A}=0 \\\\\n\\Rightarrow & \\mathbf{B C}=\\mathbf{A C}-\\mathbf{A B}\n\\end{array}$$\n\n$$\\Rightarrow \\mathbf{B M}=\\frac{\\mathbf{A C}-\\mathbf{A B}}{2}(\\text { since, } M \\text { is a mid-point of } B C)$$\n\nAnd also,\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad \\mathbf{A B}+\\frac{\\mathbf{A C}-\\mathbf{A B}}{2}=\\mathbf{A M} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\frac{\\mathbf{A B}+\\mathbf{A C}}{2} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\frac{(\\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}})+(\\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}+5 \\hat{\\mathbf{k}})}{2} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\frac{2 \\hat{\\mathbf{i}}+4 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}}{2} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\\\\n& \\therefore|\\mathbf{A M}|=\\sqrt{(1)^2+(2)^2+(3)^2} \\\\\n& =\\sqrt{1+4+9}=\\sqrt{14} \\\\\n\\end{aligned}$$",
+      "explanation": "We know that, the sum of three vectors of triangle is zero.\n\n![fig](/question-assets/kcet-pyq/img_bc2c225e5d027dd96a646042.png)\n\n$$\\begin{array}{ll}\n\\therefore & \\mathbf{A B}+\\mathbf{B C}+\\mathbf{C A}=0 \\\\\n\\Rightarrow & \\mathbf{B C}=\\mathbf{A C}-\\mathbf{A B}\n\\end{array}$$\n\n$$\\Rightarrow \\mathbf{B M}=\\frac{\\mathbf{A C}-\\mathbf{A B}}{2}(\\text { since, } M \\text { is a mid-point of } B C)$$\n\nAnd also,\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad \\mathbf{A B}+\\frac{\\mathbf{A C}-\\mathbf{A B}}{2}=\\mathbf{A M} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\frac{\\mathbf{A B}+\\mathbf{A C}}{2} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\frac{(\\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}})+(\\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}+5 \\hat{\\mathbf{k}})}{2} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\frac{2 \\hat{\\mathbf{i}}+4 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}}{2} \\\\\n& \\Rightarrow \\quad \\mathbf{A M}=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\\\\n& \\therefore|\\mathbf{A M}|=\\sqrt{(1)^2+(2)^2+(3)^2} \\\\\n& =\\sqrt{1+4+9}=\\sqrt{14} \\\\\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18717,7 +18717,7 @@
         "$$\\frac{8}{3}$$ sq. units"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given equation of curve,\n\n$$y^2=8 x \\text { and line } y=2 x$$\n\nNow, intersecting points of given curve and line.\n\n$$\\begin{array}{rlrl} \n& & (2 x)^2 & =8 x \\\\\n\\Rightarrow & 4 x^2 & =8 x \\\\\n\\Rightarrow & & x & =0,2\n\\end{array}$$\n\nPutting values of $$x$$ in $$y=2 x$$ then, we get $$y=0,4$$\n\n$$\\therefore$$ Required area of bounded region.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lti53vi1/f4ad3d4f-50d7-4a06-9a05-c643752bc1ba/f90ae290-dd01-11ee-95ba-d7e0228c763d/file-1lti53vi2.png?format=png)\n\n$$\\begin{aligned}\n& =\\int_0^2(\\sqrt{8 x}-2 x) d x \\\\\n& =\\int_0^2\\left(2 \\sqrt{2} \\cdot x^{1 / 2}-2 x\\right) d x \\\\\n& =2 \\int_0^2\\left(\\sqrt{2} \\cdot x^{1 / 2}-x\\right) d x \\\\\n& =2\\left[\\sqrt{2} \\int_0^2 x^{1 / 2} d x-\\int_0^2 x d x\\right]\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& =2\\left[\\sqrt{2}\\left(\\frac{x^{3 / 2}}{3 / 2}\\right)_0^2-\\left(\\frac{x^2}{2}\\right)_0^2\\right] \\\\\n& =2\\left[\\sqrt{2} \\cdot \\frac{2}{3}(2)^{3 / 2}-2\\right] \\\\\n& =2\\left[\\frac{8}{3}-2\\right]=2\\left(\\frac{2}{3}\\right)=\\frac{4}{3} \\text { sq. units }\n\\end{aligned}$$",
+      "explanation": "Given equation of curve,\n\n$$y^2=8 x \\text { and line } y=2 x$$\n\nNow, intersecting points of given curve and line.\n\n$$\\begin{array}{rlrl} \n& & (2 x)^2 & =8 x \\\\\n\\Rightarrow & 4 x^2 & =8 x \\\\\n\\Rightarrow & & x & =0,2\n\\end{array}$$\n\nPutting values of $$x$$ in $$y=2 x$$ then, we get $$y=0,4$$\n\n$$\\therefore$$ Required area of bounded region.\n\n![fig](/question-assets/kcet-pyq/img_d4cfea19caac5b30ac3ffe27.png)\n\n$$\\begin{aligned}\n& =\\int_0^2(\\sqrt{8 x}-2 x) d x \\\\\n& =\\int_0^2\\left(2 \\sqrt{2} \\cdot x^{1 / 2}-2 x\\right) d x \\\\\n& =2 \\int_0^2\\left(\\sqrt{2} \\cdot x^{1 / 2}-x\\right) d x \\\\\n& =2\\left[\\sqrt{2} \\int_0^2 x^{1 / 2} d x-\\int_0^2 x d x\\right]\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& =2\\left[\\sqrt{2}\\left(\\frac{x^{3 / 2}}{3 / 2}\\right)_0^2-\\left(\\frac{x^2}{2}\\right)_0^2\\right] \\\\\n& =2\\left[\\sqrt{2} \\cdot \\frac{2}{3}(2)^{3 / 2}-2\\right] \\\\\n& =2\\left[\\frac{8}{3}-2\\right]=2\\left(\\frac{2}{3}\\right)=\\frac{4}{3} \\text { sq. units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18743,7 +18743,7 @@
         "5"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given, equation of line $$y=2 x+1\\quad \\text{.... (i)}$$\n\nEq. (i) passing through the points $$\\left(\\frac{-1}{2}, 0\\right)$$ and $$(0,1)$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltiicjf7/760db581-5ef0-4174-a89b-d75217ffee5d/c0ac5a30-dd35-11ee-880a-9d54e5548f1f/file-1ltiicjf8.png?format=png)\n\n$$\\therefore$$ Required area of shaded region\n\n$$\\begin{aligned}\n& =\\int_{-1}^{-1 / 2}-(2 x+1) d x+\\text { Area of } \\triangle A B C= \\\\\n& =-\\left[2\\left(\\frac{x^2}{2}\\right)+x\\right]_{-1}^{-1 / 2}+\\frac{1}{2} \\times A B \\times B C \\\\\n& =-\\left[x^2+x\\right]_{-1}^{-1 / 2}+\\frac{1}{2} \\times \\frac{3}{2} \\times 3 \\\\\n& =-\\left[\\left(-\\frac{1}{2}\\right)^2+\\left(-\\frac{1}{2}\\right)-(-1)^2-(-1)\\right]+\\frac{9}{4} \\\\\n& =-\\left[\\frac{1}{4}-\\frac{1}{2}\\right]+\\frac{9}{4} \\\\\n& =\\frac{1}{4}+\\frac{9}{4}=\\frac{10}{4}=\\frac{5}{2} \\text { sq units }\n\\end{aligned}$$",
+      "explanation": "Given, equation of line $$y=2 x+1\\quad \\text{.... (i)}$$\n\nEq. (i) passing through the points $$\\left(\\frac{-1}{2}, 0\\right)$$ and $$(0,1)$$.\n\n![fig](/question-assets/kcet-pyq/img_393f4ef343018a007b2e0e7b.png)\n\n$$\\therefore$$ Required area of shaded region\n\n$$\\begin{aligned}\n& =\\int_{-1}^{-1 / 2}-(2 x+1) d x+\\text { Area of } \\triangle A B C= \\\\\n& =-\\left[2\\left(\\frac{x^2}{2}\\right)+x\\right]_{-1}^{-1 / 2}+\\frac{1}{2} \\times A B \\times B C \\\\\n& =-\\left[x^2+x\\right]_{-1}^{-1 / 2}+\\frac{1}{2} \\times \\frac{3}{2} \\times 3 \\\\\n& =-\\left[\\left(-\\frac{1}{2}\\right)^2+\\left(-\\frac{1}{2}\\right)-(-1)^2-(-1)\\right]+\\frac{9}{4} \\\\\n& =-\\left[\\frac{1}{4}-\\frac{1}{2}\\right]+\\frac{9}{4} \\\\\n& =\\frac{1}{4}+\\frac{9}{4}=\\frac{10}{4}=\\frac{5}{2} \\text { sq units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19358,7 +19358,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "In the given circuit the peak voltage across $$C, L$$ and $$R$$ are $$30 \\mathrm{~V}, 110 \\mathrm{~V}$$ and $$60 \\mathrm{~V}$$, respectively. The rms value of the applied voltage is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgs85rd/ac7134a4-a166-403f-98d7-b9dce560296a/d0e03190-dc42-11ee-bf75-854fa57f0d50/file-1ltgs85re.png?format=png)",
+      "questionText": "In the given circuit the peak voltage across $$C, L$$ and $$R$$ are $$30 \\mathrm{~V}, 110 \\mathrm{~V}$$ and $$60 \\mathrm{~V}$$, respectively. The rms value of the applied voltage is\n\n![fig](/question-assets/kcet-pyq/img_355428de01b8c86310e73279.png)",
       "questionType": "single_correct",
       "options": [
         "100 V",
@@ -19410,7 +19410,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "In the given circuit, the resonant frequency is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgsnnbj/8c587b0c-3d27-4409-8b1c-e734b7e88f6e/7f93e5f0-dc44-11ee-bf75-854fa57f0d50/file-1ltgsnnbk.png?format=png)",
+      "questionText": "In the given circuit, the resonant frequency is\n\n![fig](/question-assets/kcet-pyq/img_1aeb4eeac6a2168d4e3e6491.png)",
       "questionType": "single_correct",
       "options": [
         "15.92 Hz",
@@ -19436,7 +19436,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "A $$220 \\mathrm{~V}$$ AC supply is connected between points $$A$$ and $$B$$ as shown in figure, what will be the potential difference $$V$$ across the capacitor?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgww3n1/ec14774b-f8ab-423f-90b5-dde32b5384a1/0f2c81d0-dc55-11ee-9e19-abcc552ffb82/file-1ltgww3n2.png?format=png)",
+      "questionText": "A $$220 \\mathrm{~V}$$ AC supply is connected between points $$A$$ and $$B$$ as shown in figure, what will be the potential difference $$V$$ across the capacitor?\n\n![fig](/question-assets/kcet-pyq/img_58762b47144baf99a5e630f0.png)",
       "questionType": "single_correct",
       "options": [
         "220 V",
@@ -19592,7 +19592,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "Each resistance in the given cubical network has resistance of $$1 \\Omega$$ and equivalent resistance between $$A$$ and $$B$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgp8906/c2693721-ccbd-4f5c-b894-691d7c1371f6/17fea360-dc37-11ee-9d1c-07257e4cb534/file-1ltgp8907.png?format=png)",
+      "questionText": "Each resistance in the given cubical network has resistance of $$1 \\Omega$$ and equivalent resistance between $$A$$ and $$B$$ is\n\n![fig](/question-assets/kcet-pyq/img_13e30ba12d4338ddb5d1dc9d.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{5}{6} \\Omega$$",
@@ -19601,7 +19601,7 @@
         "$$\\frac{12}{5} \\Omega$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given network of resistances can be shown as follows,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgpa2ts/d2dc7bea-5159-4842-90a5-04ae0194797b/4ad74d00-dc37-11ee-9d1c-07257e4cb534/file-1ltgpa2tt.png?format=png)\n\nLet $$6 I$$ be the current through the cell, which is distributed as shown in the figure.\n\nApplying Kirchhoff's law to the loop $$A B C C^{\\prime} E A$$, we have\n\n$$\\begin{array}{l} \n& -2 I r-I r-2 I r+E=0 \\\\\n& \\Rightarrow \\quad E=5 I r \\\\\n& \\text { but } r=1 \\Omega \\text { given, } \\\\\n\\therefore & E=5 I\n\\end{array}$$\n\nIf $$R^{\\prime}$$ be the equivalent resistance of the network, then\n\n$$R^{\\prime}=\\frac{\\text { total emf }}{\\text { total current }}=\\frac{5 I}{6 I}=\\frac{5}{6} \\Omega$$",
+      "explanation": "The given network of resistances can be shown as follows,\n\n![fig](/question-assets/kcet-pyq/img_9edcc227ad7ba33e708ea62a.png)\n\nLet $$6 I$$ be the current through the cell, which is distributed as shown in the figure.\n\nApplying Kirchhoff's law to the loop $$A B C C^{\\prime} E A$$, we have\n\n$$\\begin{array}{l} \n& -2 I r-I r-2 I r+E=0 \\\\\n& \\Rightarrow \\quad E=5 I r \\\\\n& \\text { but } r=1 \\Omega \\text { given, } \\\\\n\\therefore & E=5 I\n\\end{array}$$\n\nIf $$R^{\\prime}$$ be the equivalent resistance of the network, then\n\n$$R^{\\prime}=\\frac{\\text { total emf }}{\\text { total current }}=\\frac{5 I}{6 I}=\\frac{5}{6} \\Omega$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19618,7 +19618,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "$$I-V$$ characteristic of a copper wire of length $$L$$ and area of cross-section $$A$$ is shown in figure. The slope of the curve becomes\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgpflcf/4db296a9-e18a-4572-808e-9b32f9499dce/e430f5f0-dc37-11ee-9d1c-07257e4cb534/file-1ltgpflcg.png?format=png)",
+      "questionText": "$$I-V$$ characteristic of a copper wire of length $$L$$ and area of cross-section $$A$$ is shown in figure. The slope of the curve becomes\n\n![fig](/question-assets/kcet-pyq/img_02a78e2e17a6165afa422823.png)",
       "questionType": "single_correct",
       "options": [
         "More if experiment is performed at higher temperature",
@@ -19627,7 +19627,7 @@
         "Less if the length of the wire is increased"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$I-V$$ characteristics of copper wire of length $$L$$ and area of cross-section $$A$$ is shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgpgoji/da012453-06e3-4aa0-b293-929ded0b6e97/027845e0-dc38-11ee-9d1c-07257e4cb534/file-1ltgpgojj.png?format=png)\n\nSince, $$I-V$$ characteristic is a straight line, hence it obeys Ohm's law. According to which resistance of copper wire,\n\n$$\\begin{aligned}\n& R=\\frac{V}{I}=\\cot \\theta \\\\\n& \\Rightarrow \\quad R =\\cot \\theta \\\\\n& \\Rightarrow \\quad \\rho \\cdot \\frac{l}{A} =\\cot \\theta\n\\end{aligned}$$\n\nor $$\\quad \\tan \\theta \\propto\\left(\\frac{A}{\\rho l}\\right)$$\n\nHence, slope $$(\\tan \\theta)$$ of the curve becomes\n\n(i) less if the length of the wire is increased.\n\n(ii) more if the area of the wire is increased.\n\n(iii) less if a wire of steel of same dimensions is used as $$\\rho_{\\text {steel }}>\\rho_{\\text {copper }}$$.\n\n(iv) less if experiment is performed at higher temperature.",
+      "explanation": "$$I-V$$ characteristics of copper wire of length $$L$$ and area of cross-section $$A$$ is shown in the figure.\n\n![fig](/question-assets/kcet-pyq/img_6ac2d65cc06f0993acb3c7d4.png)\n\nSince, $$I-V$$ characteristic is a straight line, hence it obeys Ohm's law. According to which resistance of copper wire,\n\n$$\\begin{aligned}\n& R=\\frac{V}{I}=\\cot \\theta \\\\\n& \\Rightarrow \\quad R =\\cot \\theta \\\\\n& \\Rightarrow \\quad \\rho \\cdot \\frac{l}{A} =\\cot \\theta\n\\end{aligned}$$\n\nor $$\\quad \\tan \\theta \\propto\\left(\\frac{A}{\\rho l}\\right)$$\n\nHence, slope $$(\\tan \\theta)$$ of the curve becomes\n\n(i) less if the length of the wire is increased.\n\n(ii) more if the area of the wire is increased.\n\n(iii) less if a wire of steel of same dimensions is used as $$\\rho_{\\text {steel }}>\\rho_{\\text {copper }}$$.\n\n(iv) less if experiment is performed at higher temperature.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19644,7 +19644,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "A rod of length $$2 \\mathrm{~m}$$ slides with a speed of $$5 \\mathrm{~ms}^{-1}$$ on a rectangular conducting frame as shown in figure. There exists a uniform magnetic filed of $$0.04 \\mathrm{~T}$$ perpendicular to the plane of the figure. If the resistance of the rod is $$3 \\Omega$$. The current through the rod is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgs32ku/f5a8687f-cd3b-408d-9578-603ee7fa6c48/435fad00-dc42-11ee-bf75-854fa57f0d50/file-1ltgs32kw.png?format=png)",
+      "questionText": "A rod of length $$2 \\mathrm{~m}$$ slides with a speed of $$5 \\mathrm{~ms}^{-1}$$ on a rectangular conducting frame as shown in figure. There exists a uniform magnetic filed of $$0.04 \\mathrm{~T}$$ perpendicular to the plane of the figure. If the resistance of the rod is $$3 \\Omega$$. The current through the rod is\n\n![fig](/question-assets/kcet-pyq/img_8ffc8ffab9c740533e5d516b.png)",
       "questionType": "single_correct",
       "options": [
         "75 mA",
@@ -19722,7 +19722,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "A point charge $$q$$ is placed at the corner of a cube of side $$a$$ as shown in the figure. What is the electric flux through the face $$A B C D$$ ?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkv279/44b428c3-88b9-4f9f-a847-cad5ad643c7f/04b43150-dc26-11ee-8b9e-39078fde3f1d/file-1ltgkv27a.png?format=png)",
+      "questionText": "A point charge $$q$$ is placed at the corner of a cube of side $$a$$ as shown in the figure. What is the electric flux through the face $$A B C D$$ ?\n\n![fig](/question-assets/kcet-pyq/img_e8b227b18d61d7bd694b91c5.png)",
       "questionType": "single_correct",
       "options": [
         "0",
@@ -19748,7 +19748,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "The electric field lines on the left have twice the separation on those on the right as shown in figure. If the magnitude of the field at $$A$$ is $$40 \\mathrm{~Vm}^{-1}$$, what is the force on $$20 \\mu \\mathrm{C}$$ charge kept at $$B$$ ?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkzeiz/58c6b6c5-6ded-4527-bc3d-0f3d6ea2aa9b/7d7631b0-dc26-11ee-8b9e-39078fde3f1d/file-1ltgkzej0.png?format=png)",
+      "questionText": "The electric field lines on the left have twice the separation on those on the right as shown in figure. If the magnitude of the field at $$A$$ is $$40 \\mathrm{~Vm}^{-1}$$, what is the force on $$20 \\mu \\mathrm{C}$$ charge kept at $$B$$ ?\n\n![fig](/question-assets/kcet-pyq/img_fe6a2f77c63cedd6cdc432b1.png)",
       "questionType": "single_correct",
       "options": [
         "$$4 \\times 10^{-4} \\mathrm{~N}$$",
@@ -19826,7 +19826,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "Figure shows three points $$A, B$$ and $$C$$ in a region of uniform electric field $$\\mathbf{E}$$. The line $$A B$$ is perpendicular and $$B C$$ is parallel to the field lines. Then, which of the following holds good ? ($$V_A, V_B$$ and $$V_C$$ represent the electric potential at points $$A, B$$ and $$C$$, respectively)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltglzmmd/083f6a00-a8fa-48e4-b05d-782933d88cc1/6cd7e750-dc2a-11ee-b84f-7f67e381c192/file-1ltglzmme.png?format=png)",
+      "questionText": "Figure shows three points $$A, B$$ and $$C$$ in a region of uniform electric field $$\\mathbf{E}$$. The line $$A B$$ is perpendicular and $$B C$$ is parallel to the field lines. Then, which of the following holds good ? ($$V_A, V_B$$ and $$V_C$$ represent the electric potential at points $$A, B$$ and $$C$$, respectively)\n\n![fig](/question-assets/kcet-pyq/img_4b39dad824666b007a2be253.png)",
       "questionType": "single_correct",
       "options": [
         "$$V_A=V_B=V_C$$",
@@ -19835,7 +19835,7 @@
         "$$V_A>V_B=V_C$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to given figure, line $$A B$$ is perpendicular to direction of electric field lines. Hence, surface passing through line $$A B$$ and perpendicular to electric field lines behaves like a equipotential surface, therefore\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgm1gob/8ae5fde0-7d1d-4a8f-b100-c7de593cfb03/9fde57b0-dc2a-11ee-b84f-7f67e381c192/file-1ltgm1goc.png?format=png)\n\n$$V_A=V_B\\quad \\text{..... (i)}$$\n\nElectric field and electric potential are related as\n\n$$E=-\\frac{d V}{d x} \\Rightarrow V=-\\int E d x$$\n\nWhich indicates that electric potential decreases in the direction of electric field, i.e.\n\n$$V_B>V_C \\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii), we have\n\n$$V_A=V_B>V_C$$",
+      "explanation": "According to given figure, line $$A B$$ is perpendicular to direction of electric field lines. Hence, surface passing through line $$A B$$ and perpendicular to electric field lines behaves like a equipotential surface, therefore\n\n![fig](/question-assets/kcet-pyq/img_1e433c401963ea319cfca354.png)\n\n$$V_A=V_B\\quad \\text{..... (i)}$$\n\nElectric field and electric potential are related as\n\n$$E=-\\frac{d V}{d x} \\Rightarrow V=-\\int E d x$$\n\nWhich indicates that electric potential decreases in the direction of electric field, i.e.\n\n$$V_B>V_C \\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii), we have\n\n$$V_A=V_B>V_C$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19930,7 +19930,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "In the given figure, the magnetic field at $$O$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgpto5s/50d4b419-13fe-4958-85dd-e004505eb671/6bb1b900-dc39-11ee-9d1c-07257e4cb534/file-1ltgpto5t.png?format=png)",
+      "questionText": "In the given figure, the magnetic field at $$O$$.\n\n![fig](/question-assets/kcet-pyq/img_9977afbf63028e3b31224e98.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{3}{4} \\frac{\\mu_0 I}{r}+\\frac{\\mu_0 I}{4 \\pi r}$$",
@@ -19939,7 +19939,7 @@
         "$$\\frac{3}{8} \\frac{\\mu_0 I}{r}-\\frac{\\mu_0 I}{4 \\pi r}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "According to the figure, magnetic field at point is given as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgpya47/4cf29bb7-90ef-4698-928c-0f1d4184e6b8/ebe42c70-dc39-11ee-9d1c-07257e4cb534/file-1ltgpya48.png?format=png)\n\n$$B_{\\text {net }}=$$ magnetic field due to straight wire $$A B+$$ magnetic field due to straight wire $$C D+$$ magnetic field due circular wire $$B C$$\n\nSince, point $$O$$ is along the length of the wire $$B A$$. So, $$B_{A B}=0$$\n\n$$\\begin{aligned}\nB_{\\text {net }} & =0+\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{I}{r}+\\frac{270}{360}\\left(\\frac{\\mu_0 I}{2 r}\\right) \\\\\n& =\\frac{\\mu_0 I}{4 \\pi r}+\\frac{3}{4} \\cdot \\frac{\\mu_0 I}{2 r} \\\\\n& =\\frac{\\mu_0 I}{4 \\pi r}+\\frac{3 \\mu_0 I}{8 r} \\text { (downward) }\n\\end{aligned}$$",
+      "explanation": "According to the figure, magnetic field at point is given as\n\n![fig](/question-assets/kcet-pyq/img_0dbd9cf07ba6fed0fd4f49fc.png)\n\n$$B_{\\text {net }}=$$ magnetic field due to straight wire $$A B+$$ magnetic field due to straight wire $$C D+$$ magnetic field due circular wire $$B C$$\n\nSince, point $$O$$ is along the length of the wire $$B A$$. So, $$B_{A B}=0$$\n\n$$\\begin{aligned}\nB_{\\text {net }} & =0+\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{I}{r}+\\frac{270}{360}\\left(\\frac{\\mu_0 I}{2 r}\\right) \\\\\n& =\\frac{\\mu_0 I}{4 \\pi r}+\\frac{3}{4} \\cdot \\frac{\\mu_0 I}{2 r} \\\\\n& =\\frac{\\mu_0 I}{4 \\pi r}+\\frac{3 \\mu_0 I}{8 r} \\text { (downward) }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19985,13 +19985,13 @@
       "questionText": "A long cylindrical wire of radius $$R$$ carries a uniform current $$I$$ flowing through it. The variation of magnetic field with distance $$r$$ from the axis of the wire is shown by",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgqlash/e741de1b-c918-4b13-806e-06a1cfc9179a/6c05c510-dc3c-11ee-8cdb-77131d17bd50/file-1ltgqlasi.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgqlpty/cbdcf199-1c48-4c74-822a-028d16ea571f/77a42a60-dc3c-11ee-8cdb-77131d17bd50/file-1ltgqlptz.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgqm3nb/9b140fd3-6406-40b5-87d3-1ac3f3b1fc4f/82504070-dc3c-11ee-8cdb-77131d17bd50/file-1ltgqm3nc.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgqmjh2/8f1359ca-5954-432f-aa66-505ae6302145/8e89fb60-dc3c-11ee-8cdb-77131d17bd50/file-1ltgqmjh3.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_6e83056c11849677a2907722.png)",
+        "![fig](/question-assets/kcet-pyq/img_f893a2b80dfdf34a83d25d08.png)",
+        "![fig](/question-assets/kcet-pyq/img_50e327548e8cd4ffb675f0cc.png)",
+        "![fig](/question-assets/kcet-pyq/img_57e6cb4c7e92706681b8c9b7.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Magnetic field due to long cylindrical wire of radius $$R$$ inside the cylinder at a distance $$r\n\n$$\\begin{aligned}\n& B_{\\text {in }}=\\frac{\\mu_0}{2 \\pi} \\cdot \\frac{I r}{R^2} \\quad \\text { [where, } I=\\text { current] } \\\\\n\\therefore \\quad & B_{\\text {in }} \\propto r \\quad \\ldots(\\mathrm{i})\n\\end{aligned}$$\n\nMagnetic field outside the current carrying cylindrical wire of radius $R$ at a distance $$r>R$$ is given as\n\n$$B_{\\text {out }}=\\frac{\\mu_0 I}{2 \\pi r}$$\n\ni.e. $$B_{\\text {out }} \\propto \\frac{1}{r}\\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii), graph between $$B$$ and $$r$$ drawn as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgr297z/834d6899-048a-4e80-973f-793e945daef7/4390cbf0-dc3e-11ee-8cdb-77131d17bd50/file-1ltgr2980.png?format=png)",
+      "explanation": "Magnetic field due to long cylindrical wire of radius $$R$$ inside the cylinder at a distance $$r\n\n$$\\begin{aligned}\n& B_{\\text {in }}=\\frac{\\mu_0}{2 \\pi} \\cdot \\frac{I r}{R^2} \\quad \\text { [where, } I=\\text { current] } \\\\\n\\therefore \\quad & B_{\\text {in }} \\propto r \\quad \\ldots(\\mathrm{i})\n\\end{aligned}$$\n\nMagnetic field outside the current carrying cylindrical wire of radius $R$ at a distance $$r>R$$ is given as\n\n$$B_{\\text {out }}=\\frac{\\mu_0 I}{2 \\pi r}$$\n\ni.e. $$B_{\\text {out }} \\propto \\frac{1}{r}\\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii), graph between $$B$$ and $$r$$ drawn as\n\n![fig](/question-assets/kcet-pyq/img_eaa14e6d962e310c2332bd7d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20063,10 +20063,10 @@
       "questionText": "Two long straight parallel wires are a distance $$d$$ part. They carry steady equal currents flowing out of the plane of the paper. The variation of magnetic field $B$ along the line $$x x^{\\prime}$$ is given by",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgx7e62/7e813a3e-8ca6-4beb-b8d6-0599bc5d5e75/49351da0-dc56-11ee-9e19-abcc552ffb82/file-1ltgx7e63.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgx7udu/db70c631-5a67-498d-8645-16a4bb7fc2d6/55bbe720-dc56-11ee-9e19-abcc552ffb82/file-1ltgx7udv.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgx8amz/d3df807a-9ee3-4863-82e5-e4579ccb205e/624a2ab0-dc56-11ee-9e19-abcc552ffb82/file-1ltgx8an0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgx8q5g/c9fd60b9-84de-4e96-a882-bec896f37bef/6e45f240-dc56-11ee-9e19-abcc552ffb82/file-1ltgx8q5h.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_b9e4d65c1466202588cb3174.png)",
+        "![fig](/question-assets/kcet-pyq/img_4ccb8bcdc0d12a496f322740.png)",
+        "![fig](/question-assets/kcet-pyq/img_f3900c86432359509b5b0647.png)",
+        "![fig](/question-assets/kcet-pyq/img_d0e547dbbbdd78e14cb1505b.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "The magnetic field in between because of each will be in opposite direction.\n\n$$\\begin{aligned}\nB_{\\text {in between }} & =\\frac{\\mu_0 i}{2 \\pi x} \\hat{\\mathbf{j}}-\\frac{\\mu_0 i}{2 \\pi(2 d-x)}-\\hat{\\mathbf{j}} \\\\\n& =\\frac{\\mu_0 i}{2 \\pi}\\left[\\frac{1}{x}-\\frac{1}{2 d-x}\\right] \\hat{\\mathbf{j}}\n\\end{aligned}$$\n\nAt $$x=d, B_{\\text {in between }}=0$$\n\nFor $$x< d, B_{\\text {in between }}=\\hat{\\mathbf{j}}$$\n\nFor $$x> d, B_{\\text {in between }}=-\\hat{\\mathbf{j}}$$\n\nTowards $$x$$, net magnetic field will add up and direction will be $$(-j)$$.\n\nTowards $$x^{\\prime}$$, net magnetic field will add up and direction will be $$(\\hat{\\mathbf{j}})$$.",
@@ -20095,7 +20095,7 @@
         "zero"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Consider a string of length $$l$$ connected to a particle as shown in figure\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth0lha8/cda78542-6d91-4130-9eb8-4fe2c6dd3813/8c546c00-dc63-11ee-9f99-f3a00dbfa5f2/file-1lth0lha9.png?format=png)\n\nAs the particle is moving with velocity $$v$$ in uniform circular motion, so the net force must be equal to the centripetal force, which is provided by the tension in the string.\n\n$$\\begin{aligned}\n\\therefore \\text { Net force } & =\\text { Centripetal force }\\left(F_C\\right) \\\\\n& =\\text { Tension in string }(T) \\\\\n\\Rightarrow \\quad \\frac{m v^2}{l} & =T\n\\end{aligned}$$",
+      "explanation": "Consider a string of length $$l$$ connected to a particle as shown in figure\n\n![fig](/question-assets/kcet-pyq/img_b9b92fbc4379716d787d7079.png)\n\nAs the particle is moving with velocity $$v$$ in uniform circular motion, so the net force must be equal to the centripetal force, which is provided by the tension in the string.\n\n$$\\begin{aligned}\n\\therefore \\text { Net force } & =\\text { Centripetal force }\\left(F_C\\right) \\\\\n& =\\text { Tension in string }(T) \\\\\n\\Rightarrow \\quad \\frac{m v^2}{l} & =T\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20277,7 +20277,7 @@
         "$$45^{\\circ}$$, towards west"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given situation is shown below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth0gqqc/f5096c56-f164-47d0-97f6-3f779ea697e9/08952850-dc63-11ee-9f99-f3a00dbfa5f2/file-1lth0gqqd.png?format=png)\n\nHere, velocity of rain, $$v_r=12 \\mathrm{~ms}^{-1}$$\n\nand velocity of woman, $$v_w=12 \\mathrm{~ms}^{-1}$$\n\nThe relative velocity of rain w.r.t. woman is\n\n$$\\begin{aligned}\nv_{n w} & =\\sqrt{v_w^2+v_r^2} \\\\\n& =\\sqrt{(12)^2+(12)^2}=12 \\sqrt{2} \\mathrm{~ms}^{-1}\n\\end{aligned}$$\n\nThe direction in which the woman should hold her umbrella is\n\n$$\\begin{aligned}\n\\sin \\theta & =\\frac{v_w}{v_{r w}}=\\frac{12}{12 \\sqrt{2}} \\\\\n\\Rightarrow \\quad \\theta & =\\sin ^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)=45^{\\circ}, \\text { towards east }\n\\end{aligned}$$",
+      "explanation": "The given situation is shown below\n\n![fig](/question-assets/kcet-pyq/img_8b737274a921f0ac6b467863.png)\n\nHere, velocity of rain, $$v_r=12 \\mathrm{~ms}^{-1}$$\n\nand velocity of woman, $$v_w=12 \\mathrm{~ms}^{-1}$$\n\nThe relative velocity of rain w.r.t. woman is\n\n$$\\begin{aligned}\nv_{n w} & =\\sqrt{v_w^2+v_r^2} \\\\\n& =\\sqrt{(12)^2+(12)^2}=12 \\sqrt{2} \\mathrm{~ms}^{-1}\n\\end{aligned}$$\n\nThe direction in which the woman should hold her umbrella is\n\n$$\\begin{aligned}\n\\sin \\theta & =\\frac{v_w}{v_{r w}}=\\frac{12}{12 \\sqrt{2}} \\\\\n\\Rightarrow \\quad \\theta & =\\sin ^{-1}\\left(\\frac{1}{\\sqrt{2}}\\right)=45^{\\circ}, \\text { towards east }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20346,7 +20346,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "A thin uniform rectangular plate of mass $$2 \\mathrm{~kg}$$ is placed in $$x y$$-plane as shown in figure. The moment of inertial about $$x$$-axis is $$I_x=0.2 \\mathrm{~kgm}^2$$ and the moment of inertia about $$Y$$-axis is $$I_y=0.3 \\mathrm{~kgm}^2$$. The radius of gyration of the plate about the axis passing through $$O$$ and perpendicular to the plane of the plate is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lth0xbwe/f6a72fd8-3f9f-4922-97c9-a5767cd54579/d5e159e0-dc64-11ee-9f99-f3a00dbfa5f2/file-1lth0xbwf.png?format=png)",
+      "questionText": "A thin uniform rectangular plate of mass $$2 \\mathrm{~kg}$$ is placed in $$x y$$-plane as shown in figure. The moment of inertial about $$x$$-axis is $$I_x=0.2 \\mathrm{~kgm}^2$$ and the moment of inertia about $$Y$$-axis is $$I_y=0.3 \\mathrm{~kgm}^2$$. The radius of gyration of the plate about the axis passing through $$O$$ and perpendicular to the plane of the plate is\n\n![fig](/question-assets/kcet-pyq/img_5d2c563d7ec2ee04b07ce58e.png)",
       "questionType": "single_correct",
       "options": [
         "50 cm",
@@ -20428,9 +20428,9 @@
       "questionType": "single_correct",
       "options": [
         "![fig](/question-assets/kcet-pyq/img_c274a308ff5e3679c1b289ae.png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkqk6z/ff003b05-61ea-4a15-b92c-578e9e341279/878e88b0-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkqk70.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkqwgc/e526758b-ae42-4576-be27-77c2e99cc0ae/910727d0-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkqwgd.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkrehv/6f088420-2e12-4484-883f-b029f8b3fc5b/9ef6f730-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkrehw.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_d85b6a0fb1df927b5f1328d3.png)",
+        "![fig](/question-assets/kcet-pyq/img_306299140c3473ae3a8d331c.png)",
+        "![fig](/question-assets/kcet-pyq/img_2f72ff27fcdbf357c291aecc.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "Since, the observer is stationary, so when train is approaching towards the observer or moving towards the observer, apparent frequency is given as,\n\n$$n^{\\prime}=n\\left(\\frac{v}{v-v_s}\\right)$$\n\nwhere, $$v_s$$ is the speed of sound.\n\nIt is clear from the above expression that $$n^{\\prime}>n$$.\n\nHowever, when the train is going away from the observer, then apparent frequency,\n\n$$\\begin{aligned}\n& n^{\\prime}=n\\left(\\frac{v}{v+v_s}\\right) \\\\\n\\therefore \\quad & n^{\\prime}< n\n\\end{aligned}$$\n\nHence, graph represented in option (d) is correct.",
@@ -20528,7 +20528,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "A beam of fast moving alpha particles were directed towards a thin film of gold. The parts $$A, B$$ and $$C$$ of the transmitted and reflected beams corresponding to the incident parts $$A, B$$ and $$C$$ of the beam are shown in the adjoining diagram. The number of alpha particles in\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgwe9b3/3587a422-a253-4bae-8239-ac68aa79e87a/1efce2f0-dc53-11ee-9e19-abcc552ffb82/file-1ltgwe9b4.png?format=png)",
+      "questionText": "A beam of fast moving alpha particles were directed towards a thin film of gold. The parts $$A, B$$ and $$C$$ of the transmitted and reflected beams corresponding to the incident parts $$A, B$$ and $$C$$ of the beam are shown in the adjoining diagram. The number of alpha particles in\n\n![fig](/question-assets/kcet-pyq/img_9d43fc83b2343a3792089b50.png)",
       "questionType": "single_correct",
       "options": [
         "$$B^{\\prime}$$ will be minimum and in $$C^{\\prime}$$ maximum",
@@ -20684,7 +20684,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "The following graph represents the variation of photocurrent with anode potential for a metal surface. Here $$I_1, I_2$$ and $$I_3$$ represents intensities and $$\\gamma_1, \\gamma_2, \\gamma_3$$ represent frequency for curves $$1,2$$ and $$3$$ respectively, then\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgv6y53/500eab8a-a397-4ab3-92c4-fee5d62389b7/6a919670-dc4e-11ee-82a6-b9c549ca4e6d/file-1ltgv6y54.png?format=png)",
+      "questionText": "The following graph represents the variation of photocurrent with anode potential for a metal surface. Here $$I_1, I_2$$ and $$I_3$$ represents intensities and $$\\gamma_1, \\gamma_2, \\gamma_3$$ represent frequency for curves $$1,2$$ and $$3$$ respectively, then\n\n![fig](/question-assets/kcet-pyq/img_5bd9947bc92041a0012ba8b7.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\gamma_1=\\gamma_2$$ and $$I_1 \\neq I_2$$",
@@ -20693,7 +20693,7 @@
         "$$\\gamma_2=\\gamma_3$$ and $$I_1=I_3$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given figure can be shown as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgvyq4j/dcea88dd-3fde-4da8-b3d2-6cc6dd4f3618/6f087130-dc51-11ee-9e19-abcc552ffb82/file-1ltgvyq4k.png?format=png)\n\nFrom figure, we can see that the stopping potential $$\\left(V_0\\right)$$ is same for curve 1 and 2. But for curve 3, it is greater than that for land 2.\n\nAs, we know that, $$e V_0=E_{\\max }=h \\gamma-\\phi_0$$ where, $$\\phi_0$$ is the work function.\n\nSince, $$V_0$$ is same for 1 and 2, so from above equation, we have $$r_1=r_2$$\n\nThus, for 1, 2 and 3\n\n$$\\gamma_1=\\gamma_2 \\neq \\gamma_3$$\n\nAlso, the saturation current of curve 2 is greater than of curve 1. But for curve 2 and 3 it is equal, so,\n\n$$I_1 \\neq I_2=I_3$$",
+      "explanation": "The given figure can be shown as\n\n![fig](/question-assets/kcet-pyq/img_4957ba1bd8710bc3f86b962b.png)\n\nFrom figure, we can see that the stopping potential $$\\left(V_0\\right)$$ is same for curve 1 and 2. But for curve 3, it is greater than that for land 2.\n\nAs, we know that, $$e V_0=E_{\\max }=h \\gamma-\\phi_0$$ where, $$\\phi_0$$ is the work function.\n\nSince, $$V_0$$ is same for 1 and 2, so from above equation, we have $$r_1=r_2$$\n\nThus, for 1, 2 and 3\n\n$$\\gamma_1=\\gamma_2 \\neq \\gamma_3$$\n\nAlso, the saturation current of curve 2 is greater than of curve 1. But for curve 2 and 3 it is equal, so,\n\n$$I_1 \\neq I_2=I_3$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20710,7 +20710,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "In the following circuit what are P and Q\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgwyr85/1bd6c7f6-91c0-4d25-8d05-6752840dad5e/590b55b0-dc55-11ee-9e19-abcc552ffb82/file-1ltgwyr9n.png?format=png)",
+      "questionText": "In the following circuit what are P and Q\n\n![fig](/question-assets/kcet-pyq/img_b21903b76c1cfd4f57ff40cb.png)",
       "questionType": "single_correct",
       "options": [
         "$$P=1, Q=0$$",
@@ -20719,7 +20719,7 @@
         "$$P=1, Q=1$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given circuit is as shown\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgx0880/ecc5c201-73c0-4bac-b614-9cff8f90df36/81f34a00-dc55-11ee-9e19-abcc552ffb82/file-1ltgx0881.png?format=png)\n\nThe truth table for P can be shown as\n\n  \n\n     | $$A$$\n     | $$Q$$\n     | $$P=\\overline{A \\cdot Q}$$\n  \n\n  \n\n     | 1\n     | 0\n     | 1\n  \n\n  \n\n     | 1\n     | 1\n     | 0\n  \n\nThe truth table for Q can be shown as\n\n  \n\n     | $$B$$\n     | $$P$$\n     | $$Q=\\overline{B \\cdot P}$$\n  \n\n  \n\n     | 0\n     | 0\n     | 1\n  \n\n  \n\n     | 0\n     | 1\n     | 1\n  \n\nThus, $$Q$$ is 1 for any value of $$P$$. So, the values satisfying given condition are,\n\n$$P=0, Q=1$$",
+      "explanation": "The given circuit is as shown\n\n![fig](/question-assets/kcet-pyq/img_d36b36b51d6d8bb4e624fa70.png)\n\nThe truth table for P can be shown as\n\n  \n\n     | $$A$$\n     | $$Q$$\n     | $$P=\\overline{A \\cdot Q}$$\n  \n\n  \n\n     | 1\n     | 0\n     | 1\n  \n\n  \n\n     | 1\n     | 1\n     | 0\n  \n\nThe truth table for Q can be shown as\n\n  \n\n     | $$B$$\n     | $$P$$\n     | $$Q=\\overline{B \\cdot P}$$\n  \n\n  \n\n     | 0\n     | 0\n     | 1\n  \n\n  \n\n     | 0\n     | 1\n     | 1\n  \n\nThus, $$Q$$ is 1 for any value of $$P$$. So, the values satisfying given condition are,\n\n$$P=0, Q=1$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20814,7 +20814,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "The following figure shows a beam of light converging at point $$P$$. When a concave lens of focal length $$16 \\mathrm{~cm}$$ is introduced in the path of the beam at a place shown by dotted line such that $$O P$$ becomes the axis of the lens, the beam converges at a distance $$x$$ from the lens. The value of $$x$$ will be equal to\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgultxy/daf4655a-833b-4ca7-82aa-7ed6fa5566f5/1f558e70-dc4c-11ee-82a6-b9c549ca4e6d/file-1ltgultxz.png?format=png)",
+      "questionText": "The following figure shows a beam of light converging at point $$P$$. When a concave lens of focal length $$16 \\mathrm{~cm}$$ is introduced in the path of the beam at a place shown by dotted line such that $$O P$$ becomes the axis of the lens, the beam converges at a distance $$x$$ from the lens. The value of $$x$$ will be equal to\n\n![fig](/question-assets/kcet-pyq/img_67a65013ef183befa89d21f9.png)",
       "questionType": "single_correct",
       "options": [
         "12 cm",
@@ -20849,7 +20849,7 @@
         "$$64 \\mathrm{~Wm}^{-2}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The situation given in question can be shown as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgusetx/5a6dfbe7-da76-401c-ace7-8b0503014ad3/d652f450-dc4c-11ee-82a6-b9c549ca4e6d/file-1ltgusety.png?format=png)\n\nHere, $$I_0=128 \\mathrm{Wm}^{-2}, \\theta_1=45^{\\circ}$$ and $$\\theta_2=45^{\\circ}$$\n\nAccording to Malus's law, intensity of the light coming out of $$P_2$$,\n\n$$I=\\frac{I_0}{2} \\cos ^2 \\theta_1$$\n\nSimilarly, intensity of light coming out of $$P_3$$,\n\n$$\\begin{aligned}\nI^{\\prime} & =\\frac{I_0}{2} \\cos ^2 \\theta_1 \\cos ^2 \\theta_2 \\\\\n& =\\frac{128}{2} \\times \\cos ^2 45^{\\circ} \\times \\cos ^2 45^{\\circ} \\\\\n& =64 \\times \\frac{1}{2} \\times \\frac{1}{2}=16 \\mathrm{Wm}^{-2}\n\\end{aligned}$$",
+      "explanation": "The situation given in question can be shown as\n\n![fig](/question-assets/kcet-pyq/img_13de6124edc50ea75dd1f2b9.png)\n\nHere, $$I_0=128 \\mathrm{Wm}^{-2}, \\theta_1=45^{\\circ}$$ and $$\\theta_2=45^{\\circ}$$\n\nAccording to Malus's law, intensity of the light coming out of $$P_2$$,\n\n$$I=\\frac{I_0}{2} \\cos ^2 \\theta_1$$\n\nSimilarly, intensity of light coming out of $$P_3$$,\n\n$$\\begin{aligned}\nI^{\\prime} & =\\frac{I_0}{2} \\cos ^2 \\theta_1 \\cos ^2 \\theta_2 \\\\\n& =\\frac{128}{2} \\times \\cos ^2 45^{\\circ} \\times \\cos ^2 45^{\\circ} \\\\\n& =64 \\times \\frac{1}{2} \\times \\frac{1}{2}=16 \\mathrm{Wm}^{-2}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20875,7 +20875,7 @@
         "376 m"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, distance between poles $$(d)=3.14 \\mathrm{~m}$$ Resolving power $$=1 \\mathrm{~min}$$ or $$\\mathrm{l}^{\\prime}$$\n\nLet maximum distance of two poles from eye to be resolved distinctly be $$x$$. Then, angle on eye in minute for two poles can be found using figure given below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgux9oc/f2ec9d55-627f-4484-b9b4-9d4d213db744/5d6337c0-dc4d-11ee-82a6-b9c549ca4e6d/file-1ltgux9od.png?format=png)\n\n$$\\begin{aligned}\n\\theta & =\\frac{d}{x} \\times \\frac{180}{\\pi} \\times 60 \\\\\n\\Rightarrow \\quad 1 & =\\frac{3.14}{x} \\times \\frac{180}{\\pi} \\times 60 \\\\\n\\Rightarrow \\quad x= & \\frac{3.14 \\times 180 \\times 60}{\\pi}=10794.5 \\\\\n& \\simeq10.8 \\mathrm{~km}\n\\end{aligned}$$",
+      "explanation": "Given, distance between poles $$(d)=3.14 \\mathrm{~m}$$ Resolving power $$=1 \\mathrm{~min}$$ or $$\\mathrm{l}^{\\prime}$$\n\nLet maximum distance of two poles from eye to be resolved distinctly be $$x$$. Then, angle on eye in minute for two poles can be found using figure given below\n\n![fig](/question-assets/kcet-pyq/img_f5bf4831f9716ec896f3c11a.png)\n\n$$\\begin{aligned}\n\\theta & =\\frac{d}{x} \\times \\frac{180}{\\pi} \\times 60 \\\\\n\\Rightarrow \\quad 1 & =\\frac{3.14}{x} \\times \\frac{180}{\\pi} \\times 60 \\\\\n\\Rightarrow \\quad x= & \\frac{3.14 \\times 180 \\times 60}{\\pi}=10794.5 \\\\\n& \\simeq10.8 \\mathrm{~km}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
