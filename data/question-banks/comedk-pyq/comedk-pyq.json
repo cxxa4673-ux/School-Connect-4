@@ -7135,7 +7135,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "Centre of mass of the given system of particles will be at\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzs9ovn/1c0623c5-fe4b-45f5-bb56-0f20d3c54049/0246e830-9785-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzs9ovo.png?format=png)",
+      "questionText": "Centre of mass of the given system of particles will be at\n\n![fig](/question-assets/comedk-pyq/img_d076e095524ceb58e4aebff0.png)",
       "questionType": "single_correct",
       "options": [
         "OA",
@@ -7317,7 +7317,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "For the given electrical arrangement, what is the value of current I?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzs3moa/0a1e9ebf-4526-41b5-b568-19fcb486c73e/59b81ea0-9784-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzs3mob.png?format=png)",
+      "questionText": "For the given electrical arrangement, what is the value of current I?\n\n![fig](/question-assets/comedk-pyq/img_49eec775171bad1b26c28e74.png)",
       "questionType": "single_correct",
       "options": [
         "6A",
@@ -7369,7 +7369,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "From the figure describing photoelectric effect, we may infer correctly that\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzschob/ba3d0fc0-8357-4767-bcd5-a0c2a2b67699/5023c4b0-9785-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzschoc.png?format=png)",
+      "questionText": "From the figure describing photoelectric effect, we may infer correctly that\n\n![fig](/question-assets/comedk-pyq/img_f757775c82b912cece7583aa.png)",
       "questionType": "single_correct",
       "options": [
         "Na and Al both have the same threshold frequency",
@@ -7733,7 +7733,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "Carnot cycle of an engine is given below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsekgo/c5c8670a-1b36-4217-a244-35f756aac325/89e95980-9785-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsekgp.png?format=png)\n\nTotal work done by the gas in one cycle is",
+      "questionText": "Carnot cycle of an engine is given below\n\n![fig](/question-assets/comedk-pyq/img_243a5e9aeb513065c61578e6.png)\n\nTotal work done by the gas in one cycle is",
       "questionType": "single_correct",
       "options": [
         "$$\\mu R{T_2}\\log {{{V_2}} \\over {{V_1}}} - \\mu R{T_1}\\log {{{V_3}} \\over {{V_4}}}$$",
@@ -7918,10 +7918,10 @@
       "questionText": "Which graph shows the correct $$v$$ - $$x$$ graph of a freely falling body?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzryz7c/31bc79ad-c5a2-45fd-a8a6-fcb3da7221ed/d85a2380-9783-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzryz7d.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzryubg/d75946e7-31fa-460b-9252-ebda72eb0fc4/d493f3c0-9783-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzryubh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzrypge/ea79c713-5390-40d9-a280-23130639ec19/d0d257e0-9783-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzrypgf.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzrykm0/7f37d5a3-70b5-4a9a-85fe-dbc74202568c/cd146580-9783-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzrykm1.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_73085823b48e3a806565aa7b.png)",
+        "![fig](/question-assets/comedk-pyq/img_e29cd17aa51766a5a6d3c610.png)",
+        "![fig](/question-assets/comedk-pyq/img_ceb7ed9b693bfccc2b2590ef.png)",
+        "![fig](/question-assets/comedk-pyq/img_e36e9d09d240bf076339be84.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "For a freely falling body, $$v^2-u^2=2gx$$ ($$\\therefore u=0$$)\n\nTherefore, $$v^2=2gx$$ or $$x=\\frac{v^2}{2g}$$\n\nThus, graph will be a parabola, symmetric along +ve X-axis.",
@@ -8045,7 +8045,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "A constant current flows from A to B as shown in the figure. What is the direction of current in the circle?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzs675r/0f8e408f-0e3f-4ee7-a952-3a0ecb49728e/a12974f0-9784-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzs675s.png?format=png)",
+      "questionText": "A constant current flows from A to B as shown in the figure. What is the direction of current in the circle?\n\n![fig](/question-assets/comedk-pyq/img_23d178696451c7a794035b8a.png)",
       "questionType": "single_correct",
       "options": [
         "Clockwise",
@@ -8201,7 +8201,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "Two spring of force constant $$k_1$$ and $$k_2$$ are configured as the figure given below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzs1yql/30260bf4-cfa4-4907-a928-6270bf5abff4/2b6b8cd0-9784-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzs1yqm.png?format=png)\n\nThe angular frequency of this configuration is",
+      "questionText": "Two spring of force constant $$k_1$$ and $$k_2$$ are configured as the figure given below\n\n![fig](/question-assets/comedk-pyq/img_035cbe61f4c0256fc4e79dd4.png)\n\nThe angular frequency of this configuration is",
       "questionType": "single_correct",
       "options": [
         "$${{{k_1} + {k_2}} \\over m}$$",
@@ -8487,13 +8487,13 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "Find the final product for the reaction\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzspgkx/a91351a9-af4a-46d6-a673-5191a23b5f16/b8d03a10-9786-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzspgky.png?format=png)",
+      "questionText": "Find the final product for the reaction\n\n![fig](/question-assets/comedk-pyq/img_4e14d2bf2773ee4c4d3c2307.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzspdjf/b4a5bce4-a7ac-4998-883c-ce8d67ce8f8f/b676b9b0-9786-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzspdjg.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzspaxo/d00d6dce-2a65-4dbc-b306-4becb60eccec/b473bdc0-9786-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzspaxp.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsp7y2/700cd6e5-04cf-461b-98fd-57539e9c2d2b/b2249da0-9786-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsp7y3.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsp50w/cedbfdae-0b18-470b-8d55-0570be576a1a/afe2eb00-9786-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsp50x.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_842da648b3708264ff80b6dc.png)",
+        "![fig](/question-assets/comedk-pyq/img_8fffad42dcf827eabfa8f424.png)",
+        "![fig](/question-assets/comedk-pyq/img_511ba8cf7efeb0f3131b00f9.png)",
+        "![fig](/question-assets/comedk-pyq/img_16dd6431e9b7e6a9f6b1392b.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "The final product from this reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztv68v/093a9ac7-1725-42fe-902e-d89eedb28547/40d05ef0-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztv68w.png?format=png)\n\nSo, the correct option is (a).",
@@ -8513,13 +8513,13 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "Reaction\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsyul7/b148d8ae-d85f-4e34-b8a1-e259c0d0a9f9/bdea92b0-9787-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsyul8.png?format=png)\n\nfind the product B.",
+      "questionText": "Reaction\n\n![fig](/question-assets/comedk-pyq/img_8cc97e468dcf5d955110f524.png)\n\nfind the product B.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzt2xbb/f8317469-71f9-4d13-89eb-ce67ba37fe87/2f421370-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzt2xbc.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzt2rhg/24a06485-d02d-42d6-a9d2-e331bf7d5949/2ac14640-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzt2rhh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzt2m0g/a2a83f97-65fb-488a-9736-0d31fb38a853/26871f00-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzt2m0h.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzt2gl9/a0ba86fa-c2af-46e0-9d28-9bfeaecb564b/2256e2d0-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzt2gla.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_ea5fd724427574369c3b9b35.png)",
+        "![fig](/question-assets/comedk-pyq/img_8339f3fa7b63456c248d9d3c.png)",
+        "![fig](/question-assets/comedk-pyq/img_f9823cc1b04d8ea3836219e0.png)",
+        "![fig](/question-assets/comedk-pyq/img_bd550911ec42d3e39252d920.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztx11i/3977b41b-4ace-4d22-b261-e47019d34f87/74697260-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztx11j.png?format=png)",
@@ -9345,7 +9345,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "Arrange stability of the given carbon cation in decreasing order\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzshh1r/56822ddb-9189-40b4-9524-343e5bdf10b6/dab391f0-9785-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzshh1s.png?format=png)",
+      "questionText": "Arrange stability of the given carbon cation in decreasing order\n\n![fig](/question-assets/comedk-pyq/img_3cce1b5668daa5f2a6dfc250.png)",
       "questionType": "single_correct",
       "options": [
         "(iii) > (ii) > (i) > (iv)",
@@ -9426,10 +9426,10 @@
       "questionText": "The hydrocarbon that cannot be prepared effectively by Wurtz reaction",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsskfs/498655a8-dcf7-4fd4-aa2c-ac93e08256e8/0f386f80-9787-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsskft.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsshp1/f1ee31d0-4745-470b-b333-3123205b8430/0d1a2360-9787-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsshp2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsseyb/8fd2befe-3324-4fb2-a9ec-ffee8ef08008/0afbb030-9787-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsseyc.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzssbqh/8b31cadb-41b4-4d37-b21a-03cda2f5ebc1/087f6590-9787-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzssbqi.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_c43f9cb4a61df7cbdf015aae.png)",
+        "![fig](/question-assets/comedk-pyq/img_12708036ed22f7b5ece2de3d.png)",
+        "![fig](/question-assets/comedk-pyq/img_cc695a87790d0e967781c09f.png)",
+        "![fig](/question-assets/comedk-pyq/img_ffe61ffb561bf1a020525a5e.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Wurtz reaction is used to prepare symmetrical alkanes having even number of carbon atoms. Option (b) contains an alkane with odd number of carbon atoms. Thus, it can be prepared by Wurtz reactions.",
@@ -9452,10 +9452,10 @@
       "questionText": "What is the product formed when benzene react with CO and HCl in presence of anhydrous AlCl$$_3$$?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztal7w/6aa3c6a3-a5cc-4358-9df4-2d59ecc38b2b/046362c0-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztal7x.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztah05/dce76b1c-4178-4b1f-8e3e-ededed8dffd0/0121cc50-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztah06.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztad8z/047b1ed8-3821-4f24-9ed6-1243316c616a/fe3b4e30-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztad90.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzta9ie/594a7554-26d3-4cd4-9222-f6f9d17c60ba/fb580460-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzta9if.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_4a88050c34c257132b8fcee6.png)",
+        "![fig](/question-assets/comedk-pyq/img_e9ae4c48a36457bdc2480d41.png)",
+        "![fig](/question-assets/comedk-pyq/img_79dedeee9e18f62ed2349a02.png)",
+        "![fig](/question-assets/comedk-pyq/img_bdc133f5247add0612036b45.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "This is a named reaction known as Gattermann-koch reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu1h2s/22791e48-66ae-4f92-a005-daa1946b4e6c/f0091740-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu1h2t.png?format=png)",
@@ -9475,7 +9475,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "What is the IUPAC name of following compound?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzt7azj/585591b3-2893-4426-8441-dc220b37399d/a90e7ef0-9788-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzt7azk.png?format=png)",
+      "questionText": "What is the IUPAC name of following compound?\n\n![fig](/question-assets/comedk-pyq/img_ba1979ef5aeea32a025d5421.png)",
       "questionType": "single_correct",
       "options": [
         "3, 3-diethynylpenta-1, 4-diene",
@@ -9657,7 +9657,7 @@
       "examType": "COMEDK",
       "year": 2021,
       "shiftOrSet": "Comedk 2021",
-      "questionText": "The oxidation number of Cr in CrO$$_5$$ which has the following structure, is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzsmc8d/4ac372e3-a868-4e18-bc1c-fa73b60d5a92/6206d1d0-9786-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzsmc8e.png?format=png)",
+      "questionText": "The oxidation number of Cr in CrO$$_5$$ which has the following structure, is\n\n![fig](/question-assets/comedk-pyq/img_65035f95abedfcaa894011d2.png)",
       "questionType": "single_correct",
       "options": [
         "+4",
@@ -10701,8 +10701,8 @@
       "questionType": "single_correct",
       "options": [
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzten1w/175c3a26-f02f-4fbd-aeeb-14b7da01a90f/750a7f40-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzten1x.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztehci/d9fa6cd5-4628-46a4-af49-acbe2204f08e/70a24320-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztehcj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztebus/a26f2474-1db3-4180-88e0-239463b47cab/6c642440-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztebut.png?format=png)",
+        "![fig](/question-assets/comedk-pyq/img_4fd6616c8c22e870210ba2bd.png)",
+        "![fig](/question-assets/comedk-pyq/img_bbcc8a2ff909833b2f529b53.png)",
         "None of the above"
       ],
       "correctOptionIndex": 1,
@@ -11711,7 +11711,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "A series L-C-R circuit is connected to an AC source of 220 V and 50 Hz shown in figure. If the readings of the three voltmeters $$V_1,V_2$$ and $$V_3$$ are 65 V, 415 V and 204 V respectively, the value of inductance and capacitance will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzup1n7/98a47312-2160-4902-bb09-9a7c46bbf014/d9658e30-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzup1n8.png?format=png)",
+      "questionText": "A series L-C-R circuit is connected to an AC source of 220 V and 50 Hz shown in figure. If the readings of the three voltmeters $$V_1,V_2$$ and $$V_3$$ are 65 V, 415 V and 204 V respectively, the value of inductance and capacitance will be\n\n![fig](/question-assets/comedk-pyq/img_17662c1dfa13b5787270f205.png)",
       "questionType": "single_correct",
       "options": [
         "2.0 H, 5 $$\\mu$$F",
@@ -11815,7 +11815,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "In the network shown in figure, the equivalent capacitance between points P and Q is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzv3uwo/8e82978a-5ece-478d-b437-db0a7eb96f3e/75546b80-5c2b-11ee-9dc8-b550787765de/file-6y3zli1lmzv3uwp.png?format=png)",
+      "questionText": "In the network shown in figure, the equivalent capacitance between points P and Q is\n\n![fig](/question-assets/comedk-pyq/img_fca8d19ea0c5752e40326c13.png)",
       "questionType": "single_correct",
       "options": [
         "1 $$\\mu$$F",
@@ -11824,7 +11824,7 @@
         "4 $$\\mu$$F"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given network can be simplified as shown in following figure\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzv5fmh/67307898-7e62-4d0a-bfb2-08ed50a3e079/a1246490-5c2b-11ee-9dc8-b550787765de/file-6y3zli1lmzv5fmi.png?format=png)\n\nThe equivalent capacitance between P and Q is given by\n\n$${1 \\over {{C_{eq}}}} = {1 \\over 3} + {1 \\over 3} + {1 \\over 3} = 1\\,\\mu F$$\n\n$${C_{eq}} = 1\\,\\mu F$$",
+      "explanation": "The given network can be simplified as shown in following figure\n\n![fig](/question-assets/comedk-pyq/img_1e672bdd6dff307330dd662e.png)\n\nThe equivalent capacitance between P and Q is given by\n\n$${1 \\over {{C_{eq}}}} = {1 \\over 3} + {1 \\over 3} + {1 \\over 3} = 1\\,\\mu F$$\n\n$${C_{eq}} = 1\\,\\mu F$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -11902,7 +11902,7 @@
         "$${R \\over {2\\pi  - 2}}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuwx50/74bd486c-ae68-44df-8737-0b65b4e4f429/b463b840-5c2a-11ee-9dc8-b550787765de/file-6y3zli1lmzuwx51.png?format=png)\n\nRadius of the circular disc $$=R$$\n\nSuppose, centre of mass of remaining portion is at a distance $$C_2$$ from the centre $$C$$.\n\nNow, $$A_1\\left(C C_1\\right)=A_2\\left(C C_2\\right)$$\n\n$$\\therefore CC_2=\\frac{A_1}{A_2}(CC_2)$$\n\nFor square, $$(\\text { side })^2+(\\text { side })^2=(\\text { radius })^2$$\n\n$$\\begin{array}{r}\n2(\\text { side })^2=R^2 \\\\\n(\\text { side })^2=\\frac{R^2}{2} \\\\\n\\text { side }=\\frac{R}{\\sqrt{2}}\n\\end{array}$$\n\nNow, $$A_1\\left(C C_1\\right)=A_2\\left(C C_2\\right)$$\n\n$$A_1=$$ area of the square $$=\\left(\\frac{R}{\\sqrt{2}}\\right)^2$$\n\n$$A_2=$$ area of the remaining part of the circle\n\n$$=\\pi R^2-\\left(\\frac{R}{\\sqrt{2}}\\right)^2$$\n\n$$\\begin{aligned}\nC C_2 & =\\frac{\\left(\\frac{R}{\\sqrt{2}}\\right)^2}{\\pi R^2-\\left(\\frac{R}{\\sqrt{2}}\\right)^2}\\left(\\frac{R}{2}\\right) \\\\\n& =\\frac{R^2}{2\\left(\\pi R^2-\\frac{R^2}{2}\\right)} \\cdot \\frac{R}{2} \\\\\n& =\\frac{R^2}{2 \\pi R^2-R^2} \\cdot \\frac{R}{2} \\\\\n& =\\frac{R \\cdot R \\cdot R}{R^2(2 \\pi-1) 2}=\\frac{R}{4 \\pi-2}\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_c13624f60cb2b03fbc6532fb.png)\n\nRadius of the circular disc $$=R$$\n\nSuppose, centre of mass of remaining portion is at a distance $$C_2$$ from the centre $$C$$.\n\nNow, $$A_1\\left(C C_1\\right)=A_2\\left(C C_2\\right)$$\n\n$$\\therefore CC_2=\\frac{A_1}{A_2}(CC_2)$$\n\nFor square, $$(\\text { side })^2+(\\text { side })^2=(\\text { radius })^2$$\n\n$$\\begin{array}{r}\n2(\\text { side })^2=R^2 \\\\\n(\\text { side })^2=\\frac{R^2}{2} \\\\\n\\text { side }=\\frac{R}{\\sqrt{2}}\n\\end{array}$$\n\nNow, $$A_1\\left(C C_1\\right)=A_2\\left(C C_2\\right)$$\n\n$$A_1=$$ area of the square $$=\\left(\\frac{R}{\\sqrt{2}}\\right)^2$$\n\n$$A_2=$$ area of the remaining part of the circle\n\n$$=\\pi R^2-\\left(\\frac{R}{\\sqrt{2}}\\right)^2$$\n\n$$\\begin{aligned}\nC C_2 & =\\frac{\\left(\\frac{R}{\\sqrt{2}}\\right)^2}{\\pi R^2-\\left(\\frac{R}{\\sqrt{2}}\\right)^2}\\left(\\frac{R}{2}\\right) \\\\\n& =\\frac{R^2}{2\\left(\\pi R^2-\\frac{R^2}{2}\\right)} \\cdot \\frac{R}{2} \\\\\n& =\\frac{R^2}{2 \\pi R^2-R^2} \\cdot \\frac{R}{2} \\\\\n& =\\frac{R \\cdot R \\cdot R}{R^2(2 \\pi-1) 2}=\\frac{R}{4 \\pi-2}\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -11954,7 +11954,7 @@
         "0.5 A"
       ],
       "correctOptionIndex": 1,
-      "explanation": "From figure,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuliic/f0d8a309-e0b9-49e1-adce-77b7a3680a07/77301b40-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzuliid.png?format=png)\n\n$$\\begin{aligned}\n& \\text { Shunt current }=i-i_g \\\\\n& \\text { galvanometer current }=i_{\\mathrm{g}} \\\\\n& i=\\text { total current } \\\\\n& \\therefore  \n i=1.5 \\mathrm{~A} \\\\\n\\end{aligned}$$\n\nBy KVL,\n\n$$i_g-G=\\left(i-i_g\\right) S$$\n\nPutting $$G=4 \\Omega$$ and $$S=2 \\Omega$$ and $$i=1.5 \\mathrm{~A}$$\n\n$$\\begin{aligned}& \\therefore \\quad i_g \\times 4=\\left(1.5-i_g\\right) \\times 2 \\\\\n& 4 i_g=3-2 i_g \\\\\n& 6 i_g=3 \\Rightarrow i_g=0.5 \\mathrm{~A} \\\\\n\\end{aligned}$$\n\n$$\\therefore$$ Current passing through shunt $$=i-i_g$$\n\n$$=1.5-0.5=1 \\mathrm{~A}$$",
+      "explanation": "From figure,\n\n![fig](/question-assets/comedk-pyq/img_55a95ecb9b37907e129dd8dd.png)\n\n$$\\begin{aligned}\n& \\text { Shunt current }=i-i_g \\\\\n& \\text { galvanometer current }=i_{\\mathrm{g}} \\\\\n& i=\\text { total current } \\\\\n& \\therefore  \n i=1.5 \\mathrm{~A} \\\\\n\\end{aligned}$$\n\nBy KVL,\n\n$$i_g-G=\\left(i-i_g\\right) S$$\n\nPutting $$G=4 \\Omega$$ and $$S=2 \\Omega$$ and $$i=1.5 \\mathrm{~A}$$\n\n$$\\begin{aligned}& \\therefore \\quad i_g \\times 4=\\left(1.5-i_g\\right) \\times 2 \\\\\n& 4 i_g=3-2 i_g \\\\\n& 6 i_g=3 \\Rightarrow i_g=0.5 \\mathrm{~A} \\\\\n\\end{aligned}$$\n\n$$\\therefore$$ Current passing through shunt $$=i-i_g$$\n\n$$=1.5-0.5=1 \\mathrm{~A}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -11980,7 +11980,7 @@
         "3.25 W"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, emf of cell, $$E=2V$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuz2pm/60bc8d9d-e0e1-48d6-8e60-5a311fc8e3c4/f04ffda0-5c2a-11ee-9dc8-b550787765de/file-6y3zli1lmzuz2pn.png?format=png)\n\nLoad resistance, $$R_L=1.5~\\Omega$$\n\nCurrent flowing the circuit is\n\n$$I=\\frac{E}{R+r}$$\n\nPower transferred to the load, R,\n\n$$P = {I^2}R = {\\left( {{E \\over {R + r}}} \\right)^2}\\,.\\,R = {{{E^2}R} \\over {{{(R + r)}^2}}}$$\n\nPower P will be maximum, if\n\n$$dP/dR = 0$$\n\n$$ \\Rightarrow {d \\over {dR}}{{{E^2}R} \\over {{{(R + r)}^2}}} = 0$$\n\n$$\n\\begin{array}{ll}\n\\Rightarrow & \\frac{E^2(R+r)^2-E^2 \\cdot R \\cdot 2(R+r)}{(R+r)^3}=0 \\\\\n\\Rightarrow & E^2(R+r)[R+r-2 R]=0 \\\\\n\\Rightarrow & E^2(R+r)(r-R)=0 \\\\\n\\Rightarrow & r-R=0 \\\\\n\\Rightarrow & r=R\n\\end{array}$$\n\n$$\\therefore$$ Maximum power, $$P=\\frac{E^2 R}{(R+r)^2}=\\frac{E^2 R}{(R+R)^2}=\\frac{E^2}{4 R}$$\n\n$$\\Rightarrow \\quad P=\\frac{2^2}{4 \\times 1.5}=\\frac{1}{3}=0.33 \\mathrm{~W}$$",
+      "explanation": "Given, emf of cell, $$E=2V$$\n\n![fig](/question-assets/comedk-pyq/img_f95b95d23fb62e21b7f15a18.png)\n\nLoad resistance, $$R_L=1.5~\\Omega$$\n\nCurrent flowing the circuit is\n\n$$I=\\frac{E}{R+r}$$\n\nPower transferred to the load, R,\n\n$$P = {I^2}R = {\\left( {{E \\over {R + r}}} \\right)^2}\\,.\\,R = {{{E^2}R} \\over {{{(R + r)}^2}}}$$\n\nPower P will be maximum, if\n\n$$dP/dR = 0$$\n\n$$ \\Rightarrow {d \\over {dR}}{{{E^2}R} \\over {{{(R + r)}^2}}} = 0$$\n\n$$\n\\begin{array}{ll}\n\\Rightarrow & \\frac{E^2(R+r)^2-E^2 \\cdot R \\cdot 2(R+r)}{(R+r)^3}=0 \\\\\n\\Rightarrow & E^2(R+r)[R+r-2 R]=0 \\\\\n\\Rightarrow & E^2(R+r)(r-R)=0 \\\\\n\\Rightarrow & r-R=0 \\\\\n\\Rightarrow & r=R\n\\end{array}$$\n\n$$\\therefore$$ Maximum power, $$P=\\frac{E^2 R}{(R+r)^2}=\\frac{E^2 R}{(R+R)^2}=\\frac{E^2}{4 R}$$\n\n$$\\Rightarrow \\quad P=\\frac{2^2}{4 \\times 1.5}=\\frac{1}{3}=0.33 \\mathrm{~W}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -12234,10 +12234,10 @@
       "questionText": "Which of the following diagram represents the variation of the electric field with distance r from the centre of a uniformly charged non-conducting sphere of radius R?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuasoi/ced03235-b7c3-4e60-8cfe-63ed37a74d83/4d24f920-5c28-11ee-9dc8-b550787765de/file-6y3zli1lmzuasoj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuanlq/6acc6fb7-8130-4134-ae70-8de10402e1c5/4938f1e0-5c28-11ee-9dc8-b550787765de/file-6y3zli1lmzuanlr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuaiml/0a1da314-55d8-4e89-9f8f-e9b66d4e8109/4560e7d0-5c28-11ee-9dc8-b550787765de/file-6y3zli1lmzuaimm.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuadhe/bf8bce07-73b5-4e19-a92b-30b981380d86/4167c130-5c28-11ee-9dc8-b550787765de/file-6y3zli1lmzuadhf.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_ba7492b0e60f2cd760bd815f.png)",
+        "![fig](/question-assets/comedk-pyq/img_64e61ce990b1f4f89d80becf.png)",
+        "![fig](/question-assets/comedk-pyq/img_5bb7e760769f3c681bdb3310.png)",
+        "![fig](/question-assets/comedk-pyq/img_6cc00554c50e72684c4184e5.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "The electric field intensity at a point lying outside the sphere (non-conducting) is\n\n$$E = {1 \\over {4\\pi {\\varepsilon _0}}}\\,.\\,{q \\over {{r^2}}}$$\n\n$$ \\Rightarrow E \\propto {1 \\over {{r^2}}}$$\n\nThe electric field intensity at the sphere $$(r=R)$$,\n\n$$\\begin{aligned}\n& E=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{q}{R^2} \\\\\n\\Rightarrow & E \\propto \\frac{1}{R^2}\n\\end{aligned}$$\n\nwhere, $$R$$ being the radius of sphere.\n\nThe electric field intensity inside the sphere is\n\n$$\\begin{array}{ll}\n\\Rightarrow & E=\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{q r}{R^3} \\\\\n\\Rightarrow & E \\propto r\n\\end{array}$$\n\nAt the centre of sphere, $$E=0$$\n\nHence, option (c) is correct representation.",
@@ -12387,7 +12387,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "An ideal gas is taken through the cycle A $$\\to$$ B $$\\to$$ C $$\\to$$ A, as shown in the figure. If the net heat supplied to the gas in the cycle is 5 J, the work done by the gas in the process \nC $$\\to$$ A is,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuscsh/a6658d3e-139a-4716-93b9-e228036e2968/356f4310-5c2a-11ee-9dc8-b550787765de/file-6y3zli1lmzuscsi.png?format=png)",
+      "questionText": "An ideal gas is taken through the cycle A $$\\to$$ B $$\\to$$ C $$\\to$$ A, as shown in the figure. If the net heat supplied to the gas in the cycle is 5 J, the work done by the gas in the process \nC $$\\to$$ A is,\n\n![fig](/question-assets/comedk-pyq/img_d1d261c848664589499d311c.png)",
       "questionType": "single_correct",
       "options": [
         "$$-5$$ J",
@@ -12465,7 +12465,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "From the following p-V diagram, an ideal gas undergoing a change of state from A to B. Four different processes I, II, III and IV as shown in the figure may lead to same change of state.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzu3tai/bcf4c912-d668-4873-aa43-8233e7e2897f/8af3d6a0-5c27-11ee-9dc8-b550787765de/file-6y3zli1lmzu3taj.png?format=png)",
+      "questionText": "From the following p-V diagram, an ideal gas undergoing a change of state from A to B. Four different processes I, II, III and IV as shown in the figure may lead to same change of state.\n\n![fig](/question-assets/comedk-pyq/img_2da8a34d72dfb67a9464d2cf.png)",
       "questionType": "single_correct",
       "options": [
         "work done is maximum in case I",
@@ -12624,10 +12624,10 @@
       "questionText": "The displacement $$x$$ of a particle in a straight line motion is given by $$x=1-t-t^2$$. The correct representation of the motion is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzui4wi/038bf758-16c2-4994-aeed-796fa0c89646/193ff320-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzui4wj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuhzw9/41db5d08-b865-4f8d-8911-c878118f272c/1561ce90-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzuhzwa.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuhv0s/a1473c9c-d562-42c4-b227-ea3e1b880362/119de8c0-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzuhv0t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuhqgy/f3fa1843-1f2c-4bc9-8cd4-881bd142f1ed/0e19f220-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzuhqgz.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_8ad7d31368658839ec0b6ef1.png)",
+        "![fig](/question-assets/comedk-pyq/img_cef7ba630e03d2935bce877d.png)",
+        "![fig](/question-assets/comedk-pyq/img_560d4e08ac72d3167c98fc20.png)",
+        "![fig](/question-assets/comedk-pyq/img_36f749c87161325238e941bc.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "If we differentiate the equation of motion, $$x=1-t-t^2$$ w.r.t. time, we get velocity.\n\n$$v=\\frac{dx}{dt}=-1-2t$$\n\nComparing with $$v=u+at$$, we have $$u=-1~\\mathrm{ms^{-1}}$$ and $$a=-2~\\mathrm{ms^{-2}}$$\n\nAt $$t=0,x=1$$ m. Then, $$u$$ and $$a$$ both are negative.\n\nHence, $$x$$-coordinate of particle will go on decreasing.",
@@ -12699,7 +12699,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "A regular hexagon of side $$m$$ which is a wire of length 24 m is coiled on that hexagon. If current in hexagon is $$I$$, then the magnetic moment,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuqbsl/f218efdd-8464-40d8-accb-8a70312f1778/fd0bd650-5c29-11ee-9dc8-b550787765de/file-6y3zli1lmzuqbsm.png?format=png)",
+      "questionText": "A regular hexagon of side $$m$$ which is a wire of length 24 m is coiled on that hexagon. If current in hexagon is $$I$$, then the magnetic moment,\n\n![fig](/question-assets/comedk-pyq/img_9b2590f34a0be8e52481ccd6.png)",
       "questionType": "single_correct",
       "options": [
         "$$6\\sqrt3~Im^2$$",
@@ -12760,7 +12760,7 @@
         "$$\\frac{d}{4}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "From two similar triangles,\n\n$$\\frac{f}{\\frac{d}{2}}=\\frac{f}{2f}$$\n\n$$h=\\frac{d}{4}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzu0v3g/02afac61-f7ca-43a8-a29e-39d430c5ce95/38eb2ac0-5c27-11ee-9dc8-b550787765de/file-6y3zli1lmzu0v3h.png?format=png)",
+      "explanation": "From two similar triangles,\n\n$$\\frac{f}{\\frac{d}{2}}=\\frac{f}{2f}$$\n\n$$h=\\frac{d}{4}$$\n\n![fig](/question-assets/comedk-pyq/img_7ab8b9baab2fdbe84e14786e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -12855,7 +12855,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "Which of the following gate give the similar output as the output of circuit diagram shown in the figure?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzuu6ob/17a9bba5-9e78-4590-adfc-09ac6f50f321/685421b0-5c2a-11ee-9dc8-b550787765de/file-6y3zli1lmzuu6oc.png?format=png)",
+      "questionText": "Which of the following gate give the similar output as the output of circuit diagram shown in the figure?\n\n![fig](/question-assets/comedk-pyq/img_b79841a2369ca2446aa975ec.png)",
       "questionType": "single_correct",
       "options": [
         "AND gate",
@@ -12942,7 +12942,7 @@
         "$$10\\sqrt3$$ kg-W"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzv72p5/0c84b8e0-ac28-442c-8803-0017cd19486d/cec68590-5c2b-11ee-9dc8-b550787765de/file-6y3zli1lmzv72p6.png?format=png)\n\nFrom the diagram we get,\n\n$$\\tan 30^\\circ  = {1 \\over {\\sqrt 3 }} = {x \\over {10}}$$\n\n$$ \\Rightarrow x = {{10} \\over {\\sqrt 3 }}$$",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_a44f17de9a4f53d612604562.png)\n\nFrom the diagram we get,\n\n$$\\tan 30^\\circ  = {1 \\over {\\sqrt 3 }} = {x \\over {10}}$$\n\n$$ \\Rightarrow x = {{10} \\over {\\sqrt 3 }}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13046,7 +13046,7 @@
         "4.67 $$\\times$$ 10^{3} Hz, 4.34 $$\\times$$ 10^{3} Hz"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzudq0i/6e98ce82-a37d-4214-92da-f96088fb4cae/9e830d20-5c28-11ee-9dc8-b550787765de/file-6y3zli1lmzudq0j.png?format=png)\n\nFrequency received by bat after reflection from wall-1,\n\n$${f_1} = f\\left[ {{{v + u} \\over {v - u}}} \\right] = 4.5 \\times {10^4}\\left[ {{{330 + 6} \\over {330 - 6}}} \\right]$$\n\nGiven, $$f = 4.5 \\times {10^4}$$ Hz\n\n$$ \\Rightarrow {f_1} = 4.67 \\times {10^4}$$ Hz\n\nFrequency received by bat after reflection from wall-2,\n\n$${f_2} = f\\left[ {{{v - u} \\over {v + u}}} \\right]$$\n\n$$ = 4.5 \\times {10^4}\\left[ {{{330 - 6} \\over {300 + 6}}} \\right]$$\n\n$$ = 4.34 \\times {10^4}$$ Hz",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_12c4c18553b4b556f505e049.png)\n\nFrequency received by bat after reflection from wall-1,\n\n$${f_1} = f\\left[ {{{v + u} \\over {v - u}}} \\right] = 4.5 \\times {10^4}\\left[ {{{330 + 6} \\over {330 - 6}}} \\right]$$\n\nGiven, $$f = 4.5 \\times {10^4}$$ Hz\n\n$$ \\Rightarrow {f_1} = 4.67 \\times {10^4}$$ Hz\n\nFrequency received by bat after reflection from wall-2,\n\n$${f_2} = f\\left[ {{{v - u} \\over {v + u}}} \\right]$$\n\n$$ = 4.5 \\times {10^4}\\left[ {{{330 - 6} \\over {300 + 6}}} \\right]$$\n\n$$ = 4.34 \\times {10^4}$$ Hz",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13063,7 +13063,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "A source of sound emits sound waves at frequency $$f_0$$. It is moving towards an observer with fixed speed $${v_s}$$ ($${v_s},v$$, where $$v$$ is the speed of sound in air.) If the observers were to move towards the source with speed $$v_0$$, one of the following two graphs (A and B) will give the correct variation of the frequency $$f$$ heard by the observer as $$v_0$$ is changed.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzv0xmj/8c607e64-7c75-485a-9094-42106f9a81b8/240090b0-5c2b-11ee-9dc8-b550787765de/file-6y3zli1lmzv0xmk.png?format=png)\n\nThe variation of $$f$$ with $$v_0$$ is given correctly by",
+      "questionText": "A source of sound emits sound waves at frequency $$f_0$$. It is moving towards an observer with fixed speed $${v_s}$$ ($${v_s},v$$, where $$v$$ is the speed of sound in air.) If the observers were to move towards the source with speed $$v_0$$, one of the following two graphs (A and B) will give the correct variation of the frequency $$f$$ heard by the observer as $$v_0$$ is changed.\n\n![fig](/question-assets/comedk-pyq/img_cd99b4946597381ea3c602eb.png)\n\nThe variation of $$f$$ with $$v_0$$ is given correctly by",
       "questionType": "single_correct",
       "options": [
         "graph A with slope $$ = {{{f_0}} \\over {(v + {v_s})}}$$",
@@ -13167,7 +13167,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "The major product in the given reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0wht8m/f1eccca2-8d6b-4dc2-8fe3-1a116340c6dc/ab25ce60-5cbd-11ee-a4ae-772ddf307efb/file-6y3zli1ln0wht8n.png?format=png)",
+      "questionText": "The major product in the given reaction is\n\n![fig](/question-assets/comedk-pyq/img_e8f074b69865ce6de62a568c.png)",
       "questionType": "single_correct",
       "options": [
         "toluene",
@@ -13176,7 +13176,7 @@
         "o-methyl benzene"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Phenol is converted to benzene on heating with zinc dust.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0whp7p/d2a300f3-f7ed-4d39-8e07-a205c9f161fd/a809c150-5cbd-11ee-a4ae-772ddf307efb/file-6y3zli1ln0whp7q.png?format=png)\n\nHence, benzene is the major product.",
+      "explanation": "Phenol is converted to benzene on heating with zinc dust.\n\n![fig](/question-assets/comedk-pyq/img_ed1a8a7817d5aea769be2f37.png)\n\nHence, benzene is the major product.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13222,13 +13222,13 @@
       "questionText": "Find the product formed for the given reaction.\n\n$$\\mathrm{{C_6}{H_5}CHO + {H_3}C - C{H_2} - CHO\\buildrel {Dil.\\,NaOH/\\Delta } \\over\n \\longrightarrow}$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0wdeg5/14fa929c-4606-47ba-b13a-04066e539279/307c4950-5cbd-11ee-a4ae-772ddf307efb/file-6y3zli1ln0wdeg6.png?format=png)",
+        "![fig](/question-assets/comedk-pyq/img_1b311bd49b1b5bdddfd4789f.png)",
         "$$\\mathrm{{C_6}{H_5} - C{H_2}C{H_2}C{H_2}CHO}$$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0wdbjn/8a2808fe-b4e9-45e4-9022-b0f86fcdd156/2e3e4030-5cbd-11ee-a4ae-772ddf307efb/file-6y3zli1ln0wdbjo.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0wd8eo/09447ec4-5279-48f5-b524-43babd8db0e9/2bd1ad00-5cbd-11ee-a4ae-772ddf307efb/file-6y3zli1ln0wd8ep.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_854baa8e1cda339092ebac52.png)",
+        "![fig](/question-assets/comedk-pyq/img_f978150ffdfe55ce023a8a51.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0wd4z9/6bb4efca-8a96-4812-8db9-064da527cb72/292bba50-5cbd-11ee-a4ae-772ddf307efb/file-6y3zli1ln0wd4za.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_53dae26f3a60e294ad629b00.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13245,16 +13245,16 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "X and Y in the following reactions are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0up726/bc673b2f-4447-4cff-9c63-b38b1bca10fd/a63ad1e0-5cb6-11ee-9049-ab68e4fb7d56/file-6y3zli1ln0up727.png?format=png)",
+      "questionText": "X and Y in the following reactions are\n\n![fig](/question-assets/comedk-pyq/img_dffa6140c68261d4eef03ddd.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0up3s7/22f1ccf5-0069-4563-a736-39ac0bd80841/a3b2c770-5cb6-11ee-9049-ab68e4fb7d56/file-6y3zli1ln0up3s8.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0up0ox/80ae98d4-2bee-4570-9f9e-d0ecf1388614/a14f8310-5cb6-11ee-9049-ab68e4fb7d56/file-6y3zli1ln0up0oy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0uoxna/78d2d48d-642b-42ee-aff3-4989264ab5c0/9ef53f60-5cb6-11ee-9049-ab68e4fb7d56/file-6y3zli1ln0uoxnb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0uoup1/a9da4b22-c1b1-405a-be71-67ba83587ece/9cadc060-5cb6-11ee-9049-ab68e4fb7d56/file-6y3zli1ln0uoup2.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_0d429604edeea4de2318d05f.png)",
+        "![fig](/question-assets/comedk-pyq/img_979897019b24afb6bb412a03.png)",
+        "![fig](/question-assets/comedk-pyq/img_451e226e3e298a949dd1f4f4.png)",
+        "![fig](/question-assets/comedk-pyq/img_8be83b369da3887004ef5b11.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0upagp/e44b626c-ebf9-4ada-b510-181ea5f32e5f/a8dbe290-5cb6-11ee-9049-ab68e4fb7d56/file-6y3zli1ln0upagq.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_f48968eb5c91f891a90fe8dd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13566,7 +13566,7 @@
         "(iii), (iv), (vi)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln1o727g/01f28123-6d4e-4697-ac56-4883c30c10e4/ffca62c0-5d29-11ee-82a9-b9c82dabeb87/file-6y3zli1ln1o727h.png?format=png)\n\nDipole moments cancel out reach other in CCl$$_4$$ and CO$$_2$$ resulting in net dipole moment as zero because these are symmetrical structures.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln1o6xep/16781977-e523-4665-a62d-8d406efada76/fc157110-5d29-11ee-82a9-b9c82dabeb87/file-6y3zli1ln1o6xeq.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_095e46276ed57e08736696ab.png)\n\nDipole moments cancel out reach other in CCl$$_4$$ and CO$$_2$$ resulting in net dipole moment as zero because these are symmetrical structures.\n\n![fig](/question-assets/comedk-pyq/img_add13410b7b55d03155e9b11.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13592,7 +13592,7 @@
         "1.25"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The structure of PO$$_4^{3-}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w0cip/2d484d3e-6029-4b8c-896e-5d6e9ddc30b4/c579fd10-5cbb-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w0ciq.png?format=png)\n\nBond order $$=\\mathrm{\\frac{Number\\,of\\,bonds}{Number\\,of\\,resonating\\,structure}}$$\n\n$$=\\frac{5}{4}=1.25$$",
+      "explanation": "The structure of PO$$_4^{3-}$$ is\n\n![fig](/question-assets/comedk-pyq/img_845e8db24a542253beb449a5.png)\n\nBond order $$=\\mathrm{\\frac{Number\\,of\\,bonds}{Number\\,of\\,resonating\\,structure}}$$\n\n$$=\\frac{5}{4}=1.25$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13843,16 +13843,16 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "Identify the product formed in the given reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w7nh5/8e645278-9723-481f-8377-439a74d7701e/909ab890-5cbc-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w7nh6.png?format=png)",
+      "questionText": "Identify the product formed in the given reaction.\n\n![fig](/question-assets/comedk-pyq/img_a146db80765c84e7035af24b.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w7juj/60e6b521-5de2-47a3-859b-3a505265e3a5/8dcd40b0-5cbc-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w7juk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w7fm1/a2226236-20d6-43b1-910d-e75b47f922e9/8a878b90-5cbc-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w7fm2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w7bnf/2c3d2f42-a45a-4d8a-a16a-418af913bd64/877828b0-5cbc-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w7bng.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w77iu/dfa59d1a-6895-4354-8fff-4e9595cd124c/8447f760-5cbc-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w77iv.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_34bd4e7e4b62a786f5e078cb.png)",
+        "![fig](/question-assets/comedk-pyq/img_d374d629d69e39096ecdbe89.png)",
+        "![fig](/question-assets/comedk-pyq/img_5d2da823fa4e9ae35ba0d138.png)",
+        "![fig](/question-assets/comedk-pyq/img_2eb15cfb67634aafa2f94b88.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Complete reaction of the given reaction is as follows:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0w7ql9/9af99545-3174-4452-bc59-ef4eef664091/930290d0-5cbc-11ee-a4ae-772ddf307efb/file-6y3zli1ln0w7qla.png?format=png)",
+      "explanation": "Complete reaction of the given reaction is as follows:\n\n![fig](/question-assets/comedk-pyq/img_f3c86c967851656889da0b85.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -13878,7 +13878,7 @@
         "Triphenylamine"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0vulp7/5d1ce770-d7b0-44fe-9885-aa46cd9eb43f/25b6a2b0-5cbb-11ee-a4ae-772ddf307efb/file-6y3zli1ln0vulp8.png?format=png)\n\ni.e. benzylamine is the most basic among other given options because lone pairs of N are available for donation.\n\nwhereas lone pair of N in aniline, diphenylamine and triphenyl amine are delocalised over the benzene ring, hence are not available for donation, making them weaker bases.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0vuh81/0e33b8c8-fd8f-41bd-9fc6-005e1ae75fe0/22415210-5cbb-11ee-a4ae-772ddf307efb/file-6y3zli1ln0vuh82.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_ed4fd9628f23d6a0c3711a9b.png)\n\ni.e. benzylamine is the most basic among other given options because lone pairs of N are available for donation.\n\nwhereas lone pair of N in aniline, diphenylamine and triphenyl amine are delocalised over the benzene ring, hence are not available for donation, making them weaker bases.\n\n![fig](/question-assets/comedk-pyq/img_e90ff2faa3ad899591f3c63f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14060,7 +14060,7 @@
         "inversion of configuration"
       ],
       "correctOptionIndex": 3,
-      "explanation": "S_{N}2 mechanism\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lmzv9pwq/3390118d-cb2e-400b-94f9-6593be7a8418/1852cca0-5c2c-11ee-9dc8-b550787765de/file-6y3zli1lmzv9pwr.png?format=png)\n\nInversion of configuration takes place. There is no carbocation formation.",
+      "explanation": "S_{N}2 mechanism\n\n![fig](/question-assets/comedk-pyq/img_38ec0c6434d2d107b6d07d6b.png)\n\nInversion of configuration takes place. There is no carbocation formation.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14103,7 +14103,7 @@
       "examType": "COMEDK",
       "year": 2022,
       "shiftOrSet": "Comedk 2022",
-      "questionText": "What can be A and B in the following reaction?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0vks8d/9ccc2e95-5629-4c10-aac9-3921db309bac/14ab09d0-5cba-11ee-a4ae-772ddf307efb/file-6y3zli1ln0vks8e.png?format=png)",
+      "questionText": "What can be A and B in the following reaction?\n\n![fig](/question-assets/comedk-pyq/img_577e8090d58f6331b9673a3e.png)",
       "questionType": "single_correct",
       "options": [
         "| A\n     | B\n  \n\n  \n\n     | $$\\mathrm{HBr}$$\n     | $$\\mathrm{alc. ~KOH}$$",
@@ -14112,7 +14112,7 @@
         "| A\n     | B\n  \n\n  \n\n     | $$\\mathrm{HBr}$$\n     | $$\\mathrm{aq. ~KOH,\\Delta}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0vlzgu/aa99b5cb-7fe3-4eb9-9b7a-a36dd5a6014f/361125f0-5cba-11ee-a4ae-772ddf307efb/file-6y3zli1ln0vlzgv.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_dba8db254935317cd842331b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14372,7 +14372,7 @@
         "$$\\frac{5}{4}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1ln0virhn/78e133fb-e325-4d2e-bf3d-87c3f99cfe6c/dc79f7b0-5cb9-11ee-a4ae-772ddf307efb/file-6y3zli1ln0virho.png?format=png)\n\n5 moles of C$$_2$$O$$_4^{2-}$$ need 2 moles of KMnO$$_4$$.\n\n1 mole of C$$_2$$O$$_4^{2-}$$ would need = $$\\frac{2}{5}$$ mole of KMnO$$_4$$.",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_ffccde692ebbc88b19538627.png)\n\n5 moles of C$$_2$$O$$_4^{2-}$$ need 2 moles of KMnO$$_4$$.\n\n1 mole of C$$_2$$O$$_4^{2-}$$ would need = $$\\frac{2}{5}$$ mole of KMnO$$_4$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15334,7 +15334,7 @@
         "40"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, constraints are $$x\\ge0,y\\ge0,x+y\\ge5$$ and $$3x+y\\le9$$ and $$z=12x+3y$$\n\nHere, feasible region is OABCO.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lito4zzq/fa0693cd-74ae-4203-8975-c535691e4929/a3c02d60-0992-11ee-a7a0-cd87ad84ee08/file-6y3zli1lito4zzr.png?format=png)\n\nAt point $$O(0,0),z=12(0)+3(0)=0$$\n\nAt point $$A(3,0),z=12(3)+3(0)=36$$\n\nAt point $$B(2,3),z=12(2)+3(3)=33$$\n\nAt point $$C(0,5),z=12(0)+3(5)=15$$\n\nHence, maximum value of z is 36.",
+      "explanation": "Given, constraints are $$x\\ge0,y\\ge0,x+y\\ge5$$ and $$3x+y\\le9$$ and $$z=12x+3y$$\n\nHere, feasible region is OABCO.\n\n![fig](/question-assets/comedk-pyq/img_3add2cf8d11753eba3bf3046.png)\n\nAt point $$O(0,0),z=12(0)+3(0)=0$$\n\nAt point $$A(3,0),z=12(3)+3(0)=36$$\n\nAt point $$B(2,3),z=12(2)+3(3)=33$$\n\nAt point $$C(0,5),z=12(0)+3(5)=15$$\n\nHence, maximum value of z is 36.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15360,7 +15360,7 @@
         "None of these"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Feasible region ABCA and Z = 4x + 2y\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lito3ml9/23359d61-a741-4f33-989c-805eeb612e07/7d96bcd0-0992-11ee-a7a0-cd87ad84ee08/file-6y3zli1lito3mla.png?format=png)\n\nAt point C(9, 5), Z = 4 $$\\times$$ 9 + 2 $$\\times$$ 5 = 46\n\nAt point A(11.5, 0), Z = 4 $$\\times$$ 11.5 + 2 $$\\times$$ 0 = 46\n\nAt point B(24, 0), Z = 4 $$\\times$$ 24 + 0 = 96\n\nHence, maximum value of Z is 96.",
+      "explanation": "Feasible region ABCA and Z = 4x + 2y\n\n![fig](/question-assets/comedk-pyq/img_f4f00900d7bba9fd943ac732.png)\n\nAt point C(9, 5), Z = 4 $$\\times$$ 9 + 2 $$\\times$$ 5 = 46\n\nAt point A(11.5, 0), Z = 4 $$\\times$$ 11.5 + 2 $$\\times$$ 0 = 46\n\nAt point B(24, 0), Z = 4 $$\\times$$ 24 + 0 = 96\n\nHence, maximum value of Z is 96.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15380,13 +15380,13 @@
       "questionText": "Shade the feasible region for the inequations $$6x+4y\\le120, 3x+10y\\le180,x,y\\ge0$$ in a rough figure.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1litnyy7m/e9915950-3637-44df-9518-046d3d76e466/fb852920-0991-11ee-a7a0-cd87ad84ee08/file-6y3zli1litnyy7n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1litnz35c/1b055832-e0f0-4c97-ab37-a346b163673e/ff556b00-0991-11ee-a7a0-cd87ad84ee08/file-6y3zli1litnz35d.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1litnz83i/1310967d-d027-4344-ae45-3f09c47d62fa/03281de0-0992-11ee-a7a0-cd87ad84ee08/file-6y3zli1litnz83j.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1litnzd5h/cfdffdc2-4d45-455a-9161-654f9c12de11/070fb850-0992-11ee-a7a0-cd87ad84ee08/file-6y3zli1litnzd5i.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_359bf2a9d1429cd0347a85f0.png)",
+        "![fig](/question-assets/comedk-pyq/img_5f434d7005e0c8df67dc9e49.png)",
+        "![fig](/question-assets/comedk-pyq/img_bcc111dda5a7aaa01d1f569e.png)",
+        "![fig](/question-assets/comedk-pyq/img_262d00c0151027e35c26e24b.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given constraints are\n\n$$6x+4y\\le120, 3x+10y\\le180,x,y\\ge0$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lito1f3l/9be3d7ae-facc-4634-a3ac-1db23cd92278/402f2210-0992-11ee-a7a0-cd87ad84ee08/file-6y3zli1lito1f3m.png?format=png)\n\nHere, OABCO is the required feasible region whose corner points are O, A, B and C.",
+      "explanation": "Given constraints are\n\n$$6x+4y\\le120, 3x+10y\\le180,x,y\\ge0$$\n\n![fig](/question-assets/comedk-pyq/img_db24bb7b0a1b06e52afea535.png)\n\nHere, OABCO is the required feasible region whose corner points are O, A, B and C.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15958,7 +15958,7 @@
         "$$\\frac{5 \\sqrt{3}}{3}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "We have to find, PQ\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lito6jlk/dc5ce3da-b4f4-41c1-bac2-43487f6a7ebb/ceb49380-0992-11ee-a7a0-cd87ad84ee08/file-6y3zli1lito6jll.png?format=png)\n\nThe slope of the line $$2x-y=5$$\n\n$$\\Rightarrow y=2x-5$$\n\nOn comparing with $$y=m x+c$$, we get\n\n$$m=2$$\n\nAlso, slope of $$P Q, m_{P Q}=2$$\n\n$$\\begin{aligned}\n\\text { Eq. of } P Q, & (y-2)  =2(x-1) \\\\\n\\Rightarrow  y-2  =2 x-2 \\\\\n\\Rightarrow  y  =2 x\n\\end{aligned}$$\n\nSo, from $$x+y+2=0 \\Rightarrow x+2 x+2=0$$\n\n$$\\begin{gathered}\n\\Rightarrow \\quad 3 x+2=0 \\Rightarrow x=-\\frac{2}{3} \\\\\ny=2 \\times \\frac{-2}{3}=\\frac{-4}{3}\n\\end{gathered}$$\n\n$$\\therefore$$ The point $$Q$$ is $$\\left(\\frac{-2}{3}, \\frac{-4}{3}\\right)$$.\n\nand $$\\quad P=(1,2)$$\n\n$$\\text { Distance, } \\begin{aligned}\n& P Q=\\sqrt{\\left(\\frac{-2}{3}-1\\right)^2+\\left(\\frac{-4}{3}-2\\right)^2} \\\\\n& =\\sqrt{\\left(\\frac{-5}{3}\\right)^2+\\left(\\frac{-10}{3}\\right)^2} \\\\\n& =\\sqrt{\\frac{25}{9}+\\frac{100}{9}}=\\sqrt{\\frac{125}{9}}=\\frac{\\sqrt{125}}{3}=\\frac{5 \\sqrt{5}}{3}\n\\end{aligned}$$",
+      "explanation": "We have to find, PQ\n\n![fig](/question-assets/comedk-pyq/img_a2fef27adee786cf9c3679fb.png)\n\nThe slope of the line $$2x-y=5$$\n\n$$\\Rightarrow y=2x-5$$\n\nOn comparing with $$y=m x+c$$, we get\n\n$$m=2$$\n\nAlso, slope of $$P Q, m_{P Q}=2$$\n\n$$\\begin{aligned}\n\\text { Eq. of } P Q, & (y-2)  =2(x-1) \\\\\n\\Rightarrow  y-2  =2 x-2 \\\\\n\\Rightarrow  y  =2 x\n\\end{aligned}$$\n\nSo, from $$x+y+2=0 \\Rightarrow x+2 x+2=0$$\n\n$$\\begin{gathered}\n\\Rightarrow \\quad 3 x+2=0 \\Rightarrow x=-\\frac{2}{3} \\\\\ny=2 \\times \\frac{-2}{3}=\\frac{-4}{3}\n\\end{gathered}$$\n\n$$\\therefore$$ The point $$Q$$ is $$\\left(\\frac{-2}{3}, \\frac{-4}{3}\\right)$$.\n\nand $$\\quad P=(1,2)$$\n\n$$\\text { Distance, } \\begin{aligned}\n& P Q=\\sqrt{\\left(\\frac{-2}{3}-1\\right)^2+\\left(\\frac{-4}{3}-2\\right)^2} \\\\\n& =\\sqrt{\\left(\\frac{-5}{3}\\right)^2+\\left(\\frac{-10}{3}\\right)^2} \\\\\n& =\\sqrt{\\frac{25}{9}+\\frac{100}{9}}=\\sqrt{\\frac{125}{9}}=\\frac{\\sqrt{125}}{3}=\\frac{5 \\sqrt{5}}{3}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31939,7 +31939,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Which one of the following is the correct order of reagents to be used to convent [A] to [X] ?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwxrk3ys/b4fb396a-3a4c-4f28-87df-6b5b332729ff/2d3f7450-20fe-11ef-8131-41f84a3f0cb6/file-1lwxrk3yt.png?format=png)\n\n$$\n\\text { Reagents: } \\mathrm{PCC}, \\mathrm{PCl}_5, \\mathrm{LiAlH}_4, \\frac{\\mathrm{KCN}}{\\mathrm{H}_3 \\mathrm{O}^{+}}\n$$",
+      "questionText": "Which one of the following is the correct order of reagents to be used to convent [A] to [X] ?\n\n![fig](/question-assets/comedk-pyq/img_315134d18e9d61a37a046987.png)\n\n$$\n\\text { Reagents: } \\mathrm{PCC}, \\mathrm{PCl}_5, \\mathrm{LiAlH}_4, \\frac{\\mathrm{KCN}}{\\mathrm{H}_3 \\mathrm{O}^{+}}\n$$",
       "questionType": "single_correct",
       "options": [
         "$$\n\\frac{K C N}{H_3 \\mathrm{O}^{+}} \\quad \\mathrm{PCl}_5 \\quad \\mathrm{PCC} \\quad \\mathrm{LiAlH}_4\n$$",
@@ -31996,8 +31996,8 @@
       "options": [
         "![fig](/question-assets/comedk-pyq/img_fb57df78f65e6a164927d441.png)",
         "![fig](/question-assets/comedk-pyq/img_2828d19ab5d417fb623ea380.png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx7379h/f4b3604f-d894-4bca-877a-8b3bff738f84/2074ab50-20ae-11ef-9e02-a1c6dd660e9a/file-1lwx7379i.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx73hoi/05867797-16f9-4a01-976a-ca2922cb65e4/2880c220-20ae-11ef-9e02-a1c6dd660e9a/file-1lwx73hoj.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_b268f22c2b32fb2ee0138b17.png)",
+        "![fig](/question-assets/comedk-pyq/img_1f06bd27db82766d14d71f57.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "",
@@ -32173,7 +32173,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Identify the final product formed when Benzamide undergoes the following reactions:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwxjxyvx/97d29d56-c300-426c-872d-16802863648b/659e48d0-20e0-11ef-bb1f-5d592cc43ca8/file-1lwxjxyvy.png?format=png)",
+      "questionText": "Identify the final product formed when Benzamide undergoes the following reactions:\n\n![fig](/question-assets/comedk-pyq/img_d92a4f1b1d7e5209405f2635.png)",
       "questionType": "single_correct",
       "options": [
         "Acetanilide",
@@ -32485,7 +32485,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "One of the reactions A, B, C, D given below yields a product which will not answer Hinsberg's test when reacted with Benzene sulphonyl chloride. Identify the reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx7zxte/ac73cd8f-a73b-4b06-bf74-0044de245ba0/aedc5430-20b1-11ef-80bb-1fcc11db183c/file-1lwx7zxtf.png?format=png)",
+      "questionText": "One of the reactions A, B, C, D given below yields a product which will not answer Hinsberg's test when reacted with Benzene sulphonyl chloride. Identify the reaction.\n\n![fig](/question-assets/comedk-pyq/img_9a9ad8b48630fdb76d6aa7a2.png)",
       "questionType": "single_correct",
       "options": [
         "C",
@@ -32849,7 +32849,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Identify the compound which is non-aromatic in nature.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwxjrdsj/b2b0438a-3449-40cf-b10b-58458f73b1dd/ae7fc660-20df-11ef-bb1f-5d592cc43ca8/file-1lwxjrdty.png?format=png)",
+      "questionText": "Identify the compound which is non-aromatic in nature.\n\n![fig](/question-assets/comedk-pyq/img_1b216714ce62c65d564ce0cb.png)",
       "questionType": "single_correct",
       "options": [
         "D",
@@ -32875,7 +32875,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Identify the products C, D and F formed in the following sets of reactions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwxrvv0a/13f7cc54-16e0-4a73-85dc-beec3482b66f/740971a0-20ff-11ef-8131-41f84a3f0cb6/file-1lwxrvv0b.png?format=png)",
+      "questionText": "Identify the products C, D and F formed in the following sets of reactions.\n\n![fig](/question-assets/comedk-pyq/img_113fd08658cbcd65c7ad0ca4.png)",
       "questionType": "single_correct",
       "options": [
         "$$\n\\mathrm{C}=\\mathrm{p} \\text {-nitrobromobenzene } \\mathrm{D}=\\mathrm{m} \\text {-nitrobromobenzene } \\mathrm{F}=\\text { o-nitrobromobenzene }\n$$",
@@ -32953,7 +32953,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Arrange the following compounds in the increasing order of their reactivity when each of them is reacted with chloroethane / anhydrous AlCl$$_3$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwxkn41m/4420b770-a1ac-4003-a084-62e68c7a0c6b/20d4d9a0-20e3-11ef-bb1f-5d592cc43ca8/file-1lwxkn41n.png?format=png)",
+      "questionText": "Arrange the following compounds in the increasing order of their reactivity when each of them is reacted with chloroethane / anhydrous AlCl$$_3$$.\n\n![fig](/question-assets/comedk-pyq/img_fcac6ad380269196e1a0c40f.png)",
       "questionType": "single_correct",
       "options": [
         "D < A < B < C",
@@ -33135,7 +33135,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "Study the graph between partial pressure and mole fraction of some gases and arrange the gases P, Q, R and S dissolved in H$$_2$$O, in the decreasing order of their K_{H} values.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwx7kwg0/fc776c67-babe-43c6-b3bd-7f8e4c04c31d/0cb312d0-20b0-11ef-b3aa-7f3582e5dd12/file-1lwx7kwhp.png?format=png)",
+      "questionText": "Study the graph between partial pressure and mole fraction of some gases and arrange the gases P, Q, R and S dissolved in H$$_2$$O, in the decreasing order of their K_{H} values.\n\n![fig](/question-assets/comedk-pyq/img_ce0f641220d3f55aaece6bde.png)",
       "questionType": "single_correct",
       "options": [
         "S > P > R > Q",
@@ -34617,7 +34617,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Evening Shift",
-      "questionText": "The shaded region in the Venn diagram represents\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lwz8b17m/7e371e8d-6c9e-42be-a394-be54b7463dd3/74ae9c20-21cc-11ef-92c5-91154708bd4a/file-1lwz8b17n.png?format=png)",
+      "questionText": "The shaded region in the Venn diagram represents\n\n![fig](/question-assets/comedk-pyq/img_ae50c93faf872ae8835827bd.png)",
       "questionType": "single_correct",
       "options": [
         "$$A^{\\prime} \\cap B$$",
