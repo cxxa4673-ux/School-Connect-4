@@ -16791,7 +16791,7 @@
         "10 m"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnyije/19ad1088-ba7c-4d99-bb4e-f868372ba756/b2424ba0-2b60-11f1-91bd-23d317265901/file-jaoe38c1mnbnyijf.png?format=png)\n\nRadius of vertical circle, $r=\\frac{A B}{2}=2 \\mathrm{~m}$\n\n$$ \\Rightarrow A B=\\text { diameter }=d=2 \\times 2=4 \\mathrm{~m} $$\n\nUsing the concept of conservation of energy,\n\nTotal energy at point $X=$ Total energy at point $Y$.\n\n$$ \\begin{aligned} \\Rightarrow \\quad m g h+0 & =\\frac{1}{2} m v^2+0 \\\\ h & =\\frac{v^2}{2 g} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nSince, body just completes motion in vertical circle, hence\n\n$$ v=\\sqrt{5 g r} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nFrom Eqs. (i) and (ii), we get\n\n$$ \\begin{aligned} h & =\\frac{(\\sqrt{5 g r})^2}{2 g} \\\\ & =\\frac{5 g r}{2 g}=\\frac{5 r}{2} \\\\ & =\\frac{5 \\times 2}{2}=5 \\mathrm{~m} \\end{aligned} $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_8f7b87ef0993664858705949.png)\n\nRadius of vertical circle, $r=\\frac{A B}{2}=2 \\mathrm{~m}$\n\n$$ \\Rightarrow A B=\\text { diameter }=d=2 \\times 2=4 \\mathrm{~m} $$\n\nUsing the concept of conservation of energy,\n\nTotal energy at point $X=$ Total energy at point $Y$.\n\n$$ \\begin{aligned} \\Rightarrow \\quad m g h+0 & =\\frac{1}{2} m v^2+0 \\\\ h & =\\frac{v^2}{2 g} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nSince, body just completes motion in vertical circle, hence\n\n$$ v=\\sqrt{5 g r} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nFrom Eqs. (i) and (ii), we get\n\n$$ \\begin{aligned} h & =\\frac{(\\sqrt{5 g r})^2}{2 g} \\\\ & =\\frac{5 g r}{2 g}=\\frac{5 r}{2} \\\\ & =\\frac{5 \\times 2}{2}=5 \\mathrm{~m} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16964,7 +16964,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "The magnetic flux through the triangular loop shown in the figure below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbpbsuo/a3821be1-7836-4503-9680-7e35673c0d12/0cdfd410-2b66-11f1-91bd-23d317265901/file-jaoe38c1mnbpbsup.png?format=png)\n\nWhere a uniform magnetic field of strength 2 T points perpendicularly into the plane of the triangle is",
+      "questionText": "The magnetic flux through the triangular loop shown in the figure below\n\n![fig](/question-assets/tg-eapcet-pyq/img_28c7037a1bfe3bca38c2c94c.png)\n\nWhere a uniform magnetic field of strength 2 T points perpendicularly into the plane of the triangle is",
       "questionType": "single_correct",
       "options": [
         "$10^{-4} \\mathrm{~Wb}$",
@@ -16973,7 +16973,7 @@
         "2 Wb"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbpbrto/86430f4d-7d79-4058-a31d-d21d25845ebd/0c146dc0-2b66-11f1-91bd-23d317265901/file-jaoe38c1mnbpbrtp.png?format=png)\n\nMagnetic field,\n\n$$ B=2 \\mathrm{~T} $$\n\nArea of the triangular loop,\n\n$$ \\begin{aligned} A & =\\frac{1}{2} \\times P Q \\times P R \\\\ & =\\frac{1}{2} \\times 2 \\times 1=1 \\mathrm{~cm}^2 \\\\ & =10^{-4} \\mathrm{~m}^2 \\end{aligned} $$\n\n∴ Magnetic flux through triangular loop,\n\n$$ \\phi=B A=2 \\times 10^{-4} \\mathrm{~Wb} $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_8a6edb1929d9873412519dd7.png)\n\nMagnetic field,\n\n$$ B=2 \\mathrm{~T} $$\n\nArea of the triangular loop,\n\n$$ \\begin{aligned} A & =\\frac{1}{2} \\times P Q \\times P R \\\\ & =\\frac{1}{2} \\times 2 \\times 1=1 \\mathrm{~cm}^2 \\\\ & =10^{-4} \\mathrm{~m}^2 \\end{aligned} $$\n\n∴ Magnetic flux through triangular loop,\n\n$$ \\phi=B A=2 \\times 10^{-4} \\mathrm{~Wb} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17051,7 +17051,7 @@
         "$\\frac{q}{2 \\pi \\varepsilon_0 R}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbp0dso/48a11528-64ac-45ff-93d1-afd74a2f9921/cf57d580-2b64-11f1-91bd-23d317265901/file-jaoe38c1mnbp0dsp.png?format=png)\n\nHere, $x=\\sqrt{3} R$\n\nNow, total potential at the centre of the Ring-1.\n\n$V_1=$ potential due to Ring-1 + Potential due to Ring-2.\n\n$$ =\\frac{q}{4 \\pi \\varepsilon_0 R}+\\frac{(-q)}{4 \\pi \\varepsilon_0 \\sqrt{\\left(R^2+x^2\\right)}} $$\n\nSimilarly, total potential at the centre of the Ring-2.\n\n$$ V_2=\\frac{-q}{4 \\pi \\varepsilon_0 R}+\\frac{q}{4 \\pi \\varepsilon_0 \\sqrt{R^2+x^2}} $$\n\nHence, Potential difference,\n\n$$ \\begin{aligned} & V_1-V_2=2\\left(\\frac{q}{4 \\pi \\varepsilon_0 R}-\\frac{q}{4 \\pi \\varepsilon_0 \\sqrt{R^2+x^2}}\\right) \\\\ &=2\\left(\\frac{q}{4 \\pi \\varepsilon_0 R}-\\frac{q}{4 \\pi \\varepsilon_0 \\sqrt{R^2+(\\sqrt{3} R)^2}}\\right) \\\\ & {[\\because x=\\sqrt{3} R] } \\\\ &=2\\left[\\frac{q}{4 \\pi \\varepsilon_0 R}-\\frac{q}{8 \\pi \\varepsilon_0 R}\\right] \\\\ &=2\\left[\\frac{q}{8 \\pi \\varepsilon_0 R}\\right]=\\frac{q}{4 \\pi \\varepsilon_0 R} \\end{aligned} $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_16260d80f6822fe907e2e679.png)\n\nHere, $x=\\sqrt{3} R$\n\nNow, total potential at the centre of the Ring-1.\n\n$V_1=$ potential due to Ring-1 + Potential due to Ring-2.\n\n$$ =\\frac{q}{4 \\pi \\varepsilon_0 R}+\\frac{(-q)}{4 \\pi \\varepsilon_0 \\sqrt{\\left(R^2+x^2\\right)}} $$\n\nSimilarly, total potential at the centre of the Ring-2.\n\n$$ V_2=\\frac{-q}{4 \\pi \\varepsilon_0 R}+\\frac{q}{4 \\pi \\varepsilon_0 \\sqrt{R^2+x^2}} $$\n\nHence, Potential difference,\n\n$$ \\begin{aligned} & V_1-V_2=2\\left(\\frac{q}{4 \\pi \\varepsilon_0 R}-\\frac{q}{4 \\pi \\varepsilon_0 \\sqrt{R^2+x^2}}\\right) \\\\ &=2\\left(\\frac{q}{4 \\pi \\varepsilon_0 R}-\\frac{q}{4 \\pi \\varepsilon_0 \\sqrt{R^2+(\\sqrt{3} R)^2}}\\right) \\\\ & {[\\because x=\\sqrt{3} R] } \\\\ &=2\\left[\\frac{q}{4 \\pi \\varepsilon_0 R}-\\frac{q}{8 \\pi \\varepsilon_0 R}\\right] \\\\ &=2\\left[\\frac{q}{8 \\pi \\varepsilon_0 R}\\right]=\\frac{q}{4 \\pi \\varepsilon_0 R} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17129,7 +17129,7 @@
         "$7 / 12$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbo8ebm/652d0443-d7a4-4086-84ad-000226ebd2ed/c517f620-2b61-11f1-91bd-23d317265901/file-jaoe38c1mnbo8ebn.png?format=png)\n\n$$ A C=B D=\\sqrt{\\left(4 l_0\\right)^2+\\left(3 l_0\\right)^2}=5 l_0 $$\n\n∴ Potential energy of the system,\n\n$$ \\begin{aligned} U=U_{A B}+U_{B C}+U_{C D} & +U_{D A}  +U_{A C}+U_{B D} \\end{aligned} $$\n\nApplying the formula,\n\n$U=-G \\frac{m_1 m_2}{r}$, we get\n\n$$ \\begin{aligned} U & =-\\frac{G \\cdot m \\cdot m}{4 l_0}-\\frac{G \\cdot m \\cdot m}{3 l_0}-\\frac{G \\cdot m \\cdot m}{4 l_0} \\\\ & \\quad-\\frac{G \\cdot m \\cdot m}{3 l_0}-\\frac{G \\cdot m \\cdot m}{5 l_0}-\\frac{G \\cdot m \\cdot m}{5 l_0} \\\\ & =-\\frac{G m^2}{l_0}\\left[\\frac{1}{4}+\\frac{1}{3}+\\frac{1}{4}+\\frac{1}{3}+\\frac{1}{5}+\\frac{1}{5}\\right] \\\\ & =-\\frac{G m^2}{l_0}\\left[\\frac{1}{2}+\\frac{2}{3}+\\frac{2}{5}\\right] \\\\ & =-\\frac{G m^2}{l_0}\\left[\\frac{15+20+12}{30}\\right] \\\\ & =-\\frac{G m^2}{l_0}\\left(\\frac{47}{30}\\right) \\\\ |U| & =\\frac{47}{30}\\left(\\frac{G m^2}{l_0}\\right) \\end{aligned} $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_ad5da6e5b51f3aebd2fe265b.png)\n\n$$ A C=B D=\\sqrt{\\left(4 l_0\\right)^2+\\left(3 l_0\\right)^2}=5 l_0 $$\n\n∴ Potential energy of the system,\n\n$$ \\begin{aligned} U=U_{A B}+U_{B C}+U_{C D} & +U_{D A}  +U_{A C}+U_{B D} \\end{aligned} $$\n\nApplying the formula,\n\n$U=-G \\frac{m_1 m_2}{r}$, we get\n\n$$ \\begin{aligned} U & =-\\frac{G \\cdot m \\cdot m}{4 l_0}-\\frac{G \\cdot m \\cdot m}{3 l_0}-\\frac{G \\cdot m \\cdot m}{4 l_0} \\\\ & \\quad-\\frac{G \\cdot m \\cdot m}{3 l_0}-\\frac{G \\cdot m \\cdot m}{5 l_0}-\\frac{G \\cdot m \\cdot m}{5 l_0} \\\\ & =-\\frac{G m^2}{l_0}\\left[\\frac{1}{4}+\\frac{1}{3}+\\frac{1}{4}+\\frac{1}{3}+\\frac{1}{5}+\\frac{1}{5}\\right] \\\\ & =-\\frac{G m^2}{l_0}\\left[\\frac{1}{2}+\\frac{2}{3}+\\frac{2}{5}\\right] \\\\ & =-\\frac{G m^2}{l_0}\\left[\\frac{15+20+12}{30}\\right] \\\\ & =-\\frac{G m^2}{l_0}\\left(\\frac{47}{30}\\right) \\\\ |U| & =\\frac{47}{30}\\left(\\frac{G m^2}{l_0}\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17276,7 +17276,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "A constant horizontal force $\\mathbf{F}$ of magnitude 10 N is applied to a block $A$ and this produces an acceleration of magnitude $20 \\mathrm{~m} / \\mathrm{s}^2$. If this block $A$ is then kept against another block $B$ of mass 1.5 kg as shown in figure and a force $F^{\\prime}$ of 20 N is applied, find the force on the block $B$. Neglect friction\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnwmk4/34ddfff6-e851-4d7c-a322-c9123d606d5c/7dbeff40-2b60-11f1-91bd-23d317265901/file-jaoe38c1mnbnwmk5.png?format=png)",
+      "questionText": "A constant horizontal force $\\mathbf{F}$ of magnitude 10 N is applied to a block $A$ and this produces an acceleration of magnitude $20 \\mathrm{~m} / \\mathrm{s}^2$. If this block $A$ is then kept against another block $B$ of mass 1.5 kg as shown in figure and a force $F^{\\prime}$ of 20 N is applied, find the force on the block $B$. Neglect friction\n\n![fig](/question-assets/tg-eapcet-pyq/img_f1606b2a66a552171cc9af5e.png)",
       "questionType": "single_correct",
       "options": [
         "15 N",
@@ -17285,7 +17285,7 @@
         "5 N"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Force applied on block $A, F=10 \\mathrm{~N}$\n\nAcceleration produced in block $A$.\n\n$$ a=20 \\mathrm{~m} / \\mathrm{s}^2 $$\n\nAccording to Newton's second equation of motion,\n\n$$ \\begin{aligned} F & =m_A a \\\\ m_A & =\\frac{F}{a}=\\frac{10}{20}=0.5 \\mathrm{~kg} \\end{aligned} $$\n\nAgain, block $A$ is kept in contact with block $B$, where $m_B=1.5 \\mathrm{~kg}$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnsp20/fcd6cfe0-8837-4d50-a239-55ce3673955b/10703580-2b60-11f1-91bd-23d317265901/file-jaoe38c1mnbnsp21.png?format=png)\nIf $a_1$ be the common acceleration in the block system and $R$ be reaction force on block $A$ and $B$, then from free body diagram of block $A$ and $B$,\n\nEquation of motion of block $A$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnspwe/f2206c89-e5c0-48e7-b790-01fdcab24e11/111723e0-2b60-11f1-91bd-23d317265901/file-jaoe38c1mnbnspwf.png?format=png)\n$$ \\begin{aligned} &\\begin{aligned} & & F^{\\prime}-R & =m_A \\cdot a_1 \\\\ \\Rightarrow & & 20-R & =0.5 a_1 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned}\\\\ &\\text { For block } B, R=m_B a_1 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnsqk0/394119a0-a02a-4674-8a7b-4b8b2108999c/1198d700-2b60-11f1-91bd-23d317265901/file-jaoe38c1mnbnsqk1.png?format=png)\n$$ R=1.5 a_1\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) $$\n\nFrom Eqs. (i) and (ii), we have\n\n$$ \\begin{aligned} & & 20-1.5 a_1 & =0.5 a_1 \\\\ \\Rightarrow & & 20 & =2 a_1 \\\\ \\Rightarrow & & a_1 & =10 \\mathrm{~m} / \\mathrm{s}^2 \\end{aligned} $$\n\n∴ From Eqs. (ii),\n\n$$ R=1.5 a_1=1.5 \\times 10=15 $$\n\nHence, force on block $B$ will be 15 N .",
+      "explanation": "Force applied on block $A, F=10 \\mathrm{~N}$\n\nAcceleration produced in block $A$.\n\n$$ a=20 \\mathrm{~m} / \\mathrm{s}^2 $$\n\nAccording to Newton's second equation of motion,\n\n$$ \\begin{aligned} F & =m_A a \\\\ m_A & =\\frac{F}{a}=\\frac{10}{20}=0.5 \\mathrm{~kg} \\end{aligned} $$\n\nAgain, block $A$ is kept in contact with block $B$, where $m_B=1.5 \\mathrm{~kg}$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_3adc26844605e546cbd18b69.png)\nIf $a_1$ be the common acceleration in the block system and $R$ be reaction force on block $A$ and $B$, then from free body diagram of block $A$ and $B$,\n\nEquation of motion of block $A$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_199e683059b56408a5358c6c.png)\n$$ \\begin{aligned} &\\begin{aligned} & & F^{\\prime}-R & =m_A \\cdot a_1 \\\\ \\Rightarrow & & 20-R & =0.5 a_1 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned}\\\\ &\\text { For block } B, R=m_B a_1 \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_494c022421a6624d50645d81.png)\n$$ R=1.5 a_1\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) $$\n\nFrom Eqs. (i) and (ii), we have\n\n$$ \\begin{aligned} & & 20-1.5 a_1 & =0.5 a_1 \\\\ \\Rightarrow & & 20 & =2 a_1 \\\\ \\Rightarrow & & a_1 & =10 \\mathrm{~m} / \\mathrm{s}^2 \\end{aligned} $$\n\n∴ From Eqs. (ii),\n\n$$ R=1.5 a_1=1.5 \\times 10=15 $$\n\nHence, force on block $B$ will be 15 N .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17337,7 +17337,7 @@
         "90 min"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnl5dx/ce9a4d2f-d002-4ed9-ae9d-0467dbf32831/3e94e970-2b5f-11f1-91bd-23d317265901/file-jaoe38c1mnbnl5dz.png?format=png)\nThe two cars $A$ and $B$ are moving with same speed as $25 \\mathrm{~km} / \\mathrm{h}$ in the direction shown in the above figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbnlpzh/e8b5452e-0fac-4305-a0f7-7b6dc74fe45d/4e7e3ee0-2b5f-11f1-91bd-23d317265901/file-jaoe38c1mnbnlpzi.png?format=png)\nFrom the diagram,\n\nRelative velocity of car $B$ with respect to car A,\n\n$$ v_{B A}=v_B-v_A=\\sqrt{25^2+25^2}=25 \\sqrt{2} \\mathrm{~km} / \\mathrm{h} $$\n\ni.e. $v_{B A}$ is $25 \\sqrt{2} \\mathrm{~km} / \\mathrm{h}$ at an angle of $45^{\\circ}$ from east towards north.\n\n∴ Minimum distance between the two cars i.e distance of closest approach is equal\n\n$$ \\begin{aligned} A C & =B A \\sin 45^{\\circ} . \\\\ & =50 \\sin 45^{\\circ}=25 \\sqrt{2} \\mathrm{~km} \\\\ \\therefore \\text { Time taken } & =\\frac{A C}{\\left|v_{\\mathrm{BA}}\\right|}=\\frac{25 \\sqrt{2}}{25 \\sqrt{2}}=1 \\mathrm{~h} \\\\ & =60 \\mathrm{~min} \\end{aligned} $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_6f237dc471172dc9c71f5c66.png)\nThe two cars $A$ and $B$ are moving with same speed as $25 \\mathrm{~km} / \\mathrm{h}$ in the direction shown in the above figure.\n\n![fig](/question-assets/tg-eapcet-pyq/img_a309ba6e505b354f5a27757b.png)\nFrom the diagram,\n\nRelative velocity of car $B$ with respect to car A,\n\n$$ v_{B A}=v_B-v_A=\\sqrt{25^2+25^2}=25 \\sqrt{2} \\mathrm{~km} / \\mathrm{h} $$\n\ni.e. $v_{B A}$ is $25 \\sqrt{2} \\mathrm{~km} / \\mathrm{h}$ at an angle of $45^{\\circ}$ from east towards north.\n\n∴ Minimum distance between the two cars i.e distance of closest approach is equal\n\n$$ \\begin{aligned} A C & =B A \\sin 45^{\\circ} . \\\\ & =50 \\sin 45^{\\circ}=25 \\sqrt{2} \\mathrm{~km} \\\\ \\therefore \\text { Time taken } & =\\frac{A C}{\\left|v_{\\mathrm{BA}}\\right|}=\\frac{25 \\sqrt{2}}{25 \\sqrt{2}}=1 \\mathrm{~h} \\\\ & =60 \\mathrm{~min} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17458,7 +17458,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnborlti/6807e259-4b77-4096-8829-f42ed9e21bf0/db422d60-2b63-11f1-91bd-23d317265901/file-jaoe38c1mnborltj.png?format=png)\n\nA spherical glass is attached to a rigid wall as shown in the figure. An observer located at point $O$ is looking at a point $A$ on the wall. The refractive index of the glass is 1.5 and that of air is 1.0 . The distances are $O A=8 \\mathrm{~cm}$, $X A=3 \\mathrm{~cm}$. If the radius of curvature of spherical glass surface is $R=5 \\mathrm{~cm}$, then the apparent distance of $A$ from observer $O$ is",
+      "questionText": "![fig](/question-assets/tg-eapcet-pyq/img_7e537efb624e1731637e2e50.png)\n\nA spherical glass is attached to a rigid wall as shown in the figure. An observer located at point $O$ is looking at a point $A$ on the wall. The refractive index of the glass is 1.5 and that of air is 1.0 . The distances are $O A=8 \\mathrm{~cm}$, $X A=3 \\mathrm{~cm}$. If the radius of curvature of spherical glass surface is $R=5 \\mathrm{~cm}$, then the apparent distance of $A$ from observer $O$ is",
       "questionType": "single_correct",
       "options": [
         "6.5 cm",
@@ -17493,7 +17493,7 @@
         "18 g"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbo2x9w/aafa7551-14db-48d3-bf68-55b65243af40/2ce0fb40-2b61-11f1-91bd-23d317265901/file-jaoe38c1mnbo2x9x.png?format=png)\nMass of each coin, $m=2 \\mathrm{~g}$\n\nMass of 4 coin $=4 \\times m$\n\n$$ M^{\\prime}=4 \\times 2 \\Rightarrow M^{\\prime}=8 \\mathrm{~g} $$\n\nLet mass of the metre stick be $m^{\\prime}$.\n\nThe centre of mass lies at its mid-point i.e at the mark of 50 cm .\n\nWhen the coins are placed 10 cm away from the end $B$, the centre of mass gets shifted by 4 cm from point $G$ towards the coins side.\n\nNow, using the principle of moment about point $P$, we get\n\n$$ \\begin{aligned}  8 \\mathrm{~g}(46-10)-m g(50-46)=0 \\\\ \\Rightarrow  8 \\times 36-m \\times 4=0 \\\\ m=\\frac{8 \\times 36}{4}= & 72 \\mathrm{~g} \\end{aligned} $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_86e5166df6ff99ab5d4b2eaf.png)\nMass of each coin, $m=2 \\mathrm{~g}$\n\nMass of 4 coin $=4 \\times m$\n\n$$ M^{\\prime}=4 \\times 2 \\Rightarrow M^{\\prime}=8 \\mathrm{~g} $$\n\nLet mass of the metre stick be $m^{\\prime}$.\n\nThe centre of mass lies at its mid-point i.e at the mark of 50 cm .\n\nWhen the coins are placed 10 cm away from the end $B$, the centre of mass gets shifted by 4 cm from point $G$ towards the coins side.\n\nNow, using the principle of moment about point $P$, we get\n\n$$ \\begin{aligned}  8 \\mathrm{~g}(46-10)-m g(50-46)=0 \\\\ \\Rightarrow  8 \\times 36-m \\times 4=0 \\\\ m=\\frac{8 \\times 36}{4}= & 72 \\mathrm{~g} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17510,7 +17510,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "The output of the following circuit is equivalent to $.......$ gate\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbpry0b/fdae320e-a811-4e70-b767-66c7def03393/cdcdabb0-2b67-11f1-91bd-23d317265901/file-jaoe38c1mnbpry0c.png?format=png)",
+      "questionText": "The output of the following circuit is equivalent to $.......$ gate\n\n![fig](/question-assets/tg-eapcet-pyq/img_8d3f727d1774ae3fffc50e1b.png)",
       "questionType": "single_correct",
       "options": [
         "$O R$",
@@ -17519,7 +17519,7 @@
         "NAND"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The given logic circuit diagram is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbprx30/534775e8-3550-42ed-a3ac-9ddd7f413f39/cd16b7c0-2b67-11f1-91bd-23d317265901/file-jaoe38c1mnbprx31.png?format=png)\n\nOutput of the given logic gate is\n\n$$ \\begin{aligned} Y & =\\overline{A B} \\\\ & =\\text { Output of NAND gate } \\end{aligned} $$",
+      "explanation": "The given logic circuit diagram is\n\n![fig](/question-assets/tg-eapcet-pyq/img_a56e94c8018760bf8a325f7f.png)\n\nOutput of the given logic gate is\n\n$$ \\begin{aligned} Y & =\\overline{A B} \\\\ & =\\text { Output of NAND gate } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17640,7 +17640,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "Decreasing order of reactivity of the following compounds in the Williamson's ether synthesis is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvuix1/e923cfe4-8915-46fe-b339-dd4420a65603/8c592750-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvuix2.png?format=png)\n\n(II) $\\mathrm{Cl}-\\mathrm{CH}_2-\\mathrm{CH}=\\mathrm{CH}_2$\n\n(III) $\\mathrm{Cl}-\\mathrm{CH}_2-\\mathrm{CH}_2-\\mathrm{CH}_3$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvuk1z/21e4b070-da56-477c-a6fa-c882b07b08a2/8d3a1170-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvuk20.png?format=png)",
+      "questionText": "Decreasing order of reactivity of the following compounds in the Williamson's ether synthesis is\n\n![fig](/question-assets/tg-eapcet-pyq/img_89a9cef3f9f439b390ff5827.png)\n\n(II) $\\mathrm{Cl}-\\mathrm{CH}_2-\\mathrm{CH}=\\mathrm{CH}_2$\n\n(III) $\\mathrm{Cl}-\\mathrm{CH}_2-\\mathrm{CH}_2-\\mathrm{CH}_3$\n\n![fig](/question-assets/tg-eapcet-pyq/img_8b604f9e02d423b7300f7ac8.png)",
       "questionType": "single_correct",
       "options": [
         "(ii) $>$ (iv) $>$ (iii) $>$ (i)",
@@ -17675,7 +17675,7 @@
         "B $>$ D $>$ C $>$ A"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$\\mathrm{p} K_a$ value is inversely proportional to the acidity, i.e. the smaller the $\\mathrm{pK}_a$ value, the stronger is the acid.\n\n$-\\mathrm{NO}_2$ group at ortho and para-position withdraws electron of -OH group towards itself due to their $-R$ effect while - $\\mathrm{NO}_2$ group at meta-position withdraw electron from -OH group by\n\nthe weaker -1 effect. Thus, ortho and para-nitrophenols are more acidic than meta-nitrophenol. Also, para-nitrophenol is more acidic than ortho-nitrophenol due to intermolecular H -bonding in ortho-nitrophenol which makes loss of proton little more difficult. Phenol is least acidic in nature due to absence of electron-withdrawing group. So, acidity order will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvt6xi/9c551344-3bc1-4b3a-88bd-552451e9a9f8/67478f60-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvt6xj.png?format=png)\nHence, the correct $\\mathrm{p} K_a$ value order will be\n\n$$ A>C>B>D $$",
+      "explanation": "$\\mathrm{p} K_a$ value is inversely proportional to the acidity, i.e. the smaller the $\\mathrm{pK}_a$ value, the stronger is the acid.\n\n$-\\mathrm{NO}_2$ group at ortho and para-position withdraws electron of -OH group towards itself due to their $-R$ effect while - $\\mathrm{NO}_2$ group at meta-position withdraw electron from -OH group by\n\nthe weaker -1 effect. Thus, ortho and para-nitrophenols are more acidic than meta-nitrophenol. Also, para-nitrophenol is more acidic than ortho-nitrophenol due to intermolecular H -bonding in ortho-nitrophenol which makes loss of proton little more difficult. Phenol is least acidic in nature due to absence of electron-withdrawing group. So, acidity order will be\n\n![fig](/question-assets/tg-eapcet-pyq/img_b1b5d469f06ffc494a55c809.png)\nHence, the correct $\\mathrm{p} K_a$ value order will be\n\n$$ A>C>B>D $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17701,7 +17701,7 @@
         "| X\n\n     | Y\n\n  \n\n  \n\n     | $$\n\\mathrm{H}_2 \\mathrm{O}_2\n$$\n\n     | $$\n\\mathrm{KMnO}_4 \\text { (acidic), } \\Delta\n$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "(A) Benzaldehyde is formed by oxidation of toluene with $\\mathrm{CrO}_2 \\mathrm{Cl}_2$ in $\\mathrm{CS}_2$ followed by hydrolysis this reaction is known as Etard reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvx9x5/f62b487f-16a5-4524-96a2-38fb88c6d661/d8d36690-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvx9x6.png?format=png)\n\n(B) Benzyl alcohol is converted to benzaldehyde by a catalytic action of copper (Cu).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvxarx/a39d84d9-9df4-4f82-a1ae-64b4bb365c02/d97c77d0-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvxary.png?format=png)",
+      "explanation": "(A) Benzaldehyde is formed by oxidation of toluene with $\\mathrm{CrO}_2 \\mathrm{Cl}_2$ in $\\mathrm{CS}_2$ followed by hydrolysis this reaction is known as Etard reaction.\n\n![fig](/question-assets/tg-eapcet-pyq/img_65dcddf91a8a43b24ae76aef.png)\n\n(B) Benzyl alcohol is converted to benzaldehyde by a catalytic action of copper (Cu).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvxarx/a39d84d9-9df4-4f82-a1ae-64b4bb365c02/d97c77d0-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvxary.png?format=png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18030,7 +18030,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "For the following radicals, the correct order of their stability is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbuq12f/501c718b-91bb-4cf0-8d28-e538c6981ebd/26318f70-2b7b-11f1-9b76-91a623d95264/file-jaoe38c1mnbuq12g.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbuq25f/662c71a8-f003-41c0-9413-90c737330059/2707cb30-2b7b-11f1-9b76-91a623d95264/file-jaoe38c1mnbuq25g.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbuq3ba/b274eae8-c132-4d34-a078-a82534fabec1/27eea8c0-2b7b-11f1-9b76-91a623d95264/file-jaoe38c1mnbuq3bg.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbuq4dd/5e283733-f6b8-4e0b-96f2-c0a6edc5b05b/28bef110-2b7b-11f1-9b76-91a623d95264/file-jaoe38c1mnbuq4de.png?format=png)",
+      "questionText": "For the following radicals, the correct order of their stability is\n\n![fig](/question-assets/tg-eapcet-pyq/img_7962632ad696cd269ea06a44.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_03afd8fcb7012bb229c09a01.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_42cde1ae04f2ef434b78ecba.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_3b06ca3035b40b04d79cae8b.png)",
       "questionType": "single_correct",
       "options": [
         "$[A]<[B]<[C]<[D]$",
@@ -18056,16 +18056,16 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "$$ \\text { The major product in the following reaction is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvnzhs/7fe7bb92-c015-4dfc-9c37-781dae716576/d67d3700-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvnzht.png?format=png)",
+      "questionText": "$$ \\text { The major product in the following reaction is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1be670153216bd19a67a4d7a.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvo06b/5419403c-7f70-4a19-b404-6f31b0b92267/d703f330-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvo06c.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvo1ci/71972ea6-f5b2-4dad-af26-93e013dfc854/d7ebbb20-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvo1cj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvo25g/6cf284a1-12fd-43bb-a6a7-0881dd6b7c69/d88aba40-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvo25h.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvo308/26c42639-20d3-41db-95a0-cf11d6c05e2e/d933cb80-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvo309.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_3b9dbf0b41e63c2b59d2e274.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_4f32b61ff6ac80bca8ec1ede.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_ea890324106319576d85f7a6.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_654d310568e51a66e6af5c5b.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "(i) Firstly toluene reacts with bromine in the presence of light to give benzyl bromide. This reaction is free radical substitution reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvpi5f/03f75ea8-195f-4005-8f82-5682e89aea1f/00b5ee40-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvpi5g.png?format=png)\n\n(ii) Benzyl bromide reacts with magnesium to give benzyl magnesium bromide (Grignard reagent).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvpj2o/b82d49e1-1a2c-49a4-b9ef-5f01bb5b98d3/016c6d00-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvpj2p.png?format=png)\n\n(iii), (iv) In next step, benzyl magnesium bromide reacts with formaldehyde $\\left(\\mathrm{CH}_2 \\mathrm{O}\\right)$ followed by acidic hydrolysis to give 2-phenylethanol.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvpjui/6da6c39e-933a-4a22-969c-5d7fa05d8ee5/020551a0-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvpjuj.png?format=png)\n\n(v) In last step, alcohol is converted to alkyl halide in presence of $\\mathrm{PBr}_3$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvpkrn/789f7c4a-42e3-4b01-bc5f-302b4d34d129/02bb5b30-2b7f-11f1-9b76-91a623d95264/file-jaoe38c1mnbvpkro.png?format=png)",
+      "explanation": "(i) Firstly toluene reacts with bromine in the presence of light to give benzyl bromide. This reaction is free radical substitution reaction.\n\n![fig](/question-assets/tg-eapcet-pyq/img_ed49793e3bb6dd5053c9a9db.png)\n\n(ii) Benzyl bromide reacts with magnesium to give benzyl magnesium bromide (Grignard reagent).\n\n![fig](/question-assets/tg-eapcet-pyq/img_49e4dd461b10832666bca86f.png)\n\n(iii), (iv) In next step, benzyl magnesium bromide reacts with formaldehyde $\\left(\\mathrm{CH}_2 \\mathrm{O}\\right)$ followed by acidic hydrolysis to give 2-phenylethanol.\n\n![fig](/question-assets/tg-eapcet-pyq/img_69a62a8005e48c9ffda8b4a3.png)\n\n(v) In last step, alcohol is converted to alkyl halide in presence of $\\mathrm{PBr}_3$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_006e6beea2d349e28e3bdb08.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18091,7 +18091,7 @@
         "iv $>$ ii $>$ i $>$ iii"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The compound which is most reactive towards an electrophilic attack will be electron-rich in nature. So, out of benzene, toluene, chlorobenzene and phenol. Phenol is most electron-rich compound followed by toluene and then benzene, the chlorobenzene is least electron-rich compound since chlorine is electron-withdrawing group which makes benzene electron-deficient in nature.\n\nHence correct order is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbuserw/25c8f734-ece6-443d-ab63-04a03b5bdf57/686690c0-2b7b-11f1-9b76-91a623d95264/file-jaoe38c1mnbuserx.png?format=png)",
+      "explanation": "The compound which is most reactive towards an electrophilic attack will be electron-rich in nature. So, out of benzene, toluene, chlorobenzene and phenol. Phenol is most electron-rich compound followed by toluene and then benzene, the chlorobenzene is least electron-rich compound since chlorine is electron-withdrawing group which makes benzene electron-deficient in nature.\n\nHence correct order is\n\n![fig](/question-assets/tg-eapcet-pyq/img_7c3e96676096c5c5bf5458df.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18117,7 +18117,7 @@
         "hexane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "(i) When glucose is heated with Hi, it completely reduces to yield $n$-hexane as HI is a reducing agent.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvmwsc/974a3c87-028a-4722-98f3-45c82eb8f10e/b896cbc0-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvmwsd.png?format=png)\n\n(ii) In next step, $n$-hexane reacts with $\\mathrm{Mo}_2 \\mathrm{O}_3$ at 773 K and $10-20 \\mathrm{~atm}$ to form benzene. This reaction is known as aromatisation reaction.\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvmxh2/194a731b-7fe6-4056-9ef4-1d0dec8a4504/b91e9960-2b7e-11f1-9b76-91a623d95264/file-jaoe38c1mnbvmxh3.png?format=png)",
+      "explanation": "(i) When glucose is heated with Hi, it completely reduces to yield $n$-hexane as HI is a reducing agent.\n\n![fig](/question-assets/tg-eapcet-pyq/img_fb277d2a1903da8dee1851e8.png)\n\n(ii) In next step, $n$-hexane reacts with $\\mathrm{Mo}_2 \\mathrm{O}_3$ at 773 K and $10-20 \\mathrm{~atm}$ to form benzene. This reaction is known as aromatisation reaction.\n![fig](/question-assets/tg-eapcet-pyq/img_00edf8c36ed14250a0d67e78.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18247,7 +18247,7 @@
         "$\\mathrm{Al}(\\mathrm{OH})_3: \\mathrm{Na}_2 \\mathrm{O}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Aluminium produces sodium tetrahydroxoaluminate $(P)$ and hydrogen $(Q)$ as it reacts with excess of sodium hydroxide solution.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbunq9y/b23c8e58-2bfe-4e2c-848a-f7671f90a820/e63d7d70-2b7a-11f1-9b76-91a623d95264/file-jaoe38c1mnbunq9z.png?format=png)",
+      "explanation": "Aluminium produces sodium tetrahydroxoaluminate $(P)$ and hydrogen $(Q)$ as it reacts with excess of sodium hydroxide solution.\n\n![fig](/question-assets/tg-eapcet-pyq/img_f1d8b229093f7d4f16f14d81.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18299,7 +18299,7 @@
         "hypophosphoric acid"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbv8fq1/11bc8f6b-0712-4657-8a21-e4372a2686bf/26145890-2b7d-11f1-9b76-91a623d95264/file-jaoe38c1mnbv8fq2.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbv8gmk/0cbaac8e-8e52-4255-a74e-4b443a24056a/26c706c0-2b7d-11f1-9b76-91a623d95264/file-jaoe38c1mnbv8gml.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbv8h6b/3cbd5e02-5cab-4dac-b6a5-89d30e3360bf/27338430-2b7d-11f1-9b76-91a623d95264/file-jaoe38c1mnbv8h6c.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbv8hqb/9bf65638-c374-4194-8868-ac18ad52c701/27a16130-2b7d-11f1-9b76-91a623d95264/file-jaoe38c1mnbv8hqc.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_02fcc9bfebc79213b2969e8d.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_a59d38bece12c6db314352d2.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f41917c603b5025ca90a049d.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_4e332c8677e5cd41fdb95649.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18377,7 +18377,7 @@
         "$\\mathrm{BrF}_3$, linear"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { For reaction, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbvb7p5/78471f01-24a2-41de-8cd7-0b40db885928/734eda90-2b7d-11f1-9b76-91a623d95264/file-jaoe38c1mnbvb7p6.png?format=png)\n$$ \\text { Hence, shape of } \\mathrm{BrF}_5 \\text { is square pyramidal. } $$",
+      "explanation": "$$ \\text { For reaction, } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1019857ad81bf1011651acbb.png)\n$$ \\text { Hence, shape of } \\mathrm{BrF}_5 \\text { is square pyramidal. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18455,7 +18455,7 @@
         "$\\frac{5}{3}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Reaction of ferrous oxalate oxidised by $\\mathrm{KMnO}_4$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnbtcgx8/a831c75a-83dd-4591-a625-5eeb2c5c524f/c3fc0ec0-2b75-11f1-b1dd-31f0182ff411/file-jaoe38c1mnbtcgx9.png?format=png)\n\nNumber of gram equivalent of $\\mathrm{KMnO}_4$\n\n$=$ Number of gram equivalent of ferrous oxalate\n\nNumber of moles $\\times n$-factor\n\n$=$ number of moles $\\times n$-factor\n\nNumber of moles of $\\mathrm{KMnO}_4 \\times 2=1 \\times 5$\n\nNumber of moles of $\\mathrm{KMnO}_4=5 / 2$",
+      "explanation": "Reaction of ferrous oxalate oxidised by $\\mathrm{KMnO}_4$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_7b1190068609e12a48a01440.png)\n\nNumber of gram equivalent of $\\mathrm{KMnO}_4$\n\n$=$ Number of gram equivalent of ferrous oxalate\n\nNumber of moles $\\times n$-factor\n\n$=$ number of moles $\\times n$-factor\n\nNumber of moles of $\\mathrm{KMnO}_4 \\times 2=1 \\times 5$\n\nNumber of moles of $\\mathrm{KMnO}_4=5 / 2$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21725,13 +21725,13 @@
       "questionText": "Sodium tertiary butoxide or reaction with methyl bromide produced the product $P$. Sodium methoxide upon reaction with tertiary butyl bromide generated the product $Q$. The products $P$ and $Q$ are",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2qx3w/fe0e2a2a-f46a-4646-8ee2-da5ec6a84e58/c63c85c0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2qx3x.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2qxqy/ee16b088-7868-4ae4-8e83-33bccbf57c1a/c6bb2ba0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2qxqz.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2qyi2/d0c72bd8-26eb-48d2-a2dc-52882cf9851f/c75018a0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2qyi3.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2qz72/28877b4b-2366-4ced-ae8c-9e5f3b196a02/c7d96ce0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2qz73.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_c764feef50418a46d70dd6e3.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d64a2a9827a2c0955cb21271.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7e8668085f4a260a77b1cba6.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7a4b152f66b01fa3bb20cf90.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "tert-butoxide reacts with methyl bromide to form ether product, $t$-butyl methyl ether. This reaction proceeds via $\\mathrm{S}_{\\mathrm{N}} 2$ mechanism.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2qvt9/151eee9a-7c77-43d7-8e1b-90400aa8e06e/c53c53d0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2qvta.png?format=png)\n\nMethoxide reacts with $t$-butyl bromide to give alkene product. This reaction proceeds via $\\mathrm{E}_2$ mechanism.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2qwfi/173a587b-68a2-4abf-98e7-6d596be46848/c5b68ce0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2qwfj.png?format=png)",
+      "explanation": "tert-butoxide reacts with methyl bromide to form ether product, $t$-butyl methyl ether. This reaction proceeds via $\\mathrm{S}_{\\mathrm{N}} 2$ mechanism.\n\n![fig](/question-assets/tg-eapcet-pyq/img_38f50ed29dac5b31c7ae0384.png)\n\nMethoxide reacts with $t$-butyl bromide to give alkene product. This reaction proceeds via $\\mathrm{E}_2$ mechanism.\n\n![fig](/question-assets/tg-eapcet-pyq/img_eb07b562b79223f5ff29d537.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21783,7 +21783,7 @@
         "$\\mathrm{C}_9 \\mathrm{H}_{10} \\mathrm{O}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Benzene reacts with acetyl chloride in presence of anhydrous $\\mathrm{AlCl}_3$ to give Friedel crafts acylation reaction. This reaction follows electrophilic substitution reaction. The product, $P$ formed is acetophenone.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2ppax/04455f8c-f403-4794-b47c-3d09d96e7c98/a465f490-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2ppay.png?format=png)\n\n$P$ on reacting with methyl magnesium bromide ( MeMgBr ) gives alkoxide product which upon hydrolysis gives alcohol product.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2pq5z/16f4134e-297a-4d96-9630-5220dc161859/a5108c70-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2pq60.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2pqs2/ca67c2b4-708f-4bd6-a879-e832f7b8a063/a589db20-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2pqs3.png?format=png)\n\n$$ \\text { Molecular formula of } Q \\text { is } \\mathrm{C}_9 \\mathrm{H}_{12} \\mathrm{O} \\text {. } $$",
+      "explanation": "Benzene reacts with acetyl chloride in presence of anhydrous $\\mathrm{AlCl}_3$ to give Friedel crafts acylation reaction. This reaction follows electrophilic substitution reaction. The product, $P$ formed is acetophenone.\n\n![fig](/question-assets/tg-eapcet-pyq/img_0128d4afeea0f8903e268fdb.png)\n\n$P$ on reacting with methyl magnesium bromide ( MeMgBr ) gives alkoxide product which upon hydrolysis gives alcohol product.\n\n![fig](/question-assets/tg-eapcet-pyq/img_400bb794203c23dc310e0b0d.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_29bea64f8aebe81706dac739.png)\n\n$$ \\text { Molecular formula of } Q \\text { is } \\mathrm{C}_9 \\mathrm{H}_{12} \\mathrm{O} \\text {. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21800,7 +21800,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Morning Shift",
-      "questionText": "In the following compounds, the ones that give positive iodoform test are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2u2h7/f32613b3-a872-496b-9e35-cff7a5d31d7e/1dcfcdb0-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2u2h8.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2u2wv/2cad9880-098b-4e7a-97a4-a7fcb90e36af/1e25dcf0-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2u2ww.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2u3kl/7d05c778-5174-409a-be56-4788acb7e4a7/1ea82c50-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2u3km.png?format=png)",
+      "questionText": "In the following compounds, the ones that give positive iodoform test are\n\n![fig](/question-assets/tg-eapcet-pyq/img_8219c4618e8c7bdcb016d25b.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_387682b2c8c077880e45810c.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_60cfa95536b87daebd151bdf.png)",
       "questionType": "single_correct",
       "options": [
         "I, II and III",
@@ -21809,7 +21809,7 @@
         "II, IV and VI"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Positive iodoform test is given by the compounds which contain the following unit\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2tymc/8d1df3a2-f6b9-43b9-9f76-2b615c13915e/1ad50440-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2tymd.png?format=png)\n\nOut of given compounds, following compounds contain these units\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2tzmf/0eab6b92-235d-4933-916a-a2e79db319d9/1b9b3a70-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2tzmg.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2u0om/c8f9a3d6-9d65-4539-8cbe-ad8600947eec/1c6d0960-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2u0on.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2u1mj/afa3936b-397c-4e7e-bc60-713b89dd0316/1d2758b0-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2u1mk.png?format=png)\n\nHence, compound II, IV and VI gives positive iodoform test.",
+      "explanation": "Positive iodoform test is given by the compounds which contain the following unit\n\n![fig](/question-assets/tg-eapcet-pyq/img_e5b9c93a22127887aa785d84.png)\n\nOut of given compounds, following compounds contain these units\n\n![fig](/question-assets/tg-eapcet-pyq/img_7986bc33fbfdf84aff116a01.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_3b617e30d182aceb3a919a49.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_898f28d1a5ad0a501ff13cd6.png)\n\nHence, compound II, IV and VI gives positive iodoform test.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21835,7 +21835,7 @@
         "| A\n\n     | B\n\n     | C\n\n     | D\n\n  \n\n  \n\n     | IV\n\n     | II\n\n     | III\n\n     | I"
       ],
       "correctOptionIndex": 3,
-      "explanation": "(A) Acid chlorides on treatment with $\\mathrm{H}_2$, $\\mathrm{Pd}-\\mathrm{BaSO}_4$ form aldehyde. This reaction is called \"Rosenmund reaction\".\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2sezm/eed5de23-5201-45ce-8c72-2422cbe80c66/efdbbc20-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2sezn.png?format=png)\n\n(B) Benzene can be converted to benzaldehyde by reacting it with $\\mathrm{CO}, \\mathrm{HCl}$, anhydrous $\\mathrm{AlCl}_3$. This reaction is known as \"Gatterman-Koch reaction\".\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2sg2e/7e5cb8fb-cedf-4710-a084-e899e87e87aa/f0b0bf60-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2sg2f.png?format=png)\n\n(C) Alkene (acetylene) can be converted to aldehyde (acetaldehyde) by reacting it with $\\mathrm{HgSO}_4$ and $\\mathrm{H}_2 \\mathrm{SO}_4$. This reaction is called \"oxymercuration-demercuration reaction\".\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2sgpd/8ee18bff-ebd8-497a-ae65-dc9d73236e21/f12ef010-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2sgpe.png?format=png)\n\n$$ \\text { (D) DIBAL-H reagent is used to convert esters into aldehydes. } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2shb8/ab9c7701-0be7-4ff8-a8e2-31c29aa99b27/f1a70640-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2shb9.png?format=png)",
+      "explanation": "(A) Acid chlorides on treatment with $\\mathrm{H}_2$, $\\mathrm{Pd}-\\mathrm{BaSO}_4$ form aldehyde. This reaction is called \"Rosenmund reaction\".\n\n![fig](/question-assets/tg-eapcet-pyq/img_80487da0a43c3468456742b3.png)\n\n(B) Benzene can be converted to benzaldehyde by reacting it with $\\mathrm{CO}, \\mathrm{HCl}$, anhydrous $\\mathrm{AlCl}_3$. This reaction is known as \"Gatterman-Koch reaction\".\n\n![fig](/question-assets/tg-eapcet-pyq/img_7e1201678a874e5a5760092c.png)\n\n(C) Alkene (acetylene) can be converted to aldehyde (acetaldehyde) by reacting it with $\\mathrm{HgSO}_4$ and $\\mathrm{H}_2 \\mathrm{SO}_4$. This reaction is called \"oxymercuration-demercuration reaction\".\n\n![fig](/question-assets/tg-eapcet-pyq/img_521f12cb16e8ba6c3da2cb80.png)\n\n$$ \\text { (D) DIBAL-H reagent is used to convert esters into aldehydes. } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_678b5d341d6672c9a3425ee0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21887,7 +21887,7 @@
         "(A) is false but (R) is true"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2lpmw/94ecf8ce-cad4-491f-9c6c-670a6f2b68ca/356b2880-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2lpmx.png?format=png)\n\n$D$ and $L$ configurations are relative configurations. Glucose and fructose\n\nboth have -OH group on the bottom carbon to the right side. They have same $D$-configuration. Hence, they are called $D$-glucose and $D$-fructose. So, assertion (A) is true. Glucose rotates plane polarised light to the right side or clockwise direction. So, it is dextrorotatory.\n\nWhereas fructose rotates plane polarised light to left side or anti-clockwise. So, fructose is laevorotatory. So, given reason (R) is false.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_019114441bda233b82757829.png)\n\n$D$ and $L$ configurations are relative configurations. Glucose and fructose\n\nboth have -OH group on the bottom carbon to the right side. They have same $D$-configuration. Hence, they are called $D$-glucose and $D$-fructose. So, assertion (A) is true. Glucose rotates plane polarised light to the right side or clockwise direction. So, it is dextrorotatory.\n\nWhereas fructose rotates plane polarised light to left side or anti-clockwise. So, fructose is laevorotatory. So, given reason (R) is false.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21904,7 +21904,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Morning Shift",
-      "questionText": "Which of the following set of compounds react with $\\mathrm{NaHCO}_3$ ?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2w93v/c05716e3-fa6e-4f10-81b4-38c7a00d38db/5a8d1eb0-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2w93w.png?format=png)",
+      "questionText": "Which of the following set of compounds react with $\\mathrm{NaHCO}_3$ ?\n\n![fig](/question-assets/tg-eapcet-pyq/img_1333eaf881592874b4af1490.png)",
       "questionType": "single_correct",
       "options": [
         "I, II, III, IV",
@@ -21913,7 +21913,7 @@
         "I, III, IV only"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Phenol are weaker acid than carboxylic acids. So, phenolic -OH group does not react with $\\mathrm{NaHCO}_3$. Carboxylic acids react with $\\mathrm{NaHCO}_3$ to give brisk effervescences of carbon dioxide gas.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2w5di/df01ee5b-5053-4754-97d8-0a336a79082b/57ab0d60-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2w5dj.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2w6ka/1536316d-7039-460b-a92e-dea0886a10ad/589609a0-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2w6kb.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2w7dz/e68ff568-0328-4edc-a4d7-b6af36490048/59394e80-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2w7e0.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2w8c5/04aafb5b-a7d2-4e16-b756-33d5a5342871/59f4d650-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2w8c6.png?format=png)\n\nHence, compounds III and IV only react with $\\mathrm{NaHCO}_3$.",
+      "explanation": "Phenol are weaker acid than carboxylic acids. So, phenolic -OH group does not react with $\\mathrm{NaHCO}_3$. Carboxylic acids react with $\\mathrm{NaHCO}_3$ to give brisk effervescences of carbon dioxide gas.\n\n![fig](/question-assets/tg-eapcet-pyq/img_54603e5668e1a97105be0467.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f6979463a2211b75476b82d0.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_af6f6b73bc0874ef396de9ae.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_73c3273013c04d7711704620.png)\n\nHence, compounds III and IV only react with $\\mathrm{NaHCO}_3$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22017,7 +22017,7 @@
         "Plot of $[A] v s t^2$ will be a straight line"
       ],
       "correctOptionIndex": 2,
-      "explanation": "For the given reaction,\n\n$$ 2 A \\longrightarrow 2 B+C $$\n\nRate constant, $K=1.2 \\times 10^{-2} \\mathrm{~s}^{-1}$\n\nFor $n^{\\text {th }}$ order reaction, unit of rate constant, $K$ is $\\left(\\mathrm{mol} \\mathrm{L}^{-1}\\right)^{1-n} \\mathrm{~s}^{-1}$\n\nUnit of given $K$ is $\\mathrm{s}^{-1}$. Thus,\n\n$$ 1-n=0 \\Rightarrow n=1 $$\n\nOrder of the reaction is 1 .\n\nFor a first order reaction, the plot of ln [A] vs $t$ is a straight line with slope $=-k$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2gvgl/c9a1ddfd-f884-4b4b-9f66-ba33b81a8265/aedf5750-2359-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2gvgm.png?format=png)",
+      "explanation": "For the given reaction,\n\n$$ 2 A \\longrightarrow 2 B+C $$\n\nRate constant, $K=1.2 \\times 10^{-2} \\mathrm{~s}^{-1}$\n\nFor $n^{\\text {th }}$ order reaction, unit of rate constant, $K$ is $\\left(\\mathrm{mol} \\mathrm{L}^{-1}\\right)^{1-n} \\mathrm{~s}^{-1}$\n\nUnit of given $K$ is $\\mathrm{s}^{-1}$. Thus,\n\n$$ 1-n=0 \\Rightarrow n=1 $$\n\nOrder of the reaction is 1 .\n\nFor a first order reaction, the plot of ln [A] vs $t$ is a straight line with slope $=-k$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_a2680877c04e4611ffc81c6d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22043,7 +22043,7 @@
         "I"
       ],
       "correctOptionIndex": 2,
-      "explanation": "(A) Hofmann bromamide reaction Primary amines are formed.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2yft5/3b462f0c-41be-4219-9c77-cf4fae205470/9758c790-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2yft6.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2ygno/f30f3c3a-2aa4-48a6-b97b-2bd24a39c13f/98007940-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2ygnp.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx3891l/182f7c0a-d303-4ca3-97e2-170c6be25364/a8364b90-235c-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx3891m.png?format=png)\n\nNitrile formed on reduction with $\\mathrm{H}_2 / \\mathrm{Pt}$ gives $1^{\\circ}$-amine.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2yidg/223282dd-7075-454a-ab15-7f55b3b2a5d0/9953d440-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2yidh.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2yiyx/0ab786f3-883c-453c-a387-d96742fba472/99c9c790-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2yiyy.png?format=png)\n\n(C) $1^{\\circ}$ amines reacts with carbonyl compounds to form enamine which on reduction with $\\mathrm{H}_2$ / Pt gives secondary amines.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2yjqh/065bdd42-b17a-40e6-ac20-4ad6e5bf666b/9a612590-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2yjqi.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2ykcr/e2ad639e-72f2-4d12-aaad-6c2944d4c556/9adb85b0-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2ykcs.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2yl6x/783d7516-1264-4795-8970-52f846a0aa7a/9b813b90-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2yl6y.png?format=png)\n\n(D) Gabriel phthalamide reaction It gives only primary amines.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2ym4z/8ac1a9a7-60d9-4f77-9ba0-45c3885e9ff2/9c3c4e30-235b-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2ym50.png?format=png)",
+      "explanation": "(A) Hofmann bromamide reaction Primary amines are formed.\n\n![fig](/question-assets/tg-eapcet-pyq/img_2bf414c92aadcd407e63bb48.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_a4777c24828e3af1aa1d98af.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_343e61c7c0be6d7faacec942.png)\n\nNitrile formed on reduction with $\\mathrm{H}_2 / \\mathrm{Pt}$ gives $1^{\\circ}$-amine.\n\n![fig](/question-assets/tg-eapcet-pyq/img_6b66502efa1b82b70431ba28.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f9e0d135d8355406377ce41e.png)\n\n(C) $1^{\\circ}$ amines reacts with carbonyl compounds to form enamine which on reduction with $\\mathrm{H}_2$ / Pt gives secondary amines.\n\n![fig](/question-assets/tg-eapcet-pyq/img_28c5b4f3e9ea32404e1d7941.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_0c3bda26e6e931508a080b79.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_4aecc44eae7651baee8fe9d8.png)\n\n(D) Gabriel phthalamide reaction It gives only primary amines.\n\n![fig](/question-assets/tg-eapcet-pyq/img_0d0ad044f6aa5eaa51600c4f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22173,7 +22173,7 @@
         "$\\mathrm{Mn}^{4+}$ and $\\mathrm{Mn}^{6+}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "On treating $\\mathrm{SO}_2$ with aqueous solution of $\\mathrm{KMnO}_4$, Manganese in potassium permanganate is reduced to +2 oxidation state $\\left(\\mathrm{Mn}^{2+}\\right)$ from +7 oxidation state $\\left(\\mathrm{Mn}^{7+}\\right)$. Also, sulphur in $\\mathrm{SO}_2$ is oxidised from +4 to +6 oxidation state $\\left(\\mathrm{SO}_4^{2-}\\right)$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2jju6/39b61d2b-24b7-463e-9da5-43d08295e162/f95254e0-2359-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2jju7.png?format=png)",
+      "explanation": "On treating $\\mathrm{SO}_2$ with aqueous solution of $\\mathrm{KMnO}_4$, Manganese in potassium permanganate is reduced to +2 oxidation state $\\left(\\mathrm{Mn}^{2+}\\right)$ from +7 oxidation state $\\left(\\mathrm{Mn}^{7+}\\right)$. Also, sulphur in $\\mathrm{SO}_2$ is oxidised from +4 to +6 oxidation state $\\left(\\mathrm{SO}_4^{2-}\\right)$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_c923b8faf89222c93b1ea149.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22199,7 +22199,7 @@
         "0.48 V"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { Given, } E^{\\circ}{ }_{\\mathrm{Mn}^{7+}} /_ {\\mathrm{Mn}^{2+}}=1.51 \\mathrm{~V} $$\n\n$$ E^{\\circ} _{\\mathrm{Mn}^{4+}} / _{\\mathrm{Mn}^{2+}}=1.23 \\mathrm{~V} $$\n\n$$ \\text { Latimer diagram, is as follows } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2fl0k/d3d5338c-611b-431c-a6e8-005a5eb4988f/8afe9e40-2359-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2fl0l.png?format=png)\n\n$$ \\begin{aligned} &\\text {  }\\\\ &\\begin{aligned}So,\\,\\, n_1 E_1 & =n_2 E_2+n_3 E_3 \\\\ 5 \\times 1.51 & =2 \\times 1.23+3 \\times x \\\\ 7.55 & =2.46+3 x \\end{aligned} \\end{aligned} $$\n\n$$ \\begin{aligned} &\\begin{aligned} & \\Rightarrow \\quad 3 x=7.55-2.46 \\\\ & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\quad 3 x=5.09 \\\\ & \\Rightarrow \\quad x=\\frac{5.09}{3} \\Rightarrow x=1.69 \\end{aligned}\\\\ &\\text { So, } \\quad x=+1.7 \\mathrm{~V} \\text {. } \\end{aligned} $$",
+      "explanation": "$$ \\text { Given, } E^{\\circ}{ }_{\\mathrm{Mn}^{7+}} /_ {\\mathrm{Mn}^{2+}}=1.51 \\mathrm{~V} $$\n\n$$ E^{\\circ} _{\\mathrm{Mn}^{4+}} / _{\\mathrm{Mn}^{2+}}=1.23 \\mathrm{~V} $$\n\n$$ \\text { Latimer diagram, is as follows } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_d5b442094a62be9db9141fe0.png)\n\n$$ \\begin{aligned} &\\text {  }\\\\ &\\begin{aligned}So,\\,\\, n_1 E_1 & =n_2 E_2+n_3 E_3 \\\\ 5 \\times 1.51 & =2 \\times 1.23+3 \\times x \\\\ 7.55 & =2.46+3 x \\end{aligned} \\end{aligned} $$\n\n$$ \\begin{aligned} &\\begin{aligned} & \\Rightarrow \\quad 3 x=7.55-2.46 \\\\ & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\quad 3 x=5.09 \\\\ & \\Rightarrow \\quad x=\\frac{5.09}{3} \\Rightarrow x=1.69 \\end{aligned}\\\\ &\\text { So, } \\quad x=+1.7 \\mathrm{~V} \\text {. } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22216,16 +22216,16 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Morning Shift",
-      "questionText": "$$ \\text { The major product of the following reactions is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2myg2/e5029214-f118-4e70-8607-88f26837505c/58088c20-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2myg3.png?format=png)",
+      "questionText": "$$ \\text { The major product of the following reactions is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0f70c19f7836930c23aea153.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mzge/ed297fbb-2b8f-4185-a4ef-820ec2d53852/58d021e0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mzgf.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2n0rk/ed4b0e9f-9690-4244-83e5-ff1cfe7d49c2/59d33a00-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2n0rl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2n1uo/0d42a23e-5d80-4cb4-872a-efc552fa4b82/5aaa1200-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2n1up.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2n2xd/278cce7a-8f87-4f1e-897d-84ae4be2d82f/5b7ea010-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2n2xe.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_36576d130f75fdc2c51f8ffd.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_549017b1f8ee6eb71506b302.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_16286054bf25428888ee1b51.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_fb530f9a3c10f6f4e50c704f.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Mechanism involved\n\nStep (i) Bromination reaction Electrophilic substitution takes place.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mtfn/6946023d-427a-4c2c-8cf8-e9a625a3e52f/54297d30-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mtfo.png?format=png)\n\nStep (ii) Friedel crafts alkylation Electrophilic substitution takes place. As, Br is ortho-para directing group, so, alkylation occurs at para-position.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2muih/8d7a1f00-1f99-415b-b661-4b855f5989d3/54fece90-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2muii.png?format=png)\n\n$$ \\text { Step (iii) Grignard reagent formation } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mv9m/e671a731-8d27-44ae-ab89-67fceb60b464/5593e2a0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mv9n.png?format=png)\n\nStep (iv) Nucleophilic addition reaction of Grignard reagent\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mw2d/841197b0-5f2f-40d8-80e5-9f25d384d0c1/5631d050-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mw2e.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mwqr/83cbf428-d508-416b-9f0e-46246a5ba963/56b7c930-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mwqs.png?format=png)\n\n$$ \\text { Step (v) Hydrolysis } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mx8h/9338afd4-50f4-421f-81c2-2115beff3157/57192310-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mx8i.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2mxwt/7022565c-60a5-4311-aa2f-416c1a9e5887/579ecdd0-235a-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2mxwu.png?format=png)",
+      "explanation": "Mechanism involved\n\nStep (i) Bromination reaction Electrophilic substitution takes place.\n\n![fig](/question-assets/tg-eapcet-pyq/img_89bb315fd93fc4fc7a70ff3d.png)\n\nStep (ii) Friedel crafts alkylation Electrophilic substitution takes place. As, Br is ortho-para directing group, so, alkylation occurs at para-position.\n\n![fig](/question-assets/tg-eapcet-pyq/img_367beecaf83867782c330c31.png)\n\n$$ \\text { Step (iii) Grignard reagent formation } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_b54cce50b525dade1db53221.png)\n\nStep (iv) Nucleophilic addition reaction of Grignard reagent\n\n![fig](/question-assets/tg-eapcet-pyq/img_d236aad73062726597941a17.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_e2ba80f1f5fb975cd60daba7.png)\n\n$$ \\text { Step (v) Hydrolysis } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1659fb66028e1d348c3aa0ef.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_9bab8c6d0ed0e4e7eeee18d4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22242,13 +22242,13 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Morning Shift",
-      "questionText": "The major product formed in the following reaction sequence is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx257xv/3cde8f0a-03d5-4f94-9518-149c6a9430f1/6acd9c30-2358-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx257xw.png?format=png)",
+      "questionText": "The major product formed in the following reaction sequence is\n\n![fig](/question-assets/tg-eapcet-pyq/img_c222349c88fa772002d0308d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx258he/5707003b-7faa-40d9-9c94-4eac400fb488/6b38e120-2358-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx258hf.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx259q4/d7cf24fd-fe33-42dd-b9ff-2c45c7c120db/6c2e8bc0-2358-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx259q5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx25bbo/e86eeb45-2fdd-4c95-a770-6f8bc83df3a0/6d6ab540-2358-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx25bbp.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx25cbr/64a6c091-08a0-47bf-874d-ee0e9f917dfc/6e30eb70-2358-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx25cbs.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_75c2c2f765e14baf60720d6f.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d1182a6aad42984401cc6fbb.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_f33b7052798a77178a9b9656.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_4050f3b0f82e4ef37ef66c08.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "This reaction occurs in three steps\n\nMechanism\n\nStep-I Alcoholic KOH eliminates HBr from the dihalide to form alkene.\n\n![fig](/question-assets/tg-eapcet-pyq/img_5ed57e6c3a6d16a1786f9693.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_63ead988735d95bb50d2bcc5.png)\n\nStep-II In second step, $\\mathrm{NaNH}_2$ is a strong base. So, it can further eliminate one more HBr molecule to form alkyne.\n\n![fig](/question-assets/tg-eapcet-pyq/img_d680bd211927ed7329873dff.png)\n\nStep-III Alkynes on heating with red hot iron tube polymerise to form aromatic benzene ring.\n\n![fig](/question-assets/tg-eapcet-pyq/img_ccceac9d72a0e951fc8e801f.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_684481282c57f94221b7ea87.png)",
@@ -22277,7 +22277,7 @@
         "| P\n\n     | Q\n\n  \n\n  \n\n     | $$\n\\text { Alkene (trans) }\n$$\n\n     | $$\n\\text { Alkene (trans) }\n$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Alkynes are reduced to cis-alkenes on reacting with $\\mathrm{H}_2$ in presence of Lindlar's catalyst. So, $P$ is cis-pent-2-ene. This addition of $\\mathrm{H}_2$ is syn-addition.\n\n![fig](/question-assets/tg-eapcet-pyq/img_54fd2a63d697227b5c858414.png)\n\nAlkynes are reduced to trans-alkenes on treating with Na in liquid $\\mathrm{NH}_3$. Here, anti-addition of hydrogen takes place. So, Q is trans-2-pentene.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2dggy/8f836d67-dca9-4a05-b72a-9d61109e17cb/4fdd9820-2359-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2dggz.png?format=png)",
+      "explanation": "Alkynes are reduced to cis-alkenes on reacting with $\\mathrm{H}_2$ in presence of Lindlar's catalyst. So, $P$ is cis-pent-2-ene. This addition of $\\mathrm{H}_2$ is syn-addition.\n\n![fig](/question-assets/tg-eapcet-pyq/img_54fd2a63d697227b5c858414.png)\n\nAlkynes are reduced to trans-alkenes on treating with Na in liquid $\\mathrm{NH}_3$. Here, anti-addition of hydrogen takes place. So, Q is trans-2-pentene.\n\n![fig](/question-assets/tg-eapcet-pyq/img_858724804d510e804de10077.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22485,7 +22485,7 @@
         "$\\mathrm{N}_2 \\mathrm{O}_3$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The test for nitrate ion is called \"brown ring test\". It can be performed by adding $\\mathrm{FeSO}_4$ to a solution of nitrate followed by careful addition of conc. $\\mathrm{H}_2 \\mathrm{SO}_4$ along the sides of test tube. In this reaction, NO (nitric oxide) is formed in situ which then reacts with the iron (II) complex to give brown ring along the sides of test tube.\n\nReactions involved\n\n$$ \\begin{aligned} & 2 \\mathrm{NO}_3^{-}+6 \\mathrm{H}^{+}+6 \\mathrm{Fe}^{2+} \\longrightarrow  6 \\mathrm{Fe}^{3+}+2 \\mathrm{NO}+4 \\mathrm{H}_2 \\mathrm{O} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2hvnd/522020aa-70b5-46d2-bec6-bfc8c7b28010/cad3b690-2359-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2hvne.png?format=png)",
+      "explanation": "The test for nitrate ion is called \"brown ring test\". It can be performed by adding $\\mathrm{FeSO}_4$ to a solution of nitrate followed by careful addition of conc. $\\mathrm{H}_2 \\mathrm{SO}_4$ along the sides of test tube. In this reaction, NO (nitric oxide) is formed in situ which then reacts with the iron (II) complex to give brown ring along the sides of test tube.\n\nReactions involved\n\n$$ \\begin{aligned} & 2 \\mathrm{NO}_3^{-}+6 \\mathrm{H}^{+}+6 \\mathrm{Fe}^{2+} \\longrightarrow  6 \\mathrm{Fe}^{3+}+2 \\mathrm{NO}+4 \\mathrm{H}_2 \\mathrm{O} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0a80bc6f7f9115be1d639b51.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22589,7 +22589,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Nearest neighbours are the atoms that are very close to a given atom. In body centered cubic unit cell, each atom is surrounded by eight atoms/ions present at the corner of the cell. So, the number of nearest neighbours in BCC is eight (8).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmx2enru/0a995b9d-b517-45a2-9cfa-1dc87fadcc45/7150d3a0-2359-11f1-98be-2f5dfd4c42ac/file-jaoe38c1mmx2enrv.png?format=png)",
+      "explanation": "Nearest neighbours are the atoms that are very close to a given atom. In body centered cubic unit cell, each atom is surrounded by eight atoms/ions present at the corner of the cell. So, the number of nearest neighbours in BCC is eight (8).\n\n![fig](/question-assets/tg-eapcet-pyq/img_fabdfcef6e01254edb4f2729.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
