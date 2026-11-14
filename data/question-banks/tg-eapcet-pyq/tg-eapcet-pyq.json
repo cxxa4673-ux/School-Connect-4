@@ -13307,7 +13307,7 @@
         "$\\frac{4}{9}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { Let } u \\text { be initial velocity of bullet, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa79te/f015938b-f6f5-429d-85db-f1b849f6659b/705b9520-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa79tf.png?format=png)\n\nFinal velocity of bullet after travelling a distance $x$ is equal to $\\left(u-\\frac{u}{3}\\right)=\\frac{2 u}{3}$\n\nWe know, $v^2=u^2+2 a s$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad\\left(\\frac{2 u}{3}\\right)^2=u^2+2 a x \\\\ & \\Rightarrow \\quad \\frac{4 u^2}{9}-u^2=2 a x \\\\ & \\Rightarrow \\quad x=\\frac{-5}{18 a} u^2 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nAgain after embedding further distance of $x^{\\prime}$, it comes to rest\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa7bfe/8a33c4e7-103d-4428-ae60-a1ea912462cb/719a2fa0-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa7bff.png?format=png)\n\n$$ v^{\\prime 2}=v^2+2 a x^{\\prime} $$\n\n(Now, $v=$ initial velocity for $x^{\\prime}$ distance)\n\n$$ \\begin{array}{ll} \\Rightarrow & 0=\\frac{4 u^2}{9}+2 \\times a \\times x^{\\prime} \\\\ \\Rightarrow & x^{\\prime}=\\frac{-4 u^2}{18 a} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ \\Rightarrow & \\frac{x^{\\prime}}{x}=\\frac{-4 u^2}{\\frac{18 a}{-5 u^2}}=\\frac{4}{5} \\end{array} $$\n\n[from Eqs. (i) and (ii)]",
+      "explanation": "$$ \\text { Let } u \\text { be initial velocity of bullet, } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_a78433414b90f4bf920506c2.png)\n\nFinal velocity of bullet after travelling a distance $x$ is equal to $\\left(u-\\frac{u}{3}\\right)=\\frac{2 u}{3}$\n\nWe know, $v^2=u^2+2 a s$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad\\left(\\frac{2 u}{3}\\right)^2=u^2+2 a x \\\\ & \\Rightarrow \\quad \\frac{4 u^2}{9}-u^2=2 a x \\\\ & \\Rightarrow \\quad x=\\frac{-5}{18 a} u^2 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nAgain after embedding further distance of $x^{\\prime}$, it comes to rest\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa7bfe/8a33c4e7-103d-4428-ae60-a1ea912462cb/719a2fa0-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa7bff.png?format=png)\n\n$$ v^{\\prime 2}=v^2+2 a x^{\\prime} $$\n\n(Now, $v=$ initial velocity for $x^{\\prime}$ distance)\n\n$$ \\begin{array}{ll} \\Rightarrow & 0=\\frac{4 u^2}{9}+2 \\times a \\times x^{\\prime} \\\\ \\Rightarrow & x^{\\prime}=\\frac{-4 u^2}{18 a} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ \\Rightarrow & \\frac{x^{\\prime}}{x}=\\frac{-4 u^2}{\\frac{18 a}{-5 u^2}}=\\frac{4}{5} \\end{array} $$\n\n[from Eqs. (i) and (ii)]",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14659,7 +14659,7 @@
         "$f(x)$ has only one local minimum at $c$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "If $c \\in(a, b)$\n\n$$ f(c-\\delta) < f(c) \\text { and } f(c+\\delta) < f(c) $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa5v9u/d0973df0-0fe9-4abf-a5e2-582b72fb3f86/49509e30-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa5v9v.png?format=png)\n\nSo, $f(c)$ is point of local maxima Also $[f(\\alpha-\\delta)-f(\\alpha)] f(\\alpha+\\delta)<0$\n\n$\\Rightarrow \\quad f(\\alpha-\\delta)-f(\\alpha)<0$ and $f(\\alpha+\\delta)>0$ or $\\quad f(\\alpha-\\delta)-f(\\alpha)>0$ and $f(\\alpha+\\delta)<0$\n\ni.e. No maxima and minima at $\\alpha, \\alpha \\in(a, b)$",
+      "explanation": "If $c \\in(a, b)$\n\n$$ f(c-\\delta) < f(c) \\text { and } f(c+\\delta) < f(c) $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_8e7ed6dfa97f86083ef5674b.png)\n\nSo, $f(c)$ is point of local maxima Also $[f(\\alpha-\\delta)-f(\\alpha)] f(\\alpha+\\delta)<0$\n\n$\\Rightarrow \\quad f(\\alpha-\\delta)-f(\\alpha)<0$ and $f(\\alpha+\\delta)>0$ or $\\quad f(\\alpha-\\delta)-f(\\alpha)>0$ and $f(\\alpha+\\delta)<0$\n\ni.e. No maxima and minima at $\\alpha, \\alpha \\in(a, b)$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14711,7 +14711,7 @@
         "1"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} &\\text { Given curves, } y^2=4 x\\\\ &2 y \\frac{d y}{d x}=4 \\Rightarrow \\frac{d y}{d x}=\\frac{2}{y} \\end{aligned} $$\n\n$$ \\text { At }(1,2) \\frac{d y}{d x}=\\frac{2}{2}=1 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa52n8/fabb2cfb-024f-4565-9792-f9a51a185fcf/33332640-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa52n9.png?format=png)\n\nEquation of tangent\n\n$$ y-2=1(x-1) \\Rightarrow y=x+1 \\Rightarrow T(0,1) $$\n\nSlope of normal $=-1$\n\nEquation of normal\n\n$$ y-2=-1(x-1) \\quad x+y=3 \\Rightarrow N(0,3) $$\n\n$$ \\begin{aligned}Area \\,\\,of \\,\\, \\Delta T P N & =\\frac{1}{2}\\left|\\begin{array}{lll} 0 & 1 & 1 \\\\ 0 & 3 & 1 \\\\ 1 & 2 & 1 \\end{array}\\right| \\\\ & =\\frac{1}{2}|1-3|=1 \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Given curves, } y^2=4 x\\\\ &2 y \\frac{d y}{d x}=4 \\Rightarrow \\frac{d y}{d x}=\\frac{2}{y} \\end{aligned} $$\n\n$$ \\text { At }(1,2) \\frac{d y}{d x}=\\frac{2}{2}=1 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_21e98bbb0935884b45f31912.png)\n\nEquation of tangent\n\n$$ y-2=1(x-1) \\Rightarrow y=x+1 \\Rightarrow T(0,1) $$\n\nSlope of normal $=-1$\n\nEquation of normal\n\n$$ y-2=-1(x-1) \\quad x+y=3 \\Rightarrow N(0,3) $$\n\n$$ \\begin{aligned}Area \\,\\,of \\,\\, \\Delta T P N & =\\frac{1}{2}\\left|\\begin{array}{lll} 0 & 1 & 1 \\\\ 0 & 3 & 1 \\\\ 1 & 2 & 1 \\end{array}\\right| \\\\ & =\\frac{1}{2}|1-3|=1 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14763,7 +14763,7 @@
         "$2 \\sqrt{39}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\n$$ C_1: x^2+y^2+2 x+4 y-20=0 $$\n\nCentre $O_1(-1,-2), r_1=\\sqrt{1+4+20}=5$\n\n$$ \\begin{aligned} & C_2: x^2+y^2+6 x-8 y+9=0 \\\\ & \\Rightarrow(x+3)^2+(y-4)^2=4^2 \\end{aligned} $$\n\nCentre $O_2:(-3,4), r_2=\\sqrt{9+16-9}=4$\n\n$$ r_1+r_2=9 \\text { and }\\left|r_1-r_2\\right|=1 $$\n\nTwo tangents are there, so $n=2$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa1qg1/9972d102-ad33-46f2-af79-57588af0e9f3/d6595020-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmqa1qg2.png?format=png)\n\n$P$ divides $O_1$ and $O_2$ in $5: 4$ ratio externally\n\n$$ \\begin{gathered} P\\left(\\frac{(-3 \\times 5)-(-1 \\times 4)}{5-4}, \\frac{(4 \\times 5)-(4 \\times-2)}{5-4}\\right) \\\\ \\equiv P(-11,28) \\end{gathered} $$\n\n$L$ is the length of tangent from $P$ to $C_2$\n\n$$ \\begin{aligned} l & =\\sqrt{(-11+3)^2+(28-4)^2-4^2} \\\\ & =\\sqrt{64+576-16}=\\sqrt{624}=4 \\sqrt{39} \\\\ & \\frac{l}{n^2}=\\frac{4 \\sqrt{39}}{4}=\\sqrt{39} \\end{aligned} $$",
+      "explanation": "Given,\n\n$$ C_1: x^2+y^2+2 x+4 y-20=0 $$\n\nCentre $O_1(-1,-2), r_1=\\sqrt{1+4+20}=5$\n\n$$ \\begin{aligned} & C_2: x^2+y^2+6 x-8 y+9=0 \\\\ & \\Rightarrow(x+3)^2+(y-4)^2=4^2 \\end{aligned} $$\n\nCentre $O_2:(-3,4), r_2=\\sqrt{9+16-9}=4$\n\n$$ r_1+r_2=9 \\text { and }\\left|r_1-r_2\\right|=1 $$\n\nTwo tangents are there, so $n=2$\n\n![fig](/question-assets/tg-eapcet-pyq/img_a1ab8fe226c93bad22927516.png)\n\n$P$ divides $O_1$ and $O_2$ in $5: 4$ ratio externally\n\n$$ \\begin{gathered} P\\left(\\frac{(-3 \\times 5)-(-1 \\times 4)}{5-4}, \\frac{(4 \\times 5)-(4 \\times-2)}{5-4}\\right) \\\\ \\equiv P(-11,28) \\end{gathered} $$\n\n$L$ is the length of tangent from $P$ to $C_2$\n\n$$ \\begin{aligned} l & =\\sqrt{(-11+3)^2+(28-4)^2-4^2} \\\\ & =\\sqrt{64+576-16}=\\sqrt{624}=4 \\sqrt{39} \\\\ & \\frac{l}{n^2}=\\frac{4 \\sqrt{39}}{4}=\\sqrt{39} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14789,7 +14789,7 @@
         "$\\frac{23}{13}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9wqkg/f4c3e8e9-fcce-4f03-b731-414e816eceb8/4b65b800-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmq9wqkh.png?format=png)\n\nSlope of diameter, $A C=3 / 4$ Slope of $A O=3 / 4$\n\n$$ \\frac{x_1+x_2}{2}=3 \\Rightarrow x_1+x_2=6 $$\n\n$$ \\begin{gathered} \\frac{y_1+y_2}{2}=2 \\Rightarrow y_1+y_2=4 \\\\ \\frac{y_2-y_1}{x_2-x_1}=\\frac{3}{4} \\Rightarrow\\left(y_2-y_1\\right)=\\frac{3}{4}\\left(x_2-x_1\\right) \\\\ A C=50 \\\\ \\sqrt{\\left(x_2-x_1\\right)^2+\\left(y_2-y_1\\right)^2}=50 \\\\ \\quad\\left(x_2-x_1\\right)^2+\\left(y_2-y_1\\right)^2=2500 \\\\ \\Rightarrow \\quad \\frac{9}{16}\\left(x_2-x_1\\right)^2+\\left(x_2-x_1\\right)^2=2500 \\\\ \\Rightarrow \\quad \\frac{25}{16}\\left(x_2-x_1\\right)^2=2500 \\\\ \\Rightarrow \\quad\\left(x_2-x_1\\right)^2=1600 \\\\ \\Rightarrow \\quad\\left(y_2-y_1\\right)^2=\\frac{9}{16}\\left(x_2-x_1\\right)^2 \\\\ =\\frac{9}{16} \\times 1600=900 \\end{gathered} $$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad\\left(x_2-x_1\\right)^2=1600 \\\\ & \\Rightarrow \\quad\\left(x_1+x_2\\right)^2-\\left(4 x_1 x_2\\right)=1600 \\\\ & \\Rightarrow \\quad 6^2-4 x_1 x_2=1600 \\Rightarrow x_1 x_2=\\frac{-1564}{4} \\\\ & \\Rightarrow \\quad\\left(y_2-y_1\\right)^2=900 \\\\ & \\Rightarrow \\quad\\left(y_1+y_2\\right)^2-4 y_1 y_2=900 \\\\ & \\Rightarrow \\quad 4^2-4 y_1 y_2=900 \\Rightarrow y_1 y_2=-\\frac{884}{4} \\\\ & \\because \\quad \\frac{x_1 x_2}{y_1 y_2}=\\frac{1564}{884}=\\frac{23}{13} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_632e8f44eb6acb25baf625e4.png)\n\nSlope of diameter, $A C=3 / 4$ Slope of $A O=3 / 4$\n\n$$ \\frac{x_1+x_2}{2}=3 \\Rightarrow x_1+x_2=6 $$\n\n$$ \\begin{gathered} \\frac{y_1+y_2}{2}=2 \\Rightarrow y_1+y_2=4 \\\\ \\frac{y_2-y_1}{x_2-x_1}=\\frac{3}{4} \\Rightarrow\\left(y_2-y_1\\right)=\\frac{3}{4}\\left(x_2-x_1\\right) \\\\ A C=50 \\\\ \\sqrt{\\left(x_2-x_1\\right)^2+\\left(y_2-y_1\\right)^2}=50 \\\\ \\quad\\left(x_2-x_1\\right)^2+\\left(y_2-y_1\\right)^2=2500 \\\\ \\Rightarrow \\quad \\frac{9}{16}\\left(x_2-x_1\\right)^2+\\left(x_2-x_1\\right)^2=2500 \\\\ \\Rightarrow \\quad \\frac{25}{16}\\left(x_2-x_1\\right)^2=2500 \\\\ \\Rightarrow \\quad\\left(x_2-x_1\\right)^2=1600 \\\\ \\Rightarrow \\quad\\left(y_2-y_1\\right)^2=\\frac{9}{16}\\left(x_2-x_1\\right)^2 \\\\ =\\frac{9}{16} \\times 1600=900 \\end{gathered} $$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad\\left(x_2-x_1\\right)^2=1600 \\\\ & \\Rightarrow \\quad\\left(x_1+x_2\\right)^2-\\left(4 x_1 x_2\\right)=1600 \\\\ & \\Rightarrow \\quad 6^2-4 x_1 x_2=1600 \\Rightarrow x_1 x_2=\\frac{-1564}{4} \\\\ & \\Rightarrow \\quad\\left(y_2-y_1\\right)^2=900 \\\\ & \\Rightarrow \\quad\\left(y_1+y_2\\right)^2-4 y_1 y_2=900 \\\\ & \\Rightarrow \\quad 4^2-4 y_1 y_2=900 \\Rightarrow y_1 y_2=-\\frac{884}{4} \\\\ & \\because \\quad \\frac{x_1 x_2}{y_1 y_2}=\\frac{1564}{884}=\\frac{23}{13} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14815,7 +14815,7 @@
         "$2 x^2+2 y^2-4 x+3=0$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa0lrs/15f01e0c-a6f7-452e-81b8-701f5c4a91bc/b6edcb80-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmqa0lrt.png?format=png)\n\nGiven, equation of circle\n\n$$ x^2+y^2-2 x-1=0 $$\n\nCoordinate of $C$ is $(1,0)$.\n\nRadius $=\\sqrt{2}$\n\nLet the coordinate of $P$ be $(I+\\sqrt{2} \\cos \\theta, \\sqrt{2} \\sin \\theta)$.\n\nGiven equation of another circle\n\n$$ x^2+y^2-2 x=0 $$\n\nCoordinate center is $(1,0)$ and radius $=1$\n\n∴ The two given circle are concentric.\n\nLet the circumcenter of $C A B$ be $(h, k)$.\n\nCircumcenter of $C A B$ lies on mid-point of $P C$\n\n$$ \\begin{aligned} &\\begin{array}{ll}  & h=\\frac{1+\\sqrt{2} \\cos \\theta+1}{2} \\\\ \\text { and } & k=\\frac{\\sqrt{2} \\sin \\theta+0}{2} \\\\ \\Rightarrow & \\cos \\theta=\\frac{2 h-2}{\\sqrt{2}} \\text { and } \\sin \\theta=\\frac{2 k}{\\sqrt{2}} \\\\ \\Rightarrow & \\cos ^2 \\theta+\\sin ^2 \\theta=1 \\\\ \\Rightarrow & \\left(\\frac{2(h-1)}{\\sqrt{2}}\\right)^2+\\left(\\frac{2 k}{\\sqrt{2}}\\right)^2=1 \\\\ \\Rightarrow & 2(h-1)^2+2 k^2=1 \\\\ \\Rightarrow & 2 h^2+2-4 h+2 k^2=1 \\\\ \\Rightarrow & 2 h^2+2 k^2-4 h+1=0 \\end{array}\\\\ &\\text { ∴ The locus of circumcenter is }\\\\ &2 x^2+2 y^2-4 x+1=0 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_c8c62a4d93eb2076a1f60702.png)\n\nGiven, equation of circle\n\n$$ x^2+y^2-2 x-1=0 $$\n\nCoordinate of $C$ is $(1,0)$.\n\nRadius $=\\sqrt{2}$\n\nLet the coordinate of $P$ be $(I+\\sqrt{2} \\cos \\theta, \\sqrt{2} \\sin \\theta)$.\n\nGiven equation of another circle\n\n$$ x^2+y^2-2 x=0 $$\n\nCoordinate center is $(1,0)$ and radius $=1$\n\n∴ The two given circle are concentric.\n\nLet the circumcenter of $C A B$ be $(h, k)$.\n\nCircumcenter of $C A B$ lies on mid-point of $P C$\n\n$$ \\begin{aligned} &\\begin{array}{ll}  & h=\\frac{1+\\sqrt{2} \\cos \\theta+1}{2} \\\\ \\text { and } & k=\\frac{\\sqrt{2} \\sin \\theta+0}{2} \\\\ \\Rightarrow & \\cos \\theta=\\frac{2 h-2}{\\sqrt{2}} \\text { and } \\sin \\theta=\\frac{2 k}{\\sqrt{2}} \\\\ \\Rightarrow & \\cos ^2 \\theta+\\sin ^2 \\theta=1 \\\\ \\Rightarrow & \\left(\\frac{2(h-1)}{\\sqrt{2}}\\right)^2+\\left(\\frac{2 k}{\\sqrt{2}}\\right)^2=1 \\\\ \\Rightarrow & 2(h-1)^2+2 k^2=1 \\\\ \\Rightarrow & 2 h^2+2-4 h+2 k^2=1 \\\\ \\Rightarrow & 2 h^2+2 k^2-4 h+1=0 \\end{array}\\\\ &\\text { ∴ The locus of circumcenter is }\\\\ &2 x^2+2 y^2-4 x+1=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14841,7 +14841,7 @@
         "2"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given circle passes through the points $(1,2),(3,4)$.\n\nIf its centre lines on the line\n\n$$ x-y+3=0 $$\n\nThen, slope of $A B=\\frac{4-2}{3-1}=1$\n\nSlope of line perpendicular to $A B=-1$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9yx9q/bcc10226-dfb1-4535-ab7d-836426fde34f/883187f0-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmq9yx9r.png?format=png)\n\nMid-point of $A B=(2,3)$\n\nEquation of line perpendicular to $A B$ and passing through mid-point of $A B$\n\n$$ \\begin{aligned}& \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,y-3=-1(x-2) \\\\ &Line\\,\\,\\,\\,\\, L_1: x+y=5 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nAlso, centre lies on line $x-y=-3\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$ \n\nPoint of intersection of Eqs. (i) and (ii) is the centre of circle $x=1, y=4$\n\nCentre, $O(1,4)$\n\nRadius $=A O=\\sqrt{0+2^2}=2$",
+      "explanation": "Given circle passes through the points $(1,2),(3,4)$.\n\nIf its centre lines on the line\n\n$$ x-y+3=0 $$\n\nThen, slope of $A B=\\frac{4-2}{3-1}=1$\n\nSlope of line perpendicular to $A B=-1$\n\n![fig](/question-assets/tg-eapcet-pyq/img_b091bd9596ca78f8e72d8474.png)\n\nMid-point of $A B=(2,3)$\n\nEquation of line perpendicular to $A B$ and passing through mid-point of $A B$\n\n$$ \\begin{aligned}& \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,y-3=-1(x-2) \\\\ &Line\\,\\,\\,\\,\\, L_1: x+y=5 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nAlso, centre lies on line $x-y=-3\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$ \n\nPoint of intersection of Eqs. (i) and (ii) is the centre of circle $x=1, y=4$\n\nCentre, $O(1,4)$\n\nRadius $=A O=\\sqrt{0+2^2}=2$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14867,7 +14867,7 @@
         "12"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} & \\text { Circle }: x^2+y^2-36=0 \\\\ & x^2+y^2=36 \\\\ & A P \\cdot A Q=(A T)^2 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9zt2o/e92e4e55-0a52-43a5-b3ec-1f40389c65a6/a0c2bf00-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmq9zt2p.png?format=png)\n\n$$ \\begin{aligned} & A T=\\text { Length of tangent }=\\sqrt{x_1^2+y_1^2-36} \\\\ & =\\sqrt{25+49-36}=\\sqrt{38} \\\\ & A P \\cdot A Q=(\\sqrt{38})^2=38 \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & \\text { Circle }: x^2+y^2-36=0 \\\\ & x^2+y^2=36 \\\\ & A P \\cdot A Q=(A T)^2 \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_849363aa5809130ba444c28a.png)\n\n$$ \\begin{aligned} & A T=\\text { Length of tangent }=\\sqrt{x_1^2+y_1^2-36} \\\\ & =\\sqrt{25+49-36}=\\sqrt{38} \\\\ & A P \\cdot A Q=(\\sqrt{38})^2=38 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14893,7 +14893,7 @@
         "5"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa174s/3f93dca9-02e7-40e7-9bb7-5e412ea81961/c76e09c0-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmqa174t.png?format=png)\n\nLet centre of circle $C$ is $C_1$\n\nCircle $C: x^2+y^2+4 x-6 y-12=0$\n\nWith centre $C_2:(-2,3), r=5$\n\nTangent at $M(1,-1)$ to the circle $C$ is\n\n$$ \\begin{aligned} & \\begin{aligned} & x x_1+y y_1+4\\left(\\frac{x+x_1}{2}\\right) -6\\left(\\frac{y+y_1}{2}\\right)-12=0 \\\\ & \\,\\,\\,\\,\\,\\,\\, \\quad x-y+2(x+1)-3(y-1)-12=0 \\\\ & \\Rightarrow \\quad 3 x-4 y-7=0 \\end{aligned} \\end{aligned} $$\n\nSo, equation of circle $C$ touching the line $3 x-4 y-7=0$ at $(1,-1)$\n\n$$ (x-1)^2+(y+1)^2+\\lambda(3 x-4 y-7)=0 $$\n\nIt passes through $(4,0)$\n\n$$ \\begin{aligned} & (4-1)^2+(0+1)^2+\\lambda(12-0-7)=0 \\\\ & \\Rightarrow \\quad 9+1+5 \\lambda=0 \\Rightarrow \\lambda=-2 \\end{aligned} $$\n\nSo equation of\n\n$$ \\begin{gathered} C:(x-1)^2+(y+1)^2-2(3 x-4 y-7)=0 \\\\ x^2+y^2-8 x+10 y+16=0 \\end{gathered} $$\n\nCentre $C_1=(4,-5)$\n\nRadius of $C=\\sqrt{16+25-16}=5$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_18066052b2e036be72b05be3.png)\n\nLet centre of circle $C$ is $C_1$\n\nCircle $C: x^2+y^2+4 x-6 y-12=0$\n\nWith centre $C_2:(-2,3), r=5$\n\nTangent at $M(1,-1)$ to the circle $C$ is\n\n$$ \\begin{aligned} & \\begin{aligned} & x x_1+y y_1+4\\left(\\frac{x+x_1}{2}\\right) -6\\left(\\frac{y+y_1}{2}\\right)-12=0 \\\\ & \\,\\,\\,\\,\\,\\,\\, \\quad x-y+2(x+1)-3(y-1)-12=0 \\\\ & \\Rightarrow \\quad 3 x-4 y-7=0 \\end{aligned} \\end{aligned} $$\n\nSo, equation of circle $C$ touching the line $3 x-4 y-7=0$ at $(1,-1)$\n\n$$ (x-1)^2+(y+1)^2+\\lambda(3 x-4 y-7)=0 $$\n\nIt passes through $(4,0)$\n\n$$ \\begin{aligned} & (4-1)^2+(0+1)^2+\\lambda(12-0-7)=0 \\\\ & \\Rightarrow \\quad 9+1+5 \\lambda=0 \\Rightarrow \\lambda=-2 \\end{aligned} $$\n\nSo equation of\n\n$$ \\begin{gathered} C:(x-1)^2+(y+1)^2-2(3 x-4 y-7)=0 \\\\ x^2+y^2-8 x+10 y+16=0 \\end{gathered} $$\n\nCentre $C_1=(4,-5)$\n\nRadius of $C=\\sqrt{16+25-16}=5$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14919,7 +14919,7 @@
         "$\\frac{-13}{4}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} & \\text {  Let } S_1: x^2+y^2+4 y=0 \\\\ & C_1(0,-2), r_1=2 \\\\ & \\text { and } S_2: x^2+y^2-4 x-5=0, C_2(2,0) \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa2aca/087d5eff-63cc-4db6-a387-244552e9a744/e5b7a3a0-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmqa2acb.png?format=png)\n\nCommon chord of $S_1$ and $S_2$ is\n\n$$ \\begin{array}{r} S_1-S_2=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\\\ 4 x+4 y+5=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\n$M$ is the point of intersection of common chord and line joining $C_1$ and $C_2$.\n\nLet $M$ divides $C_1 C_2$ in $\\lambda$ : 1 ratio internally.\n\n$$ M\\left(\\frac{2 \\lambda}{\\lambda+1}, \\frac{-2}{\\lambda+1}\\right) $$\n\n$M$ lies on common chord\n\n$$ \\begin{aligned} \\frac{8 \\lambda}{\\lambda+1}-\\frac{8}{\\lambda+1}+5 & =0 \\\\ \\Rightarrow 8 \\lambda-8+5 \\lambda+5 & =0 \\\\ \\lambda & =3 / 13 \\end{aligned} $$\n\nAlso $M$ is the centre of the circle whose diameter is common chord of $S_1$ and $S_2$ So, abscissa of\n\n$$ M=\\frac{2 \\lambda}{\\lambda+1}=\\frac{\\frac{6}{13}}{\\frac{3}{13}+1}=\\frac{6}{16}=\\frac{3}{8} $$",
+      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} & \\text {  Let } S_1: x^2+y^2+4 y=0 \\\\ & C_1(0,-2), r_1=2 \\\\ & \\text { and } S_2: x^2+y^2-4 x-5=0, C_2(2,0) \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_89e216c8946b3a7f35ecf873.png)\n\nCommon chord of $S_1$ and $S_2$ is\n\n$$ \\begin{array}{r} S_1-S_2=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\\\ 4 x+4 y+5=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\n$M$ is the point of intersection of common chord and line joining $C_1$ and $C_2$.\n\nLet $M$ divides $C_1 C_2$ in $\\lambda$ : 1 ratio internally.\n\n$$ M\\left(\\frac{2 \\lambda}{\\lambda+1}, \\frac{-2}{\\lambda+1}\\right) $$\n\n$M$ lies on common chord\n\n$$ \\begin{aligned} \\frac{8 \\lambda}{\\lambda+1}-\\frac{8}{\\lambda+1}+5 & =0 \\\\ \\Rightarrow 8 \\lambda-8+5 \\lambda+5 & =0 \\\\ \\lambda & =3 / 13 \\end{aligned} $$\n\nAlso $M$ is the centre of the circle whose diameter is common chord of $S_1$ and $S_2$ So, abscissa of\n\n$$ M=\\frac{2 \\lambda}{\\lambda+1}=\\frac{\\frac{6}{13}}{\\frac{3}{13}+1}=\\frac{6}{16}=\\frac{3}{8} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15075,7 +15075,7 @@
         "$\\left(\\frac{d y}{d x}\\right)^2=\\frac{r^2}{y-3}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$ \\because\\left(x-x_1\\right)^2+(y-3)^2=r^2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\nOn differentiating,\n\n$$ \\begin{array}{lc}  & 2\\left(x-x_1\\right)+2(y-3) \\cdot y^{\\prime}=0 \\\\ \\Rightarrow & x-x_1=-(y-3) y^{\\prime} \\end{array} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa6fes/f5df2b54-3403-41ee-bdf3-6a12ab3bbabc/58dedb50-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa6fet.png?format=png)\n\n$$ \\begin{aligned} &\\text { On putting in Eq. (i), }\\\\ &\\begin{aligned} (y-3)^2\\left(y^{\\prime}\\right)^2+(y-3)^2 & =r^2 \\\\ 1+\\left(\\frac{d y}{d x}\\right)^2 & =\\frac{r^2}{(y-3)^2} \\end{aligned} \\end{aligned} $$",
+      "explanation": "$ \\because\\left(x-x_1\\right)^2+(y-3)^2=r^2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\nOn differentiating,\n\n$$ \\begin{array}{lc}  & 2\\left(x-x_1\\right)+2(y-3) \\cdot y^{\\prime}=0 \\\\ \\Rightarrow & x-x_1=-(y-3) y^{\\prime} \\end{array} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_ac5f5ff77252b83886c082bf.png)\n\n$$ \\begin{aligned} &\\text { On putting in Eq. (i), }\\\\ &\\begin{aligned} (y-3)^2\\left(y^{\\prime}\\right)^2+(y-3)^2 & =r^2 \\\\ 1+\\left(\\frac{d y}{d x}\\right)^2 & =\\frac{r^2}{(y-3)^2} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15283,7 +15283,7 @@
         "$\\left[-\\frac{3}{2}, \\frac{2}{3}\\right]$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\begin{aligned} & \\text {  } f(x)=\\frac{\\sqrt{6 x^2+5 x-6}}{\\sqrt{4-x}-\\sqrt{x+4}} \\\\ & 6 x^2+5 x-6 \\geq 0 \\\\ & \\Rightarrow \\quad 6 x^2+9 x-4 x-6 \\geq 0 \\\\ & \\Rightarrow \\quad 3 x(2 x+3)-2(2 x+3) \\geq 0 \\\\ & \\Rightarrow \\quad(3 x-2)(2 x+3) \\geq 0 \\\\ &  \\end{aligned} $$\n\n$$ \\begin{array}{lc}  & x \\in\\left(-\\infty, \\frac{-3}{2}\\right] \\cup\\left[\\frac{2}{3}, \\infty\\right) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ \\Rightarrow & 4-x \\geq 0 \\Rightarrow x \\leq 4 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\\\\\ \\Rightarrow & x \\in(-\\infty, 4] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ \\Rightarrow & x+4 \\geq 0 \\Rightarrow x \\geq-4 \\end{array} $$\n\n$$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, x \\in[-4, \\infty) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9o8xr/10428aef-d4b1-409e-b403-4728d9dc6d2e/5f4e4400-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9o8xs.png?format=png)\n\n$$ \\therefore \\quad x \\in\\left[-4, \\frac{-3}{2}\\right] \\cup\\left[\\frac{2}{3}, 4\\right] $$",
+      "explanation": "$$ \\begin{aligned} & \\text {  } f(x)=\\frac{\\sqrt{6 x^2+5 x-6}}{\\sqrt{4-x}-\\sqrt{x+4}} \\\\ & 6 x^2+5 x-6 \\geq 0 \\\\ & \\Rightarrow \\quad 6 x^2+9 x-4 x-6 \\geq 0 \\\\ & \\Rightarrow \\quad 3 x(2 x+3)-2(2 x+3) \\geq 0 \\\\ & \\Rightarrow \\quad(3 x-2)(2 x+3) \\geq 0 \\\\ &  \\end{aligned} $$\n\n$$ \\begin{array}{lc}  & x \\in\\left(-\\infty, \\frac{-3}{2}\\right] \\cup\\left[\\frac{2}{3}, \\infty\\right) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ \\Rightarrow & 4-x \\geq 0 \\Rightarrow x \\leq 4 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\\\\\ \\Rightarrow & x \\in(-\\infty, 4] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ \\Rightarrow & x+4 \\geq 0 \\Rightarrow x \\geq-4 \\end{array} $$\n\n$$\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, x \\in[-4, \\infty) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\n![fig](/question-assets/tg-eapcet-pyq/img_669ac78bcc7256a8e39b5d9d.png)\n\n$$ \\therefore \\quad x \\in\\left[-4, \\frac{-3}{2}\\right] \\cup\\left[\\frac{2}{3}, 4\\right] $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15673,7 +15673,7 @@
         "$(8,-4)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa324d/148b3914-5093-43e4-abab-074ded23d641/fb2d42d0-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmqa324e.png?format=png)\n\nGiven, $y^2=16 x \\Rightarrow a=4$\n\nLet $B$ be $\\left(x_1, 12\\right)$ lies on parabola.\n\n$$ (12)^2=16 x_1 \\Rightarrow x_1=\\frac{12 \\times 12}{16}=9 $$\n\nPoint $B(9,12)$\n\nEquation of focal chord passing through $(4,0)$ and ( 2,2 )\n\n$$ \\begin{array}{cc}  & y-0=\\frac{2-0}{2-4}(x-4) \\\\ \\Rightarrow & y=-x+4 \\\\ & x+y=4 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\nEquation of double ordinate :\n\n$$ x=9 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nPoint of intersection of Eqs. (i) and (ii), $(9,-5)$.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_2818fa979cb7a3274ad9c150.png)\n\nGiven, $y^2=16 x \\Rightarrow a=4$\n\nLet $B$ be $\\left(x_1, 12\\right)$ lies on parabola.\n\n$$ (12)^2=16 x_1 \\Rightarrow x_1=\\frac{12 \\times 12}{16}=9 $$\n\nPoint $B(9,12)$\n\nEquation of focal chord passing through $(4,0)$ and ( 2,2 )\n\n$$ \\begin{array}{cc}  & y-0=\\frac{2-0}{2-4}(x-4) \\\\ \\Rightarrow & y=-x+4 \\\\ & x+y=4 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\nEquation of double ordinate :\n\n$$ x=9 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nPoint of intersection of Eqs. (i) and (ii), $(9,-5)$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15699,7 +15699,7 @@
         "13"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa3lbl/e194d0db-c437-47c7-a0b5-68e29042e702/0a024210-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa3lbm.png?format=png)\n\n$$ \\begin{aligned}Given,\\,\\, & y^2=16 x \\quad a=4 \\\\ & P(4,8) \\equiv\\left(a t_1^2, 2 a t_1\\right) \\\\ & 2 a t_1=8 \\\\ & 8 t_1=8, \\Rightarrow t_1=1 \\end{aligned} $$\n\nIf $P Q$ is a focal chord, then\n\n$$ \\begin{aligned} t_1 t_2=-1 \\Rightarrow+1 \\times t_2=-1 & \\\\ t_2=-1 & \\\\ Q\\left(a t_2^2, 2 a t_2\\right) & \\equiv Q(4,-8) \\\\ R(16,16) & \\equiv\\left(a t_3^2, 2 a t_3\\right) \\\\ 2 a t_3 & =16 \\\\ 8 t_3 & =16 \\Rightarrow t_3=2 \\end{aligned} $$\n\nIf $R T$ is a focal chord, then $t_3 t_4=-1$\n\n$$ \\begin{aligned} & 2 \\times t_4=-1 \\Rightarrow t_4=\\frac{-1}{2} \\\\ & T\\left(a t_4^2, 2 a t_4\\right) \\equiv T(1,-4) \\\\ & Q T=\\sqrt{3^2+4^2}=5 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_79617602811d0b83215bc3f6.png)\n\n$$ \\begin{aligned}Given,\\,\\, & y^2=16 x \\quad a=4 \\\\ & P(4,8) \\equiv\\left(a t_1^2, 2 a t_1\\right) \\\\ & 2 a t_1=8 \\\\ & 8 t_1=8, \\Rightarrow t_1=1 \\end{aligned} $$\n\nIf $P Q$ is a focal chord, then\n\n$$ \\begin{aligned} t_1 t_2=-1 \\Rightarrow+1 \\times t_2=-1 & \\\\ t_2=-1 & \\\\ Q\\left(a t_2^2, 2 a t_2\\right) & \\equiv Q(4,-8) \\\\ R(16,16) & \\equiv\\left(a t_3^2, 2 a t_3\\right) \\\\ 2 a t_3 & =16 \\\\ 8 t_3 & =16 \\Rightarrow t_3=2 \\end{aligned} $$\n\nIf $R T$ is a focal chord, then $t_3 t_4=-1$\n\n$$ \\begin{aligned} & 2 \\times t_4=-1 \\Rightarrow t_4=\\frac{-1}{2} \\\\ & T\\left(a t_4^2, 2 a t_4\\right) \\equiv T(1,-4) \\\\ & Q T=\\sqrt{3^2+4^2}=5 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15751,7 +15751,7 @@
         "36"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { Taking } 1 \\text { at one's place, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q1ul/e6fa283d-9a6d-4399-a4b6-15a9880b67a8/9172b8d0-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q1um.png?format=png)\n\nSo, two numbers can be formed using the above combination.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q2ra/e2e64884-2db6-4f0c-9a51-e4f005340b0e/92265160-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q2rb.png?format=png)\n\nSo, two numbers can be formed using the above combination.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q3dh/bc11f26d-3463-4616-b2be-246d9e9ec051/92a08a70-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q3dj.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q43e/88f65cc9-dee9-451c-bea6-829542b4ab19/932ec0b0-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q43f.png?format=png)\n\nTotal numbers that can be formed when 1 is at the unit's place\n\n$$ =2+2+2+2=8 $$\n\nNow, taking 3 at one's place,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q4ob/c8f38d34-000a-42de-ac8a-1536a506c6dc/93a17fb0-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q4oc.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q5j8/6ccaec50-5633-46d9-83f2-44abf1ed8a36/944b5440-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q5j9.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q63d/c229106e-f221-47f6-b21f-ae6ad7be5df7/94ba1ba0-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q63e.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q6py/9b4f7bfb-36a8-4d59-9649-ffb43bb60f9c/95360260-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q6pz.png?format=png)\n\nTotal numbers that can be formed when 3 is at the unit's place $=2+2+2+2=8$\n\nNow, taking 5 at one's place,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q7gt/51dcfe7d-2762-4f3d-b3ce-88331f92aab4/95c98fd0-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q7gu.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q8aw/70401830-0d78-4cbb-8a10-1d1914dd8b3d/966ed080-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q8ax.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q8vu/4cf1ac29-46e1-4a9e-b3e0-a2bc0f4aa47f/96e204b0-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q8vv.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9q9ht/1a1015fe-ae1d-4855-8942-76e7f48b3dbf/975ab720-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9q9hu.png?format=png)\n\nTotal numbers that can be formed when 5 is at the unit's place $=2+2+2+2=8$ ∴ Total number of 3 -digit odd numbers divisible by 3 that can be formed using the digits $1,2,3,4,5,6$ when repetition is not allowed $=8+8+8=24$",
+      "explanation": "$$ \\text { Taking } 1 \\text { at one's place, } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_498e845c2fe1ed521301a7a3.png)\n\nSo, two numbers can be formed using the above combination.\n\n![fig](/question-assets/tg-eapcet-pyq/img_4f004c3fa80f6ca549c04717.png)\n\nSo, two numbers can be formed using the above combination.\n\n![fig](/question-assets/tg-eapcet-pyq/img_991bf16056ea97bde93fd74f.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_052db776cf5f98fee01460d8.png)\n\nTotal numbers that can be formed when 1 is at the unit's place\n\n$$ =2+2+2+2=8 $$\n\nNow, taking 3 at one's place,\n\n![fig](/question-assets/tg-eapcet-pyq/img_ffda04d5a668532cde4fc263.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_4e7abd65d6387d2e90ae1e55.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_4cc370fc2063652b155ae8ff.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_20a69a1efcc80d58e5ce3c26.png)\n\nTotal numbers that can be formed when 3 is at the unit's place $=2+2+2+2=8$\n\nNow, taking 5 at one's place,\n\n![fig](/question-assets/tg-eapcet-pyq/img_c0858bf5653e8eb073c8f004.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_308cc6134cde8483b2fbfea2.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_5dafabb3cd9fbd92c1199c9c.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_fda32f89922ab38db5df4396.png)\n\nTotal numbers that can be formed when 5 is at the unit's place $=2+2+2+2=8$ ∴ Total number of 3 -digit odd numbers divisible by 3 that can be formed using the digits $1,2,3,4,5,6$ when repetition is not allowed $=8+8+8=24$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -15933,7 +15933,7 @@
         "$2(R+r)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9uu7t/6d2baac1-696f-4969-a2ff-e22e3ef3cef9/16990690-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmq9uu7u.png?format=png)\n\n$$ \\begin{aligned} &\\text { In } \\triangle A B C \\text {, }\\\\ &\\begin{aligned} & r_1=\\frac{\\Delta}{s-a^{\\prime}}, r_2=\\frac{\\Delta}{s-b} \\text { and } r_3=\\frac{\\Delta}{s-c} \\\\ \\because & r_2+r_3=\\Delta\\left(\\frac{1}{s-b}+\\frac{1}{s-c}\\right) \\\\ = & \\Delta\\left(\\frac{(s-c)+(s-b)}{(s-b)(s-c)}\\right) \\\\ = & \\Delta\\left(\\frac{2 s-b-c}{(s-b)(s-c)} \\times \\frac{s(s-a)}{s(s-a)}\\right) \\\\ = & \\Delta\\left(\\frac{a s(s-a)}{\\Delta^2}\\right) \\\\ & r_2+r_3=\\frac{a s(s-a)}{\\Delta}=\\frac{a}{\\tan A / 2}=a \\\\ \\quad & \\quad\\left[\\because A=\\frac{\\pi}{2}\\right] \\end{aligned} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_83dbeb178f581d008d0993f7.png)\n\n$$ \\begin{aligned} &\\text { In } \\triangle A B C \\text {, }\\\\ &\\begin{aligned} & r_1=\\frac{\\Delta}{s-a^{\\prime}}, r_2=\\frac{\\Delta}{s-b} \\text { and } r_3=\\frac{\\Delta}{s-c} \\\\ \\because & r_2+r_3=\\Delta\\left(\\frac{1}{s-b}+\\frac{1}{s-c}\\right) \\\\ = & \\Delta\\left(\\frac{(s-c)+(s-b)}{(s-b)(s-c)}\\right) \\\\ = & \\Delta\\left(\\frac{2 s-b-c}{(s-b)(s-c)} \\times \\frac{s(s-a)}{s(s-a)}\\right) \\\\ = & \\Delta\\left(\\frac{a s(s-a)}{\\Delta^2}\\right) \\\\ & r_2+r_3=\\frac{a s(s-a)}{\\Delta}=\\frac{a}{\\tan A / 2}=a \\\\ \\quad & \\quad\\left[\\because A=\\frac{\\pi}{2}\\right] \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16089,7 +16089,7 @@
         "$\\left(\\frac{5}{2}, \\frac{11}{2}\\right)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} &\\text {  } A=\\left\\{x \\in R / \\sqrt{x^2-8 x+15} \\in R\\right\\}\\\\ &\\begin{array}{ll} \\Rightarrow & x^2-8 x+15 \\geq 0 \\\\ \\Rightarrow & (x-5)(x-3) \\geq 0 \\\\ \\Rightarrow & x \\in(-\\infty, 3] \\cup[5, \\infty] \\\\ \\therefore & A=(-\\infty, 3] \\cup[5, \\infty] \\\\ & B=\\left\\{x \\in R / \\frac{x-3}{2 x-5}<\\frac{x-6}{2 x-11}\\right\\} \\\\ \\Rightarrow & \\frac{x-3}{2 x-5}-\\frac{x-6}{2 x-11}<0 \\\\ \\Rightarrow & \\frac{-10 x+3}{(2 x-5)(2 x-11)}<0 \\\\ \\Rightarrow & \\frac{10 x-3}{(2 x-5)(2 x-11)}>0 \\end{array} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9oxkg/016a2291-50b4-40be-a33c-e2efc6ac235a/7254df00-1f9c-11f1-917e-172190bdd415/file-jaoe38c1mmq9oxkh.png?format=png)\n\n$$ \\begin{aligned} \\Rightarrow \\quad & x \\in\\left(\\frac{3}{10}, \\frac{5}{2}\\right) \\cup\\left(\\frac{11}{2}, \\infty\\right) \\\\ \\therefore \\quad & B=\\left(\\frac{3}{10}, \\frac{5}{2}\\right) \\cup\\left(\\frac{11}{2}, \\infty\\right) \\\\ & A \\cap B=\\left(\\frac{5}{2}, 3\\right] \\cup\\left[5, \\frac{11}{2}\\right) \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text {  } A=\\left\\{x \\in R / \\sqrt{x^2-8 x+15} \\in R\\right\\}\\\\ &\\begin{array}{ll} \\Rightarrow & x^2-8 x+15 \\geq 0 \\\\ \\Rightarrow & (x-5)(x-3) \\geq 0 \\\\ \\Rightarrow & x \\in(-\\infty, 3] \\cup[5, \\infty] \\\\ \\therefore & A=(-\\infty, 3] \\cup[5, \\infty] \\\\ & B=\\left\\{x \\in R / \\frac{x-3}{2 x-5}<\\frac{x-6}{2 x-11}\\right\\} \\\\ \\Rightarrow & \\frac{x-3}{2 x-5}-\\frac{x-6}{2 x-11}<0 \\\\ \\Rightarrow & \\frac{-10 x+3}{(2 x-5)(2 x-11)}<0 \\\\ \\Rightarrow & \\frac{10 x-3}{(2 x-5)(2 x-11)}>0 \\end{array} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_d701544b91fbe7561f54c414.png)\n\n$$ \\begin{aligned} \\Rightarrow \\quad & x \\in\\left(\\frac{3}{10}, \\frac{5}{2}\\right) \\cup\\left(\\frac{11}{2}, \\infty\\right) \\\\ \\therefore \\quad & B=\\left(\\frac{3}{10}, \\frac{5}{2}\\right) \\cup\\left(\\frac{11}{2}, \\infty\\right) \\\\ & A \\cap B=\\left(\\frac{5}{2}, 3\\right] \\cup\\left[5, \\frac{11}{2}\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16245,7 +16245,7 @@
         "$2 \\sqrt{5}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} &\\text { Sides of triangle are } x=2\\\\ &\\begin{aligned} & 4 x+3 y+7=0 \\\\ & y=3 \\\\ & B C=a=\\sqrt{6^2+8^2}=10 \\\\ & A C=b=6 \\\\ & A B=c=8 \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9xdab/621a3a5a-08a8-40ae-9285-245d6a05e05d/5cf25d30-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmq9xdac.png?format=png)\n\n$$ \\begin{aligned} & \\left(\\frac{a x_1+b x_2+c x_2}{a+b+c}, \\frac{a y_1+b y_2+c y_3}{a+b+c}\\right) \\\\ & I\\left(\\frac{(10 \\times 2)+(6 \\times 2)+(8 \\times-4)}{10+6+8}\\right. \\\\ & \\left.\\frac{(10 \\times 3)+(6 \\times-5)+(8 \\times 3)}{10+6+8} I(0,1)\\right) \\end{aligned} $$\n\nAs $\\triangle A B C$ is right angled triangle.\n\nSo, mid-point of $B C$ is circumcentre\n\n$$ \\begin{aligned} & S(-1,-1) \\\\ & I S=\\sqrt{1^2+2^2}=\\sqrt{5} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Sides of triangle are } x=2\\\\ &\\begin{aligned} & 4 x+3 y+7=0 \\\\ & y=3 \\\\ & B C=a=\\sqrt{6^2+8^2}=10 \\\\ & A C=b=6 \\\\ & A B=c=8 \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_4dcd39694dabcf079d7b3a08.png)\n\n$$ \\begin{aligned} & \\left(\\frac{a x_1+b x_2+c x_2}{a+b+c}, \\frac{a y_1+b y_2+c y_3}{a+b+c}\\right) \\\\ & I\\left(\\frac{(10 \\times 2)+(6 \\times 2)+(8 \\times-4)}{10+6+8}\\right. \\\\ & \\left.\\frac{(10 \\times 3)+(6 \\times-5)+(8 \\times 3)}{10+6+8} I(0,1)\\right) \\end{aligned} $$\n\nAs $\\triangle A B C$ is right angled triangle.\n\nSo, mid-point of $B C$ is circumcentre\n\n$$ \\begin{aligned} & S(-1,-1) \\\\ & I S=\\sqrt{1^2+2^2}=\\sqrt{5} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16297,7 +16297,7 @@
         "$\\frac{1}{\\sqrt{3}}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { Dr's of normal to plane } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmqa4h1f/5ae30c53-61d0-4209-8803-0b2be7788a2b/22828930-1f9e-11f1-917e-172190bdd415/file-jaoe38c1mmqa4h1g.png?format=png)\n\n$$ \\begin{aligned} & : 1-(-1), 2-3,3-(-2) \\\\ & :(2,-1,5) \\equiv(a, b, c) \\end{aligned} $$\n\nPlane passes through\n\n$$ (-1,3,-2) \\equiv\\left(x_1, y_1, z_1\\right) $$\n\nEquation of plane\n\n$$ \\begin{array}{r} a\\left(x-x_1\\right)+b\\left(y-y_1\\right)+c\\left(z-z_1\\right)=0 \\\\ 2(x+1)-(y-3)+5(z+2)=0 \\\\ 2 x-y+5 z+15=0 \\end{array} $$\n\nPerpendicular distance from origin to the plane\n\n$$ \\left|\\frac{0-0+0+15}{\\sqrt{4+1+25}}\\right|=\\frac{15}{\\sqrt{30}}=\\sqrt{\\frac{15}{2}} $$",
+      "explanation": "$$ \\text { Dr's of normal to plane } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0fba01cd98c8c6ae02ffa738.png)\n\n$$ \\begin{aligned} & : 1-(-1), 2-3,3-(-2) \\\\ & :(2,-1,5) \\equiv(a, b, c) \\end{aligned} $$\n\nPlane passes through\n\n$$ (-1,3,-2) \\equiv\\left(x_1, y_1, z_1\\right) $$\n\nEquation of plane\n\n$$ \\begin{array}{r} a\\left(x-x_1\\right)+b\\left(y-y_1\\right)+c\\left(z-z_1\\right)=0 \\\\ 2(x+1)-(y-3)+5(z+2)=0 \\\\ 2 x-y+5 z+15=0 \\end{array} $$\n\nPerpendicular distance from origin to the plane\n\n$$ \\left|\\frac{0-0+0+15}{\\sqrt{4+1+25}}\\right|=\\frac{15}{\\sqrt{30}}=\\sqrt{\\frac{15}{2}} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16557,7 +16557,7 @@
         "$1: 2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmq9vh6w/dcb3c34f-ae04-4129-a542-4ab4e4b65630/28585480-1f9d-11f1-917e-172190bdd415/file-jaoe38c1mmq9vh6x.png?format=png)\n\nLet $A, B, C, D, E, P$ have position vectors $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}, \\mathbf{d}, \\mathbf{e}$ and $\\mathbf{p}$ respectively.\n\nGiven, $D$ and $E$ divide the line segment $B C$ and $A E$ in the ratio $2: 1$.\n\nBy section formula,\n\n$$ \\begin{aligned} & \\mathbf{d}=\\frac{2 c+b}{2+1} \\Rightarrow 3 d=2 c+b \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ & e=\\frac{c+2 a}{2+1} \\Rightarrow 3 e=c+2 a \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom Eq. (i), $3 \\mathbf{d}-\\mathbf{b}=\\mathbf{2} \\mathbf{c}$\n\nFrom Eq. (ii), $3 \\mathbf{e}-2 \\mathbf{a}=\\mathbf{c}$\n\n$\\therefore \\quad 6 e-4 a=2 c$\n\nEquating both values of 2 c ,\n\n$$ \\begin{aligned} & & 3 \\mathrm{~d}-\\mathrm{b} & =6 \\mathrm{e}-4 \\mathrm{a} \\\\ \\Rightarrow & & 3 \\mathrm{~d}+4 \\mathrm{a} & =6 \\mathrm{e}+\\mathrm{b} \\\\ \\Rightarrow & & \\frac{3 \\mathrm{~d}+4 \\mathrm{a}}{3+4} & =\\frac{6 \\mathrm{e}+\\mathrm{b}}{6+1} \\end{aligned} $$\n\nLHS is the position vector of the point which divides segment $A D$ internally in the ratio $3: 4$. RHS is the position\n\nvector of the point which divides segment $B E$ internally in the ratio $6: 1$. But $P$ is the point of intersection of $A D$ and $B E$.\n\n$\\therefore P$ divides $A D$ internally in the ratio 3 : 4 and $P$ divides $B E$ internally in the ratio $6: 1$.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_75d2c66bf678b4831ed30d23.png)\n\nLet $A, B, C, D, E, P$ have position vectors $\\mathbf{a}, \\mathbf{b}, \\mathbf{c}, \\mathbf{d}, \\mathbf{e}$ and $\\mathbf{p}$ respectively.\n\nGiven, $D$ and $E$ divide the line segment $B C$ and $A E$ in the ratio $2: 1$.\n\nBy section formula,\n\n$$ \\begin{aligned} & \\mathbf{d}=\\frac{2 c+b}{2+1} \\Rightarrow 3 d=2 c+b \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ & e=\\frac{c+2 a}{2+1} \\Rightarrow 3 e=c+2 a \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom Eq. (i), $3 \\mathbf{d}-\\mathbf{b}=\\mathbf{2} \\mathbf{c}$\n\nFrom Eq. (ii), $3 \\mathbf{e}-2 \\mathbf{a}=\\mathbf{c}$\n\n$\\therefore \\quad 6 e-4 a=2 c$\n\nEquating both values of 2 c ,\n\n$$ \\begin{aligned} & & 3 \\mathrm{~d}-\\mathrm{b} & =6 \\mathrm{e}-4 \\mathrm{a} \\\\ \\Rightarrow & & 3 \\mathrm{~d}+4 \\mathrm{a} & =6 \\mathrm{e}+\\mathrm{b} \\\\ \\Rightarrow & & \\frac{3 \\mathrm{~d}+4 \\mathrm{a}}{3+4} & =\\frac{6 \\mathrm{e}+\\mathrm{b}}{6+1} \\end{aligned} $$\n\nLHS is the position vector of the point which divides segment $A D$ internally in the ratio $3: 4$. RHS is the position\n\nvector of the point which divides segment $B E$ internally in the ratio $6: 1$. But $P$ is the point of intersection of $A D$ and $B E$.\n\n$\\therefore P$ divides $A D$ internally in the ratio 3 : 4 and $P$ divides $B E$ internally in the ratio $6: 1$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49282,7 +49282,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "The circuit shows two capacitor $A$ and $B$ of capacitances $C$ and $2 C$ respectively.\n\nWhen they are fully charged, the cell is removed and the capacitors are connected with their plates of opposite polarities touching each other. Then\n\n(i) Charge on $A$ is $\\frac{4 C E}{9}$\n\n(ii) Charge on $B$ is zero\n\n(iii) Loss of energy in this process is $\\left(C E^2 / 3\\right)$\n\nThe correct statement/s is/are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdg3pg/de5fec25-8053-4651-b5ea-1820ab1b8efb/4ad05840-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdg3ph.png?format=png)",
+      "questionText": "The circuit shows two capacitor $A$ and $B$ of capacitances $C$ and $2 C$ respectively.\n\nWhen they are fully charged, the cell is removed and the capacitors are connected with their plates of opposite polarities touching each other. Then\n\n(i) Charge on $A$ is $\\frac{4 C E}{9}$\n\n(ii) Charge on $B$ is zero\n\n(iii) Loss of energy in this process is $\\left(C E^2 / 3\\right)$\n\nThe correct statement/s is/are\n\n![fig](/question-assets/tg-eapcet-pyq/img_3332c188d16fcb03f809407c.png)",
       "questionType": "single_correct",
       "options": [
         "(i) and (ii) are correct.",
@@ -49291,7 +49291,7 @@
         "(iii) alone is correct."
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nCapacitance of $A=C$\n\nCapacitance of $B=2 C$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdg2sh/230e62b7-bfdf-4591-9609-050c7ae060b7/4a1b3910-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdg2si.png?format=png)\n\n$A$ and $B$ are in series, series capacitance is given by\n\n$$ \\frac{1}{C_{\\mathrm{eq}}}=\\frac{1}{C}+\\frac{1}{2 C} \\Rightarrow C_{\\mathrm{eq}}=\\frac{2}{3} C $$\n\nCharge on each cell before removing battery\n\n$$ Q=C_{\\mathrm{eq}} E=\\frac{2 C E}{3} $$\n\nEnergy before disconnecting battery.\n\n$$ E=\\frac{1}{2} C_{\\mathrm{eq}} V^2=\\frac{1}{2} \\times \\frac{2}{3} \\times C E^2=\\frac{1}{3} C E^2 $$\n\nWhen battery is disconnected and plates are joined in opposite polarity\n\n$$ C=\\frac{Q-Q}{C+2 C}=0 $$\n\nSo, all energy is lost $=\\frac{1}{3} C E^2$\n\nHence, statement (ii) and (iii) are correct and correct option is (ii).",
+      "explanation": "Given,\n\nCapacitance of $A=C$\n\nCapacitance of $B=2 C$\n\n![fig](/question-assets/tg-eapcet-pyq/img_d7b979f0a1144129055c1ec9.png)\n\n$A$ and $B$ are in series, series capacitance is given by\n\n$$ \\frac{1}{C_{\\mathrm{eq}}}=\\frac{1}{C}+\\frac{1}{2 C} \\Rightarrow C_{\\mathrm{eq}}=\\frac{2}{3} C $$\n\nCharge on each cell before removing battery\n\n$$ Q=C_{\\mathrm{eq}} E=\\frac{2 C E}{3} $$\n\nEnergy before disconnecting battery.\n\n$$ E=\\frac{1}{2} C_{\\mathrm{eq}} V^2=\\frac{1}{2} \\times \\frac{2}{3} \\times C E^2=\\frac{1}{3} C E^2 $$\n\nWhen battery is disconnected and plates are joined in opposite polarity\n\n$$ C=\\frac{Q-Q}{C+2 C}=0 $$\n\nSo, all energy is lost $=\\frac{1}{3} C E^2$\n\nHence, statement (ii) and (iii) are correct and correct option is (ii).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49386,7 +49386,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "In the given circuit, the equivalent resistance between $A$ and $B$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdidkg/97643f6f-1cbd-4ff8-b8a0-3c0025ce8cba/8a0cb300-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdidkh.png?format=png)",
+      "questionText": "In the given circuit, the equivalent resistance between $A$ and $B$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_c05ca3b7366a532597fd1037.png)",
       "questionType": "single_correct",
       "options": [
         "$3 \\Omega$",
@@ -49395,7 +49395,7 @@
         "$5 \\Omega$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdi97b/ba377f73-f951-455b-855e-00830cd52d24/86ad8270-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdi97c.png?format=png)\n\nResolving the circuit\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdia1z/1da8bc66-9230-4d08-99ca-087c9202ff4f/8755f770-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdia20.png?format=png)\n\n$10 \\Omega$ and $10 \\Omega$ are in parallei connect and 6 and $6 \\Omega$ are in parallel connection.\n\n$$ \\begin{aligned} \\because \\text { New resistance } & =\\frac{10 \\times 10}{10+10}=5 \\Omega \\\\ & =\\frac{6 \\times 6}{6+6}=3 \\Omega \\end{aligned} $$\n\nRedrawing the circuit diagram.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdianl/32233e18-1da7-4783-8513-9a94709ad497/87ccae10-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdianm.png?format=png)\n\nThe ratio of resistance on both side of junction is $1: 1$, this condition is equal to wheat stone bridge condition. No, current will passes through $8 \\Omega$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdibwe/db434a15-503c-4ca5-8318-6515f1aa1b0d/88c2cde0-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdibwf.png?format=png)\n\nNew circuit will be equivalent resistance $=R_{\\mathrm{eq}}=(5+3)=8 \\Omega$ each side They are in parallel connection\n\n$$ R_{\\mathrm{eq}}=\\frac{8 \\times 8}{8+8}=4 \\Omega $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_53983fd31bbc0a0bb9ad76cc.png)\n\nResolving the circuit\n\n![fig](/question-assets/tg-eapcet-pyq/img_dd72e979622b44b1e59dac1e.png)\n\n$10 \\Omega$ and $10 \\Omega$ are in parallei connect and 6 and $6 \\Omega$ are in parallel connection.\n\n$$ \\begin{aligned} \\because \\text { New resistance } & =\\frac{10 \\times 10}{10+10}=5 \\Omega \\\\ & =\\frac{6 \\times 6}{6+6}=3 \\Omega \\end{aligned} $$\n\nRedrawing the circuit diagram.\n\n![fig](/question-assets/tg-eapcet-pyq/img_7719dd3c85248980f17a51eb.png)\n\nThe ratio of resistance on both side of junction is $1: 1$, this condition is equal to wheat stone bridge condition. No, current will passes through $8 \\Omega$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_2915d5de2e456a223a202e71.png)\n\nNew circuit will be equivalent resistance $=R_{\\mathrm{eq}}=(5+3)=8 \\Omega$ each side They are in parallel connection\n\n$$ R_{\\mathrm{eq}}=\\frac{8 \\times 8}{8+8}=4 \\Omega $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49412,7 +49412,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "A uniform conducting wire $A B$ of length 5 m and resistance $5 \\Omega$ is connected as shown in the circuit. If the balancing point is obtained at 3 m from $A$, then the value of $E$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdh7d6/1900d998-2878-45d2-bdda-ce042a8a1047/69730ea0-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdh7d7.png?format=png)",
+      "questionText": "A uniform conducting wire $A B$ of length 5 m and resistance $5 \\Omega$ is connected as shown in the circuit. If the balancing point is obtained at 3 m from $A$, then the value of $E$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_18d8168e59e728fcfc26d1b8.png)",
       "questionType": "single_correct",
       "options": [
         "1.5 V",
@@ -49421,7 +49421,7 @@
         "1.33 V"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, Length of wire $L=5 \\mathrm{~m}$\n\nResistance of wire $=5 \\Omega=R$\n\nBalancing point $=3 \\mathrm{~m}$\n\nEmf of cell $=10 V=E_1$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdh6d3/42acb1af-06de-4af9-96cf-d52e27ef70d3/68acd870-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdh6d4.png?format=png)\n\nCurrent in circuit with $E_1=10 \\mathrm{~V}$ is circuit with $E_1=10 \\mathrm{~V}$ is given by\n\n$$ \\begin{aligned} I & =\\frac{E_1}{R+r}[r=4+1 \\Omega=5 \\Omega] \\\\ I & =\\frac{10}{5+5}=1 \\mathrm{~A} \\\\ V_{A B} & =I \\times R=1 \\times 5=5 \\mathrm{~V} \\end{aligned} $$\n\nPotential gradient is given by\n\n$$ \\begin{aligned} & K=\\frac{V_{A B}}{l(\\text { for whole wire })} \\\\ & K=5 / 5=1 \\end{aligned} $$\n\nNow, at balancing point.\n\n$$ \\begin{aligned} & E=k l \\Rightarrow E_1=1 \\times 3 \\\\ & E_1=3 \\mathrm{~V} \\end{aligned} $$",
+      "explanation": "Given, Length of wire $L=5 \\mathrm{~m}$\n\nResistance of wire $=5 \\Omega=R$\n\nBalancing point $=3 \\mathrm{~m}$\n\nEmf of cell $=10 V=E_1$\n\n![fig](/question-assets/tg-eapcet-pyq/img_421c032e03d7f81b64206e58.png)\n\nCurrent in circuit with $E_1=10 \\mathrm{~V}$ is circuit with $E_1=10 \\mathrm{~V}$ is given by\n\n$$ \\begin{aligned} I & =\\frac{E_1}{R+r}[r=4+1 \\Omega=5 \\Omega] \\\\ I & =\\frac{10}{5+5}=1 \\mathrm{~A} \\\\ V_{A B} & =I \\times R=1 \\times 5=5 \\mathrm{~V} \\end{aligned} $$\n\nPotential gradient is given by\n\n$$ \\begin{aligned} & K=\\frac{V_{A B}}{l(\\text { for whole wire })} \\\\ & K=5 / 5=1 \\end{aligned} $$\n\nNow, at balancing point.\n\n$$ \\begin{aligned} & E=k l \\Rightarrow E_1=1 \\times 3 \\\\ & E_1=3 \\mathrm{~V} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49438,7 +49438,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "The graph given in the figure shows the variation of photo current $(I)$ and the applied voltage ( $V$ ) for two different materials and for two different intensities of the incident radiations. Then the curves which represent the same material are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdo37f/e6f0db44-3262-4f55-b5b4-a219d349180f/28e670b0-1a2c-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdo37g.png?format=png)",
+      "questionText": "The graph given in the figure shows the variation of photo current $(I)$ and the applied voltage ( $V$ ) for two different materials and for two different intensities of the incident radiations. Then the curves which represent the same material are\n\n![fig](/question-assets/tg-eapcet-pyq/img_ec32e9e5fa44effd459136d9.png)",
       "questionType": "single_correct",
       "options": [
         "1 and 3",
@@ -49447,7 +49447,7 @@
         "3 and 4"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdo37f/e6f0db44-3262-4f55-b5b4-a219d349180f/28e670b0-1a2c-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdo37g.png?format=png)\n\nThe similar materials will have same stopping potential and the different materials will have different stopping potential whatever may be the intensity of incident radiation.\n\nSo, curve $(1,2)$ and $(3,4)$ represent same materials.\n\nSo, option (d) is the correct option.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_ec32e9e5fa44effd459136d9.png)\n\nThe similar materials will have same stopping potential and the different materials will have different stopping potential whatever may be the intensity of incident radiation.\n\nSo, curve $(1,2)$ and $(3,4)$ represent same materials.\n\nSo, option (d) is the correct option.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49490,7 +49490,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "A conducting rod is moving towards right with a velocity $v$ in a uniform magnetic field $B$. If the direction of induced current $i$ is as shown in the figure, then the direction of $B$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdmzhd/6cdb4b94-0b01-4fbb-9b5b-0f2bfcc937a2/0a36e910-1a2c-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdmzhe.png?format=png)",
+      "questionText": "A conducting rod is moving towards right with a velocity $v$ in a uniform magnetic field $B$. If the direction of induced current $i$ is as shown in the figure, then the direction of $B$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_de412f062bca120ee1a75491.png)",
       "questionType": "single_correct",
       "options": [
         "in the plane of the paper towards right",
@@ -49499,7 +49499,7 @@
         "perpendicular to the plane of the paper and out of the paper"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given,\n\nVelocity of conducting rod $=v$\n\nMagnetic field $=B$\n\nInduced current $=I$\n\nFor induced current direction, we use Fleming's right hand rule.\n\nIt states that if thumb, forefinger and middle finger of right hand are mutually perpendicular to each other, then if fore finger indicate the direction of external magnetic field ( $B$ ) and thumb shows direction of motion of conductor, then middle finger will show the direction of induced current and hence direction of emf.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdmyek/14e8536d-e31f-4017-8c6e-b9afc0935291/0961bec0-1a2c-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdmyel.png?format=png)\n\nHence, from diagram and applying the Fleming's right hand rule, the direction of magnetic field is perpendicular to plane of paper and into the paper.",
+      "explanation": "Given,\n\nVelocity of conducting rod $=v$\n\nMagnetic field $=B$\n\nInduced current $=I$\n\nFor induced current direction, we use Fleming's right hand rule.\n\nIt states that if thumb, forefinger and middle finger of right hand are mutually perpendicular to each other, then if fore finger indicate the direction of external magnetic field ( $B$ ) and thumb shows direction of motion of conductor, then middle finger will show the direction of induced current and hence direction of emf.\n\n![fig](/question-assets/tg-eapcet-pyq/img_49195359e9e16f90c0495e88.png)\n\nHence, from diagram and applying the Fleming's right hand rule, the direction of magnetic field is perpendicular to plane of paper and into the paper.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49785,7 +49785,7 @@
         "$y=2 x-25 x^2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, Initial velocity, $u=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}} \\mathrm{~m} / \\mathrm{s}$\n\nAcceleration due to gravity $=g=10 \\mathrm{~m} / \\mathrm{s}^2$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdf0ob/e8954099-8b37-4a0e-b381-646b92b74df6/2ca9afb0-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdf0oc.png?format=png)\n\n$$ \\begin{aligned} & \\tan \\theta=\\frac{P}{B}=\\frac{2}{1} \\\\ & \\cos \\theta=\\frac{1}{\\sqrt{5}} \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { Using the formula for path equation }\\\\ &\\begin{aligned} Y & =x \\tan \\theta-\\frac{g x^2}{2 u^2 \\cos ^2 \\theta} \\\\ |u| & =\\sqrt{1^2+2^2}=\\sqrt{5} \\\\ Y & =X \\times 2-\\frac{10 \\times x^2}{2 \\times 5 \\times \\frac{1}{5}} \\\\ y & =2 x-5 x^2 \\end{aligned} \\end{aligned} $$",
+      "explanation": "Given, Initial velocity, $u=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}} \\mathrm{~m} / \\mathrm{s}$\n\nAcceleration due to gravity $=g=10 \\mathrm{~m} / \\mathrm{s}^2$\n\n![fig](/question-assets/tg-eapcet-pyq/img_b9a96247db5d3cfa016f1dd1.png)\n\n$$ \\begin{aligned} & \\tan \\theta=\\frac{P}{B}=\\frac{2}{1} \\\\ & \\cos \\theta=\\frac{1}{\\sqrt{5}} \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { Using the formula for path equation }\\\\ &\\begin{aligned} Y & =x \\tan \\theta-\\frac{g x^2}{2 u^2 \\cos ^2 \\theta} \\\\ |u| & =\\sqrt{1^2+2^2}=\\sqrt{5} \\\\ Y & =X \\times 2-\\frac{10 \\times x^2}{2 \\times 5 \\times \\frac{1}{5}} \\\\ y & =2 x-5 x^2 \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49802,7 +49802,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "The displacement-time graphs of two moving particles make angles of $30^{\\circ}$ and $45^{\\circ}$ with the time axis. The ratio of their velocities is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgde46m/c206b2ca-77cf-4871-835e-11d75466bbee/13905ce0-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgde46n.png?format=png)",
+      "questionText": "The displacement-time graphs of two moving particles make angles of $30^{\\circ}$ and $45^{\\circ}$ with the time axis. The ratio of their velocities is\n\n![fig](/question-assets/tg-eapcet-pyq/img_8e0b529fdc34ece6d6dd70ce.png)",
       "questionType": "single_correct",
       "options": [
         "$\\sqrt{3}: 2$",
@@ -49811,7 +49811,7 @@
         "$1: \\sqrt{3}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Velocity is given by the slope of displacement time graph.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgde46m/c206b2ca-77cf-4871-835e-11d75466bbee/13905ce0-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgde46n.png?format=png)\n\n$$ \\begin{aligned} &\\tan \\theta=\\text { velocity }=\\frac{\\text { Displacement }}{\\text { Time }}\\\\ &\\text { For } 1^{\\text {st }} \\text { particle } \\end{aligned} $$\n\nri, (velocity) $=\\tan \\theta_1$ for 2 particle\n\n$$ \\begin{aligned} v_2 & =\\tan \\theta_2 \\\\ \\frac{v_1}{v_2} & =\\frac{\\tan \\theta_1}{\\tan \\theta_2}=\\frac{\\tan 30^{\\circ}}{\\tan 45^{\\circ}} \\\\ & \\quad\\left[\\theta_1=30^{\\circ}, \\theta_2=45^{\\circ} \\text { given }\\right] \\\\ & =1: \\sqrt{3} \\end{aligned} $$",
+      "explanation": "Velocity is given by the slope of displacement time graph.\n\n![fig](/question-assets/tg-eapcet-pyq/img_8e0b529fdc34ece6d6dd70ce.png)\n\n$$ \\begin{aligned} &\\tan \\theta=\\text { velocity }=\\frac{\\text { Displacement }}{\\text { Time }}\\\\ &\\text { For } 1^{\\text {st }} \\text { particle } \\end{aligned} $$\n\nri, (velocity) $=\\tan \\theta_1$ for 2 particle\n\n$$ \\begin{aligned} v_2 & =\\tan \\theta_2 \\\\ \\frac{v_1}{v_2} & =\\frac{\\tan \\theta_1}{\\tan \\theta_2}=\\frac{\\tan 30^{\\circ}}{\\tan 45^{\\circ}} \\\\ & \\quad\\left[\\theta_1=30^{\\circ}, \\theta_2=45^{\\circ} \\text { given }\\right] \\\\ & =1: \\sqrt{3} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49854,7 +49854,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "A current carrying loop is placed in a uniform magnetic field $B$ in different orientations I, II, III and IV as shown in the figure. The correct order of decreasing potential energy is\n\n( $\\hat{\\mathbf{n}}=$ unit vector normal to the plane of the loop)\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdm201/77ea174f-12fe-4c3c-9972-2d1e02a58c32/f059d110-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdm202.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdm2p4/9f70be14-3c03-49f6-ac20-fc8acf04453f/f0e39a80-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdm2p5.png?format=png)",
+      "questionText": "A current carrying loop is placed in a uniform magnetic field $B$ in different orientations I, II, III and IV as shown in the figure. The correct order of decreasing potential energy is\n\n( $\\hat{\\mathbf{n}}=$ unit vector normal to the plane of the loop)\n![fig](/question-assets/tg-eapcet-pyq/img_73ac4ba8f0bbd6222ee4d374.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f95181cec52a160b9308266f.png)",
       "questionType": "single_correct",
       "options": [
         "I, III, II, IV",
@@ -49880,7 +49880,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "A square loop of side $a$ and carrying a current $I$ is suspended from an insulating hanger of a spring balance as shown in figure. The transverse magnetic field $B$ directed into the paper occurs only at the bottom side of the loop. When direction of current in the loop is reversed, the change in the reading of spring balance is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdkv0p/6caad561-9428-4960-ab9f-fa040d8c25a9/cf260f90-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdkv0q.png?format=png)",
+      "questionText": "A square loop of side $a$ and carrying a current $I$ is suspended from an insulating hanger of a spring balance as shown in figure. The transverse magnetic field $B$ directed into the paper occurs only at the bottom side of the loop. When direction of current in the loop is reversed, the change in the reading of spring balance is\n\n![fig](/question-assets/tg-eapcet-pyq/img_ed1ec910159d6733f35e7d7d.png)",
       "questionType": "single_correct",
       "options": [
         "$l a B$",
@@ -49889,7 +49889,7 @@
         "$\\frac{3}{2} \\mathrm{laB}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nSquare loop with side length $=a$\n\nCurrent in loop $=I$\n\nMagnetic field = $B$\n\nThe Net force is given by Lorentz equation, Initially when direction of current clockwise.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdkth0/cecf1de3-0a11-4027-b89d-ed1d63226e2d/cdf41f40-1a2b-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdkth1.png?format=png)\n\n$$ \\begin{aligned} F_{\\mathrm{net}} & =F_g+B I L \\sin \\theta \\\\ & =m g+I a B\\left[L=a, \\sin 90^{\\circ}=1\\right] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nWhen direction of current is reversed,\n\n$$ \\begin{aligned} F_{\\mathrm{net}} & =F_g+B I L \\sin \\theta \\\\ & =m g-I a B\\left[L=a, \\sin 180^{\\circ}=-1\\right] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom Eqs. (i) and (ii)\n\n$$ \\begin{aligned} & F_{\\mathrm{net}}=F_1-F_2 \\\\ & \\Delta F_{\\mathrm{net}}=2 \\mathrm{laB} \\end{aligned} $$",
+      "explanation": "Given,\n\nSquare loop with side length $=a$\n\nCurrent in loop $=I$\n\nMagnetic field = $B$\n\nThe Net force is given by Lorentz equation, Initially when direction of current clockwise.\n\n![fig](/question-assets/tg-eapcet-pyq/img_9fb22b24c04379548ed54ba2.png)\n\n$$ \\begin{aligned} F_{\\mathrm{net}} & =F_g+B I L \\sin \\theta \\\\ & =m g+I a B\\left[L=a, \\sin 90^{\\circ}=1\\right] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nWhen direction of current is reversed,\n\n$$ \\begin{aligned} F_{\\mathrm{net}} & =F_g+B I L \\sin \\theta \\\\ & =m g-I a B\\left[L=a, \\sin 180^{\\circ}=-1\\right] \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom Eqs. (i) and (ii)\n\n$$ \\begin{aligned} & F_{\\mathrm{net}}=F_1-F_2 \\\\ & \\Delta F_{\\mathrm{net}}=2 \\mathrm{laB} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50010,7 +50010,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "5 logic gates are connected as shown in the figure. If $A$ and $B$ are the inputs, $Y$ is the output then the truth table of the circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdp2mq/e603d9c7-0aec-4d42-9c86-a4e3fb2f2e48/4443e720-1a2c-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdp2mr.png?format=png)",
+      "questionText": "5 logic gates are connected as shown in the figure. If $A$ and $B$ are the inputs, $Y$ is the output then the truth table of the circuit is\n\n![fig](/question-assets/tg-eapcet-pyq/img_cd0e09cd4c35651c751a44ee.png)",
       "questionType": "single_correct",
       "options": [
         "$$ \\begin{array}{|l|l|l|} \\hline \\text { A } & \\text { B } & \\text { Y } \\\\ \\hline 0 & 0 & 0 \\\\ \\hline 1 & 0 & 0 \\\\ \\hline 0 & 1 & 0 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array} $$",
@@ -50019,7 +50019,7 @@
         "$$ \\begin{array}{|l|l|l|} \\hline \\mathbf{A} & \\mathbf{B} & \\mathbf{Y} \\\\ \\hline 0 & 0 & 1 \\\\ \\hline 1 & 0 & 1 \\\\ \\hline 0 & 1 & 1 \\\\ \\hline 1 & 1 & 1 \\\\ \\hline \\end{array} $$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdp1vc/d930cfd0-320a-466d-a9a8-17b275aa33fc/43ad7380-1a2c-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdp1vd.png?format=png)\n\nFor AND gate $D_1$ out put will be $=X \\cdot \\bar{Y}$\n\nFor AND gate $D_2=\\bar{X} \\cdot Y$\n\nFor AND gate $D_3=D_1 \\cdot D_2$\n\n$$ =(X \\cdot \\bar{Y})(\\bar{X} \\cdot Y)=0 $$\n\nNow writing truth table\n\n$$ \\begin{array}{ccc} \\hline \\boldsymbol{A} & \\boldsymbol{B} & \\boldsymbol{Y} \\\\ \\hline 0 & 0 & 0 \\\\ \\hline 1 & 0 & 0 \\\\ \\hline 0 & 1 & 0 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array} $$\n\nHence, option (a) is correct.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_fed35570b1117117818377ef.png)\n\nFor AND gate $D_1$ out put will be $=X \\cdot \\bar{Y}$\n\nFor AND gate $D_2=\\bar{X} \\cdot Y$\n\nFor AND gate $D_3=D_1 \\cdot D_2$\n\n$$ =(X \\cdot \\bar{Y})(\\bar{X} \\cdot Y)=0 $$\n\nNow writing truth table\n\n$$ \\begin{array}{ccc} \\hline \\boldsymbol{A} & \\boldsymbol{B} & \\boldsymbol{Y} \\\\ \\hline 0 & 0 & 0 \\\\ \\hline 1 & 0 & 0 \\\\ \\hline 0 & 1 & 0 \\\\ \\hline 1 & 1 & 0 \\\\ \\hline \\end{array} $$\n\nHence, option (a) is correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50192,16 +50192,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "Identify the major product $Y$ in the given reaction sequence.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgea8qv/a70f3287-e8e0-4b4e-9ea2-21d72ab89ef0/90fb1d70-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgea8qw.png?format=png)",
+      "questionText": "Identify the major product $Y$ in the given reaction sequence.\n\n![fig](/question-assets/tg-eapcet-pyq/img_8c4ebf1cbd74c9b49b72c167.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgea949/4f3478ea-351d-4fa8-b344-27610f2d546c/9144a990-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgea94a.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_27b06bfd5face2b90661af85.png)",
         "$$ \\mathrm{CH}_3-\\mathrm{CH}_2-\\mathrm{CH}_2 \\mathrm{OH} $$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgea9oj/104cccd2-103a-426e-b3fb-723b46b10374/91b40d30-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgea9ok.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgeaa4v/f5eea331-ab7f-4e2d-b827-211a3a6d6ed2/920dc5f0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgeaa4w.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_7daaf26634d5bab66316474b.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_100610130014010c2bf1df33.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "2-bromopropane undergoes dehydrohalogenation reaction in presence of alcoholic KOH to give unsaturated hydrocarbon i.e. propene ( $X$ ) which further undergoes hydroboration oxidation to give alcohol i.e. propanol.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgea7zo/fd265440-a64a-4c3e-9acc-1cc76022539d/9065bb40-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgea7zp.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgea8e5/695c3bb6-c4f0-42e1-bcfc-db42a7d2f969/90b53ad0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgea8e6.png?format=png)",
+      "explanation": "2-bromopropane undergoes dehydrohalogenation reaction in presence of alcoholic KOH to give unsaturated hydrocarbon i.e. propene ( $X$ ) which further undergoes hydroboration oxidation to give alcohol i.e. propanol.\n\n![fig](/question-assets/tg-eapcet-pyq/img_339822abd1704ca5e7cbce08.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_9cd7eec71111a5b41ebfb57d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50218,7 +50218,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "Conversion of $X$ into $Y$ is an example of the reaction\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgebob0/087fa1b2-0f67-4173-bd08-0b13f2ab9b05/b8cf30c0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgebob1.png?format=png)",
+      "questionText": "Conversion of $X$ into $Y$ is an example of the reaction\n\n![fig](/question-assets/tg-eapcet-pyq/img_20c786bd5acf5b19618908ec.png)",
       "questionType": "single_correct",
       "options": [
         "Rosenmund reduction",
@@ -50227,7 +50227,7 @@
         "Stephen reduction"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Benzene undergoes Friedel-Craft's acylation reaction to give acetophenone $(X) . X$ is reduced to ethyl benzene in presence of $\\mathrm{Zn}-\\mathrm{Hg}$ and conc. HCl .\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgebmue/3de4c9f2-b0a8-4f96-9b42-76f83c83a78f/b7ae3060-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgebmuf.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgebnil/f737a801-1201-4e65-98dc-5621d592540d/b83317d0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgebnim.png?format=png)\n\nThe conversion of $X$ to $Y$ is known as Clemmensen reduction.",
+      "explanation": "Benzene undergoes Friedel-Craft's acylation reaction to give acetophenone $(X) . X$ is reduced to ethyl benzene in presence of $\\mathrm{Zn}-\\mathrm{Hg}$ and conc. HCl .\n\n![fig](/question-assets/tg-eapcet-pyq/img_0cd61969051aa20d6c252606.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_ee6f09f8b94f31a7905510dc.png)\n\nThe conversion of $X$ to $Y$ is known as Clemmensen reduction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50253,7 +50253,7 @@
         "Benzene $+\\mathrm{CO}+\\mathrm{HCl} /$ Anhy. $\\mathrm{AlCl}_3$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The main reactants involved in Ctard reaction are toluene.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgecjjp/bb58bf6b-f688-45c3-923e-413ee3349695/d0f17960-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgecjjq.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgeck30/a0386678-bcb7-4593-8578-9d8d43e4f0e4/d15b5ec0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgeck31.png?format=png)",
+      "explanation": "The main reactants involved in Ctard reaction are toluene.\n\n![fig](/question-assets/tg-eapcet-pyq/img_7802f6b74eed641e013d4086.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_82d69dbd666c3c730ef569c4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50331,7 +50331,7 @@
         "3,6"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In reaction $\\mathrm{I}, \\mathrm{Na}_2\\left[\\mathrm{Be}(\\mathrm{OH})_4\\right]$ is formed.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge405c/e02b4a92-c1a9-400f-9151-30fc54c78875/e37bfc00-1a2d-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge405d.png?format=png)\n\n∴ Covalency of Be in $\\mathrm{Na}_2\\left[\\mathrm{Be}(\\mathrm{OH})_4\\right]$ is 4 . In reaction II, $\\mathrm{Na}\\left[\\mathrm{Al}(\\mathrm{OH})_4\\right]$ is formed.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge40j5/d0b68f78-3334-438e-b1e3-a405e3405434/e3c7d210-1a2d-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge40j6.png?format=png)\n\n∴ Covalency of AI in the complex is 4 .",
+      "explanation": "In reaction $\\mathrm{I}, \\mathrm{Na}_2\\left[\\mathrm{Be}(\\mathrm{OH})_4\\right]$ is formed.\n\n![fig](/question-assets/tg-eapcet-pyq/img_8dfa505802bb06472439161f.png)\n\n∴ Covalency of Be in $\\mathrm{Na}_2\\left[\\mathrm{Be}(\\mathrm{OH})_4\\right]$ is 4 . In reaction II, $\\mathrm{Na}\\left[\\mathrm{Al}(\\mathrm{OH})_4\\right]$ is formed.\n\n![fig](/question-assets/tg-eapcet-pyq/img_e187e4e28bd8d4ad553a8651.png)\n\n∴ Covalency of AI in the complex is 4 .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50504,16 +50504,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "$$ \\text { The major product ' } Z \\text { ' in the reaction sequence is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgee8yi/d18ce700-bf6d-4446-a1e8-6a953db0169e/0061a3a0-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgee8yj.png?format=png)",
+      "questionText": "$$ \\text { The major product ' } Z \\text { ' in the reaction sequence is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_4e16b5ffafb437d759b2ef52.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgee9gq/e79b29ba-a074-4f54-b06e-0f3b08c5d939/00c5bca0-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgee9gr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgeeaal/dd79cb74-046b-4feb-9479-5ddc46d94073/0169c4d0-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgeeaam.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgeeb9q/3a5de762-1c9e-4b8e-9044-d18ac87a26f2/022acae0-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgeeb9r.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgeec76/0fb46d20-08ec-456e-9cfd-5fe999e3a980/02e28220-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgeec77.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_ed03b9111d767324acee6d5a.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_3e4a4e0d04661e6d1c3c142d.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_8d3743a7cc3aec33d77d20ac.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_2a2fed12c40aa199a05a9e56.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Firstly, benzoic acid reacts with the mixture of conc. $\\mathrm{H}_2 \\mathrm{SO}_4$ and conc. $\\mathrm{HNO}_3$ to give $m$-nitrobenzoic acid $(X)$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgee5cx/063f0dc3-b71a-4c20-b6f4-3820a8649c64/fd99d110-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgee5cy.png?format=png)\n\nIn second step, $\\mathrm{NO}_2$ group is reduced to $\\mathrm{NH}_2$ group in presence of $\\mathrm{Sn} / \\mathrm{HCl}$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgee6c9/88a747c7-ffb7-42c6-b639-f28cc7a55e1f/fe5be890-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgee6ca.png?format=png)\n\nIn last step, $Y$ is first converted to diazonium salt in presence of $\\mathrm{NaNO}_2 / \\mathrm{HCl}$ at $0^{\\circ} \\mathrm{C}$ which is followed by reaction with $\\mathrm{Cu}_2 \\mathrm{Cl}_2 / \\mathrm{HCl}$ to give $m$-chlorobenzoic acid $(Z)$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgee7cd/e7d4d63f-c747-4db5-ba8a-e4202d63755e/ff2245d0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgee7ce.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgee87f/081f783a-1b23-4242-91ee-641528c5add6/ffccddb0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgee87g.png?format=png)",
+      "explanation": "Firstly, benzoic acid reacts with the mixture of conc. $\\mathrm{H}_2 \\mathrm{SO}_4$ and conc. $\\mathrm{HNO}_3$ to give $m$-nitrobenzoic acid $(X)$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_6539c119a10fd516d8045f79.png)\n\nIn second step, $\\mathrm{NO}_2$ group is reduced to $\\mathrm{NH}_2$ group in presence of $\\mathrm{Sn} / \\mathrm{HCl}$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_0840376cc2fe3bf8b6356cf3.png)\n\nIn last step, $Y$ is first converted to diazonium salt in presence of $\\mathrm{NaNO}_2 / \\mathrm{HCl}$ at $0^{\\circ} \\mathrm{C}$ which is followed by reaction with $\\mathrm{Cu}_2 \\mathrm{Cl}_2 / \\mathrm{HCl}$ to give $m$-chlorobenzoic acid $(Z)$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_5a9f65de86cd594cde9e5db1.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_721d4224e3272d6303e0039e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50533,13 +50533,13 @@
       "questionText": "Which one of the following gives a foul-smelling substance when treated with chloroform and alcoholic KOH ?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgegkth/e6aa5b72-f7d8-4cf8-8361-1085d967fe99/41295950-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgegkti.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgeglhf/06dab920-779a-4a81-932e-9a39d8ac5bea/41ace130-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgeglhg.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgegm7v/f426cae4-045f-46b5-bd16-fb74c2911f83/423e24b0-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgegm7w.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgegmzx/1c3ed397-9efd-4bf6-9b74-bb417f1bafaa/42d841d0-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgegmzy.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_c774c3481eabe91455b98d2e.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_81ed79fceec9fc3280300713.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_88256d8c2b1a82b6b5cca590.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_b6e3673370634514e3749d06.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Benzylamine reacts with chloroform and alcoholic KOH to give an foul-smelling substance i.e. benzyl isocyanide as product.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgegjr4/0fe73367-4c64-47a3-bb38-1ae1a35e1538/4056a000-1a2f-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgegjr5.png?format=png)",
+      "explanation": "Benzylamine reacts with chloroform and alcoholic KOH to give an foul-smelling substance i.e. benzyl isocyanide as product.\n\n![fig](/question-assets/tg-eapcet-pyq/img_40ff2fd3fdd7bcc01c081fce.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50591,7 +50591,7 @@
         "$\\mathrm{N}_2 \\mathrm{O}, \\mathrm{Cr}(\\mathrm{OH})_3$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The thermal decomposition of ammonium dichromate gives nitrogen gas, chromium (III) oxide and water vapours.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge7tx9/ea9e4d40-616b-45a9-921e-6a8800e8f518/4de9c5e0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge7txa.png?format=png)",
+      "explanation": "The thermal decomposition of ammonium dichromate gives nitrogen gas, chromium (III) oxide and water vapours.\n\n![fig](/question-assets/tg-eapcet-pyq/img_6feb17825981cabb7a1bb29b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50695,7 +50695,7 @@
         "carbene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "HBr is added to propene in presence of peroxide such as $\\mathrm{H}_2 \\mathrm{O}_2$ follows anti-Markownikoff's addition. This mechanism involves formation of radical intermediate.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge6n48/52038f8a-9709-47da-8369-e0c0195a4ad6/2cd88080-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge6n49.png?format=png)",
+      "explanation": "HBr is added to propene in presence of peroxide such as $\\mathrm{H}_2 \\mathrm{O}_2$ follows anti-Markownikoff's addition. This mechanism involves formation of radical intermediate.\n\n![fig](/question-assets/tg-eapcet-pyq/img_99221ff57f194c49c7a83da6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50721,7 +50721,7 @@
         "saturated alcohol, aldehyde"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Propyne undergoes hydration in presence of $\\mathrm{Hg}^{2+} / \\mathrm{H}^{+}$to give unsaturated alcohol ( $X$ ). This alcohol undergoes tautomerism to form ketone $(Y)$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge5u6q/9212628a-9904-4e2a-95f3-7999ad541307/167f5f20-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge5u6r.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge5un1/4475942e-3b7a-42fd-9af6-7a4819c0261c/16d8f0d0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge5un2.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge5vem/36b5aa91-fdfb-46db-84bc-42c554b1e144/177075e0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge5ven.png?format=png)",
+      "explanation": "Propyne undergoes hydration in presence of $\\mathrm{Hg}^{2+} / \\mathrm{H}^{+}$to give unsaturated alcohol ( $X$ ). This alcohol undergoes tautomerism to form ketone $(Y)$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_bff24f0161bc3b4bad05812d.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_71adcf599d44bce99b8f1ef3.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_3985e775d355467bf26cd111.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50747,7 +50747,7 @@
         "II $<$ III $<$ IV $<$ I"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The acidic strength can be determined on the basis of hybridisation. More is the $s$-character higher will be the acidity. Triple bond has highest\n\n$s$-character while double bond has a less $s$-character than triple bond but higher than a single bond.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge54ei/7e1150ff-ef1b-4415-9a17-df7fb18b8a90/02947ea0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge54ej.png?format=png)\n\nSo, correct order of acidic strength is IV $<$ I $<$ III $<$ II.",
+      "explanation": "The acidic strength can be determined on the basis of hybridisation. More is the $s$-character higher will be the acidity. Triple bond has highest\n\n$s$-character while double bond has a less $s$-character than triple bond but higher than a single bond.\n\n![fig](/question-assets/tg-eapcet-pyq/img_3c3fba59202a501a5cbbaeef.png)\n\nSo, correct order of acidic strength is IV $<$ I $<$ III $<$ II.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50764,7 +50764,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Evening Shift",
-      "questionText": "The rate of attack of an electrophile is least when $X$ in the given compound is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge7bc6/d3df11ca-123e-4924-9af8-1bc2221ec169/3f8e3c60-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge7bc7.png?format=png)",
+      "questionText": "The rate of attack of an electrophile is least when $X$ in the given compound is\n\n![fig](/question-assets/tg-eapcet-pyq/img_44ade21079f517b923773fb4.png)",
       "questionType": "single_correct",
       "options": [
         "$-\\mathrm{NO}_2$",
@@ -50929,7 +50929,7 @@
         "$\\mathrm{NO}, \\mathrm{N}_2 \\mathrm{O}_5$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Sodium nitrite with hydrochloric acid given two oxides of nitrogen i.e. NO and $\\mathrm{NO}_2$ alongwith water and sodium chloride.\n\nThe reaction involved is as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge8jjr/cd8aabb3-d21c-4458-8aa9-d4c4c5226834/61b51070-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge8jjs.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge8jvf/2f4e5cb4-fe9c-4a6c-96b5-d3785f94bfeb/61f526b0-1a2e-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge8jvg.png?format=png)",
+      "explanation": "Sodium nitrite with hydrochloric acid given two oxides of nitrogen i.e. NO and $\\mathrm{NO}_2$ alongwith water and sodium chloride.\n\nThe reaction involved is as follows.\n\n![fig](/question-assets/tg-eapcet-pyq/img_4cae473b82c57f3707795433.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_9577d56ff747572b1ef3b7a2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51111,7 +51111,7 @@
         "$\\mathrm{Mg}_2 \\mathrm{C}_3+\\mathrm{H}_2 \\mathrm{O} \\longrightarrow \\mathrm{CH}_3 \\mathrm{C} \\equiv \\mathrm{CH}+\\mathrm{Mg}(\\mathrm{OH})_2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Lithium nitrate $\\left(\\mathrm{LiNO}_3\\right)$ decomposes to give lithium oxide $\\left(\\mathrm{Li}_2 \\mathrm{O}\\right)$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmge36tc/7ab42124-8e8c-4f03-9dc1-f24c3bdca0bd/ccd33400-1a2d-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmge36td.png?format=png)",
+      "explanation": "Lithium nitrate $\\left(\\mathrm{LiNO}_3\\right)$ decomposes to give lithium oxide $\\left(\\mathrm{Li}_2 \\mathrm{O}\\right)$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_c2c1a7f542967a62fc398e43.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51241,7 +51241,7 @@
         "$\\frac{1152 \\pi}{\\sqrt{3}}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} & \\text {  }\\left(\\frac{h}{2}\\right)^2+r^2=(12)^2 \\\\ & r=\\sqrt{144-\\frac{h^2}{4}} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdbnr6/d020bc92-4d0d-4711-b670-b98cbc08628c/cf412e20-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdbnr7.png?format=png)\n\nNow, volume of cylinder\n\n$$ \\begin{aligned} V & =\\pi r^2 h \\\\ V & =\\pi\\left(144-\\frac{h^2}{4}\\right) \\cdot h \\\\ \\frac{d V}{d h} & =\\pi\\left(144-\\frac{3 h^2}{4}\\right)=0 \\\\ \\Rightarrow \\quad h & =8 \\sqrt{3} \\\\ \\frac{d^2 V}{d h^2} & =\\pi\\left(\\frac{-6 h}{4}\\right)<0 \\end{aligned} $$\n\nSo, maximum volume at $h=8 \\sqrt{3}$ corresponding $r=\\sqrt{144-48}=4 \\sqrt{6}$\n\n$$ V=\\pi \\times(4 \\sqrt{6})^2 \\times 8 \\sqrt{3}=768 \\sqrt{3} \\pi $$",
+      "explanation": "$$ \\begin{aligned} & \\text {  }\\left(\\frac{h}{2}\\right)^2+r^2=(12)^2 \\\\ & r=\\sqrt{144-\\frac{h^2}{4}} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_9f81d2ebb4040aaa74fa3594.png)\n\nNow, volume of cylinder\n\n$$ \\begin{aligned} V & =\\pi r^2 h \\\\ V & =\\pi\\left(144-\\frac{h^2}{4}\\right) \\cdot h \\\\ \\frac{d V}{d h} & =\\pi\\left(144-\\frac{3 h^2}{4}\\right)=0 \\\\ \\Rightarrow \\quad h & =8 \\sqrt{3} \\\\ \\frac{d^2 V}{d h^2} & =\\pi\\left(\\frac{-6 h}{4}\\right)<0 \\end{aligned} $$\n\nSo, maximum volume at $h=8 \\sqrt{3}$ corresponding $r=\\sqrt{144-48}=4 \\sqrt{6}$\n\n$$ V=\\pi \\times(4 \\sqrt{6})^2 \\times 8 \\sqrt{3}=768 \\sqrt{3} \\pi $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51267,7 +51267,7 @@
         "$5 / 12$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} & \\text {  } x^2+y^2=(13)^2 \\\\ & \\Rightarrow 2 x \\cdot \\frac{d x}{d t}+2 y \\cdot \\frac{d y}{d t}=0 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdalhq/47b7b640-d290-49c7-81f3-1fa720b61420/b1b2a6e0-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdalhr.png?format=png)\n\n$$ \\begin{aligned} &\\begin{aligned} & \\Rightarrow 5 \\times 2+12 \\times \\frac{d y}{d t}=0 \\\\ & \\quad\\left[\\text { at } x=5, y=\\sqrt{13^2-5^2}=12\\right] \\\\ & \\Rightarrow \\quad \\frac{d y}{d t}=\\frac{-5}{6} \\end{aligned}\\\\ &\\text { The speed by which upper end falls is } \\frac{5}{6} \\text {. } \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & \\text {  } x^2+y^2=(13)^2 \\\\ & \\Rightarrow 2 x \\cdot \\frac{d x}{d t}+2 y \\cdot \\frac{d y}{d t}=0 \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_80a9d74bdfdbc3a23d57e606.png)\n\n$$ \\begin{aligned} &\\begin{aligned} & \\Rightarrow 5 \\times 2+12 \\times \\frac{d y}{d t}=0 \\\\ & \\quad\\left[\\text { at } x=5, y=\\sqrt{13^2-5^2}=12\\right] \\\\ & \\Rightarrow \\quad \\frac{d y}{d t}=\\frac{-5}{6} \\end{aligned}\\\\ &\\text { The speed by which upper end falls is } \\frac{5}{6} \\text {. } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51319,7 +51319,7 @@
         "$32 \\pi / 3$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ x^2+y^2=64 \\Rightarrow y=\\sqrt{3} x $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgdczb4/69ccf727-d99e-463d-8acd-06ac2f649cff/f3fd2c00-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgdczb5.png?format=png)\n\n$$ \\begin{aligned} &\\begin{aligned} & \\Rightarrow 3 x^2+x^2=64 \\Rightarrow x=4 \\\\ & \\Rightarrow \\quad y=4 \\sqrt{3} \\end{aligned}\\\\ &\\text { Area of shaded region } \\end{aligned} $$\n\n$$ \\begin{aligned} & =\\frac{1}{2} \\times 4 \\times 4 \\sqrt{3}+\\int_4^8 \\sqrt{64-x^2} d x \\\\ & =8 \\sqrt{3}+\\left[\\frac{x}{2} \\sqrt{64-x^2}+\\frac{64}{2} \\sin ^{-1}\\left(\\frac{x}{8}\\right)\\right]_4^8 \\\\ & =8 \\sqrt{3}+\\left[0-2 \\sqrt{48}+32 \\sin ^{-1}(1)-32 \\sin ^{-1}\\left(\\frac{1}{2}\\right)\\right] \\\\ & =32\\left(\\frac{\\pi}{2}-\\frac{\\pi}{6}\\right)=\\frac{32 \\pi}{3} \\end{aligned} $$",
+      "explanation": "$$ x^2+y^2=64 \\Rightarrow y=\\sqrt{3} x $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_66a71b531d52a696a33634f0.png)\n\n$$ \\begin{aligned} &\\begin{aligned} & \\Rightarrow 3 x^2+x^2=64 \\Rightarrow x=4 \\\\ & \\Rightarrow \\quad y=4 \\sqrt{3} \\end{aligned}\\\\ &\\text { Area of shaded region } \\end{aligned} $$\n\n$$ \\begin{aligned} & =\\frac{1}{2} \\times 4 \\times 4 \\sqrt{3}+\\int_4^8 \\sqrt{64-x^2} d x \\\\ & =8 \\sqrt{3}+\\left[\\frac{x}{2} \\sqrt{64-x^2}+\\frac{64}{2} \\sin ^{-1}\\left(\\frac{x}{8}\\right)\\right]_4^8 \\\\ & =8 \\sqrt{3}+\\left[0-2 \\sqrt{48}+32 \\sin ^{-1}(1)-32 \\sin ^{-1}\\left(\\frac{1}{2}\\right)\\right] \\\\ & =32\\left(\\frac{\\pi}{2}-\\frac{\\pi}{6}\\right)=\\frac{32 \\pi}{3} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51397,7 +51397,7 @@
         "$17 / 54$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} &  \\begin{aligned} (1 & \\left.-3 x+2 x^3\\right)\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9 \\\\ T_{r+1} & ={ }^9 C_r\\left(\\frac{3 x^2}{2}\\right)^{9-r}\\left(\\frac{-1}{3 x}\\right)^r \\\\ & ={ }^9 C_r\\left(\\frac{3}{2}\\right)^{9-r}\\left(\\frac{-1}{3}\\right)^r x^{18-3 r} \\\\ & 1\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9-3 x\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9 \\\\ & +2 x^3\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9 \\end{aligned} \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgczdhi/61ad1cc3-7e7f-4962-a2cb-ef1dc19eea5d/799cda60-1a29-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgczdhj.png?format=png)\n\n$$ \\begin{aligned} &r=6 \\quad r=\\frac{19}{3} \\text { not possible } \\quad r=7\\\\ &\\Rightarrow r=6\\\\ &\\text { We get, } 1\\left(T_{6+1}\\right)+2 x^3\\left(T_{7+1}\\right) \\end{aligned} $$\n\n$$ \\begin{aligned} & ={ }^9 C_6\\left(\\frac{3 x^2}{2}\\right)^3\\left(\\frac{-1}{3 x}\\right)^6+2 x^3  \\quad\\left({ }^9 C_7\\left(\\frac{3 x^2}{2}\\right)^2\\left(\\frac{-1}{3 x}\\right)^7\\right) \\end{aligned} $$\n\n$$ =\\frac{9 \\times 8 \\times 7}{3!} \\times \\frac{(3)^3}{(2)^3}\\left(\\frac{1}{3}\\right)^6+2 \\times \\frac{9 \\times 8}{2}\\times \\frac{3^2}{2^2}\\left(\\frac{-1}{3}\\right)^7 $$\n\n$$ =\\frac{7}{18}-\\frac{2}{27}=\\frac{17}{54} $$",
+      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} &  \\begin{aligned} (1 & \\left.-3 x+2 x^3\\right)\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9 \\\\ T_{r+1} & ={ }^9 C_r\\left(\\frac{3 x^2}{2}\\right)^{9-r}\\left(\\frac{-1}{3 x}\\right)^r \\\\ & ={ }^9 C_r\\left(\\frac{3}{2}\\right)^{9-r}\\left(\\frac{-1}{3}\\right)^r x^{18-3 r} \\\\ & 1\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9-3 x\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9 \\\\ & +2 x^3\\left(\\frac{3 x^2}{2}-\\frac{1}{3 x}\\right)^9 \\end{aligned} \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0068fdf6db2620693aee9fc3.png)\n\n$$ \\begin{aligned} &r=6 \\quad r=\\frac{19}{3} \\text { not possible } \\quad r=7\\\\ &\\Rightarrow r=6\\\\ &\\text { We get, } 1\\left(T_{6+1}\\right)+2 x^3\\left(T_{7+1}\\right) \\end{aligned} $$\n\n$$ \\begin{aligned} & ={ }^9 C_6\\left(\\frac{3 x^2}{2}\\right)^3\\left(\\frac{-1}{3 x}\\right)^6+2 x^3  \\quad\\left({ }^9 C_7\\left(\\frac{3 x^2}{2}\\right)^2\\left(\\frac{-1}{3 x}\\right)^7\\right) \\end{aligned} $$\n\n$$ =\\frac{9 \\times 8 \\times 7}{3!} \\times \\frac{(3)^3}{(2)^3}\\left(\\frac{1}{3}\\right)^6+2 \\times \\frac{9 \\times 8}{2}\\times \\frac{3^2}{2^2}\\left(\\frac{-1}{3}\\right)^7 $$\n\n$$ =\\frac{7}{18}-\\frac{2}{27}=\\frac{17}{54} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51449,7 +51449,7 @@
         "$x^2+y^2-30 x+30 y+225=0$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text {  Passes through }(-6,3)\\\\ &\\begin{aligned} & \\text { Radius }=a \\\\ & c(-a, a) \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgd5g11/27de9ec5-f6cb-4e37-9f18-5dd2b069e98d/226e7950-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgd5g12.png?format=png)\n\nEquation will be\n\n$$ \\begin{aligned} (x+a)^2+(y-a)^2 & =a^2 \\\\ \\Rightarrow \\quad x^2+y^2+2 a x-2 a y+a^2 & =0 \\end{aligned} $$\n\nAt $(-6,3)$,\n\n$$ \\begin{aligned} 36+9-12 a-6 a+a^2 & =0 \\\\ \\Rightarrow \\quad a^2-18 a+45 & =0 \\end{aligned} $$\n\n$$⇒ a=15,3 $$\n\nEquation of circle will be\n\n$$ \\begin{aligned} & x^2+y^2+30 x-30 y+225=0 \\\\ & x^2+y^2+6 x-6 y+9=0 \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text {  Passes through }(-6,3)\\\\ &\\begin{aligned} & \\text { Radius }=a \\\\ & c(-a, a) \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_7a2c5563e64bbb0ffadd0cf0.png)\n\nEquation will be\n\n$$ \\begin{aligned} (x+a)^2+(y-a)^2 & =a^2 \\\\ \\Rightarrow \\quad x^2+y^2+2 a x-2 a y+a^2 & =0 \\end{aligned} $$\n\nAt $(-6,3)$,\n\n$$ \\begin{aligned} 36+9-12 a-6 a+a^2 & =0 \\\\ \\Rightarrow \\quad a^2-18 a+45 & =0 \\end{aligned} $$\n\n$$⇒ a=15,3 $$\n\nEquation of circle will be\n\n$$ \\begin{aligned} & x^2+y^2+30 x-30 y+225=0 \\\\ & x^2+y^2+6 x-6 y+9=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51475,7 +51475,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$A(a, 3), B(b, 5), C(a, b)$ circumcentre $O(1,1)$\n\nWe know that, $O A^2=O B^2=O C^2$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgd3858/73ffacd2-8814-434e-a47d-1091ed4c2c5b/e4b933c0-1a29-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgd3859.png?format=png)\n\nOn equating II and III, we get\n\n$$ \\begin{aligned} & (a-1)^2=16 \\Rightarrow a-1= \\pm 4 \\\\ & \\Rightarrow \\quad a=5,-3 \\end{aligned} $$\n\nOn equating I and III, we get\n\n$$ (b-1)^2=4 \\Rightarrow b-1= \\pm 2 \\Rightarrow b=3,-1 $$\n\nSum of absolute distinct values\n\n$$ =5+3+1=9 $$",
+      "explanation": "$A(a, 3), B(b, 5), C(a, b)$ circumcentre $O(1,1)$\n\nWe know that, $O A^2=O B^2=O C^2$\n\n![fig](/question-assets/tg-eapcet-pyq/img_7a86f4b7febead7e1ce79086.png)\n\nOn equating II and III, we get\n\n$$ \\begin{aligned} & (a-1)^2=16 \\Rightarrow a-1= \\pm 4 \\\\ & \\Rightarrow \\quad a=5,-3 \\end{aligned} $$\n\nOn equating I and III, we get\n\n$$ (b-1)^2=4 \\Rightarrow b-1= \\pm 2 \\Rightarrow b=3,-1 $$\n\nSum of absolute distinct values\n\n$$ =5+3+1=9 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51579,7 +51579,7 @@
         "25"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$x^2+y^2-10 x=0$\n\nTangent at $(9,3)$\n\n$$ \\begin{aligned} & T=0 \\Rightarrow 9 x+3 y-5(x+9)=0 \\\\ & -4 x+3 y=45 \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { Normal at }(9,3)\\\\ &\\begin{aligned} & 3 x-4 y=\\lambda \\Rightarrow 3 \\times 9-4 \\times 3=\\lambda \\\\ & \\Rightarrow \\lambda=15 \\Rightarrow 3 x-4 y=15 \\\\ & \\text { Area of triangle }=\\frac{1}{2} \\times\\left(\\frac{45}{4}-5\\right) \\times 3=\\frac{75}{8} \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgd6woz/4db1abe5-338f-49f7-8f2a-0d07faaaa68c/4b1d3530-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgd6wp0.png?format=png)",
+      "explanation": "$x^2+y^2-10 x=0$\n\nTangent at $(9,3)$\n\n$$ \\begin{aligned} & T=0 \\Rightarrow 9 x+3 y-5(x+9)=0 \\\\ & -4 x+3 y=45 \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { Normal at }(9,3)\\\\ &\\begin{aligned} & 3 x-4 y=\\lambda \\Rightarrow 3 \\times 9-4 \\times 3=\\lambda \\\\ & \\Rightarrow \\lambda=15 \\Rightarrow 3 x-4 y=15 \\\\ & \\text { Area of triangle }=\\frac{1}{2} \\times\\left(\\frac{45}{4}-5\\right) \\times 3=\\frac{75}{8} \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_02eba52b9dc12d530a289406.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52385,7 +52385,7 @@
         "$432 \\sqrt{3}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ y^2=12 x $$\n\n$$ A\\left(3 t^2, 6 t\\right), B\\left(3 t^2,-6 t\\right) $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgd8n29/0f456399-e16f-40e9-86eb-803a5f2965b4/7b4ae310-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgd8n2a.png?format=png)\n\n$$ \\begin{aligned} &O A B \\text { is an equilateral triangle }\\\\ &\\begin{aligned} & \\quad O A=O B=A B \\\\ & \\Rightarrow \\quad\\left(3 t^2-0\\right)^2+(6 t-0)^2=(12 t)^2 \\\\ & \\Rightarrow \\quad 9 t^4=108 t^2 \\\\ & \\Rightarrow \\quad t=2 \\sqrt{3} \\\\ & \\Rightarrow \\quad \\text { Side of triangle }=12 t=24 \\sqrt{3} \\mathrm{~cm} \\\\ & \\text { Area }=\\frac{\\sqrt{3}}{4}(24 \\sqrt{3})^2=432 \\sqrt{3} \\mathrm{sq} \\text { units } \\end{aligned} \\end{aligned} $$",
+      "explanation": "$$ y^2=12 x $$\n\n$$ A\\left(3 t^2, 6 t\\right), B\\left(3 t^2,-6 t\\right) $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_15f829e36253bf4e11df6b5f.png)\n\n$$ \\begin{aligned} &O A B \\text { is an equilateral triangle }\\\\ &\\begin{aligned} & \\quad O A=O B=A B \\\\ & \\Rightarrow \\quad\\left(3 t^2-0\\right)^2+(6 t-0)^2=(12 t)^2 \\\\ & \\Rightarrow \\quad 9 t^4=108 t^2 \\\\ & \\Rightarrow \\quad t=2 \\sqrt{3} \\\\ & \\Rightarrow \\quad \\text { Side of triangle }=12 t=24 \\sqrt{3} \\mathrm{~cm} \\\\ & \\text { Area }=\\frac{\\sqrt{3}}{4}(24 \\sqrt{3})^2=432 \\sqrt{3} \\mathrm{sq} \\text { units } \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52411,7 +52411,7 @@
         "$x+2 y-48=0$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} & \\text {  } y^2=16 x \\\\ & A(1,-4) \\equiv A\\left(4 t^2, 8 t\\right) \\Rightarrow t=-1 / 2 \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgd7qju/e67ef56a-89a4-4dd3-ad0f-6fcfa94203ac/622d98a0-1a2a-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgd7qjv.png?format=png)\n\n$$ \\begin{aligned} &\\text { Other coordinate will be }\\\\ &B\\left(\\frac{4}{t^2}, \\frac{-8}{t}\\right)=(16,16) \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { Now, equation of normal at } B(16,16)\\\\ &\\begin{aligned} & y=-t_1 x+2 a t_1+a t_1^3 \\\\ \\Rightarrow \\quad & y=-2 x+16+32 \\\\ \\Rightarrow \\quad & 2 x+y-48=0 \\end{aligned}\\left[\\because t_1=2, a=4\\right] \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} & \\text {  } y^2=16 x \\\\ & A(1,-4) \\equiv A\\left(4 t^2, 8 t\\right) \\Rightarrow t=-1 / 2 \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_a50551eaef7f3df110c5c9c3.png)\n\n$$ \\begin{aligned} &\\text { Other coordinate will be }\\\\ &B\\left(\\frac{4}{t^2}, \\frac{-8}{t}\\right)=(16,16) \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { Now, equation of normal at } B(16,16)\\\\ &\\begin{aligned} & y=-t_1 x+2 a t_1+a t_1^3 \\\\ \\Rightarrow \\quad & y=-2 x+16+32 \\\\ \\Rightarrow \\quad & 2 x+y-48=0 \\end{aligned}\\left[\\because t_1=2, a=4\\right] \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52619,7 +52619,7 @@
         "$5: 6$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text {  Given, } a, b \\text { and } c \\text { are in AP. }\\\\ &\\begin{aligned} & \\text { Also, } A=2 C \\Rightarrow 2 C+B+C=\\pi \\\\ & \\Rightarrow B=\\pi-3 C \\Rightarrow 2 b=a+c \\\\ & 2 \\sin B=\\sin A+\\sin C \\text { [from sine rule] } \\\\ & \\Rightarrow 2 \\sin B=\\sin 2 C+\\sin C \\\\ & \\Rightarrow 2 \\sin (\\pi-3 C)=2 \\sin C \\cos C+\\sin C \\\\ & \\Rightarrow 2\\left(3 \\sin C-4 \\sin ^3 C\\right)=\\sin C(2 \\cos C+1) \\\\ & \\Rightarrow \\quad 6-8 \\sin ^2 C=2 \\cos C+1 \\\\ & \\Rightarrow 6-8\\left(1-\\cos ^2 C\\right)=+2 \\cos C+1 \\\\ & \\Rightarrow 8 \\cos ^2 C-2 \\cos C-3=0 \\\\ & \\Rightarrow \\cos C=\\frac{3}{4}, \\frac{-1}{2} \\end{aligned} \\end{aligned} $$\n\n$$ \\text { Now, } \\begin{aligned} \\frac{b}{c} & =\\frac{\\sin B}{\\sin C}=\\frac{\\sin 3 C}{\\sin C}=3-4 \\sin ^2 C \\\\ & =4 \\cos ^2 C-1 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mmgd0m8o/1377fede-248e-4ce0-9460-3e85f243cf80/9c2f4180-1a29-11f1-ad7a-eddd838ae22b/file-jaoe38c1mmgd0m8p.png?format=png)\n\n$$ \\begin{aligned} &\\text { At }-\\frac{1}{2}, b: c=0\\\\ &\\text { Now, at } \\frac{3}{4}, b: c=5: 4 \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text {  Given, } a, b \\text { and } c \\text { are in AP. }\\\\ &\\begin{aligned} & \\text { Also, } A=2 C \\Rightarrow 2 C+B+C=\\pi \\\\ & \\Rightarrow B=\\pi-3 C \\Rightarrow 2 b=a+c \\\\ & 2 \\sin B=\\sin A+\\sin C \\text { [from sine rule] } \\\\ & \\Rightarrow 2 \\sin B=\\sin 2 C+\\sin C \\\\ & \\Rightarrow 2 \\sin (\\pi-3 C)=2 \\sin C \\cos C+\\sin C \\\\ & \\Rightarrow 2\\left(3 \\sin C-4 \\sin ^3 C\\right)=\\sin C(2 \\cos C+1) \\\\ & \\Rightarrow \\quad 6-8 \\sin ^2 C=2 \\cos C+1 \\\\ & \\Rightarrow 6-8\\left(1-\\cos ^2 C\\right)=+2 \\cos C+1 \\\\ & \\Rightarrow 8 \\cos ^2 C-2 \\cos C-3=0 \\\\ & \\Rightarrow \\cos C=\\frac{3}{4}, \\frac{-1}{2} \\end{aligned} \\end{aligned} $$\n\n$$ \\text { Now, } \\begin{aligned} \\frac{b}{c} & =\\frac{\\sin B}{\\sin C}=\\frac{\\sin 3 C}{\\sin C}=3-4 \\sin ^2 C \\\\ & =4 \\cos ^2 C-1 \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_d7ed9baf2d10543ea571572b.png)\n\n$$ \\begin{aligned} &\\text { At }-\\frac{1}{2}, b: c=0\\\\ &\\text { Now, at } \\frac{3}{4}, b: c=5: 4 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54253,8 +54253,8 @@
       "options": [
         "![fig](/question-assets/tg-eapcet-pyq/img_5e0b3cff00341ff800cb266e.png)",
         "![fig](/question-assets/tg-eapcet-pyq/img_9306d34d01a05099d9cd4310.png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5e9r/8560f440-a4e6-49dd-8ed8-4e7a2fab54f2/3eda50f0-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5e9s.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5eyr/fa4b020d-7743-4fbe-8c1d-6d7054ac4e84/3f63a530-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5eys.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_4829507c993c61dc1b14b157.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_ec1674345d506c985f77fe3e.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_118a8ea1117f252ea9c6b1f4.png)\n\n$$ \\text { Thus, } B \\text { in the given reaction is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1d1feaa24583e0c0b721f9e4.png)",
