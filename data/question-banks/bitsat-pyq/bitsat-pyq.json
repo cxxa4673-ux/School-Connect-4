@@ -51573,7 +51573,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "Two different positions of the same dice are shown below. Select the number that will be at the top if ' 6 ' is at the bottom.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5u3sbr/297745fb-4fce-43f8-b327-bb9cf79a3671/67e49a80-256e-11ef-9730-c1ad2a8350f2/file-jaoe38c1lx5u3sbs.png)",
+      "questionText": "Two different positions of the same dice are shown below. Select the number that will be at the top if ' 6 ' is at the bottom.\n\n![fig](/question-assets/bitsat-pyq/img_32090f4d27bf32eee1b0f5aa.png)",
       "questionType": "single_correct",
       "options": [
         "4",
@@ -51609,7 +51609,7 @@
         "C"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Accounting to the given information, the arrangement is as follow,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx694d80/5d3e8bc8-4535-4b10-bae0-83eb3eab467b/20f89f00-25a9-11ef-85e5-19d1259a0dd9/file-jaoe38c1lx694d81.png)\n\nSo, it is clear 'B' is sitting between A and F.",
+      "explanation": "Accounting to the given information, the arrangement is as follow,\n\n![fig](/question-assets/bitsat-pyq/img_68d02a11e569021fcb545e2b.png)\n\nSo, it is clear 'B' is sitting between A and F.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51631,9 +51631,9 @@
       "questionType": "single_correct",
       "options": [
         "![fig](/question-assets/bitsat-pyq/img_016bbab1211be4f962fad283.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s0mgx/e09a6f30-12a9-4aa1-92c1-5d43e4008b9c/3daec310-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s0mgy.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s113w/478ce3ef-eeb3-4ef7-bf62-de24c249950a/48fd81c0-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s113x.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s1cgl/72d0a4a5-9c92-4868-b8f7-1af58d6675c1/51c28850-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s1cgm.png)"
+        "![fig](/question-assets/bitsat-pyq/img_7d99bb15dcd8b6cc02fdca9f.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a36a7c71cc6905e526745f2a.png)",
+        "![fig](/question-assets/bitsat-pyq/img_0a88ee41c7187c4d9202e626.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Option figure (a) is not embedded in the given figure as its part.\n\n![fig](/question-assets/bitsat-pyq/img_016bbab1211be4f962fad283.png)",
@@ -51654,7 +51654,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "How many triangles are there in the following figure?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx63frgd/42d906b8-b322-4f53-9495-7d1490ef83a7/e7171fc0-2592-11ef-a45e-41439523b402/file-jaoe38c1lx63frge.png)",
+      "questionText": "How many triangles are there in the following figure?\n\n![fig](/question-assets/bitsat-pyq/img_472461ae7317578471bb584d.png)",
       "questionType": "single_correct",
       "options": [
         "24",
@@ -51663,7 +51663,7 @@
         "22"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx63j3ir/e4289b54-7aea-4577-83a5-bab2f3284850/43d6de30-2593-11ef-a45e-41439523b402/file-jaoe38c1lx63j3is.png)\n\nThere are 26 triangles in the given figure, they are $$\\triangle \\mathrm{ABK}, \\triangle \\mathrm{BKC}, \\triangle \\mathrm{ABC}, \\triangle \\mathrm{DCL}, \\triangle \\mathrm{DEL}, \\triangle \\mathrm{CDE}, \\triangle \\mathrm{AJK}, \\triangle \\mathrm{KJC}, \\triangle \\mathrm{AJC}, \\triangle \\mathrm{CJL}, \\triangle \\mathrm{LJE}, \\triangle \\mathrm{CJE}, \\triangle \\mathrm{ACE}, \\triangle \\mathrm{HGI}, \\triangle \\mathrm{GIF}, \\triangle \\mathrm{HGF}, \\triangle \\mathrm{AGJ}, \\triangle \\mathrm{EGJ}, \\triangle \\mathrm{AGE}, \\triangle \\mathrm{AGC}, \\triangle \\mathrm{ECG}, \\triangle \\mathrm{JCD}, \\triangle \\mathrm{JED}, \\triangle \\mathrm{ABJ}, \\triangle \\mathrm{BJC}$$ and $$\\triangle \\mathrm{BJD}$$.",
+      "explanation": "Given,\n\n![fig](/question-assets/bitsat-pyq/img_98f42c1bfc0310175f217cf7.png)\n\nThere are 26 triangles in the given figure, they are $$\\triangle \\mathrm{ABK}, \\triangle \\mathrm{BKC}, \\triangle \\mathrm{ABC}, \\triangle \\mathrm{DCL}, \\triangle \\mathrm{DEL}, \\triangle \\mathrm{CDE}, \\triangle \\mathrm{AJK}, \\triangle \\mathrm{KJC}, \\triangle \\mathrm{AJC}, \\triangle \\mathrm{CJL}, \\triangle \\mathrm{LJE}, \\triangle \\mathrm{CJE}, \\triangle \\mathrm{ACE}, \\triangle \\mathrm{HGI}, \\triangle \\mathrm{GIF}, \\triangle \\mathrm{HGF}, \\triangle \\mathrm{AGJ}, \\triangle \\mathrm{EGJ}, \\triangle \\mathrm{AGE}, \\triangle \\mathrm{AGC}, \\triangle \\mathrm{ECG}, \\triangle \\mathrm{JCD}, \\triangle \\mathrm{JED}, \\triangle \\mathrm{ABJ}, \\triangle \\mathrm{BJC}$$ and $$\\triangle \\mathrm{BJD}$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51789,16 +51789,16 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "Select the correct mirror image of the given combination when the mirror is placed at $$\\mathrm{MN}$$ as shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx69nz85/713a3484-4f4c-4ac9-b367-45587d2d5f99/4257a450-25ab-11ef-85e5-19d1259a0dd9/file-jaoe38c1lx69nz86.png)",
+      "questionText": "Select the correct mirror image of the given combination when the mirror is placed at $$\\mathrm{MN}$$ as shown below.\n\n![fig](/question-assets/bitsat-pyq/img_ea351a4d893a0ca57ef47190.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxay1qxb/40db203c-99cb-4fe5-855f-41bf5d3010ca/bef491f0-283d-11ef-9729-17079fe9455f/file-jaoe38c1lxay1qxc.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxaxxieh/a09866fe-9b7b-4059-b90e-56afd94ff0e8/49228590-283d-11ef-9729-17079fe9455f/file-jaoe38c1lxaxxiei.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxay4b2c/c13c8026-7483-4330-b018-1b6917a43547/0621b350-283e-11ef-9729-17079fe9455f/file-jaoe38c1lxay4b2e.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxaxzdwa/a48681ef-7724-40b8-b61b-4d39c81c7228/7d45d7a0-283d-11ef-9729-17079fe9455f/file-jaoe38c1lxaxzdwb.png)"
+        "![fig](/question-assets/bitsat-pyq/img_25a882ac253a8cf7c6cacb12.png)",
+        "![fig](/question-assets/bitsat-pyq/img_84f0d664e1edc23c84fc688f.png)",
+        "![fig](/question-assets/bitsat-pyq/img_078abefb7bcf5f9d8f85813f.png)",
+        "![fig](/question-assets/bitsat-pyq/img_7f5858b74ec8feb1071508ca.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The correct mirror image of the given combination is,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lxaxuivf/761f76dc-9d4b-446a-89a2-c28960458db3/f6136630-283c-11ef-9729-17079fe9455f/file-jaoe38c1lxaxuivn.png)",
+      "explanation": "The correct mirror image of the given combination is,\n\n![fig](/question-assets/bitsat-pyq/img_19dc296cf6222557c7a789fb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51816,16 +51816,16 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "A paper is folded and cut as shown below. How will it appear when unfolded?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx6538l6/41c8c302-cb9d-4c38-92ab-72650b392e7f/5d10f0b0-2599-11ef-a517-254d30bbc697/file-jaoe38c1lx6538l7.png)",
+      "questionText": "A paper is folded and cut as shown below. How will it appear when unfolded?\n\n![fig](/question-assets/bitsat-pyq/img_b2c19d843cb8935198ff553b.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx65e4y6/4029335c-c973-42e4-b870-e9d2d4e1b873/8c27bae0-259a-11ef-a517-254d30bbc697/file-jaoe38c1lx65e4y7.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx65emek/d462ce4c-5114-4fce-b06a-e3b58fdc7193/99a392c0-259a-11ef-a517-254d30bbc697/file-jaoe38c1lx65emel.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx65f1cw/0bdc6a61-0358-48fe-86c2-70ad9f3377b9/a530ba00-259a-11ef-a517-254d30bbc697/file-jaoe38c1lx65f1cx.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx65fi3v/d1271214-6c2a-4225-a532-81e37e48a60f/b220f3b0-259a-11ef-a517-254d30bbc697/file-jaoe38c1lx65fi3w.png)"
+        "![fig](/question-assets/bitsat-pyq/img_bcecf632c5bb98ce58610777.png)",
+        "![fig](/question-assets/bitsat-pyq/img_5d5e92b08def0ba7b68c0dbc.png)",
+        "![fig](/question-assets/bitsat-pyq/img_2c71fbb0306fb1a5c353db7c.png)",
+        "![fig](/question-assets/bitsat-pyq/img_161a18c349fafb392d334f0f.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "It will appear when unfolded like as,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx65gtoz/d8856c58-3b24-4090-ad1c-845f806b5db4/d6e35a30-259a-11ef-a517-254d30bbc697/file-jaoe38c1lx65gtp0.png)",
+      "explanation": "It will appear when unfolded like as,\n\n![fig](/question-assets/bitsat-pyq/img_2656a1e9b84276fcc32d20fc.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51852,7 +51852,7 @@
         "1532063618"
       ],
       "correctOptionIndex": 1,
-      "explanation": "As,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx69cn9i/029a03b6-7238-448d-9c1e-348a01443b14/07338660-25aa-11ef-85e5-19d1259a0dd9/file-jaoe38c1lx69cn9j.png)",
+      "explanation": "As,\n\n![fig](/question-assets/bitsat-pyq/img_bec45e40eccaed603a2486d7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51933,7 +51933,7 @@
         "GDXWJ"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The pattern of the series is as follow,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5sxa5p/ee1b4768-722f-4e0f-9127-0e91a23c9ea6/c9df8ec0-2569-11ef-80d9-5f979a9dfdfa/file-jaoe38c1lx5sxa7p.png)\n\nSo, 'GDWWI' will replace the question mark.",
+      "explanation": "The pattern of the series is as follow,\n\n![fig](/question-assets/bitsat-pyq/img_d02e32680a3d65321bfbd10f.png)\n\nSo, 'GDWWI' will replace the question mark.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52014,7 +52014,7 @@
         "$$\\frac{79}{16}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The described region is :\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx6xoc70/81c1eb41-4fcb-440e-a333-60ea03cc3fb5/2775afc0-2609-11ef-9c52-211d8527fd7d/file-jaoe38c1lx6xoc71.png)\n\nIt is clear that\n\n$$\\begin{aligned}\n& A=\\left(\\frac{1}{2}, 0\\right), B=(2,0), C=(2,3), D=(1,2) \\\\\n& E=\\left(\\frac{1}{2}, \\frac{3}{2}\\right) \\text { and } F=\\left(\\frac{1}{2}, \\frac{5}{4}\\right)\n\\end{aligned}$$\n\n$$\\therefore$$ Required area $$=$$ Area of region A B C D E A $$-$$ Area of region EDFE\n\n$$\\begin{aligned}\n& =\\frac{1}{2}\\left(\\frac{3}{2}+3\\right)\\left(2-\\frac{1}{2}\\right)-\\int_\\limits{1 / 2}^1\\left[(x+1)-\\left(x^2+1\\right)\\right] d x \\\\\n& =\\frac{1}{2} \\times \\frac{9}{2} \\times \\frac{3}{2}-\\int_\\limits{1 / 2}^1\\left(x-x^2\\right) d x \\\\\n& =\\frac{27}{8}-\\left[\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_{1 / 2}^1 \\\\\n& =\\frac{27}{8}-\\left[\\left(\\frac{1}{2}-\\frac{1}{3}\\right)-\\left(\\frac{1}{8}-\\frac{1}{24}\\right)\\right] \\\\\n& =\\frac{27}{8}-\\left(\\frac{1}{6}-\\frac{1}{12}\\right) \\\\\n& =\\frac{27}{8}-\\frac{1}{12}=\\frac{79}{24}\n\\end{aligned}$$",
+      "explanation": "The described region is :\n\n![fig](/question-assets/bitsat-pyq/img_011d564c3499e21926ace267.png)\n\nIt is clear that\n\n$$\\begin{aligned}\n& A=\\left(\\frac{1}{2}, 0\\right), B=(2,0), C=(2,3), D=(1,2) \\\\\n& E=\\left(\\frac{1}{2}, \\frac{3}{2}\\right) \\text { and } F=\\left(\\frac{1}{2}, \\frac{5}{4}\\right)\n\\end{aligned}$$\n\n$$\\therefore$$ Required area $$=$$ Area of region A B C D E A $$-$$ Area of region EDFE\n\n$$\\begin{aligned}\n& =\\frac{1}{2}\\left(\\frac{3}{2}+3\\right)\\left(2-\\frac{1}{2}\\right)-\\int_\\limits{1 / 2}^1\\left[(x+1)-\\left(x^2+1\\right)\\right] d x \\\\\n& =\\frac{1}{2} \\times \\frac{9}{2} \\times \\frac{3}{2}-\\int_\\limits{1 / 2}^1\\left(x-x^2\\right) d x \\\\\n& =\\frac{27}{8}-\\left[\\frac{x^2}{2}-\\frac{x^3}{3}\\right]_{1 / 2}^1 \\\\\n& =\\frac{27}{8}-\\left[\\left(\\frac{1}{2}-\\frac{1}{3}\\right)-\\left(\\frac{1}{8}-\\frac{1}{24}\\right)\\right] \\\\\n& =\\frac{27}{8}-\\left(\\frac{1}{6}-\\frac{1}{12}\\right) \\\\\n& =\\frac{27}{8}-\\frac{1}{12}=\\frac{79}{24}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52041,7 +52041,7 @@
         "$$(2+\\sqrt{3})+\\frac{1}{2}\\left(e+e^{-1}\\right)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, $$f(x)=e^x-e^{-|x-1|}$$\n\n$$\\therefore \\quad f(x)=\\left\\{\\begin{array}{cl}0 & \\text { if } x < 1 \\\\ e^{x-1}-e^{1-x} & , \\text { if } x \\geq 1\\end{array}\\right\\}$$\n\nThe graph of $$f$$ and $$g$$ can be plotted in the first quadrant as given below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx7xgcjz/e34ad220-9b1d-45d1-9686-1fca8548e655/11ea11f0-2695-11ef-aff1-0fc34fd91623/file-jaoe38c1lx7xgck0.png)\n\nThe point of intersection, $$A$$ is given by $$f(x)=g(x)$$\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad e^{x-1}-e^{1-x}=\\frac{1}{2}\\left(e^{x-1}+e^{1-x}\\right) \\\\\n& \\Rightarrow \\quad e^{x-1}=3 e^{1-x} \\\\\n& \\Rightarrow \\quad\\left(e^{x-1}\\right)^2=3 \\Rightarrow e^{2 x-2}=3 \\\\\n& \\Rightarrow \\quad 2 x-2=\\ln 3 \\\\\n& \\Rightarrow \\quad x=1+\\frac{1}{2} \\ln 3 \\\\\n& \\therefore \\text { Required area }=\\int_\\limits0^1\\left(\\frac{1}{2} e^{x-1}+e^{1-x}\\right) d x +\\int_\\limits1^{1+\\frac{1}{2} \\ln 3}\\left[\\left(\\frac{1}{2} e^{x-1}+e^{1-x}\\right)-\\left(e^{x-1}-e^{1-x}\\right)\\right] d x\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& =\\frac{1}{2}\\left[e^{x-1}-e^{1-x}\\right]_0^1-\\left[\\frac{1}{2} e^{x-1}+\\frac{3}{2} e^{1-x}\\right]_1^{1+\\frac{1}{2} \\ln 3} \\\\\n& =\\frac{1}{2}\\left(0-\\frac{1}{e}+e\\right)-\\frac{1}{2}\\left[e^{\\ln \\sqrt{3}}+3 e^{-\\ln \\sqrt{3}}-4\\right] \\\\\n& =\\frac{1}{2}\\left(e-\\frac{1}{e}\\right)-\\frac{1}{2}\\left(\\sqrt{3}+\\frac{3}{\\sqrt{3}}-4\\right) \\\\\n& =-\\frac{1}{2}(2 \\sqrt{3}-4)+\\frac{1}{2}\\left(e-\\frac{1}{e}\\right) \\\\\n& =(2-\\sqrt{3})+\\frac{1}{2}\\left(e-\\frac{1}{e}\\right)\n\\end{aligned}$$",
+      "explanation": "Given, $$f(x)=e^x-e^{-|x-1|}$$\n\n$$\\therefore \\quad f(x)=\\left\\{\\begin{array}{cl}0 & \\text { if } x < 1 \\\\ e^{x-1}-e^{1-x} & , \\text { if } x \\geq 1\\end{array}\\right\\}$$\n\nThe graph of $$f$$ and $$g$$ can be plotted in the first quadrant as given below.\n\n![fig](/question-assets/bitsat-pyq/img_b580499dd6f62de336a5e125.png)\n\nThe point of intersection, $$A$$ is given by $$f(x)=g(x)$$\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad e^{x-1}-e^{1-x}=\\frac{1}{2}\\left(e^{x-1}+e^{1-x}\\right) \\\\\n& \\Rightarrow \\quad e^{x-1}=3 e^{1-x} \\\\\n& \\Rightarrow \\quad\\left(e^{x-1}\\right)^2=3 \\Rightarrow e^{2 x-2}=3 \\\\\n& \\Rightarrow \\quad 2 x-2=\\ln 3 \\\\\n& \\Rightarrow \\quad x=1+\\frac{1}{2} \\ln 3 \\\\\n& \\therefore \\text { Required area }=\\int_\\limits0^1\\left(\\frac{1}{2} e^{x-1}+e^{1-x}\\right) d x +\\int_\\limits1^{1+\\frac{1}{2} \\ln 3}\\left[\\left(\\frac{1}{2} e^{x-1}+e^{1-x}\\right)-\\left(e^{x-1}-e^{1-x}\\right)\\right] d x\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& =\\frac{1}{2}\\left[e^{x-1}-e^{1-x}\\right]_0^1-\\left[\\frac{1}{2} e^{x-1}+\\frac{3}{2} e^{1-x}\\right]_1^{1+\\frac{1}{2} \\ln 3} \\\\\n& =\\frac{1}{2}\\left(0-\\frac{1}{e}+e\\right)-\\frac{1}{2}\\left[e^{\\ln \\sqrt{3}}+3 e^{-\\ln \\sqrt{3}}-4\\right] \\\\\n& =\\frac{1}{2}\\left(e-\\frac{1}{e}\\right)-\\frac{1}{2}\\left(\\sqrt{3}+\\frac{3}{\\sqrt{3}}-4\\right) \\\\\n& =-\\frac{1}{2}(2 \\sqrt{3}-4)+\\frac{1}{2}\\left(e-\\frac{1}{e}\\right) \\\\\n& =(2-\\sqrt{3})+\\frac{1}{2}\\left(e-\\frac{1}{e}\\right)\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52176,7 +52176,7 @@
         "$$x^2+y^2-16 x^2 y^2=0$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The equation of tangent to the given circle at $$(\\cos \\theta, \\sin \\theta)$$ be, $$x \\cos \\theta+y \\sin \\theta=1$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx7rfv1p/27831850-965f-458b-8b1f-613d77b4faf0/8d9d79d0-267d-11ef-851c-8196a8263cd4/file-jaoe38c1lx7rfv1q.png)\n\nIt meets the $$X$$-axis at $$(\\sec \\theta, 0)$$ and $$Y$$-axis at $$(0, \\operatorname{cosec} \\theta)$$ Let $$R(h, k)$$ be the mid-point of $$P Q$$.\n\n$$\\begin{gathered}\n\\therefore \\quad \\frac{\\sec \\theta+0}{2}=h \\text { and } \\frac{0+\\operatorname{cosec} \\theta}{2}=k \\\\\n\\Rightarrow \\quad \\frac{1}{2 h}=\\cos \\theta \\quad \\text{... (i)}\n\\end{gathered}$$\n\nand\n$$\\frac{1}{2 k}=\\sin \\theta \\quad \\text{.... (ii)}$$\n\nOn squaring and adding Eqs. (i) and (ii), we get\n\n$$\n\\frac{1}{4 h^2}+\\frac{1}{4 k^2}=\\cos ^2 \\theta+\\sin ^2 \\theta\n$$\n\n$$\n\\begin{aligned}\n& \\Rightarrow \\quad \\frac{1}{4}\\left(\\frac{k^2+h^2}{h^2 k^2}\\right)=1 \\\\\n& \\Rightarrow \\quad h^2+k^2=4 h^2 k^2 \\\\\n& \\Rightarrow \\quad h^2+k^2-4 h^2 k^2=0 \\\\\n\\end{aligned}\n$$\n\n$$\n\\text { Hence, the required locus be } x^2+y^2-4 x^2 y^2=0\n$$",
+      "explanation": "The equation of tangent to the given circle at $$(\\cos \\theta, \\sin \\theta)$$ be, $$x \\cos \\theta+y \\sin \\theta=1$$\n\n![fig](/question-assets/bitsat-pyq/img_7d48e7a13565813367f043c7.png)\n\nIt meets the $$X$$-axis at $$(\\sec \\theta, 0)$$ and $$Y$$-axis at $$(0, \\operatorname{cosec} \\theta)$$ Let $$R(h, k)$$ be the mid-point of $$P Q$$.\n\n$$\\begin{gathered}\n\\therefore \\quad \\frac{\\sec \\theta+0}{2}=h \\text { and } \\frac{0+\\operatorname{cosec} \\theta}{2}=k \\\\\n\\Rightarrow \\quad \\frac{1}{2 h}=\\cos \\theta \\quad \\text{... (i)}\n\\end{gathered}$$\n\nand\n$$\\frac{1}{2 k}=\\sin \\theta \\quad \\text{.... (ii)}$$\n\nOn squaring and adding Eqs. (i) and (ii), we get\n\n$$\n\\frac{1}{4 h^2}+\\frac{1}{4 k^2}=\\cos ^2 \\theta+\\sin ^2 \\theta\n$$\n\n$$\n\\begin{aligned}\n& \\Rightarrow \\quad \\frac{1}{4}\\left(\\frac{k^2+h^2}{h^2 k^2}\\right)=1 \\\\\n& \\Rightarrow \\quad h^2+k^2=4 h^2 k^2 \\\\\n& \\Rightarrow \\quad h^2+k^2-4 h^2 k^2=0 \\\\\n\\end{aligned}\n$$\n\n$$\n\\text { Hence, the required locus be } x^2+y^2-4 x^2 y^2=0\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52608,7 +52608,7 @@
         "140"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given word is LETTER, having vowels E, E and consonants L, T, T, R. Now, the number of ways to arrange the consonants are $$\\frac{4!}{2!}=12$$\n\nNow, we have five place to put vowel E, E.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx7p739p/3b343652-6f3c-47b5-8c8c-83d50e5c1996/c76d0fd0-2674-11ef-94e0-354a531df848/file-jaoe38c1lx7p739q.png)\n\nSo, number of ways to arrange vowels is $${ }^5 C_2=10$$\n\nSo, number of required words $$=12 \\times 10=120$$",
+      "explanation": "Given word is LETTER, having vowels E, E and consonants L, T, T, R. Now, the number of ways to arrange the consonants are $$\\frac{4!}{2!}=12$$\n\nNow, we have five place to put vowel E, E.\n\n![fig](/question-assets/bitsat-pyq/img_9acf54355538e20c0ddbeafe.png)\n\nSo, number of ways to arrange vowels is $${ }^5 C_2=10$$\n\nSo, number of required words $$=12 \\times 10=120$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52932,7 +52932,7 @@
         "60 m"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx6zyefa/6168d74d-da21-406f-b8cd-120e0ee94047/11883260-2612-11ef-a308-d1ae8f79b95c/file-jaoe38c1lx6zyefb.png)\n\nHere, from the figure, we see that $$\\theta_2=\\tan ^{-1} \\frac{3}{5}$$\n\n$$\\Rightarrow \\quad \\tan \\theta_2=\\frac{3}{5} \\quad \\text{.... (i)}$$\n\n$$\\text { In } \\triangle A O C, \\tan \\theta_1=\\frac{A C}{A O} \\Rightarrow \\tan \\theta_1=\\frac{\\frac{1}{4} h}{40}=\\frac{h}{160} \\quad \\text{.... (ii)}$$\n\nAnd in $$\\triangle A O B, \\tan \\left(\\theta_1+\\theta_2\\right)=\\frac{A B}{A O}=\\frac{h}{40}$$\n\n$$\\begin{array}{lc}\n\\Rightarrow & \\frac{\\tan \\theta_1+\\tan \\theta_2}{1-\\tan \\theta_1 \\tan \\theta_2}=\\frac{h}{40} \\\\\n\\Rightarrow & \\frac{\\frac{h}{160}+\\frac{3}{5}}{1-\\frac{h}{160} \\times \\frac{3}{5}}=\\frac{h}{40} \\\\\n\\Rightarrow & h^2-200 h+6400=0 \\\\\n\\Rightarrow & (h-160)(h-40)=0 \\\\\n\\Rightarrow & h=160 \\text { or } h=40\n\\end{array}$$\n\nHence, height of the vertical pole is $$40 \\mathrm{~m}$$.",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_1456b35c56a8f9d125fc602c.png)\n\nHere, from the figure, we see that $$\\theta_2=\\tan ^{-1} \\frac{3}{5}$$\n\n$$\\Rightarrow \\quad \\tan \\theta_2=\\frac{3}{5} \\quad \\text{.... (i)}$$\n\n$$\\text { In } \\triangle A O C, \\tan \\theta_1=\\frac{A C}{A O} \\Rightarrow \\tan \\theta_1=\\frac{\\frac{1}{4} h}{40}=\\frac{h}{160} \\quad \\text{.... (ii)}$$\n\nAnd in $$\\triangle A O B, \\tan \\left(\\theta_1+\\theta_2\\right)=\\frac{A B}{A O}=\\frac{h}{40}$$\n\n$$\\begin{array}{lc}\n\\Rightarrow & \\frac{\\tan \\theta_1+\\tan \\theta_2}{1-\\tan \\theta_1 \\tan \\theta_2}=\\frac{h}{40} \\\\\n\\Rightarrow & \\frac{\\frac{h}{160}+\\frac{3}{5}}{1-\\frac{h}{160} \\times \\frac{3}{5}}=\\frac{h}{40} \\\\\n\\Rightarrow & h^2-200 h+6400=0 \\\\\n\\Rightarrow & (h-160)(h-40)=0 \\\\\n\\Rightarrow & h=160 \\text { or } h=40\n\\end{array}$$\n\nHence, height of the vertical pole is $$40 \\mathrm{~m}$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52959,7 +52959,7 @@
         "$$20 \\sqrt{2}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let $$A E$$ be the tower $$T_2$$ of height $$80 \\mathrm{~m}$$ and $$B C$$ be the tower $$T_1$$ of height $$60 \\mathrm{~m}$$. Let $$A B=C D=h \\mathrm{~m}$$\n\nIn $$\\triangle E D C$$,\n\n$$\\begin{aligned}\n& \\frac{E D}{C D}=\\tan x \\Rightarrow \\frac{20}{h}=\\tan x \\\\\n& \\Rightarrow \\quad h=\\frac{20}{\\tan x} \\quad \\text{.... (i)}\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx7wovgg/0d31e971-0959-430d-a1b3-8549bbd030b2/15dc3b10-2692-11ef-aff1-0fc34fd91623/file-jaoe38c1lx7wovgh.png)\n\n$$\\begin{array}{ll}\n\\text { In } \\triangle A B C, \\frac{B C}{A B}=\\tan 2 x \\\\\n\\Rightarrow \\frac{60}{h}=\\tan 2 x \\\\\n\\Rightarrow \\frac{60}{h}=\\frac{2 \\tan x}{1-\\tan ^2 x} \\\\\n\\Rightarrow \\frac{30}{h}=\\frac{\\tan x}{1-\\tan ^2 x} \\\\\n\\Rightarrow h=\\frac{30\\left(1-\\tan ^2 x\\right)}{\\tan x} \\quad \\text{... (ii)}\n\\end{array}$$\n\nFrom Eqs. (i) and (ii), we get\n\n$$\\begin{aligned}\n& \\frac{30\\left(1-\\tan ^2 x\\right)}{\\tan x}=\\frac{20}{\\tan x} \\\\\n& \\Rightarrow \\quad 3-3 \\tan ^2 x=2 \\\\\n& \\Rightarrow \\quad \\tan ^2 x=\\frac{1}{3} \\Rightarrow \\tan x= \\pm \\frac{1}{\\sqrt{3}} \\\\\n& \\Rightarrow \\quad x=\\frac{\\pi}{6} \\text { or } \\frac{5 \\pi}{6} \\\\\n\\end{aligned}$$\n\nSo, on putting the value of $$x$$ in Eq. (i), we get\n\n$$h=\\frac{20}{\\tan \\left(\\frac{\\pi}{6}\\right)} \\text { or } h=20 \\sqrt{3} \\mathrm{~m}$$",
+      "explanation": "Let $$A E$$ be the tower $$T_2$$ of height $$80 \\mathrm{~m}$$ and $$B C$$ be the tower $$T_1$$ of height $$60 \\mathrm{~m}$$. Let $$A B=C D=h \\mathrm{~m}$$\n\nIn $$\\triangle E D C$$,\n\n$$\\begin{aligned}\n& \\frac{E D}{C D}=\\tan x \\Rightarrow \\frac{20}{h}=\\tan x \\\\\n& \\Rightarrow \\quad h=\\frac{20}{\\tan x} \\quad \\text{.... (i)}\n\\end{aligned}$$\n\n![fig](/question-assets/bitsat-pyq/img_f3c0466ee7016cebbf22d106.png)\n\n$$\\begin{array}{ll}\n\\text { In } \\triangle A B C, \\frac{B C}{A B}=\\tan 2 x \\\\\n\\Rightarrow \\frac{60}{h}=\\tan 2 x \\\\\n\\Rightarrow \\frac{60}{h}=\\frac{2 \\tan x}{1-\\tan ^2 x} \\\\\n\\Rightarrow \\frac{30}{h}=\\frac{\\tan x}{1-\\tan ^2 x} \\\\\n\\Rightarrow h=\\frac{30\\left(1-\\tan ^2 x\\right)}{\\tan x} \\quad \\text{... (ii)}\n\\end{array}$$\n\nFrom Eqs. (i) and (ii), we get\n\n$$\\begin{aligned}\n& \\frac{30\\left(1-\\tan ^2 x\\right)}{\\tan x}=\\frac{20}{\\tan x} \\\\\n& \\Rightarrow \\quad 3-3 \\tan ^2 x=2 \\\\\n& \\Rightarrow \\quad \\tan ^2 x=\\frac{1}{3} \\Rightarrow \\tan x= \\pm \\frac{1}{\\sqrt{3}} \\\\\n& \\Rightarrow \\quad x=\\frac{\\pi}{6} \\text { or } \\frac{5 \\pi}{6} \\\\\n\\end{aligned}$$\n\nSo, on putting the value of $$x$$ in Eq. (i), we get\n\n$$h=\\frac{20}{\\tan \\left(\\frac{\\pi}{6}\\right)} \\text { or } h=20 \\sqrt{3} \\mathrm{~m}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56639,7 +56639,7 @@
         "$ \\mathrm{H}_{2} \\mathrm{Se} $"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$ I_{3}^{-} $is linear with central iodine atom undergoing $ s p^{3} d $-hybridisation and three lone pairs occupying equatorial position.\n\nThus, this structure include $ d $-orbital contribution to the hybridisation scheme.\n\nThe structure is,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ojju/16387a4b-d818-492e-ab3d-8acd6c41136f/33f6d5a0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ojjv.png)\n\n$ \\mathrm{PCl}_{3} $ structure is $ s p^{3} $-hybridised with one lone pair. $ \\mathrm{NO}_{3}^{-} $is $ s p^{2} $-hybridised and $ \\mathrm{H}_{2} \\mathrm{Se} $ is $ s p^{3} $ - hybridised with two lone pairs of Se atom.",
+      "explanation": "$ I_{3}^{-} $is linear with central iodine atom undergoing $ s p^{3} d $-hybridisation and three lone pairs occupying equatorial position.\n\nThus, this structure include $ d $-orbital contribution to the hybridisation scheme.\n\nThe structure is,\n\n![fig](/question-assets/bitsat-pyq/img_5019d22f626ef7bd4cdbe765.png)\n\n$ \\mathrm{PCl}_{3} $ structure is $ s p^{3} $-hybridised with one lone pair. $ \\mathrm{NO}_{3}^{-} $is $ s p^{2} $-hybridised and $ \\mathrm{H}_{2} \\mathrm{Se} $ is $ s p^{3} $ - hybridised with two lone pairs of Se atom.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56720,7 +56720,7 @@
         "$ d s p^{2} $ and square planar"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$ \\operatorname{In}\\left[\\mathrm{Ni}(\\mathrm{CN})_{4}\\right]^{2-}, \\mathrm{Ni}^{2+}=3 d^{8} 4 s^{0} $\n\nAs $ \\mathrm{CN}^{-} $is a strong ligand, pairing of electrons take place, Therefore,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7orfa/de43583f-727f-4a9b-9f97-50c2ef52e8d9/3a0bd760-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7orfb.png)\n\n$ d s p^{2} $ hybridisation gives square planar geometry.",
+      "explanation": "$ \\operatorname{In}\\left[\\mathrm{Ni}(\\mathrm{CN})_{4}\\right]^{2-}, \\mathrm{Ni}^{2+}=3 d^{8} 4 s^{0} $\n\nAs $ \\mathrm{CN}^{-} $is a strong ligand, pairing of electrons take place, Therefore,\n\n![fig](/question-assets/bitsat-pyq/img_6d4355671a23189ada9778d2.png)\n\n$ d s p^{2} $ hybridisation gives square planar geometry.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56873,16 +56873,16 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "The major product $ X $ in the following given reaction is\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7em7u/e1ca7f50-550a-4ec2-95f6-8172ddcc83d0/1feec5a0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7em7v.png)",
+      "questionText": "The major product $ X $ in the following given reaction is\n![fig](/question-assets/bitsat-pyq/img_043425c032a4ad443edca743.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7g6qh/04395136-f568-424f-a6a5-2d367db09cb8/4b976090-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7g6qi.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7gevy/1228aaa9-bb84-4d98-816d-afd30e5eeb7d/51e39ef0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7gevz.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7gmzg/d3a33158-4fec-44f1-9e2b-aa3ab49b5619/5824b9c0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7gmzh.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7gv2x/33e9a611-35e0-49cd-8098-1de0c412fe9c/5e65d490-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7gv2y.png)"
+        "![fig](/question-assets/bitsat-pyq/img_46765f6b31b2304ad45484f1.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a4e085ffd20e844c6e8e9ccb.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a05efe1d845237ffb53521dc.png)",
+        "![fig](/question-assets/bitsat-pyq/img_02b78839bc9a9ecf2a6a6ec1.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Since, benzyl halides are more reactive than aryl halides, therefore reaction occur at the benzyl chloride part.\n\nThe reaction is as follow,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7o3i0/b4cc6236-e3ee-4428-a647-122ebcfe8d4a/2790b380-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7o3i1.png)",
+      "explanation": "Since, benzyl halides are more reactive than aryl halides, therefore reaction occur at the benzyl chloride part.\n\nThe reaction is as follow,\n\n![fig](/question-assets/bitsat-pyq/img_333a22e45387800de9a7f8f4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56903,8 +56903,8 @@
       "questionText": "In $ S_{N} 2 $ substitution reaction of the type\n\n $ R-\\mathrm{Br}+\\mathrm{Cl}^{-} \\xrightarrow[\\mathrm{BMF}]{ } R-\\mathrm{Cl}+\\mathrm{Br}^{-} $\n\n Which one of the following has highest relative rate?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7h39f/1199912d-2753-4d79-921d-7e33784649b5/64b79130-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7h39g.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7haiv/9e31e0ad-e66a-4c52-82ce-75154e2f38af/6a53b970-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7haiw.png)",
+        "![fig](/question-assets/bitsat-pyq/img_dc2d9c48978956a7d8f6e0f7.png)",
+        "![fig](/question-assets/bitsat-pyq/img_235541dc601627ac11755feb.png)",
         "$ \\mathrm{CH}_{3} \\mathrm{CH}_{2} \\mathrm{Br} $",
         "$ \\mathrm{CH}_{3} \\mathrm{CH}_{2} \\mathrm{CH}_{2} \\mathrm{Br} $"
       ],
@@ -56957,13 +56957,13 @@
       "questionText": "The final product in following reaction $ Y $ is, $ \\mathrm{CH}_{3} \\mathrm{CH}=\\mathrm{CH}_{2} \\xrightarrow[\\text { (ii) } \\mathrm{NaBH}_{4}]{\\text { (i) }\\left(\\mathrm{CH}_{3} \\mathrm{COO}\\right)_{2} \\mathrm{Hg}, \\mathrm{CH}_{3} \\mathrm{OH}} Y $",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7apcy/136b5075-44dc-4dd1-b8fb-fc8c8be56320/b31f8c20-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7apcz.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7b077/1b550cce-a5d8-426d-ae45-09e059d2ad9b/bb7f4130-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7b078.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7cu9v/af1b8a62-d7fa-4694-b330-ddaf2e06bf92/ee89a930-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7cu9w.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7dw5k/8c0034f4-62b0-470a-8c6d-ccfd207c280d/0bcca880-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7dw5l.png)"
+        "![fig](/question-assets/bitsat-pyq/img_59b25cdb536cbcca6c118601.png)",
+        "![fig](/question-assets/bitsat-pyq/img_80d1d8a892680c566868c79a.png)",
+        "![fig](/question-assets/bitsat-pyq/img_320b21abab4f477fef3d228d.png)",
+        "![fig](/question-assets/bitsat-pyq/img_11e0e97ffcf956a75545c1f2.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction is as follows,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7nvto/1c846036-52f6-480e-94ce-09c663ef3c33/21a2c1c0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7nvtp.png)",
+      "explanation": "The complete reaction is as follows,\n\n![fig](/question-assets/bitsat-pyq/img_06dae86cf5d8d884d25a6751.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57611,7 +57611,7 @@
         "$ 21: 30: 3 $"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7pe3j/9fd44f5e-2532-4a09-9f6e-b0f34a216cb2/4b8fa2f0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7pe3k.png)",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_d27faef724df0ef4d6cd19f5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57638,7 +57638,7 @@
         "$ B $ is the maternal aunt of $ E $."
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to the question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7s6n7/6922e20c-158b-4aaf-8e8b-931707a59886/993b0f30-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7s6n8.png)\n\nClearly, ' $ A $ ' is the cousin of ' $ E $ ' is the correct statement.",
+      "explanation": "According to the question,\n\n![fig](/question-assets/bitsat-pyq/img_d2036da534c2d585deccc754.png)\n\nClearly, ' $ A $ ' is the cousin of ' $ E $ ' is the correct statement.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57683,16 +57683,16 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "Select the option that is embedded in the given figure as its part (rotation is not allowed).\n\n Question Figure\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ima8/9723800e-17ec-4d91-b62e-ca2891de29ac/8f387500-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ima9.png)",
+      "questionText": "Select the option that is embedded in the given figure as its part (rotation is not allowed).\n\n Question Figure\n\n![fig](/question-assets/bitsat-pyq/img_8825e07e9937c880b9f04a4a.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7itux/dfbef87d-7da3-40ac-a92f-97cf32c8e7bf/95126990-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ituy.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7j1kj/b5417374-dc36-4941-a1df-cacca98fb9d3/9b076030-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7j1kk.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7j978/d71d4939-9113-4e1b-b4c5-f25baf96dbcf/a0ec5140-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7j979.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7jgul/8b4cc966-78ea-4c38-b42e-8d25aa5de679/a6d512e0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7jgum.png)"
+        "![fig](/question-assets/bitsat-pyq/img_ae0e55f820637a3287669fad.png)",
+        "![fig](/question-assets/bitsat-pyq/img_f7cc42184f8f5cd9c42ff5ea.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a1c3f5094862e3cabce97977.png)",
+        "![fig](/question-assets/bitsat-pyq/img_73916f92a6de5efe914e61b1.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given question figure is completely embedded in the option figure (b).\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ptuz/dbc2b907-880b-4424-9bb5-315b522b1f77/57bcb3b0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ptv0.png)",
+      "explanation": "The given question figure is completely embedded in the option figure (b).\n\n![fig](/question-assets/bitsat-pyq/img_19447bd29b43787b08a6417b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57746,7 +57746,7 @@
         "53"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to the question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7suss/547d5e68-62fa-48fd-82a2-6daa69c13f45/abe3d2c0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7sust.png)\n\n$ \\Rightarrow $ Total women in the row $ =29+19=48 $\n\nAlternate Method\n\nTotal number of women\n\n$ = $ Position of Monika from the one end + Number of women on her right side\n\n$ =29+19=48 $",
+      "explanation": "According to the question,\n\n![fig](/question-assets/bitsat-pyq/img_55034a3bebeafc08c6244400.png)\n\n$ \\Rightarrow $ Total women in the row $ =29+19=48 $\n\nAlternate Method\n\nTotal number of women\n\n$ = $ Position of Monika from the one end + Number of women on her right side\n\n$ =29+19=48 $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57764,7 +57764,7 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "Three different positions of the same dice are shown below. Select the symbol that will be at the top if ' $ \\% $ ' is at the bottom.\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7jwtc/a27e303f-1c34-4e38-b981-8cd5dbd467c3/b32a1e00-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7jwtd.png)",
+      "questionText": "Three different positions of the same dice are shown below. Select the symbol that will be at the top if ' $ \\% $ ' is at the bottom.\n![fig](/question-assets/bitsat-pyq/img_79f61d35e18a6772b7309e0e.png)",
       "questionType": "single_correct",
       "options": [
         "#",
@@ -57773,7 +57773,7 @@
         "$ \\$ $"
       ],
       "correctOptionIndex": 3,
-      "explanation": "From Dice (1) and (2) ' $ \\% $ ' and '@' is common in both the dice, so '#' is opposite of 'cc'.\n\nNow, from Dice (2) and (3) common symbol are '@' and rotate it in clockwise direction from the common face.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7sm90/e857d7d2-a7b8-4b6c-aa74-88fd41eda958/a5492640-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7sm91.png)\n\nHence, ' $ \\$ $ ' is at the bottom when ' $ \\% $ ' at the top.",
+      "explanation": "From Dice (1) and (2) ' $ \\% $ ' and '@' is common in both the dice, so '#' is opposite of 'cc'.\n\nNow, from Dice (2) and (3) common symbol are '@' and rotate it in clockwise direction from the common face.\n\n![fig](/question-assets/bitsat-pyq/img_7cc524d5bae7872c0e95afe4.png)\n\nHence, ' $ \\$ $ ' is at the bottom when ' $ \\% $ ' at the top.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57800,7 +57800,7 @@
         "Pritam"
       ],
       "correctOptionIndex": 0,
-      "explanation": "According to the question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7tae1/55bf87e4-a0d7-4d5e-9ca6-debad5b876c9/b7eedc90-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7tae2.png)\n\nHence, 'Tinu' is sitting immediate right of 'Vineet'.",
+      "explanation": "According to the question,\n\n![fig](/question-assets/bitsat-pyq/img_b54e5754d55215287f563a98.png)\n\nHence, 'Tinu' is sitting immediate right of 'Vineet'.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57827,7 +57827,7 @@
         "Both I and II follow."
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to the statement,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7tqdj/20760399-3c42-4ab4-90ca-86a2423a66a5/c4482d70-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7tqdk.png)\n\nConclusions I. $ x \\quad $ II. $ \\checkmark $\n\nHence, the only Conclusion II follows.",
+      "explanation": "According to the statement,\n\n![fig](/question-assets/bitsat-pyq/img_d05ff699ce2d167310512828.png)\n\nConclusions I. $ x \\quad $ II. $ \\checkmark $\n\nHence, the only Conclusion II follows.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57899,16 +57899,16 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "Select the correct mirror image of the given combination when the mirror is placed at $ A B $ as shown below.\n\nQuestion Figures\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7k4bh/51b86911-d329-44de-9f09-d0abf8c2c95a/b8f608d0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7k4bi.png)",
+      "questionText": "Select the correct mirror image of the given combination when the mirror is placed at $ A B $ as shown below.\n\nQuestion Figures\n\n![fig](/question-assets/bitsat-pyq/img_743ef6e3f5b61b9b463a850d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7wg9y/2adbfc5f-c856-4edf-a364-0046ecdddac8/0fe86060-f46b-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7wg9z.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7x1vu/a645be3f-83c0-4247-a7ea-6f247126681f/209972a0-f46b-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7x1vv.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7x8wf/5659a348-4078-4071-a3dc-d86bc4a22954/2604edf0-f46b-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7x8wg.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7xg88/c01ae5bf-3eb6-4147-b6a5-ee52e346d268/2bae0e80-f46b-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7xg89.png)"
+        "![fig](/question-assets/bitsat-pyq/img_c446316e99da60dd99f1387f.png)",
+        "![fig](/question-assets/bitsat-pyq/img_2037b1133209f408def1e104.png)",
+        "![fig](/question-assets/bitsat-pyq/img_f9d133194fd5fad74c637de1.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a378c5a8ba26f4474487f521.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The correct mirror image of the given question figure is as in option figure (c).\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7tiin/3c33fbea-7a91-4c51-b879-91101ae519ab/be3638f0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7tiio.png)",
+      "explanation": "The correct mirror image of the given question figure is as in option figure (c).\n\n![fig](/question-assets/bitsat-pyq/img_ec552ff8fb634b473982eb43.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57926,16 +57926,16 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "A paper is folded and cut as shown below. How will it appear when unfolded?\n\nQuestion Figure\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7kcru/87ec03fb-04cc-4710-9fcb-321353328c8b/bf7df0a0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7kcrv.png)",
+      "questionText": "A paper is folded and cut as shown below. How will it appear when unfolded?\n\nQuestion Figure\n\n![fig](/question-assets/bitsat-pyq/img_e505899f2e5a638548008ff7.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7lklv/bbafdef9-c028-4e9d-8403-1b23b180a694/e15a4e30-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7lklw.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7lsni/35392800-d4e9-4bc8-8645-09b5a1799b45/e79156e0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7lsnj.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7m0jl/c7409721-e7ee-4283-a796-d7f9fa6bcd0c/eda9db10-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7m0jm.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7lsni/35392800-d4e9-4bc8-8645-09b5a1799b45/e79156e0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7lsnj.png)"
+        "![fig](/question-assets/bitsat-pyq/img_077507b48b3446185f50c6a4.png)",
+        "![fig](/question-assets/bitsat-pyq/img_62a0656e8420a5daba7225a0.png)",
+        "![fig](/question-assets/bitsat-pyq/img_3f3490c299174dfd720b0aed.png)",
+        "![fig](/question-assets/bitsat-pyq/img_62a0656e8420a5daba7225a0.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "After unfolding the given paper it will look like figure given in option (a).\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7txs2/2dbecf32-26ed-4dfc-99eb-17214bd2ed9b/ca004220-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7txs3.png)",
+      "explanation": "After unfolding the given paper it will look like figure given in option (a).\n\n![fig](/question-assets/bitsat-pyq/img_dbe4eb6510f0a3e595abeb5f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57962,7 +57962,7 @@
         "22-10-11-21-5-23-5"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to the question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7t2ig/ada8178b-2b50-407a-8622-1a9e21903601/b1d91780-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7t2ih.png)",
+      "explanation": "According to the question,\n\n![fig](/question-assets/bitsat-pyq/img_138473cdf6f2b19a34741a8c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57980,13 +57980,13 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "Select the figure that will replace the question mark (?) in the following figure series. Question Figure\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7hisb/14c6fa6b-3cad-40a9-8ed8-fe243ef92bfd/70b5a2b0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7hisc.png)",
+      "questionText": "Select the figure that will replace the question mark (?) in the following figure series. Question Figure\n![fig](/question-assets/bitsat-pyq/img_cea9075f10c8c882988f9f31.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7hpyk/cb5ae023-bbe8-49c0-b5d0-b65314bcabf9/76403ec0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7hpyl.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7hxze/0b1f6686-c78c-4982-900a-031f9f17b881/7c72daa0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7hxzf.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7i62t/02b2b1e0-6504-48db-b281-be3df7d04bbf/82b3a750-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7i62u.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ie4a/1c896c92-61c4-4c76-8f4a-1a0e9f8ddf8f/88e9c5a0-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ie4b.png)"
+        "![fig](/question-assets/bitsat-pyq/img_17350b2bd6fd122ba19e1c14.png)",
+        "![fig](/question-assets/bitsat-pyq/img_b8c629ce6e5a4b9d56c929b6.png)",
+        "![fig](/question-assets/bitsat-pyq/img_6312d123312a853a6b533b4b.png)",
+        "![fig](/question-assets/bitsat-pyq/img_2cd373779eca0abfca968a38.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "In the first step, the dot (.) moves two spaces (each space is equal to half-a-side of the square boundary) in an anti-clockwise direction. In the second step, the equal $ (=) $ moves three spaces in anticlockwise. In the third step, the plus ( + ) sign moves four spaces anti-clockwise. This three steps are repeated tocontinue the series.",
@@ -58016,7 +58016,7 @@
         "155"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The pattern of the series is as shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7p6k7/5066cf56-d694-4a1a-89c5-f2e0b605e123/45bd2870-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7p6k8.png)\n\n$ \\therefore \\quad ?=183 $",
+      "explanation": "The pattern of the series is as shown below.\n\n![fig](/question-assets/bitsat-pyq/img_fb05cc2211bf127e92218bf5.png)\n\n$ \\therefore \\quad ?=183 $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58043,7 +58043,7 @@
         "AVOS"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Pattern of the series is as follows.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7pma4/d34101c4-a988-43f0-b8d8-9bfb6b27d397/51e1d4c0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7pma5.png)\n\n$ \\therefore ?= $ HANK",
+      "explanation": "Pattern of the series is as follows.\n\n![fig](/question-assets/bitsat-pyq/img_09006b017094a7ab353f4cf5.png)\n\n$ \\therefore ?= $ HANK",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58070,7 +58070,7 @@
         "$ \\frac{R^{2}}{8} $"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ue7m/2ad102dd-958d-4e2f-8bf8-f4ef08aad487/d6b1c520-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ue7n.png)\n\nDiameter $ =\\boldsymbol{R} $\n\nDiagonals, $ d_{1}=d_{2}=R $\n\n$ \\begin{aligned} \\text { Max Area of rectangle (any quadrilateral) } & =\\frac{1}{2} d_{1} \\times d_{2} \\\\ & =\\frac{1}{2} \\times R \\times R=\\frac{R^{2}}{2} \\end{aligned} $",
+      "explanation": "According to question,\n\n![fig](/question-assets/bitsat-pyq/img_63529fc9c8f03a07b6eb7f70.png)\n\nDiameter $ =\\boldsymbol{R} $\n\nDiagonals, $ d_{1}=d_{2}=R $\n\n$ \\begin{aligned} \\text { Max Area of rectangle (any quadrilateral) } & =\\frac{1}{2} d_{1} \\times d_{2} \\\\ & =\\frac{1}{2} \\times R \\times R=\\frac{R^{2}}{2} \\end{aligned} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58097,7 +58097,7 @@
         "decreasing in $ (0,1) \\cup(2, \\infty) $"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given, $ f(x)=\\left\\{\\begin{array}{cl}\\frac{x-1}{x^{2}} ; & x \\geq 1 \\\\ \\frac{-x+1}{x^{2}} ; & x < 1\\end{array}\\right. $\n\n$ f(x)=\\left\\{\\begin{array}{cl} \\frac{1}{x}-\\frac{1}{x^{2}} ; & x \\geq 1 \\\\ -\\frac{1}{x}+\\frac{1}{x^{2}} ; & x < 1 \\end{array}\\right. $\n\n$ f^{\\prime}(x)=\\left\\{\\begin{array}{ll} \\frac{-1}{x^{2}}+\\frac{2}{x^{3}} ; & x \\geq 1 \\\\ \\frac{1}{x^{2}}-\\frac{2}{x^{3}} ; & x < 1 \\end{array}\\right. $\n\n$ f^{\\prime}(x)=\\left\\{\\begin{array}{ll} \\frac{2-x}{x^{3}} ; & x \\geq 1 \\\\ \\frac{x-2}{x^{3}} ; & x < 1 \\end{array}\\right. $\n\nBy observation, $ f^{\\prime}(x) $ will be\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7w97s/835d4060-0959-4fec-93a7-5fcbbf4ee40f/0a743280-f46b-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7w97t.png)\n\nDecreasing in $ (0,1) \\cup(2, \\infty) $\n\nand increasing in $ (-\\infty, 0) \\cup(1,2) $",
+      "explanation": "Given, $ f(x)=\\left\\{\\begin{array}{cl}\\frac{x-1}{x^{2}} ; & x \\geq 1 \\\\ \\frac{-x+1}{x^{2}} ; & x < 1\\end{array}\\right. $\n\n$ f(x)=\\left\\{\\begin{array}{cl} \\frac{1}{x}-\\frac{1}{x^{2}} ; & x \\geq 1 \\\\ -\\frac{1}{x}+\\frac{1}{x^{2}} ; & x < 1 \\end{array}\\right. $\n\n$ f^{\\prime}(x)=\\left\\{\\begin{array}{ll} \\frac{-1}{x^{2}}+\\frac{2}{x^{3}} ; & x \\geq 1 \\\\ \\frac{1}{x^{2}}-\\frac{2}{x^{3}} ; & x < 1 \\end{array}\\right. $\n\n$ f^{\\prime}(x)=\\left\\{\\begin{array}{ll} \\frac{2-x}{x^{3}} ; & x \\geq 1 \\\\ \\frac{x-2}{x^{3}} ; & x < 1 \\end{array}\\right. $\n\nBy observation, $ f^{\\prime}(x) $ will be\n\n![fig](/question-assets/bitsat-pyq/img_9ff4146d616fe2c19f3a8dfe.png)\n\nDecreasing in $ (0,1) \\cup(2, \\infty) $\n\nand increasing in $ (-\\infty, 0) \\cup(1,2) $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58124,7 +58124,7 @@
         "$ \\frac{13}{7} $"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, $ y=1+4 x-x^{2} $\n\n$ \\Rightarrow \\quad \\frac{d y}{d x}=4-2 x=0 \\Rightarrow x=2 $ [point of maxima]\n\n$ \\Rightarrow \\quad y_{\\max }=1+4 \\times 2-4=5 $\n\nwhen, $ x=0, y=1 $\n\n$ \\therefore $ Graph according to question and above information\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ums8/1dc6739c-6850-4f3f-81d2-dce9edb9c648/dd510580-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ums9.png)\n\n$ \\Rightarrow $ If $ y=m x $ bisects the area bounded\n\n$ \\Rightarrow A_{1}=A_{2} $\n\n$ \\Rightarrow \\quad \\int_{0}^{3 / 2}\\left(1+4 x-x^{2}\\right) d x=2 \\int_{0}^{3 / 2} m x d x $\n\n$ \\Rightarrow\\left[x+2 x^{2}-\\frac{x^{3}}{3}\\right]_{0}^{3 / 2}=\\left[m x^{2}\\right]_{0}^{3 / 2} $\n\n$ \\Rightarrow \\frac{3}{2}+2 \\times \\frac{9}{4}-\\frac{27}{8} \\times \\frac{1}{3}=m \\times \\frac{9}{4} $\n\n$ \\therefore \\quad m=\\frac{13}{6} $",
+      "explanation": "Given, $ y=1+4 x-x^{2} $\n\n$ \\Rightarrow \\quad \\frac{d y}{d x}=4-2 x=0 \\Rightarrow x=2 $ [point of maxima]\n\n$ \\Rightarrow \\quad y_{\\max }=1+4 \\times 2-4=5 $\n\nwhen, $ x=0, y=1 $\n\n$ \\therefore $ Graph according to question and above information\n\n![fig](/question-assets/bitsat-pyq/img_ce28eef103d75bed7a718900.png)\n\n$ \\Rightarrow $ If $ y=m x $ bisects the area bounded\n\n$ \\Rightarrow A_{1}=A_{2} $\n\n$ \\Rightarrow \\quad \\int_{0}^{3 / 2}\\left(1+4 x-x^{2}\\right) d x=2 \\int_{0}^{3 / 2} m x d x $\n\n$ \\Rightarrow\\left[x+2 x^{2}-\\frac{x^{3}}{3}\\right]_{0}^{3 / 2}=\\left[m x^{2}\\right]_{0}^{3 / 2} $\n\n$ \\Rightarrow \\frac{3}{2}+2 \\times \\frac{9}{4}-\\frac{27}{8} \\times \\frac{1}{3}=m \\times \\frac{9}{4} $\n\n$ \\therefore \\quad m=\\frac{13}{6} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58151,7 +58151,7 @@
         "$ \\frac{12}{5} $ sq. units then $ k $ is"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given curves are $ y=x^{3} $ and $ y=\\sqrt{x} $\n\nBoth curves intersects at $ x=0 $ and $ x=1 $\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7w0s0/a7f8319d-72d2-49ca-88dc-bf31d7f1cfb8/03ef7f00-f46b-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7w0s1.png)\n\nShaded region is required area\n\n$ \\begin{aligned} A & =\\left|\\int_{0}^{1}\\left(x^{3}-\\sqrt{x}\\right) d x\\right|=\\left|\\left[\\frac{x^{4}}{4}-\\frac{2 x^{3 / 2}}{3}\\right]_{0}^{1}\\right| \\\\ & =\\left|\\left[\\frac{1}{4}-\\frac{2}{3}\\right]\\right| \\\\ & =\\frac{5}{12} \\text { sq. unit } \\end{aligned} $",
+      "explanation": "Given curves are $ y=x^{3} $ and $ y=\\sqrt{x} $\n\nBoth curves intersects at $ x=0 $ and $ x=1 $\n\n![fig](/question-assets/bitsat-pyq/img_a7c21095b2fc7d779dd829c5.png)\n\nShaded region is required area\n\n$ \\begin{aligned} A & =\\left|\\int_{0}^{1}\\left(x^{3}-\\sqrt{x}\\right) d x\\right|=\\left|\\left[\\frac{x^{4}}{4}-\\frac{2 x^{3 / 2}}{3}\\right]_{0}^{1}\\right| \\\\ & =\\left|\\left[\\frac{1}{4}-\\frac{2}{3}\\right]\\right| \\\\ & =\\frac{5}{12} \\text { sq. unit } \\end{aligned} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58232,7 +58232,7 @@
         "$ x+y=1 $"
       ],
       "correctOptionIndex": 2,
-      "explanation": "According to question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7uv6l/94dc5107-488f-4424-9632-6151982b03f8/e3cdf0d0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7uv6m.png)\n\n$ O C=\\sqrt{h^{2}+k^{2}} $\n\nIn $ \\triangle O C B $,\n\n$ \\cos 45^{\\circ}=\\frac{\\sqrt{h^{2}+k^{2}}}{2} $\n\n$ \\Rightarrow \\quad \\frac{\\sqrt{h^{2}+k^{2}}}{2}=\\frac{1}{\\sqrt{2}} $\n\n$ \\Rightarrow \\quad h^{2}+k^{2}=2 $\n\nReplacing $ h \\rightarrow x $ and $ k \\rightarrow y $\n\nLocus $ \\Rightarrow x^{2}+y^{2}=2 $",
+      "explanation": "According to question,\n\n![fig](/question-assets/bitsat-pyq/img_83419bbc87bc8d86029f47fc.png)\n\n$ O C=\\sqrt{h^{2}+k^{2}} $\n\nIn $ \\triangle O C B $,\n\n$ \\cos 45^{\\circ}=\\frac{\\sqrt{h^{2}+k^{2}}}{2} $\n\n$ \\Rightarrow \\quad \\frac{\\sqrt{h^{2}+k^{2}}}{2}=\\frac{1}{\\sqrt{2}} $\n\n$ \\Rightarrow \\quad h^{2}+k^{2}=2 $\n\nReplacing $ h \\rightarrow x $ and $ k \\rightarrow y $\n\nLocus $ \\Rightarrow x^{2}+y^{2}=2 $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58286,7 +58286,7 @@
         "4"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let $ z=x+i y $\n\nGiven,\n\n$ |z+3-i|=1 $\n\n$ \\begin{array}{lr} \\Rightarrow & |(x+3)+(y-1) i|=1 \\\\ \\Rightarrow & \\sqrt{(x+3)^{2}+(y-1)^{2}}=1 \\\\ \\Rightarrow & (x+3)^{2}+(y-1)^{2}=1 \\end{array} \\quad \\ldots \\text { (i) } $\n\nAbove is the equation of circle with centre $ \\equiv(-3,1) $ and\n\nradius $ =1 $.\n\nAlso, $ \\arg (z)=\\pi \\Rightarrow \\tan ^{-1}\\left|\\frac{y}{x}\\right|=\\pi $\n\n$ \\Rightarrow \\quad\\left|\\frac{y}{x}\\right|=\\tan \\pi=0 \\Rightarrow y=0 $\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7vkhc/1529e75e-1eae-4077-b00c-803d23ee1eeb/f758d700-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7vkhd.png)\n\nBy Eq. (i),\n\n$ \\begin{array}{lrl} \\Rightarrow & x & =-3 \\\\ \\therefore & z & =-3+0 i \\\\ \\Rightarrow & \\text { Modulus of } z & =3 \\end{array} $",
+      "explanation": "Let $ z=x+i y $\n\nGiven,\n\n$ |z+3-i|=1 $\n\n$ \\begin{array}{lr} \\Rightarrow & |(x+3)+(y-1) i|=1 \\\\ \\Rightarrow & \\sqrt{(x+3)^{2}+(y-1)^{2}}=1 \\\\ \\Rightarrow & (x+3)^{2}+(y-1)^{2}=1 \\end{array} \\quad \\ldots \\text { (i) } $\n\nAbove is the equation of circle with centre $ \\equiv(-3,1) $ and\n\nradius $ =1 $.\n\nAlso, $ \\arg (z)=\\pi \\Rightarrow \\tan ^{-1}\\left|\\frac{y}{x}\\right|=\\pi $\n\n$ \\Rightarrow \\quad\\left|\\frac{y}{x}\\right|=\\tan \\pi=0 \\Rightarrow y=0 $\n\n![fig](/question-assets/bitsat-pyq/img_fa107edba98f821e65e082e6.png)\n\nBy Eq. (i),\n\n$ \\begin{array}{lrl} \\Rightarrow & x & =-3 \\\\ \\therefore & z & =-3+0 i \\\\ \\Rightarrow & \\text { Modulus of } z & =3 \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -58799,7 +58799,7 @@
         "$ 50(3-\\sqrt{3}) \\mathrm{m} $"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7vst7/826779ff-c9e8-4fd1-9a21-1eb3dbe4e6e6/fdc806b0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7vst8.png)\n\nLet $ D E=h $ and $ C D=D B=x $\n\nIn $ \\triangle E B D, \\quad \\tan 60^{\\circ}=\\frac{h}{x} \\Rightarrow x=\\frac{h}{\\sqrt{3}} $\n\nNow, in $ \\triangle A D E $\n\n$ \\tan 45^{\\circ}=\\frac{E D}{D A} $\n\n$ \\Rightarrow \\quad D A=h $\n\nIn $ \\triangle A B D $, by applying Pythagoras theorem\n\n$ \\Rightarrow\\left(\\frac{h}{\\sqrt{3}}\\right)^{2}+h^{2}=100^{2} $\n\n$ \\Rightarrow \\quad \\frac{4 h^{2}}{3}=10000 \\Rightarrow h=50 \\sqrt{3} $",
+      "explanation": "According to question,\n\n![fig](/question-assets/bitsat-pyq/img_4310d11dc7039c1de6cb735a.png)\n\nLet $ D E=h $ and $ C D=D B=x $\n\nIn $ \\triangle E B D, \\quad \\tan 60^{\\circ}=\\frac{h}{x} \\Rightarrow x=\\frac{h}{\\sqrt{3}} $\n\nNow, in $ \\triangle A D E $\n\n$ \\tan 45^{\\circ}=\\frac{E D}{D A} $\n\n$ \\Rightarrow \\quad D A=h $\n\nIn $ \\triangle A B D $, by applying Pythagoras theorem\n\n$ \\Rightarrow\\left(\\frac{h}{\\sqrt{3}}\\right)^{2}+h^{2}=100^{2} $\n\n$ \\Rightarrow \\quad \\frac{4 h^{2}}{3}=10000 \\Rightarrow h=50 \\sqrt{3} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59015,7 +59015,7 @@
         "None of thes"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given $ a, c, b $ are in GP\n\n$ \\Rightarrow c^{2}=a b $\n\nAccording to question,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7vbxg/70918e89-8a36-4e65-9fe1-b39953933b7c/f0bd8e40-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7vbxh.png)\n\n$ \\therefore $ Area of $ \\triangle O A B=\\left|\\frac{1}{2} \\times O A \\times O B\\right| $\n\n$ \\begin{array}{r} =\\left|\\frac{1}{2} \\times\\left(\\frac{-c}{b}\\right) \\times\\left(\\frac{-c}{a}\\right)\\right| \\\\ =\\frac{1}{2} \\times \\frac{c^{2}}{a b}=\\frac{1}{2} \\text { [by Eq. (i)] } \\end{array} $",
+      "explanation": "Given $ a, c, b $ are in GP\n\n$ \\Rightarrow c^{2}=a b $\n\nAccording to question,\n\n![fig](/question-assets/bitsat-pyq/img_5bab53015b84c668f81f5b7d.png)\n\n$ \\therefore $ Area of $ \\triangle O A B=\\left|\\frac{1}{2} \\times O A \\times O B\\right| $\n\n$ \\begin{array}{r} =\\left|\\frac{1}{2} \\times\\left(\\frac{-c}{b}\\right) \\times\\left(\\frac{-c}{a}\\right)\\right| \\\\ =\\frac{1}{2} \\times \\frac{c^{2}}{a b}=\\frac{1}{2} \\text { [by Eq. (i)] } \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59069,7 +59069,7 @@
         "$ 50\\left(1-\\frac{\\sqrt{3}}{3}\\right) \\mathrm{m} $"
       ],
       "correctOptionIndex": 3,
-      "explanation": "According to condition,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7v3yx/f9ccab1c-1fb1-4862-ac92-4289d9455052/ea979c90-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7v3yy.png)\n\nLet, height of tower $ =h $\n\nIn $ \\triangle A B D, \\quad \\tan 45^{\\circ}=\\frac{A B}{B D} \\Rightarrow B D=50 \\mathrm{~m} $\n\nNow, In $ \\triangle A C C^{\\prime} $\n\n$ \\begin{aligned} & & \\tan 30^{\\circ} & =\\frac{A C^{\\prime}}{C^{\\prime} C} \\\\ \\Rightarrow & & \\frac{1}{\\sqrt{3}} & =\\frac{50-h}{50} \\\\ \\Rightarrow & & 50 & =50 \\sqrt{3}-h \\sqrt{3} \\\\ \\Rightarrow & & h \\sqrt{3} & =50(\\sqrt{3}-1) \\\\ \\Rightarrow & & h & =50\\left(1-\\frac{1}{\\sqrt{3}}\\right) \\\\ & & & =50\\left(1-\\frac{\\sqrt{3}}{3}\\right) \\mathrm{m} \\end{aligned} $",
+      "explanation": "According to condition,\n\n![fig](/question-assets/bitsat-pyq/img_25048a8f9119b6e913c2d27a.png)\n\nLet, height of tower $ =h $\n\nIn $ \\triangle A B D, \\quad \\tan 45^{\\circ}=\\frac{A B}{B D} \\Rightarrow B D=50 \\mathrm{~m} $\n\nNow, In $ \\triangle A C C^{\\prime} $\n\n$ \\begin{aligned} & & \\tan 30^{\\circ} & =\\frac{A C^{\\prime}}{C^{\\prime} C} \\\\ \\Rightarrow & & \\frac{1}{\\sqrt{3}} & =\\frac{50-h}{50} \\\\ \\Rightarrow & & 50 & =50 \\sqrt{3}-h \\sqrt{3} \\\\ \\Rightarrow & & h \\sqrt{3} & =50(\\sqrt{3}-1) \\\\ \\Rightarrow & & h & =50\\left(1-\\frac{1}{\\sqrt{3}}\\right) \\\\ & & & =50\\left(1-\\frac{\\sqrt{3}}{3}\\right) \\mathrm{m} \\end{aligned} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59258,7 +59258,7 @@
         "$ 5 A $ from $ B $ to $ B $"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given circuit can be redrawn as,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7mq7j/218feea9-1393-4a7d-b5b9-2271b428aaf4/017d3bf0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7mq7k.png)\n\nwhere, equivalent emf of the combination,\n\n$ \\begin{aligned} E_{\\mathrm{eq}} & =\\frac{E_{1} R_{1}+E_{2} R_{2}}{R_{1}+R_{2}} \\\\ & =\\frac{2 \\times 4+2 \\times 4}{4+4}=2 \\mathrm{~V} \\end{aligned} $\n\nand $ R_{e q}=\\frac{R_{1} R_{2}}{R_{1}+R_{2}}=\\frac{4 \\times 4}{4+4}=\\frac{16}{8}=2 \\Omega $\n\nNet emf of the circuit,\n\n$ \\begin{aligned} E^{\\prime} & =E_{2}+E_{\\mathrm{eq}} \\\\ & =2+2 \\\\ & =4 \\mathrm{~V} \\end{aligned} $\n\n$ \\therefore $ Current flowing through branch $ A B $,\n\n$ I=\\frac{E^{\\prime}}{R_{\\mathrm{eq}}}=\\frac{4}{2}=2 \\mathrm{~A} $\n\nClearly from figure, it is clear that direction of current is from point $ A $ to $ B $ clockwise is loop.",
+      "explanation": "The given circuit can be redrawn as,\n\n![fig](/question-assets/bitsat-pyq/img_c61be0e42ffdcfb11c6a7feb.png)\n\nwhere, equivalent emf of the combination,\n\n$ \\begin{aligned} E_{\\mathrm{eq}} & =\\frac{E_{1} R_{1}+E_{2} R_{2}}{R_{1}+R_{2}} \\\\ & =\\frac{2 \\times 4+2 \\times 4}{4+4}=2 \\mathrm{~V} \\end{aligned} $\n\nand $ R_{e q}=\\frac{R_{1} R_{2}}{R_{1}+R_{2}}=\\frac{4 \\times 4}{4+4}=\\frac{16}{8}=2 \\Omega $\n\nNet emf of the circuit,\n\n$ \\begin{aligned} E^{\\prime} & =E_{2}+E_{\\mathrm{eq}} \\\\ & =2+2 \\\\ & =4 \\mathrm{~V} \\end{aligned} $\n\n$ \\therefore $ Current flowing through branch $ A B $,\n\n$ I=\\frac{E^{\\prime}}{R_{\\mathrm{eq}}}=\\frac{4}{2}=2 \\mathrm{~A} $\n\nClearly from figure, it is clear that direction of current is from point $ A $ to $ B $ clockwise is loop.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59735,16 +59735,16 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "Identify the correct output signal $ Y $ in the given combination of gates for the given inputs $ A $ and $ B $ shown in the figure.\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m787cy/3c02833f-e3bd-4ff0-b107-044911586d49/6d99b220-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m787cz.png)",
+      "questionText": "Identify the correct output signal $ Y $ in the given combination of gates for the given inputs $ A $ and $ B $ shown in the figure.\n![fig](/question-assets/bitsat-pyq/img_388bf040bc6b929b0bd089cb.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m78jbi/a562dce6-6729-4d75-92fb-f7b3511874dc/76d6cee0-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m78jbj.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m78ucg/44f020dd-c241-4c59-bc29-e2cbf28b066b/7f5b4a00-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m78uch.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7952n/34c04bb1-b2bb-40b3-80a7-4ff1e09b6825/87a4b7f0-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7952o.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m79fqn/95f7b464-b4c7-4ee1-9b52-a1b63357008e/8fe217f0-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m79fqo.png)"
+        "![fig](/question-assets/bitsat-pyq/img_93365def0a23053134ea48e2.png)",
+        "![fig](/question-assets/bitsat-pyq/img_b84e530fa26c9adde6c7af18.png)",
+        "![fig](/question-assets/bitsat-pyq/img_8eca496826d79cf8e7174cde.png)",
+        "![fig](/question-assets/bitsat-pyq/img_c23956d1199d409a4bb53d8a.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given circuit can be shown as below\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7mxug/d34467d0-d5c7-43c0-b8b0-76c27a84b567/07636580-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7mxuh.png)\n\nOutput, $ Y=\\overline{(\\bar{A})(\\bar{B})}=\\bar{A}+\\bar{B}=A+B $\n\nThe truth table will be\n\n$A$ | $B$ | $Y=A+B$\n0 | 0 | 0\n0 | 1 | 1\n1 | 0 | 1\n1 | 1 | 1\n The corresponding input and ou put waveforms are shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7n5hr/5c8d0566-b3e6-4a3b-bfa3-c6ac5ed68c5f/0d4bd900-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7n5hs.png)",
+      "explanation": "Given circuit can be shown as below\n\n![fig](/question-assets/bitsat-pyq/img_c90ae51abafa2281e3644c23.png)\n\nOutput, $ Y=\\overline{(\\bar{A})(\\bar{B})}=\\bar{A}+\\bar{B}=A+B $\n\nThe truth table will be\n\n$A$ | $B$ | $Y=A+B$\n0 | 0 | 0\n0 | 1 | 1\n1 | 0 | 1\n1 | 1 | 1\n The corresponding input and ou put waveforms are shown below.\n\n![fig](/question-assets/bitsat-pyq/img_e8f524623a69a2b982c6cbbf.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -59870,7 +59870,7 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "A force of $ F=0.5 \\mathrm{~N} $ is applied on lower block as shown in figure. The work done by lower block on upper block for a displacement of 3 m of the upper block with respect to ground is (Take, $ g=10 \\mathrm{~m} / \\mathrm{s}^{2} $ )\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7lypalv/5de94305-f731-40dc-9df9-7ce28e545de3/16b3c430-f447-11ef-8329-d762b8382790/file-jaoe38c1m7lypalw.png)",
+      "questionText": "A force of $ F=0.5 \\mathrm{~N} $ is applied on lower block as shown in figure. The work done by lower block on upper block for a displacement of 3 m of the upper block with respect to ground is (Take, $ g=10 \\mathrm{~m} / \\mathrm{s}^{2} $ )\n![fig](/question-assets/bitsat-pyq/img_9d95da9c3e6db44280cf6e74.png)",
       "questionType": "single_correct",
       "options": [
         "-05 J",
@@ -59906,7 +59906,7 @@
         "zero"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Power of tension $ =0 $\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7ndyi/e5203cdc-d4b3-4d9c-ade6-a3118e5ac454/13d5bca0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7ndyp.png)\n\nPower of $ m g=(m g)(v) \\cos 60^{\\circ} $\n\nHere, $ \\quad v=\\sqrt{2 g h} $\n\nand $ \\quad h=l\\left(\\cos 30^{\\circ}-\\cos 60^{\\circ}\\right)=0.36 \\mathrm{~m} $\n\n$ v=\\sqrt{2 \\times 10 \\times 0.36} $\n\n$ =2.68 \\mathrm{~m} / \\mathrm{s} $\n\nPower $ =(m g)(v) \\cos 60^{\\circ} $\n\n$ \\begin{array}{l} =(1 \\times 10)(268) \\times \\frac{1}{2} \\\\ =1.34 \\times 10=13.4 \\mathrm{~W} \\end{array} $",
+      "explanation": "Power of tension $ =0 $\n\n![fig](/question-assets/bitsat-pyq/img_67e44f1d0f9f4daa0e8c88cd.png)\n\nPower of $ m g=(m g)(v) \\cos 60^{\\circ} $\n\nHere, $ \\quad v=\\sqrt{2 g h} $\n\nand $ \\quad h=l\\left(\\cos 30^{\\circ}-\\cos 60^{\\circ}\\right)=0.36 \\mathrm{~m} $\n\n$ v=\\sqrt{2 \\times 10 \\times 0.36} $\n\n$ =2.68 \\mathrm{~m} / \\mathrm{s} $\n\nPower $ =(m g)(v) \\cos 60^{\\circ} $\n\n$ \\begin{array}{l} =(1 \\times 10)(268) \\times \\frac{1}{2} \\\\ =1.34 \\times 10=13.4 \\mathrm{~W} \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -68049,7 +68049,7 @@
         "214"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Force due to surface tension of the film on the wire,\n\nAs, there are two free surfaces,\n\n$$ F=2 \\times T \\times 10 \\mathrm{~cm} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqgkimd/abf16cb6-fde4-416d-9f8d-15abbb66f8c5/8ed4f750-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqgkime.png)\n\n∴ Work done in increasing the distance by 1 mm ,\n\n$$ \\begin{aligned} W & =F \\times 0.1 \\\\ & =2 \\times T \\times 10(0.1) \\\\ & =2 \\times 72 \\times 10 \\times 0.1=144 \\mathrm{ergs} \\end{aligned} $$",
+      "explanation": "Force due to surface tension of the film on the wire,\n\nAs, there are two free surfaces,\n\n$$ F=2 \\times T \\times 10 \\mathrm{~cm} $$\n\n![fig](/question-assets/bitsat-pyq/img_cd6aa1ae3b463049c23cdf18.png)\n\n∴ Work done in increasing the distance by 1 mm ,\n\n$$ \\begin{aligned} W & =F \\times 0.1 \\\\ & =2 \\times T \\times 10(0.1) \\\\ & =2 \\times 72 \\times 10 \\times 0.1=144 \\mathrm{ergs} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -68283,16 +68283,16 @@
       "examType": "BITSAT",
       "year": 2025,
       "shiftOrSet": "BITSAT 2025",
-      "questionText": "The acceleration versus time graph of a particle moving along a straight line is shown in the figure. Draw the respective velocity time graph. (Assuming at $t=0, v=0$ )\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqglalj/28fa6b16-3132-48cc-b232-171e6b0dd537/a4717f70-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqglalk.png)",
+      "questionText": "The acceleration versus time graph of a particle moving along a straight line is shown in the figure. Draw the respective velocity time graph. (Assuming at $t=0, v=0$ )\n\n![fig](/question-assets/bitsat-pyq/img_7d44336b3f57db7b7365070a.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqglbm1/e2d7d3d2-b212-4b61-89c1-1a2fcf938875/a539ff90-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqglbm2.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqglckm/6ab47b54-dfb7-49af-8521-02d2b139e9a8/a5f7f860-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqglckn.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqgldoi/211f0093-ff59-4350-8421-78cb338b42e3/a6d31620-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqgldoj.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqgleop/51e8b98c-270b-4368-9b20-addd10bb2b80/a799e890-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqgleoq.png)"
+        "![fig](/question-assets/bitsat-pyq/img_e7063278107cfc49ce849725.png)",
+        "![fig](/question-assets/bitsat-pyq/img_bb4ea977a0078499357d1905.png)",
+        "![fig](/question-assets/bitsat-pyq/img_c7296cfcc3a7e045ae2fbafc.png)",
+        "![fig](/question-assets/bitsat-pyq/img_5c920c1e4225780f117c327f.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "From $t=0$ to $t=2 \\mathrm{~s}, a=+2 \\mathrm{~m} / \\mathrm{s}^2$\n\n$$ \\therefore \\quad v=a t=2 t $$\n\nor $v-t$ graph is a straight line passing through origin with slope $2 \\mathrm{~m} / \\mathrm{s}^2$.\n\nAt the end of 2 s ,\n\n$$ v=2 \\times 2=4 \\mathrm{~m} / \\mathrm{s} $$\n\nFrom $t=2$ to $4 \\mathrm{~s}, a=0$\n\nHence, $v=4 \\mathrm{~m} / \\mathrm{s}$ will remain constant.\n\nFrom $t=4 \\mathrm{~s}$ to $6 \\mathrm{~s}, a=-4 \\mathrm{~m} / \\mathrm{s}^2$\n\nHence, $v=u-a t=4-4 t$ (with $t=0$ at 4 s )\n\n$v=0$ at $t=1 \\mathrm{~s}$ or at 5 s from origin.\n\nAt the end of $6 \\mathrm{~s}($ or $t=2 \\mathrm{~s}), v=-4 \\mathrm{~m} / \\mathrm{s}$.\n\n$$ \\text { Corresponding } v-t \\text { graph is as shown below } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mnqgl95x/9cb17019-f94e-45ff-a1a2-98a0e0ab8d04/a355fd50-3383-11f1-9cee-13299b95b990/file-jaoe38c1mnqgl95y.png)",
+      "explanation": "From $t=0$ to $t=2 \\mathrm{~s}, a=+2 \\mathrm{~m} / \\mathrm{s}^2$\n\n$$ \\therefore \\quad v=a t=2 t $$\n\nor $v-t$ graph is a straight line passing through origin with slope $2 \\mathrm{~m} / \\mathrm{s}^2$.\n\nAt the end of 2 s ,\n\n$$ v=2 \\times 2=4 \\mathrm{~m} / \\mathrm{s} $$\n\nFrom $t=2$ to $4 \\mathrm{~s}, a=0$\n\nHence, $v=4 \\mathrm{~m} / \\mathrm{s}$ will remain constant.\n\nFrom $t=4 \\mathrm{~s}$ to $6 \\mathrm{~s}, a=-4 \\mathrm{~m} / \\mathrm{s}^2$\n\nHence, $v=u-a t=4-4 t$ (with $t=0$ at 4 s )\n\n$v=0$ at $t=1 \\mathrm{~s}$ or at 5 s from origin.\n\nAt the end of $6 \\mathrm{~s}($ or $t=2 \\mathrm{~s}), v=-4 \\mathrm{~m} / \\mathrm{s}$.\n\n$$ \\text { Corresponding } v-t \\text { graph is as shown below } $$\n\n![fig](/question-assets/bitsat-pyq/img_a62466add811280cd764cb80.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
