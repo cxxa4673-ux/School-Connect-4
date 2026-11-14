@@ -11,43 +11,46 @@ concurrency:
   cancel-in-progress: false
 jobs:
   archive:
+    name: Archive ${{ matrix.bank }}
     if: github.ref == 'refs/heads/arena/061e3dfc-school-connect-4'
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      # All banks push to the same branch. Serializing avoids lost updates and
+      # non-fast-forward pushes; downloads within each job are checkpointed.
+      max-parallel: 1
+      matrix:
+        bank: [jee-advanced-pyq, bitsat-pyq, mht-cet-pyq, kcet-pyq, ap-eapcet-pyq, tg-eapcet-pyq, gujcet-pyq, comedk-pyq, viteee-pyq]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: arena/061e3dfc-school-connect-4
-      - name: Archive in ordered, checkpointed batches
+      - name: Archive this exam in checkpointed batches
+        env:
+          BANK: ${{ matrix.bank }}
         run: |
           set -eu
+          case "$BANK" in
+            jee-advanced-pyq|bitsat-pyq|mht-cet-pyq|kcet-pyq|ap-eapcet-pyq|tg-eapcet-pyq|gujcet-pyq|comedk-pyq|viteee-pyq) ;;
+            *) echo 'Invalid bank' >&2; exit 1 ;;
+          esac
+          path="data/question-banks/$BANK/$BANK.json"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          # Limit each run; successful batches are committed immediately.
-          for bank in jee-advanced-pyq mht-cet-pyq; do
-            path="data/question-banks/$bank/$bank.json"
-            for batch in 1 2 3 4 5 6 7 8; do
-              remaining=$(python3 - "$path" <<'PY'
-          import json, re, sys
-          data=json.load(open(sys.argv[1], encoding='utf-8'))
-          print(len(set(re.findall(r'https://(?:app-content|imagex|neetcare-image|gateclass(?:\.static)?)\.cdn\.examgoal\.net/[^\s)"<>\\]+', json.dumps(data['questions'], ensure_ascii=False)))))
-          PY
-              )
-              echo "$bank: $remaining unique CDN URLs remaining"
-              if [ "$remaining" -eq 0 ]; then break; fi
-              python3 scripts/localize-pyq-images.py "$path" --limit 100 --attempts 150
-              node scripts/check-question-assets.mjs
-              git add "$path" "public/question-assets/$bank"
-              if git diff --cached --quiet; then echo 'No progress' >&2; exit 1; fi
-              git commit -m "chore(pyq): archive $bank images"
-              git push origin HEAD:refs/heads/arena/061e3dfc-school-connect-4
-            done
-            # Only move to the next exam after this one has no remote URLs.
+          for batch in 1 2 3; do
             remaining=$(python3 - "$path" <<'PY'
           import json, re, sys
           data=json.load(open(sys.argv[1], encoding='utf-8'))
           print(len(set(re.findall(r'https://(?:app-content|imagex|neetcare-image|gateclass(?:\.static)?)\.cdn\.examgoal\.net/[^\s)"<>\\]+', json.dumps(data['questions'], ensure_ascii=False)))))
           PY
             )
-            if [ "$remaining" -gt 0 ]; then echo 'More batches needed; ending run successfully.'; exit 0; fi
+            echo "$BANK: $remaining unique CDN URLs remaining"
+            if [ "$remaining" -eq 0 ]; then break; fi
+            python3 scripts/localize-pyq-images.py "$path" --limit 100 --attempts 150
+            node scripts/check-question-assets.mjs
+            git add "$path" "public/question-assets/$BANK"
+            if git diff --cached --quiet; then echo 'No progress' >&2; exit 1; fi
+            git commit -m "chore(pyq): archive $BANK images"
+            git push origin HEAD:refs/heads/arena/061e3dfc-school-connect-4
           done
