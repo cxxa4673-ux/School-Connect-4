@@ -39,7 +39,7 @@ with tempfile.TemporaryDirectory(dir=m.ROOT / 'data/question-banks') as tmp:
         if 'test-0' in url: raise OSError('unavailable')
         return b'\x89PNG\r\n\x1a\nvalid', '.png'
     try:
-        with patch.object(m, 'fetch', side_effect=fake_fetch), patch.object(sys, 'argv', ['localize', str(bank), '--limit', '2', '--attempts', '4', '--workers', '4', '--delay', '0']):
+        with patch.object(m, 'fetch', side_effect=fake_fetch), patch.object(sys, 'argv', ['localize', str(bank), '--limit', '2', '--attempts', '4', '--workers', '20', '--delay', '0']):
             m.main()
         result = json.loads(bank.read_text())['questions'][0]['questionText']
         assert urls[0] in result and urls[3] in result and urls[4] in result
