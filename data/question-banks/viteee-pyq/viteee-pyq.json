@@ -3880,7 +3880,7 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "A capacitor is filled with two dielectrics of the same dimensions but of dielectric constants 2 and 3 as shown in Fig.(a) and then in Fig.(b). Then ratio of the capacitor in the two arrangements is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu21k852/eba091e4-7f61-4465-98b3-261a045fc415/c8396d60-e7f3-11ee-b1c0-271537d61b30/file-1lu21k853.png?format=png)",
+      "questionText": "A capacitor is filled with two dielectrics of the same dimensions but of dielectric constants 2 and 3 as shown in Fig.(a) and then in Fig.(b). Then ratio of the capacitor in the two arrangements is\n\n![fig](/question-assets/viteee-pyq/img_a4722e65ef835d9428b7e3be.png)",
       "questionType": "single_correct",
       "options": [
         "25 : 24",
@@ -3941,7 +3941,7 @@
         "$$2 \\sqrt{v_1^2+v_2^2}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Since, momentum remains conserved for a system so,\n\n$$p$$ (before collision) $$=p$$ (after collision)\n\n$$m \\mathbf{v}_1+m \\mathbf{v}_2=2 m \\mathbf{v}_c$$\n\nWhere, $$\\mathbf{v}_c=$$ common velocity after collision In $$x$$-direction,\n\n$$m v_2=2 m v_{c, x}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu22er7p/6ea61c13-c6d2-4f69-9d6e-d3d1d5602fa2/193b9e60-e7f7-11ee-b1c0-271537d61b30/file-1lu22er7q.png?format=png)\n\n$$\\Rightarrow \\quad v_{c, x}=\\frac{v_2}{2}$$\n\nSimilarly, in $$y$$-direction, $$v_{c, y}=\\frac{v_1}{2}$$\n\n$$\\therefore$$ Resultant common velocity,\n\n$$\\left|\\mathbf{v}_c\\right|=\\sqrt{\\left(\\frac{v_1}{2}\\right)^2+\\left(\\frac{v_2}{2}\\right)^2}=\\frac{1}{2} \\sqrt{v_1^2+v_2^2}$$",
+      "explanation": "Since, momentum remains conserved for a system so,\n\n$$p$$ (before collision) $$=p$$ (after collision)\n\n$$m \\mathbf{v}_1+m \\mathbf{v}_2=2 m \\mathbf{v}_c$$\n\nWhere, $$\\mathbf{v}_c=$$ common velocity after collision In $$x$$-direction,\n\n$$m v_2=2 m v_{c, x}$$\n\n![fig](/question-assets/viteee-pyq/img_e3dc11963eb3fcf6bca456ee.png)\n\n$$\\Rightarrow \\quad v_{c, x}=\\frac{v_2}{2}$$\n\nSimilarly, in $$y$$-direction, $$v_{c, y}=\\frac{v_1}{2}$$\n\n$$\\therefore$$ Resultant common velocity,\n\n$$\\left|\\mathbf{v}_c\\right|=\\sqrt{\\left(\\frac{v_1}{2}\\right)^2+\\left(\\frac{v_2}{2}\\right)^2}=\\frac{1}{2} \\sqrt{v_1^2+v_2^2}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4097,7 +4097,7 @@
         "None of these"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Here change in length is\n\n$$\\begin{aligned}\n\\Delta & =[A C+B C]-2 l \\\\\n& =2\\left(l^2+x^2\\right)^{\\frac{1}{2}}-2 l\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu22rdxb/e3d7d104-c95c-4f8c-8179-2a217dc3cfdf/787c6cf0-e7f8-11ee-b1c0-271537d61b30/file-1lu22rdxc.png?format=png)\n\n$$\\begin{aligned}\n& =2 l\\left(1+\\frac{x^2}{l^2}\\right)^{\\frac{1}{2}}-2 l \\\\\n& =2 l\\left(1+\\frac{1}{2} \\frac{x^2}{l^2}\\right)-2 l=\\frac{x^2}{l} \\\\\n\\therefore \\quad \\text { Strain } & =\\frac{\\Delta l}{2 l}=\\frac{x^2}{2 l^2}\n\\end{aligned}$$",
+      "explanation": "Here change in length is\n\n$$\\begin{aligned}\n\\Delta & =[A C+B C]-2 l \\\\\n& =2\\left(l^2+x^2\\right)^{\\frac{1}{2}}-2 l\n\\end{aligned}$$\n\n![fig](/question-assets/viteee-pyq/img_aca634bc627dca14b4ecc53e.png)\n\n$$\\begin{aligned}\n& =2 l\\left(1+\\frac{x^2}{l^2}\\right)^{\\frac{1}{2}}-2 l \\\\\n& =2 l\\left(1+\\frac{1}{2} \\frac{x^2}{l^2}\\right)-2 l=\\frac{x^2}{l} \\\\\n\\therefore \\quad \\text { Strain } & =\\frac{\\Delta l}{2 l}=\\frac{x^2}{2 l^2}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4296,7 +4296,7 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "The system is pushed by a force $$F$$ as shown in figure. All surfaces are smooth except between $$B$$ and $$C$$. Friction coefficient between $$B$$ and $$C$$ is $$\\mu$$. Minimum value of $$F$$ to prevent block $$B$$ from downward slipping is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu222fmk/1d9e411f-4a1f-4427-bb85-cd611e5c934c/c2925dc0-e7f5-11ee-b1c0-271537d61b30/file-1lu222fml.png?format=png)",
+      "questionText": "The system is pushed by a force $$F$$ as shown in figure. All surfaces are smooth except between $$B$$ and $$C$$. Friction coefficient between $$B$$ and $$C$$ is $$\\mu$$. Minimum value of $$F$$ to prevent block $$B$$ from downward slipping is\n\n![fig](/question-assets/viteee-pyq/img_b5a9d976955b11e259220384.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\left(\\frac{3}{2 \\mu}\\right) m g$$",
@@ -4305,7 +4305,7 @@
         "$$\\left(\\frac{3}{2}\\right) \\mu m g$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Horizontal acceleration of the system\n\n$$a=\\frac{F}{2 m+m+2 m}=\\frac{F}{5 m}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu224b54/c3934a3a-4400-401d-9098-55a68f46c647/f6b9ce80-e7f5-11ee-b1c0-271537d61b30/file-1lu224b55.png?format=png)\n\nLet $$N$$ be the normal reaction between $$B$$ and $$C$$. Free body diagram of $$C$$ gives,\n\n$$N=2 m a=\\frac{2}{5} F$$\n\nNow, $$B$$ will not slide downward\n\nIf $$\\mu N \\geq m_B g$$\n\nor $$\\quad \\mu\\left(\\frac{2}{5} F\\right) \\geq m g$$ or $$F \\geq \\frac{5}{2 \\mu} m g$$\n\nor $$F_{\\text {min }}=\\frac{5}{2 \\mu} mg$$",
+      "explanation": "Horizontal acceleration of the system\n\n$$a=\\frac{F}{2 m+m+2 m}=\\frac{F}{5 m}$$\n\n![fig](/question-assets/viteee-pyq/img_bb58acc00fd6487c28cea3e3.png)\n\nLet $$N$$ be the normal reaction between $$B$$ and $$C$$. Free body diagram of $$C$$ gives,\n\n$$N=2 m a=\\frac{2}{5} F$$\n\nNow, $$B$$ will not slide downward\n\nIf $$\\mu N \\geq m_B g$$\n\nor $$\\quad \\mu\\left(\\frac{2}{5} F\\right) \\geq m g$$ or $$F \\geq \\frac{5}{2 \\mu} m g$$\n\nor $$F_{\\text {min }}=\\frac{5}{2 \\mu} mg$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4383,7 +4383,7 @@
         "$$0.05 \\mathrm{~T}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$N B I A \\sin \\theta=\\tau\\quad \\text{.... (i)}$$\n\n$$N, B, I$$ and $$A$$ are constants.\n\n$$\\therefore \\sin \\theta \\propto 0.33$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu238chz/3176a4b4-c53c-4a11-9e4c-a2041827eda8/5023d570-e7fa-11ee-b1c0-271537d61b30/file-1lu238ci0.png?format=png)\n\n$$\\begin{aligned}\n& \\cos \\theta \\propto 0.4 \\\\\n& \\tan \\theta=\\frac{0.33}{0.4} \\simeq \\frac{0.3}{0.4}=\\frac{3}{4}\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu239974/edbb5e08-f102-4b49-8f64-46d05fbe637f/69660d00-e7fa-11ee-b1c0-271537d61b30/file-1lu239975.png?format=png)\n\nFrom Eq. (i)\n\n$$\\begin{aligned}\nB & =\\frac{\\tau}{N I A \\sin \\theta} \\\\\n& =\\frac{0.3 \\times 5}{100 \\times 5 \\times 2 \\times 10^{-2} \\times 3} \\mathrm{~T}=0.05 \\mathrm{~T}\n\\end{aligned}$$",
+      "explanation": "$$N B I A \\sin \\theta=\\tau\\quad \\text{.... (i)}$$\n\n$$N, B, I$$ and $$A$$ are constants.\n\n$$\\therefore \\sin \\theta \\propto 0.33$$\n\n![fig](/question-assets/viteee-pyq/img_2b23145a2a7b8dc298953ab6.png)\n\n$$\\begin{aligned}\n& \\cos \\theta \\propto 0.4 \\\\\n& \\tan \\theta=\\frac{0.33}{0.4} \\simeq \\frac{0.3}{0.4}=\\frac{3}{4}\n\\end{aligned}$$\n\n![fig](/question-assets/viteee-pyq/img_29dbc77a2fc7542451ab656a.png)\n\nFrom Eq. (i)\n\n$$\\begin{aligned}\nB & =\\frac{\\tau}{N I A \\sin \\theta} \\\\\n& =\\frac{0.3 \\times 5}{100 \\times 5 \\times 2 \\times 10^{-2} \\times 3} \\mathrm{~T}=0.05 \\mathrm{~T}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4504,7 +4504,7 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "A particle of mass $$m$$ is allowed to fall freely under gravity from a point $$P$$ as shown in the figure. If the vector position $$Q$$ of the particle from the origin is represented by $$\\mathbf{r}$$, the magnitude of torque acting on the particle at time $$t$$ with respect to the origin $$O$$ is.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu26a1hv/9ec1ecac-f436-4a96-bfd6-e6d5ee5043b6/3aa56630-e806-11ee-bc9c-4f83b93bca62/file-1lu26a1hw.png?format=png)",
+      "questionText": "A particle of mass $$m$$ is allowed to fall freely under gravity from a point $$P$$ as shown in the figure. If the vector position $$Q$$ of the particle from the origin is represented by $$\\mathbf{r}$$, the magnitude of torque acting on the particle at time $$t$$ with respect to the origin $$O$$ is.\n\n![fig](/question-assets/viteee-pyq/img_450c9c3ae650b606b77c9559.png)",
       "questionType": "single_correct",
       "options": [
         "$$m g r$$",
@@ -4513,7 +4513,7 @@
         "$$m g r \\sqrt{1-\\left(\\frac{r}{y}\\right)^2}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The torque acting on the particle about O is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu26j4y4/66666873-a4e6-465a-a21b-114b97a9312b/379830c0-e807-11ee-bc9c-4f83b93bca62/file-1lu26j4y5.png?format=png)\n\n$$\\begin{aligned}\n\\tau & =\\mathbf{r} \\times \\mathbf{F}=r m g \\sin \\theta \\\\\n& =\\frac{r m g \\sqrt{r^2-y^2}}{r}=m g \\sqrt{r^2-y^2}\n\\end{aligned}$$",
+      "explanation": "The torque acting on the particle about O is given by\n\n![fig](/question-assets/viteee-pyq/img_f0783cb53b480f3268cb08da.png)\n\n$$\\begin{aligned}\n\\tau & =\\mathbf{r} \\times \\mathbf{F}=r m g \\sin \\theta \\\\\n& =\\frac{r m g \\sqrt{r^2-y^2}}{r}=m g \\sqrt{r^2-y^2}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4585,10 +4585,10 @@
       "questionText": "Which of the following is arranged in forward bias?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu25tdq1/8d40ae00-b9d4-44ba-9c97-efb5aadbffa1/6b5611a0-e804-11ee-bc9c-4f83b93bca62/file-1lu25tdq2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu25tt2j/51122111-9667-4459-8ea2-29bd794fbb76/7730e3b0-e804-11ee-bc9c-4f83b93bca62/file-1lu25tt2k.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu25ubu4/b7e3dd65-f77f-4fd7-a4e8-1affac3fdaee/85affac0-e804-11ee-bc9c-4f83b93bca62/file-1lu25ubu5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu25urnk/89721807-d7b1-4bd9-9db5-f0f9083e39f0/91e80800-e804-11ee-bc9c-4f83b93bca62/file-1lu25urnl.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_45f8354a5b48c5833e83c26b.png)",
+        "![fig](/question-assets/viteee-pyq/img_fb1ff4084e89aaea0f35b61e.png)",
+        "![fig](/question-assets/viteee-pyq/img_fa76580bc270ff36483537d1.png)",
+        "![fig](/question-assets/viteee-pyq/img_d1969aef0e7b476e3ccfb128.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "As in Fig. (c), p-side is connected to $$+7 \\mathrm{~V}$$ which is more than the $$n$$-side which is connected to $$+5 \\mathrm{~V}$$, hence potential at $p$-side is more than the $$n$$-side. Hence, it follows the criteria of forward biasing.",
@@ -4747,7 +4747,7 @@
         "acetone"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2cvxg9/4dffbfa3-eca8-408c-b29d-81c44ab06d7c/12190090-e820-11ee-8788-37c3dae4e435/file-1lu2cvxga.png?format=png)",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_bb31543de63f5fae205590e6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4767,13 +4767,13 @@
       "questionText": "Choose the correct structure of picric acid.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2crgq2/c3cbc1dd-3b47-4d42-8b53-70483ae3d588/95f0cac0-e81f-11ee-8788-37c3dae4e435/file-1lu2crgq4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2crxbu/5eaa1737-21d0-4710-9f4f-355d33836392/a2c42da0-e81f-11ee-8788-37c3dae4e435/file-1lu2crxbv.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2csb84/5d640966-7cca-4afd-aab3-aef3a7954db3/ad804940-e81f-11ee-8788-37c3dae4e435/file-1lu2csb85.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2cso1f/b051f99d-f867-4a2a-8855-1b37d16030ac/b7665030-e81f-11ee-8788-37c3dae4e435/file-1lu2cso1g.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_165983b92e7ea5a31edc3c96.png)",
+        "![fig](/question-assets/viteee-pyq/img_71a8f68258dbb8304207d7cf.png)",
+        "![fig](/question-assets/viteee-pyq/img_e7eefcea5661cdb697838940.png)",
+        "![fig](/question-assets/viteee-pyq/img_b1e3044b6a74ded6325c522e.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The formula of picric acid is $$\\mathrm{C}_6 \\mathrm{H}_2 \\mathrm{OH}\\left(\\mathrm{N}_2 \\mathrm{O}\\right)_3$$. Its IUPAC name is 2, 4, 6-trinitrophenol.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2ctuxa/3ad7135e-e2d4-48ec-90c1-5e953585fd4e/d88725f0-e81f-11ee-8788-37c3dae4e435/file-1lu2ctuxb.png?format=png)",
+      "explanation": "The formula of picric acid is $$\\mathrm{C}_6 \\mathrm{H}_2 \\mathrm{OH}\\left(\\mathrm{N}_2 \\mathrm{O}\\right)_3$$. Its IUPAC name is 2, 4, 6-trinitrophenol.\n\n![fig](/question-assets/viteee-pyq/img_9ab20fe610423d0129614da8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4816,16 +4816,16 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dpi2g/8e34a959-146c-41a8-aa1f-8a408038c44e/487d1380-e823-11ee-8788-37c3dae4e435/file-1lu2dpi2h.png?format=png)",
+      "questionText": "![fig](/question-assets/viteee-pyq/img_745b896d57ebfff14f095074.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dq36c/ea25a8c8-a21b-4dc3-b74a-d8e09abc37ad/58cb4540-e823-11ee-8788-37c3dae4e435/file-1lu2dq36d.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dqkrq/a813001f-4364-47f4-a3d4-3e9c660f0505/66629460-e823-11ee-8788-37c3dae4e435/file-1lu2dqkrr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dr17y/29549d36-ce6d-4478-9134-9574a24ae949/7317c0e0-e823-11ee-8788-37c3dae4e435/file-1lu2dr17z.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2drnkt/9ddbe2ff-f123-4f2d-a007-369fbf100c41/845cfcd0-e823-11ee-8788-37c3dae4e435/file-1lu2drnku.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_29cdd75d1b7cac9a7caa94ba.png)",
+        "![fig](/question-assets/viteee-pyq/img_331672b1bebdd4ca9be613bd.png)",
+        "![fig](/question-assets/viteee-pyq/img_a948a870aae5f59370153004.png)",
+        "![fig](/question-assets/viteee-pyq/img_c1f126233347cfb738359265.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dv9ao/77168bf3-1765-4473-97df-7867d16470b9/e8914d00-e823-11ee-8788-37c3dae4e435/file-1lu2dv9ap.png?format=png)",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_0d2a79d05b9a6bd78a4107c0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4894,16 +4894,16 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "In a set of reactions $$m$$-bromobenzoic acid gave a product $$D$$. Identify the product $$D$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dxr15/8d7e5aee-bf05-4570-8ab7-87ab6d838765/2de2d090-e824-11ee-8788-37c3dae4e435/file-1lu2dxr16.png?format=png)",
+      "questionText": "In a set of reactions $$m$$-bromobenzoic acid gave a product $$D$$. Identify the product $$D$$.\n\n![fig](/question-assets/viteee-pyq/img_66bce75c5408f08adf0fe103.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dylkx/7b80b8b8-2b63-416d-a17d-3070e3b5a211/457c1310-e824-11ee-8788-37c3dae4e435/file-1lu2dylky.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dz312/b08fa18e-fde5-4ba6-a6a8-b05d276ece4f/52f68b60-e824-11ee-8788-37c3dae4e435/file-1lu2dz313.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dzjd9/055270ed-5976-4a4f-8dfd-e16442897949/5f9597d0-e824-11ee-8788-37c3dae4e435/file-1lu2dzjda.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2e08m0/3718eabc-9eb0-41c5-9edb-3fa40c143790/73158180-e824-11ee-8788-37c3dae4e435/file-1lu2e08m1.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_e6baa758d6e70ca27f6a78a2.png)",
+        "![fig](/question-assets/viteee-pyq/img_3fa1308eee820946b8a5fe22.png)",
+        "![fig](/question-assets/viteee-pyq/img_808e1c82a8c987bf792f22d6.png)",
+        "![fig](/question-assets/viteee-pyq/img_a32186735580c3bd36778194.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2e11zy/9b23f426-019d-44e1-85c5-5c153537a0cb/89c8f7e0-e824-11ee-8788-37c3dae4e435/file-1lu2e11zz.png?format=png)",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_ab4c271c63eb56a8a618bbd0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4955,7 +4955,7 @@
         "A - (IV), B - (III), C - (I), D - (II)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu27mj02/4e994b72-7356-4dbb-8a01-3a61ab54bab2/7f01e920-e80b-11ee-bc9c-4f83b93bca62/file-1lu27mj03.png?format=png)\n\nThus, the correct order is\n\n$$\\mathrm{A} \\rightarrow \\mathrm{III}, \\mathrm{B} \\rightarrow \\mathrm{IV}, \\mathrm{C} \\rightarrow \\mathrm{II}, \\mathrm{D} \\rightarrow \\mathrm{I}.$$",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_6c0882b493ef366def431932.png)\n\nThus, the correct order is\n\n$$\\mathrm{A} \\rightarrow \\mathrm{III}, \\mathrm{B} \\rightarrow \\mathrm{IV}, \\mathrm{C} \\rightarrow \\mathrm{II}, \\mathrm{D} \\rightarrow \\mathrm{I}.$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5024,7 +5024,7 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "The following compound is used as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dkydl/865b7f28-d1fc-4408-b5f9-a83e0d49bde6/ca0a9f90-e822-11ee-8788-37c3dae4e435/file-1lu2dkydm.png?format=png)",
+      "questionText": "The following compound is used as\n\n![fig](/question-assets/viteee-pyq/img_b8ea54c86e6c0105a69ace39.png)",
       "questionType": "single_correct",
       "options": [
         "an anti-inflammatory compound",
@@ -5033,7 +5033,7 @@
         "antiseptic"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The chemical substance which are used to relieve pain is known as analgesics, e.g., aspirin (2-acetoxy benzoic acid)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dk3z7/9d289fa2-22dd-4969-97e8-09a3cb1fb1da/b28ef730-e822-11ee-8788-37c3dae4e435/file-1lu2dk3z8.png?format=png)",
+      "explanation": "The chemical substance which are used to relieve pain is known as analgesics, e.g., aspirin (2-acetoxy benzoic acid)\n\n![fig](/question-assets/viteee-pyq/img_8a91e81fe1d2d18bd4fc3aed.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5111,7 +5111,7 @@
         "Linkage isomerism"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Geometrical isomerism is shown by $$\\left[\\mathrm{Co}\\left(\\mathrm{NH}_3\\right)_4 \\mathrm{Cl}_2\\right]^{+}$$ complex as it is octahedral complex with formula $$\\left[\\mathrm{MX}_2 \\mathrm{~L}_4\\right]$$. The given complex have 2 isomers, i.e., cis and trans.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu28zca3/a8b525b0-6b45-4357-9b32-e07d6be4b27e/cc769bb0-e810-11ee-9416-0f370c03dd62/file-1lu28zca4.png?format=png)",
+      "explanation": "Geometrical isomerism is shown by $$\\left[\\mathrm{Co}\\left(\\mathrm{NH}_3\\right)_4 \\mathrm{Cl}_2\\right]^{+}$$ complex as it is octahedral complex with formula $$\\left[\\mathrm{MX}_2 \\mathrm{~L}_4\\right]$$. The given complex have 2 isomers, i.e., cis and trans.\n\n![fig](/question-assets/viteee-pyq/img_32572d1fa1ae15710ff5923b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5232,7 +5232,7 @@
       "examType": "VITEEE",
       "year": 2022,
       "shiftOrSet": "Viteee 2022",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2ddt7w/a4924515-039b-41c9-8dc7-c1b2eca41e36/036496c0-e822-11ee-8788-37c3dae4e435/file-1lu2ddt7x.png?format=png)\n\nThe catalyst 'X' can be",
+      "questionText": "![fig](/question-assets/viteee-pyq/img_adc99dcae87262cbb3914fe7.png)\n\nThe catalyst 'X' can be",
       "questionType": "single_correct",
       "options": [
         "$$\\mathrm{BH}_3 \\cdot \\mathrm{THF} / \\mathrm{H}_2 \\mathrm{O}_2 \\cdot \\mathrm{OH}^{-}$$",
@@ -5241,7 +5241,7 @@
         "$$\\mathrm{H}_3 \\mathrm{O}^{+}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\mathrm{BH}_3 \\cdot \\mathrm{THF} / \\mathrm{H}_2 \\mathrm{O}_2 \\cdot \\mathrm{OH}^{-}$$ gives alcohol by anti-Markownikoff's rule.\n\n$$\\bullet ~\\mathrm{Hg}\\left(\\mathrm{CH}_3 \\mathrm{COO}\\right)_2 / \\mathrm{NaBH}_4, \\mathrm{OH}^{-}$$ gives alcohol by Markownikoff's rule without rearrangement. There is no carbocation intermediate is formed in this reaction.\n\n$$\\bullet ~\\mathrm{H}_2 / \\mathrm{Cu} - \\mathrm{Zn}$$ gives alkane and $$\\mathrm{H}_3 \\mathrm{O}^{+}$$ (hydration) gives alcohol by Markownikoff's rule and carbocation intermediate can undergo rearrangement.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2dipkz/bb1724c8-ff6f-426d-a805-0f53afd62491/8ba12530-e822-11ee-8788-37c3dae4e435/file-1lu2dipl0.png?format=png)",
+      "explanation": "$$\\mathrm{BH}_3 \\cdot \\mathrm{THF} / \\mathrm{H}_2 \\mathrm{O}_2 \\cdot \\mathrm{OH}^{-}$$ gives alcohol by anti-Markownikoff's rule.\n\n$$\\bullet ~\\mathrm{Hg}\\left(\\mathrm{CH}_3 \\mathrm{COO}\\right)_2 / \\mathrm{NaBH}_4, \\mathrm{OH}^{-}$$ gives alcohol by Markownikoff's rule without rearrangement. There is no carbocation intermediate is formed in this reaction.\n\n$$\\bullet ~\\mathrm{H}_2 / \\mathrm{Cu} - \\mathrm{Zn}$$ gives alkane and $$\\mathrm{H}_3 \\mathrm{O}^{+}$$ (hydration) gives alcohol by Markownikoff's rule and carbocation intermediate can undergo rearrangement.\n\n![fig](/question-assets/viteee-pyq/img_233ab5d288ec945b89fb1998.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5267,7 +5267,7 @@
         "5%"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, $$\\mathrm{pH}=11$$ and $$\\mathrm{pK}_{\\mathrm{a}}=4.75$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu294tw1/66c20fb0-d579-4c4c-86cf-9228b2e5c89f/651cac10-e811-11ee-99e7-d58f8dcc56a1/file-1lu294tw2.png?format=png)\n\nAs $$\\mathrm{pH}=11$$\n\n$$\\begin{aligned}\n\\therefore-\\log \\left[\\mathrm{H}^{+}\\right] & =11 \\\\\n{\\left[\\mathrm{H}^{+}\\right] } & =10^{-11} \\\\\n\\text { and }\\left[\\mathrm{OH}^{-}\\right] & =10^{-3}=\\mathrm{C} \\alpha\n\\end{aligned}$$\n\nWe know, $$\\left[\\mathrm{H}^{+}\\right]\\left[\\mathrm{OH}^{-}\\right]=10^{-14}$$\n\nSince, $$C=0.05$$\n\n$$\\begin{aligned}\n& \\therefore(0.05) \\alpha=10^{-3} \\\\\n& \\Rightarrow \\alpha=\\frac{10^{-3}}{0.05}=2 \\times 10^{-2} \\text { or } \\alpha=2 \\% .\n\\end{aligned}$$",
+      "explanation": "Given, $$\\mathrm{pH}=11$$ and $$\\mathrm{pK}_{\\mathrm{a}}=4.75$$\n\n![fig](/question-assets/viteee-pyq/img_f0899bfd5bf8d83ea46f6807.png)\n\nAs $$\\mathrm{pH}=11$$\n\n$$\\begin{aligned}\n\\therefore-\\log \\left[\\mathrm{H}^{+}\\right] & =11 \\\\\n{\\left[\\mathrm{H}^{+}\\right] } & =10^{-11} \\\\\n\\text { and }\\left[\\mathrm{OH}^{-}\\right] & =10^{-3}=\\mathrm{C} \\alpha\n\\end{aligned}$$\n\nWe know, $$\\left[\\mathrm{H}^{+}\\right]\\left[\\mathrm{OH}^{-}\\right]=10^{-14}$$\n\nSince, $$C=0.05$$\n\n$$\\begin{aligned}\n& \\therefore(0.05) \\alpha=10^{-3} \\\\\n& \\Rightarrow \\alpha=\\frac{10^{-3}}{0.05}=2 \\times 10^{-2} \\text { or } \\alpha=2 \\% .\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5319,7 +5319,7 @@
         "3,3-dimethyl-1-butene"
       ],
       "correctOptionIndex": 0,
-      "explanation": "A is alkene with a chiral centre\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu2docdq/97bde5cf-98fd-45b2-a2c7-8ed946e3303b/28495ce0-e823-11ee-8788-37c3dae4e435/file-1lu2docdr.png?format=png)",
+      "explanation": "A is alkene with a chiral centre\n\n![fig](/question-assets/viteee-pyq/img_b12c0ab39dd7948ad61fb627.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5501,7 +5501,7 @@
         "$$\\mathrm{NaHCO}_3$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lu272wal/6128effe-a17c-4315-80bc-ce5d45b9a698/5d17bad0-e809-11ee-bc9c-4f83b93bca62/file-1lu272wam.png?format=png)\n\n$$\\therefore$$ X is NaHCO$$_3$$.",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_05de6c9492bca071caace2fb.png)\n\n$$\\therefore$$ X is NaHCO$$_3$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7468,7 +7468,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "0.5 mole of an ideal gas at constant temperature $$27^{\\circ} \\mathrm{C}$$ kept inside a cylinder of length $$L$$ and cross-section $$A$$ closed by a massless piston. The cylinder is attached with a conducting rod of length L$$_1$$ cross-section area $$(1 / 9) \\mathrm{m}^2$$ and thermal conductivity $$k_1$$ whose other end is maintained at $$0^{\\circ} \\mathrm{C}$$. If piston is moved such that rate of heat flow through the conduction rod is constant then velocity of piston when it is at height $$L / 2$$ from the bottom of cylinder is (neglect any kind of heat loss from system)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmdb3fj/ca58e7d2-c8ff-4a15-97d2-4c892a50e000/2d76d200-df55-11ee-841f-e544a1721864/file-1ltmdb3fk.png?format=png)",
+      "questionText": "0.5 mole of an ideal gas at constant temperature $$27^{\\circ} \\mathrm{C}$$ kept inside a cylinder of length $$L$$ and cross-section $$A$$ closed by a massless piston. The cylinder is attached with a conducting rod of length L$$_1$$ cross-section area $$(1 / 9) \\mathrm{m}^2$$ and thermal conductivity $$k_1$$ whose other end is maintained at $$0^{\\circ} \\mathrm{C}$$. If piston is moved such that rate of heat flow through the conduction rod is constant then velocity of piston when it is at height $$L / 2$$ from the bottom of cylinder is (neglect any kind of heat loss from system)\n\n![fig](/question-assets/viteee-pyq/img_c25a54eae3ad149066c0e930.png)",
       "questionType": "single_correct",
       "options": [
         "$$(\\mathrm{k} / R) \\mathrm{m} / \\mathrm{s}$$",
@@ -7546,7 +7546,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Three blocks of masses $$m_1, m_2$$ and $$m_3$$ are connected by massless strings, as shown, on a frictionless table. They are pulled with a force, $$T_3=40 \\mathrm{~N}$$. If $$m_1=10 \\mathrm{~kg}, m_2=8 \\mathrm{~kg}$$ and $$m_3=2 \\mathrm{~kg}$$, the tension $$T_2$$ will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmdgi6g/fb1a5cbc-7994-49a6-aa0e-ec5ccbb56633/c3e6c880-df55-11ee-841f-e544a1721864/file-1ltmdgi6h.png?format=png)",
+      "questionText": "Three blocks of masses $$m_1, m_2$$ and $$m_3$$ are connected by massless strings, as shown, on a frictionless table. They are pulled with a force, $$T_3=40 \\mathrm{~N}$$. If $$m_1=10 \\mathrm{~kg}, m_2=8 \\mathrm{~kg}$$ and $$m_3=2 \\mathrm{~kg}$$, the tension $$T_2$$ will be\n\n![fig](/question-assets/viteee-pyq/img_757ba7ab3808ee2d5ce9cd12.png)",
       "questionType": "single_correct",
       "options": [
         "20 N",
@@ -7650,7 +7650,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Two parallel conductors carry current in opposite directions as shown in the figure. One conductor carries a current of $$20 \\mathrm{~A}$$. Point $$C$$ is a distance $$d / 2$$ to the right of a 20 A current. If $$d=18 \\mathrm{~cm}$$ and $$i$$ is adjusted so that the magnetic field at $$C$$ is zero, the value of the current $$i$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmbauke/c14fe367-12d4-4709-86cf-571ea0a77753/545b75e0-df4d-11ee-841f-e544a1721864/file-1ltmbaukf.png?format=png)",
+      "questionText": "Two parallel conductors carry current in opposite directions as shown in the figure. One conductor carries a current of $$20 \\mathrm{~A}$$. Point $$C$$ is a distance $$d / 2$$ to the right of a 20 A current. If $$d=18 \\mathrm{~cm}$$ and $$i$$ is adjusted so that the magnetic field at $$C$$ is zero, the value of the current $$i$$ is\n\n![fig](/question-assets/viteee-pyq/img_2610021e8842c265e58893f2.png)",
       "questionType": "single_correct",
       "options": [
         "100 A",
@@ -7754,7 +7754,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmcjc40/c7673dbd-1dfa-433d-82d7-4a0d00c80dd9/29835810-df52-11ee-841f-e544a1721864/file-1ltmcjc41.png?format=png)\n\nA uniform cube of side $a$ and mass $m$ rests on a rough horizontal table. A horizontal force $F$ is applied normal to one of the faces at a point that is directly above the centre of the faces at a point that is directly above the centre of the face at a height 3a/4 above the base. The minimum value of F for which the cube begins to topple an edge is (assume that cube does not slide)",
+      "questionText": "![fig](/question-assets/viteee-pyq/img_6fd3334052cf83606b05cfbe.png)\n\nA uniform cube of side $a$ and mass $m$ rests on a rough horizontal table. A horizontal force $F$ is applied normal to one of the faces at a point that is directly above the centre of the faces at a point that is directly above the centre of the face at a height 3a/4 above the base. The minimum value of F for which the cube begins to topple an edge is (assume that cube does not slide)",
       "questionType": "single_correct",
       "options": [
         "(mg)/3",
@@ -7763,7 +7763,7 @@
         "(3 mg)/4"
       ],
       "correctOptionIndex": 2,
-      "explanation": "For toppling about edge $$x x^{\\prime}$$.\n\nAt the moment of topping, the normal force passes through axis $$x x^{\\prime}$$.\n\n$$F_{\\min } \\times \\frac{3 a}{4}=m g \\frac{a}{2} \\text { or } F_{\\min }=\\frac{2 m g}{3}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmciauw/1d1af9c5-3aaf-46e1-8f2a-a741222dac51/0cbc6690-df52-11ee-841f-e544a1721864/file-1ltmciaux.png?format=png)",
+      "explanation": "For toppling about edge $$x x^{\\prime}$$.\n\nAt the moment of topping, the normal force passes through axis $$x x^{\\prime}$$.\n\n$$F_{\\min } \\times \\frac{3 a}{4}=m g \\frac{a}{2} \\text { or } F_{\\min }=\\frac{2 m g}{3}$$\n\n![fig](/question-assets/viteee-pyq/img_9f6e3167bf1510f5f566c9fb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7789,7 +7789,7 @@
         "$$\\frac{m v^3}{4 \\sqrt{2} g}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Angular momentum, $$L=p r_{\\perp}=m v \\cos \\theta H$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmc79ea/f939ec88-f819-4f70-ab8c-b814f5c7aa46/d9b4b320-df50-11ee-841f-e544a1721864/file-1ltmc79eb.png?format=png)\n\n$$$L=m v \\frac{1}{\\sqrt{2}} \\cdot \\frac{v^2 \\sin ^2 45^{\\circ}}{2 g} \\Rightarrow L=\\frac{m v^3}{4 \\sqrt{2} g}$$$",
+      "explanation": "Angular momentum, $$L=p r_{\\perp}=m v \\cos \\theta H$$\n\n![fig](/question-assets/viteee-pyq/img_9a88cb4fabcb59d1ddf8d669.png)\n\n$$$L=m v \\frac{1}{\\sqrt{2}} \\cdot \\frac{v^2 \\sin ^2 45^{\\circ}}{2 g} \\Rightarrow L=\\frac{m v^3}{4 \\sqrt{2} g}$$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7832,7 +7832,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Assuming the diodes to be of silicon with forward resistance zero, the current $$i$$ in the following circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmat48l/3c4a5cb8-fb3a-4b34-972e-d15672711f9a/6743c560-df4b-11ee-841f-e544a1721864/file-1ltmat48n.png?format=png)",
+      "questionText": "Assuming the diodes to be of silicon with forward resistance zero, the current $$i$$ in the following circuit is\n\n![fig](/question-assets/viteee-pyq/img_56aadd9bc80f0e4e590a898f.png)",
       "questionType": "single_correct",
       "options": [
         "0",
@@ -7936,7 +7936,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "The reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhb4jf/c659fd9b-b5be-4e01-934c-0751323479dd/d2d608b0-df64-11ee-a67b-93b146cb4ad5/file-1ltmhb4jg.png?format=png)\n is called",
+      "questionText": "The reaction,\n\n![fig](/question-assets/viteee-pyq/img_87bd20650ad5d0026958555b.png)\n is called",
       "questionType": "single_correct",
       "options": [
         "Williamson synthesis",
@@ -7945,7 +7945,7 @@
         "Gattermann-Koch reaction"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction of alkyl halides with sodium alkoxide or sodium phenoxide to form ethers is called Williamson synthesis. Here, in this reaction alkyl halide should be primary and alkoxide, should be bulkier as shown below,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmha6cj/be2f926f-7cee-4334-9f2f-a199b8ae0e03/b86c8f30-df64-11ee-a67b-93b146cb4ad5/file-1ltmha6ck.png?format=png)",
+      "explanation": "The reaction of alkyl halides with sodium alkoxide or sodium phenoxide to form ethers is called Williamson synthesis. Here, in this reaction alkyl halide should be primary and alkoxide, should be bulkier as shown below,\n\n![fig](/question-assets/viteee-pyq/img_ba9f1b0c9b13fdd9a6cbc05b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7971,7 +7971,7 @@
         "None of these"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction is represented as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmg61c/b0ca98bb-52a7-4c0d-9248-1e49e07d9e2f/ecaf3900-df78-11ee-bda5-a3731e814987/file-1ltmmg61d.png?format=png)",
+      "explanation": "The reaction is represented as\n\n![fig](/question-assets/viteee-pyq/img_27c153f28972a0d9d5581806.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8014,7 +8014,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Glucose contains $$-\\mathrm{CHO}$$ group and \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmi4h2/39ea90a1-6271-4b51-bce1-3daca35390dc/23185c60-df79-11ee-bda5-a3731e814987/file-1ltmmi4h3.png?format=png)\n \nWhich of the following solution or reagent can be used to distinguish these two compounds?",
+      "questionText": "Glucose contains $$-\\mathrm{CHO}$$ group and \n![fig](/question-assets/viteee-pyq/img_91422a713be26a0a73d587ad.png)\n \nWhich of the following solution or reagent can be used to distinguish these two compounds?",
       "questionType": "single_correct",
       "options": [
         "Fehling's solution",
@@ -8049,7 +8049,7 @@
         "four"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Combination of four amino acid units gives a linear tetrapeptide, in which three peptide bonds are present.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltme0b2p/d14f2303-a7df-497c-a4a7-34cc94d0694b/ea98b810-df57-11ee-841f-e544a1721864/file-1ltme0b2q.png?format=png)",
+      "explanation": "Combination of four amino acid units gives a linear tetrapeptide, in which three peptide bonds are present.\n\n![fig](/question-assets/viteee-pyq/img_ad258f50162ef8cafe07fd32.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8069,13 +8069,13 @@
       "questionText": "The acidic strength of following compounds are in the order",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhnicv/b5eb3c9e-bbbb-428b-9fb2-018b582f550c/2b3843f0-df66-11ee-a67b-93b146cb4ad5/file-1ltmhnicw.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhocmj/8788c072-9757-4e03-885e-b4dc9d3dd514/4299fbb0-df66-11ee-a67b-93b146cb4ad5/file-1ltmhocmk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmm04w5/8308d596-5684-4b02-8ec4-84440d8efa83/2edad660-df77-11ee-bda5-a3731e814987/file-1ltmm04w6.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmm571a/0fdefe95-77f4-4ebe-a735-35365c975693/bb8e1fe0-df77-11ee-bda5-a3731e814987/file-1ltmm571b.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_be542b5eca3f982d521bbf8c.png)",
+        "![fig](/question-assets/viteee-pyq/img_fe10fae8678f7574ba17cd53.png)",
+        "![fig](/question-assets/viteee-pyq/img_1168ba4076e5f9f6627efe0d.png)",
+        "![fig](/question-assets/viteee-pyq/img_d44fd9f82a073dc02b07df93.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In a carboxylic acid group the presence of halogens on adjacent carbons increases the acidity of the carboxylic acid group by stabilising the carboxylate ion (conjugate base).\n\n$$-\\mathrm{CH}_3$$ group shows + $$I$$-effect and increases electron density and destabilise the carboxylate ion (conjugate base). So, decreases acidic strength.\n\nHence, the order of decreasing acidic strength\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhmadq/031c7322-8733-4635-980c-2b19eba2c5d3/093ff9f0-df66-11ee-a67b-93b146cb4ad5/file-1ltmhmadr.png?format=png)",
+      "explanation": "In a carboxylic acid group the presence of halogens on adjacent carbons increases the acidity of the carboxylic acid group by stabilising the carboxylate ion (conjugate base).\n\n$$-\\mathrm{CH}_3$$ group shows + $$I$$-effect and increases electron density and destabilise the carboxylate ion (conjugate base). So, decreases acidic strength.\n\nHence, the order of decreasing acidic strength\n\n![fig](/question-assets/viteee-pyq/img_be4bd771af7495b9e13f25eb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8153,7 +8153,7 @@
         "square planar"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$\\mathrm{XeOF}_4$$ has square pyramidal structure. In $$\\mathrm{XeOF}_4, \\mathrm{Xe}$$ is $$s p^3 d^2$$-hybridised and has 5 bond-pairs and 1 lone-pair of electrons.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmfm1u6/e19dcf57-fbd0-442f-a03c-e4ee23795e71/30643ee0-df5e-11ee-8cd5-f3532099f629/file-1ltmfm1u7.png?format=png)",
+      "explanation": "$$\\mathrm{XeOF}_4$$ has square pyramidal structure. In $$\\mathrm{XeOF}_4, \\mathrm{Xe}$$ is $$s p^3 d^2$$-hybridised and has 5 bond-pairs and 1 lone-pair of electrons.\n\n![fig](/question-assets/viteee-pyq/img_f3b77286da5b46b4ec488531.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8179,7 +8179,7 @@
         "$$\\mathrm{NH}_3$$ undergoes umbrella inversion"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Boiling point of ammonia $$(\\mathrm{NH}_3)$$\nis much higher than phosphine $$(\\mathrm{PH}_3)$$. It is due to extensive inter molecular hydrogen bonding found in ammonia.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmfpvfh/2bd18537-5f5d-45b6-aa4b-aed751073fd4/9aad90d0-df5e-11ee-8cd5-f3532099f629/file-1ltmfpvfi.png?format=png)",
+      "explanation": "Boiling point of ammonia $$(\\mathrm{NH}_3)$$\nis much higher than phosphine $$(\\mathrm{PH}_3)$$. It is due to extensive inter molecular hydrogen bonding found in ammonia.\n\n![fig](/question-assets/viteee-pyq/img_2793dff2e200717b438c73cb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8205,7 +8205,7 @@
         "1.234"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmf3pik/cbcd7a76-e1b7-41ab-a026-b76369fac945/324ee2c0-df5c-11ee-8cd5-f3532099f629/file-1ltmf3pil.png?format=png)\n\n$$\\begin{aligned}\nK_C & =\\frac{[\\mathrm{HI}]^2}{\\left[\\mathrm{H}_2\\right]\\left[\\mathrm{I}_2\\right]}=\\frac{(1)^2}{(0.3)(0.3)} \\\\\n& =\\frac{1}{0.09}=11.11\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_47bec898310ee7ac21faf557.png)\n\n$$\\begin{aligned}\nK_C & =\\frac{[\\mathrm{HI}]^2}{\\left[\\mathrm{H}_2\\right]\\left[\\mathrm{I}_2\\right]}=\\frac{(1)^2}{(0.3)(0.3)} \\\\\n& =\\frac{1}{0.09}=11.11\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8231,7 +8231,7 @@
         "The plot of concentration of reactant versus time is linear with positive slope and non-zero intercept."
       ],
       "correctOptionIndex": 2,
-      "explanation": "For zero order reaction, rate of reaction is independent of concentration of reactants.\n\n$$\\frac{d x}{d t}=k[A]$$\n\nUnit of rate constant is concentration time$$^{-1}$$. For a zero order reaction, the plot of concentration of reactant versus time is a straight line (linear) with a negative slope and non-zero intercept.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmghnhr/6eaf69b1-6ae9-41a7-9200-2ca38123e7a9/9f342300-df61-11ee-a67b-93b146cb4ad5/file-1ltmghnhs.png?format=png)",
+      "explanation": "For zero order reaction, rate of reaction is independent of concentration of reactants.\n\n$$\\frac{d x}{d t}=k[A]$$\n\nUnit of rate constant is concentration time$$^{-1}$$. For a zero order reaction, the plot of concentration of reactant versus time is a straight line (linear) with a negative slope and non-zero intercept.\n\n![fig](/question-assets/viteee-pyq/img_3eb35496d3092e8e9f50828c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8277,13 +8277,13 @@
       "questionText": "In a set of reactions nitrobenzene gave a product $$C$$. Identify the product $$C$$.\n\n$$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{NO}_2 \\xrightarrow{\\mathrm{Fe} / \\mathrm{HCl}} A \\xrightarrow[273 \\mathrm{~K}]{\\mathrm{NaNO}_2 / \\mathrm{HCl}} B \\xrightarrow[\\Delta]{\\mathrm{H}_2 \\mathrm{O} / \\mathrm{H}^{+}} C$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmscka/437d72bc-fc22-4614-8c03-33f380cc6f4f/3f6f7fa0-df7a-11ee-bda5-a3731e814987/file-1ltmmsckb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmspf1/cc542d4e-e775-4bcb-8d84-c3b8db932292/495d75d0-df7a-11ee-bda5-a3731e814987/file-1ltmmspf2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmt42y/1bbc2333-f98d-4621-b665-6593b82eb862/54b164a0-df7a-11ee-bda5-a3731e814987/file-1ltmmt42z.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmtliy/86bc2123-ed7b-411b-b012-040cb7fdc492/622b19a0-df7a-11ee-bda5-a3731e814987/file-1ltmmtliz.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_e63ddb0297ad87f364fbc4c1.png)",
+        "![fig](/question-assets/viteee-pyq/img_b2c6d100e26a1bfccd66f042.png)",
+        "![fig](/question-assets/viteee-pyq/img_df79e9aa757270bb84cf276d.png)",
+        "![fig](/question-assets/viteee-pyq/img_2700c3598a5d5a72987cc398.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction is represented as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmun32/2054e7d9-d024-4898-bdad-740531f0c241/7f2e77e0-df7a-11ee-bda5-a3731e814987/file-1ltmmun33.png?format=png)",
+      "explanation": "The reaction is represented as\n\n![fig](/question-assets/viteee-pyq/img_300fb6de03fb73cf53635a4a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8300,16 +8300,16 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Which of the following products is formed in the given reaction?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhcyty/09f12bc9-3c86-4a44-86c1-cae9795ebe6f/060b9f60-df65-11ee-a67b-93b146cb4ad5/file-1ltmhcytz.png?format=png)",
+      "questionText": "Which of the following products is formed in the given reaction?\n\n![fig](/question-assets/viteee-pyq/img_fb65f6f86a2df3e4d7d916fb.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhdduz/48257caf-7580-47d3-9c36-53d866b3bf91/11a793b0-df65-11ee-a67b-93b146cb4ad5/file-1ltmhddv0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhdsos/52cd0378-623c-42e0-ab0e-4647374fd36f/1d1bdbc0-df65-11ee-a67b-93b146cb4ad5/file-1ltmhdsot.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhe5w7/183fed3d-8741-4903-b704-d97448a58e4c/274f6670-df65-11ee-a67b-93b146cb4ad5/file-1ltmhe5w8.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhelu8/adaa7864-d781-4fd6-b245-c8ebc9e2fa53/33a0a100-df65-11ee-a67b-93b146cb4ad5/file-1ltmhelu9.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_a7473a3a70d5d97ab93021a2.png)",
+        "![fig](/question-assets/viteee-pyq/img_d775af90ace8f83e9ba78228.png)",
+        "![fig](/question-assets/viteee-pyq/img_2e8d68ed4ff7f3414e6012cd.png)",
+        "![fig](/question-assets/viteee-pyq/img_a3ce30ec1c7a06191d1ad2bf.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Aniline reacts with bromine water at room temperature to give white precipitate of $$2,4,6$$ - tribromoaniline. The reaction involved is as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmhj7yp/5f8d1718-84da-4dd5-8b9d-e9844cbf4891/b3f45810-df65-11ee-a67b-93b146cb4ad5/file-1ltmhj7yq.png?format=png)",
+      "explanation": "Aniline reacts with bromine water at room temperature to give white precipitate of $$2,4,6$$ - tribromoaniline. The reaction involved is as follows.\n\n![fig](/question-assets/viteee-pyq/img_88a0a30c867bf1a3bc1375d0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8335,7 +8335,7 @@
         "II and IV"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\left[\\mathrm{Co}\\left(\\mathrm{NH}_3\\right)_6\\right]^{3+}$$ and $$\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]^{4-}$$, inner orbital complex ions are diamagnetic.\n\n$$\\left[\\mathrm{Co}\\left(\\mathrm{NH}_3\\right)_6\\right]^{3+}$$ oxidation state of $$\\mathrm{Co}$$ in is +3.\n\nElectronic configuration of $$\\mathrm{Co}^{3+}=[\\mathrm{Ar}] 3 d^6$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmn3p3l/c0aefa69-5276-4055-ba33-7b86acd927d1/7b052410-df7b-11ee-bda5-a3731e814987/file-1ltmn3p3m.png?format=png)\n\nAs NH$$_3$$ is a strong field ligand thus, pairing of electrons takes place.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmn4nz9/8cb1cecd-14f9-4c46-8117-00a657fed35f/95f6b950-df7b-11ee-bda5-a3731e814987/file-1ltmn4nza.png?format=png)\n\nIn $$\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]^{4-}$$ oxidation state of $$\\mathrm{Fe}$$ is +2. E.C of $$\\mathrm{Fe}^{2+}=[\\mathrm{Ar}] 3 d^6$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmn89r0/6fcf18c2-32a4-43b9-82e7-cb178cd47f9b/fa3569c0-df7b-11ee-bda5-a3731e814987/file-1ltmn89r1.png?format=png)",
+      "explanation": "$$\\left[\\mathrm{Co}\\left(\\mathrm{NH}_3\\right)_6\\right]^{3+}$$ and $$\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]^{4-}$$, inner orbital complex ions are diamagnetic.\n\n$$\\left[\\mathrm{Co}\\left(\\mathrm{NH}_3\\right)_6\\right]^{3+}$$ oxidation state of $$\\mathrm{Co}$$ in is +3.\n\nElectronic configuration of $$\\mathrm{Co}^{3+}=[\\mathrm{Ar}] 3 d^6$$\n\n![fig](/question-assets/viteee-pyq/img_12655467032a4abcb6684ec7.png)\n\nAs NH$$_3$$ is a strong field ligand thus, pairing of electrons takes place.\n\n![fig](/question-assets/viteee-pyq/img_72bc3504211c59729d81e425.png)\n\nIn $$\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]^{4-}$$ oxidation state of $$\\mathrm{Fe}$$ is +2. E.C of $$\\mathrm{Fe}^{2+}=[\\mathrm{Ar}] 3 d^6$$\n\n![fig](/question-assets/viteee-pyq/img_0bf1e5b3f2529cd4c07cf965.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8361,7 +8361,7 @@
         "1"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmgkvk1/e886feb0-32c8-45cc-b441-cf50ed006af2/f8dbf310-df61-11ee-a67b-93b146cb4ad5/file-1ltmgkvk2.png?format=png)\n\nThus, the total number of metal-metal bond = 1.",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_1b9da3602dfa622abbf3aedd.png)\n\nThus, the total number of metal-metal bond = 1.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8491,7 +8491,7 @@
         "Hexabromocyclohexane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In the given compounds, only acetophenone is formed by substitution. Whereas, other compounds are prepared by addition reactions. Acetophenone is prepared when benzene reacts with acetyl chloride in presence of anhydrous $$\\mathrm{AlCl}_3$$ as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmx985/fcf35d2c-cce4-4cb5-a968-fb3a3d801015/c7e74250-df7a-11ee-bda5-a3731e814987/file-1ltmmx986.png?format=png)",
+      "explanation": "In the given compounds, only acetophenone is formed by substitution. Whereas, other compounds are prepared by addition reactions. Acetophenone is prepared when benzene reacts with acetyl chloride in presence of anhydrous $$\\mathrm{AlCl}_3$$ as\n\n![fig](/question-assets/viteee-pyq/img_26e30d83bd0cf06c33aa9d92.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8511,13 +8511,13 @@
       "questionText": "Addition of water to butyne occurs in acidic medium and in the presence of $$\\mathrm{Hg}^{2+}$$ ions as a catalyst. The compound obtained",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmh0i48/50707641-aa45-4e43-a7cb-9594801d99d4/ab6c9380-df63-11ee-a67b-93b146cb4ad5/file-1ltmh0i49.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmh0vjx/17be0db4-ad9e-4b85-9bd8-abbc85177a73/b5cd96d0-df63-11ee-a67b-93b146cb4ad5/file-1ltmh0vjy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmh1w5l/93e61dda-ad13-4815-9f05-95e4f2e5171a/d213e6a0-df63-11ee-a67b-93b146cb4ad5/file-1ltmh1w5m.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmh2e0p/1bbb76ab-08a9-479e-a6e0-b94e1715b881/dfe07690-df63-11ee-a67b-93b146cb4ad5/file-1ltmh2e0q.png?format=png)"
+        "![fig](/question-assets/viteee-pyq/img_bfa66bb1b967e6f3044a459d.png)",
+        "![fig](/question-assets/viteee-pyq/img_2677548079f6f1fbb0173d3f.png)",
+        "![fig](/question-assets/viteee-pyq/img_51ff5abf39fc0af18d093a45.png)",
+        "![fig](/question-assets/viteee-pyq/img_ed52dbf886ebdd8e04f1cb12.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "But-1-yne on reaction with $$\\mathrm{H}_2 \\mathrm{O}$$ in presence of $$\\mathrm{Hg}^{2+}$$ ions as a catalyst produces butan-2-one.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmh3lsd/1a6fabd7-4e39-42f8-bf4c-489df0ce1d69/01afdbd0-df64-11ee-a67b-93b146cb4ad5/file-1ltmh3lse.png?format=png)",
+      "explanation": "But-1-yne on reaction with $$\\mathrm{H}_2 \\mathrm{O}$$ in presence of $$\\mathrm{Hg}^{2+}$$ ions as a catalyst produces butan-2-one.\n\n![fig](/question-assets/viteee-pyq/img_5377f3008e4b397b6dc67c59.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8612,7 +8612,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "In the given reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmmvv7/58a86dfb-75cc-4749-acd3-c052d28e9202/a77df230-df79-11ee-bda5-a3731e814987/file-1ltmmmvv8.png?format=png)\n\nThe product P is",
+      "questionText": "In the given reaction,\n\n![fig](/question-assets/viteee-pyq/img_cdec4d9315c8b03894d7e421.png)\n\nThe product P is",
       "questionType": "single_correct",
       "options": [
         "glyptal",
@@ -8621,7 +8621,7 @@
         "dacron"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Glyptal is a condensation copolymer of ethylene glycol and phthalic acid. The reaction is represented as.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmmolfq/8de682fd-e9c6-4e85-91a5-1484d4ad7eb8/d70db260-df79-11ee-bda5-a3731e814987/file-1ltmmolfr.png?format=png)",
+      "explanation": "Glyptal is a condensation copolymer of ethylene glycol and phthalic acid. The reaction is represented as.\n\n![fig](/question-assets/viteee-pyq/img_b72bb646e3921f947093bb33.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8881,7 +8881,7 @@
         "1.86"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmtp7jz/bf8aa63f-d2ef-455f-8053-be20780fb48d/480b10f0-df95-11ee-a0ed-b14828b387a9/file-1ltmtp7k0.png?format=png)\n\nSo,\n\n$$\\begin{aligned}\nA & =\\left|\\int_\\limits0^{1.325} x+2-\\left(x^3+1\\right) \\cdot d x\\right| \\\\\n& =\\left|\\int_\\limits0^{1.325}\\left(x-x^3+1\\right) d x\\right|=\\left[\\frac{x^2}{2}-\\frac{x^4}{4}+x\\right]_0^{1.325} \\\\\n& =[0.8778-0.7705+1.325] \\\\\n& =1.4323 \\approx 1.43 \\text { sq units }\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_e041abca44abf6ea085d2522.png)\n\nSo,\n\n$$\\begin{aligned}\nA & =\\left|\\int_\\limits0^{1.325} x+2-\\left(x^3+1\\right) \\cdot d x\\right| \\\\\n& =\\left|\\int_\\limits0^{1.325}\\left(x-x^3+1\\right) d x\\right|=\\left[\\frac{x^2}{2}-\\frac{x^4}{4}+x\\right]_0^{1.325} \\\\\n& =[0.8778-0.7705+1.325] \\\\\n& =1.4323 \\approx 1.43 \\text { sq units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8907,7 +8907,7 @@
         "6 sq units"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The points in the required region satisfy\n\n$$4 \\leq x^2+y^2 \\leq 2(|x|+|y|)\\quad \\text{.... (i)}$$\n\nSince, the curve (i) is symmetrical about both the axes, then the required area is 4 times the area of the region in the 1st quadrant. Therefore, it is sufficient to sketch the region and to find the area in the 1st quadrant.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmswk0n/e4a3cea9-91f2-43fa-a5dc-ad8abbb4de53/2b349670-df92-11ee-a0ed-b14828b387a9/file-1ltmswk0o.png?format=png)\n\nArea of $$\\triangle O A C=1 / 2 \\times 4=2$$ units\n\nArea of semi-circle $$=1 / 2 \\pi \\times 2=\\pi$$ unit\n\nThe curve has two curves $$x^2+y^2 \\geq 4\\left(C_1\\right)$$ and $$x^2+y^2-2 x-24 \\leq 0\\left(C_2\\right)$$\n\n$$\\therefore$$ Required area $$=A \\times$$ Area of $$A B C D A$$\n\n$$=4[($$ Area of semi-circle $$A B C A)-($$ Area of segment $$A D C A)]$$\n\n$$=4$$[(Area of semi-circle ABCA) $$-$$\n(Area of quadrant OADCO $$-$$ Area of $$\\triangle \\mathrm{OAC}$$)]\n\n$$=4[\\pi-(\\pi-2)]=8$$ sq units.",
+      "explanation": "The points in the required region satisfy\n\n$$4 \\leq x^2+y^2 \\leq 2(|x|+|y|)\\quad \\text{.... (i)}$$\n\nSince, the curve (i) is symmetrical about both the axes, then the required area is 4 times the area of the region in the 1st quadrant. Therefore, it is sufficient to sketch the region and to find the area in the 1st quadrant.\n\n![fig](/question-assets/viteee-pyq/img_bfea723449aa5af4a6036e38.png)\n\nArea of $$\\triangle O A C=1 / 2 \\times 4=2$$ units\n\nArea of semi-circle $$=1 / 2 \\pi \\times 2=\\pi$$ unit\n\nThe curve has two curves $$x^2+y^2 \\geq 4\\left(C_1\\right)$$ and $$x^2+y^2-2 x-24 \\leq 0\\left(C_2\\right)$$\n\n$$\\therefore$$ Required area $$=A \\times$$ Area of $$A B C D A$$\n\n$$=4[($$ Area of semi-circle $$A B C A)-($$ Area of segment $$A D C A)]$$\n\n$$=4$$[(Area of semi-circle ABCA) $$-$$\n(Area of quadrant OADCO $$-$$ Area of $$\\triangle \\mathrm{OAC}$$)]\n\n$$=4[\\pi-(\\pi-2)]=8$$ sq units.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9297,7 +9297,7 @@
         "more than one solution"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$3 \\cos ^{-1} x-\\pi x-\\frac{\\pi}{2}=0 \\Rightarrow \\cos ^{-1} x=\\frac{\\pi x}{3}+\\frac{\\pi}{6}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmtmymd/33be8b3b-7852-4d6d-91cb-f5e10ac69259/09861f50-df95-11ee-a0ed-b14828b387a9/file-1ltmtmyme.png?format=png)\n\nFrom the above graph, there is only one positive solution.",
+      "explanation": "$$3 \\cos ^{-1} x-\\pi x-\\frac{\\pi}{2}=0 \\Rightarrow \\cos ^{-1} x=\\frac{\\pi x}{3}+\\frac{\\pi}{6}$$\n\n![fig](/question-assets/viteee-pyq/img_dcc0d095d3a955c2f310ec9c.png)\n\nFrom the above graph, there is only one positive solution.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10025,7 +10025,7 @@
         "if Statements I and II together are not sufficient to answer the question"
       ],
       "correctOptionIndex": 3,
-      "explanation": "From Statement I,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn26ez6/41db670c-8bf4-4e28-8388-cc4c9113c146/6f90b320-dfb6-11ee-834d-0998ddfba421/file-1ltn26ez7.png?format=png)\n\nFrom Statement II,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn273zi/cbad2800-8900-483e-853a-dce6ccf19c82/82e260e0-dfb6-11ee-834d-0998ddfba421/file-1ltn273zj.png?format=png)\n\nNow, from both Statements,\n\nHere, $$\\mathrm{P}$$ is either the son or daughter of R. So, we cannot find the exact relation of P to R. Hence, Statements I and II together are not sufficient to answer the question.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn28rpr/23760c9c-d59f-4f4f-983e-3fa2aeb61017/b1060df0-dfb6-11ee-834d-0998ddfba421/file-1ltn28rps.png?format=png)",
+      "explanation": "From Statement I,\n\n![fig](/question-assets/viteee-pyq/img_b764ebdd47770467b7a95e2b.png)\n\nFrom Statement II,\n\n![fig](/question-assets/viteee-pyq/img_fb2194f889300865e59286d1.png)\n\nNow, from both Statements,\n\nHere, $$\\mathrm{P}$$ is either the son or daughter of R. So, we cannot find the exact relation of P to R. Hence, Statements I and II together are not sufficient to answer the question.\n\n![fig](/question-assets/viteee-pyq/img_ed204e11f6a3fe01bbe3431a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10051,7 +10051,7 @@
         "DHLPT"
       ],
       "correctOptionIndex": 1,
-      "explanation": "From the options,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmzdxxn/ba35f1cc-7230-444e-a403-e2948001f76c/857c6db0-dfab-11ee-9a4f-933cd58b4e70/file-1ltmzdxxo.png?format=png)\n\nHence, 'YBFKT' is odd, while all are follow the same pattern.",
+      "explanation": "From the options,\n\n![fig](/question-assets/viteee-pyq/img_2437f2fd2d2d02a09ce5046c.png)\n\nHence, 'YBFKT' is odd, while all are follow the same pattern.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10077,7 +10077,7 @@
         "EMCTN"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmzyrhm/5fb19f88-52a2-48da-8013-302539ed58d1/c87fd0a0-dfad-11ee-be1a-0fef28596341/file-1ltmzyrhn.png?format=png)",
+      "explanation": "![fig](/question-assets/viteee-pyq/img_37cf5396b06e0bd30b1eeb94.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10103,7 +10103,7 @@
         "98"
       ],
       "correctOptionIndex": 0,
-      "explanation": "As, \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmz0f2d/a49d5418-dd3b-4880-aa8c-470aabca05c1/0d6dfb50-dfaa-11ee-9a4f-933cd58b4e70/file-1ltmz0f45.png?format=png)\n\n(Opposite place value of letters)\n\n$$\\Rightarrow 96+6$$ (Total number of letters) = 102\n\nand \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmz1opw/1fc62e4d-d9a7-46bc-bb88-f26557ab9619/30a86240-dfaa-11ee-9a4f-933cd58b4e70/file-1ltmz1opx.png?format=png)\n\n(Opposite place value of letters)\n\n$$\\Rightarrow 71+5$$ (Total number of letters) = 76\n\nSimilarly, \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmz2tzz/99cc6980-7150-4de2-a4cf-c14141a51c60/508baef0-dfaa-11ee-9a4f-933cd58b4e70/file-1ltmz2u00.png?format=png)\n\n(Opposite place value of letters)\n\n$$\\Rightarrow 103+5$$ (Total number of letters) = 108",
+      "explanation": "As, \n![fig](/question-assets/viteee-pyq/img_b5234cc6b7836bc61fe7d11b.png)\n\n(Opposite place value of letters)\n\n$$\\Rightarrow 96+6$$ (Total number of letters) = 102\n\nand \n![fig](/question-assets/viteee-pyq/img_4b0d2186e63bf7f6b641ce0e.png)\n\n(Opposite place value of letters)\n\n$$\\Rightarrow 71+5$$ (Total number of letters) = 76\n\nSimilarly, \n![fig](/question-assets/viteee-pyq/img_e8eeb55f96153f63f99772a2.png)\n\n(Opposite place value of letters)\n\n$$\\Rightarrow 103+5$$ (Total number of letters) = 108",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10120,7 +10120,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Following bar graph shows the income and expenditure (in ₹ lakhs) of a company. Read the graph carefully and answer the questions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn0cv12/d3af133f-d5fc-43fc-9716-5678db0a93af/508fdb60-dfaf-11ee-be1a-0fef28596341/file-1ltn0cv13.png?format=png)\n\nWhat is the average income of the company over the years?",
+      "questionText": "Following bar graph shows the income and expenditure (in ₹ lakhs) of a company. Read the graph carefully and answer the questions.\n\n![fig](/question-assets/viteee-pyq/img_ba0b03dbbcf8b5ee2cad9df1.png)\n\nWhat is the average income of the company over the years?",
       "questionType": "single_correct",
       "options": [
         "₹ 24 lakhs",
@@ -10146,7 +10146,7 @@
       "examType": "VITEEE",
       "year": 2023,
       "shiftOrSet": "Viteee 2023",
-      "questionText": "Following bar graph shows the income and expenditure (in ₹ lakhs) of a company. Read the graph carefully and answer the questions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn0cv12/d3af133f-d5fc-43fc-9716-5678db0a93af/508fdb60-dfaf-11ee-be1a-0fef28596341/file-1ltn0cv13.png?format=png)\n\nWhich of the following pairs of years, shows the equal expenditure of the company?",
+      "questionText": "Following bar graph shows the income and expenditure (in ₹ lakhs) of a company. Read the graph carefully and answer the questions.\n\n![fig](/question-assets/viteee-pyq/img_ba0b03dbbcf8b5ee2cad9df1.png)\n\nWhich of the following pairs of years, shows the equal expenditure of the company?",
       "questionType": "single_correct",
       "options": [
         "1983, 1985",
@@ -10181,7 +10181,7 @@
         "if Statements I and II together are not sufficient to answer the question"
       ],
       "correctOptionIndex": 1,
-      "explanation": "On the basis of the statements given in the question, we can arrange the persons in a row in the following way\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn29uam/054b58ef-fafb-4949-a4dc-45d35f6bb835/ced34be0-dfb6-11ee-834d-0998ddfba421/file-1ltn29uan.png?format=png)\n\nPositions of $$\\mathrm{C}$$ and $$\\mathrm{E}$$ can be either 3rd or 5th.\n\nFrom the Statement I, we get that E is to the right of $$\\mathrm{A}$$ and hence, position of $$\\mathrm{E}$$ can either be 3rd or 5th.\n\nTherefore, Statement I alone is not sufficient to answer the question.\n\nStatement II fixed the positions of $$\\mathrm{C}$$ at 5th and $$\\mathrm{E}$$ at 3rd place, respectively. Therefore, we get our answer from Statement II.",
+      "explanation": "On the basis of the statements given in the question, we can arrange the persons in a row in the following way\n\n![fig](/question-assets/viteee-pyq/img_e16d062ce4fd48745a4a6e36.png)\n\nPositions of $$\\mathrm{C}$$ and $$\\mathrm{E}$$ can be either 3rd or 5th.\n\nFrom the Statement I, we get that E is to the right of $$\\mathrm{A}$$ and hence, position of $$\\mathrm{E}$$ can either be 3rd or 5th.\n\nTherefore, Statement I alone is not sufficient to answer the question.\n\nStatement II fixed the positions of $$\\mathrm{C}$$ at 5th and $$\\mathrm{E}$$ at 3rd place, respectively. Therefore, we get our answer from Statement II.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10207,7 +10207,7 @@
         "32"
       ],
       "correctOptionIndex": 1,
-      "explanation": "the pattern of the series is follows,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn08i3d/fcd70e25-5e9b-4d7a-95bc-8657d5dc99bf/d7552890-dfae-11ee-be1a-0fef28596341/file-1ltn08i3e.png?format=png)\n\nHence, '45' can replace the question mark.",
+      "explanation": "the pattern of the series is follows,\n\n![fig](/question-assets/viteee-pyq/img_b069e17bffca5834939451b7.png)\n\nHence, '45' can replace the question mark.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10233,7 +10233,7 @@
         "16"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The pattern of the series is as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltmyez8b/9f5da4d1-8105-44b8-b159-f7cd813ed430/b92adab0-dfa7-11ee-b441-97ac74b1df88/file-1ltmyez8c.png?format=png)\n\nHence, 20 will replace the question mark.",
+      "explanation": "The pattern of the series is as follows.\n\n![fig](/question-assets/viteee-pyq/img_4a21f7928cb75be11fb7659f.png)\n\nHence, 20 will replace the question mark.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10259,7 +10259,7 @@
         "Only Conclusion II follows"
       ],
       "correctOptionIndex": 3,
-      "explanation": "According to the statements,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltn0pq8d/f317ff79-98eb-4076-ae3b-621984c7f576/b6600bd0-dfb0-11ee-be1a-0fef28596341/file-1ltn0pq8e.png?format=png)\n\nConclusions I. $$(\\times)$$ II. $$(\\checkmark)$$ III. $$(\\times)$$\n\nSo, only Conclusion II follows.",
+      "explanation": "According to the statements,\n\n![fig](/question-assets/viteee-pyq/img_8b69cde4f44ddeb0ca083b6e.png)\n\nConclusions I. $$(\\times)$$ II. $$(\\checkmark)$$ III. $$(\\times)$$\n\nSo, only Conclusion II follows.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
