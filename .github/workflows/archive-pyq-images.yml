@@ -10,47 +10,110 @@ concurrency:
   group: pyq-image-archive
   cancel-in-progress: false
 jobs:
-  archive:
-    name: Archive ${{ matrix.bank }}
-    if: github.ref == 'refs/heads/arena/061e3dfc-school-connect-4'
+  jee_advanced_pyq:
+    name: Archive jee-advanced-pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      # All banks push to the same branch. Serializing avoids lost updates and
-      # non-fast-forward pushes; downloads within each job are checkpointed.
-      max-parallel: 1
-      matrix:
-        bank: [jee-advanced-pyq, bitsat-pyq, mht-cet-pyq, kcet-pyq, ap-eapcet-pyq, tg-eapcet-pyq, gujcet-pyq, comedk-pyq, viteee-pyq]
     steps:
       - uses: actions/checkout@v4
         with:
           ref: arena/061e3dfc-school-connect-4
-      - name: Archive this exam in checkpointed batches
-        env:
-          BANK: ${{ matrix.bank }}
-        run: |
-          set -eu
-          case "$BANK" in
-            jee-advanced-pyq|bitsat-pyq|mht-cet-pyq|kcet-pyq|ap-eapcet-pyq|tg-eapcet-pyq|gujcet-pyq|comedk-pyq|viteee-pyq) ;;
-            *) echo 'Invalid bank' >&2; exit 1 ;;
-          esac
-          path="data/question-banks/$BANK/$BANK.json"
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          for batch in 1 2 3; do
-            remaining=$(python3 - "$path" <<'PY'
-          import json, re, sys
-          data=json.load(open(sys.argv[1], encoding='utf-8'))
-          print(len(set(re.findall(r'https://(?:app-content|imagex|neetcare-image|gateclass(?:\.static)?)\.cdn\.examgoal\.net/[^\s)"<>\\]+', json.dumps(data['questions'], ensure_ascii=False)))))
-          PY
-            )
-            echo "$BANK: $remaining unique CDN URLs remaining"
-            if [ "$remaining" -eq 0 ]; then break; fi
-            python3 scripts/localize-pyq-images.py "$path" --limit 100 --attempts 150
-            node scripts/check-question-assets.mjs
-            git add "$path" "public/question-assets/$BANK"
-            if git diff --cached --quiet; then echo 'No progress' >&2; exit 1; fi
-            git commit -m "chore(pyq): archive $BANK images"
-            git push origin HEAD:refs/heads/arena/061e3dfc-school-connect-4
-          done
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh jee-advanced-pyq
+  bitsat_pyq:
+    name: Archive bitsat-pyq
+    needs: jee_advanced_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh bitsat-pyq
+  mht_cet_pyq:
+    name: Archive mht-cet-pyq
+    needs: bitsat_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh mht-cet-pyq
+  kcet_pyq:
+    name: Archive kcet-pyq
+    needs: mht_cet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh kcet-pyq
+  ap_eapcet_pyq:
+    name: Archive ap-eapcet-pyq
+    needs: kcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh ap-eapcet-pyq
+  tg_eapcet_pyq:
+    name: Archive tg-eapcet-pyq
+    needs: ap_eapcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh tg-eapcet-pyq
+  gujcet_pyq:
+    name: Archive gujcet-pyq
+    needs: tg_eapcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh gujcet-pyq
+  comedk_pyq:
+    name: Archive comedk-pyq
+    needs: gujcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh comedk-pyq
+  viteee_pyq:
+    name: Archive viteee-pyq
+    needs: comedk_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh viteee-pyq
