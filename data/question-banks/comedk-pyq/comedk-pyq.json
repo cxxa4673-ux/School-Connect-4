@@ -2438,7 +2438,7 @@
         "Join a resistance of 20$$\\Omega$$ in series with S"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The given Wheatstone bridge circuit is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17za82/f5cdba26-3941-4ea4-8b73-63cb7f4335c3/3b94a620-984f-11ee-8420-472218ce823c/file-6y3zli1lq17za83.png?format=png)\n\nWheatstone is balanced only when\n\n$$\\frac{P}{Q}=\\frac{R}{S}$$\n\nThus, the value of resistance S should be 10$$\\Omega$$. But it is given to 20$$\\Omega$$.\n\nHence, to decrease its value upto 10$$\\Omega$$, suppose $$x ~\\Omega$$ resistance is connected parallel to it.\n\n$$\\therefore \\frac{1}{10}=\\frac{1}{20}+\\frac{1}{x}$$\n\n$$\\Rightarrow \\frac{1}{x}=\\frac{1}{10}-\\frac{1}{20}=\\frac{1}{20}$$\n\n$$\\Rightarrow x=20~\\Omega$$",
+      "explanation": "The given Wheatstone bridge circuit is shown below.\n\n![fig](/question-assets/comedk-pyq/img_4c2319a52d84cc3f9b4741a8.png)\n\nWheatstone is balanced only when\n\n$$\\frac{P}{Q}=\\frac{R}{S}$$\n\nThus, the value of resistance S should be 10$$\\Omega$$. But it is given to 20$$\\Omega$$.\n\nHence, to decrease its value upto 10$$\\Omega$$, suppose $$x ~\\Omega$$ resistance is connected parallel to it.\n\n$$\\therefore \\frac{1}{10}=\\frac{1}{20}+\\frac{1}{x}$$\n\n$$\\Rightarrow \\frac{1}{x}=\\frac{1}{10}-\\frac{1}{20}=\\frac{1}{20}$$\n\n$$\\Rightarrow x=20~\\Omega$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -2464,7 +2464,7 @@
         "2.5"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq180a0j/038da6df-d4f8-4a1c-962e-7f5e0a36f46f/573a7030-984f-11ee-8420-472218ce823c/file-6y3zli1lq180a0k.png?format=png)\n\nResistance of potentiometer wire, $$R_P=10~\\Omega$$\n\nEmf, $$E=2.5~V$$\n\nTotal resistance, $$R'=R_P+R=(10+R)~\\Omega$$\n\nCurrent thruogh potentiometer wire,\n\n$$I=\\frac{E}{R_P}=\\frac{2.5}{10+R}$$\n\nSince, potential difference across length $$AL=\\frac{L}{2}$$,\n\n$$V = I\\left( {{{{R_P}} \\over 2}} \\right)$$\n\n$$ \\Rightarrow 1 = {{2.5} \\over {10 + R}} \\times {{10} \\over 2}$$\n\n$$ \\Rightarrow 10 + R = 12.5$$\n\n$$ \\Rightarrow R = 2.5~\\Omega $$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/comedk-pyq/img_8c84555845b918d765d98f7b.png)\n\nResistance of potentiometer wire, $$R_P=10~\\Omega$$\n\nEmf, $$E=2.5~V$$\n\nTotal resistance, $$R'=R_P+R=(10+R)~\\Omega$$\n\nCurrent thruogh potentiometer wire,\n\n$$I=\\frac{E}{R_P}=\\frac{2.5}{10+R}$$\n\nSince, potential difference across length $$AL=\\frac{L}{2}$$,\n\n$$V = I\\left( {{{{R_P}} \\over 2}} \\right)$$\n\n$$ \\Rightarrow 1 = {{2.5} \\over {10 + R}} \\times {{10} \\over 2}$$\n\n$$ \\Rightarrow 10 + R = 12.5$$\n\n$$ \\Rightarrow R = 2.5~\\Omega $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -2776,7 +2776,7 @@
         "perpendicular to the line joining the two charges at the centre and pointing downward direction"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The axis of the electric dipole is directed along the direction of dipole moment and the direction of electric dipole moment is taken from negative charge to positive charge.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17t0ne/f3b53c71-e967-4615-8e4f-99733ca019e5/8d547ea0-984e-11ee-8420-472218ce823c/file-6y3zli1lq17t0nf.png?format=png)",
+      "explanation": "The axis of the electric dipole is directed along the direction of dipole moment and the direction of electric dipole moment is taken from negative charge to positive charge.\n\n![fig](/question-assets/comedk-pyq/img_4011576377b2f301094e1cff.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -2802,7 +2802,7 @@
         "$$12.1\\times10^{-7}$$ J"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given situation is shown below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17uc0h/0d93c005-3202-481d-9521-1bd133cac37d/b1eacc10-984e-11ee-8420-472218ce823c/file-6y3zli1lq17uc0i.png?format=png)\n\n$$\\begin{aligned}\nr_1 & =1 \\mathrm{~cm} \\\\\n& =1 \\times 10^{-2} \\mathrm{~m} \\\\\nr_2 & =5-1 \\\\\n& =4 \\mathrm{~cm} \\\\\n& =4 \\times 10^{-2} \\mathrm{~m}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n\\text { Required work done } & =\\text { Changes in potential energy } \\\\\n& =k q_A q_B\\left[\\frac{1}{r_2}-\\frac{1}{r_1}\\right] \\\\\n& =9 \\times 10^9 \\times 3 \\times 10^{-9} \\times 10^{-9} \\\\\n& {\\left[\\frac{1}{4 \\times 10^{-2}}-\\frac{1}{1 \\times 10^{-2}}\\right] } \\\\\n& =1.35 \\times 10^{-7} \\mathrm{~J}\n\\end{aligned}$$",
+      "explanation": "The given situation is shown below\n\n![fig](/question-assets/comedk-pyq/img_bcb1e829cd4445eaad848c8b.png)\n\n$$\\begin{aligned}\nr_1 & =1 \\mathrm{~cm} \\\\\n& =1 \\times 10^{-2} \\mathrm{~m} \\\\\nr_2 & =5-1 \\\\\n& =4 \\mathrm{~cm} \\\\\n& =4 \\times 10^{-2} \\mathrm{~m}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n\\text { Required work done } & =\\text { Changes in potential energy } \\\\\n& =k q_A q_B\\left[\\frac{1}{r_2}-\\frac{1}{r_1}\\right] \\\\\n& =9 \\times 10^9 \\times 3 \\times 10^{-9} \\times 10^{-9} \\\\\n& {\\left[\\frac{1}{4 \\times 10^{-2}}-\\frac{1}{1 \\times 10^{-2}}\\right] } \\\\\n& =1.35 \\times 10^{-7} \\mathrm{~J}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -2984,7 +2984,7 @@
         "1.5 R"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The given situation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17xpi4/653d36f2-00e9-4ebc-9352-b726d034ca14/0fc3e9c0-984f-11ee-8420-472218ce823c/file-6y3zli1lq17xpi5.png?format=png)\n\nLet the smaller body travels a distance x before collision due to gravitation attraction.\n\nHence, $$Mx = 5M(9R - x)$$\n\n$$ \\Rightarrow x = 5(9R - x)$$\n\n$$ \\Rightarrow x = 45R - 5x$$\n\n$$ \\Rightarrow 6x = 45R$$\n\n$$ \\Rightarrow x = {{45} \\over 6}R = {{15} \\over 2}R = 7.5R$$",
+      "explanation": "The given situation is shown below.\n\n![fig](/question-assets/comedk-pyq/img_3e542c5aa200c1f2a1ceffc5.png)\n\nLet the smaller body travels a distance x before collision due to gravitation attraction.\n\nHence, $$Mx = 5M(9R - x)$$\n\n$$ \\Rightarrow x = 5(9R - x)$$\n\n$$ \\Rightarrow x = 45R - 5x$$\n\n$$ \\Rightarrow 6x = 45R$$\n\n$$ \\Rightarrow x = {{45} \\over 6}R = {{15} \\over 2}R = 7.5R$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3088,7 +3088,7 @@
         "100$$^\\circ$$C"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given, $${K_{copper}}:{K_{brass}} = 4:1$$\n\n$$ \\Rightarrow {{{K_{copper}}} \\over {{K_{brass}}}} = {4 \\over 1}$$\n\nLet the temperature of the free surface of brass = $$\\theta$$\n\nRate of flow of heat will be equal in both the plates as connected in series.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17nvfl/52249c27-664f-4988-ae61-8e504ac40956/fe414c20-984d-11ee-8420-472218ce823c/file-6y3zli1lq17nvfm.png?format=png)\n\ni.e. $$H = {K_{brass}}{{A(\\theta  - 20)} \\over l} = {K_{copper}}{{A(20 - 0)} \\over l}$$\n\n$$ \\Rightarrow {{\\theta  - 20} \\over {20}} = {{{K_{copper}}} \\over {{K_{brass}}}} = {4 \\over 1}$$\n\n$$ \\Rightarrow \\theta  - 20 = 80$$\n\n$$\\theta  = 100\\Upsilon C$$",
+      "explanation": "Given, $${K_{copper}}:{K_{brass}} = 4:1$$\n\n$$ \\Rightarrow {{{K_{copper}}} \\over {{K_{brass}}}} = {4 \\over 1}$$\n\nLet the temperature of the free surface of brass = $$\\theta$$\n\nRate of flow of heat will be equal in both the plates as connected in series.\n\n![fig](/question-assets/comedk-pyq/img_f84f08d1715cb7cbd6824688.png)\n\ni.e. $$H = {K_{brass}}{{A(\\theta  - 20)} \\over l} = {K_{copper}}{{A(20 - 0)} \\over l}$$\n\n$$ \\Rightarrow {{\\theta  - 20} \\over {20}} = {{{K_{copper}}} \\over {{K_{brass}}}} = {4 \\over 1}$$\n\n$$ \\Rightarrow \\theta  - 20 = 80$$\n\n$$\\theta  = 100\\Upsilon C$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3313,7 +3313,7 @@
       "examType": "COMEDK",
       "year": 2020,
       "shiftOrSet": "Comedk 2020",
-      "questionText": "A particle shows distance-time curve as given in\nthis figure. The maximum instantaneous\nvelocity of the particle is around the point\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17e49y/7bde5b10-aecb-4c51-afba-67ab60e1a14b/eefe6550-984c-11ee-8420-472218ce823c/file-6y3zli1lq17e49z.png?format=png)",
+      "questionText": "A particle shows distance-time curve as given in\nthis figure. The maximum instantaneous\nvelocity of the particle is around the point\n\n![fig](/question-assets/comedk-pyq/img_f773e8b6d0dae33c3fad7ecf.png)",
       "questionType": "single_correct",
       "options": [
         "D",
@@ -3400,7 +3400,7 @@
         "1.2 $$\\times$$ 10$$^{-5}$$ T, towards West"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given situation is shown below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq1814uu/c2451cd9-4432-4772-bb0d-fe5f54fe5772/6f0d8760-984f-11ee-8420-472218ce823c/file-6y3zli1lq1814uv.png?format=png)\n\nMagnetic field at point P,\n\n$$B = {{{ \\mu _0}} \\over {2\\pi }}\\,.\\,{I \\over r}$$\n\n$$ = 2 \\times {10^{ - 7}} \\times {{90} \\over {1.5}}$$\n\n$$ = 1.2 \\times {10^{ - 5}}\\,T$$ (South)",
+      "explanation": "The given situation is shown below\n\n![fig](/question-assets/comedk-pyq/img_6b29cdff7351ad6ed9b9e8fb.png)\n\nMagnetic field at point P,\n\n$$B = {{{ \\mu _0}} \\over {2\\pi }}\\,.\\,{I \\over r}$$\n\n$$ = 2 \\times {10^{ - 7}} \\times {{90} \\over {1.5}}$$\n\n$$ = 1.2 \\times {10^{ - 5}}\\,T$$ (South)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3443,7 +3443,7 @@
       "examType": "COMEDK",
       "year": 2020,
       "shiftOrSet": "Comedk 2020",
-      "questionText": "A ray of light suffers minimum deviation in\nequilateral prism P. Additional prisms Q and R\nof identical shape and of same material as that of\nP are now combined as shown in figure. The ray\nwill now suffer\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17i5xf/72e9bab0-2fa3-4755-b281-66c4cd40870e/5f81cd30-984d-11ee-8420-472218ce823c/file-6y3zli1lq17i5xg.png?format=png)",
+      "questionText": "A ray of light suffers minimum deviation in\nequilateral prism P. Additional prisms Q and R\nof identical shape and of same material as that of\nP are now combined as shown in figure. The ray\nwill now suffer\n\n![fig](/question-assets/comedk-pyq/img_90a5879a7d35d838649111e1.png)",
       "questionType": "single_correct",
       "options": [
         "greater deviation",
@@ -3452,7 +3452,7 @@
         "total internal reflection"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The complete ray diagram for the given combination of prisms is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq183ck8/fb11a6bc-bd22-497a-853d-b4159f0d28e2/ac9f8d80-984f-11ee-8420-472218ce823c/file-6y3zli1lq183ck9.png?format=png)\n\nSince, ray of light incident on prism P suffers minimum deviation, hence it becomes parallel to the base of prism P. As prism Q and R are of identical shape and of same material as that of prism P, therefore, the ray continues to be parallel to base of prisms Q and R. Hence, the ray will not suffer same deviation as before.",
+      "explanation": "The complete ray diagram for the given combination of prisms is shown below.\n\n![fig](/question-assets/comedk-pyq/img_fef5aa092197be5446ca9f68.png)\n\nSince, ray of light incident on prism P suffers minimum deviation, hence it becomes parallel to the base of prism P. As prism Q and R are of identical shape and of same material as that of prism P, therefore, the ray continues to be parallel to base of prisms Q and R. Hence, the ray will not suffer same deviation as before.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3469,7 +3469,7 @@
       "examType": "COMEDK",
       "year": 2020,
       "shiftOrSet": "Comedk 2020",
-      "questionText": "A convex lens is made of 3 layers of glass of 3 different materials as in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17hixx/d617c8ae-99e1-438f-ace7-417bc623b25d/4dc03550-984d-11ee-8420-472218ce823c/file-6y3zli1lq17hixy.png?format=png)\n\nA point object is placed on its axis. The number\nof images of the object are",
+      "questionText": "A convex lens is made of 3 layers of glass of 3 different materials as in the figure.\n\n![fig](/question-assets/comedk-pyq/img_32137e20afbbefebb95799cf.png)\n\nA point object is placed on its axis. The number\nof images of the object are",
       "questionType": "single_correct",
       "options": [
         "3",
@@ -3478,7 +3478,7 @@
         "2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "From the given diagram, we see that lenses $$L_1$$ and $$L_3$$ are identical but contribute opposite sense, hence their combined effect of making image is ineffective. Hence, only lens $$L_2$$ forms the image.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq1822o6/8feaa779-9065-422a-9aaf-0bac2f68f8fa/892c8a60-984f-11ee-8420-472218ce823c/file-6y3zli1lq1822o7.png?format=png)",
+      "explanation": "From the given diagram, we see that lenses $$L_1$$ and $$L_3$$ are identical but contribute opposite sense, hence their combined effect of making image is ineffective. Hence, only lens $$L_2$$ forms the image.\n\n![fig](/question-assets/comedk-pyq/img_4471b36536ba10b93ad86787.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3504,7 +3504,7 @@
         "$$\\sqrt2l$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given situation is shown in figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17vh17/a014a591-192c-4750-ba7a-0bbcf5b4e302/d19aacb0-984e-11ee-8420-472218ce823c/file-6y3zli1lq17vh18.png?format=png)\n\nMoment of inertia of the systems about an axis perpendicular to the square and passing through the centre is given as\n\n$$I = m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2} + m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2} + m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2} + m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2}$$\n\n$$ = 4{{m{l^2}} \\over 2} = 2m{l^2}$$ ..... (i)\n\nIf $$k$$ be the radius of gyration, then\n\n$$I=4mk^2$$ ..... (ii)\n\n$$\\therefore$$ From Eqs. (i) and (ii), we have\n\n$$2ml^2=4mk^2$$\n\n$$\\Rightarrow k=\\frac{l}{\\sqrt2}$$",
+      "explanation": "The given situation is shown in figure.\n\n![fig](/question-assets/comedk-pyq/img_f0a039f1fc76a34670bd80e6.png)\n\nMoment of inertia of the systems about an axis perpendicular to the square and passing through the centre is given as\n\n$$I = m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2} + m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2} + m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2} + m{\\left( {{l \\over {\\sqrt 2 }}} \\right)^2}$$\n\n$$ = 4{{m{l^2}} \\over 2} = 2m{l^2}$$ ..... (i)\n\nIf $$k$$ be the radius of gyration, then\n\n$$I=4mk^2$$ ..... (ii)\n\n$$\\therefore$$ From Eqs. (i) and (ii), we have\n\n$$2ml^2=4mk^2$$\n\n$$\\Rightarrow k=\\frac{l}{\\sqrt2}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3530,7 +3530,7 @@
         "Zero"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, $$m_1=200$$ g = 0.2 kg\n\n$$m_2=300$$ g = 0.3 kg\n\n$${l_1} = 50 - 20 = 30$$ cm\n\n$$ \\Rightarrow {l_1} = 0.3$$ m\n\n$${l_2} = 70 - 50 = 20$$ cm = 0.2 m\n\n$$\\therefore$$ Moment of inertia of the system about an axis passing through 50 cm mark (i.e. mid-point)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17wvbq/a36a77be-486e-4576-a667-d83de2c24b2d/f8745a70-984e-11ee-8420-472218ce823c/file-6y3zli1lq17wvbr.png?format=png)\n\n$$I = {m_1}l_1^2 + {m_2}l_2^2$$\n\n$$ = 0.2 \\times {(0.3)^2} + 0.3 \\times {(0.2)^2}$$\n\n$$ = 0.036$$ kg m$$^2$$",
+      "explanation": "Given, $$m_1=200$$ g = 0.2 kg\n\n$$m_2=300$$ g = 0.3 kg\n\n$${l_1} = 50 - 20 = 30$$ cm\n\n$$ \\Rightarrow {l_1} = 0.3$$ m\n\n$${l_2} = 70 - 50 = 20$$ cm = 0.2 m\n\n$$\\therefore$$ Moment of inertia of the system about an axis passing through 50 cm mark (i.e. mid-point)\n\n![fig](/question-assets/comedk-pyq/img_3e7a070aa8804c8c4a6c68c8.png)\n\n$$I = {m_1}l_1^2 + {m_2}l_2^2$$\n\n$$ = 0.2 \\times {(0.3)^2} + 0.3 \\times {(0.2)^2}$$\n\n$$ = 0.036$$ kg m$$^2$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3790,7 +3790,7 @@
         "30 N"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, force $$F=20 \\mathrm{~N}$$\n\n$$m=5 \\mathrm{~kg}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17qgxm/a11a81c1-8a07-477c-b2ae-ce130b9ea2c1/467b49a0-984e-11ee-8420-472218ce823c/file-6y3zli1lq17qgxn.png?format=png)\n\nNet force on the body,\n\n$$F_{\\text {net }}=F-f_s$$\n\n[where, $$f_s=$$ friction]\n\n$$\\therefore$$ Work done by displacing $$2 \\mathrm{~m}$$ is given as\n\n$$\\begin{aligned}W & =F_{\\text {net }} \\times \\text { displacement } \\\\\n& =\\left(F-f_s\\right) 2 \\\\\n& =\\left(20-f_s\\right) 2 \\\\\n\\Rightarrow \\quad W & =40-2 f_s\n\\end{aligned}$$\n\nAccording to work-energy theorem,\n\nWork done = gain in kinetic energy\n\n$$\\Rightarrow  40-2 f_s  =10$$\n\n$$\\Rightarrow  2 f_s=40-10 =30$$\n\n$$\\Rightarrow f_s =\\frac{30}{2}$$\n\n$$=15 \\mathrm{~N}$$",
+      "explanation": "Given, force $$F=20 \\mathrm{~N}$$\n\n$$m=5 \\mathrm{~kg}$$\n\n![fig](/question-assets/comedk-pyq/img_11d2ecc25413280697cdbb11.png)\n\nNet force on the body,\n\n$$F_{\\text {net }}=F-f_s$$\n\n[where, $$f_s=$$ friction]\n\n$$\\therefore$$ Work done by displacing $$2 \\mathrm{~m}$$ is given as\n\n$$\\begin{aligned}W & =F_{\\text {net }} \\times \\text { displacement } \\\\\n& =\\left(F-f_s\\right) 2 \\\\\n& =\\left(20-f_s\\right) 2 \\\\\n\\Rightarrow \\quad W & =40-2 f_s\n\\end{aligned}$$\n\nAccording to work-energy theorem,\n\nWork done = gain in kinetic energy\n\n$$\\Rightarrow  40-2 f_s  =10$$\n\n$$\\Rightarrow  2 f_s=40-10 =30$$\n\n$$\\Rightarrow f_s =\\frac{30}{2}$$\n\n$$=15 \\mathrm{~N}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3946,7 +3946,7 @@
         "lactic acid"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The amino acid which is not optically active is glycine.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18gef3/fe48f8bc-3517-47ea-8fa7-cec4a962aead/1793d000-9851-11ee-8420-472218ce823c/file-6y3zli1lq18gef4.png?format=png)",
+      "explanation": "The amino acid which is not optically active is glycine.\n\n![fig](/question-assets/comedk-pyq/img_30cf8d81c3dc14aa1d60a680.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3972,7 +3972,7 @@
         "three $$\\pi$$-bonds"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In acetylene, between carbon atoms, there are one $$\\sigma$$ and two $$\\pi$$-bonds i.e.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq186fzf/f13b8bf2-cfef-4e38-99a7-0a1698d90cfc/02b1b3b0-9850-11ee-8420-472218ce823c/file-6y3zli1lq186fzg.png?format=png)",
+      "explanation": "In acetylene, between carbon atoms, there are one $$\\sigma$$ and two $$\\pi$$-bonds i.e.\n\n![fig](/question-assets/comedk-pyq/img_53cc79120d953cae94b3e252.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4102,7 +4102,7 @@
         "$${H_2} + B{r_2}\\buildrel {} \\over\n \\longrightarrow 2HBr$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The second order reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18h3u6/4f3ff8d2-e2f6-4020-8d9e-2ee9e089cace/2b365ce0-9851-11ee-8420-472218ce823c/file-6y3zli1lq18h3u7.png?format=png)",
+      "explanation": "The second order reaction is\n\n![fig](/question-assets/comedk-pyq/img_efddddd243adbea4488b028d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4206,7 +4206,7 @@
         "3"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Maximum number of molecules of CH$$_3$$I, that can react with CH$$_3$$NH$$_2$$ is 3. The reaction is as follows:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18kr38/58610c85-2437-4064-a5c2-f0f5d9e8402b/9099de40-9851-11ee-8420-472218ce823c/file-6y3zli1lq18kr39.png?format=png)",
+      "explanation": "Maximum number of molecules of CH$$_3$$I, that can react with CH$$_3$$NH$$_2$$ is 3. The reaction is as follows:\n\n![fig](/question-assets/comedk-pyq/img_8a7bab0f7ec6b50ad8d51147.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4232,7 +4232,7 @@
         "acid to alcohol"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Hofmann's bromamide reaction is used to convert amide to amine.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18b7ul/60e2d2e3-5535-407b-9495-8fd4cbf0543a/8774d2d0-9850-11ee-8420-472218ce823c/file-6y3zli1lq18b7um.png?format=png)",
+      "explanation": "Hofmann's bromamide reaction is used to convert amide to amine.\n\n![fig](/question-assets/comedk-pyq/img_dfdd4da4132fc0b94e35cab5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4258,7 +4258,7 @@
         "Raschig's reaction"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Decomposition of benzene diazonium chloride by using Cu$$_2$$Cl$$_2$$/HCl to form chlorobenzene is called Sandmeyer reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18j5ac/2b375162-c0d8-4ccb-a6d7-cb1d21e439c0/63f33440-9851-11ee-8420-472218ce823c/file-6y3zli1lq18j5ad.png?format=png)",
+      "explanation": "Decomposition of benzene diazonium chloride by using Cu$$_2$$Cl$$_2$$/HCl to form chlorobenzene is called Sandmeyer reaction.\n\n![fig](/question-assets/comedk-pyq/img_67094bb66fbac400c8338fd6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4492,7 +4492,7 @@
         "CCl$$_4$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Benzene reacts with chlorine in sunlight to give a final product gammaxene.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq185oza/510eda1e-2ee3-44de-b8a4-c64ef86ebcbf/edd59560-984f-11ee-8420-472218ce823c/file-6y3zli1lq185ozb.png?format=png)",
+      "explanation": "Benzene reacts with chlorine in sunlight to give a final product gammaxene.\n\n![fig](/question-assets/comedk-pyq/img_8bdfd574fa3b012a59b40661.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4674,7 +4674,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The structure of 2, 3, 4-trichloropentane is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18fk0h/5c9defd2-c52c-4c17-becb-8e71cec09e42/0016c810-9851-11ee-8420-472218ce823c/file-6y3zli1lq18fk0i.png?format=png)\n\nCarbon 2 and 4 are chiral carbons as all the groups are different.\n\n$$\\therefore$$ Two chiral carbons are present in 2, 3-4-trichloropentane.",
+      "explanation": "The structure of 2, 3, 4-trichloropentane is\n\n![fig](/question-assets/comedk-pyq/img_a03e96bb68c88506cf2ee5e7.png)\n\nCarbon 2 and 4 are chiral carbons as all the groups are different.\n\n$$\\therefore$$ Two chiral carbons are present in 2, 3-4-trichloropentane.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4694,13 +4694,13 @@
       "questionText": "Geometrical isomerism is shown by",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17jgpq/d6e5150e-2132-4115-8e26-e4203caecd48/83a5f7e0-984d-11ee-8420-472218ce823c/file-6y3zli1lq17jgpr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17jdzi/ccf6a8d4-ee3a-4abb-97e8-b5106f879631/818a6ae0-984d-11ee-8420-472218ce823c/file-6y3zli1lq17jdzj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17jb4r/e9525496-a461-4ec6-9146-b71a82fd7276/7f55feb0-984d-11ee-8420-472218ce823c/file-6y3zli1lq17jb4s.png?format=png)",
+        "![fig](/question-assets/comedk-pyq/img_441b8a441e1d06b62d6a64eb.png)",
+        "![fig](/question-assets/comedk-pyq/img_0e0841ef767120975e205c84.png)",
+        "![fig](/question-assets/comedk-pyq/img_d707df36aac4280b0553f461.png)",
         "None of these"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Geometrical isomerism is shown by alkene with different group attached to carbon i.e.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18i77i/cb8174f6-8cfb-4053-84a2-691b48c446ea/49a001e0-9851-11ee-8420-472218ce823c/file-6y3zli1lq18i77j.png?format=png)",
+      "explanation": "Geometrical isomerism is shown by alkene with different group attached to carbon i.e.\n\n![fig](/question-assets/comedk-pyq/img_a0bdb503cbabf8f8db5c9b3f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5419,7 +5419,7 @@
       "examType": "COMEDK",
       "year": 2020,
       "shiftOrSet": "Comedk 2020",
-      "questionText": "OA and OB are two roads enclosing an angle of\n120$$^\\circ$$. X and Y start from O at the same time. X\ntravels along OA with a speed of 4 km/h and Y\ntravels along OB with a speed of 3 km/h. The\nrate at which the shortest distance between X\nand Y is increasing after 1 hour is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17msfu/d6fbcdf0-313d-41d4-b202-5f544e4d4b89/e0221da0-984d-11ee-8420-472218ce823c/file-6y3zli1lq17msfv.png?format=png)",
+      "questionText": "OA and OB are two roads enclosing an angle of\n120$$^\\circ$$. X and Y start from O at the same time. X\ntravels along OA with a speed of 4 km/h and Y\ntravels along OB with a speed of 3 km/h. The\nrate at which the shortest distance between X\nand Y is increasing after 1 hour is\n\n![fig](/question-assets/comedk-pyq/img_876ee070c670e54b7896c5ae.png)",
       "questionType": "single_correct",
       "options": [
         "37 km/h",
@@ -5480,7 +5480,7 @@
         "$$\\frac{5}{4}$$ sq units"
       ],
       "correctOptionIndex": 1,
-      "explanation": "We have,\n\n$$xy=0,x-4=0,y+5=0$$\n\n$$\\Rightarrow x=0,y=0,x=4,y=-5$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18u1cs/30230fb1-5c5f-42aa-a6f9-ae6868d2beb2/92d029c0-9852-11ee-8420-472218ce823c/file-6y3zli1lq18u1ct.png?format=png)\n\nSo, area enclosed = Area of rectangle of OABC\n\n$$=AB\\times BC$$\n\n$$=5\\times4$$\n\n$$=20$$ sq units",
+      "explanation": "We have,\n\n$$xy=0,x-4=0,y+5=0$$\n\n$$\\Rightarrow x=0,y=0,x=4,y=-5$$\n\n![fig](/question-assets/comedk-pyq/img_81b17180df16728521a1a679.png)\n\nSo, area enclosed = Area of rectangle of OABC\n\n$$=AB\\times BC$$\n\n$$=5\\times4$$\n\n$$=20$$ sq units",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5506,7 +5506,7 @@
         "$$\\frac{32}{3}$$ sq units"
       ],
       "correctOptionIndex": 3,
-      "explanation": "We have,\n\n$$x=4-y^2 \\Rightarrow y^2=-(x-4)$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18wog6/86150914-55c1-45bf-beac-a399ca839ae5/dc456660-9852-11ee-8420-472218ce823c/file-6y3zli1lq18wog7.png?format=png)\n\n$$\\begin{aligned}\n\\text { Required area } & =2 \\int_0^4 y d x=2 \\int_0^4 \\sqrt{4-x} d x \\\\\n& =2\\left[\\frac{-(4-x)^{3 / 2}}{3 / 2}\\right]_0^4 \\\\\n& =\\frac{-4}{3}\\left[(4-4)^{3 / 2}-(4-0)^{3 / 2}\\right] \\\\\n& =\\frac{-4}{3}(-8)=\\frac{32}{3} \\text { sq units }\n\\end{aligned}$$",
+      "explanation": "We have,\n\n$$x=4-y^2 \\Rightarrow y^2=-(x-4)$$\n\n![fig](/question-assets/comedk-pyq/img_640d819698b8f5f16e554549.png)\n\n$$\\begin{aligned}\n\\text { Required area } & =2 \\int_0^4 y d x=2 \\int_0^4 \\sqrt{4-x} d x \\\\\n& =2\\left[\\frac{-(4-x)^{3 / 2}}{3 / 2}\\right]_0^4 \\\\\n& =\\frac{-4}{3}\\left[(4-4)^{3 / 2}-(4-0)^{3 / 2}\\right] \\\\\n& =\\frac{-4}{3}(-8)=\\frac{32}{3} \\text { sq units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5584,7 +5584,7 @@
         "$${x^2} + {y^2} - 8x \\pm 10y + 9 = 0$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18p3x3/cf7ee8c0-2272-4119-bc9d-3cc3f4676258/09bf8270-9852-11ee-8420-472218ce823c/file-6y3zli1lq18p3x4.png?format=png)\n\nEquation of circle will be\n\n$$(x \\pm a)^2+(y-3)^2=a^2$$ ..... (i)\n\nNow, in $$\\triangle A C D$$,\n\n$$\\begin{aligned}\n& A C^2=A D^2+C D^2 \\\\\n& \\Rightarrow \\quad a^2=(4)^2+(3)^2 \\\\\n& {\\left[\\therefore A C=a, A D=\\frac{1}{2} A B=4, C D=3\\right] } \\\\\n& \\Rightarrow \\quad a^2=25 \\quad \\Rightarrow a=5\n\\end{aligned}$$\n\nSo, equation of circles will be\n\n$$\\begin{array}\n& & (x \\pm 5)^2+(y-3)^2  =5^2 \\\\\n\\Rightarrow & x^2 \\pm 10 x+25+y^2-6 y+9  =25 \\\\\n\\Rightarrow & x^2+y^2 \\pm 10 x-6 y+9  =0\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_acb91e3937494c61221a8fc6.png)\n\nEquation of circle will be\n\n$$(x \\pm a)^2+(y-3)^2=a^2$$ ..... (i)\n\nNow, in $$\\triangle A C D$$,\n\n$$\\begin{aligned}\n& A C^2=A D^2+C D^2 \\\\\n& \\Rightarrow \\quad a^2=(4)^2+(3)^2 \\\\\n& {\\left[\\therefore A C=a, A D=\\frac{1}{2} A B=4, C D=3\\right] } \\\\\n& \\Rightarrow \\quad a^2=25 \\quad \\Rightarrow a=5\n\\end{aligned}$$\n\nSo, equation of circles will be\n\n$$\\begin{array}\n& & (x \\pm 5)^2+(y-3)^2  =5^2 \\\\\n\\Rightarrow & x^2 \\pm 10 x+25+y^2-6 y+9  =25 \\\\\n\\Rightarrow & x^2+y^2 \\pm 10 x-6 y+9  =0\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6563,7 +6563,7 @@
       "examType": "COMEDK",
       "year": 2020,
       "shiftOrSet": "Comedk 2020",
-      "questionText": "ABC is a triangle with $$\\angle A=30^\\circ$$ and BC = 10 cm. The area of the circumcircle of the triangle is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq17lvi3/d8124d1d-fd18-4758-b27b-bf63b9adef12/c6b098b0-984d-11ee-8420-472218ce823c/file-6y3zli1lq17lvi4.png?format=png)",
+      "questionText": "ABC is a triangle with $$\\angle A=30^\\circ$$ and BC = 10 cm. The area of the circumcircle of the triangle is\n\n![fig](/question-assets/comedk-pyq/img_213d48144d50bac267096e81.png)",
       "questionType": "single_correct",
       "options": [
         "5 sq cm",
@@ -6572,7 +6572,7 @@
         "25 sq cm"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18vjc4/6e589b43-d605-4831-a3d1-b86d4790c77f/bc833640-9852-11ee-8420-472218ce823c/file-6y3zli1lq18vjc5.png?format=png)\n\nWe know that,\n\n$$\\angle BOC=2\\angle BAC=2\\times30\\Upsilon=60\\Upsilon$$\n\nSince, OB = OC\n\n$$\\therefore \\angle OBC=\\angle OCB=\\frac{1}{2}(180\\Upsilon-\\angle BOC)=60\\Upsilon$$\n\nSo, $$\\Delta BOC$$ is an equilateral triangle.\n\n$$\\therefore OB=BC=10$$ cm\n\nTherefore, area of circumcircle $$=\\pi(OB)^2=\\pi(10)^2=100\\pi$$ sq cm",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_41ce0cc86e0e0c09479dc717.png)\n\nWe know that,\n\n$$\\angle BOC=2\\angle BAC=2\\times30\\Upsilon=60\\Upsilon$$\n\nSince, OB = OC\n\n$$\\therefore \\angle OBC=\\angle OCB=\\frac{1}{2}(180\\Upsilon-\\angle BOC)=60\\Upsilon$$\n\nSo, $$\\Delta BOC$$ is an equilateral triangle.\n\n$$\\therefore OB=BC=10$$ cm\n\nTherefore, area of circumcircle $$=\\pi(OB)^2=\\pi(10)^2=100\\pi$$ sq cm",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6676,7 +6676,7 @@
         "12"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The composition table is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18ms4w/704ba00d-170f-43bf-9271-535dc8ae4216/c9070f00-9851-11ee-8420-472218ce823c/file-6y3zli1lq18ms4x.png?format=png)\n\nFrom the table 6 is the identity element.",
+      "explanation": "The composition table is\n\n![fig](/question-assets/comedk-pyq/img_b9df1bfc9c818f18eeb30009.png)\n\nFrom the table 6 is the identity element.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6754,7 +6754,7 @@
         "($$-5$$, 1)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lq18rpbq/632d202b-ce91-4f0a-945b-05467d0cc96b/51e70960-9852-11ee-8420-472218ce823c/file-6y3zli1lq18rpbr.png?format=png)\n\nLet $$(h, k)$$ be the coordinate of foot of perpendicular. Now, slope of line $$2 x+y-7=0$$ is $$\\left(\\frac{-2}{1}\\right)$$, i.e. $$-2$$.\n\nSo, slope of perpendicular line.\n\n$$=\\frac{-1}{(-2)}=\\frac{1}{2}$$\n\n$$\\therefore$$ Equation of perpendicular line is given by\n\n$$y-4  =\\frac{1}{2}(x-3)$$\n\n$$\\Rightarrow  2 y-8  =x-3$$\n\n$$\\Rightarrow  x-2 y+5  =0$$\n\nOn solving $$2 x+y-7=0$$ and $$x-2 y+5=0$$, we get $$x=\\frac{9}{5}$$ and $$y=\\frac{17}{5}$$\n\nSo, $$(h, k)=\\left(\\frac{9}{5}, \\frac{17}{5}\\right)$$",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_8dd601164ccb9eff106b01ba.png)\n\nLet $$(h, k)$$ be the coordinate of foot of perpendicular. Now, slope of line $$2 x+y-7=0$$ is $$\\left(\\frac{-2}{1}\\right)$$, i.e. $$-2$$.\n\nSo, slope of perpendicular line.\n\n$$=\\frac{-1}{(-2)}=\\frac{1}{2}$$\n\n$$\\therefore$$ Equation of perpendicular line is given by\n\n$$y-4  =\\frac{1}{2}(x-3)$$\n\n$$\\Rightarrow  2 y-8  =x-3$$\n\n$$\\Rightarrow  x-2 y+5  =0$$\n\nOn solving $$2 x+y-7=0$$ and $$x-2 y+5=0$$, we get $$x=\\frac{9}{5}$$ and $$y=\\frac{17}{5}$$\n\nSo, $$(h, k)=\\left(\\frac{9}{5}, \\frac{17}{5}\\right)$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7326,7 +7326,7 @@
         "8A"
       ],
       "correctOptionIndex": 3,
-      "explanation": "According to Kirchhoff's first law, redrawing the circuit, we get\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztmukh/da2d3eac-da99-4a8a-a6a1-525fb7d65124/59522220-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztmuki.png?format=png)\n\nCurrent at $$A=3-2=1A$$\n\nCurrent at $$B=1+5=6A$$\n\nCurrent at $$D=1+4=5A$$\n\nCurrent at $$C=6+5=11A$$\n\n$$\\therefore\\quad I=11-3=8A$$",
+      "explanation": "According to Kirchhoff's first law, redrawing the circuit, we get\n\n![fig](/question-assets/comedk-pyq/img_0df26abbb5f2a4a147cbbead.png)\n\nCurrent at $$A=3-2=1A$$\n\nCurrent at $$B=1+5=6A$$\n\nCurrent at $$D=1+4=5A$$\n\nCurrent at $$C=6+5=11A$$\n\n$$\\therefore\\quad I=11-3=8A$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7404,7 +7404,7 @@
         "yield point"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The graph of stress versus strain is given below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztno9q/f514d11a-5c06-4c69-a5bc-1b57ae1f37fd/70438be0-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztno9r.png?format=png)\n\nFrom the graph it is clear that within the elastic limit, the corresponding stress refers to yield point.",
+      "explanation": "The graph of stress versus strain is given below\n\n![fig](/question-assets/comedk-pyq/img_e92beb23c315a5f0b6ce4626.png)\n\nFrom the graph it is clear that within the elastic limit, the corresponding stress refers to yield point.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7508,7 +7508,7 @@
         "$${\\sigma  \\over {{\\varepsilon _0}}}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "For an infinite plane sheet as shown below\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzth0zj/655011a0-d746-4098-81e3-5d2effe2e4ac/b76c5cf0-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzth0zk.png?format=png)\n\nAs, the lines of force are parallel to the current surface of cylinder, the flux passing through the curved surface is zero. The flux through the plane-end faces of the cylinder is $${\\phi _E} = EA + EA = 2EA$$\n\nBy Gauss' law,\n\n$${\\phi _E} = \\int {E\\,.\\,ds = {q \\over {{\\varepsilon _0}}} \\Rightarrow 2EA = {{\\sigma A} \\over {{\\varepsilon _0}}} \\Rightarrow E = {\\sigma  \\over {2{\\varepsilon _0}}}} $$",
+      "explanation": "For an infinite plane sheet as shown below\n\n![fig](/question-assets/comedk-pyq/img_d0eb4b4f5c85fcd76b92260c.png)\n\nAs, the lines of force are parallel to the current surface of cylinder, the flux passing through the curved surface is zero. The flux through the plane-end faces of the cylinder is $${\\phi _E} = EA + EA = 2EA$$\n\nBy Gauss' law,\n\n$${\\phi _E} = \\int {E\\,.\\,ds = {q \\over {{\\varepsilon _0}}} \\Rightarrow 2EA = {{\\sigma A} \\over {{\\varepsilon _0}}} \\Rightarrow E = {\\sigma  \\over {2{\\varepsilon _0}}}} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8158,7 +8158,7 @@
         "NOR"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The output of gate is given by\n\n$$Y = \\overline {A\\,.\\,B} $$\n\nIt is a NAND gate output and its truth table is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztk5cy/fcad29e1-8800-49d2-ab08-0d914a5ca3bf/0e3a8020-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztk5cz.png?format=png)",
+      "explanation": "The output of gate is given by\n\n$$Y = \\overline {A\\,.\\,B} $$\n\nIt is a NAND gate output and its truth table is given by\n\n![fig](/question-assets/comedk-pyq/img_9929f229044a318ca2d55a27.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8496,7 +8496,7 @@
         "![fig](/question-assets/comedk-pyq/img_16dd6431e9b7e6a9f6b1392b.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The final product from this reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztv68v/093a9ac7-1725-42fe-902e-d89eedb28547/40d05ef0-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztv68w.png?format=png)\n\nSo, the correct option is (a).",
+      "explanation": "The final product from this reaction is\n\n![fig](/question-assets/comedk-pyq/img_f9cc759e05cdc872ef196a85.png)\n\nSo, the correct option is (a).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8522,7 +8522,7 @@
         "![fig](/question-assets/comedk-pyq/img_bd550911ec42d3e39252d920.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztx11i/3977b41b-4ace-4d22-b261-e47019d34f87/74697260-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztx11j.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_2127c5f91767b1bc240b159d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8704,7 +8704,7 @@
         "Glutamine"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Glutamine contains polar R group as amide group is present in the side chain of glutamine.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztp2zh/7ffa6ed1-fd90-442b-971a-198659ed00aa/9770b0d0-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztp2zi.png?format=png)",
+      "explanation": "Glutamine contains polar R group as amide group is present in the side chain of glutamine.\n\n![fig](/question-assets/comedk-pyq/img_eac4edba971f1ef288354b01.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8756,7 +8756,7 @@
         "Due to intramolecular hydrogen bonding"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Due to intermolecular hydrogen bonding, ketones and carboxylic acids have higher boiling point as compare to aldehyde.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzty028/9894845e-23fc-4690-b71c-a0ab609436a2/8f76cd00-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzty029.png?format=png)",
+      "explanation": "Due to intermolecular hydrogen bonding, ketones and carboxylic acids have higher boiling point as compare to aldehyde.\n\n![fig](/question-assets/comedk-pyq/img_dfce5b58d6b9ed04a896ff84.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8782,7 +8782,7 @@
         "CO < CO$$_2$$ < CO$$_3^{2-}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "A multiple bond is always shorter bond the corresponding single bond. The C-atom in CO$$_3^{2-}$$ is sp$$^2$$-hybridised.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztqo6u/874db85f-05ca-48e0-bae2-e2108e47c830/c3a11960-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztqo6v.png?format=png)\n\nCO$$_2$$ is sp-hybridised with bond length of carbon oxygen is 122 pm.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztqlz1/1ac415ef-b6cf-4e67-8948-9db90338dcc6/c1eab6d0-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztqlz2.png?format=png)\n\nThe C-atom in CO is sp-hybridised with C$$-$$O bond length 110 pm.\n\n$$^+$$C $$\\equiv$$ O$$^{-}$$\n\nSo, the correct order of bond length is\n\nCO < CO$$_2$$ < CO$$_3^{2-}$$.",
+      "explanation": "A multiple bond is always shorter bond the corresponding single bond. The C-atom in CO$$_3^{2-}$$ is sp$$^2$$-hybridised.\n\n![fig](/question-assets/comedk-pyq/img_92fc4d4de1ba3cfadcb7c529.png)\n\nCO$$_2$$ is sp-hybridised with bond length of carbon oxygen is 122 pm.\n\n![fig](/question-assets/comedk-pyq/img_0346b9a61bb45ea45295255b.png)\n\nThe C-atom in CO is sp-hybridised with C$$-$$O bond length 110 pm.\n\n$$^+$$C $$\\equiv$$ O$$^{-}$$\n\nSo, the correct order of bond length is\n\nCO < CO$$_2$$ < CO$$_3^{2-}$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8808,7 +8808,7 @@
         "SO$$_3^{2-}$$, CO$$_3^{2-}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In ClO$$_3^{-}$$, total number of electrons = 42\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztsmlc/7a981390-1e3f-4c12-b595-5b3a46e1d444/fa03ad10-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztsmld.png?format=png)\n\nIn CO$$_3^{2-}$$, total number of electrons = 32\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztsjuo/98f0e008-8bec-49c7-8508-7c3d1e3693e4/f7e58800-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztsjup.png?format=png)\n\nIn NO$$_3^{-}$$, total number of electrons = 32\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztsgva/9e30fb72-3589-4b9b-810f-43de334504a0/f597a060-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztsgvb.png?format=png)\n\nIn SO$$_3^{2-}$$, total number of electrons = 42\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztsdxs/48f44e97-774f-48ea-ba63-fd8fb44ef1d7/f3541900-978a-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztsdxt.png?format=png)\n\nSo, the option (a) is correct.",
+      "explanation": "In ClO$$_3^{-}$$, total number of electrons = 42\n\n![fig](/question-assets/comedk-pyq/img_80d0f787dbb31b069424ba88.png)\n\nIn CO$$_3^{2-}$$, total number of electrons = 32\n\n![fig](/question-assets/comedk-pyq/img_5c3cb5d771bd8476411e69b8.png)\n\nIn NO$$_3^{-}$$, total number of electrons = 32\n\n![fig](/question-assets/comedk-pyq/img_f5909b9c1f436fe7589d9ea6.png)\n\nIn SO$$_3^{2-}$$, total number of electrons = 42\n\n![fig](/question-assets/comedk-pyq/img_f7e48ef7c0d61d10a52263db.png)\n\nSo, the option (a) is correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9172,7 +9172,7 @@
         "Tridentate"
       ],
       "correctOptionIndex": 1,
-      "explanation": "EDTA is a hexadentate ligand because it has six binding sites i.e. it has six donor atoms per ligand.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpztyy4v/b99a18d9-e85a-44eb-ae7d-344d2737c058/a9c8edf0-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpztyy4w.png?format=png)",
+      "explanation": "EDTA is a hexadentate ligand because it has six binding sites i.e. it has six donor atoms per ligand.\n\n![fig](/question-assets/comedk-pyq/img_3656571ed6c551199d33b657.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9458,7 +9458,7 @@
         "![fig](/question-assets/comedk-pyq/img_bdc133f5247add0612036b45.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "This is a named reaction known as Gattermann-koch reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu1h2s/22791e48-66ae-4f92-a005-daa1946b4e6c/f0091740-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu1h2t.png?format=png)",
+      "explanation": "This is a named reaction known as Gattermann-koch reaction.\n\n![fig](/question-assets/comedk-pyq/img_d259486ba3fcb0e90aca8dad.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9484,7 +9484,7 @@
         "3-ethyl-3-ethylpent-1-en-4-yne"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The correct IUPAC name of given molecule is 3, 3-diethynylpenta-1, 4-diene.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu0awm/39c0d592-f58e-434e-9ee1-c123ee096b6b/cf758d60-978b-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu0awn.png?format=png)",
+      "explanation": "The correct IUPAC name of given molecule is 3, 3-diethynylpenta-1, 4-diene.\n\n![fig](/question-assets/comedk-pyq/img_d66010fd4672f2fc6a49af7e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10700,13 +10700,13 @@
       "questionText": "Shade the feasible region for the inequations $$x+y\\ge2,2x+3y\\le6,x\\ge0,y\\ge0$$ in a rough figure.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzten1w/175c3a26-f02f-4fbd-aeeb-14b7da01a90f/750a7f40-9789-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzten1x.png?format=png)",
+        "![fig](/question-assets/comedk-pyq/img_2a019ccdc1cc676f2d43cdcb.png)",
         "![fig](/question-assets/comedk-pyq/img_4fd6616c8c22e870210ba2bd.png)",
         "![fig](/question-assets/comedk-pyq/img_bbcc8a2ff909833b2f529b53.png)",
         "None of the above"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Consider the given inequation as $$2x+3y=6$$.\n\nTable for equation $$2x+3y=6$$ or $$y=\\frac{6-2x}{3}$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu4fk0/6b984a7b-8fce-4236-a388-ca2958a8650f/42499c00-978c-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu4fk1.png?format=png)\n\nOn putting (0, 0) in the inequality $$2x+3y\\le6$$, we get\n\nConsider $$x+y=2$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu4cdf/8c92e037-01de-42aa-8351-de300abde870/3fd42f30-978c-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu4cdg.png?format=png)\n\n$$0\\le6$$ which is true.\n\n$$\\Rightarrow$$ Feasible region will be towards origin\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu48r8/d79f453b-49bf-4c4d-b2e4-0e8620467450/3d090140-978c-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu48r9.png?format=png)",
+      "explanation": "Consider the given inequation as $$2x+3y=6$$.\n\nTable for equation $$2x+3y=6$$ or $$y=\\frac{6-2x}{3}$$ is\n\n![fig](/question-assets/comedk-pyq/img_99af363e251a87412556e824.png)\n\nOn putting (0, 0) in the inequality $$2x+3y\\le6$$, we get\n\nConsider $$x+y=2$$\n\n![fig](/question-assets/comedk-pyq/img_77a31556ced94921516237c1.png)\n\n$$0\\le6$$ which is true.\n\n$$\\Rightarrow$$ Feasible region will be towards origin\n\n![fig](/question-assets/comedk-pyq/img_05bcc13f75139a7b342ef647.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10732,7 +10732,7 @@
         "3"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let $$Z=x+y$$\n\nGiven, constraints are $$2x+3y\\le6,x\\ge0,y\\ge0$$.\n\nThese constraints consider as equation $$2x+3y=6$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu5uao/17665165-964c-4224-b607-265a0d616253/697bca00-978c-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu5uap.png?format=png)\n\nThis equation intersect X and Y-axes at A(3, 0) and B(0, 2). On putting (0, 0) in the inequality $$2x+3y\\le6$$, we get $$2\\times0+3\\times0\\le6\\Rightarrow0\\le6$$ (which is true). So, the feasible region is towards the origin.\n\n$$\\therefore$$ The corner points of a feasible region are O(0, 0), A(3, 0) and B(0, 2).\n\nThe value of Z on these corner points are given below\n\n  \n\n     | Corner points\n     | Value of $$\\mathrm{Z(Z=x+y)}$$\n  \n\n  \n\n     | $$O(0,0)$$\n     | $$Z=0+0=0$$\n  \n\n  \n\n     | $$A(3,0)$$\n     | $$Z=3+0=3$$ (maximum)\n  \n\n  \n\n     | $$B(0,2)$$\n     | $$Z=0+2=2$$\n  \n\nHence, maximum value of Z is 3.",
+      "explanation": "Let $$Z=x+y$$\n\nGiven, constraints are $$2x+3y\\le6,x\\ge0,y\\ge0$$.\n\nThese constraints consider as equation $$2x+3y=6$$\n\n![fig](/question-assets/comedk-pyq/img_8b5bf2c06df1642bfcf00911.png)\n\nThis equation intersect X and Y-axes at A(3, 0) and B(0, 2). On putting (0, 0) in the inequality $$2x+3y\\le6$$, we get $$2\\times0+3\\times0\\le6\\Rightarrow0\\le6$$ (which is true). So, the feasible region is towards the origin.\n\n$$\\therefore$$ The corner points of a feasible region are O(0, 0), A(3, 0) and B(0, 2).\n\nThe value of Z on these corner points are given below\n\n  \n\n     | Corner points\n     | Value of $$\\mathrm{Z(Z=x+y)}$$\n  \n\n  \n\n     | $$O(0,0)$$\n     | $$Z=0+0=0$$\n  \n\n  \n\n     | $$A(3,0)$$\n     | $$Z=3+0=3$$ (maximum)\n  \n\n  \n\n     | $$B(0,2)$$\n     | $$Z=0+2=2$$\n  \n\nHence, maximum value of Z is 3.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10758,7 +10758,7 @@
         "(0, 6)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The corner points of the feasible region are O(0, 0), A(4, 0) and B(0, 3).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lpzu7rwv/9d4dda24-d522-49bb-9f4a-29f565b4fcb5/9f42b9f0-978c-11ee-87fd-851b7b40a2c6/file-6y3zli1lpzu7rww.png?format=png)\n\nThe value of Z on these corner points are given below\n\n  \n\n     | Corner points\n     | Value of $$\\mathrm{Z(Z=x+y)}$$\n  \n\n  \n\n     | $$O(0,0)$$\n     | $$Z=0+0=0$$\n  \n\n  \n\n     | $$A(4,0)$$\n     | $$Z=4+0=4$$ (maximum)\n  \n\n  \n\n     | $$B(0,3)$$\n     | $$Z=0+3=3$$\n  \n\nHence, Z(max) is 4 at point $$x=4$$ and $$y=0$$.",
+      "explanation": "The corner points of the feasible region are O(0, 0), A(4, 0) and B(0, 3).\n\n![fig](/question-assets/comedk-pyq/img_75893fb6c488bc4f62693257.png)\n\nThe value of Z on these corner points are given below\n\n  \n\n     | Corner points\n     | Value of $$\\mathrm{Z(Z=x+y)}$$\n  \n\n  \n\n     | $$O(0,0)$$\n     | $$Z=0+0=0$$\n  \n\n  \n\n     | $$A(4,0)$$\n     | $$Z=4+0=4$$ (maximum)\n  \n\n  \n\n     | $$B(0,3)$$\n     | $$Z=0+3=3$$\n  \n\nHence, Z(max) is 4 at point $$x=4$$ and $$y=0$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16287,7 +16287,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "In the series L-C-R circuit shown, the impedance is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbz3wri/6a1dc59d-3b99-4a5d-a6db-3fb3c665729d/2935cbe0-9e39-11ee-88dd-593bb30ed511/file-6y3zli1lqbz3wrj.png?format=png)",
+      "questionText": "In the series L-C-R circuit shown, the impedance is\n\n![fig](/question-assets/comedk-pyq/img_f02a391da604f0c0853d1887.png)",
       "questionType": "single_correct",
       "options": [
         "200$$\\Omega$$",
@@ -16443,7 +16443,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "In the figure below, the capacitance of each capacitor is $$3 \\mu \\mathrm{F}$$. The effective capacitance between $$A$$ and $$B$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbz66kz/c7fcf167-bab7-4808-92be-1e5f54a4f92c/6869c230-9e39-11ee-88dd-593bb30ed511/file-6y3zli1lqbz66l0.png?format=png)",
+      "questionText": "In the figure below, the capacitance of each capacitor is $$3 \\mu \\mathrm{F}$$. The effective capacitance between $$A$$ and $$B$$ is\n\n![fig](/question-assets/comedk-pyq/img_7226615314d6750f2858565c.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{3}{4} \\mu \\mathrm{F}$$",
@@ -16547,7 +16547,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "In the figure, pendulum bob on left side is pulled a side to a height $$h$$ from its initial position. After it is released it collides with the right pendulum bob at rest, which is of same mass. After the collision, the two bobs stick together and rise to a height\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbywvg5/5eefac21-d66c-4e5b-b5eb-1c86b41515ce/6587cd60-9e38-11ee-88dd-593bb30ed511/file-6y3zli1lqbywvg6.png?format=png)",
+      "questionText": "In the figure, pendulum bob on left side is pulled a side to a height $$h$$ from its initial position. After it is released it collides with the right pendulum bob at rest, which is of same mass. After the collision, the two bobs stick together and rise to a height\n\n![fig](/question-assets/comedk-pyq/img_6df9bbcfe4993699c6797392.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{3 h}{4}$$",
@@ -16573,7 +16573,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "In the diagram shown below, $$m_1$$ and $$m_2$$ are the masses of two particles and $$x_1$$ and $$x_2$$ are their respective distances from the origin $$O$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbz93ly/1115fc3f-74cc-44d7-9c68-4b0a7ce7b18c/b98b4260-9e39-11ee-88dd-593bb30ed511/file-6y3zli1lqbz93lz.png?format=png)\n\nThe centre of mass of the system is",
+      "questionText": "In the diagram shown below, $$m_1$$ and $$m_2$$ are the masses of two particles and $$x_1$$ and $$x_2$$ are their respective distances from the origin $$O$$.\n\n![fig](/question-assets/comedk-pyq/img_15bc22a31f0b8ea5145abe4a.png)\n\nThe centre of mass of the system is",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{m_1 x_2+m_2 x_2}{m_1+m_2}$$",
@@ -17119,7 +17119,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "A gas is taken through the cycle $$A \\rightarrow B \\rightarrow C \\rightarrow A$$, as shown in figure. What is the net work done by the gas?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbyydlq/47101c6a-9d11-49ec-9ab7-224f704d9712/8f5d07e0-9e38-11ee-88dd-593bb30ed511/file-6y3zli1lqbyydlr.png?format=png)",
+      "questionText": "A gas is taken through the cycle $$A \\rightarrow B \\rightarrow C \\rightarrow A$$, as shown in figure. What is the net work done by the gas?\n\n![fig](/question-assets/comedk-pyq/img_579e3d834ef24027f0146476.png)",
       "questionType": "single_correct",
       "options": [
         "2000 J",
@@ -17171,7 +17171,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "An ideal gas goes from state $$A$$ to state $$B$$ via three different processes as indicated in the $$p$$-$$V$$ diagram. If $$Q_1, Q_2$$ and $$Q_3$$ indicate the heat absorbed by the three processes and $$\\Delta U_1, \\Delta U_2$$ and $$\\Delta U_3$$ indicate the change in internal energy along the three processes respectively, then\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbz0y15/287e5b6e-5211-4160-b867-86d4d9374f26/d6c31390-9e38-11ee-88dd-593bb30ed511/file-6y3zli1lqbz0y16.png?format=png)",
+      "questionText": "An ideal gas goes from state $$A$$ to state $$B$$ via three different processes as indicated in the $$p$$-$$V$$ diagram. If $$Q_1, Q_2$$ and $$Q_3$$ indicate the heat absorbed by the three processes and $$\\Delta U_1, \\Delta U_2$$ and $$\\Delta U_3$$ indicate the change in internal energy along the three processes respectively, then\n\n![fig](/question-assets/comedk-pyq/img_1fcf5b7bb48e8fd9998a3c83.png)",
       "questionType": "single_correct",
       "options": [
         "$$Q_1 > Q_2 > Q_3$$ and $$\\Delta U_1=\\Delta U_2=\\Delta U_3$$",
@@ -17353,7 +17353,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "A square wire of each side l carries a current $$I$$. The magnetic field at the mid-point of the square\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzbup5/2e13ad06-e1eb-46dc-9a0e-4c4c26ec0af3/06167190-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzbup6.png?format=png)",
+      "questionText": "A square wire of each side l carries a current $$I$$. The magnetic field at the mid-point of the square\n\n![fig](/question-assets/comedk-pyq/img_99e95d54c44487ca6d211627.png)",
       "questionType": "single_correct",
       "options": [
         "$$4 \\sqrt{2} \\frac{\\mu_0}{4 \\pi} \\frac{I}{l}$$",
@@ -17431,7 +17431,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "An air bubble in water $$\\left(\\mu=\\frac{4}{3}\\right)$$ is shown in figure. The apparent depth of the image of the bubble in plane mirror viewed by observer is.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbysqg4/93575cbb-cc69-4978-a065-19007a9806b0/f26e2a40-9e37-11ee-88dd-593bb30ed511/file-6y3zli1lqbysqg5.png?format=png)",
+      "questionText": "An air bubble in water $$\\left(\\mu=\\frac{4}{3}\\right)$$ is shown in figure. The apparent depth of the image of the bubble in plane mirror viewed by observer is.\n\n![fig](/question-assets/comedk-pyq/img_e8e5e78dc09408962d5e6489.png)",
       "questionType": "single_correct",
       "options": [
         "16 cm",
@@ -17561,7 +17561,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "Which logic gate is represented by the following combination logic gates?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc16f3p/05251b31-59ad-4121-a3ea-5eab3c2be482/4140c250-9e41-11ee-88dd-593bb30ed511/file-6y3zli1lqc16f3q.png?format=png)",
+      "questionText": "Which logic gate is represented by the following combination logic gates?\n\n![fig](/question-assets/comedk-pyq/img_d6b9a7906e991c994e351dc4.png)",
       "questionType": "single_correct",
       "options": [
         "OR",
@@ -17821,13 +17821,13 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc113y5/a2d946e8-ae3b-4aa8-ac6b-f8a70e6a4deb/ad973ed0-9e40-11ee-88dd-593bb30ed511/file-6y3zli1lqc113y6.png?format=png)",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_02234b2a26dd5b49bb9ddf8d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0zya5/2b05f65d-111e-4d36-a759-cde5e7b99cbd/8d677fd0-9e40-11ee-88dd-593bb30ed511/file-6y3zli1lqc0zya6.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0ztc9/1fe42592-76c8-4cb7-b666-dcaae2314640/89965390-9e40-11ee-88dd-593bb30ed511/file-6y3zli1lqc0ztca.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0zmxw/fa9392c5-4b59-4583-b3c9-604432a809fe/84a4ea40-9e40-11ee-88dd-593bb30ed511/file-6y3zli1lqc0zmxx.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0zh63/f81f0685-db20-476f-8fdc-4cab297d8a51/802f67b0-9e40-11ee-88dd-593bb30ed511/file-6y3zli1lqc0zh64.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_56b59d1285e5ccd0158e4d94.png)",
+        "![fig](/question-assets/comedk-pyq/img_afcafc8ce78e5005cf187eac.png)",
+        "![fig](/question-assets/comedk-pyq/img_efd1689134ce26d72d721d83.png)",
+        "![fig](/question-assets/comedk-pyq/img_6ca605f89282d42ae5af1e65.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjz915/e8b971b6-54fa-414c-a7ff-aa4ce91744d5/c75a6690-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjz916.png?format=png)",
@@ -17873,13 +17873,13 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "Product of the following reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzh4s6/1d3b53e1-e9bf-4d87-98ef-a5741d24080c/98ec5160-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzh4s7.png?format=png)",
+      "questionText": "Product of the following reaction is\n\n![fig](/question-assets/comedk-pyq/img_88eb6334883a3bf217f26cd0.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzh1l4/41d66962-ef6d-43b8-b39b-0c11174baa0b/96744c80-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzh1l5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzgwz1/233754e9-966a-42bc-8a0c-bd86912e1406/92e3f9d0-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzgwz2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzgs9o/a99ef3a3-a1a0-4dc3-9a8e-e0421b04a754/8f41a5c0-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzgs9p.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzgnmd/48dc582e-bef4-4172-925f-5813447666b3/8baac360-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzgnme.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_b8210652ecd94ca11c72c5e4.png)",
+        "![fig](/question-assets/comedk-pyq/img_71191b08ca008b95470b341f.png)",
+        "![fig](/question-assets/comedk-pyq/img_23902cda50ff2d4b1715c000.png)",
+        "![fig](/question-assets/comedk-pyq/img_67dd38d44683412b5c7bb613.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Addition of $$\\mathrm{OH}$$ at most substituted side of the ene and final product is formed by loss of $$\\mathrm{H}_2 \\mathrm{O}$$ resulting in the formation of ring.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciyec2/5176761f-9419-401b-97b4-c350f30cd58a/c682ef20-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqciyec3.png?format=png)",
@@ -17902,10 +17902,10 @@
       "questionText": "Acetophenone when reacted with a base, $$\\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{ONa}$$, yields a stable compound which has the structure",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzkqpm/670b49c6-2035-45ba-b16e-1ec105623d97/fd4a49a0-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzkqpn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzkns4/abdab440-4ea0-442b-b386-5aa956b93fcf/fb06c240-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzkns5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzkka1/c8fb181c-8dca-454d-8066-dbba6586d08c/f8522990-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzkka2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzkgme/9fdb791e-2f39-4c93-b748-4903ecf8d831/f57f0c60-9e3a-11ee-88dd-593bb30ed511/file-6y3zli1lqbzkgmf.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_13c7cfdb89b5b41e537e0cf9.png)",
+        "![fig](/question-assets/comedk-pyq/img_d243a04a2ea46f467d369a44.png)",
+        "![fig](/question-assets/comedk-pyq/img_517c8add18e1737d77b6223f.png)",
+        "![fig](/question-assets/comedk-pyq/img_1dc7e412d5b4914c3ce688ac.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Aldehydes or ketones with $$\\alpha-\\mathrm{H}$$ atom, in presence of dilute base, undergoes aldol condensation to give $$\\beta$$-hydroxy aldehyde or ketone. On heating, aldol eliminate water molecule to form $$\\alpha, \\beta$$-unsaturated compounds.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj096n/6fe3c611-f832-4f9f-8cf1-3affed339531/fa26b0f0-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqcj096o.png?format=png)",
@@ -18058,10 +18058,10 @@
       "questionText": "Which of the following compounds would not be expected to decarboxylate when heated?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzyf4d/2ccb63b2-be64-4ce0-9100-db1adc9b79b8/79aa3bd0-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzyf4e.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzybrn/c8577b23-7ecf-4ae5-a1f3-cba9d2ab3e2b/77131630-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzybro.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzy8c5/44a8a18e-68e5-436a-bf8a-ce68d14e682b/746cae50-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzy8c6.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzy4ks/31368237-cada-482f-8628-4628dee6b9f7/71851ec0-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzy4kt.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_7450517ae3888413e8a183e8.png)",
+        "![fig](/question-assets/comedk-pyq/img_cc678cdaecbee3102b56d4a8.png)",
+        "![fig](/question-assets/comedk-pyq/img_b60fbb8da841e9fcd637b2b2.png)",
+        "![fig](/question-assets/comedk-pyq/img_f9aa6a2c72407af34e4141d3.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "Gem dicarboxylic acid like\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcji5ba/faf254c1-8f75-4b12-b6f5-98d05a6d560c/ebb9b060-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcji5bb.png?format=png)\n\nor an acid having a keto group at $$\\beta$$-position is decarboxylated on heating.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjja3n/b2c2828f-4222-4720-a20c-4cef417e1686/0b3ba330-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjja3o.png?format=png)",
@@ -18318,10 +18318,10 @@
       "questionText": "Oil of winter green is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzuplw/d639db2e-c829-4f9c-9914-6803e4ebdafd/12877e40-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzuplx.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzulb8/4b0969c7-9ebf-4b41-bd6d-957e5e945525/0f35e240-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzulb9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzuh2m/5ab99c68-7b3d-413b-92f1-32e6279fb4f2/0bef90e0-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzuh2n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzuco5/7a8b158f-99dc-4321-9d4f-33c7ce1f2ae8/08890d50-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqbzuco6.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_c60008c67e742f5f6c613bd9.png)",
+        "![fig](/question-assets/comedk-pyq/img_9a0334c75720edc3c6edbde9.png)",
+        "![fig](/question-assets/comedk-pyq/img_a15b91fad92943627b33b216.png)",
+        "![fig](/question-assets/comedk-pyq/img_fab2926917da18f338902f70.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjgywc/4947654f-79fc-4281-af76-c60a2e4d2bbf/caf5eec0-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcjgywd.png?format=png)\n\nMethyl salicylate is known as oil of winter green. It is the methyl ester of salicyclic acid.\n\nIt is colourless, viscous liquid with a sweet, fruity odour.",
@@ -18344,10 +18344,10 @@
       "questionText": "The product P in the reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lv2sik49/40c5c8f9-88e6-4134-a75b-2549911152b6/67b97490-fc29-11ee-b973-a9a0c31a96b7/file-6y3zli1lv2sik4a.png?format=png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzol1n/9fc51953-694d-4e44-9a90-4ed7fe141c07/682665b0-9e3b-11ee-88dd-593bb30ed511/file-6y3zli1lqbzol1o.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzog3e/8f31d396-22ad-4322-891f-18e2933dcb03/64533da0-9e3b-11ee-88dd-593bb30ed511/file-6y3zli1lqbzog3f.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzobei/30e81718-2bc3-438b-a9e9-13724d300c4f/60b381a0-9e3b-11ee-88dd-593bb30ed511/file-6y3zli1lqbzobej.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzo654/f2ec9a81-1dca-4ec9-86f0-3dd2017c9ed4/5ca32980-9e3b-11ee-88dd-593bb30ed511/file-6y3zli1lqbzo655.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_0fc2c0979dc375e23b54331e.png)",
+        "![fig](/question-assets/comedk-pyq/img_21fddd164dad9c265a3ad7e5.png)",
+        "![fig](/question-assets/comedk-pyq/img_ea07d500b62c1f8c1a1facb6.png)",
+        "![fig](/question-assets/comedk-pyq/img_546a5aa39dd4c1cbfedbbbbd.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj6h6k/d510e1c5-250a-4bba-aa64-6178cd3b3c5e/a72f1bc0-9e87-11ee-af68-2166ffe89748/file-6y3zli1lqcj6h6l.png?format=png)",
@@ -18679,7 +18679,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "Rank the following compounds in order of increasing basicity.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqbzr0j6/c37fa700-0cb4-4774-a28b-29c2568623fd/abbb4520-9e3b-11ee-88dd-593bb30ed511/file-6y3zli1lqbzr0j7.png?format=png)",
+      "questionText": "Rank the following compounds in order of increasing basicity.\n\n![fig](/question-assets/comedk-pyq/img_926c3e7c4e43ac803b10cbdf.png)",
       "questionType": "single_correct",
       "options": [
         "4 < 2 < 1 < 3",
@@ -18757,13 +18757,13 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0vjur/5a8c5a7c-3ad7-4ee1-9660-cf59041c5f66/1305d930-9e40-11ee-88dd-593bb30ed511/file-6y3zli1lqc0vjus.png?format=png)\n\nIdentify A, B and C.",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_a3a7980d2072a00b1627838a.png)\n\nIdentify A, B and C.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0ug4v/205f0fef-e38d-4f46-9720-123164ba1edf/f4573bf0-9e3f-11ee-88dd-593bb30ed511/file-6y3zli1lqc0ug4w.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0uaqa/80a64224-0f38-481a-ac77-f36ddb588586/f02a5b20-9e3f-11ee-88dd-593bb30ed511/file-6y3zli1lqc0uaqb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0u6p2/9af5bffd-47de-4efe-a4b2-67cbc3610b51/ed0cc770-9e3f-11ee-88dd-593bb30ed511/file-6y3zli1lqc0u6p3.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc0u1xq/8fa1b3fd-6535-49f2-b6bc-8a36628faf8b/e95f9df0-9e3f-11ee-88dd-593bb30ed511/file-6y3zli1lqc0u1xr.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_fa21eb9a506c2b1e09235732.png)",
+        "![fig](/question-assets/comedk-pyq/img_ba3cdcefba39db782a9290f6.png)",
+        "![fig](/question-assets/comedk-pyq/img_1f6dc8b883ffc6758a21c0ef.png)",
+        "![fig](/question-assets/comedk-pyq/img_89f5416c75bf8fa753585ad4.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "For S$$_N$$1 reaction, the stable carbocation formation leads to stable product thus, there is 1, 2-methyl shift.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjx5zh/b75edf60-6eeb-448d-90bf-2fe3489f8352/8d61b3d0-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjx5zi.png?format=png)\n\n$$\\bullet$$ For $$S_N 2$$ reaction, direct attack occurs, thus no rearrangement occurs in the reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjx1i6/7ed28baf-69ee-46d4-856a-672fcfe4fd1a/89eb9fe0-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjx1i7.png?format=png)\n\n$$\\bullet$$ For elimination, more stable alkene is fomred.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjwxud/fc394342-3320-4345-b8e7-c7281e7df3bd/87179850-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjwxue.png?format=png)",
@@ -18887,7 +18887,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc01miu/5959a8ff-0932-4933-92c8-a22ac410ec09/d2cf9570-9e3c-11ee-88dd-593bb30ed511/file-6y3zli1lqc01miv.png?format=png)\n\nI and II are",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_774b328f330c590bb9b967c3.png)\n\nI and II are",
       "questionType": "single_correct",
       "options": [
         "identical",
