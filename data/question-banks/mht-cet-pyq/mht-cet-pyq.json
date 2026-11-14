@@ -253603,10 +253603,10 @@
       "questionText": "Seven capacitors each of capacitance $2 \\mu \\mathrm{~F}$ are to be connected in a configuration to obtain an effective capacitance $\\left(\\frac{10}{11}\\right) \\mu \\mathrm{F}$. The combination is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6vwk5s/48190747-13ca-4335-aced-28cdd0045daf/1ea62810-8a5e-11f0-ad8f-37248af713e9/file-jaoe38c1mf6vwk5t.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6vwxxu/cdab11cd-2286-4d55-bfc7-f129a54d7e0c/294b1230-8a5e-11f0-ad8f-37248af713e9/file-jaoe38c1mf6vwxxv.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6vx62b/6a46065f-243f-40b3-b2ad-2893b5eb70f8/2f918430-8a5e-11f0-ad8f-37248af713e9/file-jaoe38c1mf6vx62c.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6vxf0d/4a2c96fb-c79d-47c6-b77e-562ddd1dbdb4/367ac5e0-8a5e-11f0-ad8f-37248af713e9/file-jaoe38c1mf6vxf0e.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_8e2d61f8b43c20f3db394c57.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_9c967511c39495cf49c53cea.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_d6e126658eee72ba606b78fb.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_bea2abd751237fe293895365.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "As required, equivalent capacitance should be,\n\n$$ \\mathrm{C}_{\\mathrm{eq}}=\\frac{10}{11} \\mu \\mathrm{~F} $$\n\nFor combination of the five capacitors in parallel and two in series,\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{1}{C_{\\text {eq }}}=\\frac{1}{5 C}+\\left[\\frac{1}{C}+\\frac{1}{C}\\right]=\\frac{C+10 C}{5 C^2} \\\\ & \\therefore \\quad C_{\\text {eq }}=\\frac{5 C}{11} \\\\ & \\\\ & \\quad=\\frac{5 \\times 2}{11} \\\\ & \\quad=\\frac{10}{11} \\mu \\mathrm{Fs} \\end{aligned} $$\n\n$\\therefore \\quad$ The required combination is 5 capacitors in parallel and 2 in series",
@@ -253684,7 +253684,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Evening Shift",
-      "questionText": "Two batteries of e.m.f 4 V and 8 V with internal resistance $1 \\Omega$ and $2 \\Omega$ respectively are connected in a circuit with a resistance of $9 \\Omega$ as shown in the figure. The current and potential difference between the points ' P ' and ' Q ' is $\\mathrm{R}=9 \\Omega$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6x7z2q/831d55a3-00d8-4c61-b551-9cdb7777cae1/45332320-8a63-11f0-ad8f-37248af713e9/file-jaoe38c1mf6x7z2r.png)",
+      "questionText": "Two batteries of e.m.f 4 V and 8 V with internal resistance $1 \\Omega$ and $2 \\Omega$ respectively are connected in a circuit with a resistance of $9 \\Omega$ as shown in the figure. The current and potential difference between the points ' P ' and ' Q ' is $\\mathrm{R}=9 \\Omega$\n\n![fig](/question-assets/mht-cet-pyq/img_5b82321c8448acc793b6f351.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{1}{3} \\mathrm{~A}$ and 4 V",
@@ -253693,7 +253693,7 @@
         "$\\frac{1}{6} \\mathrm{~A}$ and 3 V"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Applying Kirchhoff's voltage law to the Given loop QPQ ,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6x9sjn/08563698-f66e-42d9-8561-a2aa47ab10ad/77c61130-8a63-11f0-ad8f-37248af713e9/file-jaoe38c1mf6x9sjo.png)\n\n$$ \\begin{aligned} &-2 \\mathrm{I}+8-4-(1 \\times \\mathrm{I})-9 \\mathrm{I}=0 \\Rightarrow \\mathrm{I}=\\frac{1}{3} \\mathrm{~A}\\\\ &\\therefore \\quad \\text { Potential difference across } \\mathrm{PQ}=\\frac{1}{3} \\times 9=3 \\mathrm{~V} \\end{aligned} $$",
+      "explanation": "Applying Kirchhoff's voltage law to the Given loop QPQ ,\n\n![fig](/question-assets/mht-cet-pyq/img_bf485cc5453261acce045758.png)\n\n$$ \\begin{aligned} &-2 \\mathrm{I}+8-4-(1 \\times \\mathrm{I})-9 \\mathrm{I}=0 \\Rightarrow \\mathrm{I}=\\frac{1}{3} \\mathrm{~A}\\\\ &\\therefore \\quad \\text { Potential difference across } \\mathrm{PQ}=\\frac{1}{3} \\times 9=3 \\mathrm{~V} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -253796,7 +253796,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Evening Shift",
-      "questionText": "A copper ring having a cut such as not to form a complete loop is held horizontally and a bar magnet is dropped through the ring with its length along the axis of the ring as shown in figure. The acceleration of the falling magnet is ( $\\mathrm{g}=$ acceleration due to gravity)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6url20/3070fe84-abcd-433e-99a6-750181a175bd/ab2a6490-8a59-11f0-ad8f-37248af713e9/file-jaoe38c1mf6url21.png)",
+      "questionText": "A copper ring having a cut such as not to form a complete loop is held horizontally and a bar magnet is dropped through the ring with its length along the axis of the ring as shown in figure. The acceleration of the falling magnet is ( $\\mathrm{g}=$ acceleration due to gravity)\n\n![fig](/question-assets/mht-cet-pyq/img_ab314fd1f745ba7be22e19ae.png)",
       "questionType": "single_correct",
       "options": [
         "g",
@@ -253917,7 +253917,7 @@
         "4 F"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In the first case:\n\n$$ F=K \\frac{q^2}{r^2} \\text { where, } K=\\frac{1}{4 \\pi \\varepsilon_0} $$\n\nWhen uncharged ball is touched to one of the balls, the charge $q$ is equally shared by them.\n\nHence each has charge $\\frac{\\mathrm{q}}{2}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6yhwrv/6e4a7689-a9dc-4dcc-982a-a444e1867ca7/42a496c0-8a68-11f0-ad8f-37248af713e9/file-jaoe38c1mf6yhwrw.png)\n\nThe forces on the middle ball due the two balls are opposite in direction. The resultant force in given by\n\n$$ \\begin{aligned} F^{\\prime}=K \\frac{q \\cdot \\frac{q}{2}}{\\left(\\frac{r}{2}\\right)^2}-K \\frac{\\frac{q}{2} \\cdot \\frac{q}{2}}{\\left(\\frac{r}{2}\\right)^2} & =K\\left(\\frac{2 q^2}{r^2}-\\frac{q^2}{r^2}\\right) \\\\ & =K \\frac{q^2}{r^2}=F \\end{aligned} $$",
+      "explanation": "In the first case:\n\n$$ F=K \\frac{q^2}{r^2} \\text { where, } K=\\frac{1}{4 \\pi \\varepsilon_0} $$\n\nWhen uncharged ball is touched to one of the balls, the charge $q$ is equally shared by them.\n\nHence each has charge $\\frac{\\mathrm{q}}{2}$.\n\n![fig](/question-assets/mht-cet-pyq/img_5c85f67c03a983b8f6238a47.png)\n\nThe forces on the middle ball due the two balls are opposite in direction. The resultant force in given by\n\n$$ \\begin{aligned} F^{\\prime}=K \\frac{q \\cdot \\frac{q}{2}}{\\left(\\frac{r}{2}\\right)^2}-K \\frac{\\frac{q}{2} \\cdot \\frac{q}{2}}{\\left(\\frac{r}{2}\\right)^2} & =K\\left(\\frac{2 q^2}{r^2}-\\frac{q^2}{r^2}\\right) \\\\ & =K \\frac{q^2}{r^2}=F \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -254272,7 +254272,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Evening Shift",
-      "questionText": "In the following figure magnitude of the magnetic field at the point $p$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6wu66c/f562c036-fa61-4527-b605-498d79f7e284/c55b4840-8a61-11f0-ad8f-37248af713e9/file-jaoe38c1mf6wu66d.png)",
+      "questionText": "In the following figure magnitude of the magnetic field at the point $p$ is\n\n![fig](/question-assets/mht-cet-pyq/img_7b305c7b001c80021c6b8f17.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\mu_0 I}{4 \\pi r}+\\frac{\\mu_0 I}{r}$",
@@ -254281,7 +254281,7 @@
         "$\\frac{\\mu_0 \\mathrm{I}}{4 \\pi \\mathrm{r}}-\\frac{\\mu_0 \\mathrm{I}}{4 \\mathrm{r}}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6wtqf3/d0b3ef1c-dd69-4849-befd-1e1c6c05a054/b92f7000-8a61-11f0-ad8f-37248af713e9/file-jaoe38c1mf6wtqf5.png)\n\nMagnetic fields due to different portions 1, 2 and 3 are respectively,\n\n$ \\quad \\quad\\mathrm{B}_1=0$,\n\n$ \\quad \\quad\\mathrm{B}_2=\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{\\pi \\mathrm{I}}{\\mathrm{r}}$ (directed outside the paper)\n\n$ \\quad \\quad\\mathrm{B}_3=\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{\\mathrm{I}}{\\mathrm{r}}$ (directed outside the paper)\n\n$\\therefore \\quad B_{n e t}=B_2+B_3=\\frac{\\mu_0 I}{4 \\pi r}+\\frac{\\mu_0 I}{4 r}$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_eab113812739287c7c7721b1.png)\n\nMagnetic fields due to different portions 1, 2 and 3 are respectively,\n\n$ \\quad \\quad\\mathrm{B}_1=0$,\n\n$ \\quad \\quad\\mathrm{B}_2=\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{\\pi \\mathrm{I}}{\\mathrm{r}}$ (directed outside the paper)\n\n$ \\quad \\quad\\mathrm{B}_3=\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{\\mathrm{I}}{\\mathrm{r}}$ (directed outside the paper)\n\n$\\therefore \\quad B_{n e t}=B_2+B_3=\\frac{\\mu_0 I}{4 \\pi r}+\\frac{\\mu_0 I}{4 r}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -254468,7 +254468,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Evening Shift",
-      "questionText": "One of the following values of inputs $\\mathrm{A}, \\mathrm{B}$ and C respectively gives output $(\\mathrm{Y})$ of the following combination of logic gates as ' 1 ' is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6uyo2u/d1124e30-336e-4de3-b8b4-39ce5808aa70/702a1060-8a5a-11f0-ad8f-37248af713e9/file-jaoe38c1mf6uyo2v.png)",
+      "questionText": "One of the following values of inputs $\\mathrm{A}, \\mathrm{B}$ and C respectively gives output $(\\mathrm{Y})$ of the following combination of logic gates as ' 1 ' is\n\n![fig](/question-assets/mht-cet-pyq/img_9cec4b189d5c5dd28b3a0af0.png)",
       "questionType": "single_correct",
       "options": [
         "$0,0,0$",
@@ -254580,7 +254580,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Evening Shift",
-      "questionText": "As shown in the figure, $S_1$ and $S_2$ are identical springs with spring constant K each. The oscillation frequency of the mass ' $m$ ' is ' $f$ '. If the spring $\\mathrm{S}_2$ is removed, the oscillation frequency will become\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6wzt16/e0106a7d-79b3-4ff0-9c5c-819c4fbd9a17/620ef1a0-8a62-11f0-ad8f-37248af713e9/file-jaoe38c1mf6wzt17.png)",
+      "questionText": "As shown in the figure, $S_1$ and $S_2$ are identical springs with spring constant K each. The oscillation frequency of the mass ' $m$ ' is ' $f$ '. If the spring $\\mathrm{S}_2$ is removed, the oscillation frequency will become\n\n![fig](/question-assets/mht-cet-pyq/img_b6d3af1ba1a97d6198d423ce.png)",
       "questionType": "single_correct",
       "options": [
         "f",
@@ -254925,7 +254925,7 @@
         "conc. $\\mathrm{H}_2 \\mathrm{SO}_4$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "For the conversion of carbolic acid (phenol) to picric acid, the reagents used are conc. $\\mathrm{HNO}_3$ in the presence of conc. $\\mathrm{H}_2 \\mathrm{SO}_4$. The nitrating mixture produces a large concentration of electrophile $\\mathrm{NO}_2^{+}$.\n\n$$ \\mathrm{HONO}_2+2 \\mathrm{H}_2 \\mathrm{SO}_4 \\rightleftharpoons \\mathrm{NO}_2^{+}+\\mathrm{H}_3 \\mathrm{O}^{+}+2 \\mathrm{HSO}_4^{-} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70j4a9/072afb04-9d0e-490a-9916-56b1257b0ad1/3682fe10-8a70-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70j4aa.png)",
+      "explanation": "For the conversion of carbolic acid (phenol) to picric acid, the reagents used are conc. $\\mathrm{HNO}_3$ in the presence of conc. $\\mathrm{H}_2 \\mathrm{SO}_4$. The nitrating mixture produces a large concentration of electrophile $\\mathrm{NO}_2^{+}$.\n\n$$ \\mathrm{HONO}_2+2 \\mathrm{H}_2 \\mathrm{SO}_4 \\rightleftharpoons \\mathrm{NO}_2^{+}+\\mathrm{H}_3 \\mathrm{O}^{+}+2 \\mathrm{HSO}_4^{-} $$\n\n![fig](/question-assets/mht-cet-pyq/img_903aca7b695796458a7d6838.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255037,7 +255037,7 @@
         "12"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In RNA, the sugar component of nucleotide unit D-ribose has 5 carbon atoms.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf71h3qr/70139dab-0fb0-4fe4-8a6f-c0bb916bb1a6/e79aa830-8a73-11f0-ae65-059b7ca727b3/file-jaoe38c1mf71h3qs.png)",
+      "explanation": "In RNA, the sugar component of nucleotide unit D-ribose has 5 carbon atoms.\n\n![fig](/question-assets/mht-cet-pyq/img_ae5f2f1f7f2758fe6160baaf.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255065,7 +255065,7 @@
         "$\\mathrm{CH}_3 \\mathrm{COOH}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text { Anhydrides on hydrolysis gives carboxylic acids. } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70mij9/dbbc747c-fb44-489e-b37d-d0e1fe31035f/94f26850-8a70-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70mija.png)",
+      "explanation": "$$ \\text { Anhydrides on hydrolysis gives carboxylic acids. } $$\n\n![fig](/question-assets/mht-cet-pyq/img_3b8d578758d4dc164462a60b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255093,7 +255093,7 @@
         "$\\mathrm{C}_6 \\mathrm{H}_5-\\mathrm{COOH}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70uoq3/2226faaf-5c63-4c2e-b351-ec3a8520ad2b/7833e5d0-8a71-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70uoq5.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_a303bec9ec3bc9c3f81af927.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255121,7 +255121,7 @@
         "$\\mathrm{CHCl}_3$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70ocbi/4ee1537f-2520-41a2-9cb5-50fb46ea8c5c/c7c397e0-8a70-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70ocbj.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70okcj/b13c012b-2916-4138-aabd-8cb4dd968b54/cdf74530-8a70-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70okck.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70ou5y/70dc00a8-76df-488d-bf67-8b62e69059bb/d58ca560-8a70-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70ou7i.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70p2sx/1047f100-eb40-4d69-93c2-8ccd4e61786a/dc38de10-8a70-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70p2sy.png)\nSince the resultant dipole moment of $\\mathrm{NH}_3$ is higher, it is more polar.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_43131e385c5ca9320c9c3682.png)\n\n![fig](/question-assets/mht-cet-pyq/img_1e169e7d4ef6e4f4e6365095.png)\n\n![fig](/question-assets/mht-cet-pyq/img_6c797a8d922ef19e51c1249f.png)\n\n![fig](/question-assets/mht-cet-pyq/img_24be51256132e1256bb4b82b.png)\nSince the resultant dipole moment of $\\mathrm{NH}_3$ is higher, it is more polar.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255289,7 +255289,7 @@
         "Piperidine"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6zf8k9/f549cd9e-2a87-4386-9a8b-7df6e18a4fca/e1735090-8a6b-11f0-ad8f-37248af713e9/file-jaoe38c1mf6zf8ka.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_90e987b826c16bb4b028d0db.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255317,7 +255317,7 @@
         "1"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { In Mendius reaction } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70b155/80fb7351-54b6-47d4-b633-d99fccd78366/559c8790-8a6f-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70b156.png)\n\n$$ \\therefore $$ 4 moles of H atoms are required for complete reduction of one mole of acetonitrile to ethylamine.",
+      "explanation": "$$ \\text { In Mendius reaction } $$\n\n![fig](/question-assets/mht-cet-pyq/img_e331594d63732008109d7c4d.png)\n\n$$ \\therefore $$ 4 moles of H atoms are required for complete reduction of one mole of acetonitrile to ethylamine.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255429,7 +255429,7 @@
         "$\\mathrm{Ni}^{2+}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6zcyge/c6c0f504-abca-40d1-8dab-81bf6908f10a/a20648e0-8a6b-11f0-ad8f-37248af713e9/file-jaoe38c1mf6zcygf.png)\n\nGreater the number of unpaired electrons, greater will be the magnetic moment.\n\nAs $\\mu=\\sqrt{\\mathrm{n}(\\mathrm{n}+2)}$ BM\n\n$\\therefore \\quad \\mathrm{Mn}$ in +2 oxidation state develops highest spin only magnetic moment.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_b440fce2330409dea7b8e0a4.png)\n\nGreater the number of unpaired electrons, greater will be the magnetic moment.\n\nAs $\\mu=\\sqrt{\\mathrm{n}(\\mathrm{n}+2)}$ BM\n\n$\\therefore \\quad \\mathrm{Mn}$ in +2 oxidation state develops highest spin only magnetic moment.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255541,7 +255541,7 @@
         "Butan-2-ol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf6yzox7/95771801-7bec-471b-92cb-1bf30cc304c8/31243bb0-8a6a-11f0-ad8f-37248af713e9/file-jaoe38c1mf6yzox8.png)\n\nNote that, if NaOH was alcoholic instead of aqueous, elimination reaction would be favoured.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_66bc385bd3cf1f67d5dd3998.png)\n\nNote that, if NaOH was alcoholic instead of aqueous, elimination reaction would be favoured.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255569,7 +255569,7 @@
         "But-2-ene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70esni/bb08c55e-925e-4b85-9722-6034299ceebb/be4a2ae0-8a6f-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70esnj.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3f15323534672dc04cc3cdcb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255597,7 +255597,7 @@
         "2-chlorobutane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70qmqi/7b2e0abf-9e71-43ef-b9f5-08420f59a38e/076dcfa0-8a71-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70qmqj.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_a80f056559c35400a3780712.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255709,7 +255709,7 @@
         "2-chloro-3-methylbutane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The compound 2-chloro-2-methylbutane is achiral as carbon is bonded two similar group $\\left(-\\mathrm{CH}_3\\right)$ and hence, it is an optically inactive compound.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70h3m8/7c3a425d-034b-43c9-ae9d-61d10e76b8c9/fe60b900-8a6f-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70h3m9.png)",
+      "explanation": "The compound 2-chloro-2-methylbutane is achiral as carbon is bonded two similar group $\\left(-\\mathrm{CH}_3\\right)$ and hence, it is an optically inactive compound.\n\n![fig](/question-assets/mht-cet-pyq/img_545d3f452e094d2b8b9f3091.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255737,7 +255737,7 @@
         "Diethylcarbinol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { The structure of sec-butyl alcohol is } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf706fb1/01fa2b73-9c62-4fd3-8c4d-cd83781f43fc/d581e1e0-8a6e-11f0-ae65-059b7ca727b3/file-jaoe38c1mf706fb2.png)\nIn carbinol system, the alkyl groups attached to the carbon carrying -OH group are named in alphabetical order. Then the suffix carbinol is added. Hence, sec-butyl alcohol is named as ethyl methyl carbinol.",
+      "explanation": "$$ \\text { The structure of sec-butyl alcohol is } $$\n\n![fig](/question-assets/mht-cet-pyq/img_9ec307db58b03397c9db44a3.png)\nIn carbinol system, the alkyl groups attached to the carbon carrying -OH group are named in alphabetical order. Then the suffix carbinol is added. Hence, sec-butyl alcohol is named as ethyl methyl carbinol.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255821,7 +255821,7 @@
         "$\\mathrm{AlCl}_3<\\mathrm{BaCl}_2<\\mathrm{Al}_2\\left(\\mathrm{SO}_4\\right)_3<\\mathrm{KCl}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Osmotic pressure is a colligative property that depends on number of particles in solution. The solution having more number of particles will have large osmotic pressure.\n\nSuppose the concentration of each substance is 1 m . Then,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70w8hq/5b3736c7-8ca1-4339-a7b5-cde41dfcdc35/a347e1e0-8a71-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70w8hr.png)\n$$ \\text { Total particles in solution }=2 \\mathrm{~mol} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70wqbm/fbb5528a-9fcb-4657-8301-399ab1aaf99c/b10de220-8a71-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70wqbn.png)\n$$ \\text { Total particles in solution }=3 \\mathrm{~mol} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70xajz/1d390dec-0898-4db0-96a2-477fc037aec1/c0af0b00-8a71-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70xak0.png)\n$$ \\text { Total particles in solution }=4 \\mathrm{~mol} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf70xsqx/dd09b607-de29-41f6-ad69-5401a13a8438/cebc9b90-8a71-11f0-ae65-059b7ca727b3/file-jaoe38c1mf70xsqy.png)\nTotal particles in solution $=5 \\mathrm{~mol}$\n\nHence, increasing order of osmotic pressure is $\\mathrm{KCl}<\\mathrm{BaCl}_2<\\mathrm{AlCl}_3<\\mathrm{Al}_2\\left(\\mathrm{SO}_4\\right)_3$",
+      "explanation": "Osmotic pressure is a colligative property that depends on number of particles in solution. The solution having more number of particles will have large osmotic pressure.\n\nSuppose the concentration of each substance is 1 m . Then,\n\n![fig](/question-assets/mht-cet-pyq/img_92b75baa008d5e940e3e8e32.png)\n$$ \\text { Total particles in solution }=2 \\mathrm{~mol} $$\n\n![fig](/question-assets/mht-cet-pyq/img_5797b2b3cc41cd5d231fbbe8.png)\n$$ \\text { Total particles in solution }=3 \\mathrm{~mol} $$\n\n![fig](/question-assets/mht-cet-pyq/img_630feece695993e204f2ce30.png)\n$$ \\text { Total particles in solution }=4 \\mathrm{~mol} $$\n\n![fig](/question-assets/mht-cet-pyq/img_c02225557fecffb52ba07dbc.png)\nTotal particles in solution $=5 \\mathrm{~mol}$\n\nHence, increasing order of osmotic pressure is $\\mathrm{KCl}<\\mathrm{BaCl}_2<\\mathrm{AlCl}_3<\\mathrm{Al}_2\\left(\\mathrm{SO}_4\\right)_3$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -255933,7 +255933,7 @@
         "Acrylamide and vinyl chloride"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { Monomers: Glycine and } \\varepsilon \\text {-amino caproic acid } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf711vtn/9ddb5016-8a97-4017-94cc-09855b37dabf/405962b0-8a72-11f0-ae65-059b7ca727b3/file-jaoe38c1mf711vto.png)",
+      "explanation": "$$ \\text { Monomers: Glycine and } \\varepsilon \\text {-amino caproic acid } $$\n\n![fig](/question-assets/mht-cet-pyq/img_183f5e9236b9e7f9ce3d3e85.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -256409,7 +256409,7 @@
         "$21 \\frac{1}{3}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf72uckm/9305c61f-5950-47e2-a16a-059d56c71dec/41129c60-8a79-11f0-ae65-059b7ca727b3/file-jaoe38c1mf72uckn.png)\n\n$$ \\begin{aligned} \\text { Required area } & =\\int_0^4\\left(4 x-x^2\\right) \\mathrm{d} x \\\\ & =\\left[\\frac{4 x^2}{2}-\\frac{x^3}{3}\\right]_0^4=32-\\frac{64}{3} \\\\ & =\\frac{32}{3} \\text { sq. units } \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_4bdc599af574134352484710.png)\n\n$$ \\begin{aligned} \\text { Required area } & =\\int_0^4\\left(4 x-x^2\\right) \\mathrm{d} x \\\\ & =\\left[\\frac{4 x^2}{2}-\\frac{x^3}{3}\\right]_0^4=32-\\frac{64}{3} \\\\ & =\\frac{32}{3} \\text { sq. units } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -256437,7 +256437,7 @@
         "$(-4,0)$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let the point of contact be $\\mathrm{P}(\\mathrm{h}, \\mathrm{k})$.\n\nThen, $h+2 k+4=0\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf71k3az/ee6c7b65-9c92-4470-8d0d-285749c1a044/3ab168b0-8a74-11f0-ae65-059b7ca727b3/file-jaoe38c1mf71k3b0.png)\n\nSlope of $x+2 y+4=0$ is $\\frac{-1}{2}$.\n\nOP is perpendicular to $x+2 y+4=0$.\n\n$$ \\begin{array}{ll} \\therefore & \\left(\\frac{k-1}{h+1}\\right)\\left(\\frac{-1}{2}\\right)=-1 \\\\ & \\Rightarrow 2 h-k=-3 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{array} $$\n\nSolving (i) and (ii), we get $\\mathrm{h}=-2$ and $\\mathrm{k}=-1$",
+      "explanation": "Let the point of contact be $\\mathrm{P}(\\mathrm{h}, \\mathrm{k})$.\n\nThen, $h+2 k+4=0\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\n![fig](/question-assets/mht-cet-pyq/img_42203d406cfbc50a93e8dcbd.png)\n\nSlope of $x+2 y+4=0$ is $\\frac{-1}{2}$.\n\nOP is perpendicular to $x+2 y+4=0$.\n\n$$ \\begin{array}{ll} \\therefore & \\left(\\frac{k-1}{h+1}\\right)\\left(\\frac{-1}{2}\\right)=-1 \\\\ & \\Rightarrow 2 h-k=-3 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{array} $$\n\nSolving (i) and (ii), we get $\\mathrm{h}=-2$ and $\\mathrm{k}=-1$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -256465,7 +256465,7 @@
         "$7-6 \\mathrm{i}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf71nq3j/4a1336a0-4245-46a0-be74-814db90b95eb/9fba46f0-8a74-11f0-ae65-059b7ca727b3/file-jaoe38c1mf71nq3k.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf71o082/e6a060f5-2160-483f-80fc-763aca870db0/a78cb020-8a74-11f0-ae65-059b7ca727b3/file-jaoe38c1mf71o083.png)\n\n$$ \\begin{aligned} Z_2 & =\\left(r \\cos \\left(\\frac{\\pi}{2}+\\theta\\right), r \\sin \\left(\\frac{\\pi}{2}+\\theta\\right)\\right) \\\\ & =(-r \\sin \\theta, r \\cos \\theta) \\\\ & =(-6,7) \\\\ & =-6+7 i \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_07c9ebb0991b6d62e837244e.png)\n\n![fig](/question-assets/mht-cet-pyq/img_39c2599a85e5561834fffa92.png)\n\n$$ \\begin{aligned} Z_2 & =\\left(r \\cos \\left(\\frac{\\pi}{2}+\\theta\\right), r \\sin \\left(\\frac{\\pi}{2}+\\theta\\right)\\right) \\\\ & =(-r \\sin \\theta, r \\cos \\theta) \\\\ & =(-6,7) \\\\ & =-6+7 i \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -256997,7 +256997,7 @@
         "$\\frac{122}{7}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The feasible region lies on the origin side of $x+y=5$ and $4 x+y=12$, on the non-origin side of $x+2 y=4$, and it is in the first quadrant.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf72j2cd/1727ffc4-e2d0-494c-8024-b31d04ae925c/074534d0-8a78-11f0-ae65-059b7ca727b3/file-jaoe38c1mf72j2ce.png)\nThe corner points of the feasible region are\n\n$$ \\begin{aligned} & \\mathrm{A}(0,2), \\mathrm{B}\\left(\\frac{20}{7}, \\frac{4}{7}\\right), \\mathrm{C}\\left(\\frac{7}{3}, \\frac{8}{3}\\right) \\text { and } \\mathrm{D}(0,5) \\\\ & \\text { At } \\mathrm{A}(0,2), \\mathrm{Z}=6(0)+3(2)=6 \\\\ & \\text { At } \\mathrm{B}\\left(\\frac{20}{7}, \\frac{4}{7}\\right), \\mathrm{Z}=6\\left(\\frac{20}{7}\\right)+3\\left(\\frac{4}{7}\\right)=\\frac{132}{7} \\\\ & \\text { At } \\mathrm{C}\\left(\\frac{7}{3}, \\frac{8}{3}\\right), \\mathrm{Z}=6\\left(\\frac{7}{3}\\right)+3\\left(\\frac{8}{3}\\right)=22 \\\\ & \\text { At } \\mathrm{D}(0,5)=6(0)+3(5)=15 \\end{aligned} $$\n\n$\\therefore \\quad$ Maximum value of Z is 22 .",
+      "explanation": "The feasible region lies on the origin side of $x+y=5$ and $4 x+y=12$, on the non-origin side of $x+2 y=4$, and it is in the first quadrant.\n\n![fig](/question-assets/mht-cet-pyq/img_b4f99f1356fef260cb3a1316.png)\nThe corner points of the feasible region are\n\n$$ \\begin{aligned} & \\mathrm{A}(0,2), \\mathrm{B}\\left(\\frac{20}{7}, \\frac{4}{7}\\right), \\mathrm{C}\\left(\\frac{7}{3}, \\frac{8}{3}\\right) \\text { and } \\mathrm{D}(0,5) \\\\ & \\text { At } \\mathrm{A}(0,2), \\mathrm{Z}=6(0)+3(2)=6 \\\\ & \\text { At } \\mathrm{B}\\left(\\frac{20}{7}, \\frac{4}{7}\\right), \\mathrm{Z}=6\\left(\\frac{20}{7}\\right)+3\\left(\\frac{4}{7}\\right)=\\frac{132}{7} \\\\ & \\text { At } \\mathrm{C}\\left(\\frac{7}{3}, \\frac{8}{3}\\right), \\mathrm{Z}=6\\left(\\frac{7}{3}\\right)+3\\left(\\frac{8}{3}\\right)=22 \\\\ & \\text { At } \\mathrm{D}(0,5)=6(0)+3(5)=15 \\end{aligned} $$\n\n$\\therefore \\quad$ Maximum value of Z is 22 .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -257613,7 +257613,7 @@
         "$$ \\frac{|\\overline{\\mathrm{b}} \\times \\overline{\\mathrm{c}}|}{|\\overline{\\mathrm{a}}|} $$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf74vdnw/e0477bcd-aeba-41cb-a418-06a0299755bb/2ffba2c0-8a81-11f0-ae65-059b7ca727b3/file-jaoe38c1mf74vdnx.png)\n\n$$ \\begin{aligned} A(\\triangle A B C) & =\\frac{1}{2}(B C)(A M) \\\\ & =\\frac{1}{2}|\\bar{c}-\\bar{b}|(A M) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nAlso, $\\mathrm{A}(\\triangle \\mathrm{ABC})=\\frac{1}{2}|\\overline{\\mathrm{AB}} \\times \\overline{\\mathrm{AC}}|$\n\n$$ \\begin{aligned} & =\\frac{1}{2}|(\\overline{\\mathrm{~b}}-\\overline{\\mathrm{a}}) \\times(\\overline{\\mathrm{c}}-\\overline{\\mathrm{a}})| \\\\ & =\\frac{1}{2}|\\overline{\\mathrm{~b}} \\times \\overline{\\mathrm{c}}+\\overline{\\mathrm{a}} \\times \\overline{\\mathrm{b}}+\\overline{\\mathrm{c}} \\times \\overline{\\mathrm{a}}| \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom (i) and (ii), we get\n\n$$ A M=\\frac{|\\bar{a} \\times \\bar{b}+\\bar{b} \\times \\bar{c}+\\bar{c} \\times \\bar{a}|}{|\\bar{c}-\\bar{b}|} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_90df7ba5af2703f3ee960f24.png)\n\n$$ \\begin{aligned} A(\\triangle A B C) & =\\frac{1}{2}(B C)(A M) \\\\ & =\\frac{1}{2}|\\bar{c}-\\bar{b}|(A M) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nAlso, $\\mathrm{A}(\\triangle \\mathrm{ABC})=\\frac{1}{2}|\\overline{\\mathrm{AB}} \\times \\overline{\\mathrm{AC}}|$\n\n$$ \\begin{aligned} & =\\frac{1}{2}|(\\overline{\\mathrm{~b}}-\\overline{\\mathrm{a}}) \\times(\\overline{\\mathrm{c}}-\\overline{\\mathrm{a}})| \\\\ & =\\frac{1}{2}|\\overline{\\mathrm{~b}} \\times \\overline{\\mathrm{c}}+\\overline{\\mathrm{a}} \\times \\overline{\\mathrm{b}}+\\overline{\\mathrm{c}} \\times \\overline{\\mathrm{a}}| \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom (i) and (ii), we get\n\n$$ A M=\\frac{|\\bar{a} \\times \\bar{b}+\\bar{b} \\times \\bar{c}+\\bar{c} \\times \\bar{a}|}{|\\bar{c}-\\bar{b}|} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -257837,7 +257837,7 @@
         "$2.8 \\mu \\mathrm{~F}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5y2qn3/8d142c55-8b28-4830-be31-2023cb8ecb2c/d41e4ef0-89d9-11f0-bcf1-19e40105f5f4/file-jaoe38c1mf5y2qn4.png)\n\n$C_1, C_2 \\& C_3$ are in parallel, whereas $C_4$ and $C_5$ are in series.\n\n$$ \\begin{array}{ll} \\therefore & \\mathrm{C}_{\\text {eq1 }}=\\mathrm{C}_1+\\mathrm{C}_2+\\mathrm{C}_3=3 \\mathrm{C} \\\\ \\therefore & \\mathrm{C}_{\\text {eq2 }}=\\frac{1}{\\mathrm{C}_4}+\\frac{1}{\\mathrm{C}_5}=\\frac{\\mathrm{C}}{2} \\end{array} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5y4dj1/5775dab6-b493-4126-bcdd-0b7ef46539a7/019b82d0-89da-11f0-bcf1-19e40105f5f4/file-jaoe38c1mf5y4dj2.png)\n\n$\\mathrm{C}_{\\text {eq }}$ is in parallel with $\\mathrm{C}_{\\text {eq } 2}$\n\n$$ \\begin{aligned} \\therefore \\quad \\mathrm{C}_{\\mathrm{eq}} & =\\mathrm{C}_{\\mathrm{eq} 1}+\\mathrm{C}_{\\mathrm{eq} 2} \\\\ \\mathrm{C}_{\\mathrm{eq}} & =\\frac{7}{2} \\mathrm{C} \\end{aligned} $$\n\nNow we know,\n\n$$ \\begin{aligned} & \\mathrm{C}_{\\mathrm{eq}}=14 \\mu \\mathrm{~F} \\\\ \\therefore & \\frac{7}{2} \\mathrm{C}=14 \\mu \\mathrm{~F} \\\\ \\therefore & \\mathrm{C}=4 \\mu \\mathrm{~F} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_14e8424e99a7f16a89cfdb8f.png)\n\n$C_1, C_2 \\& C_3$ are in parallel, whereas $C_4$ and $C_5$ are in series.\n\n$$ \\begin{array}{ll} \\therefore & \\mathrm{C}_{\\text {eq1 }}=\\mathrm{C}_1+\\mathrm{C}_2+\\mathrm{C}_3=3 \\mathrm{C} \\\\ \\therefore & \\mathrm{C}_{\\text {eq2 }}=\\frac{1}{\\mathrm{C}_4}+\\frac{1}{\\mathrm{C}_5}=\\frac{\\mathrm{C}}{2} \\end{array} $$\n\n![fig](/question-assets/mht-cet-pyq/img_4cfe11c15f5a1394f6ba2f43.png)\n\n$\\mathrm{C}_{\\text {eq }}$ is in parallel with $\\mathrm{C}_{\\text {eq } 2}$\n\n$$ \\begin{aligned} \\therefore \\quad \\mathrm{C}_{\\mathrm{eq}} & =\\mathrm{C}_{\\mathrm{eq} 1}+\\mathrm{C}_{\\mathrm{eq} 2} \\\\ \\mathrm{C}_{\\mathrm{eq}} & =\\frac{7}{2} \\mathrm{C} \\end{aligned} $$\n\nNow we know,\n\n$$ \\begin{aligned} & \\mathrm{C}_{\\mathrm{eq}}=14 \\mu \\mathrm{~F} \\\\ \\therefore & \\frac{7}{2} \\mathrm{C}=14 \\mu \\mathrm{~F} \\\\ \\therefore & \\mathrm{C}=4 \\mu \\mathrm{~F} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -257856,7 +257856,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Morning Shift",
-      "questionText": "A point mass ' $m$ ' attached at one end of a massless, inextensible string of length ' $l$ ' performs a vertical circular motion and the string rotates in vertical plane, as shown in the diagram. The increase in the centripetal acceleration of the point mass when it moves from point A to point C is\n\n[ $\\mathrm{g}=$ acceleration due to gravity.]\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5y701c/fc09aa94-2228-4dad-a68d-bb91aa4cb2aa/4a9cef00-89da-11f0-bcf1-19e40105f5f4/file-jaoe38c1mf5y701d.png)",
+      "questionText": "A point mass ' $m$ ' attached at one end of a massless, inextensible string of length ' $l$ ' performs a vertical circular motion and the string rotates in vertical plane, as shown in the diagram. The increase in the centripetal acceleration of the point mass when it moves from point A to point C is\n\n[ $\\mathrm{g}=$ acceleration due to gravity.]\n\n![fig](/question-assets/mht-cet-pyq/img_acf2449cb18b53b25e7620b3.png)",
       "questionType": "single_correct",
       "options": [
         "3 g",
@@ -257884,7 +257884,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Morning Shift",
-      "questionText": "The current (I) drawn from the battery in the given circuit is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5xzn2d/bbf4eb4c-1e48-4785-9967-a0dc89e64e7b/7dedf260-89d9-11f0-bcf1-19e40105f5f4/file-jaoe38c1mf5xzn2e.png)",
+      "questionText": "The current (I) drawn from the battery in the given circuit is\n\n![fig](/question-assets/mht-cet-pyq/img_5ad07da5e972f65c5955829f.png)",
       "questionType": "single_correct",
       "options": [
         "0.2 A",
@@ -258024,7 +258024,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Morning Shift",
-      "questionText": "The equivalent inductance between A and B is equal to\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5y1bbb/839a4876-36de-4980-8376-985e09d8b707/ac782970-89d9-11f0-bcf1-19e40105f5f4/file-jaoe38c1mf5y1bbc.png)",
+      "questionText": "The equivalent inductance between A and B is equal to\n\n![fig](/question-assets/mht-cet-pyq/img_3e8c276177483bdd57aaee11.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{4}{5} \\mathrm{H}$",
@@ -258061,7 +258061,7 @@
         "$\\frac{q}{2 \\sqrt{2}}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5wswbt/93751552-fe1c-4ade-9855-2154e72a35ad/d94a6990-89d4-11f0-b077-f3e94c65b3e9/file-jaoe38c1mf5wswbu.png)\n\n$$ \\begin{aligned} &\\because \\quad \\text { Total potential energy }\\\\ &\\begin{array}{ll} \\quad & \\mathrm{U}_{\\text {Toal }}=\\mathrm{U}_{12}+\\mathrm{U}_{13}+\\mathrm{U}_{23}=0\\,\\,\\,\\,\\,\\,\\,\\, \\text { ...(given) } \\\\ \\therefore& \\mathrm{U}_{\\text {Total }}=-\\frac{2 \\mathrm{kQq}^2}{l}-\\frac{2 \\mathrm{kQq}^2}{l}+\\frac{4 \\mathrm{kq}^2}{l \\sqrt{2}}=0 \\\\ & \\frac{4 \\mathrm{kq}^2}{l \\sqrt{2}}=\\frac{4 \\mathrm{kQq}^2}{l} \\\\ & \\mathrm{Q}=\\frac{4 \\mathrm{kq}^2}{l \\sqrt{2}} \\cdot \\frac{l}{4 \\mathrm{kq}}=\\frac{\\mathrm{q}}{\\sqrt{2}} \\end{array} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_75796f60812be1952c2e7202.png)\n\n$$ \\begin{aligned} &\\because \\quad \\text { Total potential energy }\\\\ &\\begin{array}{ll} \\quad & \\mathrm{U}_{\\text {Toal }}=\\mathrm{U}_{12}+\\mathrm{U}_{13}+\\mathrm{U}_{23}=0\\,\\,\\,\\,\\,\\,\\,\\, \\text { ...(given) } \\\\ \\therefore& \\mathrm{U}_{\\text {Total }}=-\\frac{2 \\mathrm{kQq}^2}{l}-\\frac{2 \\mathrm{kQq}^2}{l}+\\frac{4 \\mathrm{kq}^2}{l \\sqrt{2}}=0 \\\\ & \\frac{4 \\mathrm{kq}^2}{l \\sqrt{2}}=\\frac{4 \\mathrm{kQq}^2}{l} \\\\ & \\mathrm{Q}=\\frac{4 \\mathrm{kq}^2}{l \\sqrt{2}} \\cdot \\frac{l}{4 \\mathrm{kq}}=\\frac{\\mathrm{q}}{\\sqrt{2}} \\end{array} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -258724,7 +258724,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 25Th April Morning Shift",
-      "questionText": "In which of the following figures, the p.n. junction diode is reverse biased?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5wjxs0/a8a92de3-5690-4ee3-9648-7970c850cbf9/e020dc00-89d3-11f0-b077-f3e94c65b3e9/file-jaoe38c1mf5wjxs1.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5wk9qi/2047ebd2-4b6b-4b4a-8a31-55ea2a6a8cd4/e95daaa0-89d3-11f0-b077-f3e94c65b3e9/file-jaoe38c1mf5wk9qj.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5wkm0q/6ee201d5-09c5-4389-baa7-46a462a4d7f9/f2dadda0-89d3-11f0-b077-f3e94c65b3e9/file-jaoe38c1mf5wkm0r.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf5wkwtv/55c7d695-53e8-441d-94e8-931bfe45ebdb/fb347830-89d3-11f0-b077-f3e94c65b3e9/file-jaoe38c1mf5wkwtw.png)",
+      "questionText": "In which of the following figures, the p.n. junction diode is reverse biased?\n\n![fig](/question-assets/mht-cet-pyq/img_d6d8c62fba6ab504314d838a.png)\n\n![fig](/question-assets/mht-cet-pyq/img_66fee2016f804b0deee86472.png)\n\n![fig](/question-assets/mht-cet-pyq/img_f837d6fdf18a542ddaf8c2d1.png)\n\n![fig](/question-assets/mht-cet-pyq/img_5c6a1a84cddbba2c2029de6e.png)",
       "questionType": "single_correct",
       "options": [
         "c",
@@ -263297,7 +263297,7 @@
         "Pyrogallol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The common name of Benzene-1,2-diol is catechol\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbctrdv/42f68544-2401-4435-aebc-1c39dc85d055/6e985330-8cd3-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbctrdw.png)",
+      "explanation": "The common name of Benzene-1,2-diol is catechol\n\n![fig](/question-assets/mht-cet-pyq/img_8b72d29223c72165e15e2c21.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -263347,13 +263347,13 @@
       "questionText": "Which among the following has highest boiling point?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdikpj/2d62702a-4a40-4d1c-8497-b52891ead930/20aaa670-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdikpk.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdislq/ea8fb2af-9528-4634-8e4c-f363ed0d0fe9/26c3c6e0-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdislr.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdj1bz/b4543798-e02d-48e5-8547-142ec0cbe719/2d8200f0-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdj1c0.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdj9yn/6a186512-0f69-44f6-87aa-9488e39b68bc/342c8bf0-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdj9yo.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_8eac7fb91fe5329c862dab54.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_181725340f9838bce49104df.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_6c9932b31fd4740486eeea33.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_aa199fa8773534a8f8a7859a.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdjvsq/9ff8d35a-4679-4463-aed9-fd874a687096/450aa1a0-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdjvsr.png)\nBranching $\\propto \\frac{1}{\\text { Boiling point }}$\n\n$\\therefore \\quad n$-Butyl alcohol has highest boiling point.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c66d5923e9e56cf20e8e1d9b.png)\nBranching $\\propto \\frac{1}{\\text { Boiling point }}$\n\n$\\therefore \\quad n$-Butyl alcohol has highest boiling point.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -263409,7 +263409,7 @@
         "Hexanoic acid"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Nitriles are reduced by diisobutylaluminium hydride (DIBAL-H) or $\\mathrm{AlH}(\\mathrm{i}-\\mathrm{Bu})_2$ to imines followed by acid hydrolysis to form aldehydes.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbcvyuq/695ef36d-9140-4320-9859-1e007db5944c/abfb8120-8cd3-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbcvyur.png)",
+      "explanation": "Nitriles are reduced by diisobutylaluminium hydride (DIBAL-H) or $\\mathrm{AlH}(\\mathrm{i}-\\mathrm{Bu})_2$ to imines followed by acid hydrolysis to form aldehydes.\n\n![fig](/question-assets/mht-cet-pyq/img_0d6536ab7ff4a33021fcaa24.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -263465,7 +263465,7 @@
         "$\\mathrm{C}_4^{\\prime}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbd1aag/475050a5-1681-4e68-9dde-5207e431449a/3fdcdd80-8cd4-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbd1aah.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1ea84b7bb1045877b0a969c8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -263521,7 +263521,7 @@
         "Acetamide"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbd4ygt/e0ac0e2b-7c69-400e-a38c-99f630a42488/a5f752d0-8cd4-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbd4ygu.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_a5fc0510ceafc151970113fe.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -263549,7 +263549,7 @@
         "$\\mathrm{XeOF}_4$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbcxoz9/7c7d6fc0-7803-40ed-9f0a-7f3643e939ae/dbf91e50-8cd3-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbcxoza.png)\n\n$\\mathrm{XeOF}_4$ and $\\mathrm{ClF}_5$ both have square pyramidal molecular structures.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_9f5720e1373fcc2e77416144.png)\n\n$\\mathrm{XeOF}_4$ and $\\mathrm{ClF}_5$ both have square pyramidal molecular structures.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -263745,7 +263745,7 @@
         "N-Ethyl-N-Methylpropan-2-amine"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdp9bm/e7fb997b-f43f-4039-9b81-7c5a33e1e270/da88e520-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdp9bn.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdph43/b6e4e842-715b-4279-979b-32a5cd7b2530/e08d9330-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdph44.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_df40f0c802ee8abc7be0709f.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdph43/b6e4e842-715b-4279-979b-32a5cd7b2530/e08d9330-8cd6-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdph44.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -264053,7 +264053,7 @@
         "Alkanoic acid"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Alkenes react with cold and dilute alkaline potassium permanganate to form glycols. E.g.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfbdgw4a/c2df70cd-0019-4b5f-b48a-ddf70488fcd5/f1dcafa0-8cd5-11f0-bd9a-71dcdba7af5b/file-jaoe38c1mfbdgw4b.png)",
+      "explanation": "Alkenes react with cold and dilute alkaline potassium permanganate to form glycols. E.g.\n\n![fig](/question-assets/mht-cet-pyq/img_2a5b5de48bbe395a1c016b6a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -264725,7 +264725,7 @@
         "$(0,1) \\cup(2, \\infty)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} \\mathrm{f}(x) & =[x(x-2)]^2 \\\\ & =x^2(x-2)^2 \\\\ \\therefore \\quad \\mathrm{f}^{\\prime}(x) & =2 x(x-2)^2+2(x-2) x^2 \\\\ & =2 x(x-2)(x-2+x) \\\\ & =4 x(x-1)(x-2) \\end{aligned} $$\n\nFor $\\mathrm{f}(x)$ to be increasing, $\\mathrm{f}^{\\prime}(x)>0$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfb0t2ma/f782f4d1-2d63-4173-855b-dff805e55f64/6dea4440-8ca4-11f0-b411-dbdb63c0c6f8/file-jaoe38c1mfb0t2mc.png)\n$$ \\begin{aligned} & \\Rightarrow 4 x(x-1)(x-2)>0 \\\\ & \\Rightarrow x(x-1)(x-2)>0 \\\\ & \\Rightarrow x \\in(0,1) \\cup(2, \\infty) \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} \\mathrm{f}(x) & =[x(x-2)]^2 \\\\ & =x^2(x-2)^2 \\\\ \\therefore \\quad \\mathrm{f}^{\\prime}(x) & =2 x(x-2)^2+2(x-2) x^2 \\\\ & =2 x(x-2)(x-2+x) \\\\ & =4 x(x-1)(x-2) \\end{aligned} $$\n\nFor $\\mathrm{f}(x)$ to be increasing, $\\mathrm{f}^{\\prime}(x)>0$\n\n![fig](/question-assets/mht-cet-pyq/img_61ee2c40db475af6c48a4292.png)\n$$ \\begin{aligned} & \\Rightarrow 4 x(x-1)(x-2)>0 \\\\ & \\Rightarrow x(x-1)(x-2)>0 \\\\ & \\Rightarrow x \\in(0,1) \\cup(2, \\infty) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -264809,7 +264809,7 @@
         "$(32)^{\\frac{1}{3}}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfb1dwuf/e2435379-35ca-425f-a9cc-00ff149c6436/b1721970-8ca6-11f0-b411-dbdb63c0c6f8/file-jaoe38c1mfb1dwug.png)\n$$ \\begin{aligned} &\\text { According to the given condition, }\\\\ &\\begin{aligned} & A_1=A_2 \\\\ & \\Rightarrow \\int_0^\\alpha \\frac{x^2}{4} d x=\\int_\\alpha^4 \\frac{x^2}{4} d x \\\\ & \\Rightarrow \\frac{1}{4}\\left[\\frac{x^3}{3}\\right]_0^\\alpha=\\frac{1}{4}\\left[\\frac{x^3}{3}\\right]_\\alpha^4 \\\\ & \\Rightarrow \\frac{1}{12}\\left(\\alpha^3-0\\right)=\\frac{1}{12}\\left(4^3-\\alpha^3\\right) \\\\ & \\Rightarrow \\alpha^3=64-\\alpha^3 \\\\ & \\Rightarrow 2 \\alpha^3=64 \\\\ & \\Rightarrow \\alpha^3=32 \\\\ & \\Rightarrow \\alpha=(32)^{\\frac{1}{3}} \\end{aligned} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_ad2a7a56bffd75975777ca77.png)\n$$ \\begin{aligned} &\\text { According to the given condition, }\\\\ &\\begin{aligned} & A_1=A_2 \\\\ & \\Rightarrow \\int_0^\\alpha \\frac{x^2}{4} d x=\\int_\\alpha^4 \\frac{x^2}{4} d x \\\\ & \\Rightarrow \\frac{1}{4}\\left[\\frac{x^3}{3}\\right]_0^\\alpha=\\frac{1}{4}\\left[\\frac{x^3}{3}\\right]_\\alpha^4 \\\\ & \\Rightarrow \\frac{1}{12}\\left(\\alpha^3-0\\right)=\\frac{1}{12}\\left(4^3-\\alpha^3\\right) \\\\ & \\Rightarrow \\alpha^3=64-\\alpha^3 \\\\ & \\Rightarrow 2 \\alpha^3=64 \\\\ & \\Rightarrow \\alpha^3=32 \\\\ & \\Rightarrow \\alpha=(32)^{\\frac{1}{3}} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -264837,7 +264837,7 @@
         "$\\sqrt{3}$ sq. units"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfb2p7rs/b4976e86-d8b4-4030-9e12-e5bf7510fd72/d4ea8180-8cab-11f0-b411-dbdb63c0c6f8/file-jaoe38c1mfb2p7rt.png)\n\nRequired area\n\n$=2 \\times$ Area of $\\triangle \\mathrm{PBO}$\n\n$=2 \\times \\frac{1}{2} \\times 2 \\times 2 \\sqrt{3}$\n\n$=4 \\sqrt{3}$ sq. units",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_2556ae5ecfdd8cacb802b79d.png)\n\nRequired area\n\n$=2 \\times$ Area of $\\triangle \\mathrm{PBO}$\n\n$=2 \\times \\frac{1}{2} \\times 2 \\times 2 \\sqrt{3}$\n\n$=4 \\sqrt{3}$ sq. units",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -266032,7 +266032,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 26Th April Evening Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfb3ebjs/ef47deee-3c23-4159-93e7-86e2e1d4905a/8f101780-8cae-11f0-b411-dbdb63c0c6f8/file-jaoe38c1mfb3ebjt.png)\nIn the above figure, P divides AC in the ratio $3: 4$ and Q divides BC in the ratio $4: 3$. Then M divides AQ in the ratio",
+      "questionText": "![fig](/question-assets/mht-cet-pyq/img_b35943f018d32a62b75e40b6.png)\nIn the above figure, P divides AC in the ratio $3: 4$ and Q divides BC in the ratio $4: 3$. Then M divides AQ in the ratio",
       "questionType": "single_correct",
       "options": [
         "$15: 14$",
@@ -266228,7 +266228,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 26Th April Morning Shift",
-      "questionText": "Three capacitors are connected to a battery as shown in figure. The ratio of charge on capacitors $\\mathrm{C}_3$ and $\\mathrm{C}_1$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8kf9k9/62a6dfe5-bfb4-41af-8dd2-83edac53998b/ca95a190-8b4a-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8kf9ka.png)",
+      "questionText": "Three capacitors are connected to a battery as shown in figure. The ratio of charge on capacitors $\\mathrm{C}_3$ and $\\mathrm{C}_1$ is\n\n![fig](/question-assets/mht-cet-pyq/img_c17c4dfac45d6ebd2a904eeb.png)",
       "questionType": "single_correct",
       "options": [
         "1.5",
@@ -266256,7 +266256,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 26Th April Morning Shift",
-      "questionText": "The capacity of air filled parallel plate capacitor is $\\mathrm{C}_0$. One-half of the space between the plates is filled with a dielectric constant ' K ' as shown in figure. The new capacity becomes $\\mathrm{C}_{\\mathrm{n}}$. The ratio $\\mathrm{C}_{\\mathrm{n}}$ to $\\mathrm{C}_0$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8l9te5/c864d24d-4840-45d2-b5d1-65161632de79/1c2d5bd0-8b4e-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8l9te6.png)",
+      "questionText": "The capacity of air filled parallel plate capacitor is $\\mathrm{C}_0$. One-half of the space between the plates is filled with a dielectric constant ' K ' as shown in figure. The new capacity becomes $\\mathrm{C}_{\\mathrm{n}}$. The ratio $\\mathrm{C}_{\\mathrm{n}}$ to $\\mathrm{C}_0$ is\n\n![fig](/question-assets/mht-cet-pyq/img_a280217287893506d5a422d4.png)",
       "questionType": "single_correct",
       "options": [
         "$\\left(\\frac{\\mathrm{K}+1}{2}\\right)$",
@@ -266928,7 +266928,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 26Th April Morning Shift",
-      "questionText": "An infinitely long straight conductor carrying current ' $I$ ' is bent into a shape as shown in figure. The radius of the circular loop is ' $r$ '. The magnetic induction at the centre of the loop at point ' O ' is\n\n( $\\mu_0=$ permeability of free space)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8ln9kq/af64fafd-e0b9-4cde-838e-6c4d15ff85e0/923269a0-8b4f-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8ln9kr.png)",
+      "questionText": "An infinitely long straight conductor carrying current ' $I$ ' is bent into a shape as shown in figure. The radius of the circular loop is ' $r$ '. The magnetic induction at the centre of the loop at point ' O ' is\n\n( $\\mu_0=$ permeability of free space)\n\n![fig](/question-assets/mht-cet-pyq/img_b13f2b05c27a29e286091413.png)",
       "questionType": "single_correct",
       "options": [
         "zero",
@@ -266937,7 +266937,7 @@
         "$\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{r}}(\\pi-1)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8loo3z/6315ae07-04c1-4603-a2a5-07663b3821cf/b93bd9f0-8b4f-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8loo40.png)\n\nMagnetic field at centre $\\mathrm{O}=$ magnetic field due to section $\\mathrm{AB}+$ magnetic field due to section PQR\n\n$$ \\mathrm{B}_{\\mathrm{O}}=\\mathrm{B}_{\\mathrm{AB}}+\\mathrm{B}_{\\mathrm{PQR}} $$\n\n$\\mathrm{B}_{\\mathrm{AB}}=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{R}}$        …(outside the plane of paper)\n\nand $\\mathrm{B}_{\\mathrm{PQR}}=\\frac{\\mu_0 \\mathrm{I}}{2 \\mathrm{R}}$    ….(inside the plane of paper)\n\n$$ \\therefore \\quad B_O=\\frac{\\mu_0 I}{2 R}-\\frac{\\mu_0 I}{2 \\pi R}=\\frac{\\mu_0 I(\\pi-1)}{2 \\pi R} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_afd2d6a5caf8d8ce72750b18.png)\n\nMagnetic field at centre $\\mathrm{O}=$ magnetic field due to section $\\mathrm{AB}+$ magnetic field due to section PQR\n\n$$ \\mathrm{B}_{\\mathrm{O}}=\\mathrm{B}_{\\mathrm{AB}}+\\mathrm{B}_{\\mathrm{PQR}} $$\n\n$\\mathrm{B}_{\\mathrm{AB}}=\\frac{\\mu_0 \\mathrm{I}}{2 \\pi \\mathrm{R}}$        …(outside the plane of paper)\n\nand $\\mathrm{B}_{\\mathrm{PQR}}=\\frac{\\mu_0 \\mathrm{I}}{2 \\mathrm{R}}$    ….(inside the plane of paper)\n\n$$ \\therefore \\quad B_O=\\frac{\\mu_0 I}{2 R}-\\frac{\\mu_0 I}{2 \\pi R}=\\frac{\\mu_0 I(\\pi-1)}{2 \\pi R} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -266965,7 +266965,7 @@
         "1.515"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8lcgtq/21082986-ff08-4eaa-8e18-547ce35dacca/65e594e0-8b4e-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8lcgtr.png)\nAccording to given condition, the incident ray undergoes partial reflection and partial refraction at the face PR. Hence, applying Snell's law at face PR,\n\n$$ \\begin{aligned} & \\mu \\times \\sin (A)=1 \\times \\sin (A+\\delta) \\\\ \\therefore \\quad & \\mu=\\frac{\\sin (A+\\delta)}{\\sin (A)} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nSimilarly, at face PQ ,\n\n$$ \\mu \\times \\sin (2 A)=1 \\times \\sin (e) $$\n\n$$ \\therefore \\quad \\mu=\\frac{\\sin (e)}{\\sin (2 A)} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nEquating equations (i) and (ii),\n\n$$ \\frac{\\sin (A+\\delta)}{\\sin (A)}=\\frac{\\sin (e)}{\\sin (2 A)} $$\n\nHowever, for small angles, $\\sin \\theta \\approx \\theta$\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{A+\\delta}{A}=\\frac{e}{2 A} \\\\ & \\therefore \\quad 2 A+2 \\delta=e \\\\ & \\therefore \\quad A=\\frac{e-2 \\delta}{2} \\end{aligned} $$\n\nGiven that, $\\mathrm{e}=6.3^{\\circ}$ and $\\delta=1.15^{\\circ}$\n\n$$ \\begin{aligned} &\\therefore \\quad \\mathrm{A}=\\frac{6.3-2(1.15)}{2}=2^{\\circ}\\\\ &\\text { Substituting the value in equation (i), }\\\\ &\\mu=\\frac{2+1.15}{2}=1.575 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_6426ac9efddcaa0b772e52a7.png)\nAccording to given condition, the incident ray undergoes partial reflection and partial refraction at the face PR. Hence, applying Snell's law at face PR,\n\n$$ \\begin{aligned} & \\mu \\times \\sin (A)=1 \\times \\sin (A+\\delta) \\\\ \\therefore \\quad & \\mu=\\frac{\\sin (A+\\delta)}{\\sin (A)} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nSimilarly, at face PQ ,\n\n$$ \\mu \\times \\sin (2 A)=1 \\times \\sin (e) $$\n\n$$ \\therefore \\quad \\mu=\\frac{\\sin (e)}{\\sin (2 A)} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nEquating equations (i) and (ii),\n\n$$ \\frac{\\sin (A+\\delta)}{\\sin (A)}=\\frac{\\sin (e)}{\\sin (2 A)} $$\n\nHowever, for small angles, $\\sin \\theta \\approx \\theta$\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{A+\\delta}{A}=\\frac{e}{2 A} \\\\ & \\therefore \\quad 2 A+2 \\delta=e \\\\ & \\therefore \\quad A=\\frac{e-2 \\delta}{2} \\end{aligned} $$\n\nGiven that, $\\mathrm{e}=6.3^{\\circ}$ and $\\delta=1.15^{\\circ}$\n\n$$ \\begin{aligned} &\\therefore \\quad \\mathrm{A}=\\frac{6.3-2(1.15)}{2}=2^{\\circ}\\\\ &\\text { Substituting the value in equation (i), }\\\\ &\\mu=\\frac{2+1.15}{2}=1.575 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -267525,7 +267525,7 @@
         "Pyrogallol"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nxjr0/67b9e4c6-becc-446e-9909-d717dbb77016/8267f7c0-8b58-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nxjr1.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nxrxd/2374366d-84f3-487e-b6cd-7083fc2b17c0/88b8f110-8b58-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nxrxe.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_04e198e87a8ed214baae63f8.png)\n\n![fig](/question-assets/mht-cet-pyq/img_5136cbb6b8856cd5d7b1561c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -267553,7 +267553,7 @@
         "Mixture of ortho and para nitrophenols"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Phenol reacts with dilute nitric acid at low temperature to give a mixture of ortho and paranitrophenol.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8ol68n/c51b9122-18be-42ee-8029-91a44fdaea4e/1363ae70-8b5b-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8ol68o.png)",
+      "explanation": "Phenol reacts with dilute nitric acid at low temperature to give a mixture of ortho and paranitrophenol.\n\n![fig](/question-assets/mht-cet-pyq/img_b8deeafe0ce226716d2855c1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -267581,7 +267581,7 @@
         "Methanoic acid and benzoic acid"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8na38n/740a85ce-84ce-4139-bcaa-43b768444f47/f60acf70-8b55-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8na38o.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_409970a04488cb6f911b4e39.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -267693,7 +267693,7 @@
         "1,3,7 and 9"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nnpl7/27ce6b76-bccd-4b7b-b8cc-e5162b7a9c61/70d331b0-8b57-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nnpl8.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_d8bc6bdd7dba09edb0241fc2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -267861,7 +267861,7 @@
         "Paracetamol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Paracetamol contains an amide linkage (-NHCO-) in its structure.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nz40x/64501eb4-ae36-4406-9778-7fbe039eea28/ade0a910-8b58-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nz40y.png)",
+      "explanation": "Paracetamol contains an amide linkage (-NHCO-) in its structure.\n\n![fig](/question-assets/mht-cet-pyq/img_5059c35e2440457114c10e26.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -267889,7 +267889,7 @@
         "N-Ethyl-N-methylpropan-2-amine"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8oi4ir/f49c443d-7169-4447-a110-2938395a094f/bea24b30-8b5a-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8oi4is.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8oidj2/74ec9894-850d-4588-9c75-5efd030645db/c597c1e0-8b5a-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8oidj3.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_25d317ce41ff7cf73c38ca4d.png)\n\n![fig](/question-assets/mht-cet-pyq/img_0f55eeb3fc5e0b30b83dee7d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268132,7 +268132,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 26Th April Morning Shift",
-      "questionText": "Identify the product ' $A$ ' formed in the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nof7h/ff9bf3d7-1ceb-4784-99f3-c12a0d7eb842/849d6ad0-8b57-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nof7i.png)",
+      "questionText": "Identify the product ' $A$ ' formed in the following reaction.\n\n![fig](/question-assets/mht-cet-pyq/img_dc6d52477609826f554eef1b.png)",
       "questionType": "single_correct",
       "options": [
         "2,3-dibromopentane",
@@ -268141,7 +268141,7 @@
         "2,3-dibromo-2-methylbutane"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8np9ok/ea7f5fc3-0f39-4764-a8ff-5c229bafa336/9c27e040-8b57-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8np9ol.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_fe551b8c8523ade9c2d1a69c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268169,7 +268169,7 @@
         "2,4,6-trinitrochlorobenzene"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8ob6lh/7a3487ad-783f-47d1-a766-19f61fa0a8f3/fd92c550-8b59-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8ob6li.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_25226b3efa58ad6a20de2772.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268197,7 +268197,7 @@
         "$\\mathrm{Na} / \\mathrm{Hg}$ in $\\mathrm{H}_2 \\mathrm{O}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Lindlar's catalyst (palladised charcoal deactivated partially with quinoline or sulfur compound)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8mvxdb/96263b7f-a6da-47a7-b327-1202bb1d8aab/6c2df3f0-8b54-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8mvxdc.png)",
+      "explanation": "Lindlar's catalyst (palladised charcoal deactivated partially with quinoline or sulfur compound)\n\n![fig](/question-assets/mht-cet-pyq/img_d98fd4be4fc7e8df77328df1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268309,7 +268309,7 @@
         "2-Iodo-3-methylbutane"
       ],
       "correctOptionIndex": 2,
-      "explanation": "A chiral carbon must be attached to four different groups or atoms to show chirality. Compounds having chiral carbon are optically active.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8ocfi9/9a5ccdeb-9ced-475d-b5e2-0f4a53bac508/2043ff10-8b5a-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8ocfia.png)",
+      "explanation": "A chiral carbon must be attached to four different groups or atoms to show chirality. Compounds having chiral carbon are optically active.\n\n![fig](/question-assets/mht-cet-pyq/img_513ac908fab3a05ca4449be4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268421,7 +268421,7 @@
         "4"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Perchloric acid $\\left(\\mathrm{HClO}_4\\right)$, the strongest oxoacid of chlorine, has four oxygen atoms bonded to chlorine\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nhrux/9abfa122-f6ea-4ee1-aa71-6a3b137819bb/cbb94390-8b56-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nhruy.png)",
+      "explanation": "Perchloric acid $\\left(\\mathrm{HClO}_4\\right)$, the strongest oxoacid of chlorine, has four oxygen atoms bonded to chlorine\n\n![fig](/question-assets/mht-cet-pyq/img_3f24bc637b31facf5e238f05.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268505,7 +268505,7 @@
         "Thermocol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8nboll/d421a731-aa0c-4b7f-9139-03f165ac16b1/2259e390-8b56-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8nbolm.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_330e052f91f8e4819142a35c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268533,7 +268533,7 @@
         "$\\beta$-hydroxybutyric acid and hexamethylenediamine"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8ogzoe/3df67557-f112-4504-b028-543f2073820c/9f155be0-8b5a-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8ogzof.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_512a960e4f541cc89293ff9a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -268981,7 +268981,7 @@
         "$\\frac{5 \\pi}{3}+\\sqrt{3}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8pr76y/e529ce55-1a76-4810-a1e0-bbc716955776/a41c08a0-8b5f-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8pr76z.png)\n\n$$ \\begin{aligned} & \\text { Area of smaller part }=2 \\int_1^2 \\sqrt{4-x^2} d x \\\\ & =2\\left[\\frac{x}{2} \\sqrt{4-x^2}+2 \\sin ^{-1} \\frac{x}{2}\\right]_1^2 \\\\ & =2\\left[2 \\cdot \\frac{\\pi}{2}-\\left(\\frac{\\sqrt{3}}{2}+2 \\cdot \\frac{\\pi}{6}\\right)\\right] \\\\ & =\\frac{4 \\pi}{3}-\\sqrt{3} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5275b008db9a4b98f50f509d.png)\n\n$$ \\begin{aligned} & \\text { Area of smaller part }=2 \\int_1^2 \\sqrt{4-x^2} d x \\\\ & =2\\left[\\frac{x}{2} \\sqrt{4-x^2}+2 \\sin ^{-1} \\frac{x}{2}\\right]_1^2 \\\\ & =2\\left[2 \\cdot \\frac{\\pi}{2}-\\left(\\frac{\\sqrt{3}}{2}+2 \\cdot \\frac{\\pi}{6}\\right)\\right] \\\\ & =\\frac{4 \\pi}{3}-\\sqrt{3} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -269009,7 +269009,7 @@
         "2,10"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given equation of circle is\n\n$$ x^2+y^2-4 x-2 y-20=0 $$\n\nHere, $\\mathrm{g}=-2, \\mathrm{f}=-1, \\mathrm{c}=-20$\n\nRadius $(\\mathrm{r})=\\sqrt{\\mathrm{g}^2+\\mathrm{f}^2-\\mathrm{c}}$\n\n$$ \\begin{aligned} & =\\sqrt{4+1+20} \\\\ & =5 \\text { units } \\end{aligned} $$\n\nCentre $(\\mathrm{C})=(2,1)$\n\n$$ \\begin{aligned} d(A C)=\\sqrt{(10-2)^2+(7-1)^2} & =\\sqrt{8^2+6^2}=\\sqrt{100} \\\\ & =10 \\text { units } \\end{aligned} $$\n\nShortest distance of point A from circle\n\n= Distance of point A from centre - radius\n\n$=10-5$\n\n$=5$ units\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8pe4o2/bbd4b8e7-bc94-4582-a276-9631f0a99f50/38a3f020-8b5e-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8pe4o3.png)\n\n$$ \\begin{aligned} & \\Rightarrow A M=5 \\text { units } \\\\ & A M^{\\prime}=5+\\text { diameter }=15 \\text { units } \\end{aligned} $$",
+      "explanation": "Given equation of circle is\n\n$$ x^2+y^2-4 x-2 y-20=0 $$\n\nHere, $\\mathrm{g}=-2, \\mathrm{f}=-1, \\mathrm{c}=-20$\n\nRadius $(\\mathrm{r})=\\sqrt{\\mathrm{g}^2+\\mathrm{f}^2-\\mathrm{c}}$\n\n$$ \\begin{aligned} & =\\sqrt{4+1+20} \\\\ & =5 \\text { units } \\end{aligned} $$\n\nCentre $(\\mathrm{C})=(2,1)$\n\n$$ \\begin{aligned} d(A C)=\\sqrt{(10-2)^2+(7-1)^2} & =\\sqrt{8^2+6^2}=\\sqrt{100} \\\\ & =10 \\text { units } \\end{aligned} $$\n\nShortest distance of point A from circle\n\n= Distance of point A from centre - radius\n\n$=10-5$\n\n$=5$ units\n\n![fig](/question-assets/mht-cet-pyq/img_7811d7c43893f1488464ef77.png)\n\n$$ \\begin{aligned} & \\Rightarrow A M=5 \\text { units } \\\\ & A M^{\\prime}=5+\\text { diameter }=15 \\text { units } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -269401,7 +269401,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8ryqgi/4a447354-86ce-4da6-ad6c-f509ee5d7929/47e9f520-8b68-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8ryqgj.png)\n\n$$ \\begin{aligned} & \\text { Let } \\cos ^{-1}\\left(\\frac{y}{\\sqrt{1+y^2}}\\right)=\\theta \\\\ & \\Rightarrow \\cos \\theta=\\frac{y}{\\sqrt{1+y^2}} \\end{aligned} $$\n\n$$ \\Rightarrow \\tan \\theta=\\frac{1}{y} \\Rightarrow \\theta=\\tan ^{-1} \\frac{1}{y} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8rzu9u/361e96d2-2168-4e23-a38e-4173e4032e01/66ab7e20-8b68-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8rzu9v.png)\n$$ \\begin{aligned} & \\text { Let } \\sin ^{-1}\\left(\\frac{3}{\\sqrt{10}}\\right)=\\phi \\\\ & \\Rightarrow \\sin \\phi=\\frac{3}{\\sqrt{10}} \\\\ & \\Rightarrow \\tan \\phi=\\frac{3}{1}=3 \\\\ & \\Rightarrow \\phi=\\tan ^{-1} 3 \\end{aligned} $$\n\nNow, $\\tan ^{-1} x+\\cos ^{-1}\\left(\\frac{y}{\\sqrt{1+y^2}}\\right)=\\sin ^{-1}\\left(\\frac{3}{\\sqrt{10}}\\right)$\n\n$$ \\begin{aligned} & \\Rightarrow \\tan ^{-1}\\left(\\frac{1}{y}\\right)=\\tan ^{-1} 3-\\tan ^{-1} x \\\\ & \\Rightarrow \\tan ^{-1}\\left(\\frac{1}{y}\\right)=\\tan ^{-1}\\left(\\frac{3-x}{1+3 x}\\right) \\\\ & \\Rightarrow y=\\frac{1+3 x}{3-x} \\end{aligned} $$\n\nFor positive values of $y, x=1,2$\n\nWhen $x=1, y=2$\n\nWhen $x=2, y=7$\n\n$\\therefore \\quad$ Two solutions are possible.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_9125b828873266b995a54003.png)\n\n$$ \\begin{aligned} & \\text { Let } \\cos ^{-1}\\left(\\frac{y}{\\sqrt{1+y^2}}\\right)=\\theta \\\\ & \\Rightarrow \\cos \\theta=\\frac{y}{\\sqrt{1+y^2}} \\end{aligned} $$\n\n$$ \\Rightarrow \\tan \\theta=\\frac{1}{y} \\Rightarrow \\theta=\\tan ^{-1} \\frac{1}{y} $$\n\n![fig](/question-assets/mht-cet-pyq/img_6e457c43a40e515c54ee8a98.png)\n$$ \\begin{aligned} & \\text { Let } \\sin ^{-1}\\left(\\frac{3}{\\sqrt{10}}\\right)=\\phi \\\\ & \\Rightarrow \\sin \\phi=\\frac{3}{\\sqrt{10}} \\\\ & \\Rightarrow \\tan \\phi=\\frac{3}{1}=3 \\\\ & \\Rightarrow \\phi=\\tan ^{-1} 3 \\end{aligned} $$\n\nNow, $\\tan ^{-1} x+\\cos ^{-1}\\left(\\frac{y}{\\sqrt{1+y^2}}\\right)=\\sin ^{-1}\\left(\\frac{3}{\\sqrt{10}}\\right)$\n\n$$ \\begin{aligned} & \\Rightarrow \\tan ^{-1}\\left(\\frac{1}{y}\\right)=\\tan ^{-1} 3-\\tan ^{-1} x \\\\ & \\Rightarrow \\tan ^{-1}\\left(\\frac{1}{y}\\right)=\\tan ^{-1}\\left(\\frac{3-x}{1+3 x}\\right) \\\\ & \\Rightarrow y=\\frac{1+3 x}{3-x} \\end{aligned} $$\n\nFor positive values of $y, x=1,2$\n\nWhen $x=1, y=2$\n\nWhen $x=2, y=7$\n\n$\\therefore \\quad$ Two solutions are possible.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -269513,7 +269513,7 @@
         "at unbounded set"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8sc91q/d0ff6c71-44be-4108-bc69-4dd2ca4ddb93/bfcaeee0-8b69-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8sc91r.png)\nThe corner points of the feasible region are\n\n$\\mathrm{A}(2,0), \\mathrm{B}(8,0), \\mathrm{C}(2,3), \\mathrm{D}(0,3)$ and $\\mathrm{E}(0,2)$.\n\nAt A $(2,0), \\mathrm{z}=2+0=2$\n\nAt $\\mathrm{B}(8,0), \\mathrm{z}=8+0=8$\n\nAt $\\mathrm{C}(2,3), \\mathrm{z}=2+3=5$\n\nAt $\\mathrm{D}(0,3), \\mathrm{z}=0+3=3$\n\nAt $\\mathrm{E}(0,2), \\mathrm{z}=0+2=2$\n\n$\\therefore \\quad \\mathrm{z}$ has minimum values at $\\mathrm{A}(2,0)$ and $\\mathrm{E}(0,2)$\n\n$\\therefore \\quad z$ has infinite solutions on seg AE.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_91a788269d30490e03c27652.png)\nThe corner points of the feasible region are\n\n$\\mathrm{A}(2,0), \\mathrm{B}(8,0), \\mathrm{C}(2,3), \\mathrm{D}(0,3)$ and $\\mathrm{E}(0,2)$.\n\nAt A $(2,0), \\mathrm{z}=2+0=2$\n\nAt $\\mathrm{B}(8,0), \\mathrm{z}=8+0=8$\n\nAt $\\mathrm{C}(2,3), \\mathrm{z}=2+3=5$\n\nAt $\\mathrm{D}(0,3), \\mathrm{z}=0+3=3$\n\nAt $\\mathrm{E}(0,2), \\mathrm{z}=0+2=2$\n\n$\\therefore \\quad \\mathrm{z}$ has minimum values at $\\mathrm{A}(2,0)$ and $\\mathrm{E}(0,2)$\n\n$\\therefore \\quad z$ has infinite solutions on seg AE.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -269588,13 +269588,13 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET 2025 26Th April Morning Shift",
-      "questionText": "Consider statements $\\mathrm{p}: \\mathrm{S}_1$ is closed; $\\mathrm{q}: \\mathrm{S}_2$ is closed; $\\mathrm{r}: \\mathrm{S}_3$ is closed. The simplified equivalent circuit diagram and its logical statement for the switching circuit is respectively.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8q1053/dc04be63-db96-46cf-839e-123ab77853ff/b4c0f070-8b60-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8q1054.png)",
+      "questionText": "Consider statements $\\mathrm{p}: \\mathrm{S}_1$ is closed; $\\mathrm{q}: \\mathrm{S}_2$ is closed; $\\mathrm{r}: \\mathrm{S}_3$ is closed. The simplified equivalent circuit diagram and its logical statement for the switching circuit is respectively.\n\n![fig](/question-assets/mht-cet-pyq/img_c007b8d0e0892b4cf0ab9f3c.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8q180b/e422c9e6-72c9-4cc7-a79b-30d8ea751f1e/bad4b9b0-8b60-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8q180c.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8q1fq3/e7ec0830-3136-4e3e-8a86-d47f0257a3c1/c0ca9ab0-8b60-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8q1fq4.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8q1o78/d02bcefb-23d8-41de-bba2-f95d49ea9d3b/c756c840-8b60-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8q1o79.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8q1vqq/6893fb25-dbb0-4647-a04d-bc4ea83ab83c/cd2a2d20-8b60-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8q1vqr.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_fe8c575db39cd216c37ccd46.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_94bc0ff63838c1d18062bbe5.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_52e9aef7d5e50073da9a7c3e.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_8e63af74f81b0cfd67c2e4e7.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "The symbolic form of the given logical circuit is\n\n$$ \\begin{aligned} & {[(\\sim p \\wedge \\sim q) \\vee(p) \\vee(q)] \\wedge r \\wedge[(p \\wedge q) \\vee(\\sim p \\wedge q)]} \\\\ & \\equiv[(\\sim p \\vee p) \\wedge(\\sim q \\vee p) \\vee q] \\wedge r \\wedge[(p \\vee \\sim p) \\wedge q] …[Distributive\\,\\,\\, law]\\end{aligned} $$\n\n$$ \\begin{aligned} &\\equiv[T \\wedge(\\sim q \\vee p) \\vee q] \\wedge r \\wedge(T \\wedge q)\\text { ...[Complement law] } \\end{aligned} $$\n\n$$ \\equiv[\\sim q \\vee p \\vee q] \\wedge r \\wedge q \\quad \\ldots[\\text { Identity law }] $$\n\n$$ \\begin{aligned} &\\equiv[(\\sim q \\vee q) \\vee p] \\wedge r \\wedge q\\text { ...[Commutative law] } \\end{aligned} $$\n\n$$ \\equiv(T \\vee p) \\wedge r \\wedge q \\quad \\ldots[\\text { Complement law }] $$\n\n$\\equiv T \\wedge r \\wedge q$…[Identity law]\n\n$\\equiv \\mathrm{r} \\wedge \\mathrm{q}$…[Identity law]\n\n$$ \\begin{aligned} &\\equiv \\mathrm{q} \\wedge \\mathrm{r}\\text { ...[Commutative law] } \\end{aligned} $$",
@@ -269933,7 +269933,7 @@
         "$x=2$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given equation of line is $x-y-2=0$\n\nCoordinates of $M \\equiv(2,0)$\n\nSlope of $\\mathrm{MN}=\\frac{2-0}{4-2}=\\frac{2}{2}=1$\n\n$$ \\begin{aligned} & \\Rightarrow \\tan \\theta=1 \\\\ & \\Rightarrow \\theta=45^{\\circ} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8p9u10/30fc9d6c-4e05-43b5-9642-b10b2c405a8a/c12f3040-8b5d-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8p9u11.png)\nWhen $x-y-2=0$ is rotated through $45^{\\circ}$ in the anticlockwise direction, it becomes parallel to the Y -axis.\n\nSince the line passes through $(2,0)$.\n\n$\\therefore \\quad$ Its equation is $x=2$.",
+      "explanation": "Given equation of line is $x-y-2=0$\n\nCoordinates of $M \\equiv(2,0)$\n\nSlope of $\\mathrm{MN}=\\frac{2-0}{4-2}=\\frac{2}{2}=1$\n\n$$ \\begin{aligned} & \\Rightarrow \\tan \\theta=1 \\\\ & \\Rightarrow \\theta=45^{\\circ} \\end{aligned} $$\n\n![fig](/question-assets/mht-cet-pyq/img_e4e1f508e9dc62a54b1184b3.png)\nWhen $x-y-2=0$ is rotated through $45^{\\circ}$ in the anticlockwise direction, it becomes parallel to the Y -axis.\n\nSince the line passes through $(2,0)$.\n\n$\\therefore \\quad$ Its equation is $x=2$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -269961,7 +269961,7 @@
         "$(-1,-2)$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\begin{aligned} & x y+2 x+2 y+4=0 \\\\ & \\Rightarrow x(y+2)+2(y+2)=0 \\\\ & \\Rightarrow(x+2)(y+2)=0 \\end{aligned}\\\\ &\\therefore \\quad \\text { Separate equations of lines are } x+2=0 \\text { and }\\\\ &y+2=0 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8qr18y/2cbc571f-916b-4a56-b211-3bf861fe29bb/88a58f20-8b63-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8qr18z.png)\nThe vertices of triangle are $\\mathrm{A}(-2,-2), \\mathrm{B}(0,-2)$, and $C(-2,0)$.\n\nSince ABC is right angled triangle.\n\n$$ \\begin{aligned} \\therefore \\quad \\text { Circumcenter } & \\equiv \\text { Midpoint of } \\mathrm{BC} \\\\ & \\equiv(-1,-1) \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\begin{aligned} & x y+2 x+2 y+4=0 \\\\ & \\Rightarrow x(y+2)+2(y+2)=0 \\\\ & \\Rightarrow(x+2)(y+2)=0 \\end{aligned}\\\\ &\\therefore \\quad \\text { Separate equations of lines are } x+2=0 \\text { and }\\\\ &y+2=0 \\end{aligned} $$\n\n![fig](/question-assets/mht-cet-pyq/img_df9bff6b713203d74eb2991f.png)\nThe vertices of triangle are $\\mathrm{A}(-2,-2), \\mathrm{B}(0,-2)$, and $C(-2,0)$.\n\nSince ABC is right angled triangle.\n\n$$ \\begin{aligned} \\therefore \\quad \\text { Circumcenter } & \\equiv \\text { Midpoint of } \\mathrm{BC} \\\\ & \\equiv(-1,-1) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -270045,7 +270045,7 @@
         "$\\frac{x-2}{1}=\\frac{y+3}{2}=\\frac{z}{3}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8qt1s0/4f0d008e-8950-4a50-81f3-361dfe7b42ac/c0ac8400-8b63-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8qt1s1.png)\n$$ \\begin{aligned} & A B=\\sqrt{4+36+9}=\\sqrt{49}=7 \\\\ & A C=\\sqrt{144+16+36}=\\sqrt{196}=14 \\end{aligned} $$\n\nBy angle bisector theorem,\n\n$$ \\frac{\\mathrm{AB}}{\\mathrm{AC}}=\\frac{\\mathrm{BD}}{\\mathrm{DC}}=\\frac{7}{14}=\\frac{1}{2} $$\n\n$$ \\therefore $$$D$ divides $B C$ internally in the ratio $1: 2$.\n\n$$ \\begin{aligned} \\therefore \\text { Co-ordinates of } \\mathrm{D} & \\equiv\\left(\\frac{6-11}{3}, \\frac{10-5}{3}, \\frac{6+6}{3}\\right) \\\\ & \\equiv\\left(\\frac{-5}{3}, \\frac{5}{3}, 4\\right) \\end{aligned} $$\n\nd.r.s. of AD are $\\left(\\frac{-5}{3}-1, \\frac{5}{3},+1,4-0\\right)$\n\n$$ \\equiv\\left(\\frac{-8}{3}, \\frac{8}{3}, 4\\right) $$\n\n$\\therefore \\quad$ Equation of AD is\n\n$\\frac{x-1}{\\frac{-8}{3}}=\\frac{y-(-1)}{\\frac{8}{3}}=\\frac{z-0}{4}$ i.e. $\\frac{1-x}{2}=\\frac{y+1}{2}=\\frac{z}{3}$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_41cb879bcb2841cd5fa3f72f.png)\n$$ \\begin{aligned} & A B=\\sqrt{4+36+9}=\\sqrt{49}=7 \\\\ & A C=\\sqrt{144+16+36}=\\sqrt{196}=14 \\end{aligned} $$\n\nBy angle bisector theorem,\n\n$$ \\frac{\\mathrm{AB}}{\\mathrm{AC}}=\\frac{\\mathrm{BD}}{\\mathrm{DC}}=\\frac{7}{14}=\\frac{1}{2} $$\n\n$$ \\therefore $$$D$ divides $B C$ internally in the ratio $1: 2$.\n\n$$ \\begin{aligned} \\therefore \\text { Co-ordinates of } \\mathrm{D} & \\equiv\\left(\\frac{6-11}{3}, \\frac{10-5}{3}, \\frac{6+6}{3}\\right) \\\\ & \\equiv\\left(\\frac{-5}{3}, \\frac{5}{3}, 4\\right) \\end{aligned} $$\n\nd.r.s. of AD are $\\left(\\frac{-5}{3}-1, \\frac{5}{3},+1,4-0\\right)$\n\n$$ \\equiv\\left(\\frac{-8}{3}, \\frac{8}{3}, 4\\right) $$\n\n$\\therefore \\quad$ Equation of AD is\n\n$\\frac{x-1}{\\frac{-8}{3}}=\\frac{y-(-1)}{\\frac{8}{3}}=\\frac{z-0}{4}$ i.e. $\\frac{1-x}{2}=\\frac{y+1}{2}=\\frac{z}{3}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -270073,7 +270073,7 @@
         "$(2,-3,0)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mf8r2ei7/59f14e81-7462-4f3c-bc36-ec24e8838025/c4c9b7f0-8b64-11f0-ac6a-736130ffeb5e/file-jaoe38c1mf8r2ei8.png)\n\nThe d.r.s. of normal to the plane are $-1,1,2$\n\n$\\therefore \\quad$ Equation of line PM is\n\n$$ \\begin{aligned} & \\frac{x+1}{-1}=\\frac{y-2}{1}=\\frac{z+4}{2}=\\lambda \\\\ & \\Rightarrow x=-\\lambda-1, y=\\lambda+2, z=2 \\lambda-4 (say)\\end{aligned} $$\n\nLet $\\mathrm{M} \\equiv(-\\lambda-1, \\lambda+2,2 \\lambda-4)$\n\n$\\therefore \\quad$ Equation of plane becomes\n\n$$ \\begin{array}{ll} & -\\lambda-1-(\\lambda+2)-2(2 \\lambda-4)+1=0 \\\\ & \\Rightarrow-6 \\lambda+6=0 \\\\ & \\Rightarrow \\lambda=1 \\\\ \\therefore \\quad & M \\equiv(-2,3,-2) \\end{array} $$\n\nSince M is the midpoint of PQ .\n\n$$ \\begin{aligned} \\therefore & \\frac{-1+a}{2}=-2, \\frac{2+b}{2}=3, \\frac{-4+c}{2}=-2 \\\\ & \\Rightarrow a=-3, b=4, c=0 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5504643bc9d9db88fd489862.png)\n\nThe d.r.s. of normal to the plane are $-1,1,2$\n\n$\\therefore \\quad$ Equation of line PM is\n\n$$ \\begin{aligned} & \\frac{x+1}{-1}=\\frac{y-2}{1}=\\frac{z+4}{2}=\\lambda \\\\ & \\Rightarrow x=-\\lambda-1, y=\\lambda+2, z=2 \\lambda-4 (say)\\end{aligned} $$\n\nLet $\\mathrm{M} \\equiv(-\\lambda-1, \\lambda+2,2 \\lambda-4)$\n\n$\\therefore \\quad$ Equation of plane becomes\n\n$$ \\begin{array}{ll} & -\\lambda-1-(\\lambda+2)-2(2 \\lambda-4)+1=0 \\\\ & \\Rightarrow-6 \\lambda+6=0 \\\\ & \\Rightarrow \\lambda=1 \\\\ \\therefore \\quad & M \\equiv(-2,3,-2) \\end{array} $$\n\nSince M is the midpoint of PQ .\n\n$$ \\begin{aligned} \\therefore & \\frac{-1+a}{2}=-2, \\frac{2+b}{2}=3, \\frac{-4+c}{2}=-2 \\\\ & \\Rightarrow a=-3, b=4, c=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
