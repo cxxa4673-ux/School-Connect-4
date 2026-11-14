@@ -3868,7 +3868,7 @@
         "hydrazide"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The product formed, when hydroxylamine condenses with a carbonyl compound is called oxime.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lrb92ipa/27406baa-6c55-4a88-9bb9-04ec8248f03d/8c8f1dd0-b19f-11ee-a4fc-5d4cba30c15b/file-6y3zli1lrb92ipb.png?format=png)",
+      "explanation": "The product formed, when hydroxylamine condenses with a carbonyl compound is called oxime.\n\n![fig](/question-assets/comedk-pyq/img_580a7cc89935503aa88812c1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6598,7 +6598,7 @@
         "$$\\left( {{{11} \\over 2},{{11} \\over 2}} \\right)$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We know that, centroid divides median in the ratio $$2: 1$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lrdgc29e/386e3ac4-ccf8-4b37-a4f8-60a16ec1ffd0/87274520-b2d5-11ee-b7d5-897e3eb68939/file-6y3zli1lrdgc29r.png?format=png)\n\n$$\\begin{aligned}\n(7,5) & =\\left(\\frac{2 x+2}{2+1}, \\frac{2 y+3}{2+1}\\right) \\\\\n(7,5) & =\\left(\\frac{2 x+2}{3}, \\frac{2 y+3}{3}\\right) \\\\\n\\therefore \\quad \\frac{2 x+2}{3} & =7 \\text { and } \\frac{2 y+3}{3}=5 \\\\\n\\Rightarrow \\quad x & =\\frac{19}{2} \\text { and } y=6 \\\\\n\\therefore \\quad D \\text { is }\\left(\\frac{19}{2}, 6\\right). &\n\\end{aligned}$$",
+      "explanation": "We know that, centroid divides median in the ratio $$2: 1$$.\n\n![fig](/question-assets/comedk-pyq/img_eef605ed923b39bcd73d5ce4.png)\n\n$$\\begin{aligned}\n(7,5) & =\\left(\\frac{2 x+2}{2+1}, \\frac{2 y+3}{2+1}\\right) \\\\\n(7,5) & =\\left(\\frac{2 x+2}{3}, \\frac{2 y+3}{3}\\right) \\\\\n\\therefore \\quad \\frac{2 x+2}{3} & =7 \\text { and } \\frac{2 y+3}{3}=5 \\\\\n\\Rightarrow \\quad x & =\\frac{19}{2} \\text { and } y=6 \\\\\n\\therefore \\quad D \\text { is }\\left(\\frac{19}{2}, 6\\right). &\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16452,7 +16452,7 @@
         "$$5 \\mu \\mathrm{F}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "From figure,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcijphz/30dd4a7e-4964-4159-ab6f-67dfb0d7fa83/2dff9e70-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqcijpi0.png?format=png)\n\n$$C_1=C_2=C_3=C_4=3 \\mu \\mathrm{F}\n\\quad$$ (given)\n\n$$\\because C_4$$ and $$C_3$$ are in parallel, i.e.\n\n$$C_{\\text {eq }}=C_4+C_3=(3+3) \\mu \\mathrm{F}=6 \\mu \\mathrm{F}$$\n\nNow arrangement of capacitors will be as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcijlm9/128e02bb-84d6-4cfc-bb3e-443759269f37/2b001a10-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqcijlma.png?format=png)\n\n$$\\because C_1$$ is in parallel with the series combination of $$C_2$$ and $$C_{\\text {eq }}^{\\prime}$$.\n\n$$\\therefore C_{\\text {eq }}^{\\prime \\prime}$$ between $$A$$ and $$B$$\n\n$$=\\frac{\\left(C_2 \\times C_{\\text {eq }}^{\\prime}\\right)}{C_2+C_{\\text {eq }}^{\\prime}}+C_1 \\Rightarrow\\left(\\frac{3 \\times 6}{3+6}\\right)+3=5 \\mu \\mathrm{F}$$",
+      "explanation": "From figure,\n\n![fig](/question-assets/comedk-pyq/img_325dd4b090fb36705ec6d49e.png)\n\n$$C_1=C_2=C_3=C_4=3 \\mu \\mathrm{F}\n\\quad$$ (given)\n\n$$\\because C_4$$ and $$C_3$$ are in parallel, i.e.\n\n$$C_{\\text {eq }}=C_4+C_3=(3+3) \\mu \\mathrm{F}=6 \\mu \\mathrm{F}$$\n\nNow arrangement of capacitors will be as follows\n\n![fig](/question-assets/comedk-pyq/img_1f5c7f6658233e8c5c3b4378.png)\n\n$$\\because C_1$$ is in parallel with the series combination of $$C_2$$ and $$C_{\\text {eq }}^{\\prime}$$.\n\n$$\\therefore C_{\\text {eq }}^{\\prime \\prime}$$ between $$A$$ and $$B$$\n\n$$=\\frac{\\left(C_2 \\times C_{\\text {eq }}^{\\prime}\\right)}{C_2+C_{\\text {eq }}^{\\prime}}+C_1 \\Rightarrow\\left(\\frac{3 \\times 6}{3+6}\\right)+3=5 \\mu \\mathrm{F}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16504,7 +16504,7 @@
         "$$2 C(1+K)$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The dielectric is introduced such that half of its area is occupied by it.\n\nIn the given case, the two capacitors are in parallel.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcigqvl/6d674432-0e77-4cf9-8841-c525ca710642/dba2b810-9e84-11ee-af68-2166ffe89748/file-6y3zli1lqcigqvm.png?format=png)\n\n$$\\therefore \\quad C^{\\prime}=C_1+C_2$$\n\nBut $$C_1=\\frac{A \\varepsilon_0}{2 d} \\text { and } C_2=\\frac{K A \\varepsilon_0}{2 d}$$\n\nThus, $$C^{\\prime}=\\frac{A \\varepsilon_0}{2 d}+\\frac{K A \\varepsilon_0}{2 d} \\Rightarrow C^{\\prime}=\\frac{C}{2}(1+K)$$",
+      "explanation": "The dielectric is introduced such that half of its area is occupied by it.\n\nIn the given case, the two capacitors are in parallel.\n\n![fig](/question-assets/comedk-pyq/img_2d24af5ead36361391467f22.png)\n\n$$\\therefore \\quad C^{\\prime}=C_1+C_2$$\n\nBut $$C_1=\\frac{A \\varepsilon_0}{2 d} \\text { and } C_2=\\frac{K A \\varepsilon_0}{2 d}$$\n\nThus, $$C^{\\prime}=\\frac{A \\varepsilon_0}{2 d}+\\frac{K A \\varepsilon_0}{2 d} \\Rightarrow C^{\\prime}=\\frac{C}{2}(1+K)$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16556,7 +16556,7 @@
         "$$\\frac{h}{4}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "When bob $$A$$ strikes to the bob $$B$$, then\n\n$$\\begin{aligned}\nm u & =(m+m) v^{\\prime} \\\\\n\\Rightarrow \\quad v^{\\prime} & =\\frac{u}{2} \\quad \\text{.... (i)}\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcifh17/a96f9107-e204-4d01-bcf9-98ef9aade9ba/b838dcb0-9e84-11ee-af68-2166ffe89748/file-6y3zli1lqcifh18.png?format=png)\n\nThe potential energy of $$A$$ at height $$h$$ gets converted into kinetic energy of this mass, at point $$O$$, i.e.\n\n$$\\begin{aligned}\nm g h & =\\frac{1}{2} m u^2 \\\\\n\\Rightarrow \\quad u & =\\sqrt{2 g h} \\quad \\text{[From Eq. (i)]}\\\\\n\\therefore \\quad v^{\\prime} & =\\frac{\\sqrt{2 g h}}{2}=\\sqrt{\\frac{g h}{2}}\n\\end{aligned}$$\n\nLet the combined mass moves to a height $$h^{\\prime}$$, then total mass $$=2 m$$\n\nThen, $$2 m g h^{\\prime}=\\frac{1}{2}(2 m) v^{\\prime 2}$$\n\n$$\\Rightarrow \\quad g h^{\\prime}=\\frac{g h}{4} \\Rightarrow h^{\\prime}=\\frac{h}{4}$$",
+      "explanation": "When bob $$A$$ strikes to the bob $$B$$, then\n\n$$\\begin{aligned}\nm u & =(m+m) v^{\\prime} \\\\\n\\Rightarrow \\quad v^{\\prime} & =\\frac{u}{2} \\quad \\text{.... (i)}\n\\end{aligned}$$\n\n![fig](/question-assets/comedk-pyq/img_e340a7fd52c438cb23ca7fb1.png)\n\nThe potential energy of $$A$$ at height $$h$$ gets converted into kinetic energy of this mass, at point $$O$$, i.e.\n\n$$\\begin{aligned}\nm g h & =\\frac{1}{2} m u^2 \\\\\n\\Rightarrow \\quad u & =\\sqrt{2 g h} \\quad \\text{[From Eq. (i)]}\\\\\n\\therefore \\quad v^{\\prime} & =\\frac{\\sqrt{2 g h}}{2}=\\sqrt{\\frac{g h}{2}}\n\\end{aligned}$$\n\nLet the combined mass moves to a height $$h^{\\prime}$$, then total mass $$=2 m$$\n\nThen, $$2 m g h^{\\prime}=\\frac{1}{2}(2 m) v^{\\prime 2}$$\n\n$$\\Rightarrow \\quad g h^{\\prime}=\\frac{g h}{4} \\Rightarrow h^{\\prime}=\\frac{h}{4}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16582,7 +16582,7 @@
         "$$\\frac{m_1 m_2+x_1 x_2}{m_1+m_2}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The centre of mass of the system is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcipquz/497388af-7e25-4e09-a911-2c789c683209/d5e7a0b0-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqcipqv0.png?format=png)\n\n$$x = {{{m_1}{x_1} + {m_2}{x_2}} \\over {{m_1} + {m_2}}}$$",
+      "explanation": "The centre of mass of the system is given by\n\n![fig](/question-assets/comedk-pyq/img_f1282abd36261a83179ae5f6.png)\n\n$$x = {{{m_1}{x_1} + {m_2}{x_2}} \\over {{m_1} + {m_2}}}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16608,7 +16608,7 @@
         "zero"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Consider the string of length $$l$$ connected to a particle as shown in the figure\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciec7q/0309d0f5-5ded-456a-961c-e76635215938/98b0a850-9e84-11ee-af68-2166ffe89748/file-6y3zli1lqciec7r.png?format=png)\n\nSpeed of the particle is $$v$$. As, the particle is in uniform circular motion, the net force on the particle must be equal to centripetal force which is provided by the tension $$(T)$$.\n\n$$\\begin{aligned}\n\\therefore \\text { Net force } & =\\text { Centripetal force } \\\\\n& =\\text { Tension in string }\n\\end{aligned}$$\n\n$$\\Rightarrow \\quad \\frac{m v^2}{l}=T$$",
+      "explanation": "Consider the string of length $$l$$ connected to a particle as shown in the figure\n\n![fig](/question-assets/comedk-pyq/img_80d0633f0901a71599eaeb1f.png)\n\nSpeed of the particle is $$v$$. As, the particle is in uniform circular motion, the net force on the particle must be equal to centripetal force which is provided by the tension $$(T)$$.\n\n$$\\begin{aligned}\n\\therefore \\text { Net force } & =\\text { Centripetal force } \\\\\n& =\\text { Tension in string }\n\\end{aligned}$$\n\n$$\\Rightarrow \\quad \\frac{m v^2}{l}=T$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16660,7 +16660,7 @@
         "0.5 A"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Let total current through the 1 parallel combination be $$I$$, the current through the galv anometer be $$I_g$$ and the current through the shunt be $$I-I_g$$.\n\nThe shunted galvanometer is shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciox71/da9bf1e7-0f5d-43ed-9236-5b7050ddcff9/befd3bd0-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqciox72.png?format=png)\n\nThe potential difference, $$V_{a b}=\\left(V_a-V_b\\right)$$ is the same for both paths, so $$I_g G=\\left(I-I_g\\right) S$$\n\n$$\\Rightarrow I_g(G+S)=I S \\Rightarrow \\frac{I_g}{I}=\\frac{S}{S+G}$$\n\nThe fraction of current passing through shunt\n\n$$\\begin{aligned}\n& =\\frac{I-I_g}{I}=1-\\frac{I_g}{I}=1-\\frac{S}{S+G}=\\frac{G}{S+G} \\\\\n& =\\frac{8}{2+8}=\\frac{8}{10}=0.8 \\mathrm{~A}\n\\end{aligned}$$",
+      "explanation": "Let total current through the 1 parallel combination be $$I$$, the current through the galv anometer be $$I_g$$ and the current through the shunt be $$I-I_g$$.\n\nThe shunted galvanometer is shown in the figure.\n\n![fig](/question-assets/comedk-pyq/img_085d636924e6cf5bf09e0a27.png)\n\nThe potential difference, $$V_{a b}=\\left(V_a-V_b\\right)$$ is the same for both paths, so $$I_g G=\\left(I-I_g\\right) S$$\n\n$$\\Rightarrow I_g(G+S)=I S \\Rightarrow \\frac{I_g}{I}=\\frac{S}{S+G}$$\n\nThe fraction of current passing through shunt\n\n$$\\begin{aligned}\n& =\\frac{I-I_g}{I}=1-\\frac{I_g}{I}=1-\\frac{S}{S+G}=\\frac{G}{S+G} \\\\\n& =\\frac{8}{2+8}=\\frac{8}{10}=0.8 \\mathrm{~A}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16686,7 +16686,7 @@
         "$$\\frac{r_1+r_2}{2}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Here are two batteries with emf E each and the internal resistances r$$_1$$ and r$$_2$$, respectively\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcitvhq/c4c71aa8-cdee-4f94-b5cc-3cdec101644c/48b82ce0-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqcitvhr.png?format=png)\n\nWe have $$I\\left(R+r_1+r_2\\right)=2 E$$\n\nCurrent in the circuit, $$I=\\frac{2 E}{R+r_1+r_2}$$ .... (i)\n\nNow, the potential difference across the first cell would be equal to $$V=E-I r_1$$. From the question, $$V=0$$, there\n\n$$E=I r_1=\\frac{2 E r_1}{R+r_1+r_2}\\quad$$ [From Eq. (i)]\n\nwhere, $$R+r_1+r_2=2 r_1$$\n\nHence, $$R=r_1-r_2$$.",
+      "explanation": "Here are two batteries with emf E each and the internal resistances r$$_1$$ and r$$_2$$, respectively\n\n![fig](/question-assets/comedk-pyq/img_c536ea225fda161582dd0a99.png)\n\nWe have $$I\\left(R+r_1+r_2\\right)=2 E$$\n\nCurrent in the circuit, $$I=\\frac{2 E}{R+r_1+r_2}$$ .... (i)\n\nNow, the potential difference across the first cell would be equal to $$V=E-I r_1$$. From the question, $$V=0$$, there\n\n$$E=I r_1=\\frac{2 E r_1}{R+r_1+r_2}\\quad$$ [From Eq. (i)]\n\nwhere, $$R+r_1+r_2=2 r_1$$\n\nHence, $$R=r_1-r_2$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -16972,7 +16972,7 @@
         "$$\\frac{m a}{g-a}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciqqlh/1fad0129-5163-4bde-8e4b-63c37e3fdecc/f1829550-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqciqqli.png?format=png)\n\nWhen the balloon is descending down with an acceleration $$a$$,\n\n$$m g-B=m a\\quad$$ .... (i)\n\nwhere, $$B=$$ buoyant force.\n\nHere, we should assume that while removing some mass the volume of balloon and hence buoyant force will not change.\n\nLet the new mass of the balloon is $$m^{\\prime}$$, so\n\n$$B-m^{\\prime} g=m^{\\prime} a\\quad$$ ... (ii)\n\nOn solving Eqs. (i) and (ii), we get\n\n$$\\begin{aligned}\n& m g-m^{\\prime} g=m a+m^{\\prime} a \\\\\n\\Rightarrow & m(g-a)=m^{\\prime}(g+a) \\Rightarrow m^{\\prime}=\\frac{m(g-a)}{g+a}\n\\end{aligned}$$\n\nSo, mass removed, $$\\Delta m=m-m^{\\prime}$$\n\n$$=m\\left[1-\\frac{(g-a)}{(g+a)}\\right]=m\\left[\\frac{g+a-g+a}{g+a}\\right]=\\frac{2 m a}{g+a}$$",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_4b098934bf9f1a4a854ec9d4.png)\n\nWhen the balloon is descending down with an acceleration $$a$$,\n\n$$m g-B=m a\\quad$$ .... (i)\n\nwhere, $$B=$$ buoyant force.\n\nHere, we should assume that while removing some mass the volume of balloon and hence buoyant force will not change.\n\nLet the new mass of the balloon is $$m^{\\prime}$$, so\n\n$$B-m^{\\prime} g=m^{\\prime} a\\quad$$ ... (ii)\n\nOn solving Eqs. (i) and (ii), we get\n\n$$\\begin{aligned}\n& m g-m^{\\prime} g=m a+m^{\\prime} a \\\\\n\\Rightarrow & m(g-a)=m^{\\prime}(g+a) \\Rightarrow m^{\\prime}=\\frac{m(g-a)}{g+a}\n\\end{aligned}$$\n\nSo, mass removed, $$\\Delta m=m-m^{\\prime}$$\n\n$$=m\\left[1-\\frac{(g-a)}{(g+a)}\\right]=m\\left[\\frac{g+a-g+a}{g+a}\\right]=\\frac{2 m a}{g+a}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17044,10 +17044,10 @@
       "questionText": "Starting from the centre of the earth having radius $$R$$, the variation of $$g$$ (acceleration due to gravity) is shown by",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc17lc3/a73375a7-ee54-4c5a-9f0f-c76ee76cbff2/61e08130-9e41-11ee-88dd-593bb30ed511/file-6y3zli1lqc17lc4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc17gyj/da445e3a-29b0-4985-b4ba-3d2747de0f6a/5e7f2dc0-9e41-11ee-88dd-593bb30ed511/file-6y3zli1lqc17gyk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc17cep/4c008461-d3a5-4080-9b20-832918abe651/5afb1010-9e41-11ee-88dd-593bb30ed511/file-6y3zli1lqc17ceq.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc177mg/a2c20ca3-b595-49a8-bbdf-5a142c57fd26/5748dd80-9e41-11ee-88dd-593bb30ed511/file-6y3zli1lqc177mh.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_28a06bc32f5005293b5d7608.png)",
+        "![fig](/question-assets/comedk-pyq/img_e0ab8a766e496a1be38018ef.png)",
+        "![fig](/question-assets/comedk-pyq/img_b2adc1c2be178a95eb3d066f.png)",
+        "![fig](/question-assets/comedk-pyq/img_d56949464bc3e063285b279a.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Acceleration due to gravity at a depth $$d$$ below the surface of the earth is given by\n\n$$\\begin{aligned}\ng_{\\text {depth }} & =g_{\\text {surface }}\\left(1-\\frac{d}{R}\\right) \\\\\n& =g_{\\text {surface }}\\left[\\frac{R-d}{R}\\right]=d_{\\text {surface }}\\left(\\frac{r}{R}\\right)\n\\end{aligned}$$\n\nAlso, for a point at height $$h$$ above surface,\n\n$$g_{\\text {height }}=g_{\\text {surface }}\\left[\\frac{R^2}{(R+h)^2}\\right]$$\n\nTherefore, we can say that value of $$g$$ increases from centre to maximum at the surface and then decreases as depicted in graph (b).",
@@ -17076,7 +17076,7 @@
         "$$\\frac{K_1 \\theta_1+K_2 \\theta_2}{K_1+K_2}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "For first slab,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcirpm6/27b0fe46-3432-4de6-b008-9c65de449808/0c8fc8e0-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqcirpm7.png?format=png)\n\nHeat current, $$H_1=\\frac{K_1\\left(\\theta_1-\\theta\\right) A}{d_1}$$\n\nFor second slab,\n\nHeat current, $$H_2=\\frac{K_2\\left(\\theta-\\theta_2\\right) A}{d_2}$$\n\nAs slabs are in series, $$H_1=H_2$$\n\n$$\\begin{aligned}\n\\therefore \\quad & \\frac{K_1\\left(\\theta_1-\\theta\\right) A}{d_1}=\\frac{K_2\\left(\\theta-\\theta_2\\right) A}{d_2} \\\\\n\\Rightarrow \\quad & \\theta=\\frac{K_1 \\theta_1 d_2+K_2 \\theta_2 d_1}{K_2 d_1+K_1 d_2}\n\\end{aligned}$$",
+      "explanation": "For first slab,\n\n![fig](/question-assets/comedk-pyq/img_3d4ba97c1c2dc146d159957f.png)\n\nHeat current, $$H_1=\\frac{K_1\\left(\\theta_1-\\theta\\right) A}{d_1}$$\n\nFor second slab,\n\nHeat current, $$H_2=\\frac{K_2\\left(\\theta-\\theta_2\\right) A}{d_2}$$\n\nAs slabs are in series, $$H_1=H_2$$\n\n$$\\begin{aligned}\n\\therefore \\quad & \\frac{K_1\\left(\\theta_1-\\theta\\right) A}{d_1}=\\frac{K_2\\left(\\theta-\\theta_2\\right) A}{d_2} \\\\\n\\Rightarrow \\quad & \\theta=\\frac{K_1 \\theta_1 d_2+K_2 \\theta_2 d_1}{K_2 d_1+K_1 d_2}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17232,7 +17232,7 @@
         "$$\\frac{1}{4}\\left(K_1+3 K_2\\right)$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Both the cylinders are in parallel, for the heat flow from one end as shown\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcistrg/b318cfa9-d48b-400c-92d3-490f7f66adaf/2b9315d0-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqcistrh.png?format=png)\n\nSo, $$K_{\\mathrm{eq}}=\\frac{K_1 A_1+K_2 A_2}{A_1+A_2}$$\n\nwhere, $$A_1=$$ area of cross-section of inner cylinder $$=\\pi R^2$$\n\nand $$\\quad A_2=$$ area of cross-section of cylindrical shell\n\n$$\\begin{aligned}\n& =\\pi\\left\\{(2 R)^2-(R)^2\\right\\}=3 \\pi R^2 \\\\\n\\Rightarrow \\quad K_{\\mathrm{eq}} & =\\frac{K_1\\left(\\pi R^2\\right)+K_2\\left(3 \\pi R^2\\right)}{\\pi R^2+3 \\pi R^2}=\\frac{1}{4}\\left(K_1+3 K_2\\right)\n\\end{aligned}$$",
+      "explanation": "Both the cylinders are in parallel, for the heat flow from one end as shown\n\n![fig](/question-assets/comedk-pyq/img_2e0b629d8ce946f5a0fc60a4.png)\n\nSo, $$K_{\\mathrm{eq}}=\\frac{K_1 A_1+K_2 A_2}{A_1+A_2}$$\n\nwhere, $$A_1=$$ area of cross-section of inner cylinder $$=\\pi R^2$$\n\nand $$\\quad A_2=$$ area of cross-section of cylindrical shell\n\n$$\\begin{aligned}\n& =\\pi\\left\\{(2 R)^2-(R)^2\\right\\}=3 \\pi R^2 \\\\\n\\Rightarrow \\quad K_{\\mathrm{eq}} & =\\frac{K_1\\left(\\pi R^2\\right)+K_2\\left(3 \\pi R^2\\right)}{\\pi R^2+3 \\pi R^2}=\\frac{1}{4}\\left(K_1+3 K_2\\right)\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17258,7 +17258,7 @@
         "$$\\tan ^2 \\theta=\\tan ^2 \\theta_1-\\tan ^2 \\theta_2$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let the B$$_H$$ and B$$_V$$ be the horizontal and vertical component of the earth's magnetic field B.\n\n$$\\tan \\theta  = {{{B_V}} \\over {{B_H}}} \\Rightarrow \\cot \\theta  = {{{B_H}} \\over {{B_V}}}$$ .... (i)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcim61r/4504fcc9-f539-4ae0-b013-c3c999a54261/72669af0-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqcim61s.png?format=png)\n\nLet plane - 1 and 2 be mutually perpendicular planes makings angle $$\\theta$$ and $$\\left(90^{\\circ}-\\theta\\right)$$ with magnetic meridian. The vertical component of the earth is magnetic field remain same in two plane but effective horizontal components in the two planes is given by\n\n$$\\begin{aligned}\nB_1 & =B_H \\cos \\theta \\quad \\text{.... (ii)}\\\\\n\\text { and } \\quad B_2 & =B_H \\sin \\theta \\quad \\text{.... (iii)}\\\\\n\\text { Then, } \\tan \\theta_1 & =\\frac{B_V}{B_1}=\\frac{B_V}{B_H \\cos \\theta} \\\\\n\\cot \\theta_1 & =\\frac{B_H \\cos \\theta}{B_V} \\quad \\text{.... (iv)}\n\\end{aligned}$$\n\n$$\\begin{gathered}\n\\text { Similarly, } \\Rightarrow \\tan \\theta_2=\\frac{B_V}{B_2}=\\frac{B_V}{B_H \\sin \\theta} \\\\\n\\Rightarrow \\cot \\theta_2=\\frac{B_H \\sin \\theta}{B_V} \\quad \\text{.... (v)}\n\\end{gathered}$$\n\nFrom Eqs. (iv) and (v), we get\n\n$$\\begin{gathered}\n\\Rightarrow \\cot ^2 \\theta_1+\\cot ^2 \\theta_2 \\\\\n=\\frac{B_H^2 \\cos ^2 \\theta}{B_V^2}+\\frac{B_H^2 \\sin ^2 \\theta}{B_V^2} \\\\\n\\Rightarrow \\cot ^2 \\theta_1+\\cot ^2 \\theta_2=\\frac{B_H^2}{B_V^2}\\left(\\cos ^2 \\theta+\\sin ^2 \\theta\\right) \\\\\n\\Rightarrow \\cot ^2 \\theta_1+\\cot ^2 \\theta_2=\\cot ^2 \\theta\n\\end{gathered}$$",
+      "explanation": "Let the B$$_H$$ and B$$_V$$ be the horizontal and vertical component of the earth's magnetic field B.\n\n$$\\tan \\theta  = {{{B_V}} \\over {{B_H}}} \\Rightarrow \\cot \\theta  = {{{B_H}} \\over {{B_V}}}$$ .... (i)\n\n![fig](/question-assets/comedk-pyq/img_8fd4db654a3f2f174c548272.png)\n\nLet plane - 1 and 2 be mutually perpendicular planes makings angle $$\\theta$$ and $$\\left(90^{\\circ}-\\theta\\right)$$ with magnetic meridian. The vertical component of the earth is magnetic field remain same in two plane but effective horizontal components in the two planes is given by\n\n$$\\begin{aligned}\nB_1 & =B_H \\cos \\theta \\quad \\text{.... (ii)}\\\\\n\\text { and } \\quad B_2 & =B_H \\sin \\theta \\quad \\text{.... (iii)}\\\\\n\\text { Then, } \\tan \\theta_1 & =\\frac{B_V}{B_1}=\\frac{B_V}{B_H \\cos \\theta} \\\\\n\\cot \\theta_1 & =\\frac{B_H \\cos \\theta}{B_V} \\quad \\text{.... (iv)}\n\\end{aligned}$$\n\n$$\\begin{gathered}\n\\text { Similarly, } \\Rightarrow \\tan \\theta_2=\\frac{B_V}{B_2}=\\frac{B_V}{B_H \\sin \\theta} \\\\\n\\Rightarrow \\cot \\theta_2=\\frac{B_H \\sin \\theta}{B_V} \\quad \\text{.... (v)}\n\\end{gathered}$$\n\nFrom Eqs. (iv) and (v), we get\n\n$$\\begin{gathered}\n\\Rightarrow \\cot ^2 \\theta_1+\\cot ^2 \\theta_2 \\\\\n=\\frac{B_H^2 \\cos ^2 \\theta}{B_V^2}+\\frac{B_H^2 \\sin ^2 \\theta}{B_V^2} \\\\\n\\Rightarrow \\cot ^2 \\theta_1+\\cot ^2 \\theta_2=\\frac{B_H^2}{B_V^2}\\left(\\cos ^2 \\theta+\\sin ^2 \\theta\\right) \\\\\n\\Rightarrow \\cot ^2 \\theta_1+\\cot ^2 \\theta_2=\\cot ^2 \\theta\n\\end{gathered}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17336,7 +17336,7 @@
         "$$3 \\mathrm{~s}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The time taken to hit the ground is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcini3o/02966bc1-7db4-456a-8d41-5ea37decadf0/97855240-9e85-11ee-af68-2166ffe89748/file-6y3zli1lqcini3p.png?format=png)\n\n$$T = \\sqrt {{{2H} \\over g}}  = \\sqrt {{{2 \\times 19.6} \\over {9.8}}}  = 2s$$",
+      "explanation": "The time taken to hit the ground is given by\n\n![fig](/question-assets/comedk-pyq/img_04086af9618752baf204a9b5.png)\n\n$$T = \\sqrt {{{2H} \\over g}}  = \\sqrt {{{2 \\times 19.6} \\over {9.8}}}  = 2s$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17414,7 +17414,7 @@
         "$$\\frac{\\mu_0}{2 \\pi} \\frac{i q v}{r}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The magnetic field induction at $$P$$ due to currents through both the wires is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcihxhq/1e590901-f933-46d9-a67e-5a67eedd4eef/fc8dfee0-9e84-11ee-af68-2166ffe89748/file-6y3zli1lqcihxhr.png?format=png)\n\n$$B=\\frac{\\mu_0}{4 \\pi} \\frac{2 i}{(r / 2)}+\\frac{\\mu_0}{4 \\pi} \\frac{2(2 i)}{(r / 2)}=\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{12 i}{r}$$\n\nacting perpendicular to plane of wire inwards. Now, $$B$$ and $$v$$ are acting in the same direction, i.e. $$\\theta=0^{\\circ}$$\n\nForce on charged particle is $$F=q v B \\sin \\theta=q v B \\times 0=0$$.",
+      "explanation": "The magnetic field induction at $$P$$ due to currents through both the wires is\n\n![fig](/question-assets/comedk-pyq/img_ec3d9f5de7d85a549867ceb9.png)\n\n$$B=\\frac{\\mu_0}{4 \\pi} \\frac{2 i}{(r / 2)}+\\frac{\\mu_0}{4 \\pi} \\frac{2(2 i)}{(r / 2)}=\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{12 i}{r}$$\n\nacting perpendicular to plane of wire inwards. Now, $$B$$ and $$v$$ are acting in the same direction, i.e. $$\\theta=0^{\\circ}$$\n\nForce on charged particle is $$F=q v B \\sin \\theta=q v B \\times 0=0$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17648,7 +17648,7 @@
         "$$1: 1$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Assume, Young's double slit experiment, amplitudes corresponding to the sources $$S_1$$ and $$S_2$$ be $$a_1$$ and $$a_2$$ and intensities be $$I_1$$ and $$I_2$$ respectively.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqck55qq/2418937c-9694-4785-a1ac-cf23a28fdb83/6baac320-9e8b-11ee-af68-2166ffe89748/file-6y3zli1lqck55qr.png?format=png)\n\nSo, $$I_{\\max } \\propto a_{\\text {max }}^2$$ and $$I_{\\text {min }} \\propto a_{\\text {min }}^2$$\n\n$$\\Rightarrow \\frac{I_{\\max }}{I_{\\min }}=\\left(\\frac{a_{\\max }}{a_{\\min }}\\right)^2=\\left(\\frac{a_1+a_2}{a_1-a_2}\\right)^2$$\n\nAccording to given question,\n\n$$\\begin{aligned}\n& \\frac{I_{\\max }}{I_{\\min }}=\\frac{9}{1} \\\\\n& \\Rightarrow \\quad 9=\\left(\\frac{a_1 / a_2+1}{a_1 / a_2-1}\\right)^2 \\\\ \n& \\Rightarrow \\quad(3)^2=\\left(\\frac{a_1 / a_2+1}{a_1 / a_2-1}\\right)^2 \\quad \\text{(given)}\\\\\n& \\Rightarrow \\quad 3=\\frac{a_1 / a_2+1}{a_1 / a_2-1} \\Rightarrow 3=\\frac{\\left(\\frac{a_1+a_2}{a_2}\\right)}{\\left(\\frac{a_1-a_2}{a_2}\\right)} \\Rightarrow 3=\\frac{a_1+a_2}{a_1-a_2}\\\\\n& \\Rightarrow \\quad 3\\left(a_1-a_2\\right)=a_1+a_2 \\Rightarrow 3 a_1-3 a_2=a_1+a_2 \\\\\n&\\Rightarrow \\quad 2 a_1=4 a_2 \\Rightarrow \\frac{a_1}{a_2}=\\frac{4}{2} \\Rightarrow a_1: a_2=2: 1\n\\end{aligned}$$",
+      "explanation": "Assume, Young's double slit experiment, amplitudes corresponding to the sources $$S_1$$ and $$S_2$$ be $$a_1$$ and $$a_2$$ and intensities be $$I_1$$ and $$I_2$$ respectively.\n\n![fig](/question-assets/comedk-pyq/img_34113025ccb26d8d0087ebf7.png)\n\nSo, $$I_{\\max } \\propto a_{\\text {max }}^2$$ and $$I_{\\text {min }} \\propto a_{\\text {min }}^2$$\n\n$$\\Rightarrow \\frac{I_{\\max }}{I_{\\min }}=\\left(\\frac{a_{\\max }}{a_{\\min }}\\right)^2=\\left(\\frac{a_1+a_2}{a_1-a_2}\\right)^2$$\n\nAccording to given question,\n\n$$\\begin{aligned}\n& \\frac{I_{\\max }}{I_{\\min }}=\\frac{9}{1} \\\\\n& \\Rightarrow \\quad 9=\\left(\\frac{a_1 / a_2+1}{a_1 / a_2-1}\\right)^2 \\\\ \n& \\Rightarrow \\quad(3)^2=\\left(\\frac{a_1 / a_2+1}{a_1 / a_2-1}\\right)^2 \\quad \\text{(given)}\\\\\n& \\Rightarrow \\quad 3=\\frac{a_1 / a_2+1}{a_1 / a_2-1} \\Rightarrow 3=\\frac{\\left(\\frac{a_1+a_2}{a_2}\\right)}{\\left(\\frac{a_1-a_2}{a_2}\\right)} \\Rightarrow 3=\\frac{a_1+a_2}{a_1-a_2}\\\\\n& \\Rightarrow \\quad 3\\left(a_1-a_2\\right)=a_1+a_2 \\Rightarrow 3 a_1-3 a_2=a_1+a_2 \\\\\n&\\Rightarrow \\quad 2 a_1=4 a_2 \\Rightarrow \\frac{a_1}{a_2}=\\frac{4}{2} \\Rightarrow a_1: a_2=2: 1\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17830,7 +17830,7 @@
         "![fig](/question-assets/comedk-pyq/img_6ca605f89282d42ae5af1e65.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjz915/e8b971b6-54fa-414c-a7ff-aa4ce91744d5/c75a6690-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjz916.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_ca80284826d0fd99296908d6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17856,7 +17856,7 @@
         "Secondary and tertiary alcohols on oxidation form acids with lesser number of C-atoms."
       ],
       "correctOptionIndex": 1,
-      "explanation": "Primary alcohols are easily oxidised to aldehydes and then to acid, both containing the same number of carbon atoms, while secondary alcohols are easily oxidised to ketones with same number of carbon atoms, but ketone oxidised to carboxylic acid containing lesser number of carbon atoms than original alcohol.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj9g7z/608192ac-61bf-42ce-a74e-d2bf51e9118d/f9de8ef0-9e87-11ee-af68-2166ffe89748/file-6y3zli1lqcj9g80.png?format=png)\n\nThus all alcohols on oxidation finally give acids but acids obtained from $$2^{\\circ}$$ and $$3^{\\circ}$$ alcohols contain less C-atom.",
+      "explanation": "Primary alcohols are easily oxidised to aldehydes and then to acid, both containing the same number of carbon atoms, while secondary alcohols are easily oxidised to ketones with same number of carbon atoms, but ketone oxidised to carboxylic acid containing lesser number of carbon atoms than original alcohol.\n\n![fig](/question-assets/comedk-pyq/img_4a35128bec0cd6acb6e4a9e7.png)\n\nThus all alcohols on oxidation finally give acids but acids obtained from $$2^{\\circ}$$ and $$3^{\\circ}$$ alcohols contain less C-atom.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17882,7 +17882,7 @@
         "![fig](/question-assets/comedk-pyq/img_67dd38d44683412b5c7bb613.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Addition of $$\\mathrm{OH}$$ at most substituted side of the ene and final product is formed by loss of $$\\mathrm{H}_2 \\mathrm{O}$$ resulting in the formation of ring.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciyec2/5176761f-9419-401b-97b4-c350f30cd58a/c682ef20-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqciyec3.png?format=png)",
+      "explanation": "Addition of $$\\mathrm{OH}$$ at most substituted side of the ene and final product is formed by loss of $$\\mathrm{H}_2 \\mathrm{O}$$ resulting in the formation of ring.\n\n![fig](/question-assets/comedk-pyq/img_bd707634d6b305333c22d6e5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -17908,7 +17908,7 @@
         "![fig](/question-assets/comedk-pyq/img_1dc7e412d5b4914c3ce688ac.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Aldehydes or ketones with $$\\alpha-\\mathrm{H}$$ atom, in presence of dilute base, undergoes aldol condensation to give $$\\beta$$-hydroxy aldehyde or ketone. On heating, aldol eliminate water molecule to form $$\\alpha, \\beta$$-unsaturated compounds.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj096n/6fe3c611-f832-4f9f-8cf1-3affed339531/fa26b0f0-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqcj096o.png?format=png)",
+      "explanation": "Aldehydes or ketones with $$\\alpha-\\mathrm{H}$$ atom, in presence of dilute base, undergoes aldol condensation to give $$\\beta$$-hydroxy aldehyde or ketone. On heating, aldol eliminate water molecule to form $$\\alpha, \\beta$$-unsaturated compounds.\n\n![fig](/question-assets/comedk-pyq/img_4ecb137a960e5578f0050803.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18038,7 +18038,7 @@
         "D-fructose, D-mannose and D-galactose"
       ],
       "correctOptionIndex": 1,
-      "explanation": "D-glucose, D-fructose and D-mannose form the same osazone treated with excess phenyl hydrazine because they differ only Ist and 2nd carbon atoms which are transformed to the same form.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciwt7n/c9f13bb9-c14e-4030-b5e8-bda2daeeb3c8/9a62b330-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqciwt7o.png?format=png)\n\nThey form same osazone\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqciwo19/9dc6bffd-a54c-4279-a713-c56c51dcdda1/9662d5d0-9e86-11ee-af68-2166ffe89748/file-6y3zli1lqciwo1a.png?format=png)",
+      "explanation": "D-glucose, D-fructose and D-mannose form the same osazone treated with excess phenyl hydrazine because they differ only Ist and 2nd carbon atoms which are transformed to the same form.\n\n![fig](/question-assets/comedk-pyq/img_162bd9c55de4244ddf3d8a75.png)\n\nThey form same osazone\n\n![fig](/question-assets/comedk-pyq/img_0fd7f287f066d4064e58bbd6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18064,7 +18064,7 @@
         "![fig](/question-assets/comedk-pyq/img_f9aa6a2c72407af34e4141d3.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Gem dicarboxylic acid like\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcji5ba/faf254c1-8f75-4b12-b6f5-98d05a6d560c/ebb9b060-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcji5bb.png?format=png)\n\nor an acid having a keto group at $$\\beta$$-position is decarboxylated on heating.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjja3n/b2c2828f-4222-4720-a20c-4cef417e1686/0b3ba330-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjja3o.png?format=png)",
+      "explanation": "Gem dicarboxylic acid like\n\n![fig](/question-assets/comedk-pyq/img_1131fed4738af82c77c69e4c.png)\n\nor an acid having a keto group at $$\\beta$$-position is decarboxylated on heating.\n\n![fig](/question-assets/comedk-pyq/img_249793fb7bd31d3091f7a8aa.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18090,7 +18090,7 @@
         "I, II and III"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjl519/ac464c3a-4eda-4325-91d3-c2921aa32b45/3ef006d0-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjl51a.png?format=png)\n\n(I), (II) and (III) all of them have non-bonding electron (lone pair) on the central atom.",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_756e6fb1264bfd24a4c8792e.png)\n\n(I), (II) and (III) all of them have non-bonding electron (lone pair) on the central atom.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18116,7 +18116,7 @@
         "In $$\\mathrm{BF}_3$$ bond dicopoles are zero but dipole moment is higher."
       ],
       "correctOptionIndex": 0,
-      "explanation": "Option (a) is the correct option.\n\nIn ammonia,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjefs4/2e500bef-13f8-4b33-b218-25bcf3597ee6/84934950-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcjefs5.png?format=png)\n\nAs, nitrogen is more electronegative than hydrogen, the resultant dipole moment adds up in the same directioin.\n\nDipole moment is a vector quantity.\n\nO$$_2$$ and H$$_2$$ are homoatomic molecules thus, show no dipole.",
+      "explanation": "Option (a) is the correct option.\n\nIn ammonia,\n\n![fig](/question-assets/comedk-pyq/img_f366c2843656fd45656630f8.png)\n\nAs, nitrogen is more electronegative than hydrogen, the resultant dipole moment adds up in the same directioin.\n\nDipole moment is a vector quantity.\n\nO$$_2$$ and H$$_2$$ are homoatomic molecules thus, show no dipole.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18142,7 +18142,7 @@
         "$$3 \\sigma$$ and $$1 \\pi$$ bonds"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In ethene,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjfck2/50bcb715-e6e6-41af-abd7-2f0f4c20583d/9de4c320-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcjfck3.png?format=png)\n\n5$$\\sigma$$-bond and 1$$\\pi$$-bond.",
+      "explanation": "In ethene,\n\n![fig](/question-assets/comedk-pyq/img_76ddab382faf780454473b41.png)\n\n5$$\\sigma$$-bond and 1$$\\pi$$-bond.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18298,7 +18298,7 @@
         "chloropromazine hydrochloride"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Analgesic drugs are used in relieving pain while antipyretic drugs are used to control fever. Paracetamol is widely used as an antipyretics as well analgesics.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj7l9h/d2901fce-e186-4520-947b-6749e77fd839/c6254950-9e87-11ee-af68-2166ffe89748/file-6y3zli1lqcj7l9i.png?format=png)",
+      "explanation": "Analgesic drugs are used in relieving pain while antipyretic drugs are used to control fever. Paracetamol is widely used as an antipyretics as well analgesics.\n\n![fig](/question-assets/comedk-pyq/img_2b6f9c289c60f74ff3496926.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18324,7 +18324,7 @@
         "![fig](/question-assets/comedk-pyq/img_fab2926917da18f338902f70.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjgywc/4947654f-79fc-4281-af76-c60a2e4d2bbf/caf5eec0-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcjgywd.png?format=png)\n\nMethyl salicylate is known as oil of winter green. It is the methyl ester of salicyclic acid.\n\nIt is colourless, viscous liquid with a sweet, fruity odour.",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_458e58f46d12f25aa47a8d41.png)\n\nMethyl salicylate is known as oil of winter green. It is the methyl ester of salicyclic acid.\n\nIt is colourless, viscous liquid with a sweet, fruity odour.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18341,7 +18341,7 @@
       "examType": "COMEDK",
       "year": 2023,
       "shiftOrSet": "Comedk 2023",
-      "questionText": "The product P in the reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lv2sik49/40c5c8f9-88e6-4134-a75b-2549911152b6/67b97490-fc29-11ee-b973-a9a0c31a96b7/file-6y3zli1lv2sik4a.png?format=png)",
+      "questionText": "The product P in the reaction,\n\n![fig](/question-assets/comedk-pyq/img_2a351e5aafc09cce38377da9.png)",
       "questionType": "single_correct",
       "options": [
         "![fig](/question-assets/comedk-pyq/img_0fc2c0979dc375e23b54331e.png)",
@@ -18350,7 +18350,7 @@
         "![fig](/question-assets/comedk-pyq/img_546a5aa39dd4c1cbfedbbbbd.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj6h6k/d510e1c5-250a-4bba-aa64-6178cd3b3c5e/a72f1bc0-9e87-11ee-af68-2166ffe89748/file-6y3zli1lqcj6h6l.png?format=png)",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_e16d6fdb1e3e4972d19edaa7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18376,7 +18376,7 @@
         "$$3^{\\circ}$$ alcohols"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Gabriel's synthesis is used for the preparation of $$1^{\\circ}$$ amines.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcj3zug/2c8f3cde-4c34-4673-97eb-b87eaa807379/622c7b80-9e87-11ee-af68-2166ffe89748/file-6y3zli1lqcj3zuh.png?format=png)",
+      "explanation": "Gabriel's synthesis is used for the preparation of $$1^{\\circ}$$ amines.\n\n![fig](/question-assets/comedk-pyq/img_bf5762381c16cecf2b9a3672.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18402,7 +18402,7 @@
         "$$\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]^{3-}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In $$\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-} \\mathrm{CN}^{-}$$ is strong field ligand and causes pairing of electrons.\n\n$$\\begin{aligned}\n& \\therefore \\mathrm{Ni}^{2+}=3 d^8 \\\\\n& {\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-}}\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjqa34/8393e91b-2915-4e35-afd6-b1433fdbc19b/cde2b900-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjqa35.png?format=png)\n\nAs, all the electrons are paired, hence, it is diamagnetic.",
+      "explanation": "In $$\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-} \\mathrm{CN}^{-}$$ is strong field ligand and causes pairing of electrons.\n\n$$\\begin{aligned}\n& \\therefore \\mathrm{Ni}^{2+}=3 d^8 \\\\\n& {\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-}}\n\\end{aligned}$$\n\n![fig](/question-assets/comedk-pyq/img_88cf9c76f16e91b6dde325bc.png)\n\nAs, all the electrons are paired, hence, it is diamagnetic.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18532,7 +18532,7 @@
         "geometrical and optical isomerism"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$\\left[\\mathrm{PtCl}_2(\\mathrm{en})_2\\right]^{2+}$$ shows both geometrical and optical isomerism as the complex forms cis and trans isomers. trans-isomer doesn't show optical isomerism since.it is symmetrical but cis-isomer shows optical isomerism as it is unsymmetrical.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjrvxn/55449fc1-cb87-4dd4-ac97-950b72075ac8/fa9263b0-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjrvxo.png?format=png)",
+      "explanation": "$$\\left[\\mathrm{PtCl}_2(\\mathrm{en})_2\\right]^{2+}$$ shows both geometrical and optical isomerism as the complex forms cis and trans isomers. trans-isomer doesn't show optical isomerism since.it is symmetrical but cis-isomer shows optical isomerism as it is unsymmetrical.\n\n![fig](/question-assets/comedk-pyq/img_3dfd2bff5a6ac9cbc01f3c62.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18558,7 +18558,7 @@
         "There is no crystal field effect in $$\\mathrm{Ti}^{4+}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$\\begin{aligned}\n\\mathrm{Ti}(22) & =[\\mathrm{Ar}] 4 s^2 3 d^2 \\\\\n\\mathrm{Ti}^{2+} & =[\\mathrm{Ar}] 3 d^2 \\\\\n\\mathrm{Ti}^{4+} & =[\\mathrm{Ar}] 3 d^0\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjmc0w/f704f2c8-c646-4faf-8ce4-5aca8120e7f6/60257600-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjmc0x.png?format=png)\n\n$$\\mathrm{Ti}^{2+}$$ has two unpaired electrons in $$3 d$$ orbital and hence $$d$$-$$d$$ transition is possible due to absorption of light in visible region whereas $$\\mathrm{Ti}^{4+}$$ is diamagnetic hence colourless.",
+      "explanation": "$$\\begin{aligned}\n\\mathrm{Ti}(22) & =[\\mathrm{Ar}] 4 s^2 3 d^2 \\\\\n\\mathrm{Ti}^{2+} & =[\\mathrm{Ar}] 3 d^2 \\\\\n\\mathrm{Ti}^{4+} & =[\\mathrm{Ar}] 3 d^0\n\\end{aligned}$$\n\n![fig](/question-assets/comedk-pyq/img_a037355c488898012e8f0f36.png)\n\n$$\\mathrm{Ti}^{2+}$$ has two unpaired electrons in $$3 d$$ orbital and hence $$d$$-$$d$$ transition is possible due to absorption of light in visible region whereas $$\\mathrm{Ti}^{4+}$$ is diamagnetic hence colourless.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18688,7 +18688,7 @@
         "2 < 1 < 3 < 4"
       ],
       "correctOptionIndex": 2,
-      "explanation": "As, EDG on benzene increase the basicity and EWG decrease thus when (EWG) is directly attached to benzene nucleus it is, least basic strength.\n\n(1) aromatic amine\n\n(2) aliphatic $$-\\mathrm{CH}_2 \\mathrm{NH}_2$$, thus maximum basic strength\n\n(3) aromatic but $$-\\mathrm{NO}_2$$ group is (EWG) decreasing electron density at $$\\mathrm{N}$$-atom\n\n(4) \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjb55k/62c4e24e-6335-43c2-85f3-7b07415c0872/28f04580-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcjb55l.png?format=png)\n\ndirectly attached hence, least basic strength 4 < 3 < 1 < 2",
+      "explanation": "As, EDG on benzene increase the basicity and EWG decrease thus when (EWG) is directly attached to benzene nucleus it is, least basic strength.\n\n(1) aromatic amine\n\n(2) aliphatic $$-\\mathrm{CH}_2 \\mathrm{NH}_2$$, thus maximum basic strength\n\n(3) aromatic but $$-\\mathrm{NO}_2$$ group is (EWG) decreasing electron density at $$\\mathrm{N}$$-atom\n\n(4) \n![fig](/question-assets/comedk-pyq/img_87af920e25169c3c990349ea.png)\n\ndirectly attached hence, least basic strength 4 < 3 < 1 < 2",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18714,7 +18714,7 @@
         "None of the above"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Tertiary halide preferentially undergo $$\\mathrm{S}_{\\mathrm{N}} \\mathrm{1}$$ substitution as they can give stable carbocation.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjczol/3f800f40-d9c0-492a-8f00-b76da6f04c57/5c548d50-9e88-11ee-af68-2166ffe89748/file-6y3zli1lqcjczom.png?format=png)",
+      "explanation": "Tertiary halide preferentially undergo $$\\mathrm{S}_{\\mathrm{N}} \\mathrm{1}$$ substitution as they can give stable carbocation.\n\n![fig](/question-assets/comedk-pyq/img_cbf826401afce2b48883c486.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18740,7 +18740,7 @@
         "$$o$$-cresol only"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction is represented as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjp777/0faf5758-f246-4299-bdf6-8ef0778f876a/afd8c030-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjp778.png?format=png)",
+      "explanation": "The reaction is represented as\n\n![fig](/question-assets/comedk-pyq/img_a3e969c65acc1e3ada32399d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -18766,7 +18766,7 @@
         "![fig](/question-assets/comedk-pyq/img_89f5416c75bf8fa753585ad4.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "For S$$_N$$1 reaction, the stable carbocation formation leads to stable product thus, there is 1, 2-methyl shift.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjx5zh/b75edf60-6eeb-448d-90bf-2fe3489f8352/8d61b3d0-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjx5zi.png?format=png)\n\n$$\\bullet$$ For $$S_N 2$$ reaction, direct attack occurs, thus no rearrangement occurs in the reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjx1i6/7ed28baf-69ee-46d4-856a-672fcfe4fd1a/89eb9fe0-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjx1i7.png?format=png)\n\n$$\\bullet$$ For elimination, more stable alkene is fomred.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjwxud/fc394342-3320-4345-b8e7-c7281e7df3bd/87179850-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqcjwxue.png?format=png)",
+      "explanation": "For S$$_N$$1 reaction, the stable carbocation formation leads to stable product thus, there is 1, 2-methyl shift.\n\n![fig](/question-assets/comedk-pyq/img_0c1fcc3f5297e0efb4d08fc0.png)\n\n$$\\bullet$$ For $$S_N 2$$ reaction, direct attack occurs, thus no rearrangement occurs in the reaction.\n\n![fig](/question-assets/comedk-pyq/img_252cf243d905123646b39a7c.png)\n\n$$\\bullet$$ For elimination, more stable alkene is fomred.\n\n![fig](/question-assets/comedk-pyq/img_29b9190d6559baeb21cc3d3f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19052,7 +19052,7 @@
         "$$\\mathrm{H}_4 \\mathrm{P}_2 \\mathrm{O}_7$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Phosphorus acid $$\\left(\\mathrm{H}_3 \\mathrm{PO}_3\\right)$$ is a diprotic acid. If forms two series of salts such as $$\\mathrm{NaH}_2 \\mathrm{PO}_3$$ and $$\\mathrm{Na}_2 \\mathrm{HPO}_3$$ but none of the type $$\\mathrm{NaPO}_3$$ with $$\\mathrm{NaOH}$$. Its structure is as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqcjnl9f/d080409c-56ad-4fd2-a351-f48f9c9e572e/83173b30-9e89-11ee-af68-2166ffe89748/file-6y3zli1lqcjnl9g.png?format=png)",
+      "explanation": "Phosphorus acid $$\\left(\\mathrm{H}_3 \\mathrm{PO}_3\\right)$$ is a diprotic acid. If forms two series of salts such as $$\\mathrm{NaH}_2 \\mathrm{PO}_3$$ and $$\\mathrm{Na}_2 \\mathrm{HPO}_3$$ but none of the type $$\\mathrm{NaPO}_3$$ with $$\\mathrm{NaOH}$$. Its structure is as\n\n![fig](/question-assets/comedk-pyq/img_02def609dedf0e92f2da05b4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20040,7 +20040,7 @@
         "117"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given constraints are $$x \\geq 0, y \\geq 0, x+y \\leq 5$$ and $$3 x+y \\leq 9$$ and $$z=12 x+13 y$$\n\nThe feasible region is $$O A B C O$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqck278n/ea2d97e0-1098-4e37-9e7c-0d4d7ff3dee2/19658370-9e8b-11ee-af68-2166ffe89748/file-6y3zli1lqck278o.png?format=png)\n\n$$\\because Z=12 x+13 y$$\n\nAt, $$O(0,0), Z=12(0)+13(0)=0$$\n\nAt, $$A(3,0), Z=12(3)+13(0)=36$$\n\nAt, $$B(2,3), Z=12(2)+13(3)=63$$\n\nAt, $$C(0,5), Z=12(0)+13(5)=65$$\n\nHere, maximum value of $$\\mathrm{Z}$$ is 65.",
+      "explanation": "Given constraints are $$x \\geq 0, y \\geq 0, x+y \\leq 5$$ and $$3 x+y \\leq 9$$ and $$z=12 x+13 y$$\n\nThe feasible region is $$O A B C O$$.\n\n![fig](/question-assets/comedk-pyq/img_66dd5243025746f68a5a2ef9.png)\n\n$$\\because Z=12 x+13 y$$\n\nAt, $$O(0,0), Z=12(0)+13(0)=0$$\n\nAt, $$A(3,0), Z=12(3)+13(0)=36$$\n\nAt, $$B(2,3), Z=12(2)+13(3)=63$$\n\nAt, $$C(0,5), Z=12(0)+13(5)=65$$\n\nHere, maximum value of $$\\mathrm{Z}$$ is 65.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20060,10 +20060,10 @@
       "questionText": "The feasible region for the inequations $$x+2 y \\geq 4,2 x+y \\leq 6, x, y \\geq 0$$ is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc1t73a/3ddb671f-c574-4a32-ba7a-ea1e439c48c3/baacac60-9e43-11ee-99f7-7dc705667f5f/file-6y3zli1lqc1t73b.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc1t28s/eae2b8c7-4645-4169-a9fc-9333c852c80d/b6ee1dc0-9e43-11ee-99f7-7dc705667f5f/file-6y3zli1lqc1t28t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc1sxpo/1760b560-d34f-4495-ae7a-c42c4fd64137/b36e1ec0-9e43-11ee-99f7-7dc705667f5f/file-6y3zli1lqc1sxpp.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqc1ssr7/13daf1a2-14e3-4a6a-ae21-7ba049cf2c4c/af99be30-9e43-11ee-99f7-7dc705667f5f/file-6y3zli1lqc1ssr8.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_a8a0c6598d4f0c3682acbc91.png)",
+        "![fig](/question-assets/comedk-pyq/img_1ce49397099e8304590856e6.png)",
+        "![fig](/question-assets/comedk-pyq/img_7827b5938cb813eb170edae9.png)",
+        "![fig](/question-assets/comedk-pyq/img_70166e98b067c667c80d7ac5.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "The given inequations are $$x+2 y \\geq 4,2 x+y \\leq 6, x, y \\leq 0$$.\n\nAccording to the inequtions $$x, y \\geq 0$$, the feasible region be the first quadrant (including positive $$\\mathrm{X}$$ and positive Y-axis). According to the inequation $$x+2 y \\geq 4$$, the feasible region be the region above or on the line $$x+2 y=4$$.\n\nAccording to the inequation $$2 x+y \\leq 6$$, the feasible region be the region below or on the line $$2 x+y=6$$. Now, the common feasible region will be the required feasible region.\n\nThus, option (a) is correct.",
@@ -20092,7 +20092,7 @@
         "240"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, constraints are $$x \\geq 0, y \\geq 0, x+y \\leq 12,2 x+y \\leq 20$$\n\nThe feasible region is $$O A B C O$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqck0v8e/0af706d6-04cb-499f-a8d2-f85f38ac911b/f44ff3e0-9e8a-11ee-af68-2166ffe89748/file-6y3zli1lqck0v8f.png?format=png)\n\n$$\\because Z=10 x+16 y$$\n\nAt, $$O(0,0), Z=10(0)+16(0)=0$$\n\nAt, $$A(10,0), Z=10(10)+16(0)=100$$\n\nAt, $$B(8,4) Z=10(8)+16(4)=144$$\n\nAt, $$C(0,12), Z=10(0)+16(12)=192$$\n\nHence, the maximum value of $$\\mathrm{Z}$$ is 192.",
+      "explanation": "Given, constraints are $$x \\geq 0, y \\geq 0, x+y \\leq 12,2 x+y \\leq 20$$\n\nThe feasible region is $$O A B C O$$.\n\n![fig](/question-assets/comedk-pyq/img_3b8d30f28f100858fde9d306.png)\n\n$$\\because Z=10 x+16 y$$\n\nAt, $$O(0,0), Z=10(0)+16(0)=0$$\n\nAt, $$A(10,0), Z=10(10)+16(0)=100$$\n\nAt, $$B(8,4) Z=10(8)+16(4)=144$$\n\nAt, $$C(0,12), Z=10(0)+16(12)=192$$\n\nHence, the maximum value of $$\\mathrm{Z}$$ is 192.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20690,7 +20690,7 @@
         "$$4 \\sqrt{5}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/6y3zli1lqck3e7y/5381b4bd-a755-4540-9c64-1e5e477a0be0/3a991de0-9e8b-11ee-af68-2166ffe89748/file-6y3zli1lqck3e7z.png?format=png)\n\nThe slope of the line, $$y-2 x+7=0$$\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad y=2 x-7 \\\\\n& \\text { Slope } \\quad(m)=2 \\\\\n& \\therefore \\text { Slope of } P Q=m_{P Q}=2 \\\\\n& \\text { Equation of } P Q \\text {, } \\\\\n& (y-4)=2(x-3) \\\\\n& \\Rightarrow \\quad y=2 x-2 \\quad \\text{.... (i)}\\\\\n& \\text{and} \\quad 3x+2y+7=0 \\quad \\text{... (ii)}\n\\end{aligned}$$\n\nOn putting, the value of $$y$$ in Eq. (ii), we get\n\n$$\\begin{aligned}\n& 3 x+2(2 x-2)+7=0 \\\\\n\\Rightarrow \\quad 7 x=-3 & \\Rightarrow x=-\\frac{3}{7}\n\\end{aligned}$$\n\nThen, $$y=2 \\times\\left(-\\frac{3}{7}\\right)-2=-\\frac{20}{7}$$\n\nSo, coordinates of $$Q=\\left(-\\frac{3}{7}, \\frac{-20}{7}\\right)$$\n\nThus, distance\n\n$$P Q=\\sqrt{\\left(3-\\left(\\frac{-3}{7}\\right)^2\\right)+\\left(4-\\left(-\\frac{20}{7}\\right)\\right)^2}=\\frac{24\\sqrt5}{7}$$",
+      "explanation": "![fig](/question-assets/comedk-pyq/img_6f5d9fb59a8496ce5d8b5a89.png)\n\nThe slope of the line, $$y-2 x+7=0$$\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad y=2 x-7 \\\\\n& \\text { Slope } \\quad(m)=2 \\\\\n& \\therefore \\text { Slope of } P Q=m_{P Q}=2 \\\\\n& \\text { Equation of } P Q \\text {, } \\\\\n& (y-4)=2(x-3) \\\\\n& \\Rightarrow \\quad y=2 x-2 \\quad \\text{.... (i)}\\\\\n& \\text{and} \\quad 3x+2y+7=0 \\quad \\text{... (ii)}\n\\end{aligned}$$\n\nOn putting, the value of $$y$$ in Eq. (ii), we get\n\n$$\\begin{aligned}\n& 3 x+2(2 x-2)+7=0 \\\\\n\\Rightarrow \\quad 7 x=-3 & \\Rightarrow x=-\\frac{3}{7}\n\\end{aligned}$$\n\nThen, $$y=2 \\times\\left(-\\frac{3}{7}\\right)-2=-\\frac{20}{7}$$\n\nSo, coordinates of $$Q=\\left(-\\frac{3}{7}, \\frac{-20}{7}\\right)$$\n\nThus, distance\n\n$$P Q=\\sqrt{\\left(3-\\left(\\frac{-3}{7}\\right)^2\\right)+\\left(4-\\left(-\\frac{20}{7}\\right)\\right)^2}=\\frac{24\\sqrt5}{7}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27181,7 +27181,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Afternoon Shift",
-      "questionText": "The major product '$$\\mathrm{X}$$' of the following reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lwqd3pw2/c1bc18ef-abad-4987-a4ca-e00393700d0d/29131230-1cec-11ef-90a3-ab72d3d398c8/file-jaoe38c1lwqd3pw3.png?format=png)",
+      "questionText": "The major product '$$\\mathrm{X}$$' of the following reaction is\n\n![fig](/question-assets/comedk-pyq/img_99e56f1d48bc1e420d685cdd.png)",
       "questionType": "single_correct",
       "options": [
         "3, 3-dimethylpent-1-ene",
@@ -37529,7 +37529,7 @@
       "examType": "COMEDK",
       "year": 2024,
       "shiftOrSet": "Comedk 2024 Morning Shift",
-      "questionText": "Arrange the following compounds in the decreasing order of reactivity towards $$\\mathrm{S}_{\\mathrm{N}} 1$$ reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lysol6my/7b088408-df26-4445-9f1d-564af7afdb4e/133eb8d0-45cb-11ef-a822-53e2e1f5b530/file-jaoe38c1lysol6n2.png?format=png)",
+      "questionText": "Arrange the following compounds in the decreasing order of reactivity towards $$\\mathrm{S}_{\\mathrm{N}} 1$$ reaction.\n\n![fig](/question-assets/comedk-pyq/img_e981f96fc7a79393c5e1026d.png)",
       "questionType": "single_correct",
       "options": [
         "A > D > B > C",
@@ -40337,7 +40337,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Afternoon Shift",
-      "questionText": "The electric field versus distance graph is shown as given. Select the correct statement from the following.\n\nE- electric field\n\nR-radius\n\nr - distance from the centre\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdt34qur/022c0398-96ab-48f6-9334-43f499d30351/31b9c430-6efb-11f0-9c80-fb630be8a857/file-jaoe38c1mdt34qus.png?format=png)",
+      "questionText": "The electric field versus distance graph is shown as given. Select the correct statement from the following.\n\nE- electric field\n\nR-radius\n\nr - distance from the centre\n\n![fig](/question-assets/comedk-pyq/img_1ac847cfd75d31b138c5920b.png)",
       "questionType": "single_correct",
       "options": [
         "The graph shows the variation of the electric field intensity with distance from the centre of a uniformly charged conducting ring of radius R.",
@@ -40987,7 +40987,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Afternoon Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdt1i9h2/4a81bfd7-9bb3-49d9-8229-5650f28a08c1/d75e9160-6ef4-11f0-b70a-670bf702c070/file-jaoe38c1mdt1i9h3.png?format=png)\n\nThree ideal diodes and resistors connected to the cell of negligible internal resistance is as shown. Find the current passing through the $10 \\Omega$ resistor.",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_3d1dcde263c22a3bf6f0e9a5.png)\n\nThree ideal diodes and resistors connected to the cell of negligible internal resistance is as shown. Find the current passing through the $10 \\Omega$ resistor.",
       "questionType": "single_correct",
       "options": [
         "1 A",
@@ -41221,7 +41221,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Afternoon Shift",
-      "questionText": "Complete the following 2 reactions A \\& B by choosing appropriate reactants $[\\mathrm{X}] \\&[\\mathrm{Y}]$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdtu5dq4/f7d8eb50-cf46-4d51-b075-f99318c2dbb2/d9e14fc0-6f64-11f0-979f-399a84df7d5e/file-jaoe38c1mdtu5dq5.png?format=png)",
+      "questionText": "Complete the following 2 reactions A \\& B by choosing appropriate reactants $[\\mathrm{X}] \\&[\\mathrm{Y}]$.\n\n![fig](/question-assets/comedk-pyq/img_f7b3ae53fa1a00ce17085bc6.png)",
       "questionType": "single_correct",
       "options": [
         "$[\\mathrm{X}]=\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CHO}\\qquad$\n$[\\mathrm{Y}]=\\mathrm{CH}_3-\\mathrm{CO}-\\mathrm{CH}_3$",
@@ -41273,10 +41273,10 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Afternoon Shift",
-      "questionText": "Which one of the following is the major product formed when the given reaction occurs?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdue19yu/daa50bc6-6a3f-4341-b83f-56da9579e0bc/9e530c70-6fb2-11f0-8038-7d3ee56e6b4e/file-jaoe38c1mdue19yw.png?format=png)",
+      "questionText": "Which one of the following is the major product formed when the given reaction occurs?\n\n![fig](/question-assets/comedk-pyq/img_1a5545e3af44c0565c1dc87f.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdue1ktt/1c086942-274a-4dd9-981d-a3b141ad4188/a6b69210-6fb2-11f0-8038-7d3ee56e6b4e/file-jaoe38c1mdue1ktu.png?format=png)",
+        "![fig](/question-assets/comedk-pyq/img_068299c88cd08452d1c2e3b6.png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdue1t0f/fd7ef215-8856-4e2a-9651-2326bebdbb0a/ad091200-6fb2-11f0-8038-7d3ee56e6b4e/file-jaoe38c1mdue1t0g.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdue21nj/c2a4626d-d74a-4ad2-91a8-c3f17b8f9d24/b3b5e6f0-6fb2-11f0-8038-7d3ee56e6b4e/file-jaoe38c1mdue21nk.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdue2bol/8b4933ba-5423-4e3b-8401-2f64ba1a24ee/bb753d50-6fb2-11f0-8038-7d3ee56e6b4e/file-jaoe38c1mdue2bom.png?format=png)"
@@ -41793,7 +41793,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Afternoon Shift",
-      "questionText": "Identify the product $(\\mathrm{Y})$ formed in the given reaction and the name of the reaction where $(\\mathrm{X}) \\rightarrow(\\mathrm{Y})$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mduclwcj/cb7b150f-e49d-459f-a94f-71f2da666460/0989b350-6fad-11f0-bfd3-d5ec9b744d6a/file-jaoe38c1mduclwcm.png?format=png)",
+      "questionText": "Identify the product $(\\mathrm{Y})$ formed in the given reaction and the name of the reaction where $(\\mathrm{X}) \\rightarrow(\\mathrm{Y})$.\n\n![fig](/question-assets/comedk-pyq/img_aad9b8746d302e09c08725f5.png)",
       "questionType": "single_correct",
       "options": [
         "$Y=$ Ethoxybenzene $\\quad$ Wurtz-Fittig reaction",
@@ -42472,10 +42472,10 @@
       "questionText": "Which of the following is the correct name according to IUPAC rules?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdttga12/52f53b5d-a616-458d-bf38-02063242202e/1fcbe660-6f62-11f0-979f-399a84df7d5e/file-jaoe38c1mdttga13.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdttgj57/8ec288f9-6188-4d25-947e-d4a8732a6de4/26d66bb0-6f62-11f0-979f-399a84df7d5e/file-jaoe38c1mdttgj58.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdttgt30/eb272f89-6714-437e-ba46-ac5ed21d3ee5/2e83e7c0-6f62-11f0-979f-399a84df7d5e/file-jaoe38c1mdttgt31.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdtth1w9/3833502e-0901-4225-a854-82de7b9f5574/35529c90-6f62-11f0-979f-399a84df7d5e/file-jaoe38c1mdtth1wa.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_cedbbb62d7bdbab479c4314a.png)",
+        "![fig](/question-assets/comedk-pyq/img_19d9e88f42f5d18c5376bca4.png)",
+        "![fig](/question-assets/comedk-pyq/img_bfc30bb54c3c04cf10a316d4.png)",
+        "![fig](/question-assets/comedk-pyq/img_7c4301f37a3d00843306ad5f.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
@@ -49515,7 +49515,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "For the charge configuration shown here, which of the following is not true?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdkiihn1/3b272954-3e31-47e0-b4ee-42c6b1c5f0e2/4b0737d0-6a44-11f0-9b6e-bb0f69bfbff2/file-jaoe38c1mdkiihn2.png?format=png)",
+      "questionText": "For the charge configuration shown here, which of the following is not true?\n\n![fig](/question-assets/comedk-pyq/img_0757fe1e528de52980e042cd.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{q_1}{q_2}=1$",
@@ -49749,7 +49749,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "A sample of an ideal gas is taken through the cyclic process ABCA as shown in figure below. It absorbs 60 J of heat during the part AB and rejects 80 J of heat during CA . There is no heat exchanged during the process $\\mathrm{BC} . \\mathrm{A}$ work of 40 J is done on the gas during the part BC . If the internal energy of the gas at A is 1450 J , then the work done by the gas during the part CA is:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdkmyoud/5067e5c7-c406-4aa5-8230-c16159851b07/b20e4750-6a55-11f0-ae54-99603de383c4/file-jaoe38c1mdkmyoue.png?format=png)",
+      "questionText": "A sample of an ideal gas is taken through the cyclic process ABCA as shown in figure below. It absorbs 60 J of heat during the part AB and rejects 80 J of heat during CA . There is no heat exchanged during the process $\\mathrm{BC} . \\mathrm{A}$ work of 40 J is done on the gas during the part BC . If the internal energy of the gas at A is 1450 J , then the work done by the gas during the part CA is:\n\n![fig](/question-assets/comedk-pyq/img_59e0ed9c490ec2433bceefd0.png)",
       "questionType": "single_correct",
       "options": [
         "10J",
@@ -50035,7 +50035,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "In the energy band diagram of a material shown below, open circles and filled circles denote holes and electrons respectively. The material is a\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdklwelq/719dd1ac-0bbf-4996-be50-8857e7b93bcd/8965f0e0-6a51-11f0-ae54-99603de383c4/file-jaoe38c1mdklwelr.png?format=png)",
+      "questionText": "In the energy band diagram of a material shown below, open circles and filled circles denote holes and electrons respectively. The material is a\n\n![fig](/question-assets/comedk-pyq/img_8ae1ec730fc945480e09cb9c.png)",
       "questionType": "single_correct",
       "options": [
         "metal",
@@ -50610,10 +50610,10 @@
       "questionText": "Cyclohexanol undergoes a series of reactions as given. Identify compound (iv).\n\n$\\mathrm{C}_6 \\mathrm{H}_{11} \\mathrm{OH}+\\mathrm{CrO}_3 \\rightarrow(\\mathrm{i})+\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{MgI} \\rightarrow(\\mathrm{ii})+$ dil. $\\mathrm{HCl} \\rightarrow(\\mathrm{iii})+$ Conc. $\\mathrm{H}_3 \\mathrm{PO}_4 \\rightarrow(\\mathrm{iv})$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnb8weg/cf2d7812-b7e4-42f5-b280-b8fbcd407963/3a624880-6bce-11f0-b091-0f01291e069e/file-jaoe38c1mdnb8weh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnb99da/590cfe09-65f3-4820-b5b1-d7d058a028c6/4466ace0-6bce-11f0-b091-0f01291e069e/file-jaoe38c1mdnb99db.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnb9mvj/fd08c359-c819-49b3-909f-9b501b8f4bd7/4ed5b9f0-6bce-11f0-b091-0f01291e069e/file-jaoe38c1mdnb9mvk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnb9ze7/01f4a05f-7e34-4f2e-82ff-4ad5547ca729/58814ff0-6bce-11f0-b091-0f01291e069e/file-jaoe38c1mdnb9ze8.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_04face5f58df690683a211f4.png)",
+        "![fig](/question-assets/comedk-pyq/img_65b2b36627b29fc353b63a5e.png)",
+        "![fig](/question-assets/comedk-pyq/img_d788f8901cf93dbcaa4267c2.png)",
+        "![fig](/question-assets/comedk-pyq/img_06417a712a68ce54bbd3a56a.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
@@ -50659,7 +50659,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "What is the final product $[\\mathrm{Z}]$ formed when the given reactions take place?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmlqvut/17484c2a-c1a6-4ea8-a018-333f0235177c/812b4f50-6b6a-11f0-86a6-c3ecf4b06f9e/file-jaoe38c1mdmlqvuu.png?format=png)",
+      "questionText": "What is the final product $[\\mathrm{Z}]$ formed when the given reactions take place?\n\n![fig](/question-assets/comedk-pyq/img_35f21ac2706ddca7a7eb36f9.png)",
       "questionType": "single_correct",
       "options": [
         "4-Bromonitrobenzene.",
@@ -50685,7 +50685,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Identify $[\\mathrm{X}]$, the final product formed when 2 moles of Ethanal undergoes the following series of reactions with reagents [(i) to (iv)]\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdncqlnb/41952d12-707f-48a4-9003-fefb021f407f/0fc54270-6bd4-11f0-bcf1-1b9f303e9027/file-jaoe38c1mdncqlnc.png?format=png)",
+      "questionText": "Identify $[\\mathrm{X}]$, the final product formed when 2 moles of Ethanal undergoes the following series of reactions with reagents [(i) to (iv)]\n\n![fig](/question-assets/comedk-pyq/img_6b9e8aebbcd6a95db7e0ad98.png)",
       "questionType": "single_correct",
       "options": [
         "But-3-enoic acid",
@@ -50737,7 +50737,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Two statements, one Assertion (A) and the other Reason (R) are given. Choose the correct option.\n\nAssertion: Compound $[\\mathrm{X}]$ reacts with Hydrazine in presence of $\\mathrm{KOH} /$ Glycol to form the product $[\\mathrm{Y}]$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmm05zb/52e59ff2-e0a8-4a8b-8324-aed4cda0880b/8345d570-6b6b-11f0-86a6-c3ecf4b06f9e/file-jaoe38c1mdmm05zc.png?format=png)\n\nReason: Reduction reaction occurs and Carbonyl group is reduced to Methylene group.",
+      "questionText": "Two statements, one Assertion (A) and the other Reason (R) are given. Choose the correct option.\n\nAssertion: Compound $[\\mathrm{X}]$ reacts with Hydrazine in presence of $\\mathrm{KOH} /$ Glycol to form the product $[\\mathrm{Y}]$.\n\n![fig](/question-assets/comedk-pyq/img_5c1d10c941a7c4ef97088fb5.png)\n\nReason: Reduction reaction occurs and Carbonyl group is reduced to Methylene group.",
       "questionType": "single_correct",
       "options": [
         "Both A and R are correct but R is not the correct explanation of A .",
@@ -50922,10 +50922,10 @@
       "questionText": "An organic compound $[\\mathrm{X}]$ reacts with $\\mathrm{H}_2 / \\mathrm{Pd}-\\mathrm{BaSO}_4$ to give compound $[\\mathrm{Y}]$ which reduces Tollen's reagent and undergoes Cannizzaro's reaction. On rigorous oxidation of $[\\mathrm{Y}]$ in presence of $\\mathrm{KMnO}_4 / \\mathrm{H}^{+}$Phthalic acid is the product obtained. What is $[\\mathrm{X}]$ ?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmqxcl8/687ea394-a790-419c-8f85-9e70bbf4ec6d/c298cad0-6b7e-11f0-9388-2961b4cef856/file-jaoe38c1mdmqxcl9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmqxtc9/b8f67c63-97de-4f9a-8f3a-2cb562feac98/cf892b90-6b7e-11f0-9388-2961b4cef856/file-jaoe38c1mdmqxtca.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmqy6zm/14387925-b9cb-4362-ac56-1531bdfc00bc/da144c20-6b7e-11f0-9388-2961b4cef856/file-jaoe38c1mdmqy6zn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmqy6zm/14387925-b9cb-4362-ac56-1531bdfc00bc/da144c20-6b7e-11f0-9388-2961b4cef856/file-jaoe38c1mdmqy6zn.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_241bbf31fd91e43c7592ab94.png)",
+        "![fig](/question-assets/comedk-pyq/img_8ff84c13385ed0859556b522.png)",
+        "![fig](/question-assets/comedk-pyq/img_74fc9af952c67adf3f2fa0d2.png)",
+        "![fig](/question-assets/comedk-pyq/img_74fc9af952c67adf3f2fa0d2.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "",
@@ -50945,7 +50945,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Two statements, One Assertion [ A ] and the other Reason [ R ] are given. Identify the correct option\n\nAssertion $[A]$ : The decreasing order of the acidic character of the following is $B>D>A>C$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnfbe6f/45f70cd4-6204-4cde-ae0b-7ad6eb56784d/24407080-6bde-11f0-9950-5b528f8b2f39/file-jaoe38c1mdnfbe6g.png?format=png)\n\nReason $[\\mathbf{R}]$ : Fluorine has larger -I effect than Cl and Br .",
+      "questionText": "Two statements, One Assertion [ A ] and the other Reason [ R ] are given. Identify the correct option\n\nAssertion $[A]$ : The decreasing order of the acidic character of the following is $B>D>A>C$\n\n![fig](/question-assets/comedk-pyq/img_4899bb7ac53d654712a54c77.png)\n\nReason $[\\mathbf{R}]$ : Fluorine has larger -I effect than Cl and Br .",
       "questionType": "single_correct",
       "options": [
         "A is correct but R is wrong.",
@@ -51335,7 +51335,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdneo27g/6595f432-38ae-42f5-8a8b-462be5399249/9b64a6c0-6bdb-11f0-9950-5b528f8b2f39/file-jaoe38c1mdneo27h.png?format=png)\n\nWhat is the spin only magnetic moment of the metal ion in $\\mathbf{P}$ and the oxidation number of Sulphur in the oxidised product Z ?",
+      "questionText": "![fig](/question-assets/comedk-pyq/img_e4a65805dff506f5609890ec.png)\n\nWhat is the spin only magnetic moment of the metal ion in $\\mathbf{P}$ and the oxidation number of Sulphur in the oxidised product Z ?",
       "questionType": "single_correct",
       "options": [
         "$\\mu=0 \\quad$ Oxidation number $=+4$",
@@ -51465,7 +51465,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Arrange the following free radicals in the increasing order of their stability:\n\n  \n\n     | A\n     | B\n     | C\n     | D\n  \n\n  \n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmrh0ow/4d172914-fbe9-4b54-bc01-15972705c839/e5968c00-6b80-11f0-9388-2961b4cef856/file-jaoe38c1mdmrh0ox.png?format=png)\n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmrgpli/51226f75-c60a-4800-ac7e-71e98f228ca0/dd04a360-6b80-11f0-9388-2961b4cef856/file-jaoe38c1mdmrgplj.png?format=png)\n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmrgc9h/55f8e9ab-df83-4c33-aaa0-f9e641e838f6/d2b7c450-6b80-11f0-9388-2961b4cef856/file-jaoe38c1mdmrgc9i.png?format=png)\n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmrfver/5a8c7d9b-caa4-4a02-ad62-ea2f97397444/c5b2f130-6b80-11f0-9388-2961b4cef856/file-jaoe38c1mdmrfves.png?format=png)",
+      "questionText": "Arrange the following free radicals in the increasing order of their stability:\n\n  \n\n     | A\n     | B\n     | C\n     | D\n  \n\n  \n\n     | \n![fig](/question-assets/comedk-pyq/img_de545f4a13c8dc0e7d27136f.png)\n\n     | \n![fig](/question-assets/comedk-pyq/img_8852d3ff4222c1382eaa808c.png)\n\n     | \n![fig](/question-assets/comedk-pyq/img_93d835bec85ec4c03a1d1fd7.png)\n\n     | \n![fig](/question-assets/comedk-pyq/img_1e6eb9035b414161b5c65686.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{A}<\\mathrm{B}<\\mathrm{D}<\\mathrm{C}$",
@@ -51491,7 +51491,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Arrange the following in the decreasing order of their $\\mathrm{pK}_{\\mathrm{a}}$ values.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnaqnp2/7d595fa2-7835-4b5b-be49-b6afeea965b2/3f184160-6bcc-11f0-b091-0f01291e069e/file-jaoe38c1mdnaqnp3.png?format=png)",
+      "questionText": "Arrange the following in the decreasing order of their $\\mathrm{pK}_{\\mathrm{a}}$ values.\n\n![fig](/question-assets/comedk-pyq/img_ee8885683ae9e2de9f0b648a.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{A}>\\mathrm{C}>\\mathrm{D}>\\mathrm{B}$",
@@ -51569,7 +51569,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Identify the compound which gives an optically active haloalkane on reaction with $\\mathrm{H}_2$ / Ni on heating.\n\n  \n\n     | A\n     | B\n     | C\n     | D\n  \n\n  \n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdn9qiio/ef955fdc-fbe7-4c53-9731-96f9fd1e0bcd/51f75400-6bc8-11f0-b091-0f01291e069e/file-jaoe38c1mdn9qiip.png?format=png)\n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdn9qt40/ac5b59b9-ccd4-44d7-b44e-c7a239f33ec9/5a260e00-6bc8-11f0-b091-0f01291e069e/file-jaoe38c1mdn9qt41.png?format=png)\n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdn9r4wp/61111c57-bc51-4327-b949-08513d821224/6342f890-6bc8-11f0-b091-0f01291e069e/file-jaoe38c1mdn9r4wq.png?format=png)\n\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdn9t454/daef0338-8512-40e6-b1d0-e2149078fbe4/9a49bb80-6bc8-11f0-b091-0f01291e069e/file-jaoe38c1mdn9t455.png?format=png)",
+      "questionText": "Identify the compound which gives an optically active haloalkane on reaction with $\\mathrm{H}_2$ / Ni on heating.\n\n  \n\n     | A\n     | B\n     | C\n     | D\n  \n\n  \n\n     | \n![fig](/question-assets/comedk-pyq/img_2a9ee97db8e5e232d3a533a3.png)\n\n     | \n![fig](/question-assets/comedk-pyq/img_3516c030888b82f58a51fe50.png)\n\n     | \n![fig](/question-assets/comedk-pyq/img_f77a45ce3fc56555042a98e4.png)\n\n     | \n![fig](/question-assets/comedk-pyq/img_aa09ce2f34c0a5db73e356d9.png)",
       "questionType": "single_correct",
       "options": [
         "A",
@@ -51595,13 +51595,13 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Identify the final product $[Z]$ formed when Chlorobenzene undergoes the given series of reactions:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdlu4e5r/0479fcd7-aece-4534-a888-fba127204491/793613f0-6afe-11f0-9fec-63bc8cc629aa/file-jaoe38c1mdlu4e5s.png?format=png)",
+      "questionText": "Identify the final product $[Z]$ formed when Chlorobenzene undergoes the given series of reactions:\n\n![fig](/question-assets/comedk-pyq/img_3cd6611de50cc0b24b89ff5d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdlu4r7w/99ef42d4-883b-4e88-b8ee-006ef66ee9f0/834ca0c0-6afe-11f0-9fec-63bc8cc629aa/file-jaoe38c1mdlu4r7x.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdlu528y/f661d9d6-2f64-437f-a426-62ef779203d5/8bd1b820-6afe-11f0-9fec-63bc8cc629aa/file-jaoe38c1mdlu528z.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdlu5d70/6436fb18-4fbf-45a6-a2f3-79721291f5f1/944654c0-6afe-11f0-9fec-63bc8cc629aa/file-jaoe38c1mdlu5d71.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdlu5n3e/a4cb24fd-8631-4841-a9ac-35a71d007eb4/9bec08a0-6afe-11f0-9fec-63bc8cc629aa/file-jaoe38c1mdlu5n3f.png?format=png)"
+        "![fig](/question-assets/comedk-pyq/img_a59eb5ac47e79fe5f902bb27.png)",
+        "![fig](/question-assets/comedk-pyq/img_3d02ea1faca7c925a0a4cf70.png)",
+        "![fig](/question-assets/comedk-pyq/img_e2d04dd99c0f886cf26d5591.png)",
+        "![fig](/question-assets/comedk-pyq/img_cd30d189c9b8a81f1fa7d0ef.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "",
@@ -51673,7 +51673,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "An unsaturated hydrocarbon $[\\mathrm{A}]$ undergoes the following series of reactions. Identify $[\\mathrm{A}]$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdmtrb2y/4a86fc48-8e8d-4ade-9531-dc743dc2bdb2/d5f6fab0-6b89-11f0-a251-e925f8abfc45/file-jaoe38c1mdmtrb2z.png?format=png)",
+      "questionText": "An unsaturated hydrocarbon $[\\mathrm{A}]$ undergoes the following series of reactions. Identify $[\\mathrm{A}]$.\n\n![fig](/question-assets/comedk-pyq/img_e6dd69eae99d35b5153fc7cb.png)",
       "questionType": "single_correct",
       "options": [
         "Propyne",
@@ -51777,7 +51777,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "Match the structures in Column I with their correct IUPAC names given in Column II.\n\n  \n\n     | \n     | Column I\n     | \n     | Column II\n  \n\n  \n\n     | A.\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnbz9ph/95929928-9640-45ee-a148-6b1c4b757a50/17b35150-6bd1-11f0-9236-e31589e77ce4/file-jaoe38c1mdnbz9pi.png?format=png)\n\n     | P.\n     | 2,3-Dibromo-1-phenylpentane.\n\n  \n\n  \n\n     | B.\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnbzord/20e31d8f-6bad-4932-b004-0c320ba4f81f/23540090-6bd1-11f0-9236-e31589e77ce4/file-jaoe38c1mdnbzore.png?format=png)\n\n     | Q.\n     | 2,3- Dibromohexanedial.\n  \n\n  \n\n     | C.\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnc01k4/e4b7a4cf-5710-4339-bd26-fd9dd398abd6/2d36fa40-6bd1-11f0-9236-e31589e77ce4/file-jaoe38c1mdnc01k5.png?format=png)\n\n     | R.\n     | 2- ( 4- isobutylphenyl) propanoic acid\n  \n\n  \n\n     | D.\n     | \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdnc0g02/882f97c4-d48f-4712-a09e-33ba57d18d0d/385f1e20-6bd1-11f0-9236-e31589e77ce4/file-jaoe38c1mdnc0g03.png?format=png)\n\n     | S.\n     | 2- Hydroxy-1,2,3- propanetricarboxylic acid.",
+      "questionText": "Match the structures in Column I with their correct IUPAC names given in Column II.\n\n  \n\n     | \n     | Column I\n     | \n     | Column II\n  \n\n  \n\n     | A.\n     | \n![fig](/question-assets/comedk-pyq/img_76d6d2a9578fe8ba2f55311b.png)\n\n     | P.\n     | 2,3-Dibromo-1-phenylpentane.\n\n  \n\n  \n\n     | B.\n     | \n![fig](/question-assets/comedk-pyq/img_0e625e320aee9be96157854b.png)\n\n     | Q.\n     | 2,3- Dibromohexanedial.\n  \n\n  \n\n     | C.\n     | \n![fig](/question-assets/comedk-pyq/img_93d8f32b6edca4797eb551fc.png)\n\n     | R.\n     | 2- ( 4- isobutylphenyl) propanoic acid\n  \n\n  \n\n     | D.\n     | \n![fig](/question-assets/comedk-pyq/img_255efed02e8b11c4d25e719b.png)\n\n     | S.\n     | 2- Hydroxy-1,2,3- propanetricarboxylic acid.",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{A}=\\mathrm{Q} \\quad \\mathrm{B}=\\mathrm{P} \\quad \\mathrm{C}=\\mathrm{S} \\quad \\mathrm{D}=\\mathrm{R}$",
