@@ -37123,7 +37123,7 @@
         "$\\frac{m_1}{m_2} d$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given,\n\nTwo masses $m_1$ and $m_2$ moves toward CM by $d$ distance.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hg1r7q/9b140d6c-491e-4423-8d49-a5ff78ceba0c/01306a60-f1cb-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hg1r7r.png?format=png)\n\nWe know position of CM\n\n$$ X_{\\mathrm{CM}}=\\frac{m_1 x_1+m_2 x_2}{m_1+m_2} $$\n\nShift in position of centre of mass,\n\n$$ \\Delta x_{\\mathrm{CM}}=\\frac{m_1 \\Delta x_1+m_2 \\Delta x_2}{m_1+m_2} $$\n\nBut $\\Delta x_{C M}=0$ (Given)\n\n$$ \\begin{aligned} m_1 \\Delta x_1+m_2 \\Delta x_2 & =0 \\\\ \\left(\\frac{m_1}{m_2}\\right) \\Delta x_1 & =-\\Delta x_2 \\\\ \\Delta x_2 & =-\\frac{m_1}{m_2} d \\end{aligned} $$",
+      "explanation": "Given,\n\nTwo masses $m_1$ and $m_2$ moves toward CM by $d$ distance.\n\n![fig](/question-assets/tg-eapcet-pyq/img_006535081736bf74c3fea3a4.png)\n\nWe know position of CM\n\n$$ X_{\\mathrm{CM}}=\\frac{m_1 x_1+m_2 x_2}{m_1+m_2} $$\n\nShift in position of centre of mass,\n\n$$ \\Delta x_{\\mathrm{CM}}=\\frac{m_1 \\Delta x_1+m_2 \\Delta x_2}{m_1+m_2} $$\n\nBut $\\Delta x_{C M}=0$ (Given)\n\n$$ \\begin{aligned} m_1 \\Delta x_1+m_2 \\Delta x_2 & =0 \\\\ \\left(\\frac{m_1}{m_2}\\right) \\Delta x_1 & =-\\Delta x_2 \\\\ \\Delta x_2 & =-\\frac{m_1}{m_2} d \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37192,7 +37192,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "In the given part of a circuit, the potential at point $B$ is zero. Then, the potentials at $A$ and $C$ respectively, are\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hh8xom/54c7220b-5aae-4784-9a1f-d3b7560dfe37/b1fac260-f1cf-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hh8xon.png?format=png)",
+      "questionText": "In the given part of a circuit, the potential at point $B$ is zero. Then, the potentials at $A$ and $C$ respectively, are\n![fig](/question-assets/tg-eapcet-pyq/img_33afc61b9b16e5092653880e.png)",
       "questionType": "single_correct",
       "options": [
         "$-1.5 \\mathrm{~V},+2 \\mathrm{~V}$",
@@ -37201,7 +37201,7 @@
         "$+1.5 \\mathrm{~V},-0.5 \\mathrm{~V}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hhaz63/d658ab2a-30e2-4d94-81a9-994b5f5c7737/eabec5b0-f1cf-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hhaz64.png?format=png)\n\nThe direction of current is from $A$ to $B$ which means point $A$ is at higher potential.\n\nFor section $A B$,\n\n$$ \\begin{aligned} & V=I R=1 \\times 1.5 \\\\ & V=+1.5 \\mathrm{~V} \\text { at } A \\end{aligned} $$\n\nNow for section $B C$\n\n$$ \\begin{gathered} V=I R \\quad \\text { (at } C \\text { let potential beX) } \\\\ (2 V+X)=I R \\Rightarrow I=\\frac{2 V+X}{2.5 \\Omega} \\end{gathered} $$\n\nWe know from diagram $I=1 A$\n\nFor $I$ to be 1 the $V / R$ ratio should be $L$.\n\n$$ \\begin{array}{ll} \\because & 2.5=2+X \\Rightarrow X=2-2.5 \\\\ \\Rightarrow & X=-0.5 \\mathrm{~V} \\end{array} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_a7e1d03450ebf5d6e30bafc0.png)\n\nThe direction of current is from $A$ to $B$ which means point $A$ is at higher potential.\n\nFor section $A B$,\n\n$$ \\begin{aligned} & V=I R=1 \\times 1.5 \\\\ & V=+1.5 \\mathrm{~V} \\text { at } A \\end{aligned} $$\n\nNow for section $B C$\n\n$$ \\begin{gathered} V=I R \\quad \\text { (at } C \\text { let potential beX) } \\\\ (2 V+X)=I R \\Rightarrow I=\\frac{2 V+X}{2.5 \\Omega} \\end{gathered} $$\n\nWe know from diagram $I=1 A$\n\nFor $I$ to be 1 the $V / R$ ratio should be $L$.\n\n$$ \\begin{array}{ll} \\because & 2.5=2+X \\Rightarrow X=2-2.5 \\\\ \\Rightarrow & X=-0.5 \\mathrm{~V} \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37218,7 +37218,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "When a potentiometer is connected between the points $A$ and $B$ as shown in the circuit, balance point is obtained at 64 cm . When it is connected between $A$ and $C$, the balance point is 8 cm . If the potentiometer is connected between $B$ and $C$ the balance point will be\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hhdpqy/61f281bf-cff9-4b44-951a-768e349da051/36e53fa0-f1d0-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hhdpqz.png?format=png)",
+      "questionText": "When a potentiometer is connected between the points $A$ and $B$ as shown in the circuit, balance point is obtained at 64 cm . When it is connected between $A$ and $C$, the balance point is 8 cm . If the potentiometer is connected between $B$ and $C$ the balance point will be\n![fig](/question-assets/tg-eapcet-pyq/img_d2c4c835798a9d88bd56f561.png)",
       "questionType": "single_correct",
       "options": [
         "8 cm",
@@ -37383,7 +37383,7 @@
         "$12: 30$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\n' 'The charges corresponding to number's of a clock $-q,-2 q \\ldots 12 q$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hgyu9j/3a69f9ed-d860-4765-a4ed-83b6d0b8f337/993f3c70-f1ce-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hgyu9k.png?format=png)\n\nElectric field is given by\n\n$$ E=k q / r^2 \\Rightarrow E \\propto q $$\n\nLet's take a pair of charges ( $-9 q$ and $-3 q$ )\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hh1zui/6a87abca-cad6-4528-be2e-4e84603be914/f0fca1a0-f1ce-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hh1zuj.png?format=png)\n\nThe value of $E$ due to $-9 q>-3 q$\n\nand net magnitude $=-6 q=E_0$\n\nSame goes for all pairs with magnitude of $(-6 q)$.\n\nThe angle between each field,\n\n$$ \\theta=\\frac{360^{\\circ}}{12}=30^{\\circ} $$\n\nFrom the property of vector addition, if two equal vector is separated by $120^{\\circ}$, then resultant vector is same as initial vector.\n\nFor making $120^{\\circ}$, take vector 1 to vector 5 Resultant of vector 1 and $5=E_0=$ Vector 3 direction.\n\nResultant of vector 2 and $6=E_0=$ Vector 4 direction\n\nNow, vector (1 and 5) and (2 and 6) are eliminated\n\nNow, vector $3=E_0+E_0=2 E_0$\n\nVector $4=E_0+E_0=2 E_0$\n\nVector 3 denotes 10 AM\n\nVector 4 denotes 9 AM\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hh4hnc/e2637ef9-900b-41e2-845f-90d7febca779/365b1d80-f1cf-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hh4hnd.png?format=png)\n\nSo, the resultant vector of 9 AM and 10 AM is in midway direction.\n\ni.e., $9: 30$.",
+      "explanation": "Given,\n\n' 'The charges corresponding to number's of a clock $-q,-2 q \\ldots 12 q$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_2bc1a845ab2e1dc77bdf498f.png)\n\nElectric field is given by\n\n$$ E=k q / r^2 \\Rightarrow E \\propto q $$\n\nLet's take a pair of charges ( $-9 q$ and $-3 q$ )\n\n![fig](/question-assets/tg-eapcet-pyq/img_9a72f10f8c09f2fcde2ff1e0.png)\n\nThe value of $E$ due to $-9 q>-3 q$\n\nand net magnitude $=-6 q=E_0$\n\nSame goes for all pairs with magnitude of $(-6 q)$.\n\nThe angle between each field,\n\n$$ \\theta=\\frac{360^{\\circ}}{12}=30^{\\circ} $$\n\nFrom the property of vector addition, if two equal vector is separated by $120^{\\circ}$, then resultant vector is same as initial vector.\n\nFor making $120^{\\circ}$, take vector 1 to vector 5 Resultant of vector 1 and $5=E_0=$ Vector 3 direction.\n\nResultant of vector 2 and $6=E_0=$ Vector 4 direction\n\nNow, vector (1 and 5) and (2 and 6) are eliminated\n\nNow, vector $3=E_0+E_0=2 E_0$\n\nVector $4=E_0+E_0=2 E_0$\n\nVector 3 denotes 10 AM\n\nVector 4 denotes 9 AM\n\n![fig](/question-assets/tg-eapcet-pyq/img_59590af31e37d7d0545fd4d1.png)\n\nSo, the resultant vector of 9 AM and 10 AM is in midway direction.\n\ni.e., $9: 30$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37487,7 +37487,7 @@
         "$\\frac{R}{\\sqrt{2}}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given,\n\nMass of ring $=m$\n\nRadius $=R$\n\nWe have to calculate the distance from its geometrical axisGravitational field is given by at point $P$\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hge3nm/b89c7962-f7d0-4e17-9ad4-484d619c42c6/58826e20-f1cc-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hge3ny.png?format=png)\n.$$ E_P=\\frac{G M x}{\\left(R^2+x^2\\right)^{3 / 2}} $$\n\nTo get the maximum value of $E_P$\n\n$$ \\begin{aligned} & \\frac{d E_p}{d x}=0 \\\\ & \\Rightarrow \\quad \\frac{G M}{\\left(R^2+x^2\\right)^{3 / 2}}-G M x \\\\ & \\times \\frac{3}{2\\left(R^2+x^2\\right)^{1 / 2}} \\times 2 x=0 \\end{aligned} $$\n\nSolving above expression,\n\n$$ \\begin{aligned} 3 x^2 & =R^2+x^2 \\\\ 2 x^2 & =R^2 \\\\ \\Rightarrow \\quad x & =\\frac{R}{\\sqrt{2}} \\end{aligned} $$",
+      "explanation": "Given,\n\nMass of ring $=m$\n\nRadius $=R$\n\nWe have to calculate the distance from its geometrical axisGravitational field is given by at point $P$\n![fig](/question-assets/tg-eapcet-pyq/img_1db448754df77a8652573c30.png)\n.$$ E_P=\\frac{G M x}{\\left(R^2+x^2\\right)^{3 / 2}} $$\n\nTo get the maximum value of $E_P$\n\n$$ \\begin{aligned} & \\frac{d E_p}{d x}=0 \\\\ & \\Rightarrow \\quad \\frac{G M}{\\left(R^2+x^2\\right)^{3 / 2}}-G M x \\\\ & \\times \\frac{3}{2\\left(R^2+x^2\\right)^{1 / 2}} \\times 2 x=0 \\end{aligned} $$\n\nSolving above expression,\n\n$$ \\begin{aligned} 3 x^2 & =R^2+x^2 \\\\ 2 x^2 & =R^2 \\\\ \\Rightarrow \\quad x & =\\frac{R}{\\sqrt{2}} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37643,7 +37643,7 @@
         "498 m"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\n$$ \\begin{aligned} \\text { Initial speed of plane } & =60 \\mathrm{~km} / \\mathrm{h} \\\\ & =\\frac{50}{3} \\mathrm{~m} / \\mathrm{s} \\end{aligned} $$\n\nVertical height $\\mp 490 \\mathrm{~m}$Horizontal distance\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hfvkgr/f9485da4-06ec-43d6-8765-3f82bb0f4327/551ee2b0-f1ca-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hfvkgs.png?format=png)\n\n…(i)\n\n$$ \\begin{array}{ll} s=u \\times t & \\left(s=u t+\\frac{1}{2} a t^2\\right) \\\\ (a=0) & (s) \\end{array} $$\n\nFor vertical component of motion,\n\n$$ u=0 $$\n\nusing equation of motion,\n\n$$ \\begin{aligned} & s=u t+\\frac{1}{2} a t^2(a=g) \\\\ & t=\\sqrt{\\frac{2 s}{g}} \\Rightarrow t=\\sqrt{\\frac{2 \\times 490}{9.8}} \\\\ & t=10 \\mathrm{~s} \\end{aligned} $$\n\nPut this in Eq. (i)\n\n$$ \\begin{aligned} & s=\\frac{50}{3} \\times 10 \\\\ & s=\\frac{500}{3} \\mathrm{~m} \\end{aligned} $$",
+      "explanation": "Given,\n\n$$ \\begin{aligned} \\text { Initial speed of plane } & =60 \\mathrm{~km} / \\mathrm{h} \\\\ & =\\frac{50}{3} \\mathrm{~m} / \\mathrm{s} \\end{aligned} $$\n\nVertical height $\\mp 490 \\mathrm{~m}$Horizontal distance\n\n![fig](/question-assets/tg-eapcet-pyq/img_95b37ce5dbe8613167acb1e5.png)\n\n…(i)\n\n$$ \\begin{array}{ll} s=u \\times t & \\left(s=u t+\\frac{1}{2} a t^2\\right) \\\\ (a=0) & (s) \\end{array} $$\n\nFor vertical component of motion,\n\n$$ u=0 $$\n\nusing equation of motion,\n\n$$ \\begin{aligned} & s=u t+\\frac{1}{2} a t^2(a=g) \\\\ & t=\\sqrt{\\frac{2 s}{g}} \\Rightarrow t=\\sqrt{\\frac{2 \\times 490}{9.8}} \\\\ & t=10 \\mathrm{~s} \\end{aligned} $$\n\nPut this in Eq. (i)\n\n$$ \\begin{aligned} & s=\\frac{50}{3} \\times 10 \\\\ & s=\\frac{500}{3} \\mathrm{~m} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37686,7 +37686,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "A contjucting wire $P Q$ carries a current 10 A as shown in the figure. ft is placed in a uniform magnetic field 5 T which is acting normally outside from the paper. Then, the net force experienced by it is\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hhldzf/3e7f01fa-3f95-4394-ae5b-74223c89ef38/0c47ddb0-f1d1-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hhldzg.png?format=png)",
+      "questionText": "A contjucting wire $P Q$ carries a current 10 A as shown in the figure. ft is placed in a uniform magnetic field 5 T which is acting normally outside from the paper. Then, the net force experienced by it is\n![fig](/question-assets/tg-eapcet-pyq/img_6c5635d68010acb9d81d715b.png)",
       "questionType": "single_correct",
       "options": [
         "0",
@@ -37695,7 +37695,7 @@
         "20 N"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nWire $P Q$ carries current $=10 \\mathrm{~A}$\n\nMagnetic field (uniform) $=5 \\mathrm{~T}$\n\nWhich is normal to plane of paper.\n\nLet $P Q$ be a straight wire, then\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hhn6ka/157a9d72-0ed3-46f0-b3c5-d3e8881c5487/3e2ab5a0-f1d1-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hhn6kb.png?format=png)\n\n$$ \\left[\\triangle P B O, P O^2=P B^2+B V^2\\right] $$\n\n$$ \\text { Length of } \\begin{aligned} P Q & =P O+O Q \\\\ & =5+5=10 \\mathrm{~cm} \\end{aligned} $$\n\nForce experienced by wire in uniform magnetic field is given by\n\n$$ F=B I L \\sin \\theta $$\n\nHere, $\\theta=90^{\\circ}$\n\n[Plane and outward (normal) to plane]\n\n$$ \\begin{aligned} F & =5 \\times 10 \\times \\sin 90^{\\circ} \\times(0.1 \\mathrm{~m}) \\\\ \\Rightarrow \\quad F & =5 \\mathrm{~N} \\end{aligned} $$",
+      "explanation": "Given,\n\nWire $P Q$ carries current $=10 \\mathrm{~A}$\n\nMagnetic field (uniform) $=5 \\mathrm{~T}$\n\nWhich is normal to plane of paper.\n\nLet $P Q$ be a straight wire, then\n\n![fig](/question-assets/tg-eapcet-pyq/img_a67d214410150e224484bbef.png)\n\n$$ \\left[\\triangle P B O, P O^2=P B^2+B V^2\\right] $$\n\n$$ \\text { Length of } \\begin{aligned} P Q & =P O+O Q \\\\ & =5+5=10 \\mathrm{~cm} \\end{aligned} $$\n\nForce experienced by wire in uniform magnetic field is given by\n\n$$ F=B I L \\sin \\theta $$\n\nHere, $\\theta=90^{\\circ}$\n\n[Plane and outward (normal) to plane]\n\n$$ \\begin{aligned} F & =5 \\times 10 \\times \\sin 90^{\\circ} \\times(0.1 \\mathrm{~m}) \\\\ \\Rightarrow \\quad F & =5 \\mathrm{~N} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37747,7 +37747,7 @@
         "9 cm below water level"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nImage distance, $v=-32 \\mathrm{~cm}$\n\nObject (sun) distance, $u=\\infty$\n\nTank is filled upto $=20 \\mathrm{~cm}$\n\nRefractive index of water $=\\frac{4}{3}$\n\nUsing mirror formula,\n\n$$ \\begin{aligned} & \\frac{1}{f}=\\frac{1}{v}+\\frac{1}{u} \\Rightarrow \\frac{1}{f}=\\frac{-1}{32}+\\frac{1}{\\infty} \\\\ & f=-32 \\mathrm{~cm} \\end{aligned} $$\n\nWhen water is filled upto a height ( $h=20 \\mathrm{~cm}$ ), the image formed by mirror will acts as virtual object for water surface.\n\nThe image formed by virtual object.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hguk5t/76fcb2cb-0042-4f20-9ca3-4c2b976dca0a/2234b010-f1ce-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hguk5u.png?format=png)\n\n$$ \\begin{aligned} \\frac{\\mu_{\\text {water }}}{\\mu_{\\text {air }}} & =\\frac{\\text { Actual height }}{\\text { Apparent height }} \\\\ \\frac{4}{3} & =\\frac{X O}{X I} \\Rightarrow X O=12 \\mathrm{~cm} \\\\ \\frac{4}{3} & =\\frac{12}{X I}=9 \\mathrm{~cm} \\end{aligned} $$\n\nSunlight will focus at 9 cm above water level.",
+      "explanation": "Given,\n\nImage distance, $v=-32 \\mathrm{~cm}$\n\nObject (sun) distance, $u=\\infty$\n\nTank is filled upto $=20 \\mathrm{~cm}$\n\nRefractive index of water $=\\frac{4}{3}$\n\nUsing mirror formula,\n\n$$ \\begin{aligned} & \\frac{1}{f}=\\frac{1}{v}+\\frac{1}{u} \\Rightarrow \\frac{1}{f}=\\frac{-1}{32}+\\frac{1}{\\infty} \\\\ & f=-32 \\mathrm{~cm} \\end{aligned} $$\n\nWhen water is filled upto a height ( $h=20 \\mathrm{~cm}$ ), the image formed by mirror will acts as virtual object for water surface.\n\nThe image formed by virtual object.\n\n![fig](/question-assets/tg-eapcet-pyq/img_8af3456a7f1c16bdb4d8cb0d.png)\n\n$$ \\begin{aligned} \\frac{\\mu_{\\text {water }}}{\\mu_{\\text {air }}} & =\\frac{\\text { Actual height }}{\\text { Apparent height }} \\\\ \\frac{4}{3} & =\\frac{X O}{X I} \\Rightarrow X O=12 \\mathrm{~cm} \\\\ \\frac{4}{3} & =\\frac{12}{X I}=9 \\mathrm{~cm} \\end{aligned} $$\n\nSunlight will focus at 9 cm above water level.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37825,7 +37825,7 @@
         "NOT"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Output of NAND gate = Input of NOT gate\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hhrmqw/03736e5b-7ca4-497d-8b84-2268f947ad4b/b9e7a680-f1d1-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hhrmqx.png?format=png)\n\nSo, the output will be an AND gate.",
+      "explanation": "Output of NAND gate = Input of NOT gate\n![fig](/question-assets/tg-eapcet-pyq/img_aada523b4eb6625b2015448f.png)\n\nSo, the output will be an AND gate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37851,7 +37851,7 @@
         "$\\frac{6}{\\sqrt{2}} \\mathrm{~cm}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nParticle is executing SHM at $x_1=40 \\mathrm{ml}$ from mean position.\n\n$$ \\mathrm{KE}=\\frac{1}{3} \\mathrm{KE}_{\\max } $$\n\nmax potential energy of SHM$\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hg4x9j/57b5ac4d-7f9b-4d8c-a6e8-9426a6de33e0/594a4770-f1cb-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hg4x9k.png?format=png)\n\\begin{aligned} & \\mathrm{KE}_{\\max }=\\mathrm{TE}=\\frac{1}{2} K A^2 \\\\ & \\mathrm{KE}=\\frac{1}{3}\\left(\\mathrm{KE}_{\\max }\\right)=\\frac{1}{3} \\times \\frac{1}{2} K A^2 \\\\ &=\\frac{1}{3} \\times \\frac{1}{2} K A^2 \\\\ & \\frac{1}{2} K\\left(A^2-x^2\\right)=\\frac{1}{6} K A^2 \\\\ & A^2-x^2=\\frac{1}{3} A^2 \\\\ &  { At } x=4 \\mathrm{~cm} \\\\ & A^2-16=\\frac{1}{3} A^2 \\\\ & \\therefore A=2 \\sqrt{6} \\mathrm{~cm}\\end{aligned}",
+      "explanation": "Given,\n\nParticle is executing SHM at $x_1=40 \\mathrm{ml}$ from mean position.\n\n$$ \\mathrm{KE}=\\frac{1}{3} \\mathrm{KE}_{\\max } $$\n\nmax potential energy of SHM$\n![fig](/question-assets/tg-eapcet-pyq/img_4587b1b17760285e62e32ebb.png)\n\\begin{aligned} & \\mathrm{KE}_{\\max }=\\mathrm{TE}=\\frac{1}{2} K A^2 \\\\ & \\mathrm{KE}=\\frac{1}{3}\\left(\\mathrm{KE}_{\\max }\\right)=\\frac{1}{3} \\times \\frac{1}{2} K A^2 \\\\ &=\\frac{1}{3} \\times \\frac{1}{2} K A^2 \\\\ & \\frac{1}{2} K\\left(A^2-x^2\\right)=\\frac{1}{6} K A^2 \\\\ & A^2-x^2=\\frac{1}{3} A^2 \\\\ &  { At } x=4 \\mathrm{~cm} \\\\ & A^2-16=\\frac{1}{3} A^2 \\\\ & \\therefore A=2 \\sqrt{6} \\mathrm{~cm}\\end{aligned}",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37920,7 +37920,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "A heavy uniform rope is suspended vertically from a ceiling and is in equilibrium. A pulse is generated at the bottom end of the rope as shown. As the pulse travels up the rope, its acceleration at any instant is\n( $g$ is acceleration due to gravity\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hghjo9/84597628-cc63-43e6-9235-4dfba9bada7b/b84f6c90-f1cc-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hghjoa.png?format=png)",
+      "questionText": "A heavy uniform rope is suspended vertically from a ceiling and is in equilibrium. A pulse is generated at the bottom end of the rope as shown. As the pulse travels up the rope, its acceleration at any instant is\n( $g$ is acceleration due to gravity\n![fig](/question-assets/tg-eapcet-pyq/img_3eb4b41e85f0f3c1fcd79d65.png)",
       "questionType": "single_correct",
       "options": [
         "constant and equal to $\\frac{g}{2}$",
@@ -37929,7 +37929,7 @@
         "variable but equal to $g$ when the pulse is exactly at the middle of the string"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Speed of wave on the string is given by\n\n$$ V=\\sqrt{\\frac{T}{\\mu}} $$\n\nwhere $T$ is tension, $\\mu$ is linear mass density.\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hgmn6u/cd1a629e-aae1-41f5-851d-482aaa2f7e93/46127860-f1cd-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hgmn6v.png?format=png)\nMass of the rope $=m$\n\n$$ \\mu=\\frac{m}{L} $$\n\n, iii)\n\nPut the value of $T$ and $\\mu$ in Eq. (i),\n\n$$ v=\\sqrt{\\frac{m g}{\\frac{m}{L}}}=\\sqrt{g L} $$\n\nNow, using equation of motion,\n\n$$ v^2=u^2+2 a s $$\n\n( $v=0$, rope is connected to ceiling)\n\n$$ \\begin{aligned} & a=\\frac{U^2}{2 S} \\Rightarrow \\frac{g L}{2 L} \\\\ & \\quad \\quad \\quad \\text { (because } S=L \\text { ) } \\\\ & a=\\frac{g}{2} \\end{aligned} $$\n\nHence, the value of acceleration is constant.",
+      "explanation": "Speed of wave on the string is given by\n\n$$ V=\\sqrt{\\frac{T}{\\mu}} $$\n\nwhere $T$ is tension, $\\mu$ is linear mass density.\n![fig](/question-assets/tg-eapcet-pyq/img_7b55e12ef9037a041a5995d4.png)\nMass of the rope $=m$\n\n$$ \\mu=\\frac{m}{L} $$\n\n, iii)\n\nPut the value of $T$ and $\\mu$ in Eq. (i),\n\n$$ v=\\sqrt{\\frac{m g}{\\frac{m}{L}}}=\\sqrt{g L} $$\n\nNow, using equation of motion,\n\n$$ v^2=u^2+2 a s $$\n\n( $v=0$, rope is connected to ceiling)\n\n$$ \\begin{aligned} & a=\\frac{U^2}{2 S} \\Rightarrow \\frac{g L}{2 L} \\\\ & \\quad \\quad \\quad \\text { (because } S=L \\text { ) } \\\\ & a=\\frac{g}{2} \\end{aligned} $$\n\nHence, the value of acceleration is constant.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38206,7 +38206,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Table\nMatch the following.\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m70kryqo/7cc91c37-6e44-4c8d-b195-0c2e64cf9a59/2b846a00-e884-11ef-9ef3-219db9e82920/file-jaoe38c1m70kryqp.png?format=png)\n\nThe correct answer is",
+      "questionText": "Table\nMatch the following.\n![fig](/question-assets/tg-eapcet-pyq/img_6d91a0da890b3ce9f2a9b55d.png)\n\nThe correct answer is",
       "questionType": "single_correct",
       "options": [
         "A-IlI, B-I, C-Il, D-IV",
@@ -38215,7 +38215,7 @@
         "A-IIl, B-IV, C-Il, D-I"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m70lmhr0/ee9859d7-6d02-4ac3-9667-53ce27c92e3b/7c79c9c0-e887-11ef-ab7d-d5a7faed8113/file-jaoe38c1m70lmhr1.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_d4fa7853e3e3972fd1e02fb9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38469,10 +38469,10 @@
       "questionText": "In which of the following hyperconjugation is not possible?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjkbje/607777a0-e845-4020-bb91-cc0060ce0a6e/c0d74ca0-f1d8-11ef-aab0-892656acd133/file-jaoe38c1m7hjkbjf.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjlmlu/33079fef-0591-4e0e-8ca8-410aa5672ba5/e5335030-f1d8-11ef-aab0-892656acd133/file-jaoe38c1m7hjlmlv.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjn9vh/fd2c33a6-4d0f-49f0-8335-dad5ea922694/12fb96d0-f1d9-11ef-aab0-892656acd133/file-jaoe38c1m7hjn9vi.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjp9ky/bd319b31-12d3-4ab3-92ae-0126b2a2f900/4a600a20-f1d9-11ef-aab0-892656acd133/file-jaoe38c1m7hjp9kz.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_927ad2612492646f703e9ffb.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_894dac512e880455cd8cf379.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_3415c89cdc3d720a8dfceabe.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a944265ffac64720e3175bc9.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Hyperconjugation is not possible in compounds in which $\\alpha$-hydrogen is not present.\n\nThus\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjqr3h/93ee9963-7148-4dd1-b427-649f0995c202/73b6c5d0-f1d9-11ef-aab0-892656acd133/file-jaoe38c1m7hjqr3i.png?format=png)\ncompound does notshow hyperconjugation.",
@@ -38570,7 +38570,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Match the following.\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m70mfhju/660d1eb7-3ea9-4ea2-b115-da919d57d3c8/a2c97fa0-e88a-11ef-8e20-719b16a10be7/file-jaoe38c1m70mfhjv.png?format=png)\n\nThe correct answer is",
+      "questionText": "Match the following.\n![fig](/question-assets/tg-eapcet-pyq/img_cdd978bbef27e3d5ac6775ca.png)\n\nThe correct answer is",
       "questionType": "single_correct",
       "options": [
         "A-III, B-IV, C-I, D-II",
@@ -38579,7 +38579,7 @@
         "A-II, B-IV, C-I, D-III"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The correct match is $\\mathrm{A}-\\mathrm{III}, \\mathrm{B} \\cdot \\mathrm{IV}$, C-I, D-II..\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m70msj04/4aa2fb96-7616-42e5-b198-a7adfb2763cb/0d6d7f40-e88c-11ef-8e20-719b16a10be7/file-jaoe38c1m70msj05.png?format=png)",
+      "explanation": "The correct match is $\\mathrm{A}-\\mathrm{III}, \\mathrm{B} \\cdot \\mathrm{IV}$, C-I, D-II..\n\n![fig](/question-assets/tg-eapcet-pyq/img_defa8dfa2f03db82a3fabec8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38648,7 +38648,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "The correct IUPAC name of the compound given under is\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjeb10/86bf0c56-644e-4c56-af27-da5922c604c5/19977140-f1d8-11ef-aab0-892656acd133/file-jaoe38c1m7hjeb11.png?format=png)",
+      "questionText": "The correct IUPAC name of the compound given under is\n![fig](/question-assets/tg-eapcet-pyq/img_177bc6a22957ba6c86452370.png)",
       "questionType": "single_correct",
       "options": [
         "4-ethyl-2-bromo-4-nitrobenzene",
@@ -38657,7 +38657,7 @@
         "1-ethyl-2-bromo-4-nitrobenzene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjgd6h/dce62cc5-0520-42ac-ac44-1967329ce708/52df4a90-f1d8-11ef-aab0-892656acd133/file-jaoe38c1m7hjgd6i.png?format=png)\nThe IUPAC name of the above compound is 2-bromo-1-ethyl-4-nitrobenzene.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_7e16364f0685d00819f79893.png)\nThe IUPAC name of the above compound is 2-bromo-1-ethyl-4-nitrobenzene.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39229,7 +39229,7 @@
         "$x^2+y^2-2 x-2 y+1=0$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hfdty4/ee0a1b24-8db1-4bc2-add0-df499b37be2c/67e181c0-f1c8-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hfdty5.png?format=png)\n\nTo find image of circle in the line find the image of its centre and radius will be equal to radius of given circle.\n\n$$ \\begin{aligned} \\frac{x-x_1}{a} & =\\frac{y-y_1}{b} \\\\ & =-\\frac{2\\left(a x_1+b y_1\\right)+c}{a^2+b^2} \\\\ \\frac{x}{1} & =\\frac{y}{1}=-2 \\frac{(-1)}{1+1} \\\\ x & =1, y=1 \\end{aligned} $$\n\nCentre of image circle is $(1,1)$ and radius $=1$\n\n$$ \\begin{aligned} (x-1)^2+(y-1)^2 & =1^2 \\\\ \\Rightarrow x^2+y^2-2 x-2 y+1 & =0 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_03865bc248908d4679295869.png)\n\nTo find image of circle in the line find the image of its centre and radius will be equal to radius of given circle.\n\n$$ \\begin{aligned} \\frac{x-x_1}{a} & =\\frac{y-y_1}{b} \\\\ & =-\\frac{2\\left(a x_1+b y_1\\right)+c}{a^2+b^2} \\\\ \\frac{x}{1} & =\\frac{y}{1}=-2 \\frac{(-1)}{1+1} \\\\ x & =1, y=1 \\end{aligned} $$\n\nCentre of image circle is $(1,1)$ and radius $=1$\n\n$$ \\begin{aligned} (x-1)^2+(y-1)^2 & =1^2 \\\\ \\Rightarrow x^2+y^2-2 x-2 y+1 & =0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39255,7 +39255,7 @@
         "$(y+1)^2=4 x$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hdpocn/0a80adce-cdae-46f9-9eb5-e80dfe2f394b/df025970-f1c1-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hdpoco.png?format=png)\n\n$\\begin{aligned} \\therefore \\quad \\frac{k+1}{2} & =\\frac{1}{2} \\sqrt{(h-1)^2+(k-1)^2} \\\\ (k+1)^2 & =(h-1)^2+(k-1)^2 \\\\ k^2+2 k+1 & =(h-1)^2+k^2-2 k+1 \\\\ (h-1)^2 & =4 k \\\\ \\therefore \\quad(x-1)^2 & =4 y\\end{aligned}$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_091c85a90673f0c5ee60f3d7.png)\n\n$\\begin{aligned} \\therefore \\quad \\frac{k+1}{2} & =\\frac{1}{2} \\sqrt{(h-1)^2+(k-1)^2} \\\\ (k+1)^2 & =(h-1)^2+(k-1)^2 \\\\ k^2+2 k+1 & =(h-1)^2+k^2-2 k+1 \\\\ (h-1)^2 & =4 k \\\\ \\therefore \\quad(x-1)^2 & =4 y\\end{aligned}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39281,7 +39281,7 @@
         "5"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, equation of circle\n\n$$ \\begin{aligned} & x^2+y^2-4 x+6 y-12=0 \\\\ & C \\equiv(2,-3) \\\\ & \\quad l\\left(C C^{\\prime}\\right)=\\sqrt{(-3-2)^2+(2-(-3))^2} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6xo2yhh/a3b4834a-492b-4d6f-8ac3-97a489de70ba/bea90b60-e6ea-11ef-9fd6-6b18872af27b/file-jaoe38c1m6xo2yhi.png?format=png)\n\n$\\begin{aligned} & =\\sqrt{25+25}=5 \\sqrt{2} \\\\ R^2 & =(5 \\sqrt{2})^2+5^2=50+25=75=25 \\times 3 \\\\ R & =5 \\sqrt{3}\\end{aligned}$",
+      "explanation": "Given, equation of circle\n\n$$ \\begin{aligned} & x^2+y^2-4 x+6 y-12=0 \\\\ & C \\equiv(2,-3) \\\\ & \\quad l\\left(C C^{\\prime}\\right)=\\sqrt{(-3-2)^2+(2-(-3))^2} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_944edbbca1324405aa1658e9.png)\n\n$\\begin{aligned} & =\\sqrt{25+25}=5 \\sqrt{2} \\\\ R^2 & =(5 \\sqrt{2})^2+5^2=50+25=75=25 \\times 3 \\\\ R & =5 \\sqrt{3}\\end{aligned}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39307,7 +39307,7 @@
         "1"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hfqs2u/ef757b4d-0172-402b-8336-14f8bd2a4815/cff4c460-f1c9-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hfqs2v.png?format=png)\n$L: 5 x-2 y+6=0$\n\nLength of tangent from an external point is $\\sqrt{S_1}$\n\n$$ \\begin{aligned} \\Rightarrow \\quad P Q & =\\sqrt{0+9+0+18-2} \\\\ & =\\sqrt{25}=5 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_6543349502c4c8aa0a8beafa.png)\n$L: 5 x-2 y+6=0$\n\nLength of tangent from an external point is $\\sqrt{S_1}$\n\n$$ \\begin{aligned} \\Rightarrow \\quad P Q & =\\sqrt{0+9+0+18-2} \\\\ & =\\sqrt{25}=5 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39359,7 +39359,7 @@
         "$(-\\sqrt{10},-3)$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hesf2j/7768273b-635a-4291-8580-25242b5a3ba8/146581b0-f1c6-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hesf2k.png?format=png)\n\n$\\because \\alpha<0 \\Rightarrow$ centre of circle lies on 2nd quadrant\n\ncircle is touching $Y$-axis\n\n$$ \\begin{array}{ll} \\Rightarrow & r=|\\alpha|=-\\alpha \\\\ \\text { and } & \\beta=3 \\end{array} $$\n\nAlso, $A B=2$\n\n$$ \\begin{aligned} & \\text { In } \\triangle P Q A \\text {, } \\\\ & P Q=3, P A=r, A Q=1 \\\\ & P Q^2+A Q^2=P A^2 \\\\ & 9+1=r^2 \\Rightarrow r=\\sqrt{10} \\end{aligned} $$\n\n(given)\n\nFrom Eq. (i), we get $\\alpha=-\\sqrt{10}$\n\n$$ \\text { Centre } \\equiv(-\\sqrt{10}, 3) $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_2a79fda729dd7248060c51c7.png)\n\n$\\because \\alpha<0 \\Rightarrow$ centre of circle lies on 2nd quadrant\n\ncircle is touching $Y$-axis\n\n$$ \\begin{array}{ll} \\Rightarrow & r=|\\alpha|=-\\alpha \\\\ \\text { and } & \\beta=3 \\end{array} $$\n\nAlso, $A B=2$\n\n$$ \\begin{aligned} & \\text { In } \\triangle P Q A \\text {, } \\\\ & P Q=3, P A=r, A Q=1 \\\\ & P Q^2+A Q^2=P A^2 \\\\ & 9+1=r^2 \\Rightarrow r=\\sqrt{10} \\end{aligned} $$\n\n(given)\n\nFrom Eq. (i), we get $\\alpha=-\\sqrt{10}$\n\n$$ \\text { Centre } \\equiv(-\\sqrt{10}, 3) $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39385,7 +39385,7 @@
         "$\\sqrt{3} x= \\pm 2(y-4)$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hew3pk/e5d4b481-3a9b-4bf0-b292-8ac85731652e/7adb8480-f1c6-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hew3pl.png?format=png)\n\nGiven equation of circle\n\n$$ x^2+y^2=4 $$\n\nLet the slope of tangent be $m$\n\n$$ \\begin{aligned} y & =m(x-4) \\\\ \\Rightarrow y-m x+4 m & =0 \\end{aligned} $$\n\nDistance of $L$ from origin will be 2 .\n\n$$ \\begin{aligned} & \\frac{|4 m|}{\\sqrt{1+m^2}} \\doteq 2 \\\\ & \\Rightarrow \\quad 16 m^2=4 m^2+4 \\\\ & \\Rightarrow \\quad 12 m^2=4 \\\\ & \\Rightarrow \\quad m^2=\\frac{1}{3} \\\\ & \\Rightarrow \\quad m=\\frac{1}{\\sqrt{3}},-\\frac{1}{\\sqrt{3}} \\\\ & \\sqrt{3} y= \\pm(x-4) \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_bc02f94c25a5a9dd52a05328.png)\n\nGiven equation of circle\n\n$$ x^2+y^2=4 $$\n\nLet the slope of tangent be $m$\n\n$$ \\begin{aligned} y & =m(x-4) \\\\ \\Rightarrow y-m x+4 m & =0 \\end{aligned} $$\n\nDistance of $L$ from origin will be 2 .\n\n$$ \\begin{aligned} & \\frac{|4 m|}{\\sqrt{1+m^2}} \\doteq 2 \\\\ & \\Rightarrow \\quad 16 m^2=4 m^2+4 \\\\ & \\Rightarrow \\quad 12 m^2=4 \\\\ & \\Rightarrow \\quad m^2=\\frac{1}{3} \\\\ & \\Rightarrow \\quad m=\\frac{1}{\\sqrt{3}},-\\frac{1}{\\sqrt{3}} \\\\ & \\sqrt{3} y= \\pm(x-4) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39671,7 +39671,7 @@
         "4"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hf6k7f/6c1d2736-dfd6-4c2c-8b17-4a8c3c5ccd32/9db119b0-f1c7-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hf6k7g.png?format=png)\n\nLet $a$ be any arbitrary constant\n\n$$ \\begin{aligned} P F & =P A \\\\ \\Rightarrow \\quad \\sqrt{x^2+y^2} & =(x-a) \\end{aligned} $$\n\n$$ \\begin{aligned} \\Rightarrow \\quad x^2+y^2 & =x^2+a^2-2 a x \\\\ y^2 & =a^2-2 a x \\\\ 2 y \\frac{d y}{d x} & =-2 a \\\\ a & =-y \\frac{d y}{d x} \\end{aligned} $$\n\nOn putting the value of $a$ (ii) in Eq. (i), we get\n\n$$ \\begin{aligned} y^2 & =y^2\\left(\\frac{d y}{d x}\\right)^2+2 x y \\frac{d y}{d x} \\\\ m & =1, n=2 \\\\ m n-m+n & =3 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_2c6531de6ec1a312d6424695.png)\n\nLet $a$ be any arbitrary constant\n\n$$ \\begin{aligned} P F & =P A \\\\ \\Rightarrow \\quad \\sqrt{x^2+y^2} & =(x-a) \\end{aligned} $$\n\n$$ \\begin{aligned} \\Rightarrow \\quad x^2+y^2 & =x^2+a^2-2 a x \\\\ y^2 & =a^2-2 a x \\\\ 2 y \\frac{d y}{d x} & =-2 a \\\\ a & =-y \\frac{d y}{d x} \\end{aligned} $$\n\nOn putting the value of $a$ (ii) in Eq. (i), we get\n\n$$ \\begin{aligned} y^2 & =y^2\\left(\\frac{d y}{d x}\\right)^2+2 x y \\frac{d y}{d x} \\\\ m & =1, n=2 \\\\ m n-m+n & =3 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39827,7 +39827,7 @@
         "$4 / 7$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hf2x9k/2f03ab90-32bf-4201-958c-c7631c63d199/388b1680-f1c7-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hf2x9l.png?format=png)\n\n$P F_1+P F_2=2 a$, where $a$ is length of semi-major axis.\n\n$$ \\begin{aligned} & \\because \\text { Ellipse passes through }(0,0) \\\\ & \\begin{array}{l} \\Rightarrow \\sqrt{(-4)^2+4^2}+\\sqrt{3^2+3^2}=2 a \\\\ \\Rightarrow 4 \\sqrt{2}+3 \\sqrt{2}=2 a \\Rightarrow a=\\frac{7 \\sqrt{2}}{2}=\\frac{7}{\\sqrt{2}} \\\\ \\qquad F_1 F_2=2 a e \\end{array} \\\\ & \\Rightarrow \\sqrt{(-4-3)^2+(4-3)^2}=2 \\times \\frac{7}{\\sqrt{2}} \\times e \\\\ & \\Rightarrow \\sqrt{50}=\\sqrt{2} \\times 7 e \\Rightarrow e=\\frac{5}{7} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_8f7b7cf9897315aff2af19e8.png)\n\n$P F_1+P F_2=2 a$, where $a$ is length of semi-major axis.\n\n$$ \\begin{aligned} & \\because \\text { Ellipse passes through }(0,0) \\\\ & \\begin{array}{l} \\Rightarrow \\sqrt{(-4)^2+4^2}+\\sqrt{3^2+3^2}=2 a \\\\ \\Rightarrow 4 \\sqrt{2}+3 \\sqrt{2}=2 a \\Rightarrow a=\\frac{7 \\sqrt{2}}{2}=\\frac{7}{\\sqrt{2}} \\\\ \\qquad F_1 F_2=2 a e \\end{array} \\\\ & \\Rightarrow \\sqrt{(-4-3)^2+(4-3)^2}=2 \\times \\frac{7}{\\sqrt{2}} \\times e \\\\ & \\Rightarrow \\sqrt{50}=\\sqrt{2} \\times 7 e \\Rightarrow e=\\frac{5}{7} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40347,7 +40347,7 @@
         "$\\left(\\frac{3}{5},-\\frac{1}{5}\\right)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$\\therefore$ Line of intersection\n\n$$ \\begin{aligned} & x^2+y^2-6 x-6 y+13=0 \\\\ & x^2+y^2-8 y+9=0 \\end{aligned} $$\n\n$$ \\begin{array}{ll} (-)(-) & (+)-(-) \\\\ \\hline & -6 x+2 y+4=0 \\\\ & 3 x-y-2=0 \\end{array} $$\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hdwplo/18dee291-b617-4b76-baa4-928304a615dc/a2a3adc0-f1c2-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hdwplp.png?format=png)\n\n$$ \\begin{aligned} \\therefore 9 x-3 y & =6 ; \\\\ x+3 y & =0 \\\\ 10 x & =6[\\text { By adding above equation }] \\\\ x & =\\frac{3}{5} ; y=-\\frac{1}{5} \\\\ 0 & =\\frac{a+\\frac{3}{5}}{2} \\Rightarrow a=-\\frac{3}{5} \\\\ 0 & =\\frac{b-\\frac{1}{5}}{2} \\Rightarrow b=\\frac{1}{5} \\\\ S(a, b) & =\\left(\\frac{-3}{5}, \\frac{1}{5}\\right) \\end{aligned} $$",
+      "explanation": "$\\therefore$ Line of intersection\n\n$$ \\begin{aligned} & x^2+y^2-6 x-6 y+13=0 \\\\ & x^2+y^2-8 y+9=0 \\end{aligned} $$\n\n$$ \\begin{array}{ll} (-)(-) & (+)-(-) \\\\ \\hline & -6 x+2 y+4=0 \\\\ & 3 x-y-2=0 \\end{array} $$\n![fig](/question-assets/tg-eapcet-pyq/img_8005fec8ac8e9ee117683b05.png)\n\n$$ \\begin{aligned} \\therefore 9 x-3 y & =6 ; \\\\ x+3 y & =0 \\\\ 10 x & =6[\\text { By adding above equation }] \\\\ x & =\\frac{3}{5} ; y=-\\frac{1}{5} \\\\ 0 & =\\frac{a+\\frac{3}{5}}{2} \\Rightarrow a=-\\frac{3}{5} \\\\ 0 & =\\frac{b-\\frac{1}{5}}{2} \\Rightarrow b=\\frac{1}{5} \\\\ S(a, b) & =\\left(\\frac{-3}{5}, \\frac{1}{5}\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40425,7 +40425,7 @@
         "400"
       ],
       "correctOptionIndex": 1,
-      "explanation": "For a number to be divisible by 4, last 2 digits must be divisible by 4 . Possible cases $12,16,24,32,36,52,56$, 64, 72, 76\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hf9e3b/4518b603-df78-4777-a7b0-a33ba00919ef/ec656a70-f1c7-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hf9e3c.png?format=png)",
+      "explanation": "For a number to be divisible by 4, last 2 digits must be divisible by 4 . Possible cases $12,16,24,32,36,52,56$, 64, 72, 76\n\n![fig](/question-assets/tg-eapcet-pyq/img_69a2745fdce94f0a92b83a54.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40555,7 +40555,7 @@
         "4 and 5"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$\\theta+\\phi=45^{\\circ}$...(i)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6w0g4ac/89aef0ef-8790-421a-a992-e48a5a218418/88e94740-e601-11ef-80a5-67ab586ae463/file-jaoe38c1m6w0g4ad.png?format=png)\n\nIn $\\triangle B C D$,\n\n$$ \\begin{aligned} \\tan \\theta & =\\frac{C D}{B C}=\\frac{\\frac{x}{2}}{x}=\\frac{1}{2} \\\\ \\Rightarrow \\quad \\cot \\theta & =2 \\\\ \\phi & =45^{\\circ}-\\theta \\quad \\quad \\text { [from Eq. (i)] } \\\\ \\Rightarrow \\quad \\tan \\phi & =\\tan \\left(45^{\\circ}-\\theta\\right) \\\\ & =\\frac{\\tan 45^{\\circ}-\\tan \\theta}{1+\\tan 45^{\\circ} \\cdot \\tan \\theta} \\\\ & =\\frac{1-\\frac{1}{2}}{1+\\frac{1}{2}}=\\frac{1}{3} \\\\ \\Rightarrow \\quad \\cot \\phi & =3 \\end{aligned} $$\n\n$\\therefore$ Possible values of the cotangents of the two angles are 2 and 3.",
+      "explanation": "$\\theta+\\phi=45^{\\circ}$...(i)\n\n![fig](/question-assets/tg-eapcet-pyq/img_fa32640e1ee9c3e99aa051ea.png)\n\nIn $\\triangle B C D$,\n\n$$ \\begin{aligned} \\tan \\theta & =\\frac{C D}{B C}=\\frac{\\frac{x}{2}}{x}=\\frac{1}{2} \\\\ \\Rightarrow \\quad \\cot \\theta & =2 \\\\ \\phi & =45^{\\circ}-\\theta \\quad \\quad \\text { [from Eq. (i)] } \\\\ \\Rightarrow \\quad \\tan \\phi & =\\tan \\left(45^{\\circ}-\\theta\\right) \\\\ & =\\frac{\\tan 45^{\\circ}-\\tan \\theta}{1+\\tan 45^{\\circ} \\cdot \\tan \\theta} \\\\ & =\\frac{1-\\frac{1}{2}}{1+\\frac{1}{2}}=\\frac{1}{3} \\\\ \\Rightarrow \\quad \\cot \\phi & =3 \\end{aligned} $$\n\n$\\therefore$ Possible values of the cotangents of the two angles are 2 and 3.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40659,7 +40659,7 @@
         "$\\frac{82}{125}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$\\begin{aligned} & n(S)={ }^9 C_1 \\times{ }^8 C_1=72 \\\\ & x^2+b x+c>0 \\Rightarrow b^2-4 c<0\\end{aligned}$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6wcm31z/e19ec967-ecdb-446e-9a28-6915c6aad6c0/1c5d0960-e631-11ef-8887-55b82bf5837b/file-jaoe38c1m6wcm320.png?format=png)\n\n$\\begin{aligned} & \\therefore n(E)=29 \\\\ & \\therefore \\text { Required probability }=\\frac{29}{72}\\end{aligned}$",
+      "explanation": "$\\begin{aligned} & n(S)={ }^9 C_1 \\times{ }^8 C_1=72 \\\\ & x^2+b x+c>0 \\Rightarrow b^2-4 c<0\\end{aligned}$\n\n![fig](/question-assets/tg-eapcet-pyq/img_666ba1c314b94ffc47a904e6.png)\n\n$\\begin{aligned} & \\therefore n(E)=29 \\\\ & \\therefore \\text { Required probability }=\\frac{29}{72}\\end{aligned}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40789,7 +40789,7 @@
         "$2 x+3 y-5=0$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text {  Equation of } A B $$\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hem4o8/b412da48-8a1c-43e7-b1f1-f13a4a2f8a44/65828a80-f1c5-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hem4o9.png?format=png)\n\n$$ y+1=\\frac{-3+1}{5-2}(x-2) $$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad y+1=-\\frac{2}{3}(x-2) \\\\ & \\Rightarrow \\quad 3 y+3=-2 x+4 \\\\ & \\Rightarrow \\quad 2 x+3 y=1 \\\\ & \\because(a, 4) \\text { and }(-2, b) \\text { lies on } A B \\\\ & \\Rightarrow 2 a+12=1 \\text { and }-4+3 b=1 \\\\ & \\qquad a=-\\frac{11}{2}, b=\\frac{5}{3} \\\\ & \\text { (a,b) i.e. }\\left(-\\frac{11}{2}, \\frac{5}{3}\\right) \\text { lies on } 2 x+6 y+1=0 \\end{aligned} $$",
+      "explanation": "$$ \\text {  Equation of } A B $$\n![fig](/question-assets/tg-eapcet-pyq/img_67b9f33a188b5bec8cf7bb4d.png)\n\n$$ y+1=\\frac{-3+1}{5-2}(x-2) $$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad y+1=-\\frac{2}{3}(x-2) \\\\ & \\Rightarrow \\quad 3 y+3=-2 x+4 \\\\ & \\Rightarrow \\quad 2 x+3 y=1 \\\\ & \\because(a, 4) \\text { and }(-2, b) \\text { lies on } A B \\\\ & \\Rightarrow 2 a+12=1 \\text { and }-4+3 b=1 \\\\ & \\qquad a=-\\frac{11}{2}, b=\\frac{5}{3} \\\\ & \\text { (a,b) i.e. }\\left(-\\frac{11}{2}, \\frac{5}{3}\\right) \\text { lies on } 2 x+6 y+1=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40841,7 +40841,7 @@
         "$10 x+6 y-22 z+185=0$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7he5vmj/c45fb872-c951-40c8-916d-dd63b182e9f0/a19332b0-f1c3-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7he5vmk.png?format=png)\n$\\mathbf{A B}=\\mathbf{n}=\\mathbf{b}-\\mathbf{a}=-5 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+11 \\hat{\\mathbf{k}}$\n\nPlane is,\n\n$$ \\overline{\\mathbf{r}} \\cdot \\overline{\\mathbf{n}}=\\overline{\\mathbf{a}} \\cdot \\overline{\\mathbf{n}} $$\n\n$$ \\begin{aligned} & \\overline{\\mathbf{r}} \\cdot(-5 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+11 \\hat{\\mathbf{k}})=-\\frac{15}{2}-\\frac{21}{2}-\\frac{99}{2} \\\\ \\Rightarrow \\quad & \\quad-5 x-3 y+11 z=-\\frac{135}{2} \\\\ \\Rightarrow & -10 x-6 y+22 z+135=0 \\\\ \\Rightarrow \\quad & 10 x+6 y-22 z-135=0 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_098f9e28c952f441e35d2ebc.png)\n$\\mathbf{A B}=\\mathbf{n}=\\mathbf{b}-\\mathbf{a}=-5 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+11 \\hat{\\mathbf{k}}$\n\nPlane is,\n\n$$ \\overline{\\mathbf{r}} \\cdot \\overline{\\mathbf{n}}=\\overline{\\mathbf{a}} \\cdot \\overline{\\mathbf{n}} $$\n\n$$ \\begin{aligned} & \\overline{\\mathbf{r}} \\cdot(-5 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+11 \\hat{\\mathbf{k}})=-\\frac{15}{2}-\\frac{21}{2}-\\frac{99}{2} \\\\ \\Rightarrow \\quad & \\quad-5 x-3 y+11 z=-\\frac{135}{2} \\\\ \\Rightarrow & -10 x-6 y+22 z+135=0 \\\\ \\Rightarrow \\quad & 10 x+6 y-22 z-135=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40867,7 +40867,7 @@
         "4"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7he0ebe/ce0b3d0a-165c-4749-b80c-486de5c3de95/09287da0-f1c3-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7he0ebf.png?format=png)\n\nPerpendicular distance on $X$-axis\n\n$$ =y^2+z^2 $$\n\nPerpendicular distance on $Y$-axis\n\n$$ =x^2+z^2 $$\n\nPerpendicular distance on Z-axis\n\n$$ \\begin{gathered} =x^2+y^2 \\\\ \\therefore 2\\left(x^2+y^2+z^2\\right)=k\\left(x^2+y^2+z^2\\right) \\end{gathered} $$\n\nHence, $2=k$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_95cfd1322ecf8bc8b66976aa.png)\n\nPerpendicular distance on $X$-axis\n\n$$ =y^2+z^2 $$\n\nPerpendicular distance on $Y$-axis\n\n$$ =x^2+z^2 $$\n\nPerpendicular distance on Z-axis\n\n$$ \\begin{gathered} =x^2+y^2 \\\\ \\therefore 2\\left(x^2+y^2+z^2\\right)=k\\left(x^2+y^2+z^2\\right) \\end{gathered} $$\n\nHence, $2=k$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40945,7 +40945,7 @@
         "$\\frac{2 \\pi}{3}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} &|\\mathbf{a}-\\mathbf{b}|^2+|\\mathbf{a}+2 \\mathbf{b}|^2=20 \\quad \\text { [given] } \\\\ & \\begin{aligned} & \\Rightarrow|a|^2+|b|^2-2 a \\cdot b+|a|^2+4|b|^2 \\\\ &+4 a \\cdot b=20 \\\\ & \\Rightarrow 2|a|^2+5|b|^2+2 a \\cdot b=20 \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hehga3/e04cd0fa-eca4-495d-b5a1-42f5725cf8b2/e36e37b0-f1c4-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7hehga4.png?format=png)\n\n$$ \\begin{aligned} |\\mathbf{a}|=1,|\\mathbf{b}| & =2 \\\\ \\mathbf{a} \\cdot \\mathbf{b} & =|\\mathbf{a}||\\mathbf{b}| \\cos \\theta \\\\ & =2 \\cos \\theta \\\\ 2+20+4 \\cos \\theta & =20 \\\\ \\Rightarrow \\quad \\cos \\theta & =-\\frac{1}{2} \\\\ \\Rightarrow \\quad \\theta & =\\frac{2 \\pi}{3} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &|\\mathbf{a}-\\mathbf{b}|^2+|\\mathbf{a}+2 \\mathbf{b}|^2=20 \\quad \\text { [given] } \\\\ & \\begin{aligned} & \\Rightarrow|a|^2+|b|^2-2 a \\cdot b+|a|^2+4|b|^2 \\\\ &+4 a \\cdot b=20 \\\\ & \\Rightarrow 2|a|^2+5|b|^2+2 a \\cdot b=20 \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_9e4d7040c9059ef9625bce85.png)\n\n$$ \\begin{aligned} |\\mathbf{a}|=1,|\\mathbf{b}| & =2 \\\\ \\mathbf{a} \\cdot \\mathbf{b} & =|\\mathbf{a}||\\mathbf{b}| \\cos \\theta \\\\ & =2 \\cos \\theta \\\\ 2+20+4 \\cos \\theta & =20 \\\\ \\Rightarrow \\quad \\cos \\theta & =-\\frac{1}{2} \\\\ \\Rightarrow \\quad \\theta & =\\frac{2 \\pi}{3} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41023,7 +41023,7 @@
         "$C$ lies outside $\\triangle O A B$ but inside $\\angle O B A$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7he9w82/aca281fd-de6e-46a3-8320-47643ddbfba6/11460420-f1c4-11ef-ad1b-11e8a83bcff6/file-jaoe38c1m7he9w83.png?format=png)\n\nMid-point of $A B$ is $\\frac{\\mathbf{a}}{\\mathbf{2}}+\\frac{\\mathbf{b}}{2}$ and position vector of $C$ is $\\frac{\\mathbf{a}}{2}+\\frac{\\mathbf{b}}{3}$ $\\Rightarrow C$ lies inside $\\triangle O A B$.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_e9f5999d18577e487b5ba2bb.png)\n\nMid-point of $A B$ is $\\frac{\\mathbf{a}}{\\mathbf{2}}+\\frac{\\mathbf{b}}{2}$ and position vector of $C$ is $\\frac{\\mathbf{a}}{2}+\\frac{\\mathbf{b}}{3}$ $\\Rightarrow C$ lies inside $\\triangle O A B$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -65749,7 +65749,7 @@
         "60 g"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Let mass of meter scale be $ m $. \n\nMass of each coin $ =9 \\mathrm{~g} $ \n\nTotal mass of coin $ =18 \\mathrm{~g} $ \n\nLength of meter scale $ =100 \\mathrm{~cm} $ \n\nThe new balance point is at 35 cm \n\nThe torque due to the coins placed at the 10 cm mark \n\nDistance from the new balance point to the coins $ =(35-10) \\mathrm{cm} $ \n\n$ =25 \\mathrm{~cm} $ \n\nTorque due to coins \n\n$ =F \\cdot r=m g r=18 \\times g \\times 25 $ \n\nThe centre of mass of the meter scale is at its mid-point ( 50 cm mark). \n\nDistance from the new balance point to the $ =(50-35) \\mathrm{cm} $ \n\nCentre of the meter scale $ =15 \\mathrm{~cm} $ \n\nTorque due to meter scale $ =m \\times g \\times 15 $ \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kunvt2/d105208d-2789-4134-8bce-4d48d099e73f/4aea5660-dfde-11ef-b591-c9e5bc844889/file-jaoe38c1m6kunvt3.png?format=png)\n\nFor the scale to be balanced, the net torque will conserver. So, from Eq. (i) and Eq. (ii), we get \n\n$ \\begin{array}{l} 18 \\times g \\times 25=m \\times g \\times 15 \\\\\\\\ m=\\frac{18 \\times 25}{15} \\\\\\\\ m=30 \\mathrm{~g} \\end{array} $",
+      "explanation": "Let mass of meter scale be $ m $. \n\nMass of each coin $ =9 \\mathrm{~g} $ \n\nTotal mass of coin $ =18 \\mathrm{~g} $ \n\nLength of meter scale $ =100 \\mathrm{~cm} $ \n\nThe new balance point is at 35 cm \n\nThe torque due to the coins placed at the 10 cm mark \n\nDistance from the new balance point to the coins $ =(35-10) \\mathrm{cm} $ \n\n$ =25 \\mathrm{~cm} $ \n\nTorque due to coins \n\n$ =F \\cdot r=m g r=18 \\times g \\times 25 $ \n\nThe centre of mass of the meter scale is at its mid-point ( 50 cm mark). \n\nDistance from the new balance point to the $ =(50-35) \\mathrm{cm} $ \n\nCentre of the meter scale $ =15 \\mathrm{~cm} $ \n\nTorque due to meter scale $ =m \\times g \\times 15 $ \n\n![fig](/question-assets/tg-eapcet-pyq/img_49dadc8da42f0b348e9d5e17.png)\n\nFor the scale to be balanced, the net torque will conserver. So, from Eq. (i) and Eq. (ii), we get \n\n$ \\begin{array}{l} 18 \\times g \\times 25=m \\times g \\times 15 \\\\\\\\ m=\\frac{18 \\times 25}{15} \\\\\\\\ m=30 \\mathrm{~g} \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -65827,7 +65827,7 @@
         "$0.99 \\%$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given, $ R=400 \\Omega $ \n\n$\\begin{aligned} r & =4 \\Omega \\\\\\\\ R_{\\mathrm{eq}} & =R+r=404 \\Omega\\end{aligned}$ \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kut65x/51f7d815-2aef-4ced-b540-f731807f7a49/ddf63a50-dfde-11ef-b591-c9e5bc844889/file-jaoe38c1m6kut65y.png?format=png)\n\nFrom definition of terminal potential difference, \n\n$ V=E-I r $ \n\nWe know that, current drawn from the cell, \n\n$ I=\\frac{E}{R+r} $ \n\nPutting value in Eq. (i), \n\n$ \\begin{array}{l} V=E-\\frac{E}{R+r} \\times r \\\\\\\\ V=\\frac{E R+E r-E r}{R+r} \\\\\\\\ V=\\frac{E R}{R+r} \\\\\\\\ V=\\frac{E \\cdot 400}{404}=\\frac{100 E}{101} \\\\\\\\ \\frac{V}{E}=\\frac{100}{101} \\end{array} $ \n\nPercentage error in measurement of emf of the cell is, \n\n% error in \n\n$ E=\\left(\\frac{E-V}{E}\\right) \\times 100=\\left(1-\\frac{V}{E}\\right) \\times 100 $ \n\n$\\begin{aligned} & =\\left(1-\\frac{100}{101}\\right) \\times 100 \\quad \\text { [From Eq. (ii)] } \\\\\\\\ & =\\frac{1 \\times 100}{101}=0.99 \\%\\end{aligned}$",
+      "explanation": "Given, $ R=400 \\Omega $ \n\n$\\begin{aligned} r & =4 \\Omega \\\\\\\\ R_{\\mathrm{eq}} & =R+r=404 \\Omega\\end{aligned}$ \n\n![fig](/question-assets/tg-eapcet-pyq/img_4d50e2fffda2471fb1752516.png)\n\nFrom definition of terminal potential difference, \n\n$ V=E-I r $ \n\nWe know that, current drawn from the cell, \n\n$ I=\\frac{E}{R+r} $ \n\nPutting value in Eq. (i), \n\n$ \\begin{array}{l} V=E-\\frac{E}{R+r} \\times r \\\\\\\\ V=\\frac{E R+E r-E r}{R+r} \\\\\\\\ V=\\frac{E R}{R+r} \\\\\\\\ V=\\frac{E \\cdot 400}{404}=\\frac{100 E}{101} \\\\\\\\ \\frac{V}{E}=\\frac{100}{101} \\end{array} $ \n\nPercentage error in measurement of emf of the cell is, \n\n% error in \n\n$ E=\\left(\\frac{E-V}{E}\\right) \\times 100=\\left(1-\\frac{V}{E}\\right) \\times 100 $ \n\n$\\begin{aligned} & =\\left(1-\\frac{100}{101}\\right) \\times 100 \\quad \\text { [From Eq. (ii)] } \\\\\\\\ & =\\frac{1 \\times 100}{101}=0.99 \\%\\end{aligned}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -65853,7 +65853,7 @@
         "$2: 5$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, \n\n$ \\phi_{A}: \\phi_{B}=2: 3 \\Rightarrow \\phi_{A}=2 k, \\phi_{B}=3 k $ \n\nUsing Einstein's photoelectric equation \n\n$ e V_{0}=h v-h v_{0} $ \n\nwhere, $ h= $ Planck's constant, $ v= $ frequency of incident light \n\n$ v_{0}= $ threshold frequency, $ V_{0}= $ stopping potential \n\n$ V_{0}=\\frac{h}{e} v-\\frac{h}{e} v_{0} $ \n\nNow comparing Eq. (i) with $ y=m x+C $ \n\nHere, slope $ m=\\frac{h}{e} $. \n\nThe slopes $ x $ and $ y $ of the graphs drawn between the stopping potential and the frequency of incident light for surfaces \n\n$A$ and $B$ depend only on the constant $h$ and $e$ not on the work function of $A$ and $B$. So, $x$ and $y$ are the same for both metals. \n\n$$ x=y=\\frac{h}{e} $$ \n\nHence, $x: y=1: 1$ \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuwlqz/3b575d7b-c006-4d40-89b7-315b86632692/3d6d9eb0-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuwlr0.png?format=png)",
+      "explanation": "Given, \n\n$ \\phi_{A}: \\phi_{B}=2: 3 \\Rightarrow \\phi_{A}=2 k, \\phi_{B}=3 k $ \n\nUsing Einstein's photoelectric equation \n\n$ e V_{0}=h v-h v_{0} $ \n\nwhere, $ h= $ Planck's constant, $ v= $ frequency of incident light \n\n$ v_{0}= $ threshold frequency, $ V_{0}= $ stopping potential \n\n$ V_{0}=\\frac{h}{e} v-\\frac{h}{e} v_{0} $ \n\nNow comparing Eq. (i) with $ y=m x+C $ \n\nHere, slope $ m=\\frac{h}{e} $. \n\nThe slopes $ x $ and $ y $ of the graphs drawn between the stopping potential and the frequency of incident light for surfaces \n\n$A$ and $B$ depend only on the constant $h$ and $e$ not on the work function of $A$ and $B$. So, $x$ and $y$ are the same for both metals. \n\n$$ x=y=\\frac{h}{e} $$ \n\nHence, $x: y=1: 1$ \n\n![fig](/question-assets/tg-eapcet-pyq/img_30d912d2091b01211e6c3b90.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66269,7 +66269,7 @@
         "a circle in $X Y$-plane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, \n\nThe $ \\alpha $-particle is travelling along the $ x $-direction, $ \\mathbf{v}=v \\hat{\\mathbf{i}} $ \n\nThe magnetic field is applied in the $ y $-direction, $ \\mathbf{B}=B \\hat{\\mathbf{j}} $ \n\nThus, Lorentz force, \n\n$ \\begin{array}{l} \\mathbf{F}=q(\\mathbf{v} \\times \\mathbf{B}) \\\\\\\\ \\mathbf{F}=2 \\cdot e(v \\hat{\\mathbf{i}}) \\times(\\hat{B \\mathbf{j}}) \\end{array} $ \n\n$ \\begin{array}{l} \\mathbf{F}=2 e v B \\hat{\\mathbf{k}} \\quad[\\therefore \\hat{\\mathbf{i}} \\times \\hat{\\mathbf{j}}=\\hat{\\mathbf{k}}] \\end{array} $ \n\nThe force is acting in the $ +z $-direction. \n\nThis force is always perpendicular to both the velocity of the $ \\alpha $-particle and the magnetic field. It will cause the $ \\alpha $-particle to move in a circular path. Therefore, the motion of the $ \\alpha $-particle will be a circular path in the $ X Z $-plane, perpendicular to the direction of the magnetic field. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuuv4g/1e299ea0-79e5-47a2-8dd7-2a965fab5ec2/0d0d2100-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuuv4h.png?format=png)",
+      "explanation": "Given, \n\nThe $ \\alpha $-particle is travelling along the $ x $-direction, $ \\mathbf{v}=v \\hat{\\mathbf{i}} $ \n\nThe magnetic field is applied in the $ y $-direction, $ \\mathbf{B}=B \\hat{\\mathbf{j}} $ \n\nThus, Lorentz force, \n\n$ \\begin{array}{l} \\mathbf{F}=q(\\mathbf{v} \\times \\mathbf{B}) \\\\\\\\ \\mathbf{F}=2 \\cdot e(v \\hat{\\mathbf{i}}) \\times(\\hat{B \\mathbf{j}}) \\end{array} $ \n\n$ \\begin{array}{l} \\mathbf{F}=2 e v B \\hat{\\mathbf{k}} \\quad[\\therefore \\hat{\\mathbf{i}} \\times \\hat{\\mathbf{j}}=\\hat{\\mathbf{k}}] \\end{array} $ \n\nThe force is acting in the $ +z $-direction. \n\nThis force is always perpendicular to both the velocity of the $ \\alpha $-particle and the magnetic field. It will cause the $ \\alpha $-particle to move in a circular path. Therefore, the motion of the $ \\alpha $-particle will be a circular path in the $ X Z $-plane, perpendicular to the direction of the magnetic field. \n\n![fig](/question-assets/tg-eapcet-pyq/img_6d34164feffb96b0f83a974e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66373,7 +66373,7 @@
         "30.8 cm"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The image of the object can be located on the screen for two-positions of convex lens such that $ u $ and $ v $ are exchanged. \n\nThe separation between two positions of the lens is, \n\n$d=30 \\mathrm{~cm}$ \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuri4b/16c5ca4a-5851-4fcd-9556-58e5866ed179/af9424b0-dfde-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuri4c.png?format=png)\n\nFrom the figure, \n\n$ \\begin{array}{l} u_{1}+v_{1}=90 \\mathrm{~cm} \\\\\\\\ v_{1}-u_{1}=30 \\mathrm{~cm} \\end{array} $ \n\nOn solving Eq. (i) and Eq. (ii), we get \n\n$ \\begin{array}{l} v_{1}=60 \\mathrm{~cm} \\\\\\\\ u_{1}=30 \\mathrm{~cm} \\end{array} $ \n\nFrom lens formula, \n\n$ \\begin{array}{l} \\frac{1}{f}=\\frac{1}{v}-\\frac{1}{u} \\\\\\\\ \\frac{1}{f}=\\frac{1}{60}-\\frac{1}{-30} \\\\\\\\ \\frac{1}{f}=\\frac{1+2}{60} \\Rightarrow f=20 \\mathrm{~cm} \\end{array} $",
+      "explanation": "The image of the object can be located on the screen for two-positions of convex lens such that $ u $ and $ v $ are exchanged. \n\nThe separation between two positions of the lens is, \n\n$d=30 \\mathrm{~cm}$ \n\n![fig](/question-assets/tg-eapcet-pyq/img_ca8862e429cd67092d2bfb05.png)\n\nFrom the figure, \n\n$ \\begin{array}{l} u_{1}+v_{1}=90 \\mathrm{~cm} \\\\\\\\ v_{1}-u_{1}=30 \\mathrm{~cm} \\end{array} $ \n\nOn solving Eq. (i) and Eq. (ii), we get \n\n$ \\begin{array}{l} v_{1}=60 \\mathrm{~cm} \\\\\\\\ u_{1}=30 \\mathrm{~cm} \\end{array} $ \n\nFrom lens formula, \n\n$ \\begin{array}{l} \\frac{1}{f}=\\frac{1}{v}-\\frac{1}{u} \\\\\\\\ \\frac{1}{f}=\\frac{1}{60}-\\frac{1}{-30} \\\\\\\\ \\frac{1}{f}=\\frac{1+2}{60} \\Rightarrow f=20 \\mathrm{~cm} \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66399,7 +66399,7 @@
         "a solid cylinder"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Let moment of inertia of body $ =I $ \n\nThe initial kinetic energy $ =\\frac{1}{2} I \\omega^{2}+\\frac{1}{2} m v^{2} $ \n\nFinal potential energy $ =m g h $ \n\nGiven, $ h=\\frac{v^{2}}{g} $ \n\nAfter putting value, potential energy \n\n$ =m \\cdot g \\cdot \\frac{v^{2}}{g}=m v^{2} $ \n\nWhen a body roll up an inclined plane of height $ h $, its kinetic energy converted into potential energy. \n\nSo, $ \\mathrm{KE}=\\mathrm{PE} $ \n\n$ \\begin{array}{l} \\frac{1}{2} I \\omega^{2}+\\frac{1}{2} m v^{2}=m v^{2} \\\\\\\\ \\frac{1}{2} I \\omega^{2}=\\frac{1}{2} m v^{2} \\\\\\\\ I=\\frac{m v^{2}}{\\omega^{2}}=\\frac{m(r \\omega)^{2}}{\\omega^{2}} \\\\\\\\ I=m r^{2} \\end{array} $ \n\nSo, body is a ring. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kupy3b/e86fddbf-9521-4c39-a987-456c9b0d4ea9/844c6e70-dfde-11ef-b591-c9e5bc844889/file-jaoe38c1m6kupy3c.png?format=png)",
+      "explanation": "Let moment of inertia of body $ =I $ \n\nThe initial kinetic energy $ =\\frac{1}{2} I \\omega^{2}+\\frac{1}{2} m v^{2} $ \n\nFinal potential energy $ =m g h $ \n\nGiven, $ h=\\frac{v^{2}}{g} $ \n\nAfter putting value, potential energy \n\n$ =m \\cdot g \\cdot \\frac{v^{2}}{g}=m v^{2} $ \n\nWhen a body roll up an inclined plane of height $ h $, its kinetic energy converted into potential energy. \n\nSo, $ \\mathrm{KE}=\\mathrm{PE} $ \n\n$ \\begin{array}{l} \\frac{1}{2} I \\omega^{2}+\\frac{1}{2} m v^{2}=m v^{2} \\\\\\\\ \\frac{1}{2} I \\omega^{2}=\\frac{1}{2} m v^{2} \\\\\\\\ I=\\frac{m v^{2}}{\\omega^{2}}=\\frac{m(r \\omega)^{2}}{\\omega^{2}} \\\\\\\\ I=m r^{2} \\end{array} $ \n\nSo, body is a ring. \n\n![fig](/question-assets/tg-eapcet-pyq/img_054b42a8c8ad5f74630dab65.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66442,7 +66442,7 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "To get output 1 for the following logic circuit, the correct choice of the inputs is \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuxyof/bc3e6e84-bc5d-46c8-a2ff-1a138f8c2e75/633985f0-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuxyog.png?format=png)",
+      "questionText": "To get output 1 for the following logic circuit, the correct choice of the inputs is \n![fig](/question-assets/tg-eapcet-pyq/img_edfb4f625fde5b0ca87f81c3.png)",
       "questionType": "single_correct",
       "options": [
         "$A=1, B=1, C=0$",
@@ -66451,7 +66451,7 @@
         "$A=0, B=0, C=1$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuyqdm/6326860c-7366-456f-9446-a8674f6637ed/789f46a0-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuyqdn.png?format=png)\n\nFrom left side, the first gate is OR gate and next one is AND gate. So, the outpur of OR gate is $ A+B $ and the output of AND gate $ Y=(A+B) \\cdot C $. We know that, for AND gate, the output will be 1 if both inputs are 1 . So, \n\n$ A+B=1 \\text { and } C=1 $ \n\nFor $ A+B=1 $, either of the inputs must be one. \n\nTherefore, from the given option (c) is the correct answer. \n\n$ A=1, B=0 \\text { and } C=1 $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_6ede34e6e56aef5fa9df2d60.png)\n\nFrom left side, the first gate is OR gate and next one is AND gate. So, the outpur of OR gate is $ A+B $ and the output of AND gate $ Y=(A+B) \\cdot C $. We know that, for AND gate, the output will be 1 if both inputs are 1 . So, \n\n$ A+B=1 \\text { and } C=1 $ \n\nFor $ A+B=1 $, either of the inputs must be one. \n\nTherefore, from the given option (c) is the correct answer. \n\n$ A=1, B=0 \\text { and } C=1 $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66598,7 +66598,7 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "Match the following\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nud929/f9c3df4c-3fd3-47b8-a91c-6bb917dbf9cd/7d33d910-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nud92a.png?format=png)\n\nThe correct answer is",
+      "questionText": "Match the following\n\n![fig](/question-assets/tg-eapcet-pyq/img_e81ad3c1eaf35c60d94911eb.png)\n\nThe correct answer is",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{A}-\\mathrm{II} ; \\mathrm{B}-\\mathrm{I} ; \\mathrm{C}-\\mathrm{IV} ; \\mathrm{D}-$ III",
@@ -66607,7 +66607,7 @@
         "$\\mathrm{A}-\\mathrm{III} ; \\mathrm{B}-\\mathrm{IV} ; \\mathrm{C}-1 ; \\mathrm{D}-\\mathrm{II}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The correct match is \n\nA-II, B-I, C-IV, D-III \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nudzx2/a09a0bd7-5614-495a-91dc-e146615f1b3a/91f2ab60-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nudzx3.png?format=png)",
+      "explanation": "The correct match is \n\nA-II, B-I, C-IV, D-III \n\n![fig](/question-assets/tg-eapcet-pyq/img_df4dc997a340600e9d27b712.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66650,16 +66650,16 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "What is ' $Z$ ' in the given sequence of reactions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw0w25/228f2aea-4f19-4032-8c92-a92680dee2c2/9dc21fd0-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw0w26.png?format=png)",
+      "questionText": "What is ' $Z$ ' in the given sequence of reactions?\n\n![fig](/question-assets/tg-eapcet-pyq/img_e046db50a368975b5a0eaebb.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw1aqa/685361d9-65e2-4e9c-8256-d8956b1584f6/a9174720-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw1aqb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw1sc0/da4da96d-69f1-4309-9ce5-0ba7b8476b2e/b6b06b00-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw1sc1.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw29cx/bbc9b436-6ec4-4c1c-89e4-eca2f59cd97f/c3d76c20-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw29cy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw2qla/63a3e4f7-fe43-4d73-8283-0bf164ac4e8c/d12703e0-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw2qlb.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_6310b8a1bd747166605e5944.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_af3cad318d4d52c9c087feaa.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7413d3d1f3bbdc410dccea4f.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_af67187b49b0d2f19cb968a0.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction sequence is as follows \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw37ix/586bc731-ceef-4ba2-b71e-82de53d88441/de3bdc90-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw37iy.png?format=png)\n\nThe compound $ Z $ is toluene.",
+      "explanation": "The complete reaction sequence is as follows \n\n![fig](/question-assets/tg-eapcet-pyq/img_275b4687a8313872903d4dcc.png)\n\nThe compound $ Z $ is toluene.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66676,16 +66676,16 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "Identify the end product $(Z)$ in the sequence of the following reactions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvassd/66ceb64e-aa15-4ac2-acd9-8f900223459c/c8317ed0-dfe0-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvasse.png?format=png)",
+      "questionText": "Identify the end product $(Z)$ in the sequence of the following reactions.\n\n![fig](/question-assets/tg-eapcet-pyq/img_c9bc79a39c519a5514938afd.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvb9bf/ba9e4cba-e2b6-4d5b-ab52-f636734ff933/d4f63bb0-dfe0-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvb9bg.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvbm8s/e7c740d4-9f25-4e15-b34d-d3e73d4de658/def289c0-dfe0-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvbm8t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvcakw/60fd0667-cded-48a7-8fee-3d6c4166f662/f1bf2900-dfe0-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvcakx.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvcq3l/6bfa5f0d-ff33-4812-aa0d-7108197a2b16/fdbc2910-dfe0-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvcq3m.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_d23ef5b70f0f32fdad392b6c.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_38d936da9665a83fccad3d96.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_5009792f8ddbdbff97b424b0.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d7a58a5b7720f3390a36f57a.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvd904/931b760d-8dd0-4f40-af4e-b8fadfe2119c/0c566940-dfe1-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvd905.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_d6a5c612efde03ff940187a6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66754,7 +66754,7 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "What is the IUPAC name of the product $Y$ in the given reaction sequence?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvxfda/8b48de33-ac28-4d2d-9b13-f477224c81a1/3d7012e0-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvxfdb.png?format=png)",
+      "questionText": "What is the IUPAC name of the product $Y$ in the given reaction sequence?\n\n![fig](/question-assets/tg-eapcet-pyq/img_6468636419ebeefc9ab72261.png)",
       "questionType": "single_correct",
       "options": [
         "2,3,4,5,6,7 - hexahydroxyheptanoic acid",
@@ -66763,7 +66763,7 @@
         "3,4,5 - trihydroxyhexanoic acid"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction will takes place as follows \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvxzw4/86621bd8-2454-4891-b4bd-f880b1584404/4d4a9b40-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvxzw5.png?format=png)",
+      "explanation": "The reaction will takes place as follows \n\n![fig](/question-assets/tg-eapcet-pyq/img_ec26a63f00f92c4d6e58bb76.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66806,16 +66806,16 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "What is $C$ in the given sequence of reactions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nug2v4/17effae2-0d5f-458e-986f-e26487b26945/cbd78800-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nug2v5.png?format=png)",
+      "questionText": "What is $C$ in the given sequence of reactions?\n\n![fig](/question-assets/tg-eapcet-pyq/img_cc25402e41d8ea0d960ace1d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nugn3q/133bb835-cc0f-4756-8949-71d7e219bdc1/db79e960-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nugn3r.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nuhcdp/b163b94a-03b9-463f-a052-46b41cdd6000/ef0089d0-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nuhcdq.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nuhuci/c40909a0-e4c6-4edb-b8cb-61fee2126992/fce18c20-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nuhucj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kwfw0z/7610143d-98b6-4cf8-9c5f-889ddc5f0231/3eded330-dfe5-11ef-b591-c9e5bc844889/file-jaoe38c1m6kwfw10.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_1a0095d7b7499286ccd576d3.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_8bbe5341d45fd202542923ce.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d9bb882c4e6f4fb3db411fc8.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_df0e00820fe5ad45d8568eaf.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction sequence is as follows, \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6lvcy4j/7f79ee43-c6a1-46c7-af47-549ba49b483d/cc95a130-e06d-11ef-9c0d-b9c8be7c954c/file-jaoe38c1m6lvcy4k.png?format=png)",
+      "explanation": "The complete reaction sequence is as follows, \n\n![fig](/question-assets/tg-eapcet-pyq/img_5a28420fe5a01062194ca880.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66893,7 +66893,7 @@
         "$100^{\\circ}, 134^{\\circ}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The bond angles $ \\mathrm{H}-\\mathrm{O}-\\mathrm{N} $ and $ \\mathrm{O}-\\mathrm{N}-\\mathrm{O} $ in the planar structure of nitric acid are $ 102^{\\circ} $ and $ 130^{\\circ} $ respectively. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvu7fj/b5709614-11df-4c07-b098-4d2e2fda5b8d/e3e0faf0-dfe2-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvu7fk.png?format=png)",
+      "explanation": "The bond angles $ \\mathrm{H}-\\mathrm{O}-\\mathrm{N} $ and $ \\mathrm{O}-\\mathrm{N}-\\mathrm{O} $ in the planar structure of nitric acid are $ 102^{\\circ} $ and $ 130^{\\circ} $ respectively. \n\n![fig](/question-assets/tg-eapcet-pyq/img_67cf53960fe1a18e44c09cae.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -66971,7 +66971,7 @@
         "$\\left[\\mathrm{Ni}\\left(\\mathrm{NH}_{3}\\right)_{5} \\mathrm{Br}\\right]^{+}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$ \\left[\\mathrm{Co}\\left(\\mathrm{Cl}_{2}\\right)(e n)_{2}\\right]^{+} $ion has geometrical isomers. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvvrct/e54414ef-9013-4c48-a3d5-5a410011bd96/0f143ed0-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvvrcu.png?format=png)",
+      "explanation": "$ \\left[\\mathrm{Co}\\left(\\mathrm{Cl}_{2}\\right)(e n)_{2}\\right]^{+} $ion has geometrical isomers. \n\n![fig](/question-assets/tg-eapcet-pyq/img_49c551d5e2b5bf33a40eacb3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67092,7 +67092,7 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "What is the % carbon in the product ' $Z$ ' formed in the reaction?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nu9ygz/cfbd48b5-c293-444c-98f9-957886d560b2/21980130-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nu9yh0.png?format=png)",
+      "questionText": "What is the % carbon in the product ' $Z$ ' formed in the reaction?\n\n![fig](/question-assets/tg-eapcet-pyq/img_37442ccbe215e3b358ed6f29.png)",
       "questionType": "single_correct",
       "options": [
         "40",
@@ -67101,7 +67101,7 @@
         "60"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nuau3o/00d9f32c-e2cd-4274-96f7-1dd6781f4fec/3a070a40-e183-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nuau3p.png?format=png)\n\nThe molar mass of the compound ' $ Z $ ' i.e aspirin is $ 180 \\mathrm{~g} / \\mathrm{mol} $. It contain 9 carbon atoms \n\n$ \\begin{aligned} C \\% & =\\frac{9 \\times 12}{180} \\times 100 \\\\\\\\ & =60 \\% \\end{aligned} $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_0a94e9fdac07ec7cdbdf784d.png)\n\nThe molar mass of the compound ' $ Z $ ' i.e aspirin is $ 180 \\mathrm{~g} / \\mathrm{mol} $. It contain 9 carbon atoms \n\n$ \\begin{aligned} C \\% & =\\frac{9 \\times 12}{180} \\times 100 \\\\\\\\ & =60 \\% \\end{aligned} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67118,7 +67118,7 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "Consider the following carbocations.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6luofsh/4918e6a5-48e4-4556-acd9-9269ddd7630c/23009d20-e06b-11ef-9c0d-b9c8be7c954c/file-jaoe38c1m6luofsi.png?format=png)\n\nArrange the above carbocations in the order of decreasing stability",
+      "questionText": "Consider the following carbocations.\n\n![fig](/question-assets/tg-eapcet-pyq/img_59561d538523ffc77343d5b4.png)\n\nArrange the above carbocations in the order of decreasing stability",
       "questionType": "single_correct",
       "options": [
         "I $ > $ III $ > $ IV $ > $ II $ > $ V",
@@ -67147,7 +67147,7 @@
       "questionText": "The organic halide, which does not undergo hydrolysis by $\\mathrm{S}_{\\mathrm{N}} 1$ mechanism is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvzgu0/5303de5f-21cf-4a89-9805-21cfa3e37d3b/762ff780-dfe3-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvzgu1.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_ac91cca49b5910767b35ee37.png)",
         "$\\mathrm{CH}_{2}=\\mathrm{CH}-\\mathrm{CH}_{2} \\mathrm{Cl}$",
         "$\\left(\\mathrm{CH}_{3}\\right)_{3} \\mathrm{C}-\\mathrm{Cl}$",
         "$\\mathrm{CH}_{3}-\\mathrm{CH}=\\mathrm{CH}-\\mathrm{Cl}$"
@@ -67170,16 +67170,16 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 11Th May Morning Shift",
-      "questionText": "What are $Y$ and $Z$ respectively in the given reaction sequence?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kw9y00/75ddd0db-a699-479d-98f5-bc4e5b2dd228/998a2600-dfe4-11ef-b591-c9e5bc844889/file-jaoe38c1m6kw9y01.png?format=png)",
+      "questionText": "What are $Y$ and $Z$ respectively in the given reaction sequence?\n\n![fig](/question-assets/tg-eapcet-pyq/img_482abd2ee92751af7c25cb7f.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kwagr9/7ebe4a3b-6fab-4b57-8708-0469745107c1/a8076850-dfe4-11ef-b591-c9e5bc844889/file-jaoe38c1m6kwagra.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kwawqc/c093e538-d47b-45b6-95be-e759d2e1ab66/b45e6f40-dfe4-11ef-b591-c9e5bc844889/file-jaoe38c1m6kwawqd.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kwb9a8/2b79982e-7353-4201-ab78-1983cc369396/be10e310-dfe4-11ef-b591-c9e5bc844889/file-jaoe38c1m6kwb9a9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kwbomy/d31f33a9-647b-4bb4-9fc9-d7a37c13ab7e/c9eceda0-dfe4-11ef-b591-c9e5bc844889/file-jaoe38c1m6kwbomz.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_6c8720f5b185579c068ec3b2.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_6016554ba94772d94699a544.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a881e2c5cff24eb63c6436a3.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_85bea7743c13163e3625b180.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction is as follows \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kwc4ar/bbd8a1a8-b588-4025-9c83-7eea18be29a7/d6060130-dfe4-11ef-b591-c9e5bc844889/file-jaoe38c1m6kwc4as.png?format=png)\n\nrespectively.",
+      "explanation": "The complete reaction is as follows \n\n![fig](/question-assets/tg-eapcet-pyq/img_a96cd28884034504120081f4.png)\n\nrespectively.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67205,7 +67205,7 @@
         "$\\mathrm{CH}_{3} \\mathrm{CH}=\\mathrm{O}, \\mathrm{CH}_{2}=\\mathrm{O}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kv8i8e/d48e4d4d-93f1-4772-8818-c61d216b7feb/886bf6e0-dfe0-11ef-b591-c9e5bc844889/file-jaoe38c1m6kv8i8f.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_8ff138b58d580c76e942bac7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67231,7 +67231,7 @@
         "$\\mathrm{B}_{2} \\mathrm{H}_{6}, \\mathrm{H}_{2} \\mathrm{O}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$ \\mathrm{BeH}_{2} $ and $ \\mathrm{MgH}_{2} $ have polymeric structure. Polymeric structure are those materials/compounds that are made up of long chain repeating molecules. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kv06c6/9ef83d3a-be75-42fc-b6b3-307d01766276/a0c28b60-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kv06c7.png?format=png)\n\nSame structure is for $ \\mathrm{MgH}_{2} $.",
+      "explanation": "$ \\mathrm{BeH}_{2} $ and $ \\mathrm{MgH}_{2} $ have polymeric structure. Polymeric structure are those materials/compounds that are made up of long chain repeating molecules. \n\n![fig](/question-assets/tg-eapcet-pyq/img_b9178c2fb2ea4a5e008ccfc8.png)\n\nSame structure is for $ \\mathrm{MgH}_{2} $.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67251,13 +67251,13 @@
       "questionText": "In which of the following options, the IUPAC name is not correctly matched with the structure of the compound?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nu7gq8/732c8122-f2c7-4501-8502-a78273512076/dc44f700-e182-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nu7gq9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kv292z/df4b631a-ba43-48dc-9f97-1f30ae4c16cc/da7f94b0-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kv2930.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nu7y8d/ba79513c-b626-44d6-b3ad-97ed03ea8efa/e9ca6bd0-e182-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nu7y8e.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6nu8gu3/59918c7c-c354-4e5a-b69a-2d98d7bbde73/f82950b0-e182-11ef-8d67-affbca58a0d6/file-jaoe38c1m6nu8gu4.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_99ffbc53753956dd2f27f6ba.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d6fe63f42da518147eb7725f.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d18fdc38c497025d9a68a7c7.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_9450d770f8b40c1793f15183.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "IUPAC name given in option (b) is not correct. The correct IUPAC name is \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kv3i0b/5e12b290-5148-457b-bd60-1f0a4718b828/fd33dbb0-dfdf-11ef-b591-c9e5bc844889/file-jaoe38c1m6kv3i0c.png?format=png)",
+      "explanation": "IUPAC name given in option (b) is not correct. The correct IUPAC name is \n\n![fig](/question-assets/tg-eapcet-pyq/img_112e51be01851181cae2043d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67413,7 +67413,7 @@
         "II and IV"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$ \\mathrm{H}_{4} \\mathrm{P}_{2} \\mathrm{O}_{5}, \\mathrm{H}_{4} \\mathrm{P}_{2} \\mathrm{O}_{7} $ and $ \\left(\\mathrm{HPO}_{3}\\right)_{3} $ \n\noxoacids of phosphorous contain $ \\mathrm{P}-\\mathrm{O}-\\mathrm{P} $ bonds. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kvsgzy/1d331e69-5afc-4f60-a560-50675d3648d9/b3a6c9f0-dfe2-11ef-b591-c9e5bc844889/file-jaoe38c1m6kvsgzz.png?format=png)",
+      "explanation": "$ \\mathrm{H}_{4} \\mathrm{P}_{2} \\mathrm{O}_{5}, \\mathrm{H}_{4} \\mathrm{P}_{2} \\mathrm{O}_{7} $ and $ \\left(\\mathrm{HPO}_{3}\\right)_{3} $ \n\noxoacids of phosphorous contain $ \\mathrm{P}-\\mathrm{O}-\\mathrm{P} $ bonds. \n\n![fig](/question-assets/tg-eapcet-pyq/img_4f02e65d7270d6c49cfb1cb5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67751,7 +67751,7 @@
         "$\\frac{19}{8}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuluw6/2616f31c-db05-4093-afee-ef8e09022224/12976460-dfde-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuluw7.png?format=png)\n\n$ A=\\int_{-1}^{\\frac{1}{2}}\\left(8 x^{3}-1\\right) d x+\\int_{\\frac{1}{2}}^{1} 8 x^{3}-1 $ \n\n$ \\begin{aligned} A= & \\left(\\frac{8 x^{4}}{4}-x\\right)_{-1}^{1 / 2}+\\left(8 \\frac{x^{4}}{4}-x\\right)_{1 / 2}^{1} \\\\\\\\ & =\\left|\\left(2 x^{4}-x\\right)_{-1}^{1 / 2}\\right|+\\left(2 x^{4}-x\\right)_{1 / 2}^{1} \\\\\\\\ & =\\left|\\left(2 \\cdot \\frac{1}{16}-\\frac{1}{2}\\right)-(2+1)\\right| +\\left[(2-1)-\\left(\\frac{2}{16}-\\frac{1}{2}\\right)\\right] \\\\\\\\ & =\\left|\\frac{1}{8}-\\frac{1}{2}-3\\right|+1-\\frac{1}{8}+\\frac{1}{2} \\\\\\\\ & =\\left|\\frac{1-4-24}{8}\\right|+\\frac{8-1+4}{8} \\\\\\\\ & =\\frac{27}{8}+\\frac{11}{8}=\\frac{38}{8}=\\frac{19}{4} \\end{aligned} $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_bfc3425e9e9b012ebd5688a3.png)\n\n$ A=\\int_{-1}^{\\frac{1}{2}}\\left(8 x^{3}-1\\right) d x+\\int_{\\frac{1}{2}}^{1} 8 x^{3}-1 $ \n\n$ \\begin{aligned} A= & \\left(\\frac{8 x^{4}}{4}-x\\right)_{-1}^{1 / 2}+\\left(8 \\frac{x^{4}}{4}-x\\right)_{1 / 2}^{1} \\\\\\\\ & =\\left|\\left(2 x^{4}-x\\right)_{-1}^{1 / 2}\\right|+\\left(2 x^{4}-x\\right)_{1 / 2}^{1} \\\\\\\\ & =\\left|\\left(2 \\cdot \\frac{1}{16}-\\frac{1}{2}\\right)-(2+1)\\right| +\\left[(2-1)-\\left(\\frac{2}{16}-\\frac{1}{2}\\right)\\right] \\\\\\\\ & =\\left|\\frac{1}{8}-\\frac{1}{2}-3\\right|+1-\\frac{1}{8}+\\frac{1}{2} \\\\\\\\ & =\\left|\\frac{1-4-24}{8}\\right|+\\frac{8-1+4}{8} \\\\\\\\ & =\\frac{27}{8}+\\frac{11}{8}=\\frac{38}{8}=\\frac{19}{4} \\end{aligned} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -67985,7 +67985,7 @@
         "$\\frac{\\pi}{6}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuej8a/6616ebfb-09ae-4832-bb3d-2e14adbbd459/46eae3a0-dfdd-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuej8b.png?format=png)\n\n$A B=\\sqrt{(1)^1+(l)^2}=\\sqrt{2}$ units \n\n$ \\because D $ is the mid point of $ A B $ \n\nSo, $ A D=1 / \\sqrt{2} $ units \n\n$ \\therefore \\quad D \\equiv\\left(\\frac{3}{2}, \\frac{3}{2}\\right) $ \n\nNow, shortest distance $ =\\sqrt{\\frac{9}{4}+\\frac{9}{4}} $ \n\n$ =\\frac{3 \\sqrt{2}}{2} \\text { units } $ \n\n$ \\begin{aligned} & \\tan \\theta = \\frac{A D}{S D} \\Rightarrow \\tan \\theta=\\frac{1}{\\sqrt{2}} \\times \\frac{2}{3 \\sqrt{2}}=\\frac{1}{3} \\\\\\\\ \\therefore \\quad & \\theta=\\angle A C B=\\angle A S D=\\tan ^{-1}\\left(\\frac{1}{3}\\right) \\end{aligned} $ \n\nHence, the angle substances by $ A B $ at the third vertex is $ \\tan ^{-1}\\left(\\frac{1}{3}\\right) $.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_24be40d5b2c234754e89501b.png)\n\n$A B=\\sqrt{(1)^1+(l)^2}=\\sqrt{2}$ units \n\n$ \\because D $ is the mid point of $ A B $ \n\nSo, $ A D=1 / \\sqrt{2} $ units \n\n$ \\therefore \\quad D \\equiv\\left(\\frac{3}{2}, \\frac{3}{2}\\right) $ \n\nNow, shortest distance $ =\\sqrt{\\frac{9}{4}+\\frac{9}{4}} $ \n\n$ =\\frac{3 \\sqrt{2}}{2} \\text { units } $ \n\n$ \\begin{aligned} & \\tan \\theta = \\frac{A D}{S D} \\Rightarrow \\tan \\theta=\\frac{1}{\\sqrt{2}} \\times \\frac{2}{3 \\sqrt{2}}=\\frac{1}{3} \\\\\\\\ \\therefore \\quad & \\theta=\\angle A C B=\\angle A S D=\\tan ^{-1}\\left(\\frac{1}{3}\\right) \\end{aligned} $ \n\nHence, the angle substances by $ A B $ at the third vertex is $ \\tan ^{-1}\\left(\\frac{1}{3}\\right) $.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -68765,7 +68765,7 @@
         "10"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuh2g5/6de14dc8-1c4f-4d75-9138-4fe4cdd4e38c/8d61ad50-dfdd-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuh2g6.png?format=png)\n\nEquation of parabola having axis purlild to $ Y $-axis is \n\n$ (x-h)^{2}=4 a(y-k) $ \n\nit passes through \n\n$ (1,0):(1-h)^{2}=4 a(-k) $ \n\n$ (0,2): h^{2}=4 a(2-k) $ \n\n$ (-1,-1):(-1-h)^{2}=4 a(-1-k) $ \n\nOn subtracting in Eqs (ii) and (iv), we get, \n\n$1+h^{2}-2 h-1-h^{2}-2 h = -4 a K+4 a+4 a K-4 h=4 a $ \n\n$ \\Rightarrow \\quad h=-a $ \n\nFrom Eq. (iii), we get, \n\n$ \\begin{array}{rlrl}  & a^{2} =4 a(2-k) \\\\\\\\ \\therefore & a=4(2-k) \\\\\\\\ \\Rightarrow & h=-8+4 k \\end{array} $ \n\nOn subtracting in Eqs (i) and (iii), we get \n\n$ \\begin{aligned} 1+h^{2}-2 h-h^{2} & =-4 a k-8 a+4 a k \\\\\\\\ 1-2 h & =-8 a \\\\\\\\ 1+2 a & =-8 a \\\\\\\\ -10 a & =1 \\\\\\\\ a & =-\\frac{1}{10} \\\\\\\\ h & =\\frac{1}{10} \\\\\\\\ 4 k & =h+8=\\frac{1}{10}+8=\\frac{81}{10} \\\\\\\\ k & =\\frac{81}{40} \\end{aligned} $ \n\nPut the value of $ B, h, k $ and a in above equation (i), we get \n\n$ \\begin{array}{l} \\left(x-\\frac{1}{10}\\right)^{2}=4\\left(-\\frac{1}{10}\\right)\\left(y-\\frac{81}{40}\\right) \\\\\\\\ \\frac{(10 x-1)^{2}}{10}=-\\frac{4}{10}\\left(\\frac{40 y-81}{40}\\right) \\\\\\\\ 100 x^{2}+1-20 x=-40 y+81 \\\\\\\\ 100 x^{2}-20 x+40 y-80=0 \\\\\\\\ 5 x^{2}-x+2 y-4=0 \\\\\\\\ a=5 \\quad b=-1 c=2 \\text { and } d=-4 \\\\\\\\ \\frac{a d}{b c}=\\frac{-20}{-2}=10 \\end{array} $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_e35f4f9a6f8a32aba0f96aef.png)\n\nEquation of parabola having axis purlild to $ Y $-axis is \n\n$ (x-h)^{2}=4 a(y-k) $ \n\nit passes through \n\n$ (1,0):(1-h)^{2}=4 a(-k) $ \n\n$ (0,2): h^{2}=4 a(2-k) $ \n\n$ (-1,-1):(-1-h)^{2}=4 a(-1-k) $ \n\nOn subtracting in Eqs (ii) and (iv), we get, \n\n$1+h^{2}-2 h-1-h^{2}-2 h = -4 a K+4 a+4 a K-4 h=4 a $ \n\n$ \\Rightarrow \\quad h=-a $ \n\nFrom Eq. (iii), we get, \n\n$ \\begin{array}{rlrl}  & a^{2} =4 a(2-k) \\\\\\\\ \\therefore & a=4(2-k) \\\\\\\\ \\Rightarrow & h=-8+4 k \\end{array} $ \n\nOn subtracting in Eqs (i) and (iii), we get \n\n$ \\begin{aligned} 1+h^{2}-2 h-h^{2} & =-4 a k-8 a+4 a k \\\\\\\\ 1-2 h & =-8 a \\\\\\\\ 1+2 a & =-8 a \\\\\\\\ -10 a & =1 \\\\\\\\ a & =-\\frac{1}{10} \\\\\\\\ h & =\\frac{1}{10} \\\\\\\\ 4 k & =h+8=\\frac{1}{10}+8=\\frac{81}{10} \\\\\\\\ k & =\\frac{81}{40} \\end{aligned} $ \n\nPut the value of $ B, h, k $ and a in above equation (i), we get \n\n$ \\begin{array}{l} \\left(x-\\frac{1}{10}\\right)^{2}=4\\left(-\\frac{1}{10}\\right)\\left(y-\\frac{81}{40}\\right) \\\\\\\\ \\frac{(10 x-1)^{2}}{10}=-\\frac{4}{10}\\left(\\frac{40 y-81}{40}\\right) \\\\\\\\ 100 x^{2}+1-20 x=-40 y+81 \\\\\\\\ 100 x^{2}-20 x+40 y-80=0 \\\\\\\\ 5 x^{2}-x+2 y-4=0 \\\\\\\\ a=5 \\quad b=-1 c=2 \\text { and } d=-4 \\\\\\\\ \\frac{a d}{b c}=\\frac{-20}{-2}=10 \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -68791,7 +68791,7 @@
         "3"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kufwln/f8168fad-d1fb-45d3-be64-8fb841ab50c7/6d0e39b0-dfdd-11ef-b591-c9e5bc844889/file-jaoe38c1m6kufwlo.png?format=png)\n\nVertex is the mid-point of focus and point of intersection directrix and axis \n\n$ \\begin{array}{l} \\quad \\quad\\left(\\frac{a+c}{2}, \\frac{d+b}{2}\\right)=(1, l) \\\\\\\\ \\Rightarrow \\quad a+c=2 \\\\\\\\ \\text { and } \\quad b+d=2 \\\\\\\\ \\therefore a+b+c+d=4 \\end{array} $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_27e6abbc47cfae2c3a0ad612.png)\n\nVertex is the mid-point of focus and point of intersection directrix and axis \n\n$ \\begin{array}{l} \\quad \\quad\\left(\\frac{a+c}{2}, \\frac{d+b}{2}\\right)=(1, l) \\\\\\\\ \\Rightarrow \\quad a+c=2 \\\\\\\\ \\text { and } \\quad b+d=2 \\\\\\\\ \\therefore a+b+c+d=4 \\end{array} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -69337,7 +69337,7 @@
         "431"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kud8s2/55da6f71-6f0b-46db-8a79-8be57b8305ff/23091920-dfdd-11ef-b591-c9e5bc844889/file-jaoe38c1m6kud8s3.png?format=png)\n\nSlope of $ B C=\\frac{-6}{1}=-6 $ \n\nEquation of $ L_{1} $ \n\n$ \\begin{aligned} y+2 & =\\frac{1}{6}(x-1) \\\\\\\\ \\Rightarrow \\quad 6 y+12 & =x-1 \\\\\\\\ 6 y & =x-13 \\end{aligned} $ \n\nSlope of $ A B=\\frac{5}{-3} $ \n\nEquation of $ L_{2} $ \n\n$ \\begin{array}{l} y-\\frac{1}{2}=\\frac{3}{5}\\left(x+\\frac{1}{2}\\right)=\\frac{3 x}{5}+\\frac{3}{10} \\\\\\\\ y=\\frac{3 x}{5}+\\frac{3}{10}+\\frac{1}{2}=\\frac{3 x}{5}+\\frac{4}{5} \\cdots \\end{array} $ \n\nOn solving Eqs. (i) and (ii), we get \n\n$ \\begin{array}{ll}  & 6\\left(\\frac{3 x}{5}+\\frac{4}{5}\\right)=x-13 \\\\\\\\ \\Rightarrow & 18 x+24=5 x-65 \\\\\\\\ \\Rightarrow & 13 x=-89 \\\\\\\\ \\Rightarrow & l=-\\frac{89}{13} \\end{array} $ \n\nand $ 6 m=\\frac{-89}{13}-13 $ \n\n$ =-\\left(\\frac{89+169}{13}\\right)=-\\frac{258}{13} $ \n\n$ \\therefore \\quad m=-\\frac{43}{13} $ \n\n$ (l, m)=\\left(\\frac{-89}{13}, \\frac{-43}{13}\\right) $ \n\nHence, $ 26 m-3=26\\left(\\frac{-43}{13}\\right)-3 $ \n\n$ =-86-3=-89 $ \n\nHence, $ 26 m-3=13 \\mathrm{l} $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_7a87f4ac501d7e778b3db081.png)\n\nSlope of $ B C=\\frac{-6}{1}=-6 $ \n\nEquation of $ L_{1} $ \n\n$ \\begin{aligned} y+2 & =\\frac{1}{6}(x-1) \\\\\\\\ \\Rightarrow \\quad 6 y+12 & =x-1 \\\\\\\\ 6 y & =x-13 \\end{aligned} $ \n\nSlope of $ A B=\\frac{5}{-3} $ \n\nEquation of $ L_{2} $ \n\n$ \\begin{array}{l} y-\\frac{1}{2}=\\frac{3}{5}\\left(x+\\frac{1}{2}\\right)=\\frac{3 x}{5}+\\frac{3}{10} \\\\\\\\ y=\\frac{3 x}{5}+\\frac{3}{10}+\\frac{1}{2}=\\frac{3 x}{5}+\\frac{4}{5} \\cdots \\end{array} $ \n\nOn solving Eqs. (i) and (ii), we get \n\n$ \\begin{array}{ll}  & 6\\left(\\frac{3 x}{5}+\\frac{4}{5}\\right)=x-13 \\\\\\\\ \\Rightarrow & 18 x+24=5 x-65 \\\\\\\\ \\Rightarrow & 13 x=-89 \\\\\\\\ \\Rightarrow & l=-\\frac{89}{13} \\end{array} $ \n\nand $ 6 m=\\frac{-89}{13}-13 $ \n\n$ =-\\left(\\frac{89+169}{13}\\right)=-\\frac{258}{13} $ \n\n$ \\therefore \\quad m=-\\frac{43}{13} $ \n\n$ (l, m)=\\left(\\frac{-89}{13}, \\frac{-43}{13}\\right) $ \n\nHence, $ 26 m-3=26\\left(\\frac{-43}{13}\\right)-3 $ \n\n$ =-86-3=-89 $ \n\nHence, $ 26 m-3=13 \\mathrm{l} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -69415,7 +69415,7 @@
         "27"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kuj43s/5bcd1899-37c3-4407-990d-45429ab39288/c6479080-dfdd-11ef-b591-c9e5bc844889/file-jaoe38c1m6kuj43t.png?format=png)\n\nDirection ratio of \n\n$ \\begin{aligned} \\mathrm{AB} \\equiv(2-1,-1+2,2-1) =(1,1,1) \\end{aligned} $ \n\nEquation of $ A B $ \n\n$ \\begin{array}{l} \\frac{x-1}{1}=\\frac{y+2}{1}=\\frac{z-1}{1}=D(\\text { say }) \\\\\\\\ D \\equiv(\\lambda+1, \\lambda-2, \\lambda+1)=D(\\alpha, \\beta, \\gamma) \\\\\\\\ \\alpha=\\lambda+1, \\beta=\\lambda-2, \\gamma=\\lambda+1 \\end{array} $ \n\nDirection ratio of $ C D=\\alpha-1, \\beta-2, \\gamma-3 $ $ A B \\perp C D $ \n\n$ \\alpha-1+\\beta-2+\\gamma-3=0 $ \n\n$ \\alpha+\\beta+\\gamma=6 $ \n\n$ 3 \\lambda=6 \\Rightarrow \\lambda=2 $ \n\n$ \\alpha=3, \\beta=0, \\gamma=3 $ \n\n$ \\alpha^{2}+\\beta^{2}+\\gamma^{2}=9+0+9=18 $",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_a506e457793ce51848fda114.png)\n\nDirection ratio of \n\n$ \\begin{aligned} \\mathrm{AB} \\equiv(2-1,-1+2,2-1) =(1,1,1) \\end{aligned} $ \n\nEquation of $ A B $ \n\n$ \\begin{array}{l} \\frac{x-1}{1}=\\frac{y+2}{1}=\\frac{z-1}{1}=D(\\text { say }) \\\\\\\\ D \\equiv(\\lambda+1, \\lambda-2, \\lambda+1)=D(\\alpha, \\beta, \\gamma) \\\\\\\\ \\alpha=\\lambda+1, \\beta=\\lambda-2, \\gamma=\\lambda+1 \\end{array} $ \n\nDirection ratio of $ C D=\\alpha-1, \\beta-2, \\gamma-3 $ $ A B \\perp C D $ \n\n$ \\alpha-1+\\beta-2+\\gamma-3=0 $ \n\n$ \\alpha+\\beta+\\gamma=6 $ \n\n$ 3 \\lambda=6 \\Rightarrow \\lambda=2 $ \n\n$ \\alpha=3, \\beta=0, \\gamma=3 $ \n\n$ \\alpha^{2}+\\beta^{2}+\\gamma^{2}=9+0+9=18 $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -69493,7 +69493,7 @@
         "0"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6kukexy/58a714b7-8797-4209-b0c1-2199858dea2a/ea75f460-dfdd-11ef-b591-c9e5bc844889/file-jaoe38c1m6kukexz.png?format=png)\n\nDirection ratio of $ P M=3,1,-5 $ \n\nLet equation of plane passing through \n\n$ \\begin{array}{l} \\left(x_{1}, y_{1}, z_{1}\\right) \\\\\\\\ 3\\left(x-x_{1}\\right)+1\\left(y-y_{1}\\right)-5\\left(z-z_{1}\\right)=0 \\\\\\\\ 3 x+y-5 z=3 x_{1}+y_{1}-5 z_{1} \\end{array} $ \n\n$ M(1,0,-2) $ lies on the plane \n\n$ \\begin{aligned} & 13=3 x_{1}+y_{1}-5 z_{1} \\\\\\\\ \\Rightarrow \\quad & 3 x+y-5 z=13 \\end{aligned} $ \n\nintercept on axis is \n\n$$ \\begin{gathered} \\frac{13}{3}, 13, \\frac{-13}{5} \\\\\\\\ 3 a+b+5 c=13+13-13=13 \\end{gathered} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_1dcc0ac21c46a9a6a734cd46.png)\n\nDirection ratio of $ P M=3,1,-5 $ \n\nLet equation of plane passing through \n\n$ \\begin{array}{l} \\left(x_{1}, y_{1}, z_{1}\\right) \\\\\\\\ 3\\left(x-x_{1}\\right)+1\\left(y-y_{1}\\right)-5\\left(z-z_{1}\\right)=0 \\\\\\\\ 3 x+y-5 z=3 x_{1}+y_{1}-5 z_{1} \\end{array} $ \n\n$ M(1,0,-2) $ lies on the plane \n\n$ \\begin{aligned} & 13=3 x_{1}+y_{1}-5 z_{1} \\\\\\\\ \\Rightarrow \\quad & 3 x+y-5 z=13 \\end{aligned} $ \n\nintercept on axis is \n\n$$ \\begin{gathered} \\frac{13}{3}, 13, \\frac{-13}{5} \\\\\\\\ 3 a+b+5 c=13+13-13=13 \\end{gathered} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
