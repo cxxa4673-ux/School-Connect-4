@@ -18,7 +18,7 @@ PY
   )
   echo "$BANK: $remaining unique CDN URLs remaining"
   if [ "$remaining" -eq 0 ]; then break; fi
-  python3 scripts/localize-pyq-images.py "$path" --limit 100 --attempts 150
+  python3 scripts/localize-pyq-images.py "$path" --limit 100 --attempts 150 --workers 4
   node scripts/check-question-assets.mjs
   git add "$path" "public/question-assets/$BANK"
   if git diff --cached --quiet; then echo 'No progress' >&2; exit 1; fi

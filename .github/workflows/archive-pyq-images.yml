@@ -1,3 +1,4 @@
+# Four bounded parallel image downloads per checkpoint.
 name: Archive PYQ images
 on:
   push:

@@ -24,4 +24,28 @@ assert not m.safe_url('https://example.com/fake.png')
 try: m.SafeRedirect().redirect_request(None, None, 302, '', {}, 'https://example.com/fake.png')
 except HTTPError: pass
 else: raise AssertionError('unsafe redirect accepted')
+# Exercise bounded parallel downloads, including a failed URL, without network.
+import json
+import sys
+import tempfile
+from unittest.mock import patch
+with tempfile.TemporaryDirectory(dir=m.ROOT / 'data/question-banks') as tmp:
+    folder = Path(tmp)
+    bank = folder / 'bank.json'
+    assets = m.ROOT / 'public/question-assets' / folder.name
+    urls = [f'https://app-content.cdn.examgoal.net/image/test-{i}.png' for i in range(5)]
+    bank.write_text(json.dumps({'questions': [{'questionText': ' '.join(urls)}]}))
+    def fake_fetch(url, timeout):
+        if 'test-0' in url: raise OSError('unavailable')
+        return b'\x89PNG\r\n\x1a\nvalid', '.png'
+    try:
+        with patch.object(m, 'fetch', side_effect=fake_fetch), patch.object(sys, 'argv', ['localize', str(bank), '--limit', '2', '--attempts', '4', '--workers', '4', '--delay', '0']):
+            m.main()
+        result = json.loads(bank.read_text())['questions'][0]['questionText']
+        assert urls[0] in result and urls[3] in result and urls[4] in result
+        assert urls[1] not in result and urls[2] not in result
+        assert len(list(assets.iterdir())) == 2
+    finally:
+        import shutil
+        shutil.rmtree(assets, ignore_errors=True)
 print('Localizer offline checks passed')

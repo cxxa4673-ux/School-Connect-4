@@ -9,6 +9,7 @@ Back up or commit the bank before running it. Source material and images may
 be copyrighted; verify permission before redistributing them.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -95,9 +96,10 @@ def main():
     parser.add_argument('--limit', type=int, default=100, help='maximum successful downloads')
     parser.add_argument('--attempts', type=int, default=200, help='maximum attempted URLs')
     parser.add_argument('--timeout', type=int, default=15)
-    parser.add_argument('--delay', type=float, default=0.2)
+    parser.add_argument('--delay', type=float, default=0.2, help='pause between request batches')
+    parser.add_argument('--workers', type=int, default=1, help='parallel requests (1 to 4)')
     args = parser.parse_args()
-    if args.limit < 1 or args.attempts < 1 or args.timeout < 1 or args.delay < 0: parser.error('invalid limits')
+    if args.limit < 1 or args.attempts < 1 or args.timeout < 1 or args.delay < 0 or not 1 <= args.workers <= 4: parser.error('invalid limits')
     bank = (ROOT / args.bank).resolve()
     allowed = (ROOT / 'data/question-banks').resolve()
     if not bank.is_relative_to(allowed) or bank.suffix != '.json' or bank.name == 'manifest.json': parser.error('bank must be a question bank JSON under data/question-banks')
@@ -107,19 +109,26 @@ def main():
     asset_dir = ROOT / 'public/question-assets' / bank.parent.name
     asset_dir.mkdir(parents=True, exist_ok=True)
     replacements = {}; failures = []; attempts = 0
-    for url in urls:
-        if len(replacements) >= args.limit or attempts >= args.attempts: break
-        attempts += 1
-        try:
-            img, ext = fetch(url, args.timeout)
-            name = 'img_' + hashlib.sha256(url.encode('utf-8')).hexdigest()[:24] + ext
-            path = asset_dir / name
-            if path.exists() and path.read_bytes() != img: raise ValueError('existing asset differs')
-            if not path.exists(): atomic_write(path, img)
-            replacements[url] = f'/question-assets/{bank.parent.name}/{name}'
-        except (OSError, ValueError, urllib.error.URLError) as exc:
-            failures.append((url, str(exc)))
-        if args.delay: time.sleep(args.delay)
+    # Process small bounded waves: no more than four requests at once and
+    # never exceed either the success or attempt cap. File writes and JSON
+    # rewrites remain serialized; failures are never replaced by local links.
+    with ThreadPoolExecutor(max_workers=args.workers) as executor:
+        while attempts < len(urls) and attempts < args.attempts and len(replacements) < args.limit:
+            size = min(args.workers, len(urls) - attempts, args.attempts - attempts, args.limit - len(replacements))
+            batch = urls[attempts:attempts + size]
+            attempts += size
+            futures = [(url, executor.submit(fetch, url, args.timeout)) for url in batch]
+            for url, future in futures:
+                try:
+                    img, ext = future.result()
+                    name = 'img_' + hashlib.sha256(url.encode('utf-8')).hexdigest()[:24] + ext
+                    path = asset_dir / name
+                    if path.exists() and path.read_bytes() != img: raise ValueError('existing asset differs')
+                    if not path.exists(): atomic_write(path, img)
+                    replacements[url] = f'/question-assets/{bank.parent.name}/{name}'
+                except (OSError, ValueError, urllib.error.URLError) as exc:
+                    failures.append((url, str(exc)))
+            if args.delay: time.sleep(args.delay)
     if replacements:
         data['questions'] = rewrite(data['questions'], replacements)
         atomic_write(bank, (json.dumps(data, ensure_ascii=False, indent=2) + '\n').encode('utf-8'))
