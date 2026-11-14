@@ -33431,7 +33431,7 @@
         "Kinetic friction, towards east"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nInitially the person is at rest, after that start walking toward east.\n\nPerson does not skid or slip.\n\nWe know that, when we walk, our feet are pushing backward and therefore friction opposes this motion of pushing.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbukycw/970ee22d-f120-4123-af6c-3ea22bc8b2e7/6f441f00-6580-11f0-acc4-cdc0d5c606d2/file-jaoe38c1mdbukycx.png?format=png)\n\nSo, the direction of friction is opposite to walking i.e., east direction.\n\nAs the person does not skid or slip or roll the friction force which is acting on him is static in nature.\n\nHence, friction force is static and toward east in nature.",
+      "explanation": "Given,\n\nInitially the person is at rest, after that start walking toward east.\n\nPerson does not skid or slip.\n\nWe know that, when we walk, our feet are pushing backward and therefore friction opposes this motion of pushing.\n\n![fig](/question-assets/tg-eapcet-pyq/img_2ecb2a993d7fcb54941a72ee.png)\n\nSo, the direction of friction is opposite to walking i.e., east direction.\n\nAs the person does not skid or slip or roll the friction force which is acting on him is static in nature.\n\nHence, friction force is static and toward east in nature.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33509,7 +33509,7 @@
         "South-East"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nEach step distance is equal.\n\n1st $\\rightarrow 2$ step towards east.\n\n2nd $\\rightarrow$ take right and walks 4 steps south\n\n3rd $\\rightarrow$ take right and walks 6 steps towards west.\n\n4th $\\rightarrow$ take right and walks.\n\nTotal steps $=20$.\n\nDraw the given data,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbunhvp/7651bca2-008a-4409-b268-4d2ebe081fe1/b5f70750-6580-11f0-acc4-cdc0d5c606d2/file-jaoe38c1mdbunhvq.png?format=png)\n\nAt last turn, person travels\n\n$$ =20-6+4+2=8 \\text { steps } $$\n\nThus, final direction is north west.",
+      "explanation": "Given,\n\nEach step distance is equal.\n\n1st $\\rightarrow 2$ step towards east.\n\n2nd $\\rightarrow$ take right and walks 4 steps south\n\n3rd $\\rightarrow$ take right and walks 6 steps towards west.\n\n4th $\\rightarrow$ take right and walks.\n\nTotal steps $=20$.\n\nDraw the given data,\n\n![fig](/question-assets/tg-eapcet-pyq/img_b8ff888e9fd71b7c36b86792.png)\n\nAt last turn, person travels\n\n$$ =20-6+4+2=8 \\text { steps } $$\n\nThus, final direction is north west.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33613,7 +33613,7 @@
         "$i+e+2 A$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nAngle of incidence $=i$\n\nAngle of emergence $=e$\n\nAngle of prism $=A$\n\nLet angle of deviation $=\\delta$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbvratj/24f97fb0-6f5d-431b-8c9a-9b09adb36b4d/08e0a080-6585-11f0-b7e0-23cce4b4b26a/file-jaoe38c1mdbvratk.png?format=png)\n\n$$ \\begin{aligned} & P Q=\\text { incident ray } \\\\ & R S=\\text { emergent ray } \\end{aligned} $$\n\nAngle of deviation = the angle between the direction of incident ray and the emergent ray.\n\n$$ \\begin{gathered} \\delta=\\angle U T S=\\angle T Q R+\\angle T R Q[\\text { From } \\triangle T Q R] \\\\ \\delta=(\\angle T Q V-\\angle R Q V)+(\\angle T R V-\\angle Q R V) \\\\ \\delta=(i-r)+(e-r)\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\end{gathered} $$\n\nNow sum of angle of quadilateral $A Q V R=360^{\\circ}$\n\n$$ \\angle A Q V=\\angle A R V=90^{\\circ} $$\n\n$$So, \\angle A+\\angle Q V R=180^{\\circ} $$\n\nFrom $\\triangle Q R V$\n\n$$ \\begin{aligned} & r+r^{\\prime}+\\angle Q V R=180^{\\circ} \\\\ & r+r^{\\prime}=A \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom Eq. (i)\n\n$$ \\delta=i+e-(r+r) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\nPut the value of ( $r+r$ ) in Eq. (iii)\n\n$$ \\delta=i+e-A $$",
+      "explanation": "Given,\n\nAngle of incidence $=i$\n\nAngle of emergence $=e$\n\nAngle of prism $=A$\n\nLet angle of deviation $=\\delta$\n\n![fig](/question-assets/tg-eapcet-pyq/img_f744f0b38494bb35c0a271d3.png)\n\n$$ \\begin{aligned} & P Q=\\text { incident ray } \\\\ & R S=\\text { emergent ray } \\end{aligned} $$\n\nAngle of deviation = the angle between the direction of incident ray and the emergent ray.\n\n$$ \\begin{gathered} \\delta=\\angle U T S=\\angle T Q R+\\angle T R Q[\\text { From } \\triangle T Q R] \\\\ \\delta=(\\angle T Q V-\\angle R Q V)+(\\angle T R V-\\angle Q R V) \\\\ \\delta=(i-r)+(e-r)\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\end{gathered} $$\n\nNow sum of angle of quadilateral $A Q V R=360^{\\circ}$\n\n$$ \\angle A Q V=\\angle A R V=90^{\\circ} $$\n\n$$So, \\angle A+\\angle Q V R=180^{\\circ} $$\n\nFrom $\\triangle Q R V$\n\n$$ \\begin{aligned} & r+r^{\\prime}+\\angle Q V R=180^{\\circ} \\\\ & r+r^{\\prime}=A \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom Eq. (i)\n\n$$ \\delta=i+e-(r+r) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\nPut the value of ( $r+r$ ) in Eq. (iii)\n\n$$ \\delta=i+e-A $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33812,7 +33812,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Evening Shift",
-      "questionText": "A rod of length $L$ and negligible mass is suspended by two identical strings $A B$ and $C D$ as shown in the figure A mass $M$ is suspended from point $O$ which is at a distance $x$ from $B$. If the frequency of the first harmonic of $A B$ is equal to the frequency of the second harmonic of $C D$, then the value of $x$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbut51f/73b8b991-578f-494c-a39f-482ad817d58b/52e68130-6581-11f0-acc4-cdc0d5c606d2/file-jaoe38c1mdbut51g.png?format=png)",
+      "questionText": "A rod of length $L$ and negligible mass is suspended by two identical strings $A B$ and $C D$ as shown in the figure A mass $M$ is suspended from point $O$ which is at a distance $x$ from $B$. If the frequency of the first harmonic of $A B$ is equal to the frequency of the second harmonic of $C D$, then the value of $x$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_31e6dd5ebbf700e0f5e022f8.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{L}{5}$",
@@ -33821,7 +33821,7 @@
         "$\\frac{L}{g}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nLength of $\\operatorname{rod} B D=L$\n\nLength of string $A B=C D=1$\n\nMass suspended $=M$\n\nLength of $B O=x$\n\n$$ \\text { Length of } O D=L-x $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbv14ag/eae75d9b-8fbb-47ae-8ef1-e692eac6a88c/30cb7780-6582-11f0-acc4-cdc0d5c606d2/file-jaoe38c1mdbv14ah.png?format=png)\n\nFrequency of 1st harmonics of $A B=$ Frequency of 2nd harmonics of $C D$. Let $T_{A B}$ is tension in string $A B . T_{C D}$ is the tension in string $C D$.\n\nFrequency of 1st harmonics of $A B$ is given by\n\n$$ f=\\frac{1}{2 l} \\sqrt{\\frac{T_{A B}}{m}}, l=\\text { length of string }\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) $$\n\nFrequency of 2nd harmonics of $C D$\n\n$$ f=\\frac{2}{2} \\sqrt{\\frac{T_{C D}}{m}}=\\frac{1}{l} \\sqrt{\\frac{T_{C D}}{m}}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) $$\n\nEq. (i) $=$ Eq. (ii) (given)\n\n$$ \\begin{aligned} \\Rightarrow & \\frac{1}{2 l} \\sqrt{\\frac{T_{A B}}{m}}  =\\frac{1}{l} \\sqrt{\\frac{T_{C D}}{m}} \\\\ \\Rightarrow & T_{A B}  =4 T_{C D}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii) \\end{aligned} $$\n\nFor rotational equilibrium of massless rod, taking torque at point $O$.\n\n$$ \\begin{aligned} & \\tau=r \\times F(\\text { Here } F=\\text { Tension }) \\\\ & T_{A B} \\times(X)=T_{C D}(L-X) \\end{aligned} $$\n\nPut value of $T_{A B}$, then\n\n$$ X=L / 5 $$",
+      "explanation": "Given,\n\nLength of $\\operatorname{rod} B D=L$\n\nLength of string $A B=C D=1$\n\nMass suspended $=M$\n\nLength of $B O=x$\n\n$$ \\text { Length of } O D=L-x $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_2b3908258b73def26a82559a.png)\n\nFrequency of 1st harmonics of $A B=$ Frequency of 2nd harmonics of $C D$. Let $T_{A B}$ is tension in string $A B . T_{C D}$ is the tension in string $C D$.\n\nFrequency of 1st harmonics of $A B$ is given by\n\n$$ f=\\frac{1}{2 l} \\sqrt{\\frac{T_{A B}}{m}}, l=\\text { length of string }\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) $$\n\nFrequency of 2nd harmonics of $C D$\n\n$$ f=\\frac{2}{2} \\sqrt{\\frac{T_{C D}}{m}}=\\frac{1}{l} \\sqrt{\\frac{T_{C D}}{m}}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) $$\n\nEq. (i) $=$ Eq. (ii) (given)\n\n$$ \\begin{aligned} \\Rightarrow & \\frac{1}{2 l} \\sqrt{\\frac{T_{A B}}{m}}  =\\frac{1}{l} \\sqrt{\\frac{T_{C D}}{m}} \\\\ \\Rightarrow & T_{A B}  =4 T_{C D}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii) \\end{aligned} $$\n\nFor rotational equilibrium of massless rod, taking torque at point $O$.\n\n$$ \\begin{aligned} & \\tau=r \\times F(\\text { Here } F=\\text { Tension }) \\\\ & T_{A B} \\times(X)=T_{C D}(L-X) \\end{aligned} $$\n\nPut value of $T_{A B}$, then\n\n$$ X=L / 5 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33899,7 +33899,7 @@
         "Anisole"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Anisole\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdetapm7/656d6921-3636-4fd7-b718-0cb870cb9949/c33dbbf0-6721-11f0-9033-65045f745a44/file-jaoe38c1mdetapm8.png?format=png)\ndoesn't react with \n\nsodium metal as it anisole doesn't contain acidic hydrogen.",
+      "explanation": "Anisole\n![fig](/question-assets/tg-eapcet-pyq/img_e63ceff3fa45063a8dcf530a.png)\ndoesn't react with \n\nsodium metal as it anisole doesn't contain acidic hydrogen.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33971,9 +33971,9 @@
       "questionText": "Which of the following represents Gatterman-Koch reaction?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdetciv7/f9b5fd50-32b6-4748-9160-8ac6759bb0fc/f5a52d30-6721-11f0-9033-65045f745a44/file-jaoe38c1mdetciv8.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdetcu2j/61e5c6f4-52a6-43be-8a33-7ec8b71fc003/fe4cc0b0-6721-11f0-9033-65045f745a44/file-jaoe38c1mdetcu2k.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdetd4kg/459c3790-305b-4099-8921-40d66f16b000/0668b600-6722-11f0-9033-65045f745a44/file-jaoe38c1mdetd4kh.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_08e3caea7dc7a89612f84f82.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7f896fb593aecd8d79544392.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_00dfb9c9466634adc34b4dc1.png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdetdfkv/7c9edf37-1d1d-41c5-9637-9d2960e9cfd5/0eea4af0-6722-11f0-9033-65045f745a44/file-jaoe38c1mdetdfkw.png?format=png)"
       ],
       "correctOptionIndex": 2,
@@ -33994,16 +33994,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Evening Shift",
-      "questionText": "What is the major product ' $C$ ' in the following sequence of reactions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcvztdw/c76c58f0-c2cf-49f2-b43d-8e79fe050e68/be574440-6612-11f0-83b3-674cab928ce0/file-jaoe38c1mdcvztdx.png?format=png)",
+      "questionText": "What is the major product ' $C$ ' in the following sequence of reactions?\n\n![fig](/question-assets/tg-eapcet-pyq/img_4ccf043a9122ed19721e9147.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcw04qm/77b80592-ead1-4441-8d73-40359422c81c/c71c71e0-6612-11f0-83b3-674cab928ce0/file-jaoe38c1mdcw04qn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcw0hay/3822b5a6-a1b1-4f7e-ad78-5a353476ade8/d0d12fa0-6612-11f0-83b3-674cab928ce0/file-jaoe38c1mdcw0haz.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcw0rqm/f4987c5f-a995-496d-b367-f82b8f41c854/d8e0c8e0-6612-11f0-83b3-674cab928ce0/file-jaoe38c1mdcw0rqn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcw132r/40504169-56b4-4a79-bd9e-0f69af81931b/e1a2e940-6612-11f0-83b3-674cab928ce0/file-jaoe38c1mdcw132s.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_c56111f71f0b3f5cdaaa28eb.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_28d936749a86c2cfff3209bf.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_e8c113c22988b32a6cae6b6d.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_22b540eecd5c5c83e3ff0b32.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "1, 2-dibromoethane reacts with alcoholic KOH followed by $\\mathrm{NaNH}_2$ to give ethyne as product $A$.\n\n$A$ undergoes hydration in presence of $\\mathrm{Hg}^{2+} / \\mathrm{H}^{+}$to give unsaturated alcohol ${ }^{\\prime} B .^{\\prime} B$ ' undergoes tautomerism to form ' $C$ as major product.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdesqnxc/b7a1ab5a-7070-4e2a-a857-1af06a27275f/95c09a00-671f-11f0-9033-65045f745a44/file-jaoe38c1mdesqnxd.png?format=png)",
+      "explanation": "1, 2-dibromoethane reacts with alcoholic KOH followed by $\\mathrm{NaNH}_2$ to give ethyne as product $A$.\n\n$A$ undergoes hydration in presence of $\\mathrm{Hg}^{2+} / \\mathrm{H}^{+}$to give unsaturated alcohol ${ }^{\\prime} B .^{\\prime} B$ ' undergoes tautomerism to form ' $C$ as major product.\n\n![fig](/question-assets/tg-eapcet-pyq/img_27e544a055a7ab34d9da78dd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34075,13 +34075,13 @@
       "questionText": "The functional group present in asparagine, a non-essential amino acid, are",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet24fg/d2ac2824-5f92-4cbc-8a5a-241882f131df/d466b2c0-6720-11f0-9033-65045f745a44/file-jaoe38c1mdet24fh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet2dgc/badb20eb-85ef-40d5-ac85-2b0074f8d2c7/db5f84d0-6720-11f0-9033-65045f745a44/file-jaoe38c1mdet2dgd.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet2ow0/76ddd623-98fc-436e-9ceb-7881846994c6/e434b800-6720-11f0-9033-65045f745a44/file-jaoe38c1mdet2ow1.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet302p/34754311-3e59-450e-b271-c5234a0f0a8e/ecd8c910-6720-11f0-9033-65045f745a44/file-jaoe38c1mdet302q.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_7ffd199622976a96c8f67405.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_ac62e21da7ee05806bef4458.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_44ce04f58d0d122cbd054ba8.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_831a246609d8441a45230fc1.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The asparagine amino acid consists of an alpha-amino group ( $-\\mathrm{NH}_2$ ), an alpha carboxylic group $(-\\mathrm{COOH})$ and a side chain of\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet3i8x/cfd9a7d2-81b8-470d-acd5-e756c49abbfe/fae28910-6720-11f0-9033-65045f745a44/file-jaoe38c1mdet3i8y.png?format=png)",
+      "explanation": "The asparagine amino acid consists of an alpha-amino group ( $-\\mathrm{NH}_2$ ), an alpha carboxylic group $(-\\mathrm{COOH})$ and a side chain of\n\n![fig](/question-assets/tg-eapcet-pyq/img_f7b3aa52fe6ca6dedff1e557.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34133,7 +34133,7 @@
         "$1,3,2,0$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdeqftts/aa86ae3f-5c78-469a-bcdb-f7df184a2022/9626ec00-6716-11f0-a4d9-bf6941f8810a/file-jaoe38c1mdeqfttt.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdeqg6k7/1f0c1e95-6227-4551-84de-0784177516a5/9ffd3b80-6716-11f0-a4d9-bf6941f8810a/file-jaoe38c1mdeqg6k8.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_4a6c07d5eaa0e220ee5c95aa.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_98dce9994911483a6252fe00.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34159,7 +34159,7 @@
         "$\\mathrm{S}_6<\\mathrm{P}_4<\\mathrm{S}_8<\\mathrm{O}_3$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The correct order of bond angles is \n\n$$ \\mathrm{P}_4<\\mathrm{S}_6<\\mathrm{S}_8<\\mathrm{O}_3 $$\n\nIn $\\mathrm{P}_4$, the four $s p^3$ hybridised P -atom lie at corner of regular tetrahedron with $\\angle \\mathrm{PPP}=60^{\\circ}$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcye0y8/8a6531a0-1a85-4a79-80e5-6a2402f6ca2d/1bc55500-661c-11f0-8638-e383e0a8101f/file-jaoe38c1mdcye0y9.png?format=png)\n\nIn $\\mathrm{S}_8$, the eight S -atoms arranged in crown shaped structure with $\\angle S S S=107^{\\circ}$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcyg5sl/360f98f9-3e7e-4052-8335-8f2d3190b3eb/5721b670-661c-11f0-8638-e383e0a8101f/file-jaoe38c1mdcyg5sn.png?format=png)\n\nIn $\\mathrm{S}_6$, the six S -atoms arranged in chair form with\n\n$$ \\angle S S S=102.2^{\\circ} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcyiqdw/f4c0cd56-bd97-4030-8e6f-3ab76e89a608/9ea7cd40-661c-11f0-8638-e383e0a8101f/file-jaoe38c1mdcyiqdx.png?format=png)\n\nIn $\\mathrm{O}_3$, hybridisation of oxygen atom is $s p^2$. So, angle between 0 -atom will be $120^{\\circ}$ but due to presence of one lone pair, the bond angle decreases from $120^{\\circ}$ to $116.8^{\\circ}$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdesvn05/7c92f008-39b0-48ef-9eb7-e33785225a70/2015f650-6720-11f0-9033-65045f745a44/file-jaoe38c1mdesvn06.png?format=png)",
+      "explanation": "The correct order of bond angles is \n\n$$ \\mathrm{P}_4<\\mathrm{S}_6<\\mathrm{S}_8<\\mathrm{O}_3 $$\n\nIn $\\mathrm{P}_4$, the four $s p^3$ hybridised P -atom lie at corner of regular tetrahedron with $\\angle \\mathrm{PPP}=60^{\\circ}$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_d8a46fc4914fe191563e035b.png)\n\nIn $\\mathrm{S}_8$, the eight S -atoms arranged in crown shaped structure with $\\angle S S S=107^{\\circ}$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_2a06202683fa67414f9277b8.png)\n\nIn $\\mathrm{S}_6$, the six S -atoms arranged in chair form with\n\n$$ \\angle S S S=102.2^{\\circ} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_2a928ec0936af78a95ecf151.png)\n\nIn $\\mathrm{O}_3$, hybridisation of oxygen atom is $s p^2$. So, angle between 0 -atom will be $120^{\\circ}$ but due to presence of one lone pair, the bond angle decreases from $120^{\\circ}$ to $116.8^{\\circ}$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_230517beb4983cbf48120c9e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34367,7 +34367,7 @@
         "$\\mathrm{Na}_2\\left[\\mathrm{NiCl}_4\\right]$ - Paramagnetic"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$\\operatorname{In}\\left[\\mathrm{Cr}\\left(\\mathrm{H}_2 \\mathrm{O}\\right)_6\\right] \\mathrm{Br}_2$, oxidation state of Cr is +2\n\nThe electronic configuration of $\\mathrm{Cr}^{2+}=[\\mathrm{Ar}], 3 d^4 4 s^0 4 p^0 4 d$\n\n$$ \\left[\\mathrm{Cr}\\left(\\mathrm{H}_2 \\mathrm{O}\\right)_6\\right]^{2+} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdesxgai/f2f78ba8-1e5c-4d31-92c8-13245b13b473/5284e1a0-6720-11f0-9033-65045f745a44/file-jaoe38c1mdesxgaj.png?format=png)\n\nSince, there are four unpaired electrons, thus the complex would be paramagnetic.\n\nIn $\\mathrm{Na}_4\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]$ oxidation state of Fe is +2\n\n$$ \\mathrm{Fe}^{2+}=[\\mathrm{Ar}], 3 d^6, 4 s^0, 4 p^0 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdesypcx/00d528ef-7991-4ff9-b99c-85a21cc113b0/75551510-6720-11f0-9033-65045f745a44/file-jaoe38c1mdesypcy.png?format=png)\n\nNo unpaired electrons are there. Thus the complex will be diamagnetic. In $\\left[\\mathrm{Ni}(\\mathrm{CO})_4\\right]$ oxidation state of Ni is 0 .\n\n$$ \\mathrm{Ni}^0=[\\mathrm{Ar}], 3 d^8 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdeszbkq/794d40d3-e1f3-4bb1-8b36-d32381708c87/867e8ba0-6720-11f0-9033-65045f745a44/file-jaoe38c1mdeszbkr.png?format=png)\n\nNo unpaired electrons are there. Thus the complex will be diamagnetic.\n\nIn $\\mathrm{Na}_2\\left[\\mathrm{NiCl}_4\\right]$ oxidation state of Ni is +2\n\n$$ \\mathrm{Ni}^{2+}=[\\mathrm{Ar}], 3 d^8 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet0kv7/09a4dbff-4633-4413-be7d-272462d6f75c/a97aff30-6720-11f0-9033-65045f745a44/file-jaoe38c1mdet0kv8.png?format=png)\n\nSince, there are 2 unpaired electrons. Thus, the complex is paramagnetic. Thus, the incorrect match is $\\left[\\mathrm{Ni}(\\mathrm{CO})_4\\right]$ paramagnetic.",
+      "explanation": "$\\operatorname{In}\\left[\\mathrm{Cr}\\left(\\mathrm{H}_2 \\mathrm{O}\\right)_6\\right] \\mathrm{Br}_2$, oxidation state of Cr is +2\n\nThe electronic configuration of $\\mathrm{Cr}^{2+}=[\\mathrm{Ar}], 3 d^4 4 s^0 4 p^0 4 d$\n\n$$ \\left[\\mathrm{Cr}\\left(\\mathrm{H}_2 \\mathrm{O}\\right)_6\\right]^{2+} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_377b7d0b2ce9844f4231c4f0.png)\n\nSince, there are four unpaired electrons, thus the complex would be paramagnetic.\n\nIn $\\mathrm{Na}_4\\left[\\mathrm{Fe}(\\mathrm{CN})_6\\right]$ oxidation state of Fe is +2\n\n$$ \\mathrm{Fe}^{2+}=[\\mathrm{Ar}], 3 d^6, 4 s^0, 4 p^0 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1363dee949ed76dd056f95bb.png)\n\nNo unpaired electrons are there. Thus the complex will be diamagnetic. In $\\left[\\mathrm{Ni}(\\mathrm{CO})_4\\right]$ oxidation state of Ni is 0 .\n\n$$ \\mathrm{Ni}^0=[\\mathrm{Ar}], 3 d^8 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_4276eda8bdd05e146dbd07f3.png)\n\nNo unpaired electrons are there. Thus the complex will be diamagnetic.\n\nIn $\\mathrm{Na}_2\\left[\\mathrm{NiCl}_4\\right]$ oxidation state of Ni is +2\n\n$$ \\mathrm{Ni}^{2+}=[\\mathrm{Ar}], 3 d^8 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0682c39cdf3539c1e9e7f077.png)\n\nSince, there are 2 unpaired electrons. Thus, the complex is paramagnetic. Thus, the incorrect match is $\\left[\\mathrm{Ni}(\\mathrm{CO})_4\\right]$ paramagnetic.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34436,7 +34436,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Evening Shift",
-      "questionText": "$$ \\text { Consider the following three resonance structures } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcy5b1u/a4b0cbc7-2695-4ebb-b36f-749df0873034/294a7120-661b-11f0-8638-e383e0a8101f/file-jaoe38c1mdcy5b1v.png?format=png)\n\nThe correct order of their stabilities is",
+      "questionText": "$$ \\text { Consider the following three resonance structures } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_7626e5447d3b789fb3aa4a64.png)\n\nThe correct order of their stabilities is",
       "questionType": "single_correct",
       "options": [
         "II $>$ I $>$ III",
@@ -34465,10 +34465,10 @@
       "questionText": "Which of the following reaction represents swarts reaction?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet60pa/a09de162-05f6-4f94-8ac8-73edd4ebc0ca/40c269f0-6721-11f0-9033-65045f745a44/file-jaoe38c1mdet60pb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet5n4m/5ecaea6d-1536-464c-9229-61d1eb3a75fe/3645ef60-6721-11f0-9033-65045f745a44/file-jaoe38c1mdet5n4n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet4m91/c6bc8008-4e68-4c04-9a2a-9b46728af520/19c94d50-6721-11f0-9033-65045f745a44/file-jaoe38c1mdet4m92.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdet4z3t/f947e6a0-a45b-4820-9e2c-2f036c1a325a/23b76a90-6721-11f0-9033-65045f745a44/file-jaoe38c1mdet4z3u.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_d458478031083324fb1a2b79.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_1676a6fdd7eb9028c061da25.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_1ae75e4f8eb28cf4f53373a3.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a25af00d276c6ca0e45adca5.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Swart's reaction is used for synthesis of alkyl fluorides from alkyl bromides.\n\n$$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{Br} \\xrightarrow{\\mathrm{CoF}_2} \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{~F} $$",
@@ -34488,16 +34488,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Evening Shift",
-      "questionText": "$$ \\text { Identify ' } Z \\text { ' in the following reaction sequence } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcvp1gn/3de593d1-6bb7-497f-a59c-ef2293371509/92addb70-6611-11f0-83b3-674cab928ce0/file-jaoe38c1mdcvp1go.png?format=png)",
+      "questionText": "$$ \\text { Identify ' } Z \\text { ' in the following reaction sequence } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_c9868773eb8416d783bff8e5.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcvpd2n/487a4906-d1a9-4d21-bfe6-6c753f0ebc03/9ba5fff0-6611-11f0-83b3-674cab928ce0/file-jaoe38c1mdcvpd2o.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcvppw9/6f45bf67-6e49-43c3-8f25-e71ca1ce604f/a58db490-6611-11f0-83b3-674cab928ce0/file-jaoe38c1mdcvppwa.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcvq1sl/4e8c4cac-1773-49c7-958e-434944b65e4e/aebe9c50-6611-11f0-83b3-674cab928ce0/file-jaoe38c1mdcvq1sm.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcvqdaf/13f99100-7b85-4a13-b60e-6addcde664bf/b79fdd70-6611-11f0-83b3-674cab928ce0/file-jaoe38c1mdcvqdag.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_1bda4b50faebe21e4ef3b4f0.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_0a26251c19456e4f7d592a33.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7e62c31dd3e2fecc2e0c4a7a.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_2433690b87f372e1c63c2810.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "2 molecules of bromopropane when treated with sodium ( Na ) in presence of ether to give $n$-hexane $(X)$. $(X)$ reacts with $\\mathrm{Mo}_2 \\mathrm{O}_3$ at high temperature 773 K and pressure $10-20$ atm to give benzene $(Y)$ as product. Further $(Y)$ reacts with methyl chloride in presence of anhy. $\\mathrm{AlCl}_3$ to give methylbenzene or toluene ( Z ).\n\nThe reaction is as follows:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdespriv/7e2e13e8-3293-4846-a7a0-f3b4e3e31ce3/7cb8fa70-671f-11f0-9033-65045f745a44/file-jaoe38c1mdespriw.png?format=png)",
+      "explanation": "2 molecules of bromopropane when treated with sodium ( Na ) in presence of ether to give $n$-hexane $(X)$. $(X)$ reacts with $\\mathrm{Mo}_2 \\mathrm{O}_3$ at high temperature 773 K and pressure $10-20$ atm to give benzene $(Y)$ as product. Further $(Y)$ reacts with methyl chloride in presence of anhy. $\\mathrm{AlCl}_3$ to give methylbenzene or toluene ( Z ).\n\nThe reaction is as follows:\n\n![fig](/question-assets/tg-eapcet-pyq/img_34cd427488fdc5bca12a48a1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34514,7 +34514,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Evening Shift",
-      "questionText": "$$ \\text { The IUPAC name of the following compound is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcxwfyg/8b8adfaf-75af-49c7-8c6f-7bf169ca9c20/32cc2d70-661a-11f0-8638-e383e0a8101f/file-jaoe38c1mdcxwfyh.png?format=png)",
+      "questionText": "$$ \\text { The IUPAC name of the following compound is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_52889679feea7fe15f929a1f.png)",
       "questionType": "single_correct",
       "options": [
         "5-chloro-4-fluoro-3-hydroxy-4, 5-dimethylnon-7-ene",
@@ -34523,7 +34523,7 @@
         "5-chloro-4-fluoro-4, 5-dimethylnon-7-en-3-ol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "In given structure, numbering of carbon chain is done as follows :\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdcxxh92/c9804b8f-a54d-483f-9483-747d5e8add68/4f9b8360-661a-11f0-8638-e383e0a8101f/file-jaoe38c1mdcxxh93.png?format=png)\n\nSo, IUPAC naming will be 5-chloro-4-fluoro-4, 5-dimethylnon-7-en-3-ol.",
+      "explanation": "In given structure, numbering of carbon chain is done as follows :\n\n![fig](/question-assets/tg-eapcet-pyq/img_846b9e2e54467a7f2cb332c5.png)\n\nSo, IUPAC naming will be 5-chloro-4-fluoro-4, 5-dimethylnon-7-en-3-ol.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34757,7 +34757,7 @@
         "$\\mathrm{P}_4+8 \\mathrm{SOCl}_2 \\longrightarrow 4 \\mathrm{PCl}_3+2 \\mathrm{~S}_2 \\mathrm{Cl}_2+4 \\mathrm{SO}_2$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdesoe4i/fa76cf82-4745-4d0d-bf1d-9ae901bfd42e/56902620-671f-11f0-9033-65045f745a44/file-jaoe38c1mdesoe4j.png?format=png)\n\nIn above reaction, oxidation and reduction takes place simultaneously that means it is a redox reaction but it is not a disproportionation reaction because same element is not simultaneously oxidised and reduced.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_b0110da8bc534a049fc37ca6.png)\n\nIn above reaction, oxidation and reduction takes place simultaneously that means it is a redox reaction but it is not a disproportionation reaction because same element is not simultaneously oxidised and reduced.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -35511,7 +35511,7 @@
         "3,2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbudgx4/58907350-fe6c-4dc2-ba1b-d8e160708cdb/9f21a680-657f-11f0-acc4-cdc0d5c606d2/file-jaoe38c1mdbudgx5.png?format=png)\n\nNow, equation of family of parabola whose axis is the $X$-axis i.e $y^2=4 a(x+\\alpha)$ where, $a$ and $\\alpha$ are constant.\n\nNow, Differentiate on both sides w.r.t.\n\n$$ \\begin{aligned} 2 y \\frac{d y}{d x} & =4 a \\Rightarrow y \\frac{d y}{d x}=2 a \\\\ \\Rightarrow y \\frac{d^2 y}{d x^2}+\\left(\\frac{d y}{d x}\\right)^2 & =0 \\end{aligned} $$\n\nThus, order 2 and degree 1 .",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_076e07124daa8c911362ec9b.png)\n\nNow, equation of family of parabola whose axis is the $X$-axis i.e $y^2=4 a(x+\\alpha)$ where, $a$ and $\\alpha$ are constant.\n\nNow, Differentiate on both sides w.r.t.\n\n$$ \\begin{aligned} 2 y \\frac{d y}{d x} & =4 a \\Rightarrow y \\frac{d y}{d x}=2 a \\\\ \\Rightarrow y \\frac{d^2 y}{d x^2}+\\left(\\frac{d y}{d x}\\right)^2 & =0 \\end{aligned} $$\n\nThus, order 2 and degree 1 .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -35641,7 +35641,7 @@
         "45"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The equation of ellipse $\\frac{x^2}{9}+\\frac{y^2}{5}=1$\n\nSo, $e=\\sqrt{1-\\frac{5}{9}}=\\sqrt{\\frac{4}{9}}=\\frac{2}{3}$\n\nSo, $a e=2$\n\nNow, equation of tangent at $\\left(2, \\frac{5}{3}\\right)$ is \n\ngiven as\n\n$$ T:\\left(\\frac{2}{9}\\right) x+\\frac{y}{3}=1 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nand equation of tangent at $\\left(2,-\\frac{5}{3}\\right)$ is \n\ngiven as\n\n$$ T^1:\\left(\\frac{2}{9}\\right) x+\\left(-\\frac{y}{3}\\right)=1 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbtlr29/dafb5dbe-3ae8-4819-a962-bb823cb5f651/9c4fa220-657c-11f0-b33c-39d161d9a6c6/file-jaoe38c1mdbtlr2a.png?format=png)\n\nFrom Eq. (i),\n\n$x$ intercept, $y=0 \\Rightarrow x=\\frac{9}{2}$\n\n$y$ intercept, $x=0 \\Rightarrow y=3$\n\nNow, area of $\\triangle A O B$ is\n\n$$ =\\frac{1}{2} \\times O B \\times O A=\\frac{1}{2} \\times \\frac{9}{2} \\times 3=\\frac{27}{4} $$\n\nThus, area of quadrilateral\n\n$$ \\begin{aligned} & =4 \\times(\\text { area of } \\triangle A O B) \\\\ & =4 \\times \\frac{27}{4}=27 \\end{aligned} $$",
+      "explanation": "The equation of ellipse $\\frac{x^2}{9}+\\frac{y^2}{5}=1$\n\nSo, $e=\\sqrt{1-\\frac{5}{9}}=\\sqrt{\\frac{4}{9}}=\\frac{2}{3}$\n\nSo, $a e=2$\n\nNow, equation of tangent at $\\left(2, \\frac{5}{3}\\right)$ is \n\ngiven as\n\n$$ T:\\left(\\frac{2}{9}\\right) x+\\frac{y}{3}=1 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nand equation of tangent at $\\left(2,-\\frac{5}{3}\\right)$ is \n\ngiven as\n\n$$ T^1:\\left(\\frac{2}{9}\\right) x+\\left(-\\frac{y}{3}\\right)=1 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\n![fig](/question-assets/tg-eapcet-pyq/img_935b0a318da6fbec80ff82b8.png)\n\nFrom Eq. (i),\n\n$x$ intercept, $y=0 \\Rightarrow x=\\frac{9}{2}$\n\n$y$ intercept, $x=0 \\Rightarrow y=3$\n\nNow, area of $\\triangle A O B$ is\n\n$$ =\\frac{1}{2} \\times O B \\times O A=\\frac{1}{2} \\times \\frac{9}{2} \\times 3=\\frac{27}{4} $$\n\nThus, area of quadrilateral\n\n$$ \\begin{aligned} & =4 \\times(\\text { area of } \\triangle A O B) \\\\ & =4 \\times \\frac{27}{4}=27 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36655,7 +36655,7 @@
         "$26 / 9$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbob3wg/5355fc99-17e1-4fa2-9597-b90464555e7a/e6ae8800-6567-11f0-8335-cd953abbba58/file-jaoe38c1mdbob3wh.png?format=png)\n\nLet ${ }^{\\prime} L^{\\prime}=2 x+3 y=6$\n\nAny line through the origin making an angle of $45^{\\circ}$ with the given line $2 x+3 y=6$ is of the form $y=m x$, where\n\n$$ \\begin{aligned} & \\tan \\left( \\pm 45^{\\circ}\\right)=\\frac{m-\\left(-\\frac{2}{3}\\right)}{1+m\\left(-\\frac{2}{3}\\right)} \\\\ & \\Rightarrow \\pm 1=\\frac{3 m+2}{(3-2 m)} \\Rightarrow(3 m+2)= \\pm(3-2 m) \\end{aligned} $$\n\nEither, $3 m+2=3-2 m$\n\n$$ \\Rightarrow \\quad m=\\frac{1}{5} $$\n\n$$ \\text { Or, } \\quad 3 m+2=-(3-2 m) $$\n\n$$ \\Rightarrow \\quad m=-5 $$\n\nHence, the other two sides are $y=\\frac{1}{5} x$ and $y=-5 x$\n\ni.e. $x-5 y=0$ and $5 x+y=0$\n\nLet ' $P$ ' be the perpendicular from $A(0,0)$ to the base $2 x+3 y=6$\n\nSo, $P=\\left|\\frac{2 \\cdot 0+3 \\cdot 0-6}{\\sqrt{4+9}}\\right|=\\frac{6}{\\sqrt{13}}$\n\nNow, the required area is\n\n$$ \\begin{aligned} & =\\frac{1}{2} \\times B C \\times A D \\\\ & =\\frac{1}{2} \\times 2 P \\times P=P^2=\\frac{36}{13} \\text { sq unit } \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_6bdf031d370bc572ae6860c4.png)\n\nLet ${ }^{\\prime} L^{\\prime}=2 x+3 y=6$\n\nAny line through the origin making an angle of $45^{\\circ}$ with the given line $2 x+3 y=6$ is of the form $y=m x$, where\n\n$$ \\begin{aligned} & \\tan \\left( \\pm 45^{\\circ}\\right)=\\frac{m-\\left(-\\frac{2}{3}\\right)}{1+m\\left(-\\frac{2}{3}\\right)} \\\\ & \\Rightarrow \\pm 1=\\frac{3 m+2}{(3-2 m)} \\Rightarrow(3 m+2)= \\pm(3-2 m) \\end{aligned} $$\n\nEither, $3 m+2=3-2 m$\n\n$$ \\Rightarrow \\quad m=\\frac{1}{5} $$\n\n$$ \\text { Or, } \\quad 3 m+2=-(3-2 m) $$\n\n$$ \\Rightarrow \\quad m=-5 $$\n\nHence, the other two sides are $y=\\frac{1}{5} x$ and $y=-5 x$\n\ni.e. $x-5 y=0$ and $5 x+y=0$\n\nLet ' $P$ ' be the perpendicular from $A(0,0)$ to the base $2 x+3 y=6$\n\nSo, $P=\\left|\\frac{2 \\cdot 0+3 \\cdot 0-6}{\\sqrt{4+9}}\\right|=\\frac{6}{\\sqrt{13}}$\n\nNow, the required area is\n\n$$ \\begin{aligned} & =\\frac{1}{2} \\times B C \\times A D \\\\ & =\\frac{1}{2} \\times 2 P \\times P=P^2=\\frac{36}{13} \\text { sq unit } \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36681,7 +36681,7 @@
         "$\\frac{245}{4 \\sqrt{2}}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text { Given lines are }\\\\ &\\begin{aligned} & & \\sqrt{3} x+y-6 & =0 \\\\ \\Rightarrow & & y & =-\\sqrt{3} x+6 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ & \\text { and } & \\sqrt{3} x+y+9 & =0 \\\\ \\Rightarrow & & y & =-\\sqrt{3} x-9 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} \\end{aligned} $$\n\n$\\because$ Slope of both lines are same.\n\n$\\therefore$ These line are parallel.\n\nSo, perpendicular distance between both lines.\n\n$$ =\\frac{\\left|c_1-c_2\\right|}{\\sqrt{1+m^2}}=\\frac{|6-(-9)|}{\\sqrt{1+(-\\sqrt{3})^2}}=\\frac{15}{2} $$\n\nThen, equilateral triangle will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbtat30/6db459de-ad4c-46b5-bfbd-5e16e3b2c2f3/6bf8b6d0-657b-11f0-b33c-39d161d9a6c6/file-jaoe38c1mdbtat31.png?format=png)\n\n$$ A D=\\frac{15}{2} \\text { and } A B=B C=A C=a $$\n\nThen, $D C=\\frac{B C}{2}=\\frac{a}{2}$\n\nIn $\\triangle A D C, \\tan 60^{\\circ}=\\frac{A D}{D C}=\\frac{(15 / 2)}{(a / 2)}$\n\n$$ \\Rightarrow \\quad a=\\frac{15}{\\sqrt{3}}=5 \\sqrt{3} $$\n\nTherefore, Area ( $\\triangle A B C$ )\n\n$$ =\\frac{\\sqrt{3}}{4} a^2=\\frac{\\sqrt{3}}{4}(5 \\sqrt{3})^2=\\frac{75 \\sqrt{3}}{4}(\\text { units })^2 $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Given lines are }\\\\ &\\begin{aligned} & & \\sqrt{3} x+y-6 & =0 \\\\ \\Rightarrow & & y & =-\\sqrt{3} x+6 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ & \\text { and } & \\sqrt{3} x+y+9 & =0 \\\\ \\Rightarrow & & y & =-\\sqrt{3} x-9 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} \\end{aligned} $$\n\n$\\because$ Slope of both lines are same.\n\n$\\therefore$ These line are parallel.\n\nSo, perpendicular distance between both lines.\n\n$$ =\\frac{\\left|c_1-c_2\\right|}{\\sqrt{1+m^2}}=\\frac{|6-(-9)|}{\\sqrt{1+(-\\sqrt{3})^2}}=\\frac{15}{2} $$\n\nThen, equilateral triangle will be\n\n![fig](/question-assets/tg-eapcet-pyq/img_87e987e60edde0f8aa83b595.png)\n\n$$ A D=\\frac{15}{2} \\text { and } A B=B C=A C=a $$\n\nThen, $D C=\\frac{B C}{2}=\\frac{a}{2}$\n\nIn $\\triangle A D C, \\tan 60^{\\circ}=\\frac{A D}{D C}=\\frac{(15 / 2)}{(a / 2)}$\n\n$$ \\Rightarrow \\quad a=\\frac{15}{\\sqrt{3}}=5 \\sqrt{3} $$\n\nTherefore, Area ( $\\triangle A B C$ )\n\n$$ =\\frac{\\sqrt{3}}{4} a^2=\\frac{\\sqrt{3}}{4}(5 \\sqrt{3})^2=\\frac{75 \\sqrt{3}}{4}(\\text { units })^2 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36785,7 +36785,7 @@
         "$\\frac{28}{9}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Now, first to find equation of plane passing through point $A(3,-2,1)$ and perpendicular to the vector $4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}}$.\n\n$$ \\begin{aligned} & \\text { So, } \\mathbf{n} \\cdot(4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}})=(4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}}) \\\\ & \\cdot(3 \\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}}) \\\\ & \\begin{aligned} & \\Rightarrow(x \\hat{\\mathbf{i}}+y \\hat{\\mathbf{j}}+z \\hat{\\mathbf{k}}) \\cdot(4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}}) \\\\ &=12-14-4=-6 \\\\ & 4 x+7 y-4 z=-6 \\\\ & \\Rightarrow 4 x+7 y-4 z+6=0 \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mdbo8nn6/4cb2bad2-392f-4074-9988-b858f63e21b1/a286b760-6567-11f0-8335-cd953abbba58/file-jaoe38c1mdbo8no6.png?format=png)\n\nSince, $M$ is the foot of the perpendicular drawn from $P(1,2,-1)$ to the plane $4 x+7 y-4 z+6=0$\n\nSo,\n\n$$ \\begin{aligned} P M & =\\left|\\frac{4(1)+7(2)-4(-1)+6}{\\sqrt{16+49+16}}\\right| \\\\ & =\\left|\\frac{4+14+4+6}{\\sqrt{81}}\\right|=28 / 9 \\end{aligned} $$",
+      "explanation": "Now, first to find equation of plane passing through point $A(3,-2,1)$ and perpendicular to the vector $4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}}$.\n\n$$ \\begin{aligned} & \\text { So, } \\mathbf{n} \\cdot(4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}})=(4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}}) \\\\ & \\cdot(3 \\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}}) \\\\ & \\begin{aligned} & \\Rightarrow(x \\hat{\\mathbf{i}}+y \\hat{\\mathbf{j}}+z \\hat{\\mathbf{k}}) \\cdot(4 \\hat{\\mathbf{i}}+7 \\hat{\\mathbf{j}}-4 \\hat{\\mathbf{k}}) \\\\ &=12-14-4=-6 \\\\ & 4 x+7 y-4 z=-6 \\\\ & \\Rightarrow 4 x+7 y-4 z+6=0 \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_24631cfcb1ab76cfbcfe8879.png)\n\nSince, $M$ is the foot of the perpendicular drawn from $P(1,2,-1)$ to the plane $4 x+7 y-4 z+6=0$\n\nSo,\n\n$$ \\begin{aligned} P M & =\\left|\\frac{4(1)+7(2)-4(-1)+6}{\\sqrt{16+49+16}}\\right| \\\\ & =\\left|\\frac{4+14+4+6}{\\sqrt{81}}\\right|=28 / 9 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38024,16 +38024,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "What are the products $X$ and $Y$ respectively in the reactions I and II?\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ht40m1/cdee55e7-13e1-4f33-994f-8676e5ec3da0/16bee090-f1fe-11ef-92d5-db0ba57c48da/file-jaoe38c1m7ht40m2.png?format=png)",
+      "questionText": "What are the products $X$ and $Y$ respectively in the reactions I and II?\n![fig](/question-assets/tg-eapcet-pyq/img_0c197350c239b8d8669c02ba.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ht5qsx/dfb13a12-7340-4636-a85d-8a208e057782/46c97610-f1fe-11ef-92d5-db0ba57c48da/file-jaoe38c1m7ht5qsy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ht73ya/0eefbf06-c5f1-435f-9952-6f0578c465bb/6cc0da20-f1fe-11ef-92d5-db0ba57c48da/file-jaoe38c1m7ht73yb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ht8onq/c38adc9c-d7e1-431e-90b7-c5d5216a6a59/988ed760-f1fe-11ef-92d5-db0ba57c48da/file-jaoe38c1m7ht8onr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htb7ha/c2a6816f-fffe-408a-a013-080747685056/deb70be0-f1fe-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htb7hb.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_25abe6218de695240b976ef6.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_913bea6add64d78a2ae81c65.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_cefee9581ea8e9bbd2ae14d5.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_5be2e2b7cf104121fd66c673.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htdmla/4dd5b6bd-0c29-4023-9ef9-d0a73a0fe94f/22019be0-f1ff-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htdmlb.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htfvmb/e654e259-0fa0-44f6-85f0-c8befb86369b/60995230-f1ff-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htfvmc.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_60dc3981095dd04f044e055b.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_b603fc413cdbfb7990e770cc.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38053,13 +38053,13 @@
       "questionText": "Phenol is mainly manufactured from a compound $X$ by subjecting it to oxidation in air followed by treating with dilute acid. Identify the compound $X$.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrpcra/b36e7580-245e-4f29-afbd-c3a948e765f9/95dcbe70-f1f8-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrpcrb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrrdxs/f05048eb-abb2-4ee3-8493-2bc45ff72feb/ce645500-f1f8-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrrdxt.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrtgh1/296704ec-87f3-415b-b03a-ffde38897d15/07f7dd50-f1f9-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrtgh2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrv9nq/c7a9c4e7-9443-4c7f-9325-259334e7edc2/3a52a460-f1f9-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrv9nr.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_4af44d931f3ae497c6ab53b1.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_6f0712b9fdc78aea7c7ca51c.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a32fbe460ad8579ea9237382.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_dd1bf91e4d7f3240c9280aab.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The oxidation of cumene (isopropylbenzene) in the presence of air gives cumene hydro-peroxide. The reaction between cumene hydroxide and dilute acid gives phenol. The reaction involved is as follows :\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hs1j1j/3637683b-0e93-48d2-ab0d-671666b05a2d/e86d1b70-f1f9-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hs1j1k.png?format=png)",
+      "explanation": "The oxidation of cumene (isopropylbenzene) in the presence of air gives cumene hydro-peroxide. The reaction between cumene hydroxide and dilute acid gives phenol. The reaction involved is as follows :\n\n![fig](/question-assets/tg-eapcet-pyq/img_2a27648e4f96d9b4981159d2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38076,7 +38076,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Consider the following reaction sequence\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htiqv8/da8eb279-78d4-4604-b02d-e1f1ab718586/b05af440-f1ff-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htiqv9.png?format=png)\n\nThe correct statements about $Z$ are\nI. It gives yellow precipitate with $\\mathrm{I}_2$ and NaOH solution.\nII. It undergoes disproportionation reaction in the presence of concentrated NaOH solution.\nIII. It undergoes Wolff-Kishner reduction.\n\nIV, If forms red precipitate with Fehling's reagent.",
+      "questionText": "Consider the following reaction sequence\n![fig](/question-assets/tg-eapcet-pyq/img_51ba3139a34fc951ed094ad7.png)\n\nThe correct statements about $Z$ are\nI. It gives yellow precipitate with $\\mathrm{I}_2$ and NaOH solution.\nII. It undergoes disproportionation reaction in the presence of concentrated NaOH solution.\nIII. It undergoes Wolff-Kishner reduction.\n\nIV, If forms red precipitate with Fehling's reagent.",
       "questionType": "single_correct",
       "options": [
         "I and II only",
@@ -38085,7 +38085,7 @@
         "I and III only"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htm5us/d8248fb0-3d77-42ba-8ebb-b36f260c10fa/0f5c3e40-f200-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htm5ut.png?format=png)\n\nThe compound $(Z)$ formed undergoes Wolff-Kishner reduction and it also with yellow precipitate with $\\mathrm{I}_2$ and NaOH solution.\n\nThus, statements given in I and III correct.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_1b8848f28ffb421c660f351b.png)\n\nThe compound $(Z)$ formed undergoes Wolff-Kishner reduction and it also with yellow precipitate with $\\mathrm{I}_2$ and NaOH solution.\n\nThus, statements given in I and III correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38102,16 +38102,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Identify $A$ and $B$ from the following reactions\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hs64gu/5ac59bfa-3957-44f4-978e-b985972d5ab0/683693e0-f1fa-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hs64gv.png?format=png)",
+      "questionText": "Identify $A$ and $B$ from the following reactions\n![fig](/question-assets/tg-eapcet-pyq/img_715fd6f8877287ce11e32e02.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hs7ppw/33c294e7-8182-4d4a-b587-0c973421239b/94704b40-f1fa-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hs7ppx.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hscxsh/0e05a160-743b-49e9-a4ac-c2c6adde3469/25b83810-f1fb-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hscxsi.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hse3cl/29fb12ca-86f1-4e2e-bc0b-e6985332ad80/45d29a50-f1fb-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hse3cm.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hspw6v/8c8be3d1-fd3b-4256-804f-20f0c55da222/8e009470-f1fc-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hspw6w.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_94bcca76ca631fced9c05273.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_e1b30021543bc55107f58494.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_b771a81db0a919b2e0f78af4.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_b423fe0b15bb7b41b40ac22a.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hsvoop/1756f4f8-3820-4ada-ba38-0ce6f1644d1d/2f0f5a90-f1fd-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hsvooq.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hszfed/d38cf214-8976-4e0b-aca6-afb3884cd51e/971f5e50-f1fd-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hszfee.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_0a2d15df3c5f3720c0f4c600.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_48a78f562702af2c88abba1b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38267,7 +38267,7 @@
         "I and IV only"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hqxywc/80b0f530-ecf1-4060-9773-4dd0e0b60015/9c4f02c0-f1f5-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hqxywd.png?format=png)\n\nThus, statements II and IV are incorrect while statement I is correct. Also; from the structure of compound $Z$ i.e., $\\mathrm{XeO}_3$ it is clear that statement III is also correct\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hr0q3u/3bed38d3-070f-46ac-b229-ccaea96c9817/e8f1ffb0-f1f5-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hr0q3v.png?format=png)\n\n$3 \\pi$-bonds and 1 lone pair of electrons.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_9a1387cfb14982ac9ae24696.png)\n\nThus, statements II and IV are incorrect while statement I is correct. Also; from the structure of compound $Z$ i.e., $\\mathrm{XeO}_3$ it is clear that statement III is also correct\n\n![fig](/question-assets/tg-eapcet-pyq/img_f28aa126c14112cac7f65108.png)\n\n$3 \\pi$-bonds and 1 lone pair of electrons.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38336,16 +38336,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Identify the product ' $Y$ ' in the following sequence of reactions\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htozpf/4f1b7beb-fd7f-4b32-9f6c-18b37130561c/5e09b130-f200-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htozpg.png?format=png)",
+      "questionText": "Identify the product ' $Y$ ' in the following sequence of reactions\n![fig](/question-assets/tg-eapcet-pyq/img_b8bff56d5ba18e3aa68fb76a.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hts6za/81fca522-24f3-4dd3-bd67-36c84028a0d7/b7158f60-f200-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hts6zb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htw5d1/d8380bda-f106-4c4c-9e1d-786a4fd526e2/25122550-f201-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htw5d2.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7htyf9v/e3b36c9e-8e51-4312-9a09-362a19745b05/64589230-f201-11ef-92d5-db0ba57c48da/file-jaoe38c1m7htyf9w.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hu1vas/3052d27d-8edf-4c29-b78c-6eed87891142/c4271740-f201-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hu1vat.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_63d0dba90604a5a23fa5b690.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_255304349e85bbd112e87324.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7d082eecb965570cb2e749d7.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_f6e53f585b3791b1af3afeae.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hu5r3f/c43c2a58-919d-4cbd-bb02-59d9072d880e/302433b0-f202-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hu5r3g.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_467d7a91bfc8b40f56a29309.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38362,7 +38362,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hual13/f6fe951d-37ab-4db0-9c53-94b94d363728/b6809070-f202-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hual14.png?format=png)\nConversion of $A$ to $B$ is an example of the reaction",
+      "questionText": "![fig](/question-assets/tg-eapcet-pyq/img_ebfa5c9bca116f81d157d215.png)\nConversion of $A$ to $B$ is an example of the reaction",
       "questionType": "single_correct",
       "options": [
         "Reimer-Tiemann reaction",
@@ -38371,7 +38371,7 @@
         "Sandmeyer reaction"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hucpec/b6cb8c6c-5163-47d7-b9f3-75b1e37b92b4/f17ea540-f202-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hucped.png?format=png)\nIn the given reaction propanenitrik undergo reduction on reaction tith $\\mathrm{LiAlH}_4$ to give primary amine $i$. propanamine $(A)$ which reacts with $\\mathrm{CHCl}_3$ in alc. KOH to give an isocyanide $(B)$. This conversion d $1 \\Delta$ $B$ is carbylamine reaction.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_92c471ab122f249b1f6b29f4.png)\nIn the given reaction propanenitrik undergo reduction on reaction tith $\\mathrm{LiAlH}_4$ to give primary amine $i$. propanamine $(A)$ which reacts with $\\mathrm{CHCl}_3$ in alc. KOH to give an isocyanide $(B)$. This conversion d $1 \\Delta$ $B$ is carbylamine reaction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38388,7 +38388,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Match the following.\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hr6tqn/9597c93d-a08d-4ba3-a23a-68ecb9e970d9/929b39f0-f1f6-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hr6tqo.png?format=png)\nThe correct answer is Table",
+      "questionText": "Match the following.\n![fig](/question-assets/tg-eapcet-pyq/img_62ffa9d04fd1d7f227ad91e4.png)\nThe correct answer is Table",
       "questionType": "single_correct",
       "options": [
         "A-II, B-III, C-IV, D-I",
@@ -38397,7 +38397,7 @@
         "A-II, B-I, C-IV, D-III"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hr924f/4afdaa52-a5d5-4168-b523-d8d8ed7ebd80/d0b338f0-f1f6-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hr924g.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_5c9ec0e54fbffd8c1a42b920.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38475,7 +38475,7 @@
         "![fig](/question-assets/tg-eapcet-pyq/img_a944265ffac64720e3175bc9.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Hyperconjugation is not possible in compounds in which $\\alpha$-hydrogen is not present.\n\nThus\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hjqr3h/93ee9963-7148-4dd1-b427-649f0995c202/73b6c5d0-f1d9-11ef-aab0-892656acd133/file-jaoe38c1m7hjqr3i.png?format=png)\ncompound does notshow hyperconjugation.",
+      "explanation": "Hyperconjugation is not possible in compounds in which $\\alpha$-hydrogen is not present.\n\nThus\n![fig](/question-assets/tg-eapcet-pyq/img_9e69281b091297a7384422a0.png)\ncompound does notshow hyperconjugation.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38495,10 +38495,10 @@
       "questionText": "Which of the following is least reactive towards $\\mathrm{S}_{\\mathrm{N}} 2$ reaction?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrfgox/7cbe9dcb-6df1-4fed-8994-9f7bea651695/82cf3b10-f1f7-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrfgoy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrfgox/7cbe9dcb-6df1-4fed-8994-9f7bea651695/82cf3b10-f1f7-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrfgoy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrjppi/140e402c-b10d-44ce-b7f4-7e51020c7d9c/f902c860-f1f7-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrjppj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hrly9f/f82c8f28-4bf9-4b9f-ab9b-2688bfccbd3f/373c8030-f1f8-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hrly9g.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_c49c3729ad3faf80390f3068.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_c49c3729ad3faf80390f3068.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_4f844620f4f3910870776f47.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a02801f5f01f5fa7773f90e2.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "The order of reactivity towards $\\mathrm{S}_{\\mathrm{N}} 2$ reaction for alkyl halide is methyl $>$ primary halide $\\left(1^{\\circ}\\right)>$ secondary halide $\\left(2^{\\circ}\\right)>$ tertiary halide $\\left(3^{\\circ}\\right)$.\n\nThus, option (d) is least reactive towards $\\mathrm{S}_{\\mathrm{N}} 2$ reaction as it is a $3^{\\circ}$ halide.",
@@ -38518,16 +38518,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hk6mus/72d0b4b1-0d6e-4311-bca4-6e3f45e04348/2d623f40-f1db-11ef-aab0-892656acd133/file-jaoe38c1m7hk6mut.png?format=png)\nThe functional groups in $X$ and $Y$ are respectively.",
+      "questionText": "![fig](/question-assets/tg-eapcet-pyq/img_33215b25fd89f1830d1393b9.png)\nThe functional groups in $X$ and $Y$ are respectively.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkbriw/3de47f3b-cbe8-46c9-a6c5-7d3497e0362c/bc096980-f1db-11ef-aab0-892656acd133/file-jaoe38c1m7hkbrix.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkdkm6/2ad8fa83-c640-4390-92c8-ec9e0f223970/ee516be0-f1db-11ef-aab0-892656acd133/file-jaoe38c1m7hkdkm7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkhhzx/19e753c3-f0c1-49a3-910c-b8fdc49f6d49/5b8840d0-f1dc-11ef-aab0-892656acd133/file-jaoe38c1m7hkhhzy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkmfxg/cba00069-cb57-46d3-9150-95cab4bf53e1/e4fade40-f1dc-11ef-aab0-892656acd133/file-jaoe38c1m7hkmfxh.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_100bf962645bc6cbe76c6d75.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_f24bcbaf0e828579c7c5013f.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_21200aa4abf961f29bd507b5.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_6d1f23c5d1da91cc63cec90b.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkrcix/7231110f-e7f5-41a4-b05e-24289476bc10/6d658190-f1dd-11ef-aab0-892656acd133/file-jaoe38c1m7hkrciy.png?format=png)\nThus, the functional group in $X$ and $Y$ are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkwl7u/ace2dccd-6ffc-448c-93e4-5d0ffa1e8e12/ff281ca0-f1dd-11ef-aab0-892656acd133/file-jaoe38c1m7hkwl7v.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_269392b8c5d78c43788351fe.png)\nThus, the functional group in $X$ and $Y$ are\n\n![fig](/question-assets/tg-eapcet-pyq/img_0c9ca4e61fe1ba8530e4009a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38544,16 +38544,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 12Th May Morning Shift",
-      "questionText": "Identify the major product $B$ in the given sequence of reactions. \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl0eoj/16b1b05c-6450-4a81-952a-527cdd07bba9/69581a30-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl0eok.png?format=png)",
+      "questionText": "Identify the major product $B$ in the given sequence of reactions. \n![fig](/question-assets/tg-eapcet-pyq/img_4d3d45689bf1199c2e45cb4d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl2773/e391942a-9370-485e-9767-1398e83d8f6c/9b2e47f0-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl2774.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl400c/ddd92a12-3b81-44d8-87d5-c4a3b7127693/cd3f34c0-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl400d.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl5boe/571f7b49-7aa2-485e-9253-695b62428860/f211c7e0-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl5bof.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hliajz/0d58d346-45c3-4367-8b73-41f084c0f1d8/5ab897f0-f1e0-11ef-aab0-892656acd133/file-jaoe38c1m7hliak0.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_fe83268a5cd76f776319ebc0.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_e0e81b07a10b94b95e4878c9.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a3b42b9abc84ca2c8a588f56.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_90e8eacabd6d7bb33ab518f7.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hlms0q/2eeedb98-505d-444f-960e-e8e18111f179/d772fba0-f1e0-11ef-aab0-892656acd133/file-jaoe38c1m7hlms0r.png?format=png)\nThe major product ( $B$ ) will be formed as per anti-Markownikoff's addition.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_8fbfa4a1f2a237365ba148c6.png)\nThe major product ( $B$ ) will be formed as per anti-Markownikoff's addition.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38761,7 +38761,7 @@
         "$(+5,+5), 4$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The formula of peroxydisulphuric acid is $\\mathrm{H}_2 \\mathrm{~S}_2 \\mathrm{O}_8$. It's structure is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hqkzv9/4c988b85-44db-4e11-bb84-90cdfb7e0552/3389fc50-f1f4-11ef-92d5-db0ba57c48da/file-jaoe38c1m7hqkzva.png?format=png)\n\nFrom the structure, we can clearly see that, the oxidation state for both the sulphur atom is +6 and it has two $\\mathrm{S}-\\mathrm{OH}$ bonds.",
+      "explanation": "The formula of peroxydisulphuric acid is $\\mathrm{H}_2 \\mathrm{~S}_2 \\mathrm{O}_8$. It's structure is given by\n\n![fig](/question-assets/tg-eapcet-pyq/img_c336cf52eb3ad3bcb07a813c.png)\n\nFrom the structure, we can clearly see that, the oxidation state for both the sulphur atom is +6 and it has two $\\mathrm{S}-\\mathrm{OH}$ bonds.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
