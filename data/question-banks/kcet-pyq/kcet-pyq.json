@@ -2305,10 +2305,10 @@
       "questionText": "Which of the following is correct electron dot structure of $\\mathrm{N}_2 \\mathrm{O}$ molecule?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgceau/4ee3ae19-b0e2-4a3f-a17f-60de9abb3195/aca00060-16a4-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgceav.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgctmv/921a372f-1bb0-4ea1-ac66-b98a79ec6838/b8786170-16a4-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgctmw.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgd7dj/48e4cbe8-4437-4650-a98b-4ad30a2abea6/c315aa70-16a4-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgd7dk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgdkcz/8fd493bb-d29f-4e28-a7ab-7b4c9860d51d/cd1d6a30-16a4-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgdkd0.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_b010af3d1b77e95285067bc3.png)",
+        "![fig](/question-assets/kcet-pyq/img_d6883dd849b78cc450a72b28.png)",
+        "![fig](/question-assets/kcet-pyq/img_f023a15c163a3b6f818c8c11.png)",
+        "![fig](/question-assets/kcet-pyq/img_bbf455165bf14505820732f2.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "The correct electron dot structure in which positive charge occupied. by less electronegative atom.",
@@ -2337,7 +2337,7 @@
         "three cis and one trans"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Square planar complex of the type $M_{A \\times B \\times L}$ shows two cis and one trans isomers.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9ccrmk9/3842ead4-5b2f-441d-869b-d17b27385ddf/afa07780-1696-11f0-b9e0-8d025da5600f/file-jaoe38c1m9ccrmka.png?format=png)",
+      "explanation": "Square planar complex of the type $M_{A \\times B \\times L}$ shows two cis and one trans isomers.\n\n![fig](/question-assets/kcet-pyq/img_6f2a0aa9853ce88cfa21ad42.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -2692,16 +2692,16 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "The product formed during the following reaction are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9ccyfxv/2780f5d8-a827-4285-b741-9a8864aa7e26/6d2d3f40-1697-11f0-ab51-03ccb4d25766/file-jaoe38c1m9ccyfxw.png?format=png)",
+      "questionText": "The product formed during the following reaction are\n\n![fig](/question-assets/kcet-pyq/img_0a1be67e53f5f2f2e05d3ee8.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9ccz4rv/53e4a38b-a92b-4bc7-a92e-1db1e66cec1b/805bfbb0-1697-11f0-ab51-03ccb4d25766/file-jaoe38c1m9ccz4rw.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cd74il/a28f04fa-154b-4560-965a-bdc166f8ff66/5ea224d0-1698-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cd74im.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cczhw2/633be38f-dfd3-4aac-8b1c-e1c2b812450a/8a7dd320-1697-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cczhw3.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cd0r1c/115bfe8e-7743-42b8-9b09-99624870ba83/ad5dbe00-1697-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cd0r1d.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_e74100ffe1403a5421684d7a.png)",
+        "![fig](/question-assets/kcet-pyq/img_351a08334855a9c1c42dd8d8.png)",
+        "![fig](/question-assets/kcet-pyq/img_c914b59ae991a88c55f4ab14.png)",
+        "![fig](/question-assets/kcet-pyq/img_ec59a39f09bf02ed7b9641ef.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cd8di9/7339e926-2851-4a5b-879d-5a4efad4a952/81636420-1698-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cd8dia.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_4b16c3f5ffdd664b2b6b03a3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -2753,7 +2753,7 @@
         "acetaldehyde"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgx7wi/b24dd0be-d00d-4f59-98a4-c9aba07da421/efacb220-16a6-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgx7wj.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_9148b4deea3c0a7b285df6b4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3039,7 +3039,7 @@
         "electrophilic substitution reaction"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text { Electrophilic substitution reaction. } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cdo66n/f4e75af7-d1aa-4119-a1f4-76caa73f882d/38ad6df0-169a-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cdo66o.png?format=png)",
+      "explanation": "$$ \\text { Electrophilic substitution reaction. } $$\n\n![fig](/question-assets/kcet-pyq/img_e37fdc46c4201135a0739797.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3091,7 +3091,7 @@
         "Ethanoic acid and methyl methanoate are position isomers"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgnj8o/087ba048-1b11-48f9-953d-ddb8730f1932/e2576a80-16a5-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgnj8p.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_f81892d7fdc6b0191d22949b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3143,7 +3143,7 @@
         "butadiene and styrene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgzcop/ce67939b-2604-4bb0-9cf3-9927617c8f7f/2afcde90-16a7-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgzcoq.png?format=png)\n\nNovolacs are phenol formaldehyde resins with formaldehyde to phenol molar ratio of less than one. The polymerisation is brought to completion using acid catalysis such as oxalic acid, hydrochloric acid or sulphonate.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_1a92a98a9d6e853e83890613.png)\n\nNovolacs are phenol formaldehyde resins with formaldehyde to phenol molar ratio of less than one. The polymerisation is brought to completion using acid catalysis such as oxalic acid, hydrochloric acid or sulphonate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3169,7 +3169,7 @@
         "$3,0,0, \\pm \\frac{1}{2}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The electronic configuration of Cl would be $\\Rightarrow 1 s^2, 2 s^2 2 p^6, 3 s^2 3 p^5$\n\nThe $p$-orbital has 1 unpaired electron and the quantum number corresponding to it as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cg1m8u/88a373d5-1b13-4262-9358-8dc00f9f083b/80dc7fe0-16a3-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cg1m8v.png?format=png)\n\n$$ n=3, l=1, m=1, s=\\frac{1}{2} $$",
+      "explanation": "The electronic configuration of Cl would be $\\Rightarrow 1 s^2, 2 s^2 2 p^6, 3 s^2 3 p^5$\n\nThe $p$-orbital has 1 unpaired electron and the quantum number corresponding to it as\n\n![fig](/question-assets/kcet-pyq/img_7aadf45bfad1544025b227dc.png)\n\n$$ n=3, l=1, m=1, s=\\frac{1}{2} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3481,7 +3481,7 @@
         "decomposition reaction"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cgr9eo/b7c18586-7eee-42b2-b341-509a32621e9b/49fb8d10-16a6-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cgr9ep.png?format=png)\n\n$\\because$ Oxino. of $\\mathrm{Cl}^{-}$changes from $(+1)$ to $(-1)$\n\n$\\because$ It is an example of reduction.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_fbfc1f413bb05edf09ca5371.png)\n\n$\\because$ Oxino. of $\\mathrm{Cl}^{-}$changes from $(+1)$ to $(-1)$\n\n$\\because$ It is an example of reduction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3845,7 +3845,7 @@
         "the optimal solution occurs at every point on the line joining these two points"
       ],
       "correctOptionIndex": 3,
-      "explanation": "If an LPP admits optimal solution at two consecutive vertices of a feasible region, then the optimal solution occurs at every point on the line joining these two points.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9chbky7/cac6c55a-c54c-4af1-be5e-da82756383eb/7f14c5f0-16a8-11f0-ab51-03ccb4d25766/file-jaoe38c1m9chbky8.png?format=png)",
+      "explanation": "If an LPP admits optimal solution at two consecutive vertices of a feasible region, then the optimal solution occurs at every point on the line joining these two points.\n\n![fig](/question-assets/kcet-pyq/img_f489287a63a7113b25475ea0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -3862,7 +3862,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "The shaded region in the figure is the solution set of the inequations\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9ci4485/2b4c6294-3e5c-436b-8d08-e618d4f0a7b9/98a0a950-16ab-11f0-ab51-03ccb4d25766/file-jaoe38c1m9ci4486.png?format=png)",
+      "questionText": "The shaded region in the figure is the solution set of the inequations\n\n![fig](/question-assets/kcet-pyq/img_e353c6c90af7dbf80e70534d.png)",
       "questionType": "single_correct",
       "options": [
         "$5 x+4 y \\leq 20, x \\leq 6, y \\leq 3, x \\geq 0, y \\geq 0$",
@@ -3871,7 +3871,7 @@
         "$5 x+4 y \\geq 20, x \\leq 6, y \\geq 3, x \\geq 0, y \\geq 0$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cid0wh/bf834359-5103-4825-9212-2df8fb6495cc/90579410-16ac-11f0-ab51-03ccb4d25766/file-jaoe38c1m9cid0wi.png?format=png)\n\nEquation of line $L_1$ is given by\n\n$$ \\begin{array}{rlrl}  & & y-0 & =\\frac{5-0}{0-4}(x-4) \\\\ \\Rightarrow & & y & =\\frac{-5}{4}(x-4) \\\\ \\Rightarrow & & 4 y & =-5 x+20 \\\\ \\Rightarrow & 5 x+4 y & =20 \\end{array} $$\n\nSince, $(0,0)$ and shaded region lies on opposite sides, so we have one inequation\n\n$$ 5 x+4 y \\geq 20 $$\n\nNow, equation of line $L_2$ is $y=3$. Since shaded region and $(0,0)$ lies on same side, so we have second inequation\n\n$$ y \\leq 3 $$\n\nAgain, equation of line $L_3$ is $x=6$. Since, shaded region and $(0,0)$ lies on same side, so we have third inequation\n\n$$ x \\leq 6 $$\n\nAlso, shaded region lies in first quadrant, so $x \\geq 0, y \\geq 0$.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_079027cf0102a7283d21c211.png)\n\nEquation of line $L_1$ is given by\n\n$$ \\begin{array}{rlrl}  & & y-0 & =\\frac{5-0}{0-4}(x-4) \\\\ \\Rightarrow & & y & =\\frac{-5}{4}(x-4) \\\\ \\Rightarrow & & 4 y & =-5 x+20 \\\\ \\Rightarrow & 5 x+4 y & =20 \\end{array} $$\n\nSince, $(0,0)$ and shaded region lies on opposite sides, so we have one inequation\n\n$$ 5 x+4 y \\geq 20 $$\n\nNow, equation of line $L_2$ is $y=3$. Since shaded region and $(0,0)$ lies on same side, so we have second inequation\n\n$$ y \\leq 3 $$\n\nAgain, equation of line $L_3$ is $x=6$. Since, shaded region and $(0,0)$ lies on same side, so we have third inequation\n\n$$ x \\leq 6 $$\n\nAlso, shaded region lies in first quadrant, so $x \\geq 0, y \\geq 0$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4287,7 +4287,7 @@
         "8"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text {  According to the question, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9ctont0/70434e48-a3b6-415f-85df-8bd95db22fe5/d85b3b50-16d8-11f0-bb5c-3991120bb4f7/file-jaoe38c1m9ctont1.png?format=png)\n\n$$ \\begin{aligned} &\\text { Distance of any point from } X Y \\text { - plane is }=|z|=|8|=8 \\end{aligned} $$",
+      "explanation": "$$ \\text {  According to the question, } $$\n\n![fig](/question-assets/kcet-pyq/img_e065bade5c8cb199fe5be90f.png)\n\n$$ \\begin{aligned} &\\text { Distance of any point from } X Y \\text { - plane is }=|z|=|8|=8 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4339,7 +4339,7 @@
         "$\\frac{37}{\\sqrt{10}}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The line passes through $A(-3,4,-8)$ and is parallel to the vector $\\mathbf{b}=3 \\hat{\\mathbf{i}}+5 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cvkqkx/dab6f86a-84b8-436e-b479-81b289846f4c/3d85a720-16e0-11f0-bb5c-3991120bb4f7/file-jaoe38c1m9cvkqky.png?format=png)\n\nLet $M$ be the foot of the perpendicular from $P(-2,4,-5)$ on the given line.\n\nWe, have\n\n$$ \\mathbf{A P}=-\\hat{\\mathbf{i}}+0 \\hat{\\mathbf{j}}-3 \\hat{\\mathbf{k}} $$\n\n$$ \\begin{aligned} &\\Rightarrow \\quad|\\mathbf{A P}|=\\sqrt{1+0+9}=\\sqrt{10}\\\\ &\\text { Clearly, } A M=\\text { Projection of } \\mathbf{A P} \\text { on } \\mathbf{b}\\\\ &\\begin{aligned} \\Rightarrow \\quad A M & =\\left|\\frac{\\mathbf{A P} \\cdot \\mathbf{b}}{\\mathbf{b}}\\right| \\\\ & =\\left|\\frac{(-\\hat{\\mathbf{i}}-3 \\hat{\\mathbf{k}}) \\cdot(3 \\hat{\\mathbf{i}}+5 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}})}{|3 \\hat{\\mathbf{i}}+5 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}|}\\right| \\\\ & =\\left|\\frac{-3-18}{\\sqrt{9+25+36}}\\right|=\\left|\\frac{-21}{\\sqrt{70}}\\right|=\\frac{21}{\\sqrt{70}} \\\\ \\therefore \\quad P M & =\\sqrt{A P^2-A M^2} \\\\ & =\\sqrt{10-\\frac{441}{70}}=\\sqrt{\\frac{259}{70}} \\\\ & =\\sqrt{\\frac{37}{10}} \\end{aligned} \\end{aligned} $$",
+      "explanation": "The line passes through $A(-3,4,-8)$ and is parallel to the vector $\\mathbf{b}=3 \\hat{\\mathbf{i}}+5 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}$\n\n![fig](/question-assets/kcet-pyq/img_a37e8579b31bc46f2f9d7bfa.png)\n\nLet $M$ be the foot of the perpendicular from $P(-2,4,-5)$ on the given line.\n\nWe, have\n\n$$ \\mathbf{A P}=-\\hat{\\mathbf{i}}+0 \\hat{\\mathbf{j}}-3 \\hat{\\mathbf{k}} $$\n\n$$ \\begin{aligned} &\\Rightarrow \\quad|\\mathbf{A P}|=\\sqrt{1+0+9}=\\sqrt{10}\\\\ &\\text { Clearly, } A M=\\text { Projection of } \\mathbf{A P} \\text { on } \\mathbf{b}\\\\ &\\begin{aligned} \\Rightarrow \\quad A M & =\\left|\\frac{\\mathbf{A P} \\cdot \\mathbf{b}}{\\mathbf{b}}\\right| \\\\ & =\\left|\\frac{(-\\hat{\\mathbf{i}}-3 \\hat{\\mathbf{k}}) \\cdot(3 \\hat{\\mathbf{i}}+5 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}})}{|3 \\hat{\\mathbf{i}}+5 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}|}\\right| \\\\ & =\\left|\\frac{-3-18}{\\sqrt{9+25+36}}\\right|=\\left|\\frac{-21}{\\sqrt{70}}\\right|=\\frac{21}{\\sqrt{70}} \\\\ \\therefore \\quad P M & =\\sqrt{A P^2-A M^2} \\\\ & =\\sqrt{10-\\frac{441}{70}}=\\sqrt{\\frac{259}{70}} \\\\ & =\\sqrt{\\frac{37}{10}} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -4547,7 +4547,7 @@
         "$\\frac{128}{3}$ sq units"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { According to the question, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cuy6px/9c0ada2e-164e-44ea-a1b2-e4df51a2d753/ca60cb50-16dd-11f0-bb5c-3991120bb4f7/file-jaoe38c1m9cuy6py.png?format=png)\n\n$$\n\\begin{aligned}\n\\text { Required area } & =2 \\int_0^{16} x d y \\\\\n& =2 \\int_0^{16} \\sqrt{y} d y \\\\\n& =2\\left[\\frac{y^{3 / 2}}{3 / 2}\\right]_0^{16} \\\\\n& =\\frac{4}{3}\\left[16^{3 / 2}-0^{3 / 2}\\right] \\\\\n& =\\frac{4}{3} \\times 64=\\frac{256}{3} \\text { sq units. }\n\\end{aligned}\n$$",
+      "explanation": "$$ \\text { According to the question, } $$\n\n![fig](/question-assets/kcet-pyq/img_0fbd122278c99c806135ce5f.png)\n\n$$\n\\begin{aligned}\n\\text { Required area } & =2 \\int_0^{16} x d y \\\\\n& =2 \\int_0^{16} \\sqrt{y} d y \\\\\n& =2\\left[\\frac{y^{3 / 2}}{3 / 2}\\right]_0^{16} \\\\\n& =\\frac{4}{3}\\left[16^{3 / 2}-0^{3 / 2}\\right] \\\\\n& =\\frac{4}{3} \\times 64=\\frac{256}{3} \\text { sq units. }\n\\end{aligned}\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5015,7 +5015,7 @@
         "$[0,3)$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "We have, $f(x)=\\sqrt{9-x^2}$\n\n$$Let\\,\\,\\,\\,\\, y=\\sqrt{9-x^2} $$\n\n$$ \\begin{array}{ll} \\Rightarrow & y^2=9-x^2 \\\\ \\Rightarrow & x^2=9-y^2 \\\\ \\Rightarrow & x=\\sqrt{9-y^2} \\end{array} $$\n\nSince, $f(x) \\geq 0$\n\n$$ \\begin{array}{ll} \\therefore & 9-y^2 \\geq 0 \\\\ \\Rightarrow & (3-y)(3+y) \\geq 0 \\end{array} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9cuumje/729ed34a-5423-4c46-99e9-aa20a7ef8fe4/675c6fa0-16dd-11f0-bb5c-3991120bb4f7/file-jaoe38c1m9cuumjf.png?format=png)\n\n$$ \\begin{array}{lr} \\therefore & y \\in[-3,3] \\\\ \\text { But, } & f(x)=\\sqrt{9-x^2} \\\\ \\therefore & f(x) \\in[0,3] \\end{array} $$",
+      "explanation": "We have, $f(x)=\\sqrt{9-x^2}$\n\n$$Let\\,\\,\\,\\,\\, y=\\sqrt{9-x^2} $$\n\n$$ \\begin{array}{ll} \\Rightarrow & y^2=9-x^2 \\\\ \\Rightarrow & x^2=9-y^2 \\\\ \\Rightarrow & x=\\sqrt{9-y^2} \\end{array} $$\n\nSince, $f(x) \\geq 0$\n\n$$ \\begin{array}{ll} \\therefore & 9-y^2 \\geq 0 \\\\ \\Rightarrow & (3-y)(3+y) \\geq 0 \\end{array} $$\n\n![fig](/question-assets/kcet-pyq/img_2a9b14ab66dd66fa0bcade5b.png)\n\n$$ \\begin{array}{lr} \\therefore & y \\in[-3,3] \\\\ \\text { But, } & f(x)=\\sqrt{9-x^2} \\\\ \\therefore & f(x) \\in[0,3] \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5223,7 +5223,7 @@
         "$[0, \\pi]$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\begin{aligned} &\\text { The range of } \\sec ^{-1} x \\text {. }\\\\ &=[0, \\pi]-\\left\\{\\frac{\\pi}{2}\\right\\} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9colegp/752ad407-a9d7-4042-8a4c-b9bf98e04ceb/f0111da0-16c4-11f0-a394-81e51cf97063/file-jaoe38c1m9colegq.png?format=png)\n\n$$\ny=\\sec ^{-1} x\n$$",
+      "explanation": "$$ \\begin{aligned} &\\text { The range of } \\sec ^{-1} x \\text {. }\\\\ &=[0, \\pi]-\\left\\{\\frac{\\pi}{2}\\right\\} \\end{aligned} $$\n\n![fig](/question-assets/kcet-pyq/img_5667c8d598c689d19c10f3a5.png)\n\n$$\ny=\\sec ^{-1} x\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5344,7 +5344,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "In the A.C. circuit shown, keeping ' $K$ ' pressed, if an iron rod inserted into the coil, the bulb in the circuit,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bfy8zs/796676c8-5eb3-4d2b-9e93-9b255b20aa7e/5a8c4880-1616-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bfy8zt.png?format=png)",
+      "questionText": "In the A.C. circuit shown, keeping ' $K$ ' pressed, if an iron rod inserted into the coil, the bulb in the circuit,\n\n![fig](/question-assets/kcet-pyq/img_8ceec490edf269a1fecc34fa.png)",
       "questionType": "single_correct",
       "options": [
         "glows less brightly",
@@ -5431,7 +5431,7 @@
         "$10 \\mu \\mathrm{C}$ and $30 \\mu \\mathrm{~J}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to the question, we can draw the following diagram.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bm79aj/c37ab2a3-3f81-4de7-b085-d8246c3e9d51/cbd5f9b0-162e-11f0-92ce-5154316ad950/file-jaoe38c1m9bm79ak.png?format=png)\n\nThe capacitor are connected in series combination,\n\n$$ \\begin{aligned} &So,\\,\\,\\,\\,\\, \\frac{1}{C_{\\mathrm{eq}}}=\\frac{1}{C_1}+\\frac{1}{C_2} \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\frac{1}{C_{\\mathrm{eq}}}=\\frac{1}{2}+\\frac{1}{4} \\end{aligned} $$\n\n$$ \\Rightarrow \\,\\,\\,\\quad C_{\\mathrm{eq}}=\\frac{4}{3} \\mu \\mathrm{~F} $$\n\nWe know that,\n\n$$ \\begin{aligned} Q & =C V=\\frac{4}{3} \\times 6=8 \\mu \\mathrm{C} \\\\Energy,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, E & =\\frac{1}{2} C V^2=\\frac{1}{2} \\times \\frac{4}{3} \\times(6)^2 \\\\ & =24 \\mu \\mathrm{~J} \\end{aligned} $$",
+      "explanation": "According to the question, we can draw the following diagram.\n\n![fig](/question-assets/kcet-pyq/img_e3fab7e00c4be272f6f87a7e.png)\n\nThe capacitor are connected in series combination,\n\n$$ \\begin{aligned} &So,\\,\\,\\,\\,\\, \\frac{1}{C_{\\mathrm{eq}}}=\\frac{1}{C_1}+\\frac{1}{C_2} \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, \\frac{1}{C_{\\mathrm{eq}}}=\\frac{1}{2}+\\frac{1}{4} \\end{aligned} $$\n\n$$ \\Rightarrow \\,\\,\\,\\quad C_{\\mathrm{eq}}=\\frac{4}{3} \\mu \\mathrm{~F} $$\n\nWe know that,\n\n$$ \\begin{aligned} Q & =C V=\\frac{4}{3} \\times 6=8 \\mu \\mathrm{C} \\\\Energy,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, E & =\\frac{1}{2} C V^2=\\frac{1}{2} \\times \\frac{4}{3} \\times(6)^2 \\\\ & =24 \\mu \\mathrm{~J} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5451,13 +5451,13 @@
       "questionText": "Of the following graphs, the one that correctly represents the $I-V$ characteristics of a 'Ohmic device' is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9b7wjlw/12bd51d7-79bf-442d-bdde-451e60bd9ded/e218a750-15f6-11f0-8121-77ff8bddf1a6/file-jaoe38c1m9b7wjlx.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9b7x67v/b5528523-a0b1-45bf-9ee1-849aec0513c4/f38fefc0-15f6-11f0-8121-77ff8bddf1a6/file-jaoe38c1m9b7x67w.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9b7xj5n/cf3293f0-69b9-434e-9592-9d8c82ae4339/fd8e60b0-15f6-11f0-8121-77ff8bddf1a6/file-jaoe38c1m9b7xj5o.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9b7xufb/9ef7dea1-a3af-4d8b-bf93-f43155e429d2/0642c570-15f7-11f0-8121-77ff8bddf1a6/file-jaoe38c1m9b7xufc.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_014e4b419b677de37d4962ed.png)",
+        "![fig](/question-assets/kcet-pyq/img_5976fdd1927460d68d13d43c.png)",
+        "![fig](/question-assets/kcet-pyq/img_7f3f61024209286502a145d7.png)",
+        "![fig](/question-assets/kcet-pyq/img_66e6aa74e42ae0c8692441a0.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to Ohm's Law, the current flowing through a conductor is directly proportional to the potential difference $(V)$ across the ends of the conductor, provided physical conduction of the conductor such as temperature, mechanical strain etc, are kept constant.\n\n$$ \\begin{aligned} &ie.\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, V \\propto I \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, V=I R \\\\ & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\frac{V}{I}=R \\text { (constant) } \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9b81m2m/873403ec-ac83-4eeb-95b1-3e41e951fa06/6f0b91e0-15f7-11f0-8121-77ff8bddf1a6/file-jaoe38c1m9b81m2n.png?format=png)",
+      "explanation": "According to Ohm's Law, the current flowing through a conductor is directly proportional to the potential difference $(V)$ across the ends of the conductor, provided physical conduction of the conductor such as temperature, mechanical strain etc, are kept constant.\n\n$$ \\begin{aligned} &ie.\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, V \\propto I \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, V=I R \\\\ & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\frac{V}{I}=R \\text { (constant) } \\end{aligned} $$\n\n![fig](/question-assets/kcet-pyq/img_cc620c4fac01f63c3aa48358.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5483,7 +5483,7 @@
         "$7400 \\Omega$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text { Current flowing in galvanometer, }\\\\ &\\begin{aligned} & I=\\frac{3}{(50+2950)} \\\\ & I=10^{-3} \\mathrm{~A} \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bfua3c/586e0187-013b-4988-9e41-00358635ade2/ec292890-1615-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bfua3d.png?format=png)\n\nCurrent for 30 division $=10^{-3} \\mathrm{~A}$\n\nCurrent for 20 division $=\\frac{10^{-3}}{30} \\times 20=\\frac{2}{3} \\times 10^{-3} \\mathrm{~A}$\n\nLet the series resistance $=R$\n\n$$ \\begin{aligned} \\therefore \\quad \\frac{2}{3} \\times 10^{-3} & =\\frac{3}{(50+R)} \\\\ R & =4450 \\Omega \\end{aligned} $$\n\nOption (c) is nearest option in the given options.",
+      "explanation": "$$ \\begin{aligned} &\\text { Current flowing in galvanometer, }\\\\ &\\begin{aligned} & I=\\frac{3}{(50+2950)} \\\\ & I=10^{-3} \\mathrm{~A} \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/kcet-pyq/img_a4e47e872da77db28b00a18f.png)\n\nCurrent for 30 division $=10^{-3} \\mathrm{~A}$\n\nCurrent for 20 division $=\\frac{10^{-3}}{30} \\times 20=\\frac{2}{3} \\times 10^{-3} \\mathrm{~A}$\n\nLet the series resistance $=R$\n\n$$ \\begin{aligned} \\therefore \\quad \\frac{2}{3} \\times 10^{-3} & =\\frac{3}{(50+R)} \\\\ R & =4450 \\Omega \\end{aligned} $$\n\nOption (c) is nearest option in the given options.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5578,7 +5578,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "The power dissipated in $3 \\Omega$ resistance in the following circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bmegsc/ad5b5b0b-82a3-459f-9763-1b02149f1847/944a0bc0-162f-11f0-92ce-5154316ad950/file-jaoe38c1m9bmegsd.png?format=png)",
+      "questionText": "The power dissipated in $3 \\Omega$ resistance in the following circuit is\n\n![fig](/question-assets/kcet-pyq/img_d538ce02d5e7a7e7b97c48a4.png)",
       "questionType": "single_correct",
       "options": [
         "0.25 W",
@@ -5587,7 +5587,7 @@
         "0.5 W"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The equivalent circuit of the given circuit will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bmgm90/f61efd1b-7bef-44ea-ba69-00672af12a5f/d020a640-162f-11f0-92ce-5154316ad950/file-jaoe38c1m9bmgm91.png?format=png)\n\n$$ \\text {  } \\begin{aligned}{From \\,\\,\\,circuit,} \\,\\,\\,\\,\\,\\frac{1}{R} & =\\frac{1}{3}+\\frac{1}{6} \\\\ & =\\frac{2+1}{6}=\\frac{3}{6} \\Omega \\end{aligned} $$\n\n$$ \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,R_1=2 \\Omega $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bmkimk/8eba0230-2d91-441c-83ce-384536490b95/3c90a8c0-1630-11f0-92ce-5154316ad950/file-jaoe38c1m9bmkiml.png?format=png)\n\n$$ \\begin{aligned} R_2 & =R_2+R_2+R_4 \\\\ & =2+2+4=8 \\Omega \\end{aligned} $$\n\nThe internal resistance of battery $=1 \\Omega$\n\nSo, the equivalent resistance of circuit\n\n$$ \\begin{aligned} & =8 \\Omega+1 \\Omega \\\\ & =9 \\Omega \\end{aligned} $$\n\n'The current in the circuit\n\n$$ \\begin{aligned} I & =\\frac{V}{R}=\\frac{4.5}{9} \\\\ & =\\frac{1}{2} \\mathrm{~A} . \\end{aligned} $$\n\nThe power dissipated in $3 \\Omega$ resistance\n\n$$ \\begin{aligned} P & =I^2 \\times R \\\\ & =\\left(\\frac{1}{2}\\right)^2 \\times 3 \\\\ & =\\frac{1}{4} \\times 3 \\\\ & =0.75 \\mathrm{~W} \\end{aligned} $$",
+      "explanation": "The equivalent circuit of the given circuit will be\n\n![fig](/question-assets/kcet-pyq/img_0ef3aef3c0d639182a84332f.png)\n\n$$ \\text {  } \\begin{aligned}{From \\,\\,\\,circuit,} \\,\\,\\,\\,\\,\\frac{1}{R} & =\\frac{1}{3}+\\frac{1}{6} \\\\ & =\\frac{2+1}{6}=\\frac{3}{6} \\Omega \\end{aligned} $$\n\n$$ \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,R_1=2 \\Omega $$\n\n![fig](/question-assets/kcet-pyq/img_12d3e3d7bed49fa93a0706f2.png)\n\n$$ \\begin{aligned} R_2 & =R_2+R_2+R_4 \\\\ & =2+2+4=8 \\Omega \\end{aligned} $$\n\nThe internal resistance of battery $=1 \\Omega$\n\nSo, the equivalent resistance of circuit\n\n$$ \\begin{aligned} & =8 \\Omega+1 \\Omega \\\\ & =9 \\Omega \\end{aligned} $$\n\n'The current in the circuit\n\n$$ \\begin{aligned} I & =\\frac{V}{R}=\\frac{4.5}{9} \\\\ & =\\frac{1}{2} \\mathrm{~A} . \\end{aligned} $$\n\nThe power dissipated in $3 \\Omega$ resistance\n\n$$ \\begin{aligned} P & =I^2 \\times R \\\\ & =\\left(\\frac{1}{2}\\right)^2 \\times 3 \\\\ & =\\frac{1}{4} \\times 3 \\\\ & =0.75 \\mathrm{~W} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5604,7 +5604,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "$$ \\text { The value of } I \\text { in the figure shown below is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bmxk4x/17e87ff8-fa46-4927-8085-542d2315eee9/a7401a10-1631-11f0-92ce-5154316ad950/file-jaoe38c1m9bmxk4y.png?format=png)",
+      "questionText": "$$ \\text { The value of } I \\text { in the figure shown below is } $$\n\n![fig](/question-assets/kcet-pyq/img_78ffa52fe83ab686873e0d80.png)",
       "questionType": "single_correct",
       "options": [
         "21 A",
@@ -5613,7 +5613,7 @@
         "19 A"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bmz0o7/79faaac3-9f4b-4b6b-a09d-0bc83f06250c/cfd55a80-1631-11f0-92ce-5154316ad950/file-jaoe38c1m9bmz0o8.png?format=png)\n\nAt junction $A$,\n\n$$ \\begin{aligned} 20 & =5+x \\\\ x & =20-5=15 \\mathrm{~A} \\end{aligned} $$\n\nAt junction $B$,\n\n$$ \\begin{aligned} 4+x & =y \\\\ 4+15 & =y \\\\ y & =19 \\mathrm{~A} \\end{aligned} $$\n\nAt junction $C$,\n\n$$ \\begin{gathered} =5=3+z \\\\ z=5-3=2 A \\end{gathered} $$\n\nNow, network is shown by following diagram\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bmzt8c/0c6d1d8b-d453-46a9-b503-ddfc499c7b1d/e5e4efc0-1631-11f0-92ce-5154316ad950/file-jaoe38c1m9bmzt8d.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_60e8bc877ab8c3ee7e219336.png)\n\nAt junction $A$,\n\n$$ \\begin{aligned} 20 & =5+x \\\\ x & =20-5=15 \\mathrm{~A} \\end{aligned} $$\n\nAt junction $B$,\n\n$$ \\begin{aligned} 4+x & =y \\\\ 4+15 & =y \\\\ y & =19 \\mathrm{~A} \\end{aligned} $$\n\nAt junction $C$,\n\n$$ \\begin{gathered} =5=3+z \\\\ z=5-3=2 A \\end{gathered} $$\n\nNow, network is shown by following diagram\n\n![fig](/question-assets/kcet-pyq/img_6aac83e8d7a6699456405045.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5656,7 +5656,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "A bar magnet is allowed to fall vertically through a copper coil placed in a horizontal plane. The magnet falls with a net acceleration, is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bfl3ww/f2798684-173b-43cd-ac33-05f964b37698/ed1ad100-1614-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bfl3wx.png?format=png)",
+      "questionText": "A bar magnet is allowed to fall vertically through a copper coil placed in a horizontal plane. The magnet falls with a net acceleration, is\n\n![fig](/question-assets/kcet-pyq/img_690929924196405c65dad46d.png)",
       "questionType": "single_correct",
       "options": [
         "Zero",
@@ -5821,7 +5821,7 @@
         "$2 \\sqrt{3} q x$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "According to question,\n\nThe magnitude of electric dipole moment\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9blhbad/ebe355eb-0bc7-4624-bdaf-1af7a7a3f2f4/fa56e950-162b-11f0-92ce-5154316ad950/file-jaoe38c1m9blhbae.png?format=png)\n\n$$ \\begin{aligned} &\\begin{aligned} P_{\\mathrm{net}} & =\\sqrt{p^2+p^2+2 p p \\cos 60^{\\circ}} \\\\ & =\\sqrt{2 p^2+2 p^2 \\times \\frac{1}{2}} \\\\ & =\\sqrt{3} \\cdot p \\end{aligned}\\\\ &\\text { We know that, } p=2 q \\cdot x\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,[\\because p=q \\cdot l]\\\\ &\\\\ &=\\sqrt{3} \\cdot 2 q x=2 \\sqrt{3} q x \\end{aligned} $$",
+      "explanation": "According to question,\n\nThe magnitude of electric dipole moment\n\n![fig](/question-assets/kcet-pyq/img_c61a85a8d539b8731232a86f.png)\n\n$$ \\begin{aligned} &\\begin{aligned} P_{\\mathrm{net}} & =\\sqrt{p^2+p^2+2 p p \\cos 60^{\\circ}} \\\\ & =\\sqrt{2 p^2+2 p^2 \\times \\frac{1}{2}} \\\\ & =\\sqrt{3} \\cdot p \\end{aligned}\\\\ &\\text { We know that, } p=2 q \\cdot x\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,[\\because p=q \\cdot l]\\\\ &\\\\ &=\\sqrt{3} \\cdot 2 q x=2 \\sqrt{3} q x \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -5942,7 +5942,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "A straight wire of length 50 cm carrying a current of 2.5 A is suspended in mid-air by a uniform magnetic field of 0.5 T (as shown in figure). The mass of the wire is ( $g=10 \\mathrm{~ms}^{-2}$ )\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9biv3dn/9b1af9b6-af02-4587-9bb5-350a7b3cd227/be2baab0-1621-11f0-80c9-11bf760ae05d/file-jaoe38c1m9biv3do.png?format=png)",
+      "questionText": "A straight wire of length 50 cm carrying a current of 2.5 A is suspended in mid-air by a uniform magnetic field of 0.5 T (as shown in figure). The mass of the wire is ( $g=10 \\mathrm{~ms}^{-2}$ )\n\n![fig](/question-assets/kcet-pyq/img_0f9f70964f531ddd95769776.png)",
       "questionType": "single_correct",
       "options": [
         "250 gm",
@@ -5951,7 +5951,7 @@
         "100 gm"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9biv3dn/9b1af9b6-af02-4587-9bb5-350a7b3cd227/be2baab0-1621-11f0-80c9-11bf760ae05d/file-jaoe38c1m9biv3do.png?format=png)\n\nGiven, length of wire $(l)=50 \\mathrm{~cm}=50 \\times 10^{-2} \\mathrm{~m}$ current $(I)=2.5 \\mathrm{~A}$\n\nmagnetic field $(B)=0.5 \\mathrm{~T}$\n\n$$ g=10 \\mathrm{~ms}^{-2} $$\n\nFor the balance condition,\n\n$$ \\begin{aligned} F_B & =m g \\\\ B I I & =m g \\\\ m & =\\frac{B I I}{g} \\\\ & =\\frac{0.5 \\times 2.5 \\times 50 \\times 10^{-2}}{10}=62.5 \\mathrm{~g} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_0f9f70964f531ddd95769776.png)\n\nGiven, length of wire $(l)=50 \\mathrm{~cm}=50 \\times 10^{-2} \\mathrm{~m}$ current $(I)=2.5 \\mathrm{~A}$\n\nmagnetic field $(B)=0.5 \\mathrm{~T}$\n\n$$ g=10 \\mathrm{~ms}^{-2} $$\n\nFor the balance condition,\n\n$$ \\begin{aligned} F_B & =m g \\\\ B I I & =m g \\\\ m & =\\frac{B I I}{g} \\\\ & =\\frac{0.5 \\times 2.5 \\times 50 \\times 10^{-2}}{10}=62.5 \\mathrm{~g} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6029,7 +6029,7 @@
         "$60^{\\circ}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "When an object follows a circular path at a constant speed, the motion of object is called uniform circular motion.\n\nAlthough the speed does not vary the particle is accelerating because the velocity changes its direction at every point on circulat track.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bit9vt/fef8becf-edc0-4eac-9b6e-837abddcb570/8b9401b0-1621-11f0-80c9-11bf760ae05d/file-jaoe38c1m9bit9vv.png?format=png)\n\nThe acceleration is centripetal, which is perpendicular to motion at every point and acts along the radius and directed towards the centre of the curved circular path.",
+      "explanation": "When an object follows a circular path at a constant speed, the motion of object is called uniform circular motion.\n\nAlthough the speed does not vary the particle is accelerating because the velocity changes its direction at every point on circulat track.\n\n![fig](/question-assets/kcet-pyq/img_18e427dbdccc1530d7ba2724.png)\n\nThe acceleration is centripetal, which is perpendicular to motion at every point and acts along the radius and directed towards the centre of the curved circular path.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6523,7 +6523,7 @@
         "ii, iv, i, iii and v"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bfpqaa/be632c01-1b82-4671-9ef2-1bce53b0ba12/6d9f8320-1615-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bfpqab.png?format=png)",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_b0e41db611ce0bc494e39648.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6540,7 +6540,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "From the following graph of photo current against collector plate potential, for two different intensities of light $I_1$ and $I_2$, one can conclude\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bec8ez/d8b83eef-2ab9-4f4b-8d02-bda8f1042f33/0d2bd6b0-1610-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bec8f0.png?format=png)",
+      "questionText": "From the following graph of photo current against collector plate potential, for two different intensities of light $I_1$ and $I_2$, one can conclude\n\n![fig](/question-assets/kcet-pyq/img_6dc0f4ff3f0019af72f44e2f.png)",
       "questionType": "single_correct",
       "options": [
         "$I_1=I_2$",
@@ -6549,7 +6549,7 @@
         "Comparison is not possible"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The value of photo current depends on the intensity of incident light. Hence, when the intensity of incident light increases, then the value of photo current is increases. i.e. intensity of light $(I) \\propto$ photo current\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9beada3/dbc8b948-cdbe-4434-9c1e-1704c2be60e6/d94f78b0-160f-11f0-90eb-15e4634cfd40/file-jaoe38c1m9beada4.png?format=png)\n\n$$ \\begin{aligned} &\\text { From graph }\\\\ &I_1 < I_2 \\end{aligned} $$",
+      "explanation": "The value of photo current depends on the intensity of incident light. Hence, when the intensity of incident light increases, then the value of photo current is increases. i.e. intensity of light $(I) \\propto$ photo current\n\n![fig](/question-assets/kcet-pyq/img_f9fd899ccf7351b96941f625.png)\n\n$$ \\begin{aligned} &\\text { From graph }\\\\ &I_1 < I_2 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6644,7 +6644,7 @@
       "examType": "KCET",
       "year": 2017,
       "shiftOrSet": "KCET 2017",
-      "questionText": "In the figure shown, if the diode forward voltage drop is 0.2 V , the voltage difference between $A$ and $B$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bhbnrd/7d1f4d5b-6b8a-438d-8741-cdf776fae7ed/b89a3f90-161b-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bhbnre.png?format=png)",
+      "questionText": "In the figure shown, if the diode forward voltage drop is 0.2 V , the voltage difference between $A$ and $B$ is\n\n![fig](/question-assets/kcet-pyq/img_d09dfb2907efe92565925fbe.png)",
       "questionType": "single_correct",
       "options": [
         "2.2 V",
@@ -6653,7 +6653,7 @@
         "0.5 V"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bhcqqg/4a5a817b-6b7f-4aef-acae-8e8557a7ccfe/d6b59d80-161b-11f0-90eb-15e4634cfd40/file-jaoe38c1m9bhcqqh.png?format=png)\n\nThe voltage drop across $5 \\mathrm{k} \\Omega$ resistance is given by\n\n$$ \\begin{aligned} & V=02 \\times 10^{-3} \\times 5 \\times 10^3 \\\\ & V=1.0 \\mathrm{~V} \\end{aligned} $$\n\nApplying the KVL (Kirchoff's Voltage Law)\n\n$$ V_{A B}=1+02+1 $$\n\n$$ \\begin{aligned} &[\\because \\text { Voltage drop acros diode }=02 \\mathrm{~V}]\\\\ V_{A B}=22 \\mathrm{~V} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_ae08e3adf99ee83a174c4f22.png)\n\nThe voltage drop across $5 \\mathrm{k} \\Omega$ resistance is given by\n\n$$ \\begin{aligned} & V=02 \\times 10^{-3} \\times 5 \\times 10^3 \\\\ & V=1.0 \\mathrm{~V} \\end{aligned} $$\n\nApplying the KVL (Kirchoff's Voltage Law)\n\n$$ V_{A B}=1+02+1 $$\n\n$$ \\begin{aligned} &[\\because \\text { Voltage drop acros diode }=02 \\mathrm{~V}]\\\\ V_{A B}=22 \\mathrm{~V} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6699,13 +6699,13 @@
       "questionText": "Which of the following logic gate is universal gate",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9blcj4p/0543d36f-fccc-4d60-875c-2fd647fb37e7/755a43a0-162b-11f0-92ce-5154316ad950/file-jaoe38c1m9blcj4q.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9blcsba/149dfd14-01a8-4820-80cf-71741289c1d4/7c720f60-162b-11f0-92ce-5154316ad950/file-jaoe38c1m9blcsbb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bld1hj/48b1f19b-1ba8-4813-ba0d-43a59152076e/83882d70-162b-11f0-92ce-5154316ad950/file-jaoe38c1m9bld1hk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9blddfw/a02fcfc5-6eec-47da-ab8a-99ef34d6843a/8cc438c0-162b-11f0-92ce-5154316ad950/file-jaoe38c1m9blddfx.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_c234a75eb05a60b6f7d93337.png)",
+        "![fig](/question-assets/kcet-pyq/img_29c360a30ab43f3e5d4c02c9.png)",
+        "![fig](/question-assets/kcet-pyq/img_8b4834cb912d77e22bf7404b.png)",
+        "![fig](/question-assets/kcet-pyq/img_373b42123e21ecd326b1729b.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text { NAND gate is an universal gate. } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m9bldwvt/0f941f23-b0a3-4b7b-a34a-e9f41e1edb15/9bc8fa90-162b-11f0-92ce-5154316ad950/file-jaoe38c1m9bldwvu.png?format=png)",
+      "explanation": "$$ \\text { NAND gate is an universal gate. } $$\n\n![fig](/question-assets/kcet-pyq/img_9501afc9f35472575ecabd6b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6887,7 +6887,7 @@
         "p-cresol"
       ],
       "correctOptionIndex": 1,
-      "explanation": "(b) Intrahydrogen bonding is present between the hydrogen-atom and a highly electronegative element (like F, O and N) present with in the molecule (near to each other) as a separate group.\n\nThese are formed apart from covalent bonds.\n\nIn case of\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hnqvwi/220b91eb-60ae-468e-80aa-cdd6d437eea5/1bf17e20-f1e9-11ef-aab0-892656acd133/file-jaoe38c1m7hnqvwj.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hnrakt/e8c80503-00d9-4741-a324-8b13c40df8fe/27478fd0-f1e9-11ef-aab0-892656acd133/file-jaoe38c1m7hnraku.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hnrr99/0a577e2c-7b4c-4180-9f8e-43f7b5f4bc89/3429e6d0-f1e9-11ef-aab0-892656acd133/file-jaoe38c1m7hnrr9a.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hns441/77805304-c6f6-4a9d-bf43-d244b7dd8670/3e180410-f1e9-11ef-aab0-892656acd133/file-jaoe38c1m7hns442.png?format=png)",
+      "explanation": "(b) Intrahydrogen bonding is present between the hydrogen-atom and a highly electronegative element (like F, O and N) present with in the molecule (near to each other) as a separate group.\n\nThese are formed apart from covalent bonds.\n\nIn case of\n\n![fig](/question-assets/kcet-pyq/img_75ea4110d8d5e538d4862f21.png)\n\n![fig](/question-assets/kcet-pyq/img_662c14d94610cfd0eac39946.png)\n\n![fig](/question-assets/kcet-pyq/img_7155e9eb808f82d656ccda29.png)\n\n![fig](/question-assets/kcet-pyq/img_12b13d81f7974cbb4d207e20.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6913,7 +6913,7 @@
         "$s p^2, s p^3$ and $s p$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In short, hybridisation of the central element can be predicted as follows:\n\nHybridisation $=$ Number of $(\\sigma)$ bonds + Number of lone pair of electrons.\n\nThus,\n\nFor $\\mathrm{CO}_2 \\rightarrow \\mathrm{O} \\equiv \\mathrm{C} \\equiv \\mathrm{O}$, has $2(\\sigma)$ bonds and no lone pair of electrons.\n\n$\\therefore$ Hybridisation $=s p$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hnuyrl/e7cbfe67-6e07-498c-acab-2ce6c0186aca/8d644f10-f1e9-11ef-aab0-892656acd133/file-jaoe38c1m7hnuyrm.png?format=png)\n\n$$\\therefore \\text { Hybridisation }=s p^3$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ggd32k/f0959fd9-3ad8-48bd-b00d-10e10b673367/739987d0-f13f-11ef-91cc-c9e7290bbda7/file-jaoe38c1m7ggd32l.png?format=png)\n\nhas (3) $\\sigma$ bonds and no lone pair over the central atom.\n$\\therefore$ Hydridisation $=s p^2$\nHence, correct order is $\\rightarrow s p, s p^3$ and $s p^2$ and (c) is the correct option.",
+      "explanation": "In short, hybridisation of the central element can be predicted as follows:\n\nHybridisation $=$ Number of $(\\sigma)$ bonds + Number of lone pair of electrons.\n\nThus,\n\nFor $\\mathrm{CO}_2 \\rightarrow \\mathrm{O} \\equiv \\mathrm{C} \\equiv \\mathrm{O}$, has $2(\\sigma)$ bonds and no lone pair of electrons.\n\n$\\therefore$ Hybridisation $=s p$\n\n![fig](/question-assets/kcet-pyq/img_bff6436ada476ad3727d9c4b.png)\n\n$$\\therefore \\text { Hybridisation }=s p^3$$\n\n![fig](/question-assets/kcet-pyq/img_b6a8b47a4e0096aec82a1aae.png)\n\nhas (3) $\\sigma$ bonds and no lone pair over the central atom.\n$\\therefore$ Hydridisation $=s p^2$\nHence, correct order is $\\rightarrow s p, s p^3$ and $s p^2$ and (c) is the correct option.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -6939,7 +6939,7 @@
         "Bronsted Lowry as well as Lewis concept"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\text { The structure of } \\mathrm{BF}_3 \\text { is as follows: }$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gf4w62/0b06d0b5-42ab-4519-a7c0-1fca6ac76989/a6aa23a0-f13a-11ef-bb6b-335a88916e49/file-jaoe38c1m7gf4w63.png?format=png)\n\nIt is clear from the structure that B-atom has an empty $p$-orbital, in which lone pair of electrons of F -atom can form the bond (known as back bonding).\n\nAs, central atom (i.e. B-atom) is accepting the lone pair of electrons, it behave as a Lewis acid.\n\nHence, (c) is the correct option.",
+      "explanation": "$$\\text { The structure of } \\mathrm{BF}_3 \\text { is as follows: }$$\n\n![fig](/question-assets/kcet-pyq/img_54cc22dfa58bcd4182304c20.png)\n\nIt is clear from the structure that B-atom has an empty $p$-orbital, in which lone pair of electrons of F -atom can form the bond (known as back bonding).\n\nAs, central atom (i.e. B-atom) is accepting the lone pair of electrons, it behave as a Lewis acid.\n\nHence, (c) is the correct option.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7303,7 +7303,7 @@
         "chlorine water"
       ],
       "correctOptionIndex": 0,
-      "explanation": "(a) Bromine water is used to distinguish phenol from ethanol, as phenol give white ppt. of 2, 4, 6 tribromophenol with $\\mathrm{Br}_2$ (aqueous).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hm9crj/56e6e3b7-2552-47ff-9487-aea32659ff65/4b4666f0-f1e3-11ef-aab0-892656acd133/file-jaoe38c1m7hm9crk.png?format=png)\n\nWhile, ethanol will not give any such reaction.",
+      "explanation": "(a) Bromine water is used to distinguish phenol from ethanol, as phenol give white ppt. of 2, 4, 6 tribromophenol with $\\mathrm{Br}_2$ (aqueous).\n\n![fig](/question-assets/kcet-pyq/img_6dd948f0ff9053f9aea0c98d.png)\n\nWhile, ethanol will not give any such reaction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7346,7 +7346,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "The products $X$ and $Z$ in the following raction sequence are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gb8vzk/19e7d056-278a-491d-935d-780b384d64a0/713ebf00-f12b-11ef-bb55-99fd8798b104/file-jaoe38c1m7gb8vzl.png?format=png)",
+      "questionText": "The products $X$ and $Z$ in the following raction sequence are\n\n![fig](/question-assets/kcet-pyq/img_075c0b00039254cb7c85e7c8.png)",
       "questionType": "single_correct",
       "options": [
         "isopropyibenzene and acetone",
@@ -7355,7 +7355,7 @@
         "phenol and acetone"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ho3039/d7f25511-5647-4e9b-b57f-88b34972e1d1/6ce34650-f1ea-11ef-aab0-892656acd133/file-jaoe38c1m7ho303a.png?format=png)\n\n$\\therefore X=$ isopropyl benzene\n\n$Z=$ acetone\n\nHence, (a) is the correct option.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_ee46e557116704181d4c5685.png)\n\n$\\therefore X=$ isopropyl benzene\n\n$Z=$ acetone\n\nHence, (a) is the correct option.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7398,7 +7398,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "The appropriate reagent for the following ransformation is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gc3bya/f16a426a-fdaa-4594-9484-9eb06d59f6a8/bfda0220-f12e-11ef-bb55-99fd8798b104/file-jaoe38c1m7gc3byb.png?format=png)",
+      "questionText": "The appropriate reagent for the following ransformation is\n\n![fig](/question-assets/kcet-pyq/img_b45283a2cf7a93f079056a65.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{Zn}-\\mathrm{Hg} / \\mathrm{HCl}$",
@@ -7424,7 +7424,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "In the following reaction,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gblaw7/06245fbc-bc29-4c2b-94bd-1839b1ab2d94/ca784770-f12c-11ef-bb55-99fd8798b104/file-jaoe38c1m7gblaw8.png?format=png)",
+      "questionText": "In the following reaction,\n\n![fig](/question-assets/kcet-pyq/img_a3b3de189206dfc44531cb9a.png)",
       "questionType": "single_correct",
       "options": [
         "benzoic acid",
@@ -7433,7 +7433,7 @@
         "benzene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hmnf05/09ce1e86-40ac-46a6-992c-a0d25040944e/d2552e50-f1e4-11ef-aab0-892656acd133/file-jaoe38c1m7hmnf06.png?format=png)\n\n$$\\text { (This reaction is Etard reaction) }$$\n\n$$ \\text { In this reaction } Z \\text { is benzaldehyde. } $$",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_b01296f213145de2bfabbe09.png)\n\n$$\\text { (This reaction is Etard reaction) }$$\n\n$$ \\text { In this reaction } Z \\text { is benzaldehyde. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7485,7 +7485,7 @@
         "$\\mathrm{C}_1-\\mathrm{C}_4 \\alpha$-linkage"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The glycosidic-linkage involved in amylase is present between $\\mathrm{C}_1$ and $\\mathrm{C}_4$. It can be shown as follows:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ho7ef8/91e60418-98af-4194-95c4-dcf017c6ea38/e7322840-f1ea-11ef-aab0-892656acd133/file-jaoe38c1m7ho7ef9.png?format=png)\n\n$$\n\\therefore(\\mathrm{d}) \\text { is the correct option. }\n$$",
+      "explanation": "The glycosidic-linkage involved in amylase is present between $\\mathrm{C}_1$ and $\\mathrm{C}_4$. It can be shown as follows:\n\n![fig](/question-assets/kcet-pyq/img_11315e568e087ff7bee322c8.png)\n\n$$\n\\therefore(\\mathrm{d}) \\text { is the correct option. }\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7563,7 +7563,7 @@
         "o-nitroazobenzene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Benzene diazonium chloride with aniline yield p-aminoazobenzene (yellow dye).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ho5ewv/98874986-6ad9-41fe-8e96-ac5d5bc963e8/aff4c4f0-f1ea-11ef-aab0-892656acd133/file-jaoe38c1m7ho5eww.png?format=png)",
+      "explanation": "Benzene diazonium chloride with aniline yield p-aminoazobenzene (yellow dye).\n\n![fig](/question-assets/kcet-pyq/img_02e0ad896202069840b83582.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -7658,7 +7658,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "The reagent $X$ used for the following reaction is \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hmb1xq/799244bd-d819-4eda-8808-dc12c0306446/7a876ae0-f1e3-11ef-aab0-892656acd133/file-jaoe38c1m7hmb1xr.png?format=png)",
+      "questionText": "The reagent $X$ used for the following reaction is \n\n![fig](/question-assets/kcet-pyq/img_d260fb7ba055e4a60f7294fe.png)",
       "questionType": "single_correct",
       "options": [
         "Ni",
@@ -7719,7 +7719,7 @@
         "butanal"
       ],
       "correctOptionIndex": 2,
-      "explanation": "When vapours of $3^{\\circ}$-alcohols are passed over heated copper at 573 K alkenes are formed.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hktpt5/d5d78c6c-eda1-4a92-afcf-f1945b97f19d/af46bd90-f1dd-11ef-aab0-892656acd133/file-jaoe38c1m7hktpt6.png?format=png)",
+      "explanation": "When vapours of $3^{\\circ}$-alcohols are passed over heated copper at 573 K alkenes are formed.\n\n![fig](/question-assets/kcet-pyq/img_7457963898f519f7947ff564.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -8490,7 +8490,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "The feasible region of an LPP is shown in the figure. If $z=3 x+9 y$, then the minimum value of $z$ occurs at\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6qfgvna/c7ce5555-a961-4635-a80d-91fb5f411c6d/93162d60-e2ef-11ef-8c4f-2f0c1ef24443/file-jaoe38c1m6qfgvnb.png?format=png)",
+      "questionText": "The feasible region of an LPP is shown in the figure. If $z=3 x+9 y$, then the minimum value of $z$ occurs at\n\n![fig](/question-assets/kcet-pyq/img_46fd99344be76048c8d64bbe.png)",
       "questionType": "single_correct",
       "options": [
         "$(5,5)$",
@@ -8525,7 +8525,7 @@
         "has no feasible solution"
       ],
       "correctOptionIndex": 3,
-      "explanation": "We have,\n\nMaximize $z=x+4 y$\n\nsubject to constraints\n\n$$ \\begin{array}{r} x+2 y \\leq 2 \\\\ x+2 y \\geq 0 \\\\ x, y \\geq 0 \\end{array} $$\n\nThe graph of inequalities are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hn50f0/c5a449c9-9651-4eef-8a4c-7114ca32f8a5/bba109c0-f1e6-11ef-aab0-892656acd133/file-jaoe38c1m7hn50f1.png?format=png)\n\n$$\n\\therefore \\text { Clearly from graph there has no feasible solution. }\n$$",
+      "explanation": "We have,\n\nMaximize $z=x+4 y$\n\nsubject to constraints\n\n$$ \\begin{array}{r} x+2 y \\leq 2 \\\\ x+2 y \\geq 0 \\\\ x, y \\geq 0 \\end{array} $$\n\nThe graph of inequalities are\n\n![fig](/question-assets/kcet-pyq/img_b55e28ba383492d5a64744ec.png)\n\n$$\n\\therefore \\text { Clearly from graph there has no feasible solution. }\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9019,7 +9019,7 @@
         "$(-1,-6,-3)$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let any point $P$ lie on the line\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hn0gj4/02d66841-aff3-49f0-88ac-92d600d9a785/3d07fb00-f1e6-11ef-aab0-892656acd133/file-jaoe38c1m7hn0gj5.png?format=png)\n\n$$\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{3} \\text { is } P(\\lambda, 2 \\lambda+1,3 \\lambda+2)$$\n\n$$\\text { Direction ratio of line } P A \\text { is }(\\lambda-1,2 \\lambda-5,3 \\lambda-1)$$\n\n$$ \\text { Since, line } P A \\text { is perpendicular to the given line. }$$\n\n$$ \\begin{array}{ll} \\therefore & 1(\\lambda-1)+2(2 \\lambda-5)+3(3 \\lambda-1)=0 \\\\ \\Rightarrow & \\lambda-1+4 \\lambda-10+9 \\lambda-3=0 \\end{array}$$\n\n$$ \\Rightarrow \\quad 14 \\lambda=14 \\Rightarrow \\lambda=1 $$\n\n$$ \\text { point } P(1,3,5) $$\n\n$P$ is the mid-point of $A B$\n\n$$ \\begin{aligned} \\therefore \\quad 1 & =\\frac{\\alpha+1}{2} \\Rightarrow \\alpha=1 \\\\ & 3=\\frac{\\beta+6}{2} \\Rightarrow \\beta=0 \\\\ & 5=\\frac{\\gamma+3}{2} \\Rightarrow \\gamma=7 \\end{aligned} $$\n\n$\\therefore$ Image of the point $(1,6,3)$ in the line $\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{3}$ is $(1,0,7)$.",
+      "explanation": "Let any point $P$ lie on the line\n\n![fig](/question-assets/kcet-pyq/img_d4f9eafd3d4d61f0966d8f23.png)\n\n$$\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{3} \\text { is } P(\\lambda, 2 \\lambda+1,3 \\lambda+2)$$\n\n$$\\text { Direction ratio of line } P A \\text { is }(\\lambda-1,2 \\lambda-5,3 \\lambda-1)$$\n\n$$ \\text { Since, line } P A \\text { is perpendicular to the given line. }$$\n\n$$ \\begin{array}{ll} \\therefore & 1(\\lambda-1)+2(2 \\lambda-5)+3(3 \\lambda-1)=0 \\\\ \\Rightarrow & \\lambda-1+4 \\lambda-10+9 \\lambda-3=0 \\end{array}$$\n\n$$ \\Rightarrow \\quad 14 \\lambda=14 \\Rightarrow \\lambda=1 $$\n\n$$ \\text { point } P(1,3,5) $$\n\n$P$ is the mid-point of $A B$\n\n$$ \\begin{aligned} \\therefore \\quad 1 & =\\frac{\\alpha+1}{2} \\Rightarrow \\alpha=1 \\\\ & 3=\\frac{\\beta+6}{2} \\Rightarrow \\beta=0 \\\\ & 5=\\frac{\\gamma+3}{2} \\Rightarrow \\gamma=7 \\end{aligned} $$\n\n$\\therefore$ Image of the point $(1,6,3)$ in the line $\\frac{x}{1}=\\frac{y-1}{2}=\\frac{z-2}{3}$ is $(1,0,7)$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9305,7 +9305,7 @@
         "3 sq units"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Area of region bounded by the curve $y=\\cos x$ between $x=0$ and $x=\\pi$ is shaded region.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hmvnre/9db67d7a-585e-4aef-8148-6c72aa5b558e/b79206a0-f1e5-11ef-aab0-892656acd133/file-jaoe38c1m7hmvnrf.png?format=png)\n\n$$\n\\begin{aligned}\n&\\text { Required area of shaded region }\\\\\n&\\begin{aligned}\n& =\\int_0^{\\pi / 2} \\cos x d x+\\left|\\int_{\\pi / 2}^\\pi \\cos x d x\\right| \\\\\n& =[\\sin x]_0^{\\pi / 2}+\\left|[\\sin x]_{\\pi / 2}^\\pi\\right| \\\\\n& =\\left[\\sin \\frac{\\pi}{2}-\\sin 0\\right]+\\left|\\sin \\pi-\\sin \\frac{\\pi}{2}\\right| \\\\\n& =(1-0)+|(0-1)| \\\\\n& =1+1=2 \\text { sq units }\n\\end{aligned}\n\\end{aligned}\n$$",
+      "explanation": "Area of region bounded by the curve $y=\\cos x$ between $x=0$ and $x=\\pi$ is shaded region.\n\n![fig](/question-assets/kcet-pyq/img_eaf2cea3f27dd5548562994a.png)\n\n$$\n\\begin{aligned}\n&\\text { Required area of shaded region }\\\\\n&\\begin{aligned}\n& =\\int_0^{\\pi / 2} \\cos x d x+\\left|\\int_{\\pi / 2}^\\pi \\cos x d x\\right| \\\\\n& =[\\sin x]_0^{\\pi / 2}+\\left|[\\sin x]_{\\pi / 2}^\\pi\\right| \\\\\n& =\\left[\\sin \\frac{\\pi}{2}-\\sin 0\\right]+\\left|\\sin \\pi-\\sin \\frac{\\pi}{2}\\right| \\\\\n& =(1-0)+|(0-1)| \\\\\n& =1+1=2 \\text { sq units }\n\\end{aligned}\n\\end{aligned}\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -9331,7 +9331,7 @@
         "3"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given line is $y=x, X$-axis, $x=-1$ and $x=2$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ghdky0/d16b700c-b5c2-4b6e-8639-6f8217406921/6a88fc80-f143-11ef-91cc-c9e7290bbda7/file-jaoe38c1m7ghdky1.png?format=png)\n\n$$\n\\begin{aligned}\n\\text { Required area } & =\\left|\\int_{-1}^0 x d x\\right|+\\int_0^2 x d x \\\\\n& =\\left|\\left[\\frac{x^2}{2}\\right]_{-1}^0\\right|+\\left[\\frac{x^2}{2}\\right]_0^2 \\\\\n& =\\left|\\left(0-\\frac{1}{2}\\right)\\right|+(2-0) \\\\\n& =\\frac{1}{2}+2=\\frac{5}{2} \\text { sq units }\n\\end{aligned}\n$$",
+      "explanation": "Given line is $y=x, X$-axis, $x=-1$ and $x=2$\n\n![fig](/question-assets/kcet-pyq/img_00e8124a9cce208d441b40df.png)\n\n$$\n\\begin{aligned}\n\\text { Required area } & =\\left|\\int_{-1}^0 x d x\\right|+\\int_0^2 x d x \\\\\n& =\\left|\\left[\\frac{x^2}{2}\\right]_{-1}^0\\right|+\\left[\\frac{x^2}{2}\\right]_0^2 \\\\\n& =\\left|\\left(0-\\frac{1}{2}\\right)\\right|+(2-0) \\\\\n& =\\frac{1}{2}+2=\\frac{5}{2} \\text { sq units }\n\\end{aligned}\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10001,10 +10001,10 @@
       "questionText": "Which of the following, represents the variation of inductive reactance $\\left(X_L\\right)$ with the frequency of voltage sources $(v)$ ?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hkz182/9b0a31b1-4013-46ba-82d1-cdf1620af8d1/4323ad20-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hkz183.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl00sz/09f0fcee-fbea-40a2-bc7f-26594171f60a/5e9ff630-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl00t0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl0n9r/df4d9224-a20f-4a2b-855c-64124b18a777/6ffab5f0-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl0n9s.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hl1bmt/71a7928c-e4a0-40f7-bef4-5dae858b7868/82cc8550-f1de-11ef-aab0-892656acd133/file-jaoe38c1m7hl1bmu.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_83d01fd2d39d70ddc66974ae.png)",
+        "![fig](/question-assets/kcet-pyq/img_6f231a29cc7d1a8401d318ed.png)",
+        "![fig](/question-assets/kcet-pyq/img_0ffdaaedcd91a721fa7a283c.png)",
+        "![fig](/question-assets/kcet-pyq/img_c77b45ee0251c1fbfde2966a.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Explanation\n\nInductive reactance, denoted as $ X_L $, is given by the formula:\n\n$  X_L = \\omega L = 2 \\pi v L  $\n\nwhere:\n\n$ \\omega $ is the angular frequency,\n\n$ L $ is the inductance,\n\n$ v $ is the frequency of the voltage source.\n\nThis equation shows that the inductive reactance is directly proportional to the frequency ($ v $) of the voltage source. Therefore, as the frequency increases, the inductive reactance $ X_L $ also increases linearly. \n\nThus, the relationship between $ X_L $ and $ v $ is linear, implying that when plotted on a graph, it should form a straight line with a positive slope.",
@@ -10102,7 +10102,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "For the arrangement of capacitors as shown in the circuit, the effective capacitance between the points $A$ and $B$ is (capacitance of each capacitor is $4 \\mu \\mathrm{~F}$ )\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9tm2n/a0bac949-fffd-49d7-8f9f-5d514ec7ba93/df51f8f0-f125-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9tm2o.png?format=png)",
+      "questionText": "For the arrangement of capacitors as shown in the circuit, the effective capacitance between the points $A$ and $B$ is (capacitance of each capacitor is $4 \\mu \\mathrm{~F}$ )\n\n![fig](/question-assets/kcet-pyq/img_fedfcb44c4d123e4d513c26d.png)",
       "questionType": "single_correct",
       "options": [
         "$4 \\mu \\mathrm{~F}$",
@@ -10111,7 +10111,7 @@
         "$8 \\mu \\mathrm{~F}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The circuit can be redrawn as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gdcg6t/e2ca80f2-f8ac-4ae6-bd7b-6c7b41e7ca3e/a6893250-f133-11ef-9e47-8f6b6dd2ccf0/file-jaoe38c1m7gdcg6u.png?format=png)\n\nThis is a balanced Wheatstone bridge. So, the dircuit can be redrawn as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gdddo4/2ce1aff2-5d00-4918-9d64-70686b64ceb2/c0662340-f133-11ef-9e47-8f6b6dd2ccf0/file-jaoe38c1m7gdddo5.png?format=png)\n\n$$\n\\therefore \\quad C_{A B}=\\frac{4 \\times 4}{4+4}+\\frac{4 \\times 4}{4+4}=4 \\mu \\mathrm{~F}\n$$",
+      "explanation": "The circuit can be redrawn as\n\n![fig](/question-assets/kcet-pyq/img_4947bc3f2a8db75728175edd.png)\n\nThis is a balanced Wheatstone bridge. So, the dircuit can be redrawn as\n\n![fig](/question-assets/kcet-pyq/img_d4a9b5a03b4eec4d2661afdb.png)\n\n$$\n\\therefore \\quad C_{A B}=\\frac{4 \\times 4}{4+4}+\\frac{4 \\times 4}{4+4}=4 \\mu \\mathrm{~F}\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10232,7 +10232,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "The effective resistance between $P$ and $Q$ for the following network is \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hmiaa2/1da6a8ee-58f1-4393-a624-7cc82ea773ab/43a32ea0-f1e4-11ef-aab0-892656acd133/file-jaoe38c1m7hmiaa3.png?format=png)",
+      "questionText": "The effective resistance between $P$ and $Q$ for the following network is \n\n![fig](/question-assets/kcet-pyq/img_f6cce5db2711a9c85bc659d1.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{1}{12} \\Omega$",
@@ -10258,7 +10258,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "Five identical resistors each of resistance $R=1500 \\Omega$ are connected to a 300 V battery as shown in the circuit. The reading of the ideal ammeter $A$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9v73p/a2f61297-d07e-4de6-a80a-d25cd7b2a1bc/0b5fbe50-f126-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9v73q.png?format=png)",
+      "questionText": "Five identical resistors each of resistance $R=1500 \\Omega$ are connected to a 300 V battery as shown in the circuit. The reading of the ideal ammeter $A$ is\n\n![fig](/question-assets/kcet-pyq/img_f3442fa3b729ef7319464fe0.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{1}{5} \\mathrm{~A}$",
@@ -10267,7 +10267,7 @@
         "$\\frac{4}{5} A$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The circuit can be simplified in the following manner:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gdh103/a2986154-e9eb-415e-8c02-f31bc2f57f88/25d9aa30-f134-11ef-9e47-8f6b6dd2ccf0/file-jaoe38c1m7gdh104.png?format=png)\n\nThe reading on the ammeter, denoted as $ I $, can be calculated using the formula:\n\n$ I = \\frac{300}{R/3} = \\frac{900}{R} $\n\nGiven that $ R = 1500 \\, \\Omega $, the current $ I $ is:\n\n$ I = \\frac{3}{5} \\, \\text{A} $",
+      "explanation": "The circuit can be simplified in the following manner:\n\n![fig](/question-assets/kcet-pyq/img_441e56209908ce096e8b8e27.png)\n\nThe reading on the ammeter, denoted as $ I $, can be calculated using the formula:\n\n$ I = \\frac{300}{R/3} = \\frac{900}{R} $\n\nGiven that $ R = 1500 \\, \\Omega $, the current $ I $ is:\n\n$ I = \\frac{3}{5} \\, \\text{A} $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10293,7 +10293,7 @@
         "$R=2\\left(r_1-r_2\\right)$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given, $V_1=0$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gdw354/e7fd0527-4995-4a61-be98-df40b9f547d0/c8a3e680-f135-11ef-9e47-8f6b6dd2ccf0/file-jaoe38c1m7gdw355.png?format=png)\n\n$$ \\begin{aligned} V_1+V_2 & =I R \\quad \\Rightarrow \\quad V_2=I R \\\\ E-I r_2 & =I R \\end{aligned} $$\n\n$$\\text { But }$$ $$ V_1=E-I r_1$$\n\n$$ \\text { i.e. , } $$$$ E=I r_1 \\quad\\left(\\text { as } V_1=0\\right) $$\n\n$$ I r_1=I r_2=I R $$\n\n$$\n\\text { or }\n$$$$\nR=r_1-r_2\n$$",
+      "explanation": "Given, $V_1=0$\n\n![fig](/question-assets/kcet-pyq/img_d19599ce00fa3dbf4e7922c9.png)\n\n$$ \\begin{aligned} V_1+V_2 & =I R \\quad \\Rightarrow \\quad V_2=I R \\\\ E-I r_2 & =I R \\end{aligned} $$\n\n$$\\text { But }$$ $$ V_1=E-I r_1$$\n\n$$ \\text { i.e. , } $$$$ E=I r_1 \\quad\\left(\\text { as } V_1=0\\right) $$\n\n$$ I r_1=I r_2=I R $$\n\n$$\n\\text { or }\n$$$$\nR=r_1-r_2\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10310,7 +10310,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "The $I-V$ graphs for two different electrical appliances $P$ and $Q$ are shown in the diagram: If $R_P$ and $R_Q$ be the resistances of the devices, then \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9wlhn/c7336229-fdea-428a-8152-901b8010c442/324c09b0-f126-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9wlho.png?format=png)",
+      "questionText": "The $I-V$ graphs for two different electrical appliances $P$ and $Q$ are shown in the diagram: If $R_P$ and $R_Q$ be the resistances of the devices, then \n\n![fig](/question-assets/kcet-pyq/img_203ee88e15ed7161cf710d61.png)",
       "questionType": "single_correct",
       "options": [
         "$R_P=R_Q$",
@@ -10755,10 +10755,10 @@
       "questionText": "Which of the following graphs correctly represents the variation of $g$ on the Earth?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9c0i8/fbef27ec-b069-4d3e-9919-aebb60b07729/f5e79900-f123-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9c0i9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9cr47/6f2f3682-dca7-4037-9ac2-ed90b330b29a/0a75e570-f124-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9cr48.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9dh86/6d92bc93-edc6-4235-b0be-28091cd7509b/1ea15160-f124-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9dh87.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7g9e1wv/5f706ffa-26c4-4452-b04d-3e3ae16486a0/2e9c0bf0-f124-11ef-bd74-938178ef3b33/file-jaoe38c1m7g9e1xt.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_10aa0dd2b68f8a5fa296acaa.png)",
+        "![fig](/question-assets/kcet-pyq/img_926aace5fe89bb28498dced9.png)",
+        "![fig](/question-assets/kcet-pyq/img_ad15afee981075448bf2db2b.png)",
+        "![fig](/question-assets/kcet-pyq/img_ee095961335c839404380127.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "The acceleration due to gravity on the surface of Earth, $g=\\frac{G M}{R^2}$\n\nAt a height $h$ above the surface, $g=\\frac{G M}{(R+h)^2}$\n\nAt a depth $d$ below the surface, $g=\\frac{G m}{(R-d)^2}$",
@@ -10891,7 +10891,7 @@
         "4 kg"
       ],
       "correctOptionIndex": 1,
-      "explanation": "When a block is at rest on a rough inclined plane, several forces act on it: gravity, normal force, and friction. \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7gd544x/ff2b1c7d-2af1-48f5-96fd-c8800406db2e/da8fca10-f132-11ef-9e47-8f6b6dd2ccf0/file-jaoe38c1m7gd544y.png?format=png)\n\nNormal Force and Friction: The normal force $ R $ is given by the component of the gravitational force perpendicular to the incline, which can be expressed as $ R = m g \\cos \\theta $.\n\nFrictional Force: Given that the block is at rest, the frictional force $ f_r $ is balancing out the component of gravity acting down the slope. This frictional force is 10 N as provided.\n\nEquilibrium Condition: Since the block is stationary, the frictional force equals the gravitational force component parallel to the incline: \n\n$    f_r = m g \\sin \\theta    $\n\nGiven:\n\n$    f_r = 10 \\, \\text{N}, \\quad \\theta = 30^\\circ, \\quad \\text{and } g = 10 \\, \\text{m/s}^2    $\n\nCalculating Mass:\n\n$    10 = m \\times 10 \\times \\sin 30^\\circ    $\n\n$    \\sin 30^\\circ = 0.5    $\n\n$    10 = m \\times 10 \\times 0.5    $\n\n$    m = \\frac{10}{5} = 2 \\, \\text{kg}    $\n\nThus, the mass of the block is 2 kg.",
+      "explanation": "When a block is at rest on a rough inclined plane, several forces act on it: gravity, normal force, and friction. \n\n![fig](/question-assets/kcet-pyq/img_26f51830c49582294b713ef1.png)\n\nNormal Force and Friction: The normal force $ R $ is given by the component of the gravitational force perpendicular to the incline, which can be expressed as $ R = m g \\cos \\theta $.\n\nFrictional Force: Given that the block is at rest, the frictional force $ f_r $ is balancing out the component of gravity acting down the slope. This frictional force is 10 N as provided.\n\nEquilibrium Condition: Since the block is stationary, the frictional force equals the gravitational force component parallel to the incline: \n\n$    f_r = m g \\sin \\theta    $\n\nGiven:\n\n$    f_r = 10 \\, \\text{N}, \\quad \\theta = 30^\\circ, \\quad \\text{and } g = 10 \\, \\text{m/s}^2    $\n\nCalculating Mass:\n\n$    10 = m \\times 10 \\times \\sin 30^\\circ    $\n\n$    \\sin 30^\\circ = 0.5    $\n\n$    10 = m \\times 10 \\times 0.5    $\n\n$    m = \\frac{10}{5} = 2 \\, \\text{kg}    $\n\nThus, the mass of the block is 2 kg.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10934,7 +10934,7 @@
       "examType": "KCET",
       "year": 2018,
       "shiftOrSet": "KCET 2018",
-      "questionText": "A particle shows distance-time curve as shown in the figure. The maximum instantaneous velocity of the particle is around the point.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m6qsz2cl/1affa4e1-f177-48b9-a7b3-e35a1bd35ecf/63820d50-e324-11ef-b217-b145f2036112/file-jaoe38c1m6qsz2cm.png?format=png)",
+      "questionText": "A particle shows distance-time curve as shown in the figure. The maximum instantaneous velocity of the particle is around the point.\n\n![fig](/question-assets/kcet-pyq/img_478f8d297673aaeda0dfe99f.png)",
       "questionType": "single_correct",
       "options": [
         "$P$",
@@ -11281,7 +11281,7 @@
         "forward biased collector-base junction"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The circuit diagram for CE amplifier is given below\n\nInput signal is applied across base-emitter junction\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7hocrhq/12d08438-1a58-4248-8680-b5114a142d39/7c5664e0-f1eb-11ef-aab0-892656acd133/file-jaoe38c1m7hocrhr.png?format=png)",
+      "explanation": "The circuit diagram for CE amplifier is given below\n\nInput signal is applied across base-emitter junction\n\n![fig](/question-assets/kcet-pyq/img_2368bc3a0d009e78af924c7c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43099,10 +43099,10 @@
       "questionText": "Charges are uniformly spread on the surface of a conducting sphere. The electric field from the centre of sphere to a point outside the sphere varies with distance $r$ from the centre as",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mcbis3ho/9f303538-6ea5-4ce5-bd97-59066ba5de12/10f75ec0-5186-11f0-8231-555c5655d1c4/file-jaoe38c1mcbis3hp.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mcbislgv/052c2e6e-5c7a-4333-965a-ce3c3dbce16c/1eda83f0-5186-11f0-8231-555c5655d1c4/file-jaoe38c1mcbislgw.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mcbiszzm/1d4c37d4-ad0e-431d-abb6-58330ae89a0e/2a121120-5186-11f0-8231-555c5655d1c4/file-jaoe38c1mcbiszzn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mcbithv4/6c42e59b-4df1-47ff-929e-b0aef50e708e/37e0eb00-5186-11f0-8231-555c5655d1c4/file-jaoe38c1mcbithv5.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_c8bce489e25e83467f036a50.png)",
+        "![fig](/question-assets/kcet-pyq/img_ba47457d8ed5bd40e997bd1e.png)",
+        "![fig](/question-assets/kcet-pyq/img_45fe5e64e2344e25a89af0d1.png)",
+        "![fig](/question-assets/kcet-pyq/img_cf44c7fd1ad58ea060c85d74.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "For a conducting sphere with uniform surface charge distribution:\n\nInside the sphere ($r < R$): The electric field $E = 0$. This is because the electric field within a conductor in electrostatic equilibrium is zero.\n\nOutside the sphere ($r \\geq R$): The electric field behaves like that of a point charge. It can be represented by the equation $E = \\frac{kQ}{r^2}$, where $k$ is Coulomb's constant, $Q$ is the total charge on the sphere, and $r$ is the distance from the center of the sphere.\n\nThus, the graph depicting the electric field as a function of distance $r$ should show a flat line at $E = 0$ for $r < R$ and then a curve following the inverse square law $E = \\frac{kQ}{r^2}$ for $r \\geq R$.",
@@ -43573,7 +43573,7 @@
         "$45^{\\circ} \\mathrm{C}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mcbif8za/17c1314a-3234-42b7-bf2c-b8811aefb23b/abb00d60-5184-11f0-8231-555c5655d1c4/file-jaoe38c1mcbif8zb.png?format=png)\n\nTo determine the temperature at the junction $ x $ of three identical metal rods, follow this analysis:\n\nAssuming No Heat Loss: The rods are made of the same material and are identical, ensuring consistent heat flow throughout.\n\nThermal Resistance: Let the thermal resistance of each rod be $ R $. The temperature at the junction is $ T_x $.\n\nHeat Flow Equilibrium: Since the system reaches a steady state, the heat flowing into the junction from each side should equal the heat flowing out:\n\n$    H = H_1 + H_2    $\n\nWhere:\n\n$ H $ is the heat flowing into the junction from both ends.\n\n$ H_1 $ and $ H_2 $ are the heat flows from the sides of the junction.\n\nApplication: Set up the heat balance equation:\n\n$    \\frac{T_x - 0}{R} = \\frac{90 - T_x}{R} + \\frac{90 - T_x}{R}    $\n\nSimplifying: Substitute and solve:\n\n$    T_x = \\frac{180}{3} = 60^\\circ \\text{C}    $\n\nTherefore, the temperature at the junction $ x $ is $ 60^\\circ \\text{C} $. This calculation assumes perfect thermal conduction and no heat loss outside the system.",
+      "explanation": "![fig](/question-assets/kcet-pyq/img_672224ba81947d7a745f3c65.png)\n\nTo determine the temperature at the junction $ x $ of three identical metal rods, follow this analysis:\n\nAssuming No Heat Loss: The rods are made of the same material and are identical, ensuring consistent heat flow throughout.\n\nThermal Resistance: Let the thermal resistance of each rod be $ R $. The temperature at the junction is $ T_x $.\n\nHeat Flow Equilibrium: Since the system reaches a steady state, the heat flowing into the junction from each side should equal the heat flowing out:\n\n$    H = H_1 + H_2    $\n\nWhere:\n\n$ H $ is the heat flowing into the junction from both ends.\n\n$ H_1 $ and $ H_2 $ are the heat flows from the sides of the junction.\n\nApplication: Set up the heat balance equation:\n\n$    \\frac{T_x - 0}{R} = \\frac{90 - T_x}{R} + \\frac{90 - T_x}{R}    $\n\nSimplifying: Substitute and solve:\n\n$    T_x = \\frac{180}{3} = 60^\\circ \\text{C}    $\n\nTherefore, the temperature at the junction $ x $ is $ 60^\\circ \\text{C} $. This calculation assumes perfect thermal conduction and no heat loss outside the system.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43642,7 +43642,7 @@
       "examType": "KCET",
       "year": 2025,
       "shiftOrSet": "KCET 2025",
-      "questionText": "A wooden block of mass M lies on a rough floor. Another wooden block of the same mass is hanging from the point O through strings as shown in the figure. To achieve equilibrium, the co-efficient of static friction between the block on the floor with the floor itself is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mca6jjtb/10191728-62d3-4473-a67d-846657df5c8e/6d184100-50c9-11f0-8dde-17109655b68f/file-jaoe38c1mca6jjtc.png?format=png)",
+      "questionText": "A wooden block of mass M lies on a rough floor. Another wooden block of the same mass is hanging from the point O through strings as shown in the figure. To achieve equilibrium, the co-efficient of static friction between the block on the floor with the floor itself is\n\n![fig](/question-assets/kcet-pyq/img_cbbc13e3781e531c0dc38c93.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mu=\\cot \\theta$",
