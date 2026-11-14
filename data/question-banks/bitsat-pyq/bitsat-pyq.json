@@ -38721,16 +38721,16 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "The final product of the following reaction is/are\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1mni46/6913ebbf-a080-4b27-9a3b-008b1bac72ed/0ba99160-c021-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1mni47.png)",
+      "questionText": "The final product of the following reaction is/are\n\n![fig](/question-assets/bitsat-pyq/img_f7576df708ea5620e88e8304.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1mneq1/0f4e813c-33cb-47b7-97e5-94b22cbf6c38/090aa390-c021-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1mneq2.png)",
+        "![fig](/question-assets/bitsat-pyq/img_16978cf30ba53618de5fe125.png)",
         "![fig](/question-assets/bitsat-pyq/img_8825a16c8f9739e5b010f5df.png)",
         "![fig](/question-assets/bitsat-pyq/img_e35827defc6578ed767c7e1a.png)",
         "![fig](/question-assets/bitsat-pyq/img_43fc20e5b9afc2a67e7df78e.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Phenol on reaction with chloroform an KOH gives salicylaldehyde, which with 50% KOH solution undergoes Cannizzaro's reaction.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jbdc5/68af7472-3448-41b4-a048-3ce169b7bcac/c785f750-c0a0-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jbdc6.png)",
+      "explanation": "Phenol on reaction with chloroform an KOH gives salicylaldehyde, which with 50% KOH solution undergoes Cannizzaro's reaction.\n\n![fig](/question-assets/bitsat-pyq/img_47ec83bc55769dc6d5968123.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38757,7 +38757,7 @@
         "![fig](/question-assets/bitsat-pyq/img_2d21a16db2b5d362b2e088bd.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Right answer is $d$ because after heating $(\\Delta)$, dcarboxylation occurs.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2j6u79/a5d0bec5-656b-4252-9f3d-1832e7107ee2/49813950-c0a0-11ee-82bd-719b984fd5c4/file-6y3zli1ls2j6u7a.png)",
+      "explanation": "Right answer is $d$ because after heating $(\\Delta)$, dcarboxylation occurs.\n\n![fig](/question-assets/bitsat-pyq/img_755c604b7e413cc5aecf1630.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38865,7 +38865,7 @@
         "A - 4, B - 3, C - 5, D - 2, E - 1"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The correct option is (b).\n\nA $$\\to$$ 5, B $$\\to$$ 3, C $$\\to$$ 4, D $$\\to$$ 2, E $$\\to$$ 1.\n\nThe shapes of molecules are given below.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2iydk0/b3d958a3-a03e-4ef4-a401-fdabc961da0a/5e2c5200-c09f-11ee-82bd-719b984fd5c4/file-6y3zli1ls2iydk1.png)",
+      "explanation": "The correct option is (b).\n\nA $$\\to$$ 5, B $$\\to$$ 3, C $$\\to$$ 4, D $$\\to$$ 2, E $$\\to$$ 1.\n\nThe shapes of molecules are given below.\n\n![fig](/question-assets/bitsat-pyq/img_482d4c7e58999807648bd5d5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39000,7 +39000,7 @@
         "1.12 atm"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lsa2f6ei/ff2635f9-c8ed-43b7-bbf4-78840c9f7c79/fb670190-c4c4-11ee-b506-bdecca6c76cc/file-6y3zli1lsa2f6ej.png)\n\nP$_{t}$ = 0.4 $$-$$ x + x + x + x = 0.4 + 2x or x = $${{{P_t} - 0.4} \\over 2}$$\n\nP$_{A}$ = P$_{0}$ $$-$$ x = P$_{0}$ $$-$$ $${{{P_t} - 0.4} \\over 2}$$ = $${{2 \\times 0.4 - {P_t} + 0.4} \\over 2} = {{1.2 - {P_t}} \\over 2}$$\n\nFrom, $$k = {{2.303} \\over t}\\log {{{P_0}} \\over {{P_A}}}$$\n\n$${{0.693} \\over {{t_{1/2}}}} = {{2.303} \\over {230}}\\log \\left( {{{0.4 \\times 2} \\over {1.2 - {P_t}}}} \\right)$$\n\n$${{0.693} \\over {{t_{1/2}}}} = {{2.303} \\over {230}}\\log \\left( {{{0.8} \\over {1.2 - {P_t}}}} \\right)$$\n\n$$\\log {{0.8} \\over {1.2 - {P_t}}} = {{0.693 \\times 230} \\over {69.3 \\times 2.303}} = 0.9987$$\n\n$${{0.8} \\over {1.2 - {P_t}}} = {10^{0.9987}}$$\n\n$$0.8 = (10)(1.2 - {P_t})$$\n\n$$0.8 = 12 - 10{P_t}$$\n\n$$10{P_t} = 12 - 0.8$$\n\n$$10{P_t} = 11.2$$\n\n$${P_t} = {{11.2} \\over {10}} = 1.12$$ atm",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_80a793406d1e23951d61ea98.png)\n\nP$_{t}$ = 0.4 $$-$$ x + x + x + x = 0.4 + 2x or x = $${{{P_t} - 0.4} \\over 2}$$\n\nP$_{A}$ = P$_{0}$ $$-$$ x = P$_{0}$ $$-$$ $${{{P_t} - 0.4} \\over 2}$$ = $${{2 \\times 0.4 - {P_t} + 0.4} \\over 2} = {{1.2 - {P_t}} \\over 2}$$\n\nFrom, $$k = {{2.303} \\over t}\\log {{{P_0}} \\over {{P_A}}}$$\n\n$${{0.693} \\over {{t_{1/2}}}} = {{2.303} \\over {230}}\\log \\left( {{{0.4 \\times 2} \\over {1.2 - {P_t}}}} \\right)$$\n\n$${{0.693} \\over {{t_{1/2}}}} = {{2.303} \\over {230}}\\log \\left( {{{0.8} \\over {1.2 - {P_t}}}} \\right)$$\n\n$$\\log {{0.8} \\over {1.2 - {P_t}}} = {{0.693 \\times 230} \\over {69.3 \\times 2.303}} = 0.9987$$\n\n$${{0.8} \\over {1.2 - {P_t}}} = {10^{0.9987}}$$\n\n$$0.8 = (10)(1.2 - {P_t})$$\n\n$$0.8 = 12 - 10{P_t}$$\n\n$$10{P_t} = 12 - 0.8$$\n\n$$10{P_t} = 11.2$$\n\n$${P_t} = {{11.2} \\over {10}} = 1.12$$ atm",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39021,13 +39021,13 @@
       "questionText": "Which of the following gives paracetamol on acetylation?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1mtngv/085c173a-d6a4-480f-8058-35a2e04d4af4/b6a6e9f0-c021-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1mtngw.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1mtj66/b0fe5904-0db5-41f9-a7ae-64eaf590b27e/b35526e0-c021-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1mtj67.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1mx79h/5b8a1e22-7c95-46c8-b771-90c7f952a0ee/195ed350-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1mx79i.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1mxe6x/b014cab0-ddef-426c-8563-3be1047c3bf1/1eb91090-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1mxe6y.png)"
+        "![fig](/question-assets/bitsat-pyq/img_011c1ccbe716e37f0cf41f59.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a72bc817b4db18d8b1a01679.png)",
+        "![fig](/question-assets/bitsat-pyq/img_96917005421c6df9353455f6.png)",
+        "![fig](/question-assets/bitsat-pyq/img_caf331cb09c4e2553e67d688.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The structure of an important antipyretic paracetamol is\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jd47s/9a626cc7-4b02-49af-b721-1ed2836966aa/f8188180-c0a0-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jd47t.png)\n\nSo p-amino phenol gives paracetamol an acetylation.",
+      "explanation": "The structure of an important antipyretic paracetamol is\n\n![fig](/question-assets/bitsat-pyq/img_97b1a1c418ba7cae2d8dbfe5.png)\n\nSo p-amino phenol gives paracetamol an acetylation.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39054,7 +39054,7 @@
         "![fig](/question-assets/bitsat-pyq/img_b0caef84943ee7aad846a096.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The given reactions take place as follows\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2ikn15/428bb934-546a-4f80-a68b-7064c12274e8/e02a6fa0-c09d-11ee-82bd-719b984fd5c4/file-6y3zli1ls2ikn16.png)",
+      "explanation": "The given reactions take place as follows\n\n![fig](/question-assets/bitsat-pyq/img_c49392469348d3518f9d775f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39081,7 +39081,7 @@
         "![fig](/question-assets/bitsat-pyq/img_39032291d3882b42a07baf3b.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The reaction take place as follows\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jajgg/9d684d2f-9c1d-4ea2-a50d-92026d9cace5/b0710000-c0a0-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jajgh.png)",
+      "explanation": "The reaction take place as follows\n\n![fig](/question-assets/bitsat-pyq/img_d82f53213178dbc122bc50d3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39162,7 +39162,7 @@
         "The complex gives white precipitate with silver nitrate solution."
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\underbrace {[Cr{{(N{H_3})}_6}]}_{Coordination\\,sphere}\\,\\,\\underbrace {C{l_3}}_{Ionisable}$$ $$\\rightleftharpoons$$ $${[Cr{(N{H_3})_6}]^{3 + }} + 3C{l^ - }$$\n\n$$[Cr{(N{H_3})_6}]C{l_3}\\buildrel {AgN{O_3}} \\over\n \\longrightarrow \\mathop {AgCl \\downarrow }\\limits_{(White\\,ppt.)} $$\n\nConfig. of Cr (24) = 3d$^{5}$ 4s$^{1}$\n\nConfig. Cr$^{3+}$ = 3d$^{3}$ 4s$^{0}$\n\nThus option (d) is correct.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jdzj8/e03cc0cd-9295-427a-b693-f3cfef1b4b99/1049be40-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jdzj9.png)\n\n(a) d$^{2}$sp$^{3}$ hybridisation, octahedral. Thus, option (a) is correct.\n\n(b) here are three unpaired electrons, hence it is paramagnetic. Thus, option (b) is correct.\n\n(c) d$^{2}$sp$^{3}$ inner orbital complex. Thus option (c) is as incorrect.\n\n(d) Due to ionisable Cl$$-$$ ions, white ppt with AgNO$_{3}$. Thus, option (d) is correct.\n\nSo, the incorrect statement is (c).",
+      "explanation": "$$\\underbrace {[Cr{{(N{H_3})}_6}]}_{Coordination\\,sphere}\\,\\,\\underbrace {C{l_3}}_{Ionisable}$$ $$\\rightleftharpoons$$ $${[Cr{(N{H_3})_6}]^{3 + }} + 3C{l^ - }$$\n\n$$[Cr{(N{H_3})_6}]C{l_3}\\buildrel {AgN{O_3}} \\over\n \\longrightarrow \\mathop {AgCl \\downarrow }\\limits_{(White\\,ppt.)} $$\n\nConfig. of Cr (24) = 3d$^{5}$ 4s$^{1}$\n\nConfig. Cr$^{3+}$ = 3d$^{3}$ 4s$^{0}$\n\nThus option (d) is correct.\n\n![fig](/question-assets/bitsat-pyq/img_dcf90aa8bdbbe3b1ee3517a9.png)\n\n(a) d$^{2}$sp$^{3}$ hybridisation, octahedral. Thus, option (a) is correct.\n\n(b) here are three unpaired electrons, hence it is paramagnetic. Thus, option (b) is correct.\n\n(c) d$^{2}$sp$^{3}$ inner orbital complex. Thus option (c) is as incorrect.\n\n(d) Due to ionisable Cl$$-$$ ions, white ppt with AgNO$_{3}$. Thus, option (d) is correct.\n\nSo, the incorrect statement is (c).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39270,7 +39270,7 @@
         "$$\n\\left(\\mathrm{CH}_3\\right)_3 \\mathrm{COH}\n$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In option (c), the hydrogen of $$-$$CH group is\n\n surrounded by three\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2j1d2c/2036b9a4-59e9-4aa5-b7c0-6b2ad8c7b6c6/b138d950-c09f-11ee-82bd-719b984fd5c4/file-6y3zli1ls2j1d2d.png)\n groups as:\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2j00z0/a03eefd1-270f-4d41-8eb3-9cd0b72c7810/8c1232c0-c09f-11ee-82bd-719b984fd5c4/file-6y3zli1ls2j00z1.png)\n\nHere, O of CO attracts, the electron density towards itself. Thus, (c) has most acidic hydrogen among given compounds.\n\nOr\n\nThe anion formed after removal of\n\n acidic proton in\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2j3mub/34d22b42-6ec1-4de0-815d-5f18ce86e21f/f0646b30-c09f-11ee-82bd-719b984fd5c4/file-6y3zli1ls2j3muc.png)\n is stablised by $-R$-effect of three $\\mathrm{C}=\\mathrm{O}$ groups.\n\nThus, (c) has most acidic hydrogen among given compounds.",
+      "explanation": "In option (c), the hydrogen of $$-$$CH group is\n\n surrounded by three\n![fig](/question-assets/bitsat-pyq/img_7b3a778498ce2ac821d9c022.png)\n groups as:\n\n![fig](/question-assets/bitsat-pyq/img_d4ab377973121ca9c443d375.png)\n\nHere, O of CO attracts, the electron density towards itself. Thus, (c) has most acidic hydrogen among given compounds.\n\nOr\n\nThe anion formed after removal of\n\n acidic proton in\n![fig](/question-assets/bitsat-pyq/img_50ec417bf4354847b5b7855f.png)\n is stablised by $-R$-effect of three $\\mathrm{C}=\\mathrm{O}$ groups.\n\nThus, (c) has most acidic hydrogen among given compounds.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39297,7 +39297,7 @@
         "![fig](/question-assets/bitsat-pyq/img_5c3b7203d795c5399695fb41.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The complete equation is given as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2imcpp/6edda328-6357-4d19-8f9b-00b94fa193ef/0fd028d0-c09e-11ee-82bd-719b984fd5c4/file-6y3zli1ls2imcpq.png)",
+      "explanation": "The complete equation is given as follows:\n\n![fig](/question-assets/bitsat-pyq/img_2ae214e37319745b7c98b9f9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39324,7 +39324,7 @@
         "![fig](/question-assets/bitsat-pyq/img_e8631bb9c1ed7e1d943b209e.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction is given as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2inojj/ed026d68-104b-4f23-8642-6b8916dc6597/34c278f0-c09e-11ee-82bd-719b984fd5c4/file-6y3zli1ls2inojk.png)",
+      "explanation": "The complete reaction is given as follows:\n\n![fig](/question-assets/bitsat-pyq/img_71e29d127b1de56d40ab0a9e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39351,7 +39351,7 @@
         "an oxidation product of X"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction can be completed as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2ipiko/c3fbf67b-b512-4df7-aff9-81291027be79/67c47c80-c09e-11ee-82bd-719b984fd5c4/file-6y3zli1ls2ipikp.png)",
+      "explanation": "The reaction can be completed as follows:\n\n![fig](/question-assets/bitsat-pyq/img_51735f78588fbe63fe2a4a3a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39378,7 +39378,7 @@
         "![fig](/question-assets/bitsat-pyq/img_4fca3e8114c73661524c8c15.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction take place as follows\n\nHBr $$\\to$$ H$^{+}$ + Br$$-$$\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2j953y/e9bd7ed7-0cdc-48c9-840b-3761df3125b6/898ca3e0-c0a0-11ee-82bd-719b984fd5c4/file-6y3zli1ls2j953z.png)",
+      "explanation": "The reaction take place as follows\n\nHBr $$\\to$$ H$^{+}$ + Br$$-$$\n\n![fig](/question-assets/bitsat-pyq/img_c3d22e1c1c17e93ad6eeab69.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39540,7 +39540,7 @@
         "30 mL"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Perhydrol means 30% solution of H$_{2}$O$_{2}$.\n\nH$_{2}$O$_{2}$ decomposes as :\n\n2H$_{2}$O$_{2}$ $$\\to$$ 2H$_{2}$O + O$_{2}$\n\nVolume strength of 30% H$_{2}$O$_{2}$ solution is 100 that means 1 mL of this solution on decomposition given 100 mL oxygen.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1lsa2ry1j/4993fdea-769f-4b6b-8ca6-4dd653c867a7/5e76b270-c4c6-11ee-b506-bdecca6c76cc/file-6y3zli1lsa2ry1k.png)\n\nSince, 100 mL of oxygen is obtained by = 1 mL of H$_{2}$O$_{2}$\n\n$$\\therefore$$ 1000 mL of oxygen will be obtained by\n\n$$ = {1 \\over {100}} \\times 1000$$ mL of H$_{2}$O$_{2}$\n\n= 10 mL of H$_{2}$O$_{2}$",
+      "explanation": "Perhydrol means 30% solution of H$_{2}$O$_{2}$.\n\nH$_{2}$O$_{2}$ decomposes as :\n\n2H$_{2}$O$_{2}$ $$\\to$$ 2H$_{2}$O + O$_{2}$\n\nVolume strength of 30% H$_{2}$O$_{2}$ solution is 100 that means 1 mL of this solution on decomposition given 100 mL oxygen.\n\n![fig](/question-assets/bitsat-pyq/img_3c7a9ce4985bc7f8894332fc.png)\n\nSince, 100 mL of oxygen is obtained by = 1 mL of H$_{2}$O$_{2}$\n\n$$\\therefore$$ 1000 mL of oxygen will be obtained by\n\n$$ = {1 \\over {100}} \\times 1000$$ mL of H$_{2}$O$_{2}$\n\n= 10 mL of H$_{2}$O$_{2}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40260,16 +40260,16 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "Identify the missing part of the question figure and select it from given answer figures.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1n4qjh/3ddfacb7-e7b5-44e2-8bd7-fc42d0849218/eaed10d0-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1n4qji.png)",
+      "questionText": "Identify the missing part of the question figure and select it from given answer figures.\n\n![fig](/question-assets/bitsat-pyq/img_0ff1ff41e9014131828dc71d.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1n2bfb/d2d81399-05e4-4d13-be4f-c67e26e6e315/a7a19670-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1n2bfc.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1n2706/7f45c6ad-7c4a-4263-b456-50430beec43a/a4376960-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1n2707.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1n22ks/5d881606-3b6f-4d9f-a8a0-8a07de413671/a0cbdcc0-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1n22kt.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1n1y8d/e1db6825-2a13-4094-a579-c1385e46b7bc/9d70a3d0-c022-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1n1y8e.png)"
+        "![fig](/question-assets/bitsat-pyq/img_fdced85c3db858ba5cb4e246.png)",
+        "![fig](/question-assets/bitsat-pyq/img_1d56a9860cd88268ceb1e37f.png)",
+        "![fig](/question-assets/bitsat-pyq/img_60deac6d7ef886c73acf02bf.png)",
+        "![fig](/question-assets/bitsat-pyq/img_1a77a722875c069eeadd4ca8.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Option figure (c) will complete the given pattern as\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jf7w8/605861a3-7b0b-43bc-b4e8-1940f91d75ae/328e5380-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jf7w9.png)",
+      "explanation": "Option figure (c) will complete the given pattern as\n\n![fig](/question-assets/bitsat-pyq/img_bcebf2883f8263b9698249a5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40287,16 +40287,16 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "In the following question three dots are placed in the figure marked as (A). The figure is followed by four alternatives marked as (a), (b), (c) and (d). One out of these four options contains region(s) common to the circle, square, triangle, similar to that marked by the dot in figure (A).\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nr32d/ed36e401-4e82-4090-a5f1-6871155bc7ad/58671e60-c025-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nr32e.png)",
+      "questionText": "In the following question three dots are placed in the figure marked as (A). The figure is followed by four alternatives marked as (a), (b), (c) and (d). One out of these four options contains region(s) common to the circle, square, triangle, similar to that marked by the dot in figure (A).\n\n![fig](/question-assets/bitsat-pyq/img_502260d44ace792db06f123b.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nskye/456f0e6c-9f47-4edc-8304-9f0b7a7480d8/8207db60-c025-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nskyf.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nsbux/7e121977-daa6-4914-bc8c-af30754414ae/7b00ff90-c025-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nsbuy.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nsgfq/1f443323-d7d3-410d-ba5f-e73d87a7026c/7e8a4d60-c025-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nsgfr.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1ns64y/94cfb4ca-662d-4c8d-be16-febd2cd721f8/76958f20-c025-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1ns64z.png)"
+        "![fig](/question-assets/bitsat-pyq/img_0466f753ae87eac0954e37c3.png)",
+        "![fig](/question-assets/bitsat-pyq/img_9e03cc5928199012407ee812.png)",
+        "![fig](/question-assets/bitsat-pyq/img_adac13c7a63cfc57646c4a71.png)",
+        "![fig](/question-assets/bitsat-pyq/img_d7bef3b805383c1e36991c6a.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jj8zc/5e5e0c0a-0fde-476a-8599-e0c7382116f4/a2a1bb80-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jj8zd.png)",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_bf8f7598f30654a0dd8314f5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40314,13 +40314,13 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "Find out which of the answer figures (a), (b), (c) and (d) completes the figure matrix?\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nbrv3/a4f0bf92-3c8f-460c-9692-0b8a6f610f0f/ae9c95f0-c023-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nbrv4.png)",
+      "questionText": "Find out which of the answer figures (a), (b), (c) and (d) completes the figure matrix?\n\n![fig](/question-assets/bitsat-pyq/img_367983d36f2eea6d6ea492d1.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nbni1/38102e6e-911e-44f4-b981-1daa3e73e143/ab3dda90-c023-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nbni2.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nbiwp/c7ad0013-3c04-4294-9031-d9500aae837d/a7b1a690-c023-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nbiwq.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nbeb8/43c3acce-163b-490f-998a-2c7f0f078a06/a424af40-c023-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nbeb9.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nb9ou/2361894a-52ec-4879-9b22-21a3a8dcbc2c/a092aee0-c023-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nb9ov.png)"
+        "![fig](/question-assets/bitsat-pyq/img_8d4a31cbee6aeea3f5be6f71.png)",
+        "![fig](/question-assets/bitsat-pyq/img_502c2d31816c4ad4d73db704.png)",
+        "![fig](/question-assets/bitsat-pyq/img_5d899f4a4460d486f521cfab.png)",
+        "![fig](/question-assets/bitsat-pyq/img_199a205566a70978b6641ba3.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "Clearly, there are three types of shadings of circles, one is unshaded another has its right half shaded and yet another has its upper half shaded. Also, two of the figures in each row have one triangle shaded.",
@@ -40341,7 +40341,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "How many rectangles are there in the following figure?\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1n7m71/228479ad-de02-406a-85d9-0fb20cca3e89/3aff1cd0-c023-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1n7m72.png)",
+      "questionText": "How many rectangles are there in the following figure?\n\n![fig](/question-assets/bitsat-pyq/img_e257b074a8df638cb20d4ed8.png)",
       "questionType": "single_correct",
       "options": [
         "8",
@@ -40350,7 +40350,7 @@
         "20"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jglch/295cb794-e2a7-49c1-928b-2f8b8fbb5605/58c18810-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jglci.png)\n\nTotal 18 rectangles are as follow\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jghxn/e35c3585-9295-4070-8c4a-24cb6777f0f9/561ec9b0-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jghxo.png)",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_23a3d15f669b269f1bcfb992.png)\n\nTotal 18 rectangles are as follow\n\n![fig](/question-assets/bitsat-pyq/img_09d2211bede2dfeeb6efb8d2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40395,13 +40395,13 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "Among the four answer figures, which one can be formed from the cut out pieces given below in the question figures?\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1ni5ke/2b97045a-2593-4f10-9486-6c3fcaafbc86/600d3ce0-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1ni5kf.png)",
+      "questionText": "Among the four answer figures, which one can be formed from the cut out pieces given below in the question figures?\n\n![fig](/question-assets/bitsat-pyq/img_146623384cbd8772ceb95658.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1ni18r/21f010de-7fec-478a-9332-39a6359f78c8/5cb649b0-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1ni18s.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nhwm8/37e87c27-303e-463f-8a6c-d00c06106330/59238600-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nhwm9.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nhs8b/786c18db-1753-4bcb-81c1-1d2e2e0a83db/55c00fb0-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nhs8c.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nhnl9/668647b6-5a3c-4cda-828a-a1e3124a666c/522a65d0-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nhnla.png)"
+        "![fig](/question-assets/bitsat-pyq/img_6c80be1e49b7b938a95c0d19.png)",
+        "![fig](/question-assets/bitsat-pyq/img_e11bcaec6ceac84c73fc4ec1.png)",
+        "![fig](/question-assets/bitsat-pyq/img_a197d7e32e39c77e85bd41a4.png)",
+        "![fig](/question-assets/bitsat-pyq/img_b62f28b527806e78a641eca2.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "Option figure (c) can be formed from the cut out pieces given in question figure.",
@@ -40422,13 +40422,13 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "A piece of paper is folded and cut as shown below in the question figures. From the given answer figures, indicates how it will appear when opened.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nnrc8/8702fd19-c0d5-4c17-af04-4bf03955e3c6/fbeaaa80-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nnrc9.png)",
+      "questionText": "A piece of paper is folded and cut as shown below in the question figures. From the given answer figures, indicates how it will appear when opened.\n\n![fig](/question-assets/bitsat-pyq/img_5b2131d72e55af23ff077395.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nnn95/4cd08553-b396-4366-9788-7ad09b19c193/f8c2b690-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nnn96.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nniur/3c5d4729-fef5-4206-93c2-dded85cecb7d/f55ca830-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nnius.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1nne68/60a73f4c-85ce-47c9-b915-5689a9266b33/f1bee800-c024-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1nne69.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls1npszl/8065ff11-fba8-484f-99a8-c49e1a65b411/34cf0710-c025-11ee-a44e-4fd06148d0b3/file-6y3zli1ls1npszm.png)"
+        "![fig](/question-assets/bitsat-pyq/img_6b6837613621a6bec570f4ee.png)",
+        "![fig](/question-assets/bitsat-pyq/img_e2782c91efe5db4307f8d70f.png)",
+        "![fig](/question-assets/bitsat-pyq/img_0d4e1e829fb1469a8be68dae.png)",
+        "![fig](/question-assets/bitsat-pyq/img_e353404fb209a1fdb00ae30c.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "After unfolding the folded and cut piece of paper it will look like as answer figure (b).\n\nSo, option (b) is correct.",
@@ -40512,7 +40512,7 @@
         "$${{{\\pi ^3}} \\over 8}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Graph of circle whose centre is origin and radius is $$\\pi$$ units and y = sin x is\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jl601/3b9080d6-ee54-4e65-b45a-3d2c1ac5ff29/d7f29110-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jl602.png)\n\nArea of shaded region = $${1 \\over 2}$$ Area of circle\n\n= $${1 \\over 2}$$($$\\pi$$r$^{2}$) = $${1 \\over 2}$$$$\\pi$$($$\\pi$$$^{2}$) [$$\\because$$ r = $$\\pi$$]\n\n= $${{{\\pi ^3}} \\over 2}$$",
+      "explanation": "Graph of circle whose centre is origin and radius is $$\\pi$$ units and y = sin x is\n\n![fig](/question-assets/bitsat-pyq/img_cdb20f2110891192c90db896.png)\n\nArea of shaded region = $${1 \\over 2}$$ Area of circle\n\n= $${1 \\over 2}$$($$\\pi$$r$^{2}$) = $${1 \\over 2}$$$$\\pi$$($$\\pi$$$^{2}$) [$$\\because$$ r = $$\\pi$$]\n\n= $${{{\\pi ^3}} \\over 2}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41133,7 +41133,7 @@
         "3"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given equation of parabola is\n\nx = 4y $$-$$ y$^{2}$\n\n$$\\Rightarrow$$ y$^{2}$ $$-$$ 4y + 4 = $$-$$ x + 4\n\n$$\\Rightarrow$$ (y $$-$$ 2)$^{2}$ = $$-$$ (x $$-$$ 4)\n\na = $${{1} \\over 4}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jtiwe/724ce3b3-cb5b-42ca-8851-40c5fa526c8f/c062a7f0-c0a2-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jtiwf.png)\n\nFocus = $$\\left( {{{15} \\over 4},2} \\right)$$\n\nParabola cuts Y-axis of (0, 0) and (0, 4)\n\nNow, equation of tangent at (0, 0) is\n\nx = 4y ...... (i)\n\nand equation of tangent at (0, 4) is\n\nx + 4y = 16 .... (ii)\n\nSolving Eqs. (i) and (ii), we get\n\nx = 8, y = 2\n\n$$\\therefore$$ Intersection point of tangent is P(8, 2).\n\nDistance from point P to focus S\n\nDistance = $$\\sqrt {{{\\left( {8 - {{15} \\over 4}} \\right)}^2} + {{(2 - 2)}^2}} $$\n\n$$ = 8 - {{15} \\over 4} = {{17} \\over 4}$$",
+      "explanation": "Given equation of parabola is\n\nx = 4y $$-$$ y$^{2}$\n\n$$\\Rightarrow$$ y$^{2}$ $$-$$ 4y + 4 = $$-$$ x + 4\n\n$$\\Rightarrow$$ (y $$-$$ 2)$^{2}$ = $$-$$ (x $$-$$ 4)\n\na = $${{1} \\over 4}$$\n\n![fig](/question-assets/bitsat-pyq/img_d572a29ab0ac9d39c6168124.png)\n\nFocus = $$\\left( {{{15} \\over 4},2} \\right)$$\n\nParabola cuts Y-axis of (0, 0) and (0, 4)\n\nNow, equation of tangent at (0, 0) is\n\nx = 4y ...... (i)\n\nand equation of tangent at (0, 4) is\n\nx + 4y = 16 .... (ii)\n\nSolving Eqs. (i) and (ii), we get\n\nx = 8, y = 2\n\n$$\\therefore$$ Intersection point of tangent is P(8, 2).\n\nDistance from point P to focus S\n\nDistance = $$\\sqrt {{{\\left( {8 - {{15} \\over 4}} \\right)}^2} + {{(2 - 2)}^2}} $$\n\n$$ = 8 - {{15} \\over 4} = {{17} \\over 4}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41160,7 +41160,7 @@
         "None of these"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Possible even digits are 2, 4, 6, 8, 0.\n\nCase I Number has digits 4, 6, 8, 0.\n\n(Here, sum of digits 18, divisible by 3)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jk34g/06f58207-5ad3-4bd8-9e73-25f7ba878b46/b9ea6d00-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jk34h.png)\n\nNumber of arrangements = 3 $$\\times$$ 3!\n\n[1st place can be filled using 4, 6, 8]\n\n= 3 $$\\times$$ 6 = 18\n\nCase II Number has digits 2, 4, 6, 0\n\n(Here, sum of digits is 12, divisible by 3)\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jk34g/06f58207-5ad3-4bd8-9e73-25f7ba878b46/b9ea6d00-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jk34h.png)\n\n1st place cannot be filled by 0.\n\nNumber of arrangements = 3 $$\\times$$ 3! = 18\n\n$$\\therefore$$ Number of numbers = 18 + 18 = 36",
+      "explanation": "Possible even digits are 2, 4, 6, 8, 0.\n\nCase I Number has digits 4, 6, 8, 0.\n\n(Here, sum of digits 18, divisible by 3)\n\n![fig](/question-assets/bitsat-pyq/img_6fd5cde0adeb97f3fa9228aa.png)\n\nNumber of arrangements = 3 $$\\times$$ 3!\n\n[1st place can be filled using 4, 6, 8]\n\n= 3 $$\\times$$ 6 = 18\n\nCase II Number has digits 2, 4, 6, 0\n\n(Here, sum of digits is 12, divisible by 3)\n\n![fig](/question-assets/bitsat-pyq/img_6fd5cde0adeb97f3fa9228aa.png)\n\n1st place cannot be filled by 0.\n\nNumber of arrangements = 3 $$\\times$$ 3! = 18\n\n$$\\therefore$$ Number of numbers = 18 + 18 = 36",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41214,7 +41214,7 @@
         "80"
       ],
       "correctOptionIndex": 3,
-      "explanation": "With four 6-sided dics, there are possible combinations that can be rolled. Out of these, only 80 sum to 10 as the table shows,\n\n$$\n6 \\times 6 \\times 6 \\times 6=6^4=1296\n$$\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jqjg9/6e06706e-6d0f-415f-ba02-8daba6fb5ed4/6d622e90-c0a2-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jqjga.png)",
+      "explanation": "With four 6-sided dics, there are possible combinations that can be rolled. Out of these, only 80 sum to 10 as the table shows,\n\n$$\n6 \\times 6 \\times 6 \\times 6=6^4=1296\n$$\n\n![fig](/question-assets/bitsat-pyq/img_c195cf74e827f34ab943f376.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41241,7 +41241,7 @@
         "$$20(\\sqrt 3 - 1)$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let AB = h = height of vertical pole\n\nOA = x = Horizontal distance from O to pole\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jlwfd/fc24b087-96cf-4cf8-b66f-c02fb46790a1/ec5c6590-c0a1-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jlwfe.png)\n\nIn $$\\Delta$$OAB\n\n$$\\tan 45^\\circ = {{AB} \\over {OA}} = 1 = {{20} \\over x} \\Rightarrow x = 20$$ m\n\nIn $$\\Delta$$OPQ\n\n$$\\tan 30^\\circ = {{PQ} \\over {OP}} \\Rightarrow {1 \\over {\\sqrt 3 }} = {{20} \\over {x + y}}$$\n\n$$ \\Rightarrow x + y = 20\\sqrt 3 $$\n\n$$ \\Rightarrow y = 20\\sqrt 3 - x = 20\\sqrt 3 - 20 = 20(\\sqrt 3 - 1)$$\n\n$$\\therefore$$ Speed of bird is $$20(\\sqrt 3 - 1)$$ m/s.",
+      "explanation": "Let AB = h = height of vertical pole\n\nOA = x = Horizontal distance from O to pole\n\n![fig](/question-assets/bitsat-pyq/img_b13baef3acda3aa8288d851e.png)\n\nIn $$\\Delta$$OAB\n\n$$\\tan 45^\\circ = {{AB} \\over {OA}} = 1 = {{20} \\over x} \\Rightarrow x = 20$$ m\n\nIn $$\\Delta$$OPQ\n\n$$\\tan 30^\\circ = {{PQ} \\over {OP}} \\Rightarrow {1 \\over {\\sqrt 3 }} = {{20} \\over {x + y}}$$\n\n$$ \\Rightarrow x + y = 20\\sqrt 3 $$\n\n$$ \\Rightarrow y = 20\\sqrt 3 - x = 20\\sqrt 3 - 20 = 20(\\sqrt 3 - 1)$$\n\n$$\\therefore$$ Speed of bird is $$20(\\sqrt 3 - 1)$$ m/s.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41538,7 +41538,7 @@
         "$$4\\sqrt {10} $$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "A line passing through (1, 2) and parallel to the line 3x $$-$$ y = 10 is\n\n3(x $$-$$ 1) $$-$$ (y $$-$$ 2) = 0\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jrqto/69ada4c7-6acf-4b43-beb6-807dac2b247d/8ee34cc0-c0a2-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jrqtp.png)\n\n$$\\Rightarrow$$ 3x $$-$$ 3 $$-$$ y + 2 = 0 $$\\Rightarrow$$ 3x $$-$$ y $$-$$ 1 = 0\n\nThe intersection point of line\n\nx + y + 5 = 0 ..... (i)\n\nand 3x $$-$$ y $$-$$ 1 = 0 ..... (ii)\n\nare ($$-$$1, $$-$$4)\n\n$$\\therefore$$ Distance from the line x + y + 5 to the point (1, 2) measured parallel to the line 3x $$-$$ y = 10 is\n\n$$\\sqrt {{{( - 1 - 1)}^2} + {{( - 4 - 2)}^2}} $$\n\n$$\\sqrt {4 + 36} = \\sqrt {40} = 2\\sqrt {10} $$",
+      "explanation": "A line passing through (1, 2) and parallel to the line 3x $$-$$ y = 10 is\n\n3(x $$-$$ 1) $$-$$ (y $$-$$ 2) = 0\n\n![fig](/question-assets/bitsat-pyq/img_ec2d6cf5377f0db7ecce254c.png)\n\n$$\\Rightarrow$$ 3x $$-$$ 3 $$-$$ y + 2 = 0 $$\\Rightarrow$$ 3x $$-$$ y $$-$$ 1 = 0\n\nThe intersection point of line\n\nx + y + 5 = 0 ..... (i)\n\nand 3x $$-$$ y $$-$$ 1 = 0 ..... (ii)\n\nare ($$-$$1, $$-$$4)\n\n$$\\therefore$$ Distance from the line x + y + 5 to the point (1, 2) measured parallel to the line 3x $$-$$ y = 10 is\n\n$$\\sqrt {{{( - 1 - 1)}^2} + {{( - 4 - 2)}^2}} $$\n\n$$\\sqrt {4 + 36} = \\sqrt {40} = 2\\sqrt {10} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41565,7 +41565,7 @@
         "$${{25\\sqrt {41} } \\over {59}}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "We have P(3, 7, 1) and R(2, 5, 7)\n\nDR's of PR = ($$-$$1, $$-$$2, 6)\n\nAngle between line PQ and plane is\n\n$$\\sin \\theta = {{( - 1)(3) + ( - 2) \\times 2 + 6 \\times 11} \\over {\\sqrt {1 + 4 + 36} \\sqrt {9 + 4 + 121} }}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2jshqg/841eeea8-9dae-492f-bdae-4224996f02f6/a3acf480-c0a2-11ee-82bd-719b984fd5c4/file-6y3zli1ls2jshqh.png)\n\n$$\\sin \\theta = {{59} \\over {\\sqrt {41} \\sqrt {134} }}$$\n\n$$PM = \\left| {{{3(3) + 2(7) + 11( \\times 1) - 9} \\over {\\sqrt {9 + 4 + 121} }}} \\right|$$\n\n$$ = \\left| {{{9 + 14 + 11 - 9} \\over {\\sqrt {134} }}} \\right| = {{25} \\over {\\sqrt {134} }}$$\n\n$$\\sin \\theta = {{PM} \\over {PQ}}$$\n\n$$ \\Rightarrow PQ = {{PM} \\over {\\sin \\theta }} = {{25} \\over {\\sqrt {134} }} \\times {{\\sqrt {41} \\times \\sqrt {134} } \\over {59}} = {{25\\sqrt {41} } \\over {59}}$$",
+      "explanation": "We have P(3, 7, 1) and R(2, 5, 7)\n\nDR's of PR = ($$-$$1, $$-$$2, 6)\n\nAngle between line PQ and plane is\n\n$$\\sin \\theta = {{( - 1)(3) + ( - 2) \\times 2 + 6 \\times 11} \\over {\\sqrt {1 + 4 + 36} \\sqrt {9 + 4 + 121} }}$$\n\n![fig](/question-assets/bitsat-pyq/img_4a0b5de0f24463543b8bb442.png)\n\n$$\\sin \\theta = {{59} \\over {\\sqrt {41} \\sqrt {134} }}$$\n\n$$PM = \\left| {{{3(3) + 2(7) + 11( \\times 1) - 9} \\over {\\sqrt {9 + 4 + 121} }}} \\right|$$\n\n$$ = \\left| {{{9 + 14 + 11 - 9} \\over {\\sqrt {134} }}} \\right| = {{25} \\over {\\sqrt {134} }}$$\n\n$$\\sin \\theta = {{PM} \\over {PQ}}$$\n\n$$ \\Rightarrow PQ = {{PM} \\over {\\sin \\theta }} = {{25} \\over {\\sqrt {134} }} \\times {{\\sqrt {41} \\times \\sqrt {134} } \\over {59}} = {{25\\sqrt {41} } \\over {59}}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41835,7 +41835,7 @@
         "2.4 A"
       ],
       "correctOptionIndex": 1,
-      "explanation": "From the following circuit diagram, $${{{R_1}} \\over {{R_3}}} = {{{R_2}} \\over {{R_4}}}$$, so the given Wheatstone bridge is balanced.\n\nHence, there is no current in the wire of 10 $$\\Omega$$ resistance.\n\nAs,\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2if5gx/f84b3fcc-cadc-4929-8136-89261320b79f/478dae10-c09d-11ee-82bd-719b984fd5c4/file-6y3zli1ls2if5gy.png)\n\nNow, if the 10 $$\\Omega$$ wire is replaced with 15 $$\\Omega$$ wire, the bridge still remains balanced. Hence, current drawn from battery will be 10A.",
+      "explanation": "From the following circuit diagram, $${{{R_1}} \\over {{R_3}}} = {{{R_2}} \\over {{R_4}}}$$, so the given Wheatstone bridge is balanced.\n\nHence, there is no current in the wire of 10 $$\\Omega$$ resistance.\n\nAs,\n\n![fig](/question-assets/bitsat-pyq/img_d27cd51d32c9238a8ba548cd.png)\n\nNow, if the 10 $$\\Omega$$ wire is replaced with 15 $$\\Omega$$ wire, the bridge still remains balanced. Hence, current drawn from battery will be 10A.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42078,7 +42078,7 @@
         "r$^{4}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The two spheres are touching each other as shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2ih9qn/0a9cb6a2-2c67-41ed-8a87-6a0ac37f5031/827861f0-c09d-11ee-82bd-719b984fd5c4/file-6y3zli1ls2ih9qo.png)\n\nLet m be the mass of each sphere.\n\nGravitational force between the spheres,\n\n$$F = G{{m.m} \\over {{{(2r)}^2}}} = G.{{{m^2}} \\over {4{r^2}}}$$\n\n$$ = G.{{{{\\left[ {{4 \\over 3}\\pi {r^3}.\\rho } \\right]}^2}} \\over {4{r^2}}}$$ [Mass = volume $$\\times$$ density]\n\n$$ = {{4G{\\pi ^2}{r^6}{\\rho ^2}} \\over {3 \\times 4{r^2}}}$$\n\n$$ \\Rightarrow F = \\left( {{{4G{\\pi ^2}{\\rho ^2}} \\over 3}} \\right){r^4} \\Rightarrow F \\propto {r^4}$$",
+      "explanation": "The two spheres are touching each other as shown below.\n\n![fig](/question-assets/bitsat-pyq/img_553fe1ce2162e584932e34b2.png)\n\nLet m be the mass of each sphere.\n\nGravitational force between the spheres,\n\n$$F = G{{m.m} \\over {{{(2r)}^2}}} = G.{{{m^2}} \\over {4{r^2}}}$$\n\n$$ = G.{{{{\\left[ {{4 \\over 3}\\pi {r^3}.\\rho } \\right]}^2}} \\over {4{r^2}}}$$ [Mass = volume $$\\times$$ density]\n\n$$ = {{4G{\\pi ^2}{r^6}{\\rho ^2}} \\over {3 \\times 4{r^2}}}$$\n\n$$ \\Rightarrow F = \\left( {{{4G{\\pi ^2}{\\rho ^2}} \\over 3}} \\right){r^4} \\Rightarrow F \\propto {r^4}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42483,7 +42483,7 @@
         "None of the above"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Power of first spherical lens, P$_{1}$ = $$-$$4 D\n\nThe power of this lens is negative, hence it is diverging lens.\n\nFocal length of first spherical lens,\n\n$${f_1} = {1 \\over {{P_1}}} = {1 \\over {( - 4D)}} = - 0.25$$ m = $$-$$25 cm\n\nPower of second spherical lens, P$_{2}$ = 5 D\n\nPower of this lens is positive, hence it is converging lens.\n\nFocal length of second spherical lens,\n\n$${f_2} = {1 \\over {{P_2}}} = {1 \\over {5D}} = 0.2$$ m = 20 cm\n\nThe given situation is shown in the following figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2iigil/95c51c32-818f-4168-b018-e96746978941/a3838cd0-c09d-11ee-82bd-719b984fd5c4/file-6y3zli1ls2iigim.png)\n\nNow, the image I$_{1}$ will be considered as object for converging lens.\n\nFor converging lens, distance of object,\n\nu = $$-$$(25 + 15) = $$-$$40 cm and f$_{2}$ = 20 cm\n\n$$\\therefore$$ Using lens formula,\n\n$${1 \\over {{f_2}}} = {1 \\over v} - {1 \\over u} \\Rightarrow {1 \\over {20}} - {1 \\over v} - {1 \\over { - 40}}$$\n\n$$\\Rightarrow$$ v = 40 cm\n\nSince v is positive, so image formed will be real and will be formed at a distance of 40 cm from the lens of power 5 D (converging lens).",
+      "explanation": "Power of first spherical lens, P$_{1}$ = $$-$$4 D\n\nThe power of this lens is negative, hence it is diverging lens.\n\nFocal length of first spherical lens,\n\n$${f_1} = {1 \\over {{P_1}}} = {1 \\over {( - 4D)}} = - 0.25$$ m = $$-$$25 cm\n\nPower of second spherical lens, P$_{2}$ = 5 D\n\nPower of this lens is positive, hence it is converging lens.\n\nFocal length of second spherical lens,\n\n$${f_2} = {1 \\over {{P_2}}} = {1 \\over {5D}} = 0.2$$ m = 20 cm\n\nThe given situation is shown in the following figure.\n\n![fig](/question-assets/bitsat-pyq/img_e11577da70deb19989564dd3.png)\n\nNow, the image I$_{1}$ will be considered as object for converging lens.\n\nFor converging lens, distance of object,\n\nu = $$-$$(25 + 15) = $$-$$40 cm and f$_{2}$ = 20 cm\n\n$$\\therefore$$ Using lens formula,\n\n$${1 \\over {{f_2}}} = {1 \\over v} - {1 \\over u} \\Rightarrow {1 \\over {20}} - {1 \\over v} - {1 \\over { - 40}}$$\n\n$$\\Rightarrow$$ v = 40 cm\n\nSince v is positive, so image formed will be real and will be formed at a distance of 40 cm from the lens of power 5 D (converging lens).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42537,7 +42537,7 @@
         "XOR gate"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given combination of gates is shown below\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2ig5ja/1623d012-d729-49ea-9cb4-4263b3c6bc91/6369ca60-c09d-11ee-82bd-719b984fd5c4/file-6y3zli1ls2ig5jb.png)\n\nThe output of this combination can be determined by Boolean algebra.\n\n$$\\therefore$$ Output, $$X = \\overline {\\overline A \\,.\\,\\overline B } = \\overline{\\overline A} + \\overline{\\overline B} $$ [Using De Morgan's theorem]\n\n$$ \\Rightarrow X = A + B$$\n\nThis is the output of OR gate. Hence, the given combination of gates yield OR gate.",
+      "explanation": "The given combination of gates is shown below\n\n![fig](/question-assets/bitsat-pyq/img_27bf758c09bab1b6d0ab53b4.png)\n\nThe output of this combination can be determined by Boolean algebra.\n\n$$\\therefore$$ Output, $$X = \\overline {\\overline A \\,.\\,\\overline B } = \\overline{\\overline A} + \\overline{\\overline B} $$ [Using De Morgan's theorem]\n\n$$ \\Rightarrow X = A + B$$\n\nThis is the output of OR gate. Hence, the given combination of gates yield OR gate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42753,7 +42753,7 @@
         "800 J"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Work done, W = area under F-s graph\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1ls2ijotc/2b4f22c2-2c38-49b8-b61e-d5397b428df7/c5bbc600-c09d-11ee-82bd-719b984fd5c4/file-6y3zli1ls2ijotd.png)\n\n$$\\therefore$$ Total work done is covering an initial distance of 40 m,\n\nW = area of trapezium ABCD + area of trapezium CEFD\n\n$$ = {1 \\over 2} \\times 20(20 + 30) + {1 \\over 2} \\times 10 \\times (20 + 40) = 800$$ J\n\n[$$\\because$$ Area of trapezium = $${1 \\over 2}$$ $$\\times$$ height $$\\times$$ sum of parallel sides]\n\n$$\\Rightarrow$$ W = 800 J",
+      "explanation": "Work done, W = area under F-s graph\n\n![fig](/question-assets/bitsat-pyq/img_7d94f8292424636202e4ee1e.png)\n\n$$\\therefore$$ Total work done is covering an initial distance of 40 m,\n\nW = area of trapezium ABCD + area of trapezium CEFD\n\n$$ = {1 \\over 2} \\times 20(20 + 30) + {1 \\over 2} \\times 10 \\times (20 + 40) = 800$$ J\n\n[$$\\because$$ Area of trapezium = $${1 \\over 2}$$ $$\\times$$ height $$\\times$$ sum of parallel sides]\n\n$$\\Rightarrow$$ W = 800 J",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50421,7 +50421,7 @@
         "lone pair-lone pair repulsion only"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In $$\\mathrm{BrF}_3$$ molecule, $$\\mathrm{Br}$$ is $$s p^3 d$$ hybridised, but geometry is T-shaped due to distortion of geometry from trigonal-bipyramidal to T-shaped by the involvement of lone pair-lone pair repulsion. The lone pair occupies equitorial position in order to minimize lone pair-lone pair and lone pair-bond pair repulsion.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5i4nf9/c75b8fda-aef9-4cc1-bcae-4c4c66c3fd45/925d4c50-253f-11ef-8199-1df4a78b8ad5/file-jaoe38c1lx5i4nfa.png)\n\nHere,\n\n$$\\begin{array}{l}l p-l p \\text { repulsion }=1 \\\\ l p-b p \\text { repulsion }=2 \\\\ b p-b p \\text { repulsion }=2\\end{array}$$",
+      "explanation": "In $$\\mathrm{BrF}_3$$ molecule, $$\\mathrm{Br}$$ is $$s p^3 d$$ hybridised, but geometry is T-shaped due to distortion of geometry from trigonal-bipyramidal to T-shaped by the involvement of lone pair-lone pair repulsion. The lone pair occupies equitorial position in order to minimize lone pair-lone pair and lone pair-bond pair repulsion.\n\n![fig](/question-assets/bitsat-pyq/img_56851fc2a5723de55f5dbf57.png)\n\nHere,\n\n$$\\begin{array}{l}l p-l p \\text { repulsion }=1 \\\\ l p-b p \\text { repulsion }=2 \\\\ b p-b p \\text { repulsion }=2\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50448,7 +50448,7 @@
         "All of these"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\mathrm{I}_3^{-}$$ ion is made up of an $$\\mathrm{I}_2$$ molecule with an $$\\mathrm{I}^{-}$$ bonded to it by means of a coordinate bond in which $$\\mathrm{I}_2$$ is lone pair acceptor (Lewis acid) and $$I^{-}$$ is lone pair donor (Lewis base).\n\nThere are two bond pairs and three lone pairs in the outer shell of central atom. To minimise the repulsive forces the three lone pairs occupy the equatorial position.\n\nThe ion is therefore, linear in shape with a bond angle of exactly $$180^{\\circ}$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5iw693/ac4582f9-65db-4394-bded-45519351e22a/8fc18b70-2542-11ef-967d-7bb8a1750de0/file-jaoe38c1lx5iw694.png)\n\n$$\n\\underset{\\substack{\\text { Lewis } \\\\ \\text { acid }}}{\\mathrm{I}_2}+\\underset{\\substack{\\text { Lewis } \\\\ \\text { base }}}{\\mathrm{I}^{-}} \\longrightarrow[\\mathrm{I}-\\mathrm{I} \\leftarrow \\mathrm{I}]^{-}$$\n\nSimilarly, $$\\mathrm{N}_3^{-}$$ ion is also linear in shape. $$\\mathrm{I}_3^{+}$$ does not have linear structure.",
+      "explanation": "$$\\mathrm{I}_3^{-}$$ ion is made up of an $$\\mathrm{I}_2$$ molecule with an $$\\mathrm{I}^{-}$$ bonded to it by means of a coordinate bond in which $$\\mathrm{I}_2$$ is lone pair acceptor (Lewis acid) and $$I^{-}$$ is lone pair donor (Lewis base).\n\nThere are two bond pairs and three lone pairs in the outer shell of central atom. To minimise the repulsive forces the three lone pairs occupy the equatorial position.\n\nThe ion is therefore, linear in shape with a bond angle of exactly $$180^{\\circ}$$.\n\n![fig](/question-assets/bitsat-pyq/img_d12873991c1bbf98f8479668.png)\n\n$$\n\\underset{\\substack{\\text { Lewis } \\\\ \\text { acid }}}{\\mathrm{I}_2}+\\underset{\\substack{\\text { Lewis } \\\\ \\text { base }}}{\\mathrm{I}^{-}} \\longrightarrow[\\mathrm{I}-\\mathrm{I} \\leftarrow \\mathrm{I}]^{-}$$\n\nSimilarly, $$\\mathrm{N}_3^{-}$$ ion is also linear in shape. $$\\mathrm{I}_3^{+}$$ does not have linear structure.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50502,7 +50502,7 @@
         "$$\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\mathrm{Ni}: 3 d^8, 4 s^2\\quad$$ $$\\mathrm{Ni}^{2+}: 3 d^8$$\n\nSince, $$\\mathrm{Cl}$$ is a weak field ligand, it doesn't cause pairing of electron.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5hwbsc/16ea2571-85a9-4466-a17c-900833356eba/aae6fec0-253e-11ef-8199-1df4a78b8ad5/file-jaoe38c1lx5hwbsd.png)\n\nNumber of unpaired electrons, $$n=2$$\n\n$$\\mu=\\sqrt{n(n+2)}=\\sqrt{2(2+2)} B M=\\sqrt{8} ~B M=2.82 ~B M$$",
+      "explanation": "$$\\mathrm{Ni}: 3 d^8, 4 s^2\\quad$$ $$\\mathrm{Ni}^{2+}: 3 d^8$$\n\nSince, $$\\mathrm{Cl}$$ is a weak field ligand, it doesn't cause pairing of electron.\n\n![fig](/question-assets/bitsat-pyq/img_29be7c2aca4f0f4e43cf9858.png)\n\nNumber of unpaired electrons, $$n=2$$\n\n$$\\mu=\\sqrt{n(n+2)}=\\sqrt{2(2+2)} B M=\\sqrt{8} ~B M=2.82 ~B M$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50601,7 +50601,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "The decreasing order of nucleophilicity among the following nucleophiles is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5jckd9/cde88cac-5880-4f00-b403-fcb617f7a11a/579b3cd0-2544-11ef-967d-7bb8a1750de0/file-jaoe38c1lx5jckda.png)",
+      "questionText": "The decreasing order of nucleophilicity among the following nucleophiles is\n\n![fig](/question-assets/bitsat-pyq/img_d8ddac66be0dbbd6defe09fe.png)",
       "questionType": "single_correct",
       "options": [
         "III, II, I, IV",
@@ -50610,7 +50610,7 @@
         "I, II, III, IV"
       ],
       "correctOptionIndex": 1,
-      "explanation": "If acid is weak, its conjugate base (nucleophile) is strong and vice-versa.\n\nI.\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5ju5za/58db3796-35a4-4494-8975-ef3761e19fa0/410e7660-2546-11ef-be66-917bd4c47278/file-jaoe38c1lx5ju5zb.png)\n is conjugate base of\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5julad/508355e6-a03e-4619-9022-01091e293e56/4ce1a750-2546-11ef-be66-917bd4c47278/file-jaoe38c1lx5julae.png)\n\nII. CH$$_3$$O$$^-$$ is a conjugate base of CH$$_3$$OH\n\nIII. CN$$^-$$ is a conjugate base of HCN\n\nIV.\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5jvrpt/b5f21cb9-6182-4f83-9e1d-e06b35ea387d/6da82810-2546-11ef-be66-917bd4c47278/file-jaoe38c1lx5jvrpu.png)\n is a conjugate base of\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5jwee1/3864e057-475b-4ff8-8484-d729f21764b6/7f2bcc90-2546-11ef-be66-917bd4c47278/file-jaoe38c1lx5jwee2.png)\n\nOrder of acidic nature is IV > I > III > II.\n\nSo, nucleophilicity order is II > III > I > IV.",
+      "explanation": "If acid is weak, its conjugate base (nucleophile) is strong and vice-versa.\n\nI.\n![fig](/question-assets/bitsat-pyq/img_85955de35bd990c65dff04c9.png)\n is conjugate base of\n![fig](/question-assets/bitsat-pyq/img_3f83e8840ac993cae22bc7d2.png)\n\nII. CH$$_3$$O$$^-$$ is a conjugate base of CH$$_3$$OH\n\nIII. CN$$^-$$ is a conjugate base of HCN\n\nIV.\n![fig](/question-assets/bitsat-pyq/img_b273775bb25916ac4d1d14fb.png)\n is a conjugate base of\n![fig](/question-assets/bitsat-pyq/img_3f6cd94fd4811aef62dc3309.png)\n\nOrder of acidic nature is IV > I > III > II.\n\nSo, nucleophilicity order is II > III > I > IV.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50691,7 +50691,7 @@
         "three $$\\sigma$$-bonds"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The structure of acetylene is\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5m8kpr/c2c85f2c-4c27-44a4-92d1-4a252dca1328/a40686f0-254f-11ef-804c-2dc869c86f85/file-jaoe38c1lx5m8kps.png)\n\nIn acetylene, both the C-atoms are sp-hybridised. Hence, in acetylene molecule, there are one sigma and two pi bonds are present between carbon atoms.",
+      "explanation": "The structure of acetylene is\n![fig](/question-assets/bitsat-pyq/img_1e986f78b83a79d78d5296fe.png)\n\nIn acetylene, both the C-atoms are sp-hybridised. Hence, in acetylene molecule, there are one sigma and two pi bonds are present between carbon atoms.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51033,7 +51033,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "The volume-temperature graphs of a given mass of an ideal gas at constant pressures are shown below. What is the correct order of pressures?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5m124f/c6f8ffa0-1b4b-41c2-864e-1cd0c542cfee/d3014f90-254e-11ef-804c-2dc869c86f85/file-jaoe38c1lx5m124p.png)",
+      "questionText": "The volume-temperature graphs of a given mass of an ideal gas at constant pressures are shown below. What is the correct order of pressures?\n\n![fig](/question-assets/bitsat-pyq/img_d8c3ece4e9141c0e321429b6.png)",
       "questionType": "single_correct",
       "options": [
         "$$p_1>p_3>p_2$$",
@@ -51501,7 +51501,7 @@
         "$$78: 79: 82$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5qx0jo/9f51d86d-4bf8-49b8-a06c-29cac4cd0cb9/f03a1b10-2561-11ef-8b5a-5b15c512ecc8/file-jaoe38c1lx5qx0ld.png)",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_1e0502a2b62e0db951eef378.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51528,7 +51528,7 @@
         "$$\\mathrm{D}$$ is the daughter-in-law of $$\\mathrm{T}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given,\n\n# - Husband, @ - Daughter\n\n$$\\&$$ - Sister\n\nWe have,\n\nP&Q@D#K@S#T\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5rdsdy/13a6243d-8dec-432e-8981-2dfc098fc7b1/c2a4e070-2563-11ef-83a2-31f114b1efdf/file-jaoe38c1lx5rdsdz.png)\n\nHere, in option (d), D is the daughter-in-law of 'T' is not a correct statement.",
+      "explanation": "Given,\n\n# - Husband, @ - Daughter\n\n$$\\&$$ - Sister\n\nWe have,\n\nP&Q@D#K@S#T\n\n![fig](/question-assets/bitsat-pyq/img_95d85b69a3c7870013567a2a.png)\n\nHere, in option (d), D is the daughter-in-law of 'T' is not a correct statement.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51627,16 +51627,16 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "Select the option that is not embedded in the given figure as its part (rotation is not allowed).\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5rzuaq/c1c43cdd-8d55-4e28-9de2-d43c313f2ea2/27ebc730-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5rzuar.png)",
+      "questionText": "Select the option that is not embedded in the given figure as its part (rotation is not allowed).\n\n![fig](/question-assets/bitsat-pyq/img_6514a8780793a6dd326629d1.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s0bie/5e6d48d4-7b23-491f-b025-d1983a20a334/35378e60-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s0bif.png)",
+        "![fig](/question-assets/bitsat-pyq/img_016bbab1211be4f962fad283.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s0mgx/e09a6f30-12a9-4aa1-92c1-5d43e4008b9c/3daec310-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s0mgy.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s113w/478ce3ef-eeb3-4ef7-bf62-de24c249950a/48fd81c0-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s113x.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s1cgl/72d0a4a5-9c92-4868-b8f7-1af58d6675c1/51c28850-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s1cgm.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Option figure (a) is not embedded in the given figure as its part.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5s0bie/5e6d48d4-7b23-491f-b025-d1983a20a334/35378e60-2566-11ef-b8c8-191cde7eb84f/file-jaoe38c1lx5s0bif.png)",
+      "explanation": "Option figure (a) is not embedded in the given figure as its part.\n\n![fig](/question-assets/bitsat-pyq/img_016bbab1211be4f962fad283.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51879,7 +51879,7 @@
         "244"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The pattern of the series is as follows,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5or3ri/2417b26c-03da-4f52-8319-f416c99cbd5c/79906d00-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5or3rk.png)\n\nHence, 281 will replace the question mark.",
+      "explanation": "The pattern of the series is as follows,\n\n![fig](/question-assets/bitsat-pyq/img_0160ea20c1914bb911897d01.png)\n\nHence, 281 will replace the question mark.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -51897,16 +51897,16 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "Select the figure that will replace the question mark (?) in the following figure series.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5osxt1/5619c93f-2784-4e00-bdd7-15a10b4cea1f/ac944550-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5osxt2.png)",
+      "questionText": "Select the figure that will replace the question mark (?) in the following figure series.\n\n![fig](/question-assets/bitsat-pyq/img_09ead1334876e262f776f9ab.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5otd7t/9cda63ab-3794-4d58-8ba7-bfdc5a8cdf3e/b87bc190-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5otd7u.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5otpnl/bdebaf41-760a-42aa-a7b9-e07c36a23f3b/c2177910-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5otpnm.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5ou383/87e41f2f-6578-43a1-ba18-fe8765c93cb9/cc92e230-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5ou384.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5ouev9/920758fa-ccf4-4e78-ba49-59f9d46a8a3b/d5916f50-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5oueva.png)"
+        "![fig](/question-assets/bitsat-pyq/img_aa5b1980acf55dbac7d911a3.png)",
+        "![fig](/question-assets/bitsat-pyq/img_59c67e591663bd6f90a2bc16.png)",
+        "![fig](/question-assets/bitsat-pyq/img_6bba2c448cfdaa52803f24f6.png)",
+        "![fig](/question-assets/bitsat-pyq/img_75e972a99a49b899ac53ff94.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "On observing the given pattern, the arrow moving $$90^{\\circ}$$ in clockwise direction along with the pointed shape in each step. So, figure of option (a) will replace the question mark.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx5ovdog/52a734d0-10f1-4198-8d45-4629d7f3faaf/f0757000-2559-11ef-a8bb-07465c7abbcc/file-jaoe38c1lx5ovdoh.png)",
+      "explanation": "On observing the given pattern, the arrow moving $$90^{\\circ}$$ in clockwise direction along with the pointed shape in each step. So, figure of option (a) will replace the question mark.\n\n![fig](/question-assets/bitsat-pyq/img_ff3bcaac3358ee3c04ada5a5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53409,7 +53409,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "The masses of block $$A$$ and $$B$$ are $$m$$ and $$M$$, respectively. Between $$A$$ and $$B$$, there is a constant frictional force $$F$$ and $$B$$ can slide on a smooth horizontal surface. A is set in motion with velocity $$3 v_0$$ while $$B$$ is at rest. What is the distance moved by $$A$$ relative to $$B$$ before they move with the same velocity?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx3y4xu5/0f53f788-8cef-4554-b732-17c9e2f21713/9b2d1fd0-2464-11ef-9594-b3e506e084b9/file-jaoe38c1lx3y4xu6.png)",
+      "questionText": "The masses of block $$A$$ and $$B$$ are $$m$$ and $$M$$, respectively. Between $$A$$ and $$B$$, there is a constant frictional force $$F$$ and $$B$$ can slide on a smooth horizontal surface. A is set in motion with velocity $$3 v_0$$ while $$B$$ is at rest. What is the distance moved by $$A$$ relative to $$B$$ before they move with the same velocity?\n\n![fig](/question-assets/bitsat-pyq/img_21d7df69c56b73ee701fe695.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{m M v_0^2}{F(m-M)}$$",
@@ -53418,7 +53418,7 @@
         "$$\\frac{9 m M v_0^2}{2 F(m+M)}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Consider the FBD as given below.\n\nEquations of motion,\n\n$$\\begin{aligned}\n& a_A=\\frac{F}{m}(\\text { in }-x \\text { direction }) \\\\\n& a_B=\\frac{F}{M}(\\text { in }+x \\text { direction })\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx3y6zhx/7f50426f-b565-4888-ae26-eadcd64885ce/d413c650-2464-11ef-9594-b3e506e084b9/file-jaoe38c1lx3y6zhy.png)\n\nThus, we have, relative accleration of $$A$$ w.r.t. $$B$$ as\n\n$$\\begin{aligned}\na_{A B} & =a_A-a_B=\\frac{-F}{m}-\\frac{F}{M} \\\\\n& =-F\\left(\\frac{M+m}{M m}\\right) \\quad \\text{(along} ~\\mathrm{-x}-\\text{direction)}\n\\end{aligned}$$\n\nInitial relative velocities of $$A$$ w.r.t $$B, u_{A B}=3 v_0$$ using equation $$v^2-u^2+2 a s$$,\n\n$$\\begin{aligned}\n0 & =9 v_0^2-\\frac{2 F(M+m)}{M m} s \\\\\n\\Rightarrow \\quad s & =\\frac{9 M m v_0^2}{2 F(M+m)}\n\\end{aligned}$$\n\nDistance moved relative to $$B, S_{A B}=\\frac{9 M m v_0^2}{2 F(M+m)}$$",
+      "explanation": "Consider the FBD as given below.\n\nEquations of motion,\n\n$$\\begin{aligned}\n& a_A=\\frac{F}{m}(\\text { in }-x \\text { direction }) \\\\\n& a_B=\\frac{F}{M}(\\text { in }+x \\text { direction })\n\\end{aligned}$$\n\n![fig](/question-assets/bitsat-pyq/img_ade1b8bfbefd8c3b6a46d1a4.png)\n\nThus, we have, relative accleration of $$A$$ w.r.t. $$B$$ as\n\n$$\\begin{aligned}\na_{A B} & =a_A-a_B=\\frac{-F}{m}-\\frac{F}{M} \\\\\n& =-F\\left(\\frac{M+m}{M m}\\right) \\quad \\text{(along} ~\\mathrm{-x}-\\text{direction)}\n\\end{aligned}$$\n\nInitial relative velocities of $$A$$ w.r.t $$B, u_{A B}=3 v_0$$ using equation $$v^2-u^2+2 a s$$,\n\n$$\\begin{aligned}\n0 & =9 v_0^2-\\frac{2 F(M+m)}{M m} s \\\\\n\\Rightarrow \\quad s & =\\frac{9 M m v_0^2}{2 F(M+m)}\n\\end{aligned}$$\n\nDistance moved relative to $$B, S_{A B}=\\frac{9 M m v_0^2}{2 F(M+m)}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53472,7 +53472,7 @@
         "$$\\frac{\\sqrt{2} D}{v_B}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "In the following figure, we have\n\n$$v_B \\sin \\theta=v_w$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx41h6z7/31047587-71de-4b3f-9107-ea40197807bc/ab558e30-2471-11ef-ade3-4f3c90942dca/file-jaoe38c1lx41h6z8.png)\n\n$$\\sin \\theta=\\frac{v_w}{v_B}=\\frac{1}{\\sqrt{2}} \\Rightarrow \\theta=45^{\\circ} \\quad\\left(\\because v_B=\\sqrt{2} v_w\\right)$$\n\nTime to cross the river,\n\n$$t=\\frac{D}{v_B \\cos \\theta}=\\frac{D}{v_B \\cos 45^{\\circ}}=\\frac{\\sqrt{2} D}{v_B}$$",
+      "explanation": "In the following figure, we have\n\n$$v_B \\sin \\theta=v_w$$\n\n![fig](/question-assets/bitsat-pyq/img_2ad5b5d688377929290ffdf5.png)\n\n$$\\sin \\theta=\\frac{v_w}{v_B}=\\frac{1}{\\sqrt{2}} \\Rightarrow \\theta=45^{\\circ} \\quad\\left(\\because v_B=\\sqrt{2} v_w\\right)$$\n\nTime to cross the river,\n\n$$t=\\frac{D}{v_B \\cos \\theta}=\\frac{D}{v_B \\cos 45^{\\circ}}=\\frac{\\sqrt{2} D}{v_B}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53517,7 +53517,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "A thin plano-convex lens of focal length $$f$$ is split into two halves one of the halves is shifted along the optical axis. The separation between object and image formed by one of the half-lenses is 2.4 and the magnification of same lens is 2. If $$f$$ and $$d$$ be the focal length of the lens and separation between the two halves respectively then\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx45vcg4/f7ad8550-d0c7-4d60-b460-e0be4289de11/d9679f50-2482-11ef-839d-a5f92324d650/file-jaoe38c1lx45vcg5.png)",
+      "questionText": "A thin plano-convex lens of focal length $$f$$ is split into two halves one of the halves is shifted along the optical axis. The separation between object and image formed by one of the half-lenses is 2.4 and the magnification of same lens is 2. If $$f$$ and $$d$$ be the focal length of the lens and separation between the two halves respectively then\n\n![fig](/question-assets/bitsat-pyq/img_50ce90376cf5097d0d5eca37.png)",
       "questionType": "single_correct",
       "options": [
         "f = 0.53 m",
@@ -53526,7 +53526,7 @@
         "d = 0.9 m"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Using lens formula,\n\nGiven, $$u_2+v_2=2.4 \\mathrm{~m} \\quad \\text{.... (i)}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx45xewf/be1ef2d0-9817-4de1-9800-f0cd06f5f5b0/12ead3f0-2483-11ef-839d-a5f92324d650/file-jaoe38c1lx45xewg.png)\n\nAlso, magnification for lens $$(1)$$ is 2.\n\n$$2=\\frac{v_2+d}{u_2-d} \\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii),\n\n$$u_2=0.8+d, v_2=1.6-d$$\n\nFrom lens formula,\n\n$$\\frac{1}{v_2+d}+\\frac{1}{u_2-d}=\\frac{1}{f}$$ (For lens (1))\n\n$$\\frac{1}{v_2}+\\frac{1}{u_2}=\\frac{1}{f}$$ (For lens (2))\n\n$$\\begin{aligned}\n& \\therefore \\quad \\frac{1}{v_2+d}+\\frac{1}{u_2-d}=\\frac{1}{v_2}+\\frac{1}{u_2} \\\\\n& \\Rightarrow \\quad \\frac{1}{1.6-d+d}+\\frac{1}{0.8+d-d}=\\frac{1}{1.6-d}+\\frac{1}{0.8+d} \\\\\n& \\Rightarrow \\quad \\frac{1}{1.6}+\\frac{1}{0.8}=\\frac{(0.8+d)+(1.6-d)}{(1.6-d)(0.8+d)}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n\\Rightarrow \\quad \\frac{1+2}{1.6}=\\frac{24}{(1.6-\\mathrm{d})(0.8-d)} \\\\\n\\Rightarrow \\quad \\frac{3}{1.6}=\\frac{2.4}{(1.6-d)(0.8-d)} \\\\\n\\Rightarrow \\quad-d^2+0.8 d+1.28=1.28 \\\\\nd^2-0.8 d=0\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& d(d-0.8)=0 \\\\\n\\therefore \\quad & d=0.8 \\mathrm{~m} \\\\\n\\therefore \\quad & \\frac{1}{1.6-0.8}+\\frac{1}{0.8+0.8}=\\frac{1}{f} \\\\\n\\Rightarrow \\quad & \\frac{1}{0.53} \\text { or } f=0.53 \\mathrm{~m}\n\\end{aligned}$$",
+      "explanation": "Using lens formula,\n\nGiven, $$u_2+v_2=2.4 \\mathrm{~m} \\quad \\text{.... (i)}$$\n\n![fig](/question-assets/bitsat-pyq/img_c7bd9ef6175c13678c4e0676.png)\n\nAlso, magnification for lens $$(1)$$ is 2.\n\n$$2=\\frac{v_2+d}{u_2-d} \\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii),\n\n$$u_2=0.8+d, v_2=1.6-d$$\n\nFrom lens formula,\n\n$$\\frac{1}{v_2+d}+\\frac{1}{u_2-d}=\\frac{1}{f}$$ (For lens (1))\n\n$$\\frac{1}{v_2}+\\frac{1}{u_2}=\\frac{1}{f}$$ (For lens (2))\n\n$$\\begin{aligned}\n& \\therefore \\quad \\frac{1}{v_2+d}+\\frac{1}{u_2-d}=\\frac{1}{v_2}+\\frac{1}{u_2} \\\\\n& \\Rightarrow \\quad \\frac{1}{1.6-d+d}+\\frac{1}{0.8+d-d}=\\frac{1}{1.6-d}+\\frac{1}{0.8+d} \\\\\n& \\Rightarrow \\quad \\frac{1}{1.6}+\\frac{1}{0.8}=\\frac{(0.8+d)+(1.6-d)}{(1.6-d)(0.8+d)}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n\\Rightarrow \\quad \\frac{1+2}{1.6}=\\frac{24}{(1.6-\\mathrm{d})(0.8-d)} \\\\\n\\Rightarrow \\quad \\frac{3}{1.6}=\\frac{2.4}{(1.6-d)(0.8-d)} \\\\\n\\Rightarrow \\quad-d^2+0.8 d+1.28=1.28 \\\\\nd^2-0.8 d=0\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& d(d-0.8)=0 \\\\\n\\therefore \\quad & d=0.8 \\mathrm{~m} \\\\\n\\therefore \\quad & \\frac{1}{1.6-0.8}+\\frac{1}{0.8+0.8}=\\frac{1}{f} \\\\\n\\Rightarrow \\quad & \\frac{1}{0.53} \\text { or } f=0.53 \\mathrm{~m}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53598,7 +53598,7 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "A thin but rigid semicircular wire frame of radius $$r$$ is hinged at $$O$$ and can rotate in its own vertical plane. A smooth peg $$P$$ starts from $$O$$ and moves horizontally with constant speed $$2 v_0$$ lifting the frame upward as shown in figure. Find the angular velocity $$\\omega$$ of the frame when its diameter makes an angle of $$60^{\\circ}$$ with vertical.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx42ftzz/75fdeb1f-78b5-4427-8011-c183d1ac2fe7/6ea0f2f0-2475-11ef-aef3-c787ad54a71b/file-jaoe38c1lx42fu00.png)",
+      "questionText": "A thin but rigid semicircular wire frame of radius $$r$$ is hinged at $$O$$ and can rotate in its own vertical plane. A smooth peg $$P$$ starts from $$O$$ and moves horizontally with constant speed $$2 v_0$$ lifting the frame upward as shown in figure. Find the angular velocity $$\\omega$$ of the frame when its diameter makes an angle of $$60^{\\circ}$$ with vertical.\n\n![fig](/question-assets/bitsat-pyq/img_c2fa6c36c54188f54ff7b94c.png)",
       "questionType": "single_correct",
       "options": [
         "$$v_0 / r$$",
@@ -53607,7 +53607,7 @@
         "$$v_0 r$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx42h0ks/9865cef4-7413-4d14-b03b-69c3131674ec/8f84e6c0-2475-11ef-aef3-c787ad54a71b/file-jaoe38c1lx42h0kt.png)\n\n$$\\begin{aligned}\n\\frac{x}{\\sin \\theta} & =\\frac{2 r}{\\sin 90^{\\circ}} \\Rightarrow x=2 r \\sin \\theta \\\\\n\\therefore \\quad \\frac{d x}{d t} & =2 r \\cos \\theta \\frac{d \\theta}{d t} \\\\\n\\frac{d \\theta}{d t} & =\\frac{d x / d t}{2 r \\cos \\theta}=\\frac{2 v_0}{2 r \\cos 60^{\\circ}}=\\frac{2 v_0}{r}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_914a0d8bd1527c1085939779.png)\n\n$$\\begin{aligned}\n\\frac{x}{\\sin \\theta} & =\\frac{2 r}{\\sin 90^{\\circ}} \\Rightarrow x=2 r \\sin \\theta \\\\\n\\therefore \\quad \\frac{d x}{d t} & =2 r \\cos \\theta \\frac{d \\theta}{d t} \\\\\n\\frac{d \\theta}{d t} & =\\frac{d x / d t}{2 r \\cos \\theta}=\\frac{2 v_0}{2 r \\cos 60^{\\circ}}=\\frac{2 v_0}{r}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53652,16 +53652,16 @@
       "examType": "BITSAT",
       "year": 2023,
       "shiftOrSet": "BITSAT 2023 (Paper 1)",
-      "questionText": "Truth table for system of four NAND gate and one NOT gate as shown in figure is.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx410fa6/dee50522-f665-4bc7-ad9c-cf07063fa35c/d8fe77e0-246f-11ef-ade3-4f3c90942dca/file-jaoe38c1lx410fa7.png)",
+      "questionText": "Truth table for system of four NAND gate and one NOT gate as shown in figure is.\n\n![fig](/question-assets/bitsat-pyq/img_c4294c7af045cab937805d20.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx413bor/f4a93566-7fcf-4db4-bea0-fa634b942bb0/29a4fbb0-2470-11ef-ade3-4f3c90942dca/file-jaoe38c1lx413bos.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx413rsy/16ffc126-bc98-42bd-9738-9a48da2751bd/36181620-2470-11ef-ade3-4f3c90942dca/file-jaoe38c1lx413rsz.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx4148uu/5bda5472-74da-42e1-94d4-cd53ac52a93b/43446e70-2470-11ef-ade3-4f3c90942dca/file-jaoe38c1lx4148uv.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx414oek/a4ce981c-24ae-47c6-8727-9c4519e63d5b/4f46ecc0-2470-11ef-ade3-4f3c90942dca/file-jaoe38c1lx414oel.png)"
+        "![fig](/question-assets/bitsat-pyq/img_a57c47d0bf149525294f6823.png)",
+        "![fig](/question-assets/bitsat-pyq/img_0e52d50136751168783ba48c.png)",
+        "![fig](/question-assets/bitsat-pyq/img_7f3cee8d176066f11d306a44.png)",
+        "![fig](/question-assets/bitsat-pyq/img_e25282312c1ff294518f47c3.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx415co7/de0ae7dd-7915-4e86-8847-8a639b02cc6f/6205f770-2470-11ef-ade3-4f3c90942dca/file-jaoe38c1lx415co8.png)\n\n$$\n\\begin{aligned}\n\\therefore Y & =\\overline{\\overline{(\\bar{A} \\cdot \\overline{A B}})(\\bar{B} \\cdot \\overline{A B})} \\\\\n& \\overline{A \\cdot \\overline{A B}}+\\overline{B \\cdot \\overline{A B}} \\\\\n& =\\bar{A}+A B+\\bar{B}+A B \\\\\n& =\\overline{A B}+A B=1\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1lx414oek/a4ce981c-24ae-47c6-8727-9c4519e63d5b/4f46ecc0-2470-11ef-ade3-4f3c90942dca/file-jaoe38c1lx414oel.png)",
+      "explanation": "![fig](/question-assets/bitsat-pyq/img_ce6e1deb3cff58de7c96168a.png)\n\n$$\n\\begin{aligned}\n\\therefore Y & =\\overline{\\overline{(\\bar{A} \\cdot \\overline{A B}})(\\bar{B} \\cdot \\overline{A B})} \\\\\n& \\overline{A \\cdot \\overline{A B}}+\\overline{B \\cdot \\overline{A B}} \\\\\n& =\\bar{A}+A B+\\bar{B}+A B \\\\\n& =\\overline{A B}+A B=1\n\\end{aligned}$$\n\n![fig](/question-assets/bitsat-pyq/img_e25282312c1ff294518f47c3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57710,7 +57710,7 @@
       "examType": "BITSAT",
       "year": 2024,
       "shiftOrSet": "BITSAT 2024 (Paper 1)",
-      "questionText": "How many triangles are there in the following figure?\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1mnp0517t/3e5faca0-e9c5-498c-a275-1c15f3df5d92/8588d590-32b6-11f1-9a18-b31906b82708/file-6y3zli1mnp0517u.png)",
+      "questionText": "How many triangles are there in the following figure?\n![fig](/question-assets/bitsat-pyq/img_d6665d6d29d7f2743c762fe2.png)",
       "questionType": "single_correct",
       "options": [
         "14",
@@ -57719,7 +57719,7 @@
         "13"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Naming of the figure,\n\n![fig](https://app-content.cdn.examgoal.net/image/6y3zli1mnp069st/817dd2ea-0c42-44dd-ab05-84dc57adb7cf/a7f95cd0-32b6-11f1-9a18-b31906b82708/file-6y3zli1mnp069su.png)\n\nThere are total 13 triangles :\n\n$ \\triangle $ KIL, $ \\triangle \\mathrm{ILJ}, \\triangle \\mathrm{KIJ}, \\triangle \\mathrm{EIA}, \\triangle \\mathrm{EAC}, \\triangle \\mathrm{ADB}, \\triangle \\mathrm{DBC} $, $ \\triangle \\mathrm{ABC}, \\triangle \\mathrm{HFG}, \\triangle \\mathrm{ECF}, \\triangle \\mathrm{BMN}, \\triangle \\mathrm{MOB} $ and $ \\triangle \\mathrm{ONB} $.",
+      "explanation": "Naming of the figure,\n\n![fig](/question-assets/bitsat-pyq/img_0a3ebf8ea7693ca44180bc52.png)\n\nThere are total 13 triangles :\n\n$ \\triangle $ KIL, $ \\triangle \\mathrm{ILJ}, \\triangle \\mathrm{KIJ}, \\triangle \\mathrm{EIA}, \\triangle \\mathrm{EAC}, \\triangle \\mathrm{ADB}, \\triangle \\mathrm{DBC} $, $ \\triangle \\mathrm{ABC}, \\triangle \\mathrm{HFG}, \\triangle \\mathrm{ECF}, \\triangle \\mathrm{BMN}, \\triangle \\mathrm{MOB} $ and $ \\triangle \\mathrm{ONB} $.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
