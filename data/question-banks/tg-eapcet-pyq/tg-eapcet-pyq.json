@@ -45226,7 +45226,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 13Th May Morning Shift",
-      "questionText": "Two blocks of equal masses are tied to the ends of a light string. The string passes over a mass less pulley fixed on frictionless surface as shown in the figure. The acceleration of the centre of mass of the blocks is ( $g=$ acceleration due to gravity)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffzaai/f53ab8c5-229b-467a-86e3-0503e87bb9ba/fb2013a0-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffzaaj.png?format=png)",
+      "questionText": "Two blocks of equal masses are tied to the ends of a light string. The string passes over a mass less pulley fixed on frictionless surface as shown in the figure. The acceleration of the centre of mass of the blocks is ( $g=$ acceleration due to gravity)\n\n![fig](/question-assets/tg-eapcet-pyq/img_ac22178cba0fa803ef917090.png)",
       "questionType": "single_correct",
       "options": [
         "$\\left(\\frac{\\sqrt{3}-1}{4 \\sqrt{2}}\\right) g$",
@@ -45235,7 +45235,7 @@
         "$\\left(\\frac{\\sqrt{3}+1}{2 \\sqrt{2}}\\right) g$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { According to FBD given below, } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffz7g4/a09fdfe2-ca50-46c6-abd9-ca22372ee727/f8eda340-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffz7g5.png?format=png)\n\n$$ \\begin{aligned} &T-\\frac{m g}{2}=m a\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ &\\text { (for left side block) } \\end{aligned} $$\n\n$$ \\begin{aligned} &\\frac{\\sqrt{3}}{2} m g-T=m a\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ &\\text { (for right side block) } \\end{aligned} $$\n\nAddign Eqs. (i) and (ii), we get\n\n$$ a=\\frac{1}{2 m}\\left(\\frac{\\sqrt{3} m g}{2}-\\frac{m g}{2}\\right)=\\left(\\frac{\\sqrt{3}-1}{4}\\right) g $$\n\nAcceleration COM was $k_e$ as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffz8u0/1015db4b-35bd-4e22-9405-c995dc3c515b/f9ffaf80-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffz8u1.png?format=png)\n\nSo net acceleration on COM is\n\n$$ \\mathbf{a}_{\\mathrm{CM}}=\\frac{\\mathbf{a}_1+\\mathbf{a}_2}{2}=\\frac{\\sqrt{2} a}{2}=\\frac{a}{\\sqrt{2}} $$\n\n$\\Rightarrow \\quad \\mathbf{a}_{\\mathrm{CM}}=\\left(\\frac{\\sqrt{3}-1}{4 \\sqrt{2}}\\right) g$ in $x$ direction",
+      "explanation": "$$ \\text { According to FBD given below, } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_276715111907981beb9c9254.png)\n\n$$ \\begin{aligned} &T-\\frac{m g}{2}=m a\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ &\\text { (for left side block) } \\end{aligned} $$\n\n$$ \\begin{aligned} &\\frac{\\sqrt{3}}{2} m g-T=m a\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ &\\text { (for right side block) } \\end{aligned} $$\n\nAddign Eqs. (i) and (ii), we get\n\n$$ a=\\frac{1}{2 m}\\left(\\frac{\\sqrt{3} m g}{2}-\\frac{m g}{2}\\right)=\\left(\\frac{\\sqrt{3}-1}{4}\\right) g $$\n\nAcceleration COM was $k_e$ as follows.\n\n![fig](/question-assets/tg-eapcet-pyq/img_d6d56cd6d0b9f28d7af580d0.png)\n\nSo net acceleration on COM is\n\n$$ \\mathbf{a}_{\\mathrm{CM}}=\\frac{\\mathbf{a}_1+\\mathbf{a}_2}{2}=\\frac{\\sqrt{2} a}{2}=\\frac{a}{\\sqrt{2}} $$\n\n$\\Rightarrow \\quad \\mathbf{a}_{\\mathrm{CM}}=\\left(\\frac{\\sqrt{3}-1}{4 \\sqrt{2}}\\right) g$ in $x$ direction",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45278,7 +45278,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 13Th May Morning Shift",
-      "questionText": "A block of mass $M$ moving on a frictionless horizontal surface collides with a spring of spring constant $K$, as shown in the figure. If the spring compresses by a length $L$, then the maximum momentum of the block after the collision is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffxlvp/087a5883-74ce-4e23-bc0c-3a271101ff1b/cc758350-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffxlvq.png?format=png)",
+      "questionText": "A block of mass $M$ moving on a frictionless horizontal surface collides with a spring of spring constant $K$, as shown in the figure. If the spring compresses by a length $L$, then the maximum momentum of the block after the collision is\n\n![fig](/question-assets/tg-eapcet-pyq/img_c595235f672034ba97795a49.png)",
       "questionType": "single_correct",
       "options": [
         "zero",
@@ -45720,7 +45720,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 13Th May Morning Shift",
-      "questionText": "A body of weight 50 N is placed on a horizontal surface as shown in the figure. The minimum force required to move the body is 28.28 N . The frictional force and the normal reaction are respectively\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffvfuq/aa61d77b-9c41-4619-a49a-e49b0892aa84/902f5e20-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffvfur.png?format=png)",
+      "questionText": "A body of weight 50 N is placed on a horizontal surface as shown in the figure. The minimum force required to move the body is 28.28 N . The frictional force and the normal reaction are respectively\n\n![fig](/question-assets/tg-eapcet-pyq/img_5b599710d1a72bfe10546ed3.png)",
       "questionType": "single_correct",
       "options": [
         "$10 \\mathrm{~N}, 15 \\mathrm{~N}$",
@@ -45729,7 +45729,7 @@
         "$5 \\mathrm{~N}, 6 \\mathrm{~N}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, weight of body, $w=50 \\mathrm{~N}$\n\nForce $=28.28 \\mathrm{~N}$\n\nfrictional force, $f=28.25 \\times \\cos 45^{\\circ}$\n\n$$ =28.25 \\times \\frac{1}{\\sqrt{2}}=20 \\mathrm{~N} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffvduh/d3bc61c3-82c4-4235-b0d5-ef7c945b6291/8ea27c90-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffvdui.png?format=png)\n\nNormal reaction,\n\n$$ \\begin{array}{r} R=50-28.2 \\sin 45^{\\circ} \\\\ =50-20=30 \\mathrm{~N} \\end{array} $$\n\nHence, option (b) is correct.",
+      "explanation": "Given, weight of body, $w=50 \\mathrm{~N}$\n\nForce $=28.28 \\mathrm{~N}$\n\nfrictional force, $f=28.25 \\times \\cos 45^{\\circ}$\n\n$$ =28.25 \\times \\frac{1}{\\sqrt{2}}=20 \\mathrm{~N} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_201ba82ee2ffa276a3638774.png)\n\nNormal reaction,\n\n$$ \\begin{array}{r} R=50-28.2 \\sin 45^{\\circ} \\\\ =50-20=30 \\mathrm{~N} \\end{array} $$\n\nHence, option (b) is correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47419,7 +47419,7 @@
         "$x^2+y^2-4 x-6 y-37=0$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$C(2,3)$ is centre\n\n$x+y+1=0$ is chord\n\nAs, $\\angle A C B=60^{\\circ}$\n\n$\\therefore \\triangle A B C$ is equilateral\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffr4b5/e0bbb3e9-2d09-4757-8f97-243c0af75687/1807f010-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffr4b6.png?format=png)\n\n$$ \\Rightarrow A C=A B=B C=\\text { radius of circle }=r(\\text { let }) $$\n\nDraw $C M \\perp A B$\n\n$$ \\Rightarrow \\quad A M=M B $$\n\nNow, $C M=\\left|\\frac{2+3+1}{\\sqrt{1^2+1^2}}\\right|=\\frac{6}{\\sqrt{2}}=3 \\sqrt{2}$\n\n$\\triangle A C M$ is right angled triangle, then\n\n$$ \\begin{aligned} A C^2 & =C M^2+A M^2 \\\\ r^2 & =18+\\left(\\frac{r}{2}\\right)^2 \\Rightarrow \\frac{3}{4} r^2=18 \\\\ r^2 & =24 \\end{aligned} $$\n\nEquation of circle $(x-2)^2+(y-3)^2=24$\n\n$$ \\Rightarrow x^2+y^2-4 x-6 y-11=0 $$",
+      "explanation": "$C(2,3)$ is centre\n\n$x+y+1=0$ is chord\n\nAs, $\\angle A C B=60^{\\circ}$\n\n$\\therefore \\triangle A B C$ is equilateral\n\n![fig](/question-assets/tg-eapcet-pyq/img_54b394afd4b20c095650d423.png)\n\n$$ \\Rightarrow A C=A B=B C=\\text { radius of circle }=r(\\text { let }) $$\n\nDraw $C M \\perp A B$\n\n$$ \\Rightarrow \\quad A M=M B $$\n\nNow, $C M=\\left|\\frac{2+3+1}{\\sqrt{1^2+1^2}}\\right|=\\frac{6}{\\sqrt{2}}=3 \\sqrt{2}$\n\n$\\triangle A C M$ is right angled triangle, then\n\n$$ \\begin{aligned} A C^2 & =C M^2+A M^2 \\\\ r^2 & =18+\\left(\\frac{r}{2}\\right)^2 \\Rightarrow \\frac{3}{4} r^2=18 \\\\ r^2 & =24 \\end{aligned} $$\n\nEquation of circle $(x-2)^2+(y-3)^2=24$\n\n$$ \\Rightarrow x^2+y^2-4 x-6 y-11=0 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47887,7 +47887,7 @@
         "100"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} &\\text { Let the equation of ellipse be }\\\\ &\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffs0pl/96c41f1a-0a36-4a96-ba6a-a5f766a6be60/310f6890-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffs0pm.png?format=png)\n\n$$ \\begin{aligned} O S & =a e, O B=b \\Rightarrow \\angle S^{\\prime} S B=\\frac{\\pi}{6} \\\\ \\tan \\frac{\\pi}{6} & =\\frac{O B}{O S}=\\frac{b}{a e} \\Rightarrow \\frac{1}{\\sqrt{3}}=\\frac{b}{a e} \\\\ \\Rightarrow \\quad e \\quad e & =\\frac{b}{a} \\sqrt{3} \\end{aligned} $$\n\nAlso, $e^2=1-\\frac{b^2}{a^2} \\Rightarrow e^2=1-\\frac{e^2}{3}$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad \\frac{4}{3} e^2=1 \\Rightarrow e^2=\\frac{3}{4} \\\\ & \\Rightarrow \\frac{a^2-b^2}{a^2}=\\frac{3}{4} \\Rightarrow a^2=4 b^2 \\end{aligned} $$\n\nAlso, ellipse passes through $(2 \\sqrt{3}, 1)$.\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{12}{a^2}+\\frac{1}{b^2}=1 \\Rightarrow 12 b^2+a^2=a^2 b^2 \\\\ & \\Rightarrow \\quad 12 b^2+4 b^2=4 b^4 \\Rightarrow 16 b^2=4 b^4 \\end{aligned} $$\n\n$$ \\begin{aligned} &\\begin{array}{ll} \\Rightarrow & b^2=4, b \\neq 0 \\Rightarrow b= \\pm 2 \\\\ \\therefore & a^2=16 \\\\ \\text { or } & a= \\pm 4 \\end{array}\\\\ &\\text { Sum of squares of major axis and minor }\\\\ &\\text { axis }=8^2+4^2=64+16=80 \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Let the equation of ellipse be }\\\\ &\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1 \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0a38ad77b24ecd18468d9134.png)\n\n$$ \\begin{aligned} O S & =a e, O B=b \\Rightarrow \\angle S^{\\prime} S B=\\frac{\\pi}{6} \\\\ \\tan \\frac{\\pi}{6} & =\\frac{O B}{O S}=\\frac{b}{a e} \\Rightarrow \\frac{1}{\\sqrt{3}}=\\frac{b}{a e} \\\\ \\Rightarrow \\quad e \\quad e & =\\frac{b}{a} \\sqrt{3} \\end{aligned} $$\n\nAlso, $e^2=1-\\frac{b^2}{a^2} \\Rightarrow e^2=1-\\frac{e^2}{3}$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad \\frac{4}{3} e^2=1 \\Rightarrow e^2=\\frac{3}{4} \\\\ & \\Rightarrow \\frac{a^2-b^2}{a^2}=\\frac{3}{4} \\Rightarrow a^2=4 b^2 \\end{aligned} $$\n\nAlso, ellipse passes through $(2 \\sqrt{3}, 1)$.\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{12}{a^2}+\\frac{1}{b^2}=1 \\Rightarrow 12 b^2+a^2=a^2 b^2 \\\\ & \\Rightarrow \\quad 12 b^2+4 b^2=4 b^4 \\Rightarrow 16 b^2=4 b^4 \\end{aligned} $$\n\n$$ \\begin{aligned} &\\begin{array}{ll} \\Rightarrow & b^2=4, b \\neq 0 \\Rightarrow b= \\pm 2 \\\\ \\therefore & a^2=16 \\\\ \\text { or } & a= \\pm 4 \\end{array}\\\\ &\\text { Sum of squares of major axis and minor }\\\\ &\\text { axis }=8^2+4^2=64+16=80 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -48797,7 +48797,7 @@
         "$\\frac{5 \\sqrt{5}}{2}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ A(4,3,5), B(1,-2,1) \\text { and } C(3,2,1) $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffss6t/f248dee6-f8f6-4e5d-84f2-43dccc11b657/46495e50-f20f-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffss6u.png?format=png)\n\n$A D$ is angle bisector of $A$\n\n$$ \\Rightarrow \\quad \\frac{B D}{D C}=\\frac{A B}{A C}=\\frac{\\sqrt{3^2+5^2+4^2}}{\\sqrt{1^2+1^2+4^2}}=\\frac{5}{3} $$\n\n$D$ divides $B C$ in the ratio $5: 3$\n\n$$ \\begin{gathered} D\\left(\\frac{15+3}{8}, \\frac{10-6}{8}, \\frac{5+3}{8}\\right)=D\\left(\\frac{18}{8}, \\frac{4}{8}, 1\\right) \\\\ C D=\\sqrt{\\left(\\frac{18}{8}-3\\right)^2+\\left(\\frac{4}{8}-2\\right)^2+(1-1)^2} \\\\ \\quad=\\sqrt{\\frac{36}{64}+\\frac{144}{64}}=\\frac{\\sqrt{180}}{8}=\\frac{6 \\sqrt{5}}{8}=\\frac{3 \\sqrt{5}}{4} \\end{gathered} $$",
+      "explanation": "$$ A(4,3,5), B(1,-2,1) \\text { and } C(3,2,1) $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_031940b28a68e99eec226b30.png)\n\n$A D$ is angle bisector of $A$\n\n$$ \\Rightarrow \\quad \\frac{B D}{D C}=\\frac{A B}{A C}=\\frac{\\sqrt{3^2+5^2+4^2}}{\\sqrt{1^2+1^2+4^2}}=\\frac{5}{3} $$\n\n$D$ divides $B C$ in the ratio $5: 3$\n\n$$ \\begin{gathered} D\\left(\\frac{15+3}{8}, \\frac{10-6}{8}, \\frac{5+3}{8}\\right)=D\\left(\\frac{18}{8}, \\frac{4}{8}, 1\\right) \\\\ C D=\\sqrt{\\left(\\frac{18}{8}-3\\right)^2+\\left(\\frac{4}{8}-2\\right)^2+(1-1)^2} \\\\ \\quad=\\sqrt{\\frac{36}{64}+\\frac{144}{64}}=\\frac{\\sqrt{180}}{8}=\\frac{6 \\sqrt{5}}{8}=\\frac{3 \\sqrt{5}}{4} \\end{gathered} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -48849,7 +48849,7 @@
         "$4 \\sqrt{2}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let $\\left(x_1, y_1\\right)$ and $\\left(x_2, y_2\\right)$ be the coordinates of vertex $B$ and $C$ respectively.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffq5ld/75ebc3d6-6ec7-4f81-b356-0859b421b738/fd36b410-f20e-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffq5le.png?format=png)\n\nThen, coordinate of $D$\n\n$$ \\left(\\frac{x_1+1}{2}, \\frac{y_1+2}{2}\\right) $$\n\nAlso, $x-3 y-5=0$ is perpendicular to $A B$\n\n$$ \\begin{array}{ll} \\Rightarrow & \\frac{1}{3}\\left(\\frac{y_1-2}{x_1-1}\\right)=-1 \\\\ \\Rightarrow  & 3 x_1+y_1-5=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\nand $D$ lies on the line $x-3 y-5=0$\n\n$$ \\begin{array}{ll} \\therefore & \\frac{x_1+1}{2}-3\\left(\\frac{y_1+2}{2}\\right)-5=0 \\\\ \\Rightarrow & x_1-3 y_1-15=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{array} $$\n\nOn solving Eqs. (i) and (ii), we get\n\n$$ \\begin{aligned} & x_1=3 \\text { and } y_1=-4 \\\\ & B(3,-4) \\end{aligned} $$\n\nNow, coordinate of $E\\left(\\frac{x_2+3}{2}, \\frac{y_2-4}{2}\\right)$.\n\n$E$ lies on line $x+5 y-9=0$\n\n$$ \\begin{aligned} \\frac{x_2+3}{2}+5\\left(\\frac{y_2-4}{2}\\right)-9 & =0 \\\\ \\Rightarrow \\quad x_2+5 y_2-35 & =0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\end{aligned} $$\n\nAlso, $x+5 y-9=0$ is perpendicular to $B C$\n\n$$ \\begin{aligned} & \\left(-\\frac{1}{5}\\right)\\left(\\frac{y_2+4}{x_2-3}\\right)=-1 \\\\ & 5 x_2-y_2-19=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iv)\\end{aligned} $$\n\nSolving Eqs. (iii) and (iv), we get\n\n$$ \\begin{aligned} & x_2=5, y_2=6 \\\\ & C(5,6) \\end{aligned} $$\n\nLength of $A C=\\sqrt{(5-1)^2+(6-2)^2}$\n\n$$ =\\sqrt{4^2+4^2}=4 \\sqrt{2} $$",
+      "explanation": "Let $\\left(x_1, y_1\\right)$ and $\\left(x_2, y_2\\right)$ be the coordinates of vertex $B$ and $C$ respectively.\n\n![fig](/question-assets/tg-eapcet-pyq/img_f9b8de77a65d2c1182480a66.png)\n\nThen, coordinate of $D$\n\n$$ \\left(\\frac{x_1+1}{2}, \\frac{y_1+2}{2}\\right) $$\n\nAlso, $x-3 y-5=0$ is perpendicular to $A B$\n\n$$ \\begin{array}{ll} \\Rightarrow & \\frac{1}{3}\\left(\\frac{y_1-2}{x_1-1}\\right)=-1 \\\\ \\Rightarrow  & 3 x_1+y_1-5=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\nand $D$ lies on the line $x-3 y-5=0$\n\n$$ \\begin{array}{ll} \\therefore & \\frac{x_1+1}{2}-3\\left(\\frac{y_1+2}{2}\\right)-5=0 \\\\ \\Rightarrow & x_1-3 y_1-15=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{array} $$\n\nOn solving Eqs. (i) and (ii), we get\n\n$$ \\begin{aligned} & x_1=3 \\text { and } y_1=-4 \\\\ & B(3,-4) \\end{aligned} $$\n\nNow, coordinate of $E\\left(\\frac{x_2+3}{2}, \\frac{y_2-4}{2}\\right)$.\n\n$E$ lies on line $x+5 y-9=0$\n\n$$ \\begin{aligned} \\frac{x_2+3}{2}+5\\left(\\frac{y_2-4}{2}\\right)-9 & =0 \\\\ \\Rightarrow \\quad x_2+5 y_2-35 & =0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\end{aligned} $$\n\nAlso, $x+5 y-9=0$ is perpendicular to $B C$\n\n$$ \\begin{aligned} & \\left(-\\frac{1}{5}\\right)\\left(\\frac{y_2+4}{x_2-3}\\right)=-1 \\\\ & 5 x_2-y_2-19=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iv)\\end{aligned} $$\n\nSolving Eqs. (iii) and (iv), we get\n\n$$ \\begin{aligned} & x_2=5, y_2=6 \\\\ & C(5,6) \\end{aligned} $$\n\nLength of $A C=\\sqrt{(5-1)^2+(6-2)^2}$\n\n$$ =\\sqrt{4^2+4^2}=4 \\sqrt{2} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49057,7 +49057,7 @@
         "13"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$\\cot \\theta=-\\frac{2}{3}$\n\n$\\theta$ does not lie in 4th quadrant means $\\theta$ lies in 2nd quadrant, then\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkfflisg/467b2660-6602-49c9-a2eb-f6647a50d804/7c5c8ef0-f20e-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkfflish.png?format=png)\n\n$$ \\begin{aligned} & \\sin \\theta=\\frac{3}{\\sqrt{13}} \\\\ & \\cos \\theta=-\\frac{2}{\\sqrt{13}} \\\\ & \\tan \\theta=-\\frac{3}{2} \\end{aligned} $$\n\n$$ \\text {  } \\begin{aligned}Now, \\frac{(5 \\sin \\theta+\\cos \\theta)^2}{\\tan \\theta+\\cot \\theta} & =\\frac{\\left(5 \\cdot \\frac{3}{\\sqrt{13}}-\\frac{2}{\\sqrt{13}}\\right)^2}{-\\frac{3}{2}-\\frac{2}{3}} \\\\ & =\\frac{13}{-\\frac{13}{6}}=-6 \\end{aligned} $$",
+      "explanation": "$\\cot \\theta=-\\frac{2}{3}$\n\n$\\theta$ does not lie in 4th quadrant means $\\theta$ lies in 2nd quadrant, then\n\n![fig](/question-assets/tg-eapcet-pyq/img_e0c1d2cfff489220a7e83dea.png)\n\n$$ \\begin{aligned} & \\sin \\theta=\\frac{3}{\\sqrt{13}} \\\\ & \\cos \\theta=-\\frac{2}{\\sqrt{13}} \\\\ & \\tan \\theta=-\\frac{3}{2} \\end{aligned} $$\n\n$$ \\text {  } \\begin{aligned}Now, \\frac{(5 \\sin \\theta+\\cos \\theta)^2}{\\tan \\theta+\\cot \\theta} & =\\frac{\\left(5 \\cdot \\frac{3}{\\sqrt{13}}-\\frac{2}{\\sqrt{13}}\\right)^2}{-\\frac{3}{2}-\\frac{2}{3}} \\\\ & =\\frac{13}{-\\frac{13}{6}}=-6 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49083,7 +49083,7 @@
         "$-\\frac{3}{10 \\sqrt{2}}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} & B C=2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}} \\\\ & C D=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffpe9s/fd4b22d1-883c-45d9-a705-2b59ab47f36f/e81bb800-f20e-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffpe9t.png?format=png)\n\nDiagonal $\\mathbf{B D}=\\mathbf{B C}+\\mathbf{C D}$\n\n$$ \\begin{aligned} & =(2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}})+(\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}}) \\\\ & =3 \\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-\\hat{\\mathbf{k}} \\end{aligned} $$\n\nDiagonal $\\mathbf{A C}=\\mathbf{A B}+\\mathbf{B C}$\n\n$$ \\begin{aligned} & =-\\mathbf{C D}+\\mathbf{B C} \\\\ & =-\\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}+2 \\hat{\\mathbf{k}}+2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}} \\\\ & =\\hat{\\mathbf{i}}-\\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\end{aligned} $$\n\nAngle between $\\mathbf{A C}$ and $\\mathbf{B D}$\n\n$$ \\begin{aligned} \\cos \\theta & =\\frac{\\mathbf{A C} \\cdot \\mathbf{B D}}{|\\mathbf{A C}||\\mathbf{B D}|}=\\frac{-3}{\\sqrt{19} \\sqrt{11}}=\\frac{-3}{\\sqrt{209}} \\\\ \\Rightarrow \\tan \\theta & =\\frac{-10 \\sqrt{2}}{3} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & B C=2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}} \\\\ & C D=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_5772b43b6d3f1652c47dde11.png)\n\nDiagonal $\\mathbf{B D}=\\mathbf{B C}+\\mathbf{C D}$\n\n$$ \\begin{aligned} & =(2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}})+(\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}}) \\\\ & =3 \\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-\\hat{\\mathbf{k}} \\end{aligned} $$\n\nDiagonal $\\mathbf{A C}=\\mathbf{A B}+\\mathbf{B C}$\n\n$$ \\begin{aligned} & =-\\mathbf{C D}+\\mathbf{B C} \\\\ & =-\\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}+2 \\hat{\\mathbf{k}}+2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+\\hat{\\mathbf{k}} \\\\ & =\\hat{\\mathbf{i}}-\\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\end{aligned} $$\n\nAngle between $\\mathbf{A C}$ and $\\mathbf{B D}$\n\n$$ \\begin{aligned} \\cos \\theta & =\\frac{\\mathbf{A C} \\cdot \\mathbf{B D}}{|\\mathbf{A C}||\\mathbf{B D}|}=\\frac{-3}{\\sqrt{19} \\sqrt{11}}=\\frac{-3}{\\sqrt{209}} \\\\ \\Rightarrow \\tan \\theta & =\\frac{-10 \\sqrt{2}}{3} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49135,7 +49135,7 @@
         "3"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\begin{aligned} & \\mathrm{OA}=\\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}}=\\mathbf{a} \\\\ & \\mathrm{OB}=\\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}}=\\mathbf{b} \\\\ & \\mathrm{OC}=4 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+5 \\hat{\\mathbf{k}}=\\mathbf{c} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkffoc8n/e571958d-1bd9-49e7-8a26-24ce7a64dbd0/cabad070-f20e-11f0-aa7a-bbc1e273ac26/file-jaoe38c1mkffoc8o.png?format=png)\n\n$$ \\begin{aligned} \\mathbf{O P} & =\\frac{2 \\mathbf{b}+\\mathbf{a}}{3} \\\\ & =\\frac{2(\\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}})+(\\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}})}{3} \\\\ & =\\frac{3 \\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-3 \\hat{\\mathbf{k}}}{3} \\\\ \\mathbf{O P} & =\\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}-\\hat{\\mathbf{k}} \\end{aligned} $$\n\n$$ \\begin{aligned} \\mathbf{P C} & =\\mathbf{O C}-\\mathbf{O P} \\\\ & =(4 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+5 \\hat{\\mathbf{k}})-(\\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}-\\hat{\\mathbf{k}}) \\\\ \\mathbf{P C} & =3 \\hat{\\mathbf{i}}-4 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}} \\end{aligned} $$\n\nHere, $l=3, m=-4, n=6$\n\nThen, $l+3 m+2 n=3-12+12=3$",
+      "explanation": "$$ \\begin{aligned} & \\mathrm{OA}=\\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}}=\\mathbf{a} \\\\ & \\mathrm{OB}=\\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}}=\\mathbf{b} \\\\ & \\mathrm{OC}=4 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+5 \\hat{\\mathbf{k}}=\\mathbf{c} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_fa7b9938ea1b08def3a0c26a.png)\n\n$$ \\begin{aligned} \\mathbf{O P} & =\\frac{2 \\mathbf{b}+\\mathbf{a}}{3} \\\\ & =\\frac{2(\\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}})+(\\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}})}{3} \\\\ & =\\frac{3 \\hat{\\mathbf{i}}+3 \\hat{\\mathbf{j}}-3 \\hat{\\mathbf{k}}}{3} \\\\ \\mathbf{O P} & =\\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}-\\hat{\\mathbf{k}} \\end{aligned} $$\n\n$$ \\begin{aligned} \\mathbf{P C} & =\\mathbf{O C}-\\mathbf{O P} \\\\ & =(4 \\hat{\\mathbf{i}}-3 \\hat{\\mathbf{j}}+5 \\hat{\\mathbf{k}})-(\\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}-\\hat{\\mathbf{k}}) \\\\ \\mathbf{P C} & =3 \\hat{\\mathbf{i}}-4 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}} \\end{aligned} $$\n\nHere, $l=3, m=-4, n=6$\n\nThen, $l+3 m+2 n=3-12+12=3$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -94557,7 +94557,7 @@
         "$\\frac{26 E}{25}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstr03m/66b42d62-6017-44e9-b074-0c017d703022/cda6b220-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstr03n.png?format=png)\n\nMomentum is conserved\n\n$$ \\begin{aligned} & 200 \\times V_2=8 V_1 \\\\ & V_2=\\frac{8}{200} V_1=\\frac{1}{25} V_1 \\end{aligned} $$\n\nEnergy of two $\\alpha$-particles\n\n$$ \\begin{aligned} & \\quad=\\frac{1}{2}\\left(m_\\alpha\\right) V_1^2 \\times 2=2 E \\text { (Given) } \\\\ & \\Rightarrow \\quad \\frac{1}{2} m_\\alpha V_1^2=E \\\\ & \\Rightarrow \\quad \\frac{1}{2} \\times 4 \\times V_1^2=E \\quad\\left(\\therefore m_\\alpha=4\\right) \\\\ & \\text { or } \\quad V_1^2=\\frac{E}{2} \\end{aligned} $$\n\nEnergy of $\\alpha$-particles and daughter nucleus is,\n\n$$ \\begin{aligned} \\mathrm{KE}= & \\frac{1}{2}(200) \\cdot V_2^2+2\\left(\\frac{1}{2} 4 \\times V_1^2\\right) \\\\ & =\\frac{1}{2} \\times 200 \\times \\frac{1}{25 \\times 25} \\times V_1^2+4 V_1^2 \\\\ & =\\frac{4}{25} V_1^2+4 V_1^2 \\\\ & =\\frac{104}{25} \\times V_1^2 \\\\ & =\\frac{104}{25} \\times \\frac{E}{2}=\\frac{52}{25} E . \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_622c506176eedaf113209225.png)\n\nMomentum is conserved\n\n$$ \\begin{aligned} & 200 \\times V_2=8 V_1 \\\\ & V_2=\\frac{8}{200} V_1=\\frac{1}{25} V_1 \\end{aligned} $$\n\nEnergy of two $\\alpha$-particles\n\n$$ \\begin{aligned} & \\quad=\\frac{1}{2}\\left(m_\\alpha\\right) V_1^2 \\times 2=2 E \\text { (Given) } \\\\ & \\Rightarrow \\quad \\frac{1}{2} m_\\alpha V_1^2=E \\\\ & \\Rightarrow \\quad \\frac{1}{2} \\times 4 \\times V_1^2=E \\quad\\left(\\therefore m_\\alpha=4\\right) \\\\ & \\text { or } \\quad V_1^2=\\frac{E}{2} \\end{aligned} $$\n\nEnergy of $\\alpha$-particles and daughter nucleus is,\n\n$$ \\begin{aligned} \\mathrm{KE}= & \\frac{1}{2}(200) \\cdot V_2^2+2\\left(\\frac{1}{2} 4 \\times V_1^2\\right) \\\\ & =\\frac{1}{2} \\times 200 \\times \\frac{1}{25 \\times 25} \\times V_1^2+4 V_1^2 \\\\ & =\\frac{4}{25} V_1^2+4 V_1^2 \\\\ & =\\frac{104}{25} \\times V_1^2 \\\\ & =\\frac{104}{25} \\times \\frac{E}{2}=\\frac{52}{25} E . \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -94652,7 +94652,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "For the circuit shown in the figure, the current through $6 \\Omega$ resistor connected between the junctions $A$ and $B$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstmfd0/742487be-b4a4-4ae2-81c8-34e497a22a76/4e64e040-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstmfd1.png?format=png)",
+      "questionText": "For the circuit shown in the figure, the current through $6 \\Omega$ resistor connected between the junctions $A$ and $B$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_9067536775f276f7a77e9512.png)",
       "questionType": "single_correct",
       "options": [
         "0.25 A",
@@ -94661,7 +94661,7 @@
         "0.4 A"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given circuit is,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstmatj/f74b8ebd-1ed8-4e46-ae98-1a923e93d381/4ae2e570-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstmatk.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstmc0r/a53fc699-9abb-46ad-8375-64eeaece352a/4bd052b0-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstmc0s.png?format=png)\n\n$$ \\Rightarrow \\quad I_1=I+I_2 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstmd7w/84374418-bc03-4466-b0a3-07d493a9def8/4cbd71d0-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstmd7x.png?format=png)\n\n$$ \\begin{aligned} &\\text { In above circuit, }\\\\ &\\begin{array}{ll}  & I \\times 12=I_2 \\times 6 \\\\ \\Rightarrow & I_2=2 I \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{array} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstmeaf/56e8668e-3634-4477-a391-9e0bba11b8fc/4d911580-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstmeag.png?format=png)\n\n$$ \\begin{aligned}So,\\,\\, & I_1 \\times 4=3 \\\\ or\\,\\,\\,& I_1=\\frac{3}{4} \\mathrm{~A} \\end{aligned} $$\n\nFrom Eqs. (i), (ii) and (iii),\n\n$$ \\begin{gathered} I_1=I+I_2=I+2 I=3 I \\\\ \\text { or } \\quad I=\\frac{I_1}{3}=\\frac{\\frac{3}{4}}{3}=\\frac{1}{4} \\mathrm{~A}=0.25 \\mathrm{~A} \\end{gathered} $$",
+      "explanation": "Given circuit is,\n\n![fig](/question-assets/tg-eapcet-pyq/img_1600b5ce81a8894a29e89b0a.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_ee73b1df42d1a4764d66bc61.png)\n\n$$ \\Rightarrow \\quad I_1=I+I_2 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\n![fig](/question-assets/tg-eapcet-pyq/img_8655705e76843536b8b73e10.png)\n\n$$ \\begin{aligned} &\\text { In above circuit, }\\\\ &\\begin{array}{ll}  & I \\times 12=I_2 \\times 6 \\\\ \\Rightarrow & I_2=2 I \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{array} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_46a06846ded1aa6ddbaefaa6.png)\n\n$$ \\begin{aligned}So,\\,\\, & I_1 \\times 4=3 \\\\ or\\,\\,\\,& I_1=\\frac{3}{4} \\mathrm{~A} \\end{aligned} $$\n\nFrom Eqs. (i), (ii) and (iii),\n\n$$ \\begin{gathered} I_1=I+I_2=I+2 I=3 I \\\\ \\text { or } \\quad I=\\frac{I_1}{3}=\\frac{\\frac{3}{4}}{3}=\\frac{1}{4} \\mathrm{~A}=0.25 \\mathrm{~A} \\end{gathered} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -94713,7 +94713,7 @@
         "$6.25 \\times 10^{-20} \\mathrm{JsC}^{-1}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ e V_s=h v=\\phi_0 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstqet0/27693703-2ee7-4d35-9c3e-afdaaf044468/bd339340-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstqet1.png?format=png)\n\n$$ \\begin{aligned} \\Rightarrow \\quad V_s & =\\frac{h}{e} v-\\frac{\\phi_0}{e} \\\\ \\therefore \\text { Slope } & =\\frac{h}{e}=\\frac{6.6 \\times 10^{-34}}{1.6 \\times 10^{-19}} \\\\ & =4.125 \\times 10^{-15} \\mathrm{Js} \\mathrm{C}^{-1} \\end{aligned} $$",
+      "explanation": "$$ e V_s=h v=\\phi_0 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_c1115f39529a30214f505954.png)\n\n$$ \\begin{aligned} \\Rightarrow \\quad V_s & =\\frac{h}{e} v-\\frac{\\phi_0}{e} \\\\ \\therefore \\text { Slope } & =\\frac{h}{e}=\\frac{6.6 \\times 10^{-34}}{1.6 \\times 10^{-19}} \\\\ & =4.125 \\times 10^{-15} \\mathrm{Js} \\mathrm{C}^{-1} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95103,7 +95103,7 @@
         "8 N"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstkh8l/02e4213c-fe6d-4347-b24f-25b8b916797a/1839d750-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstkh8m.png?format=png)\n\nFrom the free body diagram,\n\n$$ R+F \\sin 45^{\\circ}=m g $$\n\nBut, friction force, $f_s=\\mu R$\n\n$$ \\begin{aligned} \\Rightarrow & R=\\frac{f_s}{\\mu} \\Rightarrow R=\\frac{F \\cos 45^{\\circ}}{\\mu} \\\\ \\Rightarrow & R=\\frac{F}{\\sqrt{2} \\mu} \\\\ \\therefore & \\frac{F}{\\sqrt{2} \\mu}+\\frac{F}{\\sqrt{2}}=m g \\\\ & \\frac{F}{\\sqrt{2}}\\left(\\frac{1}{\\mu}+1\\right)=m g \\\\ \\Rightarrow & F\\left(\\frac{\\mu+1}{\\mu}\\right)=\\sqrt{2} m g \\\\ & F\\left(\\frac{0.25+1}{0.25}\\right)=\\sqrt{2} \\times \\sqrt{2} \\times 10 \\\\  & F \\times 5=20 \\\\ \\Rightarrow & F=4 \\mathrm{~N} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_d94e7d9a72897252d09a8c35.png)\n\nFrom the free body diagram,\n\n$$ R+F \\sin 45^{\\circ}=m g $$\n\nBut, friction force, $f_s=\\mu R$\n\n$$ \\begin{aligned} \\Rightarrow & R=\\frac{f_s}{\\mu} \\Rightarrow R=\\frac{F \\cos 45^{\\circ}}{\\mu} \\\\ \\Rightarrow & R=\\frac{F}{\\sqrt{2} \\mu} \\\\ \\therefore & \\frac{F}{\\sqrt{2} \\mu}+\\frac{F}{\\sqrt{2}}=m g \\\\ & \\frac{F}{\\sqrt{2}}\\left(\\frac{1}{\\mu}+1\\right)=m g \\\\ \\Rightarrow & F\\left(\\frac{\\mu+1}{\\mu}\\right)=\\sqrt{2} m g \\\\ & F\\left(\\frac{0.25+1}{0.25}\\right)=\\sqrt{2} \\times \\sqrt{2} \\times 10 \\\\  & F \\times 5=20 \\\\ \\Rightarrow & F=4 \\mathrm{~N} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95129,7 +95129,7 @@
         "$1: 3$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text {  } \\begin{aligned} B & =2 B v \\\\ B & =2 B \\sin \\theta \\\\ \\Rightarrow \\sin \\theta & =\\frac{1}{2} \\Rightarrow \\theta=30^{\\circ} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstpof7/62fd32aa-62a7-43af-87ab-cc396af02f98/a8d22330-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstpof8.png?format=png)\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{B_H}{B}=\\frac{B \\cos \\theta}{B}=\\cos \\theta=\\cos 30^{\\circ}=\\frac{\\sqrt{3}}{2} \\\\ & \\therefore B_H: B=\\sqrt{3}: 2 \\end{aligned} $$",
+      "explanation": "$$ \\text {  } \\begin{aligned} B & =2 B v \\\\ B & =2 B \\sin \\theta \\\\ \\Rightarrow \\sin \\theta & =\\frac{1}{2} \\Rightarrow \\theta=30^{\\circ} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_22e759ffaac586279f277104.png)\n\n$$ \\begin{aligned} & \\therefore \\quad \\frac{B_H}{B}=\\frac{B \\cos \\theta}{B}=\\cos \\theta=\\cos 30^{\\circ}=\\frac{\\sqrt{3}}{2} \\\\ & \\therefore B_H: B=\\sqrt{3}: 2 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95198,7 +95198,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "As shown in the figure, a uniform straight wire of length $30 \\sqrt{3} \\mathrm{~cm}$ is bent in the form of an equilateral triangle $A B C$. A uniform magnetic field $2 T$ is applied parallel to the side $B C$. If the current through the wire is 2 A , the magnitude of the force on the side $A C$ is ( $\\bar{B}$ represents the direction of the magnetic field)\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstof44/abad8d19-abc4-46fc-b30b-f583fe6d4589/85d25440-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstof45.png?format=png)",
+      "questionText": "As shown in the figure, a uniform straight wire of length $30 \\sqrt{3} \\mathrm{~cm}$ is bent in the form of an equilateral triangle $A B C$. A uniform magnetic field $2 T$ is applied parallel to the side $B C$. If the current through the wire is 2 A , the magnitude of the force on the side $A C$ is ( $\\bar{B}$ represents the direction of the magnetic field)\n![fig](/question-assets/tg-eapcet-pyq/img_63c3776c7ab3f6f50eddbfe3.png)",
       "questionType": "single_correct",
       "options": [
         "$2 \\sqrt{3} \\mathrm{~N}$",
@@ -95207,7 +95207,7 @@
         "0.6 N"
       ],
       "correctOptionIndex": 3,
-      "explanation": "We have to find force on length $A C$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstodz6/645d2c4c-9a99-40a5-b45d-7f2e01f3d586/84f16a20-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstodz7.png?format=png)\nForce, $\\mathbf{F}=I(l \\times \\mathbf{B})$ or $F=I B l \\sin \\theta$ (Here, $\\theta=120^{\\circ}$ )\n\n$$ \\begin{aligned} \\therefore \\quad F & =2 \\times 2 \\times \\frac{30 \\sqrt{3}}{3} \\times 10^{-2} \\times \\frac{\\sqrt{3}}{2} \\\\ & =60 \\times 10^{-2}=0.6 \\mathrm{~N} \\end{aligned} $$",
+      "explanation": "We have to find force on length $A C$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1813f31244aa5894f1120f79.png)\nForce, $\\mathbf{F}=I(l \\times \\mathbf{B})$ or $F=I B l \\sin \\theta$ (Here, $\\theta=120^{\\circ}$ )\n\n$$ \\begin{aligned} \\therefore \\quad F & =2 \\times 2 \\times \\frac{30 \\sqrt{3}}{3} \\times 10^{-2} \\times \\frac{\\sqrt{3}}{2} \\\\ & =60 \\times 10^{-2}=0.6 \\mathrm{~N} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95285,7 +95285,7 @@
         "6.75 cm"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstl525/3cb72d3c-84a0-498a-81ad-86a300e0ffc8/2aa088d0-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstl526.png?format=png)\n\nFor the end $B$, image will be formed at,\n\n$$ \\begin{aligned} & \\frac{1}{v_1}=\\frac{1}{f}-\\frac{1}{u} \\\\ & \\frac{1}{v_1}=\\frac{1}{-9}=\\frac{1}{-15}=\\frac{-2}{45} \\mathrm{~cm} \\\\ & v_1=-22.5 \\mathrm{~cm} \\end{aligned} $$\n\nFor end $A$ of rod, image will be formed at\n\n$$ \\begin{aligned} & \\frac{1}{v_2}=\\frac{1}{f}-\\frac{1}{u} \\\\ & \\frac{1}{v_2}=\\frac{1}{-9}-\\frac{1}{-21}=-\\frac{4}{63} \\mathrm{~cm} \\\\ & v_2=-15.75 \\mathrm{~cm} \\end{aligned} $$\n\n∴ Length of image $=\\left|v_1-v_2\\right|=6.75 \\mathrm{~cm}$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_79c1a0deb09b0af129fe6ea8.png)\n\nFor the end $B$, image will be formed at,\n\n$$ \\begin{aligned} & \\frac{1}{v_1}=\\frac{1}{f}-\\frac{1}{u} \\\\ & \\frac{1}{v_1}=\\frac{1}{-9}=\\frac{1}{-15}=\\frac{-2}{45} \\mathrm{~cm} \\\\ & v_1=-22.5 \\mathrm{~cm} \\end{aligned} $$\n\nFor end $A$ of rod, image will be formed at\n\n$$ \\begin{aligned} & \\frac{1}{v_2}=\\frac{1}{f}-\\frac{1}{u} \\\\ & \\frac{1}{v_2}=\\frac{1}{-9}-\\frac{1}{-21}=-\\frac{4}{63} \\mathrm{~cm} \\\\ & v_2=-15.75 \\mathrm{~cm} \\end{aligned} $$\n\n∴ Length of image $=\\left|v_1-v_2\\right|=6.75 \\mathrm{~cm}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95591,10 +95591,10 @@
       "questionText": "$$ \\text { What are } X \\text { and } Y \\text { in the following reaction sequence? } $$\n\n$$ \\text { Isopentane } \\xrightarrow{\\mathrm{KMnO}_4} X \\xrightarrow[358 \\mathrm{~K}]{20 \\% \\mathrm{H}_3 \\mathrm{PO}_4} Y $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstvfdu/6696b0c4-b34a-4ac0-9a6f-211fc67a06b9/48b1b820-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstvfdv.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstvgae/030343f1-885a-4fd7-8d3a-09623cdefaf3/49648d60-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstvgaf.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstvguy/a29fbcf1-f29d-4079-b1ff-01d93050d4ae/49d577a0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstvguz.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstvhfs/08205599-5d97-4751-bc63-5024063e55ea/4a47e880-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstvhft.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_50b3c804dc05c9ac6413a694.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_70eebcfaadb966d3055a8cc1.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_84204ce5a112b217e0587917.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_10fde662555eed44c56b3d9d.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "(i) Oxidation of isopentane\n\n$$ \\begin{array}{r} \\mathrm{CH}_3 \\mathrm{CH}\\left(\\mathrm{CH}_3\\right)-\\mathrm{CH}_2-\\mathrm{CH}_3 \\xrightarrow[358 \\mathrm{~K}]{20 \\% \\mathrm{H}_3 \\mathrm{PO}_4} \\\\ \\mathrm{CH}_3-\\mathrm{C}\\left(\\mathrm{CH}_3\\right) \\mathrm{OH}-\\mathrm{CH}_2 \\mathrm{CH}_3 \\\\ \\text { Product } X: 2 \\text { methvl-2-butanol } \\end{array} $$\n\n(ii) Dehydration with given acid;\n\n$$ \\begin{array}{r} \\mathrm{CH}_3-\\mathrm{C}\\left(\\mathrm{CH}_3\\right) \\mathrm{OH}-\\mathrm{CH}_2-\\mathrm{CH}_3 \\xrightarrow{\\mathrm{H}_2 \\mathrm{PO}_4} \\\\ \\mathrm{CH}_3-\\mathrm{C}\\left(\\mathrm{CH}_3\\right)=\\mathrm{CH}-\\mathrm{CH}_3+\\mathrm{H}_2 \\mathrm{O} \\end{array} $$\n\n$$ \\text { Product } Y: 2 \\text {-methyl-2-butene. } $$",
@@ -95617,13 +95617,13 @@
       "questionText": "An alochol $X\\left(\\mathrm{C}_5 \\mathrm{H}_{12} \\mathrm{O}\\right)$ produces turbidity instantly with conc. $\\mathrm{HCl} / \\mathrm{ZnCl}_2$. Isomer $(Y)$ of $X$ undergoes dehydration with conc. $\\mathrm{H}_2 \\mathrm{SO}_4$ at $443 \\mathrm{~K}, X$ and $Y$ respectively are",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7e2s/859e5022-295b-40b6-b99f-531b283f70c5/9564ec40-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7e2t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7ejt/17f46c22-f783-415c-b1f9-428395f0c3bb/95c27590-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7eju.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7f03/4f816245-2e74-4566-b8c4-ada23093e900/961be030-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7f04.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7fcf/f9cac6f6-6997-42f5-a6ec-89c101ecb469/965f9ff0-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7fcg.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_c0b1d64e3b98aeaa46154234.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_c84ad7a443db817371debb5e.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_5fc67074a52b2e7f9079bac2.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_74f65b3152d83e0084c3f972.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Since, the alcohol $(X)$ gives turbidity immediately with Lucas reagent, thus the alcohol is tertiary. So, the reaction is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7bza/719cba9c-13d0-490a-bbeb-3977f9e8192d/93c63060-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7bzb.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7cjk/14283a38-8bcb-4beb-8047-367085e36241/94359400-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7cjl.png?format=png)\n\nThus, $X$ and $Y$ respectively are 2 -methyl-2-butanol i.e.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7d55/408ae0b2-4180-4deb-a6a5-3237eb98ff6d/94ac2390-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7d56.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu7dlv/cf1f0df0-9990-4d3e-b9cf-433aab14e1e3/9507ff30-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu7dlw.png?format=png)",
+      "explanation": "Since, the alcohol $(X)$ gives turbidity immediately with Lucas reagent, thus the alcohol is tertiary. So, the reaction is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_86b49a96c4af166fd288795d.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_8b059719b315977fe178f9a1.png)\n\nThus, $X$ and $Y$ respectively are 2 -methyl-2-butanol i.e.\n\n![fig](/question-assets/tg-eapcet-pyq/img_9598aa21656210190d6e7557.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_ee80e6f60c866b0edbb9f0ba.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95640,16 +95640,16 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "$$ \\text { Observe the following set of reactions } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsue3fa/d05abe9d-65e7-4562-8fcb-d8a3a2bb046e/4fd44760-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsue3fb.png?format=png)\n\n$$ \\text { What are } X, Y \\text { and } Z \\text { respectively } $$",
+      "questionText": "$$ \\text { Observe the following set of reactions } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_2a9c5399df25cf8c9f428407.png)\n\n$$ \\text { What are } X, Y \\text { and } Z \\text { respectively } $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsue3tz/a962c7fa-facc-4a8f-b10a-9ff97f71e21a/5024ff70-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsue3u0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsue4a5/a68a155f-1ad8-410b-84f5-12674aa08e2e/507dcdd0-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsue4a6.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsue4pj/b67a3885-1eff-43c5-8992-175901d0a240/50d25670-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsue4pk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsue54v/9f039441-41c6-45c6-841f-345b7083774b/512690f0-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsue54w.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_fbc354cdc8e332a69a3575e4.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_539c099759a8e8ad707c8661.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_1a0963f6f3239971169b4856.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_2df8b271faab008d62510bff.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The complete reaction sequence is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsue24l/49baffa5-0ac2-4ca6-a2aa-22a1b72b2aae/4ed3c750-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsue24m.png?format=png)",
+      "explanation": "The complete reaction sequence is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_3a86b6faf14f1da26742f1b5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95675,7 +95675,7 @@
         "$\\mathrm{CrO}_3+\\left(\\mathrm{CH}_3 \\mathrm{CO}_2\\right)_2 \\mathrm{O}, \\mathrm{H}_3 \\mathrm{O}^{+} ; \\mathrm{KMnO}_4-\\mathrm{KOH} / \\Delta, \\mathrm{H}_3 \\mathrm{O}^{+}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The complete reaction sequence is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu9guv/d9705eb7-ab0c-415b-b57c-b56419f2c71c/cf28fa70-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu9guw.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu9hu9/74438fd1-fd9d-4fdd-9a9e-7ac477112a82/cfeb6010-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu9hua.png?format=png)\n\nThe benzaldehyde ( $X$ ) formed can form a 2,4-dinitrophenylhydrazone derivative and reduces ammoniacal silver nitrate solution.\n\nNow,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu9is8/b8a83ffe-3365-4052-b5ea-9a86ec4840dc/d0a5fd80-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu9is9.png?format=png)\n\nHere, toluene reacts with $\\mathrm{KMnO}_4-\\mathrm{KOH} / \\Delta, \\mathrm{H}_3 \\mathrm{O}^{+}$to form benzoic acid $(Y)$. The benzoic acid dissolves in $\\mathrm{NaHCO}_3$, with the evolution of $\\mathrm{CO}_2$.\n\nThus, $A$ and $B$ respectively are $\\mathrm{CrO}_3+\\left(\\mathrm{CH}_3 \\mathrm{CO}\\right)_2 \\mathrm{O}, \\mathrm{H}_3 \\mathrm{O}^{+}$and $\\mathrm{KMnO}_4-\\mathrm{KOH} / \\Delta, \\mathrm{H}_3 \\mathrm{O}^{+}$.",
+      "explanation": "The complete reaction sequence is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_28939b2b3e18d008be4640dc.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_b4e29529c8307530365fa975.png)\n\nThe benzaldehyde ( $X$ ) formed can form a 2,4-dinitrophenylhydrazone derivative and reduces ammoniacal silver nitrate solution.\n\nNow,\n\n![fig](/question-assets/tg-eapcet-pyq/img_bccd0fe5bed4bdb11e41315b.png)\n\nHere, toluene reacts with $\\mathrm{KMnO}_4-\\mathrm{KOH} / \\Delta, \\mathrm{H}_3 \\mathrm{O}^{+}$to form benzoic acid $(Y)$. The benzoic acid dissolves in $\\mathrm{NaHCO}_3$, with the evolution of $\\mathrm{CO}_2$.\n\nThus, $A$ and $B$ respectively are $\\mathrm{CrO}_3+\\left(\\mathrm{CH}_3 \\mathrm{CO}\\right)_2 \\mathrm{O}, \\mathrm{H}_3 \\mathrm{O}^{+}$and $\\mathrm{KMnO}_4-\\mathrm{KOH} / \\Delta, \\mathrm{H}_3 \\mathrm{O}^{+}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95753,7 +95753,7 @@
         "Tyr, Gln"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The characteristic feature of given amino acids are\n\n$$ \\text { Ser } \\mathrm{HO}-\\mathrm{CH}_2- $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu142f/03d65995-7468-4d7d-9fde-9d9491496e39/e6ce8e70-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu142g.png?format=png)\n\nCys $\\mathrm{HS}-\\mathrm{CH}_2-$\n\nLys $\\mathrm{H}_2 \\mathrm{~N}-\\left(\\mathrm{CH}_2\\right)_4-$\n\nThr $\\mathrm{H}_3 \\mathrm{C}-\\mathrm{CHOH}-$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu14lq/cf84cfa1-bace-4766-a4b1-06bd6c9fbd21/e7389ae0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu14lr.png?format=png)\n\n$$ \\text { Tyr } \\quad(p) \\mathrm{HO}-\\mathrm{C}_6 \\mathrm{H}_4-\\mathrm{CH}_2- $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu15ay/4a1ce1fa-03b5-46d2-89f5-68ee2f787ac7/e7c327a0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu15az.png?format=png)\n\nThus $X$ and $Y$ respectively are Tyr and Gln as they contain phenolic hydroxy group and amide group respectively.",
+      "explanation": "The characteristic feature of given amino acids are\n\n$$ \\text { Ser } \\mathrm{HO}-\\mathrm{CH}_2- $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1ba0bb8c0a2c9d39fd0400bb.png)\n\nCys $\\mathrm{HS}-\\mathrm{CH}_2-$\n\nLys $\\mathrm{H}_2 \\mathrm{~N}-\\left(\\mathrm{CH}_2\\right)_4-$\n\nThr $\\mathrm{H}_3 \\mathrm{C}-\\mathrm{CHOH}-$\n\n![fig](/question-assets/tg-eapcet-pyq/img_fef54dbf8f3705be0433f26f.png)\n\n$$ \\text { Tyr } \\quad(p) \\mathrm{HO}-\\mathrm{C}_6 \\mathrm{H}_4-\\mathrm{CH}_2- $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_82c64f357c5ca10a094c104f.png)\n\nThus $X$ and $Y$ respectively are Tyr and Gln as they contain phenolic hydroxy group and amide group respectively.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95770,7 +95770,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "What are $X$ and $Y$ respectively in the following reactions?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstwkk1/ed822155-9a3d-4d51-abbe-664f618a4971/687fa810-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstwkk2.png?format=png)",
+      "questionText": "What are $X$ and $Y$ respectively in the following reactions?\n\n![fig](/question-assets/tg-eapcet-pyq/img_0fad7273dcc17f49faae5b71.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{CH}_3 \\mathrm{Cl}, \\mathrm{CH}_3 \\mathrm{COCl}$",
@@ -95779,7 +95779,7 @@
         "$$ \\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{COCl}_2, \\mathrm{CH}_3 \\mathrm{Cl} $$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The complete reaction sequence is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstwj61/ba4da6ba-4ba7-40b0-9b07-3bc293516b79/676cff90-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstwj62.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstwjyj/9cdac0fd-5863-4159-a232-c55254fce580/68098db0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstwjyk.png?format=png)\n\n$$ \\text { Thus } X \\text { and } Y \\text { are } \\mathrm{CH}_3 \\mathrm{Cl} \\text { and } \\mathrm{CH}_3 \\mathrm{COCl} \\text {. } $$",
+      "explanation": "The complete reaction sequence is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_78dc185e8c2eb43483391335.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_be07e0e7271a5e2b3e57fb01.png)\n\n$$ \\text { Thus } X \\text { and } Y \\text { are } \\mathrm{CH}_3 \\mathrm{Cl} \\text { and } \\mathrm{CH}_3 \\mathrm{COCl} \\text {. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95796,7 +95796,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "Consider the following set of reactions\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsuj8s5/e05395ca-9f2d-403a-818f-52ebc9122602/df036650-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsuj8s6.png?format=png)\n\nWhat are $A$ and $B$ respectively?",
+      "questionText": "Consider the following set of reactions\n![fig](/question-assets/tg-eapcet-pyq/img_453ab67bb8bda25585f5d884.png)\n\nWhat are $A$ and $B$ respectively?",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{LiAlH}_4, \\mathrm{H}_2 \\mathrm{O} ; \\mathrm{H}_2 / \\mathrm{Ni}$",
@@ -95805,7 +95805,7 @@
         "$\\mathrm{Na} / \\mathrm{Hg}, \\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{OH} ; \\mathrm{H}_2 / \\mathrm{Ni}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction sequence is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsug31i/f8feeb01-0921-4b9d-b202-fb70b81d57b6/8726e060-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsug31j.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsug3t6/1f846a46-e128-4a12-be42-68f9a3d9c53e/87bedaa0-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsug3t7.png?format=png)\n\nThus $A$ and $B$ respectively are $\\mathrm{Na} / \\mathrm{Hg}$, $\\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{OH}$ and DIBAL- $\\mathrm{H}_2 \\mathrm{H}_2 \\mathrm{O}$.",
+      "explanation": "The complete reaction sequence is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_cec868c035467a1783625010.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_de8cd7ca8f2f108e8aa32adc.png)\n\nThus $A$ and $B$ respectively are $\\mathrm{Na} / \\mathrm{Hg}$, $\\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{OH}$ and DIBAL- $\\mathrm{H}_2 \\mathrm{H}_2 \\mathrm{O}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95883,7 +95883,7 @@
         "$1,2,1$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstxn0d/8c55fc0a-2c6a-46bf-ac8c-68cad9294e03/863406d0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstxn0e.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstxnxd/1f02409b-949c-4ae5-93bf-d6221f1f43a6/86e94d10-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstxnxe.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstxort/b7096c07-069f-4d92-a056-7a3241b12f7a/87908990-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstxoru.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_a8f8068f7b464f04ed4c32be.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_41a3f1b5b69743d26fa30f4c.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_b80d61bbf55e82881e8dd9d9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -95955,13 +95955,13 @@
       "questionText": "The chemical $X$ is used in the prevention of heart attack. The structure of $X$ is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu2y9s/4994e6bc-c37a-4ece-bb8d-f0c90ca25f11/19f2c000-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu2y9t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu2z28/878299de-a959-4aca-8c3a-a8763bfeb9e8/1a8f0000-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu2z29.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu301h/e6048756-9509-45ab-936f-1db9d0e4d04c/1b50a250-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu301i.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu30u1/d24b33a8-ebe0-41ce-9f82-7363138f4259/1bed7e90-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu30u2.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_9633c90e8b631e2e62d2298a.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_844a5870e8bb801551b3317e.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_e7eb9483e29fff81fe7cf18b.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_6a83876ce7253b0195a5023f.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The chemical $X$ is aspirin, which is used to prevent heart attack. Its structure is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu2xc3/0297ae97-cc98-4f0f-ac1a-1897727980bd/1939a930-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu2xc4.png?format=png)",
+      "explanation": "The chemical $X$ is aspirin, which is used to prevent heart attack. Its structure is\n\n![fig](/question-assets/tg-eapcet-pyq/img_dbbbe8d4e27eb26171e88450.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96108,7 +96108,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "The condensed, bond line and complete formulae of $n$-butane are respectively.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsts9b7/69d188b0-e132-4870-8cc4-b5bad67d9f31/f0934730-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsts9b8.png?format=png)",
+      "questionText": "The condensed, bond line and complete formulae of $n$-butane are respectively.\n\n![fig](/question-assets/tg-eapcet-pyq/img_c1fefa1d4e4f441a74409ad6.png)",
       "questionType": "single_correct",
       "options": [
         "II, I, III",
@@ -96117,7 +96117,7 @@
         "II, III, I"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Condensed form of $n$ butane\n\n$$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{CH}_2 \\mathrm{CH}_3 \\text {. } $$\n\nBond line form of $n$ butane\n\nComplete formulae of $n$ butane\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsts8br/4d024073-3de9-4ff2-a9b8-a1a6df2de234/efd09370-e59f-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsts8bs.png?format=png)",
+      "explanation": "Condensed form of $n$ butane\n\n$$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{CH}_2 \\mathrm{CH}_3 \\text {. } $$\n\nBond line form of $n$ butane\n\nComplete formulae of $n$ butane\n\n![fig](/question-assets/tg-eapcet-pyq/img_06168ec5395f949bff3391c5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96134,7 +96134,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "$$ \\text { Observe the following reactions } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu4jlc/86839308-325b-4f65-be7f-65bf3c44b6ef/463a3300-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu4jld.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu4kac/af2083e5-724e-4c62-bded-d271b5076c21/46c38740-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu4kad.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu4kzc/1ac9d146-e7ab-4e5b-a503-e3c9a140b0f7/474cdb80-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu4kzd.png?format=png)\n\nThe correct order of reactivity of $X, Y, Z$ towards $\\mathrm{S}_{\\mathrm{N}} 1$ reaction is",
+      "questionText": "$$ \\text { Observe the following reactions } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_e4bca4b4d7f9555b81d5a513.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_ad36708822002f3f77e152ea.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_389c7a0f929f8fbe50a6cb15.png)\n\nThe correct order of reactivity of $X, Y, Z$ towards $\\mathrm{S}_{\\mathrm{N}} 1$ reaction is",
       "questionType": "single_correct",
       "options": [
         "$X>Y>Z$",
@@ -96143,7 +96143,7 @@
         "$Y>Z>X$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { The complete reaction is as follows } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu4h7s/1f699769-8b59-4c6b-944b-94ad25a68bc6/44643a80-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu4h7t.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu4i2r/82fa0589-9e61-4513-8e8e-52b38fb785e2/450e8440-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu4i2s.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsu4iwm/30652e47-b0d6-4867-a888-197e40b59305/45b26560-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsu4iwn.png?format=png)\n\nThus, the correct decreasing order will be\n\n$$ 3^{\\circ}>2^{\\circ}>1^{\\circ} \\text { or } Y>X>Z $$",
+      "explanation": "$$ \\text { The complete reaction is as follows } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_61ab0291a12059cc6a21bf59.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_24bb60749e46c7b7c47765cb.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_774502a57686ba57c41e3cef.png)\n\nThus, the correct decreasing order will be\n\n$$ 3^{\\circ}>2^{\\circ}>1^{\\circ} \\text { or } Y>X>Z $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96163,13 +96163,13 @@
       "questionText": "$$ \\begin{aligned} &\\text { What are } X \\text { and } Y \\text { in the following reaction sequence? }\\\\ &\\mathrm{C}_5 \\mathrm{H}_{12} \\mathrm{O} \\xrightarrow[573 \\mathrm{~K}]{\\mathrm{Cu}} \\mathrm{C}_5 \\mathrm{H}_{10} \\xrightarrow[\\text { (ii) } \\mathrm{Zn}+\\mathrm{H}_2 \\mathrm{O}]{\\text { (i) } \\mathrm{O}_3} X+Y \\end{aligned} $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsub8vr/85699f95-ea24-4665-aabc-46334cd00605/009e1c70-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsub8vs.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsub9kk/c86b26a4-84e2-40ec-9b8a-10f371279afa/01265f40-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsub9kl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsuba68/b6276e0f-62b6-4b78-8500-d3c4225483bb/019d6400-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsuba69.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsubaqr/8b0173a6-1fe8-4caf-89bc-58865d5c70b7/020e2730-e5a2-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsubaqs.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_5a87007c37966901e4615d4f.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_f614f913d3f786d93da5cb66.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_3870bf46da78ff870d1f7e2d.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_41b92f97e5e5e039cb2b2afc.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The complete reaction sequence is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsub7i6/a9e71d63-ef54-4b8b-8dde-2b402d3a4eda/ff8dbde0-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsub7i7.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsub7z5/0cc50328-cb8d-4209-8ece-d62ae8594799/ffeaf910-e5a1-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsub7z6.png?format=png)",
+      "explanation": "The complete reaction sequence is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_e67eff829cdde52e2e43604c.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_7a8f7505eebd9cc8819ced24.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96189,13 +96189,13 @@
       "questionText": "' $X$ ' is the isomer of $\\mathrm{C}_6 \\mathrm{H}_{14}$. It has four primary carbons and two tertiary carbons, ' $X$ ' can be prepared from which of the following reactions?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsttj32/f53abcb6-e292-4a98-abef-c2a90da76667/13ef3fe0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsttj33.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsttjmc/5c331c63-5135-49a8-bf28-8f4a676fe10a/14592540-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsttjmd.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsttk82/3ba5c672-5ea2-4810-ab9b-d93f692df4ec/14d07820-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsttk83.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjsttksk/c3b4a6eb-ddc4-470f-942d-c13d79ca47f6/15411440-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjsttksl.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_85b6409a26d28633eb091be2.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_5e983e7fd826a5c3bab5d101.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_ba04aa867f8cf3365fe82cd6.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_6ef51f6f37f2ed548a849313.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$X$ is an isomer of $\\mathrm{C}_6 \\mathrm{H}_{14}$. It has 4 primary and 2 tertiary C .\n\nThe compound is 2,2-dimethyl butane. It can be prepared by Wurtz reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstti5v/dfc27363-4ae1-4661-8221-9c27e1f8fc80/1338e830-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstti5w.png?format=png)",
+      "explanation": "$X$ is an isomer of $\\mathrm{C}_6 \\mathrm{H}_{14}$. It has 4 primary and 2 tertiary C .\n\nThe compound is 2,2-dimethyl butane. It can be prepared by Wurtz reaction.\n\n![fig](/question-assets/tg-eapcet-pyq/img_6dbb225ece4c8edf4d41e4c9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96394,7 +96394,7 @@
       "examType": "TG EAPCET",
       "year": 2025,
       "shiftOrSet": "Tg Eapcet 2025 Online 4Th May Evening Shift",
-      "questionText": "The polymer chains are held together by hydrogen bonding in a polymer $X$. Polymer $X$ is formed from monomers $Y$ and $Z$. What are $Y$ and $Z$ ?\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstz506/ac097b5d-14ae-40aa-80d2-821ff1c5dfcb/afe9ab60-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstz507.png?format=png)",
+      "questionText": "The polymer chains are held together by hydrogen bonding in a polymer $X$. Polymer $X$ is formed from monomers $Y$ and $Z$. What are $Y$ and $Z$ ?\n![fig](/question-assets/tg-eapcet-pyq/img_f9ffe0d17eb4124711899c71.png)",
       "questionType": "single_correct",
       "options": [
         "$A, C$",
@@ -96403,7 +96403,7 @@
         "$A, A$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to question and given monomers in the options, the polymer $X$ is nylon 6,6 as, it contains hydrogen bonding which is due to the presence of amide linkage. Thus, monomer $Y$ and $Z$ are hexamethylene diamine and adipic acid. The reaction is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstz3gc/311f1804-a4ff-4e9a-9e95-60c2ee727b3d/aeb6f7c0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstz3gd.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstz45o/ef2fcb08-59e8-4af1-8490-2dafc52bc2a7/af4220c0-e5a0-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstz45p.png?format=png)\n\n$$ \\text { Thus, } Y \\text { and } Z \\text { are given in } B \\text { and } E \\text {. } $$",
+      "explanation": "According to question and given monomers in the options, the polymer $X$ is nylon 6,6 as, it contains hydrogen bonding which is due to the presence of amide linkage. Thus, monomer $Y$ and $Z$ are hexamethylene diamine and adipic acid. The reaction is as follows\n\n![fig](/question-assets/tg-eapcet-pyq/img_7872efad671b26a4ed38747a.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_0847b82c8888c3d3f121aea4.png)\n\n$$ \\text { Thus, } Y \\text { and } Z \\text { are given in } B \\text { and } E \\text {. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96663,7 +96663,7 @@
         "$\\sqrt{2}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstgl9v/fa8633bc-4ce9-447b-b286-2360c6187d88/ac1b5030-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstgl9w.png?format=png)\n\n$$ \\begin{aligned} & \\qquad v=\\frac{1}{3} \\pi r^2 h \\\\ & \\qquad \\frac{d v}{d t}=\\frac{1}{3} \\pi\\left(2 h r \\frac{d r}{d t}+r^2 \\frac{d x}{d t}\\right) \\\\ & \\text { Since, } \\frac{d v}{d t}=0 \\\\ & \\Rightarrow \\quad-2 h r \\frac{d r}{d t}=r^2 \\frac{d h}{d t} \\\\ & \\Rightarrow \\quad-\\frac{d r}{d t}=\\frac{r}{2 h} \\times \\frac{d h}{d t} \\\\ & \\text { Also } \\tan \\frac{\\pi}{3}=\\frac{r}{h}=\\sqrt{3} \\\\ & \\Rightarrow \\quad-\\frac{d r}{d t}=\\frac{\\sqrt{3}}{2} \\times 2=\\sqrt{3} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_e034ad061d25e8440077389a.png)\n\n$$ \\begin{aligned} & \\qquad v=\\frac{1}{3} \\pi r^2 h \\\\ & \\qquad \\frac{d v}{d t}=\\frac{1}{3} \\pi\\left(2 h r \\frac{d r}{d t}+r^2 \\frac{d x}{d t}\\right) \\\\ & \\text { Since, } \\frac{d v}{d t}=0 \\\\ & \\Rightarrow \\quad-2 h r \\frac{d r}{d t}=r^2 \\frac{d h}{d t} \\\\ & \\Rightarrow \\quad-\\frac{d r}{d t}=\\frac{r}{2 h} \\times \\frac{d h}{d t} \\\\ & \\text { Also } \\tan \\frac{\\pi}{3}=\\frac{r}{h}=\\sqrt{3} \\\\ & \\Rightarrow \\quad-\\frac{d r}{d t}=\\frac{\\sqrt{3}}{2} \\times 2=\\sqrt{3} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96793,7 +96793,7 @@
         "68"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstiucc/1fc37004-1b7d-4412-8fca-cd23026b9b3a/eabaf5c0-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstiucd.png?format=png)\n\n$$ \\begin{aligned} \\text { Area }= & \\int_{-2}^0-x^3 d x+\\int_0^4 x^3 d x=\\frac{1}{4} \\times 2^4+\\frac{4^4}{4} \\\\ & =4+64=68 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_1452b78b2b1d569f712ed0ee.png)\n\n$$ \\begin{aligned} \\text { Area }= & \\int_{-2}^0-x^3 d x+\\int_0^4 x^3 d x=\\frac{1}{4} \\times 2^4+\\frac{4^4}{4} \\\\ & =4+64=68 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96871,7 +96871,7 @@
         "2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { Let mid-point of chord } A B \\text { be }(8, \\alpha) $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst83b0/547d2c1d-d1d4-4f80-8de2-e7bd24f66b73/bfc0dfc0-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst83b1.png?format=png)\n\nEquation of chord $A B$ will be $T=S_1$\n\n$$ \\begin{aligned} & 8 x+y \\alpha-75=8^2+\\alpha^2-75 \\\\ & 8 x+y \\alpha=8^2+\\alpha^2 \\\\ & \\text { Slope }-\\frac{-8}{\\alpha} \\text { and } 8^2+\\alpha^2 \\leq 75 \\\\ & \\alpha^2 \\leq 1 \\end{aligned} $$\n\nSlope will be an integer for $\\alpha= \\pm 1, \\pm 2$\n\nNumber of chord will be 4.",
+      "explanation": "$$ \\text { Let mid-point of chord } A B \\text { be }(8, \\alpha) $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_9eb151e5e4133830e12f21f0.png)\n\nEquation of chord $A B$ will be $T=S_1$\n\n$$ \\begin{aligned} & 8 x+y \\alpha-75=8^2+\\alpha^2-75 \\\\ & 8 x+y \\alpha=8^2+\\alpha^2 \\\\ & \\text { Slope }-\\frac{-8}{\\alpha} \\text { and } 8^2+\\alpha^2 \\leq 75 \\\\ & \\alpha^2 \\leq 1 \\end{aligned} $$\n\nSlope will be an integer for $\\alpha= \\pm 1, \\pm 2$\n\nNumber of chord will be 4.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96897,7 +96897,7 @@
         "$\\frac{10}{3}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst7ikr/47b57932-6857-40ca-b6ec-5ded690ce509/afbd99b0-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst7iks.png?format=png)\n\n$$ \\begin{aligned} &\\text { Let equation of circle be }\\\\ &\\begin{aligned} & x^2+y^2+2 g x+2 f y=0 \\\\ & \\Rightarrow \\quad 0+\\frac{100}{9}+2 f \\times \\frac{10}{3}=0 \\\\ & \\Rightarrow \\quad 2 f \\times \\frac{10}{3}=\\frac{-10}{3} \\times \\frac{10}{3} \\\\ & \\Rightarrow \\quad f=\\frac{-5}{3} \\\\ & \\Rightarrow \\quad 2^2+2^2+4 g+4 f=0 \\\\ & \\Rightarrow \\quad 8+4 g-\\frac{20}{3}=0 \\\\ & \\Rightarrow \\quad 4 g=\\frac{20}{3}-8=\\frac{-4}{3} \\Rightarrow g=-\\frac{1}{3} \\\\ & \\Rightarrow \\quad r=\\sqrt{g^2+f^2}=\\sqrt{\\frac{25}{9}+\\frac{1}{9}}=\\frac{\\sqrt{26}}{3} \\end{aligned} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_a9c4c341e3ef7d4664dba212.png)\n\n$$ \\begin{aligned} &\\text { Let equation of circle be }\\\\ &\\begin{aligned} & x^2+y^2+2 g x+2 f y=0 \\\\ & \\Rightarrow \\quad 0+\\frac{100}{9}+2 f \\times \\frac{10}{3}=0 \\\\ & \\Rightarrow \\quad 2 f \\times \\frac{10}{3}=\\frac{-10}{3} \\times \\frac{10}{3} \\\\ & \\Rightarrow \\quad f=\\frac{-5}{3} \\\\ & \\Rightarrow \\quad 2^2+2^2+4 g+4 f=0 \\\\ & \\Rightarrow \\quad 8+4 g-\\frac{20}{3}=0 \\\\ & \\Rightarrow \\quad 4 g=\\frac{20}{3}-8=\\frac{-4}{3} \\Rightarrow g=-\\frac{1}{3} \\\\ & \\Rightarrow \\quad r=\\sqrt{g^2+f^2}=\\sqrt{\\frac{25}{9}+\\frac{1}{9}}=\\frac{\\sqrt{26}}{3} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -97001,7 +97001,7 @@
         "$x^2+y^2-5 x-7 y+16=0$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { Radius of circle } S=0 \\text { is } C, P $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst8mwo/9a19fb5c-8d0f-4c2e-90f3-bbd602ad8413/cee53780-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst8mwp.png?format=png)\n\n$$ \\begin{aligned} C_1 P & =\\sqrt{5^2+2^2-19}=\\sqrt{10} \\\\ C_1 & \\equiv(5,2) \\end{aligned} $$\n\n$$ \\begin{array}{ll} \\Rightarrow & C_2 P=\\frac{C_1 P}{2}=\\frac{\\sqrt{10}}{2} \\\\ \\Rightarrow & C_1 C_2+C_2 P=C_1 P \\\\ \\Rightarrow & C_1 C_2=\\frac{C_1 P}{2} \\\\ \\Rightarrow & C_1 C_2=C_2 P \\end{array} $$\n\nLet $C_2 \\equiv(\\alpha, \\beta)$\n\n$C_2$ is the mid-point of $C_1 P$.\n\n$$ \\alpha=\\frac{5+2}{2}, \\beta=\\frac{2+3}{2} $$\n\n$$ \\begin{aligned} & \\left(x-\\frac{7}{2}\\right)^2+\\left(y-\\frac{5}{2}\\right)^2=\\frac{10}{4} \\\\ & \\Rightarrow(2 x-7)^2+(2 y-5)^2=10 \\\\ & \\Rightarrow 4 x^2+4 y^2-28 x-20 y+49+25-10=0 \\\\ & \\Rightarrow x^2+y^2-7 x-5 y+16=0 \\end{aligned} $$",
+      "explanation": "$$ \\text { Radius of circle } S=0 \\text { is } C, P $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_e8c1fd17ac61908acd8da04c.png)\n\n$$ \\begin{aligned} C_1 P & =\\sqrt{5^2+2^2-19}=\\sqrt{10} \\\\ C_1 & \\equiv(5,2) \\end{aligned} $$\n\n$$ \\begin{array}{ll} \\Rightarrow & C_2 P=\\frac{C_1 P}{2}=\\frac{\\sqrt{10}}{2} \\\\ \\Rightarrow & C_1 C_2+C_2 P=C_1 P \\\\ \\Rightarrow & C_1 C_2=\\frac{C_1 P}{2} \\\\ \\Rightarrow & C_1 C_2=C_2 P \\end{array} $$\n\nLet $C_2 \\equiv(\\alpha, \\beta)$\n\n$C_2$ is the mid-point of $C_1 P$.\n\n$$ \\alpha=\\frac{5+2}{2}, \\beta=\\frac{2+3}{2} $$\n\n$$ \\begin{aligned} & \\left(x-\\frac{7}{2}\\right)^2+\\left(y-\\frac{5}{2}\\right)^2=\\frac{10}{4} \\\\ & \\Rightarrow(2 x-7)^2+(2 y-5)^2=10 \\\\ & \\Rightarrow 4 x^2+4 y^2-28 x-20 y+49+25-10=0 \\\\ & \\Rightarrow x^2+y^2-7 x-5 y+16=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -97261,7 +97261,7 @@
         "$\\left(\\frac{a}{2}, \\frac{\\sqrt{3 a}}{\\sqrt{2}}\\right)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstb1vn/b7a03cf0-d978-4e07-9e5b-7eda9d67fb6f/12142930-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstb1vo.png?format=png)\n\n$$ \\begin{aligned} & e^2=1-\\frac{a^2}{b^2} \\\\ & \\frac{a^2}{b^2}=\\frac{1}{2} \\\\ & b^2=2 a^2 \\end{aligned} $$\n\nLet $P \\equiv\\left(a t^2, 2 a t\\right)$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad \\frac{a^2 t^4}{a^2}+\\frac{4 a^2 t^2}{2 a^2}=1 \\\\ & \\Rightarrow \\quad t^4+2 t^2=1 \\end{aligned} $$\n\nSlope of tangent $P A$ to ellipse at $\\left(a t^2, 2 a t\\right)$\n\n$$ \\begin{aligned} & \\frac{x^2}{a^2}+ \\frac{y^2}{b^2}=1 \\\\ & \\frac{2 x}{a^2}+\\frac{2 y}{b^2} \\frac{d y}{d x}=0 \\\\ & \\Rightarrow \\quad\\left(\\frac{d y}{d x}\\right)=\\frac{a^2 y}{b^2 x}-\\frac{b^2 x}{a^2 y} \\\\ &=\\frac{-2 a^2 \\times a t^2}{a^2 \\times 2 a t}=-t \\end{aligned} $$\n\nSlope of tangent $P B$ to parabola at $\\left(a t^2, 2 a t\\right)$\n\n$$ \\begin{aligned} & y^2=4 a x \\\\ & 2 y \\frac{d y}{d x}=4 a \\\\ \\Rightarrow & \\frac{d y}{d x}=\\frac{2 a}{2 a t}=\\frac{1}{t} \\end{aligned} $$\n\nProduct of slopes is -1 .\n\n$$ \\Rightarrow \\quad \\theta=90^{\\circ} $$\n\nCoordinates of point $\\frac{2 \\theta}{3}$ is\n\n$$ \\begin{aligned} & \\left(a \\cos \\left(\\frac{2 \\theta}{3}\\right), b \\sin \\left(\\frac{2 \\theta}{3}\\right)\\right) \\\\ & \\quad=\\left(\\frac{a}{2}, \\frac{\\sqrt{3}}{2} \\times \\sqrt{2 a}\\right)=\\left(\\frac{a}{2}, \\sqrt{\\frac{3}{2}} a\\right) \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_241daaa2d5b1ba98dc3d0eae.png)\n\n$$ \\begin{aligned} & e^2=1-\\frac{a^2}{b^2} \\\\ & \\frac{a^2}{b^2}=\\frac{1}{2} \\\\ & b^2=2 a^2 \\end{aligned} $$\n\nLet $P \\equiv\\left(a t^2, 2 a t\\right)$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad \\frac{a^2 t^4}{a^2}+\\frac{4 a^2 t^2}{2 a^2}=1 \\\\ & \\Rightarrow \\quad t^4+2 t^2=1 \\end{aligned} $$\n\nSlope of tangent $P A$ to ellipse at $\\left(a t^2, 2 a t\\right)$\n\n$$ \\begin{aligned} & \\frac{x^2}{a^2}+ \\frac{y^2}{b^2}=1 \\\\ & \\frac{2 x}{a^2}+\\frac{2 y}{b^2} \\frac{d y}{d x}=0 \\\\ & \\Rightarrow \\quad\\left(\\frac{d y}{d x}\\right)=\\frac{a^2 y}{b^2 x}-\\frac{b^2 x}{a^2 y} \\\\ &=\\frac{-2 a^2 \\times a t^2}{a^2 \\times 2 a t}=-t \\end{aligned} $$\n\nSlope of tangent $P B$ to parabola at $\\left(a t^2, 2 a t\\right)$\n\n$$ \\begin{aligned} & y^2=4 a x \\\\ & 2 y \\frac{d y}{d x}=4 a \\\\ \\Rightarrow & \\frac{d y}{d x}=\\frac{2 a}{2 a t}=\\frac{1}{t} \\end{aligned} $$\n\nProduct of slopes is -1 .\n\n$$ \\Rightarrow \\quad \\theta=90^{\\circ} $$\n\nCoordinates of point $\\frac{2 \\theta}{3}$ is\n\n$$ \\begin{aligned} & \\left(a \\cos \\left(\\frac{2 \\theta}{3}\\right), b \\sin \\left(\\frac{2 \\theta}{3}\\right)\\right) \\\\ & \\quad=\\left(\\frac{a}{2}, \\frac{\\sqrt{3}}{2} \\times \\sqrt{2 a}\\right)=\\left(\\frac{a}{2}, \\sqrt{\\frac{3}{2}} a\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -97287,7 +97287,7 @@
         "$\\frac{1}{3}\\left[\\frac{r^2}{a^2}+\\frac{s^2}{b^2}+\\frac{r s}{a b}\\right]$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstag9h/8c31d95e-a982-4024-9cf6-21f2726a2be5/01619050-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstag9i.png?format=png)\n\n$$ \\begin{gathered} r=\\frac{a}{3}\\left(\\cos \\theta_1+\\cos \\theta_2+\\cos \\theta_3\\right) \\\\ s=\\frac{b}{3}\\left(\\sin \\theta_1+\\sin \\theta_2+\\sin \\theta_3\\right) \\\\ \\Rightarrow \\sum_{i=1}^3 \\cos \\theta_i=\\frac{3 r}{a} \\text { and } \\sum_{i=1}^3 \\sin \\theta_i=\\frac{3 s}{b} \\\\ \\Rightarrow\\left(\\sum_{i=1}^3 \\cos \\theta_i\\right)^2+\\left(\\sum_{i=1}^3 \\sin \\theta_i\\right)^2=\\frac{9 r^2}{a^2}+\\frac{9 s^2}{b^2} \\\\ \\Rightarrow 3+2\\left(\\cos \\left(\\theta_1-\\theta_2\\right)+\\cos \\left(\\theta_2-\\theta_3\\right)\\right. \\left.+\\cos \\left(\\theta_3-\\theta_1\\right)\\right) \\\\ =\\frac{9 r^2}{a^2}+\\frac{9 s^2}{b^2} \\end{gathered} $$\n\n$$ \\begin{aligned} & \\Rightarrow 1+\\frac{2}{3}\\left(\\cos \\left(\\theta_1-\\theta_2\\right)+\\cos \\left(\\theta_2-\\theta_3\\right)\\right. \\left.+\\cos \\left(\\theta_3-\\theta_1\\right)\\right)\\\\ & \\quad=\\frac{3 r^2}{a^2}+\\frac{3 s^2}{b^2} \\\\ & \\Rightarrow \\frac{\\left.\\cos \\left(\\theta_3-\\theta_1\\right)\\right)}{\\cos \\left(\\theta_1-\\theta_2\\right)+\\cos \\left(\\theta_2-\\theta_3\\right)+\\cos \\left(\\theta_3-\\theta_1\\right)} \\\\ & =\\frac{1}{2}\\left(\\frac{3 r^2}{a^2}+\\frac{3 s^2}{b^2}-1\\right) \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_f3f854b9650a96c815f4ccec.png)\n\n$$ \\begin{gathered} r=\\frac{a}{3}\\left(\\cos \\theta_1+\\cos \\theta_2+\\cos \\theta_3\\right) \\\\ s=\\frac{b}{3}\\left(\\sin \\theta_1+\\sin \\theta_2+\\sin \\theta_3\\right) \\\\ \\Rightarrow \\sum_{i=1}^3 \\cos \\theta_i=\\frac{3 r}{a} \\text { and } \\sum_{i=1}^3 \\sin \\theta_i=\\frac{3 s}{b} \\\\ \\Rightarrow\\left(\\sum_{i=1}^3 \\cos \\theta_i\\right)^2+\\left(\\sum_{i=1}^3 \\sin \\theta_i\\right)^2=\\frac{9 r^2}{a^2}+\\frac{9 s^2}{b^2} \\\\ \\Rightarrow 3+2\\left(\\cos \\left(\\theta_1-\\theta_2\\right)+\\cos \\left(\\theta_2-\\theta_3\\right)\\right. \\left.+\\cos \\left(\\theta_3-\\theta_1\\right)\\right) \\\\ =\\frac{9 r^2}{a^2}+\\frac{9 s^2}{b^2} \\end{gathered} $$\n\n$$ \\begin{aligned} & \\Rightarrow 1+\\frac{2}{3}\\left(\\cos \\left(\\theta_1-\\theta_2\\right)+\\cos \\left(\\theta_2-\\theta_3\\right)\\right. \\left.+\\cos \\left(\\theta_3-\\theta_1\\right)\\right)\\\\ & \\quad=\\frac{3 r^2}{a^2}+\\frac{3 s^2}{b^2} \\\\ & \\Rightarrow \\frac{\\left.\\cos \\left(\\theta_3-\\theta_1\\right)\\right)}{\\cos \\left(\\theta_1-\\theta_2\\right)+\\cos \\left(\\theta_2-\\theta_3\\right)+\\cos \\left(\\theta_3-\\theta_1\\right)} \\\\ & =\\frac{1}{2}\\left(\\frac{3 r^2}{a^2}+\\frac{3 s^2}{b^2}-1\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -97859,7 +97859,7 @@
         "-5"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst9w7f/fb7a225f-fae2-4942-9a7e-f17fd527e329/f1e331b0-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst9w7g.png?format=png)\n\nEquation of normal\n\nat point (am²,-2am)\n\nis $y=m x-2 a m-a m^3$\n\nHere $a=1$\n\nLet point $p$ be ( $\\alpha, \\beta$ )\n\n$$ \\begin{aligned} & \\Rightarrow \\quad \\beta=m \\alpha-2 m-m^3 . \\\\ & \\Rightarrow \\quad m^3+m(2-\\alpha)+\\beta=0 \\\\ & \\Rightarrow \\quad m_1+m_2+m_3=0 \\\\ & \\sum m_1 m_2=2-\\alpha \\end{aligned} $$\n\nCyclic\n\n$$ \\begin{aligned} & m_1 m_2 m_3=-\\beta \\\\ & A \\equiv\\left(m_1^2,-2 m_1\\right) \\\\ & B \\equiv\\left(m_2^2,-2 m_2\\right) \\\\ & C \\equiv\\left(m_3^2,-2 m_3\\right) \\\\ & G \\equiv(2,0) \\\\ & 2=\\frac{m_1^2+m_2^2+m_3^2}{3} \\\\ & 6=\\left(m_1+m_2+m_3\\right)^2-2 \\sum m_1 m_2 \\\\ & 6=0-2(2-\\alpha) \\\\ & 6=-4+2 \\alpha \\\\ & \\alpha=5 \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_b34564797b4d10fc24f14fb3.png)\n\nEquation of normal\n\nat point (am²,-2am)\n\nis $y=m x-2 a m-a m^3$\n\nHere $a=1$\n\nLet point $p$ be ( $\\alpha, \\beta$ )\n\n$$ \\begin{aligned} & \\Rightarrow \\quad \\beta=m \\alpha-2 m-m^3 . \\\\ & \\Rightarrow \\quad m^3+m(2-\\alpha)+\\beta=0 \\\\ & \\Rightarrow \\quad m_1+m_2+m_3=0 \\\\ & \\sum m_1 m_2=2-\\alpha \\end{aligned} $$\n\nCyclic\n\n$$ \\begin{aligned} & m_1 m_2 m_3=-\\beta \\\\ & A \\equiv\\left(m_1^2,-2 m_1\\right) \\\\ & B \\equiv\\left(m_2^2,-2 m_2\\right) \\\\ & C \\equiv\\left(m_3^2,-2 m_3\\right) \\\\ & G \\equiv(2,0) \\\\ & 2=\\frac{m_1^2+m_2^2+m_3^2}{3} \\\\ & 6=\\left(m_1+m_2+m_3\\right)^2-2 \\sum m_1 m_2 \\\\ & 6=0-2(2-\\alpha) \\\\ & 6=-4+2 \\alpha \\\\ & \\alpha=5 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -97885,7 +97885,7 @@
         "$\\frac{10}{13}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst9cs7/3261e10f-e1f7-4025-ab27-f040c65335dd/e2e24070-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst9cs8.png?format=png)\n\nLet $P \\equiv(\\alpha, 4 \\alpha)$\n\nEquation of tangent to $y^2=4 x$\n\n$$ \\begin{array}{ll}  & y=m x+\\frac{1}{m} \\\\ & 4 \\alpha=m \\alpha+\\frac{1}{m} \\\\ & m^2 \\alpha-4 \\alpha m+1=0 \\\\ & m_1+m_2=4 \\\\ & m_1 m_2=\\frac{1}{\\alpha} \\\\ \\Rightarrow \\quad & \\tan \\frac{\\pi}{3}=\\frac{\\sqrt{\\left(m_1+m_2\\right)^2-4 m_1 m_2}}{\\left|1+\\frac{1}{\\alpha}\\right|} \\\\ \\Rightarrow \\quad & \\sqrt{3}=\\frac{\\sqrt{16-\\frac{4}{\\alpha}}}{\\left|1+\\frac{1}{\\alpha}\\right|} \\Rightarrow 3\\left(1+\\frac{1}{\\alpha}\\right)^2=16-\\frac{4}{\\alpha} \\\\ \\Rightarrow \\quad & \\frac{3(\\alpha+1)^2}{\\alpha^2}=\\frac{16 \\alpha-4}{\\alpha} \\\\ \\Rightarrow \\quad & 3(\\alpha+1)^2=\\alpha(16 \\alpha-4) \\\\ \\Rightarrow \\quad & 3 \\alpha^2+6 \\alpha+3=16 \\alpha^2-4 \\alpha \\\\ \\Rightarrow \\quad & 13 \\alpha^2-10 \\alpha-3=0 \\\\ \\Rightarrow \\quad & \\alpha_1+\\alpha_2=\\frac{10}{13} \\end{array} $$\n\n⇒ Sum of abscissa of all such point is $\\frac{10}{3}$.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_292912ca5eecd2c25b61411b.png)\n\nLet $P \\equiv(\\alpha, 4 \\alpha)$\n\nEquation of tangent to $y^2=4 x$\n\n$$ \\begin{array}{ll}  & y=m x+\\frac{1}{m} \\\\ & 4 \\alpha=m \\alpha+\\frac{1}{m} \\\\ & m^2 \\alpha-4 \\alpha m+1=0 \\\\ & m_1+m_2=4 \\\\ & m_1 m_2=\\frac{1}{\\alpha} \\\\ \\Rightarrow \\quad & \\tan \\frac{\\pi}{3}=\\frac{\\sqrt{\\left(m_1+m_2\\right)^2-4 m_1 m_2}}{\\left|1+\\frac{1}{\\alpha}\\right|} \\\\ \\Rightarrow \\quad & \\sqrt{3}=\\frac{\\sqrt{16-\\frac{4}{\\alpha}}}{\\left|1+\\frac{1}{\\alpha}\\right|} \\Rightarrow 3\\left(1+\\frac{1}{\\alpha}\\right)^2=16-\\frac{4}{\\alpha} \\\\ \\Rightarrow \\quad & \\frac{3(\\alpha+1)^2}{\\alpha^2}=\\frac{16 \\alpha-4}{\\alpha} \\\\ \\Rightarrow \\quad & 3(\\alpha+1)^2=\\alpha(16 \\alpha-4) \\\\ \\Rightarrow \\quad & 3 \\alpha^2+6 \\alpha+3=16 \\alpha^2-4 \\alpha \\\\ \\Rightarrow \\quad & 13 \\alpha^2-10 \\alpha-3=0 \\\\ \\Rightarrow \\quad & \\alpha_1+\\alpha_2=\\frac{10}{13} \\end{array} $$\n\n⇒ Sum of abscissa of all such point is $\\frac{10}{3}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -98145,7 +98145,7 @@
         "$2 \\sqrt{10}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text { Let equation of } B C \\text { be } x-y=0 \\text {. } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst5xg9/d236a142-9fb1-4449-afb9-64b48a939506/839ce890-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst5xga.png?format=png)\n\nReflection of $H(5,8)$ about side $B C$ will be point $P(8,5)$\n\n$$ \\begin{aligned} \\text { Radius } & =O P \\\\ & =\\sqrt{(8-2)^2+(5-3)^2} \\\\ & =\\sqrt{36+4}=2 \\sqrt{10} \\end{aligned} $$",
+      "explanation": "$$ \\text { Let equation of } B C \\text { be } x-y=0 \\text {. } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_5ea8074e0027c30c6956553d.png)\n\nReflection of $H(5,8)$ about side $B C$ will be point $P(8,5)$\n\n$$ \\begin{aligned} \\text { Radius } & =O P \\\\ & =\\sqrt{(8-2)^2+(5-3)^2} \\\\ & =\\sqrt{36+4}=2 \\sqrt{10} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -98275,7 +98275,7 @@
         "$\\frac{39}{5}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjst6ga6/2197249f-5efa-4410-9a83-2be52418c61c/9228d0e0-e59d-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjst6ga7.png?format=png)\n\nLet slope of line $A B$ be -1 and slope of $A D$ be 7\n\n$$ \\begin{aligned} & \\tan \\theta=\\left|\\frac{m_1-m_2}{1+m_1 m_2}\\right|=\\left|\\frac{7-(-1)}{1+7 \\times-1}\\right| \\\\ & \\tan \\theta=\\frac{8}{6}=\\frac{4}{3} \\end{aligned} $$\n\nLet slope of $A C$ be $m$.\n\n$$ \\begin{aligned} & \\Rightarrow\\left|\\frac{-1-m}{1-m}\\right|=\\left|\\frac{m-7}{1+7 m}\\right| \\\\ & \\Rightarrow \\frac{-1-m}{1-m}= \\pm\\left(\\frac{m-7}{1+7 m}\\right) \\end{aligned} $$\n\n$$ \\begin{aligned} & \\Rightarrow(-1-m)(1+7 m)=(1-m)(m-7) \\\\ & \\Rightarrow-1-7 m-m-7 m^2=m-7-m^2+7 m \\\\ & \\Rightarrow-7 m^2-8 m-1=-m^2+8 m-7 \\\\ & \\Rightarrow 6 m^2+16 m-6=0 \\\\ & \\Rightarrow 3 m^2+8 m-3=0 \\\\ & \\Rightarrow 3 m^2+9 m-m-3=0 \\\\ & \\Rightarrow 3 m(m+3)-1(m+3)=0 \\\\ & \\Rightarrow m=-3 \\text { or } m=\\frac{1}{3} \\end{aligned} $$\n\nEquation of $A C: y-3=-3(x-1)$\n\n$$ \\begin{aligned} & y-3=-3 x+3 \\\\ & \\Rightarrow 3 x+y-6=0 \\end{aligned} $$\n\nSolving $3 x+y-6=0$ and $15 x-5 y=6$\n\nwe get $\\alpha$ and $\\beta$\n\n$$ \\begin{aligned} & 3 x+y=6 \\\\ & \\Rightarrow 3 x-y=\\frac{6}{5} \\Rightarrow 2 y=6-\\frac{6}{5} \\\\ & \\Rightarrow y=\\frac{12}{5}=\\beta \\Rightarrow 3 x=\\frac{6-12}{5} \\\\ & \\Rightarrow 3 x=\\frac{18}{5} \\Rightarrow x=\\frac{6}{5}=\\alpha \\\\ & \\Rightarrow \\alpha+\\beta=\\frac{18}{5} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_30f7afa3f33ec0e59f0e8d31.png)\n\nLet slope of line $A B$ be -1 and slope of $A D$ be 7\n\n$$ \\begin{aligned} & \\tan \\theta=\\left|\\frac{m_1-m_2}{1+m_1 m_2}\\right|=\\left|\\frac{7-(-1)}{1+7 \\times-1}\\right| \\\\ & \\tan \\theta=\\frac{8}{6}=\\frac{4}{3} \\end{aligned} $$\n\nLet slope of $A C$ be $m$.\n\n$$ \\begin{aligned} & \\Rightarrow\\left|\\frac{-1-m}{1-m}\\right|=\\left|\\frac{m-7}{1+7 m}\\right| \\\\ & \\Rightarrow \\frac{-1-m}{1-m}= \\pm\\left(\\frac{m-7}{1+7 m}\\right) \\end{aligned} $$\n\n$$ \\begin{aligned} & \\Rightarrow(-1-m)(1+7 m)=(1-m)(m-7) \\\\ & \\Rightarrow-1-7 m-m-7 m^2=m-7-m^2+7 m \\\\ & \\Rightarrow-7 m^2-8 m-1=-m^2+8 m-7 \\\\ & \\Rightarrow 6 m^2+16 m-6=0 \\\\ & \\Rightarrow 3 m^2+8 m-3=0 \\\\ & \\Rightarrow 3 m^2+9 m-m-3=0 \\\\ & \\Rightarrow 3 m(m+3)-1(m+3)=0 \\\\ & \\Rightarrow m=-3 \\text { or } m=\\frac{1}{3} \\end{aligned} $$\n\nEquation of $A C: y-3=-3(x-1)$\n\n$$ \\begin{aligned} & y-3=-3 x+3 \\\\ & \\Rightarrow 3 x+y-6=0 \\end{aligned} $$\n\nSolving $3 x+y-6=0$ and $15 x-5 y=6$\n\nwe get $\\alpha$ and $\\beta$\n\n$$ \\begin{aligned} & 3 x+y=6 \\\\ & \\Rightarrow 3 x-y=\\frac{6}{5} \\Rightarrow 2 y=6-\\frac{6}{5} \\\\ & \\Rightarrow y=\\frac{12}{5}=\\beta \\Rightarrow 3 x=\\frac{6-12}{5} \\\\ & \\Rightarrow 3 x=\\frac{18}{5} \\Rightarrow x=\\frac{6}{5}=\\alpha \\\\ & \\Rightarrow \\alpha+\\beta=\\frac{18}{5} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -98405,7 +98405,7 @@
         "$\\left(\\frac{-16}{3}, 10, \\frac{19}{3}\\right)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstc6mc/b6ce69c2-7578-4785-8a0a-b17da70e3090/318cf440-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstc6md.png?format=png)\n\n$$ 0=\\frac{6+3 \\alpha}{2+3} \\Rightarrow \\alpha=-2 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstc73u/882b33dd-206b-4c1f-94e9-0361c1d60b8d/31ed15a0-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstc73v.png?format=png)\n\n$$ \\begin{aligned} &0=\\frac{4 \\beta+20}{9} \\Rightarrow \\beta=-5\\\\ &\\text {  }\\\\ &\\begin{aligned} So,\\,\\,& A \\equiv(-2,4,7) \\\\ & \\beta \\equiv(3,-5,8) \\end{aligned} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mjstc7du/14b8896a-d203-4cf4-8076-c0a48adfa7e1/32240420-e59e-11f0-8b28-a5a0a2cfc5cc/file-jaoe38c1mjstc7dv.png?format=png)\n\n$$ \\begin{aligned} &\\begin{aligned} & \\frac{A C}{B C}=\\frac{2}{5} \\\\ & C_x=\\frac{2 \\times 3-5 \\times(-2)}{2-5}=\\frac{-16}{3} \\\\ & C_y=\\frac{-10-20}{2-5}=10 \\\\ & C_z=\\frac{2 \\times 8-5 \\times 7}{-3}=\\frac{19}{3} \\end{aligned}\\\\ &\\text { So, } \\quad C \\equiv\\left(-\\frac{16}{3}, 10, \\frac{19}{3}\\right) \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_b948d04dc00214066f813bce.png)\n\n$$ 0=\\frac{6+3 \\alpha}{2+3} \\Rightarrow \\alpha=-2 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_ec7b205a3ab403ddeff17475.png)\n\n$$ \\begin{aligned} &0=\\frac{4 \\beta+20}{9} \\Rightarrow \\beta=-5\\\\ &\\text {  }\\\\ &\\begin{aligned} So,\\,\\,& A \\equiv(-2,4,7) \\\\ & \\beta \\equiv(3,-5,8) \\end{aligned} \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_40a5fcf463445ce59c2b3232.png)\n\n$$ \\begin{aligned} &\\begin{aligned} & \\frac{A C}{B C}=\\frac{2}{5} \\\\ & C_x=\\frac{2 \\times 3-5 \\times(-2)}{2-5}=\\frac{-16}{3} \\\\ & C_y=\\frac{-10-20}{2-5}=10 \\\\ & C_z=\\frac{2 \\times 8-5 \\times 7}{-3}=\\frac{19}{3} \\end{aligned}\\\\ &\\text { So, } \\quad C \\equiv\\left(-\\frac{16}{3}, 10, \\frac{19}{3}\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -100225,7 +100225,7 @@
         "29"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Fittig Reaction When chlorobenzene react with sodium metal in dry ether it gives biphenyl.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mkb9ikqi/ab279ac7-be94-4d29-a39e-4a276f62e23b/9110bda0-efc3-11f0-bb62-cd103bf692e9/file-jaoe38c1mkb9ikqj.png?format=png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_058d95450c8c96747561feef.png)\n\nThe number of $\\sigma$ and $\\pi$ bonds in both phenyl ring are 23 and 6 respectively. Therefore, their sum is $23+6=29$.",
+      "explanation": "Fittig Reaction When chlorobenzene react with sodium metal in dry ether it gives biphenyl.\n\n![fig](/question-assets/tg-eapcet-pyq/img_bebf6408feeee75cc52f4869.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_058d95450c8c96747561feef.png)\n\nThe number of $\\sigma$ and $\\pi$ bonds in both phenyl ring are 23 and 6 respectively. Therefore, their sum is $23+6=29$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
