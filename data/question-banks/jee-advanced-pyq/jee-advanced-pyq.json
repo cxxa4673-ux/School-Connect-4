@@ -37640,7 +37640,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "For the circuit shown in the figure\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlpuok/e394d32a-5ae0-4bbd-afa6-ebd242f14bed/f4d15540-cd0a-11ed-8124-cf50c8498624/file-1lfrlpuol.png)",
+      "questionText": "For the circuit shown in the figure\n\n![fig](/question-assets/jee-advanced-pyq/img_3b0b4504cd496f05e332a9fc.png)",
       "questionType": "multi_correct",
       "options": [
         "The current I through the battery is 7.5 mA.",
@@ -37649,7 +37649,7 @@
         "If $$R_1$$ and $$R_2$$ are interchanged, magnitude of the power dissipated in $$R_L$$ will decrease by a factor of 9."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The current in the net circuit is\n\n$$I = {V \\over {{R_{effective}}}}$$\n\n$$ = {V \\over {{R_1} + [({R_2}{R_L})/({R_1} + {R_L})]}}$$\n\n$$ = {{24} \\over {2 \\times {{10}^{ - 3}} + [(6 \\times 1.5 \\times {{10}^{ - 6}})/(7.5 \\times {{10}^{ - 3}})]}} = 7.5$$ mA\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlr44o/2d585c49-d833-4714-80a0-fb5a521d80b6/17ecc280-cd0b-11ed-8124-cf50c8498624/file-1lfrlr44p.png)\n\nThe potential across $$R_L$$ is\n\n$${V_L} = I \\times {{{R_2}{R_L}} \\over {{R_2} + {R_L}}}$$\n\n$$ = 7.5 \\times {10^{ - 3}} \\times 1.2 \\times {10^3} = 9$$ V\n\nTherefore,\n\n$$I = {9 \\over {{R_L}}} = 6$$ mA\n\nThe ratio of power dissipated in $$R_1$$ and $$R_2$$ is\n\n$${{I{R_1}} \\over {(I - i){R_2}}} = {{{{(7.5 \\times {{10}^{ - 3}})}^2} \\times 2 \\times {{10}^3}} \\over {{{(1.5 \\times {{10}^{ - 3}})}^2}6 \\times {{10}^3}}} = 0.75$$ J\n\nThe power dissipated in $$R_L$$ is\n\n$${{V_L^2} \\over {{R_L}}} = {{{9^2}} \\over {1.5 \\times {{10}^3}}} = 54$$ mJ\n\nIf $$R_1$$ and $$R_2$$ are interchanged, then\n\n$$I' = {V \\over {{R_{effective}}}}$$\n\n$$ = {V \\over {{R_2} + [({R_1}{R_L})/({R_L} + {R_1})]}}$$\n\n$$ = {{24} \\over {6 \\times {{10}^{ - 3}} + [(2 \\times 1.5 \\times {{10}^{ - 6}})/3.5 \\times {{10}^{ - 3}}]}} = 3.5$$ mA\n\nHence, the voltage drop across the load is\n\n$$V{'_L} = I \\times {{{R_1}{R_L}} \\over {{R_1} + {R_L}}} = 1$$ V\n\nTherefore, $$i' = 2$$ mA. The magnitude of the power dissipated is the ratio between $${i^2}$$ and $${(i')^2}$$:\n\n$${{{P_1}} \\over {{P_2}}} = {{{i^2}} \\over {{{(i')}^2}}} = {{{6^2}} \\over {{2^2}}} = 9$$",
+      "explanation": "The current in the net circuit is\n\n$$I = {V \\over {{R_{effective}}}}$$\n\n$$ = {V \\over {{R_1} + [({R_2}{R_L})/({R_1} + {R_L})]}}$$\n\n$$ = {{24} \\over {2 \\times {{10}^{ - 3}} + [(6 \\times 1.5 \\times {{10}^{ - 6}})/(7.5 \\times {{10}^{ - 3}})]}} = 7.5$$ mA\n\n![fig](/question-assets/jee-advanced-pyq/img_a311941a53ce20c2a485cebf.png)\n\nThe potential across $$R_L$$ is\n\n$${V_L} = I \\times {{{R_2}{R_L}} \\over {{R_2} + {R_L}}}$$\n\n$$ = 7.5 \\times {10^{ - 3}} \\times 1.2 \\times {10^3} = 9$$ V\n\nTherefore,\n\n$$I = {9 \\over {{R_L}}} = 6$$ mA\n\nThe ratio of power dissipated in $$R_1$$ and $$R_2$$ is\n\n$${{I{R_1}} \\over {(I - i){R_2}}} = {{{{(7.5 \\times {{10}^{ - 3}})}^2} \\times 2 \\times {{10}^3}} \\over {{{(1.5 \\times {{10}^{ - 3}})}^2}6 \\times {{10}^3}}} = 0.75$$ J\n\nThe power dissipated in $$R_L$$ is\n\n$${{V_L^2} \\over {{R_L}}} = {{{9^2}} \\over {1.5 \\times {{10}^3}}} = 54$$ mJ\n\nIf $$R_1$$ and $$R_2$$ are interchanged, then\n\n$$I' = {V \\over {{R_{effective}}}}$$\n\n$$ = {V \\over {{R_2} + [({R_1}{R_L})/({R_L} + {R_1})]}}$$\n\n$$ = {{24} \\over {6 \\times {{10}^{ - 3}} + [(2 \\times 1.5 \\times {{10}^{ - 6}})/3.5 \\times {{10}^{ - 3}}]}} = 3.5$$ mA\n\nHence, the voltage drop across the load is\n\n$$V{'_L} = I \\times {{{R_1}{R_L}} \\over {{R_1} + {R_L}}} = 1$$ V\n\nTherefore, $$i' = 2$$ mA. The magnitude of the power dissipated is the ratio between $${i^2}$$ and $${(i')^2}$$:\n\n$${{{P_1}} \\over {{P_2}}} = {{{i^2}} \\over {{{(i')}^2}}} = {{{6^2}} \\over {{2^2}}} = 9$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -37680,7 +37680,7 @@
         "$${a^2}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We have,\n\n$$a = n\\left( {{\\lambda \\over 2}} \\right) \\Rightarrow \\lambda = {{2a} \\over n}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmdbi3/b772a62d-e133-49ee-985d-13aee8facf00/816bfbc0-cd0d-11ed-8124-cf50c8498624/file-1lfrmdbi4.png)\n\nFrom de Broglie relation, we have\n\n$$\\lambda = {h \\over {mv}} = {h \\over p}$$\n\nTherefore, $${{2a} \\over n} = {h \\over p} \\Rightarrow p = {{nh} \\over {2a}}$$\n\nNow, $$E = {{{p^2}} \\over {2m}} = {{{n^2}{h^2}} \\over {8m{a^2}}} \\Rightarrow E \\propto {a^{ - 2}}$$",
+      "explanation": "We have,\n\n$$a = n\\left( {{\\lambda \\over 2}} \\right) \\Rightarrow \\lambda = {{2a} \\over n}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_1b1188b57616c34677bbd5aa.png)\n\nFrom de Broglie relation, we have\n\n$$\\lambda = {h \\over {mv}} = {h \\over p}$$\n\nTherefore, $${{2a} \\over n} = {h \\over p} \\Rightarrow p = {{nh} \\over {2a}}$$\n\nNow, $$E = {{{p^2}} \\over {2m}} = {{{n^2}{h^2}} \\over {8m{a^2}}} \\Rightarrow E \\propto {a^{ - 2}}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37752,7 +37752,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "A disk of radius $${a \\over 4}$$ having a uniformly distributed charge 6C is placed in the xy-plane with its centre at ($$-$$a/2, 0, 0). A rod of length a carrying a uniformly distributed charge 8C is placed on the x-axis from x = a/4 to x = 5a/4. Two points charges $$-$$7C and 3C are placed at (a/4, $$-$$a/4, 0) and ($$-$$3a/4, 3a/4, 0), respectively. Consider a cubical surface formed by six surfaces $$x=\\pm a/2,y=\\pm a/2,z=\\pm a/2$$. The electric flux through this cubical surface is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlnt2q/382dcaff-74aa-428d-ad88-f9ec7a8ce16d/bbf55d20-cd0a-11ed-8124-cf50c8498624/file-1lfrlnt2r.png)",
+      "questionText": "A disk of radius $${a \\over 4}$$ having a uniformly distributed charge 6C is placed in the xy-plane with its centre at ($$-$$a/2, 0, 0). A rod of length a carrying a uniformly distributed charge 8C is placed on the x-axis from x = a/4 to x = 5a/4. Two points charges $$-$$7C and 3C are placed at (a/4, $$-$$a/4, 0) and ($$-$$3a/4, 3a/4, 0), respectively. Consider a cubical surface formed by six surfaces $$x=\\pm a/2,y=\\pm a/2,z=\\pm a/2$$. The electric flux through this cubical surface is\n\n![fig](/question-assets/jee-advanced-pyq/img_e850c6c4e755b50821adc126.png)",
       "questionType": "single_correct",
       "options": [
         "$${{ - 2c} \\over {{\\varepsilon _0}}}$$",
@@ -37788,7 +37788,7 @@
         "1 : 8 : 18"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Surface charge density is\n\n$$\\rho = {Q \\over {4\\pi {R^2}}}$$\n\nwhere R is the radius of the sphere. For cancelling the field inside the cavity due to the shell of radius R, the shell with radius 2R induces a charge $$-$$Q in its inner surface and hence the total charge on the outer surface is $$Q_1+Q_2$$. Similarly, the charge on the outermost shell is\n\n$${Q_1} + {Q_2} + {Q_3}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlwlf6/9a2405a8-8335-4bd0-a4ff-ed0b87b84753/b053f520-cd0b-11ed-8124-cf50c8498624/file-1lfrlwlf7.png)\n\nIt is given that the surface charge densities $$\\rho_1,\\rho_2$$ and $$\\rho_3$$ are equal, that is,\n\n$${{{Q_1}} \\over {4\\pi {R^2}}} = {{{Q_1} + {Q_2}} \\over {4\\pi {{(2R)}^2}}} = {{{Q_1} + {Q_2} + {Q_3}} \\over {4\\pi {{(3R)}^2}}}$$\n\n$$ \\Rightarrow {Q_1} = {{{Q_1} + {Q_2}} \\over 4} = {{{Q_1} + {Q_2} + {Q_3}} \\over 9}$$\n\nThat is,\n\n$${Q_1} = {{{Q_1}} \\over 4} + {{{Q_2}} \\over 4}$$\n\n$$ \\Rightarrow {Q_2} = 3{Q_1}$$\n\nTherefore,\n\n$${Q_3} = 5{Q_1}$$\n\nHence, the ratio of the charges given to the shells $${Q_1}:{Q_2}:{Q_3}$$ is 1 : 3 : 5.",
+      "explanation": "Surface charge density is\n\n$$\\rho = {Q \\over {4\\pi {R^2}}}$$\n\nwhere R is the radius of the sphere. For cancelling the field inside the cavity due to the shell of radius R, the shell with radius 2R induces a charge $$-$$Q in its inner surface and hence the total charge on the outer surface is $$Q_1+Q_2$$. Similarly, the charge on the outermost shell is\n\n$${Q_1} + {Q_2} + {Q_3}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_c2395f07ee64a453d87b92ad.png)\n\nIt is given that the surface charge densities $$\\rho_1,\\rho_2$$ and $$\\rho_3$$ are equal, that is,\n\n$${{{Q_1}} \\over {4\\pi {R^2}}} = {{{Q_1} + {Q_2}} \\over {4\\pi {{(2R)}^2}}} = {{{Q_1} + {Q_2} + {Q_3}} \\over {4\\pi {{(3R)}^2}}}$$\n\n$$ \\Rightarrow {Q_1} = {{{Q_1} + {Q_2}} \\over 4} = {{{Q_1} + {Q_2} + {Q_3}} \\over 9}$$\n\nThat is,\n\n$${Q_1} = {{{Q_1}} \\over 4} + {{{Q_2}} \\over 4}$$\n\n$$ \\Rightarrow {Q_2} = 3{Q_1}$$\n\nTherefore,\n\n$${Q_3} = 5{Q_1}$$\n\nHence, the ratio of the charges given to the shells $${Q_1}:{Q_2}:{Q_3}$$ is 1 : 3 : 5.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37806,7 +37806,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "Six point charges, each of the same magnitude q, are arranged in different manners as shown in Column II. In each case, a point M and a line PQ passing through M are shown. Let E be the electric field and V be the electric potential at M (potential at infinity is zero) due to the given charge distribution when it is at rest. Now, the whole system is set into rotation with a constant angular velocity about the line PQ. Let B be the magnetic field at M and $$\\mu$$ be the magnetic moment of the system in this condition. Assume each rotating charge to be equivalent to a steady current.\n\n | Column I | | Column II\n(A) | $$E=0$$ | (P) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrmktvm/abbf6dc7-f861-423e-9f40-7cdf58259e7f/5247b220-cd0e-11ed-8124-cf50c8498624/file-1lfrmktvn.png) Charge are at the corners of a regular hexagon. M is at the centre of the hexagon. PQ is perpendicular to the plane of the hexagon.\n(B) | $$V\\ne 0$$ | (Q) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrmkglb/14a4a8ff-c8e3-4aa0-b67c-7a18b850171b/480448f0-cd0e-11ed-8124-cf50c8498624/file-1lfrmkglc.png) Charges are on a line perpendicular to PQ at equal intervals. M is the midpoint between the two innermost charges.\n(C) | $$B=0$$ | (R) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrmjqu1/ed271ff2-7edc-46af-9bd4-a65c10e4c653/341e9890-cd0e-11ed-8124-cf50c8498624/file-1lfrmjqu2.png) Charges are placed on two coplanar insulating rings at equal intervals. M is the common centre of the rings. PQ is perpendicular to the plane of the rings.\n(D) | $$\\mu \\ne 0$$ | (S) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrmjepi/54a3564a-5f1a-416a-9cdb-0e81f7480b10/2ac0d470-cd0e-11ed-8124-cf50c8498624/file-1lfrmjepj.png) Charges are placed at the corners of a rectangle of sides a and 2a and at the mid points of the longer sides. M is at the centre of the rectangle. PQ is parallel to the longer sides.\n | | (T) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrmj27z/a4683242-7e69-4374-b223-3e68dad60e79/211b58f0-cd0e-11ed-8124-cf50c8498624/file-1lfrmj280.png) Charges are placed on two coplanar, identical insulating rings are equal intervals. M is the midpoint between the centres of the rings. PQ is perpendicular to the line joining the centres and coplanar to the rings.",
+      "questionText": "Six point charges, each of the same magnitude q, are arranged in different manners as shown in Column II. In each case, a point M and a line PQ passing through M are shown. Let E be the electric field and V be the electric potential at M (potential at infinity is zero) due to the given charge distribution when it is at rest. Now, the whole system is set into rotation with a constant angular velocity about the line PQ. Let B be the magnetic field at M and $$\\mu$$ be the magnetic moment of the system in this condition. Assume each rotating charge to be equivalent to a steady current.\n\n | Column I | | Column II\n(A) | $$E=0$$ | (P) | ![fig](/question-assets/jee-advanced-pyq/img_8586bbab41ff1eb2ad68ca0a.png) Charge are at the corners of a regular hexagon. M is at the centre of the hexagon. PQ is perpendicular to the plane of the hexagon.\n(B) | $$V\\ne 0$$ | (Q) | ![fig](/question-assets/jee-advanced-pyq/img_dba3233145a2db11bafd820b.png) Charges are on a line perpendicular to PQ at equal intervals. M is the midpoint between the two innermost charges.\n(C) | $$B=0$$ | (R) | ![fig](/question-assets/jee-advanced-pyq/img_9c22a5fc17336d94a5a9e2ee.png) Charges are placed on two coplanar insulating rings at equal intervals. M is the common centre of the rings. PQ is perpendicular to the plane of the rings.\n(D) | $$\\mu \\ne 0$$ | (S) | ![fig](/question-assets/jee-advanced-pyq/img_3ef10605a6f87ea5bf4aba0f.png) Charges are placed at the corners of a rectangle of sides a and 2a and at the mid points of the longer sides. M is at the centre of the rectangle. PQ is parallel to the longer sides.\n | | (T) | ![fig](/question-assets/jee-advanced-pyq/img_603fc16c2736d9a53dc8c025.png) Charges are placed on two coplanar, identical insulating rings are equal intervals. M is the midpoint between the centres of the rings. PQ is perpendicular to the line joining the centres and coplanar to the rings.",
       "questionType": "single_correct",
       "options": [
         "$$\\mathrm{(A)\\to(R),(S);(B)\\to(R),(S);(C)\\to(P),(Q),(T);(D)\\to(T),(S)}$$",
@@ -37873,7 +37873,7 @@
         "21.33 m/s"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The velocity of the ball when it has fallen through 7.2 m is\n\n$$V = \\sqrt {2g(7.2)} = 12$$ m/s\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlug6j/d1eed0b6-38c1-413f-8489-777c52574906/74a973b0-cd0b-11ed-8124-cf50c8498624/file-1lfrlug6k.png)\n\nFor a general height $$h$$ above the water surface, we have\n\n$${{h'} \\over h} = {4 \\over 3} \\Rightarrow h' = {4 \\over 3}h$$\n\nTherefore, $$V' = {4 \\over 3}V = {4 \\over 3} \\times 12 = 16$$ m/s\n\nwhere $$V'$$ is the velocity of ball with respect to the fish.",
+      "explanation": "The velocity of the ball when it has fallen through 7.2 m is\n\n$$V = \\sqrt {2g(7.2)} = 12$$ m/s\n\n![fig](/question-assets/jee-advanced-pyq/img_dbd726606a0e2f5b6d29a40f.png)\n\nFor a general height $$h$$ above the water surface, we have\n\n$${{h'} \\over h} = {4 \\over 3} \\Rightarrow h' = {4 \\over 3}h$$\n\nTherefore, $$V' = {4 \\over 3}V = {4 \\over 3} \\times 12 = 16$$ m/s\n\nwhere $$V'$$ is the velocity of ball with respect to the fish.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37891,7 +37891,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "Column II shows five systems in which two objects are labelled as X and Y. Also in each case a point P is shown. Column I gives some statements about X and/or Y. Match these statements to the appropriate system(s) from Column II:\n\n | Column I | | Column II\n(A) | The force exerted by X on Y has a magnitude $$Mg$$. | (P) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrm3h1v/e6f57050-4c12-497c-a87e-277df0b5ab0f/6f9dd630-cd0c-11ed-8124-cf50c8498624/file-1lfrm3h1w.png) Block Y of mass M left on a fixed inclined plane X, slides on it with a constant velocity.\n(B) | The gravitational potential energy of X is continuously increasing. | (Q) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrm3xly/21a94ee9-0a76-4812-a2ec-7354345dc3f8/7c683860-cd0c-11ed-8124-cf50c8498624/file-1lfrm3xlz.png) Two rings magnets Y and Z, each of mass M, are kept in frictionless vertical plastic stand so that they repel each other. Y rests on the base X and Z hangs in air in equilibrium. P is the topmost point of the stand on the common axis of the two rings. The whole system is in a lift that is going up with a constant velocity.\n(C) | Mechanical energy of the system X + Y is continuously decreasing. | (R) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrm4e7k/34779392-8610-4158-9ce7-67caee250e55/893aff00-cd0c-11ed-8124-cf50c8498624/file-1lfrm4e7l.png) A pulley Y of mass $$m_0$$ is fixed to a table through a clamp X. A block of mass M hangs from a string that goes over the pulley and is fixed at point P of the table. The whole system is kept in a lift that is going down with a constant velocity.\n(D) | The torque of the weight of Y about point is zero. | (S) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrm4xya/7028b443-3ec7-41de-b742-d1d3641b098b/987b4330-cd0c-11ed-8124-cf50c8498624/file-1lfrm4xyb.png) A sphere Y of mass M is put in a non-viscous liquid X kept in a container at rest. The sphere is released and it moves down in the liquid.\n | | (T) | ![fig](https://app-content.cdn.examgoal.net/image/1lfrm4xya/7028b443-3ec7-41de-b742-d1d3641b098b/987b4330-cd0c-11ed-8124-cf50c8498624/file-1lfrm4xyb.png) A sphere Y of mass M is falling with its terminal velocity in a viscous liquid X kept in a container.",
+      "questionText": "Column II shows five systems in which two objects are labelled as X and Y. Also in each case a point P is shown. Column I gives some statements about X and/or Y. Match these statements to the appropriate system(s) from Column II:\n\n | Column I | | Column II\n(A) | The force exerted by X on Y has a magnitude $$Mg$$. | (P) | ![fig](/question-assets/jee-advanced-pyq/img_452c9131ac54546164e55f36.png) Block Y of mass M left on a fixed inclined plane X, slides on it with a constant velocity.\n(B) | The gravitational potential energy of X is continuously increasing. | (Q) | ![fig](/question-assets/jee-advanced-pyq/img_e1121d9107634373f53c2693.png) Two rings magnets Y and Z, each of mass M, are kept in frictionless vertical plastic stand so that they repel each other. Y rests on the base X and Z hangs in air in equilibrium. P is the topmost point of the stand on the common axis of the two rings. The whole system is in a lift that is going up with a constant velocity.\n(C) | Mechanical energy of the system X + Y is continuously decreasing. | (R) | ![fig](/question-assets/jee-advanced-pyq/img_26b7538fd41b3aaafd94bfe6.png) A pulley Y of mass $$m_0$$ is fixed to a table through a clamp X. A block of mass M hangs from a string that goes over the pulley and is fixed at point P of the table. The whole system is kept in a lift that is going down with a constant velocity.\n(D) | The torque of the weight of Y about point is zero. | (S) | ![fig](/question-assets/jee-advanced-pyq/img_a0874ea7800e45ad3fc599bc.png) A sphere Y of mass M is put in a non-viscous liquid X kept in a container at rest. The sphere is released and it moves down in the liquid.\n | | (T) | ![fig](/question-assets/jee-advanced-pyq/img_a0874ea7800e45ad3fc599bc.png) A sphere Y of mass M is falling with its terminal velocity in a viscous liquid X kept in a container.",
       "questionType": "single_correct",
       "options": [
         "$$\\mathrm{(A)\\to (T),(S);(B)\\to (Q),(T);(C)\\to(P),(R),(T);(D)\\to(Q)}$$",
@@ -37900,7 +37900,7 @@
         "$$\\mathrm{(A)\\to (P);(B)\\to (S),(T);(C)\\to(P),(R),(T);(D)\\to(T)}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Case (P) : Since $$v$$ = Constant, we have\n\n$$Mg\\sin \\theta = \\mu Mg\\cos \\theta = f \\Rightarrow \\mu = \\tan \\theta $$\n\nNow, $$N = Mg\\cos \\theta $$. Therefore,\n\n$$R = \\sqrt {{N^2} + {f^2}} = Mg\\sqrt {{{\\cos }^2}\\theta + {{\\sin }^2}\\theta } $$\n\nCase (T) : We have $$Mg = {F_v} + {F_b}$$, where $${F_v}$$ is the viscous force and $${F_b}$$ is the buoyant force.\n\nCase (S) : We have $$Mg - {F_b} = Ma$$.\n\nCase (R) : We have $$Mg = T$$. Therefore,\n\n$$T + {M_0}g = {F_y}$$ (by the clamp)\n\n$$T = {F_X}$$ (by the clamp)\n\nTherefore, the force exerted by the clamp X on pulley Y is\n\n$$F = \\sqrt {F_X^2 + F_Y^2} = g\\sqrt {{M^2} + {{(M + {m_0})}^2}} $$\n\nCase (Q) : We have\n\n$$Mg = {F_m}$$ (for Z)\n\nwhere $${F_m}$$ is the magnetic repulsion. Also,\n\n$$Mg + {F_m} = N$$ (for Y)\n\nTherefore, $$N = 2Mg$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrm977l/e5125130-4634-4e1d-b27b-43cd072f58ff/0ede9310-cd0d-11ed-8124-cf50c8498624/file-1lfrm977m.png)\n\nNote :\n\nOption (A) : For option (T), if $${F_b}$$ is ignored, then $$Mg = {F_v}$$; otherwise, no case matches for option (A).\n\nHence, (A) $$\\to$$ (T), (P).\n\nOption (B) : In option (Q), it is mentioned that the lift is moving up continuously; therefore, the gravitational potential energy of X goes on increasing. In option (B), as Y comes down, X goes up (displaced). The same is applicable for option (T).\n\nHence, (B) $$\\to$$ (Q), (S), (T).\n\nOption (C) : For option (P), since Y moves down with a constant $$v$$, the gravitational potential energy of the system X + Y goes on decreasing, similar is the case in Options (R) and (T).\n\nHence, (C) $$\\to$$ (P), (R), (T).\n\nOption (D) : For option (S), the mass moves down with acceleration. Therefore, the kinetic energy goes on increasing. Since the line of action of Mg of Y phases through point P, as mentioned in option (Q), its torque about P is zero.\n\nHence, (D) $$\\to$$ (Q).",
+      "explanation": "Case (P) : Since $$v$$ = Constant, we have\n\n$$Mg\\sin \\theta = \\mu Mg\\cos \\theta = f \\Rightarrow \\mu = \\tan \\theta $$\n\nNow, $$N = Mg\\cos \\theta $$. Therefore,\n\n$$R = \\sqrt {{N^2} + {f^2}} = Mg\\sqrt {{{\\cos }^2}\\theta + {{\\sin }^2}\\theta } $$\n\nCase (T) : We have $$Mg = {F_v} + {F_b}$$, where $${F_v}$$ is the viscous force and $${F_b}$$ is the buoyant force.\n\nCase (S) : We have $$Mg - {F_b} = Ma$$.\n\nCase (R) : We have $$Mg = T$$. Therefore,\n\n$$T + {M_0}g = {F_y}$$ (by the clamp)\n\n$$T = {F_X}$$ (by the clamp)\n\nTherefore, the force exerted by the clamp X on pulley Y is\n\n$$F = \\sqrt {F_X^2 + F_Y^2} = g\\sqrt {{M^2} + {{(M + {m_0})}^2}} $$\n\nCase (Q) : We have\n\n$$Mg = {F_m}$$ (for Z)\n\nwhere $${F_m}$$ is the magnetic repulsion. Also,\n\n$$Mg + {F_m} = N$$ (for Y)\n\nTherefore, $$N = 2Mg$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_7278f855a4e627e0a868ce19.png)\n\nNote :\n\nOption (A) : For option (T), if $${F_b}$$ is ignored, then $$Mg = {F_v}$$; otherwise, no case matches for option (A).\n\nHence, (A) $$\\to$$ (T), (P).\n\nOption (B) : In option (Q), it is mentioned that the lift is moving up continuously; therefore, the gravitational potential energy of X goes on increasing. In option (B), as Y comes down, X goes up (displaced). The same is applicable for option (T).\n\nHence, (B) $$\\to$$ (Q), (S), (T).\n\nOption (C) : For option (P), since Y moves down with a constant $$v$$, the gravitational potential energy of the system X + Y goes on decreasing, similar is the case in Options (R) and (T).\n\nHence, (C) $$\\to$$ (P), (R), (T).\n\nOption (D) : For option (S), the mass moves down with acceleration. Therefore, the kinetic energy goes on increasing. Since the line of action of Mg of Y phases through point P, as mentioned in option (Q), its torque about P is zero.\n\nHence, (D) $$\\to$$ (Q).",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -37949,7 +37949,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "Look at the drawing given in the figure below which has been drawn with ink of uniform line-thickness. The mass of ink used to draw each of the two inner circles, and each of the two line segments is $$m$$. the mass of the ink used to draw the outer circle is $$6m$$. The coordinates of the centres of the different parts are: outer circle (0, 0), left inner circle ($$-a,a$$), right inner circle ($$a,a$$), vertical line (0, 0) and horizontal line ($$0,-a$$). The y-coordinate of the centre of mass of the ink in this drawing is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlj825/0a2046ea-91c6-4a5a-8e55-63638848662b/3c7cc3d0-cd0a-11ed-8631-ff69b196c8e3/file-1lfrlj826.png)",
+      "questionText": "Look at the drawing given in the figure below which has been drawn with ink of uniform line-thickness. The mass of ink used to draw each of the two inner circles, and each of the two line segments is $$m$$. the mass of the ink used to draw the outer circle is $$6m$$. The coordinates of the centres of the different parts are: outer circle (0, 0), left inner circle ($$-a,a$$), right inner circle ($$a,a$$), vertical line (0, 0) and horizontal line ($$0,-a$$). The y-coordinate of the centre of mass of the ink in this drawing is\n\n![fig](/question-assets/jee-advanced-pyq/img_8bcc67ad83b78b4fe903a1db.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{a}{10}$$",
@@ -37976,7 +37976,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "Two small particles of equal masses start moving in opposite directions from a point A in a horizontal circular orbit. Their tangential velocities are $$v$$ and 2$$v$$, respectively, as shown in the figure. Between collisions, the particles move with constant speeds. After making how many elastic collisions, other than that at A, these two particles will again reach the point A?\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrllifl/ed4f5fa5-b18e-4d80-a5a4-1cb7200e875a/7c1e7010-cd0a-11ed-8124-cf50c8498624/file-1lfrllifm.png)",
+      "questionText": "Two small particles of equal masses start moving in opposite directions from a point A in a horizontal circular orbit. Their tangential velocities are $$v$$ and 2$$v$$, respectively, as shown in the figure. Between collisions, the particles move with constant speeds. After making how many elastic collisions, other than that at A, these two particles will again reach the point A?\n\n![fig](/question-assets/jee-advanced-pyq/img_57f840341ee8dde38c3df70f.png)",
       "questionType": "single_correct",
       "options": [
         "4",
@@ -37985,7 +37985,7 @@
         "1"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The faster particle covers twice the distance covered by the slower one and they meet each other whenever the slower one covers an angular displacement of $$2\\pi/3$$. since the masses are same at each collision, they interchange the velocity. The number of meeting points is $$\\frac{2\\pi}{2\\pi/3}=3$$ points; hence, they meet at two points other than A.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrlmtcg/666380ba-a42a-455a-a2a4-d43a7c97e544/a05ba100-cd0a-11ed-8124-cf50c8498624/file-1lfrlmtch.png)",
+      "explanation": "The faster particle covers twice the distance covered by the slower one and they meet each other whenever the slower one covers an angular displacement of $$2\\pi/3$$. since the masses are same at each collision, they interchange the velocity. The number of meeting points is $$\\frac{2\\pi}{2\\pi/3}=3$$ points; hence, they meet at two points other than A.\n\n![fig](/question-assets/jee-advanced-pyq/img_b890dc64a694f507de60dc22.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38012,7 +38012,7 @@
         "at θ = $$60^\\circ $$, the block will start sliding down the plane and on further increasing θ, it will topple at certain θ"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The block slides on the incline when\n\n$$mg\\sin \\theta \\ge \\mu mg\\cos \\theta $$\n\n$$ \\Rightarrow \\tan \\theta \\ge \\mu $$\n\n$$ \\Rightarrow \\tan \\theta \\ge \\sqrt 3 = 1.732$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrltdzi/7597b09b-2836-4325-b778-63b6350eee0b/572832e0-cd0b-11ed-8124-cf50c8498624/file-1lfrltdzj.png)\n\nFor the block to topple, we have\n\n$$f\\left( {{{15} \\over 2}} \\right) \\ge N(5)$$ (about centre of mass)\n\n$$ \\Rightarrow \\mu N\\left( {{{15} \\over 2}} \\right) \\ge N(5)$$\n\n$$ \\Rightarrow \\mu \\ge {2 \\over 3} = 0.67$$\n\nor $$\\tan \\theta \\ge 0.67$$\n\nThat is, the block neither slides nor topples till $$\\theta \\le {\\tan ^{ - 1}}(0.67)$$ (i.e. it remains at rest) and on exceeding this, it topples first before sliding.",
+      "explanation": "The block slides on the incline when\n\n$$mg\\sin \\theta \\ge \\mu mg\\cos \\theta $$\n\n$$ \\Rightarrow \\tan \\theta \\ge \\mu $$\n\n$$ \\Rightarrow \\tan \\theta \\ge \\sqrt 3 = 1.732$$\n\n![fig](/question-assets/jee-advanced-pyq/img_201ca9fd3aca89e3390557a2.png)\n\nFor the block to topple, we have\n\n$$f\\left( {{{15} \\over 2}} \\right) \\ge N(5)$$ (about centre of mass)\n\n$$ \\Rightarrow \\mu N\\left( {{{15} \\over 2}} \\right) \\ge N(5)$$\n\n$$ \\Rightarrow \\mu \\ge {2 \\over 3} = 0.67$$\n\nor $$\\tan \\theta \\ge 0.67$$\n\nThat is, the block neither slides nor topples till $$\\theta \\le {\\tan ^{ - 1}}(0.67)$$ (i.e. it remains at rest) and on exceeding this, it topples first before sliding.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38057,7 +38057,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "The $$x$$-$$t$$ graph of a particle undergoing simple harmonic motion is shown in the figure. The acceleration of the particle at $$t=4/3$$ s is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrloxnh/d6ed570d-1ecf-43f7-9b07-53e370ee3c03/db4d80d0-cd0a-11ed-8124-cf50c8498624/file-1lfrloxni.png)",
+      "questionText": "The $$x$$-$$t$$ graph of a particle undergoing simple harmonic motion is shown in the figure. The acceleration of the particle at $$t=4/3$$ s is\n\n![fig](/question-assets/jee-advanced-pyq/img_1459b7ca1649b0ff7f50103e.png)",
       "questionType": "single_correct",
       "options": [
         "$${{\\sqrt 3 } \\over {32}}{\\pi ^2}$$ cm/s$$^2$$",
@@ -38084,16 +38084,16 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn2zzg/2997e68f-8c4a-463c-99e8-4983174bb90d/4b8fcec0-cd10-11ed-8124-cf50c8498624/file-1lfrn2zzh.png)\n\nThe structure of the carbonyl compound P is",
+      "questionText": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\n\n![fig](/question-assets/jee-advanced-pyq/img_b88c3520ddd623e495326653.png)\n\nThe structure of the carbonyl compound P is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn5fk7/1572c3bf-d9eb-42c9-a5a9-ec174548f3c2/8f366170-cd10-11ed-8124-cf50c8498624/file-1lfrn5fk8.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn544f/5580133f-f727-405f-bb8d-f2619fac130a/86609200-cd10-11ed-8124-cf50c8498624/file-1lfrn544g.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn4sp1/9027370f-1e1b-4917-83cb-31b2ac6127b9/7d8cbe60-cd10-11ed-8124-cf50c8498624/file-1lfrn4sp2.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn4ix2/e2c5ffcf-e418-4f7b-a1f1-f68d8bbfc876/75ff2660-cd10-11ed-8124-cf50c8498624/file-1lfrn4ix3.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_ec441a0502c7404920ec6e5d.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_98580bb8db7a89286d110176.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_4ded6f771632aed180f65436.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d8caa626da029b5ac5523c62.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The structure of carbonyl compound P is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn64pt/c100582c-5727-4d04-b49a-bc941a8c86e7/a2ade6b0-cd10-11ed-8124-cf50c8498624/file-1lfrn64rf.png)",
+      "explanation": "The structure of carbonyl compound P is\n\n![fig](/question-assets/jee-advanced-pyq/img_11c2b3d9d89a0a05843342be.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -38111,16 +38111,16 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn2zzg/2997e68f-8c4a-463c-99e8-4983174bb90d/4b8fcec0-cd10-11ed-8124-cf50c8498624/file-1lfrn2zzh.png)\n\nThe structures of the products Q and R, respectively, are",
+      "questionText": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\n\n![fig](/question-assets/jee-advanced-pyq/img_b88c3520ddd623e495326653.png)\n\nThe structures of the products Q and R, respectively, are",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn7waf/13eb9524-fb8f-4a6a-a39b-4d9217858190/d3c0c470-cd10-11ed-8124-cf50c8498624/file-1lfrn7wag.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn8ko3/21786835-9a2d-4d40-a1a1-f1c5b6b375c8/e695ef30-cd10-11ed-8124-cf50c8498624/file-1lfrn8ko4.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn94ss/69f5256e-768e-4f07-b4cc-12928716bbc5/f622ccc0-cd10-11ed-8124-cf50c8498624/file-1lfrn94st.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrn9j7z/82453fb7-649e-45ba-a894-c3c74c112ce6/0146d1f0-cd11-11ed-8124-cf50c8498624/file-1lfrn9j80.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_5640dafd61d000614d97bd61.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_49b72627f1207548336d98a2.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_43f5897b9b5666bc44c6bd71.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1e6405b0115286cf282243cf.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The structures for compounds Q and R are\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrnacp2/3d915482-7f55-4200-a9c9-5e8e6e0101b8/180b8660-cd11-11ed-8124-cf50c8498624/file-1lfrnacp3.png)",
+      "explanation": "The structures for compounds Q and R are\n\n![fig](/question-assets/jee-advanced-pyq/img_8bd3a86c55cc6f90fb1542e1.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -38138,16 +38138,16 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 1 Offline",
-      "questionText": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn2zzg/2997e68f-8c4a-463c-99e8-4983174bb90d/4b8fcec0-cd10-11ed-8124-cf50c8498624/file-1lfrn2zzh.png)\n\nThe structure of the product S is",
+      "questionText": "A carbonyl compound P, which gives positive iodoform test, undergoes reaction with MeMgBr followed by dehydration to give an olefin Q. Ozonolysis of Q leads to a dicarbonyl compound R, which undergoes intramolecular aldol reaction to give predominantly S.\n\n![fig](/question-assets/jee-advanced-pyq/img_b88c3520ddd623e495326653.png)\n\nThe structure of the product S is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrndurw/3daef53a-0402-4599-b3c8-1c75abc56ade/797014c0-cd11-11ed-8124-cf50c8498624/file-1lfrndurx.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrndk9z/1f252c61-c890-48d7-bbf0-447a73d5aad6/71544680-cd11-11ed-8124-cf50c8498624/file-1lfrndka0.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrnd83a/d753b232-cb66-4af3-9e01-d9286c5db1bc/67ea4d60-cd11-11ed-8124-cf50c8498624/file-1lfrnd83b.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lfrncvoi/d40f2d69-d092-4520-8623-b066e2794295/5e541420-cd11-11ed-8124-cf50c8498624/file-1lfrncvoj.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_6a9669fad695e8b2fad72117.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_68cb451df907cd7884e17a21.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_16bfca91e401a91fdc14fbd5.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_8d9916aebc3fd792d48ac0e9.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The structure of compound S is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrnemuw/529c5231-d859-4ac1-a65f-954c4e970cb6/8f21ab80-cd11-11ed-8124-cf50c8498624/file-1lfrnemux.png)",
+      "explanation": "The structure of compound S is\n\n![fig](/question-assets/jee-advanced-pyq/img_386df3bda27ffe2b3a8ca0d8.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -38228,7 +38228,7 @@
         "If the stereochemistry about the double bond in X is $$cis$$, the number of enantiomers possible for X is 2."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The possible stereoisomers of the given compounds are as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmurzf/a7285511-fa94-4cfd-a35e-683bd2b12c01/66e87fb0-cd0f-11ed-8124-cf50c8498624/file-1lfrmurzg.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmv3hn/6fc69ff8-2740-4177-b29b-72f73365dbe8/6fcbe3b0-cd0f-11ed-8124-cf50c8498624/file-1lfrmv3ho.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmveo9/4b4ad819-bd1e-4cc9-b49d-08705df6f01b/786f7f90-cd0f-11ed-8124-cf50c8498624/file-1lfrmveoa.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmvp8u/6d6a28f7-3185-4099-ae8a-438977cf4ffa/809a1ae0-cd0f-11ed-8124-cf50c8498624/file-1lfrmvp8v.png)",
+      "explanation": "The possible stereoisomers of the given compounds are as follows:\n\n![fig](/question-assets/jee-advanced-pyq/img_983f646ed89f27fc6c1ff0b7.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_a85baf16f73ce385e3ce1d2a.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_75adc8511e2c5ecc8b5e4c48.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_ce8b02433a706b8d30869fd4.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -38286,7 +38286,7 @@
         "$$\\mathrm{(A)\\to(P),(Q),(S),(T);(B)\\to(S),(T);(C)\\to(P);(D)\\to(R)}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "(A)\n![fig](https://app-content.cdn.examgoal.net/image/1lfrnk86j/86978c93-f312-49b4-a5d3-9006e62f19ef/2aa623b0-cd12-11ed-8124-cf50c8498624/file-1lfrnk86k.png)\n\n(B) Reaction with DIBAL-H and alkaline hydrolysis:\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrnl1t6/938e73a9-d225-4d31-a71f-bddcb6bf8d17/41895ca0-cd12-11ed-8124-cf50c8498624/file-1lfrnl1t7.png)\n\n(C) Reduction with Pd-C/H$$_2$$:\n\n$$C{H_3} - CH = CH - C{H_2}OH\\buildrel {Pd - C/C{H_2}} \\over\n \\longrightarrow C{H_3} - C{H_2} - C{H_2} - C{H_2}OH$$\n\n(D) Foul smell on treatment with $$CHC{l_3} + KOH$$:\n\n$$RN{H_2}\\buildrel {CHC{l_3} + KOH} \\over\n \\longrightarrow \\mathop {RNC}\\limits_{Foul\\,smell} + KCl + {H_2}O$$",
+      "explanation": "(A)\n![fig](/question-assets/jee-advanced-pyq/img_b16949dd2a5191b69001e35c.png)\n\n(B) Reaction with DIBAL-H and alkaline hydrolysis:\n\n![fig](/question-assets/jee-advanced-pyq/img_140328930b80e337886633e2.png)\n\n(C) Reduction with Pd-C/H$$_2$$:\n\n$$C{H_3} - CH = CH - C{H_2}OH\\buildrel {Pd - C/C{H_2}} \\over\n \\longrightarrow C{H_3} - C{H_2} - C{H_2} - C{H_2}OH$$\n\n(D) Foul smell on treatment with $$CHC{l_3} + KOH$$:\n\n$$RN{H_2}\\buildrel {CHC{l_3} + KOH} \\over\n \\longrightarrow \\mathop {RNC}\\limits_{Foul\\,smell} + KCl + {H_2}O$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38313,7 +38313,7 @@
         "$$\\mathrm{\\left[ {Pt{{(N{H_3})}_2}C{l_2}} \\right]}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Among the given compounds, the compounds of the type [MA$$_2$$X$$_2$$] and [M(AA)$$_2$$X$$_2$$] will exhibit geometrical isomerism.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmrpq0/2566d738-cff7-4633-acc2-00d6200f7885/11bbd780-cd0f-11ed-8124-cf50c8498624/file-1lfrmrpq1.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrms182/9ef7441b-b798-4243-a979-3080182bb228/1a9e5120-cd0f-11ed-8124-cf50c8498624/file-1lfrms183.png)",
+      "explanation": "Among the given compounds, the compounds of the type [MA$$_2$$X$$_2$$] and [M(AA)$$_2$$X$$_2$$] will exhibit geometrical isomerism.\n\n![fig](/question-assets/jee-advanced-pyq/img_fa56b7af1e99029bcce41218.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_4b88ceb05a1d372be2b03055.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38456,7 +38456,7 @@
         "Na$$_2$$S"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The compound X is H$$_2$$S:\n\n$$\\mathrm{\\mathop {N{a_2}S}\\limits_{(X)} + 2{H^ + } \\to {H_2}S + 2N{a^ + }}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmykpg/613c0862-dbf6-4cfd-9751-3b21c73340e1/d0860140-cd0f-11ed-8124-cf50c8498624/file-1lfrmykph.png)\n\nThus, the compound Y is FeCl$$_3$$.\n\nCompound Y on reaction with potassium hyxacyanoferrate(II) forms intense blue precipitate which dissolves on addition of reagent\n\n$$\\mathrm{4FeC{l_3} + 3{K_4}\\left[ {Fe(II){{(CN)}_6}} \\right] \\to \\mathop {F{e_4}{{[Fe{{(CN)}_6}]}_3}}\\limits_{Intense\\,blue\\,ppt.} + 12KCl}$$\n\nCompound Y on reaction with potassium hexacyanoferrate (III) forms brown colouration due to\n\n$$\\mathrm{Fe[Fe(CN)_6]}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn09qx/a2aeb4d3-d055-4010-9fb4-a79e884eb02b/ffad1490-cd0f-11ed-8124-cf50c8498624/file-1lfrn09qy.png)",
+      "explanation": "The compound X is H$$_2$$S:\n\n$$\\mathrm{\\mathop {N{a_2}S}\\limits_{(X)} + 2{H^ + } \\to {H_2}S + 2N{a^ + }}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b37828c6e8e74804b3dd4cbc.png)\n\nThus, the compound Y is FeCl$$_3$$.\n\nCompound Y on reaction with potassium hyxacyanoferrate(II) forms intense blue precipitate which dissolves on addition of reagent\n\n$$\\mathrm{4FeC{l_3} + 3{K_4}\\left[ {Fe(II){{(CN)}_6}} \\right] \\to \\mathop {F{e_4}{{[Fe{{(CN)}_6}]}_3}}\\limits_{Intense\\,blue\\,ppt.} + 12KCl}$$\n\nCompound Y on reaction with potassium hexacyanoferrate (III) forms brown colouration due to\n\n$$\\mathrm{Fe[Fe(CN)_6]}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_23bc1c6c14faace12655c4dd.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -38483,7 +38483,7 @@
         "ZnCl$$_2$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The compound X is H$$_2$$S:\n\n$$\\mathrm{\\mathop {N{a_2}S}\\limits_{(X)} + 2{H^ + } \\to {H_2}S + 2N{a^ + }}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmykpg/613c0862-dbf6-4cfd-9751-3b21c73340e1/d0860140-cd0f-11ed-8124-cf50c8498624/file-1lfrmykph.png)\n\nThus, the compound Y is FeCl$$_3$$.\n\nCompound Y on reaction with potassium hyxacyanoferrate(II) forms intense blue precipitate which dissolves on addition of reagent\n\n$$\\mathrm{4FeC{l_3} + 3{K_4}\\left[ {Fe(II){{(CN)}_6}} \\right] \\to \\mathop {F{e_4}{{[Fe{{(CN)}_6}]}_3}}\\limits_{Intense\\,blue\\,ppt.} + 12KCl}$$\n\nCompound Y on reaction with potassium hexacyanoferrate (III) forms brown colouration due to\n\n$$\\mathrm{Fe[Fe(CN)_6]}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn09qx/a2aeb4d3-d055-4010-9fb4-a79e884eb02b/ffad1490-cd0f-11ed-8124-cf50c8498624/file-1lfrn09qy.png)",
+      "explanation": "The compound X is H$$_2$$S:\n\n$$\\mathrm{\\mathop {N{a_2}S}\\limits_{(X)} + 2{H^ + } \\to {H_2}S + 2N{a^ + }}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b37828c6e8e74804b3dd4cbc.png)\n\nThus, the compound Y is FeCl$$_3$$.\n\nCompound Y on reaction with potassium hyxacyanoferrate(II) forms intense blue precipitate which dissolves on addition of reagent\n\n$$\\mathrm{4FeC{l_3} + 3{K_4}\\left[ {Fe(II){{(CN)}_6}} \\right] \\to \\mathop {F{e_4}{{[Fe{{(CN)}_6}]}_3}}\\limits_{Intense\\,blue\\,ppt.} + 12KCl}$$\n\nCompound Y on reaction with potassium hexacyanoferrate (III) forms brown colouration due to\n\n$$\\mathrm{Fe[Fe(CN)_6]}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_23bc1c6c14faace12655c4dd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38510,7 +38510,7 @@
         "$${K_2}Z{n_3}{[Fe{(CN)_6}]_2}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The compound X is H$$_2$$S:\n\n$$\\mathrm{\\mathop {N{a_2}S}\\limits_{(X)} + 2{H^ + } \\to {H_2}S + 2N{a^ + }}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrmykpg/613c0862-dbf6-4cfd-9751-3b21c73340e1/d0860140-cd0f-11ed-8124-cf50c8498624/file-1lfrmykph.png)\n\nThus, the compound Y is FeCl$$_3$$.\n\nCompound Y on reaction with potassium hyxacyanoferrate(II) forms intense blue precipitate which dissolves on addition of reagent\n\n$$\\mathrm{4FeC{l_3} + 3{K_4}\\left[ {Fe(II){{(CN)}_6}} \\right] \\to \\mathop {F{e_4}{{[Fe{{(CN)}_6}]}_3}}\\limits_{Intense\\,blue\\,ppt.} + 12KCl}$$\n\nCompound Y on reaction with potassium hexacyanoferrate (III) forms brown colouration due to\n\n$$\\mathrm{Fe[Fe(CN)_6]}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrn09qx/a2aeb4d3-d055-4010-9fb4-a79e884eb02b/ffad1490-cd0f-11ed-8124-cf50c8498624/file-1lfrn09qy.png)",
+      "explanation": "The compound X is H$$_2$$S:\n\n$$\\mathrm{\\mathop {N{a_2}S}\\limits_{(X)} + 2{H^ + } \\to {H_2}S + 2N{a^ + }}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b37828c6e8e74804b3dd4cbc.png)\n\nThus, the compound Y is FeCl$$_3$$.\n\nCompound Y on reaction with potassium hyxacyanoferrate(II) forms intense blue precipitate which dissolves on addition of reagent\n\n$$\\mathrm{4FeC{l_3} + 3{K_4}\\left[ {Fe(II){{(CN)}_6}} \\right] \\to \\mathop {F{e_4}{{[Fe{{(CN)}_6}]}_3}}\\limits_{Intense\\,blue\\,ppt.} + 12KCl}$$\n\nCompound Y on reaction with potassium hexacyanoferrate (III) forms brown colouration due to\n\n$$\\mathrm{Fe[Fe(CN)_6]}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_23bc1c6c14faace12655c4dd.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -38703,7 +38703,7 @@
         "$$\\int\\limits_1^e {\\ln y\\,dy} $$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The required area is obtained as follows:\n\n$$\\int\\limits_1^e {\\ln y\\,dy = (y\\ln y - y)_1^e = (e - e) - \\{ - 1\\} = 1} $$.\n\nAlso,\n\n$$\\int\\limits_1^e {\\ln y\\,dy = \\int\\limits_1^e {\\ln (e + 1 - y)dy} } $$\n\nFurther, the area bounded by the region is\n\n$$ = e \\times 1 - \\int\\limits_0^e {{e^x}dx} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfrnn1l0/3f11ff08-fbe1-4d05-addd-731d43e6279a/78fac840-cd12-11ed-8124-cf50c8498624/file-1lfrnn1l1.png)",
+      "explanation": "The required area is obtained as follows:\n\n$$\\int\\limits_1^e {\\ln y\\,dy = (y\\ln y - y)_1^e = (e - e) - \\{ - 1\\} = 1} $$.\n\nAlso,\n\n$$\\int\\limits_1^e {\\ln y\\,dy = \\int\\limits_1^e {\\ln (e + 1 - y)dy} } $$\n\nFurther, the area bounded by the region is\n\n$$ = e \\times 1 - \\int\\limits_0^e {{e^x}dx} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_3c9f3adc3b1b8b3b34cfb4ef.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39200,10 +39200,10 @@
       "questionText": "Photoelectric effect experiments are performed using three different metal plates p, q and r having work functions $$\\phi_p=2.0~\\mathrm{eV}$$, $$\\phi_q=2.5~\\mathrm{eV}$$ and $$\\phi_r=3.0~\\mathrm{eV}$$, respecticely. A light beam containing wavelengths of 550 nm, 450 nm and 350 nm with equal intensities illuminates each of the plates. The correct I-V graph for the experiment is (Take hc = 1240 eV nm)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lft4263x/91d241f7-0bf4-402e-a57e-ccd099c83f8f/7853eac0-cddf-11ed-9ce1-7bd2ccf24231/file-1lft4263y.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lft42kou/8e7bbf1d-0e86-48e4-8fd5-295fcc5dea2b/839785e0-cddf-11ed-9ce1-7bd2ccf24231/file-1lft42kov.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lft434z5/f05944ff-2a21-400a-9098-4ac2e32d40dd/93433610-cddf-11ed-9ce1-7bd2ccf24231/file-1lft434z6.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lft43jy5/05c99644-a810-4e27-a0aa-e5a86ce09174/9ed406d0-cddf-11ed-9ce1-7bd2ccf24231/file-1lft43jy6.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_65abdf1fdfa870ff2ed95170.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_ef6ad27e8c254084190ae372.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_8d0d74d1353e0a779d720d69.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1dbd8c415a9de12dc69f8402.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "We have\n\n$$E = \\left( {{{hc} \\over \\lambda }} \\right)$$ J $$ \\Rightarrow E = \\left( {{{1240} \\over {\\lambda \\,nm}}} \\right)$$ eV\n\nTherefore,\n\n$$\\lambda_1$$ = 550 nm, $$E_1$$ = 2.25 eV\n\n$$\\lambda_2$$ = 450 nm, $$E_2$$ = 2.75 eV\n\n$$\\lambda_3$$ = 350 nm, $$E_3$$ = 3.5 eV\n\nAlso,\n\n$$\\phi_p=2$$ eV, all $$\\lambda$$'s cause emissions.\n\n$$\\phi_q=2.5$$ eV, last two $$\\lambda$$'s cause emissions.\n\n$$\\phi_r=3$$ eV, only the last $$\\lambda$$ causes emissions.\n\nThat is, $$I_p > I_q > I_r$$.",
@@ -39224,7 +39224,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "Two metallic rings A and B, identical in shape and size but having different resistivities $$\\rho_A$$ and $$\\rho_B$$, are kept on top of two identical solenoids as shown in the figure below. When current I is switched on in both the solenoids in identical manner, the rings A and B jump to heights $$h_A$$ and $$h_B$$, respectively, with $$h_A > h_B$$. The possible relation(s) between their resistivities and their masses $$m_A$$ and $$m_B$$ is (are)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft49ea5/27a226bc-742c-4efe-b66d-db614735eb99/414e43d0-cde0-11ed-9ce1-7bd2ccf24231/file-1lft49ea6.png)",
+      "questionText": "Two metallic rings A and B, identical in shape and size but having different resistivities $$\\rho_A$$ and $$\\rho_B$$, are kept on top of two identical solenoids as shown in the figure below. When current I is switched on in both the solenoids in identical manner, the rings A and B jump to heights $$h_A$$ and $$h_B$$, respectively, with $$h_A > h_B$$. The possible relation(s) between their resistivities and their masses $$m_A$$ and $$m_B$$ is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_53319bf94747d8d7b4edacd4.png)",
       "questionType": "multi_correct",
       "options": [
         "$$\\rho_A$$ > $$\\rho_B$$ and $$m_A$$ = $$m_B$$",
@@ -39259,7 +39259,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Applying Gauss's theorem, we get\n\n$$E(4\\pi {r^2}) = {{{q_{encl}}} \\over {{t_0}}} = {1 \\over t}\\int\\limits_0^r {k{x^2}(4\\pi {x^2})dx} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4pb45/e870ab29-a189-42d5-b50f-8e3be39b32e3/fbce4b50-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4pb46.png)\n\nNow, $$E{r^2} = {k \\over {{t_0}}}\\int\\limits_0^r {{x^{2 + a}}dx = {k \\over {{t_0}}}\\left( {{{{r^{3 + a}}} \\over {3 + a}}} \\right)} $$\n\nTherefore, $$E = {k \\over {{t_0}}}{{{r^{1 + a}}} \\over {3 + a}}$$\n\nThat is, $$E \\propto {r^{1 + a}}$$\n\nNow, $$E\\left( {{R \\over 2}} \\right) = {1 \\over 8}E(R)$$\n\nTherefore, $${\\left( {{R \\over 2}} \\right)^{1 + a}} = {1 \\over 8}{(R)^{1 + a}} \\Rightarrow 8 = {2^{1 + a}}$$\n\nwhere $$1 + a = 3$$ and hence $$a = 2$$.",
+      "explanation": "Applying Gauss's theorem, we get\n\n$$E(4\\pi {r^2}) = {{{q_{encl}}} \\over {{t_0}}} = {1 \\over t}\\int\\limits_0^r {k{x^2}(4\\pi {x^2})dx} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_58782136cf5d6f911575026b.png)\n\nNow, $$E{r^2} = {k \\over {{t_0}}}\\int\\limits_0^r {{x^{2 + a}}dx = {k \\over {{t_0}}}\\left( {{{{r^{3 + a}}} \\over {3 + a}}} \\right)} $$\n\nTherefore, $$E = {k \\over {{t_0}}}{{{r^{1 + a}}} \\over {3 + a}}$$\n\nThat is, $$E \\propto {r^{1 + a}}$$\n\nNow, $$E\\left( {{R \\over 2}} \\right) = {1 \\over 8}E(R)$$\n\nTherefore, $${\\left( {{R \\over 2}} \\right)^{1 + a}} = {1 \\over 8}{(R)^{1 + a}} \\Rightarrow 8 = {2^{1 + a}}$$\n\nwhere $$1 + a = 3$$ and hence $$a = 2$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39279,7 +39279,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "The figure shows the PV plot of an ideal gas taken through a cycle ABCDA. The part ABC is a semicircle and CDA is half of an ellipse. Then,\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft47k36/fdda4eba-0f59-45fb-8fe2-fcbfd6587650/0e2c3520-cde0-11ed-9ce1-7bd2ccf24231/file-1lft47k37.png)",
+      "questionText": "The figure shows the PV plot of an ideal gas taken through a cycle ABCDA. The part ABC is a semicircle and CDA is half of an ellipse. Then,\n\n![fig](/question-assets/jee-advanced-pyq/img_e04494ec38d6c192d1b0c553.png)",
       "questionType": "multi_correct",
       "options": [
         "the process during the path A $$\\to$$ B is isothermal.",
@@ -39314,7 +39314,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The steady rate of flow of heat is\n\n$${{\\Delta Q} \\over {\\Delta t}} = kA\\left( {{{\\Delta T} \\over {\\Delta x}}} \\right)$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4qow9/5bdb7db8-f12a-4305-a6fa-3c3fc3247d7c/2242a790-cde2-11ed-9ce1-7bd2ccf24231/file-1lft4qowa.png)\n\nTherefore, $${{kA(400 - 0^\\circ )} \\over {\\lambda x}} = {m_{ice}}\\,{l_{ice}}$$\n\n$${{kA(400 - 100)} \\over {(10 - \\lambda )x}} = {m_{water}}\\,{l_{water}}$$\n\nwhere $${m_{ice}}$$ is the mass of ice melted per unit times and $${m_{water}}$$ is the mass of water evaporated per unit times. It is given that\n\n$${m_{ice}} = {m_{water}}$$\n\nTherefore, $${{kA \\times 400} \\over {\\lambda x({l_{ice}})}} = {{kA \\times 300} \\over {(10 - \\lambda )x\\,{l_{water}}}}$$\n\n$$ \\Rightarrow 4(10 - \\lambda ) \\times 540 = 3\\lambda \\times 80$$\n\n$$ \\Rightarrow 5400 - 540\\lambda = 60\\lambda $$\n\n$$ \\Rightarrow \\lambda = 9$$",
+      "explanation": "The steady rate of flow of heat is\n\n$${{\\Delta Q} \\over {\\Delta t}} = kA\\left( {{{\\Delta T} \\over {\\Delta x}}} \\right)$$\n\n![fig](/question-assets/jee-advanced-pyq/img_ddc857a4412cd4c53b1fdb23.png)\n\nTherefore, $${{kA(400 - 0^\\circ )} \\over {\\lambda x}} = {m_{ice}}\\,{l_{ice}}$$\n\n$${{kA(400 - 100)} \\over {(10 - \\lambda )x}} = {m_{water}}\\,{l_{water}}$$\n\nwhere $${m_{ice}}$$ is the mass of ice melted per unit times and $${m_{water}}$$ is the mass of water evaporated per unit times. It is given that\n\n$${m_{ice}} = {m_{water}}$$\n\nTherefore, $${{kA \\times 400} \\over {\\lambda x({l_{ice}})}} = {{kA \\times 300} \\over {(10 - \\lambda )x\\,{l_{water}}}}$$\n\n$$ \\Rightarrow 4(10 - \\lambda ) \\times 540 = 3\\lambda \\times 80$$\n\n$$ \\Rightarrow 5400 - 540\\lambda = 60\\lambda $$\n\n$$ \\Rightarrow \\lambda = 9$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39370,7 +39370,7 @@
         "$${a \\over {4gk}}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "While the parabola is moving right side, the bead experiences a force with a magnitude $$ma$$ to the left. That is, at equilibrium,\n\n$$N\\cos \\theta = mg$$\n\n$$N\\sin \\theta = ma$$\n\nNow, $$\\tan \\theta = {a \\over g}$$\n\nAlso, $$\\tan \\theta = {{dy} \\over {dx}} = 2kx \\Rightarrow x = {a \\over {2gk}}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft3r5ar/55aa669f-75a3-4eba-b569-9903c19cd844/45cd4e30-cdde-11ed-b688-1d89ccbb9d7c/file-1lft3r5as.png)",
+      "explanation": "While the parabola is moving right side, the bead experiences a force with a magnitude $$ma$$ to the left. That is, at equilibrium,\n\n$$N\\cos \\theta = mg$$\n\n$$N\\sin \\theta = ma$$\n\nNow, $$\\tan \\theta = {a \\over g}$$\n\nAlso, $$\\tan \\theta = {{dy} \\over {dx}} = 2kx \\Rightarrow x = {a \\over {2gk}}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_dfa9e7ff03952ec8498542da.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39392,7 +39392,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The segments PQ and PR, in the triangle shown here, cannot produce $$\\overrightarrow B $$ at point P since point P lies on them. Here, only QR creates $$\\overrightarrow B $$ at point P.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4lglw/d34792f4-77ca-4a37-aa0d-e9b83f651e90/90d00140-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4lglx.png)\n\nApplying $${B_P} = {{{\\mu _0}i} \\over {4\\pi R}}(\\cos {\\phi _1} + \\cos {\\phi _2})$$, where $${\\phi _1} = 53^\\circ $$ and $${\\phi _2} = 37^\\circ $$, we get the magnitude of the magnetic field as follows:\n\n$${B_P} = {{{\\mu _0}I} \\over {4\\pi (4\\pi \\sin 37^\\circ )}}(\\cos 53^\\circ + \\cos 37^\\circ )$$\n\n$$ = {{{\\mu _0}I} \\over {16\\pi x(3/5)}}\\left( {{{3x} \\over {5x}} + {{4x} \\over {5x}}} \\right)$$\n\n$$ = {{5{\\mu _0}I} \\over {48\\pi x}}\\left( {{7 \\over 5}} \\right) = {{7{\\mu _0}I} \\over {48\\pi x}} = k\\left( {{{{\\mu _0}I} \\over {48\\pi x}}} \\right)$$\n\nwhere $$k = 7$$.",
+      "explanation": "The segments PQ and PR, in the triangle shown here, cannot produce $$\\overrightarrow B $$ at point P since point P lies on them. Here, only QR creates $$\\overrightarrow B $$ at point P.\n\n![fig](/question-assets/jee-advanced-pyq/img_1666d62a1a87cf0e2f1fb7ee.png)\n\nApplying $${B_P} = {{{\\mu _0}i} \\over {4\\pi R}}(\\cos {\\phi _1} + \\cos {\\phi _2})$$, where $${\\phi _1} = 53^\\circ $$ and $${\\phi _2} = 37^\\circ $$, we get the magnitude of the magnetic field as follows:\n\n$${B_P} = {{{\\mu _0}I} \\over {4\\pi (4\\pi \\sin 37^\\circ )}}(\\cos 53^\\circ + \\cos 37^\\circ )$$\n\n$$ = {{{\\mu _0}I} \\over {16\\pi x(3/5)}}\\left( {{{3x} \\over {5x}} + {{4x} \\over {5x}}} \\right)$$\n\n$$ = {{5{\\mu _0}I} \\over {48\\pi x}}\\left( {{7 \\over 5}} \\right) = {{7{\\mu _0}I} \\over {48\\pi x}} = k\\left( {{{{\\mu _0}I} \\over {48\\pi x}}} \\right)$$\n\nwhere $$k = 7$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39416,7 +39416,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "We have,\n\n$${P_A} = {P_0} + {{4S} \\over {{r_A}}} = 8 + \\left[ {{{4(0.04)} \\over {2 \\times {{10}^{ - 2}}}}} \\right] = 16$$ N/m$$^2$$\n\n$${P_B} = {P_0} + {{4S} \\over {{r_B}}} = 9 + \\left[ {{{4(0.04)} \\over {4 \\times {{10}^{ - 2}}}}} \\right] = 12$$ N/m$$^2$$\n\nNow, $$PV = nRT$$\n\nTherefore, $${{{n_B}} \\over {{n_A}}} = {{{P_B}{V_B}} \\over {{P_A}{V_A}}} - {{{P_B}r_B^3} \\over {{P_A}r_A^3}} = {{12} \\over {16}} \\times {{64} \\over 8} = 6$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4khnj/6b9db0ec-6556-4974-9a25-bb639e71077f/75cf9ef0-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4khnk.png)",
+      "explanation": "We have,\n\n$${P_A} = {P_0} + {{4S} \\over {{r_A}}} = 8 + \\left[ {{{4(0.04)} \\over {2 \\times {{10}^{ - 2}}}}} \\right] = 16$$ N/m$$^2$$\n\n$${P_B} = {P_0} + {{4S} \\over {{r_B}}} = 9 + \\left[ {{{4(0.04)} \\over {4 \\times {{10}^{ - 2}}}}} \\right] = 12$$ N/m$$^2$$\n\nNow, $$PV = nRT$$\n\nTherefore, $${{{n_B}} \\over {{n_A}}} = {{{P_B}{V_B}} \\over {{P_A}{V_A}}} - {{{P_B}r_B^3} \\over {{P_A}r_A^3}} = {{12} \\over {16}} \\times {{64} \\over 8} = 6$$\n\n![fig](/question-assets/jee-advanced-pyq/img_e888d375e1412bb2f869b282.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39440,7 +39440,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "We have\n\n$${P_0}{V_0} = {P_1}{V_1}$$ ..... (1)\n\nand the pressure at equilibrium is\n\n$$P = {P_0} - \\rho gh$$\n\n$$ = (1.0 \\times {10^5}) - [({10^3})(10)(200 \\times {10^{ - 3}})]$$\n\n$$ = (98 \\times {10^3})$$ N/m$$^2$$\n\nSubstituting in Eq. (1), we get\n\n$${10^5}[A(500 - H)] = 98 \\times {10^3}[A(500 - 200)]$$\n\nwhere A is the cross-section of water column.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4mmjb/f0f072f7-a048-452d-bbbb-8c27c3aae35a/b1337a70-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4mmjc.png)\n\nNow, if H = 206 mm, we conclude that the level of water falls down by 6 mm. Hence, the correct answer is 6.",
+      "explanation": "We have\n\n$${P_0}{V_0} = {P_1}{V_1}$$ ..... (1)\n\nand the pressure at equilibrium is\n\n$$P = {P_0} - \\rho gh$$\n\n$$ = (1.0 \\times {10^5}) - [({10^3})(10)(200 \\times {10^{ - 3}})]$$\n\n$$ = (98 \\times {10^3})$$ N/m$$^2$$\n\nSubstituting in Eq. (1), we get\n\n$${10^5}[A(500 - H)] = 98 \\times {10^3}[A(500 - 200)]$$\n\nwhere A is the cross-section of water column.\n\n![fig](/question-assets/jee-advanced-pyq/img_b8278a68a5d620945c4a7454.png)\n\nNow, if H = 206 mm, we conclude that the level of water falls down by 6 mm. Hence, the correct answer is 6.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39460,7 +39460,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "A sphere is rolling without slipping on a fixed horizontal plane surface. In the figure below, A is the point of contact, B is the centre of the sphere and C is its topmost point. Then,\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4abjr/b023fabc-8e99-45d4-b98c-6e8c0e5e798d/5b00f070-cde0-11ed-9ce1-7bd2ccf24231/file-1lft4abjs.png)",
+      "questionText": "A sphere is rolling without slipping on a fixed horizontal plane surface. In the figure below, A is the point of contact, B is the centre of the sphere and C is its topmost point. Then,\n\n![fig](/question-assets/jee-advanced-pyq/img_3c85e2404e1776019dd0f36e.png)",
       "questionType": "multi_correct",
       "options": [
         "$${\\overrightarrow V _C} - {\\overrightarrow V _A} = 2({\\overrightarrow V _B} - {\\overrightarrow V _C})$$",
@@ -39491,7 +39491,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "The mass M shown in the figure below oscillates in simple harmonic motion with amplitude A. The amplitude of the point P is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft44esm/5fe27176-463e-420e-84c3-4cce06756b16/b6a80860-cddf-11ed-9ce1-7bd2ccf24231/file-1lft44esn.png)",
+      "questionText": "The mass M shown in the figure below oscillates in simple harmonic motion with amplitude A. The amplitude of the point P is\n\n![fig](/question-assets/jee-advanced-pyq/img_dc1744d5822ce7dab9f02539.png)",
       "questionType": "single_correct",
       "options": [
         "$${{{k_1}A} \\over {{k_2}}}$$",
@@ -39518,7 +39518,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "A uniform rod of length L and mass M is pivoted at the centre. Its two ends are attached to two springs of equal spring constants $$k$$. The springs are fixed to rigid supports as shown in the figure, and the rod is free to oscillate in the horizontal plane. The rod is gently pushed through a small angle $$\\theta$$ in one direction and released. The frequency of oscillation is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft45bao/020a406c-7541-4fc0-bc64-0815e1c2fc7a/cfc35700-cddf-11ed-9ce1-7bd2ccf24231/file-1lft45bap.png)",
+      "questionText": "A uniform rod of length L and mass M is pivoted at the centre. Its two ends are attached to two springs of equal spring constants $$k$$. The springs are fixed to rigid supports as shown in the figure, and the rod is free to oscillate in the horizontal plane. The rod is gently pushed through a small angle $$\\theta$$ in one direction and released. The frequency of oscillation is\n\n![fig](/question-assets/jee-advanced-pyq/img_97ba7512b2f1a72263f04331.png)",
       "questionType": "single_correct",
       "options": [
         "$${1 \\over {2\\pi }}\\sqrt {{{2k} \\over M}} $$",
@@ -39527,7 +39527,7 @@
         "$${1 \\over {2\\pi }}\\sqrt {{{24k} \\over M}} $$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The restoring torque is\n\n$$J = - 2 \\times kx\\left( {{L \\over 2}} \\right)\\cos \\theta = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4635c/e9d20297-14dc-4c95-a721-f29d4d117243/e5472700-cddf-11ed-9ce1-7bd2ccf24231/file-1lft4635d.png)\n\nNow, $$x = {L \\over 2}\\sin \\theta $$\n\nTherefore, $$J = - k\\left( {{{{L^2}} \\over 2}} \\right)\\sin \\theta \\cos \\theta = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\n$$ \\Rightarrow \\left( {{{ - k{L^2}} \\over 4}} \\right)\\sin 2\\theta = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\nFor small $$\\theta$$, $$\\sin 2\\theta = 2\\theta $$. Therefore,\n\n$${{ - k{L^2}\\theta } \\over 2} = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\nwhere $$I = {{M{L^2}} \\over {12}}$$. Therefore,\n\n$${{{d^2}\\theta } \\over {d{t^2}}} = \\left( {{{ - 6k} \\over M}} \\right)\\theta = - {\\omega ^2}\\theta $$ (SHM)\n\n$$ \\Rightarrow \\omega = \\sqrt {{{6k} \\over M}} $$\n\nHence, the frequency of oscillation is\n\n$${\\omega \\over {2\\pi }} = {1 \\over {2\\pi }}\\sqrt {{{6k} \\over M}} $$",
+      "explanation": "The restoring torque is\n\n$$J = - 2 \\times kx\\left( {{L \\over 2}} \\right)\\cos \\theta = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\n![fig](/question-assets/jee-advanced-pyq/img_f4fe362f3d31e075c547280f.png)\n\nNow, $$x = {L \\over 2}\\sin \\theta $$\n\nTherefore, $$J = - k\\left( {{{{L^2}} \\over 2}} \\right)\\sin \\theta \\cos \\theta = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\n$$ \\Rightarrow \\left( {{{ - k{L^2}} \\over 4}} \\right)\\sin 2\\theta = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\nFor small $$\\theta$$, $$\\sin 2\\theta = 2\\theta $$. Therefore,\n\n$${{ - k{L^2}\\theta } \\over 2} = I\\left( {{{{d^2}\\theta } \\over {d{t^2}}}} \\right)$$\n\nwhere $$I = {{M{L^2}} \\over {12}}$$. Therefore,\n\n$${{{d^2}\\theta } \\over {d{t^2}}} = \\left( {{{ - 6k} \\over M}} \\right)\\theta = - {\\omega ^2}\\theta $$ (SHM)\n\n$$ \\Rightarrow \\omega = \\sqrt {{{6k} \\over M}} $$\n\nHence, the frequency of oscillation is\n\n$${\\omega \\over {2\\pi }} = {1 \\over {2\\pi }}\\sqrt {{{6k} \\over M}} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39554,7 +39554,7 @@
         "the length of the air-column at the first resonance was somewhat shorter than 1/4th of the wavelength of the sound in air."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The sharpness of resonance decreases with increasing column length.\n\nThe first resonance happens when length of air column $$\\approx$$ $$\\lambda/2$$. The prongs of the tuning fork are always kept in a vertical plane and amplitude of vibration is typically in the mm range.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4bha4/1c05367a-b934-42b2-9763-bf2c011e070e/7b3da7c0-cde0-11ed-9ce1-7bd2ccf24231/file-1lft4bha5.png)\n\nFrom the figure, we have\n\n$${\\lambda \\over 4} = {l_1} + e$$\n\nwhere e is the end-correction. Therefore,\n\n$${l_1} + \\left( {{\\lambda \\over 4} - e} \\right) < {\\lambda \\over 4}$$",
+      "explanation": "The sharpness of resonance decreases with increasing column length.\n\nThe first resonance happens when length of air column $$\\approx$$ $$\\lambda/2$$. The prongs of the tuning fork are always kept in a vertical plane and amplitude of vibration is typically in the mm range.\n\n![fig](/question-assets/jee-advanced-pyq/img_ab6fa888abe83b69654a42e9.png)\n\nFrom the figure, we have\n\n$${\\lambda \\over 4} = {l_1} + e$$\n\nwhere e is the end-correction. Therefore,\n\n$${l_1} + \\left( {{\\lambda \\over 4} - e} \\right) < {\\lambda \\over 4}$$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -39576,7 +39576,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "Column I shows four situations of standard Young's double slit arrangement with the screen placed far away from the slits S$$_1$$ and S$$_2$$. In each of these cases, S$$_1$$P$$_0$$ = S$$_2$$P$$_0$$, S$$_1$$P$$_1$$ $$-$$ S$$_2$$P$$_1$$ = $$\\lambda/4$$ and S$$_1$$P$$_2$$ $$-$$ S$$_2$$P$$_2$$ = $$\\lambda/3$$, where $$\\lambda$$ is the wavelength of the light used. In the cases B, C and D, a transparent sheet of refractive index $$\\mu$$ and thickness t is pasted on slit S$$_2$$. The thickness of the sheets are different in different cases. The phase difference between the light waves reaching a point P on the screen from the two slits is denoted by $$\\delta$$(P) and the intensity by I(P). Match each situation given in Column I with the statement(s) in Column II valid for that situation:\n\n | Column I | | Column II\n(A) | ![fig](https://app-content.cdn.examgoal.net/image/1lft4fcpm/4485f7bf-0456-4b7e-8230-e663f83ac3a9/e6f297a0-cde0-11ed-9ce1-7bd2ccf24231/file-1lft4fcpn.png) | (P) | $$\\delta ({P_0}) = 0$$\n(B) | $$(\\mu-1)t=\\lambda/4$$ ![fig](https://app-content.cdn.examgoal.net/image/1lft4g006/2d777c8c-2e7f-4f9c-8182-9a93ffec28ab/f8f0ea60-cde0-11ed-9ce1-7bd2ccf24231/file-1lft4g007.png) | (Q) | $$\\delta ({P_1}) = 0$$\n(C) | $$(\\mu-1)t=\\lambda/2$$ ![fig](https://app-content.cdn.examgoal.net/image/1lft4gn8p/e038506e-d3c6-46f4-bc51-63ee9ae1090b/0ae41990-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4gn8q.png) | (R) | $$I({P_1}) = 0$$\n(D) | $$(\\mu-1)t=3\\lambda/4$$ ![fig](https://app-content.cdn.examgoal.net/image/1lft4hmtp/348fd2fb-6a54-4870-8dd4-5975e75f06a8/266ac2e0-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4hmvi.png) | (S) | $$I({P_0}) > I({P_1})$$\n | | (T) | $$I({P_2}) > I({P_1})$$",
+      "questionText": "Column I shows four situations of standard Young's double slit arrangement with the screen placed far away from the slits S$$_1$$ and S$$_2$$. In each of these cases, S$$_1$$P$$_0$$ = S$$_2$$P$$_0$$, S$$_1$$P$$_1$$ $$-$$ S$$_2$$P$$_1$$ = $$\\lambda/4$$ and S$$_1$$P$$_2$$ $$-$$ S$$_2$$P$$_2$$ = $$\\lambda/3$$, where $$\\lambda$$ is the wavelength of the light used. In the cases B, C and D, a transparent sheet of refractive index $$\\mu$$ and thickness t is pasted on slit S$$_2$$. The thickness of the sheets are different in different cases. The phase difference between the light waves reaching a point P on the screen from the two slits is denoted by $$\\delta$$(P) and the intensity by I(P). Match each situation given in Column I with the statement(s) in Column II valid for that situation:\n\n | Column I | | Column II\n(A) | ![fig](/question-assets/jee-advanced-pyq/img_d5b3508cc1088ad38b805a62.png) | (P) | $$\\delta ({P_0}) = 0$$\n(B) | $$(\\mu-1)t=\\lambda/4$$ ![fig](/question-assets/jee-advanced-pyq/img_3b8c021612bf352f966566bd.png) | (Q) | $$\\delta ({P_1}) = 0$$\n(C) | $$(\\mu-1)t=\\lambda/2$$ ![fig](/question-assets/jee-advanced-pyq/img_7b82df629f1f818ed2e396e5.png) | (R) | $$I({P_1}) = 0$$\n(D) | $$(\\mu-1)t=3\\lambda/4$$ ![fig](/question-assets/jee-advanced-pyq/img_155c159075f9934695fc7198.png) | (S) | $$I({P_0}) > I({P_1})$$\n | | (T) | $$I({P_2}) > I({P_1})$$",
       "questionType": "single_correct",
       "options": [
         "(A)$$\\to$$(P), (S); (B)$$\\to$$(Q); (C)$$\\to$$(T); (D)$$\\to$$(R), (S), (T)",
@@ -39607,7 +39607,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The distance between the successive nodes is $$\\lambda/2$$. Therefore,\n\n$${\\lambda \\over 2} = {V \\over {2v}} = {1 \\over {2 \\times 100}}\\sqrt {{{Tl} \\over m}} = {1 \\over {200}}\\sqrt {{{0.5 \\times 0.2} \\over {{{10}^{ - 3}}}}} = {1 \\over {20}}$$ m = 5 cm\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4o9p3/3dc3bf2e-e948-4b15-a546-281c33e6bb09/dee6b270-cde1-11ed-9ce1-7bd2ccf24231/file-1lft4o9p4.png)",
+      "explanation": "The distance between the successive nodes is $$\\lambda/2$$. Therefore,\n\n$${\\lambda \\over 2} = {V \\over {2v}} = {1 \\over {2 \\times 100}}\\sqrt {{{Tl} \\over m}} = {1 \\over {200}}\\sqrt {{{0.5 \\times 0.2} \\over {{{10}^{ - 3}}}}} = {1 \\over {20}}$$ m = 5 cm\n\n![fig](/question-assets/jee-advanced-pyq/img_b1e603eced5025d04177088b.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -39636,7 +39636,7 @@
         "The linear speed of the charge $$-$$q is constant."
       ],
       "correctOptionIndex": 0,
-      "explanation": "We have,\n\n$$\\overrightarrow J = \\overrightarrow r \\times \\overrightarrow F $$\n\n$$|\\overrightarrow J | = rF\\sin 180^\\circ = 0$$\n\nTherefore, the angular momentum is conserved, that is,\n\n$$mvr\\sin \\theta = $$ Constant\n\nwhere $$\\theta$$ is the angle between the velocity $$\\overrightarrow v $$ and position vector $$\\overrightarrow r $$ of $$-$$q with respect to Q.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft48h0y/ccde25a2-f5b1-464e-b491-fc713765b052/279de120-cde0-11ed-9ce1-7bd2ccf24231/file-1lft48h0z.png)",
+      "explanation": "We have,\n\n$$\\overrightarrow J = \\overrightarrow r \\times \\overrightarrow F $$\n\n$$|\\overrightarrow J | = rF\\sin 180^\\circ = 0$$\n\nTherefore, the angular momentum is conserved, that is,\n\n$$mvr\\sin \\theta = $$ Constant\n\nwhere $$\\theta$$ is the angle between the velocity $$\\overrightarrow v $$ and position vector $$\\overrightarrow r $$ of $$-$$q with respect to Q.\n\n![fig](/question-assets/jee-advanced-pyq/img_d17ed22f1f682c8517bb5a5c.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -39682,7 +39682,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Let $$V_1$$ and $$V_2$$ be the velocities of blocks A and B immediately after the elastic collision:\n\n$${v_1} = \\left( {{{{m_1} - {m_2}} \\over {{m_1} + {m_2}}}} \\right)m = \\left( {{{m - 2m} \\over {m + 2m}}} \\right) \\times 9 = - 3$$ m/s\n\n$${v_2} = \\left( {{{2{m_1}} \\over {{m_1} + {m_2}}}} \\right)m = \\left( {{{2m} \\over {m + 2m}}} \\right) \\times 9 = 6$$ m/s\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4t36n/99da9ca8-d228-4945-befc-e9d2338b8b3a/64ea8ef0-cde2-11ed-9ce1-7bd2ccf24231/file-1lft4t36o.png)\n\nAfter the perfectly inelastic collision between blocks B and C, let $$v$$ be the common velocity. Applying centre of mass concept, we get\n\n$$2m{v_2} = (2m + m)v$$\n\n$$ \\Rightarrow v = {2 \\over 3} \\times 6 = 4$$ m/s",
+      "explanation": "Let $$V_1$$ and $$V_2$$ be the velocities of blocks A and B immediately after the elastic collision:\n\n$${v_1} = \\left( {{{{m_1} - {m_2}} \\over {{m_1} + {m_2}}}} \\right)m = \\left( {{{m - 2m} \\over {m + 2m}}} \\right) \\times 9 = - 3$$ m/s\n\n$${v_2} = \\left( {{{2{m_1}} \\over {{m_1} + {m_2}}}} \\right)m = \\left( {{{2m} \\over {m + 2m}}} \\right) \\times 9 = 6$$ m/s\n\n![fig](/question-assets/jee-advanced-pyq/img_c91bc39fa244fa3e119c5b10.png)\n\nAfter the perfectly inelastic collision between blocks B and C, let $$v$$ be the common velocity. Applying centre of mass concept, we get\n\n$$2m{v_2} = (2m + m)v$$\n\n$$ \\Rightarrow v = {2 \\over 3} \\times 6 = 4$$ m/s",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39702,7 +39702,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "Match each of the compounds given in Column I with the reaction(s), that they can undergo, given in Column II.\n\n | Column I | | Column II\n(A) | ![fig](https://app-content.cdn.examgoal.net/image/1lft55bdb/bb67a127-1c38-414f-ae14-288aaa4494c8/b8f2e5f0-cde3-11ed-9ce1-7bd2ccf24231/file-1lft55bdc.png) | (P) | Nucleophilic substitution\n(B) | ![fig](https://app-content.cdn.examgoal.net/image/1lft54sur/c7fa219c-0477-4305-8758-1e3cce3be569/aaa56630-cde3-11ed-9ce1-7bd2ccf24231/file-1lft54sus.png) | (Q) | Elimination\n(C) | ![fig](https://app-content.cdn.examgoal.net/image/1lft54f1d/2d1df3d9-27ab-4d16-94a4-9a10e4447af9/9ff92910-cde3-11ed-9ce1-7bd2ccf24231/file-1lft54f1e.png) | (R) | Nucleophilic addition\n(D) | ![fig](https://app-content.cdn.examgoal.net/image/1lft53zgl/580063d7-3ecb-4757-8a75-80d9b9936c13/93f0b750-cde3-11ed-9ce1-7bd2ccf24231/file-1lft53zgm.png) | (S) | Esterification with acetic anhydride\n | | (T) | Dehydrogenation",
+      "questionText": "Match each of the compounds given in Column I with the reaction(s), that they can undergo, given in Column II.\n\n | Column I | | Column II\n(A) | ![fig](https://app-content.cdn.examgoal.net/image/1lft55bdb/bb67a127-1c38-414f-ae14-288aaa4494c8/b8f2e5f0-cde3-11ed-9ce1-7bd2ccf24231/file-1lft55bdc.png) | (P) | Nucleophilic substitution\n(B) | ![fig](/question-assets/jee-advanced-pyq/img_f8f146a846f280741a673e7d.png) | (Q) | Elimination\n(C) | ![fig](/question-assets/jee-advanced-pyq/img_964f3268ae03a28ef67b8c5f.png) | (R) | Nucleophilic addition\n(D) | ![fig](/question-assets/jee-advanced-pyq/img_2ba2d392d892ce2550e1642c.png) | (S) | Esterification with acetic anhydride\n | | (T) | Dehydrogenation",
       "questionType": "single_correct",
       "options": [
         "(A)$$\\to$$ (Q), (T); (B)$$\\to$$(P), (Q), (T); (C)$$\\to$$(P), (S); (D)$$\\to$$(P)",
@@ -39729,7 +39729,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "In the following carbocation, H/CH$$_3$$ that is most likely to migrate to the positively charged carbon is :\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4v78r/918404f6-841f-44a6-ad11-f3ae0ebeb8af/9fab73b0-cde2-11ed-9ce1-7bd2ccf24231/file-1lft4v78s.png)",
+      "questionText": "In the following carbocation, H/CH$$_3$$ that is most likely to migrate to the positively charged carbon is :\n\n![fig](/question-assets/jee-advanced-pyq/img_624110a97a1a0c6abb515457.png)",
       "questionType": "single_correct",
       "options": [
         "CH$$_3$$ at C-4",
@@ -39738,7 +39738,7 @@
         "H at C-2"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The hydride shift from C-2 will lead to a resonance stabilized secondary carbocation (conjugated with oxygen).\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4vr5c/2aaf201b-9105-4dae-b378-db521c1ab347/af0bc300-cde2-11ed-9ce1-7bd2ccf24231/file-1lft4vr5d.png)",
+      "explanation": "The hydride shift from C-2 will lead to a resonance stabilized secondary carbocation (conjugated with oxygen).\n\n![fig](/question-assets/jee-advanced-pyq/img_41c7d064c03fab3d12679cb8.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -39756,7 +39756,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "The correct stability order of the following resonance structures is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4wpxu/5a1be786-6809-4535-91e7-c6635606981e/c9ebf320-cde2-11ed-9ce1-7bd2ccf24231/file-1lft4wpxv.png)",
+      "questionText": "The correct stability order of the following resonance structures is\n\n![fig](/question-assets/jee-advanced-pyq/img_06b6be9013978c4f5d41a017.png)",
       "questionType": "single_correct",
       "options": [
         "(I) > (II) > (IV) > (III)",
@@ -39807,7 +39807,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "The correct statement(s) about the following sugar X and Y is(are)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4zi0g/efa2dafe-f63a-448c-8588-be31c77edf4b/1739af00-cde3-11ed-9ce1-7bd2ccf24231/file-1lft4zi0h.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4zzgu/cd7058bd-a417-46e5-8b8b-2069fdf77b02/24b586e0-cde3-11ed-9ce1-7bd2ccf24231/file-1lft4zzgv.png)",
+      "questionText": "The correct statement(s) about the following sugar X and Y is(are)\n\n![fig](/question-assets/jee-advanced-pyq/img_87fbe6c64c28914226357d15.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_3d3454d66f7e23400b4fcc0f.png)",
       "questionType": "multi_correct",
       "options": [
         "X is a reducing sugar and Y is a non-reducing sugar.",
@@ -40112,7 +40112,7 @@
         "N$$_2$$O$$_5$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The bond formation in the given oxides of nitrogen is as follows.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft4y8hr/2dd36b4b-b210-47cd-9d5a-43393d687dbc/f41010f0-cde2-11ed-9ce1-7bd2ccf24231/file-1lft4y8hs.png)\n\nThus N-N bond exists in N$$_2$$O, N$$_2$$O$$_3$$ and N$$_2$$O$$_4$$.",
+      "explanation": "The bond formation in the given oxides of nitrogen is as follows.\n\n![fig](/question-assets/jee-advanced-pyq/img_590bd3e8f87412ab760c517c.png)\n\nThus N-N bond exists in N$$_2$$O, N$$_2$$O$$_3$$ and N$$_2$$O$$_4$$.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -41499,13 +41499,13 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "In the reaction\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexlu1os/49259a5d-75f1-4de0-8090-025087605d30/e5fbe4c0-bc8b-11ed-98d6-2f70d8df8cde/file-1lexlu1ot.png)\n\nThe intermediate(s) is(are)",
+      "questionText": "In the reaction\n\n![fig](/question-assets/jee-advanced-pyq/img_d6bc34565cd3b26e691742eb.png)\n\nThe intermediate(s) is(are)",
       "questionType": "multi_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lexlv6d5/68a35729-6310-4fb2-b2a0-903ce4698f5c/0567de90-bc8c-11ed-98d6-2f70d8df8cde/file-1lexlv6d6.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lexlvow7/6c1d406a-b483-4478-a558-a7a599a25029/13b81d70-bc8c-11ed-98d6-2f70d8df8cde/file-1lexlvow8.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lexlw8go/ba1505d7-0079-4e5b-af0a-6b6b6577af0e/22d60c90-bc8c-11ed-98d6-2f70d8df8cde/file-1lexlw8gp.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lexlwxph/2c77d643-290d-4436-86dd-8fe6ad651d01/36564460-bc8c-11ed-98d6-2f70d8df8cde/file-1lexlwxpi.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_e9be72e52097b0aa562d1c46.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_f4e6bb256bdeb403650cc6fe.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_20a0afc45a1ee93f063afaf1.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_e21f7c5091a77b3341223436.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "In presence of base, phenol forms phenoxide ion which is $$ortho$$-$$para$$ directing because in the resonating structures, the electron density increases at ortho and para positions. The phenoxide ion further undergoes electrophilic substitution with Br$$_2$$ at $$ortho$$ and $$para$$ positions.",
@@ -41530,11 +41530,11 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "In the scheme given below, the total number of intra molecular aldol condensation products formed from Y is ____________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexmjkil/00e8ae90-1604-4c08-be20-8c036745ec6b/abc1b4d0-bc8e-11ed-98d6-2f70d8df8cde/file-1lexmjkim.png)",
+      "questionText": "In the scheme given below, the total number of intra molecular aldol condensation products formed from Y is ____________.\n\n![fig](/question-assets/jee-advanced-pyq/img_5ac2730259afc45a36cc67e9.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "There is only one product formed in intramolecular aldol condensation, which is explained as follows:\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexmnhl1/d9647e4b-ab1a-457b-ac9f-1f5e2eed5801/18ba9660-bc8f-11ed-98d6-2f70d8df8cde/file-1lexmnhl2.png)",
+      "explanation": "There is only one product formed in intramolecular aldol condensation, which is explained as follows:\n\n![fig](/question-assets/jee-advanced-pyq/img_aa351634c56664055282d7f8.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -41554,11 +41554,11 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "Amongst the following, the total number of compounds soluble in aqueous NaOH is _________.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexmr9fw/cc66373c-8c58-48de-bb29-95506a621aea/81acbcc0-bc8f-11ed-98d6-2f70d8df8cde/file-1lexmr9fx.png)",
+      "questionText": "Amongst the following, the total number of compounds soluble in aqueous NaOH is _________.\n\n![fig](/question-assets/jee-advanced-pyq/img_9f845f1884a5d304e8d3f33b.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Aromatic alcohols and carboxylic acids forms salt with NaOH,\nwill dissolve in aqueous NaOH :\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexn2tn5/88dbe8aa-6c4d-47d4-bfc2-d3a6a4b1a3b6/c32e3010-bc90-11ed-98d6-2f70d8df8cde/file-1lexn2tn6.png)\n\nBenzylic alcohol is less acidic than water and hence does dissolve in aqueous NaOH.",
+      "explanation": "Aromatic alcohols and carboxylic acids forms salt with NaOH,\nwill dissolve in aqueous NaOH :\n\n![fig](/question-assets/jee-advanced-pyq/img_1b950c885acbd6b18add8cbf.png)\n\nBenzylic alcohol is less acidic than water and hence does dissolve in aqueous NaOH.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41602,7 +41602,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "In the Newman projection for 2,2-dimethylbutane, X and Y can, respectively, be\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexlj1ej/9d5d531d-535f-4348-8536-77fcc8bec302/b3dd0ab0-bc8a-11ed-bf1d-69a573aa68aa/file-1lexlj1ek.png)",
+      "questionText": "In the Newman projection for 2,2-dimethylbutane, X and Y can, respectively, be\n\n![fig](/question-assets/jee-advanced-pyq/img_4ff98f3879499783e4e89cff.png)",
       "questionType": "multi_correct",
       "options": [
         "H and H",
@@ -41611,7 +41611,7 @@
         "CH$$_3$$ and CH$$_3$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In the structure of 2,2-dimethylbutane:\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexllvxz/caa4d0e3-c62b-454a-a6ea-9e09be712014/0312e780-bc8b-11ed-bf1d-69a573aa68aa/file-1lexllvy0.png)\n\nOn C$$_2$$$$-$$C$$_3$$ bond axis X = CH$$_3$$, Y = CH$$_3$$.\n\nOn C$$_1$$$$-$$C$$_2$$ bond axis X = H, Y = C$$_2$$H$$_5$$.",
+      "explanation": "In the structure of 2,2-dimethylbutane:\n\n![fig](/question-assets/jee-advanced-pyq/img_7582474d03c3b994ce2434e2.png)\n\nOn C$$_2$$$$-$$C$$_3$$ bond axis X = CH$$_3$$, Y = CH$$_3$$.\n\nOn C$$_1$$$$-$$C$$_2$$ bond axis X = H, Y = C$$_2$$H$$_5$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41633,11 +41633,11 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 1 Offline",
-      "questionText": "The total number of basic groups in the following form of lysine is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexm8qfc/fc81bc2e-5539-4e66-b0df-986a1ce23a77/7e6bd480-bc8d-11ed-98d6-2f70d8df8cde/file-1lexm8qfd.png)",
+      "questionText": "The total number of basic groups in the following form of lysine is\n\n![fig](/question-assets/jee-advanced-pyq/img_ebc6fb2f389bf8f3b121961f.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "There are two basic groups in lysine\n\n![fig](https://app-content.cdn.examgoal.net/image/1lexmepxd/95f08f62-edf2-4fcf-aab6-cf1b67489016/24e41a20-bc8e-11ed-98d6-2f70d8df8cde/file-1lexmepxe.png)",
+      "explanation": "There are two basic groups in lysine\n\n![fig](/question-assets/jee-advanced-pyq/img_29c1f1787285d9edf0db600e.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -73266,7 +73266,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "One end of a spring of negligible unstretched length and spring constant k is fixed at the origin (0, 0).\nA point particle of mass m carrying a positive charge q is attached at its other end. The entire system\nis kept on a smooth horizontal surface. When a point dipole $$\\overrightarrow p $$ pointing towards the charge q is fixed\nat the origin, the spring gets stretched to a length l and attains a new equilibrium position (see figure\nbelow). If the point mass is now displaced slightly by $$\\Delta $$l << l from its equilibrium position and\nreleased, it is found to oscillate at frequency $${1 \\over \\delta }\\sqrt {{k \\over m}} $$. The value of $$\\delta $$ is ______.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lf1v64u2/f3f42659-a49c-463b-91c9-5dc1f03f79a4/8ae265a0-bee3-11ed-aaf9-87a65f62f4f8/file-1lf1v64u3.png)",
+      "questionText": "One end of a spring of negligible unstretched length and spring constant k is fixed at the origin (0, 0).\nA point particle of mass m carrying a positive charge q is attached at its other end. The entire system\nis kept on a smooth horizontal surface. When a point dipole $$\\overrightarrow p $$ pointing towards the charge q is fixed\nat the origin, the spring gets stretched to a length l and attains a new equilibrium position (see figure\nbelow). If the point mass is now displaced slightly by $$\\Delta $$l << l from its equilibrium position and\nreleased, it is found to oscillate at frequency $${1 \\over \\delta }\\sqrt {{k \\over m}} $$. The value of $$\\delta $$ is ______.\n\n![fig](/question-assets/jee-advanced-pyq/img_406cab1852a02dfceee4b460.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -75455,7 +75455,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 2 Offline",
-      "questionText": "The 1st, 2nd and 3rd ionisation enthalpies, I$_{1}$, I$_{2}$ and I$_{3}$, of four atoms with atomic numbers n, n + 1, n + 2, and n + 3, where n < 10, are tabulated below. What is the value of n?\n\n![fig](https://app-content.cdn.examgoal.net/image/1lf44lr1c/8eeb9789-06ff-4cce-a14a-f8cd59a36589/00a22200-c022-11ed-b552-e7a88d45dbe9/file-1lf44lr1d.png)",
+      "questionText": "The 1st, 2nd and 3rd ionisation enthalpies, I$_{1}$, I$_{2}$ and I$_{3}$, of four atoms with atomic numbers n, n + 1, n + 2, and n + 3, where n < 10, are tabulated below. What is the value of n?\n\n![fig](/question-assets/jee-advanced-pyq/img_b7dddb11f8bcfe0e3d11c3df.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -80307,7 +80307,7 @@
         "(I) $\\rightarrow$ (Q); (II) $\\rightarrow$ (S); (III) $\\rightarrow$ (Q); (IV) $\\rightarrow$ (P)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lfqoru6v/aa295a2a-9b5d-46bc-9528-f59f57038041/1ecb5a70-cc8a-11ed-bc7f-53cb7b9bd082/file-1lfqoru6w.png)\n\nGiven:\n$$\n\\frac{x^2}{4}+\\frac{y^2}{3}=1\n$$\n\nLet $\\quad \\alpha=2 \\cos \\phi$\n\nTangent at $\\mathrm{E}(2 \\cos \\phi, \\sqrt{3} \\sin \\phi)$\n\nto the ellipse is $\\frac{x \\cos \\phi}{2}+\\frac{y \\sin \\phi}{\\sqrt{3}}=1$\n\nThis intersect $x$-axis at $\\mathrm{G}(2 \\sec \\phi, 0)$\n\n$$\n\\begin{aligned}\n& \\text { Area of triangle } \\mathrm{FGH}=\\frac{1}{2}(2 \\sec \\phi-2 \\cos \\phi) 2 \\sin \\phi \\\\\\\\\n& \\Delta=2 \\sin ^2 \\phi \\cdot \\tan \\phi \\\\\\\\\n& \\Delta=(1-\\cos 2 \\phi) \\cdot \\tan \\phi\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\n\\text {I. If }\\phi & =\\frac{\\pi}{4}, \\Delta=1 \\rightarrow Q \\\\\\\\\n\\text {II. If }\\phi & =\\frac{\\pi}{3}, \\Delta=2\\left(\\frac{\\sqrt{3}}{2}\\right)^2 \\cdot \\sqrt{3} \\\\\\\\\n& =\\frac{3 \\sqrt{3}}{2} \\rightarrow \\mathrm{T}\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\n\\text {III. If }\\phi & =\\frac{\\pi}{6}, \\Delta=2\\left(\\frac{1}{2}\\right)^2 \\cdot \\frac{1}{\\sqrt{3}} \\\\\\\\\n& =\\frac{1}{2 \\sqrt{3}} \\rightarrow S\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\n\\text {IV. If }\\phi=\\frac{\\pi}{12}, \\Delta & =\\left(1-\\frac{\\sqrt{3}}{2}\\right) \\cdot(2-\\sqrt{3}) \\\\\\\\\n& =\\frac{(\\sqrt{3}-1)^4}{8} \\rightarrow P\n\\end{aligned}\n$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_fce98077caf7f108280acc96.png)\n\nGiven:\n$$\n\\frac{x^2}{4}+\\frac{y^2}{3}=1\n$$\n\nLet $\\quad \\alpha=2 \\cos \\phi$\n\nTangent at $\\mathrm{E}(2 \\cos \\phi, \\sqrt{3} \\sin \\phi)$\n\nto the ellipse is $\\frac{x \\cos \\phi}{2}+\\frac{y \\sin \\phi}{\\sqrt{3}}=1$\n\nThis intersect $x$-axis at $\\mathrm{G}(2 \\sec \\phi, 0)$\n\n$$\n\\begin{aligned}\n& \\text { Area of triangle } \\mathrm{FGH}=\\frac{1}{2}(2 \\sec \\phi-2 \\cos \\phi) 2 \\sin \\phi \\\\\\\\\n& \\Delta=2 \\sin ^2 \\phi \\cdot \\tan \\phi \\\\\\\\\n& \\Delta=(1-\\cos 2 \\phi) \\cdot \\tan \\phi\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\n\\text {I. If }\\phi & =\\frac{\\pi}{4}, \\Delta=1 \\rightarrow Q \\\\\\\\\n\\text {II. If }\\phi & =\\frac{\\pi}{3}, \\Delta=2\\left(\\frac{\\sqrt{3}}{2}\\right)^2 \\cdot \\sqrt{3} \\\\\\\\\n& =\\frac{3 \\sqrt{3}}{2} \\rightarrow \\mathrm{T}\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\n\\text {III. If }\\phi & =\\frac{\\pi}{6}, \\Delta=2\\left(\\frac{1}{2}\\right)^2 \\cdot \\frac{1}{\\sqrt{3}} \\\\\\\\\n& =\\frac{1}{2 \\sqrt{3}} \\rightarrow S\n\\end{aligned}\n$$\n\n$$\n\\begin{aligned}\n\\text {IV. If }\\phi=\\frac{\\pi}{12}, \\Delta & =\\left(1-\\frac{\\sqrt{3}}{2}\\right) \\cdot(2-\\sqrt{3}) \\\\\\\\\n& =\\frac{(\\sqrt{3}-1)^4}{8} \\rightarrow P\n\\end{aligned}\n$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -80440,7 +80440,7 @@
         "$$S Q_{2}=1$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Let $\\mathrm{P}_1\\left(t^2, 2 t\\right)$ then tangent at $\\mathrm{P}_1$ will be\n\n$$\nt y=x+t^2\n$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfqqvv7e/33359193-8420-45c4-9520-540941685d51/6112b1a0-cc92-11ed-82e4-c191036fe43e/file-1lfqqvv7f.png)\n\nSince, it passes through $(-2,1)$\n\n$$\n\\begin{aligned}\n& \\Rightarrow t^2-t-2 =0 \\\\\\\\\n& \\Rightarrow t = 2,-1\n\\end{aligned}\n$$\n\nSo, we get point $\\mathrm{P}_1(4, 4)$ and $\\mathrm{P}_2(1, -2)$\n\nNow finding the equation of $\\mathrm{SP}_1: 4 x-3 y-4=0$\n\nAnd equation of $\\mathrm{SP}_2: x-1=0$\n\nNow finding the point by foot of point on line formula,\n\n$$\n\\mathrm{Q}_1: \\frac{x_1+2}{4}=\\frac{y_1-1}{-3}=\\frac{-(-8-3-4)}{25}=\\frac{3}{5}\n$$\n\nWe get $x_1=\\frac{2}{5}, y_1=\\frac{-4}{5}$ and $Q_2=(1,1)$\n\nNow using the distance formula we get,\n\n$$\n\\begin{aligned}\n& \\mathrm{SQ}_1 =\\sqrt{\\left(1-\\frac{2}{5}\\right)^2+\\left(\\frac{4}{5}\\right)^2}=1 \\\\\\\\\n& \\mathrm{Q}_1 \\mathrm{Q}_2 =\\sqrt{\\frac{9}{25}+\\frac{81}{25}}=\\frac{3 \\sqrt{10}}{5} \\\\\\\\\n& \\mathrm{PQ}_1 =\\sqrt{\\frac{144}{25}+\\frac{81}{25}}=3 \\\\\\\\\n& \\mathrm{SQ}_2 =1\n\\end{aligned}\n$$\n\nHence, option (B, C, D) are correct.",
+      "explanation": "Let $\\mathrm{P}_1\\left(t^2, 2 t\\right)$ then tangent at $\\mathrm{P}_1$ will be\n\n$$\nt y=x+t^2\n$$\n\n![fig](/question-assets/jee-advanced-pyq/img_a4a40ca3f03f5d32714a28e3.png)\n\nSince, it passes through $(-2,1)$\n\n$$\n\\begin{aligned}\n& \\Rightarrow t^2-t-2 =0 \\\\\\\\\n& \\Rightarrow t = 2,-1\n\\end{aligned}\n$$\n\nSo, we get point $\\mathrm{P}_1(4, 4)$ and $\\mathrm{P}_2(1, -2)$\n\nNow finding the equation of $\\mathrm{SP}_1: 4 x-3 y-4=0$\n\nAnd equation of $\\mathrm{SP}_2: x-1=0$\n\nNow finding the point by foot of point on line formula,\n\n$$\n\\mathrm{Q}_1: \\frac{x_1+2}{4}=\\frac{y_1-1}{-3}=\\frac{-(-8-3-4)}{25}=\\frac{3}{5}\n$$\n\nWe get $x_1=\\frac{2}{5}, y_1=\\frac{-4}{5}$ and $Q_2=(1,1)$\n\nNow using the distance formula we get,\n\n$$\n\\begin{aligned}\n& \\mathrm{SQ}_1 =\\sqrt{\\left(1-\\frac{2}{5}\\right)^2+\\left(\\frac{4}{5}\\right)^2}=1 \\\\\\\\\n& \\mathrm{Q}_1 \\mathrm{Q}_2 =\\sqrt{\\frac{9}{25}+\\frac{81}{25}}=\\frac{3 \\sqrt{10}}{5} \\\\\\\\\n& \\mathrm{PQ}_1 =\\sqrt{\\frac{144}{25}+\\frac{81}{25}}=3 \\\\\\\\\n& \\mathrm{SQ}_2 =1\n\\end{aligned}\n$$\n\nHence, option (B, C, D) are correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -81918,7 +81918,7 @@
         "156816"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lf7f1wc5/b74dc1cb-8196-490e-a64f-6d45978148f9/36e9e250-c1f1-11ed-bda4-d9fc3ff06de6/file-1lf7f1wc6.png)\n\nCase 1 :\n\nAmong four bags from one bag 4 balls are taken. Number of ways of chosing one bag from 4 bags = $${}^4{C_1}$$\n\nFrom this bag number of ways of taking 4 balls are\n\n(a) 3 Red and 1 Blue balls, which can be chosen in $${}^3{C_3} \\times {}^2{C_1}$$ ways.\n\n(b) 2 Red and 2 Blue balls, which can be chosen in $${}^3{C_2} \\times {}^2{C_2}$$ ways.\n\n$$ \\therefore $$ Total number of ways of choosing this 4 balls from this bag = $${}^4{C_1}$$$$\\left( {{}^3{C_3} \\times {}^2{C_1} + {}^3{C_2} \\times {}^2{C_2}} \\right)$$\n\nNow, two balls are taken from remaining three bags.\n\nFrom each bag two balls can be taken in $${{}^3{C_1} \\times {}^2{C_1}}$$ ways.\n\nSo, for three bags two balls can be taken in $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^3}$$ ways.\n\n$$ \\therefore $$ Total number of ways of chosing 10 balls from these four bags\n\n= $${}^4{C_1}$$$$\\left( {{}^3{C_3} \\times {}^2{C_1} + {}^3{C_2} \\times {}^2{C_2}} \\right)$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^3}$$\n\nCase 2 :\n\nAmong four bags from two bags 3 balls are taken. Number of ways of chosing two bags from 4 bags = $${}^4{C_2}$$\n\nFrom each bag, number of ways of taking 3 balls are\n\n(a) 2 Red and 1 Blue balls, which can be chosen in $${}^3{C_2} \\times {}^2{C_1}$$ ways.\n\n(b) 1 Red and 2 Blue balls, which can be chosen in $${}^3{C_1} \\times {}^2{C_2}$$ ways.\n\nSo, for two bags three balls can be taken in $${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$ ways.\n\n$$ \\therefore $$ Total number of ways of choosing this 3 balls from this two bags = $${}^4{C_2}$$$${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$\n\nNow, two balls are taken from remaining two bags.\n\nFrom each bag two balls can be taken in $${{}^3{C_1} \\times {}^2{C_1}}$$ ways.\n\nSo, for two bags two balls can be taken in $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^2}$$ ways.\n\n$$ \\therefore $$ Total number of ways of chosing 10 balls from these four bags\n\n= $${}^4{C_2}$$$${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^2}$$\n\nFrom Case 1 and Case 2, total number of ways of chosing 10 balls from these 4 boxes so that from each box at least one red ball and one blue ball are chosen\n\n= $${}^4{C_1}$$$$\\left( {{}^3{C_3} \\times {}^2{C_1} + {}^3{C_2} \\times {}^2{C_2}} \\right)$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^3}$$\n\n+ $${}^4{C_2}$$$${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^2}$$\n\n$$\n\\begin{aligned}\n& =4(5)(6)^3+6(3 \\times 2+3)^2(6)^2 \\\\\\\\\n& =4320+17496 \\\\\\\\\n& =21816\n\\end{aligned}\n$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_c89b71b4bd6e83d8a430d640.png)\n\nCase 1 :\n\nAmong four bags from one bag 4 balls are taken. Number of ways of chosing one bag from 4 bags = $${}^4{C_1}$$\n\nFrom this bag number of ways of taking 4 balls are\n\n(a) 3 Red and 1 Blue balls, which can be chosen in $${}^3{C_3} \\times {}^2{C_1}$$ ways.\n\n(b) 2 Red and 2 Blue balls, which can be chosen in $${}^3{C_2} \\times {}^2{C_2}$$ ways.\n\n$$ \\therefore $$ Total number of ways of choosing this 4 balls from this bag = $${}^4{C_1}$$$$\\left( {{}^3{C_3} \\times {}^2{C_1} + {}^3{C_2} \\times {}^2{C_2}} \\right)$$\n\nNow, two balls are taken from remaining three bags.\n\nFrom each bag two balls can be taken in $${{}^3{C_1} \\times {}^2{C_1}}$$ ways.\n\nSo, for three bags two balls can be taken in $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^3}$$ ways.\n\n$$ \\therefore $$ Total number of ways of chosing 10 balls from these four bags\n\n= $${}^4{C_1}$$$$\\left( {{}^3{C_3} \\times {}^2{C_1} + {}^3{C_2} \\times {}^2{C_2}} \\right)$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^3}$$\n\nCase 2 :\n\nAmong four bags from two bags 3 balls are taken. Number of ways of chosing two bags from 4 bags = $${}^4{C_2}$$\n\nFrom each bag, number of ways of taking 3 balls are\n\n(a) 2 Red and 1 Blue balls, which can be chosen in $${}^3{C_2} \\times {}^2{C_1}$$ ways.\n\n(b) 1 Red and 2 Blue balls, which can be chosen in $${}^3{C_1} \\times {}^2{C_2}$$ ways.\n\nSo, for two bags three balls can be taken in $${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$ ways.\n\n$$ \\therefore $$ Total number of ways of choosing this 3 balls from this two bags = $${}^4{C_2}$$$${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$\n\nNow, two balls are taken from remaining two bags.\n\nFrom each bag two balls can be taken in $${{}^3{C_1} \\times {}^2{C_1}}$$ ways.\n\nSo, for two bags two balls can be taken in $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^2}$$ ways.\n\n$$ \\therefore $$ Total number of ways of chosing 10 balls from these four bags\n\n= $${}^4{C_2}$$$${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^2}$$\n\nFrom Case 1 and Case 2, total number of ways of chosing 10 balls from these 4 boxes so that from each box at least one red ball and one blue ball are chosen\n\n= $${}^4{C_1}$$$$\\left( {{}^3{C_3} \\times {}^2{C_1} + {}^3{C_2} \\times {}^2{C_2}} \\right)$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^3}$$\n\n+ $${}^4{C_2}$$$${\\left( {{}^3{C_2} \\times {}^2{C_1} + {}^3{C_1} \\times {}^2{C_2}} \\right)^2}$$ $$ \\times $$ $${\\left( {{}^3{C_1} \\times {}^2{C_1}} \\right)^2}$$\n\n$$\n\\begin{aligned}\n& =4(5)(6)^3+6(3 \\times 2+3)^2(6)^2 \\\\\\\\\n& =4320+17496 \\\\\\\\\n& =21816\n\\end{aligned}\n$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -81945,7 +81945,7 @@
         "$\\frac{1}{8}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lf7eal5l/f663bc89-971f-46fb-a721-e6e69f397a52/3f6da180-c1ee-11ed-95f7-c39ec72dbbcf/file-1lf7eal5m.png)\n\nA (one of the chosen ball is white)\n\nB (at least one of the chosen ball is green)\n\n$$\n\\begin{aligned}\nP\\left(\\frac{A}{B}\\right) & =\\frac{P(A \\cap B)}{P(B)} \\\\\\\\\n& =\\frac{\\frac{5}{16} \\times \\frac{6}{32}}{\\frac{5}{16} \\times 1+\\frac{8}{16} \\times \\frac{15}{48}+\\frac{3}{16} \\times \\frac{12}{16}} \\\\\\\\\n& =\\frac{15}{156}=\\frac{5}{52}\n\\end{aligned}\n$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_e5ccec0c9832ab32880bbff2.png)\n\nA (one of the chosen ball is white)\n\nB (at least one of the chosen ball is green)\n\n$$\n\\begin{aligned}\nP\\left(\\frac{A}{B}\\right) & =\\frac{P(A \\cap B)}{P(B)} \\\\\\\\\n& =\\frac{\\frac{5}{16} \\times \\frac{6}{32}}{\\frac{5}{16} \\times 1+\\frac{8}{16} \\times \\frac{15}{48}+\\frac{3}{16} \\times \\frac{12}{16}} \\\\\\\\\n& =\\frac{15}{156}=\\frac{5}{52}\n\\end{aligned}\n$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
