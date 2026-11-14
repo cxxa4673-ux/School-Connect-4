@@ -158325,7 +158325,7 @@
         "$\\mathrm{V}^2=\\mathrm{V}_{\\mathrm{L}}^2+\\left(\\mathrm{V}_{\\mathrm{R}}-\\mathrm{V}_{\\mathrm{C}}\\right)^2$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z8u86o/a82268a2-de27-4df4-9a4b-9ce85f2f29ea/45798610-c030-11ef-a76e-fd201f74aa49/file-jaoe38c1m4z8u86p.png)\n\n$\\therefore \\quad \\mathrm{V}^2=\\mathrm{V}_{\\mathrm{R}}^2+\\left(\\mathrm{V}_{\\mathrm{L}}-\\mathrm{V}_{\\mathrm{C}}\\right)^2$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_d6be97472f9065cbf518c2ad.png)\n\n$\\therefore \\quad \\mathrm{V}^2=\\mathrm{V}_{\\mathrm{R}}^2+\\left(\\mathrm{V}_{\\mathrm{L}}-\\mathrm{V}_{\\mathrm{C}}\\right)^2$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -158456,7 +158456,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "The graph shows the variation of voltage ' V ' across the plates of two capacitors $A$ and $B$ versus increase in charge ' $Q$ ' stored in them. Then\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z3q9l0/2b62cf7d-bf0b-404a-a211-10da72bbfbe5/49abfc40-c01c-11ef-866e-01a4c1159d76/file-jaoe38c1m4z3q9l1.png)",
+      "questionText": "The graph shows the variation of voltage ' V ' across the plates of two capacitors $A$ and $B$ versus increase in charge ' $Q$ ' stored in them. Then\n\n![fig](/question-assets/mht-cet-pyq/img_a729e10eec32b2fed6d282fd.png)",
       "questionType": "single_correct",
       "options": [
         "capacitance A has high capacity.",
@@ -158484,7 +158484,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "Air capacitor has capacitance ' $\\mathrm{C}_1$ '. The space between two plates of capacitor is filled with two dielectrics as shown in figure. The new capacitance of the capacitor is ' $\\mathrm{C}_2$ '. The ratio $\\frac{C_1}{C_2}$ is $(d=$ distance between two plates of capacitor, $\\mathrm{K}_1$ and $\\mathrm{K}_2$ are dielectric constants of two dielectrics respectively)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4zz274y/cb20d3e4-5f5a-4ec6-89bf-e6ec00986224/d07ee820-c096-11ef-8238-f3a9db857c5b/file-jaoe38c1m4zz274z.png)",
+      "questionText": "Air capacitor has capacitance ' $\\mathrm{C}_1$ '. The space between two plates of capacitor is filled with two dielectrics as shown in figure. The new capacitance of the capacitor is ' $\\mathrm{C}_2$ '. The ratio $\\frac{C_1}{C_2}$ is $(d=$ distance between two plates of capacitor, $\\mathrm{K}_1$ and $\\mathrm{K}_2$ are dielectric constants of two dielectrics respectively)\n\n![fig](/question-assets/mht-cet-pyq/img_1e8c62ed5ff0081c79ba66d1.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{K}_1+\\mathrm{K}_2$",
@@ -158549,7 +158549,7 @@
         "$\\mathrm{V}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The particle on the equator of the earth has linear speed V.\n\n$$\\Rightarrow \\mathrm{V}=\\mathrm{R} \\omega\\quad\\text{.... (i)}$$\n\nwhere R is the radius of the earth.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z1tz8m/40f7bc20-7370-4ddd-ac04-f7321d80735e/dea8fb70-c014-11ef-b4c8-5be095ca998a/file-jaoe38c1m4z1tz8n.png)\n\nIf the particle is now at $30^{\\circ}$ latitude, the particle will move in a circle of smaller radius.\n\nLet the radius of this smaller circle be r .\n\n$$\\Rightarrow \\mathrm{r}=\\mathrm{R} \\cos \\theta$$\n\n$\\therefore \\quad$ The linear velocity of the particle at $30^{\\circ}$,\n\n$$\\begin{aligned}\nV^{\\prime} & =r \\omega \\\\\n& =R \\cos \\theta \\omega=R \\cos 30^{\\circ} \\omega=\\frac{\\sqrt{3}}{2} R \\omega \\quad\\text{.... (ii)}\n\\end{aligned}$$\n\nDividing equation (ii) by (i),\n\n$$\\begin{aligned}\n\\frac{V^{\\prime}}{V} & =\\frac{\\frac{\\sqrt{3}}{2} R \\omega}{R \\omega} \\\\\n\\therefore \\quad V^{\\prime} & =V \\frac{\\sqrt{3}}{2}\n\\end{aligned}$$",
+      "explanation": "The particle on the equator of the earth has linear speed V.\n\n$$\\Rightarrow \\mathrm{V}=\\mathrm{R} \\omega\\quad\\text{.... (i)}$$\n\nwhere R is the radius of the earth.\n\n![fig](/question-assets/mht-cet-pyq/img_d4f5ad0fd000d690b893d48c.png)\n\nIf the particle is now at $30^{\\circ}$ latitude, the particle will move in a circle of smaller radius.\n\nLet the radius of this smaller circle be r .\n\n$$\\Rightarrow \\mathrm{r}=\\mathrm{R} \\cos \\theta$$\n\n$\\therefore \\quad$ The linear velocity of the particle at $30^{\\circ}$,\n\n$$\\begin{aligned}\nV^{\\prime} & =r \\omega \\\\\n& =R \\cos \\theta \\omega=R \\cos 30^{\\circ} \\omega=\\frac{\\sqrt{3}}{2} R \\omega \\quad\\text{.... (ii)}\n\\end{aligned}$$\n\nDividing equation (ii) by (i),\n\n$$\\begin{aligned}\n\\frac{V^{\\prime}}{V} & =\\frac{\\frac{\\sqrt{3}}{2} R \\omega}{R \\omega} \\\\\n\\therefore \\quad V^{\\prime} & =V \\frac{\\sqrt{3}}{2}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -158792,7 +158792,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "A hollow cylinder has charge ' $q$ ' $C$ within it. If ' $\\phi$ ' is the electric flux associated with the curved surface B, the flux linked with the plane surface A will be :\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z8yitc/32c29b0c-df5b-4783-8b5b-9cd7b1b9cf92/bcebfc00-c030-11ef-a76e-fd201f74aa49/file-jaoe38c1m4z8yitd.png)",
+      "questionText": "A hollow cylinder has charge ' $q$ ' $C$ within it. If ' $\\phi$ ' is the electric flux associated with the curved surface B, the flux linked with the plane surface A will be :\n\n![fig](/question-assets/mht-cet-pyq/img_d7ed0b360f00372f005c4cae.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{1}{2}\\left(\\frac{\\mathrm{q}}{\\varepsilon_0}-\\phi\\right)$",
@@ -158801,7 +158801,7 @@
         "$\\frac{q}{\\varepsilon_0}-\\phi$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z8zttk/071530ec-a59e-427b-a412-71a9b26fce22/e13ba380-c030-11ef-a76e-fd201f74aa49/file-jaoe38c1m4z8zttl.png)\n\nAs per Gauss' law the net flux through closed surface is,\n\n$$\\phi_A+\\phi_B+\\phi_C=\\frac{q}{\\varepsilon_0}$$\n\nDue to symmetry, the same flux passes through plane surfaces A and C , i.e., $\\phi_{\\mathrm{A}}=\\phi_{\\mathrm{C}}$\n\n$$\\begin{aligned}\n\\therefore \\quad & 2 \\phi_A+\\phi=\\frac{q}{\\varepsilon_0} \\quad \\ldots\\left(\\text { Given: } \\phi_{\\mathrm{B}}=\\phi\\right)\n\\\\\n& \\phi_A=\\frac{1}{2}\\left(\\frac{q}{\\varepsilon_0}-\\phi\\right)\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3639e20dc4541f40cf6a9298.png)\n\nAs per Gauss' law the net flux through closed surface is,\n\n$$\\phi_A+\\phi_B+\\phi_C=\\frac{q}{\\varepsilon_0}$$\n\nDue to symmetry, the same flux passes through plane surfaces A and C , i.e., $\\phi_{\\mathrm{A}}=\\phi_{\\mathrm{C}}$\n\n$$\\begin{aligned}\n\\therefore \\quad & 2 \\phi_A+\\phi=\\frac{q}{\\varepsilon_0} \\quad \\ldots\\left(\\text { Given: } \\phi_{\\mathrm{B}}=\\phi\\right)\n\\\\\n& \\phi_A=\\frac{1}{2}\\left(\\frac{q}{\\varepsilon_0}-\\phi\\right)\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159296,7 +159296,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "A plane mirror is placed at the bottom of a tank containing a liquid of refractive index ' $\\mu$ ', ' $p$ ' is a small object at a height ' $h$ ' above the mirror. An observer ' $O$ ' vertically above ' $p$ ' outside the liquid sees ' $p$ ' and the image in a mirror. The apparent distance between these two will be\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4zv3i1e/c11b2c28-39a9-4919-86e6-d4e14af174fc/50358f20-c087-11ef-99a6-5763f1d59eca/file-jaoe38c1m4zv3i1f.png)",
+      "questionText": "A plane mirror is placed at the bottom of a tank containing a liquid of refractive index ' $\\mu$ ', ' $p$ ' is a small object at a height ' $h$ ' above the mirror. An observer ' $O$ ' vertically above ' $p$ ' outside the liquid sees ' $p$ ' and the image in a mirror. The apparent distance between these two will be\n\n![fig](/question-assets/mht-cet-pyq/img_bc6a3f19b9665bc293dd1d99.png)",
       "questionType": "single_correct",
       "options": [
         "$2 \\mu \\mathrm{~h}$",
@@ -159333,7 +159333,7 @@
         "$\\frac{\\mathrm{mL}^2}{2}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Consider the mass at vertex A as shown in figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z38e2w/e9c15d8c-3222-4a9b-bc2f-324553b38cc9/5894bc80-c01a-11ef-866e-01a4c1159d76/file-jaoe38c1m4z38e2x.png)\n\nHence, M.I. about the line through A is,\n\n$$\\mathrm{I}=2 \\mathrm{mh}^2$$\n\nFrom figure,\n\n$$\\begin{aligned}\n& \\mathrm{h}=\\mathrm{L} \\sin 60^{\\circ}=\\mathrm{L} \\times \\frac{\\sqrt{3}}{2} \\\\\n\\therefore\\quad& \\mathrm{I}=2 \\mathrm{~m} \\times \\frac{3}{4} \\mathrm{~L}^2=\\frac{3}{2} \\mathrm{~mL}^2\n\\end{aligned}$$",
+      "explanation": "Consider the mass at vertex A as shown in figure.\n\n![fig](/question-assets/mht-cet-pyq/img_9e159c01c2468da465a078a7.png)\n\nHence, M.I. about the line through A is,\n\n$$\\mathrm{I}=2 \\mathrm{mh}^2$$\n\nFrom figure,\n\n$$\\begin{aligned}\n& \\mathrm{h}=\\mathrm{L} \\sin 60^{\\circ}=\\mathrm{L} \\times \\frac{\\sqrt{3}}{2} \\\\\n\\therefore\\quad& \\mathrm{I}=2 \\mathrm{~m} \\times \\frac{3}{4} \\mathrm{~L}^2=\\frac{3}{2} \\mathrm{~mL}^2\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159352,7 +159352,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "To get the truth table shown from the following logic circuit, the logic gate G should be\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z6wvw9/1959bbae-671d-4cec-98fe-395b268f9a83/bd286260-c028-11ef-baf0-fb7ed276f9d8/file-jaoe38c1m4z6wvwn.png)",
+      "questionText": "To get the truth table shown from the following logic circuit, the logic gate G should be\n\n![fig](/question-assets/mht-cet-pyq/img_b7e004d4ab29fd304bee6eab.png)",
       "questionType": "single_correct",
       "options": [
         "AND",
@@ -159361,7 +159361,7 @@
         "NOR"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z6z45c/a4f12e84-71f9-406c-8580-0ccd70d9e274/fb249c00-c028-11ef-baf0-fb7ed276f9d8/file-jaoe38c1m4z6z45d.png)\n\nIn the circuit, one input to the OR gate is A and the other input is the output of the gate G. Since Y is always 1 regardless of A and B , the gate G must output 1 when its input is fed into the OR gate. For this to happen, the output of G needs to be such that it outputs 1 when combined with A in the OR gate.\n\nFrom the truth table, the logic gate $G$ is a NAND gate, as the NAND gate will output 1 for all combinations except when both inputs are 1 , which would then be overruled by the OR gate which outputs 1 if either input is 1.\n\nA | B | G(A,B) | A + G(A,B)\n0 | 0 | 1 | 1\n0 | 1 | 1 | 1\n1 | 0 | 1 | 1\n1 | 1 | 0 | 1",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5170e718b8d995014a950b80.png)\n\nIn the circuit, one input to the OR gate is A and the other input is the output of the gate G. Since Y is always 1 regardless of A and B , the gate G must output 1 when its input is fed into the OR gate. For this to happen, the output of G needs to be such that it outputs 1 when combined with A in the OR gate.\n\nFrom the truth table, the logic gate $G$ is a NAND gate, as the NAND gate will output 1 for all combinations except when both inputs are 1 , which would then be overruled by the OR gate which outputs 1 if either input is 1.\n\nA | B | G(A,B) | A + G(A,B)\n0 | 0 | 1 | 1\n0 | 1 | 1 | 1\n1 | 0 | 1 | 1\n1 | 1 | 0 | 1",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159380,7 +159380,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "The Boolean expression for the given combination of logic gates is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4za7v2a/800e162c-c3f4-4d37-ba4e-044085d987d7/a9cb7e20-c035-11ef-bea4-7fd2dd6aee4f/file-jaoe38c1m4za7v2b.png)",
+      "questionText": "The Boolean expression for the given combination of logic gates is\n\n![fig](/question-assets/mht-cet-pyq/img_cf4ea20278f250442691e5e5.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{Y}=(\\overline{\\mathrm{A}} \\cdot \\mathrm{B})+\\mathrm{C}$",
@@ -159389,7 +159389,7 @@
         "$\\mathrm{Y}=\\overline{\\mathrm{A}} \\cdot(\\mathrm{B}+\\mathrm{C})$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4za8wce/c61c567d-c197-4151-8c5c-b70202f286f8/c697ede0-c035-11ef-bea4-7fd2dd6aee4f/file-jaoe38c1m4za8wcf.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_ef0cb60e5ec0e1d645986066.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159445,7 +159445,7 @@
         "$\\sqrt{2 \\mathrm{~g} l(1+\\cos \\theta)}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4z5vk0w/8c06101a-4510-4e32-996a-feeb02d67f3f/af0aa200-c024-11ef-b88d-09dab1b41d42/file-jaoe38c1m4z5vk0x.png)\n\nWhen bob of a pendulum rises up a height ' $h$ ' potential energy at extreme position becomes kinetic energy of mean position.\n\n$$\\begin{array}{ll}\n& \\mathrm{mgh}=\\frac{1}{2} \\mathrm{mv}_{\\max }^2 \\\\\n\\therefore \\quad & \\mathrm{v}_{\\max }=\\sqrt{2 \\mathrm{gh}} \\\\\n& l=\\mathrm{h}+l \\cos \\theta \\\\\n\\therefore \\quad & \\mathrm{~h}=l(1-\\cos \\theta) \\\\\n\\therefore \\quad & \\mathrm{v}_{\\max }=\\sqrt{2 \\mathrm{gl}(1-\\cos \\theta)}\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c014cf319ff3d4508707bfa3.png)\n\nWhen bob of a pendulum rises up a height ' $h$ ' potential energy at extreme position becomes kinetic energy of mean position.\n\n$$\\begin{array}{ll}\n& \\mathrm{mgh}=\\frac{1}{2} \\mathrm{mv}_{\\max }^2 \\\\\n\\therefore \\quad & \\mathrm{v}_{\\max }=\\sqrt{2 \\mathrm{gh}} \\\\\n& l=\\mathrm{h}+l \\cos \\theta \\\\\n\\therefore \\quad & \\mathrm{~h}=l(1-\\cos \\theta) \\\\\n\\therefore \\quad & \\mathrm{v}_{\\max }=\\sqrt{2 \\mathrm{gl}(1-\\cos \\theta)}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159697,7 +159697,7 @@
         "Nitric acid (conc.) + Sulphuric acid (conc.)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50n0m4y/2eab7a8f-f477-4693-aebb-3a373ccfa6b1/7f906f20-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50n0m4z.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_97f098ef2cc808690ea6ab0f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159725,7 +159725,7 @@
         "Butane-1,3-diol"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The alcohol where $-$OH group is attached to the saturated C beside $\\mathrm{C}=\\mathrm{C}$ group, is an allylic alcohol.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50of5tg/64fd6d33-a1f1-47ac-9a3c-10a3a447d57a/fd395f40-c0f9-11ef-9be5-176c76d2c09a/file-jaoe38c1m50of5th.png)",
+      "explanation": "The alcohol where $-$OH group is attached to the saturated C beside $\\mathrm{C}=\\mathrm{C}$ group, is an allylic alcohol.\n\n![fig](/question-assets/mht-cet-pyq/img_df9149c0239989f5a736473b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159753,7 +159753,7 @@
         "Rosenmund reduction"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50n4ua9/4e6efd67-5f8a-4ba4-902c-de25ee442020/f5182c10-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50n4uaa.png)\n\nThis is Clemmenson reduction.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_d186fa038e1818d2898ef2f7.png)\n\nThis is Clemmenson reduction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159884,7 +159884,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "Identify the product formed in the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50m49ou/793c999d-cd0a-45bc-beba-9039abcd1a56/fc0e62e0-c0f0-11ef-8d73-b70985a4079c/file-jaoe38c1m50m49ov.png)",
+      "questionText": "Identify the product formed in the following reaction.\n\n![fig](/question-assets/mht-cet-pyq/img_e387ea6d019583a11fe1aeef.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{C}_6 \\mathrm{H}_5-\\mathrm{CH}_2 \\mathrm{COOH}$",
@@ -159893,7 +159893,7 @@
         "$\\mathrm{C}_6 \\mathrm{H}_5-\\mathrm{COOH}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50m5fgb/5736e0c9-f449-436e-8d5e-520e3b5be8e0/1c5134b0-c0f1-11ef-8d73-b70985a4079c/file-jaoe38c1m50m5fgc.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1a725b58d4c0b00994fb7a76.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159921,7 +159921,7 @@
         "Ethylethanoate"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50oc9ig/d8762f14-0f64-44f3-a47f-36084ee162fd/aca6b190-c0f9-11ef-9be5-176c76d2c09a/file-jaoe38c1m50oc9ih.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3c057294a542c4d972568159.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -159949,7 +159949,7 @@
         "$\\mathrm{CH}_3-\\mathrm{O}-\\mathrm{CH}_3$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "One molecule of $\\mathrm{NH}_3$ associates with another molecule of $\\mathrm{NH}_3$ by inter-molecular hydrogen bonding.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50madgl/27ede96c-f0f5-4c0e-8a52-bfcedff3130a/a5d2ed50-c0f1-11ef-8d73-b70985a4079c/file-jaoe38c1m50madgm.png)",
+      "explanation": "One molecule of $\\mathrm{NH}_3$ associates with another molecule of $\\mathrm{NH}_3$ by inter-molecular hydrogen bonding.\n\n![fig](/question-assets/mht-cet-pyq/img_b96c98eeee7e7c9c731fbf2d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160089,7 +160089,7 @@
         "$\\mathrm{CH}_3 \\mathrm{CN}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50m167g/d2999d2b-a6ed-4c5d-8dc9-0f11440ddabe/a5f02ec0-c0f0-11ef-8d73-b70985a4079c/file-jaoe38c1m50m167h.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_4a57835caaacdb777e97c0aa.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160173,7 +160173,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50llovg/1397ccdf-c762-4188-ad09-d62c4c8330e1/f76956c0-c0ee-11ef-8d73-b70985a4079c/file-jaoe38c1m50llovh.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_8933580c5a617c55a4818564.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160229,7 +160229,7 @@
         "$\\mathrm{Sc}^{3+}$ and $\\mathrm{Co}^{2+}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50mprkl/f41072ca-54c1-4191-8fbe-be33d705cb37/51dc9050-c0f3-11ef-8d73-b70985a4079c/file-jaoe38c1m50mprkm.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_a22b718044d3d17bfa230c75.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160369,7 +160369,7 @@
         "Alkyl iodides"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Finkelstein Reaction:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50mg0uk/e5b0e4a1-a259-4e12-bf9b-7caf1ce98047/42efb8c0-c0f2-11ef-8d73-b70985a4079c/file-jaoe38c1m50mg0ul.png)",
+      "explanation": "Finkelstein Reaction:\n\n![fig](/question-assets/mht-cet-pyq/img_18d9027357d55fc6871c8c76.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160425,7 +160425,7 @@
         "2-Flurobutane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50oisyy/f5e6e8da-8edc-4069-8bf0-4dffbd1fc47e/628958a0-c0fa-11ef-9be5-176c76d2c09a/file-jaoe38c1m50oisyz.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_13dc874097164d9a9e6e1b32.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160453,7 +160453,7 @@
         "$\\mathrm{NH}_3$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50ln5nz/727ae763-1508-401d-bf18-1b586f54bfd9/20313ff0-c0ef-11ef-8d73-b70985a4079c/file-jaoe38c1m50ln5o0.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_af9146d6ebc5d0bc29f401e0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160537,7 +160537,7 @@
         "3-Bromopentane"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50mx2ii/b77f0ac9-f2dd-4915-88d1-3937b9291f8a/1cfa65a0-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50mx2ij.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_e1a888afaa0dcadb5fe63ddc.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160556,7 +160556,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "What is the IUPAC name of the following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50m6agl/73cd6373-d9e0-4a57-bf10-2e6d2d1d00ae/34451a50-c0f1-11ef-8d73-b70985a4079c/file-jaoe38c1m50m6agm.png)",
+      "questionText": "What is the IUPAC name of the following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_208a38fdf2d260fe97142b4c.png)",
       "questionType": "single_correct",
       "options": [
         "2-Ethyl-3-methylcyclopentanol",
@@ -160565,7 +160565,7 @@
         "1-Methyl-3-ethylcyclopentan-2-ol"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50m7711/e5d2510a-fec1-4740-8750-36fced3de7bb/4d6d8850-c0f1-11ef-8d73-b70985a4079c/file-jaoe38c1m50m7712.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_8ef09f3a410b52a70a5d8b77.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160593,7 +160593,7 @@
         "Piperidine"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50mqbm4/d19011e5-6275-4fd1-ba06-5d4e580c6d90/615808c0-c0f3-11ef-8d73-b70985a4079c/file-jaoe38c1m50mqbm5.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_abf7554f4ed292eb3f6d470b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -160727,10 +160727,10 @@
       "questionText": "Which from following polymers is a urea-formaldehyde resin?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50my1n1/d910b8c3-a842-4d98-9f00-285e94fdce90/381ca7d0-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50my1n2.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50mybw0/8deb1b4c-ab7d-4e1a-b664-ac1cdcfae22a/40077b00-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50mybw1.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50myqmd/7d44de93-8939-4eba-bc34-86a561651e72/4b68d750-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50myqme.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m50mz2ae/73050f45-feaf-438f-8eaf-6d0f462ab8b1/546c1f60-c0f4-11ef-8d73-b70985a4079c/file-jaoe38c1m50mz2af.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_fcdc5ea15e2d34f469a664d2.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_975f95df701c3e476bf2908b.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_dc564f302b200718698ccdc9.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_060e1560cd383c850d7ec17d.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Refer to standard MHT CET solution.",
@@ -161209,7 +161209,7 @@
         "$10 \\sqrt{2}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ycfxut/50318749-6fab-4b94-b04e-bf52a9dc52da/94090370-bfb1-11ef-9079-19c0cdd47742/file-jaoe38c1m4ycfxuv.png)\n\n$$\\begin{aligned}\n&\\text { Required area }\\\\\n&\\begin{aligned}\n& =2 \\int_0^2\\left(3 \\sqrt{y}-\\frac{\\sqrt{y}}{2}\\right) \\mathrm{d} y \\\\\n& =2\\left[3\\left[\\frac{y^{\\frac{3}{2}}}{\\frac{3}{2}}\\right]_0^2-\\frac{1}{2}\\left[\\frac{y^{\\frac{3}{2}}}{\\frac{3}{2}}\\right]_0^2\\right]\n\\end{aligned}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& =2\\left[2\\left(2^{\\frac{3}{2}}-0\\right)-\\frac{1}{3}\\left(2^{\\frac{3}{2}}-0\\right)\\right] \\\\\n& =2\\left[2(2 \\sqrt{2})-\\frac{1}{3}(2 \\sqrt{2})\\right] \\\\\n& =\\frac{20 \\sqrt{2}}{3}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_f171bef06eeb90c9a7eb45bb.png)\n\n$$\\begin{aligned}\n&\\text { Required area }\\\\\n&\\begin{aligned}\n& =2 \\int_0^2\\left(3 \\sqrt{y}-\\frac{\\sqrt{y}}{2}\\right) \\mathrm{d} y \\\\\n& =2\\left[3\\left[\\frac{y^{\\frac{3}{2}}}{\\frac{3}{2}}\\right]_0^2-\\frac{1}{2}\\left[\\frac{y^{\\frac{3}{2}}}{\\frac{3}{2}}\\right]_0^2\\right]\n\\end{aligned}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& =2\\left[2\\left(2^{\\frac{3}{2}}-0\\right)-\\frac{1}{3}\\left(2^{\\frac{3}{2}}-0\\right)\\right] \\\\\n& =2\\left[2(2 \\sqrt{2})-\\frac{1}{3}(2 \\sqrt{2})\\right] \\\\\n& =\\frac{20 \\sqrt{2}}{3}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -161816,7 +161816,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Evening Shift",
-      "questionText": "The shaded area in the given figure is a solution set for some system of inequalities. The maximum value of the function $\\mathrm{z}=4 x+3 y$ subject to linear constraints given by the system is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4y7hg7z/f41567a5-f542-4659-b85a-fdc6deab1f5b/30626ef0-bf9e-11ef-9548-271b2e4ae9f6/file-jaoe38c1m4y7hg80.png)",
+      "questionText": "The shaded area in the given figure is a solution set for some system of inequalities. The maximum value of the function $\\mathrm{z}=4 x+3 y$ subject to linear constraints given by the system is\n\n![fig](/question-assets/mht-cet-pyq/img_c7b9fb485019b18d65a23559.png)",
       "questionType": "single_correct",
       "options": [
         "38",
@@ -161825,7 +161825,7 @@
         "34"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4y7ihnl/099b51c2-63ac-4921-93a1-d7c7f0316bdc/4d4d1510-bf9e-11ef-9548-271b2e4ae9f6/file-jaoe38c1m4y7ihnm.png)\n\nThe corner points of the feasible region are $\\mathrm{O}(0,0), \\mathrm{A}(6,0), \\mathrm{B}(6,4), \\mathrm{C}(3,7)$ and $\\mathrm{D}(0,5)$.\n\n$z=4 x+3 y$\n\nAt $\\mathrm{O}(0,0), \\mathrm{z}=4(0)+3(0)=0$\n\nAt $\\mathrm{A}(6,0), \\mathrm{z}=4(6)+3(0)=24$\n\nAt $\\mathrm{B(6,4), z=4(6)+3(4)=36}$\n\nAt $\\mathrm{C(3,7), z=4(3)+3(7)=33}$\n\nAt $\\mathrm{D(0,5), z=4(0)+3(5)=15}$\n\n$\\therefore \\quad$ Maximum value of $z$ is 36.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_de9f17ab6cf407b5603dfdf7.png)\n\nThe corner points of the feasible region are $\\mathrm{O}(0,0), \\mathrm{A}(6,0), \\mathrm{B}(6,4), \\mathrm{C}(3,7)$ and $\\mathrm{D}(0,5)$.\n\n$z=4 x+3 y$\n\nAt $\\mathrm{O}(0,0), \\mathrm{z}=4(0)+3(0)=0$\n\nAt $\\mathrm{A}(6,0), \\mathrm{z}=4(6)+3(0)=24$\n\nAt $\\mathrm{B(6,4), z=4(6)+3(4)=36}$\n\nAt $\\mathrm{C(3,7), z=4(3)+3(7)=33}$\n\nAt $\\mathrm{D(0,5), z=4(0)+3(5)=15}$\n\n$\\therefore \\quad$ Maximum value of $z$ is 36.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -162796,7 +162796,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Morning Shift",
-      "questionText": "The potential difference $\\left(V_A-V_B\\right)$ between the points A and B in the given part of the circuit\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4wrnewo/1c4fd8cc-eb4e-491e-98a2-ac28ff2c2036/7b825290-bed3-11ef-9a9b-11b6ca623b7b/file-jaoe38c1m4wrnewp.png)",
+      "questionText": "The potential difference $\\left(V_A-V_B\\right)$ between the points A and B in the given part of the circuit\n\n![fig](/question-assets/mht-cet-pyq/img_b894d37feb7ffe83ae552b54.png)",
       "questionType": "single_correct",
       "options": [
         "$-$13V",
@@ -162805,7 +162805,7 @@
         "23V"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given circuit can also be drawn as,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4wss8d5/ccf3be01-08ff-4545-9089-6b6c571ccd1c/eaa12490-bed7-11ef-ab57-715d65812069/file-jaoe38c1m4wss8d6.png)\n\n$$\\begin{aligned}\n&\\text { By Kirchhoff's voltage law, }\\\\\n&\\begin{array}{ll}\n& \\mathrm{V}_{\\mathrm{A}}-(4 \\times 3)-(5)-(2 \\times 3)-\\mathrm{V}_{\\mathrm{B}}=0 \\\\\n\\therefore \\quad & \\mathrm{~V}_{\\mathrm{A}}-12-5-6-\\mathrm{V}_{\\mathrm{B}}=0 \\\\\n\\therefore \\quad & \\mathrm{~V}_{\\mathrm{A}}-\\mathrm{V}_{\\mathrm{B}}=+23 \\mathrm{~V}\n\\end{array}\n\\end{aligned}$$",
+      "explanation": "Given circuit can also be drawn as,\n\n![fig](/question-assets/mht-cet-pyq/img_6bf670b655516a798f30dd41.png)\n\n$$\\begin{aligned}\n&\\text { By Kirchhoff's voltage law, }\\\\\n&\\begin{array}{ll}\n& \\mathrm{V}_{\\mathrm{A}}-(4 \\times 3)-(5)-(2 \\times 3)-\\mathrm{V}_{\\mathrm{B}}=0 \\\\\n\\therefore \\quad & \\mathrm{~V}_{\\mathrm{A}}-12-5-6-\\mathrm{V}_{\\mathrm{B}}=0 \\\\\n\\therefore \\quad & \\mathrm{~V}_{\\mathrm{A}}-\\mathrm{V}_{\\mathrm{B}}=+23 \\mathrm{~V}\n\\end{array}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -163020,7 +163020,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Morning Shift",
-      "questionText": "A cylinder contains water upto a height ' $H$ '. It has three orifices $\\mathrm{O}_1, \\mathrm{O}_2, \\mathrm{O}_3$ as shown in the figure. Let $V_1, V_2, V_3$ be the speed of efflux of water from the three orifices. Then\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4vjqghy/c8c4c59d-28ef-45a7-b9d1-5bdf38dd9177/be7b5350-be27-11ef-aade-a5c3fcda9f69/file-jaoe38c1m4vjqghz.png)",
+      "questionText": "A cylinder contains water upto a height ' $H$ '. It has three orifices $\\mathrm{O}_1, \\mathrm{O}_2, \\mathrm{O}_3$ as shown in the figure. Let $V_1, V_2, V_3$ be the speed of efflux of water from the three orifices. Then\n\n![fig](/question-assets/mht-cet-pyq/img_bd8d08ec3c7e188dbcf63b88.png)",
       "questionType": "single_correct",
       "options": [
         "$V_1=V_2=V_3$",
@@ -163029,7 +163029,7 @@
         "$V_1=V_3>V_2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4vjqghy/c8c4c59d-28ef-45a7-b9d1-5bdf38dd9177/be7b5350-be27-11ef-aade-a5c3fcda9f69/file-jaoe38c1m4vjqghz.png)\n\n$$\\begin{aligned}\n& \\text { We know, } \\\\\n& \\mathrm{V}=\\sqrt{2 \\mathrm{gh}} \\quad \\text{... (where ' $h$ ' is depth from the surface)}\\\\\n& \\\\\n& \\mathrm{~h}_1<\\mathrm{h}_2<\\mathrm{h}_3 \\quad\\text{...(From figure)}\\\\\n\\therefore \\quad & \\mathrm{~V}_1<\\mathrm{V}_2<\\mathrm{V}_3\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_bd8d08ec3c7e188dbcf63b88.png)\n\n$$\\begin{aligned}\n& \\text { We know, } \\\\\n& \\mathrm{V}=\\sqrt{2 \\mathrm{gh}} \\quad \\text{... (where ' $h$ ' is depth from the surface)}\\\\\n& \\\\\n& \\mathrm{~h}_1<\\mathrm{h}_2<\\mathrm{h}_3 \\quad\\text{...(From figure)}\\\\\n\\therefore \\quad & \\mathrm{~V}_1<\\mathrm{V}_2<\\mathrm{V}_3\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -163505,7 +163505,7 @@
         "4.8 cm"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4wv73e4/cda768fd-6086-4618-a441-9fcfbd6f0cce/5a2ef2c0-bee1-11ef-8123-598b30bf9b5f/file-jaoe38c1m4wv73e5.png)\n\n$$\\begin{aligned}\n& \\mathrm{n}=\\frac{\\text { Real depth }}{\\text { Apparent depth }} \\\\\n& 1.5=\\frac{4.8}{\\mathrm{~d}^{\\prime}} \\\\\n\\therefore \\quad & \\mathrm{d}^{\\prime}=3.2 \\mathrm{~cm} \\\\\n\\therefore \\quad \\mathrm{~h} & =\\mathrm{d}-\\mathrm{d}^{\\prime}=4.8-3.2=1.6 \\mathrm{~cm}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c64f95386aaa0a1e233bf11e.png)\n\n$$\\begin{aligned}\n& \\mathrm{n}=\\frac{\\text { Real depth }}{\\text { Apparent depth }} \\\\\n& 1.5=\\frac{4.8}{\\mathrm{~d}^{\\prime}} \\\\\n\\therefore \\quad & \\mathrm{d}^{\\prime}=3.2 \\mathrm{~cm} \\\\\n\\therefore \\quad \\mathrm{~h} & =\\mathrm{d}-\\mathrm{d}^{\\prime}=4.8-3.2=1.6 \\mathrm{~cm}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -163608,7 +163608,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Morning Shift",
-      "questionText": "The truth table of the following circuit is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4wq59sr/3481700d-f4b8-40e4-8b82-a0cc7e9b04a9/99de4ab0-becd-11ef-8ca9-7354120227b0/file-jaoe38c1m4wq59ss.png)",
+      "questionText": "The truth table of the following circuit is\n\n![fig](/question-assets/mht-cet-pyq/img_1ed8880b19dc078a1e4b63e6.png)",
       "questionType": "single_correct",
       "options": [
         "A | B | Y\n0 | 0 | 1\n0 | 1 | 1\n1 | 0 | 1\n1 | 1 | 0",
@@ -163617,7 +163617,7 @@
         "A | B | Y\n0 | 0 | 0\n0 | 1 | 1\n1 | 0 | 0\n1 | 1 | 1"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4wq59sr/3481700d-f4b8-40e4-8b82-a0cc7e9b04a9/99de4ab0-becd-11ef-8ca9-7354120227b0/file-jaoe38c1m4wq59ss.png)\n\nFrom the logic diagram,\n\n$$\\mathrm{Y}=\\overline{\\overline{(\\mathrm{A} \\cdot \\mathrm{~A})} \\cdot \\overline{\\mathrm{B} \\cdot \\mathrm{~B})}}=\\overline{\\overline{\\mathrm{A}} \\cdot \\overline{\\mathrm{~B}}}$$\n\nUsing De-Morgan's law,\n\n$$\\mathrm{Y}=\\overline{\\overline{\\mathrm{A}+\\mathrm{B}}}=\\mathrm{A}+\\mathrm{B}$$\n\nThis is the equation for OR gate. Option $C$ gives the truth table for OR gate.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1ed8880b19dc078a1e4b63e6.png)\n\nFrom the logic diagram,\n\n$$\\mathrm{Y}=\\overline{\\overline{(\\mathrm{A} \\cdot \\mathrm{~A})} \\cdot \\overline{\\mathrm{B} \\cdot \\mathrm{~B})}}=\\overline{\\overline{\\mathrm{A}} \\cdot \\overline{\\mathrm{~B}}}$$\n\nUsing De-Morgan's law,\n\n$$\\mathrm{Y}=\\overline{\\overline{\\mathrm{A}+\\mathrm{B}}}=\\mathrm{A}+\\mathrm{B}$$\n\nThis is the equation for OR gate. Option $C$ gives the truth table for OR gate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -163897,7 +163897,7 @@
         "o-Nitrophenol"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Due to intramolecular hydrogen bonding in ortho-isomer, the molecule remains in isolated state and it has a lower melting point.\n\nIn p-Cresol, non polar $-\\mathrm{CH}_3$ group is present which does not participate in H -bonding. Due to effective intermolecular hydrogen bonding para-isomer remains in associated state and so p -nitrophenol has highest melting point.\n\nName | Formula | M.P. ($^\\circ$C)\nPhenol | ![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xmhu5n/8a3d5a62-a3c5-4d6e-a79b-20b29d49ab08/1b6fdbb0-bf4c-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xmhu5o.png) | 41\np-Cresol | ![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xmi9io/ce2e7da6-dc6b-4abf-9114-a0278bf7117c/274dbb00-bf4c-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xmi9ip.png) | 35\no-Nitrophenol | ![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xmio0b/b42fce43-d363-459f-ad36-700f398ea9c9/327f2db0-bf4c-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xmio0c.png) | 45\np-Nitrophenol | ![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xmj8dn/4a7294e4-8751-4659-a068-3a49d0e271b6/423b7fb0-bf4c-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xmj8do.png) | 114",
+      "explanation": "Due to intramolecular hydrogen bonding in ortho-isomer, the molecule remains in isolated state and it has a lower melting point.\n\nIn p-Cresol, non polar $-\\mathrm{CH}_3$ group is present which does not participate in H -bonding. Due to effective intermolecular hydrogen bonding para-isomer remains in associated state and so p -nitrophenol has highest melting point.\n\nName | Formula | M.P. ($^\\circ$C)\nPhenol | ![fig](/question-assets/mht-cet-pyq/img_246153612c61acbc89f6160b.png) | 41\np-Cresol | ![fig](/question-assets/mht-cet-pyq/img_d244e31b2c27e2e298463b5b.png) | 35\no-Nitrophenol | ![fig](/question-assets/mht-cet-pyq/img_d7b12a5ee1417ce3019b585c.png) | 45\np-Nitrophenol | ![fig](/question-assets/mht-cet-pyq/img_9d225707f8cf862cde49bce1.png) | 114",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -163981,7 +163981,7 @@
         "2 and 3"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xm2vhq/97ece1a5-deec-4776-8b7a-4d4982e59d39/7b54e0e0-bf4a-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xm2vhr.png)\n\nMoles of oxygen atoms $=2$\n\nMoles of nitrogen atoms $=2$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_e04ad9c0822972aa2e7bd3ae.png)\n\nMoles of oxygen atoms $=2$\n\nMoles of nitrogen atoms $=2$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164065,7 +164065,7 @@
         "$107.5^{\\circ}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xkjkoq/61c97b24-9f16-47fe-b764-5ed80eacd92a/797b2690-bf44-11ef-9ad9-4514a148f84d/file-jaoe38c1m4xkjkor.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_b5518370acf1ab26a421c79f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164233,7 +164233,7 @@
         "Pent-3-ynenitrile"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xnqqyz/59015249-37e6-4ea2-9cfe-c9419aa90579/fc634db0-bf50-11ef-aef7-4750dcd66e39/file-jaoe38c1m4xnqqz0.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3a717c55c8859e9fd70ddff6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164457,7 +164457,7 @@
         "Ethyl cyanide"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xnvgkl/1c0fc48e-7184-4719-8368-646d3948fc90/7f666d50-bf51-11ef-aef7-4750dcd66e39/file-jaoe38c1m4xnvgkm.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_4a1ec15d07788ec0fc690585.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164569,7 +164569,7 @@
         "Alkanoic acids"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Alkenes react with cold and dilute alkaline potassium permanganate to form glycols.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xme6la/88816bfc-8360-4184-8167-fada9cfadf74/b5ce3fe0-bf4b-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xme6lb.png)",
+      "explanation": "Alkenes react with cold and dilute alkaline potassium permanganate to form glycols.\n\n![fig](/question-assets/mht-cet-pyq/img_bc1093ad68b61bf7b79640d5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164681,7 +164681,7 @@
         "2,3-Diiodobutane"
       ],
       "correctOptionIndex": 2,
-      "explanation": "1,4-Diidobutane has plane of symmetry. Thus, it does not rotate the plane of plane polarized light and is optically inactive.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xobyyh/4ef16eaa-5f76-494e-885a-84305ec7470a/4a8c8a90-bf53-11ef-aef7-4750dcd66e39/file-jaoe38c1m4xobyyi.png)",
+      "explanation": "1,4-Diidobutane has plane of symmetry. Thus, it does not rotate the plane of plane polarized light and is optically inactive.\n\n![fig](/question-assets/mht-cet-pyq/img_10145a8c44598fc7ef7a8c48.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164700,7 +164700,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Morning Shift",
-      "questionText": "What is the IUPAC name of following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xlkvhk/5d00bbb6-063a-4883-8c45-b2467f8e316f/86c36e80-bf48-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xlkvhl.png)",
+      "questionText": "What is the IUPAC name of following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_50390c31073845ca0cdd86c4.png)",
       "questionType": "single_correct",
       "options": [
         "1-Bromo -1,2-dimethylbut-2-ene",
@@ -164709,7 +164709,7 @@
         "2-Bromo-3-methylpent-3-ene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xllydx/43993074-4ae2-4e0a-8370-27e36935df71/a4cfd850-bf48-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xllydy.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1483d5567ec0a9d6c641a043.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164728,7 +164728,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Morning Shift",
-      "questionText": "What is IUPAC name of the following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xlu1lw/25d2dde7-6f92-40a3-8ca7-62cb4b8af9ad/85c60640-bf49-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xlu1lx.png)",
+      "questionText": "What is IUPAC name of the following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_a3269c4ba8cc3d72256f25d0.png)",
       "questionType": "single_correct",
       "options": [
         "3-formyl-5-methylphenol",
@@ -164737,7 +164737,7 @@
         "5-hydroxy-3-methylbenzaldehyde"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xlv8sy/28ce6960-cdf7-4ef4-bd24-8f2c36d9dc92/a7243320-bf49-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xlv8sz.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_731c35d3fe4a4a76a50e4535.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164756,7 +164756,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 16Th May Morning Shift",
-      "questionText": "What is IUPAC name of following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xmp6ff/c9d62043-638a-471e-a841-0c7febe45abd/e79499b0-bf4c-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xmp6fg.png)",
+      "questionText": "What is IUPAC name of following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_5551996ad4fedc67137801c3.png)",
       "questionType": "single_correct",
       "options": [
         "1-Methoxy-3,3-dimethylcyclobutane",
@@ -164765,7 +164765,7 @@
         "1-Methoxy-3-isopropylbutane"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xnghdq/0c7869cf-ed2a-494e-9c20-cf65bb0ac7d6/deee3750-bf4f-11ef-aef7-4750dcd66e39/file-jaoe38c1m4xnghfp.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3931a41fe92dc5c4b2803a1b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -164905,7 +164905,7 @@
         "Buna- N"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xl6s05/ff9fb380-9226-47bb-be1a-39d4aa111d3c/febe8750-bf46-11ef-93fa-853ed804bdc1/file-jaoe38c1m4xl6s06.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_8fe91f02a95a982298e0d3eb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -165437,7 +165437,7 @@
         "$\\frac{5}{64}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xsa8ma/9825bee8-7bf2-4aae-8b2f-f2aa3f8f864a/bee8e910-bf62-11ef-b545-0def24a7395c/file-jaoe38c1m4xsa8mb.png)\n\n$$\\begin{aligned}\n&\\text { Putting } x=\\frac{y^2}{2} \\text { in } y=4 x-1 \\text {, we get }\\\\\n&\\begin{aligned}\n& y=4\\left(\\frac{y^2}{2}\\right)-1 \\Rightarrow 2 y^2-y-1=0 \\\\\n& \\Rightarrow(y-1)(2 y+1)=0 \\\\\n& \\Rightarrow y=1, \\frac{-1}{2}\n\\end{aligned}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n\\therefore \\quad & \\text { Required area } \\\\\n& =\\int_{-1 / 2}^1\\left(\\frac{y+1}{4}\\right) \\mathrm{d} y-\\int_{-1 / 2}^1 \\frac{y^2}{2} \\mathrm{~d} y \\\\\n& =\\frac{1}{4}\\left[\\frac{y^2}{2}+y\\right]_{-1 / 2}^1-\\frac{1}{2}\\left[\\frac{y^3}{3}\\right]_{-1 / 2}^1 \\\\\n& =\\frac{1}{4}\\left[\\left(\\frac{1}{2}-\\frac{1}{8}\\right)+\\left(1+\\frac{1}{2}\\right)\\right]-\\frac{1}{2}\\left(\\frac{1}{3}+\\frac{1}{24}\\right) \\\\\n& =\\frac{1}{4}\\left(\\frac{15}{8}\\right)-\\frac{1}{2}\\left(\\frac{9}{24}\\right) \\\\\n& =\\frac{15}{32}-\\frac{3}{16} \\\\\n& =\\frac{9}{32}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_8c7afa6a0176121fad2013d3.png)\n\n$$\\begin{aligned}\n&\\text { Putting } x=\\frac{y^2}{2} \\text { in } y=4 x-1 \\text {, we get }\\\\\n&\\begin{aligned}\n& y=4\\left(\\frac{y^2}{2}\\right)-1 \\Rightarrow 2 y^2-y-1=0 \\\\\n& \\Rightarrow(y-1)(2 y+1)=0 \\\\\n& \\Rightarrow y=1, \\frac{-1}{2}\n\\end{aligned}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n\\therefore \\quad & \\text { Required area } \\\\\n& =\\int_{-1 / 2}^1\\left(\\frac{y+1}{4}\\right) \\mathrm{d} y-\\int_{-1 / 2}^1 \\frac{y^2}{2} \\mathrm{~d} y \\\\\n& =\\frac{1}{4}\\left[\\frac{y^2}{2}+y\\right]_{-1 / 2}^1-\\frac{1}{2}\\left[\\frac{y^3}{3}\\right]_{-1 / 2}^1 \\\\\n& =\\frac{1}{4}\\left[\\left(\\frac{1}{2}-\\frac{1}{8}\\right)+\\left(1+\\frac{1}{2}\\right)\\right]-\\frac{1}{2}\\left(\\frac{1}{3}+\\frac{1}{24}\\right) \\\\\n& =\\frac{1}{4}\\left(\\frac{15}{8}\\right)-\\frac{1}{2}\\left(\\frac{9}{24}\\right) \\\\\n& =\\frac{15}{32}-\\frac{3}{16} \\\\\n& =\\frac{9}{32}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -165493,7 +165493,7 @@
         "80"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$\\begin{aligned}\n& \\text { Given, } \\mathrm{z}(\\overline{\\mathrm{z}})^3+\\overline{\\mathrm{z}} \\mathrm{z}^3=350 \\\\\n& \\Rightarrow \\mathrm{z} \\overline{\\mathrm{z}}(\\overline{\\mathrm{z}})^2+\\overline{\\mathrm{z}} \\mathrm{zz}^2=350\n\\end{aligned}$$\n\n$\\Rightarrow|z|^2\\left\\{(\\bar{z})^2+z^2\\right\\}=350 \\quad \\ldots\\left[\\because z \\bar{z}=|z|^2\\right]$\n\n$$\\begin{aligned}\n& \\Rightarrow|z|^2\\left[(x-i y)^2+(x+\\mathrm{i} y)^2\\right]=350 \\\\\n& \\Rightarrow 2\\left(x^2+y^2\\right)\\left(x^2-y^2\\right)=350 \\\\\n& \\Rightarrow 2\\left(x^4-y^4\\right)=350 \\\\\n& \\Rightarrow x^4-y^4=175 \\\\\n& \\Rightarrow x^4=256, y^4=81 \\quad \\ldots[\\because x, y \\text { are integers }] \\\\\n& \\Rightarrow x^2=16, y^2=9 \\\\\n& \\Rightarrow x= \\pm 4, y= \\pm 3\n\\end{aligned}$$\n\n$\\therefore \\quad$ vertices of the rectangle are $(4,3),(-4,3)$, $(-4,-3)$ and $(4,-3)$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xz3ydi/86205f61-509c-48dd-a72e-a9c8755af1ea/700c0d70-bf7d-11ef-8b01-79082a09ba3d/file-jaoe38c1m4xz3ydj.png)\n\n$$\\begin{aligned}\n\\therefore \\quad \\text { Required area } & =\\text { length } \\times \\text { breadth } \\\\\n& =8 \\times 6 \\\\\n& =48 \\text { sq. units }\n\\end{aligned}$$",
+      "explanation": "$$\\begin{aligned}\n& \\text { Given, } \\mathrm{z}(\\overline{\\mathrm{z}})^3+\\overline{\\mathrm{z}} \\mathrm{z}^3=350 \\\\\n& \\Rightarrow \\mathrm{z} \\overline{\\mathrm{z}}(\\overline{\\mathrm{z}})^2+\\overline{\\mathrm{z}} \\mathrm{zz}^2=350\n\\end{aligned}$$\n\n$\\Rightarrow|z|^2\\left\\{(\\bar{z})^2+z^2\\right\\}=350 \\quad \\ldots\\left[\\because z \\bar{z}=|z|^2\\right]$\n\n$$\\begin{aligned}\n& \\Rightarrow|z|^2\\left[(x-i y)^2+(x+\\mathrm{i} y)^2\\right]=350 \\\\\n& \\Rightarrow 2\\left(x^2+y^2\\right)\\left(x^2-y^2\\right)=350 \\\\\n& \\Rightarrow 2\\left(x^4-y^4\\right)=350 \\\\\n& \\Rightarrow x^4-y^4=175 \\\\\n& \\Rightarrow x^4=256, y^4=81 \\quad \\ldots[\\because x, y \\text { are integers }] \\\\\n& \\Rightarrow x^2=16, y^2=9 \\\\\n& \\Rightarrow x= \\pm 4, y= \\pm 3\n\\end{aligned}$$\n\n$\\therefore \\quad$ vertices of the rectangle are $(4,3),(-4,3)$, $(-4,-3)$ and $(4,-3)$.\n\n![fig](/question-assets/mht-cet-pyq/img_0ea89aa441ce0401512da688.png)\n\n$$\\begin{aligned}\n\\therefore \\quad \\text { Required area } & =\\text { length } \\times \\text { breadth } \\\\\n& =8 \\times 6 \\\\\n& =48 \\text { sq. units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -165941,7 +165941,7 @@
         "710"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The feasible region lies on the origin side of $y=3$ and $x+y=8$, and on non-origin side of $2 x=4$, in the first quadrant.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xvifyj/f5f7c63d-3915-40d3-9019-73fee82cc396/5e7c3c50-bf6f-11ef-a78f-571f9debc2d5/file-jaoe38c1m4xvig0m.png)\n\nThe corner points of the feasible region are $\\mathrm{A}(2,0), \\mathrm{B}(8,0), \\mathrm{C}(5,3)$ and $\\mathrm{D}(2,3)$.\n\n$\\mathrm{Z}=100 x+70 y$\n\nAt A(2, 0), Z=200\n\nAt B( 8,0$), Z=800$\n\nAt $C(5,3), Z=710$\n\nAt $D(2,3), Z=410$\n\n$\\therefore \\quad$ Maximum value of Z is 800 .",
+      "explanation": "The feasible region lies on the origin side of $y=3$ and $x+y=8$, and on non-origin side of $2 x=4$, in the first quadrant.\n\n![fig](/question-assets/mht-cet-pyq/img_383b098e1c01bc0f9b50de3f.png)\n\nThe corner points of the feasible region are $\\mathrm{A}(2,0), \\mathrm{B}(8,0), \\mathrm{C}(5,3)$ and $\\mathrm{D}(2,3)$.\n\n$\\mathrm{Z}=100 x+70 y$\n\nAt A(2, 0), Z=200\n\nAt B( 8,0$), Z=800$\n\nAt $C(5,3), Z=710$\n\nAt $D(2,3), Z=410$\n\n$\\therefore \\quad$ Maximum value of Z is 800 .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -166333,7 +166333,7 @@
         "2 units"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xrf2yn/7b59ffe6-bdbc-41b2-9108-ec9f09c4b60e/5c7cdd20-bf5f-11ef-aef9-d384e2fdc4fb/file-jaoe38c1m4xrf303.png)\n\nSince direction cosines of PQ are equal and positive.\n\n$\\therefore \\quad$ The d.r.s. of PQ are $\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}$\n\n$\\therefore \\quad$ The equation of the line PQ is\n\n$$\\begin{aligned}\n& \\frac{x-2}{\\frac{1}{\\sqrt{3}}}=\\frac{y+1}{\\frac{1}{\\sqrt{3}}}=\\frac{z-2}{\\frac{1}{\\sqrt{3}}} \\\\\n& \\Rightarrow x-2=y+1=\\mathrm{z}-2=\\mathrm{k}, \\text { say }\n\\end{aligned}$$\n\n$\\therefore \\quad$ Co-ordinates of the point Q are\n\n$$(\\mathrm{k}+2, \\mathrm{k}-1, \\mathrm{k}+2)$$\n\nThe point Q lies on the plane $2 x+y+z=9$\n\n$$\\begin{array}{ll}\n\\therefore \\quad 2(k+2)+k-1+k+2=9 \\\\\n\\Rightarrow 4 k+5=9 \\quad \\Rightarrow k=1\\\\\n\\therefore \\quad Q \\equiv(3,0,3) \\\\\n\\begin{aligned}\n\\therefore \\quad P Q\n\\end{aligned}=\\sqrt{(3-2)^2+(0+1)^2+(3-2)^2} \\\\\n\\quad=\\sqrt{1+1+1} \\\\\n\\quad=\\sqrt{3} \\text { units }\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c31c4e8f7f52f383deb561c2.png)\n\nSince direction cosines of PQ are equal and positive.\n\n$\\therefore \\quad$ The d.r.s. of PQ are $\\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}, \\frac{1}{\\sqrt{3}}$\n\n$\\therefore \\quad$ The equation of the line PQ is\n\n$$\\begin{aligned}\n& \\frac{x-2}{\\frac{1}{\\sqrt{3}}}=\\frac{y+1}{\\frac{1}{\\sqrt{3}}}=\\frac{z-2}{\\frac{1}{\\sqrt{3}}} \\\\\n& \\Rightarrow x-2=y+1=\\mathrm{z}-2=\\mathrm{k}, \\text { say }\n\\end{aligned}$$\n\n$\\therefore \\quad$ Co-ordinates of the point Q are\n\n$$(\\mathrm{k}+2, \\mathrm{k}-1, \\mathrm{k}+2)$$\n\nThe point Q lies on the plane $2 x+y+z=9$\n\n$$\\begin{array}{ll}\n\\therefore \\quad 2(k+2)+k-1+k+2=9 \\\\\n\\Rightarrow 4 k+5=9 \\quad \\Rightarrow k=1\\\\\n\\therefore \\quad Q \\equiv(3,0,3) \\\\\n\\begin{aligned}\n\\therefore \\quad P Q\n\\end{aligned}=\\sqrt{(3-2)^2+(0+1)^2+(3-2)^2} \\\\\n\\quad=\\sqrt{1+1+1} \\\\\n\\quad=\\sqrt{3} \\text { units }\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -166389,7 +166389,7 @@
         "$\\frac{\\sqrt{2}}{3}$ units"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$\\begin{aligned}\n& \\text { Let } \\mathrm{A}=(5,-1,4), \\mathrm{B}=(4,-1,3) \\\\\n& \\overline{\\mathrm{AB}}=-\\hat{\\mathrm{i}}-\\hat{\\mathrm{k}} \\Rightarrow|\\overline{\\mathrm{AB}}|=\\sqrt{2}\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4xwdker/9b62af43-0600-4a5b-9622-b1504b0c3cff/bff66e30-bf72-11ef-907d-d3fc7f5cf99b/file-jaoe38c1m4xwdkes.png)\n\nProjection of $\\overline{\\mathrm{AB}}$ in the plane $x+y+z=7$ is $|\\overline{\\mathrm{AB}}| \\cos \\theta=\\left|\\overline{\\mathrm{A}^{\\prime} \\mathrm{B}^{\\prime}}\\right| \\cos \\theta$\n\nDirection ratios of normal to the given plane is 1, 1, 1.\n\n$$\\begin{aligned}\n& \\cos \\left(90^{\\circ}-\\theta\\right)=\\left|\\frac{1(-1)+1(0)+1(-1)}{\\sqrt{1^2+1^2+1^2} \\sqrt{1^2+0^2+1^2}}\\right| \\\\\n& \\Rightarrow \\sin \\theta=\\frac{2}{\\sqrt{6}} \\Rightarrow \\cos \\theta=\\sqrt{1-\\frac{4}{6}}=\\sqrt{\\frac{1}{3}} \\\\\n& \\text { Required projection }=|\\overline{\\mathrm{AB}}| \\cos \\theta \\\\\n& =\\sqrt{2} \\times \\frac{1}{\\sqrt{3}}=\\sqrt{\\frac{2}{3}} \\text { units }\n\\end{aligned}$$",
+      "explanation": "$$\\begin{aligned}\n& \\text { Let } \\mathrm{A}=(5,-1,4), \\mathrm{B}=(4,-1,3) \\\\\n& \\overline{\\mathrm{AB}}=-\\hat{\\mathrm{i}}-\\hat{\\mathrm{k}} \\Rightarrow|\\overline{\\mathrm{AB}}|=\\sqrt{2}\n\\end{aligned}$$\n\n![fig](/question-assets/mht-cet-pyq/img_e6f1ac290cf655472fe972d0.png)\n\nProjection of $\\overline{\\mathrm{AB}}$ in the plane $x+y+z=7$ is $|\\overline{\\mathrm{AB}}| \\cos \\theta=\\left|\\overline{\\mathrm{A}^{\\prime} \\mathrm{B}^{\\prime}}\\right| \\cos \\theta$\n\nDirection ratios of normal to the given plane is 1, 1, 1.\n\n$$\\begin{aligned}\n& \\cos \\left(90^{\\circ}-\\theta\\right)=\\left|\\frac{1(-1)+1(0)+1(-1)}{\\sqrt{1^2+1^2+1^2} \\sqrt{1^2+0^2+1^2}}\\right| \\\\\n& \\Rightarrow \\sin \\theta=\\frac{2}{\\sqrt{6}} \\Rightarrow \\cos \\theta=\\sqrt{1-\\frac{4}{6}}=\\sqrt{\\frac{1}{3}} \\\\\n& \\text { Required projection }=|\\overline{\\mathrm{AB}}| \\cos \\theta \\\\\n& =\\sqrt{2} \\times \\frac{1}{\\sqrt{3}}=\\sqrt{\\frac{2}{3}} \\text { units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -201268,7 +201268,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Evening Shift",
-      "questionText": "A plane wavefront of width ' $x$ ' is incident on an air-water interface and the corresponding refracted wavefront has a width ' y ' as shown in figure. The refractive index of air with respect to water in terms of distances ' $w$ ' and ' $z$ ' is $(\\mathrm{AD}=\\mathrm{w}, \\mathrm{CB}=\\mathrm{z})$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mecy3r00/0bdb85ee-6bfb-44f5-bf64-1bfa8ee5e8fd/355f4e10-79e7-11f0-a08a-8912313f161e/file-jaoe38c1mecy3r02.png)",
+      "questionText": "A plane wavefront of width ' $x$ ' is incident on an air-water interface and the corresponding refracted wavefront has a width ' y ' as shown in figure. The refractive index of air with respect to water in terms of distances ' $w$ ' and ' $z$ ' is $(\\mathrm{AD}=\\mathrm{w}, \\mathrm{CB}=\\mathrm{z})$\n\n![fig](/question-assets/mht-cet-pyq/img_01c60564ad80e4cba328c2d5.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\mathrm{w}}{\\mathrm{z}}$",
@@ -201921,7 +201921,7 @@
         "$\\mathrm{SF}_6$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\mathrm{SF}_6 \\text { has octahedral geometry. It is shown below: } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1meckr88h/6ca3dfc1-7a84-4e2a-bdcb-8a6c49daf546/027def80-79b3-11f0-8c26-0d8ad1830cfe/file-jaoe38c1meckr88p.png)",
+      "explanation": "$$ \\mathrm{SF}_6 \\text { has octahedral geometry. It is shown below: } $$\n\n![fig](/question-assets/mht-cet-pyq/img_e9d513305c369a897c8bad06.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -206065,7 +206065,7 @@
         "$6: 1$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5gqib1/5f20e76f-b880-4dd3-97cb-24830501a96f/cd654dd0-75c9-11f0-bd09-0b812732f721/file-jaoe38c1me5gqib2.png)\n\n$$ \\begin{array}{ll} \\quad & Q=C V \\\\\\therefore & Q_1=12 C \\text { and } Q_2=4 C \\\\ & \\text { Also, } E=\\frac{1}{2} C V^2 \\\\ \\therefore \\quad & E_1=\\frac{1}{2} C_1 V^2=\\frac{1}{2} \\times C \\times 144 \\\\  & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, =72 C \\\\ & \\text { Similarly, } E_2=\\frac{1}{2} C_2 V^2=\\frac{1}{2} \\times \\frac{C}{3} \\times 144 \\\\ & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,=24 C \\\\ \\therefore \\quad & \\frac{E_1-E_2}{Q_1-Q_2}=\\frac{48 C}{8 C}=\\frac{6}{1} \\end{array} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1920a3d1734b406cd8975b8f.png)\n\n$$ \\begin{array}{ll} \\quad & Q=C V \\\\\\therefore & Q_1=12 C \\text { and } Q_2=4 C \\\\ & \\text { Also, } E=\\frac{1}{2} C V^2 \\\\ \\therefore \\quad & E_1=\\frac{1}{2} C_1 V^2=\\frac{1}{2} \\times C \\times 144 \\\\  & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, =72 C \\\\ & \\text { Similarly, } E_2=\\frac{1}{2} C_2 V^2=\\frac{1}{2} \\times \\frac{C}{3} \\times 144 \\\\ & \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,=24 C \\\\ \\therefore \\quad & \\frac{E_1-E_2}{Q_1-Q_2}=\\frac{48 C}{8 C}=\\frac{6}{1} \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -206140,7 +206140,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "Which one of the following is the correct equation for the electric circuit shown in the figure?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5fupy4/44fb77f5-7a9c-4d5a-8070-2b355510153c/5967e1c0-75c6-11f0-bd09-0b812732f721/file-jaoe38c1me5fupy5.png)",
+      "questionText": "Which one of the following is the correct equation for the electric circuit shown in the figure?\n\n![fig](/question-assets/mht-cet-pyq/img_4a1810bfa127bdf6d1f0897c.png)",
       "questionType": "single_correct",
       "options": [
         "$\\quad E_1-\\left(i_1+i_2\\right) R+i_1 r_1=0$",
@@ -206280,7 +206280,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "Figure shows a rectangular frame situated in a constant magnetic field. A wire BC of length 1 m is moved out with velocity $4 \\mathrm{~m} / \\mathrm{s}$. Magnetic field strength is 0.15 T . Force acting on the wire $B C$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me44g4di/1049ce0c-f1d2-4f30-8483-e05fa0c088e8/f657ec60-750c-11f0-99e8-732ef4e1806c/file-jaoe38c1me44g4dj.png)",
+      "questionText": "Figure shows a rectangular frame situated in a constant magnetic field. A wire BC of length 1 m is moved out with velocity $4 \\mathrm{~m} / \\mathrm{s}$. Magnetic field strength is 0.15 T . Force acting on the wire $B C$ is\n\n![fig](/question-assets/mht-cet-pyq/img_565c973a9b0e31ad16a2c7e9.png)",
       "questionType": "single_correct",
       "options": [
         "18 N",
@@ -206336,7 +206336,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "In the diagram, the total electric flux through the closed surface ' S ' is\n\n[Given $\\mathrm{q}=$ charge\n\n$\\varepsilon_0=$ permittivity of free space]\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5fsnlf/fb6f42be-0202-4690-8b1c-0ea3d76019a8/1ffeebe0-75c6-11f0-bd09-0b812732f721/file-jaoe38c1me5fsnmn.png)",
+      "questionText": "In the diagram, the total electric flux through the closed surface ' S ' is\n\n[Given $\\mathrm{q}=$ charge\n\n$\\varepsilon_0=$ permittivity of free space]\n![fig](/question-assets/mht-cet-pyq/img_852c7071e4eb79cc32a080f2.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{q}{\\varepsilon_0}$",
@@ -206877,7 +206877,7 @@
         "$\\frac{\\mathrm{R}}{(\\mu+1)}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me43yjfx/75a9dcbb-b127-4f94-ab87-4797b951e730/0d6af9d0-750b-11f0-99e8-732ef4e1806c/file-jaoe38c1me43yjfy.png)\n\nGiven: Radius of sphere $=\\mathrm{R}$\n\nRefractive index of the medium $=\\mu$\n\nWe know,\n\n$$ \\begin{aligned} & \\frac{\\mu_2}{v}-\\frac{\\mu_1}{u}=\\frac{\\mu_2-\\mu_1}{r} \\\\ & \\frac{\\mu}{\\infty}+\\frac{1}{d}=\\frac{\\mu-1}{R} \\ldots(\\because v=\\infty \\text { and } u=-d) \\end{aligned} $$\n\nSolving for d , we get\n\n$$ d=\\frac{R}{\\mu-1} $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_60775cf00f53d7e4b91e99c9.png)\n\nGiven: Radius of sphere $=\\mathrm{R}$\n\nRefractive index of the medium $=\\mu$\n\nWe know,\n\n$$ \\begin{aligned} & \\frac{\\mu_2}{v}-\\frac{\\mu_1}{u}=\\frac{\\mu_2-\\mu_1}{r} \\\\ & \\frac{\\mu}{\\infty}+\\frac{1}{d}=\\frac{\\mu-1}{R} \\ldots(\\because v=\\infty \\text { and } u=-d) \\end{aligned} $$\n\nSolving for d , we get\n\n$$ d=\\frac{R}{\\mu-1} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -206896,7 +206896,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "A thin rod of length ' 4 L ' and mass ' 4 m ' is bent at the points as shown in the figure. The moment of inertia of the rod about an axis passing through point ' $O$ ' and perpendicular to plane of the paper is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me3y7o6z/024c798f-189a-4a6e-9f60-f88d063a96d4/9498ced0-74f4-11f0-bd0f-3dafa10a0473/file-jaoe38c1me3y7o71.png)",
+      "questionText": "A thin rod of length ' 4 L ' and mass ' 4 m ' is bent at the points as shown in the figure. The moment of inertia of the rod about an axis passing through point ' $O$ ' and perpendicular to plane of the paper is\n\n![fig](/question-assets/mht-cet-pyq/img_2adc71469bd2351e166ed947.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\mathrm{mL}^2}{3}$",
@@ -206905,7 +206905,7 @@
         "$\\frac{\\mathrm{mL}^2}{24}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "After bending, length of each segment is ' $L$ ' as shown in figure.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5gdxb0/b947d11d-f0e0-4c43-b1ba-3c6d9ef146de/6f76a1c0-75c8-11f0-bd09-0b812732f721/file-jaoe38c1me5gdxb1.png)\n\nConsider only the system of two segments forming the V shape (viz., $\\mathrm{OAB})$\n\nFor the axis passing through O and perpendicular to the plane of paper,\n\nM.I. of $\\operatorname{rod} \\mathrm{OA}=\\frac{\\mathrm{mL}^2}{3}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\nNow, distance of centre of rod AB , from O is,\n\n$$ \\begin{aligned} \\mathrm{h} & =\\sqrt{\\frac{\\mathrm{L}^2}{4}+\\mathrm{L}^2} \\\\ & =\\sqrt{\\frac{5 \\mathrm{~L}^2}{4}} \\\\ & =\\frac{\\sqrt{5} \\mathrm{~L}}{2} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5geoj5/27ab3d00-91c7-49d0-841e-6a0977a8175f/847eb210-75c8-11f0-bd09-0b812732f721/file-jaoe38c1me5geoj6.png)\n\nUsing theorem of parallel, axes,\n\n$$ \\begin{aligned} \\text { M.I. of } \\mathrm{AB} & =\\frac{\\mathrm{mL}^2}{12}+\\mathrm{mh}^2 \\\\ & =\\frac{\\mathrm{mL}^2}{12}+\\frac{5 \\mathrm{~mL}^2}{4} \\\\ & =\\frac{4 \\mathrm{~mL}^2}{3} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom equations (i) and (ii),\n\n$$ \\begin{array}{ll} & \\mathrm{I}_{\\mathrm{OAB}}=\\frac{\\mathrm{mL}^2}{3}+\\frac{4 \\mathrm{~mL}^2}{3}=\\frac{5 \\mathrm{~mL}^2}{3} \\\\ & \\text { Similarly, } \\mathrm{I}_{\\mathrm{OCD}}=\\frac{5 \\mathrm{~mL}^2}{3} \\\\ \\therefore \\quad & \\mathrm{I}_{\\mathrm{net}}=\\frac{10 \\mathrm{~mL}^2}{3} \\end{array} $$",
+      "explanation": "After bending, length of each segment is ' $L$ ' as shown in figure.\n\n![fig](/question-assets/mht-cet-pyq/img_c1c59ea1932f5a721f52f981.png)\n\nConsider only the system of two segments forming the V shape (viz., $\\mathrm{OAB})$\n\nFor the axis passing through O and perpendicular to the plane of paper,\n\nM.I. of $\\operatorname{rod} \\mathrm{OA}=\\frac{\\mathrm{mL}^2}{3}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\nNow, distance of centre of rod AB , from O is,\n\n$$ \\begin{aligned} \\mathrm{h} & =\\sqrt{\\frac{\\mathrm{L}^2}{4}+\\mathrm{L}^2} \\\\ & =\\sqrt{\\frac{5 \\mathrm{~L}^2}{4}} \\\\ & =\\frac{\\sqrt{5} \\mathrm{~L}}{2} \\end{aligned} $$\n\n![fig](/question-assets/mht-cet-pyq/img_532373f85310c014008467cf.png)\n\nUsing theorem of parallel, axes,\n\n$$ \\begin{aligned} \\text { M.I. of } \\mathrm{AB} & =\\frac{\\mathrm{mL}^2}{12}+\\mathrm{mh}^2 \\\\ & =\\frac{\\mathrm{mL}^2}{12}+\\frac{5 \\mathrm{~mL}^2}{4} \\\\ & =\\frac{4 \\mathrm{~mL}^2}{3} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nFrom equations (i) and (ii),\n\n$$ \\begin{array}{ll} & \\mathrm{I}_{\\mathrm{OAB}}=\\frac{\\mathrm{mL}^2}{3}+\\frac{4 \\mathrm{~mL}^2}{3}=\\frac{5 \\mathrm{~mL}^2}{3} \\\\ & \\text { Similarly, } \\mathrm{I}_{\\mathrm{OCD}}=\\frac{5 \\mathrm{~mL}^2}{3} \\\\ \\therefore \\quad & \\mathrm{I}_{\\mathrm{net}}=\\frac{10 \\mathrm{~mL}^2}{3} \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -206924,7 +206924,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "Four point masses, each of mass ' $m$ ' are arranged in $X-Y$ plane as shown in the figure. The moment of inertia of this system about $X$-axis is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me4158r6/e8b5dad6-0281-4de5-a2d4-4b28befd33e9/0c7a5940-7500-11f0-b9d6-63b7f9869b88/file-jaoe38c1me4158t0.png)",
+      "questionText": "Four point masses, each of mass ' $m$ ' are arranged in $X-Y$ plane as shown in the figure. The moment of inertia of this system about $X$-axis is\n\n![fig](/question-assets/mht-cet-pyq/img_a0e3d14c16a7d0b66feabe8d.png)",
       "questionType": "single_correct",
       "options": [
         "$3 \\mathrm{ma}^2$",
@@ -206952,7 +206952,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "Diode and resistance are connected as shown in figure. Out of the following statements which one is TRUE?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me41f3x9/026892d3-467a-4d96-86df-f24b9980805c/1ecc54d0-7501-11f0-b9d6-63b7f9869b88/file-jaoe38c1me41f3xa.png)",
+      "questionText": "Diode and resistance are connected as shown in figure. Out of the following statements which one is TRUE?\n\n![fig](/question-assets/mht-cet-pyq/img_f368f931c05cde853a2a00e8.png)",
       "questionType": "single_correct",
       "options": [
         "Diode $D_1$ and diode $D_2$ both are forward biased.",
@@ -207291,13 +207291,13 @@
       "questionText": "Which of the following is primary benzylic alcohol?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m2z1h/2c96288e-b295-4847-a85b-90bda5ad7a4f/b5ada150-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m2z1i.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m3bag/2644ed16-0e1b-4c43-8f7f-bb5f93c55e84/bf241d90-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m3bah.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m3mec/22199a68-c9a1-4d6e-a4f5-8898ed74b2f8/c7b89e40-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m3med.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m3xau/ace6d123-f3ad-4f85-bb74-2a976da0cb97/d024d670-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m3xav.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_f5222a678dedc4a5eca19596.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_5636fa3250f62f177cb889e0.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_7dd6b83aa8655306bbde9cab.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_7ddb30f88be3af781cf4ea1e.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m4fkq/2c038731-2cfd-45ff-9dc4-028210c59373/de4293a0-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m4fkr.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_63985c73dafe16a9f7af42dd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207381,7 +207381,7 @@
         "3 and 2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me451rgp/05cebfd5-d6bc-4d03-97bc-d024c512c494/502bc390-750f-11f0-99e8-732ef4e1806c/file-jaoe38c1me451rgq.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_150af8e6b59e7c7ef415d9bf.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207465,7 +207465,7 @@
         "Alkanol and Alkanal"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m12l5/17eb5313-2352-4f4e-8b25-cf4e6cb57690/80cca490-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m12l6.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_801d14da9e1ee981797b3e16.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207484,7 +207484,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "Identify the reagent ' R ' necessary to bring the following conversion.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5mci3w/315d10dd-320c-43a0-a82c-6d11defbff8a/beb07ec0-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5mci3x.png)",
+      "questionText": "Identify the reagent ' R ' necessary to bring the following conversion.\n\n![fig](/question-assets/mht-cet-pyq/img_c320b01e2654c157a3d07ffe.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{H}_2 \\mathrm{O}$",
@@ -207493,7 +207493,7 @@
         "$\\quad \\mathrm{KMnO}_4$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5mcyoa/505db36b-da1c-415f-a63a-4688a9d61491/cb7c8ea0-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5mcyob.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c41ae881097eeddbacb5c644.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207512,7 +207512,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "$$ \\text { Identify ' } A \\text { ' in the following reaction. } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5mdzso/8dc1494b-05ef-48f5-86ef-e0b53b0f1ee3/e8298f80-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5mdzsp.png)",
+      "questionText": "$$ \\text { Identify ' } A \\text { ' in the following reaction. } $$\n\n![fig](/question-assets/mht-cet-pyq/img_2a7e351b463a271d1f54b84c.png)",
       "questionType": "single_correct",
       "options": [
         "Acrylic acid",
@@ -207521,7 +207521,7 @@
         "Phthalic acid"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5megro/b178e6b8-4bf1-450a-92f6-638a632d4a8b/f545e240-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5megrp.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_418c4abcb6446ddf18a10bcf.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207540,7 +207540,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "What is the formal charge present on oxygen atom (numbered 1) in Lewis structure of $\\mathrm{CO}_2$ ?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5lzk3a/52a65a7d-271e-4331-b1e2-072caeb68d77/56b3d160-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5lzk3b.png)",
+      "questionText": "What is the formal charge present on oxygen atom (numbered 1) in Lewis structure of $\\mathrm{CO}_2$ ?\n\n![fig](/question-assets/mht-cet-pyq/img_21fa0ec6ea55922ab064ff2d.png)",
       "questionType": "single_correct",
       "options": [
         "0",
@@ -207661,7 +207661,7 @@
         "One"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m5qv5/0ef6b3e9-f690-455e-8e5a-a2717c61818f/02ca3b10-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5m5qv6.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_920d5d30ae55badeb1bdef7c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207689,7 +207689,7 @@
         "n-Butylamine"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The intermolecular forces of attraction are the strongest in primary amines and the weakest in tertiary amines.\n\nTherefore, the order of boiling point in amines:\n\n$$ 1^{\\circ}>2^{\\circ}>3^{\\circ} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5mqg0n/009deb74-7c09-454c-a83a-c3142fb92395/42671a70-75e1-11f0-950d-2da096ac086e/file-jaoe38c1me5mqg0o.png)",
+      "explanation": "The intermolecular forces of attraction are the strongest in primary amines and the weakest in tertiary amines.\n\nTherefore, the order of boiling point in amines:\n\n$$ 1^{\\circ}>2^{\\circ}>3^{\\circ} $$\n\n![fig](/question-assets/mht-cet-pyq/img_7fb4285a0f055abe993ce60b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -207963,10 +207963,10 @@
       "questionText": "$$ \\text { Which among the following is haloarene? } $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5lxan0/268ea9cd-1710-49c9-bab8-86979f93e522/17c855c0-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5lxan1.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5lxm7q/b29b6c7c-66bb-4224-8d3f-866d0f7d8dbf/20b99c70-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5lxm7r.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5lxx39/97a0c3b4-ee58-4e40-9803-0e2b7e669a30/29202f50-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5lxx3a.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5ly94p/80dd2049-a16f-40b0-bcb4-1f7240a7a1c0/326d2a90-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5ly94q.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_f1aeedef08282ccbb23bb904.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_55bc206e9f3eee1535112c75.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_32277b7d7616967c62147ef0.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_e17c4d86627e8d38a3a324e9.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "Refer to standard MHT CET solution.",
@@ -208016,7 +208016,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "Identify the product ' $C$ ' formed in the following series of reactions.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5lvuxa/803d13f5-123c-4d2b-b258-2a13f0bf51f9/efd596e0-75dd-11f0-950d-2da096ac086e/file-jaoe38c1me5lvuxb.png)",
+      "questionText": "Identify the product ' $C$ ' formed in the following series of reactions.\n\n![fig](/question-assets/mht-cet-pyq/img_46c556c194a11fa595304f8d.png)",
       "questionType": "single_correct",
       "options": [
         "Ethane",
@@ -208025,7 +208025,7 @@
         "Ethene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5lwe1o/ecc26519-b801-40a1-96de-1356f29a7dfd/fe9b2cd0-75dd-11f0-950d-2da096ac086e/file-jaoe38c1me5lwe1p.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_6f7a87692fb29734ae6bdbf0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -208137,7 +208137,7 @@
         "Propyl carbinol"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5luirn/0dca6a2b-ee25-4c97-b516-463ee1b811b1/caa29440-75dd-11f0-950d-2da096ac086e/file-jaoe38c1me5luirp.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_d5292e0675c2eba8e04f5c6e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -208156,7 +208156,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET PCB 2024 22Th April Morning Shift",
-      "questionText": "What is the IUPAC name of following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5mb13e/0ba50785-e352-4e31-9d64-bd54abdbec82/95bccaa0-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5mb13f.png)",
+      "questionText": "What is the IUPAC name of following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_d5bb4b92263bcc07c9b9b038.png)",
       "questionType": "single_correct",
       "options": [
         "3-Chloro-4-methyl-5-bromohept-1-ene",
@@ -208165,7 +208165,7 @@
         "5-Bromo-3-chloro-4-methylhept-1-ene"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5mbk6t/940dd1f9-c393-40bb-b887-646387b568e0/a47ce250-75df-11f0-950d-2da096ac086e/file-jaoe38c1me5mbk6u.png)\n\n$$ \\text { 5-Bromo-3-chloro-4-methylhept-1-ene } $$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_2a5814cc846295e1d104b89d.png)\n\n$$ \\text { 5-Bromo-3-chloro-4-methylhept-1-ene } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -208389,7 +208389,7 @@
         "$\\quad \\mathrm{NO}_3 \\rightarrow \\mathrm{NH}_4^{+}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1me5m27si/9de55f5b-143e-4377-a4e0-b1d5fb070814/a0a0fd20-75de-11f0-950d-2da096ac086e/file-jaoe38c1me5m27sj.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_91d2851a3879ee98b24bd16c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
