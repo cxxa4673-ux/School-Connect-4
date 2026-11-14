@@ -33947,7 +33947,7 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "Figure shows three resistor configurations R1, R2 and R3 connected to 3 V battery. If the power dissipated by the configuration R1, R2 and R3 is P1, P2 and P3, respectively, then\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkiqbst/5e436f62-090f-4e85-8216-43ece60e45f4/017cb5e0-dcf2-11ed-88c8-bd53f47e749e/file-1lgkiqbsu.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkir7jc/697a3de8-aba1-4c78-a19c-cd3dcf8ba194/1a00cd90-dcf2-11ed-8877-b7080ed8ce1c/file-1lgkir7jd.png)",
+      "questionText": "Figure shows three resistor configurations R1, R2 and R3 connected to 3 V battery. If the power dissipated by the configuration R1, R2 and R3 is P1, P2 and P3, respectively, then\n\n![fig](/question-assets/jee-advanced-pyq/img_63d69f5cb1018b0e73d5d630.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_034b3f305bd7d2a197a452aa.png)",
       "questionType": "single_correct",
       "options": [
         "P1 > P2 > P3",
@@ -33956,7 +33956,7 @@
         "P3 > P2 > P1"
       ],
       "correctOptionIndex": 2,
-      "explanation": "We know that $$P = {{{V^2}} \\over R}$$\n\nIf potential is constant we have\n\n$$P \\propto {1 \\over R}$$\n\nCase I\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkixrs6/820fa9e1-7cea-47ff-a6cc-a9a466f68e6c/d07f1860-dcf2-11ed-8877-b7080ed8ce1c/file-1lgkixrs7.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkiybe1/936d1fb1-a7f6-4c1b-8e1a-6798279a5dcb/dfa48190-dcf2-11ed-8877-b7080ed8ce1c/file-1lgkiybe2.png)\n\nHence, this is a clear case of wheat stone bridge R$$_1$$ = 1 $$\\Omega$$\n\nCase II\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkj3cmq/c8b67254-17ec-4a24-bfd6-acd64000ff60/6ba5b920-dcf3-11ed-8877-b7080ed8ce1c/file-1lgkj3cmr.png)\n\nEquivalent resistance (R$$_2$$)\n\n$$\\therefore$$ $${1 \\over {{R_2}}} = {1 \\over 2} + {1 \\over 1} + {1 \\over 2} = {{1 + 2 + 1} \\over 2} = {4 \\over 2} = 2\\,\\Omega $$\n\nHence, $${R_2} = {1 \\over 2} = 0.5\\,\\Omega $$\n\nIt is clear that the equivalent resistance (R$$_2$$) will be less than 1 $$\\Omega$$.\n\nCase III\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkj3txg/6ee946b8-3cb9-4d09-b02d-54f1677255c6/79027040-dcf3-11ed-8877-b7080ed8ce1c/file-1lgkj3txh.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkj4le4/55a4e0c4-a57d-4b2b-a968-3882198871fa/8e3958c0-dcf3-11ed-8877-b7080ed8ce1c/file-1lgkj4le5.png)\n\nHence, R$$_3$$ = 2 $$\\Omega$$\n\nSince, R$$_2$$ < R$$_1$$ < R$$_2$$\n\n$$\\therefore$$ P$$_2$$ > P$$_1$$ > P$$_3$$ ($$ \\because $$ $$P \\propto {1 \\over R}$$)",
+      "explanation": "We know that $$P = {{{V^2}} \\over R}$$\n\nIf potential is constant we have\n\n$$P \\propto {1 \\over R}$$\n\nCase I\n\n![fig](/question-assets/jee-advanced-pyq/img_ac3763dca221116d4f4d4766.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_665796f3ddb5eae09d4698a2.png)\n\nHence, this is a clear case of wheat stone bridge R$$_1$$ = 1 $$\\Omega$$\n\nCase II\n\n![fig](/question-assets/jee-advanced-pyq/img_a9553e28b56c4e402f1b1f7b.png)\n\nEquivalent resistance (R$$_2$$)\n\n$$\\therefore$$ $${1 \\over {{R_2}}} = {1 \\over 2} + {1 \\over 1} + {1 \\over 2} = {{1 + 2 + 1} \\over 2} = {4 \\over 2} = 2\\,\\Omega $$\n\nHence, $${R_2} = {1 \\over 2} = 0.5\\,\\Omega $$\n\nIt is clear that the equivalent resistance (R$$_2$$) will be less than 1 $$\\Omega$$.\n\nCase III\n\n![fig](/question-assets/jee-advanced-pyq/img_c02ea7912126eff2a263d5b9.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_7a748abd300f35e749ef15be.png)\n\nHence, R$$_3$$ = 2 $$\\Omega$$\n\nSince, R$$_2$$ < R$$_1$$ < R$$_2$$\n\n$$\\therefore$$ P$$_2$$ > P$$_1$$ > P$$_3$$ ($$ \\because $$ $$P \\propto {1 \\over R}$$)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -34037,7 +34037,7 @@
         "equal but not 30$$^\\circ$$ for both the colours"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lgkjizin/3d46bf0d-50ac-4432-9782-21b053623fef/1e76bdf0-dcf5-11ed-85ee-bd5aa9f0ed3f/file-1lgkjizio.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgkjjq2g/7a6f39f1-094e-4711-81e6-a553b2a7114a/32f92380-dcf5-11ed-8877-b7080ed8ce1c/file-1lgkjjq2h.png)\n\nFor minimum deviation, the ray in the prism is parallel to base of the prism. This condition does not depend on the colour (i.e., wavelength of incident radiation. So, both the cases, by geometry, $$r=30^\\circ$$.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_692971046b42a738ae2134b2.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_8e69e4d9b08b8d1cfa7491db.png)\n\nFor minimum deviation, the ray in the prism is parallel to base of the prism. This condition does not depend on the colour (i.e., wavelength of incident radiation. So, both the cases, by geometry, $$r=30^\\circ$$.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -34058,7 +34058,7 @@
       "questionText": "A spherically symmetric gravitational system of particles has a mass density\n\n$$\\rho = \\left\\{ {\\matrix{\n {{\\rho _0}} & {for} & {r \\le R} \\cr\n 0 & {for} & {r > R} \\cr\n\n } } \\right.$$\n\nWhere $$\\rho_0$$ is a constant. A test mass can undergo circular motion under the influence of the gravitational field of particles. Its speed V as a function of distance $$r(0 < r < \\infty)$$ from the centre of the system is represented by",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgklpy4g/36e5c537-dbd6-405c-a7c7-57098bba23d2/b24f2000-dcfd-11ed-b5ad-97b01a9acc6f/file-1lgklpy4h.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b27a79466a2c34a7ed1acdc0.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/1lgklql4g/af03d53c-fe59-4e24-b120-ea3c2b45a47c/c4137700-dcfd-11ed-8c7b-9d434a19d7bf/file-1lgklql4h.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/1lgklr2bh/737a72d3-7f92-435a-ad25-b8649a6c8b8a/d15be2d0-dcfd-11ed-8c7b-9d434a19d7bf/file-1lgklr2bi.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/1lgklrilh/cf921c98-db21-4df1-9c3d-fb0fac2b7d17/ddeee150-dcfd-11ed-8c7b-9d434a19d7bf/file-1lgklrili.png)"
@@ -34473,16 +34473,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg6p8osi/b93020c7-2598-4e68-923d-52dc8bd62a46/7dc51620-d558-11ed-a8c9-174ee3544ddd/file-1lg6p8osj.png)\n\nThe structure of the product I is :",
+      "questionText": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\n\n![fig](/question-assets/jee-advanced-pyq/img_a0b64d5a921fc24172fb993c.png)\n\nThe structure of the product I is :",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg958qhd/fe6a9547-2bed-44f6-9b1e-690640fc3253/a270e810-d6b0-11ed-8608-b9646d8e6014/file-1lg958qhe.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95bhxj/f0c37107-7537-43ef-a887-c934eb0571ca/ef435970-d6b0-11ed-89f6-65b3651d9edd/file-1lg95bhxk.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95bxym/f9abf674-6cc8-4262-8736-ceb66ec8b315/fba583f0-d6b0-11ed-89f6-65b3651d9edd/file-1lg95bxyn.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95ccjv/47bbb134-386a-4797-92b9-90045af70f90/06eaa5b0-d6b1-11ed-89f6-65b3651d9edd/file-1lg95ccjw.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_c777b26b95942c58bf5cba8b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_6425948198fc77353ccddb37.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a9c21b0ac6c48803d88d6f70.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2ba43f77451da11b87b23a61.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lg95eac3/34ddc079-70da-4e85-95c0-2270385d49b2/3cd2b230-d6b1-11ed-8608-b9646d8e6014/file-1lg95eac4.png)\n\nHex-3-ynal on reduction with sodium borohydride produces an alcohol.\n\nThe $$-$$OH group of alcohol reacts with phosphorus tribromide to form alkyl bromide (compound I).",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_42b790911a4c40a64c102bc7.png)\n\nHex-3-ynal on reduction with sodium borohydride produces an alcohol.\n\nThe $$-$$OH group of alcohol reacts with phosphorus tribromide to form alkyl bromide (compound I).",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -34500,16 +34500,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg6p8osi/b93020c7-2598-4e68-923d-52dc8bd62a46/7dc51620-d558-11ed-a8c9-174ee3544ddd/file-1lg6p8osj.png)\n\nThe structure of compounds J and K, respectively, are:",
+      "questionText": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\n\n![fig](/question-assets/jee-advanced-pyq/img_a0b64d5a921fc24172fb993c.png)\n\nThe structure of compounds J and K, respectively, are:",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95lsjy/21aafbaa-7bac-4312-b862-825ee2993e94/0d8f6ee0-d6b2-11ed-8608-b9646d8e6014/file-1lg95lsjz.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95m5wb/681c497c-b97c-47ba-a9f0-0f7d2d22604c/17de22b0-d6b2-11ed-8608-b9646d8e6014/file-1lg95m5wc.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95migs/fcfd38e0-2e6e-4ea3-9365-9d6864bce7de/2193a3c0-d6b2-11ed-8608-b9646d8e6014/file-1lg95migt.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg95n3ua/f1b7b044-31fc-40c5-b14b-9014e80a93c7/3216a120-d6b2-11ed-8608-b9646d8e6014/file-1lg95n3ub.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_28d79df58d2d5ea5496840fa.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_29749108c09ea67bc4a9aa85.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2fa614e41bcad69a9f560725.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_f32f52bf565124e7fd1f74cd.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lg95txol/f68eae54-ce27-4f0b-8124-bea5b733146e/effecf50-d6b2-11ed-8608-b9646d8e6014/file-1lg95txom.png)\n\nThe alkyl bromide reacts with Mg to form alkyl magnesium bromide (Grignard reagent) which attacks carbon dioxide followed by hydrolysis to form a carboxylic acid (compound J).\n\nIt reacts with thionyl chloride (compound K) to form acid chloride.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_97c8de7453de017c1c422b60.png)\n\nThe alkyl bromide reacts with Mg to form alkyl magnesium bromide (Grignard reagent) which attacks carbon dioxide followed by hydrolysis to form a carboxylic acid (compound J).\n\nIt reacts with thionyl chloride (compound K) to form acid chloride.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34527,16 +34527,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg6p8osi/b93020c7-2598-4e68-923d-52dc8bd62a46/7dc51620-d558-11ed-a8c9-174ee3544ddd/file-1lg6p8osj.png)\n\nThe structure of product L is :",
+      "questionText": "In the following reaction sequence, products I, J and L are formed. K represents a reagent.\n\n![fig](/question-assets/jee-advanced-pyq/img_a0b64d5a921fc24172fb993c.png)\n\nThe structure of product L is :",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg6pcg4h/2ad7d9f5-ea9f-4cf9-af66-44c86f39001d/e64fc820-d558-11ed-a8c9-174ee3544ddd/file-1lg6pcg4i.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg6pda4y/11fb1201-395f-46a1-bf37-e4e9241bb4cc/fd7ed720-d558-11ed-a8c9-174ee3544ddd/file-1lg6pda4z.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg6pdq75/b164f78d-40ca-4de7-a6d8-924bd6ec79f9/09e6f510-d559-11ed-a8c9-174ee3544ddd/file-1lg6pdq76.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg6peal2/3062894c-06d0-42aa-aad9-c5981af4b196/19a67b60-d559-11ed-a8c9-174ee3544ddd/file-1lg6peal3.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_21a864e292bd88c6b3f0eba2.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_42f01cc0a46544c0b980dd3e.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_c62ae168ba81d1035b63db3f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_bf24fd0a4f0e9024285480bd.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lg6ph5f4/85089cbe-ce8c-4e3e-a385-d5626d32dd34/69167b00-d559-11ed-a8c9-174ee3544ddd/file-1lg6ph5f5.png)\n\nAcid chloride which on hydrogenation with Pd supported on barium sulphate partially poisoned with quinoline to form compound L. Here, a triple bond is selectively reduced to a double bond which has $$cis$$ configuration.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_0dc5f70b2ca975a6b940e431.png)\n\nAcid chloride which on hydrogenation with Pd supported on barium sulphate partially poisoned with quinoline to form compound L. Here, a triple bond is selectively reduced to a double bond which has $$cis$$ configuration.",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -34581,7 +34581,7 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "The correct statement(s) concerning the structures E, F and G is(are) :\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg94vmxn/28af962c-06cc-4ec2-a826-fd939f61eacc/362e7ab0-d6af-11ed-89f6-65b3651d9edd/file-1lg94vmxo.png)",
+      "questionText": "The correct statement(s) concerning the structures E, F and G is(are) :\n\n![fig](/question-assets/jee-advanced-pyq/img_5c479ab630c0f8eec2071103.png)",
       "questionType": "multi_correct",
       "options": [
         "E, F and G are resonance structures.",
@@ -34699,7 +34699,7 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "The correct statement(s) about the compound given below is(are):\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg94ninp/2e60ee92-d515-4dd0-89fe-79437490b1db/54678f40-d6ae-11ed-89f6-65b3651d9edd/file-1lg94ninq.png)",
+      "questionText": "The correct statement(s) about the compound given below is(are):\n\n![fig](/question-assets/jee-advanced-pyq/img_dedd446a5cba5279edee19ea.png)",
       "questionType": "multi_correct",
       "options": [
         "The compound is optically active.",
@@ -34708,7 +34708,7 @@
         "The compound possesses axis of symmetry."
       ],
       "correctOptionIndex": 0,
-      "explanation": "We know that following are the cases when a compound is optically inactive:\n\n1. When it does not have a chiral carbon atom e.g., Methyl bromide\n\n2. When it has a plane or axis of symmetry e.g., Tartaric acid (these compounds are called as Meso compounds)\n\n3. When it forms a racemic mixture e.g.: Equimolar mixture of d-Lactic acid and l-Lactic acid.\n\nThe given compound possesses an axis of symmetry\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg94r1z1/210adddc-5648-4cde-b0b4-6f10ad06bc43/b6c0b6d0-d6ae-11ed-89f6-65b3651d9edd/file-1lg94r1z2.png)",
+      "explanation": "We know that following are the cases when a compound is optically inactive:\n\n1. When it does not have a chiral carbon atom e.g., Methyl bromide\n\n2. When it has a plane or axis of symmetry e.g., Tartaric acid (these compounds are called as Meso compounds)\n\n3. When it forms a racemic mixture e.g.: Equimolar mixture of d-Lactic acid and l-Lactic acid.\n\nThe given compound possesses an axis of symmetry\n\n![fig](/question-assets/jee-advanced-pyq/img_adf4dc18189f139dfcd293b2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34730,16 +34730,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 1 Offline",
-      "questionText": "The major product of the following reaction is:\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg870gif/a7dc522f-c59f-4d96-a64f-17cba805f2ca/c5dfea70-d62a-11ed-8aa5-3d8518058bec/file-1lg870gig.png)",
+      "questionText": "The major product of the following reaction is:\n\n![fig](/question-assets/jee-advanced-pyq/img_1e84848e368a1c42828c95b3.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg870zhs/17c493ac-465a-4815-bfbe-b4506f3e548f/d48993f0-d62a-11ed-a810-4d71dabfb4ba/file-1lg870zht.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg871nvl/b8a30a49-26e9-41b4-b00f-c8173840f302/e75fa910-d62a-11ed-a810-4d71dabfb4ba/file-1lg871nvm.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg872a2r/b2476fd3-733b-4269-a3e8-d0ba110e7728/f8859d30-d62a-11ed-a810-4d71dabfb4ba/file-1lg872a2s.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lg872tf1/cf36844c-9074-4b5a-90fc-db98b4390f7e/077661d0-d62b-11ed-a810-4d71dabfb4ba/file-1lg872tf2.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_6b714e2dd3c48947316b3cb5.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_30ca3e968b465f242644586c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_9d787e3fb8d73e90e4609435.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_68cc6bcde249c73de8b3fb2c.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Alkyl halides undergo nucleophilic substitution more readily than aryl halides due to partial double bond character between aryl carbon and halogen. Hence, substitution occurs more readily in the side chain rather than in the ring. PhS$$^-$$ is a strong nucleophile and dimethylformamide (DMF) is a highly polar aprotic solvent. Hence, nucleophilic substitution (S$$_\\mathrm{N}2$$) takes place at 2$$^\\circ$$ benzylic carbon. Stereochemically, it involves inversion of configuration at benzylic carbon atom.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg87c96w/4d30c3ab-e61f-4d6d-a00f-ae9d22605c46/0dee0080-d62c-11ed-a810-4d71dabfb4ba/file-1lg87c96x.png)\n\nAlkyl group exhibit neighbouring group participation or anchimeric assistance from aryl group but deactivation by $$-$$NO$$_2$$ and $$-$$F makes S$$_\\mathrm{N}1$$ difficult and retention of configuration at chiral carbon does not takes place.",
+      "explanation": "Alkyl halides undergo nucleophilic substitution more readily than aryl halides due to partial double bond character between aryl carbon and halogen. Hence, substitution occurs more readily in the side chain rather than in the ring. PhS$$^-$$ is a strong nucleophile and dimethylformamide (DMF) is a highly polar aprotic solvent. Hence, nucleophilic substitution (S$$_\\mathrm{N}2$$) takes place at 2$$^\\circ$$ benzylic carbon. Stereochemically, it involves inversion of configuration at benzylic carbon atom.\n\n![fig](/question-assets/jee-advanced-pyq/img_81c937a4658582c9535465cb.png)\n\nAlkyl group exhibit neighbouring group participation or anchimeric assistance from aryl group but deactivation by $$-$$NO$$_2$$ and $$-$$F makes S$$_\\mathrm{N}1$$ difficult and retention of configuration at chiral carbon does not takes place.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34766,7 +34766,7 @@
         "Statement 1 is False, Statement 2 is True."
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lg6ow6bf/ff85daa2-45dc-4401-b2e3-956a7a0fc47c/21c9fcb0-d557-11ed-a8c9-174ee3544ddd/file-1lg6ow6bg.png)\n\nBromine orientation is controlled by its mesomeric effect. Its stabilisation of arenium ion by +M activity.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg6oxz2n/c1278a6b-ce60-4aed-88dc-7748ef4cae20/53cfc5f0-d557-11ed-a8c9-174ee3544ddd/file-1lg6oxz2o.png)\n\nIn bromobenzene, the inductive effect of the bromo group is more dominant than the mesomeric effect in directing the incoming electrophile at para position. As a result, only mono substitution of bromobenzene takes place.",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_717f73bb4efa333f0eef4c96.png)\n\nBromine orientation is controlled by its mesomeric effect. Its stabilisation of arenium ion by +M activity.\n\n![fig](/question-assets/jee-advanced-pyq/img_805d0245b787b217fa080ecc.png)\n\nIn bromobenzene, the inductive effect of the bromo group is more dominant than the mesomeric effect in directing the incoming electrophile at para position. As a result, only mono substitution of bromobenzene takes place.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -34793,7 +34793,7 @@
         "2.7 $$\\times$$ 10$$^{-2}$$ M"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Weak monoacidic base, e.g., BOH is neutralised as follows:\n\nBOH + HCl $$\\to$$ BCl + H$$_2$$O\n\nAt the equivalence point, all BOH get converted into the salt. The concentration of H$$^+$$ (or pH of solution) is due to hydrolysis of the resultant salt (BCl, cationic hydrolysis here.)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg94ilt5/dfd32efd-30aa-4bff-84b7-0e2195de3f36/cbcb2d90-d6ad-11ed-bed1-af88ff705dba/file-1lg94ilt6.png)\n\nVolume of HCl used up,\n\n$${V_a} = {{{N_b}{V_b}} \\over {{N_a}}}$$\n\n$${V_a} = {{2.5 \\times 2 \\times 15} \\over {2 \\times 5}}$$\n\n$${V_a} = 7.5$$\n\nConcentration of salt,\n\n$$[BCl] = {{conc.\\,of\\,base} \\over {total\\,volume}}$$\n\n$$ = {{2 \\times 2.5} \\over {5(7.5 + 2.5)}} = {1 \\over {10}} = 0.1$$\n\n$${K_h} = {{C{h^2}} \\over {1 - h}} = {{{K_w}} \\over {{K_b}}} = {{{{10}^{ - 14}}} \\over {{{10}^{ - 12}}}}$$\n\n$$ = {10^{ - 2}} = {{0.1 \\times {h^2}} \\over {1 - h}}$$ ..... (i)\n\n(h should be estimated whether that can be neglected or not.)\n\nOn calculating, $$h = 0.27$$ (significant, not negligible)\n\n$$[{H^ + }] = Ch = 0.1 \\times 0.27 = 2.7 \\times {10^{ - 2}}$$ M",
+      "explanation": "Weak monoacidic base, e.g., BOH is neutralised as follows:\n\nBOH + HCl $$\\to$$ BCl + H$$_2$$O\n\nAt the equivalence point, all BOH get converted into the salt. The concentration of H$$^+$$ (or pH of solution) is due to hydrolysis of the resultant salt (BCl, cationic hydrolysis here.)\n\n![fig](/question-assets/jee-advanced-pyq/img_48c141ad5b71fb715d9022bf.png)\n\nVolume of HCl used up,\n\n$${V_a} = {{{N_b}{V_b}} \\over {{N_a}}}$$\n\n$${V_a} = {{2.5 \\times 2 \\times 15} \\over {2 \\times 5}}$$\n\n$${V_a} = 7.5$$\n\nConcentration of salt,\n\n$$[BCl] = {{conc.\\,of\\,base} \\over {total\\,volume}}$$\n\n$$ = {{2 \\times 2.5} \\over {5(7.5 + 2.5)}} = {1 \\over {10}} = 0.1$$\n\n$${K_h} = {{C{h^2}} \\over {1 - h}} = {{{K_w}} \\over {{K_b}}} = {{{{10}^{ - 14}}} \\over {{{10}^{ - 12}}}}$$\n\n$$ = {10^{ - 2}} = {{0.1 \\times {h^2}} \\over {1 - h}}$$ ..... (i)\n\n(h should be estimated whether that can be neglected or not.)\n\nOn calculating, $$h = 0.27$$ (significant, not negligible)\n\n$$[{H^ + }] = Ch = 0.1 \\times 0.27 = 2.7 \\times {10^{ - 2}}$$ M",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -35094,7 +35094,7 @@
         "Statement - 1 is False, Statement - 2 is True"
       ],
       "correctOptionIndex": 0,
-      "explanation": "With increase in the atomic number, the proton-proton electrostatic repulsion begins to overcome attractive forces involving proton and neutrons in heavier nuclides. The stability relationship can be represented by a line with a slope of 45$$^\\circ$$, i.e., the maximum stability is attained when N = Z. Right of the curve a radioactive nuclide would be neutron rich and would decay by $$\\beta$$-emission to produce a daughter nucleus with a lower n/p ratio. For heavier nuclides, p-p repulsions start to offset the attractive forces and an excess of neutrons over protons, is required for stability.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg6or3um/5a0a5387-f76d-4f65-82d6-174d2ba41bbf/94d675e0-d556-11ed-a8c9-174ee3544ddd/file-1lg6or3un.png)",
+      "explanation": "With increase in the atomic number, the proton-proton electrostatic repulsion begins to overcome attractive forces involving proton and neutrons in heavier nuclides. The stability relationship can be represented by a line with a slope of 45$$^\\circ$$, i.e., the maximum stability is attained when N = Z. Right of the curve a radioactive nuclide would be neutron rich and would decay by $$\\beta$$-emission to produce a daughter nucleus with a lower n/p ratio. For heavier nuclides, p-p repulsions start to offset the attractive forces and an excess of neutrons over protons, is required for stability.\n\n![fig](/question-assets/jee-advanced-pyq/img_50fa137d6139eebe814c78d9.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -35476,7 +35476,7 @@
         "$${C_1}$$ and $${C_2}$$ neither intersect nor touch each other"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given that,\n\n$${C_1}:{y^2} = 4x$$\n\n$${C^2}:{x^2} + {y^2} - 6x + 1 = 0$$\n\nPutting $${y^2} = 4x$$ in $${x^2} + {y^2} - 6x + 1 = 0$$, we get\n\n$${x^2} + 4x - 6x + 1 = 0 \\Rightarrow {(x - 1)^2} = 0$$\n\n$$x = 1$$\n\nputting $$x = 1$$ in $${y^2} = 4x$$ we get $$y = \\, \\pm ~2$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgg71znh/3aedb621-8e24-424a-beeb-a845d8111408/35aa26d0-da91-11ed-b475-959e4e33238c/file-1lgg71zni.png)\n\nSo, the curves touches each other at two points (1, 2) and (1, $$-$$2),",
+      "explanation": "Given that,\n\n$${C_1}:{y^2} = 4x$$\n\n$${C^2}:{x^2} + {y^2} - 6x + 1 = 0$$\n\nPutting $${y^2} = 4x$$ in $${x^2} + {y^2} - 6x + 1 = 0$$, we get\n\n$${x^2} + 4x - 6x + 1 = 0 \\Rightarrow {(x - 1)^2} = 0$$\n\n$$x = 1$$\n\nputting $$x = 1$$ in $${y^2} = 4x$$ we get $$y = \\, \\pm ~2$$\n\n![fig](/question-assets/jee-advanced-pyq/img_d0247941ad57f79ece793265.png)\n\nSo, the curves touches each other at two points (1, 2) and (1, $$-$$2),",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -35701,7 +35701,7 @@
         "$${1 \\over {PS}} + {1 \\over {ST}} > {4 \\over {QR}}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "As S is not the centre of the circumcircle, there for PS $$\\ne$$ ST and QS $$\\ne$$ SR\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgg7hqbg/df54dc17-c1f4-447a-9ac7-78933159026f/eb668bc0-da92-11ed-b475-959e4e33238c/file-1lgg7hqbh.png)\n\nAlso, (PS)(ST) = (QS)(SR)\n\n[$$\\therefore$$ from the properties of two intersecting chords in a circle]\n\n$$\\Rightarrow$$ A.M $$\\ge$$ G.M\n\nWe get $${{{1 \\over {PS}} + {1 \\over {ST}}} \\over 2} \\ge \\sqrt {{1 \\over {PS}} \\times {1 \\over {ST}}} $$\n\nor\n\n$${1 \\over {PS}} + {1 \\over {ST}} \\ge {2 \\over {\\sqrt {QS \\times SR} }}$$\n\n$${{QS + SR} \\over 2} \\ge \\sqrt {QS \\times SR} $$ ..... (i)\n\n$${1 \\over {\\sqrt {QS \\times SR} }} \\ge {2 \\over {QR}}$$ .... (ii)\n\n$$ \\Rightarrow {1 \\over {PS}} + {1 \\over {ST}} \\ge {4 \\over {QR}}$$ From (i) and (ii)",
+      "explanation": "As S is not the centre of the circumcircle, there for PS $$\\ne$$ ST and QS $$\\ne$$ SR\n\n![fig](/question-assets/jee-advanced-pyq/img_7038894fcb0ee54db5ff4414.png)\n\nAlso, (PS)(ST) = (QS)(SR)\n\n[$$\\therefore$$ from the properties of two intersecting chords in a circle]\n\n$$\\Rightarrow$$ A.M $$\\ge$$ G.M\n\nWe get $${{{1 \\over {PS}} + {1 \\over {ST}}} \\over 2} \\ge \\sqrt {{1 \\over {PS}} \\times {1 \\over {ST}}} $$\n\nor\n\n$${1 \\over {PS}} + {1 \\over {ST}} \\ge {2 \\over {\\sqrt {QS \\times SR} }}$$\n\n$${{QS + SR} \\over 2} \\ge \\sqrt {QS \\times SR} $$ ..... (i)\n\n$${1 \\over {\\sqrt {QS \\times SR} }} \\ge {2 \\over {QR}}$$ .... (ii)\n\n$$ \\Rightarrow {1 \\over {PS}} + {1 \\over {ST}} \\ge {4 \\over {QR}}$$ From (i) and (ii)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -36344,16 +36344,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 2 Offline",
-      "questionText": "A tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewve3n/908bb135-d570-4e26-959e-552a8b472b89/9a38a730-d9dc-11ed-af1f-bf7b0ee7d77a/file-1lgewve3o.png)\n\nCompound H is formed by the reaction of",
+      "questionText": "A tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M.\n\n![fig](/question-assets/jee-advanced-pyq/img_cf96cb5c62fdb5bb0c9fd7f3.png)\n\nCompound H is formed by the reaction of",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgex3g7y/8495c10c-2818-4b53-bd19-ebd978f023a9/7a54efe0-d9dd-11ed-af1f-bf7b0ee7d77a/file-1lgex3g7z.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgex3t9b/5b3bb250-f095-4f15-95e1-743533556998/846736f0-d9dd-11ed-af1f-bf7b0ee7d77a/file-1lgex3t9c.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgex4652/4af583d8-a73b-4a03-96e3-e5f94133b61c/8e5aab60-d9dd-11ed-af1f-bf7b0ee7d77a/file-1lgex4653.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgex4hv6/5182317c-6c01-474e-9b01-559b7f181e94/97696520-d9dd-11ed-af1f-bf7b0ee7d77a/file-1lgex4hv7.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_3d33ac499940b29424992d1c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d847a19668542bf157a627f8.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_57693476d4ae9fe5bcb915f9.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d362a87a605575170cb93e30.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Compound H (a tertiary alcohol) is formed by the reaction of acetophenone PhCOCH$$_3$$ with benzyl magnesium bromide PhCH$$_2$$MgBr.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgex90tu/8c82fae0-06c7-4a7f-a6d7-644b08de039e/154bf520-d9de-11ed-af1f-bf7b0ee7d77a/file-1lgex90tv.png)",
+      "explanation": "Compound H (a tertiary alcohol) is formed by the reaction of acetophenone PhCOCH$$_3$$ with benzyl magnesium bromide PhCH$$_2$$MgBr.\n\n![fig](/question-assets/jee-advanced-pyq/img_18475259b298efdd5a42cfe8.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -36371,16 +36371,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 2 Offline",
-      "questionText": "A tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewve3n/908bb135-d570-4e26-959e-552a8b472b89/9a38a730-d9dc-11ed-af1f-bf7b0ee7d77a/file-1lgewve3o.png)\n\nThe structure of compound I is :",
+      "questionText": "A tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M.\n\n![fig](/question-assets/jee-advanced-pyq/img_cf96cb5c62fdb5bb0c9fd7f3.png)\n\nThe structure of compound I is :",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgexi8bf/25e19fae-c45d-4142-aeef-178b3393b6b9/155d16b0-d9df-11ed-af1f-bf7b0ee7d77a/file-1lgexi8bg.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgexil4n/9eb84e29-4e0a-4e7a-b91a-71e0f0f859c3/1f42a870-d9df-11ed-af1f-bf7b0ee7d77a/file-1lgexil4o.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgexiz0l/485d66ad-b27b-4080-8102-975f52b36f91/29fcef50-d9df-11ed-af1f-bf7b0ee7d77a/file-1lgexiz0m.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgexjc20/26f059f3-ac3f-4c8d-be1e-1c60a502152f/340f8480-d9df-11ed-af1f-bf7b0ee7d77a/file-1lgexjc21.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_f919c35fafd6ba9f6e8edbcf.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_82505324e09718967d362a1c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a365a125af12af6cd87e3f65.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a1ad4cb41274c70079169250.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The structure of compound I is -\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgexph6p/c0ce8cf4-86a3-4688-a9a1-dfc424737332/dee0eb10-d9df-11ed-af1f-bf7b0ee7d77a/file-1lgexph6q.png)",
+      "explanation": "The structure of compound I is -\n\n![fig](/question-assets/jee-advanced-pyq/img_b9e6a3468ad421728706b967.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -36398,7 +36398,7 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 2 Offline",
-      "questionText": "A tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewve3n/908bb135-d570-4e26-959e-552a8b472b89/9a38a730-d9dc-11ed-af1f-bf7b0ee7d77a/file-1lgewve3o.png)\n\nThe structures of compound J, K and L, respectively, are:",
+      "questionText": "A tertiary alcohol H upon acid catalysed dehydration gives a product I. Ozonolysis of I leads to compounds J and K compound J upon reaction with KOH gives benzyl alcohol and a compound L, whereas K on reaction with KOH gives only M.\n\n![fig](/question-assets/jee-advanced-pyq/img_cf96cb5c62fdb5bb0c9fd7f3.png)\n\nThe structures of compound J, K and L, respectively, are:",
       "questionType": "single_correct",
       "options": [
         "PhCOCH$$_3$$, PhCH$$_2$$COCH$$_3$$ and PHCH$$_2$$COO$$^-$$K$$^+$$.",
@@ -36407,7 +36407,7 @@
         "PhCHO, PhCOCH$$_3$$ and PhCOO$$^-$$K$$^+$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lgexwbno/a92acb59-6519-4511-b4cd-5dbd8afa3c61/9d459c40-d9e0-11ed-af1f-bf7b0ee7d77a/file-1lgexwbnp.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgexwp08/65ea121b-684e-482a-b61e-e4552d499f7e/a7956180-d9e0-11ed-af1f-bf7b0ee7d77a/file-1lgexwp09.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_35e770e6e914a1a1d26ce32a.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_1875169511c707f1afca78da.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36425,16 +36425,16 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 2 Offline",
-      "questionText": "In the following reaction sequence, the correct structure of E, F and G are :\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgevqr4u/613f6923-1a32-4b51-8b8b-4931a35f5d01/301d18d0-d9d8-11ed-af1f-bf7b0ee7d77a/file-1lgevqr4v.png)",
+      "questionText": "In the following reaction sequence, the correct structure of E, F and G are :\n\n![fig](/question-assets/jee-advanced-pyq/img_3b45a1bed7899c93b5eccae1.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgevukkf/06491697-39c9-4d5e-99e5-4b34b18a2c5f/9a4722f0-d9d8-11ed-af1f-bf7b0ee7d77a/file-1lgevukkg.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgevuxj4/d5c089e4-9fea-4f1d-8195-133f37d88b2c/a44ac400-d9d8-11ed-af1f-bf7b0ee7d77a/file-1lgevuxj5.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgevvbq8/32434fac-b91d-4307-8e0e-ea9878371c63/af426200-d9d8-11ed-af1f-bf7b0ee7d77a/file-1lgevvbq9.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgevvrdh/6c76dc48-88cd-4d87-82ab-c624a4e8ddfd/bb586850-d9d8-11ed-af1f-bf7b0ee7d77a/file-1lgevvrdi.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_9f0f7f1658ea7acc65f8985f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_3e13f813f8b655fd6dcca208.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_cfb86292c6d86ea9904bf1f1.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_562ebfff527e648cc8782b4d.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lgew1dja/1d0cca58-077e-4005-88cc-f632a8b34d68/57829660-d9d9-11ed-af1f-bf7b0ee7d77a/file-1lgew1djb.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgew26sn/5d452a8d-9c43-48d2-92e2-13d4779eb189/6e1cdf70-d9d9-11ed-af1f-bf7b0ee7d77a/file-1lgew26so.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_b566d1ac16d5aa31b1bd2c1b.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_ce0bde01c66c6b4c3da7bec3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36461,7 +36461,7 @@
         "(I) > (III) > (II) > (IV)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Stability of the following species depends upon the no. of $$\\alpha$$ hydrogen which can undergoes hyperconjugation as well as resonance. Higher the no. of $$\\alpha$$ hydrogen, higher will be the stability of the carbocation.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgby6bgx/41cb3932-25f9-42f2-998a-1eb53db2911b/59453010-d83b-11ed-97e6-61925563066e/file-1lgby6bgy.png)\n\nStabilizes by resonance and have six $$\\alpha$$-hydrogen atoms (hyperconjugation).\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgby6z6h/4c891109-db5a-49a8-b8c7-989502ef46e9/6b95e890-d83b-11ed-97e6-61925563066e/file-1lgby6z6i.png)\n\nStabilizes by resonance and have three $$\\alpha$$-hydrogen atoms.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgby7kiq/2c5c8ac0-ccc0-46cf-b793-3b0f3ec9c52d/7c120820-d83b-11ed-97e6-61925563066e/file-1lgby7kir.png)\n\nIt have five $$\\alpha$$-hydrogen atoms.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgby867s/03624e64-188c-4d79-8155-6dc9dbb878b2/8cd47f80-d83b-11ed-97e6-61925563066e/file-1lgby867t.png)\n\nIt have only two $$\\alpha$$-hydrogen atoms.\n\n$$\\therefore$$ (I) > (III) > (II) > (IV)",
+      "explanation": "Stability of the following species depends upon the no. of $$\\alpha$$ hydrogen which can undergoes hyperconjugation as well as resonance. Higher the no. of $$\\alpha$$ hydrogen, higher will be the stability of the carbocation.\n\n![fig](/question-assets/jee-advanced-pyq/img_7fec78d6e85b375706b198cc.png)\n\nStabilizes by resonance and have six $$\\alpha$$-hydrogen atoms (hyperconjugation).\n\n![fig](/question-assets/jee-advanced-pyq/img_33bba35e72a897d7bf129fe5.png)\n\nStabilizes by resonance and have three $$\\alpha$$-hydrogen atoms.\n\n![fig](/question-assets/jee-advanced-pyq/img_1c67960e5945f5d668b71e69.png)\n\nIt have five $$\\alpha$$-hydrogen atoms.\n\n![fig](/question-assets/jee-advanced-pyq/img_abe27c077bc98d087e962605.png)\n\nIt have only two $$\\alpha$$-hydrogen atoms.\n\n$$\\therefore$$ (I) > (III) > (II) > (IV)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36482,13 +36482,13 @@
       "questionText": "Cellulose upon acetylation with excess acetic anhydride/H$$_2$$SO$$_4$$ (catalytic) gives cellulose triacetate whose structure is :",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgdwc86l/c86f384c-e174-4cd5-bc82-7c5287368f71/bca061d0-d94d-11ed-a430-db8c5f970635/file-1lgdwc86m.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgdwcn09/f50bf970-7b3e-4a8c-88b9-2b75a503854d/c813e690-d94d-11ed-a430-db8c5f970635/file-1lgdwcn0a.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgdwdlqh/21c1770c-3649-4788-b47e-8b9496e2fc82/e2e79390-d94d-11ed-a430-db8c5f970635/file-1lgdwdlqi.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/1lgdwe3sf/042e7a82-c28b-43ac-a50c-40c753751b18/f0d9fb00-d94d-11ed-a430-db8c5f970635/file-1lgdwe3sg.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_b9aaa1c1f1eb4c8660f1c0ba.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_939dbcdcfe9e3a3d630e865c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7a567d7eb85eb27599408cd9.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_74f64d8544032439641e847f.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Cellulose is linear chains of $$\\beta$$-D-glucose molecules linked together by $$\\beta$$-1, 4 glycosidic bonds. Cellulose has $$\\beta$$-1, 4 linkage between $$\\beta$$-D-glucose units. The cellulose is linear molecule.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdwl5s6/f9494593-c618-4cc1-8558-edafd3473f81/b50df260-d94e-11ed-a430-db8c5f970635/file-1lgdwl5s7.png)\n\nA general reaction of alcohol with acetic anhydride is :\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdwllln/244f9b36-e57d-49bb-a021-6ac861bc1825/c14626b0-d94e-11ed-a430-db8c5f970635/file-1lgdwlllo.png)\n\nAcetic anhydride reacts with the alcoholic function group and converts the alcoholic function group into ester functional group. The $$-$$OH is known as an alcoholic functional group. The $$-$$OC(O)$$-$$ is known as an ester functional group.\n\nDuring the conversion hydrogen of alcoholic group is replaced by CH$$_3$$CO$$-$$ group of acetic anhydride. The above reaction is known as acetylation because acetyl group CH$$_3$$CO$$-$$ is attaching with the reactant alcohol.\n\nSo, upon acetylation of cellulose with excess acetic anhydride/H$$_2$$SO$$_4$$ (catalytic) all the $$-$$OH group will convert into acetyl group.\n\nAs the cellulose contains a large number of glucose units but our product is triacetate. It means the alcohol group of three glucose units of cellulose is converted into acetyl group. As the acetic anhydride is in excess, all alcoholic groups of three glucose units of cellulose will convert into acetyl groups.\n\nSo, the structure of the product is\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdwmull/c573eef0-e102-49d7-b64a-6d8fec0689ce/e408c590-d94e-11ed-a430-db8c5f970635/file-1lgdwmulm.png)",
+      "explanation": "Cellulose is linear chains of $$\\beta$$-D-glucose molecules linked together by $$\\beta$$-1, 4 glycosidic bonds. Cellulose has $$\\beta$$-1, 4 linkage between $$\\beta$$-D-glucose units. The cellulose is linear molecule.\n\n![fig](/question-assets/jee-advanced-pyq/img_75542754e5ea40ec27c223db.png)\n\nA general reaction of alcohol with acetic anhydride is :\n\n![fig](/question-assets/jee-advanced-pyq/img_7e14ab51604be6776326d0a3.png)\n\nAcetic anhydride reacts with the alcoholic function group and converts the alcoholic function group into ester functional group. The $$-$$OH is known as an alcoholic functional group. The $$-$$OC(O)$$-$$ is known as an ester functional group.\n\nDuring the conversion hydrogen of alcoholic group is replaced by CH$$_3$$CO$$-$$ group of acetic anhydride. The above reaction is known as acetylation because acetyl group CH$$_3$$CO$$-$$ is attaching with the reactant alcohol.\n\nSo, upon acetylation of cellulose with excess acetic anhydride/H$$_2$$SO$$_4$$ (catalytic) all the $$-$$OH group will convert into acetyl group.\n\nAs the cellulose contains a large number of glucose units but our product is triacetate. It means the alcohol group of three glucose units of cellulose is converted into acetyl group. As the acetic anhydride is in excess, all alcoholic groups of three glucose units of cellulose will convert into acetyl groups.\n\nSo, the structure of the product is\n\n![fig](/question-assets/jee-advanced-pyq/img_240fab1ac61533b3fcc7c0f4.png)",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -36515,7 +36515,7 @@
         "Statement 1 is False, Statement 2 is True."
       ],
       "correctOptionIndex": 3,
-      "explanation": "Let us discuss the given statements one by one.\n\nStatement 1 : Aniline reacts with NaNO$$_2$$/HCl at 273 K to form colourless diazonium salt.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewhtog/b8d3fc17-d073-430e-80b2-93b7fb860b1c/20ed4800-d9db-11ed-af1f-bf7b0ee7d77a/file-1lgewhtoh.png)\n\nBenzene diazonium chloride is then coupled with $$\\beta$$-naphthol to yield a dark red or orange coloured dye as shown in the reaction below:\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewi7mn/557e6948-9f7d-4ca4-a5a9-483342c6c06a/2bb3eaf0-d9db-11ed-af1f-bf7b0ee7d77a/file-1lgewi7mo.png)\n\nThus, the statement 1 is false as the colour of the precipitate formed is orange red not blue. As we have already seen in the above mentioned reactions that the colour compound (dye) formed in the reaction of aniline with NaNO$$_2$$/HCl at 0$$^\\circ$$C was due to the successive coupling of diazonium salt with $$\\beta$$-naphthol. Hence, statement 2 is true.\n\nAs a result, Statement 1 is False and Statement 2 is true.",
+      "explanation": "Let us discuss the given statements one by one.\n\nStatement 1 : Aniline reacts with NaNO$$_2$$/HCl at 273 K to form colourless diazonium salt.\n\n![fig](/question-assets/jee-advanced-pyq/img_2548940a98adbd8b9c200da4.png)\n\nBenzene diazonium chloride is then coupled with $$\\beta$$-naphthol to yield a dark red or orange coloured dye as shown in the reaction below:\n\n![fig](/question-assets/jee-advanced-pyq/img_ec7d3039c612a7a66a36ef28.png)\n\nThus, the statement 1 is false as the colour of the precipitate formed is orange red not blue. As we have already seen in the above mentioned reactions that the colour compound (dye) formed in the reaction of aniline with NaNO$$_2$$/HCl at 0$$^\\circ$$C was due to the successive coupling of diazonium salt with $$\\beta$$-naphthol. Hence, statement 2 is true.\n\nAs a result, Statement 1 is False and Statement 2 is true.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36533,7 +36533,7 @@
       "examType": "JEE Advanced",
       "year": 2008,
       "shiftOrSet": "IIT JEE 2008 Paper 2 Offline",
-      "questionText": "Match the compounds in Column I with their characteristic test(s)/reaction(s) given in Column II. Indicate your answer by darkening the appropriate bubbles of the 4 $$\\times$$ 4 matrix given in the ORS.\n\n | Column I | | Column II\n(A) | ![fig](https://app-content.cdn.examgoal.net/image/1lgeycku2/70d6456b-8dfe-4e0a-ac75-75a469db2de9/614ebda0-d9e2-11ed-af1f-bf7b0ee7d77a/file-1lgeycku3.png) | (P) | sodium fusion extract of the compound gives Prussian blue colour with FeSO$$_4$$.\n(B) | ![fig](https://app-content.cdn.examgoal.net/image/1lgeydjmk/ab6b52ff-f03f-40d0-bb94-68297fdf7d86/7c2f14d0-d9e2-11ed-af1f-bf7b0ee7d77a/file-1lgeydjml.png) | (Q) | gives positive FeCl$$_3$$ test.\n(C) | ![fig](https://app-content.cdn.examgoal.net/image/1lgeye3h5/686c29f1-b187-4cdb-966a-24edd89affc7/8b844090-d9e2-11ed-af1f-bf7b0ee7d77a/file-1lgeye3h6.png) | (R) | gives white precipitate with AgNO$$_3$$.\n(D) | ![fig](https://app-content.cdn.examgoal.net/image/1lgeyeid5/d23dc930-6a3a-4a07-9498-e71ad51ef00d/97049690-d9e2-11ed-af1f-bf7b0ee7d77a/file-1lgeyeid6.png) | (S) | reacts with aldehydes to form the corresponding hydrazone derivative.",
+      "questionText": "Match the compounds in Column I with their characteristic test(s)/reaction(s) given in Column II. Indicate your answer by darkening the appropriate bubbles of the 4 $$\\times$$ 4 matrix given in the ORS.\n\n | Column I | | Column II\n(A) | ![fig](/question-assets/jee-advanced-pyq/img_68af13374bc56b48a6a0aecf.png) | (P) | sodium fusion extract of the compound gives Prussian blue colour with FeSO$$_4$$.\n(B) | ![fig](/question-assets/jee-advanced-pyq/img_008c9a5e6871fb637ffd3473.png) | (Q) | gives positive FeCl$$_3$$ test.\n(C) | ![fig](/question-assets/jee-advanced-pyq/img_df3916037b30446a87647e6a.png) | (R) | gives white precipitate with AgNO$$_3$$.\n(D) | ![fig](/question-assets/jee-advanced-pyq/img_7d8d9c5f24db189f43982cd3.png) | (S) | reacts with aldehydes to form the corresponding hydrazone derivative.",
       "questionType": "single_correct",
       "options": [
         "A $$\\to$$ (r, s); B $$\\to$$ (p); C $$\\to$$ (p, q); D $$\\to$$ (s)",
@@ -36596,7 +36596,7 @@
         "dsp$$^2$$, dsp$$^2$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In [Ni(CO)$$_4$$], Ni is in 0 oxidation state, so there are 8 electrons in 3d subshell and 2 electrons in 4s. CO is the strong ligand, so it cause pairing of electrons in 3d subshell leaving one d subshell vacant. Now, the electron from s shell shifts to d creating vacant space in s subshell and thus the hybridisation is sp$$^3$$.\n\nNi(28) = [Ar] 4s$$^2$$3d$$^8$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdhj6rq/839e7bca-ece2-4822-8823-662d980f8f86/d542e350-d913-11ed-bfb9-cd8c95b57d59/file-1lgdhj6rr.png)\n\nCO is a strong ligand, causes coupling.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdhjnz1/1b63d197-1e4a-4c4b-86a5-f569fbb05197/e28cfcd0-d913-11ed-bfb9-cd8c95b57d59/file-1lgdhjnz2.png)\n\nIn [Ni(CN)$$_4$$]$$^{2-}$$, Ni is in +2 oxidation state so it has 8 electrons in d subshell and CN is also a strong ligand which pairs with d subshell atom and leaves one d orbital empty and thus its hybridisation is dsp$$^2$$.\n\nIn [Ni(CN)$$_4$$]$$^{2-}$$, the oxidation state of Ni is +2\n\nNi$$^{2+}$$ = [Ar] 3d$$^8$$4s$$^0$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdhk1e5/68193ed2-46c9-4d50-866d-76c5c849cdac/eceacbd0-d913-11ed-bfb9-cd8c95b57d59/file-1lgdhk1e6.png)\n\nCN$$^-$$ is strong ligand, causes coupling.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgdhkgiv/f6f2b439-c2cb-4ebb-8fbb-8694d324bed1/f89b0b70-d913-11ed-bfb9-cd8c95b57d59/file-1lgdhkgiw.png)",
+      "explanation": "In [Ni(CO)$$_4$$], Ni is in 0 oxidation state, so there are 8 electrons in 3d subshell and 2 electrons in 4s. CO is the strong ligand, so it cause pairing of electrons in 3d subshell leaving one d subshell vacant. Now, the electron from s shell shifts to d creating vacant space in s subshell and thus the hybridisation is sp$$^3$$.\n\nNi(28) = [Ar] 4s$$^2$$3d$$^8$$\n\n![fig](/question-assets/jee-advanced-pyq/img_d1c0a91d7384ccf339b515a6.png)\n\nCO is a strong ligand, causes coupling.\n\n![fig](/question-assets/jee-advanced-pyq/img_0e92e21ed20be1158c2b6445.png)\n\nIn [Ni(CN)$$_4$$]$$^{2-}$$, Ni is in +2 oxidation state so it has 8 electrons in d subshell and CN is also a strong ligand which pairs with d subshell atom and leaves one d orbital empty and thus its hybridisation is dsp$$^2$$.\n\nIn [Ni(CN)$$_4$$]$$^{2-}$$, the oxidation state of Ni is +2\n\nNi$$^{2+}$$ = [Ar] 3d$$^8$$4s$$^0$$\n\n![fig](/question-assets/jee-advanced-pyq/img_172ebeb9013cfee41ff8de91.png)\n\nCN$$^-$$ is strong ligand, causes coupling.\n\n![fig](/question-assets/jee-advanced-pyq/img_4968c85a39b01d37a03b093d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36650,7 +36650,7 @@
         "Statement 1 is False, Statement 2 is True."
       ],
       "correctOptionIndex": 0,
-      "explanation": "The oxidation state of Fe in the complex, [Fe(H$$_2$$O)$$_5$$NO]SO$$_4$$ is +1 [NO has +1 charge]\n\nFe$$^+$$: [Ar] 3d$$^+$$4s$$^1$$\n\nWhen the weak ligand H$$_2$$O and strong ligand NO attacks, the configuration changes.\n\nNO$$^+$$ causes pairing of 4s electrons inside. Thus the configuration is 3d$$^7$$ and number of unpaired electrons = 3.\n\nFe$$^+$$ : [Ar] 3d$$^7$$4s$$^0$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewmuj9/9f5d6aed-7f7c-4c6a-b1a3-24b17120c011/aca23450-d9db-11ed-af1f-bf7b0ee7d77a/file-1lgewmuja.png)\n\n$$\\therefore$$ Fe$$^+$$ has 3 unpaired electrons.",
+      "explanation": "The oxidation state of Fe in the complex, [Fe(H$$_2$$O)$$_5$$NO]SO$$_4$$ is +1 [NO has +1 charge]\n\nFe$$^+$$: [Ar] 3d$$^+$$4s$$^1$$\n\nWhen the weak ligand H$$_2$$O and strong ligand NO attacks, the configuration changes.\n\nNO$$^+$$ causes pairing of 4s electrons inside. Thus the configuration is 3d$$^7$$ and number of unpaired electrons = 3.\n\nFe$$^+$$ : [Ar] 3d$$^7$$4s$$^0$$\n\n![fig](/question-assets/jee-advanced-pyq/img_307fb0b1763fec64966bedff.png)\n\n$$\\therefore$$ Fe$$^+$$ has 3 unpaired electrons.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -36677,7 +36677,7 @@
         "Statement 1 is False, Statement 2 is True."
       ],
       "correctOptionIndex": 1,
-      "explanation": "For a complex to be optically active, it should not possess either centre of symmetry or axis of symmetry or plane of symmetry. Here, the given complex is an octahedral complex that possesses plane of symmetry as well as axis of symmetry and thus is optically inactive.\n\nThe $$cis$$ and $$trans$$ both form of complex [M(NH$$_3$$)$$_4$$Cl$$_2$$] are optically inactive.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lgewql96/c590dee3-c5bb-48bc-8eb7-40676bd62c3e/14b397a0-d9dc-11ed-af1f-bf7b0ee7d77a/file-1lgewql97.png)",
+      "explanation": "For a complex to be optically active, it should not possess either centre of symmetry or axis of symmetry or plane of symmetry. Here, the given complex is an octahedral complex that possesses plane of symmetry as well as axis of symmetry and thus is optically inactive.\n\nThe $$cis$$ and $$trans$$ both form of complex [M(NH$$_3$$)$$_4$$Cl$$_2$$] are optically inactive.\n\n![fig](/question-assets/jee-advanced-pyq/img_8ed7f0705eee509b60c1dda5.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38201,7 +38201,7 @@
         "6-Bromo-3-hydroxybenzonitrile"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The priority order of the substituents on the ring is\n\n$$-$$CN > $$-$$Br > $$-$$OH\n\nCyanide group is given the highest priority.\n\nHence, it is written as suffix benzonitrile and\nother functional groups behave as substituents.\nThe numbering of substituents is done in such\na way that sum of the locants is least.\n\nThe names of substituents are written in\nalphabetical order.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lfxhmnir/c2dde872-125b-4e19-8519-ccbbe7da0012/ab3cfe30-d047-11ed-adb8-f5dc1908b5dc/file-1lfxhmnis.png)",
+      "explanation": "The priority order of the substituents on the ring is\n\n$$-$$CN > $$-$$Br > $$-$$OH\n\nCyanide group is given the highest priority.\n\nHence, it is written as suffix benzonitrile and\nother functional groups behave as substituents.\nThe numbering of substituents is done in such\na way that sum of the locants is least.\n\nThe names of substituents are written in\nalphabetical order.\n\n![fig](/question-assets/jee-advanced-pyq/img_05d0181b1f3a4b1a5210c08c.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -39654,7 +39654,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "A light inextensible string that goes over a smooth fixed pulley as shown in the figure connects two blocks of masses 0.36 kg and 0.72 kg. Taking g = 10 m/s$^{2}$, find the work done (in joules) by the string on the block of mass 0.36 kg during the first second after the system is released from rest.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lg6nyu50/94151da7-b30d-4f87-958a-bd3176cd3e05/82ae0d40-d553-11ed-877c-0ff0b4b8bb2e/file-1lg6nyu51.png)",
+      "questionText": "A light inextensible string that goes over a smooth fixed pulley as shown in the figure connects two blocks of masses 0.36 kg and 0.72 kg. Taking g = 10 m/s$^{2}$, find the work done (in joules) by the string on the block of mass 0.36 kg during the first second after the system is released from rest.\n\n![fig](/question-assets/jee-advanced-pyq/img_95fb025c26033a0c00b8d004.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -39702,7 +39702,7 @@
       "examType": "JEE Advanced",
       "year": 2009,
       "shiftOrSet": "IIT JEE 2009 Paper 2 Offline",
-      "questionText": "Match each of the compounds given in Column I with the reaction(s), that they can undergo, given in Column II.\n\n | Column I | | Column II\n(A) | ![fig](https://app-content.cdn.examgoal.net/image/1lft55bdb/bb67a127-1c38-414f-ae14-288aaa4494c8/b8f2e5f0-cde3-11ed-9ce1-7bd2ccf24231/file-1lft55bdc.png) | (P) | Nucleophilic substitution\n(B) | ![fig](/question-assets/jee-advanced-pyq/img_f8f146a846f280741a673e7d.png) | (Q) | Elimination\n(C) | ![fig](/question-assets/jee-advanced-pyq/img_964f3268ae03a28ef67b8c5f.png) | (R) | Nucleophilic addition\n(D) | ![fig](/question-assets/jee-advanced-pyq/img_2ba2d392d892ce2550e1642c.png) | (S) | Esterification with acetic anhydride\n | | (T) | Dehydrogenation",
+      "questionText": "Match each of the compounds given in Column I with the reaction(s), that they can undergo, given in Column II.\n\n | Column I | | Column II\n(A) | ![fig](/question-assets/jee-advanced-pyq/img_06f76a5706cbca380d6b39c1.png) | (P) | Nucleophilic substitution\n(B) | ![fig](/question-assets/jee-advanced-pyq/img_f8f146a846f280741a673e7d.png) | (Q) | Elimination\n(C) | ![fig](/question-assets/jee-advanced-pyq/img_964f3268ae03a28ef67b8c5f.png) | (R) | Nucleophilic addition\n(D) | ![fig](/question-assets/jee-advanced-pyq/img_2ba2d392d892ce2550e1642c.png) | (S) | Esterification with acetic anhydride\n | | (T) | Dehydrogenation",
       "questionType": "single_correct",
       "options": [
         "(A)$$\\to$$ (Q), (T); (B)$$\\to$$(P), (Q), (T); (C)$$\\to$$(P), (S); (D)$$\\to$$(P)",
@@ -39711,7 +39711,7 @@
         "(A)$$\\to$$(P), (Q), (T); (B)$$\\to$$(P), (S), (T); (C)$$\\to$$(R), (S); (D)$$\\to$$(P)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "(A) The compound undergoes nucleophilic substitution due to formation of stable carbocation and elimination reaction in which the alkene formed is stabilized due to conjugation with aromatic nucleus.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft58471/86c4a11a-df83-49fc-927c-490fdad177dc/06d58ed0-cde4-11ed-9ce1-7bd2ccf24231/file-1lft58472.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft596n8/1b4ec3e6-dd42-4896-bb65-2bf38172ee8e/24892a40-cde4-11ed-9ce1-7bd2ccf24231/file-1lft596n9.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft59nob/cea7e33f-d6e3-469b-bafc-8a9eb328def9/31b0eeb0-cde4-11ed-9ce1-7bd2ccf24231/file-1lft59noc.png)\n\n(D) The compound undergoes nucleophilic substitution reaction\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5a0qg/96594fca-c684-4d46-9aea-cc8b0c01577e/3bc77b80-cde4-11ed-9ce1-7bd2ccf24231/file-1lft5a0qh.png)",
+      "explanation": "(A) The compound undergoes nucleophilic substitution due to formation of stable carbocation and elimination reaction in which the alkene formed is stabilized due to conjugation with aromatic nucleus.\n\n![fig](/question-assets/jee-advanced-pyq/img_3749facd6f9df7712d0b6462.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_7ea877f5d34528324b71685b.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_499fc1ebe1bc30762f230e61.png)\n\n(D) The compound undergoes nucleophilic substitution reaction\n\n![fig](/question-assets/jee-advanced-pyq/img_dd79082a57cbfe7ab965bef7.png)",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -39787,7 +39787,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Cyclic C$$_5$$H$$_{10}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5ejp7/c0cc2f95-13fb-4fd2-8e15-f49380327880/b9aa80b0-cde4-11ed-9ce1-7bd2ccf24231/file-1lft5ejp8.png)\n\nFor third structure, 2 $$cis-trans$$ and 1 optical isomer are possible. So, a total of 7 structures are.",
+      "explanation": "Cyclic C$$_5$$H$$_{10}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_0bed37947fdb743fd7d35f3a.png)\n\nFor third structure, 2 $$cis-trans$$ and 1 optical isomer are possible. So, a total of 7 structures are.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39842,7 +39842,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "The equation for the nuclear fission reaction is:\n\n$$\n{ }_{92}^{238} \\mathrm{U} \\longrightarrow{ }_{82}^{214} \\mathrm{~Pb}\n$$\n\nIt is also written as\n\n![fig](https://app-content.cdn.examgoal.net/image/1lftpmxxm/c0e60c00-0558-4356-8eab-a7c355d76d86/d9b7aaa0-ce33-11ed-8e80-9d95c10e0da9/file-1lftpmxxn.png)\n\nSo, to find the alpha particle you can solve it by atomic mass of $\\mathrm{Pb}$\n\n$$\n=\\text { Atomic mass of } \\mathrm{U}-4 a\n$$\n\nAtomic mass of $U=238$\n\nAtomic mass of $\\mathrm{Pb}=214$\n\nSo, by putting the values in equation (i), you will get\n\n$$\n206=238-4 a\n$$\n\n$$\n\\begin{aligned}\n\\therefore \\alpha & =\\frac{238-214}{4} =6\n\\end{aligned}\n$$\n\nNow, find the beta particle by using formula\n\nAtomic number of $\\mathrm{U}=$ Atomic number of $\\mathrm{Pb}+2 \\alpha+\\beta$.\n\nWhere, atomic no. of $U$ is 92 and atomic no. of $\\mathrm{Pb}$ is 82 and the value of $\\alpha$ that we have find is 6. By putting the values you will get.\n\n$$\n92=82+2 \\times 6=\\beta\n$$\n\nTherefore, $ \\beta=92-94=2$\n\nThus, the number of alpha and beta particles is 6 and 2.",
+      "explanation": "The equation for the nuclear fission reaction is:\n\n$$\n{ }_{92}^{238} \\mathrm{U} \\longrightarrow{ }_{82}^{214} \\mathrm{~Pb}\n$$\n\nIt is also written as\n\n![fig](/question-assets/jee-advanced-pyq/img_822f494be851d80547b81778.png)\n\nSo, to find the alpha particle you can solve it by atomic mass of $\\mathrm{Pb}$\n\n$$\n=\\text { Atomic mass of } \\mathrm{U}-4 a\n$$\n\nAtomic mass of $U=238$\n\nAtomic mass of $\\mathrm{Pb}=214$\n\nSo, by putting the values in equation (i), you will get\n\n$$\n206=238-4 a\n$$\n\n$$\n\\begin{aligned}\n\\therefore \\alpha & =\\frac{238-214}{4} =6\n\\end{aligned}\n$$\n\nNow, find the beta particle by using formula\n\nAtomic number of $\\mathrm{U}=$ Atomic number of $\\mathrm{Pb}+2 \\alpha+\\beta$.\n\nWhere, atomic no. of $U$ is 92 and atomic no. of $\\mathrm{Pb}$ is 82 and the value of $\\alpha$ that we have find is 6. By putting the values you will get.\n\n$$\n92=82+2 \\times 6=\\beta\n$$\n\nTherefore, $ \\beta=92-94=2$\n\nThus, the number of alpha and beta particles is 6 and 2.",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
@@ -40024,7 +40024,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "Given that\n\n$${K_a}({C_6}{H_5}COOH) = 1 \\times {10^{ - 4}}$$.\n\npH of 0.01 M $${C_6}{H_5}COONa$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5ce02/9ba3f3a1-0a66-4e85-b4b1-d29a09125747/7da55c20-cde4-11ed-9ce1-7bd2ccf24231/file-1lft5ce03.png)\n\n$${K_h} = {{{K_w}} \\over {{K_a}}} = {{0.01\\,{h^2}} \\over {1 - h}}$$\n\n$$ \\Rightarrow {{{{10}^{ - 14}}} \\over {{{10}^{ - 4}}}} = {{{{10}^{ - 2}}{h^2}} \\over {1 - h}}$$\n\n$$1 - h$$ is approximately equal to 1.\n\n[OH$$^-$$] = $$0.01h$$ = 0.01 $$\\times$$ 10$$^{-4}$$ = 10$$^{-6}$$\n\n[H$$^+$$] = 10$$^{-8}$$\n\npH = 8",
+      "explanation": "Given that\n\n$${K_a}({C_6}{H_5}COOH) = 1 \\times {10^{ - 4}}$$.\n\npH of 0.01 M $${C_6}{H_5}COONa$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_f26f965c4d19084c60a6953d.png)\n\n$${K_h} = {{{K_w}} \\over {{K_a}}} = {{0.01\\,{h^2}} \\over {1 - h}}$$\n\n$$ \\Rightarrow {{{{10}^{ - 14}}} \\over {{{10}^{ - 4}}}} = {{{{10}^{ - 2}}{h^2}} \\over {1 - h}}$$\n\n$$1 - h$$ is approximately equal to 1.\n\n[OH$$^-$$] = $$0.01h$$ = 0.01 $$\\times$$ 10$$^{-4}$$ = 10$$^{-6}$$\n\n[H$$^+$$] = 10$$^{-8}$$\n\npH = 8",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40325,7 +40325,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "We have\n\n$$\\cos \\alpha = {{2\\sqrt 2 } \\over 3}$$\n\n$$\\sin \\alpha = {1 \\over 3}$$\n\n$$\\tan \\alpha = {{2\\sqrt 2 } \\over R}$$\n\n$$ \\Rightarrow R = {{2\\sqrt 2 } \\over {\\tan \\alpha }} = 8$$ units.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5nid3/c821b9ad-ae44-41b6-b6f3-a27d4d9cc283/b2ea7c70-cde5-11ed-9ce1-7bd2ccf24231/file-1lft5nid4.png)",
+      "explanation": "We have\n\n$$\\cos \\alpha = {{2\\sqrt 2 } \\over 3}$$\n\n$$\\sin \\alpha = {1 \\over 3}$$\n\n$$\\tan \\alpha = {{2\\sqrt 2 } \\over R}$$\n\n$$ \\Rightarrow R = {{2\\sqrt 2 } \\over {\\tan \\alpha }} = 8$$ units.\n\n![fig](/question-assets/jee-advanced-pyq/img_c7592ea0844e81a941f457c8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40410,7 +40410,7 @@
         "(A)$$\\to$$(P); (B)$$\\to$$(Q), (S); (C)$$\\to$$(Q), (R), (T); (D)$$\\to$$(S)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "(A) We have $$f'(x) > 0,\\forall x \\in (0,\\pi /2)$$. Therefore,\n\n$$f(0) < 0$$ and $$f(\\pi /2) > 0$$\n\nHence, there is no one solution.\n\n(B) Let us consider that $$(a,b,c)$$ is direction ratio of the intersected line. Therefore,\n\n$$ak + 4b + c = 0$$\n\n$$4a + kb + 2c = 0$$\n\n$${a \\over {8 - k}} = {b \\over {4 - 2k}} = {c \\over {{k^2} - 16}}$$\n\nWe need to have\n\n$$2(8 - k) + 2(4 - 2k) + ({k^2} - 16) = 0$$\n\n$$ \\Rightarrow k = 2,4$$.\n\n(C) Let us consider\n\n$$f(x) = |x + 2| + |x + 1| + |x - 1| + |x - 2|$$\n\nTherefore, $$k$$ can take values: 2, 3, 4, 5.\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5kfnd/e8c40f99-4b6a-483a-9b84-ee33bf011ac9/5d644290-cde5-11ed-9ce1-7bd2ccf24231/file-1lft5kfne.png)\n\n(D) $$\\int {{{dy} \\over {y + 1}} = \\int {dx} } $$\n\n$$ \\Rightarrow f(x) = 2{e^x} - 1$$\n\n$$ \\Rightarrow f(\\ln 2) = 3$$",
+      "explanation": "(A) We have $$f'(x) > 0,\\forall x \\in (0,\\pi /2)$$. Therefore,\n\n$$f(0) < 0$$ and $$f(\\pi /2) > 0$$\n\nHence, there is no one solution.\n\n(B) Let us consider that $$(a,b,c)$$ is direction ratio of the intersected line. Therefore,\n\n$$ak + 4b + c = 0$$\n\n$$4a + kb + 2c = 0$$\n\n$${a \\over {8 - k}} = {b \\over {4 - 2k}} = {c \\over {{k^2} - 16}}$$\n\nWe need to have\n\n$$2(8 - k) + 2(4 - 2k) + ({k^2} - 16) = 0$$\n\n$$ \\Rightarrow k = 2,4$$.\n\n(C) Let us consider\n\n$$f(x) = |x + 2| + |x + 1| + |x - 1| + |x - 2|$$\n\nTherefore, $$k$$ can take values: 2, 3, 4, 5.\n\n![fig](/question-assets/jee-advanced-pyq/img_381f0e42118735a420051fb5.png)\n\n(D) $$\\int {{{dy} \\over {y + 1}} = \\int {dx} } $$\n\n$$ \\Rightarrow f(x) = 2{e^x} - 1$$\n\n$$ \\Rightarrow f(\\ln 2) = 3$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -40468,7 +40468,7 @@
         "$$\\left( { \\pm 2\\sqrt 3 , \\pm {{4\\sqrt 3 } \\over 7}} \\right)$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The normal is\n\n$$4x\\sec \\phi - 2y\\cos ec\\phi = 12$$\n\nNow, the points Q and M are given by\n\n$$Q \\equiv (3\\cos \\phi ,0)$$\n\n$$M \\equiv (\\alpha ,\\beta )$$\n\nTherefore, $$\\alpha = {{3\\cos \\phi + 4\\cos \\phi } \\over 2} = {7 \\over 2}\\cos \\phi \\Rightarrow \\cos \\phi = {2 \\over 7}\\alpha $$\n\nand $$\\beta = \\sin \\phi ;{\\cos ^2}\\phi + {\\sin ^2}\\phi = 1$$.\n\nTherefore, $${4 \\over {49}}{\\alpha ^2} + {\\beta ^2} = 1 \\Rightarrow {4 \\over {49}}{x^2} + {y^2} = 1$$\n\nHence, the rectum is $$x = \\pm 2\\sqrt 3 $$.\n\nHence,\n\n$${{48} \\over {49}} + {y^2} = 1 \\Rightarrow y = \\pm {1 \\over 7}$$\n\n$$\\left( { \\pm 2\\sqrt 3 , \\pm {1 \\over 7}} \\right)$$\n\nHence, the locus of M intersects the latus rectum of the given ellipse at the points\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5hcu5/3359bbe7-8121-416d-a51d-a665c8529f5f/07caced0-cde5-11ed-9ce1-7bd2ccf24231/file-1lft5hcu6.png)",
+      "explanation": "The normal is\n\n$$4x\\sec \\phi - 2y\\cos ec\\phi = 12$$\n\nNow, the points Q and M are given by\n\n$$Q \\equiv (3\\cos \\phi ,0)$$\n\n$$M \\equiv (\\alpha ,\\beta )$$\n\nTherefore, $$\\alpha = {{3\\cos \\phi + 4\\cos \\phi } \\over 2} = {7 \\over 2}\\cos \\phi \\Rightarrow \\cos \\phi = {2 \\over 7}\\alpha $$\n\nand $$\\beta = \\sin \\phi ;{\\cos ^2}\\phi + {\\sin ^2}\\phi = 1$$.\n\nTherefore, $${4 \\over {49}}{\\alpha ^2} + {\\beta ^2} = 1 \\Rightarrow {4 \\over {49}}{x^2} + {y^2} = 1$$\n\nHence, the rectum is $$x = \\pm 2\\sqrt 3 $$.\n\nHence,\n\n$${{48} \\over {49}} + {y^2} = 1 \\Rightarrow y = \\pm {1 \\over 7}$$\n\n$$\\left( { \\pm 2\\sqrt 3 , \\pm {1 \\over 7}} \\right)$$\n\nHence, the locus of M intersects the latus rectum of the given ellipse at the points\n\n![fig](/question-assets/jee-advanced-pyq/img_cebeadba09f80e924b928243.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40596,7 +40596,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "We have,\n\n$$\\cos \\beta = {{{a^2} + 16 - 8} \\over {2 \\times a \\times 4}}$$\n\n$$ \\Rightarrow {{\\sqrt 3 } \\over 2} = {{{a^2} + 8} \\over {8a}}$$\n\n$$ \\Rightarrow {a^2} - 4\\sqrt 3 a + 8 = 0$$\n\n$$ \\Rightarrow {a_1} + {a_2} = 4\\sqrt 3 ,{a_1}{a_2} = 8$$\n\n$$ \\Rightarrow |{a_1} - {a_2}| = 4$$\n\n$$ \\Rightarrow |{\\Delta _1} - {\\Delta _2}| = {1 \\over 2} \\times 4\\sin 30^\\circ \\times 4 = 4$$\n\n![fig](https://app-content.cdn.examgoal.net/image/1lft5p2k0/a86562f1-5bf4-4d26-b2a5-e9ec0efd6876/de52b300-cde5-11ed-9ce1-7bd2ccf24231/file-1lft5p2k1.png)",
+      "explanation": "We have,\n\n$$\\cos \\beta = {{{a^2} + 16 - 8} \\over {2 \\times a \\times 4}}$$\n\n$$ \\Rightarrow {{\\sqrt 3 } \\over 2} = {{{a^2} + 8} \\over {8a}}$$\n\n$$ \\Rightarrow {a^2} - 4\\sqrt 3 a + 8 = 0$$\n\n$$ \\Rightarrow {a_1} + {a_2} = 4\\sqrt 3 ,{a_1}{a_2} = 8$$\n\n$$ \\Rightarrow |{a_1} - {a_2}| = 4$$\n\n$$ \\Rightarrow |{\\Delta _1} - {\\Delta _2}| = {1 \\over 2} \\times 4\\sin 30^\\circ \\times 4 = 4$$\n\n![fig](/question-assets/jee-advanced-pyq/img_f8b9e23e69399354c3a69526.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80814,7 +80814,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lfyzequ9/23a0f57e-656c-4945-a419-84dc5aecf3b8/fc4dad10-d119-11ed-b2eb-253f86f018dc/file-1lfyzequa.png)\n\n$$\n\\begin{aligned}\n&x_1 =\\frac{1}{3} \\times \\tan 60 \\\\\\\\\n& =\\frac{1}{\\sqrt{3}} \\mathrm{~cm}\n\\end{aligned}\n$$\n\nBy Snell's law\n\n$$\n\\begin{aligned}\n&1 \\times \\sin 60 =\\frac{\\sqrt{3}}{\\sqrt{2}} \\sin \\theta_2 \\\\\\\\\n& \\Rightarrow \\theta_2 =45^ \\mathrm{o} \\\\\\\\\n&\\therefore x_2 =d\n\\end{aligned}\n$$\n\nAgain, by applying Snell's law\n\n$$\n\\begin{aligned}\n&\\sqrt{\\frac{3}{2} \\times \\frac{1}{\\sqrt{2}}} =\\sqrt{3} \\times \\sin \\theta_3 \\\\\\\\\n&\\Rightarrow \\theta_2 =30^{\\circ} \\\\\\\\\n& \\therefore x_3 =\\frac{d}{\\sqrt{3}}\n\\end{aligned}\n$$\n\nAlso\n\n$$\n\\begin{aligned}\n& x_1+x_2+x_3 =\\frac{1}{\\sqrt{3}}+d+\\frac{d}{\\sqrt{3}} \\\\\\\\\n& =\\frac{1}{\\sqrt{3}}+\\left(\\frac{\\sqrt{3}-1}{2}\\right)+\\frac{\\sqrt{3}-1}{2 \\sqrt{3}} \\\\\\\\\n& =\\frac{2+(3-\\sqrt{3})+\\sqrt{3}-1}{2 \\sqrt{3}} \\\\\\\\\n& =\\frac{4}{2 \\sqrt{3}} \\\\\\\\\n& x_1+x_2+x_3 =\\frac{2}{\\sqrt{3}} \\mathrm{~cm} \\\\\\\\\n& \\text {And,}~~ \\eta =\\frac{l}{x_1+x_2+x_3} \\\\\\\\\n&\\eta =\\frac{8 / \\sqrt{3}}{2 / \\sqrt{3}}=4 \\\\\\\\\n&\\eta =4\n\\end{aligned}\n$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_f3b7b09916db03603feb7cdc.png)\n\n$$\n\\begin{aligned}\n&x_1 =\\frac{1}{3} \\times \\tan 60 \\\\\\\\\n& =\\frac{1}{\\sqrt{3}} \\mathrm{~cm}\n\\end{aligned}\n$$\n\nBy Snell's law\n\n$$\n\\begin{aligned}\n&1 \\times \\sin 60 =\\frac{\\sqrt{3}}{\\sqrt{2}} \\sin \\theta_2 \\\\\\\\\n& \\Rightarrow \\theta_2 =45^ \\mathrm{o} \\\\\\\\\n&\\therefore x_2 =d\n\\end{aligned}\n$$\n\nAgain, by applying Snell's law\n\n$$\n\\begin{aligned}\n&\\sqrt{\\frac{3}{2} \\times \\frac{1}{\\sqrt{2}}} =\\sqrt{3} \\times \\sin \\theta_3 \\\\\\\\\n&\\Rightarrow \\theta_2 =30^{\\circ} \\\\\\\\\n& \\therefore x_3 =\\frac{d}{\\sqrt{3}}\n\\end{aligned}\n$$\n\nAlso\n\n$$\n\\begin{aligned}\n& x_1+x_2+x_3 =\\frac{1}{\\sqrt{3}}+d+\\frac{d}{\\sqrt{3}} \\\\\\\\\n& =\\frac{1}{\\sqrt{3}}+\\left(\\frac{\\sqrt{3}-1}{2}\\right)+\\frac{\\sqrt{3}-1}{2 \\sqrt{3}} \\\\\\\\\n& =\\frac{2+(3-\\sqrt{3})+\\sqrt{3}-1}{2 \\sqrt{3}} \\\\\\\\\n& =\\frac{4}{2 \\sqrt{3}} \\\\\\\\\n& x_1+x_2+x_3 =\\frac{2}{\\sqrt{3}} \\mathrm{~cm} \\\\\\\\\n& \\text {And,}~~ \\eta =\\frac{l}{x_1+x_2+x_3} \\\\\\\\\n&\\eta =\\frac{8 / \\sqrt{3}}{2 / \\sqrt{3}}=4 \\\\\\\\\n&\\eta =4\n\\end{aligned}\n$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
@@ -80838,7 +80838,7 @@
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/1lfz52ol6/d63b578f-6cc6-46ba-989f-5bb62b747924/23a0f5a0-d130-11ed-afcd-4d9fb3202abf/file-1lfz52ol7.png)\n\nMagnification,\n\n$$\n\\begin{aligned}\n& m =\\frac{f}{u-f} \\\\\\\\\n& =\\frac{10}{30-10}=\\frac{1}{2}\n\\end{aligned}\n$$\n\nAlso $\\quad m^2=\\frac{v_m}{v_0-v_m}$\n[where, $v_m=$ speed of mirror]\n\n$$\n\\begin{aligned}\n& m^2\\left(v_{\\mathrm{o}}-v_{\\mathrm{m}}\\right) =v_m \\\\\\\\\n& \\Rightarrow \\left(v_0-v_m\\right) \\times \\frac{1}{4} =v_{\\mathrm{m}} \\\\\\\\\n& \\Rightarrow v_0 =5 v_m \\\\\\\\\n& \\Rightarrow v_m =\\frac{v_0}{5}=\\frac{15}{5} \\\\\\\\\n& \\Rightarrow v_m =3 \\mathrm{~cm} / \\mathrm{s}\n\\end{aligned}\n$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_b874af45f3f95b3dc95c7192.png)\n\nMagnification,\n\n$$\n\\begin{aligned}\n& m =\\frac{f}{u-f} \\\\\\\\\n& =\\frac{10}{30-10}=\\frac{1}{2}\n\\end{aligned}\n$$\n\nAlso $\\quad m^2=\\frac{v_m}{v_0-v_m}$\n[where, $v_m=$ speed of mirror]\n\n$$\n\\begin{aligned}\n& m^2\\left(v_{\\mathrm{o}}-v_{\\mathrm{m}}\\right) =v_m \\\\\\\\\n& \\Rightarrow \\left(v_0-v_m\\right) \\times \\frac{1}{4} =v_{\\mathrm{m}} \\\\\\\\\n& \\Rightarrow v_0 =5 v_m \\\\\\\\\n& \\Rightarrow v_m =\\frac{v_0}{5}=\\frac{15}{5} \\\\\\\\\n& \\Rightarrow v_m =3 \\mathrm{~cm} / \\mathrm{s}\n\\end{aligned}\n$$",
       "difficulty": "Hard",
       "tags": [
         "PYQ",
