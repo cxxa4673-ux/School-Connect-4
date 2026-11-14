@@ -24,7 +24,7 @@ jobs:
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           # Limit each run; successful batches are committed immediately.
-          for bank in jee-advanced-pyq bitsat-pyq mht-cet-pyq kcet-pyq ap-eapcet-pyq tg-eapcet-pyq gujcet-pyq comedk-pyq viteee-pyq; do
+          for bank in jee-advanced-pyq mht-cet-pyq; do
             path="data/question-banks/$bank/$bank.json"
             for batch in 1 2 3 4 5 6 7 8; do
               remaining=$(python3 - "$path" <<'PY'
