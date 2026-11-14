@@ -274488,7 +274488,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "Out of the following graphs, the correct graphical relation for LC parallel resonant circuit at resonance is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnzwro3/78607910-f769-4a49-a3db-7e9925e22dd2/1c015630-93c7-11f0-ad09-1308d61aa264/file-jaoe38c1mfnzwro4.png)",
+      "questionText": "Out of the following graphs, the correct graphical relation for LC parallel resonant circuit at resonance is\n\n![fig](/question-assets/mht-cet-pyq/img_d04b3346114c8644ed7faca0.png)",
       "questionType": "single_correct",
       "options": [
         "D",
@@ -274628,7 +274628,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "An air capacitor of plate area ' $A$ ' and separation between the plates is ' $d$ ' has a capacity ' $C$ '. Two dielectric slabs are inserted between its plates in two different manners as shown in figure. The capacitance of a capacitor is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo0ovjz/ee88505d-28d3-4703-894c-df908a021340/29a9b4f0-93ca-11f0-ad09-1308d61aa264/file-jaoe38c1mfo0ovk0.png)",
+      "questionText": "An air capacitor of plate area ' $A$ ' and separation between the plates is ' $d$ ' has a capacity ' $C$ '. Two dielectric slabs are inserted between its plates in two different manners as shown in figure. The capacitance of a capacitor is\n\n![fig](/question-assets/mht-cet-pyq/img_4caffdf84a62f96998ceefc3.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\varepsilon_0 A}{d-\\frac{t_1}{k_1}+\\frac{t_2}{k_2}}$",
@@ -274740,7 +274740,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "In a circuit shown, if $10 \\Omega$ resistor is replaced by $20 \\Omega$, then the current drawn from the battery is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnytxgd/454e98ce-a262-4e3c-b2f3-a20c03d6eb92/e3eaf4d0-93c2-11f0-ad09-1308d61aa264/file-jaoe38c1mfnytxge.png)",
+      "questionText": "In a circuit shown, if $10 \\Omega$ resistor is replaced by $20 \\Omega$, then the current drawn from the battery is\n\n![fig](/question-assets/mht-cet-pyq/img_21f85f847b6ace0e2a699606.png)",
       "questionType": "single_correct",
       "options": [
         "10 A",
@@ -275272,7 +275272,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "The current $I$ is flowing through a loop $A B C D A$ as shown in the figure. The magnitude of the magnetic field at the centre ' $O$ ' is $x$ times\n\n$$ \\left(\\frac{\\mu_0 \\mathrm{I}}{\\mathrm{R}}\\right)\\left(\\mathrm{OD}=\\mathrm{R}, \\mathrm{DC}=\\mathrm{R}, \\angle \\mathrm{AOD}=90^{\\circ}\\right) $$\n\nThe value of ' $x$ ' is ( $\\mu_0=$ permeability of free space)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnz0gjl/4fd33622-7132-4b4e-bc27-32e09741b32d/9984d310-93c3-11f0-ad09-1308d61aa264/file-jaoe38c1mfnz0gjm.png)",
+      "questionText": "The current $I$ is flowing through a loop $A B C D A$ as shown in the figure. The magnitude of the magnetic field at the centre ' $O$ ' is $x$ times\n\n$$ \\left(\\frac{\\mu_0 \\mathrm{I}}{\\mathrm{R}}\\right)\\left(\\mathrm{OD}=\\mathrm{R}, \\mathrm{DC}=\\mathrm{R}, \\angle \\mathrm{AOD}=90^{\\circ}\\right) $$\n\nThe value of ' $x$ ' is ( $\\mu_0=$ permeability of free space)\n\n![fig](/question-assets/mht-cet-pyq/img_5e72a9f81537697d9f9369da.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{5}{16}$",
@@ -275496,7 +275496,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "The output Y of a given logic circuit is (For inputs $\\mathrm{A}, \\mathrm{B}$ and C )\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo13qsx/26df1325-0238-4140-972f-d45d65fd452b/c7212e10-93cb-11f0-ad09-1308d61aa264/file-jaoe38c1mfo13qsy.png)",
+      "questionText": "The output Y of a given logic circuit is (For inputs $\\mathrm{A}, \\mathrm{B}$ and C )\n\n![fig](/question-assets/mht-cet-pyq/img_d7bea06282d41f15a87f7885.png)",
       "questionType": "single_correct",
       "options": [
         "$\\quad \\mathrm{Y}=\\overline{\\mathrm{A}} \\cdot(\\overline{\\mathrm{B}+\\mathrm{C}})$",
@@ -275505,7 +275505,7 @@
         "$Y=(A+B) \\cdot C$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo0sc9o/cb463337-cfb5-49e2-8f29-d7229cda4765/8a0055c0-93ca-11f0-ad09-1308d61aa264/file-jaoe38c1mfo0sc9p.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_f91036b36bee199fb36a3c59.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -275524,7 +275524,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "A particle of mass 0.02 kg executes S.H.M. about $\\mathrm{x}=0$ under the influence of a force as shown in figure. The period of S.H.M. is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnyysfv/073d44b2-82da-47c5-9d8b-888296d0a8e4/6b1724b0-93c3-11f0-ad09-1308d61aa264/file-jaoe38c1mfnyysfw.png)",
+      "questionText": "A particle of mass 0.02 kg executes S.H.M. about $\\mathrm{x}=0$ under the influence of a force as shown in figure. The period of S.H.M. is\n\n![fig](/question-assets/mht-cet-pyq/img_80a3c4bbbdf6522f2c98c4ea.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\pi}{5} \\mathrm{~s}$",
@@ -275891,10 +275891,10 @@
       "questionText": "Which of the following is tertiary benzylic alcohol?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8r66a/49865b03-5357-42da-b942-6803e05d7512/b2848e20-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8r66b.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8rfd2/8cd3bc0f-c70e-45e3-b0b2-2e165e216795/b99d9260-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8rfd3.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8rq00/e4f3b346-93d6-426b-8d4b-bbf542cdc47e/c1d52600-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8rq01.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8rznl/0d7dc949-9bae-456b-947e-5c8158c969f1/c94a7b10-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8rznm.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_ba668b674b233d54d56d7e67.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_884c6519792a6f335bb37eb5.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_f04a457d4c1a91c4a6b806fb.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_fe90f98d7cd4951686fc5ec7.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "In tertiary benzylic alcohol, -OH group is bonded to a $\\mathrm{sp}^3$ hybridised tertiary carbon atom which is further bonded to an aromatic ring.",
@@ -275925,7 +275925,7 @@
         "Catechol and quinol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8v328/4662a20c-2516-4c7f-8c1f-1caff6182d4d/1f599400-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8v329.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8w3c6/db49da04-635c-4f47-bf85-3c755fc062f9/3b5f5860-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8w3c7.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8wi2t/ebc77e34-6b14-49bd-b7f9-c05d15011c5b/46c23b50-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8wi2u.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3f9d08ccf18f7812a37f340c.png)\n\n![fig](/question-assets/mht-cet-pyq/img_a964e2c19a01a044c16b5a9b.png)\n\n![fig](/question-assets/mht-cet-pyq/img_5e9df984a52c7ba4bfca1cf9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -275953,7 +275953,7 @@
         "$\\mathrm{CH}_3-\\mathrm{CH}=\\mathrm{CH}-\\mathrm{CH}_2-\\mathrm{OH}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8q2rg/b85fe90a-b72a-4bfe-b942-8a481bf38c6c/9412abc0-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8q2rh.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_843dfc13e17b1f05348f568e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276065,7 +276065,7 @@
         "Glucose and gluconic acid both form saccharic acid when treated with dilute $\\mathrm{HNO}_3$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8xv7n/0dcd516b-9664-420a-9057-3b31916aaa87/6cb6b930-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8xv7o.png)\nGlucose reacts with $\\mathrm{NH}_2 \\mathrm{OH}$ to form an oxime which confirms the presence of carbonyl group in glucose.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_93ef385ef0c475ffd6e95ee2.png)\nGlucose reacts with $\\mathrm{NH}_2 \\mathrm{OH}$ to form an oxime which confirms the presence of carbonyl group in glucose.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276093,7 +276093,7 @@
         "Ethyl ethanoate"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8n5eu/bf0733ba-7a9f-465c-be44-798928296738/42b13c60-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8n5ev.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_348e13b9f1aec782119e3976.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276121,7 +276121,7 @@
         "$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{COOCH}_2 \\mathrm{CH}_3$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8qkhu/a137ba32-5e3c-448f-859b-fec736cbce36/a1c57220-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8qkhv.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_073c3014d29a39446d835bf1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276149,7 +276149,7 @@
         "$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COOH}+\\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{COOH}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8x5j7/a00d07b1-58c2-4ddf-8d08-f56bf26242f8/58e09930-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8x5j8.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_7220cee63890b82b70745df9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276177,7 +276177,7 @@
         "Benzoic acid"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8zh8t/cbeaef1b-4ca9-412d-b16b-0cb5adf0a6f3/998adbd0-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8zh8u.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8zphu/d9890f1b-cf55-43d7-b1cc-65fe519c5425/9fea7b20-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8zphv.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_d9fbbccb5b8c94636b63343c.png)\n\n![fig](/question-assets/mht-cet-pyq/img_433f5c645ed52905ca44c105.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276541,7 +276541,7 @@
         "5"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The outer electronic configuration for Co ( $\\mathrm{Z}=27$ ) in +2 state can be given as, $\\mathrm{Co}^{+2}=[\\mathrm{Ar}] 3 \\mathrm{~d}^7 4 \\mathrm{~s}^0$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8tzeb/085b145d-972f-4d04-bf25-44dae86fa409/00b5cc30-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8tzec.png)\n\n$$ \\therefore \\quad \\text { Total number of unpaired electrons }=3 $$",
+      "explanation": "The outer electronic configuration for Co ( $\\mathrm{Z}=27$ ) in +2 state can be given as, $\\mathrm{Co}^{+2}=[\\mathrm{Ar}] 3 \\mathrm{~d}^7 4 \\mathrm{~s}^0$\n\n![fig](/question-assets/mht-cet-pyq/img_b654c5658dbbc754928cdf2c.png)\n\n$$ \\therefore \\quad \\text { Total number of unpaired electrons }=3 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276653,7 +276653,7 @@
         "1,3,5-Trichlorobenzene"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8ns26/d831bab5-29c4-438b-acdc-eb313ef02955/54352f00-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8ns34.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_93c173084f7236b1af664776.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276681,7 +276681,7 @@
         "1-Chloro-2-phenylbutane"
       ],
       "correctOptionIndex": 3,
-      "explanation": "In benzylic halides, halogen atom is bonded to a $\\mathrm{sp}^3$ hybridised carbon atom which is further bonded to an aromatic ring.\n\n1-Chloro-2-phenylbutane is $1^{\\circ}$ alkyl halide.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8sryr/e2012818-e3a7-4d20-ad72-818699c6364b/df28ee30-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8srys.png)",
+      "explanation": "In benzylic halides, halogen atom is bonded to a $\\mathrm{sp}^3$ hybridised carbon atom which is further bonded to an aromatic ring.\n\n1-Chloro-2-phenylbutane is $1^{\\circ}$ alkyl halide.\n\n![fig](/question-assets/mht-cet-pyq/img_78728a7d4a07917cca2d36fb.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -276700,7 +276700,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "What is the total number of moles of ' C ' atoms and ' H ' atoms respectively present in n mole molecule represented by following structure?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8oj99/b83d568f-c67f-4065-a159-6094a1c92396/693242d0-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8oj9a.png)",
+      "questionText": "What is the total number of moles of ' C ' atoms and ' H ' atoms respectively present in n mole molecule represented by following structure?\n\n![fig](/question-assets/mht-cet-pyq/img_33215983eed6585a8e23babd.png)",
       "questionType": "single_correct",
       "options": [
         "$5 n$ and $8 n$",
@@ -276709,7 +276709,7 @@
         "5 n and 7 n"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8oyjj/a436e1e5-8130-4a31-8f15-c4ea0da7618e/750106f0-93e9-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8oyjk.png)\n\n1 molecule of given compound contains 5 C -atoms and 8 H -atoms and 1 O -atom.\n\n$\\therefore \\quad$ ' $n$ ' moles of given organic compound $\\left(\\mathrm{C}_5 \\mathrm{H}_8 \\mathrm{O}\\right)$ will have 5 n moles of C atoms and 8 n moles of H atoms and n moles of O atoms.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_cd2c5133aa38d623786a29eb.png)\n\n1 molecule of given compound contains 5 C -atoms and 8 H -atoms and 1 O -atom.\n\n$\\therefore \\quad$ ' $n$ ' moles of given organic compound $\\left(\\mathrm{C}_5 \\mathrm{H}_8 \\mathrm{O}\\right)$ will have 5 n moles of C atoms and 8 n moles of H atoms and n moles of O atoms.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -277017,7 +277017,7 @@
         "decreases by 5"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Moist sulfur dioxide decolourises acidified potassium permanganate $\\left(\\mathrm{KMnO}_4\\right)$ solution.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo8yr5v/50738f58-12f7-4175-abc6-ae9894e0135e/85651530-93ea-11f0-a2b3-1fa2d7fb2438/file-jaoe38c1mfo8yr5w.png)\n\nHere, oxidation number of Mn changes from +7 (in $\\mathrm{KMnO}_4$ ) to +2 (in $\\mathrm{MnSO}_4$ ) indicating decrease in oxidation number by 5 .",
+      "explanation": "Moist sulfur dioxide decolourises acidified potassium permanganate $\\left(\\mathrm{KMnO}_4\\right)$ solution.\n\n![fig](/question-assets/mht-cet-pyq/img_b1904588204ebaafcf7c30e9.png)\n\nHere, oxidation number of Mn changes from +7 (in $\\mathrm{KMnO}_4$ ) to +2 (in $\\mathrm{MnSO}_4$ ) indicating decrease in oxidation number by 5 .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -277568,7 +277568,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "$$ \\text { Match the restriction enzyme in Column I with their recognition sequences in Column II. } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfo1u2j1/09778e03-01c0-41bb-b12c-5e5d6b60bbc3/a3398fd0-93ce-11f0-bc82-379ca8cbc751/file-jaoe38c1mfo1u2j2.png)\n\nChoose the correct option:",
+      "questionText": "$$ \\text { Match the restriction enzyme in Column I with their recognition sequences in Column II. } $$\n\n![fig](/question-assets/mht-cet-pyq/img_64b96a18c87a4d2f63de9715.png)\n\nChoose the correct option:",
       "questionType": "single_correct",
       "options": [
         "i-a, ii -d, iii -c, iv - b.",
@@ -279251,10 +279251,10 @@
       "questionText": "Which of the following depicts Logistic growth curve of population?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnwzmsp/a2c44527-04df-4cda-babd-adb5acce3b18/b0482190-93bb-11f0-ad09-1308d61aa264/file-jaoe38c1mfnwzmsq.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnx09m9/c54950d6-a000-49a7-99e3-538cf97f30da/c1e91210-93bb-11f0-ad09-1308d61aa264/file-jaoe38c1mfnx09ma.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnx0ilf/704a583b-19d4-4a2e-9518-23a53ab2eed6/c8d84730-93bb-11f0-ad09-1308d61aa264/file-jaoe38c1mfnx0ilg.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnx0t06/326c625d-ef1e-4cac-9427-7b32c6d25579/d0e2d760-93bb-11f0-ad09-1308d61aa264/file-jaoe38c1mfnx0t07.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_b659166acbea1ef774ad484f.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_76602cfbc61d71dfdf2bdc0a.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_edb116c7d4d8ac6f70940610.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_028c6e932c10b88e3e0123b5.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Refer to standard MHT CET solution.",
@@ -279780,7 +279780,7 @@
       "examType": "MHT CET",
       "year": 2025,
       "shiftOrSet": "MHT CET PCB 2025 9Th April Evening Shift",
-      "questionText": "In the given diagram of developing monocot embryo, identify the labels 'i', 'ii' and 'iii'.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mfnv17og/890ba567-3bf0-4ef2-8f2b-ac3401c068b5/09f6a200-93b4-11f0-ad09-1308d61aa264/file-jaoe38c1mfnv17oh.png)",
+      "questionText": "In the given diagram of developing monocot embryo, identify the labels 'i', 'ii' and 'iii'.\n\n![fig](/question-assets/mht-cet-pyq/img_ee085605bc3874e340ac3374.png)",
       "questionType": "single_correct",
       "options": [
         "i - Radicle, ii - Suspensor, iii - Cotyledon",
