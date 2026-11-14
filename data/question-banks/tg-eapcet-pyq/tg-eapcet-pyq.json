@@ -42109,9 +42109,9 @@
       "questionText": "$$ \\text { Which of the following reaction is feasible? } $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qlyri/9d34b129-a320-4d9a-80ff-8dc3d71a55ad/ee01c5e0-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qlyrj.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_39196be8852444fe9f37b05b.png)",
         "$$ \\mathrm{H}_3 \\mathrm{CCH}=\\mathrm{CHCH}_2 \\mathrm{OH} \\xrightarrow{\\mathrm{PCC}} \\mathrm{H}_3 \\mathrm{CCH}=\\mathrm{CHCHO} $$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qlz7k/4cb7fe01-3a70-4a4d-afec-00cc131ef2e8/ee59f800-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qlz7l.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_557cc4625a14709e488dd280.png)",
         "$$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{CH}_2 \\mathrm{OH} \\xrightarrow[\\mathrm{H}^{+}]{\\mathrm{KMnO}_4} \\mathrm{H}_3 \\mathrm{CCH}_2 \\mathrm{CHO} $$"
       ],
       "correctOptionIndex": 1,
@@ -42158,7 +42158,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 13Th May Evening Shift",
-      "questionText": "In which of the following pairs reactant is correctly matched with reagent that would form benzaldehyde as product?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qhwrp/db95b249-8ed6-48b4-a3c7-dbbe6e2cce05/7d3ac550-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qhwrq.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qhxe1/733f6b54-da38-4ffe-a1a3-89d755bafd70/7db57390-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qhxe2.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qhxs1/300bdda5-6e8b-4bd3-8d70-235243e5477d/7e025b10-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qhxs2.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qhy49/aa98546b-7b8e-4ff8-857b-b35ada956ab4/7e457e90-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qhy4a.png?format=png)",
+      "questionText": "In which of the following pairs reactant is correctly matched with reagent that would form benzaldehyde as product?\n\n![fig](/question-assets/tg-eapcet-pyq/img_026be19a6e7f813abbf71701.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_1544b0e30bc74de1c80beff6.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_7263d72c146598e86760e66b.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_b96cc980b6f427cc2ba44be5.png)",
       "questionType": "single_correct",
       "options": [
         "A and C only",
@@ -42167,7 +42167,7 @@
         "B and C only"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Among the given reactions only (A) and (D) gives benzaldehyde as product. The complete reactions are as follows:\n\n![fig](/question-assets/tg-eapcet-pyq/img_ee1c0e4bf0463974d87bf57a.png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qe56u/b7e929af-6544-4a00-a5f4-f1e03b47034a/147f6660-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qe56v.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qe5k2/da976706-f897-4075-996b-d9407698ce48/14c80820-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qe5k3.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qe648/abf9c4c4-c804-4398-84ab-c5953d2c9e3f/1536cf80-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qe649.png?format=png)",
+      "explanation": "Among the given reactions only (A) and (D) gives benzaldehyde as product. The complete reactions are as follows:\n\n![fig](/question-assets/tg-eapcet-pyq/img_ee1c0e4bf0463974d87bf57a.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f3d6c066615d91cf9414658f.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_571e861275aacc88a3b77cde.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_0bc14aaaa5aef6e85f1fbfed.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42401,7 +42401,7 @@
         "$\\mathrm{NaNO}_2+\\mathrm{HCl} / 285 \\mathrm{~K} ; \\mathrm{KCN} ; \\mathrm{H}_3 \\mathrm{O}^{+}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qmysn/c8572f09-e79e-4f2a-90b5-394f42312c01/09d75280-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qmyso.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qmzu4/c57e013d-f408-4667-8aae-4340be15185e/0aa502c0-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qmzu5.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_3c4bda18e43e1ed76baa3ec0.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_cd23d352d0d380585d053a26.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42421,13 +42421,13 @@
       "questionText": "An amine $(X)$ reacts with $p$-toluene sulphonyl chloride to give the product $Y$, which is insoluble in alkali. The product of $X$ with benzoyl chloride is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qni2r/a09e33db-6bce-4004-9ce4-3ae96a3b5473/18bc0930-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qni2s.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qnixc/47c89e9b-77de-422f-9971-c32c94f073bc/19640900-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qnixd.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_3b62bcc422592ab2f4d401b9.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_a49d22560209635f6a8c6a31.png)",
         "$$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{NHCOC}_6 \\mathrm{H}_5 $$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qnjhc/212c99c4-cfc1-4752-8486-c5304fab8d5d/19d1e600-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qnjhd.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_581bcaa21fb4e8964cae7a18.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$X$ is a secondary amine, on reaction with $p$-toluene sulphonyl chloride gives sulphonamide which is insoluble in alkali.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qo3gg/bc3a0a31-a602-40df-894c-c36aa4990260/29401800-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qo3gh.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qo4rf/9c05ecd0-fbe7-405f-aaad-07c867ff1764/2a421eb0-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5qo4rg.png?format=png)",
+      "explanation": "$X$ is a secondary amine, on reaction with $p$-toluene sulphonyl chloride gives sulphonamide which is insoluble in alkali.\n\n![fig](/question-assets/tg-eapcet-pyq/img_2307456a629a89ac6996e8b5.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_d1971f9ef2ad4de49730f522.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42551,10 +42551,10 @@
       "questionText": "An alkyl halide $X\\left(\\mathrm{C}_4 \\mathrm{H}_9 \\mathrm{Br}\\right)$ undergoes nucleophilic substitution by $\\mathrm{S}_{\\mathrm{N}} 2$ reaction. The product of $X$ on reaction with $\\mathrm{Mg} /$ dry ether followed by $\\mathrm{D}_2 \\mathrm{O}$ is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5quwa9/b0b19f07-0281-4120-914d-14a964d85ccb/e65fc610-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5quwaa.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5quwtt/1d171855-1cc9-48a3-9e90-7de6ec1b45c1/e6cb3210-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5quwtu.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5quxat/af6c89b3-fdbb-4283-9b9b-f03ed95468d6/e7289450-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5quxau.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5quy8j/c519ad16-b3f5-41b0-9ae1-1da949c33e4b/e7e1d230-0086-11f1-8644-5729a87cc316/file-jaoe38c1ml5quy8k.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_02378d45a67806c7bed56f6d.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_2f25bd0a55b77c53db4500b7.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_7d16eba4ae334ddfccc8bc58.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d08206d473e4d3d2b80e0321.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "$$ \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{CH}_2 \\mathrm{CH}_2 \\mathrm{Br} \\xrightarrow[\\mathrm{Mg} / \\text { Dry ether }]{\\mathrm{D}_2 \\mathrm{O}} \\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{CH}_2 \\mathrm{CH}_2-\\mathrm{D}$$",
@@ -42583,7 +42583,7 @@
         "$\\mathrm{BH}_3, \\mathrm{H}_2 \\mathrm{O}_2 / \\mathrm{OH}^{-}, \\mathrm{Cu} / 573 \\mathrm{~K}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The alkene $(X)$ with formula $\\mathrm{C}_4 \\mathrm{H}_8$ does not exhibit geometrical isomerism. Thus, $(X)$ is $\\mathrm{CH}_2=\\mathrm{CHCH}_2 \\mathrm{CH}_3$.\n\nBy using the reagents given in option (c) ketone is formed which gives iodoform test.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qjhw2/623709fb-374b-4f32-89ae-bfb1d62d5338/a95ab320-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qjhw3.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qjikn/591ad456-65c9-4eae-90e4-150f7a679318/a9e1bd70-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qjiko.png?format=png)\n\nFrom sequence of reagents given in option (a),\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qk5eo/f581d8b3-ac44-40e3-b0f5-66bd02f4cb31/bb854600-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qk5ep.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5qk5v2/10c121f2-4416-40cd-9cb9-b505cdda5710/bbdf4ce0-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5qk5v3.png?format=png)\n\nFrom sequence of reagents given in option (b)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5ql0qn/f12933a2-acb9-4db8-bb25-e3356e6f6ef8/d3b968f0-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5ql0qo.png?format=png)\n\nFrom sequence of reagents given in option (d),\n\n$$ \\mathrm{CH}_2=\\mathrm{CHCH}_2 \\mathrm{CH}_3 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1ml5ql1wn/e6645f1a-f267-4c5a-811e-32313fbd9edb/d4a01f70-0085-11f1-8644-5729a87cc316/file-jaoe38c1ml5ql1wo.png?format=png)",
+      "explanation": "The alkene $(X)$ with formula $\\mathrm{C}_4 \\mathrm{H}_8$ does not exhibit geometrical isomerism. Thus, $(X)$ is $\\mathrm{CH}_2=\\mathrm{CHCH}_2 \\mathrm{CH}_3$.\n\nBy using the reagents given in option (c) ketone is formed which gives iodoform test.\n\n![fig](/question-assets/tg-eapcet-pyq/img_f03257f7d4c9a3e440a6ecb4.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_e5ff51a1116b17de2cf06173.png)\n\nFrom sequence of reagents given in option (a),\n\n![fig](/question-assets/tg-eapcet-pyq/img_80291e91c9444e7670e7e3b9.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_242fcf17ece3711e889e683e.png)\n\nFrom sequence of reagents given in option (b)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f83b30cc23d29e4b55d732ce.png)\n\nFrom sequence of reagents given in option (d),\n\n$$ \\mathrm{CH}_2=\\mathrm{CHCH}_2 \\mathrm{CH}_3 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_d95d5177f902bf2aad215fdc.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53182,7 +53182,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "At very high frequencies, the current ( $i$ ) in the given circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bf7ts/c7e04775-fd24-4a6e-82ce-4b24acbaf131/66d66600-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bf7tt.png?format=png)",
+      "questionText": "At very high frequencies, the current ( $i$ ) in the given circuit is\n\n![fig](/question-assets/tg-eapcet-pyq/img_99a9522b6135181690a413e9.png)",
       "questionType": "single_correct",
       "options": [
         "4 A",
@@ -53191,7 +53191,7 @@
         "4.4 A"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bf7ts/c7e04775-fd24-4a6e-82ce-4b24acbaf131/66d66600-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bf7tt.png?format=png)\n\nAs, the frequency is very high, Inductance capacitance $X_L=2 \\pi f L$, this will act as open circuit.\n\nCapacitance reactance $X_C=\\frac{1}{2 \\pi f C}$, this will act as short circuit.\n\nHence, the resolved circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bf92k/a78d9d41-03b5-4ecf-ab16-7abee55d26a6/67cc5ec0-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bf92l.png?format=png)\n\nEquivalent resistance is\n\n$$ 1 \\Omega+\\left(\\frac{4 \\times 4}{4+4}\\right) \\Omega+2 \\Omega=5 \\Omega $$\n\nCurrent in circuit is\n\n$$ \\begin{array}{ll}  & V=I R, I=\\frac{V}{R} \\\\ \\Rightarrow & I=\\frac{220}{5}=44 \\mathrm{~A} \\end{array} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_99a9522b6135181690a413e9.png)\n\nAs, the frequency is very high, Inductance capacitance $X_L=2 \\pi f L$, this will act as open circuit.\n\nCapacitance reactance $X_C=\\frac{1}{2 \\pi f C}$, this will act as short circuit.\n\nHence, the resolved circuit is\n\n![fig](/question-assets/tg-eapcet-pyq/img_fde73a7a6adeb670b0de4726.png)\n\nEquivalent resistance is\n\n$$ 1 \\Omega+\\left(\\frac{4 \\times 4}{4+4}\\right) \\Omega+2 \\Omega=5 \\Omega $$\n\nCurrent in circuit is\n\n$$ \\begin{array}{ll}  & V=I R, I=\\frac{V}{R} \\\\ \\Rightarrow & I=\\frac{220}{5}=44 \\mathrm{~A} \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53312,7 +53312,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "The effective capacitance between points $A$ and $B$ shown in the circuit is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b9n4w/597bdb74-1b91-4c0b-bfab-4d27877c092e/cbcee600-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b9n4x.png?format=png)",
+      "questionText": "The effective capacitance between points $A$ and $B$ shown in the circuit is\n\n![fig](/question-assets/tg-eapcet-pyq/img_d9c5d2a2feef8bf09793586e.png)",
       "questionType": "single_correct",
       "options": [
         "2 C",
@@ -53321,7 +53321,7 @@
         "5 C"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\text { Given circuit } $$\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b9m11/f033bba2-9ba9-4c51-b46e-1c8e6ca2e1ca/caf3ef50-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b9m12.png?format=png)\n\nEach capacitor has $C$ capacitance. Draw the circuit in simplified manner.\n\nNow, From (1)\n\nCapacitor are in parallel connect\n\n$$ C_{\\mathrm{eq}_1}=C_1+C_2=2 C $$\n\nFrom (3) [both capacitor are parallely connected]\n\n$$ C_{\\mathrm{eq}_2}=C_1+C_2=2 C $$\n\nThe circuit will resolves as\n\n$C_{\\mathrm{eq}}$ and $C_{\\mathrm{eq}}$ are in series connection\n\n$$ \\begin{array}{ll} \\therefore & C_{\\mathrm{eq}_3}=\\frac{1}{C_{\\mathrm{eq}_1}}+\\frac{1}{C_{\\mathrm{eq}_2}} \\\\ \\Rightarrow & C_{\\mathrm{eq}_3}=\\frac{1}{2 C}+\\frac{1}{2 C}=C \\end{array} $$\n\nNow, $C_{\\mathrm{eq}_3}$ and $C$ are parallely connected. So, net capacitance is $=C+C=2 C$",
+      "explanation": "$$ \\text { Given circuit } $$\n![fig](/question-assets/tg-eapcet-pyq/img_9900e5a6be2e121808e83f1b.png)\n\nEach capacitor has $C$ capacitance. Draw the circuit in simplified manner.\n\nNow, From (1)\n\nCapacitor are in parallel connect\n\n$$ C_{\\mathrm{eq}_1}=C_1+C_2=2 C $$\n\nFrom (3) [both capacitor are parallely connected]\n\n$$ C_{\\mathrm{eq}_2}=C_1+C_2=2 C $$\n\nThe circuit will resolves as\n\n$C_{\\mathrm{eq}}$ and $C_{\\mathrm{eq}}$ are in series connection\n\n$$ \\begin{array}{ll} \\therefore & C_{\\mathrm{eq}_3}=\\frac{1}{C_{\\mathrm{eq}_1}}+\\frac{1}{C_{\\mathrm{eq}_2}} \\\\ \\Rightarrow & C_{\\mathrm{eq}_3}=\\frac{1}{2 C}+\\frac{1}{2 C}=C \\end{array} $$\n\nNow, $C_{\\mathrm{eq}_3}$ and $C$ are parallely connected. So, net capacitance is $=C+C=2 C$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53347,7 +53347,7 @@
         "$h\\left(1+e^2\\right)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nHeight $=h$\n\nCoefficient of restitution $=e$\n\nThe ball reaches the $u=\\sqrt{2 g h}$, when dropped from height $h$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b6ezj/85e67a38-7dc5-4e20-a694-ca05a8a72e7b/7215fef0-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b6ezk.png?format=png)\n\nIf collision on the floor is elastic, the ball will rebound with same velocity. But here coefficient of restitution is $e$; the velocity $v$ (less than $u$ ) is given by\n\n$$ v=e u \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nAs $v$ is velocity of separation and $u$ is the velocity of approach.\n\nIn above case ball will rebound to a height $h_1$.\n\n$$ \\begin{aligned} h_1 & =v^2 / 2 g \\\\ v & =e u \\Rightarrow h_1=\\frac{e^2 u^2}{2 g} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nInitial height\n\n$$ h=\\frac{u^2}{2 g} $$\n\nPut in $2^{\\text {nd }}$ equation\n\n$$ h_1=e^2 h $$\n\nSo, total distance travel by ball before $2^{\\text {nd }}$ drop is $h+e^2 h+e^2 h=h\\left(1+2 e^2\\right)$",
+      "explanation": "Given,\n\nHeight $=h$\n\nCoefficient of restitution $=e$\n\nThe ball reaches the $u=\\sqrt{2 g h}$, when dropped from height $h$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_ddf8bf97d7ae3298465fd694.png)\n\nIf collision on the floor is elastic, the ball will rebound with same velocity. But here coefficient of restitution is $e$; the velocity $v$ (less than $u$ ) is given by\n\n$$ v=e u \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nAs $v$ is velocity of separation and $u$ is the velocity of approach.\n\nIn above case ball will rebound to a height $h_1$.\n\n$$ \\begin{aligned} h_1 & =v^2 / 2 g \\\\ v & =e u \\Rightarrow h_1=\\frac{e^2 u^2}{2 g} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nInitial height\n\n$$ h=\\frac{u^2}{2 g} $$\n\nPut in $2^{\\text {nd }}$ equation\n\n$$ h_1=e^2 h $$\n\nSo, total distance travel by ball before $2^{\\text {nd }}$ drop is $h+e^2 h+e^2 h=h\\left(1+2 e^2\\right)$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53416,7 +53416,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "The Wheatstone bridge shown in the diagram is balanced. If $P_3$ is the power dissipated by $R_3$ and $P_1$ is the power dissipated by $R_1$, then the ratio $P_3 / P_1$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bb6wa/f6df4f32-f6ac-4939-bafa-9fac22f72f77/f6e1d0a0-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bb6wb.png?format=png)",
+      "questionText": "The Wheatstone bridge shown in the diagram is balanced. If $P_3$ is the power dissipated by $R_3$ and $P_1$ is the power dissipated by $R_1$, then the ratio $P_3 / P_1$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_c9ce31340ff233f0bc797512.png)",
       "questionType": "single_correct",
       "options": [
         "$K / L$",
@@ -53425,7 +53425,7 @@
         "$L / K$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nWheat stone bridge is balanced.\n\nPower dissipated through $R_3=P_3$\n\nPower dissipated through $R_1=P_1$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bb5fv/1a4d8bf2-673e-4ddf-a42d-d4f51e2d7dd3/f5c1e1b0-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bb5fw.png?format=png)\n\nAs, wheat stone bridge is balanced no current will flow from galvanometer arm. The condition of balancing of bridge is\n\n$$ \\frac{R_1}{R_3}=\\frac{L}{K} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nPower discipated by resistance circuit is given by,\n\n$$ \\begin{aligned} & P=V I \\\\or\\,\\, & P=I^2 R \\end{aligned} $$\n\nPower dissipation through $R_1$ and $R_3$ are\n\n$$ P_3=I^2 R_3, P_1=I^2 R_1 $$\n\nRatio of power discipation.\n\n$$ \\frac{P_3}{P_1}=\\frac{I^2 R_3}{I^2 R_1} \\Rightarrow \\frac{P_3}{P_1}=\\frac{R_3}{R_1}=\\frac{K}{L} $$",
+      "explanation": "Given,\n\nWheat stone bridge is balanced.\n\nPower dissipated through $R_3=P_3$\n\nPower dissipated through $R_1=P_1$\n\n![fig](/question-assets/tg-eapcet-pyq/img_86481ce71f5d547ae3de4489.png)\n\nAs, wheat stone bridge is balanced no current will flow from galvanometer arm. The condition of balancing of bridge is\n\n$$ \\frac{R_1}{R_3}=\\frac{L}{K} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nPower discipated by resistance circuit is given by,\n\n$$ \\begin{aligned} & P=V I \\\\or\\,\\, & P=I^2 R \\end{aligned} $$\n\nPower dissipation through $R_1$ and $R_3$ are\n\n$$ P_3=I^2 R_3, P_1=I^2 R_1 $$\n\nRatio of power discipation.\n\n$$ \\frac{P_3}{P_1}=\\frac{I^2 R_3}{I^2 R_1} \\Rightarrow \\frac{P_3}{P_1}=\\frac{R_3}{R_1}=\\frac{K}{L} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53503,7 +53503,7 @@
         "$20 \\pi \\mathrm{mV}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given,\n\nCopper disc radius, $r=0.1 \\mathrm{~m}$\n\nAngular rotation, $n=10 \\mathrm{rev} / \\mathrm{s}$\n\nMagnetic field, $B=0.1 \\mathrm{~T}$\n\nLet a small radial portion of $d x$ at a distance $X$ from centre of disc.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2beb3s/39e0b8bb-bdce-4ba7-8f25-ba5d86d8b6d5/4d8f7380-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2beb3t.png?format=png)\n\n$$ \\begin{aligned} &\\text { Velocity of this element is }\\\\ &v=\\omega X \\end{aligned} $$\n\nEmf induced across this element.\n\n$$ d e=v B d x $$\n\nor $\\omega x B d x$\n\nTotal emf induced across radius $r$,\n\n$$ \\begin{aligned} E & =\\frac{1}{2} B \\omega r^2, \\text { where } \\omega=2 \\pi n=2 \\pi \\times 10 \\\\ & =20 \\pi \\mathrm{rad} / \\mathrm{s} \\end{aligned} $$\n\nPut the values in above equation,\n\n$$ \\begin{aligned} E & =\\frac{1}{2} \\times 0.1 \\times 20 \\pi \\times 0.1 \\times 0.1 \\\\ & =10 \\pi \\times 10^{-3} \\mathrm{~V} \\\\ E & =10 \\pi \\mathrm{mV} \\end{aligned} $$",
+      "explanation": "Given,\n\nCopper disc radius, $r=0.1 \\mathrm{~m}$\n\nAngular rotation, $n=10 \\mathrm{rev} / \\mathrm{s}$\n\nMagnetic field, $B=0.1 \\mathrm{~T}$\n\nLet a small radial portion of $d x$ at a distance $X$ from centre of disc.\n\n![fig](/question-assets/tg-eapcet-pyq/img_5bd8998d98d204afafbc37c1.png)\n\n$$ \\begin{aligned} &\\text { Velocity of this element is }\\\\ &v=\\omega X \\end{aligned} $$\n\nEmf induced across this element.\n\n$$ d e=v B d x $$\n\nor $\\omega x B d x$\n\nTotal emf induced across radius $r$,\n\n$$ \\begin{aligned} E & =\\frac{1}{2} B \\omega r^2, \\text { where } \\omega=2 \\pi n=2 \\pi \\times 10 \\\\ & =20 \\pi \\mathrm{rad} / \\mathrm{s} \\end{aligned} $$\n\nPut the values in above equation,\n\n$$ \\begin{aligned} E & =\\frac{1}{2} \\times 0.1 \\times 20 \\pi \\times 0.1 \\times 0.1 \\\\ & =10 \\pi \\times 10^{-3} \\mathrm{~V} \\\\ E & =10 \\pi \\mathrm{mV} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53633,7 +53633,7 @@
         "$t_2>t_1=t_3$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nTotal volume of vessel $=15 \\mathrm{~L}$\n\n5 L water in $t_1$ time.\n\nNext 5 L water in $t_2$ time.\n\nLast 5 L water in $t_3$ time.\n\nVelocity of efflux is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b7wjt/dd96c92b-3484-4ad2-94c0-a775ab15e02b/9b765790-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b7wju.png?format=png)\n\n$$ v=\\sqrt{2 g h} $$\n\nLet, For first 5 L initial height is $h_1$\n\nFor next 5 L height is $h_2$\n\nFor last 5 L height is $h_3$\n\n$$ \\begin{array}{ll} \\text { So, } & h_1>h_2>h_3 \\\\ \\therefore & v_1>v_2>v_3 \\end{array} $$\n\nAs water flow out, the height of water level also decreases. This results in a decrease in water flow. i.e. rate of water level decrease with time.\n\nTherefore $t_1",
+      "explanation": "Given,\n\nTotal volume of vessel $=15 \\mathrm{~L}$\n\n5 L water in $t_1$ time.\n\nNext 5 L water in $t_2$ time.\n\nLast 5 L water in $t_3$ time.\n\nVelocity of efflux is given by\n\n![fig](/question-assets/tg-eapcet-pyq/img_f8a83781a6a7df2437834d62.png)\n\n$$ v=\\sqrt{2 g h} $$\n\nLet, For first 5 L initial height is $h_1$\n\nFor next 5 L height is $h_2$\n\nFor last 5 L height is $h_3$\n\n$$ \\begin{array}{ll} \\text { So, } & h_1>h_2>h_3 \\\\ \\therefore & v_1>v_2>v_3 \\end{array} $$\n\nAs water flow out, the height of water level also decreases. This results in a decrease in water flow. i.e. rate of water level decrease with time.\n\nTherefore $t_1",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53737,7 +53737,7 @@
         "5 N"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nMass of man $=50 \\mathrm{~kg}$\n\nAcceleration due to gravity\n\n$$ g=10 \\mathrm{~m} / \\mathrm{s}^2 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2avegl/48f1dd3d-1ef0-403b-b63c-e59cdbb411fd/3fc76250-126e-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2avegm.png?format=png)\n\nAcceleration of lift $($ downward $)=g$\n\nThe net acceleration in case of lift, when lift is going downward\n\n$$ a_{\\mathrm{net}}=g-a $$\n\nwhere $a$ is acceleration of lift.\n\n$$ \\begin{aligned} & a_{\\mathrm{net}}=g-g \\quad(a=g \\text { given }) \\\\ & a_{\\mathrm{net}}=0 \\end{aligned} $$\n\nSo, the apparent weight is\n\n$$ \\begin{aligned} & w=m a_{\\text {net }} \\\\ & w=m \\times 0 \\Rightarrow w=0 \\end{aligned} $$",
+      "explanation": "Given,\n\nMass of man $=50 \\mathrm{~kg}$\n\nAcceleration due to gravity\n\n$$ g=10 \\mathrm{~m} / \\mathrm{s}^2 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_b0e2bfeab56b177a36e06865.png)\n\nAcceleration of lift $($ downward $)=g$\n\nThe net acceleration in case of lift, when lift is going downward\n\n$$ a_{\\mathrm{net}}=g-a $$\n\nwhere $a$ is acceleration of lift.\n\n$$ \\begin{aligned} & a_{\\mathrm{net}}=g-g \\quad(a=g \\text { given }) \\\\ & a_{\\mathrm{net}}=0 \\end{aligned} $$\n\nSo, the apparent weight is\n\n$$ \\begin{aligned} & w=m a_{\\text {net }} \\\\ & w=m \\times 0 \\Rightarrow w=0 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53841,7 +53841,7 @@
         "$5 \\hat{\\mathbf{i}}+5 \\sqrt{3} \\hat{\\mathbf{j}}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given,\n\nMagnitude of velocity, $v=10 \\mathrm{~m} / \\mathrm{s}$\n\nAngle with $X$-axis $=60^{\\circ}$\n\nUsing vector component resolution method,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b750j/d802244d-fb3d-4ab6-be9e-c673f0f38d79/86311730-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b750k.png?format=png)\n\nThe component of velocity along $X$-axis\n\n$$ =v \\cos \\theta \\hat{\\mathbf{i}} $$\n\nComponent of velocity along $Y$-axis\n\n$$ \\begin{aligned} & =v \\sin \\theta \\hat{\\mathbf{j}} \\\\ \\mathbf{v} & =\\mathbf{v}_x \\hat{\\mathbf{i}}+\\mathbf{v}_y \\hat{\\mathbf{j}} \\\\ & =v \\cos \\theta \\hat{\\mathbf{i}}+v \\sin \\theta \\hat{\\mathbf{j}} \\\\ & =10 \\times \\cos 60 \\hat{\\mathbf{i}}+10 \\times \\sin 60 \\hat{\\mathbf{j}} \\\\ & =10 \\times \\frac{1}{2} \\hat{\\mathbf{i}}+10 \\times \\frac{\\sqrt{3}}{2} \\hat{\\mathbf{j}} \\\\ \\mathbf{v} & =5 \\hat{\\mathbf{i}}+5 \\sqrt{3} \\hat{\\mathbf{j}} \\end{aligned} $$",
+      "explanation": "Given,\n\nMagnitude of velocity, $v=10 \\mathrm{~m} / \\mathrm{s}$\n\nAngle with $X$-axis $=60^{\\circ}$\n\nUsing vector component resolution method,\n\n![fig](/question-assets/tg-eapcet-pyq/img_43bd4688bb6c01b1b7c41e5f.png)\n\nThe component of velocity along $X$-axis\n\n$$ =v \\cos \\theta \\hat{\\mathbf{i}} $$\n\nComponent of velocity along $Y$-axis\n\n$$ \\begin{aligned} & =v \\sin \\theta \\hat{\\mathbf{j}} \\\\ \\mathbf{v} & =\\mathbf{v}_x \\hat{\\mathbf{i}}+\\mathbf{v}_y \\hat{\\mathbf{j}} \\\\ & =v \\cos \\theta \\hat{\\mathbf{i}}+v \\sin \\theta \\hat{\\mathbf{j}} \\\\ & =10 \\times \\cos 60 \\hat{\\mathbf{i}}+10 \\times \\sin 60 \\hat{\\mathbf{j}} \\\\ & =10 \\times \\frac{1}{2} \\hat{\\mathbf{i}}+10 \\times \\frac{\\sqrt{3}}{2} \\hat{\\mathbf{j}} \\\\ \\mathbf{v} & =5 \\hat{\\mathbf{i}}+5 \\sqrt{3} \\hat{\\mathbf{j}} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53867,7 +53867,7 @@
         "$-1 \\mathrm{~ms}^{-2}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given,\n\nThe motion of body is in vertical direction.\n\nLet a body, thrown vertically upward with initial velocity $u$, at height point $B$ final velocity will be zero.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2atwp5/fe5533eb-e60a-4784-9391-93b3ef1d20d2/163fab90-126e-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2atwp6.png?format=png)\n\nForce acting at point $B$ is given by\n\n$$ F=m a \\ldots(\\mathrm{i}) \\quad(m \\text { is mass of body }) $$\n\nUsing equation of motion.\n\n$$ v=-u+g t $$\n\n[direction of $\\mathbf{u}$ and $\\mathbf{g}$ is opposite]\n\n$$ u=g t \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nMultiply mass on both side\n\n$$ \\begin{aligned} m u & =m g t \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\\\ \\frac{p}{t} & =m g \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iv)\\end{aligned} $$\n\nCompare Eq. (i) and Eq. (iv) we get $a=g$, The acceleration at highest point where $v=0$, is equal to acceleration due to gravity at that place.",
+      "explanation": "Given,\n\nThe motion of body is in vertical direction.\n\nLet a body, thrown vertically upward with initial velocity $u$, at height point $B$ final velocity will be zero.\n\n![fig](/question-assets/tg-eapcet-pyq/img_e1f7ffc7021b1db3af24f3a0.png)\n\nForce acting at point $B$ is given by\n\n$$ F=m a \\ldots(\\mathrm{i}) \\quad(m \\text { is mass of body }) $$\n\nUsing equation of motion.\n\n$$ v=-u+g t $$\n\n[direction of $\\mathbf{u}$ and $\\mathbf{g}$ is opposite]\n\n$$ u=g t \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nMultiply mass on both side\n\n$$ \\begin{aligned} m u & =m g t \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\\\ \\frac{p}{t} & =m g \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iv)\\end{aligned} $$\n\nCompare Eq. (i) and Eq. (iv) we get $a=g$, The acceleration at highest point where $v=0$, is equal to acceleration due to gravity at that place.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53884,7 +53884,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "Three long, straight, parallel wires carrying different currents are arranged as shown in the diagram. In the given arrangement, let the net force per unit length on the wire $C$ be $\\mathbf{F}$. If the wire $B$ is oved without disturbing the other two wires, then the force per unit length on wire $A$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bd29y/8babf268-8311-4b11-a202-948153c3d34c/2aee6660-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bd29z.png?format=png)",
+      "questionText": "Three long, straight, parallel wires carrying different currents are arranged as shown in the diagram. In the given arrangement, let the net force per unit length on the wire $C$ be $\\mathbf{F}$. If the wire $B$ is oved without disturbing the other two wires, then the force per unit length on wire $A$ is\n\n![fig](/question-assets/tg-eapcet-pyq/img_84aaa795a66b266365ac9017.png)",
       "questionType": "single_correct",
       "options": [
         "-F",
@@ -53893,7 +53893,7 @@
         "$$ -3 F $$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given\n\nForce per unit length on $C$ is $F$.\n\nCalculating net force on $C$.\n\n$$ \\frac{F_{\\text {net }}}{L}=\\frac{F_{C A}}{L}+\\frac{F_{C B}}{L} $$\n\n$$ F \\text { is given by } \\frac{F}{L}=\\frac{\\mu_0}{4 \\pi} \\frac{2 i \\times i_2}{d} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bd13w/202a6bb8-78a9-4b2a-b75c-55d3b9144249/2a0761c0-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bd13x.png?format=png)\n\nWhere $d$ is separation distance $F$ due to $A$\n\n$$ \\frac{F}{L}=-\\frac{\\mu_0}{4 \\pi} \\frac{2 \\times 3 i \\times 2 i}{d}=+\\frac{\\mu_0}{4 \\pi} \\times \\frac{12 i^2}{2 d} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\n$F$ on $C$ due to $B$\n\n$$ \\begin{gathered} \\frac{F}{L}=\\frac{\\mu_0}{4 \\pi} \\frac{2 \\times 2 i \\times i}{d} \\\\ =-\\frac{\\mu_0}{4 \\pi} \\frac{4 i^2}{d} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ \\frac{F_{\\mathrm{net}}}{L}=+\\frac{\\mu_0 i^2}{2 \\pi d}=F \\text { (given) } \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\end{gathered} $$\n\nNow $B$ is removed, Net Force is (on $A$ )\n\n$$ \\frac{F_{(A C)}}{L}=-\\frac{\\mu_0}{4 \\pi}\\left[\\frac{6 i \\times 2 i}{2 d}\\right] \\Rightarrow-3\\left[\\frac{\\mu_0 i^2}{2 \\pi d}\\right]=-3 F $$",
+      "explanation": "Given\n\nForce per unit length on $C$ is $F$.\n\nCalculating net force on $C$.\n\n$$ \\frac{F_{\\text {net }}}{L}=\\frac{F_{C A}}{L}+\\frac{F_{C B}}{L} $$\n\n$$ F \\text { is given by } \\frac{F}{L}=\\frac{\\mu_0}{4 \\pi} \\frac{2 i \\times i_2}{d} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_d5cc6c203c24ae15cf84a947.png)\n\nWhere $d$ is separation distance $F$ due to $A$\n\n$$ \\frac{F}{L}=-\\frac{\\mu_0}{4 \\pi} \\frac{2 \\times 3 i \\times 2 i}{d}=+\\frac{\\mu_0}{4 \\pi} \\times \\frac{12 i^2}{2 d} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\n$F$ on $C$ due to $B$\n\n$$ \\begin{gathered} \\frac{F}{L}=\\frac{\\mu_0}{4 \\pi} \\frac{2 \\times 2 i \\times i}{d} \\\\ =-\\frac{\\mu_0}{4 \\pi} \\frac{4 i^2}{d} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\\\ \\frac{F_{\\mathrm{net}}}{L}=+\\frac{\\mu_0 i^2}{2 \\pi d}=F \\text { (given) } \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)\\end{gathered} $$\n\nNow $B$ is removed, Net Force is (on $A$ )\n\n$$ \\frac{F_{(A C)}}{L}=-\\frac{\\mu_0}{4 \\pi}\\left[\\frac{6 i \\times 2 i}{2 d}\\right] \\Rightarrow-3\\left[\\frac{\\mu_0 i^2}{2 \\pi d}\\right]=-3 F $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53919,7 +53919,7 @@
         "may be $30^{\\circ}$ or $60^{\\circ}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, Magnetic field $B=0$ Let $I$ be the non zero current. $d s$ is the length element.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bc5pc/9a7d33a4-755c-40c2-83aa-b43a7e275ad5/11c50e00-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bc5pd.png?format=png)\n\n$r$ is the separation distance between wire element. Using Biot-Savart's Law\n\n$$ \\begin{aligned} |d B| & =\\frac{\\mu_0}{4 \\pi} \\frac{I d l \\sin \\theta}{r^2} \\\\ \\text { or } \\quad \\mathbf{B} & =\\frac{\\mu_0}{4 \\pi} \\frac{I L \\sin \\theta \\hat{\\mathbf{r}}}{r^2} \\end{aligned} $$\n\n[ $L$ is total length of current carrying element]\n\n$$ B=0 $$            [given]\n\nFor $B$ to be zero, either I should be zero or $\\sin \\theta$ be zero.\n\nBut in question, it is mention current is non zero.\n\n$$ \\therefore \\quad \\sin \\theta=0 \\quad \\theta=0, \\pi $$\n\nSo, the angle between current and position vector is $0^{\\circ}$ or $180^{\\circ}$.",
+      "explanation": "Given, Magnetic field $B=0$ Let $I$ be the non zero current. $d s$ is the length element.\n\n![fig](/question-assets/tg-eapcet-pyq/img_4ed25f699c13a103cfaa9529.png)\n\n$r$ is the separation distance between wire element. Using Biot-Savart's Law\n\n$$ \\begin{aligned} |d B| & =\\frac{\\mu_0}{4 \\pi} \\frac{I d l \\sin \\theta}{r^2} \\\\ \\text { or } \\quad \\mathbf{B} & =\\frac{\\mu_0}{4 \\pi} \\frac{I L \\sin \\theta \\hat{\\mathbf{r}}}{r^2} \\end{aligned} $$\n\n[ $L$ is total length of current carrying element]\n\n$$ B=0 $$            [given]\n\nFor $B$ to be zero, either I should be zero or $\\sin \\theta$ be zero.\n\nBut in question, it is mention current is non zero.\n\n$$ \\therefore \\quad \\sin \\theta=0 \\quad \\theta=0, \\pi $$\n\nSo, the angle between current and position vector is $0^{\\circ}$ or $180^{\\circ}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54101,7 +54101,7 @@
         "planar, spherical"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The point source emits the spherical wavefront as the light diverge from a point source in all direction. Hence, incident wave front will be spherical in nature.\n\nWhen the rays got reflected by concave mirror the reflected wavefront will be planet.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b8tco/a4f32126-ef3c-4e52-8405-f2f4d8f5d8d5/b4cd0180-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b8tcp.png?format=png)\n\n$$ \\text { Hence, option (b) is the correct option. } $$",
+      "explanation": "The point source emits the spherical wavefront as the light diverge from a point source in all direction. Hence, incident wave front will be spherical in nature.\n\nWhen the rays got reflected by concave mirror the reflected wavefront will be planet.\n\n![fig](/question-assets/tg-eapcet-pyq/img_ee20641ac9944ce5220c462e.png)\n\n$$ \\text { Hence, option (b) is the correct option. } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54179,7 +54179,7 @@
         "25 kW"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nMass pulled by engine $m=5000 \\mathrm{~kg}$\n\nVelocity, $v=5 \\mathrm{~m} / \\mathrm{s}$\n\nInclination $=1 / 50$\n\nLet $\\theta$ be the angle of inclination\n\n$$ \\sin \\theta=1 / 50 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2b5ogy/2b458993-c774-4460-8072-cccfdaeb1e76/5d9a5020-126f-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2b5ogz.png?format=png)\n\nForce acting on mass on inclined plane $F_{\\text {net }}=m g \\sin \\theta+$ frictional force Frictional force $=0$ [Smooth surface]\n\n$$ \\begin{aligned} F_{\\mathrm{net}} & =F=5000 \\times 10 \\times \\frac{1}{50} \\quad\\left[g=10 \\mathrm{~m} / \\mathrm{s}^2\\right] \\\\ F & =1000 \\mathrm{~N} \\end{aligned} $$\n\nNow power is given by\n\n$$ \\begin{aligned} P & =F \\cdot v=1000 \\times 5 \\\\ & =5000 \\mathrm{~W}=5 \\mathrm{~kW} \\end{aligned} $$",
+      "explanation": "Given,\n\nMass pulled by engine $m=5000 \\mathrm{~kg}$\n\nVelocity, $v=5 \\mathrm{~m} / \\mathrm{s}$\n\nInclination $=1 / 50$\n\nLet $\\theta$ be the angle of inclination\n\n$$ \\sin \\theta=1 / 50 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_4b00ca9f3b7c8b51a35e5c8c.png)\n\nForce acting on mass on inclined plane $F_{\\text {net }}=m g \\sin \\theta+$ frictional force Frictional force $=0$ [Smooth surface]\n\n$$ \\begin{aligned} F_{\\mathrm{net}} & =F=5000 \\times 10 \\times \\frac{1}{50} \\quad\\left[g=10 \\mathrm{~m} / \\mathrm{s}^2\\right] \\\\ F & =1000 \\mathrm{~N} \\end{aligned} $$\n\nNow power is given by\n\n$$ \\begin{aligned} P & =F \\cdot v=1000 \\times 5 \\\\ & =5000 \\mathrm{~W}=5 \\mathrm{~kW} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54205,7 +54205,7 @@
         "cresol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bzsee/3d64765d-04f2-4416-9602-10ce96449433/a2e98260-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bzsef.png?format=png)\n\nThe common name of benzene 1,3-diol is resorcinol.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_5267a2203142232ccd7fab6f.png)\n\nThe common name of benzene 1,3-diol is resorcinol.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54222,16 +54222,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "Identify the major product $C$ in the given sequence of reactions\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0qw2/59aecfd5-2036-4c03-b690-67220b093ff8/bd8e3020-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0qw3.png?format=png)",
+      "questionText": "Identify the major product $C$ in the given sequence of reactions\n\n![fig](/question-assets/tg-eapcet-pyq/img_cfd5887a192c77ab586f126f.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0rfo/59b975ba-4016-402a-b7ab-8448476c9ab2/bdf9ea40-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0rfp.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0sbc/9674b615-8a0b-4ba5-90d5-2f6717a3aa14/bea7dd80-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0sbd.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0t7g/c8932c29-82bb-4ccf-9942-72f8399921c2/bf5841c0-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0t7h.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0tz5/36d3363d-0463-4a5a-bd87-534022e5fd9a/bff06310-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0tz6.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_8ff6f40a3d0950ec087640c3.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_d879a1b28c0760ce2bde519a.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_75b4c294357c8a9e1859324d.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_b56e81cd7f6ea03ea7b39820.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0p3z/ef9467db-5675-4ff6-bd69-fa326c3e11b0/bc2e2af0-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0p40.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0ptk/12b048e0-d142-4678-b04e-ed8ee517faa2/bcbab380-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0ptl.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c0qdz/c47d20c4-a010-4beb-b0be-32025ecf5b99/bd2ada70-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c0qe0.png?format=png)\n\nSince in Williamson ether synthesis, $1^{\\circ}$ (alkyl halide) forms ether via $\\mathrm{S}_{\\mathrm{N}} 2$ mechanism but with $3^{\\circ}$ alkylhalide, due to steric hindrance, it undergoes elimination reaction to form alkene.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_3de092ee02d2650216b8e1ca.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_f1e8564053e410ae93d80ad5.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_a97df5a6e4ac8a9382233f69.png)\n\nSince in Williamson ether synthesis, $1^{\\circ}$ (alkyl halide) forms ether via $\\mathrm{S}_{\\mathrm{N}} 2$ mechanism but with $3^{\\circ}$ alkylhalide, due to steric hindrance, it undergoes elimination reaction to form alkene.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54248,16 +54248,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "$$ \\text { What is } B \\text { in the given reaction? } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5buu/2ace9662-3897-4b4d-8650-4a0f3f8289d1/3cfcde60-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5buv.png?format=png)",
+      "questionText": "$$ \\text { What is } B \\text { in the given reaction? } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_445ca4a33a56dca178fc1a42.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5cb6/ad372510-805a-4d8a-abdb-c43f3aba331d/3d569720-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5cb7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5d3x/658a6c04-ac62-40bf-9621-99df2909a880/3df484d0-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5d3y.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_5e0b3cff00341ff800cb266e.png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_9306d34d01a05099d9cd4310.png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5e9r/8560f440-a4e6-49dd-8ed8-4e7a2fab54f2/3eda50f0-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5e9s.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5eyr/fa4b020d-7743-4fbe-8c1d-6d7054ac4e84/3f63a530-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5eys.png?format=png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5agz/b2218cd5-e7bf-4179-abe9-2e073a20b01e/3beaf930-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5ah0.png?format=png)\n\n$$ \\text { Thus, } B \\text { in the given reaction is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c5bdx/7d34a95f-fd19-4ebe-98c2-b3093181c46e/3c9ff150-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c5bdy.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_118a8ea1117f252ea9c6b1f4.png)\n\n$$ \\text { Thus, } B \\text { in the given reaction is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_1d1feaa24583e0c0b721f9e4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54274,7 +54274,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "Arrange the following in the correct order of their reactivity towards nucleophilic addition reactions.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c2vz3/e285b686-4e41-41cd-853f-3df1f2bb0b77/f919def0-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c2vz4.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c2wd4/6bfc1a5c-803c-450d-aa3b-a9420dc70627/f966ed80-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c2wd5.png?format=png)",
+      "questionText": "Arrange the following in the correct order of their reactivity towards nucleophilic addition reactions.\n\n![fig](/question-assets/tg-eapcet-pyq/img_7e5e5402d74e2be72eb7342d.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_6551d34693ba5e234786b71e.png)",
       "questionType": "single_correct",
       "options": [
         "I $>$ III $>$ IV $>$ II",
@@ -54283,7 +54283,7 @@
         "III $>$ I $>$ IV $>$ II"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Aldehyde are more reactive towards nucleophilic addition reaction as compound to ketone, due to more electrophilic carbon.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c2v1g/4db19634-4070-4de1-8e3c-df38666ccace/f8611640-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c2v1h.png?format=png)\n\n$$ \\text { i.e. } \\text { (III) }>\\text { (I) }>\\text { (IV) }>\\text { (II) } $$",
+      "explanation": "Aldehyde are more reactive towards nucleophilic addition reaction as compound to ketone, due to more electrophilic carbon.\n\n![fig](/question-assets/tg-eapcet-pyq/img_655c7e937c8333bf03c27fb6.png)\n\n$$ \\text { i.e. } \\text { (III) }>\\text { (I) }>\\text { (IV) }>\\text { (II) } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54309,7 +54309,7 @@
         "It undergoes aldol condensation."
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bz409/7c444d16-dccc-46d6-8f5a-64e6f9c3455c/9011bf90-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bz40a.png?format=png)\n\nSince, ethanal has $\\alpha$-carbon, hence it does not undergo Cannizzaro reaction.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_122f766d99ececeb9e47489d.png)\n\nSince, ethanal has $\\alpha$-carbon, hence it does not undergo Cannizzaro reaction.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54413,7 +54413,7 @@
         "$1: 2$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bs51e/a4df587d-0818-4fb4-9d35-6ef31e97bae6/ce33c620-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bs51f.png?format=png)\n\n$$ \\begin{aligned} \\text { Lone pair } & =6 \\\\ \\text { Bond pair } & =3 \\\\ & 6: 3 \\text { or }(2: 1) \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_d95c1ed7ee17fdfc61a58fbf.png)\n\n$$ \\begin{aligned} \\text { Lone pair } & =6 \\\\ \\text { Bond pair } & =3 \\\\ & 6: 3 \\text { or }(2: 1) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54439,7 +54439,7 @@
         "$\\mathrm{NH}_3+\\mathrm{H}^{+} \\longrightarrow \\mathrm{NH}_4^{+}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$\\mathrm{NH}_3+\\mathrm{H}^{+} \\longrightarrow \\mathrm{NH}_4^{+}$\n\n$\\mathrm{NH}_3$ is $s p^3$-hybridised and it has 3 -bond pairs and 1-lone pair.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bhco1/cd970ec6-1701-428a-9e75-67699e97dae9/a231dd10-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bhco2.png?format=png)\n\n$\\mathrm{NH}_4^{+}$is also $s p^3$-hybridised, it has 4 -bond pair and no lone pair.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bhe4c/8cf4dc52-a8cc-4023-8f5c-c38680f720e3/a3512fc0-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bhe4d.png?format=png)",
+      "explanation": "$\\mathrm{NH}_3+\\mathrm{H}^{+} \\longrightarrow \\mathrm{NH}_4^{+}$\n\n$\\mathrm{NH}_3$ is $s p^3$-hybridised and it has 3 -bond pairs and 1-lone pair.\n\n![fig](/question-assets/tg-eapcet-pyq/img_fac69f1be2d3516a2b250f9b.png)\n\n$\\mathrm{NH}_4^{+}$is also $s p^3$-hybridised, it has 4 -bond pair and no lone pair.\n\n![fig](/question-assets/tg-eapcet-pyq/img_fa691ce885d495b5c2a311a8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54508,7 +54508,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "$$ \\text { The following molecule with the structure acts as } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2by637/b1d039db-fd33-4ed8-9443-158c2273c03d/75de4a30-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2by638.png?format=png)",
+      "questionText": "$$ \\text { The following molecule with the structure acts as } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_cf56cc9d4541bb58eb5783e7.png)",
       "questionType": "single_correct",
       "options": [
         "antibiotic",
@@ -54543,7 +54543,7 @@
         "A-III, B-II, C-I, D-V"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The correct match is A-II, B-I, C-IV, D-III.\n\n(A) $\\left[\\mathrm{CoF}_6\\right]^{3-}$\n\n$$ { }_{27} \\mathrm{Co}=[\\mathrm{Ar}] 3 d^7 4 s^2 $$\n\nOxidation state of Co in above complex\n\n$$ =(+3) $$\n\n$$ \\mathrm{Co}^{3+}=\\left[A_0\\right] 3 d^6 4 s^0 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bvqvg/bc9a1833-9252-49c2-a513-d7ed86809325/327f20c0-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bvqvh.png?format=png)\n\nSince (F) is a weak field ligand, hence electrons will not pair up.\n\nSo, number of unpaired electrons, $n=4$ Magnetic moment, $\\mu=\\sqrt{n(n+2)} \\mathrm{BM}$\n\n$$ =\\sqrt{4 \\times 6}=\\sqrt{24} $$\n\n(B) Similarly for $\\left[\\mathrm{Co}\\left(\\mathrm{C}_2 \\mathrm{O}_4\\right)_3\\right]^{3-}$\n\nSince oxalate is a strong field-ligand (electrons will pair up).\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bvrcg/b6cbc676-e027-4312-b50c-a541725b1c8a/32dc8300-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bvrch.png?format=png)\n\n$$ \\therefore \\quad[n=0] \\text { and }[\\mu=0] $$\n\n(C) $\\left[\\mathrm{FeF}_6\\right]^{3-}$\n\n$$ \\mathrm{Fe}=[\\mathrm{Ar}] 3 d^6 4 s^2 $$\n\nSince (F) is a weak-field ligand, electrons will not pair up.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bvrv9/eea329e9-b595-43f9-9750-6144b4a71d79/3343d050-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bvrva.png?format=png)\n\n$$ \\begin{aligned} & (n=5) \\\\ \\therefore \\quad & \\mu=\\sqrt{5(7)}=\\sqrt{35} \\end{aligned} $$\n\n(D) $\\left[\\mathrm{Mn}(\\mathrm{CN})_6\\right]^{3-}$\n\n$$ \\begin{aligned} { }_{25} \\mathrm{Mn} & =[\\mathrm{Ar}] 3 d^5 4 s^2 \\\\ \\mathrm{Mn}^{3+} & =[\\mathrm{Ar}] 3 d^{4+} 4 s^0 \\end{aligned} $$\n\nCN being a strong field ligand, will pair up electron.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bvs7w/77d0bb55-a58b-41a1-b0ab-049cacbf8435/33893dc0-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bvs7x.png?format=png)\n\n$$ \\mu=\\sqrt{2(2+2)}=\\sqrt{8} $$",
+      "explanation": "The correct match is A-II, B-I, C-IV, D-III.\n\n(A) $\\left[\\mathrm{CoF}_6\\right]^{3-}$\n\n$$ { }_{27} \\mathrm{Co}=[\\mathrm{Ar}] 3 d^7 4 s^2 $$\n\nOxidation state of Co in above complex\n\n$$ =(+3) $$\n\n$$ \\mathrm{Co}^{3+}=\\left[A_0\\right] 3 d^6 4 s^0 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_300b6a8f985820871b367e4d.png)\n\nSince (F) is a weak field ligand, hence electrons will not pair up.\n\nSo, number of unpaired electrons, $n=4$ Magnetic moment, $\\mu=\\sqrt{n(n+2)} \\mathrm{BM}$\n\n$$ =\\sqrt{4 \\times 6}=\\sqrt{24} $$\n\n(B) Similarly for $\\left[\\mathrm{Co}\\left(\\mathrm{C}_2 \\mathrm{O}_4\\right)_3\\right]^{3-}$\n\nSince oxalate is a strong field-ligand (electrons will pair up).\n\n![fig](/question-assets/tg-eapcet-pyq/img_482477b13362406dee748c9c.png)\n\n$$ \\therefore \\quad[n=0] \\text { and }[\\mu=0] $$\n\n(C) $\\left[\\mathrm{FeF}_6\\right]^{3-}$\n\n$$ \\mathrm{Fe}=[\\mathrm{Ar}] 3 d^6 4 s^2 $$\n\nSince (F) is a weak-field ligand, electrons will not pair up.\n\n![fig](/question-assets/tg-eapcet-pyq/img_4686f0a1886ea644e87181ce.png)\n\n$$ \\begin{aligned} & (n=5) \\\\ \\therefore \\quad & \\mu=\\sqrt{5(7)}=\\sqrt{35} \\end{aligned} $$\n\n(D) $\\left[\\mathrm{Mn}(\\mathrm{CN})_6\\right]^{3-}$\n\n$$ \\begin{aligned} { }_{25} \\mathrm{Mn} & =[\\mathrm{Ar}] 3 d^5 4 s^2 \\\\ \\mathrm{Mn}^{3+} & =[\\mathrm{Ar}] 3 d^{4+} 4 s^0 \\end{aligned} $$\n\nCN being a strong field ligand, will pair up electron.\n\n![fig](/question-assets/tg-eapcet-pyq/img_06540c3de67300d689ec25f5.png)\n\n$$ \\mu=\\sqrt{2(2+2)}=\\sqrt{8} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54569,7 +54569,7 @@
         "They show variable oxidation states."
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} & { }_{25} \\mathrm{Mn}=[\\mathrm{Ar}] 3 d^5 4 s^2 \\\\ & \\mathrm{Mn}^{2+}=[\\mathrm{Ar}] 3 d^5 4 s^0 \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bupug/172dea2c-8d99-40b0-8926-dd6908a9f7c9/15e4bd80-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bupuh.png?format=png)\n\n$$ \\mathrm{Mn}^{3+}=[\\mathrm{Ar}] 3 d^{4+} 4 s^0 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2buqn0/fbede6d5-c28f-4339-925e-c7767382a03a/168199c0-1272-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2buqn1.png?format=png)\n\nHence, $\\mathrm{Mn}^{2+}$ due to half-filled orbital is more stable than $\\mathrm{Mn}^{3+}$.",
+      "explanation": "$$ \\begin{aligned} & { }_{25} \\mathrm{Mn}=[\\mathrm{Ar}] 3 d^5 4 s^2 \\\\ & \\mathrm{Mn}^{2+}=[\\mathrm{Ar}] 3 d^5 4 s^0 \\end{aligned} $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_f0fdf493245a32a185570464.png)\n\n$$ \\mathrm{Mn}^{3+}=[\\mathrm{Ar}] 3 d^{4+} 4 s^0 $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_72c52479d0855e6b6ad87c13.png)\n\nHence, $\\mathrm{Mn}^{2+}$ due to half-filled orbital is more stable than $\\mathrm{Mn}^{3+}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54647,7 +54647,7 @@
         "cycloheptatrienyl cation"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bmmpo/9dd5fb40-141a-4c97-9733-1313f75c26f7/35001bc0-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bmmpp.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bmnnt/9d4c32a3-a24d-457c-b517-e285482115d8/35bba390-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bmnnu.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bmo78/0b1914d5-900a-4616-85f3-fd11e9e01765/36264c40-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bmo79.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bmoq9/5b23c2ce-009c-40e5-8685-4e292263a906/368ed210-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bmoqa.png?format=png)\n\nThus, among all the compounds phenanthrene has maximum number of $\\pi$-electrons.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_dd6b51977ab856f30dad3dee.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_88433a32b74d4d47324d2893.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_56e79516f6cfaf74590e51f1.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_584d2f4c920439fb0c6e2037.png)\n\nThus, among all the compounds phenanthrene has maximum number of $\\pi$-electrons.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54673,7 +54673,7 @@
         "2-methylbut-2-ene"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bps24/1c945143-63b8-49e0-b449-6c114d4ad987/8c8ea8c0-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bps25.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bptg4/b947c9c2-43cf-4088-986f-5cce4758c8e2/8da15140-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bptg5.png?format=png)\n\n$$ \\text { Alkene = 2-methylpropene } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bpu5o/def19bbe-4624-4423-9992-e0b86985c432/8e2db2c0-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bpu5p.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_b5a091daaeb13e5e719c06da.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_1b20599abb1c05c520037488.png)\n\n$$ \\text { Alkene = 2-methylpropene } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_e3e609d48d9a9c9a0bb005d0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54690,16 +54690,16 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "$$ \\text { In the conversion of } A \\text { to } B \\text {, the electrophile involved is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bo340/82cfda84-2f63-4bae-a72d-5ac9cac5f031/5d7a0c00-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bo341.png?format=png)",
+      "questionText": "$$ \\text { In the conversion of } A \\text { to } B \\text {, the electrophile involved is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_86fcc5f7571144a29f9c8cc5.png)",
       "questionType": "single_correct",
       "options": [
         "$$ { }^{\\oplus} \\mathrm{CH}_3 $$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bo3nf/c8616c8e-073c-472a-8f94-644d0351c4ec/5de4b4b0-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bo3ng.png?format=png)",
+        "![fig](/question-assets/tg-eapcet-pyq/img_5bef451abb24bee6af905cb7.png)",
         "$$ \\mathrm{Cl}^{\\oplus} $$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bo4i8/592dac64-3df7-417f-8fc5-35cf3eef5b57/5e8ded00-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bo4i9.png?format=png)"
+        "![fig](/question-assets/tg-eapcet-pyq/img_884740e6997066cf350871ee.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bo0sv/76e6ffc0-940f-478e-b93f-6d73a55c2f90/5bb159f0-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bo0sw.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bo1kl/5c1ccfbe-0f1d-4429-835c-f7d9d0510777/5c49a250-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bo1km.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bo2ib/a04bf507-d0f3-4533-9903-e0461f84fc70/5d02e030-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bo2ic.png?format=png)",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_d241e7d567f1fb81803113cd.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_46d7e039e2c5e4171c0df1f2.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_544eebd08030663ac4184bd7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54768,7 +54768,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "$$ \\text { The IUPAC name of the given compound is } $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bimol/caf4b2a8-9904-4e20-b5fe-c987f4ad81c6/c5bd9850-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bimom.png?format=png)",
+      "questionText": "$$ \\text { The IUPAC name of the given compound is } $$\n\n![fig](/question-assets/tg-eapcet-pyq/img_14ff7ac53c14b51e7a54be52.png)",
       "questionType": "single_correct",
       "options": [
         "6-formyl-3-hydroxy-5-methyloct-4-ene",
@@ -54777,7 +54777,7 @@
         "2-ethyl-5-hydroxy-3-methylhept-3-enal"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bil7t/91401a81-6cd8-47c2-8877-ed6e2871eeba/c49bad90-1270-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bil7u.png?format=png)\n\nThe IUPAC name of the given compound is 2-ethyl-5-hydroxy-3-methyl hept-3-enal.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_28b06449ce5057e8ba93fd64.png)\n\nThe IUPAC name of the given compound is 2-ethyl-5-hydroxy-3-methyl hept-3-enal.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54855,7 +54855,7 @@
         "square pyramidal, tetrahedral"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bsvjo/c36ab199-68a2-463f-b836-9364933891d3/e2adc740-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bsvjp.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bsw3c/a1efa1bf-250a-4d67-bb8a-c0c27290cb98/e319f690-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bsw3d.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bswl2/180ba87c-4086-4d3c-99b2-5a6ffcffad28/e37b2960-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bswl3.png?format=png)\n\nShape of $\\mathrm{XeF}_6=\\mathrm{bp}=6, \\mathrm{lp}=1$\n\nShape = Distorted octahedral\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2bsxt5/edf45335-6f4b-4ce7-8a21-e7fd2f23402a/e46d5190-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2bsxt6.png?format=png)\n\nShape of $\\mathrm{XeOF}_4=\\mathrm{bp}=5, \\mathrm{lp}=1$\n\nShape $=$ Square pyramidal",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_8ccb6c2949b987540e087dfc.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_6615d612ecb5d2f270778a9a.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_5147a8cf5923918ab0b879ce.png)\n\nShape of $\\mathrm{XeF}_6=\\mathrm{bp}=6, \\mathrm{lp}=1$\n\nShape = Distorted octahedral\n\n![fig](/question-assets/tg-eapcet-pyq/img_510f3798c120fb060cf5b6e3.png)\n\nShape of $\\mathrm{XeOF}_4=\\mathrm{bp}=5, \\mathrm{lp}=1$\n\nShape $=$ Square pyramidal",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -54959,7 +54959,7 @@
         "Oxidation state of the central atom in it is +1"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Statement given in option (b) is incorrect, because 4 is hypophosphorus acid.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2br75u/4cac63a2-450a-474b-ae20-b9de24873c2b/b4088e20-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2br75v.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2br7ir/3ca21da1-2d10-4a92-9d30-2d32f72d423e/b44f8230-1271-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2br7is.png?format=png)\n\n$\\mathrm{H}_3 \\mathrm{PO}_2$ is called hypophosphorus acid, conical has only one ionisable $(\\mathrm{H})$ ions, hence its basicity is 1 and is a reducing agent.\n\n$$ \\begin{aligned} \\mathrm{H}_3 \\mathrm{PO}_2 & \\\\  & 3 \\times 1+x+2(-2)=0 \\\\ \\Rightarrow & 3+x-4=0 \\end{aligned} $$\n\nor $[x=1] \\rightarrow$ oxidation state",
+      "explanation": "Statement given in option (b) is incorrect, because 4 is hypophosphorus acid.\n\n![fig](/question-assets/tg-eapcet-pyq/img_b3fae1ec372b376253b2bfc2.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_92a7eb6c6fbf127d00a32bbc.png)\n\n$\\mathrm{H}_3 \\mathrm{PO}_2$ is called hypophosphorus acid, conical has only one ionisable $(\\mathrm{H})$ ions, hence its basicity is 1 and is a reducing agent.\n\n$$ \\begin{aligned} \\mathrm{H}_3 \\mathrm{PO}_2 & \\\\  & 3 \\times 1+x+2(-2)=0 \\\\ \\Rightarrow & 3+x-4=0 \\end{aligned} $$\n\nor $[x=1] \\rightarrow$ oxidation state",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55028,7 +55028,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 14Th May Morning Shift",
-      "questionText": "$R$ is one of the monomers for the formation of a polymer called\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c45ce/fd5ae6a0-a469-4a75-8f36-c61159a0477a/1c25e2e0-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c45cf.png?format=png)",
+      "questionText": "$R$ is one of the monomers for the formation of a polymer called\n\n![fig](/question-assets/tg-eapcet-pyq/img_29a327960ad87fc0729f2963.png)",
       "questionType": "single_correct",
       "options": [
         "dacron",
@@ -55037,7 +55037,7 @@
         "bakelite"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c42hi/09d3205d-0eee-43fb-add7-dcd0d5eb9eef/19f0b360-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c42hj.png?format=png)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2c43ss/9774b735-e7e5-4baf-b965-32abdad8b34a/1af467c0-1273-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2c43st.png?format=png)\n\nThus, $R$ is the monomers polymer of dacron.",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_a7673814ba17bbe19098f39f.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_51805ae8595c509ffd5f3187.png)\n\nThus, $R$ is the monomers polymer of dacron.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55401,7 +55401,7 @@
         "$(2-\\sqrt{2}) \\lambda$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$(x \\pm \\lambda)^2+(y \\pm \\lambda)^2=\\lambda^2$\n\nCentres of four circles are $\\left(\\lambda_{,}{ }^A \\lambda\\right),\\left(-\\lambda_{,}^B, \\lambda\\right),\\left(-\\lambda_{,}{ }^C-\\lambda\\right)$ and $(\\lambda,-\\lambda)$. Radius of circles are $\\lambda$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2aoylm/f62a321b-77eb-4d32-8d05-b6d5375ef80c/8cac18a0-126d-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2aoyln.png?format=png)\n\nRadius of possible circles are, $O P$ or $O Q$\n\n$$ \\begin{aligned} O Q & =O A+A Q=O A+\\lambda \\\\ \\text { and } O A & =\\sqrt{(\\lambda-0)^2+(\\lambda-0)^2} \\\\ & =\\lambda \\sqrt{2} \\end{aligned} $$\n\nSo, $O Q=\\lambda(\\sqrt{2}+1)$\n\nand $O P=\\lambda \\sqrt{2}-\\lambda=\\lambda(\\sqrt{2}-1)$\n\nFrom the given options\n\nThen, radius $=(\\sqrt{2}-1) \\lambda$",
+      "explanation": "$(x \\pm \\lambda)^2+(y \\pm \\lambda)^2=\\lambda^2$\n\nCentres of four circles are $\\left(\\lambda_{,}{ }^A \\lambda\\right),\\left(-\\lambda_{,}^B, \\lambda\\right),\\left(-\\lambda_{,}{ }^C-\\lambda\\right)$ and $(\\lambda,-\\lambda)$. Radius of circles are $\\lambda$.\n\n![fig](/question-assets/tg-eapcet-pyq/img_6bfa5bdd211350e2cf01c7f3.png)\n\nRadius of possible circles are, $O P$ or $O Q$\n\n$$ \\begin{aligned} O Q & =O A+A Q=O A+\\lambda \\\\ \\text { and } O A & =\\sqrt{(\\lambda-0)^2+(\\lambda-0)^2} \\\\ & =\\lambda \\sqrt{2} \\end{aligned} $$\n\nSo, $O Q=\\lambda(\\sqrt{2}+1)$\n\nand $O P=\\lambda \\sqrt{2}-\\lambda=\\lambda(\\sqrt{2}-1)$\n\nFrom the given options\n\nThen, radius $=(\\sqrt{2}-1) \\lambda$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -55479,7 +55479,7 @@
         "$\\frac{15}{8}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$x^2+y^2-2 x+4 y+3=0$ point\n\n$$ \\begin{aligned} & P(6,-5) \\\\ & (x-1)^2+(y+2)^2=2 \\end{aligned} $$\n\nCenter $(1,-2)$\n\nRadius $=\\sqrt{2}$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2ao6qy/aa7e5999-76aa-4e29-9b8f-02d981f9bf56/772848a0-126d-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2ao6qz.png?format=png)\n\nEquation of tangent to given circle\n\n$$ \\begin{aligned} y+2 & =m(x-1) \\pm \\sqrt{2} \\sqrt{1+m^2} \\\\ (\\because y-k & \\left.=m(x-h) \\pm a \\sqrt{1+m^2}\\right) \\end{aligned} $$\n\n$m$ is slope of the tangent.\n\nTangent is passing through $(6,-5)$\n\n$$ \\begin{aligned} -5+2 & =m(6-1) \\pm \\sqrt{2} \\sqrt{1+m^2} \\\\ -3 & =5 m \\pm \\sqrt{2} \\sqrt{1+m^2} \\\\ -3-5 m & = \\pm \\sqrt{2} \\sqrt{1+m^2} \\end{aligned} $$\n\nSquaring on both sides,\n\n$$ \\begin{array}{rr}  & 9+25 m^2+30 m=2\\left(1+m^2\\right) \\\\ \\Rightarrow & 23 m^2+30 m+7=0 \\\\ \\Rightarrow & 23 m^2+23 m+7 m+7=0 \\\\ \\Rightarrow & (23 m+7)(m+1)=0 \\\\ \\Rightarrow & m_1=-1, m_2=-\\frac{7}{23} \\end{array} $$\n\n$$ \\begin{array}{ll}  & \\therefore \\quad \\tan \\theta=\\left|\\frac{m_1-m_2}{1+m_1 m_2}\\right|=\\left|\\frac{-1+\\frac{7}{23}}{1+\\frac{7}{23}}\\right| \\\\ \\Rightarrow & \\tan \\theta=\\left|\\frac{-16}{30}\\right| \\Rightarrow \\tan \\theta=\\frac{16}{30}=\\frac{8}{15} \\\\ \\Rightarrow & \\tan \\theta=\\frac{8}{15} \\Rightarrow \\cot \\theta=\\frac{15}{8} \\end{array} $$",
+      "explanation": "$x^2+y^2-2 x+4 y+3=0$ point\n\n$$ \\begin{aligned} & P(6,-5) \\\\ & (x-1)^2+(y+2)^2=2 \\end{aligned} $$\n\nCenter $(1,-2)$\n\nRadius $=\\sqrt{2}$\n\n![fig](/question-assets/tg-eapcet-pyq/img_339549145b8c5d553c44ddd1.png)\n\nEquation of tangent to given circle\n\n$$ \\begin{aligned} y+2 & =m(x-1) \\pm \\sqrt{2} \\sqrt{1+m^2} \\\\ (\\because y-k & \\left.=m(x-h) \\pm a \\sqrt{1+m^2}\\right) \\end{aligned} $$\n\n$m$ is slope of the tangent.\n\nTangent is passing through $(6,-5)$\n\n$$ \\begin{aligned} -5+2 & =m(6-1) \\pm \\sqrt{2} \\sqrt{1+m^2} \\\\ -3 & =5 m \\pm \\sqrt{2} \\sqrt{1+m^2} \\\\ -3-5 m & = \\pm \\sqrt{2} \\sqrt{1+m^2} \\end{aligned} $$\n\nSquaring on both sides,\n\n$$ \\begin{array}{rr}  & 9+25 m^2+30 m=2\\left(1+m^2\\right) \\\\ \\Rightarrow & 23 m^2+30 m+7=0 \\\\ \\Rightarrow & 23 m^2+23 m+7 m+7=0 \\\\ \\Rightarrow & (23 m+7)(m+1)=0 \\\\ \\Rightarrow & m_1=-1, m_2=-\\frac{7}{23} \\end{array} $$\n\n$$ \\begin{array}{ll}  & \\therefore \\quad \\tan \\theta=\\left|\\frac{m_1-m_2}{1+m_1 m_2}\\right|=\\left|\\frac{-1+\\frac{7}{23}}{1+\\frac{7}{23}}\\right| \\\\ \\Rightarrow & \\tan \\theta=\\left|\\frac{-16}{30}\\right| \\Rightarrow \\tan \\theta=\\frac{16}{30}=\\frac{8}{15} \\\\ \\Rightarrow & \\tan \\theta=\\frac{8}{15} \\Rightarrow \\cot \\theta=\\frac{15}{8} \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56389,7 +56389,7 @@
         "$25 / 32$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$y^2=5 x, a=\\frac{5}{4} \\Rightarrow$ Equation of latus rectum, $x=5 / 4$ and $x^2=5 y, a=5 / 4$\n\n⇒ Equation of directrix, $y=-5 / 4$ Now, intersection points of both parabolas are $(0,0)$ and $(5,5)$ So, line will be $y=x$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2asqrw/8d2cf238-5cee-4891-b10d-62a94849f70e/f5dd1cc0-126d-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2asqrx.png?format=png)\n\n$$ \\begin{aligned} & \\text { So, } A=\\left(\\frac{5}{4}, \\frac{5}{4}\\right), B=\\left(\\frac{5}{4}, \\frac{-5}{4}\\right) \\\\ & C=\\left(\\frac{-5}{4}, \\frac{-5}{4}\\right) \\\\ & \\because \\angle A B C=90^{\\circ} \\end{aligned} $$\n\nThen, area $(\\triangle A B C)=\\frac{1}{2}(A B) \\times(B C)$\n\n$$ \\begin{aligned} & A B=\\frac{5}{4}+\\frac{5}{4}=\\frac{10}{4}=5 / 2 \\\\ & B C=5 / 2 \\end{aligned} $$\n\nTherefore, area $(\\triangle A B C)=\\frac{1}{2} \\times \\frac{5}{2} \\times \\frac{5}{2}$\n\n$$ =\\frac{25}{8} \\text { sq units } $$",
+      "explanation": "$y^2=5 x, a=\\frac{5}{4} \\Rightarrow$ Equation of latus rectum, $x=5 / 4$ and $x^2=5 y, a=5 / 4$\n\n⇒ Equation of directrix, $y=-5 / 4$ Now, intersection points of both parabolas are $(0,0)$ and $(5,5)$ So, line will be $y=x$\n\n![fig](/question-assets/tg-eapcet-pyq/img_0f0e15a6af77dae148508c4e.png)\n\n$$ \\begin{aligned} & \\text { So, } A=\\left(\\frac{5}{4}, \\frac{5}{4}\\right), B=\\left(\\frac{5}{4}, \\frac{-5}{4}\\right) \\\\ & C=\\left(\\frac{-5}{4}, \\frac{-5}{4}\\right) \\\\ & \\because \\angle A B C=90^{\\circ} \\end{aligned} $$\n\nThen, area $(\\triangle A B C)=\\frac{1}{2}(A B) \\times(B C)$\n\n$$ \\begin{aligned} & A B=\\frac{5}{4}+\\frac{5}{4}=\\frac{10}{4}=5 / 2 \\\\ & B C=5 / 2 \\end{aligned} $$\n\nTherefore, area $(\\triangle A B C)=\\frac{1}{2} \\times \\frac{5}{2} \\times \\frac{5}{2}$\n\n$$ =\\frac{25}{8} \\text { sq units } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -56883,7 +56883,7 @@
         "64"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2anftr/f6fa1f29-d3b0-4b73-9fdc-a22ee26f9947/625c56f0-126d-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2anfts.png?format=png)\n\n$$ \\begin{aligned} & \\text { Area of } \\triangle A O B=\\frac{1}{2}(O A) \\cdot(O B) \\\\ & \\Rightarrow \\frac{1}{2}\\left(\\frac{k}{a}\\right) \\cdot\\left(\\frac{k}{2}\\right)=3 \\\\ & \\Rightarrow \\quad k^2=12 a \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ & \\text { Slope of } a x+2 y=k \\text { is } \\\\ & \\qquad \\begin{aligned} m_1 & =-a / 2 \\end{aligned} \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { and slope of } 2 x-3 y+7=0 \\text { is }\\\\ &\\begin{array}{lrl} \\because & m_2 & =2 / 3 \\\\ \\Rightarrow & m_1 \\cdot m_2 & =-1 \\\\ \\Rightarrow & \\frac{-2 a}{6} & =-1 \\\\ \\Rightarrow & a & =3 \\end{array} \\end{aligned} $$\n\nFrom Eq. (i), we get\n\n$$ \\begin{aligned} & & k^2 & =12 \\times 3 \\\\ \\Rightarrow & & k & = \\pm 6 \\Rightarrow k=+6,-6 \\end{aligned} $$\n\nSo, product of all possible values of\n\n$$ k=6 \\times(-6)=-36 $$",
+      "explanation": "![fig](/question-assets/tg-eapcet-pyq/img_2d45b9d5790b3827e75d68b3.png)\n\n$$ \\begin{aligned} & \\text { Area of } \\triangle A O B=\\frac{1}{2}(O A) \\cdot(O B) \\\\ & \\Rightarrow \\frac{1}{2}\\left(\\frac{k}{a}\\right) \\cdot\\left(\\frac{k}{2}\\right)=3 \\\\ & \\Rightarrow \\quad k^2=12 a \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\\\ & \\text { Slope of } a x+2 y=k \\text { is } \\\\ & \\qquad \\begin{aligned} m_1 & =-a / 2 \\end{aligned} \\end{aligned} $$\n\n$$ \\begin{aligned} &\\text { and slope of } 2 x-3 y+7=0 \\text { is }\\\\ &\\begin{array}{lrl} \\because & m_2 & =2 / 3 \\\\ \\Rightarrow & m_1 \\cdot m_2 & =-1 \\\\ \\Rightarrow & \\frac{-2 a}{6} & =-1 \\\\ \\Rightarrow & a & =3 \\end{array} \\end{aligned} $$\n\nFrom Eq. (i), we get\n\n$$ \\begin{aligned} & & k^2 & =12 \\times 3 \\\\ \\Rightarrow & & k & = \\pm 6 \\Rightarrow k=+6,-6 \\end{aligned} $$\n\nSo, product of all possible values of\n\n$$ k=6 \\times(-6)=-36 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -57195,7 +57195,7 @@
         "$\\frac{16}{9}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given,\n\n$$ \\begin{aligned} |a| & =4 \\\\ |b| & =5 \\\\ |a-b| & =3 \\\\ a \\cdot b & =|a||b| \\cos \\theta \\\\ a \\cdot b & =4 \\times 5 \\cos \\theta \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nSo, $(\\mathbf{a}-\\mathbf{b})^2=|\\mathbf{a}|^2+|\\mathbf{b}|^2-2 \\mathbf{a} \\cdot \\mathbf{b}$\n\n$$ 9=16+25-40 \\cos \\theta $$\n\n[From Eq. (i)]\n\n$$ \\therefore \\quad \\cos \\theta=\\frac{32}{40}=\\frac{4}{5} $$\n\nNow, from $\\triangle A B C$,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mm2amj8x/5dc80a5f-0bca-48f8-967b-dd73cacee77b/49319f00-126d-11f1-a3db-19eb2c19f67b/file-jaoe38c1mm2amj8y.png?format=png)\n\n$$ \\begin{aligned} & A B=\\sqrt{25-16}=3 \\\\ & B C=4 \\Rightarrow A C=5 \\end{aligned} $$\n\n$$ \\therefore \\quad \\cot \\theta=\\frac{\\text { Base }}{\\text { Perpendicular }}=\\frac{4}{3} $$\n\nHence, $\\cot ^2 \\theta=\\frac{16}{9}$\n\n(by squaring on both sides)",
+      "explanation": "Given,\n\n$$ \\begin{aligned} |a| & =4 \\\\ |b| & =5 \\\\ |a-b| & =3 \\\\ a \\cdot b & =|a||b| \\cos \\theta \\\\ a \\cdot b & =4 \\times 5 \\cos \\theta \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nSo, $(\\mathbf{a}-\\mathbf{b})^2=|\\mathbf{a}|^2+|\\mathbf{b}|^2-2 \\mathbf{a} \\cdot \\mathbf{b}$\n\n$$ 9=16+25-40 \\cos \\theta $$\n\n[From Eq. (i)]\n\n$$ \\therefore \\quad \\cos \\theta=\\frac{32}{40}=\\frac{4}{5} $$\n\nNow, from $\\triangle A B C$,\n\n![fig](/question-assets/tg-eapcet-pyq/img_905deda0377d7e7eb0400b7e.png)\n\n$$ \\begin{aligned} & A B=\\sqrt{25-16}=3 \\\\ & B C=4 \\Rightarrow A C=5 \\end{aligned} $$\n\n$$ \\therefore \\quad \\cot \\theta=\\frac{\\text { Base }}{\\text { Perpendicular }}=\\frac{4}{3} $$\n\nHence, $\\cot ^2 \\theta=\\frac{16}{9}$\n\n(by squaring on both sides)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
