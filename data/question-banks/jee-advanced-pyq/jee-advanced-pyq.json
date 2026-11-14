@@ -26053,7 +26053,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The capacitor of capacitance $C$ can be charged (with the help of a resistance R ) by a voltage source V , by closing switch $\\mathrm{S}_1$ while keeping switch $\\mathrm{S}_2$ open. The capacitor can be connected in series with an inductor L by closing switch $\\mathrm{S}_2$ and opening $\\mathrm{S}_1$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgta1d6v/0dae9a71-3103-4cb2-b1f9-dd668a9e1b23/d9c8c170-aa7a-11f0-b414-e788a1935aa3/file-jaoe38c1mgta1d6w.png)\n\nInitially, the capacitor was uncharged. Now, switch $S_1$ is closed and $S_2$ is kept open. If time constant of this circuit is $\\tau$, then",
+      "questionText": "The capacitor of capacitance $C$ can be charged (with the help of a resistance R ) by a voltage source V , by closing switch $\\mathrm{S}_1$ while keeping switch $\\mathrm{S}_2$ open. The capacitor can be connected in series with an inductor L by closing switch $\\mathrm{S}_2$ and opening $\\mathrm{S}_1$.\n\n![fig](/question-assets/jee-advanced-pyq/img_cba2cbdcb207987eb23e285f.png)\n\nInitially, the capacitor was uncharged. Now, switch $S_1$ is closed and $S_2$ is kept open. If time constant of this circuit is $\\tau$, then",
       "questionType": "single_correct",
       "options": [
         "after time interval $\\tau$, charge on the capacitor is $\\frac{\\mathrm{CV}}{2}$.",
@@ -26080,7 +26080,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The capacitor of capacitance $C$ can be charged (with the help of a resistance R ) by a voltage source V , by closing switch $\\mathrm{S}_1$ while keeping switch $\\mathrm{S}_2$ open. The capacitor can be connected in series with an inductor L by closing switch $\\mathrm{S}_2$ and opening $\\mathrm{S}_1$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgta1d6v/0dae9a71-3103-4cb2-b1f9-dd668a9e1b23/d9c8c170-aa7a-11f0-b414-e788a1935aa3/file-jaoe38c1mgta1d6w.png)\n\nAfter the capacitor gets fully charged, $\\mathrm{S}_1$ is opened and $S_2$ is closed so that the inductor is connected in series with the capacitor. Then,",
+      "questionText": "The capacitor of capacitance $C$ can be charged (with the help of a resistance R ) by a voltage source V , by closing switch $\\mathrm{S}_1$ while keeping switch $\\mathrm{S}_2$ open. The capacitor can be connected in series with an inductor L by closing switch $\\mathrm{S}_2$ and opening $\\mathrm{S}_1$.\n\n![fig](/question-assets/jee-advanced-pyq/img_cba2cbdcb207987eb23e285f.png)\n\nAfter the capacitor gets fully charged, $\\mathrm{S}_1$ is opened and $S_2$ is closed so that the inductor is connected in series with the capacitor. Then,",
       "questionType": "single_correct",
       "options": [
         "at $t=0$, the energy stored in the circuit is purely in the form of magnetic energy.",
@@ -26107,7 +26107,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The capacitor of capacitance $C$ can be charged (with the help of a resistance R ) by a voltage source V , by closing switch $\\mathrm{S}_1$ while keeping switch $\\mathrm{S}_2$ open. The capacitor can be connected in series with an inductor L by closing switch $\\mathrm{S}_2$ and opening $\\mathrm{S}_1$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgta1d6v/0dae9a71-3103-4cb2-b1f9-dd668a9e1b23/d9c8c170-aa7a-11f0-b414-e788a1935aa3/file-jaoe38c1mgta1d6w.png)\n\nIf the total charge stored in the LC circuit.is $\\mathrm{Q}_0$, then for $t \\geq 0$,",
+      "questionText": "The capacitor of capacitance $C$ can be charged (with the help of a resistance R ) by a voltage source V , by closing switch $\\mathrm{S}_1$ while keeping switch $\\mathrm{S}_2$ open. The capacitor can be connected in series with an inductor L by closing switch $\\mathrm{S}_2$ and opening $\\mathrm{S}_1$.\n\n![fig](/question-assets/jee-advanced-pyq/img_cba2cbdcb207987eb23e285f.png)\n\nIf the total charge stored in the LC circuit.is $\\mathrm{Q}_0$, then for $t \\geq 0$,",
       "questionType": "single_correct",
       "options": [
         "the charge on the capacitor is\n\n$$ \\mathrm{Q}=\\mathrm{Q}_0 \\cos \\left(\\frac{\\pi}{2}+\\frac{t}{\\sqrt{\\mathrm{LC}}}\\right) $$",
@@ -26212,7 +26212,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "In the following circuits, it is given that $\\mathrm{R}_1=1 \\Omega, \\mathrm{R}_2=2 \\Omega, \\mathrm{C}_1=2 \\mu \\mathrm{~F}$ and $\\mathrm{C}_2=4 \\mu \\mathrm{~F}$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt0q1hc/3423eba3-4933-403a-a0df-c6735ab67a65/6cacf8f0-aa56-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt0q1hd.png)\nThe time constants (in $\\mu \\mathrm{s}$ ) for the circuits I, II, III are, rcspectively.",
+      "questionText": "In the following circuits, it is given that $\\mathrm{R}_1=1 \\Omega, \\mathrm{R}_2=2 \\Omega, \\mathrm{C}_1=2 \\mu \\mathrm{~F}$ and $\\mathrm{C}_2=4 \\mu \\mathrm{~F}$.\n\n![fig](/question-assets/jee-advanced-pyq/img_3d517580aba8abd4f928ab21.png)\nThe time constants (in $\\mu \\mathrm{s}$ ) for the circuits I, II, III are, rcspectively.",
       "questionType": "single_correct",
       "options": [
         "$18,8 / 9,4$",
@@ -26270,7 +26270,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "Consider a cylindrical element as shown in the figure. The current that flows through the element is I and resistivity of material of the cylinder is $\\rho$. Choose the correct option out the following\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt1grr7/158513f3-f750-4c9a-9b8e-fe748b059109/54028d30-aa59-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1grr8.png)",
+      "questionText": "Consider a cylindrical element as shown in the figure. The current that flows through the element is I and resistivity of material of the cylinder is $\\rho$. Choose the correct option out the following\n\n![fig](/question-assets/jee-advanced-pyq/img_0674761dc230b54b837003bf.png)",
       "questionType": "single_correct",
       "options": [
         "Power loss in first half is four times the power loss in second half.",
@@ -26297,7 +26297,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The graph between $\\frac{1}{\\lambda}$ and stopping potential (V) of three metals having work functions $\\phi_1, \\phi_2$, and $\\phi_3$ in an experiment of photoelectric effect is plotted as shown in the figure. Which of the following statement(s) is/are correct? (Here, $\\lambda$ is the wavelength of the incident ray).\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt21m64/8a512c64-8929-4ffc-bebf-ea4191ce2231/97afebc0-aa5b-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt21m65.png)",
+      "questionText": "The graph between $\\frac{1}{\\lambda}$ and stopping potential (V) of three metals having work functions $\\phi_1, \\phi_2$, and $\\phi_3$ in an experiment of photoelectric effect is plotted as shown in the figure. Which of the following statement(s) is/are correct? (Here, $\\lambda$ is the wavelength of the incident ray).\n\n![fig](/question-assets/jee-advanced-pyq/img_d01139fbd8699b67480d3579.png)",
       "questionType": "multi_correct",
       "options": [
         "Ratio of work functions $\\phi_1: \\phi_2: \\phi_3 =1: 2: 4$.",
@@ -26409,7 +26409,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The electrostatic potential $\\left(\\phi_r\\right)$ of a spherical symmetric system, kept at origin, is shown in the adjacent figure, and given as\n\n$$ \\begin{array}{ll} \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 r} & \\left(r \\geq \\mathrm{R}_0\\right) \\\\ \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 \\mathrm{R}_0} & \\left(r \\leq \\mathrm{R}_0\\right) \\end{array} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt1mdlk/ea578097-cada-4d1b-83a0-67cef8937433/efeddd80-aa59-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1mdll.png)\n\nWhich of the following option(s) is/are correct?",
+      "questionText": "The electrostatic potential $\\left(\\phi_r\\right)$ of a spherical symmetric system, kept at origin, is shown in the adjacent figure, and given as\n\n$$ \\begin{array}{ll} \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 r} & \\left(r \\geq \\mathrm{R}_0\\right) \\\\ \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 \\mathrm{R}_0} & \\left(r \\leq \\mathrm{R}_0\\right) \\end{array} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_c01d2c85b57906de25d76f3e.png)\n\nWhich of the following option(s) is/are correct?",
       "questionType": "multi_correct",
       "options": [
         "For spherical region $r \\leq \\mathrm{R}_0$, the total electrostatic energy stored is zero.",
@@ -26418,7 +26418,7 @@
         "Electric field is discontinuous at $r=\\mathrm{R}_0$."
       ],
       "correctOptionIndex": 0,
-      "explanation": "(A) Since, potential is same, so electrostatic energy stored is zero.\n\n(B)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt1ofiy/d686a555-e11f-4e20-a170-be83a76d97a0/29094fa0-aa5a-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1ofiz.png)\n$$ \\text { (C) There is no charge in air, } \\therefore r=\\mathrm{R}_0 $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt1ogm7/262450fa-08b6-43a3-9e8a-a536bc1b5f21/29e0eaf0-aa5a-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1ogm8.png)\n(D) From $r=\\mathrm{R}_0$ to $\\infty$.\n\nWe can assume point charge at centre equivalent to $q$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt1ohmv/03bf9c70-b9ce-4e4c-9983-6fb2099090a7/2aaa5570-aa5a-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1ohmw.png)\n$$ \\text { So, } \\overrightarrow{\\mathrm{E}} \\propto \\frac{1}{r^2} \\text { so, it is discontinuous } $$",
+      "explanation": "(A) Since, potential is same, so electrostatic energy stored is zero.\n\n(B)\n\n![fig](/question-assets/jee-advanced-pyq/img_7b525f0e055ddd6070203a28.png)\n$$ \\text { (C) There is no charge in air, } \\therefore r=\\mathrm{R}_0 $$\n\n![fig](/question-assets/jee-advanced-pyq/img_4de7392e18f5f5e5743c31b1.png)\n(D) From $r=\\mathrm{R}_0$ to $\\infty$.\n\nWe can assume point charge at centre equivalent to $q$.\n\n![fig](/question-assets/jee-advanced-pyq/img_65f18772fbcfa8c824b0890a.png)\n$$ \\text { So, } \\overrightarrow{\\mathrm{E}} \\propto \\frac{1}{r^2} \\text { so, it is discontinuous } $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26442,7 +26442,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A point object is placed at a distance of 20 cm from a thin plano-convex lens of focal length 15 cm , if the plane surface is silvered. The image will form at\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt0vp49/db9b106f-bcfe-4054-9aaf-4aa09eedb033/09fb0d90-aa57-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt0vp4a.png)",
+      "questionText": "A point object is placed at a distance of 20 cm from a thin plano-convex lens of focal length 15 cm , if the plane surface is silvered. The image will form at\n\n![fig](/question-assets/jee-advanced-pyq/img_5a101533bb271dbfe79c981a.png)",
       "questionType": "single_correct",
       "options": [
         "60 cm left of AB",
@@ -26478,7 +26478,7 @@
         "if f is doubled intensity will increase."
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { From, figure, } \\quad r=f \\tan \\alpha $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt0yurj/46fbc177-3f6a-4577-8d4e-7c11a3829718/61c51cf0-aa57-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt0yurk.png)\n$$ \\begin{aligned} & & &r \\propto f \\\\ & & r^2 & =f^2 \\tan ^2 \\alpha \\\\ & \\therefore & \\pi r^2 & =f^2 \\tan ^2 \\alpha \\quad \\text { (area of image) } \\\\ & \\therefore & r^2 & \\propto f^2 \\end{aligned} $$",
+      "explanation": "$$ \\text { From, figure, } \\quad r=f \\tan \\alpha $$\n\n![fig](/question-assets/jee-advanced-pyq/img_8cb07af9111e69f98a5e95e8.png)\n$$ \\begin{aligned} & & &r \\propto f \\\\ & & r^2 & =f^2 \\tan ^2 \\alpha \\\\ & \\therefore & \\pi r^2 & =f^2 \\tan ^2 \\alpha \\quad \\text { (area of image) } \\\\ & \\therefore & r^2 & \\propto f^2 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26496,7 +26496,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "Graph of position of image versus position of point object from a convex lens is shown. Then, the focal length of the lens is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt12629/f905169e-24f2-4aaf-9590-ba2fc8b8bd3c/bdecba10-aa57-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1262a.png)",
+      "questionText": "Graph of position of image versus position of point object from a convex lens is shown. Then, the focal length of the lens is\n\n![fig](/question-assets/jee-advanced-pyq/img_0eb2d87df44bcb356e24dc80.png)",
       "questionType": "single_correct",
       "options": [
         "$0.50 \\pm 0.05 \\mathrm{~cm}$",
@@ -26634,7 +26634,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "Heat given to the processes is positive. Match Column I with Column II:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt4pqsw/6ef41d89-b012-4386-b891-32d8d9bd49a3/08f18f00-aa66-11f0-82b2-bbffada9b493/file-jaoe38c1mgt4pqsx.png)\n\nColumn I | Column II\n(A) | JK | (P) | $$ \\Delta W>0 $$\n(B) | KL | (Q) | $$ \\Delta \\mathrm{Q}<0 $$\n(C) | LM | (R) | $$ \\Delta \\mathrm{W}<0 $$\n(D) | MJ | (S) | $$ \\Delta Q>0 $$",
+      "questionText": "Heat given to the processes is positive. Match Column I with Column II:\n\n![fig](/question-assets/jee-advanced-pyq/img_cff889bc6f5167972debbb47.png)\n\nColumn I | Column II\n(A) | JK | (P) | $$ \\Delta W>0 $$\n(B) | KL | (Q) | $$ \\Delta \\mathrm{Q}<0 $$\n(C) | LM | (R) | $$ \\Delta \\mathrm{W}<0 $$\n(D) | MJ | (S) | $$ \\Delta Q>0 $$",
       "questionType": "single_correct",
       "options": [
         "$$ [\\mathrm{A} \\rightarrow(\\mathrm{Q}) ; \\mathrm{B} \\rightarrow(\\mathrm{~S}) ; \\mathrm{C} \\rightarrow(\\mathrm{Q}) ; \\mathrm{D} \\rightarrow( \\mathrm{R})]$$",
@@ -26661,7 +26661,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A circular disc with a groove along its diameter is placed horizontally. A block of mass 1 kg is placed as shown. The coefficient of friction between the block and all surfaces of groove in contact is $\\mu=\\frac{2}{5}$. The disc has an acceleration of $25 \\mathrm{~m} / \\mathrm{s}^2$. Find the acceleration of the block with respect to disc.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt4nt41/fed7186f-72a2-4f6a-8233-6f2b999c57de/d31c4730-aa65-11f0-82b2-bbffada9b493/file-jaoe38c1mgt4nt43.png)",
+      "questionText": "A circular disc with a groove along its diameter is placed horizontally. A block of mass 1 kg is placed as shown. The coefficient of friction between the block and all surfaces of groove in contact is $\\mu=\\frac{2}{5}$. The disc has an acceleration of $25 \\mathrm{~m} / \\mathrm{s}^2$. Find the acceleration of the block with respect to disc.\n\n![fig](/question-assets/jee-advanced-pyq/img_936c32262159435a2be4726e.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -26685,7 +26685,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "Two blocks A and B of masses $2 m$ and $m$, respectively, are connected by a massless and inextensible string. The whole system is suspended by a massless spring as shown in the figure. The magnitudes of acceleration of A and B, immediately after the string is cut, are respectively,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt0t0of/add60d9c-fa6a-4d3c-b908-51222fe214ab/bf7bb3f0-aa56-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt0t0og.png)",
+      "questionText": "Two blocks A and B of masses $2 m$ and $m$, respectively, are connected by a massless and inextensible string. The whole system is suspended by a massless spring as shown in the figure. The magnitudes of acceleration of A and B, immediately after the string is cut, are respectively,\n\n![fig](/question-assets/jee-advanced-pyq/img_58eac80a0f86cd867c7f794e.png)",
       "questionType": "single_correct",
       "options": [
         "$g, g / 2$",
@@ -26694,7 +26694,7 @@
         "$\\frac{g}{2}, \\frac{g}{2}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Two blocks A and B of mass 2 m and m respectively are connected by a massless and in extensible string.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt0umrb/662c2d40-edbc-4057-8f8f-3f61fa0c621f/ec594c70-aa56-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt0umrc.png)\n\nThe equilibrium condition FBD of 2 m\n\n$$ k x=\\mathrm{T}+2 m g=m g+2 m g=3 m g $$\n\nAfter the string is cut.\n\n$$ \\mathrm{T}=0 $$\n\nFBD of $2 m, a_2=\\frac{3 m g-2 m g}{2 m}=\\frac{m g}{2 m}=\\frac{g}{2}$\n\nFBD of $m, m a_1=m g=\\mathrm{T}$\n\n$$ \\therefore a_1=g $$",
+      "explanation": "Two blocks A and B of mass 2 m and m respectively are connected by a massless and in extensible string.\n\n![fig](/question-assets/jee-advanced-pyq/img_7287cd0401e6bf7b78984234.png)\n\nThe equilibrium condition FBD of 2 m\n\n$$ k x=\\mathrm{T}+2 m g=m g+2 m g=3 m g $$\n\nAfter the string is cut.\n\n$$ \\mathrm{T}=0 $$\n\nFBD of $2 m, a_2=\\frac{3 m g-2 m g}{2 m}=\\frac{m g}{2 m}=\\frac{g}{2}$\n\nFBD of $m, m a_1=m g=\\mathrm{T}$\n\n$$ \\therefore a_1=g $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26712,7 +26712,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "An infinite current-carrying wire passes through point O and in perpendicular to the plane containing a current-carrying loop ABCD as shown in the figure. Choose the correct option(s):\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt26kbj/ddfe848b-d29c-4602-9466-846eb8aaa63e/214ddef0-aa5c-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt26kbk.png)",
+      "questionText": "An infinite current-carrying wire passes through point O and in perpendicular to the plane containing a current-carrying loop ABCD as shown in the figure. Choose the correct option(s):\n\n![fig](/question-assets/jee-advanced-pyq/img_21775651b8cc9c4890d1500e.png)",
       "questionType": "multi_correct",
       "options": [
         "Net force on the loop is zero.",
@@ -26743,7 +26743,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A wooden cylinder of diameter $4 r$, height $h$ and density $\\frac{\\rho}{3}$ is kept on a hole of diameter $2 r$ of a tank, filled with water of density $\\rho$ as shown in the figure. The height of the base of cylinder from the base of tank is H .\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtadusl/d5daa6fb-db0d-43d0-abc9-07f918f136b9/35179550-aa7c-11f0-b414-e788a1935aa3/file-jaoe38c1mgtadusm.png)\n\nIf the level of liquid starts decreasing slowly when the level of liquid is at a height $h_1$ above the cylinder, the block just starts moving up. Then, the value of $h_1$ is:",
+      "questionText": "A wooden cylinder of diameter $4 r$, height $h$ and density $\\frac{\\rho}{3}$ is kept on a hole of diameter $2 r$ of a tank, filled with water of density $\\rho$ as shown in the figure. The height of the base of cylinder from the base of tank is H .\n![fig](/question-assets/jee-advanced-pyq/img_e0095e46a2073a03bd9bcae6.png)\n\nIf the level of liquid starts decreasing slowly when the level of liquid is at a height $h_1$ above the cylinder, the block just starts moving up. Then, the value of $h_1$ is:",
       "questionType": "single_correct",
       "options": [
         "$\\frac{2 h}{3}$",
@@ -26752,7 +26752,7 @@
         "$\\frac{5 h}{2}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\begin{aligned} & \\pi r^2=\\text { Area of base of cylinder in air } \\\\ & 3 \\pi r^2=\\text { Area of base of cylinder in water. } \\\\ & 4 \\pi r^2=\\text { Cross-sectional area of the cylinder. } \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt3ah7l/e97bec5e-51d6-4ce6-9831-c1a7ec054198/7744b820-aa60-11f0-b080-53586e9eb299/file-jaoe38c1mgt3ah7m.png)\n$$ \\begin{aligned} &\\text { Equating the forces, we get }\\\\ &\\begin{aligned} & {\\left[\\mathrm{P}_0+\\rho g h_1\\right] \\pi\\left(4 r^2\\right)+\\left(\\frac{\\rho}{3}\\right) \\pi r^2 .4 h g} \\\\ & =\\left[\\mathrm{P}_0+\\rho g\\left(h_1+h\\right)\\right] \\pi\\left(3 r^2\\right)+\\mathrm{P}_0 \\pi r^2 \\\\ & \\rho g h_1 \\cdot 4 \\pi r^2+\\frac{\\rho g h 4 \\pi r^2}{3}=\\rho g h_1 3 \\pi r^2+\\rho h g 3 \\pi r^2 \\\\ & \\rho g h_1 \\pi r^2=\\rho g h \\pi r^2\\left(3-\\frac{4}{3}\\right) \\\\ & h_1=h\\left(\\frac{5}{3}\\right) \\end{aligned} \\end{aligned} $$",
+      "explanation": "$$ \\begin{aligned} & \\pi r^2=\\text { Area of base of cylinder in air } \\\\ & 3 \\pi r^2=\\text { Area of base of cylinder in water. } \\\\ & 4 \\pi r^2=\\text { Cross-sectional area of the cylinder. } \\end{aligned} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_ca89bf4ff3f6b59c6a6e9ead.png)\n$$ \\begin{aligned} &\\text { Equating the forces, we get }\\\\ &\\begin{aligned} & {\\left[\\mathrm{P}_0+\\rho g h_1\\right] \\pi\\left(4 r^2\\right)+\\left(\\frac{\\rho}{3}\\right) \\pi r^2 .4 h g} \\\\ & =\\left[\\mathrm{P}_0+\\rho g\\left(h_1+h\\right)\\right] \\pi\\left(3 r^2\\right)+\\mathrm{P}_0 \\pi r^2 \\\\ & \\rho g h_1 \\cdot 4 \\pi r^2+\\frac{\\rho g h 4 \\pi r^2}{3}=\\rho g h_1 3 \\pi r^2+\\rho h g 3 \\pi r^2 \\\\ & \\rho g h_1 \\pi r^2=\\rho g h \\pi r^2\\left(3-\\frac{4}{3}\\right) \\\\ & h_1=h\\left(\\frac{5}{3}\\right) \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26770,7 +26770,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A wooden cylinder of diameter $4 r$, height $h$ and density $\\frac{\\rho}{3}$ is kept on a hole of diameter $2 r$ of a tank, filled with water of density $\\rho$ as shown in the figure. The height of the base of cylinder from the base of tank is H .\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtadusl/d5daa6fb-db0d-43d0-abc9-07f918f136b9/35179550-aa7c-11f0-b414-e788a1935aa3/file-jaoe38c1mgtadusm.png)\n\nLet the cylinder is prevented from moving up, by applying a force and water level is further decreased. Then, the height of water level ( $h_2$ in the figure) for which the cylinder remains in original position without application of force is",
+      "questionText": "A wooden cylinder of diameter $4 r$, height $h$ and density $\\frac{\\rho}{3}$ is kept on a hole of diameter $2 r$ of a tank, filled with water of density $\\rho$ as shown in the figure. The height of the base of cylinder from the base of tank is H .\n![fig](/question-assets/jee-advanced-pyq/img_e0095e46a2073a03bd9bcae6.png)\n\nLet the cylinder is prevented from moving up, by applying a force and water level is further decreased. Then, the height of water level ( $h_2$ in the figure) for which the cylinder remains in original position without application of force is",
       "questionType": "single_correct",
       "options": [
         "$\\frac{h}{3}$",
@@ -26779,7 +26779,7 @@
         "$h$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\begin{aligned} &\\text { Equation the forces, we get }\\\\ &\\begin{gathered} \\mathrm{P}_0 \\pi\\left(4 r^2\\right)+(\\rho / 3) 4 \\pi r^2 h g=\\left[\\mathrm{P}_0+\\rho g h_2\\right] \\pi\\left(4 r^2\\right) \\\\ (\\rho / 3) 4 \\pi r^2 h g=\\rho g h_2 3 \\pi r^2 \\end{gathered} \\end{aligned} $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt3cama/463ed322-ff63-4022-b847-00b3ca6ad660/a9cb4a20-aa60-11f0-b080-53586e9eb299/file-jaoe38c1mgt3camb.png)\n$$ h_2=\\frac{4 h}{9} $$",
+      "explanation": "$$ \\begin{aligned} &\\text { Equation the forces, we get }\\\\ &\\begin{gathered} \\mathrm{P}_0 \\pi\\left(4 r^2\\right)+(\\rho / 3) 4 \\pi r^2 h g=\\left[\\mathrm{P}_0+\\rho g h_2\\right] \\pi\\left(4 r^2\\right) \\\\ (\\rho / 3) 4 \\pi r^2 h g=\\rho g h_2 3 \\pi r^2 \\end{gathered} \\end{aligned} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_7dea2a8aed5601036f75ae78.png)\n$$ h_2=\\frac{4 h}{9} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26797,7 +26797,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A wooden cylinder of diameter $4 r$, height $h$ and density $\\frac{\\rho}{3}$ is kept on a hole of diameter $2 r$ of a tank, filled with water of density $\\rho$ as shown in the figure. The height of the base of cylinder from the base of tank is H .\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtadusl/d5daa6fb-db0d-43d0-abc9-07f918f136b9/35179550-aa7c-11f0-b414-e788a1935aa3/file-jaoe38c1mgtadusm.png)\n\nIf the height $h_2$ of water level is further decreased, then",
+      "questionText": "A wooden cylinder of diameter $4 r$, height $h$ and density $\\frac{\\rho}{3}$ is kept on a hole of diameter $2 r$ of a tank, filled with water of density $\\rho$ as shown in the figure. The height of the base of cylinder from the base of tank is H .\n![fig](/question-assets/jee-advanced-pyq/img_e0095e46a2073a03bd9bcae6.png)\n\nIf the height $h_2$ of water level is further decreased, then",
       "questionType": "single_correct",
       "options": [
         "cylinder will not move up and remains at its position.",
@@ -26860,7 +26860,7 @@
         "friction opposes translation and supports rotation."
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { From the diagram, } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt1rw20/b6f02c92-80e2-4ad3-9501-1e594a751039/893b9f90-aa5a-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt1rw21.png)\nWe observe $f$ opposes translational motion and (option d) supports rotational motion.\n\n$$ \\begin{aligned} m g \\sin \\theta-f & =m a \\\\ f \\mathrm{R} & =\\mathrm{I} \\alpha=\\frac{1}{2} \\mathrm{MR}^2\\left(\\frac{a}{\\mathrm{R}}\\right)=\\frac{1}{2} m a \\mathrm{R} \\end{aligned} $$\n\n$$ \\begin{array}{rlrl} m g \\sin \\theta-f & =2 f & (m a & =2 f) \\\\ m g \\sin \\theta & =3 f & {[a} & =r \\alpha \\\\ \\alpha & \\left.=\\frac{a}{r}\\right] & \\end{array} $$\n\n$$ \\begin{aligned} &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, f=\\frac{1}{3} m g \\sin \\theta \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, f \\propto \\sin \\theta \\end{aligned} $$\n\nThus, if we reduce $\\theta, f$ will be decreased Option (c) is correct.",
+      "explanation": "$$ \\text { From the diagram, } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_941b53d642aa081f557ca7fa.png)\nWe observe $f$ opposes translational motion and (option d) supports rotational motion.\n\n$$ \\begin{aligned} m g \\sin \\theta-f & =m a \\\\ f \\mathrm{R} & =\\mathrm{I} \\alpha=\\frac{1}{2} \\mathrm{MR}^2\\left(\\frac{a}{\\mathrm{R}}\\right)=\\frac{1}{2} m a \\mathrm{R} \\end{aligned} $$\n\n$$ \\begin{array}{rlrl} m g \\sin \\theta-f & =2 f & (m a & =2 f) \\\\ m g \\sin \\theta & =3 f & {[a} & =r \\alpha \\\\ \\alpha & \\left.=\\frac{a}{r}\\right] & \\end{array} $$\n\n$$ \\begin{aligned} &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, f=\\frac{1}{3} m g \\sin \\theta \\\\ &\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\, f \\propto \\sin \\theta \\end{aligned} $$\n\nThus, if we reduce $\\theta, f$ will be decreased Option (c) is correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26914,7 +26914,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "In a screw gauge, the zero of main scale coincides with the fifth division of circular scale in figure (i).The circular division of screw gauge is 50. It moves 0.5 mm on main scale in one rotation.The diameter of the ball in figure (ii) is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgs1mh52/a78b2624-a7d8-4691-b106-83a8d4d97690/2a03fe60-a9cd-11f0-a597-61fa577d33f6/file-jaoe38c1mgs1mh53.png)",
+      "questionText": "In a screw gauge, the zero of main scale coincides with the fifth division of circular scale in figure (i).The circular division of screw gauge is 50. It moves 0.5 mm on main scale in one rotation.The diameter of the ball in figure (ii) is\n\n![fig](/question-assets/jee-advanced-pyq/img_fd794ae76e7dba781319a01e.png)",
       "questionType": "single_correct",
       "options": [
         "2.25 mm",
@@ -26968,7 +26968,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A massless rod is suspended by two identical strings AB and CD of equal length. A block of mass $m$ is suspended from point $O$ such that BO is equal to $x$. Further, it is observed that the frequency of 1st harmonic (fundamental frequency) in AB is equal to 2 nd harmonic frequency in CD. Then, length of BO is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt15pb6/c2d51525-12f9-4d95-9171-479cffada9bd/20387420-aa58-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt15pb7.png)",
+      "questionText": "A massless rod is suspended by two identical strings AB and CD of equal length. A block of mass $m$ is suspended from point $O$ such that BO is equal to $x$. Further, it is observed that the frequency of 1st harmonic (fundamental frequency) in AB is equal to 2 nd harmonic frequency in CD. Then, length of BO is\n\n![fig](/question-assets/jee-advanced-pyq/img_133d361f608cd6ff46e36a61.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\mathrm{L}}{5}$",
@@ -26977,7 +26977,7 @@
         "$\\frac{\\mathrm{L}}{4}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Frequency of $1^{\\text {st }}$ harmonic of $\\mathrm{AB}=\\frac{1}{2 l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{AB}}}{m}}$\n\nFrequency of $2^{\\text {nd }}$ harmonic of $\\mathrm{CD}=\\frac{1}{l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{CD}}}{m}}$\n\nGiven that 2 frequencies are equal.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt16m6a/16f2625c-c9d0-47c7-bf97-5c1790856d12/399b7a20-aa58-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt16m6b.png)\n$$ \\begin{aligned} \\frac{1}{2 l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{AB}}}{m}} & =\\frac{1}{l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{CD}}}{m}} \\\\ \\frac{\\mathrm{~T}_{\\mathrm{AB}}}{m} \\times \\frac{1}{4 l^2} & =\\frac{1}{l^2} \\cdot \\frac{\\mathrm{~T}_{\\mathrm{CD}}}{m} \\quad(\\text { On squaring }) \\\\ \\frac{\\mathrm{T}_{\\mathrm{AB}}}{4} & =\\mathrm{T}_{\\mathrm{CD}} \\\\ \\mathrm{~T}_{\\mathrm{AB}} & =4 \\mathrm{~T}_{\\mathrm{CD}} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nFor rotational equilibrium of massless rod, Taking torque about point D ,\n\n$$ \\mathrm{T}_{\\mathrm{AB}} \\times x=\\mathrm{T}_{\\mathrm{CD}}(\\mathrm{~L}-x) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nFor translational equillibrium,\n\n$$ \\mathrm{T}_{\\mathrm{AB}}+\\mathrm{T}_{\\mathrm{CD}}=m g \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\nFrom (i) and (iii), $4 \\mathrm{~T}_{\\mathrm{CD}}+\\mathrm{T}_{\\mathrm{CO}}=m g$\n\n$$ \\begin{array}{ll} \\Rightarrow & \\mathrm{T}_{\\mathrm{CD}}=\\frac{m g}{5} \\\\ \\therefore & \\mathrm{~T}_{\\mathrm{AB}}=4 \\times \\frac{m g}{5}=\\frac{4 m g}{5} \\end{array} $$\n\nOn substituting above value in (i) we get\n\n$$ \\Rightarrow \\quad \\begin{aligned} \\frac{4 m g}{5} \\times x & =\\frac{m g}{5}(L-x) \\\\ 4 x & =\\mathrm{L}-x \\\\ 5 x & =\\mathrm{L} \\\\ x & =\\mathrm{L} / 5 . \\end{aligned} $$",
+      "explanation": "Frequency of $1^{\\text {st }}$ harmonic of $\\mathrm{AB}=\\frac{1}{2 l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{AB}}}{m}}$\n\nFrequency of $2^{\\text {nd }}$ harmonic of $\\mathrm{CD}=\\frac{1}{l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{CD}}}{m}}$\n\nGiven that 2 frequencies are equal.\n\n![fig](/question-assets/jee-advanced-pyq/img_0f5376dc602fe5bb6bb9a164.png)\n$$ \\begin{aligned} \\frac{1}{2 l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{AB}}}{m}} & =\\frac{1}{l} \\sqrt{\\frac{\\mathrm{~T}_{\\mathrm{CD}}}{m}} \\\\ \\frac{\\mathrm{~T}_{\\mathrm{AB}}}{m} \\times \\frac{1}{4 l^2} & =\\frac{1}{l^2} \\cdot \\frac{\\mathrm{~T}_{\\mathrm{CD}}}{m} \\quad(\\text { On squaring }) \\\\ \\frac{\\mathrm{T}_{\\mathrm{AB}}}{4} & =\\mathrm{T}_{\\mathrm{CD}} \\\\ \\mathrm{~T}_{\\mathrm{AB}} & =4 \\mathrm{~T}_{\\mathrm{CD}} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{aligned} $$\n\nFor rotational equilibrium of massless rod, Taking torque about point D ,\n\n$$ \\mathrm{T}_{\\mathrm{AB}} \\times x=\\mathrm{T}_{\\mathrm{CD}}(\\mathrm{~L}-x) \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nFor translational equillibrium,\n\n$$ \\mathrm{T}_{\\mathrm{AB}}+\\mathrm{T}_{\\mathrm{CD}}=m g \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\nFrom (i) and (iii), $4 \\mathrm{~T}_{\\mathrm{CD}}+\\mathrm{T}_{\\mathrm{CO}}=m g$\n\n$$ \\begin{array}{ll} \\Rightarrow & \\mathrm{T}_{\\mathrm{CD}}=\\frac{m g}{5} \\\\ \\therefore & \\mathrm{~T}_{\\mathrm{AB}}=4 \\times \\frac{m g}{5}=\\frac{4 m g}{5} \\end{array} $$\n\nOn substituting above value in (i) we get\n\n$$ \\Rightarrow \\quad \\begin{aligned} \\frac{4 m g}{5} \\times x & =\\frac{m g}{5}(L-x) \\\\ 4 x & =\\mathrm{L}-x \\\\ 5 x & =\\mathrm{L} \\\\ x & =\\mathrm{L} / 5 . \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27076,7 +27076,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "A ball moves over a fixed track as shown in the figure. From $A$ to $B$, the ball rolls without slipping. Surface $B C$ is frictionless. $K_A, K_B$ and $K_c$ are kinetic energies of the ball at $A, B$ and C , respectively. Then\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt286uu/086fad6f-78d3-4c34-a292-8602b1a34e78/4e85a560-aa5c-11f0-b4b0-a3aba211cddc/file-jaoe38c1mgt286uv.png)",
+      "questionText": "A ball moves over a fixed track as shown in the figure. From $A$ to $B$, the ball rolls without slipping. Surface $B C$ is frictionless. $K_A, K_B$ and $K_c$ are kinetic energies of the ball at $A, B$ and C , respectively. Then\n\n![fig](/question-assets/jee-advanced-pyq/img_89ac3c08041d95cfc9a659e3.png)",
       "questionType": "multi_correct",
       "options": [
         "$h_{\\mathrm{A}}>h_{\\mathrm{c}^{\\prime}} \\mathrm{K}_{\\mathrm{B}}>\\mathrm{K}_{\\mathrm{C}}$.",
@@ -27108,7 +27108,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "There is a rectangular plate of mass M kg of dimensions ( $a \\times b$ ). The plate is held in horizontal position by striking $n$ small balls each of mass m per unit area per unit time. These are striking in the shaded half region of the plate. The balls are colliding elastically with velocity $v$. What is $v$ ?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgt3poq8/eb94ccd0-6857-4e3d-aac6-e39ee74f8171/1e365700-aa62-11f0-b080-53586e9eb299/file-jaoe38c1mgt3poq9.png)\nIt is given $n=100, \\mathrm{M}=3 \\mathrm{~kg}, m=0.01 \\mathrm{~kg}$; $b=2 m ; a=1 \\mathrm{~m} ; g=10 \\mathrm{~m} / \\mathrm{s}^2$",
+      "questionText": "There is a rectangular plate of mass M kg of dimensions ( $a \\times b$ ). The plate is held in horizontal position by striking $n$ small balls each of mass m per unit area per unit time. These are striking in the shaded half region of the plate. The balls are colliding elastically with velocity $v$. What is $v$ ?\n\n![fig](/question-assets/jee-advanced-pyq/img_6ce5f883b5572ed8de34a6b4.png)\nIt is given $n=100, \\mathrm{M}=3 \\mathrm{~kg}, m=0.01 \\mathrm{~kg}$; $b=2 m ; a=1 \\mathrm{~m} ; g=10 \\mathrm{~m} / \\mathrm{s}^2$",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -27141,7 +27141,7 @@
         "$\\mathrm{CO}_2, \\mathrm{CO}_2$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The structure of benzene sulphonic acid and $p$-nitrophenol are given below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbin2n/fb7d091d-ed8b-4bee-9920-7976ba5d07f7/a34d8df0-aa80-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbin2o.png)\nBoth benzene sulphonic acid and $p$-nitrophenol are strong acids whereas, $\\mathrm{NaHCO}_3$ is alkaline in nature.\n\nWhen both benzene sulphonic acid and $p$-nitrophenol reacts with base like $\\mathrm{NaHCO}_3$, neutralisation reaction occur. The chemical equations representing the chemical reaction are shown below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbinzw/2bb32b32-3f08-4b04-977d-0157cee7d7a5/a40433c0-aa80-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbinzx.png)\nThe reaction between benzene sulphonic acid and $\\mathrm{NaHCO}_3$ yields sodium salt of benzene sulphonic acid along with water and carbon dioxide.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbiook/5c56a8f4-a26a-4041-8abe-067dc2051317/a48bb340-aa80-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbiool.png)\nThe products formed during the reaction between $p$-nitrophenol and $\\mathrm{NaHCO}_3$ are sodium salt of $p$-nitrophenol, water and carbon dioxide.",
+      "explanation": "The structure of benzene sulphonic acid and $p$-nitrophenol are given below.\n\n![fig](/question-assets/jee-advanced-pyq/img_1a306de95800576d472789e9.png)\nBoth benzene sulphonic acid and $p$-nitrophenol are strong acids whereas, $\\mathrm{NaHCO}_3$ is alkaline in nature.\n\nWhen both benzene sulphonic acid and $p$-nitrophenol reacts with base like $\\mathrm{NaHCO}_3$, neutralisation reaction occur. The chemical equations representing the chemical reaction are shown below:\n\n![fig](/question-assets/jee-advanced-pyq/img_5b273aeee82e7e0928f4d4e9.png)\nThe reaction between benzene sulphonic acid and $\\mathrm{NaHCO}_3$ yields sodium salt of benzene sulphonic acid along with water and carbon dioxide.\n\n![fig](/question-assets/jee-advanced-pyq/img_b938f048c0d22d12fe75cd47.png)\nThe products formed during the reaction between $p$-nitrophenol and $\\mathrm{NaHCO}_3$ are sodium salt of $p$-nitrophenol, water and carbon dioxide.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27168,7 +27168,7 @@
         "IV $<$ II $<$ I $<$ III"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { The structure of all four alcohols is given below. } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbxrj0/5f738ebc-37b3-46ab-b4b9-d1c311cd589f/47e18dc0-aa82-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbxrj1.png)\nThe 1, 2-dihydroxybenzene has second OH group attached at ortho position. The 1, 2-dihydroxybenzene will participate in intramolecular hydrogen bonding as both OH groups are attached at adjacent position as shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbxshc/ed779f82-e6b3-4af5-847f-74a0fcb2d50e/489e2700-aa82-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbxshd.png)\nWhereas 1, 3-dihydroxybenzene and 1, 4-dihydroxybenzene form intermolecular hydrogen bonding as shown below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbxte4/2f13fd8b-bbd1-49ce-a961-c8645c5ee90e/495234c0-aa82-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbxte5.png)\n$$ \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\,\\text { Intermolecular } \\mathrm{H} \\text { bonding in 1, 4-dihydroxybenzene } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbxug0/e37a6561-95bb-46ae-9c1c-5415442b907c/4a225600-aa82-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbxug1.png)\nThe strength of intermolecular hydrogen bonding is higher in 1, 4-dihydroxybenzene as compared to that of 1,3-dihydroxybenzene and 1,2-dihydroxybenzene. Thestrengthofhydrogen bonding is higher in 1, 3-dihydroxybenzene than 1,2-dihydroxybenzene.\n\nThe monohydroxy benzene will not participate in hydrogen bonding; hence, will have least boiling point.\n\nAlso, the strength of intermolecular hydrogen bonding is higher than that of intramolecular hydrogen bonding. Hence, 1, 4-dihydroxybenzene has highest stability amongst four compounds. The correct order of these four compounds in terms of increasing boiling points is hydroxy benzene, 1, 2-dihydroxybenzene, 1, 3-dihydroxybenzene and 1,4-dihydroxybenzene.\n\nThe increasing order of boiling points of above mentioned alcohols is IV $<$ I $<$ II $<$ III.",
+      "explanation": "$$ \\text { The structure of all four alcohols is given below. } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_7595ece384536e317bf3a522.png)\nThe 1, 2-dihydroxybenzene has second OH group attached at ortho position. The 1, 2-dihydroxybenzene will participate in intramolecular hydrogen bonding as both OH groups are attached at adjacent position as shown below.\n\n![fig](/question-assets/jee-advanced-pyq/img_4698e4fee58e12983b75d111.png)\nWhereas 1, 3-dihydroxybenzene and 1, 4-dihydroxybenzene form intermolecular hydrogen bonding as shown below:\n\n![fig](/question-assets/jee-advanced-pyq/img_de4217c7d844578c7c01f4d4.png)\n$$ \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\, \\,\\,\\,\\,\\,\\,\\,\\,\\,\\text { Intermolecular } \\mathrm{H} \\text { bonding in 1, 4-dihydroxybenzene } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_208f6fb97ae4f6f13f4c39bf.png)\nThe strength of intermolecular hydrogen bonding is higher in 1, 4-dihydroxybenzene as compared to that of 1,3-dihydroxybenzene and 1,2-dihydroxybenzene. Thestrengthofhydrogen bonding is higher in 1, 3-dihydroxybenzene than 1,2-dihydroxybenzene.\n\nThe monohydroxy benzene will not participate in hydrogen bonding; hence, will have least boiling point.\n\nAlso, the strength of intermolecular hydrogen bonding is higher than that of intramolecular hydrogen bonding. Hence, 1, 4-dihydroxybenzene has highest stability amongst four compounds. The correct order of these four compounds in terms of increasing boiling points is hydroxy benzene, 1, 2-dihydroxybenzene, 1, 3-dihydroxybenzene and 1,4-dihydroxybenzene.\n\nThe increasing order of boiling points of above mentioned alcohols is IV $<$ I $<$ II $<$ III.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27186,16 +27186,16 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "Which of the following reactants on reaction with conc. NaOH followed by acidification gives the following lactone as the only product?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmyrkt/8dd25087-3484-490c-80e8-cbe88aec0fb1/68264cd0-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmyrku.png)",
+      "questionText": "Which of the following reactants on reaction with conc. NaOH followed by acidification gives the following lactone as the only product?\n\n![fig](/question-assets/jee-advanced-pyq/img_dd7aedda1d807f982100308f.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmysic/9984e3e8-97ca-43f5-bb6a-c2acea1d8080/68de7940-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmysid.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmyti4/9725709d-3838-4f28-93b6-604cb7fe50e1/69a328d0-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmyti5.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmyug8/997fd843-26a2-4482-ab6b-c6cc083b635f/6a5e6280-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmyug9.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmyvel/7c2c4d82-3609-4fb4-9eb3-0087af911d4d/6b1b22d0-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmyvem.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_fb4f23e80fb64d98743c7525.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_8c85fbeb55a6b528e0f50a11.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a7475297b47050537a2f637e.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_64e6059b71d9d0c746a52f50.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The lactone is a cyclic organic ester. The structure of lactone is given below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn0z80/3fa63bd1-279b-4b64-8085-a62b92423ddf/a5ac4500-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn0z81.png)\nThe conversion of compound B to lactone is shown below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn10a3/861d8653-043e-4df6-a8ef-5ab763ee9bcd/a67d77b0-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn10a4.png)\nThe conversion of compound C to lactone is shown below:\n\nStep 1:\n\nThe compound C is ortho-phthalaldehyde. The compound C when treated with conc. NaOH undergoes Cannizaro reaction as shown below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn10zn/54b6f341-5d3a-45e9-a488-4d5124c95d3e/a709d930-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn10zo.png)\nStep 2:\n\nOn acidification, the COONa group is converted to COOH group. The compound now will have both $\\mathrm{CH}_2 \\mathrm{OH}$ and COOH groups.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn11wa/e447e218-23e9-45f8-88c0-d6e4a42ee845/a7bd23a0-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn11wb.png)\nStep 3:\n\nThe dehydration of the above compound gives lactone.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn12it/3c103126-9f09-4b1e-80a5-0620d62f546a/a838e350-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn12iu.png)\nNote: Option B is not possible as it on reaction with conc. NaOH undergoes intermolecular cannizaro's reaction with possibility of forming pthalic acid as one of the products.\n\nPthalic acid undergoes dehydration in presence of acid to form an anhydride which is an unwanted product.\n\nStep 1:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn13b8/06643437-eaac-4b34-8a83-85207d2d9f3a/a8d4fc40-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn13b9.png)\n$$ \\text { Step 2: } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn13zz/66e06a72-043c-494b-8efa-7a8d0c560e97/a95cf0f0-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn1400.png)\n$$ \\text { Step 3: } $$\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn154w/725d527e-ef96-4ac0-8060-19d27cec8fb9/aa3db400-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn154x.png)",
+      "explanation": "The lactone is a cyclic organic ester. The structure of lactone is given below.\n\n![fig](/question-assets/jee-advanced-pyq/img_3560f2b3bb54784dbedb8375.png)\nThe conversion of compound B to lactone is shown below:\n\n![fig](/question-assets/jee-advanced-pyq/img_a8aa5d45cfbcc3ed5b4d6387.png)\nThe conversion of compound C to lactone is shown below:\n\nStep 1:\n\nThe compound C is ortho-phthalaldehyde. The compound C when treated with conc. NaOH undergoes Cannizaro reaction as shown below:\n\n![fig](/question-assets/jee-advanced-pyq/img_075c07dc409f434a9a73a024.png)\nStep 2:\n\nOn acidification, the COONa group is converted to COOH group. The compound now will have both $\\mathrm{CH}_2 \\mathrm{OH}$ and COOH groups.\n\n![fig](/question-assets/jee-advanced-pyq/img_87cde230bc88f7197941e0a9.png)\nStep 3:\n\nThe dehydration of the above compound gives lactone.\n\n![fig](/question-assets/jee-advanced-pyq/img_af7637fa4ddc58a81b230aaa.png)\nNote: Option B is not possible as it on reaction with conc. NaOH undergoes intermolecular cannizaro's reaction with possibility of forming pthalic acid as one of the products.\n\nPthalic acid undergoes dehydration in presence of acid to form an anhydride which is an unwanted product.\n\nStep 1:\n\n![fig](/question-assets/jee-advanced-pyq/img_89eabc5aaeca8efc44bbebf2.png)\n$$ \\text { Step 2: } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_39e487ef0ac1c9521133ad60.png)\n$$ \\text { Step 3: } $$\n![fig](/question-assets/jee-advanced-pyq/img_f2ef2675d4a4c6c9f3b287a7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27222,7 +27222,7 @@
         "All oximes are optically active."
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$ \\text { Reaction between } \\mathrm{CH}_3 \\mathrm{COCH}_3 \\text { and } \\mathrm{NH}_2 \\mathrm{OH} \\text { : } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtnszzi/7bba1a13-89f4-425f-aa71-2d507259a0d3/b0eb44e0-aab0-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtnszzj.png)\nThe oxime formed is optically inactive as there is plane of symmetry present in it.\n\nReaction between $\\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{COCH}_3$ and $\\mathrm{NH}_2 \\mathrm{OH}$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtnt0ry/b14396e8-bd78-465c-a53d-f5c575bda76d/b18784e0-aab0-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtnt0rz.png)\nAn oxime will be obtained which shows two enantiomers based on the position of bulky group, $\\mathrm{CH}_3 \\mathrm{CH}_2$ with respect to the OH group attached to N atom of the oxime.\n\nThe two enantiomers of the above compound are:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtnt1lm/9b0898d7-0b0f-443d-94fc-643f3cc43e07/b22a7ba0-aab0-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtnt1ln.png)\nThe two enantiomers are optically active as they lack a plane of symmetry and exist as $R$ and S isomers.\n\nHence, 3 different oximes are formed out of which 2 are optically active and one is optically inactive.",
+      "explanation": "$$ \\text { Reaction between } \\mathrm{CH}_3 \\mathrm{COCH}_3 \\text { and } \\mathrm{NH}_2 \\mathrm{OH} \\text { : } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_9307120a08fec5992490baf1.png)\nThe oxime formed is optically inactive as there is plane of symmetry present in it.\n\nReaction between $\\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{COCH}_3$ and $\\mathrm{NH}_2 \\mathrm{OH}$\n\n![fig](/question-assets/jee-advanced-pyq/img_b502b826b587713f165ad0e0.png)\nAn oxime will be obtained which shows two enantiomers based on the position of bulky group, $\\mathrm{CH}_3 \\mathrm{CH}_2$ with respect to the OH group attached to N atom of the oxime.\n\nThe two enantiomers of the above compound are:\n\n![fig](/question-assets/jee-advanced-pyq/img_aeed8c10f8cb714c498d7efe.png)\nThe two enantiomers are optically active as they lack a plane of symmetry and exist as $R$ and S isomers.\n\nHence, 3 different oximes are formed out of which 2 are optically active and one is optically inactive.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27249,7 +27249,7 @@
         "3,3"
       ],
       "correctOptionIndex": 1,
-      "explanation": "When 2-methyl butane is treated with $\\mathrm{Cl}_2$, the chlorination of the compound occur (via free radical mechanism) and an isomeric mixture of products is obtained with chemical formula, $\\mathrm{C}_5 \\mathrm{H}_{11} \\mathrm{Cl}$.\n\nThe products formed are shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgto02zs/26659c21-39cd-40eb-bcc5-a6c1b0bb80cd/75e80a80-aab1-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgto02zt.png)\nThe chlorination yields total 6 different compounds. The compounds I, II, III and IV have chiral centres present in it. The compounds I and II, III and IV are a pair of enantiomers due to presence of chiral centres. Hence, value of N will be 6 .\n\nThe enantiomers have identical boiling points. The method of fractional distillation cannot be used for separating enantiomers.\n\nHence, only four compounds will be separated which are shown below. The compounds I and II, III and IV will remain as racemic mixture as fractional distillation will unable to separate each enantiomer.\n\nHence, value of $M$ will be 4 .\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgto03sh/6092ddcb-b180-40c4-b98f-e1c6e5473f5d/7685aa10-aab1-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgto03si.png)",
+      "explanation": "When 2-methyl butane is treated with $\\mathrm{Cl}_2$, the chlorination of the compound occur (via free radical mechanism) and an isomeric mixture of products is obtained with chemical formula, $\\mathrm{C}_5 \\mathrm{H}_{11} \\mathrm{Cl}$.\n\nThe products formed are shown below.\n\n![fig](/question-assets/jee-advanced-pyq/img_e77a32c72bd1dbc6c46a9451.png)\nThe chlorination yields total 6 different compounds. The compounds I, II, III and IV have chiral centres present in it. The compounds I and II, III and IV are a pair of enantiomers due to presence of chiral centres. Hence, value of N will be 6 .\n\nThe enantiomers have identical boiling points. The method of fractional distillation cannot be used for separating enantiomers.\n\nHence, only four compounds will be separated which are shown below. The compounds I and II, III and IV will remain as racemic mixture as fractional distillation will unable to separate each enantiomer.\n\nHence, value of $M$ will be 4 .\n\n![fig](/question-assets/jee-advanced-pyq/img_a483ae91d23150c0653bfd4a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27456,7 +27456,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "$\\mathrm{RCONH}_2$ is converted into $\\mathrm{RNH}_2$ by means of Hofmann bromamide degradation.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgto80zh/7880ddec-6b6c-494c-bd91-0d073e5bee0b/52d3fad0-aab2-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgto80zi.png)\n\nIn this reaction, RCONHBr is formed from which this reaction has derived its name. Electron donating group at phenyl activates the reaction. Hofmann degradation reaction is an intramolecular reaction.\n\nHow can the conversion of (i) to (ii) be brought about?",
+      "questionText": "$\\mathrm{RCONH}_2$ is converted into $\\mathrm{RNH}_2$ by means of Hofmann bromamide degradation.\n\n![fig](/question-assets/jee-advanced-pyq/img_7f220140178cfc85a86c4681.png)\n\nIn this reaction, RCONHBr is formed from which this reaction has derived its name. Electron donating group at phenyl activates the reaction. Hofmann degradation reaction is an intramolecular reaction.\n\nHow can the conversion of (i) to (ii) be brought about?",
       "questionType": "single_correct",
       "options": [
         "KBr",
@@ -27465,7 +27465,7 @@
         "$\\mathrm{Br}_2+\\mathrm{KOH}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "When compound (i), 4-chlorobenzamide is treated with KOH and $\\mathrm{Br}_2$, one hydrogen atom from $-\\mathrm{NH}_2$ group is replaced by bromine atom to produce compound (ii), which is N-bromo derivative.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtocqk3/a2fe8c01-6b6a-4cf9-ad3c-c2329ffe2999/d5d19c30-aab2-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtocqk4.png)",
+      "explanation": "When compound (i), 4-chlorobenzamide is treated with KOH and $\\mathrm{Br}_2$, one hydrogen atom from $-\\mathrm{NH}_2$ group is replaced by bromine atom to produce compound (ii), which is N-bromo derivative.\n\n![fig](/question-assets/jee-advanced-pyq/img_2d5799461cde336a156a9a86.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27483,7 +27483,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "$\\mathrm{RCONH}_2$ is converted into $\\mathrm{RNH}_2$ by means of Hofmann bromamide degradation.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgto80zh/7880ddec-6b6c-494c-bd91-0d073e5bee0b/52d3fad0-aab2-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgto80zi.png)\n\nIn this reaction, RCONHBr is formed from which this reaction has derived its name. Electron donating group at phenyl activates the reaction. Hofmann degradation reaction is an intramolecular reaction.\n\nWhich is the rate determining step in Hofmann bromamide degradation?",
+      "questionText": "$\\mathrm{RCONH}_2$ is converted into $\\mathrm{RNH}_2$ by means of Hofmann bromamide degradation.\n\n![fig](/question-assets/jee-advanced-pyq/img_7f220140178cfc85a86c4681.png)\n\nIn this reaction, RCONHBr is formed from which this reaction has derived its name. Electron donating group at phenyl activates the reaction. Hofmann degradation reaction is an intramolecular reaction.\n\nWhich is the rate determining step in Hofmann bromamide degradation?",
       "questionType": "single_correct",
       "options": [
         "Formation of (i)",
@@ -27492,7 +27492,7 @@
         "Formation of (iv)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The steps involved in Hofmann Bromamide Degradation reaction are given below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtoyiwd/1226b832-b591-46e6-a04d-ff93a4aae11f/33b41dd0-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtoyiwe.png)\nThe compound (iii) will loose $\\mathrm{Br}^{-}$ion and lone pair of N atom will transfer to adjacent C atom forming a double bond. The compound (iv) is formed from compound (iii) through rearrangement which is slow and rate determining step of the reaction. The reacts with methanol.",
+      "explanation": "The steps involved in Hofmann Bromamide Degradation reaction are given below:\n\n![fig](/question-assets/jee-advanced-pyq/img_314b9c1d3f565b272886e937.png)\nThe compound (iii) will loose $\\mathrm{Br}^{-}$ion and lone pair of N atom will transfer to adjacent C atom forming a double bond. The compound (iv) is formed from compound (iii) through rearrangement which is slow and rate determining step of the reaction. The reacts with methanol.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27510,16 +27510,16 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "$\\mathrm{RCONH}_2$ is converted into $\\mathrm{RNH}_2$ by means of Hofmann bromamide degradation.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgto80zh/7880ddec-6b6c-494c-bd91-0d073e5bee0b/52d3fad0-aab2-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgto80zi.png)\n\nIn this reaction, RCONHBr is formed from which this reaction has derived its name. Electron donating group at phenyl activates the reaction. Hofmann degradation reaction is an intramolecular reaction.\n\nWhat are the constituent amines formed when the mixture of (i) and (ii) undergoes Hofmann bromamide degradation?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp09v2/470915ce-f744-4c24-85bd-e36dc738ad87/645770e0-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp09v3.png)",
+      "questionText": "$\\mathrm{RCONH}_2$ is converted into $\\mathrm{RNH}_2$ by means of Hofmann bromamide degradation.\n\n![fig](/question-assets/jee-advanced-pyq/img_7f220140178cfc85a86c4681.png)\n\nIn this reaction, RCONHBr is formed from which this reaction has derived its name. Electron donating group at phenyl activates the reaction. Hofmann degradation reaction is an intramolecular reaction.\n\nWhat are the constituent amines formed when the mixture of (i) and (ii) undergoes Hofmann bromamide degradation?\n\n![fig](/question-assets/jee-advanced-pyq/img_9240dc47304f55b148df75a8.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp0atc/2d68ae96-9f86-4281-8707-8b35c33580dd/6513bc00-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp0atd.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp0c17/cf16a160-b0dd-4103-9efd-d25d2a1671c9/6604abb0-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp0c18.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp0csv/adfa440f-9e36-4624-b02f-c7d1987ab0df/669ca5f0-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp0csw.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp0dhd/91cc41f2-6c28-47fb-a6ef-82a45ff07fa2/67233b10-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp0dhe.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_e7e1b4330715299f8d4abf4d.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_2a923b7fcd99cab010ea4ebd.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_bef04192be45f5bb26ca96c9.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_25ca32f6e672169b56c59f2c.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The Hoffmann bromamide degradation converts an amide to an amine containing one C atom less than that of amide. The lost carbon is a part of carbonyl group of amide.\n\nThe Hoffmann bromamide degradation mechanism consists of following steps:\n\nStep 1: Bromination of N atom of amide.\n\nStep 2: Elimination of proton followed by rearrangement of anion formed.\n\nStep 3: Hydrolysis\n\nThe rearrangement of compound (iii) produces compound(iv) which is an isocyanate, which on further hydrolysis gets converted to an amine. The rearrangement consists of 1,2 shift with its electron pair to electronegative nitrogen. The Hoffmann bromamide degradation is an intramolecular reaction as migrating group from the compound is not eliminated but remain attached to the substrate in any form, producing a transition state.\n\nThe compound (i) is deuterated benzamide with deuterium attached at $C_3$ of benzene ring. The compound (ii) has amide group containing C-15 isotope of nitrogen in amide group attached to benzene ring.\n\nThe overall chemical reaction is intramolecular; hence, the product formation will not be affected due to attachment of deuterium on benzene ring or presence of C-15 isotope of nitrogen in amide group.\n\nThe product formation is shown below:\n\nThe rearrangement of compound (iii) produces compound(iv) which is an isocyanate, which on further hydrolysis gets converted to an amine. The rearrangement consists of 1,2 shift with its electron pair to electronegative nitrogen. The Hoffmann bromamide degradation is an intramolecular reaction as migrating group from the compound is not eliminated but remain attached to the substrate in any form, producing a transition state.\n\nThe compound (i) is deuterated benzamide with deuterium attached at $C_3$ of benzene ring. The compound (ii) has amide group containing C-15 isotope of nitrogen in amide group attached to benzene ring.\n\nThe overall chemical reaction is intramolecular; hence, the product formation will not be affected due to attachment of deuterium on benzene ring or presence of C-15 isotope of nitrogen in amide group.\n\nThe product formation is shown below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp2y5m/bfa45f2c-be01-4743-a83a-c0d1b009f615/aeb9cca0-aab5-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp2y5n.png)",
+      "explanation": "The Hoffmann bromamide degradation converts an amide to an amine containing one C atom less than that of amide. The lost carbon is a part of carbonyl group of amide.\n\nThe Hoffmann bromamide degradation mechanism consists of following steps:\n\nStep 1: Bromination of N atom of amide.\n\nStep 2: Elimination of proton followed by rearrangement of anion formed.\n\nStep 3: Hydrolysis\n\nThe rearrangement of compound (iii) produces compound(iv) which is an isocyanate, which on further hydrolysis gets converted to an amine. The rearrangement consists of 1,2 shift with its electron pair to electronegative nitrogen. The Hoffmann bromamide degradation is an intramolecular reaction as migrating group from the compound is not eliminated but remain attached to the substrate in any form, producing a transition state.\n\nThe compound (i) is deuterated benzamide with deuterium attached at $C_3$ of benzene ring. The compound (ii) has amide group containing C-15 isotope of nitrogen in amide group attached to benzene ring.\n\nThe overall chemical reaction is intramolecular; hence, the product formation will not be affected due to attachment of deuterium on benzene ring or presence of C-15 isotope of nitrogen in amide group.\n\nThe product formation is shown below:\n\nThe rearrangement of compound (iii) produces compound(iv) which is an isocyanate, which on further hydrolysis gets converted to an amine. The rearrangement consists of 1,2 shift with its electron pair to electronegative nitrogen. The Hoffmann bromamide degradation is an intramolecular reaction as migrating group from the compound is not eliminated but remain attached to the substrate in any form, producing a transition state.\n\nThe compound (i) is deuterated benzamide with deuterium attached at $C_3$ of benzene ring. The compound (ii) has amide group containing C-15 isotope of nitrogen in amide group attached to benzene ring.\n\nThe overall chemical reaction is intramolecular; hence, the product formation will not be affected due to attachment of deuterium on benzene ring or presence of C-15 isotope of nitrogen in amide group.\n\nThe product formation is shown below:\n\n![fig](/question-assets/jee-advanced-pyq/img_49fa3633f972477b3048b2c1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27573,7 +27573,7 @@
         "Both are paramagnetic."
       ],
       "correctOptionIndex": 2,
-      "explanation": "The complex A is $\\mathrm{K}_2\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]$.\n\nThe electronic configuration of $\\mathrm{Ni}^{2+}$ ion is given below.\n\nElectronic configuration of $\\mathrm{Ni}^{2+}$ :\n\n$$ 1 s^2 2 s^2 2 p^6 3 s^2 3 p^6 3 d^8 $$\n\nThe $3 d$ orbital of $\\mathrm{Ni}^{2+}$ can be shown as:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp9y0l/547af250-7899-4d70-b01f-eb45a5ec6445/71482a50-aab6-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp9y0m.png)\nSince, cyanide is a strong ligand, electrons in $3 d$ orbitals are paired up. One $3 d$, one $4 s$ and two $4 p$ orbitals undergo hybridization to form four $d s p^2$ hybrid orbitals. Hence, it is diamagnetic in nature. The $d s p^2$ hybridisation occur. The four cyanide ions $\\left(\\mathrm{CN}^{-}\\right)$ions donate electrons to vacant $d s p^2$ hybrid orbitals.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp9ykb/9b7c4226-0e46-41ab-9583-b8f3599d319b/71b480b0-aab6-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp9ykc.png)\n\nIn $\\mathrm{K}_2\\left[\\mathrm{Ni}(\\mathrm{Cl})_4\\right]^{2-}$, potassium is a counter ion and complex ion is $\\left[\\mathrm{Ni}(\\mathrm{Cl})_4\\right]^{2-}$. In $\\left[\\mathrm{Ni}(\\mathrm{Cl})_4\\right]^{2-}, \\mathrm{Ni}$ exists as $\\mathrm{Ni}^{2+}$ ion.\n\nThe electronic configuration of $\\mathrm{Ni}^{2+}$ ion is given below.\n\nElectronic configuration of $\\mathrm{Ni}^{2+}$ :\n\n$$ 1 s^2 2 s^2 2 p^6 3 s^2 3 p^6 3 d^8 $$\n\nSince, chloride is a weak ligand, electrons in $3 d$ orbitals remains unpaired. One $4 s$ and three $4 p$ orbitals under hybridisation to form four $s p^3$ hybridised orbitals. The $4 \\mathrm{Cl}^{-}$ligands will accommodate electrons in empty $s p^3$ hybrid orbitals.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp9zbr/a31361ef-a621-4f9c-bb1a-42e927dfb1ac/724b4270-aab6-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp9zbs.png)\n\nAs shown above, there are 2 unpaired electrons present in $\\mathrm{Ni}^{2+}$. Hence, it is paramagnetic in nature.\n\nTherefore, A is diamagnetic and B is paramagnetic with two unpaired electrons.",
+      "explanation": "The complex A is $\\mathrm{K}_2\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]$.\n\nThe electronic configuration of $\\mathrm{Ni}^{2+}$ ion is given below.\n\nElectronic configuration of $\\mathrm{Ni}^{2+}$ :\n\n$$ 1 s^2 2 s^2 2 p^6 3 s^2 3 p^6 3 d^8 $$\n\nThe $3 d$ orbital of $\\mathrm{Ni}^{2+}$ can be shown as:\n\n![fig](/question-assets/jee-advanced-pyq/img_3c1b8cff2a79f154e00e593c.png)\nSince, cyanide is a strong ligand, electrons in $3 d$ orbitals are paired up. One $3 d$, one $4 s$ and two $4 p$ orbitals undergo hybridization to form four $d s p^2$ hybrid orbitals. Hence, it is diamagnetic in nature. The $d s p^2$ hybridisation occur. The four cyanide ions $\\left(\\mathrm{CN}^{-}\\right)$ions donate electrons to vacant $d s p^2$ hybrid orbitals.\n\n![fig](/question-assets/jee-advanced-pyq/img_57e5e0af25943f4b67465e52.png)\n\nIn $\\mathrm{K}_2\\left[\\mathrm{Ni}(\\mathrm{Cl})_4\\right]^{2-}$, potassium is a counter ion and complex ion is $\\left[\\mathrm{Ni}(\\mathrm{Cl})_4\\right]^{2-}$. In $\\left[\\mathrm{Ni}(\\mathrm{Cl})_4\\right]^{2-}, \\mathrm{Ni}$ exists as $\\mathrm{Ni}^{2+}$ ion.\n\nThe electronic configuration of $\\mathrm{Ni}^{2+}$ ion is given below.\n\nElectronic configuration of $\\mathrm{Ni}^{2+}$ :\n\n$$ 1 s^2 2 s^2 2 p^6 3 s^2 3 p^6 3 d^8 $$\n\nSince, chloride is a weak ligand, electrons in $3 d$ orbitals remains unpaired. One $4 s$ and three $4 p$ orbitals under hybridisation to form four $s p^3$ hybridised orbitals. The $4 \\mathrm{Cl}^{-}$ligands will accommodate electrons in empty $s p^3$ hybrid orbitals.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtp9zbr/a31361ef-a621-4f9c-bb1a-42e927dfb1ac/724b4270-aab6-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtp9zbs.png)\n\nAs shown above, there are 2 unpaired electrons present in $\\mathrm{Ni}^{2+}$. Hence, it is paramagnetic in nature.\n\nTherefore, A is diamagnetic and B is paramagnetic with two unpaired electrons.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27627,7 +27627,7 @@
         "$1.118\\mathop {\\rm{A}}\\limits^{\\rm{o}}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The structure of metal carbonyl complex, $\\mathrm{Fe}(\\mathrm{CO})_5$ is shown below:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmweoj/88b91644-b3c2-4ba9-bc60-6b69b50a959a/2691aa30-aaad-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmweok.png)\nIn $\\mathrm{Fe}(\\mathrm{CO})_5$ complex, CO groups are ligands attached to central metal ion, Fe. This happens by donation of lone pair of electrons on carbonyl carbon to vacant d orbitals of metal forming a sigma bond and back donation of electron by metal d orbitals to pi ( $\\pi$ ) molecular orbitals of carbonyl group forming pi ( $\\pi$ ) bond. The back bonding between Fe and CO groups generates a synergic effect which leads to the strengthening of bond between metal ion and ligands and weakening the bond between carbon and oxygen.\n\nThis also results in increase in bond length of $\\mathrm{C} \\equiv \\mathrm{O}$ slightly.\n\nOn comparing the bond length given in options A to D, option A shows bond length as $1.15 \\mathop {\\rm{A}}\\limits^{\\rm{o}}$. This is slightly higher than that of previous bond length that is $1.128 \\mathop {\\rm{A}}\\limits^{\\rm{o}}$. The option C shows bond length as $1.72 \\mathop {\\rm{A}}\\limits^{\\rm{o}}$ which is much higher than $1.128\\mathop {\\rm{A}}\\limits^{\\rm{o}}$.\n\nHence, Option C is incorrect.",
+      "explanation": "The structure of metal carbonyl complex, $\\mathrm{Fe}(\\mathrm{CO})_5$ is shown below:\n\n![fig](/question-assets/jee-advanced-pyq/img_3b53f09d310a6115caf895b9.png)\nIn $\\mathrm{Fe}(\\mathrm{CO})_5$ complex, CO groups are ligands attached to central metal ion, Fe. This happens by donation of lone pair of electrons on carbonyl carbon to vacant d orbitals of metal forming a sigma bond and back donation of electron by metal d orbitals to pi ( $\\pi$ ) molecular orbitals of carbonyl group forming pi ( $\\pi$ ) bond. The back bonding between Fe and CO groups generates a synergic effect which leads to the strengthening of bond between metal ion and ligands and weakening the bond between carbon and oxygen.\n\nThis also results in increase in bond length of $\\mathrm{C} \\equiv \\mathrm{O}$ slightly.\n\nOn comparing the bond length given in options A to D, option A shows bond length as $1.15 \\mathop {\\rm{A}}\\limits^{\\rm{o}}$. This is slightly higher than that of previous bond length that is $1.128 \\mathop {\\rm{A}}\\limits^{\\rm{o}}$. The option C shows bond length as $1.72 \\mathop {\\rm{A}}\\limits^{\\rm{o}}$ which is much higher than $1.128\\mathop {\\rm{A}}\\limits^{\\rm{o}}$.\n\nHence, Option C is incorrect.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27750,7 +27750,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The given graph represents the variation of Z (compressibility factor $=\\mathrm{PV} / n \\mathrm{RT}$ ) versus P , for three real gases $\\mathrm{A}, \\mathrm{B}$ and C . Identify the only incorrect statement.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtnj54s/30d7d7c0-c968-4c49-8d5e-3edb9fa735d1/9ecd9fc0-aaaf-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtnj54t.png)",
+      "questionText": "The given graph represents the variation of Z (compressibility factor $=\\mathrm{PV} / n \\mathrm{RT}$ ) versus P , for three real gases $\\mathrm{A}, \\mathrm{B}$ and C . Identify the only incorrect statement.\n\n![fig](/question-assets/jee-advanced-pyq/img_46645c04b067d27dd5963ce8.png)",
       "questionType": "single_correct",
       "options": [
         "For the gas A, $a=0$ and its dependence on P is linear at all pressure.",
@@ -27759,7 +27759,7 @@
         "At high pressure, the slope is positive for all real gases."
       ],
       "correctOptionIndex": 1,
-      "explanation": "From the given graph, it is clear that, the value of $Z$ decreases as pressure increases.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtnkm2v/d8977ddc-0c9c-4d5a-8a1e-60d3c184f65d/c7b40d70-aaaf-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtnkm2w.png)\nThe expression for Z is given below in equation (i),\n\n$$ \\mathrm{Z}=\\frac{\\mathrm{PV}}{n \\mathrm{RT}} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nThe given equation is for van der waals equation, the modification of an ideal gas equation.\n\n$$ \\left(\\mathrm{P}+\\frac{a n^2}{\\mathrm{~V}^2}\\right)(\\mathrm{V}-b)=n \\mathrm{RT}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) $$\n\nHere, P is the pressure, V denotes volume, R is the universal gas constant, $n$ is moles of gas and T is absolute temperature. The constants a and $b$ represents magnitude of intermolecular attraction and excluded volume respectively.\n\nAt higher pressure, the value of P will be large and that of V will be smaller. But, the value of $b$ cannot be ignored as compared to that of V . As V is very small, the term $\\left(\\frac{a n^2}{\\mathrm{~V}^2}\\right)$ will have negligible value and it can be ignored with respect to value of $P$ in van der waals equation. Hence, van der waals equation that is equation (ii) can be written as:\n\n$$ \\mathrm{P}(\\mathrm{~V}-b)=n \\mathrm{RT} $$\n\nAssume $n=1$ for reference. The above expression can be written as:\n\n$$ \\mathrm{P}(\\mathrm{~V}-b)=\\mathrm{RT} $$\n\nOn solving above expression,\n\n$$ \\mathrm{PV}-\\mathrm{P} b=\\mathrm{RT} $$\n\nOn rearranging the above equation,\n\n$$ \\mathrm{PV}=\\mathrm{RT}+\\mathrm{Pb} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\n$$ \\begin{aligned} &\\text { Divide equation (iii) by RT, }\\\\ &\\frac{\\mathrm{PV}}{\\mathrm{RT}}=1+\\frac{\\mathrm{Pb}}{\\mathrm{RT}} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iv)\\end{aligned} $$\n\nAssume $n=1$ for reference and $Z$ can be given as:\n\n$$ Z=1+\\frac{P b}{R T} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(v)$$\n\nThe equation (v) depicts that, the value of $Z$ will increases with pressure linearly if $Z>1$.\n\nAccording to graph, gas A is showing positive deviation and gas $B$ shows negative deviation.\n\nTherefore, statement A is correct. In case of gas B, the negative deviation shows that the value of $Z$ decreases with increase in $P$. Hence, statement B is incorrect.\n\nFor statement C , the graph shows that the gas $C$ behaves like a real gas and the value of $a$ or $b$ will not be equal to zero. Hence, statement $C$ is correct.\n\nFor statement D, consider equation (v). The slope can be calculated using equation,\n\n$$ y=m x+c \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(vi)$$\n\nOn comparing equation (v) and (vi), $y=\\mathrm{Z}$, $x=\\mathrm{P}$ and $c=1$.\n\nTherefore, $\\quad m=\\frac{b}{\\mathrm{RT}}$\n\nAs $b, \\mathrm{R}$ and T are positive, $\\frac{b}{\\mathrm{RT}}>0$.\n\nHence, slope will be positive and greater than 0 . Therefore, option D is correct.",
+      "explanation": "From the given graph, it is clear that, the value of $Z$ decreases as pressure increases.\n\n![fig](/question-assets/jee-advanced-pyq/img_59f86b3082eeffd0eecd94d1.png)\nThe expression for Z is given below in equation (i),\n\n$$ \\mathrm{Z}=\\frac{\\mathrm{PV}}{n \\mathrm{RT}} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nThe given equation is for van der waals equation, the modification of an ideal gas equation.\n\n$$ \\left(\\mathrm{P}+\\frac{a n^2}{\\mathrm{~V}^2}\\right)(\\mathrm{V}-b)=n \\mathrm{RT}\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) $$\n\nHere, P is the pressure, V denotes volume, R is the universal gas constant, $n$ is moles of gas and T is absolute temperature. The constants a and $b$ represents magnitude of intermolecular attraction and excluded volume respectively.\n\nAt higher pressure, the value of P will be large and that of V will be smaller. But, the value of $b$ cannot be ignored as compared to that of V . As V is very small, the term $\\left(\\frac{a n^2}{\\mathrm{~V}^2}\\right)$ will have negligible value and it can be ignored with respect to value of $P$ in van der waals equation. Hence, van der waals equation that is equation (ii) can be written as:\n\n$$ \\mathrm{P}(\\mathrm{~V}-b)=n \\mathrm{RT} $$\n\nAssume $n=1$ for reference. The above expression can be written as:\n\n$$ \\mathrm{P}(\\mathrm{~V}-b)=\\mathrm{RT} $$\n\nOn solving above expression,\n\n$$ \\mathrm{PV}-\\mathrm{P} b=\\mathrm{RT} $$\n\nOn rearranging the above equation,\n\n$$ \\mathrm{PV}=\\mathrm{RT}+\\mathrm{Pb} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iii)$$\n\n$$ \\begin{aligned} &\\text { Divide equation (iii) by RT, }\\\\ &\\frac{\\mathrm{PV}}{\\mathrm{RT}}=1+\\frac{\\mathrm{Pb}}{\\mathrm{RT}} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(iv)\\end{aligned} $$\n\nAssume $n=1$ for reference and $Z$ can be given as:\n\n$$ Z=1+\\frac{P b}{R T} \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(v)$$\n\nThe equation (v) depicts that, the value of $Z$ will increases with pressure linearly if $Z>1$.\n\nAccording to graph, gas A is showing positive deviation and gas $B$ shows negative deviation.\n\nTherefore, statement A is correct. In case of gas B, the negative deviation shows that the value of $Z$ decreases with increase in $P$. Hence, statement B is incorrect.\n\nFor statement C , the graph shows that the gas $C$ behaves like a real gas and the value of $a$ or $b$ will not be equal to zero. Hence, statement $C$ is correct.\n\nFor statement D, consider equation (v). The slope can be calculated using equation,\n\n$$ y=m x+c \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(vi)$$\n\nOn comparing equation (v) and (vi), $y=\\mathrm{Z}$, $x=\\mathrm{P}$ and $c=1$.\n\nTherefore, $\\quad m=\\frac{b}{\\mathrm{RT}}$\n\nAs $b, \\mathrm{R}$ and T are positive, $\\frac{b}{\\mathrm{RT}}>0$.\n\nHence, slope will be positive and greater than 0 . Therefore, option D is correct.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27780,13 +27780,13 @@
       "questionText": "$$ \\begin{aligned} &\\mathrm{CH}_3-\\mathrm{CH}=\\mathrm{CH}_2+\\mathrm{NOCl} \\rightarrow \\mathrm{P}\\\\ &\\text { Identify the adduct. } \\end{aligned} $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd2i1n/e7901164-c276-41b6-ab99-6d893320c619/b4bb2ab0-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd2i1o.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd2j0p/8d56c310-3157-40b9-985f-771b9aa63e77/b57be2a0-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd2j0q.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd2jvh/6918775d-08e8-4ffc-bc04-8f70c88d3ba5/b624ccd0-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd2jvi.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd2kog/06991155-7a27-4127-a3f7-a18db9c6d83b/b6c3f300-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd2koh.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_07226cfafef8eb8f6b509579.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a5d590fea052ceb23a9d293b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_6fa67b468a18793accf1be33.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d8e183f7322d345181d893f3.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The propene on reaction with nitrosyl chloride, NOCl produces an adduct as shown below.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd4cri/1fc23079-8042-4dc6-93d5-08d222335c4c/e844fbe0-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd4crj.png)\n\nThe propylene undergoes an electrophilic addition reaction, following the Markownikoff's rule.\n\nStep 1:\n\nDecomposition of nitrosyl chloride\n\n$$ \\mathrm{NOCl} \\rightleftharpoons \\mathrm{NO}^{+}+\\mathrm{Cl}^{-} $$\n\nStep 2:\n\nAddition of positive part of nitrosyl chloride on carbon atom of double bond containing highest number (2 degree carbocation) of hydrogen atoms. A stable intermediate is produced, during this slow step.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd4dk0/644a9afe-2121-4004-ade9-265268f2b2e6/e8e18a00-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd4dk1.png)\nStep 3:\n\nAddition of chloride ion on carbon atom of double bond containing least number of hydrogen atoms. The adduct is obtained during a very fast reaction.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd4e2y/f9ef20aa-e892-42db-b40d-bf0418f25c40/e949c1b0-aa86-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd4e2z.png)",
+      "explanation": "The propene on reaction with nitrosyl chloride, NOCl produces an adduct as shown below.\n\n![fig](/question-assets/jee-advanced-pyq/img_40e07e46f938f39318101563.png)\n\nThe propylene undergoes an electrophilic addition reaction, following the Markownikoff's rule.\n\nStep 1:\n\nDecomposition of nitrosyl chloride\n\n$$ \\mathrm{NOCl} \\rightleftharpoons \\mathrm{NO}^{+}+\\mathrm{Cl}^{-} $$\n\nStep 2:\n\nAddition of positive part of nitrosyl chloride on carbon atom of double bond containing highest number (2 degree carbocation) of hydrogen atoms. A stable intermediate is produced, during this slow step.\n\n![fig](/question-assets/jee-advanced-pyq/img_c82f5969de87b77094a76d9d.png)\nStep 3:\n\nAddition of chloride ion on carbon atom of double bond containing least number of hydrogen atoms. The adduct is obtained during a very fast reaction.\n\n![fig](/question-assets/jee-advanced-pyq/img_a768e580da221eb9d3180df6.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27813,7 +27813,7 @@
         "Chlorophenyl ketone"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { The structure of } \\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCl} \\text { is shown below: } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtd84ig/f0e59a13-36f1-449f-9c31-2c17ec425934/5121c580-aa87-11f0-a81b-79e201448ba7/file-jaoe38c1mgtd84ih.png)\nThe IUPAC name of the compound is benzene carbonyl chloride.\n\nThe compound is derived from benzoic acid, $\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COOH}$ by replacing - OH group by Cl group.\n\nThe $\\mathrm{C}_6 \\mathrm{H}_5$ group stands for benzene, CO group stands for carbonyl and Cl stands for chloride group. The functional group in the compound is carbonyl.\n\nThe complete name of the compound $\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCl}$ is benzene carbonyl chloride.",
+      "explanation": "$$ \\text { The structure of } \\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCl} \\text { is shown below: } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_3ace614dec8d817f8be5423c.png)\nThe IUPAC name of the compound is benzene carbonyl chloride.\n\nThe compound is derived from benzoic acid, $\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COOH}$ by replacing - OH group by Cl group.\n\nThe $\\mathrm{C}_6 \\mathrm{H}_5$ group stands for benzene, CO group stands for carbonyl and Cl stands for chloride group. The functional group in the compound is carbonyl.\n\nThe complete name of the compound $\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCl}$ is benzene carbonyl chloride.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27831,16 +27831,16 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn7vnl/bc1f8e55-eedf-41dc-947a-783b8bff91cd/6594d710-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn7vnm.png)\n$$ \\text { The major products } \\mathbf{P} \\text { and } \\mathbf{Q} \\text { are } $$",
+      "questionText": "![fig](/question-assets/jee-advanced-pyq/img_f29d4f40646cabdc9f2bca3d.png)\n$$ \\text { The major products } \\mathbf{P} \\text { and } \\mathbf{Q} \\text { are } $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn7wf2/c183794e-ae05-4ba7-9a3f-06a48310ac1d/662bbfe0-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn7wf3.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn7xfh/0c13b84d-5915-4ff6-a82f-0448bfd20d96/66f3cad0-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn7xfi.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn7yau/333c7a80-5cf2-452c-b388-1ef102cd9259/67a01060-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn7yav.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn7z7a/505b74f1-3d34-4e50-8ceb-e41d48f29dae/68524960-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn7z7b.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_c1605d7f48b8a754fcecaab3.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_84105bcd8600dcc386ed5d06.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_ee5d12823a3a2b77538a30b2.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d397eb38fe91cf60ba027c3c.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$ \\text { The chemical reaction is given below. } $$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn9w92/077854d8-ecb7-499b-8aa8-fbac6329ae69/9da91260-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn9w93.png)\n$$ \\text { It is a two step reaction: } $$\n\nStep 1: Friedel Craft Alkylation\n\nThe product is P is formed by reaction between benzene and 1-chloropropane in presence of anhydrous $\\mathrm{AlCl}_3$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn9x9q/33cd8fa6-6855-483c-b62b-141d34edf0b4/9e727ce0-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn9x9r.png)\nHence, product $P$ is cumene.\n\nStep 2: Cumene Hydroperoxide Rearrangement\n\nThe second step is oxidation of cumene to form Cumene hydroperoxide.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn9y5h/f07eac35-f7ba-43b2-9335-2851445086c0/9f20e550-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn9y5i.png)\nThe cumene hydroperoxide on acidic hydrolysis produces phenol and acetone.\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtn9yvi/ab826ee7-ab30-4660-a791-4868511feb46/9fafdee0-aaae-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtn9yvj.png)\n\nOn hydrolysis cumene hydroperoxide rearranges to give phenol and acetone as final products.\n\nHence, the product $P$ is isopropyl benzene and Q is acetone with chemical formula $\\mathrm{CH}_3 \\mathrm{COCH}_3$.",
+      "explanation": "$$ \\text { The chemical reaction is given below. } $$\n\n![fig](/question-assets/jee-advanced-pyq/img_3cc53a3af0ad077bdcc72277.png)\n$$ \\text { It is a two step reaction: } $$\n\nStep 1: Friedel Craft Alkylation\n\nThe product is P is formed by reaction between benzene and 1-chloropropane in presence of anhydrous $\\mathrm{AlCl}_3$.\n\n![fig](/question-assets/jee-advanced-pyq/img_f6c1dbc2502abe15bb052d25.png)\nHence, product $P$ is cumene.\n\nStep 2: Cumene Hydroperoxide Rearrangement\n\nThe second step is oxidation of cumene to form Cumene hydroperoxide.\n\n![fig](/question-assets/jee-advanced-pyq/img_b9ac3e6573626dd3e0d9a4dc.png)\nThe cumene hydroperoxide on acidic hydrolysis produces phenol and acetone.\n![fig](/question-assets/jee-advanced-pyq/img_a6cf84abe1e94f6287ceb494.png)\n\nOn hydrolysis cumene hydroperoxide rearranges to give phenol and acetone as final products.\n\nHence, the product $P$ is isopropyl benzene and Q is acetone with chemical formula $\\mathrm{CH}_3 \\mathrm{COCH}_3$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -27894,7 +27894,7 @@
         "addition of $\\mathrm{Na}_2 \\mathrm{HPO}_4$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "When boric acid reacts with sodium hydroxide, the products formed are sodium tetrahydroxoborate (III), sodium metaborate and water. The reaction is reversible in nature.\n\nThe reaction is difficult to proceed in forward direction due to weak monoprotic boric acid. When cis-1, 2-diol is added in the mixture of boric acid and sodium hydroxide, the weak acid gets converted to a comparatively stronger acid due to chelate complex formation. This stronger acid along with NaOH can undergo titration using phenolphthalein as an indicator. $\\mathrm{B}(\\mathrm{OH})_3+\\mathrm{NaOH} \\rightleftharpoons \\mathrm{Na}\\left[\\mathrm{B}(\\mathrm{OH})_4\\right]$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtbf2lx/0bc229ab-04b5-4628-8f28-f6244b27e0a8/40113250-aa80-11f0-a104-c55ff33b3376/file-jaoe38c1mgtbf2ly.png)\nDue to stable nature, it is removed from the solution during reaction. The entire reaction proceed in the same manner, disrupting the reversible chemical reaction and favouring the forward reaction completely.",
+      "explanation": "When boric acid reacts with sodium hydroxide, the products formed are sodium tetrahydroxoborate (III), sodium metaborate and water. The reaction is reversible in nature.\n\nThe reaction is difficult to proceed in forward direction due to weak monoprotic boric acid. When cis-1, 2-diol is added in the mixture of boric acid and sodium hydroxide, the weak acid gets converted to a comparatively stronger acid due to chelate complex formation. This stronger acid along with NaOH can undergo titration using phenolphthalein as an indicator. $\\mathrm{B}(\\mathrm{OH})_3+\\mathrm{NaOH} \\rightleftharpoons \\mathrm{Na}\\left[\\mathrm{B}(\\mathrm{OH})_4\\right]$\n\n![fig](/question-assets/jee-advanced-pyq/img_48c807fba7dff6625c48dc9f.png)\nDue to stable nature, it is removed from the solution during reaction. The entire reaction proceed in the same manner, disrupting the reversible chemical reaction and favouring the forward reaction completely.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -28173,7 +28173,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The direct conversion of A to B is difficult; hence, it is carried out by the following shown path:\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgtmowqc/81b00bd2-a8e2-4436-939c-d0d835716850/560a0740-aaac-11f0-bdb5-1ba559013ecc/file-jaoe38c1mgtmowqd.png)\nGiven,\n\n$$ \\begin{aligned} & \\Delta \\mathrm{S}_{(\\mathrm{A} \\rightarrow \\mathrm{C})}=50 \\text { e.u. } \\\\ & \\Delta \\mathrm{S}_{(\\mathrm{C} \\rightarrow \\mathrm{D})}=30 \\text { e.u. } \\\\ & \\Delta \\mathrm{S}_{(\\mathrm{B} \\rightarrow \\mathrm{D})}=20 \\text { e.u. } \\end{aligned} $$\n\nWhere e.u. is entropy unit. Then $\\Delta \\mathrm{S}_{(\\mathrm{A} \\rightarrow \\mathrm{B})}$ is :",
+      "questionText": "The direct conversion of A to B is difficult; hence, it is carried out by the following shown path:\n![fig](/question-assets/jee-advanced-pyq/img_93fce3bf4f3e95c36ef035b6.png)\nGiven,\n\n$$ \\begin{aligned} & \\Delta \\mathrm{S}_{(\\mathrm{A} \\rightarrow \\mathrm{C})}=50 \\text { e.u. } \\\\ & \\Delta \\mathrm{S}_{(\\mathrm{C} \\rightarrow \\mathrm{D})}=30 \\text { e.u. } \\\\ & \\Delta \\mathrm{S}_{(\\mathrm{B} \\rightarrow \\mathrm{D})}=20 \\text { e.u. } \\end{aligned} $$\n\nWhere e.u. is entropy unit. Then $\\Delta \\mathrm{S}_{(\\mathrm{A} \\rightarrow \\mathrm{B})}$ is :",
       "questionType": "single_correct",
       "options": [
         "+100 e.u.",
@@ -32706,11 +32706,11 @@
       "options": [
         "![fig](/question-assets/jee-advanced-pyq/img_4a3046d9889501d80e02e111.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_67604330672db78db5a56b38.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghujdg1/1644b94b-9ca7-4891-ab3d-cddc9d51d7b4/9d55e410-a431-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghujdg2.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghujy1m/2928fafc-c1bb-486a-968f-4fc161e540be/ad3f87a0-a431-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghujy1n.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_e6e9edf47dec054b3b255e73.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_aa3dc13b9a502ed3bc173ec5.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghuqdja/28873525-2e53-4429-91cc-d5ee3e0a40e0/6011ba60-a432-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghuqdjb.png)",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_e7d4bfeee7da9dc32660e71b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -32764,7 +32764,7 @@
         "$$\\mathrm{A-(p);B-(q);C-(s);D-(r)}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "(A)\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghv423k/52e797ca-8317-4e9d-9d1d-b90c1e851934/dc900a00-a433-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghv423l.png)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghv4gox/94e4e339-84f2-47d0-a742-83840c8f08d6/e7d5ef10-a433-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghv4goy.png)\n\n(B)\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghv5i6c/f16d22f0-383b-4c9b-9de3-128ad2ef1cba/04ca8040-a434-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghv5i6d.png)\n\n(C) CN$$^-$$ is negatively charged, so it is a nucleophile\n\n$$\\mathrm{CN^-+AgNO_3\\rightarrow AgCN\\downarrow + ~NO^-_3}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghv6j7w/77d3f247-b82e-418b-9873-607fb4193ecf/2167f0c0-a434-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghv6j7x.png)\n\nThus involves in cyanohydrin fomration.\n\n(D) $$\\mathrm{I^-+AgNO_3\\rightarrow AgI\\downarrow +~NO^-_3}$$",
+      "explanation": "(A)\n![fig](/question-assets/jee-advanced-pyq/img_0d6236760395a4313a404576.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_84b9ff55caee3a4d1700c3a9.png)\n\n(B)\n![fig](/question-assets/jee-advanced-pyq/img_2a3e3d21f955e2032fd9f858.png)\n\n(C) CN$$^-$$ is negatively charged, so it is a nucleophile\n\n$$\\mathrm{CN^-+AgNO_3\\rightarrow AgCN\\downarrow + ~NO^-_3}$$\n\n![fig](/question-assets/jee-advanced-pyq/img_96328775b2893f6dc8b44fa6.png)\n\nThus involves in cyanohydrin fomration.\n\n(D) $$\\mathrm{I^-+AgNO_3\\rightarrow AgI\\downarrow +~NO^-_3}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33061,7 +33061,7 @@
         "$$\\mathrm{A-(p);B-(r, s);C-(p,q);D-(p)}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "When the same molecule is oxidised or reduced,\nthen the reaction is called disproportionation\nreaction.\n\nThe reaction in which oxidation and reduction\ntakes place simultaneously are called redox\nreactions. Thus,\n\n(A)\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghuxp01/f15bf33c-8885-4b9f-8c1b-28814045e9c1/2b970410-a433-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghuxp02.png)\n\n(B)\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghuy6wg/80fbd082-0bcc-4d63-812d-ef93092700aa/396ae700-a433-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghuy6wh.png)\n\n(C)\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghuytdz/ec7ba30e-f3c1-4428-9747-361aef8ce979/4ac9c570-a433-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghuyte0.png)\n\n(D)\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghuzn2k/2ab360ee-3c17-49a1-9f97-84f351e387bf/61b7acc0-a433-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghuzn2l.png)",
+      "explanation": "When the same molecule is oxidised or reduced,\nthen the reaction is called disproportionation\nreaction.\n\nThe reaction in which oxidation and reduction\ntakes place simultaneously are called redox\nreactions. Thus,\n\n(A)\n![fig](/question-assets/jee-advanced-pyq/img_2ea8c0a4d3a1897854db5bf3.png)\n\n(B)\n![fig](/question-assets/jee-advanced-pyq/img_a8c79a01567cfe4f1e98b672.png)\n\n(C)\n![fig](/question-assets/jee-advanced-pyq/img_b3dd0b4d22bd12532bd1eea4.png)\n\n(D)\n![fig](/question-assets/jee-advanced-pyq/img_b61d7f0e84941edddc07b907.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33277,7 +33277,7 @@
         "1"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgi21pxi/575b426d-9076-4897-bd8c-a07046964b54/fb72bb50-a44e-11f0-b6ab-114da4ab2c93/file-jaoe38c1mgi21pxj.png)\n\nArea = $$\\frac{1}{2}$$ (sum of parallel sides height)\n\n$$18=\\frac{1}{2}(3 \\alpha)(2 r) \\Rightarrow \\alpha r=6$$\n\nLine, $$y=\\frac{-2 r}{\\alpha}(x-2 \\alpha)$$ is tangent to circle $$(x-r)^{2}+(y-r)^{2}=r^{2}$$\n\n$$2 \\alpha=3 r$$ and $$\\alpha r=6$$\n\n$$\\Rightarrow r=2$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_b28ee5d9a1deecef156f97a4.png)\n\nArea = $$\\frac{1}{2}$$ (sum of parallel sides height)\n\n$$18=\\frac{1}{2}(3 \\alpha)(2 r) \\Rightarrow \\alpha r=6$$\n\nLine, $$y=\\frac{-2 r}{\\alpha}(x-2 \\alpha)$$ is tangent to circle $$(x-r)^{2}+(y-r)^{2}=r^{2}$$\n\n$$2 \\alpha=3 r$$ and $$\\alpha r=6$$\n\n$$\\Rightarrow r=2$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33304,7 +33304,7 @@
         "$$\\mathrm{A-(p),(q);B-(p),(q);C-(q),(r);D-(q),(r)}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "(A) $$\\to (p),(q)$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgi335z2/b51f12f2-648a-4d8a-8ca8-7262f263e671/0cc7b1e0-a453-11f0-b51e-31aa9bec89e6/file-jaoe38c1mgi335z3.png)\n\nIt is clear from the fig, that two intersecting circles have a common tangent and a common normal joining the centres.\n\n(B) $$\\to (p),(q)$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgi33pch/48735971-162a-4a1e-8532-ae851f6b414a/1bbeb810-a453-11f0-b51e-31aa9bec89e6/file-jaoe38c1mgi33pci.png)\n\n(C) $$\\to (q),(r)$$\n\nTwo circles when one is completely inside the other have a common normal C$$_1$$ C$$_2$$ but not common tangent.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgi348ki/350749ac-3351-44a1-8c12-40f69cccf375/2a982420-a453-11f0-b51e-31aa9bec89e6/file-jaoe38c1mgi348kj.png)\n\n(D) $$\\to (q),(r)$$\n\nTwo branches of hyperbola have no common tangent but have a common normal joining S$$_1$$ and S$$_2$$.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mgi34u8k/bb56c18d-79cd-44dd-9bfe-e922190c6e60/3b551d40-a453-11f0-b51e-31aa9bec89e6/file-jaoe38c1mgi34u8l.png)",
+      "explanation": "(A) $$\\to (p),(q)$$\n\n![fig](/question-assets/jee-advanced-pyq/img_03394c89a0a49c296c5f741f.png)\n\nIt is clear from the fig, that two intersecting circles have a common tangent and a common normal joining the centres.\n\n(B) $$\\to (p),(q)$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b4961cbc104d6dfc413ef035.png)\n\n(C) $$\\to (q),(r)$$\n\nTwo circles when one is completely inside the other have a common normal C$$_1$$ C$$_2$$ but not common tangent.\n\n![fig](/question-assets/jee-advanced-pyq/img_175c596ec7a4631356a2377a.png)\n\n(D) $$\\to (q),(r)$$\n\nTwo branches of hyperbola have no common tangent but have a common normal joining S$$_1$$ and S$$_2$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_8454960dc3399b64b1bad861.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33763,7 +33763,7 @@
         "$$\\left(\\frac{4}{3}, \\frac{2}{3}\\right)$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1mghvnsto/2f85fe6c-45e1-4171-aa49-96b20024816a/0194bec0-a436-11f0-beb4-71bca5ea08a4/file-jaoe38c1mghvnstp.png)\n\n$$\\because$$ ar. $$(\\triangle \\mathrm{OPR}=$$ ar. $$(\\triangle \\mathrm{PQR})=$$ ar. $$(\\triangle \\mathrm{OQR})$$\n\nR should be the centroid of $$\\triangle \\mathrm{OPQ}$$\n\n$$\n\\begin{aligned}R(x, y) & =\\left(\\frac{0+3+6}{3}, \\frac{0+4+0}{3}\\right) \\\\\n& =\\left(\\frac{9}{3}, \\frac{4}{3}\\right) \\\\\n& =\\left(3, \\frac{4}{3}\\right)\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/jee-advanced-pyq/img_cea73f73f95d6e80f37c0180.png)\n\n$$\\because$$ ar. $$(\\triangle \\mathrm{OPR}=$$ ar. $$(\\triangle \\mathrm{PQR})=$$ ar. $$(\\triangle \\mathrm{OQR})$$\n\nR should be the centroid of $$\\triangle \\mathrm{OPQ}$$\n\n$$\n\\begin{aligned}R(x, y) & =\\left(\\frac{0+3+6}{3}, \\frac{0+4+0}{3}\\right) \\\\\n& =\\left(\\frac{9}{3}, \\frac{4}{3}\\right) \\\\\n& =\\left(3, \\frac{4}{3}\\right)\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
