@@ -20372,7 +20372,7 @@
       "examType": "KCET",
       "year": 2020,
       "shiftOrSet": "KCET 2020",
-      "questionText": "A tray of mass $$12 \\mathrm{~kg}$$ is supported by two identical springs as shown in figure. When the tray is pressed down slightly and then released, it executes SHM with a time period of $$1.5 \\mathrm{~s}$$. The spring constant of each spring is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkl7kb/e8abdc2a-b5ec-45ff-a187-ca1cf2492047/f2c145b0-dc24-11ee-8b9e-39078fde3f1d/file-1ltgkl7kc.png?format=png)",
+      "questionText": "A tray of mass $$12 \\mathrm{~kg}$$ is supported by two identical springs as shown in figure. When the tray is pressed down slightly and then released, it executes SHM with a time period of $$1.5 \\mathrm{~s}$$. The spring constant of each spring is\n\n![fig](/question-assets/kcet-pyq/img_799c5bc5ec8a712e0869d48e.png)",
       "questionType": "single_correct",
       "options": [
         "50 Nm$$^{-1}$$",
@@ -20381,7 +20381,7 @@
         "$$\\infty$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Mass of tray, $$m=12 \\mathrm{~kg}$$\n\nTime period, $$T=1.5 \\mathrm{~s}$$\n\nIf $$k$$ be the spring constant of each spring, then\n\n$$k_1=k_2=k$$\n\nsince, springs are connected in parallel, hence\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgknd6v/99c53381-946c-4832-99b4-4371bb7a2903/2eb83970-dc25-11ee-8b9e-39078fde3f1d/file-1ltgknd6w.png?format=png)\n\n$$k_{\\text {baA }}=k+k$$\n\nTime period, $$T=2 \\pi \\sqrt{\\frac{m}{k_{\\text {net }}}}=2 \\pi \\sqrt{\\frac{m}{k_1+k_2}}$$\n\n$$\\begin{array}{ll}\n\\Rightarrow & 1.5=2 \\pi \\sqrt{\\frac{12}{k+k}} \\Rightarrow 1.5=2 \\pi \\sqrt{\\frac{12}{2 k}} \\\\\n\\Rightarrow & 1.5=2 \\pi \\sqrt{\\frac{6}{k}}\n\\end{array}$$\n\nSquaring both side, we have\n\n$$\\begin{aligned}\n2.25 & =4 \\pi^2 \\cdot \\frac{6}{k} \\\\\n\\Rightarrow \\quad k & =\\frac{4 \\pi^2 \\times 6}{2.25} \\\\\n& =105.17 \\mathrm{~Nm}^{-1} \\approx 105 \\mathrm{~Nm}^{-1}\n\\end{aligned}$$",
+      "explanation": "Mass of tray, $$m=12 \\mathrm{~kg}$$\n\nTime period, $$T=1.5 \\mathrm{~s}$$\n\nIf $$k$$ be the spring constant of each spring, then\n\n$$k_1=k_2=k$$\n\nsince, springs are connected in parallel, hence\n\n![fig](/question-assets/kcet-pyq/img_41957a5f50bf76fbcb778904.png)\n\n$$k_{\\text {baA }}=k+k$$\n\nTime period, $$T=2 \\pi \\sqrt{\\frac{m}{k_{\\text {net }}}}=2 \\pi \\sqrt{\\frac{m}{k_1+k_2}}$$\n\n$$\\begin{array}{ll}\n\\Rightarrow & 1.5=2 \\pi \\sqrt{\\frac{12}{k+k}} \\Rightarrow 1.5=2 \\pi \\sqrt{\\frac{12}{2 k}} \\\\\n\\Rightarrow & 1.5=2 \\pi \\sqrt{\\frac{6}{k}}\n\\end{array}$$\n\nSquaring both side, we have\n\n$$\\begin{aligned}\n2.25 & =4 \\pi^2 \\cdot \\frac{6}{k} \\\\\n\\Rightarrow \\quad k & =\\frac{4 \\pi^2 \\times 6}{2.25} \\\\\n& =105.17 \\mathrm{~Nm}^{-1} \\approx 105 \\mathrm{~Nm}^{-1}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -20427,7 +20427,7 @@
       "questionText": "A train whistling at constant frequency $$n$$ is moving towards a station at a constant speed $$v$$. The train goes past a stationary observer on the station. The frequency $$n$$ of the sound as heard by the observer is plotted as a function of time $$t$$. Identify the correct curve.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkq3wn/ad8d1c1d-ff9f-4c94-84c9-677f16e7b71b/7af9b570-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkq3wo.png?format=png)",
+        "![fig](/question-assets/kcet-pyq/img_c274a308ff5e3679c1b289ae.png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkqk6z/ff003b05-61ea-4a15-b92c-578e9e341279/878e88b0-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkqk70.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkqwgc/e526758b-ae42-4576-be27-77c2e99cc0ae/910727d0-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkqwgd.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltgkrehv/6f088420-2e12-4484-883f-b029f8b3fc5b/9ef6f730-dc25-11ee-8b9e-39078fde3f1d/file-1ltgkrehw.png?format=png)"
@@ -21005,7 +21005,7 @@
         "the energy of the $$e_g$$ orbitals will decrease by $$(3 / 5) \\Delta_0$$ and that of the $$t_{2 g}$$ will decrease by $$(2 / 5) \\Delta_0$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "For crystal field splitting in octahedral complexes, the energy of $$e_g$$ orbitals will increase by $$\\left(\\frac{3}{5}\\right) \\Delta_0$$ and that of $$t_{2 g}$$ will decrease by $$\\left(\\frac{2}{5}\\right) \\Delta_0$$.\n\nThe splitting of degenerate $$d$$-orbital is as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbp4yvd/0a3c871c-d7dd-46fa-8610-59c37f86e7e5/d17e0790-d976-11ee-b24f-f7bb280a97cd/file-1ltbp4yve.png?format=png)",
+      "explanation": "For crystal field splitting in octahedral complexes, the energy of $$e_g$$ orbitals will increase by $$\\left(\\frac{3}{5}\\right) \\Delta_0$$ and that of $$t_{2 g}$$ will decrease by $$\\left(\\frac{2}{5}\\right) \\Delta_0$$.\n\nThe splitting of degenerate $$d$$-orbital is as follows.\n\n![fig](/question-assets/kcet-pyq/img_aa56625a6e0647a7d75c6996.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21109,7 +21109,7 @@
         "$$\\mathrm{Sc}>\\mathrm{Cr}>\\mathrm{Fe}$$ - Density"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The property stated against option (c) is incorrect.\n\nThe electronic configuration of given elements (ions) are\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbofm20/9cd3d2a5-3c93-4054-b907-cb011d1ca5ac/105d2e80-d974-11ee-b24f-f7bb280a97cd/file-1ltbofm21.png?format=png)\n\nIt is clear from above electronic configuration that $$\\mathrm{Mn}^{2+}$$ has maximum number of unpaired electrons (5).\n\n$$\\therefore$$ It shown maximum paramagnetic behaviours among the given ions.",
+      "explanation": "The property stated against option (c) is incorrect.\n\nThe electronic configuration of given elements (ions) are\n\n![fig](/question-assets/kcet-pyq/img_9c8b5ead251309b5a0e687fb.png)\n\nIt is clear from above electronic configuration that $$\\mathrm{Mn}^{2+}$$ has maximum number of unpaired electrons (5).\n\n$$\\therefore$$ It shown maximum paramagnetic behaviours among the given ions.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21265,7 +21265,7 @@
         "$$\\mathrm{NaNO}_3$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\mathrm{NH}_4 \\mathrm{NO}_3$$ on heating gives nitrous oxide $$(\\mathrm{N}_2 \\mathrm{O})$$. Its reaction is as follow\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbn4di2/af38b5a0-54bb-45db-bd70-b2ab501fe52c/eeb9fba0-d96e-11ee-a1bb-c3bc6367d024/file-1ltbn4di3.png?format=png)\n\nNitrous oxide is also called laughing gas.",
+      "explanation": "$$\\mathrm{NH}_4 \\mathrm{NO}_3$$ on heating gives nitrous oxide $$(\\mathrm{N}_2 \\mathrm{O})$$. Its reaction is as follow\n\n![fig](/question-assets/kcet-pyq/img_9241c2bd05fb7048e702a7e6.png)\n\nNitrous oxide is also called laughing gas.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21317,7 +21317,7 @@
         "$$\\mathrm{XeO}_2 \\mathrm{F}_2$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\mathrm{XeF}_6$$ on partial hydrolysis with water gives $$\\mathrm{XeOF}_4$$.\n\nThe reaction involve is as follows\n\n$$\\mathrm{XeF}_6+\\mathrm{H}_2 \\mathrm{O} \\rightarrow \\mathrm{XeOF}_4+2 \\mathrm{HF}$$\n\nThe structure of $$\\mathrm{XeOF}_4$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbo7gr3/f6dd3425-8c95-4001-a293-408db8d4245e/2dcb7900-d973-11ee-b24f-f7bb280a97cd/file-1ltbo7gr4.png?format=png)",
+      "explanation": "$$\\mathrm{XeF}_6$$ on partial hydrolysis with water gives $$\\mathrm{XeOF}_4$$.\n\nThe reaction involve is as follows\n\n$$\\mathrm{XeF}_6+\\mathrm{H}_2 \\mathrm{O} \\rightarrow \\mathrm{XeOF}_4+2 \\mathrm{HF}$$\n\nThe structure of $$\\mathrm{XeOF}_4$$ is\n\n![fig](/question-assets/kcet-pyq/img_4ee3fd142d43ac3a5fa398b2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21343,7 +21343,7 @@
         "$$\\mathrm{NO}, \\mathrm{NO}, \\mathrm{N}_2 \\mathrm{O}_4, \\mathrm{~N}_2 \\mathrm{O}_5$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The complete given chemical reaction take place as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbobogc/4a1cd636-5557-4130-8d4b-cefd0158a1da/a2fadcc0-d973-11ee-b24f-f7bb280a97cd/file-1ltbobogd.png?format=png)\n\nNote Nitric oxide is paramagnetic as it contain unpaired electron as per molecular orbital theory.",
+      "explanation": "The complete given chemical reaction take place as follows\n\n![fig](/question-assets/kcet-pyq/img_078eca5d98d9afd861cc3cf3.png)\n\nNote Nitric oxide is paramagnetic as it contain unpaired electron as per molecular orbital theory.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21415,13 +21415,13 @@
       "questionText": "A compound $$'A' \\left(\\mathrm{C}_7 \\mathrm{H}_8 \\mathrm{O}\\right)$$ is insoluble in $$\\mathrm{NaHCO}_3$$ solution but dissolve in $$\\mathrm{NaOH}$$ and give a characteristic colour with neutral $$\\mathrm{FeCl}_3$$ solution. When treated with bromine water compound '$$A$$' forms the compound $$B$$ with the formula $$\\mathrm{C}_7 \\mathrm{H}_5 \\mathrm{OBr}_3$$. '$$A$$' is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbfbk60/1b42acc5-70f9-4aac-8702-87401dc4c709/6d818580-d950-11ee-9419-570707b09c32/file-1ltbfbk61.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbfbwao/506429ab-28d4-429a-9cc1-a17aa5ee4881/76e03400-d950-11ee-9419-570707b09c32/file-1ltbfbwap.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbfc7js/093ab830-4d5d-4c4b-9db2-f9f790f5e7c6/7f918b80-d950-11ee-9419-570707b09c32/file-1ltbfc7jt.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbfcj7q/e7922de1-70df-4ed5-b068-3fc71a8da8b1/88945e60-d950-11ee-9419-570707b09c32/file-1ltbfcj7r.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_a59c6e2ace70231d1fe86260.png)",
+        "![fig](/question-assets/kcet-pyq/img_d1841cfa5a33f9ea873b7a98.png)",
+        "![fig](/question-assets/kcet-pyq/img_737e7c74824b86deffb1302c.png)",
+        "![fig](/question-assets/kcet-pyq/img_4b520dfffed7a1db121783d4.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "It is given in the question that, compound $$A$$ gives a characteristic colour with neutral $$\\mathrm{FeCl}_3$$ solution and soluble in $$\\mathrm{NaOH}$$ solution that means it contains a phenolic group.\n\nSince compound '$$A$$' when treated with $$\\mathrm{Br}_2$$ forms compound '$$B$$' with molecular formula $$\\mathrm{C}_7 \\mathrm{H}_5 \\mathrm{OBr}_3$$ (ppt.).\n\nConsidering the given information the given compound is most likely to be $$m$$-cresol. i.e.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbfesjc/e432ec47-7560-4fa3-94c5-e19348e5e55f/c7663780-d950-11ee-9419-570707b09c32/file-1ltbfesjd.png?format=png)\n\nThus, the overall reactions are as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbffhwx/bdc2f995-5c0a-4975-9993-085c54c9e9c1/db00ae10-d950-11ee-9419-570707b09c32/file-1ltbffhwy.png?format=png)",
+      "explanation": "It is given in the question that, compound $$A$$ gives a characteristic colour with neutral $$\\mathrm{FeCl}_3$$ solution and soluble in $$\\mathrm{NaOH}$$ solution that means it contains a phenolic group.\n\nSince compound '$$A$$' when treated with $$\\mathrm{Br}_2$$ forms compound '$$B$$' with molecular formula $$\\mathrm{C}_7 \\mathrm{H}_5 \\mathrm{OBr}_3$$ (ppt.).\n\nConsidering the given information the given compound is most likely to be $$m$$-cresol. i.e.\n\n![fig](/question-assets/kcet-pyq/img_6b1e2741eadccf28deb2f059.png)\n\nThus, the overall reactions are as follows.\n\n![fig](/question-assets/kcet-pyq/img_ff11ab7e56686c78baf812dd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21447,7 +21447,7 @@
         "$$\\mathrm{CH}_3-\\mathrm{CHOH}-\\mathrm{CH}_2 \\mathrm{OH}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given reaction take place in following way\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqtwus/d8d6ad1e-6702-45b2-a203-c196dd644431/704ae540-d97d-11ee-8474-a73dd823a51b/file-1ltbqtwut.png?format=png)",
+      "explanation": "The given reaction take place in following way\n\n![fig](/question-assets/kcet-pyq/img_44669a2e757727e4b26e24fd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21473,7 +21473,7 @@
         "$$\\mathrm{CH}_3 \\mathrm{COOH}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Compound (Y) gives iodoform test, that means it contains acetyl group \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbf5qtw/30bb2acd-ae2c-4e0e-879c-cb3f1efad5aa/cbcc6d40-d94f-11ee-9419-570707b09c32/file-1ltbf5qtx.png?format=png)\n\nPCC is an oxidising agent which oxidised the alcohol to aldehyde or ketone (depends upon the reactant alcohol). That means $$X$$ is an alcohol.\n\nFrom the given information, it is concluded that the compound $$X$$ is an alcohol (which contain two carbon). Thus, the alcohol is $$\\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{OH}$$.\n\nThe reaction involves are as follows :\n\n$$\\mathrm{\\mathop {C{H_3}C{H_2}OH}\\limits_{(X)} \\mathrel{\\mathop{\\kern0pt\\longrightarrow}\n\\limits_{C{H_2}C{l_2}}^{PCC}} \\mathop {C{H_3}CHO}\\limits_{(Y)} \\mathrel{\\mathop{\\kern0pt\\longrightarrow}\n\\limits_{NaOH}^{{I_2}}} CH{I_3} + HCO\\mathop O\\limits^ -  \\mathop N\\limits^ +  a}$$",
+      "explanation": "Compound (Y) gives iodoform test, that means it contains acetyl group \n![fig](/question-assets/kcet-pyq/img_b97430f4eb8a48b12a1cc43d.png)\n\nPCC is an oxidising agent which oxidised the alcohol to aldehyde or ketone (depends upon the reactant alcohol). That means $$X$$ is an alcohol.\n\nFrom the given information, it is concluded that the compound $$X$$ is an alcohol (which contain two carbon). Thus, the alcohol is $$\\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{OH}$$.\n\nThe reaction involves are as follows :\n\n$$\\mathrm{\\mathop {C{H_3}C{H_2}OH}\\limits_{(X)} \\mathrel{\\mathop{\\kern0pt\\longrightarrow}\n\\limits_{C{H_2}C{l_2}}^{PCC}} \\mathop {C{H_3}CHO}\\limits_{(Y)} \\mathrel{\\mathop{\\kern0pt\\longrightarrow}\n\\limits_{NaOH}^{{I_2}}} CH{I_3} + HCO\\mathop O\\limits^ -  \\mathop N\\limits^ +  a}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21490,7 +21490,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbgn8b5/52acb714-c8fb-4250-83b5-f2f574bd5552/9b2f7410-d955-11ee-bc73-1359a1a033ae/file-1ltbgn8b6.png?format=png)\n\n$$A, B$$ and $$C$$ respectively are",
+      "questionText": "![fig](/question-assets/kcet-pyq/img_a90bb657c0e704a73f88dce3.png)\n\n$$A, B$$ and $$C$$ respectively are",
       "questionType": "single_correct",
       "options": [
         "ethanol, ethane nitrile and ethyne",
@@ -21499,7 +21499,7 @@
         "ethyne, ethane nitrile and ethanol"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Ethyne on reaction with $$\\mathrm{HgSO}_4 / \\mathrm{H}_2 \\mathrm{SO}_4$$ gives ethanol (i.e. $$\\mathrm{CH}_2=\\mathrm{CH}-\\mathrm{OH}$$) which interconvert (i.e. tautomerises) to give acetaldehyde $$(\\mathrm{CH}_3 \\mathrm{CHO})$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbgpr0y/d534f383-4d34-41a6-915f-11f05a3c858c/e1430f20-d955-11ee-bc73-1359a1a033ae/file-1ltbgpr0z.png?format=png)\n\nPCC is an oxidising agent, which oxidised the alcohol to aldehyde. Therefore, $$(B)$$ is an alcohol, i.e. ethanol.\n\n$$\\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{OH} \\xrightarrow{\\mathrm{PCC}} \\mathrm{CH}_3 \\mathrm{CHO}$$\n\nEthane nitrile on reaction with $$\\mathrm{SnCl}_2 / \\mathrm{HCl}$$ followed by acid hydrolysis give acetaldehyde.\n\n$$\\mathrm{CH}_3 \\mathrm{CN} \\xrightarrow[\\text { (ii) } \\mathrm{H}_3 \\mathrm{O}^{+}]{\\text {(i) } \\mathrm{SnCl}_2 / \\mathrm{HCl}} \\mathrm{CH}_3 \\mathrm{CHO}$$",
+      "explanation": "Ethyne on reaction with $$\\mathrm{HgSO}_4 / \\mathrm{H}_2 \\mathrm{SO}_4$$ gives ethanol (i.e. $$\\mathrm{CH}_2=\\mathrm{CH}-\\mathrm{OH}$$) which interconvert (i.e. tautomerises) to give acetaldehyde $$(\\mathrm{CH}_3 \\mathrm{CHO})$$.\n\n![fig](/question-assets/kcet-pyq/img_9357b157190ec19aa503b536.png)\n\nPCC is an oxidising agent, which oxidised the alcohol to aldehyde. Therefore, $$(B)$$ is an alcohol, i.e. ethanol.\n\n$$\\mathrm{CH}_3 \\mathrm{CH}_2 \\mathrm{OH} \\xrightarrow{\\mathrm{PCC}} \\mathrm{CH}_3 \\mathrm{CHO}$$\n\nEthane nitrile on reaction with $$\\mathrm{SnCl}_2 / \\mathrm{HCl}$$ followed by acid hydrolysis give acetaldehyde.\n\n$$\\mathrm{CH}_3 \\mathrm{CN} \\xrightarrow[\\text { (ii) } \\mathrm{H}_3 \\mathrm{O}^{+}]{\\text {(i) } \\mathrm{SnCl}_2 / \\mathrm{HCl}} \\mathrm{CH}_3 \\mathrm{CHO}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21525,7 +21525,7 @@
         "Optical isomers"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete given reaction is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbha0l9/77bc0606-098a-47e4-b490-c33317d17259/14d532d0-d958-11ee-bc73-1359a1a033ae/file-1ltbha0la.png?format=png)\n\nIn compounds $$(A)$$ and $$(C)$$ only the position of $$-\\mathrm{OH}$$ group is changed. Thus, compounds $$A$$ and $$C$$ are position isomers.",
+      "explanation": "The complete given reaction is as follows\n\n![fig](/question-assets/kcet-pyq/img_a98d32b67ede155350340caf.png)\n\nIn compounds $$(A)$$ and $$(C)$$ only the position of $$-\\mathrm{OH}$$ group is changed. Thus, compounds $$A$$ and $$C$$ are position isomers.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21542,7 +21542,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "Which is the most suitable reagent for the following conversion?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbhe5tu/d1b26e46-09ac-45bc-9af6-865117718d0d/881dae20-d958-11ee-bc73-1359a1a033ae/file-1ltbhe5tv.png?format=png)",
+      "questionText": "Which is the most suitable reagent for the following conversion?\n\n![fig](/question-assets/kcet-pyq/img_31a762cc6104a261066ca922.png)",
       "questionType": "single_correct",
       "options": [
         "Tollen's reagent",
@@ -21551,7 +21551,7 @@
         "$$\\mathrm{Sn}$$ and $$\\mathrm{NaOH}$$ solution"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In the given reaction $$-\\mathrm{COCH}_3$$ group gets oxidised to $$-\\mathrm{COOH}$$ without affecting the double bond. This could occur when we use $$\\mathrm{I}_2$$ and $$\\mathrm{NaOH}$$ solution with subsequent acidification. This reaction is known as iodoform reaction. The overall reaction is as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbhhsj9/e490fd46-deba-43c1-9f88-9b7f0ca4788b/ed154e50-d958-11ee-bc73-1359a1a033ae/file-1ltbhhsja.png?format=png)",
+      "explanation": "In the given reaction $$-\\mathrm{COCH}_3$$ group gets oxidised to $$-\\mathrm{COOH}$$ without affecting the double bond. This could occur when we use $$\\mathrm{I}_2$$ and $$\\mathrm{NaOH}$$ solution with subsequent acidification. This reaction is known as iodoform reaction. The overall reaction is as follows\n\n![fig](/question-assets/kcet-pyq/img_09fda7ae08168fc9eea6d3a4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21577,7 +21577,7 @@
         "chiral phosphate ester unit"
       ],
       "correctOptionIndex": 0,
-      "explanation": "RNA and DNA are chiral molecules, their chirality is due to the presence of D-sugar component.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbixwwu/e0125cbb-567a-4e3d-9d93-be40d7a31d31/968a3fe0-d95e-11ee-bc73-1359a1a033ae/file-1ltbixwwv.png?format=png)",
+      "explanation": "RNA and DNA are chiral molecules, their chirality is due to the presence of D-sugar component.\n\n![fig](/question-assets/kcet-pyq/img_efe0c46453a5bd2b86ddeb4d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21623,13 +21623,13 @@
       "questionText": "In set of reactions, identify $$D$$\n\n$$\\mathrm{CH}_3 \\mathrm{COOH} \\xrightarrow{\\mathrm{SOCl}_2} A \\xrightarrow[\\text { Anhy. } \\mathrm{AlCl}_3]{\\text { Benzene }} B \\xrightarrow{\\mathrm{HCN}} C \\xrightarrow{\\mathrm{H}_2 \\mathrm{O}} D$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbganas/3aaf3ded-6c6e-4edd-adeb-632b3f8e0aa3/3d3ef340-d954-11ee-bc73-1359a1a033ae/file-1ltbganat.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbgd53m/bd9a78ad-c6ec-47ce-83c4-b10d78b0d89b/829d6f20-d954-11ee-bc73-1359a1a033ae/file-1ltbgd53n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbggpt3/7db25972-b5d6-4597-85f2-68dc89bb77af/e609db70-d954-11ee-bc73-1359a1a033ae/file-1ltbggpt4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbghbcd/e71cf03f-5b25-4d71-a133-dd7c1a906b83/f6ac95d0-d954-11ee-bc73-1359a1a033ae/file-1ltbghbce.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_b2305c277cbaa0f329787e3d.png)",
+        "![fig](/question-assets/kcet-pyq/img_56e08b57907c69f60b5f7995.png)",
+        "![fig](/question-assets/kcet-pyq/img_1631363a2b5cd234b90e8e5e.png)",
+        "![fig](/question-assets/kcet-pyq/img_f5eb5484ee83b5a300d905d2.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "In the set of the given reaction the final product $$D$$ is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbgijsk/7914ee74-625a-4dc2-8eb0-1f9a31dfd918/1902b740-d955-11ee-bc73-1359a1a033ae/file-1ltbgijsl.png?format=png)\n\nThe overall reaction is as follows:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbgjauz/70105c78-6d22-4a3b-896a-50ea4ec904f0/2deb7fc0-d955-11ee-bc73-1359a1a033ae/file-1ltbgjav0.png?format=png)",
+      "explanation": "In the set of the given reaction the final product $$D$$ is\n\n![fig](/question-assets/kcet-pyq/img_e6b13c6a658cae3d008caddc.png)\n\nThe overall reaction is as follows:\n\n![fig](/question-assets/kcet-pyq/img_38fd504b8f6c3ab9bfc61974.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21672,7 +21672,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqvfx4/26dc03b7-2042-4139-b95b-e4281ff3f2ed/9ad42d80-d97d-11ee-8474-a73dd823a51b/file-1ltbqvfx5.png?format=png)\n\nThe product '$$A$$' gives white precipitate when treated with bromine water. The product '$$B$$' is treated with barium hydroxide to give the product $$C$$. The compound $$C$$ is heated strongly to form product $$D$$. The product $$D$$ is",
+      "questionText": "![fig](/question-assets/kcet-pyq/img_ffef6fd17ac17a5d32f8f1ec.png)\n\nThe product '$$A$$' gives white precipitate when treated with bromine water. The product '$$B$$' is treated with barium hydroxide to give the product $$C$$. The compound $$C$$ is heated strongly to form product $$D$$. The product $$D$$ is",
       "questionType": "single_correct",
       "options": [
         "4-methylpent-3-en-2-one",
@@ -21681,7 +21681,7 @@
         "2-methylbut-2-enal"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given reaction take place in following way\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqy9je/a030266b-15e5-4757-b80c-e4141d3519e0/e953b2a0-d97d-11ee-8474-a73dd823a51b/file-1ltbqy9jf.png?format=png)\n\nPhenol gives white ppt. with bromine water.\n\nAcetone when treated with $$\\mathrm{Ba}(\\mathrm{OH})_2$$ undergoes aldol condensation as follows\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqzza6/e9dbc1d6-44e8-4336-a3fa-9309d61df827/1905eef0-d97e-11ee-8474-a73dd823a51b/file-1ltbqzza7.png?format=png)\n\nOn heating further, ketol gives 4-methylpent-3-en-2-one\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbr1llw/1e151cff-db5f-469e-a7d2-463774c78189/4613e640-d97e-11ee-8474-a73dd823a51b/file-1ltbr1llx.png?format=png)\n\n$$\\therefore$$ The product D is 4-methylpent-3-en-2-one.",
+      "explanation": "The given reaction take place in following way\n\n![fig](/question-assets/kcet-pyq/img_dd65bd0088d084cbdbfb943a.png)\n\nPhenol gives white ppt. with bromine water.\n\nAcetone when treated with $$\\mathrm{Ba}(\\mathrm{OH})_2$$ undergoes aldol condensation as follows\n\n![fig](/question-assets/kcet-pyq/img_3d539ef41caf00b67edeb15b.png)\n\nOn heating further, ketol gives 4-methylpent-3-en-2-one\n\n![fig](/question-assets/kcet-pyq/img_c28acacd9ab132f4311ef1c1.png)\n\n$$\\therefore$$ The product D is 4-methylpent-3-en-2-one.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21707,7 +21707,7 @@
         "phynyl-N-N-dimethylmethanamine"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Benzyl chloride on reaction with alc. $$\\mathrm{NH}_3$$ gives benzyl amine $$(A)$$ which further on reaction with two moles of $$\\mathrm{CH}_3 \\mathrm{Cl}$$ give $$\\mathrm{N}, \\mathrm{N}$$-dimethyl phenylmethanamine $$(B)$$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbi0njt/ca65b4ea-1a19-49ff-8075-0aa8c8d4a61e/f99b4290-d95a-11ee-bc73-1359a1a033ae/file-1ltbi0nju.png?format=png)",
+      "explanation": "Benzyl chloride on reaction with alc. $$\\mathrm{NH}_3$$ gives benzyl amine $$(A)$$ which further on reaction with two moles of $$\\mathrm{CH}_3 \\mathrm{Cl}$$ give $$\\mathrm{N}, \\mathrm{N}$$-dimethyl phenylmethanamine $$(B)$$.\n\n![fig](/question-assets/kcet-pyq/img_27a1716bc3f990773ac95893.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21753,13 +21753,13 @@
       "questionText": "A hydrocarbon $$A\\left(\\mathrm{C}_4 \\mathrm{H}_8\\right)$$ on reaction with $$\\mathrm{HCl}$$ gives a compound $$\\mathrm{B}\\left(\\mathrm{C}_4 \\mathrm{H}_9 \\mathrm{Cl}\\right)$$ which on reaction with $$1 \\mathrm{~mol}$$ of $$\\mathrm{NH}_3$$ gives compound $$\\mathrm{C}\\left(\\mathrm{C}_4 \\mathrm{H}_{10} \\mathrm{N}\\right)$$. On reacting with $$\\mathrm{NaNO}_2$$ and $$\\mathrm{HCl}$$ followed by treatment with water, compound $$C$$ yields an optically active compound $$D$$. The compound $$D$$ is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbic24m/250a3abd-7698-4157-85d5-de8189611aa9/36c4a660-d95c-11ee-bc73-1359a1a033ae/file-1ltbic24n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbico8z/fd408779-200f-4e25-ace3-78eba8fb6bdd/47db3130-d95c-11ee-bc73-1359a1a033ae/file-1ltbico90.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbide9h/3325288a-bcab-497c-82ab-cf15264fafc8/5bf38a50-d95c-11ee-bc73-1359a1a033ae/file-1ltbide9i.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbif2on/fe71017e-c788-4c30-9b16-2416195c2cb4/8aa03d80-d95c-11ee-bc73-1359a1a033ae/file-1ltbif2oo.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_7f5ec985c78a888f2d69cba1.png)",
+        "![fig](/question-assets/kcet-pyq/img_7ff22e048e9933e5c23dd292.png)",
+        "![fig](/question-assets/kcet-pyq/img_47ffef3a8e10da06c1ba09f6.png)",
+        "![fig](/question-assets/kcet-pyq/img_30b00964dc0c30b7d48051a7.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "From the given information question, addition of $$\\mathrm{HCl}$$ occured on $$A$$. That means $$A$$ is an alkene.\n\n$$\\mathop {{C_4}{H_8}}\\limits_{(A)} \\buildrel {HCl} \\over\n \\longrightarrow \\mathop {{C_4}{H_9}Cl}\\limits_{(B)} $$\n\n$$\\mathrm{Cl}$$ in compound $$\\mathrm{B}$$ is substituted by $$\\mathrm{NH}_2$$ to give compound $$\\mathrm{C}\\left(\\mathrm{C}_4 \\mathrm{H}_{11} \\mathrm{~N}\\right)$$.\n\n$$\\mathop {{C_4}{H_9}Cl}\\limits_{(B)} \\buildrel {N{H_3}} \\over\n \\longrightarrow \\mathop {{C_4}{H_{11}}N}\\limits_{(C)} $$\n\n$$C$$ gives a diazonium salt with $$\\mathrm{NaNO}_2 / \\mathrm{HCl}$$ which on further treatment with water give an optically active alcohol. That means $$C$$ is an aliphatic amine.\n\n$$C\\mathrel{\\mathop{\\kern0pt\\longrightarrow}\n\\limits_{(ii)\\,{H_2}O}^{(i)\\,NaN{O_2}/HCl}} D$$ [Alcohol (optically active)]\n\nFrom the given information it is concluded that the most probable structure of $$A$$ is \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbirizk/723cbb15-5de8-4877-9964-9b962351744c/e4edce00-d95d-11ee-bc73-1359a1a033ae/file-1ltbirizl.png?format=png)\n. As only but-2-ene gives optically active alcohol $$(D)$$ as final product.\n\nThe reactions involves are as follows.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbitvjd/b5c79d48-ee59-4152-8bb9-4c400d112ec3/263ded90-d95e-11ee-bc73-1359a1a033ae/file-1ltbitvje.png?format=png)",
+      "explanation": "From the given information question, addition of $$\\mathrm{HCl}$$ occured on $$A$$. That means $$A$$ is an alkene.\n\n$$\\mathop {{C_4}{H_8}}\\limits_{(A)} \\buildrel {HCl} \\over\n \\longrightarrow \\mathop {{C_4}{H_9}Cl}\\limits_{(B)} $$\n\n$$\\mathrm{Cl}$$ in compound $$\\mathrm{B}$$ is substituted by $$\\mathrm{NH}_2$$ to give compound $$\\mathrm{C}\\left(\\mathrm{C}_4 \\mathrm{H}_{11} \\mathrm{~N}\\right)$$.\n\n$$\\mathop {{C_4}{H_9}Cl}\\limits_{(B)} \\buildrel {N{H_3}} \\over\n \\longrightarrow \\mathop {{C_4}{H_{11}}N}\\limits_{(C)} $$\n\n$$C$$ gives a diazonium salt with $$\\mathrm{NaNO}_2 / \\mathrm{HCl}$$ which on further treatment with water give an optically active alcohol. That means $$C$$ is an aliphatic amine.\n\n$$C\\mathrel{\\mathop{\\kern0pt\\longrightarrow}\n\\limits_{(ii)\\,{H_2}O}^{(i)\\,NaN{O_2}/HCl}} D$$ [Alcohol (optically active)]\n\nFrom the given information it is concluded that the most probable structure of $$A$$ is \n![fig](/question-assets/kcet-pyq/img_cd704bd82c1084e4489067f7.png)\n. As only but-2-ene gives optically active alcohol $$(D)$$ as final product.\n\nThe reactions involves are as follows.\n\n![fig](/question-assets/kcet-pyq/img_5f95f91d7e14a82544dffb4c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21776,16 +21776,16 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbpkugv/31682219-1a53-457c-92df-191400651afe/8b099cf0-d978-11ee-b24f-f7bb280a97cd/file-1ltbpkugw.png?format=png)\n\nThe compound A (major product) is",
+      "questionText": "![fig](/question-assets/kcet-pyq/img_ca8bb61bf877e4f03cbf6b9f.png)\n\nThe compound A (major product) is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbplq37/474af6f9-3424-4e59-adf4-4507adbf9e78/a376aa30-d978-11ee-b24f-f7bb280a97cd/file-1ltbplq38.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbpm57m/306c246d-85d7-4a51-89ae-648c4f33ed8f/af253c20-d978-11ee-b24f-f7bb280a97cd/file-1ltbpm57n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbpmlfi/f9ce9acb-800b-495e-b5e9-7abfe4e986bc/bbaca1e0-d978-11ee-b24f-f7bb280a97cd/file-1ltbpmlfj.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbpmys1/93bb4dd8-0ec6-4946-8f41-d24684a7c46b/c5fc4010-d978-11ee-b24f-f7bb280a97cd/file-1ltbpmys2.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_d00da5836fa661f84eee3159.png)",
+        "![fig](/question-assets/kcet-pyq/img_0f67fe2aff87b2f6d67a4e6b.png)",
+        "![fig](/question-assets/kcet-pyq/img_0677c4743b6b9125c846f693.png)",
+        "![fig](/question-assets/kcet-pyq/img_dfb70739a3aca8c013ce02de.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In the presence of UV light free radicals substitution of alkane of the given compound take place in the following way.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbpnxsm/78ec6ba8-6080-4c77-9b8a-412e8fccdf91/e108d760-d978-11ee-b24f-f7bb280a97cd/file-1ltbpnxsn.png?format=png)",
+      "explanation": "In the presence of UV light free radicals substitution of alkane of the given compound take place in the following way.\n\n![fig](/question-assets/kcet-pyq/img_84056d1b5144359e91ce82f8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21811,7 +21811,7 @@
         "Ethyne $$>$$ Benzene $$>n$$-hexane"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The decreasing order of acidic behaviour is ethyne $$>$$ benzene $$>n$$-hexane\n\nBecause carbon in ethyne, benzene and $$n$$-hexane are $$s p, s p^2$$ and $$s p^3$$ hybridised respectively.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbmiqcd/5956cdaf-d87a-4c36-8d26-e6639f24d373/94d88fe0-d96c-11ee-a1bb-c3bc6367d024/file-1ltbmiqce.png?format=png)\n\n$$\\therefore$$ The carbocation formed after the removal of '$$\\mathrm{H}$$' is more stable in $$s p$$ hybridised carbon atom because of high electronegativity due to more s-character.",
+      "explanation": "The decreasing order of acidic behaviour is ethyne $$>$$ benzene $$>n$$-hexane\n\nBecause carbon in ethyne, benzene and $$n$$-hexane are $$s p, s p^2$$ and $$s p^3$$ hybridised respectively.\n\n![fig](/question-assets/kcet-pyq/img_7dd2aed80dbe6a89b7822945.png)\n\n$$\\therefore$$ The carbocation formed after the removal of '$$\\mathrm{H}$$' is more stable in $$s p$$ hybridised carbon atom because of high electronegativity due to more s-character.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21837,7 +21837,7 @@
         "All of the above"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Peroxide effect is observed with addition of $$\\mathrm{HBr}$$ but not with the addition of $$\\mathrm{H}-\\mathrm{I}$$ to unsymmetrical alkene because $$\\mathrm{H}-\\mathrm{I}$$ bond is weaker than $$\\mathrm{H}-\\mathrm{Br}$$ bond. So, unstable iodine free radicals combine to form stable iodine molecules as\n\ni.e., \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbpamhh/b5b25c7b-766d-401d-a1f7-e2ceace300bd/6ec7af60-d977-11ee-b24f-f7bb280a97cd/file-1ltbpamhi.png?format=png)",
+      "explanation": "Peroxide effect is observed with addition of $$\\mathrm{HBr}$$ but not with the addition of $$\\mathrm{H}-\\mathrm{I}$$ to unsymmetrical alkene because $$\\mathrm{H}-\\mathrm{I}$$ bond is weaker than $$\\mathrm{H}-\\mathrm{Br}$$ bond. So, unstable iodine free radicals combine to form stable iodine molecules as\n\ni.e., \n![fig](/question-assets/kcet-pyq/img_31a5bc5d998a796b309bdb1b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21857,13 +21857,13 @@
       "questionText": "The order of reactivity of the compounds $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Br}, \\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}\\left(\\mathrm{C}_6 \\mathrm{H}_5\\right) \\mathrm{Br}, \\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}\\left(\\mathrm{CH}_3\\right) \\mathrm{Br}$$ and $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{C}\\left(\\mathrm{CH}_3\\right)\\left(\\mathrm{C}_6 \\mathrm{H}_5\\right) \\mathrm{Br}$$ in $$\\mathrm{S}_{\\mathrm{N}} 2$$ reaction is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqhbd5/f68a1714-512f-4731-b061-dca87750d2df/11fbc9b0-d97c-11ee-8474-a73dd823a51b/file-1ltbqhbd7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqjanp/818a0a48-8442-4fa2-b58e-dd0d8e97a804/490dfe50-d97c-11ee-8474-a73dd823a51b/file-1ltbqjanq.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqkoi6/8c4aca90-afc9-4991-8fae-56644e77ec4d/6f8f52e0-d97c-11ee-8474-a73dd823a51b/file-1ltbqkoi7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqlseo/31f5135f-5d64-40fd-b82e-9720ae4a6cc1/8e626810-d97c-11ee-8474-a73dd823a51b/file-1ltbqlsep.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_5e659da6a9a4d9c820b73ca7.png)",
+        "![fig](/question-assets/kcet-pyq/img_c5a77752916a17c442e7c3e0.png)",
+        "![fig](/question-assets/kcet-pyq/img_40f940aa360712a196513594.png)",
+        "![fig](/question-assets/kcet-pyq/img_6059c91c9fb835f684451095.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The order of reactivity of given compounds in $$\\mathrm{S}_{\\mathrm{N}} 2$$ reaction is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqnfni/e13e4ef1-8caf-4ee4-936e-854cc9161a3d/bc2641e0-d97c-11ee-8474-a73dd823a51b/file-1ltbqnfnj.png?format=png)\n\nFor $$\\mathrm{S}_{\\mathrm{N}} 2$$ reaction, the order of reaction is inversely proportional to steric hinderance cause by bulky groups.\n\nIn \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbqp6bg/38445862-69e7-4fd5-8000-1dcbcbcbb7fb/ec8e87c0-d97c-11ee-8474-a73dd823a51b/file-1ltbqp6bh.png?format=png)\n there are two bulky groups are present i.e. benzene group and one methyl group which provide steric hinderance for the attack of nucleophile. Hence, it is least reactive while in $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Br}$$ ($$1^{\\circ}$$ halide), the attack of nucleophile is easier due to less steric hinderance.",
+      "explanation": "The order of reactivity of given compounds in $$\\mathrm{S}_{\\mathrm{N}} 2$$ reaction is\n\n![fig](/question-assets/kcet-pyq/img_c6bfc2feeaf4dc8c10ed8676.png)\n\nFor $$\\mathrm{S}_{\\mathrm{N}} 2$$ reaction, the order of reaction is inversely proportional to steric hinderance cause by bulky groups.\n\nIn \n![fig](/question-assets/kcet-pyq/img_2a8172f09fbe8b2e5f608256.png)\n there are two bulky groups are present i.e. benzene group and one methyl group which provide steric hinderance for the attack of nucleophile. Hence, it is least reactive while in $$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{CH}_2 \\mathrm{Br}$$ ($$1^{\\circ}$$ halide), the attack of nucleophile is easier due to less steric hinderance.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -21880,7 +21880,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "The correct IUPAC name of \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbm1y3f/66b5f146-9989-4b2e-b964-13b1ec60accc/c21411c0-d96a-11ee-a1bb-c3bc6367d024/file-1ltbm1y3g.png?format=png)",
+      "questionText": "The correct IUPAC name of \n![fig](/question-assets/kcet-pyq/img_ab59a9e212d861b64ab32f5a.png)",
       "questionType": "single_correct",
       "options": [
         "4-ethyl-1-fluoro-2-nitrobenzene",
@@ -21889,7 +21889,7 @@
         "5-ethyl-2-fluoronitrobenzene"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The IUPAC name of \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltbm3s2c/33a08c7d-8d2b-4422-bfd9-4c1aa2764aab/f509b940-d96a-11ee-a1bb-c3bc6367d024/file-1ltbm3s2d.png?format=png)\n is 4-ethyl-1-fluoro-2-nitrobenzene.\n\nNote Numbering of benzene ring is as per lowest locant sum rule.",
+      "explanation": "The IUPAC name of \n![fig](/question-assets/kcet-pyq/img_8d5bad6df0140e104c0471ed.png)\n is 4-ethyl-1-fluoro-2-nitrobenzene.\n\nNote Numbering of benzene ring is as per lowest locant sum rule.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -22504,7 +22504,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "The shaded region is the solution set of the inequalities\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltcftw51/42ebd4ea-9bea-4195-aeea-5c041685ae8d/33f80250-d9df-11ee-9fe4-1197aa8394ec/file-1ltcftw52.png?format=png)",
+      "questionText": "The shaded region is the solution set of the inequalities\n\n![fig](/question-assets/kcet-pyq/img_521435fdb80c4a3e3414c3f7.png)",
       "questionType": "single_correct",
       "options": [
         "$$5 x+4 y \\geq 20, x \\leq 6, y \\geq 3, x \\geq 0, y \\geq 0$$",
@@ -22513,7 +22513,7 @@
         "$$5 x+4 y \\geq 20, x \\geq 6, y \\leq 3, x \\geq 0, y \\geq 0$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Lets draw the given shaded region,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltcfw1nl/fbe96a9d-0bb2-40e2-8978-14c1ddd72b09/6fd8fd10-d9df-11ee-9fe4-1197aa8394ec/file-1ltcfw1nm.png?format=png)\n\nLine $$l_1 \\Rightarrow \\frac{x}{4}+\\frac{y}{5}=1$$ (intercept form)\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad \\frac{5 x+4 y}{4 \\times 5}=1 \\\\\n& \\Rightarrow \\quad 5 x+4 y=20\n\\end{aligned}$$\n\nAs, origin is not in the feasible region.\n\n$$\\therefore \\quad 5 x+4 y \\geq 20$$\n\nLine $$l_2 \\Rightarrow y \\leq 3$$ (from the graph)\n\nLine $$l_3 \\Rightarrow x \\leq 6$$ (from the graph)\n\nand coordinate axes $$x \\geq 0, y \\geq 0$$\n\nHence, inequalities are $$5 x+4 y \\geq 20, y \\leq 3, x \\leq 6, x \\geq 0, y \\geq 0$$.",
+      "explanation": "Lets draw the given shaded region,\n\n![fig](/question-assets/kcet-pyq/img_8ffb360344561c6499b9d8c5.png)\n\nLine $$l_1 \\Rightarrow \\frac{x}{4}+\\frac{y}{5}=1$$ (intercept form)\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad \\frac{5 x+4 y}{4 \\times 5}=1 \\\\\n& \\Rightarrow \\quad 5 x+4 y=20\n\\end{aligned}$$\n\nAs, origin is not in the feasible region.\n\n$$\\therefore \\quad 5 x+4 y \\geq 20$$\n\nLine $$l_2 \\Rightarrow y \\leq 3$$ (from the graph)\n\nLine $$l_3 \\Rightarrow x \\leq 6$$ (from the graph)\n\nand coordinate axes $$x \\geq 0, y \\geq 0$$\n\nHence, inequalities are $$5 x+4 y \\geq 20, y \\leq 3, x \\leq 6, x \\geq 0, y \\geq 0$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -23007,7 +23007,7 @@
         "81 sq units"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In quadrilateral $$A B C D$$, given that $$A(0,4,1), B(2,3,-1), C(4,5,0)$$ and $$D(2,6,2)$$.\n\n$$\\begin{aligned}\n& \\mathbf{A B}=2 \\hat{\\mathbf{i}}-\\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}} \\\\\n& \\mathbf{A D}=2 \\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}} \\\\\n& \\mathbf{C B}=-2 \\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}-\\hat{\\mathbf{k}} \\\\\n& \\mathbf{C D}=-2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+2 \\hat{\\mathbf{k}}\n\\end{aligned}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltcfos4u/27ea535c-faf7-4eb0-bd5e-d2fbc4146037/a5dd60a0-d9de-11ee-9fe4-1197aa8394ec/file-1ltcfos6i.png?format=png)\n\nRequired area of quadrilateral\n\n$$\\begin{aligned}\n& =\\frac{1}{2}|\\mathbf{A B} \\times \\mathbf{A D}|+\\frac{1}{2}|\\mathbf{C B} \\times \\mathbf{C D}| \\\\\n& =\\frac{1}{2}|3 \\hat{\\mathbf{i}}-6 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}|+\\frac{1}{2}|-3 \\hat{\\mathbf{i}}+6 \\hat{\\mathbf{j}}-6 \\hat{\\mathbf{k}}| \\\\\n& =\\frac{1}{2} \\sqrt{3^2+(-6)^2+6^2}+\\frac{1}{2} \\sqrt{(-3)^2+6^2+(-6)^2} \\\\\n& =\\frac{1}{2} \\times 9+\\frac{1}{2} \\times 9=9 \\text { sq units }\n\\end{aligned}$$",
+      "explanation": "In quadrilateral $$A B C D$$, given that $$A(0,4,1), B(2,3,-1), C(4,5,0)$$ and $$D(2,6,2)$$.\n\n$$\\begin{aligned}\n& \\mathbf{A B}=2 \\hat{\\mathbf{i}}-\\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}} \\\\\n& \\mathbf{A D}=2 \\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}+\\hat{\\mathbf{k}} \\\\\n& \\mathbf{C B}=-2 \\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}-\\hat{\\mathbf{k}} \\\\\n& \\mathbf{C D}=-2 \\hat{\\mathbf{i}}+\\hat{\\mathbf{j}}+2 \\hat{\\mathbf{k}}\n\\end{aligned}$$\n\n![fig](/question-assets/kcet-pyq/img_d9f469d771720ce29dfcb297.png)\n\nRequired area of quadrilateral\n\n$$\\begin{aligned}\n& =\\frac{1}{2}|\\mathbf{A B} \\times \\mathbf{A D}|+\\frac{1}{2}|\\mathbf{C B} \\times \\mathbf{C D}| \\\\\n& =\\frac{1}{2}|3 \\hat{\\mathbf{i}}-6 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}|+\\frac{1}{2}|-3 \\hat{\\mathbf{i}}+6 \\hat{\\mathbf{j}}-6 \\hat{\\mathbf{k}}| \\\\\n& =\\frac{1}{2} \\sqrt{3^2+(-6)^2+6^2}+\\frac{1}{2} \\sqrt{(-3)^2+6^2+(-6)^2} \\\\\n& =\\frac{1}{2} \\times 9+\\frac{1}{2} \\times 9=9 \\text { sq units }\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -23085,7 +23085,7 @@
         "$$4 \\sqrt{3}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let $$\\mathbf{a}$$ and $$\\mathbf{b}$$ be the length of the sides of the parallelogram and $$\\mathbf{d}_1, \\mathbf{d}_2$$ be the length of diagonals.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltct70wt/27b83c51-b7d5-4416-b467-41177acfaec7/77da40d0-da13-11ee-aa30-990a62f87888/file-1ltct70wu.png?format=png)\n\n$$\\begin{aligned}\n\\text { Given, } \\mathbf{d}_1 & =3 \\hat{\\mathbf{i}}+6 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}} \\\\\n\\mathbf{d}_2 & =-\\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}-8 \\hat{\\mathbf{k}} \\\\\n\\therefore \\quad \\mathbf{a} & =\\frac{\\mathbf{d}_1+\\mathbf{d}_2}{2}=\\frac{2 \\hat{\\mathbf{i}}+4 \\hat{\\mathbf{j}}-10 \\hat{\\mathbf{k}}}{2}=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}-5 \\hat{\\mathbf{k}} \\\\\n\\Rightarrow \\quad|\\mathbf{a}| & =\\sqrt{1+4+25}=\\sqrt{30}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& \\text { and } \\quad \\mathbf{b}=\\frac{\\mathbf{d}_1-\\mathbf{d}_2}{2}=\\frac{4 \\hat{\\mathbf{i}}+8 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}}{2} \\\\\n& =2 \\hat{\\mathbf{i}}+4 \\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\\\\n& \\Rightarrow \\quad|\\mathbf{b}|=\\sqrt{4+16+9}=\\sqrt{29}\n\\end{aligned}$$",
+      "explanation": "Let $$\\mathbf{a}$$ and $$\\mathbf{b}$$ be the length of the sides of the parallelogram and $$\\mathbf{d}_1, \\mathbf{d}_2$$ be the length of diagonals.\n\n![fig](/question-assets/kcet-pyq/img_d43f19b2b9a3b41d8508cd76.png)\n\n$$\\begin{aligned}\n\\text { Given, } \\mathbf{d}_1 & =3 \\hat{\\mathbf{i}}+6 \\hat{\\mathbf{j}}-2 \\hat{\\mathbf{k}} \\\\\n\\mathbf{d}_2 & =-\\hat{\\mathbf{i}}-2 \\hat{\\mathbf{j}}-8 \\hat{\\mathbf{k}} \\\\\n\\therefore \\quad \\mathbf{a} & =\\frac{\\mathbf{d}_1+\\mathbf{d}_2}{2}=\\frac{2 \\hat{\\mathbf{i}}+4 \\hat{\\mathbf{j}}-10 \\hat{\\mathbf{k}}}{2}=\\hat{\\mathbf{i}}+2 \\hat{\\mathbf{j}}-5 \\hat{\\mathbf{k}} \\\\\n\\Rightarrow \\quad|\\mathbf{a}| & =\\sqrt{1+4+25}=\\sqrt{30}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& \\text { and } \\quad \\mathbf{b}=\\frac{\\mathbf{d}_1-\\mathbf{d}_2}{2}=\\frac{4 \\hat{\\mathbf{i}}+8 \\hat{\\mathbf{j}}+6 \\hat{\\mathbf{k}}}{2} \\\\\n& =2 \\hat{\\mathbf{i}}+4 \\hat{\\mathbf{j}}+3 \\hat{\\mathbf{k}} \\\\\n& \\Rightarrow \\quad|\\mathbf{b}|=\\sqrt{4+16+9}=\\sqrt{29}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -23267,7 +23267,7 @@
         "$$256 \\pi$$ sq units"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The area bounded by $$y=\\sqrt{16-x^2}$$ and $$X$$-axis is shown in the figure.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1ltcsm2jj/ee94c946-cd4b-4347-8048-462d0b7ca748/311edef0-da11-11ee-aa30-990a62f87888/file-1ltcsm2jk.png?format=png)\n\n$$\\text { Area }=\\int_{-4}^4 y d x$$\n\n$$\\begin{aligned}\n& =\\int_{-4}^4 \\sqrt{4^2-x^2} d x \\\\\n& =\\left[\\frac{x}{2} \\sqrt{16-x^2}+\\frac{16}{2} \\sin ^{-1} \\frac{x}{4}\\right]_{-4}^4 \\\\\n& =\\left[0+8 \\sin ^{-1}(1)\\right]-\\left[\\left(8 \\sin ^{-1}(-1)\\right)\\right] \\\\\n& =8\\left[\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)\\right] \\\\\n& =8 \\pi\n\\end{aligned}$$",
+      "explanation": "The area bounded by $$y=\\sqrt{16-x^2}$$ and $$X$$-axis is shown in the figure.\n\n![fig](/question-assets/kcet-pyq/img_da5e160ce8ef6820f92d7407.png)\n\n$$\\text { Area }=\\int_{-4}^4 y d x$$\n\n$$\\begin{aligned}\n& =\\int_{-4}^4 \\sqrt{4^2-x^2} d x \\\\\n& =\\left[\\frac{x}{2} \\sqrt{16-x^2}+\\frac{16}{2} \\sin ^{-1} \\frac{x}{4}\\right]_{-4}^4 \\\\\n& =\\left[0+8 \\sin ^{-1}(1)\\right]-\\left[\\left(8 \\sin ^{-1}(-1)\\right)\\right] \\\\\n& =8\\left[\\frac{\\pi}{2}-\\left(-\\frac{\\pi}{2}\\right)\\right] \\\\\n& =8 \\pi\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -24038,7 +24038,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "What will be the reading in the voltmeter and ammeter of the circuit shown?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9k07xv/6ef9b423-6e2a-4ee0-a311-5c4f54f2e3c8/2e822f40-d849-11ee-9836-257a34f89bec/file-1lt9k07xw.png?format=png)",
+      "questionText": "What will be the reading in the voltmeter and ammeter of the circuit shown?\n\n![fig](/question-assets/kcet-pyq/img_bf8228ab49595f931d295744.png)",
       "questionType": "single_correct",
       "options": [
         "90V, 2A",
@@ -24194,7 +24194,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "In figure, charge on the capacitor is plotted against potential difference across the capacitor. The capacitance and energy stored in the capacitor are respectively.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta0acbx/7ef032b1-60f9-4316-a657-d6a5760b1b7f/da0ef7f0-d888-11ee-84a5-1788cc16955d/file-1lta0acbz.png?format=png)",
+      "questionText": "In figure, charge on the capacitor is plotted against potential difference across the capacitor. The capacitance and energy stored in the capacitor are respectively.\n\n![fig](/question-assets/kcet-pyq/img_1e1e02b6cb67ff7654a5df94.png)",
       "questionType": "single_correct",
       "options": [
         "$$12 \\mu \\mathrm{F}, 1200 \\mu \\mathrm{J}$$",
@@ -24203,7 +24203,7 @@
         "$$24 \\mu \\mathrm{F}, 1200 \\mu \\mathrm{J}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Energy stored in a capacitor is given as\n\n$$U=\\frac{1}{2} C V^2\\quad \\text{.... (i)}$$\n\nwhere, $$C$$ is the capacitance. From the given graph, we get\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta0f8ed/defd8792-2fae-4a70-be8e-385d5fd8b3ee/6210c750-d889-11ee-84a5-1788cc16955d/file-1lta0f8ee.png?format=png)\n\nSlope $$=\\tan \\theta=\\frac{Q}{V}=\\frac{120 \\mu \\mathrm{C}}{10 \\mathrm{~V}}\\quad \\text{.... (ii)}$$\n\nAs we know, capacitance is given as\n\n$$C=\\frac{Q}{V}$$\n\nSubstituting the value of $$\\frac{Q}{V}$$ from Eq. (ii) in the above relation, we get\n\n$$\\begin{aligned}\nC & =\\frac{120 \\mu \\mathrm{C}}{10 \\mathrm{~V}}=\\frac{120 \\times 10^{-6}}{10}=12 \\times 10^{-6} \\mathrm{~F} \\\\\n& =12 \\mu \\mathrm{F}\n\\end{aligned}$$\n\nNow, substituting the values of $$C$$ and $$V$$ in Eq: (i), we get\n\n$$\\begin{aligned}\nU & =\\frac{1}{2} \\times 12 \\times(10)^2 \\\\\n& =600 \\mu \\mathrm{J}\n\\end{aligned}$$",
+      "explanation": "Energy stored in a capacitor is given as\n\n$$U=\\frac{1}{2} C V^2\\quad \\text{.... (i)}$$\n\nwhere, $$C$$ is the capacitance. From the given graph, we get\n\n![fig](/question-assets/kcet-pyq/img_25da404dc7593932bc499a46.png)\n\nSlope $$=\\tan \\theta=\\frac{Q}{V}=\\frac{120 \\mu \\mathrm{C}}{10 \\mathrm{~V}}\\quad \\text{.... (ii)}$$\n\nAs we know, capacitance is given as\n\n$$C=\\frac{Q}{V}$$\n\nSubstituting the value of $$\\frac{Q}{V}$$ from Eq. (ii) in the above relation, we get\n\n$$\\begin{aligned}\nC & =\\frac{120 \\mu \\mathrm{C}}{10 \\mathrm{~V}}=\\frac{120 \\times 10^{-6}}{10}=12 \\times 10^{-6} \\mathrm{~F} \\\\\n& =12 \\mu \\mathrm{F}\n\\end{aligned}$$\n\nNow, substituting the values of $$C$$ and $$V$$ in Eq: (i), we get\n\n$$\\begin{aligned}\nU & =\\frac{1}{2} \\times 12 \\times(10)^2 \\\\\n& =600 \\mu \\mathrm{J}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -24246,7 +24246,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "In the given arrangement of experiment on meter bridge, if $$A D$$ corresponding to null deflection of the galvanometer is $$X$$, what would be its value if the radius of the wire $$A B$$ is doubled?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta14bbx/2ee15bb5-5b52-4a74-8d61-3655c63bc811/1b8f20d0-d88c-11ee-84a5-1788cc16955d/file-1lta14bby.png?format=png)",
+      "questionText": "In the given arrangement of experiment on meter bridge, if $$A D$$ corresponding to null deflection of the galvanometer is $$X$$, what would be its value if the radius of the wire $$A B$$ is doubled?\n\n![fig](/question-assets/kcet-pyq/img_62b6ec2012721897939aeb58.png)",
       "questionType": "single_correct",
       "options": [
         "$$X$$",
@@ -24350,7 +24350,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "The current following through an inductance coil of self-inductance $$6 \\mathrm{~mH}$$ at different time instants is as shown. The emf induced between $$t=20 \\mathrm{~s}$$ and $$t=40 \\mathrm{~s}$$ is nearly\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta7i982/d58c8939-d999-4226-b365-4909c52cb96e/1608c120-d8a5-11ee-af57-b7f80329f46d/file-1lta7i983.png?format=png)",
+      "questionText": "The current following through an inductance coil of self-inductance $$6 \\mathrm{~mH}$$ at different time instants is as shown. The emf induced between $$t=20 \\mathrm{~s}$$ and $$t=40 \\mathrm{~s}$$ is nearly\n\n![fig](/question-assets/kcet-pyq/img_3b923e69328e20ea046b3307.png)",
       "questionType": "single_correct",
       "options": [
         "$$2 \\times 10^{-2} \\mathrm{~V}$$",
@@ -24359,7 +24359,7 @@
         "$$30 \\times 10^2 \\mathrm{~V}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "As we know,\n\nInduced emf, $$|e|=L \\frac{d I}{d t}$$\n\nHere, $$L=6 \\mathrm{~mH}=6 \\times 10^{-3} \\mathrm{H}$$\n\nFrom the given graph,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta7ps92/e51ad47f-514a-411c-82fc-cc7ec09ca229/e7658e60-d8a5-11ee-b3bf-bd292d4e486d/file-1lta7ps93.png?format=png)",
+      "explanation": "As we know,\n\nInduced emf, $$|e|=L \\frac{d I}{d t}$$\n\nHere, $$L=6 \\mathrm{~mH}=6 \\times 10^{-3} \\mathrm{H}$$\n\nFrom the given graph,\n\n![fig](/question-assets/kcet-pyq/img_2d3ab7fe9fdf305565271d03.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -24613,13 +24613,13 @@
       "questionText": "A toroid with thick windings of $$N$$ turns has inner and outer radii $$R_1$$ and $$R_2$$, respectively. If it carries certain steady current $$I$$, the variation of the magnetic field due to the toroid with radial distance is correctly graphed in",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta2q4ay/615caf04-2f6e-4629-93ad-488cb5e55dd8/630faaa0-d892-11ee-84c4-fd3b1a1050d9/file-1lta2q4az.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta2qsch/701f789b-e83c-4684-a953-8fb829f8ace9/75a22710-d892-11ee-9eb5-95f4c6eed00d/file-1lta2qsci.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta2rcbk/27173d52-5dd4-4745-befc-5b7ab3bbe531/85103200-d892-11ee-9eb5-95f4c6eed00d/file-1lta2rcbl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta2s1mp/6fe3a284-786a-4abc-9368-8139594c7081/989d3b10-d892-11ee-9eb5-95f4c6eed00d/file-1lta2s1mq.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_7718051561ab709db5a5b851.png)",
+        "![fig](/question-assets/kcet-pyq/img_f41c8a3ae87ce7b492081c96.png)",
+        "![fig](/question-assets/kcet-pyq/img_e6c4988185e7aad4cdb3c813.png)",
+        "![fig](/question-assets/kcet-pyq/img_4590ece49615114fe422096c.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Magnetic field due to toroid can be given as\n\n(i) In the open space, exterior of a toroid,\n\n$$B=0$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta1q5fw/ad49b259-139d-4873-b533-8be790ee64e7/7acf84c0-d88e-11ee-84a5-1788cc16955d/file-1lta1q5fx.png?format=png)\n\n(ii) Inside the toroid,\n\n$$B=\\frac{\\mu_0 N I}{2 \\pi r}$$\n\nHere, $$r=\\frac{R_1+R_2}{2}$$\n\n$$\\Rightarrow \\quad B=\\frac{\\mu_0 N I}{\\pi\\left(R_1+R_2\\right)}=\\text { constant }$$\n\nSo, the variations of $$B$$ with $$r$$ is correctly depicted in option (d).",
+      "explanation": "Magnetic field due to toroid can be given as\n\n(i) In the open space, exterior of a toroid,\n\n$$B=0$$\n\n![fig](/question-assets/kcet-pyq/img_ecf62d1369967ad3a9ff3c7e.png)\n\n(ii) Inside the toroid,\n\n$$B=\\frac{\\mu_0 N I}{2 \\pi r}$$\n\nHere, $$r=\\frac{R_1+R_2}{2}$$\n\n$$\\Rightarrow \\quad B=\\frac{\\mu_0 N I}{\\pi\\left(R_1+R_2\\right)}=\\text { constant }$$\n\nSo, the variations of $$B$$ with $$r$$ is correctly depicted in option (d).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -24665,10 +24665,10 @@
       "questionText": "Which of the field pattern given below is valid for electric field as well as for magnetic field?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta5gyj8/5bddd74f-4c7d-43ad-93d3-5c88810fb967/1fb58940-d89d-11ee-bdfd-a902d3682bca/file-1lta5gyj9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta5hlfq/961c17cc-4d96-475f-b8bd-fa26e22ae068/3166a660-d89d-11ee-a3e1-979058614408/file-1lta5hlfr.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta5km2s/c1cc8b53-3519-43ec-940d-87cbbd965439/8552b840-d89d-11ee-a3e1-979058614408/file-1lta5km2t.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lta5l57h/5ddceaa0-3590-4788-817c-db2f7391a43a/9419d4d0-d89d-11ee-a3e1-979058614408/file-1lta5l57i.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_a59379ec2c5a22b1a6c8eebc.png)",
+        "![fig](/question-assets/kcet-pyq/img_d51bdc357bc1273c2cc1a208.png)",
+        "![fig](/question-assets/kcet-pyq/img_affe7baa5dc3fbfc72afbff9.png)",
+        "![fig](/question-assets/kcet-pyq/img_8f68278f6ad5738bb6d71f2c.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "Option (a) and (b) represents electric field lines due to positive and negative charges. However, magnetic monopoles does not exist in nature.\n\nSo, option (a) and (b) is not correct for magnetic field lines.\n\nOption (c) represents magnetic field lines for current carrying conductor.\n\nAlso, electric field lines cannot form closed loop. So, option (c) is incorrect.\n\nOption (d) is possible for magnetic field lines of solenoid and electric field lines of dipole.\n\nThus, option (d) is valid for both electric and magnetic field.",
@@ -24801,7 +24801,7 @@
         "At a point $$P$$ on the line $$C G$$ such that $$P G=2 \\mathrm{~m}$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "According to the question, the arrangement of the masses is as shown below,\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9wkoza/50b0142b-61e2-4a12-bbc5-965e677ad81d/55673160-d87a-11ee-a62c-b773da08f5e2/file-1lt9wkozh.png?format=png)\n\nGravitational force between two masses is given as\n\n$$F=\\frac{G m_1 m_2}{r^2}$$\n\nwhere, $$G=$$ gravitational constant and $$r=$$ distance between them.\n\nFrom the given values, we can say that force between masses at $$A$$ and $$G$$.\n\n$$=$$ Force between masses at $$B$$ and $$G$$.\n\n$$\\begin{array}{ll}\n\\Rightarrow & F_A=\\frac{G m_A m_G}{A G^2} \\text { and } F_B=\\frac{G m_B m_G}{B G^2} \\\\\n\\text { or } & F_A=F_B=\\frac{G \\times 8 \\times 2}{1^2}=16 G \\quad \\text{.... (i)}\n\\end{array}$$\n\n[$$\\because$$ Given, $$m_1=m_A=m_B=8 \\mathrm{~kg}, m_2=m_G=2 \\mathrm{~kg}$$, $$A G=B G=r=1 \\mathrm{~m}$$]\n\nFrom the figure, resultant of $$F_A$$ and $$F_B$$ is given as\n\n$$\\begin{aligned}\nF_{A B} & =\\sqrt{F_A^2+F_B^2+2 F_A F_B \\cos \\theta} \\\\\n& =\\sqrt{2 F_A^2+2 F_A^2 \\cos 120^{\\circ}} \\\\\n& =\\sqrt{F_A^2}=\\sqrt{(16 G)^2}=16 G\n\\end{aligned}$$\n\n[from Eq. (i)]\n\n$$\\Rightarrow \\quad F_{A B}=F_A=F_B=16 G$$\n\nFor resultant force on $$2 \\mathbf{k g}$$ body to be zero, $$4 \\mathrm{~kg}$$ body should be placed at a certain distance from $$G$$ such that\n\n$$\\mathbf{F}_{C G}=-\\mathbf{F}_{A E}$$\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad\\left|\\mathbf{F}_{C G}\\right|=\\left|\\mathbf{F}_{A B}\\right| \\\\\n& \\text { or } \\frac{G \\times m_C m_G}{x^2}=G(16) \\\\\n\\end{aligned}$$\n\nwhere, $$x=$$ distance between $$4 \\mathrm{~kg}$$ and $$2 \\mathrm{~kg}$$ body.\n\nHere, $$m_C=4 \\mathrm{~kg}$$\n\n$$\\begin{array}{rlrl}\n\\Rightarrow & \\frac{G \\times 4 \\times 2}{x^2} =G(16) \\\\\n\\Rightarrow & x^2 =\\frac{1}{2} \\\\\n\\Rightarrow & x =\\frac{1}{\\sqrt{2}} \\mathrm{~m}\n\\end{array}$$\n\nThis means, $$4 \\mathrm{~kg}$$ body should be placed at point $$P$$ on line $$C G$$ such that $$P G=\\frac{1}{\\sqrt{2}} \\mathrm{~m}$$.",
+      "explanation": "According to the question, the arrangement of the masses is as shown below,\n\n![fig](/question-assets/kcet-pyq/img_a74a7d3d26ef7dc73b58a516.png)\n\nGravitational force between two masses is given as\n\n$$F=\\frac{G m_1 m_2}{r^2}$$\n\nwhere, $$G=$$ gravitational constant and $$r=$$ distance between them.\n\nFrom the given values, we can say that force between masses at $$A$$ and $$G$$.\n\n$$=$$ Force between masses at $$B$$ and $$G$$.\n\n$$\\begin{array}{ll}\n\\Rightarrow & F_A=\\frac{G m_A m_G}{A G^2} \\text { and } F_B=\\frac{G m_B m_G}{B G^2} \\\\\n\\text { or } & F_A=F_B=\\frac{G \\times 8 \\times 2}{1^2}=16 G \\quad \\text{.... (i)}\n\\end{array}$$\n\n[$$\\because$$ Given, $$m_1=m_A=m_B=8 \\mathrm{~kg}, m_2=m_G=2 \\mathrm{~kg}$$, $$A G=B G=r=1 \\mathrm{~m}$$]\n\nFrom the figure, resultant of $$F_A$$ and $$F_B$$ is given as\n\n$$\\begin{aligned}\nF_{A B} & =\\sqrt{F_A^2+F_B^2+2 F_A F_B \\cos \\theta} \\\\\n& =\\sqrt{2 F_A^2+2 F_A^2 \\cos 120^{\\circ}} \\\\\n& =\\sqrt{F_A^2}=\\sqrt{(16 G)^2}=16 G\n\\end{aligned}$$\n\n[from Eq. (i)]\n\n$$\\Rightarrow \\quad F_{A B}=F_A=F_B=16 G$$\n\nFor resultant force on $$2 \\mathbf{k g}$$ body to be zero, $$4 \\mathrm{~kg}$$ body should be placed at a certain distance from $$G$$ such that\n\n$$\\mathbf{F}_{C G}=-\\mathbf{F}_{A E}$$\n\n$$\\begin{aligned}\n& \\Rightarrow \\quad\\left|\\mathbf{F}_{C G}\\right|=\\left|\\mathbf{F}_{A B}\\right| \\\\\n& \\text { or } \\frac{G \\times m_C m_G}{x^2}=G(16) \\\\\n\\end{aligned}$$\n\nwhere, $$x=$$ distance between $$4 \\mathrm{~kg}$$ and $$2 \\mathrm{~kg}$$ body.\n\nHere, $$m_C=4 \\mathrm{~kg}$$\n\n$$\\begin{array}{rlrl}\n\\Rightarrow & \\frac{G \\times 4 \\times 2}{x^2} =G(16) \\\\\n\\Rightarrow & x^2 =\\frac{1}{2} \\\\\n\\Rightarrow & x =\\frac{1}{\\sqrt{2}} \\mathrm{~m}\n\\end{array}$$\n\nThis means, $$4 \\mathrm{~kg}$$ body should be placed at point $$P$$ on line $$C G$$ such that $$P G=\\frac{1}{\\sqrt{2}} \\mathrm{~m}$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -24821,10 +24821,10 @@
       "questionText": "Which of the following curves represent the variation of coefficient of volume expansion of an ideal gas at constant pressure?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9xi6ap/269c1ed3-1d61-4288-b02b-39dcb3108c47/f87b5d10-d87d-11ee-a62c-b773da08f5e2/file-1lt9xi6aq.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9xin6i/c944f36e-f615-49e7-9f25-8cdb537121ce/05864ab0-d87e-11ee-a62c-b773da08f5e2/file-1lt9xin6j.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9xj0dy/d632697d-69e7-4997-97e6-5384e4f3ae6b/0fb9d560-d87e-11ee-a62c-b773da08f5e2/file-1lt9xj0dz.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9xjftc/3fbb5f5e-4b5e-465d-aa56-9b17360fbfd3/1ba4d410-d87e-11ee-a62c-b773da08f5e2/file-1lt9xjftd.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_84c2a93ebfaf2557f95d8cd7.png)",
+        "![fig](/question-assets/kcet-pyq/img_9c08e58687dadeca2f994d65.png)",
+        "![fig](/question-assets/kcet-pyq/img_673f65b418ea34108d089022.png)",
+        "![fig](/question-assets/kcet-pyq/img_95c437f8237d9fc08e1af2dd.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Volume expansion is the expansion of volume of a gas due to increase in its temperature.\n\n$$\\therefore$$ Coefficient of volume expansion is given as\n\n$$\\alpha_V=\\frac{\\Delta V}{V \\times \\Delta T}\\quad \\text{.... (i)}$$\n\nwhere, $$V=$$ real volume of gas,\n\n$$\\Delta V=$$ change in volume\n\nand $$\\Delta T=$$ change in temperature.\n\nFrom ideal gas equation,\n\n$$p V=n R T \\text { or } T=\\frac{p V}{n R}\\quad \\text{.... (ii)}$$\n\nFor constant pressure,\n\n$$\\begin{aligned}\np \\Delta V & =n R \\Delta T \\\\\n\\text{or}\\quad\\frac{\\Delta V}{\\Delta T} & =\\frac{n R}{p} \\quad \\text{.... (iii)}\n\\end{aligned}$$\n\nFrom Eqs. (i) and (iii), we get\n\n$$\\alpha_V=\\frac{n R}{p V}=\\frac{1}{T}\\quad$$\n[$$\\because$$ From Eq. (ii)]\n\nThus, the variation of $$\\alpha_V$$ with temperature is correctly depicted in option (b).",
@@ -24847,10 +24847,10 @@
       "questionText": "A number of Carnot engines are operated at identical cold reservoir temperatures $$(T_L)$$. However, their hot reservoir temperatures are kept different. A graph of the efficiency of the engines versus hot reservoir temperature $$(T_H)$$ is plotted. The correct graphical representation is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9xzn30/eb11dd62-de1b-45a8-9adb-605558af20c9/de344dc0-d87f-11ee-a62c-b773da08f5e2/file-1lt9xzn31.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9y05wc/f85cadbc-ca79-40cb-96da-6373236c8aed/ecbd01c0-d87f-11ee-a62c-b773da08f5e2/file-1lt9y05wd.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9y0own/31611ac6-de4d-4617-895c-af2f6a284e46/fb6c0270-d87f-11ee-a62c-b773da08f5e2/file-1lt9y0owo.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9y17c3/bb8429e2-a072-4ec1-b6c4-11c77c0dde5a/09a86b30-d880-11ee-a62c-b773da08f5e2/file-1lt9y17c4.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_b46b200367e74284450a8fa8.png)",
+        "![fig](/question-assets/kcet-pyq/img_cd841fa4fc16c3b99fafa8ec.png)",
+        "![fig](/question-assets/kcet-pyq/img_4fadec72eb74eac6083e7ef1.png)",
+        "![fig](/question-assets/kcet-pyq/img_31a1d64084aaaf93560acce9.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "Efficiency of a Carnot's engine is given as\n\n$$\\eta=1-\\frac{T_L}{T_H}$$\n\nwhere, $$T_L=$$ temperature of cold reservoir and $$T_H=$$ temperature of hot reservoir.\n\nAt constant $$T_L$$, we can say that, with the increase in the value of $$T_H, \\eta$$ will also increase.\n\nSo, the graph between efficiency and $$T_H$$ is correctly depicted in option (b).",
@@ -25000,7 +25000,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "For a body moving along a straight line, the following $$v$$-$$t$$ graph is obtained.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9u0dqh/99f5a8f5-4f52-4e8e-b1d0-3e8de15791b0/4e469790-d870-11ee-aba2-450d22ee9eaf/file-1lt9u0dqi.png?format=png)\n\nAccording to the graph, the displacement during",
+      "questionText": "For a body moving along a straight line, the following $$v$$-$$t$$ graph is obtained.\n\n![fig](/question-assets/kcet-pyq/img_17111b1b7cf8388fadaf0dce.png)\n\nAccording to the graph, the displacement during",
       "questionType": "single_correct",
       "options": [
         "uniform acceleration is greater than that during uniform motion",
@@ -25026,7 +25026,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "A particle starts from rest. Its acceleration $$a$$ versus time $$t$$ is shown in the figure. The maximum speed of the particle will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9u6zhb/22bb495b-fb9c-4cbb-8aea-5926d637d435/05edaaf0-d871-11ee-aba2-450d22ee9eaf/file-1lt9u6zhc.png?format=png)",
+      "questionText": "A particle starts from rest. Its acceleration $$a$$ versus time $$t$$ is shown in the figure. The maximum speed of the particle will be\n\n![fig](/question-assets/kcet-pyq/img_f24cd46ea5c2f6e84e6d42a4.png)",
       "questionType": "single_correct",
       "options": [
         "80 ms$$^{-1}$$",
@@ -25052,7 +25052,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "In figure $$E$$ and $$v_{\\mathrm{cm}}$$ represent the total energy and speed of centre of mass of an object of mass $$1 \\mathrm{~kg}$$ in pure rolling. The object is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9v5bw7/03f9982e-5e9e-458e-a55a-3fc36bde822d/c1074870-d874-11ee-aba2-450d22ee9eaf/file-1lt9v5bw8.png?format=png)",
+      "questionText": "In figure $$E$$ and $$v_{\\mathrm{cm}}$$ represent the total energy and speed of centre of mass of an object of mass $$1 \\mathrm{~kg}$$ in pure rolling. The object is\n\n![fig](/question-assets/kcet-pyq/img_b2e76cec5719dba73b627dfb.png)",
       "questionType": "single_correct",
       "options": [
         "sphere",
@@ -25156,7 +25156,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "The figure shows standing de-Broglie waves due to the revolution of electron in a certain orbit of hydrogen atom. Then, the expression for the orbit radius is (All notations have their usual meanings)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9qysak/55ffa79e-8237-4668-b62e-843ecadd31bf/6683ffc0-d864-11ee-9e4d-bd1cc7326ad5/file-1lt9qysal.png?format=png)",
+      "questionText": "The figure shows standing de-Broglie waves due to the revolution of electron in a certain orbit of hydrogen atom. Then, the expression for the orbit radius is (All notations have their usual meanings)\n\n![fig](/question-assets/kcet-pyq/img_2d46da26b701e86c5c2480fb.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\frac{h^2 \\varepsilon_0}{\\pi m e^2}$$",
@@ -25211,13 +25211,13 @@
       "questionText": "Which graph in the following diagram correctly represents the potential energy of a pair of nucleons as a function of their separation?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9rmuvu/8861bd5d-ae0f-4fca-8cc6-239126b9f4a7/03efc3a0-d867-11ee-9e4d-bd1cc7326ad5/file-1lt9rmuvv.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9rnuaq/1c27b39d-22c9-471a-89d7-2bb925bdbe9d/1f4af020-d867-11ee-9e4d-bd1cc7326ad5/file-1lt9rnuar.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9roc48/b0eecdac-2939-4859-b01f-7dde157649ac/2d0ecd80-d867-11ee-9e4d-bd1cc7326ad5/file-1lt9roc49.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9roqbr/6816f679-8f60-452f-a936-1a7cf86e1a56/3808b570-d867-11ee-9e4d-bd1cc7326ad5/file-1lt9roqbs.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_bb099c8cb7a42e0b48094279.png)",
+        "![fig](/question-assets/kcet-pyq/img_6c6528709342f11a87882cd3.png)",
+        "![fig](/question-assets/kcet-pyq/img_ce0ec96af2216f770bcd1c6c.png)",
+        "![fig](/question-assets/kcet-pyq/img_c178fc75dbef5e215d994928.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The graph between potential energy of a pair of nucleons (in MeV) and their separation is shown below.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9rsord/96324fa6-0735-4097-8da8-31e5f95558bf/a60f8490-d867-11ee-9e4d-bd1cc7326ad5/file-1lt9rsore.png?format=png)\n\nFor, $$r< r_0$$, force is repulsive and force $$r> r_0$$, the force is attractive between nucleons.",
+      "explanation": "The graph between potential energy of a pair of nucleons (in MeV) and their separation is shown below.\n\n![fig](/question-assets/kcet-pyq/img_9bd379499914da6a26fa0ab9.png)\n\nFor, $$r< r_0$$, force is repulsive and force $$r> r_0$$, the force is attractive between nucleons.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -25315,10 +25315,10 @@
       "questionText": "According to Einstein's photoelectric equation to the graph between kinetic energy of photoelectrons ejected and the frequency of incident radiation is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9pwvhk/da804b63-4a55-4943-ade4-fc3f6ff52f50/483c5e80-d860-11ee-8fdc-539bedd3b9d0/file-1lt9pwvhl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9pxd8g/b9646f63-2f3d-418f-9ce5-fa4f27f12d86/55f1e400-d860-11ee-8fdc-539bedd3b9d0/file-1lt9pxd8h.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9pxtnk/91e0f21d-2c0d-4bed-9863-0b15c497d72d/62a0f600-d860-11ee-8fdc-539bedd3b9d0/file-1lt9pxtnl.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9pyn2t/80f1d954-743b-4d92-afe9-890bd0e730fb/795bbf60-d860-11ee-8fdc-539bedd3b9d0/file-1lt9pyn2u.png?format=png)"
+        "![fig](/question-assets/kcet-pyq/img_fb6413d7714d1795882f72ac.png)",
+        "![fig](/question-assets/kcet-pyq/img_1defceb73b2ef5ac2760e358.png)",
+        "![fig](/question-assets/kcet-pyq/img_185d2bf81f04be8272fd2608.png)",
+        "![fig](/question-assets/kcet-pyq/img_6d4aa8f556c810f9585c673a.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "The maximum kinetic energy of photoelectron ejected is given by\n\n$$\\mathrm{KE}=h v-\\phi_0=h v-h v_0=h\\left(v-v_0\\right)$$\n\nIf the frequency of incident radiation is greater than threshold frequency $$v_0$$, then the ejection of photoelectrons starts. After that as frequency increases, kinetic energy also increases linearly. It is shown in option (d).",
@@ -25338,7 +25338,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "The circuit given represents which of the logic operations?\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9s3r7n/717b983c-a392-4f9b-9a8e-c4bcff500dcb/d9dafd30-d868-11ee-9e4d-bd1cc7326ad5/file-1lt9s3r7o.png?format=png)",
+      "questionText": "The circuit given represents which of the logic operations?\n\n![fig](/question-assets/kcet-pyq/img_94d5820e019909d7b11f788f.png)",
       "questionType": "single_correct",
       "options": [
         "OR",
@@ -25347,7 +25347,7 @@
         "NOR"
       ],
       "correctOptionIndex": 1,
-      "explanation": "This diagram can be shown as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9s7l6q/fcdb2412-4ab1-49bb-9987-7cbe4af4dff9/446ffe20-d869-11ee-9e4d-bd1cc7326ad5/file-1lt9s7l6r.png?format=png)\n\n$$\\begin{aligned}\nY & =\\overline{\\overline{A B}} \\\\\n& =A B\n\\end{aligned}$$\n\n$$\\therefore$$ Output represents logic operations of AND gate.",
+      "explanation": "This diagram can be shown as\n\n![fig](/question-assets/kcet-pyq/img_e039980b7e8f972fcba2e160.png)\n\n$$\\begin{aligned}\nY & =\\overline{\\overline{A B}} \\\\\n& =A B\n\\end{aligned}$$\n\n$$\\therefore$$ Output represents logic operations of AND gate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -25572,7 +25572,7 @@
       "examType": "KCET",
       "year": 2021,
       "shiftOrSet": "KCET 2021",
-      "questionText": "In the Young's double slit experiment a monochromatic source of wavelength $$\\lambda$$ is used. The intensity of light passing through each slit is $$I_0$$. The intensity of light reaching the screen $$S_C$$ at a point $$P$$, a distance $$x$$ from $$O$$ is given by (Take, $$d<< D$$)\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/1lt9pbux5/8d08e0c7-b141-470e-9e14-03c98a319e57/ffce4390-d85d-11ee-8fdc-539bedd3b9d0/file-1lt9pbux6.png?format=png)",
+      "questionText": "In the Young's double slit experiment a monochromatic source of wavelength $$\\lambda$$ is used. The intensity of light passing through each slit is $$I_0$$. The intensity of light reaching the screen $$S_C$$ at a point $$P$$, a distance $$x$$ from $$O$$ is given by (Take, $$d<< D$$)\n\n![fig](/question-assets/kcet-pyq/img_f4519512428542217b17c7f9.png)",
       "questionType": "single_correct",
       "options": [
         "$$I_0 \\cos ^2\\left(\\frac{\\pi D}{\\lambda d} x\\right)$$",
