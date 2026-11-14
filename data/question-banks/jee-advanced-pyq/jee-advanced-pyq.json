@@ -23475,7 +23475,7 @@
       "options": [
         "![fig](/question-assets/jee-advanced-pyq/img_fee6b8899004994688f30973.jpg)",
         "![fig](/question-assets/jee-advanced-pyq/img_a6b84074f761650921191db2.jpg)",
-        "![fig](https://imagex.cdn.examgoal.net/XmVKmhceDNlGK0jJ9/Mu4dIFNWaz60ahMavk7nLzSCIhkvE/AleiprC7KGAcjCRGhZbOqR/uploadfile.jpg)",
+        "![fig](/question-assets/jee-advanced-pyq/img_7af5e2a1d1c4bfcb652b2c41.jpg)",
         "![fig](/question-assets/jee-advanced-pyq/img_6d323f3bee57a056b3e24089.jpg)"
       ],
       "correctOptionIndex": 1,
@@ -43149,7 +43149,7 @@
       "examType": "JEE Advanced",
       "year": 2010,
       "shiftOrSet": "IIT JEE 2010 Paper 2 Offline",
-      "questionText": "A uniformly charged thin spherical shell of radius $$R$$ carries uniform surface charge density of $$\\sigma $$ per unit area. It is made of two hemispherical shells, held together by pressing them with force $$F$$ (see figure). $$F$$ is proportional to\n\n![fig](https://imagex.cdn.examgoal.net/UbfJSwK0MXz5YUmrq/huNndvf5UrfMm5r68V3UpCybjNAju/w9bqB4hHZXQSfEtQj3etG2/image.png)",
+      "questionText": "A uniformly charged thin spherical shell of radius $$R$$ carries uniform surface charge density of $$\\sigma $$ per unit area. It is made of two hemispherical shells, held together by pressing them with force $$F$$ (see figure). $$F$$ is proportional to\n\n![fig](/question-assets/jee-advanced-pyq/img_f4320d93e434ea5ce7e2daeb.png)",
       "questionType": "single_correct",
       "options": [
         "$${1 \\over {{\\varepsilon _0}}}{\\sigma ^2}{R^2}$$",
@@ -46416,10 +46416,10 @@
       "questionText": "Which of the field patterns given below is valid for electric field as well as for magnetic field ?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/tkn7uhk9NeLfzmphk/iFju4CmPpbPPrlKIQn749IedNaA3z/Xcq1yFMbD6h00sdnNVQzoI/image.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b8ce98990d8cad663797a56c.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_e56b8a83e7cbc98236067373.png)",
-        "![fig](https://imagex.cdn.examgoal.net/x9tPgWnTcxOPN7VYM/S5WDshvPYVoDTtRZbGTenkobG24HC/UvoxCCEjgkUCn9n3PA5C8Y/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/ijMl1rfJeZU2LnHGV/71GVMHSVgffFHBY0qvbqVz179Ggw9/yjQhA0vH8TOukK3JJWF4C7/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_0062cecdf1e9f47bdc0d4d34.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_58c1796d839572e5a8e6a668.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "The magnetic fields and the induced electric fields form the closed loops.",
@@ -46659,7 +46659,7 @@
       "examType": "JEE Advanced",
       "year": 2011,
       "shiftOrSet": "IIT JEE 2011 Paper 2 Offline",
-      "questionText": "A wooden block performs $$SHM$$ on a frictionless surface with frequency, $${v_0}.$$ The block carries a charge $$+Q$$ on its surface . If now a uniform electric field $$\\overrightarrow E $$ is switched- on as shown, then the $$SHM$$ of the block will be\n\n![fig](https://imagex.cdn.examgoal.net/ZFyH3fE4pDjAZu1Ia/fyx7AtLnyyulRwQlvd1GYyzE9sBKf/ufM381hIDIhu1GE3ouJsk5/image.png)",
+      "questionText": "A wooden block performs $$SHM$$ on a frictionless surface with frequency, $${v_0}.$$ The block carries a charge $$+Q$$ on its surface . If now a uniform electric field $$\\overrightarrow E $$ is switched- on as shown, then the $$SHM$$ of the block will be\n\n![fig](/question-assets/jee-advanced-pyq/img_fa7ccaf93a6b74d2a426df1a.png)",
       "questionType": "single_correct",
       "options": [
         "of the same frequency and with shifted mean position.",
@@ -53082,7 +53082,7 @@
       "examType": "JEE Advanced",
       "year": 2013,
       "shiftOrSet": "JEE Advanced 2013 Paper 2 Offline",
-      "questionText": "Two non-conducting spheres of radii $${R_1}$$ and $${R_2}$$ and carrying uniform volume charge densities $$ + \\rho $$ and $$ - \\rho ,$$ respectively, are placed such that they partially overlap, as shown in the figure. At all points in the overlapping region\n\n![fig](https://imagex.cdn.examgoal.net/y0TF9sV1uqAsP8oXO/k1PsXNb0kovT1pLCOnoE2TGVJZnz4/ePvQ94OM9jzuTHlPKXAT92/image.png)",
+      "questionText": "Two non-conducting spheres of radii $${R_1}$$ and $${R_2}$$ and carrying uniform volume charge densities $$ + \\rho $$ and $$ - \\rho ,$$ respectively, are placed such that they partially overlap, as shown in the figure. At all points in the overlapping region\n\n![fig](/question-assets/jee-advanced-pyq/img_c7f127d31a834e9cec2246e7.png)",
       "questionType": "multi_correct",
       "options": [
         "The electrostatic field is zero",
@@ -56320,7 +56320,7 @@
       "examType": "JEE Advanced",
       "year": 2014,
       "shiftOrSet": "JEE Advanced 2014 Paper 2 Offline",
-      "questionText": "Charges $$Q,$$ $$2Q$$ and $$4Q$$ are uniformly distributed in three dielectric solid spheres $$1,2$$ and $$3$$ of radii $$R/2,R$$ and $$2R$$ respectively, as shown in figure. If magnitude of the electric fields at point $$P$$ at a distance $$R$$ from the center of sphere $$1,2$$ and $$3$$ are $${E_1}$$, $${E_2}$$ and $${E_3}$$ respectively, then\n\n![fig](https://imagex.cdn.examgoal.net/rrguY7Ut2rLEiSHrY/5fakNM7WCgNPbus8liSCL2RoW80Jm/jFTVIdFrVNhs7PVBgsn1gy/image.png)\n\n![fig](https://imagex.cdn.examgoal.net/cJJQCRwBoAE6ZYghc/MafCEIjkzu7AoaNqOh4nYs5TgQUDV/rM1DIn4xUIwHJ1o1V994t6/image.png)",
+      "questionText": "Charges $$Q,$$ $$2Q$$ and $$4Q$$ are uniformly distributed in three dielectric solid spheres $$1,2$$ and $$3$$ of radii $$R/2,R$$ and $$2R$$ respectively, as shown in figure. If magnitude of the electric fields at point $$P$$ at a distance $$R$$ from the center of sphere $$1,2$$ and $$3$$ are $${E_1}$$, $${E_2}$$ and $${E_3}$$ respectively, then\n\n![fig](/question-assets/jee-advanced-pyq/img_d5f1fafe2d0dc1a0699177b5.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_b5de5f93bdaf7a872e4ac330.png)",
       "questionType": "single_correct",
       "options": [
         "$${E_1} > {E_2} > {E_3}$$",
@@ -56758,7 +56758,7 @@
         "![fig](/question-assets/jee-advanced-pyq/img_8cadb430e3e8cc93c40bd7db.jpg)",
         "![fig](/question-assets/jee-advanced-pyq/img_8f7b4ad55f83d8b16d203096.jpg)",
         "![fig](/question-assets/jee-advanced-pyq/img_014a377100e023062324fdbd.jpg)",
-        "![fig](https://imagex.cdn.examgoal.net/vT5PeDIte9InZnlpi/gzJR1kDIBywH08RGqANmUX6EuIAyY/XHkeRzRiA7i1ocLUrr6GCS/uploadfile.jpg)"
+        "![fig](/question-assets/jee-advanced-pyq/img_efea3d3da1dd77a77d164418.jpg)"
       ],
       "correctOptionIndex": 1,
       "explanation": "As tennis ball is dropped, so its initial velocity, u = 0\n\nSuppose its velocity at any time t = v\n\nAcceleration due to gravity = g\n\n$$\\therefore$$ v = u + gt\n\n$$\\Rightarrow$$ v = gt ..... (i)\n\nWe know, kinetic energy,\n\n$$K = {1 \\over 2}m{v^2} = {1 \\over 2}m({g^2}{t^2})$$ [Using eqn. (i)]\n\n$$ \\Rightarrow K = {1 \\over 2}m{g^2}{t^2}$$\n\n$$ \\Rightarrow K \\propto {t^2}$$ (As m and g are constant)\n\nThis shows that relation between kinetic energy of tennis ball K and time t is parabolic.\n\nDuring the collision, velocity of the ball falls sharply to zero as it is compressed and regains maximum velocity in the same short time interval.\n\nThis relation is best illustrated by the option (b).",
@@ -57992,7 +57992,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 1 Offline",
-      "questionText": "The figures below depict two situations in which two infinitely long static line charges of constant positive line charge density $$\\lambda $$ are kept parallel to each other. In their resulting electric field, point charges $$q$$ and $$-q$$ are kept in equilibrium between them. The point charges are confined to move in the $$x$$ direction only. If they are given a small displacement about their equilibrium positions, then the correct statement(s) is (are)\n\n![fig](https://imagex.cdn.examgoal.net/aYF9KsRXUHe3qMg3p/349Yepphl6d4FcmcmlPsqwRzsTEwZ/4RbgDx30tUEtqX1dII89M0/image.png)",
+      "questionText": "The figures below depict two situations in which two infinitely long static line charges of constant positive line charge density $$\\lambda $$ are kept parallel to each other. In their resulting electric field, point charges $$q$$ and $$-q$$ are kept in equilibrium between them. The point charges are confined to move in the $$x$$ direction only. If they are given a small displacement about their equilibrium positions, then the correct statement(s) is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_d05b9a4f7009f39489f5284a.png)",
       "questionType": "single_correct",
       "options": [
         "Both charges execute simple harmonic motion",
@@ -59651,7 +59651,7 @@
       "examType": "JEE Advanced",
       "year": 2015,
       "shiftOrSet": "JEE Advanced 2015 Paper 2 Offline",
-      "questionText": "Consider a uniform spherical charge distribution of radius $${R_1}$$ centred at the origin $$O.$$ In this distribution, a spherical cavity of radius $${R_2},$$ centred at $$P$$ with distance $$OP=a$$ $$ = {R_1} - {R_2}$$ (see figure) is made. If the electric field inside the cavity at position $$\\overrightarrow r $$ is $$\\overrightarrow E \\overrightarrow {\\left( r \\right)} ,$$ then the correct statement(s) is (are)\n\n![fig](https://imagex.cdn.examgoal.net/bbVNF1aGoswKOPik3/mKIe6Idx0n72Lp8rLjsoFip231oh9/v6CML2pGFZdWV1sOQ1qeNW/image.png)",
+      "questionText": "Consider a uniform spherical charge distribution of radius $${R_1}$$ centred at the origin $$O.$$ In this distribution, a spherical cavity of radius $${R_2},$$ centred at $$P$$ with distance $$OP=a$$ $$ = {R_1} - {R_2}$$ (see figure) is made. If the electric field inside the cavity at position $$\\overrightarrow r $$ is $$\\overrightarrow E \\overrightarrow {\\left( r \\right)} ,$$ then the correct statement(s) is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_9546f7cc2a4691af2681c9a9.png)",
       "questionType": "single_correct",
       "options": [
         "$$\\overrightarrow E $$ is uniform, its magnitude is independent of $${R_2}$$ but its direction depends on $$\\overrightarrow r .$$",
@@ -64206,7 +64206,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "In the circuit shown, $$L = 1\\,\\mu H,C = 1\\,\\mu F\\,$$ and $$R = 1\\,k\\Omega .$$ They are connected in series with an a.c. source\n $$V = {V_0}\\sin \\omega t$$ as shown.\n\nWhich of the following options is/are correct?\n\n![fig](https://imagex.cdn.examgoal.net/vDv06S2D9hXz6vdnS/JS55fYNq1jAqJQRLQrlRvgA0tVDsy/gstWemA0H9qM1wmAqA6vL2/image.png)",
+      "questionText": "In the circuit shown, $$L = 1\\,\\mu H,C = 1\\,\\mu F\\,$$ and $$R = 1\\,k\\Omega .$$ They are connected in series with an a.c. source\n $$V = {V_0}\\sin \\omega t$$ as shown.\n\nWhich of the following options is/are correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_581c9c3cff94fa93bcf3e472.png)",
       "questionType": "multi_correct",
       "options": [
         "The current will be in phase with the voltage if $$\\omega = {10^4}$$ $$rad.{s^{ - 1}}$$",
@@ -64285,7 +64285,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "A circular insulated copper wire loop is twisted to form two loops of area $$A$$ and $$2A$$ as shown in the figure. At the point of crossing the wires remain electrically insulated from each other. The entire loop lies in the plane (of the paper). A uniform magnetic field $$\\overrightarrow B $$ points into the plane of the paper. At $$t=0,$$ the loop starts rotating about the common diameter as axis with a constant angular velocity $$\\omega $$ in the magnetic field.\n\nWhich of the following options is/are correct?\n\n![fig](https://imagex.cdn.examgoal.net/b8QiDHpDYud3y1mgj/rFXyU3ZoBQTdJ5bl9IwWwaSYbkbsb/3yJvAIdJgl0hNTXzy5DwmU/image.png)",
+      "questionText": "A circular insulated copper wire loop is twisted to form two loops of area $$A$$ and $$2A$$ as shown in the figure. At the point of crossing the wires remain electrically insulated from each other. The entire loop lies in the plane (of the paper). A uniform magnetic field $$\\overrightarrow B $$ points into the plane of the paper. At $$t=0,$$ the loop starts rotating about the common diameter as axis with a constant angular velocity $$\\omega $$ in the magnetic field.\n\nWhich of the following options is/are correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_b47a460f5a86e61d1fe35139.png)",
       "questionType": "multi_correct",
       "options": [
         "The emf induced in the loop is proportional to the sum of the areas of the two loops",
@@ -64348,7 +64348,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "A monochromatic light is travelling in a medium of refractive index $$n=1.6.$$ It enters a stack of glass layers from the bottom side at an angle $$\\theta = {30^ \\circ }.$$ The interfaces of the glass layers are parallel to each other. The refractive indices of different glass layers are monotonically decreasing as $${n_m} = n - m\\Delta n,$$ where $${n_m}$$ is the refractive index of the $${m^{th}}$$ slab and $$\\Delta n = 0.1$$ (see the figure). The ray is refracted out parallel to the interface between the $${\\left( {m - 1} \\right)^{th}}$$ and $${m^{th}}$$ slabs from the right side of the stack. What is the value of $$m$$?\n\n![fig](https://imagex.cdn.examgoal.net/vY3ka58uFDonLMwU9/nJS2EQbNQ1AqCCTI96LtC9qpkipl8/GIrsw6ZmsRSxjzLlp7iOdD/image.png)",
+      "questionText": "A monochromatic light is travelling in a medium of refractive index $$n=1.6.$$ It enters a stack of glass layers from the bottom side at an angle $$\\theta = {30^ \\circ }.$$ The interfaces of the glass layers are parallel to each other. The refractive indices of different glass layers are monotonically decreasing as $${n_m} = n - m\\Delta n,$$ where $${n_m}$$ is the refractive index of the $${m^{th}}$$ slab and $$\\Delta n = 0.1$$ (see the figure). The ray is refracted out parallel to the interface between the $${\\left( {m - 1} \\right)^{th}}$$ and $${m^{th}}$$ slabs from the right side of the stack. What is the value of $$m$$?\n\n![fig](/question-assets/jee-advanced-pyq/img_5aca43d3eb98112d6be60cd4.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -64372,7 +64372,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "An ideal gas is undergoing a cyclic thermodynamic process in different ways as shown in the corresponding $$P-V$$ diagram in column 3 of the table. Consider only the path from state $$1$$ to state $$2.$$ $$W$$ denotes the corresponding work done on the system. The equations and plots in the table have standard notations as used in thermodynamic processes. Here $$Y$$ is the ratio of heat capacities at constant pressure and constant volume. The number of moles in the gas is $$n.$$\n\n![fig](https://imagex.cdn.examgoal.net/vriKKpnb4rAYjXLw7/JhQPYSzSUWzKRqGhpMixYO9GCykuq/dWO7bMEfFq2AeGDqdaZ3PF/image.png)\n\n![fig](https://imagex.cdn.examgoal.net/v6O9Sw5XvbpzcKjSo/GvfqvbviLjOT7K549v7FjTO118r6w/K97HwnS0f37JamhD1qKdAP/image.png)\n\nWhich of the following options is the only correct representation of a process in which\n\n$$\\Delta U = \\Delta Q - P\\Delta V$$?",
+      "questionText": "An ideal gas is undergoing a cyclic thermodynamic process in different ways as shown in the corresponding $$P-V$$ diagram in column 3 of the table. Consider only the path from state $$1$$ to state $$2.$$ $$W$$ denotes the corresponding work done on the system. The equations and plots in the table have standard notations as used in thermodynamic processes. Here $$Y$$ is the ratio of heat capacities at constant pressure and constant volume. The number of moles in the gas is $$n.$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b534745148f4c3946a8c5f3f.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_ed037960103ac6691e7d22c7.png)\n\nWhich of the following options is the only correct representation of a process in which\n\n$$\\Delta U = \\Delta Q - P\\Delta V$$?",
       "questionType": "single_correct",
       "options": [
         "$$\\left( {{\\rm I}{\\rm I}} \\right)\\left( {iv} \\right)\\left( R \\right)$$",
@@ -64399,7 +64399,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "An ideal gas is undergoing a cyclic thermodynamic process in different ways as shown in the corresponding $$P-V$$ diagram in column 3 of the table. Consider only the path from state $$1$$ to state $$2.$$ $$W$$ denotes the corresponding work done on the system. The equations and plots in the table have standard notations as used in thermodynamic processes. Here $$Y$$ is the ratio of heat capacities at constant pressure and constant volume. The number of moles in the gas is $$n.$$\n\n![fig](https://imagex.cdn.examgoal.net/vriKKpnb4rAYjXLw7/JhQPYSzSUWzKRqGhpMixYO9GCykuq/dWO7bMEfFq2AeGDqdaZ3PF/image.png)\n\n![fig](https://imagex.cdn.examgoal.net/v6O9Sw5XvbpzcKjSo/GvfqvbviLjOT7K549v7FjTO118r6w/K97HwnS0f37JamhD1qKdAP/image.png)\n\nWhich one of the following options is the correct combination?",
+      "questionText": "An ideal gas is undergoing a cyclic thermodynamic process in different ways as shown in the corresponding $$P-V$$ diagram in column 3 of the table. Consider only the path from state $$1$$ to state $$2.$$ $$W$$ denotes the corresponding work done on the system. The equations and plots in the table have standard notations as used in thermodynamic processes. Here $$Y$$ is the ratio of heat capacities at constant pressure and constant volume. The number of moles in the gas is $$n.$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b534745148f4c3946a8c5f3f.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_ed037960103ac6691e7d22c7.png)\n\nWhich one of the following options is the correct combination?",
       "questionType": "single_correct",
       "options": [
         "$$\\left( {{\\rm I}V} \\right)\\left( {ii} \\right)\\left( S \\right)$$",
@@ -64426,7 +64426,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "An ideal gas is undergoing a cyclic thermodynamic process in different ways as shown in the corresponding $$P-V$$ diagram in column 3 of the table. Consider only the path from state $$1$$ to state $$2.$$ $$W$$ denotes the corresponding work done on the system. The equations and plots in the table have standard notations as used in thermodynamic processes. Here $$Y$$ is the ratio of heat capacities at constant pressure and constant volume. The number of moles in the gas is $$n.$$\n\n![fig](https://imagex.cdn.examgoal.net/vriKKpnb4rAYjXLw7/JhQPYSzSUWzKRqGhpMixYO9GCykuq/dWO7bMEfFq2AeGDqdaZ3PF/image.png)\n\n![fig](https://imagex.cdn.examgoal.net/v6O9Sw5XvbpzcKjSo/GvfqvbviLjOT7K549v7FjTO118r6w/K97HwnS0f37JamhD1qKdAP/image.png)\n\nWhich one of the following options correctly represents a thermodynamic process that is used as a correction in the determination of the speed of sound in an ideal gas?",
+      "questionText": "An ideal gas is undergoing a cyclic thermodynamic process in different ways as shown in the corresponding $$P-V$$ diagram in column 3 of the table. Consider only the path from state $$1$$ to state $$2.$$ $$W$$ denotes the corresponding work done on the system. The equations and plots in the table have standard notations as used in thermodynamic processes. Here $$Y$$ is the ratio of heat capacities at constant pressure and constant volume. The number of moles in the gas is $$n.$$\n\n![fig](/question-assets/jee-advanced-pyq/img_b534745148f4c3946a8c5f3f.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_ed037960103ac6691e7d22c7.png)\n\nWhich one of the following options correctly represents a thermodynamic process that is used as a correction in the determination of the speed of sound in an ideal gas?",
       "questionType": "single_correct",
       "options": [
         "$$\\left( {\\rm I} \\right)\\left( {ii} \\right)\\left( Q \\right)$$",
@@ -64585,7 +64585,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "A block of mass $$M$$ has a circular cut with a frictionless surface as shown. The block resets on the horizontal frictionless surface of a fixed table. Initially the right edge of the block is at $$x=0,$$ in a co-ordinate system fixed to the table. A point mass $$m$$ is released from rest at the topmost point of the path as shown and it slides down.\n\nWhen the mass loses contact with the block, its position is $$x$$ and the velocity is $$v.$$ At that instant, which of the following options is/are correct?\n\n![fig](https://imagex.cdn.examgoal.net/QwAsiFzgfK3doKj8a/cCnDsN90BmT5XjALKciuCuMmzVutk/F2XO2udidsKWOnXjQ9Bdyz/image.png)",
+      "questionText": "A block of mass $$M$$ has a circular cut with a frictionless surface as shown. The block resets on the horizontal frictionless surface of a fixed table. Initially the right edge of the block is at $$x=0,$$ in a co-ordinate system fixed to the table. A point mass $$m$$ is released from rest at the topmost point of the path as shown and it slides down.\n\nWhen the mass loses contact with the block, its position is $$x$$ and the velocity is $$v.$$ At that instant, which of the following options is/are correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_97faddb6fe7a2acf9d75fb56.png)",
       "questionType": "multi_correct",
       "options": [
         "The position of the point mass $$m$$ is :\n\n$$x = - \\sqrt 2 {{mR} \\over {M + m}}$$",
@@ -64640,7 +64640,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "A block $$M$$ hangs vertically at the bottom end of a uniform rope of constant mass per unit length. The top end of the rope is attached to fixed rigid support at $$O.$$ A transverse wave pulse (Pulse 1) of wavelength $${\\lambda _0}$$ is produced at point $$O$$ on the rope. The pulse takes time $${T_{OA}}$$ to reach point $$A.$$ If the wave pulse of wavelength $${\\lambda _0}$$ is produced at point $$A$$ (Pulse 2) without disturbing the position of $$M$$ it takes time $${T_{AO}}$$ to reach point $$O.$$ which of the following options is/are correct?\n\n![fig](https://imagex.cdn.examgoal.net/avTPlAXEirdVmO0YF/kjXfw1uhyWpbEduGQT6ljnV07hUu1/iZNREc5enfVeS6Vjs7KadL/image.png)",
+      "questionText": "A block $$M$$ hangs vertically at the bottom end of a uniform rope of constant mass per unit length. The top end of the rope is attached to fixed rigid support at $$O.$$ A transverse wave pulse (Pulse 1) of wavelength $${\\lambda _0}$$ is produced at point $$O$$ on the rope. The pulse takes time $${T_{OA}}$$ to reach point $$A.$$ If the wave pulse of wavelength $${\\lambda _0}$$ is produced at point $$A$$ (Pulse 2) without disturbing the position of $$M$$ it takes time $${T_{AO}}$$ to reach point $$O.$$ which of the following options is/are correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_46fbd03cc6a44fff2f6e1bb3.png)",
       "questionType": "multi_correct",
       "options": [
         "The time $${T_{AO}} = {T_{OA}}$$",
@@ -64808,7 +64808,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "The correct statements(s) for the following addition reactions is (are)\n\n![fig](https://imagex.cdn.examgoal.net/oZyF8h6xoPolszmZU/FP6uN0b95N3ZMGu2zmgMjwXzGGWge/in3vPkGOCHwaxzFxfdDrcr/image.png)",
+      "questionText": "The correct statements(s) for the following addition reactions is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_f4f4130a92616f88138713b1.png)",
       "questionType": "multi_correct",
       "options": [
         "$$O$$ and $$P$$ are identical molecules",
@@ -65061,7 +65061,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "For a solution formed by mixing liquids $$L$$ and $$M,$$ the vapor pressure of $$L$$ plotted against the mole fraction of $$M$$ in solution is shown in the following figure. Here $${X_L}$$ and $${X_M}$$ represent mole fractions of $$L$$ and $$M,$$ respectively, in the solution. The correct statement(s) applicable to this system is (are)\n\n![fig](https://imagex.cdn.examgoal.net/galXw7zeYfIkr0MVm/xHnp8EIUNmRNxcHeP0tuxE0adfAiu/YjzPxR9z4yKuJHHJg5IUDX/image.png)",
+      "questionText": "For a solution formed by mixing liquids $$L$$ and $$M,$$ the vapor pressure of $$L$$ plotted against the mole fraction of $$M$$ in solution is shown in the following figure. Here $${X_L}$$ and $${X_M}$$ represent mole fractions of $$L$$ and $$M,$$ respectively, in the solution. The correct statement(s) applicable to this system is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_224ba758d54f6a089ecb13d8.png)",
       "questionType": "multi_correct",
       "options": [
         "The point $$Z$$ represents vapor pressure of pure liquid $$M$$ and Raoult's law is obeyed from $${X_L} = 0$$ to $${X_L} = 1$$",
@@ -65092,7 +65092,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "The wave function, $${\\psi _{n,1,{m_1}}}$$ is a mathematical function whose value depends upon spherical polar coordinates $$\\left( {r,\\theta ,\\phi } \\right)$$ of the electron and characterized by the quantum numbers $$n,1$$ and $${m_1}$$. Here $$r$$ is distance from nucleus, $$\\theta $$ is colatitude and $$\\phi $$ is azimuth. In the mathematical functions given in the table, $$Z$$ is atomic number and $${a_0}$$ is Bohr radius.\n\n![fig](https://imagex.cdn.examgoal.net/m5VGfOcQYnsll55MC/KYBVomqg76Io8PHZ0d5WvLVgI73CO/5yCw3tTkiWqKs20P7IPS1J/image.png)\n\nFor the given orbital in Column 1, the only CORRECT combination for any hydrogen-like species is :",
+      "questionText": "The wave function, $${\\psi _{n,1,{m_1}}}$$ is a mathematical function whose value depends upon spherical polar coordinates $$\\left( {r,\\theta ,\\phi } \\right)$$ of the electron and characterized by the quantum numbers $$n,1$$ and $${m_1}$$. Here $$r$$ is distance from nucleus, $$\\theta $$ is colatitude and $$\\phi $$ is azimuth. In the mathematical functions given in the table, $$Z$$ is atomic number and $${a_0}$$ is Bohr radius.\n\n![fig](/question-assets/jee-advanced-pyq/img_9bb4da7fc1aba78a135c2bf1.png)\n\nFor the given orbital in Column 1, the only CORRECT combination for any hydrogen-like species is :",
       "questionType": "single_correct",
       "options": [
         "(I) (ii) (S)",
@@ -65119,7 +65119,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "The wave function, $${\\psi _{n,1,{m_1}}}$$ is a mathematical function whose value depends upon spherical polar coordinates $$\\left( {r,\\theta ,\\phi } \\right)$$ of the electron and characterized by the quantum numbers $$n,1$$ and $${m_1}$$. Here $$r$$ is distance from nucleus, $$\\theta $$ is colatitude and $$\\phi $$ is azimuth. In the mathematical functions given in the table, $$Z$$ is atomic number and $${a_0}$$ is Bohr radius.\n\n![fig](https://imagex.cdn.examgoal.net/m5VGfOcQYnsll55MC/KYBVomqg76Io8PHZ0d5WvLVgI73CO/5yCw3tTkiWqKs20P7IPS1J/image.png)\n\nFor $$H{e^ + }$$ ion, the only INCORRECT combination is",
+      "questionText": "The wave function, $${\\psi _{n,1,{m_1}}}$$ is a mathematical function whose value depends upon spherical polar coordinates $$\\left( {r,\\theta ,\\phi } \\right)$$ of the electron and characterized by the quantum numbers $$n,1$$ and $${m_1}$$. Here $$r$$ is distance from nucleus, $$\\theta $$ is colatitude and $$\\phi $$ is azimuth. In the mathematical functions given in the table, $$Z$$ is atomic number and $${a_0}$$ is Bohr radius.\n\n![fig](/question-assets/jee-advanced-pyq/img_9bb4da7fc1aba78a135c2bf1.png)\n\nFor $$H{e^ + }$$ ion, the only INCORRECT combination is",
       "questionType": "single_correct",
       "options": [
         "(I) (i) (R)",
@@ -65146,7 +65146,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 1 Offline",
-      "questionText": "The wave function, $${\\psi _{n,1,{m_1}}}$$ is a mathematical function whose value depends upon spherical polar coordinates $$\\left( {r,\\theta ,\\phi } \\right)$$ of the electron and characterized by the quantum numbers $$n,1$$ and $${m_1}$$. Here $$r$$ is distance from nucleus, $$\\theta $$ is colatitude and $$\\phi $$ is azimuth. In the mathematical functions given in the table, $$Z$$ is atomic number and $${a_0}$$ is Bohr radius.\n\n![fig](https://imagex.cdn.examgoal.net/m5VGfOcQYnsll55MC/KYBVomqg76Io8PHZ0d5WvLVgI73CO/5yCw3tTkiWqKs20P7IPS1J/image.png)\n\nFor hydrogen atom, the only CORRECT combination is :",
+      "questionText": "The wave function, $${\\psi _{n,1,{m_1}}}$$ is a mathematical function whose value depends upon spherical polar coordinates $$\\left( {r,\\theta ,\\phi } \\right)$$ of the electron and characterized by the quantum numbers $$n,1$$ and $${m_1}$$. Here $$r$$ is distance from nucleus, $$\\theta $$ is colatitude and $$\\phi $$ is azimuth. In the mathematical functions given in the table, $$Z$$ is atomic number and $${a_0}$$ is Bohr radius.\n\n![fig](/question-assets/jee-advanced-pyq/img_9bb4da7fc1aba78a135c2bf1.png)\n\nFor hydrogen atom, the only CORRECT combination is :",
       "questionType": "single_correct",
       "options": [
         "(I) (i) (S)",
@@ -65846,7 +65846,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 2 Offline",
-      "questionText": "A point charge $$+Q$$ is placed just outside an imaginary hemispherical surface of radius $$R$$ as shown in the figure. Which of the following statements is/are correct?\n\n![fig](https://imagex.cdn.examgoal.net/VwNfiNI8CTbicjzuz/vMb9Y032jowuL0q1LXQsJPq5UmdSm/OXzy6PfLWi1T8ncFe6zosf/image.png)",
+      "questionText": "A point charge $$+Q$$ is placed just outside an imaginary hemispherical surface of radius $$R$$ as shown in the figure. Which of the following statements is/are correct?\n\n![fig](/question-assets/jee-advanced-pyq/img_cb9d308c1b527e01f4b06267.png)",
       "questionType": "multi_correct",
       "options": [
         "The electric flux passing through the curved surface of the hemisphere is\n\n$$ - {Q \\over {2{\\varepsilon _0}}}$$ $$\\left( {1 - {1 \\over {\\sqrt 2 }}} \\right)$$",
@@ -66366,13 +66366,13 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 2 Offline",
-      "questionText": "The major product of the following reaction is\n\n![fig](https://imagex.cdn.examgoal.net/njHp0gd9xR6P01zxU/eTsCCjrKEmvVRv5JHEXbvZS9tQlPq/XRjpvzp3DT1h60f3qHICpo/image.png)",
+      "questionText": "The major product of the following reaction is\n\n![fig](/question-assets/jee-advanced-pyq/img_f60f0e9b87a57fba75034c12.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/U0cgcmyzgv8UmZaIm/0QunWWL2idyPyDTwCkRuqWmfPE3HH/mibPTZ1vyWjF4NVAccBoHV/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/tAunsHPL4HPqlCD7T/gtxlvEDbnlGHQ8cq7SKSqVw7luRts/KtOgv0p79XTBk5yWn81u0Z/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/QfRFMU3UTZaWoxvhC/92K2VQ76BaEPBmLIF5sK3wYkx74pZ/fybUnlR77oMScrN6wNCG1a/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/L1gavJsh45m0DPQWr/CI94ZE2VoZy4oQfNA96GOreQSTVD8/i5WTAu7DC45hczjYs7sbJn/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_4a24ae2a6f8c056c75a35e14.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_52a50567c7d1284a5a4f64a3.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_bda9164cc7725c35e7735f4f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d61c51415b2844ff6b7279ea.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "![fig](/question-assets/jee-advanced-pyq/img_bcdbfef44712cd074490d702.png)",
@@ -66393,7 +66393,7 @@
       "examType": "JEE Advanced",
       "year": 2017,
       "shiftOrSet": "JEE Advanced 2017 Paper 2 Offline",
-      "questionText": "The order of basicity among the following compounds is\n\n![fig](https://imagex.cdn.examgoal.net/ocALOtgQoFZcGQ9LC/IahMOKRStq176XGEL29qFEaHu99r6/BDP4cWkg0YBcAgO5gQ4JLq/image.png)",
+      "questionText": "The order of basicity among the following compounds is\n\n![fig](/question-assets/jee-advanced-pyq/img_675cac28b35aa24619e5e3cb.png)",
       "questionType": "single_correct",
       "options": [
         "$${\\rm I}{\\rm I} > {\\rm I} > {\\rm I}V > {\\rm I}{\\rm I}{\\rm I}$$",
@@ -66622,7 +66622,7 @@
       "questionType": "single_correct",
       "options": [
         "![fig](/question-assets/jee-advanced-pyq/img_d5b41c4faf9321a2e73be878.png)",
-        "![fig](https://imagex.cdn.examgoal.net/xQJOOmKCJQIZ1HBBe/34Cs6cSPwvKNmcgbXQF3DJZnO7GRR/ghHMPiT9sj4QjpY6RjL41L/image.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_fe7d8c4ff1964e47f12c9610.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_7a73abf6b637861bd7bbfc6f.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_f1ef9ffe6d69b4379e1cd1e9.png)"
       ],
@@ -67248,7 +67248,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "Three identical capacitors $${C_1},{C_2}$$ and $${C_3}$$ have a capacitance of $$1.0\\,\\mu F$$ each and they are unchanged initially. They are connected in a circuit as shown in the figure and $${C_1}$$ is then filled completely with a dielectric material of relative permittivity $${\\varepsilon _r}.$$ The cell electromotive force $$\\left( {emf} \\right)\\,\\,{V_0} = 8V.$$ First the switch $${S_1}$$ is closed while the switch $${S_2}$$ is kept open. When the capacitor $${C_3}$$ is fully charged, $${S_1}$$ is opened and $${S_2}$$ is closed simultaneously. When all the capacitors reach equilibrium, the charge on $${C_3}$$ is found to be $$5\\,\\mu C.$$ The value of $${\\varepsilon _r} = $$ _________________.\n\n![fig](https://imagex.cdn.examgoal.net/RCMHD6v2sBQ4MmOGj/AjFHl0IFT161RpIcGXickMlCYwEnh/UDU9JEpk9yAbn7wygeAL2u/image.png)",
+      "questionText": "Three identical capacitors $${C_1},{C_2}$$ and $${C_3}$$ have a capacitance of $$1.0\\,\\mu F$$ each and they are unchanged initially. They are connected in a circuit as shown in the figure and $${C_1}$$ is then filled completely with a dielectric material of relative permittivity $${\\varepsilon _r}.$$ The cell electromotive force $$\\left( {emf} \\right)\\,\\,{V_0} = 8V.$$ First the switch $${S_1}$$ is closed while the switch $${S_2}$$ is kept open. When the capacitor $${C_3}$$ is fully charged, $${S_1}$$ is opened and $${S_2}$$ is closed simultaneously. When all the capacitors reach equilibrium, the charge on $${C_3}$$ is found to be $$5\\,\\mu C.$$ The value of $${\\varepsilon _r} = $$ _________________.\n\n![fig](/question-assets/jee-advanced-pyq/img_47587e5e77b226b90965e47d.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -67272,7 +67272,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "In the figure below, the switches $${S_1}$$ and $${S_2}$$ are closed simultaneously at $$t=0$$ and a current starts to flow in the circuit. Both the batteries have the same magnitude of the electromotive force (emf) and the polarities are as indicated in the figure. Ignore mutual inductance between the inductors. The current $$I$$ in the middle wire reaches its maximum magnitude $${I_{\\max }}$$ at time $$t = \\tau $$ . Which of the following statements is (are) true?\n\n![fig](https://imagex.cdn.examgoal.net/XybReelialL6Jtmt3/ArRoZHzgsKzSK0b1ErrIj3zs60Gee/J5vjaPMPJEuEXviCYGaImI/image.png)",
+      "questionText": "In the figure below, the switches $${S_1}$$ and $${S_2}$$ are closed simultaneously at $$t=0$$ and a current starts to flow in the circuit. Both the batteries have the same magnitude of the electromotive force (emf) and the polarities are as indicated in the figure. Ignore mutual inductance between the inductors. The current $$I$$ in the middle wire reaches its maximum magnitude $${I_{\\max }}$$ at time $$t = \\tau $$ . Which of the following statements is (are) true?\n\n![fig](/question-assets/jee-advanced-pyq/img_7d59582dc59a584e1d030d3a.png)",
       "questionType": "multi_correct",
       "options": [
         "$${I_{\\max }} = {V \\over {2R}}$$",
@@ -67381,7 +67381,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "One mole of a monatomic ideal gas undergoes a cyclic process as shown in the figure (where $$V$$ is the volume and $$T$$ is the temperature). Which of the statements below is (are) true?\n\n![fig](https://imagex.cdn.examgoal.net/MdGAZN1wONeGEXGtY/TKxCRxGEVPcDOs7XbIpkMxaBWk3cY/ZFrK8FKSCgjCht3zDK3tEj/image.png)",
+      "questionText": "One mole of a monatomic ideal gas undergoes a cyclic process as shown in the figure (where $$V$$ is the volume and $$T$$ is the temperature). Which of the statements below is (are) true?\n\n![fig](/question-assets/jee-advanced-pyq/img_f9dc9a3e5af558c654d9642f.png)",
       "questionType": "multi_correct",
       "options": [
         "Process $${\\rm I}$$ is an isochoric process",
@@ -67413,7 +67413,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "In the $$xy$$-plane, the region $$y > 0$$ has a uniform magnetic field $${B_1}\\widehat k$$ and the region $$y < 0$$ has another uniform magnetic field $${B_2}\\widehat k.$$ A positively charged particle is projected from the origin along the positive $$y$$-axis with speed $${v_0} = \\pi \\,m{s^{ - 1}}$$ at $$t=0,$$ as shown in the figure. Neglect gravity in this problem. Let $$t=T$$ be the time when the particle crosses the $$x$$-axis from below for the first time. If $${B_2} = 4{B_1},$$ the average speed of the particle, in $$m{s^{ - 1}},$$ along the $$x$$-axis in the time interval $$T$$ is ___________.\n\n![fig](https://imagex.cdn.examgoal.net/ckM4O0Jash6OC6Zwf/TyseXWr1a3PIB3FY6z8x4AUZjIjR9/2HKRxqPqbPqrxyCA8ZX8kF/image.png)",
+      "questionText": "In the $$xy$$-plane, the region $$y > 0$$ has a uniform magnetic field $${B_1}\\widehat k$$ and the region $$y < 0$$ has another uniform magnetic field $${B_2}\\widehat k.$$ A positively charged particle is projected from the origin along the positive $$y$$-axis with speed $${v_0} = \\pi \\,m{s^{ - 1}}$$ at $$t=0,$$ as shown in the figure. Neglect gravity in this problem. Let $$t=T$$ be the time when the particle crosses the $$x$$-axis from below for the first time. If $${B_2} = 4{B_1},$$ the average speed of the particle, in $$m{s^{ - 1}},$$ along the $$x$$-axis in the time interval $$T$$ is ___________.\n\n![fig](/question-assets/jee-advanced-pyq/img_f7d4c9c192d8b0bb2c7a61e4.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -67500,7 +67500,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "Two conducting cylinders of equal length but different radii are connected in series between two heat baths kept at temperatures $${T_1} = 300\\,K$$ and $${T_2} = 100\\,K$$, as shown in the figure. The radius of the bigger cylinder is twice that of the smaller once and the thermal conductivities of the materials of the smaller and the larger cylinders are $${K_1}$$ and $${K_2}$$ respectively. If the temperature at the junction of the two cylinders in the steady state is $$200$$ $$K,$$ then $${K_1}/{K_2} = $$ ______________.\n\n![fig](https://imagex.cdn.examgoal.net/pw6iE5efYqYipl2MN/VUNxzQXejcuei44nnuuejwpNHtrD5/8g9fsIwARGYh8uJk22Hu8w/image.png)",
+      "questionText": "Two conducting cylinders of equal length but different radii are connected in series between two heat baths kept at temperatures $${T_1} = 300\\,K$$ and $${T_2} = 100\\,K$$, as shown in the figure. The radius of the bigger cylinder is twice that of the smaller once and the thermal conductivities of the materials of the smaller and the larger cylinders are $${K_1}$$ and $${K_2}$$ respectively. If the temperature at the junction of the two cylinders in the steady state is $$200$$ $$K,$$ then $${K_1}/{K_2} = $$ ______________.\n\n![fig](/question-assets/jee-advanced-pyq/img_bfe2a260d542eba34b153c99.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -67712,7 +67712,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "A spring-block system is resting on a frictionless floor as shown in the figure. The spring constant is $$2.0\\,N{m^{ - 1}}$$ and the mass of the block is $$2.0$$ $$kg.$$ Ignore the mass of the spring. Initially the spring is an unstretched condition. Another block of mass $$1.0$$ $$kg$$ moving with a speed of $$2.0$$ $$m{s^{ - 1}}$$ collides elastically with the first block. The collision is such that the $$2.0$$ $$kg$$ block does not hit the wall. The distance, in metres, between the two blocks when the spring returns to its unstretched position for the first time after the collision is __________.\n\n![fig](https://imagex.cdn.examgoal.net/YYZCBSsKqzjdRDmVk/D2syh5J9SRh4bep1sO4pYm4qjPLa8/4ffJlWfmXTRr55aPhyQlKn/image.png)",
+      "questionText": "A spring-block system is resting on a frictionless floor as shown in the figure. The spring constant is $$2.0\\,N{m^{ - 1}}$$ and the mass of the block is $$2.0$$ $$kg.$$ Ignore the mass of the spring. Initially the spring is an unstretched condition. Another block of mass $$1.0$$ $$kg$$ moving with a speed of $$2.0$$ $$m{s^{ - 1}}$$ collides elastically with the first block. The collision is such that the $$2.0$$ $$kg$$ block does not hit the wall. The distance, in metres, between the two blocks when the spring returns to its unstretched position for the first time after the collision is __________.\n\n![fig](/question-assets/jee-advanced-pyq/img_b05746940d60a61cc5bff380.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -67739,10 +67739,10 @@
       "questionText": "In the following reaction sequence, the correct structure(s) of $$X$$ is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_5cd9ec2a6ef586fcdea07a31.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/iA2l07XtQijRN4dIn/wkJhOITU8Vvlb0Uey1GQEN9NEhkAU/CBsTQaDvwTJ7H0LGA2NmPS/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/Xd9WPrCUPJviW048S/GN8mUwRPUTCS2B9tzLYyHDwCSxN3y/4zzpSCDPa1ton9Secge9Im/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/zoBe6a3mYXPiKv5NF/ZbpiyJ0ucz3urASpR0JxFvEVDqTds/BnUrqMba8whCZbQ0UprlNV/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/t2AOSBVG1C9vMn0ht/nVFB65X5En4tWOn0H5NtktUAQkKHa/TysS5bCmIzhtG9guWYJ2jw/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_93fd70608c8be86a6a8643c8.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_708aec0a50d8596e3e4c3078.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_4beb047f68267a526e7db61b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_cd636dc70c57cd14164569ca.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "![fig](/question-assets/jee-advanced-pyq/img_45809b0a9e4df446a63274d7.png)",
@@ -67766,10 +67766,10 @@
       "questionText": "An organic acid P $$\\left( {{C_{11}}{H_{12}}{O_2}} \\right)$$ can easily be oxidized to a dibasic acid which reacts with ethylene glycol to produce a polymer dacron. Upon ozonolysis, P gives an aliphatic ketone as one of the products. P undergoes the following reaction sequences to furnish R via Q. The compound P also undergoes another set of reactions to produce S.\n\n![fig](/question-assets/jee-advanced-pyq/img_de4dde94462f347a7a692311.png)\n\nThe compound S is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/i9R31iXpF9RWDI9iv/JU3kIZlcfVTA26W3XQxn5ouOt5XSc/WJgJp6HwsLxWwckrfueSu1/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/q3bnhq234bGVqFXBP/dwSL2rFJkCg8iIr6ctf8IEVMQ2xeK/9qmzjP5bIblidflrRKA9g2/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/MBqPTfA8uXrgNHSK4/hySaLmzUADJKimIoOn2CGFYJ9kZG7/vf56IzJjIaDt7Hms2SetPm/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/PepyysSngA8FxcinL/UNzMl3dljMHka2yCHBk3grWp4p1Mt/M1m8xrzPrH1ypZZyqEVf9S/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_43afdbcb43ff447f83d75cce.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d3465d34574f21af67dbe2a2.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_617f56715f67f207b9bccae6.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a7b9c3f4f780a58e5c4a71ea.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "![fig](/question-assets/jee-advanced-pyq/img_308e6075e79aecd42e951441.png)",
@@ -67793,10 +67793,10 @@
       "questionText": "Treatment of benzene with $$CO/HCl$$ in the presence of anhydrous $$AlC{l_3}/CuCl$$ followed by reaction with $$A{c_2}O/NaOAc$$ gives compound $$X$$ as the major product. Compound $$X$$ upon reaction with $$B{r_2}/N{a_2}C{O_3},$$ followed by heating at $$473$$ $$K$$ with moist $$KOH$$ furnishes $$Y$$ as the, major product. Reaction of $$X$$ with $${H_2}/Pd$$-$$C,$$ followed by $${H_3}P{O_4}$$ treatment gives $$Z$$ as the major product.\n\nThe compound $$Y$$ is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/SoBGpAxvmwlV7zSqH/Zw0TW5wGojJJBC6ZWTUA1wwIAgMR4/hmdbXa20MQAjufkCGEfUjt/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/w66Vv2oqHQ9BGHpnd/YEpmcvxnujNeXsqWhhTX9jklO9fMC/pgRaepyLSiJvaUHz6u6DN5/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/HdcXAgaW7xnHB5Kfd/BYu07tY0P9ymQpsx3D6fpdwHg25U9/YrGTl6Wbn2HbAncJ20Yr7N/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/OFflAp9PhrhP5ToC8/vvr6pSSVgLTcV4QJ2qaBdY5R2BgJc/gyOj1STQxjFI8dLuAsPbLh/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_66b536796e5fe8ceaa35b4a3.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_e0a628a9d48c1839bc5a41f8.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a05073f1ca65243f71a6f59d.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_a6b55292b15b15d339561d56.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "![fig](/question-assets/jee-advanced-pyq/img_17973aaab0842b3a9f3e46e7.png)",
@@ -67821,9 +67821,9 @@
       "questionType": "single_correct",
       "options": [
         "![fig](/question-assets/jee-advanced-pyq/img_09035445dc3445bf4ff79fcc.png)",
-        "![fig](https://imagex.cdn.examgoal.net/FAm6VdxqbE82vBNwG/qA98n3QAgPFDjA7yoZoIqimdcEYfd/bSxaMwSErxhVPpaKxnp443/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/OdN91FJi50p7gURN4/BVzig0deQSYAlUuUbZxeZeh16fg37/sjUXtLUq7XmiYLJhdtJnkL/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/JyI2vhfLjESCqcH4K/PWflzDwIeVQXYzaR27Xga7DBYMhUJ/gpgGj7VOnZieuG95ulki4I/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_5f22719a66a025ddef7f2dcf.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_816dca780ed96b409561ef11.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_3d2b2d6c46c453cb69983bad.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "![fig](/question-assets/jee-advanced-pyq/img_ed71edc4dec4654f99169a18.png)",
@@ -67847,9 +67847,9 @@
       "questionText": "An organic acid P $$\\left( {{C_{11}}{H_{12}}{O_2}} \\right)$$ can easily be oxidized to a dibasic acid which reacts with ethylene glycol to produce a polymer dacron. Upon ozonolysis, P gives an aliphatic ketone as one of the products. P undergoes the following reaction sequences to furnish R via Q. The compound P also undergoes another set of reactions to produce S.\n\n![fig](/question-assets/jee-advanced-pyq/img_de4dde94462f347a7a692311.png)\n\nThe compound R is",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/QWD4MdyNEg8EMq7mf/KP42NVXDAas8SkHnsgzi0aEJEPW3S/wL1ZHa282K2PeJWTRo05bx/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/IdR8OHEYSaXHd9Qna/fHxlYKvoK7EHLIK0thZvSHWgfvrtp/pu5VXiwHus7S1w0dUSfTxK/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/msrv5V6Wuu0njynvi/mlLfaYUFBMwhGBVq5yc6nxBBvxarr/dvPLlKEqRk3Jndtwn7RfEI/image.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_df7b6da9755ebb1664855e63.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_24b0991f09dbef1677d44d6c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_c81d678bf4aaf5aed69dc40c.png)",
         "![fig](/question-assets/jee-advanced-pyq/img_ae348c0ff94c8591dbc603d8.png)"
       ],
       "correctOptionIndex": 0,
@@ -67903,7 +67903,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "A closed tank has two compartments $$A$$ and $$B,$$ both filled with oxygen (assumed to be ideal gas). The partition separating the two compartments is fixed and is a perfect heat insulator (Figure $$1.$$). If the old partition is replaced by a new partition which can slide and conduct heat but does NOT allow the gas to leak across (Figure $$2$$), the volume (in $${m^3}$$) of the compartment A after the system attains equilibrium is ______________.\n\n![fig](https://imagex.cdn.examgoal.net/V0rXLDRbV7MlKxJnL/Hn98dIzq0wYOIJ5igrlkjX9HKmr06/zDXgCFVmuPzajUFFxvZNtK/image.png)",
+      "questionText": "A closed tank has two compartments $$A$$ and $$B,$$ both filled with oxygen (assumed to be ideal gas). The partition separating the two compartments is fixed and is a perfect heat insulator (Figure $$1.$$). If the old partition is replaced by a new partition which can slide and conduct heat but does NOT allow the gas to leak across (Figure $$2$$), the volume (in $${m^3}$$) of the compartment A after the system attains equilibrium is ______________.\n\n![fig](/question-assets/jee-advanced-pyq/img_72d7dae334be4d327deebb31.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -68165,7 +68165,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "The plot given below shows $$P-T$$ curves (where $$P$$ is the pressure and $$T$$ is the temperature) for two solvents $$X$$ and $$Y$$ and isomolal solutions of $$NaCl$$ in these solvents. $$NaCl$$ completely dissociates in both the solvents.\n\n![fig](https://imagex.cdn.examgoal.net/a4zxwiNxsEMxqMSTk/fORlQGNRHs5kAW7yfhoQ2YgUuAv83/7qEGfqlVPhGA00jaCDVVLK/image.png)\n\nOn addition of equal number of moles of a non-volatile solute $$S$$ in equal amount (in $$kg$$) of these solvents, the elevation of boiling point of solvent $$X$$ is three times that of solvent $$Y$$. Solute $$S$$ is known to undergo dimerization in these solvents. If the degree of dimerization is $$0.7$$ in solvent $$Y$$, the degree of dimerization in solvent $$X$$ is ___________.",
+      "questionText": "The plot given below shows $$P-T$$ curves (where $$P$$ is the pressure and $$T$$ is the temperature) for two solvents $$X$$ and $$Y$$ and isomolal solutions of $$NaCl$$ in these solvents. $$NaCl$$ completely dissociates in both the solvents.\n\n![fig](/question-assets/jee-advanced-pyq/img_c0e6d22ba7510cc5758e0e9a.png)\n\nOn addition of equal number of moles of a non-volatile solute $$S$$ in equal amount (in $$kg$$) of these solvents, the elevation of boiling point of solvent $$X$$ is three times that of solvent $$Y$$. Solute $$S$$ is known to undergo dimerization in these solvents. If the degree of dimerization is $$0.7$$ in solvent $$Y$$, the degree of dimerization in solvent $$X$$ is ___________.",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -68189,7 +68189,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 1 Offline",
-      "questionText": "A reversible cyclic process for an ideal gas is shown below. Here, $$P, V,$$ and $$T$$ are pressure, volume and temperature, respectively. The thermodynamic parameters $$q,w, H$$ and $$U$$ are heat, work, enthalpy and internal energy, respectively.\n\n![fig](https://imagex.cdn.examgoal.net/RqmEQDFxmyOglJ8i1/opaTDqyajsvtZlqSbMjSJbjJL7s39/650POJVE2uAEY4UeKOxGlH/image.png)\n\nThe correct option(s) is (are)",
+      "questionText": "A reversible cyclic process for an ideal gas is shown below. Here, $$P, V,$$ and $$T$$ are pressure, volume and temperature, respectively. The thermodynamic parameters $$q,w, H$$ and $$U$$ are heat, work, enthalpy and internal energy, respectively.\n\n![fig](/question-assets/jee-advanced-pyq/img_0e3f2943cd550b8ba47fbe33.png)\n\nThe correct option(s) is (are)",
       "questionType": "multi_correct",
       "options": [
         "$${q_{Ac}} = \\Delta {U_{BC}}\\,\\,$$ and $${w_{AB}} = {P_2}\\left( {{V_2} - {V_1}} \\right)$$",
@@ -68815,7 +68815,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 2 Offline",
-      "questionText": "An infinitely long thin non-conducting wire is parallel to the $$z$$-axis and carries a uniform line charge density $$\\lambda .$$ It pierces a thin non-conducting spherical shell of radius $$R$$ in such a way that the arc $$PQ$$ subtends an angle $${120^ \\circ }$$ at the center $$O$$ of the spherical shell, as shown in the figure. The permittivity of free space is $${ \\in _0}.$$ Which of the following statement is (are) true?\n\n![fig](https://imagex.cdn.examgoal.net/jXZLOn8ALRXJgzNBB/a9NUE4LA6IIPbrHCw7BqyR4y63BrE/w2MMKo3wyQ8j9W17l0ZT69/image.png)",
+      "questionText": "An infinitely long thin non-conducting wire is parallel to the $$z$$-axis and carries a uniform line charge density $$\\lambda .$$ It pierces a thin non-conducting spherical shell of radius $$R$$ in such a way that the arc $$PQ$$ subtends an angle $${120^ \\circ }$$ at the center $$O$$ of the spherical shell, as shown in the figure. The permittivity of free space is $${ \\in _0}.$$ Which of the following statement is (are) true?\n\n![fig](/question-assets/jee-advanced-pyq/img_d6982a6e783cfe8adfa15153.png)",
       "questionType": "multi_correct",
       "options": [
         "The electric flux through the shell is $$\\sqrt 3 R\\lambda /{ \\in _0}$$",
@@ -68870,13 +68870,13 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 2 Offline",
-      "questionText": "A wire is bent in the shape of a right angled triangle and is placed in front of a concave mirror of focal length $$f,$$ as shown in the figure. Which of the figures shown in the four options qualitatively represent(s) the shape of the image of the bent wire? (These figures are not to scale.)\n\n![fig](https://imagex.cdn.examgoal.net/t5ZN5KOAnzwxY4bnI/aGQZ60Sy99n8EyyV0pflAoQ3YgOen/HmS0eekJQRvsWqWSWOIqUi/image.png)",
+      "questionText": "A wire is bent in the shape of a right angled triangle and is placed in front of a concave mirror of focal length $$f,$$ as shown in the figure. Which of the figures shown in the four options qualitatively represent(s) the shape of the image of the bent wire? (These figures are not to scale.)\n\n![fig](/question-assets/jee-advanced-pyq/img_ad9e1934cef6247d8cac189a.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/kQA7k3iykYgQzZiIo/1cKqy5ZlMrpP2V3XUj89TXyEWYYtr/z9Yv7xSsll8q89fAYPnL7u/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/c52rWEtJz25f0dWSo/8feBCHTbbHilDs2c1dUVXVf8M21SV/GQd4HqtkonIPh5ECP1Pc6r/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/dSlJvKupMKIIdf8wL/wDCv1aoZJ1gCyJeavwuTFbHZjOlcO/W6XYuVWgi0I1MyhvcBpHhf/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/oof0wwokJL0z5VaD7/MLsauGnRSfZwlSg6P1EnsrF8HbKIw/tvK8iNMIdVWaqHKb0Z93TL/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_65e719e2eceeb042d676b43f.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d1edf76ad4a6523e150d1f88.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_233b0ff974eb22dc2f1bf55b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_db858b9574f9ea073a51ae22.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "Consider the point F, the focus of the concave mirror. All rays emanating from F will be reflected back parallel to the principal axis PF. Thus, virtual image F' of the point F is formed at $$\\infty$$.\n\n![fig](/question-assets/jee-advanced-pyq/img_2ceb4a1278f4b4e90693a978.png)\n Consider the point L at an object distance u = $$-$$ | f | / 2. For convenience, we use symbol $$\\widehat f$$ for | f | i.e., $$\\widehat f$$ = | f |. Use mirror formula, 1/v + 1/u = 1/f, with f = $$-$$ $$\\widehat f$$ to get the image distance v = $$\\widehat f$$. Thus, the virtual image L' of the point L is formed on the left side of the mirror at a distance $$\\widehat f$$.\n\nThe image of a point on LF will lie on the line L'F'. Now, consider the point M. Its object distance is u = $$-$$ $$\\widehat f$$/2. Thus, the virtual image M' of the point M is also formed at a distance $$\\widehat f$$ from the mirror. The distance of M' above the principal axis is given by h$_{\\text{M'}}$ = $$-$$ (v/u) (LM) = $$-$$ ($$-$$2) ($$\\widehat f$$/2) = $$\\widehat f$$ (magnification by a spherical mirror).\n\nNow consider a point N on the line segment FM. Let N$_{1}$ be the projection of N on the principal axis PF such that FN$_{1}$ = x. The object distance is u = $$-$$ ($$\\widehat f$$ $$-$$ x). The mirror formula gives the image distance v = $$\\widehat f$$ ($$\\widehat f$$ $$-$$ x) / x. The distance of the image N' above the principal axis is given by h$_{\\text{N'}}$ = $$-$$ (v/u) (N$_{1}$N) = ($$\\widehat f$$/x) (x) = $$\\widehat f$$ (it is independent of x). Since, N is an arbitrary point on FM, the image of all points on FM will be formed at a distance $$\\widehat f$$ above the optic axis.",
@@ -68948,7 +68948,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 2 Offline",
-      "questionText": "One mole of a monatomic ideal gas undergoes four thermodynamic processes as shown schematically in the $$PV$$-diagram below. Among these four processes, one is isobaric, one is isochoric, one is isothermal and one is adiabatic. Match the processes mentioned in List-I with the corresponding statements in List-II.\n\n![fig](https://imagex.cdn.examgoal.net/agxEKBwKUYWG9lMV4/gNcA8RFoJUQu37FlNeHSLMCgNIEZH/R0HriGSprj4Eb3WDw7NOOp/image.png)\n\nLIST - I | LIST - II\nP. | In process I | 1. | Work done by the gas is zero\nQ. | In process II | 2. | Temperature of the gas remains unchanged\nR. | In process III | 3. | No heat is exchanged between the gas and its surroundings\nS. | In process IV | 4. | Work done by the gas is 6P0V0",
+      "questionText": "One mole of a monatomic ideal gas undergoes four thermodynamic processes as shown schematically in the $$PV$$-diagram below. Among these four processes, one is isobaric, one is isochoric, one is isothermal and one is adiabatic. Match the processes mentioned in List-I with the corresponding statements in List-II.\n\n![fig](/question-assets/jee-advanced-pyq/img_ffb0ef5c6342307434ff2522.png)\n\nLIST - I | LIST - II\nP. | In process I | 1. | Work done by the gas is zero\nQ. | In process II | 2. | Temperature of the gas remains unchanged\nR. | In process III | 3. | No heat is exchanged between the gas and its surroundings\nS. | In process IV | 4. | Work done by the gas is 6P0V0",
       "questionType": "single_correct",
       "options": [
         "$$P \\to 4;Q \\to 3;R \\to 1;S \\to 2$$",
@@ -69194,7 +69194,7 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 2 Offline",
-      "questionText": "LIST-I contains reactions and LIST-II contains major products.\n\n![fig](https://imagex.cdn.examgoal.net/vHUY7ehiXvrOEFyvH/eDVh3MkR4kLcGRT2oiDnxJRLlE0fD/omMpQ3ea3UW7z6InAXo3WD/image.png)\n\nMatch the reaction in LIST-I with one or more products in LIST-II and choose the correct option.",
+      "questionText": "LIST-I contains reactions and LIST-II contains major products.\n\n![fig](/question-assets/jee-advanced-pyq/img_9a27f84fcf50c90b5d6a0c2d.png)\n\nMatch the reaction in LIST-I with one or more products in LIST-II and choose the correct option.",
       "questionType": "single_correct",
       "options": [
         "$$P - 1,5;Q - 2;R - 3;S - 4$$",
@@ -69296,13 +69296,13 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 2 Offline",
-      "questionText": "The Fischer presentation of $$D$$-glucose is given below.\n\n![fig](https://imagex.cdn.examgoal.net/HEYhV18nlA6rMb8qD/yVYwGIlC82URhja8uURNHIZNTP8Zt/4YSfzpGHLqh7q5xCBesM80/image.png)\n\nThe correct structure(s) of $$\\beta $$-$$L$$-glucopyranose is (are) :",
+      "questionText": "The Fischer presentation of $$D$$-glucose is given below.\n\n![fig](/question-assets/jee-advanced-pyq/img_8ea3c6755e9c5a8d8bf1d467.png)\n\nThe correct structure(s) of $$\\beta $$-$$L$$-glucopyranose is (are) :",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/Kw1DEp0UCnkCetHfD/XmteIdrKeki3oukCgxnr9kziN2TLu/cNBVMjBWxW3H5k1uOLxcPb/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/msh8Ad4gRh4nPAu2F/FcKg1ZLmDfUp6RNAXyt0Ui6Y0fCMQ/aj3fixRtuun45T5AY0Wt5u/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/WTrWLENFGG64OqxZX/nULWlIth43Wbsue8WhiGNx6TxjE2p/wZygr8TfNCSUAtAo0rhjKl/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/Q7W5xWOsGJmGgLsM4/HTTzGEsZiDR4H9TilFrax81SL2qSG/3Pa8k2HqZ9mp9IN3UZJSCS/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_1518e949abd560f9af47c62a.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_053189634a2886bfd9874e09.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d9d622a69e07130b1833d3e6.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_ad236d9ddcd52c77227778a4.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "When we move from $\\beta$-(D)-glucopyranose (obtained from D-glucose) groups it axial position becomes equatorial and at equatorial becomes axial.\n\n![fig](/question-assets/jee-advanced-pyq/img_44cf93b1fac847c3b79b7636.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_a4077fc847967807a9e49284.png)",
@@ -69350,10 +69350,10 @@
       "questionText": "For a first order reaction $$A\\left( g \\right) \\to 2B\\left( g \\right) + C\\left( g \\right)$$ at constant volume and $$300K,$$ the total pressure at the beginning $$(t=0)$$ and at time $$t$$ are $${P_0}$$ and $${P_1},$$ respectively. Initially, only $$A$$ is present with concentration $${\\left[ A \\right]_0},$$ and $${t_{1/3}}$$ is the time required for the partial pressure of $$A$$ to reach $$1/{3^{rd}}$$ of its initial value. The correct option(s) is (are) (Assume that all these gases behave as ideal gases)",
       "questionType": "multi_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/OD4PVmMyGXkzRZhkx/bhgd2ajxDkYqdq5tTcHwGY0yb03M0/f28lyIleg6ncerVHYk13AV/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/iPzUOSdrG8K2S0ui6/2FDFYZKhdBpHQalrRIOXgJ2zd4wst/3p1c8zWZePvrk7e8pLTJSg/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/M53O0nmH2hxpl2rBO/MwC6PYOGrAcUN83Qnp41uaqF8u1K0/5j7Yoxk0jwhxEC3AhxXeJw/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jKCWLLzsUHGGQaPQ6/flTNkUwDsk476hSIHpaMUAuvb0cqa/vZpxduD9AjUX9TPPGi1i56/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_17058fb172c854d4af3373b8.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_022e8043ac9eef016829d405.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_69aad6c3188434ccdbae55f3.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_81dfb36b4fcad6080dae96b1.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Total pressure of gaseous mixture at beginning $(T=0)=\\mathrm{P}_0$\n\nTotal pressure of gaseous mixture after time $t$ $(\\mathrm{T}=t)=\\mathrm{P}_t$\n\nInitial concentration of $A=[A]_0$\n\nTemperature of the reaction mixture (T) $=300 \\mathrm{~K}$\n\nFor the first order reaction,\n\n![fig](/question-assets/jee-advanced-pyq/img_cd6b849602461ab0fba36bf6.png)\n\nTotal pressure after time $(\\mathrm{T}=t)=\\mathrm{P}_0-\\mathrm{P}+2 \\mathrm{P} +\\mathrm{P}$\n\n$$\n\\begin{aligned}\n\\mathrm{P}_t=\\mathrm{P}_0+2 \\mathrm{P} \\\\\\\\\n\\mathrm{P} =\\frac{\\mathrm{P}_t-\\mathrm{P}_0}{2}\n\\end{aligned}\n$$\n\nAccording to integrated rate law for the first order reaction:\n\n$$\n\\begin{aligned}\n&t =\\frac{2.303}{k} \\log \\frac{\\mathrm{P}_0}{\\mathrm{P}_t} ~~~~...(i)\\\\\\\\\n&t =\\frac{2.303}{k} \\log \\frac{\\mathrm{P}_0}{\\mathrm{P}_0-\\mathrm{P}} \\\\\\\\\n&t =\\frac{2.303}{k} \\log \\frac{\\mathrm{P}_0}{\\mathrm{P}_0-\\frac{\\left(\\mathrm{P}_t-\\mathrm{P}_0\\right)}{2}} \\\\\\\\\n&t =\\frac{2.303}{k} \\log \\frac{2 \\mathrm{P}_0}{2 \\mathrm{P}_0-\\mathrm{P}_t+\\mathrm{P}_0} \\\\\\\\\n&t =\\frac{2.303}{k} \\log \\frac{2 \\mathrm{P}_0}{3 \\mathrm{P}_0-\\mathrm{P}_t} \\\\\\\\\n&t =\\frac{1}{k} \\ln \\frac{2 \\mathrm{P}_0}{3 \\mathrm{P}_0-\\mathrm{P}_t} \\\\\\\\\n&\\ln \\left(3 \\mathrm{P}_0-\\mathrm{P}_t\\right) =\\ln \\left(2 \\mathrm{P}_0-\\mathrm{P}_t\\right)-k t ~~~~...(ii)\n\\end{aligned}\n$$\n\nComparing equation (ii) with equation of straight option line\n\n$$\n\\begin{aligned}\n& \\ln \\left(3 \\mathrm{P}_0-\\mathrm{P}_t\\right) =\\ln 2 \\mathrm{P}_0-k t \\\\\\\\\n&y =c+m x\n\\end{aligned}\n$$\n\nPlot of $\\ln \\left(3 \\mathrm{P}_0-\\mathrm{P}_t\\right)$ verses time $(t)$ is represented as:\n\n![fig](/question-assets/jee-advanced-pyq/img_b64735fee5c11d3a502f6708.png)\n\nOption (A) is correct.\n\n(ii) For the first order reaction,\n\n![fig](/question-assets/jee-advanced-pyq/img_6db4e898b4579f459b7a786d.png)\n\n$$\n\\mathrm{P}_t=\\frac{\\mathrm{P}_0}{3}+\\frac{4 \\mathrm{P}_0}{3}+\\frac{2 \\mathrm{P}_0}{3}=\\frac{7 \\mathrm{P}_0}{3}\n$$\n\nSubstituting the value of $P_t$ in $e q$ (i)\n\n$$\n\\begin{aligned}\nt_{1 / 3} & =\\frac{2.303}{k} \\log \\frac{\\mathrm{P}_0}{\\frac{7 \\mathrm{P}_0}{3}} \\\\\\\\\nt_{1 / 3} & =\\frac{2.303}{k} \\log \\frac{3}{7}\n\\end{aligned}\n$$\n\n$\\mathrm{P}_{t_3}$ is independent of concentration of (A).\n\nOption (B) is not correct.\n\n(iii) At any time $t$, rate constant $(k)$ is independent of concentration of [A].\n\nFor example:\n\nAt $t_{y_3}$ :\n\n$$\nk=\\frac{2.303}{t_{1 / 3}} \\times \\log \\frac{3}{7}\n$$\n\nHence, Option (D) is correct.\n\n![fig](/question-assets/jee-advanced-pyq/img_cf99e08bce46fc2990c618cd.png)",
@@ -69378,13 +69378,13 @@
       "examType": "JEE Advanced",
       "year": 2018,
       "shiftOrSet": "JEE Advanced 2018 Paper 2 Offline",
-      "questionText": "Aniline reacts with mixed acid (conc. $$HN{O_3}$$ and conc. $${H_2}S{O_4}$$) at $$288$$ $$K$$ to give P $$\\left( {51\\% } \\right),$$ Q $$\\left( {47\\% } \\right)$$ and R $$\\left( {2\\% } \\right).$$ The major product(s) of the following reaction sequence is (are)\n\n![fig](https://imagex.cdn.examgoal.net/ktxi87VK5HdbsQ0Cm/RDEHkM91fVlj3UWnDVawiDNQVaN8i/jHx7uVkqYkbB6qzz2ARAEk/image.png)",
+      "questionText": "Aniline reacts with mixed acid (conc. $$HN{O_3}$$ and conc. $${H_2}S{O_4}$$) at $$288$$ $$K$$ to give P $$\\left( {51\\% } \\right),$$ Q $$\\left( {47\\% } \\right)$$ and R $$\\left( {2\\% } \\right).$$ The major product(s) of the following reaction sequence is (are)\n\n![fig](/question-assets/jee-advanced-pyq/img_2d14e217c30e538bcf67f243.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/hVf0cr3gKrdQ70KIB/WcGTwFocVHR4SKwhUaiAxoOnMbjoa/e0mnoQdrpIPUUZ3YJedVGu/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/d1MKUXlcvJbeeMWWj/M8q8JnOgdK0rr4ykB75yTLFEQkJTF/ZgJnKI0CbuivxJIrqA2FX5/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/KiAcEnXgvdJA0kNmL/gcOufReurpLJXOeevhtorM1bFG3at/mVoPrKLoKlr7we3rZFUGwF/image.png)",
-        "![fig](https://imagex.cdn.examgoal.net/yxniPkTTds3hGaSjE/6gYJRHJDwkPGBTTHZbKBWaC7wbM00/Jx9WYWZqaCLKonFoBrEHR6/image.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_5180031678eb3ee302b097aa.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_f33aaec77f8bfbb0bf11f08b.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1cc67189a9efb098e7f090aa.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1dde80441637a3ae21076909.png)"
       ],
       "correctOptionIndex": 3,
       "explanation": "![fig](/question-assets/jee-advanced-pyq/img_323350b14ebf470540cc54a7.png)\n\n Then P, Q and R will be\n\n![fig](/question-assets/jee-advanced-pyq/img_5511b8bcb4d5cb3158b591f1.png)\n\nGiven\n\n![fig](/question-assets/jee-advanced-pyq/img_afb3eb1ce6f1f304c807820b.png)\n\n![fig](/question-assets/jee-advanced-pyq/img_05a35de9be6d39ce06b34aef.png)\n\nNow from S to major products its given.\n\n![fig](/question-assets/jee-advanced-pyq/img_26178780aa13d80846180d3a.png)",
@@ -73203,7 +73203,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "Shown in the figure is a semicircular metallic strip that has thickness t and resistivity $$\\rho $$. Its inner\nradius is R$_{1}$ and outer radius is R$_{2}$. If a voltage V$_{0}$ is applied between its two ends, a current I flows\nin it. In addition, it is observed that a transverse voltage $$\\Delta $$V develops between its inner and outer\nsurfaces due to purely kinetic effects of moving electrons (ignore any role of the magnetic field due\nto the current). Then (figure is schematic and not drawn to scale)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukfm3h1w1/66269f35-a533-4627-bd43-a2953e0def27/e6e40410-014b-11eb-8293-3b6cc591631c/file-jgy2xukfm3h1w2-428w.png)",
+      "questionText": "Shown in the figure is a semicircular metallic strip that has thickness t and resistivity $$\\rho $$. Its inner\nradius is R$_{1}$ and outer radius is R$_{2}$. If a voltage V$_{0}$ is applied between its two ends, a current I flows\nin it. In addition, it is observed that a transverse voltage $$\\Delta $$V develops between its inner and outer\nsurfaces due to purely kinetic effects of moving electrons (ignore any role of the magnetic field due\nto the current). Then (figure is schematic and not drawn to scale)\n\n![fig](/question-assets/jee-advanced-pyq/img_e0c46b4c21befbd10224e981.png)",
       "questionType": "multi_correct",
       "options": [
         "$$I = {{{V_0}t} \\over {\\pi \\rho }}\\ln \\left( {{{{R_2}} \\over {{R_1}}}} \\right)$$",
@@ -73235,7 +73235,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "A uniform electric field, $$\\overrightarrow E = - 400\\sqrt 3 \\widehat y$$ NC$^{\\text{−1}}$\nis applied in a region. A charged particle of mass m\ncarrying positive charge q is projected in this region with an initial speed of 2$$\\sqrt {10} $$ $$ \\times $$ 10$^{6}$ ms$^{\\text{−1}}$\n. This\nparticle is aimed to hit a target T, which is 5 m away from its entry point into the field as shown\nschematically in the figure.\nTake $${q \\over m}$$\n= 10$^{10}$ Ckg$^{\\text{−1}}$\n. Then\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukfm38cuw/b4bdece1-27f7-4271-92dd-145d90921dde/f514c980-014a-11eb-8293-3b6cc591631c/file-jgy2xukfm38cux-360w.png)",
+      "questionText": "A uniform electric field, $$\\overrightarrow E = - 400\\sqrt 3 \\widehat y$$ NC$^{\\text{−1}}$\nis applied in a region. A charged particle of mass m\ncarrying positive charge q is projected in this region with an initial speed of 2$$\\sqrt {10} $$ $$ \\times $$ 10$^{6}$ ms$^{\\text{−1}}$\n. This\nparticle is aimed to hit a target T, which is 5 m away from its entry point into the field as shown\nschematically in the figure.\nTake $${q \\over m}$$\n= 10$^{10}$ Ckg$^{\\text{−1}}$\n. Then\n\n![fig](/question-assets/jee-advanced-pyq/img_4c149a0013db389fa7ce2d43.png)",
       "questionType": "multi_correct",
       "options": [
         "the particle will hit T if projected at an angle 45$^{o}$\nfrom the horizontal",
@@ -73394,7 +73394,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "A football of radius R is kept on a hole of radius r (r < R) made on a plank kept horizontally. One\nend of the plank is now lifted so that it gets tilted making an angle $$\\theta $$ from the horizontal as shown in\nthe figure below. The maximum value of $$\\theta $$ so that the football does not start rolling down the plank\nsatisfies (figure is schematic and not drawn to scale)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukflvjc14/6ea2c9ac-d21b-4a6c-98ef-5cf03991e660/dd4f4280-012c-11eb-8293-3b6cc591631c/file-jgy2xukflvjc15-320w.png)",
+      "questionText": "A football of radius R is kept on a hole of radius r (r < R) made on a plank kept horizontally. One\nend of the plank is now lifted so that it gets tilted making an angle $$\\theta $$ from the horizontal as shown in\nthe figure below. The maximum value of $$\\theta $$ so that the football does not start rolling down the plank\nsatisfies (figure is schematic and not drawn to scale)\n\n![fig](/question-assets/jee-advanced-pyq/img_78bf3f79c4dfcaee072b67df.png)",
       "questionType": "single_correct",
       "options": [
         "sin $$\\theta $$ = $${r \\over R}$$",
@@ -73421,7 +73421,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "A circular coil of radius R and N turns has negligible resistance. As shown in the schematic figure,\nits two ends are connected to two wires and it is hanging by those wires with its plane being vertical.\nThe wires are connected to a capacitor with charge Q through a switch. The coil is in a horizontal\nuniform magnetic field Bo parallel to the plane of the coil. When the switch is closed, the capacitor\ngets discharged through the coil in a very short time. By the time the capacitor is discharged fully,\nmagnitude of the angular momentum gained by the coil will be (assume that the discharge time is so\nshort that the coil has hardly rotated during this time)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukflyoapx/46fe6785-f9dd-4768-a279-c0cc480f6524/22bae750-0139-11eb-8293-3b6cc591631c/file-jgy2xukflyoapy-481w.png)",
+      "questionText": "A circular coil of radius R and N turns has negligible resistance. As shown in the schematic figure,\nits two ends are connected to two wires and it is hanging by those wires with its plane being vertical.\nThe wires are connected to a capacitor with charge Q through a switch. The coil is in a horizontal\nuniform magnetic field Bo parallel to the plane of the coil. When the switch is closed, the capacitor\ngets discharged through the coil in a very short time. By the time the capacitor is discharged fully,\nmagnitude of the angular momentum gained by the coil will be (assume that the discharge time is so\nshort that the coil has hardly rotated during this time)\n\n![fig](/question-assets/jee-advanced-pyq/img_27415d7ddbf59b119ac6d139.png)",
       "questionType": "single_correct",
       "options": [
         "$${\\pi \\over 2}NQ{B_0}{R^2}$$",
@@ -73448,7 +73448,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "A light disc made of aluminium (a nonmagnetic material) is kept horizontally and is free to rotate\nabout its axis as shown in the figure. A strong magnet is held vertically at a point above the disc away\nfrom its axis. On revolving the magnet about the axis of the disc, the disc will (figure is schematic\nand not drawn to scale)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukflx9c8u/f31ac2cd-3726-4cc4-9201-c976e1e6724c/99a465e0-0133-11eb-8293-3b6cc591631c/file-jgy2xukflx9c8v-320w.png)",
+      "questionText": "A light disc made of aluminium (a nonmagnetic material) is kept horizontally and is free to rotate\nabout its axis as shown in the figure. A strong magnet is held vertically at a point above the disc away\nfrom its axis. On revolving the magnet about the axis of the disc, the disc will (figure is schematic\nand not drawn to scale)\n\n![fig](/question-assets/jee-advanced-pyq/img_4674b4f547438e9ca3154fae.png)",
       "questionType": "single_correct",
       "options": [
         "rotate in the direction opposite to the direction of magnet’s motion",
@@ -73475,7 +73475,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "As shown schematically in the figure, two vessels contain water solutions (at temperature T) of\npotassium permanganate (KMnO$_{4}$) of different concentrations n$_{1}$ and n$_{2}$ (n$_{1}$ > n$_{2}$) molecules per\nunit volume with $$\\Delta $$n = (n$_{1}$ − n$_{2}$) << n$_{1}$. When they are connected by a tube of small length l and\ncross-sectional area S, KMnO$_{4}$ starts to diffuse from the left to the right vessel through the tube.\nConsider the collection of molecules to behave as dilute ideal gases and the difference in their partial\npressure in the two vessels causing the diffusion. The speed v of the molecules is limited by the\nviscous force −$$\\beta $$v on each molecule, where $$\\beta $$ is a constant. Neglecting all terms of the order ($$\\Delta $$n)$^{2}$,\nwhich of the following is/are correct? (k$_{B}$ is the Boltzmann constant)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukfm9998m/2eef4468-112e-4691-aee0-567930ddb46e/84deaa60-0162-11eb-8293-3b6cc591631c/file-jgy2xukfm9998n-327w.png)",
+      "questionText": "As shown schematically in the figure, two vessels contain water solutions (at temperature T) of\npotassium permanganate (KMnO$_{4}$) of different concentrations n$_{1}$ and n$_{2}$ (n$_{1}$ > n$_{2}$) molecules per\nunit volume with $$\\Delta $$n = (n$_{1}$ − n$_{2}$) << n$_{1}$. When they are connected by a tube of small length l and\ncross-sectional area S, KMnO$_{4}$ starts to diffuse from the left to the right vessel through the tube.\nConsider the collection of molecules to behave as dilute ideal gases and the difference in their partial\npressure in the two vessels causing the diffusion. The speed v of the molecules is limited by the\nviscous force −$$\\beta $$v on each molecule, where $$\\beta $$ is a constant. Neglecting all terms of the order ($$\\Delta $$n)$^{2}$,\nwhich of the following is/are correct? (k$_{B}$ is the Boltzmann constant)\n\n![fig](/question-assets/jee-advanced-pyq/img_c827d2d0b04220b0f28cfdb4.png)",
       "questionType": "multi_correct",
       "options": [
         "the force causing the molecules to move across the tube is $$\\Delta n{k_b}TS$$",
@@ -73507,7 +73507,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "When water is filled carefully in a glass, one can fill it to a height h above the rim of the glass due to\nthe surface tension of water. To calculate h just before water starts flowing, model the shape of the\nwater above the rim as a disc of thickness h having semicircular edges, as shown schematically in the\nfigure. When the pressure of water at the bottom of this disc exceeds what can be withstood due to\nthe surface tension, the water surface breaks near the rim and water starts flowing from there. If the\ndensity of water, its surface tension and the acceleration\ndue to gravity are 10$^{3}$ kg m$^{\\text{−3}}$\n, 0.07 Nm$^{\\text{−1}}$\nand 10 ms$^{\\text{−2}}$\n, respectively, the value of h (in mm) is _________.\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukfnflvcd/7b289377-bb7c-4a89-a772-ba49f75f8011/231429d0-0208-11eb-8293-3b6cc591631c/file-jgy2xukfnflvce-247w.png)",
+      "questionText": "When water is filled carefully in a glass, one can fill it to a height h above the rim of the glass due to\nthe surface tension of water. To calculate h just before water starts flowing, model the shape of the\nwater above the rim as a disc of thickness h having semicircular edges, as shown schematically in the\nfigure. When the pressure of water at the bottom of this disc exceeds what can be withstood due to\nthe surface tension, the water surface breaks near the rim and water starts flowing from there. If the\ndensity of water, its surface tension and the acceleration\ndue to gravity are 10$^{3}$ kg m$^{\\text{−3}}$\n, 0.07 Nm$^{\\text{−1}}$\nand 10 ms$^{\\text{−2}}$\n, respectively, the value of h (in mm) is _________.\n\n![fig](/question-assets/jee-advanced-pyq/img_801263d4d56bfd7fc4c483f6.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -73531,7 +73531,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "An open-ended U-tube of uniform cross-sectional area contains water (density 10$^{3}$ kg m$^{\\text{−3}}$\n). Initially the\nwater level stands at 0.29 m from the bottom in each arm. Kerosene oil (a water-immiscible liquid) of\ndensity 800 kg m$^{\\text{−3}}$\nis added to the left arm until its length is 0.1 m, as shown in the schematic figure\nbelow. The ratio $$\\left( {{{{h_1}} \\over {{h_2}}}} \\right)$$ of the heights of the liquid in the two arms is :\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukflzmqnh/b707c534-7cc5-4a9a-b5f8-d820e0304e4a/e08c51d0-013c-11eb-8293-3b6cc591631c/file-jgy2xukflzmqni-331w.png)",
+      "questionText": "An open-ended U-tube of uniform cross-sectional area contains water (density 10$^{3}$ kg m$^{\\text{−3}}$\n). Initially the\nwater level stands at 0.29 m from the bottom in each arm. Kerosene oil (a water-immiscible liquid) of\ndensity 800 kg m$^{\\text{−3}}$\nis added to the left arm until its length is 0.1 m, as shown in the schematic figure\nbelow. The ratio $$\\left( {{{{h_1}} \\over {{h_2}}}} \\right)$$ of the heights of the liquid in the two arms is :\n\n![fig](/question-assets/jee-advanced-pyq/img_c6c7cf37dc9dc520eede64a9.png)",
       "questionType": "single_correct",
       "options": [
         "$${{15} \\over {14}}$$",
@@ -73558,13 +73558,13 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "A small roller of diameter 20 cm has an axle of diameter 10 cm (see figure below on the left). It is\non a horizontal floor and a meter scale is positioned horizontally on its axle with one edge of the scale\non top of the axle (see figure on the right). The scale is now pushed slowly on the axle so that it\nmoves without slipping on the axle, and the roller starts rolling without slipping. After the roller has\nmoved 50 cm, the position of the scale will look like (figures are schematic and not drawn to scale)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukflxks0v/42c69e6d-95e9-46c8-8d6f-24cce248f856/d7bb36f0-0134-11eb-8293-3b6cc591631c/file-jgy2xukflxks0w-320w.png)",
+      "questionText": "A small roller of diameter 20 cm has an axle of diameter 10 cm (see figure below on the left). It is\non a horizontal floor and a meter scale is positioned horizontally on its axle with one edge of the scale\non top of the axle (see figure on the right). The scale is now pushed slowly on the axle so that it\nmoves without slipping on the axle, and the roller starts rolling without slipping. After the roller has\nmoved 50 cm, the position of the scale will look like (figures are schematic and not drawn to scale)\n\n![fig](/question-assets/jee-advanced-pyq/img_2286707becc9ce7ac3e7ba86.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflxlux1/8ba33f00-08c5-4c31-8f32-870dd7a82e5e/f5c68f50-0134-11eb-8293-3b6cc591631c/file-jgy2xukflxlux2-333w.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflxm5e7/fc0ee3cf-071a-4e9e-8cc2-c464eb6ba072/fdde65f0-0134-11eb-8293-3b6cc591631c/file-jgy2xukflxm5e8-235w.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflxmez8/794b22ec-b059-4422-867d-eff5d9aa4100/0545b140-0135-11eb-8293-3b6cc591631c/file-jgy2xukflxmez9-303w.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflxmo04/27863872-272d-41ee-8432-df6822df6cfc/0c3e5c40-0135-11eb-8293-3b6cc591631c/file-jgy2xukflxmo05-251w.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_ab3c07e899eb727bfadd903c.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_b69d7491897eba1b0bc59576.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_5009532c8491958d427b372a.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_92b8a9a957bf446f56d6f04b.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "For no slipping at ground,\n\nv$_{c}$ = $$\\omega $$R\n\n(where, r is the radius of roller)\n\n$$ \\therefore $$ Velocity of scale = (v$_{c}$ + $$\\omega $$r) (where, r is the radius of axle)\n\nGiven, v$_{c}$ . t = 50 cm\n\n$$ \\therefore $$ Distance moved by scale = (v$_{c}$ + $$\\omega $$r)t = $$\\left( {{v_c} + {{{v_c}r} \\over r}} \\right)t = {{3{v_c}} \\over 2}.t = 75cm$$\n\nTherefore, relative displacement (with respect to centre of roller) is (75 $$-$$ 50) cm = 25 cm.",
@@ -73616,13 +73616,13 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 1 Offline",
-      "questionText": "A parallel beam of light strikes a piece of transparent glass having cross section as shown in the figure\nbelow. Correct shape of the emergent wavefront will be (figures are schematic and not drawn to\nscale)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukflyzur5/ad071296-66c3-4fd3-9067-eabedc2b7745/641b3e10-013a-11eb-8293-3b6cc591631c/file-jgy2xukflyzur6-316w.png)",
+      "questionText": "A parallel beam of light strikes a piece of transparent glass having cross section as shown in the figure\nbelow. Correct shape of the emergent wavefront will be (figures are schematic and not drawn to\nscale)\n\n![fig](/question-assets/jee-advanced-pyq/img_a127d7295d583603bdabdd57.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflz0qrp/02d088e6-b01b-4be4-9fe6-4ea520223227/7cd66b50-013a-11eb-8293-3b6cc591631c/file-jgy2xukflz0qrq-58w.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflz37oq/9c94642a-954d-4190-96fa-0b0678d8f9bf/c18630a0-013a-11eb-8293-3b6cc591631c/file-jgy2xukflz37or-63w.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflz3qew/b96ca04c-1e5e-4fa2-a9e5-7c33026fad31/cffd7f80-013a-11eb-8293-3b6cc591631c/file-jgy2xukflz3qex-57w.png)",
-        "![fig](https://imagex.cdn.examgoal.net/jgy2xukflz49s5/f4af1d32-9ce7-417b-b33c-d49008c70dd5/def39b50-013a-11eb-8293-3b6cc591631c/file-jgy2xukflz49s6-59w.png)"
+        "![fig](/question-assets/jee-advanced-pyq/img_6de09550e9c84d3a8ad9cedc.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_d329430d7a5b7cff023349ef.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_1e0a0a43b3880d9ea6cce317.png)",
+        "![fig](/question-assets/jee-advanced-pyq/img_8b7c599e83ce3648b56dbfcb.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "Clearly middle part of glass is diverging and upper and lower part are conversing so correct shape of the emergent wavefront is as shown in the figure.\n\n![fig](/question-assets/jee-advanced-pyq/img_d45ac30de35f1e21f30c74cd.jpg)",
@@ -74790,7 +74790,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 2 Offline",
-      "questionText": "Two large circular discs separated by a distance of 0.01 m are connected to a battery via a switch as\nshown in the figure. Charged oil drops of density 900 kg m$^{\\text{−3}}$\nare released through a tiny hole at the\ncenter of the top disc. Once some oil drops achieve terminal velocity, the switch is closed to apply a\nvoltage of 200 V across the discs. As a result, an oil drop of radius 8 $$ \\times $$ 10$^{\\text{−7}}$ m stops moving\nvertically and floats between the discs. The number of electrons present in this oil drop is ________.\n\n(neglect the buoyancy force, take acceleration due to gravity = 10 ms$^{\\text{−2}}$\nand charge on an electron\n(e) = 1.6 $$ \\times $$ 10$^{\\text{–19}}$ C)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukfnkbxah/582478ca-5ea4-4932-8217-4597cc96d9e9/9c233390-021a-11eb-8293-3b6cc591631c/file-jgy2xukfnkbxai-320w.png)",
+      "questionText": "Two large circular discs separated by a distance of 0.01 m are connected to a battery via a switch as\nshown in the figure. Charged oil drops of density 900 kg m$^{\\text{−3}}$\nare released through a tiny hole at the\ncenter of the top disc. Once some oil drops achieve terminal velocity, the switch is closed to apply a\nvoltage of 200 V across the discs. As a result, an oil drop of radius 8 $$ \\times $$ 10$^{\\text{−7}}$ m stops moving\nvertically and floats between the discs. The number of electrons present in this oil drop is ________.\n\n(neglect the buoyancy force, take acceleration due to gravity = 10 ms$^{\\text{−2}}$\nand charge on an electron\n(e) = 1.6 $$ \\times $$ 10$^{\\text{–19}}$ C)\n\n![fig](/question-assets/jee-advanced-pyq/img_c58b658b26471138411c76a5.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
@@ -74814,7 +74814,7 @@
       "examType": "JEE Advanced",
       "year": 2020,
       "shiftOrSet": "JEE Advanced 2020 Paper 2 Offline",
-      "questionText": "A point charge q of mass m is suspended vertically by a string of length l. A point dipole of dipole\nmoment $$\\overrightarrow p $$ is now brought towards q from infinity so that the charge moves away. The final\nequilibrium position of the system including the direction of the dipole, the angles and distances is\nshown in the figure below. If the work done in bringing the dipole to this position is N $$ \\times $$ (mgh),\nwhere g is the acceleration due to gravity, then the value of N is _________ .\n(Note that for three\ncoplanar forces keeping a point mass in equilibrium,\n$${F \\over {\\sin \\theta }}$$\nis the same for all forces, where F is any\none of the forces and $$\\theta $$ is the angle between the other two forces)\n\n![fig](https://imagex.cdn.examgoal.net/jgy2xukfor7ltq/1a882f41-af37-49d7-84b5-a3d49cd82719/4c9905e0-02c2-11eb-8293-3b6cc591631c/file-jgy2xukfor7ltr-423w.png)",
+      "questionText": "A point charge q of mass m is suspended vertically by a string of length l. A point dipole of dipole\nmoment $$\\overrightarrow p $$ is now brought towards q from infinity so that the charge moves away. The final\nequilibrium position of the system including the direction of the dipole, the angles and distances is\nshown in the figure below. If the work done in bringing the dipole to this position is N $$ \\times $$ (mgh),\nwhere g is the acceleration due to gravity, then the value of N is _________ .\n(Note that for three\ncoplanar forces keeping a point mass in equilibrium,\n$${F \\over {\\sin \\theta }}$$\nis the same for all forces, where F is any\none of the forces and $$\\theta $$ is the angle between the other two forces)\n\n![fig](/question-assets/jee-advanced-pyq/img_deb76a15f885ba36ed41a447.png)",
       "questionType": "numerical",
       "options": [],
       "correctOptionIndex": 0,
