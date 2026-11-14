@@ -30328,7 +30328,7 @@
         "$$\\frac{\\mu_0}{4 \\pi} \\frac{10 M}{d^3}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "When two short magnets of equal dipole moments $$M$$ are fastened perpendicularly at their centres. Then their resultant dipole moment is given as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzm7fk21/6508887a-c161-4591-9b4b-14912b3f0068/7f0a8390-5607-11ef-8d3d-7d7c0a8efeaa/file-jaoe38c1lzm7fk22.png?format=png)\n\n$$\\begin{aligned}\nM^{\\prime} & =\\sqrt{M_1^2+M_2^2+2 M_1 M_2 \\cos \\theta} \\\\\n& =\\sqrt{M^2+M^2+2 M M \\cos 90^{\\circ}} \\\\\n\\Rightarrow M^{\\prime} & =M \\sqrt{2} \\quad \\text{.... (i)}\n\\end{aligned}$$\n\nThe magnitude of the magnetic field at a distance $$d$$ from the centre on the bisector i.e at a distance $$d$$ on the axial position of dipole,\n\n$$\\begin{aligned}\nB & =\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{2 M^{\\prime}}{d^3} \\\\\n& =\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{2 \\sqrt{2} M}{d^3} \\quad \\text{[from Eq. (i)]}\n\\end{aligned}$$",
+      "explanation": "When two short magnets of equal dipole moments $$M$$ are fastened perpendicularly at their centres. Then their resultant dipole moment is given as\n\n![fig](/question-assets/ap-eapcet-pyq/img_7de0b9ebf791cd37869ace71.png)\n\n$$\\begin{aligned}\nM^{\\prime} & =\\sqrt{M_1^2+M_2^2+2 M_1 M_2 \\cos \\theta} \\\\\n& =\\sqrt{M^2+M^2+2 M M \\cos 90^{\\circ}} \\\\\n\\Rightarrow M^{\\prime} & =M \\sqrt{2} \\quad \\text{.... (i)}\n\\end{aligned}$$\n\nThe magnitude of the magnetic field at a distance $$d$$ from the centre on the bisector i.e at a distance $$d$$ on the axial position of dipole,\n\n$$\\begin{aligned}\nB & =\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{2 M^{\\prime}}{d^3} \\\\\n& =\\frac{\\mu_0}{4 \\pi} \\cdot \\frac{2 \\sqrt{2} M}{d^3} \\quad \\text{[from Eq. (i)]}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -30761,16 +30761,16 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "Identify the product(s) formed in the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmulzvc/6b515292-7840-4466-a973-f58af863faeb/24151580-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmulzvd.png?format=png)",
+      "questionText": "Identify the product(s) formed in the following reaction.\n\n![fig](/question-assets/ap-eapcet-pyq/img_d4669b808da0b4b0f096836c.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmumdwy/2890188f-f66f-426d-bb5a-cde2bea0708d/2eee7d20-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmumdwz.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmumoc3/4f08ca22-9583-4e15-84e0-89b75897b3dc/36fb3030-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmumoc4.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmumycx/ca34047c-5457-4cce-b8d5-accd94fcd20b/3eb94e10-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmumycy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmuna92/25bea0a2-45fc-45b1-b6ed-fdd8741719cf/47e92460-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmuna93.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_b4cd8628e494dd73128e6f7d.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_8591555dc6ff693830b28326.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_77cd79c1b8b3950401b77dc6.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_b5ad94485e631f3e354a4c05.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmunrfx/3431a86c-b36a-44e2-943b-f885fefb365b/5530a5d0-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmunrfy.png?format=png)",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_7fd91b3ccdcd90f38e1ed2e1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -30793,7 +30793,7 @@
         "$$\\mathrm{CH}_3 \\mathrm{OH}$$",
         "$$\\mathrm{CH}_3 \\mathrm{COOH}$$",
         "$$\\mathrm{CH_3CH_2OH}$$",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmutfrx/6ab058e2-d28b-40cb-9bff-1532b3a5ec1f/f3085cd0-5662-11ef-8f68-070da8c519dd/file-jaoe38c1lzmutfry.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_f23243602999b566935c716a.png)"
       ],
       "correctOptionIndex": 0,
       "explanation": "$$\\mathrm{CO}+\\mathrm{H}_2 \\xrightarrow[\\text { High pressure }(673 \\mathrm{~K}, 300 \\mathrm{~atm}) \\mathrm{ZnO}-\\mathrm{Cr}_2 \\mathrm{O}_3]{\\text { Migh temperature }} \\underset{\\text { Methanol }}{\\mathrm{CH}_3 \\mathrm{OH}}$$\n\nMethanol is industrially prepared when mixture of carbon monoxide and hydrogen is subjected to high temperature and pressure in presence of $$\\mathrm{ZnO}-\\mathrm{Cr}_2 \\mathrm{O}_3$$ as catalyst.",
@@ -30813,16 +30813,16 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "Identify the major product from the following reaction sequence.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmy7br5/825e08ec-9940-4834-9e02-9a171e8644c6/30a43b10-5670-11ef-abc2-8d7497087067/file-jaoe38c1lzmy7br6.png?format=png)",
+      "questionText": "Identify the major product from the following reaction sequence.\n\n![fig](/question-assets/ap-eapcet-pyq/img_fbd3c73c4d30dd09d4303bb8.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmy7w54/92ba9963-ddf8-4998-9c96-9ff9c178325d/406dfa90-5670-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmy7w6y.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmy87ux/bf2fac67-5ae7-4b86-85d3-02f69b798a01/497142a0-5670-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmy87uy.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmy92mx/9f88cad6-b822-4092-ac75-e41b881c7301/61378890-5670-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmy92my.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmy9gdb/e1930403-af86-4495-9432-411edfaa6b6c/6bd34af0-5670-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmy9gdc.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_cc0e1c33fefc939032d92968.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_c154b40f7683a390d41fee85.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_aa5fee351c8ac78848e19994.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_360e961e8e4ae860868d854c.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmya2lb/417d48c8-9c30-43cf-8f30-f43bef7db0b3/7cfdd2f0-5670-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmya2lc.png?format=png)",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_5e54e3408e7c8f68595ed80c.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -30894,13 +30894,13 @@
       "questionText": "Glycylalanine is a dipeptide of which amino acids?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmrgomp/d029cdb8-e827-4c3d-ae1d-f090348ee863/d4f77210-5655-11ef-b7b9-f1d085bf356c/file-jaoe38c1lzmrgomq.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmrh5vd/5e1d0d51-ee0a-4147-9c89-98e069aab4fa/e248de90-5655-11ef-9af8-f138e31e3262/file-jaoe38c1lzmrh5ve.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmrhgnn/63e37b4b-7e46-4b09-8e2f-eacdfa23955d/ea9dbe30-5655-11ef-9af8-f138e31e3262/file-jaoe38c1lzmrhgno.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmrhtrs/b75a955b-04d6-4ffb-a096-0e86adbd91fc/f4bf4780-5655-11ef-9af8-f138e31e3262/file-jaoe38c1lzmrhtrt.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_3aab1d51749b26bb58e576f8.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_650de49f5a50a95ad7e938f6.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_55b94955a610589efe1e5f77.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_b6c4417001e24239da3cab85.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Glycylalanine is a dipeptide made up of glycine and L-alanine residues. When glycine and alanine link together, a water molecule is released and glycylalanine is formed which works as a metabolite:\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmrioe9/14fcd85b-d633-4b4f-b7f3-e2380de046bb/0c675710-5656-11ef-9af8-f138e31e3262/file-jaoe38c1lzmrioea.png?format=png)",
+      "explanation": "Glycylalanine is a dipeptide made up of glycine and L-alanine residues. When glycine and alanine link together, a water molecule is released and glycylalanine is formed which works as a metabolite:\n\n![fig](/question-assets/ap-eapcet-pyq/img_6396a5c54c18b002a3b17563.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -30995,7 +30995,7 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "In the Lewis dot structure of carbonate ion shown under the formal charges on the oxygen atoms 1, 2 and 3 are respectively\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmfgufg/c851a996-2ba4-4de9-b10f-c23ab1dbfb55/ebe564c0-5626-11ef-b44e-e13567a9a296/file-jaoe38c1lzmfgufh.png?format=png)",
+      "questionText": "In the Lewis dot structure of carbonate ion shown under the formal charges on the oxygen atoms 1, 2 and 3 are respectively\n\n![fig](/question-assets/ap-eapcet-pyq/img_95defa6f87cf905111164af4.png)",
       "questionType": "single_correct",
       "options": [
         "$$-2,0,0$$",
@@ -31004,7 +31004,7 @@
         "$$-3,0,+1$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmfi65d/b78055a3-01be-46d7-8c91-fb4eb2f1574c/10c25820-5627-11ef-b3d0-4f57a444c05a/file-jaoe38c1lzmfi65e.png?format=png)\n\n$$\\begin{aligned}\n& \\text { FC }(\\text { oxygen } 1)=6-6-\\frac{1}{2} \\times 2=-1 \\\\\n& \\text { FC }(\\text { oxygen } 2)=6-4-\\frac{1}{2} \\times 4=6-6=0 \\\\\n& \\text { FC }(\\text { oxygen } 3)=6-6-\\frac{1}{2} \\times 2=-1\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_147ed6314afd45cbf427f0da.png)\n\n$$\\begin{aligned}\n& \\text { FC }(\\text { oxygen } 1)=6-6-\\frac{1}{2} \\times 2=-1 \\\\\n& \\text { FC }(\\text { oxygen } 2)=6-4-\\frac{1}{2} \\times 4=6-6=0 \\\\\n& \\text { FC }(\\text { oxygen } 3)=6-6-\\frac{1}{2} \\times 2=-1\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31082,7 +31082,7 @@
         "$$\\mathrm{N}_2 \\mathrm{H}_4>\\mathrm{NH}_3>\\mathrm{NH}_2 \\mathrm{OH}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The correct order of relative basic strength will be\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmlhfal/fa03f349-45bc-4385-bb68-f8de685ad869/72ca0ce0-563e-11ef-96fc-516423f6865e/file-jaoe38c1lzmlhfam.png?format=png)\n\nIn $$\\mathrm{NH}_3$$, the lone pair is completely available for donation, hence is most basic whereas $$\\mathrm{NH}_2-\\mathrm{NH}_2$$ and $$\\mathrm{NH}_2-\\mathrm{OH}$$ can be considered as derivatives of $$\\mathrm{NH}_3$$. Here, H is replaced by $$-\\mathrm{NH}_2$$ forming $$\\mathrm{NH}_2-\\mathrm{NH}_2$$ and $$-$$OH forming $$\\mathrm{NH}_2-\\mathrm{OH}$$ being highly electron withdrawing due to $$-$$O will decrease the electron density most on $$-$$N .\n\n$$\\therefore$$ Least basic electron withdrawing $$-I$$-effect of $$-\\mathrm{NH}_2$$ is less as compared to $$-$$OH .\n\nHence correct order of basic strength is\n\n$$\\mathrm{NH}_3>\\mathrm{NH}_2-\\mathrm{NH}_2>\\mathrm{NH}_2-\\mathrm{OH}$$",
+      "explanation": "The correct order of relative basic strength will be\n\n![fig](/question-assets/ap-eapcet-pyq/img_eec53b1e4ec9a38f8f113cb0.png)\n\nIn $$\\mathrm{NH}_3$$, the lone pair is completely available for donation, hence is most basic whereas $$\\mathrm{NH}_2-\\mathrm{NH}_2$$ and $$\\mathrm{NH}_2-\\mathrm{OH}$$ can be considered as derivatives of $$\\mathrm{NH}_3$$. Here, H is replaced by $$-\\mathrm{NH}_2$$ forming $$\\mathrm{NH}_2-\\mathrm{NH}_2$$ and $$-$$OH forming $$\\mathrm{NH}_2-\\mathrm{OH}$$ being highly electron withdrawing due to $$-$$O will decrease the electron density most on $$-$$N .\n\n$$\\therefore$$ Least basic electron withdrawing $$-I$$-effect of $$-\\mathrm{NH}_2$$ is less as compared to $$-$$OH .\n\nHence correct order of basic strength is\n\n$$\\mathrm{NH}_3>\\mathrm{NH}_2-\\mathrm{NH}_2>\\mathrm{NH}_2-\\mathrm{OH}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31099,7 +31099,7 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "Arrange the following in decreasing order of their boiling points.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmynaax/f88ec9ae-17e2-41a4-a057-5ab307e58b43/ec779d90-5671-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmynaay.png?format=png)",
+      "questionText": "Arrange the following in decreasing order of their boiling points.\n\n![fig](/question-assets/ap-eapcet-pyq/img_72cc41ddc1cd69b653eaa367.png)",
       "questionType": "single_correct",
       "options": [
         "A > B > D > C",
@@ -31108,7 +31108,7 @@
         "C > A > B > D"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmyof9t/f8a1aeea-7309-4735-af2b-7cfeaff4c19d/0c1d6c10-5672-11ef-99eb-0f2b1b52c030/file-jaoe38c1lzmyof9u.png?format=png)\n\nThe boiling point of $$(\\mathrm{A})$$ alcohol is highest due to H -bonding.\n\nOut of primary (B), secondary (D) and tertiary amines (C), the boiling point in decreasing order is Primary amine $$>$$ Secondary amine $$>$$ Tertiary amine\n\nas intermolecular association decreases in same order, being highest in primary amine and least in tertiary amine due to steric hindrance.\n\n$$\\therefore$$ The correct decreasing order of boiling point in given compound is\n\n$$\\mathrm{A}>\\mathrm{B}>\\mathrm{D}>\\mathrm{C} \\text {. }$$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_870d969f45ef0b2d31a0e60e.png)\n\nThe boiling point of $$(\\mathrm{A})$$ alcohol is highest due to H -bonding.\n\nOut of primary (B), secondary (D) and tertiary amines (C), the boiling point in decreasing order is Primary amine $$>$$ Secondary amine $$>$$ Tertiary amine\n\nas intermolecular association decreases in same order, being highest in primary amine and least in tertiary amine due to steric hindrance.\n\n$$\\therefore$$ The correct decreasing order of boiling point in given compound is\n\n$$\\mathrm{A}>\\mathrm{B}>\\mathrm{D}>\\mathrm{C} \\text {. }$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31125,16 +31125,16 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "Identify the major product formed from the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmt1fdp/5102881e-09b5-497c-bfd4-4bd1c33f424b/fef13cd0-565b-11ef-b9ce-358813843c90/file-jaoe38c1lzmt1fdq.png?format=png)",
+      "questionText": "Identify the major product formed from the following reaction.\n\n![fig](/question-assets/ap-eapcet-pyq/img_baf402810ad8c27af587385a.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmt1x4e/62d65ae2-8930-4a84-ab84-92ff17ac304a/0ca5b0e0-565c-11ef-b9ce-358813843c90/file-jaoe38c1lzmt1x4f.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmt29um/fc0c7ded-40c6-43ff-af57-928e460b4190/167ac7e0-565c-11ef-b9ce-358813843c90/file-jaoe38c1lzmt29un.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmt2lwl/a29d20ce-2a9c-41d6-bab0-e7dec4fe7bd2/1fcaa950-565c-11ef-b9ce-358813843c90/file-jaoe38c1lzmt2lwm.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmt30d0/3ea6572c-4806-48df-ba6c-146f4e3ffc5f/2af56540-565c-11ef-b9ce-358813843c90/file-jaoe38c1lzmt30d1.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_ec466c1bf735970634e6df8e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_ba7180675c78dcab28896e25.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_bb7f37b6864a488fc309b718.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_0cc5e3bb89c6dd7281ad0a1b.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmt3p0h/176d4eef-85a4-485a-a6da-3f13b09cf674/3e009420-565c-11ef-b9ce-358813843c90/file-jaoe38c1lzmt3p0i.png?format=png)",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_c1b0920a4b7fa7c5bea4e5e1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31281,16 +31281,16 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "Identify the major product of the following reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmtsopq/33bbe1f8-8078-42d0-a825-62bec37602d2/f509f600-565e-11ef-b63d-47c50ba5ac79/file-jaoe38c1lzmtsorl.png?format=png)",
+      "questionText": "Identify the major product of the following reaction.\n\n![fig](/question-assets/ap-eapcet-pyq/img_494fec5ab0a5ad61a431eb1f.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmtt5wm/5708aeb2-bf1d-4a8d-937d-ddb05080c9e7/02478c60-565f-11ef-b63d-47c50ba5ac79/file-jaoe38c1lzmtt5wn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmtt5wm/5708aeb2-bf1d-4a8d-937d-ddb05080c9e7/02478c60-565f-11ef-b63d-47c50ba5ac79/file-jaoe38c1lzmtt5wn.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmttj6v/189ea22c-4775-469b-b55b-26b3cfd0ae97/0c8aa770-565f-11ef-b63d-47c50ba5ac79/file-jaoe38c1lzmttj6w.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmttwin/e1ed7ded-0585-42b7-818b-40f6c8917dcd/16d626f0-565f-11ef-b63d-47c50ba5ac79/file-jaoe38c1lzmttwio.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_dda719387cd895b2df8f1a01.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_dda719387cd895b2df8f1a01.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_c5f8514997adad92f9ab9fb0.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_93b44fa0521f9178a1b20f82.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmtucki/309fcc2c-0352-421a-ab7a-5a4e3a7c5fe9/233c9730-565f-11ef-b63d-47c50ba5ac79/file-jaoe38c1lzmtuckj.png?format=png)\n\nCl has $$-I$$ and $$+R$$-effect. Due to electron donating resonance effect it is ortho/para-directing and donates the electron density to benzene ring. Thus, the incoming electrophile -Br gets attached on para-position and para disubstituted product is obtained as major product and ortho as minor product.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_fad15945af2c2d62154a0113.png)\n\nCl has $$-I$$ and $$+R$$-effect. Due to electron donating resonance effect it is ortho/para-directing and donates the electron density to benzene ring. Thus, the incoming electrophile -Br gets attached on para-position and para disubstituted product is obtained as major product and ortho as minor product.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31333,7 +31333,7 @@
       "examType": "AP EAPCET",
       "year": 2022,
       "shiftOrSet": "Ap Eapcet 2022 5Th July Morning Shift",
-      "questionText": "The IUPAC name of the following compound is\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmoqipj/6f550046-76a2-4a51-aa4a-1e78de3a0cf2/2b18db80-564b-11ef-a931-8b47b3aa1421/file-jaoe38c1lzmoqipk.png?format=png)",
+      "questionText": "The IUPAC name of the following compound is\n\n![fig](/question-assets/ap-eapcet-pyq/img_46f59dd99e5826b4b53c37c1.png)",
       "questionType": "single_correct",
       "options": [
         "1-bromo-2-hydroxybenzonitrile",
@@ -31342,7 +31342,7 @@
         "3-hydroxy-2-bromobenzonitrile"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmorit4/f6be3871-734a-479f-923e-1e2cd6626eeb/46fb8780-564b-11ef-a931-8b47b3aa1421/file-jaoe38c1lzmorit5.png?format=png)\n\nThe priority order for the given functionalities in $$-\\mathrm{CN}>-\\mathrm{OH}>-\\mathrm{Br}$$.\n\n$$\\therefore$$ The numbering will be done from $$-$$CN and in such a way that the groups get lowest number possible.\n\nHence, the IUPAC name will be 2-bromo-3-hydroxy benzonitrile.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_e0b7a6f80d198568f802a4cc.png)\n\nThe priority order for the given functionalities in $$-\\mathrm{CN}>-\\mathrm{OH}>-\\mathrm{Br}$$.\n\n$$\\therefore$$ The numbering will be done from $$-$$CN and in such a way that the groups get lowest number possible.\n\nHence, the IUPAC name will be 2-bromo-3-hydroxy benzonitrile.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31550,7 +31550,7 @@
         "$$7,-2,-2,7$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmkkw9s/8721314a-dda1-46cd-a545-7cc94c02e89e/ea33a600-563a-11ef-a526-7d52d82303ab/file-jaoe38c1lzmkkw9t.png?format=png)\n\nWhen an atom is bonded to similar atoms, has zero oxidation state.\n\n$$\\therefore$$ Two middle sulphur atoms have zero oxidation state.\n\nFor other two sulphur atoms.\n\n$$\\begin{aligned}\n2 x+6 \\times(-2) & =-2 \\\\\n2 x-12 & =-2 \\\\\n2 x & =-2+12 \\\\\n2 x & =+10 \\\\\nx & =+5\n\\end{aligned}$$\n\n$$\\therefore$$ The oxidation number on S-atoms in $$\\mathrm{S}_4 \\mathrm{O}_6^{2-}$$ is $$+5,0,0+5$$.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_d49256b17e9a2b1e620f9bf9.png)\n\nWhen an atom is bonded to similar atoms, has zero oxidation state.\n\n$$\\therefore$$ Two middle sulphur atoms have zero oxidation state.\n\nFor other two sulphur atoms.\n\n$$\\begin{aligned}\n2 x+6 \\times(-2) & =-2 \\\\\n2 x-12 & =-2 \\\\\n2 x & =-2+12 \\\\\n2 x & =+10 \\\\\nx & =+5\n\\end{aligned}$$\n\n$$\\therefore$$ The oxidation number on S-atoms in $$\\mathrm{S}_4 \\mathrm{O}_6^{2-}$$ is $$+5,0,0+5$$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31674,13 +31674,13 @@
       "questionText": "Identify the correct variation of pressure and volume of a real gas $$(A)$$ and an ideal gas ($$B$$) at constant temperature. $$(y=p ; x=V)$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmhaedj/fd09030f-8f09-4f07-b967-40311c89bf7d/0ae5ee60-562e-11ef-ab98-81964b57d407/file-jaoe38c1lzmhaedk.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmhb0zr/957f0303-dcdb-41bb-b978-ed51502b67f2/1c5ebd70-562e-11ef-b3e7-9fa7a4d023a5/file-jaoe38c1lzmhb0zs.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmhbeb6/c6f889f5-cb3d-4105-a9d2-31df5fa1b8e8/26a84120-562e-11ef-b3e7-9fa7a4d023a5/file-jaoe38c1lzmhbeb7.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmhbqqj/a91169c3-8b64-4694-b049-c643c6b4050e/3041aeb0-562e-11ef-b3e7-9fa7a4d023a5/file-jaoe38c1lzmhbqqk.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_90e64062933e4f813fe65fe6.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_7f0e36cd04b33ec10f80def9.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_2965bb640b347543a10b1128.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_f8eb55b87158f6b3c6a07523.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Ideal gas equation $$=p V=n R T$$\n\nOn rearranging $$p=\\frac{n R T}{V}$$ or $$V=\\frac{n R T}{p}$$\n\ni.e. $$p \\propto \\frac{1}{V}$$ or $$V \\propto \\frac{1}{p}$$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1lzmhddjz/88ae9f49-2e26-4659-87b4-6ee9e7e8ef86/5db14e00-562e-11ef-b3e7-9fa7a4d023a5/file-jaoe38c1lzmhddk0.png?format=png)\n\nAt low pressures, the real gas shows very small deviation from ideal behaviour and the curve for ideal gas and real gas almost coincides. There is a large deviation from ideal gas behaviour at high pressure, hence the curve are fai apart.",
+      "explanation": "Ideal gas equation $$=p V=n R T$$\n\nOn rearranging $$p=\\frac{n R T}{V}$$ or $$V=\\frac{n R T}{p}$$\n\ni.e. $$p \\propto \\frac{1}{V}$$ or $$V \\propto \\frac{1}{p}$$\n\n![fig](/question-assets/ap-eapcet-pyq/img_8325d77bef56dbe839b8ffde.png)\n\nAt low pressures, the real gas shows very small deviation from ideal behaviour and the curve for ideal gas and real gas almost coincides. There is a large deviation from ideal gas behaviour at high pressure, hence the curve are fai apart.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38041,7 +38041,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "A series $L-C-R$ circuit is shown in the figure. Where the inductance of 10 H , capacitance $40 \\mu \\mathrm{~F}$ and resistance $60 \\Omega$ are connected to a variable frequency 240 V source. The current at resonating frequency is \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qyr6wq/b1de1fb1-2eba-42bf-8d4e-6c6dbfc4c3dc/36b5f1a0-f707-11ef-b259-2559c3b9e3b7/file-jaoe38c1m7qyr6wr.png?format=png)",
+      "questionText": "A series $L-C-R$ circuit is shown in the figure. Where the inductance of 10 H , capacitance $40 \\mu \\mathrm{~F}$ and resistance $60 \\Omega$ are connected to a variable frequency 240 V source. The current at resonating frequency is \n![fig](/question-assets/ap-eapcet-pyq/img_aea8a5a2027b5b6e2dbc1e52.png)",
       "questionType": "single_correct",
       "options": [
         "4 A",
@@ -38119,7 +38119,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "Four condensers each of capacitance $8 \\mu \\mathrm{~F}$ are joined as shown in the figure. The equivalent capacitance between the points $A$ and $B$ will be \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qclep5/38f08a33-646e-42da-9a58-20c982730e82/8d081990-f6b0-11ef-b705-aded8dff056a/file-jaoe38c1m7qclep6.png?format=png)",
+      "questionText": "Four condensers each of capacitance $8 \\mu \\mathrm{~F}$ are joined as shown in the figure. The equivalent capacitance between the points $A$ and $B$ will be \n![fig](/question-assets/ap-eapcet-pyq/img_851829969bc3c749d0d467b9.png)",
       "questionType": "single_correct",
       "options": [
         "$32 \\mu \\mathrm{~F}$",
@@ -38128,7 +38128,7 @@
         "$16 \\mu \\mathrm{~F}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The given arrangement of capacitor are represented as\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qdh7ta/e78e500e-d6f1-48a9-b9f7-72a203bbebe7/019ae7d0-f6b4-11ef-8382-3572a5fabbe3/file-jaoe38c1m7qdh7tb.png?format=png)\n\n$\\therefore C_{A B}=8+8+8+8=32 \\mu \\mathrm{~F}$",
+      "explanation": "The given arrangement of capacitor are represented as\n\n![fig](/question-assets/ap-eapcet-pyq/img_5f13737f531e0ac5405c21d1.png)\n\n$\\therefore C_{A B}=8+8+8+8=32 \\mu \\mathrm{~F}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38154,7 +38154,7 @@
         "$12 \\mathrm{~ms}^{-1}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7q9rzfi/940f4979-d252-4c75-b2e9-44fc53b4837e/8883a3e0-f6a5-11ef-9708-152795a4064a/file-jaoe38c1m7q9rzfj.png?format=png)\n For mass $2 m$,\n\n$$ 2 m a=2 m g-T...(i) $$\n\nFor mass $m$,\n\n$$ m a=T-m g...(ii) $$\n\nOn solving Eqs. (i) and (ii), we get\n\n$$ \\begin{array}{ll} \\therefore & a=\\frac{g}{3} \\\\ \\because & v=u+a t \\\\ \\Rightarrow & v=0+\\frac{g}{3} \\times 5.4 (\\because u=0)\\\\ \\Rightarrow & v=\\frac{10}{3} \\times 5.4=18 \\mathrm{~m} / \\mathrm{s} \\end{array} $$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_a8c395a7660b6daeaa29b3d4.png)\n For mass $2 m$,\n\n$$ 2 m a=2 m g-T...(i) $$\n\nFor mass $m$,\n\n$$ m a=T-m g...(ii) $$\n\nOn solving Eqs. (i) and (ii), we get\n\n$$ \\begin{array}{ll} \\therefore & a=\\frac{g}{3} \\\\ \\because & v=u+a t \\\\ \\Rightarrow & v=0+\\frac{g}{3} \\times 5.4 (\\because u=0)\\\\ \\Rightarrow & v=\\frac{10}{3} \\times 5.4=18 \\mathrm{~m} / \\mathrm{s} \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38223,7 +38223,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "The resistance between points $A$ and $C$ in the given network is \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qe5yhq/efe95200-ebe6-4d41-b93c-244bfb848ea5/b1a24fe0-f6b6-11ef-a99a-6d1561cc5e34/file-jaoe38c1m7qe5yhr.png?format=png)",
+      "questionText": "The resistance between points $A$ and $C$ in the given network is \n![fig](/question-assets/ap-eapcet-pyq/img_52c355c0b3eed04490e1acba.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{R}{4}$",
@@ -38232,7 +38232,7 @@
         "$R$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The circuit diagram given below represents balanced Wheatstone bridge.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qwh4oo/a528ee7d-b4b7-4111-b2c0-90327e138929/4ca4ce90-f6fe-11ef-b9a7-f94427949790/file-jaoe38c1m7qwh4oq.png?format=png)\n\n$\\therefore \\quad R_{A C}=\\frac{2 R \\times 2 R}{2 R+2 R}=\\frac{4 R^2}{4 R}=R$",
+      "explanation": "The circuit diagram given below represents balanced Wheatstone bridge.\n\n![fig](/question-assets/ap-eapcet-pyq/img_ae3950b20b71af0f90ebb563.png)\n\n$\\therefore \\quad R_{A C}=\\frac{2 R \\times 2 R}{2 R+2 R}=\\frac{4 R^2}{4 R}=R$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38405,7 +38405,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "In the following diagram, the work done in moving a point charge from point $P$ to points $A, B$ and $C$ are $W_A, W_B$ and $W_C$ respectively. Then ( $A, B, C$ are points on semi-circle and point charge $q$ is at the centre of semi-circle) \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qbhcvf/27b70b24-cd9a-4852-a982-2f87fb1a677b/33419ac0-f6ac-11ef-a19e-ddd2a6f74277/file-jaoe38c1m7qbhcvg.png?format=png)",
+      "questionText": "In the following diagram, the work done in moving a point charge from point $P$ to points $A, B$ and $C$ are $W_A, W_B$ and $W_C$ respectively. Then ( $A, B, C$ are points on semi-circle and point charge $q$ is at the centre of semi-circle) \n![fig](/question-assets/ap-eapcet-pyq/img_910506e04d8dc1f754c0c268.png)",
       "questionType": "single_correct",
       "options": [
         "$W_A=W_B=W_C \\neq 0$",
@@ -38414,7 +38414,7 @@
         "$W_A>W_B>W_C$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qbtdz6/7774fdac-1c58-4ab6-96f4-ee160fa2e62e/81d17e20-f6ad-11ef-a19e-ddd2a6f74277/file-jaoe38c1m7qbtdz7.png?format=png)\n For the given situation, points $A, B$ and $C$ are at equipotential surface.\n\n$$ \\begin{array}{ll} \\text { i.e., } & V_A=V_B=V_C \\\\ \\therefore & W_A=W_B=W_C=0 \\end{array} $$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_cd891749c89eee73fd37c765.png)\n For the given situation, points $A, B$ and $C$ are at equipotential surface.\n\n$$ \\begin{array}{ll} \\text { i.e., } & V_A=V_B=V_C \\\\ \\therefore & W_A=W_B=W_C=0 \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38440,7 +38440,7 @@
         "$\\sqrt{4 \\pi \\varepsilon_0 g}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "In the given scenario, two particles with equal mass $ m $ and charge $ q $, separated by a distance of 16 cm, are in a state where they do not experience any net force. This implies that the electrostatic force and gravitational force between the particles are equal and opposite.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qb4yoe/902d8a6e-8b0c-49d1-8d30-164dff98c813/da949ae0-f6aa-11ef-a19e-ddd2a6f74277/file-jaoe38c1m7qb4yof.png?format=png)\n\nInitially, the electrostatic force ($ F_c $) between the particles is given by Coulomb's Law:\n\n$ F_c = \\frac{1}{4 \\pi \\varepsilon_0} \\frac{q^2}{r^2} $\n\nwhere $ \\varepsilon_0 $ is the permittivity of free space, $ q $ is the charge, and $ r $ is the separation distance.\n\nThe gravitational force ($ F_g $) can be expressed using Newton's Law of Gravitation:\n\n$ F_g = \\frac{G m^2}{r^2} $\n\nwhere $ G $ is the universal gravitational constant and $ m $ is the mass of each particle.\n\nAccording to the problem, $ F_c = F_g $. Therefore, we equate the two equations:\n\n$ \\frac{1}{4 \\pi \\varepsilon_0} \\frac{q^2}{r^2} = \\frac{G m^2}{r^2} $\n\nCanceling $ r^2 $ from both sides:\n\n$ \\frac{q^2}{4 \\pi \\varepsilon_0} = G m^2 $\n\nThis simplifies to:\n\n$ \\frac{q^2}{m^2} = 4 \\pi \\varepsilon_0 G $\n\nTaking the square root of both sides gives us:\n\n$ \\frac{q}{m} = \\sqrt{4 \\pi \\varepsilon_0 G} $\n\nThis expression gives the value of $\\frac{q}{m}$ in terms of known constants.",
+      "explanation": "In the given scenario, two particles with equal mass $ m $ and charge $ q $, separated by a distance of 16 cm, are in a state where they do not experience any net force. This implies that the electrostatic force and gravitational force between the particles are equal and opposite.\n\n![fig](/question-assets/ap-eapcet-pyq/img_0b54ba11daf7460040015d8f.png)\n\nInitially, the electrostatic force ($ F_c $) between the particles is given by Coulomb's Law:\n\n$ F_c = \\frac{1}{4 \\pi \\varepsilon_0} \\frac{q^2}{r^2} $\n\nwhere $ \\varepsilon_0 $ is the permittivity of free space, $ q $ is the charge, and $ r $ is the separation distance.\n\nThe gravitational force ($ F_g $) can be expressed using Newton's Law of Gravitation:\n\n$ F_g = \\frac{G m^2}{r^2} $\n\nwhere $ G $ is the universal gravitational constant and $ m $ is the mass of each particle.\n\nAccording to the problem, $ F_c = F_g $. Therefore, we equate the two equations:\n\n$ \\frac{1}{4 \\pi \\varepsilon_0} \\frac{q^2}{r^2} = \\frac{G m^2}{r^2} $\n\nCanceling $ r^2 $ from both sides:\n\n$ \\frac{q^2}{4 \\pi \\varepsilon_0} = G m^2 $\n\nThis simplifies to:\n\n$ \\frac{q^2}{m^2} = 4 \\pi \\varepsilon_0 G $\n\nTaking the square root of both sides gives us:\n\n$ \\frac{q}{m} = \\sqrt{4 \\pi \\varepsilon_0 G} $\n\nThis expression gives the value of $\\frac{q}{m}$ in terms of known constants.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38466,7 +38466,7 @@
         "$S_3 \\cos \\theta+S_1=S_2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qamta9/6df01a23-b747-41cd-a029-bb512d31f97d/e1d9a310-f6a8-11ef-a19e-ddd2a6f74277/file-jaoe38c1m7qamtaa.png?format=png)\n \n\n$\\begin{array}{lc} & S_1 \\cos (\\pi-\\theta) l+S_2 l=S_3 l \\\\ \\Rightarrow & -S_1 \\cos \\theta+S_2=S_3 \\\\ \\Rightarrow & S_1 \\cos \\theta+S_3=S_2\\end{array}$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_ebb9fc4b309c7b108367e289.png)\n \n\n$\\begin{array}{lc} & S_1 \\cos (\\pi-\\theta) l+S_2 l=S_3 l \\\\ \\Rightarrow & -S_1 \\cos \\theta+S_2=S_3 \\\\ \\Rightarrow & S_1 \\cos \\theta+S_3=S_2\\end{array}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38648,7 +38648,7 @@
         "9 s"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7q9d8fl/bbe1fdf4-9e89-47e2-b88d-e66773bea750/ee549f00-f6a3-11ef-9708-152795a4064a/file-jaoe38c1m7q9d8fm.png?format=png)\n Given, Linear density of rope\n\n$$ =0.5 \\mathrm{~kg} \\mathrm{~m}^{-1} $$\n\nSo, mass of rope $\\Rightarrow m=\\lambda \\cdot l$\n\n$$ m=0.5 \\times 3=1.5 \\mathrm{~kg} $$\n\n$\\therefore$ Total mass of system,\n\n$$ m=18.5+1.5=20 \\mathrm{~kg} $$\n\nAcceleration, $a=\\frac{F}{m}=\\frac{40}{20}=2 \\mathrm{~m} / \\mathrm{s}^2$\n\nDistance, $s=u t+\\frac{1}{2} a t^2$\n\n$$ \\begin{aligned} & s=\\frac{1}{2} a t^2 \\quad(\\because u=0 \\text { given }) \\\\ & \\frac{2 \\times 9}{2}=t^2 \\Rightarrow t=3 \\mathrm{~s} \\end{aligned} $$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_7ae57d3997d66cd03c35f561.png)\n Given, Linear density of rope\n\n$$ =0.5 \\mathrm{~kg} \\mathrm{~m}^{-1} $$\n\nSo, mass of rope $\\Rightarrow m=\\lambda \\cdot l$\n\n$$ m=0.5 \\times 3=1.5 \\mathrm{~kg} $$\n\n$\\therefore$ Total mass of system,\n\n$$ m=18.5+1.5=20 \\mathrm{~kg} $$\n\nAcceleration, $a=\\frac{F}{m}=\\frac{40}{20}=2 \\mathrm{~m} / \\mathrm{s}^2$\n\nDistance, $s=u t+\\frac{1}{2} a t^2$\n\n$$ \\begin{aligned} & s=\\frac{1}{2} a t^2 \\quad(\\because u=0 \\text { given }) \\\\ & \\frac{2 \\times 9}{2}=t^2 \\Rightarrow t=3 \\mathrm{~s} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38821,7 +38821,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "A wire shaped in a regular hexagon of side 2 cm carries a current of 4 A . The magnetic field at the centre of hexagon is \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7qwzmpi/44bcde06-f1b0-49e6-a67a-6a7908e618e6/4f215560-f700-11ef-b9a7-f94427949790/file-jaoe38c1m7qwzmpj.png?format=png)",
+      "questionText": "A wire shaped in a regular hexagon of side 2 cm carries a current of 4 A . The magnetic field at the centre of hexagon is \n![fig](/question-assets/ap-eapcet-pyq/img_491483475a2089d5c523e673.png)",
       "questionType": "single_correct",
       "options": [
         "$4 \\sqrt{3} \\times 10^{-5} \\mathrm{~T}$",
@@ -39084,13 +39084,13 @@
       "questionText": "An alcohol $X\\left(\\mathrm{C}_4 \\mathrm{H}_{10} \\mathrm{O}\\right)$ reacts with conc. HCl at room temperature to give $Y\\left(\\mathrm{C}_4 \\mathrm{H}_9 \\mathrm{Cl}\\right)$. Reaction of $X$ with copper at 573 K gave $Z$. What is $Z$ ?",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t4iko4/65e465d4-803b-4338-8ce7-59b094385711/4f21ce40-f837-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t4iko5.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t4ixse/048380b1-b261-4231-861d-d8c71741edd5/59441ae0-f837-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t4ixsf.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t4ja4r/f3c2bcaa-4569-4e69-8928-bfad509cb41b/62cd0db0-f837-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t4ja4s.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t4lxfn/57cffcb0-58f3-4c69-b3e4-6ac23c22deeb/ac6b7d30-f837-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t4lxfo.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_f4b7cc8afbfabe9682286300.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_af74059c17d1d28069a36c5c.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_644e728a45ff3a879ef70cd6.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_dbf014c3a6bed41a1d748a7a.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t5e189/0ef44fda-a5cf-421b-a27e-bfb751131d8d/ba01da90-f83a-11ef-b548-1b076d1efcc8/file-jaoe38c1m7t5e18a.png?format=png)",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_d2d3886b76b2bd3015a0ea83.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39107,11 +39107,11 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "$$\n\\text { What is } Y \\text { in the following reaction sequence? }\n$$ \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7trueug/c54391bd-2657-4b2e-a619-76c04fb93fe7/8a50a7b0-f892-11ef-9b23-f1ccba7e4472/file-jaoe38c1m7trueuj.png?format=png)",
+      "questionText": "$$\n\\text { What is } Y \\text { in the following reaction sequence? }\n$$ \n\n![fig](/question-assets/ap-eapcet-pyq/img_7d3fa441d76fd2355d7aff73.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7trywlg/06c963d3-4c7f-4116-818a-4212c8dc7103/0742e440-f893-11ef-9b23-f1ccba7e4472/file-jaoe38c1m7trywlh.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ts1w7z/afca5456-d5a2-4ee6-9731-9ae61254c72d/5a664ef0-f893-11ef-9b23-f1ccba7e4472/file-jaoe38c1m7ts1w80.png?format=png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_53989257d4ee3164e83a837e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_0ddf97a815c7913d8436933b.png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ttayjv/d3428e1e-54cd-4668-b75d-9c542c2a105d/3f9c73b0-f898-11ef-81bc-b32719a54366/file-jaoe38c1m7ttayjw.png?format=png)",
         "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ts728z/0350c4ae-ac76-40af-86f1-2fe3f8bd0e76/ea1a0730-f893-11ef-9b23-f1ccba7e4472/file-jaoe38c1m7ts7290.png?format=png)"
       ],
@@ -39237,7 +39237,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "Identify the amino acid which has \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7szvzb1/a0d22db2-f588-4661-8c04-8d9e3aee1dce/364fc2d0-f825-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7szvzb2.png?format=png)",
+      "questionText": "Identify the amino acid which has \n\n![fig](/question-assets/ap-eapcet-pyq/img_2529ff7d0aa684edc4a6a4c8.png)",
       "questionType": "single_correct",
       "options": [
         "alanine",
@@ -39246,7 +39246,7 @@
         "aspartic acid"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The asparagine amino acid consists of an alpha-amino group $\\left(-\\mathrm{NH}_2\\right)$, an alpha carboxylic group $(-\\mathrm{COOH})$ and a side chain of\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t0bdwy/057c19d5-3165-4e7a-82bb-eca83e5246a5/e2bbd120-f826-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7t0bdwz.png?format=png)",
+      "explanation": "The asparagine amino acid consists of an alpha-amino group $\\left(-\\mathrm{NH}_2\\right)$, an alpha carboxylic group $(-\\mathrm{COOH})$ and a side chain of\n\n![fig](/question-assets/ap-eapcet-pyq/img_71b7cdd56e6848138f611c0b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39272,7 +39272,7 @@
         "$\\mathrm{XeF}_6, \\mathrm{IF}_7$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rk9x6s/6692ad9b-dfc9-4dc9-a52c-d5a572ab347a/5f49a040-f75b-11ef-a750-8176fcddbc78/file-jaoe38c1m7rk9x6t.png?format=png)\nHence, $\\mathrm{XeF}_6$ and $\\mathrm{IF}_7$ have same hybridisation of their central atoms.",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_d93f1167468d1d8b9a3fdd3c.png)\nHence, $\\mathrm{XeF}_6$ and $\\mathrm{IF}_7$ have same hybridisation of their central atoms.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39298,7 +39298,7 @@
         "$\\mathrm{XeF}_2<\\mathrm{ClF}_3<\\mathrm{SnCl}_2<\\mathrm{SO}_3$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The correct order is $\\mathrm{SO}_3<\\mathrm{SnCl}_2<\\mathrm{ClF}_3<\\mathrm{XeF}_2$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rno0se/846b2224-51b5-402b-91f7-09ad20774262/a2c89ad0-f768-11ef-80ff-c944ec69f489/file-jaoe38c1m7rno0sf.png?format=png)",
+      "explanation": "The correct order is $\\mathrm{SO}_3<\\mathrm{SnCl}_2<\\mathrm{ClF}_3<\\mathrm{XeF}_2$.\n\n![fig](/question-assets/ap-eapcet-pyq/img_f573cc713cf99e9166ea710a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39393,7 +39393,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "The structure given below represents \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t0nbrv/f00891b9-31dd-42fc-a80d-e6e83cad9f2b/2eca12b0-f828-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7t0nbrw.png?format=png)",
+      "questionText": "The structure given below represents \n\n![fig](/question-assets/ap-eapcet-pyq/img_4ec6444d91e938e5f81da249.png)",
       "questionType": "single_correct",
       "options": [
         "salvarsan",
@@ -39454,7 +39454,7 @@
         "$5.92 \\mathrm{BM}, 2.84 \\mathrm{BM}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Complex $\\left[\\mathrm{Mn}(\\mathrm{CN})_6\\right]^{3-}$, oxidation state of $\\mathrm{Mn}=+3$\n\n$$ \\mathrm{Mn}^{3+}:[\\mathrm{Ar}] 3 d^4 4 s^0 $$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7sewphz/f8144b10-f33d-4c94-8bd6-f89cfabe0a17/2ad53270-f7d3-11ef-9782-51a0363420ab/file-jaoe38c1m7sewpi0.png?format=png)\n\nIt has 2 unpaired electrons.\n\nSpin only magnetic moment is given by\n\n$$ \\begin{aligned} \\mu_s & =\\sqrt{n(n+2)} \\\\ \\Rightarrow \\mu_s & =\\sqrt{2(2+2)}=\\sqrt{8} \\text { or } \\mu_s=2.84 \\mathrm{BM} \\end{aligned} $$\n\nFor complex, $\\left[\\mathrm{Co}\\left(\\mathrm{C}_2 \\mathrm{O}_4\\right)_3\\right]^{3-}$, oxidation state of $\\mathrm{Co}=+3$\n\n$$ \\mathrm{Co}^{3+}=1 s^2 2 s^2 2 p^6 3 s^2 3 p^6 3 d^6 $$\n\nSince oxalate is a strong field ligand, pairing will occur. There is no unpaired electrons ( $n=0$ ).\n\n$$ \\text { Hence, } \\mu_s=0 $$",
+      "explanation": "Complex $\\left[\\mathrm{Mn}(\\mathrm{CN})_6\\right]^{3-}$, oxidation state of $\\mathrm{Mn}=+3$\n\n$$ \\mathrm{Mn}^{3+}:[\\mathrm{Ar}] 3 d^4 4 s^0 $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_fbea9ec5489ddfd69ca08d2c.png)\n\nIt has 2 unpaired electrons.\n\nSpin only magnetic moment is given by\n\n$$ \\begin{aligned} \\mu_s & =\\sqrt{n(n+2)} \\\\ \\Rightarrow \\mu_s & =\\sqrt{2(2+2)}=\\sqrt{8} \\text { or } \\mu_s=2.84 \\mathrm{BM} \\end{aligned} $$\n\nFor complex, $\\left[\\mathrm{Co}\\left(\\mathrm{C}_2 \\mathrm{O}_4\\right)_3\\right]^{3-}$, oxidation state of $\\mathrm{Co}=+3$\n\n$$ \\mathrm{Co}^{3+}=1 s^2 2 s^2 2 p^6 3 s^2 3 p^6 3 d^6 $$\n\nSince oxalate is a strong field ligand, pairing will occur. There is no unpaired electrons ( $n=0$ ).\n\n$$ \\text { Hence, } \\mu_s=0 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39532,7 +39532,7 @@
         "Heterocyclic aromatic compound."
       ],
       "correctOptionIndex": 1,
-      "explanation": "Tropolone is an example of non-benzenoid aromatic compound.\n\nTropolone is an organic compound that is pale yellow in colour. It is a seven-membered cyclic ring.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7sc3yhp/dc8e4848-059f-487e-835e-2bf6ecf7ed24/390e40d0-f7c8-11ef-a7e3-ff9ac67b1e38/file-jaoe38c1m7sc3yhq.png?format=png)",
+      "explanation": "Tropolone is an example of non-benzenoid aromatic compound.\n\nTropolone is an organic compound that is pale yellow in colour. It is a seven-membered cyclic ring.\n\n![fig](/question-assets/ap-eapcet-pyq/img_aab621395739691c85348689.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39552,13 +39552,13 @@
       "questionText": "Identify the Swarts reaction from the following",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t2xb69/f9b7bf89-d792-4ff2-a872-5427efba4d44/16ace410-f831-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t2xb6a.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t37do8/fb54dfbe-b04e-4731-859c-c7ef6f6f785f/2eb28780-f832-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t37do9.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t3i23m/d0a67aee-9314-4ab7-a2aa-af8411d80840/57a89020-f833-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t3i23n.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t3ts9j/14510516-36ce-4269-9b64-60977a7252b0/9dc53670-f834-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t3ts9k.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_386a576966aafa947656b991.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_0a29ed5f2ccd3b28dd7edaac.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_201056487e7b716c909ed39b.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_f6b936a45c90a4154119038d.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "When alkyl chloride/bromide is heated in presence of fluoride of same heavy metal alkyl fluoride is obtained. This reaction is named as Swarts reaction.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t41t1s/5809777d-f9c3-4828-8891-29e08d9f3e3b/7cd98500-f835-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t41t1t.png?format=png)",
+      "explanation": "When alkyl chloride/bromide is heated in presence of fluoride of same heavy metal alkyl fluoride is obtained. This reaction is named as Swarts reaction.\n\n![fig](/question-assets/ap-eapcet-pyq/img_594208c2b070d36aab338274.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39575,7 +39575,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "The major product $(X)$ formed in the given reaction is an example of \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t0zn7v/cd6ecd41-b3a0-48f7-99ef-d898df1a07cb/8556f1b0-f829-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7t0zn7w.png?format=png)",
+      "questionText": "The major product $(X)$ formed in the given reaction is an example of \n\n![fig](/question-assets/ap-eapcet-pyq/img_32ee9084150d370f9236c8e5.png)",
       "questionType": "single_correct",
       "options": [
         "secondary alkyl halide",
@@ -39584,7 +39584,7 @@
         "benzylic halide"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7t2lri4/1ea3612d-2133-4091-a7a2-24f23f3c652b/d5946bc0-f82f-11ef-8565-4fc7ebf38df0/file-jaoe38c1m7t2lri5.png?format=png)",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_c5c5e32b25bcc88822a2a6f3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39604,13 +39604,13 @@
       "questionText": "What are $X$ and $Y$ respectively in the following reaction sequence?\n\n$$ \\text { Isopentane } \\xrightarrow{\\mathrm{KMnO}_4} X \\xrightarrow{\\text { Dehydration }} Y \\text { Major } $$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7scfq6b/42372c2f-0573-480f-aa25-89bf5e8a2a3e/80575930-f7c9-11ef-a7e3-ff9ac67b1e38/file-jaoe38c1m7scfq6c.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7scr71y/82f01238-a8be-4e74-bd06-d19ca333a072/bf47c160-f7ca-11ef-a7e3-ff9ac67b1e38/file-jaoe38c1m7scr71z.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7scz15r/45d3fcff-8518-471a-a342-73b8f165115b/993342f0-f7cb-11ef-a7e3-ff9ac67b1e38/file-jaoe38c1m7scz15s.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7sd4i2o/4015af1e-a4d2-439b-8136-046b39775003/314fd800-f7cc-11ef-a7e3-ff9ac67b1e38/file-jaoe38c1m7sd4i2p.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_1d9636ff76d7af076c921287.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_be949df46f6d6a7d26a9acbd.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_f7f281a0268285c0730916d4.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_9cd17f9f96a9e003a82959a8.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The complete reaction is as follows, \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7sdrdob/e18c4f59-c60e-45e2-a216-f6ddeab9ee2a/ad862cb0-f7ce-11ef-97b6-c900bc23d516/file-jaoe38c1m7sdrdoc.png?format=png)",
+      "explanation": "The complete reaction is as follows, \n\n![fig](/question-assets/ap-eapcet-pyq/img_afcd44c3cc34351e1bcf6c9a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39864,10 +39864,10 @@
       "questionText": "PHBV is a biodegradable polymer of two monomers $X$ and $Y . X$ and $Y$ respectively are.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7sz6hrz/8b6b0804-2b49-40f8-9ef8-0180c3cc9684/718ac0f0-f822-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7sz6hs0.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7szbhq7/c603a63e-a53e-494b-bf55-c2409f4f46de/fc8cb0f0-f822-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7szbhq8.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7szfep0/e4537aaf-04d9-4e5f-81c8-41781d8d35ae/69716e40-f823-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7szfep1.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7szku0b/9ab08fa3-1fd1-41e2-846b-9436ccc9fd79/00518bb0-f824-11ef-8fee-a3fba03bd34c/file-jaoe38c1m7szku0c.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_2fdcfab6f1b7924181f9ba98.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_d5e9aa7e8efb0a88b26802a2.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_893bb077aaf3529ac1402308.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_8478ba8f1cdf482a487482a3.png)"
       ],
       "correctOptionIndex": 1,
       "explanation": "PHBV (IUPAC name) 3-hydroxybutyrate-CO- 3 hydroxy valerate) is a polyhydroxy alkanoate type polymer. The monomers are\n\n(i) 3 hydroxybutyrate ( 3 HB )\n\n$$ X=\\mathrm{CH}_3-\\mathrm{CH}(\\mathrm{OH})-\\mathrm{CH}_2 \\mathrm{CO}_2 \\mathrm{H} $$\n\n(ii) 3 hydroxyvalerate ( 3 HV )\n\n$$ Y=\\mathrm{C}_2 \\mathrm{H}_5 \\mathrm{CH}(\\mathrm{OH}) \\mathrm{CH}_2 \\mathrm{CO}_2 \\mathrm{H} $$",
@@ -40000,7 +40000,7 @@
         "$T_3>T_2>T_1$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Velocity of gas is given by\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rpb4v9/4aa80f02-8d4b-4d9b-b770-42e5e0e3e39c/0eacc950-f76f-11ef-a0e5-8dc67a765a54/file-jaoe38c1m7rpb4va.png?format=png)\n\n$$ v_{\\mathrm{MF}}=\\sqrt{\\frac{2 R T}{M}} \\quad \\text { or } \\quad v_{\\mathrm{MP}} \\propto \\sqrt{\\frac{T}{M}} $$\n\nAs the temperature is increased, the value of most probable speed increases but fraction of particles passing most probable speed decreases.\n\nHence, $T_2>T_1>T_3$",
+      "explanation": "Velocity of gas is given by\n\n![fig](/question-assets/ap-eapcet-pyq/img_1d96c2e77e4f49536bcdd25d.png)\n\n$$ v_{\\mathrm{MF}}=\\sqrt{\\frac{2 R T}{M}} \\quad \\text { or } \\quad v_{\\mathrm{MP}} \\propto \\sqrt{\\frac{T}{M}} $$\n\nAs the temperature is increased, the value of most probable speed increases but fraction of particles passing most probable speed decreases.\n\nHence, $T_2>T_1>T_3$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40095,16 +40095,16 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 19Th May Evening Shift",
-      "questionText": "A thermodynamic process $(B \\rightarrow E)$ was completed as shown below. The work done is equal to area under the limits \n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rpvn1m/55f46c2b-6597-469d-872a-49a3cf0644f1/48e61ca0-f771-11ef-a0e5-8dc67a765a54/file-jaoe38c1m7rpvn1n.png?format=png)",
+      "questionText": "A thermodynamic process $(B \\rightarrow E)$ was completed as shown below. The work done is equal to area under the limits \n![fig](/question-assets/ap-eapcet-pyq/img_e759fa4e302a5bf15c58f2e3.png)",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rq540j/ae81b090-1363-441b-8897-e62c3f0683ba/504a6540-f772-11ef-a0e5-8dc67a765a54/file-jaoe38c1m7rq540l.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rqa9ma/063dbc45-c27e-41f3-81d1-00b636093e63/dfaa5830-f772-11ef-a0e5-8dc67a765a54/file-jaoe38c1m7rqa9mb.png?format=png)",
-        "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rqehu8/4a750cca-09b0-4bdd-9c75-814e9cf93349/55406d00-f773-11ef-a0e5-8dc67a765a54/file-jaoe38c1m7rqehu9.png?format=png)",
-        "Image\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rqi65m/9ac47942-8c67-422d-985d-a27212c182c8/bb7680a0-f773-11ef-a0e5-8dc67a765a54/file-jaoe38c1m7rqi65n.png?format=png)"
+        "![fig](/question-assets/ap-eapcet-pyq/img_3b0f355b842d8e3ad7fa0e94.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_e0b9ddf1ce383691ea7cbf2e.png)",
+        "![fig](/question-assets/ap-eapcet-pyq/img_0d512e17dffb686aa990a36e.png)",
+        "Image\n![fig](/question-assets/ap-eapcet-pyq/img_f8ab7368c2245825d93e9ef1.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "From the $p V$ graph, we can observe that it is an isothermal process.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7rr4wme/542488ef-ab61-4710-9c67-2f4ded104693/33b55c60-f776-11ef-98fc-256175e83631/file-jaoe38c1m7rr4wmf.png?format=png)\n\nThe graph is of isothermal expansion.\n\nInitial state, $p_A$ and $V_C$ as point $B$\n\nFinal state, $p_F$ and $V_D$ at point $E$.\n\nSo, work done is area under curve of isothermal expansion.\n\n$\\therefore$ Workdone $=$ Area of $B \\rightarrow C \\rightarrow D \\rightarrow E$",
+      "explanation": "From the $p V$ graph, we can observe that it is an isothermal process.\n\n![fig](/question-assets/ap-eapcet-pyq/img_c6c47dc0ab3efbedd4965976.png)\n\nThe graph is of isothermal expansion.\n\nInitial state, $p_A$ and $V_C$ as point $B$\n\nFinal state, $p_F$ and $V_D$ at point $E$.\n\nSo, work done is area under curve of isothermal expansion.\n\n$\\therefore$ Workdone $=$ Area of $B \\rightarrow C \\rightarrow D \\rightarrow E$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40234,7 +40234,7 @@
         "$a^2\\left(\\frac{\\pi^2}{4}-\\frac{1}{3}\\right)$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given the problem of finding the area of a region bounded by a circle and a parabola, let's explore how to calculate it.\n\nThe equation of the circle is:\n\n$ x^2 + y^2 = 2ax $\n\nThis can be rewritten by completing the square for $x$:\n\n$ (x-a)^2 + y^2 = a^2 $\n\nThe equation of the parabola is:\n\n$ y^2 = ax $\n\nFinding Points of Intersection:\n\nTo find the intersection points between the circle and the parabola, we set:\n\n$ x^2 + ax = 2ax $\n\n$ x^2 - ax = 0 $\n\n$ x(x-a) = 0 $\n\nThus, $x = 0$ or $x = a$.\n\nFor $x = 0$, substituting in the parabola $y^2 = ax$, we get $y = 0$.\n\nFor $x = a$, substituting in the parabola $y^2 = ax$, we get $y = \\pm a$.\n\nThus, the points of intersection are $(0, 0)$, $(a, a)$, and $(a, -a)$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7niu14p/d71cab1e-711e-4218-bf47-6ed17292e518/99a8e290-f522-11ef-b71d-3b04b01b26a7/file-jaoe38c1m7niu14q.png?format=png)\n\nCalculating the Area:\n\nWe need to integrate the area between the circle and the parabola from $x = 0$ to $x = a$:\n\n$ \\text{Required Area} = \\int_0^a \\left( \\sqrt{a^2 - (x-a)^2} - \\sqrt{a} \\sqrt{x} \\right) \\, dx  $\n\nThis evaluates to:\n\n$ = \\left[ \\frac{x-a}{2} \\sqrt{a^2-(x-a)^2} + \\frac{a^2}{2} \\sin^{-1}\\left(\\frac{x-a}{a}\\right) - \\sqrt{a} \\times \\frac{2}{3} x^{\\frac{3}{2}} \\right]_0^a $\n\n$ = \\left[ -\\sqrt{a} \\cdot a^{\\frac{3}{2}} \\times \\frac{2}{3} - \\frac{a^2}{2} \\cdot \\sin^{-1}(-1) \\right] $\n\n$ = -\\frac{2}{3} a^2 + \\frac{a^2}{2} \\times \\frac{\\pi}{2} $\n\nTherefore, the area of the smaller region lying above the $X$-axis is:\n\n$ a^2 \\left(\\frac{\\pi}{4} - \\frac{2}{3}\\right) $",
+      "explanation": "Given the problem of finding the area of a region bounded by a circle and a parabola, let's explore how to calculate it.\n\nThe equation of the circle is:\n\n$ x^2 + y^2 = 2ax $\n\nThis can be rewritten by completing the square for $x$:\n\n$ (x-a)^2 + y^2 = a^2 $\n\nThe equation of the parabola is:\n\n$ y^2 = ax $\n\nFinding Points of Intersection:\n\nTo find the intersection points between the circle and the parabola, we set:\n\n$ x^2 + ax = 2ax $\n\n$ x^2 - ax = 0 $\n\n$ x(x-a) = 0 $\n\nThus, $x = 0$ or $x = a$.\n\nFor $x = 0$, substituting in the parabola $y^2 = ax$, we get $y = 0$.\n\nFor $x = a$, substituting in the parabola $y^2 = ax$, we get $y = \\pm a$.\n\nThus, the points of intersection are $(0, 0)$, $(a, a)$, and $(a, -a)$.\n\n![fig](/question-assets/ap-eapcet-pyq/img_d07c51673a6e4f8cb383482c.png)\n\nCalculating the Area:\n\nWe need to integrate the area between the circle and the parabola from $x = 0$ to $x = a$:\n\n$ \\text{Required Area} = \\int_0^a \\left( \\sqrt{a^2 - (x-a)^2} - \\sqrt{a} \\sqrt{x} \\right) \\, dx  $\n\nThis evaluates to:\n\n$ = \\left[ \\frac{x-a}{2} \\sqrt{a^2-(x-a)^2} + \\frac{a^2}{2} \\sin^{-1}\\left(\\frac{x-a}{a}\\right) - \\sqrt{a} \\times \\frac{2}{3} x^{\\frac{3}{2}} \\right]_0^a $\n\n$ = \\left[ -\\sqrt{a} \\cdot a^{\\frac{3}{2}} \\times \\frac{2}{3} - \\frac{a^2}{2} \\cdot \\sin^{-1}(-1) \\right] $\n\n$ = -\\frac{2}{3} a^2 + \\frac{a^2}{2} \\times \\frac{\\pi}{2} $\n\nTherefore, the area of the smaller region lying above the $X$-axis is:\n\n$ a^2 \\left(\\frac{\\pi}{4} - \\frac{2}{3}\\right) $",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40442,7 +40442,7 @@
         "$\\frac{\\pi}{4}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$\\ \\frac{z-2 i}{z-2}$ is purely imaginary\n\nLet $z=x+i y$\n\n$$ \\therefore \\frac{x+i y-2 i}{x+i y-2}=\\frac{x+i(y-2)}{(x-2)+i y} \\times \\frac{(x-2)-i y}{(x-2)-i y} $$\n\nReal part of $\\frac{z-2 i}{z-2}=0$\n\n$$ x(x-2)+y(y-2)=0 $$\n\n$$ \\Rightarrow \\quad x^2+y^2-2 x-2 y=0 $$\n\n$\\Rightarrow(x-1)^2+(y-1)^2=2$, which is equation of circle with radius $\\sqrt{2}$ units.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7nez5fg/97d80a23-5d56-4942-973f-b68227153903/8382b5e0-f513-11ef-a026-0364ba2de6b0/file-jaoe38c1m7nez5fi.png?format=png)\n\nRequired area $=\\frac{1}{2} \\times 2 \\times 2+\\frac{\\pi}{2}(\\sqrt{2})^2=(2+\\pi)$ sq units",
+      "explanation": "$\\ \\frac{z-2 i}{z-2}$ is purely imaginary\n\nLet $z=x+i y$\n\n$$ \\therefore \\frac{x+i y-2 i}{x+i y-2}=\\frac{x+i(y-2)}{(x-2)+i y} \\times \\frac{(x-2)-i y}{(x-2)-i y} $$\n\nReal part of $\\frac{z-2 i}{z-2}=0$\n\n$$ x(x-2)+y(y-2)=0 $$\n\n$$ \\Rightarrow \\quad x^2+y^2-2 x-2 y=0 $$\n\n$\\Rightarrow(x-1)^2+(y-1)^2=2$, which is equation of circle with radius $\\sqrt{2}$ units.\n\n![fig](/question-assets/ap-eapcet-pyq/img_ae9e0052430ae7c1a6a7baaf.png)\n\nRequired area $=\\frac{1}{2} \\times 2 \\times 2+\\frac{\\pi}{2}(\\sqrt{2})^2=(2+\\pi)$ sq units",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41040,7 +41040,7 @@
         "$f(x)$ is not differentiable at three values of $x$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The graph of $f(x)=\\min \\left\\{x, x^2\\right\\}$ is shown alongside.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7nhte4o/325d2921-f5bd-4e41-9e4b-7cf4c33a163b/9ec35480-f51e-11ef-83e6-65e7d32a3489/file-jaoe38c1m7nhte4p.png?format=png)\n\nFrom the diagram, it is clear that $f(x)$ is continuous everywhere but $f(x)$ is not differentiable but $x=0$ and $x=1$.\n\n$$ f(x)= \\begin{cases}x, & \\text { if } x<0 \\\\ x^2, & \\text { if } 01\\end{cases} $$\n\nFor $x>1, f^{\\prime}(x)=1$",
+      "explanation": "The graph of $f(x)=\\min \\left\\{x, x^2\\right\\}$ is shown alongside.\n\n![fig](/question-assets/ap-eapcet-pyq/img_3a72dd2812b284888207c705.png)\n\nFrom the diagram, it is clear that $f(x)$ is continuous everywhere but $f(x)$ is not differentiable but $x=0$ and $x=1$.\n\n$$ f(x)= \\begin{cases}x, & \\text { if } x<0 \\\\ x^2, & \\text { if } 01\\end{cases} $$\n\nFor $x>1, f^{\\prime}(x)=1$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41768,7 +41768,7 @@
         "$a+5$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The coordinate of $P$ be $(a, b)$ But, $P$ is on the $Y$-axis so $P=(0, b)$\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ngef3i/434256e9-33e5-4372-ac64-bfdda220a734/153e80e0-f519-11ef-8d68-fb72aeaf6750/file-jaoe38c1m7ngef3j.png?format=png)\n\n$\\therefore$ Angle which $P Q$ makes with $X$-axis is same as angle which $P R$ makes with $X$-axis.\n\n$$ \\begin{aligned} \\frac{3-b}{2-0} & =-\\left(\\frac{2-b}{3-0}\\right) \\\\ \\Rightarrow \\quad 9-3 b & =-4+2 b \\Rightarrow 5 b=13 \\end{aligned} $$\n\nNow, form the option $5 b=a+13$\n\n$$ [\\because a=0] $$",
+      "explanation": "The coordinate of $P$ be $(a, b)$ But, $P$ is on the $Y$-axis so $P=(0, b)$\n\n![fig](/question-assets/ap-eapcet-pyq/img_6a49a1a52f4355ff160a6f45.png)\n\n$\\therefore$ Angle which $P Q$ makes with $X$-axis is same as angle which $P R$ makes with $X$-axis.\n\n$$ \\begin{aligned} \\frac{3-b}{2-0} & =-\\left(\\frac{2-b}{3-0}\\right) \\\\ \\Rightarrow \\quad 9-3 b & =-4+2 b \\Rightarrow 5 b=13 \\end{aligned} $$\n\nNow, form the option $5 b=a+13$\n\n$$ [\\because a=0] $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41846,7 +41846,7 @@
         "$\\frac{2 \\sqrt{6}}{3}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Let $A E$ bisects $\\angle B A C$.\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7ngpvqz/20561065-223c-432b-9dc6-7fa3aa429d25/54020cb0-f51a-11ef-8d68-fb72aeaf6750/file-jaoe38c1m7ngpvr0.png?format=png)\n\n$$ \\begin{aligned} A B & =\\sqrt{(2-1)^2+(0-2)^2+(1-0)^2}=\\sqrt{6} \\\\ A C & =\\sqrt{(-3-1)^2+(0-2)^2+(2-0)^2} \\\\ & =\\sqrt{24}=2 \\sqrt{6} \\\\ \\frac{B E}{E C} & =\\frac{A B}{A C}=\\frac{\\sqrt{6}}{2 \\sqrt{6}}=\\frac{1}{2} \\end{aligned} $$\n\n$\\therefore E$ divides $B C$ in ratio 1:2\n\nBy section formula,\n\nCoordinate of $E$ is\n\n$$ \\begin{aligned} & \\left(\\frac{-3+4}{1+2}, \\frac{0+0}{1+2}, \\frac{2+2}{1+2}\\right) \\\\ & \\Rightarrow \\\\ & \\begin{aligned} & A B\\left.=\\sqrt{\\left(1-\\frac{1}{3}, 0, \\frac{4}{3}\\right)}\\right)^2+(2-0)^2+\\left(0-\\frac{4}{3}\\right)^2 \\\\ &=\\sqrt{\\frac{4}{9}+4+\\frac{16}{9}} \\\\ & \\quad=\\sqrt{\\frac{56}{9}}=\\frac{2 \\sqrt{14}}{3} \\end{aligned} \\end{aligned} $$",
+      "explanation": "Let $A E$ bisects $\\angle B A C$.\n\n![fig](/question-assets/ap-eapcet-pyq/img_9a8cb4e1a70549f3706c03e6.png)\n\n$$ \\begin{aligned} A B & =\\sqrt{(2-1)^2+(0-2)^2+(1-0)^2}=\\sqrt{6} \\\\ A C & =\\sqrt{(-3-1)^2+(0-2)^2+(2-0)^2} \\\\ & =\\sqrt{24}=2 \\sqrt{6} \\\\ \\frac{B E}{E C} & =\\frac{A B}{A C}=\\frac{\\sqrt{6}}{2 \\sqrt{6}}=\\frac{1}{2} \\end{aligned} $$\n\n$\\therefore E$ divides $B C$ in ratio 1:2\n\nBy section formula,\n\nCoordinate of $E$ is\n\n$$ \\begin{aligned} & \\left(\\frac{-3+4}{1+2}, \\frac{0+0}{1+2}, \\frac{2+2}{1+2}\\right) \\\\ & \\Rightarrow \\\\ & \\begin{aligned} & A B\\left.=\\sqrt{\\left(1-\\frac{1}{3}, 0, \\frac{4}{3}\\right)}\\right)^2+(2-0)^2+\\left(0-\\frac{4}{3}\\right)^2 \\\\ &=\\sqrt{\\frac{4}{9}+4+\\frac{16}{9}} \\\\ & \\quad=\\sqrt{\\frac{56}{9}}=\\frac{2 \\sqrt{14}}{3} \\end{aligned} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41898,7 +41898,7 @@
         "8"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Equation of line joining $(0,2,4)$ and $(3,0,1)$ is\n\n$$ \\frac{x}{3}=\\frac{y-2}{-2}=\\frac{z-4}{-3}=k $$\n\nLet coordinate of foot of perpendicular be $M$ ( $3 k, 2-2 k, 4-3 k$ )\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7nh4dub/02ef4fac-6fec-4e48-a7f8-e06c0fcb7307/e7500d40-f51b-11ef-8d68-fb72aeaf6750/file-jaoe38c1m7nh4duc.png?format=png)\n\nDirection ratio of $B C=\\langle 3,-2,-3\\rangle$\n\nDirection ratio of\n\n$$ A M=<3 k+1,1-2 k, 4-3 k\\rangle $$\n\nAs $A M$ and $B C$ are perpendicular\n\n$$ \\begin{aligned} & 3(3 k+1)-2(1-2 k)-3(4-3 k)=0 \\\\ & 9 k+3-2+4 k-12+9 k=0 \\\\ & 22 k-11=0 \\\\ & \\quad k=\\frac{1}{2} \\end{aligned} $$\n\n$\\therefore$ Coordinate of $M$ is $\\left(\\frac{3}{2}, 1, \\frac{5}{2}\\right)$\n\n$$ \\begin{aligned} & \\text { Hence, required length }=A M \\\\ & =\\sqrt{\\left(-1-\\frac{3}{2}\\right)^2+(1-1)^2+\\left(0-\\frac{5}{2}\\right)^2} \\\\ & =\\sqrt{\\frac{25}{4}+\\frac{25}{4}}=\\sqrt{2} \\times \\frac{5}{2}=\\frac{5}{\\sqrt{2}} \\end{aligned} $$",
+      "explanation": "Equation of line joining $(0,2,4)$ and $(3,0,1)$ is\n\n$$ \\frac{x}{3}=\\frac{y-2}{-2}=\\frac{z-4}{-3}=k $$\n\nLet coordinate of foot of perpendicular be $M$ ( $3 k, 2-2 k, 4-3 k$ )\n\n![fig](/question-assets/ap-eapcet-pyq/img_9f83f7cdfccebbbfa1f1ec9e.png)\n\nDirection ratio of $B C=\\langle 3,-2,-3\\rangle$\n\nDirection ratio of\n\n$$ A M=<3 k+1,1-2 k, 4-3 k\\rangle $$\n\nAs $A M$ and $B C$ are perpendicular\n\n$$ \\begin{aligned} & 3(3 k+1)-2(1-2 k)-3(4-3 k)=0 \\\\ & 9 k+3-2+4 k-12+9 k=0 \\\\ & 22 k-11=0 \\\\ & \\quad k=\\frac{1}{2} \\end{aligned} $$\n\n$\\therefore$ Coordinate of $M$ is $\\left(\\frac{3}{2}, 1, \\frac{5}{2}\\right)$\n\n$$ \\begin{aligned} & \\text { Hence, required length }=A M \\\\ & =\\sqrt{\\left(-1-\\frac{3}{2}\\right)^2+(1-1)^2+\\left(0-\\frac{5}{2}\\right)^2} \\\\ & =\\sqrt{\\frac{25}{4}+\\frac{25}{4}}=\\sqrt{2} \\times \\frac{5}{2}=\\frac{5}{\\sqrt{2}} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42080,7 +42080,7 @@
         "$L M-M N+N R$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1m7nfnrpu/8c71eca8-5f8d-4bb5-b79e-fb66b9072dea/30256f20-f516-11ef-8daa-0d7402f6183c/file-jaoe38c1m7nfnrpv.png?format=png)\nBy mid-point 5 theorem,\n\n$$ L N=Q M=\\frac{1}{2} Q R $$\n\n$\\begin{gathered}L M=N R=\\frac{1}{2} P R \\\\ M N=Q L=\\frac{1}{2} P Q \\\\ \\mathbf{Q M}+\\mathbf{L N}+\\mathbf{M L}+\\mathbf{R N}-\\mathbf{M N}-\\mathbf{Q L} \\\\ = \\\\ =\\frac{1}{2} \\mathbf{Q R}+\\frac{1}{2} \\mathbf{Q R}-\\frac{1}{2} \\mathbf{P R} \\\\ \\quad-\\frac{1}{2} \\mathbf{P R}+\\frac{1}{2} \\mathbf{P Q}+\\frac{1}{2} \\mathbf{P Q} \\\\ =\\mathbf{Q R}-\\mathbf{P R}+\\mathbf{P Q}\\end{gathered}$",
+      "explanation": "![fig](/question-assets/ap-eapcet-pyq/img_71fede87160f32b42802d6b5.png)\nBy mid-point 5 theorem,\n\n$$ L N=Q M=\\frac{1}{2} Q R $$\n\n$\\begin{gathered}L M=N R=\\frac{1}{2} P R \\\\ M N=Q L=\\frac{1}{2} P Q \\\\ \\mathbf{Q M}+\\mathbf{L N}+\\mathbf{M L}+\\mathbf{R N}-\\mathbf{M N}-\\mathbf{Q L} \\\\ = \\\\ =\\frac{1}{2} \\mathbf{Q R}+\\frac{1}{2} \\mathbf{Q R}-\\frac{1}{2} \\mathbf{P R} \\\\ \\quad-\\frac{1}{2} \\mathbf{P R}+\\frac{1}{2} \\mathbf{P Q}+\\frac{1}{2} \\mathbf{P Q} \\\\ =\\mathbf{Q R}-\\mathbf{P R}+\\mathbf{P Q}\\end{gathered}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
