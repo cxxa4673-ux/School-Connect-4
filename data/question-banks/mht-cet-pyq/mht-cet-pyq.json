@@ -133293,7 +133293,7 @@
         "$\\frac{\\mathrm{V}^2}{\\mathrm{~g}}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mzxtqo/03f17d05-4f33-4fcc-8a09-5202974705d3/0f98ed00-b974-11ef-a1c6-6b3e41535608/file-jaoe38c1m4mzxtqp.png)\n\n$$\\begin{array}{ll}\n& \\text { From figure, } \\\\\n& N \\sin \\theta=m g \\\\\n& N \\cos \\theta=\\frac{m V^2}{R} \\\\\n\\therefore \\quad & \\tan \\theta=\\frac{\\mathrm{Rg}}{\\mathrm{~V}^2} \\\\\n\\therefore \\quad & \\frac{\\mathrm{R}}{\\mathrm{~h}}=\\frac{\\mathrm{Rg}}{\\mathrm{~V}^2} \\\\\n\\therefore \\quad & \\mathrm{~h}=\\frac{\\mathrm{V}^2}{\\mathrm{~g}}\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_26f7c6e014ace3217ca31f6c.png)\n\n$$\\begin{array}{ll}\n& \\text { From figure, } \\\\\n& N \\sin \\theta=m g \\\\\n& N \\cos \\theta=\\frac{m V^2}{R} \\\\\n\\therefore \\quad & \\tan \\theta=\\frac{\\mathrm{Rg}}{\\mathrm{~V}^2} \\\\\n\\therefore \\quad & \\frac{\\mathrm{R}}{\\mathrm{~h}}=\\frac{\\mathrm{Rg}}{\\mathrm{~V}^2} \\\\\n\\therefore \\quad & \\mathrm{~h}=\\frac{\\mathrm{V}^2}{\\mathrm{~g}}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -133312,7 +133312,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "The potential difference $\\left(V_A-V_B\\right)$ between the points ' $A$ ' and ' $B$ ' in the given part of the circuit is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mysxow/cc8b6102-d555-43a8-a24e-be12059e53cd/9e796900-b96f-11ef-b9ca-c562d6f2f778/file-jaoe38c1m4mysxox.png)",
+      "questionText": "The potential difference $\\left(V_A-V_B\\right)$ between the points ' $A$ ' and ' $B$ ' in the given part of the circuit is\n\n![fig](/question-assets/mht-cet-pyq/img_dc1ca5cc47cc64a04e89f944.png)",
       "questionType": "single_correct",
       "options": [
         "$-$3 V",
@@ -133321,7 +133321,7 @@
         "9 V"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given circuit can also be drawn as,\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4myu4q0/f664e9bd-e2da-44c8-89a3-412e7734df32/bfb6ee80-b96f-11ef-b9ca-c562d6f2f778/file-jaoe38c1m4myu4q1.png)\n\nBy Kirchhoff's voltage law,\n\n$$V_A-(2 \\times 2)-(3)-(2 \\times 1)-V_B=0$$\n\n$$\\begin{array}{ll}\n\\therefore & \\mathrm{V}_{\\mathrm{A}}-4-3-2-\\mathrm{V}_{\\mathrm{B}}=0 \\\\\n\\therefore & \\mathrm{~V}_{\\mathrm{A}}-\\mathrm{V}_{\\mathrm{B}}=+9 \\mathrm{~V}\n\\end{array}$$",
+      "explanation": "Given circuit can also be drawn as,\n\n![fig](/question-assets/mht-cet-pyq/img_8df86738b0928806b9baea1f.png)\n\nBy Kirchhoff's voltage law,\n\n$$V_A-(2 \\times 2)-(3)-(2 \\times 1)-V_B=0$$\n\n$$\\begin{array}{ll}\n\\therefore & \\mathrm{V}_{\\mathrm{A}}-4-3-2-\\mathrm{V}_{\\mathrm{B}}=0 \\\\\n\\therefore & \\mathrm{~V}_{\\mathrm{A}}-\\mathrm{V}_{\\mathrm{B}}=+9 \\mathrm{~V}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -133349,7 +133349,7 @@
         "$\\frac{1}{500} \\mathrm{G}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4n1udfp/5c4598bd-eae0-4fd5-9ebb-d787dad4f9c9/81d54b50-b97b-11ef-aa01-2b18c9eb1dd3/file-jaoe38c1m4n1udfq.png)\n\n$$\\begin{aligned}\n& \\mathrm{I}=\\mathrm{I}_{\\mathrm{g}}+\\mathrm{I}_{\\mathrm{s}} \\\\\n& \\mathrm{I}=\\frac{0.25 \\mathrm{I}}{100}+\\mathrm{I}_{\\mathrm{s}} \\\\\n& \\mathrm{I}_{\\mathrm{s}}=\\frac{399}{400} \\mathrm{I} \\quad\\text{.... (i)}\\\\\n& \\mathrm{I}_{\\mathrm{g}} \\mathrm{G}=\\mathrm{I}_{\\mathrm{s}} \\mathrm{~S} \\\\\n& \\mathrm{~S}=\\frac{0.25}{100} \\times \\frac{400}{399} \\times \\mathrm{G} \\quad\\text{.... [From (i)]}\\\\\n& \\mathrm{~S}=\\frac{1}{399} \\mathrm{G}\\quad\\text{.... (ii)}\n\\end{aligned}$$\n\n$$\n\\begin{aligned}\n&\\text { Total resistance of ammeter }\\\\\n&\\begin{aligned}\nR & =\\frac{G S}{G+S} \\\\\n& =\\frac{G\\left(\\frac{1}{399} G\\right)}{\\left(G+\\frac{1}{399} G\\right)} \\quad\\text{... [From (ii)]}\\\\\n& =\\left(\\frac{\\frac{1}{399}}{\\frac{400}{399}}\\right) \\mathrm{G}\\\\\nR & =\\frac{1}{400} G\n\\end{aligned}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1ec9002d2ac74d02000e90b8.png)\n\n$$\\begin{aligned}\n& \\mathrm{I}=\\mathrm{I}_{\\mathrm{g}}+\\mathrm{I}_{\\mathrm{s}} \\\\\n& \\mathrm{I}=\\frac{0.25 \\mathrm{I}}{100}+\\mathrm{I}_{\\mathrm{s}} \\\\\n& \\mathrm{I}_{\\mathrm{s}}=\\frac{399}{400} \\mathrm{I} \\quad\\text{.... (i)}\\\\\n& \\mathrm{I}_{\\mathrm{g}} \\mathrm{G}=\\mathrm{I}_{\\mathrm{s}} \\mathrm{~S} \\\\\n& \\mathrm{~S}=\\frac{0.25}{100} \\times \\frac{400}{399} \\times \\mathrm{G} \\quad\\text{.... [From (i)]}\\\\\n& \\mathrm{~S}=\\frac{1}{399} \\mathrm{G}\\quad\\text{.... (ii)}\n\\end{aligned}$$\n\n$$\n\\begin{aligned}\n&\\text { Total resistance of ammeter }\\\\\n&\\begin{aligned}\nR & =\\frac{G S}{G+S} \\\\\n& =\\frac{G\\left(\\frac{1}{399} G\\right)}{\\left(G+\\frac{1}{399} G\\right)} \\quad\\text{... [From (ii)]}\\\\\n& =\\left(\\frac{\\frac{1}{399}}{\\frac{400}{399}}\\right) \\mathrm{G}\\\\\nR & =\\frac{1}{400} G\n\\end{aligned}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -133657,7 +133657,7 @@
         "12 cm"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\begin{aligned}\n& \\begin{array}{l}\n\\mathrm{h}=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\mathrm{r} \\rho \\mathrm{~g}}=\\frac{2 \\times\\left(7 \\times 10^{-2}\\right) \\times \\cos 0^{\\circ}}{\\left(0.35 \\times 10^{-3}\\right) \\times 10^3 \\times 10} \\\\\n\\quad \\ldots\\left(\\theta=0^{\\circ}, \\text { for glass-water }\\right) \\\\\n\\mathrm{h}=0.04 \\mathrm{~m} \\\\\nl=\\frac{\\mathrm{h}}{\\cos \\phi}\n\\end{array}\n\\end{aligned}$$\n\nwhere $\\phi$ is angle of capillary with vertical as shown in figure.\n\n$$l=\\frac{0.04}{\\cos (60)}=0.08 \\mathrm{~m}=8 \\mathrm{~cm}$$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4n1jjza/35180923-addb-4494-a05b-5474645a2e62/54fcff70-b97a-11ef-aa01-2b18c9eb1dd3/file-jaoe38c1m4n1jjzb.png)",
+      "explanation": "$$\\begin{aligned}\n& \\begin{array}{l}\n\\mathrm{h}=\\frac{2 \\mathrm{~T} \\cos \\theta}{\\mathrm{r} \\rho \\mathrm{~g}}=\\frac{2 \\times\\left(7 \\times 10^{-2}\\right) \\times \\cos 0^{\\circ}}{\\left(0.35 \\times 10^{-3}\\right) \\times 10^3 \\times 10} \\\\\n\\quad \\ldots\\left(\\theta=0^{\\circ}, \\text { for glass-water }\\right) \\\\\n\\mathrm{h}=0.04 \\mathrm{~m} \\\\\nl=\\frac{\\mathrm{h}}{\\cos \\phi}\n\\end{array}\n\\end{aligned}$$\n\nwhere $\\phi$ is angle of capillary with vertical as shown in figure.\n\n$$l=\\frac{0.04}{\\cos (60)}=0.08 \\mathrm{~m}=8 \\mathrm{~cm}$$\n\n![fig](/question-assets/mht-cet-pyq/img_dc166c084dc903d9b1b4ffa1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -133937,7 +133937,7 @@
         "$\\frac{2 V}{3}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mtn81d/53b87274-4f8e-4029-afaf-0c00aa84b094/71f74e10-b95b-11ef-bf4f-7146e2a944ac/file-jaoe38c1m4mtn81e.png)\n\nAverage velocity, $\\mathrm{V}_{\\mathrm{avg}}=\\frac{2 \\mathrm{~V}_1 \\mathrm{~V}_2}{\\mathrm{~V}_1+\\mathrm{V}_2}$\n\nGiven $\\mathrm{V}_1=\\mathrm{V}$ and $\\mathrm{V}_2=\\frac{\\mathrm{V}}{3}$\n\n$$\\therefore \\quad \\mathrm{V}_{\\text {avg }}=\\frac{2 \\times \\mathrm{V} \\times \\frac{\\mathrm{V}}{3}}{\\mathrm{~V}+\\frac{\\mathrm{V}}{3}}=\\frac{2 \\mathrm{~V}^2}{3} \\times \\frac{3}{4 \\mathrm{~V}}=\\frac{\\mathrm{V}}{2}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_dba06f19e3f5eff429065ae6.png)\n\nAverage velocity, $\\mathrm{V}_{\\mathrm{avg}}=\\frac{2 \\mathrm{~V}_1 \\mathrm{~V}_2}{\\mathrm{~V}_1+\\mathrm{V}_2}$\n\nGiven $\\mathrm{V}_1=\\mathrm{V}$ and $\\mathrm{V}_2=\\frac{\\mathrm{V}}{3}$\n\n$$\\therefore \\quad \\mathrm{V}_{\\text {avg }}=\\frac{2 \\times \\mathrm{V} \\times \\frac{\\mathrm{V}}{3}}{\\mathrm{~V}+\\frac{\\mathrm{V}}{3}}=\\frac{2 \\mathrm{~V}^2}{3} \\times \\frac{3}{4 \\mathrm{~V}}=\\frac{\\mathrm{V}}{2}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -133956,7 +133956,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "The magnitude of magnetic field at point 'O' in the following figure will be\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mvs235/f66bec4b-0c24-4816-ae1c-35fefdb297a4/caac8720-b963-11ef-9616-b5c0d28e13b0/file-jaoe38c1m4mvs236.png)",
+      "questionText": "The magnitude of magnetic field at point 'O' in the following figure will be\n\n![fig](/question-assets/mht-cet-pyq/img_f2156f1564baf3c82b162631.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\mu_0}{4 \\pi} \\frac{\\mathrm{I}}{\\mathrm{r}}\\left(\\frac{2}{\\pi}+2\\right)$",
@@ -134152,7 +134152,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "In the given circuit, Zener breakdown voltage is 8 V . If power of Zener diode is 1.6 W . The value of $R$ is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mawkar/f3b075ff-d426-438a-8050-409b4dcccb9c/28442840-b912-11ef-9a07-111f9fe6095c/file-jaoe38c1m4mawkas.png)",
+      "questionText": "In the given circuit, Zener breakdown voltage is 8 V . If power of Zener diode is 1.6 W . The value of $R$ is\n\n![fig](/question-assets/mht-cet-pyq/img_6f4f6c92349c832b0f5e63ba.png)",
       "questionType": "single_correct",
       "options": [
         "2 $\\Omega$",
@@ -134180,7 +134180,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "The logic gate represented by following logic circuit is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mzf64p/e766afda-680d-44c1-a737-c71d872a1673/08cb5b90-b972-11ef-a1c6-6b3e41535608/file-jaoe38c1m4mzf64q.png)",
+      "questionText": "The logic gate represented by following logic circuit is\n\n![fig](/question-assets/mht-cet-pyq/img_1c06009607244d43b33e8600.png)",
       "questionType": "single_correct",
       "options": [
         "OR gate",
@@ -134189,7 +134189,7 @@
         "X-OR gate"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4mzi79e/d73247ad-77b6-492c-b72d-7deb1f7a970d/5d185220-b972-11ef-a1c6-6b3e41535608/file-jaoe38c1m4mzi79f.png)\n\n$$\\begin{aligned}\n& \\therefore & \\mathrm{Y} & =\\overline{\\mathrm{A} \\cdot \\mathrm{~B}} \\cdot(\\mathrm{~A}+\\mathrm{B}) \\\\\n& \\therefore & \\mathrm{Y} & =(\\overline{\\mathrm{A}}+\\overline{\\mathrm{B}}) \\cdot(\\mathrm{A}+\\mathrm{B}) \\quad \\cdots(\\because \\overline{\\mathrm{A} \\cdot \\mathrm{~B}}=\\overline{\\mathrm{A}}+\\overline{\\mathrm{B}})\\\\\n& \\therefore & \\mathrm{Y} & =\\overline{\\mathrm{A}} \\cdot \\mathrm{~B}+\\overline{\\mathrm{B}} \\cdot \\mathrm{~A} \\\\\n& \\therefore & \\mathrm{Y} & =\\mathrm{A} \\cdot \\overline{\\mathrm{~B}}+\\mathrm{B} \\cdot \\overline{\\mathrm{~A}}\n\\end{aligned}$$\n\nThis represents XOR gate.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_17d7ee295d270395d7fabbca.png)\n\n$$\\begin{aligned}\n& \\therefore & \\mathrm{Y} & =\\overline{\\mathrm{A} \\cdot \\mathrm{~B}} \\cdot(\\mathrm{~A}+\\mathrm{B}) \\\\\n& \\therefore & \\mathrm{Y} & =(\\overline{\\mathrm{A}}+\\overline{\\mathrm{B}}) \\cdot(\\mathrm{A}+\\mathrm{B}) \\quad \\cdots(\\because \\overline{\\mathrm{A} \\cdot \\mathrm{~B}}=\\overline{\\mathrm{A}}+\\overline{\\mathrm{B}})\\\\\n& \\therefore & \\mathrm{Y} & =\\overline{\\mathrm{A}} \\cdot \\mathrm{~B}+\\overline{\\mathrm{B}} \\cdot \\mathrm{~A} \\\\\n& \\therefore & \\mathrm{Y} & =\\mathrm{A} \\cdot \\overline{\\mathrm{~B}}+\\mathrm{B} \\cdot \\overline{\\mathrm{~A}}\n\\end{aligned}$$\n\nThis represents XOR gate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -134301,7 +134301,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4muc4wf/85c4e67c-8b01-4f20-991b-c007df4b2e53/26c58d00-b95e-11ef-bf33-97c88404a8e9/file-jaoe38c1m4muc4wg.png)\n\n$$\\begin{aligned}\nS_2 P & =\\left(D^2+d^2\\right)^{1 / 2} \\\\\n& =D\\left[1+\\frac{d^2}{D^2}\\right]^{1 / 2}\n\\end{aligned}$$\n\n$$\n\\begin{aligned}\n&\\begin{aligned}\n& \\mathrm{S}_2 \\mathrm{P}=\\mathrm{D}\\left[1+\\frac{1}{2} \\frac{\\mathrm{~d}^2}{\\mathrm{D}^2}\\right]^{1 / 2}=\\mathrm{D}+\\frac{\\mathrm{d}^2}{2 \\mathrm{D}} \\\\\n& \\Rightarrow \\text { Path difference }=\\frac{\\mathrm{d}^2}{2 \\mathrm{D}}\n\\end{aligned}\\\\\n&\\text { For dark fringe, } \\frac{\\mathrm{d}^2}{2 \\mathrm{D}}=(2 \\mathrm{n}-1) \\frac{\\lambda}{2}\\\\\n&\\begin{aligned}\n\\therefore\\quad& \\frac{d^2}{2 D}=(2 n-1) \\frac{d^2}{6 D} \\\\\n\\therefore\\quad& 2 n-1=3 \\\\\n\\therefore\\quad& n=2\n\\end{aligned}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_4a095d51be9a39e776e53788.png)\n\n$$\\begin{aligned}\nS_2 P & =\\left(D^2+d^2\\right)^{1 / 2} \\\\\n& =D\\left[1+\\frac{d^2}{D^2}\\right]^{1 / 2}\n\\end{aligned}$$\n\n$$\n\\begin{aligned}\n&\\begin{aligned}\n& \\mathrm{S}_2 \\mathrm{P}=\\mathrm{D}\\left[1+\\frac{1}{2} \\frac{\\mathrm{~d}^2}{\\mathrm{D}^2}\\right]^{1 / 2}=\\mathrm{D}+\\frac{\\mathrm{d}^2}{2 \\mathrm{D}} \\\\\n& \\Rightarrow \\text { Path difference }=\\frac{\\mathrm{d}^2}{2 \\mathrm{D}}\n\\end{aligned}\\\\\n&\\text { For dark fringe, } \\frac{\\mathrm{d}^2}{2 \\mathrm{D}}=(2 \\mathrm{n}-1) \\frac{\\lambda}{2}\\\\\n&\\begin{aligned}\n\\therefore\\quad& \\frac{d^2}{2 D}=(2 n-1) \\frac{d^2}{6 D} \\\\\n\\therefore\\quad& 2 n-1=3 \\\\\n\\therefore\\quad& n=2\n\\end{aligned}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -134497,7 +134497,7 @@
         "tert-Butyl alcohol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ldshhc/3d48a405-bea0-4b4f-89fe-a02c91b67c78/a9976f10-b890-11ef-a3cb-5dacb87ea780/file-jaoe38c1m4ldshhd.png)\n\nBranching $\\propto \\frac{1}{\\text { Boiling point }}$\n\n$\\therefore \\quad$ n-Butyl alcohol has highest boiling point.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_0e1f9dd7575ca90fbb59b6c8.png)\n\nBranching $\\propto \\frac{1}{\\text { Boiling point }}$\n\n$\\therefore \\quad$ n-Butyl alcohol has highest boiling point.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -134525,7 +134525,7 @@
         "Propan-2-ol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4lh6kun/b819ad01-d839-47e0-a765-a3eeadb04c15/ece8c9f0-b89d-11ef-b390-1d93fc0a7211/file-jaoe38c1m4lh6kuo.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_6e14b89e6cfe49bc6946677f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -134553,7 +134553,7 @@
         "2-methylbut-3-en-2-ol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4lijpzl/58637af1-cd82-4dcc-9319-478ffa504d5a/43869c10-b8a3-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4lijpzm.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_b948746ad3151eacbf5c8bc4.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -134721,7 +134721,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4lk4l2b/72c7a42f-33c0-4fcf-8dab-15bf2df4ff57/70d7cf30-b8a9-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4lk4l2c.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c12807ba2e5d563a905a4653.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135141,7 +135141,7 @@
         "2-Bromo-2-methylpropane"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4lhcntu/e8c894e1-6821-48be-ae4e-4699e7c06c86/96107820-b89e-11ef-b390-1d93fc0a7211/file-jaoe38c1m4lhcntv.png)\n\nThis is because the intermediate formed is $3^{\\circ}$ alkyl radical which is more stable than $1^{\\circ}$ alkyl radical.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_df74741e0356270af021a3e5.png)\n\nThis is because the intermediate formed is $3^{\\circ}$ alkyl radical which is more stable than $1^{\\circ}$ alkyl radical.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135163,10 +135163,10 @@
       "questionText": "Identify structural formula of DDT.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ljes1b/04463798-f6ee-4b9e-87c8-e53c628a58bf/a330eff0-b8a6-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4ljes1c.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ljf1uq/da367c9d-2baf-4cb8-90ef-8d14630069d8/aac67730-b8a6-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4ljf1ur.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ljfb6w/83643164-eada-4313-b116-3d1812b07565/b1fcee80-b8a6-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4ljfb6x.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ljfnu6/bab26201-b3a0-40d5-8f25-0635033ab530/bbc1d8e0-b8a6-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4ljfnu7.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_3bb238aa8d99863dead890f1.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_2311e96bfd1db112522de92e.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_9b515353adb9429fbecb32ee.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_6f44dc419b4b64e065746a71.png)"
       ],
       "correctOptionIndex": 2,
       "explanation": "Refer to standard MHT CET solution.",
@@ -135197,7 +135197,7 @@
         "Pentane"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4lelgrr/ebad20bf-3205-4c35-ac13-6c6b07237fe6/cf81d370-b893-11ef-a3cb-5dacb87ea780/file-jaoe38c1m4lelgrs.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_31e95af7894bd192d75fe896.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135337,7 +135337,7 @@
         "Four"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4l8t3uu/2b187756-117b-42fe-8d65-fc36bfd6c109/2d3ab660-b87d-11ef-804d-b13c7f60416c/file-jaoe38c1m4l8t3uv.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_7790deebaccd24f8a06fbf0a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135356,7 +135356,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "Identify the number of moles of H atoms present in n moles of organic compound represented as\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4l7r39r/18f2c967-cc75-4752-a428-8aa4d64a7c9b/0c07b500-b879-11ef-a128-85ecb8bed083/file-jaoe38c1m4l7r39s.png)",
+      "questionText": "Identify the number of moles of H atoms present in n moles of organic compound represented as\n\n![fig](/question-assets/mht-cet-pyq/img_6b52456bfcafa47daaa47554.png)",
       "questionType": "single_correct",
       "options": [
         "4 n",
@@ -135365,7 +135365,7 @@
         "2 n"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4l7rrxo/1f6661df-e3f3-4de6-8796-daa5abd69d9d/1f152dd0-b879-11ef-a128-85ecb8bed083/file-jaoe38c1m4l7rrxp.png)\n\n$\\therefore \\quad$ ' $n$ ' moles of organic compound will have $8 n$ moles of H atoms.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_87b70564d3b3a2fe0642315d.png)\n\n$\\therefore \\quad$ ' $n$ ' moles of organic compound will have $8 n$ moles of H atoms.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135384,7 +135384,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "What is IUPAC name of the following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4le80fr/709cd503-d736-485a-a2eb-9e4b181f7335/595f0470-b892-11ef-a3cb-5dacb87ea780/file-jaoe38c1m4le80fs.png)",
+      "questionText": "What is IUPAC name of the following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_bdc20435b6d1164916813568.png)",
       "questionType": "single_correct",
       "options": [
         "3-Carboxy-6-methylphenol",
@@ -135412,7 +135412,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "What is IUPAC name of the following compound?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4liavpx/956eb53e-fc5d-468b-a9d0-d26e5af917c1/4dabeb60-b8a2-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4liavpy.png)",
+      "questionText": "What is IUPAC name of the following compound?\n\n![fig](/question-assets/mht-cet-pyq/img_7a956ae65268149dfe8b3992.png)",
       "questionType": "single_correct",
       "options": [
         "3-Carboxy-5-ethylphenol",
@@ -135421,7 +135421,7 @@
         "5-Ethyl-3-hydroxybenzoic acid"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4lighpd/78661239-8a13-4282-a88a-cc7d1eab39cf/e9b30110-b8a2-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4lighpe.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_02b004f810c7f8c287eeeb71.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135617,7 +135617,7 @@
         "0 to +2"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ljm8by/7299a8c3-1a5d-476c-977e-1d4a2931c849/72716ce0-b8a7-11ef-b5b6-5b0edb58f624/file-jaoe38c1m4ljm8bz.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_e0636d3125642011d59f319a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -135981,7 +135981,7 @@
         "$\\frac{5}{2}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4l430dr/014cc1e7-36da-4399-866c-672e7ab4593e/b2fddb00-b86a-11ef-abbf-cf2deb367fc1/file-jaoe38c1m4l430ds.png)\n\nGiven inequalities are\n\n$$\\begin{aligned}\n& x \\geq 0 \\\\\n& x+y \\leq 3 \\\\\n& x^2 \\leq 4 y \\\\\n& y \\leq 1+\\sqrt{x}\n\\end{aligned}$$\n\n$\\therefore\\quad$ The equalities are\n\n$$\\begin{aligned}\n& x+y=3 \\quad\\text{.... (i)}\\\\\n& x^2=4 y \\quad\\text{.... (ii)}\\\\\n& y=1+\\sqrt{x} \\quad\\text{.... (iii)}\n\\end{aligned}$$\n\nfrom (i) and (iii), we get\n\n$$\\begin{array}{ll}\n& 3-x=1+\\sqrt{x} \\\\\n\\therefore \\quad & x+\\sqrt{x}-2=0\n\\end{array}$$\n\n$$\\begin{aligned}\n\\therefore \\quad & (\\sqrt{x}+2)(\\sqrt{x}-1)=0 \\\\\n& \\Rightarrow \\sqrt{x}=1 \\quad \\ldots[\\because \\sqrt{x} \\text { cannot be negative }]\\\\\n& \\Rightarrow x=1 \\text { and } y=2\n\\end{aligned}$$\n\nFrom (i) and (ii), we get\n\n$$\\begin{aligned}\n&\\begin{array}{ll}\n& x+\\frac{x^2}{4}=3 \\\\\n\\therefore \\quad & x^2+4 x-12=0 \\\\\n\\therefore \\quad & (x+6)(x-2)=0 \\\\\n& \\Rightarrow x=2 \\quad \\ldots[\\because x \\geq 0]\\\\\n& \\Rightarrow y=1\n\\end{array}\\\\\n\\end{aligned}$$\n\n$$\\begin{aligned}\n&\\therefore \\quad \\text { Required area }\\\\\n&\\begin{aligned}\n& =\\int_0^1\\left(1+\\sqrt{x}-\\frac{x^2}{4}\\right) \\mathrm{d} x+\\int_1^2\\left(3-x-\\frac{x^2}{4}\\right) \\mathrm{d} x \\\\\n& =\\int_0^1(1+\\sqrt{x}) \\mathrm{d} x+\\int_1^2(3-x)-\\frac{1}{4} \\int_0^2 x^2 \\mathrm{~d} x \\\\\n& =[x]_0^1+\\frac{2}{3}\\left[x^{\\frac{3}{2}}\\right]_0^1+3[x]_1^2-\\frac{1}{2}\\left[x^2\\right]_1^2-\\frac{1}{12}\\left[x^3\\right]_0^2 \\\\\n& =1+\\frac{2}{3}+3-\\frac{3}{2}-\\frac{2}{3} \\\\\n& =\\frac{5}{2}\n\\end{aligned}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_628131c2faf0b6bff927a52d.png)\n\nGiven inequalities are\n\n$$\\begin{aligned}\n& x \\geq 0 \\\\\n& x+y \\leq 3 \\\\\n& x^2 \\leq 4 y \\\\\n& y \\leq 1+\\sqrt{x}\n\\end{aligned}$$\n\n$\\therefore\\quad$ The equalities are\n\n$$\\begin{aligned}\n& x+y=3 \\quad\\text{.... (i)}\\\\\n& x^2=4 y \\quad\\text{.... (ii)}\\\\\n& y=1+\\sqrt{x} \\quad\\text{.... (iii)}\n\\end{aligned}$$\n\nfrom (i) and (iii), we get\n\n$$\\begin{array}{ll}\n& 3-x=1+\\sqrt{x} \\\\\n\\therefore \\quad & x+\\sqrt{x}-2=0\n\\end{array}$$\n\n$$\\begin{aligned}\n\\therefore \\quad & (\\sqrt{x}+2)(\\sqrt{x}-1)=0 \\\\\n& \\Rightarrow \\sqrt{x}=1 \\quad \\ldots[\\because \\sqrt{x} \\text { cannot be negative }]\\\\\n& \\Rightarrow x=1 \\text { and } y=2\n\\end{aligned}$$\n\nFrom (i) and (ii), we get\n\n$$\\begin{aligned}\n&\\begin{array}{ll}\n& x+\\frac{x^2}{4}=3 \\\\\n\\therefore \\quad & x^2+4 x-12=0 \\\\\n\\therefore \\quad & (x+6)(x-2)=0 \\\\\n& \\Rightarrow x=2 \\quad \\ldots[\\because x \\geq 0]\\\\\n& \\Rightarrow y=1\n\\end{array}\\\\\n\\end{aligned}$$\n\n$$\\begin{aligned}\n&\\therefore \\quad \\text { Required area }\\\\\n&\\begin{aligned}\n& =\\int_0^1\\left(1+\\sqrt{x}-\\frac{x^2}{4}\\right) \\mathrm{d} x+\\int_1^2\\left(3-x-\\frac{x^2}{4}\\right) \\mathrm{d} x \\\\\n& =\\int_0^1(1+\\sqrt{x}) \\mathrm{d} x+\\int_1^2(3-x)-\\frac{1}{4} \\int_0^2 x^2 \\mathrm{~d} x \\\\\n& =[x]_0^1+\\frac{2}{3}\\left[x^{\\frac{3}{2}}\\right]_0^1+3[x]_1^2-\\frac{1}{2}\\left[x^2\\right]_1^2-\\frac{1}{12}\\left[x^3\\right]_0^2 \\\\\n& =1+\\frac{2}{3}+3-\\frac{3}{2}-\\frac{2}{3} \\\\\n& =\\frac{5}{2}\n\\end{aligned}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -136009,7 +136009,7 @@
         "$\\sqrt{\\frac{\\mathrm{PQ}^2+\\mathrm{RS}^2}{2}}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4kue44t/7dba0910-cd59-4567-ae4a-b1a0729d163e/cc7f5ac0-b844-11ef-9ed7-99b1d23f8758/file-jaoe38c1m4kue44u.png)\n\nConsider the given figure,\n\nIn $\\triangle \\mathrm{PXR}, \\angle \\mathrm{X}=90^{\\circ}$\n\n$\\therefore \\quad \\angle \\mathrm{PRX}=90^{\\circ}-\\theta\\quad\\text{.... (i)}$\n\n$\\therefore \\quad$ In $\\triangle \\mathrm{PRS}$,\n\n$$\\begin{array}{ll}\n& \\tan \\theta=\\frac{R S}{P R}=\\frac{R S}{2 r} \\quad\\text{.... (ii)}\\\\\n& \\ln \\triangle P R Q, \\angle P R Q=90^{\\circ}-\\theta \\quad\\text{... [from (i)]}\\\\\n\\therefore & \\tan \\left(90^{\\circ}-\\theta\\right)=\\frac{P Q}{P R}=\\frac{P Q}{2 r} \\\\\n\\therefore & \\cot \\theta=\\frac{P Q}{2 r} \\\\\n\\therefore & \\tan \\theta=\\frac{2 r}{P Q}\\quad\\text{.... (iii)}\n\\end{array}$$\n\n$\\therefore \\quad$ from (ii) and (iii), we get\n\n$$\\begin{aligned}\n& \\frac{R S}{2 r}=\\frac{2 r}{P Q} \\\\\n\\therefore \\quad & 2 r=\\sqrt{P Q} \\cdot R S\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_4175507ebe47229dd0b62def.png)\n\nConsider the given figure,\n\nIn $\\triangle \\mathrm{PXR}, \\angle \\mathrm{X}=90^{\\circ}$\n\n$\\therefore \\quad \\angle \\mathrm{PRX}=90^{\\circ}-\\theta\\quad\\text{.... (i)}$\n\n$\\therefore \\quad$ In $\\triangle \\mathrm{PRS}$,\n\n$$\\begin{array}{ll}\n& \\tan \\theta=\\frac{R S}{P R}=\\frac{R S}{2 r} \\quad\\text{.... (ii)}\\\\\n& \\ln \\triangle P R Q, \\angle P R Q=90^{\\circ}-\\theta \\quad\\text{... [from (i)]}\\\\\n\\therefore & \\tan \\left(90^{\\circ}-\\theta\\right)=\\frac{P Q}{P R}=\\frac{P Q}{2 r} \\\\\n\\therefore & \\cot \\theta=\\frac{P Q}{2 r} \\\\\n\\therefore & \\tan \\theta=\\frac{2 r}{P Q}\\quad\\text{.... (iii)}\n\\end{array}$$\n\n$\\therefore \\quad$ from (ii) and (iii), we get\n\n$$\\begin{aligned}\n& \\frac{R S}{2 r}=\\frac{2 r}{P Q} \\\\\n\\therefore \\quad & 2 r=\\sqrt{P Q} \\cdot R S\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -136616,7 +136616,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Evening Shift",
-      "questionText": "The graphical solution set of the system of inequations $x+y \\geq 1,7 x+9 y \\leq 63, y \\leq 5, x \\leq 6$, $x \\geq 0, y \\geq 0$ is represented by\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ksapju/a2038e31-8036-42bb-9496-316a1183471d/9b8c33a0-b83c-11ef-bc86-630c80ec702d/file-jaoe38c1m4ksapjv.png)",
+      "questionText": "The graphical solution set of the system of inequations $x+y \\geq 1,7 x+9 y \\leq 63, y \\leq 5, x \\leq 6$, $x \\geq 0, y \\geq 0$ is represented by\n\n![fig](/question-assets/mht-cet-pyq/img_70b09f6ca3574087e6927b95.png)",
       "questionType": "single_correct",
       "options": [
         "Fig. 1",
@@ -137540,7 +137540,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "In the circuit, current flowing through the circuit is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4iiro70/33e0ecaf-67ec-4131-b1fc-eba221145e78/c6aa37c0-b6fd-11ef-b8bd-49f936f4c97e/file-jaoe38c1m4iiro71.png)",
+      "questionText": "In the circuit, current flowing through the circuit is\n\n![fig](/question-assets/mht-cet-pyq/img_6fc544317a92fd69636ebdf7.png)",
       "questionType": "single_correct",
       "options": [
         "2A",
@@ -137717,7 +137717,7 @@
         "$\\frac{1}{4 \\pi \\mathrm{E}_0} \\frac{2 \\mathrm{q}}{\\mathrm{L}}(1+\\sqrt{5})$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4idvmjj/81fc41b5-b565-431a-ad08-d523eea5a82f/a6fac6f0-b6ea-11ef-ba62-f7ec9b7f1718/file-jaoe38c1m4idvmjk.png)\n\n$\\mathrm{DP}^2=(2 \\mathrm{~L})^2+\\mathrm{L}^2=4 \\mathrm{~L}^2+\\mathrm{L}^2=5 \\mathrm{~L}^2$\n\n$$\\begin{aligned}\n&\\begin{aligned}\n\\therefore \\quad \\mathrm{DP} & =\\sqrt{5} \\mathrm{~L}=\\mathrm{CP} \\\\\n\\mathrm{AP} & =\\mathrm{BP}=\\mathrm{L}\n\\end{aligned}\\\\\n&\\therefore \\quad \\text { Potential at point } \\mathrm{P} \\text { due to the four charges, }\n\\end{aligned}$$\n\n$$\\begin{aligned}\nV & =\\frac{1}{4 \\pi \\varepsilon_0}\\left(\\frac{q}{L}+\\frac{q}{L}-\\frac{q}{\\sqrt{5} L}-\\frac{q}{\\sqrt{5} L}\\right) \\\\\n& =\\frac{1}{4 \\pi \\varepsilon_0}\\left(\\frac{2 q}{L}-\\frac{2 q}{\\sqrt{5} L}\\right) \\\\\n& =\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{2 q}{L}\\left(1-\\frac{1}{\\sqrt{5}}\\right)\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_7e8eb6e9fc81aa836a8ad3c4.png)\n\n$\\mathrm{DP}^2=(2 \\mathrm{~L})^2+\\mathrm{L}^2=4 \\mathrm{~L}^2+\\mathrm{L}^2=5 \\mathrm{~L}^2$\n\n$$\\begin{aligned}\n&\\begin{aligned}\n\\therefore \\quad \\mathrm{DP} & =\\sqrt{5} \\mathrm{~L}=\\mathrm{CP} \\\\\n\\mathrm{AP} & =\\mathrm{BP}=\\mathrm{L}\n\\end{aligned}\\\\\n&\\therefore \\quad \\text { Potential at point } \\mathrm{P} \\text { due to the four charges, }\n\\end{aligned}$$\n\n$$\\begin{aligned}\nV & =\\frac{1}{4 \\pi \\varepsilon_0}\\left(\\frac{q}{L}+\\frac{q}{L}-\\frac{q}{\\sqrt{5} L}-\\frac{q}{\\sqrt{5} L}\\right) \\\\\n& =\\frac{1}{4 \\pi \\varepsilon_0}\\left(\\frac{2 q}{L}-\\frac{2 q}{\\sqrt{5} L}\\right) \\\\\n& =\\frac{1}{4 \\pi \\varepsilon_0} \\cdot \\frac{2 q}{L}\\left(1-\\frac{1}{\\sqrt{5}}\\right)\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -137988,7 +137988,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "Which of the following graphs between pressure and volume correctly show isochoric process?\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4iga4yt/3373260e-7de1-474b-baa3-e50817ce4285/0ccc5d50-b6f4-11ef-b5be-7f8e8357552d/file-jaoe38c1m4iga4yu.png)",
+      "questionText": "Which of the following graphs between pressure and volume correctly show isochoric process?\n\n![fig](/question-assets/mht-cet-pyq/img_0f0bd4bb14f6c6fb4b3cecad.png)",
       "questionType": "single_correct",
       "options": [
         "D",
@@ -138044,7 +138044,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "In the following graph of flux density versus magnetizing force, coercivity and retentivity are respectively represented by the points\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4iht6g6/5d1be8a5-a7da-40f3-9ad3-6cbf9de75df7/07723860-b6fa-11ef-b645-d53a89f5d081/file-jaoe38c1m4iht6g7.png)",
+      "questionText": "In the following graph of flux density versus magnetizing force, coercivity and retentivity are respectively represented by the points\n\n![fig](/question-assets/mht-cet-pyq/img_a6da1ac8b2cae51fd7619b4b.png)",
       "questionType": "single_correct",
       "options": [
         "c, b",
@@ -138053,7 +138053,7 @@
         "f, e"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ii0rg5/a0416c20-545d-44af-ac03-7965926412a9/da54e250-b6fa-11ef-b645-d53a89f5d081/file-jaoe38c1m4ii0rg6.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_077ea49586b113992a30a83b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -138184,7 +138184,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "The moment of inertia of uniform circular disc is maximum about an axis perpendicular to the disc and passing through point\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4i8bw47/239c57e3-9681-4871-a9f4-46b787c32cf3/f48d07e0-b6d4-11ef-abd9-b5924d409e33/file-jaoe38c1m4i8bw4e.png)",
+      "questionText": "The moment of inertia of uniform circular disc is maximum about an axis perpendicular to the disc and passing through point\n\n![fig](/question-assets/mht-cet-pyq/img_479a88f214458bf6af054e38.png)",
       "questionType": "single_correct",
       "options": [
         "A",
@@ -138268,7 +138268,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "Two ideal diodes are connected to a battery as shown in the circuit. The current supplied by the battery is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4icb97p/406af19b-58ea-4c58-a165-3d4dcaf69ed7/875f4060-b6e4-11ef-9c6b-1b0ae6e35d66/file-jaoe38c1m4icb97s.png)",
+      "questionText": "Two ideal diodes are connected to a battery as shown in the circuit. The current supplied by the battery is\n\n![fig](/question-assets/mht-cet-pyq/img_7f3cba00f3a1aeddc2d640ce.png)",
       "questionType": "single_correct",
       "options": [
         "zero",
@@ -138305,7 +138305,7 @@
         "1, 1"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ifk8et/659998ca-4b45-4d33-adb9-3944aca0ee8f/3c6bdc50-b6f1-11ef-b5be-7f8e8357552d/file-jaoe38c1m4ifk8eu.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_00d9afd36546ef8b81bd51a9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -138697,7 +138697,7 @@
         "Quinol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ikl55b/521badd0-2a69-4939-8caa-e4510b68aeca/e35ab6e0-b704-11ef-8128-0557be0df112/file-jaoe38c1m4ikl55c.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c9b5f3f1e26dcac92e690b0b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -138753,7 +138753,7 @@
         "Resorcinol"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ilh4b8/f48f735d-3f89-41b9-b17d-4d65231414dd/5c9a1d40-b708-11ef-8128-0557be0df112/file-jaoe38c1m4ilh4b9.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5ebf39f44886f518111d134f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -138781,7 +138781,7 @@
         "$\\mathrm{C}_2 \\mathrm{H}_6$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jeetxc/cde6e85b-5883-4069-9e6e-b1c4f11dc6ec/85b4d000-b779-11ef-b0e8-0d2014eca815/file-jaoe38c1m4jeetxd.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_a43584111ccbc408e7fccf0e.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -138921,7 +138921,7 @@
         "$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{COCH}_3$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Acidic potassium permanganate oxidizes phenylethene to benzoic acid. This is called oxidative cleavage of alkenes.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jeutre/ae0ce42b-23e5-40c8-95d8-f3fac95a0bcc/428668a0-b77b-11ef-b0e8-0d2014eca815/file-jaoe38c1m4jeutrf.png)",
+      "explanation": "Acidic potassium permanganate oxidizes phenylethene to benzoic acid. This is called oxidative cleavage of alkenes.\n\n![fig](/question-assets/mht-cet-pyq/img_73e972dbcdac995d300bcb0d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -138949,7 +138949,7 @@
         "Distorted octahedral"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The shape of $\\mathrm{BrF_5}$ is square pyramidal.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4inn5xq/5c9de8b1-d86c-45b1-985d-b300f4912235/d6f86ee0-b710-11ef-9f50-0130891875ac/file-jaoe38c1m4inn5xr.png)",
+      "explanation": "The shape of $\\mathrm{BrF_5}$ is square pyramidal.\n\n![fig](/question-assets/mht-cet-pyq/img_40721af43f2265e5cec3db5b.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -139089,7 +139089,7 @@
         "$\\mathrm{R}-\\mathrm{COOH}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4iqq2pc/93447b79-f032-4053-bebc-fb4960494cd9/e349b300-b71c-11ef-a230-6f62400bf2af/file-jaoe38c1m4iqq2pd.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_880f34f73e478a6974194c7a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -139145,7 +139145,7 @@
         "Linkage"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4iqec07/5374886c-a85d-4be3-8f9a-2606dd5528d7/9cc39c80-b71b-11ef-a230-6f62400bf2af/file-jaoe38c1m4iqec08.png)\n\nIn compound I, the solvent water is directly bonded to Cr.\n\nIn compound II, $\\mathrm{H}_2 \\mathrm{O}$ appears as the free solvent molecule.\n\n$\\therefore \\quad$ I and II represent solvate isomers.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_7b39afc920d5833dda90f043.png)\n\nIn compound I, the solvent water is directly bonded to Cr.\n\nIn compound II, $\\mathrm{H}_2 \\mathrm{O}$ appears as the free solvent molecule.\n\n$\\therefore \\quad$ I and II represent solvate isomers.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -139453,7 +139453,7 @@
         "$40.0 \\mathrm{~g} \\mathrm{~mol}^{-1}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4irghxh/2416ce72-fa08-4475-8670-49ae3d48ee29/c2165f50-b71f-11ef-a230-6f62400bf2af/file-jaoe38c1m4irghxi.png)\n\nThus, the molar mass of the product formed, i.e., ethane is $30.0 \\mathrm{~g} \\mathrm{~mol}^{-1}$.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_2318dc91542c2a0ef4d07e16.png)\n\nThus, the molar mass of the product formed, i.e., ethane is $30.0 \\mathrm{~g} \\mathrm{~mol}^{-1}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -139481,7 +139481,7 @@
         "$\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{Cl}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4irvxch/cdf500e1-81f5-49af-ab94-2f9748964e2a/6f223010-b721-11ef-a230-6f62400bf2af/file-jaoe38c1m4irvxci.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5682b3e1fe426382902f29a0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -139677,7 +139677,7 @@
         "Thermocol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4je3prg/f9712cfe-652a-4ee0-b676-59e650ae3100/5096bfb0-b778-11ef-b0e8-0d2014eca815/file-jaoe38c1m4je3prh.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_65b6d498cc142eb570cd3565.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -139696,7 +139696,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "Which from following monomers is used to obtain polymer represented as\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jfe1aa/32d7baa0-7499-446b-9cc3-ba08ceefe67d/58b61e20-b77d-11ef-b0e8-0d2014eca815/file-jaoe38c1m4jfe1ab.png)",
+      "questionText": "Which from following monomers is used to obtain polymer represented as\n\n![fig](/question-assets/mht-cet-pyq/img_b14cb87b966fe29b927cab37.png)",
       "questionType": "single_correct",
       "options": [
         "Acrylamide",
@@ -139705,7 +139705,7 @@
         "Methylmethacrylate"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Polyacrylamide is obtained from monomer\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jfhtsr/5f837030-575a-4164-b3ad-349e29d65617/c22a1eb0-b77d-11ef-b0e8-0d2014eca815/file-jaoe38c1m4jfhtss.png)",
+      "explanation": "Polyacrylamide is obtained from monomer\n\n![fig](/question-assets/mht-cet-pyq/img_b28599b523218de3080a85dd.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -140181,7 +140181,7 @@
         "$\\frac{\\pi}{4}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$\\begin{aligned}\n& x^2+y^2=4 \\\\\n& \\Rightarrow y^2=4-x^2\n\\end{aligned}$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jkti16/e59c5dbc-301b-46b7-bd00-854780a6b140/946e75b0-b792-11ef-8adc-39e94df677a2/file-jaoe38c1m4jkti17.png)\n\n$$\\begin{aligned}\n&\\text { Required area }\\\\\n&\\begin{aligned}\n& =\\int_\\limits0^2 \\sqrt{4-x^2} d x \\\\\n& =\\left[\\frac{x}{2} \\sqrt{4-x^2}+\\frac{4}{2} \\sin ^{-1}\\left(\\frac{x}{2}\\right)\\right]_0^2 \\\\\n& =\\left[\\frac{2}{2} \\sqrt{4-(2)^2}+\\frac{4}{2} \\sin ^{-1}\\left(\\frac{2}{2}\\right)-\\frac{0}{2} \\sqrt{4-0}-\\frac{4}{2} \\sin ^{-1}\\left(\\frac{0}{2}\\right)\\right] \\\\\n& =2 \\times \\frac{\\pi}{2} \\\\\n& =\\pi \\text { sq. units }\n\\end{aligned}\n\\end{aligned}$$",
+      "explanation": "$\\begin{aligned}\n& x^2+y^2=4 \\\\\n& \\Rightarrow y^2=4-x^2\n\\end{aligned}$\n\n![fig](/question-assets/mht-cet-pyq/img_c4317e7af1f7bb98d9e8a553.png)\n\n$$\\begin{aligned}\n&\\text { Required area }\\\\\n&\\begin{aligned}\n& =\\int_\\limits0^2 \\sqrt{4-x^2} d x \\\\\n& =\\left[\\frac{x}{2} \\sqrt{4-x^2}+\\frac{4}{2} \\sin ^{-1}\\left(\\frac{x}{2}\\right)\\right]_0^2 \\\\\n& =\\left[\\frac{2}{2} \\sqrt{4-(2)^2}+\\frac{4}{2} \\sin ^{-1}\\left(\\frac{2}{2}\\right)-\\frac{0}{2} \\sqrt{4-0}-\\frac{4}{2} \\sin ^{-1}\\left(\\frac{0}{2}\\right)\\right] \\\\\n& =2 \\times \\frac{\\pi}{2} \\\\\n& =\\pi \\text { sq. units }\n\\end{aligned}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -140760,7 +140760,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 10Th May Morning Shift",
-      "questionText": "The function to be maximized is given by $Z=3 x+2 y$. The feasible region for this function is the shaded region given below, then the linear constraints for this region are given by\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jq1k05/75fec4f7-a8c6-4bbe-9fb7-6843ad0d2fd1/0212c260-b7a7-11ef-8474-4d51b4ed82b2/file-jaoe38c1m4jq1k06.png)",
+      "questionText": "The function to be maximized is given by $Z=3 x+2 y$. The feasible region for this function is the shaded region given below, then the linear constraints for this region are given by\n\n![fig](/question-assets/mht-cet-pyq/img_cb4fd2b9be35070d6c0e04a7.png)",
       "questionType": "single_correct",
       "options": [
         "$\\begin{aligned} 3 x+8 y \\leq 24,4 x+5 y \\leq 20,5 x+3 y \\geq 15 x \\geq 0, y \\geq 0\\end{aligned}$",
@@ -141105,7 +141105,7 @@
         "$2 x+3 y=13$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jgad0n/74e3be28-cacf-4273-b2e2-a723f560afe4/dbaab770-b780-11ef-b0e8-0d2014eca815/file-jaoe38c1m4jgad0o.png)\n\n$$\\begin{aligned}\n&\\text { Area of } \\triangle A O B=12 \\text { sq. units }\\\\\n&\\begin{array}{ll}\n& \\frac{1}{2} a b=12 \\\\\n\\therefore & a b=24 \\\\\n\\therefore & b=\\frac{24}{a}\\quad\\text{.... (i)}\n\\end{array}\n\\end{aligned}$$\n\nEquation of line in point slope form is\n\n$$\\begin{aligned}\n& y-a=\\frac{-a}{b}(x-0) \\\\\n& y-a=\\frac{-a x}{\\frac{24}{a}}\\quad\\text{...[from (i)]}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n&y-\\mathrm{a}=\\frac{-\\mathrm{a}^2 x}{24}\\quad\\text{.... (ii)}\\\\\n&\\text { Since line passes through }(2,3)\n\\end{aligned}$$\n\n$$\\begin{array}{ll}\n\\therefore \\quad & 3-a=\\frac{-a^2(2)}{24} \\\\\n& \\Rightarrow 3-a=\\frac{-a^2}{12} \\\\\n& \\Rightarrow a^2-12 a+36=0 \\\\\n& \\Rightarrow(a-6)^2=0 \\\\\n& \\Rightarrow a=6 \\\\\n\\therefore \\quad & b=\\frac{24}{6}=4\\quad\\text{.... [from (i)]}\n\\end{array}$$\n\nRequired equation of line is\n\n$$\\begin{aligned}\n& y-6=\\frac{-36 x}{24} \\quad\\text{.... [from (ii)]}\\\\\n& 2 y-12=-3 x \\\\\n& \\Rightarrow 3 x+2 y-12=0 \\\\\n& \\Rightarrow 3 x+2 y=12\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_568907fa440dff099e967e32.png)\n\n$$\\begin{aligned}\n&\\text { Area of } \\triangle A O B=12 \\text { sq. units }\\\\\n&\\begin{array}{ll}\n& \\frac{1}{2} a b=12 \\\\\n\\therefore & a b=24 \\\\\n\\therefore & b=\\frac{24}{a}\\quad\\text{.... (i)}\n\\end{array}\n\\end{aligned}$$\n\nEquation of line in point slope form is\n\n$$\\begin{aligned}\n& y-a=\\frac{-a}{b}(x-0) \\\\\n& y-a=\\frac{-a x}{\\frac{24}{a}}\\quad\\text{...[from (i)]}\n\\end{aligned}$$\n\n$$\\begin{aligned}\n&y-\\mathrm{a}=\\frac{-\\mathrm{a}^2 x}{24}\\quad\\text{.... (ii)}\\\\\n&\\text { Since line passes through }(2,3)\n\\end{aligned}$$\n\n$$\\begin{array}{ll}\n\\therefore \\quad & 3-a=\\frac{-a^2(2)}{24} \\\\\n& \\Rightarrow 3-a=\\frac{-a^2}{12} \\\\\n& \\Rightarrow a^2-12 a+36=0 \\\\\n& \\Rightarrow(a-6)^2=0 \\\\\n& \\Rightarrow a=6 \\\\\n\\therefore \\quad & b=\\frac{24}{6}=4\\quad\\text{.... [from (i)]}\n\\end{array}$$\n\nRequired equation of line is\n\n$$\\begin{aligned}\n& y-6=\\frac{-36 x}{24} \\quad\\text{.... [from (ii)]}\\\\\n& 2 y-12=-3 x \\\\\n& \\Rightarrow 3 x+2 y-12=0 \\\\\n& \\Rightarrow 3 x+2 y=12\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -141133,7 +141133,7 @@
         "$8 x-7 y=0$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4jsh6p9/4f08d28e-0758-4748-9fda-c8078a5ac7f4/87005dd0-b7b0-11ef-8474-4d51b4ed82b2/file-jaoe38c1m4jsh6pa.png)\n\n$$\\begin{aligned}\n&\\text { Let } \\mathrm{D} \\text { be the midpoint of line } \\mathrm{AB} \\text {. }\\\\\n&\\begin{array}{ll}\n\\therefore & \\mathrm{A}=\\left(x_1, y_1\\right) \\mathrm{B}=\\left(x_2, y_2\\right) \\\\\n\\therefore & \\mathrm{D} \\equiv\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)\n\\end{array}\n\\end{aligned}$$\n\nCombined equation of side OA and OB is\n$$x^2-4 x y+y^2=0$$\n\nand equation of line AB is $2 x+3 y-1=0$\n\n$\\therefore \\quad$ Points A, B satisfy $x^2-4 x y+y^2=0$ and $2 x+3 y-1=0$\n\n$$\\Rightarrow x=\\frac{1-3 y}{2}$$\n\n$$\\begin{aligned}\n&\\text { Substituting above value in } x^2-4 x y+y^2=0\\\\\n&\\begin{array}{ll}\n\\therefore \\quad & \\left(\\frac{1-3 y}{2}\\right)^2-4\\left(\\frac{1-3 y}{2}\\right) y+y^2=0 \\\\\n& \\Rightarrow(1-3 y)^2-8 y(1-3 y)+4 y^2=0 \\\\\n& 1-6 y+9 y^2-8 y+24 y^2+4 y^2=0 \\\\\n\\therefore \\quad & 37 y^2-14 y+1=0 \\\\\n& \\text { Sum of roots }=\\frac{-\\mathrm{b}}{\\mathrm{a}}=\\frac{14}{37} \\\\\n& y_1+y_2=\\frac{14}{37}\n\\end{array}\n\\end{aligned}$$\n\n$$y \\text {-coordinate of } \\mathrm{D}=\\frac{y_1+y_2}{2}=\\frac{7}{37}$$\n\nSince point D lies on line AB\n\n$\\therefore \\quad$ Substituting $y=\\frac{7}{37}$ in $2 x+3 y-1=0$\n\n $\\Rightarrow 2 x+3\\left(\\frac{7}{37}\\right)-1=0$\n\n$\\Rightarrow 2 x+\\frac{21}{37}-1=0$\n\n$\\Rightarrow x=\\frac{8}{37}$\n\n$\\therefore \\quad \\mathrm{D} \\equiv\\left(\\frac{8}{37}, \\frac{7}{37}\\right)$\n\nEquation of median AD is\n\n$$\\begin{aligned}\n& \\frac{x-0}{0-\\frac{8}{37}}=\\frac{y-0}{0-\\frac{7}{37}} \\\\\n& \\Rightarrow 7 x-8 y=0\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_84c789090151caefadb7002b.png)\n\n$$\\begin{aligned}\n&\\text { Let } \\mathrm{D} \\text { be the midpoint of line } \\mathrm{AB} \\text {. }\\\\\n&\\begin{array}{ll}\n\\therefore & \\mathrm{A}=\\left(x_1, y_1\\right) \\mathrm{B}=\\left(x_2, y_2\\right) \\\\\n\\therefore & \\mathrm{D} \\equiv\\left(\\frac{x_1+x_2}{2}, \\frac{y_1+y_2}{2}\\right)\n\\end{array}\n\\end{aligned}$$\n\nCombined equation of side OA and OB is\n$$x^2-4 x y+y^2=0$$\n\nand equation of line AB is $2 x+3 y-1=0$\n\n$\\therefore \\quad$ Points A, B satisfy $x^2-4 x y+y^2=0$ and $2 x+3 y-1=0$\n\n$$\\Rightarrow x=\\frac{1-3 y}{2}$$\n\n$$\\begin{aligned}\n&\\text { Substituting above value in } x^2-4 x y+y^2=0\\\\\n&\\begin{array}{ll}\n\\therefore \\quad & \\left(\\frac{1-3 y}{2}\\right)^2-4\\left(\\frac{1-3 y}{2}\\right) y+y^2=0 \\\\\n& \\Rightarrow(1-3 y)^2-8 y(1-3 y)+4 y^2=0 \\\\\n& 1-6 y+9 y^2-8 y+24 y^2+4 y^2=0 \\\\\n\\therefore \\quad & 37 y^2-14 y+1=0 \\\\\n& \\text { Sum of roots }=\\frac{-\\mathrm{b}}{\\mathrm{a}}=\\frac{14}{37} \\\\\n& y_1+y_2=\\frac{14}{37}\n\\end{array}\n\\end{aligned}$$\n\n$$y \\text {-coordinate of } \\mathrm{D}=\\frac{y_1+y_2}{2}=\\frac{7}{37}$$\n\nSince point D lies on line AB\n\n$\\therefore \\quad$ Substituting $y=\\frac{7}{37}$ in $2 x+3 y-1=0$\n\n $\\Rightarrow 2 x+3\\left(\\frac{7}{37}\\right)-1=0$\n\n$\\Rightarrow 2 x+\\frac{21}{37}-1=0$\n\n$\\Rightarrow x=\\frac{8}{37}$\n\n$\\therefore \\quad \\mathrm{D} \\equiv\\left(\\frac{8}{37}, \\frac{7}{37}\\right)$\n\nEquation of median AD is\n\n$$\\begin{aligned}\n& \\frac{x-0}{0-\\frac{8}{37}}=\\frac{y-0}{0-\\frac{7}{37}} \\\\\n& \\Rightarrow 7 x-8 y=0\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -145837,7 +145837,7 @@
         "$8 \\mu \\mathrm{~F}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4noejgs/5d6c8923-0b75-4920-9298-c257c46b6729/bb83f4c0-b9d3-11ef-b74d-5562f25a36b7/file-jaoe38c1m4noejgt.png)\n\n$$\\begin{aligned}\n& C_{e q}=\\frac{3 C \\times C}{3 C+C}=\\frac{3 C^2}{4 C} \\\\\n& C_{e q}=\\frac{3 C}{4} \\\\\n\\therefore \\quad & C=\\frac{4 C_{e q}}{3}=\\frac{4 \\times 4.5}{3}=6 \\mu \\mathrm{~F}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3a5d0e51414b51db944428a8.png)\n\n$$\\begin{aligned}\n& C_{e q}=\\frac{3 C \\times C}{3 C+C}=\\frac{3 C^2}{4 C} \\\\\n& C_{e q}=\\frac{3 C}{4} \\\\\n\\therefore \\quad & C=\\frac{4 C_{e q}}{3}=\\frac{4 \\times 4.5}{3}=6 \\mu \\mathrm{~F}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -145884,7 +145884,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 11Th May Morning Shift",
-      "questionText": "In the following electrical network, the value of I is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nmndh2/6f2925c2-fb9f-41b6-a6ef-6aae68fa6036/dee91960-b9cc-11ef-98e2-3f85f2036f2e/file-jaoe38c1m4nmndh3.png)",
+      "questionText": "In the following electrical network, the value of I is\n\n![fig](/question-assets/mht-cet-pyq/img_7f08c9382fb86554e4e1b6dd.png)",
       "questionType": "single_correct",
       "options": [
         "1 A",
@@ -145893,7 +145893,7 @@
         "4 A"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nmndh2/6f2925c2-fb9f-41b6-a6ef-6aae68fa6036/dee91960-b9cc-11ef-98e2-3f85f2036f2e/file-jaoe38c1m4nmndh3.png)\n\n$$\\begin{aligned}\n& \\text { Using KCL, } \\\\\n& 2+4=1+2+I \\\\\n\\therefore \\quad & I=3 \\mathrm{~A}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_7f08c9382fb86554e4e1b6dd.png)\n\n$$\\begin{aligned}\n& \\text { Using KCL, } \\\\\n& 2+4=1+2+I \\\\\n\\therefore \\quad & I=3 \\mathrm{~A}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -145912,7 +145912,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 11Th May Morning Shift",
-      "questionText": "The current drawn from the battery in the given network is (Internal resistance of the battery is negligible)\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nqqmzo/a5823113-21b6-4bcc-8b24-5643f4a43251/de34f150-b9dc-11ef-89ea-d36448b9358f/file-jaoe38c1m4nqqmzp.png)",
+      "questionText": "The current drawn from the battery in the given network is (Internal resistance of the battery is negligible)\n\n![fig](/question-assets/mht-cet-pyq/img_afdc7c0f96deaad520cfc49e.png)",
       "questionType": "single_correct",
       "options": [
         "1.2 A",
@@ -145921,7 +145921,7 @@
         "4.8 A"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given circuit can be drawn as:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nr2yzo/8406acf7-3aa1-4949-b197-3615e8a17ba5/352f8640-b9de-11ef-89ea-d36448b9358f/file-jaoe38c1m4nr2yzp.png)\n\nFrom the figure, we can see that this is a balanced Wheatstone bridge.\n\n$$\\begin{array}{ll}\n\\therefore & \\frac{1}{R}=\\frac{1}{10}+\\frac{1}{10}=\\frac{2}{10}=\\frac{1}{5} \\\\\n\\therefore & R=5 \\Omega \\\\\n\\therefore & I=\\frac{12}{5}=2.4 \\mathrm{~A}\n\\end{array}$$",
+      "explanation": "The given circuit can be drawn as:\n\n![fig](/question-assets/mht-cet-pyq/img_22d7b4ac361d078dc3faae3d.png)\n\nFrom the figure, we can see that this is a balanced Wheatstone bridge.\n\n$$\\begin{array}{ll}\n\\therefore & \\frac{1}{R}=\\frac{1}{10}+\\frac{1}{10}=\\frac{2}{10}=\\frac{1}{5} \\\\\n\\therefore & R=5 \\Omega \\\\\n\\therefore & I=\\frac{12}{5}=2.4 \\mathrm{~A}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -146089,7 +146089,7 @@
         "$-\\frac{4}{3} \\mathrm{Q}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nougis/d26e0fb0-1009-42fc-b8de-3da980c87e86/762fee40-b9d5-11ef-b74d-5562f25a36b7/file-jaoe38c1m4nougit.png)\n\nForce $F_1$ due to charge $3 Q$ on $Q$ will be,\n\n$$\\mathrm{F}_1=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{3 \\mathrm{Q}^2}{l^2}$$\n\nForce $F_2$ due to charge $q$ on charge $Q$ will be,\n\n$$\\mathrm{F}_2=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{\\mathrm{Qq}}{\\left(\\frac{2 l}{3}\\right)^2}$$\n\n$\\therefore \\quad \\mathrm{F}_2=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{9 \\mathrm{Qq}}{4 l^2}$\n\nFor the force on charge Q to be zero,\n\n $\\mathrm{F}_1+\\mathrm{F}_2=0$ or $\\mathrm{F}_1=-\\mathrm{F}_2$\n\n$$\\begin{array}{ll}\n\\therefore & \\frac{3 \\mathrm{Q}^2}{l^2}=-\\frac{9 \\mathrm{Qq}}{4 l^2} \\\\\n\\therefore & \\mathrm{Q}=-\\frac{3 \\mathrm{q}}{4} \\\\\n\\therefore & \\mathrm{q}=-\\frac{4}{3} \\mathrm{Q}\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_0374aa00365f8dca08ae64e7.png)\n\nForce $F_1$ due to charge $3 Q$ on $Q$ will be,\n\n$$\\mathrm{F}_1=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{3 \\mathrm{Q}^2}{l^2}$$\n\nForce $F_2$ due to charge $q$ on charge $Q$ will be,\n\n$$\\mathrm{F}_2=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{\\mathrm{Qq}}{\\left(\\frac{2 l}{3}\\right)^2}$$\n\n$\\therefore \\quad \\mathrm{F}_2=\\frac{1}{4 \\pi \\varepsilon_0} \\frac{9 \\mathrm{Qq}}{4 l^2}$\n\nFor the force on charge Q to be zero,\n\n $\\mathrm{F}_1+\\mathrm{F}_2=0$ or $\\mathrm{F}_1=-\\mathrm{F}_2$\n\n$$\\begin{array}{ll}\n\\therefore & \\frac{3 \\mathrm{Q}^2}{l^2}=-\\frac{9 \\mathrm{Qq}}{4 l^2} \\\\\n\\therefore & \\mathrm{Q}=-\\frac{3 \\mathrm{q}}{4} \\\\\n\\therefore & \\mathrm{q}=-\\frac{4}{3} \\mathrm{Q}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -146341,7 +146341,7 @@
         "$2: 1$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4noh9dn/b7b8a3b5-2a6e-4a31-8998-c40941f60663/072698b0-b9d4-11ef-b74d-5562f25a36b7/file-jaoe38c1m4noh9do.png)\n\nFor an ideal gas, $\\mathrm{PV}=\\mathrm{RT}$ and $\\mathrm{M}=\\rho \\mathrm{V}$\n\n$$\\begin{array}{ll}\n\\therefore & \\frac{P M}{\\rho}=R T \\\\\n\\therefore & \\frac{P_A M_A}{\\rho_A}=\\frac{P_B M_B}{\\rho_B} \\\\\n& \\frac{M_A}{M_B}=\\frac{\\rho_A}{\\rho_B} \\times \\frac{P_B}{P_A}=\\frac{3}{2} \\times \\frac{1}{2}=\\frac{3}{4}\n\\end{array}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_7a4e205cfca51e9adf0c37ca.png)\n\nFor an ideal gas, $\\mathrm{PV}=\\mathrm{RT}$ and $\\mathrm{M}=\\rho \\mathrm{V}$\n\n$$\\begin{array}{ll}\n\\therefore & \\frac{P M}{\\rho}=R T \\\\\n\\therefore & \\frac{P_A M_A}{\\rho_A}=\\frac{P_B M_B}{\\rho_B} \\\\\n& \\frac{M_A}{M_B}=\\frac{\\rho_A}{\\rho_B} \\times \\frac{P_B}{P_A}=\\frac{3}{2} \\times \\frac{1}{2}=\\frac{3}{4}\n\\end{array}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -146500,7 +146500,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 11Th May Morning Shift",
-      "questionText": "For the velocity-time graph shown in the figure below, the distance covered by the body in last two second of its motion is ' $\\mathrm{S}_1$ '. What is the ratio of ' $\\mathrm{S}_1$ ' to the total distance covered by it\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nruyk2/dca0bd6d-dbe3-4e3c-9d8b-5450b114ff80/3f81b520-b9e1-11ef-89ea-d36448b9358f/file-jaoe38c1m4nruyk3.png)",
+      "questionText": "For the velocity-time graph shown in the figure below, the distance covered by the body in last two second of its motion is ' $\\mathrm{S}_1$ '. What is the ratio of ' $\\mathrm{S}_1$ ' to the total distance covered by it\n\n![fig](/question-assets/mht-cet-pyq/img_9be1cb3a3161b21bec76a86b.png)",
       "questionType": "single_correct",
       "options": [
         "$\\frac{1}{2}$",
@@ -146509,7 +146509,7 @@
         "$\\frac{2}{3}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Distance covered by the body can be calculated by calculating area under the curve of $\\mathrm{v}-\\mathrm{t}$ graph.\n\n$\\therefore \\quad$ Total distance travelled $=$ Area of $\\square \\mathrm{ABCD}$\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nruyk2/dca0bd6d-dbe3-4e3c-9d8b-5450b114ff80/3f81b520-b9e1-11ef-89ea-d36448b9358f/file-jaoe38c1m4nruyk3.png)\n\nArea of $\\square$ABCD\n\n$$\\begin{aligned}\n& =\\frac{1}{2}(B C+A D) \\times B F \\\\\n& =\\frac{1}{2}(2+6) \\times 10 \\\\\n& =40\n\\end{aligned}$$\n\n$\\therefore \\quad$ Total distance travelled $=40 \\mathrm{~m}$\n\nDistance travelled in last two seconds\n\n$$\\begin{aligned}\n& \\text { = Area of } \\triangle C E D \\\\\n& \\text { Area of } \\triangle \\mathrm{CED} \\\\\n& =\\frac{1}{2} \\times \\mathrm{ED} \\times \\mathrm{CE} \\\\\n& =\\frac{1}{2} \\times 2 \\times 10 \\\\\n& =10\n\\end{aligned}$$\n\n$\\therefore \\quad$ Distance travelled in last two seconds $=10 \\mathrm{~m}$\n\n$\\therefore \\quad$ Ratio $=\\frac{10}{40}=\\frac{1}{4}$",
+      "explanation": "Distance covered by the body can be calculated by calculating area under the curve of $\\mathrm{v}-\\mathrm{t}$ graph.\n\n$\\therefore \\quad$ Total distance travelled $=$ Area of $\\square \\mathrm{ABCD}$\n\n![fig](/question-assets/mht-cet-pyq/img_9be1cb3a3161b21bec76a86b.png)\n\nArea of $\\square$ABCD\n\n$$\\begin{aligned}\n& =\\frac{1}{2}(B C+A D) \\times B F \\\\\n& =\\frac{1}{2}(2+6) \\times 10 \\\\\n& =40\n\\end{aligned}$$\n\n$\\therefore \\quad$ Total distance travelled $=40 \\mathrm{~m}$\n\nDistance travelled in last two seconds\n\n$$\\begin{aligned}\n& \\text { = Area of } \\triangle C E D \\\\\n& \\text { Area of } \\triangle \\mathrm{CED} \\\\\n& =\\frac{1}{2} \\times \\mathrm{ED} \\times \\mathrm{CE} \\\\\n& =\\frac{1}{2} \\times 2 \\times 10 \\\\\n& =10\n\\end{aligned}$$\n\n$\\therefore \\quad$ Distance travelled in last two seconds $=10 \\mathrm{~m}$\n\n$\\therefore \\quad$ Ratio $=\\frac{10}{40}=\\frac{1}{4}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -146724,7 +146724,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 11Th May Morning Shift",
-      "questionText": "Following combination of gates is equivalent to\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nmk8fe/9f41d5b2-20bc-4b46-9e4e-190ae3597b2e/8795c0a0-b9cc-11ef-98e2-3f85f2036f2e/file-jaoe38c1m4nmk8ff.png)",
+      "questionText": "Following combination of gates is equivalent to\n\n![fig](/question-assets/mht-cet-pyq/img_b4540a142c44e8600614eb98.png)",
       "questionType": "single_correct",
       "options": [
         "NAND gate",
@@ -146733,7 +146733,7 @@
         "X-OR gate"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4nmilv0/2cecaee6-933e-425b-b026-3225874e004c/5a5806c0-b9cc-11ef-98e2-3f85f2036f2e/file-jaoe38c1m4nmilv1.png)\n\n$\\mathrm{A}$ | $\\mathrm{B}$ | $\\mathbf{C}=\\overline{\\mathbf{A} \\cdot \\mathbf{B}}$ | $\\mathbf{P}=\\overline{\\mathbf{A} \\cdot \\mathbf{C}}$ | $\\mathbf{Q}=\\overline{\\mathbf{C} \\cdot \\mathbf{B}}$ | $\\mathbf{Y}=\\overline{\\mathbf{P} \\cdot \\mathbf{Q}}$\n0 | 0 | 1 | 1 | 1 | 0\n0 | 1 | 1 | 1 | 0 | 1\n1 | 0 | 1 | 0 | 1 | 1\n1 | 1 | 0 | 1 | 1 | 0\n\n$\\therefore \\quad$ Given combination of gates is equivalent to an X-OR gate.",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_3f58c057899525c8cf7572c0.png)\n\n$\\mathrm{A}$ | $\\mathrm{B}$ | $\\mathbf{C}=\\overline{\\mathbf{A} \\cdot \\mathbf{B}}$ | $\\mathbf{P}=\\overline{\\mathbf{A} \\cdot \\mathbf{C}}$ | $\\mathbf{Q}=\\overline{\\mathbf{C} \\cdot \\mathbf{B}}$ | $\\mathbf{Y}=\\overline{\\mathbf{P} \\cdot \\mathbf{Q}}$\n0 | 0 | 1 | 1 | 1 | 0\n0 | 1 | 1 | 1 | 0 | 1\n1 | 0 | 1 | 0 | 1 | 1\n1 | 1 | 0 | 1 | 1 | 0\n\n$\\therefore \\quad$ Given combination of gates is equivalent to an X-OR gate.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -147091,8 +147091,8 @@
       "questionText": "Identify product obtained in following reaction.\n\n$$\n\\mathrm{C}_6 \\mathrm{H}_5 \\mathrm{OH} \\xrightarrow{\\mathrm{CrO}_3} \\text { Product }\n$$",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4p2ahdv/25b5738e-f115-45e0-9ec9-559cbf554648/d320d620-ba96-11ef-b969-8de75c763037/file-jaoe38c1m4p2ahdw.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4p2atlp/cf9b5246-0e0f-418f-bcfc-de16a7f65e16/dc9110d0-ba96-11ef-b969-8de75c763037/file-jaoe38c1m4p2atlq.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_9a902625b85b67ba5861867a.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_5d2dab3e9aee86dc6dcb8076.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4p2b2rh/ef508e5d-5696-46d5-8cab-2c14fd395135/e3a496d0-ba96-11ef-b969-8de75c763037/file-jaoe38c1m4p2b2ri.png)",
         "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4p2bfkz/9a1fb9a4-0434-4c56-ba2d-cfe6c5225048/ed8baf30-ba96-11ef-b969-8de75c763037/file-jaoe38c1m4p2bfl0.png)"
       ],
@@ -147181,7 +147181,7 @@
         "Benzaldehyde"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4oco5be/f54203e6-cd18-49b0-8ee7-6db02cfa0ec0/a1c6b4a0-ba32-11ef-ac95-af3a7d8f0ae7/file-jaoe38c1m4oco5bf.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5cee7a3e2391cd9fbf59d3f2.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -147461,7 +147461,7 @@
         "$\\mathrm{AlH}(\\mathrm{i}-\\mathrm{Bu})_2$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4obg3to/d36f836b-1604-4b86-87f8-15e754dcd573/d90569c0-ba2d-11ef-9430-d589d7c9506b/file-jaoe38c1m4obg3tp.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_c94546e1bd8d87905e77362f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -147489,7 +147489,7 @@
         "Pyrrole"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4obue5e/5ea0e74a-e4e5-4149-b94e-b7b8bfda0dff/66535020-ba2f-11ef-9430-d589d7c9506b/file-jaoe38c1m4obue5f.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_49da9ec73dff1485f9e2030a.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -147573,7 +147573,7 @@
         "$\\mathrm{Co}, \\mathrm{HCl}$, anhydrous $\\mathrm{AlCl}_3$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4oeq8tu/90d8e83e-c7a9-460d-b4ed-676b363ae96a/ae5dd830-ba3a-11ef-a612-938db69adc4a/file-jaoe38c1m4oeq8tv.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_dea30ae47d1bc3714efa36b8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -147601,7 +147601,7 @@
         "$\\mathrm{d}^2 \\mathrm{sp}^3$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In $\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-}$, oxidation state of nickel is +2 . Valence shell electronic configuration of $\\mathrm{Ni}^{2+}:[\\mathrm{Ar}] 3 \\mathrm{~d}^8 .3 \\mathrm{~d}$ electrons are paired prior to the hybridisation and electronic configuration of $\\mathrm{Ni}^{2+}$ becomes:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4odoahg/ec68519d-d167-41d8-90db-933c94a070b6/8ee5f450-ba36-11ef-a612-938db69adc4a/file-jaoe38c1m4odoahh.png)\n\nFour CN$^-$ ions donate their electron in four vacant $\\mathrm{dsp}^2$ hybrid orbitals of $\\mathrm{Ni}^{2+}$.\n\nConfiguration after the complex formation becomes:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4odpqm9/c90a6ec2-170e-466d-b2c3-c0a371c24a05/b72b6710-ba36-11ef-a612-938db69adc4a/file-jaoe38c1m4odpqma.png)",
+      "explanation": "In $\\left[\\mathrm{Ni}(\\mathrm{CN})_4\\right]^{2-}$, oxidation state of nickel is +2 . Valence shell electronic configuration of $\\mathrm{Ni}^{2+}:[\\mathrm{Ar}] 3 \\mathrm{~d}^8 .3 \\mathrm{~d}$ electrons are paired prior to the hybridisation and electronic configuration of $\\mathrm{Ni}^{2+}$ becomes:\n\n![fig](/question-assets/mht-cet-pyq/img_1aa930b0d2aba9d437411fa6.png)\n\nFour CN$^-$ ions donate their electron in four vacant $\\mathrm{dsp}^2$ hybrid orbitals of $\\mathrm{Ni}^{2+}$.\n\nConfiguration after the complex formation becomes:\n\n![fig](/question-assets/mht-cet-pyq/img_c1574d6160a5acf1e4fc61c7.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -147905,11 +147905,11 @@
       "options": [
         "$\\left(\\mathrm{CH}_3\\right)_3 \\mathrm{CHCH}_2 \\mathrm{Br}$",
         "$\\left(\\mathrm{CH}_3\\right)_3-\\mathrm{C}-\\mathrm{Br}$",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4oamd7s/ab599af2-7255-4d7a-848d-7054eb658e6a/9e00a590-ba2a-11ef-9430-d589d7c9506b/file-jaoe38c1m4oamd7t.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_9e627f2384c4ae2fd3d81abe.png)",
         "$\\mathrm{CH}_3-\\left(\\mathrm{CH}_2\\right)_2-\\mathrm{CH}_2 \\mathrm{Br}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4oan68j/9da3d574-9940-4960-9eea-3816ea0205dd/b46b7a30-ba2a-11ef-9430-d589d7c9506b/file-jaoe38c1m4oan68k.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_8b48f11cd66946fa4f680257.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -148189,7 +148189,7 @@
         "PHBV"
       ],
       "correctOptionIndex": 3,
-      "explanation": "PHBV contains ester linkage.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ohfx0h/d6ae44f1-6e5c-47e9-a5db-fe1bf5778bf0/4a88e510-ba45-11ef-b296-ebd418ef8136/file-jaoe38c1m4ohfx0i.png)",
+      "explanation": "PHBV contains ester linkage.\n\n![fig](/question-assets/mht-cet-pyq/img_1466ffab5bc4995e8aaeb5b8.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -192028,7 +192028,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "Air capacitor has capacitance of $1 \\mu \\mathrm{~F}$. Now the space between two plates of capacitor is filled with two dielectrics as shown in figure. The capacitance of the capacitor is [ $\\mathrm{d}=$ distance between two plates of capacitor, $\\mathrm{K}_1$ and $\\mathrm{K}_2$ are dielectric constants of first dielectric and second dielectric respectively]\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4h180fb/88687a85-dfdb-4742-aaec-a500e5287784/6015c370-b62c-11ef-966f-556b6bfa34e1/file-jaoe38c1m4h180fc.png)",
+      "questionText": "Air capacitor has capacitance of $1 \\mu \\mathrm{~F}$. Now the space between two plates of capacitor is filled with two dielectrics as shown in figure. The capacitance of the capacitor is [ $\\mathrm{d}=$ distance between two plates of capacitor, $\\mathrm{K}_1$ and $\\mathrm{K}_2$ are dielectric constants of first dielectric and second dielectric respectively]\n\n![fig](/question-assets/mht-cet-pyq/img_690180de364711e5864bcd89.png)",
       "questionType": "single_correct",
       "options": [
         "$3 \\mu \\mathrm{~F}$",
@@ -192065,7 +192065,7 @@
         "$\\mathrm{\\frac{W \\cdot(r-x)}{r}}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gsrvwb/c6726c97-58d7-4ca8-a3f1-b9cc3439baf4/569ba0b0-b60b-11ef-8334-899c0580e555/file-jaoe38c1m4gsrvwc.png)\n\n$$\\begin{aligned}\n&\\text { For equilibrium, }\\\\\n&\\begin{aligned}\n& N_1 r=W(r-x) \\\\\n\\therefore \\quad & N_1=\\frac{W(r-x)}{r}\n\\end{aligned}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5785c67d9df83ed33b0361d6.png)\n\n$$\\begin{aligned}\n&\\text { For equilibrium, }\\\\\n&\\begin{aligned}\n& N_1 r=W(r-x) \\\\\n\\therefore \\quad & N_1=\\frac{W(r-x)}{r}\n\\end{aligned}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -192149,7 +192149,7 @@
         "20 V"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gvaal2/c2b2284e-d6fd-4270-95e0-a7b2f446031d/28c6cb60-b615-11ef-a3d3-e36e1fa4197c/file-jaoe38c1m4gvaal3.png)\n\nThe given circuit is a Wheatstone's bridge, As the resistances are in the same ratio, the bridge is balanced. Therefore, no current will flow through the galvanometer and the resistances will be in parallel combination.\n\n$$\\begin{aligned}\n& \\therefore \\quad \\text { Voltage between } A \\text { and } C \\text { is } V_{A C}=I . R_{\\text {eff }} \\\\\n& \\frac{1}{R_{e f f}}=\\frac{1}{(8+4)}+\\frac{1}{(10+5)} \\Rightarrow R_{e f f}=\\frac{15 \\times 12}{27}=6.67 \\Omega \\\\\n& \\therefore \\quad V_{A C}=4 \\times 6.67=26.68 \\mathrm{~V} \\quad \\ldots[\\text { From(i) }]\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& \\therefore \\quad \\mathrm{I}_{A C}=\\frac{V_{A C}}{R_{A B}+R_{B C}}=\\frac{26.68}{8+4}=2.22 \\mathrm{~A} \\\\\n& \\quad V_{A B}=I_{A C} \\times R_{A B}=2.22 \\times 8=17.76 \\mathrm{~V}=18 \\mathrm{~V}\n\\end{aligned}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_44b113acc6ccb6c4bcdcdb00.png)\n\nThe given circuit is a Wheatstone's bridge, As the resistances are in the same ratio, the bridge is balanced. Therefore, no current will flow through the galvanometer and the resistances will be in parallel combination.\n\n$$\\begin{aligned}\n& \\therefore \\quad \\text { Voltage between } A \\text { and } C \\text { is } V_{A C}=I . R_{\\text {eff }} \\\\\n& \\frac{1}{R_{e f f}}=\\frac{1}{(8+4)}+\\frac{1}{(10+5)} \\Rightarrow R_{e f f}=\\frac{15 \\times 12}{27}=6.67 \\Omega \\\\\n& \\therefore \\quad V_{A C}=4 \\times 6.67=26.68 \\mathrm{~V} \\quad \\ldots[\\text { From(i) }]\n\\end{aligned}$$\n\n$$\\begin{aligned}\n& \\therefore \\quad \\mathrm{I}_{A C}=\\frac{V_{A C}}{R_{A B}+R_{B C}}=\\frac{26.68}{8+4}=2.22 \\mathrm{~A} \\\\\n& \\quad V_{A B}=I_{A C} \\times R_{A B}=2.22 \\times 8=17.76 \\mathrm{~V}=18 \\mathrm{~V}\n\\end{aligned}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -192168,7 +192168,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "In the following circuit, the reading in the ammeter is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gwg1ke/6a12c2ff-655e-476f-b331-02688f569c91/b1cb40e0-b619-11ef-ab72-2bb21aff0bcf/file-jaoe38c1m4gwg1kf.png)",
+      "questionText": "In the following circuit, the reading in the ammeter is\n\n![fig](/question-assets/mht-cet-pyq/img_a9fe4fe9ef1d20d54ad07d9c.png)",
       "questionType": "single_correct",
       "options": [
         "25.1 mA",
@@ -192196,7 +192196,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "Using Einstein's photoelectric equation, the graph between kinetic energy of emitted photoelectrons and the frequency of incident radiation is shown correctly by graph\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gkhmxw/230b2eef-53ea-47c4-ae96-f21c578e7878/f090a240-b5ea-11ef-9f0a-9f0b02950d16/file-jaoe38c1m4gkhmxx.png)",
+      "questionText": "Using Einstein's photoelectric equation, the graph between kinetic energy of emitted photoelectrons and the frequency of incident radiation is shown correctly by graph\n\n![fig](/question-assets/mht-cet-pyq/img_893f63ed8f0df81e3fb367b8.png)",
       "questionType": "single_correct",
       "options": [
         "1",
@@ -192224,7 +192224,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "The figure shows the variation of photocurrent with anode potential for four different radiations. Let $f_a, f_b, f_c$ and $f_d$ be the frequencies for the curves $a, b, c$ and $d$ respectively\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gpi4lt/7b4387cd-090b-4a95-bb40-f9be19862513/8bdb2410-b5fe-11ef-95f6-3d2ce7a445dc/file-jaoe38c1m4gpi4lu.png)",
+      "questionText": "The figure shows the variation of photocurrent with anode potential for four different radiations. Let $f_a, f_b, f_c$ and $f_d$ be the frequencies for the curves $a, b, c$ and $d$ respectively\n\n![fig](/question-assets/mht-cet-pyq/img_c29ff6bddd331255f472de11.png)",
       "questionType": "single_correct",
       "options": [
         "$\\mathrm{f_a>f_b>f_c>f_d}$",
@@ -192280,7 +192280,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "Consider the following circuit. By keeping $\\mathrm{S}_1$ closed, the capacitor is fully charged and then $S_1$ is opened and $S_2$ is closed, then\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4grat99/9524bf07-1438-46d0-8ec5-87628bc2a622/92af04d0-b605-11ef-8786-e7e9c57e1f4c/file-jaoe38c1m4grat9a.png)",
+      "questionText": "Consider the following circuit. By keeping $\\mathrm{S}_1$ closed, the capacitor is fully charged and then $S_1$ is opened and $S_2$ is closed, then\n\n![fig](/question-assets/mht-cet-pyq/img_78e06d0a18015dde93a33564.png)",
       "questionType": "single_correct",
       "options": [
         "At time $\\mathrm{t}=0$, the energy stored in the circuit is purely in the form of magnetic energy.",
@@ -192560,7 +192560,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "The P-V diagrams for particular gas of different thermodynamic processes are given by\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gowlhg/58b7b4df-bedf-4b73-bbb0-e84ae78bf126/35180f50-b5fc-11ef-819e-bf540d1ea233/file-jaoe38c1m4gowlhh.png)",
+      "questionText": "The P-V diagrams for particular gas of different thermodynamic processes are given by\n\n![fig](/question-assets/mht-cet-pyq/img_b4dcddcdba4408aa273c61da.png)",
       "questionType": "single_correct",
       "options": [
         "Figure (a) and (b) show isobaric curve and isothermal curve respectively.",
@@ -192728,7 +192728,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "The following figures show the variation of displacement with time of a particular object.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gir894/6fe4cbc6-5818-4d14-9a33-27cba5d843d3/290d4080-b5e4-11ef-9ac5-8dc0a637bbfc/file-jaoe38c1m4gir895.png)",
+      "questionText": "The following figures show the variation of displacement with time of a particular object.\n\n![fig](/question-assets/mht-cet-pyq/img_6eb89d377c7750fe1933ad75.png)",
       "questionType": "single_correct",
       "options": [
         "Figure (a) and (b) show object at rest and object moving with uniform velocity in positive $x$ direction respectively.",
@@ -192980,7 +192980,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "The resultant gate and its Boolean expression in the given circuit is\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4h0mgkt/c7a97bc1-e36f-4c6c-95ff-4114d5442e3a/08c318e0-b62a-11ef-966f-556b6bfa34e1/file-jaoe38c1m4h0mgku.png)",
+      "questionText": "The resultant gate and its Boolean expression in the given circuit is\n\n![fig](/question-assets/mht-cet-pyq/img_e05dc1b513da2d37481f9194.png)",
       "questionType": "single_correct",
       "options": [
         "OR, $\\mathrm{A+B}$",
@@ -193129,7 +193129,7 @@
         "30 cm"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gidyv1/18cdba34-890c-4a66-90f0-688fe0c77688/b84746d0-b5e2-11ef-9ac5-8dc0a637bbfc/file-jaoe38c1m4gidyv2.png)\n\nDistance between successive nodes will be 45 cm .\n\nThis is equal to $\\frac{\\lambda}{2}$.\n\n$$\\therefore \\lambda=90 \\mathrm{~cm}$$",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_05326c48afbd4c76583c5c1b.png)\n\nDistance between successive nodes will be 45 cm .\n\nThis is equal to $\\frac{\\lambda}{2}$.\n\n$$\\therefore \\lambda=90 \\mathrm{~cm}$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193148,7 +193148,7 @@
       "examType": "MHT CET",
       "year": 2024,
       "shiftOrSet": "MHT CET 2024 9Th May Evening Shift",
-      "questionText": "The diagram shows the propagation of a progressive wave. A, B, C, D, E are five points on this wave\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4gjp85l/14268b76-013e-4eb8-b6fe-9b4e5551aa45/da7c8080-b5e7-11ef-8e9f-25db2c636e01/file-jaoe38c1m4gjp85m.png)\n\nWhich of the following points are in the same state of vibration?",
+      "questionText": "The diagram shows the propagation of a progressive wave. A, B, C, D, E are five points on this wave\n\n![fig](/question-assets/mht-cet-pyq/img_25e40ed1ed46f3f3c58577ad.png)\n\nWhich of the following points are in the same state of vibration?",
       "questionType": "single_correct",
       "options": [
         "A, B",
@@ -193319,13 +193319,13 @@
       "questionText": "Identify the major product formed when 2-Methylhexan-3-ol is heated with concentrated sulphuric acid.",
       "questionType": "single_correct",
       "options": [
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hcesiw/a75e3625-99fc-43d3-a52e-d9abd75f5c7d/21111680-b658-11ef-a866-a956480aa742/file-jaoe38c1m4hcesix.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hcf3lq/cd21eecd-0eed-4cbd-825a-d66a2f25b2dd/299ff1e0-b658-11ef-a866-a956480aa742/file-jaoe38c1m4hcf3lr.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hcffqc/6ed75de4-1fdd-4392-835a-7e9c0f14f1bd/32fe5240-b658-11ef-a866-a956480aa742/file-jaoe38c1m4hcffqd.png)",
-        "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hcfr7y/bc25621b-9754-4860-95c3-b3583e6d4e46/3bde5ae0-b658-11ef-a866-a956480aa742/file-jaoe38c1m4hcfr7z.png)"
+        "![fig](/question-assets/mht-cet-pyq/img_eacc35768ba666ea73ef3ff5.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_798dfc190faaa59a7d35f3ab.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_aa8e65639788a1bfb708f19a.png)",
+        "![fig](/question-assets/mht-cet-pyq/img_c52605679518b6eb0ba8f294.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction gives more substituted alkene as a major product, in accordance with Saytzeff rule.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hc9onb/ab08e79f-a03e-46bb-91c6-66de67606088/9306c880-b657-11ef-a866-a956480aa742/file-jaoe38c1m4hc9onc.png)",
+      "explanation": "The reaction gives more substituted alkene as a major product, in accordance with Saytzeff rule.\n\n![fig](/question-assets/mht-cet-pyq/img_a3d13b2dae904677d2e37f03.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193353,7 +193353,7 @@
         "Intramolecular hydrogen bonding"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hctay1/f25ce469-ad1e-469e-adb3-6a5792eb9205/b49fc990-b659-11ef-a866-a956480aa742/file-jaoe38c1m4hctay2.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_1063f3be24ef78ff666e01c1.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193381,7 +193381,7 @@
         "Benzoic acid"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hd87lf/a494db9e-ee49-46ce-8333-afb9c659d6d6/532c5c30-b65b-11ef-a866-a956480aa742/file-jaoe38c1m4hd87lg.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_8f2719687e2c1450971d6da9.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193409,7 +193409,7 @@
         "Diethyl carbinol"
       ],
       "correctOptionIndex": 2,
-      "explanation": "In carbinol system, alcohols are considered as derivatives of methyl alcohol which is called carbinol.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4hdgq5k/5fa47841-966f-4641-88e2-e48e621cb37d/3ffbae80-b65c-11ef-a866-a956480aa742/file-jaoe38c1m4hdgq5l.png)",
+      "explanation": "In carbinol system, alcohols are considered as derivatives of methyl alcohol which is called carbinol.\n\n![fig](/question-assets/mht-cet-pyq/img_9b02f3a370aa43b6f266ca6f.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193437,7 +193437,7 @@
         "Alkenes"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Wolf-Kishner reduction:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4h6k2jq/406bf61b-e127-4224-99b5-c824a32f8b4c/3d148860-b641-11ef-9a50-458bad9095be/file-jaoe38c1m4h6k2jr.png)",
+      "explanation": "Wolf-Kishner reduction:\n\n![fig](/question-assets/mht-cet-pyq/img_fd3713a68b69a5cefa4140d0.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193969,7 +193969,7 @@
         "2,4,6-trinitrochlorobenzene"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4h76a0m/f9e5ab6a-c71a-495a-a9cd-8e34e8671890/a6a6ad60-b643-11ef-84a9-ebd0e8b10e25/file-jaoe38c1m4h76a0n.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_005e6b59acf14d39a743da24.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -193997,7 +193997,7 @@
         "Methanol and Ethanal"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4h3bb9d/b32bc268-0180-4d04-a980-ef8f1a273a33/8e23f310-b634-11ef-832b-53df9fb9c65a/file-jaoe38c1m4h3bb9e.png)",
+      "explanation": "![fig](/question-assets/mht-cet-pyq/img_5f4adf2ded2df8457712dd89.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -194165,7 +194165,7 @@
         "$-\\mathrm{COOR}>-\\mathrm{SO}_3 \\mathrm{H}>-\\mathrm{COOH}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The principal functional group is decided on the basis of the following order of priority:\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4h8v00x/795244f6-52f8-49b4-a996-5aa0d275096c/3f4a6510-b64a-11ef-bc18-73e24d18e2ad/file-jaoe38c1m4h8v00y.png)",
+      "explanation": "The principal functional group is decided on the basis of the following order of priority:\n\n![fig](/question-assets/mht-cet-pyq/img_2f381f0c02d239b175acd489.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -195677,7 +195677,7 @@
         "$52 x-89 y-727=0$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Slopes of $A B$ and $B C$ are $-4$ and $\\frac{3}{4}$ respectively.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m4ftmyuy/9f9a2595-1a25-44c8-92cf-45abde2cf808/ee54acb0-b581-11ef-a362-79e0114e4d19/file-jaoe38c1m4ftmyv0.png)\n\nLet $\\alpha$ be the angle between AB and BC.\n\nThen, $\\tan \\alpha=\\left|\\frac{-4-\\frac{3}{4}}{1-4\\left(\\frac{3}{4}\\right)}\\right|=\\frac{19}{8}\\quad\\text{.... (i)}$\n\nSince $A B=A C$\n\n$\\Rightarrow \\angle \\mathrm{ABC}=\\angle \\mathrm{ACB}=\\alpha$\n\n$\\therefore \\quad$ the line $A C$ also makes an angle $\\alpha$ with $B C$.\n\nIf $m$ is the slope of the line $A C$, then its equation is $y+7=\\mathrm{m}(x-2)$\n\nNow, $\\tan \\alpha= \\pm\\left[\\frac{m-\\frac{3}{4}}{1+m \\cdot \\frac{3}{4}}\\right]$\n\n$\\Rightarrow \\frac{19}{8}= \\pm \\frac{4 \\mathrm{~m}-3}{4+3 \\mathrm{~m}}\\quad \\text{...[From (i)]}$\n\n$\\Rightarrow \\mathrm{m}=-4$ or $-\\frac{52}{89}$\n\nBut slope of $A B$ is -4 , so slope of $A C$ is $-\\frac{52}{89}$.\n\nTherefore, the equation of line AC given by (ii) is $52 x+89 y+519=0$.",
+      "explanation": "Slopes of $A B$ and $B C$ are $-4$ and $\\frac{3}{4}$ respectively.\n\n![fig](/question-assets/mht-cet-pyq/img_8ee6827c0d0239dc6db510fa.png)\n\nLet $\\alpha$ be the angle between AB and BC.\n\nThen, $\\tan \\alpha=\\left|\\frac{-4-\\frac{3}{4}}{1-4\\left(\\frac{3}{4}\\right)}\\right|=\\frac{19}{8}\\quad\\text{.... (i)}$\n\nSince $A B=A C$\n\n$\\Rightarrow \\angle \\mathrm{ABC}=\\angle \\mathrm{ACB}=\\alpha$\n\n$\\therefore \\quad$ the line $A C$ also makes an angle $\\alpha$ with $B C$.\n\nIf $m$ is the slope of the line $A C$, then its equation is $y+7=\\mathrm{m}(x-2)$\n\nNow, $\\tan \\alpha= \\pm\\left[\\frac{m-\\frac{3}{4}}{1+m \\cdot \\frac{3}{4}}\\right]$\n\n$\\Rightarrow \\frac{19}{8}= \\pm \\frac{4 \\mathrm{~m}-3}{4+3 \\mathrm{~m}}\\quad \\text{...[From (i)]}$\n\n$\\Rightarrow \\mathrm{m}=-4$ or $-\\frac{52}{89}$\n\nBut slope of $A B$ is -4 , so slope of $A C$ is $-\\frac{52}{89}$.\n\nTherefore, the equation of line AC given by (ii) is $52 x+89 y+519=0$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
