@@ -1,0 +1,117 @@
+{
+  "generatedAt": "2026-11-13T12:53:02.217548+00:00",
+  "banks": [
+    {
+      "id": "bitsat-pyq-2009-2025",
+      "file": "bitsat-pyq.json",
+      "title": "BITSAT PYQ 2009–2025 · 20 papers · 2495 questions",
+      "exam": "BITSAT",
+      "description": "Complete BITSAT PYQ archive (2009–2025): 20 papers and 2495 questions (Physics, Chemistry, Mathematics, English Proficiency & Logical Reasoning), 100% paper-count verified.",
+      "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (BITSAT PYQs).",
+      "questionCount": 2495,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "bitsat-2009",
+          "title": "BITSAT 2009",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2010",
+          "title": "BITSAT 2010",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2011",
+          "title": "BITSAT 2011",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2012",
+          "title": "BITSAT 2012",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2013",
+          "title": "BITSAT 2013",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2014",
+          "title": "BITSAT 2014",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2015",
+          "title": "BITSAT 2015",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2016",
+          "title": "BITSAT 2016",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2017",
+          "title": "BITSAT 2017",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2018",
+          "title": "BITSAT 2018",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2019",
+          "title": "BITSAT 2019",
+          "questionCount": 125
+        },
+        {
+          "id": "bitsat-2020",
+          "title": "BITSAT 2020",
+          "questionCount": 150
+        },
+        {
+          "id": "bitsat-2021",
+          "title": "BITSAT 2021",
+          "questionCount": 150
+        },
+        {
+          "id": "bitsat-2022",
+          "title": "BITSAT 2022",
+          "questionCount": 130
+        },
+        {
+          "id": "bitsat-2023-paper-1",
+          "title": "BITSAT 2023 (Paper 1)",
+          "questionCount": 130
+        },
+        {
+          "id": "bitsat-2023-paper-2",
+          "title": "BITSAT 2023 (Paper 2)",
+          "questionCount": 100
+        },
+        {
+          "id": "bitsat-2024-paper-1",
+          "title": "BITSAT 2024 (Paper 1)",
+          "questionCount": 130
+        },
+        {
+          "id": "bitsat-2024-paper-2",
+          "title": "BITSAT 2024 (Paper 2)",
+          "questionCount": 100
+        },
+        {
+          "id": "bitsat-2024-paper-3",
+          "title": "BITSAT 2024 (Paper 3)",
+          "questionCount": 100
+        },
+        {
+          "id": "bitsat-2025",
+          "title": "BITSAT 2025",
+          "questionCount": 130
+        }
+      ]
+    }
+  ]
+}

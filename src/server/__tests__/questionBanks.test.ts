@@ -116,7 +116,12 @@ describe('bundled question banks', () => {
   });
 
   it('flags only the big lazily loaded banks as supabase-only', () => {
-    const lazy = (id: string) => id.startsWith('jee-main-pyq-eg-') || id === 'neet-ug-pyq-2000-2025';
+    const lazy = (id: string) => id.startsWith('jee-main-pyq-eg-') || [
+      'neet-ug-pyq-2000-2025', 'jee-advanced-pyq-1978-2025', 'bitsat-pyq-2009-2025',
+      'mht-cet-pyq-2019-2025', 'kcet-community-pyq', 'kcet-biology-community-pyq',
+      'ap-eapcet-community-pyq', 'tg-eapcet-community-pyq', 'gujcet-community-pyq',
+      'comedk-community-pyq', 'viteee-community-pyq',
+    ].includes(id);
     for (const b of banks) {
       expect(Boolean(b.supabaseOnly), b.id).toBe(lazy(b.id));
       expect(isSupabaseOnlyBank(b.id), b.id).toBe(lazy(b.id));
@@ -129,7 +134,7 @@ describe('bundled question banks', () => {
     expect(json).not.toContain('correctOptionIndex');
   });
 
-  it('every paper resolves all of its questionIds and every question has a solution', async () => {
+  it('every paper resolves its question IDs and has valid keyed questions', async () => {
     const seen = new Set<string>();
     for (const summary of banks) {
       const bank = (await loadQuestionBank(summary.id))!;
@@ -149,11 +154,21 @@ describe('bundled question banks', () => {
         expect(seen.has(q.id), `duplicate question id ${q.id}`).toBe(false);
         seen.add(q.id);
         expect(q.questionText.trim().length, `${q.id} has no question stem`).toBeGreaterThan(0);
-        expect(q.explanation.trim().length, `${q.id} has no solution`).toBeGreaterThan(0);
+        // Some community sources supply an answer key but no explanation. Do not
+        // manufacture solutions; allow those documented partial banks only.
+        if (!['ap-eapcet-community-pyq', 'gujcet-community-pyq', 'comedk-community-pyq'].includes(summary.id)) {
+          expect(q.explanation.trim().length, `${q.id} has no solution`).toBeGreaterThan(0);
+        }
         if (q.questionType === 'numerical') {
           expect(typeof q.numericalAnswer).toBe('number');
         } else {
-          expect(q.options.length).toBe(4);
+          // Some IIT-JEE questions have two choices; keep the source options.
+          if (summary.id === 'jee-advanced-pyq-1978-2025') {
+            expect(q.options.length, q.id).toBeGreaterThanOrEqual(2);
+            expect(q.options.length, q.id).toBeLessThanOrEqual(4);
+          } else {
+            expect(q.options.length, q.id).toBe(4);
+          }
           expect(q.options.every((option) => typeof option === 'string' && option.trim().length > 0), `${q.id} has a blank option`).toBe(true);
           expect(q.correctOptionIndex).toBeGreaterThanOrEqual(0);
           expect(q.correctOptionIndex).toBeLessThan(q.options.length);

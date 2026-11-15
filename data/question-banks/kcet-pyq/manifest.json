@@ -1,0 +1,155 @@
+{
+  "banks": [
+    {
+      "id": "kcet-community-pyq",
+      "file": "kcet-pyq.json",
+      "title": "KCET community PYQs · Physics, Chemistry, Mathematics",
+      "exam": "KCET",
+      "description": "KCET community-source PCM PYQs: 27 subject-year collections and 1614 keyed questions. Biology and some unclear keys are missing; figures use external CDN links, not local downloads. Coverage and keys are not independently verified; original order is not preserved.",
+      "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3; source figure URLs use cdn.examgoal.net. Rights and accuracy should be verified.",
+      "questionCount": 1614,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "kcet-2017-chemistry",
+          "title": "KCET 2017 Chemistry (community collection)",
+          "questionCount": 59
+        },
+        {
+          "id": "kcet-2017-mathematics",
+          "title": "KCET 2017 Mathematics (community collection)",
+          "questionCount": 59
+        },
+        {
+          "id": "kcet-2017-physics",
+          "title": "KCET 2017 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2018-chemistry",
+          "title": "KCET 2018 Chemistry (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2018-mathematics",
+          "title": "KCET 2018 Mathematics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2018-physics",
+          "title": "KCET 2018 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2019-chemistry",
+          "title": "KCET 2019 Chemistry (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2019-mathematics",
+          "title": "KCET 2019 Mathematics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2019-physics",
+          "title": "KCET 2019 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2020-chemistry",
+          "title": "KCET 2020 Chemistry (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2020-mathematics",
+          "title": "KCET 2020 Mathematics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2020-physics",
+          "title": "KCET 2020 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2021-chemistry",
+          "title": "KCET 2021 Chemistry (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2021-mathematics",
+          "title": "KCET 2021 Mathematics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2021-physics",
+          "title": "KCET 2021 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2022-chemistry",
+          "title": "KCET 2022 Chemistry (community collection)",
+          "questionCount": 59
+        },
+        {
+          "id": "kcet-2022-mathematics",
+          "title": "KCET 2022 Mathematics (community collection)",
+          "questionCount": 59
+        },
+        {
+          "id": "kcet-2022-physics",
+          "title": "KCET 2022 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2023-chemistry",
+          "title": "KCET 2023 Chemistry (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2023-mathematics",
+          "title": "KCET 2023 Mathematics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2023-physics",
+          "title": "KCET 2023 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2024-chemistry",
+          "title": "KCET 2024 Chemistry (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2024-mathematics",
+          "title": "KCET 2024 Mathematics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2024-physics",
+          "title": "KCET 2024 Physics (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-2025-chemistry",
+          "title": "KCET 2025 Chemistry (community collection)",
+          "questionCount": 59
+        },
+        {
+          "id": "kcet-2025-mathematics",
+          "title": "KCET 2025 Mathematics (community collection)",
+          "questionCount": 59
+        },
+        {
+          "id": "kcet-2025-physics",
+          "title": "KCET 2025 Physics (community collection)",
+          "questionCount": 60
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/vaibhav25bcs10507-pixel/prj3",
+  "omitted": {
+    "no_or_multiple_keys": 6
+  }
+}

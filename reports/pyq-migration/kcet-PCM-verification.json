@@ -1,0 +1,46 @@
+{
+  "scope": "one staged bank only; Drive evidence must be gathered independently",
+  "checks": {
+    "zip_integrity": {
+      "passed": true,
+      "errors": []
+    },
+    "image_magic_bytes": {
+      "passed": true,
+      "errors": []
+    },
+    "filename_regex": {
+      "passed": true,
+      "errors": []
+    },
+    "bijection": {
+      "passed": true,
+      "errors": []
+    },
+    "archive_path_valid": {
+      "passed": true,
+      "errors": []
+    },
+    "json_schema": {
+      "passed": true,
+      "errors": []
+    },
+    "zero_question_loss": {
+      "passed": true,
+      "errors": []
+    },
+    "zero_unarchived_live_urls": {
+      "passed": true,
+      "errors": []
+    },
+    "folder_hygiene": {
+      "passed": true,
+      "errors": []
+    },
+    "drive_upload_verified": {
+      "passed": true,
+      "errors": []
+    }
+  },
+  "passed": true
+}

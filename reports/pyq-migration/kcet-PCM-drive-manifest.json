@@ -1,0 +1,82 @@
+[
+  {
+    "path": "Images/2017/KCET-2017-Canonical.zip",
+    "id": "1Qb6pqM7QGrs9W9hDzDi29RT8HD0nSOns",
+    "parentId": "1ljMEYV6h-oMYjObh6NrjoHUXuicS9VBW",
+    "expectedParentId": "1ljMEYV6h-oMYjObh6NrjoHUXuicS9VBW",
+    "size": "923738",
+    "md5Checksum": "f429b792e7a4eca79c5164b49b4185b6"
+  },
+  {
+    "path": "Images/2018/KCET-2018-Canonical.zip",
+    "id": "15maSUkOHPgOLphNAfVCMJPwRosH1ekxx",
+    "parentId": "1cbd5kPwep2RLb_Swk6dn-sUD0McliFpq",
+    "expectedParentId": "1cbd5kPwep2RLb_Swk6dn-sUD0McliFpq",
+    "size": "776740",
+    "md5Checksum": "aefb5e3299c2fd0359dd8641e26ec6a5"
+  },
+  {
+    "path": "Images/2019/KCET-2019-Canonical.zip",
+    "id": "1Y9YVEioAFvvJB4Lf8VhzKVgigC5VmtaV",
+    "parentId": "1iWzmpXEKxRdYxRQ7MB6FCZK4w1owU7h5",
+    "expectedParentId": "1iWzmpXEKxRdYxRQ7MB6FCZK4w1owU7h5",
+    "size": "1241459",
+    "md5Checksum": "09ea38c4c71fe45b063137c25680441d"
+  },
+  {
+    "path": "Images/2020/KCET-2020-Canonical.zip",
+    "id": "1lZo_Zxz4N8QQmL9DX51YfhIACp0bmpB1",
+    "parentId": "1Po_x3Gv3RIGEEMpGYgkhCrv6FBT0ajz4",
+    "expectedParentId": "1Po_x3Gv3RIGEEMpGYgkhCrv6FBT0ajz4",
+    "size": "1440399",
+    "md5Checksum": "595b798c0d17fc0354ffbf6433fc515b"
+  },
+  {
+    "path": "Images/2021/KCET-2021-Canonical.zip",
+    "id": "1ADwXNl-a_P0WqrVjCAN-UabZjwszZ4sS",
+    "parentId": "1Ziqlx9BTaJbwodg9OOPyaxJrbwt-mHKw",
+    "expectedParentId": "1Ziqlx9BTaJbwodg9OOPyaxJrbwt-mHKw",
+    "size": "1735237",
+    "md5Checksum": "48690f3786099d9f37dff5bfc7dbce47"
+  },
+  {
+    "path": "Images/2022/KCET-2022-Canonical.zip",
+    "id": "10xolTo2Du6dP-KgXOnHndMX7OR8_fL2k",
+    "parentId": "1f3pRW3pGL9COZqawqKpCOglSvmdrpUQz",
+    "expectedParentId": "1f3pRW3pGL9COZqawqKpCOglSvmdrpUQz",
+    "size": "663669",
+    "md5Checksum": "7f166e7ba877a44564d8a37621ce977d"
+  },
+  {
+    "path": "Images/2023/KCET-2023-Canonical.zip",
+    "id": "1hzcDXzSatbntu1Pj88Tdtyd1d_UF-wzh",
+    "parentId": "1DBrqcR4hIjAKdLzn1pBET-4l2QcvVrEJ",
+    "expectedParentId": "1DBrqcR4hIjAKdLzn1pBET-4l2QcvVrEJ",
+    "size": "933246",
+    "md5Checksum": "4fd7e73787499856bae6d1f89c2046f8"
+  },
+  {
+    "path": "Images/2024/KCET-2024-Canonical.zip",
+    "id": "1dlUdpbWo4hk9OQMTy3z1Lyqo7tFl2JVl",
+    "parentId": "1C9xze1UU3HiRr9B-SRu33yJNrV7IJ8bt",
+    "expectedParentId": "1C9xze1UU3HiRr9B-SRu33yJNrV7IJ8bt",
+    "size": "1397137",
+    "md5Checksum": "b9172ee166e718886113b6d7406fcef0"
+  },
+  {
+    "path": "Images/2025/KCET-2025-Canonical.zip",
+    "id": "1nOQV12qD5oeZLRfwTU49ytbud6vgWsfX",
+    "parentId": "1D6AbnW9xtxVlZWaCcLLSQF-sRYQIxqaD",
+    "expectedParentId": "1D6AbnW9xtxVlZWaCcLLSQF-sRYQIxqaD",
+    "size": "1535281",
+    "md5Checksum": "18d5460adfeb9720abfd90e957fc1ad7"
+  },
+  {
+    "path": "Questions/KCET-PCM-All-PYQ.json",
+    "id": "1IAzSXwrelova6HN9kt1uUcHztM24i1MA",
+    "parentId": "1ZbSeNDN9wac7IZI7fDs1b7a8OhtSNU3L",
+    "expectedParentId": "1ZbSeNDN9wac7IZI7fDs1b7a8OhtSNU3L",
+    "size": "2491645",
+    "md5Checksum": "14347191ec8dc63016191d5d5f42e1f4"
+  }
+]

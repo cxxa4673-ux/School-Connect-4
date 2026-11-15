@@ -1,0 +1,78 @@
+{
+  "banks": [
+    {
+      "id": "kcet-biology-community-pyq",
+      "file": "kcet-biology-pyq.json",
+      "title": "KCET Biology community PYQs 2015–2026",
+      "exam": "KCET",
+      "description": "Community KCET Biology collection (2015–2026): 720 questions in 12 year groups, with 39 locally stored diagrams. Paper attribution, answers and completeness have not been independently verified.",
+      "licence": "Community source: elamugildna/kcet_biology_2015_2026; no explicit licence found. Verify redistribution rights and accuracy.",
+      "questionCount": 720,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "kcet-biology-2015-community",
+          "title": "KCET 2015 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2016-community",
+          "title": "KCET 2016 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2017-community",
+          "title": "KCET 2017 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2018-community",
+          "title": "KCET 2018 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2019-community",
+          "title": "KCET 2019 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2020-community",
+          "title": "KCET 2020 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2021-community",
+          "title": "KCET 2021 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2022-community",
+          "title": "KCET 2022 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2023-community",
+          "title": "KCET 2023 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2024-community",
+          "title": "KCET 2024 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2025-community",
+          "title": "KCET 2025 Biology (community collection)",
+          "questionCount": 60
+        },
+        {
+          "id": "kcet-biology-2026-community",
+          "title": "KCET 2026 Biology (community collection)",
+          "questionCount": 60
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/elamugildna/kcet_biology_2015_2026",
+  "localImageCount": 39
+}
