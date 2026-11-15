@@ -1,0 +1,41 @@
+{
+  "banks": [
+    {
+      "id": "viteee-community-pyq",
+      "file": "viteee-pyq.json",
+      "title": "VITEEE community PYQs",
+      "exam": "VITEEE",
+      "description": "VITEEE community-source engineering PYQs: 4 shift collections and 497 keyed questions. Coverage and keys are not independently verified; original question order is not preserved. Images use external CDN links and are not yet downloaded.",
+      "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3; source figure URLs use cdn.examgoal.net. Rights and accuracy should be verified.",
+      "questionCount": 497,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "viteee-2021",
+          "title": "Viteee 2021 (community collection)",
+          "questionCount": 124
+        },
+        {
+          "id": "viteee-2022",
+          "title": "Viteee 2022 (community collection)",
+          "questionCount": 123
+        },
+        {
+          "id": "viteee-2023",
+          "title": "Viteee 2023 (community collection)",
+          "questionCount": 125
+        },
+        {
+          "id": "viteee-2024",
+          "title": "Viteee 2024 (community collection)",
+          "questionCount": 125
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/vaibhav25bcs10507-pixel/prj3",
+  "omitted": {
+    "no_or_multiple_keys": 1,
+    "invalid_options": 2
+  }
+}

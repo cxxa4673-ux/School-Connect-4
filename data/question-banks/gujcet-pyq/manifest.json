@@ -1,0 +1,226 @@
+{
+  "banks": [
+    {
+      "id": "gujcet-community-pyq",
+      "file": "gujcet-pyq.json",
+      "title": "GUJCET community PYQ practice (partial)",
+      "exam": "GUJCET",
+      "description": "Incomplete, unverified community collection: 1312 keyed questions across 41 subject-year groups. Items with missing keys and obvious missing figures were excluded; source images are unavailable and the figure filter may miss some. Not complete papers.",
+      "licence": "Community source: maanya145/gujcet-pyq (no explicit licence found); verify rights and accuracy before redistribution.",
+      "questionCount": 1312,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "gujcet-2006-mathematics-community",
+          "title": "GUJCET 2006 Mathematics (community collection)",
+          "questionCount": 32
+        },
+        {
+          "id": "gujcet-2006-physics-community",
+          "title": "GUJCET 2006 Physics (community collection)",
+          "questionCount": 1
+        },
+        {
+          "id": "gujcet-2007-chemistry-community",
+          "title": "GUJCET 2007 Chemistry (community collection)",
+          "questionCount": 25
+        },
+        {
+          "id": "gujcet-2007-physics-community",
+          "title": "GUJCET 2007 Physics (community collection)",
+          "questionCount": 39
+        },
+        {
+          "id": "gujcet-2008-mathematics-community",
+          "title": "GUJCET 2008 Mathematics (community collection)",
+          "questionCount": 1
+        },
+        {
+          "id": "gujcet-2009-mathematics-community",
+          "title": "GUJCET 2009 Mathematics (community collection)",
+          "questionCount": 39
+        },
+        {
+          "id": "gujcet-2009-physics-community",
+          "title": "GUJCET 2009 Physics (community collection)",
+          "questionCount": 1
+        },
+        {
+          "id": "gujcet-2011-chemistry-community",
+          "title": "GUJCET 2011 Chemistry (community collection)",
+          "questionCount": 22
+        },
+        {
+          "id": "gujcet-2011-mathematics-community",
+          "title": "GUJCET 2011 Mathematics (community collection)",
+          "questionCount": 39
+        },
+        {
+          "id": "gujcet-2011-physics-community",
+          "title": "GUJCET 2011 Physics (community collection)",
+          "questionCount": 37
+        },
+        {
+          "id": "gujcet-2014-chemistry-community",
+          "title": "GUJCET 2014 Chemistry (community collection)",
+          "questionCount": 31
+        },
+        {
+          "id": "gujcet-2014-physics-community",
+          "title": "GUJCET 2014 Physics (community collection)",
+          "questionCount": 38
+        },
+        {
+          "id": "gujcet-2015-chemistry-community",
+          "title": "GUJCET 2015 Chemistry (community collection)",
+          "questionCount": 31
+        },
+        {
+          "id": "gujcet-2015-physics-community",
+          "title": "GUJCET 2015 Physics (community collection)",
+          "questionCount": 35
+        },
+        {
+          "id": "gujcet-2017-chemistry-community",
+          "title": "GUJCET 2017 Chemistry (community collection)",
+          "questionCount": 28
+        },
+        {
+          "id": "gujcet-2017-mathematics-community",
+          "title": "GUJCET 2017 Mathematics (community collection)",
+          "questionCount": 39
+        },
+        {
+          "id": "gujcet-2017-physics-community",
+          "title": "GUJCET 2017 Physics (community collection)",
+          "questionCount": 32
+        },
+        {
+          "id": "gujcet-2018-chemistry-community",
+          "title": "GUJCET 2018 Chemistry (community collection)",
+          "questionCount": 27
+        },
+        {
+          "id": "gujcet-2018-mathematics-community",
+          "title": "GUJCET 2018 Mathematics (community collection)",
+          "questionCount": 39
+        },
+        {
+          "id": "gujcet-2018-physics-community",
+          "title": "GUJCET 2018 Physics (community collection)",
+          "questionCount": 37
+        },
+        {
+          "id": "gujcet-2019-chemistry-community",
+          "title": "GUJCET 2019 Chemistry (community collection)",
+          "questionCount": 30
+        },
+        {
+          "id": "gujcet-2019-mathematics-community",
+          "title": "GUJCET 2019 Mathematics (community collection)",
+          "questionCount": 38
+        },
+        {
+          "id": "gujcet-2019-physics-community",
+          "title": "GUJCET 2019 Physics (community collection)",
+          "questionCount": 36
+        },
+        {
+          "id": "gujcet-2020-chemistry-community",
+          "title": "GUJCET 2020 Chemistry (community collection)",
+          "questionCount": 27
+        },
+        {
+          "id": "gujcet-2020-mathematics-community",
+          "title": "GUJCET 2020 Mathematics (community collection)",
+          "questionCount": 40
+        },
+        {
+          "id": "gujcet-2020-physics-community",
+          "title": "GUJCET 2020 Physics (community collection)",
+          "questionCount": 37
+        },
+        {
+          "id": "gujcet-2021-chemistry-community",
+          "title": "GUJCET 2021 Chemistry (community collection)",
+          "questionCount": 28
+        },
+        {
+          "id": "gujcet-2021-mathematics-community",
+          "title": "GUJCET 2021 Mathematics (community collection)",
+          "questionCount": 27
+        },
+        {
+          "id": "gujcet-2021-physics-community",
+          "title": "GUJCET 2021 Physics (community collection)",
+          "questionCount": 35
+        },
+        {
+          "id": "gujcet-2022-chemistry-community",
+          "title": "GUJCET 2022 Chemistry (community collection)",
+          "questionCount": 23
+        },
+        {
+          "id": "gujcet-2022-mathematics-community",
+          "title": "GUJCET 2022 Mathematics (community collection)",
+          "questionCount": 40
+        },
+        {
+          "id": "gujcet-2022-physics-community",
+          "title": "GUJCET 2022 Physics (community collection)",
+          "questionCount": 35
+        },
+        {
+          "id": "gujcet-2023-chemistry-community",
+          "title": "GUJCET 2023 Chemistry (community collection)",
+          "questionCount": 28
+        },
+        {
+          "id": "gujcet-2023-mathematics-community",
+          "title": "GUJCET 2023 Mathematics (community collection)",
+          "questionCount": 40
+        },
+        {
+          "id": "gujcet-2023-physics-community",
+          "title": "GUJCET 2023 Physics (community collection)",
+          "questionCount": 29
+        },
+        {
+          "id": "gujcet-2024-chemistry-community",
+          "title": "GUJCET 2024 Chemistry (community collection)",
+          "questionCount": 33
+        },
+        {
+          "id": "gujcet-2024-mathematics-community",
+          "title": "GUJCET 2024 Mathematics (community collection)",
+          "questionCount": 79
+        },
+        {
+          "id": "gujcet-2024-physics-community",
+          "title": "GUJCET 2024 Physics (community collection)",
+          "questionCount": 35
+        },
+        {
+          "id": "gujcet-2025-chemistry-community",
+          "title": "GUJCET 2025 Chemistry (community collection)",
+          "questionCount": 31
+        },
+        {
+          "id": "gujcet-2025-mathematics-community",
+          "title": "GUJCET 2025 Mathematics (community collection)",
+          "questionCount": 35
+        },
+        {
+          "id": "gujcet-2025-physics-community",
+          "title": "GUJCET 2025 Physics (community collection)",
+          "questionCount": 33
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/maanya145/gujcet-pyq",
+  "omitted": {
+    "missing_or_invalid_key_or_options": 227,
+    "possibly_missing_figure": 68
+  }
+}

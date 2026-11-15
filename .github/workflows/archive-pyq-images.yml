@@ -1,0 +1,120 @@
+# Up to twenty bounded parallel image downloads per checkpoint.
+name: Archive PYQ images
+on:
+  push:
+    branches: [arena/061e3dfc-school-connect-4]
+    paths: [.github/workflows/archive-pyq-images.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: pyq-image-archive
+  cancel-in-progress: false
+jobs:
+  jee_advanced_pyq:
+    name: Archive jee-advanced-pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh jee-advanced-pyq
+  bitsat_pyq:
+    name: Archive bitsat-pyq
+    needs: jee_advanced_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh bitsat-pyq
+  mht_cet_pyq:
+    name: Archive mht-cet-pyq
+    needs: bitsat_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh mht-cet-pyq
+  kcet_pyq:
+    name: Archive kcet-pyq
+    needs: mht_cet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh kcet-pyq
+  ap_eapcet_pyq:
+    name: Archive ap-eapcet-pyq
+    needs: kcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh ap-eapcet-pyq
+  tg_eapcet_pyq:
+    name: Archive tg-eapcet-pyq
+    needs: ap_eapcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh tg-eapcet-pyq
+  gujcet_pyq:
+    name: Archive gujcet-pyq
+    needs: tg_eapcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh gujcet-pyq
+  comedk_pyq:
+    name: Archive comedk-pyq
+    needs: gujcet_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh comedk-pyq
+  viteee_pyq:
+    name: Archive viteee-pyq
+    needs: comedk_pyq
+    if: ${{ always() && !cancelled() && github.ref == 'refs/heads/arena/061e3dfc-school-connect-4' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: arena/061e3dfc-school-connect-4
+      - name: Archive checkpointed batches
+        run: bash scripts/archive-pyq-batch.sh viteee-pyq

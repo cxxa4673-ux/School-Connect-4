@@ -1,0 +1,121 @@
+[
+  {
+    "questionId": "bitsat-2022-028",
+    "field": "questionText",
+    "sourcePayload": "chemistry__c62d2e/states_of_matter__a509ed/2022/unknown_shift/q_0002/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/1lhyee9gg/540ae8c7-08f1-4652-a26d-0510c552ebee/3debb600-f860-11ed-a585-812e165f6969/file-1lhyee9gh.png",
+    "localAsset": "medriid_f741dc9ad5612f347a023fa5.png"
+  },
+  {
+    "questionId": "bitsat-2022-113",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/kinetic_theory_of_gases__795885/2022/unknown_shift/q_0005/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/1lhyea6gr/48bc488b-d287-48ea-ab8b-9ae44dfa1ef6/cc5fb7c0-f85f-11ed-a585-812e165f6969/file-1lhyea6gs.png",
+    "localAsset": "medriid_77824c8013bcc5b4c3460921.png"
+  },
+  {
+    "questionId": "bitsat-2022-114",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/magnetic_properties_of_matter__5a14ad/2022/unknown_shift/q_0001/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/1lhye7wgi/f2e45024-79a4-41b7-83bf-f2d68522a360/8d065f20-f85f-11ed-a585-812e165f6969/file-1lhye7wgj.png",
+    "localAsset": "medriid_688780b2ba2a438cfc46afef.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-001",
+    "field": "explanation",
+    "sourcePayload": "chemistry__c62d2e/chemical_bonding_and_molecular_s__17f627/2024/unknown_shift/q_0003/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7obis/49d3dbe6-fcbe-4507-acf6-1d9f137a8eda/2dc30140-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7obit.png",
+    "localAsset": "medriid_0985360caa6d371506b3ec77.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-019",
+    "field": "explanation",
+    "sourcePayload": "chemistry__c62d2e/hydrocarbons__36d843/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7oywc/0ea3bc97-5412-4c29-b8fc-07a13024fcea/3fd1cec0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7oywd.png",
+    "localAsset": "medriid_e79065ce95df22e5f7808b8a.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-030",
+    "field": "questionText",
+    "sourcePayload": "chemistry__c62d2e/thermodynamics_c__d85338/2024/unknown_shift/q_0001/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7e3xh/ee39eb29-923b-4176-8010-adeff3c209a9/11ce4950-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7e3xi.png",
+    "localAsset": "medriid_cd1336dd33a70b6a4eea4c10.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-068",
+    "field": "explanation",
+    "sourcePayload": "mathematics__c62d2f/complex_number__6cf764/2024/unknown_shift/q_0001/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7u640/d71c82f9-2ad4-4a88-92c7-7e3c32182cdd/d06fe700-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7u641.png",
+    "localAsset": "medriid_82545885a3b0618cd49ad527.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-104",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/alternating_current__da9c0a/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7lynkv0/cd1fc883-9876-43c7-a71e-b7ad9b0a0f80/e70112b0-f446-11ef-8329-d762b8382790/file-jaoe38c1m7lynkv1.png",
+    "localAsset": "medriid_5596b77384b4fa01c063089f.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-105",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/current_electricity__d10c5e/2024/unknown_shift/q_0002/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m77bl9/9fb65970-2735-4920-815b-058cc682404f/550f31d0-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m77bla.png",
+    "localAsset": "medriid_4f751e7d8747b0a7d6dc6ca4.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-106",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/current_electricity__d10c5e/2024/unknown_shift/q_0001/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/6y3zli1mnp0q15q/1daa48a9-9522-44d2-918f-f72207073145/cd7b30d0-32b8-11f1-89e9-0f5f6c836b9c/file-6y3zli1mnp0q15r.png",
+    "localAsset": "medriid_4498bbdac410a6a9a2719765.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-106",
+    "field": "explanation",
+    "sourcePayload": "physics__c62d2d/current_electricity__d10c5e/2024/unknown_shift/q_0001/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7nn5m/a1e0a7dd-7619-44fa-bb59-eb26e0e83155/1af095a0-f46a-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7nn5n.png",
+    "localAsset": "medriid_7996be3addd4923eb96fa6e0.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-108",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/mechanical_properties_of_solids__eabbb8/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m63vfn/583eafdb-6a22-4719-86d2-aff77e56f08c/0c05d330-f464-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m63vfo.png",
+    "localAsset": "medriid_803a84da20994e1672508c9b.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-115",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/thermodynamics__13f490/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m6wflo/9bf0e8b1-b5eb-4999-9261-397707fa1182/2641f3c0-f467-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m6wflp.png",
+    "localAsset": "medriid_5a4e17c845fbab53206f1121.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-118",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/magnetic_effects_of_current__6bfb1d/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m708ux/02a979ec-0084-4329-84f6-2bc61a01255a/90490c90-f467-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m708uy.png",
+    "localAsset": "medriid_41e677f3e51667b74482abfa.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-118",
+    "field": "explanation",
+    "sourcePayload": "physics__c62d2d/magnetic_effects_of_current__6bfb1d/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7mgxi/2f19d8ab-a12c-47db-9507-0195231fccca/fa525d60-f469-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7mgxj.png",
+    "localAsset": "medriid_05fd3e1c8595529a25963938.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-124",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/oscillations__d9d8bb/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m79qou/397c5c22-d561-4b0c-ab31-56d3b0188e0c/985777e0-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m79qov.png",
+    "localAsset": "medriid_a375f9caf5b43ccf60e7e631.png"
+  },
+  {
+    "questionId": "bitsat-2024-paper-1-130",
+    "field": "questionText",
+    "sourcePayload": "physics__c62d2d/work_power_energy__8af062/2024/unknown_shift/q_0000/payload.json",
+    "originalUrl": "https://app-content.cdn.examgoal.net/image/jaoe38c1m7m7a2tc/f95e85a9-5250-43df-a1fc-4d0654e94fc4/a1b53c00-f468-11ef-bbe5-33f4ad49c5b5/file-jaoe38c1m7m7a2td.png",
+    "localAsset": "medriid_e0c9b1cf5d12dc448bf305a8.png"
+  }
+]

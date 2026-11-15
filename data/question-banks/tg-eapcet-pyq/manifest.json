@@ -1,0 +1,140 @@
+{
+  "banks": [
+    {
+      "id": "tg-eapcet-community-pyq",
+      "file": "tg-eapcet-pyq.json",
+      "title": "TG EAPCET community PYQs",
+      "exam": "TG EAPCET",
+      "description": "TG EAPCET community-source engineering PYQs: 24 shift collections and 3787 keyed questions. Coverage and keys are not independently verified; original question order is not preserved. Images use external CDN links and are not yet downloaded.",
+      "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3; source figure URLs use cdn.examgoal.net. Rights and accuracy should be verified.",
+      "questionCount": 3787,
+      "supabaseOnly": true,
+      "tests": [
+        {
+          "id": "ts-eamcet-2020-online-10th-september-morning-shift",
+          "title": "Ts Eamcet 2020 Online 10Th September Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ts-eamcet-2022-online-18th-july-evening-shift",
+          "title": "Ts Eamcet 2022 Online 18Th July Evening Shift (community collection)",
+          "questionCount": 158
+        },
+        {
+          "id": "ts-eamcet-2022-online-18th-july-morning-shift",
+          "title": "Ts Eamcet 2022 Online 18Th July Morning Shift (community collection)",
+          "questionCount": 156
+        },
+        {
+          "id": "ts-eamcet-2022-online-19th-july-evening-shift",
+          "title": "Ts Eamcet 2022 Online 19Th July Evening Shift (community collection)",
+          "questionCount": 156
+        },
+        {
+          "id": "ts-eamcet-2022-online-19th-july-morning-shift",
+          "title": "Ts Eamcet 2022 Online 19Th July Morning Shift (community collection)",
+          "questionCount": 156
+        },
+        {
+          "id": "ts-eamcet-2022-online-20th-july-evening-shift",
+          "title": "Ts Eamcet 2022 Online 20Th July Evening Shift (community collection)",
+          "questionCount": 154
+        },
+        {
+          "id": "ts-eamcet-2022-online-20th-july-morning-shift",
+          "title": "Ts Eamcet 2022 Online 20Th July Morning Shift (community collection)",
+          "questionCount": 157
+        },
+        {
+          "id": "ts-eamcet-2023-online-12th-may-evening-shift",
+          "title": "Ts Eamcet 2023 Online 12Th May Evening Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ts-eamcet-2023-online-12th-may-morning-shift",
+          "title": "Ts Eamcet 2023 Online 12Th May Morning Shift (community collection)",
+          "questionCount": 157
+        },
+        {
+          "id": "ts-eamcet-2023-online-13th-may-evening-shift",
+          "title": "Ts Eamcet 2023 Online 13Th May Evening Shift (community collection)",
+          "questionCount": 154
+        },
+        {
+          "id": "ts-eamcet-2023-online-13th-may-morning-shift",
+          "title": "Ts Eamcet 2023 Online 13Th May Morning Shift (community collection)",
+          "questionCount": 157
+        },
+        {
+          "id": "ts-eamcet-2023-online-14th-may-evening-shift",
+          "title": "Ts Eamcet 2023 Online 14Th May Evening Shift (community collection)",
+          "questionCount": 155
+        },
+        {
+          "id": "ts-eamcet-2023-online-14th-may-morning-shift",
+          "title": "Ts Eamcet 2023 Online 14Th May Morning Shift (community collection)",
+          "questionCount": 156
+        },
+        {
+          "id": "tg-eapcet-2024-online-10th-may-evening-shift",
+          "title": "Tg Eapcet 2024 Online 10Th May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "tg-eapcet-2024-online-10th-may-morning-shift",
+          "title": "Tg Eapcet 2024 Online 10Th May Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "tg-eapcet-2024-online-11th-may-morning-shift",
+          "title": "Tg Eapcet 2024 Online 11Th May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "tg-eapcet-2024-online-9th-may-evening-shift",
+          "title": "Tg Eapcet 2024 Online 9Th May Evening Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "ts-eamcet-2024-online-9th-may-morning-shift",
+          "title": "Ts Eamcet 2024 Online 9Th May Morning Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "tg-eapcet-2025-online-2nd-may-evening-shift",
+          "title": "Tg Eapcet 2025 Online 2Nd May Evening Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "tg-eapcet-2025-online-2nd-may-morning-shift",
+          "title": "Tg Eapcet 2025 Online 2Nd May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "tg-eapcet-2025-online-3rd-may-evening-shift",
+          "title": "Tg Eapcet 2025 Online 3Rd May Evening Shift (community collection)",
+          "questionCount": 160
+        },
+        {
+          "id": "tg-eapcet-2025-online-3rd-may-morning-shift",
+          "title": "Tg Eapcet 2025 Online 3Rd May Morning Shift (community collection)",
+          "questionCount": 159
+        },
+        {
+          "id": "tg-eapcet-2025-online-4th-may-evening-shift",
+          "title": "Tg Eapcet 2025 Online 4Th May Evening Shift (community collection)",
+          "questionCount": 158
+        },
+        {
+          "id": "tg-eapcet-2025-online-4th-may-morning-shift",
+          "title": "Tg Eapcet 2025 Online 4Th May Morning Shift (community collection)",
+          "questionCount": 160
+        }
+      ]
+    }
+  ],
+  "source": "https://github.com/vaibhav25bcs10507-pixel/prj3",
+  "omitted": {
+    "no_or_multiple_keys": 37
+  }
+}

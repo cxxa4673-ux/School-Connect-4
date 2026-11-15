@@ -38,6 +38,12 @@ import jeeAdvPyqManifest from '../../data/question-banks/jee-advanced-pyq/manife
 import bitsatPyqManifest from '../../data/question-banks/bitsat-pyq/manifest.json';
 import mhtCetPyqManifest from '../../data/question-banks/mht-cet-pyq/manifest.json';
 import kcetPyqManifest from '../../data/question-banks/kcet-pyq/manifest.json';
+import apEapcetPyqManifest from '../../data/question-banks/ap-eapcet-pyq/manifest.json';
+import tgEapcetPyqManifest from '../../data/question-banks/tg-eapcet-pyq/manifest.json';
+import gujcetPyqManifest from '../../data/question-banks/gujcet-pyq/manifest.json';
+import comedkPyqManifest from '../../data/question-banks/comedk-pyq/manifest.json';
+import viteeePyqManifest from '../../data/question-banks/viteee-pyq/manifest.json';
+import kcetBiologyPyqManifest from '../../data/question-banks/kcet-biology-pyq/manifest.json';
 import { isDatedNeetPaperLabel } from '../lib/neetPyqQuestionFormat';
 
 // --------------------------------------------------------------------------- types
@@ -197,6 +203,12 @@ const LAZY_BANKS: LazyManifestBank[] = [
   ...(bitsatPyqManifest as { banks: LazyManifestBank[] }).banks,
   ...(mhtCetPyqManifest as { banks: LazyManifestBank[] }).banks,
   ...(kcetPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(apEapcetPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(tgEapcetPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(gujcetPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(comedkPyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(viteeePyqManifest as { banks: LazyManifestBank[] }).banks,
+  ...(kcetBiologyPyqManifest as { banks: LazyManifestBank[] }).banks,
 ];
 
 const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
@@ -216,6 +228,18 @@ const LAZY_LOADERS: Record<string, () => Promise<{ default: QuestionBank }>> = {
     import('../../data/question-banks/mht-cet-pyq/mht-cet-pyq.json') as Promise<{ default: QuestionBank }>,
   'kcet-pyq.json': () =>
     import('../../data/question-banks/kcet-pyq/kcet-pyq.json') as Promise<{ default: QuestionBank }>,
+  'ap-eapcet-pyq.json': () =>
+    import('../../data/question-banks/ap-eapcet-pyq/ap-eapcet-pyq.json') as Promise<{ default: QuestionBank }>,
+  'tg-eapcet-pyq.json': () =>
+    import('../../data/question-banks/tg-eapcet-pyq/tg-eapcet-pyq.json') as Promise<{ default: QuestionBank }>,
+  'gujcet-pyq.json': () =>
+    import('../../data/question-banks/gujcet-pyq/gujcet-pyq.json') as Promise<{ default: QuestionBank }>,
+  'comedk-pyq.json': () =>
+    import('../../data/question-banks/comedk-pyq/comedk-pyq.json') as Promise<{ default: QuestionBank }>,
+  'viteee-pyq.json': () =>
+    import('../../data/question-banks/viteee-pyq/viteee-pyq.json') as Promise<{ default: QuestionBank }>,
+  'kcet-biology-pyq.json': () =>
+    import('../../data/question-banks/kcet-biology-pyq/kcet-biology-pyq.json') as Promise<{ default: QuestionBank }>,
 };
 
 export function listQuestionBanks(): QuestionBankSummary[] {
