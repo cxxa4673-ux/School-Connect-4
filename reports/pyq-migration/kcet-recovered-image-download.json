@@ -1,0 +1,52 @@
+{
+  "results": [
+    {
+      "url": "https://app-content.cdn.examgoal.net/fly/@width/image/jaoe38c1mcbw1kb6/df0226f6-ad68-4b61-b24a-6d701b709e65/eeebb630-51b9-11f0-a812-7314eec6f461/file-jaoe38c1mcbw1kb7.png?format=png",
+      "requestedUrl": "https://app-content.cdn.examgoal.net/fly/750/image/jaoe38c1mcbw1kb6/df0226f6-ad68-4b61-b24a-6d701b709e65/eeebb630-51b9-11f0-a812-7314eec6f461/file-jaoe38c1mcbw1kb7.png?format=png",
+      "status": "unresolved",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "attempts": 5
+    },
+    {
+      "url": "https://app-content.cdn.examgoal.net/fly/@width/image/jaoe38c1mcd1moe3/6c1a1d6b-5308-484c-9285-21ab6db6ddb2/905c1cb0-525c-11f0-ba27-818b38ff28e4/file-jaoe38c1mcd1moe4.png?format=png",
+      "requestedUrl": "https://app-content.cdn.examgoal.net/fly/750/image/jaoe38c1mcd1moe3/6c1a1d6b-5308-484c-9285-21ab6db6ddb2/905c1cb0-525c-11f0-ba27-818b38ff28e4/file-jaoe38c1mcd1moe4.png?format=png",
+      "status": "unresolved",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "attempts": 5
+    },
+    {
+      "url": "https://app-content.cdn.examgoal.net/fly/@width/image/jaoe38c1mcew5k6i/81334e4e-fba2-42bc-84d0-dc41d6ac3151/b80163b0-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew5k6j.png?format=png",
+      "requestedUrl": "https://app-content.cdn.examgoal.net/fly/750/image/jaoe38c1mcew5k6i/81334e4e-fba2-42bc-84d0-dc41d6ac3151/b80163b0-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew5k6j.png?format=png",
+      "status": "unresolved",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "attempts": 5
+    },
+    {
+      "url": "https://app-content.cdn.examgoal.net/fly/@width/image/jaoe38c1mcew5tr9/0f7ebb40-a7f2-4d0b-8685-bbacef377f7d/bf670150-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew5tra.png?format=png",
+      "requestedUrl": "https://app-content.cdn.examgoal.net/fly/750/image/jaoe38c1mcew5tr9/0f7ebb40-a7f2-4d0b-8685-bbacef377f7d/bf670150-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew5tra.png?format=png",
+      "status": "unresolved",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "attempts": 5
+    },
+    {
+      "url": "https://app-content.cdn.examgoal.net/fly/@width/image/jaoe38c1mcew642x/99ff2bd2-8e62-4aa5-b7b0-b738ef5ed3bf/c760a190-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew642y.png?format=png",
+      "requestedUrl": "https://app-content.cdn.examgoal.net/fly/750/image/jaoe38c1mcew642x/99ff2bd2-8e62-4aa5-b7b0-b738ef5ed3bf/c760a190-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew642y.png?format=png",
+      "status": "unresolved",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "attempts": 5
+    },
+    {
+      "url": "https://app-content.cdn.examgoal.net/fly/@width/image/jaoe38c1mcew6dvz/15e289d0-2762-4abe-bc13-fb0732a2ef7a/cef405f0-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew6dw0.png?format=png",
+      "requestedUrl": "https://app-content.cdn.examgoal.net/fly/750/image/jaoe38c1mcew6dvz/15e289d0-2762-4abe-bc13-fb0732a2ef7a/cef405f0-5360-11f0-9e47-e9a311fdc131/file-jaoe38c1mcew6dw0.png?format=png",
+      "status": "unresolved",
+      "httpStatus": null,
+      "error": "<urlopen error TLS/SSL connection has been closed (EOF) (_ssl.c:992)>",
+      "attempts": 5
+    }
+  ]
+}
