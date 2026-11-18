@@ -1,0 +1,3 @@
+exam,id,field,source_image_count,bank_image_count,source_path,source_row
+jee-advanced,jee-adv-iit-jee-2006-009,questionText,1,0,public/examgroups/jee/jee-advanced/physics/electricity/current-electricity.json,20
+jee-advanced,jee-adv-iit-jee-2006-052,explanation,1,0,public/examgroups/jee/jee-advanced/chemistry/organic-chemistry/compounds-containing-nitrogen.json,26

@@ -15,6 +15,7 @@ import { fetchQuestionsSafe, isCollectionTruncated } from '../../services/dataSe
 import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
+import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
   scopeKey,
@@ -57,13 +58,7 @@ import {
  * Everything is painted with this app's theme tokens (slate surfaces, blue
  * primary, tinted accent chips) so the light-mode remap keeps working. */
 
-const SUBJECTS: SubjectName[] = [
-  'Physics',
-  'Chemistry',
-  'Mathematics',
-  'Biology',
-  'Computer Science',
-];
+const SUBJECTS = PYQ_SUBJECTS;
 
 const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }> =
   {
@@ -87,6 +82,10 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
       chip: 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300',
       icon: <Cpu className="w-5 h-5" aria-hidden="true" />,
     },
+    English: { chip: 'bg-amber-950/60 border-amber-500/30 text-amber-300', icon: <BookOpen className="w-5 h-5" aria-hidden="true" /> },
+    'English Proficiency': { chip: 'bg-amber-950/60 border-amber-500/30 text-amber-300', icon: <BookOpen className="w-5 h-5" aria-hidden="true" /> },
+    'Logical Reasoning': { chip: 'bg-indigo-950/60 border-indigo-500/30 text-indigo-300', icon: <Layers className="w-5 h-5" aria-hidden="true" /> },
+    Aptitude: { chip: 'bg-orange-950/60 border-orange-500/30 text-orange-300', icon: <Target className="w-5 h-5" aria-hidden="true" /> },
     // Class 6–10 ka NCERT Science (Library/Store me tag hota hai) — PYQ ke
     // subject chips me nahi, par Record<SubjectName> complete rehna chahiye.
     Science: {

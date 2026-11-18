@@ -50,6 +50,7 @@ export interface QuestionBankInstallResult {
   message: string;
   mode?: 'supabase' | 'local';
   installed?: { tests: number; questions: number };
+  catalogReady?: boolean;
   /** Present only for `mode: 'local'` — the papers to store on this device. */
   tests?: Test[];
   questions?: Question[];
@@ -121,6 +122,7 @@ export async function installQuestionBank(bankId: string): Promise<QuestionBankI
     mode: data.mode,
     message: data.message || 'Installed.',
     installed: data.installed,
+    catalogReady: data.catalogReady,
     tests: Array.isArray(data.tests) ? (data.tests as Test[]) : undefined,
     questions: Array.isArray(data.questions) ? (data.questions as Question[]) : undefined,
   };

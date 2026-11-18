@@ -20,7 +20,11 @@ import { registerSyllabusAuthoring } from './src/server/syllabusAuthoring';
 import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type InstitutionLicenseConfig } from './src/lib/monetization';
 import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
-import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, allBankTestIds, bankAsClientPayload, installBank } from './src/server/questionBanks';
+import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, bankAsClientPayload, installBank } from './src/server/questionBanks';
+import { questionBankStatuses } from './src/server/questionBankStatus';
+import { ensureBankExamCatalog } from './src/server/questionBankCatalog';
+import { jeeNumericalAlternatives } from './src/server/jeeNumericalAlternatives';
+import { advancedNumericalAlternatives, advancedNumericalAlternativeRanges, communityOptionAlternatives } from './src/server/communityAnswerAlternatives';
 import dns from 'node:dns';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
@@ -84,7 +88,8 @@ import {
   type SignupOtpMeta,
 } from './src/server/signupOtp';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
-import { evaluateObjectiveAnswer, normalizeIndices, optionLetters } from './src/lib/multiCorrect';
+import { evaluateObjectiveAnswer, normalizeIndices, optionLetters, responseIsAnswered } from './src/lib/multiCorrect';
+import { isOfficialBonus } from './src/lib/officialBonus';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { createPaymentRouter } from './src/server/paymentRoutes';
@@ -9291,6 +9296,24 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       if (!subjectScores[subj]) subjectScores[subj] = { attempted: 0, correct: 0, score: 0, total: 0 };
       subjectScores[subj].total += ans.plus;
 
+      // The official key awards full marks to everyone, including students
+      // who did not attempt this particular question. Keep attempt counts
+      // honest while adding the bonus to the score.
+      if (isOfficialBonus(qid, ans.questionType, ans.correct)) {
+        const answered = responseIsAnswered(s);
+        score += ans.plus;
+        subjectScores[subj].score += ans.plus;
+        if (answered) {
+          subjectScores[subj].attempted += 1;
+          subjectScores[subj].correct += 1;
+          correct += 1;
+        } else {
+          unattempted += 1;
+        }
+        perQuestion[qid] = { isCorrect: answered, awarded: ans.plus, bonus: true };
+        continue;
+      }
+
       // ONE evaluator for every objective type (src/lib/multiCorrect.ts):
       //   numerical          → tolerance compare, +full / −negative
       //   single_correct     → exact option match, +full / −negative
@@ -9300,11 +9323,15 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       //                        carries negative marking).
       const evaluation = evaluateObjectiveAnswer(
         {
+          id: qid,
           questionType: ans.questionType,
           correctOptionIndex: typeof ans.correct === 'number' ? ans.correct : null,
           correctOptionIndices: ans.correctIndices,
+          singleChoiceAlternatives: communityOptionAlternatives(qid, ans.correct),
           numericalAnswer: ans.numericalAnswer,
           numericalTolerance: ans.numericalTolerance,
+          numericalAlternatives: [...jeeNumericalAlternatives(qid, ans.numericalAnswer), ...advancedNumericalAlternatives(qid, ans.numericalAnswer)],
+          numericalAlternativeRanges: advancedNumericalAlternativeRanges(qid, ans.numericalAnswer, ans.numericalTolerance),
         },
         s,
         { full: ans.plus, negative: ans.minus },
@@ -9370,11 +9397,13 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     for (const [qid, ans] of Object.entries(answerMap)) {
       solutions[qid] = {
         correctOptionIndex: typeof ans.correct === 'number' ? ans.correct : null,
-        // Only meaningful for multi_correct; omitted for every other type so
-        // the review screen never renders an empty "correct: A, B".
+        // Multi-select keys and source-listed alternatives are revealed only
+        // after submission, never through the pre-test safe question feed.
         ...(ans.questionType === 'multi_correct'
           ? { correctOptionIndices: ans.correctIndices?.length ? ans.correctIndices : normalizeIndices(ans.correct) }
-          : {}),
+          : communityOptionAlternatives(qid, ans.correct).length
+            ? { correctOptionIndices: [...communityOptionAlternatives(qid, ans.correct)] }
+            : {}),
         numericalAnswer: typeof ans.numericalAnswer === 'number' ? ans.numericalAnswer : null,
         explanation: typeof ans.explanation === 'string' ? ans.explanation : null,
       };
@@ -9503,16 +9532,21 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
     };
     const qType = row.question_type || 'single_correct';
     const multi = qType === 'multi_correct';
+    const bonus = isOfficialBonus(questionId, qType, row.correct_option_index);
     // One evaluator shared with submission scoring, so "Check answer" and the
     // scorecard can never disagree. `full` is irrelevant here (a self-check
     // reports the verdict, not marks) — pass 1 so partial stays partial.
     const evaluation = evaluateObjectiveAnswer(
       {
+        id: questionId,
         questionType: qType,
         correctOptionIndex: row.correct_option_index,
         correctOptionIndices: normalizeIndices(row.correct_option_indices),
+        singleChoiceAlternatives: communityOptionAlternatives(questionId, row.correct_option_index),
         numericalAnswer: row.numerical_answer,
         numericalTolerance: row.numerical_tolerance,
+        numericalAlternatives: [...jeeNumericalAlternatives(questionId, row.numerical_answer), ...advancedNumericalAlternatives(questionId, row.numerical_answer)],
+        numericalAlternativeRanges: advancedNumericalAlternativeRanges(questionId, row.numerical_answer, row.numerical_tolerance),
       },
       {
         selectedOption: typeof req.body?.selectedOption === 'number' ? req.body.selectedOption : undefined,
@@ -9521,7 +9555,7 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
       },
       { full: 1, negative: 0 },
     );
-    const isCorrect = evaluation.outcome === 'correct';
+    const isCorrect = bonus || evaluation.outcome === 'correct';
     const keyIndices = multi
       ? normalizeIndices(row.correct_option_indices).length
         ? normalizeIndices(row.correct_option_indices)
@@ -9531,9 +9565,10 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
       ok: true,
       isCorrect,
       partial: evaluation.outcome === 'partial',
-      outcome: evaluation.outcome,
-      correctOptionIndex: typeof row.correct_option_index === 'number' ? row.correct_option_index : null,
-      correctOptionIndices: multi ? keyIndices : undefined,
+      bonus,
+      outcome: bonus ? 'correct' : evaluation.outcome,
+      correctOptionIndex: !bonus && typeof row.correct_option_index === 'number' ? row.correct_option_index : null,
+      correctOptionIndices: multi ? keyIndices : communityOptionAlternatives(questionId, row.correct_option_index),
       correctOptionLetters: multi ? optionLetters(keyIndices) : undefined,
       numericalAnswer: typeof row.numerical_answer === 'number' ? Number(row.numerical_answer) : null,
       explanation: typeof row.explanation === 'string' ? row.explanation : null,
@@ -9599,26 +9634,7 @@ app.get('/api/question-banks', requireAppAuth, async (req: Request, res: Respons
     if (!supabase) {
       return res.json({ ok: true, serverCanInstall: false, banks: banks.map((b) => ({ ...b, installed: null })) });
     }
-    const ids = allBankTestIds();
-    // Soft-deleted papers (migration 009) do not count as installed; schemas
-    // without the column fall back to a plain id lookup.
-    type InstalledRow = { id: string; deleted_at?: string | null };
-    let lookup: { data: unknown; error: unknown } = await supabase.from('tests').select('id, deleted_at').in('id', ids);
-    if (lookup.error) lookup = await supabase.from('tests').select('id').in('id', ids);
-    const present = new Set(
-      ((lookup.data as InstalledRow[] | null) || []).filter((r) => !r.deleted_at).map((r) => r.id)
-    );
-    const withStatus = await Promise.all(
-      banks.map(async (b) => {
-        const installedTests = b.tests.filter((t) => present.has(t.id)).length;
-        if (!installedTests) return { ...b, installed: { tests: 0, questions: 0 } };
-        const { count } = await supabase
-          .from('questions')
-          .select('id', { count: 'exact', head: true })
-          .in('test_id', b.tests.map((t) => t.id));
-        return { ...b, installed: { tests: installedTests, questions: count ?? 0 } };
-      })
-    );
+    const withStatus = await questionBankStatuses(supabase, banks);
     res.json({ ok: true, serverCanInstall: true, banks: withStatus });
   } catch (err: unknown) {
     console.error('[question-banks] list failed:', (err as Error)?.message);
@@ -9687,12 +9703,14 @@ app.post(
         });
       }
       const counts = await installBank(supabase, bank, callerId || null);
+      const catalogReady = await ensureBankExamCatalog(supabase, bank.exam);
       return res.json({
         ok: true,
         code: 'INSTALLED',
         mode: 'supabase',
-        message: `${bank.title} installed: ${counts.tests} paper(s), ${counts.questions} questions.`,
+        message: `${bank.title} installed: ${counts.tests} paper(s), ${counts.questions} questions.${catalogReady ? '' : ` Exam selector could not be updated; add ${bank.exam} in Exams & Classes.`}`,
         installed: counts,
+        catalogReady,
       });
     } catch (err: unknown) {
       console.error('[question-banks] install failed:', (err as Error)?.message);

@@ -2,7 +2,7 @@
   "id": "bitsat-pyq-2009-2025",
   "title": "BITSAT PYQ 2009–2025 · 20 papers · 2495 questions",
   "exam": "BITSAT",
-  "description": "Complete BITSAT PYQ archive (2009–2025): 20 papers and 2495 questions (Physics, Chemistry, Mathematics, English Proficiency & Logical Reasoning), 100% paper-count verified.",
+  "description": "BITSAT community PYQs (2009–2025): 20 available collections and 2495 questions, including English Proficiency and Logical Reasoning. Coverage and answer keys have not been independently verified against official papers.",
   "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (BITSAT PYQs).",
   "tests": [
     {
@@ -23381,7 +23381,7 @@
       "examType": "BITSAT",
       "year": 2015,
       "shiftOrSet": "BITSAT 2015",
-      "questionText": "In a YDSE, the light of wavelength $\\lambda=5000 Ã$ is used, which emerges in phase from two slits a distance $\\mathrm{d}=3 \\times 10^{-7} \\mathrm{~m}$ apart. Atransparent sheet of thickness $\\mathrm{t}=1.5 \\times 10^{-7} \\mathrm{~m}$ refractive index $\\mu=1.17$ is placed over one of the slits. what is the new angular position of the central maxima of the interference pattern, from the centre of the screen? Find the value of $y$.",
+      "questionText": "In a YDSE, the light of wavelength $\\lambda=5000 Ã$ is used, which emerges in phase from two slits a distance $\\mathrm{d}=3 \\times 10^{-7} \\mathrm{~m}$ apart. Atransparent sheet of thickness $\\mathrm{t}=1.5 \\times 10^{-7} \\mathrm{~m}$ refractive index $\\mu=1.17$ is placed over one of the slits. what is the new angular position of the central maxima of the interference pattern, from the centre of the screen? Find the value of $y$.\n\n![fig](/question-assets/bitsat-pyq/medriid_b2698462f515e41242f941ff.png)",
       "questionType": "single_correct",
       "options": [
         "$4.9^{\\circ}$ and $\\frac{D(\\mu-1) t}{2 d}$",
@@ -25903,7 +25903,7 @@
       "examType": "BITSAT",
       "year": 2016,
       "shiftOrSet": "BITSAT 2016",
-      "questionText": "In the circuit shown in the figure, find the current in $45 \\Omega$.",
+      "questionText": "In the circuit shown in the figure, find the current in $45 \\Omega$.\n\n![fig](/question-assets/bitsat-pyq/medriid_ab241632bc7d27a75d99d48e.png)",
       "questionType": "single_correct",
       "options": [
         "$4 \\mathrm{~A}$",
@@ -38886,13 +38886,13 @@
       "questionText": "The correct order of pseudohalide, polyhalide and interhalogen is",
       "questionType": "single_correct",
       "options": [
-        "Brl$$_2^ - $$, OCN$$-$$, IF$_{5}$",
-        "IF$_{5}$, Brl$$_2^ - $$, OCN$$-$$",
-        "OCN$$-$$, IF$_{2}$, Brl$$_2^ - $$",
-        "OCN$$-$$, Brl$$_2^ - $$, IF$_{5}$"
+        "Brl$$_2^ - $$, OCN$^{-}$, IF$_{5}$",
+        "IF$_{5}$, Brl$$_2^ - $$, OCN$^{-}$",
+        "OCN$^{-}$, IF$_{2}$, Brl$$_2^ - $$",
+        "OCN$^{-}$, Brl$$_2^ - $$, IF$_{5}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Some complex ions of nitrogen show similarities with halide ions. These are called pseudohalide ions e.g., OCN$$-$$, NCO$$-$$, CN$$-$$ etc.\n\nHalogens, among themselves, from complex ions which are called polyhalide ions. e.g., I$$_3^ - $$, Brl$$_2^ {-1} $$ etc.\n\nSimilarly, interhalogens are the compounds of halogens in which one halogen is cation and other halogen is anion. e.g., IF$_{7}$, ICI$_{5}$, BrF$_{5}$, IF$_{5}$ etc.",
+      "explanation": "Some complex ions of nitrogen show similarities with halide ions. These are called pseudohalide ions e.g., OCN$^{-}$, NCO$^{-}$, CN$^{-}$ etc.\n\nHalogens, among themselves, from complex ions which are called polyhalide ions. e.g., I$$_3^ - $$, Brl$$_2^ {-1} $$ etc.\n\nSimilarly, interhalogens are the compounds of halogens in which one halogen is cation and other halogen is anion. e.g., IF$_{7}$, ICI$_{5}$, BrF$_{5}$, IF$_{5}$ etc.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -38943,10 +38943,10 @@
         "Ka$_{1}$ > Ka$_{2}$",
         "Ka$_{1}$ < Ka$_{2}$",
         "Ka$_{1}$ = Ka$_{2}$",
-        "Ka$_{1}$ = 1.2 $$\\times$$ 10$$-$$2, Ka$_{2}$ > 10"
+        "Ka$_{1}$ = 1.2 $$\\times$$ 10$^{-2}$, Ka$_{2}$ > 10"
       ],
       "correctOptionIndex": 0,
-      "explanation": "H$_{2}$SO$_{4}$(aq) $$\\to$$ H$^{+}$(aq) + HSO$$_4^ - $$(aq); Ka$_{1}$ = 1 $$\\times$$ 10$^{3}$\n\nH$_{2}$SO$$_4^ - $$(aq) $$\\to$$ H$^{+}$(aq) + SO$$_4^ - $$(aq); Ka$_{2}$ = 1.2 $$\\times$$ 10$$-$$2\n\nHere, Ka$_{2}$ < Ka$_{1}$ because the negatively charged HSO$$_4^ - $$ ion has much less tendency to donate a proton to H$_{2}$O as compared to neutral H$_{2}$SO$_{4}$.",
+      "explanation": "H$_{2}$SO$_{4}$(aq) $$\\to$$ H$^{+}$(aq) + HSO$$_4^ - $$(aq); Ka$_{1}$ = 1 $$\\times$$ 10$^{3}$\n\nH$_{2}$SO$$_4^ - $$(aq) $$\\to$$ H$^{+}$(aq) + SO$$_4^ - $$(aq); Ka$_{2}$ = 1.2 $$\\times$$ 10$^{-2}$\n\nHere, Ka$_{2}$ < Ka$_{1}$ because the negatively charged HSO$$_4^ - $$ ion has much less tendency to donate a proton to H$_{2}$O as compared to neutral H$_{2}$SO$_{4}$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39162,7 +39162,7 @@
         "The complex gives white precipitate with silver nitrate solution."
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\underbrace {[Cr{{(N{H_3})}_6}]}_{Coordination\\,sphere}\\,\\,\\underbrace {C{l_3}}_{Ionisable}$$ $$\\rightleftharpoons$$ $${[Cr{(N{H_3})_6}]^{3 + }} + 3C{l^ - }$$\n\n$$[Cr{(N{H_3})_6}]C{l_3}\\buildrel {AgN{O_3}} \\over\n \\longrightarrow \\mathop {AgCl \\downarrow }\\limits_{(White\\,ppt.)} $$\n\nConfig. of Cr (24) = 3d$^{5}$ 4s$^{1}$\n\nConfig. Cr$^{3+}$ = 3d$^{3}$ 4s$^{0}$\n\nThus option (d) is correct.\n\n![fig](/question-assets/bitsat-pyq/img_dcf90aa8bdbbe3b1ee3517a9.png)\n\n(a) d$^{2}$sp$^{3}$ hybridisation, octahedral. Thus, option (a) is correct.\n\n(b) here are three unpaired electrons, hence it is paramagnetic. Thus, option (b) is correct.\n\n(c) d$^{2}$sp$^{3}$ inner orbital complex. Thus option (c) is as incorrect.\n\n(d) Due to ionisable Cl$$-$$ ions, white ppt with AgNO$_{3}$. Thus, option (d) is correct.\n\nSo, the incorrect statement is (c).",
+      "explanation": "$$\\underbrace {[Cr{{(N{H_3})}_6}]}_{Coordination\\,sphere}\\,\\,\\underbrace {C{l_3}}_{Ionisable}$$ $$\\rightleftharpoons$$ $${[Cr{(N{H_3})_6}]^{3 + }} + 3C{l^ - }$$\n\n$$[Cr{(N{H_3})_6}]C{l_3}\\buildrel {AgN{O_3}} \\over\n \\longrightarrow \\mathop {AgCl \\downarrow }\\limits_{(White\\,ppt.)} $$\n\nConfig. of Cr (24) = 3d$^{5}$ 4s$^{1}$\n\nConfig. Cr$^{3+}$ = 3d$^{3}$ 4s$^{0}$\n\nThus option (d) is correct.\n\n![fig](/question-assets/bitsat-pyq/img_dcf90aa8bdbbe3b1ee3517a9.png)\n\n(a) d$^{2}$sp$^{3}$ hybridisation, octahedral. Thus, option (a) is correct.\n\n(b) here are three unpaired electrons, hence it is paramagnetic. Thus, option (b) is correct.\n\n(c) d$^{2}$sp$^{3}$ inner orbital complex. Thus option (c) is as incorrect.\n\n(d) Due to ionisable Cl$^{-}$ ions, white ppt with AgNO$_{3}$. Thus, option (d) is correct.\n\nSo, the incorrect statement is (c).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39378,7 +39378,7 @@
         "![fig](/question-assets/bitsat-pyq/img_4fca3e8114c73661524c8c15.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction take place as follows\n\nHBr $$\\to$$ H$^{+}$ + Br$$-$$\n\n![fig](/question-assets/bitsat-pyq/img_c3d22e1c1c17e93ad6eeab69.png)",
+      "explanation": "The reaction take place as follows\n\nHBr $$\\to$$ H$^{+}$ + Br$^{-}$\n\n![fig](/question-assets/bitsat-pyq/img_c3d22e1c1c17e93ad6eeab69.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -39589,7 +39589,7 @@
       "questionType": "single_correct",
       "options": [
         "CrO$_{5}$ $$\\to$$ Cr$^{3+}$ + O$_{2}$",
-        "IO$$_3^ - $$ + I$$-$$ + H$^{+}$ $$\\to$$ I$_{2}$",
+        "IO$$_3^ - $$ + I$^{-}$ + H$^{+}$ $$\\to$$ I$_{2}$",
         "CrO$_{2}$Cl$_{2}$ + NaOH $$\\to$$ Na$_{2}$CrO$_{4}$ + NaCl + H$_{2}$O",
         "Na$_{2}$S$_{2}$O$_{3}$ + H$_{2}$SO$_{4}$ $$\\to$$ Na$_{2}$SO$_{4}$ + SO$_{2}$ + S$_{8}$ + H$_{2}$O"
       ],
@@ -41097,7 +41097,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "Consider matrix $$A = \\left[ {\\matrix{\n 2 & 1 \\cr\n 1 & 2 \\cr\n\n } } \\right]$$, if $${A^{ - 1}} = \\alpha I + \\beta A$$, where $$\\alpha$$, $$\\beta$$ $$ \\notin $$ R, then ($$\\alpha$$ + $$\\beta$$) is equal to (where A$$-$$1 denotes the inverse of matrix A)",
+      "questionText": "Consider matrix $$A = \\left[ {\\matrix{\n 2 & 1 \\cr\n 1 & 2 \\cr\n\n } } \\right]$$, if $${A^{ - 1}} = \\alpha I + \\beta A$$, where $$\\alpha$$, $$\\beta$$ $$ \\notin $$ R, then ($$\\alpha$$ + $$\\beta$$) is equal to (where A$^{-1}$ denotes the inverse of matrix A)",
       "questionType": "single_correct",
       "options": [
         "1",
@@ -41106,7 +41106,7 @@
         "$${1 \\over 3}$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We have,\n\n$$A = \\left[ {\\matrix{\n 2 & 1 \\cr\n 1 & 2 \\cr\n\n } } \\right]$$\n\nWe know that, $$\\left| {A \\to \\lambda I} \\right| = 0$$\n\n$$\\left| {\\left[ {\\matrix{\n 2 & 1 \\cr\n 1 & 2 \\cr\n\n } } \\right] - \\left[ {\\matrix{\n \\lambda & 0 \\cr\n 0 & \\lambda \\cr\n\n } } \\right]} \\right| = 0$$\n\n$$ = \\left| {\\matrix{\n {2 - \\lambda } & 1 \\cr\n 1 & {2 - \\lambda } \\cr\n\n } } \\right| = 0$$\n\n$$ \\Rightarrow {(2 - \\lambda )^2} - 1 = 0$$\n\n$$ \\Rightarrow 4 - 4\\lambda + {\\lambda ^2} - 1 = 0$$\n\n$$ \\Rightarrow {\\lambda ^2} - 4\\lambda + 3 = 0$$\n\n$$\\therefore$$ $${A^2} - 4A + 3I = 0$$\n\nMultiply by A$$-$$1, we get\n\n$$A - 4I + 3{A^{ - 1}} = 0$$\n\n$$ \\Rightarrow {A^{ - 1}} = {{ - 1} \\over 3}A + {4 \\over 3}I$$\n\n$$\\therefore$$ $$\\alpha = - {1 \\over 3}$$ and $$\\beta = {4 \\over 3}$$\n\n$$\\alpha + \\beta = - {1 \\over 3} + {4 \\over 3} = {3 \\over 3} = 1$$",
+      "explanation": "We have,\n\n$$A = \\left[ {\\matrix{\n 2 & 1 \\cr\n 1 & 2 \\cr\n\n } } \\right]$$\n\nWe know that, $$\\left| {A \\to \\lambda I} \\right| = 0$$\n\n$$\\left| {\\left[ {\\matrix{\n 2 & 1 \\cr\n 1 & 2 \\cr\n\n } } \\right] - \\left[ {\\matrix{\n \\lambda & 0 \\cr\n 0 & \\lambda \\cr\n\n } } \\right]} \\right| = 0$$\n\n$$ = \\left| {\\matrix{\n {2 - \\lambda } & 1 \\cr\n 1 & {2 - \\lambda } \\cr\n\n } } \\right| = 0$$\n\n$$ \\Rightarrow {(2 - \\lambda )^2} - 1 = 0$$\n\n$$ \\Rightarrow 4 - 4\\lambda + {\\lambda ^2} - 1 = 0$$\n\n$$ \\Rightarrow {\\lambda ^2} - 4\\lambda + 3 = 0$$\n\n$$\\therefore$$ $${A^2} - 4A + 3I = 0$$\n\nMultiply by A$^{-1}$, we get\n\n$$A - 4I + 3{A^{ - 1}} = 0$$\n\n$$ \\Rightarrow {A^{ - 1}} = {{ - 1} \\over 3}A + {4 \\over 3}I$$\n\n$$\\therefore$$ $$\\alpha = - {1 \\over 3}$$ and $$\\beta = {4 \\over 3}$$\n\n$$\\alpha + \\beta = - {1 \\over 3} + {4 \\over 3} = {3 \\over 3} = 1$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41691,7 +41691,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "Three solenoid coils of same dimensions, same number of turns and same number of layers of windings are taken. Coil 1 has inductance L$_{1}$ wounded by Mn wire of resistance 6 $$\\Omega$$m$$-$$1, coil 2 with inductance L$_{2}$ wounded by similar wire but in reverse direction in each layer. Coil 3 with inductance L$_{3}$ wounded by a superconducting wire. The relation between their self inductances will be",
+      "questionText": "Three solenoid coils of same dimensions, same number of turns and same number of layers of windings are taken. Coil 1 has inductance L$_{1}$ wounded by Mn wire of resistance 6 $$\\Omega$$m$^{-1}$, coil 2 with inductance L$_{2}$ wounded by similar wire but in reverse direction in each layer. Coil 3 with inductance L$_{3}$ wounded by a superconducting wire. The relation between their self inductances will be",
       "questionType": "single_correct",
       "options": [
         "L$_{1}$ = L$_{2}$, L$_{3}$ = 0",
@@ -41718,7 +41718,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "In the circuit shown in figure, the AC source has angular frequency $$\\omega$$ = 2000 rad s$$-$$1. The amplitude of the current will be nearest to\n\n![fig](/question-assets/bitsat-pyq/img_26538016e2e8e2ca78c28510.png)",
+      "questionText": "In the circuit shown in figure, the AC source has angular frequency $$\\omega$$ = 2000 rad s$^{-1}$. The amplitude of the current will be nearest to\n\n![fig](/question-assets/bitsat-pyq/img_26538016e2e8e2ca78c28510.png)",
       "questionType": "single_correct",
       "options": [
         "2.85 A",
@@ -41727,7 +41727,7 @@
         "3.625 A"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, $$\\omega$$ = 2000 rad s$$-$$1\n\nL = 5 mH = 5 $$\\times$$ 10$$-$$3 H\n\nC = 50 $$\\mu$$F = 50 $$\\times$$ 10$$-$$6 F\n\nV = 30 V\n\nInductive reactance,\n\nX$_{L}$ = $$\\omega$$L = 2000 $$\\times$$ 5 $$\\times$$ 10$$-$$3 = 10 $$\\Omega$$\n\nand capacitive reactance,\n\n$${X_C} = {1 \\over {\\omega C}} = {1 \\over {50 \\times {{10}^{ - 6}} \\times 2000}} = {{100} \\over {10}} = 10\\Omega $$\n\n$$\\Rightarrow$$ X$_{L}$ = X$_{C}$\n\nThe given circuit is resonant circuit.\n\nHence, impedance of circuit, Z = R = 4 + 6 + 0.5 = 10.5$$\\Omega$$\n\nAmplitude of current, $${I_0} = {V \\over Z} = {{30} \\over {10.5}} = 2.85$$ A",
+      "explanation": "Given, $$\\omega$$ = 2000 rad s$^{-1}$\n\nL = 5 mH = 5 $$\\times$$ 10$^{-3}$ H\n\nC = 50 $$\\mu$$F = 50 $$\\times$$ 10$^{-6}$ F\n\nV = 30 V\n\nInductive reactance,\n\nX$_{L}$ = $$\\omega$$L = 2000 $$\\times$$ 5 $$\\times$$ 10$^{-3}$ = 10 $$\\Omega$$\n\nand capacitive reactance,\n\n$${X_C} = {1 \\over {\\omega C}} = {1 \\over {50 \\times {{10}^{ - 6}} \\times 2000}} = {{100} \\over {10}} = 10\\Omega $$\n\n$$\\Rightarrow$$ X$_{L}$ = X$_{C}$\n\nThe given circuit is resonant circuit.\n\nHence, impedance of circuit, Z = R = 4 + 6 + 0.5 = 10.5$$\\Omega$$\n\nAmplitude of current, $${I_0} = {V \\over Z} = {{30} \\over {10.5}} = 2.85$$ A",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41862,7 +41862,7 @@
         "19.5 V"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, resistance of galvanometer, R$_{g}$ = 60$$\\Omega$$\n\nCurrent, I$_{g}$ = 4.5 mA = 4.5 $$\\times$$ 10$$-$$3 A\n\nResistance used in converting a galvanometer into voltmeter, R = 4.5 k$$\\Omega$$ = 4.5 $$\\times$$ 10$^{3}$ $$\\Omega$$\n\nTo make the voltmeter, the galvanometer and the high resistance (R) have to be connected in series combination as shown below.\n\nImage\n\n$$\\therefore$$ Maximum current in galvanometer is\n\n$${I_g} = {E \\over {R + {R_g}}}$$\n\n$$ \\Rightarrow E = {I_g}(R + {R_g})$$\n\n$$ = 4.5 \\times {10^{ - 3}} \\times (4.5 \\times {10^3} + 60)$$\n\n$$ = 20.5$$ V",
+      "explanation": "Given, resistance of galvanometer, R$_{g}$ = 60$$\\Omega$$\n\nCurrent, I$_{g}$ = 4.5 mA = 4.5 $$\\times$$ 10$^{-3}$ A\n\nResistance used in converting a galvanometer into voltmeter, R = 4.5 k$$\\Omega$$ = 4.5 $$\\times$$ 10$^{3}$ $$\\Omega$$\n\nTo make the voltmeter, the galvanometer and the high resistance (R) have to be connected in series combination as shown below.\n\nImage\n\n$$\\therefore$$ Maximum current in galvanometer is\n\n$${I_g} = {E \\over {R + {R_g}}}$$\n\n$$ \\Rightarrow E = {I_g}(R + {R_g})$$\n\n$$ = 4.5 \\times {10^{ - 3}} \\times (4.5 \\times {10^3} + 60)$$\n\n$$ = 20.5$$ V",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41880,7 +41880,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "A potentiometer wire, 10 m long, has a resistance of 40$$\\Omega$$. It is connected in series with a resistance box and a 4 V storage cell. If the potential gradient along the wire is 0.4 mV cm$$-$$1, the resistance unplugged in the box is",
+      "questionText": "A potentiometer wire, 10 m long, has a resistance of 40$$\\Omega$$. It is connected in series with a resistance box and a 4 V storage cell. If the potential gradient along the wire is 0.4 mV cm$^{-1}$, the resistance unplugged in the box is",
       "questionType": "single_correct",
       "options": [
         "220 $$\\Omega$$",
@@ -41889,7 +41889,7 @@
         "848.3 $$\\Omega$$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, potential gradient = 0.4 mV cm$$-$$1\n\n= 0.4 $$\\times$$ 10$$-$$3 V cm$$-$$1\n\nLength of wire, l = 10 m = 1000 cm\n\nElectromagnetic force of cell, E = 4 V\n\nPotential gradient along wire = $${{potential\\,difference\\,along\\,wire} \\over {length\\,of\\,wire}}$$\n\n$$ \\Rightarrow 0.4 \\times {10^{ - 3}} = {{l \\times 40} \\over {1000}}$$ V cm$$-$$1\n\nLet R be the required resistance unplugged in the box.\n\n$$\\therefore$$ Current in wire, $$l = {4 \\over {400}}A$$ ...... (i)\n\nAlso, $$l = {E \\over {R + R'}} = {4 \\over {40 + R}}$$ ....... (ii)\n\nEquating Eq. (i) and (ii), we get\n\n$${4 \\over {40 + R}} = {4 \\over {400}} \\Rightarrow R = 400 - 40 = 360\\Omega $$",
+      "explanation": "Given, potential gradient = 0.4 mV cm$^{-1}$\n\n= 0.4 $$\\times$$ 10$^{-3}$ V cm$^{-1}$\n\nLength of wire, l = 10 m = 1000 cm\n\nElectromagnetic force of cell, E = 4 V\n\nPotential gradient along wire = $${{potential\\,difference\\,along\\,wire} \\over {length\\,of\\,wire}}$$\n\n$$ \\Rightarrow 0.4 \\times {10^{ - 3}} = {{l \\times 40} \\over {1000}}$$ V cm$^{-1}$\n\nLet R be the required resistance unplugged in the box.\n\n$$\\therefore$$ Current in wire, $$l = {4 \\over {400}}A$$ ...... (i)\n\nAlso, $$l = {E \\over {R + R'}} = {4 \\over {40 + R}}$$ ....... (ii)\n\nEquating Eq. (i) and (ii), we get\n\n$${4 \\over {40 + R}} = {4 \\over {400}} \\Rightarrow R = 400 - 40 = 360\\Omega $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41965,12 +41965,12 @@
       "questionType": "single_correct",
       "options": [
         "12 H",
-        "12 $$\\times$$ 10$$-$$3 mH",
-        "12 $$\\times$$ 10$$-$$3 H",
+        "12 $$\\times$$ 10$^{-3}$ mH",
+        "12 $$\\times$$ 10$^{-3}$ H",
         "0"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given, reverse voltage, E = 120 V\n\nChange in current, $$\\Delta$$I = 0.50 $$-$$ 0.20 = 0.30 A\n\nTime, $$\\Delta$$t = 0.030 ms = 0.030 $$\\times$$ 10$$-$$3 s\n\nIn an inductor (choke),\n\nEmf induced, $${E_{induced}} = L{{dl} \\over {dt}}$$\n\n$$\\therefore$$ Self inductance of choke, $$L = {{E \\times \\Delta t} \\over {\\Delta I}}$$\n\n$$ = {{120 \\times 0.030 \\times {{10}^{ - 3}}} \\over {0.30}}$$\n\n$$ = 12 \\times {10^{ - 3}}$$ H",
+      "explanation": "Given, reverse voltage, E = 120 V\n\nChange in current, $$\\Delta$$I = 0.50 $$-$$ 0.20 = 0.30 A\n\nTime, $$\\Delta$$t = 0.030 ms = 0.030 $$\\times$$ 10$^{-3}$ s\n\nIn an inductor (choke),\n\nEmf induced, $${E_{induced}} = L{{dl} \\over {dt}}$$\n\n$$\\therefore$$ Self inductance of choke, $$L = {{E \\times \\Delta t} \\over {\\Delta I}}$$\n\n$$ = {{120 \\times 0.030 \\times {{10}^{ - 3}}} \\over {0.30}}$$\n\n$$ = 12 \\times {10^{ - 3}}$$ H",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -41988,7 +41988,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "The magnetic field of a beam emerging from a fitter facing a flood light is given by\n\nB = 10 $$\\times$$ 10$$-$$8 sin(1 $$\\times$$ 10$^{7}$z $$-$$ 3.6 $$\\times$$ 10$^{15}$t)T. The average intensity of the beam is",
+      "questionText": "The magnetic field of a beam emerging from a fitter facing a flood light is given by\n\nB = 10 $$\\times$$ 10$^{-8}$ sin(1 $$\\times$$ 10$^{7}$z $$-$$ 3.6 $$\\times$$ 10$^{15}$t)T. The average intensity of the beam is",
       "questionType": "single_correct",
       "options": [
         "1.82 W/m$^{2}$",
@@ -41997,7 +41997,7 @@
         "1.17 W/m$^{2}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, magnetic field,\n\nB = 10 $$\\times$$ 10$$-$$8 sim(1 $$\\times$$ 10$^{7}$z $$-$$ 3.6 $$\\times$$ 10$^{15}$t) T ......... (i)\n\nStandard equation of magnetic field,\n\nB = B$_{0}$ sin(kz $$-$$ $$\\omega$$t) ....... (ii)\n\nOn comparing Eqs. (i) and (ii), we get\n\nB$_{0}$ = 10 $$\\times$$ 10$$-$$8 T\n\nThe average intensity of the beam,\n\n$${I_{av}} = {{B_0^2} \\over {2{\\mu _0}}} = {1 \\over 2} \\times {{{{(10 \\times {{10}^{ - 8}})}^2} \\times 3 \\times {{10}^8}} \\over {4\\pi \\times {{10}^{ - 7}}}}$$ [$$\\because$$ $$c = 3 \\times {10^8}$$ ms$$-$$1]\n\n= 1.19 W/m$^{2}$",
+      "explanation": "Given, magnetic field,\n\nB = 10 $$\\times$$ 10$^{-8}$ sim(1 $$\\times$$ 10$^{7}$z $$-$$ 3.6 $$\\times$$ 10$^{15}$t) T ......... (i)\n\nStandard equation of magnetic field,\n\nB = B$_{0}$ sin(kz $$-$$ $$\\omega$$t) ....... (ii)\n\nOn comparing Eqs. (i) and (ii), we get\n\nB$_{0}$ = 10 $$\\times$$ 10$^{-8}$ T\n\nThe average intensity of the beam,\n\n$${I_{av}} = {{B_0^2} \\over {2{\\mu _0}}} = {1 \\over 2} \\times {{{{(10 \\times {{10}^{ - 8}})}^2} \\times 3 \\times {{10}^8}} \\over {4\\pi \\times {{10}^{ - 7}}}}$$ [$$\\because$$ $$c = 3 \\times {10^8}$$ ms$^{-1}$]\n\n= 1.19 W/m$^{2}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42123,7 +42123,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "A black body radiates energy at the rate E Wm$$-$$2 at high temperature TK. When the temperature is reduced to $$\\left( {{T \\over 4}} \\right)$$ K, the new radiant energy is",
+      "questionText": "A black body radiates energy at the rate E Wm$^{-2}$ at high temperature TK. When the temperature is reduced to $$\\left( {{T \\over 4}} \\right)$$ K, the new radiant energy is",
       "questionType": "single_correct",
       "options": [
         "$${E \\over {256}}$$",
@@ -42312,7 +42312,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "A plane requires for take off a speed of 72 kmh$$-$$1, the run on the ground being 50 m. The mass of the plane is 10000 kg and the coefficient of friction between the plane and the ground is 0.2. Assume that the plane accelerates uniformly during take off. The minimum force required by the engine of the plane for take off is",
+      "questionText": "A plane requires for take off a speed of 72 kmh$^{-1}$, the run on the ground being 50 m. The mass of the plane is 10000 kg and the coefficient of friction between the plane and the ground is 0.2. Assume that the plane accelerates uniformly during take off. The minimum force required by the engine of the plane for take off is",
       "questionType": "single_correct",
       "options": [
         "4.43 $$\\times$$ 10$^{4}$ N",
@@ -42321,7 +42321,7 @@
         "3.45 $$\\times$$ 10$^{4}$ N"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, mass of plane, M = 10000 kg\n\nCoefficient of friction, $$\\mu$$ = 0.2\n\nDistance, s = 50 m\n\nInitial speed, u = 0\n\nFinal speed, v = 72 kmh$$-$$1 = 20 ms$$-$$1\n\nLet a be the acceleration of the plane.\n\nFrom third equation of motion,\n\nv$^{2}$ $$-$$ u$^{2}$ = 2as\n\n(20)$^{2}$ $$-$$ (0)$^{2}$ = 2 $$\\times$$ a $$\\times$$ 50\n\n$$\\therefore$$ $$a = {{20 \\times 20} \\over {100}} = 4$$ ms$$-$$2\n\nForce required to provide necessary acceleration to the plane,\n\nF$_{1}$ = ma = 10000 $$\\times$$ 4 = 4 $$\\times$$ 10$^{4}$ N\n\nForce required to overcome friction by engine,\n\nF$_{2}$ = $$\\mu$$R = $$\\mu$$mg = 0.2 $$\\times$$ 10000 $$\\times$$ 9.8\n\n= 1.96 $$\\times$$ 10$^{4}$ N\n\nTherefore, the minimum force required by the engine,\n\nF$_{1}$ + F$_{2}$ = 4 $$\\times$$ 10$^{4}$ + 1.96 $$\\times$$ 10$^{4}$ = 5.96 $$\\times$$ 10$^{4}$ N",
+      "explanation": "Given, mass of plane, M = 10000 kg\n\nCoefficient of friction, $$\\mu$$ = 0.2\n\nDistance, s = 50 m\n\nInitial speed, u = 0\n\nFinal speed, v = 72 kmh$^{-1}$ = 20 ms$^{-1}$\n\nLet a be the acceleration of the plane.\n\nFrom third equation of motion,\n\nv$^{2}$ $$-$$ u$^{2}$ = 2as\n\n(20)$^{2}$ $$-$$ (0)$^{2}$ = 2 $$\\times$$ a $$\\times$$ 50\n\n$$\\therefore$$ $$a = {{20 \\times 20} \\over {100}} = 4$$ ms$^{-2}$\n\nForce required to provide necessary acceleration to the plane,\n\nF$_{1}$ = ma = 10000 $$\\times$$ 4 = 4 $$\\times$$ 10$^{4}$ N\n\nForce required to overcome friction by engine,\n\nF$_{2}$ = $$\\mu$$R = $$\\mu$$mg = 0.2 $$\\times$$ 10000 $$\\times$$ 9.8\n\n= 1.96 $$\\times$$ 10$^{4}$ N\n\nTherefore, the minimum force required by the engine,\n\nF$_{1}$ + F$_{2}$ = 4 $$\\times$$ 10$^{4}$ + 1.96 $$\\times$$ 10$^{4}$ = 5.96 $$\\times$$ 10$^{4}$ N",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42348,7 +42348,7 @@
         "760 A-m"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, area A = 5 cm$^{2}$ = 5 $$\\times$$ 10$$-$$4 m$^{2}$\n\nNumber of turns per unit length, n = 4000 turns/m\n\nMagnetic field, B = $$\\pi$$T\n\nCurrent, i = 5A\n\nNow, magnetic intensity, H = ni = 4000 $$\\times$$ 5 = 2 $$\\times$$ 10$^{4}$ Am$$-$$1\n\nAs, B = $$\\mu$$$_{0}$ (H + I) [I = intensity of magnetisation]\n\nSubstituting all the values in above equation, we get\n\n$$\\pi = 4\\pi \\times {10^{ - 7}}((2 \\times {10^4}) + I)$$\n\n$${1 \\over 4} \\times {10^7} = (2 \\times {10^4}) + I$$\n\n$$250 \\times {10^4} = 2 \\times {10^4} + I$$\n\n$$I = 250 \\times {10^4} - 2 \\times {10^4}$$\n\n$$ \\Rightarrow I = 248 \\times {10^4}$$ A/m\n\nNow, pole strength, $$m = I \\times A = 248 \\times {10^4} \\times 5 \\times {10^{ - 4}}$$\n\n= 1240 A-m",
+      "explanation": "Given, area A = 5 cm$^{2}$ = 5 $$\\times$$ 10$^{-4}$ m$^{2}$\n\nNumber of turns per unit length, n = 4000 turns/m\n\nMagnetic field, B = $$\\pi$$T\n\nCurrent, i = 5A\n\nNow, magnetic intensity, H = ni = 4000 $$\\times$$ 5 = 2 $$\\times$$ 10$^{4}$ Am$^{-1}$\n\nAs, B = $$\\mu$$$_{0}$ (H + I) [I = intensity of magnetisation]\n\nSubstituting all the values in above equation, we get\n\n$$\\pi = 4\\pi \\times {10^{ - 7}}((2 \\times {10^4}) + I)$$\n\n$${1 \\over 4} \\times {10^7} = (2 \\times {10^4}) + I$$\n\n$$250 \\times {10^4} = 2 \\times {10^4} + I$$\n\n$$I = 250 \\times {10^4} - 2 \\times {10^4}$$\n\n$$ \\Rightarrow I = 248 \\times {10^4}$$ A/m\n\nNow, pole strength, $$m = I \\times A = 248 \\times {10^4} \\times 5 \\times {10^{ - 4}}$$\n\n= 1240 A-m",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42402,7 +42402,7 @@
         "84 m/s"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Acceleration, $$a = {{dv} \\over {dt}} \\Rightarrow dv = adt$$\n\nIntegrating both sides, $$\\int {dv = \\int {adt} } $$\n\nGiven, $$a = (3{t^2} - 2t + 1)$$ ms$$-$$2\n\nSubstituting this value in above equation, we get\n\n$$v = \\int {(3{t^2} - 2t + 1)dt} $$\n\n$$ \\Rightarrow v = {t^3} - {t^2} + t + C$$ ...... (i)\n\nAt t = 1s, v = 1 m/s\n\nSubstituting these values in Eq. (i), we get\n\n$$\\because$$ $$1 = 1 - 1 + 1 + C \\Rightarrow C = 0$$\n\nSubstituting this value of C in Eq. (i), we get\n\n$$ \\Rightarrow v = {t^3} - {t^2} + t$$\n\nwhen t = 4s, $$v = {(4)^2} - {(4)^2} + 4 = 52$$ m/s",
+      "explanation": "Acceleration, $$a = {{dv} \\over {dt}} \\Rightarrow dv = adt$$\n\nIntegrating both sides, $$\\int {dv = \\int {adt} } $$\n\nGiven, $$a = (3{t^2} - 2t + 1)$$ ms$^{-2}$\n\nSubstituting this value in above equation, we get\n\n$$v = \\int {(3{t^2} - 2t + 1)dt} $$\n\n$$ \\Rightarrow v = {t^3} - {t^2} + t + C$$ ...... (i)\n\nAt t = 1s, v = 1 m/s\n\nSubstituting these values in Eq. (i), we get\n\n$$\\because$$ $$1 = 1 - 1 + 1 + C \\Rightarrow C = 0$$\n\nSubstituting this value of C in Eq. (i), we get\n\n$$ \\Rightarrow v = {t^3} - {t^2} + t$$\n\nwhen t = 4s, $$v = {(4)^2} - {(4)^2} + 4 = 52$$ m/s",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42429,7 +42429,7 @@
         "60 $$\\mu$$N/m"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given, current in the wire, I = 10A\n\nRadius of the wire, R = 20$$\\pi$$ cm = 20$$\\pi$$ $$\\times$$ 10$$-$$2 m\n\nMagnetic field produced by semi-circular current carrying thin wire at centre O,\n\n$$B = {{{\\mu _0}I} \\over {4R}}$$\n\nSubstituting all the given values in above equation, we get\n\n$$B = {{4\\pi \\times {{10}^{ - 7}} \\times 10} \\over {4 \\times 20\\pi \\times {{10}^{ - 2}}}}$$\n\nB = 5 $$\\times$$ 10$$-$$6 T\n\nNow, magnitude of force per unit length,\n\nF = IB = 10 $$\\times$$ 5 $$\\times$$ 10$$-$$6\n\n= 50 $$\\times$$ 10$$-$$6 N/m\n\n= 50 $$\\mu$$N/m",
+      "explanation": "Given, current in the wire, I = 10A\n\nRadius of the wire, R = 20$$\\pi$$ cm = 20$$\\pi$$ $$\\times$$ 10$^{-2}$ m\n\nMagnetic field produced by semi-circular current carrying thin wire at centre O,\n\n$$B = {{{\\mu _0}I} \\over {4R}}$$\n\nSubstituting all the given values in above equation, we get\n\n$$B = {{4\\pi \\times {{10}^{ - 7}} \\times 10} \\over {4 \\times 20\\pi \\times {{10}^{ - 2}}}}$$\n\nB = 5 $$\\times$$ 10$^{-6}$ T\n\nNow, magnitude of force per unit length,\n\nF = IB = 10 $$\\times$$ 5 $$\\times$$ 10$^{-6}$\n\n= 50 $$\\times$$ 10$^{-6}$ N/m\n\n= 50 $$\\mu$$N/m",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42672,7 +42672,7 @@
         "9.8 m/s"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The given equation is\n\n$$y = 4\\sin \\left( {{{\\pi x} \\over {15}}} \\right)\\cos (96\\pi t)$$ ...... (i)\n\nThis equation is similar to the displacement equation of a travelling wave, $$y = A\\sin (\\omega t - kx)$$\n\nOn comparing these two equations, we get\n\n$$\\omega = 2\\pi v = 96\\pi $$\n\nor, $$\\nu = {{96\\pi } \\over {2\\pi }} = 48$$ Hz\n\nNow, the velocity of the string at a point x at time t is obtained by differentiating Eq. (i) w.r.t.\n\n$$\\therefore$$ $$v = {{dy} \\over {dt}} = - (4 \\times 9\\pi ) \\times \\sin \\left( {{{\\pi x} \\over {15}}} \\right)\\sin (96\\pi t)$$\n\nAt x = 7.5 cm = 7.5 $$\\times$$ 10$$-$$2 m and t = 0.25 s,\n\n$$v = - 384\\pi \\sin \\left( {\\pi \\times {{7.5 \\times {{10}^{ - 2}}} \\over {15}}} \\right)\\sin \\left( {96\\pi \\times {{25} \\over {100}}} \\right)$$\n\n$$ = - 384\\pi \\sin \\left( {{\\pi \\over {200}}} \\right)\\sin (24\\pi )$$\n\n$$ = 0$$ ($$\\because$$ $$\\sin 24\\pi = 0$$)\n\nHence, the velocity of the particle is zero.",
+      "explanation": "The given equation is\n\n$$y = 4\\sin \\left( {{{\\pi x} \\over {15}}} \\right)\\cos (96\\pi t)$$ ...... (i)\n\nThis equation is similar to the displacement equation of a travelling wave, $$y = A\\sin (\\omega t - kx)$$\n\nOn comparing these two equations, we get\n\n$$\\omega = 2\\pi v = 96\\pi $$\n\nor, $$\\nu = {{96\\pi } \\over {2\\pi }} = 48$$ Hz\n\nNow, the velocity of the string at a point x at time t is obtained by differentiating Eq. (i) w.r.t.\n\n$$\\therefore$$ $$v = {{dy} \\over {dt}} = - (4 \\times 9\\pi ) \\times \\sin \\left( {{{\\pi x} \\over {15}}} \\right)\\sin (96\\pi t)$$\n\nAt x = 7.5 cm = 7.5 $$\\times$$ 10$^{-2}$ m and t = 0.25 s,\n\n$$v = - 384\\pi \\sin \\left( {\\pi \\times {{7.5 \\times {{10}^{ - 2}}} \\over {15}}} \\right)\\sin \\left( {96\\pi \\times {{25} \\over {100}}} \\right)$$\n\n$$ = - 384\\pi \\sin \\left( {{\\pi \\over {200}}} \\right)\\sin (24\\pi )$$\n\n$$ = 0$$ ($$\\because$$ $$\\sin 24\\pi = 0$$)\n\nHence, the velocity of the particle is zero.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42690,7 +42690,7 @@
       "examType": "BITSAT",
       "year": 2020,
       "shiftOrSet": "BITSAT 2020",
-      "questionText": "A ball of mass 0.5 kg is thrown up with initial speed 16 ms$$-$$1 and reaches maximum height of 9 m. How much energy is dissipated by air drag acting on the ball during the ascent?",
+      "questionText": "A ball of mass 0.5 kg is thrown up with initial speed 16 ms$^{-1}$ and reaches maximum height of 9 m. How much energy is dissipated by air drag acting on the ball during the ascent?",
       "questionType": "single_correct",
       "options": [
         "199 J",
@@ -42699,7 +42699,7 @@
         "9.9 J"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, initial speed of ball, v = 16 ms$$-$$1\n\nMaximum height, h = 9 m\n\nMass of ball, m = 0.5 kg\n\nEnergy supplied to ball while throwing up,\n\n$${E_1} = {1 \\over 2}m{v^2} = {1 \\over 2} \\times 0.5 \\times 16 \\times 16 = 64$$ J\n\nEnergy stored when ball reaches the maximum height,\n\nE$_{2}$ = mgh = 0.5 $$\\times$$ 9.8 $$\\times$$ 9 = 44.1 J\n\nEnergy dissipated by air drag acting on the ball during the ascent,\n\nE = E$_{1}$ = E$_{2}$ = 64 $$-$$ 44.1 = 19.9 J",
+      "explanation": "Given, initial speed of ball, v = 16 ms$^{-1}$\n\nMaximum height, h = 9 m\n\nMass of ball, m = 0.5 kg\n\nEnergy supplied to ball while throwing up,\n\n$${E_1} = {1 \\over 2}m{v^2} = {1 \\over 2} \\times 0.5 \\times 16 \\times 16 = 64$$ J\n\nEnergy stored when ball reaches the maximum height,\n\nE$_{2}$ = mgh = 0.5 $$\\times$$ 9.8 $$\\times$$ 9 = 44.1 J\n\nEnergy dissipated by air drag acting on the ball during the ascent,\n\nE = E$_{1}$ = E$_{2}$ = 64 $$-$$ 44.1 = 19.9 J",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42726,7 +42726,7 @@
         "4.5 J"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, force, F = (8t) N, Mass, m = 2 kg\n\nFrom Newton's second law,\n\nForce = Rate of change of momentum\n\n$$F = {{dp} \\over {dt}}$$\n\ni.e. dp = Fdt\n\n$$\\therefore$$, $$p = \\int {dp = \\int_0^1 {F\\,.\\,dt = \\int_0^1 {8t\\,.\\,dt} } } $$\n\n$$ = 8\\left[ {{{{t^2}} \\over 2}} \\right]_0^1 = 8\\left( {{1 \\over 2} - 0} \\right)$$\n\n$$\\Rightarrow$$ p = 4 kg ms$$-$$1\n\nChange in kinetic energy, $$\\Delta K = {{{p^2}} \\over {2m}} = {{{{(4)}^2}} \\over {2 \\times 2}} = 4$$ J\n\nFrom work-energy theorem,\n\nWork done = Change in kinetic energy\n\nSo, work done by the force during the first 1s,\n\nW = $$\\Delta$$K = 4J",
+      "explanation": "Given, force, F = (8t) N, Mass, m = 2 kg\n\nFrom Newton's second law,\n\nForce = Rate of change of momentum\n\n$$F = {{dp} \\over {dt}}$$\n\ni.e. dp = Fdt\n\n$$\\therefore$$, $$p = \\int {dp = \\int_0^1 {F\\,.\\,dt = \\int_0^1 {8t\\,.\\,dt} } } $$\n\n$$ = 8\\left[ {{{{t^2}} \\over 2}} \\right]_0^1 = 8\\left( {{1 \\over 2} - 0} \\right)$$\n\n$$\\Rightarrow$$ p = 4 kg ms$^{-1}$\n\nChange in kinetic energy, $$\\Delta K = {{{p^2}} \\over {2m}} = {{{{(4)}^2}} \\over {2 \\times 2}} = 4$$ J\n\nFrom work-energy theorem,\n\nWork done = Change in kinetic energy\n\nSo, work done by the force during the first 1s,\n\nW = $$\\Delta$$K = 4J",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42915,7 +42915,7 @@
         "$$-$$2"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The energy required for ionisation\n\nH-atom is given by, $$E = {{ - kZ{e^2}} \\over {2r}}$$\n\nwhere, Z = atomic number\n\ne = charge on proton/electron\n\nr = radius of that electron\n\n$$\\therefore$$ $$E \\propto {1 \\over r}$$ or E $$\\propto$$ r$$-$$1\n\n$$\\therefore$$ n = $$-$$1",
+      "explanation": "The energy required for ionisation\n\nH-atom is given by, $$E = {{ - kZ{e^2}} \\over {2r}}$$\n\nwhere, Z = atomic number\n\ne = charge on proton/electron\n\nr = radius of that electron\n\n$$\\therefore$$ $$E \\propto {1 \\over r}$$ or E $$\\propto$$ r$^{-1}$\n\n$$\\therefore$$ n = $$-$$1",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43149,7 +43149,7 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "Sodium stearate (C$_{17}$H$_{35}$COO$$-$$Na$^{+}$) is",
+      "questionText": "Sodium stearate (C$_{17}$H$_{35}$COO$^{-}$Na$^{+}$) is",
       "questionType": "single_correct",
       "options": [
         "anionic soap",
@@ -43158,7 +43158,7 @@
         "Non-ionic soap"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Sodium stearate (C$_{17}$H$_{35}$COO$$-$$Na$^{+}$) is an anionic soap. Anionic part of sodium stearate is involved in cleansing action.",
+      "explanation": "Sodium stearate (C$_{17}$H$_{35}$COO$^{-}$Na$^{+}$) is an anionic soap. Anionic part of sodium stearate is involved in cleansing action.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43284,7 +43284,7 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "Magnetic moment of in [Co(F$_{6}$)]2$$-$$ of unpaired electron .......... .",
+      "questionText": "Magnetic moment of in [Co(F$_{6}$)]$^{2-}$ of unpaired electron .......... .",
       "questionType": "single_correct",
       "options": [
         "$$\\sqrt{35}$$",
@@ -43311,16 +43311,16 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "The molar conductivities of KCl, NaCl and KNO$_{3}$ are 152, 128 and 111 S cm$^{2}$ mol$$-$$1 respectively. What is the molar conductivity of NaNO$_{3}$?",
+      "questionText": "The molar conductivities of KCl, NaCl and KNO$_{3}$ are 152, 128 and 111 S cm$^{2}$ mol$^{-1}$ respectively. What is the molar conductivity of NaNO$_{3}$?",
       "questionType": "single_correct",
       "options": [
-        "101 S cm$^{2}$ mol$$-$$1",
-        "87 S cm$^{2}$ mol$$-$$1",
-        "$$-$$ 101 S cm$^{2}$ mol$$-$$1",
-        "$$-$$ 391 S cm$^{2}$ mol$$-$$1"
+        "101 S cm$^{2}$ mol$^{-1}$",
+        "87 S cm$^{2}$ mol$^{-1}$",
+        "$$-$$ 101 S cm$^{2}$ mol$^{-1}$",
+        "$$-$$ 391 S cm$^{2}$ mol$^{-1}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "NaCl + KNO$_{3}$ $$\\to$$ NaNO$_{3}$ + KCl\n\nSum of molar conductivity of reactant = Sum of molar conductivity of products\n\n$$\\Lambda ^\\circ (NaN{O_3}) = \\Lambda _m^o(NaCl) + \\Lambda _m^o(KN{O_3}) - \\Lambda _m^o(KCl)$$\n\n$$KCl - NaCl = - \\Lambda _m^oKCl - \\Lambda _m^o(NaCl) = 24$$\n\nMolar conductivities of KNO$_{3}$ = 111\n\nMolar conductivities of NaNO$_{3}$ = 111 $$-$$ 24 = 87 S cm$^{2}$ mol$$-$$1",
+      "explanation": "NaCl + KNO$_{3}$ $$\\to$$ NaNO$_{3}$ + KCl\n\nSum of molar conductivity of reactant = Sum of molar conductivity of products\n\n$$\\Lambda ^\\circ (NaN{O_3}) = \\Lambda _m^o(NaCl) + \\Lambda _m^o(KN{O_3}) - \\Lambda _m^o(KCl)$$\n\n$$KCl - NaCl = - \\Lambda _m^oKCl - \\Lambda _m^o(NaCl) = 24$$\n\nMolar conductivities of KNO$_{3}$ = 111\n\nMolar conductivities of NaNO$_{3}$ = 111 $$-$$ 24 = 87 S cm$^{2}$ mol$^{-1}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43347,7 +43347,7 @@
         "8"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Ca$^{2+}$ + 2e$$-$$ $$\\to$$ Ca (at cathode)\n\n1 mole CaCl$_{2}$ = 2F\n\nFrom Q = it $$\\Rightarrow$$ n . 2F = it\n\n$$ \\Rightarrow t = {{n\\,.\\,2F} \\over i} = {{30} \\over {40}} \\times {{2 \\times 96500} \\over 5}$$\n\n= 28950 s $$ = {{28960} \\over {60 \\times 60}} = 8.04$$ = 8 h",
+      "explanation": "Ca$^{2+}$ + 2e$^{-}$ $$\\to$$ Ca (at cathode)\n\n1 mole CaCl$_{2}$ = 2F\n\nFrom Q = it $$\\Rightarrow$$ n . 2F = it\n\n$$ \\Rightarrow t = {{n\\,.\\,2F} \\over i} = {{30} \\over {40}} \\times {{2 \\times 96500} \\over 5}$$\n\n= 28950 s $$ = {{28960} \\over {60 \\times 60}} = 8.04$$ = 8 h",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43446,13 +43446,13 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "The solubility of Pb(OH)$_{2}$ in water is 6.7 $$\\times$$ 10$$-$$6 M. Its solubility in a buffer solution of pH = 8 would be :",
+      "questionText": "The solubility of Pb(OH)$_{2}$ in water is 6.7 $$\\times$$ 10$^{-6}$ M. Its solubility in a buffer solution of pH = 8 would be :",
       "questionType": "single_correct",
       "options": [
-        "1.2 $$\\times$$ 10$$-$$2",
-        "1.6 $$\\times$$ 10$$-$$3",
-        "1.6 $$\\times$$ 10$$-$$2",
-        "1.2 $$\\times$$ 10$$-$$3"
+        "1.2 $$\\times$$ 10$^{-2}$",
+        "1.6 $$\\times$$ 10$^{-3}$",
+        "1.6 $$\\times$$ 10$^{-2}$",
+        "1.2 $$\\times$$ 10$^{-3}$"
       ],
       "correctOptionIndex": 3,
       "explanation": "Pb(OH)$_{2}$ $$\\rightleftharpoons$$ Pb$^{2}$ + 2OH$$-$$\n\nK$_{\\text{sp}}$ = [Pb$^{2+}$] [OH$$-$$]$^{2}$ = S $$\\times$$ (2S)$^{2}$\n\nK$_{\\text{sp}}$ = 4S$^{3}$ = 4 $$\\times$$ (6.7 $$\\times$$ 10$$-$$6)$^{3}$ = 1.20 $$\\times$$ 10$$-$$15\n\nIn a solution with pH = 8\n\n[H$^{+}$] = 10$$-$$8 and [OH$$-$$] = 10$$-$$6\n\n1.20 $$\\times$$ $$-$$15 = [Pb$^{2+}$] [10$$-$$6]$^{2}$\n\n$$[P{b^{2 + }}] = {{1.2 \\times {{10}^{ - 15}}} \\over {{{[{{10}^{ - 6}}]}^2}}} = 1.2 \\times {10^{ - 3}}$$ M",
@@ -43689,7 +43689,7 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "The density (in g mL$$-$$1] of a 3.60 M sulphuric acid solution that is 29% H$_{2}$SO$_{4}$ (molar mass = 98 g mol$$-$$1) by mass will be",
+      "questionText": "The density (in g mL$^{-1}$] of a 3.60 M sulphuric acid solution that is 29% H$_{2}$SO$_{4}$ (molar mass = 98 g mol$^{-1}$) by mass will be",
       "questionType": "single_correct",
       "options": [
         "1.64",
@@ -43773,13 +43773,13 @@
       "questionText": "SI unit of Boltzmann's constant is",
       "questionType": "single_correct",
       "options": [
-        "JK$$-$$1",
-        "eVK$$-$$1",
-        "erg K$$-$$1",
+        "JK$^{-1}$",
+        "eVK$^{-1}$",
+        "erg K$^{-1}$",
         "JK"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The SI unit of Boltzmann's constant is JK$$-$$1",
+      "explanation": "The SI unit of Boltzmann's constant is JK$^{-1}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -43797,13 +43797,13 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "For the complete combustion of ethanol, $${C_2}{H_5}OH(I) + 3{O_2}(g) \\to 2C{O_2}(g) + 3{H_2}O(I)$$, the amount of heat produced as measured in bomb calorimeter is 1364.47 kJ mol$$-$$1 at 25$$^\\circ$$C. Assuming ideality the enthalpy of combustion, $$\\Delta$$H$_{C}$, for the reaction will be (R = 8.314 JK$$-$$1 mol$$-$$1)",
+      "questionText": "For the complete combustion of ethanol, $${C_2}{H_5}OH(I) + 3{O_2}(g) \\to 2C{O_2}(g) + 3{H_2}O(I)$$, the amount of heat produced as measured in bomb calorimeter is 1364.47 kJ mol$^{-1}$ at 25$$^\\circ$$C. Assuming ideality the enthalpy of combustion, $$\\Delta$$H$_{C}$, for the reaction will be (R = 8.314 JK$^{-1}$ mol$^{-1}$)",
       "questionType": "single_correct",
       "options": [
-        "$$-$$ 1366.95 kJ mol$$-$$1",
-        "$$-$$1361.95 kJ mol$$-$$1",
-        "$$-$$ 1460.50 kJ mol$$-$$1",
-        "$$-$$ 1350.50 kJ mol$$-$$1"
+        "$$-$$ 1366.95 kJ mol$^{-1}$",
+        "$$-$$1361.95 kJ mol$^{-1}$",
+        "$$-$$ 1460.50 kJ mol$^{-1}$",
+        "$$-$$ 1350.50 kJ mol$^{-1}$"
       ],
       "correctOptionIndex": 0,
       "explanation": "$${C_2}{H_5}OH(I) + 3{O_2}(g) \\to 2C{O_2}(g) + 3{H_2}O(I)$$\n\n$$\\Delta U = - 1364.47$$ kJ/mol,\n\n$$ \\Rightarrow \\Delta {n_g} = - 1$$\n\nT = 25$$^\\circ$$C = 298 K\n\n$$\\therefore$$ $$\\Delta H = \\Delta U + \\Delta {n_g}RT$$\n\n$$\\Delta H = - 1364.47 + {{ - 1 \\times 8314 \\times 298} \\over {1000}}$$\n\n[Here, value of R in unit of J must be converted into kJ]\n\n$$ = - 1364.47 - 2.4776 = - 1366.95$$ kJ/mol",
@@ -45102,7 +45102,7 @@
         "$$\\left[ {\\matrix{\n {34} & 0 & 0 \\cr\n 0 & {34} & 0 \\cr\n 0 & 0 & {34} \\cr\n\n } } \\right]$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "A . adj A = | A | I\n\n| A | = xyz $$-$$ 8x $$-$$ 3(z $$-$$ 8) + 2(2 $$-$$ 2y)\n\n| A | = xyz $$-$$ (8x + 3z + 4y) + 28\n\n$$\\Rightarrow$$ 60 $$-$$ 20 + 28 = 68\n\n$$\\Rightarrow$$ (adj A)$$-$$1 always exists whenever (A)$$-$$1 exists.\n\n$$\\therefore$$ A . adj A = | A | I\n\n$$ = 68\\left[ {\\matrix{\n 1 & 0 & 0 \\cr\n 0 & 1 & 0 \\cr\n 0 & 0 & 1 \\cr\n\n } } \\right] = \\left[ {\\matrix{\n {68} & 0 & 0 \\cr\n 0 & {68} & 0 \\cr\n 0 & 0 & {68} \\cr\n\n } } \\right]$$",
+      "explanation": "A . adj A = | A | I\n\n| A | = xyz $$-$$ 8x $$-$$ 3(z $$-$$ 8) + 2(2 $$-$$ 2y)\n\n| A | = xyz $$-$$ (8x + 3z + 4y) + 28\n\n$$\\Rightarrow$$ 60 $$-$$ 20 + 28 = 68\n\n$$\\Rightarrow$$ (adj A)$^{-1}$ always exists whenever (A)$^{-1}$ exists.\n\n$$\\therefore$$ A . adj A = | A | I\n\n$$ = 68\\left[ {\\matrix{\n 1 & 0 & 0 \\cr\n 0 & 1 & 0 \\cr\n 0 & 0 & 1 \\cr\n\n } } \\right] = \\left[ {\\matrix{\n {68} & 0 & 0 \\cr\n 0 & {68} & 0 \\cr\n 0 & 0 & {68} \\cr\n\n } } \\right]$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45530,8 +45530,8 @@
       "options": [
         "$$\\pi$$ / 3",
         "$$\\pi$$ / 2",
-        "cos$$-$$1(1/3)",
-        "cos$$-$$1(1/$$\\sqrt3$$)"
+        "cos$^{-1}$(1/3)",
+        "cos$^{-1}$(1/$$\\sqrt3$$)"
       ],
       "correctOptionIndex": 2,
       "explanation": "Let each edge of cube be a, then coordinates of the vertices of cube are\n\nO(0, 0, 0), A(a, 0, 0), B(0, a, 0), C(0, 0, a), N(a, a, 0), P(a, a, a), L(0, a, a), M(a, 0, a)\n\n![fig](/question-assets/bitsat-pyq/img_da44e6262d10342956d358ce.png)\n\nDirection ratios of the diagonals OP, AL, BM and CN are (a, a, a), ($$-$$a, a, a), (a, $$-$$a, a) and (a, a, $$-$$a).\n\nLet $$\\theta$$ be the acute angle between diagonals OP and AL.\n\n$$\\therefore$$ $$\\cos \\theta = {{{a_1}{a_2} + {b_1}{b_2} + {c_1}{c_2}} \\over {\\sqrt {a_1^2 + b_1^2 + c_1^2} \\sqrt {a_2^2 + b_2^2 + c_2^2} }}$$\n\n$$ = {{a \\times ( - a) + a \\times a + a \\times a} \\over {\\sqrt {{a^2} + {a^2} + {a^2}} \\sqrt {{{( - a)}^2} + {a^2} + {a^2}} }}$$\n\n$$ = {{ - {a^2} + {a^2} + {a^2}} \\over {\\sqrt {3{a^2}} \\sqrt {3{a^2}} }} = {{{a^2}} \\over {a\\sqrt 3 \\times a\\sqrt 3 }}$$\n\n$$ \\Rightarrow \\cos \\theta = {1 \\over 3} \\Rightarrow \\theta = {\\cos ^{ - 1}}\\left( {{1 \\over 3}} \\right)$$",
@@ -45773,7 +45773,7 @@
       "options": [
         "E$^{2}$",
         "E$$^{{1 \\over 2}}$$",
-        "E$$-$$1",
+        "E$^{-1}$",
         "E$$^{ - {1 \\over 2}}$$"
       ],
       "correctOptionIndex": 3,
@@ -45795,16 +45795,16 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "The radius of a muonic hydrogen atom is 2.5 $$\\times$$ 10$$-$$13 m. The total atomic volume (in m$^{3}$) of a mole of such hydrogen atoms is (Take, $$\\pi$$ = 3.14)",
+      "questionText": "The radius of a muonic hydrogen atom is 2.5 $$\\times$$ 10$^{-13}$ m. The total atomic volume (in m$^{3}$) of a mole of such hydrogen atoms is (Take, $$\\pi$$ = 3.14)",
       "questionType": "single_correct",
       "options": [
-        "3.94 $$\\times$$ 10$$-$$14",
-        "3.09 $$\\times$$ 10$$-$$14",
-        "4 $$\\times$$ 10$$-$$14",
-        "3.9 $$\\times$$ 10$$-$$14"
+        "3.94 $$\\times$$ 10$^{-14}$",
+        "3.09 $$\\times$$ 10$^{-14}$",
+        "4 $$\\times$$ 10$^{-14}$",
+        "3.9 $$\\times$$ 10$^{-14}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, radius of hydrogen atom, r = 2.5 $$\\times$$ 10$$-$$13 m\n\nVolume of one atom, $$V = {4 \\over 3}\\pi {r^3}$$\n\nNumber of atoms in 1 mole = 6.023 $$\\times$$ 10$^{23}$\n\nVolume of 1 mole of H-atoms = $$N \\times {4 \\over 3}\\pi {r^3}$$\n\n$$ = 6.023 \\times {10^{23}} \\times {4 \\over 3} \\times 3.14 \\times {(2.5 \\times {10^{ - 13}})^3}$$\n\n$$ = 3.94 \\times {10^{ - 14}}$$ m$^{3}$",
+      "explanation": "Given, radius of hydrogen atom, r = 2.5 $$\\times$$ 10$^{-13}$ m\n\nVolume of one atom, $$V = {4 \\over 3}\\pi {r^3}$$\n\nNumber of atoms in 1 mole = 6.023 $$\\times$$ 10$^{23}$\n\nVolume of 1 mole of H-atoms = $$N \\times {4 \\over 3}\\pi {r^3}$$\n\n$$ = 6.023 \\times {10^{23}} \\times {4 \\over 3} \\times 3.14 \\times {(2.5 \\times {10^{ - 13}})^3}$$\n\n$$ = 3.94 \\times {10^{ - 14}}$$ m$^{3}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46011,7 +46011,7 @@
       "examType": "BITSAT",
       "year": 2021,
       "shiftOrSet": "BITSAT 2021",
-      "questionText": "Two coils A and B have a mutual inductance 0.001 H. The current changes in the first coil according to the equation $$i = {i_0}\\sin \\omega t$$, where i$_{0}$ = 10A and $$\\omega$$ = 10$$\\pi$$ rads$$-$$1. The maximum value of emf in the second coil is",
+      "questionText": "Two coils A and B have a mutual inductance 0.001 H. The current changes in the first coil according to the equation $$i = {i_0}\\sin \\omega t$$, where i$_{0}$ = 10A and $$\\omega$$ = 10$$\\pi$$ rads$^{-1}$. The maximum value of emf in the second coil is",
       "questionType": "single_correct",
       "options": [
         "0.01 $$\\pi$$ V",
@@ -46122,13 +46122,13 @@
       "questionText": "Two drops of equal radius (R) coalesce to form a bigger drop. What is the ratio of surface energy of bigger drop to smaller one?",
       "questionType": "single_correct",
       "options": [
-        "2$$-$$1/3 : 1",
+        "$2^{-1/3}$ : 1",
         "2$^{\\text{2/3}}$ : 1",
         "1 : 1",
         "2$^{\\text{1/2}}$ : 1"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Volume of bigger drop = Volume of two smaller drops\n\n$$ \\Rightarrow {4 \\over 3}\\pi R{'^3} = 2 \\times {4 \\over 3}\\pi {R^3}$$\n\nwhere, R' is the radius of bigger drop.\n\n$$ \\Rightarrow R{'^3} = 2{R^3}$$\n\n$$ \\Rightarrow R' = {2^{1/3}}\\,R$$\n\nInitial surface energy of two small drops, $${U_1} = 8\\pi {R^2}\\sigma $$ ..... (i)\n\nFinal surface energy of big drop, $${U_2} = 4\\pi R{'^2}\\sigma $$\n\n$$ = 4\\pi \\times {2^{2/3}}{R^2}\\sigma $$ ..... (ii)\n\nOn dividing Eq. (ii) by Eq. (i), we get\n\n$${{{U_2}} \\over {{U_1}}} = {{4\\pi \\times {2^{2/3}}\\,{R^2}\\sigma } \\over {8\\pi {R^2}\\sigma }} = {{{2^{2/3}}} \\over 2} = {{{2^{ - 1/3}}} \\over 1}$$\n\nRatio of surface energy of bigger drop to smaller one is 2$$-$$1/3 : 1.",
+      "explanation": "Volume of bigger drop = Volume of two smaller drops\n\n$$ \\Rightarrow {4 \\over 3}\\pi R{'^3} = 2 \\times {4 \\over 3}\\pi {R^3}$$\n\nwhere, R' is the radius of bigger drop.\n\n$$ \\Rightarrow R{'^3} = 2{R^3}$$\n\n$$ \\Rightarrow R' = {2^{1/3}}\\,R$$\n\nInitial surface energy of two small drops, $${U_1} = 8\\pi {R^2}\\sigma $$ ..... (i)\n\nFinal surface energy of big drop, $${U_2} = 4\\pi R{'^2}\\sigma $$\n\n$$ = 4\\pi \\times {2^{2/3}}{R^2}\\sigma $$ ..... (ii)\n\nOn dividing Eq. (ii) by Eq. (i), we get\n\n$${{{U_2}} \\over {{U_1}}} = {{4\\pi \\times {2^{2/3}}\\,{R^2}\\sigma } \\over {8\\pi {R^2}\\sigma }} = {{{2^{2/3}}} \\over 2} = {{{2^{ - 1/3}}} \\over 1}$$\n\nThe community key uses the total initial energy of both smaller drops, giving $2^{-1/3}:1$ (A). If “smaller one” means a single smaller drop, the ratio is instead $2^{2/3}:1$ (B). Both interpretations are accepted until the original question and key can be checked.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -46929,7 +46929,7 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "In which pair or pairs is the stronger bond found in the first species?\n\nI. O$$_2^{2 - }$$, O$_{2}$; II. N$_{2}$, N$$_2^{+ }$$; III. NO$^{+}$, NO$$-$$",
+      "questionText": "In which pair or pairs is the stronger bond found in the first species?\n\nI. O$$_2^{2 - }$$, O$_{2}$; II. N$_{2}$, N$$_2^{+ }$$; III. NO$^{+}$, NO$^{-}$",
       "questionType": "single_correct",
       "options": [
         "I only",
@@ -46983,16 +46983,16 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "What is [NH$$_{4}^+$$] in a solution that is 0.02 M NH$_{3}$ 0.01 M KOH ? [K$_{b}$(NH$_{3}$) = 1.8 $$\\times$$ 10$$-$$5]",
+      "questionText": "What is [NH$$_{4}^+$$] in a solution that is 0.02 M NH$_{3}$ 0.01 M KOH ? [K$_{b}$(NH$_{3}$) = 1.8 $$\\times$$ 10$^{-5}$]",
       "questionType": "single_correct",
       "options": [
-        "3.6 $$\\times$$ 10$$-$$5 M",
-        "1.8 $$\\times$$ 10$$-$$5 M",
-        "0.9 $$\\times$$ 10$$-$$5 M",
-        "7.2 $$\\times$$ 10$$-$$5 M"
+        "3.6 $$\\times$$ 10$^{-5}$ M",
+        "1.8 $$\\times$$ 10$^{-5}$ M",
+        "0.9 $$\\times$$ 10$^{-5}$ M",
+        "7.2 $$\\times$$ 10$^{-5}$ M"
       ],
       "correctOptionIndex": 0,
-      "explanation": "NH$_{4}$OH $$\\rightleftharpoons$$ NH$$_{4}^+$$ + OH$$-$$\n\nK$_{b}$ = $$\\frac{[NH_{4}^+][OH^-]}{[NH_4OH]}$$\n\n1.8 $$\\times$$ 10$$-$$5 = $$\\frac{[NH_{4}^+][0.01]}{[0.02]}$$\n\n$$\\therefore$$ [NH$$_{4}^+$$] = 3.6 $$\\times$$ 10$$-$$5 M",
+      "explanation": "NH$_{4}$OH $$\\rightleftharpoons$$ NH$$_{4}^+$$ + OH$^{-}$\n\nK$_{b}$ = $$\\frac{[NH_{4}^+][OH^-]}{[NH_4OH]}$$\n\n1.8 $$\\times$$ 10$^{-5}$ = $$\\frac{[NH_{4}^+][0.01]}{[0.02]}$$\n\n$$\\therefore$$ [NH$$_{4}^+$$] = 3.6 $$\\times$$ 10$^{-5}$ M",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47064,7 +47064,7 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "What is the hybridisation of [CrF$_{6}$]3$$-$$ ?",
+      "questionText": "What is the hybridisation of [CrF$_{6}$]$^{3-}$ ?",
       "questionType": "single_correct",
       "options": [
         "sp$^{3}$d",
@@ -47073,7 +47073,7 @@
         "d$^{2}$sp"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The electronic configuration of Cr is [Ar] 3d$^{5}$ 4s$^{1}$.\n\n![fig](/question-assets/bitsat-pyq/img_35816283b5006978cd800b19.png)\n\n[CrF$_{6}$]3$$-$$ has d$^{2}$sp$^{3}$-hybridisation and octahedral geometry.\n\n![fig](/question-assets/bitsat-pyq/img_0352bbd53d20ec4a54ca0ba3.png)",
+      "explanation": "The electronic configuration of Cr is [Ar] 3d$^{5}$ 4s$^{1}$.\n\n![fig](/question-assets/bitsat-pyq/img_35816283b5006978cd800b19.png)\n\n[CrF$_{6}$]$^{3-}$ has d$^{2}$sp$^{3}$-hybridisation and octahedral geometry.\n\n![fig](/question-assets/bitsat-pyq/img_0352bbd53d20ec4a54ca0ba3.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47118,16 +47118,16 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "Using the standard electrode potential, find out the pair between which redox reaction is not feasible.\n\nE$$^\\Theta $$ values Fe$^{3+}$ / Fe$^{2+}$ = + 0.77; I$_{2}$ / I$$-$$ = + 0.54 Cu$^{2+}$ / Cu = + 0.34; Ag$^{+}$ / Ag = 0.80 V",
+      "questionText": "Using the standard electrode potential, find out the pair between which redox reaction is not feasible.\n\nE$$^\\Theta $$ values Fe$^{3+}$ / Fe$^{2+}$ = + 0.77; I$_{2}$ / I$^{-}$ = + 0.54 Cu$^{2+}$ / Cu = + 0.34; Ag$^{+}$ / Ag = 0.80 V",
       "questionType": "single_correct",
       "options": [
-        "Fe$^{3+}$ and I$$-$$",
+        "Fe$^{3+}$ and I$^{-}$",
         "Ag$^{+}$ and Cu",
         "Fe$^{3+}$ and Cu",
         "Ag and Fe$^{3+}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "(a) 2Fe$^{3+}$ + 2e$$-$$ $$\\to$$ 2Fe$^{2+}$ ; E$$^\\circ$$ = 0.77 V\n\n2I$$-$$ $$\\to$$ I$_{2}$ + 2e$$-$$ ; E$$^\\circ$$ = $$-$$0.54 V (sign of E$$^\\circ$$ is reversed)\n\n2Fe$^{3+}$ + 2I$$-$$ $$\\to$$ 2Fe$^{2+}$ + I$_{2}$ ; E$$_{cell}^o$$ = + 0.23 V\n\nThis reaction is feasible, since E$$_{cell}^o$$ is positive.\n\n(b) Cu $$\\to$$ Cu$^{2+}$ + 2e$$-$$ ; E$$^\\circ$$ = $$-$$ 0.34 V (sign of E$$^\\circ$$ has been reversed)\n\n2Ag$^{+}$ + 2e$$-$$ $$\\to$$ 2Ag ; E$$^\\circ$$ = + 0.80 V\n\nCu + 2Ag$^{+}$ $$\\to$$ Cu$^{2+}$\n+ 2Ag ; E$$^\\circ$$ = + 0.46 V\n\nThis reaction is feasible, since E$$_{cell}^o$$ is positive.\n\n(c) 2Fe$^{3+}$ + 2e$$-$$ $$\\to$$ 2Fe$^{2+}$ ; E$$^\\circ$$ = + 0.77 V\n\nCu $$\\to$$ Cu$^{2+}$ + 2e$$-$$ ; E$$^\\circ$$ = $$-$$ 0.34 V (sign of E$$^\\circ$$ is reversed)\n\n2Fe$^{3+}$ + Cu $$\\to$$ 2Fe$^{2+}$ + Cu$^{2+}$ ; E$$^\\circ$$ = + 0.43 V\n\nThis reaction is feasible, since E$$_{cell}^o$$ is positive.\n\n(d) Ag $$\\to$$ Ag$^{+}$ + e$$-$$ ; E$$^\\circ$$ = $$-$$ 0.80 V (sign of E$$^\\circ$$ is reversed)\n\nFe$^{3+}$ + e$$-$$ $$\\to$$ Fe$^{2+}$ ; E$$^\\circ$$ = + 0.77 V\n\nAg + Fe$^{3+}$ $$\\to$$ Ag$^{+}$ + Fe$^{2+}$ ; E$$^\\circ$$ = $$-$$ 0.03 V\n\nThis reaction is not feasible, since E$$_{cell}^o$$ is negative.",
+      "explanation": "(a) 2Fe$^{3+}$ + 2e$^{-}$ $$\\to$$ 2Fe$^{2+}$ ; E$$^\\circ$$ = 0.77 V\n\n2I$^{-}$ $$\\to$$ I$_{2}$ + 2e$^{-}$ ; E$$^\\circ$$ = $$-$$0.54 V (sign of E$$^\\circ$$ is reversed)\n\n2Fe$^{3+}$ + 2I$^{-}$ $$\\to$$ 2Fe$^{2+}$ + I$_{2}$ ; E$$_{cell}^o$$ = + 0.23 V\n\nThis reaction is feasible, since E$$_{cell}^o$$ is positive.\n\n(b) Cu $$\\to$$ Cu$^{2+}$ + 2e$^{-}$ ; E$$^\\circ$$ = $$-$$ 0.34 V (sign of E$$^\\circ$$ has been reversed)\n\n2Ag$^{+}$ + 2e$^{-}$ $$\\to$$ 2Ag ; E$$^\\circ$$ = + 0.80 V\n\nCu + 2Ag$^{+}$ $$\\to$$ Cu$^{2+}$\n+ 2Ag ; E$$^\\circ$$ = + 0.46 V\n\nThis reaction is feasible, since E$$_{cell}^o$$ is positive.\n\n(c) 2Fe$^{3+}$ + 2e$^{-}$ $$\\to$$ 2Fe$^{2+}$ ; E$$^\\circ$$ = + 0.77 V\n\nCu $$\\to$$ Cu$^{2+}$ + 2e$^{-}$ ; E$$^\\circ$$ = $$-$$ 0.34 V (sign of E$$^\\circ$$ is reversed)\n\n2Fe$^{3+}$ + Cu $$\\to$$ 2Fe$^{2+}$ + Cu$^{2+}$ ; E$$^\\circ$$ = + 0.43 V\n\nThis reaction is feasible, since E$$_{cell}^o$$ is positive.\n\n(d) Ag $$\\to$$ Ag$^{+}$ + e$^{-}$ ; E$$^\\circ$$ = $$-$$ 0.80 V (sign of E$$^\\circ$$ is reversed)\n\nFe$^{3+}$ + e$^{-}$ $$\\to$$ Fe$^{2+}$ ; E$$^\\circ$$ = + 0.77 V\n\nAg + Fe$^{3+}$ $$\\to$$ Ag$^{+}$ + Fe$^{2+}$ ; E$$^\\circ$$ = $$-$$ 0.03 V\n\nThis reaction is not feasible, since E$$_{cell}^o$$ is negative.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47334,7 +47334,7 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "The number of 3C$$-$$2e$$-$$ bonds present in diborane is",
+      "questionText": "The number of 3C$$-$$2e$^{-}$ bonds present in diborane is",
       "questionType": "single_correct",
       "options": [
         "1",
@@ -47343,7 +47343,7 @@
         "4"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The structure of diborane is\n\n![fig](/question-assets/bitsat-pyq/img_51be4ace23f482c779e86293.png)\n\nIn this structure, there are two 3C$$-$$2e$$-$$ bonds. 3 atoms, B $$-$$ H $$-$$ B share two electrons and form an angular geometry, leading bent bond, also known as banana bond.",
+      "explanation": "The structure of diborane is\n\n![fig](/question-assets/bitsat-pyq/img_51be4ace23f482c779e86293.png)\n\nIn this structure, there are two 3C$$-$$2e$^{-}$ bonds. 3 atoms, B $$-$$ H $$-$$ B share two electrons and form an angular geometry, leading bent bond, also known as banana bond.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47424,7 +47424,7 @@
         "25%"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given,\n\nMass of an organic compound = 0.20 g\n\nMass of AgBr = 0.12 g\n\nMolecular mass of AgBr = 188 g mol$$-$$1\n\n188 g of AgBr contains 80 g of bromine\n\n$$\\therefore$$ 0.12 g of AgBr will contain = $$\\frac{80}{188}$$ $$\\times$$ 0.12 = 0.05 g of bromine\n\n$$\\therefore$$ Percentage of bromine = $$\\frac{0.05}{0.20}$$ $$\\times$$ 100 = 25%",
+      "explanation": "Given,\n\nMass of an organic compound = 0.20 g\n\nMass of AgBr = 0.12 g\n\nMolecular mass of AgBr = 188 g mol$^{-1}$\n\n188 g of AgBr contains 80 g of bromine\n\n$$\\therefore$$ 0.12 g of AgBr will contain = $$\\frac{80}{188}$$ $$\\times$$ 0.12 = 0.05 g of bromine\n\n$$\\therefore$$ Percentage of bromine = $$\\frac{0.05}{0.20}$$ $$\\times$$ 100 = 25%",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47478,7 +47478,7 @@
         "Li$_{2}$O$_{2}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Anti-fluorite structure refers to an anion array with tetrahedral cations and the compound having A$_{2}$B formula have anti-fluorite structure. So, Na$_{2}$O has an anti-fluorite structure in which Na$^{+}$ ions occupy all the tetrahedral voids and O2$$-$$ occupy half of the cubic holes.",
+      "explanation": "Anti-fluorite structure refers to an anion array with tetrahedral cations and the compound having A$_{2}$B formula have anti-fluorite structure. So, Na$_{2}$O has an anti-fluorite structure in which Na$^{+}$ ions occupy all the tetrahedral voids and O$^{2-}$ ions form the face-centred cubic lattice.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -47577,7 +47577,7 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "Standard entropy of X$_{2}$, Y$_{2}$ and XY$_{3}$ are 60, 40 and 50 JK$$-$$1mol$$-$$1, respectively. For the reaction, $$\\frac{1}{2}$$X$_{2}$ + $$\\frac{3}{2}$$Y$_{2}$ $$\\to$$ XY$_{3}$, $$\\Delta$$H = $$-$$30 kJ, to be at equilibrium, the temperature will be",
+      "questionText": "Standard entropy of X$_{2}$, Y$_{2}$ and XY$_{3}$ are 60, 40 and 50 JK$^{-1}$mol$^{-1}$, respectively. For the reaction, $$\\frac{1}{2}$$X$_{2}$ + $$\\frac{3}{2}$$Y$_{2}$ $$\\to$$ XY$_{3}$, $$\\Delta$$H = $$-$$30 kJ, to be at equilibrium, the temperature will be",
       "questionType": "single_correct",
       "options": [
         "1250 K",
@@ -49638,7 +49638,7 @@
         "9 $$\\Omega$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "When S$_{2}$ open.\n\nAssume resistance of XY = R.\n\nResistance of wire per unit length, x = $$\\frac{R}{L}$$ = R $$\\Omega$$ m$$-$$1\n\n$$\\because$$ I = E$_{0}$ / R\n\nNow, the potential drop across 50 cm length is 6 V, so\n\n$$\\frac{E_0}{R}$$ $$\\times$$ R $$\\times$$ $$\\frac{50}{100}=6$$\n\n$$\\Rightarrow$$ E$_{0}$ = 12 V\n\nWhen S$_{2}$ closed, potential drop across 0.416 cm length,\n\nV$_{1}$ = $$\\frac{E_0}{R}\\times$$ R $$\\times\\,0.416=12\\times0.416\\approx 5$$ V\n\nHence, E $$-$$ Ir = 5V\n\n$$\\Rightarrow$$ 6 $$-$$ Ir = 5\n\n$$\\because$$ I = $$\\frac{5}{10}$$\n\n$$\\therefore$$ 6 $$-$$ = $$\\frac{5}{10}$$r\n\n$$\\Rightarrow$$ r = 2$$\\Omega$$",
+      "explanation": "When S$_{2}$ open.\n\nAssume resistance of XY = R.\n\nResistance of wire per unit length, x = $$\\frac{R}{L}$$ = R $$\\Omega$$ m$^{-1}$\n\n$$\\because$$ I = E$_{0}$ / R\n\nNow, the potential drop across 50 cm length is 6 V, so\n\n$$\\frac{E_0}{R}$$ $$\\times$$ R $$\\times$$ $$\\frac{50}{100}=6$$\n\n$$\\Rightarrow$$ E$_{0}$ = 12 V\n\nWhen S$_{2}$ closed, potential drop across 0.416 cm length,\n\nV$_{1}$ = $$\\frac{E_0}{R}\\times$$ R $$\\times\\,0.416=12\\times0.416\\approx 5$$ V\n\nHence, E $$-$$ Ir = 5V\n\n$$\\Rightarrow$$ 6 $$-$$ Ir = 5\n\n$$\\because$$ I = $$\\frac{5}{10}$$\n\n$$\\therefore$$ 6 $$-$$ = $$\\frac{5}{10}$$r\n\n$$\\Rightarrow$$ r = 2$$\\Omega$$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49659,13 +49659,13 @@
       "questionText": "The stopping potential (V$_{0}$) versus frequency $$\\nu $$ of a graph for photoelectric effect in a metal. From the graph, the Plank's constant (h) is\n\n![fig](/question-assets/bitsat-pyq/img_4c8aba3d3c3ccb8691aace3d.png)",
       "questionType": "single_correct",
       "options": [
-        "6.60 $$\\times$$ 10$$-$$34 J-s",
-        "6.69 $$\\times$$ 10$$-$$34 J-s",
-        "6.62 $$\\times$$ 10$$-$$34 J-s",
-        "6.63 $$\\times$$ 10$$-$$34 J-s"
+        "6.60 $$\\times$$ 10$^{-34}$ J-s",
+        "6.69 $$\\times$$ 10$^{-34}$ J-s",
+        "6.62 $$\\times$$ 10$^{-34}$ J-s",
+        "6.63 $$\\times$$ 10$^{-34}$ J-s"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$e{V_0} = h(\\nu - {\\nu _0}) = h\\nu - h{\\nu _0}$$\n\n$${V_0} = \\left( {{h \\over e}} \\right)\\nu - \\left( {{h \\over e}} \\right){\\nu _0}$$ ..... (i)\n\nFrom Eq. (i), it follows that the slope of the graph is $${h \\over e}$$.\n\nTherefore,\n\nh = e $$\\times$$ slope = 1.6 $$\\times$$ 10$$-$$19 $$\\times$$ $${{16.5 - 0} \\over {(8 - 4) \\times {{10}^{15}}}}$$\n\n$$ = {{1.6 \\times {{10}^{ - 19}} \\times 16.5} \\over {4 \\times {{10}^{ - 5}}}} = 6.6 \\times {10^{ - 34}}$$ J-s.",
+      "explanation": "$$e{V_0} = h(\\nu - {\\nu _0}) = h\\nu - h{\\nu _0}$$\n\n$${V_0} = \\left( {{h \\over e}} \\right)\\nu - \\left( {{h \\over e}} \\right){\\nu _0}$$ ..... (i)\n\nFrom Eq. (i), it follows that the slope of the graph is $${h \\over e}$$.\n\nTherefore,\n\nh = e $$\\times$$ slope = 1.6 $$\\times$$ 10$^{-19}$ $$\\times$$ $${{16.5 - 0} \\over {(8 - 4) \\times {{10}^{15}}}}$$\n\n$$ = {{1.6 \\times {{10}^{ - 19}} \\times 16.5} \\over {4 \\times {{10}^{ - 5}}}} = 6.6 \\times {10^{ - 34}}$$ J-s.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -49713,10 +49713,10 @@
       "questionText": "An electromagnetic wave is propagating along X-axis. At x = 1 cm and t = 18s, its electric vector |E| = 8 V/m, then the magnitude of its magnetic vector is",
       "questionType": "single_correct",
       "options": [
-        "2.66 $$\\times$$ 10$$-$$8",
-        "3 $$\\times$$ 10$$-$$7",
-        "3.14 $$\\times$$ 10$$-$$8",
-        "3.16 $$\\times$$ 10$$-$$7"
+        "2.66 $$\\times$$ 10$^{-8}$",
+        "3 $$\\times$$ 10$^{-7}$",
+        "3.14 $$\\times$$ 10$^{-8}$",
+        "3.16 $$\\times$$ 10$^{-7}$"
       ],
       "correctOptionIndex": 0,
       "explanation": "As we know that, $${E \\over B} = c$$\n\nso, $$B = {E \\over c} = {8 \\over {3 \\times {{10}^8}}} = 2.66 \\times {10^{ - 8}}$$",
@@ -50037,13 +50037,13 @@
       "questionText": "A solid sphere of 80 kg and radius 15 m moving in a space becomes a circular disc of radius 20 m in 1 h. The rate of change of moment of Inertia in this process is .......",
       "questionType": "single_correct",
       "options": [
-        "$$\\frac{30}{9}$$ kg-m$^{2}$s$$-$$1",
-        "$$\\frac{25}{9}$$ kg-m$^{2}$s$$-$$1",
-        "$$\\frac{10}{9}$$ kg-m$^{2}$s$$-$$1",
-        "$$\\frac{22}{9}$$ kg-m$^{2}$s$$-$$1"
+        "$$\\frac{30}{9}$$ kg-m$^{2}$s$^{-1}$",
+        "$$\\frac{25}{9}$$ kg-m$^{2}$s$^{-1}$",
+        "$$\\frac{10}{9}$$ kg-m$^{2}$s$^{-1}$",
+        "$$\\frac{22}{9}$$ kg-m$^{2}$s$^{-1}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given, mass of solid sphere = 80 kg\n\nradius of solid sphere, R$_{s}$ = 15 m\n\nradius of circular disc, R$_{c}$ = 20 m\n\nand time = 1 hour = 60 minute = 60 $$\\times$$ 60 sec\n\n$$\\therefore$$ Moment of inertia of solid sphere, I$_{s}$ = $$\\frac{2}{5}$$ MR$^{2}$\n\n= $$\\frac{2}{5}$$ $$\\times$$ 80 $$\\times$$ (15)$^{2}$\n\n= 7200 kg-m$^{2}$\n\nSimilarly,\n\nmoment of inertia of the disc, I$_{c}$ = $$\\frac{1}{2}$$ MR$$_c^2$$\n\n= $$\\frac{1}{2}$$ $$\\times$$ 80 $$\\times$$ (20)$^{2}$\n\n= 16000 kg-m$^{2}$\n\nRate of change of moment of Inertia $$ = {{{I_c} - {I_s}} \\over t}$$\n\n$$ = {{16000 - 7200} \\over {60 \\times 60}}$$\n\n= $$\\frac{22}{9}$$ kg-m$^{2}$ s$$-$$1",
+      "explanation": "Given, mass of solid sphere = 80 kg\n\nradius of solid sphere, R$_{s}$ = 15 m\n\nradius of circular disc, R$_{c}$ = 20 m\n\nand time = 1 hour = 60 minute = 60 $$\\times$$ 60 sec\n\n$$\\therefore$$ Moment of inertia of solid sphere, I$_{s}$ = $$\\frac{2}{5}$$ MR$^{2}$\n\n= $$\\frac{2}{5}$$ $$\\times$$ 80 $$\\times$$ (15)$^{2}$\n\n= 7200 kg-m$^{2}$\n\nSimilarly,\n\nmoment of inertia of the disc, I$_{c}$ = $$\\frac{1}{2}$$ MR$$_c^2$$\n\n= $$\\frac{1}{2}$$ $$\\times$$ 80 $$\\times$$ (20)$^{2}$\n\n= 16000 kg-m$^{2}$\n\nRate of change of moment of Inertia $$ = {{{I_c} - {I_s}} \\over t}$$\n\n$$ = {{16000 - 7200} \\over {60 \\times 60}}$$\n\n= $$\\frac{22}{9}$$ kg-m$^{2}$ s$^{-1}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50223,7 +50223,7 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "A submarine A travelling at 17 m/s is being chased along the line of its velocity by another submarine B travelling at 34 m/s. B sends a sonar signal of 600 Hz to detect A and receives a reflected sound of frequency $$\\nu$$. The of $$\\nu$$ is\n\n[Speed of sound in water = 1500 ms$$-$$1]",
+      "questionText": "A submarine A travelling at 17 m/s is being chased along the line of its velocity by another submarine B travelling at 34 m/s. B sends a sonar signal of 600 Hz to detect A and receives a reflected sound of frequency $$\\nu$$. The of $$\\nu$$ is\n\n[Speed of sound in water = 1500 ms$^{-1}$]",
       "questionType": "single_correct",
       "options": [
         "613.7 Hz",
@@ -50232,7 +50232,7 @@
         "539 Hz"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, velocity of submarine A, v$_{A}$ = 17 m/s\n\nVelocity of submarine B, v$_{B}$ = 34 m/s\n\nSignal sent by submarine B is detected by submarine A can be shown as\n\n![fig](/question-assets/bitsat-pyq/img_e97cd68f977164da682f1af1.png)\n\nFrequency of signal, f$_{0}$ = 600 Hz\n\nSpeed of sound in water v$_{s}$ = 1500 ms$$-$$1\n\nFrequency received by submarine A is\n\n$${f_1} = \\left( {{{{v_s} - {v_A}} \\over {{v_s} - {v_B}}}} \\right){f_0} = \\left[ {{{1500 - 17} \\over {1500 - 34}}} \\right] \\times 600$$ Hz\n\n$${f_1} = {{1483} \\over {1466}} \\times 600$$ ..... (i)\n\nFrequency received by submarine B is\n\n$${f_2} = \\left( {{{{v_s} + {v_B}} \\over {{v_s} + {v_A}}}} \\right){f_1}$$\n\nSubstituting given values and f$_{1}$ value from Eq. (i), we get\n\n$${f_2} = \\left( {{{1500 + 34} \\over {1500 + 17}}} \\right) \\times \\left[ {{{1483} \\over {1466}} \\times 600} \\right]$$\n\n$${f_2} = 1.0112 \\times 1.0115 \\times 600$$\n\n$${f_2} = 613.7$$ Hz.",
+      "explanation": "Given, velocity of submarine A, v$_{A}$ = 17 m/s\n\nVelocity of submarine B, v$_{B}$ = 34 m/s\n\nSignal sent by submarine B is detected by submarine A can be shown as\n\n![fig](/question-assets/bitsat-pyq/img_e97cd68f977164da682f1af1.png)\n\nFrequency of signal, f$_{0}$ = 600 Hz\n\nSpeed of sound in water v$_{s}$ = 1500 ms$^{-1}$\n\nFrequency received by submarine A is\n\n$${f_1} = \\left( {{{{v_s} - {v_A}} \\over {{v_s} - {v_B}}}} \\right){f_0} = \\left[ {{{1500 - 17} \\over {1500 - 34}}} \\right] \\times 600$$ Hz\n\n$${f_1} = {{1483} \\over {1466}} \\times 600$$ ..... (i)\n\nFrequency received by submarine B is\n\n$${f_2} = \\left( {{{{v_s} + {v_B}} \\over {{v_s} + {v_A}}}} \\right){f_1}$$\n\nSubstituting given values and f$_{1}$ value from Eq. (i), we get\n\n$${f_2} = \\left( {{{1500 + 34} \\over {1500 + 17}}} \\right) \\times \\left[ {{{1483} \\over {1466}} \\times 600} \\right]$$\n\n$${f_2} = 1.0112 \\times 1.0115 \\times 600$$\n\n$${f_2} = 613.7$$ Hz.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -50304,7 +50304,7 @@
       "examType": "BITSAT",
       "year": 2022,
       "shiftOrSet": "BITSAT 2022",
-      "questionText": "A machine gun fires 300 bullets per min if the mass of each bullet is 10 g and the velocity of the bullets is 600 ms$$-$$1, the power (in kW) of the gun is",
+      "questionText": "A machine gun fires 300 bullets per min if the mass of each bullet is 10 g and the velocity of the bullets is 600 ms$^{-1}$, the power (in kW) of the gun is",
       "questionType": "single_correct",
       "options": [
         "43200",
@@ -59690,7 +59690,7 @@
         "$ \\frac{8}{3} m a^{2} $"
       ],
       "correctOptionIndex": 0,
-      "explanation": "To calculate the moment of inertia of a cube about one of its edges, we can use the theorem of perpendicular axes. Here's how it is derived:\n\nFirst, we consider the moment of inertia about the center of the cube. According to the theorem of perpendicular axes, the total moment of inertia $ I $ can be found by adding the contribution from each axis. For a cube, with side length $ a $ and mass $ m $, the moment of inertia about one of its center axes is:\n\n$ I_{\\text{center}} = \\frac{m a^{2}}{12} $\n\nSince the cube is symmetric, this value is the same for any of the three perpendicular axes intersecting at the center. The moment of inertia through the axis parallel to a face through the center can similarly be calculated.\n\nNow, when calculating the moment of inertia about an edge, we can add the parallel axis contribution:\n\n$ I = I_{\\text{center}} + m \\left(\\frac{a}{\\sqrt{2}}\\right)^{2} $\n\nThis accounts for the shift in the axis position. With simplification:\n\n$ \\begin{aligned} I & = \\left[\\frac{m a^{2}}{12} + \\frac{m a^{2}}{12}\\right] + \\frac{m a^{2}}{2} \\\\ & = \\frac{2}{12} m a^{2} + \\frac{m a^{2}}{2} \\\\ & = \\frac{m a^{2}}{6} + \\frac{m a^{2}}{2} \\\\ & = \\frac{2}{3} m a^{2} \\end{aligned} $\n\nThus, the moment of inertia of a cube of mass $ m $ and side $ a $ about one of its edges is $ \\frac{2}{3} m a^{2} $.",
+      "explanation": "For a uniform solid cube, the moment of inertia about an axis through its centre parallel to an edge is $I_{\\mathrm{center}}=\\frac{m}{12}(a^2+a^2)=\\frac{ma^2}{6}$. The parallel edge is a distance $d=\\sqrt{(a/2)^2+(a/2)^2}=a/\\sqrt{2}$ from that axis. By the parallel-axis theorem, $I_{\\mathrm{edge}}=I_{\\mathrm{center}}+md^2=\\frac{ma^2}{6}+\\frac{ma^2}{2}=\\frac{2ma^2}{3}$. The perpendicular-axis theorem for planar laminas is not applicable to a solid cube.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",

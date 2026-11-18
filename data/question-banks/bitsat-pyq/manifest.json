@@ -6,7 +6,7 @@
       "file": "bitsat-pyq.json",
       "title": "BITSAT PYQ 2009–2025 · 20 papers · 2495 questions",
       "exam": "BITSAT",
-      "description": "Complete BITSAT PYQ archive (2009–2025): 20 papers and 2495 questions (Physics, Chemistry, Mathematics, English Proficiency & Logical Reasoning), 100% paper-count verified.",
+      "description": "BITSAT community PYQs (2009–2025): 20 available collections and 2495 questions, including English Proficiency and Logical Reasoning. Coverage and answer keys have not been independently verified against official papers.",
       "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (BITSAT PYQs).",
       "questionCount": 2495,
       "supabaseOnly": true,

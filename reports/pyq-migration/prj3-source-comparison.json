@@ -1,0 +1,64 @@
+{
+  "scope": "Pinned community source, not official papers. Converted comparison uses the existing importer; it does not validate correctness or recover discarded markup or visually verify images.",
+  "banks": [
+    {
+      "bank": "kcet",
+      "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+      "bank_questions": 1614,
+      "matched_bank_questions": 1614,
+      "counts": {
+        "source_contains_parser_discarded_markup": 5,
+        "source_exact_duplicate_raw_option": 2,
+        "source_missing_or_multiple_keys": 6,
+        "source_rows": 1620
+      }
+    },
+    {
+      "bank": "ap-eapcet",
+      "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+      "bank_questions": 4148,
+      "matched_bank_questions": 4148,
+      "counts": {
+        "source_contains_parser_discarded_markup": 1,
+        "source_exact_duplicate_raw_option": 11,
+        "source_missing_or_multiple_keys": 12,
+        "source_rows": 4160
+      }
+    },
+    {
+      "bank": "tg-eapcet",
+      "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+      "bank_questions": 3787,
+      "matched_bank_questions": 3787,
+      "counts": {
+        "source_contains_parser_discarded_markup": 13,
+        "source_exact_duplicate_raw_option": 7,
+        "source_missing_or_multiple_keys": 37,
+        "source_rows": 3824
+      }
+    },
+    {
+      "bank": "comedk",
+      "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+      "bank_questions": 1979,
+      "matched_bank_questions": 1979,
+      "counts": {
+        "source_exact_duplicate_raw_option": 2,
+        "source_missing_or_multiple_keys": 1,
+        "source_rows": 1980
+      }
+    },
+    {
+      "bank": "viteee",
+      "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+      "bank_questions": 497,
+      "matched_bank_questions": 497,
+      "counts": {
+        "source_exact_duplicate_raw_option": 1,
+        "source_invalid_options": 2,
+        "source_missing_or_multiple_keys": 1,
+        "source_rows": 500
+      }
+    }
+  ]
+}

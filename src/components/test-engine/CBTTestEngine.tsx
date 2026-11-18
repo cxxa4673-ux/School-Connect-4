@@ -11,6 +11,7 @@ import confetti from 'canvas-confetti';
 import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide-react';
 import { RichText } from '../../utils/mathRenderer';
 import { embargoCountdown, embargoOpensAt, formatEmbargoTime, isTestEmbargoed } from '../../lib/testEmbargo';
+import { isOfficialBonus } from '../../lib/officialBonus';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
@@ -676,6 +677,25 @@ export const CBTTestEngine: React.FC = () => {
         subjectScores[q.subject] = { attempted: 0, correct: 0, score: 0, total: 0 };
       }
       subjectScores[q.subject]!.total += plus;
+
+      if (isOfficialBonus(q.id, q.questionType, q.correctOptionIndex)) {
+        const answered = responseIsAnswered(resp);
+        score += plus;
+        subjectScores[q.subject]!.score += plus;
+        if (resp) {
+          resp.bonus = true;
+          resp.awarded = plus;
+          resp.isCorrect = answered;
+        }
+        if (answered) {
+          subjectScores[q.subject]!.attempted += 1;
+          subjectScores[q.subject]!.correct += 1;
+          correct += 1;
+        } else {
+          unattempted += 1;
+        }
+        return;
+      }
 
       if (responseIsAnswered(resp)) {
         subjectScores[q.subject]!.attempted += 1;

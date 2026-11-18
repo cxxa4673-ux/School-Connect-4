@@ -33,7 +33,7 @@
  *     <table> → pipe-separated text rows, entities decoded.
  *   - type 'mcq'      → questionType 'single_correct' (A–D → 0–3)
  *   - type 'integer'  → questionType 'numerical' ("66.66TO66.67" → mid ± half-width,
- *                       "51OR103" → first value, alternatives noted in the explanation)
+ *                       "51OR103" → first value plus a discrete alternative in the shared scorer)
  *   - type 'mcqm' (multiple correct) and questions without an answer key are
  *     SKIPPED — the app only supports single-correct and numerical.
  *
@@ -269,7 +269,7 @@ function parseNumericalAnswer(raw) {
     return {
       answer: Number(alt[1]),
       tolerance: 0,
-      note: `Accepted answers: ${alt[1]} or ${alt[2]} (the checker uses ${alt[1]}).`,
+      note: `Source-listed accepted answers: ${alt[1]} or ${alt[2]}.`,
     };
   }
   return null;

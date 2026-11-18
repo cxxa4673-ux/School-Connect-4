@@ -158,11 +158,17 @@ export function multiCorrectMarks(
  */
 export function evaluateObjectiveAnswer(
   q: {
+    id?: string;
     questionType?: string;
     correctOptionIndex?: number | null;
     correctOptionIndices?: number[] | null;
+    /** Alternative single-choice keys supplied only after server-side lookup. */
+    singleChoiceAlternatives?: readonly number[] | null;
     numericalAnswer?: number | null;
     numericalTolerance?: number | null;
+    numericalAlternatives?: readonly number[] | null;
+    /** Additional independent inclusive ranges supplied by the server. */
+    numericalAlternativeRanges?: readonly (readonly [number, number])[] | null;
   },
   r:
     | {
@@ -185,10 +191,23 @@ export function evaluateObjectiveAnswer(
   if (q?.questionType === 'numerical') {
     const given = r?.numericalAnswer;
     if (typeof given !== 'number' || !Number.isFinite(given)) return { outcome: 'unattempted', awarded: 0 };
-    const target = Number(q.numericalAnswer);
+    const target = typeof q.numericalAnswer === 'number' ? q.numericalAnswer : NaN;
     const tolerance = Math.max(0, Number(q.numericalTolerance) || 0);
-    const ok = Number.isFinite(target) && Math.abs(given - target) <= tolerance;
-    return ok ? { outcome: 'correct', awarded: scheme.full } : { outcome: 'wrong', awarded: -negative };
+    const targets = [target, ...(q.numericalAlternatives || [])];
+    const ok = targets.some((value) => {
+      if (!Number.isFinite(value)) return false;
+      // Inclusive source ranges may land a few floating-point ulps outside the
+      // computed midpoint ± tolerance. Do not widen zero-tolerance answers.
+      const rounding = tolerance > 0
+        ? Number.EPSILON * 8 * Math.max(1, Math.abs(given), Math.abs(value))
+        : 0;
+      return Math.abs(given - value) <= tolerance + rounding;
+    });
+    const inAlternativeRange = (q.numericalAlternativeRanges || []).some(([min, max]) => {
+      if (!Number.isFinite(min) || !Number.isFinite(max) || min > max) return false;
+      return given >= min && given <= max;
+    });
+    return ok || inAlternativeRange ? { outcome: 'correct', awarded: scheme.full } : { outcome: 'wrong', awarded: -negative };
   }
   if (isMultiCorrectQuestion(q)) {
     return multiCorrectMarks(resolveSelectedIndices(r as QuestionResponse), resolveCorrectIndices(q as Question), scheme.full);
@@ -196,7 +215,8 @@ export function evaluateObjectiveAnswer(
   const selected = resolveSelectedIndices(r as QuestionResponse);
   if (!selected.length) return { outcome: 'unattempted', awarded: 0 };
   const key = resolveCorrectIndices(q as Question);
-  const ok = key.length === 1 && selected.length === 1 && selected[0] === key[0];
+  const accepted = q.singleChoiceAlternatives?.length ? normalizeIndices(q.singleChoiceAlternatives) : key;
+  const ok = key.length === 1 && selected.length === 1 && accepted.includes(selected[0]);
   return ok ? { outcome: 'correct', awarded: scheme.full } : { outcome: 'wrong', awarded: -negative };
 }
 

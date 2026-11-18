@@ -56,6 +56,11 @@ export type SubjectName =
    * alag nahi), isliye junior classes ka material isi subject par tag hota hai.
    */
   | 'Science'
+  /** Entrance papers may include language, reasoning and aptitude sections. */
+  | 'English'
+  | 'English Proficiency'
+  | 'Logical Reasoning'
+  | 'Aptitude'
   /** Demo showcase subject seeded by the PYQ chapter flow (pyqEnrich). */
   | 'Computer Science';
 
@@ -668,6 +673,8 @@ export interface QuestionResponse {
    * jsonb-only: no `test_attempts` column was added for it.
    */
   partial?: boolean;
+  /** Officially awarded to all, including unattempted responses. */
+  bonus?: boolean;
   awarded?: number;
 }
 

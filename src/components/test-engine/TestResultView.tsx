@@ -524,7 +524,7 @@ export const TestResultView: React.FC = () => {
             const correctNum = resp?.correctNumericalAnswer ?? q.numericalAnswer;
             const explanation = resp?.explanation ?? q.explanation;
             // Multi key: the post-submit array wins, then the local copy's.
-            const correctSet = normalizeIndices(resp?.correctOptionIndices).length
+            const correctSet = resp?.bonus ? [] : normalizeIndices(resp?.correctOptionIndices).length
               ? normalizeIndices(resp?.correctOptionIndices)
               : normalizeIndices(q.correctOptionIndices).length
                 ? normalizeIndices(q.correctOptionIndices)
@@ -557,7 +557,9 @@ export const TestResultView: React.FC = () => {
                   </div>
 
                   <div>
-                    {hasAnswered ? (
+                    {resp?.bonus ? (
+                      <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">Official bonus (+{formatMark(resp.awarded ?? 0)})</span>
+                    ) : hasAnswered ? (
                       isCorrect ? (
                         <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
                           <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resultMarksPerQuestion)})
@@ -597,7 +599,7 @@ export const TestResultView: React.FC = () => {
                     // key alone left the right option unmarked forever).
                     // Multi-correct compares against the whole key SET and the
                     // whole ticked set instead of a single index.
-                    const isRight = multi ? correctSet.includes(optIdx) : optIdx === correctIdx;
+                    const isRight = correctSet.includes(optIdx);
                     const isChosen = multi ? userSet.includes(optIdx) : optIdx === userChoice;
                     const wrongTick = multi && isChosen && !isRight;
 
@@ -638,12 +640,12 @@ export const TestResultView: React.FC = () => {
                       const pct = Math.round((c / totalChoices) * 100);
                       return (
                         <div key={i} className="flex items-center gap-2 text-xs">
-                          <span className={`w-4 font-mono font-bold ${i === correctIdx ? 'text-emerald-400' : 'text-slate-500'}`}>
+                          <span className={`w-4 font-mono font-bold ${correctSet.includes(i) ? 'text-emerald-400' : 'text-slate-500'}`}>
                             {String.fromCharCode(65 + i)}
                           </span>
                           <div className="flex-1 h-2 rounded-full bg-slate-800 overflow-hidden">
                             <div
-                              className={`h-full rounded-full ${i === correctIdx ? 'bg-emerald-500/70' : 'bg-slate-600'}`}
+                              className={`h-full rounded-full ${correctSet.includes(i) ? 'bg-emerald-500/70' : 'bg-slate-600'}`}
                               style={{ width: `${Math.max(2, pct)}%` }}
                             />
                           </div>
@@ -780,7 +782,7 @@ export const TestResultView: React.FC = () => {
                       questionText={q.questionText}
                       explanation={explanation}
                       finalAnswer={
-                        isNumerical
+                        resp?.bonus ? 'Official bonus — marks to all' : isNumerical
                           ? correctNum !== undefined
                             ? String(correctNum)
                             : undefined

@@ -64280,7 +64280,7 @@
       "year": 2022,
       "shiftOrSet": "JEE Main 2022 (Online) 27th June Evening Shift",
       "questionText": "For the reaction taking place in the cell :\n\nPt (s)| H$_{2}$ (g)|H$^{+}$(aq) || Ag$^{+}$(aq) |Ag (s)\n\nE$$_{cell}^o$$ = + 0.5332 V.\n\nThe value of $$\\Delta$$$_{f}$G$$^\\circ$$ is ______________ kJ mol$$-$$1. (in nearest integer)",
-      "explanation": "Accepted answers: 51 or 103 (the checker uses 51).\n\n![fig](https://app-content.cdn.examgoal.net/image/1l5dvv3ok/75b2d399-fc6d-47d7-872b-8dbd35bc2f5c/7f39f240-ff85-11ec-8a90-6db465c3d8db/file-1l5dvv3ol.png)\n\n# At anode, oxidation occur\n\nH$_{2}$ $$\\to$$ 2H$^{+}$ + 2e$$-$$ ....... (1)\n\n# At cathode, reduction occur\n\n2Ag$^{+}$ + 2e$$-$$ $$\\to$$ 2Ag ...... (2)\n\nAdding equation (1) and (2), we get n = 2, where n = cancelled out electron\n\nNow,\n\n$$\\Delta G^\\circ = - nF\\,E_{cell}^o$$\n\n$$ = - 2 \\times 96500 \\times 0.5332$$\n\n$$ = - 102907.6$$\n\n$$ = - 102.9$$ kJ/mol\n\n$$ = - 103$$ kJ/mol",
+      "explanation": "Source-listed accepted answers: 51 or 103.\n\n![fig](https://app-content.cdn.examgoal.net/image/1l5dvv3ok/75b2d399-fc6d-47d7-872b-8dbd35bc2f5c/7f39f240-ff85-11ec-8a90-6db465c3d8db/file-1l5dvv3ol.png)\n\n# At anode, oxidation occur\n\nH$_{2}$ $$\\to$$ 2H$^{+}$ + 2e$$-$$ ....... (1)\n\n# At cathode, reduction occur\n\n2Ag$^{+}$ + 2e$$-$$ $$\\to$$ 2Ag ...... (2)\n\nAdding equation (1) and (2), we get n = 2, where n = cancelled out electron\n\nNow,\n\n$$\\Delta G^\\circ = - nF\\,E_{cell}^o$$\n\n$$ = - 2 \\times 96500 \\times 0.5332$$\n\n$$ = - 102907.6$$\n\n$$ = - 102.9$$ kJ/mol\n\n$$ = - 103$$ kJ/mol",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -79723,7 +79723,7 @@
       "year": 2025,
       "shiftOrSet": "JEE Main 2025 (Online) 22nd January Evening Shift",
       "questionText": "The compound with molecular formula $\\mathrm{C}_6 \\mathrm{H}_6$, which gives only one monobromo derivative and takes up four moles of hydrogen per mole for complete hydrogenation has _________ $\\pi$ electrons.",
-      "explanation": "Accepted answers: 8 or 6 (the checker uses 8).\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7d202ub/c9ac584b-bc17-44af-8d64-b83770d19c68/f0259b30-ef60-11ef-abda-23e56f786197/file-jaoe38c1m7d202uc.png)",
+      "explanation": "Source-listed accepted answers: 8 or 6.\n\n![fig](https://app-content.cdn.examgoal.net/image/jaoe38c1m7d202ub/c9ac584b-bc17-44af-8d64-b83770d19c68/f0259b30-ef60-11ef-abda-23e56f786197/file-jaoe38c1m7d202uc.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",

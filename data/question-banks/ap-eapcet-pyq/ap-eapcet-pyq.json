@@ -36646,7 +36646,7 @@
         "Neither one-one nor onto."
       ],
       "correctOptionIndex": 2,
-      "explanation": "$f(x)=x^3-x$ is not one-one function as $f(A)=f(0)=f(-1)=0$ $f(x)=x^3-x$ is a polynomial function and every polynomial fanction is continnous and differentiable in its domala. \n\nIf $x \\rightarrow \\infty$, then $f(x) \\rightarrow \\infty$ \n\n$[\\because f(x)$ is a cubic function] \n\nIf $x \\rightarrow-\\infty$, then $f(x) \\rightarrow-\\infty$ \n\nSo, $\\rightarrow \\infty\n$f(x) \\in R$ and $x \\in R$ \n\n$\\therefore f(x)$ is onto function.",
+      "explanation": "$f(x)=x^3-x$ is not one-one function as $f(A)=f(0)=f(-1)=0$ $f(x)=x^3-x$ is a polynomial function and every polynomial fanction is continnous and differentiable in its domala. \n\nIf $x \\rightarrow \\infty$, then $f(x) \\rightarrow \\infty$ \n\n$[\\because f(x)$ is a cubic function] \n\nIf $x \\rightarrow-\\infty$, then $f(x) \\rightarrow-\\infty$ \n\nSo, $\\rightarrow \\infty<f(x)<\\infty$ \n\n$f(x) \\in R$ and $x \\in R$ \n\n$\\therefore f(x)$ is onto function.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -37781,7 +37781,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 18Th May Morning Shift",
-      "questionText": "$1+\\sin x+\\sin ^2 x+\\sin ^3 x+\\ldots \\ldots+\\infty=4+2 \\sqrt{3}$ and $0",
+      "questionText": "$1+\\sin x+\\sin ^2 x+\\sin ^3 x+\\ldots \\ldots+\\infty=4+2 \\sqrt{3}$ and $0<x<\\pi, x \\neq \\frac{\\pi}{2}$, then $x=$",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\pi}{6}$",
@@ -41040,7 +41040,7 @@
         "$f(x)$ is not differentiable at three values of $x$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The graph of $f(x)=\\min \\left\\{x, x^2\\right\\}$ is shown alongside.\n\n![fig](/question-assets/ap-eapcet-pyq/img_3a72dd2812b284888207c705.png)\n\nFrom the diagram, it is clear that $f(x)$ is continuous everywhere but $f(x)$ is not differentiable but $x=0$ and $x=1$.\n\n$$ f(x)= \\begin{cases}x, & \\text { if } x<0 \\\\ x^2, & \\text { if } 01\\end{cases} $$\n\nFor $x>1, f^{\\prime}(x)=1$",
+      "explanation": "The graph of $f(x)=\\min \\left\\{x, x^2\\right\\}$ is shown alongside.\n\n![fig](/question-assets/ap-eapcet-pyq/img_3a72dd2812b284888207c705.png)\n\nFrom the diagram, it is clear that $f(x)$ is continuous everywhere but $f(x)$ is not differentiable but $x=0$ and $x=1$.\n\n$$ f(x)= \\begin{cases}x, & \\text { if } x<0 \\\\ x^2, & \\text { if } 0<x<1 \\\\=\"\" x,=\"\" &=\"\" \\text=\"\" {=\"\" if=\"\" }=\"\" x=\"\">1\\end{cases} $$\n\nFor $x>1, f^{\\prime}(x)=1$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45789,7 +45789,7 @@
       "examType": "AP EAPCET",
       "year": 2024,
       "shiftOrSet": "Ap Eapcet 2024 20Th May Evening Shift",
-      "questionText": "Let $[r]$ denote the largest integer not exceeditio $r$ and the roots of the equation $3 x^2+6 x+5+\\alpha\\left(x^2+2 x+2\\right)=0$ are complex number when ever $\\alpha>L$ and $\\alpha",
+      "questionText": "Let $[r]$ denote the largest integer not exceeditio $r$ and the roots of the equation $3 x^2+6 x+5+\\alpha\\left(x^2+2 x+2\\right)=0$ are complex number when ever $\\alpha>L$ and $\\alpha<M$. If $(L-M)$ is minimum, then greatest value of $[r]$ such that $L y^2+M y+r<0$ for all $y \\in R$",
       "questionType": "single_correct",
       "options": [
         "$L$",
@@ -54040,7 +54040,7 @@
         "28"
       ],
       "correctOptionIndex": 1,
-      "explanation": "We have, two larger side of a triangle are 8 and 7 and smaller side is a and angles are in AP\n\nAccording to the given condition.\n\n$$ \\begin{aligned} \\Rightarrow & & a+a-d+a+d & =180^{\\circ} \\\\ \\Rightarrow & & a & =60^{\\circ} \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_6d18da4031374af74e0adbde.png)\n\n$$ \\begin{aligned} & \\text { Then, } \\quad \\cos 60^{\\circ}=\\frac{a^2+b^2-c^2}{2 a c} \\\\ & \\Rightarrow \\quad \\frac{1}{2}=\\frac{a^2+64-49}{2 \\times a \\times 8} \\\\ & \\Rightarrow a^2-8 a+15=0 \\end{aligned} $$\n\nOn solving, we get\n\n$$ \\begin{aligned} & \\Rightarrow \\quad a=\\frac{8 \\pm \\sqrt{64-60}}{2}=\\frac{8 \\pm 2}{2} \\\\ & \\Rightarrow \\quad a_1=3 a_2=5 \\end{aligned} $$\n\nHence, the value satisfy the condition $a_1\n\nThen, $2 a_1+3 a_2=2 \\times 3+3 \\times 5$\n\n$$ \\Rightarrow \\quad 2 a_1+3 a_2=21 $$",
+      "explanation": "We have, two larger side of a triangle are 8 and 7 and smaller side is a and angles are in AP\n\nAccording to the given condition.\n\n$$ \\begin{aligned} \\Rightarrow & & a+a-d+a+d & =180^{\\circ} \\\\ \\Rightarrow & & a & =60^{\\circ} \\end{aligned} $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_6d18da4031374af74e0adbde.png)\n\n$$ \\begin{aligned} & \\text { Then, } \\quad \\cos 60^{\\circ}=\\frac{a^2+b^2-c^2}{2 a c} \\\\ & \\Rightarrow \\quad \\frac{1}{2}=\\frac{a^2+64-49}{2 \\times a \\times 8} \\\\ & \\Rightarrow a^2-8 a+15=0 \\end{aligned} $$\n\nOn solving, we get\n\n$$ \\begin{aligned} & \\Rightarrow \\quad a=\\frac{8 \\pm \\sqrt{64-60}}{2}=\\frac{8 \\pm 2}{2} \\\\ & \\Rightarrow \\quad a_1=3 a_2=5 \\end{aligned} $$\n\nThe two possible values are $a_1=3$ and $a_2=5$, satisfying $a_1<a_2$.\n\nThen, $2 a_1+3 a_2=2 \\times 3+3 \\times 5$\n\n$$ \\Rightarrow \\quad 2 a_1+3 a_2=21 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -61626,10 +61626,10 @@
       "questionText": "If the equation $\\frac{x^2}{7-k}+\\frac{y^2}{5-k}=1$ represents a hyperbola, then",
       "questionType": "single_correct",
       "options": [
-        "$5",
+        "$5<k<7$",
         "$k<5$ or $k>7$",
         "$k<5$",
-        "$k \\neq 5, \\quad k \\neq 7, \\quad-\\infty"
+        "$k \\neq 5, \\quad k \\neq 7, \\quad-\\infty<k<\\infty$"
       ],
       "correctOptionIndex": 0,
       "explanation": "Given, equation $\\frac{x^2}{7-k}+\\frac{y^2}{5-k}=1$ represent at hyperbola.\n\nWe know that equation of hyperbola,\n\n$$ \\begin{array}{ll}  & \\frac{x^2}{a}-\\frac{y^2}{b}=1 \\\\ \\therefore & a^2 > 0 \\text { and } b^2 > 0 \\\\ \\Rightarrow & 7-k > 0 \\text { and } k-5 > 0 \\\\ \\Rightarrow & k < 7 \\text { and } k > 5 \\\\ \\Rightarrow & 5 < k < 7 \\end{array} $$",
@@ -64388,7 +64388,7 @@
         "$\\mathrm{Mg}^2\\left|\\mathrm{Mg}^{2+}(0.01 \\mathrm{M}) \\| 2 \\mathrm{Cl}^{-}(0.01 \\mathrm{M})\\right| \\mathrm{Cl}_2(1 \\mathrm{~atm}), \\mathrm{Pt}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$ \\text { The cell reaction is, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_bc26f3875d255e254684a475.png)\n\n$$ \\begin{aligned} & \\therefore \\quad Q=\\frac{\\left[\\mathrm{Mg}^{2+}\\right]\\left[\\mathrm{Cl}^{-}\\right]^2}{\\mathrm{p}_{\\mathrm{Cl}_2}} \\\\ & \\text { and } E_{\\text {cell }}=E^{\\circ}-\\frac{0.0591}{2} \\log Q \\\\ & \\text { So, } E_{\\text {cell }} \\propto \\frac{1}{Q} \\end{aligned} $$\n\n(a) $Q=\\frac{1 \\times 1^2}{1}=1$;\n\n(b) $Q=\\frac{0.01 \\times 1^2}{1}=10^{-2}$\n\n(c) $Q=\\frac{1 \\times(0.01)^2}{1}=10^{-4}$;\n\n(d) $Q=\\frac{0.01 \\times(0.01)^2}{1}=10^{-6}$\n\n$\\Rightarrow$ The order of the values of\n\n$$ Q: d\n\n$\\Rightarrow$ The order of emf of galvanic cells:\n\n$$ d>c>b>a $$\n\nThe emf is maximum in\n\n$$ \\begin{aligned} & \\mathrm{Mg}\\left|\\mathrm{Mg}^{2+}(0.01 \\mathrm{M}) \\| 2 \\mathrm{Cl}^{-}(0.01 \\mathrm{M})\\right| \\\\ & \\mathrm{Cl}_2(1 \\mathrm{~atm}) \\mid \\mathrm{Pt} \\end{aligned} $$",
+      "explanation": "$$ \\text { The cell reaction is, } $$\n\n![fig](/question-assets/ap-eapcet-pyq/img_bc26f3875d255e254684a475.png)\n\n$$ \\begin{aligned} & \\therefore \\quad Q=\\frac{\\left[\\mathrm{Mg}^{2+}\\right]\\left[\\mathrm{Cl}^{-}\\right]^2}{\\mathrm{p}_{\\mathrm{Cl}_2}} \\\\ & \\text { and } E_{\\text {cell }}=E^{\\circ}-\\frac{0.0591}{2} \\log Q \\\\ & \\text { So, } E_{\\text {cell }} \\propto \\frac{1}{Q} \\end{aligned} $$\n\n(a) $Q=\\frac{1 \\times 1^2}{1}=1$;\n\n(b) $Q=\\frac{0.01 \\times 1^2}{1}=10^{-2}$\n\n(c) $Q=\\frac{1 \\times(0.01)^2}{1}=10^{-4}$;\n\n(d) $Q=\\frac{0.01 \\times(0.01)^2}{1}=10^{-6}$\n\n$\\Rightarrow$ The order of the values of\n\n$$ Q: d<c<b<a $$<=\"\" p=\"\">\n\n$\\Rightarrow$ The order of emf of galvanic cells:\n\n$$ d>c>b>a $$\n\nThe emf is maximum in\n\n$$ \\begin{aligned} & \\mathrm{Mg}\\left|\\mathrm{Mg}^{2+}(0.01 \\mathrm{M}) \\| 2 \\mathrm{Cl}^{-}(0.01 \\mathrm{M})\\right| \\\\ & \\mathrm{Cl}_2(1 \\mathrm{~atm}) \\mid \\mathrm{Pt} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -69952,7 +69952,7 @@
         "$x \\sqrt{1-x^2}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We have, $0\n\n$$ \\begin{aligned} \\alpha & =\\sin ^{-1} x+\\cos ^{-1}\\left(\\frac{x}{2}+\\frac{\\sqrt{3-3 x^2}}{2}\\right) \\\\ & =\\sin ^{-1} x+\\cos ^{-1}\\left(\\frac{x}{2}+\\frac{\\sqrt{3}}{2} \\sqrt{1-x^2}\\right) \\end{aligned} $$\n\nLet $x=\\sin \\theta$\n\n$$ \\begin{aligned} \\alpha & =\\sin ^{-1}(\\sin \\theta)+\\cos ^{-1} \\\\ & =\\theta+\\cos ^{-1}\\left(\\cos \\left(\\frac{\\pi}{6}-\\theta\\right)\\right) \\\\ & =\\theta+\\frac{\\pi}{6}-\\theta=\\frac{\\pi}{6} \\\\ \\tan \\alpha & +\\cot \\alpha \\Rightarrow \\tan \\frac{\\pi}{6}+\\cot \\frac{\\pi}{6} \\\\ & =\\frac{1}{\\sqrt{3}}+\\sqrt{3}=\\frac{4}{\\sqrt{3}} \\end{aligned} $$",
+      "explanation": "We have, $0<x<\\frac{1}{2}$ and\n\n$$ \\begin{aligned} \\alpha & =\\sin ^{-1} x+\\cos ^{-1}\\left(\\frac{x}{2}+\\frac{\\sqrt{3-3 x^2}}{2}\\right) \\\\ & =\\sin ^{-1} x+\\cos ^{-1}\\left(\\frac{x}{2}+\\frac{\\sqrt{3}}{2} \\sqrt{1-x^2}\\right) \\end{aligned} $$\n\nLet $x=\\sin \\theta$\n\n$$ \\begin{aligned} \\alpha & =\\sin ^{-1}(\\sin \\theta)+\\cos ^{-1} \\\\ & =\\theta+\\cos ^{-1}\\left(\\cos \\left(\\frac{\\pi}{6}-\\theta\\right)\\right) \\\\ & =\\theta+\\frac{\\pi}{6}-\\theta=\\frac{\\pi}{6} \\\\ \\tan \\alpha & +\\cot \\alpha \\Rightarrow \\tan \\frac{\\pi}{6}+\\cot \\frac{\\pi}{6} \\\\ & =\\frac{1}{\\sqrt{3}}+\\sqrt{3}=\\frac{4}{\\sqrt{3}} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -80005,7 +80005,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Evening Shift",
-      "questionText": "A balloon with mass ' $m$ ' is descending vertically with an acceleration ' $a$ ' (where $a",
+      "questionText": "A balloon with mass ' $m$ ' is descending vertically with an acceleration ' $a$ ' (where $a<g$ ). The mass to be removed from the balloon, so that it starts moving vertically up with an acceleration ' $a$ ' is",
       "questionType": "single_correct",
       "options": [
         "$\\frac{m a}{g+a}$",
@@ -86687,7 +86687,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 22Nd May Morning Shift",
-      "questionText": "If the function $f(x)=\\left\\{\\begin{array}{l}1+\\cos x, x \\leq 0 \\\\ a-x, 02\\end{array}\\right.$ everywhere, then $a^2+b^2=$",
+      "questionText": "If the function $f(x)=\\left\\{\\begin{array}{l}1+\\cos x, x \\leq 0 \\\\ a-x, 0<x \\leq 2 \\text { is continuous } \\\\ x^2-b^2, x>2\\end{array}\\right.$ everywhere, then $a^2+b^2=$",
       "questionType": "single_correct",
       "options": [
         "4",
@@ -91350,7 +91350,7 @@
         "$\\left[a^2-m^2, a^2\\right)$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$\\because x^2+2 a x+b=0$\n\n$$ \\begin{aligned} \\Rightarrow \\quad x & =\\frac{-2 a \\pm \\sqrt{(2 a)^2-4 b}}{2} \\\\ & =-a \\pm \\sqrt{a^2-b} \\end{aligned} $$\n\nlet,\n\n$$ \\begin{aligned} & \\alpha=-a+\\sqrt{a^2-b} \\\\ & \\beta=-a-\\sqrt{a^2-b} \\end{aligned} $$\n\nso, $|\\alpha-\\beta|=2 \\sqrt{a^2-b}$\n\ngiven that $2 \\sqrt{a^2-b} \\leq 2 m$\n\n$$ \\begin{array}{ll} \\Rightarrow & a^2-b \\leq m^2 \\\\ \\Rightarrow & b \\geq a^2-m^2 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\nAlso, for real and distinct roots\n\n$$ \\begin{array}{cc}  & D=4 a^2-4 b > 0 \\\\ \\Rightarrow & b < a^2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) \\end{array} $$\n\nHence, $a^2-m^2 \\leq b\n\n$$ \\Rightarrow \\quad b \\in\\left[a^2-m^2, a^2\\right) $$",
+      "explanation": "$\\because x^2+2 a x+b=0$\n\n$$ \\begin{aligned} \\Rightarrow \\quad x & =\\frac{-2 a \\pm \\sqrt{(2 a)^2-4 b}}{2} \\\\ & =-a \\pm \\sqrt{a^2-b} \\end{aligned} $$\n\nlet,\n\n$$ \\begin{aligned} & \\alpha=-a+\\sqrt{a^2-b} \\\\ & \\beta=-a-\\sqrt{a^2-b} \\end{aligned} $$\n\nso, $|\\alpha-\\beta|=2 \\sqrt{a^2-b}$\n\ngiven that $2 \\sqrt{a^2-b} \\leq 2 m$\n\n$$ \\begin{array}{ll} \\Rightarrow & a^2-b \\leq m^2 \\\\ \\Rightarrow & b \\geq a^2-m^2 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)\\end{array} $$\n\nAlso, for real and distinct roots\n\n$$ \\begin{array}{cc}  & D=4 a^2-4 b > 0 \\\\ \\Rightarrow & b < a^2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii) \\end{array} $$\n\nHence, $a^2-m^2 \\leq b<a^2$\n\n$$ \\Rightarrow \\quad b \\in\\left[a^2-m^2, a^2\\right) $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -93967,7 +93967,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 23Rd May Morning Shift",
-      "questionText": "Let $P(x)=x^4+a x^3+b x^2+c x+d$ be such that $x=0$ is the only real root of $P^1(x)=0$. If $P(-1)",
+      "questionText": "Let $P(x)=x^4+a x^3+b x^2+c x+d$ be such that $x=0$ is the only real root of $P^1(x)=0$. If $P(-1)<P(1)$, then in the interval $[-1,1]$",
       "questionType": "single_correct",
       "options": [
         "$P(-1)$ is not minimum of $P(x)$, but $P(1)$ is the maximum of $P(x)$",
@@ -93976,7 +93976,7 @@
         "$P(-1)$ is the minimum and $P(1)$ is the maximum of $P(x)$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\n$$ \\begin{aligned} P(x) & =x^4+a x^3+b x^2+c x+d \\\\ \\Rightarrow \\quad P^{\\prime}(x) & =4 x^3+3 a x^2+2 b x+c \\end{aligned} $$\n\n$\\because x=0$ is the only real root of $P^{\\prime}(x)$ means the cubic equation.\n\n$$ 4 x^3+3 a x^2+2 b x+c=0 $$\n\n$\\therefore x=0$ must be a triple root, i.e. all other roots are complex or multiplicity is 3 .\n\nHence, $P^{\\prime}(x)=4 x^3$ i.e. $3 a=0 \\Rightarrow a=0$, $2 b=0 \\Rightarrow b=0$ and $c=0$\n\nSo, $P(x)=x^4+d$\n\nNow, $P(-1)=(-1)^4+d=1+d$\n\n$$ P(\\mathrm{l})=(\\mathrm{l})^4+d=1+d $$\n\nThus, $P(-1)=P(1)$ which contradicting the given condition $P(-1)\n\nSo, our assumption that 0 is a triple root must be false.\n\nSo, $P^{\\prime}(x)=0$ has exactly one real root and two complex conjugate roots.\n\nIt means the sign of $P^{\\prime}(x)=0$ does not change around $x=0$ (because there is only one real root)\n\nHence, $P^{\\prime}(x)<0$ on $(-1,0)$ and $P^{\\prime}(x)>0$ on $(0,1)$\n\ni.e. on the interval $[-1,1]$, the function has a minimum at $x 0$.\n\nand is strictly decreasing from $(-1)$ to 0 and then strictly increasing from 0 to 1 .\n\nSo, option (a) will be true.",
+      "explanation": "Given,\n\n$$ \\begin{aligned} P(x) & =x^4+a x^3+b x^2+c x+d \\\\ \\Rightarrow \\quad P^{\\prime}(x) & =4 x^3+3 a x^2+2 b x+c \\end{aligned} $$\n\n$\\because x=0$ is the only real root of $P^{\\prime}(x)$ means the cubic equation.\n\n$$ 4 x^3+3 a x^2+2 b x+c=0 $$\n\n$\\therefore x=0$ must be a triple root, i.e. all other roots are complex or multiplicity is 3 .\n\nHence, $P^{\\prime}(x)=4 x^3$ i.e. $3 a=0 \\Rightarrow a=0$, $2 b=0 \\Rightarrow b=0$ and $c=0$\n\nSo, $P(x)=x^4+d$\n\nNow, $P(-1)=(-1)^4+d=1+d$\n\n$$ P(\\mathrm{l})=(\\mathrm{l})^4+d=1+d $$\n\nThus, $P(-1)=P(1)$ which contradicting the given condition $P(-1)<P(1)$.\n\nSo, our assumption that 0 is a triple root must be false.\n\nSo, $P^{\\prime}(x)=0$ has exactly one real root and two complex conjugate roots.\n\nIt means the sign of $P^{\\prime}(x)=0$ does not change around $x=0$ (because there is only one real root)\n\nHence, $P^{\\prime}(x)<0$ on $(-1,0)$ and $P^{\\prime}(x)>0$ on $(0,1)$\n\ni.e. on the interval $[-1,1]$, the function has a minimum at $x 0$.\n\nand is strictly decreasing from $(-1)$ to 0 and then strictly increasing from 0 to 1 .\n\nSo, option (a) will be true.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -94028,7 +94028,7 @@
         "$b, a, d, c$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given equation of curve is\n\n$$ \\begin{aligned} y & =x^2+x-1\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\\\ \\Rightarrow \\quad \\frac{d y}{d x} & =2 x+1 \\\\ \\left.\\therefore \\frac{d y}{d x}\\right|_{x=1} & =2 \\times 1+1=3=m \\end{aligned} $$\n\ni.e. slope of tangent $=m=3$. and point is $(1,1)$ (by putting $x=1$ in Eq. (i))\n\nNow, length of tangent\n\n$$ \\begin{aligned} & =a=\\left|\\frac{y \\sqrt{1+m^2}}{m}\\right| \\\\ & =\\left|\\frac{1 \\sqrt{1+3^2}}{3}\\right|=\\frac{\\sqrt{10}}{3} \\end{aligned} $$\n\nlength of subtangent\n\n$$ =b=\\left|\\frac{y}{m}\\right|=\\left|\\frac{1}{3}\\right|=\\frac{1}{3} $$\n\nlength of normal\n\n$$ =c=\\left|y \\sqrt{1+m^2}\\right|=|1 \\times \\sqrt{10}|=\\sqrt{10} $$\n\nlength of subnormal\n\n$$ =d=|y \\cdot m|=|3|=3 $$\n\nNow, from above result, we conclude that $b",
+      "explanation": "Given equation of curve is\n\n$$ \\begin{aligned} y & =x^2+x-1\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i) \\\\ \\Rightarrow \\quad \\frac{d y}{d x} & =2 x+1 \\\\ \\left.\\therefore \\frac{d y}{d x}\\right|_{x=1} & =2 \\times 1+1=3=m \\end{aligned} $$\n\ni.e. slope of tangent $=m=3$. and point is $(1,1)$ (by putting $x=1$ in Eq. (i))\n\nNow, length of tangent\n\n$$ \\begin{aligned} & =a=\\left|\\frac{y \\sqrt{1+m^2}}{m}\\right| \\\\ & =\\left|\\frac{1 \\sqrt{1+3^2}}{3}\\right|=\\frac{\\sqrt{10}}{3} \\end{aligned} $$\n\nlength of subtangent\n\n$$ =b=\\left|\\frac{y}{m}\\right|=\\left|\\frac{1}{3}\\right|=\\frac{1}{3} $$\n\nlength of normal\n\n$$ =c=\\left|y \\sqrt{1+m^2}\\right|=|1 \\times \\sqrt{10}|=\\sqrt{10} $$\n\nlength of subnormal\n\n$$ =d=|y \\cdot m|=|3|=3 $$\n\nNow, from above result, we conclude that $b<a<d<c$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -94851,7 +94851,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 23Rd May Morning Shift",
-      "questionText": "If $y=\\sin ^{-1} \\frac{\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x}}{\\sqrt{1+\\sin x}-\\sqrt{1-\\sin x}}$ and $\\frac{-3 \\pi}{2}",
+      "questionText": "If $y=\\sin ^{-1} \\frac{\\sqrt{1+\\sin x}+\\sqrt{1-\\sin x}}{\\sqrt{1+\\sin x}-\\sqrt{1-\\sin x}}$ and $\\frac{-3 \\pi}{2}<x<\\frac{-\\pi}{2}$, then $\\frac{d y}{d x}=$",
       "questionType": "single_correct",
       "options": [
         "$-\\frac{\\left|\\operatorname{cosec} \\frac{x}{2}\\right|}{2 \\sqrt{\\sin ^2 \\frac{x}{2}-\\cos ^2 \\frac{x}{2}}}$",
@@ -95250,7 +95250,7 @@
         "$\\frac{13}{35}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "We consider all distinct rational numbers $\\frac{p}{q}$ such that $p, q \\in\\{1,2,3,4,5$, $6\\}$ and GCD $(p, q)=1$\n\nNow, we will consider each possible $q$ from 1 to 6 and for each, count the $p \\in \\{1,2,3,4,5,6\\}$ such that g.c.d. $(p, q) =1$\n\n$$ \\begin{array}{clc} \\hline \\boldsymbol{q} & \\text { Valid } \\boldsymbol{p} \\text { (C.G.D. }(\\boldsymbol{p}, \\boldsymbol{q})=\\mathbf{1} & \\text { Count } \\\\ \\hline 1 & 2,3,4,5,6 & 5 \\\\ \\hline 2 & 1,3,5 & 3 \\\\ \\hline 3 & 1,2,4,5 & 4 \\\\ \\hline 4 & 1,3,5 & 3 \\\\ \\hline 5 & 1,2,3,4,6 & 5 \\\\ \\hline 6 & 1,5 & 2 \\\\ \\hline \\text { Total } & & \\mathbf{2 2} \\\\ \\hline \\end{array} $$\n\nSo, there are 22 distinct reduced rational numbers of the form $\\frac{p}{q}$.\n\nAs we know that, a proper fraction is one where $p\n\nAmong the 22 reduced fractions, we will now count how many satisfy $p\n\nWhen, $q=1 ; p=2,3,4,5,6 \\rightarrow$ all $p>q \\rightarrow$ None proper fraction.\n\nwhen $q=2, p=1,3,5 \\rightarrow$ only $p=1 \\rightarrow 1$ proper fraction.\n\nWhen $q=3 ; p=1,2,4,5 \\rightarrow p=1,2 \\rightarrow 2$ proper fraction.\n\nwhen $q=4 ; p=1,3,5 \\rightarrow p=1,3 \\rightarrow 2$ proper fraction when $q=5 ; p=1,2,3,4,6 \\rightarrow p=1,2$, $3,4 \\rightarrow 4$ proper fraction when $q=6, p=1,5 \\rightarrow p=1,5 \\rightarrow$ both $<6 \\rightarrow 2$ proper fraction\n\n$\\therefore$ Total proper fraction\n\n$$ =1+2+2+4+2=11 $$\n\nSo, required probability\n\n$$ \\begin{aligned} & =\\frac{\\text { Number of proper fraction }}{\\text { Total distinct reduced fractions }} \\\\ & =\\frac{11}{22}=\\frac{1}{2} \\end{aligned} $$",
+      "explanation": "We consider all distinct rational numbers $\\frac{p}{q}$ such that $p, q \\in\\{1,2,3,4,5$, $6\\}$ and GCD $(p, q)=1$\n\nNow, we will consider each possible $q$ from 1 to 6 and for each, count the $p \\in \\{1,2,3,4,5,6\\}$ such that g.c.d. $(p, q) =1$\n\n$$ \\begin{array}{clc} \\hline \\boldsymbol{q} & \\text { Valid } \\boldsymbol{p} \\text { (C.G.D. }(\\boldsymbol{p}, \\boldsymbol{q})=\\mathbf{1} & \\text { Count } \\\\ \\hline 1 & 2,3,4,5,6 & 5 \\\\ \\hline 2 & 1,3,5 & 3 \\\\ \\hline 3 & 1,2,4,5 & 4 \\\\ \\hline 4 & 1,3,5 & 3 \\\\ \\hline 5 & 1,2,3,4,6 & 5 \\\\ \\hline 6 & 1,5 & 2 \\\\ \\hline \\text { Total } & & \\mathbf{2 2} \\\\ \\hline \\end{array} $$\n\nSo, there are 22 distinct reduced rational numbers of the form $\\frac{p}{q}$.\n\nAs we know that, a proper fraction is one where $p<q$.\n\nAmong the 22 reduced fractions, we will now count how many satisfy $p<q$.\n\nWhen, $q=1 ; p=2,3,4,5,6 \\rightarrow$ all $p>q \\rightarrow$ None proper fraction.\n\nwhen $q=2, p=1,3,5 \\rightarrow$ only $p=1 \\rightarrow 1$ proper fraction.\n\nWhen $q=3 ; p=1,2,4,5 \\rightarrow p=1,2 \\rightarrow 2$ proper fraction.\n\nwhen $q=4 ; p=1,3,5 \\rightarrow p=1,3 \\rightarrow 2$ proper fraction when $q=5 ; p=1,2,3,4,6 \\rightarrow p=1,2$, $3,4 \\rightarrow 4$ proper fraction when $q=6, p=1,5 \\rightarrow p=1,5 \\rightarrow$ both $<6 \\rightarrow 2$ proper fraction\n\n$\\therefore$ Total proper fraction\n\n$$ =1+2+2+4+2=11 $$\n\nSo, required probability\n\n$$ \\begin{aligned} & =\\frac{\\text { Number of proper fraction }}{\\text { Total distinct reduced fractions }} \\\\ & =\\frac{11}{22}=\\frac{1}{2} \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -101256,7 +101256,7 @@
         "$b, c, d, a$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "First of all calculate the frequency of $c$ and $d$\n\n$$ \\begin{aligned} v_c & =\\frac{c}{\\lambda_c}=\\frac{3 \\times 10^8}{400 \\times 10^{-9}} \\\\ & =7.5 \\times 10^{14} \\mathrm{~Hz} \\\\ v_d & =\\frac{c}{\\lambda_d}=\\frac{3 \\times 10^8}{750 \\times 10^{-8}} \\\\ & =4 \\times 10^{14} \\mathrm{~Hz} \\end{aligned} $$\n\nNow we know\n\n$$ E=h v \\text { or } E \\propto v $$\n\nSo, higher the frequency, greater will be the energy thus, $E$ is in order\n\n$$ \\begin{aligned} 3 \\times 10^{15} \\mathrm{~Hz}>7.5 \\times 10^{14} \\mathrm{~Hz} & >4 \\times 10^{14} \\mathrm{~Hz} \\\\ & >2 \\times 10^{14} \\mathrm{~Hz} \\end{aligned} $$\n\nor the correct increasing order is $b",
+      "explanation": "First of all calculate the frequency of $c$ and $d$\n\n$$ \\begin{aligned} v_c & =\\frac{c}{\\lambda_c}=\\frac{3 \\times 10^8}{400 \\times 10^{-9}} \\\\ & =7.5 \\times 10^{14} \\mathrm{~Hz} \\\\ v_d & =\\frac{c}{\\lambda_d}=\\frac{3 \\times 10^8}{750 \\times 10^{-8}} \\\\ & =4 \\times 10^{14} \\mathrm{~Hz} \\end{aligned} $$\n\nNow we know\n\n$$ E=h v \\text { or } E \\propto v $$\n\nSo, higher the frequency, greater will be the energy thus, $E$ is in order\n\n$$ \\begin{aligned} 3 \\times 10^{15} \\mathrm{~Hz}>7.5 \\times 10^{14} \\mathrm{~Hz} & >4 \\times 10^{14} \\mathrm{~Hz} \\\\ & >2 \\times 10^{14} \\mathrm{~Hz} \\end{aligned} $$\n\nor the correct increasing order is $b<d <c<a$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -106794,7 +106794,7 @@
         "$-\\frac{67}{9}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$\\because f(x)=\\max \\left\\{x^3-4, x^4-4\\right\\}$,\n\n$$ \\begin{aligned} & g(x)=\\min \\left\\{x^2, x^3\\right\\} \\\\ & \\text { at } x=-1 \\Rightarrow x^2=1, x^3=-1 \\\\ & \\Rightarrow \\min \\{1,-1\\}=-1=(-1)^3 \\end{aligned} $$\n\nSimilarly, at $x=0.5, \\Rightarrow x^2=0.25$,\n\n$$ \\begin{aligned} & x^3=0.125 \\\\ & \\Rightarrow \\min \\{0.25,0.125\\}=0.125=(0.5)^3 \\end{aligned} $$\n\nSo, for $x \\in[-1,1] \\Rightarrow g(x)=x^3$\n\nSimilarly, analysis of $f(x)$\n\nWhen, $x^3-4=x^4-4$\n\n$$ \\Rightarrow \\quad x^3(x-1)=0 $$\n\nSo, $x=0,1$\n\nfor $x<0 \\Rightarrow x^4-4>x^3-4$\n\nfor $0x^4-x$\n\nthus, $f(x)=\\left\\{\\begin{array}{lc}x^4-4, & -1 \\leq x \\leq 0 \\\\ x^3-4, & 0 < x \\leq 1\\end{array}\\right.$\n\n$$ \\begin{aligned} & \\text { Therefore, } f(x)-g(x) \\\\ & =\\left\\{\\begin{array}{cc} \\left(x^4-4\\right)-x^3=x^4-x^3-4, & -1 \\leq x \\leq 0 \\\\ \\left(x^3-4\\right)-x^3=-4, & 0 < x \\leq 1 \\end{array}\\right. \\\\ & \\therefore \\int_{-1}^1(f(x)-g(x)) d x=\\int_{-1}^0\\left(x^4-x^3-4\\right) d x +\\int_0^1-4 \\cdot d x \\end{aligned} $$\n\n$$ \\begin{aligned} & =\\left[\\frac{x^5}{5}-\\frac{x^4}{4}-4 x\\right]_{-1}^0-4[x]_0^1 \\\\ & =\\left[0-\\left(-\\frac{1}{5}-\\frac{1}{4}+4\\right)-4(1)-0\\right] \\end{aligned} $$\n\n$$ =-8+\\frac{1}{5}+\\frac{1}{4}=\\frac{-160+5+4}{20}=\\frac{-151}{20} $$",
+      "explanation": "$\\because f(x)=\\max \\left\\{x^3-4, x^4-4\\right\\}$,\n\n$$ \\begin{aligned} & g(x)=\\min \\left\\{x^2, x^3\\right\\} \\\\ & \\text { at } x=-1 \\Rightarrow x^2=1, x^3=-1 \\\\ & \\Rightarrow \\min \\{1,-1\\}=-1=(-1)^3 \\end{aligned} $$\n\nSimilarly, at $x=0.5, \\Rightarrow x^2=0.25$,\n\n$$ \\begin{aligned} & x^3=0.125 \\\\ & \\Rightarrow \\min \\{0.25,0.125\\}=0.125=(0.5)^3 \\end{aligned} $$\n\nSo, for $x \\in[-1,1] \\Rightarrow g(x)=x^3$\n\nSimilarly, analysis of $f(x)$\n\nWhen, $x^3-4=x^4-4$\n\n$$ \\Rightarrow \\quad x^3(x-1)=0 $$\n\nSo, $x=0,1$\n\nfor $x<0 \\Rightarrow x^4-4>x^3-4$\n\nfor $0<x<1 \\Rightarrow x^3-4>x^4-x$\n\nthus, $f(x)=\\left\\{\\begin{array}{lc}x^4-4, & -1 \\leq x \\leq 0 \\\\ x^3-4, & 0 < x \\leq 1\\end{array}\\right.$\n\n$$ \\begin{aligned} & \\text { Therefore, } f(x)-g(x) \\\\ & =\\left\\{\\begin{array}{cc} \\left(x^4-4\\right)-x^3=x^4-x^3-4, & -1 \\leq x \\leq 0 \\\\ \\left(x^3-4\\right)-x^3=-4, & 0 < x \\leq 1 \\end{array}\\right. \\\\ & \\therefore \\int_{-1}^1(f(x)-g(x)) d x=\\int_{-1}^0\\left(x^4-x^3-4\\right) d x +\\int_0^1-4 \\cdot d x \\end{aligned} $$\n\n$$ \\begin{aligned} & =\\left[\\frac{x^5}{5}-\\frac{x^4}{4}-4 x\\right]_{-1}^0-4[x]_0^1 \\\\ & =\\left[0-\\left(-\\frac{1}{5}-\\frac{1}{4}+4\\right)-4(1)-0\\right] \\end{aligned} $$\n\n$$ =-8+\\frac{1}{5}+\\frac{1}{4}=\\frac{-160+5+4}{20}=\\frac{-151}{20} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -108146,7 +108146,7 @@
         "$\\frac{11}{\\sqrt{61}}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$L: 5 x-6 y+k=0$\n\n$(2,3)$ and $(-4,-4 / 3)$ lie on opposite sides of the line for two points to be on opposite sides, the product at these points must be negative.\n\nSo, at $(2,3)$\n\n$$ \\begin{aligned} & 5 \\times 2-6 \\times 3+k=k-8 \\\\ & \\text { at }(-4,-4 / 3) \\\\ & 5(-4)-6(-4 / 3)+k=k-12 \\end{aligned} $$\n\nThus, $(k-8)(k-12)<0$\n\nthis means, $8\n\npossible $k=9,10,11$\n\nSimilarly, $(1,2)$ and $(4,5)$ lies on the same side\n\n$\\therefore$ at $(1,2): 5 \\times 1-6 \\times 2+k=k-7$\n\nand at $(4,5): 5 \\times 4-6 \\times 5+k=k-10$\n\nNow, $(k-7)(k-10)>0$\n\nThis means, $k<7$ or $k>10$\n\nthat means, $k=11$ satisfy both conditions\n\n$\\therefore$ The equation of the line is\n\n$$ 5 x-6 y+11=0 $$\n\nTherefore, the perpendicular distance from the origin $(0,0)$ to the line $5 x-6 y+11=0$ is\n\n$$ \\frac{11}{\\sqrt{5^2+(-6)^2}}=\\frac{11}{\\sqrt{61}} $$",
+      "explanation": "$L: 5 x-6 y+k=0$\n\n$(2,3)$ and $(-4,-4 / 3)$ lie on opposite sides of the line for two points to be on opposite sides, the product at these points must be negative.\n\nSo, at $(2,3)$\n\n$$ \\begin{aligned} & 5 \\times 2-6 \\times 3+k=k-8 \\\\ & \\text { at }(-4,-4 / 3) \\\\ & 5(-4)-6(-4 / 3)+k=k-12 \\end{aligned} $$\n\nThus, $(k-8)(k-12)<0$\n\nthis means, $8<k<12$\n\npossible $k=9,10,11$\n\nSimilarly, $(1,2)$ and $(4,5)$ lies on the same side\n\n$\\therefore$ at $(1,2): 5 \\times 1-6 \\times 2+k=k-7$\n\nand at $(4,5): 5 \\times 4-6 \\times 5+k=k-10$\n\nNow, $(k-7)(k-10)>0$\n\nThis means, $k<7$ or $k>10$\n\nthat means, $k=11$ satisfy both conditions\n\n$\\therefore$ The equation of the line is\n\n$$ 5 x-6 y+11=0 $$\n\nTherefore, the perpendicular distance from the origin $(0,0)$ to the line $5 x-6 y+11=0$ is\n\n$$ \\frac{11}{\\sqrt{5^2+(-6)^2}}=\\frac{11}{\\sqrt{61}} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -109752,10 +109752,10 @@
       "questionText": "The order of dipole moments of $\\mathrm{H}_2 \\mathrm{O}(A), \\mathrm{CHCl}_3(B)$ and $\\mathrm{NH}_3(C)$ is",
       "questionType": "single_correct",
       "options": [
-        "$B",
-        "$B",
-        "$C",
-        "$C"
+        "$B<A<C$",
+        "$B<C<A$",
+        "$C<B<A$",
+        "$C<A<B$"
       ],
       "correctOptionIndex": 1,
       "explanation": "The correct order of dipole moment is\n\n$$ \\mathrm{B}<\\mathrm{C}<\\mathrm{A} $$\n\n$\\mathrm{H}_2 \\mathrm{O}$ has bent shape with two lone pairs on oxygen is highly electronegative, creating strong $\\mathrm{O}-\\mathrm{H}$ bond dipoles followed by $\\mathrm{NH}_3$ and $\\mathrm{CHCl}_3$.",
@@ -110893,7 +110893,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 27Th May Morning Shift",
-      "questionText": "If the smallest circle through the points of intersection of $x^2+y^2=a^2$ and $x \\cos \\alpha+y \\sin \\alpha=p, 0",
+      "questionText": "If the smallest circle through the points of intersection of $x^2+y^2=a^2$ and $x \\cos \\alpha+y \\sin \\alpha=p, 0<p<a$ is $x^2+y^2-a^2+\\lambda(x \\cos \\alpha+y \\sin \\alpha-p)=0$, then $\\lambda=$",
       "questionType": "single_correct",
       "options": [
         "1",
@@ -112401,7 +112401,7 @@
       "examType": "AP EAPCET",
       "year": 2025,
       "shiftOrSet": "Ap Eapcet 2025 27Th May Morning Shift",
-      "questionText": "If $\\cos x+\\sin x=\\frac{1}{2}$ and $0",
+      "questionText": "If $\\cos x+\\sin x=\\frac{1}{2}$ and $0<x<\\pi$, then $\\tan x=$",
       "questionType": "single_correct",
       "options": [
         "$\\frac{1+\\sqrt{7}}{4}$",

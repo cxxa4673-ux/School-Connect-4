@@ -1,0 +1,26 @@
+{
+  "scope": "Community source comparison, not official verification; figure dependency and paper attribution may be incorrect.",
+  "banks": [
+    {
+      "bank": "gujcet",
+      "source_commit": "9a8e72293f61f2c86bbda93ff5b12dbfcc1a4aad",
+      "bank_questions": 1312,
+      "matched": 1312,
+      "counts": {
+        "source_rows": 1607,
+        "missing_or_invalid_key_or_options": 227,
+        "possibly_missing_figure": 68
+      }
+    },
+    {
+      "bank": "kcet-biology",
+      "source_commit": "e37e94be8783a06fa388a33d7d41152f9ecc6a0f",
+      "bank_questions": 720,
+      "matched": 720,
+      "counts": {
+        "source_rows": 720,
+        "source_image_references": 40
+      }
+    }
+  ]
+}

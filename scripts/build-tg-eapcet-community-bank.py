@@ -8,6 +8,7 @@ or ambiguously keyed questions are excluded; remote figures are not archived.
 import hashlib, json, re, sys
 from collections import Counter, defaultdict
 from html.parser import HTMLParser
+from pyq_html import escape_math_less_than
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / 'data/question-banks/tg-eapcet-pyq'
@@ -45,7 +46,7 @@ class Text(HTMLParser):
         if not self.skip: self.out.append(data)
 
 def text(s):
-    p = Text(); p.feed(s or '')
+    p = Text(); p.feed(escape_math_less_than(s))
     return re.sub(r'\n{3,}', '\n\n', ''.join(p.out)).strip()
 
 def title(slug): return slug.replace('-', ' ').title()

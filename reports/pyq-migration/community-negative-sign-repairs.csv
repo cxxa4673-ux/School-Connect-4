@@ -1,0 +1,746 @@
+exam,question_id,field,source_path,source_row,repairs,before,after
+bitsat,bitsat-2020-007,explanation,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/chemical-bonding-and-molecular-structure.json,14,3,"Some complex ions of nitrogen show similarities with halide ions. These are called pseudohalide ions e.g., OCN$$-$$, NCO$$-$$, CN$$-$$ etc.
+
+Halogens, among themselves, from complex ions which are called polyhalide ions. e.g., I$$_3^ - $$, Brl$$_2^ {-1} $$ etc.
+
+Similarly, interhalogens are the compounds of halogens in which one halogen is cation and other halogen is anion. e.g., IF$_{7}$, ICI$_{5}$, BrF$_{5}$, IF$_{5}$ etc.","Some complex ions of nitrogen show similarities with halide ions. These are called pseudohalide ions e.g., OCN$^{-}$, NCO$^{-}$, CN$^{-}$ etc.
+
+Halogens, among themselves, from complex ions which are called polyhalide ions. e.g., I$$_3^ - $$, Brl$$_2^ {-1} $$ etc.
+
+Similarly, interhalogens are the compounds of halogens in which one halogen is cation and other halogen is anion. e.g., IF$_{7}$, ICI$_{5}$, BrF$_{5}$, IF$_{5}$ etc."
+bitsat,bitsat-2020-007,options[0],public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/chemical-bonding-and-molecular-structure.json,14,1,"Brl$$_2^ - $$, OCN$$-$$, IF$_{5}$","Brl$$_2^ - $$, OCN$^{-}$, IF$_{5}$"
+bitsat,bitsat-2020-007,options[1],public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/chemical-bonding-and-molecular-structure.json,14,1,"IF$_{5}$, Brl$$_2^ - $$, OCN$$-$$","IF$_{5}$, Brl$$_2^ - $$, OCN$^{-}$"
+bitsat,bitsat-2020-007,options[2],public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/chemical-bonding-and-molecular-structure.json,14,1,"OCN$$-$$, IF$_{2}$, Brl$$_2^ - $$","OCN$^{-}$, IF$_{2}$, Brl$$_2^ - $$"
+bitsat,bitsat-2020-007,options[3],public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/chemical-bonding-and-molecular-structure.json,14,1,"OCN$$-$$, Brl$$_2^ - $$, IF$_{5}$","OCN$^{-}$, Brl$$_2^ - $$, IF$_{5}$"
+bitsat,bitsat-2020-017,explanation,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/coordination-compounds.json,13,1,"$$\underbrace {[Cr{{(N{H_3})}_6}]}_{Coordination\,sphere}\,\,\underbrace {C{l_3}}_{Ionisable}$$ $$\rightleftharpoons$$ $${[Cr{(N{H_3})_6}]^{3 + }} + 3C{l^ - }$$
+
+$$[Cr{(N{H_3})_6}]C{l_3}\buildrel {AgN{O_3}} \over
+ \longrightarrow \mathop {AgCl \downarrow }\limits_{(White\,ppt.)} $$
+
+Config. of Cr (24) = 3d$^{5}$ 4s$^{1}$
+
+Config. Cr$^{3+}$ = 3d$^{3}$ 4s$^{0}$
+
+Thus option (d) is correct.
+
+![fig](/question-assets/bitsat-pyq/img_dcf90aa8bdbbe3b1ee3517a9.png)
+
+(a) d$^{2}$sp$^{3}$ hybridisation, octahedral. Thus, option (a) is correct.
+
+(b) here are three unpaired electrons, hence it is paramagnetic. Thus, option (b) is correct.
+
+(c) d$^{2}$sp$^{3}$ inner orbital complex. Thus option (c) is as incorrect.
+
+(d) Due to ionisable Cl$$-$$ ions, white ppt with AgNO$_{3}$. Thus, option (d) is correct.
+
+So, the incorrect statement is (c).","$$\underbrace {[Cr{{(N{H_3})}_6}]}_{Coordination\,sphere}\,\,\underbrace {C{l_3}}_{Ionisable}$$ $$\rightleftharpoons$$ $${[Cr{(N{H_3})_6}]^{3 + }} + 3C{l^ - }$$
+
+$$[Cr{(N{H_3})_6}]C{l_3}\buildrel {AgN{O_3}} \over
+ \longrightarrow \mathop {AgCl \downarrow }\limits_{(White\,ppt.)} $$
+
+Config. of Cr (24) = 3d$^{5}$ 4s$^{1}$
+
+Config. Cr$^{3+}$ = 3d$^{3}$ 4s$^{0}$
+
+Thus option (d) is correct.
+
+![fig](/question-assets/bitsat-pyq/img_dcf90aa8bdbbe3b1ee3517a9.png)
+
+(a) d$^{2}$sp$^{3}$ hybridisation, octahedral. Thus, option (a) is correct.
+
+(b) here are three unpaired electrons, hence it is paramagnetic. Thus, option (b) is correct.
+
+(c) d$^{2}$sp$^{3}$ inner orbital complex. Thus option (c) is as incorrect.
+
+(d) Due to ionisable Cl$^{-}$ ions, white ppt with AgNO$_{3}$. Thus, option (d) is correct.
+
+So, the incorrect statement is (c)."
+bitsat,bitsat-2020-025,explanation,public/examgroups/jee/bitsat/chemistry/organic-chemistry/hydrocarbons.json,8,1,"The reaction take place as follows
+
+HBr $$\to$$ H$^{+}$ + Br$$-$$
+
+![fig](/question-assets/bitsat-pyq/img_c3d22e1c1c17e93ad6eeab69.png)","The reaction take place as follows
+
+HBr $$\to$$ H$^{+}$ + Br$^{-}$
+
+![fig](/question-assets/bitsat-pyq/img_c3d22e1c1c17e93ad6eeab69.png)"
+bitsat,bitsat-2020-033,options[1],public/examgroups/jee/bitsat/chemistry/physical-chemistry/redox-reactions.json,6,1,IO$$_3^ - $$ + I$$-$$ + H$^{+}$ $$\to$$ I$_{2}$,IO$$_3^ - $$ + I$^{-}$ + H$^{+}$ $$\to$$ I$_{2}$
+bitsat,bitsat-2021-015,questionText,public/examgroups/jee/bitsat/chemistry/organic-chemistry/chemistry-in-everyday-life.json,2,1,Sodium stearate (C$_{17}$H$_{35}$COO$$-$$Na$^{+}$) is,Sodium stearate (C$_{17}$H$_{35}$COO$^{-}$Na$^{+}$) is
+bitsat,bitsat-2021-015,explanation,public/examgroups/jee/bitsat/chemistry/organic-chemistry/chemistry-in-everyday-life.json,2,1,Sodium stearate (C$_{17}$H$_{35}$COO$$-$$Na$^{+}$) is an anionic soap. Anionic part of sodium stearate is involved in cleansing action.,Sodium stearate (C$_{17}$H$_{35}$COO$^{-}$Na$^{+}$) is an anionic soap. Anionic part of sodium stearate is involved in cleansing action.
+bitsat,bitsat-2021-022,explanation,public/examgroups/jee/bitsat/chemistry/physical-chemistry/electrochemistry.json,7,1,"Ca$^{2+}$ + 2e$$-$$ $$\to$$ Ca (at cathode)
+
+1 mole CaCl$_{2}$ = 2F
+
+From Q = it $$\Rightarrow$$ n . 2F = it
+
+$$ \Rightarrow t = {{n\,.\,2F} \over i} = {{30} \over {40}} \times {{2 \times 96500} \over 5}$$
+
+= 28950 s $$ = {{28960} \over {60 \times 60}} = 8.04$$ = 8 h","Ca$^{2+}$ + 2e$^{-}$ $$\to$$ Ca (at cathode)
+
+1 mole CaCl$_{2}$ = 2F
+
+From Q = it $$\Rightarrow$$ n . 2F = it
+
+$$ \Rightarrow t = {{n\,.\,2F} \over i} = {{30} \over {40}} \times {{2 \times 96500} \over 5}$$
+
+= 28950 s $$ = {{28960} \over {60 \times 60}} = 8.04$$ = 8 h"
+bitsat,bitsat-2022-005,questionText,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/chemical-bonding-and-molecular-structure.json,7,1,"In which pair or pairs is the stronger bond found in the first species?
+
+I. O$$_2^{2 - }$$, O$_{2}$; II. N$_{2}$, N$$_2^{+ }$$; III. NO$^{+}$, NO$$-$$","In which pair or pairs is the stronger bond found in the first species?
+
+I. O$$_2^{2 - }$$, O$_{2}$; II. N$_{2}$, N$$_2^{+ }$$; III. NO$^{+}$, NO$^{-}$"
+bitsat,bitsat-2022-007,explanation,public/examgroups/jee/bitsat/chemistry/physical-chemistry/chemical-equilibrium.json,0,1,"NH$_{4}$OH $$\rightleftharpoons$$ NH$$_{4}^+$$ + OH$$-$$
+
+K$_{b}$ = $$\frac{[NH_{4}^+][OH^-]}{[NH_4OH]}$$
+
+1.8 $$\times$$ 10$^{-5}$ = $$\frac{[NH_{4}^+][0.01]}{[0.02]}$$
+
+$$\therefore$$ [NH$$_{4}^+$$] = 3.6 $$\times$$ 10$^{-5}$ M","NH$_{4}$OH $$\rightleftharpoons$$ NH$$_{4}^+$$ + OH$^{-}$
+
+K$_{b}$ = $$\frac{[NH_{4}^+][OH^-]}{[NH_4OH]}$$
+
+1.8 $$\times$$ 10$^{-5}$ = $$\frac{[NH_{4}^+][0.01]}{[0.02]}$$
+
+$$\therefore$$ [NH$$_{4}^+$$] = 3.6 $$\times$$ 10$^{-5}$ M"
+bitsat,bitsat-2022-012,questionText,public/examgroups/jee/bitsat/chemistry/physical-chemistry/electrochemistry.json,5,1,"Using the standard electrode potential, find out the pair between which redox reaction is not feasible.
+
+E$$^\Theta $$ values Fe$^{3+}$ / Fe$^{2+}$ = + 0.77; I$_{2}$ / I$$-$$ = + 0.54 Cu$^{2+}$ / Cu = + 0.34; Ag$^{+}$ / Ag = 0.80 V","Using the standard electrode potential, find out the pair between which redox reaction is not feasible.
+
+E$$^\Theta $$ values Fe$^{3+}$ / Fe$^{2+}$ = + 0.77; I$_{2}$ / I$^{-}$ = + 0.54 Cu$^{2+}$ / Cu = + 0.34; Ag$^{+}$ / Ag = 0.80 V"
+bitsat,bitsat-2022-012,explanation,public/examgroups/jee/bitsat/chemistry/physical-chemistry/electrochemistry.json,5,10,"(a) 2Fe$^{3+}$ + 2e$$-$$ $$\to$$ 2Fe$^{2+}$ ; E$$^\circ$$ = 0.77 V
+
+2I$$-$$ $$\to$$ I$_{2}$ + 2e$$-$$ ; E$$^\circ$$ = $$-$$0.54 V (sign of E$$^\circ$$ is reversed)
+
+2Fe$^{3+}$ + 2I$$-$$ $$\to$$ 2Fe$^{2+}$ + I$_{2}$ ; E$$_{cell}^o$$ = + 0.23 V
+
+This reaction is feasible, since E$$_{cell}^o$$ is positive.
+
+(b) Cu $$\to$$ Cu$^{2+}$ + 2e$$-$$ ; E$$^\circ$$ = $$-$$ 0.34 V (sign of E$$^\circ$$ has been reversed)
+
+2Ag$^{+}$ + 2e$$-$$ $$\to$$ 2Ag ; E$$^\circ$$ = + 0.80 V
+
+Cu + 2Ag$^{+}$ $$\to$$ Cu$^{2+}$
++ 2Ag ; E$$^\circ$$ = + 0.46 V
+
+This reaction is feasible, since E$$_{cell}^o$$ is positive.
+
+(c) 2Fe$^{3+}$ + 2e$$-$$ $$\to$$ 2Fe$^{2+}$ ; E$$^\circ$$ = + 0.77 V
+
+Cu $$\to$$ Cu$^{2+}$ + 2e$$-$$ ; E$$^\circ$$ = $$-$$ 0.34 V (sign of E$$^\circ$$ is reversed)
+
+2Fe$^{3+}$ + Cu $$\to$$ 2Fe$^{2+}$ + Cu$^{2+}$ ; E$$^\circ$$ = + 0.43 V
+
+This reaction is feasible, since E$$_{cell}^o$$ is positive.
+
+(d) Ag $$\to$$ Ag$^{+}$ + e$$-$$ ; E$$^\circ$$ = $$-$$ 0.80 V (sign of E$$^\circ$$ is reversed)
+
+Fe$^{3+}$ + e$$-$$ $$\to$$ Fe$^{2+}$ ; E$$^\circ$$ = + 0.77 V
+
+Ag + Fe$^{3+}$ $$\to$$ Ag$^{+}$ + Fe$^{2+}$ ; E$$^\circ$$ = $$-$$ 0.03 V
+
+This reaction is not feasible, since E$$_{cell}^o$$ is negative.","(a) 2Fe$^{3+}$ + 2e$^{-}$ $$\to$$ 2Fe$^{2+}$ ; E$$^\circ$$ = 0.77 V
+
+2I$^{-}$ $$\to$$ I$_{2}$ + 2e$^{-}$ ; E$$^\circ$$ = $$-$$0.54 V (sign of E$$^\circ$$ is reversed)
+
+2Fe$^{3+}$ + 2I$^{-}$ $$\to$$ 2Fe$^{2+}$ + I$_{2}$ ; E$$_{cell}^o$$ = + 0.23 V
+
+This reaction is feasible, since E$$_{cell}^o$$ is positive.
+
+(b) Cu $$\to$$ Cu$^{2+}$ + 2e$^{-}$ ; E$$^\circ$$ = $$-$$ 0.34 V (sign of E$$^\circ$$ has been reversed)
+
+2Ag$^{+}$ + 2e$^{-}$ $$\to$$ 2Ag ; E$$^\circ$$ = + 0.80 V
+
+Cu + 2Ag$^{+}$ $$\to$$ Cu$^{2+}$
++ 2Ag ; E$$^\circ$$ = + 0.46 V
+
+This reaction is feasible, since E$$_{cell}^o$$ is positive.
+
+(c) 2Fe$^{3+}$ + 2e$^{-}$ $$\to$$ 2Fe$^{2+}$ ; E$$^\circ$$ = + 0.77 V
+
+Cu $$\to$$ Cu$^{2+}$ + 2e$^{-}$ ; E$$^\circ$$ = $$-$$ 0.34 V (sign of E$$^\circ$$ is reversed)
+
+2Fe$^{3+}$ + Cu $$\to$$ 2Fe$^{2+}$ + Cu$^{2+}$ ; E$$^\circ$$ = + 0.43 V
+
+This reaction is feasible, since E$$_{cell}^o$$ is positive.
+
+(d) Ag $$\to$$ Ag$^{+}$ + e$^{-}$ ; E$$^\circ$$ = $$-$$ 0.80 V (sign of E$$^\circ$$ is reversed)
+
+Fe$^{3+}$ + e$^{-}$ $$\to$$ Fe$^{2+}$ ; E$$^\circ$$ = + 0.77 V
+
+Ag + Fe$^{3+}$ $$\to$$ Ag$^{+}$ + Fe$^{2+}$ ; E$$^\circ$$ = $$-$$ 0.03 V
+
+This reaction is not feasible, since E$$_{cell}^o$$ is negative."
+bitsat,bitsat-2022-012,options[0],public/examgroups/jee/bitsat/chemistry/physical-chemistry/electrochemistry.json,5,1,Fe$^{3+}$ and I$$-$$,Fe$^{3+}$ and I$^{-}$
+bitsat,bitsat-2022-020,questionText,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/p-block-elements.json,3,1,The number of 3C$$-$$2e$$-$$ bonds present in diborane is,The number of 3C$$-$$2e$^{-}$ bonds present in diborane is
+bitsat,bitsat-2022-020,explanation,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/p-block-elements.json,3,1,"The structure of diborane is
+
+![fig](/question-assets/bitsat-pyq/img_51be4ace23f482c779e86293.png)
+
+In this structure, there are two 3C$$-$$2e$$-$$ bonds. 3 atoms, B $$-$$ H $$-$$ B share two electrons and form an angular geometry, leading bent bond, also known as banana bond.","The structure of diborane is
+
+![fig](/question-assets/bitsat-pyq/img_51be4ace23f482c779e86293.png)
+
+In this structure, there are two 3C$$-$$2e$^{-}$ bonds. 3 atoms, B $$-$$ H $$-$$ B share two electrons and form an angular geometry, leading bent bond, also known as banana bond."
+jee-advanced,jee-adv-iit-jee-2005-screening-004,explanation,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/solutions.json,23,1,"We know, for ionic compounds, elevation in boiling point $$\Delta$$T$_{b}$ = k$_{b}$ $$\times$$ molality (m) $$\times$$ i
+
+Given, k$_{b}$ = 0.52 K molal$^{-1}$
+
+Now, molality (m) = $${{mass\,of\,solute \div molar\,mass} \over {mass\,of\,solvent}} \times 1000$$
+
+or, $$m = {{13.44/134.4} \over {1000}} \times 1000 = 0.1$$ mol kg$^{-1}$
+
+We know, $$\alpha = {{i - 1} \over {n - 1}}$$
+
+Now, 1 molecule of CuCl$_{2}$ on dissociation in solution produces 3 ions
+
+CuCl$_{2}$(aq) $$\to$$ Cu$^{2+}$(aq) + 2Cl$$-$$(aq)
+
+Hence, n = 3
+
+If it is assumed that CuCl$_{2}$ undergoes complete dissociation in solution, then $$\alpha$$ = 1
+
+$$\therefore$$ $$1 = {{i - 1} \over {3 - 1}}$$ or, i = 3
+
+For a solution of an electrolyte, $$\Delta$$T$_{b}$ = i $$\times$$ k$_{b}$ $$\times$$ m
+
+$$\therefore$$ $$\Delta$$T$_{b}$ = 3 $$\times$$ 0.52 $$\times$$ 0.1 = 0.156 K
+
+$$\therefore$$ Elevation of boiling point of the solution = 0.156 K","We know, for ionic compounds, elevation in boiling point $$\Delta$$T$_{b}$ = k$_{b}$ $$\times$$ molality (m) $$\times$$ i
+
+Given, k$_{b}$ = 0.52 K molal$^{-1}$
+
+Now, molality (m) = $${{mass\,of\,solute \div molar\,mass} \over {mass\,of\,solvent}} \times 1000$$
+
+or, $$m = {{13.44/134.4} \over {1000}} \times 1000 = 0.1$$ mol kg$^{-1}$
+
+We know, $$\alpha = {{i - 1} \over {n - 1}}$$
+
+Now, 1 molecule of CuCl$_{2}$ on dissociation in solution produces 3 ions
+
+CuCl$_{2}$(aq) $$\to$$ Cu$^{2+}$(aq) + 2Cl$^{-}$(aq)
+
+Hence, n = 3
+
+If it is assumed that CuCl$_{2}$ undergoes complete dissociation in solution, then $$\alpha$$ = 1
+
+$$\therefore$$ $$1 = {{i - 1} \over {3 - 1}}$$ or, i = 3
+
+For a solution of an electrolyte, $$\Delta$$T$_{b}$ = i $$\times$$ k$_{b}$ $$\times$$ m
+
+$$\therefore$$ $$\Delta$$T$_{b}$ = 3 $$\times$$ 0.52 $$\times$$ 0.1 = 0.156 K
+
+$$\therefore$$ Elevation of boiling point of the solution = 0.156 K"
+jee-advanced,jee-adv-iit-jee-2011-paper-2-offline-024,options[1],public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/chemical-equilibrium.json,10,1,Cl$$-$$,Cl$^{-}$
+jee-advanced,jee-adv-iit-jee-2011-paper-2-offline-024,options[2],public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/chemical-equilibrium.json,10,1,SCN$$-$$,SCN$^{-}$
+jee-advanced,jee-adv-iit-jee-2011-paper-2-offline-024,options[3],public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/chemical-equilibrium.json,10,1,CN$$-$$,CN$^{-}$
+jee-advanced,jee-adv-iit-jee-2011-paper-2-offline-027,explanation,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,28,2,"In K$_{3}$Fe(CN)$_{6}$ :
+
+![fig](/question-assets/jee-advanced-pyq/img_4155290edb6a5a5b1eb79841.png)
+
+CN$$-$$ being a strong field ligand, it causes pairing of electrons, so only one unpaired electron. The complex is paramagnetic.
+
+In Co[(NH$_{3}$)$_{6}$]Cl$_{3}$ :
+
+![fig](/question-assets/jee-advanced-pyq/img_ef391775caebf80587d15d5b.png)
+
+NH$_{3}$ being a strong field ligand it causes pairing of spins. There is no unpaired electron, hence the complex is diamagnetic.
+
+In Na$_{3}$[Co(oxalate)$_{3}$] :
+
+![fig](/question-assets/jee-advanced-pyq/img_bf546d4252ee39a87b594658.png)
+
+Oxalate being a strong field ligand it causes pairing of electron spins. There is no unpaired electron, hence the complex is diamagnetic.
+
+In [Ni(H$_{2}$O)$_{6}$]Cl$_{2}$ :
+
+![fig](/question-assets/jee-advanced-pyq/img_277faa3bdbf3d8ce3be39b45.png)
+
+Since H$_{2}$O is a weak field ligand, no pairing takes place. There are two unpaired electrons, so the complex is paramagnetic.
+
+In K$_{2}$[Pt(CN)$_{4}$] :
+
+![fig](/question-assets/jee-advanced-pyq/img_8c237b5ecd1ca01de4a68559.png)
+
+CN$$-$$ being a strong field ligand, it causes pairing of electrons spins, so no unpaired electron. Hence, the complex is diamagnetic.
+
+In [Zn(H$_{2}$O)$_{6}$(NO$_{3}$)$_{2}$] : Zn$^{2+}$ has 3d$^{10}$ configuration. Therefore, it is a diamagnetic complex.","In K$_{3}$Fe(CN)$_{6}$ :
+
+![fig](/question-assets/jee-advanced-pyq/img_4155290edb6a5a5b1eb79841.png)
+
+CN$^{-}$ being a strong field ligand, it causes pairing of electrons, so only one unpaired electron. The complex is paramagnetic.
+
+In Co[(NH$_{3}$)$_{6}$]Cl$_{3}$ :
+
+![fig](/question-assets/jee-advanced-pyq/img_ef391775caebf80587d15d5b.png)
+
+NH$_{3}$ being a strong field ligand it causes pairing of spins. There is no unpaired electron, hence the complex is diamagnetic.
+
+In Na$_{3}$[Co(oxalate)$_{3}$] :
+
+![fig](/question-assets/jee-advanced-pyq/img_bf546d4252ee39a87b594658.png)
+
+Oxalate being a strong field ligand it causes pairing of electron spins. There is no unpaired electron, hence the complex is diamagnetic.
+
+In [Ni(H$_{2}$O)$_{6}$]Cl$_{2}$ :
+
+![fig](/question-assets/jee-advanced-pyq/img_277faa3bdbf3d8ce3be39b45.png)
+
+Since H$_{2}$O is a weak field ligand, no pairing takes place. There are two unpaired electrons, so the complex is paramagnetic.
+
+In K$_{2}$[Pt(CN)$_{4}$] :
+
+![fig](/question-assets/jee-advanced-pyq/img_8c237b5ecd1ca01de4a68559.png)
+
+CN$^{-}$ being a strong field ligand, it causes pairing of electrons spins, so no unpaired electron. Hence, the complex is diamagnetic.
+
+In [Zn(H$_{2}$O)$_{6}$(NO$_{3}$)$_{2}$] : Zn$^{2+}$ has 3d$^{10}$ configuration. Therefore, it is a diamagnetic complex."
+jee-advanced,jee-adv-iit-jee-2011-paper-2-offline-051,explanation,public/examgroups/jee/jee-advanced/mathematics/calculus/limits-continuity-and-differentiability.json,56,1,"$$\mathop {\lim }\limits_{x \to {{{\pi ^ - }} \over 2}} f(x) = 0 = f( - \pi /2)$$
+
+$$\mathop {\lim }\limits_{x \to {{{\pi ^ + }} \over 2}} f(x) = \cos \left( { - {\pi \over 2}} \right) = 0$$
+
+$$f'(x) = \left\{ {\matrix{
+ { - 1,} & {x \le - \pi /2} \cr
+ {\sin x,} & { - \pi /2 < x \le 0} \cr
+ {1,} & {0 < x \le 1} \cr
+ {1/x,} & {x > 1} \cr
+
+ } } \right.$$
+
+Clearly, f(x) is not differentiable at x = 0 as f'(0$$-$$) = 0 and f'(0$^{+}$) = 1.
+
+f(x) is differentiable at x = 1 as $$f'({1^{ - 1}}) = f'({1^ + }) = 1$$.","$$\mathop {\lim }\limits_{x \to {{{\pi ^ - }} \over 2}} f(x) = 0 = f( - \pi /2)$$
+
+$$\mathop {\lim }\limits_{x \to {{{\pi ^ + }} \over 2}} f(x) = \cos \left( { - {\pi \over 2}} \right) = 0$$
+
+$$f'(x) = \left\{ {\matrix{
+ { - 1,} & {x \le - \pi /2} \cr
+ {\sin x,} & { - \pi /2 < x \le 0} \cr
+ {1,} & {0 < x \le 1} \cr
+ {1/x,} & {x > 1} \cr
+
+ } } \right.$$
+
+Clearly, f(x) is not differentiable at x = 0 as f'(0$^{-}$) = 0 and f'(0$^{+}$) = 1.
+
+f(x) is differentiable at x = 1 as $$f'({1^{ - 1}}) = f'({1^ + }) = 1$$."
+jee-advanced,jee-adv-iit-jee-2012-paper-1-offline-030,explanation,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,26,1,"There are two ligands in the coordination entity, that is, ammine and aqua, but according to the IUPAC rule, alphabetical order is followed, that is, ammine is named first. Now calculating the oxidation state of Co, the net charge on the coordination entity is +3 as Cl has $$-$$1 and there are three Cl$$-$$ outside the square brackets. So the oxidation state of Co will be III as both ammine and aqua are neutral ligands. So, its correct name will be diamminetetraaquacobalt (III) chloride.","There are two ligands in the coordination entity, that is, ammine and aqua, but according to the IUPAC rule, alphabetical order is followed, that is, ammine is named first. Now calculating the oxidation state of Co, the net charge on the coordination entity is +3 as Cl has $$-$$1 and there are three Cl$^{-}$ outside the square brackets. So the oxidation state of Co will be III as both ammine and aqua are neutral ligands. So, its correct name will be diamminetetraaquacobalt (III) chloride."
+jee-advanced,jee-adv-iit-jee-2012-paper-2-offline-002,questionText,public/examgroups/jee/jee-advanced/physics/modern-physics/atoms-and-nuclei.json,11,2,"The $$\beta$$-decay process, discovered in around 1900, is basically the decay of a neutron (n). In the laboratory, a proton (p) and an electron (e$$-$$) are observed as the decay products of the neutron. Therefore, considering the decay of a neutron as a two-body decay process, it was predicted theoretically that the kinetic energy of the electron should be a constant. But experimentally, it was observed that the electron kinetic energy has continuous spectrum. Considering a three-body decay process, that is, n $$\to$$ p + e$$-$$ + $${\overline v _e}$$, around 1930, Pauli explained the observed electron energy spectrum. Assuming the anti-neutrino ($${\overline v _e}$$) to be massless and possessing negligible energy, and the neutron to be at rest, momentum and energy conservation principles are applied. From this calculation, the maximum kinetic energy of the electron is 0.8 $$\times$$ 10$^{6}$ eV. The kinetic energy carried by the proton is only the recoil energy.
+
+What is the maximum energy of the anti-neutrino?","The $$\beta$$-decay process, discovered in around 1900, is basically the decay of a neutron (n). In the laboratory, a proton (p) and an electron (e$^{-}$) are observed as the decay products of the neutron. Therefore, considering the decay of a neutron as a two-body decay process, it was predicted theoretically that the kinetic energy of the electron should be a constant. But experimentally, it was observed that the electron kinetic energy has continuous spectrum. Considering a three-body decay process, that is, n $$\to$$ p + e$^{-}$ + $${\overline v _e}$$, around 1930, Pauli explained the observed electron energy spectrum. Assuming the anti-neutrino ($${\overline v _e}$$) to be massless and possessing negligible energy, and the neutron to be at rest, momentum and energy conservation principles are applied. From this calculation, the maximum kinetic energy of the electron is 0.8 $$\times$$ 10$^{6}$ eV. The kinetic energy carried by the proton is only the recoil energy.
+
+What is the maximum energy of the anti-neutrino?"
+jee-advanced,jee-adv-iit-jee-2012-paper-2-offline-003,questionText,public/examgroups/jee/jee-advanced/physics/modern-physics/atoms-and-nuclei.json,12,2,"The $$\beta$$-decay process, discovered in around 1900, is basically the decay of a neutron (n). In the laboratory, a proton (p) and an electron (e$$-$$) are observed as the decay products of the neutron. Therefore, considering the decay of a neutron as a two-body decay process, it was predicted theoretically that the kinetic energy of the electron should be a constant. But experimentally, it was observed that the electron kinetic energy has continuous spectrum. Considering a three-body decay process, that is, n $$\to$$ p + e$$-$$ + $${\overline v _e}$$, around 1930, Pauli explained the observed electron energy spectrum. Assuming the anti-neutrino ($${\overline v _e}$$) to be massless and possessing negligible energy, and the neutron to be at rest, momentum and energy conservation principles are applied. From this calculation, the maximum kinetic energy of the electron is 0.8 $$\times$$ 10$^{6}$ eV. The kinetic energy carried by the proton is only the recoil energy.
+
+If the anti-neutrino had a mass of 3 eV/c$^{2}$ (where c is the speed of light) instead of zero mass, what should be the range of the kinetic energy, K, of the electron?","The $$\beta$$-decay process, discovered in around 1900, is basically the decay of a neutron (n). In the laboratory, a proton (p) and an electron (e$^{-}$) are observed as the decay products of the neutron. Therefore, considering the decay of a neutron as a two-body decay process, it was predicted theoretically that the kinetic energy of the electron should be a constant. But experimentally, it was observed that the electron kinetic energy has continuous spectrum. Considering a three-body decay process, that is, n $$\to$$ p + e$^{-}$ + $${\overline v _e}$$, around 1930, Pauli explained the observed electron energy spectrum. Assuming the anti-neutrino ($${\overline v _e}$$) to be massless and possessing negligible energy, and the neutron to be at rest, momentum and energy conservation principles are applied. From this calculation, the maximum kinetic energy of the electron is 0.8 $$\times$$ 10$^{6}$ eV. The kinetic energy carried by the proton is only the recoil energy.
+
+If the anti-neutrino had a mass of 3 eV/c$^{2}$ (where c is the speed of light) instead of zero mass, what should be the range of the kinetic energy, K, of the electron?"
+jee-advanced,jee-adv-jee-advanced-2013-paper-1-offline-036,questionText,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/solid-state.json,9,2,"The arrangement of X$$-$$ ions around A$^{+}$ ion in solid AX is given in the figure (not drawn to scale). If the radius of X$$-$$ is 250 pm, the radius of A$^{+}$ is
+
+![fig](/question-assets/jee-advanced-pyq/medriid_e09938792c420acbf121f958.jpg)","The arrangement of X$^{-}$ ions around A$^{+}$ ion in solid AX is given in the figure (not drawn to scale). If the radius of X$^{-}$ is 250 pm, the radius of A$^{+}$ is
+
+![fig](/question-assets/jee-advanced-pyq/medriid_e09938792c420acbf121f958.jpg)"
+jee-advanced,jee-adv-jee-advanced-2013-paper-1-offline-036,explanation,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/solid-state.json,9,3,"From the figure, it can be seen that the cation A$^{+}$ occupies octahedral void formed by the anion X$$-$$. The radius ratio for an octahedral void is rA$^{+}$ / rX$$-$$ = 0.414. Now, given that the radius of anion X$$-$$ is 250 pm, so the radius of A$^{+}$ is
+
+rA$^{+}$ = 0.414 $$\times$$ 250 = 103.50 $$ \simeq $$ 104 pm","From the figure, it can be seen that the cation A$^{+}$ occupies octahedral void formed by the anion X$^{-}$. The radius ratio for an octahedral void is rA$^{+}$ / rX$^{-}$ = 0.414. Now, given that the radius of anion X$^{-}$ is 250 pm, so the radius of A$^{+}$ is
+
+rA$^{+}$ = 0.414 $$\times$$ 250 = 103.50 $$ \simeq $$ 104 pm"
+jee-advanced,jee-adv-jee-advanced-2014-paper-1-offline-034,explanation,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/p-block-elements.json,55,1,"(a) It does not undergo self ionisation in water but accepts an electron pair from water, so it behaves as weak monobasic acid
+
+H$_{3}$BO$_{3}$ + H$_{2}$O $$\rightleftharpoons$$ B(OH)$$_4^ - $$ + H$^{+}$
+
+Hence, (a) is incorrect.
+
+(b) When treated with 1, 2-dihydroxy or polyhydroxy compounds, they form chelate (ring complex) which effectively remove [B(OH)$_{4}$]$$-$$ species from solution and thereby produce maximum number of H$_{3}$O$^{+}$ or H$^{+}$ ions, i.e., results in increased acidity.
+
+(c) Baric acid crystallises in a layer structure in which planar triangular BO$$_3^{3 - }$$ ions are bonded together through hydrogen bonds.
+
+(d) In water the pK$_{a}$ value of H$_{3}$BO$_{3}$ is 9.25
+
+H$_{3}$BO$_{3}$ + H$_{2}$O $$\rightleftharpoons$$ B(OH)$$_4^ - $$ + H$^{+}$ ; pK$_{a}$ = 9.25
+
+So, it is weak electrolyte in water.","(a) It does not undergo self ionisation in water but accepts an electron pair from water, so it behaves as weak monobasic acid
+
+H$_{3}$BO$_{3}$ + H$_{2}$O $$\rightleftharpoons$$ B(OH)$$_4^ - $$ + H$^{+}$
+
+Hence, (a) is incorrect.
+
+(b) When treated with 1, 2-dihydroxy or polyhydroxy compounds, they form chelate (ring complex) which effectively remove [B(OH)$_{4}$]$^{-}$ species from solution and thereby produce maximum number of H$_{3}$O$^{+}$ or H$^{+}$ ions, i.e., results in increased acidity.
+
+(c) Baric acid crystallises in a layer structure in which planar triangular BO$$_3^{3 - }$$ ions are bonded together through hydrogen bonds.
+
+(d) In water the pK$_{a}$ value of H$_{3}$BO$_{3}$ is 9.25
+
+H$_{3}$BO$_{3}$ + H$_{2}$O $$\rightleftharpoons$$ B(OH)$$_4^ - $$ + H$^{+}$ ; pK$_{a}$ = 9.25
+
+So, it is weak electrolyte in water."
+jee-advanced,jee-adv-jee-advanced-2014-paper-1-offline-035,explanation,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/redox-reactions.json,17,2,"Acidified K$_{2}$Cr$_{2}$O$_{7}$, CuSO$_{4}$, H$_{2}$O$_{2}$, Cl$_{2}$, O$_{3}$, FeCl$_{3}$ and HNO$_{3}$ oxidise aq. iodide to iodine. Alkaline KMnO$_{4}$ oxidise aq. iodide to IO$$_3^ - $$.
+
+Na$_{2}$S$_{2}$O$_{3}$ is a strong reducing agent which on reaction with I$_{2}$ produces I$$-$$.
+
+Na$_{2}$S$_{2}$O$_{3}$ + I$_{2}$ $$\to$$ 2I$$-$$ + Na$_{2}$S$_{4}$O$_{6}$
+
+Therefore, no reaction takes place between Na$_{2}$S$_{2}$O$_{3}$ and iodide ion. Hence, correct integer is (7).","Acidified K$_{2}$Cr$_{2}$O$_{7}$, CuSO$_{4}$, H$_{2}$O$_{2}$, Cl$_{2}$, O$_{3}$, FeCl$_{3}$ and HNO$_{3}$ oxidise aq. iodide to iodine. Alkaline KMnO$_{4}$ oxidise aq. iodide to IO$$_3^ - $$.
+
+Na$_{2}$S$_{2}$O$_{3}$ is a strong reducing agent which on reaction with I$_{2}$ produces I$^{-}$.
+
+Na$_{2}$S$_{2}$O$_{3}$ + I$_{2}$ $$\to$$ 2I$^{-}$ + Na$_{2}$S$_{4}$O$_{6}$
+
+Therefore, no reaction takes place between Na$_{2}$S$_{2}$O$_{3}$ and iodide ion. Hence, correct integer is (7)."
+jee-advanced,jee-adv-jee-advanced-2014-paper-1-offline-036,explanation,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/redox-reactions.json,21,1,"Oxidation half-reaction,
+
+$$2{I^ - } \to {I_2} + 2{e^ - }$$ .... (i)
+
+Here, I$$-$$ is converted into I$_{2}$. Oxidation number of I is increasing from $$-$$1 to 0 hence, this is a type of oxidation reaction.
+
+Reduction half-reaction
+
+$$6{H^ + } + ClO_3^ - + 6{e^ - } \to C{l^ - } + 3{H_2}O$$ ..... (ii)
+
+Here, H$_{2}$O releases as a product. Hence, option (d) is correct.
+
+Multiplying equation (i) by 3 and adding in equation (ii)
+
+![fig](/question-assets/jee-advanced-pyq/img_06e88f475dad47ff37412f8a.png)
+
+Stoichiometric coefficient of $$HSO_4^ - $$ is 6.
+
+Hence, option (a), (b) and (d) are correct.","Oxidation half-reaction,
+
+$$2{I^ - } \to {I_2} + 2{e^ - }$$ .... (i)
+
+Here, I$^{-}$ is converted into I$_{2}$. Oxidation number of I is increasing from $$-$$1 to 0 hence, this is a type of oxidation reaction.
+
+Reduction half-reaction
+
+$$6{H^ + } + ClO_3^ - + 6{e^ - } \to C{l^ - } + 3{H_2}O$$ ..... (ii)
+
+Here, H$_{2}$O releases as a product. Hence, option (d) is correct.
+
+Multiplying equation (i) by 3 and adding in equation (ii)
+
+![fig](/question-assets/jee-advanced-pyq/img_06e88f475dad47ff37412f8a.png)
+
+Stoichiometric coefficient of $$HSO_4^ - $$ is 6.
+
+Hence, option (a), (b) and (d) are correct."
+jee-advanced,jee-adv-jee-advanced-2014-paper-1-offline-052,explanation,public/examgroups/jee/jee-advanced/mathematics/calculus/limits-continuity-and-differentiability.json,52,2,"Given that $$f:(a,b) \to [1,\infty )$$
+
+and $$g(x) = \left\{ {\matrix{
+ 0 & , & {x < a} \cr
+ {\int_a^x {f(t)dt} } & , & {a \le x \le b} \cr
+ {\int_a^b {f(t)dt} } & , & {x > b} \cr
+
+ } } \right.$$
+
+Now, $$g({a^ - }) = 0 = g({a^ + }) = g(a)$$
+
+[as $$g({a^ + }) = \mathop {\lim }\limits_{x \to {a^ + }} \int_a^x {f(t)dt = 0} $$ and $$g(a) = \int_a^a {f(t)dt = 0} $$]
+
+$$g({b^ - }) = g({b^ + }) = g(b) = \int_a^b {f(t)dt} $$
+
+$$\Rightarrow$$ g is continuous, $$\forall$$x$$\in$$R.
+
+Now, $$g'(x) = \left\{ {\matrix{
+ 0 & , & {x < a} \cr
+ {f(x)} & , & {a < x < b} \cr
+ 0 & , & {x > b} \cr
+
+ } } \right.$$
+
+g'(a$$-$$) = 0 but g'(a$^{+}$) = f(a) $$\ge$$ 1
+
+[$$\because$$ Range of f(x) is [1, $$\infty$$), $$\forall$$ x $$\in$$[a, b]]
+
+$$\Rightarrow$$ g is non-differentiable at x = a
+
+and g'(b$^{+}$) = 0
+
+but g'(b$$-$$) = f(b) $$\ge$$ 1
+
+$$\Rightarrow$$ g is not differentiable at x = b.","Given that $$f:(a,b) \to [1,\infty )$$
+
+and $$g(x) = \left\{ {\matrix{
+ 0 & , & {x < a} \cr
+ {\int_a^x {f(t)dt} } & , & {a \le x \le b} \cr
+ {\int_a^b {f(t)dt} } & , & {x > b} \cr
+
+ } } \right.$$
+
+Now, $$g({a^ - }) = 0 = g({a^ + }) = g(a)$$
+
+[as $$g({a^ + }) = \mathop {\lim }\limits_{x \to {a^ + }} \int_a^x {f(t)dt = 0} $$ and $$g(a) = \int_a^a {f(t)dt = 0} $$]
+
+$$g({b^ - }) = g({b^ + }) = g(b) = \int_a^b {f(t)dt} $$
+
+$$\Rightarrow$$ g is continuous, $$\forall$$x$$\in$$R.
+
+Now, $$g'(x) = \left\{ {\matrix{
+ 0 & , & {x < a} \cr
+ {f(x)} & , & {a < x < b} \cr
+ 0 & , & {x > b} \cr
+
+ } } \right.$$
+
+g'(a$^{-}$) = 0 but g'(a$^{+}$) = f(a) $$\ge$$ 1
+
+[$$\because$$ Range of f(x) is [1, $$\infty$$), $$\forall$$ x $$\in$$[a, b]]
+
+$$\Rightarrow$$ g is non-differentiable at x = a
+
+and g'(b$^{+}$) = 0
+
+but g'(b$^{-}$) = f(b) $$\ge$$ 1
+
+$$\Rightarrow$$ g is not differentiable at x = b."
+jee-advanced,jee-adv-jee-advanced-2015-paper-1-offline-001,explanation,public/examgroups/jee/jee-advanced/physics/modern-physics/atoms-and-nuclei.json,6,2,"The nuclear fusion is responsible for energy production in stars via fusion of hydrogen nuclei into helium nuclei. In sun, the fusion takes place dominantly by proton-proton cycle, $$4_1^1H \to _2^4He + 2{e^ + } + 2\nu + 2\gamma $$. The neutrino ($$\nu $$) and $$\gamma$$-rays emissions are parts of this fusion reaction.
+
+The uranium based fission reactions involve absorption of thermal neutrons by $${}_{92}^{235}$$U nuclei to produce the highly fissionable $${}_{92}^{236}$$U nuclei. This nuclei then fissions into two parts e.g., $${}_{92}^{236}$$U $$\to$$ $${}_{63}^{137}$$I + $${}_{39}^{97}$$Y + 2n. The fission fragments are unstable and undergo $$\beta$$-decay to reduce their neutron to proton ratio. The fragments are generally formed in excited states and consequently emit $$\gamma$$-rays. The heavy water (D$_{2}$O) is used as a moderator to slow down the fast moving neutrons.
+
+In $$\beta$$-decay, a neutron is converted into a proton. In this process, an electron and an antineutrino are created and emitted from the nucleus, n $$\to$$ p + e$$-$$ + $$\overline v $$. The $$\beta$$-decay in $${}_{27}^{60}$$Co $$\to$$ $${}_{28}^{60}$$Ni + e$$-$$ + $$\overline v $$. The daughter nuclei $${}_{28}^{60}$$Ni is formed in excited state and comes to ground state by $$\gamma$$-ray emission.
+
+The $$\gamma$$-rays are high energy electromagnetic rays. These rays are generally emitted when a nuclei in excited state (high energy) makes a transition to a lower state (low energy).","The nuclear fusion is responsible for energy production in stars via fusion of hydrogen nuclei into helium nuclei. In sun, the fusion takes place dominantly by proton-proton cycle, $$4_1^1H \to _2^4He + 2{e^ + } + 2\nu + 2\gamma $$. The neutrino ($$\nu $$) and $$\gamma$$-rays emissions are parts of this fusion reaction.
+
+The uranium based fission reactions involve absorption of thermal neutrons by $${}_{92}^{235}$$U nuclei to produce the highly fissionable $${}_{92}^{236}$$U nuclei. This nuclei then fissions into two parts e.g., $${}_{92}^{236}$$U $$\to$$ $${}_{63}^{137}$$I + $${}_{39}^{97}$$Y + 2n. The fission fragments are unstable and undergo $$\beta$$-decay to reduce their neutron to proton ratio. The fragments are generally formed in excited states and consequently emit $$\gamma$$-rays. The heavy water (D$_{2}$O) is used as a moderator to slow down the fast moving neutrons.
+
+In $$\beta$$-decay, a neutron is converted into a proton. In this process, an electron and an antineutrino are created and emitted from the nucleus, n $$\to$$ p + e$^{-}$ + $$\overline v $$. The $$\beta$$-decay in $${}_{27}^{60}$$Co $$\to$$ $${}_{28}^{60}$$Ni + e$^{-}$ + $$\overline v $$. The daughter nuclei $${}_{28}^{60}$$Ni is formed in excited state and comes to ground state by $$\gamma$$-ray emission.
+
+The $$\gamma$$-rays are high energy electromagnetic rays. These rays are generally emitted when a nuclei in excited state (high energy) makes a transition to a lower state (low energy)."
+jee-advanced,jee-adv-jee-advanced-2015-paper-1-offline-028,questionText,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,11,2,"For the octahedral complexes of Fe$^{3+}$ in SCN$$-$$ (thiocyana-to-S) and in CN$$-$$ ligand environments, the difference between the spin-only magnetic moments in Bohr magnetons (when approximated to the nearest integer) is __________.
+
+[Atomic number Fe = 26]","For the octahedral complexes of Fe$^{3+}$ in SCN$^{-}$ (thiocyana-to-S) and in CN$^{-}$ ligand environments, the difference between the spin-only magnetic moments in Bohr magnetons (when approximated to the nearest integer) is __________.
+
+[Atomic number Fe = 26]"
+jee-advanced,jee-adv-jee-advanced-2015-paper-1-offline-028,explanation,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,11,2,"The spin only magnetic moment is given by $$\mu = \sqrt {n(n + 1)} $$, where n is the number of unpaired electrons.
+
+Fe$^{3+}$ complex with weak field ligand SCN$$-$$ contains five unpaired electrons.
+
+![fig](/question-assets/jee-advanced-pyq/img_90f772e7f384a9a1d196cb22.png)
+
+Therefore, $$\mu$$ = 5.9 BM.
+
+Fe$^{3+}$ complex with strong field ligand CN$$-$$ contains one unpaired electron.
+
+![fig](/question-assets/jee-advanced-pyq/img_5d91ccc36300c4351f29ff3f.png)
+
+Therefore, $$\mu$$ = 1.73 BM.
+
+Thus, the difference in spin only magnetic moment is $$\approx$$ 4.","The spin only magnetic moment is given by $$\mu = \sqrt {n(n + 1)} $$, where n is the number of unpaired electrons.
+
+Fe$^{3+}$ complex with weak field ligand SCN$^{-}$ contains five unpaired electrons.
+
+![fig](/question-assets/jee-advanced-pyq/img_90f772e7f384a9a1d196cb22.png)
+
+Therefore, $$\mu$$ = 5.9 BM.
+
+Fe$^{3+}$ complex with strong field ligand CN$^{-}$ contains one unpaired electron.
+
+![fig](/question-assets/jee-advanced-pyq/img_5d91ccc36300c4351f29ff3f.png)
+
+Therefore, $$\mu$$ = 1.73 BM.
+
+Thus, the difference in spin only magnetic moment is $$\approx$$ 4."
+jee-advanced,jee-adv-jee-advanced-2015-paper-1-offline-033,explanation,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/isolation-of-elements.json,8,1,"(a) is wrong statement. Impure copper is set as anode where copper is oxidized to Cu$^{2+}$ and goes into electrolytic solutions.
+
+(b) CuSO$_{4}$ is used as an electrolyte in purification process.
+
+(c) Pure copper is deposited at cathode as : Cu$^{2+}$ + 2e$$-$$ $$\to$$ Cu : (At cathode)
+
+(d) Less active metals like Ag, Au etc. settle down as anode mud.","(a) is wrong statement. Impure copper is set as anode where copper is oxidized to Cu$^{2+}$ and goes into electrolytic solutions.
+
+(b) CuSO$_{4}$ is used as an electrolyte in purification process.
+
+(c) Pure copper is deposited at cathode as : Cu$^{2+}$ + 2e$^{-}$ $$\to$$ Cu : (At cathode)
+
+(d) Less active metals like Ag, Au etc. settle down as anode mud."
+jee-advanced,jee-adv-jee-advanced-2015-paper-2-offline-029,questionText,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,10,1,"Among the complex ions, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$Cl$_{2}$]$^{+}$, [CrCl$_{2}$(C$_{2}$O$_{4}$)$_{2}$]$^{3-}$, [Fe(H$_{2}$O)$_{4}$)OH)$_{2}$]$^{+}$, [Fe(NH$_{3}$)$_{2}$(CN)$_{4}$]$$-$$, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$(NH$_{3}$)Cl]$^{2+}$ and [Co(NH$_{3}$)$_{4}$(H$_{2}$O)Cl]$^{2+}$, the number of complex ions that shows cis-trans isomerism is ______________.","Among the complex ions, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$Cl$_{2}$]$^{+}$, [CrCl$_{2}$(C$_{2}$O$_{4}$)$_{2}$]$^{3-}$, [Fe(H$_{2}$O)$_{4}$)OH)$_{2}$]$^{+}$, [Fe(NH$_{3}$)$_{2}$(CN)$_{4}$]$^{-}$, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$(NH$_{3}$)Cl]$^{2+}$ and [Co(NH$_{3}$)$_{4}$(H$_{2}$O)Cl]$^{2+}$, the number of complex ions that shows cis-trans isomerism is ______________."
+jee-advanced,jee-adv-jee-advanced-2018-paper-1-offline-033,explanation,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/solid-state.json,1,1,"The unit cell of initial structure of ionic solid MX looks like
+
+![fig](/question-assets/jee-advanced-pyq/img_d8466d7aa02defef586943ef.jpg)
+
+In NaCl type of solids cations (Na$^{+}$) occupy the octahedral voids while anions (Cl$$-$$) occupy the face centre positions.
+
+However, as per the demand of problem the position of cations and anions are swapped.
+
+We also know that (for 1 unit cell)
+
+(A) Total number of atoms at FCC = 4
+
+(B) Total number of octahedral voids = 4 (as no. of atoms at FCC = No. of octahedral voids)
+
+Now taking the conditions one by one
+
+(i) If we remove all the anions except the central one than number of left anions.
+
+= 4 $$-$ 3 = 1
+
+(ii) If we replace all the face centred cations by anions than effective number of cations will be = 4 $$-$$ 3 = 1 Likewise effective number of anions will be = 1 + 3 = 4
+
+(iii) If we remove all the corner cations then effective number of cations will be 1 $$-$$ 1 = 0
+
+(iv) If we replace central anion with cation then effective number of cations will be 0 + 1 = 1 Likewise effective number of anions will be 4 $$-$$ 1 = 3
+
+Thus, as the final outcome, total number of cations present in Z after fulfilling all the four sequential instructions = 1 Likewise, total number of anions = 3
+
+Hence, the value of $${{Number\,of\,anions} \over {Number\,of\,cations}} = {3 \over 1} = 3$$","The unit cell of initial structure of ionic solid MX looks like
+
+![fig](/question-assets/jee-advanced-pyq/img_d8466d7aa02defef586943ef.jpg)
+
+In NaCl type of solids cations (Na$^{+}$) occupy the octahedral voids while anions (Cl$^{-}$) occupy the face centre positions.
+
+However, as per the demand of problem the position of cations and anions are swapped.
+
+We also know that (for 1 unit cell)
+
+(A) Total number of atoms at FCC = 4
+
+(B) Total number of octahedral voids = 4 (as no. of atoms at FCC = No. of octahedral voids)
+
+Now taking the conditions one by one
+
+(i) If we remove all the anions except the central one than number of left anions.
+
+= 4 $$-$ 3 = 1
+
+(ii) If we replace all the face centred cations by anions than effective number of cations will be = 4 $$-$$ 3 = 1 Likewise effective number of anions will be = 1 + 3 = 4
+
+(iii) If we remove all the corner cations then effective number of cations will be 1 $$-$$ 1 = 0
+
+(iv) If we replace central anion with cation then effective number of cations will be 0 + 1 = 1 Likewise effective number of anions will be 4 $$-$$ 1 = 3
+
+Thus, as the final outcome, total number of cations present in Z after fulfilling all the four sequential instructions = 1 Likewise, total number of anions = 3
+
+Hence, the value of $${{Number\,of\,anions} \over {Number\,of\,cations}} = {3 \over 1} = 3$$"
+jee-advanced,jee-adv-jee-advanced-2019-paper-2-offline-029,questionText,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/isolation-of-elements.json,6,1,"The cyanide process of gold extraction involves leaching out gold from its ore with CN$$-$$ in the presence of Q in water to form R. Subsequently, R is treated with T to obtain Au and Z. Choose the correct option(s).","The cyanide process of gold extraction involves leaching out gold from its ore with CN$^{-}$ in the presence of Q in water to form R. Subsequently, R is treated with T to obtain Au and Z. Choose the correct option(s)."
+jee-advanced,jee-adv-jee-advanced-2020-paper-1-offline-027,options[0],public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,47,1,[FeCl$_{4}$]$$-$$ has tetrahedral geometry.,[FeCl$_{4}$]$^{-}$ has tetrahedral geometry.
+jee-advanced,jee-adv-jee-advanced-2020-paper-1-offline-027,options[2],public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,47,1,[FeCl$_{4}$]$$-$$ has higher spin-only magnetic moment than [Co(en)(NH$_{3}$)$_{2}$Cl$_{2}$]$^{+}$.,[FeCl$_{4}$]$^{-}$ has higher spin-only magnetic moment than [Co(en)(NH$_{3}$)$_{2}$Cl$_{2}$]$^{+}$.
+jee-advanced,jee-adv-jee-advanced-2020-paper-2-offline-021,explanation,public/examgroups/jee/jee-advanced/chemistry/organic-chemistry/biomolecules.json,2,2,"At pH = 2,
+
+There are two $$-$$NH$_{2}$ group, and + 1 charge on each group because all amino groups exist in the form of $$-$$NH$$_3^ \oplus $$.
+
+Therefore, |Z$_{1}$| = 2.
+
+At pH = 6,
+
+NH$_{2}$ of lysine (+ 1) (pH = 9.47) and COOH ($$-$$1) of glutamic (pH = 3.08) acid, so because of dipolar ion exists, therefore |Z$_{2}$| = 0.
+
+At pH = 11,
+
+COOH of glutamic acid has ($$-$$1), COOH of lysine ($$-$$1) and OH of phenol ($$-$$1).
+
+Therefore, |Z$_{3}$| = |$$-$$3| = 3 (All COOH and OH exist in the form of $$-$$COO$$-$$ and $$-$$O$$-$$).
+
+$$ \therefore $$ |Z$_{1}$| + |Z$_{2}$| + |Z$_{3}$| = 2 + 0 + 3 = 5","At pH = 2,
+
+There are two $$-$$NH$_{2}$ group, and + 1 charge on each group because all amino groups exist in the form of $$-$$NH$$_3^ \oplus $$.
+
+Therefore, |Z$_{1}$| = 2.
+
+At pH = 6,
+
+NH$_{2}$ of lysine (+ 1) (pH = 9.47) and COOH ($$-$$1) of glutamic (pH = 3.08) acid, so because of dipolar ion exists, therefore |Z$_{2}$| = 0.
+
+At pH = 11,
+
+COOH of glutamic acid has ($$-$$1), COOH of lysine ($$-$$1) and OH of phenol ($$-$$1).
+
+Therefore, |Z$_{3}$| = |$$-$$3| = 3 (All COOH and OH exist in the form of $$-$$COO$^{-}$ and $$-$$O$^{-}$).
+
+$$ \therefore $$ |Z$_{1}$| + |Z$_{2}$| + |Z$_{3}$| = 2 + 0 + 3 = 5"
+jee-advanced,jee-adv-jee-advanced-2020-paper-2-offline-032,options[2],public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/redox-reactions.json,19,1,A solution of PbCl$_{2}$ in HCl contains Pb$^{2+}$ and Cl$$-$$ ions.,A solution of PbCl$_{2}$ in HCl contains Pb$^{2+}$ and Cl$^{-}$ ions.
+jee-advanced,jee-adv-jee-advanced-2021-paper-1-online-026,questionText,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,19,1,"The calculated spin only magnetic moments of [
+Cr(NH$_{3}$)$_{6}$]$^{3+}$ and [CuF$_{6}$]3$$-$$ in BM, respectively, are
+
+(Atomic numbers of Cr and Cu are 24 and 29, respectively)","The calculated spin only magnetic moments of [
+Cr(NH$_{3}$)$_{6}$]$^{3+}$ and [CuF$_{6}$]3$^{-}$ in BM, respectively, are
+
+(Atomic numbers of Cr and Cu are 24 and 29, respectively)"
+jee-advanced,jee-adv-jee-advanced-2021-paper-1-online-026,explanation,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,19,1,"$${[Cr{(N{H_3})_6}]^{3 + }}$$
+
+Atomic number of Cr = 24
+
+Electron configuration of Cr = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{5}$ 4s$^{1}$
+
+Electronic configuration of Cr$^{3+}$ = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{3}$ 4s$^{0}$
+
+NH$_{3}$ is a weak field ligand. The splitting of d-orbital occur.
+
+![fig](/question-assets/jee-advanced-pyq/img_9483cf58592bc06e1a5a9529.png)
+
+Number of unpaired electrons, n = 3
+
+Magnetic moment (spin only), $${\mu _s} = \sqrt {n(n + 2)} BM$$
+
+$$ = \sqrt {3(3 + 2)} = \sqrt {3 \times 5} = \sqrt {15} = 3.87BM$$
+
+$${[Cu{F_6}]^{3 - }}$$ Atomic number of Cu = 29
+
+Electronic configuration of Cu = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{10}$ 4s$^{1}$
+
+Electronic configuration of Cu$^{2+}$ = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{8}$ 4s$^{0}$
+
+F$$-$$ is a weak field ligand, so splitting of d-orbitals occur as follows:
+
+![fig](/question-assets/jee-advanced-pyq/img_3d00537e74cafeb62a0d1e4c.png)
+
+Number of unpaired electrons, n = 2
+
+Spin only magnetic moment, $${\mu _s} = \sqrt {n(n + 2)} BM$$
+
+$$ = \sqrt {2(2 + 2)} = \sqrt {2 \times 4} = 2\sqrt 2 = 2.84BM$$","$${[Cr{(N{H_3})_6}]^{3 + }}$$
+
+Atomic number of Cr = 24
+
+Electron configuration of Cr = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{5}$ 4s$^{1}$
+
+Electronic configuration of Cr$^{3+}$ = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{3}$ 4s$^{0}$
+
+NH$_{3}$ is a weak field ligand. The splitting of d-orbital occur.
+
+![fig](/question-assets/jee-advanced-pyq/img_9483cf58592bc06e1a5a9529.png)
+
+Number of unpaired electrons, n = 3
+
+Magnetic moment (spin only), $${\mu _s} = \sqrt {n(n + 2)} BM$$
+
+$$ = \sqrt {3(3 + 2)} = \sqrt {3 \times 5} = \sqrt {15} = 3.87BM$$
+
+$${[Cu{F_6}]^{3 - }}$$ Atomic number of Cu = 29
+
+Electronic configuration of Cu = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{10}$ 4s$^{1}$
+
+Electronic configuration of Cu$^{2+}$ = 1s$^{2}$ 2s$^{2}$ 2p$^{6}$ 3s$^{2}$ 3p$^{6}$ 3d$^{8}$ 4s$^{0}$
+
+F$^{-}$ is a weak field ligand, so splitting of d-orbitals occur as follows:
+
+![fig](/question-assets/jee-advanced-pyq/img_3d00537e74cafeb62a0d1e4c.png)
+
+Number of unpaired electrons, n = 2
+
+Spin only magnetic moment, $${\mu _s} = \sqrt {n(n + 2)} BM$$
+
+$$ = \sqrt {2(2 + 2)} = \sqrt {2 \times 4} = 2\sqrt 2 = 2.84BM$$"
+jee-advanced,jee-adv-jee-advanced-2021-paper-2-online-030,questionText,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/electrochemistry.json,14,1,"Some standard electrode potentials at 298 K are given below :
+
+Pb$^{2+}$ /Pb = $$- $$0.13 V
+
+Ni$^{2+}$ /Ni = $$-$$ 0.24 V
+
+Cd$^{2+}$ /Cd = $$-$$ 0.40 V
+
+Fe$^{2+}$ /Fe = $$-$$ 0.44 V
+
+To a solution containing 0.001 M of X$^{2+}$ and 0.1 M of Y$^{2+}$, the metal rods X and Y are inserted (at 298 K) and connected by a conducting wire. This resulted in dissolution of X. The correct combination(s) of X and Y, respectively, is(are)
+
+(Given : Gas constant, R = 8.314 J K$$-$$ mol$^{-1}$, Faraday constant, F = 96500 C mol$^{-1}$)","Some standard electrode potentials at 298 K are given below :
+
+Pb$^{2+}$ /Pb = $$- $$0.13 V
+
+Ni$^{2+}$ /Ni = $$-$$ 0.24 V
+
+Cd$^{2+}$ /Cd = $$-$$ 0.40 V
+
+Fe$^{2+}$ /Fe = $$-$$ 0.44 V
+
+To a solution containing 0.001 M of X$^{2+}$ and 0.1 M of Y$^{2+}$, the metal rods X and Y are inserted (at 298 K) and connected by a conducting wire. This resulted in dissolution of X. The correct combination(s) of X and Y, respectively, is(are)
+
+(Given : Gas constant, R = 8.314 J K$^{-}$ mol$^{-1}$, Faraday constant, F = 96500 C mol$^{-1}$)"

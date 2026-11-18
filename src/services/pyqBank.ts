@@ -104,6 +104,24 @@ export async function forgetPyqBankCache(exam?: string): Promise<void> {
   await Promise.all(['All', 'JEE Main', 'NEET UG', 'JEE Advanced'].map((e) => idbDelete(cacheKey(e))));
 }
 
+/** Merge a refreshed directory while retaining this user's unsynced uploads.
+ * A newly downloaded directory may describe updated questions, so hydrated
+ * copies from an older version must not shadow its stubs. */
+export function mergeBankDirectory(
+  previous: Question[], incoming: Question[], userId: string, preserveHydrated: boolean,
+): Question[] {
+  const previousById = new Map(previous.map((q) => [q.id, q]));
+  const serverIds = new Set(incoming.map((q) => q.id));
+  const merged = incoming.map((q) => {
+    const old = previousById.get(q.id);
+    return preserveHydrated && old && isQuestionStub(q) && !isQuestionStub(old) ? { ...q, ...old } : q;
+  });
+  const ownUnsynced = previous.filter(
+    (q) => !serverIds.has(q.id) && (q.authorId === userId || q.teacherId === userId),
+  );
+  return ownUnsynced.length ? [...ownUnsynced, ...merged] : merged;
+}
+
 /* ------------------------------------------------------------------ hydrate */
 
 const inflight = new Map<string, Promise<Question | null>>();

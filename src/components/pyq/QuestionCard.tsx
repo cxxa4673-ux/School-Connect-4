@@ -3,6 +3,7 @@ import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionHasKey } from '../../lib/preparation';
+import { isOfficialBonus } from '../../lib/officialBonus';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
@@ -54,6 +55,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
     | {
         isCorrect: boolean;
         partial?: boolean;
+        bonus?: boolean;
         correctOptionIndex?: number;
         correctOptionIndices?: number[];
         explanation?: string;
@@ -78,18 +80,20 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   // Official-paper explanations must come from the admin-verified upload,
   // never from a generated guess (especially when the safe list hides the key).
   const isDatedNeetPyq = isDatedNeetPaperLabel(q.examType, q.shiftOrSet);
-  const effectiveCorrectIdx = keyKnown
+  const effectiveCorrectIdx = check?.bonus ? undefined : keyKnown
     ? q.correctOptionIndex
     : check?.correctOptionIndex;
   // The full key for a Category III question: local array → local scalar →
   // the key the server returned with the verdict.
-  const effectiveCorrectSet = isMulti
+  const effectiveCorrectSet = check?.bonus ? [] : isMulti
     ? (normalizeIndices(q.correctOptionIndices).length
         ? normalizeIndices(q.correctOptionIndices)
         : check?.correctOptionIndices?.length
           ? normalizeIndices(check.correctOptionIndices)
           : normalizeIndices(effectiveCorrectIdx))
-    : [];
+    : check?.correctOptionIndices?.length
+      ? normalizeIndices(check.correctOptionIndices)
+      : normalizeIndices(effectiveCorrectIdx);
   const isPartial = check?.partial === true;
   // Options lock once the answer is graded — but a Category III answer is a SET,
   // so a multi question must stay tickable until "Check answer" is pressed
@@ -126,10 +130,12 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             ? { selectedOptions: selectedSet }
             : { numericalAnswer: selectedScalar, selectedOption: selectedScalar }, { full: 1, negative: 0 })
           : undefined;
-        const correct = local?.outcome === 'correct';
+        const bonus = isOfficialBonus(question.id, question.questionType, question.correctOptionIndex);
+        const correct = hasChoice && (bonus || local?.outcome === 'correct');
         if (hasChoice) recordAnswer(question, multi ? selectedSet : selectedScalar!, correct);
         setCheck({
           isCorrect: correct,
+          bonus,
           partial: local?.outcome === 'partial',
           correctOptionIndex: question.correctOptionIndex,
           correctOptionIndices: multi ? resolveCorrectIndices(question) : undefined,
@@ -167,6 +173,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         setCheck({
           isCorrect: data.isCorrect === true,
           partial: data.partial === true,
+          bonus: data.bonus === true,
           correctOptionIndex:
             typeof data.correctOptionIndex === 'number'
               ? data.correctOptionIndex
@@ -346,7 +353,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               'bg-slate-800/70 border-slate-700 text-slate-200 hover:bg-slate-800 hover:border-slate-600';
 
             if (hasAnswered) {
-              const isKeyed = isMulti ? effectiveCorrectSet.includes(optIdx) : optIdx === effectiveCorrectIdx;
+              const isKeyed = effectiveCorrectSet.includes(optIdx);
               const isTicked = isMulti ? userChoices.includes(optIdx) : optIdx === userChoice;
               if (isKeyed && isTicked && isPartial) {
                 // Partially-correct Category III tick: it earned credit, so it
@@ -356,7 +363,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               } else if (isKeyed) {
                 optStyle =
                   'bg-emerald-950/60 border-emerald-500 text-emerald-200 font-bold';
-              } else if (isTicked) {
+              } else if (isTicked && !check?.bonus) {
                 optStyle =
                   'bg-rose-950/60 border-rose-500 text-rose-200 font-bold';
               } else {
@@ -381,11 +388,11 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 </span>
                 <div className="flex-1 mt-0.5 leading-snug"><RichText text={opt} /></div>
                 {hasAnswered &&
-                  (isMulti ? effectiveCorrectSet.includes(optIdx) : effectiveCorrectIdx !== undefined && optIdx === effectiveCorrectIdx) && (
+                  effectiveCorrectSet.includes(optIdx) && (
                     <CheckCircle2 className={`w-4 h-4 shrink-0 ${isPartial && (isMulti ? userChoices : [optIdx]).includes(optIdx) ? 'text-amber-400' : 'text-emerald-400'}`} />
                   )}
-                {hasAnswered &&
-                  (isMulti ? userChoices.includes(optIdx) && !effectiveCorrectSet.includes(optIdx) : optIdx === userChoice && optIdx !== effectiveCorrectIdx) && (
+                {hasAnswered && !check?.bonus &&
+                  (isMulti ? userChoices.includes(optIdx) && !effectiveCorrectSet.includes(optIdx) : optIdx === userChoice && !effectiveCorrectSet.includes(optIdx)) && (
                     <XCircle className="w-4 h-4 text-rose-400 shrink-0" />
                   )}
               </Button>
@@ -433,7 +440,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 </span>
               ) : isCorrect ? (
                 <span className="text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Correct (+4 Marks)
+                  <CheckCircle2 className="w-4 h-4" /> {check?.bonus ? 'Official bonus: marks to all' : 'Correct (+4 Marks)'}
                 </span>
               ) : isPartial ? (
                 <span className="text-amber-300 flex items-center gap-1">
@@ -490,7 +497,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               <BookOpen className="w-3.5 h-3.5 text-blue-400" />
               Detailed Answer & Solution:
             </span>
-            {isMulti && effectiveCorrectSet.length ? (
+            {!isNumerical && (isMulti || effectiveCorrectSet.length > 1) && effectiveCorrectSet.length ? (
               <div className="text-emerald-400 font-bold font-mono">
                 Correct: {optionLetters(effectiveCorrectSet)} (
                 {effectiveCorrectSet.map((i, index) => (

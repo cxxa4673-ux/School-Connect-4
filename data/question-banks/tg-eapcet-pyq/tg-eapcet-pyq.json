@@ -5113,7 +5113,7 @@
       "options": [
         "$f$",
         "$2 f$",
-        "$",
+        "$<f$",
         "$\\infty$"
       ],
       "correctOptionIndex": 3,
@@ -6625,7 +6625,7 @@
         "11"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The centres of the given circles are $C_1(1,3+\\sqrt{7})$ and $C_2(4,3)$ and corresponding radii are\n\n$$ \\begin{aligned} r_1 & =\\sqrt{1^2+(3+\\sqrt{7})^2-(8+6 \\sqrt{7})}=3 \\\\ \\text { and } r_2 & =\\sqrt{4^2+3^2-k^2}=\\sqrt{25-k^2} \\end{aligned} $$\n\nNow, $C_1 C_2=\\sqrt{(4-1)^2+(3-3-\\sqrt{7})^2}=4$\n\nClearly, $C_1 C_2\n\n$$ \\begin{aligned} & \\Rightarrow \\quad 4<3+\\sqrt{25-k^2} \\Rightarrow 1<\\sqrt{25-k^2} \\\\ & \\Rightarrow \\quad 1<25-k^2 \\Rightarrow k^2<24 \\end{aligned} $$\n\n$$ \\therefore k=0, \\pm 1, \\pm 2, \\pm 3, \\pm 4 \\quad[\\because k \\in \\mathbf{Z}] $$",
+      "explanation": "The centres of the given circles are $C_1(1,3+\\sqrt{7})$ and $C_2(4,3)$ and corresponding radii are\n\n$$ \\begin{aligned} r_1 & =\\sqrt{1^2+(3+\\sqrt{7})^2-(8+6 \\sqrt{7})}=3 \\\\ \\text { and } r_2 & =\\sqrt{4^2+3^2-k^2}=\\sqrt{25-k^2} \\end{aligned} $$\n\nNow, $C_1 C_2=\\sqrt{(4-1)^2+(3-3-\\sqrt{7})^2}=4$\n\nClearly, $C_1 C_2<r_1+r_2$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad 4<3+\\sqrt{25-k^2} \\Rightarrow 1<\\sqrt{25-k^2} \\\\ & \\Rightarrow \\quad 1<25-k^2 \\Rightarrow k^2<24 \\end{aligned} $$\n\n$$ \\therefore k=0, \\pm 1, \\pm 2, \\pm 3, \\pm 4 \\quad[\\because k \\in \\mathbf{Z}] $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -10499,7 +10499,7 @@
         "$W_1=W_3 < W_2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$\\Delta U=q+w$\n\n$\\Delta U$ will be same for path 1,2 and 3 because it depends on initial and final positions and they are same for all of them.\n\nWork done is area under $p \\Delta V$ curve. Greater the area more will be the work done. Work is a path function.\n\nSince the area under $p \\Delta V$ curve is largest for path 3 and smallest for path 1, therefore, $w_1",
+      "explanation": "$\\Delta U=q+w$\n\n$\\Delta U$ will be same for path 1,2 and 3 because it depends on initial and final positions and they are same for all of them.\n\nWork done is area under $p \\Delta V$ curve. Greater the area more will be the work done. Work is a path function.\n\nSince the area under $p \\Delta V$ curve is largest for path 3 and smallest for path 1, therefore, $w_1<w_2<w_3$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -11383,7 +11383,7 @@
         "0"
       ],
       "correctOptionIndex": 2,
-      "explanation": "At $x=-3$\n\n$$ \\begin{aligned} \\mathbf{L H L} & =\\lim _{h \\rightarrow 0} f(-3-h) \\\\ & =\\lim _{h \\rightarrow 0}(3-(-3-h))=6 \\end{aligned} $$\n\nRHL $\\lim _{h \\rightarrow 0} f(-3+h)=6 \\Rightarrow f(-3)=6$\n\n$\\Rightarrow f(x)$ is continuous at $x=-3$\n\nAt $x=3$\n\n$$ \\begin{aligned} \\mathbf{L H L} & =\\lim _{h \\rightarrow 0} f(3-h)=6 \\\\ \\mathbf{R H L} & =\\lim _{h \\rightarrow 0} f(3+h) \\\\ & =\\lim _{h \\rightarrow 0}(3+(3+h))=6 \\\\ f(3) & =6 \\end{aligned} $$\n\n$\\Rightarrow f(x)$ is continuous at $x=3$\n\n$\\therefore f(x)$ is continuous $\\forall x \\in R$\n\n$$ \\therefore \\alpha=0 $$\n\nAgain, $f(x)=\\left\\{\\begin{array}{cc}3-x, & x<-3 \\\\ 6, & -3 \\leq x \\leq 3 \\\\ 3+x, & x>3\\end{array}\\right.$\n\n$$ f^{\\prime}(x)=\\left\\{\\begin{array}{cc} -1, & x<-3 \\\\ 0, & -33 \\end{array}\\right. $$\n\n$$ \\begin{aligned} \\because \\quad f^{\\prime}\\left(-3^{-}\\right) & =-1 \\text { and } f^{\\prime}\\left(-3^{+}\\right)=0 \\\\ f^{\\prime}\\left(-3^{-}\\right) & \\neq f^{\\prime}\\left(-3^{+}\\right) \\end{aligned} $$\n\n$\\Rightarrow f(x)$ is not differentiable at $x=-3$ and $f^{\\prime}\\left(3^{-}\\right)=0$ and $f^{\\prime}\\left(3^{+}\\right)=1 \\neq f^{\\prime}\\left(3^{+}\\right)$\n\n$\\Rightarrow f(x)$ is not differentiable at $x=3$\n\n$$ \\therefore \\beta=2 $$\n\nHence, $\\alpha+\\beta=0+2=2$.",
+      "explanation": "At $x=-3$\n\n$$ \\begin{aligned} \\mathbf{L H L} & =\\lim _{h \\rightarrow 0} f(-3-h) \\\\ & =\\lim _{h \\rightarrow 0}(3-(-3-h))=6 \\end{aligned} $$\n\nRHL $\\lim _{h \\rightarrow 0} f(-3+h)=6 \\Rightarrow f(-3)=6$\n\n$\\Rightarrow f(x)$ is continuous at $x=-3$\n\nAt $x=3$\n\n$$ \\begin{aligned} \\mathbf{L H L} & =\\lim _{h \\rightarrow 0} f(3-h)=6 \\\\ \\mathbf{R H L} & =\\lim _{h \\rightarrow 0} f(3+h) \\\\ & =\\lim _{h \\rightarrow 0}(3+(3+h))=6 \\\\ f(3) & =6 \\end{aligned} $$\n\n$\\Rightarrow f(x)$ is continuous at $x=3$\n\n$\\therefore f(x)$ is continuous $\\forall x \\in R$\n\n$$ \\therefore \\alpha=0 $$\n\nAgain, $f(x)=\\left\\{\\begin{array}{cc}3-x, & x<-3 \\\\ 6, & -3 \\leq x \\leq 3 \\\\ 3+x, & x>3\\end{array}\\right.$\n\n$$ f^{\\prime}(x)=\\left\\{\\begin{array}{cc} -1, & x<-3 \\\\ 0, & -3<x<3 \\\\ 1, & x>3 \\end{array}\\right. $$\n\n$$ \\begin{aligned} \\because \\quad f^{\\prime}\\left(-3^{-}\\right) & =-1 \\text { and } f^{\\prime}\\left(-3^{+}\\right)=0 \\\\ f^{\\prime}\\left(-3^{-}\\right) & \\neq f^{\\prime}\\left(-3^{+}\\right) \\end{aligned} $$\n\n$\\Rightarrow f(x)$ is not differentiable at $x=-3$ and $f^{\\prime}\\left(3^{-}\\right)=0$ and $f^{\\prime}\\left(3^{+}\\right)=1 \\neq f^{\\prime}\\left(3^{+}\\right)$\n\n$\\Rightarrow f(x)$ is not differentiable at $x=3$\n\n$$ \\therefore \\beta=2 $$\n\nHence, $\\alpha+\\beta=0+2=2$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -14650,7 +14650,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 18Th July Morning Shift",
-      "questionText": "Let a function $f(x)$ be continuous in an interval $[a, b]$. Let $\\delta>0$ be a very small real number. Let $c \\in(a, b)$ be such that $f(c-\\delta)0$. Let $(f(\\alpha-\\delta)-f(\\alpha))(f(\\alpha+\\delta))<0 \\forall \\alpha \\in(a, b)$ and $\\alpha \\neq c$. Then,",
+      "questionText": "Let a function $f(x)$ be continuous in an interval $[a, b]$. Let $\\delta>0$ be a very small real number. Let $c \\in(a, b)$ be such that $f(c-\\delta)<f(c)$ and $f(c+\\delta)<f(c)$ for every $\\delta>0$. Let $(f(\\alpha-\\delta)-f(\\alpha))(f(\\alpha+\\delta))<0 \\forall \\alpha \\in(a, b)$ and $\\alpha \\neq c$. Then,",
       "questionType": "single_correct",
       "options": [
         "$f(x)$ has a local maximum at $c$ and a local minimum at $\\alpha$",
@@ -16184,7 +16184,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 18Th July Morning Shift",
-      "questionText": "$a x^2-4 x y-2 y^2=0$ represents a pair of lines. If $\\theta$ is the angle between these lines, $\\cos \\theta=\\frac{1}{5}$ and the possible values of ' $a$ ' are $a_1$ and $a_2\\left(a_1",
+      "questionText": "$a x^2-4 x y-2 y^2=0$ represents a pair of lines. If $\\theta$ is the angle between these lines, $\\cos \\theta=\\frac{1}{5}$ and the possible values of ' $a$ ' are $a_1$ and $a_2\\left(a_1<a_2\\right)$, then $a_1+3 a_2=$",
       "questionType": "single_correct",
       "options": [
         "11",
@@ -18793,7 +18793,7 @@
         "2"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, two equation of circles\n\n$$ x^2+y^2-16 x-20 y+164=r^2 $$\n\nand $x^2+y^2-8 x-14 y+29=0$\n\nHere, $C_1(8,10)$,\n\n$$ r_1=\\sqrt{64+100-164+r^2}=r $$\n\nand $C_2(4,7), r_2=\\sqrt{16+49-29}=6$\n\nIf two circles with centre $C_1$ and $C_2$ and radius $r_1$ and $r_2$, respectively intersect at two points, then\n\n$$ \\begin{aligned} & \\left|r_1-r_2\\right|\n\nWhen $r>6$, then $r-6<5$ and $r+6>5 r<11$ and $r>1$\n\n∴ The maximum integral value of $r=10$ When $r<6$, then\n\n$$ \\begin{gathered} 6-r<5, r+6>5 \\\\ 6-511 \\\\ 1\n\n$\\therefore r$ is not possible in this case.\n\n∴ The maximum integral value of $r$ is 10 .",
+      "explanation": "Given, two equation of circles\n\n$$ x^2+y^2-16 x-20 y+164=r^2 $$\n\nand $x^2+y^2-8 x-14 y+29=0$\n\nHere, $C_1(8,10)$,\n\n$$ r_1=\\sqrt{64+100-164+r^2}=r $$\n\nand $C_2(4,7), r_2=\\sqrt{16+49-29}=6$\n\nIf two circles with centre $C_1$ and $C_2$ and radius $r_1$ and $r_2$, respectively intersect at two points, then\n\n$$ \\begin{aligned} & \\left|r_1-r_2\\right|<C_1 C_2<r_1+r_2 \\\\ \\Rightarrow & |r-6|<\\sqrt{(8-4)^2+(10-7)^2}<r+6 \\\\ & |r-6|<5<r+6 \\end{aligned} $$\n\nWhen $r>6$, then $r-6<5$ and $r+6>5 r<11$ and $r>1$\n\n∴ The maximum integral value of $r=10$ When $r<6$, then\n\n$$ \\begin{gathered} 6-r<5, r+6>5 \\\\ 6-5<r, r>11 \\\\ 1<r \\end{gathered} $$\n\n$\\therefore r$ is not possible in this case.\n\n∴ The maximum integral value of $r$ is 10 .",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -19200,7 +19200,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Evening Shift",
-      "questionText": "If $f(x)=\\frac{1+\\sec x}{2(\\sec x-1)}$ for $0",
+      "questionText": "If $f(x)=\\frac{1+\\sec x}{2(\\sec x-1)}$ for $0<x<\\frac{\\pi}{2}$ and $f^{\\prime}(x)=f(x) \\cdot g(x)$, then $g(x)=$",
       "questionType": "single_correct",
       "options": [
         "$\\operatorname{cosec} x$",
@@ -23828,7 +23828,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Morning Shift",
-      "questionText": "Let $N$ be the set of positive integers. The number of distinct triplets $(x, y, z)$ satisfying $x, y, z \\in N, x",
+      "questionText": "Let $N$ be the set of positive integers. The number of distinct triplets $(x, y, z)$ satisfying $x, y, z \\in N, x<y<z$ and $x+y+z=12$ is",
       "questionType": "single_correct",
       "options": [
         "5",
@@ -24036,7 +24036,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 19Th July Morning Shift",
-      "questionText": "If the sides of a $\\triangle A B C$ whose perimeter is 42 are in arithmetic progression, its circumradius is $\\frac{65}{8}$ and $B",
+      "questionText": "If the sides of a $\\triangle A B C$ whose perimeter is 42 are in arithmetic progression, its circumradius is $\\frac{65}{8}$ and $B<A<C$, then $\\sin A=$",
       "questionType": "single_correct",
       "options": [
         "$\\frac{4}{13}$",
@@ -26330,7 +26330,7 @@
         "$M<0.25$",
         "$0.5>M>0.25$",
         "$M=0.25$",
-        "$0.5"
+        "$0.5<M<1.0$"
       ],
       "correctOptionIndex": 0,
       "explanation": "$w=2 \\mathrm{~g}, M$ of $\\mathrm{NaOH}=40$\n\n$V$ of solution $=200 \\mathrm{~mL}$\n\n$$ \\begin{aligned} \\text { Molarity } & =\\frac{w}{M} \\times \\frac{1000}{V(\\mathrm{~mL})} \\\\ & =\\frac{2}{40} \\times \\frac{1000}{200}=0.25 \\text { at } 25^{\\circ} \\mathrm{C} \\end{aligned} $$\n\nBut as temperature increases, water expands,\n\n∴ The volume of solution increases.\n\nHence at $90^{\\circ} \\mathrm{C}$ the molarity will be less than 0.25 .",
@@ -26827,7 +26827,7 @@
         "$2 x^2-9 x y+9 y^2+3 x-6 y+1=0$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\n$$ x^2+y^2+2 x=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nCentre of the given circle is $C_1(-1,0)$ and radius $\\left(r_1\\right)$ is 1 unit\n\n$$ x^2+y^2-2 y-3=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nCentre of the circle is $C_2(0,1)$ and radius $\\left(r_2\\right)$ is 2 units\n\n$$ \\begin{aligned} C_1 C_2 & =\\sqrt{(-1)^2+(1)^2}=\\sqrt{2} \\\\ r_1+r_2 & =1+2=3 \\text { units } \\\\ C_1 C_2 & \n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnkivaxe/ead1fde7-3d41-46c2-9d67-d41ce60cf195/d926af20-303f-11f1-b7d0-27a78f7a5d77/file-jaoe38c1mnkivaxf.png?format=png)\n\n$$ \\begin{array}{rlrl} &A C_1  =1 \\text { unit and } B C_2=2 \\text { units } \\\\ \\triangle P A C_1 & \\sim \\triangle P B C_2 \\\\ \\therefore \\quad & \\frac{P A}{P B}  =\\frac{1}{2}=\\frac{P C_1}{P C_2} \\end{array} $$\n\n$\\Rightarrow C_1 A$ is mid-point of $P C_2$. Let the coordinate of $P$ be $(h, k)$\n\n$$ \\begin{aligned} & & \\frac{h+0}{2} & =-1 \\text { and } \\frac{k+1}{2}=0 \\\\ \\Rightarrow & & h & =-2 \\text { and } k=-1 \\end{aligned} $$\n\n∴ Coordinate of $P$ is $(-2,-1)$.\n\nEquation of line passes through $(-2,-1)$ is\n\n$$ \\begin{array}{lrl}  &  y+1=m(x+2) \\\\ \\Rightarrow &  m x-y+2 m-1=0 \\\\ & \\text { As } P B \\perp B C_2, & \\\\ & \\frac{m \\times 0-1+2 m-1}{\\sqrt{1+m^2}}= \\pm 2 & \\\\ \\Rightarrow & \\frac{2(m-1)}{\\sqrt{1+m^2}}= \\pm 2 & \\\\ \\Rightarrow & \\frac{m-1}{\\sqrt{1+m^2}}= \\pm 1 & \\\\ \\Rightarrow & m^2-2 m+1=1+m^2 \\\\ \\Rightarrow & 2 m=0 \\Rightarrow m=0 \\end{array} $$\n\n∴ Equation of $P A$ is $y=-1$\n\nSlope of $C_1 C_2\\left(m_1\\right)=1$\n\n$$ \\begin{aligned} \\tan \\theta & =\\left|\\frac{1-0}{1+1 \\times 0}\\right|=1 \\\\ \\theta & =45^{\\circ} \\\\ \\angle A P M & =90^{\\circ} \\end{aligned} $$\n\nLet $m_2$ be the slope of line $P M$.\n\nEquation of line $P M$ is\n\n$$ y+1=\\frac{1}{0}(x+2) \\Rightarrow x=-2 $$\n\n∴ The combined common tangent is\n\n$$ \\begin{array}{r} (y+1)(x+2)=0 \\\\ \\Rightarrow \\quad x y+2 y+x+2=0 \\end{array} $$",
+      "explanation": "Given,\n\n$$ x^2+y^2+2 x=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$$\n\nCentre of the given circle is $C_1(-1,0)$ and radius $\\left(r_1\\right)$ is 1 unit\n\n$$ x^2+y^2-2 y-3=0 \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)$$\n\nCentre of the circle is $C_2(0,1)$ and radius $\\left(r_2\\right)$ is 2 units\n\n$$ \\begin{aligned} C_1 C_2 & =\\sqrt{(-1)^2+(1)^2}=\\sqrt{2} \\\\ r_1+r_2 & =1+2=3 \\text { units } \\\\ C_1 C_2 & <r_1+r_2 \\end{aligned}=\"\" $$<=\"\" p=\"\">\n\n![fig](https://app-content.cdn.examgoal.net/fly/500/image/jaoe38c1mnkivaxe/ead1fde7-3d41-46c2-9d67-d41ce60cf195/d926af20-303f-11f1-b7d0-27a78f7a5d77/file-jaoe38c1mnkivaxf.png?format=png)\n\n$$ \\begin{array}{rlrl} &A C_1  =1 \\text { unit and } B C_2=2 \\text { units } \\\\ \\triangle P A C_1 & \\sim \\triangle P B C_2 \\\\ \\therefore \\quad & \\frac{P A}{P B}  =\\frac{1}{2}=\\frac{P C_1}{P C_2} \\end{array} $$\n\n$\\Rightarrow C_1 A$ is mid-point of $P C_2$. Let the coordinate of $P$ be $(h, k)$\n\n$$ \\begin{aligned} & & \\frac{h+0}{2} & =-1 \\text { and } \\frac{k+1}{2}=0 \\\\ \\Rightarrow & & h & =-2 \\text { and } k=-1 \\end{aligned} $$\n\n∴ Coordinate of $P$ is $(-2,-1)$.\n\nEquation of line passes through $(-2,-1)$ is\n\n$$ \\begin{array}{lrl}  &  y+1=m(x+2) \\\\ \\Rightarrow &  m x-y+2 m-1=0 \\\\ & \\text { As } P B \\perp B C_2, & \\\\ & \\frac{m \\times 0-1+2 m-1}{\\sqrt{1+m^2}}= \\pm 2 & \\\\ \\Rightarrow & \\frac{2(m-1)}{\\sqrt{1+m^2}}= \\pm 2 & \\\\ \\Rightarrow & \\frac{m-1}{\\sqrt{1+m^2}}= \\pm 1 & \\\\ \\Rightarrow & m^2-2 m+1=1+m^2 \\\\ \\Rightarrow & 2 m=0 \\Rightarrow m=0 \\end{array} $$\n\n∴ Equation of $P A$ is $y=-1$\n\nSlope of $C_1 C_2\\left(m_1\\right)=1$\n\n$$ \\begin{aligned} \\tan \\theta & =\\left|\\frac{1-0}{1+1 \\times 0}\\right|=1 \\\\ \\theta & =45^{\\circ} \\\\ \\angle A P M & =90^{\\circ} \\end{aligned} $$\n\nLet $m_2$ be the slope of line $P M$.\n\nEquation of line $P M$ is\n\n$$ y+1=\\frac{1}{0}(x+2) \\Rightarrow x=-2 $$\n\n∴ The combined common tangent is\n\n$$ \\begin{array}{r} (y+1)(x+2)=0 \\\\ \\Rightarrow \\quad x y+2 y+x+2=0 \\end{array} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -31524,7 +31524,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 20Th July Morning Shift",
-      "questionText": "If $\\frac{3 \\pi}{4}",
+      "questionText": "If $\\frac{3 \\pi}{4}<x<\\frac{7 \\pi}{4}$, then $\\int\\left(2^x-\\sqrt{1+\\sin 2 x}+\\frac{1}{x^2}-\\frac{1}{x}\\right) d x=$",
       "questionType": "single_correct",
       "options": [
         "$\\frac{2^x}{\\log 2}-\\sin x+\\cos x-\\frac{1}{x}-\\log x+c$",
@@ -32720,7 +32720,7 @@
       "examType": "TG EAPCET",
       "year": 2022,
       "shiftOrSet": "Ts Eamcet 2022 Online 20Th July Morning Shift",
-      "questionText": "If $\\sin (A+B) \\sin (A-B)+\\cos (A+B) \\cos (A-B) =\\frac{1}{2}$ and $0",
+      "questionText": "If $\\sin (A+B) \\sin (A-B)+\\cos (A+B) \\cos (A-B) =\\frac{1}{2}$ and $0<B<\\frac{\\pi}{2}$, then $B=$",
       "questionType": "single_correct",
       "options": [
         "$\\frac{\\pi}{6}$",
@@ -32855,8 +32855,8 @@
       "options": [
         "$V_1=V_2 ; P_1=P_2$",
         "$V_1>V_2 ; P_1>P_2$",
-        "$V_1",
-        "$V_1"
+        "$V_1<V_2 ; P_1<P_2$",
+        "$V_1<V_2 ; P_1=P_2$"
       ],
       "correctOptionIndex": 3,
       "explanation": "In an ideal step-up transformer, the input voltage is denoted as $ V_1 $ and the input power as $ P_1 $. Similarly, the output voltage is $ V_2 $, and the output power is $ P_2 $.\n\nFor an ideal step-up transformer:\n\nThe output voltage ($ V_2 $) is greater than the input voltage ($ V_1 $). This means that the transformer increases the voltage at the output compared to the input.\n\nThe power in an ideal transformer is conserved, meaning there is no power loss. Therefore, the input power ($ P_1 $) is equal to the output power ($ P_2 $).\n\nIn summary, in an ideal step-up transformer, $ V_2 > V_1 $ and $ P_1 = P_2 $.",
@@ -35017,7 +35017,7 @@
         "(A) is false but (R) is true"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given that,\n\n$$ f(x)=\\frac{1}{e^x+2 e^{-x}}=\\frac{e^x}{e^{2 x}+2} $$\n\nDifferentiating on both sides w.r.t. $x$, we get\n\n$$ f^{\\prime}(x)=\\frac{\\left(e^{2 x}+2\\right) e^x-2 e^{2 x} e^x}{\\left(e^{2 x}+2\\right)^2} $$\n\nNow, $f^{\\prime}(x)=0 \\Rightarrow \\frac{\\left(e^{2 x}+2\\right) e^x-2 e^{3 x}}{\\left(e^{2 x}+2\\right)^2}=0$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad 2 e^x-e^{3 x}=0 \\\\ & \\Rightarrow \\quad e^x\\left(e^{2 x}-2\\right)=0 \\end{aligned} $$\n\nSince, $e^x \\neq 0 e^{2 x}=2 \\Rightarrow e^x=\\sqrt{2}$\n\nFor maximum\n\n$$ f(x)=\\frac{\\sqrt{2}}{2+2}=\\frac{\\sqrt{2}}{4}=\\frac{1}{2 \\sqrt{2}} $$\n\nThus, $0\n\n$\\Rightarrow C \\in R$ such that, $f(c)=\\frac{1}{3}$\n\nSo, Assertion (A) is true.\n\nand Reason ( $R$ ) is true.\n\nand Reason (R) is the correct explanation of Assertion (A).",
+      "explanation": "Given that,\n\n$$ f(x)=\\frac{1}{e^x+2 e^{-x}}=\\frac{e^x}{e^{2 x}+2} $$\n\nDifferentiating on both sides w.r.t. $x$, we get\n\n$$ f^{\\prime}(x)=\\frac{\\left(e^{2 x}+2\\right) e^x-2 e^{2 x} e^x}{\\left(e^{2 x}+2\\right)^2} $$\n\nNow, $f^{\\prime}(x)=0 \\Rightarrow \\frac{\\left(e^{2 x}+2\\right) e^x-2 e^{3 x}}{\\left(e^{2 x}+2\\right)^2}=0$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad 2 e^x-e^{3 x}=0 \\\\ & \\Rightarrow \\quad e^x\\left(e^{2 x}-2\\right)=0 \\end{aligned} $$\n\nSince, $e^x \\neq 0 e^{2 x}=2 \\Rightarrow e^x=\\sqrt{2}$\n\nFor maximum\n\n$$ f(x)=\\frac{\\sqrt{2}}{2+2}=\\frac{\\sqrt{2}}{4}=\\frac{1}{2 \\sqrt{2}} $$\n\nThus, $0<f(x) \\leq \\frac{1}{2 \\sqrt{2}} \\forall x \\in R$\n\n$\\Rightarrow C \\in R$ such that, $f(c)=\\frac{1}{3}$\n\nSo, Assertion (A) is true.\n\nand Reason ( $R$ ) is true.\n\nand Reason (R) is the correct explanation of Assertion (A).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -48372,7 +48372,7 @@
       "examType": "TG EAPCET",
       "year": 2023,
       "shiftOrSet": "Ts Eamcet 2023 Online 13Th May Morning Shift",
-      "questionText": "If $n, r$ are two positive integers such that $1 \\leq r",
+      "questionText": "If $n, r$ are two positive integers such that $1 \\leq r<n$, then ${ }^n P_{r+1}+r^2{ }^{n-1} P_{r-1}+(r+1){ }^{n-1} P_r+r^{n-1} P_{r-1}=$",
       "questionType": "single_correct",
       "options": [
         "${ }^{n+2} P_{r+2}$",
@@ -53633,7 +53633,7 @@
         "$t_2>t_1=t_3$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given,\n\nTotal volume of vessel $=15 \\mathrm{~L}$\n\n5 L water in $t_1$ time.\n\nNext 5 L water in $t_2$ time.\n\nLast 5 L water in $t_3$ time.\n\nVelocity of efflux is given by\n\n![fig](/question-assets/tg-eapcet-pyq/img_f8a83781a6a7df2437834d62.png)\n\n$$ v=\\sqrt{2 g h} $$\n\nLet, For first 5 L initial height is $h_1$\n\nFor next 5 L height is $h_2$\n\nFor last 5 L height is $h_3$\n\n$$ \\begin{array}{ll} \\text { So, } & h_1>h_2>h_3 \\\\ \\therefore & v_1>v_2>v_3 \\end{array} $$\n\nAs water flow out, the height of water level also decreases. This results in a decrease in water flow. i.e. rate of water level decrease with time.\n\nTherefore $t_1",
+      "explanation": "Given,\n\nTotal volume of vessel $=15 \\mathrm{~L}$\n\n5 L water in $t_1$ time.\n\nNext 5 L water in $t_2$ time.\n\nLast 5 L water in $t_3$ time.\n\nVelocity of efflux is given by\n\n![fig](/question-assets/tg-eapcet-pyq/img_f8a83781a6a7df2437834d62.png)\n\n$$ v=\\sqrt{2 g h} $$\n\nLet, For first 5 L initial height is $h_1$\n\nFor next 5 L height is $h_2$\n\nFor last 5 L height is $h_3$\n\n$$ \\begin{array}{ll} \\text { So, } & h_1>h_2>h_3 \\\\ \\therefore & v_1>v_2>v_3 \\end{array} $$\n\nAs water flow out, the height of water level also decreases. This results in a decrease in water flow. i.e. rate of water level decrease with time.\n\nTherefore $t_1<t_2<t_3$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -61456,7 +61456,7 @@
         "$K=0$",
         "$K=1$",
         "$K>1$",
-        "$0"
+        "$0<K<1$"
       ],
       "correctOptionIndex": 2,
       "explanation": "$ K $, known as multiplication factor is the ratio of number of neutron present at beginning generation to the number present at beginning of next generation. It is a measure of the growth rate of the neutrons in the reactor.\n\nFor $ K=1 $, the operation of reactor is said to be critical.",
@@ -64345,7 +64345,7 @@
         "4"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Given,\n\n$ \\begin{array}{c} f(x)=\\sin ^{-1}\\left(x^{2}-1\\right)-3 \\log _{3}\\left(3^{x}-2\\right) \\\\\\\\ -1 \\leq x^{2}-1 \\leq 1 \\\\\\\\ 0 \\leq x^{2} \\leq 2 \\\\\\\\ -\\sqrt{2} < x < \\sqrt{2} \\end{array} $\n\n$\\therefore \\sin ^{-1}\\left(x^2-1\\right)$ is not defined for $(-\\infty,-\\sqrt{2})$ and $(\\sqrt{2}, 0)$\n\nFor $3 \\log _3\\left(3^x-2\\right) \\quad \\Rightarrow \\quad 3^x-2>0$\n\n$$ \\begin{aligned} & 3^x>2 \\\\\\\\ & x>\\log _3 2 \\end{aligned} $$\n\n$\\therefore 3 \\log _3\\left(3^x-2\\right)$ is not defined for $x \\leq \\log _3(2)$\n\nSo, intervel $[-\\sqrt{2}, \\sqrt{2}]$ combine with $x>\\log _3(2)$. The domain of $f(x)$ is $\\log _3(2)\n\nSo, $f(x)$ is not defined for\n\n$$ \\begin{aligned} & \\left(-\\infty, \\log _3 2\\right) \\cup(\\sqrt{2}, 0) \\\\\\\\ & a=\\log _3 2, b=\\sqrt{2} \\\\\\\\ & 3^a+b^2=2+2=4 \\end{aligned} $$",
+      "explanation": "Given,\n\n$ \\begin{array}{c} f(x)=\\sin ^{-1}\\left(x^{2}-1\\right)-3 \\log _{3}\\left(3^{x}-2\\right) \\\\\\\\ -1 \\leq x^{2}-1 \\leq 1 \\\\\\\\ 0 \\leq x^{2} \\leq 2 \\\\\\\\ -\\sqrt{2} < x < \\sqrt{2} \\end{array} $\n\n$\\therefore \\sin ^{-1}\\left(x^2-1\\right)$ is not defined for $(-\\infty,-\\sqrt{2})$ and $(\\sqrt{2}, 0)$\n\nFor $3 \\log _3\\left(3^x-2\\right) \\quad \\Rightarrow \\quad 3^x-2>0$\n\n$$ \\begin{aligned} & 3^x>2 \\\\\\\\ & x>\\log _3 2 \\end{aligned} $$\n\n$\\therefore 3 \\log _3\\left(3^x-2\\right)$ is not defined for $x \\leq \\log _3(2)$\n\nSo, intervel $[-\\sqrt{2}, \\sqrt{2}]$ combine with $x>\\log _3(2)$. The domain of $f(x)$ is $\\log _3(2)<x \\leq \\sqrt{2}$.\n\nSo, $f(x)$ is not defined for\n\n$$ \\begin{aligned} & \\left(-\\infty, \\log _3 2\\right) \\cup(\\sqrt{2}, 0) \\\\\\\\ & a=\\log _3 2, b=\\sqrt{2} \\\\\\\\ & 3^a+b^2=2+2=4 \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -64414,7 +64414,7 @@
       "examType": "TG EAPCET",
       "year": 2024,
       "shiftOrSet": "Tg Eapcet 2024 Online 10Th May Morning Shift",
-      "questionText": "If the function\n$$\nf(x)= \\begin{cases}\\frac{\\tan a(x-1)}{x-1}, & \\text { if } 04\\end{cases}\n$$\ndomain, then $6 a+9 b^4=$",
+      "questionText": "If the function\n$$\nf(x)= \\begin{cases}\\frac{\\tan a(x-1)}{x-1}, & \\text { if } 0<x<1 \\\\ \\frac{x^3-125}{x^2-25}, & \\text { if } 1 \\leq x \\leq 4 \\text { is continuous in its } \\\\ \\frac{b^x-1}{x}, & \\text { if } x>4\\end{cases}\n$$\ndomain, then $6 a+9 b^4=$",
       "questionType": "single_correct",
       "options": [
         "284",
@@ -80410,7 +80410,7 @@
         "$0 \\leq r \\leq 4$",
         "$r=|\\omega|$ only",
         "$r>4$",
-        "$1"
+        "$1<r<2$"
       ],
       "correctOptionIndex": 2,
       "explanation": "We have, $|z-1| \\leq 2$\n\n$$ \\begin{aligned}And\\,\\, & \\left|\\omega z-1-\\omega^2\\right|=r \\\\ & |\\omega|\\left|z-\\omega^2-\\omega\\right|=r \\\\ & |z+1|=r \\\\ & \\quad\\left[\\because|\\omega|=1,1+\\omega+\\omega^2=0\\right] \\\\ & |z-1| \\leq 2 \\Rightarrow|z+1-2| \\leq 2 \\\\ & |z+1|-2 \\leq 2 \\Rightarrow|z+1| \\leq 4 \\end{aligned} $$\n\nFor no solution\n\n$$ \\therefore \\quad|z+1|>4 \\Rightarrow r>4 $$",
@@ -81115,7 +81115,7 @@
         "0"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Given, $g(x)=\\left\\{\\begin{array}{ll}K \\sqrt{x+1}, & 0 \\leq x \\leq 3 \\\\ m x+2, & 3 < x \\leq 5\\end{array}\\right.$ is differentiable\n\nSince, $g(x)$ is differentiable therefore it is continuous.\n\nat $x=3$\n\n$$ \\begin{aligned} & \\lim _{x \\rightarrow 3^{-}} f(x)=\\lim _{x \\rightarrow 3^{+}} f(x) \\\\ \\Rightarrow & \\lim _{h \\rightarrow 0} f(3-h)=\\lim _{h \\rightarrow 0} f(3+h) \\\\ \\Rightarrow & \\lim _{h \\rightarrow 0}(K \\sqrt{(3-h+1)})=\\lim _{h \\rightarrow 0}(m(3+h)+2) \\\\ \\Rightarrow & K \\sqrt{4}=m(3)+2 \\end{aligned} $$\n\n$\\Rightarrow \\quad 2 K=3 m+2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\nfor $0 \\leq x \\leq 3$\n\n$$ g^{\\prime}(x)=K \\frac{1}{2 \\sqrt{x+1}} $$\n\nAnd for $3\n\n$$ g^{\\prime}(x)=m $$\n\nfor differentiability at $x=3$\n\n$$ \\begin{aligned}  & L g^{\\prime}(3)=R g^{\\prime}(3) \\\\ & \\Rightarrow  \\frac{K}{2 \\sqrt{4}}=m \\\\  \\Rightarrow & K=4 m \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nOn Solving Eqs. (i) and (ii), we get\n\n$$ \\begin{aligned} & & 2(4 m) & =3 m+2 \\\\ \\Rightarrow & & 8 m & =3 m+2 \\\\ \\Rightarrow & & 5 m & =2 \\Rightarrow m=\\frac{2}{5} \\end{aligned} $$\n\nAnd $\\quad K=\\frac{8}{5}$\n\n$$ \\therefore \\quad K+m=\\frac{8}{5}+\\frac{2}{5}=\\frac{10}{5}=2 $$",
+      "explanation": "Given, $g(x)=\\left\\{\\begin{array}{ll}K \\sqrt{x+1}, & 0 \\leq x \\leq 3 \\\\ m x+2, & 3 < x \\leq 5\\end{array}\\right.$ is differentiable\n\nSince, $g(x)$ is differentiable therefore it is continuous.\n\nat $x=3$\n\n$$ \\begin{aligned} & \\lim _{x \\rightarrow 3^{-}} f(x)=\\lim _{x \\rightarrow 3^{+}} f(x) \\\\ \\Rightarrow & \\lim _{h \\rightarrow 0} f(3-h)=\\lim _{h \\rightarrow 0} f(3+h) \\\\ \\Rightarrow & \\lim _{h \\rightarrow 0}(K \\sqrt{(3-h+1)})=\\lim _{h \\rightarrow 0}(m(3+h)+2) \\\\ \\Rightarrow & K \\sqrt{4}=m(3)+2 \\end{aligned} $$\n\n$\\Rightarrow \\quad 2 K=3 m+2\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(i)$\n\nfor $0 \\leq x \\leq 3$\n\n$$ g^{\\prime}(x)=K \\frac{1}{2 \\sqrt{x+1}} $$\n\nAnd for $3<x \\leq 5$\n\n$$ g^{\\prime}(x)=m $$\n\nfor differentiability at $x=3$\n\n$$ \\begin{aligned}  & L g^{\\prime}(3)=R g^{\\prime}(3) \\\\ & \\Rightarrow  \\frac{K}{2 \\sqrt{4}}=m \\\\  \\Rightarrow & K=4 m \\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,\\,...(ii)\\end{aligned} $$\n\nOn Solving Eqs. (i) and (ii), we get\n\n$$ \\begin{aligned} & & 2(4 m) & =3 m+2 \\\\ \\Rightarrow & & 8 m & =3 m+2 \\\\ \\Rightarrow & & 5 m & =2 \\Rightarrow m=\\frac{2}{5} \\end{aligned} $$\n\nAnd $\\quad K=\\frac{8}{5}$\n\n$$ \\therefore \\quad K+m=\\frac{8}{5}+\\frac{2}{5}=\\frac{10}{5}=2 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -81603,10 +81603,10 @@
       "questionText": "If the equation $x^2-3 a x+a^2-2 a-k=0$ has different real roots for every rational number $a$, then $k$ lies in the interval",
       "questionType": "single_correct",
       "options": [
-        "$0",
-        "$-\\infty",
-        "$\\frac{4}{5}",
-        "$-\\infty"
+        "$0<k<\\frac{4}{5}$",
+        "$-\\infty<k<\\frac{4}{5}$",
+        "$\\frac{4}{5}<k<\\infty$",
+        "$-\\infty<k<\\infty$"
       ],
       "correctOptionIndex": 2,
       "explanation": "Given equation is\n\n$$ x^2-3 a x+a^2-2 a-k=0 $$\n\nFor distinct real roots, $D>0$\n\n$$ \\begin{aligned} & =(-3 a)^2-4 \\times 1 \\times\\left(a^2-2 a-k\\right)>0 \\\\ & =9 a^2-4 a^2+8 a+4 k>0 \\\\ & =5 a^2+8 a+4 k>0 \\end{aligned} $$\n\nSince, leading coefficient of $a^2$ is $5>0$\n\nSo, $(8)^2-4 \\times(5)(4 k)<0=64-80 k<0$\n\n$$ \\begin{aligned} \\Rightarrow \\quad 64 & <80 k \\\\ & =k>\\frac{4}{5} \\Rightarrow k \\in\\left(\\frac{4}{5}, \\infty\\right) \\end{aligned} $$",
@@ -85613,7 +85613,7 @@
         "5"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Given, quadratic equation is\n\n$$ a x^2+a x+5=0 $$\n\nFor a quadratic equation\n\n$$ \\begin{gathered} A x^2+B x+C=0 \\text { to have no real roots, } \\\\ \\Delta=B^2-4 A C<0 \\end{gathered} $$\n\nSo, $\\quad \\Delta=a^2-4(a)(5)<0$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad a^2-20 a<0 \\\\ & \\Rightarrow \\quad a(a-20)<0 \\end{aligned} $$\n\nSo, $\\quad 0\n\nThus, $a$ must be an integer.\n\nSo, the integral values of $a$ in this range are $1,2,3, \\ldots, 19$.\n\nThe number of such value is\n\n$$ 19-1+1=19 $$",
+      "explanation": "Given, quadratic equation is\n\n$$ a x^2+a x+5=0 $$\n\nFor a quadratic equation\n\n$$ \\begin{gathered} A x^2+B x+C=0 \\text { to have no real roots, } \\\\ \\Delta=B^2-4 A C<0 \\end{gathered} $$\n\nSo, $\\quad \\Delta=a^2-4(a)(5)<0$\n\n$$ \\begin{aligned} & \\Rightarrow \\quad a^2-20 a<0 \\\\ & \\Rightarrow \\quad a(a-20)<0 \\end{aligned} $$\n\nSo, $\\quad 0<a<20$\n\nThus, $a$ must be an integer.\n\nSo, the integral values of $a$ in this range are $1,2,3, \\ldots, 19$.\n\nThe number of such value is\n\n$$ 19-1+1=19 $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -96741,7 +96741,7 @@
         "A-IV, B-III, C-II, D-V"
       ],
       "correctOptionIndex": 3,
-      "explanation": "(A) $f^{\\prime}(c)=\\frac{f(3)-f^{\\prime}(1)}{2}=\\frac{2}{2}=1$\n\nAlso, $f^{\\prime}(c)=1$ for $f(x)=|x-1|$ for any point $1\n\nFrom option $\\lambda=\\sqrt{2}$\n\n$$ \\begin{aligned} (B)\\,\\,& \\frac{1}{c}=\\frac{\\log 3-\\log 1}{2} \\\\ & c=\\frac{2}{\\log 3}=\\log _3 e^2 \\end{aligned} $$\n\n(c) $2 c+1=\\frac{\\left(3^2+3+1\\right)-\\left(1^2+1+1\\right)}{2}$\n\n$$ \\begin{gathered} 2 c+1=5 \\\\ \\Rightarrow \\quad c=2 \\end{gathered} $$\n\n$$ \\begin{aligned}(D)\\,\\, e^c & =\\frac{e^3-e^1}{2} \\\\ c & =\\log \\left(\\frac{e^3-e}{2}\\right) \\end{aligned} $$",
+      "explanation": "(A) $f^{\\prime}(c)=\\frac{f(3)-f^{\\prime}(1)}{2}=\\frac{2}{2}=1$\n\nAlso, $f^{\\prime}(c)=1$ for $f(x)=|x-1|$ for any point $1<x<3$\n\nFrom option $\\lambda=\\sqrt{2}$\n\n$$ \\begin{aligned} (B)\\,\\,& \\frac{1}{c}=\\frac{\\log 3-\\log 1}{2} \\\\ & c=\\frac{2}{\\log 3}=\\log _3 e^2 \\end{aligned} $$\n\n(c) $2 c+1=\\frac{\\left(3^2+3+1\\right)-\\left(1^2+1+1\\right)}{2}$\n\n$$ \\begin{gathered} 2 c+1=5 \\\\ \\Rightarrow \\quad c=2 \\end{gathered} $$\n\n$$ \\begin{aligned}(D)\\,\\, e^c & =\\frac{e^3-e^1}{2} \\\\ c & =\\log \\left(\\frac{e^3-e}{2}\\right) \\end{aligned} $$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -97365,7 +97365,7 @@
         "Statement I is false, but statement II is true."
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} &  \\cosh (x)=\\frac{e^x+e^{-x}}{2} \\\\ & \\tanh (x)=\\frac{e^x-e^{-x}}{e^x+e^{-x}} \\\\ & x=\\frac{e^{\\cosh ^{-1}(x)}+e^{-\\cosh ^{-1}(x)}}{2} \\\\ & x=\\frac{y+\\frac{1}{y}}{2} \\\\ & y^2-2 x y+1=0 \\\\ & y=\\frac{2 x \\pm \\sqrt{4 x^2-4}}{2} \\\\ & e^{\\cosh ^{-1}(x)}=x+\\sqrt{x^2-1} \\\\ & \\cosh ^{-1}(x)=\\ln \\left(x+\\sqrt{x^2-1}\\right) \\end{aligned} \\end{aligned} $$\n\nAgain, $x=\\frac{e^{\\tanh ^{-1}(x)}-e^{-\\tanh ^{-1}(x)}}{e^{\\tanh ^{-1}(x)}+e^{-\\tanh ^{-1}(x)}}$\n\nLet $y=e^{\\tanh ^{-1}(x)}$\n\n$$ \\begin{array}{ll} \\Rightarrow & x=\\frac{y^2-1}{y^2+1} \\\\ \\Rightarrow & x y^2+x=y^2-1 \\\\ \\Rightarrow & \\frac{x+1}{1-x}=y^2 \\\\ \\Rightarrow & e^{\\tanh ^{-1}(x)}=\\sqrt{\\frac{1+x}{1-x}} \\\\ \\Rightarrow & \\tanh ^{-1}(x)=\\frac{1}{2} \\ln \\left(\\frac{1+x}{1-x}\\right) \\end{array} $$\n\nNow, $\\cosh ^{-1}(x)=\\tanh ^{-1}(x)$\n\n$$ \\ln \\left(x+\\sqrt{x^2-1}\\right)=\\frac{1}{2} \\ln \\left(\\frac{1+x}{1-x}\\right) $$\n\nNo solution\n\nAas $x \\geq 1$ for $\\ln \\left(x+\\sqrt{x^2-1}\\right)$ to be real.\n\nAnd for $\\ln \\left(\\frac{1+x}{1-x}\\right)$ to be defined\n\n$$ -1\n\nNow, $\\cosh ^{-1}(x)=\\operatorname{coth}^{-1}(x)$\n\n$$ \\ln \\left(x+\\sqrt{x^2-1}\\right)=\\frac{1}{2} \\ln \\left(\\frac{x+1}{x-1}\\right) $$\n\nNow, $\\ln \\left(x+\\sqrt{x^2-1}\\right)$ is strictly increasing function, $\\forall x \\geq 1$ and $\\frac{1}{2} \\ln \\left(\\frac{x+1}{x-1}\\right)$ is strictly decreasing function for $x>1$.\n\n⇒ Both the graph will cut and one point exactly.",
+      "explanation": "$$ \\begin{aligned} &\\\\ &\\begin{aligned} &  \\cosh (x)=\\frac{e^x+e^{-x}}{2} \\\\ & \\tanh (x)=\\frac{e^x-e^{-x}}{e^x+e^{-x}} \\\\ & x=\\frac{e^{\\cosh ^{-1}(x)}+e^{-\\cosh ^{-1}(x)}}{2} \\\\ & x=\\frac{y+\\frac{1}{y}}{2} \\\\ & y^2-2 x y+1=0 \\\\ & y=\\frac{2 x \\pm \\sqrt{4 x^2-4}}{2} \\\\ & e^{\\cosh ^{-1}(x)}=x+\\sqrt{x^2-1} \\\\ & \\cosh ^{-1}(x)=\\ln \\left(x+\\sqrt{x^2-1}\\right) \\end{aligned} \\end{aligned} $$\n\nAgain, $x=\\frac{e^{\\tanh ^{-1}(x)}-e^{-\\tanh ^{-1}(x)}}{e^{\\tanh ^{-1}(x)}+e^{-\\tanh ^{-1}(x)}}$\n\nLet $y=e^{\\tanh ^{-1}(x)}$\n\n$$ \\begin{array}{ll} \\Rightarrow & x=\\frac{y^2-1}{y^2+1} \\\\ \\Rightarrow & x y^2+x=y^2-1 \\\\ \\Rightarrow & \\frac{x+1}{1-x}=y^2 \\\\ \\Rightarrow & e^{\\tanh ^{-1}(x)}=\\sqrt{\\frac{1+x}{1-x}} \\\\ \\Rightarrow & \\tanh ^{-1}(x)=\\frac{1}{2} \\ln \\left(\\frac{1+x}{1-x}\\right) \\end{array} $$\n\nNow, $\\cosh ^{-1}(x)=\\tanh ^{-1}(x)$\n\n$$ \\ln \\left(x+\\sqrt{x^2-1}\\right)=\\frac{1}{2} \\ln \\left(\\frac{1+x}{1-x}\\right) $$\n\nNo solution\n\nAas $x \\geq 1$ for $\\ln \\left(x+\\sqrt{x^2-1}\\right)$ to be real.\n\nAnd for $\\ln \\left(\\frac{1+x}{1-x}\\right)$ to be defined\n\n$$ -1<x<1 . $$\n\nNow, $\\cosh ^{-1}(x)=\\operatorname{coth}^{-1}(x)$\n\n$$ \\ln \\left(x+\\sqrt{x^2-1}\\right)=\\frac{1}{2} \\ln \\left(\\frac{x+1}{x-1}\\right) $$\n\nNow, $\\ln \\left(x+\\sqrt{x^2-1}\\right)$ is strictly increasing function, $\\forall x \\geq 1$ and $\\frac{1}{2} \\ln \\left(\\frac{x+1}{x-1}\\right)$ is strictly decreasing function for $x>1$.\n\n⇒ Both the graph will cut and one point exactly.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -99855,10 +99855,10 @@
       "questionText": "Arrange the following molecules in the correct order of their bond angles\n\n  \n\n     | $$\n\\mathrm{S}_8\n$$\n     | $$\nP_4\n$$\n     | $$\n\\mathrm{S}_6\n$$\n     | $$\n\\mathrm{O}_3\n$$\n  \n\n  \n\n     | A\n     | B\n     | C\n     | D",
       "questionType": "single_correct",
       "options": [
-        "$A",
-        "$B",
-        "$C",
-        "$B"
+        "$A<C<D<B$",
+        "$B<A<C<D$",
+        "$C<B<A<D$",
+        "$B<C<A<D$"
       ],
       "correctOptionIndex": 3,
       "explanation": "The structure of $\\mathrm{S}_8, \\mathrm{P}_4, \\mathrm{~S}_6$ and $\\mathrm{O}_3$ are given below.\n\n![fig](/question-assets/tg-eapcet-pyq/img_ac73bc8189956c45520c3330.png)\n\n![fig](/question-assets/tg-eapcet-pyq/img_9d80baee2d3de3b0a66b75af.png)\n\nSo, the increasing order of their bond angles is $\\mathrm{P}_4<\\mathrm{S}_6<\\mathrm{S}_8<\\mathrm{O}_3$.",
@@ -102195,10 +102195,10 @@
       "questionText": "If $f(x)=x^2+b x+c$ and $f(1+k)=f(1-k) \\forall k \\in R$, for two real numbers $b$ and $c$ then",
       "questionType": "single_correct",
       "options": [
-        "$f(1)",
-        "$f(-1)",
-        "$f(0)",
-        "$f(0)"
+        "$f(1)<f(0)<f(-1)$",
+        "$f(-1)<f(0)<f(1)$",
+        "$f(0)<f(-1)<f(1)$",
+        "$f(0)<f(1)<f(-1)$"
       ],
       "correctOptionIndex": 0,
       "explanation": "$$ \\begin{aligned} &\\text {  } f \\text { is symmetric about } x=1\\\\ &\\begin{aligned} \\Rightarrow & & f^{\\prime}(1) & =0 \\\\ \\Rightarrow & & 2+b & =0 \\\\ \\Rightarrow & & b & =-2 \\end{aligned} \\end{aligned} $$\n\n$$ \\begin{aligned} f(x) & =x^2-2 x+c \\\\ f(0) & =c \\\\ f(1) & =c-1 \\\\ f(-1) & =c+3 \\\\ \\Rightarrow \\quad f(-1) & >f(0)>f(1) \\end{aligned} $$",

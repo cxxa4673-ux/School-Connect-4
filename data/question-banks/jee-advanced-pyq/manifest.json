@@ -6,7 +6,7 @@
       "file": "jee-advanced-pyq.json",
       "title": "JEE Advanced / IIT-JEE PYQ 1978–2025 · 77 papers · 3135 questions",
       "exam": "JEE Advanced",
-      "description": "Complete CBT-gradable JEE Advanced & IIT-JEE archive (1978–2025): 77 papers and 3135 questions (Single Correct, Multi-Correct & Numerical), 100% paper-count verified across all 2006–2025 Paper 1 & Paper 2 sittings.",
+      "description": "JEE Advanced and IIT-JEE community PYQs (1978–2025): 77 available collections and 3135 questions. Coverage and answer keys have not been independently verified against official papers; at least one 2006 question diagram is missing.",
       "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (JEE Advanced PYQs; figures on cdn.examgoal.net).",
       "questionCount": 3135,
       "supabaseOnly": true,

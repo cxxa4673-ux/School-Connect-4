@@ -1,0 +1,20 @@
+{
+  "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+  "scope": "Unique normalized stem/paper matches; image counts only, not image bytes or visual verification.",
+  "exams": {
+    "bitsat": {
+      "unmatched_or_ambiguous": 1939,
+      "matched": 556
+    },
+    "jee-advanced": {
+      "matched": 3065,
+      "unmatched_or_ambiguous": 70,
+      "questionText_image_count_diff": 1,
+      "explanation_image_count_diff": 1
+    },
+    "mht-cet": {
+      "matched": 8986,
+      "unmatched_or_ambiguous": 814
+    }
+  }
+}
