@@ -22,6 +22,7 @@ import {
   hydrateStubs,
   isQuestionStub,
   loadPyqBankStubs,
+  mergeBankDirectory,
   stubToQuestion,
 } from '../pyqBank';
 import type { Question } from '../../types';
@@ -100,5 +101,21 @@ describe('hydrateStubs / applyHydration', () => {
     const rows = [full('a')];
     expect(applyHydration(rows, new Map())).toBe(rows);
     await expect(hydrateStubs(rows)).resolves.toEqual(new Map());
+  });
+});
+
+describe('mergeBankDirectory', () => {
+  it('keeps hydrated rows only for an unchanged directory, and preserves own unsynced uploads', () => {
+    const old = full('old');
+    const own = { ...full('own'), authorId: 'user-1' };
+    const foreign = { ...full('foreign'), authorId: 'other' };
+    const incoming = [stubToQuestion(tuple('old')), stubToQuestion(tuple('new'))];
+    const previous = [old, own, foreign];
+    const same = mergeBankDirectory(previous, incoming, 'user-1', true);
+    expect(same.map((q) => q.id)).toEqual(['own', 'old', 'new']);
+    expect(same[1].questionText).toBe('Q old');
+    const changed = mergeBankDirectory(previous, incoming, 'user-1', false);
+    expect(changed.map((q) => q.id)).toEqual(['own', 'old', 'new']);
+    expect(isQuestionStub(changed[1])).toBe(true);
   });
 });

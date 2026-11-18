@@ -229,3 +229,7 @@ Every question now carries a structured solution — `### Concept` → `### Solu
 After editing `jee-main-pyq.json` in place, run
 `node scripts/refresh-question-bank-derivatives.mjs` to re-sync its copies in
 `tests.json`, `install-bundle.json`, and `supabase/seed_question_banks.sql`.
+
+#### JEE Advanced 2025 figure crops
+
+Legibility replacements in `public/question-assets/jee-advanced-pyq/official-2025/` are cropped from the 2025 paper PDFs mirrored at `yatharth1011/jee-adv-paper` commit `27fac56eb9ffc1d9a813b04e98c34a1438b5876f`. They cover Paper 1 Chemistry Q16 and Physics Q1–5, Q7, Q10 and Q11, and Paper 2 Chemistry Q7–8 and Physics Q2, Q3, Q6, Q7, Q11, Q13, Q14 and Q16. The PDF hashes and crop coordinates are documented in `scripts/pyq_migration/restore_advanced_2025_figures.py`; the official papers are available at https://jeeadv.ac.in/past_qps/2025_1_English.pdf and https://jeeadv.ac.in/past_qps/2025_2_English.pdf. These crops do not imply verification of other figures.

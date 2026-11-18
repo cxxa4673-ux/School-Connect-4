@@ -40294,7 +40294,7 @@
         "5 V"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The key fact is that, for a charged conducting shell, the potential is the same everywhere inside as it is on the surface.  \n\n• Let the shell’s radius be $R=0.20$ m and its surface potential $V(R)=5$ V.  \n\n• For any point with $r\n\n$$     V(r)=V(R)=5\\text{ V}.   $$  \n\nSince 10 cm = 0.10 m is inside the shell, the potential there is also 5 V.  \n\nAnswer: Option D (5 V)",
+      "explanation": "The key fact is that, for a charged conducting shell, the potential is the same everywhere inside as it is on the surface.  \n\n• Let the shell’s radius be $R=0.20$ m and its surface potential $V(R)=5$ V.  \n\n• For any point with $r<R$,  \n\n$$     V(r)=V(R)=5\\text{ V}.   $$  \n\nSince 10 cm = 0.10 m is inside the shell, the potential there is also 5 V.  \n\nAnswer: Option D (5 V)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -40476,7 +40476,7 @@
         "$V_R>V_Q=V_P$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Let $R_P,R_Q,R_R$ be the radii of $P,Q,R$. Since surface area $S=4\\pi R^2$,\n\nFor $P$:  \n\n$4\\pi R_P^2 = A$  \n\n$\\displaystyle R_P^2=\\frac{A}{4\\pi}$.\n\nFor $Q$:  \n\n$4\\pi R_Q^2 = 4A$  \n\n$\\displaystyle R_Q^2=\\frac{4A}{4\\pi}=\\frac{A}{\\pi}=4\\,\\frac{A}{4\\pi}$  \n\n⇒ $R_Q=2R_P$.\n\nWith uniform density $\\rho$, mass $M=\\tfrac43\\pi\\rho\\,R^3$, so  \n\n$\\displaystyle M_Q = \\frac{4}{3}\\pi\\rho\\,(2R_P)^3 = 8\\,M_P$.\n\nPlanet $R$ has $M_R=M_P+M_Q=9M_P$, so  \n\n$\\displaystyle R_R = \\bigl(\\tfrac{3M_R}{4\\pi\\rho}\\bigr)^{1/3}  = (9M_P)^{1/3}\\!\\bigl(\\tfrac{3}{4\\pi\\rho}\\bigr)^{1/3} = \\sqrt[\\,3\\,]{9}\\;R_P\\approx2.08\\,R_P.$\n\nEscape velocity is  \n\n$ V_{\\rm esc}=\\sqrt{\\frac{2GM}{R}}. $\n\n– For $P$: $\\;V_P=\\sqrt{\\tfrac{2GM_P}{R_P}}$.  \n\n– For $Q$:  \n\n$ V_Q =\\sqrt{\\frac{2G\\,(8M_P)}{2R_P}} =\\sqrt{4\\,\\frac{2GM_P}{R_P}} =2\\,V_P. $\n\n– For $R$:  \n\n$ V_R =\\sqrt{\\frac{2G\\,(9M_P)}{\\sqrt[3]{9}\\,R_P}} =\\sqrt[\\,3\\,]{9}\\;\\sqrt{\\frac{2GM_P}{R_P}} \\approx2.08\\,V_P. $\n\nHence numerically  \n\n$ V_R\\approx2.08\\,V_P,\\quad V_Q=2\\,V_P,\\quad V_P\n\nso the correct ordering is  \n\nOption A:  $V_R>V_Q>V_P$.",
+      "explanation": "Let $R_P,R_Q,R_R$ be the radii of $P,Q,R$. Since surface area $S=4\\pi R^2$,\n\nFor $P$:  \n\n$4\\pi R_P^2 = A$  \n\n$\\displaystyle R_P^2=\\frac{A}{4\\pi}$.\n\nFor $Q$:  \n\n$4\\pi R_Q^2 = 4A$  \n\n$\\displaystyle R_Q^2=\\frac{4A}{4\\pi}=\\frac{A}{\\pi}=4\\,\\frac{A}{4\\pi}$  \n\n⇒ $R_Q=2R_P$.\n\nWith uniform density $\\rho$, mass $M=\\tfrac43\\pi\\rho\\,R^3$, so  \n\n$\\displaystyle M_Q = \\frac{4}{3}\\pi\\rho\\,(2R_P)^3 = 8\\,M_P$.\n\nPlanet $R$ has $M_R=M_P+M_Q=9M_P$, so  \n\n$\\displaystyle R_R = \\bigl(\\tfrac{3M_R}{4\\pi\\rho}\\bigr)^{1/3}  = (9M_P)^{1/3}\\!\\bigl(\\tfrac{3}{4\\pi\\rho}\\bigr)^{1/3} = \\sqrt[\\,3\\,]{9}\\;R_P\\approx2.08\\,R_P.$\n\nEscape velocity is  \n\n$ V_{\\rm esc}=\\sqrt{\\frac{2GM}{R}}. $\n\n– For $P$: $\\;V_P=\\sqrt{\\tfrac{2GM_P}{R_P}}$.  \n\n– For $Q$:  \n\n$ V_Q =\\sqrt{\\frac{2G\\,(8M_P)}{2R_P}} =\\sqrt{4\\,\\frac{2GM_P}{R_P}} =2\\,V_P. $\n\n– For $R$:  \n\n$ V_R =\\sqrt{\\frac{2G\\,(9M_P)}{\\sqrt[3]{9}\\,R_P}} =\\sqrt[\\,3\\,]{9}\\;\\sqrt{\\frac{2GM_P}{R_P}} \\approx2.08\\,V_P. $\n\nHence numerically  \n\n$ V_R\\approx2.08\\,V_P,\\quad V_Q=2\\,V_P,\\quad V_P<V_Q<V_R, $\n\nso the correct ordering is  \n\nOption A:  $V_R>V_Q>V_P$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42062,7 +42062,7 @@
         "b & c"
       ],
       "correctOptionIndex": 1,
-      "explanation": "First, recall that for a redox pair “MnO₄⁻/Mn²⁺” acting as oxidant (cathode) and a metal couple “Mⁿ⁺/M” acting as reductant (anode), the cell voltage is  \n\n$$ E°_{\\rm cell} \\;=\\; E°_{\\rm cathode} \\;-\\; E°_{\\rm anode} $$  \n\nwith  \n\n• E°cathode = +1.49 V (MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O)  \n\n• E°anode = E°(Mⁿ⁺+ne⁻→M)  \n\nFor oxidation of M→Mⁿ⁺+ne⁻ to be spontaneous, we need  \n\n$$ E°_{\\rm cell} \\;>\\;0\\;\\Longrightarrow\\;E°_{\\rm anode}\n\nNow compare each metal’s reduction potential E°(Mⁿ⁺/M) with +1.49 V:\n\na) Co³⁺+e⁻→Co²⁺ E°=+1.81 V  \n\n• E°anode=+1.81 V>1.49 V ⇒ E°cell<0 ⇒ Co²⁺ cannot be oxidized.\n\nb) Cr³⁺+3e⁻→Cr E°=–0.74 V  \n\n• –0.74 V<1.49 V ⇒ E°cell>0 ⇒ Cr can be oxidized.\n\nc) Au³⁺+3e⁻→Au E°=+1.50 V  \n\n• +1.50 V>1.49 V ⇒ E°cell<0 ⇒ Au cannot be oxidized.\n\nd) Ag⁺+e⁻→Ag E°=+0.80 V  \n\n• +0.80 V<1.49 V ⇒ E°cell>0 ⇒ Ag can be oxidized.\n\nTherefore the two metal couples that cannot be oxidised by MnO₄⁻/H⁺ are (a) Co³⁺/Co²⁺ and (c) Au³⁺/Au.  \n\nAnswer: Option B (a & c).",
+      "explanation": "First, recall that for a redox pair “MnO₄⁻/Mn²⁺” acting as oxidant (cathode) and a metal couple “Mⁿ⁺/M” acting as reductant (anode), the cell voltage is  \n\n$$ E°_{\\rm cell} \\;=\\; E°_{\\rm cathode} \\;-\\; E°_{\\rm anode} $$  \n\nwith  \n\n• E°cathode = +1.49 V (MnO₄⁻+8H⁺+5e⁻→Mn²⁺+4H₂O)  \n\n• E°anode = E°(Mⁿ⁺+ne⁻→M)  \n\nFor oxidation of M→Mⁿ⁺+ne⁻ to be spontaneous, we need  \n\n$$ E°_{\\rm cell} \\;>\\;0\\;\\Longrightarrow\\;E°_{\\rm anode}<E°_{\\rm cathode}\\,. $$\n\nNow compare each metal’s reduction potential E°(Mⁿ⁺/M) with +1.49 V:\n\na) Co³⁺+e⁻→Co²⁺ E°=+1.81 V  \n\n• E°anode=+1.81 V>1.49 V ⇒ E°cell<0 ⇒ Co²⁺ cannot be oxidized.\n\nb) Cr³⁺+3e⁻→Cr E°=–0.74 V  \n\n• –0.74 V<1.49 V ⇒ E°cell>0 ⇒ Cr can be oxidized.\n\nc) Au³⁺+3e⁻→Au E°=+1.50 V  \n\n• +1.50 V>1.49 V ⇒ E°cell<0 ⇒ Au cannot be oxidized.\n\nd) Ag⁺+e⁻→Ag E°=+0.80 V  \n\n• +0.80 V<1.49 V ⇒ E°cell>0 ⇒ Ag can be oxidized.\n\nTherefore the two metal couples that cannot be oxidised by MnO₄⁻/H⁺ are (a) Co³⁺/Co²⁺ and (c) Au³⁺/Au.  \n\nAnswer: Option B (a & c).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42920,7 +42920,7 @@
         "Decreasing"
       ],
       "correctOptionIndex": 2,
-      "explanation": "First, compute the derivative:  \n\n$$f'(x)=2x-1.$$  \n\nOn the interval $0 < x < 1$:  \n\nFor $0 < x < \\tfrac12$, $2x-1<0$, so $f$ is decreasing there.  \n\nFor $\\tfrac120$, so $f$ is increasing there.  \n\nBecause it decreases on $(0,\\tfrac12)$ and increases on $(\\tfrac12,1)$, it’s not monotonic over the whole $(0,1)$.  \n\nAnswer: Option C (Neither increasing nor decreasing).",
+      "explanation": "First, compute the derivative:  \n\n$$f'(x)=2x-1.$$  \n\nOn the interval $0 < x < 1$:  \n\nFor $0 < x < \\tfrac12$, $2x-1<0$, so $f$ is decreasing there.  \n\nFor $\\tfrac12<x<1$, $2x-1>0$, so $f$ is increasing there.  \n\nBecause it decreases on $(0,\\tfrac12)$ and increases on $(\\tfrac12,1)$, it’s not monotonic over the whole $(0,1)$.  \n\nAnswer: Option C (Neither increasing nor decreasing).",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -45572,7 +45572,7 @@
         "Magnified real inverted image on the other side of the lens beyond 2f"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Option A\n\nReasoning:\n\nIn air, the thin lens equation is  \n\n$$\\frac1v+\\frac1u=\\frac1f\\,, $$  \n\nwith the object at $u=1.5f$.  That gives  \n\n$$\\frac1v=\\frac1f-\\frac1{1.5f}=\\frac13\\frac1f\\quad\\Rightarrow\\;v=3f,$$  \n\na real, inverted image beyond $2f$.\n\nImmersed in water ($n_w>1$), the lens’s focal length increases because its refractive‐power drops.  In fact  \n\n$$\\frac1{f_{\\rm water}}=\\Big(\\frac{n_{\\rm lens}}{n_w}-1\\Big)\\biggl(\\frac1{R_1}-\\frac1{R_2}\\biggr)$$  \n\nis smaller than $\\tfrac1f$ in air, so $f_{\\rm water}>f$.\n\nThe object–lens distance remains $u=1.5f$, but now $u\n\n– virtual (on the same side as the object),  \n\n– erect,  \n\n– magnified.\n\nThat exactly matches Option A:  \n\nMagnified virtual erect image on the same side of the lens where the object is placed.",
+      "explanation": "Option A\n\nReasoning:\n\nIn air, the thin lens equation is  \n\n$$\\frac1v+\\frac1u=\\frac1f\\,, $$  \n\nwith the object at $u=1.5f$.  That gives  \n\n$$\\frac1v=\\frac1f-\\frac1{1.5f}=\\frac13\\frac1f\\quad\\Rightarrow\\;v=3f,$$  \n\na real, inverted image beyond $2f$.\n\nImmersed in water ($n_w>1$), the lens’s focal length increases because its refractive‐power drops.  In fact  \n\n$$\\frac1{f_{\\rm water}}=\\Big(\\frac{n_{\\rm lens}}{n_w}-1\\Big)\\biggl(\\frac1{R_1}-\\frac1{R_2}\\biggr)$$  \n\nis smaller than $\\tfrac1f$ in air, so $f_{\\rm water}>f$.\n\nThe object–lens distance remains $u=1.5f$, but now $u<f_{\\rm water}$.  For a converging lens with $u<f$, the image is  \n\n– virtual (on the same side as the object),  \n\n– erect,  \n\n– magnified.\n\nThat exactly matches Option A:  \n\nMagnified virtual erect image on the same side of the lens where the object is placed.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -52618,7 +52618,7 @@
         "$\\frac{1 \\pm \\sqrt{5}}{2}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Let the ellipse be $\\frac{x^2}{a^2} + \\frac{y^2}{b^2}=1$ with $a>b$.  Then\n\nDistance between the foci = $2c$, where $c^2 = a^2 - b^2$.  \n\nLength of the latus rectum = $\\displaystyle \\frac{2b^2}{a}$.  \n\nThe condition $2c = \\tfrac{2b^2}{a}$ gives  \n\n$ c = \\frac{b^2}{a}. $\n\nBut $c = ae$ and $b^2 = a^2(1 - e^2)$.  Substitute:\n\n$ ae \\;=\\;\\frac{a^2(1 - e^2)}{a} \\quad\\Longrightarrow\\quad e = 1 - e^2 \\quad\\Longrightarrow\\quad e^2 + e - 1 = 0. $\n\nSolving,\n\n$ e = \\frac{-1 \\pm \\sqrt{1 + 4}}{2} = \\frac{-1 \\pm \\sqrt5}{2}. $\n\nSince $0\n\n$ e = \\frac{\\sqrt5 - 1}{2}. $\n\nAnswer: Option C.",
+      "explanation": "Let the ellipse be $\\frac{x^2}{a^2} + \\frac{y^2}{b^2}=1$ with $a>b$.  Then\n\nDistance between the foci = $2c$, where $c^2 = a^2 - b^2$.  \n\nLength of the latus rectum = $\\displaystyle \\frac{2b^2}{a}$.  \n\nThe condition $2c = \\tfrac{2b^2}{a}$ gives  \n\n$ c = \\frac{b^2}{a}. $\n\nBut $c = ae$ and $b^2 = a^2(1 - e^2)$.  Substitute:\n\n$ ae \\;=\\;\\frac{a^2(1 - e^2)}{a} \\quad\\Longrightarrow\\quad e = 1 - e^2 \\quad\\Longrightarrow\\quad e^2 + e - 1 = 0. $\n\nSolving,\n\n$ e = \\frac{-1 \\pm \\sqrt{1 + 4}}{2} = \\frac{-1 \\pm \\sqrt5}{2}. $\n\nSince $0<e<1$, we take the positive root:\n\n$ e = \\frac{\\sqrt5 - 1}{2}. $\n\nAnswer: Option C.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -53545,7 +53545,7 @@
       "examType": "COMEDK",
       "year": 2025,
       "shiftOrSet": "Comedk 2025 Morning Shift",
-      "questionText": "If $\\sin A+\\sin B=-\\frac{21}{65}, \\cos A+\\cos B=-\\frac{27}{65}$ and $\\pi",
+      "questionText": "If $\\sin A+\\sin B=-\\frac{21}{65}, \\cos A+\\cos B=-\\frac{27}{65}$ and $\\pi<A-B<3 \\pi$, then the value of $\\cos \\left(\\frac{A-B}{2}\\right)$ is",
       "questionType": "single_correct",
       "options": [
         "$\\frac{3}{\\sqrt{130}}$",

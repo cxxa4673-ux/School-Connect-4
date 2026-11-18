@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-10-08T17:29:38.958Z",
+  "generatedAt": "2026-11-15T03:46:30.071Z",
   "banks": [
     {
       "id": "jee-main-pyq-2025",
@@ -40530,7 +40530,7 @@
           "examType": "WBJEE",
           "year": 2014,
           "shiftOrSet": "WBJEE 2014",
-          "questionText": "Among the following compounds, the onele that gives (give) effervescence with aqueoug $\\mathrm{NaHCO}_{3}$ solution is (are) [missing image: qt0022_21f0626f7091.png]",
+          "questionText": "Among the following compounds, the onele that gives (give) effervescence with aqueoug $\\mathrm{NaHCO}_{3}$ solution is (are) ![fig](/question-assets/wbjee/2014/qt0022_21f0626f7091.png)",
           "questionType": "single_correct",
           "options": [
             "I and II",

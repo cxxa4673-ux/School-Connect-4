@@ -120,7 +120,7 @@ export const QuestionBankManager: React.FC = () => {
           : b
       )
     );
-    setMsg({ ok: true, text: `${result.message} Every student now sees these papers in the Test Series and PYQ Explorer.` });
+    setMsg({ ok: true, text: `${result.message} Students can find these papers under ${bank.exam} in the Test Series and PYQ Explorer.` });
     announceBankChange();
   };
 
@@ -155,6 +155,7 @@ export const QuestionBankManager: React.FC = () => {
     setInstallingAll(true);
     let done = 0;
     let failed = 0;
+    const catalogWarnings = new Set<string>();
     for (const bank of pendingBanks) {
       let result: Awaited<ReturnType<typeof installQuestionBank>>;
       try {
@@ -172,6 +173,7 @@ export const QuestionBankManager: React.FC = () => {
         continue;
       }
       done += 1;
+      if (result.mode === 'supabase' && result.catalogReady === false) catalogWarnings.add(bank.exam);
       if (result.mode === 'local') importQuestionBank({ tests: result.tests || [], questions: result.questions || [] });
       else {
         setBanks((prev) =>
@@ -186,9 +188,10 @@ export const QuestionBankManager: React.FC = () => {
     setInstallingAll(false);
     setMsg({
       ok: failed === 0,
-      text: failed === 0
-        ? `${done} bank${done === 1 ? '' : 's'} installed. Students now have every paper in the Test Series, PYQ Explorer, rapid drills and revision decks${localMode ? ' on this device' : ''}.`
-        : `${done} installed, ${failed} failed — try the failed banks individually.`,
+      text: (failed === 0
+        ? `${done} bank${done === 1 ? '' : 's'} installed. Students can find installed papers by selecting the matching exam${localMode ? ' on this device' : ''}.`
+        : `${done} installed, ${failed} failed — try the failed banks individually.`)
+        + (catalogWarnings.size ? ` Exam selector could not be updated; add ${[...catalogWarnings].join(', ')} in Exams & Classes.` : ''),
     });
   };
 
@@ -204,7 +207,7 @@ export const QuestionBankManager: React.FC = () => {
           <Database className="w-4 h-4 text-cyan-400" />
           Question banks
           <span className="hidden sm:inline text-xs font-medium text-slate-400">
-            JEE Main + WBJEE PYQ papers · NEET-UG PYQ
+            Install available PYQ banks by exam
           </span>
         </span>
         <span className="text-xs font-semibold text-cyan-300">{open ? 'Hide' : 'Install / update'}</span>
@@ -214,7 +217,7 @@ export const QuestionBankManager: React.FC = () => {
         <div className="px-4 pb-4 space-y-3 border-t border-slate-800 pt-3">
           <p className="text-xs text-slate-400 leading-relaxed">
             Installing adds ready-made papers to the Test Series and their questions to the PYQ Explorer
-            {localMode ? ' on this device.' : ' for every student on this site.'} Installing again refreshes a bank in place — nothing is duplicated.
+            {localMode ? ' on this device.' : ' for students who select the matching exam.'} Installing again refreshes a bank in place. Community banks may be incomplete or unverified; review their source and answers before use.
           </p>
 
           {!isStaff && (
@@ -307,6 +310,9 @@ export const QuestionBankManager: React.FC = () => {
                         <span className="text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
                           {bank.exam}
                         </span>
+                        {!bank.installed && serverCanInstall && !localMode && (
+                          <span className="text-xs font-semibold text-amber-300">Install status unavailable — refresh to check</span>
+                        )}
                         {installedAll && (
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
                             <CheckCircle2 className="w-3.5 h-3.5" /> Installed
@@ -325,7 +331,7 @@ export const QuestionBankManager: React.FC = () => {
                       </div>
                       <p className="text-xs text-slate-400 mt-1 leading-relaxed">{bank.description}</p>
                       <p className="text-xs text-slate-300 mt-1">
-                        {bank.tests.length} paper{bank.tests.length === 1 ? '' : 's'} · {bank.questionCount} questions, all with solutions
+                        {bank.tests.length} paper{bank.tests.length === 1 ? '' : 's'} · {bank.questionCount} questions
                       </p>
                       <ul className="mt-1 text-xs text-slate-500 space-y-0.5">
                         {bank.tests.slice(0, 6).map((t) => (

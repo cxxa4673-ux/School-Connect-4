@@ -1,0 +1,38 @@
+exam,question_id,field,source_path,source_row,repairs,before,after
+bitsat,bitsat-2022-010,questionText,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/coordination-compounds.json,6,1,What is the hybridisation of [CrF$_{6}$]3$$-$$ ?,What is the hybridisation of [CrF$_{6}$]$^{3-}$ ?
+bitsat,bitsat-2022-010,explanation,public/examgroups/jee/bitsat/chemistry/inorganic-chemistry/coordination-compounds.json,6,1,"The electronic configuration of Cr is [Ar] 3d$^{5}$ 4s$^{1}$.
+
+![fig](/question-assets/bitsat-pyq/img_35816283b5006978cd800b19.png)
+
+[CrF$_{6}$]3$$-$$ has d$^{2}$sp$^{3}$-hybridisation and octahedral geometry.
+
+![fig](/question-assets/bitsat-pyq/img_0352bbd53d20ec4a54ca0ba3.png)","The electronic configuration of Cr is [Ar] 3d$^{5}$ 4s$^{1}$.
+
+![fig](/question-assets/bitsat-pyq/img_35816283b5006978cd800b19.png)
+
+[CrF$_{6}$]$^{3-}$ has d$^{2}$sp$^{3}$-hybridisation and octahedral geometry.
+
+![fig](/question-assets/bitsat-pyq/img_0352bbd53d20ec4a54ca0ba3.png)"
+jee-advanced,jee-adv-jee-advanced-2013-paper-1-offline-027,questionText,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,12,2,EDTA4$$-$$ is ethylenediaminetetraacetate ion. The total number of N$$-$$Co$$-$$O bond angles in [Co(EDTA)]1$$-$$ complex ion is ________.,EDTA$^{4-}$ is ethylenediaminetetraacetate ion. The total number of N$$-$$Co$$-$$O bond angles in [Co(EDTA)]$^{1-}$ complex ion is ________.
+jee-advanced,jee-adv-jee-advanced-2015-paper-2-offline-029,questionText,public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/coordination-compounds.json,10,1,"Among the complex ions, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$Cl$_{2}$]$^{+}$, [CrCl$_{2}$(C$_{2}$O$_{4}$)$_{2}$]3$$-$$, [Fe(H$_{2}$O)$_{4}$)OH)$_{2}$]$^{+}$, [Fe(NH$_{3}$)$_{2}$(CN)$_{4}$]$$-$$, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$(NH$_{3}$)Cl]$^{2+}$ and [Co(NH$_{3}$)$_{4}$(H$_{2}$O)Cl]$^{2+}$, the number of complex ions that shows cis-trans isomerism is ______________.","Among the complex ions, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$Cl$_{2}$]$^{+}$, [CrCl$_{2}$(C$_{2}$O$_{4}$)$_{2}$]$^{3-}$, [Fe(H$_{2}$O)$_{4}$)OH)$_{2}$]$^{+}$, [Fe(NH$_{3}$)$_{2}$(CN)$_{4}$]$$-$$, [Co(NH$_{2}$-CH$_{2}$-CH$_{2}$-NH$_{2}$)$_{2}$(NH$_{3}$)Cl]$^{2+}$ and [Co(NH$_{3}$)$_{4}$(H$_{2}$O)Cl]$^{2+}$, the number of complex ions that shows cis-trans isomerism is ______________."
+jee-advanced,jee-adv-jee-advanced-2016-paper-2-offline-029,options[0],public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/d-and-f-block-elements.json,15,1,"[Ag(S$_{2}$O$_{3}$)$_{2}$]3$$-$$, Ag$_{2}$S$_{2}$O$_{3}$, Ag$_{2}$S","[Ag(S$_{2}$O$_{3}$)$_{2}$]$^{3-}$, Ag$_{2}$S$_{2}$O$_{3}$, Ag$_{2}$S"
+jee-advanced,jee-adv-jee-advanced-2016-paper-2-offline-029,options[1],public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/d-and-f-block-elements.json,15,1,"[Ag(S$_{2}$O$_{3}$)$_{2}$]5$$-$$, Ag$_{2}$SO$_{3}$, Ag$_{2}$S","[Ag(S$_{2}$O$_{3}$)$_{2}$]$^{5-}$, Ag$_{2}$SO$_{3}$, Ag$_{2}$S"
+jee-advanced,jee-adv-jee-advanced-2016-paper-2-offline-029,options[2],public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/d-and-f-block-elements.json,15,1,"[Ag(SO$_{3}$)$_{2}$]3$$-$$, Ag$_{2}$S$_{2}$O$_{3}$, Ag","[Ag(SO$_{3}$)$_{2}$]$^{3-}$, Ag$_{2}$S$_{2}$O$_{3}$, Ag"
+jee-advanced,jee-adv-jee-advanced-2016-paper-2-offline-029,options[3],public/examgroups/jee/jee-advanced/chemistry/inorganic-chemistry/d-and-f-block-elements.json,15,1,"[Ag(SO$_{3}$)$_{3}$]3$$-$$, Ag$_{2}$SO$_{4}$, Ag","[Ag(SO$_{3}$)$_{3}$]$^{3-}$, Ag$_{2}$SO$_{4}$, Ag"
+jee-advanced,jee-adv-jee-advanced-2019-paper-1-offline-022,questionText,public/examgroups/jee/jee-advanced/chemistry/physical-chemistry/chemical-equilibrium.json,2,1,"For the following reaction, the equilibrium constant K$_{c}$ at 298 K is 1.6 $$ \times $$ 10$^{17}$.
+
+Fe$^{2+}$(aq) + S$^{2-}$(aq) ⇌ FeS(s)
+
+When equal volumes of
+
+0.06 M Fe$^{2+}$(aq) and 0.2 M S2$$ - $$(aq)
+
+solutions are mixed, the equilibrium concentration of Fe$^{2+}$(aq) is found by Y $$ \times $$ 10$^{-17}$ M. The value of Y is .................","For the following reaction, the equilibrium constant K$_{c}$ at 298 K is 1.6 $$ \times $$ 10$^{17}$.
+
+Fe$^{2+}$(aq) + S$^{2-}$(aq) ⇌ FeS(s)
+
+When equal volumes of
+
+0.06 M Fe$^{2+}$(aq) and 0.2 M S$^{2-}$(aq)
+
+solutions are mixed, the equilibrium concentration of Fe$^{2+}$(aq) is found by Y $$ \times $$ 10$^{-17}$ M. The value of Y is ................."

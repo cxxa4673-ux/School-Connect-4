@@ -2,7 +2,7 @@
   "id": "mht-cet-pyq-2019-2025",
   "title": "MHT CET PYQ 2019–2025 · 64 available shifts · 9800 questions",
   "exam": "MHT CET",
-  "description": "MHT CET PYQs from a community dataset (2019–2025): 64 available shifts and 9,800 questions. Coverage against all official papers has not been independently verified.",
+  "description": "MHT CET community PYQs (2019–2025): 64 available collections and 9,800 questions. Coverage and keys are not independently verified; some source answers are absent or ambiguous.",
   "licence": "Community dataset — vaibhav25bcs10507-pixel/prj3 (MHT CET PCM & PCB PYQs; figures on cdn.examgoal.net).",
   "tests": [
     {

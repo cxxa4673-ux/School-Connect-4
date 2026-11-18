@@ -1,0 +1,148 @@
+{
+  "scope": "Mechanical per-row checks only; no independent answer, visual-image, source-completeness or production verification. Image regex may miss nonstandard markup. Duplicate options are review leads.",
+  "banks": [
+    {
+      "bank": "jee-main-pyq-2025",
+      "questions": 146,
+      "flags": {}
+    },
+    {
+      "bank": "jee-main-pyq-2026",
+      "questions": 224,
+      "flags": {}
+    },
+    {
+      "bank": "wbjee-pyq-2009-2025",
+      "questions": 2750,
+      "flags": {
+        "duplicate_option_text_review": 7,
+        "local_image_references": 1372
+      }
+    },
+    {
+      "bank": "ap-eapcet-community-pyq",
+      "questions": 4148,
+      "flags": {
+        "duplicate_option_text_review": 15,
+        "empty_explanation": 4,
+        "local_image_references": 1294
+      }
+    },
+    {
+      "bank": "bitsat-pyq-2009-2025",
+      "questions": 2495,
+      "flags": {
+        "duplicate_option_text_review": 20,
+        "local_image_references": 1069
+      }
+    },
+    {
+      "bank": "comedk-community-pyq",
+      "questions": 1979,
+      "flags": {
+        "duplicate_option_text_review": 3,
+        "empty_explanation": 286,
+        "local_image_references": 470
+      }
+    },
+    {
+      "bank": "gujcet-community-pyq",
+      "questions": 1312,
+      "flags": {
+        "duplicate_option_text_review": 16,
+        "empty_explanation": 32
+      }
+    },
+    {
+      "bank": "jee-advanced-pyq-1978-2025",
+      "questions": 3135,
+      "flags": {
+        "duplicate_option_text_review": 3,
+        "external_or_other_image_references_unchecked": 12,
+        "external_or_other_image_unchecked": 6,
+        "local_image_references": 2854
+      }
+    },
+    {
+      "bank": "jee-main-pyq-eg-physics",
+      "questions": 5094,
+      "flags": {
+        "duplicate_option_text_review": 11,
+        "external_or_other_image_references_unchecked": 2973,
+        "external_or_other_image_unchecked": 1792,
+        "local_image_references": 4
+      }
+    },
+    {
+      "bank": "jee-main-pyq-eg-chemistry",
+      "questions": 5087,
+      "flags": {
+        "duplicate_option_text_review": 2,
+        "external_or_other_image_references_unchecked": 5188,
+        "external_or_other_image_unchecked": 1839,
+        "local_image_references": 16
+      }
+    },
+    {
+      "bank": "jee-main-pyq-eg-mathematics",
+      "questions": 5040,
+      "flags": {
+        "external_or_other_image_references_unchecked": 1090,
+        "external_or_other_image_unchecked": 979
+      }
+    },
+    {
+      "bank": "kcet-biology-community-pyq",
+      "questions": 720,
+      "flags": {
+        "duplicate_option_text_review": 2,
+        "local_image_references": 40
+      }
+    },
+    {
+      "bank": "kcet-community-pyq",
+      "questions": 1614,
+      "flags": {
+        "duplicate_option_text_review": 4,
+        "local_image_references": 584
+      }
+    },
+    {
+      "bank": "mht-cet-pyq-2019-2025",
+      "questions": 9800,
+      "flags": {
+        "duplicate_option_text_review": 29,
+        "local_image_references": 2058
+      }
+    },
+    {
+      "bank": "neet-ug-pyq-2000-2025",
+      "questions": 6520,
+      "flags": {
+        "duplicate_option_text_review": 21,
+        "external_or_other_image_references_unchecked": 2106,
+        "external_or_other_image_unchecked": 1070
+      }
+    },
+    {
+      "bank": "tg-eapcet-community-pyq",
+      "questions": 3787,
+      "flags": {
+        "duplicate_option_text_review": 11,
+        "external_or_other_image_references_unchecked": 180,
+        "external_or_other_image_unchecked": 79,
+        "local_image_references": 1515
+      }
+    },
+    {
+      "bank": "viteee-community-pyq",
+      "questions": 497,
+      "flags": {
+        "duplicate_option_text_review": 1,
+        "local_image_references": 209
+      }
+    }
+  ],
+  "total_questions": 54348,
+  "duplicate_ids_across_banks": 0
+}

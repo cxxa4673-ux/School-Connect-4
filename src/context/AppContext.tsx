@@ -140,7 +140,8 @@ import { chatPollIntervalMs, chatRealtimeHealth, type ChatStreamStatus } from '.
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
-import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub } from '../services/pyqBank';
+import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub, mergeBankDirectory } from '../services/pyqBank';
+import { QUESTION_BANK_CHANGED_EVENT } from '../services/questionBankService';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
 import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction, readInstitutionStudentFeeLedger, appendInstitutionStudentFeeLedgerEntry } from '../services/dataService';
 import { clearAllLocalCodes } from '../lib/localOtp';
@@ -4125,6 +4126,19 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Deploys without the RPC fall back to the bounded paged read.
   const [questionBankStatus, setQuestionBankStatus] = useState<AppContextType['questionBankStatus']>('idle');
   const bankLoadRef = useRef(0);
+  const [bankRefreshCount, setBankRefreshCount] = useState(0);
+  useEffect(() => {
+    const refresh = () => setBankRefreshCount((count) => count + 1);
+    // The install event updates the current session. A student in a different
+    // tab/device sees changes after returning focus to the app.
+    const onFocus = () => { if (document.visibilityState === 'visible') refresh(); };
+    window.addEventListener(QUESTION_BANK_CHANGED_EVENT, refresh);
+    window.addEventListener('focus', onFocus);
+    return () => {
+      window.removeEventListener(QUESTION_BANK_CHANGED_EVENT, refresh);
+      window.removeEventListener('focus', onFocus);
+    };
+  }, []);
   useEffect(() => {
     const mode = getStorageModeFromConfig();
     if (mode !== 'supabase' || !isAuthenticated || !browserOnline) return;
@@ -4135,12 +4149,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const exam = String(currentExam || 'All');
       const isDemo = isDemoUser(currentUser);
       let serverRows: Question[] | null = null;
+      let preserveHydrated = false;
       let status: AppContextType['questionBankStatus'] = 'ready';
       try {
         const stubs = await loadPyqBankStubs(exam);
         if (cancelled || seq !== bankLoadRef.current) return;
         if (stubs) {
           serverRows = stubs.questions;
+          // Only reuse hydrated text if the server reports the cached version
+          // unchanged (or we're temporarily using the offline cache).
+          preserveHydrated = stubs.source !== 'network';
         } else {
           serverRows = (await fetchQuestionsSafe()) as Question[];
           if (cancelled || seq !== bankLoadRef.current) return;
@@ -4158,24 +4176,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       const safeBank = stripDemoRecords(serverRows, currentUser);
       // Demo accounts keep their seeded questions when the database is empty.
       if (isDemo && safeBank.length === 0) return;
-      setQuestions((prev) => {
-        const prevById = new Map(prev.map((q) => [q.id, q]));
-        const serverIds = new Set(safeBank.map((q) => q.id));
-        // The server copy wins for every id it returned — but text this device
-        // already hydrated is kept (a stub never overwrites a full row), and
-        // this user's own un-synced uploads survive a reconnect.
-        const merged = safeBank.map((q) => {
-          const old = prevById.get(q.id);
-          return old && isQuestionStub(q) && !isQuestionStub(old) ? { ...q, ...old } : q;
-        });
-        const ownUnsynced = prev.filter(
-          (q) => !serverIds.has(q.id) && (q.authorId === currentUser.id || q.teacherId === currentUser.id),
-        );
-        return ownUnsynced.length ? [...ownUnsynced, ...merged] : merged;
-      });
+      setQuestions((prev) => mergeBankDirectory(prev, safeBank, currentUser.id, preserveHydrated));
     })();
     return () => { cancelled = true; };
-  }, [currentExam, browserOnline, currentUser.id, currentUser.role, isAuthenticated, syncRetryCount]);
+  }, [currentExam, browserOnline, currentUser.id, currentUser.role, isAuthenticated, syncRetryCount, bankRefreshCount]);
 
   const hydrateQuestions = useCallback(async (rows: readonly Question[]): Promise<Question[]> => {
     if (getStorageModeFromConfig() !== 'supabase') return rows as Question[];

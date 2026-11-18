@@ -1,0 +1,5 @@
+question_id,source_path,finding
+wbjee-pyq-2009-phys-0001,physics__86801d/alternating_current__c9e5c1/2009/unknown_shift/q_0014/payload.json,option_text_mismatch
+wbjee-pyq-2014-phys-0053,,no_exact_text_match
+wbjee-pyq-2014-chem-0067,chemistry__86801e/chemical_kinetics__c56b32/2014/unknown_shift/q_0021/payload.json,question_image_missing_or_bytes_differ
+wbjee-pyq-2015-chem-0051,,no_exact_text_match

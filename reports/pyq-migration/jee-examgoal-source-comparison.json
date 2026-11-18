@@ -1,0 +1,71 @@
+{
+  "source_commit": "da6d0b9e937935a83329e26d0b8f354c0268ac9c",
+  "scope": "Compared against the existing converter plus documented image replacements and answer overrides; source matches do not verify paper, key, rendered image, completeness, or upstream correctness. Source numerical OR answers use a server-only scorer override; official correctness is not established.",
+  "subjects": [
+    {
+      "subject": "physics",
+      "counts": {
+        "current": 5094,
+        "rebuilt": 5094
+      }
+    },
+    {
+      "subject": "chemistry",
+      "counts": {
+        "current": 5087,
+        "rebuilt": 5087
+      }
+    },
+    {
+      "subject": "mathematics",
+      "counts": {
+        "current": 5040,
+        "rebuilt": 5040
+      }
+    }
+  ],
+  "numerical_alternative_answers": [
+    {
+      "id": "jee-eg-1l56yxdpa",
+      "year": 2022,
+      "source_answer": "51OR103",
+      "paper": "JEE Main 2022 (Online) 27th June Evening Shift"
+    },
+    {
+      "id": "jee-eg-m6rp5ou4",
+      "year": 2025,
+      "source_answer": "8OR6",
+      "paper": "JEE Main 2025 (Online) 22nd January Evening Shift"
+    },
+    {
+      "id": "jee-eg-m9gxgbx3",
+      "year": 2025,
+      "source_answer": "38OR-38",
+      "paper": "JEE Main 2025 (Online) 3rd April Evening Shift"
+    },
+    {
+      "id": "jee-eg-1ldu63yht",
+      "year": 2023,
+      "source_answer": "6860 OR 3",
+      "paper": "JEE Main 2023 (Online) 25th January Evening Shift"
+    },
+    {
+      "id": "jee-eg-1l6p5woub",
+      "year": 2022,
+      "source_answer": "15OR75",
+      "paper": "JEE Main 2022 (Online) 29th July Morning Shift"
+    },
+    {
+      "id": "jee-eg-m9ghxmzt",
+      "year": 2025,
+      "source_answer": "4OR3.5",
+      "paper": "JEE Main 2025 (Online) 4th April Morning Shift"
+    },
+    {
+      "id": "jee-eg-1lgyfr0p4",
+      "year": 2023,
+      "source_answer": "30OR60",
+      "paper": "JEE Main 2023 (Online) 10th April Morning Shift"
+    }
+  ]
+}

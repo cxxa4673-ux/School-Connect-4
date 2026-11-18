@@ -1,0 +1,17 @@
+paper_question,bank_id,bank_type,republished_key,finding,primary_status
+1,jee-adv-jee-advanced-2025-paper-1-online-027,single_correct,[0],stored choice indices match,match
+2,jee-adv-jee-advanced-2025-paper-1-online-020,single_correct,[0],stored choice indices match,match
+3,jee-adv-jee-advanced-2025-paper-1-online-030,single_correct,[1],stored choice indices match,match
+4,jee-adv-jee-advanced-2025-paper-1-online-025,single_correct,[1],stored choice indices match,match
+5,jee-adv-jee-advanced-2025-paper-1-online-018,multi_correct,"[1, 2]",stored choice indices match,match
+6,jee-adv-jee-advanced-2025-paper-1-online-021,multi_correct,"[0, 1]",stored choice indices match,match
+7,jee-adv-jee-advanced-2025-paper-1-online-024,multi_correct,[1],"stored choice indices match; source paper labels question multi-correct, with one keyed option",match
+8,jee-adv-jee-advanced-2025-paper-1-online-022,numerical,"[(100, 100)]",primary range matches,match
+9,jee-adv-jee-advanced-2025-paper-1-online-026,numerical,"[(2.2, 2.3)]",primary range matches,match
+10,jee-adv-jee-advanced-2025-paper-1-online-023,numerical,"[(-7.2, -7.0)]",primary range matches,match
+11,jee-adv-jee-advanced-2025-paper-1-online-032,numerical,"[(-29.95, -29.8), (29.8, 29.95)]",primary range matches; alternate range requires server guard review,match
+12,jee-adv-jee-advanced-2025-paper-1-online-028,numerical,"[(280, 280)]",primary range matches,match
+13,jee-adv-jee-advanced-2025-paper-1-online-017,numerical,"[(175, 175)]",primary range matches,match
+14,jee-adv-jee-advanced-2025-paper-1-online-031,single_correct,[0],stored choice indices match,match
+15,jee-adv-jee-advanced-2025-paper-1-online-019,single_correct,[1],stored choice indices match,match
+16,jee-adv-jee-advanced-2025-paper-1-online-029,single_correct,[1],stored choice indices match,match

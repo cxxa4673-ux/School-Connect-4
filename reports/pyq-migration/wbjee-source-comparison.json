@@ -1,0 +1,13 @@
+{
+  "source_commit": "4f05620e88b76e1ce0c5a2e5587b8e745ce1d02b",
+  "scope": "Normalized text and options, source is_correct flags and matching local image bytes for uniquely matched records only; no visual, official-answer or completeness verification.",
+  "counts": {
+    "source_records": 2750,
+    "bank_questions": 2750,
+    "uniquely_matched": 2748,
+    "option_text_mismatch": 1,
+    "image_references": 1371,
+    "no_exact_text_match": 2,
+    "image_missing_or_bytes_differ": 1
+  }
+}

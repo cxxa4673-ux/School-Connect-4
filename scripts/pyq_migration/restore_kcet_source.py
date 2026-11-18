@@ -11,10 +11,12 @@ import collections
 import hashlib
 import importlib.util
 import json
+import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts'))
 spec = importlib.util.spec_from_file_location('kcet_builder', ROOT / 'scripts/build-kcet-community-bank.py')
 builder = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(builder)

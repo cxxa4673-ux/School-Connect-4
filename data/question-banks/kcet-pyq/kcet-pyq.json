@@ -5661,7 +5661,7 @@
       "options": [
         "Zero",
         "$=g$",
-        "$",
+        "$<g$",
         "$>g$"
       ],
       "correctOptionIndex": 2,
@@ -6545,7 +6545,7 @@
       "options": [
         "$I_1=I_2$",
         "$I_1>I_2$",
-        "$I_1",
+        "$I_1<I_2$",
         "Comparison is not possible"
       ],
       "correctOptionIndex": 2,
@@ -10315,7 +10315,7 @@
       "options": [
         "$R_P=R_Q$",
         "$R_P>R_Q$",
-        "$R_P",
+        "$R_P<R_Q$",
         "$R_P=\\frac{R_Q}{2}$"
       ],
       "correctOptionIndex": 1,
@@ -19991,7 +19991,7 @@
         "![fig](/question-assets/kcet-pyq/img_57e6cb4c7e92706681b8c9b7.png)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Magnetic field due to long cylindrical wire of radius $$R$$ inside the cylinder at a distance $$r\n\n$$\\begin{aligned}\n& B_{\\text {in }}=\\frac{\\mu_0}{2 \\pi} \\cdot \\frac{I r}{R^2} \\quad \\text { [where, } I=\\text { current] } \\\\\n\\therefore \\quad & B_{\\text {in }} \\propto r \\quad \\ldots(\\mathrm{i})\n\\end{aligned}$$\n\nMagnetic field outside the current carrying cylindrical wire of radius $R$ at a distance $$r>R$$ is given as\n\n$$B_{\\text {out }}=\\frac{\\mu_0 I}{2 \\pi r}$$\n\ni.e. $$B_{\\text {out }} \\propto \\frac{1}{r}\\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii), graph between $$B$$ and $$r$$ drawn as\n\n![fig](/question-assets/kcet-pyq/img_eaa14e6d962e310c2332bd7d.png)",
+      "explanation": "Magnetic field due to long cylindrical wire of radius $$R$$ inside the cylinder at a distance $$r<R$$.\n\n$$\\begin{aligned}\n& B_{\\text {in }}=\\frac{\\mu_0}{2 \\pi} \\cdot \\frac{I r}{R^2} \\quad \\text { [where, } I=\\text { current] } \\\\\n\\therefore \\quad & B_{\\text {in }} \\propto r \\quad \\ldots(\\mathrm{i})\n\\end{aligned}$$\n\nMagnetic field outside the current carrying cylindrical wire of radius $R$ at a distance $$r>R$$ is given as\n\n$$B_{\\text {out }}=\\frac{\\mu_0 I}{2 \\pi r}$$\n\ni.e. $$B_{\\text {out }} \\propto \\frac{1}{r}\\quad \\text{... (ii)}$$\n\nFrom Eqs. (i) and (ii), graph between $$B$$ and $$r$$ drawn as\n\n![fig](/question-assets/kcet-pyq/img_eaa14e6d962e310c2332bd7d.png)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -42377,7 +42377,7 @@
         "a - iii, b - ii, c - iv, d - i"
       ],
       "correctOptionIndex": 2,
-      "explanation": "(a) $x|x|$ $f(x)=\\left\\{\\begin{array}{cc}x^2, & x \\geq 0 \\\\ -x^2 & x<0\\end{array}\\right.$ differentiable in $(-1,1)$\n\n![fig](/question-assets/kcet-pyq/img_276336c40f5038504c7a1e64.png)\n\n(b) $\\sqrt{|x|}=\\left\\{\\begin{array}{cc}\\sqrt{x}, & x \\geq 0 \\\\ \\sqrt{-x}, & x<0\\end{array}\\right.$ Not differentiable at $x=0$\n\n(c) $\\mathrm{x}+[\\mathrm{x}]$ strictly increasing in $(-1,1)$\n\n(d) $|x-1|+|x+1|=\\left\\{\\begin{array}{cc}-x+1-x-1 & x<-1 \\\\ -x+1+x+1 & -11\\end{array}\\right.$\n\nContinuous $(-1,1)=\\left\\{\\begin{array}{ccc}-2 \\mathrm{x} & ,  \\mathrm{x}<-1 \\\\ 2, & -1<\\mathrm{x}<1 \\\\ 2 \\mathrm{x} & ,  \\mathrm{x}>1\\end{array}\\right.$",
+      "explanation": "(a) $x|x|$ $f(x)=\\left\\{\\begin{array}{cc}x^2, & x \\geq 0 \\\\ -x^2 & x<0\\end{array}\\right.$ differentiable in $(-1,1)$\n\n![fig](/question-assets/kcet-pyq/img_276336c40f5038504c7a1e64.png)\n\n(b) $\\sqrt{|x|}=\\left\\{\\begin{array}{cc}\\sqrt{x}, & x \\geq 0 \\\\ \\sqrt{-x}, & x<0\\end{array}\\right.$ Not differentiable at $x=0$\n\n(c) $\\mathrm{x}+[\\mathrm{x}]$ strictly increasing in $(-1,1)$\n\n(d) $|x-1|+|x+1|=\\left\\{\\begin{array}{cc}-x+1-x-1 & x<-1 \\\\ -x+1+x+1 & -1<x<1 \\\\=\"\" x-1+x-1=\"\" &=\"\" x=\"\">1\\end{array}\\right.$\n\nContinuous $(-1,1)=\\left\\{\\begin{array}{ccc}-2 \\mathrm{x} & ,  \\mathrm{x}<-1 \\\\ 2, & -1<\\mathrm{x}<1 \\\\ 2 \\mathrm{x} & ,  \\mathrm{x}>1\\end{array}\\right.$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",

@@ -14,6 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseCsv } from '../../lib/bulkUpload';
 import { datedNeetPyqError } from '../../lib/neetPyqQuestionFormat';
+import { examMatches } from '../../lib/pyqExamMatch';
+import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
 import {
   type QuestionBank,
   listQuestionBanks,
@@ -57,6 +59,25 @@ describe('bundled question banks', () => {
       expect(b.licence.length).toBeGreaterThan(0);
     }
   });
+
+  it('offers all twelve requested exams with selectable sections and matching student exam tags', async () => {
+    const exams = ['JEE Main', 'JEE Advanced', 'NEET UG', 'WBJEE', 'KCET', 'BITSAT', 'COMEDK', 'VITEEE', 'AP EAPCET', 'TG EAPCET', 'MHT CET', 'GUJCET'];
+    for (const exam of exams) {
+      const summaries = banks.filter((b) => examMatches(b.exam, exam));
+      expect(summaries.length, exam).toBeGreaterThan(0);
+      for (const summary of summaries) {
+        const bank = await loadQuestionBank(summary.id);
+        expect(bank, summary.id).not.toBeNull();
+        for (const q of bank!.questions) {
+          expect(examMatches(q.examType, exam), q.id).toBe(true);
+          expect(PYQ_SUBJECTS, `${q.id}: ${q.subject}`).toContain(q.subject);
+        }
+        for (const paper of bank!.tests) expect(examMatches(paper.targetExam, exam), paper.id).toBe(true);
+      }
+    }
+    expect(examMatches('BITSAT', 'VITEEE')).toBe(false);
+    expect(examMatches('KCET', 'MHT CET')).toBe(false);
+  }, 60000);
 
   it('no longer ships the retired NEET practice set or its content archive', () => {
     const dataDir = path.resolve(__dirname, '../../../data/question-banks');
@@ -104,6 +125,15 @@ describe('bundled question banks', () => {
     const paper2013 = bank.tests.find((t) => t.id === 'wbjee-2013-pyq')!;
     const byId = new Map(bank.questions.map((q) => [q.id, q]));
     expect(paper2013.questionIds.some((id) => byId.get(id)?.questionType === 'multi_correct')).toBe(true);
+  });
+
+  it('includes the source-backed WBJEE 2014 chemistry compounds diagram', () => {
+    const q = getQuestionBank('wbjee-pyq-2009-2025')!.questions.find(
+      (item) => item.id === 'wbjee-pyq-2014-chem-0067'
+    )!;
+    expect(q.questionText).toContain('![fig](/question-assets/wbjee/2014/qt0022_21f0626f7091.png)');
+    expect(q.questionText).not.toContain('[missing image:');
+    expect(q.correctOptionIndex).toBe(0);
   });
 
   it('keeps the audited correction to the 2009 Physics option text', () => {

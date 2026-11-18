@@ -1,0 +1,47 @@
+{
+  "scope": "Partial pinned community source; exact paper identity and normalized question text matching, with image tags omitted. Unmatched records are not verified. No official key or visual verification.",
+  "source_commit": "6a10c55ca0e1d2048e507af01d1849c857a194ef",
+  "exams": [
+    {
+      "exam": "bitsat",
+      "counts": {
+        "source_rows": 820,
+        "bank_questions": 2495,
+        "unmatched": 1939,
+        "matched": 556,
+        "source_key_set_differs": 1,
+        "options_normalized_differ": 2,
+        "unique_source_matches": 556
+      }
+    },
+    {
+      "exam": "jee-advanced",
+      "counts": {
+        "source_rows": 3857,
+        "bank_questions": 3135,
+        "matched": 3065,
+        "options_normalized_differ": 16,
+        "unmatched": 69,
+        "ambiguous": 1,
+        "source_key_missing_or_invalid": 1,
+        "source_numerical_alternatives": 7,
+        "source_numerical_range_matches": 39,
+        "unique_source_matches": 3065
+      }
+    },
+    {
+      "exam": "mht-cet",
+      "counts": {
+        "source_rows": 9000,
+        "bank_questions": 9800,
+        "matched": 8986,
+        "source_key_set_differs": 3,
+        "unmatched": 806,
+        "source_key_missing_or_invalid": 30,
+        "options_normalized_differ": 1,
+        "ambiguous": 8,
+        "unique_source_matches": 8986
+      }
+    }
+  ]
+}
