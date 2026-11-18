@@ -72,6 +72,20 @@ export const isSchoolLinked = (
   return Boolean(id && id !== INSTITUTION_PLACEHOLDER);
 };
 
+/** Display-only: no exam track does not imply school affiliation or a school class.
+ * Derive this from the profile on every render (including restored sessions).
+ * Never use a display label to grant roles, affiliation, or exam access.
+ */
+export const studentStudyLabel = (
+  u: Pick<UserProfile, 'institutionId' | 'standardClass'> | null | undefined,
+): string => {
+  if (isSchoolLinked(u)) return 'School study';
+  if (/^Class ([1-9]|1[0-2])$/i.test(u?.standardClass?.trim() || '')) {
+    return 'Class study';
+  }
+  return 'Independent study';
+};
+
 /**
  * The prep track as a list — ALWAYS use this instead of reading
  * `enrolledExams` / `targetExam` directly.
