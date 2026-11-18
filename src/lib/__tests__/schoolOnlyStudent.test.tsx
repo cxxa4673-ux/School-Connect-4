@@ -97,6 +97,16 @@ beforeEach(() => {
 afterEach(() => cleanup());
 
 describe('a school-only student is never shown exam content (real app)', () => {
+  it('a graduate student never gets a fabricated school or Boards dashboard', async () => {
+    await boot({ ...SCHOOL_ONLY, standardClass: 'Graduate / Other' });
+    await waitFor(() => expect(text()).toMatch(/School Only Riya/), { timeout: 30000 });
+    await settle(1400);
+    expect(screen.getByRole('heading', { name: 'Student Dashboard' })).toBeTruthy();
+    expect(screen.getByTitle(/Study track: Independent study/)).toBeTruthy();
+    expect(text()).not.toMatch(/School track|School \/ class study|Boards Prep Dashboard|Class 1–8 ka scope/);
+    expect(text()).toMatch(/Independent study/);
+  }, 60000);
+
   it('dashboard, sidebar, navbar and mobile nav all stay on the school track', async () => {
     await boot(SCHOOL_ONLY);
     await waitFor(() => expect(text()).toMatch(/School Only Riya/), { timeout: 30000 });
@@ -107,7 +117,7 @@ describe('a school-only student is never shown exam content (real app)', () => {
     expect(screen.queryByText(/Solve PYQs/)).toBeNull();
     expect(screen.queryByText(/High-Yield PYQs Explorer/)).toBeNull();
     expect(screen.queryByText('Solved Papers')).toBeNull();
-    expect(text()).toMatch(/School track/);
+    expect(text()).toMatch(/Class study/);
     // …and the school-side work they DO have is on screen.
     expect(text()).toMatch(/Syllabus Tracker/);
     expect(text()).toMatch(/Study chapters/);
@@ -120,7 +130,7 @@ describe('a school-only student is never shown exam content (real app)', () => {
 
     // ── Navbar ────────────────────────────────────────────────────────────
     expect(screen.queryByTitle('Change Target Exam')).toBeNull();
-    expect(screen.getByTitle(/school \/ board track/)).toBeTruthy();
+    expect(screen.getByTitle(/Study track: Class study/)).toBeTruthy();
   }, 60000);
 
   it('a forced ?view=pyq is refused with the TRACK reason, not an exam', async () => {

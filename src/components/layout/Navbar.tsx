@@ -28,7 +28,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { navbarSlideDuration } from '../ui/animations';
 import { Button } from '../ui/Button';
 import { useTheme } from '../../context/ThemeContext';
-import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
+import { canSelectExam, examSwitchOptions, isSchoolOnly, studentStudyLabel } from '../../lib/trackRules';
 import { isOwnerTeacher, designationOf, DESIGNATION_BADGES } from '../../lib/designations';
 import { rearmTimer } from '../../lib/dismissTimer';
 
@@ -365,10 +365,10 @@ export const Navbar: React.FC = () => {
               <Button
                 variant="secondary"
                 disabled
-                title={`${currentUser.standardClass || 'School'} · school / board track`}
+                title={`Study track: ${studentStudyLabel(currentUser)}${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`}
               >
                 <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden="true" />
-                <span>School</span>
+                <span>{studentStudyLabel(currentUser)}</span>
               </Button>
             </div>
           )}

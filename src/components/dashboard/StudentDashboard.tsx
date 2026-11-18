@@ -42,7 +42,7 @@ import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { latestAttempt as latestAttemptOf } from '../../lib/preparation';
-import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests } from '../../lib/trackRules';
+import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests, studentStudyLabel } from '../../lib/trackRules';
 import { rearmTimer } from '../../lib/dismissTimer';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
@@ -595,7 +595,7 @@ export const StudentDashboard: React.FC = () => {
           <div className="flex flex-wrap items-center gap-2">
             <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
               {schoolOnly
-                ? `School track${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`
+                ? `${studentStudyLabel(currentUser)}${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`
                 : `${currentExam} Target`}
             </span>
             <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
@@ -605,16 +605,16 @@ export const StudentDashboard: React.FC = () => {
               engine what this screen is — the name is still right here in the
               line under it. */}
           <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-            {currentExam ? `${currentExam} Prep Dashboard` : 'Your Prep Dashboard'}
+            {schoolOnly ? 'Student Dashboard' : currentExam ? `${currentExam} Prep Dashboard` : 'Your Prep Dashboard'}
           </h1>
           <p className="text-xs sm:text-sm text-slate-300">
             Welcome back, {currentUser.name}!{' '}
-            {currentUser.institutionName
+            {schoolLinked && currentUser.institutionName
               ? `Enrolled at ${currentUser.institutionName}${
-                  onExamTrack && currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ' • School track'
+                  onExamTrack && currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ` • ${studentStudyLabel(currentUser)}`
                 }`
               : schoolOnly
-                ? 'School / class study • Exam prep is off'
+                ? `${studentStudyLabel(currentUser)} • No exam prep selected`
                 : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
           </p>
         </div>
@@ -1064,7 +1064,7 @@ export const StudentDashboard: React.FC = () => {
                 <BookOpen className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />
                 <div className="min-w-0">
                   <h2 className="text-sm font-bold leading-snug text-white">
-                    School track{schoolLinked ? ` · ${currentUser.institutionName || 'your school'}` : ''}
+                    {studentStudyLabel(currentUser)}{schoolLinked ? ` · ${currentUser.institutionName || 'your school'}` : ''}
                   </h2>
                   <p className="mt-0.5 text-xs text-slate-400">
                     {currentUser.standardClass ? `${currentUser.standardClass} · ` : ''}
@@ -1074,7 +1074,9 @@ export const StudentDashboard: React.FC = () => {
                         would send them looking for a control that is not there. */}
                     {canSelectExam(currentUser.standardClass)
                       ? 'Exam prep (PYQ) add karni ho to Profile → Exam prep se koi exam chuno.'
-                      : 'Class 1–8 ka scope school / board syllabus hi hai.'}
+                      : studentStudyLabel(currentUser) === 'Class study'
+                        ? 'Apni class ke syllabus aur chapters se padhai jaari rakho.'
+                        : 'Apne syllabus aur study resources se padhai jaari rakho.'}
                   </p>
                 </div>
               </div>
