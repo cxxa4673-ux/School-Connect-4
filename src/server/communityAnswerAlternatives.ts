@@ -28,6 +28,13 @@ const ADVANCED_NUMERICAL_ALTERNATIVES: Readonly<Record<string, readonly [number,
   'jee-adv-jee-advanced-2025-paper-1-online-032': [-29.875, 29.875],
 };
 
+/** IDs only, for checking that the client knows when local scoring is unsafe. */
+export const communityAlternativeQuestionIds = [
+  ...Object.keys(OPTION_ALTERNATIVES),
+  ...Object.keys(ADVANCED_NUMERICAL_ALTERNATIVES),
+  'jee-adv-jee-advanced-2025-paper-1-online-015',
+];
+
 export function communityOptionAlternatives(id: string, primary: unknown): readonly number[] {
   const values = OPTION_ALTERNATIVES[id];
   return values && primary === values[0] ? values : [];

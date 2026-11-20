@@ -21,6 +21,7 @@ import { DEFAULT_MONETIZATION_CONFIG, type PlatformMonetizationConfig, type Inst
 import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, bankAsClientPayload, installBank } from './src/server/questionBanks';
+import { usesRepositoryBankStorage } from './src/server/repositoryBankPolicy';
 import { questionBankStatuses } from './src/server/questionBankStatus';
 import { ensureBankExamCatalog } from './src/server/questionBankCatalog';
 import { jeeNumericalAlternatives } from './src/server/jeeNumericalAlternatives';
@@ -88,8 +89,10 @@ import {
   type SignupOtpMeta,
 } from './src/server/signupOtp';
 import { verifyFirebaseIdToken } from './src/server/firebaseAuth';
-import { evaluateObjectiveAnswer, normalizeIndices, optionLetters, responseIsAnswered } from './src/lib/multiCorrect';
+import { evaluateObjectiveAnswer, normalizeIndices, optionLetters, responseIsAnswered, resolveSelectedIndices } from './src/lib/multiCorrect';
 import { isOfficialBonus } from './src/lib/officialBonus';
+import { containsDisputedPyq, isDisputedPyq } from './src/lib/disputedPyq';
+import { advanced2025MultiMarks, advanced2025Schemes, isAdvanced2025Paper } from './src/lib/advanced2025Marking';
 import { uploadToFirebaseStorage } from './src/server/firebaseStorage';
 import { extractGenerateLinkTokenHash, isDuplicateEmailError } from './src/server/supabaseMint';
 import { createPaymentRouter } from './src/server/paymentRoutes';
@@ -9253,6 +9256,16 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       questionIds: req.body?.questionIds, title: sanitizeString(req.body?.practiceTitle,120),
     });
     const {meta: testMeta, questions: qRows, custom: customPractice} = paper;
+    if (containsDisputedPyq(qRows)) {
+      return res.status(409).json({ evaluated: false, code: 'DISPUTED_PYQ', message: 'This paper contains a question with disputed or damaged answers. Scoring is paused until it is reviewed.' });
+    }
+    const official2025 = !customPractice && isAdvanced2025Paper(testId);
+    const advancedSchemes = official2025 ? advanced2025Schemes(testId, qRows) : null;
+    const bonusRow = testId.endsWith('2-online') ? qRows.find((q: any) => q.id === 'jee-adv-jee-advanced-2025-paper-2-online-006') : null;
+    if (official2025 && (!advancedSchemes || qRows.some((q: any) => q.question_type === 'multi_correct' && !normalizeIndices(q.correct_option_indices).length)
+      || (testId.endsWith('2-online') && (!bonusRow || !isOfficialBonus(bonusRow.id, bonusRow.question_type, bonusRow.correct_option_index))))) {
+      return res.status(409).json({ evaluated: false, code: 'INCOMPLETE_OFFICIAL_PAPER', message: 'This paper is incomplete or has missing multi-answer keys. Reinstall the updated bank before scoring.' });
+    }
     const durationMin = Number(testMeta.duration_minutes);
     if (Number.isFinite(durationMin) && durationMin > 0) {
       timeLimitSeconds = Math.round(durationMin * 60);
@@ -9281,8 +9294,8 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
         numericalTolerance: p.numerical_tolerance || 0,
         questionType: p.question_type || 'single_correct',
         explanation: p.explanation,
-        plus: schemePlus,
-        minus: schemeMinus,
+        plus: advancedSchemes?.get(p.id)?.full ?? schemePlus,
+        minus: advancedSchemes?.get(p.id)?.negative ?? schemeMinus,
       };
     }
 
@@ -9321,7 +9334,9 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
       //                        a subset of the key earns partial credit; any
       //                        wrong option earns 0 (Category III never
       //                        carries negative marking).
-      const evaluation = evaluateObjectiveAnswer(
+      const evaluation = advancedSchemes?.get(qid)?.multi
+        ? advanced2025MultiMarks(resolveSelectedIndices(s), ans.correctIndices)
+        : evaluateObjectiveAnswer(
         {
           id: qid,
           questionType: ans.questionType,
@@ -9377,7 +9392,9 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
         supabase.from('test_attempts').select('id', { count: 'exact', head: true }).eq('test_id', testId),
         supabase.from('test_attempts').select('id', { count: 'exact', head: true }).eq('test_id', testId).lt('score', score),
       ]);
-      if (!customPractice && !totalPeers.error && !lowerPeers.error && (totalPeers.count || 0) >= 2) {
+      // Older attempts for these papers used a different marking scheme;
+      // comparing them to new scores would produce a misleading percentile.
+      if (!customPractice && !official2025 && !totalPeers.error && !lowerPeers.error && (totalPeers.count || 0) >= 2) {
         percentile = Math.round(((lowerPeers.count || 0) / totalPeers.count!) * 1000) / 10;
       }
     } catch {
@@ -9505,6 +9522,9 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
     const questionId = sanitizeString(req.body?.questionId, 120);
     if (!questionId) {
       return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'questionId is required.' });
+    }
+    if (isDisputedPyq(questionId)) {
+      return res.status(409).json({ ok: false, code: 'DISPUTED_PYQ', message: 'This question has disputed or damaged answer options. Answer checking is paused until it is reviewed.' });
     }
     // `correct_option_indices` only exists after the multi-correct migration;
     // a deploy that has not run it must keep checking single-correct answers.
@@ -9666,7 +9686,17 @@ app.post(
   bankInstallLimiter,
   async (req: Request, res: Response) => {
     try {
-      const bank = await loadQuestionBank(sanitizeString(req.params?.bankId, 80));
+      const requestedBankId = sanitizeString(req.params?.bankId, 80);
+      // Do not write these question bodies, embedded papers or answer keys to
+      // Supabase while repository-backed activation is being implemented.
+      if (usesRepositoryBankStorage(requestedBankId)) {
+        return res.status(503).json({
+          ok: false,
+          code: 'REPOSITORY_BANK_MIGRATION_PENDING',
+          message: 'This bank is being moved to repository-backed storage. Installation is temporarily paused to avoid copying questions into Supabase.',
+        });
+      }
+      const bank = await loadQuestionBank(requestedBankId);
       if (!bank) {
         return res.status(404).json({ ok: false, code: 'BANK_NOT_FOUND', message: 'That question bank does not exist.' });
       }

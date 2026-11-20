@@ -2,11 +2,10 @@
 """Cross-check selected 2025 Advanced P1 Chemistry keys by question identity.
 
 The official https://jeeadv.ac.in/past_qps/2025_1_English.pdf confirms entries
-1–15 (the page extraction is limited to 30 pages). Entry 16 is transcribed
-from https://competishun.com/wp-content/uploads/2025/11/03.-CHEMISTRY_PAPER-1-WITH-ANSWERS.pdf
-and is not independently verified against the official document. The check
-compares stored indices/ranges, not all option text or figures. It changes no
-bank content and requires only the shipped bank.
+1–16. Q16's official answer and four match-list options were obtained by search
+extraction of the final page, beyond the normal PDF reader's 30-page limit.
+The check compares stored indices/ranges and Q16 option text, not all other
+option text or figures. It changes no bank content and needs only the bank.
 """
 import csv
 import json
@@ -33,7 +32,16 @@ ROWS = [
  (13, '017', '16 moles of x', [(175,175)]),
  (14, '031', 'group reagents', [0]),
  (15, '019', 'named reactions', [1]),
- (16, '029', 'appropriate observations', [1]),
+    (16, '029', 'appropriate observations', [1]),
+]
+
+# Official Paper 1 Chemistry Q16's options, as extracted from the official
+# final answer paper. They match the stored B key, not merely its letter.
+Q16_OPTIONS = [
+    'P → 1; Q → 5; R → 4; S → 2',
+    'P → 2; Q → 5; R → 1; S → 3',
+    'P → 5; Q → 2; R → 1; S → 4',
+    'P → 2; Q → 1; R → 5; S → 3',
 ]
 
 def main():
@@ -57,10 +65,14 @@ def main():
             match=choices==expected
             note='stored choice indices match' if match else 'choice indices differ'
             if num==7: note+='; source paper labels question multi-correct, with one keyed option'
+            if num==16:
+                options_match = q['options'] == Q16_OPTIONS
+                match = match and options_match
+                note += '; official Q16 option list ' + ('matches' if options_match else 'differs')
         results.append((num,q['id'],q['questionType'],str(expected),note,'match' if match else 'DIFF'))
     out=ROOT/'reports/pyq-migration/advanced-2025-paper1-chemistry-crosscheck.csv'
     with out.open('w',encoding='utf8',newline='') as f:
-        w=csv.writer(f);w.writerow(['paper_question','bank_id','bank_type','republished_key','finding','primary_status']);w.writerows(results)
+        w=csv.writer(f, lineterminator='\n');w.writerow(['paper_question','bank_id','bank_type','official_key','finding','primary_status']);w.writerows(results)
     for r in results:print(*r,sep=' | ')
     print('Primary matches:',sum(r[-1]=='match' for r in results),'/',len(results))
     if any(r[-1]!='match' for r in results):raise SystemExit(1)
