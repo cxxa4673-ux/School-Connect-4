@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { evaluateObjectiveAnswer } from '../../lib/multiCorrect';
-import { communityOptionAlternatives, advancedNumericalAlternatives, advancedNumericalAlternativeRanges } from '../communityAnswerAlternatives';
+import { communityOptionAlternatives, advancedNumericalAlternatives, advancedNumericalAlternativeRanges, communityAlternativeQuestionIds } from '../communityAnswerAlternatives';
+import { SERVER_CHECK_COMMUNITY_IDS } from '../../lib/requiresServerAnswerCheck';
 import { loadQuestionBank } from '../questionBanks';
 import { submittedResponses } from '../submittedResponses';
 import { isOfficialBonus } from '../../lib/officialBonus';
@@ -24,6 +25,9 @@ const numbers = [
 ] as const;
 
 describe('community-source alternative keys (server only)', () => {
+  it('keeps the client server-check list in sync without exposing keys', () => {
+    expect([...SERVER_CHECK_COMMUNITY_IDS].sort()).toEqual([...communityAlternativeQuestionIds].sort());
+  });
   it('accepts either source-listed single choice without converting to multi-select', async () => {
     for (const [bankId, id, primary, alternate] of choices) {
       const q = (await loadQuestionBank(bankId))!.questions.find((item) => item.id === id)!;

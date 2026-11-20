@@ -2,7 +2,7 @@
   "id": "jee-advanced-pyq-1978-2025",
   "title": "JEE Advanced / IIT-JEE PYQ 1978–2025 · 77 papers · 3135 questions",
   "exam": "JEE Advanced",
-  "description": "JEE Advanced and IIT-JEE community PYQs (1978–2025): 77 available collections and 3135 questions. Coverage and answer keys have not been independently verified against official papers; at least one 2006 question diagram is missing.",
+  "description": "JEE Advanced and IIT-JEE community PYQs (1978–2025): 77 available collections and 3135 questions. Coverage, answer keys and question images have not been fully verified against official papers; 2006 rolling-ball and cylinder questions have disputed source details.",
   "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (JEE Advanced PYQs; figures on cdn.examgoal.net).",
   "tests": [
     {
@@ -1650,7 +1650,7 @@
       "subject": "All",
       "year": 2006,
       "instructions": [
-        "Official IIT JEE 2006 CBT paper (120 questions: Single Correct, Multiple Correct & Numerical)."
+        "IIT-JEE 2006 community question collection (120 questions). Original layout, marking scheme and content are not fully verified. Rolling-ball and cylinder questions have disputed source details; scores may be unreliable."
       ],
       "authorName": "School-Connect",
       "isPublic": true,
@@ -4773,7 +4773,7 @@
       "id": "jee-adv-jee-advanced-2025-paper-1-online",
       "title": "JEE Advanced 2025 Paper 1 Online",
       "durationMinutes": 180,
-      "totalMarks": 192,
+      "totalMarks": 180,
       "targetExam": "JEE Advanced",
       "testType": "PYQ Paper",
       "seriesTitle": "JEE Advanced Previous Year Papers",
@@ -4781,7 +4781,7 @@
       "year": 2025,
       "instructions": [
         "Official JEE Advanced 2025 Paper 1 Online CBT paper (48 questions: Single Correct, Multiple Correct & Numerical).",
-        "Practice scoring differs from the official section-wise scheme: displayed maximum is 192, not the official 180. Multi-select partial and negative marks are not official."
+        "Section-wise scoring follows the 2025 marking scheme: maximum 180; multi-select offers partial credit and deducts 2 for a wrong selection. Source verification of all question content and images remains incomplete."
       ],
       "authorName": "School-Connect",
       "isPublic": true,
@@ -4845,7 +4845,7 @@
       "id": "jee-adv-jee-advanced-2025-paper-2-online",
       "title": "JEE Advanced 2025 Paper 2 Online",
       "durationMinutes": 180,
-      "totalMarks": 192,
+      "totalMarks": 180,
       "targetExam": "JEE Advanced",
       "testType": "PYQ Paper",
       "seriesTitle": "JEE Advanced Previous Year Papers",
@@ -4853,7 +4853,7 @@
       "year": 2025,
       "instructions": [
         "Official JEE Advanced 2025 Paper 2 Online CBT paper (48 questions: Single Correct, Multiple Correct & Numerical).",
-        "Practice scoring differs from the official section-wise scheme: displayed maximum is 192, not the official 180. Multi-select partial and negative marks are not official."
+        "Section-wise scoring follows the 2025 marking scheme: maximum 180; multi-select offers partial credit and deducts 2 for a wrong selection. Source verification of all question content and images remains incomplete."
       ],
       "authorName": "School-Connect",
       "isPublic": true,
@@ -26241,7 +26241,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "In the given diagram, a line of force of a particular force field is shown. Out of the following options, it can never represent",
+      "questionText": "In the given diagram, a line of force of a particular force field is shown. Out of the following options, it can never represent\n\n![Closed field line](/question-assets/jee-advanced-pyq/republished-2006/field-line.png)",
       "questionType": "multi_correct",
       "options": [
         "an electrostatic field.",
@@ -26250,7 +26250,7 @@
         "an induced electric field"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, current carrying circular coil does not have an electric field and a gravitational field.\n\nBut it has a magnetic field and induced electric field if the magnetic field due to current in the coil is changing with time.",
+      "explanation": "The reproduced figure shows a closed field line. Electrostatic fields and the gravitational field of a stationary mass are conservative: their field lines cannot form closed loops. Magnetostatic field lines can be closed; an electric field induced by a changing magnetic flux can also have closed lines. Thus A and C are excluded. The figure is from a published reproduction, not an independently verified official paper.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26275,13 +26275,13 @@
       "questionText": "Consider a cylindrical element as shown in the figure. The current that flows through the element is I and resistivity of material of the cylinder is $\\rho$. Choose the correct option out the following\n\n![fig](/question-assets/jee-advanced-pyq/img_0674761dc230b54b837003bf.png)",
       "questionType": "single_correct",
       "options": [
-        "Power loss in first half is four times the power loss in second half.",
-        "Voltage drop in first half is 4 times of voltage drop in second half.",
+        "Power loss in second half is four times the power loss in first half.",
+        "Voltage drop in first half is twice the voltage drop in second half.",
         "Current density in both halves are equal.",
         "Electric field in both halves is equal"
       ],
-      "correctOptionIndex": 1,
-      "explanation": "Resistance of $1^{\\text {st }}$ half part is $\\mathrm{R}_1=\\frac{\\rho l_1}{\\mathrm{~A}_1}=\\frac{\\rho(1 / 2)}{\\pi(4 r)^2}$\n\nResistance of $2^{\\text {nd }}$ part is, $\\mathrm{R}_2=\\frac{\\rho l_2}{\\mathrm{~A}_2}=\\frac{\\rho(1 / 2)}{(2 r)^2 \\pi}$\n\n$$Thus, \\frac{\\mathrm{R}_1}{\\mathrm{R}_2}=\\frac{\\frac{\\rho(1 / 2)}{\\pi 16 r^2}}{\\frac{\\rho(1 / 2)}{4 \\pi r^2}}=\\frac{1}{4} $$\n\n(A) Power loss : $P_1=I^2 R_1$ and $P_2=I^2 R_2$,\n\nSo $\\frac{\\mathrm{P}_1}{\\mathrm{P}_2}=\\frac{\\mathrm{R}_1}{\\mathrm{R}_2}=\\frac{1}{4} \\Rightarrow \\mathrm{P}_1 .4=\\mathrm{P}_2$\n\n(B) Voltage drop : $\\mathrm{V}_1=\\mathrm{IR}_1$ and $\\mathrm{V}_2=\\mathrm{IR}_2$\n\nSo $\\frac{\\mathrm{V}_1}{\\mathrm{~V}_2}=\\frac{\\mathrm{R}_1}{\\mathrm{R}_2}=\\frac{1}{4}$\n\n(C) Current density : $\\mathrm{J}_1=\\frac{\\mathrm{I}}{\\mathrm{A}_1}$ and $\\mathrm{J}_2=\\frac{\\mathrm{I}}{\\mathrm{A}_2}$\n\nSo $\\frac{\\mathrm{J}_1}{\\mathrm{~J}_2}=\\frac{\\mathrm{A}_2}{\\mathrm{~A}_1}=\\frac{\\pi r^2}{\\pi(2 r)^2}=\\frac{1}{4}$\n\n(D) Electric field: $\\frac{E_1}{E_2}=\\frac{J_1}{J_2}=\\frac{1}{4} \\quad(J=\\sigma E)$",
+      "correctOptionIndex": 0,
+      "explanation": "The two halves have equal length. The first has radius $4r$ and the second has radius $2r$, so $R_1/R_2 = (2r)^2/(4r)^2 = 1/4$. The same current passes through both halves. Therefore $P_2/P_1 = R_2/R_1 = 4$, making A correct. Also $V_1/V_2 = 1/4$, not 2; the current densities and electric fields are unequal. This wording and key follow two published reproductions; the original paper has not been independently checked.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -26411,7 +26411,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "The electrostatic potential $\\left(\\phi_r\\right)$ of a spherical symmetric system, kept at origin, is shown in the adjacent figure, and given as\n\n$$ \\begin{array}{ll} \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 r} & \\left(r \\geq \\mathrm{R}_0\\right) \\\\ \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 \\mathrm{R}_0} & \\left(r \\leq \\mathrm{R}_0\\right) \\end{array} $$\n\n![fig](/question-assets/jee-advanced-pyq/img_c01d2c85b57906de25d76f3e.png)\n\nWhich of the following option(s) is/are correct?",
+      "questionText": "The electrostatic potential $\\left(\\phi_r\\right)$ of a spherical symmetric system, kept at origin, is shown in the adjacent figure, and given as\n\n$$ \\begin{array}{ll} \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 r} & \\left(r \\geq \\mathrm{R}_0\\right) \\\\ \\phi_r=\\frac{q}{4 \\pi \\epsilon_0 \\mathrm{R}_0} & \\left(r \\leq \\mathrm{R}_0\\right) \\end{array} $$\n\n![fig](/question-assets/jee-advanced-pyq/republished-2006/potential.png)\n\nWhich of the following option(s) is/are correct?",
       "questionType": "multi_correct",
       "options": [
         "For spherical region $r \\leq \\mathrm{R}_0$, the total electrostatic energy stored is zero.",
@@ -26498,7 +26498,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "Graph of position of image versus position of point object from a convex lens is shown. Then, the focal length of the lens is\n\n![fig](/question-assets/jee-advanced-pyq/img_0eb2d87df44bcb356e24dc80.png)",
+      "questionText": "Graph of position of image versus position of point object from a convex lens is shown. Then, the focal length of the lens is\n\n![fig](/question-assets/jee-advanced-pyq/republished-2006/lens-graph.png)",
       "questionType": "single_correct",
       "options": [
         "$0.50 \\pm 0.05 \\mathrm{~cm}$",
@@ -26714,7 +26714,7 @@
       "examType": "JEE Advanced",
       "year": 2006,
       "shiftOrSet": "IIT JEE 2006",
-      "questionText": "An infinite current-carrying wire passes through point O and in perpendicular to the plane containing a current-carrying loop ABCD as shown in the figure. Choose the correct option(s):\n\n![fig](/question-assets/jee-advanced-pyq/img_21775651b8cc9c4890d1500e.png)",
+      "questionText": "An infinite current-carrying wire passes through point O and in perpendicular to the plane containing a current-carrying loop ABCD as shown in the figure. Choose the correct option(s):\n\n![fig](/question-assets/jee-advanced-pyq/republished-2006/wire-loop.png)",
       "questionType": "multi_correct",
       "options": [
         "Net force on the loop is zero.",
@@ -29655,13 +29655,13 @@
       "questionText": "A hyperbola, having the transverse axis of length $$2\\sin \\theta ,$$ is confocal with the ellipse $$3{x^2} + 4{y^2} = 12.$$ Then its equation is",
       "questionType": "single_correct",
       "options": [
-        "$${x^2}\\cos e{c^2}\\theta - {y^2}{\\sec ^2}\\theta = 1$$",
-        "$${x^2}\\cos e{c^2}\\theta - {y^2}{\\sec ^2}\\theta = 1$$",
-        "$${x^2}{\\sin ^2}\\theta - {y^2}co{s^2}\\theta = 1$$",
-        "$${x^2}{\\cos ^2}\\theta - {y^2}{\\sin ^2}\\theta = 1$$"
+        "$x^2\\csc^2\\theta-y^2\\sec^2\\theta=1$",
+        "$x^2\\sec^2\\theta-y^2\\csc^2\\theta=1$",
+        "$x^2\\sin^2\\theta-y^2\\cos^2\\theta=1$",
+        "$x^2\\cos^2\\theta-y^2\\sin^2\\theta=1$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Refer to standard JEE Advanced solution.",
+      "explanation": "The ellipse has $c^2=4-3=1$. For the confocal hyperbola, $a^2=\\sin^2\\theta$ and $b^2=c^2-a^2=\\cos^2\\theta$. Thus $x^2/\\sin^2\\theta-y^2/\\cos^2\\theta=1$.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
@@ -33409,8 +33409,8 @@
       "questionType": "single_correct",
       "options": [
         "$$\\frac{1}{n(n-1)}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$$",
-        "$$\\frac{1}{n(n+1)}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$$",
-        "$$\\frac{1}{n(n-1)}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$$",
+        "$$\\frac{1}{n-1}\\left(1+n x^{n}\\right)^{1-\\frac{1}{n}}+k$$",
+        "$$\\frac{1}{n(n+1)}\\left(1+n x^{n}\\right)^{1+\\frac{1}{n}}+k$$",
         "$$\\frac{1}{(n+1)}\\left(1+n x^{n}\\right)^{1+\\frac{1}{n}}+k$$"
       ],
       "correctOptionIndex": 0,

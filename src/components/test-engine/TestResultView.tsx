@@ -562,7 +562,7 @@ export const TestResultView: React.FC = () => {
                     ) : hasAnswered ? (
                       isCorrect ? (
                         <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold flex items-center gap-1">
-                          <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resultMarksPerQuestion)})
+                          <CheckCircle2 className="w-3.5 h-3.5" /> Correct (+{formatMark(resp?.awarded ?? resultMarksPerQuestion)})
                         </span>
                       ) : isPartial ? (
                         <span className="px-2 py-0.5 rounded bg-amber-500/20 text-amber-200 font-bold flex items-center gap-1">
@@ -570,7 +570,7 @@ export const TestResultView: React.FC = () => {
                         </span>
                       ) : (
                         <span className="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 font-bold flex items-center gap-1">
-                          <XCircle className="w-3.5 h-3.5" /> Incorrect {resultNegativeMarks > 0 ? `(-${formatMark(resultNegativeMarks)})` : '(0)'}
+                          <XCircle className="w-3.5 h-3.5" /> Incorrect {typeof resp?.awarded === 'number' ? `(${formatMark(resp.awarded)})` : resultNegativeMarks > 0 ? `(-${formatMark(resultNegativeMarks)})` : '(0)'}
                         </span>
                       )
                     ) : (

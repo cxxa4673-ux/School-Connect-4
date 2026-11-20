@@ -416,6 +416,9 @@ export interface UpsertClient {
       rows: Record<string, unknown>[],
       opts: { onConflict: string }
     ): PromiseLike<{ error: { message?: string } | null }>;
+    select(columns: string): {
+      limit(n: number): PromiseLike<{ error: { message?: string } | null }>;
+    };
   };
 }
 
@@ -435,20 +438,17 @@ export const INSTALL_TEST_CHUNK = 5;
  * so retry once without it; that same runtime probe is how dataService copes
  * with older schemas.
  */
-async function upsertReviving(client: UpsertClient, table: string, rows: Record<string, unknown>[]): Promise<{ message?: string } | null> {
-  // Two schema probes, tried in order of what a live deploy actually looks like:
-  //   1. full row + `deleted_at: null`   (current schema)
-  //   2. that minus the multi-correct array column (deploy predates the
-  //      multi-correct migration — installing a bank must not require it)
-  //   3. that minus `deleted_at`         (deploy predates migration 009)
-  //   4. plain rows                      (oldest schema)
+async function upsertReviving(client: UpsertClient, table: string, rows: Record<string, unknown>[], requireMultiKeys = false): Promise<{ message?: string } | null> {
+  // Probe legacy columns if needed. Advanced must retain its multi-answer
+  // array; older scalar-only schemas are rejected for that bank.
   const reviving = rows.map((r) => ({ ...r, deleted_at: null }));
   let err = (await client.from(table).upsert(reviving, { onConflict: 'id' })).error;
   if (!err) return null;
   let payload: Record<string, unknown>[] = reviving;
   if (/correct_option_indices/i.test(err.message || '')) {
-    // The scalar `correct_option_index` still carries the first correct option,
-    // so a Category III question stays checkable on the older schema.
+    if (requireMultiKeys) return { message: 'Multi-answer key column is required; no question keys were downgraded. Install may be partial; update the database schema and retry.' };
+    // Preserve the existing legacy fallback for other banks. A scalar does not
+    // represent a multi-answer key, so Advanced is explicitly excluded above.
     payload = payload.map(({ correct_option_indices: _drop, ...rest }) => rest);
     err = (await client.from(table).upsert(payload, { onConflict: 'id' })).error;
     if (!err) return null;
@@ -490,6 +490,38 @@ export async function installBank(
     );
   }
 
+  // A partially-resolved paper used to be silently shortened by bankToRows'
+  // filter. Validate the original references before publishing any shells.
+  const byId = new Map(bank.questions.map((q) => [q.id, q]));
+  if (byId.size !== bank.questions.length || new Set(bank.tests.map((t) => t.id)).size !== bank.tests.length) {
+    throw new Error('Duplicate question or paper IDs in bank — nothing was installed.');
+  }
+  for (const test of bank.tests) {
+    if (new Set(test.questionIds).size !== test.questionIds.length) {
+      throw new Error(`Paper ${test.id} contains duplicate question IDs — nothing was installed.`);
+    }
+    for (const id of test.questionIds) {
+      const q = byId.get(id);
+      if (!q || q.testId !== test.id) {
+        throw new Error(`Paper ${test.id} has a missing or misassigned question ${id} — nothing was installed.`);
+      }
+    }
+  }
+
+  // Advanced contains multi-select keys that cannot be represented in the
+  // older scalar-only schema. Probe before writing even the test shells;
+  // otherwise a successful-looking install permanently loses answer options.
+  const requireMultiKeys = bank.id === 'jee-advanced-pyq-1978-2025' && bank.questions.some(q => q.questionType === 'multi_correct');
+  if (requireMultiKeys) {
+    const invalidMulti = bank.questions.find(q => q.questionType === 'multi_correct' &&
+      (!q.correctOptionIndices?.length || q.correctOptionIndices.some(i => !Number.isInteger(i) || i < 0 || i >= q.options.length)));
+    if (invalidMulti) throw new Error(`Multi-answer key is missing or invalid for ${invalidMulti.id} — nothing was installed.`);
+    const schemaCheck = await client.from('questions').select('correct_option_indices').limit(1);
+    if (schemaCheck.error) {
+      throw new Error(`Cannot verify the multi-answer key column — nothing was installed. Update the database schema and retry. (${schemaCheck.error.message || 'schema check failed'})`);
+    }
+  }
+
   for (let i = 0; i < tests.length; i += INSTALL_TEST_CHUNK) {
     const chunk = tests.slice(i, i + INSTALL_TEST_CHUNK) as unknown as Record<string, unknown>[];
     const tErr = await upsertReviving(client, 'tests', chunk);
@@ -498,7 +530,7 @@ export async function installBank(
 
   for (let i = 0; i < questions.length; i += INSTALL_CHUNK) {
     const chunk = questions.slice(i, i + INSTALL_CHUNK) as unknown as Record<string, unknown>[];
-    const error = await upsertReviving(client, 'questions', chunk);
+    const error = await upsertReviving(client, 'questions', chunk, requireMultiKeys);
     if (error) throw new Error(`questions upsert failed at row ${i}: ${error.message || 'unknown error'}`);
   }
   return { tests: tests.length, questions: questions.length };

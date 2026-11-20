@@ -6,7 +6,7 @@
       "file": "jee-advanced-pyq.json",
       "title": "JEE Advanced / IIT-JEE PYQ 1978–2025 · 77 papers · 3135 questions",
       "exam": "JEE Advanced",
-      "description": "JEE Advanced and IIT-JEE community PYQs (1978–2025): 77 available collections and 3135 questions. Coverage and answer keys have not been independently verified against official papers; at least one 2006 question diagram is missing.",
+      "description": "JEE Advanced and IIT-JEE community PYQs (1978–2025): 77 available collections and 3135 questions. Coverage, answer keys and question images have not been fully verified against official papers; 2006 rolling-ball and cylinder questions have disputed source details.",
       "licence": "Community datasets — vaibhav25bcs10507-pixel/prj3 + medriid/pyq (JEE Advanced PYQs; figures on cdn.examgoal.net).",
       "questionCount": 3135,
       "supabaseOnly": true,

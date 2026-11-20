@@ -12,11 +12,16 @@ import { Clock, ChevronLeft, ChevronRight, FileText, Send, Layers } from 'lucide
 import { RichText } from '../../utils/mathRenderer';
 import { embargoCountdown, embargoOpensAt, formatEmbargoTime, isTestEmbargoed } from '../../lib/testEmbargo';
 import { isOfficialBonus } from '../../lib/officialBonus';
+import { requiresServerAnswerCheck } from '../../lib/requiresServerAnswerCheck';
+import { containsDisputedPyq } from '../../lib/disputedPyq';
+import { canScoreLocally } from '../../lib/canScoreLocally';
+import { advanced2025MultiMarks, advanced2025Schemes, isAdvanced2025Paper } from '../../lib/advanced2025Marking';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
   normalizeIndices,
   responseIsAnswered,
+  resolveSelectedIndices,
 } from '../../lib/multiCorrect';
 
 // Helper to read/write the in-progress test from localStorage (crash/refresh safe).
@@ -82,29 +87,6 @@ function safeQuestions(test: { questions?: Question[] | null } | null | undefine
   return Array.isArray(test?.questions) ? (test!.questions as Question[]) : [];
 }
 
-/**
- * True only when THIS client actually holds the answer key, i.e. local/demo mode.
- *
- * In Supabase mode questions arrive via `fetchQuestionsSafe()`, which deliberately
- * omits `correctOptionIndex` / `numericalAnswer`. Scoring against those undefined
- * values marks every MCQ wrong (−1 each) and shows a confidently incorrect score,
- * so the caller must show an explicit error state instead (A5.3).
- */
-function canScoreLocally(questions: Question[]): boolean {
-  if (questions.length === 0) return false;
-  return questions.every((q) => {
-    // A written answer has no key to hold, so it never blocks local scoring.
-    if (q.questionType === 'subjective') return true;
-    if (q.questionType === 'numerical') return typeof q.numericalAnswer === 'number';
-    if (isMultiCorrectQuestion(q)) {
-      // A Category III question is scorable when EITHER the array key or the
-      // scalar first-option key is present (pre-migration payloads).
-      return normalizeIndices(q.correctOptionIndices).length > 0 || typeof q.correctOptionIndex === 'number';
-    }
-    return typeof q.correctOptionIndex === 'number';
-  });
-}
-
 export const CBTTestEngine: React.FC = () => {
   const { activeTest, submitTestAttempt, currentUser, setCurrentView, childDisplayName, testPaperLoading } = useApp();
 
@@ -135,7 +117,7 @@ export const CBTTestEngine: React.FC = () => {
     // after the test row (`test_paper()` RPC), and initialising against an
     // empty array clamped a resumed attempt back to question 1 and started the
     // timer while the student was still looking at a spinner.
-    if (activeTest && !initialized && safeQuestions(activeTest).length > 0) {
+    if (activeTest && !initialized && safeQuestions(activeTest).length > 0 && !containsDisputedPyq(safeQuestions(activeTest))) {
       const testId = activeTest.id;
       const saved = loadSaved(testId);
       if (saved && saved.responses && Object.keys(saved.responses).length > 0) {
@@ -223,13 +205,13 @@ export const CBTTestEngine: React.FC = () => {
   // Warn before leaving while a test is in progress.
   useEffect(() => {
     const handler = (e: BeforeUnloadEvent) => {
-      if (!activeTest || submittedRef.current) return;
+      if (!activeTest || !initialized || submittedRef.current) return;
       e.preventDefault();
       e.returnValue = '';
     };
     window.addEventListener('beforeunload', handler);
     return () => window.removeEventListener('beforeunload', handler);
-  }, [activeTest]);
+  }, [activeTest, initialized]);
 
   // Keep the timer's ref pointed at the latest submit handler. handleSubmitTest
   // is a hoisted function declaration (defined below), so referencing it here is
@@ -258,6 +240,21 @@ export const CBTTestEngine: React.FC = () => {
             See past results
           </Button>
         </div>
+      </div>
+    );
+  }
+
+  // Block before the timer starts, rather than letting a student complete a
+  // paper that cannot be scored fairly. Saved earlier attempts are untouched.
+  if (activeTest && containsDisputedPyq(safeQuestions(activeTest))) {
+    return (
+      <div className="p-8 text-center space-y-4 max-w-lg mx-auto">
+        <h2 className="text-lg font-bold text-amber-300">This paper needs review</h2>
+        <p className="text-xs text-slate-400 leading-relaxed">
+          This paper contains a question with disputed or damaged answer options. It cannot be scored reliably,
+          so the test is paused until the question is reviewed. No new attempt was started.
+        </p>
+        <Button variant="primary" onClick={() => setCurrentView('test-series')}>Back to Test Series</Button>
       </div>
     );
   }
@@ -367,6 +364,8 @@ export const CBTTestEngine: React.FC = () => {
     activeTest.marksPerQuestion ??
     (activeTest.totalMarks > 0 && questions.length > 0 ? activeTest.totalMarks / questions.length : 4);
   const negativeMarks = activeTest.negativeMarks ?? 1;
+  const official2025 = isAdvanced2025Paper(activeTest.id);
+  const advancedSchemes = official2025 ? advanced2025Schemes(activeTest.id, questions) : null;
 
   const formatTimer = (secs: number) => {
     const hrs = Math.floor(secs / 3600);
@@ -649,10 +648,14 @@ export const CBTTestEngine: React.FC = () => {
     // (demo/local mode). In Supabase mode the questions arrive without answers, so
     // scoring here would mark every MCQ wrong and show a confidently incorrect
     // score — show an explicit error state instead.
-    if (!canScoreLocally(questions)) {
+    if (!canScoreLocally(questions) || (official2025 && (!advancedSchemes || questions.some(q => q.questionType === 'multi_correct' && !normalizeIndices(q.correctOptionIndices).length)))) {
       submittedRef.current = false;
       setIsSubmitting(false);
-      setScoringError(scoringFailure);
+      setScoringError(questions.some(q => requiresServerAnswerCheck(q.id))
+        ? `${scoringFailure} This paper contains questions whose alternate answers require server scoring; it cannot be scored locally.`
+        : official2025 && !advancedSchemes
+          ? `${scoringFailure} The official paper is incomplete or has incorrect question types.`
+          : scoringFailure);
       return;
     }
 
@@ -672,19 +675,22 @@ export const CBTTestEngine: React.FC = () => {
     const plus = marksPerQuestion;
     const minus = negativeMarks;
     questions.forEach((q) => {
+      const questionScheme = advancedSchemes?.get(q.id);
+      const full = questionScheme?.full ?? plus;
+      const negative = questionScheme?.negative ?? minus;
       const resp = responses[q.id];
       if (!subjectScores[q.subject]) {
         subjectScores[q.subject] = { attempted: 0, correct: 0, score: 0, total: 0 };
       }
-      subjectScores[q.subject]!.total += plus;
+      subjectScores[q.subject]!.total += full;
 
       if (isOfficialBonus(q.id, q.questionType, q.correctOptionIndex)) {
         const answered = responseIsAnswered(resp);
-        score += plus;
-        subjectScores[q.subject]!.score += plus;
+        score += full;
+        subjectScores[q.subject]!.score += full;
         if (resp) {
           resp.bonus = true;
-          resp.awarded = plus;
+          resp.awarded = full;
           resp.isCorrect = answered;
         }
         if (answered) {
@@ -703,7 +709,9 @@ export const CBTTestEngine: React.FC = () => {
         // tolerance, single_correct via exact match, multi_correct via the WBJEE
         // Category III rule (full set → full marks, a subset → partial, any
         // wrong option → 0, no negative marking).
-        const evaluation = evaluateObjectiveAnswer(q, resp, { full: plus, negative: minus });
+        const evaluation = questionScheme?.multi
+          ? advanced2025MultiMarks(resolveSelectedIndices(resp), q.correctOptionIndices ?? q.correctOptionIndex)
+          : evaluateObjectiveAnswer(q, resp, { full, negative });
         if (evaluation.outcome === 'pending') {
           // Written answer: no mark yet, and NOT counted as wrong. The attempt
           // goes to the teacher's grading queue (src/lib/grading.ts).
@@ -752,7 +760,7 @@ export const CBTTestEngine: React.FC = () => {
     const totalQuestions = questions.length;
     const attemptedCount = correct + incorrect;
     const accuracy = attemptedCount > 0 ? Math.round((correct / attemptedCount) * 100) : 0;
-    const maxScore = totalQuestions * plus;
+    const maxScore = questions.reduce((sum, q) => sum + (advancedSchemes?.get(q.id)?.full ?? plus), 0);
     // Real percentile comes from the server endpoint (ranking vs peers). If the
     // server evaluated client-side (no backend) we leave it null rather than
     // fabricating a misleading number.
@@ -903,10 +911,10 @@ export const CBTTestEngine: React.FC = () => {
                     carry negativeMarks: 0) — the old hardcoded +4.0/-1.0 lied
                     on every non-default paper. */}
                 <span className="px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-300 border border-emerald-500/20 font-mono font-bold">
-                  +{marksPerQuestion.toFixed(1)}
+                  +{(advancedSchemes?.get(currentQ.id)?.full ?? marksPerQuestion).toFixed(1)}
                 </span>
                 <span className="px-2 py-0.5 rounded bg-rose-500/10 text-rose-300 border border-rose-500/20 font-mono font-bold">
-                  -{negativeMarks.toFixed(1)}
+                  -{(advancedSchemes?.get(currentQ.id)?.negative ?? negativeMarks).toFixed(1)}
                 </span>
               </div>
             </div>
@@ -919,7 +927,9 @@ export const CBTTestEngine: React.FC = () => {
             {/* Answer Area: numerical input vs MCQ options */}
             {isMultiCorrectQuestion(currentQ) && (
               <p className="text-xs font-bold text-purple-300 uppercase tracking-wider pt-1">
-                One or more options are correct — tick every correct option (partial marks, no negative marking)
+                {advancedSchemes?.get(currentQ.id)?.multi
+                  ? 'One or more options are correct — partial marks for correct subsets; wrong selections carry −2.'
+                  : 'One or more options are correct — tick every correct option (partial marks, no negative marking)'}
               </p>
             )}
             {currentQ.questionType === 'subjective' ? (

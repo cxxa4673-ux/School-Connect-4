@@ -4,6 +4,8 @@ import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionHasKey } from '../../lib/preparation';
 import { isOfficialBonus } from '../../lib/officialBonus';
+import { requiresServerAnswerCheck } from '../../lib/requiresServerAnswerCheck';
+import { isDisputedPyq } from '../../lib/disputedPyq';
 import {
   evaluateObjectiveAnswer,
   isMultiCorrectQuestion,
@@ -74,19 +76,23 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const options = Array.isArray(q.options) ? q.options : [];
   const isNumerical = q.questionType === 'numerical';
   const isMulti = isMultiCorrectQuestion(q);
+  // This card checks answers for practice; it does not apply test-section
+  // marks. In particular Advanced multi-select is not WBJEE Category III.
+  const isAdvanced = q.examType === 'JEE Advanced';
   // Multi questions are answered by SET; single/numerical by one value.
   const hasAnswered = isMulti ? userChoices.length > 0 : userChoice !== undefined;
   const keyKnown = questionHasKey(q);
+  const localKeyUsable = keyKnown && !requiresServerAnswerCheck(q.id) && !isDisputedPyq(q.id);
   // Official-paper explanations must come from the admin-verified upload,
   // never from a generated guess (especially when the safe list hides the key).
   const isDatedNeetPyq = isDatedNeetPaperLabel(q.examType, q.shiftOrSet);
-  const effectiveCorrectIdx = check?.bonus ? undefined : keyKnown
+  const effectiveCorrectIdx = check?.bonus ? undefined : localKeyUsable
     ? q.correctOptionIndex
     : check?.correctOptionIndex;
   // The full key for a Category III question: local array → local scalar →
   // the key the server returned with the verdict.
   const effectiveCorrectSet = check?.bonus ? [] : isMulti
-    ? (normalizeIndices(q.correctOptionIndices).length
+    ? (localKeyUsable && normalizeIndices(q.correctOptionIndices).length
         ? normalizeIndices(q.correctOptionIndices)
         : check?.correctOptionIndices?.length
           ? normalizeIndices(check.correctOptionIndices)
@@ -101,7 +107,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const optionsLocked =
     checking || (hasAnswered && !check?.error && (!isMulti || check !== undefined));
   const isCorrect = check && !check.error ? check.isCorrect : null;
-  const explanation = (!keyKnown ? check?.explanation : undefined) ?? q.explanation;
+  const explanation = localKeyUsable ? q.explanation : check?.explanation;
   const bookmarked = isBookmarked(q.id);
 
   const runServerCheck = async (
@@ -119,11 +125,13 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
         : normalizeIndices(selectedOption);
     const selectedScalar = multi ? undefined : selectedSet[0];
     try {
-      // The question may already carry its key on-device (local/demo mode);
-      // the server is only the source of truth when this client does not have
-      // it. Prefer the local key — it can never 401. Without a selection this
-      // is just a key reveal (no verdict yet), same as the server path.
-      if (questionHasKey(question)) {
+      if (isDisputedPyq(question.id)) {
+        setCheck({ isCorrect: false, error: 'This question has disputed or damaged answer options. Answer checking is paused until it is reviewed.' });
+        return;
+      }
+      // A local primary key is not enough when alternate answers are held
+      // server-side. Do not incorrectly grade those questions offline.
+      if (questionHasKey(question) && !requiresServerAnswerCheck(question.id)) {
         const hasChoice = selectedSet.length > 0;
         const local = hasChoice
           ? evaluateObjectiveAnswer(question, multi
@@ -142,6 +150,10 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
           explanation: question.explanation,
         });
         setChecking(false);
+        return;
+      }
+      if (requiresServerAnswerCheck(question.id) && !serverDataPlaneAvailable()) {
+        setCheck({ isCorrect: false, error: 'This question has alternate answers and requires an online server check.' });
         return;
       }
       // /api/pyq/check needs a signed-in session AND a backend that holds the
@@ -229,7 +241,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
     // the key without a verdict so the solution box is not empty.
     if (
       opening &&
-      !keyKnown &&
+      !localKeyUsable &&
       serverDataPlaneAvailable() &&
       !check &&
       !checking
@@ -413,7 +425,9 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
           </Button>
           <span className="text-xs text-slate-400">
             Ek ya zyada option tick karein — {userChoices.length ? `chune gaye: ${optionLetters(userChoices)}` : 'abhi kuch nahi chuna'}.
-            WBJEE Category III: poore sahi set par full marks, adhoore par partial, galat option par 0 (negative nahi).
+            {isAdvanced
+              ? ' Practice check sirf answer status dikhata hai; test ki marking paper ke rules par nirbhar hai.'
+              : ' WBJEE Category III: poore sahi set par full marks, adhoore par partial, galat option par 0 (negative nahi).'}
           </span>
         </div>
       )}
@@ -440,15 +454,15 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
                 </span>
               ) : isCorrect ? (
                 <span className="text-emerald-400 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> {check?.bonus ? 'Official bonus: marks to all' : 'Correct (+4 Marks)'}
+                  <CheckCircle2 className="w-4 h-4" /> {check?.bonus ? 'Official bonus: marks to all' : isAdvanced ? 'Correct' : 'Correct (+4 Marks)'}
                 </span>
               ) : isPartial ? (
                 <span className="text-amber-300 flex items-center gap-1">
-                  <CheckCircle2 className="w-4 h-4" /> Partially correct (WBJEE Cat III — partial marks, no negative)
+                  <CheckCircle2 className="w-4 h-4" /> {isAdvanced ? 'Partially correct — some correct options are missing' : 'Partially correct (WBJEE Cat III — partial marks, no negative)'}
                 </span>
               ) : (
                 <span className="text-rose-400 flex items-center gap-1">
-                  <XCircle className="w-4 h-4" /> Incorrect {isMulti ? '(0 marks — no negative in Category III)' : '(-1 Mark)'}
+                  <XCircle className="w-4 h-4" /> Incorrect {isAdvanced ? '' : isMulti ? '(0 marks — no negative in Category III)' : '(-1 Mark)'}
                 </span>
               )}
             </div>

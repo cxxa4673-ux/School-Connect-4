@@ -1,4 +1,4 @@
-paper_question,bank_id,bank_type,republished_key,finding,primary_status
+paper_question,bank_id,bank_type,official_key,finding,primary_status
 1,jee-adv-jee-advanced-2025-paper-1-online-027,single_correct,[0],stored choice indices match,match
 2,jee-adv-jee-advanced-2025-paper-1-online-020,single_correct,[0],stored choice indices match,match
 3,jee-adv-jee-advanced-2025-paper-1-online-030,single_correct,[1],stored choice indices match,match
@@ -14,4 +14,4 @@ paper_question,bank_id,bank_type,republished_key,finding,primary_status
 13,jee-adv-jee-advanced-2025-paper-1-online-017,numerical,"[(175, 175)]",primary range matches,match
 14,jee-adv-jee-advanced-2025-paper-1-online-031,single_correct,[0],stored choice indices match,match
 15,jee-adv-jee-advanced-2025-paper-1-online-019,single_correct,[1],stored choice indices match,match
-16,jee-adv-jee-advanced-2025-paper-1-online-029,single_correct,[1],stored choice indices match,match
+16,jee-adv-jee-advanced-2025-paper-1-online-029,single_correct,[1],stored choice indices match; official Q16 option list matches,match

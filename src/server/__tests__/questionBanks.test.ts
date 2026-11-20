@@ -440,6 +440,7 @@ describe('installBank', () => {
     const client: UpsertClient = {
       from(table) {
         return {
+          select() { return { limit: async () => ({ error: null }) }; },
           upsert(rows, o) {
             calls.push({ table, rows, onConflict: o.onConflict });
             const nth = calls.filter((c) => c.table === table).length;
@@ -533,6 +534,75 @@ describe('installBank', () => {
       .rejects.toThrow(/zero questions/);
     expect(calls).toHaveLength(0);
   });
+
+  it('rejects a partially missing paper before writing anything', async () => {
+    const bank = getQuestionBank('jee-main-pyq-2025')!;
+    const { client, calls } = fakeClient();
+    const broken = { ...bank, tests: bank.tests.map((t, i) => i ? t : { ...t, questionIds: [...t.questionIds, 'missing-question'] }) };
+    await expect(installBank(client, broken, null)).rejects.toThrow(/missing or misassigned/);
+    expect(calls).toHaveLength(0);
+  });
+
+  it('fails before writes when Advanced multi-answer schema is unavailable', async () => {
+    const bank = (await loadQuestionBank('jee-advanced-pyq-1978-2025'))!;
+    const { client, calls } = fakeClient();
+    const noColumn: UpsertClient = { from(table) { return {
+      ...client.from(table),
+      select() { return { limit: async () => ({ error: { message: 'column correct_option_indices does not exist' } }) }; },
+    }; } };
+    await expect(installBank(noColumn, bank, null)).rejects.toThrow(/multi-answer key column/);
+    expect(calls).toHaveLength(0);
+  }, 60_000);
+
+  it('installs Advanced with complete multi-answer keys on a compatible fake client', async () => {
+    const bank = (await loadQuestionBank('jee-advanced-pyq-1978-2025'))!;
+    const { client, calls } = fakeClient();
+    expect(await installBank(client, bank, 'staff-1')).toEqual({ tests: bank.tests.length, questions: bank.questions.length });
+    const multi = calls.filter(c => c.table === 'questions').flatMap(c => c.rows).filter(q => q.question_type === 'multi_correct');
+    expect(multi.length).toBeGreaterThan(0);
+    expect(multi.every(q => Array.isArray(q.correct_option_indices) && q.correct_option_indices.length > 0)).toBe(true);
+  }, 60_000);
+
+  it('installs every other-exam bank into a fake client with matching paper and question rows', async () => {
+    const ids = [
+      'jee-advanced-pyq-1978-2025', 'bitsat-pyq-2009-2025', 'mht-cet-pyq-2019-2025',
+      'kcet-community-pyq', 'kcet-biology-community-pyq', 'ap-eapcet-community-pyq',
+      'tg-eapcet-community-pyq', 'gujcet-community-pyq', 'comedk-community-pyq', 'viteee-community-pyq',
+    ];
+    for (const id of ids) {
+      const bank = (await loadQuestionBank(id))!;
+      expect(bank, id).toBeTruthy();
+      const { client, calls } = fakeClient();
+      expect(await installBank(client, bank, 'staff-1'), id).toEqual({ tests: bank.tests.length, questions: bank.questions.length });
+      const papers = calls.filter(c => c.table === 'tests').flatMap(c => c.rows);
+      const questions = calls.filter(c => c.table === 'questions').flatMap(c => c.rows);
+      expect(papers.length, id).toBe(bank.tests.length);
+      expect(questions.length, id).toBe(bank.questions.length);
+      expect(questions.every(q => q.platform_owned === true && examMatches(q.exam_type as string, bank.exam)), id).toBe(true);
+      for (const paper of papers) {
+        expect(paper.is_public, String(paper.id)).toBe(true);
+        expect(examMatches(paper.target_exam as string, bank.exam), String(paper.id)).toBe(true);
+        const embedded = paper.questions as Record<string, unknown>[];
+        expect(embedded.length, String(paper.id)).toBeGreaterThan(0);
+        expect(embedded.every(q => ANSWER_KEYS.every(key => !(key in q))), String(paper.id)).toBe(true);
+      }
+    }
+  }, 120_000);
+
+  it('does not downgrade Advanced keys if the schema changes after the probe', async () => {
+    const bank = (await loadQuestionBank('jee-advanced-pyq-1978-2025'))!;
+    const calls: { table: string; rows: Record<string, unknown>[] }[] = [];
+    const client: UpsertClient = { from(table) { return {
+      select() { return { limit: async () => ({ error: null }) }; },
+      upsert(rows) {
+        calls.push({ table, rows });
+        return Promise.resolve({ error: table === 'questions' ? { message: 'column correct_option_indices does not exist' } : null });
+      },
+    }; } };
+    await expect(installBank(client, bank, null)).rejects.toThrow(/Multi-answer key column is required/);
+    expect(calls.filter(c => c.table === 'questions')).toHaveLength(1);
+    expect(calls.filter(c => c.table === 'questions')[0].rows.every(q => 'correct_option_indices' in q)).toBe(true);
+  }, 60_000);
 
   it('stops at the first failing write and surfaces which table failed', async () => {
     const bank = getQuestionBank('jee-main-pyq-2025')!;

@@ -127,4 +127,14 @@ describe('TestResultView — WBJEE Category III rows', () => {
     // 1 awarded mark of 8 possible for the paper.
     expect(screen.getAllByText(/\/\s*8/).length).toBeGreaterThan(0);
   });
+
+  it('shows recorded per-question marks instead of a uniform test-level scheme', () => {
+    const attempt = buildAttempt();
+    attempt.questionResponses[multiQ.id] = { selectedOptions: [0, 1], isCorrect: false, awarded: -2, questionSnapshot: multiQ } as QuestionResponse;
+    attempt.questionResponses[singleQ.id] = { selectedOption: 1, isCorrect: true, awarded: 3, questionSnapshot: singleQ } as QuestionResponse;
+    state.currentAttempt = attempt;
+    render(<TestResultView />);
+    expect(screen.getByText(/Incorrect \(-2\)/)).toBeTruthy();
+    expect(screen.getByText(/Correct \(\+3\)/)).toBeTruthy();
+  });
 });
