@@ -86,6 +86,7 @@ vi.mock('../../services/authService', () => ({
 vi.mock('../../services/dataService', () => ({
   fetchCollection: mocks.fetchCollection,
   fetchQuestionsSafe: mocks.fetchQuestionsSafe,
+  subscribeToCollectionErrors: vi.fn(() => () => {}),
   getCollectionErrors: vi.fn(() => ({})),
   clearAllCollectionErrors: vi.fn(),
   upsertCollection: vi.fn(async () => {}),
