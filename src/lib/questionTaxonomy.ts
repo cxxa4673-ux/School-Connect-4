@@ -94,6 +94,15 @@ export const DEFAULT_EXAMS = [
   'CBSE Class 10',
   'SSC CGL',
   'UPSC CSE',
+  // Repository-backed community PYQ banks (BITSAT … VITEEE). Additive only.
+  'BITSAT',
+  'MHT CET',
+  'KCET',
+  'AP EAPCET',
+  'TG EAPCET',
+  'GUJCET',
+  'COMEDK',
+  'VITEEE',
 ] as const;
 
 export function mergeExamChoices(fromBank: readonly string[] = [], current = ''): string[] {

@@ -10409,3 +10409,34 @@ NOTIFY pgrst, 'reload schema';
 -- FILE: 20261108133244_scope_and_redact_audit_logs.sql
 -- ============================================================================
 NOTIFY pgrst, 'reload schema';
+
+
+-- ============================================================================
+-- FILE: 20261120120000_bank_activations.sql
+-- ============================================================================
+-- Repository-backed question banks — activation metadata ONLY. Questions,
+-- options, keys and images for the ten community PYQ banks ship inside this
+-- repository and are served by the app server; Supabase keeps just the tiny
+-- per-bank activation record an admin flips in the Question banks panel.
+-- No question content is ever written to any table by activation.
+
+CREATE TABLE IF NOT EXISTS public.bank_activations (
+  bank_id text PRIMARY KEY,
+  active boolean NOT NULL DEFAULT true,
+  content_version text NOT NULL,
+  question_count integer NOT NULL DEFAULT 0,
+  test_count integer NOT NULL DEFAULT 0,
+  activated_at timestamptz NOT NULL DEFAULT now(),
+  activated_by text,
+  updated_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.bank_activations ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON public.bank_activations FROM PUBLIC, anon, authenticated;
+
+CREATE INDEX IF NOT EXISTS idx_bank_activations_active
+  ON public.bank_activations (active)
+  WHERE active;
+
+NOTIFY pgrst, 'reload schema';

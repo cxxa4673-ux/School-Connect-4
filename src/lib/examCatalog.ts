@@ -122,6 +122,16 @@ export const DEFAULT_EXAM_CATALOG: ExamType[] = [
   'NEET UG',
   'CUET UG',
   'NDA / CDS',
+  // Repository-backed community PYQ banks (BITSAT … VITEEE). Additive: the
+  // legacy entries above keep their order and shape.
+  'BITSAT',
+  'MHT CET',
+  'KCET',
+  'AP EAPCET',
+  'TG EAPCET',
+  'GUJCET',
+  'COMEDK',
+  'VITEEE',
   'Other',
 
 ];
