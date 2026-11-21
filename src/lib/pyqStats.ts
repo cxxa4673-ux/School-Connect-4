@@ -162,3 +162,104 @@ export function bucketSeries(
     }
   return buckets.map(({ label, count }) => ({ label, count }));
 }
+
+/**
+ * Formats a PYQ shift/paper label cleanly for card headers:
+ *   "2026 Apr 02 Shift 1" -> "2026 Apr 02 · Shift 1"
+ *   "2024 paper"          -> "2024 Paper"
+ */
+export function formatPaperTitle(label: string): string {
+  const trimmed = String(label || '').trim();
+  if (!trimmed) return 'Practice Paper';
+  if (/^\d{4}\s+paper$/i.test(trimmed)) {
+    return trimmed.replace(/paper$/i, 'Paper');
+  }
+  if (/[·•—]/.test(trimmed)) return trimmed;
+  return trimmed.replace(
+    /\s+(Shift\s*\d+|Session\s*\d+|Morning(?:\s+Shift)?|Evening(?:\s+Shift)?|Afternoon(?:\s+Shift)?|Set\s*[A-Z0-9]+)$/i,
+    ' · $1',
+  );
+}
+
+/** Derives the Morning / Evening / Official shift tag shown beside a paper title. */
+export function paperShiftBadge(
+  label: string,
+  shift?: string,
+): { text: string; kind: 'morning' | 'evening' | 'paper' } | null {
+  const raw = String(label || '').trim();
+  if (!raw) return null;
+  if (/\bshift\s*1\b|\bmorning\b/i.test(raw)) {
+    return { text: 'Morning Shift', kind: 'morning' };
+  }
+  if (/\bshift\s*2\b|\bevening\b|\bafternoon\b/i.test(raw)) {
+    return { text: 'Evening Shift', kind: 'evening' };
+  }
+  if (shift && !/^\d{4}\s+paper$/i.test(raw)) {
+    return { text: 'Official Paper', kind: 'paper' };
+  }
+  return null;
+}
+
+/** Compact display name so 3 subject count pills sit cleanly on one row. */
+export function shortPaperSubjectLabel(subject: string): string {
+  switch (subject) {
+    case 'Mathematics':
+      return 'Maths';
+    case 'Computer Science':
+      return 'CS';
+    case 'English Proficiency':
+      return 'English';
+    case 'Logical Reasoning':
+      return 'Reasoning';
+    default:
+      return subject;
+  }
+}
+
+/**
+ * Single-pass latest verdicts across any set of questions while respecting
+ * per-subject progress resets (`reset` rows keyed by `subject::<SubjectName>`).
+ */
+export function subjectScopedVerdicts(
+  qs: Pick<Question, 'id' | 'subject'>[],
+  events: PracticeEvent[],
+  attempts: TestAttempt[],
+  rows: PrepRecord[],
+): Map<string, { correct: boolean; at: string }> {
+  const subjectByQ = new Map<string, string>();
+  const subjects = new Set<string>();
+  for (const q of qs) {
+    subjectByQ.set(q.id, q.subject);
+    subjects.add(q.subject);
+  }
+  const resetBySubject = new Map<string, string | null>();
+  for (const s of subjects) {
+    resetBySubject.set(s, resetAtFor(rows, scopeKey(['subject', s])));
+  }
+
+  const latest = new Map<string, { correct: boolean; at: string }>();
+  const put = (id: string, correct: boolean, at: string) => {
+    const subj = subjectByQ.get(id);
+    if (!subj || !isTimestamp(at)) return;
+    const resetAt = resetBySubject.get(subj);
+    if (resetAt && at <= resetAt) return;
+    const prev = latest.get(id);
+    if (!prev || at > prev.at) latest.set(id, { correct, at });
+  };
+
+  for (const e of events) put(e.questionId, e.correct, e.at);
+  for (const a of attempts) {
+    if (!isTimestamp(a.completedAt)) continue;
+    for (const [id, r] of Object.entries(a.questionResponses || {})) {
+      if (
+        typeof r.isCorrect === 'boolean' &&
+        (typeof r.selectedOption === 'number' ||
+          (Array.isArray(r.selectedOptions) && r.selectedOptions.length > 0) ||
+          typeof r.numericalAnswer === 'number')
+      ) {
+        put(id, r.isCorrect, a.completedAt);
+      }
+    }
+  }
+  return latest;
+}
