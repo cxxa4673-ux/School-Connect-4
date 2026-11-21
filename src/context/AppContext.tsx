@@ -5893,6 +5893,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   //      so the user sees LoginPage. The old code forgot this flag and reset
   //      the state to the DEMO seed, which is exactly how a deleted account
   //      "landed in the demo account".
+  const verifiedDeletePermitRef = useRef<{
+    userId: string;
+    token: string;
+    expiresAt: number;
+  } | null>(null);
+
   const deleteCurrentUserData = async (
     verification: DeleteVerification
   ): Promise<{ ok: boolean; error?: string }> => {
@@ -5900,25 +5906,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, error: 'Please confirm your password or the OTP code to delete your account.' };
     }
 
-    // --- Phase 1: prove ownership RIGHT NOW ---
-    let deleteToken: string | undefined;
-    if (verification.kind === 'password') {
-      const check = await verifyDeleteAccountPassword(verification.password);
-      if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
-      deleteToken = check.deleteToken;
-    } else {
-      const check = await verifyDeleteAccountCode(
-        verification.contact,
-        verification.channel,
-        verification.code
-      );
-      if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
-      deleteToken = check.deleteToken;
-    }
+    // If a Demo School lens is active, `realProfileRef.current` holds the actual
+    // signed-in account while `currentUser` holds the `demo_*` persona.
+    const departingProfile = realProfileRef.current ?? currentUser;
+    const wasDemo = isDemoUser(departingProfile);
+    const uid = departingProfile.id;
 
-    const wasDemo = isDemoUser(currentUser);
-    const uid = currentUser.id;
-    const departingProfile = currentUser;
+    // --- Phase 1: prove ownership RIGHT NOW ---
+    // Reuse a still-fresh `deleteToken` when retrying after a transient Phase-2
+    // failure so a burned 6-digit OTP is NOT re-submitted to `verify-code`
+    // (which used to fail with "Invalid or expired code" on retry).
+    const cachedPermit = verifiedDeletePermitRef.current;
+    let deleteToken: string | undefined =
+      getStorageModeFromConfig() === 'supabase' &&
+      cachedPermit &&
+      cachedPermit.userId === uid &&
+      cachedPermit.expiresAt > Date.now()
+        ? cachedPermit.token
+        : undefined;
+
+    if (!deleteToken) {
+      if (verification.kind === 'password') {
+        const check = await verifyDeleteAccountPassword(verification.password);
+        if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
+        deleteToken = check.deleteToken;
+      } else {
+        const check = await verifyDeleteAccountCode(
+          verification.contact,
+          verification.channel,
+          verification.code
+        );
+        if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
+        deleteToken = check.deleteToken;
+      }
+      if (deleteToken) {
+        verifiedDeletePermitRef.current = {
+          userId: uid,
+          token: deleteToken,
+          expiresAt: Date.now() + 9 * 60 * 1000,
+        };
+      }
+    }
 
     // --- Phase 2a: server-side wipe (Supabase mode) ---
     if (getStorageModeFromConfig() === 'supabase') {
@@ -5932,6 +5960,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // still log in — and, worse, the next sign-up on the same Gmail would
           // inherit it (the "role student me wapas chala gaya" bug). Keep the
           // session and report the truth so the user can retry.
+          verifiedDeletePermitRef.current = res.retryDeleteToken
+            ? {
+                userId: uid,
+                token: res.retryDeleteToken,
+                expiresAt: Date.now() + 9 * 60 * 1000,
+              }
+            : null;
           logger.warn('[delete] server erased the data but could not remove the identity:', res.error);
           return {
             ok: false,
@@ -5941,6 +5976,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           };
         }
         if (!res.ok && res.code === 'DELETE_PERMIT_INVALID') {
+          verifiedDeletePermitRef.current = null;
           // The ownership proof did not reach this server instance (or expired).
           // Nothing was deleted; the code was already spent, so the way forward
           // is a FRESH code — say exactly that instead of the bare 403 text.
@@ -5965,6 +6001,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           logger.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
         }
       }
+      verifiedDeletePermitRef.current = null;
       if (!serverWiped) {
         // Fallback: remove whatever the owner RLS DELETE policies allow, directly.
         await Promise.allSettled([
@@ -6080,9 +6117,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // No live code may survive on a browser the account just left.
       clearAllLocalCodes();
       clearPendingSignup();
+      void idbDelete(activePaperKey(uid)).catch(() => undefined);
     } catch {
       // Ignore
     }
+
+    // Tear down any active Demo School lens / sandbox tied to this account so
+    // the next login never inherits a deleted owner's demo state.
+    demoLensRef.current = null;
+    realProfileRef.current = null;
+    demoHydratedRef.current = null;
+    clearDemoSession();
+    clearDemoStore();
+    forgetDemoAllowed(uid);
+    setDemo((prev) => ({
+      ...prev,
+      activeLens: null,
+      ownerId: '',
+      ownerEmail: '',
+      dataset: null,
+      canUseDemo: false,
+      progress: '',
+      error: '',
+    }));
 
     // --- Phase 2c: tear down the session and land on the LOGIN page ---
     // signout() owns the session key and also ends the Supabase session, so it

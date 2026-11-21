@@ -56,9 +56,9 @@ export function normalizePhoneE164(raw: string, defaultCountryCode = '+91'): Nor
     ) {
       candidate = `+${candidate}`;
     } else {
-      // UK, Australian and UAE national dialling formats include a trunk zero
-      // which must not be sent as part of the E.164 number.
-      const allowsTrunkZero = ['+44', '+61', '+971'].includes(countryPrefix);
+      // Indian, UK, Australian and UAE national dialling formats include a trunk
+      // zero (e.g. 09876543210 in India) which must not be sent in E.164.
+      const allowsTrunkZero = ['+44', '+61', '+91', '+971'].includes(countryPrefix);
       if (
         expectedNationalLength &&
         allowsTrunkZero &&
@@ -81,5 +81,20 @@ export function normalizePhoneE164(raw: string, defaultCountryCode = '+91'): Nor
   if (!/^\+\d{8,15}$/.test(candidate)) {
     return { ok: false, error: 'That does not look like a valid international mobile number.' };
   }
+
+  // Strip a trunk '0' that followed an explicit country prefix too (e.g. when a
+  // UI prepends '+91' to '09876543210' → '+9109876543210').
+  for (const prefix of ['+44', '+61', '+91', '+971']) {
+    const expectedLen = NATIONAL_NUMBER_LENGTHS[prefix];
+    if (
+      expectedLen &&
+      candidate.startsWith(`${prefix}0`) &&
+      candidate.length === prefix.length + expectedLen + 1
+    ) {
+      candidate = `${prefix}${candidate.slice(prefix.length + 1)}`;
+      break;
+    }
+  }
+
   return { ok: true, value: candidate };
 }
