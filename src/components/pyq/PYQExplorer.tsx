@@ -1,4 +1,5 @@
 import { logger } from '../../lib/logger';
+import { createPortal } from 'react-dom';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
@@ -170,14 +171,26 @@ export const PYQExplorer: React.FC = () => {
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
   const [hoveredStats, setHoveredStats] = useState<SubjectName | null>(null);
+  const [statsAnchorRect, setStatsAnchorRect] = useState<{
+    top: number;
+    bottom: number;
+    right: number;
+  } | null>(null);
   const statsHoverTimer = React.useRef<number | null>(null);
-  const openStatsHover = (subject: SubjectName) => {
+  const openStatsHover = (subject: SubjectName, el: HTMLElement | null) => {
     if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
+    if (el) {
+      const r = el.getBoundingClientRect();
+      setStatsAnchorRect({ top: r.top, bottom: r.bottom, right: r.right });
+    }
     statsHoverTimer.current = window.setTimeout(() => setHoveredStats(subject), 120);
+  };
+  const cancelStatsClose = () => {
+    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
   };
   const closeStatsHover = () => {
     if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
-    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(null), 100);
+    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(null), 120);
   };
   const [builderOpen, setBuilderOpen] = useState(false);
   // Escape closes the test builder.
@@ -633,14 +646,14 @@ export const PYQExplorer: React.FC = () => {
                         <div className="flex items-center gap-1 shrink-0">
                           <div
                             className="relative"
-                            onMouseEnter={() => openStatsHover(card.subject)}
+                            onMouseEnter={(e) => openStatsHover(card.subject, e.currentTarget)}
                             onMouseLeave={closeStatsHover}
                           >
                             <Button
                               variant="secondary"
                               aria-label={`${card.subject} statistics`}
                               title={`${card.subject} statistics`}
-                              onFocus={() => openStatsHover(card.subject)}
+                              onFocus={(e) => openStatsHover(card.subject, e.currentTarget.parentElement)}
                               onBlur={closeStatsHover}
                               onClick={() => {
                                 setHoveredStats(null);
@@ -649,20 +662,32 @@ export const PYQExplorer: React.FC = () => {
                             >
                               <BarChart3 className="w-4 h-4" aria-hidden="true" />
                             </Button>
-                            <AnimatePresence>
-                              {hoveredStats === card.subject && (
-                                <motion.button
-                                  type="button"
-                                  initial={{ opacity: 0, y: 6, scale: 0.96 }}
-                                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                                  exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                                  transition={{ duration: 0.16, ease: 'easeOut' }}
-                                  onClick={() => {
-                                    setHoveredStats(null);
-                                    setStatsTarget(card.subject);
-                                  }}
-                                  className="absolute right-0 top-full z-40 mt-2 w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
-                                >
+                            {typeof document !== 'undefined' &&
+                              statsAnchorRect &&
+                              createPortal(
+                                <AnimatePresence>
+                                  {hoveredStats === card.subject && (
+                                    <motion.button
+                                      type="button"
+                                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                                      transition={{ duration: 0.16, ease: 'easeOut' }}
+                                      onMouseEnter={cancelStatsClose}
+                                      onMouseLeave={closeStatsHover}
+                                      onClick={() => {
+                                        setHoveredStats(null);
+                                        setStatsTarget(card.subject);
+                                      }}
+                                      style={{
+                                        position: 'fixed',
+                                        right: Math.max(12, window.innerWidth - statsAnchorRect.right),
+                                        ...(statsAnchorRect.bottom + 240 > window.innerHeight
+                                          ? { bottom: window.innerHeight - statsAnchorRect.top + 8 }
+                                          : { top: statsAnchorRect.bottom + 8 }),
+                                      }}
+                                      className="z-[9999] w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
+                                    >
                                   <div className="flex items-center justify-between mb-2.5">
                                     <span className="text-xs font-semibold text-slate-100">
                                       {card.subject} · Quick Stats
@@ -748,7 +773,9 @@ export const PYQExplorer: React.FC = () => {
                                   </div>
                                 </motion.button>
                               )}
-                            </AnimatePresence>
+                            </AnimatePresence>,
+                                document.body,
+                              )}
                           </div>
                           <div className="relative">
                             <Button variant="secondary" aria-label={`${card.subject} menu`} aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
