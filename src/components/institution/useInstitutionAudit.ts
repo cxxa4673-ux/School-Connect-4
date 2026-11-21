@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { fetchCollection } from '../../services/dataService';
 import { getStorageMode } from '../../lib/config';
+import { subscribeToSyncRecovery } from '../../lib/syncRecovery';
 
 /**
  * The campus activity log.
@@ -72,6 +73,11 @@ export function useInstitutionAudit(): {
   }, [nonce]);
 
   const reload = useCallback(() => setNonce((value) => value + 1), []);
+
+  // Retry from the sync banner / reconnect must also re-read this log. The hook
+  // used to load once per mount, so an `audit_logs` failure stayed in the shared
+  // error store (and on the banner) even after every other collection healed.
+  useEffect(() => subscribeToSyncRecovery(reload), [reload]);
 
   return { entries, loading, error, reload };
 }
