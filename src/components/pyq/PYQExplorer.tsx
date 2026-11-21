@@ -16,6 +16,7 @@ import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
+import { markingFor } from '../../lib/questionTaxonomy';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
   scopeKey,
@@ -23,9 +24,13 @@ import {
   latestVerdicts,
   timeSpentSeconds,
   formatDuration,
+  formatPaperTitle,
+  paperShiftBadge,
+  shortPaperSubjectLabel,
+  subjectScopedVerdicts,
 } from '../../lib/pyqStats';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { consumePyqOpen } from '../../lib/studyHandoff';
+import { consumePyqOpen, requestAnalyticsOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
 import { AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { useApp } from '../../context/AppContext';
@@ -51,6 +56,7 @@ import {
   XCircle,
   Target,
   RotateCcw,
+  Play,
 } from 'lucide-react';
 
 /* ExamGoal-style PYQ home -------------------------------------------------- *
@@ -97,11 +103,24 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
 const statChip =
   'rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 font-medium text-slate-300';
 
+interface PaperSubjectCount {
+  subject: SubjectName;
+  count: number;
+}
+
 interface PaperEntry {
   label: string;
   shift?: string;
   count: number;
   subjects: number;
+  totalMarks: number;
+  subjectCounts: PaperSubjectCount[];
+  correct: number;
+  wrong: number;
+  solved: number;
+  left: number;
+  solvedPct: number;
+  accuracy: number | null;
 }
 type Level =
   | { t: 'home' }
@@ -139,6 +158,7 @@ export const PYQExplorer: React.FC = () => {
     testAttempts,
     hydrateQuestions,
     questionBankStatus,
+    setCurrentView,
   } = useApp();
   const { events, rows, put, startPractice } = usePreparation();
 
@@ -316,7 +336,16 @@ export const PYQExplorer: React.FC = () => {
     [directoryQuestions],
   );
 
+  const paperVerdicts = useMemo(
+    () => subjectScopedVerdicts(directoryQuestions, events, attempts, rows),
+    [directoryQuestions, events, attempts, rows],
+  );
+
   const yearSections = useMemo(() => {
+    const marksPerQuestion = markingFor(effectiveExam).marksPerQuestion;
+    const subjectOrder = new Map<string, number>(
+      SUBJECTS.map((s, idx) => [s, idx]),
+    );
     const byYear = new Map<number, typeof directoryQuestions>();
     for (const q of directoryQuestions) {
       if (!q.year) continue;
@@ -335,16 +364,46 @@ export const PYQExplorer: React.FC = () => {
           byPaper.set(key, list);
         }
         const papers: PaperEntry[] = [...byPaper.entries()]
-          .map(([label, pqs]) => ({
-            label,
-            shift: pqs.some((q) => q.shiftOrSet) ? label : undefined,
-            count: pqs.length,
-            subjects: new Set(pqs.map((q) => q.subject)).size,
-          }))
+          .map(([label, pqs]) => {
+            const perSubj = new Map<SubjectName, number>();
+            let correct = 0;
+            let wrong = 0;
+            for (const q of pqs) {
+              perSubj.set(q.subject, (perSubj.get(q.subject) ?? 0) + 1);
+              const v = paperVerdicts.get(q.id);
+              if (v) {
+                if (v.correct) correct++;
+                else wrong++;
+              }
+            }
+            const subjectCounts: PaperSubjectCount[] = [...perSubj.entries()]
+              .sort(
+                (a, b) =>
+                  (subjectOrder.get(a[0]) ?? 99) -
+                  (subjectOrder.get(b[0]) ?? 99),
+              )
+              .map(([subject, count]) => ({ subject, count }));
+            const solved = correct + wrong;
+            const count = pqs.length;
+            return {
+              label,
+              shift: pqs.some((q) => q.shiftOrSet) ? label : undefined,
+              count,
+              subjects: perSubj.size,
+              totalMarks: Math.round(count * marksPerQuestion * 100) / 100,
+              subjectCounts,
+              correct,
+              wrong,
+              solved,
+              left: Math.max(0, count - solved),
+              solvedPct: count ? Math.round((solved / count) * 100) : 0,
+              accuracy: solved ? Math.round((correct / solved) * 100) : null,
+            };
+          })
           .sort((a, b) => a.label.localeCompare(b.label));
         return { year, total: yqs.length, papers };
       });
-  }, [directoryQuestions]);
+  }, [directoryQuestions, effectiveExam, paperVerdicts]);
 
   const paperQuestions = (year: number, paper: PaperEntry) =>
     directoryQuestions.filter(
@@ -359,6 +418,27 @@ export const PYQExplorer: React.FC = () => {
       startPractice(qs, `${year} · ${paper.label}`);
     } catch (e) {
       logger.warn('practice start failed', e);
+    }
+  };
+  /** Open the Analytics tab focused on this exact shift paper's solve status. */
+  const openPaperStats = (year: number, paper: PaperEntry) => {
+    const qs = paperQuestions(year, paper);
+    requestAnalyticsOpen({
+      tab: 'performance',
+      paper: {
+        exam: effectiveExam,
+        year,
+        label: paper.label,
+        shift: paper.shift,
+        questionStubs: qs.map((q) => ({
+          id: q.id,
+          subject: q.subject,
+          chapter: q.chapter,
+        })),
+      },
+    });
+    if (typeof setCurrentView === 'function') {
+      setCurrentView('analytics');
     }
   };
   /** Warm the text for a paper the student is hovering / focusing — cheap after the stub feed. */
@@ -737,40 +817,176 @@ export const PYQExplorer: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <StaggerList className="grid gap-2.5 md:grid-cols-2">
-                    {section.papers.map((paper) => (
-                      <StaggerItem key={paper.label}>
-                        <AnimatedCard
-                          lift={-4}
-                          className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition-colors"
-                        >
-                          <p
-                            className="block w-full text-left truncate text-sm font-semibold text-slate-100"
-                            title={paper.label}
+                  <StaggerList className="grid gap-3 xl:grid-cols-2">
+                    {section.papers.map((paper) => {
+                      const badge = paperShiftBadge(paper.label, paper.shift);
+                      const badgeClass =
+                        badge?.kind === 'morning'
+                          ? 'bg-amber-950/60 border-amber-500/30 text-amber-300'
+                          : badge?.kind === 'evening'
+                            ? 'bg-indigo-950/60 border-indigo-500/30 text-indigo-300'
+                            : 'bg-sky-950/60 border-sky-500/30 text-sky-300';
+                      return (
+                        <StaggerItem key={paper.label}>
+                          <AnimatedCard
+                            lift={-3}
+                            className="rounded-2xl border border-slate-750 bg-slate-900 p-4 sm:p-5 shadow-sm hover:border-blue-500/40 transition-colors"
                           >
-                            {paper.label}
-                          </p>
-                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-400">
-                            <span>{paper.count} Qs</span>
-                            <span aria-hidden="true">·</span>
-                            <span>
-                              {paper.subjects}{' '}
-                              {paper.subjects === 1 ? 'subject' : 'subjects'}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <Button
-                              variant="primary"
-                              onClick={() => runPaper(section.year, paper)}
-                              onMouseEnter={() => prefetchPaper(section.year, paper)}
-                              onFocus={() => prefetchPaper(section.year, paper)}
-                            >
-                              Practice
-                            </Button>
-                          </div>
-                        </AnimatedCard>
-                      </StaggerItem>
-                    ))}
+                            <div className="grid gap-4 sm:grid-cols-[1.18fr_1fr] sm:items-center">
+                              {/* Left: Paper Identity, Marks & Subject Breakdown */}
+                              <div className="flex flex-col justify-between gap-2.5 min-w-0">
+                                <div className="space-y-1">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <h3
+                                      className="text-base sm:text-lg font-extrabold tracking-tight text-slate-100"
+                                      title={paper.label}
+                                    >
+                                      {formatPaperTitle(paper.label)}
+                                    </h3>
+                                    {badge && (
+                                      <span
+                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}
+                                      >
+                                        {badge.text}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-xs text-slate-400">
+                                    {paper.count}{' '}
+                                    {paper.count === 1 ? 'Question' : 'Questions'} ·{' '}
+                                    {paper.totalMarks} Marks · {paper.subjects}{' '}
+                                    {paper.subjects === 1 ? 'Subject' : 'Subjects'}
+                                  </p>
+                                </div>
+
+                                {paper.subjectCounts.length > 0 && (
+                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                    {paper.subjectCounts.map((entry) => (
+                                      <span
+                                        key={entry.subject}
+                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                                          subjectAccent[entry.subject]?.chip ?? statChip
+                                        }`}
+                                      >
+                                        {shortPaperSubjectLabel(entry.subject)} ·{' '}
+                                        {entry.count}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* Right: Live Solve Status, Segmented Bar & Actions */}
+                              <div className="flex flex-col gap-2.5 border-t border-slate-800 pt-3.5 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-4 min-w-0">
+                                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                  <span className="text-xs font-medium text-slate-300">
+                                    <span className="font-bold text-slate-100">
+                                      {paper.solved} / {paper.count}
+                                    </span>{' '}
+                                    Solved ({paper.solvedPct}%)
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                                      paper.accuracy !== null
+                                        ? 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300'
+                                        : 'bg-slate-800/80 border-slate-700 text-slate-400'
+                                    }`}
+                                  >
+                                    {paper.accuracy !== null
+                                      ? `${paper.accuracy}% Accuracy`
+                                      : 'Not Started'}
+                                  </span>
+                                </div>
+
+                                <div
+                                  className="h-2 w-full rounded-full bg-slate-800 overflow-hidden flex gap-0.5"
+                                  role="progressbar"
+                                  aria-label={`${paper.label} solve progress`}
+                                  aria-valuemin={0}
+                                  aria-valuemax={paper.count}
+                                  aria-valuenow={paper.solved}
+                                >
+                                  {paper.correct > 0 && (
+                                    <div
+                                      className="h-full rounded-full bg-emerald-500 transition-all"
+                                      style={{
+                                        width: `${(paper.correct / paper.count) * 100}%`,
+                                      }}
+                                    />
+                                  )}
+                                  {paper.wrong > 0 && (
+                                    <div
+                                      className="h-full rounded-full bg-rose-500 transition-all"
+                                      style={{
+                                        width: `${(paper.wrong / paper.count) * 100}%`,
+                                      }}
+                                    />
+                                  )}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span
+                                      className="h-2 w-2 rounded-full bg-emerald-500 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{paper.correct} Correct</span>
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span
+                                      className="h-2 w-2 rounded-full bg-rose-500 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{paper.wrong} Wrong</span>
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span
+                                      className="h-2 w-2 rounded-full bg-slate-400 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{paper.left} Left</span>
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center gap-2 pt-0.5">
+                                  <Button
+                                    variant="primary"
+                                    className="flex-1"
+                                    onClick={() => runPaper(section.year, paper)}
+                                    onMouseEnter={() =>
+                                      prefetchPaper(section.year, paper)
+                                    }
+                                    onFocus={() =>
+                                      prefetchPaper(section.year, paper)
+                                    }
+                                  >
+                                    <Play
+                                      className="w-3.5 h-3.5 fill-current"
+                                      aria-hidden="true"
+                                    />
+                                    Practice
+                                  </Button>
+                                  <Button
+                                    variant="secondary"
+                                    aria-label={`${paper.label} stats`}
+                                    title={`Open ${paper.label} status in Analytics`}
+                                    onClick={() =>
+                                      openPaperStats(section.year, paper)
+                                    }
+                                  >
+                                    <BarChart3
+                                      className="w-3.5 h-3.5"
+                                      aria-hidden="true"
+                                    />
+                                    Stats
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </AnimatedCard>
+                        </StaggerItem>
+                      );
+                    })}
                   </StaggerList>
                 </div>
               ))}

@@ -4,9 +4,10 @@ import { PrepSyncNotice } from '../preparation/PrepUI';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import type { SubjectName } from '../../types';
+import type { Question, SubjectName } from '../../types';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
+import { usePreparation } from '../../context/PreparationContext';
 import { HeatmapCalendar } from './HeatmapCalendar';
 const PerformanceTrendsAnalytics = React.lazy(() => import('../dashboard/PerformanceTrendsAnalytics').then((m) => ({ default: m.PerformanceTrendsAnalytics })));
 import {
@@ -19,10 +20,25 @@ import {
   weekdayLabel,
 } from '../../lib/studyKit';
 import { ownAttempts } from '../../lib/preparation';
+import { consumeAnalyticsOpen, type AnalyticsPaperFocus } from '../../lib/studyHandoff';
+import { examMatches } from '../../lib/pyqExamMatch';
+import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
+import { markingFor } from '../../lib/questionTaxonomy';
+import {
+  formatDuration,
+  formatPaperTitle,
+  paperShiftBadge,
+  shortPaperSubjectLabel,
+  subjectScopedVerdicts,
+  timeSpentSeconds,
+} from '../../lib/pyqStats';
 import {
   Activity,
+  ArrowLeft,
+  Award,
   BarChart3,
   CalendarDays,
+  CheckCircle2,
   Clock,
   Flame,
   Play,
@@ -36,6 +52,7 @@ import {
   Coffee,
   Moon,
   Sun,
+  X,
 } from 'lucide-react';
 
 /**
@@ -57,15 +74,157 @@ const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
 const HOUR_LABELS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
+const paperSubjectPillClass = (subject: string): string => {
+  switch (subject) {
+    case 'Physics':
+      return 'bg-sky-950/60 border-sky-500/30 text-sky-300';
+    case 'Chemistry':
+      return 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300';
+    case 'Mathematics':
+      return 'bg-violet-950/60 border-violet-500/30 text-violet-300';
+    case 'Biology':
+      return 'bg-rose-950/60 border-rose-500/30 text-rose-300';
+    case 'Computer Science':
+      return 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300';
+    case 'English':
+    case 'English Proficiency':
+      return 'bg-amber-950/60 border-amber-500/30 text-amber-300';
+    case 'Logical Reasoning':
+      return 'bg-indigo-950/60 border-indigo-500/30 text-indigo-300';
+    default:
+      return 'bg-slate-800 border-slate-700 text-slate-300';
+  }
+};
+
 export const StudyAnalyticsView: React.FC = () => {
   const { allSessions, focus, startFocus, pauseFocus, resumeFocus, stopFocus, logSession, deleteSession } = useStudy();
-  const { testAttempts, currentUser, triggerAIQuickPrompt, currentExam } = useApp();
-  const [tab, setTab] = useState<Tab>('overview');
+  const { questions = [], testAttempts, currentUser, triggerAIQuickPrompt, currentExam, setCurrentView, viewAttemptResult } = useApp();
+  const { events, rows, startPractice } = usePreparation();
+  const pendingAnalytics = useRef(consumeAnalyticsOpen());
+  const [tab, setTab] = useState<Tab>(() => pendingAnalytics.current?.tab ?? 'overview');
+  const [focusedPaper, setFocusedPaper] = useState<AnalyticsPaperFocus | null>(
+    () => pendingAnalytics.current?.paper ?? null,
+  );
+  const studentAttempts = useMemo(
+    () => ownAttempts(testAttempts, currentUser.id),
+    [testAttempts, currentUser.id],
+  );
   // The caption names the current exam — count only that exam's attempts.
   const examAttemptCount = useMemo(
     () => ownAttempts(testAttempts, currentUser.id, currentExam).length,
     [testAttempts, currentUser.id, currentExam],
   );
+
+  const focusedPaperStatus = useMemo(() => {
+    if (!focusedPaper) return null;
+    const liveMatching = questions.filter(
+      (q) =>
+        examMatches(q.examType, focusedPaper.exam) &&
+        q.year === focusedPaper.year &&
+        (q.shiftOrSet || '') === (focusedPaper.shift ?? ''),
+    );
+    const byId = new Map<string, { id: string; subject: SubjectName; chapter: string }>();
+    for (const q of liveMatching) {
+      byId.set(q.id, { id: q.id, subject: q.subject, chapter: q.chapter });
+    }
+    for (const stub of focusedPaper.questionStubs ?? []) {
+      if (!byId.has(stub.id)) {
+        byId.set(stub.id, {
+          id: stub.id,
+          subject: stub.subject as SubjectName,
+          chapter: stub.chapter,
+        });
+      }
+    }
+    const paperRows = [...byId.values()];
+    const verdicts = subjectScopedVerdicts(paperRows, events, studentAttempts, rows);
+    const scheme = markingFor(focusedPaper.exam);
+    const subjectOrder = new Map<string, number>(PYQ_SUBJECTS.map((s, idx) => [s, idx]));
+    const perSubject = new Map<
+      SubjectName,
+      { subject: SubjectName; total: number; correct: number; wrong: number }
+    >();
+
+    let correct = 0;
+    let wrong = 0;
+    for (const q of paperRows) {
+      const bucket = perSubject.get(q.subject) ?? {
+        subject: q.subject,
+        total: 0,
+        correct: 0,
+        wrong: 0,
+      };
+      bucket.total++;
+      const v = verdicts.get(q.id);
+      if (v) {
+        if (v.correct) {
+          correct++;
+          bucket.correct++;
+        } else {
+          wrong++;
+          bucket.wrong++;
+        }
+      }
+      perSubject.set(q.subject, bucket);
+    }
+
+    const total = paperRows.length;
+    const solved = correct + wrong;
+    const left = Math.max(0, total - solved);
+    const solvedPct = total ? Math.round((solved / total) * 100) : 0;
+    const accuracy = solved ? Math.round((correct / solved) * 100) : null;
+    const totalMarks = Math.round(total * scheme.marksPerQuestion * 100) / 100;
+    const netMarks = solved
+      ? Math.round((correct * scheme.marksPerQuestion - wrong * scheme.negativeMarks) * 100) / 100
+      : null;
+    const spent = timeSpentSeconds(
+      paperRows as unknown as Question[],
+      studentAttempts,
+      null,
+    );
+
+    const paperIds = new Set(paperRows.map((q) => q.id));
+    const matchingAttempts = studentAttempts
+      .filter((a) => {
+        if (a.testTitle && a.testTitle.toLowerCase().includes(focusedPaper.label.toLowerCase())) {
+          return true;
+        }
+        return Object.keys(a.questionResponses || {}).some((qid) => paperIds.has(qid));
+      })
+      .sort((a, b) => Date.parse(b.completedAt) - Date.parse(a.completedAt));
+
+    const subjects = [...perSubject.values()]
+      .sort((a, b) => (subjectOrder.get(a.subject) ?? 99) - (subjectOrder.get(b.subject) ?? 99))
+      .map((s) => {
+        const subSolved = s.correct + s.wrong;
+        return {
+          ...s,
+          solved: subSolved,
+          left: Math.max(0, s.total - subSolved),
+          solvedPct: s.total ? Math.round((subSolved / s.total) * 100) : 0,
+          accuracy: subSolved ? Math.round((s.correct / subSolved) * 100) : null,
+        };
+      });
+
+    return {
+      paper: focusedPaper,
+      liveQuestions: liveMatching,
+      total,
+      correct,
+      wrong,
+      solved,
+      left,
+      solvedPct,
+      accuracy,
+      totalMarks,
+      netMarks,
+      scheme,
+      spent,
+      subjects,
+      matchingAttempts,
+      badge: paperShiftBadge(focusedPaper.label, focusedPaper.shift),
+    };
+  }, [focusedPaper, questions, events, studentAttempts, rows]);
   // Readiness ka reporting period bhi isi page ka control hai (pehle wo
   // upar chipke hue alag panel me tha).
   const [readinessDays, setReadinessDays] = useState<number>(30);
@@ -224,6 +383,299 @@ export const StudyAnalyticsView: React.FC = () => {
       {/* Storage/sync ki halat — readiness ka hissa pehle yahan dikhata tha, aur
           wo honesty signal rehna chahiye (device par hai ya cloud par). */}
       <PrepSyncNotice />
+
+      {/* Focused PYQ shift paper status — opened via the Stats button on a PYQ shift card */}
+      {focusedPaperStatus && (
+        <section
+          id="focused-paper-status"
+          aria-label={`${focusedPaperStatus.paper.label} status`}
+          className={`${card} space-y-4 border-indigo-500/40`}
+        >
+          <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
+            <div className="space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <Pill tone="indigo">PYQ Shift Status</Pill>
+                <Pill
+                  tone={
+                    focusedPaperStatus.total > 0 &&
+                    focusedPaperStatus.solved >= focusedPaperStatus.total
+                      ? 'emerald'
+                      : focusedPaperStatus.solved > 0
+                        ? 'cyan'
+                        : 'slate'
+                  }
+                >
+                  {focusedPaperStatus.total > 0 &&
+                  focusedPaperStatus.solved >= focusedPaperStatus.total
+                    ? 'Completed'
+                    : focusedPaperStatus.solved > 0
+                      ? 'In Progress'
+                      : 'Not Started'}
+                </Pill>
+                {focusedPaperStatus.badge && (
+                  <Pill tone={focusedPaperStatus.badge.kind === 'morning' ? 'amber' : 'indigo'}>
+                    {focusedPaperStatus.badge.text}
+                  </Pill>
+                )}
+                <span className="text-xs text-slate-400 font-mono">
+                  {focusedPaperStatus.paper.exam} · {focusedPaperStatus.paper.year}
+                </span>
+              </div>
+              <h2 className="text-lg sm:text-xl font-black text-white">
+                {formatPaperTitle(focusedPaperStatus.paper.label)}
+              </h2>
+              <p className="text-xs text-slate-400">
+                {focusedPaperStatus.total}{' '}
+                {focusedPaperStatus.total === 1 ? 'Question' : 'Questions'} ·{' '}
+                {focusedPaperStatus.totalMarks} Marks ·{' '}
+                {focusedPaperStatus.subjects.length}{' '}
+                {focusedPaperStatus.subjects.length === 1 ? 'Subject' : 'Subjects'}
+              </p>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {focusedPaperStatus.liveQuestions.length > 0 && (
+                <Button
+                  variant="primary"
+                  onClick={() => {
+                    try {
+                      startPractice(
+                        focusedPaperStatus.liveQuestions,
+                        `${focusedPaperStatus.paper.year} · ${focusedPaperStatus.paper.label}`,
+                      );
+                    } catch {
+                      setCurrentView('pyq');
+                    }
+                  }}
+                >
+                  <Play className="w-3.5 h-3.5 fill-current" aria-hidden="true" />
+                  Practice Paper
+                </Button>
+              )}
+              <Button variant="secondary" onClick={() => setCurrentView('pyq')}>
+                <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                Back to PYQ
+              </Button>
+              <Button
+                variant="ghost"
+                aria-label="Dismiss paper status"
+                title="Dismiss paper status"
+                onClick={() => setFocusedPaper(null)}
+              >
+                <X className="w-4 h-4" aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Segmented progress bar + accuracy */}
+          <div className="rounded-xl border border-slate-800 bg-slate-900 p-4 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs sm:text-sm text-slate-300">
+                <span className="font-bold text-white">
+                  {focusedPaperStatus.solved} / {focusedPaperStatus.total}
+                </span>{' '}
+                Solved ({focusedPaperStatus.solvedPct}%)
+              </span>
+              <span
+                className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                  focusedPaperStatus.accuracy !== null
+                    ? 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300'
+                    : 'bg-slate-800 border-slate-700 text-slate-400'
+                }`}
+              >
+                {focusedPaperStatus.accuracy !== null
+                  ? `${focusedPaperStatus.accuracy}% Accuracy`
+                  : 'Not Started'}
+              </span>
+            </div>
+
+            <div
+              className="h-2.5 w-full rounded-full bg-slate-800 overflow-hidden flex gap-0.5"
+              role="progressbar"
+              aria-label={`${focusedPaperStatus.paper.label} overall progress`}
+              aria-valuemin={0}
+              aria-valuemax={focusedPaperStatus.total}
+              aria-valuenow={focusedPaperStatus.solved}
+            >
+              {focusedPaperStatus.correct > 0 && (
+                <div
+                  className="h-full rounded-full bg-emerald-500 transition-all"
+                  style={{
+                    width: `${
+                      focusedPaperStatus.total
+                        ? (focusedPaperStatus.correct / focusedPaperStatus.total) * 100
+                        : 0
+                    }%`,
+                  }}
+                />
+              )}
+              {focusedPaperStatus.wrong > 0 && (
+                <div
+                  className="h-full rounded-full bg-rose-500 transition-all"
+                  style={{
+                    width: `${
+                      focusedPaperStatus.total
+                        ? (focusedPaperStatus.wrong / focusedPaperStatus.total) * 100
+                        : 0
+                    }%`,
+                  }}
+                />
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-400">
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+                <span>{focusedPaperStatus.correct} Correct</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-rose-500 shrink-0" aria-hidden="true" />
+                <span>{focusedPaperStatus.wrong} Wrong</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-slate-400 shrink-0" aria-hidden="true" />
+                <span>{focusedPaperStatus.left} Left</span>
+              </span>
+            </div>
+          </div>
+
+          {/* 4 honest summary tiles */}
+          <div className="grid gap-3 grid-cols-2 lg:grid-cols-4">
+            <StatTile
+              label="Questions Solved"
+              value={`${focusedPaperStatus.solved} / ${focusedPaperStatus.total}`}
+              icon={CheckCircle2}
+              tone="text-emerald-300"
+              hint={`${focusedPaperStatus.solvedPct}% of this shift covered`}
+            />
+            <StatTile
+              label="Shift Accuracy"
+              value={
+                focusedPaperStatus.accuracy !== null
+                  ? `${focusedPaperStatus.accuracy}%`
+                  : '—'
+              }
+              icon={Target}
+              tone="text-cyan-300"
+              hint={
+                focusedPaperStatus.solved > 0
+                  ? `${focusedPaperStatus.correct} correct · ${focusedPaperStatus.wrong} wrong`
+                  : 'Solve questions to measure accuracy'
+              }
+            />
+            <StatTile
+              label="Net Score (Latest)"
+              value={
+                focusedPaperStatus.netMarks !== null
+                  ? `${focusedPaperStatus.netMarks} / ${focusedPaperStatus.totalMarks}`
+                  : '—'
+              }
+              icon={Award}
+              tone="text-amber-300"
+              hint={`+${focusedPaperStatus.scheme.marksPerQuestion} / -${focusedPaperStatus.scheme.negativeMarks} marking`}
+            />
+            <StatTile
+              label="Time Logged"
+              value={formatDuration(focusedPaperStatus.spent)}
+              icon={Clock}
+              tone="text-indigo-300"
+              hint={`${focusedPaperStatus.matchingAttempts.length} submitted test attempt${
+                focusedPaperStatus.matchingAttempts.length === 1 ? '' : 's'
+              }`}
+            />
+          </div>
+
+          {/* Subject-wise breakdown */}
+          {focusedPaperStatus.subjects.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-xs uppercase tracking-wider font-bold text-slate-400">
+                Subject-wise Breakdown
+              </h3>
+              <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+                {focusedPaperStatus.subjects.map((sub) => (
+                  <div
+                    key={sub.subject}
+                    className="rounded-xl border border-slate-800 bg-slate-900 p-3.5 space-y-2"
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${paperSubjectPillClass(
+                          sub.subject,
+                        )}`}
+                      >
+                        {shortPaperSubjectLabel(sub.subject)} · {sub.total}
+                      </span>
+                      <span className="text-xs font-semibold text-slate-300">
+                        {sub.accuracy !== null ? `${sub.accuracy}% Acc` : 'Not started'}
+                      </span>
+                    </div>
+                    <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden flex gap-0.5">
+                      {sub.correct > 0 && (
+                        <div
+                          className="h-full rounded-full bg-emerald-500"
+                          style={{ width: `${(sub.correct / sub.total) * 100}%` }}
+                        />
+                      )}
+                      {sub.wrong > 0 && (
+                        <div
+                          className="h-full rounded-full bg-rose-500"
+                          style={{ width: `${(sub.wrong / sub.total) * 100}%` }}
+                        />
+                      )}
+                    </div>
+                    <div className="flex items-center justify-between text-xs text-slate-400">
+                      <span>
+                        {sub.solved}/{sub.total} solved
+                      </span>
+                      <span>
+                        {sub.correct}C · {sub.wrong}W · {sub.left}L
+                      </span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Submitted CBT attempts touching this shift */}
+          {focusedPaperStatus.matchingAttempts.length > 0 && (
+            <div className="space-y-2">
+              <h3 className="text-xs uppercase tracking-wider font-bold text-slate-400">
+                Submitted Attempts on this Shift
+              </h3>
+              <div className="space-y-2">
+                {focusedPaperStatus.matchingAttempts.slice(0, 3).map((att) => (
+                  <div
+                    key={att.id}
+                    className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900 px-3.5 py-2.5"
+                  >
+                    <div className="min-w-0">
+                      <p className="text-xs font-bold text-white truncate">{att.testTitle}</p>
+                      <p className="text-xs text-slate-400">
+                        {new Date(att.completedAt).toLocaleDateString('en-IN', {
+                          day: 'numeric',
+                          month: 'short',
+                          year: 'numeric',
+                        })}{' '}
+                        · Score {att.score}/{att.maxScore} · {att.accuracy}% accuracy
+                      </p>
+                    </div>
+                    {typeof viewAttemptResult === 'function' && (
+                      <Button
+                        variant="secondary"
+                        size="sm"
+                        onClick={() => viewAttemptResult(att)}
+                      >
+                        View Scorecard
+                      </Button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Stat tiles — do group, ek hi tile design:
           1) exam readiness (coverage/accuracy/tests/speed), 2) study time. */}

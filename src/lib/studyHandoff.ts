@@ -134,3 +134,82 @@ export function consumeRevisionOpen(): RevisionOpenRequest | null {
     return null;
   }
 }
+
+/* ------------------------------------------------------------------ */
+/* Analytics handoff: open Study Analytics focused on a PYQ paper.     */
+/* ------------------------------------------------------------------ */
+export interface AnalyticsPaperStub {
+  id: string;
+  subject: string;
+  chapter: string;
+}
+
+export interface AnalyticsPaperFocus {
+  exam: string;
+  year: number;
+  label: string;
+  shift?: string;
+  /** Compact question stubs so Analytics renders exact shift breakdown immediately. */
+  questionStubs?: AnalyticsPaperStub[];
+}
+
+export type AnalyticsTabId = 'overview' | 'time' | 'patterns' | 'performance';
+
+export interface AnalyticsOpenRequest {
+  tab?: AnalyticsTabId;
+  paper?: AnalyticsPaperFocus;
+}
+
+const ANALYTICS_KEY = 'sc_pending_analytics_open';
+
+export function requestAnalyticsOpen(req: AnalyticsOpenRequest): void {
+  try {
+    sessionStorage.setItem(ANALYTICS_KEY, JSON.stringify(req));
+  } catch {
+    /* storage unavailable — Analytics still opens cleanly */
+  }
+}
+
+export function consumeAnalyticsOpen(): AnalyticsOpenRequest | null {
+  try {
+    const raw = sessionStorage.getItem(ANALYTICS_KEY);
+    if (!raw) return null;
+    sessionStorage.removeItem(ANALYTICS_KEY);
+    const parsed = JSON.parse(raw) as Partial<AnalyticsOpenRequest>;
+    if (!parsed || typeof parsed !== 'object') return null;
+    const validTabs: AnalyticsTabId[] = ['overview', 'time', 'patterns', 'performance'];
+    const tab = validTabs.includes(parsed.tab as AnalyticsTabId)
+      ? (parsed.tab as AnalyticsTabId)
+      : undefined;
+    let paper: AnalyticsPaperFocus | undefined;
+    if (
+      parsed.paper &&
+      typeof parsed.paper === 'object' &&
+      typeof parsed.paper.exam === 'string' &&
+      typeof parsed.paper.year === 'number' &&
+      typeof parsed.paper.label === 'string'
+    ) {
+      const stubs = Array.isArray(parsed.paper.questionStubs)
+        ? parsed.paper.questionStubs
+            .filter(
+              (s): s is AnalyticsPaperStub =>
+                Boolean(s) &&
+                typeof s.id === 'string' &&
+                typeof s.subject === 'string' &&
+                typeof s.chapter === 'string',
+            )
+            .slice(0, 300)
+        : undefined;
+      paper = {
+        exam: parsed.paper.exam,
+        year: parsed.paper.year,
+        label: parsed.paper.label,
+        shift: typeof parsed.paper.shift === 'string' ? parsed.paper.shift : undefined,
+        questionStubs: stubs,
+      };
+    }
+    return { tab, paper };
+  } catch {
+    return null;
+  }
+}
