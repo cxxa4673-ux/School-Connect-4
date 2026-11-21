@@ -32,6 +32,12 @@ export interface QuestionBankSummary {
   tests: { id: string; title: string; questionCount: number }[];
   /** Large banks (ExamGOAL JEE Main PYQs) that cannot be stored on-device. */
   supabaseOnly?: boolean;
+  /**
+   * Repository-backed bank: content ships with the app and activation is a
+   * server-side flag — nothing is copied into the database. `installed`
+   * reports activation ({tests, questions}) or {tests: 0, questions: 0}.
+   */
+  repositoryBacked?: boolean;
   /** null when the server cannot look (no privileged backend access). */
   installed: { tests: number; questions: number } | null;
 }
@@ -48,7 +54,7 @@ export interface QuestionBankInstallResult {
   ok: boolean;
   code?: string;
   message: string;
-  mode?: 'supabase' | 'local';
+  mode?: 'supabase' | 'local' | 'repository';
   installed?: { tests: number; questions: number };
   catalogReady?: boolean;
   /** Present only for `mode: 'local'` — the papers to store on this device. */
@@ -125,5 +131,39 @@ export async function installQuestionBank(bankId: string): Promise<QuestionBankI
     catalogReady: data.catalogReady,
     tests: Array.isArray(data.tests) ? (data.tests as Test[]) : undefined,
     questions: Array.isArray(data.questions) ? (data.questions as Question[]) : undefined,
+  };
+}
+
+/**
+ * Deactivate a repository-backed bank. The papers stop being served
+ * immediately; the activation row stays server-side for the audit trail.
+ * Not applicable to Supabase-installed banks (those are removed through the
+ * admin purge flow).
+ */
+export async function deactivateQuestionBank(bankId: string): Promise<QuestionBankInstallResult> {
+  let res: Response;
+  try {
+    res = await authorizedFetch(`/api/question-banks/${encodeURIComponent(bankId)}/deactivate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({}),
+    });
+  } catch {
+    return { ok: false, code: 'NETWORK_ERROR', message: 'Could not reach the server. Check your connection and retry.' };
+  }
+  let data: Partial<QuestionBankInstallResult> & ErrorBody = {};
+  try {
+    data = (await res.json()) as typeof data;
+  } catch {
+    const authMessage = authFailureMessage(res);
+    return { ok: false, code: 'BAD_RESPONSE', message: authMessage || `Server answered with status ${res.status}. Please retry.` };
+  }
+  if (!res.ok || data.ok !== true) return { ok: false, ...failure(res, data) };
+  return {
+    ok: true,
+    code: data.code,
+    mode: data.mode,
+    message: data.message || 'Deactivated.',
+    installed: data.installed,
   };
 }

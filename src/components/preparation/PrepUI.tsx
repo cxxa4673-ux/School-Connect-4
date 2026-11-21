@@ -29,8 +29,21 @@ export function Panel({
   );
 }
 export function PrepSyncNotice() {
-  const { error, retry, storageStatus } = usePreparation();
-  return error ? (
+  const { error, retry, storageStatus, practiceError, clearPracticeError } = usePreparation();
+  return (
+    <>
+      {practiceError ? (
+        <div
+          role="alert"
+          className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-100"
+        >
+          <span>{practiceError}</span>
+          <Button variant="ghost" className="underline" onClick={clearPracticeError}>
+            Dismiss
+          </Button>
+        </div>
+      ) : null}
+      {error ? (
     <div
       role="status"
       className="rounded-xl border border-amber-600 bg-amber-950/40 p-3 text-sm text-amber-200"
@@ -53,5 +66,7 @@ export function PrepSyncNotice() {
             ? "Saving preparation changes to your cloud account…"
             : "Preparation data confirmed by the cloud database."}
     </p>
+  )}
+    </>
   );
 }

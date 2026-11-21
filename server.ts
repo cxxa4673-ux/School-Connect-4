@@ -22,6 +22,20 @@ import { dateInAppZone } from './src/lib/appDate';
 import { loadScorablePaper, storedQuestionIds, PaperError } from './src/server/preparationPaper';
 import { listQuestionBanks, getQuestionBank, loadQuestionBank, isSupabaseOnlyBank, bankAsClientPayload, installBank } from './src/server/questionBanks';
 import { usesRepositoryBankStorage } from './src/server/repositoryBankPolicy';
+import {
+  activateRepositoryBank,
+  deactivateRepositoryBank,
+  hydrateRepositoryQuestions,
+  isRepositoryBankId,
+  loadScorablePaperWithRepository,
+  repositoryOpenPaper,
+  repositoryKeyRow,
+  repositoryPaperList,
+  repositoryBankStatuses,
+  repositoryStubs,
+  RepositoryBankError,
+  type ActivationClient,
+} from './src/server/repositoryBanks';
 import { questionBankStatuses } from './src/server/questionBankStatus';
 import { ensureBankExamCatalog } from './src/server/questionBankCatalog';
 import { jeeNumericalAlternatives } from './src/server/jeeNumericalAlternatives';
@@ -9419,6 +9433,19 @@ app.get('/api/institution/my-batches', requireAppAuth, institutionLimiter, async
 app.post('/api/tests/:testId/start', testStartLimiter, async (req: Request, res: Response) => {
   try {
     const testId = sanitizeString(req.params.testId, 120);
+    // Repository-backed paper (public platform content, activated by an
+    // admin): serve it straight from this deployment. The database only
+    // carries the activation flag, so no `test_paper()` round-trip is needed.
+    try {
+      const rest = getSupabaseRest();
+      const repoPaper = rest ? await repositoryOpenPaper(rest as unknown as ActivationClient, testId) : null;
+      if (repoPaper) {
+        return res.json({ test: repoPaper.meta, questions: repoPaper.questions, startedAt: new Date().toISOString() });
+      }
+    } catch (err) {
+      // Soft-fail into the Supabase path: a store outage must not half-serve data.
+      console.warn('[Test Start] repository paper lookup failed:', (err as Error)?.message);
+    }
     // Read only public metadata with the anon client (when available). The
     // paper itself requires the server-only client after the anon RPC revoke.
     // The fallback supports deployments configured with only the service key.
@@ -9546,10 +9573,15 @@ app.post('/api/tests/:testId/submit', requireAppAuth, submitLimiter, async (req:
     const startedAtMs = Date.parse(String(req.body?.startedAt || ''));
     let timeLimitSeconds: number | null = null;
     let overtime = false;
-    const paper = await loadScorablePaper(supabase, getSupabaseAnonRest(), {
+    const scorableInput = {
       testId, userId: String((req as Request & {user?: {id?: string}}).user?.id || ''),
       questionIds: req.body?.questionIds, title: sanitizeString(req.body?.practiceTitle,120),
-    });
+    };
+    // Repository-backed papers score straight from the repository; null = not
+    // repository content, fall back to the Supabase path untouched.
+    const paper =
+      (await loadScorablePaperWithRepository(supabase, getSupabaseAnonRest(), scorableInput)) ??
+      (await loadScorablePaper(supabase, getSupabaseAnonRest(), scorableInput));
     const {meta: testMeta, questions: qRows, custom: customPractice} = paper;
     if (containsDisputedPyq(qRows)) {
       return res.status(409).json({ evaluated: false, code: 'DISPUTED_PYQ', message: 'This paper contains a question with disputed or damaged answers. Scoring is paused until it is reviewed.' });
@@ -9821,30 +9853,46 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
     if (isDisputedPyq(questionId)) {
       return res.status(409).json({ ok: false, code: 'DISPUTED_PYQ', message: 'This question has disputed or damaged answer options. Answer checking is paused until it is reviewed.' });
     }
-    // `correct_option_indices` only exists after the multi-correct migration;
-    // a deploy that has not run it must keep checking single-correct answers.
-    const KEY_SELECT =
-      'id,question_type,options,correct_option_index,correct_option_indices,numerical_answer,numerical_tolerance,explanation';
-    let { data, error } = await supabase
-      .from('questions')
-      .select(KEY_SELECT)
-      .eq('id', questionId)
-      .maybeSingle();
-    if (error && /correct_option_indices/i.test(String((error as { message?: string })?.message || ''))) {
-      ({ data, error } = await supabase
-        .from('questions')
-        .select(KEY_SELECT.replace(',correct_option_indices', ''))
-        .eq('id', questionId)
-        .maybeSingle());
-    }
-    if (error || !data) {
-      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That question is not on the server.' });
-    }
-    const row = data as {
+    type KeyRow = {
       question_type?: string; options?: string[] | null; correct_option_index?: number | null;
       correct_option_indices?: number[] | null;
       numerical_answer?: number | null; numerical_tolerance?: number | null; explanation?: string | null;
     };
+    // Repository-backed banks first: their questions are not in the database.
+    // On a store outage we soft-fail into the Supabase path — a question that
+    // IS in a repository bank but cannot be verified answers with the same
+    // honest 404 it did before activation existed, never with a guessed key.
+    let repoRow: Record<string, unknown> | null = null;
+    try {
+      repoRow = await repositoryKeyRow(supabase as unknown as ActivationClient, questionId);
+    } catch (err) {
+      console.warn('[PYQ Check] repository lookup failed:', (err as Error)?.message);
+    }
+    // `correct_option_indices` only exists after the multi-correct migration;
+    // a deploy that has not run it must keep checking single-correct answers.
+    const KEY_SELECT =
+      'id,question_type,options,correct_option_index,correct_option_indices,numerical_answer,numerical_tolerance,explanation';
+    let row: KeyRow | null = null;
+    if (repoRow) {
+      row = repoRow as KeyRow;
+    } else {
+      let { data, error } = await supabase
+        .from('questions')
+        .select(KEY_SELECT)
+        .eq('id', questionId)
+        .maybeSingle();
+      if (error && /correct_option_indices/i.test(String((error as { message?: string })?.message || ''))) {
+        ({ data, error } = await supabase
+          .from('questions')
+          .select(KEY_SELECT.replace(',correct_option_indices', ''))
+          .eq('id', questionId)
+          .maybeSingle());
+      }
+      if (error || !data) {
+        return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That question is not on the server.' });
+      }
+      row = data as KeyRow;
+    }
     const qType = row.question_type || 'single_correct';
     const multi = qType === 'multi_correct';
     const bonus = isOfficialBonus(questionId, qType, row.correct_option_index);
@@ -9891,6 +9939,86 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
   } catch (err: unknown) {
     console.error('[PYQ Check Error]:', (err as Error)?.message);
     res.status(500).json({ ok: false, code: 'CHECK_FAILED', message: 'Could not check that answer. Please retry.' });
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Repository-backed question banks — student-facing serving.
+//
+// The ten community PYQ banks (BITSAT, MHT CET, KCET, AP EAPCET, TG EAPCET,
+// GUJCET, COMEDK, VITEEE, JEE Advanced back-catalogue) ship inside this
+// deployment. A bank is visible to students ONLY after an admin activates it
+// (POST /api/question-banks/:bankId/install → one `bank_activations` row).
+// Everything below serves content straight from the repository — the database
+// only ever holds the activation flag. All four routes require a signed-in
+// session and answer answer-free payloads only.
+// ---------------------------------------------------------------------------
+app.get('/api/repo-banks/papers', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Repository banks are not available on this server right now.' });
+    }
+    const { version, papers } = await repositoryPaperList(supabase as unknown as ActivationClient);
+    res.json({ ok: true, version, papers });
+  } catch (err: unknown) {
+    sendRepositoryBankError(res, err, 'REPO_PAPERS_FAILED');
+  }
+});
+
+app.get('/api/repo-banks/stubs', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Repository banks are not available on this server right now.' });
+    }
+    const exam = sanitizeString(req.query?.exam, 80);
+    const knownVersion = sanitizeString(req.query?.known_version, 80);
+    const out = await repositoryStubs(supabase as unknown as ActivationClient, exam || null, knownVersion || null);
+    res.json({ ok: true, ...out });
+  } catch (err: unknown) {
+    sendRepositoryBankError(res, err, 'REPO_STUBS_FAILED');
+  }
+});
+
+app.post('/api/repo-banks/hydrate', requireAppAuth, pyqCheckLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Repository banks are not available on this server right now.' });
+    }
+    const rawIds = Array.isArray(req.body?.ids) ? (req.body.ids as unknown[]) : null;
+    if (!rawIds) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'ids must be an array.' });
+    }
+    const ids = [...new Set(rawIds.map((v) => String(v || '').trim()).filter(Boolean))].slice(0, 200);
+    if (!ids.length) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'At least one id is required.' });
+    }
+    const questions = await hydrateRepositoryQuestions(supabase as unknown as ActivationClient, ids);
+    res.json({ ok: true, questions });
+  } catch (err: unknown) {
+    sendRepositoryBankError(res, err, 'REPO_HYDRATE_FAILED');
+  }
+});
+
+app.get('/api/repo-banks/paper/:testId', requireAppAuth, testStartLimiter, async (req: Request, res: Response) => {
+  try {
+    const testId = sanitizeString(req.params?.testId, 120);
+    if (!testId) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'A test id is required.' });
+    }
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Repository banks are not available on this server right now.' });
+    }
+    const paper = await repositoryOpenPaper(supabase as unknown as ActivationClient, testId);
+    if (!paper) {
+      return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That paper is not part of an activated repository bank.' });
+    }
+    res.json({ ok: true, meta: paper.meta, questions: paper.questions });
+  } catch (err: unknown) {
+    sendRepositoryBankError(res, err, 'REPO_PAPER_FAILED');
   }
 });
 
@@ -9945,12 +10073,33 @@ app.get('/api/question-banks/local-seed', requireAppAuth, bankInstallLimiter, (_
 app.get('/api/question-banks', requireAppAuth, async (req: Request, res: Response) => {
   try {
     const banks = listQuestionBanks();
+    const tagRepo = (b: (typeof banks)[number]) =>
+      isRepositoryBankId(b.id) ? { ...b, repositoryBacked: true } : b;
     const supabase = getSupabaseRest();
     if (!supabase) {
-      return res.json({ ok: true, serverCanInstall: false, banks: banks.map((b) => ({ ...b, installed: null })) });
+      return res.json({ ok: true, serverCanInstall: false, banks: banks.map((b) => ({ ...tagRepo(b), installed: null })) });
     }
-    const withStatus = await questionBankStatuses(supabase, banks);
-    res.json({ ok: true, serverCanInstall: true, banks: withStatus });
+    const regular = banks.filter((b) => !isRepositoryBankId(b.id));
+    const withStatus = regular.length ? await questionBankStatuses(supabase, regular) : [];
+    const ordinaryById = new Map(withStatus.map((b: (typeof withStatus)[number]) => [b.id, b] as const));
+    // Repository banks were never copied into the database — their status is
+    // the activation flag, not a row count. A store outage degrades the panel
+    // to "unavailable" for those banks, never to a 500 for everything.
+    let repoStatuses = new Map<string, { tests: number; questions: number } | null>();
+    try {
+      repoStatuses = await repositoryBankStatuses(supabase as unknown as ActivationClient, banks);
+    } catch (err) {
+      console.warn('[question-banks] repository bank statuses unavailable:', (err as Error)?.message);
+      repoStatuses = new Map(banks.filter((b) => isRepositoryBankId(b.id)).map((b) => [b.id, null]));
+    }
+    const merged = banks.map((b) => {
+      if (isRepositoryBankId(b.id)) {
+        const status = repoStatuses.get(b.id);
+        return { ...b, repositoryBacked: true, installed: status === undefined ? null : status };
+      }
+      return ordinaryById.get(b.id) ?? { ...b, installed: null };
+    });
+    res.json({ ok: true, serverCanInstall: true, banks: merged });
   } catch (err: unknown) {
     console.error('[question-banks] list failed:', (err as Error)?.message);
     res.status(500).json({ ok: false, code: 'LIST_FAILED', message: 'Could not load the question banks. Please retry.' });
@@ -9974,6 +10123,18 @@ const requireBankInstaller = (req: Request, res: Response, next: NextFunction): 
   });
 };
 
+// Repository banks report any activation-store failure through this mapper
+// (503 with a stable code for a missing store, 500 otherwise). Shared by the
+// student-facing /api/repo-banks/* routes and the admin install routes.
+const sendRepositoryBankError = (res: Response, err: unknown, fallbackCode = 'REPO_BANK_FAILED'): void => {
+  if (err instanceof RepositoryBankError) {
+    res.status(err.status).json({ ok: false, code: err.code, message: err.message });
+    return;
+  }
+  console.error('[repo-banks] failed:', (err as Error)?.message);
+  res.status(500).json({ ok: false, code: fallbackCode, message: 'Something went wrong with the repository bank. Please retry.' });
+};
+
 app.post(
   '/api/question-banks/:bankId/install',
   requireAppAuth,
@@ -9982,14 +10143,37 @@ app.post(
   async (req: Request, res: Response) => {
     try {
       const requestedBankId = sanitizeString(req.params?.bankId, 80);
-      // Do not write these question bodies, embedded papers or answer keys to
-      // Supabase while repository-backed activation is being implemented.
+      // Repository-backed bank: activation writes ONE metadata row to
+      // `bank_activations`. The questions, options, keys and images stay in
+      // this deployment and are served from it — nothing is copied into the
+      // database, so the "questions/answer keys never leave the repo" rule
+      // holds by construction.
       if (usesRepositoryBankStorage(requestedBankId)) {
-        return res.status(503).json({
-          ok: false,
-          code: 'REPOSITORY_BANK_MIGRATION_PENDING',
-          message: 'This bank is being moved to repository-backed storage. Installation is temporarily paused to avoid copying questions into Supabase.',
-        });
+        const supabase = getSupabaseRest();
+        if (!supabase) {
+          return res.status(503).json({
+            ok: false,
+            code: 'BACKEND_NOT_CONFIGURED',
+            message: 'This bank can only be activated on a deployment with the database backend configured — the activation is recorded there.',
+            ...deployerDetail(req, 'question-banks', 'SUPABASE_SERVICE_ROLE_KEY is not set, so the activation cannot be recorded.'),
+          });
+        }
+        try {
+          const callerId = String((req as AuthedRequest).user?.id || '');
+          const activation = await activateRepositoryBank(supabase as unknown as ActivationClient, requestedBankId, callerId || null);
+          const bank = listQuestionBanks().find((b) => b.id === requestedBankId);
+          const title = bank?.title ?? requestedBankId;
+          return res.json({
+            ok: true,
+            code: 'ACTIVATED',
+            mode: 'repository',
+            message: `${title} activated: ${activation.testCount} paper(s), ${activation.questionCount} questions now served from this application. No questions were copied into the database.`,
+            installed: { tests: activation.testCount, questions: activation.questionCount },
+            repository: true,
+          });
+        } catch (err: unknown) {
+          return sendRepositoryBankError(res, err, 'ACTIVATION_FAILED');
+        }
       }
       const bank = await loadQuestionBank(requestedBankId);
       if (!bank) {
@@ -10040,6 +10224,48 @@ app.post(
     } catch (err: unknown) {
       console.error('[question-banks] install failed:', (err as Error)?.message);
       res.status(500).json({ ok: false, code: 'INSTALL_FAILED', message: 'Could not install the question bank. Please retry.' });
+    }
+  }
+);
+
+// Activation can be taken back: deactivation stops the papers immediately
+// (students see no card, hydration and scoring refuse the ids). The
+// bank_activations row stays for the audit trail. Installed (Supabase-stored)
+// banks are NOT deactivated here — removing those is the admin purge flow.
+app.post(
+  '/api/question-banks/:bankId/deactivate',
+  requireAppAuth,
+  requireBankInstaller,
+  bankInstallLimiter,
+  async (req: Request, res: Response) => {
+    try {
+      const requestedBankId = sanitizeString(req.params?.bankId, 80);
+      if (!usesRepositoryBankStorage(requestedBankId)) {
+        return res.status(404).json({ ok: false, code: 'BANK_NOT_FOUND', message: 'Only repository-backed banks can be deactivated here.' });
+      }
+      const supabase = getSupabaseRest();
+      if (!supabase) {
+        return res.status(503).json({
+          ok: false,
+          code: 'BACKEND_NOT_CONFIGURED',
+          message: 'This bank cannot be deactivated on this server right now. Please try again later.',
+          ...deployerDetail(req, 'question-banks', 'SUPABASE_SERVICE_ROLE_KEY is not set, so the activation cannot be updated.'),
+        });
+      }
+      const callerId = String((req as AuthedRequest).user?.id || '');
+      await deactivateRepositoryBank(supabase as unknown as ActivationClient, requestedBankId, callerId || null);
+      const bank = listQuestionBanks().find((b) => b.id === requestedBankId);
+      const title = bank?.title ?? requestedBankId;
+      return res.json({
+        ok: true,
+        code: 'DEACTIVATED',
+        mode: 'repository',
+        message: `${title} deactivated — its papers are no longer served to students. Nothing was deleted.`,
+        installed: { tests: 0, questions: 0 },
+        repository: true,
+      });
+    } catch (err: unknown) {
+      return sendRepositoryBankError(res, err, 'DEACTIVATION_FAILED');
     }
   }
 );

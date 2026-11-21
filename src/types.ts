@@ -44,6 +44,16 @@ export type ExamType =
   | 'CBSE Class 11'
   | 'CBSE Class 10'
   | 'NDA / CDS'
+  // Repository-backed community PYQ banks (activated from the Admin Console;
+  // content ships with the app — never copied into the database).
+  | 'BITSAT'
+  | 'MHT CET'
+  | 'KCET'
+  | 'AP EAPCET'
+  | 'TG EAPCET'
+  | 'GUJCET'
+  | 'COMEDK'
+  | 'VITEEE'
   | 'Other';
 
 export type SubjectName =
@@ -475,6 +485,12 @@ export interface Question {
   shiftOrSet?: string; // e.g. "2024 Jan 27 Shift 1"
   questionText: string;
   /**
+   * True when the row came from a repository-backed question bank (activated
+   * by an admin). Such rows are served by the app and must NEVER be written
+   * back to the `questions` table by a client session.
+   */
+  repositoryBacked?: boolean;
+  /**
    * `multi_correct` = WBJEE Category III: one OR MORE options are correct and
    * the student ticks a set (see src/lib/multiCorrect.ts for the marking rule).
    */
@@ -580,6 +596,14 @@ export interface Test {
    * scheduled test opens — the card still has to say "Questions 30".
    */
   questionCount?: number;
+  /**
+   * True for papers served straight from a repository-backed question bank
+   * (activated by an admin; content never enters the database). The paper
+   * list is fetched from `/api/repo-banks/papers`, the questions from
+   * `/api/repo-banks/paper/:id`, and the paper is NEVER written back to the
+   * `tests` collection.
+   */
+  repositoryBacked?: boolean;
   subject?: SubjectName | 'All';
   chapter?: string;
   year?: number;

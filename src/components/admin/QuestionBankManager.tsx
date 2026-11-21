@@ -5,6 +5,7 @@ import { getStorageMode } from '../../lib/config';
 import {
   listQuestionBanks,
   installQuestionBank,
+  deactivateQuestionBank,
   QUESTION_BANK_CHANGED_EVENT,
   type QuestionBankSummary,
 } from '../../services/questionBankService';
@@ -44,6 +45,8 @@ export const QuestionBankManager: React.FC = () => {
   const [banks, setBanks] = useState<QuestionBankSummary[] | null>(null);
   const [serverCanInstall, setServerCanInstall] = useState(true);
   const [installing, setInstalling] = useState<string | null>(null);
+  const [deactivating, setDeactivating] = useState<string | null>(null);
+  const [confirmDeactivate, setConfirmDeactivate] = useState<string | null>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const alive = useRef(true);
   useEffect(() => {
@@ -52,6 +55,11 @@ export const QuestionBankManager: React.FC = () => {
       alive.current = false;
     };
   }, []);
+  useEffect(() => {
+    if (!confirmDeactivate) return undefined;
+    const timer = window.setTimeout(() => setConfirmDeactivate(null), 5000);
+    return () => window.clearTimeout(timer);
+  }, [confirmDeactivate]);
 
   const load = async (showStatus = false) => {
     setLoading(true);
@@ -124,6 +132,34 @@ export const QuestionBankManager: React.FC = () => {
     announceBankChange();
   };
 
+  const deactivate = async (bank: QuestionBankSummary) => {
+    setDeactivating(bank.id);
+    setConfirmDeactivate(null);
+    setMsg(null);
+    let result: Awaited<ReturnType<typeof deactivateQuestionBank>>;
+    try {
+      result = await deactivateQuestionBank(bank.id);
+    } catch {
+      if (!alive.current) return;
+      setMsg({ ok: false, text: 'Deactivate did not reach the server. Retry.' });
+      setDeactivating(null);
+      return;
+    } finally {
+      if (alive.current) setDeactivating(null);
+    }
+    if (!alive.current) return;
+    if (!result.ok) {
+      setMsg({ ok: false, text: result.message });
+      return;
+    }
+    refreshSyncErrors();
+    setBanks((prev) =>
+      (prev || []).map((b) => (b.id === bank.id ? { ...b, installed: { tests: 0, questions: 0 } } : b))
+    );
+    setMsg({ ok: true, text: result.message });
+    announceBankChange();
+  };
+
   const localMode = getStorageMode() !== 'supabase';
 
   // Exam filter. The manager lists banks from several exams (5 JEE Main, 1
@@ -146,8 +182,9 @@ export const QuestionBankManager: React.FC = () => {
 
   const isInstalledAll = (bank: QuestionBankSummary) =>
     !!bank.installed && bank.installed.tests === bank.tests.length && bank.installed.questions >= bank.questionCount;
-  /** ~5k-question ExamGOAL banks cannot be stored on-device in local/demo mode. */
-  const isLocalBlocked = (bank: QuestionBankSummary) => localMode && Boolean(bank.supabaseOnly);
+  /** ~5k-question ExamGOAL banks cannot be stored on-device in local/demo mode.
+   * Repository-backed banks need the server-side activation store as well. */
+  const isLocalBlocked = (bank: QuestionBankSummary) => localMode && (Boolean(bank.supabaseOnly) || Boolean(bank.repositoryBacked));
   const pendingBanks = visibleBanks.filter((b) => !isInstalledAll(b) && !isLocalBlocked(b));
   const [installingAll, setInstallingAll] = useState(false);
   const installAll = async () => {
@@ -218,6 +255,7 @@ export const QuestionBankManager: React.FC = () => {
           <p className="text-xs text-slate-400 leading-relaxed">
             Installing adds ready-made papers to the Test Series and their questions to the PYQ Explorer
             {localMode ? ' on this device.' : ' for students who select the matching exam.'} Installing again refreshes a bank in place. Community banks may be incomplete or unverified; review their source and answers before use.
+            Banks marked REPOSITORY-BACKED work differently: activation is a single server-side flag — the papers and questions are served from this application and NOTHING is copied into the database. Deactivating takes them offline again instantly; the activation row is kept for the audit trail.
           </p>
 
           {!isStaff && (
@@ -310,12 +348,20 @@ export const QuestionBankManager: React.FC = () => {
                         <span className="text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300 border border-blue-500/30">
                           {bank.exam}
                         </span>
+                        {bank.repositoryBacked && (
+                          <span
+                            className="text-xs font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 border border-indigo-500/30"
+                            title="Served from this application — activation is a single server-side flag; nothing is copied into the database"
+                          >
+                            Repository-backed
+                          </span>
+                        )}
                         {!bank.installed && serverCanInstall && !localMode && (
                           <span className="text-xs font-semibold text-amber-300">Install status unavailable — refresh to check</span>
                         )}
                         {installedAll && (
                           <span className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-300">
-                            <CheckCircle2 className="w-3.5 h-3.5" /> Installed
+                            <CheckCircle2 className="w-3.5 h-3.5" /> {bank.repositoryBacked ? 'Activated' : 'Installed'}
                           </span>
                         )}
                         {updateAvailable && (
@@ -348,20 +394,49 @@ export const QuestionBankManager: React.FC = () => {
                       {localBlocked && (
                         <p className="mt-1.5 flex items-start gap-1.5 text-xs text-amber-300">
                           <AlertTriangle className="w-3.5 h-3.5 mt-0.5 shrink-0" />
-                          Too large for on-device storage — install needs this site's database backend.
+                          {bank.repositoryBacked
+                            ? 'Activation needs this site’s database backend — there is nothing to install on this device.'
+                            : "Too large for on-device storage — install needs this site's database backend."}
                         </p>
                       )}
                       <p className="text-xs text-slate-500 mt-1.5">Licence: {bank.licence}</p>
                     </div>
-                    <Button variant="ghost"
-                      type="button"
-                      disabled={!isStaff || busy || installing !== null || localBlocked}
-                      onClick={() => install(bank)}
-                      className="shrink-0 inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition"
-                    >
-                      {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
-                      {busy ? 'Installing…' : installedAll ? 'Reinstall / update' : updateAvailable ? 'Update' : 'Install'}
-                    </Button>
+                    <div className="shrink-0 flex flex-col items-stretch gap-1.5">
+                      <Button variant="ghost"
+                        type="button"
+                        disabled={!isStaff || busy || installing !== null || deactivating !== null || localBlocked}
+                        onClick={() => install(bank)}
+                        className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-bold transition"
+                      >
+                        {busy ? <RefreshCw className="w-3.5 h-3.5 animate-spin" /> : <Download className="w-3.5 h-3.5" />}
+                        {bank.repositoryBacked
+                          ? busy
+                            ? 'Activating…'
+                            : installedAll
+                              ? 'Re-activate'
+                              : 'Activate'
+                          : busy
+                            ? 'Installing…'
+                            : installedAll
+                              ? 'Reinstall / update'
+                              : updateAvailable
+                                ? 'Update'
+                                : 'Install'}
+                      </Button>
+                      {bank.repositoryBacked && installedAll && (
+                        <Button variant="ghost"
+                          type="button"
+                          disabled={!isStaff || deactivating === bank.id || busy || installing !== null || installingAll}
+                          onClick={() =>
+                            confirmDeactivate === bank.id ? void deactivate(bank) : setConfirmDeactivate(bank.id)
+                          }
+                          className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg border border-rose-500/40 text-rose-300 hover:bg-rose-500/10 disabled:opacity-50 disabled:cursor-not-allowed text-xs font-bold transition"
+                        >
+                          {deactivating === bank.id && <RefreshCw className="w-3.5 h-3.5 animate-spin" />}
+                          {confirmDeactivate === bank.id ? 'Confirm deactivate' : 'Deactivate'}
+                        </Button>
+                      )}
+                    </div>
                   </div>
                 </li>
               );

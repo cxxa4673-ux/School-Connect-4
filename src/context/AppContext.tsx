@@ -140,7 +140,8 @@ import { chatPollIntervalMs, chatRealtimeHealth, type ChatStreamStatus } from '.
 import { canWriteChannelRow, rowFingerprint } from '../lib/chatWriteScope';
 import { uniqueLocalId } from '../lib/localId';
 import { nextBookmarkSavedAt } from '../lib/bookmarkRecency';
-import { loadPyqBankStubs, hydrateStubs, applyHydration, isQuestionStub, mergeBankDirectory } from '../services/pyqBank';
+import { loadPyqBankStubs, loadRepositoryStubs, hydrateStubs, applyHydration, isQuestionStub, mergeBankDirectory } from '../services/pyqBank';
+import { fetchRepositoryPapers, fetchRepositoryPaper } from '../services/repositoryBanks';
 import { QUESTION_BANK_CHANGED_EVENT } from '../services/questionBankService';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
 import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, subscribeToCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction, readInstitutionStudentFeeLedger, appendInstitutionStudentFeeLedgerEntry } from '../services/dataService';
@@ -2958,7 +2959,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   useEffect(() => {
     if (!accountDataReady) return;
     if (isDemoUser(currentUser)) {
-      saveLocal('tests', tests);
+      saveLocal('tests', tests.filter((t) => !t.repositoryBacked));
     } else {
       // User-scoped. This used to merge a real user's tests back into the
       // SHARED `sc_tests` key, which is the demo seed's key — so a real
@@ -3191,7 +3192,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // the console with errors. The localStorage cache stays intact and syncs
     // once the user signs in.
     if (!browserOnline || !isAuthenticated || currentUser.profileHydrationPending) return;
-    upsertCollection('tests', stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_')), currentUser) as unknown as Record<string, unknown>[]);
+    upsertCollection('tests', stripDemoRecords(tests.filter(t => !t.localOnly && !t.practiceQuestionIds && !t.id.startsWith('practice_') && !t.repositoryBacked), currentUser) as unknown as Record<string, unknown>[]);
   }, [browserOnline, isAuthenticated, tests, currentUser, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
@@ -3208,7 +3209,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     // denied" and pollutes the sync error banner with a permanent error that
     // nothing the user does can fix. Skip the write for non-staff roles.
     if (currentUser.role !== 'teacher' && currentUser.role !== 'institution_admin') return;
-    upsertCollection('questions', questions as unknown as Record<string, unknown>[]);
+    upsertCollection('questions', questions.filter((q) => !q.repositoryBacked) as unknown as Record<string, unknown>[]);
   }, [browserOnline, isAuthenticated, questions, currentUser.role, currentUser.profileHydrationPending, accountDataReady]);
   useEffect(() => {
     if (!accountDataReady) return;
@@ -3997,6 +3998,10 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           !isDemo ? fetchCollection<DailyGoal>('dailyGoals', ownFilter) : Promise.resolve([] as DailyGoal[]),
           feeLedgerRequest,
         ]);
+        // Activated repository banks publish their papers here (answer-free).
+        // Best-effort: a deployment without the activation store simply has
+        // none of these, and everything else loads as before.
+        const repoPapers = await fetchRepositoryPapers().catch(() => null);
         if (cancelled) return;
 
         if (isDemo) {
@@ -4022,7 +4027,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         } else {
           // Real user mode: strictly enforce role- and organization-scoped boundaries.
           // Real users NEVER see Aarav Sharma's mock scores or external school assessments.
-          const scopedTests = filterScopedTests(testsDb as Test[], currentUser);
+          // Repository papers are PUBLIC platform content — `filterScopedTests`
+          // keeps them for students/teachers/parents like any public paper
+          // (institution admins get the school view, same rule as the installed
+          // platform banks they already see).
+          const scopedTests = filterScopedTests(
+            [...(testsDb as Test[]), ...((repoPapers?.papers ?? []) as Test[])],
+            currentUser,
+          );
           // Keep this user's local-only/practice papers AND any paper they
           // authored that the server has not sent back yet (created while
           // offline, or still waiting for its write) — replacing the list
@@ -4212,13 +4224,20 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       let preserveHydrated = false;
       let status: AppContextType['questionBankStatus'] = 'ready';
       try {
-        const stubs = await loadPyqBankStubs(exam);
+        const [stubs, repoStubs] = await Promise.all([
+          loadPyqBankStubs(exam).catch(() => null),
+          loadRepositoryStubs(exam).catch(() => null),
+        ]);
         if (cancelled || seq !== bankLoadRef.current) return;
-        if (stubs) {
-          serverRows = stubs.questions;
-          // Only reuse hydrated text if the server reports the cached version
-          // unchanged (or we're temporarily using the offline cache).
-          preserveHydrated = stubs.source !== 'network';
+        if (stubs || repoStubs) {
+          // Two feeds, one directory: Supabase-stored content (legacy + JEE
+          // Main/WBJEE/NEET) plus the activated repository banks (BITSAT …).
+          serverRows = [...(stubs?.questions ?? []), ...(repoStubs?.questions ?? [])];
+          // Only reuse hydrated text when BOTH feeds say nothing changed
+          // (or we're temporarily on the offline cache).
+          preserveHydrated =
+            (stubs ? stubs.source !== 'network' : true) &&
+            (repoStubs ? repoStubs.source !== 'network' : true);
         } else {
           serverRows = (await fetchQuestionsSafe()) as Question[];
           if (cancelled || seq !== bankLoadRef.current) return;
@@ -4247,8 +4266,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const stubs = rows.filter(isQuestionStub);
     if (!stubs.length) return rows as Question[];
     const full = await hydrateStubs(stubs);
-    if (full.size) setQuestions((prev) => applyHydration(prev, full));
-    return applyHydration(rows, full);
+    if (full.size) {
+      const merged = applyHydration(rows, full);
+      setQuestions((prev) => applyHydration(prev, full));
+      return merged;
+    }
+    // Every requested stub came back without text — the rows are unreachable
+    // (offline, backend down, or the ids are stale). Callers must hear about
+    // it — the chapter view shows a Retry banner; silent blank rows looked
+    // like the bank had simply lost its questions.
+    throw new Error('Question text could not be loaded. Check your connection and try again.');
   }, []);
 
   // ── Resume an in-progress paper after a refresh ──────────────────────────
@@ -7724,7 +7751,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setTestPaperLoading(true);
     let result: Awaited<ReturnType<typeof fetchTestPaper>>;
     try {
-      result = await fetchTestPaper(test.id);
+      result = test.repositoryBacked
+        ? ((await fetchRepositoryPaper(test.id)) as unknown as Awaited<ReturnType<typeof fetchTestPaper>>)
+        : await fetchTestPaper(test.id);
     } catch {
       /**
        * The student is ALREADY sitting in the engine with a paper that has no

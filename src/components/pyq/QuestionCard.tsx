@@ -355,7 +355,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       {/* Options Grid */}
       {!isNumerical && options.length === 0 && (
         <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-200">
-          Options for this question are not available. Try another PYQ or ask your teacher to re-upload this row.
+          This question could not be loaded — usually a connection issue on our side. Try the Retry banner above or reload the page; it is not that the paper lost these questions.
         </div>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">

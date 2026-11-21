@@ -28,6 +28,10 @@
  */
 import type { Question } from '../types';
 import { fetchPyqBankStubs, fetchQuestionsByIds, type PyqStubTuple } from './dataService';
+import {
+  fetchRepositoryQuestions,
+  fetchRepositoryStubs,
+} from './repositoryBanks';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
 
 const CACHE_PREFIX = 'pyq-bank:';
@@ -98,10 +102,43 @@ export async function loadPyqBankStubs(exam: string): Promise<LoadBankResult | n
   return { questions: res.rows.map(stubToQuestion), version: res.version, source: 'network' };
 }
 
+/**
+ * Repository-backed counterpart of `loadPyqBankStubs`: the compact id+tags
+ * feed for the ACTIVE community PYQ banks (BITSAT … VITEEE, JEE Advanced
+ * back-catalogue), served by the app itself. Cached in IndexedDB under the
+ * server's own version string; absent when the feature is not deployed (or no
+ * bank is activated), in which case the caller merges an empty list.
+ */
+export async function loadRepositoryStubs(exam: string): Promise<LoadBankResult | null> {
+  const key = `repo-pyq-stubs:${exam || 'All'}`;
+  const cached = await idbGet<CachedBank>(key);
+  const res = await fetchRepositoryStubs(exam, cached?.version ?? null);
+  if (!res) {
+    if (cached && Array.isArray(cached.rows)) {
+      return { questions: cached.rows.map(repoStubToQuestion), version: cached.version, source: 'cache-offline' };
+    }
+    return null;
+  }
+  if (res.rows === null) {
+    if (cached && Array.isArray(cached.rows)) {
+      return { questions: cached.rows.map(repoStubToQuestion), version: res.version, source: 'cache' };
+    }
+    const fresh = await fetchRepositoryStubs(exam, null);
+    if (!fresh || fresh.rows === null) return null;
+    void idbSet<CachedBank>(key, { version: fresh.version, rows: fresh.rows });
+    return { questions: fresh.rows.map(repoStubToQuestion), version: fresh.version, source: 'network' };
+  }
+  void idbSet<CachedBank>(key, { version: res.version, rows: res.rows });
+  return { questions: res.rows.map(repoStubToQuestion), version: res.version, source: 'network' };
+}
+
+/** Stub → Question tagged as repository-backed (never written back to the DB). */
+const repoStubToQuestion = (t: PyqStubTuple): Question => ({ ...stubToQuestion(t), repositoryBacked: true });
+
 export async function forgetPyqBankCache(exam?: string): Promise<void> {
-  if (exam) return idbDelete(cacheKey(exam));
+  if (exam) return Promise.all([idbDelete(cacheKey(exam)), idbDelete(`repo-pyq-stubs:${exam || 'All'}`)]).then(() => undefined);
   // Without an exam we cannot enumerate cheaply; the common keys are enough.
-  await Promise.all(['All', 'JEE Main', 'NEET UG', 'JEE Advanced'].map((e) => idbDelete(cacheKey(e))));
+  await Promise.all(['All', 'JEE Main', 'NEET UG', 'JEE Advanced'].flatMap((e) => [idbDelete(cacheKey(e)), idbDelete(`repo-pyq-stubs:${e}`)]));
 }
 
 /** Merge a refreshed directory while retaining this user's unsynced uploads.
@@ -150,7 +187,18 @@ export async function hydrateStubs(questions: readonly Question[]): Promise<Map<
   }
 
   if (fresh.length) {
-    const batch = fetchQuestionsByIds(fresh).then((rows) => new Map(rows.map((r) => [r.id, r])));
+    // Two sources, one batch: `questions_safe` for Supabase-stored content and
+    // the repository for the activated community banks (their ids are not in
+    // the database at all). Whichever source has a row answers for it.
+    const batch = fetchQuestionsByIds(fresh)
+      .then(async (rows) => {
+        const found = new Set(rows.map((r) => r.id));
+        const missing = fresh.filter((id) => !found.has(id));
+        if (!missing.length) return rows;
+        const repoRows = await fetchRepositoryQuestions(missing);
+        return repoRows.length ? [...rows, ...repoRows] : rows;
+      })
+      .then((rows) => new Map(rows.map((r) => [r.id, r])));
     for (const id of fresh) {
       const p = batch.then((m) => m.get(id) ?? null).finally(() => inflight.delete(id));
       inflight.set(id, p);
