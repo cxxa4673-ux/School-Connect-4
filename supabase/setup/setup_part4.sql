@@ -10411,7 +10411,7 @@ NOTIFY pgrst, 'reload schema';
 NOTIFY pgrst, 'reload schema';
 
 -- ============================================================================
--- FILE: 20261121150000_fix_account_delete_triggers.sql
+-- FILE: 20261121150857_fix_account_delete_triggers.sql
 -- ============================================================================
 CREATE OR REPLACE FUNCTION public.guard_channel_members()
 RETURNS trigger
