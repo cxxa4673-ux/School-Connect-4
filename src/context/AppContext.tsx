@@ -4205,8 +4205,16 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const stubs = rows.filter(isQuestionStub);
     if (!stubs.length) return rows as Question[];
     const full = await hydrateStubs(stubs);
-    if (full.size) setQuestions((prev) => applyHydration(prev, full));
-    return applyHydration(rows, full);
+    if (full.size) {
+      const merged = applyHydration(rows, full);
+      setQuestions((prev) => applyHydration(prev, full));
+      return merged;
+    }
+    // Every requested stub came back without text — the rows are unreachable
+    // (offline, backend down, or the ids are stale). Callers must hear about
+    // it — the chapter view shows a Retry banner; silent blank rows looked
+    // like the bank had simply lost its questions.
+    throw new Error('Question text could not be loaded. Check your connection and try again.');
   }, []);
 
   // ── Resume an in-progress paper after a refresh ──────────────────────────

@@ -1882,6 +1882,7 @@ export async function fetchQuestionsByIds(ids: readonly string[]): Promise<Quest
   const readSource = READ_VIEW_MAP.questions || 'questions';
   const CHUNK = 150;
   const out: Question[] = [];
+  let fetchFailed = false;
   const chunks: string[][] = [];
   for (let i = 0; i < clean.length; i += CHUNK) chunks.push(clean.slice(i, i + CHUNK));
   // A few chunks in flight at once: fast for a 90-question paper, polite for a
@@ -1901,17 +1902,24 @@ export async function fetchQuestionsByIds(ids: readonly string[]): Promise<Quest
           }
           if (error) {
             logger.warn('[dataService] fetchQuestionsByIds failed:', error.message);
+            // The chapter/paper views silently kept stub rows before; now the
+            // honest banner can say the question bank could not be reached.
+            recordCollectionError('questions', error.message);
+            fetchFailed = true;
             return [] as Question[];
           }
           return ((data as Record<string, unknown>[]) || []).map((r) => dbToRow<Question>(r));
         } catch (err) {
           logger.warn('[dataService] fetchQuestionsByIds threw:', err);
+          recordCollectionError('questions', (err as Error)?.message || String(err));
+          fetchFailed = true;
           return [] as Question[];
         }
       }),
     );
     for (const rows of results) out.push(...rows.filter((q) => q && q.id && q.questionText));
   }
+  if (!fetchFailed) clearCollectionError('questions');
   return out;
 }
 

@@ -28,6 +28,9 @@ type Context = {
   rows: PrepRecord[];
   events: PracticeEvent[];
   error: string;
+  /** Set when a practice launch could not load question text; shown by <PrepSyncNotice />. */
+  practiceError: string;
+  clearPracticeError: () => void;
   retry: () => void;
   put: (kind: PrepRecord["kind"], key: string, data: object) => void;
   /** `answer` is one option index, or a set for multi_correct (WBJEE Category III). */
@@ -72,6 +75,7 @@ function AccountPreparation({
   const rowsRef = useRef(rows);
   const dirty = useRef(new Set(initial.dirty));
   const [error, setError] = useState("");
+  const [practiceError, setPracticeError] = useState("");
   const [tick, setTick] = useState(0);
   const [storageStatus, setStorageStatus] = useState<Context["storageStatus"]>(
     getStorageMode() === "supabase" ? "loading" : "device",
@@ -92,6 +96,7 @@ function AccountPreparation({
     setOwner(uid);
     setRows(next.rows);
     setError("");
+    setPracticeError("");
     setCacheError("");
     setStorageStatus(getStorageMode() === "supabase" ? "loading" : "device");
   }
@@ -254,10 +259,23 @@ function AccountPreparation({
       void hydrateQuestions(questions)
         .then((full) => {
           const ready = full.filter((q) => q.questionText);
-          if (!ready.length) return;
+          if (!ready.length) {
+            // Never launch a paper of blank rows and never fail silently —
+            // tell the student (PrepSyncNotice) so they can retry the tap.
+            setPracticeError(
+              "Question text could not be loaded — check your connection and try again.",
+            );
+            return;
+          }
+          setPracticeError("");
           launch(ready, title, minutes, options);
         })
-        .catch((err) => logger.warn("practice start failed", err));
+        .catch((err) => {
+          logger.warn("practice start failed", err);
+          setPracticeError(
+            "Question text could not be loaded — check your connection and try again.",
+          );
+        });
       return;
     }
     launch(questions, title, minutes, options);
@@ -313,6 +331,8 @@ function AccountPreparation({
           .filter((r) => r.kind === "practice")
           .map((r) => r.data as unknown as PracticeEvent),
         error: cacheError || error,
+        practiceError,
+        clearPracticeError: () => setPracticeError(""),
         retry: () => {
           persistCache();
           retry();
