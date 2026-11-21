@@ -1,0 +1,31 @@
+-- ============================================================================
+-- 20261121173000 — grant questions_safe's ownership columns on `questions`
+--
+-- THE BUG
+-- -------
+-- Migration 20261021150000 recreated `questions_safe` as security_invoker=true
+-- with 21 columns, including the new ownership columns it had just added to
+-- `questions` (owner_scope, owner_id, institution_id, chapter_id, topic_id,
+-- source, content_hash). But `questions` has had NO table-level SELECT grant
+-- for anon/authenticated since migration 004 — only column-level grants on the
+-- original 14 safe columns (+ deleted_at in 20260912100002). The 7 ownership
+-- columns were never column-granted.
+--
+-- With security_invoker = true the view executes with the INVOKER's privileges,
+-- so EVERY browser read of questions_safe failed with:
+--     42501: permission denied for table questions
+-- Result: question text/options never loaded (blank PYQ rows), hydration
+-- produced nothing, and starting a test/practice could never work — while
+-- server-side reads (service_role, full row access) were fine, which is why
+-- "install to bank" looked healthy but the page stayed broken.
+--
+-- THE FIX
+-- -------
+-- Column-level GRANT of exactly those 7 ownership columns. These are NOT answer
+-- keys (no correct_option_index / numerical_answer / explanation); the view
+-- already exposes them by design so the client can tell platform rows from a
+-- school's rows. Answer columns stay locked.
+-- ============================================================================
+
+GRANT SELECT (owner_scope, owner_id, institution_id, chapter_id, topic_id, source, content_hash)
+  ON public.questions TO anon, authenticated;
