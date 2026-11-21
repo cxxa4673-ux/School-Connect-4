@@ -72,11 +72,14 @@ import {
 import {
   absorbServerAuthPayload,
   clearStoredServerSession,
+  ensureServerToken,
   mintServerSession,
   readStoredServerSession,
+  recoverServerToken,
   revokeStoredServerSession,
   serverTokenIsValid,
 } from '../lib/appSessionClient';
+import { normalizeOtpDigits } from '../lib/otpNormalize';
 import { exchangeMintedTokenHash } from './supabaseSessionExchange';
 
 const SESSION_KEY = 'sc_auth_session';
@@ -3335,47 +3338,142 @@ export async function updatePassword(newPassword: string): Promise<{ ok: boolean
 //     session and every per-user bucket are purged on this device instead.
 // ---------------------------------------------------------------------------
 
-/** POST/DELETE with the Supabase access token (delete flow only). */
+function readDeleteCsrfCookie(): string {
+  if (typeof document === 'undefined' || typeof document.cookie !== 'string') return '';
+  for (const part of document.cookie.split(';')) {
+    const eq = part.indexOf('=');
+    if (eq <= 0) continue;
+    if (part.slice(0, eq).trim() === 'sc_csrf') {
+      try {
+        return decodeURIComponent(part.slice(eq + 1).trim());
+      } catch {
+        return part.slice(eq + 1).trim();
+      }
+    }
+  }
+  return '';
+}
+
+/** POST/DELETE with Bearer + CSRF headers and one automatic 401 token recovery. */
 async function authedFetch<T = Record<string, unknown>>(
   path: string,
   method: 'POST' | 'DELETE',
   token: string,
   body?: unknown
 ): Promise<T | null> {
-  try {
-    const res = await fetch(path, {
-      method,
-      headers: { ...JSON_HEADERS, Authorization: `Bearer ${token}` },
-      body: body === undefined ? undefined : JSON.stringify(body),
-    });
-    return (await res.json().catch(() => null)) as T | null;
-  } catch {
-    return null;
+  const sendOnce = async (bearer: string): Promise<{ status: number; data: T | null } | null> => {
+    try {
+      const csrf = readDeleteCsrfCookie();
+      const headers: Record<string, string> = {
+        ...JSON_HEADERS,
+        Authorization: `Bearer ${bearer}`,
+      };
+      if (csrf) headers['X-CSRF-Token'] = csrf;
+      const res = await fetch(path, {
+        method,
+        credentials: 'same-origin',
+        headers,
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const data = (await res.json().catch(() => null)) as T | null;
+      return { status: res.status, data };
+    } catch {
+      return null;
+    }
+  };
+
+  const first = await sendOnce(token);
+  if (!first) return null;
+  if (first.status !== 401) return first.data;
+
+  // One-shot recovery when a tab slept past token expiry right before clicking
+  // "Send code" / "Delete account".
+  const refreshed = await getDeleteAuthToken({ forceRefresh: true });
+  if (refreshed && refreshed !== token) {
+    const second = await sendOnce(refreshed);
+    if (second) return second.data;
   }
+  return first.data;
 }
 
-/** The current Supabase access token, for the delete endpoints' Bearer auth. */
-async function getDeleteAuthToken(): Promise<string | null> {
+/**
+ * The current Bearer token for `/api/auth/delete-account/*` and `DELETE /api/auth/account`.
+ *
+ * `server.ts`'s `authedDeleteUser` accepts BOTH Supabase JWTs and signed `scs1.`
+ * server app-sessions (`resolveAppUser`). Supporting both here fixes a live bug
+ * where Mobile OTP, Email OTP, and Firebase-Google fallback users only held an
+ * `scs1.` session (no Supabase JWT), causing `getDeleteAuthToken()` to return
+ * `null` ("Your session has expired") on a freshly signed-in account.
+ */
+async function getDeleteAuthToken(opts: { forceRefresh?: boolean } = {}): Promise<string | null> {
   const supabase = getSupabase();
-  if (!supabase) return null;
-  try {
-    // getUser() round-trips to the Auth server and, unlike a bare getSession()
-    // read, actively refreshes an expired-but-still-refreshable access token.
-    // The delete endpoints then never see a stale/expired token that the server
-    // would reject with a misleading "session has expired". If there is no real
-    // Supabase session (e.g. only a leftover local profile), getUser() errors and
-    // we return null so the caller reports the true cause.
-    const { data: userData, error: userError } = await supabase.auth.getUser();
-    if (userError || !userData?.user) return null;
-    const { data } = await supabase.auth.getSession();
-    return data.session?.access_token || null;
-  } catch {
-    return null;
+  if (supabase) {
+    try {
+      const { data: initial } = await supabase.auth.getSession();
+      let session = initial.session;
+      const nowSec = Math.floor(Date.now() / 1000);
+      const expiringSoon =
+        Boolean(session?.expires_at) && Number(session?.expires_at) <= nowSec + 60;
+
+      if (session?.refresh_token && (opts.forceRefresh || expiringSoon)) {
+        const { data: refreshed } = await supabase.auth.refreshSession();
+        if (refreshed.session) session = refreshed.session;
+      }
+
+      if (session?.access_token) {
+        const { data: userData, error: userError } = await supabase.auth.getUser(session.access_token);
+        if (!userError && userData?.user) {
+          return session.access_token;
+        }
+        if (session.refresh_token) {
+          const { data: retried } = await supabase.auth.refreshSession();
+          if (retried.session?.access_token) {
+            return retried.session.access_token;
+          }
+        }
+      }
+    } catch {
+      /* fall through to server app-session token */
+    }
   }
+
+  // Fallback: server-issued `scs1.` session (used by OTP, phone, Firebase fallback,
+  // and backend-less local auth).
+  try {
+    if (opts.forceRefresh) {
+      const recovered = await recoverServerToken();
+      if (recovered) return recovered;
+    }
+    const ensured = await ensureServerToken();
+    if (ensured) return ensured;
+    const stored = readStoredServerSession();
+    if (serverTokenIsValid(stored) && stored?.token) return stored.token;
+  } catch {
+    /* ignore */
+  }
+  return null;
 }
+
+const normalizeDeleteContact = (channel: 'email' | 'phone', contact: string): string => {
+  const clean = String(contact || '').trim();
+  if (channel === 'email' || clean.includes('@')) return clean.toLowerCase();
+  const n = normalizePhoneE164(clean);
+  return n.ok ? n.value : clean;
+};
 
 const deleteCodeKey = (channel: 'email' | 'phone', contact: string) =>
-  `delete:${channel}:${contact.trim().toLowerCase()}`;
+  `delete:${channel}:${normalizeDeleteContact(channel, contact)}`;
+
+/**
+ * Latest signed `scdo1.` OTP challenge token per `(channel, normalisedContact)`.
+ * Kept across resends on failure so a 429 cooldown never drops the active
+ * challenge token for the code already in the user's inbox.
+ */
+const deleteChallengeCache = new Map<string, string>();
+
+export function __clearDeleteChallengeCacheForTests(): void {
+  deleteChallengeCache.clear();
+}
 
 export interface DeleteCodeResult {
   ok: boolean;
@@ -3383,6 +3481,8 @@ export interface DeleteCodeResult {
   message?: string;
   /** Demo inbox code (local mode only — there is no real mailbox/SMS). */
   devOtp?: string;
+  /** Set to `'supabase'` when Supabase Auth mailed the OTP (2-minute GoTrue TTL). */
+  deliveredVia?: 'supabase';
 }
 
 export interface DeleteVerificationResult {
@@ -3417,20 +3517,39 @@ export async function sendDeleteAccountCode(
     return { ok: true, devOtp: issueLocalCode(deleteCodeKey('phone', n.value)) };
   }
 
+  const normalizedContact = normalizeDeleteContact(channel, clean);
+  if (channel === 'phone' && !normalizedContact.startsWith('+')) {
+    const n = normalizePhoneE164(clean);
+    if (!n.ok) return { ok: false, error: n.error };
+  }
+
   // --- Supabase mode: the server delivers a real email/SMS ---
   const token = await getDeleteAuthToken();
   if (!token) {
     return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
   }
-  const data = await authedFetch<{ ok: boolean; error?: string; message?: string; devOtp?: string }>(
-    '/api/auth/delete-account/send-code',
-    'POST',
-    token,
-    { contact: clean, channel }
-  );
+  const data = await authedFetch<{
+    ok: boolean;
+    error?: string;
+    message?: string;
+    devOtp?: string;
+    deliveredVia?: 'supabase';
+    challengeToken?: string;
+  }>('/api/auth/delete-account/send-code', 'POST', token, {
+    contact: normalizedContact,
+    channel,
+  });
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) return { ok: false, error: data.error || 'Could not send deletion code.' };
-  return { ok: true, message: data.message, devOtp: data.devOtp };
+  if (typeof data.challengeToken === 'string' && data.challengeToken) {
+    deleteChallengeCache.set(deleteCodeKey(channel, normalizedContact), data.challengeToken);
+  }
+  return {
+    ok: true,
+    message: data.message,
+    devOtp: data.devOtp,
+    deliveredVia: data.deliveredVia,
+  };
 }
 
 /**
@@ -3442,19 +3561,14 @@ export async function verifyDeleteAccountCode(
   channel: 'email' | 'phone',
   code: string
 ): Promise<DeleteVerificationResult> {
-  if (String(code || '').trim().length !== 6) {
+  const digits = normalizeOtpDigits(code);
+  if (digits.length !== 6) {
     return { ok: false, error: 'Enter the 6-digit code.' };
   }
 
   if (getStorageMode() !== 'supabase') {
-    const key =
-      channel === 'email'
-        ? deleteCodeKey('email', contact)
-        : (() => {
-            const n = normalizePhoneE164(contact);
-            return deleteCodeKey('phone', n.ok ? n.value : contact);
-          })();
-    const verdict = checkLocalCode(key, code);
+    const key = deleteCodeKey(channel, contact);
+    const verdict = checkLocalCode(key, digits);
     if (!verdict.ok) return { ok: false, error: verdict.error };
     return { ok: true };
   }
@@ -3463,16 +3577,25 @@ export async function verifyDeleteAccountCode(
   if (!token) {
     return { ok: false, error: 'Your session has expired. Sign in again and retry.' };
   }
+  const normalizedContact = normalizeDeleteContact(channel, contact);
+  const cacheKey = deleteCodeKey(channel, normalizedContact);
+  const challengeToken = deleteChallengeCache.get(cacheKey);
   const data = await authedFetch<{ ok: boolean; error?: string; deleteToken?: string }>(
     '/api/auth/delete-account/verify-code',
     'POST',
     token,
-    { contact: contact.trim(), channel, code: code.trim() }
+    {
+      contact: normalizedContact,
+      channel,
+      code: digits,
+      ...(challengeToken ? { challengeToken } : {}),
+    }
   );
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false || !data.deleteToken) {
     return { ok: false, error: data.error || 'Verification failed.' };
   }
+  deleteChallengeCache.delete(cacheKey);
   return { ok: true, deleteToken: data.deleteToken };
 }
 
@@ -3529,6 +3652,8 @@ export async function deleteAccountOnServer(
   failures?: string[];
   /** Rows erased, auth identity survived — the account still exists. */
   partial?: boolean;
+  /** Fresh single-use permit minted on partial failure so Phase 2 can retry. */
+  retryDeleteToken?: string;
   /** The deployment cannot delete accounts at all (no service-role key). */
   unavailable?: boolean;
   /** Server-defined reason code (e.g. DELETE_PERMIT_INVALID). */
@@ -3544,6 +3669,7 @@ export async function deleteAccountOnServer(
     code?: string;
     failures?: string[];
     partial?: boolean;
+    retryDeleteToken?: string;
   }>('/api/auth/account', 'DELETE', token, { deleteToken });
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
   if (data.ok === false) {
@@ -3552,6 +3678,10 @@ export async function deleteAccountOnServer(
     return {
       ok: false,
       partial: data.partial === true,
+      retryDeleteToken:
+        typeof data.retryDeleteToken === 'string' && data.retryDeleteToken
+          ? data.retryDeleteToken
+          : undefined,
       unavailable: data.code === 'DELETE_UNAVAILABLE',
       code: data.code,
       error: data.error || 'Account deletion failed.',

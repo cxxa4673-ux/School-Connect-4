@@ -14,6 +14,8 @@
  *   `sms:<phone>`      demo SMS fallback when no phone provider is configured
  */
 
+import { normalizeOtpDigits } from './otpNormalize';
+
 const STORE_KEY = 'sc_pending_confirmation';
 const CODE_TTL_MS = 10 * 60 * 1000;
 const MAX_ATTEMPTS = 5;
@@ -81,7 +83,8 @@ export function checkLocalCode(
     writeStore(map);
     return { ok: false, error: 'That code has expired. Use "Send the code again" for a fresh one.' };
   }
-  if (pending.code !== String(code || '').trim()) {
+  const cleanCode = normalizeOtpDigits(code) || String(code || '').trim();
+  if (pending.code !== cleanCode) {
     pending.attempts += 1;
     if (pending.attempts >= MAX_ATTEMPTS) {
       delete map[key];

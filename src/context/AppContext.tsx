@@ -144,7 +144,8 @@ import { loadPyqBankStubs, loadRepositoryStubs, hydrateStubs, applyHydration, is
 import { fetchRepositoryPapers, fetchRepositoryPaper } from '../services/repositoryBanks';
 import { QUESTION_BANK_CHANGED_EVENT } from '../services/questionBankService';
 import { idbDelete, idbGet, idbSet } from '../lib/idbCache';
-import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction, readInstitutionStudentFeeLedger, appendInstitutionStudentFeeLedgerEntry } from '../services/dataService';
+import { fetchCollection, fetchTestPaper, fetchQuestionsSafe, getCollectionErrors, clearAllCollectionErrors, subscribeToCollectionErrors, upsertCollection, upsertCollectionResult, logAdminAction, softDeleteRow, supportsSoftDelete, deleteRowResult, deleteOwnedRows, fetchMyChannels, fetchChannelById, fetchRecentChannelMessages, findProfileBySchoolConnectId, findTeacherDirectory, toggleChatReaction, readInstitutionStudentFeeLedger, appendInstitutionStudentFeeLedgerEntry } from '../services/dataService';
+import { requestSyncRecovery } from '../lib/syncRecovery';
 import { clearAllLocalCodes } from '../lib/localOtp';
 import { getSupabase, subscribeToChatMessages, subscribeAuth, createTypingPresence, createOnlinePresence, subscribeToNewChannels } from '../lib/supabase';
 import { getStorageMode as getStorageModeFromConfig, canSwitchRoles, clearDemoArtifacts } from '../lib/config';
@@ -2033,12 +2034,32 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // L3: which conversation realtime presence is joined to (DoubtChatSystem sets
   // this to the open channel). Presence is per-conversation, never global.
   const [presenceChannelId, setPresenceChannelId] = useState<string | null>(null);
-  const [dataSyncErrors, setDataSyncErrors] = useState<Record<string, { message: string; at: number }>>({});
+  const [dataSyncErrors, setDataSyncErrors] = useState<Record<string, { message: string; at: number }>>(
+    () => getCollectionErrors()
+  );
   // Incremented by `refreshSyncErrors` to force the hydration useEffect to
   // re-run (it includes this in its dependency array). Without this, "Retry"
   // just re-reads the SAME error map without actually re-fetching from the
   // backend — which is why the old banner showed the same error forever.
   const [syncRetryCount, setSyncRetryCount] = useState(0);
+  // How many automatic retries have already run for the current failure set.
+  // Reset as soon as nothing is failing; used for the capped exponential delay.
+  const syncRetryAttemptRef = useRef(0);
+  /**
+   * Live view of the sync-error store.
+   *
+   * Every `recordCollectionError` / `clearCollectionError` publishes a new
+   * snapshot, so a failing study/audit/write-through read now shows up without
+   * waiting for one of the three old hand-picked "copy the map" moments — and a
+   * later successful read removes it on its own. That single subscription is
+   * what makes the banner self-healing instead of pinned until reload.
+   */
+  useEffect(() => {
+    const unsubscribe = subscribeToCollectionErrors(() => setDataSyncErrors(getCollectionErrors()));
+    // Catch anything recorded between the state initialiser and this effect.
+    setDataSyncErrors(getCollectionErrors());
+    return unsubscribe;
+  }, []);
   /**
    * One connectivity source for REST polling, write-through and Realtime.
    * When the browser says it is offline we keep rendering the local cache and
@@ -2051,14 +2072,53 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     const wasOnline = browserOnlineRef.current;
     browserOnlineRef.current = online;
     setBrowserOnline(online);
-    if (online && !wasOnline) setSyncRetryCount((count) => count + 1);
+    if (online && !wasOnline) {
+      setSyncRetryCount((count) => count + 1);
+      // Providers outside this context (study layer, audit, …) also have to
+      // catch up after an outage, not just the collections hydrated here.
+      requestSyncRecovery();
+    }
   }), []);
   const refreshSyncErrors = () => {
     // Clear stale errors first so a successful re-fetch clears the banner.
+    // `clearAllCollectionErrors` now publishes the empty snapshot itself.
     clearAllCollectionErrors();
-    setDataSyncErrors({});
     setSyncRetryCount((c) => c + 1);
+    // Ask providers outside this context (study layer, audit panel, …) to
+    // re-read too. Their errors were the ones Retry could never repair.
+    requestSyncRecovery();
   };
+  /**
+   * Automatic repair loop.
+   *
+   * A schema/RLS failure used to require the user to notice the banner and press
+   * Retry — and Retry only re-ran AppContext's own reads, so everything else
+   * stayed broken. This keeps trying in the background with a capped,
+   * exponentially growing delay (15s → 30s → 60s → 2min), and stops completely
+   * when nothing is failing. A failure that heals itself never needs a click.
+   *
+   * The dependency is the SET of failing tables, not the error object: a
+   * repeated writer refreshes its entry's timestamp, and re-arming on that
+   * would push the retry forever into the future.
+   */
+  const syncFailingTablesKey = Object.keys(dataSyncErrors).sort().join('|');
+  useEffect(() => {
+    if (!syncFailingTablesKey) {
+      syncRetryAttemptRef.current = 0;
+      return;
+    }
+    // Offline or signed out: a retry now can only fail again. The browser's
+    // `online` event already triggers a recovery pass.
+    if (!browserOnline || !isAuthenticated) return;
+    const attempt = syncRetryAttemptRef.current;
+    const delay = Math.min(15_000 * 2 ** attempt, 120_000);
+    const timer = window.setTimeout(() => {
+      syncRetryAttemptRef.current = attempt + 1;
+      requestSyncRecovery();
+      setSyncRetryCount((c) => c + 1);
+    }, delay);
+    return () => window.clearTimeout(timer);
+  }, [syncFailingTablesKey, browserOnline, isAuthenticated]);
   const [questions, setQuestions] = useState<Question[]>(() => {
     const cached = loadLocal<Question[]>(
       bootIsDemo ? 'questions' : `questions_${bootProfile?.id}`,
@@ -2136,6 +2196,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     setChatSyncError(null);
     setSyncRetryCount((c) => c + 1);
     setChatSyncNonce((n) => n + 1);
+    requestSyncRecovery();
   }, []);
   /** Remember an outgoing message id so a failed write can be flagged on it. */
   const trackOutgoingMessage = useCallback((id: string) => {
@@ -3394,9 +3455,9 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         setFailedMessageIds((prev) => (prev.length ? [] : prev));
         setChatSyncError((prev) => (prev ? null : prev));
       }
-      // Keep the global sync banner honest: chat failures are real sync
-      // failures, not "no data".
-      setDataSyncErrors({ ...getCollectionErrors() });
+      // Chat failures reach the global banner through the dataService
+      // subscription (see the effect near `dataSyncErrors`), including the
+      // ones recorded by this write-through.
     })();
 
     return () => {
@@ -3887,7 +3948,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // whole merge and left the previous (stale) attempts on screen.
           return [...merged.values()].sort((a, b) => compareText(b.completedAt, a.completedAt));
         });
-        setDataSyncErrors({ ...getCollectionErrors() });
       }).finally(() => window.clearTimeout(timer));
     return () => { cancelled = true; controller.abort(); window.clearTimeout(timer); };
   }, [browserOnline, currentUser.id, currentUser.role, currentUser.institutionId, isAuthenticated, syncRetryCount]);
@@ -4068,8 +4128,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
             }
           }
         }
-        // M16: surface backend failures instead of showing fake-empty screens.
-        if (!cancelled) setDataSyncErrors({ ...getCollectionErrors() });
+        // M16: backend failures surface through the dataService subscription,
+        // so this effect no longer has to copy the error map by hand.
       } catch {
         // Fall back gracefully to current scoped state
       }
@@ -4189,7 +4249,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       if (cancelled || seq !== bankLoadRef.current) return;
       setQuestionBankStatus(status);
       if (status === 'error' || !serverRows) {
-        setDataSyncErrors({ ...getCollectionErrors() });
+        // The failure is already in the shared error store; the subscription
+        // above owns the banner copy.
         return;
       }
       const safeBank = stripDemoRecords(serverRows, currentUser);
@@ -5920,6 +5981,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   //      so the user sees LoginPage. The old code forgot this flag and reset
   //      the state to the DEMO seed, which is exactly how a deleted account
   //      "landed in the demo account".
+  const verifiedDeletePermitRef = useRef<{
+    userId: string;
+    token: string;
+    expiresAt: number;
+  } | null>(null);
+
   const deleteCurrentUserData = async (
     verification: DeleteVerification
   ): Promise<{ ok: boolean; error?: string }> => {
@@ -5927,25 +5994,47 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       return { ok: false, error: 'Please confirm your password or the OTP code to delete your account.' };
     }
 
-    // --- Phase 1: prove ownership RIGHT NOW ---
-    let deleteToken: string | undefined;
-    if (verification.kind === 'password') {
-      const check = await verifyDeleteAccountPassword(verification.password);
-      if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
-      deleteToken = check.deleteToken;
-    } else {
-      const check = await verifyDeleteAccountCode(
-        verification.contact,
-        verification.channel,
-        verification.code
-      );
-      if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
-      deleteToken = check.deleteToken;
-    }
+    // If a Demo School lens is active, `realProfileRef.current` holds the actual
+    // signed-in account while `currentUser` holds the `demo_*` persona.
+    const departingProfile = realProfileRef.current ?? currentUser;
+    const wasDemo = isDemoUser(departingProfile);
+    const uid = departingProfile.id;
 
-    const wasDemo = isDemoUser(currentUser);
-    const uid = currentUser.id;
-    const departingProfile = currentUser;
+    // --- Phase 1: prove ownership RIGHT NOW ---
+    // Reuse a still-fresh `deleteToken` when retrying after a transient Phase-2
+    // failure so a burned 6-digit OTP is NOT re-submitted to `verify-code`
+    // (which used to fail with "Invalid or expired code" on retry).
+    const cachedPermit = verifiedDeletePermitRef.current;
+    let deleteToken: string | undefined =
+      getStorageModeFromConfig() === 'supabase' &&
+      cachedPermit &&
+      cachedPermit.userId === uid &&
+      cachedPermit.expiresAt > Date.now()
+        ? cachedPermit.token
+        : undefined;
+
+    if (!deleteToken) {
+      if (verification.kind === 'password') {
+        const check = await verifyDeleteAccountPassword(verification.password);
+        if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
+        deleteToken = check.deleteToken;
+      } else {
+        const check = await verifyDeleteAccountCode(
+          verification.contact,
+          verification.channel,
+          verification.code
+        );
+        if (!check.ok) return { ok: false, error: check.error || 'Verification failed.' };
+        deleteToken = check.deleteToken;
+      }
+      if (deleteToken) {
+        verifiedDeletePermitRef.current = {
+          userId: uid,
+          token: deleteToken,
+          expiresAt: Date.now() + 9 * 60 * 1000,
+        };
+      }
+    }
 
     // --- Phase 2a: server-side wipe (Supabase mode) ---
     if (getStorageModeFromConfig() === 'supabase') {
@@ -5959,6 +6048,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           // still log in — and, worse, the next sign-up on the same Gmail would
           // inherit it (the "role student me wapas chala gaya" bug). Keep the
           // session and report the truth so the user can retry.
+          verifiedDeletePermitRef.current = res.retryDeleteToken
+            ? {
+                userId: uid,
+                token: res.retryDeleteToken,
+                expiresAt: Date.now() + 9 * 60 * 1000,
+              }
+            : null;
           logger.warn('[delete] server erased the data but could not remove the identity:', res.error);
           return {
             ok: false,
@@ -5968,6 +6064,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           };
         }
         if (!res.ok && res.code === 'DELETE_PERMIT_INVALID') {
+          verifiedDeletePermitRef.current = null;
           // The ownership proof did not reach this server instance (or expired).
           // Nothing was deleted; the code was already spent, so the way forward
           // is a FRESH code — say exactly that instead of the bare 403 text.
@@ -5992,6 +6089,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           logger.warn('[delete] server wipe reported partial failures:', res.failures.join(', '));
         }
       }
+      verifiedDeletePermitRef.current = null;
       if (!serverWiped) {
         // Fallback: remove whatever the owner RLS DELETE policies allow, directly.
         await Promise.allSettled([
@@ -6107,9 +6205,29 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       // No live code may survive on a browser the account just left.
       clearAllLocalCodes();
       clearPendingSignup();
+      void idbDelete(activePaperKey(uid)).catch(() => undefined);
     } catch {
       // Ignore
     }
+
+    // Tear down any active Demo School lens / sandbox tied to this account so
+    // the next login never inherits a deleted owner's demo state.
+    demoLensRef.current = null;
+    realProfileRef.current = null;
+    demoHydratedRef.current = null;
+    clearDemoSession();
+    clearDemoStore();
+    forgetDemoAllowed(uid);
+    setDemo((prev) => ({
+      ...prev,
+      activeLens: null,
+      ownerId: '',
+      ownerEmail: '',
+      dataset: null,
+      canUseDemo: false,
+      progress: '',
+      error: '',
+    }));
 
     // --- Phase 2c: tear down the session and land on the LOGIN page ---
     // signout() owns the session key and also ends the Supabase session, so it

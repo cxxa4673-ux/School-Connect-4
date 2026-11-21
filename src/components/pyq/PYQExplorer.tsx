@@ -1,4 +1,5 @@
 import { logger } from '../../lib/logger';
+import { createPortal } from 'react-dom';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
@@ -16,6 +17,7 @@ import { getStorageMode } from '../../lib/config';
 import { mergeDemoQuestions } from '../../lib/pyqEnrich';
 import { examMatches, findBankExamLabel } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
+import { markingFor } from '../../lib/questionTaxonomy';
 import { isDemoRecord, isDemoUser, stripDemoRecords } from '../../lib/userScope';
 import {
   scopeKey,
@@ -23,9 +25,13 @@ import {
   latestVerdicts,
   timeSpentSeconds,
   formatDuration,
+  formatPaperTitle,
+  paperShiftBadge,
+  shortPaperSubjectLabel,
+  subjectScopedVerdicts,
 } from '../../lib/pyqStats';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { consumePyqOpen } from '../../lib/studyHandoff';
+import { consumePyqOpen, requestAnalyticsOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
 import { AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { useApp } from '../../context/AppContext';
@@ -51,6 +57,7 @@ import {
   XCircle,
   Target,
   RotateCcw,
+  Play,
 } from 'lucide-react';
 
 /* ExamGoal-style PYQ home -------------------------------------------------- *
@@ -97,11 +104,24 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
 const statChip =
   'rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 font-medium text-slate-300';
 
+interface PaperSubjectCount {
+  subject: SubjectName;
+  count: number;
+}
+
 interface PaperEntry {
   label: string;
   shift?: string;
   count: number;
   subjects: number;
+  totalMarks: number;
+  subjectCounts: PaperSubjectCount[];
+  correct: number;
+  wrong: number;
+  solved: number;
+  left: number;
+  solvedPct: number;
+  accuracy: number | null;
 }
 type Level =
   | { t: 'home' }
@@ -139,6 +159,7 @@ export const PYQExplorer: React.FC = () => {
     testAttempts,
     hydrateQuestions,
     questionBankStatus,
+    setCurrentView,
   } = useApp();
   const { events, rows, put, startPractice } = usePreparation();
 
@@ -169,6 +190,28 @@ export const PYQExplorer: React.FC = () => {
   });
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
+  const [hoveredStats, setHoveredStats] = useState<SubjectName | null>(null);
+  const [statsAnchorRect, setStatsAnchorRect] = useState<{
+    top: number;
+    bottom: number;
+    right: number;
+  } | null>(null);
+  const statsHoverTimer = React.useRef<number | null>(null);
+  const openStatsHover = (subject: SubjectName, el: HTMLElement | null) => {
+    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
+    if (el) {
+      const r = el.getBoundingClientRect();
+      setStatsAnchorRect({ top: r.top, bottom: r.bottom, right: r.right });
+    }
+    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(subject), 120);
+  };
+  const cancelStatsClose = () => {
+    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
+  };
+  const closeStatsHover = () => {
+    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
+    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(null), 120);
+  };
   const [builderOpen, setBuilderOpen] = useState(false);
   // Escape closes the test builder.
   useEscapeClose(builderOpen, () => setBuilderOpen(false));
@@ -299,12 +342,35 @@ export const PYQExplorer: React.FC = () => {
         const qs = directoryQuestions.filter((q) => q.subject === subject);
         if (!qs.length) return null;
         const ys = qs.map((q) => q.year).filter(Boolean);
+        const qIds = new Set(qs.map((q) => q.id));
+        const subEvents = events.filter((e) => qIds.has(e.questionId));
+        const attempted = new Set(subEvents.map((e) => e.questionId)).size;
+        const correct = subEvents.filter((e) => e.correct).length;
+        const accuracy = subEvents.length > 0 ? Math.round((correct / subEvents.length) * 100) : 0;
+
+        const chapterCounts = new Map<string, number>();
+        for (const q of qs) {
+          const ch = q.chapter || 'General';
+          chapterCounts.set(ch, (chapterCounts.get(ch) ?? 0) + 1);
+        }
+        const topChapters = [...chapterCounts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([name, count]) => ({
+            name,
+            count,
+            pct: Math.max(8, Math.round((count / qs.length) * 100)),
+          }));
+
         return {
           subject,
           total: qs.length,
-          chapters: new Set(qs.map((q) => q.chapter)).size,
+          chapters: chapterCounts.size,
           lo: ys.length ? Math.min(...ys) : 0,
           hi: ys.length ? Math.max(...ys) : 0,
+          attempted,
+          accuracy,
+          topChapters,
         };
       }).filter(Boolean) as {
     subject: SubjectName;
@@ -312,11 +378,23 @@ export const PYQExplorer: React.FC = () => {
     chapters: number;
     lo: number;
     hi: number;
+    attempted: number;
+    accuracy: number;
+    topChapters: { name: string; count: number; pct: number }[];
   }[],
-    [directoryQuestions],
+    [directoryQuestions, events],
+  );
+
+  const paperVerdicts = useMemo(
+    () => subjectScopedVerdicts(directoryQuestions, events, attempts, rows),
+    [directoryQuestions, events, attempts, rows],
   );
 
   const yearSections = useMemo(() => {
+    const marksPerQuestion = markingFor(effectiveExam).marksPerQuestion;
+    const subjectOrder = new Map<string, number>(
+      SUBJECTS.map((s, idx) => [s, idx]),
+    );
     const byYear = new Map<number, typeof directoryQuestions>();
     for (const q of directoryQuestions) {
       if (!q.year) continue;
@@ -335,16 +413,46 @@ export const PYQExplorer: React.FC = () => {
           byPaper.set(key, list);
         }
         const papers: PaperEntry[] = [...byPaper.entries()]
-          .map(([label, pqs]) => ({
-            label,
-            shift: pqs.some((q) => q.shiftOrSet) ? label : undefined,
-            count: pqs.length,
-            subjects: new Set(pqs.map((q) => q.subject)).size,
-          }))
+          .map(([label, pqs]) => {
+            const perSubj = new Map<SubjectName, number>();
+            let correct = 0;
+            let wrong = 0;
+            for (const q of pqs) {
+              perSubj.set(q.subject, (perSubj.get(q.subject) ?? 0) + 1);
+              const v = paperVerdicts.get(q.id);
+              if (v) {
+                if (v.correct) correct++;
+                else wrong++;
+              }
+            }
+            const subjectCounts: PaperSubjectCount[] = [...perSubj.entries()]
+              .sort(
+                (a, b) =>
+                  (subjectOrder.get(a[0]) ?? 99) -
+                  (subjectOrder.get(b[0]) ?? 99),
+              )
+              .map(([subject, count]) => ({ subject, count }));
+            const solved = correct + wrong;
+            const count = pqs.length;
+            return {
+              label,
+              shift: pqs.some((q) => q.shiftOrSet) ? label : undefined,
+              count,
+              subjects: perSubj.size,
+              totalMarks: Math.round(count * marksPerQuestion * 100) / 100,
+              subjectCounts,
+              correct,
+              wrong,
+              solved,
+              left: Math.max(0, count - solved),
+              solvedPct: count ? Math.round((solved / count) * 100) : 0,
+              accuracy: solved ? Math.round((correct / solved) * 100) : null,
+            };
+          })
           .sort((a, b) => a.label.localeCompare(b.label));
         return { year, total: yqs.length, papers };
       });
-  }, [directoryQuestions]);
+  }, [directoryQuestions, effectiveExam, paperVerdicts]);
 
   const paperQuestions = (year: number, paper: PaperEntry) =>
     directoryQuestions.filter(
@@ -359,6 +467,27 @@ export const PYQExplorer: React.FC = () => {
       startPractice(qs, `${year} · ${paper.label}`);
     } catch (e) {
       logger.warn('practice start failed', e);
+    }
+  };
+  /** Open the Analytics tab focused on this exact shift paper's solve status. */
+  const openPaperStats = (year: number, paper: PaperEntry) => {
+    const qs = paperQuestions(year, paper);
+    requestAnalyticsOpen({
+      tab: 'performance',
+      paper: {
+        exam: effectiveExam,
+        year,
+        label: paper.label,
+        shift: paper.shift,
+        questionStubs: qs.map((q) => ({
+          id: q.id,
+          subject: q.subject,
+          chapter: q.chapter,
+        })),
+      },
+    });
+    if (typeof setCurrentView === 'function') {
+      setCurrentView('analytics');
     }
   };
   /** Warm the text for a paper the student is hovering / focusing — cheap after the stub feed. */
@@ -595,9 +724,139 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
-                          <Button variant="secondary" aria-label={`${card.subject} statistics`} title={`${card.subject} statistics`} onClick={() => setStatsTarget(card.subject)}>
-                            <BarChart3 className="w-4 h-4" aria-hidden="true" />
-                          </Button>
+                          <div
+                            className="relative"
+                            onMouseEnter={(e) => openStatsHover(card.subject, e.currentTarget)}
+                            onMouseLeave={closeStatsHover}
+                          >
+                            <Button
+                              variant="secondary"
+                              aria-label={`${card.subject} statistics`}
+                              title={`${card.subject} statistics`}
+                              onFocus={(e) => openStatsHover(card.subject, e.currentTarget.parentElement)}
+                              onBlur={closeStatsHover}
+                              onClick={() => {
+                                setHoveredStats(null);
+                                setStatsTarget(card.subject);
+                              }}
+                            >
+                              <BarChart3 className="w-4 h-4" aria-hidden="true" />
+                            </Button>
+                            {typeof document !== 'undefined' &&
+                              statsAnchorRect &&
+                              createPortal(
+                                <AnimatePresence>
+                                  {hoveredStats === card.subject && (
+                                    <motion.button
+                                      type="button"
+                                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                                      animate={{ opacity: 1, y: 0, scale: 1 }}
+                                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                                      transition={{ duration: 0.16, ease: 'easeOut' }}
+                                      onMouseEnter={cancelStatsClose}
+                                      onMouseLeave={closeStatsHover}
+                                      onClick={() => {
+                                        setHoveredStats(null);
+                                        setStatsTarget(card.subject);
+                                      }}
+                                      style={{
+                                        position: 'fixed',
+                                        right: Math.max(12, window.innerWidth - statsAnchorRect.right),
+                                        ...(statsAnchorRect.bottom + 240 > window.innerHeight
+                                          ? { bottom: window.innerHeight - statsAnchorRect.top + 8 }
+                                          : { top: statsAnchorRect.bottom + 8 }),
+                                      }}
+                                      className="z-[9999] w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
+                                    >
+                                  <div className="flex items-center justify-between mb-2.5">
+                                    <span className="text-xs font-semibold text-slate-100">
+                                      {card.subject} · Quick Stats
+                                    </span>
+                                    <span className="text-[11px] font-mono text-emerald-400">
+                                      {card.attempted}/{card.total} Done
+                                    </span>
+                                  </div>
+
+                                  <div className="flex items-center gap-3.5">
+                                    {/* Left: Animated Accuracy Donut Ring */}
+                                    <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                      <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                                        <circle
+                                          cx="32"
+                                          cy="32"
+                                          r="26"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="6"
+                                          className="text-slate-800"
+                                        />
+                                        <motion.circle
+                                          cx="32"
+                                          cy="32"
+                                          r="26"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="6"
+                                          strokeLinecap="round"
+                                          strokeDasharray={2 * Math.PI * 26}
+                                          initial={{ strokeDashoffset: 2 * Math.PI * 26 }}
+                                          animate={{
+                                            strokeDashoffset:
+                                              2 * Math.PI * 26 * (1 - card.accuracy / 100),
+                                          }}
+                                          transition={{ duration: 0.55, ease: 'easeOut' }}
+                                          className="text-emerald-400"
+                                        />
+                                      </svg>
+                                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span className="text-xs font-bold text-white leading-none">
+                                          {card.accuracy}%
+                                        </span>
+                                        <span className="text-[9px] text-slate-400 mt-0.5">
+                                          Accuracy
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    {/* Right: Top 3 Chapters */}
+                                    <div className="flex-1 min-w-0 space-y-2">
+                                      {card.topChapters.map((ch, idx) => (
+                                        <div key={ch.name} className="space-y-0.5">
+                                          <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                                            <span className="truncate text-slate-200 font-medium">
+                                              {ch.name}
+                                            </span>
+                                            <span className="shrink-0 font-mono text-slate-400 text-[10px]">
+                                              {ch.count}
+                                            </span>
+                                          </div>
+                                          <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                                            <motion.div
+                                              initial={{ width: 0 }}
+                                              animate={{ width: `${ch.pct}%` }}
+                                              transition={{
+                                                duration: 0.45,
+                                                delay: idx * 0.06,
+                                                ease: 'easeOut',
+                                              }}
+                                              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400"
+                                            />
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+
+                                  <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-blue-400 font-medium">
+                                    <span>Click to open full analytics</span>
+                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </div>
+                                </motion.button>
+                              )}
+                            </AnimatePresence>,
+                                document.body,
+                              )}
+                          </div>
                           <div className="relative">
                             <Button variant="secondary" aria-label={`${card.subject} menu`} aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
                                 setMenuOpen(
@@ -737,40 +996,176 @@ export const PYQExplorer: React.FC = () => {
                       </p>
                     </div>
                   </div>
-                  <StaggerList className="grid gap-2.5 md:grid-cols-2">
-                    {section.papers.map((paper) => (
-                      <StaggerItem key={paper.label}>
-                        <AnimatedCard
-                          lift={-4}
-                          className="flex flex-col gap-2.5 rounded-xl border border-slate-800 bg-slate-900 p-3 hover:border-blue-500/40 transition-colors"
-                        >
-                          <p
-                            className="block w-full text-left truncate text-sm font-semibold text-slate-100"
-                            title={paper.label}
+                  <StaggerList className="grid gap-3 xl:grid-cols-2">
+                    {section.papers.map((paper) => {
+                      const badge = paperShiftBadge(paper.label, paper.shift);
+                      const badgeClass =
+                        badge?.kind === 'morning'
+                          ? 'bg-amber-950/60 border-amber-500/30 text-amber-300'
+                          : badge?.kind === 'evening'
+                            ? 'bg-indigo-950/60 border-indigo-500/30 text-indigo-300'
+                            : 'bg-sky-950/60 border-sky-500/30 text-sky-300';
+                      return (
+                        <StaggerItem key={paper.label}>
+                          <AnimatedCard
+                            lift={-3}
+                            className="rounded-2xl border border-slate-750 bg-slate-900 p-4 sm:p-5 shadow-sm hover:border-blue-500/40 transition-colors"
                           >
-                            {paper.label}
-                          </p>
-                          <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs text-slate-400">
-                            <span>{paper.count} Qs</span>
-                            <span aria-hidden="true">·</span>
-                            <span>
-                              {paper.subjects}{' '}
-                              {paper.subjects === 1 ? 'subject' : 'subjects'}
-                            </span>
-                          </div>
-                          <div className="flex items-center gap-1.5">
-                            <Button
-                              variant="primary"
-                              onClick={() => runPaper(section.year, paper)}
-                              onMouseEnter={() => prefetchPaper(section.year, paper)}
-                              onFocus={() => prefetchPaper(section.year, paper)}
-                            >
-                              Practice
-                            </Button>
-                          </div>
-                        </AnimatedCard>
-                      </StaggerItem>
-                    ))}
+                            <div className="grid gap-4 sm:grid-cols-[1.18fr_1fr] sm:items-center">
+                              {/* Left: Paper Identity, Marks & Subject Breakdown */}
+                              <div className="flex flex-col justify-between gap-2.5 min-w-0">
+                                <div className="space-y-1">
+                                  <div className="flex flex-wrap items-center gap-2">
+                                    <h3
+                                      className="text-base sm:text-lg font-extrabold tracking-tight text-slate-100"
+                                      title={paper.label}
+                                    >
+                                      {formatPaperTitle(paper.label)}
+                                    </h3>
+                                    {badge && (
+                                      <span
+                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}
+                                      >
+                                        {badge.text}
+                                      </span>
+                                    )}
+                                  </div>
+                                  <p className="text-xs text-slate-400">
+                                    {paper.count}{' '}
+                                    {paper.count === 1 ? 'Question' : 'Questions'} ·{' '}
+                                    {paper.totalMarks} Marks · {paper.subjects}{' '}
+                                    {paper.subjects === 1 ? 'Subject' : 'Subjects'}
+                                  </p>
+                                </div>
+
+                                {paper.subjectCounts.length > 0 && (
+                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
+                                    {paper.subjectCounts.map((entry) => (
+                                      <span
+                                        key={entry.subject}
+                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                                          subjectAccent[entry.subject]?.chip ?? statChip
+                                        }`}
+                                      >
+                                        {shortPaperSubjectLabel(entry.subject)} ·{' '}
+                                        {entry.count}
+                                      </span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+
+                              {/* Right: Live Solve Status, Segmented Bar & Actions */}
+                              <div className="flex flex-col gap-2.5 border-t border-slate-800 pt-3.5 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-4 min-w-0">
+                                <div className="flex flex-wrap items-center justify-between gap-1.5">
+                                  <span className="text-xs font-medium text-slate-300">
+                                    <span className="font-bold text-slate-100">
+                                      {paper.solved} / {paper.count}
+                                    </span>{' '}
+                                    Solved ({paper.solvedPct}%)
+                                  </span>
+                                  <span
+                                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
+                                      paper.accuracy !== null
+                                        ? 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300'
+                                        : 'bg-slate-800/80 border-slate-700 text-slate-400'
+                                    }`}
+                                  >
+                                    {paper.accuracy !== null
+                                      ? `${paper.accuracy}% Accuracy`
+                                      : 'Not Started'}
+                                  </span>
+                                </div>
+
+                                <div
+                                  className="h-2 w-full rounded-full bg-slate-800 overflow-hidden flex gap-0.5"
+                                  role="progressbar"
+                                  aria-label={`${paper.label} solve progress`}
+                                  aria-valuemin={0}
+                                  aria-valuemax={paper.count}
+                                  aria-valuenow={paper.solved}
+                                >
+                                  {paper.correct > 0 && (
+                                    <div
+                                      className="h-full rounded-full bg-emerald-500 transition-all"
+                                      style={{
+                                        width: `${(paper.correct / paper.count) * 100}%`,
+                                      }}
+                                    />
+                                  )}
+                                  {paper.wrong > 0 && (
+                                    <div
+                                      className="h-full rounded-full bg-rose-500 transition-all"
+                                      style={{
+                                        width: `${(paper.wrong / paper.count) * 100}%`,
+                                      }}
+                                    />
+                                  )}
+                                </div>
+
+                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span
+                                      className="h-2 w-2 rounded-full bg-emerald-500 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{paper.correct} Correct</span>
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span
+                                      className="h-2 w-2 rounded-full bg-rose-500 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{paper.wrong} Wrong</span>
+                                  </span>
+                                  <span className="inline-flex items-center gap-1.5">
+                                    <span
+                                      className="h-2 w-2 rounded-full bg-slate-400 shrink-0"
+                                      aria-hidden="true"
+                                    />
+                                    <span>{paper.left} Left</span>
+                                  </span>
+                                </div>
+
+                                <div className="flex items-center gap-2 pt-0.5">
+                                  <Button
+                                    variant="primary"
+                                    className="flex-1"
+                                    onClick={() => runPaper(section.year, paper)}
+                                    onMouseEnter={() =>
+                                      prefetchPaper(section.year, paper)
+                                    }
+                                    onFocus={() =>
+                                      prefetchPaper(section.year, paper)
+                                    }
+                                  >
+                                    <Play
+                                      className="w-3.5 h-3.5 fill-current"
+                                      aria-hidden="true"
+                                    />
+                                    Practice
+                                  </Button>
+                                  <Button
+                                    variant="secondary"
+                                    aria-label={`${paper.label} stats`}
+                                    title={`Open ${paper.label} status in Analytics`}
+                                    onClick={() =>
+                                      openPaperStats(section.year, paper)
+                                    }
+                                  >
+                                    <BarChart3
+                                      className="w-3.5 h-3.5"
+                                      aria-hidden="true"
+                                    />
+                                    Stats
+                                  </Button>
+                                </div>
+                              </div>
+                            </div>
+                          </AnimatedCard>
+                        </StaggerItem>
+                      );
+                    })}
                   </StaggerList>
                 </div>
               ))}

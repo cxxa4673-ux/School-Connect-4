@@ -30,6 +30,7 @@ import {
   sortFriends,
 } from '../lib/studyKit';
 import { AI_UNAVAILABLE, forViewer } from '../lib/userFacingError';
+import { subscribeToSyncRecovery } from '../lib/syncRecovery';
 
 /**
  * StudyContext — the state behind the study-layer features:
@@ -429,11 +430,11 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     upsertCollection('friends', friendRows as unknown as Record<string, unknown>[]);
   }, [friendRows, currentUser]);
   // Both of these collections hold rows owned by OTHER accounts (a class group I
-  // joined, a thread I only replied to). Writing the whole list back re-upserted
-  // every one of those with whatever copy this device happened to have cached,
-  // which could overwrite a newer edit by their real owner. Only rows this
-  // account may legitimately speak for are sent. Group membership is changed
-  // by RPC; a non-owner must never upsert another owner’s roster.
+  // joined, a thread somebody else started). Writing the whole list back
+  // re-upserted every one of those with whatever copy this device happened to
+  // have cached. Only rows this account may legitimately speak for are sent.
+  // Group membership is changed by RPC; a non-owner must never upsert another
+  // owner’s roster.
   useEffect(() => {
     if (currentUser.profileHydrationPending) return;
     const writable = stripDemoRecords(studyGroups, currentUser).filter(
@@ -443,8 +444,23 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   }, [studyGroups, currentUser, uid]);
   useEffect(() => {
     if (currentUser.profileHydrationPending) return;
+    /**
+     * AUTHOR-ONLY — and that is the whole story of the permanent sync banner.
+     *
+     * `forum_threads_update` (migrations 015 → 022) is
+     * `USING (user_id = auth.uid()::text)`. This effect used to also send every
+     * thread the account had replied to or upvoted, so the first upvote on a
+     * classmate's thread produced a guaranteed RLS rejection on EVERY boot /
+     * focus retry: `recordCollectionError('forum_threads', …)`, an unlabelled
+     * table in the banner ("some of your data"), and a Retry button that could
+     * never succeed because the same local row was still queued.
+     *
+     * Replies and votes on someone else's thread need a server-side RPC (the
+     * browser cannot rewrite another author's row); until that lands they stay
+     * on this device. Sending them is not "trying harder" — it is a known 42501.
+     */
     const writable = stripDemoRecords(forumThreads, currentUser).filter(
-      (t) => t.userId === uid || (t.replies || []).some((r) => r.authorId === uid) || (t.upvotes || []).includes(uid)
+      (t) => t.userId === uid
     );
     upsertCollection('forumThreads', writable as unknown as Record<string, unknown>[]);
   }, [forumThreads, currentUser, uid]);
@@ -452,11 +468,18 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // ------------------------------------------------------------- hydration
   const hydratedFor = useRef<string>('');
   const [hydratedUid, setHydratedUid] = useState<string>(() => (getStorageMode() === 'supabase' ? '' : uid));
+  // Retry counter driven by the shared recovery signal (`refreshSyncErrors`,
+  // automatic backoff, reconnect). Without it, an error raised HERE survived the
+  // banner's Retry: the effect only ran once per uid, so "retry" re-read
+  // AppContext's collections and nothing else.
+  const [syncNonce, setSyncNonce] = useState(0);
+  useEffect(() => subscribeToSyncRecovery(() => setSyncNonce((n) => n + 1)), []);
   const cardsHydrated = getStorageMode() !== 'supabase' || hydratedUid === uid;
   useEffect(() => {
     if (getStorageMode() !== 'supabase') return;
-    if (hydratedFor.current === uid) return;
-    hydratedFor.current = uid;
+    const hydrationKey = `${uid}:${syncNonce}`;
+    if (hydratedFor.current === hydrationKey) return;
+    hydratedFor.current = hydrationKey;
     let cancelled = false;
 
     (async () => {
@@ -509,7 +532,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     return () => {
       cancelled = true;
     };
-  }, [uid]);
+  }, [uid, syncNonce]);
 
   /**
    * Re-load every study bucket when the signed-in account changes.

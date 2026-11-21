@@ -30,6 +30,7 @@ import { getStorageMode } from '../../lib/config';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { validatePassword } from '../../lib/validate';
 import { normalizePhoneE164 } from '../../lib/phoneE164';
+import { normalizeOtpDigits } from '../../lib/otpNormalize';
 import { isDemoUser } from '../../lib/userScope';
 import { INITIAL_PROFILES, INITIAL_INSTITUTION } from '../../data/mockData';
 import type {
@@ -120,6 +121,7 @@ export const ProfileModal: React.FC = () => {
   const themeContext = useOptionalTheme();
   const theme = themeContext?.theme || 'dark';
   const setTheme = themeContext?.setTheme || (() => {});
+  const appContext = useApp();
   const {
     isProfileModalOpen,
     setIsProfileModalOpen,
@@ -139,7 +141,11 @@ export const ProfileModal: React.FC = () => {
     setCurrentView,
     setIsRoleSheetOpen,
     logoutAccount,
-  } = useApp();
+  } = appContext;
+  const isInDemoLens = Boolean(
+    (appContext as { demo?: { activeLens?: string | null } }).demo?.activeLens,
+  );
+  const exitDemoLens = (appContext as { exitDemoLens?: () => void }).exitDemoLens;
 
   // -------------------------------------------------------------------------
   // EVERY hook must run on every render, in the same order. Three of these used
@@ -163,6 +169,7 @@ export const ProfileModal: React.FC = () => {
   const [deleteCode, setDeleteCode] = useState('');
   const [deleteCodeSent, setDeleteCodeSent] = useState(false);
   const [deleteDevOtp, setDeleteDevOtp] = useState('');
+  const [deleteDeliveredVia, setDeleteDeliveredVia] = useState<'supabase' | undefined>(undefined);
   const [deleteSending, setDeleteSending] = useState(false);
   const [deleteError, setDeleteError] = useState('');
   const [deleteLoading, setDeleteLoading] = useState(false);
@@ -714,6 +721,7 @@ export const ProfileModal: React.FC = () => {
     setDeleteCode('');
     setDeleteCodeSent(false);
     setDeleteDevOtp('');
+    setDeleteDeliveredVia(undefined);
     setDeleteError('');
   };
 
@@ -723,6 +731,7 @@ export const ProfileModal: React.FC = () => {
     setDeleteCode('');
     setDeleteCodeSent(false);
     setDeleteDevOtp('');
+    setDeleteDeliveredVia(undefined);
     setDeleteError('');
   };
 
@@ -743,8 +752,10 @@ export const ProfileModal: React.FC = () => {
         );
         return;
       }
+      setDeleteCode('');
       setDeleteCodeSent(true);
       setDeleteDevOtp(res.devOtp || '');
+      setDeleteDeliveredVia(res.deliveredVia);
     } catch {
       // Without a catch the send failed in total silence: no code, no message,
       // and the user waiting for an OTP that was never requested.
@@ -776,7 +787,8 @@ export const ProfileModal: React.FC = () => {
           deleteMethod === 'email'
             ? currentUser.email || ''
             : currentUser.phone || '';
-        if (deleteCode.trim().length !== 6) {
+        const cleanDigits = normalizeOtpDigits(deleteCode);
+        if (cleanDigits.length !== 6) {
           setDeleteError('Enter the 6-digit code first.');
           return;
         }
@@ -784,7 +796,7 @@ export const ProfileModal: React.FC = () => {
           kind: 'otp',
           channel: deleteMethod,
           contact,
-          code: deleteCode.trim(),
+          code: cleanDigits,
         });
         if (!result.ok) {
           setDeleteError(result.error || 'Could not verify. Please try again.');
@@ -2584,6 +2596,34 @@ export const ProfileModal: React.FC = () => {
 
           {isConfirmingDelete && (
             <div className="p-3 rounded-lg bg-[var(--accent-soft)] border border-[var(--danger)] space-y-2.5 animate-fadeIn">
+              {isInDemoLens ? (
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2 text-[var(--warn-ink)] text-xs">
+                    <AlertTriangle className="w-4 h-4 text-[var(--warn-ink)] shrink-0 mt-0.5" />
+                    <p>
+                      You are currently viewing a <strong>Demo School persona</strong>,
+                      not your personal profile. Exit Demo School first to delete
+                      your real account.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      type="button"
+                      onClick={() => {
+                        exitDemoLens?.();
+                        resetDeleteFlow();
+                      }}
+                    >
+                      Exit Demo School first
+                    </Button>
+                    <Button variant="ghost" type="button" onClick={resetDeleteFlow}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <>
               <div className="flex items-start gap-2 text-[var(--danger)] text-xs">
                 <AlertTriangle className="w-4 h-4 text-[var(--danger)] shrink-0 mt-0.5" />
                 <p>
@@ -2665,10 +2705,22 @@ export const ProfileModal: React.FC = () => {
                           ? maskEmail(currentUser.email || '')
                           : maskPhone(currentUser.phone || '')}
                       </strong>
-                      . It is valid for 10 minutes.
+                      .
                     </p>
                   ) : (
                     <>
+                      <p className="text-xs text-[var(--muted)]">
+                        Code sent to{' '}
+                        <strong className="text-[var(--ink)] font-mono">
+                          {deleteMethod === 'email'
+                            ? maskEmail(currentUser.email || '')
+                            : maskPhone(currentUser.phone || '')}
+                        </strong>
+                        .{' '}
+                        {deleteDeliveredVia === 'supabase'
+                          ? 'Enter the newest 6-digit code within 2 minutes.'
+                          : 'Enter the newest 6-digit code within 10 minutes.'}
+                      </p>
                       {deleteDevOtp && (
                         <div className="p-2.5 rounded-lg bg-[var(--warn-soft)] border border-[var(--warn-ink)]/40 text-[var(--warn-ink)] text-xs flex items-center justify-between gap-2">
                           <span>
@@ -2691,12 +2743,13 @@ export const ProfileModal: React.FC = () => {
                         aria-label="6-digit deletion code"
                         type="text"
                         inputMode="numeric"
-                        maxLength={6}
+                        autoComplete="one-time-code"
+                        maxLength={12}
                         placeholder="6-digit code"
                         value={deleteCode}
                         onChange={(e) =>
                           setDeleteCode(
-                            e.target.value.replace(/\D/g, '').slice(0, 6),
+                            normalizeOtpDigits(e.target.value).slice(0, 6),
                           )
                         }
                         className="w-full py-2 px-3 rounded-md bg-[var(--surface)] border border-[var(--danger)] text-[var(--ink)] text-xs font-mono tracking-[0.3em] text-center focus:outline-none focus:border-[var(--danger)] placeholder:text-[var(--muted)] placeholder:tracking-normal"
@@ -2726,7 +2779,8 @@ export const ProfileModal: React.FC = () => {
                           type="button"
                           onClick={handleDeleteData}
                           disabled={
-                            deleteLoading || deleteCode.trim().length !== 6
+                            deleteLoading ||
+                            normalizeOtpDigits(deleteCode).length !== 6
                           }
                         >
                           {deleteLoading
@@ -2749,6 +2803,7 @@ export const ProfileModal: React.FC = () => {
                         setDeleteCode('');
                         setDeleteCodeSent(false);
                         setDeleteDevOtp('');
+                        setDeleteDeliveredVia(undefined);
                         setDeleteError('');
                       }}
                     >
@@ -2806,6 +2861,8 @@ export const ProfileModal: React.FC = () => {
                     </Button>
                   </div>
                 </div>
+              )}
+                </>
               )}
             </div>
           )}

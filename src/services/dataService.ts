@@ -1653,19 +1653,124 @@ export async function findTeacherDirectory(limit = 50, search = ''): Promise<Dir
  * [] on failure by design (offline-first UI), so WITHOUT this record a backend
  * outage was indistinguishable from "no data". AppContext surfaces these in a
  * sync banner instead of showing fake-empty screens.
+ *
+ * ── Why this is an event source, not just a map ────────────────────────────
+ * A recorded error used to be copied into React state at three hand-picked
+ * moments in AppContext (boot hydration, the chat pump, the attempt refresh).
+ * Errors raised anywhere else — the study layer (flashcards / friends / forum),
+ * the institution audit panel, a background write-through — were therefore
+ * invisible until one of those moments happened to run, and a successful read
+ * that cleared the map did not clear the banner. The result was a banner pinned
+ * to a table the Retry button never re-read: "bar bar aa raha hai".
+ *
+ * Now record/clear publishes a new snapshot to every subscriber, so whatever
+ * code fails and whatever code later succeeds, the banner follows it in real
+ * time. `getCollectionErrors()` returns that same frozen snapshot (a stable
+ * reference until something actually changes), which also stops the old
+ * `{ ...getCollectionErrors() }` copies from re-rendering the whole app on
+ * every chat poll.
  */
-const collectionErrors = new Map<string, { message: string; at: number }>();
-export function getCollectionError(table: string): { message: string; at: number } | null {
-  return collectionErrors.get(table) || null;
+export type CollectionSyncError = { message: string; at: number };
+
+/**
+ * How long one recorded failure may keep the banner up WITHOUT being repeated.
+ *
+ * Connectivity failures are never recorded (see `recordCollectionError`), so an
+ * entry here is a schema/RLS/permission problem. Those are retried in the
+ * background by AppContext; if no retry reproduces the failure for ten minutes,
+ * the entry is stale and is dropped instead of haunting the session forever.
+ * A still-broken collection re-records on every failed retry, so its honest
+ * banner stays.
+ */
+export const SYNC_ERROR_MAX_AGE_MS = 10 * 60_000;
+
+const collectionErrors = new Map<string, CollectionSyncError>();
+const collectionErrorListeners = new Set<() => void>();
+let collectionErrorSnapshot: Record<string, CollectionSyncError> = {};
+
+/** Publish the current map to every listener (React included). */
+function publishCollectionErrors(): void {
+  collectionErrorSnapshot = Object.fromEntries(collectionErrors.entries());
+  for (const listener of collectionErrorListeners) {
+    try {
+      listener();
+    } catch (err) {
+      // One broken subscriber must never stop the others from hearing about a
+      // failure — otherwise a single bad component hides every later error.
+      logger.warn('[dataService] sync-error listener failed:', err);
+    }
+  }
 }
-export function getCollectionErrors(): Record<string, { message: string; at: number }> {
-  return Object.fromEntries(collectionErrors.entries());
+
+/**
+ * Subscribe to collection-error changes. The callback receives no payload: read
+ * `getCollectionErrors()` for the latest snapshot. Returns an unsubscribe fn.
+ */
+export function subscribeToCollectionErrors(listener: () => void): () => void {
+  collectionErrorListeners.add(listener);
+  return () => { collectionErrorListeners.delete(listener); };
 }
+
+/** Drop entries nobody has repeated for `SYNC_ERROR_MAX_AGE_MS`. */
+function pruneStaleCollectionErrors(now: number = Date.now()): void {
+  let changed = false;
+  for (const [table, entry] of collectionErrors) {
+    if (now - entry.at > SYNC_ERROR_MAX_AGE_MS) {
+      collectionErrors.delete(table);
+      changed = true;
+    }
+  }
+  if (changed) publishCollectionErrors();
+}
+
+export function getCollectionError(table: string): CollectionSyncError | null {
+  pruneStaleCollectionErrors();
+  return collectionErrorSnapshot[table] || null;
+}
+export function getCollectionErrors(): Record<string, CollectionSyncError> {
+  pruneStaleCollectionErrors();
+  return collectionErrorSnapshot;
+}
+
 function recordCollectionError(table: string, message: string): void {
-  collectionErrors.set(table, { message: String(message || 'Unknown error').slice(0, 300), at: Date.now() });
+  const text = String(message || 'Unknown error').slice(0, 300);
+
+  /**
+   * A dropped connection is not a data problem.
+   *
+   * `fetch()` failures ("Failed to fetch", "NetworkError", an 8s AbortError),
+   * capital-portal timeouts and the browser's own offline state all landed in
+   * this map and stayed there until that exact table happened to be read again
+   * successfully. That is what produced the permanent "Sync issue: some of your
+   * data — it could not be reached just now" notice: every boot or tab focus
+   * repeated the failing read, so Retry could never end the cycle.
+   *
+   * Connectivity already has a dedicated, self-clearing surface
+   * (`OfflineIndicator`) and AppContext retries hydration on `online`/focus.
+   * Schema, RLS and permission errors still reach the banner — Retry or a
+   * migration can actually fix those.
+   */
+  if (isNetworkFailure(text) || /abort/i.test(text)) {
+    // If an earlier, real schema error for this table is on screen, a network
+    // blip must not clear it — and it must not refresh its timestamp either.
+    return;
+  }
+
+  const previous = collectionErrors.get(table);
+  const now = Date.now();
+  if (previous && previous.message === text) {
+    // Same failure again. Refresh the age (the collection is still broken) but
+    // do not wake every subscriber — background retries repeat every minute.
+    if (now - previous.at < 30_000) return;
+    collectionErrors.set(table, { message: text, at: now });
+    return;
+  }
+  collectionErrors.set(table, { message: text, at: now });
+  publishCollectionErrors();
 }
+
 function clearCollectionError(table: string): void {
-  collectionErrors.delete(table);
+  if (collectionErrors.delete(table)) publishCollectionErrors();
 }
 /** Clear ALL tracked collection errors (used by the retry button). */
 export function clearAllCollectionErrors(): void {
@@ -1675,6 +1780,7 @@ export function clearAllCollectionErrors(): void {
   // never actually stored (a write the user is retrying) must not be skipped
   // because an earlier attempt optimistically remembered it.
   syncedSignatures.clear();
+  publishCollectionErrors();
 }
 
 const FETCH_PAGE_SIZE = 1000;
@@ -1813,6 +1919,9 @@ export async function fetchCollection<RowType>(
       }
 
       if (error) {
+        // A caller-cancelled read (effect cleanup, lazy view closed, 8s deadline)
+        // is not a sync failure — the request was deliberately stopped.
+        if (signal?.aborted) return [];
         recordCollectionError(table, error.message);
         logger.warn(`[dataService] Fetch from ${table} failed:`, error.message);
         return [];
@@ -1841,6 +1950,12 @@ export async function fetchCollection<RowType>(
     markRowsSynced(collection, mapped as unknown as Record<string, unknown>[]);
     return mapped;
   } catch (err) {
+    // `AbortError` is the caller's own signal (unmount / dependency change /
+    // timeout), not evidence that the data is out of sync.
+    if (signal?.aborted || (err as { name?: string })?.name === 'AbortError') {
+      logger.warn(`[dataService] Fetch from ${table} was cancelled.`);
+      return [];
+    }
     recordCollectionError(table, (err as Error)?.message || String(err));
     logger.warn(`[dataService] Fetch from ${table} threw:`, err);
     return [];
