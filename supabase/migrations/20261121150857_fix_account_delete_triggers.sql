@@ -1,5 +1,5 @@
 -- ============================================================================
--- 20261121150000 — Fix account-deletion triggers (`guard_channel_members`,
+-- 20261121150857 — Fix account-deletion triggers (`guard_channel_members`,
 -- `sc_null_auth_user_fks`, `handle_auth_user_delete`)
 -- ============================================================================
 --
