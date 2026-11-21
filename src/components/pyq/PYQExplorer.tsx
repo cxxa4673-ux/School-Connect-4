@@ -169,6 +169,16 @@ export const PYQExplorer: React.FC = () => {
   });
   const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
+  const [hoveredStats, setHoveredStats] = useState<SubjectName | null>(null);
+  const statsHoverTimer = React.useRef<number | null>(null);
+  const openStatsHover = (subject: SubjectName) => {
+    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
+    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(subject), 120);
+  };
+  const closeStatsHover = () => {
+    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
+    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(null), 100);
+  };
   const [builderOpen, setBuilderOpen] = useState(false);
   // Escape closes the test builder.
   useEscapeClose(builderOpen, () => setBuilderOpen(false));
@@ -299,12 +309,35 @@ export const PYQExplorer: React.FC = () => {
         const qs = directoryQuestions.filter((q) => q.subject === subject);
         if (!qs.length) return null;
         const ys = qs.map((q) => q.year).filter(Boolean);
+        const qIds = new Set(qs.map((q) => q.id));
+        const subEvents = events.filter((e) => qIds.has(e.questionId));
+        const attempted = new Set(subEvents.map((e) => e.questionId)).size;
+        const correct = subEvents.filter((e) => e.correct).length;
+        const accuracy = subEvents.length > 0 ? Math.round((correct / subEvents.length) * 100) : 0;
+
+        const chapterCounts = new Map<string, number>();
+        for (const q of qs) {
+          const ch = q.chapter || 'General';
+          chapterCounts.set(ch, (chapterCounts.get(ch) ?? 0) + 1);
+        }
+        const topChapters = [...chapterCounts.entries()]
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 3)
+          .map(([name, count]) => ({
+            name,
+            count,
+            pct: Math.max(8, Math.round((count / qs.length) * 100)),
+          }));
+
         return {
           subject,
           total: qs.length,
-          chapters: new Set(qs.map((q) => q.chapter)).size,
+          chapters: chapterCounts.size,
           lo: ys.length ? Math.min(...ys) : 0,
           hi: ys.length ? Math.max(...ys) : 0,
+          attempted,
+          accuracy,
+          topChapters,
         };
       }).filter(Boolean) as {
     subject: SubjectName;
@@ -312,8 +345,11 @@ export const PYQExplorer: React.FC = () => {
     chapters: number;
     lo: number;
     hi: number;
+    attempted: number;
+    accuracy: number;
+    topChapters: { name: string; count: number; pct: number }[];
   }[],
-    [directoryQuestions],
+    [directoryQuestions, events],
   );
 
   const yearSections = useMemo(() => {
@@ -595,9 +631,125 @@ export const PYQExplorer: React.FC = () => {
                           </div>
                         </div>
                         <div className="flex items-center gap-1 shrink-0">
-                          <Button variant="secondary" aria-label={`${card.subject} statistics`} title={`${card.subject} statistics`} onClick={() => setStatsTarget(card.subject)}>
-                            <BarChart3 className="w-4 h-4" aria-hidden="true" />
-                          </Button>
+                          <div
+                            className="relative"
+                            onMouseEnter={() => openStatsHover(card.subject)}
+                            onMouseLeave={closeStatsHover}
+                          >
+                            <Button
+                              variant="secondary"
+                              aria-label={`${card.subject} statistics`}
+                              title={`${card.subject} statistics`}
+                              onFocus={() => openStatsHover(card.subject)}
+                              onBlur={closeStatsHover}
+                              onClick={() => {
+                                setHoveredStats(null);
+                                setStatsTarget(card.subject);
+                              }}
+                            >
+                              <BarChart3 className="w-4 h-4" aria-hidden="true" />
+                            </Button>
+                            <AnimatePresence>
+                              {hoveredStats === card.subject && (
+                                <motion.button
+                                  type="button"
+                                  initial={{ opacity: 0, y: 6, scale: 0.96 }}
+                                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                                  exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                                  transition={{ duration: 0.16, ease: 'easeOut' }}
+                                  onClick={() => {
+                                    setHoveredStats(null);
+                                    setStatsTarget(card.subject);
+                                  }}
+                                  className="absolute right-0 top-full z-40 mt-2 w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
+                                >
+                                  <div className="flex items-center justify-between mb-2.5">
+                                    <span className="text-xs font-semibold text-slate-100">
+                                      {card.subject} · Quick Stats
+                                    </span>
+                                    <span className="text-[11px] font-mono text-emerald-400">
+                                      {card.attempted}/{card.total} Done
+                                    </span>
+                                  </div>
+
+                                  <div className="flex items-center gap-3.5">
+                                    {/* Left: Animated Accuracy Donut Ring */}
+                                    <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
+                                      <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
+                                        <circle
+                                          cx="32"
+                                          cy="32"
+                                          r="26"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="6"
+                                          className="text-slate-800"
+                                        />
+                                        <motion.circle
+                                          cx="32"
+                                          cy="32"
+                                          r="26"
+                                          fill="none"
+                                          stroke="currentColor"
+                                          strokeWidth="6"
+                                          strokeLinecap="round"
+                                          strokeDasharray={2 * Math.PI * 26}
+                                          initial={{ strokeDashoffset: 2 * Math.PI * 26 }}
+                                          animate={{
+                                            strokeDashoffset:
+                                              2 * Math.PI * 26 * (1 - card.accuracy / 100),
+                                          }}
+                                          transition={{ duration: 0.55, ease: 'easeOut' }}
+                                          className="text-emerald-400"
+                                        />
+                                      </svg>
+                                      <div className="absolute inset-0 flex flex-col items-center justify-center">
+                                        <span className="text-xs font-bold text-white leading-none">
+                                          {card.accuracy}%
+                                        </span>
+                                        <span className="text-[9px] text-slate-400 mt-0.5">
+                                          Accuracy
+                                        </span>
+                                      </div>
+                                    </div>
+
+                                    {/* Right: Top 3 Chapters */}
+                                    <div className="flex-1 min-w-0 space-y-2">
+                                      {card.topChapters.map((ch, idx) => (
+                                        <div key={ch.name} className="space-y-0.5">
+                                          <div className="flex items-center justify-between gap-1.5 text-[11px]">
+                                            <span className="truncate text-slate-200 font-medium">
+                                              {ch.name}
+                                            </span>
+                                            <span className="shrink-0 font-mono text-slate-400 text-[10px]">
+                                              {ch.count}
+                                            </span>
+                                          </div>
+                                          <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
+                                            <motion.div
+                                              initial={{ width: 0 }}
+                                              animate={{ width: `${ch.pct}%` }}
+                                              transition={{
+                                                duration: 0.45,
+                                                delay: idx * 0.06,
+                                                ease: 'easeOut',
+                                              }}
+                                              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400"
+                                            />
+                                          </div>
+                                        </div>
+                                      ))}
+                                    </div>
+                                  </div>
+
+                                  <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-blue-400 font-medium">
+                                    <span>Click to open full analytics</span>
+                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                                  </div>
+                                </motion.button>
+                              )}
+                            </AnimatePresence>
+                          </div>
                           <div className="relative">
                             <Button variant="secondary" aria-label={`${card.subject} menu`} aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
                                 setMenuOpen(
