@@ -84,7 +84,8 @@ export function consumeOtp(
   now = Date.now()
 ): OtpSuccess | OtpFailure {
   const key = normalizeIdentifier(identifier);
-  const code = String(submittedOtp ?? '').trim();
+  const rawCode = String(submittedOtp ?? '').trim();
+  const code = normalizeOtpDigits(rawCode) || rawCode;
 
   if (!key || !code) {
     return { ok: false, status: 400, error: 'Identifier and 6-digit code are required.' };
@@ -140,7 +141,8 @@ export async function consumeOtpAsync(
   now = Date.now()
 ): Promise<OtpSuccess | OtpFailure> {
   const key = normalizeIdentifier(identifier);
-  const code = String(submittedOtp ?? '').trim();
+  const rawCode = String(submittedOtp ?? '').trim();
+  const code = normalizeOtpDigits(rawCode) || rawCode;
 
   if (!key || !code) {
     return { ok: false, status: 400, error: 'Identifier and 6-digit code are required.' };
@@ -228,6 +230,7 @@ import { validatePassword } from '../lib/validate';
 import { makeSchoolConnectId } from '../lib/schoolConnectId';
 export { makeSchoolConnectId } from '../lib/schoolConnectId';
 import { normalizePhoneE164 } from '../lib/phoneE164';
+import { normalizeOtpDigits } from '../lib/otpNormalize';
 
 /**
  * Minimum accepted password length.

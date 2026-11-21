@@ -66,6 +66,7 @@ import {
   consumeOtpAsync,
   makeSchoolConnectId,
   mapProfileRow,
+  MAX_OTP_ATTEMPTS,
   normalizeIdentifier,
   performPasswordResetAsync,
   resolveLoginUser,
@@ -116,6 +117,12 @@ import {
   mintDeletePermit,
   verifyDeletePermit,
 } from './src/server/deletePermit';
+import {
+  deleteOtpChallengeKey,
+  mintDeleteOtpChallenge,
+  verifyDeleteOtpChallenge,
+} from './src/server/deleteOtpChallenge';
+import { normalizeOtpDigits } from './src/lib/otpNormalize';
 import { smsSendingAvailable, sendSmsText, selectSmsProvider } from './src/server/smsSender';
 import { planLinkRequest, planLinkResponse, planLinkCancel, planUnlink } from './src/server/parentLink';
 import { getRoleFromId, validatePassword } from './src/lib/validate';
@@ -1190,7 +1197,7 @@ const resetVerifyLimiter = makeLimiter(
 const accountDeleteLimiter = makeLimiter(
   'rl:accdel',
   5 * 60 * 1000,
-  10,
+  25,
   'Too many account-deletion requests. Please wait a few minutes and try again.'
 );
 const csrfTokenLimiter = makeLimiter(
@@ -3912,22 +3919,41 @@ async function verifyOtpEmailViaSupabase(
 ): Promise<{ ok: boolean; error?: string }> {
   const ep = supabaseAuthEndpoint('/verify');
   if (!ep) return { ok: false, error: 'supabase not configured' };
-  const res = await fetchWithTimeout(
-    ep.url,
-    {
-      method: 'POST',
-      headers: { apikey: ep.key, Authorization: `Bearer ${ep.key}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ email, token, type: 'email' }),
-    },
-    10000
-  );
-  if (!res) return { ok: false, error: 'Supabase could not be reached — please try again.' };
-  if (res.ok) return { ok: true };
-  const json = (await res.json().catch(() => null)) as { msg?: string; error_code?: string; message?: string } | null;
-  const raw = String(json?.msg || json?.message || json?.error_code || '');
-  const friendly = /invalid|expired|over-email/i.test(raw)
+  const cleanToken = normalizeOtpDigits(token) || String(token ?? '').trim();
+  if (!cleanToken) {
+    return { ok: false, error: 'Enter the 6-digit code.' };
+  }
+  // GoTrue issues `'email'` / `'magiclink'` for confirmed users and `'signup'`
+  // for accounts whose email was not yet marked confirmed. Try `'email'` first
+  // (covers modern GoTrue in one hop); fall back to `'signup'` and `'magiclink'`
+  // only on a 4xx token mismatch so unconfirmed/older GoTrue states never
+  // falsely reject a valid 6-digit code.
+  const verifyTypes = ['email', 'signup', 'magiclink'] as const;
+  let lastStatus = 0;
+  let lastRaw = '';
+  for (const verifyType of verifyTypes) {
+    const res = await fetchWithTimeout(
+      ep.url,
+      {
+        method: 'POST',
+        headers: { apikey: ep.key, Authorization: `Bearer ${ep.key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, token: cleanToken, type: verifyType }),
+      },
+      10000
+    );
+    if (!res) {
+      return { ok: false, error: 'Supabase could not be reached — please try again.' };
+    }
+    if (res.ok) return { ok: true };
+    lastStatus = res.status;
+    const json = (await res.json().catch(() => null)) as { msg?: string; error_code?: string; message?: string } | null;
+    lastRaw = String(json?.msg || json?.message || json?.error_code || '');
+    // Stop immediately on rate-limit or server errors — retrying another type cannot help.
+    if (res.status === 429 || res.status >= 500) break;
+  }
+  const friendly = /invalid|expired|over-email/i.test(lastRaw)
     ? 'That code is invalid or has expired. Request a new one.'
-    : raw || `Supabase rejected the code (HTTP ${res.status}).`;
+    : lastRaw || `Supabase rejected the code (HTTP ${lastStatus}).`;
   return { ok: false, error: friendly };
 }
 
@@ -5784,6 +5810,19 @@ app.post('/api/auth/resend-verification', authMailLimiter, async (req: Request, 
 /** Pending account-deletion OTPs, keyed by normalised contact (own-contact only). */
 const deleteOtpStore = makeSharedStore<LoginOtpEntry>('otp:delete', 15 * 60 * 1000);
 
+/** Per-challenge (`jti`) attempt + single-use burn tracking for signed `scdo1.` OTP challenges. */
+interface DeleteOtpChallengeState {
+  attempts: number;
+  burned: boolean;
+  expiresAt: number;
+}
+const deleteOtpChallengeStore = makeSharedStore<DeleteOtpChallengeState>(
+  'otp:delete:jti',
+  15 * 60 * 1000
+);
+
+const DELETE_UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
 /** Single-use deletion permits minted by a successful verification. */
 interface DeleteTokenEntry {
   /** Auth user id this permit was issued for. */
@@ -5843,20 +5882,53 @@ async function authedDeleteUser(req: Request, res: Response): Promise<AuthedUser
   return resolved;
 }
 
-/** The contacts an account provably owns: auth email + profile email/phone. */
+/** The contacts an account provably owns: auth email/phone + local account + profile email/phone. */
 async function ownedDeleteContacts(userId: string, authEmail?: string): Promise<{ emails: string[]; phones: string[] }> {
   const emails = new Set<string>();
   const phones = new Set<string>();
-  if (authEmail && authEmail.includes('@')) emails.add(authEmail.trim().toLowerCase());
+  const addEmail = (raw: unknown) => {
+    const clean = typeof raw === 'string' ? raw.trim().toLowerCase() : '';
+    if (clean && clean.includes('@')) emails.add(clean);
+  };
+  const addPhone = (raw: unknown) => {
+    const clean = typeof raw === 'string' && raw.trim() ? normalizeIdentifier(raw) : '';
+    if (clean && !clean.includes('@')) phones.add(clean);
+  };
+
+  addEmail(authEmail);
+
+  // Local / app-session directory (covers backend-less accounts and phone-OTP
+  // accounts whose profile row has not synced yet).
+  try {
+    const local = await appSessions().findAccountById(userId);
+    if (local) {
+      addEmail(local.email);
+      addPhone(local.phone);
+      addEmail(local.profile?.email);
+      addPhone(local.profile?.phone);
+    }
+  } catch {
+    /* ignore local store hiccups */
+  }
+
   const admin = getSupabaseRest();
   if (admin) {
     try {
       const { data } = await admin.from('profiles').select('email, phone').eq('id', userId).maybeSingle();
       const row = data as { email?: string; phone?: string } | null;
-      if (row?.email && String(row.email).includes('@')) emails.add(String(row.email).trim().toLowerCase());
-      if (row?.phone && String(row.phone).trim()) phones.add(normalizeIdentifier(String(row.phone)));
+      addEmail(row?.email);
+      addPhone(row?.phone);
     } catch {
       /* contact list stays auth-email-only — never fail the flow on a lookup hiccup */
+    }
+    if (DELETE_UUID_RE.test(userId)) {
+      try {
+        const { data: authData } = await admin.auth.admin.getUserById(userId);
+        addEmail(authData?.user?.email);
+        addPhone(authData?.user?.phone);
+      } catch {
+        /* best-effort auth lookup */
+      }
     }
   }
   return { emails: [...emails], phones: [...phones] };
@@ -5895,15 +5967,11 @@ app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req:
       });
     }
 
+    // IMPORTANT: Do NOT overwrite `deleteOtpStore` BEFORE delivery succeeds, and
+    // do NOT delete `deleteOtpStore` if a resend attempt fails (e.g. GoTrue's
+    // `smtp_max_frequency` rate limit). Otherwise a failed resend silently wipes
+    // out the valid 6-digit code that is already on its way to the user's inbox!
     const otp = String(crypto.randomInt(100000, 1000000));
-    await deleteOtpStore.set(cleanContact, {
-      identifier: cleanContact,
-      channel: isEmail ? 'email' : 'phone',
-      otp,
-      expiresAt: now + 10 * 60 * 1000,
-      attempts: 0,
-      createdAt: now,
-    });
 
     let sent = false;
     let emailFailure: string | null = null;
@@ -5954,15 +6022,6 @@ app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req:
         if (fallback.ok) {
           sent = true;
           supabaseDelivered = true;
-          await deleteOtpStore.set(cleanContact, {
-            identifier: cleanContact,
-            channel: 'email',
-            delivery: 'supabase',
-            otp,
-            expiresAt: now + 10 * 60 * 1000,
-            attempts: 0,
-            createdAt: now,
-          });
           console.info('[delete-account/send-code] provider send failed — deletion code delivered via Supabase Auth');
         } else {
           supabaseFailure = fallback.error || 'the Supabase fallback failed';
@@ -5972,17 +6031,37 @@ app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req:
 
     if (!isEmail && !smsProviderConfigured()) {
       if (IS_PROD) {
-        await deleteOtpStore.delete(cleanContact);
         return res.status(503).json({
           ok: false,
           error: 'This server cannot send SMS. Use the email code or your password to confirm deletion instead.',
         });
       }
+      await deleteOtpStore.set(cleanContact, {
+        identifier: cleanContact,
+        channel: 'phone',
+        otp,
+        expiresAt: now + 10 * 60 * 1000,
+        attempts: 0,
+        createdAt: now,
+      });
+      const devChallengeKey = deleteOtpChallengeKey(envValue);
+      const devChallengeToken = devChallengeKey
+        ? mintDeleteOtpChallenge({
+            userId: user.id,
+            contact: cleanContact,
+            channel: 'phone',
+            delivery: 'provider',
+            otp,
+            key: devChallengeKey,
+            now,
+          }).token
+        : undefined;
       return res.json({
         ok: true,
         emailSent: false,
         smsSent: false,
         channel: 'phone',
+        challengeToken: devChallengeToken,
         message: 'No SMS sender is configured, so nothing was texted. This is the development code.',
         devOtp: devOtpForResponse('account-deletion', cleanContact, otp),
       });
@@ -6013,7 +6092,6 @@ app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req:
     // handed back as a dev code either is a failure, not an `ok: true`.
     const deleteDevOtp = supabaseDelivered ? undefined : devOtpForResponse('account-deletion', cleanContact, otp);
     if (!sent && !deleteDevOtp) {
-      await deleteOtpStore.delete(cleanContact);
       const emailDeadEnd = emailFailure
         ? `The email send failed (${emailFailure})${
             supabaseFailure ? ` and the Supabase fallback failed too (${supabaseFailure})` : ''
@@ -6032,12 +6110,38 @@ app.post('/api/auth/delete-account/send-code', accountDeleteLimiter, async (req:
       });
     }
 
+    // Persist to the shared/in-memory store AND mint a stateless signed challenge
+    // token so `verify-code` succeeds even when Vercel routes step 2 to a cold
+    // serverless instance with an empty `deleteOtpStore` (or a stale one).
+    await deleteOtpStore.set(cleanContact, {
+      identifier: cleanContact,
+      channel: isEmail ? 'email' : 'phone',
+      ...(supabaseDelivered ? { delivery: 'supabase' as const } : {}),
+      otp,
+      expiresAt: now + 10 * 60 * 1000,
+      attempts: 0,
+      createdAt: now,
+    });
+    const challengeKey = deleteOtpChallengeKey(envValue);
+    const challengeToken = challengeKey
+      ? mintDeleteOtpChallenge({
+          userId: user.id,
+          contact: cleanContact,
+          channel: isEmail ? 'email' : 'phone',
+          delivery: supabaseDelivered ? 'supabase' : 'provider',
+          otp: supabaseDelivered ? undefined : otp,
+          key: challengeKey,
+          now,
+        }).token
+      : undefined;
+
     res.json({
       ok: true,
       emailSent: isEmail && sent,
       smsSent: !isEmail && sent,
       channel: isEmail ? 'email' : 'phone',
       deliveredVia: supabaseDelivered ? 'supabase' : undefined,
+      challengeToken,
       // Same rule as send-login-otp: say WHAT the visitor should expect, never
       // which vendor or credential was involved. "(Twilio)" and "by the Supabase
       // mail service" named the plumbing, and interpolating `emailFailure` /
@@ -6077,17 +6181,102 @@ app.post('/api/auth/delete-account/verify-code', accountDeleteLimiter, async (re
     const user = await authedDeleteUser(req, res);
     if (!user) return;
 
-    const { contact, code } = req.body || {};
+    const { contact, code, challengeToken } = req.body || {};
     const cleanContact = normalizeIdentifier(contact);
+    const rawCode = String(code ?? '').trim();
+    const cleanCode = normalizeOtpDigits(rawCode) || rawCode;
+    if (!cleanContact || !cleanCode) {
+      return res.status(400).json({ ok: false, error: 'Enter the 6-digit deletion code.' });
+    }
 
     const owned = await ownedDeleteContacts(user.id, user.email);
     if (!owned.emails.includes(cleanContact) && !owned.phones.includes(cleanContact)) {
       return res.status(403).json({ ok: false, error: 'That contact address is not linked to your account.' });
     }
 
-    // Supabase-delivered code (see send-code's fallback): verified against
-    // Supabase (/auth/v1/verify), not this store. Success still requires the
-    // contact to be OWNED by the authed user — checked above.
+    // 2a. Stateless signed challenge token (`scdo1.…`) — primary path.
+    // Eliminates both serverless store misses ("No active code found") and
+    // cross-instance resend collisions (where Instance B still holds OTP #1 in
+    // memory after Instance A sent OTP #2).
+    const rawChallenge = typeof challengeToken === 'string' ? challengeToken.trim() : '';
+    const challengeKey = rawChallenge ? deleteOtpChallengeKey(envValue) : null;
+    if (rawChallenge && challengeKey) {
+      const checked = verifyDeleteOtpChallenge(rawChallenge, {
+        userId: user.id,
+        contact: cleanContact,
+        code: cleanCode,
+        key: challengeKey,
+      });
+      const jti = checked.claims?.jti;
+      const jtiState = jti ? await deleteOtpChallengeStore.get(jti) : undefined;
+      if (jtiState?.burned) {
+        return res.status(400).json({
+          ok: false,
+          error: 'This deletion code has already been used. Request a new code if you still need to delete your account.',
+        });
+      }
+      if (jtiState && jtiState.attempts >= MAX_OTP_ATTEMPTS) {
+        return res.status(429).json({
+          ok: false,
+          error: 'Too many failed attempts. Please request a new code.',
+        });
+      }
+
+      if (checked.ok) {
+        if (checked.delivery === 'supabase') {
+          const supaVerdict = await verifyOtpEmailViaSupabase(cleanContact, cleanCode);
+          if (!supaVerdict.ok) {
+            const nextAttempts = (jtiState?.attempts ?? 0) + 1;
+            await deleteOtpChallengeStore.set(checked.claims.jti, {
+              attempts: nextAttempts,
+              burned: false,
+              expiresAt: checked.claims.exp,
+            });
+            return res.status(400).json({ ok: false, error: supaVerdict.error });
+          }
+        }
+        await deleteOtpChallengeStore.set(checked.claims.jti, {
+          attempts: jtiState?.attempts ?? 0,
+          burned: true,
+          expiresAt: checked.claims.exp,
+        });
+        await deleteOtpStore.delete(cleanContact);
+        return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
+      }
+
+      if (checked.reason === 'expired') {
+        return res.status(400).json({ ok: false, error: 'That code has expired. Request a new one.' });
+      }
+      if (checked.reason === 'wrong-user' || checked.reason === 'wrong-contact') {
+        return res.status(403).json({ ok: false, error: 'That deletion code does not match this account.' });
+      }
+      if (checked.reason === 'wrong-code' && checked.claims) {
+        const nextAttempts = (jtiState?.attempts ?? 0) + 1;
+        await deleteOtpChallengeStore.set(checked.claims.jti, {
+          attempts: nextAttempts,
+          burned: false,
+          expiresAt: checked.claims.exp,
+        });
+        if (nextAttempts >= MAX_OTP_ATTEMPTS) {
+          await deleteOtpStore.delete(cleanContact);
+          return res.status(429).json({
+            ok: false,
+            error: 'Too many failed attempts. Please request a new code.',
+          });
+        }
+        const remaining = MAX_OTP_ATTEMPTS - nextAttempts;
+        return res.status(400).json({
+          ok: false,
+          error: `Invalid code. (${remaining} attempt${remaining === 1 ? '' : 's'} remaining)`,
+        });
+      }
+      // For `malformed` / `bad-signature` (e.g. rolling deploy or key rotation),
+      // fall through to the store + Supabase fallback below.
+    }
+
+    // 2b. Supabase-delivered code in shared store: verified against Supabase
+    // (/auth/v1/verify), not this store. Success still requires the contact to
+    // be OWNED by the authed user — checked above.
     const pendingEntry = await deleteOtpStore.get(cleanContact);
     if (pendingEntry?.delivery === 'supabase') {
       if (pendingEntry.expiresAt < Date.now()) {
@@ -6115,6 +6304,12 @@ app.post('/api/auth/delete-account/verify-code', accountDeleteLimiter, async (re
         if (verdict.ok) {
           await deleteOtpStore.delete(cleanContact);
           return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
+        }
+        // Surface GoTrue's real verdict ("invalid or has expired") instead of
+        // the store-miss message ("No active code found") when this instance
+        // never held a local entry.
+        if (!pendingEntry && verdict.error) {
+          return res.status(400).json({ ok: false, error: verdict.error });
         }
       }
       return res.status(check.status).json({ ok: false, error: check.error });
@@ -6146,6 +6341,25 @@ app.post('/api/auth/delete-account/verify-password', accountDeleteLimiter, async
         ok: false,
         error: 'This account has no email-based password. Confirm with the OTP code instead.',
       });
+    }
+
+    // Local / app-session accounts (created via `/api/auth/local/signup` or
+    // backend-less mode) store their scrypt password hash in `appSessions()`,
+    // not GoTrue. Check it first when the account has a local password hash.
+    try {
+      const localAccount = await appSessions().findAccountById(user.id);
+      if (localAccount?.hasPassword) {
+        const verified = await appSessions().verifyPassword(localAccount.email || user.email, password);
+        if (verified && verified.id === user.id) {
+          return res.json({ ok: true, deleteToken: await mintDeleteToken(user.id) });
+        }
+        // If Supabase Auth is not wired up, the local hash is authoritative.
+        if (!getSupabaseAnonRest()) {
+          return res.status(400).json({ ok: false, error: 'Incorrect password.' });
+        }
+      }
+    } catch {
+      /* fall through to Supabase Auth check */
     }
 
     const anon = getSupabaseAnonRest();
@@ -6269,34 +6483,38 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     //
     // Clearing it first means an identity that survives this request can no
     // longer carry a stale role into the next sign-up.
-    try {
-      const { data: identity, error: identityReadError } = await admin.auth.admin.getUserById(uid);
-      if (identityReadError && /not\s*found|does not exist/i.test(identityReadError.message || '')) {
-        // Already gone (deleted from the dashboard, or a retried request):
-        // there is no metadata left to scrub, and that is a SUCCESS state.
-        wiped.authMetadata = 0;
-      } else {
-        const meta = (identity?.user?.user_metadata || {}) as Record<string, unknown>;
-        const blanked: Record<string, null> = {};
-        for (const key of Object.keys(meta)) blanked[key] = null;
-        // Always stamp the keys the client reads, even when the identity is
-        // older than this code and carried none of them.
-        blanked.role = null;
-        blanked.accountType = null;
-        blanked.name = null;
-        const { error: metaError } = await (admin.auth.admin as any).updateUserById(uid, {
-          user_metadata: blanked,
-        });
-        if (metaError) {
-          console.warn('[delete-account] metadata scrub failed:', metaError.message);
-          failures.push('authMetadata');
+    // Non-UUID ids (`local_*`, `user_otp_*`) never have an `auth.users` row in
+    // GoTrue (`auth.users.id` is `uuid`), so skip the GoTrue call for them.
+    if (DELETE_UUID_RE.test(uid)) {
+      try {
+        const { data: identity, error: identityReadError } = await admin.auth.admin.getUserById(uid);
+        if (identityReadError && /not\s*found|does not exist/i.test(identityReadError.message || '')) {
+          // Already gone (deleted from the dashboard, or a retried request):
+          // there is no metadata left to scrub, and that is a SUCCESS state.
+          wiped.authMetadata = 0;
         } else {
-          wiped.authMetadata = 1;
+          const meta = (identity?.user?.user_metadata || {}) as Record<string, unknown>;
+          const blanked: Record<string, null> = {};
+          for (const key of Object.keys(meta)) blanked[key] = null;
+          // Always stamp the keys the client reads, even when the identity is
+          // older than this code and carried none of them.
+          blanked.role = null;
+          blanked.accountType = null;
+          blanked.name = null;
+          const { error: metaError } = await (admin.auth.admin as any).updateUserById(uid, {
+            user_metadata: blanked,
+          });
+          if (metaError) {
+            console.warn('[delete-account] metadata scrub failed:', metaError.message);
+            failures.push('authMetadata');
+          } else {
+            wiped.authMetadata = 1;
+          }
         }
+      } catch (err: any) {
+        console.warn('[delete-account] metadata scrub threw:', err?.message || err);
+        failures.push('authMetadata');
       }
-    } catch (err: any) {
-      console.warn('[delete-account] metadata scrub threw:', err?.message || err);
-      failures.push('authMetadata');
     }
 
     /** Best-effort `DELETE FROM <table> WHERE <column> = <uid>`, minus `keep` rows. */
@@ -6314,6 +6532,23 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       } catch (err: any) {
         console.warn(`[delete-account] wipe ${label} threw:`, err?.message || err);
         failures.push(label);
+      }
+    };
+
+    /** Wipe helper for newer/optional tables whose migration may not exist on older deploys. */
+    const optionalWipe = async (table: string, column: string, label: string, matchValue: string = uid) => {
+      try {
+        const { error, count } = await admin.from(table).delete({ count: 'exact' }).eq(column, matchValue);
+        if (error) {
+          if (!/does not exist|schema cache|could not find/i.test(error.message || '')) {
+            console.warn(`[delete-account] wipe ${label} failed:`, error.message);
+            failures.push(label);
+          }
+        } else if ((count ?? 0) > 0) {
+          wiped[label] = count ?? 0;
+        }
+      } catch (err: any) {
+        console.warn(`[delete-account] wipe ${label} threw:`, err?.message || err);
       }
     };
 
@@ -6492,13 +6727,19 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     await wipe('mind_maps', 'user_id', 'mindMaps');
     await wipe('study_sessions', 'user_id', 'studySessions');
     await wipe('study_friends', 'user_id', 'friends');
-    await wipe('study_friends', 'friend_id', 'friendsOf');
     await wipe('study_groups', 'user_id', 'studyGroups');
     await wipe('forum_threads', 'user_id', 'forumThreads');
     await wipe('student_syllabus_records', 'student_id', 'syllabusRecords');
     // `student_syllabus_progress` was retired (migration 20261027173512):
     // it never held a row and no screen ever read it.
     await wipe('ai_usage_log', 'user_id', 'aiUsage');
+    await optionalWipe('channel_reads', 'user_id', 'channelReads');
+    await optionalWipe('preparation_records', 'user_id', 'preparationRecords');
+    await optionalWipe('entitlements', 'user_id', 'entitlements');
+    await optionalWipe('store_reviews', 'user_id', 'storeReviews');
+    await optionalWipe('plan_payments', 'user_id', 'planPayments');
+    await optionalWipe('plan_analytics_events', 'user_id', 'planAnalyticsEvents');
+    await optionalWipe('marketplace_items', 'seller_id', 'marketplaceItemsBySeller');
     // Classroom records (migration 20261018090000). These are keyed by the
     // teacher's AUTH UID, so an unfinished delete left a departed teacher's
     // registers and homework in the campus forever. `teacher_assignments`
@@ -6534,6 +6775,17 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
       console.warn('[delete-account] demo teardown failed:', err?.message || err);
       failures.push('demoDataset');
     }
+    // A timetable slot belongs to the CAMPUS (the class still happens), so
+    // the slot stays — but the departed teacher must come off it regardless
+    // of whether their profile carried a `school_connect_id`.
+    try {
+      await admin
+        .from('institution_timetable_slots')
+        .update({ teacher_id: '', teacher_name: '' })
+        .eq('teacher_id', uid);
+    } catch (err: any) {
+      console.warn('[delete-account] timetable scrub threw:', err?.message || err);
+    }
     // F5: scrub me from every SURVIVING profile's link JSON — before my own
     // profile row is wiped, because that row holds my school_connect_id. The
     // parent mirror renders purely from link state and never re-validates
@@ -6544,8 +6796,10 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
         .trim()
         .toUpperCase();
       // Roster-keyed records use the School-Connect code, not the auth uid: a
-      // register the student was marked in, their submissions and their marks.
-      // Without this a deleted student stayed on every teacher's register.
+      // register the student was marked in, their submissions and their marks,
+      // plus counterpart `study_friends.friend_school_connect_id` rows.
+      // Without this a deleted student stayed on every teacher's register and
+      // in peers' friend lists.
       if (myCode) {
         const wipeCode = async (table: string, column: string, label: string) => {
           try {
@@ -6567,15 +6821,27 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
         await wipeCode('teacher_attendance', 'student_id', 'attendanceOfStudent');
         await wipeCode('teacher_assignment_marks', 'student_id', 'assignmentMarks');
         await wipeCode('teacher_assignment_submissions', 'student_id', 'assignmentSubmissions');
-        // A timetable slot belongs to the CAMPUS (the class still happens), so
-        // the slot stays — but the departed teacher must come off it.
+        await optionalWipe('study_friends', 'friend_school_connect_id', 'friendsOf', myCode);
+        await optionalWipe('test_attempts', 'user_school_connect_id', 'testAttemptsByCode', myCode);
+        await optionalWipe('join_requests', 'student_sc_id', 'joinRequestsByCode', myCode);
+        await optionalWipe('student_syllabus_records', 'school_connect_id', 'syllabusRecordsByCode', myCode);
         try {
-          await admin
-            .from('institution_timetable_slots')
-            .update({ teacher_id: '', teacher_name: '' })
-            .eq('teacher_id', uid);
-        } catch (err: any) {
-          console.warn('[delete-account] timetable scrub threw:', err?.message || err);
+          const { data: codeChs } = await admin
+            .from('chat_channels')
+            .select('id, participant_school_connect_ids')
+            .contains('participant_school_connect_ids', [myCode]);
+          for (const ch of (codeChs || []) as Array<{ id: string; participant_school_connect_ids?: string[] | null }>) {
+            const codes = Array.isArray(ch.participant_school_connect_ids) ? ch.participant_school_connect_ids : [];
+            const filtered = codes.filter((c) => String(c || '').trim().toUpperCase() !== myCode);
+            if (filtered.length !== codes.length) {
+              await admin
+                .from('chat_channels')
+                .update({ participant_school_connect_ids: filtered })
+                .eq('id', ch.id);
+            }
+          }
+        } catch {
+          /* optional column on older deploys */
         }
       }
       if (myCode) {
@@ -6755,38 +7021,63 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
     // Deletion is only reported as done once the identity is verifiably gone.
     let identityRemoved = false;
     let identityError = '';
-    for (let attempt = 0; attempt < 2 && !identityRemoved; attempt++) {
+    if (!DELETE_UUID_RE.test(uid)) {
+      // Non-UUID ids (`local_*`, `user_otp_*`) live in `appSessions()` rather
+      // than `auth.users` (whose PK is `uuid`). Calling `admin.deleteUser` on a
+      // non-UUID throws a 400/500 UUID syntax error and falsely aborted deletion.
       try {
-        const { error } = await (admin.auth.admin as any).deleteUser(uid);
-        if (error) {
-          identityError = error.message;
-          console.warn(`[delete-account] admin.deleteUser failed (attempt ${attempt + 1}):`, error.message);
+        await appSessions().deleteAccount(uid);
+        if (accountEmail) {
+          const orphanLocal = await appSessions().findAccountByEmail(accountEmail);
+          if (orphanLocal) await appSessions().deleteAccount(orphanLocal.id);
         }
+        identityRemoved = true;
       } catch (err: any) {
         identityError = err?.message || String(err);
-        console.warn(`[delete-account] admin.deleteUser threw (attempt ${attempt + 1}):`, identityError);
       }
-      // A missing error is NOT proof of success — ask the auth server directly.
-      try {
-        const { data: still, error: readErr } = await admin.auth.admin.getUserById(uid);
-        if (readErr) {
-          // "User not found" is the success answer; anything else means we
-          // cannot confirm, so do not claim the identity was removed.
-          if (/not\s*found|does not exist/i.test(readErr.message || '')) {
-            identityRemoved = true;
-          } else {
-            identityError = readErr.message || identityError;
+    } else {
+      for (let attempt = 0; attempt < 2 && !identityRemoved; attempt++) {
+        try {
+          const { error } = await (admin.auth.admin as any).deleteUser(uid);
+          if (error) {
+            identityError = error.message;
+            console.warn(`[delete-account] admin.deleteUser failed (attempt ${attempt + 1}):`, error.message);
           }
-        } else {
-          identityRemoved = !still?.user;
+        } catch (err: any) {
+          identityError = err?.message || String(err);
+          console.warn(`[delete-account] admin.deleteUser threw (attempt ${attempt + 1}):`, identityError);
         }
-      } catch (err: any) {
-        identityError = err?.message || String(err);
+        // A missing error is NOT proof of success — ask the auth server directly.
+        try {
+          const { data: still, error: readErr } = await admin.auth.admin.getUserById(uid);
+          if (readErr) {
+            // "User not found" is the success answer; anything else means we
+            // cannot confirm, so do not claim the identity was removed.
+            if (/not\s*found|does not exist/i.test(readErr.message || '')) {
+              identityRemoved = true;
+            } else {
+              identityError = readErr.message || identityError;
+            }
+          } else {
+            identityRemoved = !still?.user;
+          }
+        } catch (err: any) {
+          identityError = err?.message || String(err);
+        }
       }
     }
 
     if (identityRemoved) {
       wiped.authUser = 1;
+      // Tear down any local registry mirror + revoke every `scs1.` token +
+      // clear HTTP-only session cookies so no stale session survives.
+      await appSessions().deleteAccount(uid).catch(() => false);
+      if (accountEmail) {
+        const orphanLocal = await appSessions().findAccountByEmail(accountEmail).catch(() => null);
+        if (orphanLocal) await appSessions().deleteAccount(orphanLocal.id).catch(() => false);
+      }
+      await appSessions().revokeAllForUser(uid).catch(() => undefined);
+      res.setHeader('Set-Cookie', buildSessionClearCookies(IS_PROD));
     } else {
       console.error('[delete-account] identity survived deletion:', identityError);
       failures.push('authUser');
@@ -6800,11 +7091,15 @@ app.delete('/api/auth/account', accountDeleteLimiter, async (req: Request, res: 
 
     // A surviving identity means the account was NOT deleted: the login would
     // still work (as a blank, role-less profile). Say so instead of pretending,
-    // so the user can retry and the deployer sees it in `failures`.
+    // so the user can retry and the deployer sees it in `failures`. Mint a
+    // fresh single-use retry permit so the client can retry Phase 2 without
+    // forcing the user to request another OTP.
+    const retryDeleteToken = !identityRemoved ? await mintDeleteToken(uid) : undefined;
     if (!identityRemoved) {
       return res.status(502).json({
         ok: false,
         partial: true,
+        retryDeleteToken,
         wiped,
         failures,
         error:
