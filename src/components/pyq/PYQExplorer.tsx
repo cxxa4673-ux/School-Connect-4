@@ -657,7 +657,7 @@ export const PYQExplorer: React.FC = () => {
                               onBlur={closeStatsHover}
                               onClick={() => {
                                 setHoveredStats(null);
-                                setStatsTarget(card.subject);
+                                setLevel({ t: 'subject', subject: card.subject });
                               }}
                             >
                               <BarChart3 className="w-4 h-4" aria-hidden="true" />
@@ -677,16 +677,19 @@ export const PYQExplorer: React.FC = () => {
                                       onMouseLeave={closeStatsHover}
                                       onClick={() => {
                                         setHoveredStats(null);
-                                        setStatsTarget(card.subject);
+                                        setLevel({ t: 'subject', subject: card.subject });
                                       }}
                                       style={{
                                         position: 'fixed',
+                                        zIndex: 9999,
+                                        display: 'block',
+                                        height: 'auto',
                                         right: Math.max(12, window.innerWidth - statsAnchorRect.right),
                                         ...(statsAnchorRect.bottom + 240 > window.innerHeight
                                           ? { bottom: window.innerHeight - statsAnchorRect.top + 8 }
                                           : { top: statsAnchorRect.bottom + 8 }),
                                       }}
-                                      className="z-[9999] w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
+                                      className="w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
                                     >
                                   <div className="flex items-center justify-between mb-2.5">
                                     <span className="text-xs font-semibold text-slate-100">
