@@ -958,7 +958,9 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       ? <div className="text-emerald-300">✓ {String.fromCharCode(65 + q.correctOptionIndex)}: <RichText text={q.options[q.correctOptionIndex]} /></div>
                       : <span className="text-rose-300">⚠ Correct key missing</span>}
                     <span>{q.explanation?.trim() ? 'Detailed solution added' : '⚠ Solution missing'}</span>
-                    {q.authorId === currentUser.id
+                    {q.source === 'repository'
+                      ? <span className="px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300 text-xs" title="Repository bank — content this repository me bundled hai; edit/withdraw yahan se nahi hota">REPO BANK</span>
+                      : q.authorId === currentUser.id
                       ? <span className="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-300 text-xs">MY UPLOAD</span>
                       : q.authorId
                         ? <span className="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 text-xs" title="Dusre admin ka upload — edit/withdraw karne se pehle confirm karna hoga">DUSRE ADMIN KA</span>
@@ -971,6 +973,8 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       <Button variant="ghost" onClick={() => saveEdit(q)} disabled={savingEdit} className="px-2.5 py-1 rounded-lg bg-emerald-600 disabled:opacity-50 text-white text-xs font-bold">{savingEdit ? 'Save…' : 'Save'}</Button>
                       <Button variant="ghost" onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs">Cancel</Button>
                     </>
+                  ) : q.source === 'repository' ? (
+                    <span className="text-[11px] text-slate-500 italic self-center px-1" title="Repository bank — content is repository me bundled hai. Badla gaya content agli release se sabko milega.">read-only</span>
                   ) : (
                     <>
                       <Button variant="ghost" onClick={() => openEdit(q)} title="Edit" aria-label="Edit question" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
