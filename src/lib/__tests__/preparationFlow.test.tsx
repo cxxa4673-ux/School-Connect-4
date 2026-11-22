@@ -24,6 +24,10 @@ import { PYQExplorer } from "../../components/pyq/PYQExplorer";
 import type { Question } from "../../types";
 import { SAMPLE_QUESTIONS } from "../../data/mockData";
 import { chapterKey } from "../preparation";
+// Source selection is tested here; PDF rendering has its own reader tests.
+vi.mock("../../components/study/SinglePagePdfReader", () => ({
+  SinglePagePdfReader: ({ src, title }: { src: string; title: string }) => <iframe title={title} src={src} />,
+}));
 const state = vi.hoisted(() => ({
   currentUser: { id: "student-a", name: "A", role: "student" },
   currentExam: "JEE Main",
@@ -362,15 +366,17 @@ describe("connected preparation workflows", () => {
     vi.unstubAllGlobals();
   });
 
-  it("highlights me selected subject ke saare NCERT chapters dikhte hain", async () => {
+  it("selected subject ke saare NCERT chapters bina highlights ke dikhte hain", async () => {
     mount(<NCERTHub />);
     fireEvent.click(screen.getByRole("button", { name: "Class 12 NCERT" }));
-    // curated rich card bhi hai aur baaki chapters compact rows me bhi
+    // All chapters are listed without the removed highlights cards.
+    expect(screen.queryByText(/Line-by-Line Highlights/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Read Theory" })).toBeNull();
     expect(screen.getByText("Electric Charges and Fields")).toBeTruthy();
     expect(
       screen.getByText(/Ray Optics and Optical Instruments/),
     ).toBeTruthy();
-    // curated chapter compact list me duplicate nahi hota
+    // No duplicate chapter rows
     expect(screen.getAllByText("Wave Optics").length).toBe(1);
     // ek click me PDF app ke andar open
     vi.stubGlobal(

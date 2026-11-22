@@ -135,3 +135,17 @@ describe('fetchNcertPdf', () => {
     if (!result.ok) expect(result.status).toBe(400);
   });
 });
+
+describe('archive proxy', () => {
+  it('constructs the archive URL only from an official NCERT PDF', async () => {
+    const impl = vi.fn(async (_src: string) => ok());
+    expect((await fetchNcertPdf('https://ncert.nic.in/textbook/pdf/leph101.pdf', { archive: true, fetchImpl: impl as never })).ok).toBe(true);
+    expect(impl.mock.calls[0][0]).toBe('https://web.archive.org/web/2024id_/https://ncert.nic.in/textbook/pdf/leph101.pdf');
+    expect((await fetchNcertPdf('https://evil.example/file.pdf', { archive: true, fetchImpl: impl as never })).ok).toBe(false);
+  });
+  it('blocks archive redirects to internal hosts', async () => {
+    const impl = vi.fn(async () => ok({ status: 302, location: 'http://169.254.169.254/latest/meta-data/' }));
+    expect((await fetchNcertPdf('https://ncert.nic.in/textbook/pdf/leph101.pdf', { archive: true, fetchImpl: impl as never })).ok).toBe(false);
+    expect(impl).toHaveBeenCalledTimes(1);
+  });
+});

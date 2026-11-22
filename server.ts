@@ -2862,7 +2862,7 @@ app.use(
 app.get('/api/ncert/book', ncertBookLimiter, async (req: Request, res: Response) => {
   const src = typeof req.query.src === 'string' ? req.query.src : '';
   // Poora host/redirect/SSRF logic src/server/ncertProxy.ts me hai (unit-tested).
-  const result = await fetchNcertPdf(src);
+  const result = await fetchNcertPdf(src, { archive: req.query.archive === '1' });
   if (!result.ok) {
     res.status(result.status).json({ error: result.error });
     return;
