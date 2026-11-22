@@ -48,7 +48,17 @@ function fakeRes() {
 function fakeDb(columns: string[], rows: Record<string, unknown>[]) {
   const attempts: { select: string; order: string; filters: Array<[string, unknown]> }[] = [];
   const has = (c: string) => c === '*' || columns.includes(c);
-  const from = () => {
+  // The listing route also reads the repository-bank ACTIVATION table (its
+  // content leg) — the double answers that one with an empty store instead of
+  // recording it as a bank attempt, which would drown the ladder assertions.
+  const from = (table?: string) => {
+    if (table === 'bank_activations') {
+      const quiet: any = {
+        select: () => quiet,
+        then: (resolve: (v: unknown) => void) => resolve({ data: [], error: null }),
+      };
+      return quiet;
+    }
     const state: { select: string; order: string; filters: Array<[string, unknown]> } = { select: '', order: '', filters: [] };
     const builder: any = {
       select: (s: string) => { state.select = s; return builder; },
