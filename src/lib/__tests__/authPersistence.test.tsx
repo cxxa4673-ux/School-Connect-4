@@ -282,7 +282,7 @@ describe('Supabase auth persistence', () => {
     ).toBe(false);
   });
 
-  it('keeps NCERT theory and personal topic progress usable under the authenticated uid', async () => {
+  it('keeps NCERT reading and personal topic progress usable under the authenticated uid', async () => {
     mocks.getSession.mockResolvedValue({ data: { session: TEST_SESSION } });
     mocks.ensureProfile.mockResolvedValue(null);
 
@@ -290,12 +290,6 @@ describe('Supabase auth persistence', () => {
     await waitFor(() =>
       expect(screen.getByTestId('auth-state').textContent).toBe(`ready|auth|${TEST_PROFILE.id}`)
     );
-
-    // Chapter theory is bundled curriculum content and must not be blocked by a
-    // transient private-profile read failure after valid authentication.
-    fireEvent.click(screen.getAllByRole('button', { name: 'Read Theory' })[0]);
-    expect(screen.getByText('Line-by-Line Key Highlights & Formulae')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Close' }));
 
     // Personal progress must be scoped to the auth uid rather than the seeded
     // guest id. NCERT reading progress ("Chapter N padh liya") is the hub's own

@@ -25,6 +25,7 @@ export const fetchNcertPdf = async (
     fetchImpl?: FetchLike;
     upstreamTimeoutMs?: number;
     maxHops?: number;
+    archive?: boolean;
   } = {},
 ): Promise<NcertPdfResult> => {
   const doFetch: FetchLike =
@@ -42,7 +43,13 @@ export const fetchNcertPdf = async (
     return { ok: false, status: 400, error: 'Only official NCERT textbook PDFs can be proxied.' };
   }
 
-  let target = url;
+  // Archive URL is constructed server-side from an already validated NCERT URL.
+  // Redirects are restricted to HTTPS archive.org hosts, never arbitrary hosts.
+  const allowedArchive = (u: URL) => u.protocol === 'https:' && !u.port &&
+    (u.hostname === 'web.archive.org' || u.hostname.endsWith('.archive.org'));
+  let target = opts.archive
+    ? new URL(`https://web.archive.org/web/2024id_/${url.href}`)
+    : url;
   let upstream: globalThis.Response | null = null;
 
   for (let hop = 0; hop < maxHops; hop += 1) {
@@ -68,7 +75,7 @@ export const fetchNcertPdf = async (
       } catch {
         return { ok: false, status: 502, error: 'NCERT sent a malformed redirect.' };
       }
-      if (!isAllowedNcertPdfUrl(next)) {
+      if (!(opts.archive ? allowedArchive(next) : isAllowedNcertPdfUrl(next))) {
         return {
           ok: false,
           status: 502,
