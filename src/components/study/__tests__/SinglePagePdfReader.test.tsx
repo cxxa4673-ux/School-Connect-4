@@ -1,7 +1,7 @@
 /** @vitest-environment jsdom */
 import React from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { SinglePagePdfReader } from '../SinglePagePdfReader';
 
 const mocks = vi.hoisted(() => ({ getDocument: vi.fn(), getPage: vi.fn(), renderPage: vi.fn() }));
@@ -25,12 +25,39 @@ describe('single page PDF reader', () => {
     expect(screen.getAllByLabelText(/Chapter, page/)).toHaveLength(1);
     expect((screen.getByRole('button', { name: 'Next page' }) as HTMLButtonElement).disabled).toBe(true);
   });
+  it('fits the whole page to both dimensions and recomputes on resize', async () => {
+    vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as never);
+    let width = 824;
+    let height = 524;
+    vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(() => width);
+    vi.spyOn(HTMLElement.prototype, 'clientHeight', 'get').mockImplementation(() => height);
+    let resize = () => {};
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(callback: () => void) { resize = callback; }
+      observe() {}
+      disconnect() {}
+    });
+    mocks.renderPage.mockReturnValue({ promise: Promise.resolve(), cancel: vi.fn() });
+    const getViewport = vi.fn(({ scale }: { scale: number }) => ({ width: 600 * scale, height: 900 * scale }));
+    mocks.getPage.mockResolvedValue({ getViewport, render: mocks.renderPage });
+    mocks.getDocument.mockReturnValue({ promise: Promise.resolve({ numPages: 1, getPage: mocks.getPage }), destroy: vi.fn() });
+    render(<SinglePagePdfReader title="Fit" src="/book.pdf" onSettled={() => {}} />);
+    const canvas = await screen.findByLabelText('Fit, page 1');
+    await waitFor(() => expect(parseFloat(canvas.style.height)).toBeCloseTo(500));
+    expect(parseFloat(canvas.style.width)).toBeLessThanOrEqual(800);
+    width = 324;
+    height = 624;
+    act(() => resize());
+    await waitFor(() => expect(parseFloat(canvas.style.width)).toBeCloseTo(300));
+    expect(parseFloat(canvas.style.height)).toBeLessThanOrEqual(600);
+    vi.unstubAllGlobals();
+  });
   it('proxies archived PDFs and offers browser fallback if loading fails', async () => {
     mocks.getDocument.mockReturnValue({ promise: Promise.reject(new Error('offline')), destroy: vi.fn() });
     const src = 'https://web.archive.org/web/2024id_/https://ncert.nic.in/textbook/pdf/leph101.pdf';
     render(<SinglePagePdfReader title="Chapter" src={src} onSettled={() => {}} />);
     await screen.findByRole('alert');
     expect(mocks.getDocument).toHaveBeenLastCalledWith(expect.objectContaining({ url: expect.stringContaining('/api/ncert/book?archive=1&src=') }));
-    expect(screen.getByTitle('Chapter').getAttribute('src')).toBe(src);
+    expect(screen.getByTitle('Chapter').getAttribute('src')).toBe(`${src}#page=1&view=Fit`);
   });
 });

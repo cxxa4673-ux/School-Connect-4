@@ -10,8 +10,8 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
   const [document, setDocument] = useState<PDFDocumentProxy | null>(null);
   const [page, setPage] = useState(1);
   const [failed, setFailed] = useState(false);
-  const [width, setWidth] = useState(800);
-  const container = useRef<HTMLDivElement>(null);
+  const [size, setSize] = useState({ width: 1, height: 1 });
+  const pageArea = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const settled = useRef(onSettled);
   settled.current = onSettled;
@@ -45,12 +45,21 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
   }, [src]);
 
   useEffect(() => {
-    const element = container.current;
-    if (!element || typeof ResizeObserver === 'undefined') return;
-    const observer = new ResizeObserver(([entry]) => setWidth(Math.max(200, entry.contentRect.width - 24)));
+    const element = pageArea.current;
+    if (!element || failed) return;
+    const update = () => {
+      // client dimensions include padding; reserve it on both sides of the page.
+      setSize({ width: Math.max(1, element.clientWidth - 24), height: Math.max(1, element.clientHeight - 24) });
+    };
+    update();
+    if (typeof ResizeObserver === 'undefined') {
+      window.addEventListener('resize', update);
+      return () => window.removeEventListener('resize', update);
+    }
+    const observer = new ResizeObserver(update);
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
+  }, [failed]);
 
   useEffect(() => {
     if (!document || !canvas.current) return;
@@ -61,7 +70,7 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
         const pdfPage = await document.getPage(page);
         if (cancelled || !canvas.current) return;
         const base = pdfPage.getViewport({ scale: 1 });
-        const scale = Math.min(width / base.width, 2.5);
+        const scale = Math.min(size.width / base.width, size.height / base.height, 2.5);
         const viewport = pdfPage.getViewport({ scale });
         const outputScale = Math.min(window.devicePixelRatio || 1, 2);
         const element = canvas.current;
@@ -78,14 +87,14 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
       }
     })();
     return () => { cancelled = true; renderTask?.cancel(); };
-  }, [document, page, width]);
+  }, [document, page, size]);
 
   return (
-    <div ref={container} className="rounded-xl border border-slate-300 bg-slate-100 overflow-hidden" aria-label={title}>
+    <div className="rounded-xl border border-slate-300 bg-slate-100 overflow-hidden" aria-label={title}>
       {failed ? (
         <>
           <p role="alert" className="p-3 text-sm text-slate-700">Single-page reader could not load this PDF. Browser viewer is shown instead; its page layout depends on your browser. <a href={src} target="_blank" rel="noopener noreferrer" className="underline">Open PDF in new tab</a>.</p>
-          <iframe title={title} src={src} referrerPolicy="no-referrer" className="w-full h-[85vh] min-h-[600px] bg-white" />
+          <iframe title={title} src={`${src.split('#')[0]}#page=1&view=Fit`} referrerPolicy="no-referrer" className="w-full h-[65vh] bg-white" />
         </>
       ) : (
         <>
@@ -94,7 +103,7 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
             <span aria-live="polite">Page {page} of {document?.numPages ?? '…'}</span>
             <button type="button" className="rounded border border-slate-400 px-3 py-2 disabled:opacity-40" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</button>
           </div>
-          <div className="h-[85vh] min-h-[600px] overflow-auto flex justify-center items-start bg-slate-200 p-3">
+          <div ref={pageArea} className="h-[65vh] overflow-hidden flex justify-center items-center bg-slate-200 p-3">
             <canvas ref={canvas} aria-label={`${title}, page ${page}`} className="bg-white shadow" />
           </div>
         </>
