@@ -206,3 +206,36 @@ describe('normalizeMathDelimiters — multi-line display blocks', () => {
     expect(normalizeMathDelimiters('\\[\nf(3) = -6\n\\]')).toBe('$$f(3) = -6$$');
   });
 });
+
+describe('wrapBareTexAtoms — TeX without delimiters', () => {
+  it('wraps a bare formula run in dollar signs so KaTeX can see it', () => {
+    expect(
+      normalizeMathDelimiters(String.raw`Use the simple formula \omega_0 = 1/\sqrt{LC}; just plug in the values`)
+    ).toBe(String.raw`Use the simple formula $\omega_0$ = 1/$\sqrt{LC}$; just plug in the values`);
+  });
+
+  it('keeps a nested \\frac argument inside one math span', () => {
+    expect(normalizeMathDelimiters(String.raw`resonance is \frac{1}{\sqrt{LC}} always`))
+      .toBe(String.raw`resonance is $\frac{1}{\sqrt{LC}}$ always`);
+  });
+
+  it('never re-wraps TeX already inside dollar math', () => {
+    expect(normalizeMathDelimiters(String.raw`$x = \frac{a}{b}$ and \mu_0 c^2`))
+      .toBe(String.raw`$x = \frac{a}{b}$ and $\mu_0$ c^2`);
+  });
+
+  it('handles two bare commands in one line independently', () => {
+    expect(normalizeMathDelimiters(String.raw`\alpha decays, \beta decays faster`))
+      .toBe(String.raw`$\alpha$ decays, $\beta$ decays faster`);
+  });
+
+  it('leaves currency text untouched', () => {
+    expect(normalizeMathDelimiters('cost $5 and $10 total')).toBe('cost $5 and $10 total');
+  });
+
+  it('does nothing when there is no backslash at all', () => {
+    expect(normalizeMathDelimiters('plain sentence with ω0 = 1/sqrtLC')).toBe(
+      'plain sentence with ω0 = 1/sqrtLC'
+    );
+  });
+});

@@ -122,4 +122,19 @@ describe('AI answer pipeline wiring', () => {
     expect(ui).toContain('weakness: answer.weakness');
     expect(ui).toContain('weaknessKind: answer.weaknessKind');
   });
+
+  it('does not call a genuine model answer "no readable explanation"', () => {
+    // The note used to ride along in the success-path fallback object, so a real,
+    // on-topic solution was labelled boilerplate. The success fallback must carry no
+    // note; the dishonesty only ever belonged to the rejection path, which
+    // normalizeExplanation synthesises itself.
+    const slice = server.slice(server.indexOf("app.post('/api/ai/explain-question'"));
+    const callIdx = slice.indexOf('normalizeExplanation(');
+    expect(callIdx).toBeGreaterThan(-1);
+    const callEnd = slice.indexOf('})', callIdx);
+    const successFallback = slice.slice(callIdx, callEnd);
+    expect(successFallback).not.toContain('no readable explanation');
+    // Honest rejection text still lives in the normaliser.
+    expect(read('src/server/aiResponse.ts')).toContain('No AI explanation was available');
+  });
 });
