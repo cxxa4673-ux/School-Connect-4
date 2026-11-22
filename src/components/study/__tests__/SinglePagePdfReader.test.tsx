@@ -16,7 +16,14 @@ describe('single page PDF reader', () => {
     mocks.getPage.mockResolvedValue({ getViewport: () => ({ width: 600, height: 900 }), render: mocks.renderPage });
     mocks.getDocument.mockReturnValue({ promise: Promise.resolve({ numPages: 2, getPage: mocks.getPage }), destroy: vi.fn() });
     render(<SinglePagePdfReader title="Chapter" src="/api/ncert/book?src=x#page=1" onSettled={() => {}} />);
-    await screen.findByText('Page 1 of 2');
+    const pageLabel = await screen.findByText('Page 1 of 2');
+    // Fixed ink colors are intentional: light mode remaps slate-800 to a pale background.
+    expect(pageLabel.className).toContain('text-[#1e293b]');
+    for (const button of [screen.getByRole('button', { name: 'Previous page' }), screen.getByRole('button', { name: 'Next page' })]) {
+      expect(button.className).toContain('text-[#1e293b]');
+      expect(button.className).toContain('disabled:text-[#475569]');
+      expect(button.className).not.toContain('disabled:opacity-40');
+    }
     await waitFor(() => expect(mocks.getPage).toHaveBeenCalledWith(1));
     expect((screen.getByRole('button', { name: 'Previous page' }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
