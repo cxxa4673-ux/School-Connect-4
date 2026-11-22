@@ -1,7 +1,7 @@
 import React from 'react';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
-import { tokenizeMath } from './mathTokenizer';
+import { tokenizeMath, dropStrayEmphasisMarkers } from './mathTokenizer';
 import { normalizeMathDelimiters, plainMath } from './aiText';
 import { normalizeTexCharacters } from './mathTex';
 
@@ -230,7 +230,7 @@ export function renderMarkdownInline(
  * component that shows AI output, question explanations, etc.
  */
 export function renderRichText(text: string, tone: InlineTone = 'auto'): React.ReactNode[] {
-  const tokens = tokenizeMath(normalizeMathDelimiters(text));
+  const tokens = dropStrayEmphasisMarkers(tokenizeMath(normalizeMathDelimiters(text)));
   return tokens.map((token, idx) => {
     if (token.type === 'display') return renderTex(token.value, true, `math-d-${idx}`);
     if (token.type === 'inline') return renderTex(token.value, false, `math-i-${idx}`);

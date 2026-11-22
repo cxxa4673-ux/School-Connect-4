@@ -31,6 +31,48 @@ import { tokenizeMath } from './mathTokenizer';
  * code"). Normalising to `$` before tokenising means whichever delimiter the
  * model chose, the student sees rendered maths.
  */
+/**
+ * Spans the model already wrote as math (inline or display). Atom-wrapping must
+ * never fire inside these — a `\sum` inside `$\sum_{i}$` re-wrapping would nest
+ * dollars, so the wrapper splits on them and leaves the math untouched.
+ */
+const MATH_SPAN_RE = /\$\$[\s\S]*?\$\$|\$[^\n$]*?\$/g;
+
+/**
+ * One bare TeX atom: a command plus any immediately following arguments or
+ * sub/superscripts. One level of brace nesting is supported so
+ * `\frac{1}{\sqrt{LC}}` survives as ONE math span instead of stranding KaTeX an
+ * unterminated `\frac{1}`. Atoms wrap individually (not the whole sentence)
+ * because KaTeX renders each on its own: "use $\omega_0$ always" is readable,
+ * "$use omega_0 always$" would render the prose as italic gibberish.
+ */
+const TEX_ATOM_RE =
+  /\\[a-zA-Z]+(?:\s*\{(?:[^{}\n]|\{[^{}\n]*\})*\}|\s*_\{(?:[^{}\n]|\{[^{}\n]*\})*\}|\s*_[A-Za-z0-9]|\s*\^\{(?:[^{}\n]|\{[^{}\n]*\})*\}|\s*\^[A-Za-z0-9])*/g;
+
+/**
+ * Wrap every bare TeX atom that sits OUTSIDE an existing $…$ span in its own
+ * dollar pair.
+ *
+ * Models regularly write `\omega_0 = 1/\sqrt{LC}` inline in prose despite the
+ * prompt asking for dollars; the tokenizer then finds no `$`, KaTeX never runs,
+ * and the student reads backslash-soup — or worse, a markdown `*` pass eats the
+ * text on both sides. One atom per span renders "ω₀ = 1/√LC" cleanly.
+ */
+export function wrapBareTexAtoms(text: string): string {
+  const src = String(text || '');
+  if (!src.includes('\\')) return src;
+  let out = '';
+  let last = 0;
+  for (const match of src.matchAll(MATH_SPAN_RE)) {
+    const idx = match.index ?? 0;
+    out += src.slice(last, idx).replace(TEX_ATOM_RE, (atom) => `$${atom.trim()}$`);
+    out += match[0];
+    last = idx + match[0].length;
+  }
+  out += src.slice(last).replace(TEX_ATOM_RE, (atom) => `$${atom.trim()}$`);
+  return out;
+}
+
 export function normalizeMathDelimiters(text: string): string {
   // Callbacks, not replacement strings: `$` is an escape character inside a
   // replacement string (and `$$` collapses to `\$` before KaTeX ever sees it),
@@ -41,7 +83,7 @@ export function normalizeMathDelimiters(text: string): string {
   // the delimiter regex mis-attach the opening `\` to the content.
   const wrap = (open: string, close: string) => (_all: string, inner: string) =>
     open + inner.trim() + close;
-  return (
+  const delimitersFixed =
     String(text || '')
       // Display: `\[ … \]` (tolerating a double-escaped `\\[ … \\]`).
       .replace(/\\{1,2}\s*\[([\s\S]*?)\s*\\{1,2}\]/g, wrap('$$', '$$'))
@@ -61,8 +103,11 @@ export function normalizeMathDelimiters(text: string): string {
       // and in every flattened preview.
       .replace(/\$ +([^$\n]+?) +\$/g, (all, inner) =>
         /[=+_\\^\d(\[]|[a-zA-Z]\d|\d[a-zA-Z]/.test(inner.trim()) ? wrap('$', '$')(all, inner) : all
-      )
-  );
+      );
+  // Last pass: atoms with no delimiters at all get their own dollar pair. Runs
+  // after the delimiter passes so it only sees text, never a half-rewritten
+  // match from above.
+  return wrapBareTexAtoms(delimitersFixed);
 }
 
 // ---------------------------------------------------------------------------

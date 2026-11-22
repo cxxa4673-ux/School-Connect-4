@@ -12539,6 +12539,13 @@ Provide JSON:
 
     // Shape-guard (BUG-AI-1): garbage model output falls back to the same
     // general-technique block the no-provider path uses — never an empty {}.
+    // NOTE: this fallback intentionally carries NO `note`. `normalizeExplanation`
+    // reuses `fallback.note` for genuine model success too, so a hard-coded
+    // "no readable explanation" here was stamped on every working answer — a
+    // student could read a fully worked, on-topic solution tagged as boilerplate.
+    // A note appears only on truncated output (explanationNote) or when the
+    // parser rejects the reply (normalizeExplanation synthesises its own honest
+    // one for that case).
     res.json(
       normalizeExplanation({ ...(parseAiJson(result.text) as object), ...(explanationNote ? { note: explanationNote } : {}) }, {
         conceptTitle: `${subject} - Core Concept`,
@@ -12550,7 +12557,6 @@ Provide JSON:
         ],
         shortcutTrick: 'Dimensional analysis: check unit dimensions of given choices to eliminate wrong options immediately.',
         commonPitfall: 'Calculation error or wrong unit conversion.',
-        note: 'The AI model returned no readable explanation, so this is general exam technique — not a worked solution of your question.',
       })
     );
   } catch (err) {
