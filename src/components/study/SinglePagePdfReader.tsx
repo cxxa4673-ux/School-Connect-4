@@ -93,15 +93,15 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
     <div className="rounded-xl border border-slate-300 bg-slate-100 overflow-hidden" aria-label={title}>
       {failed ? (
         <>
-          <p role="alert" className="p-3 text-sm text-slate-700">Single-page reader could not load this PDF. Browser viewer is shown instead; its page layout depends on your browser. <a href={src} target="_blank" rel="noopener noreferrer" className="underline">Open PDF in new tab</a>.</p>
+          <p role="alert" className="p-3 text-sm text-[#1e293b]">Single-page reader could not load this PDF. Browser viewer is shown instead; its page layout depends on your browser. <a href={src} target="_blank" rel="noopener noreferrer" className="underline">Open PDF in new tab</a>.</p>
           <iframe title={title} src={`${src.split('#')[0]}#page=1&view=Fit`} referrerPolicy="no-referrer" className="w-full h-[65vh] bg-white" />
         </>
       ) : (
         <>
-          <div className="flex items-center justify-center gap-4 p-3 text-sm text-slate-800">
-            <button type="button" className="rounded border border-slate-400 px-3 py-2 disabled:opacity-40" onClick={() => setPage(p => p - 1)} disabled={!document || page <= 1}>Previous page</button>
-            <span aria-live="polite">Page {page} of {document?.numPages ?? '…'}</span>
-            <button type="button" className="rounded border border-slate-400 px-3 py-2 disabled:opacity-40" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</button>
+          <div className="flex items-center justify-center gap-2 sm:gap-4 p-3 text-sm">
+            <button type="button" className="rounded border border-[#64748b] bg-white px-3 py-2 font-semibold text-[#1e293b] hover:bg-[#e2e8f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369a1] disabled:cursor-not-allowed disabled:bg-[#e2e8f0] disabled:text-[#475569]" onClick={() => setPage(p => p - 1)} disabled={!document || page <= 1}>Previous page</button>
+            <span className="font-semibold text-[#1e293b] whitespace-nowrap" aria-live="polite">Page {page} of {document?.numPages ?? '…'}</span>
+            <button type="button" className="rounded border border-[#64748b] bg-white px-3 py-2 font-semibold text-[#1e293b] hover:bg-[#e2e8f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369a1] disabled:cursor-not-allowed disabled:bg-[#e2e8f0] disabled:text-[#475569]" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</button>
           </div>
           <div ref={pageArea} className="h-[65vh] overflow-hidden flex justify-center items-center bg-slate-200 p-3">
             <canvas ref={canvas} aria-label={`${title}, page ${page}`} className="bg-white shadow" />
