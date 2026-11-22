@@ -32,6 +32,9 @@ export interface PlatformQuestion {
   explanation?: string;
   authorId?: string;
   createdAt?: string;
+  /** 'repository' when the row came from an activated repository bank (content
+   * lives in this repository, not Supabase) — edit/withdraw are not available. */
+  source?: string;
 }
 
 export interface QuestionDraft {

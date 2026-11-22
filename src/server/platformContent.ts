@@ -26,6 +26,13 @@ import {
   questionFingerprint,
   sanitizeQuestionYear,
 } from '../lib/questionTaxonomy';
+// Repository-backed community banks are metadata-only in Supabase (one activation
+// row per bank), so every route that reads the `questions` table ALSO merges
+// rows from the ACTIVE banks — otherwise the Admin Console shows an empty bank
+// for exactly the content the platform ships and the owner just installed.
+import { repositoryPlatformRows, repositoryPlatformRowsByIds, mergedRepositorySlice } from './repositoryPlatformQuestions';
+import type { ActivationClient } from './repositoryBanks';
+const asRepoClient = (db: unknown) => db as unknown as ActivationClient;
 
 /** Same trim/length rule server.ts uses — kept local so this module stays
  * dependency-free and the pattern cannot drift apart. */
@@ -230,6 +237,36 @@ export function registerPlatformContent(
       return bad(res, 'DB_ERROR', `Bank load nahi hua: ${String(lastErr?.message || '').slice(0,120)}`, 500);
     }
 
+    // Repository-backed banks: activation never copies content into Supabase,
+    // so the DB page alone answers ZERO for e.g. BITSAT — which is exactly what
+    // the owner saw after installing every bank. The repository leg supplies
+    // those rows, mapped to the same shape; DB rows come first, repository
+    // rows after them (stable, documented order).
+    const repoRows = authorId
+      ? []
+      : await repositoryPlatformRows(asRepoClient(db), {
+          exam: filters.exam,
+          subject: filters.subject,
+          chapter: filters.chapter,
+          topic: filters.topic,
+          difficulty: filters.difficulty,
+          year: filters.year,
+          paper: filters.paper,
+          search: filters.search,
+        });
+
+    // Page boundary: repository rows only start once every DB row is served,
+    // so a page that includes them needs the exact DB count. Computed here
+    // (head-only) even when the client asked for `count=none` — the legacy
+    // no-count contract is preserved for the response below.
+    let dbCount = typeof count === 'number' ? count : null;
+    if (repoRows.length && dbCount === null) {
+      const { count: c2, error: e2 } = await buildQuery('id', usedAttempt.del, usedAttempt.order, true);
+      if (!e2 && typeof c2 === 'number') dbCount = c2;
+    }
+    const dbRowsOnPage = ((data as unknown[]) || []).length;
+    const repoSlice = mergedRepositorySlice(repoRows, { dbRowsOnPage, dbCount, offset, limit });
+
     // Same filters, same column ladder, counted head-only — so the badge can
     // never disagree with the list it sits next to.
     let mineTotal: number | null = null;
@@ -241,40 +278,45 @@ export function registerPlatformContent(
       }
     }
 
+    // One mapper for both legs — the repository leg already speaks snake_case.
+    const toClientRow = (r: Record<string, unknown>) => ({
+      id: String(r.id || ''),
+      examType: String(r.exam_type || ''),
+      subject: String(r.subject || ''),
+      chapter: String(r.chapter || ''),
+      topic: String(r.topic || ''),
+      year: Number(r.year) || undefined,
+      shiftOrSet: String(r.shift_or_set || ''),
+      difficulty: String(r.difficulty || ''),
+      questionText: String(r.question_text || ''),
+      questionType: String(r.question_type || 'mcq'),
+      options: Array.isArray(r.options) ? (r.options as string[]).map(String) : [],
+      correctOptionIndex: r.correct_option_index == null ? -1 : Number(r.correct_option_index),
+      // Non-empty only for multi_correct rows — the admin editor renders
+      // those as a checkbox set instead of a single-answer picker.
+      correctOptionIndices: normalizeIndices(r.correct_option_indices),
+      explanation: String(r.explanation || ''),
+      authorId: String(r.author_id || ''),
+      // `updated_at` is the best available stand-in on a deploy that has
+      // not run migration 037 yet (the fallback attempt selects it).
+      createdAt: String(r.created_at || r.updated_at || ''),
+      // 'repository' → the console badges it and hides edit/withdraw: the
+      // content is versioned in this repository, not in Supabase.
+      source: String(r.source || 'supabase'),
+    });
+
     res.json({
       ok: true,
       // `null` = "not counted this time" (count=none); the client keeps its total.
-      total: wantCount ? (count || (data as unknown[])?.length || 0) : null,
+      total: wantCount
+        ? (repoRows.length
+            ? (typeof dbCount === 'number' ? dbCount : 0) + repoRows.length
+            : count || (data as unknown[])?.length || 0)
+        : null,
       counted: wantCount,
       ...(mineTotal === null ? {} : { mineTotal }),
-      questions: ((data as unknown[]) || []).map((r) => {
-        const row = r as Record<string, unknown>;
-        return {
-          id: String(row.id || ''),
-          examType: String(row.exam_type || (row as any).examType || ''),
-          subject: String(row.subject || ''),
-          chapter: String(row.chapter || ''),
-          topic: String(row.topic || ''),
-          year: Number(row.year) || undefined,
-          shiftOrSet: String(row.shift_or_set || ''),
-          difficulty: String(row.difficulty || ''),
-          questionText: String(row.question_text || (row as any).questionText || ''),
-          questionType: String(row.question_type || (row as any).questionType || 'mcq'),
-          options: Array.isArray(row.options) ? (row.options as string[]).map(String) : [],
-          correctOptionIndex: (row.correct_option_index ?? (row as any).correctOptionIndex) == null
-            ? -1 : Number(row.correct_option_index ?? (row as any).correctOptionIndex),
-          // Non-empty only for multi_correct rows — the admin editor renders
-          // those as a checkbox set instead of a single-answer picker.
-          correctOptionIndices: normalizeIndices(
-            row.correct_option_indices ?? (row as any).correctOptionIndices,
-          ),
-          explanation: String(row.explanation || ''),
-          authorId: String(row.author_id || (row as any).authorId || ''),
-          // `updated_at` is the best available stand-in on a deploy that has
-          // not run migration 037 yet (the fallback attempt selects it).
-          createdAt: String(row.created_at || row.updated_at || (row as any).createdAt || ''),
-        };
-      }),
+      ...(repoSlice.length ? { repositoryCount: repoRows.length } : {}),
+      questions: [...((data as Record<string, unknown>[] | null) || []), ...repoSlice].map(toClientRow),
     });
   });
 
@@ -332,7 +374,7 @@ export function registerPlatformContent(
     }
 
     const byKey = new Map<string, { exam: string; subject: string; chapter: string; topic: string; year: number; difficulty: string; n: number }>();
-    for (const r of data as Record<string, unknown>[]) {
+    const foldCombo = (r: Record<string, unknown>) => {
       const combo = {
         exam: sanitizeString(r.exam_type ?? (r as any).examType, 60).trim(),
         subject: sanitizeString(r.subject, 60).trim(),
@@ -346,13 +388,25 @@ export function registerPlatformContent(
       const hit = byKey.get(key);
       if (hit) hit.n += 1;
       else byKey.set(key, { ...combo, n: 1 });
-    }
+    };
+    for (const r of data as Record<string, unknown>[]) foldCombo(r);
+
+    // Repository-backed banks fold their own taxonomy in too — otherwise the
+    // cascading dropdowns never offer BITSAT/MHT CET/… tuples and the admin
+    // can see the exam in the list yet never reach its rows.
+    const repoRows = authorId
+      ? []
+      : await repositoryPlatformRows(asRepoClient(db), {
+          exam: '', subject: '', chapter: '', topic: '', difficulty: '', year: 0, paper: '', search: '',
+        });
+    for (const r of repoRows) foldCombo(r);
 
     res.json({
       ok: true,
       scanned: data.length,
       truncated: data.length >= SCAN_LIMIT,
       combos: Array.from(byKey.values()),
+      ...(repoRows.length ? { repositoryRows: repoRows.length } : {}),
       // Exams the platform SHIPS content for, installed or not. The banked rows
       // only know about exams someone already installed, so on a fresh deploy
       // the Exam filter used to list nothing at all while the "Question banks"
@@ -779,6 +833,13 @@ export function registerPlatformContent(
     for (const r of ((qRows as unknown[]) || [])) {
       const row = r as Record<string, unknown>;
       byId.set(String(row.id || ''), row);
+    }
+    // Repository-backed banks: a composer must be able to publish papers from
+    // the content the platform activated — those ids never exist in the table.
+    // Failures here resolve nothing and the usual "missing" error reports it.
+    const repoById = await repositoryPlatformRowsByIds(asRepoClient(db), ids);
+    for (const [id, row] of repoById) {
+      if (!byId.has(id)) byId.set(id, row);
     }
 
     // A question can disappear between picking it and pressing Publish —
