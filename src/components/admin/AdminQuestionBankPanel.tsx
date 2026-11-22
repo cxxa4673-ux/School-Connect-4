@@ -974,7 +974,7 @@ export const AdminQuestionBankPanel: React.FC = () => {
                       <Button variant="ghost" onClick={() => setEditId('')} className="px-2.5 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs">Cancel</Button>
                     </>
                   ) : q.source === 'repository' ? (
-                    <span className="text-[11px] text-slate-500 italic self-center px-1" title="Repository bank — content is repository me bundled hai. Badla gaya content agli release se sabko milega.">read-only</span>
+                    <span className="text-xs text-slate-500 italic self-center px-1" title="Repository bank — content is repository me bundled hai. Badla gaya content agli release se sabko milega.">read-only</span>
                   ) : (
                     <>
                       <Button variant="ghost" onClick={() => openEdit(q)} title="Edit" aria-label="Edit question" className="p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-slate-400 hover:text-white">
