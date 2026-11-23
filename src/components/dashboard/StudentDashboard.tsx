@@ -427,7 +427,7 @@ export const StudentDashboard: React.FC = () => {
 
         {/* ==================== STAT CARDS (4 across) ==================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Syllabus Completion */}
+          {/* Syllabus Completion — ring left, text right */}
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
@@ -438,25 +438,25 @@ export const StudentDashboard: React.FC = () => {
                 <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
               </div>
             </div>
-            <div className="relative w-20 h-20 mx-auto mb-2">
-              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="none" stroke="slate-800" strokeWidth="8" />
-                <circle cx="50" cy="50" r="40" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
-                <text x="50" y="52" fontSize="13" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
-              </svg>
+            <div className="flex items-center gap-4 mb-3">
+              <div className="relative w-20 h-20 shrink-0">
+                <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="slate-800" strokeWidth="8" />
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
+                  <text x="50" y="52" fontSize="13" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
+                </svg>
+              </div>
+              <div className="text-right">
+                <span className="text-emerald-400 text-xs font-bold block">Completed</span>
+                <span className="text-[10px] text-slate-400 block">Keep going!</span>
+              </div>
             </div>
-            <div className="text-center mb-3">
-              <span className="text-emerald-400 text-[10px] font-bold">Completed</span>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Keep going!</span>
-            </div>
-            <div className="text-center">
-              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold">
-                <span className="flex items-center gap-0.5">↑</span>6% vs last test
-              </span>
+            <div className="text-[10px] text-emerald-300 font-semibold flex items-center gap-0.5">
+              <span>↑</span> <span>6% vs last test</span>
             </div>
           </div>
 
-          {/* Recent Test Accuracy */}
+          {/* Recent Test Accuracy — number left, chart right */}
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg">
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
@@ -467,15 +467,13 @@ export const StudentDashboard: React.FC = () => {
                 <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
               </div>
             </div>
-            <div className="text-center mb-2">
+            <div className="flex items-end gap-2 mb-2">
               <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
             </div>
-            <div className="text-center mb-2">
-              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold">
-                <span className="flex items-center gap-0.5">↑</span>6% vs last test
-              </span>
+            <div className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold mb-2">
+              <span>↑</span> <span>6% vs last test</span>
             </div>
-            <div className="w-full h-8 flex items-end gap-0.5 mt-2">
+            <div className="w-full h-8 flex items-end gap-0.5">
               {[80, 72, 86, 78, 84].map((v, i) => (
                 <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/30" style={{ height: `${v}%` }} />
               ))}
@@ -599,7 +597,7 @@ export const StudentDashboard: React.FC = () => {
             );
           })()}
 
-          {/* Daily Goals — mockup structure: icon + title + fraction + progress bar + checkmark */}
+          {/* Daily Goals — mockup structure: icon left, title + fraction, progress bar, checkmark far right */}
           <div className="lg:col-span-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg shadow-emerald-500/20">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -623,17 +621,20 @@ export const StudentDashboard: React.FC = () => {
                 return (
                   <div key={goal.id} className="group space-y-2">
                     <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-2">
+                      <div className="flex items-center gap-3">
                         <div className="w-6 h-6 rounded bg-slate-800 flex items-center justify-center shrink-0">
                           <Icon className="w-3 h-3 text-emerald-400" />
                         </div>
                         <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
                           {goal.title}
                         </span>
+                        <span className="text-[10px] text-slate-400 font-mono ml-auto">
+                          {goal.completedCount}/{goal.targetCount}
+                        </span>
                       </div>
-                      <span className="text-[10px] text-slate-400 font-mono">
-                        {goal.completedCount}/{goal.targetCount}
-                      </span>
+                      {goal.isDone && (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                      )}
                     </div>
                     <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
                       <div
@@ -641,11 +642,6 @@ export const StudentDashboard: React.FC = () => {
                         style={{ width: `${pct}%` }}
                       />
                     </div>
-                    {goal.isDone && (
-                      <div className="flex justify-end">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                      </div>
-                    )}
                   </div>
                 );
               })}
