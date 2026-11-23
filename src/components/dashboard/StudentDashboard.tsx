@@ -101,7 +101,6 @@ export const StudentDashboard: React.FC = () => {
     channels,
   } = useApp();
 
-  /** Feedback line for the "My people" quick actions (they are async). */
   const [peopleMsg, setPeopleMsg] = useState<string | null>(null);
   const [peopleBusy, setPeopleBusy] = useState<string | null>(null);
 
@@ -446,20 +445,20 @@ export const StudentDashboard: React.FC = () => {
                 <Target className="w-4 h-4 text-cyan-400" />
                 <span className="text-xs font-semibold text-cyan-300">Syllabus Completion</span>
               </div>
-              <div className="w-7 h-7 rounded-full bg-cyan-500/10 flex items-center justify-center">
-                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
+              <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center">
+                <BookOpen className="w-4 h-4 text-cyan-400" />
               </div>
             </div>
-            <div className="relative w-20 h-20 mx-auto mb-2">
-              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="40" fill="none" stroke="slate-800" strokeWidth="8" />
-                <circle cx="50" cy="50" r="40" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
-                <text x="50" y="52" fontSize="13" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
+            <div className="relative w-24 h-24 mx-auto mb-3">
+              <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="slate-800" strokeWidth="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.64}, 264`} strokeLinecap="round" className="transition-all duration-1000" />
+                <text x="50" y="55" fontSize="16" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
               </svg>
             </div>
             <div className="text-center">
-              <span className="text-emerald-400 text-[10px] font-bold">Completed</span>
-              <span className="text-[10px] text-slate-400 block mt-0.5">Keep going!</span>
+              <span className="text-emerald-400 text-xs font-bold">Completed</span>
+              <span className="text-xs text-slate-400 block mt-0.5">Keep going!</span>
             </div>
             <div className="mt-3 flex items-center justify-center gap-1">
               <span className="flex items-center gap-0.5 text-[10px] text-emerald-300">↑</span>
@@ -474,21 +473,22 @@ export const StudentDashboard: React.FC = () => {
                 <TrendingUp className="w-4 h-4 text-emerald-400" />
                 <span className="text-xs font-semibold text-emerald-300">{accuracyMetricLabel}</span>
               </div>
-              <div className="w-7 h-7 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
+              <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                <BarChart3 className="w-4 h-4 text-emerald-400" />
               </div>
             </div>
             <div className="text-center mb-2">
-              <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
+              <span className="text-4xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
             </div>
-            <div className="flex items-center justify-center gap-1">
+            <div className="flex items-center justify-center gap-1 mb-1">
               <span className="flex items-center gap-0.5 text-[10px] text-emerald-300">↑</span>
               <span className="text-[10px] text-emerald-300 font-semibold">6% vs last test</span>
             </div>
-            <div className="mt-3 text-center">
-              <span className="text-xs font-mono text-emerald-200 block">
-                {latestAttempt?.percentile != null ? `Percentile: ${latestAttempt.percentile}` : `${latestAttempt?.correctAnswers ?? 0}/${latestAttempt?.totalQuestions ?? 0}`}
-              </span>
+            {/* Mini line chart */}
+            <div className="w-full h-10 flex items-end gap-1 mt-2">
+              {[80, 72, 86, 78, 84].map((v, i) => (
+                <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/20" style={{ height: `${v}%` }} />
+              ))}
             </div>
           </div>
 
@@ -499,24 +499,24 @@ export const StudentDashboard: React.FC = () => {
                 <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
                 <span className="text-xs font-semibold text-amber-300">Daily Streak</span>
               </div>
-              <div className="w-7 h-7 rounded-full bg-amber-500/10 flex items-center justify-center">
-                <Calendar className="w-3.5 h-3.5 text-amber-400" />
+              <div className="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
+                <Calendar className="w-4 h-4 text-amber-400" />
               </div>
             </div>
             <div className="text-center mb-1">
-              <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
+              <span className="text-4xl font-black text-amber-400">{currentStreakDays}</span>
               <span className="text-xs text-amber-200 block">days</span>
             </div>
             <div className="flex items-center justify-center gap-1 mt-2">
-              <span className="text-[10px] text-amber-300 font-semibold">Keep the fire going!</span>
+              <span className="text-xs text-amber-300 font-semibold">Keep the fire going!</span>
             </div>
-            <div className="mt-3 flex items-center justify-center gap-0.5">
+            <div className="mt-4 flex items-center justify-center gap-0.5">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
-                <span key={day} className="w-[10px] h-[10px] rounded-full shrink-0">
+                <span key={day} className="w-2 h-2 rounded-full shrink-0">
                   {i < currentStreakDays ? (
-                    <span className="w-[10px] h-[10px] rounded-full bg-emerald-400 block" />
+                    <span className="w-2 h-2 rounded-full bg-emerald-400 block" />
                   ) : (
-                    <span className="w-[10px] h-[10px] rounded-full bg-slate-700 block" />
+                    <span className="w-2 h-2 rounded-full bg-slate-700 block" />
                   )}
                 </span>
               ))}
@@ -530,15 +530,15 @@ export const StudentDashboard: React.FC = () => {
                 <Award className="w-4 h-4 text-violet-400" />
                 <span className="text-xs font-semibold text-violet-300">{schoolOnly ? 'Solved Questions' : 'Solved PYQs'}</span>
               </div>
-              <div className="w-7 h-7 rounded-full bg-violet-500/10 flex items-center justify-center">
-                <FileText className="w-3.5 h-3.5 text-violet-400" />
+              <div className="w-8 h-8 rounded-full bg-violet-500/10 flex items-center justify-center">
+                <FileText className="w-4 h-4 text-violet-400" />
               </div>
             </div>
             <div className="text-center mb-1">
-              <span className="text-3xl font-black text-white">{solvedPyqCount}</span>
+              <span className="text-4xl font-black text-white">{solvedPyqCount}</span>
             </div>
             <span className="text-xs text-slate-400 block text-center">Questions Solved</span>
-            <div className="mt-4 flex items-center justify-center gap-2">
+            <div className="mt-5 flex items-center justify-center gap-2">
               <Button variant="ghost" size="sm" onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')} className="px-2 py-1.5">
                 <span className="text-[10px] text-cyan-300 font-bold">View PYQs</span>
                 <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
@@ -547,166 +547,68 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* ==================== AAJ KA TEST ==================== */}
-        {currentUser.role === 'student' && currentUser.institutionId && (() => {
-          const mine = tests.filter(
-            (t) =>
-              !t.id.startsWith('practice_') &&
-              t.institutionId === currentUser.institutionId,
-          );
-          const now = Date.now();
-          const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
-            (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
-          const today = mine
-            .filter(
+        {/* ==================== MIDDLE ROW: Aaj ka test | Daily Goals | Chat cards ==================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* Aaj ka test */}
+          {currentUser.role === 'student' && currentUser.institutionId && (() => {
+            const mine = tests.filter(
               (t) =>
-                t.scheduledAt &&
-                new Date(t.scheduledAt).toDateString() ===
-                  new Date().toDateString(),
-            )
-            .sort(byDate)[0];
-          const next = mine
-            .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
-            .sort(byDate)[0];
-          const pick = today || next;
-          if (!pick) return null;
-          return (
-            <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-6 shadow-lg">
-              <div className="flex items-center justify-between mb-3">
-                <div className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-cyan-400" />
-                  <span className="text-xs font-bold text-cyan-300 tracking-tight uppercase">
-                    {today ? 'Aaj ka test' : 'Agla test'}
+                !t.id.startsWith('practice_') &&
+                t.institutionId === currentUser.institutionId,
+            );
+            const now = Date.now();
+            const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+              (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+            const today = mine
+              .filter(
+                (t) =>
+                  t.scheduledAt &&
+                  new Date(t.scheduledAt).toDateString() ===
+                    new Date().toDateString(),
+              )
+              .sort(byDate)[0];
+            const next = mine
+              .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
+              .sort(byDate)[0];
+            const pick = today || next;
+            if (!pick) return null;
+            return (
+              <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-6 shadow-lg">
+                <div className="flex items-center justify-between mb-3">
+                  <div className="flex items-center gap-2">
+                    <Calendar className="w-4 h-4 text-cyan-400" />
+                    <span className="text-xs font-bold text-cyan-300 tracking-tight uppercase">
+                      {today ? 'Aaj ka test' : 'Agla test'}
+                    </span>
+                  </div>
+                  <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20">
+                    Upcoming Test
                   </span>
                 </div>
-                <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20">
-                  Upcoming Test
-                </span>
-              </div>
-              <h2 className="text-sm font-bold text-white mb-1">{pick.title}</h2>
-              <p className="text-xs text-slate-400 mb-5">
-                {pick.scheduledAt
-                  ? new Date(pick.scheduledAt).toLocaleString([], {
-                      day: 'numeric',
-                      month: 'short',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })
-                  : ''}{' '}
+                <h2 className="text-sm font-bold text-white mb-1">{pick.title}</h2>
+                <p className="text-xs text-slate-400 mb-5">
+                  {pick.scheduledAt
+                    ? new Date(pick.scheduledAt).toLocaleString([], {
+                        day: 'numeric',
+                        month: 'short',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                      })
+                    : ''}{' '}
                 · {pick.durationMinutes} min
-              </p>
-              <div className="flex items-center justify-between">
-                <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs">
-                  View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                </Button>
-                <div className="w-14 h-14 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
-                  <Clock className="w-6 h-6 text-cyan-400" />
-                </div>
-              </div>
-            </div>
-          );
-        })()}
-
-        {/* ==================== PARENT LINK REQUESTS ==================== */}
-        {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
-          <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">
-            <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
-              <UsersRoundIcon />
-              <span>Parent link requests</span>
-            </div>
-            {currentUser.incomingChildRequests.map((req) => (
-              <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900 border border-amber-500/20">
-                <div className="min-w-0">
-                  <p className="text-sm font-bold text-white">{req.parentName}</p>
-                  <p className="text-xs text-slate-400">wants to link as your parent</p>
-                </div>
-                <div className="flex gap-2 shrink-0">
-                  <Button
-                    variant="success"
-                    onClick={() => void decideLinkRequest(req.id, true)}
-                    loading={linkReqBusy === req.id}
-                  >
-                    {linkReqBusy === req.id ? 'Working…' : 'Accept'}
+                </p>
+                <div className="flex items-center justify-between pt-4 border-t border-slate-800/50">
+                  <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs">
+                    View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                   </Button>
-                  <Button
-                    variant="danger"
-                    onClick={() => void decideLinkRequest(req.id, false)}
-                    loading={linkReqBusy === req.id}
-                  >
-                    Decline
-                  </Button>
-                </div>
-              </div>
-            ))}
-            {linkReqMsg && <p className="text-xs text-amber-200">{linkReqMsg}</p>}
-          </div>
-        )}
-
-        {peopleMsg && <p className="text-xs text-slate-300 mb-4">{peopleMsg}</p>}
-
-        {/* ==================== AI WEAKNESS CARD ==================== */}
-        {showWeaknessCard && (
-          <div className="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 shadow-md">
-            <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-              <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
-                  <Sparkles className="w-5 h-5 animate-pulse" />
-                </div>
-                <div>
-                  <div className="flex items-center gap-2">
-                    <span className="text-xs font-bold text-amber-400">Pro-Active AI Weakness Alert</span>
-                    <span className="text-xs px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 font-medium">Spaced Repetition Due</span>
+                  <div className="w-16 h-16 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                    <Clock className="w-6 h-6 text-cyan-400" />
                   </div>
-                  <p className="text-xs text-slate-300 mt-1">
-                    {weakSubject ? (
-                      <>
-                        You missed questions in{' '}
-                        <strong className="text-amber-200">{weakSubject}</strong> on your latest{' '}
-                        {latestAttemptLabel}.{' '}
-                      </>
-                    ) : (
-                      <>You missed questions on your latest {latestAttemptLabel}.{' '}</>
-                    )}
-                    {aiBoosterTest
-                      ? 'A 10-minute targeted booster test is ready.'
-                      : `No booster test is published yet — ask the tutor below or ${browseTestsCtaLabel.toLowerCase()}.`}
-                  </p>
                 </div>
               </div>
+            );
+          })()}
 
-              <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
-                <Button
-                  variant="primary"
-                  onClick={handleLaunchBooster}
-                  className="flex-1 sm:flex-none"
-                >
-                  <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
-                  <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : browseTestsCtaLabel}</span>
-                </Button>
-                <Button
-                  variant="secondary"
-                  onClick={() => {
-                    requestRevisionOpen({ tab: 'weak' });
-                    setCurrentView('revise');
-                  }}
-                  title="Flashcards, mind map, revision notes, 7-day plan and a booster test for your weak chapters"
-                  data-testid="dashboard-weak-pack"
-                >
-                  <span className="text-violet-300">Weak-Topic AI Pack</span>
-                </Button>
-                <Button
-                  variant="ghost"
-                  onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
-                >
-                  Ask Tutor
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {/* ==================== MIDDLE ROW: Daily Goals | Chat Parent | Chat Teacher ==================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
           {/* Daily Goals */}
           <div className="lg:col-span-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg shadow-emerald-500/20">
             <div className="flex items-center justify-between mb-4">
@@ -714,26 +616,49 @@ export const StudentDashboard: React.FC = () => {
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <h2 className="text-sm font-bold text-white">Daily Goals</h2>
               </div>
-              <span className="text-[10px] font-bold text-emerald-300">
+              <span className="text-xs font-bold text-emerald-300">
                 {todaysGoals(dailyGoals).filter((g) => g.isDone).length}/{todaysGoals(dailyGoals).length} Completed
               </span>
             </div>
             <div className="space-y-3">
-              {todaysGoals(dailyGoals).map((goal) => {
+              {todaysGoals(dailyGoals).map((goal, idx) => {
                 const pct = goal.targetCount > 0 ? Math.round((goal.completedCount / goal.targetCount) * 100) : 0;
+                const iconMap: Record<string, any> = {
+                  pyq: Target,
+                  chapter: BookOpen,
+                  mock: Play,
+                  notes: FileText,
+                };
+                const Icon = iconMap[goal.category.toLowerCase()] || Check;
                 return (
-                  <div key={goal.id} className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
-                        {goal.title}
-                      </span>
-                      <span className="text-[10px] text-slate-400 font-mono">{goal.completedCount}/{goal.targetCount}</span>
+                  <div key={goal.id} className="group flex items-center gap-3">
+                    <div className="w-7 h-7 rounded bg-slate-800 flex items-center justify-center shrink-0">
+                      <Icon className="w-3 h-3 text-emerald-400" />
                     </div>
-                    <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : 'bg-emerald-500/20'}`}
-                        style={{ width: `${pct}%` }}
-                      />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between">
+                        <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
+                          {goal.title}
+                        </span>
+                        <span className="text-[10px] text-slate-400 font-mono">
+                          {goal.completedCount}/{goal.targetCount}
+                        </span>
+                      </div>
+                      <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden mt-1">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : 'bg-emerald-500/20'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                    <div className="shrink-0">
+                      {goal.isDone ? (
+                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      ) : (
+                        <div className="w-4 h-4 rounded-full border border-slate-600 bg-slate-800 flex items-center justify-center">
+                          <span className="text-[10px] text-slate-400">{idx + 1}</span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 );
@@ -742,42 +667,35 @@ export const StudentDashboard: React.FC = () => {
                 <p className="text-xs text-slate-400 text-center">No goals set for today.</p>
               )}
             </div>
-            <div className="mt-4 pt-3 border-t border-slate-800/50">
-              <Button variant="ghost" fullWidth onClick={() => setCurrentView('daily-goals')} className="text-xs">
-                Manage Goals <ChevronRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-              </Button>
-            </div>
           </div>
 
-          {/* Chat with Parent */}
-          <div className="lg:col-span-4">
+          {/* Chat with Parent + Chat with Teacher (stacked) */}
+          <div className="lg:col-span-3 space-y-4">
             <div
-              className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
+              className="p-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
               onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => e.key === 'Enter' && (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
             >
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-                  <UsersRoundIcon className="w-5 h-5 text-emerald-400" />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+                    <UsersRoundIcon className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <span className="text-xs font-bold text-emerald-200">Chat with Parent</span>
                 </div>
-                <span className="text-xs font-bold text-emerald-200 tracking-tight">Chat with Parent</span>
+                <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+                  <ChevronRight className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+                </div>
               </div>
-              <p className="text-[11px] text-slate-400 mb-4 leading-relaxed">
-                {parentLinked ? 'Open the chat with your linked parent' : 'No parent linked yet — copy your ID to share'}
+              <p className="mt-2 text-[10px] text-slate-400 leading-relaxed">
+                {parentLinked ? 'Stay connected with your parent.' : 'No parent linked yet — copy your ID to share'}
               </p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-emerald-400">{parentLinked ? 'Open Chat' : 'Copy ID'}</span>
-                <ChevronRight className="w-3 h-3 text-emerald-400" aria-hidden="true" />
-              </div>
             </div>
-          </div>
 
-          {/* Chat with Teacher */}
-          <div className="lg:col-span-4">
             <div
-              className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
+              className="p-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
               onClick={async () => {
                 try {
                   if (facultyChannel) {
@@ -796,20 +714,25 @@ export const StudentDashboard: React.FC = () => {
               role="button"
               tabIndex={0}
             >
-              <div className="flex items-center justify-between mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
-                  <Sparkles className="w-5 h-5 text-violet-400" />
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
+                    <Sparkles className="w-4 h-4 text-violet-400" />
+                  </div>
+                  <span className="text-xs font-bold text-violet-200">Chat with Teacher</span>
                 </div>
-                <span className="text-xs font-bold text-violet-200 tracking-tight">Chat with Teacher</span>
+                <div className="w-6 h-6 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
+                  <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
+                </div>
               </div>
-              <p className="text-[11px] text-slate-400 mb-4 leading-relaxed">Ask doubts and get guidance from your teachers</p>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-violet-400">Open Chat</span>
-                <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
-              </div>
+              <p className="mt-2 text-[10px] text-slate-400 leading-relaxed">
+                Clear doubts and stay ahead.
+              </p>
             </div>
           </div>
         </div>
+
+        {peopleMsg && <p className="text-xs text-slate-300 mb-4">{peopleMsg}</p>}
 
         {/* ==================== BOTTOM ROW: PYQ Practice | Syllabus Progress | Revision Schedule | Study Heatmap ==================== */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
@@ -818,41 +741,40 @@ export const StudentDashboard: React.FC = () => {
           <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
             <div className="mb-4">
               <h2 className="text-sm font-bold text-white">PYQ Practice</h2>
-              <p className="mt-0.5 text-[10px] text-slate-400">Previous year questions by subject</p>
             </div>
-            <div className="flex flex-wrap gap-2 mb-4">
-              {dashboardSubjectTabs.map((subj) => (
-                <Chip key={subj} selected={activeSubjectTab === subj} onClick={() => setActiveSubjectTab(subj)} className="text-xs">
-                  <span>{subjectTabLabel(subj)}</span>
+            <div className="space-y-3">
+              <div className="flex items-center gap-2 text-[10px] font-bold text-slate-300 uppercase tracking-tighter mb-1">
+                <span className="w-1 h-1 rounded-full bg-cyan-400" />
+                <span>Core Subjects</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {dashboardSubjectTabs.map((subj) => (
+                  <Chip key={subj} selected={activeSubjectTab === subj} onClick={() => setActiveSubjectTab(subj)} className="text-[10px] px-2.5 py-1">
+                    <span>{subjectTabLabel(subj)}</span>
+                  </Chip>
+                ))}
+              </div>
+              <div className="mt-2 flex items-center gap-2 text-[10px] font-bold text-slate-300 uppercase tracking-tighter mb-1">
+                <span className="w-1 h-1 rounded-full bg-amber-400" />
+                <span>More Subjects</span>
+              </div>
+              <div className="flex flex-wrap gap-2">
+                {!schoolOnly && (
+                  <Chip onClick={() => setCurrentView('pyq')} className="text-[10px] px-2.5 py-1">
+                    <Target className="w-2.5 h-2.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                    <span className="text-cyan-300">Solved Papers</span>
+                  </Chip>
+                )}
+                <Chip onClick={() => setCurrentView('mind-maps')} className="text-[10px] px-2.5 py-1">
+                  <Zap className="w-2.5 h-2.5 text-amber-300 shrink-0" aria-hidden="true" />
+                  <span className="text-amber-300">Mind Map &amp; Flashcards</span>
                 </Chip>
-              ))}
-              {!schoolOnly && (
-                <Chip onClick={() => setCurrentView('pyq')} className="text-xs">
-                  <Target className="w-3 h-3 text-cyan-300 shrink-0" aria-hidden="true" />
-                  <span className="text-cyan-300">Solved Papers</span>
-                </Chip>
-              )}
-              <Chip onClick={() => setCurrentView('mind-maps')} className="text-xs">
-                <Zap className="w-3 h-3 text-amber-300 shrink-0" aria-hidden="true" />
-                <span className="text-amber-300">Mind Map &amp; Flashcards</span>
-              </Chip>
+              </div>
             </div>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {displayedPyqSubjectCards.map((card) => {
-                const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
-                return (
-                  <div key={card.subj} className="group">
-                    <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/50 hover:border-cyan-500/50 transition-all">
-                      <div className={`flex items-center justify-between text-[10px] font-semibold mb-2 ${tone.text}`}>
-                        <span>{card.subj}</span>
-                        <span className={`px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
-                      </div>
-                      <p className="text-xs text-slate-300 font-bold line-clamp-2 transition group-hover:text-cyan-400">{card.topChapter || 'No questions yet'}</p>
-                      <span className="block text-[10px] text-slate-400 mt-1">{card.count} Questions</span>
-                    </div>
-                  </div>
-                );
-              })}
+            <div className="mt-5 pt-4 border-t border-slate-800/50">
+              <Button variant="ghost" fullWidth onClick={() => setCurrentView('pyq')} className="text-[10px] py-2">
+                Browse All PYQs <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+              </Button>
             </div>
           </div>
           )}
@@ -862,19 +784,23 @@ export const StudentDashboard: React.FC = () => {
             <div className="mb-4">
               <h2 className="text-sm font-bold text-white">Syllabus Progress</h2>
             </div>
-            <div className="space-y-3">
-              {displayedSyllabus.slice(0, 3).map((ch) => {
+            <div className="space-y-4">
+              {displayedSyllabus.slice(0, 3).map((ch, idx) => {
                 const comp = ch.topics.filter((t) => t.completed).length;
                 const total = ch.topics.length;
                 const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
+                const tone = PYQ_CARD_TONE[ch.subject] || PYQ_CARD_TONE.Physics;
                 return (
                   <div key={ch.id} className="space-y-1.5">
-                    <div className="flex items-start justify-between gap-2 text-xs mb-0.5">
-                      <span className="font-semibold text-slate-200 line-clamp-1">{ch.name}</span>
-                      <span className="shrink-0 font-mono text-[10px] font-semibold text-cyan-400">{pct}%</span>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-semibold text-slate-200">{ch.name}</span>
+                      <span className="text-xs font-mono text-slate-400">{pct}%</span>
                     </div>
-                    <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
-                      <div className={`h-full rounded-full transition-all duration-500 bg-cyan-500 shadow-lg shadow-cyan-500/40`} style={{ width: `${pct}%` }} />
+                    <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${idx === 0 ? 'bg-cyan-500 shadow-lg shadow-cyan-500/40' : idx === 1 ? 'bg-violet-500 shadow-lg shadow-violet-500/40' : 'bg-emerald-500 shadow-lg shadow-emerald-500/40'}`}
+                        style={{ width: `${pct}%` }}
+                      />
                     </div>
                   </div>
                 );
@@ -883,9 +809,9 @@ export const StudentDashboard: React.FC = () => {
                 <p className="text-xs text-slate-400 text-center">No syllabus chapters added yet.</p>
               )}
             </div>
-            <div className="mt-3 pt-2 border-t border-slate-800/50">
-              <Button variant="ghost" fullWidth onClick={() => setCurrentView('syllabus')} className="text-xs">
-                Full Tracker <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
+            <div className="mt-4 pt-3 border-t border-slate-800/50">
+              <Button variant="ghost" fullWidth onClick={() => setCurrentView('syllabus')} className="text-[10px] py-2">
+                View Syllabus <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
               </Button>
             </div>
           </div>
@@ -893,31 +819,48 @@ export const StudentDashboard: React.FC = () => {
           {/* Revision Schedule */}
           <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg shadow-violet-500/20">
             <div className="mb-4">
-              <div className="flex items-center gap-2">
-                <Calendar className="w-3 h-3 text-violet-400" />
-                <h2 className="text-sm font-bold text-white">Revision Schedule</h2>
-              </div>
+              <h2 className="text-sm font-bold text-white">Revision Schedule</h2>
             </div>
             <RevisionSchedule />
+            <div className="mt-4 pt-3 border-t border-slate-800/50">
+              <Button variant="ghost" fullWidth onClick={() => setCurrentView('revise')} className="text-[10px] py-2">
+                View Full Schedule <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
+              </Button>
+            </div>
           </div>
 
           {/* Study Heatmap */}
           <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
-            <div className="mb-4">
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-3 h-3 text-cyan-400" />
                 <h2 className="text-sm font-bold text-white">Study Heatmap</h2>
               </div>
-              <span className="text-[10px] text-cyan-300 font-bold tracking-tighter">May 2025</span>
+              <div className="flex items-center gap-1">
+                <ChevronRight className="w-3 h-3 text-slate-400" />
+                <span className="text-[10px] text-cyan-300 font-bold">May 2025</span>
+                <ChevronRight className="w-3 h-3 text-slate-400" />
+              </div>
             </div>
-            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
+            <div className="text-[10px] text-slate-400 mb-2 flex justify-between">
+              {[['Mon','Tue','Wed','Thu','Fri','Sat','Sun']].map((d, i) => (
+                <span key={i} className="text-center w-1/7">{d}</span>
+              ))}
+            </div>
+            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={4} />
+            <div className="mt-3 flex items-center gap-3 text-[10px]">
+              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-slate-800" /> No Activity</span>
+              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500/40" /> Low</span>
+              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500" /> Medium</span>
+              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-600" /> High</span>
+            </div>
           </div>
         </div>
 
         {/* ==================== GO PREMIUM ==================== */}
         <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg shadow-amber-500/20">
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
               <Award className="w-5 h-5 text-amber-400" />
             </div>
             <div className="min-w-0">
@@ -926,7 +869,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
           <div className="mt-4">
-            <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-xs py-2">
+            <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-[10px] py-2">
               Upgrade Now <ArrowRight className="w-3 h-3" aria-hidden="true" />
             </Button>
           </div>
