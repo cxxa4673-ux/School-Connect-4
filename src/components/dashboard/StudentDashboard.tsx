@@ -418,7 +418,6 @@ export const StudentDashboard: React.FC = () => {
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
-            {/* JEE Target chip */}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-900/30 border border-cyan-500/30">
               <Target className="w-3 h-3 text-cyan-400" />
               <div className="text-left">
@@ -426,7 +425,6 @@ export const StudentDashboard: React.FC = () => {
                 <span className="text-[10px] text-cyan-200">99+ Percentile</span>
               </div>
             </div>
-            {/* Student ID chip */}
             <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/50 border border-slate-700">
               <FileText className="w-3 h-3 text-slate-400" />
               <div className="text-left">
@@ -442,125 +440,111 @@ export const StudentDashboard: React.FC = () => {
         {/* ==================== STAT CARDS (4 across) ==================== */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {/* Syllabus Completion */}
-          <AnimatedCard
-            onClick={() => setCurrentView('syllabus')}
-            className="h-full min-h-[200px] p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 shadow-lg shadow-cyan-500/20 cursor-pointer hover:shadow-cyan-500/40 transition-all duration-300"
-          >
-            <div className="flex items-center justify-between mb-4">
+          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Target className="w-4 h-4 text-cyan-400" />
                 <span className="text-xs font-semibold text-cyan-300">Syllabus Completion</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center">
-                <BookOpen className="w-4 h-4 text-cyan-400" />
+              <div className="w-7 h-7 rounded-full bg-cyan-500/10 flex items-center justify-center">
+                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
               </div>
             </div>
-            <div className="relative w-24 h-24 mx-auto mb-3">
-              <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="slate-800" strokeWidth="8" />
-                <circle cx="50" cy="50" r="42" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.64}, 264`} strokeLinecap="round" className="transition-all duration-1000" />
-                <text x="50" y="55" fontSize="16" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
+            <div className="relative w-20 h-20 mx-auto mb-2">
+              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="slate-800" strokeWidth="8" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
+                <text x="50" y="52" fontSize="13" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
               </svg>
             </div>
             <div className="text-center">
-              <span className="text-emerald-400 text-xs font-bold">Completed</span>
-              <span className="text-xs text-slate-400 ml-1">Keep going!</span>
+              <span className="text-emerald-400 text-[10px] font-bold">Completed</span>
+              <span className="text-[10px] text-slate-400 block mt-0.5">Keep going!</span>
             </div>
-            <div className="mt-3 flex items-center justify-center gap-1 text-[10px] text-emerald-300">
-              <span className="flex items-center gap-0.5">↑</span>
-              <span>6% vs last test</span>
+            <div className="mt-3 flex items-center justify-center gap-1">
+              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300">↑</span>
+              <span className="text-[10px] text-emerald-300 font-semibold">6% vs last test</span>
             </div>
-          </AnimatedCard>
+          </div>
 
           {/* Recent Test Accuracy */}
-          <AnimatedCard
-            onClick={() => setCurrentView('test-series')}
-            className="h-full min-h-[200px] p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
-          >
-            <div className="flex items-center justify-between mb-4">
+          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-4 h-4 text-emerald-400" />
                 <span className="text-xs font-semibold text-emerald-300">{accuracyMetricLabel}</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <BarChart3 className="w-4 h-4 text-emerald-400" />
+              <div className="w-7 h-7 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
               </div>
             </div>
-            <div className="text-center">
+            <div className="text-center mb-2">
               <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
             </div>
-            <div className="mt-3 flex items-center justify-center gap-1 text-[10px] text-emerald-300">
-              <span className="flex items-center gap-0.5">↑</span>
-              <span>6% vs last test</span>
+            <div className="flex items-center justify-center gap-1">
+              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300">↑</span>
+              <span className="text-[10px] text-emerald-300 font-semibold">6% vs last test</span>
             </div>
-            <div className="mt-2 text-center">
-              <span className="text-xs font-mono text-emerald-200">
+            <div className="mt-3 text-center">
+              <span className="text-xs font-mono text-emerald-200 block">
                 {latestAttempt?.percentile != null ? `Percentile: ${latestAttempt.percentile}` : `${latestAttempt?.correctAnswers ?? 0}/${latestAttempt?.totalQuestions ?? 0}`}
               </span>
             </div>
-          </AnimatedCard>
+          </div>
 
           {/* Daily Streak */}
-          <AnimatedCard
-            onClick={() => setCurrentView('daily-goals')}
-            className="h-full min-h-[200px] p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 shadow-lg shadow-amber-500/20 cursor-pointer hover:shadow-amber-500/40 transition-all duration-300"
-          >
-            <div className="flex items-center justify-between mb-4">
+          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
                 <span className="text-xs font-semibold text-amber-300">Daily Streak</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
-                <Calendar className="w-4 h-4 text-amber-400" />
+              <div className="w-7 h-7 rounded-full bg-amber-500/10 flex items-center justify-center">
+                <Calendar className="w-3.5 h-3.5 text-amber-400" />
               </div>
             </div>
-            <div className="text-center">
+            <div className="text-center mb-1">
               <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
-              <span className="text-xs text-amber-200">days</span>
+              <span className="text-xs text-amber-200 block">days</span>
             </div>
-            <div className="mt-3 flex items-center justify-center gap-1 text-[10px] text-amber-300">
-              <span>Keep the fire going!</span>
+            <div className="flex items-center justify-center gap-1 mt-2">
+              <span className="text-[10px] text-amber-300 font-semibold">Keep the fire going!</span>
             </div>
-            <div className="mt-3 flex items-center justify-center gap-1">
+            <div className="mt-3 flex items-center justify-center gap-0.5">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
-                <span key={day} className="w-2 h-2 rounded-full shrink-0">
+                <span key={day} className="w-[10px] h-[10px] rounded-full shrink-0">
                   {i < currentStreakDays ? (
-                    <span className="w-2 h-2 rounded-full bg-emerald-400" />
+                    <span className="w-[10px] h-[10px] rounded-full bg-emerald-400 block" />
                   ) : (
-                    <span className="w-2 h-2 rounded-full bg-slate-700" />
+                    <span className="w-[10px] h-[10px] rounded-full bg-slate-700 block" />
                   )}
                 </span>
               ))}
             </div>
-          </AnimatedCard>
+          </div>
 
           {/* Solved PYQs */}
-          <AnimatedCard
-            onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
-            className="h-full min-h-[200px] p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
-          >
-            <div className="flex items-center justify-between mb-4">
+          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg">
+            <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2">
                 <Award className="w-4 h-4 text-violet-400" />
                 <span className="text-xs font-semibold text-violet-300">{schoolOnly ? 'Solved Questions' : 'Solved PYQs'}</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-violet-500/10 flex items-center justify-center">
-                <FileText className="w-4 h-4 text-violet-400" />
+              <div className="w-7 h-7 rounded-full bg-violet-500/10 flex items-center justify-center">
+                <FileText className="w-3.5 h-3.5 text-violet-400" />
               </div>
             </div>
-            <div className="text-center">
+            <div className="text-center mb-1">
               <span className="text-3xl font-black text-white">{solvedPyqCount}</span>
             </div>
-            <div className="mt-1 text-center">
-              <span className="text-xs text-slate-400">Questions Solved</span>
-            </div>
-            <div className="mt-3 flex items-center justify-center gap-2">
+            <span className="text-xs text-slate-400 block text-center">Questions Solved</span>
+            <div className="mt-4 flex items-center justify-center gap-2">
               <Button variant="ghost" size="sm" onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')} className="px-2 py-1.5">
                 <span className="text-[10px] text-cyan-300 font-bold">View PYQs</span>
                 <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
               </Button>
             </div>
-          </AnimatedCard>
+          </div>
         </div>
 
         {/* ==================== AAJ KA TEST ==================== */}
@@ -588,7 +572,7 @@ export const StudentDashboard: React.FC = () => {
           if (!pick) return null;
           return (
             <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-6 shadow-lg">
-              <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
                   <Calendar className="w-4 h-4 text-cyan-400" />
                   <span className="text-xs font-bold text-cyan-300 tracking-tight uppercase">
@@ -600,7 +584,7 @@ export const StudentDashboard: React.FC = () => {
                 </span>
               </div>
               <h2 className="text-sm font-bold text-white mb-1">{pick.title}</h2>
-              <p className="text-xs text-slate-400 mb-4">
+              <p className="text-xs text-slate-400 mb-5">
                 {pick.scheduledAt
                   ? new Date(pick.scheduledAt).toLocaleString([], {
                       day: 'numeric',
@@ -615,7 +599,7 @@ export const StudentDashboard: React.FC = () => {
                 <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs">
                   View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                 </Button>
-                <div className="w-16 h-16 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                <div className="w-14 h-14 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
                   <Clock className="w-6 h-6 text-cyan-400" />
                 </div>
               </div>
@@ -721,9 +705,52 @@ export const StudentDashboard: React.FC = () => {
           </div>
         )}
 
-        {/* ==================== CHAT CARDS (Parent + Teacher) ==================== */}
+        {/* ==================== MIDDLE ROW: Daily Goals | Chat Parent | Chat Teacher ==================== */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-          <div className="lg:col-span-5">
+          {/* Daily Goals */}
+          <div className="lg:col-span-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg shadow-emerald-500/20">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <h2 className="text-sm font-bold text-white">Daily Goals</h2>
+              </div>
+              <span className="text-[10px] font-bold text-emerald-300">
+                {todaysGoals(dailyGoals).filter((g) => g.isDone).length}/{todaysGoals(dailyGoals).length} Completed
+              </span>
+            </div>
+            <div className="space-y-3">
+              {todaysGoals(dailyGoals).map((goal) => {
+                const pct = goal.targetCount > 0 ? Math.round((goal.completedCount / goal.targetCount) * 100) : 0;
+                return (
+                  <div key={goal.id} className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
+                        {goal.title}
+                      </span>
+                      <span className="text-[10px] text-slate-400 font-mono">{goal.completedCount}/{goal.targetCount}</span>
+                    </div>
+                    <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : 'bg-emerald-500/20'}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                  </div>
+                );
+              })}
+              {todaysGoals(dailyGoals).length === 0 && (
+                <p className="text-xs text-slate-400 text-center">No goals set for today.</p>
+              )}
+            </div>
+            <div className="mt-4 pt-3 border-t border-slate-800/50">
+              <Button variant="ghost" fullWidth onClick={() => setCurrentView('daily-goals')} className="text-xs">
+                Manage Goals <ChevronRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+              </Button>
+            </div>
+          </div>
+
+          {/* Chat with Parent */}
+          <div className="lg:col-span-4">
             <div
               className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
               onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
@@ -746,6 +773,8 @@ export const StudentDashboard: React.FC = () => {
               </div>
             </div>
           </div>
+
+          {/* Chat with Teacher */}
           <div className="lg:col-span-4">
             <div
               className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
@@ -782,121 +811,54 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* ==================== DAILY GOALS ==================== */}
-        <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 p-6">
-          <div className="flex items-center justify-between mb-4">
-            <div className="flex items-center gap-2">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-              <h2 className="text-sm font-bold text-white">Daily Goals</h2>
+        {/* ==================== BOTTOM ROW: PYQ Practice | Syllabus Progress | Revision Schedule | Study Heatmap ==================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          {/* PYQ Practice */}
+          {!schoolOnly && (
+          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
+            <div className="mb-4">
+              <h2 className="text-sm font-bold text-white">PYQ Practice</h2>
+              <p className="mt-0.5 text-[10px] text-slate-400">Previous year questions by subject</p>
             </div>
-            <span className="text-[10px] font-bold text-emerald-300">
-              {todaysGoals(dailyGoals).filter((g) => g.isDone).length}/{todaysGoals(dailyGoals).length} Completed
-            </span>
-          </div>
-          <div className="space-y-3">
-            {todaysGoals(dailyGoals).map((goal) => (
-              <div key={goal.id} className="group">
-                <Button
-                  variant={goal.isDone ? 'ghost' : 'secondary'}
-                  fullWidth
-                  align="left"
-                  aria-pressed={goal.isDone}
-                  onClick={() => handleToggleGoal(goal.id)}
-                  className="justify-between gap-3 px-4 py-3 rounded-2xl border transition-all hover:border-emerald-500/50"
-                >
-                  <div className="flex items-center gap-3 w-full">
-                    <div
-                      className={`w-5 h-5 rounded flex items-center justify-center border transition shrink-0 ${goal.isDone ? 'bg-emerald-500 border-emerald-500 text-white' : 'border-slate-600 bg-slate-800'}`}
-                    >
-                      {goal.isDone && <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
-                    </div>
-                    <div className="min-w-0">
-                      <span className={`block text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>{goal.title}</span>
-                      <span className="block text-[10px] text-slate-400 font-mono">{goal.completedCount}/{goal.targetCount} {goal.unit}</span>
+            <div className="flex flex-wrap gap-2 mb-4">
+              {dashboardSubjectTabs.map((subj) => (
+                <Chip key={subj} selected={activeSubjectTab === subj} onClick={() => setActiveSubjectTab(subj)} className="text-xs">
+                  <span>{subjectTabLabel(subj)}</span>
+                </Chip>
+              ))}
+              {!schoolOnly && (
+                <Chip onClick={() => setCurrentView('pyq')} className="text-xs">
+                  <Target className="w-3 h-3 text-cyan-300 shrink-0" aria-hidden="true" />
+                  <span className="text-cyan-300">Solved Papers</span>
+                </Chip>
+              )}
+              <Chip onClick={() => setCurrentView('mind-maps')} className="text-xs">
+                <Zap className="w-3 h-3 text-amber-300 shrink-0" aria-hidden="true" />
+                <span className="text-amber-300">Mind Map &amp; Flashcards</span>
+              </Chip>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              {displayedPyqSubjectCards.map((card) => {
+                const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
+                return (
+                  <div key={card.subj} className="group">
+                    <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/50 hover:border-cyan-500/50 transition-all">
+                      <div className={`flex items-center justify-between text-[10px] font-semibold mb-2 ${tone.text}`}>
+                        <span>{card.subj}</span>
+                        <span className={`px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
+                      </div>
+                      <p className="text-xs text-slate-300 font-bold line-clamp-2 transition group-hover:text-cyan-400">{card.topChapter || 'No questions yet'}</p>
+                      <span className="block text-[10px] text-slate-400 mt-1">{card.count} Questions</span>
                     </div>
                   </div>
-                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">{goal.category}</span>
-                </Button>
-              </div>
-            ))}
-            {todaysGoals(dailyGoals).length === 0 && (
-              <p className="text-xs text-slate-400 text-center">No goals set for today.</p>
-            )}
-          </div>
-          <div className="mt-4">
-            <Button variant="ghost" fullWidth onClick={() => setCurrentView('daily-goals')} className="text-xs">
-              Manage Goals <ChevronRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
-
-        {/* ==================== BOTTOM GRID ==================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-4 gap-4">
-          {/* Left column: PYQ Practice + Go Premium stacked */}
-          <div className="lg:col-span-1 space-y-4">
-            {/* PYQ Practice */}
-            {!schoolOnly && (
-            <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
-              <div className="mb-4">
-                <h2 className="text-sm font-bold text-white">PYQ Practice</h2>
-                <p className="mt-0.5 text-xs text-slate-400">Previous year questions by subject</p>
-              </div>
-              <div className="flex flex-wrap gap-2 mb-3">
-                {dashboardSubjectTabs.map((subj) => (
-                  <Chip key={subj} selected={activeSubjectTab === subj} onClick={() => setActiveSubjectTab(subj)} className="text-xs">
-                    <span>{subjectTabLabel(subj)}</span>
-                  </Chip>
-                ))}
-                {!schoolOnly && (
-                  <Chip onClick={() => setCurrentView('pyq')} className="text-xs">
-                    <Target className="w-3 h-3 text-cyan-300 shrink-0" aria-hidden="true" />
-                    <span className="text-cyan-300">Solved Papers</span>
-                  </Chip>
-                )}
-                <Chip onClick={() => setCurrentView('mind-maps')} className="text-xs">
-                  <Zap className="w-3 h-3 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span className="text-amber-300">Mind Map &amp; Flashcards</span>
-                </Chip>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {displayedPyqSubjectCards.map((card) => {
-                  const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
-                  return (
-                    <div key={card.subj} className="group">
-                      <div className="p-3 rounded-2xl bg-slate-800/80 border border-slate-700/50 hover:border-cyan-500/50 transition-all">
-                        <div className={`flex items-center justify-between text-xs font-semibold mb-2 ${tone.text}`}>
-                          <span>{card.subj}</span>
-                          <span className={`text-[10px] px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
-                        </div>
-                        <p className="text-xs text-slate-300 font-bold line-clamp-2 transition group-hover:text-cyan-400">{card.topChapter || 'No questions yet'}</p>
-                        <span className="block text-[10px] text-slate-400 mt-1">{card.count} Questions</span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-            )}
-
-            {/* Go Premium */}
-            <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg shadow-amber-500/20">
-              <div className="flex items-start gap-3 mb-4">
-                <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
-                  <Award className="w-5 h-5 text-amber-400" />
-                </div>
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold text-white">Go Premium</h2>
-                  <p className="mt-0.5 text-xs text-slate-400">Unlock premium tests, detailed analytics, and more.</p>
-                </div>
-              </div>
-              <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-xs py-2">
-                Upgrade Now <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Button>
+                );
+              })}
             </div>
           </div>
+          )}
 
           {/* Syllabus Progress */}
-          <div className="lg:col-span-1 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
+          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
             <div className="mb-4">
               <h2 className="text-sm font-bold text-white">Syllabus Progress</h2>
             </div>
@@ -906,10 +868,10 @@ export const StudentDashboard: React.FC = () => {
                 const total = ch.topics.length;
                 const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
                 return (
-                  <div key={ch.id} className="group">
-                    <div className="flex items-start justify-between gap-2 text-xs mb-1">
+                  <div key={ch.id} className="space-y-1.5">
+                    <div className="flex items-start justify-between gap-2 text-xs mb-0.5">
                       <span className="font-semibold text-slate-200 line-clamp-1">{ch.name}</span>
-                      <span className="shrink-0 font-mono text-xs font-semibold text-cyan-400">{pct}%</span>
+                      <span className="shrink-0 font-mono text-[10px] font-semibold text-cyan-400">{pct}%</span>
                     </div>
                     <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
                       <div className={`h-full rounded-full transition-all duration-500 bg-cyan-500 shadow-lg shadow-cyan-500/40`} style={{ width: `${pct}%` }} />
@@ -921,7 +883,7 @@ export const StudentDashboard: React.FC = () => {
                 <p className="text-xs text-slate-400 text-center">No syllabus chapters added yet.</p>
               )}
             </div>
-            <div className="mt-3">
+            <div className="mt-3 pt-2 border-t border-slate-800/50">
               <Button variant="ghost" fullWidth onClick={() => setCurrentView('syllabus')} className="text-xs">
                 Full Tracker <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
               </Button>
@@ -929,7 +891,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Revision Schedule */}
-          <div className="lg:col-span-1 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg shadow-violet-500/20">
+          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg shadow-violet-500/20">
             <div className="mb-4">
               <div className="flex items-center gap-2">
                 <Calendar className="w-3 h-3 text-violet-400" />
@@ -940,15 +902,33 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Study Heatmap */}
-          <div className="lg:col-span-1 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
+          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
             <div className="mb-4">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-3 h-3 text-cyan-400" />
                 <h2 className="text-sm font-bold text-white">Study Heatmap</h2>
               </div>
-              <span className="text-[10px] text-cyan-300 font-bold tracking-tighter">Last 20 weeks</span>
+              <span className="text-[10px] text-cyan-300 font-bold tracking-tighter">May 2025</span>
             </div>
             <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
+          </div>
+        </div>
+
+        {/* ==================== GO PREMIUM ==================== */}
+        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg shadow-amber-500/20">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
+              <Award className="w-5 h-5 text-amber-400" />
+            </div>
+            <div className="min-w-0">
+              <h2 className="text-sm font-bold text-white">Go Premium</h2>
+              <p className="mt-0.5 text-[10px] text-slate-400">Unlock premium tests, detailed analytics, and more.</p>
+            </div>
+          </div>
+          <div className="mt-4">
+            <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-xs py-2">
+              Upgrade Now <ArrowRight className="w-3 h-3" aria-hidden="true" />
+            </Button>
           </div>
         </div>
 
