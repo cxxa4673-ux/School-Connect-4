@@ -425,19 +425,14 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* ==================== STAT CARDS (4 across) ==================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {/* Syllabus Completion — ring left, text right */}
+        {/* ==================== STAT CARDS (4 across, exact mockup ratios) ==================== */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 [&>div:nth-child(1)]:lg:col-span-1 [&>div:nth-child(2)]:lg:col-span-1 [&>div:nth-child(3)]:lg:col-span-1 [&>div:nth-child(4)]:lg:col-span-1">
+          {/* Syllabus Completion — ring LEFT, text RIGHT */}
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <Target className="w-4 h-4 text-cyan-400" />
-                <span className="text-xs font-semibold text-cyan-300">Syllabus Completion</span>
-              </div>
-              <div className="w-7 h-7 rounded-full bg-cyan-500/10 flex items-center justify-center">
-                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
-              </div>
-            </div>
+            <h2 className="text-xs font-semibold text-cyan-300 mb-3 flex items-center gap-2">
+              <Target className="w-3 h-3" />
+              Syllabus Completion
+            </h2>
             <div className="flex items-center gap-4 mb-3">
               <div className="relative w-20 h-20 shrink-0">
                 <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
@@ -456,24 +451,20 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* Recent Test Accuracy — number left, chart right */}
+          {/* Recent Test Accuracy — number LEFT, chart RIGHT */}
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-4 h-4 text-emerald-400" />
-                <span className="text-xs font-semibold text-emerald-300">{accuracyMetricLabel}</span>
-              </div>
-              <div className="w-7 h-7 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
-              </div>
-            </div>
+            <h2 className="text-xs font-semibold text-emerald-300 mb-3 flex items-center gap-2">
+              <TrendingUp className="w-3 h-3" />
+              {accuracyMetricLabel}
+            </h2>
             <div className="flex items-end gap-2 mb-2">
               <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
             </div>
             <div className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold mb-2">
               <span>↑</span> <span>6% vs last test</span>
             </div>
-            <div className="w-full h-8 flex items-end gap-0.5">
+            <div className="w-full h-8 flex items-end gap-0.5 relative">
+              <span className="absolute -top-6 right-0 text-[10px] text-emerald-300">Spark</span>
               {[80, 72, 86, 78, 84].map((v, i) => (
                 <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/30" style={{ height: `${v}%` }} />
               ))}
@@ -482,22 +473,17 @@ export const StudentDashboard: React.FC = () => {
 
           {/* Daily Streak */}
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
-                <span className="text-xs font-semibold text-amber-300">Daily Streak</span>
-              </div>
-              <div className="w-7 h-7 rounded-full bg-amber-500/10 flex items-center justify-center">
-                <Calendar className="w-3.5 h-3.5 text-amber-400" />
-              </div>
-            </div>
-            <div className="text-center mb-2">
+            <h2 className="text-xs font-semibold text-amber-300 mb-3 flex items-center gap-2">
+              <Flame className="w-3 h-3" />
+              Daily Streak
+            </h2>
+            <div className="flex items-center gap-9 mb-2">
               <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
-              <span className="text-[10px] text-amber-200 block">days</span>
+              <span className="text-[10px] text-amber-200 align-bottom">days</span>
             </div>
-            <div className="text-center mb-3">
-              <span className="text-[10px] text-amber-300 font-semibold">Keep the fire going!</span>
-            </div>
+            <p className="text-[10px] text-amber-300 font-semibold text-center mb-3">
+              Keep the fire going!
+            </p>
             <div className="flex items-center justify-center gap-0.5">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
                 <span key={day} className="w-1.5 h-1.5 rounded-full shrink-0">
@@ -513,15 +499,10 @@ export const StudentDashboard: React.FC = () => {
 
           {/* Solved PYQs */}
           <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <Award className="w-4 h-4 text-violet-400" />
-                <span className="text-xs font-semibold text-violet-300">{schoolOnly ? 'Solved Questions' : 'Solved PYQs'}</span>
-              </div>
-              <div className="w-7 h-7 rounded-full bg-violet-500/10 flex items-center justify-center">
-                <FileText className="w-3.5 h-3.5 text-violet-400" />
-              </div>
-            </div>
+            <h2 className="text-xs font-semibold text-violet-300 mb-3 flex items-center gap-2">
+              <Award className="w-3 h-3" />
+              {schoolOnly ? 'Solved Questions' : 'Solved PYQs'}
+            </h2>
             <div className="text-center mb-1">
               <span className="text-3xl font-black text-white">{solvedPyqCount}</span>
             </div>
@@ -810,7 +791,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* Study Heatmap — with nested "Study Activity Heatmap" card */}
+          {/* Study Heatmap */}
           <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -823,28 +804,7 @@ export const StudentDashboard: React.FC = () => {
                 <ChevronRight className="w-3 h-3 text-slate-400" />
               </div>
             </div>
-            {/* Nested Study Activity Heatmap card */}
-            <div className="rounded-2xl bg-slate-900/50 border border-slate-800/50 p-3 mb-3">
-              <div className="flex items-center justify-between mb-2">
-                <div className="flex items-center gap-2">
-                  <TrendingUp className="w-2.5 h-2.5 text-cyan-400" />
-                  <span className="text-[10px] font-bold text-slate-200">Study Activity Heatmap</span>
-                </div>
-                <span className="text-[10px] text-slate-400">0 active days · last 4 weeks</span>
-              </div>
-              <div className="text-[10px] text-slate-400 mb-2 flex justify-between">
-                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => (
-                  <span key={i} className="text-center w-1/7">{d}</span>
-                ))}
-              </div>
-              <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={4} />
-              <div className="mt-2 flex items-center gap-3 text-[10px]">
-                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-slate-800" /> No Activity</span>
-                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500/40" /> Low</span>
-                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500" /> Medium</span>
-                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-600" /> High</span>
-              </div>
-            </div>
+            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={4} />
           </div>
         </div>
 
