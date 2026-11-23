@@ -17,26 +17,16 @@ import {
 } from '../../lib/seo';
 import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
 import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, Clock, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen } from 'lucide-react';
-import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
-import { StudyTimer } from '../study/StudyTimer';
-import { DailyChallenges } from './DailyChallenges';
-import { NotificationSettings } from '../settings/NotificationSettings';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { subjectScope } from '../../lib/subjectScope';
 import { requestPyqOpen, requestRevisionOpen } from '../../lib/studyHandoff';
 import type { SubjectName } from '../../types';
 import {
   PageLoadFade,
-  AnimatedCard,
-  StaggerList,
-  StaggerItem,
-  StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
-import { LibraryQuickCard } from './LibraryQuickCard';
-import { LearnerCampusCard } from './LearnerCampusCard';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
@@ -444,24 +434,25 @@ export const StudentDashboard: React.FC = () => {
                 <Target className="w-4 h-4 text-cyan-400" />
                 <span className="text-xs font-semibold text-cyan-300">Syllabus Completion</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-cyan-500/10 flex items-center justify-center">
-                <BookOpen className="w-4 h-4 text-cyan-400" />
+              <div className="w-7 h-7 rounded-full bg-cyan-500/10 flex items-center justify-center">
+                <BookOpen className="w-3.5 h-3.5 text-cyan-400" />
               </div>
             </div>
-            <div className="relative w-24 h-24 mx-auto mb-3">
-              <svg className="w-24 h-24 transform -rotate-90" viewBox="0 0 100 100">
-                <circle cx="50" cy="50" r="42" fill="none" stroke="slate-800" strokeWidth="8" />
-                <circle cx="50" cy="50" r="42" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.64}, 264`} strokeLinecap="round" className="transition-all duration-1000" />
-                <text x="50" y="55" fontSize="16" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
+            <div className="relative w-20 h-20 mx-auto mb-2">
+              <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="40" fill="none" stroke="slate-800" strokeWidth="8" />
+                <circle cx="50" cy="50" r="40" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
+                <text x="50" y="52" fontSize="13" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
               </svg>
             </div>
-            <div className="text-center">
-              <span className="text-emerald-400 text-xs font-bold">Completed</span>
-              <span className="text-xs text-slate-400 block mt-0.5">Keep going!</span>
+            <div className="text-center mb-3">
+              <span className="text-emerald-400 text-[10px] font-bold">Completed</span>
+              <span className="text-[10px] text-slate-400 block mt-0.5">Keep going!</span>
             </div>
-            <div className="mt-3 flex items-center justify-center gap-1">
-              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300">↑</span>
-              <span className="text-[10px] text-emerald-300 font-semibold">6% vs last test</span>
+            <div className="text-center">
+              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold">
+                <span className="flex items-center gap-0.5">↑</span>6% vs last test
+              </span>
             </div>
           </div>
 
@@ -472,21 +463,21 @@ export const StudentDashboard: React.FC = () => {
                 <TrendingUp className="w-4 h-4 text-emerald-400" />
                 <span className="text-xs font-semibold text-emerald-300">{accuracyMetricLabel}</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-emerald-500/10 flex items-center justify-center">
-                <BarChart3 className="w-4 h-4 text-emerald-400" />
+              <div className="w-7 h-7 rounded-full bg-emerald-500/10 flex items-center justify-center">
+                <BarChart3 className="w-3.5 h-3.5 text-emerald-400" />
               </div>
             </div>
             <div className="text-center mb-2">
-              <span className="text-4xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
+              <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
             </div>
-            <div className="flex items-center justify-center gap-1 mb-1">
-              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300">↑</span>
-              <span className="text-[10px] text-emerald-300 font-semibold">6% vs last test</span>
+            <div className="text-center mb-2">
+              <span className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold">
+                <span className="flex items-center gap-0.5">↑</span>6% vs last test
+              </span>
             </div>
-            {/* Mini line chart */}
-            <div className="w-full h-10 flex items-end gap-1 mt-2">
+            <div className="w-full h-8 flex items-end gap-0.5 mt-2">
               {[80, 72, 86, 78, 84].map((v, i) => (
-                <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/20" style={{ height: `${v}%` }} />
+                <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/30" style={{ height: `${v}%` }} />
               ))}
             </div>
           </div>
@@ -498,24 +489,24 @@ export const StudentDashboard: React.FC = () => {
                 <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
                 <span className="text-xs font-semibold text-amber-300">Daily Streak</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-amber-500/10 flex items-center justify-center">
-                <Calendar className="w-4 h-4 text-amber-400" />
+              <div className="w-7 h-7 rounded-full bg-amber-500/10 flex items-center justify-center">
+                <Calendar className="w-3.5 h-3.5 text-amber-400" />
               </div>
             </div>
-            <div className="text-center mb-1">
-              <span className="text-4xl font-black text-amber-400">{currentStreakDays}</span>
-              <span className="text-xs text-amber-200 block">days</span>
+            <div className="text-center mb-2">
+              <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
+              <span className="text-[10px] text-amber-200 block">days</span>
             </div>
-            <div className="flex items-center justify-center gap-1 mt-2">
-              <span className="text-xs text-amber-300 font-semibold">Keep the fire going!</span>
+            <div className="text-center mb-3">
+              <span className="text-[10px] text-amber-300 font-semibold">Keep the fire going!</span>
             </div>
-            <div className="mt-4 flex items-center justify-center gap-0.5">
+            <div className="flex items-center justify-center gap-0.5">
               {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
-                <span key={day} className="w-2 h-2 rounded-full shrink-0">
+                <span key={day} className="w-1.5 h-1.5 rounded-full shrink-0">
                   {i < currentStreakDays ? (
-                    <span className="w-2 h-2 rounded-full bg-emerald-400 block" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 block" />
                   ) : (
-                    <span className="w-2 h-2 rounded-full bg-slate-700 block" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-slate-700 block" />
                   )}
                 </span>
               ))}
@@ -529,15 +520,15 @@ export const StudentDashboard: React.FC = () => {
                 <Award className="w-4 h-4 text-violet-400" />
                 <span className="text-xs font-semibold text-violet-300">{schoolOnly ? 'Solved Questions' : 'Solved PYQs'}</span>
               </div>
-              <div className="w-8 h-8 rounded-full bg-violet-500/10 flex items-center justify-center">
-                <FileText className="w-4 h-4 text-violet-400" />
+              <div className="w-7 h-7 rounded-full bg-violet-500/10 flex items-center justify-center">
+                <FileText className="w-3.5 h-3.5 text-violet-400" />
               </div>
             </div>
             <div className="text-center mb-1">
-              <span className="text-4xl font-black text-white">{solvedPyqCount}</span>
+              <span className="text-3xl font-black text-white">{solvedPyqCount}</span>
             </div>
             <span className="text-xs text-slate-400 block text-center">Questions Solved</span>
-            <div className="mt-5 flex items-center justify-center gap-2">
+            <div className="mt-4 flex items-center justify-center gap-2">
               <Button variant="ghost" size="sm" onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')} className="px-2 py-1.5">
                 <span className="text-[10px] text-cyan-300 font-bold">View PYQs</span>
                 <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
@@ -600,7 +591,7 @@ export const StudentDashboard: React.FC = () => {
                   <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs">
                     View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
                   </Button>
-                  <div className="w-16 h-16 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                  <div className="w-14 h-14 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
                     <Clock className="w-6 h-6 text-cyan-400" />
                   </div>
                 </div>
@@ -608,7 +599,7 @@ export const StudentDashboard: React.FC = () => {
             );
           })()}
 
-          {/* Daily Goals */}
+          {/* Daily Goals — mockup structure: icon + title + fraction + progress bar + checkmark */}
           <div className="lg:col-span-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg shadow-emerald-500/20">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -620,7 +611,7 @@ export const StudentDashboard: React.FC = () => {
               </span>
             </div>
             <div className="space-y-3">
-              {todaysGoals(dailyGoals).map((goal, idx) => {
+              {todaysGoals(dailyGoals).map((goal) => {
                 const pct = goal.targetCount > 0 ? Math.round((goal.completedCount / goal.targetCount) * 100) : 0;
                 const iconMap: Record<string, any> = {
                   pyq: Target,
@@ -630,35 +621,31 @@ export const StudentDashboard: React.FC = () => {
                 };
                 const Icon = iconMap[goal.category.toLowerCase()] || Check;
                 return (
-                  <div key={goal.id} className="group flex items-center gap-3">
-                    <div className="w-7 h-7 rounded bg-slate-800 flex items-center justify-center shrink-0">
-                      <Icon className="w-3 h-3 text-emerald-400" />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="flex items-center justify-between">
+                  <div key={goal.id} className="group space-y-2">
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2">
+                        <div className="w-6 h-6 rounded bg-slate-800 flex items-center justify-center shrink-0">
+                          <Icon className="w-3 h-3 text-emerald-400" />
+                        </div>
                         <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
                           {goal.title}
                         </span>
-                        <span className="text-[10px] text-slate-400 font-mono">
-                          {goal.completedCount}/{goal.targetCount}
-                        </span>
                       </div>
-                      <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden mt-1">
-                        <div
-                          className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : 'bg-emerald-500/20'}`}
-                          style={{ width: `${pct}%` }}
-                        />
+                      <span className="text-[10px] text-slate-400 font-mono">
+                        {goal.completedCount}/{goal.targetCount}
+                      </span>
+                    </div>
+                    <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
+                      <div
+                        className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : 'bg-emerald-500/20'}`}
+                        style={{ width: `${pct}%` }}
+                      />
+                    </div>
+                    {goal.isDone && (
+                      <div className="flex justify-end">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
                       </div>
-                    </div>
-                    <div className="shrink-0">
-                      {goal.isDone ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                      ) : (
-                        <div className="w-4 h-4 rounded-full border border-slate-600 bg-slate-800 flex items-center justify-center">
-                          <span className="text-[10px] text-slate-400">{idx + 1}</span>
-                        </div>
-                      )}
-                    </div>
+                    )}
                   </div>
                 );
               })}
@@ -788,7 +775,6 @@ export const StudentDashboard: React.FC = () => {
                 const comp = ch.topics.filter((t) => t.completed).length;
                 const total = ch.topics.length;
                 const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
-                const tone = PYQ_CARD_TONE[ch.subject] || PYQ_CARD_TONE.Physics;
                 return (
                   <div key={ch.id} className="space-y-1.5">
                     <div className="flex items-center justify-between">
@@ -828,7 +814,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* Study Heatmap */}
+          {/* Study Heatmap — with nested "Study Activity Heatmap" card */}
           <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
@@ -841,17 +827,27 @@ export const StudentDashboard: React.FC = () => {
                 <ChevronRight className="w-3 h-3 text-slate-400" />
               </div>
             </div>
-            <div className="text-[10px] text-slate-400 mb-2 flex justify-between">
-              {[['Mon','Tue','Wed','Thu','Fri','Sat','Sun']].map((d, i) => (
-                <span key={i} className="text-center w-1/7">{d}</span>
-              ))}
-            </div>
-            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={4} />
-            <div className="mt-3 flex items-center gap-3 text-[10px]">
-              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-slate-800" /> No Activity</span>
-              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500/40" /> Low</span>
-              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500" /> Medium</span>
-              <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-600" /> High</span>
+            {/* Nested Study Activity Heatmap card */}
+            <div className="rounded-2xl bg-slate-900/50 border border-slate-800/50 p-3 mb-3">
+              <div className="flex items-center justify-between mb-2">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-2.5 h-2.5 text-cyan-400" />
+                  <span className="text-[10px] font-bold text-slate-200">Study Activity Heatmap</span>
+                </div>
+                <span className="text-[10px] text-slate-400">0 active days · last 4 weeks</span>
+              </div>
+              <div className="text-[10px] text-slate-400 mb-2 flex justify-between">
+                {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d, i) => (
+                  <span key={i} className="text-center w-1/7">{d}</span>
+                ))}
+              </div>
+              <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={4} />
+              <div className="mt-2 flex items-center gap-3 text-[10px]">
+                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-slate-800" /> No Activity</span>
+                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500/40" /> Low</span>
+                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-500" /> Medium</span>
+                <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded bg-blue-600" /> High</span>
+              </div>
             </div>
           </div>
         </div>
