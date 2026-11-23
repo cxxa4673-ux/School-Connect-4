@@ -541,7 +541,7 @@ export const BookStore: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Book ya teacher dhoondo"
               aria-label="Book Store me dhoondo"
-              className="w-52 pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+              className="w-52 pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
             />
           </div>
         </div>
@@ -569,7 +569,7 @@ export const BookStore: React.FC = () => {
               value={sort}
               onChange={(e) => setSort(e.target.value as StoreSort)}
               aria-label="Store ka sort"
-              className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-blue-500"
+              className="px-2 py-1 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 focus:outline-none focus:border-cyan-500"
             >
               {STORE_SORTS.map((sopt) => (
                 <option key={sopt.id} value={sopt.id}>
@@ -915,13 +915,13 @@ export const BookStore: React.FC = () => {
                       onChange={(e) => setReviewText(e.target.value)}
                       placeholder="Kaisi lagi? (optional)"
                       aria-label="Review likho"
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
+                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-cyan-500"
                     />
                     <Button variant="ghost"
                       type="button"
                       onClick={() => submitReview(openItem)}
                       disabled={stars < 1}
-                      className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold disabled:opacity-50"
+                      className="px-3 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold disabled:opacity-50"
                     >
                       Rating bhejo
                     </Button>
@@ -1128,7 +1128,7 @@ const Chip: React.FC<{ active: boolean; onClick: () => void; children: React.Rea
     aria-pressed={active}
     className={`px-2.5 py-1 rounded-lg text-xs font-semibold border transition ${
       active
-        ? 'bg-blue-600 border-blue-500 text-white'
+        ? 'bg-cyan-600 border-cyan-500 text-white'
         : 'bg-slate-800/70 border-slate-700 text-slate-300 hover:text-white'
     }`} stateful>
     {children}

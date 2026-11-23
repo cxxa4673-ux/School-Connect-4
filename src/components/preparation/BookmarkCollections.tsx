@@ -125,7 +125,7 @@ export function BookmarkCollections({
       {selected && (
         <div className="flex gap-3 text-sm">
           <Button variant="ghost"
-            className="text-blue-300"
+            className="text-cyan-300"
             onClick={() => {
               const answer = window.prompt("Rename collection", String(selected.data.name));
               // Cancel is not a failure — but every REFUSED rename has to say why.
@@ -226,7 +226,7 @@ export function BookmarkCollections({
         </p>
       )}
       {message && (
-        <p role="status" className="text-sm text-blue-300">
+        <p role="status" className="text-sm text-cyan-300">
           {message}
         </p>
       )}

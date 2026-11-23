@@ -113,7 +113,7 @@ const INSTITUTION_TYPES: Institution['type'][] = [
 const labelCls =
   'block text-xs font-bold text-slate-400 uppercase tracking-wider mb-1';
 const inputCls =
-  'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
+  'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500';
 
 export const ProfileModal: React.FC = () => {
   const themeContext = useOptionalTheme();
@@ -841,7 +841,7 @@ export const ProfileModal: React.FC = () => {
     { icon: React.ReactNode; title: string }
   > = {
     student: {
-      icon: <GraduationCap className="w-4 h-4 text-blue-400" />,
+      icon: <GraduationCap className="w-4 h-4 text-cyan-400" />,
       title: 'Student Details',
     },
     parent: {
@@ -872,7 +872,7 @@ export const ProfileModal: React.FC = () => {
         {role !== 'teacher' && (
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div className="flex items-center gap-2">
-              <User className="w-5 h-5 text-blue-400" />
+              <User className="w-5 h-5 text-cyan-400" />
               <h2 className="text-sm font-bold text-white">
                 My School-Connect Profile
               </h2>
@@ -936,13 +936,13 @@ export const ProfileModal: React.FC = () => {
             <img
               src={avatarSrc(isEditing ? draft.avatar : currentUser.avatar)}
               alt={currentUser.name}
-              className="w-14 h-14 rounded-full object-contain border-2 border-blue-500/50"
+              className="w-14 h-14 rounded-full object-contain border-2 border-cyan-500/50"
             />
             <div className="flex-1 min-w-0">
               <h3 className="text-base font-bold text-white truncate">
                 {currentUser.name}
               </h3>
-              <span className="text-xs text-blue-400 font-semibold capitalize block">
+              <span className="text-xs text-cyan-400 font-semibold capitalize block">
                 {currentUser.role.replace('_', ' ')}
               </span>
               {currentUser.email ? (
@@ -998,7 +998,7 @@ export const ProfileModal: React.FC = () => {
                 <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
                 <span>Switch Role / Preview Persona</span>
               </span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-300 font-semibold border border-blue-500/30">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-semibold border border-cyan-500/30">
                 Demo Mode
               </span>
             </div>
@@ -1030,11 +1030,11 @@ export const ProfileModal: React.FC = () => {
                   label: 'Teacher',
                   name: 'Dr. Rao',
                   icon: BookOpen,
-                  color: 'text-purple-400',
-                  // `text-purple-200` existed only here; the ramp's purple step is
+                  color: 'text-violet-400',
+                  // `text-violet-200` existed only here; the ramp's purple step is
                   // `purple-300` (still ~9:1 on the purple-950 tint).
-                  activeClass: 'border-purple-500 bg-purple-950/40 text-purple-300 ring-1 ring-purple-500/50 shadow-sm shadow-purple-500/20',
-                  badgeBg: 'bg-purple-500/20 text-purple-300',
+                  activeClass: 'border-violet-500 bg-violet-950/40 text-violet-300 ring-1 ring-violet-500/50 shadow-sm shadow-violet-500/20',
+                  badgeBg: 'bg-violet-500/20 text-violet-300',
                 },
                 {
                   id: 'institution_admin' as UserRole,
@@ -1097,8 +1097,8 @@ export const ProfileModal: React.FC = () => {
         )}
 
         {role !== 'student' && (
-          <div className="p-3.5 rounded-xl bg-blue-950/40 border border-blue-500/40 space-y-1.5">
-            <span className="text-xs font-bold text-blue-300 uppercase tracking-wider block">
+          <div className="p-3.5 rounded-xl bg-violet-950/40 border border-cyan-500/40 space-y-1.5">
+            <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider block">
               Your Unique School-Connect ID
               {role === 'parent'
                 ? ' (linking uses your CHILD’s Student ID, not this one)'
@@ -1183,7 +1183,7 @@ export const ProfileModal: React.FC = () => {
                   type="button"
                   onClick={() => startLink('email')}
                 >
-                  <Mail className="w-3.5 h-3.5 text-blue-400" />
+                  <Mail className="w-3.5 h-3.5 text-cyan-400" />
                   Add email address
                 </Button>
               )}
@@ -2637,7 +2637,7 @@ export const ProfileModal: React.FC = () => {
                       type="button"
                       onClick={() => pickDeleteMethod('email')}
                     >
-                      <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                      <Mail className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
                       <span className="text-xs text-slate-200">
                         Email OTP code{' '}
                         <span className="text-slate-500 font-mono">

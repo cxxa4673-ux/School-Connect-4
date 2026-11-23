@@ -37,7 +37,7 @@ const BASE_CLASSES =
  */
 const CALLER_HIDES = /(?:^|\s)hidden(?=\s|$)/;
 
-const SELECTED_CLASSES = 'bg-blue-600 text-white border-transparent shadow-sm hover:bg-blue-500';
+const SELECTED_CLASSES = 'bg-cyan-600 text-white border-transparent shadow-sm hover:bg-cyan-500';
 const UNSELECTED_CLASSES = 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700';
 
 export interface ChipProps extends Omit<HTMLMotionProps<'button'>, 'ref'> {

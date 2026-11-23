@@ -59,7 +59,7 @@ export const TestResultView: React.FC = () => {
         <h2 className="text-lg font-bold text-white">No Test Results Found</h2>
         <Button variant="ghost"
           onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
-          className="px-4 py-2 bg-blue-600 text-white rounded-lg text-xs font-semibold"
+          className="px-4 py-2 bg-cyan-600 text-white rounded-lg text-xs font-semibold"
         >
           {isParentViewer ? 'Back to Dashboard' : 'Take a CBT Mock Test'}
         </Button>
@@ -85,7 +85,7 @@ export const TestResultView: React.FC = () => {
             <Button variant="ghost"
               key={att.id}
               onClick={() => viewAttemptResult(att)}
-              className="w-full text-left p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-blue-500/60 transition flex items-center justify-between gap-3"
+              className="w-full text-left p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-cyan-500/60 transition flex items-center justify-between gap-3"
             >
               <span>
                 <span className="block text-sm font-bold text-white">{att.testTitle}</span>
@@ -94,7 +94,7 @@ export const TestResultView: React.FC = () => {
                 </span>
               </span>
               <span className="text-right shrink-0">
-                <span className="block text-lg font-black text-blue-400">
+                <span className="block text-lg font-black text-cyan-400">
                   {att.score} <span className="text-xs font-normal text-slate-400">/ {att.maxScore}</span>
                 </span>
                 <span className="block text-xs font-bold text-emerald-400">{att.accuracy}%</span>
@@ -175,13 +175,13 @@ export const TestResultView: React.FC = () => {
         </div>
       )}
       {latestAttempt.isSample && (
-        <div role="status" className="p-3.5 rounded-xl bg-purple-500/10 border border-purple-500/35 text-xs text-purple-100">
+        <div role="status" className="p-3.5 rounded-xl bg-violet-500/10 border border-violet-500/35 text-xs text-violet-100">
           <strong>Sample scorecard walkthrough — not your result.</strong>{' '}
           It is not included in your test history, percentile, streak or analytics. Use it to explore insights, solutions and targeted practice.
         </div>
       )}
       {/* Top Banner: Scorecard Summary */}
-      <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
+      <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-cyan-950 border border-slate-700/80 shadow-xl text-white">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
           <div>
             <div className="flex items-center gap-2">
@@ -241,7 +241,7 @@ export const TestResultView: React.FC = () => {
             </Button>
             <Button variant="ghost"
               onClick={() => setCurrentView(isParentViewer ? 'parent-mirror' : 'test-series')}
-              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold shadow-md transition"
+              className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold shadow-md transition"
             >
               <span>{isParentViewer ? 'Back to Dashboard' : 'Back to Tests'}</span>
               <ArrowRight className="w-3.5 h-3.5" />
@@ -253,14 +253,14 @@ export const TestResultView: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-4 pt-5">
           <div className="text-center sm:text-left">
             <span className="text-xs font-medium text-slate-400 uppercase">Total Marks</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-0.5">
+            <div className="text-2xl sm:text-3xl font-extrabold text-cyan-400 mt-0.5">
               {latestAttempt.score} <span className="text-xs text-slate-400 font-normal">/ {latestAttempt.maxScore}</span>
             </div>
           </div>
 
           <div className="text-center sm:text-left">
             <span className="text-xs font-medium text-slate-400 uppercase">Percentile</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-0.5">
+            <div className="text-2xl sm:text-3xl font-extrabold text-violet-400 mt-0.5">
               {latestAttempt.percentile !== null && latestAttempt.percentile !== undefined ? (
                 <>{latestAttempt.percentile} <span className="text-xs font-mono font-normal">%ile</span></>
               ) : (
@@ -323,8 +323,8 @@ export const TestResultView: React.FC = () => {
             <span className="block text-xs uppercase tracking-wider font-bold text-rose-400">First review priority</span>
             <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.priority}</p>
           </div>
-          <div className="rounded-lg bg-blue-950/25 border border-blue-500/25 p-3">
-            <span className="block text-xs uppercase tracking-wider font-bold text-blue-400">Pacing</span>
+          <div className="rounded-lg bg-cyan-950/25 border border-cyan-500/25 p-3">
+            <span className="block text-xs uppercase tracking-wider font-bold text-cyan-400">Pacing</span>
             <p className="mt-1.5 text-slate-200 leading-relaxed">{insights.pacing}</p>
           </div>
         </div>
@@ -346,21 +346,21 @@ export const TestResultView: React.FC = () => {
         </div>
       )}
       {latestAttempt.aiAnalysis && (
-        <div className="p-5 rounded-xl bg-gradient-to-br from-indigo-950/60 via-slate-900 to-slate-900 border border-blue-500/40 shadow-xl space-y-4">
+        <div className="p-5 rounded-xl bg-gradient-to-br from-cyan-950/60 via-slate-900 to-slate-900 border border-cyan-500/40 shadow-xl space-y-4">
           <div className="flex items-center justify-between border-b border-slate-800 pb-3">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-blue-400" />
+              <Sparkles className="w-5 h-5 text-cyan-400" />
               <h2 className="text-sm font-bold text-white uppercase tracking-wide">
                 Connect AI Pro-Active Weakness Diagnostic
               </h2>
             </div>
-            <span className="text-xs px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 font-medium font-mono">
+            <span className="text-xs px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-medium font-mono">
               Auto-Generated
             </span>
           </div>
 
           <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
-            <strong className="text-blue-300 block mb-1">AI Recommendation & Strategy:</strong>
+            <strong className="text-cyan-300 block mb-1">AI Recommendation & Strategy:</strong>
             {latestAttempt.aiAnalysis.recommendation || 'Focus on reviewing missed concepts and practicing timed questions.'}
           </div>
 
@@ -408,7 +408,7 @@ export const TestResultView: React.FC = () => {
             {!isParentViewer && targetedPractice && (
               <Button variant="ghost"
                 onClick={launchTargetedPractice}
-                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md transition"
+                className="flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-md transition"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Start Targeted Practice on Mistakes</span>
@@ -462,7 +462,7 @@ export const TestResultView: React.FC = () => {
                   <td className="py-3 px-3 font-bold text-white">{sub}</td>
                   <td className="py-3 px-3 text-slate-300 font-mono">{scoreObj.attempted}</td>
                   <td className="py-3 px-3 text-emerald-400 font-bold font-mono">{scoreObj.correct}</td>
-                  <td className="py-3 px-3 font-bold text-blue-400">{acc}%</td>
+                  <td className="py-3 px-3 font-bold text-cyan-400">{acc}%</td>
                   <td className="py-3 px-3 font-bold text-slate-100 font-mono">
                     {scoreObj.score} / {scoreObj.total}
                   </td>
@@ -551,7 +551,7 @@ export const TestResultView: React.FC = () => {
                 {/* Header */}
                 <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-blue-400 font-mono">Q{qNum}.</span>
+                    <span className="font-bold text-cyan-400 font-mono">Q{qNum}.</span>
                     <span className="text-slate-300 font-semibold">{q.chapter}</span>
                     <span className="text-slate-500 font-normal">({q.topic})</span>
                   </div>
@@ -649,7 +649,7 @@ export const TestResultView: React.FC = () => {
                               style={{ width: `${Math.max(2, pct)}%` }}
                             />
                           </div>
-                          <span className={`w-9 text-right font-mono ${i === userChoice ? 'text-indigo-300 font-bold' : 'text-slate-400'}`}>
+                          <span className={`w-9 text-right font-mono ${i === userChoice ? 'text-cyan-300 font-bold' : 'text-slate-400'}`}>
                             {pct}%
                           </span>
                         </div>
@@ -696,7 +696,7 @@ export const TestResultView: React.FC = () => {
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
                   <Button variant="ghost"
                     onClick={() => toggleSolution(q.id)}
-                    className="text-blue-400 hover:text-blue-300 font-semibold flex items-center gap-1"
+                    className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1"
                   >
                     <BookOpen className="w-3.5 h-3.5" />
                     <span>{isExp ? 'Hide Step-by-Step Solution' : 'View Step-by-Step Solution'}</span>
@@ -726,7 +726,7 @@ export const TestResultView: React.FC = () => {
                           }
                           if (!res.ok) setDoubtErr(res.message);
                         }}
-                        className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                        className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Discuss with Child</span>
@@ -749,7 +749,7 @@ export const TestResultView: React.FC = () => {
                           }
                           if (!res.ok) setDoubtErr(res.message);
                         }}
-                        className="text-indigo-400 hover:text-indigo-300 font-semibold flex items-center gap-1"
+                        className="text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1"
                       >
                         <MessageSquare className="w-3.5 h-3.5" />
                         <span>Ask Faculty Doubt</span>
@@ -758,7 +758,7 @@ export const TestResultView: React.FC = () => {
 
                     <Button variant="ghost"
                       onClick={() => triggerAIQuickPrompt(`Explain the solution and intuition for this question: "${q.questionText}"`)}
-                      className="text-purple-400 hover:text-purple-300 font-semibold flex items-center gap-1"
+                      className="text-violet-400 hover:text-violet-300 font-semibold flex items-center gap-1"
                     >
                       <Sparkles className="w-3.5 h-3.5" />
                       <span>AI Tutor</span>

@@ -42,7 +42,7 @@ export const PortalSwitcher: React.FC<{ active: 'campus' | 'teaching' }> = ({
         onClick={() => setCurrentView('teacher-portal')}
         aria-current={active === 'teaching' ? 'page' : undefined}
       >
-        <GraduationCap className="h-3.5 w-3.5 text-purple-300" aria-hidden="true" />
+        <GraduationCap className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
         <span>Teaching</span>
       </Chip>
     </div>

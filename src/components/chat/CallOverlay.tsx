@@ -128,7 +128,7 @@ export const CallOverlay: React.FC = () => {
         aria-label="Incoming call"
       >
         <div className="w-full max-w-sm rounded-3xl border border-slate-700 bg-slate-900 p-8 text-center shadow-2xl">
-          <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-indigo-500/40 bg-slate-800">
+          <div className="mx-auto mb-4 h-20 w-20 overflow-hidden rounded-full border-2 border-cyan-500/40 bg-slate-800">
             {incomingCall.peerAvatar ? (
               <img
                 src={avatarSrc(incomingCall.peerAvatar)}
@@ -144,7 +144,7 @@ export const CallOverlay: React.FC = () => {
             )}
           </div>
 
-          <p className="text-xs font-bold uppercase tracking-wider text-indigo-400">
+          <p className="text-xs font-bold uppercase tracking-wider text-cyan-400">
             Incoming {isVideo ? 'video' : 'audio'} call
           </p>
           <h2 className="mt-1 text-xl font-black text-white">{incomingCall.peerName}</h2>
@@ -369,7 +369,7 @@ const AvatarTile: React.FC<{
   <div className="flex flex-col items-center gap-2">
     <div
       className={`relative flex aspect-square w-full items-center justify-center overflow-hidden rounded-2xl border bg-slate-800 ${
-        pulsing ? 'animate-pulse border-indigo-500/40' : 'border-slate-700'
+        pulsing ? 'animate-pulse border-cyan-500/40' : 'border-slate-700'
       }`}
     >
       {avatar ? (

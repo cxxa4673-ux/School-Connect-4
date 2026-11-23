@@ -828,7 +828,7 @@ export const CBTTestEngine: React.FC = () => {
       {/* Top Exam Header Bar */}
       <header className="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0">
         <div className="flex items-center gap-3">
-          <div className="px-2.5 py-1 rounded bg-blue-600 text-white font-bold text-xs uppercase tracking-wide">
+          <div className="px-2.5 py-1 rounded bg-cyan-600 text-white font-bold text-xs uppercase tracking-wide">
             CBT Exam Engine
           </div>
           <div>
@@ -899,7 +899,7 @@ export const CBTTestEngine: React.FC = () => {
             {/* Question Info Bar */}
             <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 text-xs">
               <div className="flex items-center gap-2">
-                <span className="font-bold text-blue-400 font-mono text-sm">
+                <span className="font-bold text-cyan-400 font-mono text-sm">
                   Question No. {currentIdx + 1}
                 </span>
                 <span className="text-slate-500">|</span>
@@ -926,7 +926,7 @@ export const CBTTestEngine: React.FC = () => {
 
             {/* Answer Area: numerical input vs MCQ options */}
             {isMultiCorrectQuestion(currentQ) && (
-              <p className="text-xs font-bold text-purple-300 uppercase tracking-wider pt-1">
+              <p className="text-xs font-bold text-violet-300 uppercase tracking-wider pt-1">
                 {advancedSchemes?.get(currentQ.id)?.multi
                   ? 'One or more options are correct — partial marks for correct subsets; wrong selections carry −2.'
                   : 'One or more options are correct — tick every correct option (partial marks, no negative marking)'}
@@ -944,7 +944,7 @@ export const CBTTestEngine: React.FC = () => {
                   onChange={(e) => handleSubjectiveInput(e.target.value)}
                   aria-label="Written answer"
                   placeholder="Answer in your own words. This will be checked by your teacher."
-                  className="w-full p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm leading-relaxed focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 placeholder-slate-600"
+                  className="w-full p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm leading-relaxed focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 placeholder-slate-600"
                 />
                 <p className="text-xs text-slate-500">
                   Written answers are not scored automatically — your teacher reads and marks them.
@@ -963,7 +963,7 @@ export const CBTTestEngine: React.FC = () => {
                   value={currentResp?.numericalAnswer ?? ''}
                   onChange={(e) => handleNumericalInput(e.target.value)}
                   aria-label="Numerical answer" placeholder="e.g. 12.5"
-                  className="w-full max-w-xs p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm sm:text-base font-mono focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/50 placeholder-slate-600"
+                  className="w-full max-w-xs p-4 rounded-xl border bg-slate-900/90 border-slate-800 text-white text-sm sm:text-base font-mono focus:outline-none focus:border-cyan-500 focus:ring-1 focus:ring-cyan-500/50 placeholder-slate-600"
                 />
               </div>
             ) : (
@@ -982,7 +982,7 @@ export const CBTTestEngine: React.FC = () => {
                       onClick={() => handleSelectOption(optIdx)}
                       className={`w-full p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start gap-3.5 min-h-[48px] active:scale-[0.99] cursor-pointer ${
                         isSelected
-                          ? 'bg-blue-600/25 border-blue-500 text-white font-semibold shadow-inner ring-1 ring-blue-500/50'
+                          ? 'bg-cyan-600/25 border-cyan-500 text-white font-semibold shadow-inner ring-1 ring-cyan-500/50'
                           : 'bg-slate-900/90 border-slate-800 text-slate-200 hover:bg-slate-850 hover:border-slate-700'
                       }`}
                     >
@@ -990,7 +990,7 @@ export const CBTTestEngine: React.FC = () => {
                         aria-hidden="true"
                         className={`w-7 h-7 ${multi ? 'rounded-md' : 'rounded-full'} border flex items-center justify-center text-xs font-mono font-bold shrink-0 mt-0.5 ${
                           isSelected
-                            ? 'bg-blue-600 border-blue-400 text-white shadow-sm shadow-blue-500/50'
+                            ? 'bg-cyan-600 border-cyan-400 text-white shadow-sm shadow-cyan-500/50'
                             : 'border-slate-600 bg-slate-800 text-slate-300'
                         }`}
                       >
@@ -1045,7 +1045,7 @@ export const CBTTestEngine: React.FC = () => {
                 Question Palette
               </h2>
               <div className="flex items-center gap-2">
-                <span className="font-mono text-blue-400 text-xs">{questions.length} Total</span>
+                <span className="font-mono text-cyan-400 text-xs">{questions.length} Total</span>
                 <Button variant="ghost" onClick={() => setIsMobilePaletteOpen(false)}>
                   Close
                 </Button>
@@ -1069,7 +1069,7 @@ export const CBTTestEngine: React.FC = () => {
               </div>
 
               <div className="flex items-center gap-1.5">
-                <span className="w-4 h-4 rounded bg-purple-600 text-white flex items-center justify-center font-mono text-xs font-bold">
+                <span className="w-4 h-4 rounded bg-violet-600 text-white flex items-center justify-center font-mono text-xs font-bold">
                   {markedForReviewCount}
                 </span>
                 <span className="text-slate-300">Marked for Review</span>
@@ -1097,8 +1097,8 @@ export const CBTTestEngine: React.FC = () => {
                   if (resp) {
                     if (resp.status === 'answered') colorClass = 'bg-emerald-600 text-white font-bold';
                     else if (resp.status === 'not_answered') colorClass = 'bg-rose-600 text-white font-bold';
-                    else if (resp.status === 'marked_for_review') colorClass = 'bg-purple-600 text-white font-bold';
-                    else if (resp.status === 'answered_and_marked') colorClass = 'bg-purple-600 text-white font-bold ring-2 ring-emerald-400';
+                    else if (resp.status === 'marked_for_review') colorClass = 'bg-violet-600 text-white font-bold';
+                    else if (resp.status === 'answered_and_marked') colorClass = 'bg-violet-600 text-white font-bold ring-2 ring-emerald-400';
                   }
 
                   return (
@@ -1147,7 +1147,7 @@ export const CBTTestEngine: React.FC = () => {
                 <span>Answered:</span>
                 <span>{answeredCount}</span>
               </div>
-              <div className="flex justify-between text-purple-400">
+              <div className="flex justify-between text-violet-400">
                 <span>Marked for Review:</span>
                 <span>{markedForReviewCount}</span>
               </div>
@@ -1189,7 +1189,7 @@ export const CBTTestEngine: React.FC = () => {
             <div className="flex-1 overflow-y-auto space-y-4 text-xs text-slate-300 pr-2">
               {questions.map((q, idx) => (
                 <div key={q.id} className="p-3 bg-slate-950 rounded-lg border border-slate-800 space-y-2">
-                  <div className="flex justify-between font-bold text-blue-400">
+                  <div className="flex justify-between font-bold text-cyan-400">
                     <span>Q{idx + 1}. {q.subject} - {q.chapter}</span>
                     <span>{q.difficulty}</span>
                   </div>

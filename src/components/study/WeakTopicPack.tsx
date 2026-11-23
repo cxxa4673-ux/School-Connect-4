@@ -36,9 +36,9 @@ interface WeakTopicPackProps {
 }
 
 const SUBJECT_TONE: Record<string, string> = {
-  Physics: 'bg-blue-950 text-blue-300 border-blue-800',
+  Physics: 'bg-cyan-950 text-cyan-300 border-cyan-800',
   Chemistry: 'bg-emerald-950 text-emerald-300 border-emerald-800',
-  Mathematics: 'bg-purple-950 text-purple-300 border-purple-800',
+  Mathematics: 'bg-violet-950 text-violet-300 border-violet-800',
   Biology: 'bg-rose-950 text-rose-300 border-rose-800',
 };
 

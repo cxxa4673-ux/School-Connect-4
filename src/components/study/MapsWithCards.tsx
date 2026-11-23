@@ -392,10 +392,10 @@ export const MapsWithCards: React.FC = () => {
               </Button>
               {addOpen && (
                 <div
-                  className="absolute right-0 z-20 mt-2 w-72 p-3 rounded-xl bg-slate-900 border border-purple-500/40 shadow-2xl space-y-2"
+                  className="absolute right-0 z-20 mt-2 w-72 p-3 rounded-xl bg-slate-900 border border-violet-500/40 shadow-2xl space-y-2"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <p className="text-xs font-bold text-purple-300 uppercase tracking-wide">AI se topic deck</p>
+                  <p className="text-xs font-bold text-violet-300 uppercase tracking-wide">AI se topic deck</p>
                   <input
                     className={`${inputCls} w-full`}
                     placeholder="Topic — jaise “Electrochemistry”"
@@ -434,7 +434,7 @@ export const MapsWithCards: React.FC = () => {
 
           {isDemoOnly && (
             <p className="text-xs text-slate-400 text-center">
-              Ye demo cards hain — upar <span className="text-purple-300 font-bold">Add cards</span> se apni topic deck banao, ya picker me se chapter add karo.
+              Ye demo cards hain — upar <span className="text-violet-300 font-bold">Add cards</span> se apni topic deck banao, ya picker me se chapter add karo.
             </p>
           )}
 

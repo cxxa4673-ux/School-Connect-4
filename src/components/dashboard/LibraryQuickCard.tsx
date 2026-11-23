@@ -69,7 +69,7 @@ export const LibraryQuickCard: React.FC = () => {
       label: 'Meri Study',
       value: `${myStudyCount} apke paas`,
       hint: 'Guides, notes + AI practice',
-      icon: <BookOpen className="w-4 h-4 text-blue-300" aria-hidden="true" />,
+      icon: <BookOpen className="w-4 h-4 text-cyan-300" aria-hidden="true" />,
     },
   ];
 

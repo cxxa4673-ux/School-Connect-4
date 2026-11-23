@@ -28,7 +28,7 @@ import { Button } from '../ui/Button';
  */
 
 const selectCls =
-  'px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-1 focus:ring-purple-500';
+  'px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:ring-1 focus:ring-violet-500';
 
 const GENERAL = 'General';
 const chapterKey = (c?: string) => (String(c || '').trim() || GENERAL);
@@ -187,14 +187,14 @@ export const MindMapView: React.FC = () => {
   return (
     <div className="space-y-5 max-w-6xl mx-auto pb-10">
       {/* Header */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-violet-950/60 via-slate-900 to-slate-900 border border-violet-500/30 text-white shadow-lg">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30">
+          <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-violet-500/20 text-violet-200 border border-violet-500/30">
             Mind Maps
           </span>
         </div>
         <h1 className="text-xl sm:text-2xl font-black text-white mt-1 flex items-center gap-2">
-          <Network className="w-6 h-6 text-purple-300" /> Chapter Mind Maps
+          <Network className="w-6 h-6 text-violet-300" /> Chapter Mind Maps
         </h1>
         <p className="text-xs text-slate-300 max-w-2xl mt-1">
           Apni class ya exam chuno, phir subject aur chapter — us chapter ka ek-page revision mind map
@@ -279,7 +279,7 @@ export const MindMapView: React.FC = () => {
         </div>
       ) : resolving ? (
         <div className="p-16 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center">
-          <Loader2 className="w-6 h-6 text-purple-300 animate-spin" />
+          <Loader2 className="w-6 h-6 text-violet-300 animate-spin" />
         </div>
       ) : (
         <div className="space-y-4">

@@ -38,14 +38,14 @@ import { Button } from '../ui/Button';
 
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500';
 
 type Tab = 'friends' | 'requests' | 'find';
 
 const roleTint: Record<string, string> = {
   student: 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
   parent: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  teacher: 'bg-purple-500/15 text-purple-300 border-purple-500/30',
+  teacher: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
   institution_admin: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
 };
 
@@ -180,7 +180,7 @@ export const FriendsView: React.FC = () => {
     { label: 'Friends', value: friends.length, icon: Users, tone: 'text-cyan-300' },
     { label: 'Pending requests', value: incomingRequests.length + outgoingRequests.length, icon: UserCheck, tone: 'text-amber-300' },
     { label: 'Your week', value: formatMinutes(myMinutesThisWeek), icon: Flame, tone: 'text-emerald-300' },
-    { label: 'Your streak', value: `${myStreak}d`, icon: Sparkles, tone: 'text-purple-300' },
+    { label: 'Your streak', value: `${myStreak}d`, icon: Sparkles, tone: 'text-violet-300' },
   ];
 
   return (
@@ -246,7 +246,7 @@ export const FriendsView: React.FC = () => {
               key={t.id}
               onClick={() => setTab(t.id)}
               className={`px-3.5 py-2 rounded-lg transition whitespace-nowrap flex items-center gap-1.5 font-semibold ${
-                tab === t.id ? 'bg-blue-600 text-white' : 'text-slate-400 hover:text-slate-200'
+                tab === t.id ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'
               }`} stateful>
               <Icon className="w-3.5 h-3.5" />
               {t.label}
@@ -414,7 +414,7 @@ export const FriendsView: React.FC = () => {
         <div className="grid md:grid-cols-[1fr_1fr] gap-4">
           <div className={card}>
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <UserPlus className="w-4 h-4 text-blue-400" /> Add by School-Connect ID
+              <UserPlus className="w-4 h-4 text-cyan-400" /> Add by School-Connect ID
             </h2>
             <p className="text-xs text-slate-400 mt-1 mb-3">
               Format <span className="font-mono text-cyan-300">SC-STU-1234</span>. The ID is checked against real
@@ -493,7 +493,7 @@ export const FriendsView: React.FC = () => {
                     </p>
                   </div>
                   <Button variant="ghost"
-                    className="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white transition"
+                    className="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white transition"
                     onClick={async () => {
                       try {
                         const res = await sendFriendRequest(cm.schoolConnectId, cm.name);

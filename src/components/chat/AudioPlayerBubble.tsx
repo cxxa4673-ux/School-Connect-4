@@ -90,8 +90,8 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
         onClick={togglePlay}
         className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 shadow-md transition transform active:scale-95 ${
           isMine
-            ? 'bg-white text-indigo-700 hover:bg-indigo-50'
-            : 'bg-indigo-600 text-white hover:bg-indigo-500'
+            ? 'bg-white text-cyan-700 hover:bg-cyan-50'
+            : 'bg-cyan-600 text-white hover:bg-cyan-500'
         }`} stateful>
         {isPlaying ? <Pause className="w-4 h-4 fill-current" /> : <Play className="w-4 h-4 fill-current ml-0.5" />}
       </Button>
@@ -110,7 +110,7 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
                   isPlayed
                     ? isMine
                       ? 'bg-white'
-                      : 'bg-indigo-400'
+                      : 'bg-cyan-400'
                     : isMine
                     ? 'bg-white/35'
                     : 'bg-slate-600'

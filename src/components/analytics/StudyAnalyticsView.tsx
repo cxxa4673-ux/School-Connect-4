@@ -71,7 +71,7 @@ type Tab = 'overview' | 'time' | 'patterns' | 'performance';
 // use karte hain, isliye dono taraf same shape rehta hai).
 const card = analyticsCardClass;
 const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500';
 const HOUR_LABELS = ['00', '03', '06', '09', '12', '15', '18', '21'];
 
 const paperSubjectPillClass = (subject: string): string => {
@@ -90,7 +90,7 @@ const paperSubjectPillClass = (subject: string): string => {
     case 'English Proficiency':
       return 'bg-amber-950/60 border-amber-500/30 text-amber-300';
     case 'Logical Reasoning':
-      return 'bg-indigo-950/60 border-indigo-500/30 text-indigo-300';
+      return 'bg-cyan-950/60 border-cyan-500/30 text-cyan-300';
     default:
       return 'bg-slate-800 border-slate-700 text-slate-300';
   }
@@ -319,10 +319,10 @@ export const StudyAnalyticsView: React.FC = () => {
 
   const statTiles = [
     { label: 'Today', value: formatMinutes(todayMinutes), icon: Sun, tone: 'text-cyan-300', hint: 'logged on this device + finished tests' },
-    { label: 'Last 7 days', value: formatMinutes(weekMinutes), icon: Activity, tone: 'text-blue-300', hint: `${allSessions.filter((s) => new Date(`${s.day}T23:59:59`).getTime() >= Date.now() - 7 * 86_400_000).length} blocks` },
+    { label: 'Last 7 days', value: formatMinutes(weekMinutes), icon: Activity, tone: 'text-cyan-300', hint: `${allSessions.filter((s) => new Date(`${s.day}T23:59:59`).getTime() >= Date.now() - 7 * 86_400_000).length} blocks` },
     { label: 'Streak', value: `${streak}d`, icon: Flame, tone: 'text-amber-300', hint: streak >= 3 ? 'Momentum — protect it today' : 'Study today to start it' },
     { label: 'Consistency', value: `${patterns.consistency}%`, icon: Target, tone: 'text-emerald-300', hint: 'active days in the last 14' },
-    { label: 'Avg / active day', value: formatMinutes(patterns.avgMinutesPerActiveDay), icon: Clock, tone: 'text-purple-300', hint: `${patterns.activeDays} day${patterns.activeDays === 1 ? '' : 's'} logged` },
+    { label: 'Avg / active day', value: formatMinutes(patterns.avgMinutesPerActiveDay), icon: Clock, tone: 'text-violet-300', hint: `${patterns.activeDays} day${patterns.activeDays === 1 ? '' : 's'} logged` },
     { label: 'Longest block', value: formatMinutes(patterns.longestSessionMinutes), icon: TrendingUp, tone: 'text-rose-300', hint: 'single sitting' },
   ];
 
@@ -341,7 +341,7 @@ export const StudyAnalyticsView: React.FC = () => {
       {/* Header — ek hi hero: exam readiness + study analytics.
           Pehle yahan upar alag blue "Exam readiness overview" panel hota tha,
           aur uske neeche ye indigo banner — do design, do page jaisa lagta tha. */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-cyan-950/70 to-slate-900 border border-cyan-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <Pill tone="indigo">Study Analytics</Pill>
@@ -389,7 +389,7 @@ export const StudyAnalyticsView: React.FC = () => {
         <section
           id="focused-paper-status"
           aria-label={`${focusedPaperStatus.paper.label} status`}
-          className={`${card} space-y-4 border-indigo-500/40`}
+          className={`${card} space-y-4 border-cyan-500/40`}
         >
           <div className="flex flex-col md:flex-row md:items-start justify-between gap-3">
             <div className="space-y-1.5">
@@ -578,7 +578,7 @@ export const StudyAnalyticsView: React.FC = () => {
               label="Time Logged"
               value={formatDuration(focusedPaperStatus.spent)}
               icon={Clock}
-              tone="text-indigo-300"
+              tone="text-cyan-300"
               hint={`${focusedPaperStatus.matchingAttempts.length} submitted test attempt${
                 focusedPaperStatus.matchingAttempts.length === 1 ? '' : 's'
               }`}
@@ -837,7 +837,7 @@ export const StudyAnalyticsView: React.FC = () => {
 
             <div className={card}>
               <h3 className="text-sm font-bold text-white flex items-center gap-2">
-                <Activity className="w-4 h-4 text-purple-400" /> Last 14 days
+                <Activity className="w-4 h-4 text-violet-400" /> Last 14 days
               </h3>
               <div className="flex items-end gap-1.5 mt-4 h-24">
                 {patterns.perDay.map((d) => {
@@ -855,7 +855,7 @@ export const StudyAnalyticsView: React.FC = () => {
                         {d.minutes}m
                       </div>
                       <div
-                        className={`w-full rounded-t ${d.minutes > 0 ? 'bg-gradient-to-t from-indigo-600 to-cyan-400' : 'bg-slate-800'}`}
+                        className={`w-full rounded-t ${d.minutes > 0 ? 'bg-gradient-to-t from-cyan-600 to-cyan-400' : 'bg-slate-800'}`}
                         style={{ height: `${Math.max(3, h)}%` }}
                       />
                       <span className="text-xs text-slate-500 font-mono">{d.day.slice(8)}</span>
@@ -884,7 +884,7 @@ export const StudyAnalyticsView: React.FC = () => {
                           <span className="text-slate-500 font-mono">{formatMinutes(minutes)} • {pct}%</span>
                         </div>
                         <div className="h-1.5 rounded-full bg-slate-700">
-                          <div className="h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" style={{ width: `${pct}%` }} />
+                          <div className="h-1.5 rounded-full bg-gradient-to-r from-cyan-500 to-cyan-400" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -1083,7 +1083,7 @@ export const StudyAnalyticsView: React.FC = () => {
         <div className="grid gap-4 xl:grid-cols-[1.5fr_1fr]">
           <div className={`${card} min-w-0`}>
             <h2 className="text-sm font-bold text-white flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-purple-400" /> When you actually study
+              <BarChart3 className="w-4 h-4 text-violet-400" /> When you actually study
             </h2>
             <p className="text-xs text-slate-400 mt-1">Rows are weekdays, columns are hours. Darker means more minutes.</p>
 
@@ -1094,7 +1094,7 @@ export const StudyAnalyticsView: React.FC = () => {
                     <span className="text-sm font-bold text-slate-200">{part.label}</span>
                     <span className="text-xs text-slate-400">{part.hours}</span>
                   </div>
-                  <p className="mt-2 text-lg font-black text-indigo-300">{formatMinutes(part.minutes)}</p>
+                  <p className="mt-2 text-lg font-black text-cyan-300">{formatMinutes(part.minutes)}</p>
                 </div>
               ))}
             </div>
@@ -1141,7 +1141,7 @@ export const StudyAnalyticsView: React.FC = () => {
                       <span className="w-8 text-xs text-slate-400 font-semibold">{weekdayLabel(d).slice(0, 3)}</span>
                       <div className="flex-1 h-2 rounded-full bg-slate-700 overflow-hidden">
                         <div
-                          className={`h-2 rounded-full ${m > 0 && d === (patterns.bestDay?.weekday ?? -1) ? 'bg-emerald-400' : 'bg-gradient-to-r from-indigo-500 to-purple-500'}`}
+                          className={`h-2 rounded-full ${m > 0 && d === (patterns.bestDay?.weekday ?? -1) ? 'bg-emerald-400' : 'bg-gradient-to-r from-cyan-500 to-violet-500'}`}
                           style={{ width: `${(m / maxWeekday) * 100}%` }}
                         />
                       </div>
@@ -1222,11 +1222,11 @@ export const StudyAnalyticsView: React.FC = () => {
                         <div
                           className={`h-2 rounded-full ${
                             s.subject === 'Physics'
-                              ? 'bg-blue-500'
+                              ? 'bg-cyan-500'
                               : s.subject === 'Chemistry'
                               ? 'bg-emerald-500'
                               : s.subject === 'Mathematics'
-                              ? 'bg-purple-500'
+                              ? 'bg-violet-500'
                               : s.subject === 'Biology'
                               ? 'bg-rose-500'
                               : 'bg-slate-500'

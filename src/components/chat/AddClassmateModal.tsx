@@ -114,7 +114,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
         {/* Header */}
         <div className="flex items-center justify-between border-b border-slate-800 pb-4">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400">
+            <div className="w-10 h-10 rounded-2xl bg-cyan-600/20 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
               <UserPlus className="w-5 h-5" />
             </div>
             <div>
@@ -145,7 +145,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') handleAddById(uniqueIdInput);
                 }}
-                className="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 uppercase font-bold"
+                className="w-full px-4 py-2.5 bg-slate-950 border border-slate-700 rounded-xl text-sm font-mono text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 uppercase font-bold"
               />
             </div>
             <Button
@@ -195,7 +195,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
               placeholder="Search classmates by name or ID..."
               value={directorySearch}
               onChange={(e) => setDirectorySearch(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500"
+              className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-lg text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500"
             />
           </div>
 
@@ -242,7 +242,7 @@ export const AddClassmateModal: React.FC<AddClassmateModalProps> = ({ onClose, v
                   <div className="min-w-0">
                     <div className="flex items-center gap-2">
                       <h5 className="text-xs font-bold text-white truncate">{cm.name}</h5>
-                      <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-indigo-300 border border-slate-700">
+                      <span className="text-xs font-mono font-bold px-1.5 py-0.2 rounded bg-slate-800 text-cyan-300 border border-slate-700">
                         {cm.schoolConnectId}
                       </span>
                     </div>

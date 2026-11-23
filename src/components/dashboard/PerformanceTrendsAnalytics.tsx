@@ -276,7 +276,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           <div className="grid grid-cols-2 gap-2 text-slate-300">
             <div>
               <span className="text-xs text-slate-400 block">Score</span>
-              <span className="font-mono font-bold text-blue-400 text-sm">
+              <span className="font-mono font-bold text-cyan-400 text-sm">
                 {data.score} <span className="text-xs text-slate-500">/ {data.maxScore}</span>
               </span>
             </div>
@@ -288,7 +288,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             </div>
             <div>
               <span className="text-xs text-slate-400 block">Percentile</span>
-              <span className="font-mono font-bold text-purple-400 text-sm">
+              <span className="font-mono font-bold text-violet-400 text-sm">
                 {data.percentile ? `${data.percentile} %ile` : 'N/A'}
               </span>
             </div>
@@ -311,7 +311,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                 <span className="font-mono font-bold text-white">{data.chemistryScore === null ? '—' : `${data.chemistryScore} pts`}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-purple-400">Mathematics:</span>
+                <span className="text-violet-400">Mathematics:</span>
                 <span className="font-mono font-bold text-white">{data.mathScore === null ? '—' : `${data.mathScore} pts`}</span>
               </div>
               <div className="flex justify-between">
@@ -336,12 +336,12 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-lg bg-blue-500/10 border border-blue-500/30 flex items-center justify-center text-blue-400">
+            <div className="w-7 h-7 rounded-lg bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400">
               <TrendingUp className="w-4 h-4" />
             </div>
             <h2 className="text-base sm:text-lg font-black text-white tracking-tight flex items-center gap-2">
               <span>Test Performance Trends</span>
-              <span className="text-xs px-2 py-0.5 rounded-full bg-blue-500/10 text-blue-300 border border-blue-500/30 font-semibold font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-semibold font-mono">
                 {currentExam} Analytics
               </span>
             </h2>
@@ -359,7 +359,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
             loading={isRefreshing}
             title={isDevPanelEnabled() ? 'Pull latest attempt logs from Supabase' : 'Refresh with your latest test attempts'}
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-blue-400' : ''}`} aria-hidden="true" />
+            <RefreshCw className={`w-3.5 h-3.5 ${isRefreshing ? 'animate-spin text-cyan-400' : ''}`} aria-hidden="true" />
             <span className="hidden xs:inline">{isRefreshing ? 'Syncing...' : 'Sync Data'}</span>
           </Button>
           {refreshError && <p role="alert" className="text-xs text-rose-300">{refreshError}</p>}
@@ -395,7 +395,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
           <div className="flex items-baseline gap-1 mt-1">
             {/* No attempts → no average. "0 pts" on a brand-new account reads
                 as a failed paper rather than "nothing measured yet". */}
-            <span className="text-lg font-black text-blue-400 font-mono">
+            <span className="text-lg font-black text-cyan-400 font-mono">
               {aggregateStats.totalTests > 0 ? aggregateStats.avgScore : '—'}
             </span>
             <span className="text-xs text-slate-500 font-mono">
@@ -419,7 +419,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         <div className="p-3 rounded-xl bg-slate-800/40 border border-slate-800/80">
           <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider block">Peak Percentile</span>
           <div className="flex items-baseline gap-1 mt-1">
-            <span className="text-lg font-black text-purple-400 font-mono">
+            <span className="text-lg font-black text-violet-400 font-mono">
               {aggregateStats.bestPercentile > 0 ? `${aggregateStats.bestPercentile}` : '--'}
             </span>
             <span className="text-xs text-slate-500 font-mono">%ile</span>
@@ -452,7 +452,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
       {/* Mode switcher tabs */}
       <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 border-b border-slate-800">
         <Chip selected={metricMode === 'score'} onClick={() => setMetricMode('score')}>
-          <Award className="w-3.5 h-3.5 text-blue-400" aria-hidden="true" />
+          <Award className="w-3.5 h-3.5 text-cyan-400" aria-hidden="true" />
           <span>Total Score Trajectory</span>
         </Chip>
 
@@ -462,7 +462,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
         </Chip>
 
         <Chip selected={metricMode === 'percentile'} onClick={() => setMetricMode('percentile')}>
-          <Zap className="w-3.5 h-3.5 text-purple-400" aria-hidden="true" />
+          <Zap className="w-3.5 h-3.5 text-violet-400" aria-hidden="true" />
           <span>Percentile Climb</span>
         </Chip>
 
@@ -712,7 +712,7 @@ export const PerformanceTrendsAnalytics: React.FC = () => {
                       ? 'bg-emerald-950/30 border-emerald-500/25 text-emerald-200'
                       : ins.tone === 'warn'
                       ? 'bg-amber-950/30 border-amber-500/25 text-amber-200'
-                      : 'bg-blue-950/30 border-blue-500/25 text-blue-200'
+                      : 'bg-cyan-950/30 border-cyan-500/25 text-cyan-200'
                   }`}
                 >
                   {ins.tone === 'good' ? (

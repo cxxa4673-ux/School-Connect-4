@@ -163,7 +163,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
   const getSubjectBadgeColor = (subject: SubjectName | 'General') => {
     switch (subject) {
       case 'Physics':
-        return 'bg-indigo-950/60 text-indigo-300 border-indigo-500/30';
+        return 'bg-cyan-950/60 text-cyan-300 border-cyan-500/30';
       case 'Chemistry':
         return 'bg-emerald-950/60 text-emerald-300 border-emerald-500/30';
       case 'Mathematics':

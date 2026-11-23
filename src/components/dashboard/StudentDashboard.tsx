@@ -46,9 +46,9 @@ import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroo
 import { rearmTimer } from '../../lib/dismissTimer';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
-  Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
+  Physics: { text: 'text-cyan-300', badge: 'bg-cyan-500/20 text-cyan-300', hover: 'group-hover:text-cyan-400' },
   Chemistry: { text: 'text-emerald-300', badge: 'bg-emerald-500/20 text-emerald-300', hover: 'group-hover:text-emerald-400' },
-  Mathematics: { text: 'text-purple-300', badge: 'bg-purple-500/20 text-purple-300', hover: 'group-hover:text-purple-400' },
+  Mathematics: { text: 'text-violet-300', badge: 'bg-violet-500/20 text-violet-300', hover: 'group-hover:text-violet-400' },
   Biology: { text: 'text-rose-300', badge: 'bg-rose-500/20 text-rose-300', hover: 'group-hover:text-rose-400' },
 };
 
@@ -524,13 +524,13 @@ export const StudentDashboard: React.FC = () => {
             onClick={() => setCurrentView('test-series')}
             className="gap-x-3 gap-y-1"
           >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-500/20 border border-blue-500/30 text-blue-300">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-cyan-500/20 border border-cyan-500/30 text-cyan-300">
               <Calendar className="w-4 h-4" aria-hidden="true" />
             </span>
             <span className="min-w-0 flex-1">
               {/* a 12-character label is
                   not a place for all-caps — and it was 11px. */}
-              <span className="block text-xs font-bold text-blue-300">
+              <span className="block text-xs font-bold text-cyan-300">
                 {today ? 'Aaj ka test' : 'Agla test'}
               </span>
               <span className="block text-sm font-bold text-white">
@@ -548,7 +548,7 @@ export const StudentDashboard: React.FC = () => {
                 · {pick.durationMinutes} min
               </span>
             </span>
-            <span className="flex items-center gap-1 text-xs font-semibold text-blue-300">
+            <span className="flex items-center gap-1 text-xs font-semibold text-cyan-300">
               Open <ChevronRight className="w-4 h-4" aria-hidden="true" />
             </span>
           </Button>
@@ -590,15 +590,17 @@ export const StudentDashboard: React.FC = () => {
       )}
 
       {/* Top Banner / Student Greeting */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 shadow-sm text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="p-6 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 shadow-xl text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-6 mb-4">
         <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
+          <div className="flex flex-wrap items-center gap-2 md:gap-3">
+            <span className="text-xs font-bold px-2.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30 font-mono">
               {schoolOnly
                 ? `${studentStudyLabel(currentUser)}${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`
-                : `${currentExam} Target`}
+                : `${currentExam} Target: 99+ Percentile`}
             </span>
-            <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
+            <span className="text-xs font-mono text-cyan-200 bg-slate-800/50 px-2 py-0.5 rounded border border-slate-700">
+              ID: {currentUser.schoolConnectId}
+            </span>
           </div>
           {/* The H1 names the PAGE, not the visitor. "Welcome back, Aarav" is a
               greeting, and a greeting tells neither a reader nor a search
@@ -619,11 +621,11 @@ export const StudentDashboard: React.FC = () => {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto md:gap-3">
           <Button
             variant="primary"
             onClick={handleLaunchMock}
-            className="flex-1 sm:flex-none"
+            className="flex-1 sm:flex-none px-4 py-2.5"
           >
             <Play className="w-4 h-4 fill-white" aria-hidden="true" />
             <span>{mockCtaLabel}</span>
@@ -633,6 +635,7 @@ export const StudentDashboard: React.FC = () => {
           <Button
             variant="secondary"
             onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
+            className="px-4 py-2.5"
           >
             <span>{schoolOnly ? 'My Syllabus' : 'Solve PYQs'}</span>
             <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
@@ -766,141 +769,93 @@ export const StudentDashboard: React.FC = () => {
       </div>
       )}
 
-      {/* My people — the role-to-role links a student actually needs.
-          Every button here resolves to a real conversation (or says exactly why
-          it cannot yet); none of them is decorative. */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 shadow-sm">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <MessageCircle className="w-4 h-4 text-cyan-400" />
-            <span>My people</span>
+            {/* Chat with Parent & Teacher — Night theme cards */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
+        <div
+          className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
+          onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
+          role="button"
+          tabIndex={0}
+          onKeyDown={(e) => e.key === 'Enter' && (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-2xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
+              <UsersRoundIcon className="w-5 h-5 text-emerald-400" />
+            </div>
+            <span className="text-xs font-bold text-emerald-200 tracking-tight">Chat with Parent</span>
           </div>
-          <Button variant="ghost" onClick={() => setCurrentView('doubt-chat')}>
-            <span className="text-cyan-300">All chats</span>
-            <ChevronRight className="w-3 h-3" aria-hidden="true" />
-          </Button>
+          <p className="text-[11px] text-slate-400 mb-4 leading-relaxed">
+            {parentLinked ? 'Open the chat with your linked parent' : 'No parent linked yet — copy your ID to share'}
+          </p>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-emerald-400">
+              {parentLinked ? 'Open Chat' : 'Copy ID'}
+            </span>
+            <ChevronRight className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+          </div>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            wrap
-            onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
-            loading={peopleBusy === 'parent'}
-            className="h-full min-h-24 flex-col items-start"
-            title={
-              parentLinked
-                ? 'Open the chat with your linked parent'
-                : 'No parent linked yet — tap to copy your School-Connect ID and send it to your parent'
-            }
-          >
-            <span className="flex items-center gap-2 text-xs font-bold text-emerald-300">
-              {parentLinked ? (
-                <UsersRoundIcon className="w-3.5 h-3.5" />
-              ) : idCopied ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-              ) : (
-                <Copy className="w-3.5 h-3.5" />
-              )}
-              {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'No parent linked yet'}
-            </span>
-            <span className="block text-xs text-slate-400">
-              {peopleBusy === 'parent'
-                ? 'Opening…'
-                : parentLinked
-                ? 'Message your parent directly'
-                : idCopied
-                ? 'ID copied — send it to your parent'
-                : 'Tap to copy your ID ' + currentUser.schoolConnectId}
-            </span>
-          </Button>
 
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            wrap
-            className="h-full min-h-24 flex-col items-start"
-            onClick={() => {
-              if (classGroupChannel) {
-                openClassGroupChat(classGroupChannel.subject);
-                setPeopleMsg(`Opened “${classGroupChannel.title}”.`);
+        <div
+          className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
+          onClick={async () => {
+            try {
+              if (facultyChannel) {
+                const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
+                setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
               } else {
-                setPeopleMsg('No class group chat exists for your batch yet — ask your institution to add one.');
+                const res = await openChatWithTeacher('Physics' as never);
+                setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
               }
-            }}
-            title="Open your batch's class group chat"
-          >
-            <span className="flex items-center gap-2 text-xs font-bold text-blue-300">
-              <UsersRoundIcon className="w-3.5 h-3.5" />
-              {classGroupChannel ? classGroupChannel.title : 'Class group'}
-            </span>
-            <span className="block text-xs text-slate-400">
-              {classGroupChannel ? 'Batch announcements & group doubts' : 'No batch group yet'}
-            </span>
-          </Button>
-
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            wrap
-            className="h-full min-h-24 flex-col items-start"
-            onClick={async () => {
-              // FIX(C5): openChatWithTeacher is async now — it resolves a real
-              // teacher and CREATES the channel when none exists, instead of
-              // dead-ending with "ask your institution".
-              try {
-                if (facultyChannel) {
-                  const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
-                  setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
-                } else {
-                  const res = await openChatWithTeacher('Physics' as never);
-                  setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
-                }
-              } catch (err) {
-                // A throw made this card do nothing at all when tapped.
-                setPeopleMsg(
-                  userFacingMessage(String((err as Error)?.message || err), 'Faculty chat khul nahi paya — connection check karke dobara try karein.'),
-                );
-              }
-            }}
-            title="Open your 1-on-1 teacher doubt chat"
-          >
-            <span className="flex items-center gap-2 text-xs font-bold text-purple-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              {facultyChannel ? facultyChannel.title : 'My teacher'}
-            </span>
-            <span className="block text-xs text-slate-400">
-              {facultyChannel ? 'Ask a subject doubt 1-on-1' : 'No faculty chat yet'}
-            </span>
-          </Button>
+            } catch (err) {
+              setPeopleMsg(
+                userFacingMessage(String((err as Error)?.message || err), 'Faculty chat khul nahi paya — connection check karke dobara try karein.'),
+              );
+            }
+          }}
+          role="button"
+          tabIndex={0}
+        >
+          <div className="flex items-center justify-between mb-4">
+            <div className="w-10 h-10 rounded-2xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
+              <Sparkles className="w-5 h-5 text-violet-400" />
+            </div>
+            <span className="text-xs font-bold text-violet-200 tracking-tight">Chat with Teacher</span>
+          </div>
+          <p className="text-[11px] text-slate-400 mb-4 leading-relaxed">
+            Ask doubts and get guidance from your teachers
+          </p>
+          <div className="flex items-center gap-2">
+            <span className="text-xs font-bold text-violet-400">Open Chat</span>
+            <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
+          </div>
         </div>
-        {peopleMsg && <p className="text-xs text-slate-300 mt-2.5">{peopleMsg}</p>}
       </div>
 
-      {/* 4 Core Metric Cards - Stacks vertically on mobile */}
+      {peopleMsg && <p className="text-xs text-slate-300 mb-4">{peopleMsg}</p>}
+
+{/* 4 Core Metric Cards - Stacks vertically on mobile */}
       <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('syllabus')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-44 p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 shadow-lg shadow-cyan-500/20 flex flex-col justify-between cursor-pointer hover:shadow-cyan-500/40 transition-all duration-300"
         >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Syllabus Completion</span>
-            <Target className="w-4 h-4 text-cyan-400" />
+          <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center gap-2">
+              <Target className="w-4 h-4 text-cyan-400" />
+              <span className="text-xs font-semibold text-cyan-300">Syllabus Completion</span>
+            </div>
+            <div className="relative w-16 h-16">
+              <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="slate-800" strokeWidth="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.64}, 264`} strokeLinecap="round" className="transition-all duration-1000" />
+                <text x="50" y="55" fontSize="14" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
+              </svg>
+            </div>
           </div>
           <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-white">{syllabusPercent}%</span>
-              <span className="text-xs text-slate-400 font-mono font-medium">{completedTopics}/{totalTopics} topics</span>
-            </div>
-            <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-cyan-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-cyan-500/50"
-                style={{ width: `${syllabusPercent}%` }}
-              />
+            <div className="flex items-baseline gap-2 text-center">
+              <span className="text-xs font-mono text-cyan-200">{completedTopics}/{totalTopics} topics</span>
             </div>
           </div>
         </AnimatedCard>
@@ -909,30 +864,26 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('test-series')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-44 p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 flex flex-col justify-between cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
         >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">{accuracyMetricLabel}</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
+          <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center gap-2">
+              <TrendingUp className="w-4 h-4 text-emerald-400" />
+              <span className="text-xs font-semibold text-emerald-300">{accuracyMetricLabel}</span>
+            </div>
+            <div className="relative w-16 h-16">
+              <svg className="w-16 h-16 transform -rotate-90" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="42" fill="none" stroke="slate-800" strokeWidth="8" />
+                <circle cx="50" cy="50" r="42" fill="none" stroke="emerald-500" strokeWidth="8" strokeDasharray={`${(latestAttempt?.accuracy || 0) * 2.64}, 264`} strokeLinecap="round" className="transition-all duration-1000" />
+                <text x="50" y="55" fontSize="14" fontWeight="black" fill="white" textAnchor="middle">{latestAttempt?.accuracy ?? '--'}%</text>
+              </svg>
+            </div>
           </div>
           <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-emerald-400">
-                {latestAttempt ? `${latestAttempt.accuracy}%` : '--'}
+            <div className="flex items-baseline gap-2 text-center">
+              <span className="text-xs font-mono text-emerald-200">
+                {latestAttempt?.percentile != null ? `Percentile: ${latestAttempt.percentile}` : `${latestAttempt?.correctAnswers ?? 0}/${latestAttempt?.totalQuestions ?? 0}`}
               </span>
-              <span className="text-xs text-emerald-300 font-mono font-semibold">
-                {latestAttempt
-                  ? latestAttempt.percentile != null
-                    ? `Percentile: ${latestAttempt.percentile}`
-                    : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
-                  : emptyAccuracyHint}
-              </span>
-            </div>
-            <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-emerald-500/50"
-                style={{ width: `${latestAttempt ? latestAttempt.accuracy : 0}%` }}
-              />
             </div>
           </div>
         </AnimatedCard>
@@ -941,25 +892,28 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView('daily-goals')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-44 p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 shadow-lg shadow-amber-500/20 flex flex-col justify-between cursor-pointer hover:shadow-amber-500/40 transition-all duration-300"
         >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Daily Prep Streak</span>
-            <StreakCounter value={currentStreakDays}>
+          <div className="flex items-center justify-between pt-2">
+            <div className="flex items-center gap-2">
               <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
-            </StreakCounter>
+              <span className="text-xs font-semibold text-amber-300">Daily Prep Streak</span>
+            </div>
+            <div className="relative w-16 h-16">
+              <div className="absolute inset-0 flex items-center justify-center">
+                <span className="text-2xl font-black text-amber-400">{currentStreakDays}</span>
+              </div>
+            </div>
           </div>
           <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <StreakCounter value={currentStreakDays} className="text-2xl font-black text-amber-300">
-                {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'}
-              </StreakCounter>
-              <span className="text-xs text-emerald-400 font-semibold">
+            <div className="flex items-baseline gap-2 text-center">
+              <span className="text-xs font-mono text-amber-200">{currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'}</span>
+            </div>
+            <div className="mt-1">
+              <span className="text-[10px] text-emerald-400 font-semibold">
                 {activeGoalsToday > 0 ? `${activeGoalsToday} goal${activeGoalsToday === 1 ? '' : 's'} done` : 'No goals logged today'}
               </span>
-            </div>
-            {/* this helper line was text-xs. It is body
-                copy (it explains what to do next), so it obeys the 12px floor. */}
+            </div> {/* It is body copy (it explains what to do next), so it obeys the 12px floor. */}
             <p className="text-xs text-slate-400 mt-1">
               {currentStreakDays > 0
                 ? 'Keep the streak alive — finish a daily goal today.'
@@ -972,7 +926,7 @@ export const StudentDashboard: React.FC = () => {
         <StaggerItem className="h-full">
         <AnimatedCard
           onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
+          className="h-full min-h-44 p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 flex flex-col justify-between cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
         >
           <div className="flex items-center justify-between text-slate-400">
             <span className="text-xs font-semibold text-slate-300">
@@ -981,20 +935,19 @@ export const StudentDashboard: React.FC = () => {
                   not have. */}
               {schoolOnly ? 'Solved Questions' : 'Solved PYQs Bank'}
             </span>
-            <Award className="w-4 h-4 text-purple-400" />
+            <Award className="w-4 h-4 text-violet-400" />
           </div>
           <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-purple-300">{solvedPyqCount}</span>
-              <span className="text-xs text-purple-300 font-medium font-mono">
+            <div className="flex items-baseline gap-2 text-center">
+              <span className="text-xs font-mono text-violet-200">
                 {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'}
               </span>
             </div>
-            <p className="text-xs text-slate-400 mt-1">
-              {firstTryAccuracy === null
-                ? 'No questions attempted yet'
-                : `${firstTryAccuracy}% first-try accuracy`}
-            </p>
+            <div className="mt-1">
+              <span className="text-[10px] text-violet-200 font-semibold">
+                {firstTryAccuracy === null ? 'No questions attempted yet' : `${firstTryAccuracy}% first-try accuracy`}
+              </span>
+            </div>
           </div>
         </AnimatedCard>
         </StaggerItem>
@@ -1097,34 +1050,54 @@ export const StudentDashboard: React.FC = () => {
           )}
 
           {!schoolOnly && (
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
+          <div className="p-4 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 shadow-lg shadow-cyan-500/20">
             <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-3">
               <div className="min-w-0 flex items-start gap-2">
-                <FileText className="w-4 h-4 shrink-0 mt-0.5 text-blue-400" />
+                <FileText className="w-4 h-4 shrink-0 mt-0.5 text-cyan-400" />
                 <div className="min-w-0">
-                  <h2 className="text-sm font-bold leading-snug text-white">High-Yield PYQs Explorer</h2>
+                  <h2 className="text-sm font-bold leading-snug text-white">
+                    Class Study
+                  </h2>
+                  <p className="mt-0.5 text-xs text-slate-400">
+                    Apni class ke syllabus aur chapters se padhai jaari rakho.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+          )}
+          
+          {!schoolOnly && (
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 shadow-lg shadow-cyan-500/20">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-4">
+              <div className="min-w-0 flex items-start gap-2">
+                <FileText className="w-4 h-4 shrink-0 mt-0.5 text-cyan-400" />
+                <div className="min-w-0">
+                  <h2 className="text-sm font-bold leading-snug text-white">
+                    High-Yield PYQs Explorer
+                  </h2>
                   {pyqYearRange && <p className="mt-0.5 text-xs font-medium text-slate-400">{pyqYearRange}</p>}
                 </div>
               </div>
               <Button
                 variant="ghost"
-                className="shrink-0 self-start sm:self-center"
+                className="shrink-0 self-start sm:self-center px-3 py-2"
                 onClick={() => setCurrentView('pyq')}
               >
-                <span className="text-blue-400">View All Papers</span>
+                <span className="text-cyan-400 text-xs font-bold">View All Papers</span>
                 <ArrowRight className="w-3 h-3" aria-hidden="true" />
               </Button>
             </div>
 
-            <StaggerList className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {displayedPyqSubjectCards.map((card) => {
                 const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
                 return (
-                  <StaggerItem key={card.subj} className="h-full">
+                  <div key={card.subj} className="group">
                     <AnimatedCard
                       onClick={() => openPyqSubject(card.subj, card.topChapter)}
                       lift={-5}
-                      className="h-full min-h-28 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
+                      className="h-full min-h-28 p-4 rounded-2xl bg-slate-800/80 border border-slate-700/50 shadow-sm cursor-pointer hover:border-cyan-500/50 transition-all"
                     >
                       <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
                         <span>{card.subj}</span>
@@ -1132,22 +1105,21 @@ export const StudentDashboard: React.FC = () => {
                       </div>
                       <p
                         title={card.topChapter || 'No questions yet'}
-                        className={`min-h-9 text-xs text-slate-300 font-bold mt-1.5 line-clamp-2 transition ${tone.hover}`}
+                        className={`min-h-9 text-xs text-slate-300 font-bold mt-2 line-clamp-2 transition ${tone.hover}`}
                       >
                         {card.topChapter || 'No questions yet'}
                       </p>
                       <span className="text-xs text-slate-400 mt-1 block">{card.count} Questions</span>
                     </AnimatedCard>
-                  </StaggerItem>
+                  </div>
                 );
               })}
-            </StaggerList>
+            </div>
           </div>
           )}
-
           {/* Daily Goals Checklist Section */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20">
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                 <h2 className="text-sm font-bold text-white">
@@ -1155,27 +1127,31 @@ export const StudentDashboard: React.FC = () => {
                 </h2>
               </div>
               <Button variant="ghost" onClick={() => setCurrentView('daily-goals')}>
-                <span className="text-blue-400">Manage Goals</span>
+                <span className="text-emerald-400 text-xs font-bold">Manage Goals</span>
+                <ChevronRight className="w-3 h-3 text-emerald-400" aria-hidden="true" />
               </Button>
             </div>
-
-            <StaggerList className="space-y-2">
-              {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
-                  hai) — warna kal ka adhoora goal bhi yahan dikh jata tha. */}
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-[10px] font-bold text-emerald-200 tracking-tighter uppercase">
+                {todaysGoals(dailyGoals).filter((g) => g.isDone).length}/{todaysGoals(dailyGoals).length} Completed
+              </span>
+              <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
+                <div
+                  className="bg-emerald-500 h-full rounded-full transition-all duration-500 shadow-lg shadow-emerald-500/40"
+                  style={{ width: `${Math.round((todaysGoals(dailyGoals).filter((g) => g.isDone).length / Math.max(todaysGoals(dailyGoals).length, 1)) * 100)}%` }}
+                />
+              </div>
+            </div>
+            <div className="space-y-2">
               {todaysGoals(dailyGoals).slice(0, 4).map((goal) => (
-                <StaggerItem key={goal.id}>
-                  {/* Was a <div onClick>: a mouse-only control (no focus, no
-                      keyboard activation, not announced as a checkbox-ish
-                      action). It is a real Button now — `aria-pressed` carries
-                      the done state, which used to be colour + line-through
-                      only. */}
+                <div key={goal.id} className="group">
                   <Button
                     variant={goal.isDone ? 'ghost' : 'secondary'}
                     fullWidth
                     align="left"
                     aria-pressed={goal.isDone}
                     onClick={() => handleToggleGoal(goal.id)}
-                    className="justify-between gap-3"
+                    className="justify-between gap-3 px-4 py-2.5 rounded-2xl border transition-all hover:border-emerald-500/50"
                   >
                   <div className="flex items-center gap-3">
                     <div
@@ -1191,34 +1167,19 @@ export const StudentDashboard: React.FC = () => {
                       <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
                         {goal.title}
                       </span>
-                      <span className="block text-xs text-slate-400 font-mono">
+                      <span className="block text-[10px] text-slate-400 font-mono">
                         {goal.completedCount}/{goal.targetCount} {goal.unit}
                       </span>
                     </div>
                   </div>
-
-                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">
+                  <span className="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">
                     {goal.category}
                   </span>
                   </Button>
-                </StaggerItem>
+                </div>
               ))}
-            </StaggerList>
+            </div>
           </div>
-
-          {/* School records: attendance, today's periods, homework. Its own card
-              decides what to show — data, or an honest explanation of why there
-              is none (no campus yet / no batch yet / the load failed). It must
-              never vanish silently: a student who is not in a batch still needs
-              to know that they are not, and what to do about it.
-
-              PLACEMENT: it used to sit full-width at the very top of the
-              dashboard, above every other card. A five-block school record
-              there pushed the whole page down and broke the two-column rhythm —
-              the daily work (goals, PYQ) belongs first. It now closes the main
-              column, under Today's Preparation Goals and beside Daily
-              Challenges, which also fills the empty band that used to sit below
-              the goals on a wide screen. */}
           {currentUser.role === 'student' && <LearnerCampusCard />}
         </div>
 
@@ -1230,17 +1191,18 @@ export const StudentDashboard: React.FC = () => {
           {/* Daily Challenges with XP/coins */}
           <DailyChallenges />
 
-          {/* Syllabus Progress Snapshot */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
+                {/* Syllabus Progress Snapshot — Night theme */}
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 shadow-lg shadow-cyan-500/20">
+            <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-indigo-400" />
+                <BarChart3 className="w-4 h-4 text-cyan-400" />
                 <h2 className="text-sm font-bold text-white">
                   Syllabus Tracker
                 </h2>
               </div>
               <Button variant="ghost" onClick={() => setCurrentView('syllabus')}>
-                <span className="text-blue-400">Full Tracker</span>
+                <span className="text-cyan-400 text-xs font-bold">Full Tracker</span>
+                <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
               </Button>
             </div>
 
@@ -1248,35 +1210,28 @@ export const StudentDashboard: React.FC = () => {
               {displayedSyllabus.slice(0, 4).map((ch) => {
                 const comp = ch.topics.filter((t) => t.completed).length;
                 const total = ch.topics.length;
-                // A chapter with no topics (or a corrupt persisted row) would make
-                // this 0/0 and render "NaN%" on the dashboard.
                 const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
                 return (
-                  <div key={ch.id} className="space-y-1">
-                    {/* `truncate max-w-[180px]` clipped chapter
-                        names ("Aldehydes, Ketones & Carboxylic Acids" → "Aldehydes,
-                        Ketones & Carbo…") with no way to read the rest. The name
-                        now wraps to a second line and the percentage reserves its
-                        own space (`shrink-0`) instead of squeezing the text. */}
+                  <div key={ch.id} className="group">
                     <div className="flex items-start justify-between gap-2 text-xs">
                       <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
                         {ch.standardClass && (
-                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
+                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-cyan-500/10 text-cyan-300 border border-cyan-500/30 font-mono">
                             {ch.standardClass}
                           </span>
                         )}
                         <span className="font-semibold text-slate-200">{ch.name}</span>
                       </div>
-                      <span className="shrink-0 font-mono text-xs font-semibold text-blue-400">{pct}%</span>
+                      <span className="shrink-0 font-mono text-xs font-semibold text-cyan-400">{pct}%</span>
                     </div>
                     <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                       <div
-                        className={`h-full rounded-full ${
+                        className={`h-full rounded-full transition-all duration-500 ${
                           ch.status === 'Completed'
-                            ? 'bg-emerald-500'
+                            ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40'
                             : ch.status === 'Needs Revision'
-                            ? 'bg-amber-500'
-                            : 'bg-blue-500'
+                            ? 'bg-amber-500 shadow-lg shadow-amber-500/40'
+                            : 'bg-cyan-500 shadow-lg shadow-cyan-500/40'
                         }`}
                         style={{ width: `${pct}%` }}
                       />
@@ -1294,10 +1249,10 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* 7-Day Spaced Repetition Card */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <Calendar className="w-4 h-4 text-purple-400" />
+          {/* Revision Schedule — Night theme */}
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20">
+            <div className="flex items-center gap-2 mb-4">
+              <Calendar className="w-4 h-4 text-violet-400" />
               <h2 className="text-sm font-bold text-white">
                 Smart Spaced Repetition
               </h2>
@@ -1305,12 +1260,26 @@ export const StudentDashboard: React.FC = () => {
             <RevisionSchedule />
           </div>
 
-          {/* Notification preferences (reminders, quiet hours, test alert) */}
-          <NotificationSettings />
+          {/* Study Heatmap — Night theme */}
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 shadow-lg shadow-cyan-500/20">
+            <div className="flex items-center justify-between mb-4">
+              <div className="flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-cyan-400" />
+                <h2 className="text-sm font-bold text-white">
+                  Study Heatmap
+                </h2>
+              </div>
+              <span className="text-[10px] text-cyan-300 font-bold tracking-tighter">Last 20 weeks</span>
+            </div>
+            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
+          </div>
+
+          {/* Notification preferences (reminders, quiet hours, test alert) — Night theme */}
+          <div className="p-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-700/50 shadow-lg">
+            <NotificationSettings />
+          </div>{/* Live 3-in-1 Pro Pass, Auto-Freeze Personal Pass Bank, AI Quota & BYOK Gemini Key */}
         </div>
       </div>
-
-      {/* Live 3-in-1 Pro Pass, Auto-Freeze Personal Pass Bank, AI Quota & BYOK Gemini Key */}
       <PlanEntitlementBanner />
     </div>
     </PageLoadFade>
