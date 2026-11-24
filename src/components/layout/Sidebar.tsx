@@ -490,15 +490,18 @@ export const Sidebar: React.FC = () => {
       <nav className="flex-1 overflow-y-auto space-y-1 mt-6">
         {[
           { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
-          { id: 'test-series', label: 'Tests', icon: Timer },
-          { id: 'syllabus', label: 'Syllabus', icon: MapPin },
-          { id: 'pyq', label: 'PYQs', icon: FileQuestion },
-          { id: 'revise', label: 'Revision', icon: RotateCcw },
-          { id: 'analytics', label: 'Analytics', icon: BarChart3 },
-          { id: 'bookmarks', label: 'Bookmarks', icon: Bookmark },
-          { id: 'messages', label: 'Messages', icon: MessagesSquare, badge: '3' },
-          { id: 'profile', label: 'Profile', icon: GraduationCap },
-          { id: 'settings', label: 'Settings', icon: Settings },
+          { id: 'institutes', label: 'Explore Institutes', icon: Compass },
+          { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge },
+          { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge },
+          { id: 'mind-maps', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : undefined },
+          { id: 'revise', label: 'Revise', icon: RotateCcw },
+          { id: 'study', label: 'Study', icon: BookOpen },
+          { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
+          { id: 'test-series', label: 'Classroom Tests', icon: Timer },
+          { id: 'ncert', label: 'Library', icon: Library },
+          { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : undefined },
+          { id: 'analytics', label: 'Analytics & Readiness', icon: BarChart3 },
+          { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
         ].map((item) => {
           const Icon = item.icon;
           const isActive = currentView === item.id;
