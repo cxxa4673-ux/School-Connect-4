@@ -67,6 +67,9 @@ const subjectTabLabel = (subj: DashboardSubjectTab): string => {
   }
 };
 
+const CARD_SURFACE =
+  'rounded-2xl border border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.4)] bg-[#0D1526]/90';
+
 export const StudentDashboard: React.FC = () => {
   const {
     currentUser,
@@ -393,443 +396,554 @@ export const StudentDashboard: React.FC = () => {
 
   return (
     <PageLoadFade>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6 pb-12">
-
-        {/* ==================== HEADER ==================== */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-          <div className="space-y-1">
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-              Welcome back, {currentUser.name}
-            </h1>
-            <p className="text-xs text-slate-400">
-              Keep learning. Keep growing. Keep winning. 🚀
-            </p>
+      <div className="bg-[#060A13] min-h-screen">
+        {/* Fixed Left Sidebar */}
+        <aside className="fixed inset-y-0 left-0 w-60 shrink-0 bg-[#080E1A] border-r border-white/[0.06] flex flex-col justify-between p-4 z-40">
+          {/* Top: App Logo */}
+          <div className="flex items-center gap-2 mb-8">
+            <div className="w-6 h-6 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center">
+              <BookOpen className="w-3 h-3 text-white" />
+            </div>
+            <span className="text-sm font-bold text-white tracking-tight whitespace-nowrap">
+              School-Connect
+            </span>
           </div>
-          <div className="flex flex-wrap gap-3">
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-900/30 border border-cyan-500/30">
-              <Target className="w-3 h-3 text-cyan-400" />
-              <div className="text-left">
-                <span className="text-xs font-bold text-white">JEE Target</span>
-                <span className="text-[10px] text-cyan-200">99+ Percentile</span>
+
+          {/* Middle: Navigation */}
+          <nav className="flex-1 overflow-y-auto space-y-1 mt-6">
+            <Button
+              variant="primary"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('dashboard')}
+              className="whitespace-nowrap bg-gradient-to-br from-blue-600 to-blue-700 text-white"
+              aria-current="page"
+            >
+              Dashboard
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('test-series')}
+              className="whitespace-nowrap"
+            >
+              Tests
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('syllabus')}
+              className="whitespace-nowrap"
+            >
+              Syllabus
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('pyq')}
+              className="whitespace-nowrap"
+            >
+              PYQs
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('revise')}
+              className="whitespace-nowrap"
+            >
+              Revision
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('analytics')}
+              className="whitespace-nowrap"
+            >
+              Analytics
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('bookmarks')}
+              className="relative whitespace-nowrap group"
+            >
+              Bookmarks
+              <span className="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-600 text-[10px] px-1 py-0.5 rounded-full text-white">
+                3
+              </span>
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('messages')}
+              className="whitespace-nowrap"
+            >
+              Messages
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('profile')}
+              className="whitespace-nowrap"
+            >
+              Profile
+            </Button>
+            <Button
+              variant="ghost"
+              fullWidth
+              align="left"
+              onClick={() => setCurrentView('settings')}
+              className="whitespace-nowrap"
+            >
+              Settings
+            </Button>
+          </nav>
+
+          {/* Bottom: Go Premium pinned */}
+          <div className="mt-4 rounded-2xl p-4 bg-gradient-to-b from-[#131D36] to-[#0B1120] border border-blue-500/20">
+            <div className="flex items-start gap-3">
+              <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
+                <Award className="w-4 h-4 text-amber-400" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-xs font-bold text-white whitespace-nowrap">Go Premium</h2>
+                <p className="mt-0.5 text-[10px] text-slate-400 truncate">
+                  Unlock premium tests, detailed analytics, and more.
+                </p>
               </div>
             </div>
-            <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/50 border border-slate-700">
-              <FileText className="w-3 h-3 text-slate-400" />
-              <div className="text-left">
-                <span className="text-xs font-bold text-white">Student ID</span>
-                <span className="text-[10px] text-slate-300 font-mono">
-                  {currentUser.schoolConnectId}
-                </span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* ==================== STAT CARDS (4 across, exact mockup dims: 1fr 1.08fr 1fr 1.05fr, h-171) ==================== */}
-        <div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 [grid-template-columns:1fr_1.08fr_1fr_1.05fr]_lg:[grid-template-columns:1fr_1.08fr_1fr_1.05fr]"
-        >
-          {/* Syllabus Completion — ring LEFT, text RIGHT */}
-          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
-            <h2 className="text-xs font-semibold text-cyan-300 mb-3 flex items-center gap-2">
-              <Target className="w-3 h-3" />
-              Syllabus Completion
-            </h2>
-            <div className="flex items-center gap-4 mb-3">
-              <div className="relative w-20 h-20 shrink-0">
-                <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="slate-800" strokeWidth="8" />
-                  <circle cx="50" cy="50" r="40" fill="none" stroke="cyan-500" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
-                  <text x="50" y="52" fontSize="13" fontWeight="black" fill="white" textAnchor="middle">{syllabusPercent}%</text>
-                </svg>
-              </div>
-              <div className="text-right">
-                <span className="text-emerald-400 text-xs font-bold block">Completed</span>
-                <span className="text-[10px] text-slate-400 block">Keep going!</span>
-              </div>
-            </div>
-            <div className="text-[10px] text-emerald-300 font-semibold flex items-center gap-0.5">
-              <span>↑</span> <span>6% vs last test</span>
-            </div>
-          </div>
-
-          {/* Recent Test Accuracy — number LEFT, chart RIGHT */}
-          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
-            <h2 className="text-xs font-semibold text-emerald-300 mb-3 flex items-center gap-2">
-              <TrendingUp className="w-3 h-3" />
-              {accuracyMetricLabel}
-            </h2>
-            <div className="flex items-end gap-2 mb-2">
-              <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
-            </div>
-            <div className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold mb-2">
-              <span>↑</span> <span>6% vs last test</span>
-            </div>
-            <div className="w-full h-8 flex items-end gap-0.5 relative">
-              <span className="absolute -top-6 right-0 text-[10px] text-emerald-300">Spark</span>
-              {[80, 72, 86, 78, 84].map((v, i) => (
-                <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/30" style={{ height: `${v}%` }} />
-              ))}
-            </div>
-          </div>
-
-          {/* Daily Streak */}
-          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
-            <h2 className="text-xs font-semibold text-amber-300 mb-3 flex items-center gap-2">
-              <Flame className="w-3 h-3" />
-              Daily Streak
-            </h2>
-            <div className="flex items-center gap-9 mb-2">
-              <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
-              <span className="text-[10px] text-amber-200 align-bottom">days</span>
-            </div>
-            <p className="text-[10px] text-amber-300 font-semibold text-center mb-3">
-              Keep the fire going!
-            </p>
-            <div className="flex items-center justify-center gap-0.5">
-              {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
-                <span key={day} className="w-1.5 h-1.5 rounded-full shrink-0">
-                  {i < currentStreakDays ? (
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 block" />
-                  ) : (
-                    <span className="w-1.5 h-1.5 rounded-full bg-slate-700 block" />
-                  )}
-                </span>
-              ))}
-            </div>
-          </div>
-
-          {/* Solved PYQs */}
-          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
-            <h2 className="text-xs font-semibold text-violet-300 mb-3 flex items-center gap-2">
-              <Award className="w-3 h-3" />
-              {schoolOnly ? 'Solved Questions' : 'Solved PYQs'}
-            </h2>
-            <div className="text-center mb-1">
-              <span className="text-3xl font-black text-white">{solvedPyqCount}</span>
-            </div>
-            <span className="text-xs text-slate-400 block text-center">Questions Solved</span>
-            <div className="mt-4 flex items-center justify-center gap-2">
-              <Button variant="ghost" size="sm" onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')} className="px-2 py-1.5">
-                <span className="text-[10px] text-cyan-300 font-bold">View PYQs</span>
-                <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
+            <div className="mt-3">
+              <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-[10px] py-2 whitespace-nowrap">
+                Upgrade Now →
               </Button>
             </div>
           </div>
-        </div>
+        </aside>
 
-        {/* ==================== MIDDLE ROW: Aaj ka test | Daily Goals | Chat cards ==================== */}
-        {/* Middle grid: 1.2fr 1.1fr 1fr, test/goals height 255px */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 [grid-template-columns:1.2fr_1.1fr_1fr]_lg:[grid-template-columns:1.2fr_1.1fr_1fr]">
-          {/* Aaj ka test */}
-          {currentUser.role === 'student' && currentUser.institutionId && (() => {
-            const mine = tests.filter(
-              (t) =>
-                !t.id.startsWith('practice_') &&
-                t.institutionId === currentUser.institutionId,
-            );
-            const now = Date.now();
-            const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
-              (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
-            const today = mine
-              .filter(
-                (t) =>
-                  t.scheduledAt &&
-                  new Date(t.scheduledAt).toDateString() ===
-                    new Date().toDateString(),
-              )
-              .sort(byDate)[0];
-            const next = mine
-              .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
-              .sort(byDate)[0];
-            const pick = today || next;
-            if (!pick) return null;
-            return (
-              <div className="lg:col-span-5 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[255px]">
-                <div className="flex items-center justify-between mb-3">
-                  <div className="flex items-center gap-2">
-                    <Calendar className="w-4 h-4 text-cyan-400" />
-                    <span className="text-xs font-bold text-cyan-300 tracking-tight uppercase">
-                      {today ? 'Aaj ka test' : 'Agla test'}
-                    </span>
-                  </div>
-                  <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20">
-                    Upcoming Test
+        {/* Main Content */}
+        <main className="flex-1 min-w-0 p-6 max-w-[1440px] mx-auto space-y-4">
+          {/* Top Header Row */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+            <div className="space-y-1">
+              <h1 className="text-2xl font-bold text-white whitespace-nowrap">
+                Welcome back, {currentUser.name}
+              </h1>
+              <p className="text-sm text-slate-400 whitespace-nowrap">
+                Keep learning. Keep growing. Keep winning. 🚀
+              </p>
+            </div>
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-900/30 border border-cyan-500/30">
+                <Target className="w-3 h-3 text-cyan-400" />
+                <div className="text-left whitespace-nowrap">
+                  <span className="text-xs font-bold text-white">JEE Target</span>
+                  <span className="text-[10px] text-cyan-200">99+ Percentile</span>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/50 border border-slate-700">
+                <FileText className="w-3 h-3 text-slate-400" />
+                <div className="text-left whitespace-nowrap">
+                  <span className="text-xs font-bold text-white">Student ID</span>
+                  <span className="text-[10px] text-slate-300 font-mono">
+                    {currentUser.schoolConnectId}
                   </span>
                 </div>
-                <h2 className="text-sm font-bold text-white mb-1">{pick.title}</h2>
-                <p className="text-xs text-slate-400 mb-5">
-                  {pick.scheduledAt
-                    ? new Date(pick.scheduledAt).toLocaleString([], {
-                        day: 'numeric',
-                        month: 'short',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                      })
-                    : ''}{' '}
-                · {pick.durationMinutes} min
-                </p>
-                <div className="flex items-center justify-between pt-4 border-t border-slate-800/50">
-                  <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs">
-                    View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                  </Button>
-                  <div className="w-14 h-14 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
-                    <Clock className="w-6 h-6 text-cyan-400" />
-                  </div>
-                </div>
               </div>
-            );
-          })()}
-
-          {/* Daily Goals — icon left, title + fraction, progress bar, checkmark far right */}
-          <div className="lg:col-span-4 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[255px]">
-            <div className="flex items-center justify-between mb-4">
+              <Button variant="ghost" size="sm" className="p-2">
+                <MessageCircle className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <Button variant="ghost" size="sm" className="p-2">
+                <Bell className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <div className="flex items-center gap-2 p-1.5 bg-[#111827] border border-white/[0.06] rounded-full">
+                <span className="text-yellow-400 text-xs">☀️</span>
+                <div className="w-5 h-2 bg-[#3B82F6] rounded-full"></div>
+                <span className="text-indigo-400 text-xs">🌙</span>
+              </div>
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <h2 className="text-sm font-bold text-white">Daily Goals</h2>
+                <img
+                  src={currentUser.avatar || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.name)}
+                  alt={currentUser.name}
+                  className="w-8 h-8 rounded-full border border-white/[0.1]"
+                />
               </div>
-              <span className="text-xs font-bold text-emerald-300">
-                {todaysGoals(dailyGoals).filter((g) => g.isDone).length}/{todaysGoals(dailyGoals).length} Completed
-              </span>
-            </div>
-            <div className="space-y-3">
-              {todaysGoals(dailyGoals).map((goal) => {
-                const pct = goal.targetCount > 0 ? Math.round((goal.completedCount / goal.targetCount) * 100) : 0;
-                const iconMap: Record<string, any> = {
-                  pyq: Target,
-                  chapter: BookOpen,
-                  mock: Play,
-                  notes: FileText,
-                };
-                const Icon = iconMap[goal.category.toLowerCase()] || Check;
-                return (
-                  <div key={goal.id} className="group space-y-2">
-                    <div className="flex items-center justify-between">
-                      <div className="flex items-center gap-3">
-                        <div className="w-6 h-6 rounded bg-slate-800 flex items-center justify-center shrink-0">
-                          <Icon className="w-3 h-3 text-emerald-400" />
-                        </div>
-                        <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
-                          {goal.title}
-                        </span>
-                        <span className="text-[10px] text-slate-400 font-mono ml-auto">
-                          {goal.completedCount}/{goal.targetCount}
-                        </span>
-                      </div>
-                      {goal.isDone && (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-                      )}
-                    </div>
-                    <div className="w-full bg-slate-800 h-1 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-lg shadow-emerald-500/40' : 'bg-emerald-500/20'}`}
-                        style={{ width: `${pct}%` }}
-                      />
-                    </div>
-                  </div>
-                );
-              })}
-              {todaysGoals(dailyGoals).length === 0 && (
-                <p className="text-xs text-slate-400 text-center">No goals set for today.</p>
-              )}
             </div>
           </div>
 
-          {/* Chat with Parent + Chat with Teacher (stacked) */}
-          <div className="lg:col-span-3 space-y-4">
-            <div
-              className="p-[17px] rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
-              onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
-              role="button"
-              tabIndex={0}
-              onKeyDown={(e) => e.key === 'Enter' && (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-                    <UsersRoundIcon className="w-4 h-4 text-emerald-400" />
-                  </div>
-                  <span className="text-xs font-bold text-emerald-200">Chat with Parent</span>
+          {/* ==================== ROW 1: 4 Equal KPI Cards ==================== */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {/* Syllabus Completion */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <h2 className="text-xs font-semibold text-cyan-300 whitespace-nowrap truncate">
+                Syllabus Completion
+              </h2>
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="relative w-20 h-20 shrink-0">
+                  <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#1E293B" strokeWidth="8" />
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#22D3EE" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
+                    <text x="50" y="52" fontSize="13" fontWeight="black" fill="#FFFFFF" textAnchor="middle">{syllabusPercent}%</text>
+                  </svg>
                 </div>
-                <div className="w-6 h-6 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center">
-                  <ChevronRight className="w-3 h-3 text-emerald-400" aria-hidden="true" />
-                </div>
-              </div>
-              <p className="mt-2 text-[10px] text-slate-400 leading-relaxed">
-                {parentLinked ? 'Stay connected with your parent.' : 'No parent linked yet — copy your ID to share'}
-              </p>
-            </div>
-
-            <div
-              className="p-[17px] rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
-              onClick={async () => {
-                try {
-                  if (facultyChannel) {
-                    const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
-                    setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
-                  } else {
-                    const res = await openChatWithTeacher('Physics' as never);
-                    setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
-                  }
-                } catch (err) {
-                  setPeopleMsg(
-                    userFacingMessage(String((err as Error)?.message || err), 'Faculty chat khul nahi paya — connection check karke dobara try karein.'),
-                  );
-                }
-              }}
-              role="button"
-              tabIndex={0}
-            >
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2">
-                  <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
-                    <Sparkles className="w-4 h-4 text-violet-400" />
-                  </div>
-                  <span className="text-xs font-bold text-violet-200">Chat with Teacher</span>
-                </div>
-                <div className="w-6 h-6 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
-                  <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
+                <div className="min-w-0 text-right">
+                  <span className="text-emerald-400 text-xs font-bold block whitespace-nowrap">Completed</span>
+                  <span className="text-[10px] text-slate-400 block truncate">Keep going!</span>
                 </div>
               </div>
-              <p className="mt-2 text-[10px] text-slate-400 leading-relaxed">
-                Clear doubts and stay ahead.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {peopleMsg && <p className="text-xs text-slate-300 mb-4">{peopleMsg}</p>}
-
-        {/* ==================== BOTTOM ROW: PYQ Practice | Syllabus Progress | Revision Schedule | Study Heatmap ==================== */}
-        {/* Bottom grid: 1.2fr 1fr 1.04fr 1.41fr, card height 264px */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 [grid-template-columns:1.2fr_1fr_1.04fr_1.41fr]_lg:[grid-template-columns:1.2fr_1fr_1.04fr_1.41fr]">
-          {/* PYQ Practice */}
-          {!schoolOnly && (
-          <div className="lg:col-span-3 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
-            <div className="mb-4">
-              <h2 className="text-sm font-bold text-white">PYQ Practice</h2>
-            </div>
-            <div className="space-y-3">
-              <div className="flex items-center gap-2 text-[10px] font-bold text-slate-300 uppercase tracking-tighter mb-1">
-                <span className="w-1 h-1 rounded-full bg-cyan-400" />
-                <span>Core Subjects</span>
+              <div className="text-[10px] text-emerald-300 font-semibold flex items-center gap-0.5 whitespace-nowrap">
+                <span>↑</span> <span>6% vs last test</span>
               </div>
-              <div className="flex flex-wrap gap-2">
-                {dashboardSubjectTabs.map((subj) => (
-                  <Chip key={subj} selected={activeSubjectTab === subj} onClick={() => setActiveSubjectTab(subj)} className="text-[10px] px-2.5 py-1">
-                    <span>{subjectTabLabel(subj)}</span>
-                  </Chip>
+            </div>
+
+            {/* Recent Test Accuracy */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-xs font-semibold text-emerald-300 whitespace-nowrap truncate">
+                  {accuracyMetricLabel}
+                </h2>
+                <TrendingUp className="w-3 h-3 text-emerald-400" />
+              </div>
+              <div className="flex items-end gap-2 mb-2 min-w-0">
+                <span className="text-3xl font-black text-white">{latestAttempt?.accuracy ?? '--'}%</span>
+              </div>
+              <div className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold mb-2 whitespace-nowrap">
+                <span>↑</span> <span>6% vs last test</span>
+              </div>
+              <div className="w-full h-6 flex items-end gap-0.5 relative min-w-0">
+                {[80, 72, 86, 78, 84].map((v, i) => (
+                  <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/30" style={{ height: `${v}%` }} />
                 ))}
               </div>
-              <div className="mt-2 flex items-center gap-2 text-[10px] font-bold text-slate-300 uppercase tracking-tighter mb-1">
-                <span className="w-1 h-1 rounded-full bg-amber-400" />
-                <span>More Subjects</span>
-              </div>
-              <div className="flex flex-wrap gap-2">
-                {!schoolOnly && (
-                  <Chip onClick={() => setCurrentView('pyq')} className="text-[10px] px-2.5 py-1">
-                    <Target className="w-2.5 h-2.5 text-cyan-300 shrink-0" aria-hidden="true" />
-                    <span className="text-cyan-300">Solved Papers</span>
-                  </Chip>
-                )}
-                <Chip onClick={() => setCurrentView('mind-maps')} className="text-[10px] px-2.5 py-1">
-                  <Zap className="w-2.5 h-2.5 text-amber-300 shrink-0" aria-hidden="true" />
-                  <span className="text-amber-300">Mind Map &amp; Flashcards</span>
-                </Chip>
-              </div>
             </div>
-            <div className="mt-5 pt-4 border-t border-slate-800/50">
-              <Button variant="ghost" fullWidth onClick={() => setCurrentView('pyq')} className="text-[10px] py-2">
-                Browse All PYQs <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-          )}
 
-          {/* Syllabus Progress */}
-          <div className="lg:col-span-3 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
-            <div className="mb-4">
-              <h2 className="text-sm font-bold text-white">Syllabus Progress</h2>
-            </div>
-            <div className="space-y-4">
-              {displayedSyllabus.slice(0, 3).map((ch, idx) => {
-                const comp = ch.topics.filter((t) => t.completed).length;
-                const total = ch.topics.length;
-                const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
-                return (
-                  <div key={ch.id} className="space-y-1.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-slate-200">{ch.name}</span>
-                      <span className="text-xs font-mono text-slate-400">{pct}%</span>
-                    </div>
-                    <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full transition-all duration-500 ${idx === 0 ? 'bg-cyan-500 shadow-lg shadow-cyan-500/40' : idx === 1 ? 'bg-violet-500 shadow-lg shadow-violet-500/40' : 'bg-emerald-500 shadow-lg shadow-emerald-500/40'}`}
-                        style={{ width: `${pct}%` }}
-                      />
+            {/* Daily Streak */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <h2 className="text-xs font-semibold text-amber-300 whitespace-nowrap truncate">
+                Daily Streak
+              </h2>
+              <div className="flex items-center gap-9 mb-2">
+                <Flame className="w-5 h-5 text-amber-400" />
+                <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
+                <span className="text-[10px] text-amber-200 align-bottom">days</span>
+              </div>
+              <p className="text-[10px] text-amber-300 font-semibold text-center mb-3 whitespace-nowrap">
+                Keep the fire going!
+              </p>
+              <div className="grid grid-cols-7 gap-2 text-center">
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
+                  <div key={day} className="flex flex-col items-center gap-1">
+                    <span className="text-[10px] text-slate-400">{day}</span>
+                    <div className="w-2 h-2 rounded-full">
+                      {i < currentStreakDays ? (
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 block" />
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-slate-700 block" />
+                      )}
                     </div>
                   </div>
-                );
-              })}
-              {displayedSyllabus.length === 0 && (
-                <p className="text-xs text-slate-400 text-center">No syllabus chapters added yet.</p>
-              )}
-            </div>
-            <div className="mt-4 pt-3 border-t border-slate-800/50">
-              <Button variant="ghost" fullWidth onClick={() => setCurrentView('syllabus')} className="text-[10px] py-2">
-                View Syllabus <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          {/* Revision Schedule */}
-          <div className="lg:col-span-3 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
-            <div className="mb-4">
-              <h2 className="text-sm font-bold text-white">Revision Schedule</h2>
-            </div>
-            <RevisionSchedule />
-            <div className="mt-4 pt-3 border-t border-slate-800/50">
-              <Button variant="ghost" fullWidth onClick={() => setCurrentView('revise')} className="text-[10px] py-2">
-                View Full Schedule <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
-              </Button>
-            </div>
-          </div>
-
-          {/* Study Heatmap */}
-          <div className="lg:col-span-4 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-2">
-                <TrendingUp className="w-3 h-3 text-cyan-400" />
-                <h2 className="text-sm font-bold text-white">Study Heatmap</h2>
-              </div>
-              <div className="flex items-center gap-1">
-                <ChevronRight className="w-3 h-3 text-slate-400" />
-                <span className="text-[10px] text-cyan-300 font-bold">May 2025</span>
-                <ChevronRight className="w-3 h-3 text-slate-400" />
+                ))}
               </div>
             </div>
-            <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={4} />
-          </div>
-        </div>
 
-        {/* ==================== GO PREMIUM ==================== */}
-        <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)]">
-          <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
-              <Award className="w-5 h-5 text-amber-400" />
-            </div>
-            <div className="min-w-0">
-              <h2 className="text-sm font-bold text-white">Go Premium</h2>
-              <p className="mt-0.5 text-[10px] text-slate-400">Unlock premium tests, detailed analytics, and more.</p>
+            {/* Solved PYQs */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-xs font-semibold text-violet-300 whitespace-nowrap truncate">
+                  {schoolOnly ? 'Solved Questions' : 'Solved PYQs'}
+                </h2>
+                <Award className="w-3 h-3 text-violet-400" />
+              </div>
+              <div className="text-center mb-1 min-w-0">
+                <span className="text-3xl font-black text-white whitespace-nowrap">{solvedPyqCount}</span>
+              </div>
+              <span className="text-xs text-slate-400 block whitespace-nowrap truncate">Questions Solved</span>
+              <div className="mt-4 flex items-center justify-center gap-2 min-w-0">
+                <Button variant="ghost" size="sm" onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')} className="px-2 py-1.5 whitespace-nowrap">
+                  <span className="text-[10px] text-cyan-300 font-bold">View PYQs</span>
+                  <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
+                </Button>
+              </div>
             </div>
           </div>
-          <div className="mt-4">
-            <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-[10px] py-2">
-              Upgrade Now <ArrowRight className="w-3 h-3" aria-hidden="true" />
-            </Button>
-          </div>
-        </div>
 
+          {/* ==================== ROW 2: 3-Column Bento ==================== */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1.15fr_0.9fr] gap-4 items-stretch lg:h-[248px]">
+            {/* Col 1 — Aaj ka test */}
+            {currentUser.role === 'student' && currentUser.institutionId && (() => {
+              const mine = tests.filter(
+                (t) =>
+                  !t.id.startsWith('practice_') &&
+                  t.institutionId === currentUser.institutionId,
+              );
+              const now = Date.now();
+              const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+                (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+              const today = mine
+                .filter(
+                  (t) =>
+                    t.scheduledAt &&
+                    new Date(t.scheduledAt).toDateString() ===
+                      new Date().toDateString(),
+                )
+                .sort(byDate)[0];
+              const next = mine
+                .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
+                .sort(byDate)[0];
+              const pick = today || next;
+              if (!pick) return null;
+              return (
+                <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between relative overflow-hidden min-w-0 lg:h-[248px]`}>
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-cyan-400" />
+                      <span className="text-xs font-bold text-cyan-300 tracking-tight whitespace-nowrap uppercase">
+                        {today ? 'Aaj ka test' : 'Agla test'}
+                      </span>
+                    </div>
+                    <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20 whitespace-nowrap">
+                      Upcoming Test
+                    </span>
+                  </div>
+                  <h2 className="text-sm font-bold text-white mb-1 whitespace-nowrap truncate">{pick.title}</h2>
+                  <p className="text-xs text-slate-400 mb-5 whitespace-nowrap truncate">
+                    {pick.scheduledAt
+                      ? new Date(pick.scheduledAt).toLocaleString([], {
+                          day: 'numeric',
+                          month: 'short',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })
+                      : ''}{' '}
+                    · {pick.durationMinutes} min
+                  </p>
+                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
+                    <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs whitespace-nowrap">
+                      View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                    </Button>
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                      <Clock className="w-5 h-5 text-cyan-400" />
+                    </div>
+                  </div>
+                </div>
+              );
+            })()}
+
+            {/* Col 2 — Daily Goals */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 lg:h-[248px]`}>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">
+                    Daily Goals
+                  </h2>
+                </div>
+                <span className="text-xs font-bold text-emerald-300 whitespace-nowrap">
+                  {todaysGoals(dailyGoals).filter((g) => g.isDone).length}/{todaysGoals(dailyGoals).length} Completed
+                </span>
+              </div>
+              <div className="space-y-3 min-w-0">
+                {todaysGoals(dailyGoals).map((goal) => {
+                  const pct = goal.targetCount > 0 ? Math.round((goal.completedCount / goal.targetCount) * 100) : 0;
+                  const iconMap: Record<string, any> = {
+                    pyq: Target,
+                    chapter: BookOpen,
+                    mock: Play,
+                    notes: FileText,
+                  };
+                  const Icon = iconMap[goal.category.toLowerCase()] || Check;
+                  return (
+                    <div key={goal.id} className="group space-y-2 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-6 h-6 rounded bg-[#1E293B] flex items-center justify-center shrink-0">
+                            <Icon className="w-3 h-3 text-emerald-400" />
+                          </div>
+                          <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`} className="whitespace-nowrap truncate">
+                            {goal.title}
+                          </span>
+                          <span className="text-[10px] text-slate-400 font-mono whitespace-nowrap">
+                            {goal.completedCount}/{goal.targetCount}
+                          </span>
+                        </div>
+                        {goal.isDone && (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                        )}
+                      </div>
+                      <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden min-w-0">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-[0_0_10px_rgba(34,197,94,0.4)]' : 'bg-emerald-500/20'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+                {todaysGoals(dailyGoals).length === 0 && (
+                  <p className="text-xs text-slate-400 text-center whitespace-nowrap">No goals set for today.</p>
+                )}
+              </div>
+            </div>
+
+            {/* Col 3 — Stacked Chat Cards */}
+            <div className="h-full flex flex-col gap-4 min-w-0 lg:h-[248px]">
+              <div className="flex-1 p-5 flex items-center justify-between min-w-0">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                    <UsersRoundIcon className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <span className="text-xs font-bold text-emerald-200 whitespace-nowrap truncate">Chat with Parent</span>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <ChevronRight className="w-2.5 h-2.5 text-emerald-400" aria-hidden="true" />
+                </div>
+              </div>
+              <div className="flex-1 p-5 flex items-center justify-between min-w-0">
+                <div className="flex items-center gap-2">
+                  <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4 text-violet-400" />
+                  </div>
+                  <span className="text-xs font-bold text-violet-200 whitespace-nowrap truncate">Chat with Teacher</span>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
+                  <ChevronRight className="w-2.5 h-2.5 text-violet-400" aria-hidden="true" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ==================== ROW 3: 4 Equal Bottom Cards ==================== */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch xl:h-[268px]">
+            {/* PYQ Practice */}
+            {!schoolOnly && (
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">PYQ Practice</h2>
+              <div className="space-y-3 min-w-0">
+                <div className="flex items-center gap-2 text-[10px] font-bold text-slate-300 uppercase tracking-tighter mb-1">
+                  <span className="w-1 h-1 rounded-full bg-cyan-400" />
+                  <span className="whitespace-nowrap">Core Subjects</span>
+                </div>
+                <div className="grid grid-cols-3 gap-2 min-w-0">
+                  {dashboardSubjectTabs.map((subj) => (
+                    <Chip key={subj} selected={activeSubjectTab === subj} onClick={() => setActiveSubjectTab(subj)} className="text-[10px] px-2 py-1 whitespace-nowrap">
+                      <span>{subjectTabLabel(subj)}</span>
+                    </Chip>
+                  ))}
+                </div>
+                <div className="flex items-center gap-2 text-[10px] font-bold text-slate-300 uppercase tracking-tighter mb-1 whitespace-nowrap">
+                  <span className="w-1 h-1 rounded-full bg-amber-400" />
+                  <span className="whitespace-nowrap">More Subjects</span>
+                </div>
+                <div className="flex flex-wrap gap-2 min-w-0">
+                  {!schoolOnly && (
+                    <Chip onClick={() => setCurrentView('pyq')} className="text-[10px] px-2 py-1 whitespace-nowrap">
+                      <Target className="w-2.5 h-2.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                      <span className="text-cyan-300 whitespace-nowrap">Solved Papers</span>
+                    </Chip>
+                  )}
+                  <Chip onClick={() => setCurrentView('mind-maps')} className="text-[10px] px-2 py-1 whitespace-nowrap">
+                    <Zap className="w-2.5 h-2.5 text-amber-300 shrink-0" aria-hidden="true" />
+                    <span className="text-amber-300 whitespace-nowrap">Mind Map &amp; Flashcards</span>
+                  </Chip>
+                </div>
+              </div>
+              <div className="mt-auto pt-4 border-t border-white/[0.06] min-w-0">
+                <Button variant="ghost" fullWidth onClick={() => setCurrentView('pyq')} className="text-[10px] py-2 whitespace-nowrap">
+                  Browse All PYQs <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+            )}
+
+            {/* Syllabus Progress */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">Syllabus Progress</h2>
+              <div className="space-y-4 min-w-0">
+                {displayedSyllabus.slice(0, 3).map((ch, idx) => {
+                  const comp = ch.topics.filter((t) => t.completed).length;
+                  const total = ch.topics.length;
+                  const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
+                  return (
+                    <div key={ch.id} className="space-y-1.5 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-slate-200 whitespace-nowrap truncate">{ch.name}</span>
+                        <span className="text-xs font-mono text-slate-400 whitespace-nowrap">{pct}%</span>
+                      </div>
+                      <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden min-w-0">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${idx === 0 ? 'bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.4)]' : idx === 1 ? 'bg-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.4)]' : 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+                {displayedSyllabus.length === 0 && (
+                  <p className="text-xs text-slate-400 text-center whitespace-nowrap">No syllabus chapters added yet.</p>
+                )}
+              </div>
+              <div className="mt-auto pt-3 border-t border-white/[0.06] min-w-0">
+                <Button variant="ghost" fullWidth onClick={() => setCurrentView('syllabus')} className="text-[10px] py-2 whitespace-nowrap">
+                  View Syllabus <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Revision Schedule */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">Revision Schedule</h2>
+              <div className="mt-auto flex-1 min-w-0">
+                <RevisionSchedule />
+              </div>
+              <div className="mt-4 pt-3 border-t border-white/[0.06] min-w-0">
+                <Button variant="ghost" fullWidth onClick={() => setCurrentView('revise')} className="text-[10px] py-2 whitespace-nowrap">
+                  View Full Schedule <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Study Heatmap — NO NESTED CARDS */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <div className="flex items-center justify-between mb-4 min-w-0">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-3 h-3 text-cyan-400" />
+                  <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">Study Heatmap</h2>
+                </div>
+                <div className="flex items-center gap-1 whitespace-nowrap">
+                  <ChevronRight className="w-3 h-3 text-slate-400" />
+                  <span className="text-[10px] text-cyan-300 font-bold whitespace-nowrap">May 2025</span>
+                  <ChevronRight className="w-3 h-3 text-slate-400" />
+                </div>
+              </div>
+              <div className="text-[10px] text-slate-400 mb-2 grid grid-cols-7 gap-1.5 text-center">
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => (
+                  <span key={d} className="whitespace-nowrap">{d}</span>
+                ))}
+              </div>
+              <div className="grid grid-cols-7 gap-1.5 flex-1 content-center min-w-0">
+                {Array.from({ length: 35 }, (_, i) => (
+                  <div
+                    key={i}
+                    className="w-full aspect-square max-h-6 rounded-[4px] bg-slate-800/80 border border-white/[0.03]"
+                  />
+                ))}
+              </div>
+              <div className="mt-auto flex items-center justify-between text-[11px] text-slate-400 pt-1 min-w-0">
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2 h-2 rounded bg-[#334155]" /> No Activity</span>
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2 h-2 rounded bg-[#1E3A8A]" /> Low</span>
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2 h-2 rounded bg-[#2563EB]" /> Medium</span>
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2 h-2 rounded bg-[#3B82F6]" /> High</span>
+              </div>
+            </div>
+          </div>
+        </main>
       </div>
     </PageLoadFade>
   );
