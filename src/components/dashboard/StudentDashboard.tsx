@@ -16,39 +16,53 @@ import {
   websiteNode,
 } from '../../lib/seo';
 import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen } from 'lucide-react';
-import { PerformanceTrendsAnalytics } from './PerformanceTrendsAnalytics';
+import {
+  Sparkles,
+  Play,
+  TrendingUp,
+  Award,
+  CircleCheck as CheckCircle2,
+  ArrowRight,
+  Flame,
+  Target,
+  Zap,
+  ChartBar as BarChart3,
+  Calendar,
+  Clock,
+  FileText,
+  ChevronRight,
+  UsersRound as UsersRoundIcon,
+  MessageCircle,
+  Copy,
+  Check,
+  BookOpen,
+  Search,
+  Bell,
+  Moon,
+  Sun,
+} from 'lucide-react';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
-import { StudyTimer } from '../study/StudyTimer';
-import { DailyChallenges } from './DailyChallenges';
-import { NotificationSettings } from '../settings/NotificationSettings';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
 import { subjectScope } from '../../lib/subjectScope';
 import { requestPyqOpen, requestRevisionOpen } from '../../lib/studyHandoff';
 import type { SubjectName } from '../../types';
 import {
   PageLoadFade,
-  AnimatedCard,
-  StaggerList,
-  StaggerItem,
-  StreakCounter,
   fireGoalConfetti,
 } from '../ui/animations';
-import { LibraryQuickCard } from './LibraryQuickCard';
-import { LearnerCampusCard } from './LearnerCampusCard';
-import { PlanEntitlementBanner } from './PlanEntitlementBanner';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { latestAttempt as latestAttemptOf } from '../../lib/preparation';
-import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, seesClassroomTests, studentStudyLabel } from '../../lib/trackRules';
+import { canSelectExam, hasExamTrack, isSchoolOnly, isSchoolLinked, studentStudyLabel } from '../../lib/trackRules';
 import { rearmTimer } from '../../lib/dismissTimer';
+import { useTheme } from '../../context/ThemeContext';
 
 const PYQ_CARD_TONE: Record<string, { text: string; badge: string; hover: string }> = {
-  Physics: { text: 'text-blue-300', badge: 'bg-blue-500/20 text-blue-300', hover: 'group-hover:text-blue-400' },
+  Physics: { text: 'text-cyan-300', badge: 'bg-cyan-500/20 text-cyan-300', hover: 'group-hover:text-cyan-400' },
   Chemistry: { text: 'text-emerald-300', badge: 'bg-emerald-500/20 text-emerald-300', hover: 'group-hover:text-emerald-400' },
-  Mathematics: { text: 'text-purple-300', badge: 'bg-purple-500/20 text-purple-300', hover: 'group-hover:text-purple-400' },
+  Mathematics: { text: 'text-violet-300', badge: 'bg-violet-500/20 text-violet-300', hover: 'group-hover:text-violet-400' },
   Biology: { text: 'text-rose-300', badge: 'bg-rose-500/20 text-rose-300', hover: 'group-hover:text-rose-400' },
 };
 
@@ -63,22 +77,20 @@ const dashboardExamSubjects = (exam: string | null | undefined): SubjectName[] =
 
 const subjectTabLabel = (subj: DashboardSubjectTab): string => {
   switch (subj) {
-    case 'All':
-      return 'All Subjects';
-    case 'Physics':
-      return 'Physics';
-    case 'Chemistry':
-      return 'Chemistry';
-    case 'Mathematics':
-      return 'Mathematics';
-    case 'Biology':
-      return 'Biology';
-    default:
-      return subj;
+    case 'All': return 'All Subjects';
+    case 'Physics': return 'Physics';
+    case 'Chemistry': return 'Chemistry';
+    case 'Mathematics': return 'Mathematics';
+    case 'Biology': return 'Biology';
+    default: return subj;
   }
 };
 
+const CARD_SURFACE =
+  'rounded-2xl border border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.4)] bg-[#0D1526]/90';
+
 export const StudentDashboard: React.FC = () => {
+  const { theme, toggleTheme } = useTheme();
   const {
     currentUser,
     currentExam,
@@ -101,16 +113,11 @@ export const StudentDashboard: React.FC = () => {
     channels,
   } = useApp();
 
-  /** Feedback line for the "My people" quick actions (they are async). */
   const [peopleMsg, setPeopleMsg] = useState<string | null>(null);
   const [peopleBusy, setPeopleBusy] = useState<string | null>(null);
 
   const linkedParent = (currentUser.incomingChildRequests || []).find((r) => r.status === 'accepted');
   const parentChannel = channels.find((c) => c.type === 'student_parent');
-  // NH2: an unlinked student has nobody to chat with — the old card rendered a
-  // live-looking "My parent" button whose only outcome was an error toast.
-  // The unlinked state is now an invite CTA: one tap copies the student's
-  // School-Connect ID so it can be sent to the parent.
   const parentLinked = !!(parentChannel || linkedParent);
   const [idCopied, setIdCopied] = useState(false);
   const idCopiedTimer = React.useRef<number | null>(null);
@@ -141,19 +148,6 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
-  /**
-   * Metadata for the dashboard.
-   *
-   * This is a SIGNED-IN screen, so a crawler normally lands on the public
-   * landing for `?view=dashboard` instead (see `components/seo/
-   * PublicSeoLanding.tsx`). If this screen is ever rendered to one anyway, it
-   * must still carry honest tags: the old title ran to ~72 characters, carried
-   * no `og:image`, and its schema said nothing about who publishes the page.
-   *
-   * Deliberately absent: FAQPage / HowTo. An answer schema has to describe
-   * content that is actually on the page, and a private app screen has no FAQ
-   * to point at — the public landing supplies those.
-   */
   const dashboardUrl = `${SITE_URL}/?view=dashboard`;
   const dashboardTitle = `Prep Dashboard · ${currentExam || 'JEE / NEET'} Coverage & Accuracy`;
   const dashboardDescription = `Track ${currentExam || 'JEE / NEET'} syllabus coverage, mock accuracy, pace and weak chapters in one view, with one clear next action. Measured from your own attempts.`;
@@ -168,18 +162,14 @@ export const StudentDashboard: React.FC = () => {
     ogType: 'website',
     ogUrl: dashboardUrl,
     ogImage: `${SITE_URL}/og/og-dashboard.png`,
-    ogImageAlt:
-      'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
+    ogImageAlt: 'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
     twitterCard: 'summary_large_image',
     twitterTitle: dashboardTitle,
     twitterDescription: dashboardDescription,
     twitterImage: `${SITE_URL}/og/og-dashboard.png`,
-    twitterImageAlt:
-      'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
+    twitterImageAlt: 'School-Connect student dashboard — syllabus coverage, mock accuracy, pace and weak chapters.',
   });
 
-  // Same rule as the public landing: this page owns the page-shaped nodes, so
-  // the static site-wide graph stands down and the entity nodes come with it.
   useSuppressSiteSchema(true);
   useJsonLd(
     'ld-view',
@@ -216,28 +206,11 @@ export const StudentDashboard: React.FC = () => {
 
   const [activeSubjectTab, setActiveSubjectTab] = useState<DashboardSubjectTab>('All');
 
-  /**
-   * The scorecard the "latest attempt" cards talk about.
-   *
-   * `testAttempts[0]` assumed the array is newest-first. Supabase mode sorts it,
-   * but the local buckets (restored backups, seeded demo data, an account that
-   * came back from another device) keep insertion order — so the dashboard could
-   * headline a months-old mock. `latestAttempt()` sorts by `completedAt`.
-   */
   const latestAttempt = useMemo(() => latestAttemptOf(testAttempts), [testAttempts]);
-  // An independent aspirant may still choose to take a test, but their home
-  // dashboard must not imply that they belong to an institution's CBT setup.
   const isIndependentAspirant = currentUser.accountType === 'independent' || !currentUser.institutionId;
-  // Prep track (UserProfile.enrolledExams). A school-only student has no exam
-  // track at all, so every PYQ surface below stays hidden and the numbers are
-  // framed as class/school work rather than "exam prep" they never opted into.
   const schoolOnly = isSchoolOnly(currentUser);
   const schoolLinked = isSchoolLinked(currentUser);
   const onExamTrack = hasExamTrack(currentUser);
-  // Labels follow the TRACK, not "do you belong to an institution?": a
-  // school-only student's numbers come from class papers and practice sets, and
-  // calling that "Recent Test Accuracy" next to a JEE countdown was the kind of
-  // label the exam switch audit flagged.
   const accuracyMetricLabel = schoolOnly && schoolLinked
     ? 'Recent School Test Accuracy'
     : isIndependentAspirant
@@ -263,10 +236,6 @@ export const StudentDashboard: React.FC = () => {
       ? 'practice attempt'
       : 'mock test';
 
-  // The "AI Weakness Alert" must never invent a topic for a user with no data.
-  // Derive the weakest subject from the latest attempt's own subject scores;
-  // with zero attempts the card is hidden entirely (a fresh account sees a
-  // clean dashboard, not a made-up "Ray Optics" alert).
   const weakSubject = (() => {
     const scores = latestAttempt?.subjectScores;
     if (!scores) return null;
@@ -282,14 +251,7 @@ export const StudentDashboard: React.FC = () => {
     }
     return worst;
   })();
-  /**
-   * Only when the latest attempt actually had a miss.
-   *
-   * This used to render for any student with at least one attempt, so a student
-   * who scored full marks on their latest test was still told "You missed
-   * questions in a few topics on your latest test" under a "Spaced Repetition
-   * Due" badge. A perfect paper has no weakness to diagnose.
-   */
+
   const latestHadMiss =
     !!latestAttempt &&
     Number.isFinite(latestAttempt.correctAnswers) &&
@@ -297,10 +259,7 @@ export const StudentDashboard: React.FC = () => {
     latestAttempt.correctAnswers < latestAttempt.totalQuestions;
   const showWeaknessCard = testAttempts.length > 0 && latestHadMiss;
 
-  // Calculate syllabus stats — scoped to student's class if set, otherwise all syllabus
   const scopedSyllabus = useMemo(() => {
-    // Same exam rule as the Syllabus Tracker: chapters tagged for another
-    // exam don't count towards this exam's coverage; untagged ones always do.
     const inExam = (ch: (typeof syllabus)[number]) => {
       const tags = [...(ch.exams || []), ...(ch.targetExam ? [ch.targetExam] : [])].filter(Boolean);
       return !tags.length || tags.some((t) => examMatches(t, currentExam));
@@ -320,19 +279,10 @@ export const StudentDashboard: React.FC = () => {
     return filtered.length > 0 ? filtered : num >= 11 ? examScoped : [];
   }, [syllabus, currentUser?.standardClass, currentExam]);
 
-  /**
-   * Shared curriculum + the STUDENT'S own ticks (see lib/syllabusProgress).
-   * Without the overlay this card said "0% · 0/490" for a student who had
-   * finished more than half of their topics, because completion is stored on
-   * `student_syllabus_records`, never on the published chapter row.
-   */
   const myOwnRecord = ownSyllabusRecord(studentSyllabusRecords, currentUser);
   const myScopedSyllabus = withOwnProgress(scopedSyllabus, myOwnRecord);
   const { done: completedTopics, total: totalTopics, percent: syllabusPercent } = topicProgress(myScopedSyllabus);
 
-  // PYQ launcher cards: per-subject counts + year span from the loaded bank.
-  // Only this student's exam counts here — a NEET aspirant must not see JEE
-  // papers (or a Mathematics card) on their own dashboard.
   const examQuestions = useMemo(
     () => (questions || []).filter((q) => examMatches(q.examType, currentExam)),
     [questions, currentExam]
@@ -345,9 +295,6 @@ export const StudentDashboard: React.FC = () => {
   const pyqSubjects = useMemo(() => {
     const scoped = subjectScope(currentUser, institution, currentExam).subjects;
     const examSubjects = dashboardExamSubjects(currentExam);
-    // Institution accounts with no faculty roster used to fall back to
-    // ALL_SUBJECTS and then `slice(0, 3)`, which reintroduced Mathematics on a
-    // NEET dashboard. Intersect with the selected exam first.
     const examScoped = scoped.filter((s) => examSubjects.includes(s));
     const isExamSpecific = examSubjects.length < 4;
     const preferred = examScoped.length
@@ -402,9 +349,6 @@ export const StudentDashboard: React.FC = () => {
     setCurrentView('pyq');
   };
 
-  // C: every number on this dashboard must come from the signed-in user's own
-  // data. These used to be hardcoded ("6 Days", "420", "82% First-try accuracy"),
-  // which made a brand-new, zero-activity account look like an active one.
   const solvedPyqCount = testAttempts.reduce((sum, a) => sum + (a.attemptedQuestions || 0), 0);
   const totalAnswered = testAttempts.reduce(
     (sum, a) => sum + (a.correctAnswers || 0) + (a.incorrectAnswers || 0),
@@ -417,33 +361,13 @@ export const StudentDashboard: React.FC = () => {
         )
       : null;
 
-  /** Consecutive days (ending today or yesterday) with a completed daily goal.
-   * computation moved to lib/dailyGoals so the app-shell
-   * reminder scheduler and this card read from one implementation. */
   const currentStreakDays = computeStreak(dailyGoals);
-  // Named "today" but previously counted every goal ever completed.
   const goalsToday = todaysGoals(dailyGoals);
   const activeGoalsToday = goalsToday.filter((g) => g.isDone).length;
   const nextOpenGoal = goalsToday.find((g) => !g.isDone);
 
-  // Scheduled local reminders (20:00 goal reminder, 22:00 streak warning,
-  // 09:00 daily challenge): the minute-tick now lives in AppShell (see
-  // FIX 2026-09-19/N-11 there) because mounting it HERE meant the reminders
-  // stopped firing the moment the student navigated to any other view — the
-  // dashboard is unmounted on every tab change.
-
-  // the `|| tests[0]` fallback used to launch ANY
-  // paper (a chapter test, a booster) under the label "Launch Live CBT Mock
-  // Test" for students with no Full Mock on file — the mislabel the AI-Booster
-  // card below had already stopped doing. Same rule now: no Full Mock, no fake
-  // launch; the CTA routes to Test Series instead and says so.
-  // The dashboard launches a paper directly, so it must honour the same
-  // audience gate as the catalogue: without it, a draft or a paper targeted at
-  // another batch could be started from the home card even though the list
-  // correctly hid it.
   const homeAudience = createTestAudienceGate(currentUser, institution, testAttempts);
   const mockTest = tests.find((t) => t.testType === 'Full Mock' && homeAudience.canSit(t));
-  // No fallback: starting a Full Mock while calling it an "AI Booster" is a mislabel.
   const aiBoosterTest = tests.find((t) => t.testType === 'AI Booster' && homeAudience.canSit(t));
   const mockCtaLabel = mockTest
     ? isIndependentAspirant
@@ -467,8 +391,6 @@ export const StudentDashboard: React.FC = () => {
     }
   };
 
-  // Parent-link decisions are async (registry/server write) — await them and
-  // surface the result instead of floating the promise.
   const [linkReqMsg, setLinkReqMsg] = useState<string | null>(null);
   const [linkReqBusy, setLinkReqBusy] = useState<string | null>(null);
   const decideLinkRequest = async (requestId: string, accept: boolean) => {
@@ -490,829 +412,624 @@ export const StudentDashboard: React.FC = () => {
     toggleGoal(goalId);
   };
 
+  // ---- Dynamic data computations (no hardcoded numbers) ----
+  // Exam target from profile
+  const examTarget = currentUser.targetExam || currentExam || 'JEE / NEET';
+
+  // Accuracy delta: compare latest attempt accuracy vs previous
+  const accuracyDelta = useMemo(() => {
+    if (testAttempts.length < 2) return 0;
+    const sorted = [...testAttempts].sort((a, b) => {
+      const da = new Date(a.createdAt || 0).getTime();
+      const db = new Date(b.createdAt || 0).getTime();
+      return db - da;
+    });
+    const latest = sorted[0];
+    const previous = sorted[1];
+    const latestAcc = latest.correctAnswers && latest.totalQuestions
+      ? Math.round((latest.correctAnswers / latest.totalQuestions) * 100)
+      : 0;
+    const prevAcc = previous.correctAnswers && previous.totalQuestions
+      ? Math.round((previous.correctAnswers / previous.totalQuestions) * 100)
+      : 0;
+    return latestAcc - prevAcc;
+  }, [testAttempts]);
+
+  // Accuracy history for sparkline (last 5 attempts)
+  const accuracyHistory = useMemo(() => {
+    const sorted = [...testAttempts].sort((a, b) => {
+      const da = new Date(a.createdAt || 0).getTime();
+      const db = new Date(b.createdAt || 0).getTime();
+      return db - da;
+    });
+    return sorted.slice(0, 5).map((a) => {
+      if (!a.correctAnswers || !a.totalQuestions) return 0;
+      return Math.round((a.correctAnswers / a.totalQuestions) * 100);
+    });
+  }, [testAttempts]);
+
+  // Week streak activity: 7 booleans for M-S based on daily goals completion
+  const weekStreakActivity = useMemo(() => {
+    const days = ['M', 'T', 'W', 'T', 'F', 'S', 'S'];
+    const today = new Date();
+    return days.map((_, i) => {
+      const d = new Date(today);
+      d.setDate(today.getDate() - (6 - i));
+      const dateStr = d.toISOString().split('T')[0];
+      return dailyGoals.some((g) => g.date === dateStr && g.isDone);
+    });
+  }, [dailyGoals]);
+
+  // Upcoming test: first institution test scheduled for today or in future
+  const upcomingTest = useMemo(() => {
+    const mine = tests.filter(
+      (t) => !t.id.startsWith('practice_') && t.institutionId === currentUser.institutionId,
+    );
+    const now = Date.now();
+    const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+      (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+    const today = mine
+      .filter(
+        (t) =>
+          t.scheduledAt &&
+          new Date(t.scheduledAt).toDateString() === new Date().toDateString(),
+      )
+      .sort(byDate)[0];
+    const next = mine
+      .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
+      .sort(byDate)[0];
+    return today || next || null;
+  }, [tests, currentUser.institutionId]);
+
+  // Core subjects for PYQ Practice
+  const coreSubjects = useMemo(() => dashboardExamSubjects(currentExam), [currentExam]);
+
+  // More subjects: remaining subjects from scope not in core
+  const allScopedSubjects = useMemo(
+    () => subjectScope(currentUser, institution, currentExam).subjects,
+    [currentUser, institution, currentExam]
+  );
+  const moreSubjects = useMemo(
+    () => allScopedSubjects.filter((s) => !coreSubjects.includes(s)).slice(0, 4),
+    [allScopedSubjects, coreSubjects]
+  );
+
+  // Subject progress rows from syllabus chapters
+  const subjectProgress = useMemo(() => {
+    return displayedSyllabus.slice(0, 3).map((ch) => {
+      const comp = ch.topics.filter((t) => t.completed).length;
+      const total = ch.topics.length;
+      const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
+      const colorKey = ch.subject === 'Physics' ? 'cyan' : ch.subject === 'Chemistry' ? 'purple' : 'emerald';
+      return { name: ch.name, percent: pct, colorKey };
+    });
+  }, [displayedSyllabus]);
+
+  // Study heatmap days: dynamic from daily goals completion dates
+  const now = new Date();
+
+  // Revision schedule: dynamic from tests or empty state
+  const revisionSchedule = useMemo(() => {
+    return tests
+      .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now.getTime())
+      .slice(0, 3)
+      .map((t) => ({
+        date: t.scheduledAt ? new Date(t.scheduledAt).getDate() : now.getDate(),
+        month: t.scheduledAt ? new Date(t.scheduledAt).toLocaleString([], { month: 'short' }) : '',
+        title: t.title,
+        time: t.scheduledAt ? new Date(t.scheduledAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
+      }));
+  }, [tests, now]);
+  const currentMonthLabel = now.toLocaleString([], { month: 'long', year: 'numeric' });
+  const heatmapDays = useMemo(() => {
+    const days: number[] = [];
+    const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+    const monthEnd = new Date(now.getFullYear(), now.getMonth() + 1, 0);
+    const totalDays = monthEnd.getDate();
+    for (let d = 1; d <= totalDays; d++) {
+      const dateStr = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+      const completedThatDay = dailyGoals.filter((g) => g.date === dateStr && g.isDone).length;
+      days.push(Math.min(completedThatDay, 3));
+    }
+    return days;
+  }, [dailyGoals, now]);
+
   return (
     <PageLoadFade>
-    <div className="space-y-3 sm:space-y-4 max-w-7xl mx-auto pb-8">
-      {/* Aaj ka test — the student's next classroom test, top of dashboard */}
-      {currentUser.role === 'student' && currentUser.institutionId && (() => {
-        const mine = tests.filter(
-          (t) =>
-            !t.id.startsWith('practice_') &&
-            t.institutionId === currentUser.institutionId,
-        );
-        const now = Date.now();
-        const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
-          (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
-        const today = mine
-          .filter(
-            (t) =>
-              t.scheduledAt &&
-              new Date(t.scheduledAt).toDateString() ===
-                new Date().toDateString(),
-          )
-          .sort(byDate)[0];
-        const next = mine
-          .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
-          .sort(byDate)[0];
-        const pick = today || next;
-        if (!pick) return null;
-        return (
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            onClick={() => setCurrentView('test-series')}
-            className="gap-x-3 gap-y-1"
-          >
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-blue-500/20 border border-blue-500/30 text-blue-300">
-              <Calendar className="w-4 h-4" aria-hidden="true" />
-            </span>
-            <span className="min-w-0 flex-1">
-              {/* a 12-character label is
-                  not a place for all-caps — and it was 11px. */}
-              <span className="block text-xs font-bold text-blue-300">
-                {today ? 'Aaj ka test' : 'Agla test'}
-              </span>
-              <span className="block text-sm font-bold text-white">
-                {pick.title}
-              </span>
-              <span className="block text-xs text-slate-400">
-                {pick.scheduledAt
-                  ? new Date(pick.scheduledAt).toLocaleString([], {
-                      day: 'numeric',
-                      month: 'short',
-                      hour: '2-digit',
-                      minute: '2-digit',
-                    })
-                  : ''}{' '}
-                · {pick.durationMinutes} min
-              </span>
-            </span>
-            <span className="flex items-center gap-1 text-xs font-semibold text-blue-300">
-              Open <ChevronRight className="w-4 h-4" aria-hidden="true" />
-            </span>
-          </Button>
-        );
-      })()}
-      {/* Parent link requests — student accepts/rejects before parent sees data */}
-      {currentUser.incomingChildRequests && currentUser.incomingChildRequests.length > 0 && (
-        <div className="p-4 rounded-xl bg-amber-950/40 border border-amber-500/40 space-y-3">
-          <div className="flex items-center gap-2 text-amber-300 font-bold text-sm">
-            <UsersRoundIcon />
-            <span>Parent link requests</span>
-          </div>
-          {currentUser.incomingChildRequests.map((req) => (
-            <div key={req.id} className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-900 border border-amber-500/20">
-              <div className="min-w-0">
-                <p className="text-sm font-bold text-white">{req.parentName}</p>
-                <p className="text-xs text-slate-400">wants to link as your parent</p>
-              </div>
-              <div className="flex gap-2 shrink-0">
-                <Button
-                  variant="success"
-                  onClick={() => void decideLinkRequest(req.id, true)}
-                  loading={linkReqBusy === req.id}
-                >
-                  {linkReqBusy === req.id ? 'Working…' : 'Accept'}
-                </Button>
-                <Button
-                  variant="danger"
-                  onClick={() => void decideLinkRequest(req.id, false)}
-                  loading={linkReqBusy === req.id}
-                >
-                  Decline
-                </Button>
-              </div>
-            </div>
-          ))}
-          {linkReqMsg && <p className="text-xs text-amber-200">{linkReqMsg}</p>}
-        </div>
-      )}
-
-      {/* Top Banner / Student Greeting */}
-      <div className="p-5 rounded-2xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 shadow-sm text-white flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs font-bold px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/30">
-              {schoolOnly
-                ? `${studentStudyLabel(currentUser)}${currentUser.standardClass ? ` · ${currentUser.standardClass}` : ''}`
-                : `${currentExam} Target`}
-            </span>
-            <span className="text-xs text-slate-400 font-mono">ID: {currentUser.schoolConnectId}</span>
-          </div>
-          {/* The H1 names the PAGE, not the visitor. "Welcome back, Aarav" is a
-              greeting, and a greeting tells neither a reader nor a search
-              engine what this screen is — the name is still right here in the
-              line under it. */}
-          <h1 className="text-xl sm:text-2xl font-black tracking-tight text-white">
-            {schoolOnly ? 'Student Dashboard' : currentExam ? `${currentExam} Prep Dashboard` : 'Your Prep Dashboard'}
-          </h1>
-          <p className="text-xs sm:text-sm text-slate-300">
-            Welcome back, {currentUser.name}!{' '}
-            {schoolLinked && currentUser.institutionName
-              ? `Enrolled at ${currentUser.institutionName}${
-                  onExamTrack && currentUser.targetExam ? ` • Targeting ${currentUser.targetExam}` : ` • ${studentStudyLabel(currentUser)}`
-                }`
-              : schoolOnly
-                ? `${studentStudyLabel(currentUser)} • No exam prep selected`
-                : 'Independent Aspirant • Pro-Active AI Mentorship Active'}
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
-          <Button
-            variant="primary"
-            onClick={handleLaunchMock}
-            className="flex-1 sm:flex-none"
-          >
-            <Play className="w-4 h-4 fill-white" aria-hidden="true" />
-            <span>{mockCtaLabel}</span>
-          </Button>
-          {/* School-only students have no PYQ screen (trackRules.seesPYQ), so
-              the CTA points at the school side instead of a refused view. */}
-          <Button
-            variant="secondary"
-            onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
-          >
-            <span>{schoolOnly ? 'My Syllabus' : 'Solve PYQs'}</span>
-            <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-          </Button>
-          {/* WhatsApp share progress */}
-          <Button
-            variant="secondary"
-            onClick={() =>
-              shareToWhatsApp({
-                type: 'progress',
-                studentName: currentUser.name,
-                data: {
-                  syllabusPercent,
-                  totalTests: testAttempts.length,
-                  avgAccuracy: firstTryAccuracy ?? '--',
-                  streakDays: currentStreakDays,
-                },
-              })
-            }
-            className="px-3"
-            title="Share my progress on WhatsApp"
-            aria-label="Share progress on WhatsApp"
-          >
-            <MessageCircle className="w-4 h-4" aria-hidden="true" />
-          </Button>
-          {/* PDF export dropdown */}
-          <ExportButton />
-        </div>
-      </div>
-
-      {/* Mobile-first decision card: the full dashboard has rich analytics, but
-          a phone user should not have to scan every panel to discover the next
-          useful action. This summary stays deliberately compact and hands off
-          to the complete goals screen when more detail is needed. */}
-      <section className="rounded-2xl bg-slate-900 p-4 shadow-sm sm:hidden" aria-labelledby="mobile-next-step-heading">
-        <div className="flex items-start justify-between gap-3">
-          <div className="min-w-0">
-            <p className="text-sm font-semibold text-cyan-300">Your next step</p>
-            <h2 id="mobile-next-step-heading" className="mt-1 text-base font-black text-white">
-              {nextOpenGoal?.title || (goalsToday.length ? 'Today’s goals are complete' : 'Start a focused practice session')}
-            </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              {goalsToday.length
-                ? `${activeGoalsToday} of ${goalsToday.length} goals completed today`
-                : 'Choose one short task now; detailed analytics can wait.'}
-            </p>
-          </div>
-          <span className="shrink-0 rounded-full bg-emerald-500/15 px-2.5 py-1 text-sm font-bold text-emerald-300">
-            {goalsToday.length ? `${Math.round((activeGoalsToday / goalsToday.length) * 100)}%` : 'Ready'}
-          </span>
-        </div>
-        <div className="mt-3 grid grid-cols-2 gap-2">
-          {nextOpenGoal ? (
-            <Button variant="primary" fullWidth onClick={() => handleToggleGoal(nextOpenGoal.id)}>
-              <CheckCircle2 className="h-4 w-4" aria-hidden="true" /> Mark done
-            </Button>
-          ) : (
-            <Button variant="primary" fullWidth onClick={handleLaunchMock}>
-              <Play className="h-4 w-4" aria-hidden="true" /> {mockTest ? 'Start practice' : 'Find a test'}
-            </Button>
-          )}
-          <Button variant="secondary" fullWidth onClick={() => setCurrentView('daily-goals')}>
-            All goals <ChevronRight className="h-4 w-4" aria-hidden="true" />
-          </Button>
-        </div>
-      </section>
-
-      {/* Proactive Connect AI Weakness Diagnostic Card — only with real attempts */}
-      {showWeaknessCard && (
-      <div className="p-4 rounded-xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 shadow-md">
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
-          <div className="flex items-start gap-3">
-            <div className="w-9 h-9 rounded-lg bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 shrink-0 mt-0.5">
-              <Sparkles className="w-5 h-5 animate-pulse" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-bold text-amber-400">
-                  Pro-Active AI Weakness Alert
-                </span>
-                <span className="text-xs px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-300 font-medium">
-                  Spaced Repetition Due
-                </span>
-              </div>
-              <p className="text-xs text-slate-300 mt-1">
-                {weakSubject ? (
-                  <>
-                    You missed questions in{' '}
-                    <strong className="text-amber-200">{weakSubject}</strong> on your latest{' '}
-                    {latestAttemptLabel}.{' '}
-                  </>
-                ) : (
-                  <>You missed questions on your latest {latestAttemptLabel}.{' '}</>
-                )}
-                {aiBoosterTest
-                  ? 'A 10-minute targeted booster test is ready.'
-                  : `No booster test is published yet — ask the tutor below or ${browseTestsCtaLabel.toLowerCase()}.`}
+      <div className="bg-[#060A13] min-h-screen">
+        {/* Main Content */}
+        <main className="flex-1 min-w-0 space-y-4">
+          {/* Top Header Row */}
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
+            <div className="space-y-1">
+              <h1 className="text-2xl font-bold text-white whitespace-nowrap">
+                Welcome back, {currentUser.name}
+              </h1>
+              <p className="text-sm text-slate-400 whitespace-nowrap">
+                Keep learning. Keep growing. Keep winning. 🚀
               </p>
             </div>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-2 shrink-0 w-full sm:w-auto">
-            <Button
-              variant="primary"
-              onClick={handleLaunchBooster}
-              className="flex-1 sm:flex-none"
-            >
-              <Play className="w-3.5 h-3.5 fill-white" aria-hidden="true" />
-              <span>{aiBoosterTest ? 'Start 10-Min AI Booster' : browseTestsCtaLabel}</span>
-            </Button>
-            {/* Weak-topic AI pack: flashcards + mind map + notes + plan + booster, saved in Revise */}
-            <Button
-              variant="secondary"
-              onClick={() => {
-                requestRevisionOpen({ tab: 'weak' });
-                setCurrentView('revise');
-              }}
-              title="Flashcards, mind map, revision notes, 7-day plan and a booster test for your weak chapters"
-              data-testid="dashboard-weak-pack"
-            >
-              <span className="text-violet-300">Weak-Topic AI Pack</span>
-            </Button>
-            <Button
-              variant="ghost"
-              onClick={() => triggerAIQuickPrompt('Analyze my mistakes in ' + (weakSubject || 'my weakest topics') + ' and suggest 5 high-yield shortcut formulas.')}
-            >
-              Ask Tutor
-            </Button>
-          </div>
-        </div>
-      </div>
-      )}
-
-      {/* My people — the role-to-role links a student actually needs.
-          Every button here resolves to a real conversation (or says exactly why
-          it cannot yet); none of them is decorative. */}
-      <div className="p-4 rounded-2xl bg-slate-900/80 shadow-sm">
-        <div className="flex items-center justify-between gap-2 mb-3">
-          <div className="flex items-center gap-2 text-sm font-bold text-white">
-            <MessageCircle className="w-4 h-4 text-cyan-400" />
-            <span>My people</span>
-          </div>
-          <Button variant="ghost" onClick={() => setCurrentView('doubt-chat')}>
-            <span className="text-cyan-300">All chats</span>
-            <ChevronRight className="w-3 h-3" aria-hidden="true" />
-          </Button>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            wrap
-            onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
-            loading={peopleBusy === 'parent'}
-            className="h-full min-h-24 flex-col items-start"
-            title={
-              parentLinked
-                ? 'Open the chat with your linked parent'
-                : 'No parent linked yet — tap to copy your School-Connect ID and send it to your parent'
-            }
-          >
-            <span className="flex items-center gap-2 text-xs font-bold text-emerald-300">
-              {parentLinked ? (
-                <UsersRoundIcon className="w-3.5 h-3.5" />
-              ) : idCopied ? (
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-              ) : (
-                <Copy className="w-3.5 h-3.5" />
-              )}
-              {parentChannel ? parentChannel.title : linkedParent ? linkedParent.parentName : 'No parent linked yet'}
-            </span>
-            <span className="block text-xs text-slate-400">
-              {peopleBusy === 'parent'
-                ? 'Opening…'
-                : parentLinked
-                ? 'Message your parent directly'
-                : idCopied
-                ? 'ID copied — send it to your parent'
-                : 'Tap to copy your ID ' + currentUser.schoolConnectId}
-            </span>
-          </Button>
-
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            wrap
-            className="h-full min-h-24 flex-col items-start"
-            onClick={() => {
-              if (classGroupChannel) {
-                openClassGroupChat(classGroupChannel.subject);
-                setPeopleMsg(`Opened “${classGroupChannel.title}”.`);
-              } else {
-                setPeopleMsg('No class group chat exists for your batch yet — ask your institution to add one.');
-              }
-            }}
-            title="Open your batch's class group chat"
-          >
-            <span className="flex items-center gap-2 text-xs font-bold text-blue-300">
-              <UsersRoundIcon className="w-3.5 h-3.5" />
-              {classGroupChannel ? classGroupChannel.title : 'Class group'}
-            </span>
-            <span className="block text-xs text-slate-400">
-              {classGroupChannel ? 'Batch announcements & group doubts' : 'No batch group yet'}
-            </span>
-          </Button>
-
-          <Button
-            variant="secondary"
-            fullWidth
-            align="left"
-            wrap
-            className="h-full min-h-24 flex-col items-start"
-            onClick={async () => {
-              // FIX(C5): openChatWithTeacher is async now — it resolves a real
-              // teacher and CREATES the channel when none exists, instead of
-              // dead-ending with "ask your institution".
-              try {
-                if (facultyChannel) {
-                  const res = await openChatWithTeacher(facultyChannel.subject || ('Physics' as never));
-                  setPeopleMsg(res.message === 'opened' ? `Opened “${facultyChannel.title}”.` : res.message);
-                } else {
-                  const res = await openChatWithTeacher('Physics' as never);
-                  setPeopleMsg(res.message === 'opened' ? 'Opened your faculty doubt chat.' : res.message);
-                }
-              } catch (err) {
-                // A throw made this card do nothing at all when tapped.
-                setPeopleMsg(
-                  userFacingMessage(String((err as Error)?.message || err), 'Faculty chat khul nahi paya — connection check karke dobara try karein.'),
-                );
-              }
-            }}
-            title="Open your 1-on-1 teacher doubt chat"
-          >
-            <span className="flex items-center gap-2 text-xs font-bold text-purple-300">
-              <Sparkles className="w-3.5 h-3.5" />
-              {facultyChannel ? facultyChannel.title : 'My teacher'}
-            </span>
-            <span className="block text-xs text-slate-400">
-              {facultyChannel ? 'Ask a subject doubt 1-on-1' : 'No faculty chat yet'}
-            </span>
-          </Button>
-        </div>
-        {peopleMsg && <p className="text-xs text-slate-300 mt-2.5">{peopleMsg}</p>}
-      </div>
-
-      {/* 4 Core Metric Cards - Stacks vertically on mobile */}
-      <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView('syllabus')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Syllabus Completion</span>
-            <Target className="w-4 h-4 text-cyan-400" />
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-white">{syllabusPercent}%</span>
-              <span className="text-xs text-slate-400 font-mono font-medium">{completedTopics}/{totalTopics} topics</span>
-            </div>
-            <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-cyan-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-cyan-500/50"
-                style={{ width: `${syllabusPercent}%` }}
-              />
-            </div>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
-
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView('test-series')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">{accuracyMetricLabel}</span>
-            <TrendingUp className="w-4 h-4 text-emerald-400" />
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-emerald-400">
-                {latestAttempt ? `${latestAttempt.accuracy}%` : '--'}
-              </span>
-              <span className="text-xs text-emerald-300 font-mono font-semibold">
-                {latestAttempt
-                  ? latestAttempt.percentile != null
-                    ? `Percentile: ${latestAttempt.percentile}`
-                    : `${latestAttempt.correctAnswers}/${latestAttempt.totalQuestions} correct`
-                  : emptyAccuracyHint}
-              </span>
-            </div>
-            <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
-              <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-emerald-500/50"
-                style={{ width: `${latestAttempt ? latestAttempt.accuracy : 0}%` }}
-              />
-            </div>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
-
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView('daily-goals')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">Daily Prep Streak</span>
-            <StreakCounter value={currentStreakDays}>
-              <Flame className="w-4 h-4 text-amber-400 fill-amber-400" />
-            </StreakCounter>
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <StreakCounter value={currentStreakDays} className="text-2xl font-black text-amber-300">
-                {currentStreakDays} Day{currentStreakDays === 1 ? '' : 's'}
-              </StreakCounter>
-              <span className="text-xs text-emerald-400 font-semibold">
-                {activeGoalsToday > 0 ? `${activeGoalsToday} goal${activeGoalsToday === 1 ? '' : 's'} done` : 'No goals logged today'}
-              </span>
-            </div>
-            {/* this helper line was text-xs. It is body
-                copy (it explains what to do next), so it obeys the 12px floor. */}
-            <p className="text-xs text-slate-400 mt-1">
-              {currentStreakDays > 0
-                ? 'Keep the streak alive — finish a daily goal today.'
-                : 'Complete a daily goal to start your streak.'}
-            </p>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
-
-        <StaggerItem className="h-full">
-        <AnimatedCard
-          onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
-          className="h-full min-h-36 p-4 rounded-2xl bg-slate-900/90 shadow-sm flex flex-col justify-between cursor-pointer hover:shadow-md"
-        >
-          <div className="flex items-center justify-between text-slate-400">
-            <span className="text-xs font-semibold text-slate-300">
-              {/* A school-only student never sits PYQ papers, so the tile
-                  reports their own attempts instead of an exam bank they do
-                  not have. */}
-              {schoolOnly ? 'Solved Questions' : 'Solved PYQs Bank'}
-            </span>
-            <Award className="w-4 h-4 text-purple-400" />
-          </div>
-          <div className="mt-3">
-            <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-purple-300">{solvedPyqCount}</span>
-              <span className="text-xs text-purple-300 font-medium font-mono">
-                {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'}
-              </span>
-            </div>
-            <p className="text-xs text-slate-400 mt-1">
-              {firstTryAccuracy === null
-                ? 'No questions attempted yet'
-                : `${firstTryAccuracy}% first-try accuracy`}
-            </p>
-          </div>
-        </AnimatedCard>
-        </StaggerItem>
-      </StaggerList>
-
-      {/* Deep analytics are one tap away on phones instead of occupying several
-          screens before the student's actionable goals. Tablet/desktop CSS
-          expands this wrapper permanently and hides the disclosure summary. */}
-      <details className="mobile-dashboard-disclosure rounded-2xl bg-slate-900/70 sm:bg-transparent">
-        <summary className="cursor-pointer list-none px-4 py-3 text-sm font-bold text-slate-200 sm:hidden">
-          <span className="flex items-center justify-between gap-3">
-            <span className="flex items-center gap-2"><TrendingUp className="h-4 w-4 text-cyan-400" /> Performance &amp; study patterns</span>
-            <span className="text-cyan-300">View details</span>
-          </span>
-        </summary>
-        <div className="space-y-4 pt-2 sm:pt-0">
-          {/* Recharts-Powered Performance Trends Analytics (Supabase-integrated) */}
-          <PerformanceTrendsAnalytics />
-
-          {/* Study-consistency heatmap built from the student's real goals + test activity */}
-          <HeatmapCalendar dailyGoals={dailyGoals} testAttempts={testAttempts} weeks={20} />
-        </div>
-      </details>
-
-      {/* Horizontal Scrolling Chips for Quick Subject Focus */}
-      <StaggerList className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 pt-1 -mx-1 px-1">
-        {dashboardSubjectTabs.map((subj) => (
-          <StaggerItem key={subj}>
-          <Chip
-            selected={activeSubjectTab === subj}
-            onClick={() => setActiveSubjectTab(subj)}
-          >
-            <span>{subjectTabLabel(subj)}</span>
-          </Chip>
-          </StaggerItem>
-        ))}
-        {!schoolOnly && (
-        <StaggerItem>
-        <Chip onClick={() => setCurrentView('pyq')}>
-          <Target className="w-3.5 h-3.5 text-cyan-300 shrink-0" aria-hidden="true" />
-          <span className="text-cyan-300">Solved Papers</span>
-        </Chip>
-        </StaggerItem>
-        )}
-        <StaggerItem>
-        <Chip onClick={() => setCurrentView('mind-maps')}>
-          <Zap className="w-3.5 h-3.5 text-amber-300 shrink-0" aria-hidden="true" />
-          <span className="text-amber-300">Mind Map &amp; Flashcards</span>
-        </Chip>
-        </StaggerItem>
-      </StaggerList>
-
-      {/* Main Grid: Left (Daily Goals & PYQ Quick launch) | Right (Syllabus & Recent Tests) */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Left Column (2 cols on desktop) */}
-        <div className="lg:col-span-2 space-y-4">
-          {/* Library / Book Store / Meri Study — ek tap me (Library hi base hai) */}
-          <LibraryQuickCard />
-
-          {/* Quick PYQ Launcher Box — prep track only. A school-only student
-              gets the school-side panel instead: their own class subjects and
-              how much of the syllabus is done, which is the work they are
-              actually doing. */}
-          {schoolOnly && (
-            <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-              <div className="flex items-start gap-2">
-                <BookOpen className="w-4 h-4 shrink-0 mt-0.5 text-emerald-400" aria-hidden="true" />
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold leading-snug text-white">
-                    {studentStudyLabel(currentUser)}{schoolLinked ? ` · ${currentUser.institutionName || 'your school'}` : ''}
-                  </h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {currentUser.standardClass ? `${currentUser.standardClass} · ` : ''}
-                    {syllabusPercent}% of your syllabus ticked off.{' '}
-                    {/* Class 1–8 cannot hold an entrance track at all
-                        (canSelectExam), so pointing them at Profile → Exam prep
-                        would send them looking for a control that is not there. */}
-                    {canSelectExam(currentUser.standardClass)
-                      ? 'Exam prep (PYQ) add karni ho to Profile → Exam prep se koi exam chuno.'
-                      : studentStudyLabel(currentUser) === 'Class study'
-                        ? 'Apni class ke syllabus aur chapters se padhai jaari rakho.'
-                        : 'Apne syllabus aur study resources se padhai jaari rakho.'}
-                  </p>
+            <div className="flex items-center gap-3">
+              <div className="flex items-start gap-3 px-3.5 py-2 rounded-xl bg-[#0D1526] border border-white/[0.08]">
+                <Target className="w-3 h-3 text-cyan-400 shrink-0" />
+                <div className="flex flex-col text-left leading-tight gap-0.5">
+                  <span className="text-xs font-bold text-white whitespace-nowrap">Target</span>
+                  <span className="text-[10px] text-cyan-200 whitespace-nowrap">{examTarget}</span>
                 </div>
               </div>
-              <div className="mt-3 flex flex-wrap gap-2">
-                <Chip onClick={() => setCurrentView('syllabus')}>
-                  <span className="text-emerald-300">Syllabus Tracker</span>
-                </Chip>
-                <Chip onClick={() => setCurrentView('study')}>
-                  <span className="text-sky-300">Study chapters</span>
-                </Chip>
-                {seesClassroomTests(currentUser) && (
-                  <Chip onClick={() => setCurrentView('test-series')}>
-                    <span className="text-amber-300">Classroom Tests</span>
-                  </Chip>
+              <div className="flex items-start gap-3 px-3.5 py-2 rounded-xl bg-[#0D1526] border border-white/[0.08]">
+                <FileText className="w-3 h-3 text-slate-400 shrink-0" />
+                <div className="flex flex-col text-left leading-tight gap-0.5">
+                  <span className="text-xs font-bold text-white whitespace-nowrap">Student ID</span>
+                  <span className="text-[10px] text-slate-300 font-mono whitespace-nowrap">
+                    {currentUser.schoolConnectId}
+                  </span>
+                </div>
+              </div>
+              <Button variant="ghost" size="sm" className="p-2">
+                <Search className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <Button variant="ghost" size="sm" className="p-2">
+                <Bell className="w-4 h-4" aria-hidden="true" />
+              </Button>
+              <button
+                onClick={toggleTheme}
+                className="flex items-center gap-2 p-1.5 bg-[#111827] border border-white/[0.06] rounded-full"
+                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+              >
+                <span className="text-yellow-400 text-xs">☀️</span>
+                <div className="w-5 h-2 bg-[#3B82F6] rounded-full"></div>
+                <span className="text-indigo-400 text-xs">🌙</span>
+              </button>
+              <div className="flex items-center gap-2">
+                <img
+                  src={currentUser.avatar || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(currentUser.name)}
+                  alt={currentUser.name}
+                  className="w-8 h-8 rounded-full border border-white/[0.1] cursor-pointer"
+                  onClick={() => {}}
+                />
+              </div>
+            </div>
+          </div>
+
+          {/* ==================== ROW 1: 4 Equal KPI Cards ==================== */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+            {/* Syllabus Completion */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <h2 className="text-xs font-semibold text-cyan-300 whitespace-nowrap truncate">
+                Syllabus Completion
+              </h2>
+              <div className="flex items-center gap-4 min-w-0">
+                <div className="relative w-20 h-20 shrink-0">
+                  <svg className="w-20 h-20 shrink-0 transform -rotate-90" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#1E293B" strokeWidth="8" />
+                    <circle
+                      cx="50"
+                      cy="50"
+                      r="40"
+                      fill="none"
+                      stroke="#22D3EE"
+                      strokeWidth="8"
+                      strokeDasharray={`${syllabusPercent * 2.52}, 252`}
+                      strokeLinecap="round"
+                      className="transition-all duration-1000"
+                    />
+                    <text
+                      x="50"
+                      y="52"
+                      fontSize="13"
+                      fontWeight="black"
+                      fill="#FFFFFF"
+                      textAnchor="middle"
+                      transform="rotate(180 50 52)"
+                    >
+                      {syllabusPercent}%
+                    </text>
+                  </svg>
+                </div>
+                <div className="min-w-0 text-right">
+                  <span className="text-emerald-400 text-xs font-bold block whitespace-nowrap">Completed</span>
+                  <span className="text-[10px] text-slate-400 block truncate">Keep going!</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Recent Test Accuracy */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-xs font-semibold text-emerald-300 whitespace-nowrap truncate">
+                  {accuracyMetricLabel}
+                </h2>
+                <TrendingUp className="w-3 h-3 text-emerald-400" />
+              </div>
+              <div className="flex items-end justify-between gap-4 min-w-0">
+                <div className="space-y-1 min-w-0">
+                  <span className="text-3xl font-black text-white whitespace-nowrap">
+                    {latestAttempt?.accuracy ?? '--'}%
+                  </span>
+                  <span className="text-[10px] text-emerald-300 font-semibold whitespace-nowrap">
+                    ↑ {accuracyDelta}% vs last test
+                  </span>
+                </div>
+                <svg className="w-24 h-12" viewBox="0 0 100 60" fill="none">
+                  <path
+                    d="M10 32 Q25 {12 + accuracyHistory[0] * 0.4} 50 {32 + accuracyHistory[1] * 0.4} T90 {32 + accuracyHistory[4] * 0.4}"
+                    stroke="#8B5CF6"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+              </div>
+            </div>
+
+            {/* Daily Streak */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <h2 className="text-xs font-semibold text-amber-300 whitespace-nowrap truncate leading-normal pb-0.5">
+                Daily Streak
+              </h2>
+              <div className="flex items-center gap-9 mb-2">
+                <Flame className="w-5 h-5 text-amber-400" />
+                <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
+                <span className="text-[10px] text-amber-200 align-bottom">days</span>
+              </div>
+              <p className="text-[10px] text-amber-300 font-semibold text-center mb-3 whitespace-nowrap">
+                Keep the fire going!
+              </p>
+              <div className="grid grid-cols-7 gap-2 text-center">
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((day, i) => (
+                  <div key={day} className="flex flex-col items-center gap-1">
+                    <span className="text-[10px] text-slate-400">{day}</span>
+                    <div className="w-2 h-2 rounded-full">
+                      {weekStreakActivity[i] ? (
+                        <span className="w-2 h-2 rounded-full bg-emerald-400 block" />
+                      ) : (
+                        <span className="w-2 h-2 rounded-full bg-slate-700 block" />
+                      )}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Solved PYQs */}
+            <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
+              <div className="flex items-center justify-between mb-3">
+                <h2 className="text-xs font-semibold text-violet-300 whitespace-nowrap truncate">
+                  {schoolOnly ? 'Solved Questions' : 'Solved PYQs'}
+                </h2>
+                <Award className="w-3 h-3 text-violet-400" />
+              </div>
+              <div className="flex items-end justify-between gap-4 min-w-0">
+                <div className="space-y-1 min-w-0">
+                  <span className="text-3xl font-black text-white whitespace-nowrap">{solvedPyqCount}</span>
+                  <span className="text-xs text-slate-400 block whitespace-nowrap truncate">Questions Solved</span>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')}
+                    className="px-2 py-1.5 whitespace-nowrap"
+                  >
+                    View PYQs →
+                    <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
+                  </Button>
+                </div>
+                <div className="w-14 h-14 rounded-2xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
+                  <Award className="w-6 h-6 text-violet-400" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ==================== ROW 2: 3-Column Bento ==================== */}
+          <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1.15fr_0.9fr] gap-4 items-stretch lg:h-[248px]">
+            {/* Col 1 — Aaj ka test */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between relative overflow-hidden min-w-0 lg:h-[248px]`}>
+              <div className="flex items-center justify-between w-full mb-3">
+                <div className="flex items-center gap-2">
+                  <Calendar className="w-4 h-4 text-cyan-400" />
+                  <span className="text-xs font-bold text-cyan-300 tracking-tight whitespace-nowrap uppercase">
+                    Aaj ka test
+                  </span>
+                </div>
+                <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20 whitespace-nowrap">
+                  Upcoming Test
+                </span>
+              </div>
+              {upcomingTest ? (
+                <div className="flex-1 min-w-0">
+                  <h2 className="text-sm font-bold text-white mb-1 whitespace-nowrap truncate">{upcomingTest.title}</h2>
+                  <p className="text-xs text-slate-400 mb-2 whitespace-nowrap truncate">
+                    {upcomingTest.scheduledAt
+                      ? new Date(upcomingTest.scheduledAt).toLocaleString([], {
+                          day: 'numeric',
+                          month: 'short',
+                          hour: '2-digit',
+                          minute: '2-digit',
+                        })
+                      : ''}{' '}
+                    · {upcomingTest.durationMinutes} min
+                  </p>
+                  <div className="mt-auto pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                    <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs whitespace-nowrap">
+                      View Details →
+                      <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                    </Button>
+                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                      <Clock className="w-5 h-5 text-cyan-400" />
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex-1 flex flex-col items-center justify-center h-full text-center">
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4">
+                    <Calendar className="w-6 h-6 text-cyan-400" />
+                  </div>
+                  <h2 className="text-sm font-bold text-white mb-1 whitespace-nowrap truncate">
+                    No upcoming test today
+                  </h2>
+                  <p className="text-xs text-slate-400 mb-2 whitespace-nowrap">
+                    Keep up your daily practice and stay ready.
+                  </p>
+                  <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs whitespace-nowrap">
+                    Browse Tests →
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                  </Button>
+                </div>
+              )}
+            </div>
+
+            {/* Col 2 — Daily Goals */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 lg:h-[248px]`}>
+              <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center gap-2">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">
+                    Daily Goals
+                  </h2>
+                </div>
+                <span className="text-xs font-bold text-emerald-300 whitespace-nowrap">
+                  {goalsToday.filter((g) => g.isDone).length}/{goalsToday.length} Completed
+                </span>
+              </div>
+              <div className="space-y-3 min-w-0">
+                {goalsToday.slice(0, 4).map((goal) => {
+                  const pct = goal.targetCount > 0 ? Math.round((goal.completedCount / goal.targetCount) * 100) : 0;
+                  const iconMap: Record<string, any> = {
+                    PYQs: Target,
+                    Revision: BookOpen,
+                    'Mock Test': Play,
+                    'NCERT Reading': FileText,
+                    'Formula Practice': Zap,
+                  };
+                  const Icon = iconMap[goal.category] || Check;
+                  return (
+                    <div key={goal.id} className="group space-y-2 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <div className="flex items-center gap-3">
+                          <div className="w-6 h-6 rounded bg-[#1E293B] flex items-center justify-center shrink-0">
+                            <Icon className="w-3 h-3 text-emerald-400" />
+                          </div>
+                          <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`} className="whitespace-nowrap truncate">
+                            {goal.title}
+                          </span>
+                          <span className="text-[10px] text-slate-400 font-mono whitespace-nowrap">
+                            {goal.completedCount}/{goal.targetCount}
+                          </span>
+                        </div>
+                        {goal.isDone && (
+                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                        )}
+                      </div>
+                      <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden min-w-0">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${goal.isDone ? 'bg-emerald-500 shadow-[0_0_10px_rgba(34,197,94,0.4)]' : 'bg-emerald-500/20'}`}
+                          style={{ width: `${pct}%` }}
+                        />
+                      </div>
+                    </div>
+                  );
+                })}
+                {goalsToday.length === 0 && (
+                  <p className="text-xs text-slate-400 text-center whitespace-nowrap">No goals set for today.</p>
                 )}
               </div>
             </div>
-          )}
 
-          {!schoolOnly && (
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between mb-3">
-              <div className="min-w-0 flex items-start gap-2">
-                <FileText className="w-4 h-4 shrink-0 mt-0.5 text-blue-400" />
-                <div className="min-w-0">
-                  <h2 className="text-sm font-bold leading-snug text-white">High-Yield PYQs Explorer</h2>
-                  {pyqYearRange && <p className="mt-0.5 text-xs font-medium text-slate-400">{pyqYearRange}</p>}
+            {/* Col 3 — Stacked Chat Cards */}
+            <div className="h-full flex flex-col gap-4 min-w-0 lg:h-[248px]">
+              <div className={`${CARD_SURFACE} flex-1 p-5 flex items-center justify-between min-w-0`}>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                    <UsersRoundIcon className="w-4 h-4 text-emerald-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-emerald-200 whitespace-nowrap truncate">Chat with Parent</span>
+                    <p className="text-[10px] text-slate-400 leading-tight">
+                      {parentLinked ? 'Linked — ready to chat' : 'Stay connected with your parent.'}
+                    </p>
+                  </div>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                  <ChevronRight className="w-2.5 h-2.5 text-emerald-400" aria-hidden="true" />
                 </div>
               </div>
-              <Button
-                variant="ghost"
-                className="shrink-0 self-start sm:self-center"
-                onClick={() => setCurrentView('pyq')}
-              >
-                <span className="text-blue-400">View All Papers</span>
-                <ArrowRight className="w-3 h-3" aria-hidden="true" />
-              </Button>
+              <div className={`${CARD_SURFACE} flex-1 p-5 flex items-center justify-between min-w-0`}>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
+                    <Sparkles className="w-4 h-4 text-violet-400" />
+                  </div>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-violet-200 whitespace-nowrap truncate">Chat with Teacher</span>
+                    <p className="text-[10px] text-slate-400 leading-tight">Clear doubts and stay ahead.</p>
+                  </div>
+                </div>
+                <div className="w-5 h-5 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
+                  <ChevronRight className="w-2.5 h-2.5 text-violet-400" aria-hidden="true" />
+                </div>
+              </div>
             </div>
+          </div>
 
-            <StaggerList className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-              {displayedPyqSubjectCards.map((card) => {
-                const tone = PYQ_CARD_TONE[card.subj] || PYQ_CARD_TONE.Physics;
-                return (
-                  <StaggerItem key={card.subj} className="h-full">
-                    <AnimatedCard
-                      onClick={() => openPyqSubject(card.subj, card.topChapter)}
-                      lift={-5}
-                      className="h-full min-h-28 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
-                    >
-                      <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>
-                        <span>{card.subj}</span>
-                        <span className={`text-xs px-1.5 py-0.5 rounded ${tone.badge}`}>{card.maxYear || '—'}</span>
-                      </div>
-                      <p
-                        title={card.topChapter || 'No questions yet'}
-                        className={`min-h-9 text-xs text-slate-300 font-bold mt-1.5 line-clamp-2 transition ${tone.hover}`}
+          {/* ==================== ROW 3: 4 Equal Bottom Cards ==================== */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch xl:h-[268px]">
+            {/* PYQ Practice */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <h2 className="text-sm font-semibold text-white whitespace-nowrap truncate">PYQ Practice</h2>
+              <div className="space-y-3 min-w-0">
+                <div className="grid grid-cols-3 gap-2 min-w-0">
+                  {coreSubjects.map((subj) => {
+                    const tone = PYQ_CARD_TONE[subj] || PYQ_CARD_TONE.Physics;
+                    return (
+                      <Chip
+                        key={subj}
+                        selected={activeSubjectTab === subj}
+                        onClick={() => setActiveSubjectTab(subj)}
+                        className={`text-xs font-medium whitespace-nowrap truncate ${tone.badge} ${tone.text} rounded-lg border px-2 py-2 flex items-center gap-1.5`}
                       >
-                        {card.topChapter || 'No questions yet'}
-                      </p>
-                      <span className="text-xs text-slate-400 mt-1 block">{card.count} Questions</span>
-                    </AnimatedCard>
-                  </StaggerItem>
-                );
-              })}
-            </StaggerList>
-          </div>
-          )}
-
-          {/* Daily Goals Checklist Section */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <h2 className="text-sm font-bold text-white">
-                  Today's Preparation Goals
-                </h2>
+                        {subj}
+                      </Chip>
+                    );
+                  })}
+                </div>
+                <div className="text-xs text-slate-400 whitespace-nowrap truncate mb-1">More Subjects</div>
+                <div className="flex flex-wrap gap-2 min-w-0">
+                  {moreSubjects.map((subj) => {
+                    const colorMap: Record<string, string> = {
+                      Biology: 'bg-green-500/10 border-green-500/30 text-green-300',
+                      Science: 'bg-lime-500/10 border-lime-500/30 text-lime-300',
+                      English: 'bg-amber-500/10 border-amber-500/30 text-amber-300',
+                      'Computer Science': 'bg-pink-500/10 border-pink-500/30 text-pink-300',
+                    };
+                    const tint = colorMap[subj] || 'bg-slate-500/10 border-slate-500/30 text-slate-300';
+                    return (
+                      <Chip
+                        key={subj}
+                        onClick={() => setCurrentView('pyq')}
+                        className={`text-xs font-medium whitespace-nowrap truncate ${tint} rounded-lg border px-2.5 py-1.5 flex items-center gap-1.5`}
+                      >
+                        {subj}
+                      </Chip>
+                    );
+                  })}
+                </div>
               </div>
-              <Button variant="ghost" onClick={() => setCurrentView('daily-goals')}>
-                <span className="text-blue-400">Manage Goals</span>
-              </Button>
+              <div className="mt-auto pt-4 border-t border-white/[0.06] min-w-0">
+                <Button variant="ghost" fullWidth onClick={() => setCurrentView('pyq')} className="text-[10px] py-2 whitespace-nowrap">
+                  Browse All PYQs
+                  <ArrowRight className="w-3 h-3 text-slate-400" aria-hidden="true" />
+                </Button>
+              </div>
             </div>
 
-            <StaggerList className="space-y-2">
-              {/* Sirf AAJ ke goals (Daily Goals page bhi yahi helper use karta
-                  hai) — warna kal ka adhoora goal bhi yahan dikh jata tha. */}
-              {todaysGoals(dailyGoals).slice(0, 4).map((goal) => (
-                <StaggerItem key={goal.id}>
-                  {/* Was a <div onClick>: a mouse-only control (no focus, no
-                      keyboard activation, not announced as a checkbox-ish
-                      action). It is a real Button now — `aria-pressed` carries
-                      the done state, which used to be colour + line-through
-                      only. */}
-                  <Button
-                    variant={goal.isDone ? 'ghost' : 'secondary'}
-                    fullWidth
-                    align="left"
-                    aria-pressed={goal.isDone}
-                    onClick={() => handleToggleGoal(goal.id)}
-                    className="justify-between gap-3"
-                  >
-                  <div className="flex items-center gap-3">
-                    <div
-                      className={`w-5 h-5 rounded flex items-center justify-center border transition ${
-                        goal.isDone
-                          ? 'bg-emerald-500 border-emerald-500 text-white'
-                          : 'border-slate-600 bg-slate-800'
-                      }`}
-                    >
-                      {goal.isDone && <CheckCircle2 className="w-3.5 h-3.5" aria-hidden="true" />}
-                    </div>
-                    <div>
-                      <span className={`text-xs font-semibold ${goal.isDone ? 'line-through text-slate-500' : 'text-slate-100'}`}>
-                        {goal.title}
-                      </span>
-                      <span className="block text-xs text-slate-400 font-mono">
-                        {goal.completedCount}/{goal.targetCount} {goal.unit}
-                      </span>
-                    </div>
-                  </div>
-
-                  <span className="text-xs px-2 py-0.5 rounded bg-slate-800 text-slate-400">
-                    {goal.category}
-                  </span>
-                  </Button>
-                </StaggerItem>
-              ))}
-            </StaggerList>
-          </div>
-
-          {/* School records: attendance, today's periods, homework. Its own card
-              decides what to show — data, or an honest explanation of why there
-              is none (no campus yet / no batch yet / the load failed). It must
-              never vanish silently: a student who is not in a batch still needs
-              to know that they are not, and what to do about it.
-
-              PLACEMENT: it used to sit full-width at the very top of the
-              dashboard, above every other card. A five-block school record
-              there pushed the whole page down and broke the two-column rhythm —
-              the daily work (goals, PYQ) belongs first. It now closes the main
-              column, under Today's Preparation Goals and beside Daily
-              Challenges, which also fills the empty band that used to sit below
-              the goals on a wide screen. */}
-          {currentUser.role === 'student' && <LearnerCampusCard />}
-        </div>
-
-        {/* Right Column: Pomodoro Timer, Daily Challenges, Syllabus & Repetition */}
-        <div className="space-y-4">
-          {/* Pomodoro Focus Timer */}
-          <StudyTimer />
-
-          {/* Daily Challenges with XP/coins */}
-          <DailyChallenges />
-
-          {/* Syllabus Progress Snapshot */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center justify-between mb-3">
-              <div className="flex items-center gap-2">
-                <BarChart3 className="w-4 h-4 text-indigo-400" />
-                <h2 className="text-sm font-bold text-white">
-                  Syllabus Tracker
-                </h2>
-              </div>
-              <Button variant="ghost" onClick={() => setCurrentView('syllabus')}>
-                <span className="text-blue-400">Full Tracker</span>
-              </Button>
-            </div>
-
-            <div className="space-y-3">
-              {displayedSyllabus.slice(0, 4).map((ch) => {
-                const comp = ch.topics.filter((t) => t.completed).length;
-                const total = ch.topics.length;
-                // A chapter with no topics (or a corrupt persisted row) would make
-                // this 0/0 and render "NaN%" on the dashboard.
-                const pct = total > 0 ? Math.round((comp / total) * 100) : 0;
-                return (
-                  <div key={ch.id} className="space-y-1">
-                    {/* `truncate max-w-[180px]` clipped chapter
-                        names ("Aldehydes, Ketones & Carboxylic Acids" → "Aldehydes,
-                        Ketones & Carbo…") with no way to read the rest. The name
-                        now wraps to a second line and the percentage reserves its
-                        own space (`shrink-0`) instead of squeezing the text. */}
-                    <div className="flex items-start justify-between gap-2 text-xs">
-                      <div className="min-w-0 flex items-center gap-1.5 flex-wrap">
-                        {ch.standardClass && (
-                          <span className="text-xs font-bold px-1.5 py-0.2 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/30 font-mono">
-                            {ch.standardClass}
-                          </span>
-                        )}
-                        <span className="font-semibold text-slate-200">{ch.name}</span>
+            {/* Syllabus Progress */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">Syllabus Progress</h2>
+              <div className="space-y-4 min-w-0">
+                {subjectProgress.map((ch, idx) => {
+                  const colorMap: Record<string, string> = {
+                    cyan: 'bg-cyan-500 shadow-[0_0_10px_rgba(34,211,238,0.4)]',
+                    purple: 'bg-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.4)]',
+                    emerald: 'bg-emerald-500 shadow-[0_0_10px_rgba(16,185,129,0.4)]',
+                  };
+                  const barColor = colorMap[ch.colorKey] || colorMap.emerald;
+                  return (
+                    <div key={ch.name} className="space-y-1.5 min-w-0">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-semibold text-slate-200 whitespace-nowrap truncate">{ch.name}</span>
+                        <span className="text-xs font-mono text-slate-400 whitespace-nowrap">{ch.percent}%</span>
                       </div>
-                      <span className="shrink-0 font-mono text-xs font-semibold text-blue-400">{pct}%</span>
+                      <div className="w-full bg-[#1E293B] h-1.5 rounded-full overflow-hidden min-w-0">
+                        <div
+                          className={`h-full rounded-full transition-all duration-500 ${barColor}`}
+                          style={{ width: `${ch.percent}%` }}
+                        />
+                      </div>
                     </div>
-                    <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
-                      <div
-                        className={`h-full rounded-full ${
-                          ch.status === 'Completed'
-                            ? 'bg-emerald-500'
-                            : ch.status === 'Needs Revision'
-                            ? 'bg-amber-500'
-                            : 'bg-blue-500'
-                        }`}
-                        style={{ width: `${pct}%` }}
-                      />
+                  );
+                })}
+                {subjectProgress.length === 0 && (
+                  <p className="text-xs text-slate-400 text-center whitespace-nowrap">No syllabus chapters added yet.</p>
+                )}
+              </div>
+              <div className="mt-auto pt-3 border-t border-white/[0.06] min-w-0">
+                <Button variant="ghost" fullWidth onClick={() => setCurrentView('syllabus')} className="text-[10px] py-2 whitespace-nowrap">
+                  View Syllabus
+                  <ChevronRight className="w-3 h-3 text-cyan-400" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Revision Schedule */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">Revision Schedule</h2>
+              <div className="mt-auto flex-1 min-w-0">
+                {revisionSchedule.length > 0 ? (
+                  revisionSchedule.map((item, idx) => (
+                    <div key={idx} className="rounded-xl bg-white/[0.03] border border-white/[0.06] p-2.5 flex items-center gap-3 min-w-0">
+                      <span className="text-[10px] font-bold text-cyan-300 whitespace-nowrap shrink-0">
+                        {item.date} {item.month}
+                      </span>
+                      <div className="min-w-0">
+                        <span className="text-xs font-semibold text-white whitespace-nowrap truncate block">{item.title}</span>
+                        <span className="text-[10px] text-slate-400 whitespace-nowrap block">{item.time}</span>
+                      </div>
+                      <Calendar className="w-3 h-3 text-slate-400 shrink-0" />
                     </div>
+                  ))
+                ) : (
+                  <div className="flex flex-col items-center justify-center h-full text-center p-4">
+                    <span className="text-[10px] text-slate-400 mb-2 whitespace-nowrap">No revision sessions scheduled.</span>
+                    <Button variant="ghost" fullWidth onClick={() => setCurrentView('revise')} className="text-[10px] py-2 whitespace-nowrap">
+                      Open Revision Studio
+                    </Button>
                   </div>
-                );
-              })}
-              {displayedSyllabus.length === 0 && (
-                <p className="rounded-lg border border-slate-800 bg-slate-950/40 px-3 py-2 text-xs text-slate-400">
-                  {activeSubjectTab === 'All'
-                    ? 'No syllabus chapters added yet.'
-                    : `No ${activeSubjectTab} syllabus chapters added yet.`}
-                </p>
-              )}
+                )}
+              </div>
+              <div className="mt-4 pt-3 border-t border-white/[0.06] min-w-0">
+                <Button variant="ghost" fullWidth onClick={() => setCurrentView('revise')} className="text-[10px] py-2 whitespace-nowrap">
+                  View Full Schedule
+                  <ChevronRight className="w-3 h-3 text-violet-400" aria-hidden="true" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Study Heatmap — NO NESTED CARDS */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
+              <div className="flex items-center justify-between mb-4 min-w-0">
+                <div className="flex items-center gap-2">
+                  <TrendingUp className="w-3 h-3 text-cyan-400" />
+                  <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">Study Heatmap</h2>
+                </div>
+                <div className="flex items-center gap-1 whitespace-nowrap">
+                  <ChevronRight className="w-3 h-3 text-slate-400" />
+                  <span className="text-[10px] text-cyan-300 font-bold whitespace-nowrap">{currentMonthLabel}</span>
+                  <ChevronRight className="w-3 h-3 text-slate-400" />
+                </div>
+              </div>
+              <div className="text-[10px] text-slate-400 mb-2 grid grid-cols-7 gap-1.5 text-center">
+                {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d) => (
+                  <span key={d} className="whitespace-nowrap">{d}</span>
+                ))}
+              </div>
+              <div className="grid grid-cols-7 gap-1.5 flex-1 content-center min-w-0">
+                {heatmapDays.map((intensity, i) => (
+                  <div
+                    key={i}
+                    className={`w-full aspect-square max-h-5 rounded-[4px] border border-white/[0.03] ${intensity === 0 ? 'bg-slate-800/80' : intensity === 1 ? 'bg-blue-900' : intensity === 2 ? 'bg-blue-600' : 'bg-sky-400'}`}
+                  />
+                ))}
+              </div>
+              <div className="mt-auto flex items-center justify-between text-[11px] text-slate-400 pt-1 min-w-0">
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2.5 h-2.5 rounded-[2px] bg-slate-800/80" /> No Activity</span>
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2.5 h-2.5 rounded-[2px] bg-blue-900" /> Low</span>
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2.5 h-2.5 rounded-[2px] bg-blue-600" /> Medium</span>
+                <span className="flex items-center gap-1 whitespace-nowrap"><span className="w-2.5 h-2.5 rounded-[2px] bg-sky-400" /> High</span>
+              </div>
             </div>
           </div>
-
-          {/* 7-Day Spaced Repetition Card */}
-          <div className="p-4 rounded-2xl bg-slate-900 shadow-sm">
-            <div className="flex items-center gap-2 mb-3">
-              <Calendar className="w-4 h-4 text-purple-400" />
-              <h2 className="text-sm font-bold text-white">
-                Smart Spaced Repetition
-              </h2>
-            </div>
-            <RevisionSchedule />
-          </div>
-
-          {/* Notification preferences (reminders, quiet hours, test alert) */}
-          <NotificationSettings />
-        </div>
+        </main>
       </div>
-
-      {/* Live 3-in-1 Pro Pass, Auto-Freeze Personal Pass Bank, AI Quota & BYOK Gemini Key */}
-      <PlanEntitlementBanner />
-    </div>
     </PageLoadFade>
   );
 };

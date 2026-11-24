@@ -108,10 +108,10 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-cyan-950/80 via-slate-900 to-cyan-950 border border-cyan-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
               {feed === 'prep' ? 'Mock Tests & Series' : feed === 'school' ? 'Classroom Tests' : 'Test Series'}
             </span>
             <span className="text-xs text-slate-400 font-mono">Authentic NTA CBT Interface</span>
@@ -146,7 +146,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                 const fullMock = startable.find(t => t.testType === 'Full Mock') || startable[0];
                 if (fullMock) startCBTTest(fullMock);
               }}
-              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-md shadow-blue-600/30"
+              className="flex items-center gap-2 px-4 py-2.5 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs shadow-md shadow-cyan-600/30"
             >
               <Play className="w-4 h-4 fill-white" />
               <span>{feed === 'school' ? 'Launch a School Paper' : 'Launch Quick Mock Test'}</span>
@@ -190,7 +190,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
               onClick={() => setSelectedType(type)}
               className={`px-3 py-1.5 rounded-lg font-medium ${
                 selectedType === type
-                  ? 'bg-blue-600 text-white font-bold shadow-sm'
+                  ? 'bg-cyan-600 text-white font-bold shadow-sm'
                   : 'bg-slate-800 text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -207,7 +207,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
             aria-label="Search test name"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-blue-500"
+            className="w-full pl-9 pr-3 py-1.5 rounded-lg bg-slate-800 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500"
           />
         </div>
       </div>
@@ -283,7 +283,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                     className={`text-xs font-bold px-2 py-0.5 rounded border uppercase tracking-wider ${
                       isAIBooster
                         ? 'bg-amber-500/20 text-amber-300 border-amber-500/30'
-                        : 'bg-blue-500/20 text-blue-300 border-blue-500/30'
+                        : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/30'
                     }`}
                   >
                     {test.testType}
@@ -318,7 +318,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
                   </div>
                   <div className="p-2 rounded bg-slate-800/80 border border-slate-700/80">
                     <span className="text-xs text-slate-400 block">Total Marks</span>
-                    <span className="font-bold text-blue-400 font-mono">{test.totalMarks}</span>
+                    <span className="font-bold text-cyan-400 font-mono">{test.totalMarks}</span>
                   </div>
                 </div>
 

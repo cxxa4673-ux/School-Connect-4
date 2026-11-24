@@ -26,7 +26,7 @@ const TONE: Record<GoalTone, { bar: string; text: string; soft: string; border: 
     border: 'border-amber-500/30',
   },
   cyan: {
-    bar: 'bg-gradient-to-r from-cyan-500 to-blue-500',
+    bar: 'bg-gradient-to-r from-cyan-500 to-cyan-500',
     text: 'text-cyan-300',
     soft: 'bg-cyan-500/15',
     border: 'border-cyan-500/30',

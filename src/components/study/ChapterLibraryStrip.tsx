@@ -13,7 +13,7 @@ const TYPE_CHIP: Record<string, string> = {
   Guide: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
   Notes: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
   'Concept Map': 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
-  'Formula Sheet': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+  'Formula Sheet': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
   'Practice Set': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
   'Test Series': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
   'Revision Paper': 'bg-teal-500/15 text-teal-300 border-teal-500/30',

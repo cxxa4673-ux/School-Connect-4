@@ -32,7 +32,7 @@ export const StatTile: React.FC<{
   icon: LucideIcon;
   tone?: string;
   hint?: string;
-}> = ({ label, value, icon: Icon, tone = 'text-indigo-300', hint }) => (
+}> = ({ label, value, icon: Icon, tone = 'text-cyan-300', hint }) => (
   <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition">
     <div className="flex items-center justify-between gap-2">
       <span className="text-xs uppercase tracking-wider text-slate-400 font-bold">{label}</span>
@@ -61,7 +61,7 @@ export const TileGroup: React.FC<{
   icon: Icon,
   title,
   hint,
-  tone = 'text-indigo-300',
+  tone = 'text-cyan-300',
   columns = 'grid-cols-2 md:grid-cols-4',
   children,
   right,
@@ -88,7 +88,7 @@ export const Pill: React.FC<{
   className?: string;
 }> = ({ children, tone = 'slate', className = '' }) => {
   const tones = {
-    indigo: 'bg-indigo-500/20 text-indigo-200 border-indigo-500/30',
+    indigo: 'bg-cyan-500/20 text-cyan-200 border-cyan-500/30',
     cyan: 'bg-cyan-500/20 text-cyan-200 border-cyan-500/30',
     emerald: 'bg-emerald-500/20 text-emerald-200 border-emerald-500/30',
     amber: 'bg-amber-500/20 text-amber-200 border-amber-500/30',
@@ -116,7 +116,7 @@ export const PeriodSelect: React.FC<{
       aria-label={label}
       value={value}
       onChange={(e) => onChange(Number(e.target.value))}
-      className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-indigo-500"
+      className="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-100 focus:outline-none focus:border-cyan-500"
     >
       {options.map((d) => (
         <option key={d} value={d}>

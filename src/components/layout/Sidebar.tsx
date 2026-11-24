@@ -466,9 +466,104 @@ export const Sidebar: React.FC = () => {
     </nav>
   );
 
+  /**
+   * Compact student sidebar: fixed w-60 rail with #080E1A surface,
+   * Dashboard→Settings nav items, and Go Premium pinned at the bottom.
+   * Replaces the full role-based rail when the user is a student.
+   */
+  const CompactStudentSidebar = () => (
+    <aside
+      id="core-navigation-sidebar"
+      className="sticky top-0 h-screen w-60 shrink-0 bg-[#080E1A] border-r border-white/[0.06] flex flex-col justify-between p-4 z-40"
+    >
+      {/* Top: App Logo */}
+      <div className="flex items-center gap-2 mb-8">
+        <div className="w-6 h-6 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center">
+          <BookOpen className="w-3 h-3 text-white" />
+        </div>
+        <span className="text-sm font-bold text-white tracking-tight whitespace-nowrap">
+          School-Connect
+        </span>
+      </div>
+
+      {/* Middle: Navigation */}
+      <nav className="flex-1 overflow-y-auto space-y-1 mt-6">
+        {[
+          { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard },
+          { id: 'institutes', label: 'Explore Institutes', icon: Compass },
+          { id: 'doubt-chat', label: 'Chat', icon: HelpCircle, badge: chatUnreadBadge },
+          { id: 'syllabus', label: 'Syllabus Tracker', icon: MapPin, badge: syllabusBadge },
+          { id: 'mind-maps', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : undefined },
+          { id: 'revise', label: 'Revise', icon: RotateCcw },
+          { id: 'study', label: 'Study', icon: BookOpen },
+          { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
+          { id: 'test-series', label: 'Classroom Tests', icon: Timer },
+          { id: 'ncert', label: 'Library', icon: Library },
+          { id: 'daily-goals', label: 'Daily Goals & Targets', icon: CheckSquare, badge: activeGoalsCount > 0 ? `${activeGoalsCount} Left` : undefined },
+          { id: 'analytics', label: 'Analytics & Readiness', icon: BarChart3 },
+          { id: 'ai-tools', label: 'AI Tools', icon: Sparkles },
+        ].map((item) => {
+          const Icon = item.icon;
+          const isActive = currentView === item.id;
+          return (
+            <Button
+              key={item.id}
+              variant={isActive ? 'primary' : 'ghost'}
+              fullWidth
+              align="left"
+              onClick={() => handleNavClick(item.id)}
+              aria-current={isActive ? 'page' : undefined}
+              className="whitespace-nowrap"
+            >
+              <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span className="min-w-0 truncate">{item.label}</span>
+              {item.badge && (
+                <span
+                  className="ml-auto shrink-0 rounded bg-blue-600 text-[10px] px-1 py-0.5 rounded-full text-white"
+                >
+                  {item.badge}
+                </span>
+              )}
+            </Button>
+          );
+        })}
+      </nav>
+
+      {/* Bottom: Go Premium pinned */}
+      <div className="mt-4 rounded-2xl p-4 bg-gradient-to-b from-[#131D36] to-[#0B1120] border border-blue-500/20">
+        <div className="flex items-start gap-3">
+          <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
+            <Award className="w-4 h-4 text-amber-400" />
+          </div>
+          <div className="min-w-0">
+            <h2 className="text-xs font-bold text-white whitespace-nowrap">
+              Go Premium
+            </h2>
+            <p className="mt-0.5 text-[10px] text-slate-400 truncate">
+              Unlock premium tests, detailed analytics, and more.
+            </p>
+          </div>
+        </div>
+        <div className="mt-3">
+          <Button
+            variant="primary"
+            fullWidth
+            onClick={() => handleNavClick('book-store')}
+            className="text-[10px] py-2 whitespace-nowrap"
+          >
+            Upgrade Now →
+          </Button>
+        </div>
+      </div>
+    </aside>
+  );
+
   return (
-    <>
-      {/* Mobile Dark Backdrop Overlay */}
+    currentUser.role === 'student' ? (
+      <CompactStudentSidebar />
+    ) : (
+      <>
+        {/* Mobile Dark Backdrop Overlay */}
       {isSidebarOpen && (
         <div
           id="sidebar-mobile-backdrop"
@@ -817,7 +912,7 @@ export const Sidebar: React.FC = () => {
         )}
       </div>
     </aside>
-    </>
+    </>)
   );
 };
 

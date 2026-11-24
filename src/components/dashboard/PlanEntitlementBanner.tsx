@@ -374,7 +374,7 @@ export const PlanEntitlementBanner: React.FC = () => {
     >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex items-start gap-3">
-          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-indigo-500/30 bg-indigo-500/10 text-indigo-300">
+          <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-500/30 bg-cyan-500/10 text-cyan-300">
             {eff.schoolActiveAndLicensed ? (
               <Building2 className="h-5 w-5" />
             ) : (
@@ -415,7 +415,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                       ? '🏫 Institution-Linked Teacher'
                       : '👨‍🏫 Teacher (Free Student Limits)'}
                   </span>
-                  <span className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 text-xs font-bold text-indigo-300">
+                  <span className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-xs font-bold text-cyan-300">
                     {eff.schoolActiveAndLicensed
                       ? 'Full access via institution license'
                       : 'Free student limits active'}
@@ -612,7 +612,7 @@ export const PlanEntitlementBanner: React.FC = () => {
 
       {/* Institute Plans — Always Visible */}
       <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
-        <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+        <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">
           🏫 Institute Plans (A / B / C) — School Subscription
         </p>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -804,7 +804,7 @@ export const PlanEntitlementBanner: React.FC = () => {
           ) : (
             <>
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <p className="text-xs font-bold uppercase tracking-wider text-indigo-300">
+                <p className="text-xs font-bold uppercase tracking-wider text-cyan-300">
                   {classBand === 'junior'
                     ? '👶 Junior 3-in-1 Pro Pass (Class 1–8 · 69 Books + Boards + Mind Maps + AI)'
                     : '🚀 Senior 3-in-1 Pro Pass (Class 9–12 & Dropper · 6-Tab PYQ + Custom CBT + 69 Books + SQPs + AI)'}
@@ -849,7 +849,7 @@ export const PlanEntitlementBanner: React.FC = () => {
                       <div className="flex items-center justify-between gap-1">
                         <span className="text-xs font-bold text-slate-200">{plan.durationLabel}</span>
                         {plan.badge && (
-                          <span className="rounded-full bg-indigo-500/20 px-2 py-0.5 text-xs font-bold text-indigo-300">
+                          <span className="rounded-full bg-cyan-500/20 px-2 py-0.5 text-xs font-bold text-cyan-300">
                             {plan.badge}
                           </span>
                         )}
@@ -992,7 +992,7 @@ export const PlanEntitlementBanner: React.FC = () => {
               {upiPurchase.intent.link && (
                 <a
                   href={upiPurchase.intent.link}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-500"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-cyan-600 px-3 py-2 text-xs font-semibold text-white hover:bg-cyan-500"
                 >
                   Open UPI app
                 </a>

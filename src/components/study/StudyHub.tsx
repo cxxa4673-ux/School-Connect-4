@@ -309,7 +309,7 @@ export const StudyHub: React.FC = () => {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em]">
-              <span className="text-blue-300">Study library</span>
+              <span className="text-cyan-300">Study library</span>
               <span className="h-1 w-1 rounded-full bg-slate-500" aria-hidden="true" />
               <span className="text-slate-400">{currentExam || 'Aapka exam'}</span>
             </div>
@@ -367,7 +367,7 @@ export const StudyHub: React.FC = () => {
                   onClick={() => setTab(key)}
                   className={`min-w-32 rounded-lg px-5 ${
                     tab === key
-                      ? 'shadow-sm shadow-blue-900/20'
+                      ? 'shadow-sm shadow-cyan-900/20'
                       : 'text-slate-400 hover:bg-slate-800 hover:text-slate-100'
                   }`}
                 >
@@ -393,7 +393,7 @@ export const StudyHub: React.FC = () => {
                   aria-label="Study material me dhoondo"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  className="h-10 w-full rounded-xl bg-slate-950/50 py-2 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-blue-500/60"
+                  className="h-10 w-full rounded-xl bg-slate-950/50 py-2 pl-10 pr-3 text-xs text-white outline-none transition placeholder:text-slate-500 focus:ring-2 focus:ring-cyan-500/60"
                 />
               </label>
 
@@ -419,11 +419,11 @@ export const StudyHub: React.FC = () => {
                       }}
                       className="h-full min-h-24 w-full flex-col items-start justify-start rounded-xl p-3 text-left"
                     >
-                      <span className={selected ? 'text-blue-100' : 'text-blue-400'}>{material.icon}</span>
+                      <span className={selected ? 'text-cyan-100' : 'text-cyan-400'}>{material.icon}</span>
                       <span className="mt-2 text-sm font-bold">
                         {s === 'All' ? 'All material' : s}
                       </span>
-                      <span className={selected ? 'mt-0.5 text-xs text-blue-100/80' : 'mt-0.5 text-xs text-slate-400'}>
+                      <span className={selected ? 'mt-0.5 text-xs text-cyan-100/80' : 'mt-0.5 text-xs text-slate-400'}>
                         {material.description} · {count}
                       </span>
                     </Button>
@@ -491,7 +491,7 @@ export const StudyHub: React.FC = () => {
       </section>
 
       <div>
-        <p className="text-xs font-bold uppercase tracking-[0.14em] text-blue-400">
+        <p className="text-xs font-bold uppercase tracking-[0.14em] text-cyan-400">
           {tab === 'explore' ? 'Browse resources' : 'Your collection'}
         </p>
         <h2 className="mt-1 text-lg font-bold text-white">
@@ -543,7 +543,7 @@ export const StudyHub: React.FC = () => {
                   className="relative flex h-full flex-col gap-3 rounded-2xl bg-slate-900/75 p-5 shadow-sm transition-[background-color,box-shadow] hover:bg-slate-900 hover:shadow-md"
                 >
                   <div className="flex items-start gap-2">
-                    <span className="rounded-full bg-blue-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-blue-300">
+                    <span className="rounded-full bg-cyan-500/10 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-cyan-300">
                       {item.subject || 'General'} · {item.contentType}
                     </span>
                     <span className="ml-auto whitespace-nowrap text-xs font-medium text-slate-400">
@@ -642,7 +642,7 @@ export const StudyHub: React.FC = () => {
             >
               <div className="flex items-start gap-3 border-b border-slate-800 pb-3">
                 <div className="min-w-0">
-                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
+                  <span className="text-xs font-bold text-cyan-400 uppercase tracking-wider">
                     {openItem.subject || 'General'} • {openItem.contentType}
                   </span>
                   <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">{openItem.title}</h2>
@@ -682,9 +682,9 @@ export const StudyHub: React.FC = () => {
                   {(section.points || []).map((point, pIdx) => (
                     <div
                       key={pIdx}
-                      className="p-2.5 rounded-lg bg-blue-950/25 border border-blue-500/25 text-xs font-mono text-blue-200 flex items-start gap-2"
+                      className="p-2.5 rounded-lg bg-cyan-950/25 border border-cyan-500/25 text-xs font-mono text-cyan-200 flex items-start gap-2"
                     >
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-cyan-400 shrink-0" />
                       <span>{point}</span>
                     </div>
                   ))}

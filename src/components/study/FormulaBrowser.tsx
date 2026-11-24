@@ -27,9 +27,9 @@ interface FormulaBrowserProps {
 }
 
 const SUBJECT_TONE: Record<string, string> = {
-  Physics: 'text-blue-300',
+  Physics: 'text-cyan-300',
   Chemistry: 'text-emerald-300',
-  Mathematics: 'text-purple-300',
+  Mathematics: 'text-violet-300',
   Biology: 'text-rose-300',
 };
 
@@ -301,7 +301,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                         <div className="text-xs text-slate-200 font-semibold flex items-center gap-2 flex-wrap">
                           <span>{i + 1}. {f.name}</span>
                           {f.examTag && (
-                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/40 font-mono">
+                            <span className="text-xs font-bold px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-mono">
                               {f.examTag}
                             </span>
                           )}
@@ -340,7 +340,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                   <Sparkles className="w-3.5 h-3.5 text-amber-300" /> Short notes
                 </Button>
                 <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: selected.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">
-                  <Network className="w-3.5 h-3.5 text-purple-300" /> Mind map
+                  <Network className="w-3.5 h-3.5 text-violet-300" /> Mind map
                 </Button>
                 {pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && (
                   <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: selected.subject, chapter: pyqIndex.get(selected.id)?.bankChapters[0] }); setCurrentView('pyq'); }} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 font-semibold">

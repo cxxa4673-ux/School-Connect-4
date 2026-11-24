@@ -32,9 +32,9 @@ import { Button } from '../ui/Button';
 
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
-  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
+  'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500';
 const btnPrimary =
-  'inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-blue-600/30 active:scale-95 transition';
+  'inline-flex items-center justify-center gap-2 bg-cyan-600 hover:bg-cyan-500 text-white rounded-xl px-4 py-2.5 text-sm font-semibold shadow-lg shadow-cyan-600/30 active:scale-95 transition';
 const btnGhost =
   'inline-flex items-center justify-center gap-1.5 bg-slate-800 border border-slate-700 hover:bg-slate-700 text-slate-200 rounded-lg px-3 py-2 text-xs font-bold transition';
 
@@ -91,10 +91,10 @@ export const StudyGroupsView: React.FC = () => {
 
   return (
     <div className="space-y-5 max-w-[1300px] mx-auto pb-12">
-      <div className="p-5 rounded-xl bg-gradient-to-r from-indigo-950/70 via-slate-900 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 rounded-xl bg-gradient-to-r from-cyan-950/70 via-slate-900 to-slate-900 border border-cyan-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-200 border border-indigo-500/30">
+            <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-200 border border-cyan-500/30">
               Study Groups
             </span>
             <span className="text-xs text-slate-400 font-mono">{studyGroups.length} group{studyGroups.length === 1 ? '' : 's'}</span>
@@ -204,8 +204,8 @@ export const StudyGroupsView: React.FC = () => {
                 <div key={g.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-slate-700 transition space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div className="flex items-start gap-3 min-w-0">
-                      <div className="w-11 h-11 rounded-xl bg-indigo-600/25 border border-indigo-500/40 flex items-center justify-center shrink-0">
-                        <Users className="w-5 h-5 text-indigo-300" />
+                      <div className="w-11 h-11 rounded-xl bg-cyan-600/25 border border-cyan-500/40 flex items-center justify-center shrink-0">
+                        <Users className="w-5 h-5 text-cyan-300" />
                       </div>
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -213,7 +213,7 @@ export const StudyGroupsView: React.FC = () => {
                           <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700 font-bold uppercase">
                             {g.subject}
                           </span>
-                          {isOwner && <span className="text-xs px-1.5 py-0.5 rounded bg-blue-600/20 text-blue-300 border border-blue-500/30 font-bold uppercase">Owner</span>}
+                          {isOwner && <span className="text-xs px-1.5 py-0.5 rounded bg-cyan-600/20 text-cyan-300 border border-cyan-500/30 font-bold uppercase">Owner</span>}
                           {!g.isPrivate && <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-600/20 text-emerald-300 border border-emerald-500/30 font-bold uppercase inline-flex items-center gap-1"><Globe className="w-2.5 h-2.5" /> Public</span>}
                           {g.isPrivate && <span className="text-xs px-1.5 py-0.5 rounded bg-amber-600/20 text-amber-300 border border-amber-500/30 font-bold uppercase inline-flex items-center gap-1"><Lock className="w-2.5 h-2.5" /> Private</span>}
                         </div>
@@ -290,7 +290,7 @@ export const StudyGroupsView: React.FC = () => {
 
                   <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
                     <Button variant="ghost"
-                      className="inline-flex items-center gap-1.5 bg-blue-600 hover:bg-blue-500 text-white rounded-lg px-3 py-2 text-xs font-bold transition"
+                      className="inline-flex items-center gap-1.5 bg-cyan-600 hover:bg-cyan-500 text-white rounded-lg px-3 py-2 text-xs font-bold transition"
                       onClick={() => {
                         if (!isMember) {
                           say('err', 'Join this group first to open its chat.');
@@ -369,7 +369,7 @@ export const StudyGroupsView: React.FC = () => {
 
           <div className={card}>
             <h2 className="text-sm font-bold text-white flex items-center gap-2 mb-3">
-              <ClipboardList className="w-4 h-4 text-purple-400" /> How groups work here
+              <ClipboardList className="w-4 h-4 text-violet-400" /> How groups work here
             </h2>
             <ul className="space-y-2.5 text-xs text-slate-300 leading-relaxed">
               {[
@@ -379,7 +379,7 @@ export const StudyGroupsView: React.FC = () => {
                 'Announcements are visible on the card; the full history lives in the group chat.',
               ].map((tip, i) => (
                 <li key={i} className="flex gap-2">
-                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-purple-400 shrink-0" />
+                  <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-violet-400 shrink-0" />
                   <span>{tip}</span>
                 </li>
               ))}

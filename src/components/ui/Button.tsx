@@ -60,7 +60,7 @@ export type ButtonSize = 'sm' | 'md' | 'cell';
 
 /** Variant = colour only. Geometry lives in SIZE_CLASSES so the two never mix. */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-600 text-white border border-transparent shadow-sm hover:bg-blue-500',
+  primary: 'bg-cyan-600 text-white border border-transparent shadow-sm hover:bg-cyan-500',
   secondary: 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700',
   ghost: 'bg-transparent text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white',
   success: 'bg-emerald-600 text-white border border-transparent shadow-sm hover:bg-emerald-500',

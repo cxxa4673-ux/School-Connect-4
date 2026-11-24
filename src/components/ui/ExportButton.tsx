@@ -148,7 +148,7 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
         aria-expanded={open}
         title="Download PDF report"
       >
-        {busy ? <Loader2 className="w-4 h-4 animate-spin text-blue-400" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
+        {busy ? <Loader2 className="w-4 h-4 animate-spin text-cyan-400" aria-hidden="true" /> : <Download className="w-4 h-4" aria-hidden="true" />}
         <span className="hidden sm:inline">{busy ? 'Exporting…' : label}</span>
         <ChevronDown className={`w-3.5 h-3.5 transition-transform ${open ? 'rotate-180' : ''}`} aria-hidden="true" />
       </Button>
@@ -171,7 +171,7 @@ export const ExportButton: React.FC<{ className?: string; label?: string }> = ({
               disabled={busy !== null || testAttempts.length === 0}
               role="menuitem"
             >
-              <FileText className="w-4 h-4 text-blue-400" aria-hidden="true" />
+              <FileText className="w-4 h-4 text-cyan-400" aria-hidden="true" />
               <span className="flex-1">
                 Test Result PDF
                 <span className="block text-xs text-slate-400 font-normal">Latest attempt scorecard</span>

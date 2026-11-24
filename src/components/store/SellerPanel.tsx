@@ -311,8 +311,8 @@ export const SellerPanel: React.FC = () => {
       <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
-            <span className="grid place-items-center w-9 h-9 rounded-xl bg-blue-500/15 border border-blue-500/30">
-              <BadgeIndianRupee className="w-4.5 h-4.5 text-blue-300" aria-hidden="true" />
+            <span className="grid place-items-center w-9 h-9 rounded-xl bg-cyan-500/15 border border-cyan-500/30">
+              <BadgeIndianRupee className="w-4.5 h-4.5 text-cyan-300" aria-hidden="true" />
             </span>
             <div>
               <h1 className="text-lg font-bold text-slate-100">Meri Books / Bikri</h1>
@@ -347,7 +347,7 @@ export const SellerPanel: React.FC = () => {
             hint={`${stats.paidOrders} orders`}
           />
           <Stat
-            icon={<BadgeIndianRupee className="w-4 h-4 text-blue-300" aria-hidden="true" />}
+            icon={<BadgeIndianRupee className="w-4 h-4 text-cyan-300" aria-hidden="true" />}
             label="Aapki kamai"
             value={formatPaise(stats.netPaise)}
             hint={`platform fee ${formatPaise(stats.platformFeePaise)}`}
@@ -408,7 +408,7 @@ export const SellerPanel: React.FC = () => {
       {/* Payment gateway — kaun live hai. Keys lagane par checkout apne aap
           chalu ho jata hai (kuch aur badalna nahi padta). */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
           <CreditCard className="w-3.5 h-3.5" aria-hidden="true" />
           Payment gateway
         </h2>
@@ -620,7 +620,7 @@ export const SellerPanel: React.FC = () => {
 
       {/* Meri books */}
       <section className="rounded-2xl border border-slate-800 bg-slate-900/40 p-4">
-        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-blue-300">
+        <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-cyan-300">
           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
           Meri books ({myBooks.length})
         </h2>

@@ -79,7 +79,7 @@ export const ReadinessTiles: React.FC<{
         label="PYQ coverage"
         value={r.bankSize ? `${r.coveragePct}%` : '—'}
         icon={BarChart3}
-        tone="text-indigo-300"
+        tone="text-cyan-300"
         hint={r.bankSize ? `of ${r.bankSize} questions in your bank` : 'no question bank yet'}
       />
       <StatTile
@@ -113,7 +113,7 @@ export const ReadinessTiles: React.FC<{
       id="readiness-tiles"
       icon={BarChart3}
       title="Exam readiness"
-      tone="text-indigo-300"
+      tone="text-cyan-300"
       hint={`${r.periodLabel} · actual activity only — not a predicted percentile or rank`}
       columns={columns}
       right={
@@ -167,12 +167,12 @@ export const ReadinessDetails: React.FC<{ days: number; className?: string }> = 
         )}
       </AnalyticsCard>
 
-      <AnalyticsCard className="border-indigo-500/30 bg-indigo-950/20">
+      <AnalyticsCard className="border-cyan-500/30 bg-cyan-950/20">
         <h3 className="text-sm font-bold text-white">Your next action</h3>
         <p className="text-sm my-3 text-slate-300">{r.nextAction.text}</p>
         <Button variant="ghost"
           onClick={() => setCurrentView(r.nextAction.view)}
-          className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-500 active:scale-95 transition disabled:opacity-40"
+          className="inline-flex items-center gap-2 rounded-lg bg-cyan-600 px-4 py-2 text-sm font-semibold text-white hover:bg-cyan-500 active:scale-95 transition disabled:opacity-40"
         >
           {r.nextAction.label}
         </Button>

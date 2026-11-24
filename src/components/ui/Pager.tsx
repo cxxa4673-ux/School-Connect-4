@@ -105,7 +105,7 @@ export const Pager: React.FC<PagerProps> = ({
               value={pageSize}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
               aria-label="Rows per page"
-              className="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs focus:outline-none focus:border-blue-500"
+              className="px-2 py-1 rounded-lg bg-slate-800 border border-slate-700 text-slate-300 text-xs focus:outline-none focus:border-cyan-500"
             >
               {pageSizeOptions.map((n) => (
                 <option key={n} value={n}>

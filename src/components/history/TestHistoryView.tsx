@@ -127,8 +127,8 @@ export const TestHistoryView: React.FC = () => {
 
           <div className="p-6 bg-slate-900 border border-purple-500/30 rounded-xl space-y-3" data-testid="sample-scorecard-card">
             <div className="flex items-center gap-2">
-              <FlaskConical className="w-4 h-4 text-purple-300" />
-              <span className="text-xs uppercase tracking-wider font-bold text-purple-300">Labelled sample — not your result</span>
+              <FlaskConical className="w-4 h-4 text-violet-300" />
+              <span className="text-xs uppercase tracking-wider font-bold text-violet-300">Labelled sample — not your result</span>
             </div>
             <h2 className="text-sm font-bold text-white">See how a completed scorecard works</h2>
             <p className="text-xs text-slate-400 leading-relaxed">

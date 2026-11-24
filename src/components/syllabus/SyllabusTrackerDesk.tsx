@@ -238,7 +238,7 @@ export const SyllabusTracker: React.FC = () => {
           <div className="pt-2">
             <Btn variant="ghost"
               onClick={() => setCurrentView('institution-portal')}
-              className="px-5 py-2.5 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-xl text-xs font-bold transition shadow-lg shadow-indigo-600/30 inline-flex items-center gap-2"
+              className="px-5 py-2.5 bg-[var(--accent-fill)] hover:bg-[var(--brand-fill)] text-[var(--on-brand)] rounded-xl text-xs font-bold transition shadow-lg shadow-cyan-600/30 inline-flex items-center gap-2"
             >
               <span>Go to Institution Portal</span>
               <ArrowRight className="w-4 h-4" />
@@ -962,7 +962,7 @@ export const SyllabusTracker: React.FC = () => {
             aria-pressed={teacherTab === 'roster'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'roster'
-                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-md shadow-blue-500/20'
+                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-md shadow-cyan-500/20'
                 : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`}
           >
@@ -975,7 +975,7 @@ export const SyllabusTracker: React.FC = () => {
             aria-pressed={teacherTab === 'curriculum'}
             className={`px-4 py-2 rounded-xl text-xs font-bold transition ${
               teacherTab === 'curriculum'
-                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-md shadow-blue-500/20'
+                ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] shadow-md shadow-cyan-500/20'
                 : 'bg-[var(--surface)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
             }`}
           >
@@ -1938,7 +1938,7 @@ export const SyllabusTracker: React.FC = () => {
                     <span className="font-mono font-bold text-xs text-[var(--brand-ink)] block">{pct}%</span>
                     <div className="w-16 sm:w-24 bg-[var(--surface-2)] h-1.5 rounded-full overflow-hidden mt-1">
                       <div
-                        className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300 shadow-sm shadow-indigo-500/50"
+                        className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300 shadow-sm shadow-cyan-500/50"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

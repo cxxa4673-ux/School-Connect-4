@@ -62,7 +62,7 @@ export const ChapterLinks: React.FC<ChapterLinksProps> = ({ subject, chapter, co
           <Button variant="ghost" type="button" className={btn} onClick={() => go('guide')} title="Study guide"><BookOpen className="w-3.5 h-3.5 text-emerald-300" />{!compact && 'Guide'}</Button>
           <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'shortnotes', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Short notes"><Sparkles className="w-3.5 h-3.5 text-amber-300" />{!compact && 'Notes'}</Button>
           <Button variant="ghost" type="button" className={btn} onClick={() => { requestRevisionOpen({ tab: 'formulas', knowledgeId: knowledge.id }); setCurrentView('revise'); }} title="Formula sheet"><Sigma className="w-3.5 h-3.5 text-cyan-300" />{!compact && 'Formulas'}</Button>
-          <Button variant="ghost" type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-purple-300" />{!compact && 'Mind map'}</Button>
+          <Button variant="ghost" type="button" className={btn} onClick={() => go('map')} title="Mind map"><Network className="w-3.5 h-3.5 text-violet-300" />{!compact && 'Mind map'}</Button>
           <Button variant="ghost" type="button" className={btn} onClick={() => { requestDeckOpen(knowledge.chapter); setCurrentView('mind-maps'); }} title="Flashcard deck"><Brain className="w-3.5 h-3.5 text-rose-300" />{!compact && 'Flashcards'}</Button>
         </>
       )}

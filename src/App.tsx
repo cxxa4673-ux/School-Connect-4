@@ -776,7 +776,10 @@ const AppShell: React.FC = () => {
     return <OnboardingPage />;
   }
 
-  const showAssistant = !isPlatformAdminConsole && !NO_ASSISTANT_VIEWS.has(currentView);
+  const showAssistant =
+    !isPlatformAdminConsole &&
+    !NO_ASSISTANT_VIEWS.has(currentView) &&
+    currentUser?.role !== 'student';
 
   // Chat views and the platform control room fill the viewport and own their
   // internal scroll areas.
@@ -898,7 +901,7 @@ const AppShell: React.FC = () => {
     // pinned in place with its own internal scrollbar, and the content column
     // scrolls independently — so a long dashboard can never drag the sidebar
     // away or leave a dead gap behind it.
-    <div className="fixed inset-0 h-screen supports-[height:100dvh]:h-[100dvh] bg-slate-950 text-slate-100 flex flex-col overflow-hidden">
+    <div className={`fixed inset-0 h-screen supports-[height:100dvh]:h-[100dvh] ${currentUser?.role === 'student' ? 'bg-[#060A13]' : 'bg-slate-950'} text-slate-100 flex flex-col overflow-hidden`}>
       {/* The platform admin gets a standalone shell with its own navigation;
           regular views keep the shared student/teacher/institute chrome. */}
       {!isPlatformAdminConsole && (
@@ -906,7 +909,7 @@ const AppShell: React.FC = () => {
           <DemoLensBar />
         </Suspense>
       )}
-      {!isPlatformAdminConsole && <Navbar />}
+      {!isPlatformAdminConsole && currentUser?.role !== 'student' && <Navbar />}
       {!isPlatformAdminConsole && <SyncErrorBanner />}
       {!isPlatformAdminConsole && <SessionNoticeBanner />}
       {!isPlatformAdminConsole && <BlockedViewNotice />}

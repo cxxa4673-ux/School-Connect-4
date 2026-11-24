@@ -74,12 +74,12 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
       {(chapter || topic || formulas.length > 0) && (
         <div
           className={`rounded-xl border p-3 space-y-2 ${
-            dark ? 'bg-blue-950/30 border-blue-500/30' : 'bg-blue-50 border-blue-200 dark:bg-blue-950/30 dark:border-blue-500/30'
+            dark ? 'bg-cyan-950/30 border-cyan-500/30' : 'bg-cyan-50 border-cyan-200 dark:bg-cyan-950/30 dark:border-cyan-500/30'
           }`}
           data-testid="solution-concept-box"
         >
           <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className={`font-bold uppercase tracking-wide flex items-center gap-1 ${dark ? 'text-blue-300' : 'text-blue-700 dark:text-blue-300'}`}>
+            <span className={`font-bold uppercase tracking-wide flex items-center gap-1 ${dark ? 'text-cyan-300' : 'text-cyan-700 dark:text-cyan-300'}`}>
               <Lightbulb className="w-3.5 h-3.5" /> Concept tested
             </span>
             {chapter && <span className={`px-2 py-0.5 rounded ${dark ? 'bg-slate-800 text-slate-200' : 'bg-white text-slate-700 dark:bg-slate-800 dark:text-slate-200'}`}>{chapter}</span>}
@@ -129,7 +129,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
             <Sigma className="w-3.5 h-3.5 text-cyan-300" /> Formula sheet
           </Button>
           <Button variant="ghost" type="button" onClick={() => open('map')} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
-            <Network className="w-3.5 h-3.5 text-purple-300" /> Concept map
+            <Network className="w-3.5 h-3.5 text-violet-300" /> Concept map
           </Button>
           <Button variant="ghost" type="button" onClick={openDeck} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200">
             <Brain className="w-3.5 h-3.5 text-amber-300" /> Chapter flashcards

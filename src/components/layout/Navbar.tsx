@@ -3,7 +3,6 @@ import { useApp, type AppView } from '../../context/AppContext';
 import { canSwitchRoles } from '../../lib/config';
 import { isDemoUser } from '../../lib/userScope';
 import { daysUntilExam, nextExamDate } from '../../lib/examSchedule';
-import { currentStreakDays } from '../../lib/dailyGoals';
 import { copyText } from '../../lib/clipboard';
 import { UserRole } from '../../types';
 import {
@@ -20,7 +19,6 @@ import {
   LogOut,
   Sun,
   Moon,
-  Flame,
 } from 'lucide-react';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { avatarSrc } from '../../lib/avatar';
@@ -102,7 +100,6 @@ export const Navbar: React.FC = () => {
     childDisplayName,
     institution,
     platformAdmin,
-    dailyGoals,
   } = useApp();
 
   const [copiedId, setCopiedId] = useState(false);
@@ -162,8 +159,6 @@ export const Navbar: React.FC = () => {
   // Grouped prep-track choices: the exams this student already enrolled in,
   // then the rest of the catalogue under "Add another exam".
   const examSwitch = examSwitchOptions(currentUser, availableExams);
-  const streakDays = currentUser.role === 'student' ? currentStreakDays(dailyGoals) : 0;
-
   // Navigate to current role's respective home dashboard
   const handleLogoClick = () => {
     let targetHomeView: any = 'dashboard';
@@ -450,21 +445,7 @@ export const Navbar: React.FC = () => {
             </div>
           )}
 
-          {currentUser.role === 'student' && (
-            <Button
-              variant="secondary"
-              onClick={() => setCurrentView('daily-goals')}
-              className="hidden lg:inline-flex"
-              title={streakDays > 0 ? `${streakDays}-day study streak` : 'Start your study streak'}
-            >
-              <Flame className="w-3.5 h-3.5 text-amber-400" aria-hidden="true" />
-              <span className="font-semibold">
-                {streakDays > 0
-                  ? `${streakDays}-Day Streak`
-                  : 'Start Streak'}
-              </span>
-            </Button>
-          )}
+
 
           {/* Role Status Pills for Non-Student Roles */}
           {currentUser.role === 'parent' && (
@@ -549,7 +530,7 @@ export const Navbar: React.FC = () => {
           </Button>
 
           {/* Proactive Connect AI Tutor Button (Navbar on Desktop, bottom bar on Mobile) */}
-          {!NO_ASSISTANT_VIEWS.has(currentView) && (
+          {!NO_ASSISTANT_VIEWS.has(currentView) && currentUser.role !== 'student' && (
             <Button
               variant={isAIAssistantOpen ? 'primary' : 'secondary'}
               onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}

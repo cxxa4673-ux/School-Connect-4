@@ -271,7 +271,7 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
                 />
               </label>
             </div>
-            <p className="text-sm text-blue-300">
+            <p className="text-sm text-cyan-300">
               {matches.length} matching questions · Practice scheme: +4 / −1.
               Not an official exam-pattern simulation.
             </p>
