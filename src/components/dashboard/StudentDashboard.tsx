@@ -425,10 +425,12 @@ export const StudentDashboard: React.FC = () => {
           </div>
         </div>
 
-        {/* ==================== STAT CARDS (4 across, exact mockup ratios) ==================== */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 [&>div:nth-child(1)]:lg:col-span-1 [&>div:nth-child(2)]:lg:col-span-1 [&>div:nth-child(3)]:lg:col-span-1 [&>div:nth-child(4)]:lg:col-span-1">
+        {/* ==================== STAT CARDS (4 across, exact mockup dims: 1fr 1.08fr 1fr 1.05fr, h-171) ==================== */}
+        <div
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 [grid-template-columns:1fr_1.08fr_1fr_1.05fr]_lg:[grid-template-columns:1fr_1.08fr_1fr_1.05fr]"
+        >
           {/* Syllabus Completion — ring LEFT, text RIGHT */}
-          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
+          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
             <h2 className="text-xs font-semibold text-cyan-300 mb-3 flex items-center gap-2">
               <Target className="w-3 h-3" />
               Syllabus Completion
@@ -452,7 +454,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Recent Test Accuracy — number LEFT, chart RIGHT */}
-          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg">
+          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
             <h2 className="text-xs font-semibold text-emerald-300 mb-3 flex items-center gap-2">
               <TrendingUp className="w-3 h-3" />
               {accuracyMetricLabel}
@@ -472,7 +474,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Daily Streak */}
-          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg">
+          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
             <h2 className="text-xs font-semibold text-amber-300 mb-3 flex items-center gap-2">
               <Flame className="w-3 h-3" />
               Daily Streak
@@ -498,7 +500,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Solved PYQs */}
-          <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg">
+          <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[171px]">
             <h2 className="text-xs font-semibold text-violet-300 mb-3 flex items-center gap-2">
               <Award className="w-3 h-3" />
               {schoolOnly ? 'Solved Questions' : 'Solved PYQs'}
@@ -517,7 +519,8 @@ export const StudentDashboard: React.FC = () => {
         </div>
 
         {/* ==================== MIDDLE ROW: Aaj ka test | Daily Goals | Chat cards ==================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Middle grid: 1.2fr 1.1fr 1fr, test/goals height 255px */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 [grid-template-columns:1.2fr_1.1fr_1fr]_lg:[grid-template-columns:1.2fr_1.1fr_1fr]">
           {/* Aaj ka test */}
           {currentUser.role === 'student' && currentUser.institutionId && (() => {
             const mine = tests.filter(
@@ -542,7 +545,7 @@ export const StudentDashboard: React.FC = () => {
             const pick = today || next;
             if (!pick) return null;
             return (
-              <div className="lg:col-span-5 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-6 shadow-lg">
+              <div className="lg:col-span-5 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[255px]">
                 <div className="flex items-center justify-between mb-3">
                   <div className="flex items-center gap-2">
                     <Calendar className="w-4 h-4 text-cyan-400" />
@@ -578,8 +581,8 @@ export const StudentDashboard: React.FC = () => {
             );
           })()}
 
-          {/* Daily Goals — mockup structure: icon left, title + fraction, progress bar, checkmark far right */}
-          <div className="lg:col-span-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 p-5 shadow-lg shadow-emerald-500/20">
+          {/* Daily Goals — icon left, title + fraction, progress bar, checkmark far right */}
+          <div className="lg:col-span-4 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[255px]">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
@@ -635,7 +638,7 @@ export const StudentDashboard: React.FC = () => {
           {/* Chat with Parent + Chat with Teacher (stacked) */}
           <div className="lg:col-span-3 space-y-4">
             <div
-              className="p-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-emerald-500/30 shadow-lg shadow-emerald-500/20 cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
+              className="p-[17px] rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] cursor-pointer hover:shadow-emerald-500/40 transition-all duration-300"
               onClick={() => (parentLinked ? void runPeopleAction('parent', openParentChat) : void copyStudentId())}
               role="button"
               tabIndex={0}
@@ -658,7 +661,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
 
             <div
-              className="p-4 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 shadow-lg shadow-violet-500/20 cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
+              className="p-[17px] rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] cursor-pointer hover:shadow-violet-500/40 transition-all duration-300"
               onClick={async () => {
                 try {
                   if (facultyChannel) {
@@ -698,10 +701,11 @@ export const StudentDashboard: React.FC = () => {
         {peopleMsg && <p className="text-xs text-slate-300 mb-4">{peopleMsg}</p>}
 
         {/* ==================== BOTTOM ROW: PYQ Practice | Syllabus Progress | Revision Schedule | Study Heatmap ==================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Bottom grid: 1.2fr 1fr 1.04fr 1.41fr, card height 264px */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 [grid-template-columns:1.2fr_1fr_1.04fr_1.41fr]_lg:[grid-template-columns:1.2fr_1fr_1.04fr_1.41fr]">
           {/* PYQ Practice */}
           {!schoolOnly && (
-          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg">
+          <div className="lg:col-span-3 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
             <div className="mb-4">
               <h2 className="text-sm font-bold text-white">PYQ Practice</h2>
             </div>
@@ -743,7 +747,7 @@ export const StudentDashboard: React.FC = () => {
           )}
 
           {/* Syllabus Progress */}
-          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
+          <div className="lg:col-span-3 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
             <div className="mb-4">
               <h2 className="text-sm font-bold text-white">Syllabus Progress</h2>
             </div>
@@ -779,7 +783,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Revision Schedule */}
-          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-violet-500/30 p-5 shadow-lg shadow-violet-500/20">
+          <div className="lg:col-span-3 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
             <div className="mb-4">
               <h2 className="text-sm font-bold text-white">Revision Schedule</h2>
             </div>
@@ -792,7 +796,7 @@ export const StudentDashboard: React.FC = () => {
           </div>
 
           {/* Study Heatmap */}
-          <div className="lg:col-span-3 rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-cyan-500/30 p-5 shadow-lg shadow-cyan-500/20">
+          <div className="lg:col-span-4 rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)] h-[264px]">
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-2">
                 <TrendingUp className="w-3 h-3 text-cyan-400" />
@@ -809,7 +813,7 @@ export const StudentDashboard: React.FC = () => {
         </div>
 
         {/* ==================== GO PREMIUM ==================== */}
-        <div className="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-amber-500/30 p-5 shadow-lg shadow-amber-500/20">
+        <div className="rounded-[13px] bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 border border-slate-800/50 p-[17px] shadow-[inset_0_0_0_3px_rgba(7,16,29,0.37)]">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-2xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0 mt-0.5">
               <Award className="w-5 h-5 text-amber-400" />
