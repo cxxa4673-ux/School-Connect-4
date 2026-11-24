@@ -16,7 +16,7 @@ import {
   websiteNode,
 } from '../../lib/seo';
 import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, Clock, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen, Bell } from 'lucide-react';
+import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, Clock, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen } from 'lucide-react';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
@@ -408,27 +408,24 @@ export const StudentDashboard: React.FC = () => {
               </p>
             </div>
             <div className="flex items-center gap-3">
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-cyan-900/30 border border-cyan-500/30">
-                <Target className="w-3 h-3 text-cyan-400" />
-                <div className="text-left whitespace-nowrap">
+              <div className="flex items-start gap-3 px-3 py-1.5 rounded-xl bg-cyan-900/30 border border-cyan-500/30">
+                <Target className="w-3 h-3 text-cyan-400 shrink-0" />
+                <div className="flex flex-col text-left leading-tight gap-0.5">
                   <span className="text-xs font-bold text-white">JEE Target</span>
                   <span className="text-[10px] text-cyan-200">99+ Percentile</span>
                 </div>
               </div>
-              <div className="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-800/50 border border-slate-700">
-                <FileText className="w-3 h-3 text-slate-400" />
-                <div className="text-left whitespace-nowrap">
+              <div className="flex items-start gap-3 px-3 py-1.5 rounded-xl bg-slate-800/50 border border-slate-700">
+                <FileText className="w-3 h-3 text-slate-400 shrink-0" />
+                <div className="flex flex-col text-left leading-tight gap-0.5">
                   <span className="text-xs font-bold text-white">Student ID</span>
-                  <span className="text-[10px] text-slate-300 font-mono">
+                  <span className="text-[10px] text-slate-300 font-mono whitespace-nowrap">
                     {currentUser.schoolConnectId}
                   </span>
                 </div>
               </div>
               <Button variant="ghost" size="sm" className="p-2">
                 <MessageCircle className="w-4 h-4" aria-hidden="true" />
-              </Button>
-              <Button variant="ghost" size="sm" className="p-2">
-                <Bell className="w-4 h-4" aria-hidden="true" />
               </Button>
               <div className="flex items-center gap-2 p-1.5 bg-[#111827] border border-white/[0.06] rounded-full">
                 <span className="text-yellow-400 text-xs">☀️</span>
@@ -454,19 +451,16 @@ export const StudentDashboard: React.FC = () => {
               </h2>
               <div className="flex items-center gap-4 min-w-0">
                 <div className="relative w-20 h-20 shrink-0">
-                  <svg className="w-20 h-20 transform -rotate-90" viewBox="0 0 100 100">
+                  <svg className="w-20 h-20 shrink-0" viewBox="0 0 100 100">
                     <circle cx="50" cy="50" r="40" fill="none" stroke="#1E293B" strokeWidth="8" />
-                    <circle cx="50" cy="50" r="40" fill="none" stroke="#22D3EE" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000" />
-                    <text x="50" y="52" fontSize="13" fontWeight="black" fill="#FFFFFF" textAnchor="middle">{syllabusPercent}%</text>
+                    <circle cx="50" cy="50" r="40" fill="none" stroke="#22D3EE" strokeWidth="8" strokeDasharray={`${syllabusPercent * 2.52}, 252`} strokeLinecap="round" className="transition-all duration-1000 transform -rotate-90" />
+                    <text x="50" y="52" fontSize="13" fontWeight="black" fill="#FFFFFF" textAnchor="middle" transform="rotate(180 50 52)">{syllabusPercent}%</text>
                   </svg>
                 </div>
                 <div className="min-w-0 text-right">
                   <span className="text-emerald-400 text-xs font-bold block whitespace-nowrap">Completed</span>
                   <span className="text-[10px] text-slate-400 block truncate">Keep going!</span>
                 </div>
-              </div>
-              <div className="text-[10px] text-emerald-300 font-semibold flex items-center gap-0.5 whitespace-nowrap">
-                <span>↑</span> <span>6% vs last test</span>
               </div>
             </div>
 
@@ -484,14 +478,14 @@ export const StudentDashboard: React.FC = () => {
               <div className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold mb-2 whitespace-nowrap">
                 <span>↑</span> <span>6% vs last test</span>
               </div>
-              <svg className="w-full h-6" viewBox="0 0 100 60" fill="none">
+              <svg className="w-24 h-10" viewBox="0 0 100 60" fill="none">
                 <path d="M10 32 Q25 12 50 32 T90 32" stroke="#8B5CF6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
 
             {/* Daily Streak */}
             <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
-                <h2 className="text-xs font-semibold text-amber-300 whitespace-nowrap truncate leading-normal">
+                <h2 className="text-xs font-semibold text-amber-300 whitespace-nowrap truncate leading-snug">
                   Daily Streak
                 </h2>
               <div className="flex items-center gap-9 mb-2">
@@ -546,65 +540,100 @@ export const StudentDashboard: React.FC = () => {
 
           {/* ==================== ROW 2: 3-Column Bento ==================== */}
           <div className="grid grid-cols-1 lg:grid-cols-[1.15fr_1.15fr_0.9fr] gap-4 items-stretch lg:h-[248px]">
-            {/* Col 1 — Aaj ka test */}
-            {currentUser.role === 'student' && currentUser.institutionId && (() => {
-              const mine = tests.filter(
-                (t) =>
-                  !t.id.startsWith('practice_') &&
-                  t.institutionId === currentUser.institutionId,
-              );
-              const now = Date.now();
-              const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
-                (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
-              const today = mine
-                .filter(
+            {/* Col 1 — Aaj ka test (always renders) */}
+            <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between relative overflow-hidden min-w-0 lg:h-[248px]`}>
+              {(() => {
+                const mine = tests.filter(
                   (t) =>
-                    t.scheduledAt &&
-                    new Date(t.scheduledAt).toDateString() ===
-                      new Date().toDateString(),
-                )
-                .sort(byDate)[0];
-              const next = mine
-                .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
-                .sort(byDate)[0];
-              const pick = today || next;
-              if (!pick) return null;
-              return (
-                <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between relative overflow-hidden min-w-0 lg:h-[248px]`}>
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-2">
-                      <Calendar className="w-4 h-4 text-cyan-400" />
-                      <span className="text-xs font-bold text-cyan-300 tracking-tight whitespace-nowrap uppercase">
-                        {today ? 'Aaj ka test' : 'Agla test'}
+                    !t.id.startsWith('practice_') &&
+                    t.institutionId === currentUser.institutionId,
+                );
+                const now = Date.now();
+                const byDate = (a: { scheduledAt?: string }, b: { scheduledAt?: string }) =>
+                  (a.scheduledAt || '').localeCompare(b.scheduledAt || '');
+                const today = mine
+                  .filter(
+                    (t) =>
+                      t.scheduledAt &&
+                      new Date(t.scheduledAt).toDateString() ===
+                        new Date().toDateString(),
+                  )
+                  .sort(byDate)[0];
+                const next = mine
+                  .filter((t) => t.scheduledAt && Date.parse(t.scheduledAt) > now)
+                  .sort(byDate)[0];
+                const pick = today || next;
+                if (!pick) {
+                  return (
+                    <div className="flex flex-col items-center justify-center h-full text-center">
+                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20 mb-4">
+                        <Calendar className="w-6 h-6 text-cyan-400" />
+                      </div>
+                      <div className="flex items-center justify-between mb-3">
+                        <span className="text-xs font-bold text-cyan-300 tracking-tight whitespace-nowrap uppercase">
+                          Aaj ka test
+                        </span>
+                        <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20 whitespace-nowrap">
+                          Upcoming Test
+                        </span>
+                      </div>
+                      <h2 className="text-sm font-bold text-white mb-1 whitespace-nowrap truncate">
+                        No test scheduled today
+                      </h2>
+                      <p className="text-xs text-slate-400 mb-2 whitespace-nowrap">
+                        Keep up your daily practice and stay ready.
+                      </p>
+                      <Button
+                        variant="secondary"
+                        fullWidth
+                        onClick={() => setCurrentView('test-series')}
+                        className="px-4 py-2.5 text-xs whitespace-nowrap"
+                      >
+                        Browse Tests
+                        <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                      </Button>
+                    </div>
+                  );
+                }
+                return (
+                  <div className="flex flex-col h-full">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-2">
+                        <Calendar className="w-4 h-4 text-cyan-400" />
+                        <span className="text-xs font-bold text-cyan-300 tracking-tight whitespace-nowrap uppercase">
+                          {today ? 'Aaj ka test' : 'Agla test'}
+                        </span>
+                      </div>
+                      <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20 whitespace-nowrap">
+                        Upcoming Test
                       </span>
                     </div>
-                    <span className="px-2 py-0.5 rounded bg-blue-500/10 text-blue-300 text-[10px] font-bold border border-blue-500/20 whitespace-nowrap">
-                      Upcoming Test
-                    </span>
-                  </div>
-                  <h2 className="text-sm font-bold text-white mb-1 whitespace-nowrap truncate">{pick.title}</h2>
-                  <p className="text-xs text-slate-400 mb-5 whitespace-nowrap truncate">
-                    {pick.scheduledAt
-                      ? new Date(pick.scheduledAt).toLocaleString([], {
-                          day: 'numeric',
-                          month: 'short',
-                          hour: '2-digit',
-                          minute: '2-digit',
-                        })
-                      : ''}{' '}
-                    · {pick.durationMinutes} min
-                  </p>
-                  <div className="flex items-center justify-between pt-4 border-t border-white/[0.06]">
-                    <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs whitespace-nowrap">
-                      View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
-                    </Button>
-                    <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
-                      <Clock className="w-5 h-5 text-cyan-400" />
+                    <h2 className="text-sm font-bold text-white mb-1 whitespace-nowrap truncate">
+                      {pick.title}
+                    </h2>
+                    <p className="text-xs text-slate-400 mb-2 whitespace-nowrap truncate">
+                      {pick.scheduledAt
+                        ? new Date(pick.scheduledAt).toLocaleString([], {
+                            day: 'numeric',
+                            month: 'short',
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })
+                        : ''}{' '}
+                      · {pick.durationMinutes} min
+                    </p>
+                    <div className="mt-auto pt-4 border-t border-white/[0.06] flex items-center justify-between">
+                      <Button variant="secondary" fullWidth onClick={() => setCurrentView('test-series')} className="px-4 py-2.5 text-xs whitespace-nowrap">
+                        View Details <ChevronRight className="w-3.5 h-3.5 text-slate-400" aria-hidden="true" />
+                      </Button>
+                      <div className="w-12 h-12 flex items-center justify-center rounded-full bg-cyan-500/10 border border-cyan-500/20">
+                        <Clock className="w-5 h-5 text-cyan-400" />
+                      </div>
                     </div>
                   </div>
-                </div>
-              );
-            })()}
+                );
+              })()}
+            </div>
 
             {/* Col 2 — Daily Goals */}
             <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 lg:h-[248px]`}>
@@ -664,23 +693,29 @@ export const StudentDashboard: React.FC = () => {
 
             {/* Col 3 — Stacked Chat Cards */}
             <div className="h-full flex flex-col gap-4 min-w-0 lg:h-[248px]">
-              <div className="flex-1 p-5 flex items-center justify-between min-w-0">
-                <div className="flex items-center gap-2">
+              <div className={`${CARD_SURFACE} flex-1 p-5 flex items-center justify-between min-w-0`}>
+                <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-xl bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
                     <UsersRoundIcon className="w-4 h-4 text-emerald-400" />
                   </div>
-                  <span className="text-xs font-bold text-emerald-200 whitespace-nowrap truncate">Chat with Parent</span>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-emerald-200 whitespace-nowrap truncate">Chat with Parent</span>
+                    <p className="text-[10px] text-slate-400 leading-tight">Stay connected with your parent.</p>
+                  </div>
                 </div>
                 <div className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/30 flex items-center justify-center shrink-0">
                   <ChevronRight className="w-2.5 h-2.5 text-emerald-400" aria-hidden="true" />
                 </div>
               </div>
-              <div className="flex-1 p-5 flex items-center justify-between min-w-0">
-                <div className="flex items-center gap-2">
+              <div className={`${CARD_SURFACE} flex-1 p-5 flex items-center justify-between min-w-0`}>
+                <div className="flex items-center gap-3">
                   <div className="w-8 h-8 rounded-xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
                     <Sparkles className="w-4 h-4 text-violet-400" />
                   </div>
-                  <span className="text-xs font-bold text-violet-200 whitespace-nowrap truncate">Chat with Teacher</span>
+                  <div className="min-w-0">
+                    <span className="text-xs font-bold text-violet-200 whitespace-nowrap truncate">Chat with Teacher</span>
+                    <p className="text-[10px] text-slate-400 leading-tight">Clear doubts and stay ahead.</p>
+                  </div>
                 </div>
                 <div className="w-5 h-5 rounded-full bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
                   <ChevronRight className="w-2.5 h-2.5 text-violet-400" aria-hidden="true" />
@@ -692,7 +727,6 @@ export const StudentDashboard: React.FC = () => {
           {/* ==================== ROW 3: 4 Equal Bottom Cards ==================== */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch xl:h-[268px]">
             {/* PYQ Practice */}
-            {!schoolOnly && (
             <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
               <h2 className="text-sm font-bold text-white whitespace-nowrap truncate">PYQ Practice</h2>
               <div className="space-y-3 min-w-0">
@@ -712,12 +746,10 @@ export const StudentDashboard: React.FC = () => {
                   <span className="whitespace-nowrap">More Subjects</span>
                 </div>
                 <div className="flex flex-wrap gap-2 min-w-0">
-                  {!schoolOnly && (
-                    <Chip onClick={() => setCurrentView('pyq')} className="text-[10px] px-2 py-1 whitespace-nowrap">
-                      <Target className="w-2.5 h-2.5 text-cyan-300 shrink-0" aria-hidden="true" />
-                      <span className="text-cyan-300 whitespace-nowrap">Solved Papers</span>
-                    </Chip>
-                  )}
+                  <Chip onClick={() => setCurrentView('pyq')} className="text-[10px] px-2 py-1 whitespace-nowrap">
+                    <Target className="w-2.5 h-2.5 text-cyan-300 shrink-0" aria-hidden="true" />
+                    <span className="text-cyan-300 whitespace-nowrap">Solved Papers</span>
+                  </Chip>
                   <Chip onClick={() => setCurrentView('mind-maps')} className="text-[10px] px-2 py-1 whitespace-nowrap">
                     <Zap className="w-2.5 h-2.5 text-amber-300 shrink-0" aria-hidden="true" />
                     <span className="text-amber-300 whitespace-nowrap">Mind Map &amp; Flashcards</span>
@@ -730,7 +762,6 @@ export const StudentDashboard: React.FC = () => {
                 </Button>
               </div>
             </div>
-            )}
 
             {/* Syllabus Progress */}
             <div className={`${CARD_SURFACE} h-full p-5 flex flex-col justify-between overflow-hidden min-w-0 xl:h-[268px]`}>
