@@ -412,12 +412,12 @@ export const Library: React.FC = () => {
                 {/* Middle split row — cover + metadata */}
                 <div className="flex items-stretch gap-3 flex-1 min-w-0">
                   <div
-                    className="w-[68px] shrink-0 aspect-[3/4] rounded-lg overflow-hidden border border-white/10 bg-slate-900 relative"
+                    className="w-20 h-28 shrink-0 rounded-md overflow-hidden border border-white/10 bg-slate-900 relative"
                   >
                     {renderBookCover(book)}
                   </div>
                   <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
-                    <h3 className="text-xs font-semibold text-white leading-snug line-clamp-2">
+                    <h3 className="text-xs font-semibold text-white truncate w-full leading-snug">
                       {book.title}
                     </h3>
                     {subjectChip(book.subject)}
@@ -458,14 +458,14 @@ export const Library: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
             {myDownloads.length === 0 ? (
-              <div className="col-span-full py-6 text-center text-xs text-slate-400">
+              <div className="col-span-full py-6 text-center text-sm text-slate-500">
                 No downloaded books yet. Download any book above for offline access.
               </div>
             ) : (
               myDownloads.map((item) => (
                 <div
                   key={item.id}
-                  className="h-full min-w-0 rounded-xl bg-[#090F1D] border border-white/[0.07] p-3 flex items-center gap-3 hover:border-blue-500/30 transition-colors"
+                  className="h-full min-w-0 rounded-xl bg-[#090F1D] border border-white/[0.07] p-3 flex items-center justify-between w-full gap-3 hover:border-blue-500/30 transition-colors"
                 >
                   <div
                     className="w-11 h-14 shrink-0 rounded-md overflow-hidden border border-white/10"
@@ -479,11 +479,11 @@ export const Library: React.FC = () => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0 space-y-1">
-                    <h4 className="text-xs font-semibold text-white line-clamp-2 leading-snug">
+                    <h4 className="text-xs font-semibold text-white truncate w-full leading-snug">
                       {item.title}
                     </h4>
                     {item.status === 'completed' ? (
-                      <span className="text-[11px] text-slate-400 truncate">
+                      <span className="text-[11px] text-slate-400 truncate whitespace-nowrap">
                         {item.fileSize} • {item.fileType}
                       </span>
                     ) : (
@@ -536,14 +536,14 @@ export const Library: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
             {recentReads.length === 0 ? (
-              <div className="col-span-full py-6 text-center text-xs text-slate-400 whitespace-nowrap">
+              <div className="col-span-full py-6 text-center text-sm text-slate-500">
                 You haven't opened any books yet. Click Read / Download on a book above to start.
               </div>
             ) : (
               recentReads.map((item) => (
                 <div
                   key={item.id}
-                  className="h-full min-w-0 rounded-xl bg-[#090F1D] border border-white/[0.07] p-3 flex items-center gap-3 cursor-pointer hover:border-blue-500/30 transition-colors"
+                  className="h-full min-w-0 rounded-xl bg-[#090F1D] border border-white/[0.07] p-3 flex items-center justify-between w-full gap-3 cursor-pointer hover:border-blue-500/30 transition-colors"
                 >
                   <div
                     className="w-11 h-14 shrink-0 rounded-md overflow-hidden border border-white/10"
@@ -557,7 +557,7 @@ export const Library: React.FC = () => {
                     )}
                   </div>
                   <div className="flex-1 min-w-0 space-y-1.5">
-                    <h4 className="text-xs font-semibold text-white line-clamp-2 leading-snug">
+                    <h4 className="text-xs font-semibold text-white truncate w-full leading-snug">
                       {item.title}
                     </h4>
                     <div className="w-full h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
