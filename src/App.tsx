@@ -909,7 +909,7 @@ const AppShell: React.FC = () => {
           <DemoLensBar />
         </Suspense>
       )}
-      {!isPlatformAdminConsole && <Navbar />}
+      {!isPlatformAdminConsole && currentUser?.role !== 'student' && <Navbar />}
       {!isPlatformAdminConsole && <SyncErrorBanner />}
       {!isPlatformAdminConsole && <SessionNoticeBanner />}
       {!isPlatformAdminConsole && <BlockedViewNotice />}

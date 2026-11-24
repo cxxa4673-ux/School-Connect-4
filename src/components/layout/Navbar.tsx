@@ -3,7 +3,6 @@ import { useApp, type AppView } from '../../context/AppContext';
 import { canSwitchRoles } from '../../lib/config';
 import { isDemoUser } from '../../lib/userScope';
 import { daysUntilExam, nextExamDate } from '../../lib/examSchedule';
-import { currentStreakDays } from '../../lib/dailyGoals';
 import { copyText } from '../../lib/clipboard';
 import { UserRole } from '../../types';
 import {
@@ -101,7 +100,6 @@ export const Navbar: React.FC = () => {
     childDisplayName,
     institution,
     platformAdmin,
-    dailyGoals,
   } = useApp();
 
   const [copiedId, setCopiedId] = useState(false);

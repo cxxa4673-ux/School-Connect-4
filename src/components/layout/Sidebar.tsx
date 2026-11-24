@@ -474,7 +474,7 @@ export const Sidebar: React.FC = () => {
   const CompactStudentSidebar = () => (
     <aside
       id="core-navigation-sidebar"
-      className="fixed inset-y-0 left-0 w-60 shrink-0 bg-[#080E1A] border-r border-white/[0.06] flex flex-col justify-between p-4 z-40"
+      className="sticky top-0 h-screen w-60 shrink-0 bg-[#080E1A] border-r border-white/[0.06] flex flex-col justify-between p-4 z-40"
     >
       {/* Top: App Logo */}
       <div className="flex items-center gap-2 mb-8">

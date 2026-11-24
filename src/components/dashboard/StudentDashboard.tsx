@@ -484,18 +484,16 @@ export const StudentDashboard: React.FC = () => {
               <div className="flex items-center gap-0.5 text-[10px] text-emerald-300 font-semibold mb-2 whitespace-nowrap">
                 <span>↑</span> <span>6% vs last test</span>
               </div>
-              <div className="w-full h-6 flex items-end gap-0.5 relative min-w-0">
-                {[80, 72, 86, 78, 84].map((v, i) => (
-                  <div key={i} className="w-1/5 rounded-t-sm bg-emerald-500/30" style={{ height: `${v}%` }} />
-                ))}
-              </div>
+              <svg className="w-full h-6" viewBox="0 0 100 60" fill="none">
+                <path d="M10 32 Q25 12 50 32 T90 32" stroke="#8B5CF6" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
             </div>
 
             {/* Daily Streak */}
             <div className={`${CARD_SURFACE} h-[164px] p-5 flex flex-col justify-between overflow-hidden min-w-0`}>
-              <h2 className="text-xs font-semibold text-amber-300 whitespace-nowrap truncate">
-                Daily Streak
-              </h2>
+                <h2 className="text-xs font-semibold text-amber-300 whitespace-nowrap truncate leading-normal">
+                  Daily Streak
+                </h2>
               <div className="flex items-center gap-9 mb-2">
                 <Flame className="w-5 h-5 text-amber-400" />
                 <span className="text-3xl font-black text-amber-400">{currentStreakDays}</span>
@@ -528,11 +526,16 @@ export const StudentDashboard: React.FC = () => {
                 </h2>
                 <Award className="w-3 h-3 text-violet-400" />
               </div>
-              <div className="text-center mb-1 min-w-0">
-                <span className="text-3xl font-black text-white whitespace-nowrap">{solvedPyqCount}</span>
+              <div className="flex items-end justify-between gap-4 min-w-0">
+                <div className="space-y-1 min-w-0">
+                  <span className="text-3xl font-black text-white whitespace-nowrap">{solvedPyqCount}</span>
+                  <span className="text-xs text-slate-400 block whitespace-nowrap truncate">Questions Solved</span>
+                </div>
+                <div className="w-14 h-14 rounded-2xl bg-violet-500/20 border border-violet-500/30 flex items-center justify-center shrink-0">
+                  <Award className="w-6 h-6 text-violet-400" />
+                </div>
               </div>
-              <span className="text-xs text-slate-400 block whitespace-nowrap truncate">Questions Solved</span>
-              <div className="mt-4 flex items-center justify-center gap-2 min-w-0">
+              <div className="mt-4 flex items-center justify-start gap-2 min-w-0">
                 <Button variant="ghost" size="sm" onClick={() => setCurrentView(schoolOnly ? 'syllabus' : 'pyq')} className="px-2 py-1.5 whitespace-nowrap">
                   <span className="text-[10px] text-cyan-300 font-bold">View PYQs</span>
                   <ChevronRight className="w-3 h-3 text-cyan-300" aria-hidden="true" />
