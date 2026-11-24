@@ -16,7 +16,7 @@ import {
   websiteNode,
 } from '../../lib/seo';
 import { CONTENT_REVIEWED_ON } from '../../data/seoLandingContent';
-import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, Clock, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen } from 'lucide-react';
+import { Sparkles, Play, TrendingUp, Award, CircleCheck as CheckCircle2, ArrowRight, Flame, Target, Zap, ChartBar as BarChart3, Calendar, Clock, FileText, ChevronRight, UsersRound as UsersRoundIcon, MessageCircle, Copy, Check, BookOpen, Bell } from 'lucide-react';
 import { HeatmapCalendar } from '../ui/HeatmapCalendar';
 import { ExportButton } from '../ui/ExportButton';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
@@ -396,140 +396,7 @@ export const StudentDashboard: React.FC = () => {
 
   return (
     <PageLoadFade>
-      <div className="bg-[#060A13] min-h-screen">
-        {/* Fixed Left Sidebar */}
-        <aside className="fixed inset-y-0 left-0 w-60 shrink-0 bg-[#080E1A] border-r border-white/[0.06] flex flex-col justify-between p-4 z-40">
-          {/* Top: App Logo */}
-          <div className="flex items-center gap-2 mb-8">
-            <div className="w-6 h-6 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center">
-              <BookOpen className="w-3 h-3 text-white" />
-            </div>
-            <span className="text-sm font-bold text-white tracking-tight whitespace-nowrap">
-              School-Connect
-            </span>
-          </div>
-
-          {/* Middle: Navigation */}
-          <nav className="flex-1 overflow-y-auto space-y-1 mt-6">
-            <Button
-              variant="primary"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('dashboard')}
-              className="whitespace-nowrap bg-gradient-to-br from-blue-600 to-blue-700 text-white"
-              aria-current="page"
-            >
-              Dashboard
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('test-series')}
-              className="whitespace-nowrap"
-            >
-              Tests
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('syllabus')}
-              className="whitespace-nowrap"
-            >
-              Syllabus
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('pyq')}
-              className="whitespace-nowrap"
-            >
-              PYQs
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('revise')}
-              className="whitespace-nowrap"
-            >
-              Revision
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('analytics')}
-              className="whitespace-nowrap"
-            >
-              Analytics
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('bookmarks')}
-              className="relative whitespace-nowrap group"
-            >
-              Bookmarks
-              <span className="absolute right-2 top-1/2 -translate-y-1/2 bg-blue-600 text-[10px] px-1 py-0.5 rounded-full text-white">
-                3
-              </span>
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('messages')}
-              className="whitespace-nowrap"
-            >
-              Messages
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('profile')}
-              className="whitespace-nowrap"
-            >
-              Profile
-            </Button>
-            <Button
-              variant="ghost"
-              fullWidth
-              align="left"
-              onClick={() => setCurrentView('settings')}
-              className="whitespace-nowrap"
-            >
-              Settings
-            </Button>
-          </nav>
-
-          {/* Bottom: Go Premium pinned */}
-          <div className="mt-4 rounded-2xl p-4 bg-gradient-to-b from-[#131D36] to-[#0B1120] border border-blue-500/20">
-            <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-xl bg-amber-500/20 border border-amber-500/30 flex items-center justify-center shrink-0">
-                <Award className="w-4 h-4 text-amber-400" />
-              </div>
-              <div className="min-w-0">
-                <h2 className="text-xs font-bold text-white whitespace-nowrap">Go Premium</h2>
-                <p className="mt-0.5 text-[10px] text-slate-400 truncate">
-                  Unlock premium tests, detailed analytics, and more.
-                </p>
-              </div>
-            </div>
-            <div className="mt-3">
-              <Button variant="primary" fullWidth onClick={() => setCurrentView('book-store')} className="text-[10px] py-2 whitespace-nowrap">
-                Upgrade Now →
-              </Button>
-            </div>
-          </div>
-        </aside>
-
-        {/* Main Content */}
-        <main className="flex-1 min-w-0 p-6 max-w-[1440px] mx-auto space-y-4">
+        <main className="flex-1 min-w-0 space-y-4">
           {/* Top Header Row */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-2">
             <div className="space-y-1">
@@ -944,7 +811,6 @@ export const StudentDashboard: React.FC = () => {
             </div>
           </div>
         </main>
-      </div>
     </PageLoadFade>
   );
 };
