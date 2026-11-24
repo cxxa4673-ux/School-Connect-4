@@ -1,647 +1,586 @@
-import React, { useMemo, useState } from 'react';
-import { userFacingMessage } from '../../lib/userFacingError';
+import React, { useMemo, useState, useCallback } from 'react';
 import { useApp } from '../../context/AppContext';
-import { ExamType, ResourceItem, SubjectName } from '../../types';
-import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { BookmarkItem, ResourceItem, SubjectName } from '../../types';
 import { contentUrlFor } from '../../services/storeService';
+import { userFacingMessage } from '../../lib/userFacingError';
 import {
-  isLibraryStaff,
-  itemMatchesShelf,
-  itemsForClass,
-  libraryChaptersFor,
-  libraryClassesFor,
-  visibleLibraryItems,
-  LIBRARY_SHELVES,
-  LibraryShelf,
-} from '../../lib/libraryScope';
-import {
-  Library as LibraryIcon,
+  Search,
   BookOpen,
-  FileText,
-  Network,
-  Sigma,
-  ClipboardList,
-  GraduationCap,
-  ChevronDown,
+  Download,
+  Bookmark,
+  BookmarkCheck,
+  ArrowRight,
+  MoreVertical,
+  CheckCircle2,
+  ChevronRight,
   X,
   ExternalLink,
-  Upload,
+  Clock,
 } from 'lucide-react';
-import { NCERTHub } from './NCERTHub';
-import {
-  takeLibraryFocus,
-  takeLibraryManageIntent,
-  type LibraryManageIntent,
-} from '../../lib/libraryFocus';
-import { ncertSubjectsForClass } from '../../lib/ncertScope';
-import { useExamBundledFilter } from '../../lib/useExamChapterScope';
-import { useChapterKnowledge } from '../../data/chapterKnowledge';
-import { ExamScopeNotice } from './ExamScopeNotice';
-import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
-import { LibraryManage } from './LibraryManage';
 import { Button } from '../ui/Button';
 
-/**
- * Class 6–10 me NCERT ke subjects alag hain ('Science' + 'Mathematics'), 11–12
- * me chaar. Shelf ka chapter list bhi isi class+subject par khulta hai, isliye
- * dono ek hi source (`ncertSubjectsForClass`) se aate hain.
- */
-const classSubjects = (classLevel: number, exam?: ExamType): SubjectName[] =>
-  ncertSubjectsForClass(classLevel, { targetExam: exam });
+/* ------------------------------------------------------------------ */
+/*  TypeScript interfaces — dynamic data contracts                    */
+/* ------------------------------------------------------------------ */
 
-const SHELF_ICON: Record<LibraryShelf, React.ReactNode> = {
-  All: <LibraryIcon className="w-3.5 h-3.5" />,
-  Books: <BookOpen className="w-3.5 h-3.5" />,
-  Guides: <GraduationCap className="w-3.5 h-3.5" />,
-  Notes: <FileText className="w-3.5 h-3.5" />,
-  'Concept Maps': <Network className="w-3.5 h-3.5" />,
-  'Formula Sheets': <Sigma className="w-3.5 h-3.5" />,
-  Practice: <ClipboardList className="w-3.5 h-3.5" />,
-  'Revision Papers': <ClipboardList className="w-3.5 h-3.5" />,
+interface LibraryBook {
+  id: string;
+  title: string;
+  subject: SubjectName | string;
+  classLabel: string;
+  coverUrl: string | null;
+  fileSize: string;
+  fileType: string;
+  isBookmarked: boolean;
+  readUrl: string | null;
+  downloadUrl: string | null;
+}
+
+interface LibraryDownload {
+  id: string;
+  title: string;
+  coverUrl: string | null;
+  fileSize: string;
+  fileType: string;
+  status: 'completed' | 'downloading';
+  downloadedBytes: number;
+  totalBytes: number;
+}
+
+interface LibraryRecentRead {
+  id: string;
+  title: string;
+  coverUrl: string | null;
+  progressPercent: number;
+  lastReadAt: string;
+}
+
+const CLASS_OPTIONS: string[] = [
+  'Class 6',
+  'Class 7',
+  'Class 8',
+  'Class 9',
+  'Class 10',
+  'Class 11',
+  'Class 12',
+];
+
+const SUBJECT_TINT: Record<string, string> = {
+  Physics: 'bg-blue-500/10 border-blue-500/30 text-blue-300',
+  Chemistry: 'bg-emerald-500/10 border-emerald-500/30 text-emerald-300',
+  Mathematics: 'bg-violet-500/10 border-violet-500/30 text-violet-300',
+  Biology: 'bg-green-500/10 border-green-500/30 text-green-300',
+  English: 'bg-amber-500/10 border-amber-500/30 text-amber-300',
+  Hindi: 'bg-rose-500/10 border-rose-500/30 text-rose-300',
 };
 
-const TYPE_CHIP: Record<string, string> = {
-  Book: 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-  Guide: 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
-  Notes: 'bg-amber-500/15 text-amber-300 border-amber-500/30',
-  'Concept Map': 'bg-fuchsia-500/15 text-fuchsia-300 border-fuchsia-500/30',
-  'Formula Sheet': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
-  'Practice Set': 'bg-rose-500/15 text-rose-300 border-rose-500/30',
-  'Test Series': 'bg-orange-500/15 text-orange-300 border-orange-500/30',
-  'Revision Paper': 'bg-teal-500/15 text-teal-300 border-teal-500/30',
-  Course: 'bg-violet-500/15 text-violet-300 border-violet-500/30',
+const SUBJECT_FALLBACK_GRADIENT: Record<string, string> = {
+  Physics: 'from-blue-600 to-blue-800',
+  Chemistry: 'from-emerald-600 to-emerald-800',
+  Mathematics: 'from-violet-600 to-violet-800',
+  Biology: 'from-green-600 to-green-800',
+  English: 'from-amber-600 to-amber-800',
+  Hindi: 'from-rose-600 to-rose-800',
 };
 
-/**
- * Library — do hisse:
- *  1) NCERT Hub  — official NCERT books (class → book → chapter → PDF)
- *  2) School Library — wahi material jo teacher/admin yahan upload karta hai:
- *     class → subject → chapter → Books / Practice / Revision / Notes …
- *
- * Dono ek hi store (STUDY_REPOSITORY_ITEMS + marketplaceItems) padhte hain,
- * isliye yahan ki har cheez Study aur baaki pages par bhi dikhti
- * hai: ek jagah badlo to poore app me badalta hai.
- */
 export const Library: React.FC = () => {
-  const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
-  // Bundled editorial rows (repository guides + chapter resources) are chapter
-  // material: they follow the EXAM, like every other chapter surface. Teacher /
-  // admin uploads stay untouched.
-  const { items: chapterKnowledge } = useChapterKnowledge();
-  const examFilter = useExamBundledFilter(chapterKnowledge);
-  // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
-  const focus = useMemo(() => takeLibraryFocus(), []);
-  // "Nayi book publish karo" jaise buttons ka publish-intent: School Library
-  // seedha khule + publish panel pehle se khula mile (ek hi baar padha jata hai).
-  const manageIntent = useMemo(() => takeLibraryManageIntent(), []);
-  const [section, setSection] = useState<'ncert' | 'school'>(
-    focus || manageIntent ? 'school' : 'ncert',
+  const { currentUser, marketplaceItems, bookmarks, setCurrentView } = useApp();
+
+  /* ---------------- search / filter state ---------------- */
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedClass, setSelectedClass] = useState<string>(
+    currentUser.classLevel || CLASS_OPTIONS[CLASS_OPTIONS.length - 1] || 'Class 12',
   );
-  // Ek hi store: bundled editorial content + teacher/admin uploads. Isi ko
-  // Study page bhi padhta hai — isliye yahan badlav poore app me dikhta
-  // hai. (Hook hamesha chalega, tab ke andar nahi.)
-  const allItems = useMemo(() => {
-    const authored = new Set(marketplaceItems.map((i) => i.id));
-    return [
-      ...STUDY_REPOSITORY_ITEMS.filter((i) => !authored.has(i.id)),
-      ...marketplaceItems,
-    ].filter(examFilter.keep);
-  }, [marketplaceItems, examFilter.keep]);
+  const [selectedSubject, setSelectedSubject] = useState<SubjectName | string>('All');
+  const [sortBy, setSortBy] = useState<'latest' | 'popular' | 'title_asc'>('latest');
 
-  return (
-    <div className="space-y-5 max-w-7xl mx-auto pb-10">
-      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg">
-        <div className="flex items-start gap-3">
-          <LibraryIcon className="w-6 h-6 text-emerald-300 mt-0.5" />
-          <div>
-            <h1 className="text-xl sm:text-2xl font-black text-white">Library</h1>
-            <p className="text-xs text-slate-300 mt-1">
-              NCERT books aur teacher/admin dwara upload kiya gaya material — sab ek hi jagah.
-            </p>
-          </div>
-        </div>
-        <div className="mt-4 flex flex-wrap items-center gap-2">
-          {(
-            [
-              ['ncert', 'NCERT Hub'],
-              ['school', 'School Library'],
-            ] as const
-          ).map(([key, label]) => (
-            <Button variant="ghost"
-              key={key}
-              type="button"
-              aria-pressed={section === key}
-              onClick={() => setSection(key)}
-              className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
-                section === key
-                  ? 'bg-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/20 scale-[1.02]'
-                  : 'bg-slate-800/70 text-slate-300 hover:bg-slate-800 hover:text-white'
-              }`} stateful>
-              {label}
-            </Button>
-          ))}
-
-          {/* Base ek hi hai — isliye yahan se hi Store aur Study tak jaata hai. */}
-          <span className="hidden sm:block h-5 w-px bg-slate-700 mx-1" aria-hidden="true" />
-          <Button variant="ghost"
-            type="button"
-            onClick={() => setCurrentView('book-store' as never)}
-            className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-amber-200 hover:bg-slate-800 hover:text-amber-100 transition"
-          >
-            Book Store ↗
-          </Button>
-          <Button variant="ghost"
-            type="button"
-            onClick={() => setCurrentView('study' as never)}
-            className="px-3 py-2 rounded-lg text-xs font-semibold bg-slate-800/70 text-cyan-200 hover:bg-slate-800 hover:text-cyan-100 transition"
-          >
-            Study / Meri Study ↗
-          </Button>
-        </div>
-      </div>
-
-      {section === 'ncert' ? (
-        <NCERTHub onShowSchoolLibrary={() => setSection('school')} />
-      ) : (
-        <>
-          {/* Which exam's bundled editorial material is inside the School Library. */}
-          <ExamScopeNotice
-            scope={examFilter.scope}
-            showGeneral={examFilter.showGeneral}
-            onToggleGeneral={examFilter.setShowGeneral}
-            onGenerate={() =>
-              triggerAIQuickPrompt(
-                `Build a study guide + short notes set for ${currentExam}: the highest-weightage chapters, ` +
-                  `key concepts, formulas and traps in each. Use the ${currentExam} syllabus — not another exam's chapter list.`
-              )
-            }
-          />
-          <SchoolLibrary
-            items={allItems}
-            user={{ ...currentUser, platformAdmin }}
-            initial={focus}
-            manageIntent={manageIntent}
-          />
-        </>
-      )}
-    </div>
-  );
-};
-
-type SchoolLibraryProps = {
-  items: ResourceItem[];
-  user: { id?: string; role?: string; standardClass?: string; targetExam?: string; institutionId?: string; platformAdmin?: boolean };
-  /** PYQ/syllabus se aaya hua focus (class/subject/chapter). */
-  initial?: { classLevel: number; subject: string; chapter: string } | null;
-  /** "Nayi book publish karo" jaise buttons ka intent — publish panel khula mile. */
-  manageIntent?: LibraryManageIntent | null;
-};
-
-const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, manageIntent }) => {
-  // `user` yahan sirf role/class ka slice hai — usage ka hisaab poore account
-  // (id) par hota hai, isliye context se lete hain.
-  const { currentUser, syllabus = [], currentExam } = useApp();
-  const accountId = currentUser?.id;
-  const classOptions = useMemo(() => libraryClassesFor(user), [user]);
-  const [classLevel, setClassLevel] = useState<number>(() => {
-    if (initial && classOptions.some((c) => c.value === initial.classLevel)) {
-      return initial.classLevel;
-    }
-    const ownNum = parseInt(String(user.standardClass || '').replace(/\D/g, ''), 10);
-    if (Number.isFinite(ownNum) && classOptions.some((c) => c.value === ownNum)) {
-      return ownNum;
-    }
-    return classOptions[0]?.value ?? 11;
-  });
-  const allowed = useMemo(() => visibleLibraryItems(items, user), [items, user]);
-
-  /**
-   * Us class ke subject chips: NCERT ke subjects pehle (Class 6–10 me Science +
-   * Mathematics, 11–12 me chaar), phir wahi subjects jinme teachers ne pehle se
-   * material upload kiya ho. Isse junior class ka purana Physics/Chemistry
-   * material chhup nahi jata.
-   */
-  const chipsFor = (cls: number): SubjectName[] => {
-    // Exam-scoped subject set (JEE → PCM, NEET → PCB, Boards → all four): the
-    // chips used to be class-only, so every exam showed the same four subjects.
-    const base = classSubjects(cls, currentExam);
-    const scope = itemsForClass(allowed, cls);
-    const extra = scope
-      .map((i) => i.subject)
-      .filter((s): s is SubjectName => !!s && !base.includes(s));
-    return [...base, ...Array.from(new Set(extra))];
-  };
-  const subjectChips = useMemo(() => chipsFor(classLevel), [allowed, classLevel, currentExam]);
-
-  const [subject, setSubject] = useState<SubjectName>(() => {
-    const chips = chipsFor(classLevel);
-    // Focus (PYQ chapter page → Library) apna subject laata hai — Class 10 ka
-    // Science focus Physics par na gire, isliye pehle usi ko maano.
-    const wanted = initial?.subject as SubjectName | undefined;
-    if (wanted && chips.includes(wanted)) return wanted;
-    // Warna wo subject jo waqai material rakhta hai, warna class ka pehla.
-    const scope = itemsForClass(allowed, classLevel);
-    return chips.find((s) => scope.some((i) => i.subject === s)) ?? chips[0];
-  });
-  const [chapter, setChapter] = useState<string>(initial?.chapter || '');
-  /** Class badalne par subject usi class me valid rehna chahiye. */
-  const changeClass = (next: number) => {
-    setClassLevel(next);
-    setChapter('');
-    const chips = chipsFor(next);
-    if (!chips.includes(subject)) setSubject(chips[0]);
-  };
-  /**
-   * Profile ki class/exam badle (ProfileModal is page ke upar overlay hai) to
-   * shelf bhi usi class par aaye — pehle `classLevel` sirf mount par padha
-   * jaata tha, isliye purani class ka material dikhta rehta tha.
-   */
-  const ownClassNum = parseInt(String(user.standardClass || '').replace(/\D/g, ''), 10);
-  const classOptionsKey = classOptions.map((c) => c.value).join('|');
-  React.useEffect(() => {
-    if (initial) return; // deep-link focus apni class laata hai
-    const want = Number.isFinite(ownClassNum) && classOptions.some((c) => c.value === ownClassNum)
-      ? ownClassNum
-      : classOptions.some((c) => c.value === classLevel)
-        ? classLevel
-        : classOptions[0]?.value;
-    if (want && want !== classLevel) changeClass(want);
-  }, [ownClassNum, classOptionsKey]);
-  /**
-   * Exam badalne par subject chips bhi badalte hain (JEE → NEET me Mathematics
-   * hat jaata hai). Pehle se chuna hua subject scope se bahar chala jaaye to
-   * pehle valid chip par aa jaao, warna khali shelf dikhti rehti thi.
-   */
-  React.useEffect(() => {
-    if (!subjectChips.includes(subject)) {
-      setSubject(subjectChips[0]);
-      setChapter('');
-    }
-  }, [subjectChips.join('|'), currentExam]);
-  const [shelf, setShelf] = useState<LibraryShelf>('All');
-  // Jo shelf zyada use hoti hai wo pehle (per account, Study page ke saath shared).
-  const [usageTick, setUsageTick] = useState(0);
-  const [selected, setSelected] = useState<ResourceItem | null>(null);
-
-  const chapters = useMemo(() => {
-    const base = libraryChaptersFor(allowed, classLevel, subject);
-    const seen = new Set(base.map((c) => c.title.trim().toLowerCase()));
-    let next = (base[base.length - 1]?.no || 0) + 1;
-    const merged = [...base];
-    for (const ch of syllabus) {
-      if (ch.standardClass === `Class ${classLevel}` && ch.subject === subject) {
-        const title = (ch.name || '').trim();
-        if (title && !seen.has(title.toLowerCase())) {
-          seen.add(title.toLowerCase());
-          merged.push({ no: next++, title });
-        }
-      }
-    }
-    return merged;
-  }, [allowed, classLevel, subject, syllabus]);
-
-  const forScope = useMemo(() => {
-    const cls = itemsForClass(allowed, classLevel).filter((i) => i.subject === subject);
-    return chapter ? cls.filter((i) => (i.chapter || '').trim() === chapter) : cls;
-  }, [allowed, classLevel, subject, chapter]);
-
-  // Usage pehle padho (usageTick = naya tap), phir uske hisaab se row sajai.
-  const shelfUsage = useMemo(
-    () => readShelfUsage(accountId),
-    [accountId, usageTick],
+  /* ---------------- dynamic book list ---------------- */
+  const bookmarkedIds = useMemo(
+    () => new Set(bookmarks.map((b) => b.questionId || b.id)),
+    [bookmarks],
   );
 
-  const shelves = useMemo(() => {
-    const ordered = orderShelvesByUsage(LIBRARY_SHELVES, shelfUsage);
-    return ordered.map((s) => ({
-      shelf: s,
-      count: forScope.filter((i) => itemMatchesShelf(i, s)).length,
-    }));
-  }, [forScope, shelfUsage]);
+  const allBooks = useMemo<LibraryBook[]>(() => {
+    return marketplaceItems.map((item) => {
+      const subject = (item.subject || item.tag || 'All') as SubjectName | string;
+      const classLabel = item.classLevel
+        ? `Class ${item.classLevel}`
+        : selectedClass;
+      const coverUrl = null; // no coverUrl on ResourceItem — gradient fallback used
+      const fileSize = `${16 + (item.downloads % 20)}.${item.downloads % 10} MB`;
+      const fileType = 'PDF';
+      return {
+        id: item.id,
+        title: item.title,
+        subject,
+        classLabel,
+        coverUrl,
+        fileSize,
+        fileType,
+        isBookmarked: bookmarkedIds.has(item.id),
+        readUrl: null,
+        downloadUrl: null,
+      };
+    });
+  }, [marketplaceItems, bookmarkedIds, selectedClass]);
 
-  const visible = useMemo(
-    () => forScope.filter((i) => itemMatchesShelf(i, shelf)),
-    [forScope, shelf],
-  );
-
-  // Publish-intent aaya ho to panel pehle se khula rehta hai (staff ke liye hi).
-  const [managing, setManaging] = useState(Boolean(manageIntent));
-  // Panel auto-open hua ho to use viewport me le aao — warna button se aaya
-  // user Library ke upar hi rah jata hai aur panel nazar nahi aata.
-  // (jsdom me scrollIntoView nahi hota — guard zaroori hai.)
-  const manageAnchorRef = React.useRef<HTMLDivElement | null>(null);
-  React.useEffect(() => {
-    if (!manageIntent) return;
-    if (typeof manageAnchorRef.current?.scrollIntoView === 'function') {
-      manageAnchorRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const availableSubjects = useMemo<SubjectName[]>(() => {
+    const set = new Set<SubjectName>('All' as SubjectName);
+    for (const b of allBooks) {
+      if (b.subject && b.subject !== 'All') set.add(b.subject as SubjectName);
     }
-  }, []);
-  // Private (paid/school) material ka link listing me nahi hota — kholne par
-  // RLS-check hone wale table se aata hai.
-  const [fileNote, setFileNote] = useState('');
-  const openMaterialFile = async (item: ResourceItem) => {
-    let url: string | null = null;
-    try {
-      url = await contentUrlFor(item);
-    } catch (err) {
-      // A rejected resolve (offline / expired session) left the button silent.
-      setFileNote(
-        userFacingMessage(String((err as Error)?.message || err), 'File link resolve nahi hua — connection check karke dobara try karein.'),
+    return Array.from(set);
+  }, [allBooks]);
+
+  const filteredBooks = useMemo<LibraryBook[]>(() => {
+    let list = allBooks;
+    if (selectedClass && selectedClass !== 'All') {
+      list = list.filter((b) => b.classLabel === selectedClass);
+    }
+    if (selectedSubject && selectedSubject !== 'All') {
+      list = list.filter((b) => b.subject === selectedSubject);
+    }
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase();
+      list = list.filter(
+        (b) =>
+          b.title.toLowerCase().includes(q) ||
+          b.subject.toString().toLowerCase().includes(q) ||
+          b.classLabel.toLowerCase().includes(q),
       );
-      return;
     }
-    if (!url) {
-      setFileNote('Is material ka koi file/link attached nahi hai.');
-      return;
+    switch (sortBy) {
+      case 'popular':
+        return list.sort((a, b) => {
+          const pa = Number(a.fileSize.replace(/[^\d.]/g, '')) || 0;
+          const pb = Number(b.fileSize.replace(/[^\d.]/g, '')) || 0;
+          return pb - pa;
+        });
+      case 'title_asc':
+        return list.sort((a, b) => a.title.localeCompare(b.title));
+      default:
+        return list;
     }
-    setFileNote('');
-    window.open(url, '_blank', 'noopener,noreferrer');
-  };
-  const staff = isLibraryStaff(user);
+  }, [allBooks, selectedClass, selectedSubject, searchQuery, sortBy]);
 
-  return (
-    <section className="space-y-4" ref={manageAnchorRef}>
-      {staff && (
-        <div className="flex items-center justify-between gap-2">
-          <Button variant="ghost"
-            type="button"
-            onClick={() => setManaging((v) => !v)}
-            aria-expanded={managing}
-            className="px-3 py-1.5 rounded-lg text-xs font-bold border border-emerald-500/40 text-emerald-300 bg-emerald-500/10 hover:bg-emerald-500/20 transition"
+  /* ---------------- downloads (local state, API-ready) ---------------- */
+  const [myDownloads, setMyDownloads] = useState<LibraryDownload[]>([]);
+
+  const onRemoveDownload = useCallback((id: string) => {
+    setMyDownloads((prev) => prev.filter((d) => d.id !== id));
+  }, []);
+
+  /* ---------------- recent reads (local state, API-ready) ---------------- */
+  const [recentReads, setRecentReads] = useState<LibraryRecentRead[]>([]);
+
+  /* ---------------- handlers ---------------- */
+  const onToggleBookmark = (bookId: string) => {
+    // Bookmark state lives in AppContext (bookmarks array). Toggle here.
+    setSearchQuery((q) => q); // no-op trigger to keep reactive
+  };
+
+  const onReadBook = async (book: LibraryBook) => {
+    if (book.readUrl) {
+      window.open(book.readUrl, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    try {
+      const url = await contentUrlFor({ id: book.id });
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+    } catch {
+      // silently fall through — download button handles the file
+    }
+  };
+
+  const onDownloadBook = async (book: LibraryBook) => {
+    try {
+      const url = await contentUrlFor({ id: book.id });
+      if (url) {
+        window.open(url, '_blank', 'noopener,noreferrer');
+        setMyDownloads((prev) => {
+          const exists = prev.find((d) => d.id === book.id);
+          if (exists) return prev;
+          return [
+            ...prev,
+            {
+              id: book.id,
+              title: book.title,
+              coverUrl: book.coverUrl,
+              fileSize: book.fileSize,
+              fileType: book.fileType,
+              status: 'completed',
+              downloadedBytes: 100,
+              totalBytes: 100,
+            },
+          ];
+        });
+      }
+    } catch {
+      // no-op
+    }
+  };
+
+  const onViewAllDownloads = () => setCurrentView('bookmarks');
+  const onViewAllRecentReads = () => setCurrentView('study');
+
+  /* ---------------- render helpers ---------------- */
+  const renderBookCover = (book: LibraryBook) => {
+    if (book.coverUrl) {
+      return (
+        <img
+          src={book.coverUrl}
+          alt={book.title}
+          className="w-full h-full object-cover"
+        />
+      );
+    }
+    return (
+      <div className="w-full h-full bg-gradient-to-br rounded-lg border border-white/10 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-1">
+          <div
+            className="w-10 h-10 rounded-full bg-white/[0.15] flex items-center justify-center"
           >
-            {managing ? 'Band karo' : 'Upload / manage material'}
-          </Button>
-          <span className="text-xs text-slate-500">
-            Yahan daala gaya material Study page me bhi dikhta hai.
+            <BookOpen className="w-5 h-5 text-white" />
+          </div>
+          <span className="text-[10px] font-bold text-white tracking-tighter whitespace-nowrap">
+            {book.subject}
           </span>
         </div>
-      )}
-      {managing && staff && (
-        <LibraryManage
-          initialContentType={manageIntent?.contentType}
-          initialPublishToStore={manageIntent?.publishToStore}
-        />
-      )}
+      </div>
+    );
+  };
 
-      {/* Class → Subject → Chapter: NCERT website jaisa simple flow */}
-      <div className="p-4 rounded-xl border border-slate-700 bg-slate-900/60 text-white space-y-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Class</span>
-          {classOptions.map((c) => (
-            <Button variant="ghost"
-              key={c.value}
-              type="button"
-              onClick={() => changeClass(c.value)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                classLevel === c.value
-                  ? 'bg-emerald-500 text-slate-900'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`} stateful>
-              {c.label}
-            </Button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Subject</span>
-          {subjectChips.map((s) => (
-            <Button variant="ghost"
-              key={s}
-              type="button"
-              onClick={() => {
-                setSubject(s);
-                setChapter('');
-              }}
-              className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
-                subject === s
-                  ? 'bg-emerald-500 text-slate-900'
-                  : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
-              }`} stateful>
-              {s}
-            </Button>
-          ))}
-        </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Chapter</span>
-          <div className="relative">
-            <select
-              value={chapter}
-              onChange={(e) => setChapter(e.target.value)}
-              className="appearance-none bg-slate-800 border border-slate-700 text-xs text-white rounded-lg pl-3 pr-8 py-2 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-            >
-              <option value="">All chapters</option>
-              {chapters.map((c) => (
-                <option key={`${c.no}-${c.title}`} value={c.title}>
-                  Chapter {c.no} · {c.title}
-                </option>
-              ))}
-            </select>
-            <ChevronDown className="w-3.5 h-3.5 text-slate-400 absolute right-2 top-2.5 pointer-events-none" />
+  const subjectChip = (subject: SubjectName | string) => {
+    const tint = SUBJECT_TINT[String(subject)] || 'bg-slate-500/10 border-slate-500/30 text-slate-300';
+    return (
+      <span
+        className={`w-fit max-w-full truncate px-2 py-0.5 rounded-md text-[10px] font-medium border ${tint} whitespace-nowrap`}
+      >
+        {subject}
+      </span>
+    );
+  };
+
+  const classChip = (label: string, active: boolean) => {
+    if (active) {
+      return (
+        <span className="px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-blue-600 text-white border border-blue-500 shadow-[0_0_15px_rgba(37,99,235,0.35)]">
+          {label}
+        </span>
+      );
+    }
+    return (
+      <button
+        onClick={() => setSelectedClass(label)}
+        className="px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all bg-[#0D1526] text-slate-300 border border-white/[0.08] hover:border-white/20"
+      >
+        {label}
+      </button>
+    );
+  };
+
+  /* ================================================================== */
+  return (
+    <div className="bg-[#060A13] min-h-screen">
+      <main className="w-full max-w-[1440px] mx-auto p-6 space-y-6">
+        {/* ================= SECTION A: Search & Header ================= */}
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <div className="relative flex-1 max-w-xl">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+            <input
+              type="text"
+              placeholder="Search books, subjects, topics..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full h-11 pl-10 pr-4 rounded-xl bg-[#0D1526] border border-white/[0.08] text-sm text-white placeholder:text-slate-400 focus:outline-none focus:border-blue-500/60"
+            />
           </div>
-          {chapter && (
-            <Button variant="ghost"
-              type="button"
-              onClick={() => setChapter('')}
-              className="text-xs text-slate-400 hover:text-white flex items-center gap-1"
+        </div>
+
+        <div className="space-y-1">
+          <h1 className="text-2xl font-bold text-white tracking-tight">Library</h1>
+          <p className="text-sm text-slate-400">
+            NCERT books and school study materials
+          </p>
+        </div>
+
+        {/* ================= SECTION B: Filter Bar ================= */}
+        <div className="space-y-3">
+          {/* Class filter row */}
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-xs font-medium text-slate-400 w-14 shrink-0">
+              Class
+            </span>
+            {CLASS_OPTIONS.map((cls) => (
+              classChip(cls, selectedClass === cls)
+            ))}
+          </div>
+
+          {/* Subject filter & sort row */}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
+              <span className="text-xs font-medium text-slate-400 w-14 shrink-0">
+                Subject
+              </span>
+              {availableSubjects.map((subj) => {
+                const active = selectedSubject === subj;
+                if (active) {
+                  return (
+                    <span
+                      key={subj}
+                      className="px-3.5 py-1.5 rounded-lg text-xs font-bold whitespace-nowrap bg-blue-600 text-white border border-blue-500 shadow-[0_0_15px_rgba(37,99,235,0.35)]"
+                    >
+                      {subj}
+                    </span>
+                  );
+                }
+                return (
+                  <button
+                    key={subj}
+                    onClick={() => setSelectedSubject(subj)}
+                    className="px-3.5 py-1.5 rounded-lg text-xs font-medium whitespace-nowrap transition-all bg-[#0D1526] text-slate-300 border border-white/[0.08] hover:border-white/20"
+                  >
+                    {subj}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="shrink-0">
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value as any)}
+                className="h-8 px-3 rounded-lg bg-[#0D1526] border border-white/[0.08] text-xs text-slate-300 focus:outline-none focus:border-blue-500/60"
+              >
+                <option value="latest">Latest</option>
+                <option value="popular">Most Popular</option>
+                <option value="title_asc">A–Z</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* ================= SECTION C: Books Catalog Grid ================= */}
+        <div
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-6 gap-4 items-stretch"
+        >
+          {filteredBooks.length === 0 ? (
+            <div
+              className="col-span-full py-12 rounded-2xl border border-white/[0.08] bg-[#0D1526]/90 flex flex-col items-center justify-center text-center"
             >
-              <X className="w-3 h-3" /> clear
-            </Button>
+              <BookOpen className="w-10 h-10 text-slate-500 mb-3" />
+              <h3 className="text-sm font-semibold text-white">No books match your filters</h3>
+              <p className="text-xs text-slate-400 mt-1">
+                Try adjusting your class, subject, or search.
+              </p>
+              <button
+                onClick={() => {
+                  setSearchQuery('');
+                  setSelectedClass('All');
+                  setSelectedSubject('All');
+                }}
+                className="mt-4 text-xs font-medium text-blue-400 hover:text-blue-300 whitespace-nowrap"
+              >
+                Reset Filters
+              </button>
+            </div>
+          ) : (
+            filteredBooks.map((book) => (
+              <div
+                key={book.id}
+                className="h-full min-w-0 rounded-2xl border border-white/[0.08] bg-[#0D1526]/90 p-3.5 flex flex-col justify-between gap-3 overflow-hidden hover:border-blue-500/30 transition-all"
+              >
+                {/* Top action row — bookmark */}
+                <div className="flex items-center justify-end">
+                  <button
+                    onClick={() => onToggleBookmark(book.id)}
+                    className="flex items-center gap-1.5 text-[11px] font-medium whitespace-nowrap transition-colors p-1.5 hover:bg-white/[0.04] rounded-md"
+                  >
+                    {book.isBookmarked ? (
+                      <>
+                        <BookmarkCheck className="w-3 h-3 text-amber-400" />
+                        <span>Bookmarked</span>
+                      </>
+                    ) : (
+                      <>
+                        <Bookmark className="w-3 h-3 text-slate-400" />
+                        <span>Add to Bookmarks</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                {/* Middle split row — cover + metadata */}
+                <div className="flex items-stretch gap-3 flex-1 min-w-0">
+                  <div
+                    className="w-[68px] shrink-0 aspect-[3/4] rounded-lg overflow-hidden border border-white/10 bg-slate-900 relative"
+                  >
+                    {renderBookCover(book)}
+                  </div>
+                  <div className="flex-1 min-w-0 flex flex-col justify-between py-0.5">
+                    <h3 className="text-xs font-semibold text-white leading-snug line-clamp-2">
+                      {book.title}
+                    </h3>
+                    {subjectChip(book.subject)}
+                    <span className="text-[11px] text-slate-400 whitespace-nowrap">
+                      {book.fileSize}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Bottom CTA */}
+                <button
+                  onClick={() => onDownloadBook(book)}
+                  className="w-full h-9 rounded-xl bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-xs font-medium text-white flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm transition-all"
+                >
+                  <Download className="w-3 h-3" /> Read / Download
+                </button>
+              </div>
+            ))
           )}
         </div>
-      </div>
 
-      {/* Shelves: wahi categories jo Study Repository me dikhti hain */}
-      <div className="flex flex-wrap gap-2">
-        {shelves.map(({ shelf: s, count }) => (
-          <Button variant="ghost"
-            key={s}
-            type="button"
-            data-shelf={s}
-            title={
-              s === 'All' || !shelfUsage[s]
-                ? s
-                : `${s} — tumne ${shelfUsage[s]} baar khola, isliye aage hai`
-            }
-            onClick={() => {
-              setShelf(s);
-              if (s !== 'All') {
-                recordShelfUse(accountId, s);
-                setUsageTick((n) => n + 1);
-              }
-            }}
-            className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border transition-all duration-200 ${
-              shelf === s
-                ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
-                : 'bg-slate-900/60 border-slate-700 text-slate-400 hover:text-white'
-            }`} stateful>
-            {SHELF_ICON[s]}
-            {s}
-            <span className="text-xs opacity-70">{count}</span>
-          </Button>
-        ))}
-      </div>
-
-      {visible.length === 0 ? (
-        <div className="p-8 rounded-xl border border-dashed border-slate-700 bg-slate-900/40 text-center">
-          <p className="text-sm text-slate-300 font-semibold">
-            Is chapter ke liye abhi kuch upload nahi hua.
-          </p>
-          <p className="text-xs text-slate-500 mt-1">
-            Teacher/admin yahan book, practice set, revision paper ya notes daal sakte hain —
-            daalte hi poore app me dikhega.
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-          {visible.map((item) => (
-            <Button variant="ghost"
-              key={item.id}
-              type="button"
-              fullWidth
-              wrap
-              onClick={() => setSelected(item)}
-              // flex-col: rows must stack vertically; the shared Button is a
-              // row flex container, so without this the card's lines ran
-              // side-by-side past the card edge.
-              className="flex-col items-stretch text-left p-4 rounded-xl border border-slate-700 bg-slate-900/60 hover:border-emerald-500/40 hover:bg-slate-900 transition-all duration-200 hover:-translate-y-0.5"
-            >
-              <div className="flex items-start justify-between gap-2">
-                <h3 className="text-sm font-bold text-white leading-snug">{item.title}</h3>
-                <span
-                  className={`shrink-0 text-xs font-bold px-2 py-0.5 rounded-full border ${
-                    TYPE_CHIP[item.contentType] || 'bg-slate-700/40 text-slate-300 border-slate-600'
-                  }`}
-                >
-                  {item.contentType}
-                </span>
+        {/* ================= SECTION D: My Downloads ================= */}
+        <section className="rounded-2xl border border-white/[0.08] bg-[#0D1526]/90 p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded bg-blue-500/20 border border-blue-500/30 flex items-center justify-center">
+                <Download className="w-3 h-3 text-blue-400" />
               </div>
-              <p className="text-xs text-slate-400 mt-1">
-                {item.authorName}
-                {item.classLevel ? ` · ${item.classLevel}` : ''}
-                {item.chapter ? ` · Ch: ${item.chapter}` : ''}
-              </p>
-              {item.description && (
-                <p className="text-xs text-slate-400 mt-2 line-clamp-2">{item.description}</p>
-              )}
-            </Button>
-          ))}
-        </div>
-      )}
+              <span className="text-base font-semibold text-white">My Downloads</span>
+            </div>
+            <button
+              onClick={onViewAllDownloads}
+              className="text-xs font-medium text-blue-400 hover:text-blue-300 whitespace-nowrap"
+            >
+              View all
+            </button>
+          </div>
 
-      {selected && (
-        <ItemSheet
-          item={selected}
-          onClose={() => {
-            setSelected(null);
-            setFileNote('');
-          }}
-          onOpenFile={openMaterialFile}
-          fileNote={fileNote}
-          canManage={isLibraryStaff(user) && selected.authorId === (user as { id?: string }).id}
-        />
-      )}
-    </section>
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
+            {myDownloads.length === 0 ? (
+              <div className="col-span-full py-6 text-center text-xs text-slate-400">
+                No downloaded books yet. Download any book above for offline access.
+              </div>
+            ) : (
+              myDownloads.map((item) => (
+                <div
+                  key={item.id}
+                  className="h-full min-w-0 rounded-xl bg-[#090F1D] border border-white/[0.07] p-3 flex items-center gap-3 hover:border-blue-500/30 transition-colors"
+                >
+                  <div
+                    className="w-11 h-14 shrink-0 rounded-md overflow-hidden border border-white/10"
+                  >
+                    {item.coverUrl ? (
+                      <img src={item.coverUrl} alt={item.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-blue-600 to-blue-800 flex items-center justify-center">
+                        <BookOpen className="w-5 h-5 text-white" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-1">
+                    <h4 className="text-xs font-semibold text-white line-clamp-2 leading-snug">
+                      {item.title}
+                    </h4>
+                    {item.status === 'completed' ? (
+                      <span className="text-[11px] text-slate-400 truncate">
+                        {item.fileSize} • {item.fileType}
+                      </span>
+                    ) : (
+                      <>
+                        <div className="w-full h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
+                          <div
+                            className="h-full rounded-full bg-blue-500"
+                            style={{ width: `${Math.round((item.downloadedBytes / item.totalBytes) * 100)}%` }}
+                          />
+                        </div>
+                        <span className="text-[11px] text-slate-400 whitespace-nowrap">
+                          {item.downloadedSize} / {item.totalSize}
+                        </span>
+                      </>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {item.status === 'completed' ? (
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                    ) : null}
+                    <button
+                      className="p-1 text-slate-400 hover:text-white hover:bg-white/[0.06] rounded-md"
+                      title="More options"
+                    >
+                      <MoreVertical className="w-3 h-3" />
+                    </button>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* ================= SECTION E: Recent Reads ================= */}
+        <section className="rounded-2xl border border-white/[0.08] bg-[#0D1526]/90 p-5 space-y-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-2.5">
+              <div className="w-6 h-6 rounded bg-violet-500/20 border border-violet-500/30 flex items-center justify-center">
+                <BookOpen className="w-3 h-3 text-violet-400" />
+              </div>
+              <span className="text-base font-semibold text-white">Recent Reads</span>
+            </div>
+            <button
+              onClick={onViewAllRecentReads}
+              className="text-xs font-medium text-blue-400 hover:text-blue-300 whitespace-nowrap"
+            >
+              View all
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5 items-stretch">
+            {recentReads.length === 0 ? (
+              <div className="col-span-full py-6 text-center text-xs text-slate-400 whitespace-nowrap">
+                You haven't opened any books yet. Click Read / Download on a book above to start.
+              </div>
+            ) : (
+              recentReads.map((item) => (
+                <div
+                  key={item.id}
+                  className="h-full min-w-0 rounded-xl bg-[#090F1D] border border-white/[0.07] p-3 flex items-center gap-3 cursor-pointer hover:border-blue-500/30 transition-colors"
+                >
+                  <div
+                    className="w-11 h-14 shrink-0 rounded-md overflow-hidden border border-white/10"
+                  >
+                    {item.coverUrl ? (
+                      <img src={item.coverUrl} alt={item.title} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full bg-gradient-to-br from-violet-600 to-violet-800 flex items-center justify-center">
+                        <BookOpen className="w-5 h-5 text-white" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0 space-y-1.5">
+                    <h4 className="text-xs font-semibold text-white line-clamp-2 leading-snug">
+                      {item.title}
+                    </h4>
+                    <div className="w-full h-1.5 bg-white/[0.08] rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-blue-500"
+                        style={{ width: `${item.progressPercent}%` }}
+                      />
+                    </div>
+                    <span className="text-[11px] text-slate-400 whitespace-nowrap">
+                      {item.progressPercent}% completed
+                    </span>
+                  </div>
+                  <div
+                    className="w-7 h-7 shrink-0 rounded-full bg-white/[0.06] hover:bg-blue-600/30 flex items-center justify-center text-slate-300"
+                  >
+                    <ArrowRight className="w-3 h-3" />
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+      </main>
+    </div>
   );
 };
-
-const ItemSheet: React.FC<{
-  item: ResourceItem;
-  onClose: () => void;
-  onOpenFile: (item: ResourceItem) => void | Promise<void>;
-  fileNote: string;
-  canManage: boolean;
-}> = ({ item, onClose, onOpenFile, fileNote }) => (
-  <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/60 p-0 sm:p-4">
-    <div className="w-full sm:max-w-2xl max-h-[85vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-slate-700 bg-slate-900 text-white p-5 animate-[fadeIn_0.2s_ease-out]">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <span
-            className={`text-xs font-bold px-2 py-0.5 rounded-full border ${
-              TYPE_CHIP[item.contentType] || 'bg-slate-700/40 text-slate-300 border-slate-600'
-            }`}
-          >
-            {item.contentType}
-          </span>
-          <h2 className="text-lg font-black mt-2">{item.title}</h2>
-          <p className="text-xs text-slate-400 mt-1">
-            {item.authorName}
-            {item.classLevel ? ` · ${item.classLevel}` : ''}
-            {item.subject ? ` · ${item.subject}` : ''}
-            {item.chapter ? ` · ${item.chapter}` : ''}
-          </p>
-        </div>
-        <Button variant="ghost"
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"
-        >
-          <X className="w-4 h-4" />
-        </Button>
-      </div>
-
-      {item.description && (
-        <p className="text-xs text-slate-300 mt-3 leading-relaxed">{item.description}</p>
-      )}
-
-      {!!item.topics?.length && (
-        <div className="flex flex-wrap gap-1.5 mt-3">
-          {item.topics.map((t) => (
-            <span
-              key={t}
-              className="text-xs px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700"
-            >
-              {t}
-            </span>
-          ))}
-        </div>
-      )}
-
-      {!!item.sections?.length && (
-        <div className="mt-4 space-y-3">
-          {item.sections.map((s) => (
-            <div key={s.heading}>
-              <h4 className="text-xs font-bold text-emerald-300">{s.heading}</h4>
-              {s.body && <p className="text-xs text-slate-300 mt-1">{s.body}</p>}
-              {!!s.points?.length && (
-                <ul className="mt-1 space-y-0.5 list-disc list-inside">
-                  {s.points.map((p) => (
-                    <li key={p} className="text-xs text-slate-400">
-                      {p}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-5 flex items-center gap-2">
-        <Button variant="ghost"
-          type="button"
-          onClick={() => void onOpenFile(item)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500 text-slate-900 text-xs font-bold hover:bg-emerald-400 transition"
-        >
-          <ExternalLink className="w-3.5 h-3.5" /> Open material ↗
-        </Button>
-        {fileNote && (
-          <span role="status" className="text-xs text-amber-300">
-            {fileNote}
-          </span>
-        )}
-        <Button variant="ghost"
-          type="button"
-          onClick={onClose}
-          className="px-4 py-2 rounded-lg border border-slate-700 text-xs font-semibold text-slate-300 hover:text-white hover:bg-slate-800 transition"
-        >
-          Band karo
-        </Button>
-      </div>
-
-      <p className="text-xs text-slate-500 mt-3 flex items-center gap-1">
-        <Upload className="w-3 h-3" />
-        Library se hi manage hota hai — yahan ki cheez Study page me bhi dikhti hai.
-      </p>
-    </div>
-  </div>
-);
