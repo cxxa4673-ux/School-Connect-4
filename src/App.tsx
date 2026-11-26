@@ -24,6 +24,7 @@ import { SessionNoticeBanner } from './components/layout/SessionNoticeBanner';
 import { BlockedViewNotice } from './components/layout/BlockedViewNotice';
 import { ResumeTestBanner } from './components/layout/ResumeTestBanner';
 import { Sidebar } from './components/layout/Sidebar';
+import { StudentNavigationFrame } from './components/layout/StudentNavigationFrame';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
@@ -110,6 +111,8 @@ const Library = lazy(() => import('./components/study/Library').then((m) => ({ d
 const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
 const StudentBookmarks = lazy(() => import('./components/bookmarks/StudentBookmarks').then((m) => ({ default: m.StudentBookmarks })));
 const StudentDashboardOverview = lazy(() => import('./components/dashboard/StudentDashboardOverview').then((m) => ({ default: m.StudentDashboardOverview })));
+const StudentLibrary = lazy(() => import('./components/study/StudentLibrary').then((m) => ({ default: m.StudentLibrary })));
+const StudentDailyGoals = lazy(() => import('./components/goals/StudentDailyGoals').then((m) => ({ default: m.StudentDailyGoals })));
 const StudentBookStore = lazy(() => import('./components/store/StudentBookStore').then((m) => ({ default: m.StudentBookStore })));
 const BookStoreDesk = lazy(() =>
   import('./components/store/BookStoreDesk').then((m) => ({ default: m.BookStore }))
@@ -878,7 +881,20 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#000b17]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student daily targets share the existing goal and preparation stores.
+  if (currentView === 'daily-goals' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#020f20]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDailyGoals /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -891,7 +907,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#010b18]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookmarks /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookmarks /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -904,7 +920,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#020f20]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentAnalytics /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentAnalytics /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -917,7 +933,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentFriends /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentFriends /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -930,7 +946,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentForum /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentForum /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -943,7 +959,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-white">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -956,7 +972,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudyGroups /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudyGroups /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -969,7 +985,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentSyllabusTracker /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentSyllabusTracker /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -983,7 +999,20 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentRevise /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentRevise /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student Library retains the existing NCERT reader and school-library handoffs.
+  if (currentView === 'ncert' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#040916]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentLibrary /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
@@ -996,7 +1025,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#020f20]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       </div>
     );
@@ -1011,9 +1040,9 @@ const AppShell: React.FC = () => {
         <SessionNoticeBanner />
         <BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentInstitutesView /></Suspense>
-        </ViewErrorBoundary>
+        </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       </div>
     );
@@ -1027,9 +1056,9 @@ const AppShell: React.FC = () => {
         <SessionNoticeBanner />
         <BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentTestHistory /></Suspense>
-        </ViewErrorBoundary>
+        </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator />
         <AuthModal />
         <ProfileModal />
@@ -1048,9 +1077,9 @@ const AppShell: React.FC = () => {
         <SessionNoticeBanner />
         <BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <ViewErrorBoundary view={currentView}>
+        <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense>
-        </ViewErrorBoundary>
+        </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator />
         <AuthModal />
         <ProfileModal />

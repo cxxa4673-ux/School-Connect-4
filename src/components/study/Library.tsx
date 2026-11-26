@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { useApp } from '../../context/AppContext';
 import { ExamType, ResourceItem, SubjectName } from '../../types';
@@ -82,7 +82,7 @@ const TYPE_CHIP: Record<string, string> = {
  * isliye yahan ki har cheez Study aur baaki pages par bhi dikhti
  * hai: ek jagah badlo to poore app me badalta hai.
  */
-export const Library: React.FC = () => {
+export const Library: React.FC<{ initialSection?: 'ncert' | 'school' }> = ({ initialSection }) => {
   const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
   // Bundled editorial rows (repository guides + chapter resources) are chapter
   // material: they follow the EXAM, like every other chapter surface. Teacher /
@@ -90,12 +90,13 @@ export const Library: React.FC = () => {
   const { items: chapterKnowledge } = useChapterKnowledge();
   const examFilter = useExamBundledFilter(chapterKnowledge);
   // PYQ/syllabus se "Library me kholo" aaya ho to seedha usi chapter par khulo.
-  const focus = useMemo(() => takeLibraryFocus(), []);
+  const focus = useMemo(() => takeLibraryFocus(false), []);
   // "Nayi book publish karo" jaise buttons ka publish-intent: School Library
   // seedha khule + publish panel pehle se khula mile (ek hi baar padha jata hai).
-  const manageIntent = useMemo(() => takeLibraryManageIntent(), []);
+  const manageIntent = useMemo(() => takeLibraryManageIntent(false), []);
+  useEffect(() => { if (focus) takeLibraryFocus(); if (manageIntent) takeLibraryManageIntent(); }, [focus, manageIntent]);
   const [section, setSection] = useState<'ncert' | 'school'>(
-    focus || manageIntent ? 'school' : 'ncert',
+    focus || manageIntent ? 'school' : (initialSection ?? 'ncert'),
   );
   // Ek hi store: bundled editorial content + teacher/admin uploads. Isi ko
   // Study page bhi padhta hai — isliye yahan badlav poore app me dikhta

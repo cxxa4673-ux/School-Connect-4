@@ -4,9 +4,9 @@ export interface NcertFocus { subject?: string; classLevel?: number; query?: str
 export function requestNcertFocus(focus: NcertFocus): void {
   try { sessionStorage.setItem(KEY, JSON.stringify(focus)); } catch { /* storage unavailable */ }
 }
-export function consumeNcertFocus(): NcertFocus | null {
+export function consumeNcertFocus(remove = true): NcertFocus | null {
   try {
-    const raw = sessionStorage.getItem(KEY); sessionStorage.removeItem(KEY);
+    const raw = sessionStorage.getItem(KEY); if (remove) sessionStorage.removeItem(KEY);
     if (!raw) return null;
     const value = JSON.parse(raw);
     return { subject: typeof value?.subject === 'string' ? value.subject : undefined,

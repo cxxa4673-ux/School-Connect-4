@@ -94,7 +94,7 @@ describe('App boot (real session, real providers)', () => {
     { view: 'mind-maps', expect: /Mind Map & Flashcards/i },
     { view: 'analytics', expect: /Analytics & Readiness/i },
     { view: 'friends', expect: /Connect with classmates and study partners/i },
-    { view: 'study-groups', expect: /Groups you can actually run/i },
+    { view: 'study-groups', expect: /Join or create study groups with peers/i },
     { view: 'forum', expect: /Ask doubts and discuss with the community/i },
     { view: 'doubt-chat', expect: /Doubt|Chat/i },
     { view: 'study', expect: /Study Hub|Study/i },
