@@ -7,6 +7,8 @@
 
 /* Reference desktop geometry; the content remains data-driven and scrollable. */
 @media (min-width: 1401px) {
+  /* Keep the reference content alignment beside the shared 256px sidebar. */
+  .student-navigation-frame .sd-workspace { padding-left: 19px; }
   .sd-sidebar { height: min(978px, calc(100% - 12px)); padding-top: 28px; }
   .sd-sidebar nav:not(.sd-more-pages) { gap: 5px; }
   .sd-sidebar nav:not(.sd-more-pages)>button { font-size: 18px; }
@@ -40,3 +42,70 @@
 .sd-more-pages { flex: none; }
 .sd-more-pages .sd-more-nav { width: 100%; }
 @media (max-width: 1400px) { .sd-profile-divider { display: none; } }
+
+/* Dashboard content: reference spacing and typography, alongside the shared app sidebar. */
+.sd-card { border-width: .8px; }
+.sd-stats .sd-card h2, .sd-middle .sd-card h2 { font-size: 19px; line-height: 24px; }
+.sd-completion-content { gap: 25px; }
+.sd-completion-content>div:last-child strong { font-size: 21px; line-height: 27px; }
+.sd-completion-content p { font-size: 17px; line-height: 22px; }
+.sd-ring span { font-size: 35px; }
+.sd-accuracy>strong { font-size: 49px; line-height: 63px; }
+.sd-accuracy p { font-size: 17px; line-height: 22px; }
+.sd-accuracy p b { font-size: 19px; font-weight: 400; }
+.sd-streak>div:not(.sd-week)>strong, .sd-solved strong { font-size: 47px; line-height: 60px; }
+.sd-streak>div>span { font-size: 19px; }
+.sd-streak p, .sd-solved p { font-size: 18px; line-height: 23px; }
+.sd-solved button { font-size: 18px; }
+.sd-week span { font-size: 14px; line-height: 18px; }
+.sd-week i { width: 11px; height: 11px; border: .6px solid #637084; }
+.sd-week i.active { border-color: #53b4ff; }
+.sd-upcoming h3 { font-size: 21px; line-height: 27px; }
+.sd-upcoming>p { font-size: 16px; line-height: 20px; }
+.sd-outline { min-height: 42px; font-size: 16px; }
+.sd-goals .sd-card-heading>span { font-size: 16px; }
+.sd-goal b { font-size: 15px; line-height: 19px; }
+.sd-goal small { font-size: 16px; line-height: 20px; }
+.sd-contact strong { font-size: 18px; line-height: 23px; }
+.sd-contact p { font-size: 16px; line-height: 20px; }
+.sd-subject-buttons button { color: #f6f5fa; }
+.sd-subject-buttons button[data-subject="Physics"] { background: #06203c; border-color: #006bb2; }
+.sd-subject-buttons button[data-subject="Chemistry"] { background: #17192e; border-color: #4a3e86; }
+.sd-subject-buttons button[data-subject="Mathematics"] { background: #00313b; border-color: #047a8f; }
+.sd-subject-buttons button[data-subject="Biology"] { background: #152b19; border-color: #496b29; }
+.sd-more-subjects { color: #bbc1d7; font-size: 14px; line-height: 18px; }
+@media (min-width: 1401px) {
+  .sd-welcome { padding-left: 10px; }
+  .sd-welcome p { font-size: 18px; line-height: 23px; }
+  .sd-header-info small { font-size: 14px; line-height: 18px; }
+  .sd-header-info strong, .sd-header-info select { font-size: 16px; line-height: 20px; }
+  .sd-stats>.sd-card { padding-top: 20px; }
+  .sd-completion-content { margin-top: 12px; }
+  .sd-contacts { grid-template-rows: 143fr 136fr; gap: 18px; }
+  .sd-contact { padding: 20px; }
+  .sd-contact strong { display: block; margin-top: 5px; }
+  .sd-contact p { margin-top: 11px; }
+  .sd-goal-list { gap: 15px; }
+  .sd-subject-progress>button:not(.sd-inline) { margin-top: 26px; }
+  .sd-subject-progress>button>span>span { font-size: 14px; line-height: 18px; }
+  .sd-subject-progress i { margin-top: 10px; }
+  .sd-practice>p:not(.sd-more-subjects) { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  .sd-practice>.sd-more-subjects { position: static; width: auto; height: auto; overflow: visible; clip: auto; white-space: normal; margin: 32px 0 13px; }
+  .sd-additional-subjects { margin-top: 0; }
+}
+
+/* The reference uses a 12-by-5 activity grid. Each tile is one real day;
+   the range label replaces weekday column headings, which would be misleading
+   when twelve dates (rather than seven weekdays) share each row. */
+.sd-heat-days { margin: 19px 0 13px; color: #d6d8e8; font-size: 12px; line-height: 17px; }
+.sd-heat-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 6px 4px; margin-top: 0; }
+.sd-heat-grid>i { width: 100%; max-width: 23px; height: 24px; justify-self: center; }
+.sd-heat-grid>i.level-2, .sd-legend span:nth-child(3) i { background: #00326b; }
+.sd-heat-grid>i.level-3, .sd-legend span:nth-child(4) i { background: #0060d0; }
+.sd-legend { margin-top: 22px; font-size: 12px; }
+.sd-legend i { width: 13px; height: 15px; }
+@media (max-width: 400px) { .sd-legend { font-size: 10px; } }
+/* The range label and tile descriptions already identify the recorded activity;
+   keep the explanatory caption available to assistive technology without
+   increasing the reference card's height. */
+.sd-heat-caption { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
