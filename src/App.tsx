@@ -883,7 +883,9 @@ const AppShell: React.FC = () => {
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
-        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+        {/* The dashboard reference has no floating launcher; an already-open
+            assistant can still render until the user closes it. */}
+        {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }

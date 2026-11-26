@@ -85,6 +85,8 @@ describe('App boot (real session, real providers)', () => {
       { timeout: 12000 }
     );
     expect(document.body.textContent).not.toMatch(/Something went wrong/i);
+    expect(document.querySelector('#floating-gemini-ai-button')).toBeNull();
+    expect(document.querySelectorAll('#core-navigation-sidebar')).toHaveLength(1);
     expectRealContent();
   });
 
