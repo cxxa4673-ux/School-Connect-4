@@ -17,10 +17,7 @@ import { subjectScope } from '../../lib/subjectScope';
 import { RotateCcw, Zap, Bookmark, TriangleAlert as AlertTriangle, Sparkles, Flame, FileText, Target } from 'lucide-react';
 import type { SubjectName } from '../../types';
 import { Button } from '../ui/Button';
-
-// Per account AND per exam: switching JEE → NEET must seed the NEET decks too
-// (card ids are deterministic, so already-present decks are not duplicated).
-const SEEDED_FLAG = (uid: string, exam: string) => `sc_revision_seeded_${uid}_${String(exam || '').replace(/\W+/g, '_').toLowerCase()}`;
+import { useRevisionSeed } from './useRevisionSeed';
 
 export const RevisionHub: React.FC = () => {
   const { currentExam, bookmarks, questions, currentUser, institution, triggerAIQuickPrompt, setCurrentView } = useApp();
@@ -35,7 +32,6 @@ export const RevisionHub: React.FC = () => {
   const [focusKnowledgeId, setFocusKnowledgeId] = useState<string | null>(
     pending.current && pending.current.tab !== 'flashcards' ? pending.current.knowledgeId || null : null
   );
-  const [seedNote, setSeedNote] = useState<string | null>(null);
 
   const scope = useMemo(() => subjectScope(currentUser, institution, currentExam), [currentUser, institution, currentExam]);
   const scopedSubjects: SubjectName[] = scope.subjects.length ? scope.subjects : ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
@@ -65,45 +61,7 @@ export const RevisionHub: React.FC = () => {
   const wrongCount = useMemo(() => latestWrongAnswers(events, questions).length, [events, questions]);
   const formulaCount = scopedChapters.reduce((n, k) => n + k.formulas.length, 0);
 
-  /**
-   * First visit: fill the student's collection with every chapter deck in their
-   * exam scope (formulas, recall notes, traps, strategy) so the screen is never
-   * empty. Deterministic ids keep this idempotent; a flag per account keeps it
-   * from re-adding decks the student later deleted on purpose.
-   *
-   * Only decks that belong to the exam are seeded — the general (JEE/NEET)
-   * fallback a student opts into is not pushed into their flashcards as if it
-   * were their exam's material.
-   */
-  useEffect(() => {
-    if (!examScope.covered) return;
-    if (!ready || !cardsHydrated || !currentUser.id || scopedChapters.length === 0) return;
-    let flagged = false;
-    try {
-      flagged = localStorage.getItem(SEEDED_FLAG(currentUser.id, currentExam)) === '1';
-      // Accounts seeded before the per-exam flag: their current exam counts as
-      // done (they may have pruned decks on purpose); other exams still seed.
-      if (!flagged && localStorage.getItem(`sc_revision_seeded_${currentUser.id}`) === '1') {
-        localStorage.removeItem(`sc_revision_seeded_${currentUser.id}`);
-        localStorage.setItem(SEEDED_FLAG(currentUser.id, currentExam), '1');
-        flagged = true;
-      }
-    } catch {
-      flagged = false;
-    }
-    if (flagged) return;
-    let added = 0;
-    scopedChapters.forEach((k) => {
-      const deck = buildChapterDeck(k);
-      added += importLibraryCards(deck.cards, deck.deck, deck.id).added;
-    });
-    try {
-      localStorage.setItem(SEEDED_FLAG(currentUser.id, currentExam), '1');
-    } catch {
-      /* ignore */
-    }
-    if (added > 0) setSeedNote(`${added} ready-made cards from ${scopedChapters.length} chapter decks were added to your flashcards — formulas, key points, traps and exam strategy for every ${currentExam} chapter.`);
-  }, [ready, cardsHydrated, currentUser.id, currentExam, scopedChapters.length]);
+  const seedNote = useRevisionSeed({ covered: examScope.covered, ready, cardsHydrated, userId: currentUser.id, exam: currentExam, chapters: scopedChapters, importLibraryCards });
 
   // Flashcards moved to the "Mind Map & Flashcards" section — legacy handoffs
   // (chapter links, solution panels, AI decks) follow them there.
@@ -129,12 +87,6 @@ export const RevisionHub: React.FC = () => {
     }
     setCurrentView('mind-maps');
   }, [ready, cardsHydrated]);
-
-  useEffect(() => {
-    if (!seedNote) return;
-    const t = window.setTimeout(() => setSeedNote(null), 9000);
-    return () => window.clearTimeout(t);
-  }, [seedNote]);
 
   /** Open (adding it first if needed) the flashcard deck of a chapter — now lives in Mind Map & Flashcards. */
   const openDeck = (knowledgeId: string) => {

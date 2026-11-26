@@ -15,6 +15,8 @@ import {
 import { BookOpen, Search, CircleCheck as CheckCircle2 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { SinglePagePdfReader } from './SinglePagePdfReader';
+import { consumeNcertFocus } from '../../lib/ncertFocus';
+import { isSchoolOnly } from '../../lib/trackRules';
 
 /** Kya ye source sach me PDF de raha hai? Timeout ke saath, taaki koi bhi
  *  latka hua source reader ko hang na kar de (Cloudflare 502 timeout page
@@ -95,22 +97,26 @@ type NCERTHubProps = {
 export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
   const {
     currentUser,
+    currentExam,
     setCurrentView,
   } = useApp();
 
-  const classes = ncertClassesFor(currentUser);
-  const [selectedClass, setSelectedClass] = useState<number>(classes[0] ?? 12);
+  // Only the student catalog follows the live exam switch; staff retain profile scope.
+  const ncertUser = currentUser.role === 'student' && !isSchoolOnly(currentUser) && (currentUser.targetExam || currentUser.enrolledExams?.length) ? { ...currentUser, targetExam: currentExam } : currentUser;
+  const classes = ncertClassesFor(ncertUser);
+  const [focus] = useState(consumeNcertFocus);
+  const [selectedClass, setSelectedClass] = useState<number>((focus?.classLevel && classes.includes(focus.classLevel) ? focus.classLevel : undefined) || (focus?.subject && classes.find(c => ncertSubjectsForClass(c, ncertUser).includes(focus.subject as never))) || classes[0] || 12);
   /* Subject chips selected class se aate hain: Class 10 tak NCERT me Science +
      Mathematics hai, 11–12 me exam ka PCM/PCB set. Class badalne par galat
      subject chuna na rahe, isliye pickup bhi yahin hota hai. */
-  const subjects = ncertSubjectsForClass(selectedClass, currentUser);
+  const subjects = ncertSubjectsForClass(selectedClass, ncertUser);
   const [selectedSubject, setSelectedSubject] = useState<string>(
-    () => ncertSubjectsForClass(classes[0] ?? 12, currentUser)[0] ?? 'Physics',
+    () => focus?.subject && ncertSubjectsForClass(selectedClass, ncertUser).includes(focus.subject as never) ? focus.subject : (ncertSubjectsForClass(selectedClass, ncertUser)[0] ?? 'Physics'),
   );
   const changeClass = (cl: number) => {
     setSelectedClass(cl);
     setBook('');
-    const next = ncertSubjectsForClass(cl, currentUser);
+    const next = ncertSubjectsForClass(cl, ncertUser);
     const current = next.find((s) => s === selectedSubject);
     if (!current) setSelectedSubject(next[0]);
   };
@@ -120,14 +126,14 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary }) => {
   const classesKey = classes.join('|');
   useEffect(() => {
     const scopedClass = classes.includes(selectedClass) ? selectedClass : (classes[0] ?? 12);
-    const scopedSubjects = ncertSubjectsForClass(scopedClass, currentUser);
+    const scopedSubjects = ncertSubjectsForClass(scopedClass, ncertUser);
     if (scopedClass !== selectedClass) {
       setSelectedClass(scopedClass);
       setBook('');
     }
     if (!(scopedSubjects as string[]).includes(selectedSubject)) setSelectedSubject(scopedSubjects[0]);
-  }, [classesKey, currentUser.targetExam, currentUser.standardClass]);
-  const [searchQuery, setSearchQuery] = useState('');
+  }, [classesKey, ncertUser.targetExam, currentUser.standardClass]);
+  const [searchQuery, setSearchQuery] = useState(focus?.query || '');
 
   /* NCERT-style reader: class apne aap, book select karo, chapter select karo,
      PDF app ke andar khulti hai — koi extra control nahi. */

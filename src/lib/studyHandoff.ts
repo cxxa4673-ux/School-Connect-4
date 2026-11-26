@@ -25,6 +25,11 @@ export function requestStudyOpen(req: StudyOpenRequest): void {
   }
 }
 
+/** Preserve pending chapter links when Study opens its student overview. */
+export function hasPendingStudyOpen(): boolean {
+  try { return Boolean(sessionStorage.getItem(KEY)); } catch { return false; }
+}
+
 export function consumeStudyOpen(): StudyOpenRequest | null {
   try {
     const raw = sessionStorage.getItem(KEY);
@@ -96,6 +101,10 @@ export interface RevisionOpenRequest {
 }
 
 const REVISION_KEY = 'sc_pending_revision_open';
+/** Check without consuming: the revision dashboard must forward existing deep links to the studio. */
+export function hasPendingRevisionOpen(): boolean {
+  try { return Boolean(sessionStorage.getItem(REVISION_KEY)); } catch { return false; }
+}
 /** Deck the studio should focus next time it mounts (shared with the AI generator). */
 export const LAST_DECK_KEY = 'sc_last_ai_deck';
 
@@ -170,11 +179,11 @@ export function requestAnalyticsOpen(req: AnalyticsOpenRequest): void {
   }
 }
 
-export function consumeAnalyticsOpen(): AnalyticsOpenRequest | null {
+export function consumeAnalyticsOpen(remove = true): AnalyticsOpenRequest | null {
   try {
     const raw = sessionStorage.getItem(ANALYTICS_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(ANALYTICS_KEY);
+    if (remove) sessionStorage.removeItem(ANALYTICS_KEY);
     const parsed = JSON.parse(raw) as Partial<AnalyticsOpenRequest>;
     if (!parsed || typeof parsed !== 'object') return null;
     const validTabs: AnalyticsTabId[] = ['overview', 'time', 'patterns', 'performance'];

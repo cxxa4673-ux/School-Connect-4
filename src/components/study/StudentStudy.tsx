@@ -1,0 +1,63 @@
+import React, {useEffect, useMemo, useState} from 'react';
+import { ArrowLeft, BookOpen, CalendarDays, ChevronRight, Clock3, Download, FileText, Library, ListChecks, Menu, Network, PlayCircle, Search, Sigma, Video } from 'lucide-react';
+import { useApp, type AppView } from '../../context/AppContext';
+import { useStudy } from '../../context/StudyContext';
+import { StudentHistorySidebar } from '../history/StudentTestHistory';
+import { StudyHub, type StudyHubInitialFilters } from './StudyHub';
+import { useChapterKnowledge } from '../../data/chapterKnowledge';
+import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
+import { NCERT_BOOKS } from '../../data/ncertBooks';
+import { ncertClassesFor, ncertSubjectsForClass } from '../../lib/ncertScope';
+import { itemMatchesShelf, visibleLibraryItems, type LibraryShelf } from '../../lib/libraryScope';
+import { buildAllChapterResources } from '../../lib/chapterContent';
+import { useExamBundledFilter } from '../../lib/useExamChapterScope';
+import { hasPendingStudyOpen } from '../../lib/studyHandoff';
+import { requestNcertFocus } from '../../lib/ncertFocus';
+import { avatarSrc } from '../../lib/avatar';
+import { canSelectExam, examSwitchOptions, isSchoolOnly, seesPYQ } from '../../lib/trackRules';
+import { formatAppDateTime } from '../../lib/appDate';
+import type { SubjectName } from '../../types';
+import './StudentStudy.css';
+
+type Resource = {name:string; description:string; shelf?:LibraryShelf; icon:typeof BookOpen; color:string; kind:'ncert'|'shelf'|'unavailable'};
+const resources:Resource[]=[
+  {name:'NCERT Books',description:'Catalog across classes & subjects',kind:'ncert',icon:BookOpen,color:'#2866b9'},
+  {name:'Reference Books',description:'Books and courses',kind:'shelf',shelf:'Books',icon:Library,color:'#9058c9'},
+  {name:'Formula Sheets',description:'Formulas for revision',kind:'shelf',shelf:'Formula Sheets',icon:Sigma,color:'#e29e2a'},
+  {name:'Revision Notes',description:'Notes and study material',kind:'shelf',shelf:'Notes',icon:FileText,color:'#2e75d9'},
+  {name:'Video Lectures',description:'Video catalog unavailable',kind:'unavailable',icon:Video,color:'#e65058'},
+  {name:'Practice Worksheets',description:'Practice sets and tests',kind:'shelf',shelf:'Practice',icon:ListChecks,color:'#38a371'},
+];
+const sessionLabel:Record<string,string>={'focus-timer':'Focus session','manual':'Study session','cbt-test':'Test session','revision':'Flashcard revision'};
+export function StudentStudy(){
+  const {currentUser,currentExam,marketplaceItems,setCurrentView,setIsProfileModalOpen,triggerAIQuickPrompt,availableExams,setCurrentExam,enrollExam}=useApp();
+  const {studySessions}=useStudy();
+  const {items:knowledge,ready}=useChapterKnowledge();
+  const {scope,showGeneral,setShowGeneral,keep}=useExamBundledFilter(knowledge);
+  const [subject,setSubject]=useState<SubjectName|'All'>('All'),[query,setQuery]=useState(''),[menuOpen,setMenuOpen]=useState(false),[showAll,setShowAll]=useState(false);
+  const [examOpen,setExamOpen]=useState(false);
+  const examSwitch=examSwitchOptions(currentUser,availableExams || []);
+  const [detail,setDetail]=useState<StudyHubInitialFilters|null>(()=>hasPendingStudyOpen()?{}:null);
+  const chapters=useMemo(()=>knowledge.filter(scope.covered?scope.matches:showGeneral?scope.general:()=>false),[knowledge,scope,showGeneral]);
+  const items=useMemo(()=>{const authored=visibleLibraryItems(marketplaceItems,currentUser);const ids=new Set(authored.map(i=>i.id));const chapterItems=buildAllChapterResources(chapters);const chapterIds=new Set(chapterItems.map(i=>i.id));return [...STUDY_REPOSITORY_ITEMS.filter(i=>!ids.has(i.id)&&!chapterIds.has(i.id)),...chapterItems,...authored].filter(keep);},[marketplaceItems,currentUser,chapters,keep]);
+  const ncertUser=isSchoolOnly(currentUser) || !(currentUser.targetExam || currentUser.enrolledExams?.length) ? currentUser : {...currentUser,targetExam:currentExam};
+  const classes=ncertClassesFor(ncertUser);
+  const subjects=useMemo(()=>{const base=ncertSubjectsForClass(classes[0]||12,ncertUser);const all=new Set<SubjectName>(base);items.forEach(i=>{if(i.subject)all.add(i.subject)});return [...all];},[classes.join('|'),currentExam,items]);
+  useEffect(()=>{ if(subject!=='All' && !subjects.includes(subject)) setSubject('All'); },[subject,subjects]);
+  const q=query.trim().toLowerCase();
+  const scoped=items.filter(i=>(subject==='All'||i.subject===subject)&&(!q||[i.title,i.description,i.authorName,i.subject,...(i.topics||[])].filter(Boolean).join(' ').toLowerCase().includes(q)));
+  const ncert=NCERT_BOOKS.filter(b=>classes.includes(b.classLevel)&&ncertSubjectsForClass(b.classLevel,ncertUser).includes(b.subject as SubjectName)&&(subject==='All'||b.subject===subject)&&(!q||[b.name,b.subject,...b.chapterTitles].join(' ').toLowerCase().includes(q)));
+  const sessions=useMemo(()=>[...studySessions].filter(s=>s.userId===currentUser.id && Number.isFinite(Date.parse(s.startedAt))).sort((a,b)=>Date.parse(b.startedAt)-Date.parse(a.startedAt)),[studySessions,currentUser.id]);
+  const openResource=(resource:Resource)=>{if(resource.kind==='ncert'){const first=ncert[0]; requestNcertFocus({subject:subject==='All'?first?.subject:subject,classLevel:first?.classLevel,query});setCurrentView('ncert');}else if(resource.kind==='shelf')setDetail({shelf:resource.shelf,subject,query,showGeneral});};
+  const quick:{name:string;view:AppView;icon:typeof BookOpen}[]=[{name:'Mind Map & Flashcards',view:'mind-map-flashcards',icon:Network},{name:'Syllabus Tracker',view:'syllabus',icon:CalendarDays},...(seesPYQ(currentUser)?[{name:'PYQs',view:'pyq' as AppView,icon:FileText}]:[]),{name:'Library',view:'ncert',icon:Library}];
+  const profile=avatarSrc(currentUser.avatar);
+  return <div className="th-page ss-page">{menuOpen && <button className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}<StudentHistorySidebar active="study" menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<button className="ss-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="ss-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><em>Student</em>{currentUser.schoolConnectId && <small>ID: {currentUser.schoolConnectId}</small>}</span></button>} footer={<span/>}/>
+  <main className="ss-workspace"><button className="ss-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={23}/></button>{!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass) && <div className="ss-exam"><button aria-expanded={examOpen} onClick={()=>setExamOpen(!examOpen)} title="Change Target Exam">{currentExam} ▾</button>{examOpen && <div className="ss-exam-menu"><strong>Your exams</strong>{examSwitch.enrolled.map(exam=><button key={exam} onClick={()=>{setCurrentExam(exam);setExamOpen(false)}}>{exam}</button>)}{examSwitch.more.length>0 && <><strong>Add another exam</strong>{examSwitch.more.map(exam=><button key={exam} onClick={()=>{enrollExam(exam);setExamOpen(false)}}>{exam}</button>)}</>}</div>}</div>}{detail ? <div className="ss-detail"><button className="ss-back" onClick={()=>setDetail(null)}><ArrowLeft size={16}/> Study overview</button><StudyHub initialFilters={detail}/></div>:<div className="ss-content"><header className="ss-heading"><div><h1>Study</h1><p>Access your study materials and resources</p></div><label className="ss-search"><Search size={22}/><input aria-label="Search study materials" placeholder="Search study materials..." value={query} onChange={e=>setQuery(e.target.value)}/></label><button className="ss-download" disabled title="Bulk download is not available"><Download size={17}/> Download All</button></header>
+  <div className="ss-subjects">{(['All',...subjects] as (SubjectName|'All')[]).map(s=><button key={s} className={subject===s?'active':''} aria-pressed={subject===s} onClick={()=>setSubject(s)}>{s}</button>)}</div>
+  {!scope.covered && <div className="ss-scope">{showGeneral?`Showing general chapter resources, not ${currentExam}-specific material.`:`No bundled chapter resources for ${currentExam} yet.`} <button onClick={()=>setShowGeneral(!showGeneral)}>{showGeneral?'Hide general material':'Show general material'}</button><button onClick={()=>triggerAIQuickPrompt(`Build a study guide for ${currentExam}.`)}>Ask AI</button></div>}
+  <section className="ss-resource-grid" aria-label="Study resources">{resources.map(r=>{const amount=r.kind==='ncert'?ncert.length:r.shelf?scoped.filter(i=>itemMatchesShelf(i,r.shelf!)).length:null;const Icon=r.icon;return <article className="ss-resource" key={r.name}><span className="ss-art" style={{color:r.color,background:`${r.color}18`}}><Icon size={43}/></span><div><h2>{r.name}</h2><p>{r.description}</p><div className="ss-resource-bottom"><span><FileText size={15}/>{amount===null?'Not available': !ready && r.kind==='shelf'?'Loading…':`${amount} ${r.kind==='ncert'?'books':'resources'}`}</span><button disabled={r.kind==='unavailable'} onClick={()=>openResource(r)} aria-label={`Open ${r.name}`}>Open</button></div></div></article>})}</section>
+  <div className="ss-columns"><section className="ss-live"><h2>Live Video Lecture <span aria-hidden="true">●</span></h2><div className="ss-live-empty"><div><PlayCircle size={48}/></div><p><strong>No live lecture available</strong><span>Live lecture schedules are not available here.</span></p></div></section><section className="ss-quick"><h2>Quick Links</h2>{quick.map(({name,view,icon:Icon})=><button key={view} onClick={()=>setCurrentView(view)}><Icon size={21}/><span>{name}</span><ChevronRight size={20}/></button>)}</section></div>
+  <section className="ss-recent"><div className="ss-recent-head"><h2>Recent Activity</h2>{sessions.length>4 && <button onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'View All'}</button>}</div>{sessions.length ? <div className="ss-activity-grid">{(showAll?sessions:sessions.slice(0,4)).map(s=><article key={s.id}><span className="ss-activity-icon"><Clock3 size={23}/></span><div><strong>{s.topic || s.subject || 'Study session'}</strong><span>{sessionLabel[s.source] || 'Study session'} · {s.minutes} min</span><small>{formatAppDateTime(s.startedAt)}</small></div></article>)}</div>:<p className="ss-empty">No study sessions recorded yet. Start a study session to see it here.</p>}</section>
+  <button className="ss-browse" onClick={()=>setDetail({subject,query,showGeneral})}>Explore all study materials <ChevronRight size={17}/></button>
+  </div>}</main></div>;
+}

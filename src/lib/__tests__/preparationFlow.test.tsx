@@ -17,6 +17,7 @@ import { AutomaticGoals } from "../../components/preparation/AutomaticGoals";
 import { CustomTestBuilder } from "../../components/preparation/CustomTestBuilder";
 import { BookmarkCollections } from "../../components/preparation/BookmarkCollections";
 import { NCERTHub } from "../../components/study/NCERTHub";
+import { requestNcertFocus } from "../ncertFocus";
 import { ReadinessOverview } from "../../components/preparation/ReadinessOverview";
 import { TestHistoryView } from "../../components/history/TestHistoryView";
 import { StructuredSeries } from "../../components/preparation/StructuredSeries";
@@ -206,6 +207,19 @@ describe("connected preparation workflows", () => {
     fireEvent.change(dest, { target: { value: dest.options[1].value } });
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
+  });
+  it("opens NCERT at the requested subject and follows the student's live exam", () => {
+    state.currentUser = { id: "student-x", name: "X", role: "student", standardClass: "Class 12", targetExam: "JEE Main", enrolledExams: ["JEE Main", "NEET"] } as never;
+    state.currentExam = "NEET";
+    requestNcertFocus({ subject: "Biology", classLevel: 12, query: "cell" });
+    const view = mount(<NCERTHub />);
+    expect(screen.getByRole("button", {name: "Biology"}).className).toContain("text-emerald-300");
+    expect((screen.getByLabelText("Search NCERT chapters") as HTMLInputElement).value).toBe("cell");
+    expect(screen.queryByRole("button", {name: "Mathematics"})).toBeNull();
+    state.currentExam = "JEE Main";
+    view.rerender(<PreparationProvider><NCERTHub /></PreparationProvider>);
+    expect(screen.getByRole("button", {name: "Mathematics"})).toBeTruthy();
+    expect(screen.queryByRole("button", {name: "Biology"})).toBeNull();
   });
   it("Class 10 student ko Science + Mathematics ki NCERT books milti hain", () => {
     state.currentUser = {

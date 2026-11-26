@@ -280,6 +280,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   } = useApp();
 
   const uid = currentUser.id;
+  // Used by the account reload and write guards: never write the previous
+  // account’s friend rows into the new account before its cache is loaded.
+  const lastUid = useRef<string>(uid);
 
   // --- persistence helpers (same contract as AppContext) ---
   const storageKey = useCallback((key: string) => (isDemoUser(currentUser) ? key : `${key}_${currentUser.id}`), [currentUser]);
@@ -411,7 +414,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // --------------------------------------------------- write-through to local
   useEffect(() => saveLocal(storageKey('flashcards'), stripDemoRecords(flashcards, currentUser)), [flashcards, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('studySessions'), stripDemoRecords(studySessions, currentUser)), [studySessions, storageKey, currentUser, saveLocal]);
-  useEffect(() => saveLocal(storageKey('friends'), friendRows), [friendRows, storageKey, saveLocal]);
+  useEffect(() => { if (lastUid.current === uid) saveLocal(storageKey('friends'), friendRows); }, [friendRows, storageKey, saveLocal, uid]);
   useEffect(() => saveLocal(storageKey('studyGroups'), stripDemoRecords(studyGroups, currentUser)), [studyGroups, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('forumThreads'), stripDemoRecords(forumThreads, currentUser)), [forumThreads, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('focusTimer'), focus), [focus, storageKey, saveLocal]);
@@ -426,7 +429,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     upsertCollection('studySessions', stripDemoRecords(studySessions, currentUser) as unknown as Record<string, unknown>[]);
   }, [studySessions, currentUser]);
   useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
+    if (currentUser.profileHydrationPending || lastUid.current !== uid) return;
     upsertCollection('friends', friendRows as unknown as Record<string, unknown>[]);
   }, [friendRows, currentUser]);
   // Both of these collections hold rows owned by OTHER accounts (a class group I
@@ -542,7 +545,6 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
    * cards, maps, sessions and friends from memory. Same class of bug the core
    * AppContext isolates for tests and bookmarks.
    */
-  const lastUid = useRef<string>(uid);
   useEffect(() => {
     if (lastUid.current === uid) return;
     lastUid.current = uid;

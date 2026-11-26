@@ -1,0 +1,58 @@
+import React, { useMemo, useState } from 'react';
+import { Atom, ChevronDown, Clock3, Eye, FlaskConical, Leaf, Menu, MessageCircle, MessageSquare, Pin, Plus, Search, Sigma, SlidersHorizontal, Users } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { useStudy } from '../../context/StudyContext';
+import { StudentHistorySidebar } from '../history/StudentTestHistory';
+import { ForumView } from './ForumView';
+import { filterAndSortForumThreads, useForumSearch } from '../../features/forum';
+import { timeAgo } from '../../lib/studyKit';
+import { avatarSrc } from '../../lib/avatar';
+import type { ForumThread } from '../../types';
+import './StudentForum.css';
+
+type Category = ForumThread['category'] | 'All';
+type Sort = 'Latest' | 'Most Viewed' | 'Most Replied' | 'Top Voted' | 'Recent Activity' | 'Unanswered';
+const categories: {name:Category; icon?:typeof Atom}[] = [
+  {name:'All'}, {name:'Physics',icon:Atom}, {name:'Chemistry',icon:FlaskConical},
+  {name:'Mathematics',icon:Sigma}, {name:'Biology',icon:Leaf}, {name:'General',icon:MessageCircle},
+];
+const stamp = (value?:string) => { const n=Date.parse(value || ''); return Number.isFinite(n)?n:0; };
+function lastReply(thread:ForumThread) {
+  return [...(thread.replies || [])].filter(reply=>stamp(reply.createdAt)).sort((a,b)=>stamp(b.createdAt)-stamp(a.createdAt))[0];
+}
+function ThreadCard({thread, open}:{thread:ForumThread;open:()=>void}) {
+  const reply=lastReply(thread), photo=avatarSrc(thread.authorAvatar);
+  return <article className="sf-thread">
+    <div className="sf-pin-slot">{thread.isPinned && <span className="sf-pin-icon" title="Pinned"><Pin size={22}/></span>}</div>
+    <div className="sf-summary"><div className="sf-title-row"><h2><button onClick={open} aria-label={`Open thread: ${thread.title}`}>{thread.title}</button></h2>{thread.isPinned && <span className="sf-pinned"><Pin size={12}/> PINNED</span>}{thread.isResolved && <span className="sf-resolved">Answered</span>}</div>
+      <p>{thread.body || 'No description provided.'}</p><div className="sf-author"><span className="sf-avatar">{photo?<img src={photo} alt=""/>:(thread.authorName || '?').slice(0,1).toUpperCase()}</span><strong>{thread.authorName || 'Unknown author'}</strong><span className={`sf-category sf-category-${thread.category.toLowerCase().replace(/\s+/g,'-')}`}>{thread.category}</span></div></div>
+    <div className="sf-metric"><MessageSquare size={22}/><span><strong>{(thread.replies || []).length}</strong><small>Replies</small></span></div>
+    <div className="sf-metric"><Eye size={22}/><span><strong>{thread.views || 0}</strong><small>Views</small></span></div>
+    <div className="sf-metric sf-activity"><Clock3 size={22}/><span><strong>{reply?timeAgo(reply.createdAt):stamp(thread.createdAt)?timeAgo(thread.createdAt):'—'}</strong><small>{reply?`by ${reply.authorName}`:'No replies yet'}</small></span></div>
+  </article>;
+}
+export function StudentForum() {
+  const {currentUser,setCurrentView,setIsProfileModalOpen}=useApp();
+  const {forumThreads,cardsHydrated}=useStudy();
+  const [category,setCategory]=useState<Category>('All'),[sort,setSort]=useState<Sort>('Latest'),[query,setQuery]=useState(''),[menuOpen,setMenuOpen]=useState(false),[more,setMore]=useState(false);
+  const [collapsed,setCollapsed]=useState(false);
+  const [modal,setModal]=useState<{kind:'compose'}|{kind:'thread';id:string}|null>(null);
+  const search=useForumSearch(query);
+  const threads=useMemo(()=>{
+    const mode=sort==='Top Voted'?'top':sort==='Recent Activity'?'active':sort==='Unanswered'?'unanswered':'recent';
+    const result=filterAndSortForumThreads(forumThreads,category,search,mode,currentUser.id);
+    if(sort==='Most Viewed' || sort==='Most Replied') result.sort((a,b)=>Number(Boolean(b.isPinned))-Number(Boolean(a.isPinned)) || (sort==='Most Viewed'?(b.views||0)-(a.views||0):(b.replies||[]).length-(a.replies||[]).length) || stamp(b.createdAt)-stamp(a.createdAt));
+    return result;
+  },[forumThreads,category,search,sort,currentUser.id]);
+  const nav=<><span className="sf-nav-label">COMMUNITY</span><button onClick={()=>{setMenuOpen(false);setCurrentView('friends')}}><Users size={22}/>Friends</button><button onClick={()=>{setMenuOpen(false);setCurrentView('study-groups')}}><Users size={22}/>Study Groups</button><button className="active" aria-current="page" onClick={()=>setMenuOpen(false)}><MessageCircle size={22}/>Discussion Forum</button></>;
+  const profile=avatarSrc(currentUser.avatar);
+  return <div className={`th-page sf-page ${collapsed?'sf-collapsed':''}`}>{menuOpen && <button className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
+    <StudentHistorySidebar active="forum" onCollapse={()=>setCollapsed(true)} menuOpen={menuOpen} close={()=>setMenuOpen(false)} header={<span className="sf-nav-label sf-main-label">MAIN MENU</span>} extraNavigation={nav} footer={<button className="sf-profile" onClick={()=>setIsProfileModalOpen(true)} aria-label="Open profile"><span className="sf-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span>{currentUser.name || 'Student'}</span></button>}/>
+    <main className="sf-workspace"><button className="sf-menu" aria-label="Open navigation" onClick={()=>{if(collapsed)setCollapsed(false);else setMenuOpen(true)}}><Menu size={23}/></button><div className="sf-content">
+      <header className="sf-heading"><span className="sf-heading-icon"><MessageCircle size={34}/></span><div><h1>Discussion Forum</h1><p>Ask doubts and discuss with the community</p></div><button className="sf-create" onClick={()=>setModal({kind:'compose'})}><Plus size={19}/> Create Thread</button><button className="sf-header-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span className="sf-avatar">{profile?<img src={profile} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><ChevronDown size={18}/></button></header>
+      <div className="sf-filters"><div className="sf-categories">{categories.map(({name,icon:Icon})=><button key={name} aria-pressed={category===name} className={category===name?'active':''} onClick={()=>setCategory(name)}>{Icon && <Icon size={18}/>} {name}</button>)}</div><label className="sf-search"><Search size={22}/><input aria-label="Search threads" placeholder="Search threads..." value={query} onChange={e=>setQuery(e.target.value)}/></label><button className="sf-more" aria-label="More forum filters" aria-expanded={more} onClick={()=>setMore(!more)}><SlidersHorizontal size={18}/></button></div>
+      {more && <div className="sf-extra"><span>More categories</span>{(['Doubts','Exam Strategy'] as Category[]).map(c=><button key={c} className={category===c?'active':''} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}<span>More sorting</span>{(['Top Voted','Recent Activity','Unanswered'] as Sort[]).map(s=><button key={s} className={sort===s?'active':''} aria-pressed={sort===s} onClick={()=>setSort(s)}>{s}</button>)}</div>}
+      <div className="sf-sort" aria-label="Sort threads">{(['Latest','Most Viewed','Most Replied'] as Sort[]).map(s=><button key={s} className={sort===s?'active':''} aria-pressed={sort===s} onClick={()=>setSort(s)}>{s==='Latest' ? <Clock3 size={18}/> : s==='Most Viewed' ? <Eye size={18}/> : <MessageSquare size={18}/>} {s}</button>)}</div>
+      <section className="sf-thread-list" aria-label="Discussion threads">{threads.length?threads.map(thread=><ThreadCard key={thread.id} thread={thread} open={()=>setModal({kind:'thread',id:thread.id})}/>):<div className="sf-empty"><MessageSquare size={30}/><strong>{!cardsHydrated?'Loading discussions…':forumThreads.length?'No threads match those filters':'The forum is empty'}</strong><p>{!cardsHydrated?'Fetching available discussions.':forumThreads.length?'Try another category or search.':'Start a discussion and invite the community to help.'}</p>{cardsHydrated && !forumThreads.length && <button onClick={()=>setModal({kind:'compose'})}>Start the first thread</button>}</div>}</section>
+    </div></main>{modal && <ForumView modalOnly initialComposing={modal.kind==='compose'} initialOpenId={modal.kind==='thread'?modal.id:undefined} onDismiss={()=>setModal(null)}/>}</div>;
+}

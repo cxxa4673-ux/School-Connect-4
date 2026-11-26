@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useEscapeClose } from '../../lib/useEscapeClose';
+import { avatarSrc } from '../../lib/avatar';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
@@ -60,6 +61,7 @@ import {
   X,
   Store,
   Loader2,
+  Sparkles, Wallet, ChevronRight, ChevronLeft, ChevronDown, Gift, FileText, Tag, ShieldCheck,
 } from 'lucide-react';
 
 /**
@@ -73,10 +75,28 @@ import {
  * (offline) flow — order `pending` rehta hai aur seller apne panel se
  * "Payment received" mark karta hai.
  */
-export const BookStore: React.FC = () => {
-  const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem } =
+type StoreCategory = 'All' | 'Entrance Exams' | 'School Books' | 'Reference' | 'Sample Papers';
+const STORE_CATEGORIES: StoreCategory[] = ['All', 'Entrance Exams', 'School Books', 'Reference', 'Sample Papers'];
+
+// The catalogue has no category field. These tabs match existing item metadata;
+// they never invent a classification for listings without matching details.
+function matchesCategory(item: StoreItem, category: StoreCategory): boolean {
+  if (category === 'All') return true;
+  const text = [item.title, item.tag, item.description, item.classLevel, item.contentType].filter(Boolean).join(' ').toLowerCase();
+  if (category === 'Entrance Exams') return /\b(jee|neet|wbjee|cuet|entrance|competitive)\b/.test(text);
+  if (category === 'School Books') return /\b(school|class|cbse|icse|ncert)\b/.test(text);
+  if (category === 'Reference') return /\b(reference|guide|handbook)\b/.test(text);
+  return /\b(sample paper|revision paper|practice set|test series|mock paper)\b/.test(text);
+}
+
+export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign = false }) => {
+  const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem, setIsProfileModalOpen } =
     useApp();
 
+  const [category, setCategory] = useState<StoreCategory>('All');
+  const [featuredOffset, setFeaturedOffset] = useState(0);
+  const [showAllFeatured, setShowAllFeatured] = useState(false);
+  const [showAllFree, setShowAllFree] = useState(false);
   const [classLevel, setClassLevel] = useState<number | 'all'>('all');
   const [subject, setSubject] = useState<string>('all');
   const [query, setQuery] = useState('');
@@ -145,9 +165,16 @@ export const BookStore: React.FC = () => {
   const classOptions = useMemo(() => storeClassOptions(listed), [listed]);
   const subjectOptions = useMemo(() => storeSubjectOptions(listed), [listed]);
   const visible = useMemo(
-    () => sortStoreItems(filterStoreItems(listed, { classLevel, subject, query }), sort),
-    [listed, classLevel, subject, query, sort],
+    () => sortStoreItems(filterStoreItems(listed, { classLevel, subject, query }).filter(item => !studentDesign || matchesCategory(item, category)), sort),
+    [listed, classLevel, subject, query, sort, studentDesign, category],
   );
+
+  // Both sections use exactly the filtered, published catalogue; malformed
+  // price text must never be advertised as free merely because it parses as 0.
+  const featuredItems = useMemo(() => visible.filter((item) => item.featured), [visible]);
+  const freeItems = useMemo(() => visible.filter((item) => !priceIsUnreadable(item.price) && storeBadge(item).kind === 'free'), [visible]);
+  useEffect(() => { setFeaturedOffset(0); setShowAllFeatured(false); setShowAllFree(false); }, [category, classLevel, subject, query, sort]);
+  useEffect(() => { setFeaturedOffset((offset) => Math.min(offset, Math.max(0, featuredItems.length - 4))); }, [featuredItems.length]);
 
   // Apne paas kya hai: paid orders + profile ki library (purane/legacy purchases).
   const ownedIds = useMemo(
@@ -497,7 +524,24 @@ export const BookStore: React.FC = () => {
   return (
     <div className="max-w-7xl mx-auto pb-10 space-y-4">
       {/* Header */}
-      <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5">
+      {studentDesign ? <>
+        <div className="bs-header"><div><h1>Book Store</h1><p>Buy and browse study books and materials</p></div>
+          <label className="bs-search"><Search size={20}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books, authors, topics..." aria-label="Book Store me dhoondo" /></label>
+          <div className="bs-wallet"><Wallet size={27}/><span>Wallet Balance<strong>Unavailable</strong></span></div>
+          <button className="bs-cart" disabled title="Cart is not available; books can be purchased directly"><ShoppingCart size={22}/> My Cart</button>
+          <button className="bs-profile" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)}>{avatarSrc(currentUser?.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt="" /> : <span>{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</span>}<ChevronDown size={18}/></button>
+        </div>
+        <div className="bs-categories">{STORE_CATEGORIES.map(c => <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}</div>
+        <div className="bs-featured-head"><h2><Sparkles size={22}/> Featured Books</h2>{featuredItems.length > 4 && <button onClick={() => setShowAllFeatured(!showAllFeatured)}>{showAllFeatured ? 'Show Less' : 'View All'} <ChevronRight size={19}/></button>}</div>
+        {featuredItems.length ? <div className="bs-featured-wrap">{!showAllFeatured && featuredItems.length > 4 && <button className="bs-featured-arrow previous" aria-label="Previous featured books" disabled={featuredOffset === 0} onClick={() => setFeaturedOffset(Math.max(0, featuredOffset - 4))}><ChevronLeft size={20}/></button>}<div className="bs-featured">{(showAllFeatured ? featuredItems : featuredItems.slice(featuredOffset, featuredOffset + 4)).map(item => <button key={item.id} onClick={() => openDetail(item)} className="bs-featured-card"><span className="bs-cover"><BookOpen size={34}/></span><span><strong>{item.title}</strong><small>{item.authorName || 'School Connect'}</small><b>{priceIsUnreadable(item.price) ? 'Price unavailable' : formatPrice(item.price)}</b><span className="bs-featured-cta"><ShoppingCart size={15}/> View details</span></span></button>)}</div>{!showAllFeatured && featuredItems.length > 4 && <button className="bs-featured-arrow next" aria-label="Next featured books" disabled={featuredOffset + 4 >= featuredItems.length} onClick={() => setFeaturedOffset(Math.min(featuredOffset + 4, featuredItems.length - 4))}><ChevronRight size={20}/></button>}</div> : <div className="bs-featured-empty">No featured books available right now.</div>}
+        <section className="bs-resale" aria-labelledby="bs-resale-title"><div className="bs-resale-left"><span className="bs-resale-icon"><Tag size={32}/></span><div><h2 id="bs-resale-title">Meri Books / Bikri</h2><p>Give your books a second life.</p><small>Student resale is not available yet.</small></div></div><div className="bs-resale-action"><strong>Sell your old books</strong><p>Student listings are not currently supported.</p><button disabled title="Student resale is not available"><Tag size={18}/> Sell My Books <ChevronRight size={17}/></button></div><BookOpen className="bs-resale-art" size={90}/></section>
+        <div className="bs-free-head"><h2><Gift size={22}/> Free Resources</h2>{freeItems.length > 5 && <button onClick={() => setShowAllFree(!showAllFree)}>{showAllFree ? 'Show Less' : 'View All'} <ChevronRight size={19}/></button>}</div>
+        {freeItems.length ? <div className="bs-free-grid">{(showAllFree ? freeItems : freeItems.slice(0, 5)).map(item => <article className="bs-free-card" key={item.id}><div><span className="bs-free-icon"><FileText size={29}/></span><span><strong>{item.title}</strong><small>Free · {item.contentType}</small></span></div><button onClick={() => openDetail(item)} aria-label={`View free resource: ${item.title}`}>View resource <ChevronRight size={16}/></button></article>)}</div> : <div className="bs-featured-empty">No free resources match these filters.</div>}
+        <section className="bs-payments"><ShieldCheck size={25}/><div><strong>Payment information</strong><p>Available payment options are shown during checkout. Paid orders may require confirmation.</p></div></section>
+        <div className="bs-catalog-head" id="bs-all-books"><h2>Browse Books</h2><button onClick={() => setCurrentView('study' as never)}>My Study ↗</button></div>
+      </> : null}
+      <div className={studentDesign ? "bs-filter-panel" : "rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5"}>
+        {!studentDesign && <>
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex items-center gap-2">
             <span className="grid place-items-center w-9 h-9 rounded-xl bg-amber-500/15 border border-amber-500/30">
@@ -519,6 +563,7 @@ export const BookStore: React.FC = () => {
           </Button>
         </div>
 
+        </>}
         {/* Filters: class → subject → search */}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           <div className="flex flex-wrap items-center gap-1.5">
@@ -531,7 +576,7 @@ export const BookStore: React.FC = () => {
               </Chip>
             ))}
           </div>
-          <div className="relative ml-auto">
+          {!studentDesign && <div className="relative ml-auto">
             <Search
               className="absolute left-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-500"
               aria-hidden="true"
@@ -543,7 +588,7 @@ export const BookStore: React.FC = () => {
               aria-label="Book Store me dhoondo"
               className="w-52 pl-8 pr-3 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
             />
-          </div>
+          </div>}
         </div>
 
         {subjectOptions.length > 0 && (
@@ -732,7 +777,7 @@ export const BookStore: React.FC = () => {
           </p>
         </div>
       ) : (
-        <StaggerList className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <StaggerList className={studentDesign ? "bs-books-grid" : "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"}>
           {visible.map((item) => {
             const badge = storeBadge(item);
             const rating = ratingOf(item);
@@ -742,7 +787,7 @@ export const BookStore: React.FC = () => {
               <StaggerItem key={item.id}>
                 <motion.article
                   whileHover={{ y: -3 }}
-                  className="relative h-full rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col"
+                  className={studentDesign ? "bs-book-card" : "relative h-full rounded-2xl border border-slate-800 bg-slate-900/70 p-3.5 flex flex-col"}
                 >
                   {/* Ribbon / badge */}
                   <span

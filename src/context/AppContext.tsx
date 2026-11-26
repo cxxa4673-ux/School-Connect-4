@@ -272,6 +272,7 @@ export type AppView =
   | 'admin-console'
   | 'ai-tools'
   | 'mind-maps'
+  | 'mind-map-flashcards'
   | 'analytics'
   | 'friends'
   | 'study-groups'
@@ -8208,6 +8209,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   // Syllabus Actions
   const toggleTopicCompletion = (chapterId: string, topicId: string) => {
+    const sourceChapter = syllabus.find((ch) => ch.id === chapterId);
     setSyllabus((prev) =>
       prev.map((ch) => {
         if (ch.id !== chapterId) return ch;
@@ -8239,8 +8241,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       }
       return rows.map((record) => {
         if (record.studentId !== currentUser.id) return record;
-        const updatedChapters = record.chapters.map((ch) => {
-          if (ch.id !== chapterId) return ch;
+        // A newly published chapter may not be in the student's older record.
+        // Add it before updating so its progress is persisted for this student.
+        const matches = (ch: SyllabusChapter) => ch.id === chapterId || Boolean(sourceChapter && ch.standardClass === sourceChapter.standardClass && ch.subject === sourceChapter.subject && ch.name === sourceChapter.name);
+        const chapters = sourceChapter && !record.chapters.some(matches)
+          ? [...record.chapters, { ...sourceChapter, topics: sourceChapter.topics.map((t) => ({ ...t })) }]
+          : record.chapters;
+        const updatedChapters = chapters.map((ch) => {
+          if (!matches(ch)) return ch;
           const updatedTopics = ch.topics.map((t) =>
             t.id === topicId ? { ...t, completed: !t.completed } : t
           );
@@ -8253,7 +8261,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         });
 
         // Recalculate subject progress
-        const targetChapter = updatedChapters.find((c) => c.id === chapterId);
+        const targetChapter = updatedChapters.find(matches);
         const subject = targetChapter?.subject || 'Physics';
         const subChapters = updatedChapters.filter((c) => c.subject === subject);
         const totalTopics = subChapters.reduce((acc, c) => acc + c.topics.length, 0);
@@ -8327,9 +8335,18 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   const updateChapterStatus = (chapterId: string, status: SyllabusChapter['status']) => {
-    setSyllabus((prev) =>
-      prev.map((ch) => (ch.id === chapterId ? { ...ch, status } : ch))
-    );
+    const sourceChapter = syllabus.find((ch) => ch.id === chapterId);
+    setSyllabus((prev) => prev.map((ch) => (ch.id === chapterId ? { ...ch, status } : ch)));
+    if (currentUser.role !== 'student' || !sourceChapter) return;
+    setStudentSyllabusRecords((prev) => {
+      const rows = prev.some((r) => r.studentId === currentUser.id) ? prev : [...prev, buildEmptyStudentSyllabusRecord(currentUser)];
+      return rows.map((record) => {
+        if (record.studentId !== currentUser.id) return record;
+        const matches = (ch: SyllabusChapter) => ch.id === chapterId || (ch.standardClass === sourceChapter.standardClass && ch.subject === sourceChapter.subject && ch.name === sourceChapter.name);
+        const chapters = record.chapters.some(matches) ? record.chapters : [...record.chapters, sourceChapter];
+        return { ...record, chapters: chapters.map((ch) => matches(ch) ? { ...ch, status } : ch) };
+      });
+    });
   };
 
   /**

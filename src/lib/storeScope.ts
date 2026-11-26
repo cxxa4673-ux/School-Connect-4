@@ -90,7 +90,7 @@ export const filterStoreItems = (
     }
     if (filter.subject !== 'all' && (item.subject || '') !== filter.subject) return false;
     if (q) {
-      const hay = `${item.title} ${item.authorName || ''} ${item.subject || ''} ${item.description || ''}`.toLowerCase();
+      const hay = `${item.title} ${item.authorName || ''} ${item.subject || ''} ${item.description || ''} ${item.chapter || ''} ${item.tag || ''} ${(item.topics || []).join(' ')}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;

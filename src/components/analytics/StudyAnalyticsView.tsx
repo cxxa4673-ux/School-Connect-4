@@ -20,7 +20,7 @@ import {
   weekdayLabel,
 } from '../../lib/studyKit';
 import { ownAttempts } from '../../lib/preparation';
-import { consumeAnalyticsOpen, type AnalyticsPaperFocus } from '../../lib/studyHandoff';
+import { consumeAnalyticsOpen, type AnalyticsPaperFocus, type AnalyticsOpenRequest } from '../../lib/studyHandoff';
 import { examMatches } from '../../lib/pyqExamMatch';
 import { PYQ_SUBJECTS } from '../../lib/pyqSubjects';
 import { markingFor } from '../../lib/questionTaxonomy';
@@ -96,14 +96,15 @@ const paperSubjectPillClass = (subject: string): string => {
   }
 };
 
-export const StudyAnalyticsView: React.FC = () => {
+export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenRequest | null }> = ({ initialRequest }) => {
   const { allSessions, focus, startFocus, pauseFocus, resumeFocus, stopFocus, logSession, deleteSession } = useStudy();
   const { questions = [], testAttempts, currentUser, triggerAIQuickPrompt, currentExam, setCurrentView, viewAttemptResult } = useApp();
   const { events, rows, startPractice } = usePreparation();
-  const pendingAnalytics = useRef(consumeAnalyticsOpen());
-  const [tab, setTab] = useState<Tab>(() => pendingAnalytics.current?.tab ?? 'overview');
+  const [pendingAnalytics] = useState(() => initialRequest === undefined ? consumeAnalyticsOpen(false) : initialRequest);
+  useEffect(() => { if (initialRequest === undefined) consumeAnalyticsOpen(); }, [initialRequest]);
+  const [tab, setTab] = useState<Tab>(() => pendingAnalytics?.tab ?? 'overview');
   const [focusedPaper, setFocusedPaper] = useState<AnalyticsPaperFocus | null>(
-    () => pendingAnalytics.current?.paper ?? null,
+    () => pendingAnalytics?.paper ?? null,
   );
   const studentAttempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),

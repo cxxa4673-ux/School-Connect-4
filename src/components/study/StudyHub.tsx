@@ -95,15 +95,21 @@ const readTimeFor = (item: StudyItem): string => {
   return `${Math.max(4, Math.round(words / 60))} min read`;
 };
 
-export const StudyHub: React.FC = () => {
+export interface StudyHubInitialFilters {
+  shelf?: LibraryShelf;
+  subject?: SubjectName | 'All';
+  query?: string;
+  showGeneral?: boolean;
+}
+export const StudyHub: React.FC<{initialFilters?: StudyHubInitialFilters}> = ({ initialFilters }) => {
   const { currentUser, marketplaceItems, currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, setCurrentView } =
     useApp();
 
   const [tab, setTab] = useState<'explore' | 'mine'>('explore');
-  const [shelf, setShelf] = useState<string>('All');
-  const [subject, setSubject] = useState<SubjectName | 'All'>('All');
+  const [shelf, setShelf] = useState<string>(initialFilters?.shelf || 'All');
+  const [subject, setSubject] = useState<SubjectName | 'All'>(initialFilters?.subject || 'All');
   const [classFilter, setClassFilter] = useState<string>('All');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialFilters?.query || '');
   // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
   const [usageTick, setUsageTick] = useState(0);
   const [openItem, setOpenItem] = useState<StudyItem | null>(null);
@@ -122,6 +128,9 @@ export const StudyHub: React.FC = () => {
    * the notice below and offers the general (JEE/NEET) material as an opt-in.
    */
   const { scope: examScope, showGeneral, setShowGeneral, keep } = useExamBundledFilter(chapterKnowledge);
+  useEffect(() => {
+    if (initialFilters?.showGeneral) setShowGeneral(true);
+  }, []);
   const visibleKnowledge = useMemo(() => {
     const inExam = examScope.covered ? examScope.matches : showGeneral ? examScope.general : () => false;
     return chapterKnowledge.filter((k) => inExam(k));

@@ -90,12 +90,12 @@ describe('App boot (real session, real providers)', () => {
 
   const views: { view: string; expect: RegExp }[] = [
     { view: 'revise', expect: /Formula Sheets|Weak Topics/i },
-    { view: 'bookmarks', expect: /Bookmark Queue/i },
+    { view: 'bookmarks', expect: /Bookmark Questions/i },
     { view: 'mind-maps', expect: /Mind Map & Flashcards/i },
-    { view: 'analytics', expect: /Study Analytics|Heatmap Calendar/i },
-    { view: 'friends', expect: /Friends/i },
+    { view: 'analytics', expect: /Analytics & Readiness/i },
+    { view: 'friends', expect: /Connect with classmates and study partners/i },
     { view: 'study-groups', expect: /Groups you can actually run/i },
-    { view: 'forum', expect: /Ask once, answered forever/i },
+    { view: 'forum', expect: /Ask doubts and discuss with the community/i },
     { view: 'doubt-chat', expect: /Doubt|Chat/i },
     { view: 'study', expect: /Study Hub|Study/i },
   ];

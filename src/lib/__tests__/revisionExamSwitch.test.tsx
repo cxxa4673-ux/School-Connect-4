@@ -64,6 +64,7 @@ const formulaTab = () => screen.getByText(/Formula Sheets \(\d+\)/);
 describe('Revision Studio follows an exam switch (real app)', () => {
   it('JEE Main keeps its bundled decks; a custom exam stops showing them', async () => {
     await boot();
+    fireEvent.click(await screen.findByRole('button', { name: /Open Revision Tools/ }));
     // The bundled 29-chapter JEE Main set (Physics/Chemistry/Mathematics).
     await waitFor(() => expect(formulaTab().textContent).toMatch(/Formula Sheets \([1-9]\d*\)/), { timeout: 20000 });
     expect(screen.queryByTestId('exam-scope-notice')).toBeNull();

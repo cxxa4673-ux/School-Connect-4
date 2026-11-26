@@ -70,6 +70,15 @@ describe('merged Study page', () => {
     expect(screen.queryByText('Study Repository')).toBeNull();
   });
 
+  it('opens with the overview subject, shelf and search filters', () => {
+    render(<StudyHub initialFilters={{ shelf: 'Guides', subject: 'Physics', query: 'total internal reflection' }} />);
+    expect((screen.getByLabelText('Study material me dhoondo') as HTMLInputElement).value).toBe('total internal reflection');
+    expect(screen.getByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeTruthy();
+    expect(screen.queryByText('Definite Integration Strategy Guide')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Ray Optics: NCERT-to-JEE Study Guide' }));
+    expect(screen.getByRole('dialog', { name: /Ray Optics: NCERT-to-JEE Study Guide/i })).toBeTruthy();
+  });
+
   it('topic-level search bundled content me kaam karta hai (purana guarantee)', () => {
     render(<StudyHub />);
     fireEvent.change(screen.getByLabelText('Study material me dhoondo'), {

@@ -97,13 +97,20 @@ const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' |
 const InstitutionPortal = lazy(() =>
   import('./components/institution/InstitutionPortal').then((m) => ({ default: m.InstitutionPortal }))
 );
+const StudentStudy = lazy(() => import('./components/study/StudentStudy').then((m) => ({ default: m.StudentStudy })));
 const StudyHub = lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
+const StudentRevise = lazy(() =>
+  import('./components/study/StudentRevise').then((m) => ({ default: m.StudentRevise }))
+);
 const RevisionHub = lazy(() =>
   import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub }))
 );
 const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
 const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
 const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
+const StudentBookmarks = lazy(() => import('./components/bookmarks/StudentBookmarks').then((m) => ({ default: m.StudentBookmarks })));
+const StudentDashboardOverview = lazy(() => import('./components/dashboard/StudentDashboardOverview').then((m) => ({ default: m.StudentDashboardOverview })));
+const StudentBookStore = lazy(() => import('./components/store/StudentBookStore').then((m) => ({ default: m.StudentBookStore })));
 const BookStoreDesk = lazy(() =>
   import('./components/store/BookStoreDesk').then((m) => ({ default: m.BookStore }))
 );
@@ -121,6 +128,9 @@ const CBTTestEngine = lazy(() =>
 const TestResultView = lazy(() =>
   import('./components/test-engine/TestResultView').then((m) => ({ default: m.TestResultView }))
 );
+const StudentSyllabusTracker = lazy(() =>
+  import('./components/syllabus/StudentSyllabusTracker').then((m) => ({ default: m.StudentSyllabusTracker }))
+);
 const SyllabusTracker = lazy(() =>
   import('./components/syllabus/SyllabusTracker').then((m) => ({ default: m.SyllabusTracker }))
 );
@@ -129,6 +139,9 @@ const DoubtChatSystem = lazy(() =>
 );
 const DoubtChatSystemDesk = lazy(() =>
   import('./components/chat/DoubtChatSystemDesk').then((m) => ({ default: m.DoubtChatSystem }))
+);
+const StudentTestHistory = lazy(() =>
+  import('./components/history/StudentTestHistory').then((m) => ({ default: m.StudentTestHistory }))
 );
 const TestHistoryView = lazy(() =>
   import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView }))
@@ -140,6 +153,9 @@ const DailyGoalsTracker = lazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
 );
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
+const MindMapFlashcards = lazy(() =>
+  import('./components/study/MindMapFlashcards').then((m) => ({ default: m.MindMapFlashcards }))
+);
 const MapsWithCards = lazy(() =>
   import('./components/study/MapsWithCards').then((m) => ({ default: m.MapsWithCards }))
 );
@@ -149,10 +165,18 @@ const StudyAnalyticsView = lazy(() =>
 const FriendsView = lazy(() =>
   import('./components/social/FriendsView').then((m) => ({ default: m.FriendsView }))
 );
+const StudentAnalytics = lazy(() => import('./components/analytics/StudentAnalytics').then((m) => ({ default: m.StudentAnalytics })));
+const StudentFriends = lazy(() =>
+  import('./components/social/StudentFriends').then((m) => ({ default: m.StudentFriends }))
+);
+const StudentStudyGroups = lazy(() =>
+  import('./components/social/StudentStudyGroups').then((m) => ({ default: m.StudentStudyGroups }))
+);
 const StudyGroupsView = lazy(() =>
   import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView }))
 );
 const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => ({ default: m.ForumView })));
+const StudentForum = lazy(() => import('./components/forum/StudentForum').then((m) => ({ default: m.StudentForum })));
 const ConnectAIAssistant = lazy(() =>
   import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
@@ -168,6 +192,9 @@ const ProfileModalDesk = lazy(() =>
 // Institute Discovery: the public directory + profile work for LOGGED-OUT
 // visitors too (rendered before the login gate), and the admin console is the
 // platform owner's review queue.
+const StudentInstitutesView = lazy(() =>
+  import('./components/discovery/StudentInstitutesView').then((m) => ({ default: m.StudentInstitutesView }))
+);
 const PublicInstitutesView = lazy(() =>
   import('./components/discovery/PublicInstitutesView').then((m) => ({ default: m.PublicInstitutesView }))
 );
@@ -459,6 +486,8 @@ const useActiveViewElement = (): React.ReactNode => {
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
       return <MapsWithCards />;
+    case 'mind-map-flashcards':
+      return <MindMapFlashcards />;
     case 'analytics':
       return <StudyAnalyticsView />;
     case 'friends':
@@ -839,6 +868,194 @@ const AppShell: React.FC = () => {
             <ConnectAIAssistantDesk />
           </Suspense>
         )}
+      </div>
+    );
+  }
+
+  // Student dashboard overview, with the previous dashboard retained as its tools view.
+  if (currentView === 'dashboard' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#000b17]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Students get a bookmarks overview; the full queue remains available within it.
+  if (currentView === 'bookmarks' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#010b18]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookmarks /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student analytics overview; detailed tools and deep links remain available inside it.
+  if (currentView === 'analytics' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#020f20]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentAnalytics /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Students get their own Friends layout; other roles retain the existing view.
+  if (currentView === 'friends' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentFriends /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Students get the forum overview; other roles retain their existing forum.
+  if (currentView === 'forum' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentForum /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // The student Study overview retains the full StudyHub and chapter deep links.
+  if (currentView === 'study' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-white">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student community groups have their own design; other roles keep their existing view.
+  if (currentView === 'study-groups' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudyGroups /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student syllabus has a standalone tracker; staff and parent screens keep their own layout.
+  if (currentView === 'syllabus' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentSyllabusTracker /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // The student revision planner owns the screen; chapter handoffs remain
+  // handled by the original RevisionHub embedded inside it.
+  if (currentView === 'revise' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentRevise /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student storefront owns its frame; the faculty/institute stores stay in their desks.
+  if (currentView === 'book-store' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#020f20]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      </div>
+    );
+  }
+
+  // The student directory uses its own navigation; public and other-role
+  // directory routes continue to use the existing public experience.
+  if (currentView === 'institutes' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}>
+          <Suspense fallback={<ViewFallback fill />}><StudentInstitutesView /></Suspense>
+        </ViewErrorBoundary>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      </div>
+    );
+  }
+
+  // Student history owns the full page; other roles retain their existing view.
+  if (currentView === 'history' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}>
+          <Suspense fallback={<ViewFallback fill />}><StudentTestHistory /></Suspense>
+        </ViewErrorBoundary>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModal />
+        <RoleSwitcherBottomSheet />
+        <PlatformNotificationListener />
+      </div>
+    );
+  }
+
+  // This student design owns its navigation and workspace, rather than nesting
+  // a second sidebar inside the shared application chrome.
+  if (currentView === 'mind-map-flashcards' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#030c1b]">
+        <SyncErrorBanner />
+        <SessionNoticeBanner />
+        <BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <ViewErrorBoundary view={currentView}>
+          <Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense>
+        </ViewErrorBoundary>
+        <OfflineIndicator />
+        <AuthModal />
+        <ProfileModal />
+        <RoleSwitcherBottomSheet />
+        <PlatformNotificationListener />
       </div>
     );
   }
