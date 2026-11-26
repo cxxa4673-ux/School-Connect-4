@@ -109,3 +109,79 @@
    keep the explanatory caption available to assistive technology without
    increasing the reference card's height. */
 .sd-heat-caption { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+
+/* Preserve the reference's four / three / four card arrangement on laptop
+   screens too. Only reduce internal spacing where the shared sidebar leaves
+   less room; smaller tablets and phones keep the existing responsive layout. */
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .student-navigation-frame .sd-workspace { padding-left: 19px; }
+  .sd-header { flex-wrap: nowrap; }
+  .sd-welcome { padding-left: 10px; }
+  .sd-welcome h1 { font-size: 26px; line-height: 34px; }
+  .sd-welcome p { font-size: 15px; }
+  .sd-header-actions { gap: 10px; flex: none; }
+  .sd-header-info { min-height: 60px; padding: 8px; }
+  .sd-header-info svg { width: 22px; }
+  .sd-header-info select { max-width: 105px; }
+  .sd-theme { padding: 6px; }
+  .sd-profile>span, .sd-profile img { width: 44px; height: 44px; }
+  .sd-stats { grid-template-columns: 289fr 312fr 288fr 303fr; gap: 12px; margin-bottom: 19px; }
+  .sd-stats>.sd-card { padding: 16px 14px; }
+  .sd-stats .sd-card h2 { font-size: 16px; line-height: 21px; }
+  .sd-accuracy h2 { padding-right: 24px; }
+  .sd-card-icon { width: 25px; height: 25px; right: 12px; top: 14px; }
+  .sd-completion-content { gap: 10px; margin-top: 16px; }
+  .sd-ring { width: 80px; height: 80px; }
+  .sd-ring span { width: 66px; height: 66px; font-size: 27px; }
+  .sd-completion-content>div:last-child { min-width: 0; }
+  .sd-completion-content>div:last-child strong { font-size: 16px; line-height: 21px; }
+  .sd-completion-content p, .sd-accuracy p { font-size: 14px; line-height: 19px; }
+  .sd-completion-content button { font-size: 12px; }
+  .sd-accuracy>strong, .sd-streak>div:not(.sd-week)>strong, .sd-solved strong { font-size: 40px; line-height: 52px; }
+  .sd-streak>div:not(.sd-week) { gap: 7px; }
+  .sd-streak>div>svg { width: 34px; }
+  .sd-streak>div>span { font-size: 16px; }
+  .sd-streak p, .sd-solved p { font-size: 14px; line-height: 20px; }
+  .sd-week span { font-size: 12px; }
+  .sd-solved button { font-size: 15px; }
+  .sd-middle { grid-template-columns: 443fr 403fr 368fr; gap: 12px; margin-bottom: 19px; }
+  .sd-middle>.sd-card { padding: 18px 16px; }
+  .sd-middle .sd-card h2 { font-size: 17px; }
+  .sd-goals .sd-card-heading>span { font-size: 13px; }
+  .sd-contacts { grid-column: auto; grid-template-columns: 1fr; grid-template-rows: 143fr 136fr; gap: 18px; }
+  .sd-contact { min-width: 0; padding: 16px; gap: 8px; }
+  .sd-contact>span { width: 34px; height: 38px; }
+  .sd-contact strong { font-size: 15px; line-height: 20px; }
+  .sd-contact p { font-size: 13px; line-height: 18px; }
+  .sd-contact-art { width: 36px; flex: none; }
+  .sd-bottom { grid-template-columns: 312fr 258fr 267fr 364fr; gap: 12px; }
+  .sd-bottom>.sd-card { padding: 16px 12px; }
+  .sd-bottom .sd-card h2 { font-size: 16px; line-height: 22px; }
+  .sd-subject-buttons { display: grid; grid-template-columns: 81fr 91fr 98fr; gap: 4px; margin-top: 11px; }
+  .sd-subject-buttons button { min-width: 0; min-height: 42px; padding: 2px; gap: 2px; font-size: 10px; }
+  .sd-subject-buttons button svg { width: 16px; flex: none; }
+  .sd-subject-progress>button:not(.sd-inline) { gap: 6px; }
+  .sd-subject-progress>button:not(.sd-inline)>svg { width: 19px; flex: none; }
+  .sd-subject-progress>button>span>span { font-size: 11px; }
+  .sd-heatmap .sd-card-heading>div { gap: 1px; font-size: 11px; }
+  .sd-heat-days { font-size: 10px; }
+  .sd-legend { gap: 2px; font-size: 9px; }
+  .sd-legend span { gap: 2px; }
+  .sd-legend i { width: 10px; height: 12px; flex: none; }
+}
+
+/* Decorative illustrations cropped from the supplied design reference. */
+.sd-upcoming { position: relative; }
+.sd-upcoming-art { position: absolute; width: min(35%, 155px); right: 15px; bottom: 35px; height: auto; pointer-events: none; }
+.sd-upcoming h3, .sd-upcoming>p, .sd-upcoming-empty { max-width: 60%; position: relative; z-index: 1; }
+.sd-upcoming h3 { overflow-wrap: anywhere; }
+.sd-upcoming-empty { gap: 10px; }
+.sd-contact-art { width: min(25%, 88px); height: auto; flex: none; pointer-events: none; }
+@media (max-width: 700px) { .sd-upcoming-art { width: min(34%, 130px); } }
+.sd-contact { position: relative; padding-right: 105px; }
+.sd-contact-art { position: absolute; width: 80px; height: 64px; object-fit: contain; right: 24px; top: 35px; }
+.sd-contact>svg:last-child { position: absolute; right: 17px; bottom: 16px; }
+@media (min-width: 1200px) and (max-width: 1400px) {
+  .sd-contact { padding-right: 90px; }
+  .sd-contact-art { width: 70px; right: 17px; top: 34px; }
+}
