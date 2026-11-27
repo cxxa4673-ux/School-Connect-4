@@ -14,7 +14,7 @@ import { ShieldQuestion, X } from 'lucide-react';
  * locked, who it belongs to, and how to get out of the way.
  */
 export const BlockedViewNotice: React.FC = () => {
-  const { blockedView, dismissBlockedView, currentUser } = useApp();
+  const { blockedView, dismissBlockedView, currentUser, setIsProfileModalOpen } = useApp();
   if (!blockedView) return null;
 
   /**
@@ -62,6 +62,11 @@ export const BlockedViewNotice: React.FC = () => {
           </>
         )}
       </p>
+      {trackNotice && canSelectExam(currentUser.standardClass) && (
+        <Button variant="secondary" onClick={() => setIsProfileModalOpen(true)}>
+          Open Profile
+        </Button>
+      )}
       <Button
         variant="ghost"
         onClick={dismissBlockedView}

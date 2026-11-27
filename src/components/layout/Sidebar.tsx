@@ -3,7 +3,7 @@ import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { todaysGoals } from '../../lib/dailyGoals';
 import { LayoutDashboard, BookOpen, Store, BadgeIndianRupee, RotateCcw, FileQuestionMark as FileQuestion, Timer, Library, MapPin, History, Bookmark, SquareCheck as CheckSquare, Users, Building2, GraduationCap, Sparkles, Circle as HelpCircle, Award, Link2, PanelLeftClose, X, Settings, ChevronDown, Network, BarChart3, UserPlus, MessagesSquare, ListChecks, Compass, Globe, ShieldCheck } from 'lucide-react';
-import { seesPYQ, seesClassroomTests } from '../../lib/trackRules';
+import { seesClassroomTests } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { isDemoUser } from '../../lib/userScope';
 import { getStorageMode, canSwitchRoles } from '../../lib/config';
@@ -230,9 +230,10 @@ export const Sidebar: React.FC = () => {
     { id: 'mind-map-flashcards', label: 'Mind Map & Flashcards', icon: Network, badge: dueCount > 0 ? `${dueCount} due` : undefined, badgeColor: 'bg-amber-500/20 text-amber-300 border-amber-500/30' },
     { id: 'revise', label: 'Revise', icon: RotateCcw },
     { id: 'study', label: 'Study', icon: BookOpen },
-    ...(seesPYQ(currentUser)
-      ? [{ id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion } as NavItem]
-      : []),
+    // Keep PYQs discoverable even before a student selects an exam. The
+    // track guard still explains how to set one up instead of opening a bank
+    // for an exam the student has not chosen.
+    { id: 'pyq', label: 'Previous Year Questions (PYQs)', icon: FileQuestion },
     ...(seesClassroomTests(currentUser)
       ? [{ id: 'test-series', label: 'Classroom Tests', icon: Timer } as NavItem]
       : []),
