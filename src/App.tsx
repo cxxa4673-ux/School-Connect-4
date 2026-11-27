@@ -25,6 +25,7 @@ import { BlockedViewNotice } from './components/layout/BlockedViewNotice';
 import { ResumeTestBanner } from './components/layout/ResumeTestBanner';
 import { Sidebar } from './components/layout/Sidebar';
 import { StudentNavigationFrame } from './components/layout/StudentNavigationFrame';
+import { StudentSecondaryPage } from './components/layout/StudentSecondaryPage';
 import { MobileBottomNavigation } from './components/layout/MobileBottomNavigation';
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
@@ -291,6 +292,11 @@ const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
  * instead of under the last message.
  */
 const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
+
+const STUDENT_SECONDARY_VIEWS = new Set<AppView>([
+  'doubt-chat', 'chat', 'test-series', 'ai-tools', 'mind-maps',
+  'institute-profile', 'test-result', 'tos', 'privacy', 'contact', 'refund',
+]);
 
 /**
  * The teacher portal is a full-bleed surface: the desk's design ships its
@@ -1046,6 +1052,37 @@ const AppShell: React.FC = () => {
           <Suspense fallback={<ViewFallback fill />}><StudentInstitutesView /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      </div>
+    );
+  }
+
+  // The student PYQ reference uses the same shared sidebar as other student pages.
+  if (currentView === 'pyq' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#050811]">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <StudentNavigationFrame><main className="pyq-workspace"><button type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+      </div>
+    );
+  }
+
+  // Student views without a supplied reference share the same navigation and
+  // dark/day workspace. The exam engine remains full-screen and unchanged.
+  if (currentUser?.role === 'student' && STUDENT_SECONDARY_VIEWS.has(currentView) && canUserAccessView(currentUser, currentView)) {
+    return (
+      <div className="h-dvh overflow-hidden bg-[#050b18] flex flex-col">
+        <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice /><ResumeTestBanner />
+        <Suspense fallback={null}><DemoLensBar /></Suspense>
+        <div className="flex-1 min-h-0">
+          <StudentSecondaryPage key={currentView} view={currentView}>
+            <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill={FULL_HEIGHT_VIEWS.has(currentView)} />}>{activeView}</Suspense></ViewErrorBoundary>
+          </StudentSecondaryPage>
+        </div>
+        <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }

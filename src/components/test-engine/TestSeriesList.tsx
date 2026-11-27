@@ -108,7 +108,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
     <PageLoadFade>
     <div className="space-y-6 max-w-7xl mx-auto pb-10">
       {/* Banner */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div className="test-catalogue-banner p-5 rounded-xl bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 border border-blue-500/30 text-white shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
@@ -179,7 +179,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
           mocks instead (PYQ → Mocks renders this component with source="prep"). */}
       {feed !== 'school' && <StructuredSeries />}
       {/* Filter & Search Bar */}
-      <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div className="test-catalogue-filters p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col md:flex-row items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2 text-xs">
           {(['All', 'Full Mock', 'Chapter Test', 'Topic Test', 'Part Test', 'PYQ Paper', 'AI Booster'] as const).map((type) => (
             <Button

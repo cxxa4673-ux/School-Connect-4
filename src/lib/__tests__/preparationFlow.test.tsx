@@ -526,7 +526,7 @@ describe("connected preparation workflows", () => {
     expect(screen.queryByText(/NEET-UG · Question & solution filters/)).toBeNull();
     expect(screen.getByRole('heading', { name: 'Biology' })).toBeTruthy();
     expect(screen.getByText('2022-09-04 | NEET-UG | Re-test')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Start Creating' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Custom Test' })).toBeTruthy();
   });
 
   it("does not treat a cached demo 2024 Biology question as a real NEET PYQ", () => {
@@ -567,7 +567,7 @@ describe("connected preparation workflows", () => {
     }];
     mount(<PYQExplorer />);
     expect(screen.queryByText('No questions available yet')).toBeNull();
-    expect(screen.getByText('1 questions')).toBeTruthy();
+    expect(screen.getByText(/1 questions/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Biology' })).toBeTruthy();
   });
 

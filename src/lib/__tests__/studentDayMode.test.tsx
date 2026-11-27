@@ -43,4 +43,25 @@ describe('student day mode', () => {
     await waitFor(() => expect(document.documentElement.classList.contains('dark')).toBe(true));
     expect(localStorage.getItem('sc_theme_v2')).toBe('dark');
   }, 60000);
+  it('renders PYQ in the shared student frame in day mode', async () => {
+    const user = {
+      id: 'user_pyq_day', name: 'PYQ Student', email: 'pyq@example.com',
+      role: 'student', accountType: 'independent', standardClass: 'Class 12',
+      targetExam: 'JEE Main', enrolledExams: ['JEE Main'],
+    };
+    window.history.replaceState({}, '', '/?view=pyq');
+    localStorage.setItem('sc_theme_v2', 'light');
+    const { createLocalDevSession } = await import('../../services/authService');
+    const { markOnboardingComplete } = await import('../../context/AppContext');
+    createLocalDevSession(user as never);
+    markOnboardingComplete(user.id);
+    const App = (await import('../../App')).default;
+    await act(async () => { render(<ThemeProvider><App /></ThemeProvider>); });
+    expect(await screen.findByRole('heading', { name: 'Previous Year Questions' })).toBeTruthy();
+    expect(document.documentElement.classList.contains('light')).toBe(true);
+    expect(document.querySelectorAll('#core-navigation-sidebar')).toHaveLength(1);
+    expect(document.querySelector('.pyq-workspace')).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Open navigation' })).toBeTruthy();
+  }, 60000);
+
 });
