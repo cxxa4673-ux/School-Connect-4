@@ -248,6 +248,14 @@ describe('MapsWithCards', () => {
     expect(screen.getByText(/Is deck me abhi cards nahi hain/i)).toBeTruthy();
   });
 
+  it('opens the requested flashcard deck in the themed studio', () => {
+    study.flashcards = [card, { ...card, id: 'fc2', deck: 'Other deck', front: 'Different card' }];
+    study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }, { name: 'Other deck', total: 1, due: 1, mastered: 0 }];
+    render(<MapsWithCards initialTab="cards" initialDeck="Ray Optics" embedded />);
+    expect(screen.getByText('Lens maker formula?')).toBeTruthy();
+    expect(screen.queryByText('Different card')).toBeNull();
+  });
+
   it('studies the due card and reports the grade back to the store', () => {
     study.flashcards = [card];
     study.decks = [{ name: 'Ray Optics', total: 1, due: 1, mastered: 0 }];

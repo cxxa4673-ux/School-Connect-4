@@ -5,3 +5,9 @@
 @media(max-width:420px){.ss-resource-grid{grid-template-columns:1fr}.ss-resource{flex-direction:row;align-items:center}.ss-live-empty{flex-direction:column;align-items:flex-start}.ss-live-empty>div{width:100%;height:140px}.ss-activity-grid{grid-template-columns:1fr}}
 
 .ss-exam{position:relative;display:flex;justify-content:flex-end;max-width:1170px;margin:0 auto 8px}.ss-exam>button{padding:6px 10px;color:#415475;background:#fff;border:1px solid #dfe5ef;border-radius:7px;font-size:12px}.ss-exam-menu{position:absolute;z-index:20;right:0;top:100%;min-width:180px;max-height:300px;overflow:auto;padding:5px;background:white;border:1px solid #dfe5ef;border-radius:8px;box-shadow:0 10px 25px #172f4d22}.ss-exam-menu strong{display:block;padding:8px;color:#617292;font-size:11px}.ss-exam-menu button{display:block;width:100%;padding:8px;border:0;background:transparent;text-align:left;color:#0b1429;font-size:12px}.ss-exam-menu button:hover{background:#e8f2ff}
+
+html.light .ss-detail{background:#f4f7fc;border:1px solid #e1e8f2}
+html.light .ss-back{color:#1c5dc0}
+@media(max-width:600px){.ss-detail{padding:12px}}
+
+html.dark .ss-workspace:has(.ss-detail){background:#030e1e}

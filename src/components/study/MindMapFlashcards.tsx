@@ -1,80 +1,62 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, Atom, Bell, BookOpen, Bookmark, BrainCircuit, CalendarDays, ChevronRight, ClipboardList, FileText, FlaskConical, GraduationCap, History, Home, Layers3, Leaf, Library, Menu, MessageCircle, Network, Pi, Plus, RotateCcw, School, Search, ShoppingBag, Sparkles, Waves, X, Zap } from 'lucide-react';
-import { useApp, type AppView } from '../../context/AppContext';
-import { seesClassroomTests, seesPYQ } from '../../lib/trackRules';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, BrainCircuit, CalendarDays, Layers3, Menu, Network, Search } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { useStudy } from '../../context/StudyContext';
+import { itemsForClass, libraryClassesFor, visibleLibraryItems } from '../../lib/libraryScope';
+import { dayKey, isDue } from '../../lib/studyKit';
+import { MapsWithCards } from './MapsWithCards';
+import type { Flashcard } from '../../types';
 import './MindMapFlashcards.css';
 
-type Subject = 'Physics' | 'Chemistry' | 'Mathematics' | 'Biology';
-type Topic = { subject: Subject; title: string; nodes: number; reviewed: string; cards: number; due: number; mastery: number; color: string; icon: typeof Atom; soon?: boolean };
-const topics: Topic[] = [
-  { subject: 'Physics', title: 'Current Electricity', nodes: 24, reviewed: '18 May 2024', cards: 256, due: 32, mastery: 64, color: '#9361ef', icon: Zap, soon: true },
-  { subject: 'Physics', title: 'Waves', nodes: 18, reviewed: '16 May 2024', cards: 180, due: 12, mastery: 78, color: '#9361ef', icon: Waves },
-  { subject: 'Chemistry', title: 'Chemical Bonding', nodes: 22, reviewed: '17 May 2024', cards: 220, due: 0, mastery: 85, color: '#42c46a', icon: FlaskConical },
-  { subject: 'Mathematics', title: 'Integrals', nodes: 16, reviewed: '14 May 2024', cards: 150, due: 8, mastery: 72, color: '#f4ad32', icon: Pi },
-  { subject: 'Biology', title: 'Cell Structure', nodes: 20, reviewed: '13 May 2024', cards: 200, due: 25, mastery: 60, color: '#00c9c1', icon: Leaf, soon: true },
-];
-const nav: { label: string; view: AppView; icon: typeof Home }[] = [
-  { label: 'Dashboard', view: 'dashboard', icon: Home }, { label: 'Explore Institutes', view: 'institutes', icon: School },
-  { label: 'Chat', view: 'doubt-chat', icon: MessageCircle }, { label: 'Syllabus Tracker', view: 'syllabus', icon: CalendarDays },
-  { label: 'Mind Map & Flashcards', view: 'mind-map-flashcards', icon: Network }, { label: 'Revise', view: 'revise', icon: RotateCcw },
-  { label: 'Study', view: 'study', icon: BookOpen }, { label: 'PYQs', view: 'pyq', icon: FileText },
-  { label: 'Classroom Tests', view: 'test-series', icon: ClipboardList }, { label: 'Library', view: 'ncert', icon: Library },
-  { label: 'Book Store', view: 'book-store', icon: ShoppingBag }, { label: 'My Tests History', view: 'history', icon: History },
-  { label: 'Bookmark Questions', view: 'bookmarks', icon: Bookmark },
-];
-const filters: { name: 'All' | Subject; icon?: typeof Atom }[] = [
-  { name: 'All' }, { name: 'Physics', icon: Atom }, { name: 'Chemistry', icon: FlaskConical }, { name: 'Mathematics', icon: Pi }, { name: 'Biology', icon: Leaf },
-];
+type Workspace = { tab: 'map' | 'cards'; mapId?: string; deck?: string };
 
-function TopicIcon({ topic, small = false }: { topic: Topic; small?: boolean }) {
-  const Icon = topic.icon;
-  return <div className={`mm-topic-icon ${small ? 'small' : ''}`} style={{ color: topic.color, backgroundColor: `${topic.color}20` }}><Icon size={small ? 26 : 30} strokeWidth={1.7} /></div>;
-}
-function DueBadge() { return <span className="mm-due-badge">Due soon</span>; }
-function SectionHeading({ title, onClick }: { title: string; onClick?: () => void }) {
-  return <div className="mm-section-heading"><h2>{title}</h2>{onClick && <button onClick={onClick}>View All <ChevronRight size={17} /></button>}</div>;
-}
-function Schedule({ tomorrow, open }: { tomorrow?: boolean; open: () => void }) {
-  const rows = tomorrow ? [['Waves', '23', '#8657e4'], ['Chemical Bonding', '20', '#43a870']] : [['Current Electricity', '32', '#8657e4'], ['Cell Structure', '25', '#27b9c4'], ['Integrals', '20', '#eba62c']];
-  return <article className="mm-schedule-card">
-    <h3><CalendarDays size={18} /> {tomorrow ? 'Tomorrow’s Schedule' : 'Today’s Due Cards'}</h3>
-    <div className="mm-schedule-content"><div className="mm-count"><strong className={tomorrow ? 'tomorrow' : ''}>{tomorrow ? '43' : '77'}</strong><span>across {tomorrow ? '2' : '3'} decks</span></div>
-      <div className={`mm-donut ${tomorrow ? 'tomorrow' : ''}`} aria-hidden="true" />
-      <div className="mm-schedule-list">{rows.map(([name, count, color]) => <div className="mm-schedule-row" key={name}><span><i style={{ background: color }} />{name}</span><span>{count}</span></div>)}<button className="mm-outline mm-schedule-action" onClick={open}>{tomorrow ? 'View Schedule' : 'Review Now'} <ArrowRight size={16} /></button></div>
-    </div>
-  </article>;
-}
-
-export function MindMapFlashcards() {
-  const { setCurrentView, currentUser } = useApp();
-  const [filter, setFilter] = useState<'All' | Subject>('All');
+/** The overview and its reader use the same scoped library and study records. */
+export function MindMapFlashcards({ startInWorkspace = false }: { startInWorkspace?: boolean }) {
+  const { currentUser, marketplaceItems, setCurrentView } = useApp();
+  const { flashcards, cardsHydrated } = useStudy();
+  const [filter, setFilter] = useState('All');
   const [query, setQuery] = useState('');
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [workspace, setWorkspace] = useState<Workspace | null>(() => startInWorkspace ? {tab:'map'} : null);
   const searchRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     const handler = (event: KeyboardEvent) => { if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); searchRef.current?.focus(); } };
     window.addEventListener('keydown', handler); return () => window.removeEventListener('keydown', handler);
   }, []);
-  const visible = topics.filter(topic => (filter === 'All' || topic.subject === filter) && `${topic.subject} ${topic.title}`.toLowerCase().includes(query.trim().toLowerCase()));
-  const openWorkspace = () => setCurrentView('mind-maps');
+  const maps = useMemo(() => {
+    const permitted = visibleLibraryItems((marketplaceItems || []).filter(item => !item.isBundled && item.contentType === 'Concept Map'), currentUser);
+    return libraryClassesFor(currentUser).flatMap(({value}) => itemsForClass(permitted, value));
+  }, [marketplaceItems, currentUser]);
+  const decks = useMemo(() => {
+    const groups = new Map<string, Flashcard[]>();
+    for (const card of flashcards) {
+      const group = groups.get(card.deck) || [];
+      group.push(card);
+      groups.set(card.deck, group);
+    }
+    return [...groups].map(([name, cards]) => ({ name, cards, subjects: [...new Set(cards.map(c => c.subject))], due: cards.filter(c => isDue(c)).length, mastery: Math.round(cards.filter(c => c.mastered).length / cards.length * 100) }));
+  }, [flashcards]);
+  const subjects = [...new Set([...maps.map(m => m.subject || 'General'), ...decks.flatMap(d => d.subjects)])].sort();
+  const match = (text: string) => text.toLowerCase().includes(query.trim().toLowerCase());
+  const visibleMaps = maps.filter(m => (filter === 'All' || (m.subject || 'General') === filter) && match(`${m.title} ${m.chapter || ''} ${m.subject || ''}`));
+  const visibleDecks = decks.filter(d => (filter === 'All' || d.subjects.includes(filter as Flashcard['subject'])) && match(`${d.name} ${d.subjects.join(' ')}`));
+  const today = flashcards.filter(c => isDue(c));
+  const tomorrow = new Date(); tomorrow.setDate(tomorrow.getDate() + 1);
+  const dueTomorrow = flashcards.filter(c => !c.mastered && c.dueAt && !Number.isNaN(Date.parse(c.dueAt)) && dayKey(new Date(c.dueAt)) === dayKey(tomorrow));
   const reset = () => { setFilter('All'); setQuery(''); };
-  return <div className="mm-page">
-    {menuOpen && <button aria-label="Close navigation" className="mm-backdrop" onClick={() => setMenuOpen(false)} />}
-    <aside className={`mm-sidebar ${menuOpen ? 'open' : ''}`}>
-      <div className="mm-brand"><GraduationCap size={36} strokeWidth={1.7} /><span>School-Connect</span><button className="mm-close" aria-label="Close navigation" onClick={() => setMenuOpen(false)}><X size={20} /></button></div>
-      <div className="mm-profile"><div className="mm-avatar">{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</div><div><strong>{currentUser?.name || 'Student'}</strong><span>{currentUser?.standardClass || 'Student'}</span></div></div>
-      <nav aria-label="Student navigation" className="mm-nav">{nav.filter(({ view }) => view === 'pyq' ? seesPYQ(currentUser) : view === 'test-series' ? seesClassroomTests(currentUser) : true).map(({ label, view, icon: Icon }) => <button key={view} className={view === 'mind-map-flashcards' ? 'active' : ''} aria-current={view === 'mind-map-flashcards' ? 'page' : undefined} onClick={() => { setMenuOpen(false); setCurrentView(view); }}><Icon size={21} strokeWidth={1.7} /><span>{label}</span></button>)}</nav>
-      <div className="mm-upgrade"><div className="mm-upgrade-title">Upgrade to Pro <Sparkles size={17} /></div><p>Unlock unlimited tests, AI<br /> insights and more.</p><button disabled title="Upgrade is not available yet">Upgrade Now <ArrowRight size={16} /></button></div>
-    </aside>
-    <main className="mm-workspace">
-      <div className="mm-header"><div className="mm-title-group"><button className="mm-menu" aria-label="Open navigation" onClick={() => setMenuOpen(true)}><Menu size={24} /></button><div className="mm-hero-icon"><BrainCircuit size={35} strokeWidth={1.6} /></div><div><h1>Mind Map &amp; Flashcards</h1><p>Visual learning and spaced repetition</p></div></div>
-        <div className="mm-header-actions"><div className="mm-top-actions"><label className="mm-search"><Search size={17} /><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search mind maps, decks..." aria-label="Search mind maps and decks" /><kbd>⌘ K</kbd></label><Bell className="mm-bell" size={24} aria-label="Notifications" /><div className="mm-avatar mm-header-avatar">{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</div></div><button className="mm-create" onClick={openWorkspace}><Plus size={19} /> Create New Mind Map</button></div>
-      </div>
-      <div className="mm-filter-row">{filters.map(({ name, icon: Icon }) => <button key={name} className={filter === name ? 'active' : ''} aria-pressed={filter === name} onClick={() => setFilter(name)}>{Icon && <Icon size={17} />}{name}</button>)}</div>
-      <p className="mm-demo-note">Example overview · Open the workspace to see your own maps and flashcards.</p>
-      <section><SectionHeading title="Mind Maps" onClick={reset} /><div className="mm-card-grid">{visible.map(topic => <article className="mm-map-card" key={topic.title}>{topic.soon && <DueBadge />}<TopicIcon topic={topic} /><h3>{topic.subject} —<br />{topic.title}</h3><span className="mm-nodes" style={{ color: topic.color }}><Network size={14} /> {topic.nodes} Nodes</span><p>Last reviewed: {topic.reviewed}</p><button className="mm-outline" onClick={openWorkspace} aria-label={`Open mind map workspace for ${topic.title}`}>Open Map <ArrowUpRight size={16} /></button></article>)}</div>{visible.length === 0 && <p className="mm-empty">No mind maps match your search. Try another subject or keyword.</p>}</section>
-      <section><SectionHeading title="Flashcard Decks" onClick={reset} /><div className="mm-card-grid">{visible.map(topic => <article className="mm-deck-card" key={topic.title}>{topic.soon && <DueBadge />}<div className="mm-deck-identity"><TopicIcon topic={topic} small /><div><h3>{topic.title}</h3><span>{topic.cards} cards</span></div></div><div className="mm-stats"><div><span>Due</span><strong className={topic.due === 0 ? 'zero' : ''}>{topic.due}</strong></div><div><span>Mastery</span><strong style={{ color: topic.color }}>{topic.mastery}%</strong></div></div><div className="mm-progress" role="progressbar" aria-label={`${topic.title} mastery`} aria-valuenow={topic.mastery} aria-valuemin={0} aria-valuemax={100}><div style={{ width: `${topic.mastery}%`, background: topic.color }} /></div><button className="mm-outline" onClick={openWorkspace} aria-label={`Open flashcard workspace for ${topic.title}`}>Study Deck <Layers3 size={16} /></button></article>)}</div>{visible.length === 0 && <p className="mm-empty">No decks match your search.</p>}</section>
-      <section><SectionHeading title="Spaced Repetition Schedule" /><div className="mm-schedule-grid"><Schedule open={openWorkspace} /><Schedule tomorrow open={openWorkspace} /></div></section>
-    </main>
-  </div>;
+
+  return <div className="mm-page"><main className="mm-workspace">
+    {workspace ? <div className="mm-studio student-secondary student-secondary--mind-maps">
+      <button type="button" className="mm-menu" aria-label="Open navigation"><Menu size={24}/></button>
+      <button type="button" className="mm-back" onClick={() => setWorkspace(null)}><ArrowLeft size={17}/> Mind Map &amp; Flashcards</button>
+      <MapsWithCards key={`${workspace.tab}:${workspace.mapId || workspace.deck || ''}`} initialTab={workspace.tab} initialMapId={workspace.mapId} initialDeck={workspace.deck} embedded/>
+    </div> : <>
+      <header className="mm-header"><div className="mm-title-group"><button type="button" className="mm-menu" aria-label="Open navigation"><Menu size={24}/></button><div className="mm-hero-icon"><BrainCircuit size={35}/></div><div><h1>Mind Map &amp; Flashcards</h1><p>Visual learning and spaced repetition</p></div></div>
+        <div className="mm-header-actions"><div className="mm-top-actions"><label className="mm-search"><Search size={17}/><input ref={searchRef} value={query} onChange={e => setQuery(e.target.value)} placeholder="Search mind maps, decks..." aria-label="Search mind maps and decks"/><kbd>⌘ K</kbd></label></div><button type="button" className="mm-create" onClick={() => setWorkspace({tab:'map'})}><Network size={18}/> Browse Mind Maps</button></div>
+      </header>
+      <div className="mm-filter-row">{['All', ...subjects].map(name => <button type="button" key={name} className={filter === name ? 'active' : ''} aria-pressed={filter === name} onClick={() => setFilter(name)}>{name}</button>)}</div>
+      <section><div className="mm-section-heading"><h2>Mind Maps</h2><button type="button" onClick={reset}>View All <ArrowRight size={16}/></button></div><div className="mm-card-grid">{visibleMaps.map(map => <article className="mm-map-card" key={map.id}><div className="mm-topic-icon"><Network size={30}/></div><h3>{map.title}</h3><span className="mm-nodes">{map.subject || 'General'}{map.chapter ? ` · ${map.chapter}` : ''}</span><p>{map.classLevel || 'Class not specified'}</p><button type="button" className="mm-outline" onClick={() => setWorkspace({tab:'map',mapId:map.id})} aria-label={`Open map ${map.title}`}>Open Map <ArrowUpRight size={16}/></button></article>)}</div>{!visibleMaps.length && <p className="mm-empty">{maps.length ? 'No mind maps match your search.' : 'No mind maps are available for your class yet.'}</p>}</section>
+      <section><div className="mm-section-heading"><h2>Flashcard Decks</h2><button type="button" onClick={reset}>View All <ArrowRight size={16}/></button></div><div className="mm-card-grid">{visibleDecks.map(deck => <article className="mm-deck-card" key={deck.name}><div className="mm-deck-identity"><div className="mm-topic-icon small"><Layers3 size={26}/></div><div><h3>{deck.name}</h3><span>{deck.cards.length} cards · {deck.subjects.join(', ')}</span></div></div><div className="mm-stats"><div><span>Due</span><strong>{deck.due}</strong></div><div><span>Mastery</span><strong>{deck.mastery}%</strong></div></div><div className="mm-progress" role="progressbar" aria-label={`${deck.name} mastery`} aria-valuenow={deck.mastery} aria-valuemin={0} aria-valuemax={100}><div style={{width:`${deck.mastery}%`}}/></div><button type="button" className="mm-outline" onClick={() => setWorkspace({tab:'cards',deck:deck.name})} aria-label={`Study deck ${deck.name}`}>Study Deck <Layers3 size={16}/></button></article>)}</div>{!visibleDecks.length && <p className="mm-empty">{!cardsHydrated ? 'Loading your flashcards…' : decks.length ? 'No decks match your search.' : 'No flashcard decks yet. Open Cards to add or import a deck.'}</p>}<button type="button" className="mm-outline mm-open-cards" onClick={() => setWorkspace({tab:'cards'})}><BookOpen size={16}/> Open Flashcards</button></section>
+      <section><div className="mm-section-heading"><h2>Spaced Repetition Schedule</h2></div><div className="mm-schedule-grid">{[{title:'Today’s Due Cards',cards:today},{title:'Tomorrow’s Schedule',cards:dueTomorrow}].map(({title,cards}) => <article className="mm-schedule-card" key={title}><h3><CalendarDays size={18}/> {title}</h3><div className="mm-schedule-content"><div className="mm-count"><strong>{cards.length}</strong><span>across {new Set(cards.map(c => c.deck)).size} decks</span></div><div className="mm-schedule-list"><p>{cards.length ? 'Open flashcards to review your schedule.' : 'No cards scheduled.'}</p><button type="button" className="mm-outline mm-schedule-action" onClick={() => title.startsWith('Today') ? setWorkspace({tab:'cards'}) : setCurrentView('revise')}>{title.startsWith('Today') ? 'Review Now' : 'View Schedule'} <ArrowRight size={16}/></button></div></div></article>)}</div></section>
+    </>}
+  </main></div>;
 }

@@ -79,6 +79,18 @@ describe('merged Study page', () => {
     expect(screen.getByRole('dialog', { name: /Ray Optics: NCERT-to-JEE Study Guide/i })).toBeTruthy();
   });
 
+  it('embedded browser retains shelf, search, reader and reset interactions', () => {
+    const { container } = render(<StudyHub embedded initialFilters={{ shelf: 'Guides', subject: 'Physics', query: 'total internal reflection' }} />);
+    expect(container.querySelector('[data-shelf="Guides"]')?.getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: 'Open Ray Optics: NCERT-to-JEE Study Guide' }));
+    const dialog = screen.getByRole('dialog', { name: /Ray Optics: NCERT-to-JEE Study Guide/i });
+    expect(within(dialog).getByText('Start with the sign convention')).toBeTruthy();
+    fireEvent.click(within(dialog).getAllByRole('button', { name: 'Band karo' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect((screen.getByLabelText('Study material me dhoondo') as HTMLInputElement).value).toBe('');
+    expect(container.querySelector('[data-shelf="All"]')?.getAttribute('aria-pressed')).toBe('true');
+  });
+
   it('topic-level search bundled content me kaam karta hai (purana guarantee)', () => {
     render(<StudyHub />);
     fireEvent.change(screen.getByLabelText('Study material me dhoondo'), {

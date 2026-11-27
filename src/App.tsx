@@ -294,7 +294,7 @@ const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
 const FULL_HEIGHT_VIEWS = new Set<AppView>(['doubt-chat', 'chat']);
 
 const STUDENT_SECONDARY_VIEWS = new Set<AppView>([
-  'doubt-chat', 'chat', 'test-series', 'ai-tools', 'mind-maps',
+  'doubt-chat', 'chat', 'test-series', 'ai-tools',
   'institute-profile', 'test-result', 'tos', 'privacy', 'contact', 'refund',
 ]);
 
@@ -1109,7 +1109,7 @@ const AppShell: React.FC = () => {
 
   // This student design owns its navigation and workspace, rather than nesting
   // a second sidebar inside the shared application chrome.
-  if (currentView === 'mind-map-flashcards' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
+  if ((currentView === 'mind-map-flashcards' || currentView === 'mind-maps') && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
         <SyncErrorBanner />
@@ -1117,7 +1117,7 @@ const AppShell: React.FC = () => {
         <BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
-          <Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense>
+          <Suspense fallback={<ViewFallback fill />}><MindMapFlashcards key={currentView} startInWorkspace={currentView === 'mind-maps'} /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator />
         <AuthModal />

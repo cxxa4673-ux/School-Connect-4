@@ -11,3 +11,19 @@
 @media(max-width:1050px){.mm-sidebar{position:fixed;z-index:50;inset:0 auto 0 0;transform:translateX(-100%);transition:transform .2s}.mm-sidebar.open{transform:translateX(0)}.mm-backdrop{display:block;position:fixed;z-index:49;inset:0;border:0;background:#0009}.mm-menu,.mm-close{display:block}.mm-title-group{align-items:center}.mm-search{width:min(392px,38vw)}}
 @media(max-width:700px){.mm-workspace{padding:20px 16px 30px}.mm-header{gap:18px}.mm-title-group{gap:10px}.mm-hero-icon{width:48px;height:48px}.mm-hero-icon svg{width:27px}.mm-title-group h1{font-size:21px;line-height:26px;white-space:normal;margin:0 0 4px}.mm-title-group p{font-size:13px;line-height:18px}.mm-header-actions{width:100%;min-width:0;align-items:stretch}.mm-top-actions{gap:14px}.mm-search{width:auto;flex:1}.mm-create{align-self:flex-end;height:40px;min-width:220px}.mm-filter-row{margin-top:16px;gap:8px}.mm-filter-row button{padding:0 11px;font-size:13px}.mm-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.mm-schedule-grid{grid-template-columns:1fr}.mm-schedule-card{min-height:184px}.mm-schedule-content{gap:15px}.mm-schedule-list{flex:1.5}.mm-schedule-row{font-size:12px}.mm-count span{font-size:12px}}
 @media(max-width:400px){.mm-card-grid{grid-template-columns:1fr}.mm-map-card,.mm-deck-card{max-width:none}.mm-donut{width:65px;height:65px}.mm-donut:after{inset:13px}.mm-schedule-content{gap:10px}.mm-schedule-action{width:145px}.mm-count{min-width:75px}.mm-schedule-card{padding:15px}.mm-header-avatar,.mm-bell{display:none}}
+/* Reader and card studio stay inside the same student workspace. */
+.mm-studio.student-secondary { height:auto; min-height:100%; overflow:visible; padding:0; background:transparent; }
+.mm-back { display:inline-flex; align-items:center; gap:8px; color:#80bdff; background:#0b1c31; border:1px solid #29415e; border-radius:10px; padding:9px 13px; margin-bottom:18px; }
+.mm-open-cards { margin-top:14px; padding:10px 14px; }
+.mm-studio [data-testid="maps-with-cards"] > .rounded-2xl { background:linear-gradient(110deg,#102b47,#101d33)!important; border-color:#29435e!important; box-shadow:none; }
+.mm-studio [data-testid="maps-with-cards"] h1 { font-weight:700; }
+html.light .mm-studio [data-testid="maps-with-cards"] > .rounded-2xl { background:linear-gradient(110deg,#e5f2ff,#fff)!important; border-color:#c8d8e9!important; color:#17243b!important; }
+html.light .mm-studio [data-testid="maps-with-cards"] > .rounded-2xl h1,html.light .mm-studio [data-testid="maps-with-cards"] > .rounded-2xl p { color:#17243b!important; }
+html.light .mm-back { background:#fff; color:#1d4ed8; border-color:#cbd5e1; }
+.mm-topic-icon { color:#79b6ff; background:#153454; }
+.mm-map-card,.mm-deck-card { height:auto; min-height:233px; }
+.mm-map-card h3 { height:auto; min-height:44px; overflow-wrap:anywhere; }
+.mm-nodes,.mm-deck-identity h3,.mm-deck-identity span { overflow-wrap:anywhere; }
+.mm-deck-identity { height:auto; min-height:68px; }
+.mm-progress div { background:#3b82f6; }
+html.light .mm-topic-icon { color:#1d4ed8; background:#e8f2ff; }

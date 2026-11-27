@@ -436,7 +436,7 @@ export const Sidebar: React.FC = () => {
     <nav id={`${headingId}-list`} hidden={isGroupCollapsed(headingId)} aria-labelledby={headingId} className="space-y-0.5">
       {items.map((item) => {
         const Icon = item.icon;
-        const isActive = currentView === item.id;
+        const isActive = currentView === item.id || (currentUser.role === 'student' && item.id === 'mind-map-flashcards' && currentView === 'mind-maps');
         return (
           <Button
             key={item.id + item.label}
