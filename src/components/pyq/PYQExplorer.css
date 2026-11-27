@@ -5,7 +5,7 @@
   overflow-y: auto;
   background: #050811;
   color: #f1f5f9;
-  padding: 24px 32px 48px;
+  padding: 20px 24px 40px;
   font-family: Inter, Roboto, system-ui, sans-serif;
 }
 .pyq-menu {
@@ -26,7 +26,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 16px;
-  margin-bottom: 20px;
+  margin-bottom: 14px;
 }
 .pyq-header h1 {
   margin: 0;
@@ -100,8 +100,8 @@
   align-items: center;
   gap: 8px;
   border-bottom: 1px solid #1e293b;
-  padding-bottom: 12px;
-  margin-bottom: 24px;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
 }
 .pyq-tabs button {
   border: 1px solid transparent;
@@ -118,10 +118,10 @@
   color: #fff;
 }
 .pyq-subject-section {
-  margin-bottom: 32px;
+  margin-bottom: 20px;
 }
 .pyq-section-heading {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
 }
 .pyq-section-heading h2 {
   margin: 0;
@@ -144,6 +144,7 @@
   padding: 20px;
 }
 .pyq-subject-card {
+  padding: 16px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -157,7 +158,7 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
+  margin-bottom: 12px;
 }
 .pyq-subject-identity {
   display: flex;
@@ -169,8 +170,8 @@
   display: grid;
   place-items: center;
   flex: none;
-  width: 56px;
-  height: 56px;
+  width: 48px;
+  height: 48px;
   border: 1px solid;
   border-radius: 12px;
 }
@@ -259,7 +260,7 @@
   font-weight: 500;
 }
 .pyq-explore {
-  margin-top: 16px;
+  margin-top: 10px;
 }
 .pyq-emerald .pyq-explore {
   color: #34d399;
@@ -289,116 +290,117 @@
   gap: 16px;
 }
 .pyq-paper-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 16px;
+  padding: 18px 20px;
+  background: #0f172a;
 }
-.pyq-paper-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 12px;
+.pyq-paper-details {
+  min-width: 0;
+  border-right: 1px solid #1e293b;
+  padding-right: 16px;
 }
 .pyq-paper-head h3 {
-  margin: 0;
+  margin: 0 0 8px;
   color: #fff;
   font-size: 17px;
   font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.pyq-paper-head p {
+  margin-top: 7px;
 }
 .pyq-shift {
+  display: inline-block;
   border: 1px solid #a855f759;
   background: #a855f726;
   color: #d8b4fe;
   border-radius: 999px;
-  padding: 4px 12px;
+  padding: 3px 10px;
   font-size: 12px;
-  white-space: nowrap;
+  line-height: 1.2;
 }
 .pyq-shift-morning {
   background: #f59e0b1a;
   color: #fcd34d;
   border-color: #f59e0b59;
 }
-.pyq-paper-middle {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-}
 .pyq-paper-subjects {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
+  margin-top: 10px;
 }
 .pyq-paper-subjects span {
   border: 1px solid;
-  border-radius: 8px;
-  padding: 4px 10px;
+  border-radius: 999px;
+  padding: 3px 9px;
   font-size: 12px;
   font-weight: 500;
 }
 .pyq-paper-progress {
-  min-width: 175px;
-  flex: 1;
-  max-width: 225px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
 }
 .pyq-paper-progress p {
-  margin: 0 0 8px;
-  text-align: right;
-  font-size: 14px;
+  margin: 0;
+  text-align: left;
+  font-size: 13px;
   font-weight: 600;
   color: #fff;
 }
 .pyq-not-started {
-  padding: 6px;
-  border-radius: 8px;
-  background: #33415cb3;
-  border: 1px solid #64748b4d;
-  color: #e2e8f0;
-  text-align: center;
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #94a3b8;
   font-size: 12px;
+  line-height: 1.2;
 }
 .pyq-segments {
   display: flex;
-  height: 6px;
+  width: 100%;
+  height: 8px;
 }
-.pyq-segments .correct {
-  background: #22d3ee;
-}
-.pyq-segments .wrong {
-  background: #fb7185;
-}
+.pyq-segments .correct { background: #10b981; }
+.pyq-segments .wrong { background: #f43f5e; }
 .pyq-paper-results {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 8px;
+  gap: 4px 10px;
   color: #94a3b8;
-  font-size: 11px;
+  font-size: 12px;
 }
-.pyq-paper-results span:before {
-  content: "• ";
-  color: #34d399;
-}
-.pyq-paper-results span:nth-child(2):before {
-  color: #fb7185;
-}
-.pyq-paper-results span:nth-child(3):before {
-  color: #94a3b8;
-}
+.pyq-paper-results span { white-space: nowrap; }
+.pyq-paper-results span:before { content: "• "; color: #10b981; }
+.pyq-paper-results span:nth-child(2):before { color: #f43f5e; }
+.pyq-paper-results span:nth-child(3):before { color: #94a3b8; }
 .pyq-paper-actions {
   display: flex;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
 }
-.pyq-paper-actions .pyq-primary {
-  padding: 10px 24px;
-}
+.pyq-paper-actions .pyq-primary,
 .pyq-paper-actions .pyq-secondary {
-  padding: 10px 32px;
+  min-height: 36px;
+  padding: 7px 9px;
+  gap: 6px;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 12px;
+  font-weight: 600;
 }
+.pyq-paper-actions .pyq-secondary { background: #1e293b; }
 .pyq-empty {
   padding: 18px;
   border: 1px solid #1e293b;
@@ -487,6 +489,10 @@ html.light .pyq-purple .pyq-accuracy {
   background: #faf5ff;
   color: #7e22ce;
 }
+html.light .pyq-shift-morning { background: #fff7e6; color: #9a5800; border-color: #e7bc6a; }
+html.light .pyq-shift-evening { background: #f3edff; color: #6d28d9; border-color: #c4a5f4; }
+html.light .pyq-paper-details { border-color: #d4deeb; }
+html.light .pyq-paper-actions .pyq-secondary { background: #edf2f8; }
 html.light .pyq-not-started {
   background: #edf2f8;
   color: #475569;
@@ -501,12 +507,10 @@ html.light .pyq-primary {
   color: white;
 }
 @media (max-width: 1100px) {
-  .pyq-subject-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-  .pyq-paper-grid {
-    grid-template-columns: 1fr;
-  }
+  .pyq-subject-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 900px) {
+  .pyq-paper-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 767px) {
   .pyq-workspace {
@@ -521,10 +525,8 @@ html.light .pyq-primary {
   .pyq-header-actions {
     width: 100%;
   }
-  .pyq-paper-progress {
-    max-width: none;
-  }
-  .pyq-paper-head {
-    flex-wrap: wrap;
-  }
+}
+@media (max-width: 390px) {
+  .pyq-paper-card { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
+  .pyq-paper-details { border-right: 0; border-bottom: 1px solid #1e293b; padding: 0 0 12px; }
 }

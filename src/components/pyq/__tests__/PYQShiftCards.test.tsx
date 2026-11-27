@@ -181,15 +181,23 @@ describe('PYQ shift practice cards & Analytics status handoff', () => {
     expect(within(papersSection).queryByRole('button', { name: /Mock Test/i })).toBeNull();
   });
 
-  it('connects header actions, tab switching and paper expansion to real flows', () => {
+  it('shows every available shift and year without a collapsed limit, and keeps header actions working', () => {
+    app.questions.push(...buildShiftPaper('2026 Apr 03 Shift 1'));
     app.questions.push(...buildShiftPaper('2025 Jan 01 Shift 1').map(q => ({ ...q, year: 2025 })));
     render(<PreparationProvider><PYQExplorer /></PreparationProvider>);
-    expect(screen.getByText(/225 questions · 2025 – 2026/)).toBeTruthy();
-    expect(screen.queryByText('2025 Jan 01 · Shift 1')).toBeNull();
-    fireEvent.click(screen.getByRole('button', { name: /View All/ }));
+    expect(screen.getByText(/300 questions · 2025 – 2026/)).toBeTruthy();
+    expect(screen.getByText('2026 Apr 03 · Shift 1')).toBeTruthy();
     expect(screen.getByText('2025 Jan 01 · Shift 1')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Show less' }));
-    expect(screen.queryByText('2025 Jan 01 · Shift 1')).toBeNull();
+    expect(within(screen.getByLabelText('Papers by year')).getAllByRole('button', { name: 'Practice' })).toHaveLength(4);
+    const card = screen.getByText('2025 Jan 01 · Shift 1').closest('article')!;
+    expect(within(card).getByText('Not Started')).toBeTruthy();
+    expect(within(card).getByText('0 Correct')).toBeTruthy();
+    expect(within(card).getByText('0 Wrong')).toBeTruthy();
+    expect(within(card).getByText('75 Left')).toBeTruthy();
+    expect(within(card).getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0');
+    fireEvent.click(within(card).getByRole('button', { name: 'Practice' }));
+    expect(app.startCBTTest).toHaveBeenCalledTimes(1);
+    expect(app.startCBTTest.mock.calls[0][0].questions.every((q: Question) => q.year === 2025)).toBe(true);
     fireEvent.change(screen.getByLabelText('Target exam'), { target: { value: 'NEET UG' } });
     expect(app.enrollExam).toHaveBeenCalledWith('NEET UG');
     fireEvent.click(screen.getByRole('button', { name: /JEE Main Target/ }));

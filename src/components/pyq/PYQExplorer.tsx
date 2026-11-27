@@ -168,7 +168,6 @@ export const PYQExplorer: React.FC = () => {
     return { t: 'home' };
   });
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
-  const [showAllPapers, setShowAllPapers] = useState(false);
   const [builderOpen, setBuilderOpen] = useState(false);
   // Escape closes the test builder.
   useEscapeClose(builderOpen, () => setBuilderOpen(false));
@@ -196,7 +195,6 @@ export const PYQExplorer: React.FC = () => {
     lastExamRef.current = selectedExam;
     setLevel({ t: 'home' });
     setStatsTarget(null);
-    setShowAllPapers(false);
   }, [selectedExam]);
   const effectiveExam = useMemo(() => {
     if (String(selectedExam) === 'All') return 'All';
@@ -604,11 +602,7 @@ export const PYQExplorer: React.FC = () => {
   const yearRange = yearSections.length
     ? `${yearSections[yearSections.length - 1].year} – ${yearSections[0].year}`
     : null;
-  const sections = showAllPapers
-    ? yearSections
-    : yearSections
-        .slice(0, 1)
-        .map((section) => ({ ...section, papers: section.papers.slice(0, 2) }));
+
 
   return (
     <div className="pyq-home">
@@ -796,131 +790,85 @@ export const PYQExplorer: React.FC = () => {
             )}
           </section>
           <section aria-label="Papers by year" className="pyq-papers">
-            {sections.map((section) => (
+            {yearSections.map((section) => (
               <div key={section.year} className="pyq-year">
                 <div className="pyq-papers-heading">
                   <div className="pyq-section-heading">
                     <h2>{section.year} Shift Papers</h2>
                     <p>
-                      {
-                        yearSections.find((y) => y.year === section.year)
-                          ?.papers.length
-                      }{' '}
-                      papers · {section.total.toLocaleString()} Qs
+                      {section.papers.length} papers · {section.total.toLocaleString()} Qs
                     </p>
                   </div>
-                  {!showAllPapers &&
-                    (yearSections.length > 1 ||
-                      section.papers.length <
-                        (yearSections[0]?.papers.length || 0)) && (
-                      <button
-                        type="button"
-                        className="pyq-view-all"
-                        onClick={() => setShowAllPapers(true)}
-                      >
-                        View All <ArrowRight size={16} />
-                      </button>
-                    )}
+
                 </div>
                 <div className="pyq-paper-grid">
                   {section.papers.map((paper) => {
                     const badge = paperShiftBadge(paper.label, paper.shift);
                     return (
                       <article key={paper.label} className="pyq-paper-card">
-                        <div className="pyq-paper-head">
-                          <div>
-                            <h3 title={paper.label}>
-                              {formatPaperTitle(paper.label)}
-                            </h3>
+                        <div className="pyq-paper-details">
+                          <div className="pyq-paper-head">
+                            <h3 title={paper.label}>{formatPaperTitle(paper.label)}</h3>
+                            {badge && (
+                              <span className={`pyq-shift pyq-shift-${badge.kind}`}>
+                                {badge.text}
+                              </span>
+                            )}
                             <p>
-                              {paper.count} Questions · {paper.totalMarks} Marks
-                              · {paper.subjects} Subjects
+                              {paper.count} Questions · {paper.totalMarks} Marks · {paper.subjects} Subjects
                             </p>
                           </div>
-                          {badge && (
-                            <span
-                              className={`pyq-shift pyq-shift-${badge.kind}`}
-                            >
-                              {badge.text}
-                            </span>
-                          )}
-                        </div>
-                        <div className="pyq-paper-middle">
                           <div className="pyq-paper-subjects">
                             {paper.subjectCounts.map((entry) => (
-                              <span
-                                key={entry.subject}
-                                className={subjectAccent[entry.subject]?.chip}
-                              >
-                                {shortPaperSubjectLabel(entry.subject)} ·{' '}
-                                {entry.count}
+                              <span key={entry.subject} className={subjectAccent[entry.subject]?.chip}>
+                                {shortPaperSubjectLabel(entry.subject)} · {entry.count}
                               </span>
                             ))}
                           </div>
-                          <div className="pyq-paper-progress">
-                            <p>
-                              <strong>
-                                {paper.solved} / {paper.count}
-                              </strong>{' '}
-                              Solved ({paper.solvedPct}%)
-                            </p>
-                            {paper.accuracy === null ? (
-                              <div className="pyq-not-started">Not Started</div>
-                            ) : (
-                              <>
-                                <div
-                                  className="pyq-segments"
-                                  role="progressbar"
-                                  aria-label={`${paper.label} solve progress`}
-                                  aria-valuemin={0}
-                                  aria-valuemax={paper.count}
-                                  aria-valuenow={paper.solved}
-                                >
-                                  <span
-                                    className="correct"
-                                    style={{
-                                      width: `${(paper.correct / paper.count) * 100}%`,
-                                    }}
-                                  />
-                                  <span
-                                    className="wrong"
-                                    style={{
-                                      width: `${(paper.wrong / paper.count) * 100}%`,
-                                    }}
-                                  />
-                                </div>
-                                <div className="pyq-paper-results">
-                                  <span>{paper.correct} Correct</span>
-                                  <span>{paper.wrong} Wrong</span>
-                                  <span>{paper.left} Left</span>
-                                </div>
-                                <span className="sr-only">
-                                  {paper.accuracy}% Accuracy
-                                </span>
-                              </>
-                            )}
-                          </div>
                         </div>
-                        <div className="pyq-paper-actions">
-                          <button
-                            type="button"
-                            className="pyq-primary"
-                            onClick={() => runPaper(section.year, paper)}
-                            onMouseEnter={() =>
-                              prefetchPaper(section.year, paper)
-                            }
-                            onFocus={() => prefetchPaper(section.year, paper)}
+                        <div className="pyq-paper-progress">
+                          <p>
+                            <strong>{paper.solved} / {paper.count}</strong>{' '}
+                            Solved ({paper.solvedPct}%)
+                          </p>
+                          <div className="pyq-not-started">
+                            {paper.accuracy === null ? 'Not Started' : `${paper.accuracy}% Accuracy`}
+                          </div>
+                          <div
+                            className="pyq-segments"
+                            role="progressbar"
+                            aria-label={`${paper.label} solve progress`}
+                            aria-valuemin={0}
+                            aria-valuemax={paper.count}
+                            aria-valuenow={paper.solved}
                           >
-                            <Play size={14} fill="currentColor" /> Practice
-                          </button>
-                          <button
-                            type="button"
-                            className="pyq-secondary"
-                            aria-label={`${paper.label} stats`}
-                            onClick={() => openPaperStats(section.year, paper)}
-                          >
-                            Stats
-                          </button>
+                            <span className="correct" style={{ width: `${(paper.correct / paper.count) * 100}%` }} />
+                            <span className="wrong" style={{ width: `${(paper.wrong / paper.count) * 100}%` }} />
+                          </div>
+                          <div className="pyq-paper-results">
+                            <span>{paper.correct} Correct</span>
+                            <span>{paper.wrong} Wrong</span>
+                            <span>{paper.left} Left</span>
+                          </div>
+                          <div className="pyq-paper-actions">
+                            <button
+                              type="button"
+                              className="pyq-primary"
+                              onClick={() => runPaper(section.year, paper)}
+                              onMouseEnter={() => prefetchPaper(section.year, paper)}
+                              onFocus={() => prefetchPaper(section.year, paper)}
+                            >
+                              <Play size={14} fill="currentColor" /> Practice
+                            </button>
+                            <button
+                              type="button"
+                              className="pyq-secondary"
+                              aria-label={`${paper.label} stats`}
+                              onClick={() => openPaperStats(section.year, paper)}
+                            >
+                              <BarChart3 size={14} aria-hidden="true" /> Stats
+                            </button>
+                          </div>
                         </div>
                       </article>
                     );
@@ -934,15 +882,7 @@ export const PYQExplorer: React.FC = () => {
                 questions sync.
               </p>
             )}
-            {showAllPapers && (
-              <button
-                type="button"
-                className="pyq-view-all"
-                onClick={() => setShowAllPapers(false)}
-              >
-                Show less
-              </button>
-            )}
+
           </section>
         </>
       )}
