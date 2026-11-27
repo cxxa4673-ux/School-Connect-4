@@ -2,6 +2,8 @@ import React from 'react';
 import { useApp } from '../../context/AppContext';
 import { Sidebar } from './Sidebar';
 import './StudentNavigationFrame.css';
+import './studentLightGenerated.css';
+import './studentLightDashboard.css';
 
 /**
  * Reuse the app's original navigation for the standalone student screens.
