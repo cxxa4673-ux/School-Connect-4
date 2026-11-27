@@ -6,7 +6,7 @@ import { button, PrepSyncNotice } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
 import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
-import { TestSeriesList } from '../test-engine/TestSeriesList';
+import { PYQMockTests } from './PYQMockTests';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
 import { dropRetiredRecords } from '../../lib/retiredContent';
@@ -693,7 +693,7 @@ export const PYQExplorer: React.FC = () => {
         </button>
       </div>
       {tab === 'mocks' ? (
-        <TestSeriesList source="prep" />
+        <PYQMockTests />
       ) : (
         <>
           {directoryQuestions.length === 0 && (

@@ -530,3 +530,29 @@ html.light .pyq-primary {
   .pyq-paper-card { grid-template-columns: 1fr; gap: 12px; padding: 16px; }
   .pyq-paper-details { border-right: 0; border-bottom: 1px solid #1e293b; padding: 0 0 12px; }
 }
+
+/* Mock catalogue — shares the explorer header and compact paper layout. */
+.pyq-mock-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:20px; }
+.pyq-mock-filters { display:flex; flex-wrap:wrap; gap:8px; }
+.pyq-mock-filters button { border:1px solid #334155; border-radius:999px; background:#0d1322; color:#cbd5e1; padding:7px 15px; font-size:12px; font-weight:600; }
+.pyq-mock-filters button.active { background:#2563eb; border-color:#2563eb; color:white; box-shadow:0 0 16px #2563eb55; }
+.pyq-mock-search { display:flex; align-items:center; gap:8px; width:270px; max-width:100%; background:#0b1120; border:1px solid #1e293b; color:#94a3b8; border-radius:12px; padding:9px 12px; }
+.pyq-mock-search:focus-within { border-color:#3b82f6; }
+.pyq-mock-search input { min-width:0; width:100%; outline:0; border:0; background:transparent; color:#f1f5f9; font-size:13px; }
+.pyq-mock-summary { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-bottom:20px; }
+.pyq-mock-summary > div { background:#0b101d; border:1px solid #1e293b; border-radius:12px; padding:12px 16px; display:flex; align-items:center; gap:12px; min-width:0; }
+.pyq-mock-summary p { margin:0; font-size:14px; color:#cbd5e1; }.pyq-mock-summary strong { color:#fff; }
+.pyq-mock-summary-icon { display:grid; place-items:center; width:30px; height:30px; flex:none; border-radius:8px; background:#0c344e; color:#38bdf8; }.pyq-mock-summary-icon.green { background:#06382b; color:#34d399; }.pyq-mock-summary-icon.purple { background:#39245f; color:#c084fc; }
+.pyq-mock-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+.pyq-mock-card { min-width:0; background:#0b101d; border:1px solid #1e293b; border-radius:16px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
+.pyq-mock-card h3 { font-size:17px; line-height:1.4; font-weight:700; color:#fff; margin:0 0 8px; overflow-wrap:anywhere; }
+.pyq-mock-badge { display:inline-block; border:1px solid #0e7490; border-radius:999px; background:#083344; color:#67e8f9; font-size:12px; padding:3px 10px; }.pyq-mock-badge.green { background:#052e23; border-color:#047857; color:#6ee7b7; }.pyq-mock-badge.amber { background:#3b2706; border-color:#a16207; color:#fcd34d; }.pyq-mock-badge.purple { background:#301651; border-color:#7e22ce; color:#d8b4fe; }
+.pyq-mock-meta,.pyq-mock-status { color:#94a3b8; font-size:12px; margin:10px 0 0; }.pyq-mock-subjects { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }.pyq-mock-subjects span { color:#a5d8fa; border:1px solid #285b79; background:#0b2739; font-size:12px; border-radius:8px; padding:5px 9px; }
+.pyq-mock-result { margin-top:16px; }.pyq-mock-result p { margin:0 0 10px; color:#f1f5f9; font-size:14px; font-weight:600; }.pyq-mock-progress { height:8px; background:#1e293b; border-radius:99px; overflow:hidden; }.pyq-mock-progress span { display:block; height:100%; background:#34d399; }
+.pyq-mock-actions { display:flex; flex-wrap:wrap; gap:10px; }.pyq-mock-actions button:disabled { cursor:not-allowed; opacity:.65; }.pyq-mock-empty,.pyq-mock-notice { background:#0b101d; border:1px solid #1e293b; border-radius:14px; padding:25px; text-align:center; color:#cbd5e1; }.pyq-mock-empty p { font-size:13px; color:#94a3b8; margin:6px 0 0; }.pyq-mock-notice { display:flex; justify-content:space-between; gap:12px; margin-bottom:16px; padding:12px; text-align:left; }.pyq-mock-notice button,.pyq-mock-collections > button { color:#60a5fa; }
+.pyq-mock-pager { margin-top:16px; }.pyq-mock-collections { margin-top:20px; }.pyq-mock-collections > button { font-size:13px; font-weight:600; margin-bottom:12px; }
+html.light .pyq-mock-filters button,html.light .pyq-mock-search,html.light .pyq-mock-summary > div,html.light .pyq-mock-card,html.light .pyq-mock-empty,html.light .pyq-mock-notice { background:#fff; border-color:#cbd5e1; color:#334155; }
+html.light .pyq-mock-filters button.active { background:#2563eb; border-color:#2563eb; color:#fff; }.light .pyq-mock-search input,.light .pyq-mock-summary strong,.light .pyq-mock-card h3,.light .pyq-mock-result p { color:#17233d; }.light .pyq-mock-summary p,.light .pyq-mock-meta,.light .pyq-mock-status,.light .pyq-mock-empty p { color:#536781; }
+html.light .pyq-mock-badge { background:#ecf9ff; color:#075985; border-color:#7dd3fc; }html.light .pyq-mock-badge.green { background:#ecfdf5; color:#047857; border-color:#6ee7b7; }html.light .pyq-mock-badge.amber { background:#fffbeb; color:#92400e; border-color:#fcd34d; }html.light .pyq-mock-badge.purple { background:#faf5ff; color:#6b21a8; border-color:#d8b4fe; }html.light .pyq-mock-subjects span { color:#075985; background:#f0f9ff; border-color:#a5d4ee; }
+@media(max-width:900px) { .pyq-mock-grid { grid-template-columns:1fr; } }
+@media(max-width:767px) { .pyq-mock-summary { grid-template-columns:1fr; gap:8px; }.pyq-mock-search { width:100%; }.pyq-mock-card { padding:16px; } }
