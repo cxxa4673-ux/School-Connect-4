@@ -113,6 +113,8 @@ vi.mock('../../services/authService', () => ({
   sendDeleteAccountCode: vi.fn(async () => ({ ok: true })),
 }));
 
+vi.mock('../../components/layout/StudentNavigationFrame', () => ({ StudentNavigationFrame: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
+
 import { ProfileModal } from '../../components/modals/ProfileModal';
 import { Navbar } from '../../components/layout/Navbar';
 import { beginWrite } from '../writeStatus';
@@ -668,4 +670,99 @@ describe('ProfileModal', () => {
     expect(screen.getByRole('status').textContent).toContain('Cloud sync is not confirmed yet');
   });
 
+});
+
+describe('student profile settings workspace', () => {
+  beforeEach(() => {
+    cleanup();
+    localStorage.clear();
+    state.isOpen = true;
+    state.storageMode = 'local';
+    state.currentUser = makeUser({ standardClass: 'Class 12', targetExam: 'JEE Main', enrolledExams: ['JEE Main'] });
+    state.updateUserProfile = vi.fn();
+    state.setIsProfileModalOpen = vi.fn();
+    state.setCurrentView = vi.fn();
+  });
+  it('edits real profile and exam tracks through the existing guarded save path', () => {
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    expect((screen.getByLabelText('Email') as HTMLInputElement).readOnly).toBe(true);
+    fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'New Name' } });
+    fireEvent.click(screen.getByRole('button', {name: 'NEET UG'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Save Changes'}));
+    expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({ name: 'New Name', enrolledExams: ['JEE Main', 'NEET UG'] }));
+    expect(screen.getByText(/updated on this device/i)).toBeTruthy();
+  });
+  it('clears entrance exam tracks when a younger class is selected', () => {
+    state.classes = ['Class 8', 'Class 11', 'Class 12'];
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.change(screen.getByLabelText('Current Class'), {target:{value:'Class 8'}});
+    expect(screen.getByText(/Class 1–8 uses the school/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({standardClass:'Class 8', enrolledExams:[], targetExam:'Boards'}));
+    state.classes = ['Class 11', 'Class 12'];
+  });
+  it('reports cloud sync failure and offers retry in the workspace', () => {
+    state.storageMode = 'supabase';
+    let finish!: ReturnType<typeof beginWrite>;
+    state.updateUserProfile = vi.fn(() => { finish = beginWrite(`currentUser:${state.currentUser.id}`); });
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.change(screen.getByLabelText('Full Name'), {target:{value:'Cloud draft'}});
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    act(() => finish('error'));
+    expect(screen.getByRole('status').textContent).toContain('cloud sync failed');
+    fireEvent.click(screen.getByRole('button', {name:'Retry cloud sync'}));
+    expect(state.updateUserProfile).toHaveBeenLastCalledWith({});
+  });
+  it('uses persisted scheduler preferences and the real theme controls', () => {
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', {name:'Notifications'}));
+    const toggle=screen.getByRole('switch', {name:'Daily study reminder'});
+    expect(toggle.getAttribute('aria-checked')).toBe('true'); expect(toggle.textContent).toBe('On');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-checked')).toBe('false'); expect(toggle.textContent).toBe('Off');
+    expect(JSON.parse(localStorage.getItem('sc_notification_prefs') || '{}').daily_reminder).toBe(false);
+    fireEvent.change(screen.getByLabelText('Start'), {target:{value:'21:30'}});
+    expect(JSON.parse(localStorage.getItem('sc_notification_prefs') || '{}').quiet_hours_start).toBe('21:30');
+    fireEvent.click(screen.getByRole('button', {name:'Appearance & Theme'}));
+    fireEvent.click(screen.getByRole('button', {name:/Day Mode/}));
+    expect(document.documentElement.classList.contains('light')).toBe(true);
+    expect(screen.queryByText('System Default')).toBeNull();
+  });
+  it('opens account security inside the new settings and supports the existing password form', () => {
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', {name:'Account'}));
+    expect(screen.getByText('riya.verma@gmail.com')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Open account security'}));
+    expect(screen.queryByRole('dialog', {name:'My School-Connect Profile'})).toBeNull();
+    expect(screen.getByText('Account Security & Password')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Change Password'}));
+    expect(screen.getByLabelText('Current password')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Close account security'}));
+    expect(screen.queryByLabelText('Current password')).toBeNull();
+  });
+  it('lets accounts without a verification method cancel the deletion flow', () => {
+    state.currentUser = makeUser({email:'',phone:''});
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button',{name:'Account'}));
+    fireEvent.click(screen.getByRole('button',{name:'Delete My Account'}));
+    expect(screen.getByText(/no email, phone number or password/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Cancel'}));
+    expect(screen.getByRole('button',{name:'Delete My Account'})).toBeTruthy();
+    expect(state.deleteCurrentUserData).not.toHaveBeenCalled();
+  });
+  it('offers verified account deletion directly from settings, never before proof', async () => {
+    state.deleteCurrentUserData = vi.fn(async () => ({ok:true}));
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', {name:'Account'}));
+    fireEvent.click(screen.getByRole('button', {name:'Delete My Account'}));
+    expect(state.deleteCurrentUserData).not.toHaveBeenCalled();
+    expect(screen.getByText(/permanently deletes your account/i)).toBeTruthy();
+    fireEvent.click(screen.getByText(/Email OTP code/i));
+    fireEvent.click(screen.getByRole('button', {name:'Send the code'}));
+    const input=await screen.findByLabelText('6-digit deletion code');
+    expect((screen.getByRole('button', {name:'Verify & Delete My Account'}) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(input,{target:{value:'123456'}});
+    fireEvent.click(screen.getByRole('button', {name:'Verify & Delete My Account'}));
+    await waitFor(()=>expect(state.deleteCurrentUserData).toHaveBeenCalledWith({kind:'otp',channel:'email',contact:'riya.verma@gmail.com',code:'123456'}));
+  });
 });

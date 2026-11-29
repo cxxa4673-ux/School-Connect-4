@@ -38,7 +38,7 @@ export const ALL_APP_VIEWS = [
   // popstate handler and by the boot read of the address bar (it renders the
   // console's default tab instead, with no error anywhere).
   'institution-attendance', 'institution-timetable', 'ai-tools',
-  'mind-maps', 'analytics', 'friends', 'study-groups', 'forum',
+  'mind-maps', 'mind-map-flashcards', 'analytics', 'friends', 'study-groups', 'forum',
   'book-store', 'seller-panel',
   // Institute Discovery (main): the public directory + one institute's public
   // profile (open for every signed-in role AND for logged-out visitors), the
@@ -83,7 +83,7 @@ export const ROLE_HOME: Record<UserRole, AppView> = {
 const STUDENT_ONLY: AppView[] = [
   'dashboard', 'study', 'revise', 'pyq', 'ncert',
   'book-store',
-  'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'analytics',
+  'bookmarks', 'daily-goals', 'ai-tools', 'mind-maps', 'mind-map-flashcards', 'analytics',
   'friends', 'study-groups',
 ];
 const TEST_VIEWS: AppView[] = ['test-series', 'history', 'test-result', 'cbt-engine', 'cbt-live'];

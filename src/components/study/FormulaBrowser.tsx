@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Brain, ChevronRight, Network, Search, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
+import { ArrowLeft, Bookmark, BookOpen, Brain, FileText, Network, Search, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
 import { useChapterKnowledge, type ChapterKnowledge } from '../../data/chapterKnowledge';
@@ -16,6 +16,8 @@ import { Button } from '../ui/Button';
 
 interface FormulaBrowserProps {
   focusKnowledgeId?: string | null;
+  initialSubject?: string;
+  initialQuery?: string;
   /** Jump to the flashcard deck for this chapter (adds it first if needed). */
   onOpenDeck: (knowledgeId: string) => void;
   /** Jump to the short notes of this chapter. */
@@ -26,6 +28,8 @@ interface FormulaBrowserProps {
   showGeneral?: boolean;
 }
 
+const scopedInitialSubject = (subject?: string): SubjectName | 'All' => (['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'].includes(subject || '') ? subject as SubjectName : 'All');
+
 const SUBJECT_TONE: Record<string, string> = {
   Physics: 'text-blue-300',
   Chemistry: 'text-emerald-300',
@@ -33,8 +37,18 @@ const SUBJECT_TONE: Record<string, string> = {
   Biology: 'text-rose-300',
 };
 
+/** Formula sheet bookmarks are device-local and separate from question bookmarks. */
+function readFormulaBookmarks(uid: string): string[] {
+  try {
+    const value = JSON.parse(localStorage.getItem(`sc_formula_bookmarks_${uid}`) || '[]');
+    return Array.isArray(value) ? value.filter((id): id is string => typeof id === 'string') : [];
+  } catch { return []; }
+}
+
 export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   focusKnowledgeId,
+  initialSubject,
+  initialQuery,
   onOpenDeck,
   onOpenNotes,
   examScope: examScopeProp,
@@ -66,7 +80,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   );
 
   const [classFilter, setClassFilter] = useState<string>(defaultClass);
-  const [subjectFilter, setSubjectFilter] = useState<SubjectName | 'All'>('All');
+  const [subjectFilter, setSubjectFilter] = useState<SubjectName | 'All'>(() => scopedInitialSubject(initialSubject));
 
   useEffect(() => {
     setClassFilter(defaultClass);
@@ -87,18 +101,19 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   );
 
   const [selectedId, setSelectedId] = useState<string | null>(focusKnowledgeId || null);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery || '');
   const [flash, setFlash] = useState<string | null>(null);
 
+  // A chapter handoff must not silently fall back to the default class.
   useEffect(() => {
-    if (focusKnowledgeId) setSelectedId(focusKnowledgeId);
-  }, [focusKnowledgeId]);
-  useEffect(() => {
-    if (!selectedId && chapters.length) setSelectedId(chapters[0].id);
-    else if (selectedId && !chapters.some((c) => c.id === selectedId) && chapters.length) {
-      setSelectedId(chapters[0].id);
+    if (!focusKnowledgeId || !ready) return;
+    const chapter = items.find(k => k.id === focusKnowledgeId && scopedSubjects.includes(k.subject) && chapterInExam(k));
+    if (chapter) {
+      setClassFilter(chapter.classLevel);
+      setSubjectFilter('All');
+      setSelectedId(chapter.id);
     }
-  }, [chapters, selectedId]);
+  }, [focusKnowledgeId, ready, items, chapterInExam, scopedSubjects.join('|')]);
   useEffect(() => {
     if (!flash) return;
     const t = window.setTimeout(() => setFlash(null), 3600);
@@ -107,18 +122,26 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
 
   const selected = chapters.find((k) => k.id === selectedId) || null;
 
-  /** Global search across every formula (name / expression / note). */
-  const hits = useMemo(() => {
+  const [bookmarks, setBookmarks] = useState<string[]>(() => readFormulaBookmarks(uid));
+  const [savedOnly, setSavedOnly] = useState(false);
+  useEffect(() => { setBookmarks(readFormulaBookmarks(uid)); setSavedOnly(false); }, [uid]);
+  const toggleBookmark = (id: string) => {
+    const next = bookmarks.includes(id) ? bookmarks.filter(item => item !== id) : [...bookmarks, id];
+    try {
+      localStorage.setItem(`sc_formula_bookmarks_${uid}`, JSON.stringify(next));
+      setBookmarks(next);
+    } catch {
+      setFlash('Unable to save formula bookmarks on this device.');
+    }
+  };
+  const visibleChapters = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (q.length < 2) return [];
-    const out: { k: ChapterKnowledge; index: number }[] = [];
-    chapters.forEach((k) =>
-      k.formulas.forEach((f, index) => {
-        if (`${f.name} ${f.expr} ${f.note}`.toLowerCase().includes(q)) out.push({ k, index });
-      })
-    );
-    return out.slice(0, 40);
-  }, [chapters, query]);
+    return chapters.filter(k => {
+      if (savedOnly && !bookmarks.includes(k.id)) return false;
+      return !q || `${k.chapter} ${k.subject} ${(k.aliases || []).join(' ')}`.toLowerCase().includes(q) ||
+        k.formulas.some(f => `${f.name} ${f.expr} ${f.note || ''}`.toLowerCase().includes(q));
+    });
+  }, [chapters, query, savedOnly, bookmarks]);
 
   const { byKnowledge: pyqIndex } = usePyqIndex();
 
@@ -131,141 +154,25 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
     setFlash(r.added ? `${r.added} formula cards added to “${deck.deck}”.` : 'These formulas are already in your flashcards.');
   };
 
-  const grouped = useMemo(() => {
-    const bySubject = new Map<SubjectName, ChapterKnowledge[]>();
-    chapters.forEach((k) => bySubject.set(k.subject, [...(bySubject.get(k.subject) || []), k]));
-    return Array.from(bySubject.entries());
-  }, [chapters]);
-
   if (!ready) {
     return <div className="p-6 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Loading formula sheets…</div>;
   }
 
   return (
-    <div className="space-y-4" data-testid="formula-browser">
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
-        <div className="flex-1 min-w-[200px]">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2">
-            <Sigma className="w-4 h-4 text-cyan-300" /> Formula sheets — {currentExam} {classFilter !== 'All' ? `(${classFilter})` : ''}
-          </h3>
-          {!examScope.covered && showGeneral && (
-            <p className="text-xs text-amber-300/90 mt-0.5">General (JEE/NEET syllabus) sheets in your subjects — not {currentExam}-specific.</p>
-          )}
-          <p className="text-xs text-slate-400 mt-0.5">
-            {chapters.length} chapters · {chapters.reduce((n, k) => n + k.formulas.length, 0)} relations with when-to-use notes. Filter by class or subject, search or open a chapter.
-          </p>
-        </div>
-
-        {/* Class Filter Toggle */}
-        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {classOptions.map((cls) => (
-            <Button
-              variant="ghost"
-              key={cls}
-              type="button"
-              onClick={() => setClassFilter(cls)}
-              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
-                classFilter === cls ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-              }`}
-              stateful
-            >
-              {cls === 'All' ? 'All Classes' : cls}
-            </Button>
-          ))}
-        </div>
-
-        {/* Subject Filter Toggle */}
-        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Button
-              variant="ghost"
-              key={s}
-              type="button"
-              onClick={() => setSubjectFilter(s)}
-              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
-                subjectFilter === s ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-              }`}
-              stateful
-            >
-              {s}
-            </Button>
-          ))}
-        </div>
-
-        <div className="relative min-w-[180px]">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
-          <input
-            className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            placeholder="Search a formula, e.g. Nernst, torque, King's property…"
-            aria-label="Search formulas"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
+    <div className="formula-browser" data-testid="formula-browser">
+      <div className="formula-toolbar">
+        <div className="formula-search"><Search size={17}/><input aria-label="Search formulas" placeholder="Search formulas..." value={query} onChange={e => { setQuery(e.target.value); setSelectedId(null); }}/></div>
+        <div className="formula-class-filter" aria-label="Filter by class">{classOptions.map(cls => <button key={cls} type="button" aria-pressed={classFilter === cls} onClick={() => { setClassFilter(cls); setSelectedId(null); }}>{cls === 'All' ? 'All Classes' : cls}</button>)}</div>
       </div>
-
-      {flash && <div className="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">{flash}</div>}
-
-      {hits.length > 0 && (
-        <div className="p-4 rounded-2xl bg-slate-900 border border-cyan-500/30 space-y-2">
-          <div className="text-xs font-bold text-cyan-300 uppercase tracking-wide">{hits.length} matching formulas</div>
-          <ul className="space-y-1.5">
-            {hits.map(({ k, index }) => {
-              const f = k.formulas[index];
-              return (
-                <li key={`${k.id}-${index}`} className="p-2.5 rounded-lg bg-slate-950 border border-slate-800 text-xs flex flex-wrap items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <div className="text-slate-200"><span className="font-semibold">{f.name}:</span> <span className="font-mono text-cyan-200">{f.expr}</span></div>
-                    <div className="text-xs text-slate-400 mt-0.5">{f.note}</div>
-                  </div>
-                  <Button variant="ghost" type="button" onClick={() => { setSelectedId(k.id); setQuery(''); }} className={`text-xs font-semibold ${SUBJECT_TONE[k.subject]} hover:underline whitespace-nowrap`} stateful>
-                    {k.chapter} <ChevronRight className="w-3 h-3 inline" />
-                  </Button>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {chapters.length === 0 && (
-        <div className="p-8 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800 space-y-1" data-testid="formula-browser-empty">
-          <p className="text-sm font-bold text-white">No {currentExam} formula sheet to open</p>
-          <p>
-            {!examScope.covered && !showGeneral
-              ? `Formula sheets are bundled for JEE Main and NEET UG. Build a ${currentExam} sheet with AI from the notice above, or publish ${currentExam} chapters from the syllabus console.`
-              : 'No chapter matches the current class / subject filters.'}
-          </p>
-        </div>
-      )}
-
-      {chapters.length > 0 && (
-        <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
-          <aside className="p-3 rounded-2xl bg-slate-900 border border-slate-800 max-h-[70vh] overflow-y-auto custom-scrollbar space-y-3">
-            {grouped.map(([subj, list]) => (
-              <div key={subj}>
-                <div className={`text-xs font-extrabold uppercase tracking-wider px-2 mb-1 ${SUBJECT_TONE[subj]}`}>{subj}</div>
-                <ul className="space-y-0.5">
-                  {list.map((k) => (
-                    <li key={k.id}>
-                      <Button variant="ghost"
-                        type="button"
-                        onClick={() => setSelectedId(k.id)}
-                        className={`w-full text-left px-2 py-1.5 rounded-lg text-xs transition flex items-center justify-between gap-2 ${
-                          selectedId === k.id ? 'bg-cyan-600/20 text-cyan-100 border border-cyan-500/40' : 'text-slate-300 hover:bg-slate-800 border border-transparent'
-                        }`} stateful>
-                        <span className="truncate">{k.chapter}</span>
-                        <span className="text-xs font-mono text-slate-500 shrink-0">{k.formulas.length}</span>
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </aside>
-
-          {selected ? (
-            <section className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4" data-testid="formula-sheet">
+      {!examScope.covered && showGeneral && <p className="formula-caption">General (JEE/NEET syllabus) sheets in your subjects — not {currentExam}-specific.</p>}
+      <div className="formula-filters" aria-label="Filter by subject">
+        {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(subject => <button key={subject} type="button" aria-pressed={subjectFilter === subject} onClick={() => { setSubjectFilter(subject); setSelectedId(null); }}>{subject}</button>)}
+        <button type="button" aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); setSelectedId(null); }}><Bookmark size={14}/> Saved on this device ({bookmarks.length})</button>
+      </div>
+      {flash && <div className="formula-flash" role="status">{flash}</div>}
+      {selected ? <>
+        <button type="button" className="formula-back" onClick={() => setSelectedId(null)}><ArrowLeft size={16}/> All formula sheets</button>
+            <section className="formula-detail p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4" data-testid="formula-sheet">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
                   <div className={`text-xs font-bold ${SUBJECT_TONE[selected.subject]}`}>
@@ -356,11 +263,21 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
                 </Button>
               </div>
             </section>
-          ) : (
-            <div className="p-8 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800">Pick a chapter to open its formula sheet.</div>
-          )}
-        </div>
-      )}
+      </> : chapters.length === 0 ? (
+        <div className="formula-empty" data-testid="formula-browser-empty"><strong>No {currentExam} formula sheet to open</strong><p>{!examScope.covered && !showGeneral ? `Formula sheets are bundled for JEE Main and NEET UG. Build a ${currentExam} sheet with AI from the notice above, or publish ${currentExam} chapters from the syllabus console.` : 'No chapter matches the current class / subject filters.'}</p></div>
+      ) : visibleChapters.length === 0 ? (
+        <div className="formula-empty"><strong>No formula sheets match your filters.</strong><p>Try another search, subject or class{savedOnly ? ', or show all sheets' : ''}.</p></div>
+      ) : <div className="formula-grid">{visibleChapters.map(k => {
+        const q = query.trim().toLowerCase();
+        const matching = q ? k.formulas.filter(f => `${f.name} ${f.expr} ${f.note || ''}`.toLowerCase().includes(q)) : [];
+        const preview = (matching.length ? matching : k.formulas).slice(0, 3);
+        const saved = bookmarks.includes(k.id);
+        return <article className="formula-card" key={k.id} data-testid="formula-card">
+          <div className="formula-card-header"><h3>{k.chapter}</h3><span className="formula-card-meta"><span className={`revision-subject revision-subject-${k.subject.toLowerCase().replace(/[^a-z]/g, '')}`}>{k.subject}</span><span>· {k.formulas.length} formulas</span></span></div>
+          <div className="formula-preview">{preview.length ? preview.map((f, i) => <div key={i} title={f.name}>{f.expr}</div>) : <span>No formulas available for this chapter yet.</span>}</div>
+          <div className="formula-card-actions"><button type="button" onClick={() => setSelectedId(k.id)}><FileText size={16}/> Open sheet</button><button type="button" onClick={() => onOpenNotes ? onOpenNotes(k.id) : (requestStudyOpen({knowledgeId:k.id,kind:'notes'}), setCurrentView('study'))}><BookOpen size={16}/> Open Notes</button><button type="button" aria-pressed={saved} aria-label={`${saved ? 'Remove bookmark for' : 'Bookmark'} ${k.chapter}`} onClick={() => toggleBookmark(k.id)}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'}/> {saved ? 'Bookmarked' : 'Bookmark'}</button></div>
+        </article>;
+      })}</div>}
     </div>
   );
 };

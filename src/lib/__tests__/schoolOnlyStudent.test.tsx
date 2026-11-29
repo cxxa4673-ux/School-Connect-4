@@ -7,8 +7,8 @@
  * studies only for school must not be shown exam content ANYWHERE". So this
  * boots the REAL app (real providers, real lazy views, real router guard) as a
  * school-only student and walks the shell: dashboard, sidebar, navbar, mobile
- * tab, and two forced URLs. A unit test on `trackRules` cannot prove the shell
- * actually hides these; this can.
+ * tab, and two forced URLs. The PYQ link is discoverable, but the router still
+ * protects exam content until the student selects a prep exam.
  *
  * The second half pins the other half of the design: the exam SWITCH is a view
  * switch and must never rewrite the profile, while "Add another exam" is the one
@@ -101,10 +101,9 @@ describe('a school-only student is never shown exam content (real app)', () => {
     await boot({ ...SCHOOL_ONLY, standardClass: 'Graduate / Other' });
     await waitFor(() => expect(text()).toMatch(/School Only Riya/), { timeout: 30000 });
     await settle(1400);
-    expect(screen.getByRole('heading', { name: 'Student Dashboard' })).toBeTruthy();
-    expect(screen.getByTitle(/Study track: Independent study/)).toBeTruthy();
+    expect(screen.getByTestId('student-dashboard')).toBeTruthy();
+    expect(screen.queryByLabelText('Target exam')).toBeNull();
     expect(text()).not.toMatch(/School track|School \/ class study|Boards Prep Dashboard|Class 1–8 ka scope/);
-    expect(text()).toMatch(/Independent study/);
   }, 60000);
 
   it('dashboard, sidebar, navbar and mobile nav all stay on the school track', async () => {
@@ -117,20 +116,20 @@ describe('a school-only student is never shown exam content (real app)', () => {
     expect(screen.queryByText(/Solve PYQs/)).toBeNull();
     expect(screen.queryByText(/High-Yield PYQs Explorer/)).toBeNull();
     expect(screen.queryByText('Solved Papers')).toBeNull();
-    expect(text()).toMatch(/Class study/);
+    expect(screen.getByTestId('student-dashboard')).toBeTruthy();
     // …and the school-side work they DO have is on screen.
     expect(text()).toMatch(/Syllabus Tracker/);
-    expect(text()).toMatch(/Study chapters/);
+    expect(screen.getByRole('button', { name: 'Open Study' })).toBeTruthy();
 
     // ── Sidebar (absence is proven against a rail that IS rendering) ───────
     expect(text()).toMatch(/Mind Map & Flashcards/);
-    expect(text()).not.toMatch(/Previous Year Questions \(PYQs\)/);
+    // The navigation entry is discoverable, but the exam bank remains guarded.
+    expect(screen.getByRole('button', { name: 'Previous Year Questions (PYQs)' })).toBeTruthy();
     // No school linked yet → no Classroom Tests entry either.
     expect(text()).not.toMatch(/Classroom Tests/);
 
     // ── Navbar ────────────────────────────────────────────────────────────
-    expect(screen.queryByTitle('Change Target Exam')).toBeNull();
-    expect(screen.getByTitle(/Study track: Class study/)).toBeTruthy();
+    expect(screen.queryByLabelText('Target exam')).toBeNull();
   }, 60000);
 
   it('a forced ?view=pyq is refused with the TRACK reason, not an exam', async () => {
@@ -181,9 +180,7 @@ describe('the exam switch is a VIEW switch; only “Add another exam” enrols',
     expect(savedProfile().enrolledExams).toEqual(['JEE Main', 'NEET UG']);
     expect(savedProfile().targetExam).toBe('JEE Main');
 
-    fireEvent.click(await screen.findByTitle('Change Target Exam'));
-    const dropdown = (await screen.findByText('Your exams')).parentElement as HTMLElement;
-    fireEvent.click(within(dropdown).getByRole('button', { name: 'NEET UG' }));
+    fireEvent.change(await screen.findByLabelText('Target exam'), { target: { value: 'NEET UG' } });
     await settle(500);
 
     // The VIEW moved — the per-account device key is written by AppContext's
@@ -192,7 +189,7 @@ describe('the exam switch is a VIEW switch; only “Add another exam” enrols',
     expect(
       JSON.parse(localStorage.getItem(`sc_currentExam_${PREP_STUDENT.id}`) || 'null'),
     ).toBe('NEET UG');
-    expect(await screen.findByTitle('Change Target Exam')).toBeTruthy();
+    expect(await screen.findByLabelText('Target exam')).toBeTruthy();
     // …and the prep track is exactly what it was: nothing added, nothing
     // replaced. (This is the bug the old single-field design had — looking at an
     // exam used to overwrite `targetExam`, and the first cut of this change
@@ -206,9 +203,7 @@ describe('the exam switch is a VIEW switch; only “Add another exam” enrols',
     await waitFor(() => expect(text()).toMatch(/Prep Track Aarav/), { timeout: 30000 });
     await settle(1400);
 
-    fireEvent.click(await screen.findByTitle('Change Target Exam'));
-    const dropdown = (await screen.findByText('Add another exam')).parentElement as HTMLElement;
-    fireEvent.click(within(dropdown).getByRole('button', { name: 'WBJEE' }));
+    fireEvent.change(await screen.findByLabelText('Target exam'), { target: { value: 'WBJEE' } });
     await settle(600);
 
     // The new exam leads (it is the one being prepared for now) and the other

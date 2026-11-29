@@ -1,5 +1,6 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { StudentProfileOverview } from './StudentProfileOverview';
+import { StudentProfileSettings } from './StudentProfileSettings';
 import { TeacherProfileOverview } from './TeacherProfileOverview';
 import { ParentProfileOverview } from './ParentProfileOverview';
 import { InstitutionProfileOverview } from './InstitutionProfileOverview';
@@ -115,7 +116,7 @@ const labelCls =
 const inputCls =
   'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
 
-export const ProfileModal: React.FC = () => {
+export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentSettings = false }) => {
   const themeContext = useOptionalTheme();
   const theme = themeContext?.theme || 'dark';
   const setTheme = themeContext?.setTheme || (() => {});
@@ -249,6 +250,7 @@ export const ProfileModal: React.FC = () => {
 
   // Editable profile draft + the admin's institution draft.
   const [isEditing, setIsEditing] = useState(false);
+  const [advancedStudentProfile, setAdvancedStudentProfile] = useState(false);
   const [draft, setDraft] = useState<UserProfile>(currentUser);
   const [instDraft, setInstDraft] = useState<Institution>(institution);
   const [savedFlash, setSavedFlash] = useState(false);
@@ -386,7 +388,22 @@ export const ProfileModal: React.FC = () => {
     setInstDraft(institution);
     setEditError(null);
     setIsEditing(false);
+    setAdvancedStudentProfile(false);
     setSavedFlash(false);
+    setIsConfirmingDelete(false);
+    setDeleteMethod('');
+    setDeletePassword('');
+    setDeleteCode('');
+    setDeleteCodeSent(false);
+    setDeleteDevOtp('');
+    setDeleteDeliveredVia(undefined);
+    setDeleteError('');
+    setIsChangingPassword(false);
+    setCurrentPassword('');
+    setNewPassword('');
+    setConfirmNewPassword('');
+    setPwError('');
+    setPwSuccess('');
   }, [isProfileModalOpen, currentUser.id]);
 
   useEffect(() => {
@@ -858,6 +875,421 @@ export const ProfileModal: React.FC = () => {
     },
   };
 
+  const accountSecurity = (
+    <div id={role === 'student' ? 'student-profile-security' : role === 'teacher' ? 'teacher-profile-security' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
+              <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
+              <span>Account Security &amp; Password</span>
+            </div>
+            {!isChangingPassword && (
+              <Button variant="ghost"
+                type="button"
+                onClick={() => setIsChangingPassword(true)}
+              >
+                Change Password
+              </Button>
+            )}
+          </div>
+
+          {isChangingPassword && (
+            <form onSubmit={handleChangePassword} className="space-y-2 pt-1">
+              <input
+                aria-label="Current password"
+                type={showPw ? 'text' : 'password'}
+                placeholder="Current password"
+                value={currentPassword}
+                onChange={(e) => setCurrentPassword(e.target.value)}
+                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                required
+              />
+              <div className="relative">
+                <input
+                  aria-label="New password (min 8 chars, letter + number)"
+                  type={showPw ? 'text' : 'password'}
+                  placeholder="New password (min 8 chars, letter + number)"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full py-2 px-3 pr-10 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                  required
+                />
+                <Button variant="ghost"
+                  type="button"
+                  data-glyph-cell="password-toggle"
+                  aria-label={showPw ? 'Hide password' : 'Show password'}
+                  onClick={() => setShowPw(!showPw)}
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
+                >
+                  {showPw ? (
+                    <EyeOff className="w-3.5 h-3.5" />
+                  ) : (
+                    <Eye className="w-3.5 h-3.5" />
+                  )}
+                </Button>
+              </div>
+
+              <input
+                aria-label="Confirm new password"
+                type={showPw ? 'text' : 'password'}
+                placeholder="Confirm new password"
+                value={confirmNewPassword}
+                onChange={(e) => setConfirmNewPassword(e.target.value)}
+                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
+                required
+              />
+
+              {pwError && (
+                <p className="text-rose-400 text-xs">{pwError}</p>
+              )}
+              {pwSuccess && (
+                <p className="text-emerald-400 text-xs">{pwSuccess}</p>
+              )}
+
+              <div className="flex items-center gap-2 pt-1">
+                <Button variant="primary"
+                  type="submit"
+                  disabled={pwLoading}
+                >
+                  {pwLoading ? (
+                    <Loader2 className="w-3 h-3 animate-spin" />
+                  ) : (
+                    <CheckCircle2 className="w-3 h-3" />
+                  )}
+                  Save Password
+                </Button>
+                <Button variant="secondary"
+                  type="button"
+                  onClick={() => {
+                    setIsChangingPassword(false);
+                    setCurrentPassword('');
+                    setNewPassword('');
+                    setConfirmNewPassword('');
+                    setPwError('');
+                  }}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </form>
+          )}
+        </div>
+  );
+  const accountErasure = (
+    <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
+              <span>Privacy &amp; Right to Erasure (GDPR)</span>
+            </div>
+            {!isConfirmingDelete && (
+              <Button variant="ghost"
+                type="button"
+                onClick={() => setIsConfirmingDelete(true)}
+              >
+                <Trash2 className="w-3 h-3" />
+                <span className="text-rose-300">Delete My Account</span>
+              </Button>
+            )}
+          </div>
+
+          {isConfirmingDelete && (
+            <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2.5 animate-fadeIn">
+              {isInDemoLens ? (
+                <div className="space-y-2">
+                  <div className="flex items-start gap-2 text-amber-200 text-xs">
+                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                    <p>
+                      You are currently viewing a <strong>Demo School persona</strong>,
+                      not your personal profile. Exit Demo School first to delete
+                      your real account.
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <Button
+                      variant="secondary"
+                      type="button"
+                      onClick={() => {
+                        exitDemoLens?.();
+                        resetDeleteFlow();
+                      }}
+                    >
+                      Exit Demo School first
+                    </Button>
+                    <Button variant="ghost" type="button" onClick={resetDeleteFlow}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ) : (
+                <>
+              <div className="flex items-start gap-2 text-rose-300 text-xs">
+                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                <p>
+                  This <strong>permanently deletes your account</strong> —
+                  tests, bookmarks, syllabus progress, chats, study data and
+                  profile — from our servers <strong>and</strong> this device.
+                  It cannot be undone, and you will be signed out to the login
+                  page. First, prove it is really you:
+                </p>
+              </div>
+
+              {!hasAnyDeleteMethod && (
+                <div className="space-y-2">
+                  <p className="text-xs text-amber-300">
+                    Your account has no email, phone number or password to verify
+                    with. Add an email or mobile number in Contact details, then come back here.
+                  </p>
+                  <Button variant="secondary" type="button" onClick={resetDeleteFlow}>Cancel</Button>
+                </div>
+              )}
+
+              {/* Step 1 — pick the proof (only offered when the account owns it) */}
+              {hasAnyDeleteMethod && !deleteMethod && (
+                <div className="space-y-1.5">
+                  {canEmailOtp && (
+                    <Button variant="secondary" fullWidth align="left"
+                      type="button"
+                      onClick={() => pickDeleteMethod('email')}
+                    >
+                      <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
+                      <span className="text-xs text-slate-200">
+                        Email OTP code{' '}
+                        <span className="text-slate-500 font-mono">
+                          → {maskEmail(currentUser.email || '')}
+                        </span>
+                      </span>
+                    </Button>
+                  )}
+                  {canPhoneOtp && (
+                    <Button variant="secondary" fullWidth align="left"
+                      type="button"
+                      onClick={() => pickDeleteMethod('phone')}
+                    >
+                      <Smartphone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
+                      <span className="text-xs text-slate-200">
+                        SMS OTP code{' '}
+                        <span className="text-slate-500 font-mono">
+                          → {maskPhone(currentUser.phone || '')}
+                        </span>
+                      </span>
+                    </Button>
+                  )}
+                  {canPassword && (
+                    <Button variant="secondary" fullWidth align="left"
+                      type="button"
+                      onClick={() => pickDeleteMethod('password')}
+                    >
+                      <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                      <span className="text-xs text-slate-200">
+                        My current password
+                      </span>
+                    </Button>
+                  )}
+                  <Button variant="secondary" fullWidth
+                    type="button"
+                    onClick={resetDeleteFlow}
+                  >
+                    Cancel
+                  </Button>
+                </div>
+              )}
+
+              {/* Step 2a — OTP proof */}
+              {(deleteMethod === 'email' || deleteMethod === 'phone') && (
+                <div className="space-y-2">
+                  {!deleteCodeSent ? (
+                    <p className="text-xs text-slate-400">
+                      We will send a 6-digit deletion code to{' '}
+                      <strong className="text-slate-200 font-mono">
+                        {deleteMethod === 'email'
+                          ? maskEmail(currentUser.email || '')
+                          : maskPhone(currentUser.phone || '')}
+                      </strong>
+                      .
+                    </p>
+                  ) : (
+                    <>
+                      <p className="text-xs text-slate-400">
+                        Code sent to{' '}
+                        <strong className="text-slate-200 font-mono">
+                          {deleteMethod === 'email'
+                            ? maskEmail(currentUser.email || '')
+                            : maskPhone(currentUser.phone || '')}
+                        </strong>
+                        .{' '}
+                        {deleteDeliveredVia === 'supabase'
+                          ? 'Enter the newest 6-digit code within 2 minutes.'
+                          : 'Enter the newest 6-digit code within 10 minutes.'}
+                      </p>
+                      {deleteDevOtp && (
+                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
+                          <span>
+                            {isDevPanelEnabled()
+                              ? 'Demo inbox — tap to fill:'
+                              : 'Your code — tap to fill:'}
+                          </span>
+                          <Button variant="ghost"
+                            type="button"
+                            title="Tap to fill the code"
+                            aria-label="Fill the verification code"
+                            onClick={() => setDeleteCode(deleteDevOtp)}
+                            className="tracking-[0.3em] shrink-0"
+                          >
+                            {deleteDevOtp}
+                          </Button>
+                        </div>
+                      )}
+                      <input
+                        aria-label="6-digit deletion code"
+                        type="text"
+                        inputMode="numeric"
+                        autoComplete="one-time-code"
+                        maxLength={12}
+                        placeholder="6-digit code"
+                        value={deleteCode}
+                        onChange={(e) =>
+                          setDeleteCode(
+                            normalizeOtpDigits(e.target.value).slice(0, 6),
+                          )
+                        }
+                        className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
+                      />
+                    </>
+                  )}
+
+                  {deleteError && (
+                    <p className="text-red-300 text-xs">{deleteError}</p>
+                  )}
+
+                  <div className="flex items-center gap-2 pt-1 flex-wrap">
+                    {!deleteCodeSent ? (
+                      <Button variant="primary"
+                        type="button"
+                        onClick={handleSendDeleteCode}
+                        disabled={deleteSending}
+                      >
+                        {deleteSending ? (
+                          <Loader2 className="w-3 h-3 animate-spin" />
+                        ) : null}
+                        {deleteSending ? 'Sending…' : 'Send the code'}
+                      </Button>
+                    ) : (
+                      <>
+                        <Button variant="danger"
+                          type="button"
+                          onClick={handleDeleteData}
+                          disabled={
+                            deleteLoading ||
+                            normalizeOtpDigits(deleteCode).length !== 6
+                          }
+                        >
+                          {deleteLoading
+                            ? 'Deleting…'
+                            : 'Verify & Delete My Account'}
+                        </Button>
+                        <Button variant="secondary"
+                          type="button"
+                          onClick={handleSendDeleteCode}
+                          disabled={deleteSending}
+                        >
+                          {deleteSending ? 'Sending…' : 'Resend code'}
+                        </Button>
+                      </>
+                    )}
+                    <Button variant="secondary"
+                      type="button"
+                      onClick={() => {
+                        setDeleteMethod('');
+                        setDeleteCode('');
+                        setDeleteCodeSent(false);
+                        setDeleteDevOtp('');
+                        setDeleteDeliveredVia(undefined);
+                        setDeleteError('');
+                      }}
+                    >
+                      Back
+                    </Button>
+                    <Button variant="ghost"
+                      type="button"
+                      onClick={resetDeleteFlow}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+
+              {/* Step 2b — password proof */}
+              {deleteMethod === 'password' && (
+                <div className="space-y-2">
+                  <input
+                    aria-label="Enter your current password"
+                    type="password"
+                    value={deletePassword}
+                    onChange={(e) => setDeletePassword(e.target.value)}
+                    placeholder="Enter your current password"
+                    className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs focus:outline-none focus:border-red-500 placeholder-slate-500"
+                  />
+                  {deleteError && (
+                    <p className="text-red-300 text-xs">{deleteError}</p>
+                  )}
+                  <div className="flex items-center gap-2 pt-1 flex-wrap">
+                    <Button variant="danger"
+                      type="button"
+                      onClick={handleDeleteData}
+                      disabled={deleteLoading || !deletePassword}
+                    >
+                      {deleteLoading
+                        ? 'Deleting…'
+                        : 'Verify & Delete My Account'}
+                    </Button>
+                    <Button variant="secondary"
+                      type="button"
+                      onClick={() => {
+                        setDeleteMethod('');
+                        setDeletePassword('');
+                        setDeleteError('');
+                      }}
+                    >
+                      Back
+                    </Button>
+                    <Button variant="ghost"
+                      type="button"
+                      onClick={resetDeleteFlow}
+                    >
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              )}
+                </>
+              )}
+            </div>
+          )}
+        </div>
+  );
+
+  if (role === 'student' && studentSettings && !advancedStudentProfile) {
+    return <StudentProfileSettings
+      profile={currentUser} draft={draft} theme={theme} setTheme={setTheme}
+      classes={classes} exams={examChoices} selectedExams={draftEnrolledExams}
+      onNameChange={(name) => { setIsEditing(true); set('name', name); setSavedFlash(false); }}
+      onClassChange={(nextClass) => { setIsEditing(true); set('standardClass', nextClass); if (nextClass && !canSelectExam(nextClass)) { set('targetExam', 'Boards'); set('enrolledExams', []); } setSavedFlash(false); }}
+      onToggleExam={(exam) => { setIsEditing(true); toggleDraftExam(exam); setSavedFlash(false); }}
+      onClearExams={() => { setIsEditing(true); set('enrolledExams', []); set('targetExam', 'Boards'); setSavedFlash(false); }}
+      onPhoto={(file) => { setIsEditing(true); void handleAvatarUpload(file); }}
+      uploadBusy={uploadBusy === 'avatar'} photoMessage={avatarMsg?.text}
+      dirty={dirty} onSave={handleSave} savedMessage={savedFlash ? saveMessage : undefined}
+      retrySync={savedFlash && getStorageMode() === 'supabase' && statuses.includes('error') ? () => updateUserProfile({}) : undefined}
+      onClose={() => setIsProfileModalOpen(false)}
+      onAdvanced={() => { setAdvancedStudentProfile(true); }}
+      securityContent={accountSecurity} deleteContent={accountErasure}
+      onHistory={() => { setIsProfileModalOpen(false); setCurrentView('history'); }}
+      onLogout={() => void logoutAccount()}
+      attempts={testAttempts}
+    />;
+  }
+
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
       <AccessibleDialog
@@ -877,6 +1309,7 @@ export const ProfileModal: React.FC = () => {
                 My School-Connect Profile
               </h2>
             </div>
+            {role === 'student' && studentSettings && <button type="button" onClick={() => setAdvancedStudentProfile(false)} className="text-xs text-blue-400">Back to settings</button>}
             <Button variant="ghost"
               onClick={() => setIsProfileModalOpen(false)}
               aria-label="Close profile"
@@ -2463,396 +2896,8 @@ export const ProfileModal: React.FC = () => {
 
         <AffiliationPanel allowRequest />
 
-        {/* Account Security / Change Password Section */}
-        <div id={role === 'student' ? 'student-profile-security' : role === 'teacher' ? 'teacher-profile-security' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
-              <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
-              <span>Account Security &amp; Password</span>
-            </div>
-            {!isChangingPassword && (
-              <Button variant="ghost"
-                type="button"
-                onClick={() => setIsChangingPassword(true)}
-              >
-                Change Password
-              </Button>
-            )}
-          </div>
-
-          {isChangingPassword && (
-            <form onSubmit={handleChangePassword} className="space-y-2 pt-1">
-              <input
-                aria-label="Current password"
-                type={showPw ? 'text' : 'password'}
-                placeholder="Current password"
-                value={currentPassword}
-                onChange={(e) => setCurrentPassword(e.target.value)}
-                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
-                required
-              />
-              <div className="relative">
-                <input
-                  aria-label="New password (min 8 chars, letter + number)"
-                  type={showPw ? 'text' : 'password'}
-                  placeholder="New password (min 8 chars, letter + number)"
-                  value={newPassword}
-                  onChange={(e) => setNewPassword(e.target.value)}
-                  className="w-full py-2 px-3 pr-10 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
-                  required
-                />
-                <Button variant="ghost"
-                  type="button"
-                  data-glyph-cell="password-toggle"
-                  aria-label={showPw ? 'Hide password' : 'Show password'}
-                  onClick={() => setShowPw(!showPw)}
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 w-8 rounded-lg text-slate-400 hover:bg-slate-700 hover:text-slate-200 transition"
-                >
-                  {showPw ? (
-                    <EyeOff className="w-3.5 h-3.5" />
-                  ) : (
-                    <Eye className="w-3.5 h-3.5" />
-                  )}
-                </Button>
-              </div>
-
-              <input
-                aria-label="Confirm new password"
-                type={showPw ? 'text' : 'password'}
-                placeholder="Confirm new password"
-                value={confirmNewPassword}
-                onChange={(e) => setConfirmNewPassword(e.target.value)}
-                className="w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-cyan-500"
-                required
-              />
-
-              {pwError && (
-                <p className="text-rose-400 text-xs">{pwError}</p>
-              )}
-              {pwSuccess && (
-                <p className="text-emerald-400 text-xs">{pwSuccess}</p>
-              )}
-
-              <div className="flex items-center gap-2 pt-1">
-                <Button variant="primary"
-                  type="submit"
-                  disabled={pwLoading}
-                >
-                  {pwLoading ? (
-                    <Loader2 className="w-3 h-3 animate-spin" />
-                  ) : (
-                    <CheckCircle2 className="w-3 h-3" />
-                  )}
-                  Save Password
-                </Button>
-                <Button variant="secondary"
-                  type="button"
-                  onClick={() => {
-                    setIsChangingPassword(false);
-                    setCurrentPassword('');
-                    setNewPassword('');
-                    setConfirmNewPassword('');
-                    setPwError('');
-                  }}
-                >
-                  Cancel
-                </Button>
-              </div>
-            </form>
-          )}
-        </div>
-
-        {/* Privacy, GDPR & Account Data Erasure Section */}
-        <div className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
-              <span>Privacy &amp; Right to Erasure (GDPR)</span>
-            </div>
-            {!isConfirmingDelete && (
-              <Button variant="ghost"
-                type="button"
-                onClick={() => setIsConfirmingDelete(true)}
-              >
-                <Trash2 className="w-3 h-3" />
-                <span className="text-rose-300">Delete My Account</span>
-              </Button>
-            )}
-          </div>
-
-          {isConfirmingDelete && (
-            <div className="p-3 rounded-lg bg-red-950/40 border border-red-500/40 space-y-2.5 animate-fadeIn">
-              {isInDemoLens ? (
-                <div className="space-y-2">
-                  <div className="flex items-start gap-2 text-amber-200 text-xs">
-                    <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                    <p>
-                      You are currently viewing a <strong>Demo School persona</strong>,
-                      not your personal profile. Exit Demo School first to delete
-                      your real account.
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Button
-                      variant="secondary"
-                      type="button"
-                      onClick={() => {
-                        exitDemoLens?.();
-                        resetDeleteFlow();
-                      }}
-                    >
-                      Exit Demo School first
-                    </Button>
-                    <Button variant="ghost" type="button" onClick={resetDeleteFlow}>
-                      Cancel
-                    </Button>
-                  </div>
-                </div>
-              ) : (
-                <>
-              <div className="flex items-start gap-2 text-rose-300 text-xs">
-                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                <p>
-                  This <strong>permanently deletes your account</strong> —
-                  tests, bookmarks, syllabus progress, chats, study data and
-                  profile — from our servers <strong>and</strong> this device.
-                  It cannot be undone, and you will be signed out to the login
-                  page. First, prove it is really you:
-                </p>
-              </div>
-
-              {!hasAnyDeleteMethod && (
-                <p className="text-xs text-amber-300">
-                  Your account has no email, phone number or password to verify
-                  with. Add an email or mobile number in Contact details above,
-                  then come back here.
-                </p>
-              )}
-
-              {/* Step 1 — pick the proof (only offered when the account owns it) */}
-              {hasAnyDeleteMethod && !deleteMethod && (
-                <div className="space-y-1.5">
-                  {canEmailOtp && (
-                    <Button variant="secondary" fullWidth align="left"
-                      type="button"
-                      onClick={() => pickDeleteMethod('email')}
-                    >
-                      <Mail className="w-3.5 h-3.5 text-blue-400 shrink-0" />
-                      <span className="text-xs text-slate-200">
-                        Email OTP code{' '}
-                        <span className="text-slate-500 font-mono">
-                          → {maskEmail(currentUser.email || '')}
-                        </span>
-                      </span>
-                    </Button>
-                  )}
-                  {canPhoneOtp && (
-                    <Button variant="secondary" fullWidth align="left"
-                      type="button"
-                      onClick={() => pickDeleteMethod('phone')}
-                    >
-                      <Smartphone className="w-3.5 h-3.5 text-cyan-400 shrink-0" />
-                      <span className="text-xs text-slate-200">
-                        SMS OTP code{' '}
-                        <span className="text-slate-500 font-mono">
-                          → {maskPhone(currentUser.phone || '')}
-                        </span>
-                      </span>
-                    </Button>
-                  )}
-                  {canPassword && (
-                    <Button variant="secondary" fullWidth align="left"
-                      type="button"
-                      onClick={() => pickDeleteMethod('password')}
-                    >
-                      <KeyRound className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                      <span className="text-xs text-slate-200">
-                        My current password
-                      </span>
-                    </Button>
-                  )}
-                  <Button variant="secondary" fullWidth
-                    type="button"
-                    onClick={resetDeleteFlow}
-                  >
-                    Cancel
-                  </Button>
-                </div>
-              )}
-
-              {/* Step 2a — OTP proof */}
-              {(deleteMethod === 'email' || deleteMethod === 'phone') && (
-                <div className="space-y-2">
-                  {!deleteCodeSent ? (
-                    <p className="text-xs text-slate-400">
-                      We will send a 6-digit deletion code to{' '}
-                      <strong className="text-slate-200 font-mono">
-                        {deleteMethod === 'email'
-                          ? maskEmail(currentUser.email || '')
-                          : maskPhone(currentUser.phone || '')}
-                      </strong>
-                      .
-                    </p>
-                  ) : (
-                    <>
-                      <p className="text-xs text-slate-400">
-                        Code sent to{' '}
-                        <strong className="text-slate-200 font-mono">
-                          {deleteMethod === 'email'
-                            ? maskEmail(currentUser.email || '')
-                            : maskPhone(currentUser.phone || '')}
-                        </strong>
-                        .{' '}
-                        {deleteDeliveredVia === 'supabase'
-                          ? 'Enter the newest 6-digit code within 2 minutes.'
-                          : 'Enter the newest 6-digit code within 10 minutes.'}
-                      </p>
-                      {deleteDevOtp && (
-                        <div className="p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/25 text-amber-200 text-xs flex items-center justify-between gap-2">
-                          <span>
-                            {isDevPanelEnabled()
-                              ? 'Demo inbox — tap to fill:'
-                              : 'Your code — tap to fill:'}
-                          </span>
-                          <Button variant="ghost"
-                            type="button"
-                            title="Tap to fill the code"
-                            aria-label="Fill the verification code"
-                            onClick={() => setDeleteCode(deleteDevOtp)}
-                            className="tracking-[0.3em] shrink-0"
-                          >
-                            {deleteDevOtp}
-                          </Button>
-                        </div>
-                      )}
-                      <input
-                        aria-label="6-digit deletion code"
-                        type="text"
-                        inputMode="numeric"
-                        autoComplete="one-time-code"
-                        maxLength={12}
-                        placeholder="6-digit code"
-                        value={deleteCode}
-                        onChange={(e) =>
-                          setDeleteCode(
-                            normalizeOtpDigits(e.target.value).slice(0, 6),
-                          )
-                        }
-                        className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs font-mono tracking-[0.3em] text-center focus:outline-none focus:border-red-500 placeholder-slate-500 placeholder:tracking-normal"
-                      />
-                    </>
-                  )}
-
-                  {deleteError && (
-                    <p className="text-red-300 text-xs">{deleteError}</p>
-                  )}
-
-                  <div className="flex items-center gap-2 pt-1 flex-wrap">
-                    {!deleteCodeSent ? (
-                      <Button variant="primary"
-                        type="button"
-                        onClick={handleSendDeleteCode}
-                        disabled={deleteSending}
-                      >
-                        {deleteSending ? (
-                          <Loader2 className="w-3 h-3 animate-spin" />
-                        ) : null}
-                        {deleteSending ? 'Sending…' : 'Send the code'}
-                      </Button>
-                    ) : (
-                      <>
-                        <Button variant="danger"
-                          type="button"
-                          onClick={handleDeleteData}
-                          disabled={
-                            deleteLoading ||
-                            normalizeOtpDigits(deleteCode).length !== 6
-                          }
-                        >
-                          {deleteLoading
-                            ? 'Deleting…'
-                            : 'Verify & Delete My Account'}
-                        </Button>
-                        <Button variant="secondary"
-                          type="button"
-                          onClick={handleSendDeleteCode}
-                          disabled={deleteSending}
-                        >
-                          {deleteSending ? 'Sending…' : 'Resend code'}
-                        </Button>
-                      </>
-                    )}
-                    <Button variant="secondary"
-                      type="button"
-                      onClick={() => {
-                        setDeleteMethod('');
-                        setDeleteCode('');
-                        setDeleteCodeSent(false);
-                        setDeleteDevOtp('');
-                        setDeleteDeliveredVia(undefined);
-                        setDeleteError('');
-                      }}
-                    >
-                      Back
-                    </Button>
-                    <Button variant="ghost"
-                      type="button"
-                      onClick={resetDeleteFlow}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                </div>
-              )}
-
-              {/* Step 2b — password proof */}
-              {deleteMethod === 'password' && (
-                <div className="space-y-2">
-                  <input
-                    aria-label="Enter your current password"
-                    type="password"
-                    value={deletePassword}
-                    onChange={(e) => setDeletePassword(e.target.value)}
-                    placeholder="Enter your current password"
-                    className="w-full py-2 px-3 rounded-md bg-slate-900 border border-red-500/40 text-slate-100 text-xs focus:outline-none focus:border-red-500 placeholder-slate-500"
-                  />
-                  {deleteError && (
-                    <p className="text-red-300 text-xs">{deleteError}</p>
-                  )}
-                  <div className="flex items-center gap-2 pt-1 flex-wrap">
-                    <Button variant="danger"
-                      type="button"
-                      onClick={handleDeleteData}
-                      disabled={deleteLoading || !deletePassword}
-                    >
-                      {deleteLoading
-                        ? 'Deleting…'
-                        : 'Verify & Delete My Account'}
-                    </Button>
-                    <Button variant="secondary"
-                      type="button"
-                      onClick={() => {
-                        setDeleteMethod('');
-                        setDeletePassword('');
-                        setDeleteError('');
-                      }}
-                    >
-                      Back
-                    </Button>
-                    <Button variant="ghost"
-                      type="button"
-                      onClick={resetDeleteFlow}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                </div>
-              )}
-                </>
-              )}
-            </div>
-          )}
-        </div>
+        {accountSecurity}
+        {accountErasure}
 
         {/* Account actions -------------------------------------------------
             Sign Out: real sign-out, available to every signed-in user.

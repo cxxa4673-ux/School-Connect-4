@@ -38,6 +38,7 @@ export const StudyGroupsView: React.FC = () => {
     joinGroupByCode,
     leaveGroup,
     deleteGroup,
+    removeGroupMember,
     postGroupAnnouncement,
     openGroupChat,
   } = useStudy();
@@ -59,6 +60,10 @@ export const StudyGroupsView: React.FC = () => {
    * failure path: a rejected request left the Join button doing nothing at all,
    * so a wrong code and a dead connection looked identical.
    */
+  const runAction = async (operation: () => Promise<void>, message: string) => {
+    try { await operation(); say('ok', message); }
+    catch (err) { say('err', userFacingMessage(String((err as Error)?.message || err), 'Could not update the group. Please try again.')); }
+  };
   const joinWithCode = async (code: string, onJoined?: () => void) => {
     try {
       const r = await joinGroupByCode(code);
@@ -192,12 +197,13 @@ export const StudyGroupsView: React.FC = () => {
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => {
+                onClick={async () => {
                   if (!draft.name.trim()) {
                     say('err', 'A group needs a name.');
                     return;
                   }
-                  const g = createGroup({
+                  try {
+                const g = await createGroup({
                     name: draft.name,
                     subject: draft.subject,
                     description: draft.description,
@@ -206,6 +212,7 @@ export const StudyGroupsView: React.FC = () => {
                   say('ok', `“${g.name}” created. Share code ${g.joinCode} to invite people.`);
                   setDraft({ name: '', subject: draft.subject, description: '', isPrivate: false });
                   setIsCreating(false);
+                  } catch (err) { say('err', userFacingMessage(String((err as Error)?.message || err), 'Could not create the group.')); }
                 }}
               >
                 Create group
@@ -287,6 +294,10 @@ export const StudyGroupsView: React.FC = () => {
                     )}
                   </div>
 
+                  {isOwner && <div className="flex flex-wrap gap-2" aria-label={`Manage members of ${g.name}`}>
+                    {(g.members || []).filter(m => m.id !== currentUser.id).map(m => <button key={m.id} type="button" className="border border-rose-500/40 rounded px-2 py-1 text-xs text-rose-300" onClick={() => { if (window.confirm(`Remove ${m.name}? They can rejoin using the code or public listing.`)) void runAction(() => removeGroupMember(g.id, m.id), `${m.name} removed.`); }}>Remove {m.name}</button>)}
+                  </div>}
+
                   {g.announcements.length > 0 && (
                     <div className="space-y-2 mt-3">
                       {g.announcements.slice(0, 2).map((a) => (
@@ -299,7 +310,7 @@ export const StudyGroupsView: React.FC = () => {
                     </div>
                   )}
 
-                  {isMember && (
+                  {isOwner && (
                     <div className="flex flex-col sm:flex-row gap-2 mt-3">
                       <input
                         className="form-control"
@@ -309,7 +320,7 @@ export const StudyGroupsView: React.FC = () => {
                         onChange={(e) => setAnnounce({ ...announce, [g.id]: e.target.value })}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter' && (announce[g.id] || '').trim()) {
-                            postGroupAnnouncement(g.id, announce[g.id]);
+                            void runAction(() => postGroupAnnouncement(g.id, announce[g.id]), 'Announcement posted.');
                             setAnnounce({ ...announce, [g.id]: '' });
                           }
                         }}
@@ -322,9 +333,8 @@ export const StudyGroupsView: React.FC = () => {
                             say('err', 'Write something first.');
                             return;
                           }
-                          postGroupAnnouncement(g.id, announce[g.id]);
+                          void runAction(() => postGroupAnnouncement(g.id, announce[g.id]), 'Announcement posted.');
                           setAnnounce({ ...announce, [g.id]: '' });
-                          say('ok', 'Announcement posted.');
                         }}
                       >
                         <Megaphone className="ic" aria-hidden="true" />
@@ -367,8 +377,7 @@ export const StudyGroupsView: React.FC = () => {
                         type="button"
                         className="btn btn-sm btn-quiet"
                         onClick={() => {
-                          leaveGroup(g.id);
-                          say('ok', `Left “${g.name}”.`);
+                          if (window.confirm(`Leave “${g.name}”?`)) void runAction(() => leaveGroup(g.id), `Left “${g.name}”.`);
                         }}
                       >
                         <LogOut className="ic" aria-hidden="true" />
@@ -382,11 +391,10 @@ export const StudyGroupsView: React.FC = () => {
                         onClick={() => {
                           if (
                             window.confirm(
-                              `Delete “${g.name}”? Members will lose access and the chat channel stays in history.`,
+                              `Delete “${g.name}”? Members will lose access and the group chat and messages will be deleted.`,
                             )
                           ) {
-                            deleteGroup(g.id);
-                            say('ok', 'Group deleted.');
+                            void runAction(() => deleteGroup(g.id), 'Group deleted.');
                           }
                         }}
                       >
@@ -458,8 +466,8 @@ export const StudyGroupsView: React.FC = () => {
             <ul className="space-y-2.5">
               {[
                 'Every group keeps its own chat channel — messages, attachments and reactions are the same system the rest of the app uses.',
-                'The join code is deterministic per group, so it never changes when you leave and rejoin.',
-                'If the owner leaves, ownership passes to the next member instead of deleting everyone’s group.',
+                'Anyone with the code can join. Public groups are visible to signed-in users; private groups only to members.',
+                'Members can leave. Only the owner can remove members or delete the group. Removed members can rejoin with the code or public listing.',
                 'Announcements are visible on the card; the full history lives in the group chat.',
               ].map((tip, i) => (
                 <li key={i} className="flex gap-2 gb-note">

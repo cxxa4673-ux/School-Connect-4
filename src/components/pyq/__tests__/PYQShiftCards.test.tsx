@@ -30,8 +30,13 @@ const app = vi.hoisted(() => ({
     email: 'aarav@example.com',
     role: 'student',
     targetExam: 'JEE Main',
+    standardClass: 'Class 12',
   } as UserProfile,
   currentExam: 'JEE Main',
+  availableExams: ['JEE Main', 'NEET UG'] as any[],
+  setCurrentExam: vi.fn(),
+  enrollExam: vi.fn(),
+  setIsProfileModalOpen: vi.fn(),
   questions: [] as Question[],
   syllabus: [] as any[],
   testAttempts: [] as TestAttempt[],
@@ -174,6 +179,63 @@ describe('PYQ shift practice cards & Analytics status handoff', () => {
     expect(within(papersSection).getAllByRole('button', { name: /Practice/i }).length).toBe(2);
     expect(within(papersSection).getAllByRole('button', { name: /stats/i }).length).toBe(2);
     expect(within(papersSection).queryByRole('button', { name: /Mock Test/i })).toBeNull();
+  });
+
+  it('shows every available shift and year without a collapsed limit, and keeps header actions working', () => {
+    app.questions.push(...buildShiftPaper('2026 Apr 03 Shift 1'));
+    app.questions.push(...buildShiftPaper('2025 Jan 01 Shift 1').map(q => ({ ...q, year: 2025 })));
+    render(<PreparationProvider><PYQExplorer /></PreparationProvider>);
+    expect(screen.getByText(/300 questions · 2025 – 2026/)).toBeTruthy();
+    expect(screen.getByText('2026 Apr 03 · Shift 1')).toBeTruthy();
+    expect(screen.getByText('2025 Jan 01 · Shift 1')).toBeTruthy();
+    expect(within(screen.getByLabelText('Papers by year')).getAllByRole('button', { name: 'Practice' })).toHaveLength(4);
+    const card = screen.getByText('2025 Jan 01 · Shift 1').closest('article')!;
+    expect(within(card).getByText('Not Started')).toBeTruthy();
+    expect(within(card).getByText('0 Correct')).toBeTruthy();
+    expect(within(card).getByText('0 Wrong')).toBeTruthy();
+    expect(within(card).getByText('75 Left')).toBeTruthy();
+    expect(within(card).getByRole('progressbar').getAttribute('aria-valuenow')).toBe('0');
+    fireEvent.click(within(card).getByRole('button', { name: 'Practice' }));
+    expect(app.startCBTTest).toHaveBeenCalledTimes(1);
+    expect(app.startCBTTest.mock.calls[0][0].questions.every((q: Question) => q.year === 2025)).toBe(true);
+    fireEvent.change(screen.getByLabelText('Target exam'), { target: { value: 'NEET UG' } });
+    expect(app.enrollExam).toHaveBeenCalledWith('NEET UG');
+    fireEvent.click(screen.getByRole('button', { name: /JEE Main Target/ }));
+    expect(app.setIsProfileModalOpen).toHaveBeenCalledWith(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Custom Test' }));
+    expect(screen.getByTestId('custom-test-builder')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Close custom test builder' }));
+    fireEvent.click(screen.getByRole('tab', { name: 'Mock Tests' }));
+    expect(screen.getByRole('tab', { name: 'Mock Tests' }).getAttribute('aria-selected')).toBe('true');
+    expect(screen.queryByLabelText('Papers by year')).toBeNull();
+    fireEvent.click(screen.getByRole('tab', { name: 'Subjects & Papers' }));
+    expect(screen.getByLabelText('Papers by year')).toBeTruthy();
+  });
+
+  it('shows attempt-derived subject progress and opens subject statistics', () => {
+    const q = app.questions[0];
+    app.testAttempts = [{ id: 'attempt', testId: 'practice', userId: 'student-1', completedAt: '2026-11-20T10:30:00.000Z', questionResponses: { [q.id]: { selectedOption: 0, isCorrect: true } } } as TestAttempt];
+    render(<PreparationProvider><PYQExplorer /></PreparationProvider>);
+    const progress = screen.getByRole('progressbar', { name: 'Physics solve progress' });
+    expect(progress.getAttribute('aria-valuenow')).toBe('1');
+    fireEvent.click(screen.getByRole('button', { name: 'Physics statistics' }));
+    expect(screen.getByRole('dialog', { name: 'Physics statistics' })).toBeTruthy();
+  });
+
+  it('does not offer exam enrolment to ineligible junior students', () => {
+    app.currentUser = { ...app.currentUser, standardClass: 'Class 7' };
+    render(<PreparationProvider><PYQExplorer /></PreparationProvider>);
+    expect((screen.getByLabelText('Target exam') as HTMLSelectElement).disabled).toBe(true);
+    app.currentUser = { ...app.currentUser, standardClass: 'Class 12' };
+  });
+
+  it('starts practice with the selected shift questions', () => {
+    render(<PreparationProvider><PYQExplorer /></PreparationProvider>);
+    fireEvent.click(within(screen.getByLabelText('Papers by year')).getAllByRole('button', { name: 'Practice' })[0]);
+    expect(app.startCBTTest).toHaveBeenCalledTimes(1);
+    const test = app.startCBTTest.mock.calls[0][0];
+    expect(test.questions).toHaveLength(75);
+    expect(test.questions.every((q: Question) => q.shiftOrSet === '2026 Apr 02 Shift 1')).toBe(true);
   });
 
   it('clicking Stats navigates to Analytics and opens that exact shift paper status', () => {

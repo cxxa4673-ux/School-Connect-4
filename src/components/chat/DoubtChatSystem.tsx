@@ -15,6 +15,7 @@ import { chatAttachmentFileKind } from '../../lib/chatAttachmentFiles';
 import { AddClassmateModal } from './AddClassmateModal';
 import { AddTeacherModal } from './AddTeacherModal';
 import { AddParentModal } from './AddParentModal';
+import { StudentAddChatModal } from './StudentAddChatModal';
 import {
   TEACHER_CLASSES,
   TeacherClassItem,
@@ -2783,27 +2784,22 @@ export const DoubtChatSystem: React.FC = () => {
         <AddClassmateModal variant="student" onClose={() => setIsAddStudentOpen(false)} />
       )}
       {isAddClassmateOpen && (
-        <AddClassmateModal onClose={() => setIsAddClassmateOpen(false)} />
+        <StudentAddChatModal initialTab="classmate" onClose={() => setIsAddClassmateOpen(false)} onCategoryChange={(tab) => setStudentTab(tab === 'teacher' ? 'teachers' : tab === 'classmate' ? 'classmates' : 'family')} />
       )}
 
       {/* MODAL 3: Add Teacher Modal (For Parents) */}
-      {isAddTeacherOpen && (
+      {isAddTeacherOpen && currentUser.role === 'student' && (
+        <StudentAddChatModal initialTab="teacher" onClose={() => setIsAddTeacherOpen(false)} onCategoryChange={(tab) => setStudentTab(tab === 'teacher' ? 'teachers' : tab === 'classmate' ? 'classmates' : 'family')} />
+      )}
+      {isAddTeacherOpen && currentUser.role !== 'student' && (
         <AddTeacherModal
           isOpen={isAddTeacherOpen}
           onClose={() => setIsAddTeacherOpen(false)}
           onSelectTeacher={(teacher: TeacherDirectoryItem) => {
-            // FIX(N-1): a student picking a faculty member must connect to THAT
-            // teacher. openChatWithTeacherForParent assumes a parent/child pair;
-            // addTeacherChatByUniqueId resolves the exact selected teacher and is
-            // role-agnostic, so it serves the student path correctly.
-            if (currentUser.role === 'student') {
-              return addTeacherChatByUniqueId(teacher.schoolConnectId);
-            } else {
-              openChatWithTeacherForParent(teacher);
-            }
+            openChatWithTeacherForParent(teacher);
           }}
           onAddByUniqueId={(id: string) => addTeacherChatByUniqueId(id)}
-          childName={currentUser.role === 'student' ? currentUser.name : childDisplayName}
+          childName={childDisplayName}
         />
       )}
 

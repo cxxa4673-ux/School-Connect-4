@@ -30,11 +30,11 @@ export const setLibraryFocus = (focus: LibraryFocus): void => {
   }
 };
 
-export const takeLibraryFocus = (): LibraryFocus | null => {
+export const takeLibraryFocus = (remove = true): LibraryFocus | null => {
   try {
     const raw = sessionStorage.getItem(FOCUS_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(FOCUS_KEY);
+    if (remove) sessionStorage.removeItem(FOCUS_KEY);
     const parsed = JSON.parse(raw) as Partial<LibraryFocus>;
     if (!parsed || !parsed.subject || !parsed.chapter) return null;
     const level = Number(parsed.classLevel);
@@ -56,11 +56,11 @@ export const setLibraryManageIntent = (intent: LibraryManageIntent): void => {
   }
 };
 
-export const takeLibraryManageIntent = (): LibraryManageIntent | null => {
+export const takeLibraryManageIntent = (remove = true): LibraryManageIntent | null => {
   try {
     const raw = sessionStorage.getItem(MANAGE_INTENT_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(MANAGE_INTENT_KEY);
+    if (remove) sessionStorage.removeItem(MANAGE_INTENT_KEY);
     const parsed = JSON.parse(raw) as Partial<LibraryManageIntent>;
     if (!parsed || typeof parsed !== 'object') return null;
     return {
@@ -70,4 +70,28 @@ export const takeLibraryManageIntent = (): LibraryManageIntent | null => {
   } catch {
     return null;
   }
+};
+
+/** Check without consuming, so the student overview can forward deep links. */
+export const hasPendingLibraryOpen = (): boolean => {
+  try { return Boolean(sessionStorage.getItem(FOCUS_KEY) || sessionStorage.getItem(MANAGE_INTENT_KEY)); }
+  catch { return false; }
+};
+
+/** One-shot request for a student's owned reference-book shelf. */
+export type ReferenceBooksFocus = { subject?: string; query?: string; chapter?: string };
+const REFERENCE_KEY = 'sc:referenceBooksFocus';
+export const requestReferenceBooks = (focus: ReferenceBooksFocus): void => {
+  try { sessionStorage.setItem(REFERENCE_KEY, JSON.stringify(focus)); } catch { /* storage unavailable */ }
+};
+export const consumeReferenceBooks = (remove = true): ReferenceBooksFocus | null => {
+  try {
+    const raw = sessionStorage.getItem(REFERENCE_KEY);
+    if (!raw) return null;
+    if (remove) sessionStorage.removeItem(REFERENCE_KEY);
+    const value = JSON.parse(raw);
+    return { subject: typeof value?.subject === 'string' ? value.subject : undefined,
+      query: typeof value?.query === 'string' ? value.query : undefined,
+      chapter: typeof value?.chapter === 'string' ? value.chapter : undefined };
+  } catch { return null; }
 };

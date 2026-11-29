@@ -12,7 +12,8 @@ import { buildAllChapterResources } from '../../lib/chapterContent';
 import { useExamBundledFilter } from '../../lib/useExamChapterScope';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { ExamScopeNotice } from './ExamScopeNotice';
-import { consumeStudyOpen } from '../../lib/studyHandoff';
+import { consumeStudyOpen, requestRevisionOpen } from '../../lib/studyHandoff';
+import { requestReferenceBooks } from '../../lib/libraryFocus';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
@@ -21,6 +22,7 @@ import { ownedItemIds } from '../../services/storeService';
 import { Button } from '../ui/Button';
 import { Chip } from '../ui/Chip';
 import { StaggerItem, StaggerList } from '../ui/animations';
+import './StudyDetails.css';
 import {
   BookOpen,
   Search,
@@ -95,15 +97,22 @@ const readTimeFor = (item: StudyItem): string => {
   return `${Math.max(4, Math.round(words / 60))} min read`;
 };
 
-export const StudyHub: React.FC = () => {
+export interface StudyHubInitialFilters {
+  shelf?: LibraryShelf;
+  subject?: SubjectName | 'All';
+  query?: string;
+  showGeneral?: boolean;
+}
+export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embedded?: boolean; onBrowseAll?: () => void }> = ({ initialFilters, embedded = false, onBrowseAll }) => {
+  const focusedShelf = embedded && Boolean(initialFilters?.shelf && initialFilters.shelf !== 'All');
   const { currentUser, marketplaceItems, currentExam, triggerAIQuickPrompt, launchAIFormulaSheet, setCurrentView } =
     useApp();
 
   const [tab, setTab] = useState<'explore' | 'mine'>('explore');
-  const [shelf, setShelf] = useState<string>('All');
-  const [subject, setSubject] = useState<SubjectName | 'All'>('All');
+  const [shelf, setShelf] = useState<string>(initialFilters?.shelf || 'All');
+  const [subject, setSubject] = useState<SubjectName | 'All'>(initialFilters?.subject || 'All');
   const [classFilter, setClassFilter] = useState<string>('All');
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialFilters?.query || '');
   // Shelf chips ka apna hisaab: jo zyada use hota hai wo pehle (per account).
   const [usageTick, setUsageTick] = useState(0);
   const [openItem, setOpenItem] = useState<StudyItem | null>(null);
@@ -122,6 +131,9 @@ export const StudyHub: React.FC = () => {
    * the notice below and offers the general (JEE/NEET) material as an opt-in.
    */
   const { scope: examScope, showGeneral, setShowGeneral, keep } = useExamBundledFilter(chapterKnowledge);
+  useEffect(() => {
+    if (initialFilters?.showGeneral) setShowGeneral(true);
+  }, []);
   const visibleKnowledge = useMemo(() => {
     const inExam = examScope.covered ? examScope.matches : showGeneral ? examScope.general : () => false;
     return chapterKnowledge.filter((k) => inExam(k));
@@ -271,9 +283,22 @@ export const StudyHub: React.FC = () => {
   };
 
   const exploreItems = useMemo(() => allItems.filter(matches), [allItems, shelf, subject, classFilter, query]);
-  const visible = tab === 'mine' ? myItems : exploreItems;
+  const visible = tab === 'mine' ? (focusedShelf ? myItems.filter(matches) : myItems) : exploreItems;
 
   const openGuide = (item: StudyItem) => {
+    if (embedded && currentUser.role === 'student') {
+      const chapter = visibleKnowledge.find(k => item.id === `sc_${k.id}_formulas`);
+      if (item.contentType === 'Formula Sheet' && chapter) {
+        requestRevisionOpen({tab:'formulas', knowledgeId:chapter.id, showGeneral});
+        setCurrentView('revise');
+        return;
+      }
+      if (item.contentType === 'Book') {
+        requestReferenceBooks({subject:item.subject, query:item.title});
+        setCurrentView('ncert');
+        return;
+      }
+    }
     setOpenItem(item);
     setOpenFileNote('');
   };
@@ -301,6 +326,162 @@ export const StudyHub: React.FC = () => {
     }
     window.open(url, '_blank', 'noopener,noreferrer');
   };
+
+  const detailSheet = (
+    <>
+      {/* ------------------------------------------------- detail sheet */}
+      <AnimatePresence>
+        {openItem && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
+            onClick={() => setOpenItem(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 14 }}
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-label={openItem.title}
+              className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto"
+            >
+              <div className="flex items-start gap-3 border-b border-slate-800 pb-3">
+                <div className="min-w-0">
+                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
+                    {openItem.subject || 'General'} • {openItem.contentType}
+                  </span>
+                  <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">{openItem.title}</h2>
+                  <p className="text-xs text-slate-400 mt-0.5">
+                    {openItem.authorName || 'School Connect'}
+                    {openItem.classLevel ? ` · ${openItem.classLevel}` : ''}
+                    {openItem.chapter ? ` · ${openItem.chapter}` : ''}
+                  </p>
+                </div>
+                <Button
+                  variant="ghost"
+
+                  onClick={() => setOpenItem(null)}
+                  aria-label="Band karo"
+                >
+                  <X className="w-5 h-5" aria-hidden="true" />
+                </Button>
+              </div>
+
+              {openItem.description && (
+                <p className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
+                  {openItem.description}
+                </p>
+              )}
+
+              {(openItem.sections || []).map((section, idx) => (
+                <div key={`${section.heading}-${idx}`} className="space-y-1.5">
+                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                    {section.heading}
+                  </h3>
+                  {section.body && (
+                    <p className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
+                      {section.body}
+                    </p>
+                  )}
+                  {(section.points || []).map((point, pIdx) => (
+                    <div
+                      key={pIdx}
+                      className="p-2.5 rounded-lg bg-blue-950/25 border border-blue-500/25 text-xs font-mono text-blue-200 flex items-start gap-2"
+                    >
+                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+
+              {(openItem.rating || 0) > 0 && (
+                <p className="flex items-center gap-1.5 text-xs text-amber-300">
+                  <Star className="w-3.5 h-3.5 fill-amber-300" aria-hidden="true" />
+                  {Number(openItem.rating).toFixed(1)}
+                  {openItem.totalRatings ? ` · ${openItem.totalRatings} rating` : ''}
+                </p>
+              )}
+
+              <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-slate-800">
+                <Button
+                  variant="primary"
+
+                  onClick={() => {
+                    triggerAIQuickPrompt(
+                      `Generate 5 challenging practice questions with full explanations based on: ${openItem.title}`,
+                    );
+                    setOpenItem(null);
+                  }}
+                >
+                  <Sparkles className="w-4 h-4" aria-hidden="true" />
+                  Practice with Connect AI
+                </Button>
+                {(openItem.url || ownedIds.includes(openItem.id)) && (
+                  <Button
+                    variant="secondary"
+
+                    onClick={() => void openFile(openItem)}
+                  >
+                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    PDF / file kholo ↗
+                  </Button>
+                )}
+                <Button
+                  variant="ghost"
+                  className="sm:ml-auto"
+
+                  onClick={() => {
+                    setOpenItem(null);
+                    setOpenFileNote('');
+                  }}
+                >
+                  Band karo
+                </Button>
+                {openFileNote && (
+                  <p role="status" className="text-xs text-amber-300">
+                    {openFileNote}
+                  </p>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
+  );
+
+  if (embedded) {
+    const shelfTitles: Record<string, string> = { Books: 'Reference Books', 'Formula Sheets': 'Formula Sheets', Notes: 'Revision Notes', Practice: 'Practice Worksheets' };
+    const currentShelf = shelf === 'All' ? 'All study materials' : (shelfTitles[shelf] || shelf);
+    return <div className="study-details" data-testid="study-details">
+      <header className="study-details-header">
+        <div><span className="study-details-eyebrow">STUDY LIBRARY · {currentExam}</span><h1>{currentShelf}</h1><p>{focusedShelf ? `Explore ${currentShelf.toLowerCase()} for your subjects and start learning.` : 'Browse your available study resources by subject, class and material type.'}</p></div>
+        <div className="study-details-header-actions">{focusedShelf && onBrowseAll && <button type="button" onClick={onBrowseAll}><Layers size={16}/> Browse all materials</button>}<button type="button" onClick={() => launchAIFormulaSheet(currentExam)}><Sparkles size={16}/> AI Formula Sheet</button><button type="button" onClick={() => setCurrentView('book-store' as never)}><Store size={16}/> Book Store</button></div>
+      </header>
+      <ExamScopeNotice scope={examScope} showGeneral={showGeneral} onToggleGeneral={setShowGeneral} onGenerate={() => triggerAIQuickPrompt(`Build a study guide + short notes set for ${currentExam}.`)} />
+      <section className="study-details-finder" aria-label="Study material finder">
+        <div className="study-details-toolbar"><div className="study-details-tabs" aria-label="Study sections"><button type="button" aria-pressed={tab === 'explore'} onClick={() => setTab('explore')}>Explore</button><button type="button" aria-pressed={tab === 'mine'} onClick={() => setTab('mine')}>Meri Study ({myItems.length})</button></div><span>{tab === 'explore' ? `${visible.length} of ${allItems.length} resources` : `${visible.length} saved resources`}</span></div>
+        {tab === 'explore' && <>
+          <label className="study-details-search"><Search size={18}/><span className="sr-only">Study material me dhoondo</span><input aria-label="Study material me dhoondo" placeholder="Search topics, chapters or teachers..." value={query} onChange={e => setQuery(e.target.value)} /></label>
+          {!focusedShelf && <div className="study-details-shelves" aria-label="Material type">{shelves.map(s => <button type="button" data-shelf={s} key={s} aria-pressed={shelf === s} onClick={() => { setShelf(s); if(s !== 'All') { recordShelfUse(currentUser?.id, s); setUsageTick(n => n + 1); } }}><span>{MATERIAL_CARDS[s].icon}</span><span>{s === 'All' ? 'All material' : s}</span><small>{allItems.filter(item => itemMatchesShelf(item, s)).length}</small></button>)}</div>}
+          {classFilterOptions.length > 0 && <div className="study-details-chips" aria-label="Class filters">{['All', ...classFilterOptions].map(cls => <button type="button" key={cls} aria-pressed={classFilter === cls} onClick={() => setClassFilter(cls)}>{cls === 'All' ? 'All Classes' : cls}</button>)}</div>}
+          <div className="study-details-chips" aria-label="Subject filters">{['All', ...subjects].map(sub => <button type="button" key={sub} aria-pressed={subject === sub} onClick={() => setSubject(sub as SubjectName | 'All')}>{sub === 'All' ? 'All Subjects' : sub}</button>)}</div>
+          {(query || (!focusedShelf && shelf !== 'All') || subject !== 'All' || classFilter !== 'All') && <button className="study-details-clear" type="button" onClick={() => { setQuery(''); if (!focusedShelf) setShelf('All'); setSubject('All'); setClassFilter('All'); }}>Clear filters</button>}
+        </>}
+      </section>
+      <section aria-label="Study resources list"><div className="study-details-results"><h2>{tab === 'mine' ? 'Meri Study' : currentShelf}</h2><span>{visible.length} resources</span></div>
+      {visible.length === 0 ? <div className="study-details-empty"><BookOpen size={26}/><strong>{tab === 'mine' ? 'Meri Study abhi khali hai.' : 'No resources found.'}</strong><p>Try another subject, class, material type or search.</p><button type="button" onClick={() => setCurrentView((tab === 'mine' ? 'book-store' : 'ncert') as never)}>{tab === 'mine' ? 'Book Store kholo' : 'Library kholo'}</button></div> : <div className="study-details-grid">{visible.map(item => {
+        const badge = storeBadge(item); const owned = ownedIds.includes(item.id);
+        return <article className="study-details-card" key={item.id}><div className="study-details-card-top"><span>{item.subject || 'General'} · {item.contentType}</span><small>{readTimeFor(item)}</small></div><div className="study-details-card-body"><h3>{item.title}</h3>{item.description && <p>{item.description}</p>}</div><p className="study-details-meta">{item.authorName || 'School Connect'}{item.chapter ? ` · ${item.chapter}` : ''}</p><div className="study-details-card-actions"><span>{owned ? 'MERI STUDY' : badge.label}</span><div><button type="button" onClick={() => triggerAIQuickPrompt(`Give me an interactive quiz and study guide on: ${item.title}`)} aria-label={`AI se padho: ${item.title}`}><Sparkles size={15}/> Ask AI</button><button type="button" className="primary" onClick={() => openGuide(item)} aria-label={`Open ${item.title}`}><BookOpen size={15}/> Open</button></div></div></article>;
+      })}</div>}</section>
+      {detailSheet}
+    </div>;
+  }
 
   return (
     <div className="mx-auto max-w-7xl space-y-3 pb-8">
@@ -520,7 +701,7 @@ export const StudyHub: React.FC = () => {
           <Button
             variant="primary"
             className="mt-1"
-           
+
             onClick={() => setCurrentView((tab === 'mine' ? 'book-store' : 'ncert') as never)}
           >
             {tab === 'mine' ? 'Book Store kholo' : 'Library kholo'}
@@ -621,129 +802,7 @@ export const StudyHub: React.FC = () => {
         </StaggerList>
       )}
 
-      {/* ------------------------------------------------- detail sheet */}
-      <AnimatePresence>
-        {openItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
-            onClick={() => setOpenItem(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 14 }}
-              onClick={(e) => e.stopPropagation()}
-              role="dialog"
-              aria-label={openItem.title}
-              className="w-full max-w-2xl bg-slate-900 border border-slate-700 rounded-2xl p-5 space-y-4 shadow-2xl max-h-[85vh] overflow-y-auto"
-            >
-              <div className="flex items-start gap-3 border-b border-slate-800 pb-3">
-                <div className="min-w-0">
-                  <span className="text-xs font-bold text-blue-400 uppercase tracking-wider">
-                    {openItem.subject || 'General'} • {openItem.contentType}
-                  </span>
-                  <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">{openItem.title}</h2>
-                  <p className="text-xs text-slate-400 mt-0.5">
-                    {openItem.authorName || 'School Connect'}
-                    {openItem.classLevel ? ` · ${openItem.classLevel}` : ''}
-                    {openItem.chapter ? ` · ${openItem.chapter}` : ''}
-                  </p>
-                </div>
-                <Button
-                  variant="ghost"
-                 
-                  onClick={() => setOpenItem(null)}
-                  aria-label="Band karo"
-                >
-                  <X className="w-5 h-5" aria-hidden="true" />
-                </Button>
-              </div>
-
-              {openItem.description && (
-                <p className="p-3.5 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-300 leading-relaxed">
-                  {openItem.description}
-                </p>
-              )}
-
-              {(openItem.sections || []).map((section, idx) => (
-                <div key={`${section.heading}-${idx}`} className="space-y-1.5">
-                  <h3 className="text-xs font-bold text-slate-200 uppercase tracking-wide flex items-center gap-2">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-                    {section.heading}
-                  </h3>
-                  {section.body && (
-                    <p className="p-3 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300">
-                      {section.body}
-                    </p>
-                  )}
-                  {(section.points || []).map((point, pIdx) => (
-                    <div
-                      key={pIdx}
-                      className="p-2.5 rounded-lg bg-blue-950/25 border border-blue-500/25 text-xs font-mono text-blue-200 flex items-start gap-2"
-                    >
-                      <span className="mt-1 w-1.5 h-1.5 rounded-full bg-blue-400 shrink-0" />
-                      <span>{point}</span>
-                    </div>
-                  ))}
-                </div>
-              ))}
-
-              {(openItem.rating || 0) > 0 && (
-                <p className="flex items-center gap-1.5 text-xs text-amber-300">
-                  <Star className="w-3.5 h-3.5 fill-amber-300" aria-hidden="true" />
-                  {Number(openItem.rating).toFixed(1)}
-                  {openItem.totalRatings ? ` · ${openItem.totalRatings} rating` : ''}
-                </p>
-              )}
-
-              <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-3 border-t border-slate-800">
-                <Button
-                  variant="primary"
-                 
-                  onClick={() => {
-                    triggerAIQuickPrompt(
-                      `Generate 5 challenging practice questions with full explanations based on: ${openItem.title}`,
-                    );
-                    setOpenItem(null);
-                  }}
-                >
-                  <Sparkles className="w-4 h-4" aria-hidden="true" />
-                  Practice with Connect AI
-                </Button>
-                {(openItem.url || ownedIds.includes(openItem.id)) && (
-                  <Button
-                    variant="secondary"
-                   
-                    onClick={() => void openFile(openItem)}
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                    PDF / file kholo ↗
-                  </Button>
-                )}
-                <Button
-                  variant="ghost"
-                  className="sm:ml-auto"
-                 
-                  onClick={() => {
-                    setOpenItem(null);
-                    setOpenFileNote('');
-                  }}
-                >
-                  Band karo
-                </Button>
-                {openFileNote && (
-                  <p role="status" className="text-xs text-amber-300">
-                    {openFileNote}
-                  </p>
-                )}
-              </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {detailSheet}
     </div>
   );
 };

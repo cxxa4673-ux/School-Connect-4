@@ -45,7 +45,14 @@ import { clickableProps } from '../../lib/a11yClickable';
 const card = 'bg-slate-800/70 border border-slate-700/60 rounded-2xl p-5 backdrop-blur';
 const inputCls =
   'bg-slate-900/60 border border-slate-700 rounded-lg px-3 py-2.5 text-sm text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-blue-500';
-export const ForumView: React.FC = () => {
+export interface ForumViewProps {
+  /** Reuse the existing thread/composer workflows from the student overview. */
+  initialOpenId?: string;
+  initialComposing?: boolean;
+  modalOnly?: boolean;
+  onDismiss?: () => void;
+}
+export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComposing = false, modalOnly = false, onDismiss }) => {
   const { forumThreads, createThread, replyToThread, upvoteThread, upvoteReply, acceptReply, deleteThread, registerThreadView } = useStudy();
   const { currentUser, triggerAIQuickPrompt, sendMessage, channels, setActiveChannelId, setCurrentView } = useApp();
 
@@ -53,9 +60,12 @@ export const ForumView: React.FC = () => {
   const [sort, setSort] = useState<ForumSort>('recent');
   const [query, setQuery] = useState('');
   const debouncedQuery = useForumSearch(query);
-  const [openId, setOpenId] = useState<string | null>(null);
-  const [isComposing, setIsComposing] = useState(false);
-  useEscapeClose(isComposing, () => setIsComposing(false));
+  const [openId, setOpenId] = useState<string | null>(initialOpenId || null);
+  const [isComposing, setIsComposing] = useState(initialComposing);
+  const closeComposer = () => { setIsComposing(false); if (modalOnly) onDismiss?.(); };
+  const closeThread = () => { setOpenId(null); if (modalOnly) onDismiss?.(); };
+  useEscapeClose(isComposing, closeComposer);
+  useEscapeClose(Boolean(openId) && !isComposing, closeThread);
   const [draft, setDraft] = useState({ title: '', body: '', category: 'Doubts' as ForumThread['category'], tags: '' });
   const [replyText, setReplyText] = useState('');
   // H12: parents have read-only visibility — posting/voting stays student & faculty only.
@@ -104,7 +114,8 @@ export const ForumView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-5 max-w-[1200px] mx-auto pb-12">
+    <div className={modalOnly ? undefined : "space-y-5 max-w-[1200px] mx-auto pb-12"}>
+      {!modalOnly && <>
       <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-sky-950/60 to-slate-900 border border-sky-500/30 text-white shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
@@ -237,8 +248,9 @@ export const ForumView: React.FC = () => {
         </div>
       )}
 
+      </>}
       {isComposing && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setIsComposing(false)}>
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4" onClick={closeComposer}>
           <div
             role="dialog"
             aria-modal="true"
@@ -248,7 +260,7 @@ export const ForumView: React.FC = () => {
           >
             <div className="flex items-center justify-between border-b border-slate-800 pb-3">
               <h2 id="forum-compose-title" className="text-base font-bold text-white">Start a discussion</h2>
-              <Button variant="ghost" aria-label="Close" onClick={() => setIsComposing(false)}>
+              <Button variant="ghost" aria-label="Close" onClick={closeComposer}>
                 <X className="w-5 h-5" />
               </Button>
             </div>
@@ -292,7 +304,7 @@ export const ForumView: React.FC = () => {
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 pt-2 border-t border-slate-800">
               <Button variant="ghost" onClick={() => {
                   triggerAIQuickPrompt(draft.title ? `Explain this to me before I post it on the forum: ${draft.title}. ${draft.body}` : 'Help me phrase a doubt for the discussion forum.');
-                  setIsComposing(false);
+                  closeComposer();
                 }}>
                 <Sparkles className="w-3.5 h-3.5" /> Ask the AI tutor first
               </Button>
@@ -300,7 +312,7 @@ export const ForumView: React.FC = () => {
                 <p id="forum-title-requirement" className="self-center text-xs text-slate-500">
                   {draft.title.trim().length < MIN_FORUM_TITLE_LENGTH ? `Title me kam se kam ${MIN_FORUM_TITLE_LENGTH} characters likhein to post active hoga.` : ''}
                 </p>
-                <Button variant="secondary" onClick={() => setIsComposing(false)}>
+                <Button variant="secondary" onClick={closeComposer}>
                   Cancel
                 </Button>
                 <Button
@@ -318,8 +330,8 @@ export const ForumView: React.FC = () => {
       )}
 
       {openThread && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto" onClick={() => setOpenId(null)}>
-          <div className="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl my-4" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-start justify-center p-3 sm:p-6 overflow-y-auto" onClick={closeThread}>
+          <div role="dialog" aria-modal="true" aria-label={openThread.title} className="w-full max-w-3xl bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl my-4" onClick={(e) => e.stopPropagation()}>
             <div className="p-5 border-b border-slate-800 flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex items-center gap-2 flex-wrap">
@@ -339,12 +351,12 @@ export const ForumView: React.FC = () => {
                 {openThread.userId === currentUser.id && (
                   <Button variant="danger" aria-label="Delete thread" title="Delete thread" onClick={() => {
                       deleteThread(openThread.id);
-                      setOpenId(null);
+                      closeThread();
                     }}>
                     <Trash2 className="w-4 h-4" />
                   </Button>
                 )}
-                <Button variant="ghost" aria-label="Close thread" onClick={() => setOpenId(null)}>
+                <Button variant="ghost" aria-label="Close thread" onClick={closeThread}>
                   <X className="w-5 h-5" />
                 </Button>
               </div>
@@ -361,7 +373,7 @@ export const ForumView: React.FC = () => {
                 </Chip>
                 <Button variant="secondary" onClick={() => {
                     triggerAIQuickPrompt(`Forum doubt: ${openThread.title}\n${openThread.body}\nExplain it step by step, then give me one similar practice question.`);
-                    setOpenId(null);
+                    closeThread();
                   }}>
                   <Sparkles className="w-3.5 h-3.5" /> Explain to me
                 </Button>

@@ -45,21 +45,28 @@ function mediaKind(url: string): 'image' | 'pdf' {
   return 'pdf';
 }
 
-export const MindMapView: React.FC = () => {
+export const MindMapView: React.FC<{ initialMapId?: string; embedded?: boolean }> = ({ initialMapId, embedded = false }) => {
   const { currentUser, marketplaceItems, currentExam } = useApp();
   const { items: knowledge } = useChapterKnowledge();
 
   const classOptions = useMemo(() => libraryClassesFor(currentUser), [currentUser]);
-  const [classLevel, setClassLevel] = useState<number>(classOptions[0]?.value ?? 12);
-  // The subject chips must follow the EXAM, not just the class: this call used
-  // to pass no exam at all, so a JEE student saw a Biology chip here (and a
-  // WBJEE student saw the four-subject set) whichever exam they had switched to.
-  const subjects = useMemo(
-    () => ncertSubjectsForClass(classLevel, { targetExam: currentExam }),
-    [classLevel, currentExam],
+  // Only open a map that passes the same library visibility and class rules.
+  const conceptMaps = useMemo(
+    () => visibleLibraryItems((marketplaceItems || []).filter((i) => !i.isBundled), currentUser)
+      .filter((i) => i.contentType === 'Concept Map'),
+    [marketplaceItems, currentUser],
   );
-  const [subject, setSubject] = useState<SubjectName>(subjects[0] ?? 'Physics');
-  const [chapter, setChapter] = useState<string>('');
+  const initialMap = conceptMaps.find((map) => map.id === initialMapId);
+  const initialClass = parseInt(String(initialMap?.classLevel || '').replace(/\D/g, ''), 10);
+  const [classLevel, setClassLevel] = useState<number>(() =>
+    classOptions.some(c => c.value === initialClass) ? initialClass : (classOptions[0]?.value ?? 12));
+  const subjects = useMemo(() => {
+    const base = ncertSubjectsForClass(classLevel, { targetExam: currentExam });
+    return [...new Set([...base, ...itemsForClass(conceptMaps, classLevel).map(i => i.subject).filter((s): s is SubjectName => !!s)])];
+  }, [classLevel, currentExam, conceptMaps]);
+  const [subject, setSubject] = useState<SubjectName>(initialMap?.subject ?? subjects[0] ?? 'Physics');
+  const [chapter, setChapter] = useState<string>(initialMap ? chapterKey(initialMap.chapter) : '');
+  const [focusedMapId, setFocusedMapId] = useState(initialMap?.id || '');
   const [zoom, setZoom] = useState<{ url: string; title: string } | null>(null);
 
   // Keep the subject valid when the class changes (Class 10 has no "Physics").
@@ -78,16 +85,6 @@ export const MindMapView: React.FC = () => {
       setChapter('');
     }
   }, [classOptionsKey]);
-
-  // Every uploaded concept map this user is allowed to see. Bundled/demo seed
-  // rows are excluded so the tab is empty until a teacher/admin uploads one.
-  const conceptMaps = useMemo(
-    () =>
-      visibleLibraryItems((marketplaceItems || []).filter((i) => !i.isBundled), currentUser).filter(
-        (i) => i.contentType === 'Concept Map',
-      ),
-    [marketplaceItems, currentUser],
-  );
 
   const forClassSubject = useMemo(
     () =>
@@ -119,7 +116,7 @@ export const MindMapView: React.FC = () => {
   // Cross-screen handoff: a "Mind map" button elsewhere asks to open a chapter.
   const handoffDone = useRef(false);
   useEffect(() => {
-    if (handoffDone.current || !knowledge.length) return;
+    if (initialMapId || handoffDone.current || !knowledge.length) return;
     handoffDone.current = true;
     const req = consumeStudyOpen();
     if (!req || req.kind !== 'map') return;
@@ -132,8 +129,8 @@ export const MindMapView: React.FC = () => {
   }, [knowledge, classOptions]);
 
   const shownMaps = useMemo(
-    () => forClassSubject.filter((i) => chapterKey(i.chapter) === chapterKey(chapter)),
-    [forClassSubject, chapter],
+    () => forClassSubject.filter((i) => chapterKey(i.chapter) === chapterKey(chapter) && (!focusedMapId || i.id === focusedMapId)),
+    [forClassSubject, chapter, focusedMapId],
   );
 
   // Resolve each map's file URL (school/paid uploads keep the file private and
@@ -187,7 +184,7 @@ export const MindMapView: React.FC = () => {
   return (
     <div className="space-y-5 max-w-6xl mx-auto pb-10">
       {/* Header */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg">
+      {!embedded && <div className="p-5 rounded-xl bg-gradient-to-r from-purple-950/60 via-slate-900 to-slate-900 border border-purple-500/30 text-white shadow-lg">
         <div className="flex items-center gap-2">
           <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-purple-500/20 text-purple-200 border border-purple-500/30">
             Mind Maps
@@ -202,6 +199,7 @@ export const MindMapView: React.FC = () => {
         </p>
       </div>
 
+      }
       {/* Pickers */}
       <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 grid gap-3 sm:grid-cols-3">
         <label className="block">
@@ -211,7 +209,7 @@ export const MindMapView: React.FC = () => {
           <select
             className={`${selectCls} mt-1 w-full`}
             value={classLevel}
-            onChange={(e) => setClassLevel(Number(e.target.value))}
+            onChange={(e) => { setFocusedMapId(''); setClassLevel(Number(e.target.value)); }}
             aria-label="Class"
           >
             {classOptions.map((c) => (
@@ -226,7 +224,7 @@ export const MindMapView: React.FC = () => {
           <select
             className={`${selectCls} mt-1 w-full`}
             value={subject}
-            onChange={(e) => setSubject(e.target.value as SubjectName)}
+            onChange={(e) => { setFocusedMapId(''); setSubject(e.target.value as SubjectName); }}
             aria-label="Subject"
           >
             {subjects.map((s) => (
@@ -241,7 +239,7 @@ export const MindMapView: React.FC = () => {
           <select
             className={`${selectCls} mt-1 w-full`}
             value={chapter}
-            onChange={(e) => setChapter(e.target.value)}
+            onChange={(e) => { setFocusedMapId(''); setChapter(e.target.value); }}
             aria-label="Chapter"
             disabled={chapterOptions.length === 0}
           >
@@ -353,7 +351,7 @@ const MapCard: React.FC<{
       ) : mediaKind(url) === 'image' ? (
         <Button variant="ghost"
           type="button"
-          className="block w-full bg-slate-950"
+          className="w-full flex-col bg-slate-950"
           onClick={() => onZoom({ url, title })}
           title="Bada karke dekho"
         >
@@ -364,7 +362,7 @@ const MapCard: React.FC<{
             onContextMenu={(e) => e.preventDefault()}
             loading="lazy"
           />
-          <span className="flex items-center justify-center gap-1 py-2 text-xs text-slate-400">
+          <span className="flex shrink-0 whitespace-nowrap items-center justify-center gap-1 py-2 text-xs text-slate-400">
             <Maximize2 className="w-3.5 h-3.5" /> Tap to zoom
           </span>
         </Button>

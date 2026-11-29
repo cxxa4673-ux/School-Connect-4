@@ -47,7 +47,7 @@ const inputCls =
 type Tab = 'map' | 'cards';
 type Grade = Extract<ReviewGrade, 'again' | 'good'>;
 
-export const MapsWithCards: React.FC = () => {
+export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapId?: string; initialDeck?: string; embedded?: boolean }> = ({ initialTab = 'map', initialMapId, initialDeck, embedded = false }) => {
   const {
     flashcards,
     decks,
@@ -66,8 +66,8 @@ export const MapsWithCards: React.FC = () => {
   const pyqAllowed = seesPYQ(currentUser);
   const { items: knowledge } = useChapterKnowledge();
 
-  const [tab, setTab] = useState<Tab>('map');
-  const [deck, setDeck] = useState<string>('All');
+  const [tab, setTab] = useState<Tab>(initialTab);
+  const [deck, setDeck] = useState<string>(initialDeck || 'All');
   const [query, setQuery] = useState('');
   const [flipped, setFlipped] = useState(false);
   const [index, setIndex] = useState(0);
@@ -329,7 +329,7 @@ export const MapsWithCards: React.FC = () => {
       </div>
 
       {/* ------------------------------ map tab ----------------------------- */}
-      {tab === 'map' && <MindMapView />}
+      {tab === 'map' && <MindMapView initialMapId={initialMapId} embedded={embedded} />}
 
       {/* ----------------------------- cards tab ---------------------------- */}
       {tab === 'cards' && (
