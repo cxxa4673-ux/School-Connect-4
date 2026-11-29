@@ -47,6 +47,9 @@ export interface TestTemplate {
   questionType: string;
   /** Optional NEET question-bank filters; old saved setups without these still work. */
   year?: number;
+  /** Optional inclusive range, distinct from a specific paper/year filter. */
+  yearFrom?: number;
+  yearTo?: number;
   paper?: string;
   topic?: string;
   searchText?: string;
@@ -181,6 +184,8 @@ export function matchingQuestions(questions: Question[], t: TestTemplate) {
         t.chapters.includes(chapterKey(q.examType, q.subject, q.chapter)) ||
         t.chapters.includes(chapterKey(t.exam, q.subject, q.chapter))) &&
       (!t.year || q.year === t.year) &&
+      (!t.yearFrom || (Number.isFinite(q.year) && q.year >= t.yearFrom)) &&
+      (!t.yearTo || (Number.isFinite(q.year) && q.year <= t.yearTo)) &&
       (!t.paper || q.shiftOrSet === t.paper) &&
       (!t.topic || q.topic === t.topic) &&
       (!t.searchText?.trim() || `${q.questionText} ${q.subject} ${q.chapter} ${q.topic || ''} ${q.shiftOrSet || ''}`.toLocaleLowerCase().includes(t.searchText.trim().toLocaleLowerCase())) &&
@@ -206,6 +211,8 @@ export function validateTemplate(
   available: number,
 ): string | null {
   if (!t.name.trim()) return "Give your test a name.";
+  if ((t.yearFrom && !Number.isInteger(t.yearFrom)) || (t.yearTo && !Number.isInteger(t.yearTo)) || (t.yearFrom && t.yearTo && t.yearFrom > t.yearTo))
+    return "Choose a valid year range.";
   // Must match the server contract (`parsePracticeQuestionIds`: 1–200 ids);
   // a larger paper would be accepted here and rejected at submit.
   if (!Number.isInteger(t.count) || t.count < 1 || t.count > 200)

@@ -182,12 +182,29 @@ describe("connected preparation workflows", () => {
     expect((screen.getByLabelText('Custom test year') as HTMLSelectElement).value).toBe('2022');
     expect((screen.getByLabelText('Custom test paper') as HTMLSelectElement).value).toBe(paper);
     expect((screen.getByLabelText('Custom test topic') as HTMLSelectElement).value).toBe('Cytology');
-    expect(screen.getByText(/1 matching questions/)).toBeTruthy();
+    expect(screen.getByText('Matching questions').nextElementSibling?.textContent).toBe('1');
     fireEvent.change(screen.getByLabelText('Questions'), { target: { value: '1' } });
     fireEvent.click(screen.getByText('Start custom test'));
     expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({
       targetExam: 'NEET UG', practiceQuestionIds: ['neet-1'], totalMarks: 4,
     }));
+  });
+
+  it("filters inclusive year ranges, keeps them in saved setups, and launches matching questions", () => {
+    state.questions = [question, {...question, id:'q2', year:2023}, {...question, id:'q3', year:2020}, {...question, id:'q4', year:undefined}];
+    mount(<CustomTestBuilder startExpanded />);
+    fireEvent.change(screen.getByLabelText('From year'), {target:{value:'2023'}});
+    fireEvent.change(screen.getByLabelText('To year'), {target:{value:'2025'}});
+    expect(screen.getByText('Matching questions').nextElementSibling?.textContent).toBe('2');
+    fireEvent.change(screen.getByLabelText('Questions'), {target:{value:'2'}});
+    fireEvent.click(screen.getByText('Save setup'));
+    fireEvent.change(screen.getByLabelText('From year'), {target:{value:'2020'}});
+    const saved = screen.getByLabelText('Saved setups') as HTMLSelectElement;
+    fireEvent.change(saved, {target:{value:saved.options[1].value}});
+    expect((screen.getByLabelText('From year') as HTMLSelectElement).value).toBe('2023');
+    expect((screen.getByLabelText('To year') as HTMLSelectElement).value).toBe('2025');
+    fireEvent.click(screen.getByText('Start custom test'));
+    expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({practiceQuestionIds:expect.arrayContaining(['q1','q2']),totalMarks:8}));
   });
 
   it("creates bookmark collections and copies selected questions", () => {

@@ -464,10 +464,12 @@ describe('StudyAnalyticsView', () => {
 describe('RevisionHub tabs', () => {
   it('switches every tab without blanking the panel', () => {
     render(<PreparationProvider><RevisionHub /></PreparationProvider>);
-    // Flashcards moved to Mind Map & Flashcards — Revise opens on Formula Sheets.
+    // Weak Topics is the new default; the Formula Sheets tab remains available.
     expect(screen.getByRole('button', { name: /Formula Sheets/i })).toBeTruthy();
     const before = document.body.textContent || '';
     expect(before).not.toMatch(/Something went wrong/i);
+    expect(screen.getByTestId('revision-tab-weak').getAttribute('aria-pressed')).toBe('true');
+    fireEvent.click(screen.getByRole('button', { name: /Formula Sheets/i }));
 
     for (const label of [/Mistake Notebook/i, /5-Min Rapid Drill/i, /Short Notes \(/i]) {
       fireEvent.click(screen.getByRole('button', { name: label }));

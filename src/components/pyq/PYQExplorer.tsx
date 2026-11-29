@@ -604,6 +604,8 @@ export const PYQExplorer: React.FC = () => {
     : null;
 
 
+  if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
+
   return (
     <div className="pyq-home">
       <PrepSyncNotice />
@@ -1020,58 +1022,7 @@ export const PYQExplorer: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* builder modal */}
-      <AnimatePresence>
-        {builderOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Create your perfect test"
-          >
-            <Button
-              variant="ghost"
-              data-structural=""
-              tabIndex={-1}
-              aria-label="Close test builder"
-              className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
-              onClick={() => {
-                setBuilderOpen(false);
-                setBuilderPrefill(undefined);
-              }}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl"
-            >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h2 className="text-sm font-bold text-white">
-                  Create your perfect test
-                </h2>
-                <Button
-                  variant="ghost"
-                  aria-label="Close custom test builder"
-                  onClick={() => {
-                    setBuilderOpen(false);
-                    setBuilderPrefill(undefined);
-                  }}
-                  title="Close"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </Button>
-              </div>
-              <CustomTestBuilder
-                questionBank={isNeetExam ? directoryQuestions : undefined}
-                initialFilters={builderPrefill}
-                startExpanded={Boolean(builderPrefill)}
-              />
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+
     </div>
   );
 };

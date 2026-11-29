@@ -203,7 +203,7 @@ describe('PYQ shift practice cards & Analytics status handoff', () => {
     fireEvent.click(screen.getByRole('button', { name: /JEE Main Target/ }));
     expect(app.setIsProfileModalOpen).toHaveBeenCalledWith(true);
     fireEvent.click(screen.getByRole('button', { name: 'Custom Test' }));
-    expect(screen.getByRole('dialog', { name: 'Create your perfect test' })).toBeTruthy();
+    expect(screen.getByTestId('custom-test-builder')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', { name: 'Close custom test builder' }));
     fireEvent.click(screen.getByRole('tab', { name: 'Mock Tests' }));
     expect(screen.getByRole('tab', { name: 'Mock Tests' }).getAttribute('aria-selected')).toBe('true');

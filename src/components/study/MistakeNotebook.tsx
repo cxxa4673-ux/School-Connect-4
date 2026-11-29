@@ -2,8 +2,8 @@
 import { Button } from '../ui/Button';
 import { formatAppDate } from '../../lib/appDate';
 import { Chip } from '../ui/Chip';
-import React, { useMemo, useState } from 'react';
-import { Brain, ChevronDown, ChevronRight, Circle as XCircle, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { Brain, Check, Play, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { useHydratedQuestions } from '../../lib/useHydratedQuestions';
@@ -13,7 +13,6 @@ import { findChapterKnowledge } from '../../lib/chapterContent';
 import { subjectScope } from '../../lib/subjectScope';
 import { useExamChapterScope } from '../../lib/useExamChapterScope';
 import type { ExamChapterScope } from '../../lib/examChapterScope';
-import { examMatches } from '../../lib/pyqExamMatch';
 import { answerLabel, latestWrongAnswers } from '../../lib/revisionContent';
 import { requestPyqOpen } from '../../lib/studyHandoff';
 import { RichText } from '../../utils/mathRenderer';
@@ -31,6 +30,15 @@ interface MistakeNotebookProps {
   showGeneral?: boolean;
 }
 
+/** Manual review markers are device-local; they do not change practice results. */
+function readReviewed(userId: string): Record<string, string> {
+  try {
+    const data = JSON.parse(localStorage.getItem(`sc_mistake_reviewed_${userId}`) || '{}');
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
+    return Object.fromEntries(Object.entries(data).filter((entry): entry is [string, string] => typeof entry[1] === 'string'));
+  } catch { return {}; }
+}
+
 export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
   onOpenDeck,
   onOpenFormulas,
@@ -46,14 +54,29 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
   const [chapterFilter, setChapterFilter] = useState<string>('All');
   const [flash, setFlash] = useState<string | null>(null);
 
+  const [subjectFilter, setSubjectFilter] = useState('All');
+  const [unresolvedOnly, setUnresolvedOnly] = useState(false);
+  const [reviewed, setReviewed] = useState<Record<string, string>>(() => readReviewed(currentUser.id));
+  useEffect(() => { setReviewed(readReviewed(currentUser.id)); }, [currentUser.id]);
   const wrong = useMemo(() => latestWrongAnswers(events, questions), [events, questions]);
   const chapters = useMemo(() => {
     const map = new Map<string, number>();
-    wrong.forEach((w) => map.set(w.question.chapter, (map.get(w.question.chapter) || 0) + 1));
+    wrong.forEach(w => map.set(w.question.chapter, (map.get(w.question.chapter) || 0) + 1));
     return Array.from(map.entries()).sort((a, b) => b[1] - a[1]);
   }, [wrong]);
-  const shown = chapterFilter === 'All' ? wrong : wrong.filter((w) => w.question.chapter === chapterFilter);
-  useHydratedQuestions(shown.map((w) => w.question));
+  const subjects = useMemo(() => Array.from(new Set(wrong.map(w => w.question.subject))), [wrong]);
+  const shown = wrong.filter(w => (subjectFilter === 'All' || w.question.subject === subjectFilter) &&
+    (chapterFilter === 'All' || w.question.chapter === chapterFilter) &&
+    (!unresolvedOnly || reviewed[w.question.id] !== w.at));
+  useHydratedQuestions(shown.slice(0, 60).map(w => w.question));
+  const toggleReviewed = (id: string, at: string) => {
+    const next = { ...reviewed };
+    if (next[id] === at) delete next[id]; else next[id] = at;
+    try {
+      localStorage.setItem(`sc_mistake_reviewed_${currentUser.id}`, JSON.stringify(next));
+      setReviewed(next);
+    } catch { setFlash('Unable to save review marks on this device.'); }
+  };
 
   /**
    * Every retry link below used to point at the PYQ Explorer. A school-only
@@ -101,123 +124,48 @@ export const MistakeNotebook: React.FC<MistakeNotebookProps> = ({
     [testAttempts, currentUser.id]
   );
 
-  const retryAll = () => {
-    const list = shown
-      .map((w) => w.question)
-      .filter((q) => examMatches(q.examType, currentExam) || examMatches(q.examType, shown[0]?.question.examType))
-      .slice(0, 30);
+  // A practice set may contain only one exam. Retry the first visible exam's
+  // unresolved questions and make the count/exam explicit rather than silently
+  // mixing banks or claiming to retry reviewed questions.
+  const retryExam = shown.find(w => reviewed[w.question.id] !== w.at)?.question.examType;
+  const retryQuestions = shown.filter(w => reviewed[w.question.id] !== w.at && w.question.examType === retryExam).map(w => w.question).slice(0, 30);
+  const retry = (list: typeof retryQuestions, title: string) => {
     if (!list.length) return;
-    try {
-      startPractice(list, `Mistake retry · ${chapterFilter === 'All' ? 'all chapters' : chapterFilter}`, Math.min(60, Math.max(5, list.length * 2)));
-    } catch (e) {
-      setFlash(displayError(e instanceof Error ? e.message : '', 'Could not start the retry set.'));
-    }
+    try { startPractice(list, title, Math.min(60, Math.max(5, list.length * 2))); }
+    catch (e) { setFlash(displayError(e instanceof Error ? e.message : '', 'Could not start the retry set.')); }
   };
 
   return (
     <div className="space-y-4" data-testid="mistake-notebook">
-      <div className="p-4 rounded-2xl bg-gradient-to-r from-amber-950/40 via-slate-900 to-slate-900 border border-amber-500/30 text-slate-200 flex flex-wrap items-center justify-between gap-3">
-        <div className="space-y-1">
-          <h3 className="text-sm font-bold text-amber-300 flex items-center gap-1.5"><TriangleAlert className="w-4 h-4" /> Mistake notebook</h3>
-          <p className="text-xs text-slate-400">
-            Every question you answered wrong in the PYQ bank, rapid drills and practice sets lands here with its full solution — until you get it right.
-          </p>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <Button variant="primary" onClick={retryAll} disabled={shown.length === 0}>
-            <Target className="w-3.5 h-3.5" /> Retry {Math.min(shown.length, 30) || ''} as a timed set
-          </Button>
-          <Button variant="secondary" onClick={() => setCurrentView('test-series')}>
-            {pyqAllowed ? 'Take a mock test' : 'Practice papers'}
-          </Button>
-        </div>
+      <div className="mistake-intro">
+        <div><h2>Mistake Notebook</h2><p>Review your latest incorrect practice answers. A later recorded correct answer removes the question; manual review marks are saved on this device. Retry uses up to 30 visible, unreviewed questions from one exam.</p></div>
+        <div className="mistake-intro-actions"><button type="button" className="mistake-retry-all" onClick={() => retry(retryQuestions, `Mistake retry · ${retryExam}`)} disabled={!retryQuestions.length}><Play size={15}/> Retry {retryQuestions.length} mistakes{retryExam ? ` · ${retryExam}` : ''}</button><button type="button" onClick={() => setCurrentView('test-series')}>{pyqAllowed ? 'Take a mock test' : 'Practice papers'}</button></div>
       </div>
-
-      {flash && <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs">{flash}</div>}
-
+      {flash && <div className="formula-flash" role="status">{flash}</div>}
       {wrong.length === 0 ? (
-        <div className="p-8 text-center bg-slate-900 rounded-2xl border border-slate-800 space-y-2">
-          <p className="text-sm font-bold text-white">No unresolved mistakes yet</p>
-          <p className="text-xs text-slate-400">
-            {pyqAllowed
-              ? 'Solve questions in the PYQ bank or run a rapid drill — anything you get wrong is collected here with its solution and chapter links.'
-              : 'Solve your class papers or run a rapid drill — anything you get wrong is collected here with its solution and chapter links.'}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
-            {pyqAllowed ? (
-              <Button variant="primary" onClick={() => setCurrentView('pyq')}>Open PYQ bank</Button>
-            ) : (
-              <Button variant="primary" onClick={() => setCurrentView('test-series')}>Open practice papers</Button>
-            )}
-          </div>
-        </div>
-      ) : (
-        <>
-          <div className="flex items-center gap-1.5 overflow-x-auto custom-scrollbar pb-1">
-            <Chip selected={chapterFilter === 'All'} onClick={() => setChapterFilter('All')}>
-              All ({wrong.length})
-            </Chip>
-            {chapters.map(([c, n]) => (
-              <Chip selected={chapterFilter === c} key={c} onClick={() => setChapterFilter(c)}>
-                {c} <span className="font-mono text-xs text-rose-300">{n}</span>
-              </Chip>
-            ))}
-          </div>
-
-          <ul className="space-y-2">
-            {shown.slice(0, 60).map(({ question: q, answer, at, attempts }) => {
-              const open = openId === q.id;
-              const k = findChapterKnowledge(items, q.subject, q.chapter);
-              // `answer` is a single index, or a SET for multi_correct
-              // (WBJEE Category III) — name every option the student ticked.
-              const yourAnswer = q.questionType === 'numerical'
-                ? String(answer)
-                : Array.isArray(answer)
-                  ? answer.map((i) => `(${String.fromCharCode(97 + i)}) ${q.options?.[i] ?? ''}`.trim()).join(' ')
-                  : `(${String.fromCharCode(97 + answer)}) ${q.options?.[answer] ?? ''}`;
-              return (
-                <li key={q.id} className="p-4 rounded-2xl bg-slate-900 border border-slate-800 hover:border-rose-500/40 transition space-y-2">
-                  <div className="flex items-start gap-2">
-                    <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
-                    <div className="min-w-0 flex-1 space-y-1">
-                      <div className="flex flex-wrap items-center gap-1.5 text-xs text-slate-400">
-                        <span className="px-1.5 py-0.5 rounded bg-slate-800 border border-slate-700 text-slate-300">{q.subject}</span>
-                        <span>{q.chapter}{q.topic && q.topic !== q.chapter ? ` · ${q.topic}` : ''}</span>
-                        <span>· {q.examType} {q.year}</span>
-                        <span>· wrong {formatAppDate(at)}{attempts > 1 ? ` · ${attempts} attempts` : ''}</span>
-                      </div>
-                      <div className={`text-xs sm:text-sm text-slate-200 ${open ? '' : 'line-clamp-2'}`}><RichText text={q.questionText} /></div>
-                      <div className="text-xs space-y-1">
-                        <div className="text-rose-300"><span className="font-semibold">Your answer:</span> <RichText text={yourAnswer} /></div>
-                        <div className="text-emerald-300"><span className="font-semibold">Correct:</span> <RichText text={answerLabel(q)} /></div>
-                      </div>
-                    </div>
-                    <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)} aria-label={open ? 'Hide solution' : 'Show solution'}>
-                      {open ? <ChevronDown className="w-4 h-4" /> : <ChevronRight className="w-4 h-4" />}
-                    </Button>
-                  </div>
-                  {open && (
-                    <div className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                      <SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} finalAnswer={answerLabel(q)} />
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs pl-6">
-                    <Button variant="ghost" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</Button>
-                    {pyqAllowed ? (
-                      <Button variant="ghost" onClick={() => { requestPyqOpen({ subject: q.subject, chapter: q.chapter, search: q.questionText.replace(/\$[^$]*\$/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 48) }); setCurrentView('pyq'); }}>Retry in PYQ bank</Button>
-                    ) : (
-                      <Button variant="ghost" onClick={() => openClassPractice(q.subject, q.chapter)}>Drill this chapter</Button>
-                    )}
-                    {k && <Button variant="ghost" onClick={() => onOpenDeck(k.id)}><Brain className="w-3 h-3" /> Chapter deck</Button>}
-                    {k && <Button variant="ghost" onClick={() => onOpenFormulas(k.id)}><Sigma className="w-3 h-3" /> Formula sheet</Button>}
-                    <Button variant="ghost" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</Button>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </>
-      )}
+        <div className="mistake-empty"><strong>No unresolved practice mistakes yet</strong><p>{pyqAllowed ? 'Solve questions in the PYQ bank or run a rapid drill to collect mistakes here.' : 'Solve practice questions or run a rapid drill to collect mistakes here.'} Mock test summaries are shown below.</p><button type="button" onClick={() => setCurrentView(pyqAllowed ? 'pyq' : 'test-series')}>{pyqAllowed ? 'Open PYQ bank' : 'Open practice papers'}</button></div>
+      ) : <>
+        <div className="mistake-controls"><div className="mistake-subjects">
+          {['All', ...subjects].map(sub => <button key={sub} type="button" aria-pressed={subjectFilter === sub} onClick={() => setSubjectFilter(sub)}>{sub === 'All' ? 'All Subjects' : sub} ({sub === 'All' ? wrong.length : wrong.filter(w => w.question.subject === sub).length})</button>)}
+        </div><label className="mistake-unresolved"><input type="checkbox" checked={unresolvedOnly} onChange={e => setUnresolvedOnly(e.target.checked)}/> Unresolved Only</label></div>
+        <div className="mistake-chapter-filter"><label htmlFor="mistake-chapter">Chapter</label><select id="mistake-chapter" value={chapterFilter} onChange={e => setChapterFilter(e.target.value)}><option value="All">All chapters</option>{chapters.map(([name, n]) => <option key={name} value={name}>{name} ({n})</option>)}</select></div>
+        {shown.length === 0 ? <div className="mistake-empty"><strong>No mistakes found for this filter.</strong><p>Try another subject, chapter or review status.</p></div> : <>
+        {shown.length > 60 && <p className="mistake-limit">Showing the latest 60 of {shown.length} matching mistakes.</p>}
+        <div className="mistake-grid">{shown.slice(0, 60).map(({question:q, answer, at, attempts}) => {
+          const open = openId === q.id;
+          const k = findChapterKnowledge(items, q.subject, q.chapter);
+          const resolved = reviewed[q.id] === at;
+          const yourAnswer = q.questionType === 'numerical' ? String(answer) : Array.isArray(answer) ? answer.map(i => `(${String.fromCharCode(97+i)}) ${q.options?.[i] ?? ''}`.trim()).join(' ') : `(${String.fromCharCode(97+answer)}) ${q.options?.[answer] ?? ''}`;
+          return <article key={q.id} className={`mistake-card${resolved ? ' is-reviewed' : ''}`} data-testid="mistake-card">
+            <div className="mistake-card-head"><div><h3><span>{q.subject}</span> · {q.chapter}{q.topic && q.topic !== q.chapter ? ` · ${q.topic}` : ''}</h3><p>{[q.examType, q.shiftOrSet || q.year, `Wrong ${formatAppDate(at)}`, attempts > 1 ? `${attempts} attempts` : ''].filter(Boolean).join(' · ')}</p></div><span className="mistake-status">{resolved ? 'Reviewed' : 'Incorrect'}</span></div>
+            <div className="mistake-question"><RichText text={q.questionText || 'Loading question…'}/></div>
+            <div className="mistake-answers"><div><strong>Your answer:</strong> <RichText text={yourAnswer}/></div><span>vs</span><div><strong>Correct:</strong> <RichText text={answerLabel(q)}/></div></div>
+            <div className="mistake-card-actions"><button type="button" disabled={!k} title={!k ? 'No matching chapter formula sheet' : undefined} onClick={() => k && onOpenFormulas(k.id)}>View Formulas</button><button type="button" onClick={() => retry([q], `Mistake retry · ${q.chapter}`)}>Re-practice</button><button type="button" aria-pressed={resolved} onClick={() => toggleReviewed(q.id,at)}>{resolved && <Check size={14}/>} {resolved ? 'Reviewed' : 'Mark Reviewed'}</button></div>
+            <div className="mistake-more-actions"><button type="button" onClick={() => setOpenId(open ? null : q.id)}>{open ? 'Hide solution' : 'Show solution'}</button>{pyqAllowed ? <button type="button" onClick={() => { requestPyqOpen({subject:q.subject,chapter:q.chapter,search:(q.questionText || '').replace(/\$[^$]*\$/g,' ').replace(/\s+/g,' ').trim().slice(0,48)});setCurrentView('pyq'); }}>Retry in PYQ bank</button> : <button type="button" onClick={() => openClassPractice(q.subject,q.chapter)}>Drill this chapter</button>}{k && <button type="button" onClick={() => onOpenDeck(k.id)}>Chapter deck</button>}<button type="button" onClick={() => setFlash(importQuestionAsCard(q, `Mistakes · ${q.subject}`) ? 'Saved to your “Mistakes” deck.' : 'Already in your flashcards.')}>Save as flashcard</button></div>
+            {open && <div className="mistake-solution"><SolutionPanel subject={q.subject} chapter={q.chapter} topic={q.topic} questionText={q.questionText} explanation={q.explanation} finalAnswer={answerLabel(q)}/></div>}
+          </article>;
+        })}</div></>}
+      </>}
 
       {trapChapters.length > 0 && (
         <div className="space-y-3" data-testid="common-traps">

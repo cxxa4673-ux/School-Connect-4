@@ -35,13 +35,6 @@ interface WeakTopicPackProps {
   onOpenDrill: (knowledgeId: string) => void;
 }
 
-const SUBJECT_TONE: Record<string, string> = {
-  Physics: 'bg-blue-950 text-blue-300 border-blue-800',
-  Chemistry: 'bg-emerald-950 text-emerald-300 border-emerald-800',
-  Mathematics: 'bg-purple-950 text-purple-300 border-purple-800',
-  Biology: 'bg-rose-950 text-rose-300 border-rose-800',
-};
-
 const card = 'rounded-2xl bg-slate-900 border border-slate-800 p-4';
 
 const when = (iso?: string) => {
@@ -162,8 +155,48 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
 
   return (
     <div className="space-y-5" data-testid="weak-topic-pack">
+      {/* Empty state ------------------------------------------------------- */}
+      {noEvidence && (
+        <div className={`${card} text-center space-y-3`} data-testid="weak-pack-empty">
+          <Target className="w-8 h-8 mx-auto text-slate-500" />
+          <p className="text-sm font-bold text-slate-200">No weak topic recorded yet</p>
+          <p className="text-xs text-slate-400 max-w-lg mx-auto">
+            The pack is derived from your own results — mock-test mistakes, the post-test AI analysis and wrong answers in PYQ practice. Nothing is
+            assumed. Attempt one mock or practise a few PYQs and come back.
+          </p>
+          <div className="flex flex-wrap justify-center gap-2">
+            <Button variant="secondary" size="sm" onClick={() => setCurrentView('test-series')}>
+              <Play className="w-3 h-3" /> Attempt a mock
+            </Button>
+            {pyqAllowed && (
+              <Button variant="secondary" size="sm" onClick={() => setCurrentView('pyq')}>
+                <Target className="w-3 h-3" /> Practise PYQs
+              </Button>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* Evidence and quick actions are derived from the student's own results. */}
+      {weak.length > 0 && <>
+        <div className="revision-summary" role="region" aria-label="Weak topic summary"><span>Weak Chapters Shown: <strong>{weak.length}</strong></span><span title="Per-chapter correct answers are not available in this evidence">Avg Accuracy: <strong>—</strong></span><span>Mistakes in Shown Chapters: <strong>{weak.reduce((n, w) => n + w.wrongCount, 0)}</strong></span><span>Booster Questions: <strong>{pack?.booster ? boosterQuestions.length : 'Not built'}</strong></span></div>
+        <div className="revision-weak-grid">{weak.map((w) => {
+          const pyq = w.knowledgeId ? byKnowledge.get(w.knowledgeId) : undefined;
+          const maxWrong = Math.max(1, ...weak.map(item => item.wrongCount));
+          return <article key={w.key} className="revision-weak-card" data-testid="weak-topic-row">
+            <div className="revision-card-heading"><h3>{w.chapter}</h3><span className="revision-mistakes">{w.wrongCount} {w.wrongCount === 1 ? 'mistake' : 'mistakes'}</span></div>
+            <div className="revision-card-meta"><span className={`revision-subject revision-subject-${w.subject.toLowerCase().replace(/[^a-z]/g, '')}`}>{w.subject || 'General'}</span><span>{w.aiFlagged ? 'Flagged by analysis' : 'From recorded answers'}</span></div>
+            <div className="revision-mistake-bar" role="meter" aria-label={`Relative mistakes for ${w.chapter}`} aria-valuemin={0} aria-valuemax={maxWrong} aria-valuenow={w.wrongCount}><span style={{width:`${w.wrongCount / maxWrong * 100}%`}}/></div>
+            <p className="revision-card-detail">Relative mistakes · {w.mockWrong} test · {w.practiceWrong} practice{w.topics.length ? ` · ${w.topics.join(', ')}` : ''}</p>
+            <div className="revision-card-actions"><button type="button" disabled={!w.knowledgeId} title={!w.knowledgeId ? 'No chapter formulas are available for this topic' : undefined} onClick={() => w.knowledgeId && onOpenFormulas(w.knowledgeId)}><Sigma size={16}/> Formulas</button><button type="button" disabled={!w.knowledgeId} title={!w.knowledgeId ? 'No chapter notes are available for this topic' : undefined} onClick={() => w.knowledgeId && onOpenNotes(w.knowledgeId)}><FileText size={16}/> Notes</button><button type="button" className="revision-drill" disabled={!w.knowledgeId} title={!w.knowledgeId ? 'No matching chapter drill is available' : undefined} onClick={() => w.knowledgeId && onOpenDrill(w.knowledgeId)}><Play size={15}/> Start Drill</button></div>
+            {pyqAllowed && <button type="button" className="revision-pyq" onClick={() => openPyqs(w.subject, w.chapter, w.knowledgeId)}><Target size={14}/> {pyq?.count ? `${pyq.count} PYQs` : 'Find PYQs'}</button>}
+          </article>;
+        })}</div>
+        {(revisionQueue.length > 0 || latestAnalysis?.recommendation) && <div className="revision-scorecard" data-testid="weak-pack-queue"><strong>From your latest scorecard analysis</strong>{latestAnalysis?.recommendation && <p>{latestAnalysis.recommendation}</p>}<div>{revisionQueue.map((q,i) => <Button key={`${q}-${i}`} type="button" onClick={() => openQueueEntry(q)} variant="secondary" title="Open the notes or PYQs for this item"><ChevronRight className="w-3 h-3"/> {q}</Button>)}</div></div>}
+      </>}
+
       {/* Header ------------------------------------------------------------ */}
-      <div className="rounded-2xl border border-violet-800/60 bg-gradient-to-br from-violet-950/70 via-slate-900 to-slate-900 p-5">
+      <div className="revision-builder rounded-2xl border border-violet-800/60 bg-gradient-to-br from-violet-950/70 via-slate-900 to-slate-900 p-5">
         <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
             <div className="flex items-center gap-2 flex-wrap">
@@ -226,104 +259,6 @@ export const WeakTopicPack: React.FC<WeakTopicPackProps> = ({ autoBuild, onOpenD
           </div>
         )}
       </div>
-
-      {/* Empty state ------------------------------------------------------- */}
-      {noEvidence && (
-        <div className={`${card} text-center space-y-3`} data-testid="weak-pack-empty">
-          <Target className="w-8 h-8 mx-auto text-slate-500" />
-          <p className="text-sm font-bold text-slate-200">No weak topic recorded yet</p>
-          <p className="text-xs text-slate-400 max-w-lg mx-auto">
-            The pack is derived from your own results — mock-test mistakes, the post-test AI analysis and wrong answers in PYQ practice. Nothing is
-            assumed. Attempt one mock or practise a few PYQs and come back.
-          </p>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Button variant="secondary" size="sm" onClick={() => setCurrentView('test-series')}>
-              <Play className="w-3 h-3" /> Attempt a mock
-            </Button>
-            {pyqAllowed && (
-              <Button variant="secondary" size="sm" onClick={() => setCurrentView('pyq')}>
-                <Target className="w-3 h-3" /> Practise PYQs
-              </Button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* Weak topics ------------------------------------------------------- */}
-      {weak.length > 0 && (
-        <div className={card}>
-          <div className="flex items-center justify-between mb-3">
-            <h3 className="text-xs font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
-              <TriangleAlert className="w-4 h-4 text-amber-400" /> Weak chapters right now
-            </h3>
-            <span className="text-xs text-slate-500">ranked by recent wrong answers</span>
-          </div>
-          <div className="grid gap-2 md:grid-cols-3">
-            {weak.map((w, i) => {
-              const pyq = w.knowledgeId ? byKnowledge.get(w.knowledgeId) : undefined;
-              return (
-                <div key={w.key} className="rounded-xl bg-slate-950/60 border border-slate-800 p-3 space-y-2" data-testid="weak-topic-row">
-                  <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <div className="text-xs text-slate-500 font-bold">#{i + 1}</div>
-                      <div className="text-sm font-bold text-white leading-tight">{w.chapter}</div>
-                    </div>
-                    <span className={`text-xs font-bold px-1.5 py-0.5 rounded border ${SUBJECT_TONE[w.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>
-                      {w.subject || 'Subject?'}
-                    </span>
-                  </div>
-                  <div className="text-xs text-slate-400">
-                    {w.wrongCount} wrong{w.mockWrong && w.practiceWrong ? ` (${w.mockWrong} mock · ${w.practiceWrong} practice)` : ''}
-                    {w.aiFlagged ? ' · flagged by AI analysis' : ''}
-                  </div>
-                  {w.topics.length > 0 && (
-                    <div className="flex flex-wrap gap-1">
-                      {w.topics.map((t) => (
-                        <span key={t} className="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-200 border border-amber-500/30 text-xs">
-                          {t}
-                        </span>
-                      ))}
-                    </div>
-                  )}
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {pyqAllowed && (
-                      <Button type="button" onClick={() => openPyqs(w.subject, w.chapter, w.knowledgeId)} variant="secondary">
-                        <Target className="w-3 h-3" /> {pyq?.count ? `${pyq.count} PYQs` : 'PYQs'}
-                      </Button>
-                    )}
-                    {w.knowledgeId && (
-                      <>
-                        <Button type="button" onClick={() => onOpenFormulas(w.knowledgeId!)} variant="secondary">
-                          <Sigma className="w-3 h-3" /> Formulas
-                        </Button>
-                        <Button type="button" onClick={() => onOpenDrill(w.knowledgeId!)} variant="secondary">
-                          <Zap className="w-3 h-3" /> Drill
-                        </Button>
-                      </>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {(revisionQueue.length > 0 || latestAnalysis?.recommendation) && (
-            <div className="mt-4 pt-3 border-t border-slate-800" data-testid="weak-pack-queue">
-              <div className="text-xs font-extrabold uppercase tracking-wider text-slate-400 mb-2">From your latest scorecard analysis</div>
-              {latestAnalysis?.recommendation && <p className="text-xs text-slate-300 mb-2">{latestAnalysis.recommendation}</p>}
-              {revisionQueue.length > 0 && (
-                <div className="flex flex-wrap gap-1.5">
-                  {revisionQueue.map((q, i) => (
-                    <Button key={`${q}-${i}`} type="button" onClick={() => openQueueEntry(q)} variant="secondary" title="Open the notes or PYQs for this item">
-                      <ChevronRight className="w-3 h-3" /> {q}
-                    </Button>
-                  ))}
-                </div>
-              )}
-            </div>
-          )}
-        </div>
-      )}
 
       {/* Pack items -------------------------------------------------------- */}
       {pack && pack.items.length > 0 && (
