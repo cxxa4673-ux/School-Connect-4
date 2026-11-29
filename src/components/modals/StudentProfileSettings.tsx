@@ -48,6 +48,8 @@ type Props = {
   retrySync?: () => void;
   onClose: () => void;
   onAdvanced: () => void;
+  securityContent: React.ReactNode;
+  deleteContent: React.ReactNode;
   onHistory: () => void;
   onLogout: () => void;
   attempts: TestAttempt[];
@@ -111,11 +113,14 @@ export function StudentProfileSettings({
   retrySync,
   onClose,
   onAdvanced,
+  securityContent,
+  deleteContent,
   onHistory,
   onLogout,
   attempts,
 }: Props) {
   const [tab, setTab] = useState<Tab>("Profile & Exam Track");
+  const [securityOpen, setSecurityOpen] = useState(false);
   const [prefs, setPrefs] = useState<NotificationPreferences>(() =>
     notificationService.getPreferences(),
   );
@@ -207,7 +212,8 @@ export function StudentProfileSettings({
           className="sps-switch"
           onClick={() => update({ [item.key]: !prefs[item.key] })}
         >
-          <span />
+          <span className="sps-switch-text" aria-hidden="true">{prefs[item.key] ? "On" : "Off"}</span>
+          <span className="sps-switch-thumb" aria-hidden="true" />
         </button>
       </div>
     ));
@@ -506,16 +512,19 @@ export function StudentProfileSettings({
                       <strong>{profile.phone || "Not added"}</strong>
                     </div>
                     <p className="sps-help">
-                      Manage contact verification, password and account security
-                      in your full profile.
+                      Change your password here. Contact verification is available in more profile details.
                     </p>
                     <button
                       type="button"
                       className="sps-secondary"
-                      onClick={onAdvanced}
+                      aria-expanded={securityOpen}
+                      aria-controls="sps-account-security"
+                      onClick={() => setSecurityOpen(!securityOpen)}
                     >
-                      <ShieldCheck size={16} /> Open account security
+                      <ShieldCheck size={16} /> {securityOpen ? "Close account security" : "Open account security"}
                     </button>
+                    {securityOpen && <div id="sps-account-security" className="sps-secure-flow">{securityContent}</div>}
+                    <button type="button" className="sps-link sps-contact-link" onClick={onAdvanced}>More profile details &amp; contact verification →</button>
                   </section>
                   <section className="sps-card">
                     <h2>Sessions</h2>
@@ -551,6 +560,11 @@ export function StudentProfileSettings({
                     >
                       Sign Out
                     </button>
+                  </section>
+                  <section className="sps-card sps-delete-card" aria-label="Delete account">
+                    <h2>Delete account</h2>
+                    <p className="sps-help">Permanently delete your account after verifying your identity. This cannot be undone.</p>
+                    <div className="sps-secure-flow">{deleteContent}</div>
                   </section>
                 </div>
               </div>

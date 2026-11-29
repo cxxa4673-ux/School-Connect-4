@@ -12,7 +12,8 @@ import { buildAllChapterResources } from '../../lib/chapterContent';
 import { useExamBundledFilter } from '../../lib/useExamChapterScope';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { ExamScopeNotice } from './ExamScopeNotice';
-import { consumeStudyOpen } from '../../lib/studyHandoff';
+import { consumeStudyOpen, requestRevisionOpen } from '../../lib/studyHandoff';
+import { requestReferenceBooks } from '../../lib/libraryFocus';
 import { orderShelvesByUsage, readShelfUsage, recordShelfUse } from '../../lib/shelfUsage';
 import { storeBadge } from '../../lib/storeScope';
 import { loadOrders } from '../../services/storeService';
@@ -285,6 +286,19 @@ export const StudyHub: React.FC<{ initialFilters?: StudyHubInitialFilters; embed
   const visible = tab === 'mine' ? (focusedShelf ? myItems.filter(matches) : myItems) : exploreItems;
 
   const openGuide = (item: StudyItem) => {
+    if (embedded && currentUser.role === 'student') {
+      const chapter = visibleKnowledge.find(k => item.id === `sc_${k.id}_formulas`);
+      if (item.contentType === 'Formula Sheet' && chapter) {
+        requestRevisionOpen({tab:'formulas', knowledgeId:chapter.id, showGeneral});
+        setCurrentView('revise');
+        return;
+      }
+      if (item.contentType === 'Book') {
+        requestReferenceBooks({subject:item.subject, query:item.title});
+        setCurrentView('ncert');
+        return;
+      }
+    }
     setOpenItem(item);
     setOpenFileNote('');
   };

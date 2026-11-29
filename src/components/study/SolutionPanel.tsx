@@ -4,7 +4,7 @@ import { AiAnswerBody } from '../../utils/richBlocks';
 import { RichText } from '../../utils/mathRenderer';
 import { useChapterKnowledge } from '../../data/chapterKnowledge';
 import { findChapterKnowledge, relatedFormulas, structureSolution } from '../../lib/chapterContent';
-import { requestDeckOpen, requestStudyOpen } from '../../lib/studyHandoff';
+import { requestDeckOpen, requestStudyOpen, requestRevisionOpen } from '../../lib/studyHandoff';
 import { useApp } from '../../context/AppContext';
 import { Button } from '../ui/Button';
 
@@ -48,7 +48,7 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
   onSaveFlashcard,
 }) => {
   const { items } = useChapterKnowledge();
-  const { setCurrentView } = useApp();
+  const { setCurrentView, currentUser } = useApp();
   const knowledge = useMemo(() => findChapterKnowledge(items, subject, chapter), [items, subject, chapter]);
   const formulas = useMemo(
     () => (knowledge ? relatedFormulas(knowledge, topic, questionText, 4) : []),
@@ -58,6 +58,11 @@ export const SolutionPanel: React.FC<SolutionPanelProps> = ({
 
   const open = (kind: 'notes' | 'formulas' | 'map') => {
     if (!knowledge) return;
+    if (kind === 'formulas' && currentUser?.role === 'student') {
+      requestRevisionOpen({tab:'formulas', knowledgeId:knowledge.id});
+      setCurrentView('revise');
+      return;
+    }
     requestStudyOpen({ knowledgeId: knowledge.id, kind });
     setCurrentView(kind === 'map' ? 'mind-maps' : 'study');
   };

@@ -32,6 +32,13 @@ describe('formula sheet cards',()=>{
     fireEvent.change(screen.getByLabelText('Search formulas'),{target:{value:''}});fireEvent.click(screen.getByRole('button',{name:'Physics'}));expect(screen.getAllByTestId('formula-card')).toHaveLength(1);
     fireEvent.change(screen.getByLabelText('Search formulas'),{target:{value:'does not exist'}});expect(screen.getByText(/No formula sheets match your filters/)).toBeTruthy();
   });
+  it('starts with the subject and search received from Study',()=>{
+    render(<FormulaBrowser initialSubject="Physics" initialQuery="Coulomb" onOpenDeck={state.deck}/>);
+    expect((screen.getByLabelText('Search formulas') as HTMLInputElement).value).toBe('Coulomb');
+    expect(screen.getByRole('button',{name:'Physics'}).getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getAllByTestId('formula-card')).toHaveLength(1);
+    expect(screen.getByTestId('formula-card').textContent).toContain('Electric Fields');
+  });
   it('persists device-local bookmarks and can filter and remove them',()=>{
     const {unmount}=renderBrowser();fireEvent.click(screen.getByRole('button',{name:'Bookmark Electric Fields'}));unmount();renderBrowser();
     expect(screen.getByRole('button',{name:'Remove bookmark for Electric Fields'}).getAttribute('aria-pressed')).toBe('true');

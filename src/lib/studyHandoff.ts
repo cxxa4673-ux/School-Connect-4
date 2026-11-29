@@ -98,6 +98,10 @@ export interface RevisionOpenRequest {
   knowledgeId?: string;
   /** Weak-topic tab: start building/updating the AI pack as soon as it mounts. */
   autoBuild?: boolean;
+  /** Initial formula browser filters when arriving from Study. */
+  subject?: string;
+  query?: string;
+  showGeneral?: boolean;
 }
 
 const REVISION_KEY = 'sc_pending_revision_open';
@@ -126,11 +130,11 @@ export function requestRevisionOpen(req: RevisionOpenRequest): void {
   }
 }
 
-export function consumeRevisionOpen(): RevisionOpenRequest | null {
+export function consumeRevisionOpen(remove = true): RevisionOpenRequest | null {
   try {
     const raw = sessionStorage.getItem(REVISION_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(REVISION_KEY);
+    if (remove) sessionStorage.removeItem(REVISION_KEY);
     const parsed = JSON.parse(raw) as Partial<RevisionOpenRequest>;
     if (!parsed || typeof parsed.tab !== 'string') return null;
     return {
@@ -138,6 +142,9 @@ export function consumeRevisionOpen(): RevisionOpenRequest | null {
       deck: typeof parsed.deck === 'string' ? parsed.deck : undefined,
       knowledgeId: typeof parsed.knowledgeId === 'string' ? parsed.knowledgeId : undefined,
       autoBuild: Boolean(parsed.autoBuild),
+      subject: typeof parsed.subject === 'string' ? parsed.subject : undefined,
+      query: typeof parsed.query === 'string' ? parsed.query : undefined,
+      showGeneral: Boolean(parsed.showGeneral),
     };
   } catch {
     return null;

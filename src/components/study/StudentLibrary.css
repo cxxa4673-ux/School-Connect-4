@@ -6,3 +6,6 @@
 @media(max-width:390px){.sl-recent{grid-template-columns:1fr}.sl-bookmark{font-size:10px}.sl-title>button{font-size:11px}}
 
 .sl-page .th-brand>span{line-height:17px}.sl-page .th-brand>span::after{content:"The Learning App";display:block;color:#64748b;font-size:11px;font-weight:400;line-height:13px}.sl-light .sl-book p,.sl-light .sl-book-meta small,.sl-light .sl-bookmark,.sl-light .sl-recent small{color:#51617a}
+.sl-reference-owned{height:18px;color:#94a3b8;font-size:11px}.sl-reference-focus{color:#94a3b8;font-size:12px;margin:12px 0 0}.sl-reference-focus button{color:#60a5fa;background:none;border:0}.sl-light .sl-reference-owned,.sl-light .sl-reference-focus{color:#51617a}
+
+.sl-title-actions{display:flex;gap:8px;flex-wrap:wrap}.sl-title-actions button{display:flex;align-items:center;gap:6px;padding:8px 10px;color:#93c5fd;background:#0a1324;border:1px solid #1d2c46;border-radius:8px;font-size:12px}

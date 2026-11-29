@@ -6,7 +6,11 @@ import { useOptionalTheme } from '../../context/ThemeContext';
 import { NCERT_BOOKS } from '../../data/ncertBooks';
 import { ncertClassesFor, ncertSubjectsForClass } from '../../lib/ncertScope';
 import { consumeNcertFocus } from '../../lib/ncertFocus';
-import { hasPendingLibraryOpen } from '../../lib/libraryFocus';
+import { hasPendingLibraryOpen, consumeReferenceBooks } from '../../lib/libraryFocus';
+import { contentUrlFor } from '../../services/storeService';
+import { useOwnedReferenceBooks } from './useOwnedReferenceBooks';
+import { userFacingMessage } from '../../lib/userFacingError';
+import type { ResourceItem } from '../../types';
 import { isSchoolOnly } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
 import { useEscapeClose } from '../../lib/useEscapeClose';
@@ -21,11 +25,11 @@ import './StudentLibrary.css';
 import './NcertReaderDialog.css';
 
 type Reading = { book: string; chapter?: number };
-type Mode = 'catalog' | 'school' | 'notifications' | 'plans';
+type Mode = 'catalog' | 'reference' | 'school' | 'notifications' | 'plans';
 const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#c07d3d',Biology:'#469878',Science:'#3b9aab'};
 
 export function StudentLibrary() {
-  const { currentUser, currentExam, setCurrentView, setIsProfileModalOpen } = useApp();
+  const { currentUser, currentExam, marketplaceItems, setCurrentView, setIsProfileModalOpen } = useApp();
   const { rows, put } = usePreparation();
   const theme = useOptionalTheme();
   const ncertUser = currentUser.role === 'student' && !isSchoolOnly(currentUser) && (currentUser.targetExam || currentUser.enrolledExams?.length) ? {...currentUser,targetExam:currentExam} : currentUser;
@@ -33,11 +37,17 @@ export function StudentLibrary() {
   // Peek first: StrictMode can run an initializer twice. Consume only after mount.
   const [focus] = useState(() => consumeNcertFocus(false));
   useEffect(() => { if (focus) consumeNcertFocus(); }, [focus]);
-  const [mode, setMode] = useState<Mode>(() => hasPendingLibraryOpen() ? 'school' : 'catalog');
+  const [referenceFocus] = useState(() => consumeReferenceBooks(false));
+  useEffect(() => { if (referenceFocus) consumeReferenceBooks(); }, [referenceFocus]);
+  const [mode, setMode] = useState<Mode>(() => referenceFocus ? 'reference' : hasPendingLibraryOpen() ? 'school' : 'catalog');
+  const [referenceSubject, setReferenceSubject] = useState(referenceFocus?.subject || 'All');
+  const [referenceClass, setReferenceClass] = useState('All');
+  const [referenceChapter, setReferenceChapter] = useState(referenceFocus?.chapter || '');
+  const [fileNotice, setFileNotice] = useState('');
   const ownClass = Number(String(currentUser.standardClass || '').match(/\d+/)?.[0]);
   const [classLevel, setClassLevel] = useState(() => focus?.classLevel && classes.includes(focus.classLevel) ? focus.classLevel : classes.includes(ownClass) ? ownClass : classes[0] || 12);
   const [subject, setSubject] = useState(() => focus?.subject || 'All');
-  const [query, setQuery] = useState(() => focus?.query || '');
+  const [query, setQuery] = useState(() => referenceFocus?.query || focus?.query || '');
   const [sort, setSort] = useState('name');
   const [showAll, setShowAll] = useState(false);
   const [showRecent, setShowRecent] = useState(false);
@@ -67,6 +77,23 @@ export function StudentLibrary() {
     const seen=new Set<string>();
     return reads.flatMap(r=>{const book=NCERT_BOOKS.find(b=>b.id===r.data.book);const chapter=Number(r.data.chapter);if(!book||seen.has(book.id)||chapter<1||chapter>book.chapters||!classes.includes(book.classLevel)||!ncertSubjectsForClass(book.classLevel,ncertUser).includes(book.subject as SubjectName))return [];seen.add(book.id);const completed=new Set(reads.filter(x=>x.data.book===book.id && x.data.completed===true && Number(x.data.chapter)>=1 && Number(x.data.chapter)<=book.chapters).map(x=>Number(x.data.chapter))).size;return [{book,chapter,completed}];});
   },[rows,classKey,ncertUser.targetExam,currentUser.standardClass]);
+  const {books: referenceBooks, loading: booksLoading} = useOwnedReferenceBooks(currentUser, marketplaceItems);
+  const referenceSubjects = Array.from(new Set(referenceBooks.map(item => item.subject).filter((x): x is SubjectName => Boolean(x)))).sort();
+  const referenceClasses = Array.from(new Set(referenceBooks.map(item => item.classLevel).filter((x): x is string => Boolean(x)))).sort();
+  const referenceFiltered = referenceBooks.filter(item => {
+    const q = query.trim().toLowerCase();
+    return (referenceSubject === 'All' || item.subject === referenceSubject) && (referenceClass === 'All' || item.classLevel === referenceClass) &&
+      (!referenceChapter || !item.chapter || item.chapter.trim().toLowerCase() === referenceChapter.trim().toLowerCase()) &&
+      (!q || [item.title,item.authorName,item.description,item.subject,item.chapter,...(item.topics || [])].filter(Boolean).join(' ').toLowerCase().includes(q));
+  }).sort((a,b) => sort === 'name' ? a.title.localeCompare(b.title) : b.title.localeCompare(a.title));
+  const openReference = async (item: ResourceItem) => {
+    setFileNotice('');
+    try {
+      const url = await contentUrlFor(item);
+      if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      else setFileNotice(`No file is available for ${item.title} yet.`);
+    } catch (err) { setFileNotice(userFacingMessage(String((err as Error)?.message || err), 'Could not open this file. Please try again.')); }
+  };
   const open = (entry: Reading) => setReading(entry);
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
@@ -74,9 +101,17 @@ export function StudentLibrary() {
     {menuOpen&&<button className="th-backdrop" aria-label="Close navigation" onClick={()=>setMenuOpen(false)}/>}
     <StudentHistorySidebar active="ncert" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={<>{extra.map(({label,view,icon:Icon})=><button key={view} onClick={()=>{setMenuOpen(false);setCurrentView(view)}}><Icon size={18}/>{label}</button>)}</>} footer={<div className="sl-sidebar-footer"><div className="sl-premium"><h2><Crown size={16}/> Unlock Premium</h2><p>Access premium study materials and features.</p><button onClick={()=>{setMode('plans');setMenuOpen(false)}}>Go Premium <ChevronDown size={14}/></button></div><button className="sl-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span>{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' • ') || 'Student'}</small></span><ChevronDown size={15}/></button></div>}/>
     <main className="sl-workspace"><button className="sl-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={22}/></button><div className="sl-content">
-    <header className="sl-top"><label><Search size={19}/><input aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>{setQuery(e.target.value);setMode('catalog')}}/></label><button aria-label="View plans" title="View plans" onClick={()=>setMode('plans')}><Crown size={20}/></button><button aria-label="Notification settings" onClick={()=>setMode('notifications')}><Bell size={20}/></button>{theme&&<button aria-label={`Switch to ${theme.theme==='dark'?'light':'dark'} theme`} onClick={theme.toggleTheme}>{theme.theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>}</header>
-    {mode!=='catalog' ? <div className="sl-detail student-nested"><button className="sl-back" onClick={()=>{setMode('catalog');setReading(null)}}><ArrowLeft size={16}/> Back to Library</button>{mode==='school'&&<Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>}{mode==='notifications'&&<NotificationSettings/>}{mode==='plans'&&<PlanEntitlementBanner/>}</div> : <>
-    <div className="sl-title"><div><h1>Library</h1><p>NCERT books and school study materials</p></div><button onClick={()=>setMode('school')}>School Library <ArrowRight size={15}/></button></div>
+    <header className="sl-top"><label><Search size={19}/><input aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>{setQuery(e.target.value);if(mode!=='reference')setMode('catalog')}}/></label><button aria-label="View plans" title="View plans" onClick={()=>setMode('plans')}><Crown size={20}/></button><button aria-label="Notification settings" onClick={()=>setMode('notifications')}><Bell size={20}/></button>{theme&&<button aria-label={`Switch to ${theme.theme==='dark'?'light':'dark'} theme`} onClick={theme.toggleTheme}>{theme.theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>}</header>
+    {mode === 'reference' ? <>
+      <div className="sl-title"><div><h1>Reference Books</h1><p>Books you have added or purchased, in your Library</p></div><button onClick={()=>{setMode('catalog');setQuery('')}}>Back to Library <ArrowRight size={15}/></button></div>
+      <div className="sl-classes" aria-label="Reference book class filter">{['All',...referenceClasses].map(cls=><button key={cls} className={referenceClass===cls?'active':''} aria-pressed={referenceClass===cls} onClick={()=>{setReferenceClass(cls);setShowAll(false)}}>{cls==='All'?'All classes':cls}</button>)}</div>
+      <div className="sl-subjects"><span>Subject</span><div>{Array.from(new Set(['All', ...(referenceSubject !== 'All' ? [referenceSubject] : []), ...referenceSubjects])).map(s=><button key={s} className={referenceSubject===s?'active':''} aria-pressed={referenceSubject===s} onClick={()=>{setReferenceSubject(s);setReferenceChapter('');setShowAll(false)}}>{s}</button>)}</div><label>Sort <select aria-label="Sort reference books" value={sort} onChange={e=>setSort(e.target.value)}><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></label></div>
+      {referenceChapter && <p className="sl-reference-focus">Chapter: {referenceChapter} <button onClick={()=>setReferenceChapter('')}>Show all chapters</button></p>}
+      <div className="sl-catalog-head"><p>{referenceFiltered.length} {referenceFiltered.length===1?'book':'books'} available</p></div>
+      {fileNotice && <div className="sl-empty" role="status">{fileNotice}</div>}
+      {booksLoading && !referenceFiltered.length ? <div className="sl-empty" role="status">Loading your reference books…</div> : referenceFiltered.length ? <><section className="sl-books" aria-label="Reference books">{(showAll?referenceFiltered:referenceFiltered.slice(0,6)).map(b=><article className="sl-book" key={b.id}><div className="sl-reference-owned">In your library</div><div className="sl-cover" style={{'--cover-color':color[b.subject || '']||'#3568a0'} as React.CSSProperties}><span>REFERENCE BOOK</span><BookOpen size={29}/><strong>{b.title}</strong><small>{b.classLevel || b.subject || 'Book'}</small></div><h2>{b.title}</h2><div className="sl-book-meta"><span>{b.subject || 'General'}</span><small>{b.classLevel || ''}</small></div><p>{b.authorName || 'School Connect'}{b.chapter ? ` · ${b.chapter}` : ''}</p><button className="sl-read" onClick={()=>void openReference(b)}><BookOpen size={15}/> Open book</button></article>)}</section>{referenceFiltered.length>6&&<button className="sl-show" onClick={()=>setShowAll(!showAll)}>{showAll?'Show less':'View all books'} <ArrowRight size={14}/></button>}</>:<div className="sl-empty">No reference books found for this selection. Books you add or purchase will appear here. <button onClick={()=>setCurrentView('book-store')}>Explore Book Store</button></div>}
+    </> : mode!=='catalog' ? <div className="sl-detail student-nested"><button className="sl-back" onClick={()=>{setMode('catalog');setReading(null)}}><ArrowLeft size={16}/> Back to Library</button>{mode==='school'&&<Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>}{mode==='notifications'&&<NotificationSettings/>}{mode==='plans'&&<PlanEntitlementBanner/>}</div> : <>
+    <div className="sl-title"><div><h1>Library</h1><p>NCERT books and school study materials</p></div><div className="sl-title-actions"><button onClick={()=>{setMode('reference');setReferenceSubject('All');setReferenceChapter('');setQuery('')}}>Reference Books <ArrowRight size={15}/></button><button onClick={()=>setMode('school')}>School Library <ArrowRight size={15}/></button></div></div>
     <div className="sl-classes" aria-label="Class filter">{[6,7,8,9,10,11,12].map(n=><button key={n} className={classLevel===n?'active':''} aria-pressed={classLevel===n} disabled={!classes.includes(n)} title={!classes.includes(n)?'Outside your current class or exam scope':undefined} onClick={()=>{setClassLevel(n);setSubject('All');setShowAll(false)}}>Class {n}</button>)}</div>
     <div className="sl-subjects"><span>Subject</span><div>{['All',...subjects].map(s=><button key={s} className={subject===s?'active':''} aria-pressed={subject===s} onClick={()=>{setSubject(s);setShowAll(false)}}>{s}</button>)}</div><label>Sort <select aria-label="Sort books" value={sort} onChange={e=>setSort(e.target.value)}><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></label></div>
     <div className="sl-catalog-head"><p>{filtered.length} {filtered.length===1?'book':'books'} available</p><button aria-pressed={onlyBookmarks} onClick={()=>{setOnlyBookmarks(!onlyBookmarks);setShowAll(false)}}><Bookmark size={15}/> {onlyBookmarks?'Show all books':'My bookmarks'}</button></div>

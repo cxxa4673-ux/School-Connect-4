@@ -42,6 +42,15 @@ describe('student revision overview',()=>{
     render(<StudentRevise/>);
     expect(screen.getByText('Existing revision tools')).toBeTruthy();
   });
+  it('shows 10 topics per page and resets when switching tabs',()=>{
+    state.flashcards=Array.from({length:23},(_,i)=>card(`d${i}`,`Topic ${String(i+1).padStart(2,'0')}`,null));
+    const {rerender}=render(<StudentRevise/>);
+    expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(10); expect(screen.queryByText('Topic 11')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Topics due today page 2'})); expect(screen.getByText('Topic 11')).toBeTruthy(); expect(screen.queryByText('Topic 01')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Topics due today page 3'})); expect(screen.getByText('Topic 23')).toBeTruthy();
+    state.flashcards=state.flashcards.slice(0,11); rerender(<StudentRevise/>); expect(screen.getByText('Topic 11')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Upcoming (0)'})); fireEvent.click(screen.getByRole('button',{name:'Due Today (11)'})); expect(screen.getByText('Topic 01')).toBeTruthy();
+  });
   it('shows truthful empty states and allows calendar navigation',()=>{
     state.flashcards=[]; render(<StudentRevise/>);
     expect(screen.getByText(/No cards due right now/)).toBeTruthy();

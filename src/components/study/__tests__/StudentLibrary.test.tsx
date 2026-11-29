@@ -4,11 +4,11 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreparationProvider } from '../../../context/PreparationContext';
 import { requestNcertFocus, consumeNcertFocus } from '../../../lib/ncertFocus';
-import { setLibraryFocus } from '../../../lib/libraryFocus';
+import { setLibraryFocus, requestReferenceBooks, consumeReferenceBooks } from '../../../lib/libraryFocus';
 import { StudentLibrary } from '../StudentLibrary';
 
 const state = vi.hoisted(() => ({
-  currentUser:{id:'student-a',name:'A',role:'student',standardClass:'Class 12',targetExam:'JEE Main'},
+  currentUser:{id:'student-a',name:'A',role:'student',standardClass:'Class 12',targetExam:'JEE Main',purchasedItems:[] as string[]},
   currentExam:'JEE Main', marketplaceItems:[] as any[], syllabus:[] as any[], platformAdmin:false,
   setCurrentView:vi.fn(), setIsProfileModalOpen:vi.fn(), triggerAIQuickPrompt:vi.fn(),
 }));
@@ -20,7 +20,7 @@ vi.mock('../../settings/NotificationSettings',()=>({NotificationSettings:()=> <d
 vi.mock('../../dashboard/PlanEntitlementBanner',()=>({PlanEntitlementBanner:()=> <div>Plans panel</div>}));
 const mount = (strict=false) => render(strict?<React.StrictMode><PreparationProvider><StudentLibrary/></PreparationProvider></React.StrictMode>:<PreparationProvider><StudentLibrary/></PreparationProvider>);
 const row=(id:string,kind:string,data:object,userId='student-a',updatedAt='2026-11-01T12:00:00Z')=>({id,kind,data,userId,updatedAt});
-beforeEach(()=>{localStorage.clear();sessionStorage.clear();state.currentUser={id:'student-a',name:'A',role:'student',standardClass:'Class 12',targetExam:'JEE Main'};state.currentExam='JEE Main';vi.clearAllMocks();});
+beforeEach(()=>{localStorage.clear();sessionStorage.clear();state.currentUser={id:'student-a',name:'A',role:'student',standardClass:'Class 12',targetExam:'JEE Main',purchasedItems:[]};state.marketplaceItems=[];state.currentExam='JEE Main';vi.clearAllMocks();});
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('Student Library',()=>{
@@ -81,6 +81,14 @@ describe('Student Library',()=>{
    fireEvent.keyDown(document,{key:'Escape'});
    expect(screen.queryByRole('dialog')).toBeNull();
  });
+ it('opens only owned reference books in the Library design and keeps the Study filters',()=>{
+   state.currentUser.purchasedItems=['owned','other-subject'];state.marketplaceItems=[{id:'owned',title:'Optics Reference',contentType:'Book',subject:'Physics',classLevel:'Class 12',authorName:'Author',chapter:'Optics'}, {id:'other-subject',title:'Chemistry Reference',contentType:'Book',subject:'Chemistry'}, {id:'not-owned',title:'Unpurchased Physics',contentType:'Book',subject:'Physics'},{id:'notes',title:'Notes',contentType:'Notes',subject:'Physics'}];
+   requestReferenceBooks({subject:'Physics',query:'Optics'});mount(true);
+   expect(consumeReferenceBooks()).toBeNull(); const grid=screen.getByRole('region',{name:'Reference books'});expect(within(grid).getByRole('heading',{name:'Optics Reference'})).toBeTruthy();expect(grid.querySelector('.sl-book .sl-cover')).toBeTruthy();expect(screen.queryByText('Unpurchased Physics')).toBeNull();expect(screen.queryByText('Chemistry Reference')).toBeNull();
+   fireEvent.change(screen.getByLabelText('Search library'),{target:{value:'nothing'}});expect(screen.getByText(/No reference books found/)).toBeTruthy();
+   fireEvent.change(screen.getByLabelText('Search library'),{target:{value:''}});fireEvent.click(screen.getByRole('button',{name:'All'}));expect(screen.getByRole('heading',{name:'Chemistry Reference'})).toBeTruthy();expect(screen.queryByText('Unpurchased Physics')).toBeNull();
+ });
+ it('shows an empty reference shelf when the user has no owned books',()=>{state.marketplaceItems=[{id:'not-owned',title:'Not yours',contentType:'Book',subject:'Physics'}];requestReferenceBooks({subject:'Physics'});mount();expect(screen.getByText(/No reference books found/)).toBeTruthy();expect(screen.queryByText('Not yours')).toBeNull();});
  it('returns from the school library to the themed NCERT catalog',()=>{
    mount();fireEvent.click(screen.getByRole('button',{name:'School Library'}));
    expect(screen.getByText('School Library contents').closest('.student-nested')).toBeTruthy();

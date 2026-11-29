@@ -716,7 +716,10 @@ describe('student profile settings workspace', () => {
   it('uses persisted scheduler preferences and the real theme controls', () => {
     render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
     fireEvent.click(screen.getByRole('button', {name:'Notifications'}));
-    fireEvent.click(screen.getByRole('switch', {name:'Daily study reminder'}));
+    const toggle=screen.getByRole('switch', {name:'Daily study reminder'});
+    expect(toggle.getAttribute('aria-checked')).toBe('true'); expect(toggle.textContent).toBe('On');
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-checked')).toBe('false'); expect(toggle.textContent).toBe('Off');
     expect(JSON.parse(localStorage.getItem('sc_notification_prefs') || '{}').daily_reminder).toBe(false);
     fireEvent.change(screen.getByLabelText('Start'), {target:{value:'21:30'}});
     expect(JSON.parse(localStorage.getItem('sc_notification_prefs') || '{}').quiet_hours_start).toBe('21:30');
@@ -725,13 +728,41 @@ describe('student profile settings workspace', () => {
     expect(document.documentElement.classList.contains('light')).toBe(true);
     expect(screen.queryByText('System Default')).toBeNull();
   });
-  it('opens existing account security and returns to the settings workspace', () => {
+  it('opens account security inside the new settings and supports the existing password form', () => {
     render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
     fireEvent.click(screen.getByRole('button', {name:'Account'}));
     expect(screen.getByText('riya.verma@gmail.com')).toBeTruthy();
     fireEvent.click(screen.getByRole('button', {name:'Open account security'}));
-    expect(screen.getByRole('dialog', {name:'My School-Connect Profile'})).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', {name:'Back to settings'}));
-    expect(screen.getByRole('heading', {name:'Academic Profile'})).toBeTruthy();
+    expect(screen.queryByRole('dialog', {name:'My School-Connect Profile'})).toBeNull();
+    expect(screen.getByText('Account Security & Password')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Change Password'}));
+    expect(screen.getByLabelText('Current password')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Close account security'}));
+    expect(screen.queryByLabelText('Current password')).toBeNull();
+  });
+  it('lets accounts without a verification method cancel the deletion flow', () => {
+    state.currentUser = makeUser({email:'',phone:''});
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button',{name:'Account'}));
+    fireEvent.click(screen.getByRole('button',{name:'Delete My Account'}));
+    expect(screen.getByText(/no email, phone number or password/i)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Cancel'}));
+    expect(screen.getByRole('button',{name:'Delete My Account'})).toBeTruthy();
+    expect(state.deleteCurrentUserData).not.toHaveBeenCalled();
+  });
+  it('offers verified account deletion directly from settings, never before proof', async () => {
+    state.deleteCurrentUserData = vi.fn(async () => ({ok:true}));
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', {name:'Account'}));
+    fireEvent.click(screen.getByRole('button', {name:'Delete My Account'}));
+    expect(state.deleteCurrentUserData).not.toHaveBeenCalled();
+    expect(screen.getByText(/permanently deletes your account/i)).toBeTruthy();
+    fireEvent.click(screen.getByText(/Email OTP code/i));
+    fireEvent.click(screen.getByRole('button', {name:'Send the code'}));
+    const input=await screen.findByLabelText('6-digit deletion code');
+    expect((screen.getByRole('button', {name:'Verify & Delete My Account'}) as HTMLButtonElement).disabled).toBe(true);
+    fireEvent.change(input,{target:{value:'123456'}});
+    fireEvent.click(screen.getByRole('button', {name:'Verify & Delete My Account'}));
+    await waitFor(()=>expect(state.deleteCurrentUserData).toHaveBeenCalledWith({kind:'otp',channel:'email',contact:'riya.verma@gmail.com',code:'123456'}));
   });
 });

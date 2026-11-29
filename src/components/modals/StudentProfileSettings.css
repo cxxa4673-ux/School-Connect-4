@@ -525,3 +525,15 @@ html.light .sps-link {
   border-color: #3b82f6;
   box-shadow: 0 0 0 1px #3b82f6;
 }
+/* Explicit labels and contrasting tracks make both switch states easy to read. */
+.sps-workspace button.sps-switch{width:72px;height:44px;min-height:44px;padding:0;border:1px solid #8798ad;background:#475569;color:#fff;box-shadow:inset 0 0 0 1px #ffffff1a}
+.sps-workspace .sps-switch[aria-checked="true"]{background:#1d5de4;border-color:#75a5ff}
+.sps-workspace .sps-switch .sps-switch-thumb{position:absolute;top:10px;left:5px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .15s}
+.sps-workspace .sps-switch[aria-checked="true"] .sps-switch-thumb{transform:translateX(38px)}
+.sps-workspace .sps-switch .sps-switch-text{position:absolute;top:0;right:7px;left:auto;display:flex;align-items:center;height:100%;width:auto;background:none;color:#fff;font-size:10px;font-weight:700}
+.sps-workspace .sps-switch[aria-checked="true"] .sps-switch-text{left:8px;right:auto}
+html.light .sps-workspace .sps-switch{background:#5d6d80;border-color:#5d6d80}html.light .sps-workspace .sps-switch[aria-checked="true"]{background:#1757ce;border-color:#1757ce}
+.sps-contact-link{display:block;margin-top:12px;text-align:left}.sps-secure-flow{margin-top:14px}.sps-delete-card{border-color:#be4560}.sps-secure-flow>div{background:var(--sps-field);border-color:var(--sps-border)}
+.sps-secure-flow :is(.text-slate-300,.text-slate-200,.text-slate-100,.text-white){color:var(--sps-text)}.sps-secure-flow :is(.text-slate-400,.text-slate-500){color:var(--sps-muted)}.sps-secure-flow input{background:var(--sps-card);color:var(--sps-text);border-color:var(--sps-border)}
+html.light .sps-secure-flow .bg-red-950\/40{background:#fff3f4;border-color:#e8a5ad}html.light .sps-secure-flow :is(.text-rose-300,.text-red-300){color:#a11f35}html.light .sps-secure-flow .text-amber-300,html.light .sps-secure-flow .text-amber-200{color:#92510c}html.light .sps-secure-flow button[data-variant="secondary"]{background:#fff;color:#17243b;border-color:#c7d6e6}
+.sps-workspace .sps-switch[aria-checked="true"] .sps-switch-text{transform:none}

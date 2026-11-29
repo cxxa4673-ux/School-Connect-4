@@ -16,6 +16,8 @@ import { Button } from '../ui/Button';
 
 interface FormulaBrowserProps {
   focusKnowledgeId?: string | null;
+  initialSubject?: string;
+  initialQuery?: string;
   /** Jump to the flashcard deck for this chapter (adds it first if needed). */
   onOpenDeck: (knowledgeId: string) => void;
   /** Jump to the short notes of this chapter. */
@@ -25,6 +27,8 @@ interface FormulaBrowserProps {
   /** True while the general (exam-agnostic) list is opted into in the hub. */
   showGeneral?: boolean;
 }
+
+const scopedInitialSubject = (subject?: string): SubjectName | 'All' => (['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'].includes(subject || '') ? subject as SubjectName : 'All');
 
 const SUBJECT_TONE: Record<string, string> = {
   Physics: 'text-blue-300',
@@ -43,6 +47,8 @@ function readFormulaBookmarks(uid: string): string[] {
 
 export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   focusKnowledgeId,
+  initialSubject,
+  initialQuery,
   onOpenDeck,
   onOpenNotes,
   examScope: examScopeProp,
@@ -74,7 +80,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   );
 
   const [classFilter, setClassFilter] = useState<string>(defaultClass);
-  const [subjectFilter, setSubjectFilter] = useState<SubjectName | 'All'>('All');
+  const [subjectFilter, setSubjectFilter] = useState<SubjectName | 'All'>(() => scopedInitialSubject(initialSubject));
 
   useEffect(() => {
     setClassFilter(defaultClass);
@@ -95,7 +101,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
   );
 
   const [selectedId, setSelectedId] = useState<string | null>(focusKnowledgeId || null);
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery || '');
   const [flash, setFlash] = useState<string | null>(null);
 
   // A chapter handoff must not silently fall back to the default class.

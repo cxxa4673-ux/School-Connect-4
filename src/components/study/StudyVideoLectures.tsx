@@ -1,0 +1,76 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowLeft, BookOpen, Download, Play, Search, Video, X } from 'lucide-react';
+import { contentUrlFor } from '../../services/storeService';
+import { useEscapeClose } from '../../lib/useEscapeClose';
+import { userFacingMessage } from '../../lib/userFacingError';
+import type { ResourceItem, SubjectName } from '../../types';
+import './StudyRevisionNotes.css';
+import './StudyVideoLectures.css';
+
+/** Only explicit video links count: a course, notes or a title alone is not evidence of a lecture. */
+export function videoLinkKind(value?: string | null): 'file' | 'external' | null {
+  if (!value) return null;
+  try {
+    const url = new URL(value, window.location.origin);
+    if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
+    const host = url.hostname.toLowerCase();
+    if ((host === 'youtu.be' && url.pathname.length > 1) || ((host === 'youtube.com' || host === 'www.youtube.com' || host === 'm.youtube.com') && ((url.pathname === '/watch' && !!url.searchParams.get('v')) || /^\/(embed|shorts)\/[^/]+/.test(url.pathname))) || ((host === 'vimeo.com' || host === 'www.vimeo.com') && /^\/\d+/.test(url.pathname))) return 'external';
+    if (/\.(mp4|webm|ogv|ogg|mov|m4v)$/i.test(url.pathname)) return 'file';
+  } catch { /* malformed or unavailable URL */ }
+  return null;
+}
+export const isVideoLecture = (item: ResourceItem): boolean => videoLinkKind(item.url) !== null;
+
+type Props = {
+  items: ResourceItem[];
+  ready: boolean;
+  initialSubject?: SubjectName | 'All';
+  initialQuery?: string;
+  onBack: () => void;
+  onBrowseAll: () => void;
+};
+
+export function StudyVideoLectures({ items, ready, initialSubject = 'All', initialQuery = '', onBack, onBrowseAll }: Props) {
+  const [subject, setSubject] = useState<SubjectName | 'All'>(initialSubject);
+  const [query, setQuery] = useState(initialQuery);
+  const [chapterQuery, setChapterQuery] = useState('');
+  const [chapter, setChapter] = useState('');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [resolved, setResolved] = useState<string | null>(null);
+  const [resolving, setResolving] = useState(false);
+  const [error, setError] = useState('');
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const lectures = useMemo(() => items.filter(isVideoLecture), [items]);
+  const subjects = Array.from(new Set(lectures.map(item => item.subject).filter((s): s is SubjectName => !!s)));
+  if (subject !== 'All' && !subjects.includes(subject)) subjects.push(subject);
+  const subjectLectures = lectures.filter(item => subject === 'All' || item.subject === subject);
+  const chapters = Array.from(new Set(subjectLectures.map(item => item.chapter?.trim()).filter((s): s is string => !!s))).sort((a,b)=>a.localeCompare(b));
+  useEffect(() => { if (chapter && !chapters.includes(chapter)) setChapter(''); }, [chapter, chapters.join('\u0000')]);
+  const visible = subjectLectures.filter(item => (!chapter || item.chapter?.trim() === chapter) && (!query.trim() || [item.title,item.authorName,item.subject,item.chapter,item.description,...(item.topics || [])].filter(Boolean).join(' ').toLowerCase().includes(query.trim().toLowerCase())));
+  const selected = lectures.find(item => item.id === selectedId) || null;
+  useEscapeClose(Boolean(selected), () => setSelectedId(null));
+  useEffect(() => { if (ready && selectedId && !selected) setSelectedId(null); }, [ready, selectedId, selected]);
+  useEffect(() => {
+    if (!selected) return;
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    let cancelled = false;
+    setResolved(null); setError(''); setResolving(true);
+    void contentUrlFor(selected).then(url => {
+      if (cancelled) return;
+      if (url && videoLinkKind(url)) setResolved(url);
+      else setError('A playable video link is not available for this material.');
+    }).catch(err => { if (!cancelled) setError(userFacingMessage(String((err as Error)?.message || err), 'Could not open this video. Please try again.')); }).finally(() => { if (!cancelled) setResolving(false); });
+    return () => { cancelled = true; if (previous?.isConnected) previous.focus(); };
+  }, [selectedId]);
+  const subjectCount = (s: SubjectName | 'All') => s === 'All' ? lectures.length : lectures.filter(item => item.subject === s).length;
+  return <div className="study-notes study-videos" data-testid="study-video-lectures">
+    <div className="videos-top"><div className="study-notes-breadcrumb"><button type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</button><span>/</span> Video Lectures</div><button type="button" className="videos-continue" disabled title="Watching progress is not tracked">Continue Watching</button></div>
+    <header className="videos-header"><div><h1>Video Lectures</h1><p>Find recognized video links in your available study materials</p></div><div className="videos-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search video lectures" placeholder="Search lectures, chapters, teachers..." value={query} onChange={e=>setQuery(e.target.value)}/></label><button className="videos-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</button></div></header>
+    <div className="study-notes-filters" aria-label="Video lecture subject filters">{(['All',...subjects] as (SubjectName | 'All')[]).map(s=><button type="button" key={s} aria-pressed={subject===s} onClick={()=>setSubject(s)}>{s} ({subjectCount(s)})</button>)}</div>
+    <div className="videos-layout"><aside className="videos-chapters" aria-label="Lecture chapters"><h2>Chapters</h2><label className="study-notes-search"><Search size={15}/><input aria-label="Search chapters" placeholder="Search chapters..." value={chapterQuery} onChange={e=>setChapterQuery(e.target.value)}/></label><nav aria-label="Filter lectures by chapter"><button type="button" aria-pressed={!chapter} onClick={()=>setChapter('')}><BookOpen size={16}/><span>All Chapters</span><small> ({subjectLectures.length})</small></button>{chapters.filter(c=>c.toLowerCase().includes(chapterQuery.trim().toLowerCase())).map(c=><button type="button" key={c} aria-label={`${c} (${subjectLectures.filter(item=>item.chapter?.trim()===c).length})`} aria-pressed={chapter===c} onClick={()=>setChapter(c)}><BookOpen size={16}/><span>{c}</span><small> ({subjectLectures.filter(item=>item.chapter?.trim()===c).length})</small></button>)}</nav>{chapters.length === 0 && <p>No chapters listed.</p>}</aside>
+      <div className="videos-content">{!ready ? <div className="study-notes-empty" role="status">Loading study materials…</div> : visible.length ? <section className="videos-grid" aria-label="Video lectures">{visible.map(item=><article className="video-card" key={item.id}><button type="button" className={`video-card-art ${item.subject?.toLowerCase() || 'general'}`} onClick={()=>setSelectedId(item.id)} aria-label={`Open ${item.title}`}><span className="video-play"><Play size={20} fill="currentColor"/></span><span><strong>{item.title}</strong><small>{item.authorName || 'Study material'}</small></span></button><div className="video-card-info"><div><h2>{item.title}</h2><p>{item.authorName || 'Study material'}{item.subject ? ` · ${item.subject}` : ''}{item.chapter ? ` · ${item.chapter}` : ''}</p></div><div className="video-card-action"><span>Progress not tracked</span><button type="button" aria-label={`Watch ${item.title}`} onClick={()=>setSelectedId(item.id)}>Watch</button></div></div></article>)}</section> : <div className="study-notes-empty"><Video size={26} aria-hidden="true"/><p>{lectures.length ? 'No video lectures match your search or filter.' : 'No recognized video links found in your available study materials yet.'}</p><button type="button" className="videos-browse" onClick={onBrowseAll}>Browse all study materials</button></div>}</div>
+    </div>
+    {selected && <div className="study-notes-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelectedId(null)}}><section className="study-notes-dialog video-dialog" role="dialog" aria-modal="true" aria-labelledby="video-dialog-title" onKeyDown={e=>{if(e.key!=='Tab')return;const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],video[controls]'));if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}><header className="study-notes-dialog-header"><div><h2 id="video-dialog-title">{selected.title}</h2><p>{[selected.authorName,selected.subject,selected.chapter].filter(Boolean).join(' · ')}</p></div><button type="button" ref={closeRef} aria-label="Close video" onClick={()=>setSelectedId(null)}><X size={20}/></button></header><div className="video-player">{resolving ? <p role="status">Loading video link…</p> : error ? <p role="status">{error}</p> : resolved && videoLinkKind(resolved)==='file' ? <video controls playsInline src={resolved} onError={()=>setError('The video could not be played. The link may have expired or the format may not be supported.')}>Your browser does not support video playback.</video> : resolved ? <div><Video size={32}/><p>This lecture opens on an external video site.</p><a href={resolved} target="_blank" rel="noopener noreferrer">Open video ↗</a></div> : null}</div><footer className="study-notes-dialog-footer"><span>Watching progress is not tracked.</span><button type="button" className="primary" onClick={()=>setSelectedId(null)}>Close player</button></footer></section></div>}
+  </div>;
+}

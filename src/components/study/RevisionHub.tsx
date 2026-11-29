@@ -25,7 +25,9 @@ export const RevisionHub: React.FC = () => {
   const { events } = usePreparation();
   const { items, ready } = useChapterKnowledge();
 
-  const pending = useRef(consumeRevisionOpen());
+  const [initialRequest] = useState(() => consumeRevisionOpen(false));
+  const pending = useRef(initialRequest);
+  useEffect(() => { if (initialRequest) consumeRevisionOpen(); }, [initialRequest]);
   const [activeTab, setActiveTab] = useState<RevisionTab>(
     pending.current && pending.current.tab !== 'flashcards' ? pending.current.tab : 'weak'
   );
@@ -43,9 +45,10 @@ export const RevisionHub: React.FC = () => {
   const examScope = useExamChapterScope(items);
   // Opt-in general material: OFF until the student asks for it, which is what
   // makes an exam switch visible.
-  const [showGeneral, setShowGeneral] = useState(false);
+  const [showGeneral, setShowGeneral] = useState(Boolean(pending.current?.showGeneral));
+  const previousExam = useRef(currentExam);
   useEffect(() => {
-    setShowGeneral(false);
+    if (previousExam.current !== currentExam) { setShowGeneral(false); previousExam.current = currentExam; }
   }, [currentExam]);
   const chapterInExam = useMemo(() => {
     if (examScope.covered) return examScope.matches;
@@ -174,6 +177,8 @@ export const RevisionHub: React.FC = () => {
       {activeTab === 'formulas' && (
         <FormulaBrowser
           focusKnowledgeId={focusKnowledgeId}
+          initialSubject={pending.current?.tab === 'formulas' ? pending.current.subject : undefined}
+          initialQuery={pending.current?.tab === 'formulas' ? pending.current.query : undefined}
           onOpenDeck={openDeck}
           onOpenNotes={(id) => openTab('shortnotes', id)}
           examScope={examScope}

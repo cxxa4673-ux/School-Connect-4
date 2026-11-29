@@ -1,0 +1,23 @@
+/** @vitest-environment jsdom */
+import React from 'react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+const state=vi.hoisted(()=>({resolve:vi.fn()}));
+vi.mock('../../../services/storeService',()=>({contentUrlFor:state.resolve}));
+import {StudyVideoLectures, isVideoLecture, videoLinkKind} from '../StudyVideoLectures';
+const items=[
+ {id:'1',title:'Motion lecture',authorName:'Riya',subject:'Physics',chapter:'Motion',contentType:'Course',url:'https://example.com/motion.mp4'},
+ {id:'2',title:'Organic lecture',authorName:'Amit',subject:'Chemistry',chapter:'Organic',contentType:'Notes',url:'https://www.youtube.com/watch?v=abcdef'},
+ {id:'3',title:'Motion again',subject:'Physics',chapter:'Motion',contentType:'Course',url:'https://example.com/second.webm?token=1'},
+ {id:'4',title:'Video in title only',subject:'Physics',contentType:'Course',url:'https://example.com/book.pdf'},
+] as any;
+const props={items,ready:true,onBack:vi.fn(),onBrowseAll:vi.fn()};
+beforeEach(()=>{vi.clearAllMocks();state.resolve.mockImplementation((item:any)=>Promise.resolve(item.url));});afterEach(cleanup);
+describe('Video Lectures',()=>{
+ it('identifies actual video links conservatively and rejects unsafe links',()=>{expect(isVideoLecture(items[0])).toBe(true);expect(isVideoLecture(items[3])).toBe(false);expect(videoLinkKind('javascript:alert(1)')).toBeNull();expect(videoLinkKind('https://youtube.com.evil.test/watch?v=1')).toBeNull();expect(videoLinkKind('https://youtube.com/playlist?list=1')).toBeNull()});
+ it('filters real lectures by subject, chapter and search, with real counts',()=>{render(<StudyVideoLectures {...props}/>);expect(screen.getByRole('button',{name:'All (3)'})).toBeTruthy();expect(screen.queryByText('Video in title only')).toBeNull();fireEvent.click(screen.getByRole('button',{name:'Physics (2)'}));expect(screen.queryByText('Organic lecture')).toBeNull();fireEvent.click(screen.getByRole('button',{name:'Motion (2)'}));expect(screen.getAllByText('Motion lecture').length).toBeGreaterThan(0);fireEvent.change(screen.getByLabelText('Search video lectures'),{target:{value:'Riya'}});expect(screen.queryByText('Motion again')).toBeNull();fireEvent.change(screen.getByLabelText('Search video lectures'),{target:{value:'no match'}});expect(screen.getByText(/No video lectures match/)).toBeTruthy();fireEvent.change(screen.getByLabelText('Search chapters'),{target:{value:'other'}});expect(screen.queryByRole('button',{name:'Motion (2)'})).toBeNull()});
+ it('resolves and plays actual video files, then restores focus on Escape',async()=>{render(<StudyVideoLectures {...props}/>);const open=screen.getByRole('button',{name:'Open Motion lecture'});open.focus();fireEvent.click(open);const dialog=screen.getByRole('dialog',{name:'Motion lecture'});await waitFor(()=>expect(dialog.querySelector('video')?.getAttribute('src')).toBe('https://example.com/motion.mp4'));expect(state.resolve).toHaveBeenCalledWith(items[0]);fireEvent.keyDown(document,{key:'Escape'});expect(screen.queryByRole('dialog')).toBeNull();expect(document.activeElement).toBe(open)});
+ it('opens external videos using a safe user-initiated link',async()=>{render(<StudyVideoLectures {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Open Organic lecture'}));const dialog=screen.getByRole('dialog',{name:'Organic lecture'});const link=await within(dialog).findByRole('link',{name:/Open video/});expect(link.getAttribute('href')).toBe(items[1].url);expect(link.getAttribute('rel')).toBe('noopener noreferrer');expect(dialog.querySelector('video')).toBeNull()});
+ it('does not fabricate progress or bulk actions and shows a useful empty state',()=>{render(<StudyVideoLectures {...props} items={[]}/>);expect(screen.getByText(/No recognized video links found/)).toBeTruthy();expect((screen.getByRole('button',{name:'Continue Watching'}) as HTMLButtonElement).disabled).toBe(true);expect((screen.getByRole('button',{name:'Download All'}) as HTMLButtonElement).disabled).toBe(true);fireEvent.click(screen.getByRole('button',{name:'Browse all study materials'}));fireEvent.click(screen.getByRole('button',{name:'Study overview'}));expect(props.onBrowseAll).toHaveBeenCalled();expect(props.onBack).toHaveBeenCalled()});
+ it('shows failure rather than a fake player',async()=>{state.resolve.mockResolvedValue(null);render(<StudyVideoLectures {...props}/>);fireEvent.click(screen.getByRole('button',{name:'Open Motion lecture'}));expect((await screen.findByRole('status')).textContent).toContain('playable video link is not available')});
+});
