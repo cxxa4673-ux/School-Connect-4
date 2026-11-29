@@ -42,14 +42,26 @@ describe('student revision overview',()=>{
     render(<StudentRevise/>);
     expect(screen.getByText('Existing revision tools')).toBeTruthy();
   });
-  it('shows 10 topics per page and resets when switching tabs',()=>{
-    state.flashcards=Array.from({length:23},(_,i)=>card(`d${i}`,`Topic ${String(i+1).padStart(2,'0')}`,null));
+  it('shows six due topics per page, clamps after removal and resets when switching tabs',()=>{
+    state.flashcards=Array.from({length:14},(_,i)=>card(`d${i}`,`Topic ${String(i+1).padStart(2,'0')}`,null));
     const {rerender}=render(<StudentRevise/>);
-    expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(10); expect(screen.queryByText('Topic 11')).toBeNull();
-    fireEvent.click(screen.getByRole('button',{name:'Topics due today page 2'})); expect(screen.getByText('Topic 11')).toBeTruthy(); expect(screen.queryByText('Topic 01')).toBeNull();
-    fireEvent.click(screen.getByRole('button',{name:'Topics due today page 3'})); expect(screen.getByText('Topic 23')).toBeTruthy();
-    state.flashcards=state.flashcards.slice(0,11); rerender(<StudentRevise/>); expect(screen.getByText('Topic 11')).toBeTruthy();
-    fireEvent.click(screen.getByRole('button',{name:'Upcoming (0)'})); fireEvent.click(screen.getByRole('button',{name:'Due Today (11)'})); expect(screen.getByText('Topic 01')).toBeTruthy();
+    expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(6);
+    expect(screen.getByText('1–6 of 14')).toBeTruthy(); expect(screen.getByText('Topic 06')).toBeTruthy(); expect(screen.queryByText('Topic 07')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Topics due today page 2'}));
+    expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(6); expect(screen.getByText('7–12 of 14')).toBeTruthy(); expect(screen.getByText('Topic 07')).toBeTruthy(); expect(screen.queryByText('Topic 01')).toBeNull(); expect(screen.queryByText('Topic 13')).toBeNull();
+    fireEvent.click(screen.getByRole('button',{name:'Topics due today page 3'})); expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(2); expect(screen.getByText('13–14 of 14')).toBeTruthy();
+    state.flashcards=state.flashcards.slice(0,7); rerender(<StudentRevise/>); expect(screen.getByText('Topic 07')).toBeTruthy(); expect(screen.getByText('7–7 of 7')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Upcoming (0)'})); fireEvent.click(screen.getByRole('button',{name:'Due Today (7)'})); expect(screen.getByText('Topic 01')).toBeTruthy();
+  });
+  it('keeps ten topics per page on the upcoming and completed tabs',()=>{
+    state.flashcards=[...Array.from({length:11},(_,i)=>card(`u${i}`,`Upcoming ${String(i+1).padStart(2,'0')}`,'2099-01-01')),...Array.from({length:11},(_,i)=>card(`c${i}`,`Completed ${String(i+1).padStart(2,'0')}`,'2099-01-01',true))];
+    render(<StudentRevise/>);
+    fireEvent.click(screen.getByRole('button',{name:'Upcoming (11)'})); expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(10); expect(screen.getByText('1–10 of 11')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button',{name:'Completed (11)'})); expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(10); expect(screen.getByText('1–10 of 11')).toBeTruthy();
+  });
+  it('does not show pagination for six or fewer due topics',()=>{
+    state.flashcards=Array.from({length:6},(_,i)=>card(`d${i}`,`Topic ${i+1}`,null)); render(<StudentRevise/>);
+    expect(screen.getAllByRole('button',{name:'Start Revision'})).toHaveLength(6); expect(screen.queryByRole('navigation',{name:'Topics due today pagination'})).toBeNull();
   });
   it('shows truthful empty states and allows calendar navigation',()=>{
     state.flashcards=[]; render(<StudentRevise/>);
