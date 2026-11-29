@@ -1,0 +1,38 @@
+/* Dashboard day palette. Geometry and all dark-mode declarations stay intact. */
+html.light [data-testid="student-dashboard"] {
+  color: #17243b;
+  background: #f2f6fb;
+}
+html.light [data-testid="student-dashboard"] [class*="bg-[linear-gradient("] {
+  background: linear-gradient(126.87deg, #ffffff 0%, #f8fbff 71.43%);
+  border-color: #d4deeb;
+}
+html.light [data-testid="student-dashboard"] [class~="bg-[#020F20]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#081426]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#030C1B]"] { background-color: #f5f8fd; }
+html.light [data-testid="student-dashboard"] [class~="border-[#253349]"],
+html.light [data-testid="student-dashboard"] [class~="border-[#1E293B]"] { border-color: #d4deeb; }
+html.light [data-testid="student-dashboard"] [class~="text-[#f6f5fa]"],
+html.light [data-testid="student-dashboard"] [class~="text-white"] { color: #17243b; }
+html.light [data-testid="student-dashboard"] [class~="text-[#d6d8e8]"],
+html.light [data-testid="student-dashboard"] [class~="text-[#cbd5e1]"],
+html.light [data-testid="student-dashboard"] [class~="text-[#dcddeb]"],
+html.light [data-testid="student-dashboard"] [class~="text-[#bbc1d7]"] { color: #52647d; }
+html.light [data-testid="student-dashboard"] [class~="text-[#38BDF8]"] { color: #0369a1; }
+html.light [data-testid="student-dashboard"] [class~="text-[#34D399]"] { color: #047857; }
+html.light [data-testid="student-dashboard"] [class~="text-[#c084fc]"] { color: #7e22ce; }
+html.light [data-testid="student-dashboard"] [class~="bg-[#1E293B]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#1e293b]"] { background: #dfe7f2; }
+html.light [data-testid="student-dashboard"] [class~="bg-[#06203C]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#17192E]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#00313B]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#152B19]"] { background: #edf5ff; }
+html.light [data-testid="student-dashboard"] [class~="bg-[#064e3b]"] { background: #d1fae5; }
+html.light [data-testid="student-dashboard"] [class~="bg-[#2e1065]"] { background: #f3e8ff; }
+/* Keep primary actions and avatar initials legible on their saturated fills. */
+html.light [data-testid="student-dashboard"] [class~="bg-[#2563EB]"],
+html.light [data-testid="student-dashboard"] [class~="bg-[#1e3a5f]"] { color: #fff; }
+/* Study's supplied design is already light in both modes. Keep its white canvas. */
+html.light .student-navigation-content .ss-page { background: #fff; color: #0b1429; }
+/* The forum mark sits on a solid blue tile in both modes. */
+html.light .student-navigation-content .sf-heading-icon svg { color: #fff; }

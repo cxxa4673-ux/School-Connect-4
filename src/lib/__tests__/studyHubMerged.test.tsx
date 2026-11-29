@@ -70,6 +70,37 @@ describe('merged Study page', () => {
     expect(screen.queryByText('Study Repository')).toBeNull();
   });
 
+  it('opens with the overview subject, shelf and search filters', () => {
+    render(<StudyHub initialFilters={{ shelf: 'Guides', subject: 'Physics', query: 'total internal reflection' }} />);
+    expect((screen.getByLabelText('Study material me dhoondo') as HTMLInputElement).value).toBe('total internal reflection');
+    expect(screen.getByText('Ray Optics: NCERT-to-JEE Study Guide')).toBeTruthy();
+    expect(screen.queryByText('Definite Integration Strategy Guide')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Ray Optics: NCERT-to-JEE Study Guide' }));
+    expect(screen.getByRole('dialog', { name: /Ray Optics: NCERT-to-JEE Study Guide/i })).toBeTruthy();
+  });
+
+  it('embedded browser retains shelf, search, reader and reset interactions', () => {
+    const { container } = render(<StudyHub embedded initialFilters={{ shelf: 'Guides', subject: 'Physics', query: 'total internal reflection' }} />);
+    expect(screen.getByRole('heading', { name: 'Guides', level: 1 })).toBeTruthy();
+    expect(container.querySelector('[aria-label="Material type"]')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Ray Optics: NCERT-to-JEE Study Guide' }));
+    const dialog = screen.getByRole('dialog', { name: /Ray Optics: NCERT-to-JEE Study Guide/i });
+    expect(within(dialog).getByText('Start with the sign convention')).toBeTruthy();
+    fireEvent.click(within(dialog).getAllByRole('button', { name: 'Band karo' })[0]);
+    fireEvent.click(screen.getByRole('button', { name: 'Clear filters' }));
+    expect((screen.getByLabelText('Study material me dhoondo') as HTMLInputElement).value).toBe('');
+    expect(screen.getByRole('heading', { name: 'Guides', level: 1 })).toBeTruthy();
+  });
+
+  it.each([['Books', 'Reference Books'], ['Formula Sheets', 'Formula Sheets'], ['Notes', 'Revision Notes'], ['Practice', 'Practice Worksheets']] as const)('opens a dedicated %s page', (shelf, title) => {
+    const browse = vi.fn();
+    render(<StudyHub embedded initialFilters={{ shelf }} onBrowseAll={browse}/>);
+    expect(screen.getByRole('heading', { name: title, level: 1 })).toBeTruthy();
+    expect(screen.queryByLabelText('Material type')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Browse all materials' }));
+    expect(browse).toHaveBeenCalledOnce();
+  });
+
   it('topic-level search bundled content me kaam karta hai (purana guarantee)', () => {
     render(<StudyHub />);
     fireEvent.change(screen.getByLabelText('Study material me dhoondo'), {

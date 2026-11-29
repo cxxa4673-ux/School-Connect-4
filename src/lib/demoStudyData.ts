@@ -1360,6 +1360,38 @@ export function buildDemoStudyData(input: StudySeedInput): DemoStudyData {
     }
   });
 
+  // Clearly labelled, readable examples belong only to the generated demo
+  // school. They never enter a real user's library or masquerade as purchases.
+  const physicsTeacher = teacherFor('Physics');
+  const demoReadingScope = {
+    classLevel: student.standardClass, subject: 'Physics' as const,
+    authorName: physicsTeacher.name, authorId: physicsTeacher.id,
+    audience: 'school' as const, schoolId: input.institutionCode,
+    institutionId: input.institutionCode, isFree: true, price: 'Free',
+    storeVisible: false, createdAt: isoAt(days[0], 10),
+    tag: `Demo · Physics · ${student.standardClass}`, downloads: 0, rating: 0,
+  };
+  libraryItems.push({
+    ...demoReadingScope, id: id('demo_reference_measurement'), contentType: 'Book',
+    title: 'Demo reference book: Measurement essentials',
+    chapter: 'Units and Measurements', topics: ['Units', 'Dimensions'],
+    description: 'A short sample reference book for exploring the reader.',
+    sections: [
+      {heading: 'SI units', body: 'Length is measured in metres, mass in kilograms and time in seconds.', points: ['Speed has SI unit m/s.', 'Acceleration has SI unit m/s².']},
+      {heading: 'Dimensional analysis', body: 'Both sides of a physically meaningful equation must have the same dimensions.', points: ['For distance = speed × time, [L] = [L T⁻¹] × [T].']},
+    ],
+  });
+  libraryItems.push({
+    ...demoReadingScope, id: id('demo_worksheet_measurement'), contentType: 'Practice Set',
+    title: 'Demo worksheet: Units and measurements',
+    chapter: 'Units and Measurements', topics: ['Units', 'Dimensions'],
+    description: 'Try a short sample worksheet, then check the worked answers below.',
+    sections: [
+      {heading: 'Questions', points: ['Convert 72 km/h into m/s.', 'What are the dimensions of acceleration?']},
+      {heading: 'Answers', points: ['72 km/h = 72 × 5/18 = 20 m/s.', 'Acceleration has dimensions [L T⁻²].']},
+    ],
+  });
+
   return {
     questions,
     tests,

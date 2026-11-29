@@ -1,5 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Brain, ChevronDown, ChevronRight, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ArrowRight, BookOpen, Brain, Flame, Network, Search, Sigma, Sparkles, Target, TriangleAlert, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { seesPYQ } from '../../lib/trackRules';
 import { useStudy } from '../../context/StudyContext';
@@ -16,6 +16,7 @@ import { requestPyqOpen, requestStudyOpen } from '../../lib/studyHandoff';
 import { subjectScope } from '../../lib/subjectScope';
 import type { SubjectName } from '../../types';
 import { Button } from '../ui/Button';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 
 interface ShortNotesGridProps {
   focusKnowledgeId?: string | null;
@@ -27,13 +28,6 @@ interface ShortNotesGridProps {
   /** True while the general (exam-agnostic) list is opted into in the hub. */
   showGeneral?: boolean;
 }
-
-const SUBJECT_TONE: Record<string, string> = {
-  Physics: 'bg-blue-950 text-blue-300 border-blue-800',
-  Chemistry: 'bg-emerald-950 text-emerald-300 border-emerald-800',
-  Mathematics: 'bg-purple-950 text-purple-300 border-purple-800',
-  Biology: 'bg-rose-950 text-rose-300 border-rose-800',
-};
 
 const readMinutes = (k: ChapterKnowledge) => Math.max(3, Math.round(k.notes.reduce((n, s) => n + s.points.length, 0) / 3));
 
@@ -96,13 +90,17 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     [items, scopedSubjects, classFilter, chapterInExam]
   );
 
+  // A deep link opens the requested chapter, including one in another class,
+  // but never bypasses the student's subject or exam scope.
   useEffect(() => {
-    if (!focusKnowledgeId) return;
-    setOpen(focusKnowledgeId);
-    const k = items.find((x) => x.id === focusKnowledgeId);
-    if (k && subject !== 'All' && k.subject !== subject) setSubject('All');
-    window.setTimeout(() => document.getElementById(`notes-${focusKnowledgeId}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-  }, [focusKnowledgeId, items]);
+    if (!focusKnowledgeId || !ready) return;
+    const k = items.find(x => x.id === focusKnowledgeId && scopedSubjects.includes(x.subject) && chapterInExam(x));
+    if (!k) return;
+    setClassFilter(k.classLevel);
+    setSubject('All');
+    setQuery('');
+    setOpen(k.id);
+  }, [focusKnowledgeId, ready, items, chapterInExam, scopedSubjects.join('|')]);
   useEffect(() => {
     if (!flash) return;
     const t = window.setTimeout(() => setFlash(null), 3600);
@@ -116,10 +114,20 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
     const q = query.trim().toLowerCase();
     if (!q) return true;
     return (
-      k.chapter.toLowerCase().includes(q) ||
+      `${k.chapter} ${k.subject} ${k.summary} ${(k.aliases || []).join(' ')}`.toLowerCase().includes(q) ||
       k.notes.some((n) => n.heading.toLowerCase().includes(q) || n.points.some((p) => p.toLowerCase().includes(q)))
     );
   });
+
+  const selected = chapters.find(k => k.id === open) || null;
+  const closeRef = useRef<HTMLButtonElement>(null);
+  useEscapeClose(Boolean(selected), () => setOpen(null));
+  useEffect(() => {
+    if (!selected) return;
+    const previous = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
+    return () => { if (previous?.isConnected) previous.focus(); };
+  }, [Boolean(selected)]);
 
   const addNoteCards = (k: ChapterKnowledge) => {
     const deck = buildChapterDeck(k);
@@ -133,59 +141,14 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
 
   return (
     <div className="space-y-4" data-testid="short-notes">
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
-        <div className="flex-1 min-w-[200px]">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2"><Sparkles className="w-4 h-4 text-amber-300" /> High-yield short notes — {chapters.length} chapters</h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            {examScope.covered
-              ? <>Condensed from the chapter guides: key points, traps and exam strategy for every {currentExam} chapter. Open one, or add it to your flashcards as recall cards.</>
-              : showGeneral
-                ? <>General (JEE/NEET syllabus) chapter notes in your subjects — not {currentExam}-specific.</>
-                : <>Short notes are bundled for JEE Main and NEET UG. Build a {currentExam} set with AI from the notice above, or publish {currentExam} chapters from the syllabus console.</>}
-          </p>
-        </div>
-
-        {/* Class Filter Toggle */}
-        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {classOptions.map((cls) => (
-            <Button
-              variant="ghost"
-              key={cls}
-              type="button"
-              onClick={() => setClassFilter(cls)}
-              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${
-                classFilter === cls ? 'bg-cyan-600 text-white shadow-sm' : 'text-slate-400 hover:text-slate-200'
-              }`}
-              stateful
-            >
-              {cls === 'All' ? 'All Classes' : cls}
-            </Button>
-          ))}
-        </div>
-
-        {/* Subject Filter Toggle */}
-        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Button variant="ghost" key={s} type="button" onClick={() => setSubject(s)} className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
-              {s}
-            </Button>
-          ))}
-        </div>
-        <div className="relative min-w-[180px]">
-          <Search className="w-3.5 h-3.5 text-slate-500 absolute left-2.5 top-1/2 -translate-y-1/2" />
-          <input
-            className="w-full bg-slate-950/60 border border-slate-700 rounded-lg pl-8 pr-3 py-1.5 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-cyan-500"
-            placeholder="Search notes…"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-          />
-        </div>
-      </div>
+      <div className="formula-toolbar"><div className="formula-search"><Search size={17}/><input aria-label="Search short notes" placeholder="Search short notes..." value={query} onChange={e => setQuery(e.target.value)}/></div><div className="formula-class-filter" aria-label="Filter notes by class">{classOptions.map(cls => <button key={cls} type="button" aria-pressed={classFilter === cls} onClick={() => setClassFilter(cls)}>{cls === 'All' ? 'All Classes' : cls}</button>)}</div></div>
+      <p className="notes-caption">{examScope.covered ? `${chapters.length} chapter notes for ${currentExam}.` : showGeneral ? `General (JEE/NEET syllabus) chapter notes in your subjects — not ${currentExam}-specific.` : `Short notes are bundled for JEE Main and NEET UG. Build a ${currentExam} set with AI from the notice above, or publish ${currentExam} chapters from the syllabus console.`}</p>
+      <div className="formula-filters" aria-label="Filter notes by subject">{(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(s => <button key={s} type="button" aria-pressed={subject === s} onClick={() => setSubject(s)}>{s}</button>)}</div>
 
       {flash && <div className="px-3 py-2 rounded-lg bg-emerald-500/10 border border-emerald-500/40 text-emerald-200 text-xs">{flash}</div>}
 
       {packNotes.length > 0 && (subject === 'All' || packNotes.some((it) => it.subject === subject)) && (
-        <div className="p-4 rounded-2xl bg-violet-950/30 border border-violet-800/60 space-y-2" data-testid="short-notes-weak-pack">
+        <div className="notes-pack p-4 rounded-2xl bg-violet-950/30 border border-violet-800/60 space-y-2" data-testid="short-notes-weak-pack">
           <h4 className="text-xs font-extrabold uppercase tracking-wider text-violet-200 flex items-center gap-2">
             <Target className="w-4 h-4" /> Notes from your weak-topic pack
           </h4>
@@ -210,7 +173,7 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
                     </div>
                     {expanded && (
                       <div className="mt-3 pt-3 border-t border-slate-800 text-[13px] leading-relaxed">
-                        <AiAnswerBody text={it.notes!.text} tone="dark" />
+                        <AiAnswerBody text={it.notes!.text} tone="auto" />
                       </div>
                     )}
                   </div>
@@ -220,108 +183,20 @@ export const ShortNotesGrid: React.FC<ShortNotesGridProps> = ({
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-        {visible.map((k) => {
-          const expanded = open === k.id;
-          const pyqInfo = pyqIndex.get(k.id);
-          const pyqs = pyqInfo?.count || 0;
-          return (
-            <div
-              key={k.id}
-              id={`notes-${k.id}`}
-              className={`p-4 rounded-2xl bg-slate-900 border flex flex-col gap-3 transition ${expanded ? 'border-cyan-500/60 md:col-span-2 xl:col-span-3' : 'border-slate-800 hover:border-cyan-500/40'}`}
-            >
-              <div className="flex items-center justify-between gap-2">
-                <div className="flex items-center gap-1.5 flex-wrap">
-                  <span className={`text-xs font-bold px-2 py-0.5 rounded-full border ${SUBJECT_TONE[k.subject] || 'bg-slate-800 text-slate-300 border-slate-700'}`}>{k.subject}</span>
-                  {k.classLevel && (
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full border bg-slate-800 text-slate-300 border-slate-700 font-mono">
-                      {k.classLevel}
-                    </span>
-                  )}
-                </div>
-                <span className="text-xs text-slate-400">{readMinutes(k)} min read{k.weightage ? ` · ${k.weightage}` : ''}</span>
-              </div>
-              <Button variant="ghost" type="button" fullWidth wrap onClick={() => setOpen(expanded ? null : k.id)} className="flex-col items-stretch text-left">
-                <h4 className="text-sm font-bold text-white leading-snug flex items-start justify-between gap-2">
-                  <span>{k.chapter}</span>
-                  {expanded ? <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" /> : <ChevronRight className="w-4 h-4 text-slate-500 shrink-0" />}
-                </h4>
-                {!expanded && <p className="text-xs text-slate-400 mt-1 leading-relaxed line-clamp-3">{k.summary}</p>}
-              </Button>
+      <div className="notes-grid">{visible.map(k => {
+        const points = k.notes.reduce((n, section) => n + section.points.length, 0);
+        return <article key={k.id} className="notes-card" data-testid="short-note-card"><div className="notes-card-head"><h3>{k.chapter}</h3><span className={`revision-subject revision-subject-${k.subject.toLowerCase().replace(/[^a-z]/g, '')}`}>{k.subject}</span></div><p className="notes-meta">{points} key points · ≈ {readMinutes(k)} min read · {k.classLevel}</p><p className="notes-summary">{k.summary}</p><button type="button" className="notes-read" onClick={() => setOpen(k.id)}>Read Note <ArrowRight size={16}/></button></article>;
+      })}</div>
+      {selected && <div className="notes-dialog-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setOpen(null); }}><section className="notes-dialog" role="dialog" aria-modal="true" aria-labelledby="notes-dialog-title" onKeyDown={e => { if (e.key !== 'Tab') return; const nodes = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')); if (!nodes.length) return; const first = nodes[0], last = nodes[nodes.length - 1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }}>
+        <header className="notes-dialog-header"><div><h2 id="notes-dialog-title">{selected.chapter}</h2><p>{selected.subject} · {selected.classLevel} · {selected.notes.reduce((n, section) => n + section.points.length, 0)} key points · ≈ {readMinutes(selected)} min read</p></div><button type="button" ref={closeRef} aria-label="Close note" onClick={() => setOpen(null)}><X size={20}/></button></header>
+        <div className="notes-dialog-body" tabIndex={0} aria-label="Note content"><p className="notes-dialog-summary">{selected.summary}</p>{selected.notes.map((section,i) => <section key={i} className="notes-section"><h3>{section.heading}</h3><ul>{section.points.map((point,j) => <li key={j}>{point}</li>)}</ul></section>)}
+          {selected.mistakes.length > 0 && <section className="notes-section notes-warning"><h3><TriangleAlert size={15}/> Common mistakes</h3><ul>{selected.mistakes.map((m,i)=><li key={i}>{m}</li>)}</ul></section>}
+          {selected.strategy.length > 0 && <section className="notes-section"><h3><Target size={15}/> Exam strategy</h3><ul>{selected.strategy.map((m,i)=><li key={i}>{m}</li>)}</ul></section>}
+          {flash && <p className="notes-dialog-feedback" role="status">{flash}</p>}
+          <div className="notes-dialog-actions"><button type="button" onClick={() => addNoteCards(selected)}><Brain size={15}/> Add to flashcards</button><button type="button" onClick={() => onOpenDeck(selected.id)}><Brain size={15}/> Deck</button><button type="button" onClick={() => onOpenFormulas(selected.id)}><Sigma size={15}/> Formulas</button><button type="button" onClick={() => { requestStudyOpen({knowledgeId:selected.id,kind:'guide'}); setCurrentView('study'); }}><BookOpen size={15}/> Full guide</button><button type="button" onClick={() => { requestStudyOpen({knowledgeId:selected.id,kind:'map'}); setCurrentView('mind-maps'); }}><Network size={15}/> Mind map</button>{pyqAllowed && (pyqIndex.get(selected.id)?.count || 0) > 0 && <button type="button" onClick={() => {requestPyqOpen({subject:selected.subject,chapter:pyqIndex.get(selected.id)?.bankChapters[0]});setCurrentView('pyq');}}><Target size={15}/> {pyqIndex.get(selected.id)?.count} PYQs</button>}{(pyqIndex.get(selected.id)?.count || 0) > 0 && onOpenDrill && <button type="button" onClick={() => onOpenDrill(selected.id)}><Flame size={15}/> Drill</button>}<button type="button" onClick={() => { setOpen(null); triggerAIQuickPrompt(`Using these ${currentExam} short notes on "${selected.chapter}" (${selected.subject}) as the base — ${selected.notes.map(n => `${n.heading}: ${n.points.slice(0, 3).join('; ')}`).join(' | ').slice(0, 1500)} — write a deeper revision summary with 3 solved examples and the traps students fall into.`); }}><Sparkles size={15}/> Deeper with AI</button></div>
+        </div><footer className="notes-dialog-footer"><button type="button" onClick={() => setOpen(null)}>Done Reading</button></footer>
+      </section></div>}
 
-              {!expanded && k.notes[0] && (
-                <ul className="space-y-1 text-xs text-slate-300">
-                  {k.notes[0].points.slice(0, 3).map((p, i) => (
-                    <li key={i} className="flex items-start gap-1.5"><span className="text-cyan-400 mt-0.5">•</span><span className="line-clamp-2">{p}</span></li>
-                  ))}
-                </ul>
-              )}
-
-              {expanded && (
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">
-                  {k.notes.map((n, i) => (
-                    <div key={i} className="p-3 rounded-xl bg-slate-950 border border-slate-800">
-                      <div className="text-xs font-bold text-cyan-300 mb-1.5">{n.heading}</div>
-                      <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
-                        {n.points.map((p, j) => (
-                          <li key={j} className="flex items-start gap-1.5"><span className="text-cyan-400 mt-0.5">•</span><span>{p}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))}
-                  {k.mistakes.length > 0 && (
-                    <div className="p-3 rounded-xl bg-amber-950/30 border border-amber-500/30">
-                      <div className="text-xs font-bold text-amber-300 mb-1.5 flex items-center gap-1"><TriangleAlert className="w-3.5 h-3.5" /> Common mistakes</div>
-                      <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
-                        {k.mistakes.map((m, j) => (
-                          <li key={j} className="flex items-start gap-1.5"><span className="text-amber-400 mt-0.5">•</span><span>{m}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                  {k.strategy.length > 0 && (
-                    <div className="p-3 rounded-xl bg-emerald-950/30 border border-emerald-500/30">
-                      <div className="text-xs font-bold text-emerald-300 mb-1.5 flex items-center gap-1"><Target className="w-3.5 h-3.5" /> Exam strategy</div>
-                      <ul className="space-y-1 text-xs text-slate-300 leading-relaxed">
-                        {k.strategy.map((m, j) => (
-                          <li key={j} className="flex items-start gap-1.5"><span className="text-emerald-400 mt-0.5">•</span><span>{m}</span></li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-                </div>
-              )}
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-2 border-t border-slate-800 text-xs mt-auto">
-                <Button variant="ghost" type="button" onClick={() => setOpen(expanded ? null : k.id)} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-cyan-600 hover:bg-cyan-500 text-white font-bold">
-                  {expanded ? 'Collapse' : 'Read notes'} <ChevronRight className="w-3 h-3" />
-                </Button>
-                <Button variant="ghost" type="button" onClick={() => addNoteCards(k)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Add to flashcards</Button>
-                <Button variant="ghost" type="button" onClick={() => onOpenDeck(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Brain className="w-3 h-3" /> Deck</Button>
-                <Button variant="ghost" type="button" onClick={() => onOpenFormulas(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Sigma className="w-3 h-3" /> Formulas</Button>
-                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'guide' }); setCurrentView('study'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><BookOpen className="w-3 h-3" /> Full guide</Button>
-                <Button variant="ghost" type="button" onClick={() => { requestStudyOpen({ knowledgeId: k.id, kind: 'map' }); setCurrentView('mind-maps'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Network className="w-3 h-3" /> Mind map</Button>
-                {pyqAllowed && pyqs > 0 && (
-                  <Button variant="ghost" type="button" onClick={() => { requestPyqOpen({ subject: k.subject, chapter: pyqInfo?.bankChapters[0] }); setCurrentView('pyq'); }} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Target className="w-3 h-3" /> {pyqs} PYQs</Button>
-                )}
-                {pyqs > 0 && onOpenDrill && (
-                  <Button variant="ghost" type="button" onClick={() => onOpenDrill(k.id)} className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"><Flame className="w-3 h-3" /> Drill</Button>
-                )}
-                {expanded && (
-                  <Button variant="ghost"
-                    type="button"
-                    onClick={() => triggerAIQuickPrompt(`Using these ${currentExam} short notes on "${k.chapter}" (${k.subject}) as the base — ${k.notes.map((n) => `${n.heading}: ${n.points.slice(0, 3).join('; ')}`).join(' | ').slice(0, 1500)} — write a deeper revision summary with 3 solved examples and the traps students fall into.`)}
-                    className="text-slate-400 hover:text-cyan-300 inline-flex items-center gap-1"
-                  >
-                    <Sparkles className="w-3 h-3" /> Deeper with AI
-                  </Button>
-                )}
-              </div>
-            </div>
-          );
-        })}
-      </div>
       {visible.length === 0 && (
         <div className="p-8 text-center text-xs text-slate-400 bg-slate-900 rounded-2xl border border-slate-800 space-y-1" data-testid="short-notes-empty">
           <p className="text-sm font-bold text-white">

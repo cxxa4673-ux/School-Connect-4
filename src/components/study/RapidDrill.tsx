@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Brain, ChevronRight, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, Timer, X } from 'lucide-react';
+import { ArrowRight, Brain, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { seesPYQ } from '../../lib/trackRules';
 import { usePreparation } from '../../context/PreparationContext';
@@ -26,6 +26,7 @@ import { Button } from '../ui/Button';
 import { examMatches } from '../../lib/pyqExamMatch';
 
 const DRILL_SIZE = 5;
+const DRILL_SECONDS = 5 * 60;
 
 interface RapidDrillProps {
   /** Open the flashcard deck for a chapter (knowledge id). */
@@ -56,6 +57,10 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
   const [pickedSet, setPickedSet] = useState<number[]>([]);
   const [answers, setAnswers] = useState<{ q: Question; answer: number | number[]; correct: boolean }[]>([]);
   const [done, setDone] = useState(false);
+  const [endReason, setEndReason] = useState<'complete' | 'ended' | 'timeout'>('complete');
+  const [skipped, setSkipped] = useState(0);
+  const [streak, setStreak] = useState(0);
+  const [bestStreak, setBestStreak] = useState(0);
   const [startedAt, setStartedAt] = useState(() => Date.now());
   const [elapsed, setElapsed] = useState(0);
   const [flash, setFlash] = useState<string | null>(null);
@@ -86,10 +91,14 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     restart(undefined, focusKnowledgeId || null);
   }, [focusKnowledgeId]);
   useEffect(() => {
-    if (done) return;
-    const t = window.setInterval(() => setElapsed(Math.floor((Date.now() - startedAt) / 1000)), 1000);
+    if (done || !drill.length) return;
+    const t = window.setInterval(() => {
+      const seconds = Math.min(DRILL_SECONDS, Math.floor((Date.now() - startedAt) / 1000));
+      setElapsed(seconds);
+      if (seconds >= DRILL_SECONDS) { setEndReason('timeout'); setDone(true); }
+    }, 250);
     return () => window.clearInterval(t);
-  }, [done, startedAt]);
+  }, [done, startedAt, drill.length]);
   useEffect(() => {
     if (!flash) return;
     const t = window.setTimeout(() => setFlash(null), 3000);
@@ -105,18 +114,29 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     setPickedSet([]);
     setAnswers([]);
     setDone(false);
+    setEndReason('complete');
+    setSkipped(0);
+    setStreak(0);
+    setBestStreak(0);
     setStartedAt(Date.now());
     setElapsed(0);
   };
 
   const current = drill[index];
   const currentIsMulti = current ? isMultiCorrectQuestion(current) : false;
+  const trackStreak = (correct: boolean) => {
+    if (!correct) { setStreak(0); return; }
+    const nextStreak = streak + 1;
+    setStreak(nextStreak);
+    setBestStreak(previous => Math.max(previous, nextStreak));
+  };
   // Single-correct: one click is the answer. Multi (Category III): clicks toggle
   // ticks and nothing is graded until "Check answer" submits the whole set.
   const answer = (optionIdx: number) => {
     if (picked !== null || !current) return;
     const correct = optionIdx === current.correctOptionIndex;
     setPicked(optionIdx);
+    trackStreak(correct);
     setAnswers((prev) => [...prev, { q: current, answer: optionIdx, correct }]);
     try {
       recordAnswer(current, optionIdx, correct);
@@ -139,6 +159,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     );
     const correct = verdict.outcome === 'correct';
     setPicked(-1); // sentinel: the set is graded, the UI is read-only now
+    trackStreak(correct);
     setAnswers((prev) => [...prev, { q: current, answer: normalizeIndices(pickedSet), correct }]);
     try {
       recordAnswer(current, normalizeIndices(pickedSet), correct);
@@ -146,14 +167,18 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
       /* practice log is best-effort */
     }
   };
-  const next = () => {
+  const endDrill = (reason: 'complete' | 'ended') => {
+    setElapsed(Math.min(DRILL_SECONDS, Math.floor((Date.now() - startedAt) / 1000)));
+    setEndReason(reason);
+    setDone(true);
+  };
+  const next = (skip = false) => {
+    if (skip) { setSkipped(n => n + 1); setStreak(0); }
     if (index < drill.length - 1) {
-      setIndex((i) => i + 1);
+      setIndex(i => i + 1);
       setPicked(null);
       setPickedSet([]);
-    } else {
-      setDone(true);
-    }
+    } else endDrill('complete');
   };
 
   // Category III grades a SET: the verdict is recomputed from what was ticked
@@ -177,8 +202,11 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
     }
   };
 
+  const remaining = Math.max(0, DRILL_SECONDS - elapsed);
   const mm = String(Math.floor(elapsed / 60)).padStart(2, '0');
   const ss = String(elapsed % 60).padStart(2, '0');
+  const remainingTime = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
+  const averageSpeed = answers.length ? `${Math.round(elapsed / answers.length)}s / answered` : '—';
 
   if (examPool.length === 0) {
     return (
@@ -191,33 +219,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
 
   return (
     <div className="space-y-4" data-testid="rapid-drill">
-      <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 flex flex-wrap items-center gap-3">
-        <div className="flex-1 min-w-[200px]">
-          <h3 className="text-sm font-bold text-white flex items-center gap-2"><Flame className="w-4 h-4 text-rose-400" /> 5-minute rapid drill</h3>
-          <p className="text-xs text-slate-400 mt-0.5">
-            {focus
-              ? `${Math.min(DRILL_SIZE, drillSource.filter((q) => examMatches(q.examType, currentExam)).length)} real ${currentExam} questions from ${focus.chapter} — unsolved ones first. Every answer counts towards your chapter readiness.`
-              : `${DRILL_SIZE} real ${currentExam} questions from ${examPool.length} in the bank — new set every time, unsolved ones first. Every answer counts towards your chapter readiness.`}
-          </p>
-          {focus && (
-            <Button variant="ghost" type="button" onClick={() => restart(undefined, null)} className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/30 text-cyan-200 text-xs font-bold hover:bg-cyan-500/20" title="Back to a mixed drill">
-              Chapter: {focus.chapter} <X className="w-3 h-3" />
-            </Button>
-          )}
-        </div>
-        <div className="flex items-center gap-1 bg-slate-800/80 border border-slate-700 rounded-lg p-1">
-          {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map((s) => (
-            <Button variant="ghost"
-              key={s}
-              type="button"
-              onClick={() => restart(s, null)}
-              className={`px-2.5 py-1 rounded-md text-xs font-bold transition ${!focus && subject === s ? 'bg-cyan-600 text-white' : 'text-slate-400 hover:text-slate-200'}`} stateful>
-              {s}
-            </Button>
-          ))}
-        </div>
-        <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-300"><Timer className="w-3.5 h-3.5 text-slate-500" /> {mm}:{ss}</span>
-      </div>
+      <div className="drill-toolbar"><div><h2><Flame size={17}/> 5-minute rapid drill</h2><p>{focus ? `${drill.length} available ${currentExam} questions from ${focus.chapter}` : `${drill.length} available ${currentExam} questions from ${examPool.length} in the bank`} · Unsolved questions first. The drill ends after five minutes; answers are recorded for readiness.</p>{focus && <button type="button" className="drill-clear-focus" onClick={() => restart(undefined, null)}>Chapter: {focus.chapter} <X size={14}/></button>}</div><div className="drill-subjects" aria-label="Drill subjects">{(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(s => <button type="button" key={s} aria-pressed={!focus && subject === s} onClick={() => restart(s, null)}>{s}</button>)}</div></div>
 
       {flash && <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs">{flash}</div>}
 
@@ -232,50 +234,21 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
         </div>
       )}
 
+      {!done && !current && !focus && <div className="mistake-empty"><strong>No eligible questions for this subject</strong><p>Choose another subject or add questions with answer keys to the bank.</p><button type="button" onClick={() => restart('All', null)}>All subjects</button></div>}
+
       {!done && current && (
-        <div className="max-w-3xl mx-auto p-5 sm:p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-bold px-2.5 py-0.5 rounded-full bg-cyan-950 text-cyan-300 border border-cyan-800">Question {index + 1} of {drill.length}</span>
-              <span className="text-xs text-slate-400">{current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span>
-              <span className="text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">{current.examType} {current.year}</span>
-            </div>
-            <span className="text-xs text-slate-400 font-mono">Score {score}/{answers.length}</span>
-          </div>
-
-          <div className="text-sm sm:text-base font-semibold text-white leading-relaxed">
-            <RichText text={current.questionText} />
-          </div>
-
-          <div className="space-y-2">
-            {current.options.map((opt, i) => {
-              const showResult = picked !== null;
-              const correctSet = currentIsMulti ? resolveCorrectIndices(current) : [];
-              const isCorrect = currentIsMulti ? correctSet.includes(i) : i === current.correctOptionIndex;
-              const isPicked = currentIsMulti ? pickedSet.includes(i) : picked === i;
-              let cls = 'bg-slate-950 hover:bg-slate-800 border-slate-800 text-slate-200';
-              if (currentIsMulti && !showResult && isPicked) cls = 'bg-cyan-950 border-cyan-500 text-cyan-100 font-semibold';
-              else if (showResult && isCorrect && isPicked && multiVerdict?.outcome === 'partial') cls = 'bg-amber-950 border-amber-500 text-amber-100 font-semibold';
-              else if (showResult && isCorrect) cls = 'bg-emerald-950 border-emerald-500 text-emerald-200 font-semibold';
-              else if (showResult && isPicked) cls = 'bg-rose-950 border-rose-500 text-rose-200 font-semibold';
-              return (
-                <Button variant="ghost"
-                  key={i}
-                  type="button"
-                  disabled={showResult}
-                  onClick={() => (currentIsMulti ? toggleOption(i) : answer(i))}
-                  className={`w-full p-3 rounded-xl border text-xs sm:text-sm text-left transition flex items-start justify-between gap-3 ${cls}`} stateful>
-                  <div className="flex gap-2 min-w-0"><span className="font-mono text-slate-500 shrink-0">({String.fromCharCode(97 + i)})</span><div className="min-w-0 flex-1"><RichText text={opt} /></div></div>
-                  {currentIsMulti && !showResult && (isPicked
-                    ? <CheckCircle2 className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
-                    : <span className="w-4 h-4 rounded border border-slate-600 shrink-0 mt-0.5" />)}
-                  {showResult && isCorrect && <CheckCircle2 className={`w-4 h-4 shrink-0 mt-0.5 ${multiVerdict?.outcome === 'partial' && isPicked ? 'text-amber-400' : 'text-emerald-400'}`} />}
-                  {showResult && isPicked && !isCorrect && <XCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />}
-                </Button>
-              );
-            })}
-          </div>
-
+        <div className="drill-layout"><section className="drill-question-card" data-testid="drill-question">
+          <div className="drill-meta"><span>Question {index + 1} of {drill.length} · {current.subject} · {current.chapter}{current.topic && current.topic !== current.chapter ? ` · ${current.topic}` : ''}</span><span className="drill-timer" aria-label={`Time remaining ${remainingTime}`}>{remainingTime}</span></div>
+          <div className="drill-progress" role="progressbar" aria-label="Drill question progress" aria-valuemin={0} aria-valuemax={drill.length} aria-valuenow={index + 1}><span style={{width:`${(index + 1) / drill.length * 100}%`}}/></div>
+          <div className="drill-question-text"><RichText text={current.questionText || 'Loading question…'}/></div>
+          <div className="drill-options">{current.options.map((opt, i) => {
+            const showResult = picked !== null;
+            const correctSet = currentIsMulti ? resolveCorrectIndices(current) : [];
+            const isCorrect = currentIsMulti ? correctSet.includes(i) : i === current.correctOptionIndex;
+            const isPicked = currentIsMulti ? pickedSet.includes(i) : picked === i;
+            const cls = showResult && isCorrect && isPicked && multiVerdict?.outcome === 'partial' ? 'partial' : showResult && isCorrect ? 'correct' : showResult && isPicked ? 'wrong' : !showResult && isPicked ? 'selected' : '';
+            return <button key={i} type="button" className={`drill-option ${cls}`} disabled={showResult} aria-pressed={isPicked} onClick={() => currentIsMulti ? toggleOption(i) : answer(i)}><span>{String.fromCharCode(65+i)})</span>{' '}<span><RichText text={opt}/></span>{showResult && isCorrect && <CheckCircle2 size={16}/>} {showResult && isPicked && !isCorrect && <XCircle size={16}/>}</button>;
+          })}</div>
           {currentIsMulti && picked === null && (
             <div className="flex flex-wrap items-center gap-2">
               <Button
@@ -334,24 +307,17 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
             </div>
           )}
 
-          {picked !== null && (
-            <div className="flex justify-end">
-              <Button variant="ghost" type="button" onClick={next} className="px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white font-bold text-xs transition flex items-center gap-1.5 shadow-md shadow-cyan-600/30">
-                <span>{index < drill.length - 1 ? 'Next question' : 'See drill result'}</span>
-                <ChevronRight className="w-4 h-4" />
-              </Button>
-            </div>
-          )}
-        </div>
+          <div className="drill-actions"><button type="button" onClick={() => next(true)} disabled={picked !== null}>Skip</button><button type="button" className="drill-primary" onClick={() => next()} disabled={picked === null}>{index < drill.length - 1 ? 'Next question' : 'See drill result'} <ArrowRight size={16}/></button></div>
+        </section><aside className="drill-stats"><h2>Drill Stats</h2><dl><div><dt>Streak</dt><dd>{streak} in a row</dd></div><div><dt>Correct · Wrong</dt><dd>{score} · {answers.length - score}</dd></div><div><dt>Skipped</dt><dd>{skipped}</dd></div><div><dt>Avg speed</dt><dd>{averageSpeed}</dd></div></dl><button type="button" onClick={() => endDrill('ended')}>End Drill</button></aside></div>
       )}
 
       {done && (
-        <div className="max-w-3xl mx-auto p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5" data-testid="drill-result">
+        <div className="drill-result p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5" data-testid="drill-result">
           <div className="text-center space-y-2">
             <div className="w-16 h-16 rounded-full bg-cyan-950 border-2 border-cyan-500 flex items-center justify-center mx-auto text-cyan-400"><Flame className="w-8 h-8" /></div>
-            <h3 className="text-lg font-black text-white">Drill complete — {score}/{drill.length} in {mm}:{ss}</h3>
+            <h3 className="text-lg font-black text-white">{endReason === 'timeout' ? 'Time’s up' : endReason === 'ended' ? 'Drill ended' : 'Drill complete'} — {score}/{answers.length} answered correctly in {mm}:{ss}</h3>
             <p className="text-xs text-slate-400">
-              {score === drill.length ? 'Clean sweep. Try another set or a harder subject.' : `Revise the ${wrongChapters.length} chapter${wrongChapters.length === 1 ? '' : 's'} you slipped on, then retry.`}
+              {score === drill.length && answers.length === drill.length ? 'Clean sweep. Try another set or a harder subject.' : wrongChapters.length ? `Revise the ${wrongChapters.length} chapter${wrongChapters.length === 1 ? '' : 's'} you slipped on, then retry.` : 'Try another set when you are ready.'} Skipped: {skipped} · Best streak: {bestStreak} · Not reached: {Math.max(0, drill.length - answers.length - skipped)}.
             </p>
           </div>
 
@@ -387,7 +353,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
             </Button>
             <Button variant="ghost"
               type="button"
-              onClick={() => triggerAIQuickPrompt(`I just did a ${currentExam} rapid drill and got ${score}/${drill.length}. I went wrong on: ${answers.filter((a) => !a.correct).map((a) => `${a.q.chapter} (${a.q.topic || a.q.subject})`).join(', ') || 'nothing'}. Give me a 10-minute revision plan for exactly these weak points with one worked example each.`)}
+              onClick={() => triggerAIQuickPrompt(`I just did a ${currentExam} rapid drill and got ${score}/${answers.length} answered correctly (${skipped} skipped). I went wrong on: ${answers.filter((a) => !a.correct).map((a) => `${a.q.chapter} (${a.q.topic || a.q.subject})`).join(', ') || 'nothing'}. Give me a 10-minute revision plan for exactly these weak points with one worked example each.`)}
               className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-xs transition inline-flex items-center gap-1.5"
             >
               <Sparkles className="w-3.5 h-3.5 text-amber-300" /> AI revision plan

@@ -17,6 +17,7 @@ import { AutomaticGoals } from "../../components/preparation/AutomaticGoals";
 import { CustomTestBuilder } from "../../components/preparation/CustomTestBuilder";
 import { BookmarkCollections } from "../../components/preparation/BookmarkCollections";
 import { NCERTHub } from "../../components/study/NCERTHub";
+import { requestNcertFocus } from "../ncertFocus";
 import { ReadinessOverview } from "../../components/preparation/ReadinessOverview";
 import { TestHistoryView } from "../../components/history/TestHistoryView";
 import { StructuredSeries } from "../../components/preparation/StructuredSeries";
@@ -181,12 +182,29 @@ describe("connected preparation workflows", () => {
     expect((screen.getByLabelText('Custom test year') as HTMLSelectElement).value).toBe('2022');
     expect((screen.getByLabelText('Custom test paper') as HTMLSelectElement).value).toBe(paper);
     expect((screen.getByLabelText('Custom test topic') as HTMLSelectElement).value).toBe('Cytology');
-    expect(screen.getByText(/1 matching questions/)).toBeTruthy();
+    expect(screen.getByText('Matching questions').nextElementSibling?.textContent).toBe('1');
     fireEvent.change(screen.getByLabelText('Questions'), { target: { value: '1' } });
     fireEvent.click(screen.getByText('Start custom test'));
     expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({
       targetExam: 'NEET UG', practiceQuestionIds: ['neet-1'], totalMarks: 4,
     }));
+  });
+
+  it("filters inclusive year ranges, keeps them in saved setups, and launches matching questions", () => {
+    state.questions = [question, {...question, id:'q2', year:2023}, {...question, id:'q3', year:2020}, {...question, id:'q4', year:undefined}];
+    mount(<CustomTestBuilder startExpanded />);
+    fireEvent.change(screen.getByLabelText('From year'), {target:{value:'2023'}});
+    fireEvent.change(screen.getByLabelText('To year'), {target:{value:'2025'}});
+    expect(screen.getByText('Matching questions').nextElementSibling?.textContent).toBe('2');
+    fireEvent.change(screen.getByLabelText('Questions'), {target:{value:'2'}});
+    fireEvent.click(screen.getByText('Save setup'));
+    fireEvent.change(screen.getByLabelText('From year'), {target:{value:'2020'}});
+    const saved = screen.getByLabelText('Saved setups') as HTMLSelectElement;
+    fireEvent.change(saved, {target:{value:saved.options[1].value}});
+    expect((screen.getByLabelText('From year') as HTMLSelectElement).value).toBe('2023');
+    expect((screen.getByLabelText('To year') as HTMLSelectElement).value).toBe('2025');
+    fireEvent.click(screen.getByText('Start custom test'));
+    expect(state.startCBTTest).toHaveBeenCalledWith(expect.objectContaining({practiceQuestionIds:expect.arrayContaining(['q1','q2']),totalMarks:8}));
   });
 
   it("creates bookmark collections and copies selected questions", () => {
@@ -206,6 +224,19 @@ describe("connected preparation workflows", () => {
     fireEvent.change(dest, { target: { value: dest.options[1].value } });
     fireEvent.click(screen.getByText("Copy selected"));
     expect(screen.getByText("Revise optics · 1")).toBeTruthy();
+  });
+  it("opens NCERT at the requested subject and follows the student's live exam", () => {
+    state.currentUser = { id: "student-x", name: "X", role: "student", standardClass: "Class 12", targetExam: "JEE Main", enrolledExams: ["JEE Main", "NEET"] } as never;
+    state.currentExam = "NEET";
+    requestNcertFocus({ subject: "Biology", classLevel: 12, query: "cell" });
+    const view = mount(<NCERTHub />);
+    expect(screen.getByRole("button", {name: "Biology"}).className).toContain("text-emerald-300");
+    expect((screen.getByLabelText("Search NCERT chapters") as HTMLInputElement).value).toBe("cell");
+    expect(screen.queryByRole("button", {name: "Mathematics"})).toBeNull();
+    state.currentExam = "JEE Main";
+    view.rerender(<PreparationProvider><NCERTHub /></PreparationProvider>);
+    expect(screen.getByRole("button", {name: "Mathematics"})).toBeTruthy();
+    expect(screen.queryByRole("button", {name: "Biology"})).toBeNull();
   });
   it("Class 10 student ko Science + Mathematics ki NCERT books milti hain", () => {
     state.currentUser = {
@@ -512,7 +543,7 @@ describe("connected preparation workflows", () => {
     expect(screen.queryByText(/NEET-UG · Question & solution filters/)).toBeNull();
     expect(screen.getByRole('heading', { name: 'Biology' })).toBeTruthy();
     expect(screen.getByText('2022-09-04 | NEET-UG | Re-test')).toBeTruthy();
-    expect(screen.getByRole('button', { name: 'Start Creating' })).toBeTruthy();
+    expect(screen.getByRole('button', { name: 'Custom Test' })).toBeTruthy();
   });
 
   it("does not treat a cached demo 2024 Biology question as a real NEET PYQ", () => {
@@ -553,7 +584,7 @@ describe("connected preparation workflows", () => {
     }];
     mount(<PYQExplorer />);
     expect(screen.queryByText('No questions available yet')).toBeNull();
-    expect(screen.getByText('1 questions')).toBeTruthy();
+    expect(screen.getByText(/1 questions/)).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Biology' })).toBeTruthy();
   });
 

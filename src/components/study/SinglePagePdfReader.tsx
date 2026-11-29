@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
+import { Maximize2, Minimize2, Minus, Plus } from 'lucide-react';
+import './SinglePagePdfReader.css';
 
 /** Renders exactly one PDF page; browser PDF viewer layout preferences cannot change it. */
 export function SinglePagePdfReader({ src, title, onSettled }: {
@@ -10,7 +12,11 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
   const [document, setDocument] = useState<PDFDocumentProxy | null>(null);
   const [page, setPage] = useState(1);
   const [failed, setFailed] = useState(false);
+  const [fit, setFit] = useState<'width' | 'page'>('width');
+  const [zoom, setZoom] = useState(1);
+  const [expanded, setExpanded] = useState(false);
   const [size, setSize] = useState({ width: 1, height: 1 });
+  const reader = useRef<HTMLDivElement>(null);
   const pageArea = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
   const settled = useRef(onSettled);
@@ -21,6 +27,7 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
     let loadingTask: import('pdfjs-dist').PDFDocumentLoadingTask | undefined;
     setDocument(null);
     setPage(1);
+    setZoom(1);
     setFailed(false);
     void (async () => {
       try {
@@ -62,6 +69,23 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
   }, [failed]);
 
   useEffect(() => {
+    if (!expanded) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); setExpanded(false); return; }
+      if (event.key === 'Tab' && reader.current) {
+        const focusable = Array.from(reader.current.querySelectorAll<HTMLElement>('button:not(:disabled), a[href], [tabindex="0"], iframe'));
+        if (!focusable.length) return;
+        const active = globalThis.document.activeElement;
+        const first = focusable[0], last = focusable[focusable.length - 1];
+        if (event.shiftKey && (active === first || !reader.current.contains(active))) { event.preventDefault(); last.focus(); }
+        else if (!event.shiftKey && (active === last || !reader.current.contains(active))) { event.preventDefault(); first.focus(); }
+      }
+    };
+    window.addEventListener('keydown', onKey, true);
+    return () => window.removeEventListener('keydown', onKey, true);
+  }, [expanded]);
+
+  useEffect(() => {
     if (!document || !canvas.current) return;
     let cancelled = false;
     let renderTask: import('pdfjs-dist').RenderTask | undefined;
@@ -70,9 +94,11 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
         const pdfPage = await document.getPage(page);
         if (cancelled || !canvas.current) return;
         const base = pdfPage.getViewport({ scale: 1 });
-        const scale = Math.min(size.width / base.width, size.height / base.height, 2.5);
+        const fitScale = fit === 'page' ? Math.min(size.width / base.width, size.height / base.height) : size.width / base.width;
+        const scale = Math.max(0.05, Math.min(fitScale * zoom, 4));
         const viewport = pdfPage.getViewport({ scale });
-        const outputScale = Math.min(window.devicePixelRatio || 1, 2);
+        // Bound canvas memory even at high zoom on retina displays.
+        const outputScale = Math.min(window.devicePixelRatio || 1, 2, Math.sqrt(16000000 / (viewport.width * viewport.height)));
         const element = canvas.current;
         element.width = Math.floor(viewport.width * outputScale);
         element.height = Math.floor(viewport.height * outputScale);
@@ -87,24 +113,35 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
       }
     })();
     return () => { cancelled = true; renderTask?.cancel(); };
-  }, [document, page, size]);
+  }, [document, page, size, fit, zoom]);
 
   return (
-    <div className="rounded-xl border border-slate-300 bg-slate-100 overflow-hidden" aria-label={title}>
+    <div ref={reader} className={`pdf-reader ${expanded ? 'pdf-reader-expanded' : ''}`} role={expanded ? 'dialog' : undefined} aria-modal={expanded ? true : undefined} aria-label={title}>
       {failed ? (
         <>
+          {expanded && <button type="button" onClick={() => setExpanded(false)}>Exit full screen</button>}
           <p role="alert" className="p-3 text-sm text-[#1e293b]">Single-page reader could not load this PDF. Browser viewer is shown instead; its page layout depends on your browser. <a href={src} target="_blank" rel="noopener noreferrer" className="underline">Open PDF in new tab</a>.</p>
           <iframe title={title} src={`${src.split('#')[0]}#page=1&view=Fit`} referrerPolicy="no-referrer" className="w-full h-[65vh] bg-white" />
         </>
       ) : (
         <>
-          <div className="flex items-center justify-center gap-2 sm:gap-4 p-3 text-sm">
-            <button type="button" className="rounded border border-[#64748b] bg-white px-3 py-2 font-semibold text-[#1e293b] hover:bg-[#e2e8f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369a1] disabled:cursor-not-allowed disabled:bg-[#e2e8f0] disabled:text-[#475569]" onClick={() => setPage(p => p - 1)} disabled={!document || page <= 1}>Previous page</button>
-            <span className="font-semibold text-[#1e293b] whitespace-nowrap" aria-live="polite">Page {page} of {document?.numPages ?? '…'}</span>
-            <button type="button" className="rounded border border-[#64748b] bg-white px-3 py-2 font-semibold text-[#1e293b] hover:bg-[#e2e8f0] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0369a1] disabled:cursor-not-allowed disabled:bg-[#e2e8f0] disabled:text-[#475569]" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</button>
+          <div className="pdf-toolbar" role="toolbar" aria-label="PDF reader controls">
+            <div className="pdf-control-group">
+              <button type="button" onClick={() => setPage(p => p - 1)} disabled={!document || page <= 1}>Previous page</button>
+              <span aria-live="polite">Page {page} of {document?.numPages ?? '…'}</span>
+              <button type="button" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</button>
+            </div>
+            <div className="pdf-control-group">
+              <button type="button" aria-label="Zoom out" disabled={!document || zoom <= 0.5} onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.25) * 100) / 100))}><Minus size={16} /></button>
+              <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+              <button type="button" aria-label="Zoom in" disabled={!document || zoom >= 3} onClick={() => setZoom(z => Math.min(3, Math.round((z + 0.25) * 100) / 100))}><Plus size={16} /></button>
+              <button type="button" aria-pressed={fit === 'width'} onClick={() => { setFit('width'); setZoom(1); }}>Fit width</button>
+              <button type="button" aria-pressed={fit === 'page'} onClick={() => { setFit('page'); setZoom(1); }}>Fit page</button>
+              <button type="button" onClick={() => setExpanded(v => !v)} aria-label={expanded ? 'Exit full screen reader' : 'Full screen reader'}>{expanded ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{expanded ? 'Exit full screen' : 'Full screen'}</span></button>
+            </div>
           </div>
-          <div ref={pageArea} className="h-[65vh] overflow-hidden flex justify-center items-center bg-slate-200 p-3">
-            <canvas ref={canvas} aria-label={`${title}, page ${page}`} className="bg-white shadow" />
+          <div ref={pageArea} className="pdf-page-area" tabIndex={0} aria-label="PDF page, scroll to read">
+            <div className="pdf-page-inner"><canvas ref={canvas} aria-label={`${title}, page ${page}`} className="pdf-page-canvas" /></div>
           </div>
         </>
       )}

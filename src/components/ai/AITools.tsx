@@ -17,7 +17,7 @@ import { isDevPanelEnabled } from '../../lib/devPanel';
 // standalone tool, and it is covered by its own tests.
 export const AITools: React.FC = () => (
   <div className="space-y-6 max-w-7xl mx-auto pb-10">
-    <div>
+    <div className="ai-tools-header">
       <h1 className="text-2xl font-extrabold text-white flex items-center gap-2">
         <Sparkles className="text-purple-400" aria-hidden="true" /> AI Tools
       </h1>

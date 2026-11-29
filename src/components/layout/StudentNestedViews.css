@@ -1,0 +1,36 @@
+/* Linked tools stay in the same student workspace and share its visual language.
+   Selectors are scoped: staff dashboards and the CBT are intentionally untouched. */
+.student-nested{min-width:0;color:#eaf1fc}
+.student-nested :is(.rv-back,.sl-back,.an-back,.fr-back,.sg-back){display:inline-flex;align-items:center;gap:8px;padding:9px 13px;margin:0 0 18px;border:1px solid #29415e;border-radius:9px;background:#0b1c31;color:#94c8ff;font-size:13px;font-weight:600}
+.student-nested .nested-hero{background:linear-gradient(115deg,#102b47,#101d33)!important;border:1px solid #29435e!important;border-radius:16px!important;box-shadow:none!important;padding:22px!important}
+.student-nested .nested-hero h1{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+.student-nested .nested-hero p{font-size:13px;line-height:1.55}
+.student-nested :focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+html.light .student-nested{color:#17243b}
+html.light .student-nested :is(.rv-back,.sl-back,.an-back,.fr-back,.sg-back){background:#fff;border-color:#cbd9e9;color:#205bbb}
+html.light .student-nested .nested-hero{background:linear-gradient(115deg,#e6f1ff,#fff)!important;border-color:#cfdded!important;color:#17243b!important}
+html.light .student-nested .nested-hero :is(h1,p){color:#17243b!important}
+/* Existing feature components use utility colours; translate their surfaces and
+   typography in day mode without changing their filters, forms or actions. */
+html.light .student-nested :is([class~="bg-slate-900"],[class~="bg-slate-900/60"],[class~="bg-slate-900/70"],[class~="bg-slate-900/75"],[class~="bg-slate-900/80"],[class~="bg-slate-950"],[class~="bg-slate-950/40"],[class~="bg-slate-950/50"],[class~="bg-slate-950/60"]){background-color:#fff!important}
+html.light .student-nested :is([class~="bg-slate-800"],[class~="bg-slate-800/60"],[class~="bg-slate-800/70"],[class~="bg-slate-800/80"],[class~="bg-slate-700"],[class~="bg-slate-700/40"]){background-color:#edf3fa!important}
+html.light .student-nested :is([class~="border-slate-800"],[class~="border-slate-800/80"],[class~="border-slate-700"],[class~="border-slate-700/60"],[class~="border-slate-600"]){border-color:#d5e0ec!important}
+html.light .student-nested :is([class~="text-white"],[class~="text-slate-200"]):not(button):not(button *),html.light .student-nested button:is([class~="text-slate-200"],[class~="text-slate-300"],[class~="text-slate-400"]){color:#17243b!important}
+html.light .student-nested :is([class~="text-slate-300"],[class~="text-slate-400"],[class~="text-slate-500"],[class~="text-slate-600"]):not(button):not(button *){color:#536881!important}
+html.light .student-nested :is([class~="text-cyan-100"],[class~="text-cyan-100/90"],[class~="text-cyan-200"],[class~="text-cyan-300"],[class~="text-cyan-400"],[class~="text-blue-300"],[class~="text-sky-300"]):not(button):not(button *){color:#1264a6!important}
+html.light .student-nested :is([class~="text-emerald-100"],[class~="text-emerald-200"],[class~="text-emerald-300"],[class~="text-emerald-400"]):not(button):not(button *){color:#047857!important}
+html.light .student-nested :is([class~="text-amber-100"],[class~="text-amber-200"],[class~="text-amber-300"],[class~="text-amber-400"]):not(button):not(button *){color:#92510c!important}
+html.light .student-nested :is([class~="text-purple-300"],[class~="text-violet-200"],[class~="text-violet-300"],[class~="text-indigo-300"]):not(button):not(button *){color:#6d28a7!important}
+html.light .student-nested :is([class~="text-rose-200"],[class~="text-rose-300"],[class~="text-rose-400"]):not(button):not(button *){color:#be3654!important}
+html.light .student-nested :is([class~="bg-cyan-950"],[class~="bg-emerald-950"],[class~="bg-emerald-950/30"],[class~="bg-emerald-950/60"],[class~="bg-blue-950"],[class~="bg-purple-950"],[class~="bg-rose-950"],[class~="bg-amber-950/30"]){background-color:#eaf2fc!important}
+html.light .student-nested input,html.light .student-nested select,html.light .student-nested textarea{color:#17243b}
+html.light .student-nested input::placeholder,html.light .student-nested textarea::placeholder{color:#6d8099}
+/* Primary and stateful actions remain legible on saturated backgrounds. */
+html.light .student-nested button:is([class~="bg-blue-600"],[class~="bg-cyan-600"],[class~="bg-emerald-600"],[class~="bg-rose-600"]){color:#fff!important}
+@media(max-width:600px){.student-nested .nested-hero{padding:16px!important}.student-nested .nested-hero h1{font-size:21px}.student-nested{overflow-wrap:anywhere}}
+
+html.light .student-nested button:is([class~="text-cyan-100"],[class~="text-cyan-200"],[class~="text-cyan-300"]):not([class~="bg-cyan-600"]){color:#075985!important}
+
+.student-nested .library-chapter-filter > span:first-child{flex:none;white-space:nowrap}
+.student-nested .library-chapter-select{min-width:0;max-width:100%;flex:0 1 560px}
+.student-nested .library-chapter-select select{width:100%;max-width:100%}

@@ -101,13 +101,15 @@ describe('Revision Studio follows the exam (not another exam chapter list)', () 
     expect(screen.getByText(/Formula Sheets \(0\)/)).toBeTruthy();
     expect(screen.getByText(/Short Notes \(0\)/)).toBeTruthy();
     expect(document.querySelector('p.text-xs.sm\\:text-sm')?.textContent).toMatch(/Nothing bundled for IIT JAM/);
-    expect(screen.getByTestId('formula-browser-empty')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Formula Sheets/ }));
+    expect(await screen.findByTestId('formula-browser-empty')).toBeTruthy();
   }, 30000);
 
   it('the general (JEE/NEET) material is an explicit opt-in, clearly labelled', async () => {
     app.currentExam = 'IIT JAM';
     renderHub();
     fireEvent.click(await screen.findByTestId('exam-scope-general', undefined, { timeout: 15000 }));
+    fireEvent.click(screen.getByRole('button', { name: /Formula Sheets/ }));
     await waitFor(() => expect(screen.queryByTestId('formula-browser-empty')).toBeNull(), { timeout: 8000 });
     expect(screen.getAllByText(/not IIT JAM-specific/).length).toBeGreaterThan(0);
     expect(document.querySelector('p.text-xs.sm\\:text-sm')?.textContent).toMatch(/general \(JEE Main \/ NEET UG syllabus\) material/);
@@ -125,6 +127,7 @@ describe('Revision Studio follows the exam (not another exam chapter list)', () 
     const notice = await screen.findByTestId('exam-scope-notice', undefined, { timeout: 15000 });
     expect(notice.getAttribute('data-exam-source')).toBe('bank');
     expect(notice.textContent).toContain('WBJEE question bank');
+    fireEvent.click(screen.getByRole('button', { name: /Formula Sheets/ }));
     // The bundled record for Ray Optics is on screen…
     expect(await screen.findByText('Ray Optics and Optical Instruments')).toBeTruthy();
     // …and a JEE-only chapter is not (the whole point of the fix).

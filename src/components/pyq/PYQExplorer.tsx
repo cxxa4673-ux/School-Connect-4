@@ -1,14 +1,12 @@
 import { logger } from '../../lib/logger';
-import { createPortal } from 'react-dom';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { usePreparation } from '../../context/PreparationContext';
 import { questionStats, ownAttempts, type TestTemplate } from '../../lib/preparation';
 import { button, PrepSyncNotice } from '../preparation/PrepUI';
 // Shared button vocabulary: five colour variants, one geometry (issue 3).
 import { Button } from '../ui/Button';
-import { Chip, ChipChoice } from '../ui/Chip';
 import { CustomTestBuilder } from '../preparation/CustomTestBuilder';
-import { TestSeriesList } from '../test-engine/TestSeriesList';
+import { PYQMockTests } from './PYQMockTests';
 import { SubjectPage } from './SubjectPage';
 import { ChapterPage } from './ChapterPage';
 import { dropRetiredRecords } from '../../lib/retiredContent';
@@ -33,12 +31,14 @@ import {
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { consumePyqOpen, requestAnalyticsOpen } from '../../lib/studyHandoff';
 import { motion, AnimatePresence } from 'motion/react';
-import { AnimatedCard, StaggerList, StaggerItem } from '../ui/animations';
 import { useApp } from '../../context/AppContext';
+import { canSelectExam, examSwitchOptions, isSchoolOnly } from '../../lib/trackRules';
+import './PYQExplorer.css';
 import { SubjectName, type Question } from '../../types';
 import {
   BookOpen,
   CalendarDays,
+  Layers,
   Clock,
   Atom,
   FlaskConical,
@@ -47,17 +47,14 @@ import {
   Cpu,
   X,
   BarChart3,
-  MoreHorizontal,
-  Layers,
-  ListChecks,
-  Timer,
-  Save,
   ArrowRight,
   CheckCircle2,
   XCircle,
   Target,
   RotateCcw,
   Play,
+  Plus,
+  ChevronDown,
 } from 'lucide-react';
 
 /* ExamGoal-style PYQ home -------------------------------------------------- *
@@ -101,9 +98,6 @@ const subjectAccent: Record<SubjectName, { chip: string; icon: React.ReactNode }
     },
   };
 
-const statChip =
-  'rounded-lg border border-slate-700 bg-slate-800/70 px-2.5 py-1 font-medium text-slate-300';
-
 interface PaperSubjectCount {
   subject: SubjectName;
   count: number;
@@ -128,29 +122,6 @@ type Level =
   | { t: 'subject'; subject: SubjectName }
   | { t: 'chapter'; subject: SubjectName; chapter: string };
 
-const builderFeatures = [
-  {
-    icon: <Layers className="w-4 h-4" aria-hidden="true" />,
-    title: 'Pick subjects & chapters',
-    text: 'Choose exactly which subjects and chapters to include.',
-  },
-  {
-    icon: <ListChecks className="w-4 h-4" aria-hidden="true" />,
-    title: 'Choose question types',
-    text: 'MCQ, numerical or a mix of your own.',
-  },
-  {
-    icon: <Timer className="w-4 h-4" aria-hidden="true" />,
-    title: 'Set your timing',
-    text: 'Practise at your pace or in timed, exam-like mode.',
-  },
-  {
-    icon: <Save className="w-4 h-4" aria-hidden="true" />,
-    title: 'Save & reuse',
-    text: 'Save your setup and regenerate fresh tests anytime.',
-  },
-];
-
 export const PYQExplorer: React.FC = () => {
   const {
     questions,
@@ -160,13 +131,20 @@ export const PYQExplorer: React.FC = () => {
     hydrateQuestions,
     questionBankStatus,
     setCurrentView,
+    setCurrentExam,
+    enrollExam,
+    availableExams,
+    setIsProfileModalOpen,
   } = useApp();
   const { events, rows, put, startPractice } = usePreparation();
 
   /** Demo questions are strictly for demo accounts. Older versions cached
    *  q_bio_1 under real accounts and mislabelled it as a NEET 2024 PYQ. */
   const bank = useMemo(
-    () => isDemoUser(currentUser) ? mergeDemoQuestions(questions) : stripDemoRecords(questions, currentUser),
+    () =>
+      isDemoUser(currentUser)
+        ? mergeDemoQuestions(questions)
+        : stripDemoRecords(questions, currentUser),
     [questions, currentUser.id, currentUser.email],
   );
 
@@ -184,40 +162,20 @@ export const PYQExplorer: React.FC = () => {
       req?.subject && (SUBJECTS as string[]).includes(req.subject)
         ? (req.subject as SubjectName)
         : null;
-    if (subject && req?.chapter) return { t: 'chapter', subject, chapter: req.chapter };
+    if (subject && req?.chapter)
+      return { t: 'chapter', subject, chapter: req.chapter };
     if (subject) return { t: 'subject', subject };
     return { t: 'home' };
   });
-  const [menuOpen, setMenuOpen] = useState<SubjectName | null>(null);
   const [statsTarget, setStatsTarget] = useState<SubjectName | null>(null);
-  const [hoveredStats, setHoveredStats] = useState<SubjectName | null>(null);
-  const [statsAnchorRect, setStatsAnchorRect] = useState<{
-    top: number;
-    bottom: number;
-    right: number;
-  } | null>(null);
-  const statsHoverTimer = React.useRef<number | null>(null);
-  const openStatsHover = (subject: SubjectName, el: HTMLElement | null) => {
-    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
-    if (el) {
-      const r = el.getBoundingClientRect();
-      setStatsAnchorRect({ top: r.top, bottom: r.bottom, right: r.right });
-    }
-    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(subject), 120);
-  };
-  const cancelStatsClose = () => {
-    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
-  };
-  const closeStatsHover = () => {
-    if (statsHoverTimer.current) window.clearTimeout(statsHoverTimer.current);
-    statsHoverTimer.current = window.setTimeout(() => setHoveredStats(null), 120);
-  };
   const [builderOpen, setBuilderOpen] = useState(false);
   // Escape closes the test builder.
   useEscapeClose(builderOpen, () => setBuilderOpen(false));
   // Escape closes the chapter statistics modal.
   useEscapeClose(statsTarget !== null, () => setStatsTarget(null));
-  const [builderPrefill, setBuilderPrefill] = useState<Partial<TestTemplate> | undefined>();
+  const [builderPrefill, setBuilderPrefill] = useState<
+    Partial<TestTemplate> | undefined
+  >();
 
   /** The home filter panel is gone — the chapter flow owns filtering now,
    *  so the exam scope simply follows the app-wide current exam.
@@ -236,7 +194,6 @@ export const PYQExplorer: React.FC = () => {
     if (lastExamRef.current === selectedExam) return;
     lastExamRef.current = selectedExam;
     setLevel({ t: 'home' });
-    setMenuOpen(null);
     setStatsTarget(null);
   }, [selectedExam]);
   const effectiveExam = useMemo(() => {
@@ -250,7 +207,10 @@ export const PYQExplorer: React.FC = () => {
     );
   }, [bank, selectedExam]);
 
-  const [completeExamBank, setCompleteExamBank] = useState<{ exam: string; rows: Question[] } | null>(null);
+  const [completeExamBank, setCompleteExamBank] = useState<{
+    exam: string;
+    rows: Question[];
+  } | null>(null);
   useEffect(() => {
     // The shared context reads the bank with a bounded, paged query (5,000
     // rows). Past that bound the snapshot is TRUNCATED — and the rows that fall
@@ -305,14 +265,27 @@ export const PYQExplorer: React.FC = () => {
         if (!active || !rows.length) return;
         setCompleteExamBank({
           exam: selectedExam,
-          rows: isDemoUser(currentUser) ? rows : stripDemoRecords(rows, currentUser),
+          rows: isDemoUser(currentUser)
+            ? rows
+            : stripDemoRecords(rows, currentUser),
         });
       })
       // The chapter list is already on screen from the directory rows; a failed
       // bank expansion must not surface as an unhandled rejection.
-      .catch(() => { /* keep the rows we already have */ });
-    return () => { active = false; };
-  }, [selectedExam, effectiveExam, questions.length, currentUser.id, currentUser.email, questionBankStatus]);
+      .catch(() => {
+        /* keep the rows we already have */
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    selectedExam,
+    effectiveExam,
+    questions.length,
+    currentUser.id,
+    currentUser.email,
+    questionBankStatus,
+  ]);
 
   const attempts = useMemo(
     () => ownAttempts(testAttempts, currentUser.id),
@@ -325,8 +298,12 @@ export const PYQExplorer: React.FC = () => {
     // yet (a question this device just uploaded). Dropping either one made
     // questions disappear from this screen.
     const merged = new Map<string, Question>();
-    for (const q of bank) if (examMatches(q.examType, effectiveExam)) merged.set(q.id, q);
-    if (completeExamBank !== null && examMatches(completeExamBank.exam, selectedExam)) {
+    for (const q of bank)
+      if (examMatches(q.examType, effectiveExam)) merged.set(q.id, q);
+    if (
+      completeExamBank !== null &&
+      examMatches(completeExamBank.exam, selectedExam)
+    ) {
       for (const q of completeExamBank.rows) merged.set(q.id, q);
     }
     // Retired practice rows (see src/lib/retiredContent.ts) never reach any PYQ view.
@@ -341,48 +318,38 @@ export const PYQExplorer: React.FC = () => {
       SUBJECTS.map((subject) => {
         const qs = directoryQuestions.filter((q) => q.subject === subject);
         if (!qs.length) return null;
-        const ys = qs.map((q) => q.year).filter(Boolean);
-        const qIds = new Set(qs.map((q) => q.id));
-        const subEvents = events.filter((e) => qIds.has(e.questionId));
-        const attempted = new Set(subEvents.map((e) => e.questionId)).size;
-        const correct = subEvents.filter((e) => e.correct).length;
-        const accuracy = subEvents.length > 0 ? Math.round((correct / subEvents.length) * 100) : 0;
+        const verdicts = latestVerdicts(
+          qs,
+          events,
+          attempts,
+          resetAtFor(rows, scopeKey(['subject', subject])),
+        );
+        const attempted = verdicts.size;
+        const correct = [...verdicts.values()].filter((v) => v.correct).length;
+        const accuracy = attempted
+          ? Math.round((correct / attempted) * 100)
+          : null;
 
         const chapterCounts = new Map<string, number>();
         for (const q of qs) {
           const ch = q.chapter || 'General';
           chapterCounts.set(ch, (chapterCounts.get(ch) ?? 0) + 1);
         }
-        const topChapters = [...chapterCounts.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 3)
-          .map(([name, count]) => ({
-            name,
-            count,
-            pct: Math.max(8, Math.round((count / qs.length) * 100)),
-          }));
-
         return {
           subject,
           total: qs.length,
           chapters: chapterCounts.size,
-          lo: ys.length ? Math.min(...ys) : 0,
-          hi: ys.length ? Math.max(...ys) : 0,
           attempted,
           accuracy,
-          topChapters,
         };
       }).filter(Boolean) as {
-    subject: SubjectName;
-    total: number;
-    chapters: number;
-    lo: number;
-    hi: number;
-    attempted: number;
-    accuracy: number;
-    topChapters: { name: string; count: number; pct: number }[];
-  }[],
-    [directoryQuestions, events],
+        subject: SubjectName;
+        total: number;
+        chapters: number;
+        attempted: number;
+        accuracy: number | null;
+      }[],
+    [directoryQuestions, events, attempts, rows],
   );
 
   const paperVerdicts = useMemo(
@@ -494,7 +461,8 @@ export const PYQExplorer: React.FC = () => {
   const prefetchPaper = (year: number, paper: PaperEntry) => {
     if (typeof hydrateQuestions !== 'function') return;
     const qs = paperQuestions(year, paper);
-    if (qs.length && qs.length <= 400) void hydrateQuestions(qs).catch(() => {});
+    if (qs.length && qs.length <= 400)
+      void hydrateQuestions(qs).catch(() => {});
   };
 
   /** Chapter page shows question text: hydrate that chapter's rows on entry. */
@@ -507,18 +475,32 @@ export const PYQExplorer: React.FC = () => {
   useEffect(() => {
     if (level.t !== 'chapter' || typeof hydrateQuestions !== 'function') return;
     const rows = directoryQuestions.filter(
-      (q) => q.subject === level.subject && q.chapter === level.chapter && !q.questionText,
+      (q) =>
+        q.subject === level.subject &&
+        q.chapter === level.chapter &&
+        !q.questionText,
     );
     if (!rows.length) return;
     let active = true;
     setChapterHydrating(true);
     setChapterHydrateFailed(false);
     hydrateQuestions(rows)
-      .catch(() => { if (active) setChapterHydrateFailed(true); })
-      .finally(() => { if (active) setChapterHydrating(false); });
-    return () => { active = false; };
-  }, [level.t, level.t === 'chapter' ? level.subject : '', level.t === 'chapter' ? level.chapter : '', directoryQuestions.length, chapterHydrateAttempt]);
-
+      .catch(() => {
+        if (active) setChapterHydrateFailed(true);
+      })
+      .finally(() => {
+        if (active) setChapterHydrating(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [
+    level.t,
+    level.t === 'chapter' ? level.subject : '',
+    level.t === 'chapter' ? level.chapter : '',
+    directoryQuestions.length,
+    chapterHydrateAttempt,
+  ]);
 
   /** ExamGoal statistics popover payload (subject scope, reset-aware). */
   const statsData = useMemo(() => {
@@ -547,7 +529,9 @@ export const PYQExplorer: React.FC = () => {
 
   /* ---------------------------------------------------- deeper levels */
   if (level.t === 'subject') {
-    const subjectQs = directoryQuestions.filter((q) => q.subject === level.subject);
+    const subjectQs = directoryQuestions.filter(
+      (q) => q.subject === level.subject,
+    );
     return (
       <div className="max-w-7xl mx-auto pb-10">
         <PrepSyncNotice />
@@ -560,8 +544,11 @@ export const PYQExplorer: React.FC = () => {
           }
           onPrefetchChapter={(ch) => {
             if (typeof hydrateQuestions !== 'function') return;
-            const rows = subjectQs.filter((q) => q.chapter === ch && !q.questionText);
-            if (rows.length && rows.length <= 400) void hydrateQuestions(rows).catch(() => {});
+            const rows = subjectQs.filter(
+              (q) => q.chapter === ch && !q.questionText,
+            );
+            if (rows.length && rows.length <= 400)
+              void hydrateQuestions(rows).catch(() => {});
           }}
         />
       </div>
@@ -575,12 +562,24 @@ export const PYQExplorer: React.FC = () => {
       <div className="max-w-7xl mx-auto pb-10">
         <PrepSyncNotice />
         {chapterHydrating && (
-          <p role="status" className="mb-2 text-xs text-slate-400">Loading questions…</p>
+          <p role="status" className="mb-2 text-xs text-slate-400">
+            Loading questions…
+          </p>
         )}
         {!chapterHydrating && chapterHydrateFailed && (
-          <div role="alert" className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-100">
-            <span>Question text load nahi hua — rows khaali dikh rahi hain. Connection check karke dobara try karein.</span>
-            <Button variant="secondary" size="sm" onClick={() => setChapterHydrateAttempt((n) => n + 1)}>
+          <div
+            role="alert"
+            className="mb-2 flex flex-wrap items-center gap-2 rounded-xl border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs text-amber-100"
+          >
+            <span>
+              Question text load nahi hua — rows khaali dikh rahi hain.
+              Connection check karke dobara try karein.
+            </span>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => setChapterHydrateAttempt((n) => n + 1)}
+            >
               Retry
             </Button>
           </div>
@@ -596,594 +595,299 @@ export const PYQExplorer: React.FC = () => {
   }
 
   /* ------------------------------------------------------------ home */
-  return (
-    <div className="space-y-4 max-w-7xl mx-auto pb-8">
-      <PrepSyncNotice />
+  const examOptions = examSwitchOptions(currentUser, availableExams || []);
+  const canSwitchExam =
+    currentUser.role !== 'student' ||
+    (!isSchoolOnly(currentUser) && canSelectExam(currentUser.standardClass));
+  const yearRange = yearSections.length
+    ? `${yearSections[yearSections.length - 1].year} – ${yearSections[0].year}`
+    : null;
 
-      {directoryQuestions.length === 0 && (
-        <div
-          role="status"
-          className="p-3 rounded-xl border border-blue-500/40 bg-blue-950/40 text-sm text-blue-200 space-y-1"
-        >
-          <p className="font-bold text-white">No questions available yet</p>
-          <p className="text-xs text-slate-300">
-            {isNeetExam
-              ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers, filters aur solutions dikhenge.'
-              : isDemoUser(currentUser)
-                ? 'Bank khaali hai; sirf labelled Computer Science demo flow dikhaya ja raha hai.'
-                : 'Is exam ke liye bank mein abhi koi question nahi hai. Admin upload ke baad practice aur tests milenge.'}
+
+  if (builderOpen) return <div className="pyq-home"><CustomTestBuilder embedded onClose={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} questionBank={directoryQuestions} initialFilters={builderPrefill}/></div>;
+
+  return (
+    <div className="pyq-home">
+      <PrepSyncNotice />
+      <header className="pyq-header">
+        <div>
+          <h1>Previous Year Questions</h1>
+          <p>
+            {stats.total.toLocaleString()} questions
+            {yearRange ? ` · ${yearRange}` : ''}
           </p>
         </div>
-      )}
-
-      {/* header */}
-      <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 shadow-sm space-y-2">
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-          <div>
-            <div className="flex items-center gap-2">
-              <span className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-500/30">
-                PYQ Practice Bank
-              </span>
-              <span className="text-xs text-slate-400 font-mono">
-                PYQs &amp; Practice Questions
-              </span>
-            </div>
-            <h1 className="text-lg sm:text-xl font-black text-white mt-1">
-              Previous Year Questions
-            </h1>
-            <p className="text-xs text-slate-400 mt-1 max-w-xl">
-              Browse subjects, chapters and year-wise papers, or build a
-              custom test. Progress survives reloads and counts checked
-              answers, not solution views.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className={statChip}>{stats.total} questions</span>
-            <span className={statChip}>{stats.attempted} attempted</span>
-            <span className={statChip}>
-              Accuracy: {stats.accuracy === null ? '—' : `${stats.accuracy}%`}
-            </span>
-            <span className={statChip}>{stats.coverage}% coverage</span>
-          </div>
+        <div className="pyq-header-actions">
+          <label className="pyq-exam">
+            <CalendarDays size={16} />
+            <span className="sr-only">Target exam</span>
+            <select
+              aria-label="Target exam"
+              disabled={!canSwitchExam}
+              value={selectedExam}
+              onChange={(e) => {
+                const exam = e.target.value as typeof currentExam;
+                if (examOptions.more.includes(exam)) enrollExam?.(exam);
+                else setCurrentExam?.(exam);
+              }}
+            >
+              <optgroup label="Your exams">
+                {[...new Set([selectedExam, ...examOptions.enrolled])]
+                  .filter(Boolean)
+                  .map((exam) => (
+                    <option key={exam} value={exam}>
+                      {exam}
+                    </option>
+                  ))}
+              </optgroup>
+              {examOptions.more.length > 0 && (
+                <optgroup label="Add another exam">
+                  {examOptions.more.map((exam) => (
+                    <option key={exam} value={exam}>
+                      {exam}
+                    </option>
+                  ))}
+                </optgroup>
+              )}
+            </select>
+            <ChevronDown size={14} />
+          </label>
+          <button
+            type="button"
+            className="pyq-target"
+            onClick={() => setIsProfileModalOpen?.(true)}
+          >
+            <Target size={16} />
+            {currentUser.targetExam
+              ? `${currentUser.targetExam} Target`
+              : 'Set Target'}
+          </button>
+          <button
+            type="button"
+            className="pyq-primary"
+            onClick={() => {
+              setBuilderPrefill(undefined);
+              setBuilderOpen(true);
+            }}
+          >
+            <Plus size={16} /> Custom Test
+          </button>
         </div>
-      </div>
-
-      {/* tabs — normal page flow (scrolls away like everything else) */}
-      <div className="pt-1">
-        <div
-          role="tablist"
-          aria-label="PYQ sections"
-          className="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg border border-slate-700 w-fit mx-auto"
+      </header>
+      <div role="tablist" aria-label="PYQ sections" className="pyq-tabs">
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'subjects'}
+          className={tab === 'subjects' ? 'active' : ''}
+          onClick={() => setTab('subjects')}
         >
-          <ChipChoice selected={tab === 'subjects'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'subjects'} onClick={() => setTab('subjects')}>
-            <Layers className="w-3.5 h-3.5" aria-hidden="true" />
-            Subjects & Papers
-          </ChipChoice>
-          <ChipChoice selected={tab === 'mocks'} className="flex-1 justify-center" role="tab" aria-selected={tab === 'mocks'} onClick={() => setTab('mocks')}>
-            <Clock className="w-3.5 h-3.5" aria-hidden="true" />
-            Mock Tests
-          </ChipChoice>
-        </div>
+          Subjects &amp; Papers
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'mocks'}
+          className={tab === 'mocks' ? 'active' : ''}
+          onClick={() => setTab('mocks')}
+        >
+          Mock Tests
+        </button>
       </div>
-
-      <AnimatePresence mode="wait">
-        {tab === 'mocks' ? (
-          <motion.div
-            key="mocks"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22 }}
-          >
-            {/* Mocks tab = the PREP feed, always: PYQ Explorer itself is only reachable
-                on the exam track, so there is no school feed to show here. */}
-            <TestSeriesList source="prep" />
-          </motion.div>
-        ) : (
-          <motion.div
-            key="subjects"
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.22 }}
-            className="space-y-3"
-          >
-            {/* subject cards */}
-            <section aria-label="Subjects" className="space-y-3">
-              <StaggerList className="grid gap-3 sm:grid-cols-2">
-                {subjectCards.map((card) => (
-                  <StaggerItem key={card.subject}>
-                    <AnimatedCard
-                      lift={-4}
-                      className="rounded-xl border border-slate-800 hover:border-blue-500/40 bg-slate-900 shadow-sm overflow-hidden transition-colors"
+      {tab === 'mocks' ? (
+        <PYQMockTests />
+      ) : (
+        <>
+          {directoryQuestions.length === 0 && (
+            <div role="status" className="pyq-empty">
+              <strong>No questions available yet</strong>
+              <p>
+                {isNeetExam
+                  ? 'NEET-UG PYQ papers are not available yet.'
+                  : 'Questions for this exam will appear when available.'}
+              </p>
+            </div>
+          )}
+          <section aria-label="Subjects" className="pyq-subject-section">
+            <div className="pyq-section-heading">
+              <h2>Subjects</h2>
+              <p>
+                Choose a subject to explore chapter-wise PYQs and practice sets.
+              </p>
+            </div>
+            {subjectCards.length ? (
+              <div className="pyq-subject-grid">
+                {subjectCards.map((card) => {
+                  const theme =
+                    card.subject === 'Physics'
+                      ? 'cyan'
+                      : card.subject === 'Chemistry'
+                        ? 'emerald'
+                        : 'purple';
+                  const progress = Math.round(
+                    (card.attempted / card.total) * 100,
+                  );
+                  return (
+                    <article
+                      className={`pyq-subject-card pyq-${theme}`}
+                      key={card.subject}
                     >
-                      <div className="p-3 flex items-start justify-between gap-2">
-                        <div className="flex items-start gap-3 min-w-0">
-                          <span
-                            className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border ${subjectAccent[card.subject].chip}`}
-                          >
+                      <div className="pyq-subject-top">
+                        <div className="pyq-subject-identity">
+                          <span className="pyq-subject-icon">
                             {subjectAccent[card.subject].icon}
                           </span>
-                          <div className="min-w-0">
-                            <h2 className="text-sm font-bold text-white truncate">
-                              {card.subject}
-                            </h2>
-                            <p className="text-xs text-slate-400">
-                              Chapter wise Questions with Solutions
-                            </p>
-                            <p className="text-xs text-slate-300 mt-1">
-                              <span className="font-bold">Years:</span>{' '}
-                              <span className="font-mono">
-                                {card.lo} - {card.hi}
-                              </span>
-                              <span className="text-slate-500">
-                                {' '}
-                                · {card.chapters} chapters · {card.total} Qs
-                              </span>
+                          <div>
+                            <h3>{card.subject}</h3>
+                            <p>
+                              {card.chapters} Chapters ·{' '}
+                              {card.total.toLocaleString()} Qs
                             </p>
                           </div>
                         </div>
-                        <div className="flex items-center gap-1 shrink-0">
-                          <div
-                            className="relative"
-                            onMouseEnter={(e) => openStatsHover(card.subject, e.currentTarget)}
-                            onMouseLeave={closeStatsHover}
-                          >
-                            <Button
-                              variant="secondary"
-                              aria-label={`${card.subject} statistics`}
-                              title={`${card.subject} statistics`}
-                              onFocus={(e) => openStatsHover(card.subject, e.currentTarget.parentElement)}
-                              onBlur={closeStatsHover}
-                              onClick={() => {
-                                setHoveredStats(null);
-                                setLevel({ t: 'subject', subject: card.subject });
-                              }}
-                            >
-                              <BarChart3 className="w-4 h-4" aria-hidden="true" />
-                            </Button>
-                            {typeof document !== 'undefined' &&
-                              statsAnchorRect &&
-                              createPortal(
-                                <AnimatePresence>
-                                  {hoveredStats === card.subject && (
-                                    <motion.button
-                                      type="button"
-                                      initial={{ opacity: 0, y: 6, scale: 0.96 }}
-                                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                                      exit={{ opacity: 0, y: 6, scale: 0.96 }}
-                                      transition={{ duration: 0.16, ease: 'easeOut' }}
-                                      onMouseEnter={cancelStatsClose}
-                                      onMouseLeave={closeStatsHover}
-                                      onClick={() => {
-                                        setHoveredStats(null);
-                                        setLevel({ t: 'subject', subject: card.subject });
-                                      }}
-                                      style={{
-                                        position: 'fixed',
-                                        zIndex: 9999,
-                                        display: 'block',
-                                        height: 'auto',
-                                        right: Math.max(12, window.innerWidth - statsAnchorRect.right),
-                                        ...(statsAnchorRect.bottom + 240 > window.innerHeight
-                                          ? { bottom: window.innerHeight - statsAnchorRect.top + 8 }
-                                          : { top: statsAnchorRect.bottom + 8 }),
-                                      }}
-                                      className="w-72 rounded-xl border border-slate-700/80 bg-slate-900/95 backdrop-blur-md p-3.5 text-left shadow-2xl ring-1 ring-white/5 hover:border-blue-500/50 transition-colors cursor-pointer"
-                                    >
-                                  <div className="flex items-center justify-between mb-2.5">
-                                    <span className="text-xs font-semibold text-slate-100">
-                                      {card.subject} · Quick Stats
-                                    </span>
-                                    <span className="text-[11px] font-mono text-emerald-400">
-                                      {card.attempted}/{card.total} Done
-                                    </span>
-                                  </div>
-
-                                  <div className="flex items-center gap-3.5">
-                                    {/* Left: Animated Accuracy Donut Ring */}
-                                    <div className="relative w-16 h-16 shrink-0 flex items-center justify-center">
-                                      <svg className="w-16 h-16 -rotate-90" viewBox="0 0 64 64" aria-hidden="true">
-                                        <circle
-                                          cx="32"
-                                          cy="32"
-                                          r="26"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="6"
-                                          className="text-slate-800"
-                                        />
-                                        <motion.circle
-                                          cx="32"
-                                          cy="32"
-                                          r="26"
-                                          fill="none"
-                                          stroke="currentColor"
-                                          strokeWidth="6"
-                                          strokeLinecap="round"
-                                          strokeDasharray={2 * Math.PI * 26}
-                                          initial={{ strokeDashoffset: 2 * Math.PI * 26 }}
-                                          animate={{
-                                            strokeDashoffset:
-                                              2 * Math.PI * 26 * (1 - card.accuracy / 100),
-                                          }}
-                                          transition={{ duration: 0.55, ease: 'easeOut' }}
-                                          className="text-emerald-400"
-                                        />
-                                      </svg>
-                                      <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                        <span className="text-xs font-bold text-white leading-none">
-                                          {card.accuracy}%
-                                        </span>
-                                        <span className="text-[9px] text-slate-400 mt-0.5">
-                                          Accuracy
-                                        </span>
-                                      </div>
-                                    </div>
-
-                                    {/* Right: Top 3 Chapters */}
-                                    <div className="flex-1 min-w-0 space-y-2">
-                                      {card.topChapters.map((ch, idx) => (
-                                        <div key={ch.name} className="space-y-0.5">
-                                          <div className="flex items-center justify-between gap-1.5 text-[11px]">
-                                            <span className="truncate text-slate-200 font-medium">
-                                              {ch.name}
-                                            </span>
-                                            <span className="shrink-0 font-mono text-slate-400 text-[10px]">
-                                              {ch.count}
-                                            </span>
-                                          </div>
-                                          <div className="h-1.5 w-full rounded-full bg-slate-800 overflow-hidden">
-                                            <motion.div
-                                              initial={{ width: 0 }}
-                                              animate={{ width: `${ch.pct}%` }}
-                                              transition={{
-                                                duration: 0.45,
-                                                delay: idx * 0.06,
-                                                ease: 'easeOut',
-                                              }}
-                                              className="h-full rounded-full bg-gradient-to-r from-blue-500 to-emerald-400"
-                                            />
-                                          </div>
-                                        </div>
-                                      ))}
-                                    </div>
-                                  </div>
-
-                                  <div className="mt-3 pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-blue-400 font-medium">
-                                    <span>Click to open full analytics</span>
-                                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                                  </div>
-                                </motion.button>
-                              )}
-                            </AnimatePresence>,
-                                document.body,
-                              )}
-                          </div>
-                          <div className="relative">
-                            <Button variant="secondary" aria-label={`${card.subject} menu`} aria-haspopup="menu" aria-expanded={menuOpen === card.subject} title={`${card.subject} menu`} onClick={() =>
-                                setMenuOpen(
-                                  menuOpen === card.subject
-                                    ? null
-                                    : card.subject,
-                                )
-                              }>
-                              <MoreHorizontal
-                                className="w-4 h-4"
-                                aria-hidden="true"
-                              />
-                            </Button>
-                            <AnimatePresence>
-                              {menuOpen === card.subject && (
-                                <>
-                                  <Button variant="ghost"
-                                    data-structural=""
-                                    tabIndex={-1}
-                                    aria-label="Close menu"
-                                    className="fixed inset-0 z-20 cursor-default"
-                                    onClick={() => setMenuOpen(null)}
-                                  />
-                                  <motion.div
-                                    role="menu"
-                                    initial={{ opacity: 0, y: -4, scale: 0.98 }}
-                                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                                    exit={{ opacity: 0, y: -4, scale: 0.98 }}
-                                    transition={{ duration: 0.12 }}
-                                    className="absolute right-0 z-30 mt-1 w-44 rounded-lg border border-slate-700 bg-slate-900 shadow-lg py-1"
-                                  >
-                                    <Chip role="menuitem" aria-pressed={undefined} className="w-full justify-start" onClick={() => {
-                                        setMenuOpen(null);
-                                        setStatsTarget(card.subject);
-                                      }}>
-                                      <BarChart3
-                                        className="w-3.5 h-3.5 text-blue-400"
-                                        aria-hidden="true"
-                                      />
-                                      View Statistics
-                                    </Chip>
-                                    <Chip role="menuitem" aria-pressed={undefined} className="w-full justify-start" onClick={() => {
-                                        setMenuOpen(null);
-                                        setLevel({
-                                          t: 'subject',
-                                          subject: card.subject,
-                                        });
-                                      }}>
-                                      <BookOpen
-                                        className="w-3.5 h-3.5 text-blue-400"
-                                        aria-hidden="true"
-                                      />
-                                      Explore chapters
-                                    </Chip>
-                                  </motion.div>
-                                </>
-                              )}
-                            </AnimatePresence>
-                          </div>
-                        </div>
+                        <button
+                          type="button"
+                          className="pyq-accuracy"
+                          aria-label={`${card.subject} statistics`}
+                          onClick={() => setStatsTarget(card.subject)}
+                        >
+                          {card.accuracy === null
+                            ? '— Acc'
+                            : `${card.accuracy}% Acc`}
+                        </button>
                       </div>
-                      <Button variant="secondary" className="w-full justify-between" onClick={() =>
-                          setLevel({ t: 'subject', subject: card.subject })
-                        }>
-                        Explore chapters
-                        <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                      </Button>
-                    </AnimatedCard>
-                  </StaggerItem>
-                ))}
-              </StaggerList>
-              {subjectCards.length === 0 && (
-                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
-                  No subjects available for this exam yet — questions will
-                  appear here once the bank has them.
-                </div>
-              )}
-            </section>
-
-            {/* create your perfect test */}
-            <section
-              aria-label="Create your perfect test"
-              className="p-3.5 rounded-xl border border-blue-500/30 bg-gradient-to-r from-blue-950/80 via-slate-900 to-indigo-950 shadow-lg"
-            >
-              <div className="space-y-3">
-                <h2 className="text-base font-bold text-white">
-                  Create your perfect test
-                </h2>
-                <p className="text-xs text-slate-300">
-                  Build a personalized practice session, exactly the way you
-                  want.
-                </p>
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                  {builderFeatures.map((f) => (
-                    <div
-                      key={f.title}
-                      className="flex items-start gap-2 rounded-lg border border-slate-700/70 bg-slate-900/60 p-2"
-                    >
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-300">
-                        {f.icon}
-                      </span>
                       <div>
-                        <p className="text-xs font-semibold text-slate-100">
-                          {f.title}
-                        </p>
-                        <p className="text-xs text-slate-400">{f.text}</p>
+                        <div className="pyq-progress-label">
+                          {progress}% solved
+                        </div>
+                        <div
+                          className="pyq-progress"
+                          role="progressbar"
+                          aria-label={`${card.subject} solve progress`}
+                          aria-valuemin={0}
+                          aria-valuemax={card.total}
+                          aria-valuenow={card.attempted}
+                        >
+                          <span style={{ width: `${progress}%` }} />
+                        </div>
+                        <button
+                          type="button"
+                          className="pyq-explore"
+                          aria-label="Explore chapters"
+                          onClick={() =>
+                            setLevel({ t: 'subject', subject: card.subject })
+                          }
+                        >
+                          Explore Chapters <ArrowRight size={16} />
+                        </button>
                       </div>
-                    </div>
-                  ))}
+                    </article>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="pyq-empty">
+                No subjects available for this exam yet.
+              </p>
+            )}
+          </section>
+          <section aria-label="Papers by year" className="pyq-papers">
+            {yearSections.map((section) => (
+              <div key={section.year} className="pyq-year">
+                <div className="pyq-papers-heading">
+                  <div className="pyq-section-heading">
+                    <h2>{section.year} Shift Papers</h2>
+                    <p>
+                      {section.papers.length} papers · {section.total.toLocaleString()} Qs
+                    </p>
+                  </div>
+
                 </div>
-                <div className="flex flex-col items-center gap-1.5 pt-1 text-center">
-                  <Button variant="primary" onClick={() => { setBuilderPrefill(undefined); setBuilderOpen(true); }}>
-                    Start Creating
-                  </Button>
-                  <p className="text-xs text-slate-400">
-                    Uses your PYQ bank · saved setups reuse anytime
-                  </p>
+                <div className="pyq-paper-grid">
+                  {section.papers.map((paper) => {
+                    const badge = paperShiftBadge(paper.label, paper.shift);
+                    return (
+                      <article key={paper.label} className="pyq-paper-card">
+                        <div className="pyq-paper-details">
+                          <div className="pyq-paper-head">
+                            <h3 title={paper.label}>{formatPaperTitle(paper.label)}</h3>
+                            {badge && (
+                              <span className={`pyq-shift pyq-shift-${badge.kind}`}>
+                                {badge.text}
+                              </span>
+                            )}
+                            <p>
+                              {paper.count} Questions · {paper.totalMarks} Marks · {paper.subjects} Subjects
+                            </p>
+                          </div>
+                          <div className="pyq-paper-subjects">
+                            {paper.subjectCounts.map((entry) => (
+                              <span key={entry.subject} className={subjectAccent[entry.subject]?.chip}>
+                                {shortPaperSubjectLabel(entry.subject)} · {entry.count}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="pyq-paper-progress">
+                          <p>
+                            <strong>{paper.solved} / {paper.count}</strong>{' '}
+                            Solved ({paper.solvedPct}%)
+                          </p>
+                          <div className="pyq-not-started">
+                            {paper.accuracy === null ? 'Not Started' : `${paper.accuracy}% Accuracy`}
+                          </div>
+                          <div
+                            className="pyq-segments"
+                            role="progressbar"
+                            aria-label={`${paper.label} solve progress`}
+                            aria-valuemin={0}
+                            aria-valuemax={paper.count}
+                            aria-valuenow={paper.solved}
+                          >
+                            <span className="correct" style={{ width: `${(paper.correct / paper.count) * 100}%` }} />
+                            <span className="wrong" style={{ width: `${(paper.wrong / paper.count) * 100}%` }} />
+                          </div>
+                          <div className="pyq-paper-results">
+                            <span>{paper.correct} Correct</span>
+                            <span>{paper.wrong} Wrong</span>
+                            <span>{paper.left} Left</span>
+                          </div>
+                          <div className="pyq-paper-actions">
+                            <button
+                              type="button"
+                              className="pyq-primary"
+                              onClick={() => runPaper(section.year, paper)}
+                              onMouseEnter={() => prefetchPaper(section.year, paper)}
+                              onFocus={() => prefetchPaper(section.year, paper)}
+                            >
+                              <Play size={14} fill="currentColor" /> Practice
+                            </button>
+                            <button
+                              type="button"
+                              className="pyq-secondary"
+                              aria-label={`${paper.label} stats`}
+                              onClick={() => openPaperStats(section.year, paper)}
+                            >
+                              <BarChart3 size={14} aria-hidden="true" /> Stats
+                            </button>
+                          </div>
+                        </div>
+                      </article>
+                    );
+                  })}
                 </div>
               </div>
-            </section>
+            ))}
+            {!yearSections.length && (
+              <p className="pyq-empty">
+                No papers available yet — year-wise papers appear here as
+                questions sync.
+              </p>
+            )}
 
-            {/* papers by year */}
-            <section aria-label="Papers by year" className="space-y-3">
-              {yearSections.map((section) => (
-                <div key={section.year} className="space-y-3">
-                  <div className="flex items-center gap-2.5">
-                    <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border bg-blue-950/60 border-blue-500/30 text-blue-300">
-                      <CalendarDays className="w-4 h-4" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <h2 className="text-sm font-bold text-white">
-                        {section.year}
-                      </h2>
-                      <p className="text-xs text-slate-400">
-                        {section.papers.length} papers · {section.total}{' '}
-                        questions
-                      </p>
-                    </div>
-                  </div>
-                  <StaggerList className="grid gap-3 xl:grid-cols-2">
-                    {section.papers.map((paper) => {
-                      const badge = paperShiftBadge(paper.label, paper.shift);
-                      const badgeClass =
-                        badge?.kind === 'morning'
-                          ? 'bg-amber-950/60 border-amber-500/30 text-amber-300'
-                          : badge?.kind === 'evening'
-                            ? 'bg-indigo-950/60 border-indigo-500/30 text-indigo-300'
-                            : 'bg-sky-950/60 border-sky-500/30 text-sky-300';
-                      return (
-                        <StaggerItem key={paper.label}>
-                          <AnimatedCard
-                            lift={-3}
-                            className="rounded-2xl border border-slate-750 bg-slate-900 p-4 sm:p-5 shadow-sm hover:border-blue-500/40 transition-colors"
-                          >
-                            <div className="grid gap-4 sm:grid-cols-[1.18fr_1fr] sm:items-center">
-                              {/* Left: Paper Identity, Marks & Subject Breakdown */}
-                              <div className="flex flex-col justify-between gap-2.5 min-w-0">
-                                <div className="space-y-1">
-                                  <div className="flex flex-wrap items-center gap-2">
-                                    <h3
-                                      className="text-base sm:text-lg font-extrabold tracking-tight text-slate-100"
-                                      title={paper.label}
-                                    >
-                                      {formatPaperTitle(paper.label)}
-                                    </h3>
-                                    {badge && (
-                                      <span
-                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${badgeClass}`}
-                                      >
-                                        {badge.text}
-                                      </span>
-                                    )}
-                                  </div>
-                                  <p className="text-xs text-slate-400">
-                                    {paper.count}{' '}
-                                    {paper.count === 1 ? 'Question' : 'Questions'} ·{' '}
-                                    {paper.totalMarks} Marks · {paper.subjects}{' '}
-                                    {paper.subjects === 1 ? 'Subject' : 'Subjects'}
-                                  </p>
-                                </div>
-
-                                {paper.subjectCounts.length > 0 && (
-                                  <div className="flex flex-wrap items-center gap-1.5 pt-0.5">
-                                    {paper.subjectCounts.map((entry) => (
-                                      <span
-                                        key={entry.subject}
-                                        className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                                          subjectAccent[entry.subject]?.chip ?? statChip
-                                        }`}
-                                      >
-                                        {shortPaperSubjectLabel(entry.subject)} ·{' '}
-                                        {entry.count}
-                                      </span>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-
-                              {/* Right: Live Solve Status, Segmented Bar & Actions */}
-                              <div className="flex flex-col gap-2.5 border-t border-slate-800 pt-3.5 sm:border-t-0 sm:pt-0 sm:border-l sm:pl-4 min-w-0">
-                                <div className="flex flex-wrap items-center justify-between gap-1.5">
-                                  <span className="text-xs font-medium text-slate-300">
-                                    <span className="font-bold text-slate-100">
-                                      {paper.solved} / {paper.count}
-                                    </span>{' '}
-                                    Solved ({paper.solvedPct}%)
-                                  </span>
-                                  <span
-                                    className={`inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
-                                      paper.accuracy !== null
-                                        ? 'bg-emerald-950/60 border-emerald-500/30 text-emerald-300'
-                                        : 'bg-slate-800/80 border-slate-700 text-slate-400'
-                                    }`}
-                                  >
-                                    {paper.accuracy !== null
-                                      ? `${paper.accuracy}% Accuracy`
-                                      : 'Not Started'}
-                                  </span>
-                                </div>
-
-                                <div
-                                  className="h-2 w-full rounded-full bg-slate-800 overflow-hidden flex gap-0.5"
-                                  role="progressbar"
-                                  aria-label={`${paper.label} solve progress`}
-                                  aria-valuemin={0}
-                                  aria-valuemax={paper.count}
-                                  aria-valuenow={paper.solved}
-                                >
-                                  {paper.correct > 0 && (
-                                    <div
-                                      className="h-full rounded-full bg-emerald-500 transition-all"
-                                      style={{
-                                        width: `${(paper.correct / paper.count) * 100}%`,
-                                      }}
-                                    />
-                                  )}
-                                  {paper.wrong > 0 && (
-                                    <div
-                                      className="h-full rounded-full bg-rose-500 transition-all"
-                                      style={{
-                                        width: `${(paper.wrong / paper.count) * 100}%`,
-                                      }}
-                                    />
-                                  )}
-                                </div>
-
-                                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
-                                  <span className="inline-flex items-center gap-1.5">
-                                    <span
-                                      className="h-2 w-2 rounded-full bg-emerald-500 shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{paper.correct} Correct</span>
-                                  </span>
-                                  <span className="inline-flex items-center gap-1.5">
-                                    <span
-                                      className="h-2 w-2 rounded-full bg-rose-500 shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{paper.wrong} Wrong</span>
-                                  </span>
-                                  <span className="inline-flex items-center gap-1.5">
-                                    <span
-                                      className="h-2 w-2 rounded-full bg-slate-400 shrink-0"
-                                      aria-hidden="true"
-                                    />
-                                    <span>{paper.left} Left</span>
-                                  </span>
-                                </div>
-
-                                <div className="flex items-center gap-2 pt-0.5">
-                                  <Button
-                                    variant="primary"
-                                    className="flex-1"
-                                    onClick={() => runPaper(section.year, paper)}
-                                    onMouseEnter={() =>
-                                      prefetchPaper(section.year, paper)
-                                    }
-                                    onFocus={() =>
-                                      prefetchPaper(section.year, paper)
-                                    }
-                                  >
-                                    <Play
-                                      className="w-3.5 h-3.5 fill-current"
-                                      aria-hidden="true"
-                                    />
-                                    Practice
-                                  </Button>
-                                  <Button
-                                    variant="secondary"
-                                    aria-label={`${paper.label} stats`}
-                                    title={`Open ${paper.label} status in Analytics`}
-                                    onClick={() =>
-                                      openPaperStats(section.year, paper)
-                                    }
-                                  >
-                                    <BarChart3
-                                      className="w-3.5 h-3.5"
-                                      aria-hidden="true"
-                                    />
-                                    Stats
-                                  </Button>
-                                </div>
-                              </div>
-                            </div>
-                          </AnimatedCard>
-                        </StaggerItem>
-                      );
-                    })}
-                  </StaggerList>
-                </div>
-              ))}
-              {yearSections.length === 0 && (
-                <div className="p-6 rounded-xl border border-slate-800 bg-slate-900 text-center text-sm text-slate-400">
-                  {isNeetExam
-                    ? 'NEET-UG ke PYQ papers abhi live nahi hain. Admin verified question bank install karega, tab yahan year-wise papers dikhenge.'
-                    : 'No papers available yet — year-wise papers appear here as questions sync.'}
-                </div>
-              )}
-            </section>
-
-          </motion.div>
-        )}
-      </AnimatePresence>
+          </section>
+        </>
+      )}
 
       {/* ------------------------------- ExamGoal-style statistics modal */}
       <AnimatePresence>
@@ -1194,7 +898,8 @@ export const PYQExplorer: React.FC = () => {
             aria-modal="true"
             aria-label={`${statsData.subject} statistics`}
           >
-            <Button variant="ghost"
+            <Button
+              variant="ghost"
               data-structural=""
               tabIndex={-1}
               aria-label="Close statistics"
@@ -1217,7 +922,12 @@ export const PYQExplorer: React.FC = () => {
                   </span>
                   {statsData.subject}
                 </h2>
-                <Button variant="ghost" aria-label="Close statistics" onClick={() => setStatsTarget(null)} title="Close">
+                <Button
+                  variant="ghost"
+                  aria-label="Close statistics"
+                  onClick={() => setStatsTarget(null)}
+                  title="Close"
+                >
                   <X className="w-4 h-4" aria-hidden="true" />
                 </Button>
               </div>
@@ -1291,11 +1001,15 @@ export const PYQExplorer: React.FC = () => {
                   </span>
                 </div>
               </div>
-              <Button variant="danger" className="w-full" onClick={() =>
+              <Button
+                variant="danger"
+                className="w-full"
+                onClick={() =>
                   put('reset', scopeKey(['subject', statsData.subject]), {
                     at: new Date().toISOString(),
                   })
-                }>
+                }
+              >
                 <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
                 Reset Progress
               </Button>
@@ -1308,46 +1022,7 @@ export const PYQExplorer: React.FC = () => {
         )}
       </AnimatePresence>
 
-      {/* builder modal */}
-      <AnimatePresence>
-        {builderOpen && (
-          <div
-            className="fixed inset-0 z-50 flex items-center justify-center p-4"
-            role="dialog"
-            aria-modal="true"
-            aria-label="Create your perfect test"
-          >
-            <Button variant="ghost"
-              data-structural=""
-              tabIndex={-1}
-              aria-label="Close test builder"
-              className="absolute inset-0 bg-slate-950/70 backdrop-blur-sm cursor-default"
-              onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }}
-            />
-            <motion.div
-              initial={{ opacity: 0, scale: 0.96, y: 12 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.97, y: 8 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 26 }}
-              className="relative w-full max-w-3xl max-h-[85vh] overflow-y-auto custom-scrollbar rounded-2xl border border-slate-700 bg-slate-900 p-4 shadow-xl"
-            >
-              <div className="flex items-center justify-between gap-2 mb-3">
-                <h2 className="text-sm font-bold text-white">
-                  Create your perfect test
-                </h2>
-                <Button variant="ghost" aria-label="Close custom test builder" onClick={() => { setBuilderOpen(false); setBuilderPrefill(undefined); }} title="Close">
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </Button>
-              </div>
-              <CustomTestBuilder
-                questionBank={isNeetExam ? directoryQuestions : undefined}
-                initialFilters={builderPrefill}
-                startExpanded={Boolean(builderPrefill)}
-              />
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+
     </div>
   );
 };

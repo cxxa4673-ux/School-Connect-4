@@ -113,6 +113,8 @@ vi.mock('../../services/authService', () => ({
   sendDeleteAccountCode: vi.fn(async () => ({ ok: true })),
 }));
 
+vi.mock('../../components/layout/StudentNavigationFrame', () => ({ StudentNavigationFrame: ({ children }: { children: React.ReactNode }) => <div>{children}</div> }));
+
 import { ProfileModal } from '../../components/modals/ProfileModal';
 import { Navbar } from '../../components/layout/Navbar';
 import { beginWrite } from '../writeStatus';
@@ -668,4 +670,68 @@ describe('ProfileModal', () => {
     expect(screen.getByRole('status').textContent).toContain('Cloud sync is not confirmed yet');
   });
 
+});
+
+describe('student profile settings workspace', () => {
+  beforeEach(() => {
+    cleanup();
+    localStorage.clear();
+    state.isOpen = true;
+    state.storageMode = 'local';
+    state.currentUser = makeUser({ standardClass: 'Class 12', targetExam: 'JEE Main', enrolledExams: ['JEE Main'] });
+    state.updateUserProfile = vi.fn();
+    state.setIsProfileModalOpen = vi.fn();
+    state.setCurrentView = vi.fn();
+  });
+  it('edits real profile and exam tracks through the existing guarded save path', () => {
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    expect((screen.getByLabelText('Email') as HTMLInputElement).readOnly).toBe(true);
+    fireEvent.change(screen.getByLabelText('Full Name'), { target: { value: 'New Name' } });
+    fireEvent.click(screen.getByRole('button', {name: 'NEET UG'}));
+    fireEvent.click(screen.getByRole('button', {name: 'Save Changes'}));
+    expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({ name: 'New Name', enrolledExams: ['JEE Main', 'NEET UG'] }));
+    expect(screen.getByText(/updated on this device/i)).toBeTruthy();
+  });
+  it('clears entrance exam tracks when a younger class is selected', () => {
+    state.classes = ['Class 8', 'Class 11', 'Class 12'];
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.change(screen.getByLabelText('Current Class'), {target:{value:'Class 8'}});
+    expect(screen.getByText(/Class 1–8 uses the school/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({standardClass:'Class 8', enrolledExams:[], targetExam:'Boards'}));
+    state.classes = ['Class 11', 'Class 12'];
+  });
+  it('reports cloud sync failure and offers retry in the workspace', () => {
+    state.storageMode = 'supabase';
+    let finish!: ReturnType<typeof beginWrite>;
+    state.updateUserProfile = vi.fn(() => { finish = beginWrite(`currentUser:${state.currentUser.id}`); });
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.change(screen.getByLabelText('Full Name'), {target:{value:'Cloud draft'}});
+    fireEvent.click(screen.getByRole('button', {name:'Save Changes'}));
+    act(() => finish('error'));
+    expect(screen.getByRole('status').textContent).toContain('cloud sync failed');
+    fireEvent.click(screen.getByRole('button', {name:'Retry cloud sync'}));
+    expect(state.updateUserProfile).toHaveBeenLastCalledWith({});
+  });
+  it('uses persisted scheduler preferences and the real theme controls', () => {
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', {name:'Notifications'}));
+    fireEvent.click(screen.getByRole('switch', {name:'Daily study reminder'}));
+    expect(JSON.parse(localStorage.getItem('sc_notification_prefs') || '{}').daily_reminder).toBe(false);
+    fireEvent.change(screen.getByLabelText('Start'), {target:{value:'21:30'}});
+    expect(JSON.parse(localStorage.getItem('sc_notification_prefs') || '{}').quiet_hours_start).toBe('21:30');
+    fireEvent.click(screen.getByRole('button', {name:'Appearance & Theme'}));
+    fireEvent.click(screen.getByRole('button', {name:/Day Mode/}));
+    expect(document.documentElement.classList.contains('light')).toBe(true);
+    expect(screen.queryByText('System Default')).toBeNull();
+  });
+  it('opens existing account security and returns to the settings workspace', () => {
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', {name:'Account'}));
+    expect(screen.getByText('riya.verma@gmail.com')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Open account security'}));
+    expect(screen.getByRole('dialog', {name:'My School-Connect Profile'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Back to settings'}));
+    expect(screen.getByRole('heading', {name:'Academic Profile'})).toBeTruthy();
+  });
 });

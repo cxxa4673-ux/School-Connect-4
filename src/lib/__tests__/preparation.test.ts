@@ -165,6 +165,7 @@ describe("custom practice", () => {
   it("validates name, duration and available inventory", () => {
     expect(validateTemplate({ ...template, name: " " }, 10)).toBeTruthy();
     expect(validateTemplate({ ...template, minutes: 361 }, 10)).toBeTruthy();
+    expect(validateTemplate({ ...template, yearFrom: 2025, yearTo: 2020 }, 10)).toContain("valid year range");
     expect(validateTemplate(template, 0)).toContain("Only 0");
     expect(validateTemplate(template, 1)).toBeNull();
   });

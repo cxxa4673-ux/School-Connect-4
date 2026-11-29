@@ -1,5 +1,6 @@
 import { AffiliationPanel } from '../institution/AffiliationPanel';
 import { StudentProfileOverview } from './StudentProfileOverview';
+import { StudentProfileSettings } from './StudentProfileSettings';
 import { TeacherProfileOverview } from './TeacherProfileOverview';
 import { ParentProfileOverview } from './ParentProfileOverview';
 import { InstitutionProfileOverview } from './InstitutionProfileOverview';
@@ -115,7 +116,7 @@ const labelCls =
 const inputCls =
   'w-full py-2 px-3 rounded-lg bg-slate-900 border border-slate-700 text-white text-xs placeholder-slate-500 focus:outline-none focus:border-blue-500';
 
-export const ProfileModal: React.FC = () => {
+export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentSettings = false }) => {
   const themeContext = useOptionalTheme();
   const theme = themeContext?.theme || 'dark';
   const setTheme = themeContext?.setTheme || (() => {});
@@ -249,6 +250,7 @@ export const ProfileModal: React.FC = () => {
 
   // Editable profile draft + the admin's institution draft.
   const [isEditing, setIsEditing] = useState(false);
+  const [advancedStudentProfile, setAdvancedStudentProfile] = useState(false);
   const [draft, setDraft] = useState<UserProfile>(currentUser);
   const [instDraft, setInstDraft] = useState<Institution>(institution);
   const [savedFlash, setSavedFlash] = useState(false);
@@ -386,6 +388,7 @@ export const ProfileModal: React.FC = () => {
     setInstDraft(institution);
     setEditError(null);
     setIsEditing(false);
+    setAdvancedStudentProfile(false);
     setSavedFlash(false);
   }, [isProfileModalOpen, currentUser.id]);
 
@@ -858,6 +861,26 @@ export const ProfileModal: React.FC = () => {
     },
   };
 
+  if (role === 'student' && studentSettings && !advancedStudentProfile) {
+    return <StudentProfileSettings
+      profile={currentUser} draft={draft} theme={theme} setTheme={setTheme}
+      classes={classes} exams={examChoices} selectedExams={draftEnrolledExams}
+      onNameChange={(name) => { setIsEditing(true); set('name', name); setSavedFlash(false); }}
+      onClassChange={(nextClass) => { setIsEditing(true); set('standardClass', nextClass); if (nextClass && !canSelectExam(nextClass)) { set('targetExam', 'Boards'); set('enrolledExams', []); } setSavedFlash(false); }}
+      onToggleExam={(exam) => { setIsEditing(true); toggleDraftExam(exam); setSavedFlash(false); }}
+      onClearExams={() => { setIsEditing(true); set('enrolledExams', []); set('targetExam', 'Boards'); setSavedFlash(false); }}
+      onPhoto={(file) => { setIsEditing(true); void handleAvatarUpload(file); }}
+      uploadBusy={uploadBusy === 'avatar'} photoMessage={avatarMsg?.text}
+      dirty={dirty} onSave={handleSave} savedMessage={savedFlash ? saveMessage : undefined}
+      retrySync={savedFlash && getStorageMode() === 'supabase' && statuses.includes('error') ? () => updateUserProfile({}) : undefined}
+      onClose={() => setIsProfileModalOpen(false)}
+      onAdvanced={() => { setAdvancedStudentProfile(true); }}
+      onHistory={() => { setIsProfileModalOpen(false); setCurrentView('history'); }}
+      onLogout={() => void logoutAccount()}
+      attempts={testAttempts}
+    />;
+  }
+
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end justify-center p-0 select-none overflow-hidden sm:items-center sm:p-4 sm:overflow-y-auto">
       <AccessibleDialog
@@ -877,6 +900,7 @@ export const ProfileModal: React.FC = () => {
                 My School-Connect Profile
               </h2>
             </div>
+            {role === 'student' && studentSettings && <button type="button" onClick={() => setAdvancedStudentProfile(false)} className="text-xs text-blue-400">Back to settings</button>}
             <Button variant="ghost"
               onClick={() => setIsProfileModalOpen(false)}
               aria-label="Close profile"

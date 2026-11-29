@@ -30,11 +30,11 @@ export const setLibraryFocus = (focus: LibraryFocus): void => {
   }
 };
 
-export const takeLibraryFocus = (): LibraryFocus | null => {
+export const takeLibraryFocus = (remove = true): LibraryFocus | null => {
   try {
     const raw = sessionStorage.getItem(FOCUS_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(FOCUS_KEY);
+    if (remove) sessionStorage.removeItem(FOCUS_KEY);
     const parsed = JSON.parse(raw) as Partial<LibraryFocus>;
     if (!parsed || !parsed.subject || !parsed.chapter) return null;
     const level = Number(parsed.classLevel);
@@ -56,11 +56,11 @@ export const setLibraryManageIntent = (intent: LibraryManageIntent): void => {
   }
 };
 
-export const takeLibraryManageIntent = (): LibraryManageIntent | null => {
+export const takeLibraryManageIntent = (remove = true): LibraryManageIntent | null => {
   try {
     const raw = sessionStorage.getItem(MANAGE_INTENT_KEY);
     if (!raw) return null;
-    sessionStorage.removeItem(MANAGE_INTENT_KEY);
+    if (remove) sessionStorage.removeItem(MANAGE_INTENT_KEY);
     const parsed = JSON.parse(raw) as Partial<LibraryManageIntent>;
     if (!parsed || typeof parsed !== 'object') return null;
     return {
@@ -70,4 +70,10 @@ export const takeLibraryManageIntent = (): LibraryManageIntent | null => {
   } catch {
     return null;
   }
+};
+
+/** Check without consuming, so the student overview can forward deep links. */
+export const hasPendingLibraryOpen = (): boolean => {
+  try { return Boolean(sessionStorage.getItem(FOCUS_KEY) || sessionStorage.getItem(MANAGE_INTENT_KEY)); }
+  catch { return false; }
 };

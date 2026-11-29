@@ -85,17 +85,19 @@ describe('App boot (real session, real providers)', () => {
       { timeout: 12000 }
     );
     expect(document.body.textContent).not.toMatch(/Something went wrong/i);
+    expect(document.querySelector('#floating-gemini-ai-button')).toBeNull();
+    expect(document.querySelectorAll('#core-navigation-sidebar')).toHaveLength(1);
     expectRealContent();
   });
 
   const views: { view: string; expect: RegExp }[] = [
     { view: 'revise', expect: /Formula Sheets|Weak Topics/i },
-    { view: 'bookmarks', expect: /Bookmark Queue/i },
+    { view: 'bookmarks', expect: /Bookmark Questions/i },
     { view: 'mind-maps', expect: /Mind Map & Flashcards/i },
-    { view: 'analytics', expect: /Study Analytics|Heatmap Calendar/i },
-    { view: 'friends', expect: /Friends/i },
-    { view: 'study-groups', expect: /Groups you can actually run/i },
-    { view: 'forum', expect: /Ask once, answered forever/i },
+    { view: 'analytics', expect: /Analytics & Readiness/i },
+    { view: 'friends', expect: /Connect with classmates and study partners/i },
+    { view: 'study-groups', expect: /Join or create study groups with peers/i },
+    { view: 'forum', expect: /Ask doubts and discuss with the community/i },
     { view: 'doubt-chat', expect: /Doubt|Chat/i },
     { view: 'study', expect: /Study Hub|Study/i },
   ];

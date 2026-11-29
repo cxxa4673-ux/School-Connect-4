@@ -42,7 +42,7 @@ import {
 import type { Flashcard, Question, SubjectName, TestAttempt } from '../../types';
 
 const SUBJECTS: readonly string[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology'];
-const TOPIC_LIMIT = 3;
+const TOPIC_LIMIT = 6;
 
 const subjectFor = (w: WeakTopic): Flashcard['subject'] => (SUBJECTS.includes(w.subject) ? (w.subject as SubjectName) : 'General');
 

@@ -10,20 +10,31 @@ import {
   type TestTemplate,
 } from "../../lib/preparation";
 import { examMatches } from "../../lib/pyqExamMatch";
-import { Panel, button, field, secondary, PrepSyncNotice } from "./PrepUI";
-import { Button } from '../ui/Button';
+import { PrepSyncNotice } from "./PrepUI";
+import { ArrowLeft, Bookmark, Play, Trophy } from "lucide-react";
+import "./CustomTestBuilder.css";
+import { Button } from "../ui/Button";
 
 interface BuilderProps {
   /** A separately scoped NEET safe-bank read, when the all-exam 5,000-row cap is hit. */
   questionBank?: Question[];
   initialFilters?: Partial<TestTemplate>;
   startExpanded?: boolean;
+  /** The focused PYQ workspace renders the builder directly. */
+  embedded?: boolean;
+  onClose?: () => void;
 }
 export function CustomTestBuilder(props: BuilderProps = {}) {
   const { currentExam } = useApp();
   return <Builder key={currentExam} {...props} />;
 }
-function Builder({ questionBank, initialFilters, startExpanded = false }: BuilderProps) {
+function Builder({
+  questionBank,
+  initialFilters,
+  startExpanded = false,
+  embedded = false,
+  onClose,
+}: BuilderProps) {
   const { questions, currentExam, currentUser } = useApp();
   const { rows, put, startPractice } = usePreparation();
   const [config, setConfig] = useState<TestTemplate>(() => ({
@@ -44,30 +55,67 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
     setConfig((c) => ({ ...c, ...p }));
     setMessage("");
   };
-  const bank = (questionBank ?? questions).filter((q) => examMatches(q.examType, currentExam));
-  const isNeet = examMatches(currentExam, 'NEET UG');
-  const years = [...new Set(bank.map((q) => q.year).filter((y) => Number.isInteger(y) && y > 0))].sort((a, b) => b - a);
-  const inYear = bank.filter((q) => !isNeet || !config.year || q.year === config.year);
-  const papers = [...new Set(inYear.map((q) => q.shiftOrSet).filter((label): label is string => !!label?.trim()))].sort();
-  const inPaper = inYear.filter((q) => !isNeet || !config.paper || q.shiftOrSet === config.paper);
+  const bank = (questionBank ?? questions).filter((q) =>
+    examMatches(q.examType, currentExam),
+  );
+  const isNeet = examMatches(currentExam, "NEET UG");
+  const years = [
+    ...new Set(
+      bank.map((q) => q.year).filter((y) => Number.isInteger(y) && y > 0),
+    ),
+  ].sort((a, b) => b - a);
+  const inYear = bank.filter(
+    (q) =>
+      (!config.yearFrom || q.year >= config.yearFrom) &&
+      (!config.yearTo || q.year <= config.yearTo) &&
+      (!isNeet || !config.year || q.year === config.year),
+  );
+  const papers = [
+    ...new Set(
+      inYear
+        .map((q) => q.shiftOrSet)
+        .filter((label): label is string => !!label?.trim()),
+    ),
+  ].sort();
+  const inPaper = inYear.filter(
+    (q) => !isNeet || !config.paper || q.shiftOrSet === config.paper,
+  );
   const subjects = [...new Set(inPaper.map((q) => q.subject))];
   const chapters = [
     ...new Map(
       inPaper
-        .filter((q) => !config.subjects.length || config.subjects.includes(q.subject))
+        .filter(
+          (q) => !config.subjects.length || config.subjects.includes(q.subject),
+        )
         .map((q) => [chapterKey(q.examType, q.subject, q.chapter), q]),
     ).entries(),
   ];
-  const topics = [...new Set(inPaper
-    .filter((q) => (!config.subjects.length || config.subjects.includes(q.subject)) &&
-      (!config.chapters.length ||
-        config.chapters.includes(chapterKey(q.examType, q.subject, q.chapter)) ||
-        config.chapters.includes(chapterKey(currentExam, q.subject, q.chapter))))
-    .map((q) => q.topic).filter((topic) => topic?.trim()))].sort();
-  const matches = matchingQuestions(bank, config);
+  const topics = [
+    ...new Set(
+      inPaper
+        .filter(
+          (q) =>
+            (!config.subjects.length || config.subjects.includes(q.subject)) &&
+            (!config.chapters.length ||
+              config.chapters.includes(
+                chapterKey(q.examType, q.subject, q.chapter),
+              ) ||
+              config.chapters.includes(
+                chapterKey(currentExam, q.subject, q.chapter),
+              )),
+        )
+        .map((q) => q.topic)
+        .filter((topic) => topic?.trim()),
+    ),
+  ].sort();
+  const matches = [
+    ...new Map(matchingQuestions(bank, config).map((q) => [q.id, q])).values(),
+  ];
   const templates = rows.filter(
     (r) =>
-      r.kind === "template" && examMatches(String(r.data.exam || ''), currentExam) && !r.data.deleted,
+      r.kind === "template" &&
+      examMatches(String(r.data.exam || ""), currentExam) &&
+      !r.data.deleted,
   );
   const run = () => {
     const problem = validateTemplate(config, matches.length);
@@ -86,253 +134,470 @@ function Builder({ questionBank, initialFilters, startExpanded = false }: Builde
     }
   };
   if (currentUser.role !== "student") return null;
+  const changeYearRange = (side: "from" | "to", value: string) => {
+    const year = value ? Number(value) : undefined;
+    const from = side === "from" ? year : config.yearFrom;
+    const to = side === "to" ? year : config.yearTo;
+    patch({
+      yearFrom: from,
+      yearTo: to,
+      year: undefined,
+      paper: undefined,
+      subjects: [],
+      chapters: [],
+      topic: undefined,
+    });
+  };
+  const save = () => {
+    const problem = validateTemplate(config, matches.length);
+    if (problem) {
+      setMessage(problem);
+      return;
+    }
+    put("template", crypto.randomUUID(), config);
+    setMessage("Setup saved.");
+  };
   return (
-    <>
+    <div className="custom-test-builder" data-testid="custom-test-builder">
       <PrepSyncNotice />
-      <Panel
-        title="Build your own practice test"
-        description="Choose chapters, question types and timing. Save a setup and draw a fresh random set whenever you return."
-      >
-        <Button variant="ghost"
-          className={secondary}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
+      {embedded ? (
+        <button
+          type="button"
+          className="ctb-back"
+          aria-label="Close custom test builder"
+          onClick={onClose}
         >
-          {open ? "Close builder" : "Open custom-test builder"}
-        </Button>
-        {open && (
-          <div className="space-y-4">
-            <div className="grid sm:grid-cols-2 gap-3">
-              <label>
-                Test name
-                <input
-                  className={field}
-                  maxLength={100}
-                  value={config.name}
-                  onChange={(e) => patch({ name: e.target.value })}
-                />
-              </label>
-              <label>
-                Saved setups
-                <select
-                  className={field}
-                  value=""
-                  onChange={(e) => {
-                    const r = templates.find((t) => t.id === e.target.value);
-                    if (r) {
-                      setConfig(r.data as unknown as TestTemplate);
-                      setMessage("Setup loaded.");
-                    }
-                  }}
-                >
-                  <option value="">Load a setup…</option>
-                  {templates.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {String(t.data.name)}
-                    </option>
-                  ))}
-                </select>
-              </label>
+          <ArrowLeft size={15} /> PYQs / Custom Test Builder
+        </button>
+      ) : (
+        <div className="ctb-collapsed">
+          <h2>Build your own practice test</h2>
+          <p>
+            Choose chapters, question types and timing. Save a setup for later.
+          </p>
+          <Button
+            variant="secondary"
+            aria-expanded={open}
+            onClick={() => setOpen(!open)}
+          >
+            {open ? "Close builder" : "Open custom-test builder"}
+          </Button>
+        </div>
+      )}
+      {(embedded || open) && (
+        <>
+          <header className="ctb-header">
+            <div>
+              <h1>Create Your Perfect PYQ Test</h1>
+              <p>
+                Choose from {bank.length.toLocaleString()} available{" "}
+                {currentExam} questions in your bank.
+              </p>
             </div>
-            {isNeet && (
-              <div className="grid sm:grid-cols-2 gap-3">
-                <label>
-                  Year
-                  <select aria-label="Custom test year" className={field} value={config.year ?? ''}
-                    onChange={(e) => patch({ year: e.target.value ? Number(e.target.value) : undefined, paper: undefined, subjects: [], chapters: [], topic: undefined })}>
-                    <option value="">All years</option>
-                    {years.map((year) => <option key={year} value={year}>{year}</option>)}
-                  </select>
-                </label>
-                <label>
-                  Paper / sitting
-                  <select aria-label="Custom test paper" className={field} value={config.paper ?? ''}
-                    onChange={(e) => patch({ paper: e.target.value || undefined, subjects: [], chapters: [], topic: undefined })}>
-                    <option value="">All papers and practice</option>
-                    {papers.map((paper) => <option key={paper} value={paper}>{paper}</option>)}
-                  </select>
-                </label>
-              </div>
-            )}
-            <fieldset>
-              <legend className="text-sm mb-2">
-                Subjects (none selected = all)
-              </legend>
-              <div className="flex flex-wrap gap-4">
-                {subjects.map((s) => (
-                  <label className="text-sm flex gap-2 items-center" key={s}>
+            <span>{currentExam}</span>
+          </header>
+          <div className="ctb-layout">
+            <div className="ctb-config">
+              <section className="ctb-section">
+                <h2>1. Select Subjects &amp; Chapters</h2>
+                <p>Leave subjects or chapters unselected to include all.</p>
+                <fieldset>
+                  <legend>Subjects</legend>
+                  <div className="ctb-subjects">
+                    {subjects.map((s) => {
+                      const count = new Set(
+                        inPaper
+                          .filter((q) => q.subject === s)
+                          .map((q) => q.chapter),
+                      ).size;
+                      return (
+                        <label
+                          key={s}
+                          className={
+                            config.subjects.includes(s) ? "selected" : ""
+                          }
+                        >
+                          <input
+                            type="checkbox"
+                            checked={config.subjects.includes(s)}
+                            onChange={(e) =>
+                              patch({
+                                subjects: e.target.checked
+                                  ? [...config.subjects, s]
+                                  : config.subjects.filter((v) => v !== s),
+                                chapters: [],
+                                ...(isNeet ? { topic: undefined } : {}),
+                              })
+                            }
+                          />
+                          {s} <span>· {count} chapters</span>
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+                <fieldset className="ctb-chapters">
+                  <legend>Chapters</legend>
+                  {chapters.length ? (
+                    <div>
+                      {chapters.map(([key, q]) => (
+                        <label key={key}>
+                          <input
+                            type="checkbox"
+                            checked={config.chapters.includes(key)}
+                            onChange={(e) =>
+                              patch({
+                                chapters: e.target.checked
+                                  ? [...config.chapters, key]
+                                  : config.chapters.filter((v) => v !== key),
+                                ...(isNeet ? { topic: undefined } : {}),
+                              })
+                            }
+                          />
+                          <span>
+                            {q.subject} · {q.chapter}
+                          </span>
+                        </label>
+                      ))}
+                    </div>
+                  ) : (
+                    <p>No chapters available for the current filters.</p>
+                  )}
+                </fieldset>
+              </section>
+              <section className="ctb-section">
+                <h2>2. Question Types &amp; Years</h2>
+                <div
+                  className="ctb-mode"
+                  role="group"
+                  aria-label="Question type quick filters"
+                >
+                  {[
+                    ["All", "Mixed"],
+                    ["single_correct", "Single correct"],
+                    ["numerical", "Numerical Only"],
+                  ].map(([value, label]) => (
+                    <button
+                      type="button"
+                      key={value}
+                      aria-pressed={config.questionType === value}
+                      onClick={() => patch({ questionType: value })}
+                    >
+                      {label}
+                    </button>
+                  ))}
+                </div>
+                <div className="ctb-fields ctb-two">
+                  <label>
+                    From year
+                    <select
+                      aria-label="From year"
+                      value={config.yearFrom ?? ""}
+                      onChange={(e) => changeYearRange("from", e.target.value)}
+                    >
+                      <option value="">Any year</option>
+                      {years.map((y) => (
+                        <option key={y} value={y}>
+                          {y}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    To year
+                    <select
+                      aria-label="To year"
+                      value={config.yearTo ?? ""}
+                      onChange={(e) => changeYearRange("to", e.target.value)}
+                    >
+                      <option value="">Any year</option>
+                      {years.map((y) => (
+                        <option key={y} value={y}>
+                          {y}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                <p>
+                  Year filters exclude questions without a recorded year. Mixed
+                  includes all question types.
+                </p>
+                {config.yearFrom &&
+                config.yearTo &&
+                config.yearFrom > config.yearTo ? (
+                  <p role="status" className="ctb-range-error">
+                    Choose a valid year range: the starting year must not be
+                    later than the ending year.
+                  </p>
+                ) : null}
+                {isNeet && (
+                  <div className="ctb-fields ctb-two">
+                    <label>
+                      Year
+                      <select
+                        aria-label="Custom test year"
+                        value={config.year ?? ""}
+                        onChange={(e) =>
+                          patch({
+                            year: e.target.value
+                              ? Number(e.target.value)
+                              : undefined,
+                            paper: undefined,
+                            subjects: [],
+                            chapters: [],
+                            topic: undefined,
+                          })
+                        }
+                      >
+                        <option value="">All years</option>
+                        {years
+                          .filter(
+                            (y) =>
+                              (!config.yearFrom || y >= config.yearFrom) &&
+                              (!config.yearTo || y <= config.yearTo),
+                          )
+                          .map((y) => (
+                            <option key={y} value={y}>
+                              {y}
+                            </option>
+                          ))}
+                      </select>
+                    </label>
+                    <label>
+                      Paper / sitting
+                      <select
+                        aria-label="Custom test paper"
+                        value={config.paper ?? ""}
+                        onChange={(e) =>
+                          patch({
+                            paper: e.target.value || undefined,
+                            subjects: [],
+                            chapters: [],
+                            topic: undefined,
+                          })
+                        }
+                      >
+                        <option value="">All papers and practice</option>
+                        {papers.map((paper) => (
+                          <option key={paper} value={paper}>
+                            {paper}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Topic
+                      <select
+                        aria-label="Custom test topic"
+                        value={config.topic ?? ""}
+                        onChange={(e) =>
+                          patch({ topic: e.target.value || undefined })
+                        }
+                      >
+                        <option value="">All topics</option>
+                        {topics.map((topic) => (
+                          <option key={topic} value={topic}>
+                            {topic}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      Search question text
+                      <input
+                        aria-label="Custom test question search"
+                        type="search"
+                        placeholder="Optional question text…"
+                        value={config.searchText ?? ""}
+                        onChange={(e) => patch({ searchText: e.target.value })}
+                      />
+                    </label>
+                    <p>
+                      Correct answers and solutions are shown after submission.
+                    </p>
+                  </div>
+                )}
+                <div className="ctb-fields ctb-two">
+                  <label>
+                    Difficulty
+                    <select
+                      value={config.difficulty}
+                      onChange={(e) => patch({ difficulty: e.target.value })}
+                    >
+                      {["All", "Easy", "Medium", "Hard"].map((v) => (
+                        <option key={v}>{v}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label>
+                    Question type
+                    <select
+                      value={config.questionType}
+                      onChange={(e) => patch({ questionType: e.target.value })}
+                    >
+                      <option value="All">All types</option>
+                      <option value="single_correct">Single correct</option>
+                      <option value="numerical">Numerical</option>
+                      <option value="assertion_reason">
+                        Assertion / reason
+                      </option>
+                      <option value="multi_correct">Multiple correct</option>
+                    </select>
+                  </label>
+                </div>
+              </section>
+              <section className="ctb-section">
+                <h2>3. Timing &amp; Marking</h2>
+                <div className="ctb-fields ctb-three">
+                  <label>
+                    Questions
                     <input
-                      type="checkbox"
-                      checked={config.subjects.includes(s)}
+                      type="number"
+                      min="1"
+                      max="200"
+                      value={config.count}
+                      onChange={(e) => patch({ count: Number(e.target.value) })}
+                    />
+                  </label>
+                  <label>
+                    Minutes
+                    <input
+                      type="number"
+                      min="1"
+                      max="360"
+                      value={config.minutes}
                       onChange={(e) =>
-                        patch({
-                          subjects: e.target.checked
-                            ? [...config.subjects, s]
-                            : config.subjects.filter((v) => v !== s),
-                          chapters: [],
-                          ...(isNeet ? { topic: undefined } : {}),
-                        })
+                        patch({ minutes: Number(e.target.value) })
                       }
                     />
-                    {s}
                   </label>
-                ))}
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend className="text-sm mb-2">
-                Chapters (none selected = all)
-              </legend>
-              <div className="max-h-44 overflow-auto grid sm:grid-cols-2 gap-2">
-                {chapters.map(([key, q]) => (
-                  <label className="text-sm flex gap-2" key={key}>
+                  <label>
+                    Marking<span className="ctb-fixed">+4 / −1 (fixed)</span>
+                  </label>
+                </div>
+                <p>
+                  Practice scheme is fixed; this is not an official exam-pattern
+                  simulation.
+                </p>
+              </section>
+              <section className="ctb-section">
+                <h2>Saved setups</h2>
+                <div className="ctb-fields ctb-two">
+                  <label>
+                    Test name
                     <input
-                      type="checkbox"
-                      checked={config.chapters.includes(key)}
-                      onChange={(e) =>
-                        patch({
-                          chapters: e.target.checked
-                            ? [...config.chapters, key]
-                            : config.chapters.filter((v) => v !== key),
-                          ...(isNeet ? { topic: undefined } : {}),
-                        })
-                      }
+                      maxLength={100}
+                      value={config.name}
+                      onChange={(e) => patch({ name: e.target.value })}
                     />
-                    {q.subject} · {q.chapter}
                   </label>
-                ))}
-              </div>
-            </fieldset>
-            {isNeet && (
-              <div className="grid sm:grid-cols-2 gap-3">
-                <label>
-                  Topic
-                  <select aria-label="Custom test topic" className={field} value={config.topic ?? ''}
-                    onChange={(e) => patch({ topic: e.target.value || undefined })}>
-                    <option value="">All topics</option>
-                    {topics.map((topic) => <option key={topic} value={topic}>{topic}</option>)}
-                  </select>
-                </label>
-                <label>
-                  Search question text
-                  <input aria-label="Custom test question search" type="search" className={field}
-                    placeholder="Optional question text…" value={config.searchText ?? ''}
-                    onChange={(e) => patch({ searchText: e.target.value })} />
-                </label>
-                <p className="sm:col-span-2 text-xs text-slate-400">Correct answers aur detailed solutions test submit ke baad hi dikhte hain; unhe pehle se filter nahi karte.</p>
-              </div>
-            )}
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-              <label>
-                Difficulty
-                <select
-                  className={field}
-                  value={config.difficulty}
-                  onChange={(e) => patch({ difficulty: e.target.value })}
-                >
-                  {["All", "Easy", "Medium", "Hard"].map((v) => (
-                    <option key={v}>{v}</option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Question type
-                <select
-                  className={field}
-                  value={config.questionType}
-                  onChange={(e) => patch({ questionType: e.target.value })}
-                >
-                  <option value="All">All types</option>
-                  <option value="single_correct">Single correct</option>
-                  <option value="numerical">Numerical</option>
-                  <option value="assertion_reason">Assertion / reason</option>
-                </select>
-              </label>
-              <label>
-                Questions
-                <input
-                  className={field}
-                  type="number"
-                  min="1"
-                  max="200"
-                  value={config.count}
-                  onChange={(e) => patch({ count: Number(e.target.value) })}
-                />
-              </label>
-              <label>
-                Minutes
-                <input
-                  className={field}
-                  type="number"
-                  min="1"
-                  max="360"
-                  value={config.minutes}
-                  onChange={(e) => patch({ minutes: Number(e.target.value) })}
-                />
-              </label>
-            </div>
-            <p className="text-sm text-blue-300">
-              {matches.length} matching questions · Practice scheme: +4 / −1.
-              Not an official exam-pattern simulation.
-            </p>
-            <div className="flex flex-wrap gap-2">
-              <Button variant="ghost"
-                className={button}
-                disabled={!matches.length}
-                onClick={run}
-              >
-                Start custom test
-              </Button>
-              <Button variant="ghost"
-                className={secondary}
-                onClick={() => {
-                  const problem = validateTemplate(config, matches.length);
-                  if (problem) {
-                    setMessage(problem);
-                    return;
-                  }
-                  put("template", crypto.randomUUID(), config);
-                  setMessage("Setup saved.");
-                }}
-              >
-                Save setup
-              </Button>
-            </div>
-            {templates.length > 0 && (
-              <details>
-                <summary className="text-sm cursor-pointer">
-                  Manage saved setups
-                </summary>
-                {templates.map((t) => (
-                  <div
-                    key={t.id}
-                    className="flex justify-between gap-3 mt-2 text-sm"
-                  >
-                    <span>{String(t.data.name)}</span>
-                    <Button variant="ghost"
-                      className="text-rose-300"
-                      onClick={() => {
-                        if (window.confirm("Delete this saved setup?"))
-                          put("template", t.id.split(":template:")[1], {
-                            ...t.data,
-                            deleted: true,
-                          });
+                  <label>
+                    Saved setups
+                    <select
+                      value=""
+                      onChange={(e) => {
+                        const r = templates.find(
+                          (t) => t.id === e.target.value,
+                        );
+                        if (r) {
+                          setConfig(r.data as unknown as TestTemplate);
+                          setMessage("Setup loaded.");
+                        }
                       }}
                     >
-                      Delete setup
-                    </Button>
-                  </div>
-                ))}
-              </details>
-            )}
-            {message && (
-              <p role="status" className="text-sm text-amber-300">
-                {message}
-              </p>
-            )}
+                      <option value="">Load a setup…</option>
+                      {templates.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {String(t.data.name)}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                </div>
+                {templates.length > 0 && (
+                  <details className="ctb-saved">
+                    <summary>Manage saved setups</summary>
+                    {templates.map((t) => (
+                      <div key={t.id}>
+                        <span>{String(t.data.name)}</span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (window.confirm("Delete this saved setup?"))
+                              put("template", t.id.split(":template:")[1], {
+                                ...t.data,
+                                deleted: true,
+                              });
+                          }}
+                        >
+                          Delete setup
+                        </button>
+                      </div>
+                    ))}
+                  </details>
+                )}
+              </section>
+            </div>
+            <aside className="ctb-summary">
+              <h2>Test Summary</h2>
+              <div className="ctb-trophy">
+                <Trophy size={27} />
+              </div>
+              <h3>{config.name || "My practice test"}</h3>
+              <dl>
+                <div>
+                  <dt>Matching questions</dt>
+                  <dd>{matches.length}</dd>
+                </div>
+                <div>
+                  <dt>Total questions</dt>
+                  <dd>{config.count}</dd>
+                </div>
+                <div>
+                  <dt>Total marks</dt>
+                  <dd>
+                    {Number.isInteger(config.count) && config.count > 0
+                      ? config.count * 4
+                      : "—"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Duration</dt>
+                  <dd>{config.minutes} minutes</dd>
+                </div>
+                <div>
+                  <dt>Subjects</dt>
+                  <dd>
+                    {config.subjects.length
+                      ? config.subjects.join(" · ")
+                      : "All available"}
+                  </dd>
+                </div>
+                <div>
+                  <dt>Difficulty</dt>
+                  <dd>
+                    {config.difficulty === "All"
+                      ? "All available"
+                      : config.difficulty}
+                  </dd>
+                </div>
+              </dl>
+              <button type="button" className="ctb-primary" onClick={run}>
+                <Play size={15} /> Start custom test
+              </button>
+              <button type="button" className="ctb-save" onClick={save}>
+                <Bookmark size={15} /> Save setup
+              </button>
+              {message && (
+                <p role="status" className="ctb-message">
+                  {message}
+                </p>
+              )}
+            </aside>
           </div>
-        )}
-      </Panel>
-    </>
+        </>
+      )}
+    </div>
   );
 }
