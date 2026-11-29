@@ -4,6 +4,7 @@ import { Sidebar } from './Sidebar';
 import './StudentNavigationFrame.css';
 import './studentLightGenerated.css';
 import './studentLightDashboard.css';
+import './StudentNestedViews.css';
 
 /**
  * Reuse the app's original navigation for the standalone student screens.

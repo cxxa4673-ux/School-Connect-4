@@ -342,7 +342,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
       {/* Header — ek hi hero: exam readiness + study analytics.
           Pehle yahan upar alag blue "Exam readiness overview" panel hota tha,
           aur uske neeche ye indigo banner — do design, do page jaisa lagta tha. */}
-      <div className="p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="nested-hero p-5 rounded-xl bg-gradient-to-r from-slate-900 via-indigo-950/70 to-slate-900 border border-indigo-500/30 text-white shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
             <Pill tone="indigo">Study Analytics</Pill>

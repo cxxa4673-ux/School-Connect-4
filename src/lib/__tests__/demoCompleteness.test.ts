@@ -139,5 +139,10 @@ describe('demo completeness — every tab filled, no subject perfect', () => {
     expect(kinds.has('Concept Map')).toBe(true);
     expect(kinds.has('Notes')).toBe(true);
     expect(kinds.has('Formula Sheet')).toBe(true);
+    for (const kind of ['Book', 'Practice Set']) {
+      const sample = library.find(item => item.contentType === kind && item.title.startsWith('Demo '));
+      expect(sample?.audience).toBe('school');
+      expect(sample?.sections?.length).toBeGreaterThan(0);
+    }
   });
 });

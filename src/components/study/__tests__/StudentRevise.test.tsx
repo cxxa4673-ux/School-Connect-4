@@ -33,7 +33,7 @@ describe('student revision overview',()=>{
     expect(screen.getByRole('button',{name:/Upgrade Now/}).hasAttribute('disabled')).toBe(true);
     fireEvent.click(screen.getByRole('button',{name:'Notes'}));
     expect(JSON.parse(sessionStorage.getItem('sc_pending_revision_open')!)).toEqual({tab:'shortnotes'});
-    expect(screen.getByText('Existing revision tools')).toBeTruthy();
+    expect(screen.getByText('Existing revision tools')).toBeTruthy();expect(screen.getByText('Existing revision tools').closest('.student-nested')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Revision overview'}));
     expect(screen.getByRole('heading',{name:'Revise'})).toBeTruthy();
   });

@@ -82,7 +82,7 @@ const TYPE_CHIP: Record<string, string> = {
  * isliye yahan ki har cheez Study aur baaki pages par bhi dikhti
  * hai: ek jagah badlo to poore app me badalta hai.
  */
-export const Library: React.FC<{ initialSection?: 'ncert' | 'school' }> = ({ initialSection }) => {
+export const Library: React.FC<{ initialSection?: 'ncert' | 'school'; onShowNcert?: () => void }> = ({ initialSection, onShowNcert }) => {
   const { currentUser, platformAdmin = false, marketplaceItems, setCurrentView, currentExam, triggerAIQuickPrompt } = useApp();
   // Bundled editorial rows (repository guides + chapter resources) are chapter
   // material: they follow the EXAM, like every other chapter surface. Teacher /
@@ -111,7 +111,7 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school' }> = ({ ini
 
   return (
     <div className="space-y-5 max-w-7xl mx-auto pb-10">
-      <div className="p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg">
+      <div className="nested-hero p-5 rounded-xl bg-gradient-to-r from-emerald-950/70 via-slate-900 to-slate-900 border border-emerald-500/30 text-white shadow-lg">
         <div className="flex items-start gap-3">
           <LibraryIcon className="w-6 h-6 text-emerald-300 mt-0.5" />
           <div>
@@ -132,7 +132,7 @@ export const Library: React.FC<{ initialSection?: 'ncert' | 'school' }> = ({ ini
               key={key}
               type="button"
               aria-pressed={section === key}
-              onClick={() => setSection(key)}
+              onClick={() => key === 'ncert' && onShowNcert ? onShowNcert() : setSection(key)}
               className={`px-4 py-2 rounded-lg text-xs font-bold transition-all duration-200 ${
                 section === key
                   ? 'bg-emerald-500 text-slate-900 shadow-lg shadow-emerald-500/20 scale-[1.02]'
@@ -421,9 +421,9 @@ const SchoolLibrary: React.FC<SchoolLibraryProps> = ({ items, user, initial, man
             </Button>
           ))}
         </div>
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="library-chapter-filter flex flex-wrap items-center gap-2">
           <span className="text-xs uppercase tracking-wide text-slate-400 w-16">Chapter</span>
-          <div className="relative">
+          <div className="relative library-chapter-select">
             <select
               value={chapter}
               onChange={(e) => setChapter(e.target.value)}

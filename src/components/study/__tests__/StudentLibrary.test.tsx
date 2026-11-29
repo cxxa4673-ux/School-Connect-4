@@ -15,7 +15,7 @@ const state = vi.hoisted(() => ({
 vi.mock('../../../context/AppContext',()=>({useApp:()=>state}));
 vi.mock('../../../lib/config',()=>({getStorageMode:()=> 'local',serverDataPlaneAvailable:()=>false}));
 vi.mock('../SinglePagePdfReader',()=>({SinglePagePdfReader:({title}:{title:string})=><div>{title} PDF reader</div>}));
-vi.mock('../Library',()=>({Library:()=> <div>School Library contents</div>}));
+vi.mock('../Library',()=>({Library:({onShowNcert}:any)=> <div>School Library contents<button onClick={onShowNcert}>NCERT Hub</button></div>}));
 vi.mock('../../settings/NotificationSettings',()=>({NotificationSettings:()=> <div>Notification settings panel</div>}));
 vi.mock('../../dashboard/PlanEntitlementBanner',()=>({PlanEntitlementBanner:()=> <div>Plans panel</div>}));
 const mount = (strict=false) => render(strict?<React.StrictMode><PreparationProvider><StudentLibrary/></PreparationProvider></React.StrictMode>:<PreparationProvider><StudentLibrary/></PreparationProvider>);
@@ -63,9 +63,29 @@ describe('Student Library',()=>{
    mount();fireEvent.click(screen.getByRole('button',{name:'Class 12'}));
    const book=screen.getByRole('button',{name:'Add to bookmarks: Physics XII · Part I'}).closest('article')!;
    fireEvent.click(within(book).getByRole('button',{name:'Read chapters'}));
+   expect(screen.getByRole('dialog',{name:'Physics XII · Part I'})).toBeTruthy();
    expect(screen.getByRole('button',{name:'Chapter 1'})).toBeTruthy();
-   fireEvent.click(screen.getByRole('button',{name:'Back to Library'}));
+   fireEvent.click(screen.getByRole('button',{name:'Close reader'}));
    expect(screen.getByRole('heading',{name:'Library'})).toBeTruthy();
+ });
+ it('opens a chapter in the library dialog and closes with Escape', async()=>{
+   vi.stubGlobal('fetch',vi.fn().mockResolvedValue({ok:true,headers:{get:()=> 'application/pdf'}}));
+   mount(); const card=screen.getByRole('button',{name:'Add to bookmarks: Physics XII · Part I'}).closest('article')!;
+   fireEvent.click(within(card).getByRole('button',{name:'Read chapters'}));
+   const dialog=screen.getByRole('dialog',{name:'Physics XII · Part I'});
+   expect(screen.getByRole('heading',{name:'Library'})).toBeTruthy();
+   fireEvent.click(within(dialog).getByRole('button',{name:'Chapter 1'}));
+   expect(await within(dialog).findByText(/Physics XII · Part I Chapter 1 PDF reader/)).toBeTruthy();
+   fireEvent.click(within(dialog).getByLabelText('Chapter 1 read'));
+   expect((within(dialog).getByLabelText('Chapter 1 read') as HTMLInputElement).checked).toBe(true);
+   fireEvent.keyDown(document,{key:'Escape'});
+   expect(screen.queryByRole('dialog')).toBeNull();
+ });
+ it('returns from the school library to the themed NCERT catalog',()=>{
+   mount();fireEvent.click(screen.getByRole('button',{name:'School Library'}));
+   expect(screen.getByText('School Library contents').closest('.student-nested')).toBeTruthy();
+   fireEvent.click(screen.getByRole('button',{name:'NCERT Hub'}));
+   expect(screen.getByRole('region',{name:'NCERT books'})).toBeTruthy();
  });
  it('forwards strict-mode NCERT and school-library handoffs',()=>{
    requestNcertFocus({classLevel:12,subject:'Chemistry',query:'Chemistry'});

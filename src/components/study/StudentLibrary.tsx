@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, BarChart3, Bell, BookOpen, Bookmark, ChevronDown, Crown, Download, Menu, MessageCircle, Moon, Search, Sparkles, Sun, Target, Users } from 'lucide-react';
 import { useApp, type AppView } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -9,6 +9,7 @@ import { consumeNcertFocus } from '../../lib/ncertFocus';
 import { hasPendingLibraryOpen } from '../../lib/libraryFocus';
 import { isSchoolOnly } from '../../lib/trackRules';
 import { avatarSrc } from '../../lib/avatar';
+import { useEscapeClose } from '../../lib/useEscapeClose';
 import { StudentHistorySidebar } from '../history/StudentTestHistory';
 import { PrepSyncNotice } from '../preparation/PrepUI';
 import { NCERTHub } from './NCERTHub';
@@ -17,9 +18,10 @@ import { NotificationSettings } from '../settings/NotificationSettings';
 import { PlanEntitlementBanner } from '../dashboard/PlanEntitlementBanner';
 import type { SubjectName } from '../../types';
 import './StudentLibrary.css';
+import './NcertReaderDialog.css';
 
 type Reading = { book: string; chapter?: number };
-type Mode = 'catalog' | 'reader' | 'school' | 'notifications' | 'plans';
+type Mode = 'catalog' | 'school' | 'notifications' | 'plans';
 const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#c07d3d',Biology:'#469878',Science:'#3b9aab'};
 
 export function StudentLibrary() {
@@ -42,6 +44,14 @@ export function StudentLibrary() {
   const [onlyBookmarks, setOnlyBookmarks] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [reading, setReading] = useState<Reading | null>(null);
+  const closeReaderRef = useRef<HTMLButtonElement>(null);
+  useEscapeClose(Boolean(reading), () => setReading(null));
+  useEffect(() => {
+    if (!reading) return;
+    const previous = document.activeElement as HTMLElement | null;
+    closeReaderRef.current?.focus();
+    return () => previous?.focus();
+  }, [Boolean(reading)]);
   const classKey=classes.join('|');
   useEffect(() => { if (!classes.includes(classLevel)) { setClassLevel(classes[0] || 12); setSubject('All'); } }, [classKey]);
   const subjects = ncertSubjectsForClass(classLevel, ncertUser);
@@ -57,7 +67,7 @@ export function StudentLibrary() {
     const seen=new Set<string>();
     return reads.flatMap(r=>{const book=NCERT_BOOKS.find(b=>b.id===r.data.book);const chapter=Number(r.data.chapter);if(!book||seen.has(book.id)||chapter<1||chapter>book.chapters||!classes.includes(book.classLevel)||!ncertSubjectsForClass(book.classLevel,ncertUser).includes(book.subject as SubjectName))return [];seen.add(book.id);const completed=new Set(reads.filter(x=>x.data.book===book.id && x.data.completed===true && Number(x.data.chapter)>=1 && Number(x.data.chapter)<=book.chapters).map(x=>Number(x.data.chapter))).size;return [{book,chapter,completed}];});
   },[rows,classKey,ncertUser.targetExam,currentUser.standardClass]);
-  const open = (entry: Reading) => { setReading(entry); setMode('reader'); };
+  const open = (entry: Reading) => setReading(entry);
   const photo=avatarSrc(currentUser.avatar);
   const extra: { label:string; view:AppView; icon:typeof Target }[] = [{label:'Daily Goals & Targets',view:'daily-goals',icon:Target},{label:'Analytics & Readiness',view:'analytics',icon:BarChart3},{label:'AI Tools',view:'ai-tools',icon:Sparkles},{label:'Friends',view:'friends',icon:Users},{label:'Study Groups',view:'study-groups',icon:Users},{label:'Discussion Forum',view:'forum',icon:MessageCircle}];
   return <div className={`th-page sl-page ${theme?.theme==='light'?'sl-light':''}`}>
@@ -65,7 +75,7 @@ export function StudentLibrary() {
     <StudentHistorySidebar active="ncert" menuOpen={menuOpen} close={()=>setMenuOpen(false)} extraNavigation={<>{extra.map(({label,view,icon:Icon})=><button key={view} onClick={()=>{setMenuOpen(false);setCurrentView(view)}}><Icon size={18}/>{label}</button>)}</>} footer={<div className="sl-sidebar-footer"><div className="sl-premium"><h2><Crown size={16}/> Unlock Premium</h2><p>Access premium study materials and features.</p><button onClick={()=>{setMode('plans');setMenuOpen(false)}}>Go Premium <ChevronDown size={14}/></button></div><button className="sl-profile" aria-label="Open profile" onClick={()=>setIsProfileModalOpen(true)}><span>{photo?<img src={photo} alt=""/>:(currentUser.name||'S').slice(0,1).toUpperCase()}</span><span><strong>{currentUser.name||'Student'}</strong><small>{[currentUser.standardClass,currentUser.targetExam].filter(Boolean).join(' • ') || 'Student'}</small></span><ChevronDown size={15}/></button></div>}/>
     <main className="sl-workspace"><button className="sl-menu" aria-label="Open navigation" onClick={()=>setMenuOpen(true)}><Menu size={22}/></button><div className="sl-content">
     <header className="sl-top"><label><Search size={19}/><input aria-label="Search library" placeholder="Search books, subjects or chapters..." value={query} onChange={e=>{setQuery(e.target.value);setMode('catalog')}}/></label><button aria-label="View plans" title="View plans" onClick={()=>setMode('plans')}><Crown size={20}/></button><button aria-label="Notification settings" onClick={()=>setMode('notifications')}><Bell size={20}/></button>{theme&&<button aria-label={`Switch to ${theme.theme==='dark'?'light':'dark'} theme`} onClick={theme.toggleTheme}>{theme.theme==='dark'?<Sun size={20}/>:<Moon size={20}/>}</button>}</header>
-    {mode!=='catalog' ? <div className="sl-detail"><button className="sl-back" onClick={()=>{setMode('catalog');setReading(null)}}><ArrowLeft size={16}/> Back to Library</button>{mode==='reader'&&reading&&<NCERTHub key={`${reading.book}:${reading.chapter||0}`} initialReading={reading} onShowSchoolLibrary={()=>setMode('school')}/>} {mode==='school'&&<Library initialSection="school"/>}{mode==='notifications'&&<NotificationSettings/>}{mode==='plans'&&<PlanEntitlementBanner/>}</div> : <>
+    {mode!=='catalog' ? <div className="sl-detail student-nested"><button className="sl-back" onClick={()=>{setMode('catalog');setReading(null)}}><ArrowLeft size={16}/> Back to Library</button>{mode==='school'&&<Library initialSection="school" onShowNcert={()=>setMode('catalog')}/>}{mode==='notifications'&&<NotificationSettings/>}{mode==='plans'&&<PlanEntitlementBanner/>}</div> : <>
     <div className="sl-title"><div><h1>Library</h1><p>NCERT books and school study materials</p></div><button onClick={()=>setMode('school')}>School Library <ArrowRight size={15}/></button></div>
     <div className="sl-classes" aria-label="Class filter">{[6,7,8,9,10,11,12].map(n=><button key={n} className={classLevel===n?'active':''} aria-pressed={classLevel===n} disabled={!classes.includes(n)} title={!classes.includes(n)?'Outside your current class or exam scope':undefined} onClick={()=>{setClassLevel(n);setSubject('All');setShowAll(false)}}>Class {n}</button>)}</div>
     <div className="sl-subjects"><span>Subject</span><div>{['All',...subjects].map(s=><button key={s} className={subject===s?'active':''} aria-pressed={subject===s} onClick={()=>{setSubject(s);setShowAll(false)}}>{s}</button>)}</div><label>Sort <select aria-label="Sort books" value={sort} onChange={e=>setSort(e.target.value)}><option value="name">Name A–Z</option><option value="reverse">Name Z–A</option></select></label></div>
@@ -74,5 +84,7 @@ export function StudentLibrary() {
     <div className="sl-bottom"><section className="sl-section"><div className="sl-section-head"><h2><Download size={18}/> My Downloads</h2></div><div className="sl-empty-row">Downloads are not tracked here. Open a book to read its available chapters.</div></section><section className="sl-section"><div className="sl-section-head"><h2><BookOpen size={18}/> Recent Reads</h2>{recent.length>4&&<button onClick={()=>setShowRecent(!showRecent)}>{showRecent?'Show less':'View all'}</button>}</div>{recent.length?<div className="sl-recent">{(showRecent?recent:recent.slice(0,4)).map(({book,chapter,completed})=><button key={book.id} aria-label={`Resume ${book.name}, chapter ${chapter}, ${completed} of ${book.chapters} chapters completed`} onClick={()=>open({book:book.id,chapter})}><span className="sl-recent-icon" style={{background:color[book.subject]||'#3568a0'}}><BookOpen size={18}/></span><span><strong>{book.name}</strong><small>{completed}/{book.chapters} chapters completed</small></span><ArrowRight size={16}/></button>)}</div>:<div className="sl-empty-row">No recent reads yet. Open a chapter to start reading.</div>}</section></div>
     <div className="sl-sync"><PrepSyncNotice/></div>
     </>}
-    </div></main></div>;
+    </div></main>
+    {reading && <div className="ncert-dialog-overlay" onMouseDown={e => { if (e.target === e.currentTarget) setReading(null); }}><div className="ncert-dialog" role="dialog" aria-modal="true" aria-labelledby="ncert-dialog-title" onKeyDown={e => { if (e.key !== 'Tab') return; const nodes = Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled), input:not(:disabled), a[href], [tabindex]:not([tabindex="-1"])')); if (!nodes.length) return; const first = nodes[0], last = nodes[nodes.length-1]; if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); } else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); } }}><header className="ncert-dialog-header"><div><span>NCERT LIBRARY</span><h2 id="ncert-dialog-title">{NCERT_BOOKS.find(b => b.id === reading.book)?.name || 'Read chapters'}</h2><p>Select a chapter and read without leaving the library.</p></div><button ref={closeReaderRef} type="button" aria-label="Close reader" onClick={() => setReading(null)}>×</button></header><NCERTHub key={`${reading.book}:${reading.chapter||0}`} initialReading={reading} compactReader/></div></div>}
+    </div>;
 }
