@@ -26,7 +26,7 @@ vi.stubEnv('VITE_SUPABASE_ANON_KEY', '');
 import { boot, goToView, assertCleanScreen } from './sweepUtils';
 import { markOnboardingComplete } from '../../context/AppContext';
 import { ensureDemoStore, clearDemoStore, currentDemoSchool } from '../demoLocalStore';
-import { demoInstituteListings } from '../demoInstitutes';
+import { demoInstituteFaculty, demoInstituteListings } from '../demoInstitutes';
 import { buildDemoProgressReport } from '../demoParentReport';
 import { writeDemoSession, type DemoLens } from '../demoSession';
 import { listLocalProfilesByRole } from '../../services/authService';
@@ -241,6 +241,7 @@ describe('demo institute directory', () => {
   it('is empty without a demo school and complete with one', () => {
     clearDemoStore();
     expect(demoInstituteListings()).toBeNull();
+    expect(demoInstituteFaculty('demo_ins_bengal_science')).toBeNull();
     ensureDemoStore('directory-owner');
     const listings = demoInstituteListings();
     expect(listings).not.toBeNull();
@@ -251,5 +252,7 @@ describe('demo institute directory', () => {
     expect(listings!.some((l) => l.verified)).toBe(true);
     expect(listings!.some((l) => !l.verified)).toBe(true);
     expect(listings!.every((l) => l.batches.length > 0)).toBe(true);
+    expect(demoInstituteFaculty('demo_ins_bengal_science')?.length).toBe(6);
+    expect(demoInstituteFaculty('real-institution')).toEqual([]);
   });
 });

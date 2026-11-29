@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { useEscapeClose } from '../../lib/useEscapeClose';
+import { AccessibleDialog } from '../ui/AccessibleDialog';
+import './BookDetailsDialog.css';
 import { avatarSrc } from '../../lib/avatar';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
@@ -104,8 +105,6 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
   const [orders, setOrders] = useState<StoreOrder[]>(() => loadOrders(currentUser?.id || 'guest'));
   const [reviews, setReviews] = useState<StoreReview[]>(() => loadReviews(currentUser?.id || 'guest'));
   const [openItem, setOpenItem] = useState<StoreItem | null>(null);
-  // Escape closes the book detail sheet (the backdrop already clicks closed).
-  useEscapeClose(Boolean(openItem), () => setOpenItem(null));
   const [busyItemId, setBusyItemId] = useState<string | null>(null);
   const [notice, setNoticeText] = useState<string>('');
   /**
@@ -517,6 +516,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
 
   const openDetail = (item: StoreItem) => {
     setOpenItem(item);
+    setNotice('');
     setStars(0);
     setReviewText('');
   };
@@ -627,7 +627,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
       </div>
 
       <AnimatePresence>
-        {notice && (
+        {notice && !openItem && (
           <motion.div
             initial={{ opacity: 0, y: -6 }}
             animate={{ opacity: 1, y: 0 }}
@@ -879,168 +879,48 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
         </StaggerList>
       )}
 
-      {/* Detail sheet */}
-      <AnimatePresence>
-        {openItem && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
-            onClick={() => setOpenItem(null)}
-          >
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 12 }}
-              onClick={(e) => e.stopPropagation()}
-              className="mx-auto max-w-xl rounded-2xl border border-slate-800 bg-slate-900 p-4"
-              role="dialog"
-              aria-label={openItem.title}
-            >
-              <div className="flex items-start gap-2">
-                <div>
-                  <span
-                    className={`inline-block px-2 py-0.5 rounded-md text-xs font-bold border ${
-                      storeBadge(openItem).kind === 'free'
-                        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
-                        : 'bg-amber-500/20 text-amber-300 border-amber-500/40'
-                    }`}
-                  >
-                    {storeBadge(openItem).label}
-                  </span>
-                  <h2 className="mt-1.5 text-base font-bold text-slate-100">{openItem.title}</h2>
-                  <p className="mt-0.5 text-xs text-slate-400">
-                    {openItem.authorName || 'School Connect'} · {openItem.subject || 'General'}
-                    {openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}
-                  </p>
+      {/* Book details use the selected listing and the existing order and review flows. */}
+      {openItem && (
+        <div className="book-detail-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpenItem(null); }}>
+          <AccessibleDialog className="book-detail-dialog" aria-label={openItem.title} onClose={() => setOpenItem(null)}>
+            <button type="button" className="book-detail-close" aria-label="Band karo" onClick={() => setOpenItem(null)}><X size={20}/></button>
+            <div className="book-detail-top">
+              <div className="book-detail-cover" aria-hidden="true">
+                <span className="book-detail-cover-kind">{openItem.contentType}</span>
+                <BookOpen size={36}/>
+                <strong>{openItem.title}</strong>
+                <small>{openItem.authorName || 'School Connect'}</small>
+              </div>
+              <div className="book-detail-info">
+                <div><span className="book-detail-tag">{[openItem.tag, openItem.subject].filter(Boolean).join(' · ') || openItem.contentType}</span>
+                  <h2>{openItem.title}</h2>
+                  <p className="book-detail-author">By {openItem.authorName || 'School Connect'}{openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}</p>
+                  <div className="book-detail-rating"><Star size={16} fill="currentColor" aria-hidden="true"/>{(() => { const rating = ratingOf(openItem); return rating.count > 0 ? <span><strong>{rating.rating.toFixed(1)}</strong> <span>({rating.count} {rating.count === 1 ? 'rating' : 'ratings'})</span></span> : <span>No ratings yet</span>; })()}</div>
+                  <p className="book-detail-price">{priceIsUnreadable(openItem.price) ? 'Price unavailable' : formatPrice(openItem.price)}</p>
+                  <p className="book-detail-hint">{isOwned(openItem) ? 'Available in your Study library' : 'Access is available after your order is confirmed.'}</p>
                 </div>
-                <Button variant="ghost"
-                  type="button"
-                  onClick={() => setOpenItem(null)}
-                  aria-label="Band karo"
-                  className="ml-auto p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
-                >
-                  <X className="w-4 h-4" aria-hidden="true" />
-                </Button>
-              </div>
-
-              {openItem.description && (
-                <p className="mt-3 text-xs text-slate-300 leading-relaxed">{openItem.description}</p>
-              )}
-
-              {/* Rating — sirf kharidne wala de sakta hai */}
-              <div className="mt-4 rounded-xl border border-slate-800 bg-slate-950/40 p-3">
-                <p className="text-xs font-bold uppercase tracking-wider text-amber-300">
-                  Rating
-                </p>
-                {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') ? (
-                  <div className="mt-2 space-y-2">
-                    <div className="flex items-center gap-1">
-                      {[1, 2, 3, 4, 5].map((n) => (
-                        <Button variant="ghost"
-                          key={n}
-                          type="button"
-                          onClick={() => setStars(n)}
-                          aria-label={`${n} star`}
-                          aria-pressed={stars === n}
-                          className="p-0.5"
-                        >
-                          <Star
-                            className={`w-5 h-5 ${
-                              n <= stars ? 'text-amber-300 fill-amber-300' : 'text-slate-600'
-                            }`}
-                            aria-hidden="true"
-                          />
-                        </Button>
-                      ))}
-                    </div>
-                    <input
-                      value={reviewText}
-                      onChange={(e) => setReviewText(e.target.value)}
-                      placeholder="Kaisi lagi? (optional)"
-                      aria-label="Review likho"
-                      className="w-full px-2.5 py-1.5 rounded-lg bg-slate-800/80 border border-slate-700 text-xs text-slate-200 placeholder:text-slate-500 focus:outline-none focus:border-blue-500"
-                    />
-                    <Button variant="ghost"
-                      type="button"
-                      onClick={() => submitReview(openItem)}
-                      disabled={stars < 1}
-                      className="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold disabled:opacity-50"
-                    >
-                      Rating bhejo
-                    </Button>
-                  </div>
-                ) : (
-                  <p className="mt-1.5 text-xs text-slate-400">
-                    {isOwned(openItem)
-                      ? 'Aapki rating darj ho chuki hai — dhanyavaad!'
-                      : 'Rating wahi de sakta hai jisne ye book li ho.'}
-                  </p>
-                )}
-                <p className="mt-2 text-xs text-amber-200">
-                  {(() => {
-                    const r = ratingOf(openItem);
-                    return r.count > 0
-                      ? `${r.rating.toFixed(1)} / 5 · ${r.count} rating`
-                      : 'Abhi koi rating nahi — pehle padhne wale ki raah dekho.';
-                  })()}
-                </p>
-
-                {/* Sabki likhi rating yahan dikhti hai (device log + apni cache) —
-                    sirf khareedne wale hi likh sakte hain, par padhna sabke liye. */}
-                {(() => {
-                  const written = reviewsForItem(
-                    currentUser?.id || 'guest',
-                    openItem.id,
-                  ).filter((r) => (r.text || '').trim());
-                  if (written.length === 0) return null;
-                  return (
-                    <ul className="mt-3 space-y-2 border-t border-slate-800 pt-2">
-                      <li className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                        Students ne kya likha
-                      </li>
-                      {written.slice(0, 3).map((r) => (
-                        <li key={r.id} className="text-xs text-slate-300">
-                          <span className="font-semibold text-slate-200">
-                            {r.userName || 'Student'}
-                          </span>{' '}
-                          <span className="text-amber-300">
-                            {'★'.repeat(Math.max(1, Math.min(5, r.rating)))}
-                          </span>{' '}
-                          <span className="text-slate-500">
-                            {dateInAppZoneFromIso(r.createdAt)}
-                          </span>
-                          <p className="text-slate-400">{r.text}</p>
-                        </li>
-                      ))}
-                    </ul>
-                  );
-                })()}
-              </div>
-
-              <div className="mt-4 flex items-center gap-2">
+                <div className="book-detail-actions">
                 {isOwned(openItem) ? (
                   <>
-                    <Button variant="ghost"
+                    <button
                       type="button"
                       onClick={() => void openFile(openItem)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold disabled:opacity-60"
+                      className="book-detail-primary"
                       disabled={openingFile}
                     >
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                       File kholo ↗
-                    </Button>
-                    <Button variant="ghost"
+                    </button>
+                    <button
                       type="button"
                       onClick={() => {
                         setOpenItem(null);
                         setCurrentView('study' as never);
                       }}
-                      className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-100 text-xs font-bold"
+                      className="book-detail-secondary"
                     >
                       Meri Study me padho
-                    </Button>
+                    </button>
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
@@ -1103,29 +983,37 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                         dobara kharid sakte ho.
                       </p>
                     )}
-                    <Button variant="ghost"
+                    <button
                       type="button"
                       onClick={() => void handleGet(openItem)}
-                      className="px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold"
+                      className="book-detail-primary"
+                      disabled={busyItemId === openItem.id || priceIsUnreadable(openItem.price)}
                     >
-                      {storeBadge(openItem).kind === 'free'
+                      {priceIsUnreadable(openItem.price) ? 'Price unavailable' : storeBadge(openItem).kind === 'free'
                         ? 'Free me lo'
                         : `Kharido ${formatPrice(openItem.price)}`}
-                    </Button>
+                    </button>
                   </>
                 )}
-                <Button variant="ghost"
-                  type="button"
-                  onClick={() => setOpenItem(null)}
-                  className="px-3 py-1.5 rounded-lg border border-slate-700 text-slate-300 hover:text-white text-xs font-semibold"
-                >
-                  Band karo
-                </Button>
+                </div>
+                {!isOwned(openItem) && <p className="book-detail-hint">Sample preview is not available for this listing.</p>}
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+            {notice && <p className={`book-detail-notice ${noticeTone === 'err' ? 'error' : ''}`} role={noticeTone === 'err' ? 'alert' : 'status'}>{notice}</p>}
+            {openItem.description && <section className="book-detail-about"><h3>About this resource</h3><p>{openItem.description}</p></section>}
+            <section className="book-detail-reviews"><h3>Student Reviews</h3><p className="book-detail-review-note">Written reviews available on this device.</p>
+              {(() => {
+                const written = reviewsForItem(currentUser?.id || 'guest', openItem.id).filter((r) => (r.text || '').trim());
+                if (!written.length) return <p className="book-detail-empty">No written reviews available yet.</p>;
+                return <><p className="book-detail-written-label">Students ne kya likha</p><ul className="book-detail-review-list">{written.slice(0,3).map(r => <li key={r.id}><span className="book-detail-avatar" aria-hidden="true">{(r.userName || 'S').slice(0,1).toUpperCase()}</span><div><strong>{r.userName || 'Student'}</strong> <span className="book-detail-stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(Math.max(1, Math.min(5, r.rating)))}</span> <time>{dateInAppZoneFromIso(r.createdAt)}</time><p>{r.text}</p></div></li>)}</ul></>;
+              })()}
+              {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') ? (
+                <div className="book-detail-review-form"><p>Rate this resource</p><div className="book-detail-star-buttons">{[1,2,3,4,5].map(n => <button key={n} type="button" onClick={() => setStars(n)} aria-label={`${n} star`} aria-pressed={stars === n}><Star size={20} fill={n <= stars ? 'currentColor' : 'none'}/></button>)}</div><input value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder="Kaisi lagi? (optional)" aria-label="Review likho"/><button type="button" className="book-detail-primary" onClick={() => submitReview(openItem)} disabled={stars < 1}>Rating bhejo</button></div>
+              ) : <p className="book-detail-review-note">{isOwned(openItem) ? 'Aapki rating darj ho chuki hai — dhanyavaad!' : 'Rating wahi de sakta hai jisne ye book li ho.'}</p>}
+            </section>
+          </AccessibleDialog>
+        </div>
+      )}
     </div>
   );
 };

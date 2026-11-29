@@ -59,7 +59,7 @@ const NAV_GROUP = 'space-y-1.5 border-t border-slate-800/70 pt-3';
  */
 const NAV_COLLAPSED_KEY = 'sc-sidebar-collapsed-groups';
 
-export const Sidebar: React.FC = () => {
+export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-navigation-sidebar' }) => {
   const {
     currentView,
     setCurrentView,
@@ -204,6 +204,7 @@ export const Sidebar: React.FC = () => {
     : undefined;
 
   const handleNavClick = (viewId: AppView) => {
+    setIsProfileModalOpen(false);
     setCurrentView(viewId);
     // On small screens, close the sidebar overlay when a nav item is chosen
     if (window.innerWidth < 1024) {
@@ -392,8 +393,9 @@ export const Sidebar: React.FC = () => {
    */
   const renderSectionHeading = (id: string, label: string, accentClass = 'text-slate-400', icon?: React.ReactNode) => {
     const collapsed = isGroupCollapsed(id);
+    const renderedId = sidebarId === 'core-navigation-sidebar' ? id : `${sidebarId}-${id}`;
     return (
-      <h2 id={id} className="px-0.5">
+      <h2 id={renderedId} className="px-0.5">
         {/* A disclosure inside the heading, not a heading that happens to be
             clickable: `aria-expanded` + `aria-controls` name the exact list this
             control folds, and the chevron is decorative (`aria-hidden`) because
@@ -403,7 +405,7 @@ export const Sidebar: React.FC = () => {
           fullWidth
           onClick={() => toggleGroup(id)}
           aria-expanded={!collapsed}
-          aria-controls={`${id}-list`}
+          aria-controls={`${renderedId}-list`}
           title={collapsed ? `Show ${label}` : `Hide ${label}`}
           className="tracking-wide"
         >
@@ -433,10 +435,10 @@ export const Sidebar: React.FC = () => {
    * badge is `shrink-0` so it never squeezes the text.
    */
   const renderNavList = (items: NavItem[], headingId: string) => (
-    <nav id={`${headingId}-list`} hidden={isGroupCollapsed(headingId)} aria-labelledby={headingId} className="space-y-0.5">
+    <nav id={`${sidebarId === 'core-navigation-sidebar' ? headingId : `${sidebarId}-${headingId}`}-list`} hidden={isGroupCollapsed(headingId)} aria-labelledby={sidebarId === 'core-navigation-sidebar' ? headingId : `${sidebarId}-${headingId}`} className="space-y-0.5">
       {items.map((item) => {
         const Icon = item.icon;
-        const isActive = currentView === item.id || (currentUser.role === 'student' && item.id === 'mind-map-flashcards' && currentView === 'mind-maps');
+        const isActive = sidebarId === 'core-navigation-sidebar' && (currentView === item.id || (currentUser.role === 'student' && ((item.id === 'mind-map-flashcards' && currentView === 'mind-maps') || (item.id === 'institutes' && currentView === 'institute-profile'))));
         return (
           <Button
             key={item.id + item.label}
@@ -472,7 +474,7 @@ export const Sidebar: React.FC = () => {
       {/* Mobile Dark Backdrop Overlay */}
       {isSidebarOpen && (
         <div
-          id="sidebar-mobile-backdrop"
+          id={sidebarId === 'core-navigation-sidebar' ? 'sidebar-mobile-backdrop' : `${sidebarId}-backdrop`}
           onClick={() => setIsSidebarOpen(false)}
           className="fixed inset-0 bg-black/60 backdrop-blur-sm z-30 lg:hidden transition-opacity duration-300 animate-fadeIn"
           aria-hidden="true"
@@ -481,7 +483,7 @@ export const Sidebar: React.FC = () => {
 
       {/* Main Sidebar (Collapsible on Desktop & 60% Width Slide-over on Mobile) */}
       <aside
-        id="core-navigation-sidebar"
+        id={sidebarId}
         className={`shrink-0 bg-slate-900 text-slate-300 flex flex-col justify-between select-none z-40 overflow-hidden transition-all duration-300 ease-in-out ${
           // Mobile classes (60% width drawer overlay, leaving 40% open for backdrop)
           isSidebarOpen
@@ -538,9 +540,10 @@ export const Sidebar: React.FC = () => {
             fullWidth
             align="left"
             wrap
-            onClick={() => setIsProfileModalOpen(true)}
+            onClick={() => { setIsProfileModalOpen(true); if (window.innerWidth < 1024) setIsSidebarOpen(false); }}
             className="gap-2.5"
             title="Edit Profile"
+            aria-current={sidebarId === 'profile-navigation-sidebar' ? 'page' : undefined}
             aria-label={`Edit profile for ${currentUser.name || 'your account'} (sidebar)`}
           >
             <span className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40">
@@ -779,6 +782,7 @@ export const Sidebar: React.FC = () => {
                 href={`?view=${link.view}`}
                 onClick={(e) => {
                   e.preventDefault();
+                  setIsProfileModalOpen(false);
                   setCurrentView(link.view as AppView);
                 }}
                 className="shrink-0 whitespace-nowrap rounded-md px-1 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"

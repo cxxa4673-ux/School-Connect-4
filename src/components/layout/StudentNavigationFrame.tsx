@@ -12,7 +12,7 @@ import './StudentNestedViews.css';
  * control to the shared sidebar without changing the content or maintaining a
  * second drawer state for every screen.
  */
-export function StudentNavigationFrame({ children }: { children: React.ReactNode }) {
+export function StudentNavigationFrame({ children, sidebarId }: { children: React.ReactNode; sidebarId?: string }) {
   const { isSidebarOpen, toggleSidebar } = useApp();
   const onPageClick = (event: React.MouseEvent<HTMLDivElement>) => {
     const target = event.target;
@@ -26,7 +26,7 @@ export function StudentNavigationFrame({ children }: { children: React.ReactNode
 
   return (
     <div className={`student-navigation-frame ${isSidebarOpen ? 'student-navigation-open' : ''}`}>
-      <Sidebar />
+      <Sidebar sidebarId={sidebarId} />
       <div className="student-navigation-content" onClickCapture={onPageClick}>{children}</div>
     </div>
   );

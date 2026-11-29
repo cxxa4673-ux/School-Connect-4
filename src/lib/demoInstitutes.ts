@@ -189,3 +189,17 @@ export function demoInstituteReviews(institutionId: string): InstitutionReview[]
   if (!demoInstituteListings()) return null;
   return SAMPLE_REVIEWS.filter((review) => review.institutionId === institutionId);
 }
+
+/** Example showcase people belong only to this demo listing; they are not chat accounts. */
+export function demoInstituteFaculty(institutionId: string): Array<{ id: string; name: string; subject: string; experience: string }> | null {
+  if (!demoInstituteListings()) return null;
+  if (institutionId !== 'demo_ins_bengal_science') return [];
+  return [
+    { id: 'demo_fac_1', name: 'Dr. Arvind Sharma', subject: 'Physics', experience: '15 years of experience' },
+    { id: 'demo_fac_2', name: 'Prof. Meera Nair', subject: 'Chemistry', experience: '12 years of experience' },
+    { id: 'demo_fac_3', name: 'Rohan Verma', subject: 'Mathematics', experience: '10 years of experience' },
+    { id: 'demo_fac_4', name: 'Dr. Kavita Rao', subject: 'Biology', experience: '11 years of experience' },
+    { id: 'demo_fac_5', name: 'Sandeep Joshi', subject: 'Physics', experience: '9 years of experience' },
+    { id: 'demo_fac_6', name: 'Neha Kulkarni', subject: 'Chemistry', experience: '8 years of experience' },
+  ];
+}

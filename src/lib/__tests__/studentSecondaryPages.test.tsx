@@ -87,7 +87,7 @@ describe('student pages without supplied templates', () => {
         await waitFor(
           () =>
             expect(
-              document.querySelector('.student-secondary-content')?.textContent,
+              document.querySelector(view === 'mind-maps' ? '.mm-studio' : '.student-secondary-content')?.textContent,
             ).toMatch(heading),
           { timeout: 15000 },
         );
@@ -117,7 +117,7 @@ describe('student pages without supplied templates', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Connect AI tutor' }));
     fireEvent.click(screen.getByRole('button', { name: 'Open profile' }));
     await waitFor(() =>
-      expect(document.querySelector('[role="dialog"]')).toBeTruthy(),
+      expect(document.querySelector('.sps-workspace')).toBeTruthy(),
     );
   }, 30000);
 });
