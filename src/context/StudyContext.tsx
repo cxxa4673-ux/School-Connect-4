@@ -12,7 +12,7 @@ import type {
   UserRole,
 } from '../types';
 import { useApp } from './AppContext';
-import { joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
+import { fetchStudyGroupsRemote, createStudyGroupRemote, manageStudyGroupRemote, joinStudyGroup, deleteRow, fetchCollection, upsertCollection, findProfileBySchoolConnectId } from '../services/dataService';
 import { CLASSMATE_DIRECTORY } from '../data/mockData';
 import { getStorageMode } from '../lib/config';
 import { isValidIdFormat } from '../lib/validate';
@@ -134,11 +134,12 @@ interface StudyContextType {
    * `studyGroups` (the server already returns every visible group).
    */
   discoverableGroups: StudyGroup[];
-  createGroup: (input: { name: string; subject: StudyGroup['subject']; description: string; isPrivate: boolean; targetExam?: string }) => StudyGroup;
+  createGroup: (input: { name: string; subject: StudyGroup['subject']; description: string; isPrivate: boolean; targetExam?: string }) => Promise<StudyGroup>;
   joinGroupByCode: (code: string) => Promise<{ ok: boolean; message: string }>;
-  leaveGroup: (groupId: string) => void;
-  deleteGroup: (groupId: string) => void;
-  postGroupAnnouncement: (groupId: string, text: string) => void;
+  leaveGroup: (groupId: string) => Promise<void>;
+  deleteGroup: (groupId: string) => Promise<void>;
+  removeGroupMember: (groupId: string, memberId: string) => Promise<void>;
+  postGroupAnnouncement: (groupId: string, text: string) => Promise<void>;
   openGroupChat: (groupId: string) => void;
 
   // ---- Discussion forum ----
@@ -277,6 +278,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setActiveChannelId,
     setCurrentView,
     addChannel,
+    syncStudyGroupChannel,
   } = useApp();
 
   const uid = currentUser.id;
@@ -340,7 +342,12 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const [friendRows, setFriendRows] = useState<FriendEntry[]>(() => loadLocal<FriendEntry[]>(storageKey('friends'), []));
 
   // -------------------------------------------------------------- Study groups
-  const [studyGroups, setStudyGroups] = useState<StudyGroup[]>(() => loadLocal<StudyGroup[]>(storageKey('studyGroups'), []));
+  const [studyGroups, setStudyGroups] = useState<StudyGroup[]>(() => getStorageMode() === 'supabase' && !isDemoUser(currentUser) ? [] : loadLocal<StudyGroup[]>(storageKey('studyGroups'), []));
+  const groupMutationVersion = useRef(0);
+  const groupSnapshot = useRef(studyGroups);
+  groupSnapshot.current = studyGroups;
+  const syncGroupChannelRef = useRef(syncStudyGroupChannel);
+  syncGroupChannelRef.current = syncStudyGroupChannel;
 
   // -------------------------------------------------------------------- Forum
   const [forumThreads, setForumThreads] = useState<ForumThread[]>(() => loadLocal<ForumThread[]>(storageKey('forumThreads'), []));
@@ -415,7 +422,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => saveLocal(storageKey('flashcards'), stripDemoRecords(flashcards, currentUser)), [flashcards, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('studySessions'), stripDemoRecords(studySessions, currentUser)), [studySessions, storageKey, currentUser, saveLocal]);
   useEffect(() => { if (lastUid.current === uid) saveLocal(storageKey('friends'), friendRows); }, [friendRows, storageKey, saveLocal, uid]);
-  useEffect(() => saveLocal(storageKey('studyGroups'), stripDemoRecords(studyGroups, currentUser)), [studyGroups, storageKey, currentUser, saveLocal]);
+  useEffect(() => { if (lastUid.current === uid) saveLocal(storageKey('studyGroups'), stripDemoRecords(studyGroups, currentUser)); }, [studyGroups, storageKey, currentUser, saveLocal, uid]);
   useEffect(() => saveLocal(storageKey('forumThreads'), stripDemoRecords(forumThreads, currentUser)), [forumThreads, storageKey, currentUser, saveLocal]);
   useEffect(() => saveLocal(storageKey('focusTimer'), focus), [focus, storageKey, saveLocal]);
 
@@ -432,19 +439,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     if (currentUser.profileHydrationPending || lastUid.current !== uid) return;
     upsertCollection('friends', friendRows as unknown as Record<string, unknown>[]);
   }, [friendRows, currentUser]);
-  // Both of these collections hold rows owned by OTHER accounts (a class group I
-  // joined, a thread somebody else started). Writing the whole list back
-  // re-upserted every one of those with whatever copy this device happened to
-  // have cached. Only rows this account may legitimately speak for are sent.
-  // Group membership is changed by RPC; a non-owner must never upsert another
-  // owner’s roster.
-  useEffect(() => {
-    if (currentUser.profileHydrationPending) return;
-    const writable = stripDemoRecords(studyGroups, currentUser).filter(
-      (g) => g.userId === uid
-    );
-    upsertCollection('studyGroups', writable as unknown as Record<string, unknown>[]);
-  }, [studyGroups, currentUser, uid]);
+  // Group writes are explicit server operations, never a stale whole-roster upsert.
   useEffect(() => {
     if (currentUser.profileHydrationPending) return;
     /**
@@ -485,6 +480,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     hydratedFor.current = hydrationKey;
     let cancelled = false;
 
+    const groupReadVersion = groupMutationVersion.current;
     (async () => {
       try {
         const [cardsDb, sessDb, friendsA, friendsB, groupsDb, threadsDb] = await Promise.all([
@@ -492,7 +488,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           fetchCollection<StudySession>('studySessions', { user_id: uid }),
           fetchCollection<FriendEntry>('friends', { user_id: uid }),
           fetchCollection<FriendEntry>('friends', { friend_id: uid }),
-          fetchCollection<StudyGroup>('studyGroups'),
+          isDemoUser(currentUser) ? fetchCollection<StudyGroup>('studyGroups') : fetchStudyGroupsRemote().catch(() => null),
           fetchCollection<ForumThread>('forumThreads'),
         ]);
         if (cancelled) return;
@@ -523,7 +519,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const dedup = new Map<string, FriendEntry>();
         for (const r of merged) if (r?.id && !dedup.has(r.id)) dedup.set(r.id, r);
         if (merged.length) setFriendRows(Array.from(dedup.values()));
-        if (groupsDb.length) setStudyGroups(scoped(groupsDb));
+        if (groupsDb && groupReadVersion === groupMutationVersion.current && (!isDemoUser(currentUser) || groupsDb.length)) setStudyGroups(scoped(groupsDb));
         if (threadsDb.length) setForumThreads(scoped(threadsDb));
       } catch {
         /* localStorage remains the render cache; sync is best-effort */
@@ -554,7 +550,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setFlashcards(scopeStarterCardIds(loadLocal<Flashcard[]>(k('flashcards'), seedCards()), uid));
     setStudySessions(loadLocal<StudySession[]>(k('studySessions'), []));
     setFriendRows(loadLocal<FriendEntry[]>(k('friends'), []));
-    setStudyGroups(loadLocal<StudyGroup[]>(k('studyGroups'), []));
+    setStudyGroups(getStorageMode() === 'supabase' && !demo ? [] : loadLocal<StudyGroup[]>(k('studyGroups'), []));
     setForumThreads(loadLocal<ForumThread[]>(k('forumThreads'), []));
     undoRef.current = [];
     setCanUndo(false);
@@ -1115,18 +1111,57 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     [addPeerChatByUniqueId, channels, setCurrentView, setActiveChannelId, friendRows]
   );
 
+  // Other local-mode tabs update this account's group bucket on join/leave.
+  useEffect(() => {
+    if (getStorageMode() === 'supabase' && !isDemoUser(currentUser)) return;
+    const ownKey = `sc_${storageKey('studyGroups')}`;
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === ownKey) setStudyGroups(readGroupBucket(ownKey));
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, [uid, storageKey, currentUser.id]);
+
+  // Refresh membership while the page is open; revoked access should not leave
+  // a stale private group/chat visible until the next full reload.
+  useEffect(() => {
+    if (getStorageMode() !== 'supabase' || isDemoUser(currentUser)) return;
+    let cancelled = false;
+    const refresh = async () => {
+      const version = groupMutationVersion.current;
+      try {
+        const rows = await fetchStudyGroupsRemote();
+        if (cancelled || lastUid.current !== uid || version !== groupMutationVersion.current) return;
+        const list = stripDemoRecords(rows, currentUser);
+        const old = groupSnapshot.current;
+        for (const previous of old) {
+          if (previous.userId !== uid && !(previous.memberIds || []).includes(uid)) continue;
+          const next = list.find(g => g.id === previous.id);
+          if (!next || (next.userId !== uid && !(next.memberIds || []).includes(uid))) syncGroupChannelRef.current(previous.id, null, previous.channelId);
+          else if (JSON.stringify(previous.memberIds) !== JSON.stringify(next.memberIds)) syncGroupChannelRef.current(previous.id, next.memberIds, previous.channelId);
+        }
+        if (JSON.stringify(old) !== JSON.stringify(list)) setStudyGroups(list);
+      } catch { /* Keep current state on connection failure; server remains authoritative. */ }
+    };
+    const onFocus = () => { void refresh(); };
+    window.addEventListener('focus', onFocus);
+    const interval = window.setInterval(() => { if (document.visibilityState === 'visible') void refresh(); }, 30000);
+    return () => { cancelled = true; window.removeEventListener('focus', onFocus); window.clearInterval(interval); };
+  }, [uid, currentUser.id]);
+
   /* ========================= STUDY GROUPS ========================= */
 
   const createGroup = useCallback<StudyContextType['createGroup']>(
-    (input) => {
-      const name = (input.name || 'Untitled group').trim().slice(0, 60);
+    async (input) => {
+      const name = (input.name || '').trim().slice(0, 60);
+      if (!name) throw new Error('A group needs a name.');
       const group: StudyGroup = {
         id: rid('grp'),
         userId: uid,
         name,
         subject: input.subject || 'General',
         description: (input.description || '').trim().slice(0, 400),
-        joinCode: makeJoinCode(`${uid}-${name}-${Date.now()}`),
+        joinCode: makeJoinCode(`${uid}-${name}-${Date.now()}-${globalThis.crypto?.randomUUID?.() || Math.random()}`),
         isPrivate: Boolean(input.isPrivate),
         memberIds: [uid],
         members: [{ id: uid, name: currentUser.name || 'You', avatar: currentUser.avatar, role: currentUser.role }],
@@ -1134,20 +1169,25 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         targetExam: (input.targetExam || currentExam) as StudyGroup['targetExam'],
         createdAt: nowIso(),
       };
-      setStudyGroups((prev) => [group, ...prev]);
-      return group;
+      groupMutationVersion.current++;
+      const saved = getStorageMode() === 'supabase' && !isDemoUser(currentUser) ? await createStudyGroupRemote(group) : group;
+      if (lastUid.current !== uid) throw new Error('Account changed. Please reopen groups.');
+      setStudyGroups((prev) => [saved, ...prev]);
+      return saved;
     },
     [uid, currentUser, currentExam]
   );
 
   const joinGroupByCode = useCallback<StudyContextType['joinGroupByCode']>(
     async (code) => {
+      groupMutationVersion.current++;
       const wanted = String(code || '').trim().toUpperCase().replace(/\s+/g, '');
       if (wanted.length !== 6) return { ok: false, message: 'Join codes are exactly 6 characters.' };
-      if (getStorageMode() === 'supabase') {
+      if (getStorageMode() === 'supabase' && !isDemoUser(currentUser)) {
         try {
           const joined = await joinStudyGroup(wanted);
           if (lastUid.current !== uid) return { ok: false, message: 'Account changed. Please reopen your groups.' };
+          syncStudyGroupChannel(joined.id, joined.memberIds, joined.channelId);
           setStudyGroups((prev) => [joined, ...prev.filter((g) => g.id !== joined.id)]);
           return { ok: true, message: `Joined “${joined.name}”.` };
         } catch (error) {
@@ -1167,7 +1207,9 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             memberIds: [...group.memberIds, uid],
             members: [...(group.members || []), me],
           };
+          syncStudyGroupChannel(group.id, joined.memberIds, joined.channelId);
           setStudyGroups((prev) => prev.map((g) => (g.id === group.id ? joined : g)));
+          patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, group.id, () => joined);
           return { ok: true, message: `Joined “${group.name}”.` };
         }
         // ---- LOCAL-mode cross-bucket join (H11) ----
@@ -1195,6 +1237,8 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           } catch {
             return { ok: false, message: 'Could not save the membership on this device. Try again.' };
           }
+          syncStudyGroupChannel(found.id, joined.memberIds, joined.channelId);
+          patchGroupAcrossLocalBuckets(ownKey, found.id, () => joined);
           setStudyGroups((prev) => [joined, ...prev]);
           return { ok: true, message: `Joined “${found.name}”.` };
         }
@@ -1203,59 +1247,42 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return { ok: false, message: 'Could not read the saved groups on this device. Retry.' };
       }
     },
-    [studyGroups, uid, currentUser, storageKey]
+    [studyGroups, uid, currentUser, storageKey, syncStudyGroupChannel]
   );
 
-  const leaveGroup = useCallback(
-    (groupId: string) => {
-      const group = studyGroups.find((g) => g.id === groupId);
-      if (!group) return;
-      const members = (group.members || []).filter((m) => m.id !== uid);
-      const memberIds = (group.memberIds || []).filter((m) => m !== uid);
-      // The owner leaving hands the group to the next member rather than
-      // deleting it under everybody's feet.
-      let next: StudyGroup | null;
-      if (group.userId === uid) {
-        next = members.length === 0 ? null : { ...group, userId: members[0].id, members, memberIds };
-      } else {
-        next = { ...group, members, memberIds };
+  const isRemoteGroup = getStorageMode() === 'supabase' && !isDemoUser(currentUser);
+  const changeGroup = useCallback(async (groupId: string, action: 'leave'|'remove'|'delete', memberId?: string) => {
+    const group = studyGroups.find(g => g.id === groupId);
+    if (!group) throw new Error('Group not found. Refresh and try again.');
+    if (action === 'leave' && (group.userId === uid || !group.memberIds.includes(uid))) throw new Error('Only members can leave; the owner can delete the group.');
+    if ((action === 'delete' || action === 'remove') && group.userId !== uid) throw new Error('Only the group owner can do this.');
+    if (action === 'remove' && (!memberId || memberId === uid || !group.memberIds.includes(memberId))) throw new Error('Member not found.');
+    groupMutationVersion.current++;
+    let updated: StudyGroup | null = null;
+    const target = action === 'leave' ? uid : memberId;
+    if (isRemoteGroup) {
+      updated = await manageStudyGroupRemote(groupId, action, memberId);
+      if (lastUid.current !== uid) throw new Error('Account changed. Please reopen groups.');
+    } else if (action !== 'delete') {
+      updated = { ...group, memberIds: group.memberIds.filter(id => id !== target), members: (group.members || []).filter(m => m.id !== target) };
+    }
+    syncStudyGroupChannel(groupId, action === 'delete' ? null : updated?.memberIds || null, group.channelId);
+    setStudyGroups(prev => action === 'delete' || action === 'leave' ? prev.filter(g => g.id !== groupId) : prev.map(g => g.id === groupId ? updated! : g));
+    if (!isRemoteGroup) {
+      patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, groupId, g => {
+        if (action === 'delete') return null;
+        return { ...g, memberIds:g.memberIds.filter(id => id !== target), members:(g.members || []).filter(m => m.id !== target) };
+      });
+      if (action === 'remove' && target) {
+        const targetKey = `sc_studyGroups_${target}`;
+        const rows = readGroupBucket(targetKey).filter(g => g.id !== groupId);
+        localStorage.setItem(targetKey, JSON.stringify(rows));
       }
-      setStudyGroups((prev) =>
-        next ? prev.map((g) => (g.id === groupId ? next! : g)) : prev.filter((g) => g.id !== groupId)
-      );
-      // Local coherence: joiners hold copies in their own buckets — apply the
-      // same leave to every copy, or rosters and counts rot (H11 companion).
-      if (getStorageMode() !== 'supabase') {
-        patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, groupId, (g) => {
-          const ms = (g.members || []).filter((m) => m.id !== uid);
-          const ids = (g.memberIds || []).filter((m) => m !== uid);
-          if (g.userId === uid) {
-            if (!ms.length) return null;
-            return { ...g, userId: ms[0].id, members: ms, memberIds: ids };
-          }
-          return { ...g, members: ms, memberIds: ids };
-        });
-      }
-    },
-    [studyGroups, uid, storageKey]
-  );
-
-  const deleteGroup = useCallback(
-    (groupId: string) => {
-      const group = studyGroups.find((g) => g.id === groupId);
-      // Anyone may drop a group from their own list; only its owner may delete the
-      // row, so the remote write is guarded instead of blindly attempted.
-      setStudyGroups((prev) => prev.filter((g) => g.id !== groupId));
-      if (group && group.userId === uid) {
-        void deleteRow('studyGroups', groupId);
-        // Local coherence: an owner delete removes every joiner's copy too.
-        if (getStorageMode() !== 'supabase') {
-          patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, groupId, () => null);
-        }
-      }
-    },
-    [studyGroups, uid, storageKey]
-  );
+    }
+  }, [studyGroups, uid, storageKey, isRemoteGroup, syncStudyGroupChannel]);
+  const leaveGroup = useCallback((id:string) => changeGroup(id, 'leave'), [changeGroup]);
+  const deleteGroup = useCallback((id:string) => changeGroup(id, 'delete'), [changeGroup]);
+  const removeGroupMember = useCallback((id:string, memberId:string) => changeGroup(id, 'remove', memberId), [changeGroup]);
 
   /**
    * Browsable groups (H11): my own plus other users' PUBLIC groups from
@@ -1263,7 +1290,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
    * on mount and whenever my own list changes.
    */
   const discoverableGroups = useMemo(() => {
-    if (getStorageMode() === 'supabase') return studyGroups;
+    if (isRemoteGroup) return studyGroups;
     const seen = new Set(studyGroups.map((g) => g.id));
     const extra: StudyGroup[] = [];
     for (const bucket of scanLocalGroupBuckets(`sc_${storageKey('studyGroups')}`)) {
@@ -1274,22 +1301,20 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     }
     return [...studyGroups, ...extra];
-  }, [studyGroups, storageKey]);
+  }, [studyGroups, storageKey, isRemoteGroup]);
 
-  const postGroupAnnouncement = useCallback(
-    (groupId: string, text: string) => {
-      const body = text.trim().slice(0, 500);
-      if (!body) return;
-      setStudyGroups((prev) =>
-        prev.map((g) =>
-          g.id === groupId
-            ? { ...g, announcements: [{ id: rid('ann'), text: body, authorName: currentUser.name || 'You', at: nowIso() }, ...g.announcements].slice(0, 40) }
-            : g
-        )
-      );
-    },
-    [currentUser.name]
-  );
+  const postGroupAnnouncement = useCallback(async (groupId: string, text: string) => {
+    const body = text.trim().slice(0, 500);
+    const group = studyGroups.find(g => g.id === groupId);
+    if (!body || !group || group.userId !== uid) throw new Error('Only the owner can post a non-empty announcement.');
+    groupMutationVersion.current++;
+    const updated = isRemoteGroup
+      ? await manageStudyGroupRemote(groupId, 'announce', undefined, body)
+      : { ...group, announcements: [{ id:rid('ann'), text:body, authorName:currentUser.name || 'You', at:nowIso() }, ...(group.announcements || [])].slice(0,40) };
+    if (!updated || lastUid.current !== uid) throw new Error('Account changed. Please reopen groups.');
+    setStudyGroups(prev => prev.map(g => g.id === groupId ? updated : g));
+    if (!isRemoteGroup) patchGroupAcrossLocalBuckets(`sc_${storageKey('studyGroups')}`, groupId, g => ({ ...g, announcements:updated.announcements }));
+  }, [studyGroups, uid, currentUser.name, isRemoteGroup, storageKey]);
 
   /**
    * A group's chat is a real channel: it is created once, remembered on the
@@ -1315,7 +1340,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         batchName: group.name,
         classId: group.id,
         moderatorId: group.userId,
-        moderatorName: currentUser.name || 'Group owner',
+        moderatorName: group.members.find(m => m.id === group.userId)?.name || 'Group owner',
         // Migration 021: a class group belongs to its creator's school. Without
         // this the channel has no school and no teacher's staff filter can claim
         // it — the group would be invisible to staff instead of scoped to them.
@@ -1491,6 +1516,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       joinGroupByCode,
       leaveGroup,
       deleteGroup,
+      removeGroupMember,
       postGroupAnnouncement,
       openGroupChat,
       forumThreads,
@@ -1508,7 +1534,7 @@ export const StudyProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       toggleMastered, resetScheduling, importQuestionAsCard, importLibraryCards, generateCardsWithAI, studySessions,
       allSessions, logSession, deleteSession, focus, startFocus, pauseFocus, resumeFocus, stopFocus, friendRows, friends,
       incomingRequests, outgoingRequests, sendFriendRequest, acceptFriendRequest, declineFriendRequest, removeFriend,
-      messageFriend, studyGroups, discoverableGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, postGroupAnnouncement, openGroupChat,
+      messageFriend, studyGroups, discoverableGroups, createGroup, joinGroupByCode, leaveGroup, deleteGroup, removeGroupMember, postGroupAnnouncement, openGroupChat,
       forumThreads, createThread, replyToThread, upvoteThread, upvoteReply, acceptReply, deleteThread, registerThreadView,
     ]
   );

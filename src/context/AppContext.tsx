@@ -1,3 +1,4 @@
+import { mergeChapterProgress } from '../lib/syllabusProgress';
 import { AI_HISTORY_SWEEP_MS, expireStoredStudyHistory, isRecentAiHistory, pruneAiThreads } from '../lib/aiHistoryRetention';
 import {
   clearDemoSession,
@@ -773,6 +774,7 @@ interface AppContextType {
    * Insert-or-focus, never a duplicate — `openGroupChat` may be clicked twice.
    */
   addChannel: (channel: ChatChannel) => void;
+  syncStudyGroupChannel: (groupId: string, memberIds: string[] | null, channelId?: string) => void;
   /** Edit your own message in place (the bubble gains an "edited" marker). */
   editChatMessage: (channelId: string, messageId: string, text: string) => void;
   /** Soft-delete your own message: everyone keeps the bubble, nobody keeps the text. */
@@ -8249,7 +8251,8 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           : record.chapters;
         const updatedChapters = chapters.map((ch) => {
           if (!matches(ch)) return ch;
-          const updatedTopics = ch.topics.map((t) =>
+          const currentChapter = sourceChapter ? mergeChapterProgress(sourceChapter, ch) : ch;
+          const updatedTopics = currentChapter.topics.map((t) =>
             t.id === topicId ? { ...t, completed: !t.completed } : t
           );
           const completedCount = updatedTopics.filter((t) => t.completed).length;
@@ -8257,7 +8260,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
           if (completedCount === 0) newStatus = 'Not Started';
           else if (completedCount === updatedTopics.length) newStatus = 'Completed';
 
-          return { ...ch, topics: updatedTopics, status: newStatus };
+          return { ...currentChapter, topics: updatedTopics, status: newStatus };
         });
 
         // Recalculate subject progress
@@ -8344,7 +8347,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         if (record.studentId !== currentUser.id) return record;
         const matches = (ch: SyllabusChapter) => ch.id === chapterId || (ch.standardClass === sourceChapter.standardClass && ch.subject === sourceChapter.subject && ch.name === sourceChapter.name);
         const chapters = record.chapters.some(matches) ? record.chapters : [...record.chapters, sourceChapter];
-        return { ...record, chapters: chapters.map((ch) => matches(ch) ? { ...ch, status } : ch) };
+        return { ...record, chapters: chapters.map((ch) => matches(ch) ? { ...mergeChapterProgress(sourceChapter, ch), status } : ch) };
       });
     });
   };
@@ -8880,6 +8883,36 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
 
   const addChannel = (channel: ChatChannel) => {
     setChannels((prev) => (prev.some((c) => c.id === channel.id) ? prev : [channel, ...prev]));
+  };
+
+  // Keep the current device's cached chat list aligned with a group membership
+  // change. The database RPC remains authoritative across devices.
+  const syncStudyGroupChannel = (groupId: string, memberIds: string[] | null, storedChannelId?: string) => {
+    const channelId = storedChannelId || `ch_grp_${groupId}`;
+    const update = (rows: ChatChannel[], ownerId: string) => rows.flatMap(ch => {
+      if (ch.id !== channelId) return [ch];
+      return memberIds && memberIds.includes(ownerId) ? [{ ...ch, participantIds:memberIds }] : [];
+    });
+    setChannels(prev => update(prev, currentUser.id));
+    if (!memberIds || !memberIds.includes(currentUser.id)) {
+      setActiveChannelId(prev => prev === channelId ? '' : prev);
+      setChatMessages(prev => { const next = { ...prev }; delete next[channelId]; return next; });
+    }
+    if (getStorageModeFromConfig() !== 'supabase' || isDemoUser(currentUser)) {
+      try {
+        for (let i=0; i<localStorage.length; i++) {
+          const key=localStorage.key(i);
+          if (!key || key === `sc_channels_${currentUser.id}` || key === `sc_chatMessages_${currentUser.id}`) continue;
+          if (key.startsWith('sc_channels_')) {
+            const rows = JSON.parse(localStorage.getItem(key) || '[]');
+            if (Array.isArray(rows)) localStorage.setItem(key, JSON.stringify(update(rows, key.slice('sc_channels_'.length))));
+          } else if (key.startsWith('sc_chatMessages_') && (!memberIds || !memberIds.includes(key.slice('sc_chatMessages_'.length)))) {
+            const messages = JSON.parse(localStorage.getItem(key) || '{}');
+            if (messages && typeof messages === 'object') { delete messages[channelId]; localStorage.setItem(key, JSON.stringify(messages)); }
+          }
+        }
+      } catch { /* Local cache may be unavailable; group operation already succeeded. */ }
+    }
   };
 
   const editChatMessage = (channelId: string, messageId: string, text: string) => {
@@ -10399,7 +10432,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         openChatWithTeacherForParent,
         openChatWithParentForTeacher,
         addTeacherChatByUniqueId,
-        addParentChatByUniqueId,        addChannel,
+        addParentChatByUniqueId,        addChannel, syncStudyGroupChannel,
         editChatMessage,
         deleteChatMessage,
         toggleMessageReaction,

@@ -18,7 +18,6 @@
  */
 import type { SubjectName, SyllabusChapter, SyllabusTopic } from '../types';
 
-const SUBJECTS: SubjectName[] = ['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'];
 const STATUSES: SyllabusChapter['status'][] = ['Not Started', 'In Progress', 'Completed', 'Needs Revision'];
 
 export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {
@@ -28,7 +27,7 @@ export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {
   const name = String(r.name ?? r.label ?? '').trim();
   const subject = String(r.subject ?? '').trim();
   if (!id || !name) return null;
-  if (!SUBJECTS.includes(subject as SubjectName)) return null;
+  if (!subject) return null;
 
   const rawTopics = Array.isArray(r.topics) ? r.topics : [];
   const topics = rawTopics
@@ -48,6 +47,7 @@ export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {
         weightageLevel: (['Low', 'Medium', 'High'].includes(String(topic.weightageLevel))
           ? String(topic.weightageLevel)
           : 'Medium') as SyllabusTopic['weightageLevel'],
+        exams: Array.isArray(topic.exams) ? topic.exams.map(e => String(e).trim()).filter(Boolean) : undefined,
         syllabusStatus: (['in', 'reduced', 'out'].includes(topicStatus)
           ? topicStatus
           : 'in') as SyllabusTopic['syllabusStatus'],
@@ -55,7 +55,7 @@ export function hydrateSyllabusChapter(row: unknown): SyllabusChapter | null {
     })
     .filter((t): t is SyllabusTopic => t !== null);
 
-  if (!topics.length) return null;
+  // A chapter can be published before its topic breakdown is ready.
 
   const examList = Array.isArray(r.exams)
     ? (r.exams as unknown[]).map((e) => String(e).trim()).filter(Boolean)

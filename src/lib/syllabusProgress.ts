@@ -31,6 +31,21 @@ export function ownSyllabusRecord(
   return list.find((record) => String(record.schoolConnectId || '').trim().toUpperCase() === code) || null;
 }
 
+/** Apply only the learner's progress to the current published topic list.
+ * Newly published topics must not disappear behind an older progress snapshot.
+ */
+export function mergeChapterProgress(chapter: SyllabusChapter, mine: SyllabusChapter): SyllabusChapter {
+  const byId = new Map((mine.topics || []).map(topic => [topic.id, topic]));
+  const byName = new Map((mine.topics || []).map(topic => [topic.name.trim().toLowerCase(), topic]));
+  const topics = (chapter.topics || []).map(topic => {
+    const saved = byId.get(topic.id) || byName.get(topic.name.trim().toLowerCase());
+    return saved ? { ...topic, completed: saved.completed, ...(saved.lastRevisedDate ? { lastRevisedDate: saved.lastRevisedDate } : {}), ...(saved.confidenceLevel ? { confidenceLevel: saved.confidenceLevel } : {}) } : { ...topic, completed: false };
+  });
+  const newTopics = topics.some(topic => !byId.has(topic.id) && !byName.has(topic.name.trim().toLowerCase()));
+  const status = newTopics && mine.status === 'Completed' ? (topics.some(t => t.completed) ? 'In Progress' : 'Not Started') : mine.status;
+  return { ...chapter, topics, status };
+}
+
 /**
  * The shared curriculum with the student's own topic ticks applied.
  * Chapters the student has no record for are returned untouched.
@@ -44,7 +59,7 @@ export function withOwnProgress(
   const own = new Map(record.chapters.map((chapter) => [key(chapter), chapter]));
   return list.map((chapter) => {
     const mine = own.get(key(chapter));
-    return mine ? { ...chapter, topics: mine.topics, status: mine.status } : chapter;
+    return mine ? mergeChapterProgress(chapter, mine) : chapter;
   });
 }
 

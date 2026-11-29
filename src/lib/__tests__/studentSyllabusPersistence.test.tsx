@@ -15,3 +15,20 @@ const mount=async()=>{await act(async()=>{render(<AppProvider><Probe/></AppProvi
 beforeEach(()=>{localStorage.clear();sessionStorage.clear();createLocalDevSession(user as never);localStorage.setItem(`sc_syllabus_${user.id}`,JSON.stringify([chapter]));});
 afterEach(cleanup);
 describe('student syllabus progress',()=>{it('persists topic and manual status for newly published chapters in the student record',async()=>{await mount();act(()=>app.toggleTopicCompletion(chapter.id,'custom-topic'));await waitFor(()=>expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.topics[0].completed).toBe(true));act(()=>app.updateChapterStatus(chapter.id,'Needs Revision'));await waitFor(()=>expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.status).toBe('Needs Revision'));cleanup();await mount();expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.status).toBe('Needs Revision');expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.topics[0].completed).toBe(true);});});
+
+describe('republished chapters',()=>{
+  it('persists newly added topics alongside the older personal progress',async()=>{
+    await mount();
+    act(()=>app.toggleTopicCompletion(chapter.id,'custom-topic'));
+    await waitFor(()=>expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.topics[0].completed).toBe(true));
+    cleanup();
+    localStorage.setItem(`sc_syllabus_${user.id}`,JSON.stringify([{...chapter,topics:[...chapter.topics,{id:'new-topic',name:'New topic',completed:false}]}]));
+    await mount();
+    await waitFor(()=>expect(app.syllabus.find(c=>c.id===chapter.id)?.topics).toHaveLength(2));
+    act(()=>app.toggleTopicCompletion(chapter.id,'new-topic'));
+    await waitFor(()=>expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.topics.map(t=>t.completed)).toEqual([true,true]));
+    cleanup();
+    await mount();
+    expect(app.studentSyllabusRecords.find(r=>r.studentId===user.id)?.chapters.find(c=>c.id===chapter.id)?.topics.map(t=>t.completed)).toEqual([true,true]);
+  });
+});

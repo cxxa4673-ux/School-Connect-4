@@ -2,3 +2,8 @@
 @media(max-width:1450px){.sy-overall{min-width:300px;gap:18px}.sy-ring{width:115px;height:115px}.sy-ring strong{font-size:32px}.sy-subjects{gap:9px}.sy-subject-card{padding:12px}.sy-workspace{padding:35px 22px}}
 @media(max-width:1100px){.sy-menu{display:block}.sy-page .th-sidebar{width:280px}.sy-summary{flex-direction:column}.sy-overall{width:100%;min-height:155px}.sy-subjects{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:700px){.sy-workspace{padding:18px 16px 30px}.sy-heading{flex-direction:column}.sy-heading h1{font-size:27px;line-height:34px}.sy-heading p{font-size:13px}.sy-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}.sy-subject-card{min-height:170px}.sy-overall{min-width:0;padding:18px}.sy-ring{width:100px;height:100px}.sy-overall h2{font-size:16px}.sy-overall p,.sy-overall>div:last-child>span{font-size:11px}.sy-filter-buttons button{padding:0 10px;font-size:12px}.sy-full-button{margin-left:0}.sy-topics{grid-template-columns:1fr}}
+/* Keep a variable number of subject cards readable for every class and exam. */
+.sy-subjects{grid-template-columns:repeat(auto-fit,minmax(130px,1fr));align-content:start}
+.sy-overall{align-self:start}
+.sy-school-scope{align-self:center;color:#aebbd3;font-size:11px}
+@media(max-width:700px){.sy-subjects{grid-template-columns:repeat(2,minmax(0,1fr))}}

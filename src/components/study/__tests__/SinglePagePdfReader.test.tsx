@@ -16,14 +16,7 @@ describe('single page PDF reader', () => {
     mocks.getPage.mockResolvedValue({ getViewport: () => ({ width: 600, height: 900 }), render: mocks.renderPage });
     mocks.getDocument.mockReturnValue({ promise: Promise.resolve({ numPages: 2, getPage: mocks.getPage }), destroy: vi.fn() });
     render(<SinglePagePdfReader title="Chapter" src="/api/ncert/book?src=x#page=1" onSettled={() => {}} />);
-    const pageLabel = await screen.findByText('Page 1 of 2');
-    // Fixed ink colors are intentional: light mode remaps slate-800 to a pale background.
-    expect(pageLabel.className).toContain('text-[#1e293b]');
-    for (const button of [screen.getByRole('button', { name: 'Previous page' }), screen.getByRole('button', { name: 'Next page' })]) {
-      expect(button.className).toContain('text-[#1e293b]');
-      expect(button.className).toContain('disabled:text-[#475569]');
-      expect(button.className).not.toContain('disabled:opacity-40');
-    }
+    await screen.findByText('Page 1 of 2');
     await waitFor(() => expect(mocks.getPage).toHaveBeenCalledWith(1));
     expect((screen.getByRole('button', { name: 'Previous page' }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(screen.getByRole('button', { name: 'Next page' }));
@@ -32,7 +25,7 @@ describe('single page PDF reader', () => {
     expect(screen.getAllByLabelText(/Chapter, page/)).toHaveLength(1);
     expect((screen.getByRole('button', { name: 'Next page' }) as HTMLButtonElement).disabled).toBe(true);
   });
-  it('fits the whole page to both dimensions and recomputes on resize', async () => {
+  it('fits width by default, supports zoom, fit page and expansion, and responds to resize', async () => {
     vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({} as never);
     let width = 824;
     let height = 524;
@@ -50,13 +43,23 @@ describe('single page PDF reader', () => {
     mocks.getDocument.mockReturnValue({ promise: Promise.resolve({ numPages: 1, getPage: mocks.getPage }), destroy: vi.fn() });
     render(<SinglePagePdfReader title="Fit" src="/book.pdf" onSettled={() => {}} />);
     const canvas = await screen.findByLabelText('Fit, page 1');
+    await waitFor(() => expect(parseFloat(canvas.style.width)).toBeCloseTo(800));
+    expect(parseFloat(canvas.style.height)).toBeCloseTo(1200);
+    fireEvent.click(screen.getByRole('button', { name: 'Zoom in' }));
+    await waitFor(() => expect(parseFloat(canvas.style.width)).toBeCloseTo(1000));
+    expect(screen.getByText('125%')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Fit page' }));
     await waitFor(() => expect(parseFloat(canvas.style.height)).toBeCloseTo(500));
-    expect(parseFloat(canvas.style.width)).toBeLessThanOrEqual(800);
+    fireEvent.click(screen.getByRole('button', { name: 'Full screen reader' }));
+    expect(screen.getByLabelText('Fit').className).toContain('pdf-reader-expanded');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByRole('button', { name: 'Full screen reader' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Fit width' }));
     width = 324;
     height = 624;
     act(() => resize());
     await waitFor(() => expect(parseFloat(canvas.style.width)).toBeCloseTo(300));
-    expect(parseFloat(canvas.style.height)).toBeLessThanOrEqual(600);
+    expect(parseFloat(canvas.style.height)).toBeCloseTo(450);
     vi.unstubAllGlobals();
   });
   it('proxies archived PDFs and offers browser fallback if loading fails', async () => {

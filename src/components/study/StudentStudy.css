@@ -11,3 +11,22 @@ html.light .ss-back{color:#1c5dc0}
 @media(max-width:600px){.ss-detail{padding:12px}}
 
 html.dark .ss-workspace:has(.ss-detail){background:#030e1e}
+/* Study overview is light-first; explicitly give the dark theme its own palette. */
+html.dark .ss-page,html.dark .ss-workspace{background:#050d1c;color:#edf4ff}
+html.dark .ss-heading h1,html.dark .ss-resource h2,html.dark .ss-live h2,html.dark .ss-quick h2,html.dark .ss-recent h2,html.dark .ss-live-empty strong,html.dark .ss-quick button span,html.dark .ss-activity-grid strong{color:#f1f6ff}
+html.dark .ss-heading p,html.dark .ss-resource p,html.dark .ss-resource-bottom span,html.dark .ss-live-empty p,html.dark .ss-quick button,html.dark .ss-activity-grid span:not(.ss-activity-icon),html.dark .ss-activity-grid small,html.dark .ss-empty{color:#a4b6d0}
+html.dark .ss-resource,html.dark .ss-live,html.dark .ss-quick,html.dark .ss-recent,html.dark .ss-search,html.dark .ss-subjects button,html.dark .ss-exam>button,html.dark .ss-exam-menu{background:#0b192b;border-color:#263a53;color:#d7e6fa;box-shadow:none}
+html.dark .ss-search input{color:#f1f6ff} html.dark .ss-search input::placeholder{color:#8aa0bd}
+html.dark .ss-subjects button.active{background:#1768e9;border-color:#1768e9;color:white}
+html.dark .ss-resource-bottom button{background:#102840;border-color:#2c75cd;color:#83c9ff}
+html.dark .ss-live-empty>div,html.dark .ss-activity-icon{background:#102b48;color:#77b8ff}
+html.dark .ss-recent-head button,html.dark .ss-browse,html.dark .ss-scope button{color:#65baff}
+html.dark .ss-scope{background:#10243b;color:#bdcee2;border-color:#2a4564}
+html.dark .ss-menu{color:#edf4ff} html.dark .ss-exam-menu strong{color:#91a8c5} html.dark .ss-exam-menu button{color:#d7e6fa} html.dark .ss-exam-menu button:hover{background:#19314d}
+
+html.dark .ss-page .th-sidebar{background:#081527;border-color:#263a53}
+html.dark .ss-page .th-nav button,html.dark .ss-profile{color:#dce9f9}
+html.dark .ss-page .th-nav button svg,html.dark .ss-profile small,html.dark .ss-page .th-close{color:#a5b9d4}
+html.dark .ss-page .th-nav button:hover{background:#102740}
+html.dark .ss-page .th-nav button.active{background:#133a64;color:#8bc9ff}
+html.dark .ss-page .th-nav button.active svg,html.dark .ss-profile em{color:#80c1ff}

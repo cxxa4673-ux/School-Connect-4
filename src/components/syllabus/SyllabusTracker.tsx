@@ -1,3 +1,4 @@
+import { mergeChapterProgress } from '../../lib/syllabusProgress';
 import React, { useEffect, useMemo, useState } from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
 import { getStorageMode } from '../../lib/config';
@@ -153,7 +154,7 @@ export const SyllabusTracker: React.FC = () => {
   }, [ownSyllabusRecord]);
   const withOwnProgress = (chapter: SyllabusChapter): SyllabusChapter => {
     const own = ownChaptersByKey.get(`${chapter.standardClass}|${chapter.subject}|${chapter.name}`);
-    return own ? { ...chapter, topics: own.topics, status: own.status } : chapter;
+    return own ? mergeChapterProgress(chapter, own) : chapter;
   };
 
   const examSubjects = useMemo(() => {

@@ -2548,6 +2548,38 @@ export async function toggleChatReaction(
   }
 }
 
+/** Unlike the generic cached fetch, an error here must not look like an empty
+ * list: successful empty results also remove groups whose access was revoked. */
+export async function fetchStudyGroupsRemote(): Promise<import('../types').StudyGroup[]> {
+  const supabase = getSupabase();
+  if (!supabase || !isBrowserOnline()) throw new Error('Group list unavailable offline.');
+  const rows: Record<string, unknown>[] = [];
+  for (let page = 0; page < 50; page++) {
+    const {data, error} = await supabase.from('study_groups').select('*').is('deleted_at', null).order('id', {ascending:true}).range(page * 1000, (page + 1) * 1000 - 1);
+    if (error) throw new Error(error.message);
+    rows.push(...(data || []));
+    if (!data || data.length < 1000) return rows.map(row => dbToRow<import('../types').StudyGroup>(row));
+  }
+  throw new Error('Group list is too large to load completely.');
+}
+
+/** Server-authoritative group operations. Missing migrations/errors are surfaced to the caller. */
+export async function createStudyGroupRemote(group: import('../types').StudyGroup): Promise<import('../types').StudyGroup> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('No backend configured.');
+  const { data, error } = await supabase.rpc('create_study_group', { p_id:group.id, p_name:group.name, p_subject:group.subject, p_description:group.description, p_private:group.isPrivate, p_exam:group.targetExam || null, p_code:group.joinCode });
+  if (error || !data) throw new Error(error?.message || 'Could not create the group.');
+  return dbToRow<import('../types').StudyGroup>(data);
+}
+
+export async function manageStudyGroupRemote(groupId: string, action: 'leave'|'remove'|'delete'|'announce', memberId?: string, text?: string): Promise<import('../types').StudyGroup | null> {
+  const supabase = getSupabase();
+  if (!supabase) throw new Error('No backend configured.');
+  const { data, error } = await supabase.rpc('manage_study_group', { p_group_id:groupId, p_action:action, p_member_id:memberId || null, p_text:text || null });
+  if (error || !data) throw new Error(error?.message || 'Could not update the group.');
+  return action === 'delete' ? null : dbToRow<import('../types').StudyGroup>(data);
+}
+
 /** Membership changes must pass the database's atomic, caller-scoped RPC. */
 export async function joinStudyGroup(code: string): Promise<import('../types').StudyGroup> {
   const supabase = getSupabase();

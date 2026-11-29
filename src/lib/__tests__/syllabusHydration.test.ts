@@ -92,8 +92,9 @@ describe('hydrateSyllabusChapter', () => {
 
   it('drops a row it cannot understand instead of guessing', () => {
     expect(hydrateSyllabusChapter({ id: 'x' })).toBeNull();
-    expect(hydrateSyllabusChapter({ id: 'x', subject: 'Economics', name: 'Demand', topics: [{ name: 'a' }] })).toBeNull();
-    expect(hydrateSyllabusChapter({ id: 'x', subject: 'Physics', name: 'Optics', topics: [] })).toBeNull();
+    expect(hydrateSyllabusChapter({ id: 'x', subject: 'Economics', name: 'Demand', topics: [{ name: 'a' }] })?.subject).toBe('Economics');
+    expect(hydrateSyllabusChapter({ id: 'x', subject: 'Physics', name: 'Optics', topics: [] })?.topics).toEqual([]);
+    expect(hydrateSyllabusChapter({ id: 'e', subject: 'English', name: 'Reading', topics: [] })?.subject).toBe('English');
   });
 
   it('hydrates junior/middle class Science chapters', () => {
