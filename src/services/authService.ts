@@ -136,6 +136,15 @@ export function clearSession(): void {
     if (!browserStore) continue;
     try {
       browserStore.removeItem(SESSION_KEY);
+      // One-shot navigation requests can contain a student's searches or deck
+      // names. Do not let a different account inherit them on a shared tab.
+      if (typeof sessionStorage !== 'undefined' && browserStore === sessionStorage) {
+        for (const key of [
+          'sc_last_ai_deck', 'sc_pending_pyq_open', 'sc_pending_revision_open',
+          'sc_pending_study_open', 'sc_pending_analytics_open', 'sc_ncert_subject_focus', 'sc_pending_parent_syllabus_child', 'sc_parent_active_child',
+          'sc:libraryFocus', 'sc:libraryManageIntent', 'sc:referenceBooksFocus',
+        ]) browserStore.removeItem(key);
+      }
       for (const storageKey of Object.keys(browserStore)) {
         if (storageKey.startsWith(FORM_DRAFT_KEY_PREFIX)) {
           browserStore.removeItem(storageKey);

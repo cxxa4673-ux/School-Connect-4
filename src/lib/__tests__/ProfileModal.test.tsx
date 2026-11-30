@@ -267,7 +267,7 @@ describe('ProfileModal', () => {
       fireEvent.click(screen.getByTitle('Edit Profile'));
 
       expect(sheet()).toBeTruthy();
-      if (role !== 'teacher') expect(screen.getByText('My School-Connect Profile')).toBeTruthy();
+      if (role !== 'teacher') expect(screen.getByText(role === 'parent' ? 'Parent Account & Preferences' : 'My School-Connect Profile')).toBeTruthy();
       expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
     });
 
@@ -691,6 +691,14 @@ describe('student profile settings workspace', () => {
     fireEvent.click(screen.getByRole('button', {name: 'Save Changes'}));
     expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({ name: 'New Name', enrolledExams: ['JEE Main', 'NEET UG'] }));
     expect(screen.getByText(/updated on this device/i)).toBeTruthy();
+  });
+  it('makes institution requests and pending invitations discoverable from the new settings', async () => {
+    state.currentUser = makeUser({ standardClass: 'Class 12', incomingInstitutionInvites: [{id:'invite', status:'pending', institutionName:'Verified School'}] as any });
+    render(<ThemeProvider><ProfileModal studentSettings /></ThemeProvider>);
+    fireEvent.click(screen.getByRole('button', { name: /Institution & invitations · Action needed/ }));
+    expect(await screen.findByLabelText('Institution code')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /View Institution \/ Respond/ })).toBeTruthy();
+    expect(document.activeElement?.id).toBe('student-profile-affiliation');
   });
   it('clears entrance exam tracks when a younger class is selected', () => {
     state.classes = ['Class 8', 'Class 11', 'Class 12'];

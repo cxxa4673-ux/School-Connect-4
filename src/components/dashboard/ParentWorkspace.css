@@ -1,0 +1,34 @@
+.parent-workspace{background:#faf6f0;color:#1e1b18;min-height:100%;padding:24px 28px 44px;font-family:Inter,system-ui,sans-serif}.parent-workspace-top{max-width:1200px;margin:0 auto 20px;display:flex;align-items:center;gap:10px}.parent-workspace-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.parent-workspace-notifications{max-width:1200px;margin:0 auto 20px}.parent-embedded{max-width:1200px;margin:auto;min-width:0}.parent-embedded h1:not(.sr-only){font-family:Georgia,serif;letter-spacing:-.025em}.parent-workspace-chat{display:flex;flex-direction:column;height:100%;min-height:0;padding-bottom:18px}.parent-workspace-chat .parent-embedded{width:100%;flex:1;min-height:0;border-radius:16px;overflow:hidden;border:1px solid #eae1d3}.parent-workspace-chat .parent-workspace-top{width:100%;flex:none}
+html.dark .parent-workspace{background:#101921;color:#f5f1e9}html.dark .parent-workspace-chat .parent-embedded{border-color:#34414a}
+/* Light parent skin for existing shared components; no role or data changes. */
+html.light .parent-embedded :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-900\/80,.bg-slate-900\/70,.bg-slate-900\/60,.bg-slate-900\/50,.bg-slate-950\/70,.bg-slate-950\/60,.bg-slate-950\/50,.bg-slate-950\/40,.bg-slate-800\/80,.bg-slate-800\/70,.bg-slate-800\/60,.bg-slate-800\/50){background-color:#fff;color:#292524}
+html.light .parent-embedded :is(.bg-gradient-to-r,.bg-gradient-to-br){background-image:none;background-color:#fff;color:#292524}
+html.light .parent-embedded :is(.border-slate-800,.border-slate-800\/80,.border-slate-800\/70,.border-slate-800\/60,.border-slate-700,.border-slate-700\/80,.border-slate-700\/60,.border-slate-700\/50){border-color:#eae1d3}
+html.light .parent-embedded :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:#57534e}
+html.light .parent-embedded :is(h1,h2,h3,h4,p,span,div,label,strong,th,td).text-white{color:#292524}
+html.light .parent-embedded :is(.text-emerald-200,.text-emerald-300,.text-emerald-400){color:#21764a}html.light .parent-embedded :is(.text-blue-200,.text-blue-300,.text-blue-400,.text-indigo-200,.text-indigo-300,.text-indigo-400){color:#315d95}html.light .parent-embedded :is(.text-amber-200,.text-amber-300,.text-amber-400){color:#956018}
+html.light .parent-embedded input:not([type=checkbox]):not([type=radio]),html.light .parent-embedded textarea,html.light .parent-embedded select{background:#fdfbf7;color:#292524;border-color:#e6dacc}
+html.light .parent-workspace-top button[data-variant=secondary]{background:white;border-color:#eae1d3;color:#292524}html.light .parent-workspace-top button[data-variant=ghost]{color:#292524}
+html.light .parent-embedded button[data-variant=ghost]{color:#44403c}html.light .parent-embedded button[data-variant=secondary]{background:#faf6f0;border-color:#eae1d3;color:#292524}
+html.light .parent-embedded button[data-variant=ghost][class*="bg-blue-600"],html.light .parent-embedded button[data-variant=ghost][class*="bg-emerald-600"],html.light .parent-embedded button[data-variant=ghost][class*="bg-indigo-600"]{color:white}
+@media(max-width:700px){.parent-workspace{padding:16px 14px 32px}.parent-workspace-top{flex-wrap:wrap}.parent-workspace-actions{gap:2px}.parent-workspace-chat{padding-bottom:12px}.parent-workspace-chat .parent-embedded{min-height:0}}
+html.light .parent-profile-dialog{background:#fff;border-color:#eae1d3;color:#292524;max-width:760px}html.dark .parent-profile-dialog{max-width:760px}
+html.light .parent-profile-dialog :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-950\/40,.bg-slate-900\/70,.bg-slate-800\/70){background-color:#faf6f0;color:#292524}
+html.light .parent-profile-dialog :is(.border-slate-800,.border-slate-700,.border-slate-700\/60){border-color:#eae1d3}
+html.light .parent-profile-dialog :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:#57534e}
+html.light .parent-profile-dialog :is(h1,h2,h3,h4,p,span,div,label,strong).text-white{color:#292524}
+html.light .parent-profile-dialog :is(.text-emerald-200,.text-emerald-300,.text-emerald-400){color:#21764a}
+html.light .parent-profile-dialog input:not([type=checkbox]):not([type=radio]),html.light .parent-profile-dialog textarea,html.light .parent-profile-dialog select{background:#fff;color:#292524;border-color:#e6dacc}
+html.light .parent-profile-dialog button[data-variant=secondary]{background:#faf6f0;border-color:#eae1d3;color:#292524}html.light .parent-profile-dialog button[data-variant=ghost]{color:#44403c}
+html.light .parent-embedded button[class*="bg-indigo-500/20"]{color:#3d347a}
+.parent-workspace-chat img{overflow:hidden;text-indent:-9999px;color:transparent}
+html.light .parent-profile-overview[data-profile-theme=light]{--pp-bg:#faf6f0;--pp-card:#fff;--pp-raised:#fdfbf7;--pp-ink:#292524;--pp-muted:#78716c;--pp-subtle:#57534e;--pp-line:#eae1d3;--pp-accent:#a66a19;--pp-accent-ink:#7c4d12;--pp-accent-soft:#fbead2}
+html.light .parent-profile-overview .parent-profile-edit,html.light .parent-profile-overview .parent-profile-edit span{color:#7c4d12}
+.parent-profile-overview img{overflow:hidden;text-indent:-9999px;color:transparent}
+html.light .parent-profile-overview .parent-profile-edit svg{color:#7c4d12}
+html.light .parent-profile-dialog button[class*="bg-blue-600"] :is(span,svg){color:white}
+
+.parent-result-actions{flex-wrap:wrap}.parent-result-actions button{flex:none}
+.parent-syllabus-count{min-width:60px;width:60px;height:60px}
+@media(max-width:700px){.parent-child-select{align-items:flex-start;flex-direction:column;min-width:0;width:100%}.parent-child-choices{flex-wrap:wrap;min-width:0;width:100%}.parent-child-choices button{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
+.parent-syllabus-count{min-width:68px;width:68px;height:68px;font-size:10px}

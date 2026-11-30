@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { FormulaBrowser } from './FormulaBrowser';
@@ -129,7 +130,7 @@ export const RevisionHub: React.FC = () => {
     <div className="revision-hub" data-testid="revision-hub">
       <header className="revision-hub-header">
         <div><h1>Revision Hub</h1><p>Targeted revision powered by your test &amp; practice mistakes</p></div>
-        <div className="revision-hub-actions"><span className="revision-target"><RotateCcw size={16}/>{examTargetLabel(currentExam)} Target</span><button type="button" onClick={() => setCurrentView('bookmarks')}><Bookmark size={16}/> Bookmarks ({bookmarks.length})</button><button type="button" onClick={() => triggerAIQuickPrompt(`Generate a 10-point high-yield formula revision sheet with tricks for ${currentExam} ${scopedSubjects.join(', ')}.`)}><Sparkles size={16}/> AI Formula Sheet</button></div>
+        <div className="revision-hub-actions"><span className="revision-target"><RotateCcw size={16}/>{examTargetLabel(currentExam)} Target</span><TemplateButton type="button" onClick={() => setCurrentView('bookmarks')}><Bookmark size={16}/> Bookmarks ({bookmarks.length})</TemplateButton><TemplateButton type="button" onClick={() => triggerAIQuickPrompt(`Generate a 10-point high-yield formula revision sheet with tricks for ${currentExam} ${scopedSubjects.join(', ')}.`)}><Sparkles size={16}/> AI Formula Sheet</TemplateButton></div>
       </header>
       <p className="revision-hub-context text-xs sm:text-sm">{examScope.covered ? <>{scopedChapters.length} chapter decks and {formulaCount} formulas available for {currentExam}.</> : showGeneral ? <>{scopedChapters.length} chapter decks and {formulaCount} formulas — general (JEE Main / NEET UG syllabus) material, not {currentExam}-specific.</> : <>Nothing bundled for {currentExam} yet — build your own revision sheet with AI, or open the general (JEE Main / NEET UG) material from the notice below.</>}</p>
       {seedNote && (
@@ -161,7 +162,7 @@ export const RevisionHub: React.FC = () => {
           ['mistakes', `Mistake Notebook${wrongCount > 0 ? ` (${wrongCount})` : ''}`],
           ['quick-quiz', '5-Min Rapid Drill'],
           ['shortnotes', `Short Notes (${scopedChapters.length})`],
-        ] as [RevisionTab, string][]).map(([key, label]) => <button key={key} type="button" aria-pressed={activeTab === key} data-testid={key === 'weak' ? 'revision-tab-weak' : undefined} onClick={() => openTab(key)}>{label}</button>)}
+        ] as [RevisionTab, string][]).map(([key, label]) => <TemplateButton key={key} type="button" aria-pressed={activeTab === key} data-testid={key === 'weak' ? 'revision-tab-weak' : undefined} onClick={() => openTab(key)}>{label}</TemplateButton>)}
       </nav>
 
       {/* 3. TAB CONTENT VIEWS */}

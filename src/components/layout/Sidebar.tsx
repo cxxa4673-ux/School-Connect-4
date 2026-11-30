@@ -77,7 +77,6 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
     institution,
     marketplaceItems,
     channels,
-    childDisplayName,
     childMirror,
     platformAdmin,
     platformAdminPreview,
@@ -725,7 +724,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
               <span>Child Mirror Mode</span>
             </div>
             <p className="text-xs text-slate-400 leading-snug">
-              Syncing live CBT attempts and study logs from <strong className="text-slate-200">{childDisplayName}</strong>.
+              View linked children's CBT attempts and study logs.
             </p>
           </div>
         )}

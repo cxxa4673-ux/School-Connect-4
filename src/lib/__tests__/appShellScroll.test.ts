@@ -69,13 +69,14 @@ describe('app shell: sidebar and dashboard scroll independently', () => {
     expect(files).not.toContain('min-width: 1200px'); // no fixed page width
   });
 
-  it('the parent dashboard has no horizontal-scroll utilities and swaps cards for its wide table', () => {
-    const text = readFileSync(join(process.cwd(), 'src/components/dashboard/ParentDashboard.tsx'), 'utf8');
-    expect(text).not.toMatch(/overflow-x-(?:auto|scroll)/);
-    expect(text).toContain('mt-4 flex min-w-0 flex-wrap items-center gap-2'); // child switcher wraps instead of scrolling
-    expect(text).toContain('grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4');
-    expect(text).toContain('xl:hidden'); // tappable scorecards on narrow screens
-    expect(text).toContain('table-fixed'); // fixed, wrapping table on wide screens
+  it('the parent scorecards confine their wide table to a keyboard-reachable scroller', () => {
+    const dashboard = readFileSync(join(process.cwd(), 'src/components/dashboard/ParentDashboard.tsx'), 'utf8');
+    const scores = readFileSync(join(process.cwd(), 'src/components/dashboard/ParentScorecards.tsx'), 'utf8');
+    const styles = readFileSync(join(process.cwd(), 'src/components/dashboard/ParentScorecards.css'), 'utf8');
+    expect(dashboard).not.toMatch(/overflow-x-(?:auto|scroll)/);
+    expect(scores).toContain('className="ps-table-scroll" tabIndex={0} role="region"');
+    expect(scores).toContain('Swipe horizontally to see all result details.');
+    expect(styles).toContain('.ps-table-scroll{overflow-x:auto}');
   });
 
   it('the shared syllabus view wraps subject filters instead of scrolling sideways', () => {

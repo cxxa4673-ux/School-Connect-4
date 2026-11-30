@@ -18,6 +18,7 @@ const state = vi.hoisted(() => ({
   unlinkChild: vi.fn(),
   refreshLinkStatus: vi.fn(),
   testAttempts: [] as TestAttempt[],
+  tests: [] as any[],
   studentSyllabusRecords: [] as any[],
   childMirror: {} as Record<string, any>,
   viewAttemptResult: vi.fn(),
@@ -29,9 +30,11 @@ const state = vi.hoisted(() => ({
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
 vi.mock('../../../lib/config', () => ({ getStorageMode: () => 'local' }));
 vi.mock('../../../services/aiService', () => ({ getProgressReport: vi.fn() }));
+vi.mock('../../../services/learnerClassroomService', () => ({ fetchLearnerClassroom: vi.fn().mockResolvedValue({ok: true, data: { student: {id:'student-1', name:'Aarav'}, campus: null, batch: null, attendance: [], timetable: [], assignments: [], marks: [], submissions: [] }}) }));
 vi.mock('../../settings/NotificationSettings', () => ({ NotificationSettings: () => null }));
 
 import { getProgressReport } from '../../../services/aiService';
+import { fetchLearnerClassroom } from '../../../services/learnerClassroomService';
 import { ParentDashboard } from '../ParentDashboard';
 
 const parent = () => ({
@@ -94,6 +97,9 @@ const linkChild = () => {
 };
 
 beforeEach(() => {
+  sessionStorage.clear();
+  state.tests = [];
+  vi.mocked(fetchLearnerClassroom).mockReset().mockResolvedValue({ok: true, data: { student: {id:'student-1', name:'Aarav'}, campus: null, batch: null, attendance: [], timetable: [], assignments: [], marks: [], submissions: [] }});
   state.currentUser = parent();
   state.sendChildLinkRequest.mockReset().mockResolvedValue({ ok: true, message: 'Link request sent — waiting for the student to accept.' });
   state.cancelChildLinkRequest.mockReset().mockResolvedValue({ ok: true, message: 'Request cancelled.' });
@@ -125,10 +131,8 @@ describe('Parent dashboard', () => {
   it('opens as a clear dashboard with honest empty states and all four sections', () => {
     mount();
 
-    expect(screen.getByRole('heading', { name: /Your child’s learning hub/i })).toBeTruthy();
     expect(screen.getByRole('heading', { name: 'Child Live Overview' })).toBeTruthy();
-    expect(screen.getByRole('heading', { name: 'Link your child to get started' })).toBeTruthy();
-    expect(screen.getByLabelText('Child’s School-Connect ID')).toBeTruthy();
+    expect(screen.getByText('No child linked yet.')).toBeTruthy();
     for (const label of ['Open Overview', 'Open AI reports', 'Open Scorecards', 'Open Link child']) {
       expect(screen.getByRole('button', { name: label })).toBeTruthy();
     }
@@ -148,6 +152,7 @@ describe('Parent dashboard', () => {
 
   it('sends a real child-link request and shows the returned status', async () => {
     mount();
+    fireEvent.click(screen.getByRole('button', { name: 'Open Link child' }));
     fireEvent.change(screen.getByLabelText('Child’s School-Connect ID'), {
       target: { value: 'SC-STU-2048' },
     });
@@ -161,7 +166,8 @@ describe('Parent dashboard', () => {
     linkChild();
     mount();
 
-    expect(await screen.findByRole('heading', { name: 'Aarav Student’s learning overview' })).toBeTruthy();
+    expect(await screen.findByRole('heading', { name: 'Child Live Overview' })).toBeTruthy();
+    expect(screen.getByText('Aarav Student')).toBeTruthy();
     expect(screen.getAllByText('85%').length).toBeGreaterThan(0);
     expect(screen.getByText('1 of 2 topics complete')).toBeTruthy();
 
@@ -188,5 +194,127 @@ describe('Parent dashboard', () => {
     expect(await screen.findByRole('heading', { name: 'Aarav progress report' })).toBeTruthy();
     expect(state.setCurrentView).toHaveBeenCalledWith('parent-reports');
     expect(getProgressReport).toHaveBeenCalledWith('Aarav Student', [attempt], syllabus, 'parent');
+  });
+});
+
+describe('redesigned parent overview', () => {
+  it('renders real classroom data, filters assignments and changes children without retaining the previous child', async () => {
+    const { fetchLearnerClassroom } = await import('../../../services/learnerClassroomService');
+    const day = (await import('../../../lib/appDate')).dateInAppZone();
+    const dayOfWeek = (await import('../../../lib/learnerCampus')).weekdayIndex();
+    const payload = (name: string, title: string) => ({
+      student: { id: name, name }, campus: { name: `${name} School`, code: 'SC-INS-1234' }, batch: { id: 'b1', name: 'Class A' },
+      attendance: [{ date: day, status: 'present' }],
+      timetable: [{ id: 'p1', dayOfWeek, periodNo: 1, subject: 'Physics', teacherName: 'Teacher', room: '', startTime: '08:00', endTime: '09:00' }],
+      assignments: [{ id: 'a1', title, subject: 'Physics', type: 'Homework', instructions: '', setOn: day, dueDate: null, criteria: [], createdAt: day }],
+      marks: [], submissions: [],
+    });
+    vi.mocked(fetchLearnerClassroom).mockImplementation(async (_profile, childId) => ({ok: true, data: childId === 'SC-STU-2048' ? payload('First', 'First homework') : payload('Second', 'Second homework')}));
+    state.currentUser = { ...parent(), linkedChildIds: ['SC-STU-2048','SC-STU-2049'], sentChildRequests: [{ status:'accepted', studentSchoolConnectId:'SC-STU-2049', childName:'Second Child' }] };
+    state.childMirror = { 'SC-STU-2048': { testAttempts: [attempt], syllabus }, 'SC-STU-2049': { testAttempts: [], syllabus: [] } };
+    mount();
+    expect(await screen.findByText('First School')).toBeTruthy();
+    expect(screen.getByText('First homework')).toBeTruthy();
+    expect(screen.getByText('1/1 marked days present')).toBeTruthy();
+    expect(screen.getByText('Teacher')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Submitted' }));
+    expect(screen.queryByText('First homework')).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+    fireEvent.change(screen.getByLabelText('Choose child'), { target: { value: 'SC-STU-2049' } });
+    expect(await screen.findByText('Second School')).toBeTruthy();
+    expect(screen.getByText('Second homework')).toBeTruthy();
+    expect(screen.queryByText('First homework')).toBeNull();
+    expect(screen.queryByText('Ray Optics Mock')).toBeNull();
+    expect(fetchLearnerClassroom).toHaveBeenLastCalledWith(expect.objectContaining({ id:'parent-1' }), 'SC-STU-2049');
+    fireEvent.click(screen.getByRole('button', { name: 'View Syllabus Progress' }));
+    expect(state.setCurrentView).toHaveBeenCalledWith('syllabus');
+    expect(JSON.parse(sessionStorage.getItem('sc_pending_parent_syllabus_child') || '{}')).toEqual({ parentId:'parent-1', childId:'SC-STU-2049' });
+  });
+
+  it('shows missing classroom sources as unavailable instead of inventing status', async () => {
+    vi.mocked(fetchLearnerClassroom).mockResolvedValueOnce({ ok:true, data: {
+      student:{id:'student-1', name:'Aarav'}, campus:{code:'SC-INS-1',name:'School'}, batch:{id:'b1',name:'Class A'},
+      attendance:[], timetable:[], assignments:[{id:'a1',title:'Worksheet',subject:'Maths',type:'Homework',instructions:'',setOn:'2026-11-01',dueDate:null,criteria:[],createdAt:'2026-11-01'}],
+      marks:[], submissions:[], missing:['attendance','timetable','submissions'],
+    }});
+    linkChild(); mount();
+    expect(await screen.findByText('Status unavailable')).toBeTruthy();
+    expect(screen.getByText('Attendance unavailable')).toBeTruthy();
+    expect(screen.getByText('Timetable unavailable.')).toBeTruthy();
+    expect(screen.queryByRole('button', { name:'Pending' })).toBeNull();
+  });
+
+  it('surfaces classroom failures and retries without inventing records', async () => {
+    const { fetchLearnerClassroom } = await import('../../../services/learnerClassroomService');
+    vi.mocked(fetchLearnerClassroom).mockResolvedValueOnce({ ok:false, message:'Classroom unavailable.' });
+    linkChild(); mount();
+    expect(await screen.findByText('Classroom unavailable.')).toBeTruthy();
+    expect(screen.getByText('Attendance unavailable')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name:'Refresh class details' }));
+    await waitFor(() => expect(fetchLearnerClassroom).toHaveBeenCalledTimes(2));
+  });
+});
+
+
+describe('redesigned parent scorecards', () => {
+  it('renders real scores, catalogue types, search, filters and the original full-result action', () => {
+    linkChild();
+    const other = { ...attempt, id:'a2', testId:'unknown', testTitle:'Chemistry quiz', score:18, maxScore:20, accuracy:90, percentile:null, aiAnalysis:undefined };
+    state.childMirror['SC-STU-2048'].testAttempts = [attempt, other];
+    state.tests = [{ id:'test-ray-1', testType:'Full Mock' }];
+    mount('tests');
+    expect(screen.getByRole('heading', {name:'CBT Test Scorecards'})).toBeTruthy();
+    expect(screen.getByText('18/20')).toBeTruthy();
+    expect(screen.getByText('88%')).toBeTruthy();
+    expect(screen.getByText('Lens maker formula')).toBeTruthy();
+    expect(screen.getByText('91 %ile')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Full Mock'}));
+    expect(screen.getByText('Ray Optics Mock')).toBeTruthy();
+    expect(screen.queryByText('Chemistry quiz')).toBeNull();
+    fireEvent.click(screen.getByRole('button', {name:'All Tests'}));
+    fireEvent.change(screen.getByLabelText('Search tests'), {target:{value:'chemistry'}});
+    expect(screen.getByText('Chemistry quiz')).toBeTruthy();
+    expect(screen.queryByText('Ray Optics Mock')).toBeNull();
+    fireEvent.click(screen.getByRole('button', {name:'Open full result for Chemistry quiz'}));
+    expect(state.viewAttemptResult).toHaveBeenCalledWith(other);
+  });
+  it('handles an unlinked parent and preserves the authorized selected child across remounts', () => {
+    const empty = mount('tests');
+    expect(screen.getAllByText('Link a child to see their results.').length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', {name:'Link a child'}));
+    expect(state.setCurrentView).toHaveBeenCalledWith('parent-link');
+    empty.unmount();
+    state.currentUser = {...parent(), linkedChildIds:['SC-STU-2048','SC-STU-2049'], sentChildRequests:[{status:'accepted',studentSchoolConnectId:'SC-STU-2049',childName:'Second Child'}]};
+    state.childMirror = {'SC-STU-2048':{testAttempts:[attempt], syllabus}, 'SC-STU-2049':{testAttempts:[{...attempt,id:'second',testTitle:'Second result'}],syllabus:[]}};
+    const first = mount();
+    fireEvent.change(screen.getByLabelText('Choose child'), {target:{value:'SC-STU-2049'}});
+    first.unmount();
+    mount('tests');
+    expect((screen.getByLabelText('Choose child') as HTMLSelectElement).value).toBe('SC-STU-2049');
+    expect(screen.getByText('Second result')).toBeTruthy();
+    expect(screen.queryByText('Ray Optics Mock')).toBeNull();
+  });
+});
+
+
+describe('redesigned family access', () => {
+  it('keeps refresh, pending cancellation, rejected retry, unlink and child switching', async () => {
+    linkChild();
+    state.currentUser.sentChildRequests = [
+      { id:'pending-1', childId:'SC-STU-2049', status:'pending' },
+      { id:'rejected-1', childId:'SC-STU-2050', status:'rejected' },
+    ];
+    const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
+    mount('link');
+    expect(screen.getByRole('heading', {name:'Linked Children & Family Access'})).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', {name:'Refresh the linked children'}));
+    await waitFor(() => expect(state.refreshLinkStatus).toHaveBeenCalled());
+    fireEvent.click(screen.getByRole('button', {name:'Cancel the request to SC-STU-2049'}));
+    await waitFor(() => expect(state.cancelChildLinkRequest).toHaveBeenCalledWith('pending-1'));
+    fireEvent.click(screen.getByRole('button', {name:'Send the link request to SC-STU-2050 again'}));
+    await waitFor(() => expect(state.sendChildLinkRequest).toHaveBeenCalledWith('SC-STU-2050'));
+    fireEvent.click(screen.getByRole('button', {name:'Unlink Aarav Student'}));
+    await waitFor(() => expect(state.unlinkChild).toHaveBeenCalledWith('SC-STU-2048'));
+    confirm.mockRestore();
   });
 });

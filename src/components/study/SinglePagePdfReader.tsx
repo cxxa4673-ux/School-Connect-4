@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useRef, useState } from 'react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import { Maximize2, Minimize2, Minus, Plus } from 'lucide-react';
@@ -119,7 +120,7 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
     <div ref={reader} className={`pdf-reader ${expanded ? 'pdf-reader-expanded' : ''}`} role={expanded ? 'dialog' : undefined} aria-modal={expanded ? true : undefined} aria-label={title}>
       {failed ? (
         <>
-          {expanded && <button type="button" onClick={() => setExpanded(false)}>Exit full screen</button>}
+          {expanded && <TemplateButton type="button" onClick={() => setExpanded(false)}>Exit full screen</TemplateButton>}
           <p role="alert" className="p-3 text-sm text-[#1e293b]">Single-page reader could not load this PDF. Browser viewer is shown instead; its page layout depends on your browser. <a href={src} target="_blank" rel="noopener noreferrer" className="underline">Open PDF in new tab</a>.</p>
           <iframe title={title} src={`${src.split('#')[0]}#page=1&view=Fit`} referrerPolicy="no-referrer" className="w-full h-[65vh] bg-white" />
         </>
@@ -127,17 +128,17 @@ export function SinglePagePdfReader({ src, title, onSettled }: {
         <>
           <div className="pdf-toolbar" role="toolbar" aria-label="PDF reader controls">
             <div className="pdf-control-group">
-              <button type="button" onClick={() => setPage(p => p - 1)} disabled={!document || page <= 1}>Previous page</button>
+              <TemplateButton type="button" onClick={() => setPage(p => p - 1)} disabled={!document || page <= 1}>Previous page</TemplateButton>
               <span aria-live="polite">Page {page} of {document?.numPages ?? '…'}</span>
-              <button type="button" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</button>
+              <TemplateButton type="button" onClick={() => setPage(p => p + 1)} disabled={!document || page >= document.numPages}>Next page</TemplateButton>
             </div>
             <div className="pdf-control-group">
-              <button type="button" aria-label="Zoom out" disabled={!document || zoom <= 0.5} onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.25) * 100) / 100))}><Minus size={16} /></button>
+              <TemplateButton type="button" aria-label="Zoom out" disabled={!document || zoom <= 0.5} onClick={() => setZoom(z => Math.max(0.5, Math.round((z - 0.25) * 100) / 100))}><Minus size={16} /></TemplateButton>
               <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-              <button type="button" aria-label="Zoom in" disabled={!document || zoom >= 3} onClick={() => setZoom(z => Math.min(3, Math.round((z + 0.25) * 100) / 100))}><Plus size={16} /></button>
-              <button type="button" aria-pressed={fit === 'width'} onClick={() => { setFit('width'); setZoom(1); }}>Fit width</button>
-              <button type="button" aria-pressed={fit === 'page'} onClick={() => { setFit('page'); setZoom(1); }}>Fit page</button>
-              <button type="button" onClick={() => setExpanded(v => !v)} aria-label={expanded ? 'Exit full screen reader' : 'Full screen reader'}>{expanded ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{expanded ? 'Exit full screen' : 'Full screen'}</span></button>
+              <TemplateButton type="button" aria-label="Zoom in" disabled={!document || zoom >= 3} onClick={() => setZoom(z => Math.min(3, Math.round((z + 0.25) * 100) / 100))}><Plus size={16} /></TemplateButton>
+              <TemplateButton type="button" aria-pressed={fit === 'width'} onClick={() => { setFit('width'); setZoom(1); }}>Fit width</TemplateButton>
+              <TemplateButton type="button" aria-pressed={fit === 'page'} onClick={() => { setFit('page'); setZoom(1); }}>Fit page</TemplateButton>
+              <TemplateButton type="button" onClick={() => setExpanded(v => !v)} aria-label={expanded ? 'Exit full screen reader' : 'Full screen reader'}>{expanded ? <Minimize2 size={16}/> : <Maximize2 size={16}/>}<span>{expanded ? 'Exit full screen' : 'Full screen'}</span></TemplateButton>
             </div>
           </div>
           <div ref={pageArea} className="pdf-page-area" tabIndex={0} aria-label="PDF page, scroll to read">

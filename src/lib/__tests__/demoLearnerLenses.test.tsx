@@ -16,7 +16,7 @@
  * camelCase conversion, role tabs) fails here.
  */
 import { describe, expect, it, beforeEach, afterEach, vi } from 'vitest';
-import { act, cleanup } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 
 vi.mock('../../services/analytics', () => ({ trackEvent: vi.fn(), initAnalytics: vi.fn() }));
 
@@ -82,7 +82,7 @@ describe('demo student lens — every learner screen has real rows', () => {
   it('opens on a full dashboard, a book store with stock and a chat with threads', async () => {
     await bootLens('student');
     const dash = mainText();
-    expect(dash, 'dashboard did not render').toMatch(/Prep Dashboard|Daily Prep Streak/i);
+    expect(dash, 'dashboard did not render').toMatch(/Welcome back|Prep Dashboard|Daily Prep Streak/i);
     // A demo dashboard with 0% and 0/490 was the visible symptom.
     expect(dash).not.toMatch(/Syllabus Completion0%0\s*\/\s*490/);
     assertCleanScreen();
@@ -132,14 +132,15 @@ describe('demo student lens — every learner screen has real rows', () => {
     // demo had was the seven sample rows.
     await goToView('analytics' as never);
     const analytics = mainText();
-    expect(analytics).toMatch(/PYQ coverage/i);
+    expect(analytics).toMatch(/Question bank coverage|PYQ coverage/i);
     expect(analytics).not.toMatch(/PYQ coverage0%of 7/i);
 
     // The PYQ explorer used to open on an empty bank: the demo shipped only the
     // seven sample questions the app already had.
     await goToView('pyq' as never);
-    const pyq = mainText();
-    expect(pyq).toMatch(/Ray Optics|Current Electricity|Integrals|Solutions/i);
+    expect(mainText()).toMatch(/Physics.*Chapters/i);
+    fireEvent.click(screen.getAllByRole('button', { name: /Explore Chapters/i })[0]);
+    expect(mainText()).toMatch(/Ray Optics|Current Electricity|Integrals|Solutions/i);
 
     await goToView('institutes' as never);
     const directory = mainText();
@@ -152,7 +153,7 @@ describe('demo parent lens — the child is linked and named', () => {
   it('shows the child by name, with scorecards and a ready progress report', async () => {
     await bootLens('parent');
     const mirror = mainText();
-    expect(mirror).toMatch(/Parent dashboard/i);
+    expect(mirror).toMatch(/Child Live Overview/i);
     // "No child linked yet" was a real regression: a link poll that began on the
     // owner account wrote its (empty) list over the persona's children.
     expect(mirror).not.toMatch(/No child linked yet/i);

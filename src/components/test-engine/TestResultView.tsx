@@ -200,7 +200,7 @@ export const TestResultView: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className={`flex items-center gap-3 ${isParentViewer ? 'parent-result-actions' : ''}`}>
             {testConfig && !isParentViewer && (
               <Button variant="ghost"
                 onClick={() => startCBTTest(testConfig)}

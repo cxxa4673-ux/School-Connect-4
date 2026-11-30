@@ -110,7 +110,8 @@ async function acceptEnrollmentInvite(studentCode: string) {
   // Affiliation status was deliberately removed from the dashboard surface so
   // a prep screen does not turn into an institution-link card. The same
   // consent flow remains available from the student's profile.
-  fireEvent.click(await screen.findByRole('button', { name: /Edit profile .*\(top bar\)/i }, { timeout: 15000 }));
+  fireEvent.click(await screen.findByRole('button', { name: 'Open profile' }, { timeout: 15000 }));
+  fireEvent.click(await screen.findByRole('button', { name: /Institution & invitations/ }));
   fireEvent.click(await screen.findByRole('button', { name: /View Institution \/ Respond/ }, { timeout: 15000 }));
   fireEvent.click(await screen.findByRole('button', { name: /Approve/ }));
   await waitFor(() => expect(document.body.textContent).toMatch(/now enrolled at/));
@@ -926,7 +927,8 @@ describe('institution join request consent', () => {
     cleanup();
     await signIn('join.student@example.com');
     await boot();
-    fireEvent.click(await screen.findByRole('button', { name: /Edit profile for .*top bar/ }, { timeout: 15000 }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Open profile' }, { timeout: 15000 }));
+    fireEvent.click(await screen.findByRole('button', { name: /Institution & invitations/ }));
     const input = await screen.findByRole('textbox', { name: 'Institution code' });
     fireEvent.change(input, { target: { value: institution.schoolConnectId } });
     fireEvent.click(screen.getByRole('button', { name: 'Verify institution' }));

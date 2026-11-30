@@ -1,3 +1,5 @@
+import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
+import { peekParentSyllabusChild, takeParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
 import { mergeChapterProgress } from '../../lib/syllabusProgress';
 import React, { useEffect, useMemo, useState } from 'react';
 import { userFacingMessage } from '../../lib/userFacingError';
@@ -13,6 +15,7 @@ import { primarySubject } from '../../lib/teacherSubject';
 import { ChapterLinks } from '../study/ChapterLinks';
 import { Button } from '../ui/Button';
 import { isDemoUser } from '../../lib/userScope';
+import { currentDemoSchool } from '../../lib/demoLocalStore';
 
 export const SyllabusTracker: React.FC = () => {
   const {
@@ -93,19 +96,28 @@ export const SyllabusTracker: React.FC = () => {
   });
 
   // For Parent View: select child (empty = first linked child; never a hardcoded ID)
-  const [selectedChildId, setSelectedChildId] = useState<string>(
-    currentUser.linkedChildIds?.[0] || ''
-  );
+  const [selectedChildId, setSelectedChildId] = useState<string>(() => {
+    const accepted = (currentUser.sentChildRequests || []).filter(r => r.status === 'accepted').map(r => r.studentSchoolConnectId || r.childId || '');
+    const allowed = [...(currentUser.linkedChildIds || []), ...accepted];
+    return currentUser.role === 'parent' ? peekParentSyllabusChild(currentUser.id, allowed) || getParentChild(currentUser.id, allowed) || allowed[0] || '' : '';
+  });
+  useEffect(() => {
+    if (currentUser.role === 'parent') {
+      const accepted = (currentUser.sentChildRequests || []).filter(r => r.status === 'accepted').map(r => r.studentSchoolConnectId || r.childId || '');
+      takeParentSyllabusChild(currentUser.id, [...(currentUser.linkedChildIds || []), ...accepted]);
+    }
+  }, [currentUser.id, currentUser.role]);
   // Keep the highlight truthful when the roster changes after mount (a link
   // accepted while this screen is open used to leave `selectedChildId` stale
   // at '' with no button highlighted — M4).
   useEffect(() => {
     if (currentUser.role !== 'parent') return;
-    const codes = (currentUser.linkedChildIds || []).map((c) => (c || '').trim().toUpperCase());
+    const accepted = (currentUser.sentChildRequests || []).filter(r => r.status === 'accepted').map(r => r.studentSchoolConnectId || r.childId || '');
+    const codes = [...(currentUser.linkedChildIds || []), ...accepted].map((c) => (c || '').trim().toUpperCase());
     setSelectedChildId((prev) =>
       prev && codes.includes(prev.trim().toUpperCase()) ? prev : codes[0] || ''
     );
-  }, [currentUser.role, currentUser.linkedChildIds]);
+  }, [currentUser.role, currentUser.linkedChildIds, currentUser.sentChildRequests]);
 
   // For Teacher View: selected student for deep inspect (empty = first record)
   const [selectedStudentForTeacher, setSelectedStudentForTeacher] = useState<string>('');
@@ -253,7 +265,9 @@ export const SyllabusTracker: React.FC = () => {
         const code = (rawCode || '').trim().toUpperCase();
         if (!/^SC-STU-\d+$/.test(code) || seen.has(code)) return;
         seen.add(code);
-        out.push({ code, name: (name || '').trim() || code });
+        const recordName = studentSyllabusRecords.find(r => (r.schoolConnectId || '').trim().toUpperCase() === code)?.studentName;
+        const demoName = isDemoUser(currentUser) ? currentDemoSchool()?.profiles.find(p => p.role === 'student' && p.schoolConnectId?.trim().toUpperCase() === code)?.name : undefined;
+        out.push({ code, name: (name || recordName || demoName || '').trim() || code });
       };
       for (const r of currentUser.sentChildRequests || []) {
         if (r.status === 'accepted') push(r.studentSchoolConnectId || r.childId, r.childName);
@@ -268,13 +282,9 @@ export const SyllabusTracker: React.FC = () => {
 
     // linkedChildIds holds SC-ID codes — match the record's code field (the old
     // check compared codes against the internal user-id field and never hit).
-    const linkedChildRecords = studentSyllabusRecords.filter((rec) =>
-      currentUser.linkedChildIds?.some(
-        (c) => c.trim().toUpperCase() === (rec.schoolConnectId || '').trim().toUpperCase()
-      )
+    const activeChildRecord = studentSyllabusRecords.find(
+      (r) => (r.schoolConnectId || '').trim().toUpperCase() === activeCode
     );
-    const activeChildRecord =
-      linkedChildRecords.find((r) => (r.schoolConnectId || '').trim().toUpperCase() === activeCode) || linkedChildRecords[0];
 
     // NH1: local mode reads the LINKED CHILD's on-device bucket (childMirror),
     // exactly like ParentDashboard — the old `|| syllabus` fallback rendered
@@ -309,7 +319,7 @@ export const SyllabusTracker: React.FC = () => {
 
     // Display identity: roster (server-stamped on accept) first, then the
     // record name, then the global fallback. Never a blank "completed by".
-    const displayChildName = (activeRosterName && activeRosterName !== activeCode ? activeRosterName : '') || activeChildRecord?.studentName || (activeCode || childDisplayName);
+    const displayChildName = (activeRosterName && activeRosterName !== activeCode ? activeRosterName : '') || activeChildRecord?.studentName || (activeCode || 'No child linked');
     const displayChildFirst = displayChildName.split(' ')[0] || displayChildName;
     // Local subject cards derive from the mirrored chapters (the record's
     // subjectProgress only exists in Supabase mode).
@@ -348,7 +358,7 @@ export const SyllabusTracker: React.FC = () => {
               {displayChildName}'s Academic Syllabus Tracker
             </h1>
             <p className="text-xs text-slate-300">
-              Chapter completion, micro-topic milestones and subject preparedness for {activeChildRecord?.targetExam || examTargetLabel(currentExam)}.
+              Chapter completion, micro-topic milestones and subject preparedness{activeChildRecord?.targetExam ? ` for ${activeChildRecord.targetExam}` : ''}.
             </p>
           </div>
 
@@ -357,7 +367,7 @@ export const SyllabusTracker: React.FC = () => {
               <span className="text-xs text-slate-400 block">Total Completed</span>
               <span className="text-2xl font-black text-emerald-400">{childSyllabusPercent}%</span>
             </div>
-            <div className="w-12 h-12 rounded-full border-4 border-emerald-500 flex items-center justify-center font-bold text-xs text-white">
+            <div className="parent-syllabus-count w-12 h-12 rounded-full border-4 border-emerald-500 flex items-center justify-center font-bold text-xs text-white">
               {completedTopics}/{totalTopics}
             </div>
           </div>
@@ -379,9 +389,9 @@ export const SyllabusTracker: React.FC = () => {
 
         {/* Child Selector & Quick Actions */}
         <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800">
-          <div className="flex items-center gap-2">
+          <div className="parent-child-select flex items-center gap-2">
             <span className="text-xs font-bold text-slate-400">Monitoring Student:</span>
-            <div className="flex items-center gap-2">
+            <div className="parent-child-choices flex items-center gap-2">
               {roster.length === 0 ? (
                 <Button variant="ghost"
                   onClick={() => setCurrentView('parent-link')}
@@ -394,14 +404,14 @@ export const SyllabusTracker: React.FC = () => {
                 roster.map((child) => (
                   <Button variant="ghost"
                     key={child.code}
-                    onClick={() => setSelectedChildId(child.code)}
+                    onClick={() => { setSelectedChildId(child.code); rememberParentChild(currentUser.id, child.code); }}
                     className={`px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-2 transition ${
                       activeCode === child.code
                         ? 'bg-emerald-600 text-white shadow-sm'
                         : 'bg-slate-800 text-slate-400 hover:text-slate-200'
                     }`} stateful>
                     <User className="w-3.5 h-3.5" />
-                    <span>{child.name} ({child.code})</span>
+                    <span>{child.name === child.code ? child.code : `${child.name} (${child.code})`}</span>
                   </Button>
                 ))
               )}
@@ -444,7 +454,7 @@ export const SyllabusTracker: React.FC = () => {
             // NH1: local cards derive from the child's mirrored chapters — the
             // record's subjectProgress only exists with a live server.
             const local = isLocalMirror ? localSubjectStats(sub) : null;
-            const subData = activeChildRecord?.subjectProgress[sub];
+            const subData = activeChildRecord?.subjectProgress?.[sub];
             const pct = local ? local.pct : subData?.percentage || 0;
             const doneCount = local ? local.done : subData?.completedTopics || 0;
             const totalCount = local ? local.total : subData?.totalTopics || 0;

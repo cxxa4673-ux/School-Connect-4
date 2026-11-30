@@ -46,7 +46,7 @@ const OWNER_EMAIL = 'demo.owner@example.com';
 const LENS_MARKER: Record<DemoLens, RegExp> = {
   admin: /Campus dashboard|at a glance|Invite a student/i,
   teacher: /Faculty Dashboard|Faculty Overview|My Batches/i,
-  student: /Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
+  student: /Welcome back|Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
   parent: /Child Live Overview|Link child to view details/i,
 };
 

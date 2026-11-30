@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import './BookDetailsDialog.css';
@@ -528,17 +529,17 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
         <div className="bs-header"><div><h1>Book Store</h1><p>Buy and browse study books and materials</p></div>
           <label className="bs-search"><Search size={20}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books, authors, topics..." aria-label="Book Store me dhoondo" /></label>
           <div className="bs-wallet"><Wallet size={27}/><span>Wallet Balance<strong>Unavailable</strong></span></div>
-          <button className="bs-cart" disabled title="Cart is not available; books can be purchased directly"><ShoppingCart size={22}/> My Cart</button>
-          <button className="bs-profile" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)}>{avatarSrc(currentUser?.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt="" /> : <span>{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</span>}<ChevronDown size={18}/></button>
+          <TemplateButton className="bs-cart" disabled title="Cart is not available; books can be purchased directly"><ShoppingCart size={22}/> My Cart</TemplateButton>
+          <TemplateButton className="bs-profile" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)}>{avatarSrc(currentUser?.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt="" /> : <span>{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</span>}<ChevronDown size={18}/></TemplateButton>
         </div>
-        <div className="bs-categories">{STORE_CATEGORIES.map(c => <button key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</button>)}</div>
-        <div className="bs-featured-head"><h2><Sparkles size={22}/> Featured Books</h2>{featuredItems.length > 4 && <button onClick={() => setShowAllFeatured(!showAllFeatured)}>{showAllFeatured ? 'Show Less' : 'View All'} <ChevronRight size={19}/></button>}</div>
-        {featuredItems.length ? <div className="bs-featured-wrap">{!showAllFeatured && featuredItems.length > 4 && <button className="bs-featured-arrow previous" aria-label="Previous featured books" disabled={featuredOffset === 0} onClick={() => setFeaturedOffset(Math.max(0, featuredOffset - 4))}><ChevronLeft size={20}/></button>}<div className="bs-featured">{(showAllFeatured ? featuredItems : featuredItems.slice(featuredOffset, featuredOffset + 4)).map(item => <button key={item.id} onClick={() => openDetail(item)} className="bs-featured-card"><span className="bs-cover"><BookOpen size={34}/></span><span><strong>{item.title}</strong><small>{item.authorName || 'School Connect'}</small><b>{priceIsUnreadable(item.price) ? 'Price unavailable' : formatPrice(item.price)}</b><span className="bs-featured-cta"><ShoppingCart size={15}/> View details</span></span></button>)}</div>{!showAllFeatured && featuredItems.length > 4 && <button className="bs-featured-arrow next" aria-label="Next featured books" disabled={featuredOffset + 4 >= featuredItems.length} onClick={() => setFeaturedOffset(Math.min(featuredOffset + 4, featuredItems.length - 4))}><ChevronRight size={20}/></button>}</div> : <div className="bs-featured-empty">No featured books available right now.</div>}
-        <section className="bs-resale" aria-labelledby="bs-resale-title"><div className="bs-resale-left"><span className="bs-resale-icon"><Tag size={32}/></span><div><h2 id="bs-resale-title">Meri Books / Bikri</h2><p>Give your books a second life.</p><small>Student resale is not available yet.</small></div></div><div className="bs-resale-action"><strong>Sell your old books</strong><p>Student listings are not currently supported.</p><button disabled title="Student resale is not available"><Tag size={18}/> Sell My Books <ChevronRight size={17}/></button></div><BookOpen className="bs-resale-art" size={90}/></section>
-        <div className="bs-free-head"><h2><Gift size={22}/> Free Resources</h2>{freeItems.length > 5 && <button onClick={() => setShowAllFree(!showAllFree)}>{showAllFree ? 'Show Less' : 'View All'} <ChevronRight size={19}/></button>}</div>
-        {freeItems.length ? <div className="bs-free-grid">{(showAllFree ? freeItems : freeItems.slice(0, 5)).map(item => <article className="bs-free-card" key={item.id}><div><span className="bs-free-icon"><FileText size={29}/></span><span><strong>{item.title}</strong><small>Free · {item.contentType}</small></span></div><button onClick={() => openDetail(item)} aria-label={`View free resource: ${item.title}`}>View resource <ChevronRight size={16}/></button></article>)}</div> : <div className="bs-featured-empty">No free resources match these filters.</div>}
+        <div className="bs-categories">{STORE_CATEGORIES.map(c => <TemplateButton key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</TemplateButton>)}</div>
+        <div className="bs-featured-head"><h2><Sparkles size={22}/> Featured Books</h2>{featuredItems.length > 4 && <TemplateButton onClick={() => setShowAllFeatured(!showAllFeatured)}>{showAllFeatured ? 'Show Less' : 'View All'} <ChevronRight size={19}/></TemplateButton>}</div>
+        {featuredItems.length ? <div className="bs-featured-wrap">{!showAllFeatured && featuredItems.length > 4 && <TemplateButton className="bs-featured-arrow previous" aria-label="Previous featured books" disabled={featuredOffset === 0} onClick={() => setFeaturedOffset(Math.max(0, featuredOffset - 4))}><ChevronLeft size={20}/></TemplateButton>}<div className="bs-featured">{(showAllFeatured ? featuredItems : featuredItems.slice(featuredOffset, featuredOffset + 4)).map(item => <TemplateButton key={item.id} onClick={() => openDetail(item)} className="bs-featured-card"><span className="bs-cover"><BookOpen size={34}/></span><span><strong>{item.title}</strong><small>{item.authorName || 'School Connect'}</small><b>{priceIsUnreadable(item.price) ? 'Price unavailable' : formatPrice(item.price)}</b><span className="bs-featured-cta"><ShoppingCart size={15}/> View details</span></span></TemplateButton>)}</div>{!showAllFeatured && featuredItems.length > 4 && <TemplateButton className="bs-featured-arrow next" aria-label="Next featured books" disabled={featuredOffset + 4 >= featuredItems.length} onClick={() => setFeaturedOffset(Math.min(featuredOffset + 4, featuredItems.length - 4))}><ChevronRight size={20}/></TemplateButton>}</div> : <div className="bs-featured-empty">No featured books available right now.</div>}
+        <section className="bs-resale" aria-labelledby="bs-resale-title"><div className="bs-resale-left"><span className="bs-resale-icon"><Tag size={32}/></span><div><h2 id="bs-resale-title">Meri Books / Bikri</h2><p>Give your books a second life.</p><small>Student resale is not available yet.</small></div></div><div className="bs-resale-action"><strong>Sell your old books</strong><p>Student listings are not currently supported.</p><TemplateButton disabled title="Student resale is not available"><Tag size={18}/> Sell My Books <ChevronRight size={17}/></TemplateButton></div><BookOpen className="bs-resale-art" size={90}/></section>
+        <div className="bs-free-head"><h2><Gift size={22}/> Free Resources</h2>{freeItems.length > 5 && <TemplateButton onClick={() => setShowAllFree(!showAllFree)}>{showAllFree ? 'Show Less' : 'View All'} <ChevronRight size={19}/></TemplateButton>}</div>
+        {freeItems.length ? <div className="bs-free-grid">{(showAllFree ? freeItems : freeItems.slice(0, 5)).map(item => <article className="bs-free-card" key={item.id}><div><span className="bs-free-icon"><FileText size={29}/></span><span><strong>{item.title}</strong><small>Free · {item.contentType}</small></span></div><TemplateButton onClick={() => openDetail(item)} aria-label={`View free resource: ${item.title}`}>View resource <ChevronRight size={16}/></TemplateButton></article>)}</div> : <div className="bs-featured-empty">No free resources match these filters.</div>}
         <section className="bs-payments"><ShieldCheck size={25}/><div><strong>Payment information</strong><p>Available payment options are shown during checkout. Paid orders may require confirmation.</p></div></section>
-        <div className="bs-catalog-head" id="bs-all-books"><h2>Browse Books</h2><button onClick={() => setCurrentView('study' as never)}>My Study ↗</button></div>
+        <div className="bs-catalog-head" id="bs-all-books"><h2>Browse Books</h2><TemplateButton onClick={() => setCurrentView('study' as never)}>My Study ↗</TemplateButton></div>
       </> : null}
       <div className={studentDesign ? "bs-filter-panel" : "rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5"}>
         {!studentDesign && <>
@@ -883,7 +884,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
       {openItem && (
         <div className="book-detail-overlay" onMouseDown={(e) => { if (e.target === e.currentTarget) setOpenItem(null); }}>
           <AccessibleDialog className="book-detail-dialog" aria-label={openItem.title} onClose={() => setOpenItem(null)}>
-            <button type="button" className="book-detail-close" aria-label="Band karo" onClick={() => setOpenItem(null)}><X size={20}/></button>
+            <TemplateButton type="button" className="book-detail-close" aria-label="Band karo" onClick={() => setOpenItem(null)}><X size={20}/></TemplateButton>
             <div className="book-detail-top">
               <div className="book-detail-cover" aria-hidden="true">
                 <span className="book-detail-cover-kind">{openItem.contentType}</span>
@@ -902,7 +903,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                 <div className="book-detail-actions">
                 {isOwned(openItem) ? (
                   <>
-                    <button
+                    <TemplateButton
                       type="button"
                       onClick={() => void openFile(openItem)}
                       className="book-detail-primary"
@@ -910,8 +911,8 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                     >
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                       File kholo ↗
-                    </button>
-                    <button
+                    </TemplateButton>
+                    <TemplateButton
                       type="button"
                       onClick={() => {
                         setOpenItem(null);
@@ -920,7 +921,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                       className="book-detail-secondary"
                     >
                       Meri Study me padho
-                    </button>
+                    </TemplateButton>
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
@@ -983,7 +984,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                         dobara kharid sakte ho.
                       </p>
                     )}
-                    <button
+                    <TemplateButton
                       type="button"
                       onClick={() => void handleGet(openItem)}
                       className="book-detail-primary"
@@ -992,7 +993,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                       {priceIsUnreadable(openItem.price) ? 'Price unavailable' : storeBadge(openItem).kind === 'free'
                         ? 'Free me lo'
                         : `Kharido ${formatPrice(openItem.price)}`}
-                    </button>
+                    </TemplateButton>
                   </>
                 )}
                 </div>
@@ -1008,7 +1009,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                 return <><p className="book-detail-written-label">Students ne kya likha</p><ul className="book-detail-review-list">{written.slice(0,3).map(r => <li key={r.id}><span className="book-detail-avatar" aria-hidden="true">{(r.userName || 'S').slice(0,1).toUpperCase()}</span><div><strong>{r.userName || 'Student'}</strong> <span className="book-detail-stars" aria-label={`${r.rating} out of 5 stars`}>{'★'.repeat(Math.max(1, Math.min(5, r.rating)))}</span> <time>{dateInAppZoneFromIso(r.createdAt)}</time><p>{r.text}</p></div></li>)}</ul></>;
               })()}
               {isOwned(openItem) && canReview(orders, reviews, openItem.id, currentUser?.id || '') ? (
-                <div className="book-detail-review-form"><p>Rate this resource</p><div className="book-detail-star-buttons">{[1,2,3,4,5].map(n => <button key={n} type="button" onClick={() => setStars(n)} aria-label={`${n} star`} aria-pressed={stars === n}><Star size={20} fill={n <= stars ? 'currentColor' : 'none'}/></button>)}</div><input value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder="Kaisi lagi? (optional)" aria-label="Review likho"/><button type="button" className="book-detail-primary" onClick={() => submitReview(openItem)} disabled={stars < 1}>Rating bhejo</button></div>
+                <div className="book-detail-review-form"><p>Rate this resource</p><div className="book-detail-star-buttons">{[1,2,3,4,5].map(n => <TemplateButton key={n} type="button" onClick={() => setStars(n)} aria-label={`${n} star`} aria-pressed={stars === n}><Star size={20} fill={n <= stars ? 'currentColor' : 'none'}/></TemplateButton>)}</div><input value={reviewText} onChange={e => setReviewText(e.target.value)} placeholder="Kaisi lagi? (optional)" aria-label="Review likho"/><TemplateButton type="button" className="book-detail-primary" onClick={() => submitReview(openItem)} disabled={stars < 1}>Rating bhejo</TemplateButton></div>
               ) : <p className="book-detail-review-note">{isOwned(openItem) ? 'Aapki rating darj ho chuki hai — dhanyavaad!' : 'Rating wahi de sakta hai jisne ye book li ho.'}</p>}
             </section>
           </AccessibleDialog>

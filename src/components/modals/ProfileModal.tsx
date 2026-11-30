@@ -251,6 +251,14 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
   // Editable profile draft + the admin's institution draft.
   const [isEditing, setIsEditing] = useState(false);
   const [advancedStudentProfile, setAdvancedStudentProfile] = useState(false);
+  const [openAffiliation, setOpenAffiliation] = useState(false);
+  useEffect(() => {
+    if (!advancedStudentProfile || !openAffiliation) return;
+    const target = document.getElementById('student-profile-affiliation');
+    target?.scrollIntoView?.({ block: 'start' });
+    target?.focus({ preventScroll: true });
+    setOpenAffiliation(false);
+  }, [advancedStudentProfile, openAffiliation]);
   const [draft, setDraft] = useState<UserProfile>(currentUser);
   const [instDraft, setInstDraft] = useState<Institution>(institution);
   const [savedFlash, setSavedFlash] = useState(false);
@@ -1283,6 +1291,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
       retrySync={savedFlash && getStorageMode() === 'supabase' && statuses.includes('error') ? () => updateUserProfile({}) : undefined}
       onClose={() => setIsProfileModalOpen(false)}
       onAdvanced={() => { setAdvancedStudentProfile(true); }}
+      onInstitution={() => { setOpenAffiliation(true); setAdvancedStudentProfile(true); }}
       securityContent={accountSecurity} deleteContent={accountErasure}
       onHistory={() => { setIsProfileModalOpen(false); setCurrentView('history'); }}
       onLogout={() => void logoutAccount()}
@@ -1297,7 +1306,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
         onClose={() => setIsProfileModalOpen(false)}
         dismissible={!(deleteLoading || deleteSending || pwLoading || linkBusy)}
         data-profile-theme={role === 'student' ? theme : undefined}
-        className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'student' ? 'student-profile-dialog' : role === 'teacher' ? 'teacher-profile-dialog' : ''}`}
+        className={`safe-area-pb max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-slate-700 bg-slate-900 p-4 space-y-5 shadow-2xl animate-scaleUp sm:my-auto sm:max-h-none sm:rounded-2xl sm:p-6 ${role === 'student' ? 'student-profile-dialog' : role === 'teacher' ? 'teacher-profile-dialog' : role === 'parent' ? 'parent-profile-dialog' : ''}`}
       >
         <div className="mx-auto -mt-1 h-1 w-10 rounded-full bg-slate-600 sm:hidden" aria-hidden="true" />
         {/* Header — hidden for teacher since TeacherProfileOverview has its own hero */}
@@ -1306,10 +1315,10 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
             <div className="flex items-center gap-2">
               <User className="w-5 h-5 text-blue-400" />
               <h2 className="text-sm font-bold text-white">
-                My School-Connect Profile
+                {role === 'parent' ? 'Parent Account & Preferences' : 'My School-Connect Profile'}
               </h2>
             </div>
-            {role === 'student' && studentSettings && <button type="button" onClick={() => setAdvancedStudentProfile(false)} className="text-xs text-blue-400">Back to settings</button>}
+            {role === 'student' && studentSettings && <Button variant="ghost" size="sm" type="button" onClick={() => setAdvancedStudentProfile(false)} className="text-xs text-blue-400">Back to settings</Button>}
             <Button variant="ghost"
               onClick={() => setIsProfileModalOpen(false)}
               aria-label="Close profile"
@@ -2894,7 +2903,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
           </div>
         )}
 
-        <AffiliationPanel allowRequest />
+        <div id="student-profile-affiliation" tabIndex={-1}><AffiliationPanel allowRequest /></div>
 
         {accountSecurity}
         {accountErasure}

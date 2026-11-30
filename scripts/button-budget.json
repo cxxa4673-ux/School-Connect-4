@@ -20,7 +20,6 @@
   "src/components/institution/InstitutionUi.tsx": 4,
   "src/components/preparation/CustomTestBuilderDesk.tsx": 4,
   "src/components/social/FriendsViewDesk.tsx": 14,
-  "src/components/social/StudyGroupsViewDesk.tsx": 12,
   "src/components/store/BookStoreDesk.tsx": 10,
   "src/components/store/SellerPanelDesk.tsx": 1,
   "src/components/store/StoreSellerDesk.tsx": 9,

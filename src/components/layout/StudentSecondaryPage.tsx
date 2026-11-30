@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React from 'react';
 import { Menu, Moon, Sparkles, Sun, UserRound } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -43,14 +44,14 @@ export function StudentSecondaryPage({
       >
         <div className="student-secondary-menu-row">
           {/* StudentNavigationFrame forwards this to the one shared sidebar. */}
-          <button
+          <TemplateButton
             type="button"
             className="student-secondary-menu"
             aria-label="Open navigation"
             onClick={() => {}}
           >
             <Menu size={21} aria-hidden="true" />
-          </button>
+          </TemplateButton>
           <div className="student-secondary-actions">
             {showExam && (
               <select
@@ -84,7 +85,7 @@ export function StudentSecondaryPage({
               </select>
             )}
             {!NO_ASSISTANT_VIEWS.has(view) && (
-              <button
+              <TemplateButton
                 type="button"
                 className="student-secondary-action"
                 aria-label="Connect AI tutor"
@@ -92,10 +93,10 @@ export function StudentSecondaryPage({
                 onClick={() => setIsAIAssistantOpen(!isAIAssistantOpen)}
               >
                 <Sparkles size={18} aria-hidden="true" />
-              </button>
+              </TemplateButton>
             )}
             {theme && (
-              <button
+              <TemplateButton
                 type="button"
                 className="student-secondary-action"
                 aria-label={`Switch to ${theme.theme === 'dark' ? 'light' : 'dark'} theme`}
@@ -106,16 +107,16 @@ export function StudentSecondaryPage({
                 ) : (
                   <Moon size={18} aria-hidden="true" />
                 )}
-              </button>
+              </TemplateButton>
             )}
-            <button
+            <TemplateButton
               type="button"
               className="student-secondary-action"
               aria-label="Open profile"
               onClick={() => setIsProfileModalOpen(true)}
             >
               <UserRound size={18} aria-hidden="true" />
-            </button>
+            </TemplateButton>
           </div>
         </div>
         <div className="student-secondary-content">{children}</div>

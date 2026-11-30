@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useState } from 'react';
 import { Check, GraduationCap, Heart, MessageCircle, Search, UserPlus, Users, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -84,18 +85,18 @@ export function StudentAddChatModal({ initialTab, onClose, onCategoryChange }: {
       <header className="sac-header">
         <div className="sac-heading-icon"><UserPlus size={22} /></div>
         <div className="sac-heading"><h2 id="sac-title">Add to Doubt Chat</h2><p id="sac-description">Connect with people who can support your learning journey.</p></div>
-        <button type="button" className="sac-close" onClick={onClose} aria-label="Close add chat dialog"><X size={20} /></button>
+        <TemplateButton type="button" className="sac-close" onClick={onClose} aria-label="Close add chat dialog"><X size={20} /></TemplateButton>
       </header>
       <div className="sac-content">
         <div className="sac-tabs" role="group" aria-label="Choose a contact type">
-          {tabs.map(({ id, label, icon: Icon }) => <button key={id} type="button" disabled={busy} aria-pressed={tab === id} onClick={() => switchTab(id)} className={tab === id ? 'active' : ''}><Icon size={16} />{label}</button>)}
+          {tabs.map(({ id, label, icon: Icon }) => <TemplateButton key={id} type="button" disabled={busy} aria-pressed={tab === id} onClick={() => switchTab(id)} className={tab === id ? 'active' : ''}><Icon size={16} />{label}</TemplateButton>)}
         </div>
         {tab !== 'parent' ? <>
           <label className="sac-search"><Search size={18} /><span className="sr-only">Search by name, subject or School-Connect ID</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by name, subject or School-Connect ID" /></label>
           <div className="sac-list-heading"><div><h3>{tab === 'teacher' ? 'Teachers & mentors' : 'Classmates'}</h3><p>{demo ? 'Demo directory · Example contacts' : getStorageMode() === 'supabase' && tab === 'teacher' ? 'Browse available accounts · Subjects not shared in directory' : 'Browse available accounts'}</p></div></div>
           <div className="sac-list" aria-live="polite">
             {loading && <p className="sac-state">Loading directory…</p>}
-            {!loading && error && <div className="sac-state" role="alert">{error} <button onClick={() => setRetry(n => n + 1)}>Retry</button></div>}
+            {!loading && error && <div className="sac-state" role="alert">{error} <TemplateButton onClick={() => setRetry(n => n + 1)}>Retry</TemplateButton></div>}
             {!loading && !error && matches.length === 0 && <p className="sac-state">No {tab === 'teacher' ? 'teachers' : 'classmates'} found. You can also connect using their School-Connect ID below.</p>}
             {!loading && !error && matches.map(person => {
               const isConnected = connected(person);
@@ -103,15 +104,15 @@ export function StudentAddChatModal({ initialTab, onClose, onCategoryChange }: {
               return <div className="sac-person" key={person.id}>
                 <div className="sac-avatar">{person.avatar ? <img src={person.avatar} alt="" referrerPolicy="no-referrer" /> : <span>{person.name.charAt(0).toUpperCase()}</span>}{isOnline && <i title="Online" />}</div>
                 <div className="sac-person-info"><strong>{person.name}</strong><span>{person.detail}</span><small>{person.schoolConnectId}{isOnline ? ' · Online' : ''}</small></div>
-                <button type="button" className={isConnected ? 'sac-connected' : 'sac-connect'} disabled={busy} onClick={() => void connect(person.schoolConnectId)} aria-label={`${isConnected ? 'Open chat with' : 'Connect with'} ${person.name}`}>{isConnected ? <><Check size={15} /> Connected</> : <><UserPlus size={15} /> Connect</>}</button>
+                <TemplateButton type="button" className={isConnected ? 'sac-connected' : 'sac-connect'} disabled={busy} onClick={() => void connect(person.schoolConnectId)} aria-label={`${isConnected ? 'Open chat with' : 'Connect with'} ${person.name}`}>{isConnected ? <><Check size={15} /> Connected</> : <><UserPlus size={15} /> Connect</>}</TemplateButton>
               </div>;
             })}
           </div>
-          <div className="sac-id"><div><strong>Have a School-Connect ID?</strong><p>Enter it in the search field to open a chat directly.</p></div><button type="button" disabled={busy || !search.trim()} onClick={() => void connect()}>Connect by ID</button></div>
-        </> : <div className="sac-family"><div className="sac-family-icon"><Heart size={24} /></div><h3>{family ? 'Your family chat' : linked ? 'Your linked parent' : 'Connect with your parent'}</h3><p>{family ? `Open your conversation with ${family.title}.` : linked ? 'Start a conversation with your linked parent account.' : `Ask your parent to send a link request using your School-Connect ID (${currentUser.schoolConnectId || 'available in your profile'}), then accept it in your profile.`}</p><button className="sac-connect" type="button" disabled={busy} onClick={() => void connect()}><MessageCircle size={16} /> {family ? 'Open family chat' : 'Open linked parent chat'}</button></div>}
+          <div className="sac-id"><div><strong>Have a School-Connect ID?</strong><p>Enter it in the search field to open a chat directly.</p></div><TemplateButton type="button" disabled={busy || !search.trim()} onClick={() => void connect()}>Connect by ID</TemplateButton></div>
+        </> : <div className="sac-family"><div className="sac-family-icon"><Heart size={24} /></div><h3>{family ? 'Your family chat' : linked ? 'Your linked parent' : 'Connect with your parent'}</h3><p>{family ? `Open your conversation with ${family.title}.` : linked ? 'Start a conversation with your linked parent account.' : `Ask your parent to send a link request using your School-Connect ID (${currentUser.schoolConnectId || 'available in your profile'}), then accept it in your profile.`}</p><TemplateButton className="sac-connect" type="button" disabled={busy} onClick={() => void connect()}><MessageCircle size={16} /> {family ? 'Open family chat' : 'Open linked parent chat'}</TemplateButton></div>}
         {feedback && <p className="sac-feedback" role="alert">{feedback.message}</p>}
       </div>
-      <footer className="sac-footer"><span>Find your learning community on School-Connect</span><button type="button" onClick={onClose}>Close</button></footer>
+      <footer className="sac-footer"><span>Find your learning community on School-Connect</span><TemplateButton type="button" onClick={onClose}>Close</TemplateButton></footer>
     </AccessibleDialog>
   </div>;
 }

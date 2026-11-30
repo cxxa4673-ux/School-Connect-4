@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import { useState } from "react";
 import type { Question } from "../../types";
 import { useApp } from "../../context/AppContext";
@@ -161,14 +162,14 @@ function Builder({
     <div className="custom-test-builder" data-testid="custom-test-builder">
       <PrepSyncNotice />
       {embedded ? (
-        <button
+        <TemplateButton
           type="button"
           className="ctb-back"
           aria-label="Close custom test builder"
           onClick={onClose}
         >
           <ArrowLeft size={15} /> PYQs / Custom Test Builder
-        </button>
+        </TemplateButton>
       ) : (
         <div className="ctb-collapsed">
           <h2>Build your own practice test</h2>
@@ -277,14 +278,14 @@ function Builder({
                     ["single_correct", "Single correct"],
                     ["numerical", "Numerical Only"],
                   ].map(([value, label]) => (
-                    <button
+                    <TemplateButton
                       type="button"
                       key={value}
                       aria-pressed={config.questionType === value}
                       onClick={() => patch({ questionType: value })}
                     >
                       {label}
-                    </button>
+                    </TemplateButton>
                   ))}
                 </div>
                 <div className="ctb-fields ctb-two">
@@ -521,7 +522,7 @@ function Builder({
                     {templates.map((t) => (
                       <div key={t.id}>
                         <span>{String(t.data.name)}</span>
-                        <button
+                        <TemplateButton
                           type="button"
                           onClick={() => {
                             if (window.confirm("Delete this saved setup?"))
@@ -532,7 +533,7 @@ function Builder({
                           }}
                         >
                           Delete setup
-                        </button>
+                        </TemplateButton>
                       </div>
                     ))}
                   </details>
@@ -583,12 +584,12 @@ function Builder({
                   </dd>
                 </div>
               </dl>
-              <button type="button" className="ctb-primary" onClick={run}>
+              <TemplateButton type="button" className="ctb-primary" onClick={run}>
                 <Play size={15} /> Start custom test
-              </button>
-              <button type="button" className="ctb-save" onClick={save}>
+              </TemplateButton>
+              <TemplateButton type="button" className="ctb-save" onClick={save}>
                 <Bookmark size={15} /> Save setup
-              </button>
+              </TemplateButton>
               {message && (
                 <p role="status" className="ctb-message">
                   {message}

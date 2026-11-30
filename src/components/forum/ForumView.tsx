@@ -127,7 +127,7 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
               {forumThreads.reduce((n, t) => n + (t.replies?.length || 0), 0)} answers
             </span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Ask once, answered forever</h1>
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">{isParent ? 'Community Forum' : 'Ask once, answered forever'}</h1>
           <p className="text-xs text-slate-300 max-w-xl">
             Doubts that deserve a permanent answer go here: searchable, upvotable, and the asker marks the answer
             that solved it.

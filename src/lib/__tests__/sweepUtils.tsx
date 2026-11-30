@@ -83,7 +83,7 @@ export const boot = async () => {
 
 /** Role → home-view marker that proves the portal (not the login page) is up. */
 export const ROLE_MARKER: Record<string, RegExp> = {
-  student: /Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
+  student: /Welcome back|Launch Live CBT Mock Test|Solve PYQs|Daily Prep Streak/i,
   parent: /Child Live Overview|Link child to view details/i,
   teacher: /Faculty Dashboard|Faculty Overview|\+ Compose Test|My Batches/i,
   // The campus console is the Registrar template: its dashboard greets the
@@ -145,7 +145,16 @@ export function assertCleanScreen() {
     document.querySelector('[data-testid="view-error"]'),
     'a screen crashed into the contained view-error fallback'
   ).toBeNull();
-  expect(document.body.textContent, 'dead-end copy on screen').not.toMatch(DEAD_END_TEXT);
+  // A disabled resale action is explicitly labelled unavailable rather than
+  // leading users to a dead-end. Continue to flag any other unavailable copy.
+  const resale = document.querySelector('.bs-resale');
+  if (resale) {
+    const sell = Array.from(resale.querySelectorAll('button')).find((button) => /Sell My Books/i.test(button.textContent || ''));
+    expect(sell?.disabled, 'unsupported resale must not appear actionable').toBe(true);
+  }
+  const bodyCopy = document.body.textContent || '';
+  const copy = resale ? bodyCopy.replace('Student resale is not available yet.', '') : bodyCopy;
+  expect(copy, 'dead-end copy on screen').not.toMatch(DEAD_END_TEXT);
   assertLinksReal();
   // An id is a DOM-wide name: two elements sharing one break `label[for]`,
   // `aria-labelledby` and every `getElementById` (a modal that reuses its

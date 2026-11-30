@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
@@ -104,10 +105,9 @@ export const StudyGroupsView: React.FC = () => {
             </span>
             <span className="text-xs text-slate-400 font-mono">{studyGroups.length} group{studyGroups.length === 1 ? '' : 's'}</span>
           </div>
-          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">Groups you can actually run</h1>
+          <h1 className="text-xl sm:text-2xl font-black text-white mt-1">{currentUser.role === 'parent' ? 'Study Groups' : 'Groups you can actually run'}</h1>
           <p className="text-xs text-slate-300 max-w-xl">
-            A group has a join code, a member list, announcements and its own chat channel. Everything is saved to
-            your account, so it survives a refresh and follows you to another device.
+            {currentUser.role === 'parent' ? 'Groups shown here belong to your account, not your child’s account.' : 'A group has a join code, a member list, announcements and its own chat channel. Everything is saved to your account, so it survives a refresh and follows you to another device.'}
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -252,7 +252,7 @@ export const StudyGroupsView: React.FC = () => {
                   </div>
 
                   {isOwner && <div className="flex flex-wrap gap-2" aria-label={`Manage members of ${g.name}`}>
-                    {(g.members || []).filter(m => m.id !== currentUser.id).map(m => <button key={m.id} type="button" className="border border-rose-500/40 rounded px-2 py-1 text-xs text-rose-300" onClick={() => { if (window.confirm(`Remove ${m.name}? They can rejoin using the code or public listing.`)) void runAction(() => removeGroupMember(g.id, m.id), `${m.name} removed.`); }}>Remove {m.name}</button>)}
+                    {(g.members || []).filter(m => m.id !== currentUser.id).map(m => <TemplateButton key={m.id} type="button" className="border border-rose-500/40 rounded px-2 py-1 text-xs text-rose-300" onClick={() => { if (window.confirm(`Remove ${m.name}? They can rejoin using the code or public listing.`)) void runAction(() => removeGroupMember(g.id, m.id), `${m.name} removed.`); }}>Remove {m.name}</TemplateButton>)}
                   </div>}
 
                   {/* announcements */}
