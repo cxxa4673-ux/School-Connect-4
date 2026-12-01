@@ -184,6 +184,9 @@ const StudentFriends = lazy(() =>
 const StudentStudyGroups = lazy(() =>
   import('./components/social/StudentStudyGroups').then((m) => ({ default: m.StudentStudyGroups }))
 );
+const ParentStudyGroups = lazy(() =>
+  import('./components/social/ParentStudyGroups').then((m) => ({ default: m.ParentStudyGroups }))
+);
 const StudyGroupsView = lazy(() =>
   import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView }))
 );
@@ -513,7 +516,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'friends':
       return isDeskBody ? <FriendsViewDesk /> : <FriendsView />;
     case 'study-groups':
-      return isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
+      return currentUser?.role === 'parent' ? <ParentStudyGroups /> : isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
       return isDeskBody ? <ForumViewDesk /> : <ForumView />;
     // ----- Legal -----

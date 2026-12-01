@@ -1,0 +1,20 @@
+/** @vitest-environment jsdom */
+import React from 'react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { StudyGroup } from '../../../types';
+const state = vi.hoisted(() => ({ currentUser:{id:'parent',role:'parent'}, studyGroups:[] as StudyGroup[], openGroupChat:vi.fn() }));
+vi.mock('../../../context/AppContext', () => ({ useApp:()=>({currentUser:state.currentUser}) }));
+vi.mock('../../../context/StudyContext', () => ({ useStudy:()=>state }));
+vi.mock('../StudyGroupsView', () => ({ StudyGroupsView:()=> <div>Original group management</div> }));
+import { ParentStudyGroups } from '../ParentStudyGroups';
+const group = (over:Partial<StudyGroup> = {}):StudyGroup => ({ id:'g1',userId:'owner',name:'Parent group',subject:'Physics',description:'',joinCode:'SECRET',isPrivate:true,memberIds:['owner','parent'],members:[{id:'owner',name:'Real Owner',avatar:'',role:'teacher'}],announcements:[{id:'a1',text:'Actual announcement',authorName:'Teacher',at:'2026-10-02T10:00:00Z'}],createdAt:'2026-10-01',...over });
+beforeEach(()=>{state.currentUser={id:'parent',role:'parent'};state.studyGroups=[group(),group({id:'child',name:'Child private group',userId:'child',memberIds:['child']})];state.openGroupChat.mockReset();});
+afterEach(cleanup);
+describe('parent study groups',()=>{
+ it('shows only the parent account memberships and real metadata',()=>{render(<ParentStudyGroups/>);expect(screen.getByRole('heading',{name:'Parent group'})).toBeTruthy();expect(screen.queryByText('Child private group')).toBeNull();expect(screen.getByText('2 members')).toBeTruthy();expect(screen.getByText('Owner: Real Owner')).toBeTruthy();expect(screen.getByText(/not your child’s account/)).toBeTruthy();expect(screen.getByText(/group memberships and activity aren’t available/)).toBeTruthy();expect(screen.queryByText('SECRET')).toBeNull();});
+ it('opens actual announcements in an accessible dialog and handles escape',()=>{render(<ParentStudyGroups/>);fireEvent.click(screen.getByRole('button',{name:/View activity/}));const modal=screen.getByRole('dialog',{name:'Activity for Parent group'});expect(within(modal).getByText('Actual announcement')).toBeTruthy();expect(within(modal).getByText(/Teacher/)).toBeTruthy();fireEvent.keyDown(document,{key:'Escape'});expect(screen.queryByRole('dialog')).toBeNull();});
+ it('shows an honest no-announcement state, opens chat, and retains management',()=>{state.studyGroups=[group({announcements:[]})];render(<ParentStudyGroups/>);fireEvent.click(screen.getByRole('button',{name:'Open chat'}));expect(state.openGroupChat).toHaveBeenCalledWith('g1');fireEvent.click(screen.getByRole('button',{name:/View activity/}));expect(screen.getByText('No announcements have been posted for this group.')).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Close activity'}));fireEvent.click(screen.getByRole('button',{name:/Manage groups/}));expect(screen.getByText('Original group management')).toBeTruthy();fireEvent.click(screen.getByRole('button',{name:'Groups overview'}));expect(screen.getByRole('heading',{name:'Parent group'})).toBeTruthy();});
+ it('hides a selected group if access is lost',()=>{const {rerender}=render(<ParentStudyGroups/>);fireEvent.click(screen.getByRole('button',{name:/View activity/}));state.studyGroups=[];rerender(<ParentStudyGroups/>);expect(screen.queryByRole('dialog')).toBeNull();expect(screen.getByText('No study groups yet')).toBeTruthy();state.studyGroups=[group()];rerender(<ParentStudyGroups/>);expect(screen.queryByRole('dialog')).toBeNull();});
+ it('handles invalid announcement dates and does not offer a non-member chat',()=>{state.studyGroups=[group({userId:'parent',memberIds:[],announcements:[{id:'a',text:'Announcement',authorName:'',at:'invalid'}]})];render(<ParentStudyGroups/>);expect(screen.queryByRole('button',{name:'Open chat'})).toBeNull();fireEvent.click(screen.getByRole('button',{name:/View activity/}));expect(screen.getByText(/Date unavailable/)).toBeTruthy();});
+});
