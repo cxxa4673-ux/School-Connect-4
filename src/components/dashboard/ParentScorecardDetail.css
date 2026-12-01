@@ -1,0 +1,26 @@
+.parent-scorecard-detail { --pd-card:#fdfbf7; --pd-raised:#fff; --pd-line:#eae1d3; --pd-ink:#1e1b18; --pd-muted:#6b655e; color:var(--pd-ink); }
+html.dark .parent-scorecard-detail { --pd-card:#1a2732; --pd-raised:#25333d; --pd-line:#34414a; --pd-ink:#f5f1e9; --pd-muted:#bbc4c9; }
+.pd-heading { display:flex; align-items:flex-start; justify-content:space-between; flex-wrap:wrap; gap:16px; }
+.parent-scorecard-detail .pd-heading h1 { font-size:32px; font-weight:700; line-height:1.2; overflow-wrap:anywhere; }
+.pd-heading p { font-size:14px; color:var(--pd-muted); margin-top:6px; }
+.pd-actions { display:flex; align-items:center; flex-wrap:wrap; gap:8px; }
+.parent-embedded .parent-scorecard-detail .pd-actions button[data-variant=secondary] { background:#fbead2; color:#5c3a0e; border-color:#e8d0aa; }
+html.dark .parent-embedded .parent-scorecard-detail .pd-actions button[data-variant=secondary] { background:#4c3a20; color:#ffdfa4; border-color:#755936; }
+.pd-metrics { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:22px; }
+.pd-metric { min-width:0; display:flex; align-items:center; gap:14px; padding:16px; border:1px solid; border-radius:16px; }
+.pd-orange { background:#fdeee0; border-color:#f5d6b8; color:#7b4015; }.pd-green { background:#e6f6ec; border-color:#c6ebd4; color:#24583b; }.pd-blue { background:#eaf2fc; border-color:#cce0f8; color:#2b4c7e; }.pd-purple { background:#f2ecfa; border-color:#dfd2f4; color:#4c3384; }
+.pd-metric-icon { flex:none; display:grid; place-items:center; width:44px; height:44px; border-radius:50%; background:#ffffffc9; }
+.pd-metric h2 { font-size:12px; font-weight:600; }.pd-metric strong { display:block; font-size:22px; line-height:1.2; margin-top:4px; overflow-wrap:anywhere; }
+.pd-attempted { margin-top:10px; font-size:12px; color:var(--pd-muted); }
+.pd-breakdowns { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; }
+.pd-card { min-width:0; padding:24px; border:1px solid var(--pd-line); border-radius:16px; background:var(--pd-card); }
+.pd-card h2 { font-size:19px; font-weight:700; color:var(--pd-ink); margin:0 0 18px; }
+.pd-subjects { display:grid; gap:12px; }.pd-subject { padding:16px; border:1px solid var(--pd-line); border-radius:12px; background:var(--pd-raised); }
+.pd-subject>div:first-child { display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; font-size:14px; }.pd-subject span { color:var(--pd-muted); }
+.pd-track { height:10px; background:#eae5dd; border-radius:20px; overflow:hidden; margin-top:12px; }.pd-track .pd-bar { display:block; height:100%; border-radius:20px; background:#9ad9a8; }.pd-track .pd-bar-1 { background:#c7a8e8; }.pd-track .pd-bar-2 { background:#9dc3eb; }
+.pd-chart { position:relative; width:208px; max-width:100%; aspect-ratio:1; margin:8px auto 20px; }.pd-chart svg { width:100%; height:100%; transform:rotate(-90deg); }.pd-chart>div { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }.pd-chart strong { font-size:23px; }.pd-chart span { font-size:12px; color:var(--pd-muted); }
+.pd-legend { list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:16px; padding:0; margin:0; font-size:12px; color:var(--pd-ink); }.pd-legend li { display:flex; align-items:center; gap:6px; }.pd-dot { width:12px; height:12px; border-radius:50%; background:#a5dfb2; }.pd-dot-1 { background:#c7a8e8; }.pd-dot-2 { background:#9dc3eb; }.pd-empty { font-size:14px; color:var(--pd-muted); }
+.pd-legend-fallback { justify-content:flex-start; margin-top:16px; }
+@media(max-width:1000px) { .pd-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:640px) { .parent-scorecard-detail .pd-heading h1 { font-size:26px; }.pd-metrics { gap:10px; }.pd-metric { padding:12px; gap:8px; }.pd-metric-icon { width:34px; height:34px; }.pd-metric strong { font-size:18px; }.pd-attempted { margin-top:10px; font-size:12px; color:var(--pd-muted); }
+.pd-breakdowns { grid-template-columns:1fr; }.pd-card { padding:18px; }.pd-subject { padding:12px; }.pd-actions { width:100%; }.pd-actions button { white-space:normal; } }

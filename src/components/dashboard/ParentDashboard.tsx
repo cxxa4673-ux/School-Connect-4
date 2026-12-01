@@ -1,30 +1,21 @@
 import { logger } from '../../lib/logger';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { getProgressReport, ProgressReportResponse } from '../../services/aiService';
 import { getStorageMode } from '../../lib/config';
 import { exportProgressReport, ProgressReportInput } from '../../utils/pdfExport';
 import { shareToWhatsApp } from '../../utils/whatsappShare';
-import { TrendingUp, Award, CircleCheck as CheckCircle2, TriangleAlert as AlertTriangle, Sparkles, Link2, ChartBar as BarChart2, Heart, MessageSquare, BookOpen, RefreshCw, Download, Share2, RotateCcw, Users, X, LayoutDashboard, Target, CalendarDays, ChevronRight, UserPlus } from 'lucide-react';
-import {
-  PageLoadFade,
-  AnimatedCard,
-  StaggerList,
-  StaggerItem,
-} from '../ui/animations';
 import { displayError, forViewer, userFacingMessage } from '../../lib/userFacingError';
 import { isDemoUser } from '../../lib/userScope';
 import { currentDemoSchool } from '../../lib/demoLocalStore';
-import { appToday, formatAppDate } from '../../lib/appDate';
+import { appToday } from '../../lib/appDate';
 import { buildDemoProgressReport } from '../../lib/demoParentReport';
-// Shared button vocabulary: five colour variants, one geometry (issue 3).
-import { Button } from '../ui/Button';
 import { ParentOverview } from './ParentOverview';
 import { ParentScorecards } from './ParentScorecards';
+import { ParentProgressGuard } from './ParentProgressGuard';
 import { ParentLink } from './ParentLink';
 import { getParentChild, rememberParentChild } from '../../lib/parentActiveChild';
 import { requestParentSyllabusChild } from '../../lib/parentSyllabusHandoff';
-import { Chip } from '../ui/Chip';
 
 type ParentTab = 'overview' | 'reports' | 'link' | 'tests';
 
@@ -70,6 +61,9 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
    * indistinguishable from "still working".
    */
   const [reportError, setReportError] = useState<string | null>(null);
+  const reportRequest = useRef(0);
+  const reportOwner = useRef<{ parent: string; child: string } | null>(null);
+  const reportIdentity = useRef({ parent: currentUser.id, child: '' as string | null });
 
   React.useEffect(() => {
     if (initialTab) {
@@ -103,6 +97,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   const [activeChildId, setActiveChildId] = useState<string | null>(() => getParentChild(currentUser.id, roster));
   const selectChild = (code: string) => {
     if (!roster.includes(code)) return;
+    if (code !== linkedId) { reportRequest.current += 1; setIsGeneratingReport(false); setAiReport(null); setReportError(null); }
     rememberParentChild(currentUser.id, code);
     setActiveChildId(code);
   };
@@ -110,6 +105,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     setActiveChildId((prev) => (prev && roster.includes(prev) ? prev : roster[0] || null));
   }, [roster]);
   const linkedId = activeChildId && roster.includes(activeChildId) ? activeChildId : roster[0] || null;
+  reportIdentity.current = { parent: currentUser.id, child: linkedId };
 
   /**
    * The demo school's student names, by School-Connect ID.
@@ -157,7 +153,9 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     setAiReport(null);
     setReportError(null);
     setChatError(null);
-  }, [linkedId]);
+    setIsGeneratingReport(false);
+    return () => { reportRequest.current += 1; };
+  }, [linkedId, currentUser.id]);
 
   // ---- The ACTIVE child's data (C1/C2/C6) ----
   // Supabase mode: `testAttempts` / `studentSyllabusRecords` already arrive
@@ -345,21 +343,6 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       const d = Date.parse(a.completedAt || '');
       if (Number.isFinite(d)) daySet.add(new Date(d).toDateString());
     }
-    const days = [...daySet].map((d) => new Date(d).getTime()).sort((x, y) => y - x);
-    let streak = 0;
-    if (days.length) {
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-      let cursor = today.getTime();
-      // A test yesterday still counts as an unbroken streak today.
-      if (days[0] < cursor - 24 * 3600 * 1000) cursor = days[0];
-      for (const d of days) {
-        if (d >= cursor - 24 * 3600 * 1000 && d <= cursor + 24 * 3600 * 1000) {
-          streak += 1;
-          cursor -= 24 * 3600 * 1000;
-        } else break;
-      }
-    }
     const bestPercentile = attempts.reduce<number | null>(
       (best, a) => (a.percentile != null ? Math.max(best ?? a.percentile, a.percentile) : best),
       null
@@ -369,7 +352,6 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       totalTopics,
       doneTopics,
       activeDays: daySet.size,
-      streakDays: streak,
       bestPercentile,
     };
   }, [childSyllabus, attempts]);
@@ -384,11 +366,9 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       : undefined,
     avgAccuracy: attempts.length ? avgAccuracy : undefined,
     bestPercentile: shareStats.bestPercentile ?? undefined,
-    syllabusPercent: shareStats.syllabusPercent,
+    syllabusPercent: shareStats.totalTopics ? shareStats.syllabusPercent : undefined,
     completedTopics: shareStats.doneTopics,
     totalTopics: shareStats.totalTopics,
-    streakDays: shareStats.streakDays,
-    activeDays: shareStats.activeDays,
   });
 
   /**
@@ -409,12 +389,14 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   // child's real rows, rather than an empty card telling them to press a button.
   useEffect(() => {
     if (!isDemoUser(currentUser) || !linkedId) return;
+    reportOwner.current = { parent: currentUser.id, child: linkedId };
     setAiReport(demoReport());
     // `demoReport` closes over the same values its dependencies name.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id, currentUser.email, linkedId, attempts.length, childSyllabus.length]);
 
   const generateAIProgressGuard = async () => {
+    if (isGeneratingReport) return;
     // Keep the result visible even when the parent launches this from another
     // section; the previous action could finish off-screen and look unwired.
     navigateToTab('reports');
@@ -426,16 +408,22 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     }
     if (isDemoUser(currentUser)) {
       setReportError(null);
+      reportOwner.current = { parent: currentUser.id, child: linkedId };
       setAiReport(demoReport());
       return;
     }
+    const request = ++reportRequest.current;
+    const parentId = currentUser.id;
+    const childId = linkedId;
+    const isCurrent = () => request === reportRequest.current && reportIdentity.current.parent === parentId && reportIdentity.current.child === childId;
     setIsGeneratingReport(true);
     setReportError(null);
     try {
       // C3: the CHILD's attempts + the CHILD's syllabus — never the parent's.
       const res = await getProgressReport(childName, attempts, childSyllabus, 'parent');
-      setAiReport(res);
+      if (isCurrent()) { reportOwner.current = { parent: parentId, child: childId }; setAiReport(res); }
     } catch (err) {
+      if (!isCurrent()) return;
       logger.error(err);
       // Rendered verbatim inside a role="alert" ("Report nahi ban paya — …"), so
       // a provider/credential failure used to be read aloud to the parent.
@@ -444,7 +432,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
         forViewer(rawReportErr, userFacingMessage(rawReportErr, 'report service se jawab nahi aaya.'))
       );
     } finally {
-      setIsGeneratingReport(false);
+      if (isCurrent()) setIsGeneratingReport(false);
     }
   };
 
@@ -495,382 +483,15 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       onResult={viewAttemptResult} />;
   }
 
-  return (
-    <PageLoadFade>
-    <div className="min-w-0 max-w-7xl mx-auto space-y-5 pb-10">
-      {/* Parent dashboard hero — clear status, active child and primary actions. */}
-      <section className="relative min-w-0 overflow-hidden rounded-3xl border border-emerald-500/25 bg-gradient-to-br from-emerald-950/80 via-slate-900 to-slate-950 p-4 text-white shadow-xl sm:p-6">
-        <div className="relative min-w-0 space-y-5">
-          <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-2.5 py-1 text-xs font-bold uppercase tracking-[0.16em] text-emerald-200">
-                Parent dashboard
-              </span>
-              <span
-                className="inline-flex max-w-full items-center gap-1.5 rounded-full border border-slate-700 bg-slate-950/50 px-2.5 py-1 text-xs text-slate-300"
-                title={isSupabase ? 'Progress syncs from the School-Connect cloud.' : 'Local mirror updates when your child studies on this device.'}
-              >
-                <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${linkedId ? 'bg-emerald-300' : 'bg-slate-500'}`} />
-                {linkedId ? (isSupabase ? 'Cloud sync' : 'Same-device mirror') : 'No child linked yet'}
-              </span>
-            </div>
-            <h1 id="parent-dashboard-title" className="mt-3 break-words text-2xl font-black tracking-tight text-white sm:text-3xl">
-              {linkedId ? `${childName}’s learning overview` : 'Your child’s learning hub'}
-            </h1>
-            <p className="mt-1 max-w-2xl text-xs leading-relaxed text-slate-300 sm:text-sm">
-              Test results, syllabus progress and practical next steps — together in one place.
-            </p>
-            {roster.length > 1 && (
-              <div className="mt-4 flex min-w-0 flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-300">
-                  <Users className="h-3.5 w-3.5 text-emerald-300" aria-hidden="true" />
-                  Switch child
-                </span>
-                {roster.map((code) => (
-                  <Chip
-                    key={code}
-                    selected={code === linkedId}
-                    onClick={() => selectChild(code)}
-                    aria-label={`View the dashboard for ${nameForChild(code)}`}
-                    className="max-w-full"
-                  >
-                    <span className="max-w-[10rem] truncate">{nameForChild(code)}</span>
-                  </Chip>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="grid min-w-0 grid-cols-1 gap-2 sm:grid-cols-3">
-            <Button
-              variant="secondary"
-              wrap
-              fullWidth
-              align="left"
-              onClick={() => linkedId ? setCurrentView('syllabus') : navigateToTab('link')}
-              title={linkedId ? 'Open your child’s syllabus progress' : 'Link your child to see syllabus progress'}
-            >
-              <BookOpen className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
-              <span>{linkedId ? 'View syllabus' : 'Link child to start'}</span>
-            </Button>
-            <Button
-              variant="primary"
-              wrap
-              fullWidth
-              align="left"
-              onClick={async () => {
-                setChatError(null);
-                if (!linkedId) {
-                  navigateToTab('link');
-                  return;
-                }
-                let res: Awaited<ReturnType<typeof openDirectChat>>;
-                try {
-                  res = await openDirectChat(linkedId, childName);
-                } catch (err) {
-                  // A throw here left the button doing nothing at all.
-                  setChatError(userFacingMessage(String((err as Error)?.message || err), 'Chat khul nahi paya — connection check karke dobara try karein.'));
-                  return;
-                }
-                if (!res.ok) setChatError(res.message);
-              }}
-            >
-              <MessageSquare className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{linkedId ? 'Chat with child' : 'Connect to chat'}</span>
-            </Button>
-            <Button
-              variant="success"
-              wrap
-              fullWidth
-              align="left"
-              onClick={generateAIProgressGuard}
-              disabled={isGeneratingReport}
-            >
-              <Sparkles className="h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>{isGeneratingReport ? 'Building report…' : 'Generate AI report'}</span>
-            </Button>
-          </div>
-          {chatError && <p role="alert" className="text-xs text-rose-300">{chatError}</p>}
-        </div>
-      </section>
-
-      {/* Short, wrapped section navigation: never a horizontal scroller. */}
-      <nav aria-label="Parent dashboard sections" className="grid min-w-0 grid-cols-2 gap-2 sm:grid-cols-4">
-        {([
-          { id: 'overview', label: 'Overview', icon: <LayoutDashboard className="h-3.5 w-3.5" /> },
-          { id: 'reports', label: 'AI reports', icon: <Sparkles className="h-3.5 w-3.5" /> },
-          { id: 'tests', label: 'Scorecards', icon: <BarChart2 className="h-3.5 w-3.5" /> },
-          { id: 'link', label: 'Link child', icon: <Link2 className="h-3.5 w-3.5" /> },
-        ] as const).map((item) => (
-          <Chip
-            key={item.id}
-            selected={activeTab === item.id}
-            onClick={() => navigateToTab(item.id)}
-            aria-label={`Open ${item.label}`}
-            className="w-full min-w-0"
-          >
-            {item.icon}
-            <span className="truncate">{item.label}</span>
-            {item.id === 'tests' && attempts.length > 0 && (
-              <span className="text-xs opacity-80">{attempts.length}</span>
-            )}
-            {item.id === 'link' && roster.length > 0 && (
-              <span className="text-xs opacity-80">{roster.length}</span>
-            )}
-          </Chip>
-        ))}
-      </nav>
-
-      {activeTab === 'overview' && linkedId && (
-        <section className="flex min-w-0 flex-col gap-3 rounded-2xl border border-slate-800 bg-slate-900/70 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
-          <div className="flex min-w-0 items-start gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
-              <Users className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-emerald-300">Family connections</p>
-              <h2 className="mt-0.5 break-words text-sm font-bold text-white">{roster.length} linked child{roster.length === 1 ? '' : 'ren'}</h2>
-              <p className="mt-0.5 break-words text-xs text-slate-400">Manage requests, switch children or add another student account.</p>
-            </div>
-          </div>
-          <Button variant="secondary" className="shrink-0" onClick={() => navigateToTab('link')}>
-            Manage links <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-          </Button>
-        </section>
-      )}
-
-      {activeTab === 'overview' && (
-        <section className="min-w-0 space-y-4" aria-labelledby="parent-overview-heading">
-          <div className="flex min-w-0 flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-            <div className="min-w-0">
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">At a glance</p>
-              <h2 id="parent-overview-heading" className="mt-0.5 break-words text-lg font-black text-white">Child Live Overview</h2>
-              <p className="mt-0.5 text-xs text-slate-400">A truthful snapshot from {childName === 'No child linked yet' ? 'your linked student' : childName}’s recorded activity.</p>
-              {/* Which track the numbers come from. Without this the parent read
-                  "Test accuracy" without knowing whether those were school
-                  papers or entrance-exam mocks — and the exam label on the
-                  report used to be the PARENT's own profile default. */}
-              {linkedId && (
-                <p className="mt-0.5 text-xs text-slate-400">
-                  {childExamLabel
-                    ? <>Track from {childName}’s own scorecards: <strong className="font-semibold text-slate-200">{childExamLabel}</strong></>
-                    : <>No scorecard yet, so no exam track can be claimed for {childName}.</>}
-                </p>
-              )}
-            </div>
-            {linkedId && <span className="text-xs text-slate-500">{isSupabase ? 'Cloud-synced data' : 'Same-device mirror'}</span>}
-          </div>
-
-          <StaggerList className="grid min-w-0 grid-cols-2 gap-3 xl:grid-cols-4">
-            <StaggerItem>
-              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
-                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
-                  <span className="break-words">Test accuracy</span>
-                  <TrendingUp className="h-4 w-4 shrink-0 text-emerald-300" aria-hidden="true" />
-                </div>
-                <p className="mt-3 text-2xl font-black text-emerald-300">{attempts.length ? `${avgAccuracy}%` : '—'}</p>
-                <p className="mt-0.5 break-words text-xs text-slate-400">{attempts.length ? `Average across ${attempts.length} test${attempts.length === 1 ? '' : 's'}` : 'No scorecards recorded yet'}</p>
-              </AnimatedCard>
-            </StaggerItem>
-            <StaggerItem>
-              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
-                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
-                  <span className="break-words">Tests taken</span>
-                  <Award className="h-4 w-4 shrink-0 text-blue-300" aria-hidden="true" />
-                </div>
-                <p className="mt-3 text-2xl font-black text-blue-300">{linkedId ? attempts.length : '—'}</p>
-                <p className="mt-0.5 break-words text-xs text-slate-400">{linkedId ? 'Completed CBT scorecards' : 'Link a child to see results'}</p>
-              </AnimatedCard>
-            </StaggerItem>
-            <StaggerItem>
-              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
-                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
-                  <span className="break-words">Syllabus progress</span>
-                  <Target className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
-                </div>
-                <p className="mt-3 text-2xl font-black text-amber-300">{shareStats.totalTopics ? `${shareStats.syllabusPercent}%` : '—'}</p>
-                <p className="mt-0.5 break-words text-xs text-slate-400">{shareStats.totalTopics ? `${shareStats.doneTopics} of ${shareStats.totalTopics} topics complete` : 'No syllabus data available yet'}</p>
-              </AnimatedCard>
-            </StaggerItem>
-            <StaggerItem>
-              <AnimatedCard className="h-full rounded-2xl border border-slate-800 bg-slate-900/80 p-4 shadow-sm">
-                <div className="flex min-w-0 items-center justify-between gap-2 text-xs text-slate-400">
-                  <span className="break-words">Test activity</span>
-                  <CalendarDays className="h-4 w-4 shrink-0 text-purple-300" aria-hidden="true" />
-                </div>
-                <p className="mt-3 text-2xl font-black text-purple-300">{linkedId ? shareStats.activeDays : '—'}</p>
-                <p className="mt-0.5 break-words text-xs text-slate-400">{linkedId ? `Active test day${shareStats.activeDays === 1 ? '' : 's'} · ${shareStats.streakDays} day streak` : 'Link a child to see activity'}</p>
-              </AnimatedCard>
-            </StaggerItem>
-          </StaggerList>
-        </section>
-      )}
-
-      {/* AI Progress Guard Report Section */}
-      {activeTab === 'reports' && (
-        <>
-          {!aiReport && activeTab === 'reports' && (
-            <section className="rounded-2xl border border-slate-800 bg-slate-900/70 p-5 text-center sm:p-8">
-              <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl border border-emerald-500/25 bg-emerald-500/10 text-emerald-300">
-                <Sparkles className="h-6 w-6" aria-hidden="true" />
-              </span>
-              <p className="mt-4 text-xs font-bold uppercase tracking-[0.16em] text-emerald-300">AI Progress Guard</p>
-              <h2 className="mt-1 text-lg font-black text-white">Turn progress data into a helpful next step</h2>
-              <p className="mx-auto mt-2 max-w-xl break-words text-xs leading-relaxed text-slate-400">
-                {linkedId
-                  ? `Build a report from ${childName}’s recorded tests and syllabus progress. If the AI service is unavailable, the report will say so and use an on-device summary where possible.`
-                  : 'First link your child’s account. The report uses only the linked student’s data, never a parent account’s activity.'}
-              </p>
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-2">
-                {!linkedId && <Button variant="secondary" onClick={() => navigateToTab('link')}>Link a child</Button>}
-                <Button variant="success" onClick={generateAIProgressGuard} disabled={isGeneratingReport} loading={isGeneratingReport}>
-                  <Sparkles className="h-4 w-4" aria-hidden="true" />
-                  {isGeneratingReport ? 'Building report…' : reportError ? 'Try again' : 'Generate report'}
-                </Button>
-              </div>
-              {reportError && (
-                <p role="alert" className="mx-auto mt-4 max-w-xl break-words rounded-xl border border-rose-500/30 bg-rose-500/10 px-3 py-2 text-left text-xs leading-relaxed text-rose-300">
-                  Report nahi ban paya — {reportError}
-                </p>
-              )}
-            </section>
-          )}
-
-          {aiReport && (
-            <div className="p-5 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950/60 border border-blue-500/40 shadow-xl space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-5 h-5 text-blue-400" />
-                  <h2 className="text-sm font-bold text-white uppercase tracking-wide">
-                    {aiReport.reportTitle}
-                  </h2>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {aiReport.source === 'ai' && (
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-violet-500/20 text-violet-300 border border-violet-500/40" title="A real AI model wrote this report from your child's data.">
-                      🤖 AI-written
-                    </span>
-                  )}
-                  {aiReport.source === 'local' && (
-                    <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-slate-500/20 text-slate-300 border border-slate-500/40" title="The AI service was unreachable, so this summary was computed on-device from your child's data.">
-                      📴 Offline estimate
-                    </span>
-                  )}
-                  <span className="text-xs text-slate-400 font-mono">{aiReport.generatedDate}</span>
-                  <Button
-                    variant="success"
-                    onClick={generateAIProgressGuard}
-                    disabled={isGeneratingReport}
-                    title="Rebuild this report from the latest data"
-                  >
-                    <RotateCcw className={`w-3 h-3 ${isGeneratingReport ? 'animate-spin' : ''}`} />
-                    {isGeneratingReport ? 'Rebuilding…' : 'Regenerate'}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    onClick={() => exportProgressReport(buildPdfInput(), childName)}
-                    title="Download a PDF summary of your child's stats"
-                  >
-                    <Download className="w-3 h-3" />
-                    PDF
-                  </Button>
-                  <Button
-                    variant="success"
-                    onClick={() =>
-                      shareToWhatsApp({
-                        type: 'progress',
-                        studentName: childName,
-                        data: {
-                          syllabusPercent: shareStats.syllabusPercent,
-                          totalTests: attempts.length,
-                          avgAccuracy,
-                          streakDays: shareStats.streakDays,
-                        },
-                      })
-                    }
-                    title="Share your child's progress on WhatsApp"
-                  >
-                    <Share2 className="w-3 h-3" />
-                    Share
-                  </Button>
-                </div>
-              </div>
-              {aiReport.note && (
-                <p className="text-xs leading-relaxed text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded-lg p-2">
-                  {aiReport.note}
-                </p>
-              )}
-
-              <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
-                <p className="font-semibold text-blue-300 mb-1">Executive Summary:</p>
-                {aiReport.executiveSummary}
-              </div>
-
-              {aiReport.syllabusNote && (
-                <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
-                  <p className="font-semibold text-emerald-300 mb-1">
-                    Syllabus Coverage{aiReport.syllabusTotal ? ` (${aiReport.syllabusDone ?? 0}/${aiReport.syllabusTotal} topics)` : ''}:
-                  </p>
-                  {aiReport.syllabusNote}
-                </div>
-              )}
-
-              {aiReport.attendanceAndEffort && (
-                <div className="p-3.5 rounded-lg bg-slate-800/80 border border-slate-700/80 text-xs text-slate-200 leading-relaxed">
-                  <p className="font-semibold text-amber-300 mb-1">Attendance &amp; Effort:</p>
-                  {aiReport.attendanceAndEffort}
-                </div>
-              )}
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="p-3.5 rounded-lg bg-emerald-950/30 border border-emerald-500/30 space-y-2">
-                  <span className="font-bold text-emerald-300 flex items-center gap-1.5">
-                    <CheckCircle2 className="w-4 h-4" />
-                    Key Academic Strengths:
-                  </span>
-                  <ul className="list-disc list-inside text-slate-300 space-y-1">
-                    {(aiReport.keyStrengths || []).map((s, idx) => (
-                      <li key={idx}>{s}</li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="p-3.5 rounded-lg bg-amber-950/30 border border-amber-500/30 space-y-2">
-                  <span className="font-bold text-amber-300 flex items-center gap-1.5">
-                    <AlertTriangle className="w-4 h-4" />
-                    Areas Needing Support:
-                  </span>
-                  <ul className="list-disc list-inside text-slate-300 space-y-1">
-                    {(aiReport.areasNeedingSupport || []).map((a, idx) => (
-                      <li key={idx}>{a}</li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
-
-              <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 text-xs text-blue-300 flex items-start gap-2.5">
-                <Heart className="w-4 h-4 text-rose-300 shrink-0 mt-0.5" />
-                <div>
-                  <strong className="text-white">Actionable Parent Advice: </strong>
-                  {aiReport.parentActionableAdvice}
-                </div>
-              </div>
-
-              {aiReport.institutionRating && (
-                <div className="p-3 rounded-lg bg-purple-950/30 border border-purple-500/30 text-xs text-purple-300 flex items-start gap-2.5">
-                  <Award className="w-4 h-4 text-purple-300 shrink-0 mt-0.5" />
-                  <div>
-                    <strong className="text-white">Institution Fit: </strong>
-                    {aiReport.institutionRating}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-        </>
-      )}
-
-    </div>
-    </PageLoadFade>
-  );
+  return <ParentProgressGuard linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
+    onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')} onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
+    report={reportOwner.current?.parent === currentUser.id && reportOwner.current?.child === linkedId ? aiReport : null} error={reportError} busy={isGeneratingReport} onGenerate={() => void generateAIProgressGuard()}
+    onPdf={() => exportProgressReport(buildPdfInput(), childName)}
+    onShare={() => shareToWhatsApp({ type: 'progress', studentName: childName, customMessage: [
+      `Progress summary for ${childName}`,
+      `Tests completed: ${attempts.length}`,
+      `Average accuracy: ${attempts.length ? `${avgAccuracy}%` : 'not measured yet'}`,
+      `Syllabus completion: ${shareStats.totalTopics ? `${shareStats.syllabusPercent}% (${shareStats.doneTopics}/${shareStats.totalTopics} topics)` : 'not tracked yet'}`,
+      'This is a statistics summary, not the generated report.',
+    ].join('\n') })} />;
 };

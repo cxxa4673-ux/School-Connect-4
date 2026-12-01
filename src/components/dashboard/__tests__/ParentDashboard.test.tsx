@@ -1,6 +1,6 @@
 /** @vitest-environment jsdom */
 import React from 'react';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { TestAttempt } from '../../../types';
 
@@ -30,10 +30,14 @@ const state = vi.hoisted(() => ({
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
 vi.mock('../../../lib/config', () => ({ getStorageMode: () => 'local' }));
 vi.mock('../../../services/aiService', () => ({ getProgressReport: vi.fn() }));
+vi.mock('../../../utils/pdfExport', () => ({ exportProgressReport: vi.fn() }));
+vi.mock('../../../utils/whatsappShare', () => ({ shareToWhatsApp: vi.fn() }));
 vi.mock('../../../services/learnerClassroomService', () => ({ fetchLearnerClassroom: vi.fn().mockResolvedValue({ok: true, data: { student: {id:'student-1', name:'Aarav'}, campus: null, batch: null, attendance: [], timetable: [], assignments: [], marks: [], submissions: [] }}) }));
 vi.mock('../../settings/NotificationSettings', () => ({ NotificationSettings: () => null }));
 
 import { getProgressReport } from '../../../services/aiService';
+import { exportProgressReport } from '../../../utils/pdfExport';
+import { shareToWhatsApp } from '../../../utils/whatsappShare';
 import { fetchLearnerClassroom } from '../../../services/learnerClassroomService';
 import { ParentDashboard } from '../ParentDashboard';
 
@@ -316,5 +320,66 @@ describe('redesigned family access', () => {
     fireEvent.click(screen.getByRole('button', {name:'Unlink Aarav Student'}));
     await waitFor(() => expect(state.unlinkChild).toHaveBeenCalledWith('SC-STU-2048'));
     confirm.mockRestore();
+  });
+});
+
+
+describe('redesigned progress guard', () => {
+  it('requires an authorized child before generation', () => {
+    mount('reports');
+    expect(screen.getByRole('button', { name: /Generate Report/ }).hasAttribute('disabled')).toBe(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Link a child' }));
+    expect(state.setCurrentView).toHaveBeenCalledWith('parent-link');
+    expect(getProgressReport).not.toHaveBeenCalled();
+  });
+
+  it('shows failures, retries, all report fields and accurately labeled export actions', async () => {
+    linkChild();
+    vi.mocked(getProgressReport).mockRejectedValueOnce(new Error('Service unavailable')).mockResolvedValueOnce({
+      reportTitle: 'Real report', generatedDate: '2 Oct 2026', executiveSummary: 'Summary from records',
+      attendanceAndEffort: 'Attendance was not supplied.', keyStrengths: ['Strength'], areasNeedingSupport: ['Support'],
+      parentActionableAdvice: 'Advice', institutionRating: 'Fit', syllabusNote: 'One complete', syllabusDone: 1, syllabusTotal: 2,
+      source: 'ai', note: 'Check the inputs',
+    });
+    mount('reports');
+    fireEvent.click(screen.getByRole('button', { name: /Generate Report/ }));
+    expect((await screen.findByRole('alert')).textContent).toContain('Service unavailable');
+    fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
+    expect(await screen.findByRole('heading', { name: 'Real report' })).toBeTruthy();
+    for (const heading of ['Executive Guard Summary', 'Key Academic Strengths', 'Guard Alerts & Focus Areas', 'Recommended Parent Support']) {
+      expect(screen.getByRole('heading', { name: heading })).toBeTruthy();
+    }
+    expect(screen.queryByText(/7-Day Parent Support Plan/)).toBeNull();
+    for (const text of ['AI-written', 'Summary from records', 'Attendance was not supplied.', 'Strength', 'Support', 'Advice', 'Fit', 'One complete', 'Check the inputs']) {
+      expect(screen.getAllByText(text, { exact: false }).length).toBeGreaterThan(0);
+    }
+    fireEvent.click(screen.getByRole('button', { name: /Download progress PDF/ }));
+    expect(exportProgressReport).toHaveBeenCalledWith(expect.objectContaining({ totalTests: 1, syllabusPercent: 50, avgAccuracy: 85 }), 'Aarav Student');
+    expect(vi.mocked(exportProgressReport).mock.lastCall?.[0]).not.toHaveProperty('streakDays');
+    fireEvent.click(screen.getByRole('button', { name: /Share on WhatsApp/ }));
+    expect(shareToWhatsApp).toHaveBeenCalledWith(expect.objectContaining({ studentName: 'Aarav Student', customMessage: expect.stringContaining('statistics summary') }));
+    vi.mocked(getProgressReport).mockRejectedValueOnce(new Error('Regeneration failed'));
+    fireEvent.click(screen.getByRole('button', { name: /Regenerate/ }));
+    expect((await screen.findByRole('alert')).textContent).toContain('Regeneration failed');
+    expect(screen.getByRole('heading', { name: 'Real report' })).toBeTruthy();
+  });
+
+  it('ignores an in-flight report from a previous child and preserves the current child result', async () => {
+    linkChild();
+    state.currentUser.linkedChildIds = ['SC-STU-2048', 'SC-STU-5555'];
+    state.currentUser.sentChildRequests = [{ status:'accepted', studentSchoolConnectId:'SC-STU-5555', childName:'Mira' }];
+    state.childMirror['SC-STU-5555'] = { testAttempts: [], syllabus: [] };
+    let finishFirst!: (value: any) => void;
+    vi.mocked(getProgressReport).mockImplementationOnce(() => new Promise(resolve => { finishFirst = resolve; }));
+    mount('reports');
+    fireEvent.click(screen.getByRole('button', { name: /Generate Report/ }));
+    expect(screen.getByRole('button', { name: /Analyzing/ }).hasAttribute('disabled')).toBe(true);
+    fireEvent.change(screen.getByLabelText('Choose child'), { target: { value:'SC-STU-5555' } });
+    fireEvent.click(screen.getByRole('button', { name: /Generate Report/ }));
+    expect(await screen.findByRole('heading', { name:'Aarav progress report' })).toBeTruthy();
+    expect(getProgressReport).toHaveBeenLastCalledWith('Mira', [], [], 'parent');
+    await act(async () => finishFirst({ reportTitle:'Old sibling report', generatedDate:'', executiveSummary:'', attendanceAndEffort:'', keyStrengths:[], areasNeedingSupport:[], parentActionableAdvice:'', institutionRating:'', source:'local' }));
+    expect(screen.queryByText('Old sibling report')).toBeNull();
+    expect(screen.getByRole('heading', { name:'Aarav progress report' })).toBeTruthy();
   });
 });

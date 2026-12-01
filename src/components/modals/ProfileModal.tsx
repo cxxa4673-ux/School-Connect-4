@@ -884,7 +884,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
   };
 
   const accountSecurity = (
-    <div id={role === 'student' ? 'student-profile-security' : role === 'teacher' ? 'teacher-profile-security' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
+    <div id={role === 'student' ? 'student-profile-security' : role === 'teacher' ? 'teacher-profile-security' : role === 'parent' ? 'parent-profile-security' : undefined} tabIndex={role === 'student' || role === 'teacher' || role === 'parent' ? -1 : undefined} className="scroll-mt-4 p-3.5 rounded-xl bg-slate-950 border border-slate-800 space-y-2 text-xs">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-1.5 text-slate-300 font-semibold text-xs">
               <KeyRound className="w-3.5 h-3.5 text-cyan-400" />
@@ -1363,6 +1363,14 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
             copied={copied}
             onEdit={() => setIsEditing(true)}
             onCopyId={handleCopyId}
+            childNameFor={childNameFor}
+            onSave={handleSave}
+            dirty={dirty}
+            onThemeChange={themeContext ? setTheme : undefined}
+            onPreferenceChange={(key, value) => {
+              setIsEditing(true);
+              setDraft(prev => ({ ...prev, notificationPrefs: { ...prev.notificationPrefs, [key]: value } }));
+            }}
           />
         ) : role === 'institution_admin' ? (
           <InstitutionProfileOverview
@@ -1568,7 +1576,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
         {/* --------------------------------------------------------------- */}
         {/* Contact details — attach the missing email / mobile number        */}
         {/* --------------------------------------------------------------- */}
-        <div id={role === 'student' ? 'student-profile-contact' : role === 'teacher' ? 'teacher-profile-contact' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+        <div id={role === 'student' ? 'student-profile-contact' : role === 'teacher' ? 'teacher-profile-contact' : role === 'parent' ? 'parent-profile-contact' : undefined} tabIndex={role === 'student' || role === 'teacher' || role === 'parent' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
           <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
             <Smartphone className="w-4 h-4 text-cyan-400" />
             <span>Contact details</span>
@@ -1731,7 +1739,7 @@ export const ProfileModal: React.FC<{ studentSettings?: boolean }> = ({ studentS
         {/* --------------------------------------------------------------- */}
         {/* Role-specific profile — editable                                  */}
         {/* --------------------------------------------------------------- */}
-        <div id={role === 'student' ? 'student-profile-details' : role === 'teacher' ? 'teacher-profile-details' : undefined} tabIndex={role === 'student' || role === 'teacher' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
+        <div id={role === 'student' ? 'student-profile-details' : role === 'teacher' ? 'teacher-profile-details' : role === 'parent' ? 'parent-profile-details' : undefined} tabIndex={role === 'student' || role === 'teacher' || role === 'parent' ? -1 : undefined} className="scroll-mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2 text-xs font-bold text-slate-200">
               {roleMeta[role].icon}

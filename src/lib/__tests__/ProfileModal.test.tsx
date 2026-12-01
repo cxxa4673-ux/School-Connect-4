@@ -453,7 +453,7 @@ describe('ProfileModal', () => {
       expect(boxes.length).toBe(3);
       boxes.forEach((b) => expect((b as HTMLInputElement).checked).toBe(true));
       // NH2: linkUpdates toggle exists; attendance renders disabled, never a placebo.
-      expect(screen.getByText('Link requests accepted / declined')).toBeTruthy();
+      expect(screen.getAllByText('Link requests accepted / declined').length).toBeGreaterThan(0);
       const comingSoon = screen.getByLabelText(/unavailable — attendance alerts are not wired yet/);
       expect((comingSoon as HTMLInputElement).disabled).toBe(true);
       expect((comingSoon as HTMLInputElement).checked).toBe(false);
@@ -463,6 +463,29 @@ describe('ProfileModal', () => {
 
       const saved = state.updateUserProfile.mock.calls.at(-1)?.[0];
       expect(saved?.notificationPrefs).toMatchObject({ testScore: false });
+    });
+
+    it('parent: preferences are real draft edits, theme changes globally, and shortcuts focus their sections', () => {
+      localStorage.setItem('sc_theme_v2', 'light');
+      state.isOpen = true;
+      state.currentUser = makeUser({ role: 'parent', name: 'Mira Parent', linkedChildIds: ['SC-STU-1234'], notificationPrefs: { testScore: true } });
+      render(<ThemeProvider><ProfileModal /></ThemeProvider>);
+      expect(screen.getByRole('heading', { name: 'Parent Profile Card' })).toBeTruthy();
+      expect(screen.getAllByText(/SC-STU-1234/).length).toBeGreaterThan(0);
+      const score = screen.getByRole('switch', { name: 'Test score published' });
+      expect(score.getAttribute('aria-checked')).toBe('true');
+      fireEvent.click(score);
+      expect(score.getAttribute('aria-checked')).toBe('false');
+      expect(state.updateUserProfile).not.toHaveBeenCalled();
+      fireEvent.click(screen.getByRole('button', { name: 'Save preferences & profile' }));
+      expect(state.updateUserProfile).toHaveBeenCalledWith(expect.objectContaining({ notificationPrefs: expect.objectContaining({ testScore: false }) }));
+      fireEvent.click(screen.getByRole('button', { name: /Night Mode — Obsidian/ }));
+      expect(document.documentElement.classList.contains('dark')).toBe(true);
+      const contact = document.getElementById('parent-profile-contact') as HTMLElement;
+      contact.scrollIntoView = vi.fn();
+      fireEvent.click(screen.getByRole('button', { name: 'Contact' }));
+      expect(contact.scrollIntoView).toHaveBeenCalled();
+      localStorage.removeItem('sc_theme_v2');
     });
 
     it('teacher: availability is editable and saved', () => {

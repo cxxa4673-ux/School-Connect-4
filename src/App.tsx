@@ -893,11 +893,11 @@ const AppShell: React.FC = () => {
   }
 
   // Parent overview keeps the shared parent navigation and its existing routes.
-  if ((currentView === 'parent-mirror' || currentView === 'parent-tests' || currentView === 'parent-link') && currentUser?.role === 'parent' && canUserAccessView(currentUser, currentView)) {
+  if ((currentView === 'parent-mirror' || currentView === 'parent-tests' || currentView === 'parent-link' || currentView === 'parent-reports') && currentUser?.role === 'parent' && canUserAccessView(currentUser, currentView)) {
     return <div className="h-dvh overflow-hidden flex flex-col">
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
-      <ParentOverviewFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><ParentDashboard initialTab={currentView === 'parent-tests' ? 'tests' : currentView === 'parent-link' ? 'link' : 'overview'} /></Suspense></ViewErrorBoundary></ParentOverviewFrame>
+      <ParentOverviewFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><ParentDashboard initialTab={currentView === 'parent-tests' ? 'tests' : currentView === 'parent-link' ? 'link' : currentView === 'parent-reports' ? 'reports' : 'overview'} /></Suspense></ViewErrorBoundary></ParentOverviewFrame>
       <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
     </div>;

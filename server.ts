@@ -12396,6 +12396,7 @@ app.post('/api/ai/progress-report', requireAiAuth, claimAiBudgetMw, async (req: 
 Generate a comprehensive, encouraging, and detailed ${recipientType === 'institution' ? 'Institutional Performance Evaluation' : 'Parent Mirror Progress Guard Report'} for student "${studentName}".
 Recent test attempts: ${JSON.stringify(testHistory)}
 Syllabus completion: ${JSON.stringify(syllabusProgress)}
+Attendance, study time, and study streaks are not supplied. Do not invent or infer them. Use only the recorded test and syllabus inputs; state when evidence is missing.
 
 Return valid JSON with keys:
 - "reportTitle"
