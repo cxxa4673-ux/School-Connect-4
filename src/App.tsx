@@ -391,6 +391,7 @@ const INSTITUTION_EMBEDDED_VIEWS = new Set<AppView>([
   'ai-tools',
   'institutes',
   'institute-profile',
+  'forum',
 ]);
 
 const TEACHER_PORTAL_VIEWS = new Set<AppView>([
@@ -505,7 +506,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'daily-goals':
       return <DailyGoalsTracker />;
     case 'ai-tools':
-      return isDeskBody ? <AIToolsDesk /> : <AITools />;
+      return currentUser?.role === 'parent' ? <AITools /> : isDeskBody ? <AIToolsDesk /> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
       return <MapsWithCards />;
@@ -518,7 +519,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'study-groups':
       return currentUser?.role === 'parent' ? <ParentStudyGroups /> : isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
-      return isDeskBody ? <ForumViewDesk /> : <ForumView />;
+      return currentUser?.role === 'student' ? (isDeskBody ? <ForumViewDesk /> : <ForumView />) : <StudentForum embedded />;
     // ----- Legal -----
     case 'tos':
       return <LegalPage kind="terms" />;
@@ -587,7 +588,7 @@ const useActiveViewElement = (): React.ReactNode => {
       return <InstitutionPortal initialTab={institutionTabFor(currentView)} />;
     // ----- Institute Discovery (public) + Platform Admin -----
     case 'institutes':
-      return isDeskBody ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
+      return currentUser?.role && currentUser.role !== 'student' ? <StudentInstitutesView embedded /> : isDeskBody ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
     case 'institute-profile':
       return isDeskBody ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
     case 'admin-console':
@@ -908,7 +909,7 @@ const AppShell: React.FC = () => {
 
   // Shared community, result and communication workflows remain their existing
   // components; only the parent shell and parent-scoped presentation change.
-  if (currentUser?.role === 'parent' && ['syllabus', 'test-result', 'chat', 'doubt-chat', 'institutes', 'institute-profile', 'forum', 'study-groups'].includes(currentView) && canUserAccessView(currentUser, currentView)) {
+  if (currentUser?.role === 'parent' && ['syllabus', 'test-result', 'chat', 'doubt-chat', 'institutes', 'institute-profile', 'forum', 'study-groups', 'ai-tools', 'tos', 'privacy', 'contact', 'refund', 'test-series', 'history'].includes(currentView) && canUserAccessView(currentUser, currentView)) {
     return <div className="h-dvh overflow-hidden flex flex-col">
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>

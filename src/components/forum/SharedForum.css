@@ -1,0 +1,41 @@
+/* The forum uses the student page structure inside each role's own shell. */
+.sf-page.sf-shared {
+  --sf-bg: var(--bg, #f3ede1);
+  --sf-card: var(--surface, #fffdf8);
+  --sf-ink: var(--ink, #1e2a23);
+  --sf-muted: var(--muted, #5f6961);
+  --sf-line: var(--line, #e4dac7);
+  --sf-accent: var(--brand, #326849);
+  display: block; height: auto; min-height: 0; overflow: visible;
+  background: transparent; color: var(--sf-ink);
+}
+.sf-page.sf-shared.sf-role-parent {
+  --sf-bg: #faf6f0; --sf-card: #fff; --sf-ink: #1e1b18;
+  --sf-muted: #6b655e; --sf-line: #eae1d3; --sf-accent: #9a651b;
+}
+html.dark .sf-page.sf-shared.sf-role-parent {
+  --sf-bg: #101921; --sf-card: #1a2732; --sf-ink: #f5f1e9;
+  --sf-muted: #bbc4c9; --sf-line: #34414a; --sf-accent: #f4c26f;
+}
+.sf-page.sf-shared.sf-role-institution_admin {
+  --sf-bg: var(--rg-bg, var(--bg, #f2f5f6));
+  --sf-card: var(--rg-surface, var(--surface, #fff));
+  --sf-ink: var(--rg-ink, var(--ink, #15222b));
+  --sf-muted: var(--rg-muted, var(--muted, #5b6b75));
+  --sf-line: var(--rg-line, var(--line, #e2e8ec));
+  --sf-accent: var(--rg-accent, #287e77);
+}
+.sf-page.sf-shared .sf-workspace { overflow: visible; padding: 0; }
+.sf-page.sf-shared :is(.sf-heading h1,.sf-title-row h2,.sf-author strong,.sf-metric strong,.sf-empty strong) { color: var(--sf-ink); }
+.sf-page.sf-shared :is(.sf-heading p,.sf-summary p,.sf-metric,.sf-metric small,.sf-activity strong,.sf-empty,.sf-extra) { color: var(--sf-muted); }
+.sf-page.sf-shared :is(.sf-thread,.sf-empty,.sf-sort,.sf-header-profile,.sf-categories button,.sf-more,.sf-extra button,.sf-search) { background: var(--sf-card); border-color: var(--sf-line); color: var(--sf-ink); }
+.sf-page.sf-shared .sf-thread { background-image: none; }
+.sf-page.sf-shared :is(.sf-categories button.active,.sf-extra button.active) { background: var(--sf-accent); border-color: var(--sf-accent); color: #fff; }
+.sf-page.sf-shared .sf-sort button { color: var(--sf-muted); }
+.sf-page.sf-shared .sf-sort button.active { color: var(--sf-accent); border-bottom-color: var(--sf-accent); background: transparent; }
+.sf-page.sf-shared .sf-create { background: var(--sf-accent); border-color: var(--sf-accent); color: #fff; }
+.sf-page.sf-shared .sf-search input { color: var(--sf-ink); background: transparent; }
+.sf-page.sf-shared .sf-search input::placeholder { color: var(--sf-muted); }
+.sf-page.sf-shared :is(.sf-metric:nth-of-type(3),.sf-activity) { border-color: var(--sf-line); }
+.sf-page.sf-shared .sf-readonly { align-self: center; padding: 9px 13px; border: 1px solid var(--sf-line); border-radius: 10px; background: var(--sf-card); color: var(--sf-muted); font-size: 12px; font-weight: 600; }
+@media(max-width: 760px) { .sf-page.sf-shared .sf-workspace { padding: 0; } }

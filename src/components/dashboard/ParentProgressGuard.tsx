@@ -28,7 +28,7 @@ export function ParentProgressGuard(p: Props) {
     <nav className="po-tabs" aria-label="Parent dashboard sections"><Button variant="ghost" aria-label="Open Overview" onClick={p.onOverview}>Overview</Button><Button variant="ghost" aria-label="Open AI reports" aria-current="page" onClick={p.onReport}>AI reports</Button><Button variant="ghost" aria-label="Open Scorecards" onClick={p.onTests}>Scorecards</Button><Button variant="ghost" aria-label="Open Link child" onClick={p.onLink}>Link child</Button></nav>
     {notifications && <aside className="po-notifications" aria-label="Notification settings"><NotificationSettings /></aside>}
     <div className={`pg-stage${report ? ' pg-stage-ready' : ''}`}>
-      {!report ? <><section className="pg-intro"><span className="pg-icon"><Sparkles size={30}/></span><p className="pg-overline">AI Progress Guard</p><h2>Turn progress data into a helpful next step</h2><p>{p.linkedId ? `Build a report from ${p.childName}’s recorded CBT tests and syllabus progress. The report uses only the linked student’s data.` : 'Link your child’s account first. Reports use the linked student’s data, not the parent account’s activity.'}</p><p>Attendance is not included in this report.</p><div className="pg-intro-actions">{!p.linkedId && <Button variant="secondary" onClick={p.onLink}>Link a child</Button>}<Button variant="success" className="pg-generate" disabled={p.busy || !p.linkedId} loading={p.busy} onClick={p.onGenerate}><Sparkles size={16}/> {p.busy ? `Analyzing ${p.childName}’s data…` : p.error ? 'Try again' : 'Generate Report'}</Button></div>{p.error && <p role="alert" className="pg-error">Report could not be generated — {p.error}</p>}</section>
+      {!report ? <><section className="pg-intro"><span className="pg-icon"><Sparkles size={30}/></span><p className="pg-overline">AI Progress Guard</p><h2>Turn progress data into a helpful next step</h2><p>{p.linkedId ? `Build a report from ${p.childName}’s recorded CBT tests and syllabus progress. The report uses only the linked student’s data.` : 'Link your child’s account first. Reports use the linked student’s data, not the parent account’s activity.'}</p><p>Requesting AI analysis sends the child’s name, recent test results and syllabus progress to the AI service. Attendance is not included.</p><div className="pg-intro-actions">{!p.linkedId && <Button variant="secondary" onClick={p.onLink}>Link a child</Button>}<Button variant="success" className="pg-generate" disabled={p.busy || !p.linkedId} loading={p.busy} onClick={p.onGenerate}><Sparkles size={16}/> {p.busy ? `Analyzing ${p.childName}’s data…` : p.error ? 'Try again' : 'Generate Report'}</Button></div>{p.error && <p role="alert" className="pg-error">Report could not be generated — {p.error}</p>}</section>
         <div className="pg-features"><span><Target size={15}/> Strengths &amp; Mastery</span><span><AlertTriangle size={15}/> Areas Needing Support</span><span><FileText size={15}/> PDF &amp; WhatsApp Share</span></div></> :
       <section className="pg-report" aria-label="Generated progress report">
         <div className="pg-report-header">
@@ -40,11 +40,12 @@ export function ParentProgressGuard(p: Props) {
             </div>
           </div>
           <div className="pg-report-actions">
-            <Button variant="secondary" onClick={p.onGenerate} disabled={p.busy} loading={p.busy}><RotateCcw size={15}/> {p.busy ? 'Rebuilding…' : 'Regenerate'}</Button>
+            <Button variant="secondary" onClick={p.onGenerate} disabled={p.busy} loading={p.busy}><RotateCcw size={15}/> {p.busy ? 'Analyzing…' : report.source === 'local' ? 'Analyze with AI' : 'Regenerate'}</Button>
             <Button variant="secondary" onClick={p.onPdf}><Download size={15}/> Download progress PDF</Button>
             <Button variant="success" onClick={p.onShare}><Share2 size={15}/> Share on WhatsApp</Button>
           </div>
         </div>
+        <p className="pg-disclaimer">Requesting AI analysis sends the child’s name, recent test results and syllabus progress to the AI service. Attendance is not included.</p>
         <p className="pg-disclaimer">PDF and WhatsApp share a summary of recorded statistics, not the generated report text.</p>
         {p.error && <p role="alert" className="pg-error">Report could not be regenerated — {p.error}</p>}
         {report.note && <p className="pg-note">{report.note}</p>}
