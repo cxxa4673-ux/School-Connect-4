@@ -371,12 +371,8 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     totalTopics: shareStats.totalTopics,
   });
 
-  /**
-   * Demo mode has no server session, so `/api/ai/progress-report` can only
-   * answer 401 — the Reports tab was a dead end for the one role that demos it.
-   * Build the same data-derived report on-device instead; it is tagged
-   * `source: 'local'` so nobody reads it as model output.
-   */
+  /** The demo starts with a clearly labelled on-device preview. An explicit
+   * AI request uses the same authenticated API and budgets as real accounts. */
   const demoReport = () =>
     buildDemoProgressReport({
       studentName: childName,
@@ -390,7 +386,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
   useEffect(() => {
     if (!isDemoUser(currentUser) || !linkedId) return;
     reportOwner.current = { parent: currentUser.id, child: linkedId };
-    setAiReport(demoReport());
+    setAiReport(previous => previous?.source === 'ai' ? previous : demoReport());
     // `demoReport` closes over the same values its dependencies name.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentUser.id, currentUser.email, linkedId, attempts.length, childSyllabus.length]);
@@ -404,12 +400,6 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
     // PARENT's own syllabus under the child's name (C3).
     if (!linkedId) {
       setReportError('Link your child first — there is no student data to analyse yet.');
-      return;
-    }
-    if (isDemoUser(currentUser)) {
-      setReportError(null);
-      reportOwner.current = { parent: currentUser.id, child: linkedId };
-      setAiReport(demoReport());
       return;
     }
     const request = ++reportRequest.current;

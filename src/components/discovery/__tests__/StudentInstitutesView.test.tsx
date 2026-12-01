@@ -10,7 +10,7 @@ vi.mock('../../../lib/demoInstitutes', () => ({ demoInstituteListings: () => nul
 vi.mock('../../../lib/seo', () => ({ useSEOMeta: () => {} }));
 import { StudentInstitutesView } from '../StudentInstitutesView';
 const makeListing = (id: string, name: string, type: string, city: string, verified: boolean): PublicInstitutionListing => ({ id, name, type, city, verified, logo:'', schoolConnectId:id, contactPhone:'', batches:[{id: 'b', name:'Maths', targetExam:'JEE Main'}] });
-beforeEach(() => { vi.clearAllMocks(); window.history.replaceState({}, '', '/?view=institutes'); });
+beforeEach(() => { vi.clearAllMocks(); state.currentUser.role='student'; window.history.replaceState({}, '', '/?view=institutes'); });
 afterEach(cleanup);
 describe('student institute directory', () => {
   it('filters real listings and opens the selected profile', async () => {
@@ -32,5 +32,24 @@ describe('student institute directory', () => {
     expect(await screen.findByText('Service unavailable')).toBeTruthy();
     fireEvent.click(screen.getByRole('button',{name:'Try again'}));
     await waitFor(() => expect(screen.getByText('No institutes listed yet')).toBeTruthy());
+  });
+});
+
+
+describe('directory shared with other roles', () => {
+  it.each(['parent', 'teacher', 'institution_admin'])('%s keeps the student structure, role shell and existing refresh action', async role => {
+    state.currentUser.role = role;
+    const listing = makeListing('1', 'Acme School', 'School', 'Kolkata', false);
+    listing.contactPhone = '9876543210';
+    listing.batches![0].fees = '4500';
+    state.fetch.mockResolvedValue({ ok:true, data:{ institutions:[listing] } });
+    const { container } = render(<StudentInstitutesView embedded />);
+    expect(await screen.findByText('Acme School')).toBeTruthy();
+    expect(screen.getByText(/₹4500.*98765/)).toBeTruthy();
+    expect(container.querySelector('.th-sidebar')).toBeNull();
+    fireEvent.click(screen.getByRole('button', {name:'Refresh institutes'}));
+    await waitFor(() => expect(state.fetch).toHaveBeenCalledTimes(2));
+    fireEvent.click(screen.getByRole('button', {name:/^Connect$/}));
+    expect(state.setCurrentView).toHaveBeenCalledWith('institute-profile');
   });
 });

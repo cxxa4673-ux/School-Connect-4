@@ -348,7 +348,7 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
                 </p>
               </div>
               <div className="flex items-center gap-1 shrink-0">
-                {openThread.userId === currentUser.id && (
+                {!isParent && openThread.userId === currentUser.id && (
                   <Button variant="danger" aria-label="Delete thread" title="Delete thread" onClick={() => {
                       deleteThread(openThread.id);
                       closeThread();
@@ -418,7 +418,7 @@ export const ForumView: React.FC<ForumViewProps> = ({ initialOpenId, initialComp
                           }} disabled={isParent} title={isParent ? 'Parents read along — voting is for students & faculty' : 'Upvote'}>
                           <ArrowBigUp className="w-3 h-3" /> {r.upvotes.length}
                         </Chip>
-                        {openThread.userId === currentUser.id && (
+                        {!isParent && openThread.userId === currentUser.id && (
                           <Button variant="success" onClick={() => acceptReply(openThread.id, r.id)}>
                             <CheckCircle2 className="w-3 h-3" /> {r.isAcceptedAnswer ? 'Unmark' : 'Mark as answer'}
                           </Button>

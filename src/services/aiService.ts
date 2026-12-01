@@ -285,11 +285,30 @@ export async function getProgressReport(
   syllabus: SyllabusChapter[],
   recipientType: 'parent' | 'institution' = 'parent'
 ): Promise<ProgressReportResponse> {
+  // The fallback calculates a trend from the last two entries, so select the
+  // newest ten regardless of storage order and send them oldest-to-newest.
+  const stamp = (attempt: TestAttempt) => {
+    const value = Date.parse(attempt.completedAt || attempt.startedAt || '');
+    return Number.isFinite(value) ? value : 0;
+  };
+  const recentAttempts = Array.isArray(testAttempts)
+    ? [...testAttempts].sort((a, b) => stamp(b) - stamp(a)).slice(0, 10).reverse()
+    : [];
   const data = await postJson<ProgressReportResponse>('/api/ai/progress-report', {
     studentName: childName || 'Student',
     recipientType,
-    testHistory: Array.isArray(testAttempts) ? testAttempts.slice(0, 10) : [],
-    syllabusProgress: Array.isArray(syllabus) ? syllabus : [],
+    // Send only report inputs, not account IDs, individual responses or saved AI analyses.
+    testHistory: recentAttempts.map(a => ({
+      testTitle: a.testTitle, completedAt: a.completedAt, score: a.score, maxScore: a.maxScore,
+      accuracy: a.accuracy,
+      subjectScores: Object.fromEntries(Object.entries(a.subjectScores || {}).map(([subject, row]) => [subject, {
+        attempted: row?.attempted, correct: row?.correct, score: row?.score, total: row?.total,
+      }])),
+    })),
+    syllabusProgress: Array.isArray(syllabus) ? syllabus.map(chapter => ({
+      subject: chapter.subject, name: chapter.name, status: chapter.status,
+      topics: (chapter.topics || []).map(topic => ({ name: topic.name, completed: topic.completed })),
+    })) : [],
   });
   return data;
 }

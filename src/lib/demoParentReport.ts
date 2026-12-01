@@ -1,17 +1,6 @@
 /**
- * The AI Progress Guard report, computed on-device for a DEMO parent.
- *
- * The real report is built by `/api/ai/progress-report`: it asks a model when
- * one is configured, and falls back to a data-derived summary when it is not
- * (see `localProgressReport` in `server.ts`). A demo session has no server
- * session at all — `requireAiAuth` rejects the call — so the Reports tab used
- * to open on an empty "Generate report" card and the button could only fail.
- *
- * This file is that same data-derived fallback, moved to the client for demo
- * mode only. It narrates NOTHING it cannot count: every sentence below is
- * derived from the child's own attempts and syllabus ticks. The response is
- * tagged `source: 'local'` and carries a note that says the AI service is off
- * in the demo, so a parent never reads it as model output.
+ * An on-device, data-derived preview for demo parents. An explicit AI request
+ * uses the authenticated server endpoint; this preview is never labelled AI.
  */
 
 import type { SyllabusChapter, TestAttempt } from '../types';
@@ -140,7 +129,7 @@ export function buildDemoProgressReport({
   return {
     reportTitle: `Progress Guard — ${name}`,
     generatedDate: fmtDate(today),
-    note: "This report was computed on this device from the child's own recorded tests and syllabus ticks — the AI service is not connected here, so no model wrote it.",
+    note: "This preview was computed on this device from the child's recorded tests and syllabus progress. Choose Analyze with AI to request an AI-written report.",
     source: 'local',
     executiveSummary,
     attendanceAndEffort,

@@ -1,0 +1,15 @@
+/* Student directory layout, using the enclosing role's colours and navigation. */
+.ei-page.ei-shared { --ei-card:var(--surface,#fffdf8); --ei-ink:var(--ink,#1e2a23); --ei-muted:var(--muted,#5f6961); --ei-line:var(--line,#e4dac7); --ei-accent:var(--brand,#326849); display:block; height:auto; overflow:visible; background:transparent; color:var(--ei-ink); }
+.ei-page.ei-shared.ei-role-parent { --ei-card:#fff; --ei-ink:#1e1b18; --ei-muted:#6b655e; --ei-line:#eae1d3; --ei-accent:#92601b; }
+html.dark .ei-page.ei-shared.ei-role-parent { --ei-card:#1a2732; --ei-ink:#f5f1e9; --ei-muted:#bbc4c9; --ei-line:#34414a; --ei-accent:#9d6a2c; }
+.ei-page.ei-shared.ei-role-institution_admin { --ei-card:var(--rg-surface,var(--surface,#fff)); --ei-ink:var(--rg-ink,var(--ink,#15222b)); --ei-muted:var(--rg-muted,var(--muted,#5b6b75)); --ei-line:var(--rg-line,var(--line,#e2e8ec)); --ei-accent:var(--rg-accent,#287e77); }
+.ei-page.ei-shared .ei-workspace { overflow:visible; padding:0; }
+.ei-page.ei-shared :is(.ei-header h1,.ei-card h2,.ei-message strong) { color:var(--ei-ink); }
+.ei-page.ei-shared :is(.ei-header p,.ei-rating,.ei-location,.ei-courses span,.ei-courses p,.ei-card-bottom>span,.ei-pagination,.ei-message,.ei-exam,.ei-extra-info) { color:var(--ei-muted); }
+.ei-page.ei-shared :is(.ei-card,.ei-message,.ei-actions button,.ei-utility,.ei-types button,.ei-select,.ei-search,.ei-pagination button,.ei-card-actions button,.ei-exam select) { background:var(--ei-card); color:var(--ei-ink); border-color:var(--ei-line); }
+.ei-page.ei-shared :is(.ei-select select,.ei-search input) { color:var(--ei-ink); background:transparent; }
+.ei-page.ei-shared .ei-search input::placeholder { color:var(--ei-muted); }
+.ei-page.ei-shared :is(.ei-types button.active,.ei-pagination button.active,.ei-card-bottom button,.ei-message button) { background:var(--ei-accent); border-color:var(--ei-accent); color:#fff; }
+.ei-page.ei-shared .ei-courses { border-color:var(--ei-line); }
+.ei-page.ei-shared .ei-extra-info { font-size:12px; margin:0; overflow-wrap:anywhere; }
+.ei-page.ei-shared .ei-actions button { width:auto; }

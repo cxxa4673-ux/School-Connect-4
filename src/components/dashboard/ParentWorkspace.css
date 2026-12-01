@@ -32,3 +32,22 @@ html.light .parent-profile-dialog button[class*="bg-blue-600"] :is(span,svg){col
 .parent-syllabus-count{min-width:60px;width:60px;height:60px}
 @media(max-width:700px){.parent-child-select{align-items:flex-start;flex-direction:column;min-width:0;width:100%}.parent-child-choices{flex-wrap:wrap;min-width:0;width:100%}.parent-child-choices button{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
 .parent-syllabus-count{min-width:68px;width:68px;height:68px;font-size:10px}
+
+/* Parent treatment for the shared study tools and community views. Their
+   components and actions remain the same; only this role's chrome is skinned. */
+.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header{padding:4px 0 10px}
+.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header h1{font:700 32px/1.2 Georgia,serif;letter-spacing:-.025em}
+.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header p{font-size:14px}
+.parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{border-radius:18px;box-shadow:0 6px 22px #1e1b1808}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{border:1px solid #eae1d3;background:#fff;color:#292524;box-shadow:0 4px 14px #1e1b1808}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]{background:#fbeedb;border-color:#d6a45a}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]>span:first-child{--tw-ring-color:#cf9b52}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p{color:#57534e}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.font-bold{color:#292524}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{background:#1a2732;border-color:#34414a;color:#f5f1e9}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]{background:#433526;border-color:#a57942}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p{color:#bbc4c9}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.font-bold{color:#f5f1e9}
+html.light .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#fbf0de;border-color:#edd7b2}
+html.dark .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#26323a;border-color:#46525a}
+@media(max-width:700px){.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header h1{font-size:27px}.parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{min-width:0}}

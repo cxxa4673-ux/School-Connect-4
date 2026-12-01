@@ -390,6 +390,30 @@ describe('redesigned progress guard', () => {
     expect(screen.getByRole('heading', { name: 'Real report' })).toBeTruthy();
   });
 
+  it('requests AI analysis in demo mode, keeps a preview on failure and displays real AI output on retry', async () => {
+    linkChild();
+    state.currentUser.id = 'demo_parent_1';
+    vi.mocked(getProgressReport).mockRejectedValueOnce(new Error('Sign in required')).mockResolvedValueOnce({
+      reportTitle: 'AI demo report', generatedDate: 'Today', executiveSummary: 'AI analysis',
+      attendanceAndEffort: '', keyStrengths: ['Strength'], areasNeedingSupport: ['Support'],
+      parentActionableAdvice: 'Advice', institutionRating: '', source: 'ai',
+    });
+    const { rerender } = mount('reports');
+    expect(await screen.findByText('Offline estimate')).toBeTruthy();
+    expect(getProgressReport).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole('button', { name: /Analyze with AI/ }));
+    expect((await screen.findByRole('alert')).textContent).toContain('Sign in required');
+    expect(screen.getByText('Offline estimate')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: /Analyze with AI/ }));
+    expect(await screen.findByRole('heading', { name: 'AI demo report' })).toBeTruthy();
+    expect(screen.getByText('AI-written')).toBeTruthy();
+    expect(getProgressReport).toHaveBeenLastCalledWith('Aarav Student', [attempt], syllabus, 'parent');
+    // A refreshed child record must not replace a completed AI report with the demo preview.
+    state.childMirror['SC-STU-2048'].testAttempts = [attempt, { ...attempt, id: 'new-attempt' }];
+    rerender(<ParentDashboard initialTab="reports" />);
+    expect(screen.getByRole('heading', { name: 'AI demo report' })).toBeTruthy();
+  });
+
   it('ignores an in-flight report from a previous child and preserves the current child result', async () => {
     linkChild();
     state.currentUser.linkedChildIds = ['SC-STU-2048', 'SC-STU-5555'];

@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { sendAIChatMessage } from '../aiService';
+import { getProgressReport, sendAIChatMessage } from '../aiService';
 import { deadlineSignal, describeNetworkError } from '../requestDeadline';
 
 /**
@@ -226,3 +226,31 @@ describe('requestDeadline helpers', () => {
   });
 });
 
+
+
+describe('progress report privacy', () => {
+  it('selects the latest ten attempts in chronological order regardless of input order', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(200, { source: 'local' }));
+    vi.stubGlobal('fetch', fetchMock);
+    const attempts = Array.from({ length: 12 }, (_, i) => ({ testTitle: `Test ${i + 1}`, completedAt: `2026-10-${String(i + 1).padStart(2, '0')}` } as any));
+    await getProgressReport('Child', attempts.reverse(), []);
+    const body = JSON.parse(String(((fetchMock.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(body.testHistory.map((a: any) => a.testTitle)).toEqual(Array.from({ length: 10 }, (_, i) => `Test ${i + 3}`));
+  });
+
+  it('sends only the information needed for analysis, not account IDs or individual responses', async () => {
+    const fetchMock = vi.fn(async () => jsonResponse(200, { source: 'ai' }));
+    vi.stubGlobal('fetch', fetchMock);
+    await getProgressReport('Child', [{
+      id: 'private-id', userId: 'private-user', testId: 'private-test', testTitle: 'Mock',
+      completedAt: '2026-10-01', score: 7, maxScore: 10, accuracy: 70,
+      subjectScores: { Physics: { attempted: 10, correct: 7 } }, questionResponses: { secret: 'answer' },
+      aiAnalysis: { private: 'text' },
+    } as any], [{ id: 'private-chapter', subject: 'Physics', name: 'Light', status: 'In Progress', topics: [{ id: 'private-topic', name: 'Lenses', completed: true }] } as any]);
+    const body = JSON.parse(String(((fetchMock.mock.calls[0] as unknown[])[1] as RequestInit).body));
+    expect(body.studentName).toBe('Child');
+    expect(body.testHistory[0]).toEqual({ testTitle: 'Mock', completedAt: '2026-10-01', score: 7, maxScore: 10, accuracy: 70, subjectScores: { Physics: { attempted: 10, correct: 7 } } });
+    expect(body.syllabusProgress[0]).toEqual({ subject: 'Physics', name: 'Light', status: 'In Progress', topics: [{ name: 'Lenses', completed: true }] });
+    expect(JSON.stringify(body)).not.toMatch(/private-|questionResponses|aiAnalysis/);
+  });
+});
