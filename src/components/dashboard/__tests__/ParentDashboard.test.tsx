@@ -235,6 +235,32 @@ describe('redesigned parent overview', () => {
     expect(JSON.parse(sessionStorage.getItem('sc_pending_parent_syllabus_child') || '{}')).toEqual({ parentId:'parent-1', childId:'SC-STU-2049' });
   });
 
+  it('opens the four new resources without replacing the existing parent tabs', async () => {
+    linkChild(); mount();
+    for (const [button, page] of [['Assigned Test Series','assigned'], ['Attendance Record','attendance'], ['Timetable & Homework','timetable'], ['Help & Support','help']] as const) {
+      fireEvent.click(screen.getByRole('button', { name: button }));
+      expect(screen.getByTestId(`parent-detail-${page}`)).toBeTruthy();
+      expect(screen.getByRole('button', { name: 'Open Scorecards' })).toBeTruthy();
+      fireEvent.click(screen.getByRole('button', { name: 'Back to overview' }));
+    }
+  });
+
+  it('does not show a previous child’s delayed classroom data in the new detail page', async () => {
+    let resolveFirst!: (value: any) => void;
+    const today = (await import('../../../lib/appDate')).dateInAppZone();
+    const payload = (title: string) => ({ student:{id:title,name:title}, campus:null, batch:{id:'batch',name:'Class'}, attendance:[], timetable:[], assignments:[{id:title,title,subject:'',type:'Homework',instructions:'',setOn:today,dueDate:null,criteria:[],createdAt:today}], marks:[], submissions:[] });
+    vi.mocked(fetchLearnerClassroom).mockImplementation((_profile, childId) => childId === 'SC-STU-2048' ? new Promise(resolve => { resolveFirst = resolve; }) : Promise.resolve({ok:true,data:payload('Second child homework')}));
+    state.currentUser = { ...parent(), linkedChildIds:['SC-STU-2048','SC-STU-2049'], sentChildRequests:[{status:'accepted',studentSchoolConnectId:'SC-STU-2049',childName:'Second'}] };
+    state.childMirror = { 'SC-STU-2048':{testAttempts:[],syllabus:[]}, 'SC-STU-2049':{testAttempts:[],syllabus:[]} };
+    mount();
+    fireEvent.change(screen.getByLabelText('Choose child'), { target:{value:'SC-STU-2049'} });
+    fireEvent.click(screen.getByRole('button', {name:'Timetable & Homework'}));
+    expect(await screen.findByText('Second child homework')).toBeTruthy();
+    await act(async () => resolveFirst({ok:true,data:payload('Previous child homework')}));
+    expect(screen.queryByText('Previous child homework')).toBeNull();
+    expect(screen.getByText('Second child homework')).toBeTruthy();
+  });
+
   it('shows missing classroom sources as unavailable instead of inventing status', async () => {
     vi.mocked(fetchLearnerClassroom).mockResolvedValueOnce({ ok:true, data: {
       student:{id:'student-1', name:'Aarav'}, campus:{code:'SC-INS-1',name:'School'}, batch:{id:'b1',name:'Class A'},
