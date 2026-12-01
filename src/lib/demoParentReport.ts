@@ -114,7 +114,7 @@ export function buildDemoProgressReport({
               Math.abs(trend) === 1 ? '' : 's'
             } versus the one before it`
           : ''
-      }. Syllabus is ${syllabusPercent}% complete (${doneTopics}/${totalTopics} topics ticked).`
+      }. ${totalTopics ? `Syllabus is ${syllabusPercent}% complete (${doneTopics}/${totalTopics} topics ticked).` : 'No syllabus topics are tracked yet.'}`
     : `${name} has no test attempts recorded yet, so there is nothing to summarise. The first completed CBT will fill this report in automatically.`;
 
   const attendanceAndEffort = (attempts || []).length
@@ -127,7 +127,7 @@ export function buildDemoProgressReport({
           ? 'The direction of travel is upward; keep the same weekly rhythm.'
           : 'The direction of travel dipped — check whether the last paper covered topics that had not been revised.'
       }`
-    : 'Attendance and effort become meaningful once the first paper is submitted. Ask the class teacher for the attendance register in the meantime.';
+    : 'No test attempts have been recorded yet. Attendance data is not included in this report.';
 
   const parentActionableAdvice = (attempts || []).length
     ? weak.length
@@ -135,9 +135,7 @@ export function buildDemoProgressReport({
       : `Nothing is below 70%. Move ${name} to the next chapter in the syllabus and raise the difficulty of practice rather than repeating solved questions.`
     : `Set a fixed daily study slot and finish one test attempt. Until there is a paper on record, advice can only be generic.`;
 
-  const institutionRating = `${rated.length >= 3 ? 'Steady' : 'Forming'} — ${rated.length} subject${
-    rated.length === 1 ? '' : 's'
-  } with recorded answers; the school's marks and attendance for ${name} are available in the Tests tab.`;
+  const institutionRating = `${rated.length} subject${rated.length === 1 ? '' : 's'} with recorded answers. This does not assess institution fit or attendance.`;
 
   return {
     reportTitle: `Progress Guard — ${name}`,

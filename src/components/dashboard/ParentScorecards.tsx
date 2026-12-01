@@ -1,0 +1,74 @@
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, Bell, FileText, Menu, Moon, Plus, Search, Sun, Target, Trophy } from 'lucide-react';
+import { useApp } from '../../context/AppContext';
+import { useOptionalTheme } from '../../context/ThemeContext';
+import { formatAppDate } from '../../lib/appDate';
+import type { Test, TestAttempt } from '../../types';
+import { NotificationSettings } from '../settings/NotificationSettings';
+import { Button } from '../ui/Button';
+import './ParentOverview.css';
+import './ParentScorecards.css';
+
+type Props = {
+  linkedId: string | null;
+  childName: string;
+  roster: string[];
+  nameForChild: (code: string) => string;
+  onChildChange: (code: string) => void;
+  attempts: TestAttempt[];
+  tests: Test[];
+  syncLabel: string;
+  onOverview: () => void;
+  onReport: () => void;
+  onTests: () => void;
+  onLink: () => void;
+  onResult: (attempt: TestAttempt) => void;
+};
+
+export function ParentScorecards(props: Props) {
+  const { toggleSidebar } = useApp();
+  const theme = useOptionalTheme();
+  const [search, setSearch] = useState('');
+  const [filter, setFilter] = useState('All Tests');
+  const [notifications, setNotifications] = useState(false);
+  // Only use the test catalogue's recorded type. Older or inaccessible tests
+  // remain unclassified rather than being guessed from their titles.
+  const types = useMemo(() => new Map(props.tests.map(test => [test.id, test.testType])), [props.tests]);
+  const availableTypes = useMemo(() => [...new Set(props.attempts.map(a => types.get(a.testId) || 'Type unavailable'))].sort(), [props.attempts, types]);
+  const query = search.trim().toLowerCase();
+  const visible = props.attempts.filter(a => {
+    const type = types.get(a.testId) || 'Type unavailable';
+    return (filter === 'All Tests' || type === filter) && (!query || [a.testTitle, type, a.targetExam, formatAppDate(a.completedAt || a.startedAt)].some(value => (value || '').toLowerCase().includes(query)));
+  });
+  const accuracies = props.attempts.map(a => a.accuracy).filter(n => Number.isFinite(n));
+  const average = accuracies.length ? Math.round(accuracies.reduce((sum, n) => sum + n, 0) / accuracies.length) : null;
+  // Percentages allow different maximum marks to be compared fairly.
+  const best = props.attempts.filter(a => Number.isFinite(a.score) && Number.isFinite(a.maxScore) && a.maxScore > 0)
+    .reduce<TestAttempt | null>((top, a) => !top || a.score / a.maxScore > top.score / top.maxScore ? a : top, null);
+  const stats = [
+    { label: 'Tests Taken', value: props.linkedId ? String(props.attempts.length) : '—', icon: FileText, tone: 'blue' },
+    { label: 'Avg Accuracy', value: average === null ? '—' : `${average}%`, icon: Target, tone: 'green' },
+    { label: 'Best Score', value: best ? `${best.score}/${best.maxScore}` : '—', icon: Trophy, tone: 'orange' },
+  ];
+  return <div className="parent-overview parent-scorecards" data-testid="parent-scorecards">
+    <div className="po-top">
+      <div className="po-top-left"><Button variant="ghost" aria-label="Open navigation" onClick={toggleSidebar} className="po-menu"><Menu size={20}/></Button></div>
+      <div className="po-controls"><Button variant="secondary" onClick={props.onLink}><Plus size={16}/> Link Child</Button>
+        {theme && <Button variant="ghost" aria-label={`Switch to ${theme.theme === 'dark' ? 'light' : 'dark'} theme`} onClick={theme.toggleTheme}><Sun size={16}/><Moon size={16}/></Button>}
+        <Button variant="ghost" aria-label="Notification settings" aria-expanded={notifications} onClick={() => setNotifications(!notifications)}><Bell size={18}/></Button>
+      </div>
+    </div>
+    <div className="ps-breadcrumb"><span>Parent Portal <ArrowRight size={12}/> <strong>CBT Test Scorecards</strong></span><span className="ps-sync">{props.linkedId ? props.syncLabel : 'No child linked'}</span></div>
+    <header className="ps-heading"><div><h1>CBT Test Scorecards</h1><p>{props.linkedId ? `${props.childName}’s recorded results` : 'Link a child to see their results.'}</p></div>
+      <div className="ps-tools">{props.linkedId && props.roster.length > 1 ? <label className="ps-child"><span className="po-avatar">{props.childName.slice(0, 1).toUpperCase()}</span><select aria-label="Choose child" value={props.linkedId} onChange={e => { props.onChildChange(e.target.value); setFilter('All Tests'); }}>{props.roster.map(code => <option key={code} value={code}>{props.nameForChild(code)} · {code}</option>)}</select></label> : <div className="ps-child"><span className="po-avatar">{props.linkedId ? props.childName.slice(0, 1).toUpperCase() : '∗'}</span><span><strong>{props.childName}</strong>{props.linkedId && <small>{props.linkedId}</small>}</span></div>}
+      <label className="ps-search"><Search size={16}/><input aria-label="Search tests" type="search" placeholder="Search tests..." value={search} onChange={e => setSearch(e.target.value)}/></label></div>
+    </header>
+    <nav className="po-tabs" aria-label="Parent dashboard sections"><Button variant="ghost" aria-label="Open Overview" onClick={props.onOverview}>Overview</Button><Button variant="ghost" aria-label="Open AI reports" onClick={props.onReport}>AI reports</Button><Button variant="ghost" aria-label="Open Scorecards" aria-current="page" onClick={props.onTests}>Scorecards</Button><Button variant="ghost" aria-label="Open Link child" onClick={props.onLink}>Link child</Button></nav>
+    {notifications && <aside className="po-notifications" aria-label="Notification settings"><NotificationSettings /></aside>}
+    <section className="ps-stats" aria-label="Scorecard summary">{stats.map(({label,value,icon:Icon,tone}) => <article className={`ps-stat po-${tone}`} key={label}><span><Icon size={21}/></span><div><strong>{value}</strong><h2>{label}</h2>{label === 'Best Score' && best && <small>Highest percentage of maximum marks</small>}</div></article>)}</section>
+    <div className="ps-filters" role="group" aria-label="Filter tests">{['All Tests', ...availableTypes].map(type => <Button variant="ghost" key={type} aria-pressed={filter === type} onClick={() => setFilter(type)}>{type}</Button>)}</div>
+    <section className="ps-table-wrap" aria-label="Test scorecards">
+      {!props.linkedId ? <div className="ps-empty"><p>Link a child to see their results.</p><Button variant="primary" onClick={props.onLink}>Link a child</Button></div> : !props.attempts.length ? <p className="ps-empty">No test results for {props.childName} yet.</p> : !visible.length ? <p className="ps-empty">No scorecards found matching your search or filter.</p> : <><p className="ps-swipe">Swipe horizontally to see all result details.</p><div className="ps-table-scroll" tabIndex={0} role="region" aria-label="Scrollable scorecards table"><table><thead><tr><th>Test Name</th><th>Type</th><th>Date</th><th>Score</th><th>Accuracy</th><th>Percentile</th><th>AI focus</th><th aria-label="Result" /></tr></thead><tbody>{visible.map(a => <tr key={a.id}><td><div className="ps-test-name"><span><FileText size={17}/></span><strong>{a.testTitle || 'Untitled test'}</strong></div></td><td>{types.get(a.testId) || 'Type unavailable'}</td><td>{formatAppDate(a.completedAt || a.startedAt)}</td><td><strong>{a.score} / {a.maxScore}</strong></td><td>{Number.isFinite(a.accuracy) ? `${a.accuracy}%` : '—'}</td><td>{a.percentile != null ? `${a.percentile} %ile` : '—'}</td><td>{a.aiAnalysis?.weakTopics?.[0] || 'Not available'}</td><td><Button variant="secondary" aria-label={`Open full result for ${a.testTitle}`} onClick={() => props.onResult(a)}>View Result <ArrowRight size={14}/></Button></td></tr>)}</tbody></table></div></>}
+    </section>
+  </div>;
+}

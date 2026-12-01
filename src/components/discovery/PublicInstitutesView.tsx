@@ -26,7 +26,7 @@ import {
 import { Button } from '../ui/Button';
 
 export const PublicInstitutesView: React.FC = () => {
-  const { setCurrentView, isAuthenticated } = useApp();
+  const { setCurrentView, isAuthenticated, currentUser } = useApp();
   const [listings, setListings] = React.useState<PublicInstitutionListing[]>([]);
   const [loading, setLoading] = React.useState(true);
   const [error, setError] = React.useState('');
@@ -108,10 +108,7 @@ export const PublicInstitutesView: React.FC = () => {
 
       <div className="text-center py-6">
         <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-100">
-          Apna perfect coaching{' '}
-          <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-            khojein
-          </span>
+          {currentUser?.role === 'parent' ? 'Explore Institutes' : <>Apna perfect coaching{' '}<span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">khojein</span></>}
         </h1>
         <p className="text-slate-400 mt-2 text-sm max-w-xl mx-auto">
           City, exam aur batches ke hisaab se verified institutes compare karein — phir seedha Join Request bhejein.

@@ -1,3 +1,4 @@
+import { TemplateButton } from './components/ui/TemplateButton';
 /**
  * School-Connect application shell.
  *
@@ -48,6 +49,8 @@ import { canUserAccessView } from './lib/viewRoute';
 import { ViewErrorBoundary } from './components/layout/ViewErrorBoundary';
 import { preferencesManager } from './lib/preferences';
 import type { UserProfile } from './types';
+import { ParentWorkspace } from './components/dashboard/ParentWorkspace';
+import './components/dashboard/ParentOverview.css';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
 const DemoLensBar = lazy(() =>
@@ -56,6 +59,11 @@ const DemoLensBar = lazy(() =>
 const StudentDashboard = lazy(() =>
   import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
 );
+function ParentOverviewFrame({ children }: { children: React.ReactNode }) {
+  const { isSidebarOpen } = useApp();
+  return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className="parent-page-scroll">{children}</main></div>;
+}
+
 const ParentDashboard = lazy(() =>
   import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 );
@@ -175,6 +183,9 @@ const StudentFriends = lazy(() =>
 );
 const StudentStudyGroups = lazy(() =>
   import('./components/social/StudentStudyGroups').then((m) => ({ default: m.StudentStudyGroups }))
+);
+const ParentStudyGroups = lazy(() =>
+  import('./components/social/ParentStudyGroups').then((m) => ({ default: m.ParentStudyGroups }))
 );
 const StudyGroupsView = lazy(() =>
   import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView }))
@@ -505,7 +516,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'friends':
       return isDeskBody ? <FriendsViewDesk /> : <FriendsView />;
     case 'study-groups':
-      return isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
+      return currentUser?.role === 'parent' ? <ParentStudyGroups /> : isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
       return isDeskBody ? <ForumViewDesk /> : <ForumView />;
     // ----- Legal -----
@@ -884,6 +895,29 @@ const AppShell: React.FC = () => {
     );
   }
 
+  // Parent overview keeps the shared parent navigation and its existing routes.
+  if ((currentView === 'parent-mirror' || currentView === 'parent-tests' || currentView === 'parent-link' || currentView === 'parent-reports') && currentUser?.role === 'parent' && canUserAccessView(currentUser, currentView)) {
+    return <div className="h-dvh overflow-hidden flex flex-col">
+      <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+      <Suspense fallback={null}><DemoLensBar /></Suspense>
+      <ParentOverviewFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><ParentDashboard initialTab={currentView === 'parent-tests' ? 'tests' : currentView === 'parent-link' ? 'link' : currentView === 'parent-reports' ? 'reports' : 'overview'} /></Suspense></ViewErrorBoundary></ParentOverviewFrame>
+      <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+    </div>;
+  }
+
+  // Shared community, result and communication workflows remain their existing
+  // components; only the parent shell and parent-scoped presentation change.
+  if (currentUser?.role === 'parent' && ['syllabus', 'test-result', 'chat', 'doubt-chat', 'institutes', 'institute-profile', 'forum', 'study-groups'].includes(currentView) && canUserAccessView(currentUser, currentView)) {
+    return <div className="h-dvh overflow-hidden flex flex-col">
+      <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
+      <Suspense fallback={null}><DemoLensBar /></Suspense>
+      <ParentOverviewFrame><ParentWorkspace view={currentView}><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></ParentWorkspace></ParentOverviewFrame>
+      <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+    </div>;
+  }
+
   // Student dashboard overview, with the previous dashboard retained as its tools view.
   if (currentView === 'dashboard' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
@@ -1079,7 +1113,7 @@ const AppShell: React.FC = () => {
       <div className="h-dvh overflow-hidden bg-[#050811]">
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
-        <StudentNavigationFrame><main className="pyq-workspace"><button type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
+        <StudentNavigationFrame><main className="pyq-workspace"><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>

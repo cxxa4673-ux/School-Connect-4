@@ -21,6 +21,7 @@ import { exportTestResults } from '../../utils/pdfExport';
 import { RichText } from '../../utils/mathRenderer';
 import { requestRevisionOpen } from '../../lib/studyHandoff';
 import { Button } from '../ui/Button';
+import { ParentScorecardDetail } from '../dashboard/ParentScorecardDetail';
 
 export const TestResultView: React.FC = () => {
   const { testAttempts, currentAttempt, tests, startCBTTest, setCurrentView, viewAttemptResult, triggerAIQuickPrompt, openChatWithTeacher, openDirectChat, currentUser } = useApp();
@@ -180,8 +181,15 @@ export const TestResultView: React.FC = () => {
           It is not included in your test history, percentile, streak or analytics. Use it to explore insights, solutions and targeted practice.
         </div>
       )}
-      {/* Top Banner: Scorecard Summary */}
-      <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
+      {/* Parent summary uses the same selected attempt and actions; the detailed review below remains shared. */}
+      {isParentViewer ? <ParentScorecardDetail attempt={latestAttempt}
+        onPdf={() => exportTestResults(latestAttempt, latestAttempt.userName || 'Student')}
+        onShare={() => shareToWhatsApp({ type: 'test_result', studentName: latestAttempt.userName || 'Student', data: {
+          subject: latestAttempt.targetExam, testTitle: latestAttempt.testTitle, score: latestAttempt.score,
+          maxScore: latestAttempt.maxScore, accuracy: latestAttempt.accuracy, percentile: latestAttempt.percentile ?? 'N/A',
+        } })}
+        onDashboard={() => setCurrentView('parent-mirror')}/>
+      : <div className="p-6 rounded-xl bg-gradient-to-r from-slate-900 via-slate-800 to-indigo-950 border border-slate-700/80 shadow-xl text-white">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 border-b border-slate-700/60 pb-5">
           <div>
             <div className="flex items-center gap-2">
@@ -200,7 +208,7 @@ export const TestResultView: React.FC = () => {
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className={`flex items-center gap-3 ${isParentViewer ? 'parent-result-actions' : ''}`}>
             {testConfig && !isParentViewer && (
               <Button variant="ghost"
                 onClick={() => startCBTTest(testConfig)}
@@ -292,7 +300,7 @@ export const TestResultView: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </div>}
 
       {/* Provider-independent completed-test analytics and next action. */}
       <section className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4" aria-labelledby="completed-test-analytics-title">

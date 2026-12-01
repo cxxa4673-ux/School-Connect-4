@@ -213,9 +213,9 @@ export function exportProgressReport(report: ProgressReportInput, studentName: s
         report.growthRate >= 0 ? BRAND.green : BRAND.red
       );
     }
-    y = drawKV(doc, y, 'Syllabus Completion', `${report.syllabusPercent ?? 0}% (${report.completedTopics ?? 0}/${report.totalTopics ?? 0} topics)`);
-    y = drawKV(doc, y, 'Current Streak', `${report.streakDays ?? 0} days`, BRAND.amber);
-    y = drawKV(doc, y, 'Active Days', `${report.activeDays ?? 0}`);
+    y = drawKV(doc, y, 'Syllabus Completion', report.syllabusPercent == null ? 'not tracked yet' : `${report.syllabusPercent}% (${report.completedTopics ?? 0}/${report.totalTopics ?? 0} topics)`);
+    if (report.streakDays != null) y = drawKV(doc, y, 'Current Streak', `${report.streakDays} days`, BRAND.amber);
+    if (report.activeDays != null) y = drawKV(doc, y, 'Active Days', `${report.activeDays}`);
 
     if (report.subjects && report.subjects.length) {
       y += 4;

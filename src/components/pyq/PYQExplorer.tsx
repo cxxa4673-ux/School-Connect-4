@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import { logger } from '../../lib/logger';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { usePreparation } from '../../context/PreparationContext';
@@ -652,7 +653,7 @@ export const PYQExplorer: React.FC = () => {
             </select>
             <ChevronDown size={14} />
           </label>
-          <button
+          <TemplateButton
             type="button"
             className="pyq-target"
             onClick={() => setIsProfileModalOpen?.(true)}
@@ -661,8 +662,8 @@ export const PYQExplorer: React.FC = () => {
             {currentUser.targetExam
               ? `${currentUser.targetExam} Target`
               : 'Set Target'}
-          </button>
-          <button
+          </TemplateButton>
+          <TemplateButton
             type="button"
             className="pyq-primary"
             onClick={() => {
@@ -671,11 +672,11 @@ export const PYQExplorer: React.FC = () => {
             }}
           >
             <Plus size={16} /> Custom Test
-          </button>
+          </TemplateButton>
         </div>
       </header>
       <div role="tablist" aria-label="PYQ sections" className="pyq-tabs">
-        <button
+        <TemplateButton
           type="button"
           role="tab"
           aria-selected={tab === 'subjects'}
@@ -683,8 +684,8 @@ export const PYQExplorer: React.FC = () => {
           onClick={() => setTab('subjects')}
         >
           Subjects &amp; Papers
-        </button>
-        <button
+        </TemplateButton>
+        <TemplateButton
           type="button"
           role="tab"
           aria-selected={tab === 'mocks'}
@@ -692,7 +693,7 @@ export const PYQExplorer: React.FC = () => {
           onClick={() => setTab('mocks')}
         >
           Mock Tests
-        </button>
+        </TemplateButton>
       </div>
       {tab === 'mocks' ? (
         <PYQMockTests />
@@ -745,7 +746,7 @@ export const PYQExplorer: React.FC = () => {
                             </p>
                           </div>
                         </div>
-                        <button
+                        <TemplateButton
                           type="button"
                           className="pyq-accuracy"
                           aria-label={`${card.subject} statistics`}
@@ -754,7 +755,7 @@ export const PYQExplorer: React.FC = () => {
                           {card.accuracy === null
                             ? '— Acc'
                             : `${card.accuracy}% Acc`}
-                        </button>
+                        </TemplateButton>
                       </div>
                       <div>
                         <div className="pyq-progress-label">
@@ -770,7 +771,7 @@ export const PYQExplorer: React.FC = () => {
                         >
                           <span style={{ width: `${progress}%` }} />
                         </div>
-                        <button
+                        <TemplateButton
                           type="button"
                           className="pyq-explore"
                           aria-label="Explore chapters"
@@ -779,7 +780,7 @@ export const PYQExplorer: React.FC = () => {
                           }
                         >
                           Explore Chapters <ArrowRight size={16} />
-                        </button>
+                        </TemplateButton>
                       </div>
                     </article>
                   );
@@ -853,7 +854,7 @@ export const PYQExplorer: React.FC = () => {
                             <span>{paper.left} Left</span>
                           </div>
                           <div className="pyq-paper-actions">
-                            <button
+                            <TemplateButton
                               type="button"
                               className="pyq-primary"
                               onClick={() => runPaper(section.year, paper)}
@@ -861,15 +862,15 @@ export const PYQExplorer: React.FC = () => {
                               onFocus={() => prefetchPaper(section.year, paper)}
                             >
                               <Play size={14} fill="currentColor" /> Practice
-                            </button>
-                            <button
+                            </TemplateButton>
+                            <TemplateButton
                               type="button"
                               className="pyq-secondary"
                               aria-label={`${paper.label} stats`}
                               onClick={() => openPaperStats(section.year, paper)}
                             >
                               <BarChart3 size={14} aria-hidden="true" /> Stats
-                            </button>
+                            </TemplateButton>
                           </div>
                         </div>
                       </article>

@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowLeft, Bookmark, BookOpen, Brain, FileText, Network, Search, Sparkles, Target, TriangleAlert } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -162,16 +163,16 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
     <div className="formula-browser" data-testid="formula-browser">
       <div className="formula-toolbar">
         <div className="formula-search"><Search size={17}/><input aria-label="Search formulas" placeholder="Search formulas..." value={query} onChange={e => { setQuery(e.target.value); setSelectedId(null); }}/></div>
-        <div className="formula-class-filter" aria-label="Filter by class">{classOptions.map(cls => <button key={cls} type="button" aria-pressed={classFilter === cls} onClick={() => { setClassFilter(cls); setSelectedId(null); }}>{cls === 'All' ? 'All Classes' : cls}</button>)}</div>
+        <div className="formula-class-filter" aria-label="Filter by class">{classOptions.map(cls => <TemplateButton key={cls} type="button" aria-pressed={classFilter === cls} onClick={() => { setClassFilter(cls); setSelectedId(null); }}>{cls === 'All' ? 'All Classes' : cls}</TemplateButton>)}</div>
       </div>
       {!examScope.covered && showGeneral && <p className="formula-caption">General (JEE/NEET syllabus) sheets in your subjects — not {currentExam}-specific.</p>}
       <div className="formula-filters" aria-label="Filter by subject">
-        {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(subject => <button key={subject} type="button" aria-pressed={subjectFilter === subject} onClick={() => { setSubjectFilter(subject); setSelectedId(null); }}>{subject}</button>)}
-        <button type="button" aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); setSelectedId(null); }}><Bookmark size={14}/> Saved on this device ({bookmarks.length})</button>
+        {(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(subject => <TemplateButton key={subject} type="button" aria-pressed={subjectFilter === subject} onClick={() => { setSubjectFilter(subject); setSelectedId(null); }}>{subject}</TemplateButton>)}
+        <TemplateButton type="button" aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); setSelectedId(null); }}><Bookmark size={14}/> Saved on this device ({bookmarks.length})</TemplateButton>
       </div>
       {flash && <div className="formula-flash" role="status">{flash}</div>}
       {selected ? <>
-        <button type="button" className="formula-back" onClick={() => setSelectedId(null)}><ArrowLeft size={16}/> All formula sheets</button>
+        <TemplateButton type="button" className="formula-back" onClick={() => setSelectedId(null)}><ArrowLeft size={16}/> All formula sheets</TemplateButton>
             <section className="formula-detail p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4" data-testid="formula-sheet">
               <div className="flex flex-wrap items-start justify-between gap-3">
                 <div>
@@ -275,7 +276,7 @@ export const FormulaBrowser: React.FC<FormulaBrowserProps> = ({
         return <article className="formula-card" key={k.id} data-testid="formula-card">
           <div className="formula-card-header"><h3>{k.chapter}</h3><span className="formula-card-meta"><span className={`revision-subject revision-subject-${k.subject.toLowerCase().replace(/[^a-z]/g, '')}`}>{k.subject}</span><span>· {k.formulas.length} formulas</span></span></div>
           <div className="formula-preview">{preview.length ? preview.map((f, i) => <div key={i} title={f.name}>{f.expr}</div>) : <span>No formulas available for this chapter yet.</span>}</div>
-          <div className="formula-card-actions"><button type="button" onClick={() => setSelectedId(k.id)}><FileText size={16}/> Open sheet</button><button type="button" onClick={() => onOpenNotes ? onOpenNotes(k.id) : (requestStudyOpen({knowledgeId:k.id,kind:'notes'}), setCurrentView('study'))}><BookOpen size={16}/> Open Notes</button><button type="button" aria-pressed={saved} aria-label={`${saved ? 'Remove bookmark for' : 'Bookmark'} ${k.chapter}`} onClick={() => toggleBookmark(k.id)}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'}/> {saved ? 'Bookmarked' : 'Bookmark'}</button></div>
+          <div className="formula-card-actions"><TemplateButton type="button" onClick={() => setSelectedId(k.id)}><FileText size={16}/> Open sheet</TemplateButton><TemplateButton type="button" onClick={() => onOpenNotes ? onOpenNotes(k.id) : (requestStudyOpen({knowledgeId:k.id,kind:'notes'}), setCurrentView('study'))}><BookOpen size={16}/> Open Notes</TemplateButton><TemplateButton type="button" aria-pressed={saved} aria-label={`${saved ? 'Remove bookmark for' : 'Bookmark'} ${k.chapter}`} onClick={() => toggleBookmark(k.id)}><Bookmark size={16} fill={saved ? 'currentColor' : 'none'}/> {saved ? 'Bookmarked' : 'Bookmark'}</TemplateButton></div>
         </article>;
       })}</div>}
     </div>

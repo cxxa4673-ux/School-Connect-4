@@ -301,6 +301,8 @@ const GATE_TOKEN = /isDevPanelEnabled|\bdevPanel\b|<DevOnly|<NotDev|DevOnly>|Not
 /** Line dev gate ke andar hai? (DevOnly block, ya aas-paas gate ka token.) */
 function isGated(lines: string[], lineIdx: number, ranges: Array<[number, number]>): boolean {
   if (ranges.some(([a, b]) => lineIdx >= a && lineIdx <= b)) return true;
+  // A local demo alias is safe only where that same line uses it as a gate.
+  if (/\b(?:const|let)\s+demo\s*=\s*isDemoUser\(/.test(lines.join('\n')) && /\bdemo\s*(?:\?|&&)/.test(lines[lineIdx])) return true;
   const from = Math.max(0, lineIdx - 14);
   const to = Math.min(lines.length, lineIdx + 15);
   return GATE_TOKEN.test(lines.slice(from, to).join('\n'));

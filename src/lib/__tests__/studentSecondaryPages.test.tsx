@@ -58,7 +58,7 @@ async function boot(view: string, theme: 'dark' | 'light') {
   await waitFor(
     () =>
       expect(
-        document.querySelector(`.student-secondary--${view}`),
+        document.querySelector(view === 'institute-profile' ? '.sip-workspace' : `.student-secondary--${view}`),
       ).toBeTruthy(),
     { timeout: 15000 },
   );
@@ -87,7 +87,7 @@ describe('student pages without supplied templates', () => {
         await waitFor(
           () =>
             expect(
-              document.querySelector(view === 'mind-maps' ? '.mm-studio' : '.student-secondary-content')?.textContent,
+              document.querySelector(view === 'mind-maps' ? '.mm-studio' : view === 'institute-profile' ? '.sip-workspace' : '.student-secondary-content')?.textContent,
             ).toMatch(heading),
           { timeout: 15000 },
         );

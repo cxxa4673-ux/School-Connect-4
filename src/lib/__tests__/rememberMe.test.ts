@@ -50,4 +50,15 @@ describe('remember-me session persistence', () => {
     clearSession();
     expect(readSession()).toBeNull();
   });
+  it('clears account-specific navigation handoffs without wiping unrelated tab preferences', () => {
+    const handoffs = ['sc_last_ai_deck', 'sc_pending_pyq_open', 'sc_pending_revision_open', 'sc_pending_study_open', 'sc_pending_analytics_open', 'sc_ncert_subject_focus', 'sc_pending_parent_syllabus_child', 'sc_parent_active_child', 'sc:libraryFocus', 'sc:libraryManageIntent', 'sc:referenceBooksFocus'];
+    handoffs.forEach(key => sessionStorage.setItem(key, 'previous user data'));
+    sessionStorage.setItem('unrelated_preference', 'keep');
+    localStorage.setItem('sc_theme_v2', 'light');
+    clearSession();
+    handoffs.forEach(key => expect(sessionStorage.getItem(key)).toBeNull());
+    expect(sessionStorage.getItem('unrelated_preference')).toBe('keep');
+    expect(localStorage.getItem('sc_theme_v2')).toBe('light');
+  });
+
 });

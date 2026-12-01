@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -322,14 +323,14 @@ export const NCERTHub: React.FC<NCERTHubProps> = ({ onShowSchoolLibrary, initial
     return <div className="ncert-dialog-content">
       <div className="ncert-chapter-list" aria-label="Chapters">
         <div className="ncert-chapter-heading"><strong>Chapters</strong><span>{entry.chapters} chapters</span></div>
-        {entry.chapterTitles.map((title, index) => <button key={index} type="button" aria-label={`Chapter ${index + 1}`} aria-pressed={chapter === index + 1} onClick={() => openChapter(entry.id, index + 1)}><span>{String(index + 1).padStart(2, '0')}</span><span><strong>{title}</strong><small>{isChapterRead(entry.id, index + 1) ? 'Completed' : 'Read chapter'}</small></span></button>)}
+        {entry.chapterTitles.map((title, index) => <TemplateButton key={index} type="button" aria-label={`Chapter ${index + 1}`} aria-pressed={chapter === index + 1} onClick={() => openChapter(entry.id, index + 1)}><span>{String(index + 1).padStart(2, '0')}</span><span><strong>{title}</strong><small>{isChapterRead(entry.id, index + 1) ? 'Completed' : 'Read chapter'}</small></span></TemplateButton>)}
       </div>
       <div className="ncert-dialog-reader" id="ncert-reader-panel">
         {chapter === null ? <div className="ncert-reader-empty"><BookOpen size={32}/><strong>Select a chapter to start reading</strong><p>Choose a chapter to open its NCERT PDF here.</p></div> : <>
           <div className="ncert-reader-heading"><div><span>CHAPTER {chapter}</span><h3>{entry.chapterTitles[chapter - 1]}</h3></div><label><input type="checkbox" aria-label={`Chapter ${chapter} read`} checked={saved?.data.completed === true} onChange={e => toggleRead(e.target.checked)}/> Mark as read</label></div>
           {!chapterUrl && <p role="alert">This chapter does not have a PDF link available.</p>}
           {pdfLoading && <p role="status">Loading chapter PDF…</p>}
-          {pdfSrc && <div className="ncert-reader-status"><button type="button" onClick={retryPdf}>Retry PDF</button>{pdfFallback && <span>Using an alternate source. <a href={pdfSrc} target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></span>}</div>}
+          {pdfSrc && <div className="ncert-reader-status"><TemplateButton type="button" onClick={retryPdf}>Retry PDF</TemplateButton>{pdfFallback && <span>Using an alternate source. <a href={pdfSrc} target="_blank" rel="noopener noreferrer">Open PDF in a new tab</a></span>}</div>}
           {pdfSrc && <SinglePagePdfReader key={`${book}:${chapter}:${pdfSrc}`} title={`${entry.name} Chapter ${chapter}`} src={pdfSrc} onSettled={() => { if (pdfTimer.current) clearTimeout(pdfTimer.current); setPdfLoading(false); }}/>}
         </>}
       </div>

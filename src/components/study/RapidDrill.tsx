@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { ArrowRight, Brain, Circle as XCircle, CircleCheck as CheckCircle2, Flame, RotateCcw, Sparkles, Target, X } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -219,7 +220,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
 
   return (
     <div className="space-y-4" data-testid="rapid-drill">
-      <div className="drill-toolbar"><div><h2><Flame size={17}/> 5-minute rapid drill</h2><p>{focus ? `${drill.length} available ${currentExam} questions from ${focus.chapter}` : `${drill.length} available ${currentExam} questions from ${examPool.length} in the bank`} · Unsolved questions first. The drill ends after five minutes; answers are recorded for readiness.</p>{focus && <button type="button" className="drill-clear-focus" onClick={() => restart(undefined, null)}>Chapter: {focus.chapter} <X size={14}/></button>}</div><div className="drill-subjects" aria-label="Drill subjects">{(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(s => <button type="button" key={s} aria-pressed={!focus && subject === s} onClick={() => restart(s, null)}>{s}</button>)}</div></div>
+      <div className="drill-toolbar"><div><h2><Flame size={17}/> 5-minute rapid drill</h2><p>{focus ? `${drill.length} available ${currentExam} questions from ${focus.chapter}` : `${drill.length} available ${currentExam} questions from ${examPool.length} in the bank`} · Unsolved questions first. The drill ends after five minutes; answers are recorded for readiness.</p>{focus && <TemplateButton type="button" className="drill-clear-focus" onClick={() => restart(undefined, null)}>Chapter: {focus.chapter} <X size={14}/></TemplateButton>}</div><div className="drill-subjects" aria-label="Drill subjects">{(['All', ...scopedSubjects] as (SubjectName | 'All')[]).map(s => <TemplateButton type="button" key={s} aria-pressed={!focus && subject === s} onClick={() => restart(s, null)}>{s}</TemplateButton>)}</div></div>
 
       {flash && <div className="px-3 py-2 rounded-lg bg-amber-500/10 border border-amber-500/40 text-amber-200 text-xs">{flash}</div>}
 
@@ -234,7 +235,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
         </div>
       )}
 
-      {!done && !current && !focus && <div className="mistake-empty"><strong>No eligible questions for this subject</strong><p>Choose another subject or add questions with answer keys to the bank.</p><button type="button" onClick={() => restart('All', null)}>All subjects</button></div>}
+      {!done && !current && !focus && <div className="mistake-empty"><strong>No eligible questions for this subject</strong><p>Choose another subject or add questions with answer keys to the bank.</p><TemplateButton type="button" onClick={() => restart('All', null)}>All subjects</TemplateButton></div>}
 
       {!done && current && (
         <div className="drill-layout"><section className="drill-question-card" data-testid="drill-question">
@@ -247,7 +248,7 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
             const isCorrect = currentIsMulti ? correctSet.includes(i) : i === current.correctOptionIndex;
             const isPicked = currentIsMulti ? pickedSet.includes(i) : picked === i;
             const cls = showResult && isCorrect && isPicked && multiVerdict?.outcome === 'partial' ? 'partial' : showResult && isCorrect ? 'correct' : showResult && isPicked ? 'wrong' : !showResult && isPicked ? 'selected' : '';
-            return <button key={i} type="button" className={`drill-option ${cls}`} disabled={showResult} aria-pressed={isPicked} onClick={() => currentIsMulti ? toggleOption(i) : answer(i)}><span>{String.fromCharCode(65+i)})</span>{' '}<span><RichText text={opt}/></span>{showResult && isCorrect && <CheckCircle2 size={16}/>} {showResult && isPicked && !isCorrect && <XCircle size={16}/>}</button>;
+            return <TemplateButton key={i} type="button" className={`drill-option ${cls}`} disabled={showResult} aria-pressed={isPicked} onClick={() => currentIsMulti ? toggleOption(i) : answer(i)}><span>{String.fromCharCode(65+i)})</span>{' '}<span><RichText text={opt}/></span>{showResult && isCorrect && <CheckCircle2 size={16}/>} {showResult && isPicked && !isCorrect && <XCircle size={16}/>}</TemplateButton>;
           })}</div>
           {currentIsMulti && picked === null && (
             <div className="flex flex-wrap items-center gap-2">
@@ -307,8 +308,8 @@ export const RapidDrill: React.FC<RapidDrillProps> = ({ onOpenDeck, focusKnowled
             </div>
           )}
 
-          <div className="drill-actions"><button type="button" onClick={() => next(true)} disabled={picked !== null}>Skip</button><button type="button" className="drill-primary" onClick={() => next()} disabled={picked === null}>{index < drill.length - 1 ? 'Next question' : 'See drill result'} <ArrowRight size={16}/></button></div>
-        </section><aside className="drill-stats"><h2>Drill Stats</h2><dl><div><dt>Streak</dt><dd>{streak} in a row</dd></div><div><dt>Correct · Wrong</dt><dd>{score} · {answers.length - score}</dd></div><div><dt>Skipped</dt><dd>{skipped}</dd></div><div><dt>Avg speed</dt><dd>{averageSpeed}</dd></div></dl><button type="button" onClick={() => endDrill('ended')}>End Drill</button></aside></div>
+          <div className="drill-actions"><TemplateButton type="button" onClick={() => next(true)} disabled={picked !== null}>Skip</TemplateButton><TemplateButton type="button" className="drill-primary" onClick={() => next()} disabled={picked === null}>{index < drill.length - 1 ? 'Next question' : 'See drill result'} <ArrowRight size={16}/></TemplateButton></div>
+        </section><aside className="drill-stats"><h2>Drill Stats</h2><dl><div><dt>Streak</dt><dd>{streak} in a row</dd></div><div><dt>Correct · Wrong</dt><dd>{score} · {answers.length - score}</dd></div><div><dt>Skipped</dt><dd>{skipped}</dd></div><div><dt>Avg speed</dt><dd>{averageSpeed}</dd></div></dl><TemplateButton type="button" onClick={() => endDrill('ended')}>End Drill</TemplateButton></aside></div>
       )}
 
       {done && (

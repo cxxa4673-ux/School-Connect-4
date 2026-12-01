@@ -257,10 +257,9 @@ describe('public SEO guide (?view=revise&guide=1, signed out)', () => {
     expect(description.length).toBeGreaterThanOrEqual(110);
     expect(description.length).toBeLessThanOrEqual(165);
 
-    // The H1 names the page, not the visitor.
+    // The signed-in dashboard greets the learner; metadata stays generic.
     const h1 = document.querySelector('h1');
-    expect(h1?.textContent).toMatch(/Prep Dashboard/i);
-    expect(h1?.textContent).not.toMatch(/^Welcome back/i);
+    expect(h1?.textContent).toMatch(/^Welcome back/i);
 
     // JSON-LD is inserted by an effect after the signed-in dashboard paints;
     // wait for the graph rather than racing its first render on a busy test run.

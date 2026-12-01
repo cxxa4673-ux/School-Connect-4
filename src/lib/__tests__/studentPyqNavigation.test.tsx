@@ -36,13 +36,11 @@ describe('PYQ sidebar navigation', () => {
     expect(banner.getAttribute('data-blocked-view')).toBe('pyq');
     expect(banner.textContent).toMatch(/exam-prep track/i);
     fireEvent.click(within(banner).getByRole('button', { name: 'Open Profile' }));
-    await waitFor(() => expect(screen.getByRole('button', { name: 'Edit' })).toBeTruthy());
-    fireEvent.click(screen.getByRole('button', { name: 'Edit' }));
-    const exams = await screen.findByRole('group', { name: /Exam prep \(PYQ\)/ });
-    fireEvent.click(within(exams).getByRole('button', { name: 'JEE Main' }));
+    await screen.findByText('Academic Profile');
+    fireEvent.click(screen.getByRole('button', { name: 'JEE Main' }));
     fireEvent.click(screen.getByRole('button', { name: 'Save Changes' }));
     await waitFor(() => expect(JSON.parse(localStorage.getItem('sc_currentUser') || '{}').enrolledExams).toContain('JEE Main'));
-    fireEvent.click(screen.getByRole('button', { name: 'Close profile' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Back' }));
     fireEvent.click(within(document.querySelector('#core-navigation-sidebar') as HTMLElement).getByRole('button', { name: 'Previous Year Questions (PYQs)' }));
     await screen.findByRole('heading', { name: 'Previous Year Questions' }, { timeout: 30000 });
     expect(window.location.search).toBe('?view=pyq');

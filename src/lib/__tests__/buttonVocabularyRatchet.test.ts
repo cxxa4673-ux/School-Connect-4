@@ -3,18 +3,19 @@
  *
  * Most of the component tree uses the shared Button/Chip vocabulary, and the
  * rest is held to a per-file budget in `scripts/button-budget.json`. The
- * ratchet has two jobs:
+ * ratchet has three jobs:
  *
  * 1. no file may hand-roll more raw <button>s than its locked budget (and the
  *    budget may never list a file that no longer has any);
- * 2. screens cannot bypass the primitives with motion.button or AnimatedButton.
+ * 2. existing CSS-owned TemplateButton sites cannot grow per file;
+ * 3. screens cannot bypass the primitives with motion.button or AnimatedButton.
  *
  * The inventory uses TypeScript's JSX parser rather than a regex, so template
  * literals and callback attributes cannot desynchronise the scan.
  */
 import { describe, it, expect } from 'vitest';
 // Plain .mjs helper (no types emitted for it, so the shapes are asserted here).
-import { directControlInventory, inventory, readBudget, regressions } from '../../../scripts/button-inventory.mjs';
+import { directControlInventory, inventory, readBudget, regressions, templateInventory, readTemplateBudget } from '../../../scripts/button-inventory.mjs';
 
 describe('button vocabulary — the migration ratchet', () => {
   it('holds every file to its raw-button budget', () => {
@@ -33,6 +34,14 @@ describe('button vocabulary — the migration ratchet', () => {
     for (const file of Object.keys(current)) {
       expect(budget[file], `${file} is not in the budget`).toBeDefined();
     }
+  });
+
+  it('ratchets down CSS-owned transitional template buttons', () => {
+    const current = templateInventory() as Record<string, number>;
+    const budget = readTemplateBudget() as Record<string, number>;
+    expect(regressions(current, budget)).toEqual([]);
+    for (const file of Object.keys(budget)) expect(current[file], `${file} has no template buttons`).toBeGreaterThan(0);
+    expect(regressions({ 'new-screen.tsx': 1 }, {})).toEqual([{ file: 'new-screen.tsx', was: 0, now: 1 }]);
   });
 
   it('is not vacuous: a hypothetical raw button would trip the budget', () => {

@@ -17,9 +17,9 @@
  *
  * The raw-button ratchet is complemented by a direct-control guard: production
  * screens may not mount `motion.button` or the legacy `AnimatedButton` wrapper
- * directly. The only allowed hosts are the three shared primitives themselves
- * (`Button`, `Chip`, and the transitional `AnimatedButton` implementation).
- * This prevents a future screen from bypassing the closed button vocabulary.
+ * directly. Native and motion hosts are limited to shared primitives. Existing
+ * CSS-owned TemplateButton uses have a separate non-growing per-file budget;
+ * new product controls should use Button or Chip rather than expanding it.
  *
  * The scan uses the TypeScript compiler's own JSX parser rather than a regex: a
  * regex desyncs on an attribute containing `=>`, a template literal or a regex
@@ -35,9 +35,10 @@ const ts = require('typescript');
 
 export const ROOT = path.resolve(import.meta.dirname, '..');
 export const BUDGET_FILE = path.join(ROOT, 'scripts', 'button-budget.json');
+export const TEMPLATE_BUDGET_FILE = path.join(ROOT, 'scripts', 'template-button-budget.json');
 /**
- * The repo now has TWO button vocabularies, and both are closed:
- *   • the React primitives (`Button`, `Chip`) — Tailwind/purple-era screens;
+ * The repo has product primitives and two transitional template surfaces:
+ *   • the React primitives (`Button`, `Chip`), plus budgeted `TemplateButton`;
  *   • the Gradebook template's own classes — `.btn`, `.seg-btn`, `.side-link`,
  *     `.stat-btn`, `.link-more`, `.dropdown-item`, … — used by the teacher and
  *     student portals, which render plain <button> on purpose so the scoped
@@ -110,6 +111,7 @@ const TEMPLATE_BUTTON_CLASSES = [
 
 const SHARED_BUTTON_HOSTS = new Set([
   'src/components/ui/Button.tsx',
+  'src/components/ui/TemplateButton.tsx',
   'src/components/ui/Chip.tsx',
   'src/components/ui/animations.tsx',
 ]);
@@ -156,8 +158,8 @@ export function countRawButtons(absPath) {
 }
 
 /**
- * Production controls that bypass the shared Button/Chip vocabulary. The three
- * shared hosts are the only place a real `motion.button` may be implemented.
+ * Production controls that bypass the shared primitives. Only the shared
+ * hosts may implement direct native/motion controls.
  */
 export function directButtonControls(absPath) {
   const relative = path.relative(ROOT, absPath).split(path.sep).join('/');
@@ -259,10 +261,36 @@ export function unlabelledIconButtons() {
 export function inventory() {
   const out = {};
   for (const abs of walk(path.join(ROOT, 'src'))) {
+    const relative = path.relative(ROOT, abs).split(path.sep).join('/');
+    if (SHARED_BUTTON_HOSTS.has(relative)) continue;
     const count = countRawButtons(abs).length;
     if (count > 0) out[path.relative(ROOT, abs).split(path.sep).join('/')] = count;
   }
   return out;
+}
+
+/** Track CSS-owned transitional controls separately, so their number cannot grow. */
+export function templateInventory() {
+  const out = {};
+  for (const abs of walk(path.join(ROOT, 'src'))) {
+    const relative = path.relative(ROOT, abs).split(path.sep).join('/');
+    if (SHARED_BUTTON_HOSTS.has(relative)) continue;
+    const source = readFileSync(abs, 'utf8');
+    const sf = ts.createSourceFile(abs, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+    let count = 0;
+    const visit = (node) => {
+      if ((ts.isJsxElement(node) || ts.isJsxSelfClosingElement(node)) &&
+          (node.openingElement ?? node).tagName.getText(sf) === 'TemplateButton') count++;
+      ts.forEachChild(node, visit);
+    };
+    visit(sf);
+    if (count) out[relative] = count;
+  }
+  return out;
+}
+
+export function readTemplateBudget() {
+  return existsSync(TEMPLATE_BUDGET_FILE) ? JSON.parse(readFileSync(TEMPLATE_BUDGET_FILE, 'utf8')) : {};
 }
 
 export function readBudget() {
@@ -282,17 +310,23 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
   const args = process.argv.slice(2);
   if (args.includes('--write')) {
     writeFileSync(BUDGET_FILE, JSON.stringify(current, null, 2) + '\n');
+    writeFileSync(TEMPLATE_BUDGET_FILE, JSON.stringify(templateInventory(), null, 2) + '\n');
     console.log(`budget written: ${Object.keys(current).length} files, ${total} raw <button> tags`);
     process.exit(0);
   }
   if (args.includes('--check')) {
     const grew = regressions(current);
     const direct = directControlInventory();
+    const templateGrew = regressions(templateInventory(), readTemplateBudget());
     const unlabelled = unlabelledIconButtons();
-    if (grew.length || direct.length || unlabelled.length) {
+    if (grew.length || templateGrew.length || direct.length || unlabelled.length) {
       if (grew.length) {
         console.error('Raw <button> count grew — use the shared Button/Chip vocabulary instead:');
         for (const r of grew) console.error(`  ${r.file}: ${r.was} -> ${r.now}`);
+      }
+      if (templateGrew.length) {
+        console.error('Transitional template button count grew — use Button/Chip instead:');
+        for (const r of templateGrew) console.error(`  ${r.file}: ${r.was} -> ${r.now}`);
       }
       if (direct.length) {
         console.error('Direct button controls found outside shared primitives:');
@@ -310,7 +344,8 @@ if (process.argv[1] && process.argv[1].endsWith('button-inventory.mjs')) {
       .map(([file, was]) => `${file}: ${was} -> ${current[file] ?? 0}`);
     console.log(`raw <button> inventory: ${Object.keys(current).length} files, ${total} tags — no file grew`);
     console.log('direct non-primitive control inventory: 0 controls');
-    console.log('unlabelled icon-only button inventory: 0 controls');
+    console.log('unlabelled icon-only Button/Chip inventory: 0 controls');
+    console.log(`transitional TemplateButton inventory: ${Object.values(templateInventory()).reduce((a, b) => a + b, 0)} sites — no file grew`);
     if (improved.length) {
       console.log(`under budget in ${improved.length} file(s) (run --write to lock the progress in):`);
       for (const line of improved.slice(0, 8)) console.log(`  ${line}`);

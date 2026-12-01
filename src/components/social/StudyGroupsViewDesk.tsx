@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
 import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
@@ -102,18 +103,18 @@ export const StudyGroupsView: React.FC = () => {
           </p>
         </div>
         <div className="page-head-actions">
-          <button
+          <TemplateButton
             type="button"
             className="btn btn-outline"
             onClick={() => setTab(tab === 'mine' ? 'browse' : 'mine')}
           >
             <Users className="ic" aria-hidden="true" />
             {tab === 'mine' ? 'Browse public' : 'My groups'}
-          </button>
-          <button type="button" className="btn btn-primary" onClick={() => setIsCreating((v) => !v)}>
+          </TemplateButton>
+          <TemplateButton type="button" className="btn btn-primary" onClick={() => setIsCreating((v) => !v)}>
             <Plus className="ic" aria-hidden="true" />
             New group
-          </button>
+          </TemplateButton>
         </div>
       </section>
 
@@ -130,13 +131,13 @@ export const StudyGroupsView: React.FC = () => {
               <p className="card-eyebrow">New group</p>
               <h2 className="card-title">Start a study group</h2>
             </div>
-            <button
+            <TemplateButton
               type="button"
               className="btn btn-sm btn-quiet"
               onClick={() => setIsCreating(false)}
             >
               Cancel
-            </button>
+            </TemplateButton>
           </header>
           <div className="row g-3">
             <div className="col-md-6">
@@ -194,7 +195,7 @@ export const StudyGroupsView: React.FC = () => {
                 />
                 Private — join only with the code
               </label>
-              <button
+              <TemplateButton
                 type="button"
                 className="btn btn-primary"
                 onClick={async () => {
@@ -216,7 +217,7 @@ export const StudyGroupsView: React.FC = () => {
                 }}
               >
                 Create group
-              </button>
+              </TemplateButton>
             </div>
           </div>
         </section>
@@ -260,7 +261,7 @@ export const StudyGroupsView: React.FC = () => {
                           Private
                         </span>
                       )}
-                      <button
+                      <TemplateButton
                         type="button"
                         className="btn btn-sm btn-quiet font-mono"
                         aria-label={`Copy join code ${g.joinCode}`}
@@ -273,7 +274,7 @@ export const StudyGroupsView: React.FC = () => {
                         }}
                       >
                         {g.joinCode} <Copy className="ic" aria-hidden="true" />
-                      </button>
+                      </TemplateButton>
                     </div>
                   </header>
 
@@ -295,7 +296,7 @@ export const StudyGroupsView: React.FC = () => {
                   </div>
 
                   {isOwner && <div className="flex flex-wrap gap-2" aria-label={`Manage members of ${g.name}`}>
-                    {(g.members || []).filter(m => m.id !== currentUser.id).map(m => <button key={m.id} type="button" className="border border-rose-500/40 rounded px-2 py-1 text-xs text-rose-300" onClick={() => { if (window.confirm(`Remove ${m.name}? They can rejoin using the code or public listing.`)) void runAction(() => removeGroupMember(g.id, m.id), `${m.name} removed.`); }}>Remove {m.name}</button>)}
+                    {(g.members || []).filter(m => m.id !== currentUser.id).map(m => <TemplateButton key={m.id} type="button" className="border border-rose-500/40 rounded px-2 py-1 text-xs text-rose-300" onClick={() => { if (window.confirm(`Remove ${m.name}? They can rejoin using the code or public listing.`)) void runAction(() => removeGroupMember(g.id, m.id), `${m.name} removed.`); }}>Remove {m.name}</TemplateButton>)}
                   </div>}
 
                   {g.announcements.length > 0 && (
@@ -325,7 +326,7 @@ export const StudyGroupsView: React.FC = () => {
                           }
                         }}
                       />
-                      <button
+                      <TemplateButton
                         type="button"
                         className="btn btn-outline"
                         onClick={() => {
@@ -339,12 +340,12 @@ export const StudyGroupsView: React.FC = () => {
                       >
                         <Megaphone className="ic" aria-hidden="true" />
                         Post
-                      </button>
+                      </TemplateButton>
                     </div>
                   )}
 
                   <div className="flex flex-wrap items-center gap-2 mt-3 pt-3 rule">
-                    <button
+                    <TemplateButton
                       type="button"
                       className="btn btn-sm btn-primary"
                       onClick={() => {
@@ -359,8 +360,8 @@ export const StudyGroupsView: React.FC = () => {
                       {g.channel
                         ? `Open chat (${(g.channel.unreadCount || 0) > 0 ? `${g.channel.unreadCount} new` : 'live'})`
                         : 'Create chat channel'}
-                    </button>
-                    <button
+                    </TemplateButton>
+                    <TemplateButton
                       type="button"
                       className="btn btn-sm btn-outline"
                       onClick={() =>
@@ -371,9 +372,9 @@ export const StudyGroupsView: React.FC = () => {
                     >
                       <Sparkles className="ic" aria-hidden="true" />
                       AI plan
-                    </button>
+                    </TemplateButton>
                     {isMember && !isOwner && (
-                      <button
+                      <TemplateButton
                         type="button"
                         className="btn btn-sm btn-quiet"
                         onClick={() => {
@@ -382,10 +383,10 @@ export const StudyGroupsView: React.FC = () => {
                       >
                         <LogOut className="ic" aria-hidden="true" />
                         Leave
-                      </button>
+                      </TemplateButton>
                     )}
                     {isOwner && (
-                      <button
+                      <TemplateButton
                         type="button"
                         className="btn btn-sm btn-danger-text ml-auto"
                         onClick={() => {
@@ -400,17 +401,17 @@ export const StudyGroupsView: React.FC = () => {
                       >
                         <Trash2 className="ic" aria-hidden="true" />
                         Delete
-                      </button>
+                      </TemplateButton>
                     )}
                     {!isMember && (
-                      <button
+                      <TemplateButton
                         type="button"
                         className="btn btn-sm btn-primary ml-auto"
                         onClick={() => void joinWithCode(g.joinCode)}
                       >
                         <Plus className="ic" aria-hidden="true" />
                         Join group
-                      </button>
+                      </TemplateButton>
                     )}
                   </div>
                 </article>
@@ -444,13 +445,13 @@ export const StudyGroupsView: React.FC = () => {
                   }
                 }}
               />
-              <button
+              <TemplateButton
                 type="button"
                 className="btn btn-primary"
                 onClick={() => void joinWithCode(joinCode, () => setJoinCode(''))}
               >
                 Join
-              </button>
+              </TemplateButton>
             </div>
           </section>
 

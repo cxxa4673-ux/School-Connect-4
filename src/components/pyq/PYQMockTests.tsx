@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useMemo, useState } from 'react';
 import { ClipboardList, Lock, Play, Search, Target, Trophy } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
@@ -44,7 +45,7 @@ export const PYQMockTests: React.FC = () => {
 
   return <section className="pyq-mocks" aria-label="Mock tests">
     <div className="pyq-mock-toolbar">
-      <div className="pyq-mock-filters" aria-label="Mock test filters">{FILTERS.map(f => <button type="button" key={f} aria-pressed={filter === f} className={filter === f ? 'active' : ''} onClick={() => setFilter(f)}>{f}</button>)}</div>
+      <div className="pyq-mock-filters" aria-label="Mock test filters">{FILTERS.map(f => <TemplateButton type="button" key={f} aria-pressed={filter === f} className={filter === f ? 'active' : ''} onClick={() => setFilter(f)}>{f}</TemplateButton>)}</div>
       <label className="pyq-mock-search"><Search size={17} aria-hidden="true"/><span className="sr-only">Search mock tests</span><input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search mock tests..." /></label>
     </div>
     <div className="pyq-mock-summary" aria-label="Mock test summary">
@@ -52,10 +53,10 @@ export const PYQMockTests: React.FC = () => {
       <div><span className="pyq-mock-summary-icon green"><Trophy size={17}/></span><p>Best Score: <strong>{best ? `${best.score} / ${best.maxScore}` : '—'}</strong></p></div>
       <div><span className="pyq-mock-summary-icon purple"><Target size={17}/></span><p>Avg Accuracy: <strong>{accuracy}</strong></p></div>
     </div>
-    {testPaperNotice && <div className="pyq-mock-notice" role="status">{testPaperNotice}<button type="button" onClick={clearTestPaperNotice}>Dismiss</button></div>}
+    {testPaperNotice && <div className="pyq-mock-notice" role="status">{testPaperNotice}<TemplateButton type="button" onClick={clearTestPaperNotice}>Dismiss</TemplateButton></div>}
     {filtered.length ? <div className="pyq-mock-grid">{page.visible.map(test => <MockCard key={test.id} test={test} latest={latestByTest.get(test.id)} left={audience.attemptsLeftFor(test)} locked={isTestEmbargoed(test, currentUser)} resumable={resumablePaper?.test.id === test.id} onResume={resumePaper} onStart={() => startCBTTest(test)} onReport={a => viewAttemptResult(a)} isParent={currentUser.role === 'parent'} onParent={() => setCurrentView('parent-mirror')}/>)}</div> : <div className="pyq-mock-empty"><strong>No mock tests match your search or filter.</strong><p>{papers.length ? 'Try another filter or search.' : `Published tests for ${currentExam} will appear here when available.`}</p></div>}
     <Pager page={page.page} pageSize={page.pageSize} total={page.total} onPageChange={page.setPage} noun="tests" className="pyq-mock-pager" />
-    <div className="pyq-mock-collections"><button type="button" aria-expanded={collectionsOpen} onClick={() => setCollectionsOpen(!collectionsOpen)}>{collectionsOpen ? 'Hide test collections' : 'Explore test collections'}</button>{collectionsOpen && <StructuredSeries />}</div>
+    <div className="pyq-mock-collections"><TemplateButton type="button" aria-expanded={collectionsOpen} onClick={() => setCollectionsOpen(!collectionsOpen)}>{collectionsOpen ? 'Hide test collections' : 'Explore test collections'}</TemplateButton>{collectionsOpen && <StructuredSeries />}</div>
   </section>;
 };
 
@@ -82,8 +83,8 @@ function MockCard({test, latest, left, locked, resumable, onResume, onStart, onR
       <p className="pyq-mock-meta">{count == null ? 'Question count unavailable' : `${count} Qs`} · {test.totalMarks} Marks · {test.durationMinutes} mins</p>
       {latest && !resumable ? <div className="pyq-mock-result"><p>Score: {latest.score} / {latest.maxScore}{latest.percentile != null ? ` · ${latest.percentile}%ile` : ''}</p><div className="pyq-mock-progress" role="progressbar" aria-label={`${test.title} score`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress)}><span style={{width:`${progress}%`}} /></div></div> : counts.length > 0 ? <div className="pyq-mock-subjects">{counts.map(([subject, n]) => <span key={subject}>{subject} {n}</span>)}</div> : <p className="pyq-mock-status">{resumable ? 'Saved paper ready to resume' : 'Not Attempted'}</p>}
     </div>
-    <div className="pyq-mock-actions">{latest && <button type="button" className="pyq-secondary" onClick={() => onReport(latest)}>View Report</button>}
-      {isParent ? <button type="button" className="pyq-secondary" onClick={onParent}>View Child's Results</button> : resumable ? <button type="button" className="pyq-primary" onClick={onResume}><Play size={15}/> Resume</button> : unavailable ? <button type="button" className="pyq-secondary" disabled><Lock size={15}/>{unavailable}</button> : <button type="button" className="pyq-primary" onClick={onStart}><Play size={15}/>{latest ? 'Re-attempt' : 'Start CBT'}</button>}
+    <div className="pyq-mock-actions">{latest && <TemplateButton type="button" className="pyq-secondary" onClick={() => onReport(latest)}>View Report</TemplateButton>}
+      {isParent ? <TemplateButton type="button" className="pyq-secondary" onClick={onParent}>View Child's Results</TemplateButton> : resumable ? <TemplateButton type="button" className="pyq-primary" onClick={onResume}><Play size={15}/> Resume</TemplateButton> : unavailable ? <TemplateButton type="button" className="pyq-secondary" disabled><Lock size={15}/>{unavailable}</TemplateButton> : <TemplateButton type="button" className="pyq-primary" onClick={onStart}><Play size={15}/>{latest ? 'Re-attempt' : 'Start CBT'}</TemplateButton>}
     </div>
   </article>;
 }

@@ -1,3 +1,4 @@
+import { TemplateButton } from '../ui/TemplateButton';
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
@@ -48,6 +49,7 @@ type Props = {
   retrySync?: () => void;
   onClose: () => void;
   onAdvanced: () => void;
+  onInstitution: () => void;
   securityContent: React.ReactNode;
   deleteContent: React.ReactNode;
   onHistory: () => void;
@@ -113,6 +115,7 @@ export function StudentProfileSettings({
   retrySync,
   onClose,
   onAdvanced,
+  onInstitution,
   securityContent,
   deleteContent,
   onHistory,
@@ -166,7 +169,7 @@ export function StudentProfileSettings({
           ["light", "Day Mode", Sun],
         ] as const
       ).map(([value, label, Icon]) => (
-        <button
+        <TemplateButton
           key={value}
           type="button"
           aria-pressed={theme === value}
@@ -190,7 +193,7 @@ export function StudentProfileSettings({
               ? "A calm dark workspace"
               : "A bright, high-clarity workspace"}
           </small>
-        </button>
+        </TemplateButton>
       ))}
     </div>
   );
@@ -204,7 +207,7 @@ export function StudentProfileSettings({
           <strong>{item.label}</strong>
           <small>{item.description}</small>
         </span>
-        <button
+        <TemplateButton
           type="button"
           role="switch"
           aria-label={item.label}
@@ -214,24 +217,24 @@ export function StudentProfileSettings({
         >
           <span className="sps-switch-text" aria-hidden="true">{prefs[item.key] ? "On" : "Off"}</span>
           <span className="sps-switch-thumb" aria-hidden="true" />
-        </button>
+        </TemplateButton>
       </div>
     ));
   return (
     <div ref={root} className="sps-overlay">
       <StudentNavigationFrame sidebarId="profile-navigation-sidebar">
         <main className="sps-workspace">
-          <button
+          <TemplateButton
             type="button"
             className="sps-menu"
             aria-label="Open navigation"
           >
             <Menu size={22} />
-          </button>
+          </TemplateButton>
           <div className="sps-content">
-            <button type="button" className="sps-back" onClick={onClose}>
+            <TemplateButton type="button" className="sps-back" onClick={onClose}>
               <ArrowLeft size={15} /> Back
-            </button>
+            </TemplateButton>
             <header className="sps-hero">
               <div className="sps-person">
                 {avatarSrc(draft.avatar) ? (
@@ -276,14 +279,14 @@ export function StudentProfileSettings({
                     }}
                   />
                 </label>
-                <button
+                <TemplateButton
                   type="button"
                   className="sps-primary"
                   disabled={!dirty || !draft.name.trim() || uploadBusy}
                   onClick={onSave}
                 >
                   <Check size={16} /> Save Changes
-                </button>
+                </TemplateButton>
               </div>
             </header>
             {photoMessage && (
@@ -295,13 +298,13 @@ export function StudentProfileSettings({
               <div className="sps-feedback" role="status">
                 {savedMessage}
                 {retrySync && (
-                  <button
+                  <TemplateButton
                     type="button"
                     className="sps-link"
                     onClick={retrySync}
                   >
                     Retry cloud sync
-                  </button>
+                  </TemplateButton>
                 )}
               </div>
             )}
@@ -312,14 +315,14 @@ export function StudentProfileSettings({
             )}
             <nav className="sps-tabs" aria-label="Profile settings">
               {TABS.map((t) => (
-                <button
+                <TemplateButton
                   type="button"
                   key={t}
                   aria-current={tab === t ? "page" : undefined}
                   onClick={() => setTab(t)}
                 >
                   {t}
-                </button>
+                </TemplateButton>
               ))}
             </nav>
             {tab === "Profile & Exam Track" && (
@@ -365,22 +368,22 @@ export function StudentProfileSettings({
                       {canSelectExam(draft.standardClass) ? (
                         <div className="sps-exams">
                           {exams.map((exam) => (
-                            <button
+                            <TemplateButton
                               type="button"
                               key={exam}
                               aria-pressed={selectedExams.includes(exam)}
                               onClick={() => onToggleExam(exam)}
                             >
                               {exam}
-                            </button>
+                            </TemplateButton>
                           ))}
-                          <button
+                          <TemplateButton
                             type="button"
                             aria-pressed={!selectedExams.length}
                             onClick={onClearExams}
                           >
                             School / class only
-                          </button>
+                          </TemplateButton>
                         </div>
                       ) : (
                         <p className="sps-help">
@@ -388,13 +391,16 @@ export function StudentProfileSettings({
                         </p>
                       )}
                     </div>
-                    <button
+                    <TemplateButton
                       type="button"
                       className="sps-link"
                       onClick={onAdvanced}
                     >
                       More profile details &amp; security →
-                    </button>
+                    </TemplateButton>
+                    <TemplateButton type="button" className="sps-link" onClick={onInstitution}>
+                      Institution &amp; invitations{profile.incomingInstitutionInvites?.some(invite => invite.status === 'pending') ? ' · Action needed' : ''} →
+                    </TemplateButton>
                   </div>
                 </section>
                 <div className="sps-column">
@@ -406,13 +412,13 @@ export function StudentProfileSettings({
                     <h2>Notification Preferences</h2>
                     <div className="sps-card">
                       {alertRows(ALERTS.slice(0, 3))}
-                      <button
+                      <TemplateButton
                         type="button"
                         className="sps-link"
                         onClick={() => setTab("Notifications")}
                       >
                         All notification settings →
-                      </button>
+                      </TemplateButton>
                     </div>
                   </section>
                 </div>
@@ -442,7 +448,7 @@ export function StudentProfileSettings({
                           : "Browser permission is needed for system notifications."}
                     </p>
                     {permission === "default" && (
-                      <button
+                      <TemplateButton
                         type="button"
                         className="sps-primary"
                         onClick={() =>
@@ -452,7 +458,7 @@ export function StudentProfileSettings({
                         }
                       >
                         Enable browser notifications
-                      </button>
+                      </TemplateButton>
                     )}
                   </section>
                   <section className="sps-card">
@@ -514,7 +520,7 @@ export function StudentProfileSettings({
                     <p className="sps-help">
                       Change your password here. Contact verification is available in more profile details.
                     </p>
-                    <button
+                    <TemplateButton
                       type="button"
                       className="sps-secondary"
                       aria-expanded={securityOpen}
@@ -522,9 +528,9 @@ export function StudentProfileSettings({
                       onClick={() => setSecurityOpen(!securityOpen)}
                     >
                       <ShieldCheck size={16} /> {securityOpen ? "Close account security" : "Open account security"}
-                    </button>
+                    </TemplateButton>
                     {securityOpen && <div id="sps-account-security" className="sps-secure-flow">{securityContent}</div>}
-                    <button type="button" className="sps-link sps-contact-link" onClick={onAdvanced}>More profile details &amp; contact verification →</button>
+                    <TemplateButton type="button" className="sps-link sps-contact-link" onClick={onAdvanced}>More profile details &amp; contact verification →</TemplateButton>
                   </section>
                   <section className="sps-card">
                     <h2>Sessions</h2>
@@ -540,26 +546,26 @@ export function StudentProfileSettings({
                       Export your available test history as CSV from My Tests
                       History.
                     </p>
-                    <button
+                    <TemplateButton
                       type="button"
                       className="sps-primary"
                       onClick={onHistory}
                     >
                       Go to Test History
-                    </button>
+                    </TemplateButton>
                   </section>
                   <section className="sps-card sps-danger">
                     <h2>Session &amp; Account</h2>
                     <p className="sps-help">
                       Sign out of this account on this device.
                     </p>
-                    <button
+                    <TemplateButton
                       type="button"
                       className="sps-secondary"
                       onClick={onLogout}
                     >
                       Sign Out
-                    </button>
+                    </TemplateButton>
                   </section>
                   <section className="sps-card sps-delete-card" aria-label="Delete account">
                     <h2>Delete account</h2>
