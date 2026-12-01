@@ -486,7 +486,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'test-series':
       return isDeskBody ? <TestSeriesListDesk /> : <TestSeriesList />;
     case 'book-store':
-      return isDeskBody ? <BookStoreDesk /> : <BookStore />;
+      return currentUser?.role !== 'student' ? <StudentBookStore embedded /> : isDeskBody ? <BookStoreDesk /> : <BookStore />;
     case 'seller-panel':
       return isDeskBody ? <SellerPanelDesk /> : <SellerPanel />;
     case 'cbt-engine':
@@ -517,7 +517,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'friends':
       return isDeskBody ? <FriendsViewDesk /> : <FriendsView />;
     case 'study-groups':
-      return currentUser?.role === 'parent' ? <ParentStudyGroups /> : isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
+      return currentUser?.role !== 'student' ? <StudentStudyGroups embedded /> : isDeskBody ? <StudyGroupsViewDesk /> : <StudyGroupsView />;
     case 'forum':
       return currentUser?.role === 'student' ? (isDeskBody ? <ForumViewDesk /> : <ForumView />) : <StudentForum embedded />;
     // ----- Legal -----
@@ -986,7 +986,7 @@ const AppShell: React.FC = () => {
     );
   }
 
-  // Students get the forum overview; other roles retain their existing forum.
+  // Forum uses the shared student layout; other roles retain their own shells.
   if (currentView === 'forum' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
@@ -1012,7 +1012,7 @@ const AppShell: React.FC = () => {
     );
   }
 
-  // Student community groups have their own design; other roles keep their existing view.
+  // Authorized roles share the student groups layout inside their own shells.
   if (currentView === 'study-groups' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
@@ -1065,7 +1065,7 @@ const AppShell: React.FC = () => {
     );
   }
 
-  // Student storefront owns its frame; the faculty/institute stores stay in their desks.
+  // The student storefront owns its frame; staff use its layout within their desks.
   if (currentView === 'book-store' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="h-dvh overflow-hidden bg-[#020f20]">

@@ -1,11 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, BookOpen, Clock, Megaphone, MessageCircle, Users, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpen, MessageCircle, Users } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
-import { formatAppDateTime } from '../../lib/appDate';
 import { Button } from '../ui/Button';
-import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { StudyGroupsView } from './StudyGroupsView';
+import { GroupActivityDialog } from './GroupActivityDialog';
 import './ParentStudyGroups.css';
 
 /** Parent account memberships only. A child link does not grant group membership. */
@@ -83,32 +82,7 @@ export function ParentStudyGroups() {
           )}
         </>
       )}
-      {selected && (
-        <div className="psg-overlay" onClick={() => setSelectedId(null)}>
-          <AccessibleDialog aria-label={`Activity for ${selected.name}`} onClose={() => setSelectedId(null)} className="psg-dialog" onClick={event => event.stopPropagation()}>
-            <div className="psg-dialog-head">
-              <div><h2>{selected.name}</h2><p>{(selected.memberIds || []).length} member{(selected.memberIds || []).length === 1 ? '' : 's'}</p></div>
-              <Button variant="ghost" aria-label="Close activity" onClick={() => setSelectedId(null)}><X size={18} /></Button>
-            </div>
-            <h3>Group announcements</h3>
-            <p className="psg-dialog-note">Announcements are read-only here.</p>
-            {(selected.announcements || []).length ? (
-              <div className="psg-announcements">
-                {selected.announcements.map(announcement => (
-                  <article key={announcement.id}>
-                    <Megaphone size={17} />
-                    <div>
-                      <p>{announcement.text}</p>
-                      <small>{announcement.authorName || 'Unknown author'} · <Clock size={12} /> {formatAppDateTime(announcement.at, 'Date unavailable')}</small>
-                    </div>
-                  </article>
-                ))}
-              </div>
-            ) : <p className="psg-no-activity">No announcements have been posted for this group.</p>}
-            <div className="psg-dialog-footer"><Button variant="secondary" onClick={() => setSelectedId(null)}>Close</Button></div>
-          </AccessibleDialog>
-        </div>
-      )}
+      {selected && <GroupActivityDialog group={selected} onClose={() => setSelectedId(null)} />}
     </div>
   );
 }

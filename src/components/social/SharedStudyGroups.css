@@ -1,0 +1,18 @@
+/* Shared student group layout; roles supply their own navigation and palette. */
+.sg-page.sg-shared { --sg-card:var(--surface,#fffdf8); --sg-ink:var(--ink,#1e2a23); --sg-muted:var(--muted,#5f6961); --sg-line:var(--line,#e4dac7); --sg-accent:var(--brand,#326849); display:block; height:auto; overflow:visible; background:transparent; color:var(--sg-ink); }
+.sg-page.sg-shared.sg-role-parent { --sg-card:#fff; --sg-ink:#1e1b18; --sg-muted:#6b655e; --sg-line:#eae1d3; --sg-accent:#92601b; }
+html.dark .sg-page.sg-shared.sg-role-parent { --sg-card:#1a2732; --sg-ink:#f5f1e9; --sg-muted:#bbc4c9; --sg-line:#34414a; --sg-accent:#9d6a2c; }
+.sg-page.sg-shared.sg-role-institution_admin { --sg-card:var(--rg-surface,var(--surface,#fff)); --sg-ink:var(--rg-ink,var(--ink,#15222b)); --sg-muted:var(--rg-muted,var(--muted,#5b6b75)); --sg-line:var(--rg-line,var(--line,#e2e8ec)); --sg-accent:var(--rg-accent,#287e77); }
+.sg-page.sg-shared .sg-workspace { overflow:visible; padding:0; }
+.sg-page.sg-shared :is(.sg-header h1,.sg-section-title h2,.sg-identity h3,.sg-stat strong,.sg-settings-heading h2,.sg-visibility legend) { color:var(--sg-ink); }
+.sg-page.sg-shared :is(.sg-header p,.sg-section-title h2 span,.sg-stat small,.sg-stat div>span,.sg-members,.sg-description,.sg-card-bottom,.sg-empty,.sg-bottom-tools form,.sg-form label,.sg-visibility p,.sg-visibility-note,.sg-settings-heading p,.sg-member-label) { color:var(--sg-muted); }
+.sg-page.sg-shared :is(.sg-group-card,.sg-stat,.sg-search,.sg-empty,.sg-form,.sg-group-settings,.sg-visibility-options label) { background:var(--sg-card); border-color:var(--sg-line); color:var(--sg-ink); }
+.sg-page.sg-shared :is(.sg-search input,.sg-form input:not([type=radio]),.sg-form textarea,.sg-form select,.sg-bottom-tools input,.sg-filters select) { background:var(--sg-card); border-color:var(--sg-line); color:var(--sg-ink); }
+.sg-page.sg-shared :is(.sg-filters button,.sg-manage-card,.sg-back,.sg-bottom-tools>button) { color:var(--sg-accent); border-color:var(--sg-line); }
+.sg-page.sg-shared :is(.sg-filters button.active,.sg-create,.sg-card-bottom button,.sg-bottom-tools form button) { background:var(--sg-accent); border-color:var(--sg-accent); color:#fff; }
+.sg-page.sg-shared .sg-tags span { background:var(--sg-card); color:var(--sg-muted); border:1px solid var(--sg-line); }
+.sg-page.sg-shared .sg-group-settings li { border-color:var(--sg-line); }
+.sg-page.sg-shared .sg-card-actions button[data-variant=secondary] { background:var(--sg-card); color:var(--sg-ink); border-color:var(--sg-line); }
+.sg-page.sg-shared .sg-form .sg-visibility-options label.selected { border-color:var(--sg-accent); }
+.sg-page.sg-shared .sg-form .sg-visibility-options label :is(strong,small) { color:var(--sg-ink); }
+@media(max-width:750px) { .sg-page.sg-shared .sg-workspace { padding:0; } }
