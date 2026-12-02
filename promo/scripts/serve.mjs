@@ -5,6 +5,7 @@
  *   /           final MP4 player + download button
  *   /live       live engine preview (same frame code as the renderer)
  *   /download   the MP4 as an attachment
+ *   /instagram  Instagram starter kit gallery (any file + ?dl=1 downloads it)
  */
 import http from 'node:http';
 import fs from 'node:fs';
@@ -15,16 +16,19 @@ const PORT = Number(process.env.PORT || 5173);
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.mjs': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.css': 'text/css', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.png': 'image/png',
-  '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.svg': 'image/svg+xml',
+  '.m4a': 'audio/mp4', '.mp4': 'video/mp4', '.wav': 'audio/wav', '.svg': 'image/svg+xml', '.md': 'text/markdown; charset=utf-8',
 };
-const ALLOWED = ['/player/', '/src/', '/assets/', '/export/'];
+const ALLOWED = ['/player/', '/src/', '/assets/', '/export/', '/instagram/'];
 
 http.createServer((req, res) => {
   let url = decodeURIComponent((req.url || '/').split('?')[0]);
+  const query = new URLSearchParams((req.url || '').split('?')[1] || '');
   let attachment = null;
   if (url === '/' || url === '/index.html') url = '/player/watch.html';
   else if (url === '/live' || url === '/live/') url = '/player/index.html';
   else if (url === '/download') { url = '/export/school-connect-ad-60s.mp4'; attachment = 'School-Connect-Ad-60s.mp4'; }
+  else if (url === '/instagram' || url === '/instagram/') url = '/player/instagram.html';
+  if (!attachment && query.get('dl')) attachment = 'School-Connect-' + path.basename(url);
   if (!ALLOWED.some((p) => url.startsWith(p)) || url.includes('..')) { res.writeHead(404).end('not found'); return; }
   const file = path.join(ROOT, url);
   fs.stat(file, (err, st) => {

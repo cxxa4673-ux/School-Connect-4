@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School-Connect: Instagram kit</title>
+  <style>
+    @font-face { font-family: 'Inter-600'; src: url('/assets/fonts/Inter_600SemiBold.ttf'); }
+    @font-face { font-family: 'Inter-800'; src: url('/assets/fonts/Inter_800ExtraBold.ttf'); }
+    :root { --bg: #050816; --panel: #0b1230; --line: rgba(255,255,255,.1); --txt: #e2e8f0; --mut: #94a3b8; --y: #ffc933; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: radial-gradient(1200px 700px at 50% 0%, #13205a 0%, var(--bg) 60%); color: var(--txt); font: 600 15px 'Inter-600', system-ui, sans-serif; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 16px 60px; }
+    header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 8px; }
+    h1 { font: 800 22px 'Inter-800'; margin: 0; letter-spacing: -.3px; }
+    h2 { font: 800 17px 'Inter-800'; margin: 30px 0 12px; }
+    .mut { color: var(--mut); font-size: 13px; }
+    .sp { flex: 1; }
+    a.btn { border: 1px solid var(--line); background: var(--panel); color: var(--txt); border-radius: 999px; padding: 9px 15px; font: 800 13px 'Inter-800'; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; white-space: nowrap; }
+    a.btn.y { background: var(--y); color: #0f172a; border-color: transparent; }
+    .grid { display: grid; gap: 14px; }
+    .g6 { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+    .g3 { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+    .card { background: rgba(255,255,255,.04); border: 1px solid var(--line); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 10px; }
+    .card img, .card video { width: 100%; border-radius: 10px; display: block; background: #000; }
+    .round img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; }
+    .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .name { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .reel { display: grid; grid-template-columns: minmax(0, 340px) minmax(0, 340px); gap: 14px; }
+    @media (max-width: 720px) { .reel { grid-template-columns: 1fr 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Instagram starter kit</h1><span class="mut">School-Connect · tap a Download button to save the file to your phone</span>
+      <span class="sp"></span><a class="btn" href="/">Final 16:9 ad</a>
+    </header>
+    <h2>Reel (1080×1920, captions burned in) + cover</h2>
+    <div class="reel" id="reel"></div>
+    <h2>Profile picture</h2>
+    <div class="grid g6 round" id="profile"></div>
+    <h2>Launch carousel (6 slides, 1080×1350)</h2>
+    <div class="grid g3" id="carousel"></div>
+    <h2>Highlight covers</h2>
+    <div class="grid g6 round" id="highlights"></div>
+    <h2>Guide</h2>
+    <div class="card"><div class="row"><span class="name">Setup guide, bios, captions, content plan (README.md)</span><a class="btn y" href="/instagram/README.md?dl=1" target="_blank" rel="noopener">Download</a></div></div>
+  </div>
+  <script>
+    const K = '/instagram/';
+    const card = (src, label, kind = 'img') => `
+      <div class="card">
+        ${kind === 'video' ? `<video src="${src}" controls playsinline preload="metadata" poster="${K}reel-cover.png"></video>` : `<img src="${src}" alt="${label}" loading="lazy">`}
+        <div class="row"><span class="name">${label}</span><a class="btn y" href="${src}?dl=1" target="_blank" rel="noopener">Download</a></div>
+      </div>`;
+    document.getElementById('reel').innerHTML = card(K + 'reel-9x16.mp4', 'reel-9x16.mp4', 'video') + card(K + 'reel-cover.png', 'reel-cover.png');
+    document.getElementById('profile').innerHTML = ['profile-picture.png', 'profile-picture-alt.png'].map((f) => card(K + f, f)).join('');
+    document.getElementById('carousel').innerHTML = ['01-hook', '02-cbt-mock-tests', '03-the-mistake-loop', '04-pyq-explorer', '05-connect-ai', '06-start-free']
+      .map((f) => card(`${K}carousel/${f}.png`, `${f}.png`)).join('');
+    document.getElementById('highlights').innerHTML = ['mock-tests', 'pyqs', 'connect-ai', 'revision', 'tips', 'join-free']
+      .map((f) => card(`${K}highlights/${f}.png`, `${f}.png`)).join('');
+  </script>
+</body>
+</html>
