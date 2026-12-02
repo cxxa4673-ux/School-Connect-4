@@ -194,7 +194,6 @@ const InstitutionStudents: React.FC<{
         }
       />
 
-      <InstitutionSeatControlPanel />
       {seatMessage ? <p className={`notice ${seatMessage.ok ? 'notice-ok' : 'notice-bad'}`} role="status">{seatMessage.text}</p> : null}
 
       {gradeTiles.length > 1 ? (
@@ -319,7 +318,7 @@ const InstitutionStudents: React.FC<{
           />
         ) : (
           <>
-            <div className="table-scroll">
+            <div className="table-scroll student-roster-table">
               <table className="table-data">
                 <caption className="visually-hidden">Campus roster</caption>
                 <thead>
@@ -425,6 +424,7 @@ const InstitutionStudents: React.FC<{
         )}
       </Panel>
 
+      <InstitutionSeatControlPanel />
       <InstitutionSeatTopUp />
 
       {enrolOpen ? (

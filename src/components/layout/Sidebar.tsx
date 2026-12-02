@@ -1,3 +1,4 @@
+import './RoleSidebar.css';
 import React, { useState } from 'react';
 import { useApp, AppView } from '../../context/AppContext';
 import { useStudy } from '../../context/StudyContext';
@@ -406,7 +407,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
           aria-expanded={!collapsed}
           aria-controls={`${renderedId}-list`}
           title={collapsed ? `Show ${label}` : `Hide ${label}`}
-          className="tracking-wide"
+          className="tracking-wide role-sidebar-section-toggle"
         >
           {icon}
           <span className={`min-w-0 flex-1 text-left ${accentClass}`}>{label}</span>
@@ -437,7 +438,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
     <nav id={`${sidebarId === 'core-navigation-sidebar' ? headingId : `${sidebarId}-${headingId}`}-list`} hidden={isGroupCollapsed(headingId)} aria-labelledby={sidebarId === 'core-navigation-sidebar' ? headingId : `${sidebarId}-${headingId}`} className="space-y-0.5">
       {items.map((item) => {
         const Icon = item.icon;
-        const isActive = sidebarId === 'core-navigation-sidebar' && (currentView === item.id || (currentUser.role === 'student' && ((item.id === 'mind-map-flashcards' && currentView === 'mind-maps') || (item.id === 'institutes' && currentView === 'institute-profile'))));
+        const isActive = sidebarId === 'core-navigation-sidebar' && (currentView === item.id || (item.id === 'doubt-chat' && currentView === 'chat') || (currentUser.role === 'student' && ((item.id === 'mind-map-flashcards' && currentView === 'mind-maps') || (item.id === 'institutes' && currentView === 'institute-profile'))));
         return (
           <Button
             key={item.id + item.label}
@@ -447,6 +448,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             wrap
             onClick={() => handleNavClick(item.id)}
             aria-current={isActive ? 'page' : undefined}
+            className="role-sidebar-link"
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -454,7 +456,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             </span>
             {item.badge !== undefined && (
               <span
-                className={`ml-auto shrink-0 rounded border px-1.5 py-0.5 font-mono text-xs font-semibold ${
+                className={`role-sidebar-badge ml-auto shrink-0 rounded border px-1.5 py-0.5 font-mono text-xs font-semibold ${
                   item.badgeColor ||
                   (isActive ? 'bg-black/20 text-white border-white/20' : 'bg-slate-800 text-slate-400 border-slate-700')
                 }`}
@@ -483,7 +485,8 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
       {/* Main Sidebar (Collapsible on Desktop & 60% Width Slide-over on Mobile) */}
       <aside
         id={sidebarId}
-        className={`shrink-0 bg-slate-900 text-slate-300 flex flex-col justify-between select-none z-40 overflow-hidden transition-all duration-300 ease-in-out ${
+        data-sidebar-role={currentUser.role}
+        className={`role-sidebar role-sidebar--${currentUser.role} shrink-0 bg-slate-900 text-slate-300 flex flex-col justify-between select-none z-40 overflow-hidden transition-all duration-300 ease-in-out ${
           // Mobile classes (60% width drawer overlay, leaving 40% open for backdrop)
           isSidebarOpen
             ? 'fixed inset-y-0 left-0 w-[60vw] max-w-[280px] min-w-[220px] shadow-2xl border-r border-slate-800 translate-x-0'
@@ -505,14 +508,14 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             : 'lg:static lg:translate-x-0 lg:w-0 lg:min-w-0 lg:max-w-none lg:h-full lg:border-r-0 lg:opacity-0 lg:overflow-hidden lg:pointer-events-none'
         }`}
       >
-        <div className="p-3 space-y-4 overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-w-0 min-h-0">
+        <div className="role-sidebar-scroll p-3 space-y-4 overflow-y-auto overscroll-contain custom-scrollbar flex-1 min-w-0 min-h-0">
           {/* Top Header with Collapse/Close Button */}
-          <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
+          <div className="role-sidebar-header flex items-center justify-between pb-2 border-b border-slate-800/80">
             <div className="flex items-center gap-2">
-              <h2 className="text-xs font-bold tracking-wide text-slate-400">
+              <h2 className="role-sidebar-heading text-xs font-bold tracking-wide text-slate-400">
                 Navigation Menu
               </h2>
-              <span className="text-xs px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 font-mono">
+              <span className="role-sidebar-role text-xs px-1.5 py-0.2 rounded bg-blue-500/20 text-blue-300 font-mono">
                 {currentUser.role.replace('_', ' ')}
               </span>
             </div>
@@ -540,7 +543,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             align="left"
             wrap
             onClick={() => { setIsProfileModalOpen(true); if (window.innerWidth < 1024) setIsSidebarOpen(false); }}
-            className="gap-2.5"
+            className="role-sidebar-profile gap-2.5"
             title="Edit Profile"
             aria-current={sidebarId === 'profile-navigation-sidebar' ? 'page' : undefined}
             aria-label={`Edit profile for ${currentUser.name || 'your account'} (sidebar)`}
@@ -719,9 +722,9 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
       </div>
 
       {/* Footer Role-Specific Banner */}
-      <div className="p-3 border-t border-slate-800 bg-slate-950/50">
+      <div className="role-sidebar-footer p-3 border-t border-slate-800 bg-slate-950/50">
         {currentUser.role === 'parent' && (
-          <div className="p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-xs">
+          <div className="role-sidebar-parent-note p-2.5 rounded-lg bg-emerald-950/40 border border-emerald-500/20 text-xs">
             <div className="flex items-center gap-1.5 text-emerald-300 font-semibold mb-1">
               <Users className="w-3.5 h-3.5 text-emerald-400" />
               <span>Child Mirror Mode</span>

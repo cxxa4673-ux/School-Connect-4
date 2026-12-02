@@ -16,3 +16,8 @@
 @media(min-width:1024px){
   .student-navigation-open .student-navigation-content button[aria-label="Open navigation"]{display:none!important}
 }
+/* Banners above a full-height student workspace must consume space, not push
+   the sidebar's pinned footer below the viewport. Profile overlays own their
+   own height and are deliberately excluded from this rule. */
+div.h-dvh:has(> .student-navigation-frame) { display:flex; flex-direction:column; }
+div.h-dvh > .student-navigation-frame { flex:1; height:auto; }

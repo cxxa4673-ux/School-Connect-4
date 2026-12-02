@@ -1,0 +1,89 @@
+/* A role skin on the existing navigation, not a second navigation or a change
+   to its permissions. Variables follow each portal's own dashboard palette. */
+html .role-sidebar--student {
+  --rs-bg: #071426; --rs-surface: #0d2036; --rs-line: #253b55;
+  --rs-ink: #edf5ff; --rs-muted: #a5b8ce; --rs-accent: #62cfff;
+  --rs-accent-bg: #103959; --rs-hover: #132a43; --rs-footer: #061120;
+}
+html.light .role-sidebar--student {
+  --rs-bg: #f8fbff; --rs-surface: #fff; --rs-line: #d8e3f0;
+  --rs-ink: #172c47; --rs-muted: #526880; --rs-accent: #036eaa;
+  --rs-accent-bg: #e2f2ff; --rs-hover: #edf5fc; --rs-footer: #f2f7fd;
+}
+html .role-sidebar--parent {
+  --rs-bg: #15212a; --rs-surface: #22313b; --rs-line: #3a4a51;
+  --rs-ink: #f5f1e9; --rs-muted: #bec7c8; --rs-accent: #f4c576;
+  --rs-accent-bg: #493b2a; --rs-hover: #273740; --rs-footer: #111d25;
+}
+html.light .role-sidebar--parent {
+  --rs-bg: #fdfbf7; --rs-surface: #fff; --rs-line: #eae1d3;
+  --rs-ink: #29231e; --rs-muted: #6d655c; --rs-accent: #875614;
+  --rs-accent-bg: #fbead2; --rs-hover: #f8f1e7; --rs-footer: #faf6f0;
+}
+html :is(.role-sidebar--student,.role-sidebar--parent) {
+  background: var(--rs-bg); color: var(--rs-ink); border-color: var(--rs-line);
+}
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-scroll { padding: 16px 12px 18px; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header {
+  align-items:center; border-color:var(--rs-line); padding: 0 2px 14px;
+}
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header > div { min-width:0; display:flex; align-items:flex-start; flex-direction:column; gap:5px; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-heading { color:var(--rs-ink); font-size:15px; line-height:1.2; letter-spacing:-.015em; }
+html .role-sidebar--parent .role-sidebar-heading { font-family:Georgia,serif; font-size:18px; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-role {
+  background:var(--rs-accent-bg); color:var(--rs-accent); font:700 10px/1.4 Inter,system-ui,sans-serif;
+  text-transform:uppercase; letter-spacing:.08em; padding:3px 7px; border-radius:6px;
+}
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header button { color:var(--rs-muted); border-radius:10px; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile {
+  background:var(--rs-surface); border:1px solid var(--rs-line); color:var(--rs-ink);
+  border-radius:14px; padding:12px 10px; box-shadow:0 4px 14px #00000009;
+}
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile > span:first-child { background:var(--rs-accent-bg); color:var(--rs-accent); border-color:var(--rs-line); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile :is(.text-white,.text-slate-300) { color:var(--rs-ink); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile :is(.text-slate-400,.text-cyan-400,.text-emerald-400) { color:var(--rs-muted); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-profile > span:nth-child(2) > span:nth-child(2) { flex-wrap:wrap; line-height:1.35; overflow-wrap:anywhere; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-scroll > .space-y-1\.5.border-t { border-color:var(--rs-line); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-section-toggle { color:var(--rs-muted); border-radius:9px; padding:6px 8px; min-height:36px; font-size:11px; letter-spacing:.025em; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-section-toggle :is(span,svg) { color:var(--rs-muted); }
+/* ID specificity intentionally beats the older parent light-skin rules. */
+html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link {
+  color:var(--rs-muted); border:1px solid transparent; border-radius:10px; min-height:40px;
+  padding:8px 10px; font-size:12px; line-height:1.3; font-weight:600;
+}
+html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link > span:first-child { flex:1; align-items:flex-start; }
+html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link svg { margin-top:1px; color:var(--rs-muted); }
+html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link:hover,
+html :is(.role-sidebar--student,.role-sidebar--parent) :is(.role-sidebar-section-toggle,.role-sidebar-profile,.role-sidebar-header button):hover { background:var(--rs-hover); color:var(--rs-ink); }
+html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link[aria-current=page] {
+  color:var(--rs-accent); background:var(--rs-accent-bg); border-color:var(--rs-line); box-shadow:inset 3px 0 0 var(--rs-accent);
+}
+html :is(#core-navigation-sidebar,#profile-navigation-sidebar):is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link[aria-current=page] svg { color:var(--rs-accent); }
+html :is(.role-sidebar--student,.role-sidebar--parent) :is(button,a):focus-visible { outline:2px solid var(--rs-accent); outline-offset:2px; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer { background:var(--rs-footer); border-color:var(--rs-line); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] :is(a,span) { color:var(--rs-muted); }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] a:hover { color:var(--rs-accent); }
+html .role-sidebar--parent .role-sidebar-parent-note { background:var(--rs-accent-bg); border-color:var(--rs-line); border-radius:12px; }
+html .role-sidebar--parent .role-sidebar-parent-note :is(.text-emerald-300,.text-emerald-400) { color:var(--rs-accent); }
+html .role-sidebar--parent .role-sidebar-parent-note p { color:var(--rs-ink); }
+@media(max-width:1023px) {
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-link { min-height:44px; }
+}
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-badge { background:var(--rs-surface); border-color:var(--rs-line); color:var(--rs-ink); font:700 10px/1.3 Inter,system-ui,sans-serif; }
+html.light .parent-page-frame #core-navigation-sidebar.role-sidebar--parent .role-sidebar-link { color:var(--rs-muted); }
+html.light .parent-page-frame #core-navigation-sidebar.role-sidebar--parent .role-sidebar-link:hover { color:var(--rs-ink); }
+html.light .parent-page-frame #core-navigation-sidebar.role-sidebar--parent .role-sidebar-link[aria-current=page] { color:var(--rs-accent); background:var(--rs-accent-bg); }
+/* The optional demo card is substantial. Keep the actual navigation usable
+   even on short screens, while leaving every demo control reachable. */
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer:has(> section[aria-label="Demo school"]) { max-height:35%; overflow-y:auto; overscroll-behavior:contain; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button { min-width:0; padding-inline:5px; gap:4px; white-space:nowrap; overflow-wrap:normal; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button span { white-space:nowrap; overflow-wrap:normal; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button:is([data-variant="primary"],[data-variant="danger"]) { color:#fff; }
+html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button:is([data-variant="primary"],[data-variant="danger"]) :is(span,svg) { color:#fff; }
+@media(max-width:1023px) {
+  html .role-sidebar--parent .role-sidebar-heading { font-size:16px; white-space:nowrap; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-header button { padding-inline:8px; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] a { font-size:10px; padding-inline:1px; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer nav[aria-label=Legal] span { font-size:10px; }
+  html :is(.role-sidebar--student,.role-sidebar--parent) .role-sidebar-footer section[aria-label="Demo school"] button span { font-size:10px; }
+}

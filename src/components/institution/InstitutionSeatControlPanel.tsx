@@ -16,6 +16,7 @@ import { Panel } from './InstitutionUi';
 import { Button } from '../ui/Button';
 import { geminiKeyProblem, isGeminiKey } from '../../lib/geminiKey';
 import { Chip } from '../ui/Chip';
+import './InstitutionSeatControlPanel.css';
 import {
   ensureInstitutionLicense,
   calculateRoundMonthTopUp,
@@ -146,7 +147,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
 
   return (
     <section
-      className="rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4"
+      className="seat-manager rounded-2xl border border-slate-800 bg-slate-900/90 p-5 space-y-4"
       data-testid="institution-seat-control-panel"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -183,25 +184,25 @@ export const InstitutionSeatControlPanel: React.FC = () => {
       </div>
 
       {/* Live Seat Meter Tiles */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
+      <div className="seat-metrics grid grid-cols-2 gap-3 sm:grid-cols-5">
         <div className="rounded-xl border border-slate-800 bg-slate-950 p-3">
-          <span className="text-xs text-slate-400">🪑 Total Seats</span>
+          <span className="text-xs text-slate-400">Total Seats</span>
           <p className="mt-1 text-lg font-extrabold text-white">{totalSeats}</p>
         </div>
         <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-3">
-          <span className="text-xs text-emerald-300">🟢 Active Students</span>
+          <span className="text-xs text-emerald-300">Active Students</span>
           <p className="mt-1 text-lg font-extrabold text-emerald-200">{metrics.active}</p>
         </div>
         <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3">
-          <span className="text-xs text-amber-300">⏸️ Pending / Hold</span>
+          <span className="text-xs text-amber-300">Pending / Hold</span>
           <p className="mt-1 text-lg font-extrabold text-amber-200">{metrics.hold}</p>
         </div>
         <div className="rounded-xl border border-cyan-500/30 bg-cyan-500/10 p-3">
-          <span className="text-xs text-cyan-300">✨ Vacant Seats</span>
+          <span className="text-xs text-cyan-300">Vacant Seats</span>
           <p className="mt-1 text-lg font-extrabold text-cyan-200">{metrics.vacant}</p>
         </div>
         <div className="rounded-xl border border-indigo-500/30 bg-indigo-500/10 p-3">
-          <span className="text-xs text-indigo-300">📅 Valid Till · Swaps</span>
+          <span className="text-xs text-indigo-300">Valid Till · Swaps</span>
           <p className="mt-1 text-xs font-bold text-indigo-200">
             {license.expiryDate} ({license.monthlySwapsUsed}/{metrics.maxSwaps} swaps)
           </p>
@@ -332,15 +333,15 @@ export const InstitutionSeatControlPanel: React.FC = () => {
       )}
 
       {/* Seat Assignment & Hold Controls + Round-Month Seat Top-Up */}
-      <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+      <div className="seat-management-grid grid grid-cols-1 gap-4 lg:grid-cols-3">
         {/* Roster Seat Switcher (2 cols) */}
-        <div className="lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
+        <div className="seat-roster lg:col-span-2 rounded-2xl border border-slate-800 bg-slate-950 p-4 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
               Manage Student Seats (Active ↔ Pending/Hold ↔ Remove)
             </h4>
             <span className="text-xs text-slate-500">
-              10% monthly swap cap protects seat integrity
+              {license.customSwapCapPct || 10}% monthly swap cap protects seat integrity
             </span>
           </div>
 
@@ -393,7 +394,7 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                     <span className="font-semibold text-slate-100">{row.name}</span>{' '}
                     <span className="font-mono text-slate-400">({row.key})</span>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="seat-status-actions flex items-center gap-1.5">
                     {(['active', 'hold', 'removed'] as StudentSeatStatus[]).map((st) => (
                       <Chip
                         key={st}
@@ -405,10 +406,10 @@ export const InstitutionSeatControlPanel: React.FC = () => {
                         }}
                       >
                         {st === 'active'
-                          ? '🟢 Active'
+                          ? 'Active'
                           : st === 'hold'
-                            ? '⏸️ Pending/Hold'
-                            : '🔴 Remove'}
+                            ? 'Pending/Hold'
+                            : 'Remove'}
                       </Chip>
                     ))}
                   </div>
@@ -419,10 +420,10 @@ export const InstitutionSeatControlPanel: React.FC = () => {
         </div>
 
         {/* Mid-Session Round-Month Seat Top-Up Box */}
-        <div className="rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col justify-between gap-3">
+        <div className="seat-quote rounded-2xl border border-slate-800 bg-slate-950 p-4 flex flex-col justify-between gap-3">
           <div className="space-y-2">
             <h4 className="text-xs font-bold uppercase tracking-wider text-amber-300">
-              ➕ Mid-Session Seat Top-Up (Round-Month)
+              Mid-session seat top-up
             </h4>
             <p className="text-xs text-slate-400">
               Need more seats mid-year? Extra seats are calculated in whole months remaining until your expiry date ({license.expiryDate}).
@@ -549,6 +550,7 @@ export const InstitutionSeatTopUp: React.FC = () => {
 
   return (
     <Panel
+      className="seat-topup"
       title="Mid-session seat top-up"
       id="institution-seat-topup-title"
       sub={`Add campus seats billed in whole remaining months, through ${license.expiryDate || 'the plan expiry date'}.`}

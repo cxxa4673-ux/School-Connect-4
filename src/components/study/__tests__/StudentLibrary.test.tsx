@@ -76,6 +76,7 @@ describe('Student Library',()=>{
    const book=screen.getByRole('button',{name:'Add to bookmarks: Physics XII · Part I'}).closest('article')!;
    fireEvent.click(within(book).getByRole('button',{name:'Read chapters'}));
    expect(screen.getByRole('dialog',{name:'Physics XII · Part I'})).toBeTruthy();
+   expect(screen.getByRole('dialog',{name:'Physics XII · Part I'}).closest('.ncert-dialog-overlay')?.parentElement).toBe(document.body);
    expect(screen.getByRole('button',{name:'Chapter 1'})).toBeTruthy();
    fireEvent.click(screen.getByRole('button',{name:'Close reader'}));
    expect(screen.getByRole('heading',{name:'Library'})).toBeTruthy();

@@ -6,7 +6,8 @@ let base: string;
 const nativeFetch = globalThis.fetch;
 const envNames = ['SUPABASE_URL', 'SUPABASE_ANON_KEY', 'VITE_SUPABASE_URL', 'VITE_SUPABASE_ANON_KEY', 'GROQ_API_KEY', 'NVIDIA_API_KEY', 'GEMINI_API_KEY', 'FREEAI_API_KEY', 'AI_PROVIDER_ORDER', 'ALLOW_ANONYMOUS_AI'];
 const saved = Object.fromEntries(envNames.map(key => [key, process.env[key]]));
-let providerReply: 'success' | 'error' = 'success';
+let providerReply: 'success' | 'error' | 'hang' = 'success';
+let sentPrompt = '';
 
 beforeAll(async () => {
   for (const key of envNames) delete process.env[key];
@@ -16,6 +17,8 @@ beforeAll(async () => {
   base = `http://127.0.0.1:${(server.address() as { port: number }).port}`;
   vi.stubGlobal('fetch', async (input: RequestInfo | URL, init?: RequestInit) => {
     if (String(input).startsWith('https://api.groq.com/')) {
+      sentPrompt = String((JSON.parse(String(init?.body || '{}')).messages || []).map((m: any) => m.content).join(' '));
+      if (providerReply === 'hang') return new Promise<Response>((_, reject) => { init?.signal?.addEventListener('abort', () => reject(new DOMException('aborted', 'AbortError')), {once:true}); });
       if (providerReply === 'error') return new Response(JSON.stringify({ error: 'provider unavailable' }), { status: 503 });
       const report = { reportTitle: 'AI-written report', executiveSummary: 'Based on recorded data', keyStrengths: ['Physics'], areasNeedingSupport: ['Chemistry'], parentActionableAdvice: 'Review', attendanceAndEffort: 'Not supplied', institutionRating: '' };
       return new Response(JSON.stringify({ choices: [{ message: { content: JSON.stringify(report) } }], usage: { total_tokens: 10 } }), { status: 200, headers: { 'Content-Type': 'application/json' } });
@@ -60,6 +63,7 @@ describe('parent AI progress report route', () => {
     expect(res.status).toBe(200);
     expect(res.body.source).toBe('ai');
     expect(res.body.reportTitle).toBe('AI-written report');
+    expect(sentPrompt).toMatch(/Syllabus completion by subject/);
   });
   it('explains provider failure and does not claim the summary is AI-written', async () => {
     providerReply = 'error';
@@ -68,6 +72,14 @@ describe('parent AI progress report route', () => {
     expect(res.body.source).toBe('local');
     expect(res.body.note).toMatch(/could not complete/i);
   });
+  it('returns an honest local report when a provider hangs instead of exceeding the client deadline', async () => {
+    providerReply = 'hang';
+    const started = Date.now();
+    const res = await post();
+    expect(Date.now() - started).toBeLessThan(35_000);
+    expect(res.body.source).toBe('local');
+    expect(res.body.note).toMatch(/could not complete/i);
+  }, 35_000);
   it('still requires authentication when anonymous AI is disabled', async () => {
     process.env.ALLOW_ANONYMOUS_AI = 'false';
     const res = await post();

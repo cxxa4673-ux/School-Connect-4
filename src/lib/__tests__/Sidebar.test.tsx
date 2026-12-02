@@ -39,6 +39,7 @@ const state = vi.hoisted(() => ({
     teachers: [],
   } as any,
   childDisplayName: 'Riya Verma',
+  childMirror: {} as Record<string, any>,
 }));
 
 vi.mock('../../context/AppContext', () => ({
@@ -304,5 +305,39 @@ describe('Sidebar owns its scroll — the page never scrolls with it', () => {
     const footer = aside.querySelector(':scope > div:not(.overflow-y-auto)') as HTMLElement | null;
     expect(footer, 'pinned footer missing').not.toBeNull();
     expect(footer!.className).toContain('border-t');
+  });
+});
+
+
+describe('role-themed navigation', () => {
+  beforeEach(() => { cleanup(); vi.clearAllMocks(); window.localStorage.removeItem('sc-sidebar-collapsed-groups'); state.isSidebarOpen = true; state.platformAdmin = false; state.platformAdminPreview = false; });
+  it('marks the student rail and keeps profile and selected navigation functional', () => {
+    state.currentUser = user; state.currentView = 'dashboard';
+    const {container, getByRole} = render(<Sidebar />);
+    expect(container.querySelector('aside[data-sidebar-role="student"].role-sidebar--student')).toBeTruthy();
+    expect(getByRole('button', { name: /Dashboard/ }).getAttribute('aria-current')).toBe('page');
+    fireEvent.click(getByRole('button', {name: /Edit profile for/}));
+    expect(state.setIsProfileModalOpen).toHaveBeenCalledWith(true);
+  });
+  it('marks the parent rail and preserves the parent-only menu and child link', () => {
+    state.currentUser = {...user, role:'parent', linkedChildIds:['SC-STU-123']}; state.currentView = 'parent-mirror';
+    const {container, getByRole, queryByRole} = render(<Sidebar />);
+    expect(container.querySelector('aside[data-sidebar-role="parent"].role-sidebar--parent')).toBeTruthy();
+    expect(getByRole('button', {name: /Child Live Overview/}).getAttribute('aria-current')).toBe('page');
+    fireEvent.click(getByRole('button', {name: /Linked Child Accounts/}));
+    expect(state.setCurrentView).toHaveBeenCalledWith('parent-link');
+    expect(queryByRole('button', {name: /Daily Goals & Targets/})).toBeNull();
+  });
+  it('highlights the chat entry for its alternate route', () => {
+    state.currentUser = {...user, role:'parent'}; state.currentView = 'chat';
+    const {getByRole} = render(<Sidebar />);
+    expect(getByRole('button', {name: /^Chat/}).getAttribute('aria-current')).toBe('page');
+  });
+  it('keeps the profile navigation variant role themed without giving its normal menu a selected page', () => {
+    state.currentUser = user; state.currentView = 'dashboard';
+    const {container} = render(<Sidebar sidebarId="profile-navigation-sidebar" />);
+    expect(container.querySelector('#profile-navigation-sidebar.role-sidebar--student')).toBeTruthy();
+    expect(container.querySelector('.role-sidebar-profile')?.getAttribute('aria-current')).toBe('page');
+    expect(container.querySelector('.role-sidebar-link[aria-current="page"]')).toBeNull();
   });
 });
