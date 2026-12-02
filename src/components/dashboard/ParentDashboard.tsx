@@ -473,7 +473,7 @@ export const ParentDashboard: React.FC<ParentDashboardProps> = ({ initialTab = '
       onResult={viewAttemptResult} />;
   }
 
-  return <ParentProgressGuard linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
+  return <ParentProgressGuard attempts={attempts} syllabus={childSyllabus} linkedId={linkedId} childName={childName} roster={roster} nameForChild={nameForChild} onChildChange={selectChild}
     onOverview={() => navigateToTab('overview')} onReport={() => navigateToTab('reports')} onTests={() => navigateToTab('tests')} onLink={() => navigateToTab('link')}
     report={reportOwner.current?.parent === currentUser.id && reportOwner.current?.child === linkedId ? aiReport : null} error={reportError} busy={isGeneratingReport} onGenerate={() => void generateAIProgressGuard()}
     onPdf={() => exportProgressReport(buildPdfInput(), childName)}

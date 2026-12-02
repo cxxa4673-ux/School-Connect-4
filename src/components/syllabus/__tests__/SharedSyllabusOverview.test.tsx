@@ -25,6 +25,12 @@ describe('shared syllabus layout', () => {
     expect(screen.getByText('Parent full tracker')).toBeTruthy();
     expect(JSON.parse(sessionStorage.getItem('sc_parent_active_child') || '{}').childId).toBe('SC-STU-222');
   });
+  it('groups subject and class while retaining curriculum order within each group', () => {
+    state.childMirror['SC-STU-111'].syllabus = [chapter('Physics first'), chapter('Chemistry first', 'Chemistry'), chapter('Physics second'), {...chapter('Earlier class'), standardClass:'Class 11'}];
+    render(<SharedSyllabusOverview />);
+    const rows = [...document.querySelectorAll('.sy-row .sy-chapter strong')].map(el => el.textContent);
+    expect(rows).toEqual(['Chemistry first', 'Earlier class', 'Physics first', 'Physics second']);
+  });
   it('does not use a child record when a local mirror is unavailable', () => {
     state.childMirror={}; render(<SharedSyllabusOverview />);
     expect(screen.getByText('No syllabus progress is available for this selection.')).toBeTruthy();

@@ -60,9 +60,9 @@ const DemoLensBar = lazy(() =>
 const StudentDashboard = lazy(() =>
   import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
 );
-function ParentOverviewFrame({ children }: { children: React.ReactNode }) {
+function ParentOverviewFrame({ children, chat = false }: { children: React.ReactNode; chat?: boolean }) {
   const { isSidebarOpen } = useApp();
-  return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className="parent-page-scroll">{children}</main></div>;
+  return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className={`parent-page-scroll${chat ? " parent-page-chat" : ""}`}>{children}</main></div>;
 }
 
 const ParentDashboard = lazy(() =>
@@ -894,7 +894,7 @@ const AppShell: React.FC = () => {
     return <div className="h-dvh overflow-hidden flex flex-col">
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
-      <ParentOverviewFrame><ParentWorkspace view={currentView}><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></ParentWorkspace></ParentOverviewFrame>
+      <ParentOverviewFrame chat={currentView === 'chat' || currentView === 'doubt-chat'}><ParentWorkspace view={currentView}><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></ParentWorkspace></ParentOverviewFrame>
       <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
     </div>;

@@ -63,6 +63,10 @@ export function normalizeProgressReport(
       asTrimmedString(parsed.generatedDate, 40) ||
       new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
     executiveSummary: summary,
+    subjectInsights: (Array.isArray(parsed.subjectInsights) ? parsed.subjectInsights : [])
+      .filter((row: unknown) => row && typeof row === 'object' && !Array.isArray(row))
+      .map((row: any) => ({ subject: asTrimmedString(row.subject, 100), strengths: asTrimmedString(row.strengths, 700), focus: asTrimmedString(row.focus, 700), nextStep: asTrimmedString(row.nextStep, 700) }))
+      .filter((row: any) => row.subject && (row.strengths || row.focus || row.nextStep)).slice(0, 12),
     attendanceAndEffort: asTrimmedString(parsed.attendanceAndEffort, 2000),
     keyStrengths: strengths,
     areasNeedingSupport: support,

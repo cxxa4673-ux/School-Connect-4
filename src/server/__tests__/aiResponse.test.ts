@@ -48,6 +48,7 @@ describe('normalizeProgressReport', () => {
         reportTitle: '  Term report  ',
         generatedDate: '2026-09-12',
         executiveSummary: 'solid progress',
+        subjectInsights: [null, {subject: ' Physics ', strengths: ' Sound basics ', focus:'Practice', nextStep:'Review'}, {subject: '', focus:'ignore'}],
         attendanceAndEffort: ' good effort ',
         keyStrengths: [' Chemistry strong ', '', 42],
         areasNeedingSupport: ['Maths'],
@@ -58,6 +59,7 @@ describe('normalizeProgressReport', () => {
     );
     expect(out.note).toBeUndefined();
     expect(out.reportTitle).toBe('Term report');
+    expect(out.subjectInsights).toEqual([{subject:'Physics', strengths:'Sound basics', focus:'Practice', nextStep:'Review'}]);
     expect(out.attendanceAndEffort).toBe('good effort');
     expect(out.keyStrengths).toEqual(['Chemistry strong', '42']);
     expect(out.areasNeedingSupport).toEqual(['Maths']);

@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { AlertTriangle, Bell, Download, FileText, Menu, Moon, Plus, RotateCcw, Share2, Sparkles, Sun, Target } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useOptionalTheme } from '../../context/ThemeContext';
+import { parentSubjectProgress } from '../../lib/parentSubjectProgress';
+import type { TestAttempt, SyllabusChapter } from '../../types';
 import type { ProgressReportResponse } from '../../services/aiService';
 import { NotificationSettings } from '../settings/NotificationSettings';
 import { Button } from '../ui/Button';
@@ -11,6 +13,7 @@ import './ParentProgressGuard.css';
 type Props = {
   linkedId: string | null; childName: string; roster: string[]; nameForChild: (code: string) => string;
   onChildChange: (code: string) => void; onOverview: () => void; onReport: () => void; onTests: () => void; onLink: () => void;
+  attempts: TestAttempt[]; syllabus: SyllabusChapter[];
   report: ProgressReportResponse | null; error: string | null; busy: boolean;
   onGenerate: () => void; onPdf: () => void; onShare: () => void;
 };
@@ -20,6 +23,7 @@ export function ParentProgressGuard(p: Props) {
   const theme = useOptionalTheme();
   const [notifications, setNotifications] = useState(false);
   const report = p.report;
+  const subjectRows = parentSubjectProgress(p.attempts, p.syllabus);
   return <div className="parent-overview pg-page" data-testid="parent-progress-guard">
     <div className="po-top"><div className="po-top-left"><Button variant="ghost" className="po-menu" aria-label="Open navigation" onClick={toggleSidebar}><Menu size={20}/></Button>
       {p.linkedId && p.roster.length > 1 ? <label className="po-child"><span className="po-avatar">{p.childName.slice(0,1).toUpperCase()}</span><span><strong>{p.childName}</strong><small>{p.linkedId}</small><select aria-label="Choose child" value={p.linkedId} onChange={e => p.onChildChange(e.target.value)}>{p.roster.map(code => <option key={code} value={code}>{p.nameForChild(code)} · {code}</option>)}</select></span></label> : <div className="po-child"><span className="po-avatar">{p.linkedId ? p.childName.slice(0,1).toUpperCase() : '∗'}</span><span><strong>{p.childName}</strong><small>{p.linkedId || 'No child linked'}</small></span></div>}
@@ -29,7 +33,7 @@ export function ParentProgressGuard(p: Props) {
     {notifications && <aside className="po-notifications" aria-label="Notification settings"><NotificationSettings /></aside>}
     <div className={`pg-stage${report ? ' pg-stage-ready' : ''}`}>
       {!report ? <><section className="pg-intro"><span className="pg-icon"><Sparkles size={30}/></span><p className="pg-overline">AI Progress Guard</p><h2>Turn progress data into a helpful next step</h2><p>{p.linkedId ? `Build a report from ${p.childName}’s recorded CBT tests and syllabus progress. The report uses only the linked student’s data.` : 'Link your child’s account first. Reports use the linked student’s data, not the parent account’s activity.'}</p><p>Requesting AI analysis sends the child’s name, recent test results and syllabus progress to the AI service. Attendance is not included.</p><div className="pg-intro-actions">{!p.linkedId && <Button variant="secondary" onClick={p.onLink}>Link a child</Button>}<Button variant="success" className="pg-generate" disabled={p.busy || !p.linkedId} loading={p.busy} onClick={p.onGenerate}><Sparkles size={16}/> {p.busy ? `Analyzing ${p.childName}’s data…` : p.error ? 'Try again' : 'Generate Report'}</Button></div>{p.error && <p role="alert" className="pg-error">Report could not be generated — {p.error}</p>}</section>
-        <div className="pg-features"><span><Target size={15}/> Strengths &amp; Mastery</span><span><AlertTriangle size={15}/> Areas Needing Support</span><span><FileText size={15}/> PDF &amp; WhatsApp Share</span></div></> :
+        <div className="pg-features"><span><Target size={15}/> Strengths &amp; Focus</span><span><AlertTriangle size={15}/> Areas Needing Support</span><span><FileText size={15}/> PDF &amp; WhatsApp Share</span></div></> :
       <section className="pg-report" aria-label="Generated progress report">
         <div className="pg-report-header">
           <div className="pg-report-identity">
@@ -50,18 +54,30 @@ export function ParentProgressGuard(p: Props) {
         {p.error && <p role="alert" className="pg-error">Report could not be regenerated — {p.error}</p>}
         {report.note && <p className="pg-note">{report.note}</p>}
         <div className="pg-summary"><h3>Executive Guard Summary</h3><p>{report.executiveSummary}</p></div>
+        <section className="pg-section pg-subject-section" aria-label="Recorded subject-wise progress">
+          <h3>Subject-wise recorded progress</h3>
+          <p>Current records for this child · {p.attempts.length} test attempt{p.attempts.length === 1 ? '' : 's'}. AI analysis uses at most the 10 most recent attempts; these figures include all available attempts.</p>
+          {subjectRows.length ? <div className="pg-subject-grid">{subjectRows.map(row => <article className="pg-subject" key={row.subject}>
+            <h4>{row.subject}</h4>
+            <div className="pg-subject-metrics"><div><span>Test accuracy</span><strong>{row.attempted ? `${Math.round(row.correct / row.attempted * 100)}%` : 'Not recorded'}</strong><small>{row.attempted ? `${row.correct} correct / ${row.attempted} attempted · ${row.tests} test${row.tests === 1 ? '' : 's'}` : 'No valid subject split yet'}</small></div>
+            <div><span>Topics marked complete</span><strong>{row.topics ? `${Math.round(row.completed / row.topics * 100)}%` : 'Not tracked'}</strong><small>{row.topics ? `${row.completed} / ${row.topics} topics · ${row.chapters} chapter${row.chapters === 1 ? '' : 's'}` : 'No topics recorded'}</small></div></div>
+            {report.source === 'ai' && report.subjectInsights?.filter(insight => insight.subject.trim().toLowerCase() === row.subject.trim().toLowerCase()).slice(0, 1).map(insight => <div className="pg-subject-insight" key={insight.subject}><strong>AI observations</strong>{insight.strengths && <p><b>Strength:</b> {insight.strengths}</p>}{insight.focus && <p><b>Focus:</b> {insight.focus}</p>}{insight.nextStep && <p><b>Next step:</b> {insight.nextStep}</p>}</div>)}
+            <p>{row.revision ? `${row.revision} chapter${row.revision === 1 ? '' : 's'} marked for revision.` : row.chapters ? 'No chapters marked for revision.' : 'No syllabus chapters recorded.'}</p>
+          </article>)}</div> : <p>No subject-level test or syllabus records are available yet.</p>}
+          <p className="pg-disclaimer">Topic completion is a tracker marker, not a measure of mastery. Test accuracy reflects recorded attempted questions, not a trend or rank.</p>
+        </section>
         <div className="pg-insights">
-          <article className="pg-insight-card pg-strengths"><h3><span className="pg-card-icon"><Target size={17}/></span> Key Academic Strengths</h3>
+          <article className="pg-insight-card pg-strengths"><h3><span className="pg-card-icon"><Target size={17}/></span> {report.source === 'ai' ? 'AI-identified strengths' : 'Recorded strengths'}</h3>
             {report.keyStrengths?.length ? <ul>{report.keyStrengths.map((item,i)=><li key={i}><span className="pg-row-icon"><Target size={16}/></span><span>{item}</span></li>)}</ul> : <p>No strengths were provided.</p>}
           </article>
-          <article className="pg-insight-card pg-support"><h3><span className="pg-card-icon"><AlertTriangle size={17}/></span> Guard Alerts &amp; Focus Areas</h3>
+          <article className="pg-insight-card pg-support"><h3><span className="pg-card-icon"><AlertTriangle size={17}/></span> {report.source === 'ai' ? 'AI-identified focus areas' : 'Recorded focus areas'}</h3>
             {report.areasNeedingSupport?.length ? <ul>{report.areasNeedingSupport.map((item,i)=><li key={i}><span className="pg-row-icon"><AlertTriangle size={16}/></span><span>{item}</span></li>)}</ul> : <p>No support areas were provided.</p>}
           </article>
         </div>
         {report.parentActionableAdvice && <div className="pg-section pg-advice"><h3>Recommended Parent Support</h3><p>{report.parentActionableAdvice}</p></div>}
         {report.syllabusNote && <div className="pg-section"><h3>Syllabus Coverage{report.syllabusTotal ? ` (${report.syllabusDone ?? 0}/${report.syllabusTotal} topics)` : ''}</h3><p>{report.syllabusNote}</p></div>}
         {report.attendanceAndEffort && <div className="pg-section"><h3>Report note on attendance &amp; effort</h3><p>{report.attendanceAndEffort}</p><p className="pg-disclaimer">Attendance data was not supplied; any attendance claims in this note cannot be verified from the report inputs.</p></div>}
-        {report.institutionRating && <div className="pg-section"><h3>Institution Fit</h3><p>{report.institutionRating}</p></div>}
+        {report.institutionRating && <div className="pg-section"><h3>Additional report note</h3><p>{report.institutionRating}</p></div>}
         <p className="pg-disclaimer">Attendance is not supplied to the report service. Generated insights should be reviewed against the recorded data.</p>
       </section>}
     </div>

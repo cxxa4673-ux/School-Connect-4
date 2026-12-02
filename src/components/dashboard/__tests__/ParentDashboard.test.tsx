@@ -365,16 +365,20 @@ describe('redesigned progress guard', () => {
       reportTitle: 'Real report', generatedDate: '2 Oct 2026', executiveSummary: 'Summary from records',
       attendanceAndEffort: 'Attendance was not supplied.', keyStrengths: ['Strength'], areasNeedingSupport: ['Support'],
       parentActionableAdvice: 'Advice', institutionRating: 'Fit', syllabusNote: 'One complete', syllabusDone: 1, syllabusTotal: 2,
-      source: 'ai', note: 'Check the inputs',
+      source: 'ai', note: 'Check the inputs', subjectInsights: [{subject:'Physics', strengths:'Evidence-based strength', focus:'Review refraction', nextStep:'Practice lenses'}, {subject:'Unrecorded', strengths:'Do not show', focus:'', nextStep:''}],
     });
     mount('reports');
     fireEvent.click(screen.getByRole('button', { name: /Generate Report/ }));
     expect((await screen.findByRole('alert')).textContent).toContain('Service unavailable');
     fireEvent.click(screen.getByRole('button', { name: /Try again/ }));
     expect(await screen.findByRole('heading', { name: 'Real report' })).toBeTruthy();
-    for (const heading of ['Executive Guard Summary', 'Key Academic Strengths', 'Guard Alerts & Focus Areas', 'Recommended Parent Support']) {
+    for (const heading of ['Executive Guard Summary', 'AI-identified strengths', 'AI-identified focus areas', 'Recommended Parent Support']) {
       expect(screen.getByRole('heading', { name: heading })).toBeTruthy();
     }
+    expect(screen.getByRole('heading', {name: 'Subject-wise recorded progress'})).toBeTruthy();
+    expect(screen.getByText('1 / 2 topics · 1 chapter')).toBeTruthy();
+    expect(screen.getByText(/Evidence-based strength/)).toBeTruthy();
+    expect(screen.queryByText('Do not show')).toBeNull();
     expect(screen.queryByText(/7-Day Parent Support Plan/)).toBeNull();
     for (const text of ['AI-written', 'Summary from records', 'Attendance was not supplied.', 'Strength', 'Support', 'Advice', 'Fit', 'One complete', 'Check the inputs']) {
       expect(screen.getAllByText(text, { exact: false }).length).toBeGreaterThan(0);

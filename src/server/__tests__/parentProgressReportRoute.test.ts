@@ -32,10 +32,10 @@ afterAll(async () => {
   if (server) await new Promise<void>(resolve => server.close(() => resolve()));
 });
 
-async function post() {
+async function post(input: unknown = { studentName: 'Student', testHistory: [{ accuracy: 70, score: 7, maxScore: 10 }], syllabusProgress: [] }) {
   const response = await nativeFetch(`${base}/api/ai/progress-report`, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ studentName: 'Student', testHistory: [{ accuracy: 70, score: 7, maxScore: 10 }], syllabusProgress: [] }),
+    body: JSON.stringify(input),
   });
   return { status: response.status, body: await response.json() };
 }
@@ -46,6 +46,11 @@ describe('parent AI progress report route', () => {
     expect(res.status).toBe(200);
     expect(res.body.source).toBe('local');
     expect(res.body.note).toMatch(/not configured/i);
+  });
+  it('does not turn missing accuracy into zero or compare unlike papers as a trend', async () => {
+    const res = await post({studentName:'Student', testHistory:[{accuracy:null, score:2,maxScore:10}, {score:8,maxScore:10}], syllabusProgress:[]});
+    expect(res.body.executiveSummary).not.toMatch(/averaging|moved|trend/i);
+    expect(res.body.institutionRating).toMatch(/not rated/i);
   });
   it('uses a configured model and labels its response AI-written', async () => {
     process.env.GROQ_API_KEY = 'gsk_test-key';
