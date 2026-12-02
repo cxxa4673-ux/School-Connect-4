@@ -15,12 +15,21 @@ describe('student test history', () => {
   it('keeps parent history private and links to the child mirror', () => {
     state.currentUser.role = 'parent';
     state.testAttempts = [attempt('own', 'mock', 'Parent attempt', 80, 100, '2025-06-01'), {...attempt('child', 'mock', 'Child attempt', 80, 100, '2025-06-01'), userId:'child'}];
-    render(<StudentTestHistory embedded />);
+    const {container} = render(<StudentTestHistory embedded />);
+    expect(container.querySelector('.th-top .th-avatar')).toBeNull();
+    expect(screen.queryByLabelText('Notifications')).toBeNull();
     expect(screen.queryByText('Child attempt')).toBeNull();
     expect(screen.queryByText('Parent attempt')).toBeNull();
     expect(screen.queryByRole('button', {name:'Open navigation'})).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:"View Child's Scorecards"}));
     expect(state.setCurrentView).toHaveBeenCalledWith('parent-mirror');
+  });
+  it.each(['teacher', 'institution_admin'])('does not duplicate the %s shell avatar or notifications', role => {
+    state.currentUser.role = role;
+    const { container } = render(<StudentTestHistory embedded />);
+    expect(container.querySelector('.th-top .th-avatar')).toBeNull();
+    expect(screen.queryByLabelText('Notifications')).toBeNull();
+    expect(screen.getByLabelText('Search tests, subjects, topics')).toBeTruthy();
   });
   it('does not offer the inaccessible test series to an institute admin', () => {
     state.currentUser.role = 'institution_admin';
