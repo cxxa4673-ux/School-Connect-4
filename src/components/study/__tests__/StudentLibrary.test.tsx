@@ -15,6 +15,7 @@ const state = vi.hoisted(() => ({
 vi.mock('../../../context/AppContext',()=>({useApp:()=>state}));
 vi.mock('../../../lib/config',()=>({getStorageMode:()=> 'local',serverDataPlaneAvailable:()=>false}));
 vi.mock('../SinglePagePdfReader',()=>({SinglePagePdfReader:({title}:{title:string})=><div>{title} PDF reader</div>}));
+vi.mock('../LibraryDesk',()=>({Library:({onShowNcert}:any)=> <div>Staff library management<button onClick={onShowNcert}>NCERT Hub</button></div>}));
 vi.mock('../Library',()=>({Library:({onShowNcert}:any)=> <div>School Library contents<button onClick={onShowNcert}>NCERT Hub</button></div>}));
 vi.mock('../../settings/NotificationSettings',()=>({NotificationSettings:()=> <div>Notification settings panel</div>}));
 vi.mock('../../dashboard/PlanEntitlementBanner',()=>({PlanEntitlementBanner:()=> <div>Plans panel</div>}));
@@ -24,6 +25,17 @@ beforeEach(()=>{localStorage.clear();sessionStorage.clear();state.currentUser={i
 afterEach(()=>{cleanup();vi.restoreAllMocks();vi.unstubAllGlobals();});
 
 describe('Student Library',()=>{
+ it.each(['teacher','institution_admin'])('embeds the catalog and retains staff library management for %s', (role)=>{
+   state.currentUser.role = role;
+   render(<PreparationProvider><StudentLibrary embedded/></PreparationProvider>);
+   expect(document.querySelector(`.sl-role-${role}`)).toBeTruthy();
+   expect(screen.queryByRole('button',{name:'Open navigation'})).toBeNull();
+   fireEvent.click(screen.getByRole('button',{name:'School Library'}));
+   expect(screen.getByText('Staff library management')).toBeTruthy();
+   fireEvent.click(screen.getByRole('button',{name:'NCERT Hub'}));
+   expect(screen.getByRole('heading',{name:'Library'})).toBeTruthy();
+ });
+
  it('uses the real exam-scoped catalog and honest downloads and reading empty states',()=>{
    mount(); expect(screen.getByRole('heading',{name:'Library'})).toBeTruthy();
    expect(screen.getByText('Downloads are not tracked here. Open a book to read its available chapters.')).toBeTruthy();

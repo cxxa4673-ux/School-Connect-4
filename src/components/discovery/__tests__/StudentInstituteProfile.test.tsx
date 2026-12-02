@@ -14,9 +14,20 @@ vi.mock('../../../lib/seo', () => ({ useSEOMeta:() => {} }));
 import { StudentInstituteProfile } from '../StudentInstituteProfile';
 const institute = { id:'inst1', name:'Real Academy', schoolConnectId:'SC-INS-1234', city:'Kolkata', state:'West Bengal', type:'Coaching', logo:'', contactPhone:'9999999999', verified:false, about:'Actual description', facilities:['CBT lab'], batches:[{ id:'b1', name:'Physics Batch', targetExam:'JEE Main', standardClass:'Class 12', schedule:'Weekends', totalSeats:40, studentCount:32, fees:'4500' }] };
 const reviews = [{ id:'r1', institutionId:'inst1', authorId:'stu', authorName:'Real Reader', authorRole:'student', rating:4, text:'Helpful teachers and classes.', createdAt:'2026-01-01T00:00:00Z' }];
-beforeEach(() => { vi.clearAllMocks(); state.currentUser.institutionId=''; state.demo.mockReturnValue(null); state.demoFaculty.mockReturnValue(null); state.demoReviews.mockReturnValue(null); state.fetch.mockResolvedValue({ ok:true,data:{ institution:institute, reviews } }); state.join.mockResolvedValue({ok:true}); state.review.mockResolvedValue({ok:true}); window.history.replaceState({}, '', '/?view=institute-profile&ins=inst1'); });
+beforeEach(() => { vi.clearAllMocks(); state.currentUser.role='student'; state.currentUser.institutionId=''; state.demo.mockReturnValue(null); state.demoFaculty.mockReturnValue(null); state.demoReviews.mockReturnValue(null); state.fetch.mockResolvedValue({ ok:true,data:{ institution:institute, reviews } }); state.join.mockResolvedValue({ok:true}); state.review.mockResolvedValue({ok:true}); window.history.replaceState({}, '', '/?view=institute-profile&ins=inst1'); });
 afterEach(cleanup);
 describe('student institute profile', () => {
+  it.each(['teacher','institution_admin'])('embeds the profile for %s without student join controls', async role => {
+    state.currentUser.role = role;
+    render(<StudentInstituteProfile embedded />);
+    expect(await screen.findByRole('heading', {name:'Real Academy'})).toBeTruthy();
+    expect(document.querySelector(`.sip-role-${role}`)).toBeTruthy();
+    expect(screen.queryByRole('button',{name:'Open navigation'})).toBeNull();
+    expect(screen.queryByRole('button',{name:'Request to Join'})).toBeNull();
+    expect(screen.getByText('Contact: 9999999999')).toBeTruthy();
+    expect(screen.getByRole('link',{name:'WhatsApp enquiry'})).toBeTruthy();
+  });
+
   it('displays published information, expandable batches and honest faculty empty state', async () => {
     render(<StudentInstituteProfile />);
     expect(await screen.findByRole('heading', {name:'Real Academy'})).toBeTruthy();

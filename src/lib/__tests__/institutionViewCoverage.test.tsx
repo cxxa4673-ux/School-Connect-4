@@ -234,11 +234,11 @@ describe('institution_admin — the console owns the window', () => {
         (anchor) => (anchor.textContent || '').trim() === label,
       ) as HTMLAnchorElement | undefined;
 
-    const tools: Array<{ label: string; view: string; marker: RegExp }> = [
-      { label: 'Library', view: '?view=ncert', marker: /Har book, ek hi shelf par/ },
-      { label: 'Book store', view: '?view=book-store', marker: /Book Store/ },
-      { label: 'AI tools', view: '?view=ai-tools', marker: /Study tools that do the boring part/ },
-      { label: 'Explore institutes', view: '?view=institutes', marker: /Apna perfect coaching khojein/ },
+    const tools: Array<{ label: string; view: string; marker: RegExp; layout: string }> = [
+      { label: 'Library', view: '?view=ncert', marker: /NCERT books and school study materials/, layout: '.sl-shared' },
+      { label: 'Book store', view: '?view=book-store', marker: /Featured Books/, layout: '.bs-shared' },
+      { label: 'AI tools', view: '?view=ai-tools', marker: /AI Study Tools/, layout: '.shared-secondary--institution_admin' },
+      { label: 'Explore institutes', view: '?view=institutes', marker: /Find and connect with coaching institutes/, layout: '.ei-shared' },
     ];
 
     for (const tool of tools) {
@@ -253,6 +253,7 @@ describe('institution_admin — the console owns the window', () => {
         () => expect(document.body.textContent).toMatch(tool.marker),
         { timeout: 15000 },
       );
+      expect(document.querySelector(tool.layout), `${tool.label} should use the shared student layout`).toBeTruthy();
       // … with the console still owning the window and exactly one current link.
       expect(consoleRoot(), `${tool.label} tore the console down`).toBeTruthy();
       expect(sharedChrome(), `${tool.label} still renders the shared sidebar`).toBeNull();

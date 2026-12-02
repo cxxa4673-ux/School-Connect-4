@@ -11,9 +11,10 @@ import type { InstitutionReview, PublicInstitutionListing } from '../../types';
 import { AccessibleDialog } from '../ui/AccessibleDialog';
 import { averageRating, feesLine, locationLine, openInstitutesDirectory, readInstituteParam, waEnquiryLink } from './discoveryHelpers';
 import './StudentInstituteProfile.css';
+import './SharedInstituteProfile.css';
 
 type Tab = 'overview' | 'faculty' | 'reviews';
-export function StudentInstituteProfile() {
+export function StudentInstituteProfile({ embedded = false }: { embedded?: boolean }) {
   const { setCurrentView, isAuthenticated, currentUser } = useApp();
   const [inst, setInst] = useState<PublicInstitutionListing | null>(null);
   const [reviews, setReviews] = useState<InstitutionReview[]>([]);
@@ -45,7 +46,7 @@ export function StudentInstituteProfile() {
   }, []);
   useEffect(() => { void load(); }, [load]);
   useSEOMeta({ title: inst ? `${inst.name} | School-Connect Institute Profile` : 'Institute Profile | School-Connect', description: inst?.about || 'Explore institute profiles on School-Connect.' });
-  const alreadyHere = Boolean(isAuthenticated && inst && currentUser.institutionId && currentUser.institutionId.toUpperCase() === inst.schoolConnectId.toUpperCase());
+  const alreadyHere = Boolean(isAuthenticated && inst && currentUser.institutionId && currentUser.institutionId.toUpperCase() === (inst.schoolConnectId || '').toUpperCase());
   const canJoin = isAuthenticated && (currentUser.role === 'student' || currentUser.role === 'parent');
   const canReview = alreadyHere && (currentUser.role === 'student' || currentUser.role === 'parent');
   const submitJoin = async () => {
@@ -83,10 +84,10 @@ export function StudentInstituteProfile() {
   const visibleFaculty = faculty.filter(f => filter === 'All Faculty' || f.subject === filter);
   const exams = Array.from(new Set(batches.map(b => b.targetExam).filter((x): x is string => Boolean(x))));
   const tabs: Array<[Tab, string]> = [['overview', 'Overview & Batches'], ['faculty', 'Faculty'], ['reviews', `Reviews (${reviews.length})`]];
-  return <main className="sip-workspace"><div className="sip-container">
-    <div className="sip-top"><TemplateButton className="sip-menu" aria-label="Open navigation"><Menu size={22} /></TemplateButton><TemplateButton className="sip-back" onClick={back}><ArrowLeft size={15} /> Back to Explore Institutes</TemplateButton></div>
+  return <main className={`sip-workspace ${embedded ? `sip-shared sip-role-${currentUser.role}` : ''}`}><div className="sip-container">
+    <div className="sip-top">{!embedded && <TemplateButton className="sip-menu" aria-label="Open navigation"><Menu size={22} /></TemplateButton>}<TemplateButton className="sip-back" onClick={back}><ArrowLeft size={15} /> Back to Explore Institutes</TemplateButton></div>
     {loading ? <div className="sip-notice" role="status">Loading institute profile…</div> : error || !inst ? <div className="sip-notice" role="alert"><h1>Could not open this profile</h1><p>{error}</p><TemplateButton onClick={() => void load()}>Try again</TemplateButton></div> : <>
-      <section className="sip-hero"><div className="sip-hero-main"><div className="sip-logo">{inst.logo ? <img src={inst.logo} alt={`${inst.name} logo`} /> : <span>{(inst.name || '?').slice(0, 2).toUpperCase()}</span>}</div><div className="sip-hero-info"><div className="sip-name"><h1>{inst.name}</h1>{inst.verified ? <span className="sip-verified"><BadgeCheck size={14} /> Verified</span> : <span className="sip-listed">Self-listed</span>}</div><div className="sip-meta"><span><MapPin size={14} /> {locationLine([inst.city, inst.district && inst.district !== inst.city ? inst.district : undefined, inst.state]) || 'Location not provided'}</span>{inst.establishedYear && <span>Est. {inst.establishedYear}</span>}{avg !== null && <span><Star size={14} fill="currentColor" className="sip-star" /> <b>{avg.toFixed(1)}</b> ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})</span>}</div><div className="sip-tags">{exams.map(exam => <span key={exam}>{exam}</span>)}{!exams.length && <span>{inst.type}</span>}</div></div></div>
+      <section className="sip-hero"><div className="sip-hero-main"><div className="sip-logo">{inst.logo ? <img src={inst.logo} alt={`${inst.name} logo`} /> : <span>{(inst.name || '?').slice(0, 2).toUpperCase()}</span>}</div><div className="sip-hero-info"><div className="sip-name"><h1>{inst.name}</h1>{inst.verified ? <span className="sip-verified"><BadgeCheck size={14} /> Verified</span> : <span className="sip-listed">Self-listed</span>}</div><div className="sip-meta"><span><MapPin size={14} /> {locationLine([inst.city, inst.district && inst.district !== inst.city ? inst.district : undefined, inst.state]) || 'Location not provided'}</span>{inst.establishedYear && <span>Est. {inst.establishedYear}</span>}{embedded && inst.contactPhone && <span>Contact: {inst.contactPhone}</span>}{avg !== null && <span><Star size={14} fill="currentColor" className="sip-star" /> <b>{avg.toFixed(1)}</b> ({reviews.length} {reviews.length === 1 ? 'review' : 'reviews'})</span>}</div><div className="sip-tags">{exams.map(exam => <span key={exam}>{exam}</span>)}{!exams.length && <span>{inst.type}</span>}</div></div></div>
         <div className="sip-hero-actions">{canJoin && !alreadyHere && <TemplateButton className="sip-primary" disabled={joinState.kind === 'done'} onClick={() => { setJoinState({ kind: 'idle' }); setJoinOpen(true); }}>{joinState.kind === 'done' ? <><Check size={16} /> Request Sent</> : <><UserPlus size={16} /> Request to Join</>}</TemplateButton>}{inst.contactPhone && <a className="sip-secondary" href={waEnquiryLink(inst.contactPhone, inst.name, currentUser.name)} target="_blank" rel="noreferrer"><MessageCircle size={16} /> WhatsApp enquiry</a>}<TemplateButton className="sip-secondary sip-share" onClick={() => void share()} aria-label="Share institute profile"><Share2 size={16} /></TemplateButton></div>
       </section>
       {alreadyHere && <p className="sip-feedback" role="status">You are enrolled at this institute.</p>}{joinState.kind === 'done' && <p className="sip-feedback" role="status">{joinState.msg}</p>}{shareMessage && <p className="sip-feedback" role="status">{shareMessage}</p>}

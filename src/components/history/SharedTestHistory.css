@@ -1,0 +1,11 @@
+.th-page.th-shared { --history-card:var(--surface,#fffdf8); --history-ink:var(--ink,#1e2a23); --history-muted:var(--muted,#5f6961); --history-line:var(--line,#e4dac7); --history-accent:var(--brand,#326849); display:block; height:auto; overflow:visible; background:transparent; color:var(--history-ink); }
+.th-page.th-shared.th-role-parent { --history-card:#fff; --history-ink:#1e1b18; --history-muted:#6b655e; --history-line:#eae1d3; --history-accent:#92601b; }
+html.dark .th-page.th-shared.th-role-parent { --history-card:#1a2732; --history-ink:#f5f1e9; --history-muted:#bbc4c9; --history-line:#34414a; --history-accent:#9d6a2c; }
+.th-page.th-shared.th-role-institution_admin { --history-card:var(--rg-surface,var(--surface,#fff)); --history-ink:var(--rg-ink,var(--ink,#15222b)); --history-muted:var(--rg-muted,var(--muted,#5b6b75)); --history-line:var(--rg-line,var(--line,#e2e8ec)); --history-accent:var(--rg-accent,#287e77); }
+.th-page.th-shared .th-workspace { overflow:visible; padding:0; }
+.th-page.th-shared :is(.th-panel,.th-attempt,.th-search,.th-notification,.th-categories,.th-sorts button,.th-score,.th-pagination button) { background:var(--history-card); border-color:var(--history-line); color:var(--history-ink); }
+.th-page.th-shared :is(.th-heading h1,.th-trend-head h2,.th-details h3,.th-metrics strong,.th-score span,.th-empty h2,.th-side-note h2,.th-sample h2,.th-search input) { color:var(--history-ink); }
+.th-page.th-shared :is(.th-heading p,.th-empty p,.th-sample p,.th-side-note p,.th-details span,.th-metrics span,.th-average span,.th-average small,.th-no-trend,.th-last,.th-pagination,.th-sorts>span) { color:var(--history-muted); }
+.th-page.th-shared :is(.th-primary,.th-categories button.active,.th-sorts button.active,.th-pagination button.active) { background:var(--history-accent); border-color:var(--history-accent); color:#fff; }
+.th-page.th-shared .th-categories button:not(.active) { color:var(--history-ink); }
+.th-page.th-shared .th-detail-back { display:inline-flex; margin:16px 0; padding:8px 12px; border:1px solid var(--history-line); border-radius:8px; background:var(--history-card); color:var(--history-accent); }
