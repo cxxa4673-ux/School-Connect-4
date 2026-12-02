@@ -31,6 +31,7 @@ export interface ProgressReportResponse {
   note?: string;
   generatedDate: string;
   executiveSummary: string;
+  subjectInsights?: { subject: string; strengths: string; focus: string; nextStep: string }[];
   attendanceAndEffort: string;
   keyStrengths: string[];
   areasNeedingSupport: string[];

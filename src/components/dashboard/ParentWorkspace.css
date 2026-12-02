@@ -51,3 +51,14 @@ html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.fon
 html.light .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#fbf0de;border-color:#edd7b2}
 html.dark .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#26323a;border-color:#46525a}
 @media(max-width:700px){.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header h1{font-size:27px}.parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{min-width:0}}
+/* The messenger fills the parent's content pane; the role navigation remains visible. */
+.parent-page-chat { display:flex; min-height:0; overflow:hidden; }
+.parent-page-chat .parent-workspace-chat { width:100%; flex:1; min-height:0; padding:12px 16px 16px; }
+.parent-page-chat .parent-workspace-chat .parent-workspace-top { max-width:none; margin-bottom:10px; }
+.parent-page-chat .parent-workspace-chat .parent-embedded { max-width:none; margin:0; }
+html.light .parent-workspace-chat .student-secondary.shared-secondary--parent #chat-sidebar-column [aria-current=true] { background:#fbead2; border-color:#d8ae73; }
+html.dark .parent-workspace-chat .student-secondary.shared-secondary--parent #chat-sidebar-column [aria-current=true] { background:#433526; border-color:#a57942; }
+.parent-workspace-chat #doubt-chat-system-container .bg-indigo-600.text-white { background:#92601b; color:#fff !important; }
+.parent-workspace-chat #doubt-chat-system-container .bg-indigo-600.text-white :is(p,span) { color:#fff; }
+.parent-workspace-chat #doubt-chat-system-container button#send-message-btn { background:#92601b; border-color:#92601b; color:white; }
+@media(max-width:700px){.parent-page-chat .parent-workspace-chat{padding:8px 8px 10px}.parent-page-chat .parent-workspace-chat .parent-workspace-top{margin-bottom:6px}}

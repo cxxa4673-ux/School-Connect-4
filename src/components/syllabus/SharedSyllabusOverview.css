@@ -8,3 +8,11 @@ html.dark .sy-page.sy-shared.sy-role-parent { --sy-card:#1a2732; --sy-ink:#f5f1e
 .sy-page.sy-shared .sy-ring:before { background:var(--sy-card); }
 .sy-page.sy-shared :is(.sy-filter-buttons button.active,.sy-full-button) { background:var(--sy-accent); color:#fff; border-color:var(--sy-accent); }
 .sy-page.sy-shared .sy-table { color:var(--sy-ink); }
+/* Match the table header and body columns and keep the chapter label anchored
+   to the left instead of inheriting the shared Button's centered layout. */
+.sy-page.sy-shared .sy-table th, .sy-page.sy-shared .sy-table .sy-row td { padding-left:22px; padding-right:22px; text-align:left; vertical-align:middle; }
+.sy-page.sy-shared .sy-table .sy-chapter { justify-content:flex-start; min-width:0; height:auto; text-align:left; }
+.sy-page.sy-shared .sy-chapter > svg { flex:none; }
+.sy-page.sy-shared .sy-chapter > span { min-width:0; overflow-wrap:anywhere; }
+.sy-page.sy-shared .sy-table .sy-details { text-align:left; }
+.sy-page.sy-shared .sy-table .sy-chapter { display:flex !important; white-space:normal; }

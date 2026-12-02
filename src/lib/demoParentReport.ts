@@ -70,8 +70,7 @@ export function buildDemoProgressReport({
     .sort((a, b) => Date.parse(a.completedAt || a.startedAt) - Date.parse(b.completedAt || b.startedAt))
     .map((a) => Math.round((Number(a.score) / Number(a.maxScore)) * 100));
   const best = scored.length ? Math.max(...scored) : null;
-  const trend =
-    scored.length >= 2 ? scored[scored.length - 1] - scored[scored.length - 2] : null;
+
 
   const strong = rated.filter((r) => r.pct >= 70).slice(0, 3);
   const weak = rated.filter((r) => r.pct < 70).slice(0, 3);
@@ -87,7 +86,7 @@ export function buildDemoProgressReport({
   const areasNeedingSupport = weak.length
     ? weak.map((r) => `${r.subject}: ${r.correct}/${r.attempted} correct (${r.pct}%)`)
     : rated.length
-    ? ['Every recorded subject is at or above 70% — the next step is harder questions, not more revision of the same ones.']
+    ? ['Every recorded subject is at or above 70% on attempted questions; review individual errors for further context.']
     : ['No per-subject breakdown yet: the first submitted test will fill this section.'];
 
   const studyTimeMinutes = Math.round(
@@ -97,31 +96,19 @@ export function buildDemoProgressReport({
   const executiveSummary = (attempts || []).length
     ? `${name} has ${attempts.length} test attempt${attempts.length === 1 ? '' : 's'} on record${
         avgAccuracy != null ? `, averaging ${avgAccuracy}% accuracy` : ''
-      }${best != null ? ` and a best paper at ${best}% of its maximum` : ''}${
-        trend != null
-          ? `. The latest paper moved ${trend >= 0 ? 'up' : 'down'} ${Math.abs(trend)} point${
-              Math.abs(trend) === 1 ? '' : 's'
-            } versus the one before it`
-          : ''
-      }. ${totalTopics ? `Syllabus is ${syllabusPercent}% complete (${doneTopics}/${totalTopics} topics ticked).` : 'No syllabus topics are tracked yet.'}`
+      }${best != null ? ` and a best paper at ${best}% of its maximum` : ''}. ${totalTopics ? `Syllabus is ${syllabusPercent}% complete (${doneTopics}/${totalTopics} topics ticked).` : 'No syllabus topics are tracked yet.'}`
     : `${name} has no test attempts recorded yet, so there is nothing to summarise. The first completed CBT will fill this report in automatically.`;
 
   const attendanceAndEffort = (attempts || []).length
-    ? `${attempts.length} paper${attempts.length === 1 ? '' : 's'} and ${studyTimeMinutes} minute${
-        studyTimeMinutes === 1 ? '' : 's'
-      } of recorded attempt time. ${
-        trend == null
-          ? 'One paper is not enough to call a trend — two more will show direction.'
-          : trend >= 0
-          ? 'The direction of travel is upward; keep the same weekly rhythm.'
-          : 'The direction of travel dipped — check whether the last paper covered topics that had not been revised.'
-      }`
+    ? `${attempts.length} recorded papers and ${studyTimeMinutes} minutes of recorded test time. Attendance and study time outside tests are not included.`
     : 'No test attempts have been recorded yet. Attendance data is not included in this report.';
 
   const parentActionableAdvice = (attempts || []).length
     ? weak.length
       ? `Sit with ${name} for twenty minutes and redo the ${weak[0].subject} questions that went wrong — the ${weak[0].pct}% accuracy there is the cheapest score to recover. Then pick the next unticked chapter in the syllabus and finish it this week.`
-      : `Nothing is below 70%. Move ${name} to the next chapter in the syllabus and raise the difficulty of practice rather than repeating solved questions.`
+      : rated.length
+      ? `No recorded subject is below 70%. Review the questions with ${name} and choose a suitable next topic together.`
+      : 'No subject-level accuracy is available yet. Complete a test with a subject breakdown before drawing conclusions.'
     : `Set a fixed daily study slot and finish one test attempt. Until there is a paper on record, advice can only be generic.`;
 
   const institutionRating = `${rated.length} subject${rated.length === 1 ? '' : 's'} with recorded answers. This does not assess institution fit or attendance.`;
@@ -139,7 +126,7 @@ export function buildDemoProgressReport({
     institutionRating,
     syllabusNote: totalTopics
       ? `${doneTopics} of ${totalTopics} topics are ticked (${syllabusPercent}%). ${
-          weak.length ? `The thinnest subject is ${weak[weak.length - 1].subject}.` : 'No subject is lagging.'
+          weak.length ? `Review recorded test questions for ${weak[weak.length - 1].subject}.` : 'Topic ticks indicate coverage, not mastery.'
         }`
       : 'The syllabus tracker has no chapters for this child yet.',
     syllabusDone: doneTopics,
