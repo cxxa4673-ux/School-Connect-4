@@ -107,6 +107,7 @@ describe('student bookstore design', () => {
     render(<StudentBookStore embedded />);
     expect(document.querySelector(`.bs-role-${role}`)).toBeTruthy();
     expect(screen.queryByRole('button', {name:'Open navigation'})).toBeNull();
+    expect(screen.queryByRole('button', {name:'Open profile'})).toBeNull();
     expect(screen.getByRole('heading', {name:'Featured Books'})).toBeTruthy();
     expect(screen.queryByRole('button', {name:'My Study ↗'})).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:'Open seller panel'}));

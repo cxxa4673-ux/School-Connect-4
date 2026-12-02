@@ -23,6 +23,7 @@ describe('shared forum layout',()=>{
  it('keeps parent access read-only, including threads previously authored by the parent',()=>{
    state.currentUser.role='parent';render(<StudentForum embedded/>);
    expect(screen.getByText('Read-only for parents')).toBeTruthy();
+   expect(screen.queryByRole('button',{name:'Open profile'})).toBeNull();
    expect(screen.queryByRole('button',{name:'Create Thread'})).toBeNull();
    expect(screen.queryByRole('button',{name:'Study Groups'})).toBeNull();
    fireEvent.click(screen.getByRole('button',{name:'Open thread: Physics question'}));
@@ -34,6 +35,7 @@ describe('shared forum layout',()=>{
  it.each(['teacher','institution_admin'])('%s retains composer and thread actions without a second student sidebar',(role)=>{
    state.currentUser.role=role;render(<StudentForum embedded/>);
    expect(screen.queryByRole('button',{name:'Study Groups'})).toBeNull();
+   expect(screen.queryByRole('button',{name:'Open profile'})).toBeNull();
    fireEvent.click(screen.getByRole('button',{name:'Create Thread'}));
    expect(screen.getByRole('dialog',{name:'Start a discussion'})).toBeTruthy();
    fireEvent.click(screen.getByRole('button',{name:'Cancel'}));

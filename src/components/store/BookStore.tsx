@@ -92,7 +92,7 @@ function matchesCategory(item: StoreItem, category: StoreCategory): boolean {
   return /\b(sample paper|revision paper|practice set|test series|mock paper)\b/.test(text);
 }
 
-export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign = false }) => {
+export const BookStore: React.FC<{ studentDesign?: boolean; embedded?: boolean }> = ({ studentDesign = false, embedded = false }) => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem, setIsProfileModalOpen } =
     useApp();
   const canOpenStudy = canUserAccessView(currentUser, 'study');
@@ -533,7 +533,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
           <label className="bs-search"><Search size={20}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search books, authors, topics..." aria-label="Book Store me dhoondo" /></label>
           <div className="bs-wallet"><Wallet size={27}/><span>Wallet Balance<strong>Unavailable</strong></span></div>
           <TemplateButton className="bs-cart" disabled title="Cart is not available; books can be purchased directly"><ShoppingCart size={22}/> My Cart</TemplateButton>
-          <TemplateButton className="bs-profile" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)}>{avatarSrc(currentUser?.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt="" /> : <span>{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</span>}<ChevronDown size={18}/></TemplateButton>
+          {!embedded && <TemplateButton className="bs-profile" aria-label="Open profile" onClick={() => setIsProfileModalOpen(true)}>{avatarSrc(currentUser?.avatar) ? <img src={avatarSrc(currentUser.avatar)} alt="" /> : <span>{(currentUser?.name || 'Student').slice(0, 1).toUpperCase()}</span>}<ChevronDown size={18}/></TemplateButton>}
         </div>
         <div className="bs-categories">{STORE_CATEGORIES.map(c => <TemplateButton key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</TemplateButton>)}</div>
         <div className="bs-featured-head"><h2><Sparkles size={22}/> Featured Books</h2>{featuredItems.length > 4 && <TemplateButton onClick={() => setShowAllFeatured(!showAllFeatured)}>{showAllFeatured ? 'Show Less' : 'View All'} <ChevronRight size={19}/></TemplateButton>}</div>

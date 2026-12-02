@@ -47,6 +47,7 @@ describe('directory shared with other roles', () => {
     expect(await screen.findByText('Acme School')).toBeTruthy();
     expect(screen.getByText(/₹4500.*98765/)).toBeTruthy();
     expect(container.querySelector('.th-sidebar')).toBeNull();
+    expect(screen.queryByLabelText('Notifications')).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:'Refresh institutes'}));
     await waitFor(() => expect(state.fetch).toHaveBeenCalledTimes(2));
     fireEvent.click(screen.getByRole('button', {name:/^Connect$/}));
