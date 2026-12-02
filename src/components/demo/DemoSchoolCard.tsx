@@ -135,7 +135,7 @@ export const DemoSchoolCard: React.FC = () => {
           <Stat label="sections" value={demo.dataset?.counts.sections} />
         </div>
 
-        <div className="mt-1.5 grid grid-cols-4 gap-1" role="group" aria-label="Pick a demo lens">
+        <div className="mt-1.5 grid grid-cols-2 gap-1" role="group" aria-label="Pick a demo lens">
           {DEMO_LENSES.map((lens) => {
             const Icon = LENS_ICON[lens];
             const isActive = active === lens;

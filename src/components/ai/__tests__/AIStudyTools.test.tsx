@@ -15,15 +15,17 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
  */
 
 const runStudyTool = vi.fn();
+const role = vi.hoisted(() => ({ value: 'student' }));
 
 vi.mock('../../../services/freeaiStudyService', () => ({
   runStudyTool: (...args: unknown[]) => runStudyTool(...(args as [])),
 }));
 
-vi.mock('../../../context/AppContext', () => ({
-  useApp: () => ({
+vi.mock('../../../context/AppContext', () => {
+  const context = {
     currentUser: {
       id: 'stu-1',
+      get role() { return role.value; },
       name: 'Test Student',
       standardClass: 'Class 11',
       targetExam: 'JEE Main',
@@ -31,8 +33,10 @@ vi.mock('../../../context/AppContext', () => ({
     syllabus: [{ subject: 'Physics', standardClass: 'Class 11' }, { subject: 'Chemistry', standardClass: 'Class 11' }],
     testAttempts: [{ subjectScores: { Physics: {}, Biology: {} } }],
     questions: [{ subject: 'Mathematics' }],
-  }),
-}));
+    childMirror: {},
+  };
+  return { useApp: () => context };
+});
 
 vi.mock('../../../context/StudyContext', () => ({
   useStudy: () => ({ addFlashcard: vi.fn(() => ({ id: 'card-1' })) }),
@@ -47,6 +51,7 @@ import { AIStudyTools as AIStudyToolsDesk } from '../AIStudyToolsDesk';
 import { saveUserByokGeminiKey } from '../../../services/monetizationService';
 
 beforeEach(() => {
+  role.value = 'student';
   runStudyTool.mockReset();
   // jsdom has no matchMedia — `useReducedMotion()` needs it.
   if (typeof window !== 'undefined' && typeof window.matchMedia !== 'function') {
@@ -142,6 +147,19 @@ describe('AIStudyTools', () => {
     expect(screen.getAllByText(subject).some((node) => node.tagName === 'SPAN')).toBe(true);
     // Detection is not made sticky: the next question can be a different subject.
     expect((screen.getByLabelText('Subject') as HTMLSelectElement).value).toBe('');
+  });
+
+  it.each(['teacher', 'institution_admin'])('renders %s AI answers with theme-aware colors while preserving tool interaction', async (userRole) => {
+    role.value = userRole;
+    runStudyTool.mockResolvedValue({ task: 'explain', kind: 'text', subject: 'Physics', text: '## Worked answer\nGravity pulls objects.' });
+    const { container } = render(<AIStudyTools />);
+    expect(container.querySelector('[data-ai-study-form]')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Topic / Question'), { target: { value: 'Gravity' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Generate Explain' }));
+    await screen.findByText('Worked answer');
+    const answer = container.querySelector('[data-ai-study-result] [data-ai-answer-body]');
+    expect(answer?.className).toContain('dark:text-slate-100');
+    expect(answer?.textContent).toContain('Gravity pulls objects.');
   });
 
   it('switching from Explain to Solve cancels a pending request and ignores its late answer', async () => {

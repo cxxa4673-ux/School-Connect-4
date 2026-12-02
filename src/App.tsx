@@ -1,4 +1,5 @@
 import { TemplateButton } from './components/ui/TemplateButton';
+import './styles/sharedRolePolish.css';
 /**
  * School-Connect application shell.
  *

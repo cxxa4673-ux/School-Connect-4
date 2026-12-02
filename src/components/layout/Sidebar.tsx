@@ -545,15 +545,18 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             aria-current={sidebarId === 'profile-navigation-sidebar' ? 'page' : undefined}
             aria-label={`Edit profile for ${currentUser.name || 'your account'} (sidebar)`}
           >
-            <span className="w-9 h-9 rounded-full overflow-hidden bg-slate-700 shrink-0 border border-cyan-400/40">
-              <img
+            <span className="relative grid w-9 h-9 place-items-center rounded-full overflow-hidden bg-slate-700 text-white shrink-0 border border-cyan-400/40" aria-hidden="true">
+              <span className="text-sm font-semibold">{(currentUser.name?.trim() || 'U').slice(0, 1).toUpperCase()}</span>
+              {avatarSrc(currentUser.avatar) && <img
+                key={currentUser.avatar}
                 src={avatarSrc(currentUser.avatar)}
-                alt={currentUser.name || 'User avatar'}
+                alt=""
                 width={36}
                 height={36}
                 loading="lazy"
-                className="w-full h-full object-cover"
-              />
+                onError={(event) => { event.currentTarget.hidden = true; }}
+                className="absolute inset-0 w-full h-full object-cover"
+              />}
             </span>
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-xs font-bold text-white">{currentUser.name}</span>

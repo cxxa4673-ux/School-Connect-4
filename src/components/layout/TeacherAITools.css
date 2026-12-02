@@ -1,0 +1,118 @@
+/* The student AI layout in the faculty desk: use the desk's forest/cream tokens.
+   Scoped to this screen so other roles and other shared pages remain unchanged.
+   Bootstrap's .gb-portal .text-white/.border utilities are !important, hence
+   the matching overrides on text and border colors below. */
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools {
+  background: transparent !important;
+  color: var(--ink);
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools .ai-tools-header h1,
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools .ai-study-intro h2 {
+  color: var(--ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools .ai-study-intro {
+  background: linear-gradient(115deg, var(--brand-soft), var(--surface)) !important;
+  border: 1px solid var(--line) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools .ai-study-intro h2 svg,
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools .ai-tools-header h1 svg {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool] {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  box-shadow: var(--shadow-sm);
+  color: var(--ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool]:hover {
+  background: var(--surface-2) !important;
+  border-color: var(--brand-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool][aria-pressed="true"] {
+  background: var(--brand-soft) !important;
+  border-color: var(--brand-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool][aria-pressed="true"] > span.absolute {
+  box-shadow: inset 0 0 0 2px var(--brand-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool] p.font-bold {
+  color: var(--ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool] p:not(.font-bold) {
+  color: var(--ink-2) !important;
+  font-weight: 400;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-study-tool] svg {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([data-ai-study-form],[data-ai-study-result],[data-ai-study-history],[data-ai-study-empty],[data-ai-byok]) {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+  color: var(--ink);
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([data-ai-study-form],[data-ai-byok]) :is(input:not([type="checkbox"]), select, textarea) {
+  background: var(--surface-2) !important;
+  border: 1px solid var(--line-2) !important;
+  color: var(--ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is(input,textarea)::placeholder {
+  color: var(--muted) !important;
+  opacity: 1;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is(input,select,textarea,button):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([class~="text-white"],[class~="text-slate-100"],[class~="text-slate-200"]):not(button):not(button *) {
+  color: var(--ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([class~="text-slate-300"],[class~="text-slate-400"],[class~="text-slate-500"]):not(button):not(button *) {
+  color: var(--ink-2) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([data-ai-study-form],[data-ai-study-result],[data-ai-study-history],[data-ai-study-empty],[data-ai-byok]) :is([class~="bg-slate-950"],[class~="bg-slate-900"],[class~="bg-slate-900/40"],[class~="bg-slate-900/50"]) {
+  background: var(--surface-2) !important;
+  border-color: var(--line) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools button[data-variant="primary"],
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools button[data-variant="success"] {
+  background: var(--brand) !important;
+  color: var(--on-brand) !important;
+  border-color: var(--brand) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools button[data-variant="secondary"] {
+  background: var(--surface-2) !important;
+  color: var(--ink) !important;
+  border-color: var(--line-2) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools button[data-variant="ghost"] {
+  color: var(--brand-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools button[data-variant="ghost"]:hover {
+  background: var(--brand-soft) !important;
+}
+/* Keep warning, success and failure states legible without losing their meaning. */
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([class~="text-amber-100"],[class~="text-amber-200"],[class~="text-amber-300"]) { color: var(--warn-ink) !important; }
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([class~="text-rose-200"],[class~="text-rose-300"],[class~="text-rose-400"]) { color: var(--danger-ink) !important; }
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([class~="text-emerald-200"],[class~="text-emerald-300"],[class~="text-emerald-400"]) { color: var(--ok-ink) !important; }
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools :is([class~="text-cyan-200"],[class~="text-cyan-300"],[class~="text-cyan-400"]) { color: var(--brand-ink) !important; }
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [class~="bg-emerald-500/10"] { background: var(--ok-soft) !important; border-color: var(--ok-ink) !important; }
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [class~="bg-rose-500/10"] { background: var(--danger-soft) !important; border-color: var(--danger-ink) !important; }
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [class~="bg-amber-500/10"] { background: var(--warn-soft) !important; border-color: var(--warn-ink) !important; }
+/* Quiz answers remain readable before and after selection, including disabled
+   revealed options; their green/red feedback still identifies the outcome. */
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-ai-quiz-option] {
+  color: var(--ink) !important;
+  border-color: var(--line-2) !important;
+  opacity: 1;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-ai-quiz-option] > span {
+  color: inherit !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-ai-quiz-option][class~="bg-emerald-500/10"] {
+  color: var(--ok-ink) !important;
+  border-color: var(--ok-ink) !important;
+}
+.gb-portal .shared-secondary--teacher.student-secondary--ai-tools [data-ai-quiz-option][class~="bg-rose-500/10"] {
+  color: var(--danger-ink) !important;
+  border-color: var(--danger-ink) !important;
+}
