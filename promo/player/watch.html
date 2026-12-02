@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School-Connect — 60-second ad (final video)</title>
+  <style>
+    @font-face { font-family: 'Inter-600'; src: url('/assets/fonts/Inter_600SemiBold.ttf'); }
+    @font-face { font-family: 'Inter-800'; src: url('/assets/fonts/Inter_800ExtraBold.ttf'); }
+    @font-face { font-family: 'JBM-700'; src: url('/assets/fonts/JetBrainsMono_700Bold.ttf'); }
+    :root { --bg: #050816; --panel: #0b1230; --line: rgba(255,255,255,.1); --txt: #e2e8f0; --mut: #94a3b8; --y: #ffc933; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; background: radial-gradient(1200px 700px at 50% 0%, #13205a 0%, var(--bg) 60%); color: var(--txt); font: 600 15px 'Inter-600', system-ui, sans-serif; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 22px 18px 40px; }
+    header { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+    .logo { display: flex; align-items: center; gap: 10px; font: 800 20px 'Inter-800'; letter-spacing: -.3px; }
+    .logo svg { width: 30px; height: 30px; }
+    .tag { color: var(--mut); font-size: 13px; }
+    .sp { flex: 1; }
+    .btn { appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--txt); border-radius: 999px; padding: 11px 18px; font: 800 14px 'Inter-800'; cursor: pointer; text-decoration: none; display: inline-flex; gap: 9px; align-items: center; white-space: nowrap; }
+    .btn svg { width: 18px; height: 18px; }
+    .btn.primary { background: var(--y); color: #0f172a; border-color: transparent; box-shadow: 0 10px 30px rgba(255,201,51,.25); }
+    .btn:hover { filter: brightness(1.06); }
+    .stage { border-radius: 16px; overflow: hidden; background: #000; box-shadow: 0 30px 90px rgba(0,0,0,.6), 0 0 0 1px var(--line); aspect-ratio: 16 / 9; }
+    video { width: 100%; height: 100%; display: block; background: #000; }
+    .meta { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .chip { border: 1px solid var(--line); border-radius: 999px; padding: 6px 12px; color: var(--mut); font: 700 12.5px 'JBM-700', monospace; }
+    .note { color: var(--mut); font-size: 13px; margin-top: 14px; line-height: 1.55; }
+    .note b { color: var(--txt); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#FFC933" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>
+        School-Connect
+      </div>
+      <span class="tag">60-second ad · final video</span>
+      <span class="sp"></span>
+      <a class="btn" href="/live" title="Frame-accurate engine preview with scene jump">Live engine preview</a>
+      <a class="btn primary" id="dl" href="/download" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3"/><path d="m7 10 5 5 5-5"/><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/></svg>
+        Download MP4
+      </a>
+    </header>
+    <div class="stage">
+      <video id="v" controls playsinline preload="metadata" poster="/export/thumbnail.png"></video>
+    </div>
+    <div class="meta">
+      <span class="chip">1920×1080</span><span class="chip">30 fps</span><span class="chip">60.0 s</span>
+      <span class="chip">H.264 + AAC</span><span class="chip">−14 LUFS</span><span class="chip" id="size">MP4</span>
+    </div>
+    <p class="note">Ready for <b>YouTube, Instagram, LinkedIn and WhatsApp</b>. If the download button doesn't work inside this preview,
+      open <a href="/download" target="_blank" rel="noopener" style="color:#ffc933">this link</a> in a new tab.</p>
+  </div>
+  <script>
+    const src = '/export/school-connect-ad-60s.mp4';
+    fetch(src, { method: 'HEAD', cache: 'no-store' }).then((r) => {
+      const n = Number(r.headers.get('content-length') || 0);
+      const m = r.headers.get('last-modified');
+      document.getElementById('v').src = src + '?v=' + encodeURIComponent(m || Date.now());
+      if (n) document.getElementById('size').textContent = (n / 1048576).toFixed(1) + ' MB';
+    }).catch(() => { document.getElementById('v').src = src; });
+  </script>
+</body>
+</html>

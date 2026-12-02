@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>School-Connect — 60s promo (live preview)</title>
+  <style>
+    @font-face { font-family: 'Inter-400'; src: url('/assets/fonts/Inter_400Regular.ttf'); }
+    @font-face { font-family: 'Inter-500'; src: url('/assets/fonts/Inter_500Medium.ttf'); }
+    @font-face { font-family: 'Inter-600'; src: url('/assets/fonts/Inter_600SemiBold.ttf'); }
+    @font-face { font-family: 'Inter-700'; src: url('/assets/fonts/Inter_700Bold.ttf'); }
+    @font-face { font-family: 'Inter-800'; src: url('/assets/fonts/Inter_800ExtraBold.ttf'); }
+    @font-face { font-family: 'Inter-900'; src: url('/assets/fonts/Inter_900Black.ttf'); }
+    @font-face { font-family: 'JBM-500'; src: url('/assets/fonts/JetBrainsMono_500Medium.ttf'); }
+    @font-face { font-family: 'JBM-700'; src: url('/assets/fonts/JetBrainsMono_700Bold.ttf'); }
+    :root { --bg: #050816; --panel: #0b1230; --line: rgba(255,255,255,.1); --txt: #e2e8f0; --mut: #94a3b8; --y: #ffc933; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; background: var(--bg); color: var(--txt); font: 500 14px 'Inter-500', system-ui, sans-serif; }
+    body { display: flex; flex-direction: column; }
+    header { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line); }
+    header b { font-family: 'Inter-800'; font-size: 15px; letter-spacing: -.2px; }
+    header .tag { color: var(--mut); font-size: 12px; }
+    header .sp { flex: 1; }
+    a.btn, button.btn { appearance: none; border: 1px solid var(--line); background: var(--panel); color: var(--txt); border-radius: 999px; padding: 8px 14px; font: 700 13px 'Inter-700'; cursor: pointer; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; }
+    a.btn.primary { background: var(--y); color: #0f172a; border-color: transparent; }
+    a.btn[hidden] { display: none; }
+    main { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px; position: relative; }
+    .stage { position: relative; aspect-ratio: 16 / 9; width: min(100%, calc((100vh - 190px) * 16 / 9)); border-radius: 14px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.55), 0 0 0 1px var(--line); background: #000; }
+    canvas { width: 100%; height: 100%; display: block; }
+    .overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(5,8,22,.35); cursor: pointer; transition: opacity .25s; }
+    .overlay.hide { opacity: 0; pointer-events: none; }
+    .overlay .big { display: flex; align-items: center; gap: 14px; background: var(--y); color: #0f172a; font: 800 20px 'Inter-800'; padding: 18px 28px; border-radius: 999px; box-shadow: 0 12px 40px rgba(255,201,51,.35); }
+    .overlay .big svg { width: 22px; height: 22px; }
+    .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--mut); font-size: 15px; }
+    footer { padding: 10px 20px 16px; display: grid; gap: 10px; }
+    .bar { display: flex; align-items: center; gap: 12px; }
+    #play { width: 42px; height: 42px; border-radius: 50%; padding: 0; justify-content: center; }
+    #play svg { width: 18px; height: 18px; }
+    input[type=range] { flex: 1; accent-color: var(--y); height: 4px; }
+    .time { font: 700 13px 'JBM-700', monospace; color: var(--mut); min-width: 110px; text-align: right; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; }
+    .chip { border: 1px solid var(--line); background: transparent; color: var(--mut); border-radius: 999px; padding: 5px 11px; font: 700 12px 'Inter-700'; cursor: pointer; }
+    .chip.on { background: rgba(255,201,51,.14); color: var(--y); border-color: rgba(255,201,51,.45); }
+    .hint { color: var(--mut); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>School-Connect</b><span class="tag">60-second promo · 1920×1080 · live engine preview</span>
+    <span class="sp"></span>
+    <button class="btn" id="mute" title="Mute (M)">Sound on</button>
+    <a class="btn" href="/">Final video</a>
+    <a class="btn primary" id="dl" href="/download" target="_blank" rel="noopener" hidden>Download MP4</a>
+  </header>
+  <main>
+    <div class="stage">
+      <canvas id="cv" width="1920" height="1080"></canvas>
+      <div class="loading" id="loading">Loading fonts, artwork and soundtrack…</div>
+      <div class="overlay hide" id="overlay"><div class="big"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>Play with sound</div></div>
+    </div>
+  </main>
+  <footer>
+    <div class="bar">
+      <button class="btn" id="play" title="Play / pause (Space)"></button>
+      <input id="seek" type="range" min="0" max="60" step="0.0333" value="0" />
+      <span class="time" id="time">0:00.0 / 1:00</span>
+    </div>
+    <div class="bar"><div class="chips" id="chips"></div><span class="sp" style="flex:1"></span><span class="hint">Space play/pause · ←/→ 1 s · , / . frame step · M mute</span></div>
+  </footer>
+  <audio id="audio" src="/assets/audio/school-connect-mix.m4a" preload="auto"></audio>
+  <script type="module" src="/player/player.js"></script>
+</body>
+</html>
