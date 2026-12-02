@@ -1,0 +1,141 @@
+/* Shared student geometry must not erase the teacher desk's letterhead. */
+.gb-portal :is(.sf-role-teacher .sf-heading, .sg-role-teacher .sg-header, .ei-role-teacher .ei-header, .bs-role-teacher .bs-header, .sl-role-teacher .sl-title, .th-role-teacher .th-heading, .sy-role-teacher .sy-heading, .shared-secondary--teacher .ai-tools-header, .shared-secondary--teacher .test-catalogue-banner, .shared-secondary--teacher .shared-legal-header) {
+  position: relative;
+  min-width: 0;
+  padding: 2rem 0 1.6rem 1.6rem;
+  margin-bottom: 1.6rem;
+  border: 0;
+  border-bottom: 1px solid var(--line) !important;
+  border-radius: 0;
+  background: repeating-linear-gradient(to bottom, transparent 0 31px, var(--rule) 31px 32px) !important;
+  box-shadow: none;
+}
+.gb-portal :is(.sf-role-teacher .sf-heading, .sg-role-teacher .sg-header, .ei-role-teacher .ei-header, .bs-role-teacher .bs-header, .sl-role-teacher .sl-title, .th-role-teacher .th-heading, .sy-role-teacher .sy-heading, .shared-secondary--teacher .ai-tools-header, .shared-secondary--teacher .test-catalogue-banner, .shared-secondary--teacher .shared-legal-header)::before,
+.gb-portal :is(.sf-role-teacher .sf-heading, .sg-role-teacher .sg-header, .ei-role-teacher .ei-header, .bs-role-teacher .bs-header, .sl-role-teacher .sl-title, .th-role-teacher .th-heading, .sy-role-teacher .sy-heading, .shared-secondary--teacher .ai-tools-header, .shared-secondary--teacher .test-catalogue-banner, .shared-secondary--teacher .shared-legal-header)::after {
+  content: ""; position: absolute; top: 0; bottom: -1px; left: 0; width: 1px;
+  background: var(--accent); opacity: .55; pointer-events: none;
+}
+.gb-portal :is(.sf-role-teacher .sf-heading, .sg-role-teacher .sg-header, .ei-role-teacher .ei-header, .bs-role-teacher .bs-header, .sl-role-teacher .sl-title, .th-role-teacher .th-heading, .sy-role-teacher .sy-heading, .shared-secondary--teacher .ai-tools-header, .shared-secondary--teacher .test-catalogue-banner, .shared-secondary--teacher .shared-legal-header)::after { left: 4px; opacity: .3; }
+.gb-portal :is(.sf-role-teacher .sf-heading, .sg-role-teacher .sg-header, .ei-role-teacher .ei-header, .bs-role-teacher .bs-header, .sl-role-teacher .sl-title, .th-role-teacher .th-heading, .sy-role-teacher .sy-heading, .shared-secondary--teacher .ai-tools-header, .shared-secondary--teacher .test-catalogue-banner, .shared-secondary--teacher .shared-legal-header) h1 {
+  font-family: var(--serif); font-size: clamp(2.1rem, 1.5rem + 2vw, 3rem); line-height: 1.08; font-weight: 500; letter-spacing: -.022em; color: var(--ink) !important;
+  overflow-wrap: anywhere;
+}
+.gb-portal .sf-role-teacher .sf-heading-icon { background: var(--brand-soft); border-color: var(--line); color: var(--brand-ink); }
+.gb-portal .sf-role-teacher :is(.sf-pin-icon,.sf-category) { background: var(--brand-soft); color: var(--brand-ink); border-color: var(--line); }
+.gb-portal .sf-role-teacher .sf-pinned { background: var(--accent-soft); color: var(--accent-ink); }
+.gb-portal .sf-role-teacher .sf-resolved { background: var(--ok-soft); color: var(--ok-ink); }
+.gb-portal .sf-role-teacher .sf-avatar { background: var(--side-bg-2); color: var(--side-ink); }
+
+/* Desk-wide label/input resets otherwise stack search icons above their fields
+   or make the field taller than its box. These rules apply only to shared views. */
+:is(.sf-shared,.sg-shared,.ei-shared,.bs-shared,.sl-shared,.th-shared) :is(label.sf-search,label.sg-search,label.ei-search,label.ei-select,label.bs-search,label.th-search,.sl-top > label) {
+  display: flex !important; align-items: center; min-width: 0;
+}
+:is(.sf-shared,.sg-shared,.ei-shared,.bs-shared,.sl-shared,.th-shared) :is(.sf-search,.sg-search,.ei-search,.bs-search,.th-search,.sl-top > label) > svg { flex: none; }
+:is(.sf-shared,.sg-shared,.ei-shared,.bs-shared,.sl-shared,.th-shared) :is(.sf-search,.sg-search,.ei-search,.bs-search,.th-search,.sl-top > label) > input {
+  flex: 1 1 auto; min-width: 0; min-height: 0 !important; height: auto !important;
+  margin: 0; padding: 0 !important; border: 0 !important; background: transparent !important;
+  box-shadow: none !important; line-height: 1.4;
+}
+:is(.sf-shared,.sg-shared,.ei-shared,.bs-shared,.sl-shared,.th-shared) :is(.sf-search,.sg-search,.ei-search,.bs-search,.th-search,.sl-top > label):focus-within { outline: 2px solid var(--focus, #387f9b); outline-offset: 2px; }
+:is(.sf-shared,.sg-shared,.ei-shared,.bs-shared,.sl-shared,.th-shared) :is(.sf-search,.sg-search,.ei-search,.bs-search,.th-search,.sl-top > label) > input:focus { outline: none; }
+:is(.sl-shared) .sl-classes button { min-height: 32px; height: auto; white-space: nowrap; line-height: 1.3; }
+
+/* Syllabus table and actions need a paired foreground/background in every role. */
+.sy-page.sy-shared { --sy-progress: #765018; --sy-track: #e9dfd0; --sy-action: #765018; --sy-on-action: #fff; }
+html.dark .sy-page.sy-shared.sy-role-parent { --sy-progress: #f4c26f; --sy-track: #34414a; --sy-action: #f4c26f; --sy-on-action: #21170a; }
+.gb-portal .sy-page.sy-shared.sy-role-teacher { --sy-progress: var(--brand); --sy-track: var(--line-2); --sy-action: var(--brand); --sy-on-action: var(--on-brand); }
+.sy-page.sy-shared .sy-table th { background: var(--sy-card) !important; color: var(--sy-ink) !important; border-bottom: 1px solid var(--sy-line); }
+.sy-page.sy-shared .sy-filter-buttons button.active,
+.sy-page.sy-shared .sy-full-button { background: var(--sy-action) !important; border-color: var(--sy-action) !important; color: var(--sy-on-action) !important; }
+.sy-page.sy-shared .sy-filter-buttons button:not(.active) { background: var(--sy-card) !important; color: var(--sy-ink) !important; border-color: var(--sy-line) !important; }
+.sy-page.sy-shared .sy-full-button { white-space: normal; min-height: 42px; height: auto; text-align: center; }
+.sy-page.sy-shared .sy-scope label { display: flex !important; align-items: center; flex-wrap: wrap; }
+.sy-page.sy-shared .sy-summary, .sy-page.sy-shared .sy-overall { min-width: 0; }
+@media (max-width: 700px) {
+  .gb-portal :is(.sf-role-teacher .sf-heading, .sg-role-teacher .sg-header, .ei-role-teacher .ei-header, .bs-role-teacher .bs-header, .sl-role-teacher .sl-title, .th-role-teacher .th-heading, .sy-role-teacher .sy-heading) { flex-wrap: wrap; gap: .75rem; padding: 1.5rem 0 1.25rem 1.1rem; }
+  .sy-page.sy-shared .sy-overall { width: 100%; }
+  .sl-shared .sl-title-actions { width: 100%; }
+}
+
+/* AI tools need the host palette rather than the student's blue/white surface. */
+.student-secondary.shared-secondary--parent.student-secondary--ai-tools {
+  --ai-surface: #fff; --ai-soft: #fbefdc; --ai-ink: #1e1b18; --ai-muted: #514b45; --ai-line: #e5d6c1; --ai-accent: #865918;
+  background: transparent !important;
+}
+html.dark .student-secondary.shared-secondary--parent.student-secondary--ai-tools {
+  --ai-surface: #1a2732; --ai-soft: #403225; --ai-ink: #f5f1e9; --ai-muted: #d1d9dd; --ai-line: #3f4b51; --ai-accent: #f4c26f;
+}
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools {
+  --ai-surface: var(--rg-surface, #fff); --ai-soft: var(--rg-primary-soft, #e2f0ef); --ai-ink: var(--rg-ink, #15222b);
+  --ai-muted: var(--rg-ink-2, #3a4853); --ai-line: var(--rg-line, #e2e7eb); --ai-accent: var(--rg-primary, #0e5e61);
+  background: transparent !important;
+}
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is(.ai-tools-header h1,.ai-study-intro h2,[data-study-tool] p.font-bold) { color: var(--ai-ink) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is(.ai-tools-header p,.ai-study-intro p,[data-study-tool] p:not(.font-bold)) { color: var(--ai-muted) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools .ai-study-intro { background: var(--ai-soft) !important; border: 1px solid var(--ai-line) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is(.ai-tools-header svg,.ai-study-intro h2 svg,[data-study-tool] svg) { color: var(--ai-accent) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [data-study-tool] { background: var(--ai-surface) !important; border: 1px solid var(--ai-line) !important; color: var(--ai-ink) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [data-study-tool][aria-pressed="true"] { background: var(--ai-soft) !important; border-color: var(--ai-accent) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [data-study-tool][aria-pressed="true"] > span.absolute { box-shadow: inset 0 0 0 2px var(--ai-accent) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([data-ai-study-form],[data-ai-study-result],[data-ai-study-history],[data-ai-study-empty],[data-ai-byok]) { background: var(--ai-surface) !important; border-color: var(--ai-line) !important; color: var(--ai-ink); }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([data-ai-study-form],[data-ai-byok]) :is(input:not([type="checkbox"]),select,textarea) { background: var(--ai-surface) !important; border-color: var(--ai-line) !important; color: var(--ai-ink) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is(input,textarea)::placeholder { color: var(--ai-muted) !important; opacity: 1; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([class~="text-white"],[class~="text-slate-100"],[class~="text-slate-200"]):not(button):not(button *) { color: var(--ai-ink) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([class~="text-slate-300"],[class~="text-slate-400"],[class~="text-slate-500"]):not(button):not(button *) { color: var(--ai-muted) !important; }
+/* Match community accents to the host instead of the student blue badges. */
+.sf-page.sf-role-institution_admin .sf-heading-icon,
+.sf-page.sf-role-institution_admin :is(.sf-pin-icon,.sf-category) { background: var(--rg-primary-soft, #e2f0ef); border-color: var(--rg-line, #e2e7eb); color: var(--rg-primary, #0e5e61); }
+.sf-page.sf-role-institution_admin .sf-pinned { background: var(--rg-accent-soft, #fcf0d6); color: var(--rg-ink, #15222b); }
+.sf-page.sf-role-parent .sf-heading-icon,
+.sf-page.sf-role-parent :is(.sf-pin-icon,.sf-category) { background: #f5e9d7; border-color: #e5d6c1; color: #765018; }
+html.dark .sf-page.sf-role-parent .sf-heading-icon,
+html.dark .sf-page.sf-role-parent :is(.sf-pin-icon,.sf-category) { background: #403225; border-color: #654f36; color: #f4c26f; }
+.sf-page.sf-role-parent .sf-pinned { background: #f5e9d7; color: #765018; }
+html.dark .sf-page.sf-role-parent .sf-pinned { background: #403225; color: #f4c26f; }
+:is(.sf-shared,.sg-shared,.sy-shared) :is(.sf-create,.sf-more,.sf-header-profile,.sg-create,.sy-full-button) { border-radius: 10px; }
+/* Stronger than the individual shared-page sheets, which can load lazily. */
+html .sf-page.sf-shared.sf-role-institution_admin { --sf-accent: var(--rg-primary-btn, #0e5e61); }
+html .sg-page.sg-shared.sg-role-institution_admin { --sg-accent: var(--rg-primary-btn, #0e5e61); }
+html .ei-page.ei-shared.ei-role-institution_admin { --ei-accent: var(--rg-primary-btn, #0e5e61); }
+html .sl-page.sl-shared.sl-role-institution_admin { --sl-accent: var(--rg-primary-btn, #0e5e61); }
+html .th-page.th-shared.th-role-institution_admin { --history-accent: var(--rg-primary-btn, #0e5e61); }
+html .bs-shell.bs-shared.bs-role-institution_admin { --bs-role-accent: var(--rg-primary-btn, #0e5e61); }
+html.dark .sf-page.sf-shared.sf-role-parent { --sf-accent: #92601b; }
+.gb-portal :is(.sf-role-teacher .sf-create,.sf-role-teacher .sf-categories button.active,.sf-role-teacher .sf-extra button.active,.sg-role-teacher .sg-create,.sg-role-teacher .sg-filters button.active,.ei-role-teacher .ei-types button.active,.sl-role-teacher .sl-classes button.active,.sl-role-teacher .sl-subjects button.active,.th-role-teacher .th-categories button.active) { background: var(--brand) !important; border-color: var(--brand) !important; color: var(--on-brand) !important; }
+
+/* The institution shell has its own theme toggle, independent of html.dark. */
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-answer-body] { color: var(--ai-ink) !important; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-answer-body] :is(h4,[data-ai-answer]) { color: var(--ai-ink) !important; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-answer-body] :is([data-ai-block="answer"],[data-ai-block="math"],[data-ai-block="code"],thead tr) { background: var(--rg-surface-2, #f6f8f9) !important; border-color: var(--ai-line) !important; color: var(--ai-ink) !important; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-quiz-option] { color: var(--ai-ink) !important; border-color: var(--ai-line) !important; opacity: 1; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-quiz-option] > span { color: inherit !important; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-quiz-option][class~="bg-emerald-500/10"] { background: var(--rg-good-soft, #def4e8) !important; color: var(--rg-good, #22643f) !important; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools [data-ai-quiz-option][class~="bg-rose-500/10"] { background: var(--rg-bad-soft, #f9e7e5) !important; color: var(--rg-bad, #a32e24) !important; }
+html.dark .sf-page.sf-shared.sf-role-parent :is(.sf-categories button.active,.sf-extra button.active) { background: #92601b !important; border-color: #92601b !important; color: #fff !important; }
+.inst-portal[data-bs-theme="dark"] .sf-page.sf-role-institution_admin .sf-sort button.active { color: var(--rg-primary) !important; border-bottom-color: var(--rg-primary) !important; }
+/* Status feedback and quiz choices stay legible on both role palettes. */
+.student-secondary.shared-secondary--parent.student-secondary--ai-tools { --ai-ok: #1d4a33; --ai-ok-soft: #dcebdf; --ai-error: #9b2c1c; --ai-error-soft: #f8e3df; --ai-warn: #765018; --ai-warn-soft: #f5e8c8; }
+html.dark .student-secondary.shared-secondary--parent.student-secondary--ai-tools { --ai-ok: #b7e3c8; --ai-ok-soft: #1f3a2c; --ai-error: #f5a397; --ai-error-soft: #3a201c; --ai-warn: #efcf85; --ai-warn-soft: #3a3019; }
+.student-secondary.shared-secondary--institution_admin.student-secondary--ai-tools { --ai-ok: var(--rg-good, #17703f); --ai-ok-soft: var(--rg-good-soft, #e1f3e8); --ai-error: var(--rg-bad, #b1261d); --ai-error-soft: var(--rg-bad-soft, #fbe5e2); --ai-warn: var(--rg-warn, #795006); --ai-warn-soft: var(--rg-warn-soft, #fcf0d6); }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([class~="text-amber-100"],[class~="text-amber-200"],[class~="text-amber-300"]) { color: var(--ai-warn) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([class~="text-rose-200"],[class~="text-rose-300"],[class~="text-rose-400"]) { color: var(--ai-error) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools :is([class~="text-emerald-200"],[class~="text-emerald-300"],[class~="text-emerald-400"]) { color: var(--ai-ok) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [class~="bg-amber-500/10"] { background: var(--ai-warn-soft) !important; border-color: var(--ai-warn) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [class~="bg-rose-500/10"] { background: var(--ai-error-soft) !important; border-color: var(--ai-error) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [class~="bg-emerald-500/10"] { background: var(--ai-ok-soft) !important; border-color: var(--ai-ok) !important; }
+.student-secondary.shared-secondary--parent.student-secondary--ai-tools [data-ai-quiz-option] { color: var(--ai-ink) !important; border-color: var(--ai-line) !important; opacity: 1; }
+.student-secondary.shared-secondary--parent.student-secondary--ai-tools [data-ai-quiz-option] > span { color: inherit !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [data-ai-quiz-option][class~="bg-emerald-500/10"] { color: var(--ai-ok) !important; }
+.student-secondary:is(.shared-secondary--parent,.shared-secondary--institution_admin).student-secondary--ai-tools [data-ai-quiz-option][class~="bg-rose-500/10"] { color: var(--ai-error) !important; }
+@media (max-width: 760px) {
+  /* Explicit placement avoids auto-placing Views into the narrow pin column. */
+  .sf-page.sf-shared .sf-metric:nth-of-type(3) { grid-column: 2; }
+  .sf-page.sf-shared .sf-metric:nth-of-type(4) { grid-column: 3; }
+  .sf-page.sf-shared .sf-metric:nth-of-type(5) { grid-column: 4; }
+  .sf-page.sf-shared .sf-metric { min-width: 0; align-items: flex-start; }
+  .sf-page.sf-shared .sf-metric > span { gap: 2px; }
+  .sy-page.sy-shared .sy-scroll-hint { display: block; }
+}
+.sy-page.sy-shared .sy-scroll-hint { color: var(--sy-muted); font-size: 12px; margin: -12px 0 8px; }
+@media (min-width: 761px) { .sy-page.sy-shared .sy-scroll-hint { display: none; } }

@@ -21,11 +21,11 @@ vi.mock('../../../services/freeaiStudyService', () => ({
   runStudyTool: (...args: unknown[]) => runStudyTool(...(args as [])),
 }));
 
-vi.mock('../../../context/AppContext', () => ({
-  useApp: () => ({
+vi.mock('../../../context/AppContext', () => {
+  const context = {
     currentUser: {
       id: 'stu-1',
-      role: role.value,
+      get role() { return role.value; },
       name: 'Test Student',
       standardClass: 'Class 11',
       targetExam: 'JEE Main',
@@ -33,8 +33,10 @@ vi.mock('../../../context/AppContext', () => ({
     syllabus: [{ subject: 'Physics', standardClass: 'Class 11' }, { subject: 'Chemistry', standardClass: 'Class 11' }],
     testAttempts: [{ subjectScores: { Physics: {}, Biology: {} } }],
     questions: [{ subject: 'Mathematics' }],
-  }),
-}));
+    childMirror: {},
+  };
+  return { useApp: () => context };
+});
 
 vi.mock('../../../context/StudyContext', () => ({
   useStudy: () => ({ addFlashcard: vi.fn(() => ({ id: 'card-1' })) }),
@@ -147,8 +149,8 @@ describe('AIStudyTools', () => {
     expect((screen.getByLabelText('Subject') as HTMLSelectElement).value).toBe('');
   });
 
-  it('renders teacher AI answers with theme-aware colors while preserving tool interaction', async () => {
-    role.value = 'teacher';
+  it.each(['teacher', 'institution_admin'])('renders %s AI answers with theme-aware colors while preserving tool interaction', async (userRole) => {
+    role.value = userRole;
     runStudyTool.mockResolvedValue({ task: 'explain', kind: 'text', subject: 'Physics', text: '## Worked answer\nGravity pulls objects.' });
     const { container } = render(<AIStudyTools />);
     expect(container.querySelector('[data-ai-study-form]')).toBeTruthy();

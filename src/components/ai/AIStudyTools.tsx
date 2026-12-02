@@ -125,11 +125,11 @@ const ADD_NEW = '__add_new__';
 // This used to be a second, slightly different block parser living inside this
 // file — two renderers over one model output, so a `| a | b |` table or a
 // multi-line `$$` block looked different depending on which screen showed it.
-// It is now the shared renderer (`utils/richBlocks.tsx`): the teacher desk
-// follows its light/dark theme, while the original student panel stays dark.
+// It is now the shared renderer (`utils/richBlocks.tsx`): shared roles follow
+// their light/dark theme, while the original student panel stays dark.
 // ---------------------------------------------------------------------------
-function StudyMarkdown({ text, teacherTheme = false }: { text: string; teacherTheme?: boolean }) {
-  return <AiAnswerBody text={text} tone={teacherTheme ? 'auto' : 'dark'} />;
+function StudyMarkdown({ text, themeAware = false }: { text: string; themeAware?: boolean }) {
+  return <AiAnswerBody text={text} tone={themeAware ? 'auto' : 'dark'} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -1739,7 +1739,7 @@ export const AIStudyTools: React.FC = () => {
                 }}
               />
             ) : (
-              <StudyMarkdown text={result.text || ''} teacherTheme={currentUser?.role === 'teacher'} />
+              <StudyMarkdown text={result.text || ''} themeAware={currentUser?.role === 'teacher' || currentUser?.role === 'parent' || currentUser?.role === 'institution_admin'} />
             )}
           </motion.div>
         ) : null}
