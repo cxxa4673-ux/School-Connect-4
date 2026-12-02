@@ -1,0 +1,5 @@
+.sip-workspace.sip-shared { --sip-bg:transparent; --sip-card:var(--surface,#fffdf8); --sip-soft:var(--surface-2,#f7f4ec); --sip-border:var(--line,#e4dac7); --sip-text:var(--ink,#1e2a23); --sip-muted:var(--muted,#5f6961); height:auto; overflow:visible; padding:0; }
+.sip-workspace.sip-shared.sip-role-parent { --sip-card:#fff; --sip-soft:#faf6f0; --sip-border:#eae1d3; --sip-text:#1e1b18; --sip-muted:#6b655e; }
+html.dark .sip-workspace.sip-shared.sip-role-parent { --sip-card:#1a2732; --sip-soft:#26323a; --sip-border:#34414a; --sip-text:#f5f1e9; --sip-muted:#bbc4c9; }
+.sip-workspace.sip-shared.sip-role-institution_admin { --sip-card:var(--rg-surface,var(--surface,#fff)); --sip-border:var(--rg-line,var(--line,#e2e8ec)); --sip-text:var(--rg-ink,var(--ink,#15222b)); --sip-muted:var(--rg-muted,var(--muted,#5b6b75)); }
+.sip-workspace.sip-shared .sip-menu { display:none; }

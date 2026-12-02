@@ -55,7 +55,7 @@ const Btn: React.FC<SyllabusButtonProps> = ({
   </button>
 );
 
-export const SyllabusTracker: React.FC = () => {
+export const SyllabusTracker: React.FC<{ initialStudentId?: string }> = ({ initialStudentId }) => {
   const {
     currentUser,
     currentExam,
@@ -149,7 +149,7 @@ export const SyllabusTracker: React.FC = () => {
   }, [currentUser.role, currentUser.linkedChildIds]);
 
   // For Teacher View: selected student for deep inspect (empty = first record)
-  const [selectedStudentForTeacher, setSelectedStudentForTeacher] = useState<string>('');
+  const [selectedStudentForTeacher, setSelectedStudentForTeacher] = useState<string>(initialStudentId || '');
 
   // Chat-button failures (unknown ID, no network) surface here — never silent.
   const [chatError, setChatError] = useState<string | null>(null);

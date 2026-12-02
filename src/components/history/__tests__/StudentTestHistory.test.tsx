@@ -9,9 +9,26 @@ const state = vi.hoisted(() => ({ currentUser: { id: 'student-1', name: 'Aarav S
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
 import { StudentTestHistory } from '../StudentTestHistory';
 const attempt = (id: string, testId: string, title: string, score: number, maxScore: number, completedAt: string): TestAttempt => ({ ...SAMPLE_SCORECARD_ATTEMPT, id, testId, testTitle: title, userId: 'student-1', isSample: false, score, maxScore, accuracy: 70, completedAt, subjectScores: { Physics: { attempted: 10, correct: 7, score: 7, total: 10 } } });
-beforeEach(() => { state.tests = [{ id: 'mock', testType: 'Full Mock' }, { id: 'school', testType: 'Institution Assessment' }] as Test[]; state.testAttempts = []; vi.clearAllMocks(); });
+beforeEach(() => { state.currentUser.role = 'student'; state.tests = [{ id: 'mock', testType: 'Full Mock' }, { id: 'school', testType: 'Institution Assessment' }] as Test[]; state.testAttempts = []; vi.clearAllMocks(); });
 afterEach(cleanup);
 describe('student test history', () => {
+  it('keeps parent history private and links to the child mirror', () => {
+    state.currentUser.role = 'parent';
+    state.testAttempts = [attempt('own', 'mock', 'Parent attempt', 80, 100, '2025-06-01'), {...attempt('child', 'mock', 'Child attempt', 80, 100, '2025-06-01'), userId:'child'}];
+    render(<StudentTestHistory embedded />);
+    expect(screen.queryByText('Child attempt')).toBeNull();
+    expect(screen.queryByText('Parent attempt')).toBeNull();
+    expect(screen.queryByRole('button', {name:'Open navigation'})).toBeNull();
+    fireEvent.click(screen.getByRole('button', {name:"View Child's Scorecards"}));
+    expect(state.setCurrentView).toHaveBeenCalledWith('parent-mirror');
+  });
+  it('does not offer the inaccessible test series to an institute admin', () => {
+    state.currentUser.role = 'institution_admin';
+    render(<StudentTestHistory embedded />);
+    expect(screen.getByText('No Tests Yet')).toBeTruthy();
+    expect(screen.queryByRole('button', {name:'Explore Tests'})).toBeNull();
+  });
+
   it('shows an honest empty state and opens the labelled sample', () => {
     state.testAttempts = [{ ...SAMPLE_SCORECARD_ATTEMPT }, { ...attempt('other', 'mock', 'Other student', 50, 100, '2025-06-01'), userId: 'other' }];
     render(<StudentTestHistory />);

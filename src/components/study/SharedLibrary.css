@@ -1,0 +1,10 @@
+/* Keep the student catalog geometry within the staff's own frame and palette. */
+.sl-page.sl-shared { --sl-card:var(--surface,#fffdf8); --sl-ink:var(--ink,#1e2a23); --sl-muted:var(--muted,#5f6961); --sl-line:var(--line,#e4dac7); --sl-accent:var(--brand,#326849); display:block; height:auto; overflow:visible; background:transparent; color:var(--sl-ink); }
+.sl-page.sl-shared.sl-role-institution_admin { --sl-card:var(--rg-surface,var(--surface,#fff)); --sl-ink:var(--rg-ink,var(--ink,#15222b)); --sl-muted:var(--rg-muted,var(--muted,#5b6b75)); --sl-line:var(--rg-line,var(--line,#e2e8ec)); --sl-accent:var(--rg-accent,#287e77); }
+.sl-page.sl-shared .sl-workspace { padding:0; overflow:visible; color:var(--sl-ink); }
+.sl-page.sl-shared :is(.sl-top>label,.sl-book,.sl-section,.sl-empty,.sl-recent button,.sl-classes button,.sl-subjects button,.sl-subjects select,.sl-title-actions button,.sl-title>button) { background:var(--sl-card); border-color:var(--sl-line); color:var(--sl-ink); }
+.sl-page.sl-shared :is(.sl-title h1,.sl-book h2,.sl-section-head h2,.sl-top input,.sl-recent strong) { color:var(--sl-ink); }
+.sl-page.sl-shared :is(.sl-title p,.sl-catalog-head p,.sl-book p,.sl-book-meta small,.sl-bookmark,.sl-recent small,.sl-empty-row,.sl-subjects>span,.sl-subjects label,.sl-reference-owned,.sl-top>button) { color:var(--sl-muted); }
+.sl-page.sl-shared :is(.sl-classes button.active,.sl-subjects button.active,.sl-read) { color:#fff; background:var(--sl-accent); border-color:var(--sl-accent); }
+.sl-page.sl-shared :is(.sl-show,.sl-catalog-head button,.sl-empty button,.sl-title-actions button) { color:var(--sl-accent); }
+.sl-page.sl-shared .sl-cover { color:#fff; }

@@ -143,14 +143,12 @@ const TestResultView = lazy(() =>
 const StudentSyllabusTracker = lazy(() =>
   import('./components/syllabus/StudentSyllabusTracker').then((m) => ({ default: m.StudentSyllabusTracker }))
 );
+const SharedSyllabusOverview = lazy(() => import('./components/syllabus/SharedSyllabusOverview').then((m) => ({ default: m.SharedSyllabusOverview })));
 const SyllabusTracker = lazy(() =>
   import('./components/syllabus/SyllabusTracker').then((m) => ({ default: m.SyllabusTracker }))
 );
 const DoubtChatSystem = lazy(() =>
   import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem }))
-);
-const DoubtChatSystemDesk = lazy(() =>
-  import('./components/chat/DoubtChatSystemDesk').then((m) => ({ default: m.DoubtChatSystem }))
 );
 const StudentTestHistory = lazy(() =>
   import('./components/history/StudentTestHistory').then((m) => ({ default: m.StudentTestHistory }))
@@ -165,6 +163,7 @@ const DailyGoalsTracker = lazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
 );
 const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
+const SharedSecondaryPage = lazy(() => import('./components/layout/SharedSecondaryPage').then((m) => ({ default: m.SharedSecondaryPage })));
 const MindMapFlashcards = lazy(() =>
   import('./components/study/MindMapFlashcards').then((m) => ({ default: m.MindMapFlashcards }))
 );
@@ -221,26 +220,13 @@ const PublicInstituteProfileView = lazy(() =>
 );
 
 // ---------------------------------------------------------------------------
-// Desk bodies for the screens the faculty desk shares with everyone else.
-//
-// The Gradebook sheet is for the TEACHER role only. These screens keep their
-// original, pre-redesign body at the plain filename — that is what students,
-// parents, institution admins and guests render, untouched. The desk renders
-// the template body from the `…Desk` file next to it. The switch is the role,
-// never a runtime flag, and no consumer outside the desk imports a `…Desk`
-// module.
+// Role-specific desk tools retained inside shared layouts where needed.
 // ---------------------------------------------------------------------------
 const SyllabusTrackerDesk = lazy(() =>
   import('./components/syllabus/SyllabusTrackerDesk').then((m) => ({ default: m.SyllabusTracker }))
 );
-const TestSeriesListDesk = lazy(() =>
-  import('./components/test-engine/TestSeriesListDesk').then((m) => ({ default: m.TestSeriesList }))
-);
 const LibraryDesk = lazy(() =>
   import('./components/study/LibraryDesk').then((m) => ({ default: m.Library }))
-);
-const AIToolsDesk = lazy(() =>
-  import('./components/ai/AIToolsDesk').then((m) => ({ default: m.AITools }))
 );
 const FriendsViewDesk = lazy(() =>
   import('./components/social/FriendsViewDesk').then((m) => ({ default: m.FriendsView }))
@@ -446,14 +432,8 @@ const opensFacultyDesk = (
  */
 const useActiveViewElement = (): React.ReactNode => {
   const { currentView, currentUser, platformAdmin, platformAdminPreview } = useApp();
-  // The desk skin belongs to the desk (see `opensFacultyDesk`). Every shared
-  // screen below keeps its pre-redesign body for everyone else, so a student,
-  // parent or guest can never be handed the faculty vocabulary.
-  //
-  // An institution admin gets the same bodies: their "School tools" open the
-  // library, store and directory inside the Registrar console, and the desk
-  // variants are the ones that survive being embedded in a light page slot
-  // (the student-sheet originals are dark Tailwind and paint their own page).
+  // Remaining role-specific tools may still require the faculty/registrar desk body.
+  // Shared student layouts embed these workflows rather than changing their permissions.
   const isDeskBody =
     opensFacultyDesk(currentUser) ||
     (currentUser?.role === 'institution_admin' && INSTITUTION_EMBEDDED_VIEWS.has(currentView));
@@ -480,11 +460,11 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'revise':
       return <RevisionHub />;
     case 'ncert':
-      return isDeskBody ? <LibraryDesk /> : <Library />;
+      return currentUser?.role !== 'student' ? <StudentLibrary embedded /> : isDeskBody ? <LibraryDesk /> : <Library />;
     case 'pyq':
       return <PYQExplorer />;
     case 'test-series':
-      return isDeskBody ? <TestSeriesListDesk /> : <TestSeriesList />;
+      return currentUser?.role !== 'student' ? <SharedSecondaryPage view="test-series"><TestSeriesList /></SharedSecondaryPage> : <TestSeriesList />;
     case 'book-store':
       return currentUser?.role !== 'student' ? <StudentBookStore embedded /> : isDeskBody ? <BookStoreDesk /> : <BookStore />;
     case 'seller-panel':
@@ -495,18 +475,18 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'test-result':
       return <TestResultView />;
     case 'syllabus':
-      return isDeskBody ? <SyllabusTrackerDesk /> : <SyllabusTracker />;
+      return currentUser?.role === 'parent' || currentUser?.role === 'teacher' ? <SharedSyllabusOverview /> : isDeskBody ? <SyllabusTrackerDesk /> : <SyllabusTracker />;
     case 'doubt-chat':
     case 'chat':
-      return isDeskBody ? <DoubtChatSystemDesk /> : <DoubtChatSystem />;
+      return currentUser?.role !== 'student' ? <SharedSecondaryPage view={currentView}><DoubtChatSystem /></SharedSecondaryPage> : <DoubtChatSystem />;
     case 'history':
-      return <TestHistoryView />;
+      return currentUser?.role !== 'student' ? <StudentTestHistory embedded /> : <TestHistoryView />;
     case 'bookmarks':
       return <BookmarksView />;
     case 'daily-goals':
       return <DailyGoalsTracker />;
     case 'ai-tools':
-      return currentUser?.role === 'parent' ? <AITools /> : isDeskBody ? <AIToolsDesk /> : <AITools />;
+      return currentUser?.role !== 'student' ? <SharedSecondaryPage view="ai-tools"><AITools /></SharedSecondaryPage> : <AITools />;
     // ----- Study layer & community (added with the 12-feature build-out) -----
     case 'mind-maps':
       return <MapsWithCards />;
@@ -522,13 +502,13 @@ const useActiveViewElement = (): React.ReactNode => {
       return currentUser?.role === 'student' ? (isDeskBody ? <ForumViewDesk /> : <ForumView />) : <StudentForum embedded />;
     // ----- Legal -----
     case 'tos':
-      return <LegalPage kind="terms" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="tos"><LegalPage kind="terms" /></SharedSecondaryPage> : <LegalPage kind="terms" />;
     case 'privacy':
-      return <LegalPage kind="privacy" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="privacy"><LegalPage kind="privacy" /></SharedSecondaryPage> : <LegalPage kind="privacy" />;
     case 'contact':
-      return <LegalPage kind="contact" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="contact"><LegalPage kind="contact" /></SharedSecondaryPage> : <LegalPage kind="contact" />;
     case 'refund':
-      return <LegalPage kind="refund" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="refund"><LegalPage kind="refund" /></SharedSecondaryPage> : <LegalPage kind="refund" />;
     // ----- Parent portal (tabbed dashboard) -----
     case 'parent-mirror':
     case 'parent-reports':
@@ -590,7 +570,7 @@ const useActiveViewElement = (): React.ReactNode => {
     case 'institutes':
       return currentUser?.role && currentUser.role !== 'student' ? <StudentInstitutesView embedded /> : isDeskBody ? <PublicInstitutesViewDesk /> : <PublicInstitutesView />;
     case 'institute-profile':
-      return isDeskBody ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
+      return currentUser?.role && currentUser.role !== 'student' ? <StudentInstituteProfile embedded /> : isDeskBody ? <PublicInstituteProfileViewDesk /> : <PublicInstituteProfileView />;
     case 'admin-console':
       // Router-level VIEW_ROLES allows every signed-in role through. Production
       // requires the server-verified capability; dev may opt into a UI-only
@@ -1025,7 +1005,7 @@ const AppShell: React.FC = () => {
     );
   }
 
-  // Student syllabus has a standalone tracker; staff and parent screens keep their own layout.
+  // Student syllabus owns its frame; parents and teachers get a role-scoped shared overview.
   if (currentView === 'syllabus' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
@@ -1139,7 +1119,7 @@ const AppShell: React.FC = () => {
     );
   }
 
-  // Student history owns the full page; other roles retain their existing view.
+  // Student history owns its frame; other roles use the overview within their own shell.
   if (currentView === 'history' && currentUser?.role === 'student' && canUserAccessView(currentUser, currentView)) {
     return (
       <div className="h-dvh overflow-hidden bg-[#030c1b]">
