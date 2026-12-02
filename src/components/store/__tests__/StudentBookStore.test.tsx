@@ -7,7 +7,7 @@ const state = vi.hoisted(() => ({ currentUser: { id:'stu-1', name:'Student', rol
 vi.mock('../../../context/AppContext', () => ({ useApp: () => state }));
 import { StudentBookStore } from '../StudentBookStore';
 const book = (id:string, title:string, tag:string, featured:boolean): ResourceItem => ({id,title,tag,featured,price:'Free',downloads:0,rating:0,authorName:'Teacher',createdAt:'2026-01-01',contentType:'Book',storeVisible:true,approvalStatus:'approved',topics:['electrostatics']});
-beforeEach(() => { localStorage.clear(); state.marketplaceItems = [book('1','Physics Guide','JEE Main',true),book('2','Class 10 Maths','School',false)]; vi.clearAllMocks(); });
+beforeEach(() => { state.currentUser.role = 'student'; state.currentUser.purchasedItems = []; localStorage.clear(); state.marketplaceItems = [book('1','Physics Guide','JEE Main',true),book('2','Class 10 Maths','School',false)]; vi.clearAllMocks(); });
 afterEach(cleanup);
 describe('student bookstore design', () => {
   it('displays featured catalogue items, and keeps wallet/cart honest', () => {
@@ -99,6 +99,22 @@ describe('student bookstore design', () => {
     expect(screen.getByRole('button',{name:/Featured 0.*View details/})).toBeTruthy();
     fireEvent.click(within(screen.getByRole('heading',{name:'Free Resources'}).parentElement!).getByRole('button',{name:'View All'}));
     expect(screen.getByRole('button',{name:'View free resource: Featured 6'})).toBeTruthy();
+  });
+
+  it.each(['teacher', 'institution_admin'])('embeds the student catalog for %s without dead study links', (role) => {
+    state.currentUser.role = role;
+    state.currentUser.purchasedItems = ['1'];
+    render(<StudentBookStore embedded />);
+    expect(document.querySelector(`.bs-role-${role}`)).toBeTruthy();
+    expect(screen.queryByRole('button', {name:'Open navigation'})).toBeNull();
+    expect(screen.getByRole('heading', {name:'Featured Books'})).toBeTruthy();
+    expect(screen.queryByRole('button', {name:'My Study ↗'})).toBeNull();
+    fireEvent.click(screen.getByRole('button', {name:'Open seller panel'}));
+    expect(state.setCurrentView).toHaveBeenCalledWith('seller-panel');
+    fireEvent.click(screen.getByRole('button', {name:/Physics Guide.*View details/}));
+    const dialog = screen.getByRole('dialog', {name:'Physics Guide'});
+    expect(within(dialog).getByRole('button', {name:/File kholo/})).toBeTruthy();
+    expect(within(dialog).queryByRole('button', {name:/Meri Study me padho/})).toBeNull();
   });
 
 });

@@ -9,7 +9,7 @@ vi.mock('../../../context/StudyContext',()=>({useStudy:()=>state}));
 vi.mock('../StudyGroupsView',()=>({StudyGroupsView:()=> <div>Existing group management</div>}));
 import {StudentStudyGroups} from '../StudentStudyGroups';
 const group=(id:string,name:string,owner:string,isPrivate=false):StudyGroup=>({id,name,userId:owner,subject:'Physics',description:'Study mechanics',joinCode:id==='public'?'ABC123':'XYZ789',isPrivate,memberIds:[owner],members:[{id:owner,name:'Owner',avatar:'',role:'student'}],announcements:[],targetExam:'JEE Main',createdAt:'2026-01-01'});
-beforeEach(()=>{vi.clearAllMocks();state.studyGroups=[group('mine','My Physics','me',true)];state.discoverableGroups=[...state.studyGroups,group('public','Physics Friends','other'),group('private','Private Hidden','other',true)];state.joinGroupByCode.mockResolvedValue({ok:true,message:'Joined group.'});state.createGroup.mockResolvedValue({name:'New Group',joinCode:'NEW123'});state.leaveGroup.mockResolvedValue(undefined);state.deleteGroup.mockResolvedValue(undefined);state.removeGroupMember.mockResolvedValue(undefined);});
+beforeEach(()=>{vi.clearAllMocks();state.currentUser.role='student';state.studyGroups=[group('mine','My Physics','me',true)];state.discoverableGroups=[...state.studyGroups,group('public','Physics Friends','other'),group('private','Private Hidden','other',true)];state.joinGroupByCode.mockResolvedValue({ok:true,message:'Joined group.'});state.createGroup.mockResolvedValue({name:'New Group',joinCode:'NEW123'});state.leaveGroup.mockResolvedValue(undefined);state.deleteGroup.mockResolvedValue(undefined);state.removeGroupMember.mockResolvedValue(undefined);});
 afterEach(cleanup);
 describe('student study groups',()=>{
  it('shows real visible groups and never exposes private groups from discovery',()=>{render(<StudentStudyGroups/>);expect(screen.getByRole('heading',{name:'Study Groups'})).toBeTruthy();expect(screen.getByText('My Physics')).toBeTruthy();expect(screen.getByText('Physics Friends')).toBeTruthy();expect(screen.queryByText('Private Hidden')).toBeNull();expect(screen.getByText('Presence unavailable')).toBeTruthy();expect(screen.getByRole('button',{name:'Class-wise'}).hasAttribute('disabled')).toBe(true);});
@@ -41,4 +41,36 @@ describe('student study groups',()=>{
    expect((await screen.findByRole('status')).textContent).not.toContain('You left');confirm.mockRestore();
  });
 
+});
+
+
+describe('shared group layout',()=>{
+ it('keeps parent account groups separate from child groups and shows only real announcements',()=>{
+   state.currentUser.role='parent';
+   state.studyGroups[0].announcements=[{id:'a1',text:'Real announcement',authorName:'Teacher',at:'invalid'}];
+   state.studyGroups.push(group('child','Child private group','child',true));
+   render(<StudentStudyGroups embedded/>);
+   expect(screen.getByText(/not your child’s account/)).toBeTruthy();
+   expect(screen.getByText(/group memberships and activity aren’t available/)).toBeTruthy();
+   expect(screen.queryByText('Child private group')).toBeNull();
+   fireEvent.click(screen.getByRole('button',{name:'View activity for My Physics'}));
+   const dialog=screen.getByRole('dialog',{name:'Activity for My Physics'});
+   expect(within(dialog).getByText('Real announcement')).toBeTruthy();
+   expect(within(dialog).getByText(/Date unavailable/)).toBeTruthy();
+   fireEvent.keyDown(document,{key:'Escape'});expect(screen.queryByRole('dialog')).toBeNull();
+   fireEvent.click(screen.getByRole('button',{name:/Manage groups, announcements/}));
+   expect(screen.getByText('Existing group management')).toBeTruthy();
+ });
+ it('closes activity if membership is lost and does not reopen it later',()=>{
+   state.currentUser.role='parent';const {rerender}=render(<StudentStudyGroups embedded/>);
+   fireEvent.click(screen.getByRole('button',{name:'View activity for My Physics'}));
+   const old=state.studyGroups;state.studyGroups=[];rerender(<StudentStudyGroups embedded/>);
+   expect(screen.queryByRole('dialog')).toBeNull();state.studyGroups=old;rerender(<StudentStudyGroups embedded/>);
+   expect(screen.queryByRole('dialog')).toBeNull();
+ });
+ it('offers teacher group management without an extra student sidebar',()=>{
+   state.currentUser.role='teacher';const {container}=render(<StudentStudyGroups embedded/>);
+   expect(container.querySelector('.th-sidebar')).toBeNull();expect(screen.getByRole('button',{name:'Create Group'})).toBeTruthy();
+   fireEvent.click(screen.getByRole('button',{name:'Manage My Physics'}));expect(screen.getByText(/Invite code/)).toBeTruthy();
+ });
 });

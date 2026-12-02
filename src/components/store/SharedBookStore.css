@@ -1,0 +1,15 @@
+.bs-shell.bs-shared { --bs-card:var(--surface,#fffdf8); --bs-ink:var(--ink,#1e2a23); --bs-muted:var(--muted,#5f6961); --bs-line:var(--line,#e4dac7); --bs-role-accent:var(--brand,#326849); display:block; height:auto; overflow:visible; background:transparent; color:var(--bs-ink); }
+.bs-shell.bs-shared.bs-role-institution_admin { --bs-card:var(--rg-surface,var(--surface,#fff)); --bs-ink:var(--rg-ink,var(--ink,#15222b)); --bs-muted:var(--rg-muted,var(--muted,#5b6b75)); --bs-line:var(--rg-line,var(--line,#e2e8ec)); --bs-role-accent:var(--rg-accent,#287e77); }
+.bs-shell.bs-shared .bs-workspace { overflow:visible; padding:0; }
+.bs-shell.bs-shared :is(.bs-header h1,.bs-featured-head h2,.bs-catalog-head h2,.bs-free-head h2,.bs-payments strong,.bs-featured-card strong,.bs-featured-card b,.bs-free-card strong,.bs-wallet strong) { color:var(--bs-ink); }
+.bs-shell.bs-shared :is(.bs-header p,.bs-featured-card small,.bs-featured-empty,.bs-free-card small,.bs-payments p,.bs-wallet span,.bs-resale p) { color:var(--bs-muted); }
+.bs-shell.bs-shared :is(.bs-featured-card,.bs-featured-empty,.bs-filter-panel,.bs-book-card,.bs-free-card,.bs-payments,.bs-resale,.bs-search,.bs-wallet,.bs-categories button,.bs-cart) { background:var(--bs-card); background-image:none; color:var(--bs-ink); border-color:var(--bs-line); }
+.bs-shell.bs-shared .bs-search input { background:transparent; color:var(--bs-ink); }
+.bs-shell.bs-shared .bs-search input::placeholder { color:var(--bs-muted); }
+.bs-shell.bs-shared .bs-categories button.active { border-color:var(--bs-role-accent); color:var(--bs-role-accent); }
+.bs-shell.bs-shared :is(.bs-resale h2,.bs-resale-action strong,.bs-featured-head button,.bs-catalog-head button,.bs-free-head button) { color:var(--bs-role-accent); }
+.bs-shell.bs-shared .bs-book-card :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-white) { color:var(--bs-ink); }
+.bs-shell.bs-shared :is(.bs-featured-card,.bs-free-card) small { color:var(--bs-muted); }
+.bs-shell.bs-shared .bs-resale-action { border-color:var(--bs-line); }
+.bs-shell.bs-shared.bs-role-parent { --bs-card:#fff; --bs-ink:#1e1b18; --bs-muted:#6b655e; --bs-line:#eae1d3; --bs-role-accent:#92601b; }
+html.dark .bs-shell.bs-shared.bs-role-parent { --bs-card:#1a2732; --bs-ink:#f5f1e9; --bs-muted:#bbc4c9; --bs-line:#34414a; --bs-role-accent:#b9813c; }

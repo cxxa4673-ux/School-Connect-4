@@ -5,6 +5,7 @@ import './BookDetailsDialog.css';
 import { avatarSrc } from '../../lib/avatar';
 import { motion, AnimatePresence } from 'motion/react';
 import { useApp } from '../../context/AppContext';
+import { canUserAccessView } from '../../lib/viewRoute';
 import { STUDY_REPOSITORY_ITEMS } from '../../data/studyRepository';
 import {
   filterStoreItems,
@@ -94,6 +95,8 @@ function matchesCategory(item: StoreItem, category: StoreCategory): boolean {
 export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign = false }) => {
   const { currentUser, marketplaceItems, setCurrentView, updateUserProfile, updateMarketplaceItem, setIsProfileModalOpen } =
     useApp();
+  const canOpenStudy = canUserAccessView(currentUser, 'study');
+  const canSell = canUserAccessView(currentUser, 'seller-panel');
 
   const [category, setCategory] = useState<StoreCategory>('All');
   const [featuredOffset, setFeaturedOffset] = useState(0);
@@ -205,7 +208,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
     // a render behind after a previous purchase.
     if (busyItemId) return;
     if (isOwned(item)) {
-      setNotice('Ye item aapke paas pehle se hai — Meri Study me khol lo.');
+      setNotice(canOpenStudy ? 'Ye item aapke paas pehle se hai — Meri Study me khol lo.' : 'This item is already available on your account.');
       return;
     }
     const earlier = activeOrderFor(item);
@@ -247,7 +250,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
       if (checkout && String(checkout.provider) === 'razorpay') {
         const launchFailed = (err: unknown) => {
           setNotice(
-            `Payment ho gaya lagta hai, par verify karte waqt problem aayi (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). "Meri Study" check karein — access kuch minute me apne aap aa jayega. Dobara paisa na bhejein.`,
+            `Payment ho gaya lagta hai, par verify karte waqt problem aayi (${userFacingMessage(String((err as Error)?.message || err), 'connection problem')}). ${canOpenStudy ? "Meri Study" : "your orders"} check karein — access kuch minute me apne aap aa jayega. Dobara paisa na bhejein.`,
             'err',
           );
         };
@@ -279,8 +282,8 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
           const synced = await syncAfterVerified(order.id, verified.paymentId);
           setNotice(
             synced
-              ? `Ho gaya! "${item.title}" ab Meri Study me hai.`
-              : `Ho gaya! "${item.title}" ab Meri Study me hai (offline mode).`,
+              ? `Ho gaya! "${item.title}" ab ${canOpenStudy ? 'Meri Study me hai' : 'aapke account me hai'}.`
+              : `Ho gaya! "${item.title}" ab ${canOpenStudy ? 'Meri Study me hai' : 'aapke account me hai'} (offline mode).`,
           );
         }, launchFailed);
         if (!launched) {
@@ -300,7 +303,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
         commitOrders(next);
         setNotice(
           order.status === 'paid'
-            ? `Le liya! "${item.title}" ab Meri Study me hai.`
+            ? `Le liya! "${item.title}" ab ${canOpenStudy ? 'Meri Study me hai' : 'aapke account me hai'}.`
             : `Order ho gaya: "${item.title}". Payment confirm hone par access mil jayega.`,
         );
       }
@@ -535,11 +538,11 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
         <div className="bs-categories">{STORE_CATEGORIES.map(c => <TemplateButton key={c} className={category === c ? 'active' : ''} aria-pressed={category === c} onClick={() => setCategory(c)}>{c}</TemplateButton>)}</div>
         <div className="bs-featured-head"><h2><Sparkles size={22}/> Featured Books</h2>{featuredItems.length > 4 && <TemplateButton onClick={() => setShowAllFeatured(!showAllFeatured)}>{showAllFeatured ? 'Show Less' : 'View All'} <ChevronRight size={19}/></TemplateButton>}</div>
         {featuredItems.length ? <div className="bs-featured-wrap">{!showAllFeatured && featuredItems.length > 4 && <TemplateButton className="bs-featured-arrow previous" aria-label="Previous featured books" disabled={featuredOffset === 0} onClick={() => setFeaturedOffset(Math.max(0, featuredOffset - 4))}><ChevronLeft size={20}/></TemplateButton>}<div className="bs-featured">{(showAllFeatured ? featuredItems : featuredItems.slice(featuredOffset, featuredOffset + 4)).map(item => <TemplateButton key={item.id} onClick={() => openDetail(item)} className="bs-featured-card"><span className="bs-cover"><BookOpen size={34}/></span><span><strong>{item.title}</strong><small>{item.authorName || 'School Connect'}</small><b>{priceIsUnreadable(item.price) ? 'Price unavailable' : formatPrice(item.price)}</b><span className="bs-featured-cta"><ShoppingCart size={15}/> View details</span></span></TemplateButton>)}</div>{!showAllFeatured && featuredItems.length > 4 && <TemplateButton className="bs-featured-arrow next" aria-label="Next featured books" disabled={featuredOffset + 4 >= featuredItems.length} onClick={() => setFeaturedOffset(Math.min(featuredOffset + 4, featuredItems.length - 4))}><ChevronRight size={20}/></TemplateButton>}</div> : <div className="bs-featured-empty">No featured books available right now.</div>}
-        <section className="bs-resale" aria-labelledby="bs-resale-title"><div className="bs-resale-left"><span className="bs-resale-icon"><Tag size={32}/></span><div><h2 id="bs-resale-title">Meri Books / Bikri</h2><p>Give your books a second life.</p><small>Student resale is not available yet.</small></div></div><div className="bs-resale-action"><strong>Sell your old books</strong><p>Student listings are not currently supported.</p><TemplateButton disabled title="Student resale is not available"><Tag size={18}/> Sell My Books <ChevronRight size={17}/></TemplateButton></div><BookOpen className="bs-resale-art" size={90}/></section>
+        {currentUser.role === 'student' ? (<section className="bs-resale" aria-labelledby="bs-resale-title"><div className="bs-resale-left"><span className="bs-resale-icon"><Tag size={32}/></span><div><h2 id="bs-resale-title">Meri Books / Bikri</h2><p>Give your books a second life.</p><small>Student resale is not available yet.</small></div></div><div className="bs-resale-action"><strong>Sell your old books</strong><p>Student listings are not currently supported.</p><TemplateButton disabled title="Student resale is not available"><Tag size={18}/> Sell My Books <ChevronRight size={17}/></TemplateButton></div><BookOpen className="bs-resale-art" size={90}/></section>) : canSell ? <section className="bs-resale"><div className="bs-resale-left"><span className="bs-resale-icon"><Tag size={32}/></span><div><h2>Meri Books / Bikri</h2><p>Manage your published books and orders.</p></div></div><Button variant="secondary" onClick={()=>setCurrentView('seller-panel')}>Open seller panel <ChevronRight size={17}/></Button></section> : null}
         <div className="bs-free-head"><h2><Gift size={22}/> Free Resources</h2>{freeItems.length > 5 && <TemplateButton onClick={() => setShowAllFree(!showAllFree)}>{showAllFree ? 'Show Less' : 'View All'} <ChevronRight size={19}/></TemplateButton>}</div>
         {freeItems.length ? <div className="bs-free-grid">{(showAllFree ? freeItems : freeItems.slice(0, 5)).map(item => <article className="bs-free-card" key={item.id}><div><span className="bs-free-icon"><FileText size={29}/></span><span><strong>{item.title}</strong><small>Free · {item.contentType}</small></span></div><TemplateButton onClick={() => openDetail(item)} aria-label={`View free resource: ${item.title}`}>View resource <ChevronRight size={16}/></TemplateButton></article>)}</div> : <div className="bs-featured-empty">No free resources match these filters.</div>}
         <section className="bs-payments"><ShieldCheck size={25}/><div><strong>Payment information</strong><p>Available payment options are shown during checkout. Paid orders may require confirmation.</p></div></section>
-        <div className="bs-catalog-head" id="bs-all-books"><h2>Browse Books</h2><TemplateButton onClick={() => setCurrentView('study' as never)}>My Study ↗</TemplateButton></div>
+        <div className="bs-catalog-head" id="bs-all-books"><h2>Browse Books</h2>{canOpenStudy && <TemplateButton onClick={() => setCurrentView('study' as never)}>My Study ↗</TemplateButton>}</div>
       </> : null}
       <div className={studentDesign ? "bs-filter-panel" : "rounded-2xl border border-slate-800 bg-slate-900/60 p-4 sm:p-5"}>
         {!studentDesign && <>
@@ -835,7 +838,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                         </span>
                         <Button variant="ghost"
                           type="button"
-                          onClick={() => setCurrentView('study' as never)}
+                          onClick={() => canOpenStudy ? setCurrentView('study' as never) : void openFile(item)}
                           className="ml-1 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold"
                         >
                           <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
@@ -898,7 +901,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                   <p className="book-detail-author">By {openItem.authorName || 'School Connect'}{openItem.classLevel ? ` · ${openItem.classLevel}` : ''} · {openItem.contentType}</p>
                   <div className="book-detail-rating"><Star size={16} fill="currentColor" aria-hidden="true"/>{(() => { const rating = ratingOf(openItem); return rating.count > 0 ? <span><strong>{rating.rating.toFixed(1)}</strong> <span>({rating.count} {rating.count === 1 ? 'rating' : 'ratings'})</span></span> : <span>No ratings yet</span>; })()}</div>
                   <p className="book-detail-price">{priceIsUnreadable(openItem.price) ? 'Price unavailable' : formatPrice(openItem.price)}</p>
-                  <p className="book-detail-hint">{isOwned(openItem) ? 'Available in your Study library' : 'Access is available after your order is confirmed.'}</p>
+                  <p className="book-detail-hint">{isOwned(openItem) ? (canOpenStudy ? 'Available in your Study library' : 'Available to open from this account') : 'Access is available after your order is confirmed.'}</p>
                 </div>
                 <div className="book-detail-actions">
                 {isOwned(openItem) ? (
@@ -912,7 +915,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                       {openingFile ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : null}
                       File kholo ↗
                     </TemplateButton>
-                    <TemplateButton
+                    {canOpenStudy && <TemplateButton
                       type="button"
                       onClick={() => {
                         setOpenItem(null);
@@ -921,7 +924,7 @@ export const BookStore: React.FC<{ studentDesign?: boolean }> = ({ studentDesign
                       className="book-detail-secondary"
                     >
                       Meri Study me padho
-                    </TemplateButton>
+                    </TemplateButton>}
                   </>
                 ) : activeOrderFor(openItem) ? (
                   // Dobara order na ho — pehle wala pending hi rehne do.
