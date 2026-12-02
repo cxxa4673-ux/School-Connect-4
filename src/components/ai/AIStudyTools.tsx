@@ -125,11 +125,11 @@ const ADD_NEW = '__add_new__';
 // This used to be a second, slightly different block parser living inside this
 // file — two renderers over one model output, so a `| a | b |` table or a
 // multi-line `$$` block looked different depending on which screen showed it.
-// It is now the shared renderer (`utils/richBlocks.tsx`), in the dark tone this
-// panel always uses.
+// It is now the shared renderer (`utils/richBlocks.tsx`): the teacher desk
+// follows its light/dark theme, while the original student panel stays dark.
 // ---------------------------------------------------------------------------
-function StudyMarkdown({ text }: { text: string }) {
-  return <AiAnswerBody text={text} tone="dark" />;
+function StudyMarkdown({ text, teacherTheme = false }: { text: string; teacherTheme?: boolean }) {
+  return <AiAnswerBody text={text} tone={teacherTheme ? 'auto' : 'dark'} />;
 }
 
 // ---------------------------------------------------------------------------
@@ -201,6 +201,7 @@ function QuizView({ questions }: { questions: StudyQuizQuestion[] }) {
                   <Button
                     stateful
                     key={oi}
+                    data-ai-quiz-option
                     type="button"
                     disabled={answered}
                     onClick={() => setPicked((prev) => ({ ...prev, [qi]: oi }))}
@@ -1096,6 +1097,7 @@ export const AIStudyTools: React.FC = () => {
       {/* Form */}
       <motion.div
         className={`${cardCls} p-5 space-y-4`}
+        data-ai-study-form
         initial={reduceMotion ? undefined : { opacity: 0, y: 10 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.35, delay: 0.05 }}
@@ -1651,6 +1653,7 @@ export const AIStudyTools: React.FC = () => {
             exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
             transition={{ duration: 0.35 }}
             className={`${cardCls} p-5`}
+            data-ai-study-result
           >
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4 pb-3 border-b border-slate-700">
               <div className="flex items-center gap-2">
@@ -1736,7 +1739,7 @@ export const AIStudyTools: React.FC = () => {
                 }}
               />
             ) : (
-              <StudyMarkdown text={result.text || ''} />
+              <StudyMarkdown text={result.text || ''} teacherTheme={currentUser?.role === 'teacher'} />
             )}
           </motion.div>
         ) : null}
@@ -1750,6 +1753,7 @@ export const AIStudyTools: React.FC = () => {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             className={`${cardCls} p-4`}
+            data-ai-study-history
           >
             <div className="flex items-center justify-between mb-2.5">
               <h3 className="text-xs font-bold uppercase tracking-wide text-slate-400 flex items-center gap-1.5">
@@ -1812,6 +1816,7 @@ export const AIStudyTools: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0 }}
             className={`${cardCls} p-6 text-center`}
+            data-ai-study-empty
           >
             <motion.div
               className="inline-flex"
@@ -1832,7 +1837,7 @@ export const AIStudyTools: React.FC = () => {
           for Class 9+ students and teachers, so they can add their key anytime,
           not only when quota is exhausted. */}
       {canUseByok && (
-        <div className="mt-6 rounded-xl border border-slate-700/60 bg-slate-900/40 p-4">
+        <div className="mt-6 rounded-xl border border-slate-700/60 bg-slate-900/40 p-4" data-ai-byok>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="flex items-center gap-3">
               <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-cyan-500/40 bg-cyan-500/10 text-cyan-300">
