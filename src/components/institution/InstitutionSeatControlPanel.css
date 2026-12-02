@@ -1,0 +1,32 @@
+/* Campus seat controls use the institution portal's own surfaces and ink. */
+.inst-portal .seat-manager { background:var(--rg-surface); border:1px solid var(--rg-line); border-radius:var(--rg-radius); color:var(--rg-ink); padding:20px; box-shadow:var(--rg-shadow-sm); min-width:0; }
+.inst-portal :is(.seat-manager,.seat-topup) :is(h3,h4,strong,b,.text-white,.text-slate-100,.text-slate-200,.text-slate-300) { color:var(--rg-ink); }
+.inst-portal :is(.seat-manager,.seat-topup) :is(.text-slate-400,.text-slate-500) { color:var(--rg-muted); }
+.inst-portal .seat-manager :is(.seat-roster,.seat-quote) { background:var(--rg-surface-2); border:1px solid var(--rg-line); border-radius:12px; min-width:0; }
+.inst-portal .seat-manager .seat-metrics { display:grid; grid-template-columns:repeat(auto-fit,minmax(135px,1fr)); }
+.inst-portal .seat-manager .seat-metrics > div { background:var(--rg-surface-2); border:1px solid var(--rg-line); min-width:0; }
+.inst-portal .seat-manager .seat-metrics :is(span,p) { color:var(--rg-ink); overflow-wrap:anywhere; }
+.inst-portal .seat-manager :is(.seat-roster,.seat-quote) h4 { color:var(--rg-ink); line-height:1.4; letter-spacing:.035em; }
+.inst-portal .seat-manager .seat-roster .max-h-52 > div { background:var(--rg-surface); border-color:var(--rg-line); }
+.inst-portal :is(.seat-manager,.seat-topup) input:not([type=checkbox]) { background:var(--rg-surface); border:1px solid var(--rg-line-2); color:var(--rg-ink); min-width:0; }
+.inst-portal :is(.seat-manager,.seat-topup) input::placeholder { color:var(--rg-muted); }
+.inst-portal .seat-manager .seat-quote .bg-indigo-500\/10 { background:var(--rg-primary-soft); border-color:var(--rg-line); color:var(--rg-ink); }
+.inst-portal :is(.seat-manager,.seat-topup) :is(button[data-variant=primary],button[data-variant=success]) { background:var(--rg-primary-btn); border-color:var(--rg-primary-btn); color:#fff; }
+.inst-portal :is(.seat-manager,.seat-topup) :is(button[data-variant=primary],button[data-variant=success]) :is(span,svg) { color:#fff; }
+.inst-portal .seat-manager button[data-variant=secondary] { background:var(--rg-surface-2); border-color:var(--rg-line); color:var(--rg-ink); }
+.inst-portal .seat-manager :is(.text-emerald-300,.text-emerald-200) { color:var(--rg-good); }
+.inst-portal .seat-manager :is(.text-amber-300,.text-amber-200) { color:var(--rg-warn); }
+.inst-portal .seat-manager :is(.text-cyan-300,.text-cyan-200,.text-indigo-300,.text-indigo-200) { color:var(--rg-info); }
+.inst-portal :is(.seat-manager,.seat-topup) :focus-visible { outline:2px solid var(--rg-focus); outline-offset:2px; }
+.inst-portal .seat-topup { margin-top:16px; }
+@media(max-width:700px){.inst-portal .seat-manager { padding:15px; }.inst-portal .seat-manager .seat-management-grid { grid-template-columns:minmax(0,1fr); }.inst-portal .seat-manager .seat-roster :is(input,button) { max-width:100%; }.inst-portal .seat-manager .seat-metrics { grid-template-columns:repeat(2,minmax(0,1fr)); }}
+.inst-portal .seat-manager h3 { font-size:1.05rem; font-weight:700; line-height:1.35; margin:0; }
+.inst-portal .seat-manager :is(.seat-roster,.seat-quote) h4 { font-size:.9rem; font-weight:700; line-height:1.4; margin:0; text-transform:none; letter-spacing:0; }
+.inst-portal .seat-manager .seat-roster [data-chip] { color:var(--rg-ink); background:var(--rg-surface-2); border:1px solid var(--rg-line-2); border-radius:7px; }
+.inst-portal .seat-manager .seat-roster [data-chip=selected] { color:#fff; background:var(--rg-primary-btn); border-color:var(--rg-primary-btn); }
+.inst-portal .seat-manager :is(button[data-variant=secondary],button[data-variant=primary],button[data-variant=success]) { border-radius:8px; }
+/* Keep screen-reader-only table labels inside its horizontal scroll container. */
+.inst-portal .student-roster-table { position:relative; }
+.inst-portal .student-roster-table td { position:relative; }
+.inst-portal .seat-manager .seat-status-actions { flex-wrap:wrap; min-width:0; }
+.inst-portal .seat-manager .seat-status-actions [data-chip] { flex:0 0 auto; white-space:nowrap; overflow-wrap:normal; }
