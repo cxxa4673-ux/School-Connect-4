@@ -937,7 +937,16 @@ export function registerPlatformContent(
     const contentType = sanitizeString(req.body?.contentType, 40).trim() || 'Notes';
     const tag = sanitizeString(req.body?.tag, 60).trim() || 'Official';
     const description = sanitizeString(req.body?.description, 4000).trim();
-    const url = sanitizeString(req.body?.url, 600).trim();
+    // URL kabhi SILENTLY truncate nahi hota: storage ke signed links lambe
+    // hote hain (path + token), aur 600-char par kati hui link ek dead
+    // listing banati hai bina kisi error ke. Ab cap 2000 hai aur usse lamba
+    // link saaf 400 maangta hai — publisher ko pata rehta hai ki link nahi
+    // gaya, adha nahi.
+    const urlRaw = String(req.body?.url ?? '');
+    const url = sanitizeString(urlRaw, 2000).trim();
+    if (urlRaw.trim().length > url.length) {
+      return bad(res, 'URL_TOO_LONG', 'Link 2000 characters se lamba hai — file upload karke diya gaya link use karo ya chhota link daalo.');
+    }
     const subject = sanitizeString(req.body?.subject, 60).trim();
     const classLevel = sanitizeString(req.body?.classLevel, 40).trim();
     const chapter = sanitizeString(req.body?.chapter, 200).trim();

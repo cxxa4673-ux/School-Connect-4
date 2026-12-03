@@ -423,3 +423,34 @@ describe('DELETE /questions — purge honours the bank filters', () => {
     expect(log.find((l) => l.op === 'delete')!.filters).toContain('exam_type=NEET UG');
   });
 });
+
+describe('POST /notes — the link must survive intact', () => {
+  // Storage ke signed links lambe hote hain (object path + token). Purana
+  // route URL ko 600 chars par CHUPCHAP truncate karta tha — natija: publish
+  // "success" dikhta, par listing ka link aadha kata hua dead link hota.
+  const longUrl = `https://project.supabase.co/storage/v1/object/sign/bucket/owner/material/${'x'.repeat(120)}-${'y'.repeat(60)}.mp4?token=${'a1b2c3d4e5'.repeat(45)}`;
+
+  it('keeps a long signed storage link exactly as published (no silent truncation)', async () => {
+    expect(longUrl.length).toBeGreaterThan(600);
+    const { log } = await call(
+      'POST /api/platform-content/notes',
+      { body: { title: 'Motion Lecture', contentType: 'Video Lecture', url: longUrl } },
+      {},
+    );
+    const insert = log.find((l) => l.table === 'marketplace_items' && l.op === 'insert');
+    expect(insert).toBeTruthy();
+    expect((insert!.payload as any).url).toBe(longUrl);
+  });
+
+  it('rejects an absurd link loudly instead of publishing a dead one', async () => {
+    const huge = `https://example.com/${'z'.repeat(2100)}`;
+    const { out, log } = await call(
+      'POST /api/platform-content/notes',
+      { body: { title: 'Too long', url: huge } },
+      {},
+    );
+    expect(out.body.ok).toBe(false);
+    expect(out.body.code).toBe('URL_TOO_LONG');
+    expect(log.find((l) => l.table === 'marketplace_items' && l.op === 'insert')).toBeUndefined();
+  });
+});

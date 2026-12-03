@@ -52,6 +52,8 @@ const DEVICE_WIDE: Record<string, string> = {
   sc_pending_pyq_open: 'hand-off between two screens (per tab)',
   sc_pending_revision_open: 'hand-off between two screens (per tab)',
   sc_pending_study_open: 'hand-off between two screens (per tab, cleared on sign-out)',
+  sc_chunk_reload_at:
+    'safeLazy stale-chunk auto-reload stamp (sessionStorage, per tab) — a timestamp only, no personal data',
   sc_parent_active_child: 'parent portal child selection (per tab, roster checked and cleared on sign-out)',
   sc_pending_parent_syllabus_child: 'parent-to-syllabus child selection (per tab, consumed or cleared on sign-out)',
   sc_pending_analytics_open: 'analytics hand-off (per tab, cleared on sign-out)',
