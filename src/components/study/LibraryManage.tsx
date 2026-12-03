@@ -514,7 +514,7 @@ export const LibraryManage: React.FC<{
         </Button>
         <span className="text-xs text-slate-500">
             {isVideo ? 'MP4 / WEBM / MOV' : isMap ? 'Image ya PDF' : 'PDF'} · <StorageAllowance />
-            {isVideo ? ' · badi video ke liye YouTube/Vimeo link sabse achha' : ''}
+            {isVideo ? ' · YouTube/Vimeo ka link paste karte hi video app ke andar hi chalti hai' : ''}
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>
@@ -591,7 +591,7 @@ export const LibraryManage: React.FC<{
         </div>
         {draft.publishToStore && (
           <ul className="text-xs text-slate-400 space-y-0.5">
-            <li>• Checklist: naam, type, subject, class, valid PDF link — sab bhara ho.</li>
+            <li>• Checklist: naam, type, subject, class, valid link (PDF/video) — sab bhara ho.</li>
             <li>• Paid book par aapka naam dikhega (rating sirf kharidne wale dete hain).</li>
           </ul>
         )}

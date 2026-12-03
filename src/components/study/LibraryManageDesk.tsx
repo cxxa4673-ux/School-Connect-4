@@ -507,7 +507,7 @@ export const LibraryManage: React.FC<{
         </Button>
         <span className="text-xs text-[var(--muted)]">
             {isVideo ? 'MP4 / WEBM / MOV' : isMap ? 'Image ya PDF' : 'PDF'} · <StorageAllowance />
-            {isVideo ? ' · badi video ke liye YouTube/Vimeo link sabse achha' : ''}
+            {isVideo ? ' · YouTube/Vimeo ka link paste karte hi video app ke andar hi chalti hai' : ''}
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>

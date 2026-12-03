@@ -158,6 +158,20 @@ export async function uploadVideoFile(
 ): Promise<UploadResult> {
   const invalid = validateVideoFile(file);
   if (invalid) return { ok: false, error: invalid };
+  if (!serverDataPlaneAvailable()) {
+    // Demo/local mode: koi presign server nahi hai. Chat wala 10MB ceiling
+    // yahan lectures ke liye galat hai (validateVideoFile already 150MB +
+    // playable formats check kar chuka), aur object URL bytes copy nahi karta
+    // — isliye video seedha object URL par preview hota hai.
+    if (typeof URL === 'undefined' || typeof URL.createObjectURL !== 'function') {
+      return { ok: false, error: 'Is browser me video preview support nahi hai.' };
+    }
+    try {
+      return { ok: true, url: URL.createObjectURL(file) };
+    } catch {
+      return { ok: false, error: 'Video preview taiyar nahi ho payi. Dobara try karo.' };
+    }
+  }
   const res = await uploadDirectFile(file, { ...options, scope: options.scope || 'material' });
   return res.ok && res.url
     ? { ok: true, url: res.url }

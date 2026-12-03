@@ -244,7 +244,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
         {isVideoType && (
           <p className="text-xs text-slate-500 flex items-center gap-1.5">
             <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-            Video Lecture: file (MP4/WEBM/MOV) upload karo ya YouTube/Vimeo ka link paste karo — Study page ke Video Lectures section me yahin dikhega.
+            Video Lecture: file (MP4/WEBM/MOV) upload karo ya YouTube/Vimeo ka link paste karo — link paste karte hi video app ke andar hi embed ho kar chalti hai. Study page ke Video Lectures section me yahin dikhegi.
           </p>
         )}
 
