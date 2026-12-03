@@ -151,7 +151,9 @@ export const publishChecklist = (
 
   const url = (item.url || '').trim();
   if (!/^https?:\/\/\S+\.\S+/i.test(url)) {
-    problems.push('Sahi PDF/Drive link daalo (https:// se shuru).');
+    // PDF hi nahi — video lectures aur baaki media bhi store me ja sakte hain,
+    // isliye message type-neutral rakha hai.
+    problems.push('Sahi link daalo (https:// se shuru) — PDF, video ya Drive ka.');
   }
 
   /**
