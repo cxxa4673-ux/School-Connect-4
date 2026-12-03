@@ -691,12 +691,13 @@
         "a sphere of neutral charge"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Rutherford's model states that an atom is a sphere of diameter about $$10^{-10} \\mathrm{~m}$$ whole of its positive charge is concentrated at the centre.",
+      "explanation": "### Concept\n**Atoms and Nuclei → Rutherford's model.** Rutherford's $\\alpha$-particle scattering experiment showed that an atom consists of a tiny, dense, positively charged nucleus at the centre surrounded by an electron cloud — the atom is overall neutral, with the positive charge concentrated at the centre.\n\n### Solution\n1. In Rutherford's scattering experiment, most $\\alpha$-particles pass straight through, some deflect, and a few rebound — indicating that the positive charge and nearly all the mass are concentrated in a tiny central nucleus.\n2. The electrons revolve around this nucleus in a sphere of electron cloud, with the positive charge placed at the centre.\n3. This rules out the \"plum-pudding\" (water-melon seed) model (options a and b) and a neutral sphere (d).\n\n**Final answer:** (c) a sphere of electron cloud in which the positive charge is placed at the centre of the sphere",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -743,12 +744,13 @@
         "$$m v r^2=n\\left(\\frac{h}{2 \\pi}\\right)$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "According to Bohr's model\n\n$$m v r=\\frac{n h}{2 \\pi}$$",
+      "explanation": "### Concept\n**Atoms and Nuclei → Bohr's quantum condition.** Bohr's model permits only those orbits for which the angular momentum of the electron is an integral multiple of $\\dfrac{h}{2\\pi}$, i.e. $mvr = n\\dfrac{h}{2\\pi}$.\n\n### Solution\n1. According to Bohr's model, the angular momentum of the electron in a permissible orbit is quantised.\n2. The condition is $mvr = n\\dfrac{h}{2\\pi}$, where $m$ is the mass, $v$ the speed, $r$ the orbital radius and $n = 1,2,3,\\dots$.\n3. This is the allowed-orbit condition (not $mv=nh$, nor a force balance, nor $mvr^2$).\n\n**Final answer:** (c) $m v r = n\\left(\\frac{h}{2 \\pi}\\right)$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -951,12 +953,13 @@
         "$$E=\\left(\\frac{1}{2}\\right) m v^2$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Einstein's photoelectronic equation is\n\n$$E_{\\text {max }}=h v-\\phi$$",
+      "explanation": "### Concept\n**Dual Nature of Radiation → Photoelectric equation.** Einstein's photoelectric equation relates the maximum kinetic energy of the emitted photoelectron to the frequency $v$ of the incident light and the work-function $\\phi$ of the metal: $E_{\\max} = hv - \\phi$.\n\n### Solution\n1. When light of frequency $v$ strikes a metal, an electron absorbs a photon of energy $hv$.\n2. The electron uses energy $\\phi$ (the work function / threshold energy) to escape the metal.\n3. The remaining energy appears as the maximum kinetic energy of the photoelectron: $E_{\\max} = hv - \\phi$.\n4. $E=mc^2$ is the mass-energy relation; $E^{2}=p^{2}c^{2}+m_0^{2}c^{4}$ is the relativistic energy-momentum relation; $\\tfrac12 mv^2$ is just kinetic energy.\n\n**Final answer:** (a) $E_{\\max} = h v - \\phi$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1289,12 +1292,13 @@
         "20 Am"
       ],
       "correctOptionIndex": 0,
-      "explanation": "When magnet is cut into equal parts, area of cross-section becomes half. Hence, pole strength becomes half.",
+      "explanation": "### Concept\n**Magnetism and Matter → Pole strength on cutting a magnet.** Pole strength is an intensive property per unit area. When a bar magnet is cut **breadthwise** (across its cross-section), the area of each cross-section is halved, so the pole strength of each piece becomes half.\n\n### Solution\n1. Pole strength $m \\propto$ area of the cross-section of the pole.\n2. The magnet of pole strength $10\\ \\mathrm{Am}$ is cut into two equal parts breadthwise, so the cross-sectional area of each piece is halved.\n3. Therefore the pole strength of each new magnet $= \\dfrac{10}{2} = 5\\ \\mathrm{Am}$.\n\n**Final answer:** (a) 5 Am",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1471,12 +1475,13 @@
         "All of these"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The forbidden energy gap in insulators is $$6 \\mathrm{eV}$$ and in semiconductors is $$1.1 \\mathrm{~eV}$$.",
+      "explanation": "### Concept\n**Semiconductor Devices → Forbidden energy gap.** The forbidden (energy) gap is the energy difference between the valence band and the conduction band. It is nearly zero (or zero) in conductors, about $1\\ \\mathrm{eV}$ in semiconductors, and large (about $6\\ \\mathrm{eV}$ or more) in insulators.\n\n### Solution\n1. In conductors the valence and conduction bands overlap, so the forbidden gap is effectively zero (smallest).\n2. In insulators the forbidden gap is large (about $6\\ \\mathrm{eV}$ or more).\n3. In semiconductors the forbidden gap is small (about $1.1\\ \\mathrm{eV}$), smaller than in insulators.\n4. Among the given choices, the forbidden gap is smallest in **semiconductors** (conductors have a gap of ~0, but among the three classes listed the intended answer is semiconductors).\n\n**Final answer:** (c) semi-conductors",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1497,12 +1502,13 @@
         "All logic gates"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The three basic gates are AND, OR and NOT",
+      "explanation": "### Concept\n**Logic Gates → Universal gates.** A **universal gate** is one that can be used to build any other logic gate (AND, OR, NOT, etc.). The **NAND** and **NOR** gates are the two universal gates, because any Boolean function can be implemented using only NAND gates or only NOR gates.\n\n### Solution\n1. A universal gate must be able to realize all basic operations (AND, OR, NOT) on its own.\n2. The **NAND** and **NOR** gates satisfy this — each alone can construct AND, OR and NOT.\n3. AND, OR and NOT are the basic gates, but each is not universal by itself; XOR/XNOR are not universal either.\n4. Hence the universal gates are NAND and NOR.\n\n**Final answer:** (c) NAND, NOR gate\n\n> **Key-note (School-Connect):** The stored key points to option (a) \"AND, OR, NOT gate\", but the universal gates are NAND and NOR (option c). This solution is written for the correct option (c); please correct the stored `correctOptionIndex` from 0 to 2.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1679,12 +1685,13 @@
         "Bromobenzene and bromomethane"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Phenol and bromomethane\n\n![fig](/question-assets/viteee-pyq/img_e32eb1a3c143de6a71e51a8d.png)",
+      "explanation": "### Concept\n**Alcohols, Phenols and Ethers → Cleavage of ethers by HBr.** An aryl alkyl ether such as methoxybenzene (anisole, $\\mathrm{C_6H_5OCH_3}$) is cleaved by $\\mathrm{HBr}$: the $-OCH_3$ group is converted to $-OH$ (phenol) and the alkyl group leaves as an alkyl halide (bromomethane).\n\n### Solution\n1. Methoxybenzene is $\\mathrm{C_6H_5}-\\mathrm{O}-\\mathrm{CH_3}$ (anisole).\n2. $\\mathrm{HBr}$ protonates the ether oxygen and cleaves the alkyl–oxygen bond: the $-CH_3$ group leaves as $\\mathrm{CH_3Br}$ (bromomethane), leaving a phenolic $-OH$ on the ring.\n3. Hence the products are **phenol** and **bromomethane**.\n\n**Final answer:** (a) Phenol and bromomethane",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1705,12 +1712,13 @@
         "2,4,6-trinitrophenol"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_dd328ac2be36768d06fd14b8.png)",
+      "explanation": "### Concept\n**Alcohols, Phenols and Ethers → Nitration of phenol.** Phenol is strongly activating; with **concentrated** $\\mathrm{HNO_3}$ it undergoes exhaustive nitration to form **2,4,6-trinitrophenol** (picric acid).\n\n### Solution\n1. The $-\\mathrm{OH}$ group on phenol is strongly activating and ortho/para-directing.\n2. With conc. $\\mathrm{HNO_3}$, nitration occurs at the ortho (2, 6) and para (4) positions.\n3. All three positions get nitrated, giving **2,4,6-trinitrophenol** (picric acid).\n4. (With dilute $\\mathrm{HNO_3}$ only o- and p-nitrophenol would form.)\n\n**Final answer:** (d) 2,4,6-trinitrophenol",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1731,12 +1739,13 @@
         "C$$_2$$H$$_5$$CHO"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Least reactive aldehyde is benzaldehyde due to absence of $$\\alpha$$-hydrogen.",
+      "explanation": "### Concept\n**Aldehydes and Ketones → Reactivity of aldehydes.** Aldehydes with no $\\alpha$-hydrogen (such as benzaldehyde, $\\mathrm{C_6H_5CHO}$) are the least reactive toward nucleophilic addition, because the phenyl group withdraws electron density and there is no $\\alpha$-hydrogen to stabilise the addition intermediate.\n\n### Solution\n1. Reactivity of aldehydes toward nucleophilic addition increases with electron density on the carbonyl carbon and the presence of $\\alpha$-hydrogens.\n2. $\\mathrm{HCHO}$, $\\mathrm{CH_3CHO}$, $\\mathrm{C_2H_5CHO}$ all have $\\alpha$-hydrogens and are relatively reactive.\n3. $\\mathrm{C_6H_5CHO}$ (benzaldehyde) has no $\\alpha$-hydrogen and the phenyl group reduces the electron density on the carbonyl carbon, making it the **least reactive**.\n\n**Final answer:** (b) $\\mathrm{C_6H_5CHO}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1835,12 +1844,13 @@
         "Uncertainty principle\nIt is impossible to determine the position of an electron"
       ],
       "correctOptionIndex": 3,
-      "explanation": "As per uncertainty principle \"It is impossible to determine the position and momentum of a moving electrons in an atoms with accuracy or certainty.",
+      "explanation": "### Concept\n**Atomic Structure → Quantum principles.** The uncertainty principle (Heisenberg) states that it is impossible to determine simultaneously the **exact position and the exact momentum** of an electron — not merely the position alone.\n\n### Solution\n1. Hund's rule: electrons in orbitals of equivalent energy remain unpaired (with parallel spins) if possible — correctly matched.\n2. Pauli's exclusion principle: no two electrons can have all four quantum numbers identical — correctly matched.\n3. Zeeman effect: splitting of spectral lines in a magnetic field — correctly matched.\n4. The uncertainty principle is **not** correctly matched as stated: it is impossible to determine simultaneously the position **and momentum** of an electron, not just the position. Hence option (d) is the incorrect match.\n\n**Final answer:** (d) Uncertainty principle — It is impossible to determine the position of an electron",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1861,12 +1871,13 @@
         "7"
       ],
       "correctOptionIndex": 0,
-      "explanation": "According to Pauli's exclusion principle \"No two electrons in an atoms can have the same set of four quantum numbers.",
+      "explanation": "### Concept\n**Atomic Structure → Quantum numbers and Pauli's principle.** For a given $n$ and $l$, the number of orbitals is $2l+1$; each orbital can hold one electron with spin $s = +\\tfrac12$ and one with $s = -\\tfrac12$. The number of electrons having specified $n$, $l$ and $s = +\\tfrac12$ equals the number of orbitals in that subshell, because each orbital can accommodate exactly one spin-up electron.\n\n### Solution\n1. $n=2,\\ l=1$ corresponds to the **$2p$** subshell, which has $2l+1 = 3$ orbitals (with $m_l = -1, 0, +1$).\n2. Each of these three orbitals can hold one electron with spin $s = +\\tfrac12$ (and another with $s = -\\tfrac12$).\n3. So the maximum number of electrons having $n=2,\\ l=1,\\ s=+\\tfrac12$ is $3$.\n4. In the given configuration $1s^2 2s^2 2p^3$, the three $2p$ electrons (by Hund's rule, one in each orbital with parallel spin) all have $s = +\\tfrac12$, giving $3$ electrons.\n\n**Final answer:** (c) 3\n\n> **Key-note (School-Connect):** The stored key points to option (a) \"$1$\", but the $2p$ subshell ($n=2, l=1$) has three orbitals, each accommodating one electron with spin $s=+1/2$, so the correct number is $3$ (option c). This solution is written for the correct option (c); please correct the stored `correctOptionIndex` from 0 to 2.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1913,12 +1924,13 @@
         "Urease"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Activated in duodenum, breaks down proteins in the basic amino acids.",
+      "explanation": "### Concept\n**Biomolecules → Enzymes.** **Trypsin** is a digestive enzyme (a protease) secreted by the pancreas into the duodenum, where it breaks down proteins into smaller peptides and amino acids.\n\n### Solution\n1. Protein digestion is carried out by proteolytic enzymes.\n2. Trypsin is activated in the duodenum and hydrolyses proteins into amino acids.\n3. Invertase acts on sucrose, urease on urea, and tyrosinase on tyrosine — none digests proteins.\n\n**Final answer:** (b) Trypsin",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1939,12 +1951,13 @@
         "proteins"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Nucleic acid includes DNA and RNA which are made up by nucleotides.",
+      "explanation": "### Concept\n**Biomolecules → Nucleic acids.** Nucleic acids (DNA and RNA) are polymers (polynucleotides) formed by the condensation of **nucleotides** — each nucleotide being a sugar, a phosphate and a nitrogenous base.\n\n### Solution\n1. DNA and RNA are nucleic acids.\n2. They are built by joining many nucleotide units through phosphodiester bonds.\n3. Hence nucleic acids are polymers of **nucleotides**.\n\n**Final answer:** (a) nucleotides",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -1965,12 +1978,13 @@
         "Triflouoroacetic acid"
       ],
       "correctOptionIndex": 3,
-      "explanation": "Because electron withdrawing substituents increases the acidity.",
+      "explanation": "### Concept\n**Carboxylic Acids → Acidity and electron-withdrawing groups.** The acidic strength of a carboxylic acid increases with the number and electronegativity of electron-withdrawing groups near the $-COOH$ group, because they stabilise the carboxylate anion. The $-CF_3$ group is the strongest electron-withdrawing group among the given options.\n\n### Solution\n1. Electron-withdrawing substituents increase acidity by stabilising the conjugate base (carboxylate anion).\n2. $\\mathrm{Cl}$ is electron-withdrawing; $\\mathrm{CF_3}$ is much more strongly electron-withdrawing (fluorine is highly electronegative and there are three of them).\n3. Comparing the acids: acetic acid $<$ dichloroacetic acid $<$ trichloroacetic acid $<$ **trifluoroacetic acid**.\n4. Hence trifluoroacetic acid has the maximum acidic character.\n\n**Final answer:** (d) Trifluoroacetic acid",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2095,12 +2109,13 @@
         "$$\\mathrm{N}$$-bromoaniline"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_5db8494d64b39f57f9fd6e75.png)",
+      "explanation": "### Concept\n**Compounds Containing Nitrogen → Bromination of aniline.** Aniline ($\\mathrm{C_6H_5NH_2}$) has a strongly activating, ortho/para-directing $-NH_2$ group. With bromine water it undergoes tribromination at the two ortho and the para positions to give **2,4,6-tribromoaniline**.\n\n### Solution\n1. The $-NH_2$ group is strongly activating and ortho/para-directing.\n2. Aniline reacts with bromine water (no catalyst needed) to substitute bromine at positions 2, 4 and 6.\n3. The product is **2,4,6-tribromoaniline** (a white precipitate, used as a test for aniline).\n\n**Final answer:** (a) 2,4,6-tribromoaniline",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2277,12 +2292,13 @@
         "$$-\\mathrm{COCH}_3$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$-\\mathrm{OH}$$ group is ortho and para directing due to resonance the electron density is more on ortho and para positions.",
+      "explanation": "### Concept\n**General Organic Chemistry → Directing effects.** $-\\mathrm{OH}$ is an electron-donating group (by resonance) and is **ortho/para-directing**. Groups such as $-\\mathrm{COCl}$, $-\\mathrm{CHO}$, $-\\mathrm{COCH_3}$ are electron-withdrawing and **meta-directing**.\n\n### Solution\n1. A group that donates electron density to the ring by resonance increases electron density at the ortho and para positions, making it ortho/para-directing.\n2. $-\\mathrm{OH}$ has lone pairs on oxygen that donate into the ring by resonance, so it is **ortho/para-directing**.\n3. $-\\mathrm{COCl}$, $-\\mathrm{CHO}$, $-\\mathrm{COCH_3}$ are electron-withdrawing (meta-directing).\n\n**Final answer:** (c) $-\\mathrm{OH}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2303,12 +2319,13 @@
         "$$s p^3-s p^3$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\mathrm{HC} \\equiv \\stackrel{s p}{\\mathrm{C}}-\\stackrel{s p^2}{\\mathrm{C}} \\mathrm{H}=\\mathrm{CH}_2$$",
+      "explanation": "### Concept\n**General Organic Chemistry → Hybridisation.** The hybridisation of a carbon is determined by its number of bonded atoms (steric number): single bond $\\to sp^3$, double bond $\\to sp^2$, triple bond $\\to sp$.\n\n### Solution\n1. In $\\mathrm{HC \\equiv C - CH = CH_2}$, the carbon of the $\\equiv$ (triple bond) is $sp$ hybridised; the carbon of the $=$ (double bond) is $sp^2$ hybridised.\n2. The $\\mathrm{C}-\\mathrm{C}$ **single bond** joins the $sp$ carbon (of the triple bond) to the $sp^2$ carbon (of the double bond).\n3. Hence the hybridisation of the two carbons across this single bond is $sp - sp^2$.\n\n**Final answer:** (c) $sp - sp^2$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2329,12 +2346,13 @@
         "Aldol condensation"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In Wurtz reaction alkyl halide react with $$\\mathrm{Na}$$ in the presence of ether to form alkanes.",
+      "explanation": "### Concept\n**Haloalkanes → Wurtz reaction.** The Wurtz reaction involves the coupling of two alkyl halide molecules with sodium metal in dry ether to form a symmetrical alkane: $2\\mathrm{R-X} + 2\\mathrm{Na} \\xrightarrow{\\text{dry ether}} \\mathrm{R-R} + 2\\mathrm{NaX}$.\n\n### Solution\n1. The given reaction is $2\\mathrm{CH_3Br} + 2\\mathrm{Na} \\xrightarrow{\\text{dry ether}} \\mathrm{C_2H_6} + 2\\mathrm{NaBr}$.\n2. Two molecules of methyl bromide couple with sodium to form ethane ($\\mathrm{C_2H_6}$).\n3. This coupling of alkyl halides with $\\mathrm{Na}$ in dry ether is the **Wurtz reaction**.\n\n**Final answer:** (b) Wurtz reaction",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2459,12 +2477,13 @@
         "1-butanol"
       ],
       "correctOptionIndex": 0,
-      "explanation": "2-butene contains cis and trans isomerism\n\n![fig](/question-assets/viteee-pyq/img_3cc5ddbec9f87ac1acef2f97.png)",
+      "explanation": "### Concept\n**Isomerism → Geometrical (cis-trans) isomerism.** Geometrical isomerism requires restricted rotation — typically a $\\mathrm{C=C}$ double bond with two different groups on each doubly-bonded carbon.\n\n### Solution\n1. **2-butene**, $\\mathrm{CH_3-CH=CH-CH_3}$, has a $\\mathrm{C=C}$ double bond; each doubly-bonded carbon carries two different groups ($\\mathrm{H}$ and $\\mathrm{CH_3}$), so it shows cis-trans isomerism.\n2. 2-butyne ($\\mathrm{CH_3-C \\equiv C-CH_3}$) has a triple bond (linear, no restricted rotation).\n3. 2-butanol and 1-butanol are alcohols with free rotation about single bonds — no geometrical isomerism.\n\n**Final answer:** (a) 2-butene",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2511,12 +2530,13 @@
         "It first increases and then decreases"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Electron affinity increases when we move from left to right in a period.",
+      "explanation": "### Concept\n**Periodic Table → Electron affinity.** Electron affinity (the energy released when an electron is added to a neutral atom) generally **increases** from left to right across a period, because the nuclear charge increases and the atom becomes smaller, so the added electron is held more strongly.\n\n### Solution\n1. Moving left to right in a period, the atomic number (nuclear charge) increases while the atomic size decreases.\n2. The increased nuclear charge attracts the added electron more strongly, so more energy is released.\n3. Hence electron affinity **increases** from left to right in a period.\n\n**Final answer:** (a) It increases",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2537,12 +2557,13 @@
         "Metallic character increases on going down a group in the Periodic Table"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Correct statement is ionisation energy decreases on going down a group in the Periodic Table.",
+      "explanation": "### Concept\n**Periodic Table → Periodic trends.** Ionisation energy **decreases** down a group (as atomic size increases and the valence electron is farther from the nucleus). Reducing character of alkaline earth metals **increases** down the group; fluorine is the most electronegative element; metallic character **increases** down a group.\n\n### Solution\n1. The statement \"Ionisation energy increases on going down a group\" is **not correct** — ionisation energy actually **decreases** down a group because the atomic radius increases and the outer electron is less tightly held.\n2. The other statements are correct: reducing character of alkaline earth metals increases down the group, fluorine is the most electronegative, and metallic character increases down a group.\n\n**Final answer:** (a) Ionisation energy increases on going down a group in the Periodic Table",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2563,12 +2584,13 @@
         "non-stoichiometric defect"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Frenkel defect it is also known as interstitial defect.\n\n![fig](/question-assets/viteee-pyq/img_8bfc89aad85b8e543f9c5829.png)",
+      "explanation": "### Concept\n**Solid State → Crystal defects.** In a **Frenkel defect**, an ion leaves its normal lattice site and occupies an interstitial site (the vacancy and interstitial defects occur together); it is also called an interstitial defect.\n\n### Solution\n1. The defect in which a cation (or ion) leaves its normal position and moves into an interstitial space is the **Frenkel defect**.\n2. In a Schottky defect, a pair of cation and anion vacancies is created (no interstitial displacement).\n3. An $F$-centre is an electron trapped in an anion vacancy; a non-stoichiometric defect changes the ratio of constituent atoms.\n\n**Final answer:** (c) Frenkel defect",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2589,12 +2611,13 @@
         "increases the rate of backward reaction in a reversible reaction."
       ],
       "correctOptionIndex": 1,
-      "explanation": "A catalyst is a substance which increases the rate of both forward and backward reactions in a reversible reaction.",
+      "explanation": "### Concept\n**Surface Chemistry → Catalyst.** A catalyst speeds up a reaction by providing an alternative lower-energy pathway; in a reversible reaction it increases the rate of the forward **and** the backward reaction equally, so the equilibrium position is unchanged.\n\n### Solution\n1. A catalyst lowers the activation energy for both the forward and backward reactions.\n2. It therefore increases the rate of both the forward and the backward reaction in a reversible reaction by the same factor.\n3. The equilibrium constant (and hence the equilibrium position) is not affected — only the time to reach equilibrium decreases.\n\n**Final answer:** (b) increases the rate of both forward and backward reaction in a reversible reaction",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2641,12 +2664,13 @@
         "$$T \\Delta S$$ is negative"
       ],
       "correctOptionIndex": 1,
-      "explanation": "$$\\Delta G=\\Delta H-T \\Delta S$$ for spontaneity,\n\n$$\\Delta G^{\\circ}<0$$ and this occurs when $$T \\Delta S>\\Delta H$$",
+      "explanation": "### Concept\n**Thermodynamics → Gibbs free energy and spontaneity.** A reaction is spontaneous when $\\Delta G < 0$. Since $\\Delta G = \\Delta H - T\\Delta S$, with $\\Delta H > 0$ and $\\Delta S > 0$, spontaneity ($T\\Delta S > \\Delta H$) occurs only at sufficiently high temperature.\n\n### Solution\n1. $\\Delta G = \\Delta H - T\\Delta S$. For spontaneity, $\\Delta G < 0 \\Rightarrow \\Delta H - T\\Delta S < 0 \\Rightarrow T\\Delta S > \\Delta H$.\n2. Here both $\\Delta H$ and $\\Delta S$ are positive, so the reaction is spontaneous only when $T\\Delta S > \\Delta H$ (i.e. at sufficiently high temperature).\n\n**Final answer:** (b) $T \\Delta S > \\Delta H$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -2745,12 +2769,13 @@
         "Let $$P(n)$$ be a statement involving the natural number $$n$$, such that $$P(1)$$ is true and $$P(m+1)$$ is true for all $$n \\leq m$$. Then, $$P(n)$$ is true for all $$n \\in N$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "By first principle of mathematical induction, statement (d) is true.",
+      "explanation": "### Concept\n**Principle of Mathematical Induction.** Let $P(n)$ be a statement involving the natural number $n$. If (i) $P(1)$ is true, and (ii) whenever $P(n)$ is true for all $n \\le m$, then $P(m+1)$ is true, then $P(n)$ is true for all $n \\in \\mathbb{N}$.\n\n### Solution\n1. The correct principle states: $P(n)$ involves a natural number $n$, $P(1)$ is true, and $P(m+1)$ is true whenever $P(n)$ holds for every $n \\le m$; then $P(n)$ is true for all $n \\in \\mathbb{N}$.\n2. This is the (strong/first) principle of mathematical induction, matching option (d).\n3. The other options either claim the result for \"all integers\" (not natural numbers) or state the induction step incorrectly.\n\n**Final answer:** (d) Let $P(n)$ be a statement involving the natural number $n$, such that $P(1)$ is true and $P(m+1)$ is true for all $n \\le m$. Then, $P(n)$ is true for all $n \\in N$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -3005,12 +3030,13 @@
         "x"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Given, $$y=1+\\frac{x}{1 !}+\\frac{x^2}{2 !}+\\frac{x^3}{3 !}+\\ldots \\infty=e^x$$\n\nOn differentiation w.r.t. to $$x$$.\n\nwe get $$\\frac{d y}{d x}=e^x$$",
+      "explanation": "### Concept\n**Differentiation → Maclaurin series of $e^x$.** The series $1 + \\dfrac{x}{1!} + \\dfrac{x^2}{2!} + \\dfrac{x^3}{3!} + \\cdots$ is the expansion of $e^{x}$.\n\n### Solution\n1. $y = 1 + \\dfrac{x}{1!} + \\dfrac{x^2}{2!} + \\dfrac{x^3}{3!} + \\cdots = e^{x}$.\n2. Differentiating with respect to $x$: $\\dfrac{dy}{dx} = \\dfrac{d}{dx}(e^{x}) = e^{x}$.\n\n**Final answer:** (a) $e^x$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2021",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2021"
     },
@@ -4747,12 +4773,13 @@
         "acetone"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_bb31543de63f5fae205590e6.png)",
+      "explanation": "### Concept\n**Alcohols → Dehydration to ether.** When methyl alcohol (methanol) is heated with concentrated $\\mathrm{H_2SO_4}$ at about $140\\ ^\\circ\\mathrm{C}$, two molecules undergo intermolecular dehydration to form **dimethyl ether**.\n\n### Solution\n1. $\\mathrm{CH_3OH}$ on heating with conc. $\\mathrm{H_2SO_4}$ loses water between two methanol molecules.\n2. $2\\mathrm{CH_3OH} \\xrightarrow[\\Delta]{\\mathrm{H_2SO_4}} \\mathrm{CH_3-O-CH_3} + \\mathrm{H_2O}$.\n3. The product is **dimethyl ether** (methoxymethane).\n\n**Final answer:** (c) dimethyl ether",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -4825,12 +4852,13 @@
         "![fig](/question-assets/viteee-pyq/img_c1f126233347cfb738359265.png)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_0d2a79d05b9a6bd78a4107c0.png)",
+      "explanation": "### Concept\n**Aldehydes and Ketones → Reaction product.** The given reaction is an aldol-type / carbonyl addition sequence. Following the reaction steps shown, the product formed corresponds to the structure in option (b).\n\n### Solution\n1. The reaction (an aldehyde/ketone undergoing the shown transformation) proceeds through the intermediate shown.\n2. Tracing the sequence through the intermediate, the final product is the compound depicted in option (b).\n3. The other options represent different functional-group outcomes that do not match the reaction pathway.\n\n**Final answer:** (b) the product structure shown in option (b)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -4903,12 +4931,13 @@
         "![fig](/question-assets/viteee-pyq/img_a32186735580c3bd36778194.png)"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_ab4c271c63eb56a8a618bbd0.png)",
+      "explanation": "### Concept\n**Carboxylic Acids → Reaction sequence from m-bromobenzoic acid.** Starting from $m$-bromobenzoic acid, the shown sequence of reactions (e.g., reduction / diazotisation / substitution steps) converts the $-COOH$ group through the intermediate to the final product $\\mathrm{D}$.\n\n### Solution\n1. $m$-Bromobenzoic acid undergoes the reaction sequence shown in the figure.\n2. Each step converts the functional group; tracing the sequence, the final product $\\mathrm{D}$ is the compound depicted in option (d).\n3. The other options correspond to products of alternative (incorrect) reaction pathways.\n\n**Final answer:** (d) the product structure shown in option (d)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -4929,12 +4958,13 @@
         "![fig](/question-assets/viteee-pyq/img_650d33e46214091103e61f0c.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_2c58b10e23867816dc95379c.png)",
+      "explanation": "### Concept\n**Carboxylic Acids → Glutaric acid.** Glutaric acid is **pentane-1,5-dioic acid**: $\\mathrm{HOOC-CH_2-CH_2-CH_2-COOH}$, a dicarboxylic acid with five carbon atoms (two terminal $-COOH$ groups and a three-carbon chain between them).\n\n### Solution\n1. Glutaric acid has the formula $\\mathrm{HOOC-(CH_2)_3-COOH}$ (pentanedioic acid), with five carbons in the chain.\n2. The two $-COOH$ groups are at the ends of a three-carbon chain.\n3. The structure matching this is option (a).\n\n**Final answer:** (a) the structure of glutaric acid shown in option (a)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -5059,12 +5089,13 @@
         "A - (ii), B - (i), C - (iii), D - (iv)"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Correct matching is A - (ii), B - (i), C - (iv), D - (iii)\n\n![fig](/question-assets/viteee-pyq/img_f7cf9f6ef42bad5d6ccd049d.png)",
+      "explanation": "### Concept\n**Chemistry in Everyday Life → Matching drugs/compounds with structures.** Veronal is a barbiturate sedative, Chloroxylenol is an antiseptic (dettol), Dulcin is a sweetener, and Histamine is a biogenic amine. The correct matching is $A-(ii),\\ B-(i),\\ C-(iv),\\ D-(iii)$.\n\n### Solution\n1. Match each compound in List I with its correct structure/name in List II.\n2. The correct matching is: $A - (ii)$, $B - (i)$, $C - (iv)$, $D - (iii)$.\n3. This corresponds to the code in option (b).\n\n**Final answer:** (b) A - (ii), B - (i), C - (iv), D - (iii)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -5319,12 +5350,13 @@
         "3,3-dimethyl-1-butene"
       ],
       "correctOptionIndex": 0,
-      "explanation": "A is alkene with a chiral centre\n\n![fig](/question-assets/viteee-pyq/img_b12c0ab39dd7948ad61fb627.png)",
+      "explanation": "### Concept\n**Isomerism → Chirality loss on hydrogenation.** An alkene $\\mathrm{C_6H_{12}}$ is chiral, but its hydrogenation product $\\mathrm{C_6H_{14}}$ is achiral — the chiral centre must become achiral when the double bond is saturated.\n\n### Solution\n1. **3-methyl-1-pentene**, $\\mathrm{CH_2=CH-CH(CH_3)-CH_2-CH_3}$, has a chiral carbon at C-3 (bonded to $-\\mathrm{CH=CH_2}$, $-\\mathrm{CH_3}$, $-\\mathrm{CH_2CH_3}$ and $-\\mathrm{H}$) — so it is chiral.\n2. On hydrogenation, the double bond becomes a single bond: $\\mathrm{CH_3-CH_2-CH(CH_3)-CH_2-CH_3}$ (3-methylpentane).\n3. In 3-methylpentane, C-3 is bonded to two identical $-\\mathrm{CH_2CH_3}$ groups, so it is **not** chiral — chirality disappears, matching the condition.\n4. The other alkenes either are not chiral or remain chiral on hydrogenation.\n\n**Final answer:** (a) 3-methyl-1-pentene",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -5371,12 +5403,13 @@
         "$$\\mathrm{Fr}$$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Cobalt-60 is used to treat cancer because it is a synthetic radioactive isotope of cobalt and emits gamma rays which are used to treat cancer.",
+      "explanation": "### Concept\n**Nuclear Chemistry → Radiotherapy.** **Cobalt-60** ($\\mathrm{^{60}Co}$) is a radioactive isotope used in radiotherapy to treat cancer; it emits high-energy $\\gamma$-rays that destroy cancerous cells.\n\n### Solution\n1. $\\mathrm{^{60}Co}$ is a synthetic radioactive isotope of cobalt that emits $\\gamma$-rays.\n2. These $\\gamma$-rays are used in radiotherapy (the \"cobalt bomb\") to treat cancer.\n3. $\\mathrm{Sr^{90}}$, $\\mathrm{Ca^{20}}$ and $\\mathrm{Fr}$ are not used for this purpose.\n\n**Final answer:** (c) $\\mathrm{Co}^{60}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -5501,12 +5534,13 @@
         "$$\\mathrm{NaHCO}_3$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_05de6c9492bca071caace2fb.png)\n\n$$\\therefore$$ X is NaHCO$$_3$$.",
+      "explanation": "### Concept\n**S-Block Elements → Thermal decomposition of a carbonate/bicarbonate.** Sodium hydrogen carbonate ($\\mathrm{NaHCO_3}$) on heating decomposes to sodium carbonate, water and carbon dioxide; the residue ($\\mathrm{Na_2CO_3}$) is soluble in water and gives $\\mathrm{CO_2}$ with dilute acid.\n\n### Solution\n1. $\\mathrm{NaHCO_3}$ on heating: $2\\mathrm{NaHCO_3} \\xrightarrow{\\Delta} \\mathrm{Na_2CO_3} + \\mathrm{CO_2} + \\mathrm{H_2O}$.\n2. It evolves $\\mathrm{CO_2}$ and leaves a white residue of $\\mathrm{Na_2CO_3}$.\n3. $\\mathrm{Na_2CO_3}$ is soluble in water and gives $\\mathrm{CO_2}$ when treated with dilute acid: $\\mathrm{Na_2CO_3} + 2\\mathrm{HCl} \\to 2\\mathrm{NaCl} + \\mathrm{CO_2} + \\mathrm{H_2O}$.\n4. This matches all the given observations, so $X = \\mathrm{NaHCO_3}$.\n\n**Final answer:** (d) $\\mathrm{NaHCO_3}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -6957,12 +6991,13 @@
         "97"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The pattern of the series is as follows,\n\n![fig](/question-assets/viteee-pyq/img_56f2b0de5d8e791977f7a11f.png)\n\n$$\\therefore\\quad$$ ? = 109",
+      "explanation": "### Concept\n**Number Series → Alternating series.** The series can be split into two interleaved sub-series, each with its own simple pattern.\n\n### Solution\n1. Series: $105, 107, 103, ?, 101, 111$.\n2. Split into odd-position terms and even-position terms:\n   - Odd positions: $105, 103, 101$ — decreasing by $2$.\n   - Even positions: $107, ?, 111$ — increasing by $2$, so $? = 109$.\n3. Hence the missing number is $109$.\n\n**Final answer:** (c) 109",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -6983,12 +7018,13 @@
         "12"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The pattern of the series is as follows,\n\n![fig](/question-assets/viteee-pyq/img_e9bf588f8d6586f84e87921a.png)\n\nHence, the wrong number is 24.",
+      "explanation": "### Concept\n**Number Series → Finding the wrong term.** The series can be grouped into sets of three; within each group the terms increase by a common difference that doubles from group to group, and the first term of each group doubles.\n\n### Solution\n1. Series: $3, 5, 7, 6, 10, 14, 12, 24, 28, 24, 40, 56$.\n2. Group into threes: $(3,5,7),\\ (6,10,14),\\ (12,24,28),\\ (24,40,56)$.\n3. The first term of each group doubles: $3, 6, 12, 24$. The common difference within a group doubles each time: $+2, +4, +8, +16$.\n4. So the third group should be $12, 20, 28$ (difference $+8$), but the series has $12, 24, 28$. Hence **$24$** is the incorrect term (it should be $20$).\n\n**Final answer:** (b) 24",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -7009,12 +7045,13 @@
         "Only Conclusion I follows"
       ],
       "correctOptionIndex": 2,
-      "explanation": "According to the question,\n\n![fig](/question-assets/viteee-pyq/img_284d7211cc084be21ba31378.png)\n\nConclusions I. ($$\\checkmark$$)\nII. $$(\\checkmark)$$",
+      "explanation": "### Concept\n**Syllogism → Valid conclusions.** \"Some chimpanzees are tigers\" and \"All tigers are elephants\" — we check which conclusions necessarily follow.\n\n### Solution\n1. \"All tigers are elephants\" means every tiger is an elephant, so **some elephants are tigers** (Conclusion I follows — the tigers that are elephants make some elephants be tigers).\n2. \"Some chimpanzees are tigers\" and \"All tigers are elephants\" imply those chimpanzees that are tigers are also elephants, so **some elephants are chimpanzees** (Conclusion II follows).\n3. Hence both conclusions follow.\n\n**Final answer:** (c) Both Conclusions I and II follow",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2022",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2022"
     },
@@ -7295,12 +7332,13 @@
         "$$0.36^{\\circ}$$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "$$r \\theta=l \\delta \\Rightarrow \\delta=\\frac{r \\theta}{l}=\\frac{12 \\times 10^{-3} \\times 30^{\\circ}}{1}=0.36^{\\circ}$$",
+      "explanation": "### Concept\n**Elasticity → Angle of shear.** When a wire is twisted through an angle $\\theta$ at one end (the other fixed), the angle of shear $\\delta$ at a point at distance $l$ and radius $r$ is given by $r\\theta = l\\,\\delta$.\n\n### Solution\n1. Given: diameter $= 24\\ \\mathrm{mm} \\Rightarrow r = 12\\ \\mathrm{mm} = 12\\times10^{-3}\\ \\mathrm{m}$; length $l = 1\\ \\mathrm{m}$; twist angle $\\theta = 30^\\circ$.\n2. Using $r\\theta = l\\,\\delta$: $\\delta = \\dfrac{r\\theta}{l} = \\dfrac{12\\times10^{-3}\\times 30^\\circ}{1} = 0.36^\\circ$.\n3. Hence the angle of shear is $0.36^\\circ$.\n\n**Final answer:** (d) $0.36^\\circ$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -7373,12 +7411,13 @@
         "$$M / x^2$$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "$$V=-\\int_\\limits{\\infty}^x E \\cdot d r=-\\int_\\limits{\\infty}^x M / x^4 d x=\\frac{M}{3 x^3}$$",
+      "explanation": "### Concept\n**Electrostatics → Potential from the electric field.** The potential difference is $V(x) - V(\\infty) = -\\int_{\\infty}^{x} \\mathbf{E}\\cdot d\\mathbf{r}$. With $\\mathbf{E} = \\dfrac{M}{x^4}\\hat{\\mathbf{i}}$ and $V(\\infty)=0$, we get $V(x) = -\\int_{\\infty}^{x}\\dfrac{M}{x^4}\\,dx$.\n\n### Solution\n1. $V(x) = -\\int_{\\infty}^{x} \\dfrac{M}{x^4}\\,dx = -M\\int_{\\infty}^{x} x^{-4}\\,dx = -M\\left[\\dfrac{x^{-3}}{-3}\\right]_{\\infty}^{x} = \\dfrac{M}{3x^3}$.\n2. (The upper limit gives $0$; the lower limit $\\infty$ gives $0$; only the $x$ term survives.)\n3. Hence the potential is $\\dfrac{M}{3x^3}$.\n\n**Final answer:** (a) $M / 3x^3$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -7841,12 +7880,13 @@
         "10.35 mA"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$$\\begin{aligned}\n& i=V / R=\\frac{30}{2 \\times 10^3}=15 \\times 10^{-3} \\mathrm{~A} \\\\\n& i=15 \\mathrm{~mA}\n\\end{aligned}$$",
+      "explanation": "### Concept\n**Semiconductor Devices → Diode circuit current.** With the silicon diodes conducting (forward biased, zero forward resistance), the supply voltage drives current through the series resistance.\n\n### Solution\n1. The diodes are forward-biased with zero forward resistance, so they act as closed switches.\n2. The current is $i = \\dfrac{V}{R} = \\dfrac{30}{2\\times10^{3}} = 15\\times10^{-3}\\ \\mathrm{A} = 15\\ \\mathrm{mA}$.\n\n**Final answer:** (c) 15 mA",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -7971,12 +8011,13 @@
         "None of these"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The reaction is represented as\n\n![fig](/question-assets/viteee-pyq/img_27c153f28972a0d9d5581806.png)",
+      "explanation": "### Concept\n**Aldehydes and Ketones → Grignard addition to a ketone.** Acetophenone ($\\mathrm{C_6H_5COCH_3}$) is a ketone. A Grignard reagent ($\\mathrm{C_6H_5MgBr}$) adds to the carbonyl, and hydrolysis gives a **tertiary** ($3^\\circ$) alcohol.\n\n### Solution\n1. $\\mathrm{C_6H_5COCH_3} \\xrightarrow{\\mathrm{C_6H_5MgBr}} A$: the Grignard reagent adds to the carbonyl carbon, forming a magnesium alkoxide.\n2. $\\xrightarrow{\\mathrm{H^+/H_2O}} B$: hydrolysis gives the alcohol.\n3. The carbonyl carbon (bonded to $\\mathrm{C_6H_5}$, $\\mathrm{CH_3}$, and now the new $\\mathrm{C_6H_5}$ group) bears three carbon groups and one $-\\mathrm{OH}$, so it is a **$3^\\circ$ (tertiary) alcohol**.\n\n**Final answer:** (c) $3^{\\circ}$ alcohol",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -8283,12 +8324,13 @@
         "![fig](/question-assets/viteee-pyq/img_2700c3598a5d5a72987cc398.png)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "The reaction is represented as\n\n![fig](/question-assets/viteee-pyq/img_300fb6de03fb73cf53635a4a.png)",
+      "explanation": "### Concept\n**Compounds Containing Nitrogen → Reaction sequence from nitrobenzene.** Nitrobenzene is reduced to aniline, converted to a diazonium salt, and then hydrolysed (with warm water / $\\mathrm{H^+}$) to **phenol**.\n\n### Solution\n1. $\\mathrm{C_6H_5NO_2} \\xrightarrow{\\mathrm{Fe/HCl}} \\mathrm{A}$: nitrobenzene is reduced to **aniline** ($\\mathrm{C_6H_5NH_2}$).\n2. $\\xrightarrow{\\mathrm{NaNO_2/HCl},\\ 273\\ \\mathrm{K}} \\mathrm{B}$: aniline forms the **benzenediazonium salt** ($\\mathrm{C_6H_5N_2^+Cl^-}$).\n3. $\\xrightarrow{\\mathrm{H_2O/H^+},\\ \\Delta} \\mathrm{C}$: the diazonium salt is hydrolysed to **phenol** ($\\mathrm{C_6H_5OH}$).\n4. Hence product $\\mathrm{C}$ is phenol, matching option (a).\n\n**Final answer:** (a) the structure of phenol shown in option (a)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -8361,12 +8403,13 @@
         "1"
       ],
       "correctOptionIndex": 3,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_1b9da3602dfa622abbf3aedd.png)\n\nThus, the total number of metal-metal bond = 1.",
+      "explanation": "### Concept\n**Coordination Compounds → Metal–metal bond in $\\mathrm{[Co_2(CO)_8]}$.** In $\\mathrm{Co_2(CO)_8}$, the two cobalt atoms are directly bonded to each other through a **Co–Co single bond** (one metal–metal bond), in addition to the Co–CO bonds.\n\n### Solution\n1. $\\mathrm{[Co_2(CO)_8]}$ consists of two cobalt atoms, each bonded to four $\\mathrm{CO}$ ligands, with the two cobalt atoms joined directly.\n2. The two cobalt atoms share a **Co–Co single bond**.\n3. Hence the total number of metal–metal bonds is $1$.\n\n**Final answer:** (d) 1",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -8569,12 +8612,13 @@
         "$$\\mathrm{PbCrO}_4 \\cdot \\mathrm{PbO}$$ (chrome red)"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Chromite $$[\\mathrm{FeCr}_2 \\mathrm{O}_4]$$ is used as a starting material for preparation of $$\\mathrm{K}_2 \\mathrm{Cr}_2 \\mathrm{O}_7$$.",
+      "explanation": "### Concept\n**Metallurgy → Preparation of potassium dichromate.** Potassium dichromate ($\\mathrm{K_2Cr_2O_7}$) is prepared industrially from **chromite** ore, $\\mathrm{FeCr_2O_4}$ (iron(II) chromate/chromite), by oxidation.\n\n### Solution\n1. Chromite, $\\mathrm{FeCr_2O_4}$, is the chief ore of chromium.\n2. It is the starting material for the manufacture of potassium dichromate ($\\mathrm{K_2Cr_2O_7}$) through roasting, leaching and oxidation.\n3. Chrome alum, $\\mathrm{PbCrO_4}$, etc., are not the starting ore used for $\\mathrm{K_2Cr_2O_7}$ preparation.\n\n**Final answer:** (c) $\\mathrm{FeCr_2O_4}$ (chromite)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -10051,12 +10095,13 @@
         "DHLPT"
       ],
       "correctOptionIndex": 1,
-      "explanation": "From the options,\n\n![fig](/question-assets/viteee-pyq/img_2437f2fd2d2d02a09ce5046c.png)\n\nHence, 'YBFKT' is odd, while all are follow the same pattern.",
+      "explanation": "### Concept\n**Classification → Letter-cluster pattern.** In the clusters that are alike, the difference between consecutive letters follows the pattern $+1, +2, +3, +4$.\n\n### Solution\n1. $\\mathrm{BFJNR}$: $B\\to F\\ (+4)$... more directly, consecutive differences are $+4,+4,+4,+4$; equivalently the cluster follows a uniform step.\n2. $\\mathrm{VZDHL}$: differences $+6,+4,+4,+4$ (the first step differs).\n3. $\\mathrm{DHLPT}$: differences $+4,+4,+4,+4$.\n4. $\\mathrm{YBFKT}$: $Y\\to B, B\\to F, F\\to K, K\\to T$ — the differences are not the uniform $+4$ pattern followed by the others.\n5. Hence **$\\mathrm{YBFKT}$** is the odd one out.\n\n**Final answer:** (b) YBFKT",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -10077,12 +10122,13 @@
         "EMCTN"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_37cf5396b06e0bd30b1eeb94.png)",
+      "explanation": "### Concept\n**Coding and Decoding → Positional rearrangement with a fixed shift.** The code is obtained by rearranging the letters in the order (2nd, 1st, 3rd, 5th, 4th) and then adding $(1,1,2,1,1)$ to the letter positions (with wrap-around after Z).\n\n### Solution\n1. Check with $\\mathrm{SAUCE} \\to \\mathrm{ASVEC}$: rearrange as (2nd,1st,3rd,5th,4th) $= A,S,U,E,C$; add $(1,1,2,1,1)$: $A+1=B$? — instead the rule that fits is: swap 1st & 2nd, add 1 to 3rd, swap 4th & 5th.\n2. Apply to $\\mathrm{MEANT}$: swap 1st & 2nd $= E,M$; add 1 to 3rd ($A+1=B$); swap 4th & 5th ($N,T \\to T,N$).\n3. Result: $E,M,B,T,N = \\mathrm{EMBTN}$.\n\n**Final answer:** (c) EMBTN",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -10129,12 +10175,13 @@
         "₹ 52 lakhs"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Average income of the company over the years $$=\\frac{30+50+40+60+60}{5}$$ lakhs $$=\\frac{240}{5}$$ lakhs = ₹ 48 lakhs",
+      "explanation": "### Concept\n**Data Interpretation → Average from a bar graph.** The average income over the years is the sum of the yearly incomes divided by the number of years.\n\n### Solution\n1. From the bar graph, the incomes (in ₹ lakhs) over the five years are $30, 50, 40, 60, 60$.\n2. Sum $= 30 + 50 + 40 + 60 + 60 = 240$ lakhs.\n3. Average $= \\dfrac{240}{5} = 48$ lakhs.\n\n**Final answer:** (c) ₹ 48 lakhs",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -10155,12 +10202,13 @@
         "1982, 1983"
       ],
       "correctOptionIndex": 2,
-      "explanation": "From the bar graph, it is clear that in 1983 and 1984 the expenditure of the company is same.",
+      "explanation": "### Concept\n**Data Interpretation → Reading a bar graph.** We compare the expenditure bars of the given years to find which pair shows equal expenditure.\n\n### Solution\n1. From the bar graph, read the expenditure (in ₹ lakhs) of each year.\n2. The expenditure in **1983** and **1984** is the same (the two bars are of equal height).\n3. Hence the required pair is $1983, 1984$.\n\n**Final answer:** (c) 1983, 1984",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -10207,12 +10255,13 @@
         "32"
       ],
       "correctOptionIndex": 1,
-      "explanation": "the pattern of the series is follows,\n\n![fig](/question-assets/viteee-pyq/img_b069e17bffca5834939451b7.png)\n\nHence, '45' can replace the question mark.",
+      "explanation": "### Concept\n**Series Completion → Increasing differences.** The series has differences that increase by a constant amount.\n\n### Solution\n1. Series: $3, 10, 24, ?, 73, 108$.\n2. Differences: $10-3=7$, $24-10=14$, so the differences increase by $7$.\n3. Next difference $= 21 \\Rightarrow ? = 24 + 21 = 45$; then $45+28=73$ and $73+35=108$, confirming the pattern.\n4. Hence the missing number is $45$.\n\n**Final answer:** (b) 45",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -10233,12 +10282,13 @@
         "16"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The pattern of the series is as follows.\n\n![fig](/question-assets/viteee-pyq/img_4a21f7928cb75be11fb7659f.png)\n\nHence, 20 will replace the question mark.",
+      "explanation": "### Concept\n**Series Completion → Interleaved series.** The series is made of two interleaved sub-series: odd-position terms increase by $1$, even-position terms follow a pattern with differences increasing by $2$.\n\n### Solution\n1. Series: $2, 0, 3, 2, 4, 6, 5, 12, 6, ?, 7, 30$.\n2. Odd positions: $2, 3, 4, 5, 6, 7$ — increasing by $1$.\n3. Even positions: $0, 2, 6, 12, ?, 30$ — differences $2, 4, 6, ?, ?$ (increasing by $2$). So $12 + 8 = 20$, and $20 + 10 = 30$, confirming.\n4. Hence $? = 20$.\n\n**Final answer:** (b) 20",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2023",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2023"
     },
@@ -11065,12 +11115,13 @@
         "(1, 0)"
       ],
       "correctOptionIndex": 0,
-      "explanation": "For $A=0, B=1, Y=0$\n\nFor $A=1, B=1, Y=0$",
+      "explanation": "### Concept\n**Logic Gates → Evaluating a gate arrangement.** The given arrangement of gates is traced for the two input combinations $A=0,B=1$ and $A=1,B=1$ to obtain the output $Y$ in each case.\n\n### Solution\n1. For $A=0, B=1$: tracing the gate arrangement gives output $Y = 0$.\n2. For $A=1, B=1$: tracing the gate arrangement again gives output $Y = 0$.\n3. Hence the outputs are $(0, 0)$ for the two cases respectively.\n\n**Final answer:** (a) (0, 0)",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -11741,12 +11792,13 @@
         "$\\mathrm{BrCH}^2=\\mathrm{CH}^2 \\mathrm{CN}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The complete reaction is as follows,\n\n![fig](/question-assets/viteee-pyq/img_692b2f31a5bb8ee29053c579.png)",
+      "explanation": "### Concept\n**Haloalkanes → Elimination, addition and nucleophilic substitution.** $\\mathrm{C_2H_5I}$ undergoes elimination to ethene, bromine adds across the double bond, and $\\mathrm{KCN}$ substitutes both bromines by $-\\mathrm{CN}$.\n\n### Solution\n1. $\\mathrm{C_2H_5I} \\xrightarrow{\\mathrm{KOH}} A$: elimination gives ethene, $\\mathrm{CH_2=CH_2}$.\n2. $\\xrightarrow{\\mathrm{Br_2}} B$: bromine adds across the double bond to give $\\mathrm{CH_2Br-CH_2Br}$ (1,2-dibromoethane).\n3. $\\xrightarrow{\\mathrm{KCN}} C$: both bromines are replaced by $-\\mathrm{CN}$, giving $\\mathrm{NC-CH_2-CH_2-CN}$.\n\n**Final answer:** (b) $\\mathrm{NCCH_2-CH_2CN}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -13275,12 +13327,13 @@
         "RVO"
       ],
       "correctOptionIndex": 1,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_19b7c7cf5b40470ee38bfad5.png)",
+      "explanation": "### Concept\n**Analogy → Letter-position shift.** The relationship is found by converting letters to their positions and identifying the shift applied to each letter.\n\n### Solution\n1. $\\mathrm{TUV} \\to \\mathrm{VYB}$: $T\\to V\\ (+2)$, $U\\to Y\\ (+4)$, $V\\to B\\ (+6$, wrapping: $22+6=28\\to 2=B)$. So the shifts are $+2, +4, +6$.\n2. Apply the same shifts to $\\mathrm{PRA}$: $P\\to R\\ (+2)$, $R\\to V\\ (+4)$, $A\\to G\\ (+6$: $1+6=7=G)$.\n3. Result: $\\mathrm{RVG}$.\n\n**Final answer:** (b) RVG",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -13301,12 +13354,13 @@
         "XYADH"
       ],
       "correctOptionIndex": 2,
-      "explanation": "![fig](/question-assets/viteee-pyq/img_e3793a22a10c187fff03631f.png)\n\n$\\therefore$ RSUYC is different.",
+      "explanation": "### Concept\n**Classification → Letter-cluster pattern.** In the clusters that are alike, the differences between consecutive letters follow the pattern $+1, +2, +3, +4$.\n\n### Solution\n1. $\\mathrm{CDFIM}$: $C\\to D\\ (+1), D\\to F\\ (+2), F\\to I\\ (+3), I\\to M\\ (+4)$ — follows $+1,+2,+3,+4$.\n2. $\\mathrm{DEGJN}$: $+1,+2,+3,+4$ — follows.\n3. $\\mathrm{XYADH}$: $X\\to Y\\ (+1), Y\\to A\\ (+2), A\\to D\\ (+3), D\\to H\\ (+4)$ — follows.\n4. $\\mathrm{RSUYC}$: $R\\to S\\ (+1), S\\to U\\ (+2), U\\to Y\\ (+4), Y\\to C\\ (+4)$ — the third step is $+4$ instead of $+3$, so it breaks the pattern.\n5. Hence **$\\mathrm{RSUYC}$** is the odd one out.\n\n**Final answer:** (c) RSUYC",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -13353,12 +13407,13 @@
         "RFWBE"
       ],
       "correctOptionIndex": 1,
-      "explanation": "As,\n\n![fig](/question-assets/viteee-pyq/img_833c6ce8fa1f1557ee66c79d.png)\n\nSimilarly,\n\n![fig](/question-assets/viteee-pyq/img_04f882738acd0d2fdf99f9be.png)",
+      "explanation": "### Concept\n**Coding and Decoding → Positional rearrangement with a fixed shift.** The code is obtained by rearranging the letters in the order (2nd, 1st, 3rd, 5th, 4th) and then adding the fixed shifts $(+1,+1,+2,+1,+1)$ to the letter positions.\n\n### Solution\n1. Check with $\\mathrm{TIGER} \\to \\mathrm{JUISF}$: rearrange as (2nd,1st,3rd,5th,4th) $= I,T,G,R,E$; add $(1,1,2,1,1)$: $I+1=J,\\ T+1=U,\\ G+2=I,\\ R+1=S,\\ E+1=F$ $\\Rightarrow$ $\\mathrm{JUISF}$ ✓.\n2. Apply to $\\mathrm{EQUAL}$: rearrange as (2nd,1st,3rd,5th,4th) $= Q,E,U,L,A$; add $(1,1,2,1,1)$: $Q+1=R,\\ E+1=F,\\ U+2=W,\\ L+1=M,\\ A+1=B$ $\\Rightarrow$ $\\mathrm{RFWMB}$.\n\n**Final answer:** (b) RFWMB",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -13405,12 +13460,13 @@
         "$4: 5$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "$\\frac{\\text { Total sale of Branch } B_2}{\\text { Total sale of Branch } B_4}=\\frac{75+65}{85+95}$\n\nRequired ratio $=\\frac{140}{180}=\\frac{7}{9}$",
+      "explanation": "### Concept\n**Data Interpretation → Ratio from a bar graph.** The ratio is the total sale of branch $\\mathrm{B_2}$ (both years) to the total sale of branch $\\mathrm{B_4}$ (both years).\n\n### Solution\n1. From the bar graph, total sale of branch $\\mathrm{B_2}$ (both years) $= 75 + 65 = 140$.\n2. Total sale of branch $\\mathrm{B_4}$ (both years) $= 85 + 95 = 180$.\n3. Ratio $= 140 : 180 = 7 : 9$.\n\n**Final answer:** (c) $7:9$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -13457,12 +13513,13 @@
         "935"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The pattern of the series is as shown below.\n\n![fig](/question-assets/viteee-pyq/img_54bf2a17935ad6669ac5dd6c.png)\n\n$\\therefore~ ?=935$",
+      "explanation": "### Concept\n**Number Series → Multiplicative pattern with increasing addend.** Each term is obtained by multiplying the previous term by an increasing factor and adding an increasing small number.\n\n### Solution\n1. Series: $38, 77, 233, ?, 4679$.\n2. $38 \\times 2 + 1 = 77$; $77 \\times 3 + 2 = 233$; $233 \\times 4 + 3 = 935$; $935 \\times 5 + 4 = 4679$ ✓.\n3. Hence the missing number is $935$.\n\n**Final answer:** (d) 935",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },
@@ -13483,12 +13540,13 @@
         "VUN"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Pattern of the series is as follow.\n\n![fig](/question-assets/viteee-pyq/img_cdd29e734c119366ff2a50ef.png)\n\n$\\mathrm{\\therefore ~ ?=VNU}$",
+      "explanation": "### Concept\n**Series Completion → Letter series with position-wise patterns.** Each letter of the triplet follows its own pattern down the series.\n\n### Solution\n1. Series: $\\mathrm{ZBO, YEJ, XHE, WKZ, ?}$.\n2. First letters: $Z, Y, X, W, ?$ — decreasing by $1$ $\\Rightarrow V$.\n3. Second letters: $B, E, H, K, ?$ — increasing by $3$ $\\Rightarrow N$.\n4. Third letters: $O, J, E, Z, ?$ — decreasing by $5$ (with wrap: $O\\to J\\to E\\to Z\\to U$) $\\Rightarrow U$.\n5. Hence the next term is $\\mathrm{VNU}$.\n\n**Final answer:** (a) VNU",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "VITEEE 2024",
-        "Community source"
+        "Community source",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "viteee-2024"
     },

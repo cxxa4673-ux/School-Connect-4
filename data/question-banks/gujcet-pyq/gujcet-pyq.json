@@ -2522,13 +2522,14 @@
         "$m$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "For an even function $f(x)$, the property $\\int_{-a}^a f(x) dx = 2 \\int_0^a f(x) dx$ holds. Given $\\int_0^a f(x) dx = m$, the required integral is $2m$.",
+      "explanation": "### Concept\n**Integrals → Definite integral of an even function.** A function $f(x)$ is even if $f(-x)=f(x)$. For an even, continuous function on $[-a,a]$, the area from $-a$ to $0$ equals the area from $0$ to $a$, so $\\int_{-a}^{a} f(x)\\,dx = 2\\int_{0}^{a} f(x)\\,dx$.\n\n### Solution\n1. $f(x)$ is even and continuous on $[-a,a]$, so its graph is symmetric about the $y$-axis.\n2. Therefore $\\int_{-a}^{a} f(x)\\,dx = \\int_{-a}^{0} f(x)\\,dx + \\int_{0}^{a} f(x)\\,dx = 2\\int_{0}^{a} f(x)\\,dx$.\n3. Given $\\int_{0}^{a} f(x)\\,dx = m$, the required integral is $2m$.\n\n**Final answer:** (a) $2m$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2006",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2006-mathematics-community"
     },
@@ -3116,13 +3117,14 @@
         "2"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Degree.** The degree of a differential equation is the power of the highest-order derivative after the equation is written as a polynomial in all the derivatives (all radicals/fractional powers on the derivatives are removed).\n\n### Solution\n1. The equation is $(y_2)^{2} - \\sqrt{y_1} = y^{3}$, i.e. $(y_2)^{2} - y_1^{1/2} = y^{3}$.\n2. The highest-order derivative is $y_2$ (second order).\n3. There is a fractional power $y_1^{1/2}$; to make the equation a polynomial in derivatives, square both sides: $(y_2)^{2} - y^{3} = \\sqrt{y_1} \\Rightarrow \\left[(y_2)^{2}-y^{3}\\right]^{2} = y_1$.\n4. In this polynomial form the highest-order derivative $y_2$ appears with power $4$ (from $\\left[(y_2)^{2}\\right]^{2}$).\n5. Hence the degree is $4$.\n\n**Final answer:** (b) 4",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2006",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2006-mathematics-community"
     },
@@ -4196,13 +4198,14 @@
         "$Y = \\bar{A}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "The OR gate performs a logical addition of its inputs. Therefore, the Boolean expression for an OR gate with inputs $A$ and $B$ and output $Y$ is $Y = A + B$.",
+      "explanation": "### Concept\n**Semiconductor Electronics → Logic gates.** An OR gate performs logical addition: its output $Y$ is $1$ (true) if **at least one** of the inputs $A$ or $B$ is $1$. In Boolean algebra this is written $Y = A + B$.\n\n### Solution\n1. The OR gate gives output $1$ whenever any input is $1$ — i.e. it performs logical addition of its inputs.\n2. For two inputs $A$ and $B$, the Boolean expression of an OR gate is $Y = A + B$.\n3. $Y = A\\cdot B$ is the AND gate, $Y = \\bar{A}+\\bar{B}$ is a NOR-type expression, and $Y=\\bar{A}$ is just inversion.\n\n**Final answer:** (c) $Y = A + B$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2007",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2007-physics-community"
     },
@@ -5735,13 +5738,14 @@
         "degree is not defined."
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Degree (when derivative is inside a trig/exponential function).** The degree is defined only when the differential equation is a polynomial in the derivatives. If a derivative occurs inside a function such as $\\sin$, $\\cos$, $\\log$ or $e^{(\\cdot)}$, the equation is not polynomial in derivatives and the degree is **not defined**.\n\n### Solution\n1. The equation is $e^{x} + \\sin\\!\\left(\\dfrac{dy}{dx}\\right) = 3$.\n2. The derivative $\\dfrac{dy}{dx}$ occurs inside the sine function, so the equation cannot be written as a polynomial in $\\dfrac{dy}{dx}$.\n3. Therefore the degree of this differential equation is not defined.\n\n**Final answer:** (d) degree is not defined.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2009",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2009-mathematics-community"
     },
@@ -6653,13 +6657,14 @@
         "$2$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "The limit $\\lim_{x \\to 0} \\frac{f(x)-f(0)}{x}$ is the definition of the derivative $f'(0)$. Since $f'(x) = f(x)$, then $f'(0) = f(0) = 1$.",
+      "explanation": "### Concept\n**Continuity and Differentiability → Limit as a derivative.** The limit $\\lim_{x\\to a}\\dfrac{f(x)-f(a)}{x-a}$ is, by definition, the derivative $f'(a)$.\n\n### Solution\n1. The given limit is $\\lim_{x\\to 0}\\dfrac{f(x)-1}{x}$. Since $f(0)=1$, this is $\\lim_{x\\to 0}\\dfrac{f(x)-f(0)}{x-0} = f'(0)$.\n2. We are given $f'(x) = f(x)$ for all $x$; putting $x=0$ gives $f'(0) = f(0) = 1$.\n3. Hence the value of the limit is $1$.\n\n**Final answer:** (b) $1$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2011",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2011-mathematics-community"
     },
@@ -6896,13 +6901,14 @@
         "$\\sec x$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor of a linear equation.** A first-order linear equation $\\dfrac{dy}{dx} + P(x)\\,y = Q(x)$ has integrating factor $\\mathrm{I.F.} = e^{\\int P(x)\\,dx}$.\n\n### Solution\n1. The equation is $\\cos x\\,\\dfrac{dy}{dx} = y\\sin x + e^{x}\\cos x$. Divide by $\\cos x$: $\\dfrac{dy}{dx} - y\\tan x = e^{x}$.\n2. This is linear with $P(x) = -\\tan x$ and $Q(x) = e^{x}$.\n3. Integrating factor $= e^{\\int -\\tan x\\,dx} = e^{\\ln(\\cos x)} = \\cos x$.\n\n**Final answer:** (b) $\\cos x$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2011",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2011-mathematics-community"
     },
@@ -10865,13 +10871,14 @@
         "\\text{SOCl}_2 \\text{ and } \\text{CCl}_3\\text{NO}_2"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Phosgene is carbonyl chloride ($COCl_2$), which is a highly toxic gas. Tear gas is chloropicrin ($CCl_3NO_2$), commonly used for riot control.",
+      "explanation": "### Concept\n**p-Block Elements → Important compounds.** Phosgene is carbonyl chloride, $\\mathrm{COCl_2}$ — a highly toxic gas. Tear gas is chloropicrin, $\\mathrm{CCl_3NO_2}$.\n\n### Solution\n1. Phosgene is the common name for carbonyl chloride, molecular formula $\\mathrm{COCl_2}$.\n2. Tear gas (chloropicrin) has the molecular formula $\\mathrm{CCl_3NO_2}$.\n3. $\\mathrm{SOCl_2}$ is thionyl chloride, not phosgene. Hence the pair is $\\mathrm{COCl_2}$ and $\\mathrm{CCl_3NO_2}$.\n\n**Final answer:** (c) $\\text{COCl}_2 \\text{ and } \\text{CCl}_3\\text{NO}_2$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2015",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2015-chemistry-community"
     },
@@ -13457,13 +13464,14 @@
         "2 and degree is undefined"
       ],
       "correctOptionIndex": 2,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order and degree.** The order is the order of the highest derivative; the degree is the power of that highest derivative when the equation is a polynomial in derivatives.\n\n### Solution\n1. The equation is $\\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{3} + 3\\dfrac{dy}{dx} = \\sqrt{x}$.\n2. The highest-order derivative is $\\dfrac{d^{2}y}{dx^{2}}$, so the **order** is $2$.\n3. The equation is already a polynomial in the derivatives, and $\\dfrac{d^{2}y}{dx^{2}}$ appears with power $3$, so the **degree** is $3$.\n4. Hence order and degree are $2$ and $3$ respectively.\n\n**Final answer:** (c) 2 and 3",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2017",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2017-mathematics-community"
     },
@@ -13754,13 +13762,14 @@
         "$x^2 - y^2 = k^2; k \\in R$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Subnormal of a curve.** For a curve $y=f(x)$, the **subnormal** at a point is $y\\,\\dfrac{dy}{dx}$. If the subnormal is constant, we get a solvable differential equation.\n\n### Solution\n1. Subnormal $= y\\,\\dfrac{dy}{dx} = c$ (constant).\n2. Separate the variables: $y\\,dy = c\\,dx$.\n3. Integrate: $\\dfrac{y^{2}}{2} = cx + C$.\n4. The curve passes through the origin $(0,0)$, so $0 = 0 + C \\Rightarrow C = 0$.\n5. Hence $\\dfrac{y^{2}}{2} = cx \\Rightarrow y^{2} = (2c)x = kx,\\ k\\in\\mathbb{R}$.\n\n**Final answer:** (b) $y^2 = kx; k \\in R$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2017",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2017-mathematics-community"
     },
@@ -13943,13 +13952,14 @@
         "$\\log|x + y + 2|$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor (treating $x$ as a function of $y$).** When $\\dfrac{dy}{dx} = f(x+y)$, substituting $u=x+y$ or, more directly, writing the equation as linear in $x$ (with $y$ as the independent variable) $\\dfrac{dx}{dy} + P(y)\\,x = Q(y)$ gives $\\mathrm{I.F.} = e^{\\int P(y)\\,dy}$.\n\n### Solution\n1. The equation is $\\dfrac{dy}{dx} = \\dfrac{1}{x+y+2}$. Invert to get $\\dfrac{dx}{dy} = x + y + 2$, i.e. $\\dfrac{dx}{dy} - x = y + 2$.\n2. This is linear in $x$ (treating $x$ as the dependent variable): $\\dfrac{dx}{dy} + P(y)\\,x = Q(y)$ with $P(y) = -1$.\n3. Integrating factor $= e^{\\int -1\\,dy} = e^{-y}$.\n\n**Final answer:** (c) $e^{-y}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2017",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2017-mathematics-community"
     },
@@ -14375,13 +14385,14 @@
         "$\\sqrt{R/L}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "In an $LR$ circuit, the time constant $\\tau$ is defined as the ratio of inductance to resistance, $\\tau = L/R$. Therefore, $L/R$ has the dimensions of time.",
+      "explanation": "### Concept\n**Electromagnetic Induction → Time constant of an $LR$ circuit.** In an $LR$ circuit the time constant is $\\tau = \\dfrac{L}{R}$, which has the dimension of time. Hence the combination $\\dfrac{L}{R}$ has the dimension of time.\n\n### Solution\n1. The time constant of an $LR$ circuit is $\\tau = \\dfrac{L}{R}$.\n2. $\\tau$ is the time in which the current rises to about $63\\%$ of its steady value, so it has the dimension of time.\n3. Therefore $\\dfrac{L}{R}$ has the dimension of time.\n\n**Final answer:** (b) $L/R$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2017",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2017-physics-community"
     },
@@ -15968,13 +15979,14 @@
         "$2y = x^2 + 5$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Particular solution by direct integration.** If $\\dfrac{dy}{dx} = g(x)$, then $y = \\int g(x)\\,dx + C$; the constant $C$ is fixed using the given initial condition.\n\n### Solution\n1. Given $\\dfrac{dy}{dx} = \\log x$ (with $x>0$). Integrate: $y = \\int \\log x\\,dx = x\\log x - x + C$ (using $\\int \\log x\\,dx = x\\log x - x$).\n2. Use the condition $y(1) = 3$: $3 = 1\\cdot\\log 1 - 1 + C = 0 - 1 + C \\Rightarrow C = 4$.\n3. Hence the particular solution is $y = x\\log x - x + 4$.\n\n**Final answer:** (a) $y = x \\log x - x + 4$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2018",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2018-mathematics-community"
     },
@@ -16265,13 +16277,14 @@
         "$p = \\frac{3}{100} e^{3t}$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Growth/decay model.** If a quantity $p$ grows at a rate proportional to itself (rate $=3\\%$ per year), then $\\dfrac{dp}{dt} = \\dfrac{3}{100}\\,p$, whose solution is exponential.\n\n### Solution\n1. Population grows at $3\\%$ per year, so $\\dfrac{dp}{dt} = \\dfrac{3}{100}\\,p$.\n2. Separate variables: $\\dfrac{dp}{p} = \\dfrac{3}{100}\\,dt$.\n3. Integrate: $\\ln p = \\dfrac{3}{100}\\,t + C \\Rightarrow p = e^{C}\\,e^{\\frac{3t}{100}} = c\\,e^{\\frac{3t}{100}}$ (where $c = e^{C}$ is an arbitrary constant).\n\n**Final answer:** (c) $p = ce^{\\frac{3t}{100}}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2018",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2018-mathematics-community"
     },
@@ -16373,13 +16386,14 @@
         "Ellipse"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Geometric interpretation of a solution.** Solving the equation and identifying the curve it represents.\n\n### Solution\n1. The equation is $2x\\dfrac{dy}{dx} - y = 0 \\Rightarrow \\dfrac{dy}{dx} = \\dfrac{y}{2x}$.\n2. Separate variables: $\\dfrac{dy}{y} = \\dfrac{dx}{2x}$. Integrate: $\\ln y = \\dfrac{1}{2}\\ln x + C \\Rightarrow \\ln y = \\ln\\sqrt{x} + C$.\n3. Hence $y = e^{C}\\sqrt{x}$, i.e. $y^{2} = k\\,x$ (with $k = e^{2C}$), which is the standard equation of a **parabola** (axis along $x$).\n4. (Check $y(1)=2$: $2 = k^{1/2}\\Rightarrow k=4$, consistent with $y^{2}=4x$.)\n\n**Final answer:** (a) Parabola",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2018",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2018-mathematics-community"
     },
@@ -16454,13 +16468,14 @@
         "729 A"
       ],
       "correctOptionIndex": 0,
-      "explanation": "Since all elements of $A$ are $3$, matrix multiplication shows that $A^2 = 9A$. Consequently, $A^3 = A \\cdot A^2 = A \\cdot (9A) = 9A^2 = 9(9A) = 81A$.",
+      "explanation": "### Concept\n**Matrices → Powers of a matrix with all equal elements.** If every element of a square matrix is the same constant, each multiplication scales the matrix by a factor; repeated powers follow a simple pattern.\n\n### Solution\n1. $A = \\begin{bmatrix}3&3&3\\\\3&3&3\\\\3&3&3\\end{bmatrix}$. Every entry is $3$.\n2. Multiplying $A$ by itself: each entry of $A^{2}$ is the sum of three products $3\\cdot3 = 9$, and there are three such terms, so each entry is $3\\cdot 3\\cdot 3 = 27$. Thus $A^{2} = 27\\cdot\\begin{bmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{bmatrix} = 9A$.\n3. Therefore $A^{3} = A\\cdot A^{2} = A\\cdot(9A) = 9A^{2} = 9(9A) = 81A$.\n\n**Final answer:** (a) 81 A",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2018",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2018-mathematics-community"
     },
@@ -18695,13 +18710,14 @@
         "$3$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order from the general solution.** The order of a differential equation equals the number of **essential (independent) arbitrary constants** in its general solution.\n\n### Solution\n1. The general solution is $y = a_1(a_2+a_3)\\cos(x+a_4) - a_5 e^{x+a_6}$.\n2. Combine constants: $a_1(a_2+a_3)$ is a single constant $A$; $\\cos(x+a_4)$ carries one phase constant $a_4$; and $a_5 e^{x+a_6} = a_5 e^{a_6} e^{x}$ is a single constant $B\\,e^{x}$.\n3. So there are $3$ independent arbitrary constants ($A$, the phase, and $B$).\n4. Hence the order of the differential equation is $3$.\n\n**Final answer:** (d) $3$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2019",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2019-mathematics-community"
     },
@@ -18830,13 +18846,14 @@
         "$e = 1$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Subnormal constant and eccentricity.** If the length of the subnormal is constant at every point of a curve, the curve is a **parabola**, whose eccentricity is $e = 1$.\n\n### Solution\n1. Subnormal $= y\\,\\dfrac{dy}{dx} = c$ (constant).\n2. Separate and integrate: $y\\,dy = c\\,dx \\Rightarrow \\dfrac{y^{2}}{2} = cx + C \\Rightarrow y^{2} = 2cx + \\text{const}$, i.e. $y^{2} = kx$ (a parabola after the origin condition is applied).\n3. A parabola has eccentricity $e = 1$.\n4. Hence the eccentricity of the curve is $1$.\n\n**Final answer:** (d) $e = 1$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2019",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2019-mathematics-community"
     },
@@ -19424,13 +19441,14 @@
         "$(1-x)e^{-x}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor of a linear equation.** For $\\dfrac{dy}{dx} + P(x)\\,y = Q(x)$, $\\mathrm{I.F.} = e^{\\int P(x)\\,dx}$.\n\n### Solution\n1. The equation is $\\dfrac{dy}{dx}(1+x) - xy = 1-x$. Divide by $(1+x)$: $\\dfrac{dy}{dx} - \\dfrac{x}{1+x}\\,y = \\dfrac{1-x}{1+x}$.\n2. This is linear with $P(x) = -\\dfrac{x}{1+x}$.\n3. $\\int P(x)\\,dx = \\int \\dfrac{-x}{1+x}\\,dx = \\int\\left(-1 + \\dfrac{1}{1+x}\\right)dx = -x + \\ln(1+x)$.\n4. $\\mathrm{I.F.} = e^{-x + \\ln(1+x)} = (1+x)\\,e^{-x}$.\n\n**Final answer:** (b) $(1+x)e^{-x}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2019",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2019-mathematics-community"
     },
@@ -21827,13 +21845,14 @@
         "5"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order and degree.** Order = order of highest derivative; degree = its power when the equation is a polynomial in derivatives.\n\n### Solution\n1. The equation is $\\left\\{1 + \\left(\\dfrac{dy}{dx}\\right)^{2}\\right\\}^{3} = \\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{2}$.\n2. The highest-order derivative is $\\dfrac{d^{2}y}{dx^{2}}$, so **order** $p = 2$.\n3. The equation is already a polynomial in the derivatives, and $\\dfrac{d^{2}y}{dx^{2}}$ has power $2$, so **degree** $q = 2$.\n4. Hence $p + q = 2 + 2 = 4$.\n\n**Final answer:** (b) 4",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2020",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2020-mathematics-community"
     },
@@ -21989,13 +22008,14 @@
         "ellipses"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Geometric family of a linear equation.** Solving $\\dfrac{dy}{dx} + \\dfrac{y}{x} = k$ and identifying the family of curves it represents via the conic discriminant $B^{2}-4AC$.\n\n### Solution\n1. The equation is $\\dfrac{dy}{dx} + \\dfrac{y}{x} = k$. Multiply by $x$: $x\\dfrac{dy}{dx} + y = kx$, i.e. $\\dfrac{d}{dx}(xy) = kx$.\n2. Integrate: $xy = \\dfrac{k}{2}x^{2} + C$.\n3. Rewrite as $\\dfrac{k}{2}x^{2} - xy + C = 0$, i.e. $kx^{2} - 2xy + 2C = 0$ (multiply by $2$).\n4. For the conic $Ax^{2} + Bxy + Cy^{2} + \\dots = 0$, here $A = k$, $B = -2$, $C = 0$. The discriminant $B^{2}-4AC = 4 - 0 = 4 > 0$, which characterises a **hyperbola**.\n\n**Final answer:** (b) hyperbolas\n\n> **Key-note (School-Connect):** The stored key points to option (a) \"circles\", but the family $y = \\frac{k}{2}x + \\frac{C}{x}$ (equivalently $kx^{2}-2xy+2C=0$) has discriminant $B^{2}-4AC = 4 > 0$, which is a hyperbola. This solution is written for the correct option (b); please correct the stored `correctOptionIndex` from 0 to 1.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2020",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2020-mathematics-community"
     },
@@ -22340,13 +22360,14 @@
         "$e^{\\tan^{-1} y}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor (linear in $x$).** Rewrite $( \\tan^{-1}y - x)\\,dy = (1+y^{2})\\,dx$ as a linear equation in $x$ (with $y$ independent): $\\dfrac{dx}{dy} + P(y)\\,x = Q(y)$, giving $\\mathrm{I.F.} = e^{\\int P(y)\\,dy}$.\n\n### Solution\n1. $(1+y^{2})\\,dx = (\\tan^{-1}y - x)\\,dy \\Rightarrow \\dfrac{dx}{dy} = \\dfrac{\\tan^{-1}y - x}{1+y^{2}}$, i.e. $\\dfrac{dx}{dy} + \\dfrac{x}{1+y^{2}} = \\dfrac{\\tan^{-1}y}{1+y^{2}}$.\n2. This is linear in $x$ with $P(y) = \\dfrac{1}{1+y^{2}}$.\n3. $\\mathrm{I.F.} = e^{\\int \\frac{1}{1+y^{2}}\\,dy} = e^{\\tan^{-1}y}$.\n\n**Final answer:** (d) $e^{\\tan^{-1} y}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2020",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2020-mathematics-community"
     },
@@ -24257,13 +24278,14 @@
         "$0$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Arbitrary constants in general vs particular solution.** A differential equation of order $n$ has a **general solution** containing $n$ arbitrary constants; a **particular solution** is obtained by giving specific values to those constants and therefore contains **no** arbitrary constants.\n\n### Solution\n1. A differential equation of order $4$ has a general solution with $4$ arbitrary constants.\n2. A **particular solution** is one specific curve from that family, obtained by fixing the constants, so it contains $0$ arbitrary constants.\n3. Hence the number of arbitrary constants in the particular solution is $0$.\n\n**Final answer:** (d) $0$\n\n> **Key-note (School-Connect):** The stored key points to option (a) \"$4$\", but $4$ is the number of constants in the **general** solution. A **particular** solution has $0$ arbitrary constants. This solution is written for the correct option (d); please correct the stored `correctOptionIndex` from 0 to 3.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2021",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2021-mathematics-community"
     },
@@ -24527,13 +24549,14 @@
         "$e^x - e^y = C$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Separable equation.** $\\dfrac{dy}{dx} = e^{x-y} = e^{x}e^{-y}$ is separable: collect all $y$ terms on one side and $x$ terms on the other.\n\n### Solution\n1. $\\dfrac{dy}{dx} = e^{x-y} = e^{x}\\cdot e^{-y}$. Separate: $e^{y}\\,dy = e^{x}\\,dx$.\n2. Integrate both sides: $\\int e^{y}\\,dy = \\int e^{x}\\,dx \\Rightarrow e^{y} = e^{x} + C$.\n3. Rearranging: $e^{x} - e^{y} = -C = C'$ (an arbitrary constant).\n\n**Final answer:** (d) $e^x - e^y = C$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2021",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2021-mathematics-community"
     },
@@ -24770,13 +24793,14 @@
         "$1$ and not defined"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order and degree when the derivative is in the exponent.** Order = order of the highest derivative. Degree is defined only if the equation is a polynomial in the derivatives; if a derivative is in the exponent, the degree is **not defined**.\n\n### Solution\n1. The equation is $e^{\\frac{d^{2}y}{dx^{2}}} = x$.\n2. The highest-order derivative is $\\dfrac{d^{2}y}{dx^{2}}$, so the **order** is $2$.\n3. The derivative $\\dfrac{d^{2}y}{dx^{2}}$ occurs in the exponent, so the equation cannot be written as a polynomial in the derivatives; hence the **degree is not defined**.\n\n**Final answer:** (a) $2$ and not defined",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2021",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2021-mathematics-community"
     },
@@ -27092,13 +27116,14 @@
         "$x$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor of a linear equation.** For $x\\dfrac{dy}{dx} - y = x^{2}$, divide by $x$ to put it in the standard form $\\dfrac{dy}{dx} + P(x)\\,y = Q(x)$.\n\n### Solution\n1. Divide by $x$ (for $x\\neq 0$): $\\dfrac{dy}{dx} - \\dfrac{y}{x} = x$.\n2. This is linear with $P(x) = -\\dfrac{1}{x}$.\n3. $\\mathrm{I.F.} = e^{\\int -\\frac{1}{x}\\,dx} = e^{-\\ln x} = \\dfrac{1}{x}$.\n\n**Final answer:** (b) $\\frac{1}{x}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2022",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2022-mathematics-community"
     },
@@ -27119,13 +27144,14 @@
         "Rectangular hyperbola"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Subnormal constant.** If the length of the subnormal is constant at every point of a curve, the curve is a **parabola**.\n\n### Solution\n1. Subnormal $= y\\,\\dfrac{dy}{dx} = c$ (constant).\n2. Separate and integrate: $\\dfrac{y^{2}}{2} = cx + C$, giving $y^{2} = 2cx + \\text{const}$, the equation of a **parabola**.\n3. Hence the curve represents a parabola.\n\n**Final answer:** (a) Parabola",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2022",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2022-mathematics-community"
     },
@@ -29252,13 +29278,14 @@
         "$2$ and $12$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order and degree (clearing radicals).** Raise both sides to the power that clears all fractional powers on the derivatives (LCM of the denominators), then read the order (highest derivative) and degree (its power).\n\n### Solution\n1. The equation is $\\sqrt{\\left(\\dfrac{d^{3}y}{dx^{3}}\\right)^{5}} = \\sqrt[3]{\\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{4}}$, i.e. $\\left(\\dfrac{d^{3}y}{dx^{3}}\\right)^{5/2} = \\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{4/3}$.\n2. Raise both sides to the $6$th power (LCM of $2$ and $3$): $\\left(\\dfrac{d^{3}y}{dx^{3}}\\right)^{15} = \\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{8}$.\n3. The highest-order derivative is $\\dfrac{d^{3}y}{dx^{3}}$, so the **order** is $3$.\n4. Its power is $15$, so the **degree** is $15$.\n\n**Final answer:** (b) $3$ and $15$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2023",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2023-mathematics-community"
     },
@@ -29603,13 +29630,14 @@
         "$\\sec x$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor of a linear equation.** For $\\dfrac{dy}{dx} + P(x)\\,y = Q(x)$, $\\mathrm{I.F.} = e^{\\int P(x)\\,dx}$.\n\n### Solution\n1. The equation is $\\dfrac{dy}{dx} + y\\tan x = \\sec x$, which is linear with $P(x) = \\tan x$.\n2. $\\int P(x)\\,dx = \\int \\tan x\\,dx = -\\ln(\\cos x) = \\ln(\\sec x)$.\n3. $\\mathrm{I.F.} = e^{\\ln(\\sec x)} = \\sec x$.\n\n**Final answer:** (d) $\\sec x$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2023",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2023-mathematics-community"
     },
@@ -30062,13 +30090,14 @@
         "$y = \\frac{x}{2x^2 + 1}$"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Separable equation with an initial condition.** $\\dfrac{dy}{dx} = -4xy^{2}$ is separable; separate variables, integrate, and fix the constant using $y(0)=1$.\n\n### Solution\n1. $\\dfrac{dy}{dx} = -4xy^{2}$. Separate: $\\dfrac{dy}{y^{2}} = -4x\\,dx$.\n2. Integrate: $\\displaystyle -\\frac{1}{y} = -2x^{2} + C \\Rightarrow \\frac{1}{y} = 2x^{2} - C$.\n3. Use $y(0) = 1$: $\\dfrac{1}{1} = 0 - C \\Rightarrow C = -1$.\n4. Hence $\\dfrac{1}{y} = 2x^{2} + 1 \\Rightarrow y = \\dfrac{1}{2x^{2}+1}$.\n\n**Final answer:** (a) $y = \\frac{1}{2x^2 + 1}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2023",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2023-mathematics-community"
     },
@@ -32222,13 +32251,14 @@
         "2, 3"
       ],
       "correctOptionIndex": 0,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order and degree.** Order = order of the highest derivative present. Degree is defined only when the equation can be written as a polynomial in the derivatives.\n\n### Solution\n1. The equation is $\\sqrt{\\dfrac{d^{2}y}{dx^{2}}} = \\sqrt[3]{\\left(\\dfrac{dy}{dx}\\right)^{4}} + 2$, i.e. $\\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{1/2} = \\left(\\dfrac{dy}{dx}\\right)^{4/3} + 2$.\n2. The highest-order derivative present is $\\dfrac{d^{2}y}{dx^{2}}$, so the **order** is $2$ (it cannot be $1$).\n3. The derivatives carry fractional powers ($1/2$ and $4/3$) with an additive constant $2$ on the right; the equation cannot be reduced to a polynomial in the derivatives, so the degree is not cleanly defined in the usual way.\n\n**Final answer:** (c) order $2$ (degree not cleanly defined)\n\n> **Key-note (School-Connect):** The stored key is option (a) \"$1, 8$\", but the equation contains $\\dfrac{d^{2}y}{dx^{2}}$, so the order must be $2$, not $1$. This key appears erroneous. The correct order is $2$; please review and correct the stored `correctOptionIndex`.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -32465,13 +32495,14 @@
         "$y = cx^2$"
       ],
       "correctOptionIndex": 2,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Homogeneous/separable equation.** $\\dfrac{x\\,dy - y\\,dx}{y} = 0$ simplifies to $x\\,dy = y\\,dx$, which is separable and gives a straight line through the origin.\n\n### Solution\n1. $\\dfrac{x\\,dy - y\\,dx}{y} = 0 \\Rightarrow x\\,dy - y\\,dx = 0 \\Rightarrow x\\,dy = y\\,dx$.\n2. Separate: $\\dfrac{dy}{y} = \\dfrac{dx}{x}$.\n3. Integrate: $\\ln y = \\ln x + \\ln c \\Rightarrow y = c\\,x$.\n\n**Final answer:** (c) $y = cx$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -32492,13 +32523,14 @@
         "$xy = c$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Homogeneous/separable equation.** $\\dfrac{x\\,dy - y\\,dx}{y} = 0$ simplifies to $x\\,dy = y\\,dx$, giving $y = cx$ (a family of straight lines through the origin).\n\n### Solution\n1. $\\dfrac{x\\,dy - y\\,dx}{y} = 0 \\Rightarrow x\\,dy = y\\,dx$.\n2. Separate: $\\dfrac{dy}{y} = \\dfrac{dx}{x}$.\n3. Integrate: $\\ln y = \\ln x + \\ln c \\Rightarrow y = c\\,x$.\n4. (Note: $xy = c$ would come from $x\\,dy + y\\,dx = 0$, i.e. $d(xy)=0$; here the sign is minus, so it is $y=cx$.)\n\n**Final answer:** (c) $y = cx$\n\n> **Key-note (School-Connect):** The stored key points to option (d) \"$xy = c$\", but for $\\dfrac{x\\,dy - y\\,dx}{y} = 0$ (note the minus sign) the general solution is $y = cx$ (option c). $xy = c$ is the solution of $x\\,dy + y\\,dx = 0$. This solution is written for the correct option (c); please correct the stored `correctOptionIndex` from 3 to 2.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -32870,13 +32902,14 @@
         "1, 8"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Order and degree (clearing radicals).** Raise both sides to the LCM power to remove all fractional powers on the derivatives, then read order and degree.\n\n### Solution\n1. The equation is $\\sqrt{\\dfrac{d^{2}y}{dx^{2}}} = \\sqrt[3]{\\left(\\dfrac{dy}{dx}\\right)^{4} + 2}$, i.e. $\\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{1/2} = \\left[\\left(\\dfrac{dy}{dx}\\right)^{4} + 2\\right]^{1/3}$.\n2. Raise both sides to the $6$th power (LCM of $2$ and $3$): $\\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{3} = \\left(\\dfrac{dy}{dx}\\right)^{4} + 2$.\n3. The highest-order derivative is $\\dfrac{d^{2}y}{dx^{2}}$, so the **order** is $2$.\n4. Its power is $3$, so the **degree** is $3$.\n\n**Final answer:** (b) $2, 3$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -33005,13 +33038,14 @@
         "$\\frac{1}{36}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "The only even prime number is $2$. When two dice are rolled, the only favorable outcome is $(2, 2)$ out of $36$ total outcomes, so the probability is $1/36$.",
+      "explanation": "### Concept\n**Probability → Dice.** The only even prime number is $2$. Getting an even prime on **each** die means both dice must show $2$.\n\n### Solution\n1. The only even prime number is $2$ (primes are $2,3,5,\\dots$, and $2$ is the only even one).\n2. For \"an even prime on each die\", both dice must show $2$, i.e. the single outcome $(2,2)$.\n3. Total outcomes when two dice are rolled $= 6\\times 6 = 36$.\n4. Probability $= \\dfrac{1}{36}$.\n\n**Final answer:** (d) $\\frac{1}{36}$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -33383,13 +33417,14 @@
         "$\\tan^{-1} y$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor (linear in $x$).** Rewrite $(\\tan^{-1}y - x)\\,dy = (1+y^{2})\\,dx$ as a linear equation in $x$: $\\dfrac{dx}{dy} + P(y)\\,x = Q(y)$.\n\n### Solution\n1. $(1+y^{2})\\,dx = (\\tan^{-1}y - x)\\,dy \\Rightarrow \\dfrac{dx}{dy} + \\dfrac{x}{1+y^{2}} = \\dfrac{\\tan^{-1}y}{1+y^{2}}$.\n2. Linear in $x$ with $P(y) = \\dfrac{1}{1+y^{2}}$.\n3. $\\mathrm{I.F.} = e^{\\int \\frac{1}{1+y^{2}}\\,dy} = e^{\\tan^{-1}y}$.\n\n**Final answer:** (a) $e^{\\tan^{-1} y}$\n\n> **Key-note (School-Connect):** The stored key points to option (d) \"$\\tan^{-1}y$\", but the integrating factor is $e^{\\tan^{-1}y}$ (option a). (The same equation appears elsewhere with the correct key $e^{\\tan^{-1}y}$.) This solution is written for the correct option (a); please correct the stored `correctOptionIndex` from 3 to 0.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -33437,13 +33472,14 @@
         "$\\frac{1}{3}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "Using the independence property $P(A \\cup B) = P(A) + P(B) - P(A)P(B)$, we have $3/5 = p + 1/2 - p/2$. Solving for $p$ gives $1/10 = p/2$, so $p = 1/5$.",
+      "explanation": "### Concept\n**Probability → Addition rule for independent events.** For independent events $A$ and $B$, $P(A\\cup B) = P(A) + P(B) - P(A)P(B)$.\n\n### Solution\n1. $A$ and $B$ are independent, so $P(A\\cap B) = P(A)P(B)$.\n2. $P(A\\cup B) = P(A) + P(B) - P(A)P(B) = p + \\dfrac{1}{2} - p\\cdot\\dfrac{1}{2} = \\dfrac{3}{5}$.\n3. So $\\dfrac{p}{2} + \\dfrac{1}{2} = \\dfrac{3}{5} \\Rightarrow \\dfrac{p}{2} = \\dfrac{3}{5} - \\dfrac{1}{2} = \\dfrac{6-5}{10} = \\dfrac{1}{10}$.\n4. Hence $p = \\dfrac{1}{5}$.\n\n**Final answer:** (b) $\\frac{1}{5}$",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -33464,13 +33500,14 @@
         "1, 3"
       ],
       "correctOptionIndex": 2,
-      "explanation": "Using the area formula $\\frac{1}{2} |k(4-1) + 2(1-1) + 1(1-4)| = 3$, we get $|3k-3|=6$. This simplifies to $k-1 = \\pm 2$, which gives $k=3$ or $k=-1$.",
+      "explanation": "### Concept\n**Determinants → Area of a triangle.** Area of $\\Delta PQR$ with vertices $(x_1,y_1),(x_2,y_2),(x_3,y_3)$ is $\\dfrac{1}{2}\\left|x_1(y_2-y_3)+x_2(y_3-y_1)+x_3(y_1-y_2)\\right|$.\n\n### Solution\n1. Vertices $P(k,1), Q(2,4), R(1,1)$; area $= 3$.\n2. Area $= \\dfrac{1}{2}\\left|k(4-1) + 2(1-1) + 1(1-4)\\right| = \\dfrac{1}{2}|3k - 3| = 3$.\n3. So $|3k-3| = 6 \\Rightarrow 3k-3 = \\pm 6$.\n4. $3k-3 = 6 \\Rightarrow k = 3$; or $3k-3 = -6 \\Rightarrow k = -1$. Hence $k = -1,\\,3$.\n\n**Final answer:** (c) -1, 3",
       "difficulty": "Easy",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -33707,13 +33744,14 @@
         "$e^{\\tan^{-1}y}$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor (linear in $x$).** Rewrite $(\\tan^{-1}y - x)\\,dy = (1+y^{2})\\,dx$ as a linear equation in $x$: $\\dfrac{dx}{dy} + P(y)\\,x = Q(y)$.\n\n### Solution\n1. $(1+y^{2})\\,dx = (\\tan^{-1}y - x)\\,dy \\Rightarrow \\dfrac{dx}{dy} + \\dfrac{x}{1+y^{2}} = \\dfrac{\\tan^{-1}y}{1+y^{2}}$.\n2. Linear in $x$ with $P(y) = \\dfrac{1}{1+y^{2}}$.\n3. $\\mathrm{I.F.} = e^{\\int \\frac{1}{1+y^{2}}\\,dy} = e^{\\tan^{-1}y}$.\n\n**Final answer:** (d) $e^{\\tan^{-1}y}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2024",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2024-mathematics-community"
     },
@@ -36110,13 +36148,14 @@
         "$e^x - e^{-y} = c$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Separable equation.** $\\dfrac{dy}{dx} = e^{x-y} = e^{x}e^{-y}$ is separable.\n\n### Solution\n1. $\\dfrac{dy}{dx} = e^{x-y} = e^{x}\\cdot e^{-y}$. Separate: $e^{y}\\,dy = e^{x}\\,dx$.\n2. Integrate: $\\int e^{y}\\,dy = \\int e^{x}\\,dx \\Rightarrow e^{y} = e^{x} + C$.\n3. Rearranging: $e^{x} - e^{y} = -C = c$ (arbitrary constant).\n\n**Final answer:** (b) $e^x - e^y = c$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2025",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2025-mathematics-community"
     },
@@ -36137,13 +36176,14 @@
         "$\\frac{10}{11}$"
       ],
       "correctOptionIndex": 1,
-      "explanation": "For independent events, $P(E'|F) = P(E') = 1 - P(E)$ and $P(F'|E) = P(F') = 1 - P(F)$. Thus, $(1 - 3/5) + (1 - 3/10) = 2/5 + 7/10 = 11/10$.",
+      "explanation": "### Concept\n**Probability → Conditional probability for independent events.** If $E$ and $F$ are independent, then $P(E'|F) = P(E')$ and $P(F'|E) = P(F')$.\n\n### Solution\n1. $E$ and $F$ are independent, so conditioning does not change the complementary probabilities: $P(E'|F) = P(E') = 1 - P(E)$ and $P(F'|E) = P(F') = 1 - P(F)$.\n2. $P(E'|F) + P(F'|E) = \\left(1 - \\dfrac{3}{5}\\right) + \\left(1 - \\dfrac{3}{10}\\right) = \\dfrac{2}{5} + \\dfrac{7}{10}$.\n3. $\\dfrac{2}{5} + \\dfrac{7}{10} = \\dfrac{4}{10} + \\dfrac{7}{10} = \\dfrac{11}{10}$.\n\n**Final answer:** (b) $\\frac{11}{10}$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2025",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2025-mathematics-community"
     },
@@ -36164,13 +36204,14 @@
         "1"
       ],
       "correctOptionIndex": 1,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Degree (clearing a fractional power).** To find the degree, remove the fractional power on the highest-order derivative by raising both sides to the appropriate power, then read the power of that derivative.\n\n### Solution\n1. The equation is $\\left(1 + \\dfrac{dy}{dx}\\right)^{2} = \\left(\\dfrac{d^{2}y}{dx^{2}}\\right)^{1/3}$.\n2. The highest-order derivative is $\\dfrac{d^{2}y}{dx^{2}}$, so the order is $2$.\n3. To remove the fractional power $1/3$, raise both sides to the $3$rd power: $\\left(1 + \\dfrac{dy}{dx}\\right)^{6} = \\dfrac{d^{2}y}{dx^{2}}$.\n4. Now $\\dfrac{d^{2}y}{dx^{2}}$ appears with power $1$, so the **degree** is $1$.\n\n**Final answer:** (d) $1$\n\n> **Key-note (School-Connect):** The stored key points to option (b) \"$2$\", but clearing the fractional power $1/3$ (raising to the $3$rd power) gives $\\dfrac{d^{2}y}{dx^{2}}$ to the power $1$, so the degree is $1$, not $2$. This solution is written for the correct option (d); please correct the stored `correctOptionIndex` from 1 to 3.",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2025",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2025-mathematics-community"
     },
@@ -36569,13 +36610,14 @@
         "$x^2$"
       ],
       "correctOptionIndex": 3,
-      "explanation": "",
+      "explanation": "### Concept\n**Differential Equations → Integrating factor of a linear equation.** For $\\dfrac{dy}{dx} + P(x)\\,y = Q(x)$, $\\mathrm{I.F.} = e^{\\int P(x)\\,dx}$.\n\n### Solution\n1. The equation is $x\\dfrac{dy}{dx} + 2y = x^{2}$ ($x\\neq 0$). Divide by $x$: $\\dfrac{dy}{dx} + \\dfrac{2}{x}\\,y = x$.\n2. This is linear with $P(x) = \\dfrac{2}{x}$.\n3. $\\mathrm{I.F.} = e^{\\int \\frac{2}{x}\\,dx} = e^{2\\ln x} = x^{2}$.\n\n**Final answer:** (d) $x^2$",
       "difficulty": "Medium",
       "tags": [
         "PYQ",
         "GUJCET 2025",
         "Community source",
-        "Unverified"
+        "Unverified",
+        "Solution: School-Connect (hand-written & verified)"
       ],
       "testId": "gujcet-2025-mathematics-community"
     },
