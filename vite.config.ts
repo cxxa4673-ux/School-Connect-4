@@ -61,10 +61,21 @@ export default defineConfig(({mode}) => {
     build: {
       // Keep source maps private ('hidden') when uploading to Sentry so bundle code is not exposed publicly.
       sourcemap: process.env.SENTRY_UPLOAD_SOURCEMAPS === 'true' ? 'hidden' : false,
+      // The entry chunk is deliberately the one place above ~1 MB raw: it holds
+      // the shell (AppContext state hub, nav, providers). Everything else is
+      // split. 1200 kB keeps the warning meaningful (a real regression still
+      // trips it) without crying wolf on every build of the shell.
+      chunkSizeWarningLimit: 1200,
       rollupOptions: {
         output: {
           // Split heavy third-party libraries into their own cached chunks so the
           // shared app bundle stays small (better first-load + repeat-load).
+          // NOTE: recharts is deliberately NOT listed here. Object-form
+          // manualChunks anchors made Rollup hoist a static recharts import
+          // into the ENTRY graph (recharts got modulepreload'd on first
+          // paint — ~440 KB wasted on every visit). Left to itself, Rollup
+          // already shares recharts between the lazy screens that use it
+          // (dashboards, analytics, PYQ pages) in one cached chunk.
           manualChunks: {
             react: ['react', 'react-dom'],
             lucide: ['lucide-react'],

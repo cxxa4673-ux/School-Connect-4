@@ -3,6 +3,7 @@ import { AlertTriangle, RotateCcw } from 'lucide-react';
 import { logger } from '../../lib/logger';
 import { useApp } from '../../context/AppContext';
 import { homeViewForRole } from '../../lib/viewRoute';
+import { isChunkLoadError, reloadForFreshDeploy } from '../../lib/safeLazy';
 import { Button } from '../ui/Button';
 
 /**
@@ -43,6 +44,16 @@ export class ViewErrorBoundary extends Component<Props, State> {
   }
 
   componentDidCatch(error: Error, info: { componentStack?: string | null }) {
+    // Stale-deploy recovery (the "Failed to fetch dynamically imported module"
+    // screen): the running page references a chunk hash the server no longer
+    // has. safeLazy normally repairs this itself; this is the second net for
+    // chunks loaded through OTHER paths (e.g. nested React.lazy inside a
+    // screen). One reload lands the user on the fresh deployment instead of a
+    // dead-end error card — and the sessionStorage cooldown in safeLazy makes
+    // a reload loop impossible.
+    if (isChunkLoadError(error) && reloadForFreshDeploy(error.message)) {
+      return;
+    }
     // Logged, never swallowed: the dev panel and the console keep the stack.
     logger.error('[ViewErrorBoundary]', this.props.view, error, info?.componentStack);
   }

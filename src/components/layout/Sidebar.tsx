@@ -14,7 +14,8 @@ import { isOwnerTeacher, hasCampusCap, hasTeachCap, designationOf, DESIGNATION_L
 import { Button } from '../ui/Button';
 import { parsePriceToPaise } from '../../types.store';
 import { DemoSchoolCard } from '../demo/DemoSchoolCard';
-import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalContent';
+import { LEGAL_PAGE_ORDER, LEGAL_VIEW_FOR_DOC, type LegalDocId } from '../../data/legalMeta';
+import { prefetchView } from '../../lib/viewPrefetch';
 
 /**
  * The bottom-of-rail legal links. Kept short (one word each) because the rail
@@ -449,6 +450,13 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
             onClick={() => handleNavClick(item.id)}
             aria-current={isActive ? 'page' : undefined}
             className="role-sidebar-link"
+            // Intent prefetch: the hover/focus/touch that FINDS an item also
+            // starts its chunk downloading, so by the time the click lands the
+            // screen is usually already cached and opens instantly. Idempotent
+            // and idle-safe — see lib/viewPrefetch.ts.
+            onMouseEnter={() => prefetchView(item.id)}
+            onFocus={() => prefetchView(item.id)}
+            onTouchStart={() => prefetchView(item.id)}
           >
             <span className="flex min-w-0 items-center gap-2.5">
               <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -790,6 +798,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
                   setIsProfileModalOpen(false);
                   setCurrentView(link.view as AppView);
                 }}
+                onMouseEnter={() => prefetchView(link.view)}
                 className="shrink-0 whitespace-nowrap rounded-md px-1 py-1 text-xs text-slate-400 transition-colors hover:text-blue-300"
               >
                 {link.label}
