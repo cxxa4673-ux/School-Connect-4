@@ -75,6 +75,46 @@ const inputCls =
 
 const labelCls = 'block text-sm font-medium text-slate-300';
 
+/** The landing-page handoff values carried by /?signup=1&name=..&email=..&role=..&exam=.. */
+interface SignupPrefill {
+  name: string;
+  email: string;
+  role: UserRole | null;
+  exam: 'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12' | null;
+}
+
+/**
+ * Read the landing-page handoff ONCE, at first render.
+ *
+ * This must NOT be an effect: the card is lazy-loaded, and an effect that
+ * flips `isLogin` paints "Email Login" first and then jumps to the sign-up
+ * panel — and when the mount lands outside a flushable update scope the
+ * queued flip is dropped entirely, stranding the visitor on the login panel
+ * with an emptied form. Initial state cannot be dropped, and there is no
+ * visible panel flip. The password is never in the URL; it is only ever
+ * typed here.
+ */
+function readSignupPrefill(): SignupPrefill | null {
+  if (typeof window === 'undefined') return null;
+  try {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('signup') !== '1') return null;
+    const role = params.get('role');
+    const exam = params.get('exam');
+    return {
+      name: (params.get('name') || '').slice(0, 120),
+      email: (params.get('email') || '').slice(0, 254),
+      role: role === 'student' || role === 'parent' || role === 'teacher' ? role : null,
+      exam:
+        exam === 'JEE Main' || exam === 'JEE Advanced' || exam === 'NEET UG' || exam === 'CBSE Class 12'
+          ? exam
+          : null,
+    };
+  } catch {
+    return null;
+  }
+}
+
 
 export interface StandaloneAuthFormProps {
   /** Called once a session has been applied, so a host (modal, page) can close. */
@@ -89,19 +129,25 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   // present and a successful sign-in is applied to it.
   const app = useOptionalApp();
 
+  // The landing handoff (?signup=1&…) decides the panel on the FIRST render —
+  // see readSignupPrefill for why this cannot be an effect.
+  const [prefill] = useState(readSignupPrefill);
+
   const [authType, setAuthType] = useState<AuthType>(defaultAuthType);
-  const [isLogin, setIsLogin] = useState<boolean>(true);
+  const [isLogin, setIsLogin] = useState<boolean>(!prefill);
 
   // Form state
-  const [email, setEmail] = useState('');
+  const [email, setEmail] = useState(prefill?.email ?? '');
   const [password, setPassword] = useState('');
   // The other two auth forms (auth/AuthCard, auth/AuthForm) already let a
   // visitor see what they typed; this one did not, so a mistyped password only
   // surfaced as an error after the submit.
   const [showPassword, setShowPassword] = useState(false);
-  const [name, setName] = useState('');
-  const [signupRole, setSignupRole] = useState<UserRole>('student');
-  const [signupExam, setSignupExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>('JEE Main');
+  const [name, setName] = useState(prefill?.name ?? '');
+  const [signupRole, setSignupRole] = useState<UserRole>(prefill?.role ?? 'student');
+  const [signupExam, setSignupExam] = useState<'JEE Main' | 'JEE Advanced' | 'NEET UG' | 'CBSE Class 12'>(
+    prefill?.exam ?? 'JEE Main'
+  );
   // A code may already be on its way in this tab (see lib/phoneOtpPending): the
   // visitor left the browser to read the SMS and the page reloaded under them.
   // Coming back must not mean "type your number again and wait for a second SMS"
@@ -122,26 +168,12 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
   const [error, setError] = useState<string | null>(null);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
 
-  // Landing-page wiring: the marketing page's "Create free account" form
-  // redirects to /?signup=1&name=..&email=..&role=..&exam=.. — apply those
-  // values ONCE, jump to the sign-up panel, then strip the params so a
-  // refresh cannot replay them. The password is never in the URL; it is only
-  // ever typed here.
+  // Landing-page wiring, part 2: the prefill itself already landed in the
+  // initial state above; all that is left is to strip the one-shot params so
+  // a refresh cannot replay them (and so the address bar does not advertise
+  // the visitor's name/email).
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-    const params = new URLSearchParams(window.location.search);
-    if (params.get('signup') !== '1') return;
-    const pName = params.get('name');
-    const pEmail = params.get('email');
-    const pRole = params.get('role');
-    const pExam = params.get('exam');
-    if (pName) setName(pName.slice(0, 120));
-    if (pEmail) setEmail(pEmail.slice(0, 254));
-    if (pRole === 'student' || pRole === 'parent' || pRole === 'teacher') setSignupRole(pRole);
-    if (pExam === 'JEE Main' || pExam === 'JEE Advanced' || pExam === 'NEET UG' || pExam === 'CBSE Class 12') {
-      setSignupExam(pExam);
-    }
-    setIsLogin(false); // the visitor asked to CREATE an account
+    if (!prefill) return;
     try {
       const url = new URL(window.location.href);
       for (const k of ['signup', 'name', 'email', 'role', 'exam']) url.searchParams.delete(k);
@@ -149,6 +181,7 @@ export default function AuthForm({ onSuccess, defaultAuthType = 'email' }: Stand
     } catch {
       /* URL rewriting is cosmetic — the prefill already landed */
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const mounted = useRef(true);
