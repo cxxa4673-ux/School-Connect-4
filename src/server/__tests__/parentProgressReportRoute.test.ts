@@ -48,7 +48,7 @@ describe('parent AI progress report route', () => {
     const res = await post();
     expect(res.status).toBe(200);
     expect(res.body.source).toBe('local');
-    expect(res.body.note).toMatch(/not configured/i);
+    expect(res.body.note).toMatch(/AI analysis is currently unavailable/i);
   });
   it('does not turn missing accuracy into zero or compare unlike papers as a trend', async () => {
     const res = await post({studentName:'Student', testHistory:[{accuracy:null, score:2,maxScore:10}, {score:8,maxScore:10}], syllabusProgress:[]});

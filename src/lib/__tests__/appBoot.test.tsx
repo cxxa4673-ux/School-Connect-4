@@ -85,12 +85,16 @@ describe('App boot (real session, real providers)', () => {
       { timeout: 12000 }
     );
     expect(document.body.textContent).not.toMatch(/Something went wrong/i);
-    expect(document.querySelector('#floating-gemini-ai-button')).toBeNull();
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Open AI Mentor' })).toBeTruthy());
     expect(document.querySelectorAll('#core-navigation-sidebar')).toHaveLength(1);
     expectRealContent();
-  });
+  }, 25000);
 
   const views: { view: string; expect: RegExp }[] = [
+    { view: 'pyq', expect: /PYQ|Questions/i },
+    { view: 'book-store', expect: /Book Store|Books/i },
+    { view: 'institutes', expect: /Institute|School/i },
+    { view: 'history', expect: /History|Tests/i },
     { view: 'revise', expect: /Formula Sheets|Weak Topics/i },
     { view: 'bookmarks', expect: /Bookmark Questions/i },
     { view: 'mind-maps', expect: /Mind Map & Flashcards/i },
@@ -108,6 +112,8 @@ describe('App boot (real session, real providers)', () => {
       await boot();
       await waitFor(() => expect(document.body.textContent).toMatch(pattern), { timeout: 12000 });
       expect(document.body.textContent).not.toMatch(/Something went wrong/i);
+      if (view === 'doubt-chat') expect(screen.queryByRole('button', { name: 'Open AI Mentor' })).toBeNull();
+      else await waitFor(() => expect(screen.getByRole('button', { name: 'Open AI Mentor' })).toBeTruthy());
     }, 25000);
   });
 

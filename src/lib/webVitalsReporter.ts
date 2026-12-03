@@ -1,11 +1,10 @@
-import { getAnalyticsConsent, isConsentRequired } from './analytics';
+import { isOptionalTelemetryAllowed } from './analytics';
 
 const VITALS_ENDPOINT = '/api/telemetry/vitals';
 
 function emitVital(name: 'CLS' | 'FCP' | 'INP' | 'LCP' | 'TTFB', value: number): void {
   if (!Number.isFinite(value) || value < 0) return;
-  if (isConsentRequired() && getAnalyticsConsent() !== 'granted') return;
-  if (getAnalyticsConsent() === 'denied') return;
+  if (!isOptionalTelemetryAllowed()) return;
 
   const payload = JSON.stringify({
     name,

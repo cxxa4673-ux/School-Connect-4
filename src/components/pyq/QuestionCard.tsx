@@ -1,4 +1,6 @@
 import { logger } from '../../lib/logger';
+import { checkAndConsumeAiQuota, aiQuotaPinFrom } from '../../services/monetizationService';
+import { settleAiReplyKeySource } from '../../services/byokKeyService';
 import React, { useState } from 'react';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
@@ -46,7 +48,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   q,
   index,
 }) => {
-  const { toggleBookmark, isBookmarked, currentUser } = useApp();
+  const { toggleBookmark, isBookmarked, currentUser, institution } = useApp();
   const { recordAnswer } = usePreparation();
 
   const [userChoice, setUserChoice] = useState<number | undefined>(undefined);
@@ -81,14 +83,18 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   const isAdvanced = q.examType === 'JEE Advanced';
   // Multi questions are answered by SET; single/numerical by one value.
   const hasAnswered = isMulti ? userChoices.length > 0 : userChoice !== undefined;
-  const keyKnown = questionHasKey(q);
+  const keyKnown = isNumerical
+    ? questionHasKey(q)
+    : resolveCorrectIndices(q).some((i) => i < options.length);
   const localKeyUsable = keyKnown && !requiresServerAnswerCheck(q.id) && !isDisputedPyq(q.id);
   // Official-paper explanations must come from the admin-verified upload,
   // never from a generated guess (especially when the safe list hides the key).
   const isDatedNeetPyq = isDatedNeetPaperLabel(q.examType, q.shiftOrSet);
-  const effectiveCorrectIdx = check?.bonus ? undefined : localKeyUsable
+  const candidateCorrectIdx = check?.bonus ? undefined : localKeyUsable
     ? q.correctOptionIndex
     : check?.correctOptionIndex;
+  const effectiveCorrectIdx = Number.isInteger(candidateCorrectIdx) && candidateCorrectIdx! >= 0 && candidateCorrectIdx! < options.length
+    ? candidateCorrectIdx : undefined;
   // The full key for a Category III question: local array → local scalar →
   // the key the server returned with the verdict.
   const effectiveCorrectSet = check?.bonus ? [] : isMulti
@@ -131,7 +137,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
       }
       // A local primary key is not enough when alternate answers are held
       // server-side. Do not incorrectly grade those questions offline.
-      if (questionHasKey(question) && !requiresServerAnswerCheck(question.id)) {
+      if (keyKnown && !requiresServerAnswerCheck(question.id)) {
         const hasChoice = selectedSet.length > 0;
         const local = hasChoice
           ? evaluateObjectiveAnswer(question, multi
@@ -252,22 +258,29 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
   };
 
   const handleFetchAIExplanation = async () => {
-    if (aiExp) {
-      handleToggleExplanation();
+    if (aiExp && aiExp.source !== 'fallback') {
+      setShowExp(true);
       return;
     }
     setLoadingAi(true);
     setAiError('');
     try {
+      const quota = checkAndConsumeAiQuota(currentUser, 'aiTools', institution ?? null, false);
+      if (!quota.allowed) throw new Error(quota.reason || 'Your AI allowance is used up. Try again after the daily reset.');
       const res = await explainQuestionAI(
         q.questionText,
         options,
         // A Category III question must not be explained as if only one option
         // were correct — hand the whole key over.
-        isMulti && effectiveCorrectSet.length ? effectiveCorrectSet : q.correctOptionIndex,
+        (isMulti || effectiveCorrectSet.length > 1) && effectiveCorrectSet.length ? effectiveCorrectSet : effectiveCorrectIdx,
         q.subject,
         q.chapter,
+        quota.byokKey,
       );
+      if (res.source !== 'fallback') {
+        const charged = checkAndConsumeAiQuota(currentUser, 'aiTools', institution ?? null, true, aiQuotaPinFrom(quota));
+        settleAiReplyKeySource({ user: currentUser, kind: 'aiTools', peeked: charged, actual: res.keySource, keyError: res.keyError, institution: institution ?? null });
+      }
       setAiExp(res);
       setShowExp(true);
     } catch (e) {
@@ -481,7 +494,7 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
               <span>
                 {loadingAi
                   ? 'Analyzing...'
-                  : aiError
+                  : aiError || aiExp?.source === 'fallback'
                     ? 'Retry AI Breakdown'
                     : 'AI Step-by-Step Breakdown'}
               </span>
@@ -553,24 +566,26 @@ export const QuestionCard: React.FC<{ q: Question; index: number }> = ({
             <div className="p-3 rounded-lg bg-blue-950/40 border border-blue-500/30 space-y-2 mt-3 text-xs">
               <div className="font-bold text-blue-300 flex items-center gap-1.5">
                 <Sparkles className="w-3.5 h-3.5 text-blue-400" />
-                <span>Connect AI Intuition & Shortcut Trick</span>
+                <span>{aiExp.source === 'fallback' ? 'AI explanation unavailable' : 'AI step-by-step explanation'}</span>
               </div>
+              {aiExp.source !== 'fallback' && <p className="text-slate-400">AI-generated explanation — check the reasoning and answer against a trusted solution.</p>}
               {aiExp.note && (
                 <div className="text-xs text-amber-300 bg-amber-950/40 border border-amber-500/30 rounded p-2">
                   <RichText text={aiExp.note} />
                 </div>
               )}
-              <div className="text-slate-300 font-medium">
+              {aiExp.intuition && <div className="text-slate-300 font-medium">
                 <RichText text={aiExp.intuition} />
-              </div>
-              <div className="text-amber-300 font-mono text-xs bg-slate-900 p-2 rounded border border-slate-800">
+              </div>}
+              {aiExp.stepByStepSolution?.length > 0 && <div><strong className="text-blue-200">Step-by-step solution</strong><ol className="mt-2 list-decimal space-y-2 pl-5">{aiExp.stepByStepSolution.map((step, i) => <li key={i} className="leading-relaxed text-slate-200"><RichText text={step} /></li>)}</ol></div>}
+              {aiExp.shortcutTrick && <div className="text-amber-300 font-mono text-xs bg-slate-900 p-2 rounded border border-slate-800">
                 <strong>Shortcut Trick:</strong>{' '}
                 <RichText text={aiExp.shortcutTrick} />
-              </div>
-              <div className="text-rose-300 text-xs">
+              </div>}
+              {aiExp.commonPitfall && <div className="text-rose-300 text-xs">
                 <strong>Common Pitfall:</strong>{' '}
                 <RichText text={aiExp.commonPitfall} />
-              </div>
+              </div>}
             </div>
           )}
         </div>

@@ -143,7 +143,8 @@ vi.mock('../../firebaseClient', () => ({
   preloadFirebaseAuth: vi.fn(() => null),
 }));
 
-vi.mock('../../lib/analytics', () => ({
+vi.mock('../../lib/analytics', async (importOriginal) => ({
+  ...await importOriginal<typeof import('../analytics')>(),
   trackEvent: vi.fn(),
 }));
 

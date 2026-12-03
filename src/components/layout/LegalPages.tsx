@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { ContactSupportForm } from '../features/ContactSupportForm';
+import { AnalyticsPreferences } from '../../shared/components/AnalyticsPreferences';
 import {
   LEGAL_CONTACT_EMAIL,
   LEGAL_LANGS,
@@ -260,6 +261,8 @@ export const LegalPage: React.FC<LegalProps> = ({ kind }) => {
           </p>
         </div>
       )}
+
+      {kind === 'privacy' && <AnalyticsPreferences lang={lang} />}
 
       {/* Contents ----------------------------------------------------------- */}
       <nav aria-label={contentsLabel} className="rounded-xl border border-slate-800 bg-slate-900/60 p-4">

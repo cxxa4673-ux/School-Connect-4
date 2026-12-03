@@ -21,9 +21,11 @@ import {
   type PracticeEvent,
 } from "../lib/preparation";
 import type { Question, Test } from "../types";
+import { isDemoUser } from "../lib/userScope";
 import { localDayKey } from "../lib/dailyGoals";
 
 type Context = {
+  demoOnly: boolean;
   storageStatus: "device" | "loading" | "saving" | "synced" | "error";
   rows: PrepRecord[];
   events: PracticeEvent[];
@@ -70,6 +72,8 @@ function AccountPreparation({
   children: React.ReactNode;
 }) {
   const { currentUser, createTest, startCBTTest, isAuthenticated, hydrateQuestions } = useApp();
+  // Demo personas are local sandboxes, not the signed-in cloud account.
+  const demoOnly = isDemoUser(currentUser);
   const [initial] = useState(() => loadPreparation(uid));
   const [rows, setRows] = useState(initial.rows);
   const rowsRef = useRef(rows);
@@ -78,7 +82,7 @@ function AccountPreparation({
   const [practiceError, setPracticeError] = useState("");
   const [tick, setTick] = useState(0);
   const [storageStatus, setStorageStatus] = useState<Context["storageStatus"]>(
-    getStorageMode() === "supabase" ? "loading" : "device",
+    !demoOnly && getStorageMode() === "supabase" ? "loading" : "device",
   );
   const [cacheError, setCacheError] = useState("");
   const syncQueue = useRef<Promise<void>>(Promise.resolve());
@@ -98,7 +102,7 @@ function AccountPreparation({
     setError("");
     setPracticeError("");
     setCacheError("");
-    setStorageStatus(getStorageMode() === "supabase" ? "loading" : "device");
+    setStorageStatus(!demoOnly && getStorageMode() === "supabase" ? "loading" : "device");
   }
   const retry = () => setTick((v) => v + 1);
   useEffect(() => {
@@ -118,7 +122,7 @@ function AccountPreparation({
   const syncError =
     "Cloud sync is unavailable. Pending changes have not been confirmed by the database. Check your connection, session and preparation migration, then retry.";
   useEffect(() => {
-    if (!uid || !isAuthenticated || getStorageMode() !== "supabase") return;
+    if (!uid || !isAuthenticated || demoOnly || getStorageMode() !== "supabase") return;
     let cancelled = false;
     const active = () =>
       !cancelled && alive.current && ownerRef.current === uid;
@@ -187,7 +191,7 @@ function AccountPreparation({
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, [uid, tick, isAuthenticated]);
+  }, [uid, tick, isAuthenticated, demoOnly]);
   useEffect(() => {
     const refresh = () => {
       if (document.visibilityState !== "hidden") retry();
@@ -217,7 +221,7 @@ function AccountPreparation({
     rowsRef.current = [...rowsRef.current.filter((r) => r.id !== id), row];
     dirty.current.add(id);
     setRows(rowsRef.current);
-    if (getStorageMode() === "supabase") setStorageStatus("saving");
+    if (!demoOnly && getStorageMode() === "supabase") setStorageStatus("saving");
     persistCache();
     retry();
   };
@@ -326,6 +330,7 @@ function AccountPreparation({
     <PreparationContext.Provider
       value={{
         storageStatus,
+        demoOnly,
         rows,
         events: rows
           .filter((r) => r.kind === "practice")

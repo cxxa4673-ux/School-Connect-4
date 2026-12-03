@@ -97,9 +97,9 @@ export interface ExplanationFallback {
 
 /**
  * Normalise a model-authored step-by-step explanation. Rejected when nothing
- * usable came back (or `stepByStepSolution` is present but not an array of
- * strings); on rejection the caller's fallback (general exam technique) is
- * returned with a note so the UI can say so honestly.
+ * a worked breakdown is missing (or `stepByStepSolution` is not an array of
+ * strings). Require at least two worked steps; on rejection the caller's
+ * fallback is explicitly marked unavailable rather than presented as a solution.
  */
 export function normalizeExplanation(
   parsed: Record<string, any>,
@@ -112,8 +112,8 @@ export function normalizeExplanation(
   const pitfall = asTrimmedString(parsed.commonPitfall, 800);
 
   if (!hasAny(parsed, ['conceptTitle', 'intuition', 'stepByStepSolution', 'shortcutTrick', 'commonPitfall'])
-    || (!steps.length && !intuition && !shortcut)) {
-    return { ...fallback, note: fallback.note || 'No AI explanation was available for this response.' };
+    || steps.length < 2) {
+    return { ...fallback, source: 'fallback', note: fallback.note || 'No AI explanation was available for this response. Please retry.' };
   }
 
   return {

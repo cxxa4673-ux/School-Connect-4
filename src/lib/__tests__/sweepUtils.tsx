@@ -148,12 +148,28 @@ export function assertCleanScreen() {
   // A disabled resale action is explicitly labelled unavailable rather than
   // leading users to a dead-end. Continue to flag any other unavailable copy.
   const resale = document.querySelector('.bs-resale');
-  if (resale) {
+  if (resale?.querySelector('#bs-resale-title')) {
     const sell = Array.from(resale.querySelectorAll('button')).find((button) => /Sell My Books/i.test(button.textContent || ''));
     expect(sell?.disabled, 'unsupported resale must not appear actionable').toBe(true);
   }
   const bodyCopy = document.body.textContent || '';
-  const copy = resale ? bodyCopy.replace('Student resale is not available yet.', '') : bodyCopy;
+  let copy = resale?.querySelector('#bs-resale-title') ? bodyCopy.replace('Student resale is not available yet.', '') : bodyCopy;
+  // Parent attendance alerts are intentionally disabled until supported; assert
+  // the explicit unavailable state, but do not mistake it for a dead-end action.
+  const unavailable = document.querySelector('.parent-account-unavailable');
+  if (unavailable) {
+    expect(unavailable.textContent).toMatch(/Unavailable/i);
+    expect(unavailable.querySelector('button, input')).toBeNull();
+    copy = copy.replace(unavailable.textContent || '', '');
+  }
+  const attendance = document.querySelector<HTMLInputElement>('input[aria-label^="Low attendance alert"]');
+  if (attendance?.disabled) copy = copy.replace(/Low attendance alert\s*\(coming soon\)/i, '');
+  // This is a privacy boundary, not a broken groups feature: parents see their
+  // own groups, not their linked children's memberships. Keep checking all
+  // other unavailable/dead-end copy on the page.
+  if (document.querySelector('.sg-workspace')) {
+    copy = copy.replace('Linked children’s group memberships and activity aren’t available here.', '');
+  }
   expect(copy, 'dead-end copy on screen').not.toMatch(DEAD_END_TEXT);
   assertLinksReal();
   // An id is a DOM-wide name: two elements sharing one break `label[for]`,

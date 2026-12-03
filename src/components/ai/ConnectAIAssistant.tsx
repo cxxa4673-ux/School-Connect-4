@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { latestAttempt } from '../../lib/preparation';
 import { rearmTimer } from '../../lib/dismissTimer';
 import { useApp } from '../../context/AppContext';
@@ -1070,7 +1071,7 @@ export const ConnectAIAssistant: React.FC = () => {
   );
   const showFloatingButton = !isAIAssistantOpen && !isChatView;
 
-  return (
+  return createPortal(
     <>
       {/* Hidden File and Camera Inputs for Multimodal Doubt Solving */}
       <input
@@ -1121,7 +1122,7 @@ export const ConnectAIAssistant: React.FC = () => {
       {/* 1. PERSISTENT FLOATING TRIGGER BUTTON (VISIBLE IN ALL NON-CHAT MODES) */}
       {showFloatingButton && (
         <div
-          className="ai-theme fixed bottom-20 right-4 z-50 hidden items-center gap-3 select-none pointer-events-auto md:flex lg:bottom-6 sm:right-6"
+          className="ai-theme ai-floating-launcher fixed bottom-20 right-4 z-50 flex items-center gap-3 select-none pointer-events-auto lg:bottom-6 sm:right-6"
           data-ai-role={currentUser?.role ?? 'student'}
         >
           <Button
@@ -1132,7 +1133,7 @@ export const ConnectAIAssistant: React.FC = () => {
             onClick={() => setIsAIAssistantOpen(true)}
             title="Open AI Mentor"
             aria-label="Open AI Mentor"
-            className={AI_LAUNCHER}
+            className={`${AI_LAUNCHER} ai-launcher-button`}
           >
             {/* A true circular launcher: no desktop label/pill, so it reads as a
                 friendly chat icon instead of a floating rectangular CTA. */}
@@ -2559,6 +2560,7 @@ export const ConnectAIAssistant: React.FC = () => {
           </div>
         </>
       )}
-    </>
+    </>,
+    document.body
   );
 };

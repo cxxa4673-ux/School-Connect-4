@@ -37,6 +37,18 @@ describe('shared syllabus layout', () => {
     expect(screen.queryByText('First record')).toBeNull();
     expect(screen.queryByText('Private record')).toBeNull();
   });
+  it('shows the faculty subject and lets the teacher switch it without widening the student roster', () => {
+    state.currentUser={id:'teacher',role:'teacher',subject:'Chemistry',enrolledBatches:['b1']};
+    state.studentSyllabusRecords[0].chapters=[chapter('Physics record'),chapter('Chemistry record','Chemistry')];
+    render(<SharedSyllabusOverview />);
+    expect(screen.getByText('Chemistry Portal')).toBeTruthy();
+    expect(screen.getByText('Chemistry record')).toBeTruthy();
+    expect(screen.queryByText('Physics record')).toBeNull();
+    fireEvent.change(screen.getByRole('combobox',{name:'Teacher subject'}),{target:{value:'Physics'}});
+    expect(screen.getByText('Physics Portal')).toBeTruthy();
+    expect(screen.getByText('Physics record')).toBeTruthy();
+    expect(screen.queryByText('Private record')).toBeNull();
+  });
   it('shows only assigned teacher batches and retains their curriculum tools', () => {
     state.currentUser={id:'teacher',role:'teacher',subject:'Physics',enrolledBatches:['b1']};
     state.institution={batches:[{id:'private',teacherId:'another'}]};

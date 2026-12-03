@@ -800,7 +800,6 @@ const AppShell: React.FC = () => {
     return (
       <>
         <OfflineIndicator />
-        <AnalyticsConsentBanner />
         <LoginPage />
       </>
     );
@@ -908,9 +907,7 @@ const AppShell: React.FC = () => {
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
-        {/* The dashboard reference has no floating launcher; an already-open
-            assistant can still render until the user closes it. */}
-        {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1054,6 +1051,7 @@ const AppShell: React.FC = () => {
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1071,6 +1069,7 @@ const AppShell: React.FC = () => {
           <Suspense fallback={<ViewFallback fill />}><StudentInstitutesView /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1085,6 +1084,7 @@ const AppShell: React.FC = () => {
           <Suspense fallback={<ViewFallback fill />}><StudentInstituteProfile /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1097,7 +1097,7 @@ const AppShell: React.FC = () => {
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><main className="pyq-workspace"><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
-        {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1115,7 +1115,7 @@ const AppShell: React.FC = () => {
           </StudentSecondaryPage>
         </div>
         <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
-        {showAssistant && isAIAssistantOpen && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1136,6 +1136,7 @@ const AppShell: React.FC = () => {
         <ProfileModal studentSettings />
         <RoleSwitcherBottomSheet />
         <PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1157,6 +1158,7 @@ const AppShell: React.FC = () => {
         <ProfileModal studentSettings />
         <RoleSwitcherBottomSheet />
         <PlatformNotificationListener />
+        {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
   }
@@ -1317,6 +1319,7 @@ export default function App() {
       <CallProvider>
         <StudyProvider>
           <AppShell />
+          <AnalyticsConsentBanner />
         </StudyProvider>
         {/* Rendered once, above every screen, so an incoming call rings no
             matter where the user is. */}

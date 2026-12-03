@@ -12390,7 +12390,7 @@ app.post('/api/ai/progress-report', requireAiAuth, claimAiBudgetMw, async (req: 
     const syllabusProgress = typeof req.body?.syllabusProgress === 'object' && req.body?.syllabusProgress !== null ? req.body.syllabusProgress : {};
 
     if (!hasAnyAiProvider()) {
-      return res.json({ ...localProgressReport({ studentName, testHistory, syllabusProgress }), note: 'AI analysis is not configured on this server. This is a data-derived summary, not an AI-written report.' });
+      return res.json({ ...localProgressReport({ studentName, testHistory, syllabusProgress }), note: 'AI analysis is currently unavailable. This is a data-derived summary, not an AI-written report.' });
     }
 
     const prompt = `You are the AI Academic Counselor on School-Connect.
@@ -12456,6 +12456,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     // in 2 parts looked like a complete solution, which is the worse failure.
     const questionGarbled = questionClean.modelSuffix.includes('corrupted');
     const chapter = sanitizeString(req.body?.chapter || 'General', 100);
+    const byokKey = readByokKey(req.body?.byokKey).key;
     const options = sanitizeArray(req.body?.options, 6, 500).map((o) => sanitizeMathText(o).text);
     // WBJEE Category III sends the whole key as `correctOptions`; every other
     // question sends the single-index `correctOption`. Either way the prompt
@@ -12466,16 +12467,15 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     const correctIndices: number[] = Array.from(
       new Set<number>(
         (rawCorrect as unknown[])
-          .map((v) => Number(v))
+          .filter((v): v is number => typeof v === 'number')
           .filter((n) => Number.isInteger(n) && n >= 0 && n < options.length)
       )
     ).sort((a, b) => a - b);
-    const correctOption = correctIndices.length ? correctIndices[0] : 0;
     const correctPhrase = correctIndices.length
       ? `Option${correctIndices.length > 1 ? 's' : ''} ${correctIndices
-          .map((i: number) => `${i + 1} (${options[i] || ''})`)
+          .map((i: number) => `${String.fromCharCode(65 + i)} (${options[i] || ''})`)
           .join(', ')}`
-      : `Option ${correctOption + 1} (${options[correctOption] || ''})`;
+      : 'No verified answer key was provided; solve independently and do not claim an official key.';
 
     if (!questionText) {
       return res.status(400).json({
@@ -12485,25 +12485,13 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
       });
     }
 
-    if (!hasAnyAiProvider()) {
+    if (!hasAnyAiProviderForRequest({ geminiKeyOverride: byokKey })) {
       return res.json({
         conceptTitle: `${subject} - ${chapter}`,
-        note:
-          'AI is not available right now, so this is general exam technique — not a worked solution of your question.' +
-          (questionClean.unrecognised.length
-            ? ` Also, ${questionClean.unrecognised.length} symbol(s) in the question could not be read.`
-            : ''),
+        note: 'A worked AI solution is unavailable right now. Please retry; no generic advice is being presented as an answer.',
         reason: aiUnavailableReason().note,
         source: 'fallback',
-        intuition: 'This question tests direct physical reasoning coupled with dimensional sanity checking and boundary condition application.',
-        stepByStepSolution: [
-          'Step 1: Identify the given values and standard SI units.',
-          'Step 2: Apply the governing fundamental equation.',
-          'Step 3: Substitute the parameters carefully accounting for signs.',
-          'Step 4: Verify that the result matches the target option.',
-        ],
-        shortcutTrick: 'Elimination method: Look at extreme limits where parameter approaches 0 or infinity to rule out 2 options in under 15 seconds.',
-        commonPitfall: 'Forgetting sign convention or unit conversion (e.g. converting cm to meters or eV to Joules).',
+        intuition: '', stepByStepSolution: [], shortcutTrick: '', commonPitfall: '',
       });
     }
 
@@ -12511,7 +12499,9 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
 Chapter: ${chapter}
 Question: ${questionText}
 Options: ${JSON.stringify(options)}
-Correct Answer: ${correctPhrase}${correctIndices.length > 1 ? ' — MORE THAN ONE OPTION IS CORRECT, so walk through why each one holds.' : ''}${questionClean.modelSuffix || ''}
+Available answer key: ${correctPhrase}${correctIndices.length > 1 ? ' — MORE THAN ONE OPTION IS CORRECT, so walk through why each one holds.' : ''}${questionClean.modelSuffix || ''}
+
+Solve the actual question independently: identify its given values and required quantity, state the governing relation, substitute the values, show the calculation and units, then compare with the choices. If the calculation disagrees with the supplied key or the text is incomplete, explicitly say so; never force agreement or invent missing information. Avoid generic advice in place of a derivation.
 
 ${questionGarbled ? 'The question text arrived corrupted from a PDF. Restate it in your own words in `intuition` as the first sentence, and if a symbol is still unreadable say so there instead of inventing a standard version of this question.' : ''}
 
@@ -12538,6 +12528,9 @@ Provide JSON:
       // Same deadline discipline as chat: 5 JSON fields over a full solution is
       // the slowest shape this route produces, and a walk that cannot finish
       // inside the function budget is a failed request however healthy it looks.
+      geminiKeyOverride: byokKey,
+      timeoutMs: 26_000,
+      reserveFallbackMs: 12_000,
       deadlineMs: Date.now() + EXPLAIN_BUDGET_MS,
       label: 'explain-question',
     });
@@ -12545,43 +12538,20 @@ Provide JSON:
     recordAiUsageFrom(req, result);
     const explanationNote = result.truncated ? TRUNCATION_HINT : undefined;
 
-    // Shape-guard (BUG-AI-1): garbage model output falls back to the same
-    // general-technique block the no-provider path uses — never an empty {}.
-    // NOTE: this fallback intentionally carries NO `note`. `normalizeExplanation`
-    // reuses `fallback.note` for genuine model success too, so a hard-coded
-    // "no readable explanation" here was stamped on every working answer — a
-    // student could read a fully worked, on-topic solution tagged as boilerplate.
-    // A note appears only on truncated output (explanationNote) or when the
-    // parser rejects the reply (normalizeExplanation synthesises its own honest
-    // one for that case).
-    res.json(
-      normalizeExplanation({ ...(parseAiJson(result.text) as object), ...(explanationNote ? { note: explanationNote } : {}) }, {
+    // Reject incomplete model output rather than dressing boilerplate as a solution.
+    const explanation = normalizeExplanation({ ...(parseAiJson(result.text) as object), ...(explanationNote ? { note: explanationNote } : {}) }, {
         conceptTitle: `${subject} - Core Concept`,
-        intuition: 'Apply fundamental definition and substitute standard values.',
-        stepByStepSolution: [
-          'Step 1: Recall governing formula for this topic.',
-          'Step 2: Substitute given values with proper sign conventions.',
-          'Step 3: Simplify the algebraic expression to match the correct option.',
-        ],
-        shortcutTrick: 'Dimensional analysis: check unit dimensions of given choices to eliminate wrong options immediately.',
-        commonPitfall: 'Calculation error or wrong unit conversion.',
-      })
-    );
+        intuition: '', stepByStepSolution: [], shortcutTrick: '', commonPitfall: '', source: 'fallback',
+      });
+    res.json(explanation.source === 'fallback' ? explanation : { ...explanation, keySource: result.keySource || 'platform', keyError: result.keySource === 'platform' ? result.byokError : undefined });
   } catch (err) {
     console.warn('[explain-question] AI call failed:', err);
     res.json({
       conceptTitle: `${subject} - Core Concept`,
       source: 'fallback',
-      note: 'AI is not available right now, so this is general exam technique — not a worked solution of your question.',
-      reason: aiUnavailableReason().note || String((err as Error)?.message || '').slice(0, 120),
-      intuition: 'Apply fundamental definition and substitute standard values.',
-      stepByStepSolution: [
-        'Step 1: Recall governing formula for this topic.',
-        'Step 2: Substitute given values with proper sign conventions.',
-        'Step 3: Simplify the algebraic expression to match the correct option.',
-      ],
-      shortcutTrick: 'Dimensional analysis: check unit dimensions of given choices to eliminate wrong options immediately.',
-      commonPitfall: 'Calculation error or wrong unit conversion.',
+      note: 'A worked AI solution is unavailable right now. Please retry; no generic advice is being presented as an answer.',
+      reason: aiUnavailableReason().note,
+      intuition: '', stepByStepSolution: [], shortcutTrick: '', commonPitfall: '',
     });
   }
 });

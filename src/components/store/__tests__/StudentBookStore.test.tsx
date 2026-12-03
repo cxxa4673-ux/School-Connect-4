@@ -109,6 +109,7 @@ describe('student bookstore design', () => {
     expect(screen.queryByRole('button', {name:'Open navigation'})).toBeNull();
     expect(screen.queryByRole('button', {name:'Open profile'})).toBeNull();
     expect(screen.getByRole('heading', {name:'Featured Books'})).toBeTruthy();
+    expect(screen.getByRole('button', {name:/Nayi book/})).toBeTruthy();
     expect(screen.queryByRole('button', {name:'My Study ↗'})).toBeNull();
     fireEvent.click(screen.getByRole('button', {name:'Open seller panel'}));
     expect(state.setCurrentView).toHaveBeenCalledWith('seller-panel');

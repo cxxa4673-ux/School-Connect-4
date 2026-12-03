@@ -151,18 +151,18 @@ describe('faculty template identifiers stay on the faculty desk', () => {
 
     const shared: Array<[string, string]> = [
       ['Library', 'study/Library'],
-      ['TestSeriesList', 'test-engine/TestSeriesList'],
-      ['SyllabusTracker', 'syllabus/SyllabusTracker'],
-      ['AITools', 'ai/AITools'],
       ['FriendsView', 'social/FriendsView'],
-      ['StudyGroupsView', 'social/StudyGroupsView'],
-      ['ForumView', 'forum/ForumView'],
-      ['PublicInstitutesView', 'discovery/PublicInstitutesView'],
-      ['PublicInstituteProfileView', 'discovery/PublicInstituteProfileView'],
       ['BookStore', 'store/BookStore'],
       ['SellerPanel', 'store/SellerPanel'],
-      ['DoubtChatSystem', 'chat/DoubtChatSystem'],
     ];
+    // Shared student-layout workflows are deliberately embedded for other roles,
+    // while remaining behind the user-aware access gate above the switch.
+    expect(app).toContain('if (!canUserAccessView(currentUser, currentView)) return <NotFoundView />');
+    expect(app).toContain('<SharedSyllabusOverview />');
+    expect(app).toContain('<StudentBookStore embedded />');
+    expect(app).toContain('<StudentLibrary embedded />');
+    expect(app).toContain('<SharedSecondaryPage view="ai-tools"><AITools /></SharedSecondaryPage>');
+    expect(app).toContain('<SharedSecondaryPage view={currentView}><DoubtChatSystem /></SharedSecondaryPage>');
     for (const [screen, file] of shared) {
       expect(app, `${screen} would hand the desk body to another role`).toContain(
         `isDeskBody ? <${screen}Desk /> : <${screen} />`,
@@ -188,6 +188,9 @@ describe('faculty template identifiers stay on the faculty desk', () => {
         if (!/\.(tsx?|jsx?)$/.test(entry)) continue;
         if (/Desk\.tsx$/.test(path)) continue;
         if (/\/teacher\//.test(path)) continue;
+        // These shared layouts conditionally embed role-gated teacher actions;
+        // their own tests assert those actions are unavailable to students.
+        if (/\/(StudentLibrary|SharedSyllabusOverview|StudentBookStore)\.tsx$/.test(path)) continue;
         const source = readFileSync(path, 'utf8');
         if (/from '[^']*Desk'/.test(source)) offenders.push(path.replace(root + '/', ''));
       }
