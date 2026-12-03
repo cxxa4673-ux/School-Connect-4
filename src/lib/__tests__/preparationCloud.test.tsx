@@ -80,6 +80,17 @@ afterEach(() => {
   vi.useRealTimers();
 });
 describe("real preparation cloud lifecycle", () => {
+  it("keeps demo persona changes on the device without querying or writing the real cloud account", async () => {
+    state.uid = "demo_student_123";
+    render(tree());
+    act(() => prep.put("goal", "today", { title: "Practice" }));
+    await advance();
+    expect(prep.storageStatus).toBe("device");
+    expect(screen.getByText(/Demo data is saved on this device only/)).toBeTruthy();
+    expect(loadPreparation(state.uid).rows).toHaveLength(1);
+    expect(state.read).not.toHaveBeenCalled();
+    expect(state.save).not.toHaveBeenCalled();
+  });
   it("reports a failed cloud read and does not upload an unhydrated snapshot", async () => {
     cachePreparation("a", [row()], [row().id]);
     state.read.mockRejectedValue(new Error("table missing"));

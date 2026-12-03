@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
+  ANALYTICS_CONSENT_CHANGED,
   getAnalyticsConsent,
   isConsentRequired,
   setAnalyticsConsent,
@@ -11,23 +12,28 @@ export const AnalyticsConsentBanner: React.FC = () => {
     () => isConsentRequired() && getAnalyticsConsent() === 'unset',
   );
 
-  if (!isBannerOpen) return null;
+  const [sessionOnly, setSessionOnly] = useState(false);
+  useEffect(() => {
+    const sync = () => setIsBannerOpen(isConsentRequired() && getAnalyticsConsent() === 'unset');
+    window.addEventListener(ANALYTICS_CONSENT_CHANGED, sync);
+    return () => window.removeEventListener(ANALYTICS_CONSENT_CHANGED, sync);
+  }, []);
 
-  // TODO: Expose a matching toggle inside Settings -> Privacy so EU users can
-  // flip their choice later without clearing site storage.
+  if (!isBannerOpen && !sessionOnly) return null;
   function handleConsentDecision(decision: 'granted' | 'denied') {
-    setAnalyticsConsent(decision);
+    const persisted = setAnalyticsConsent(decision);
+    setSessionOnly(!persisted);
     setIsBannerOpen(false);
   }
 
   return (
     <aside
       aria-label="Privacy preference"
-      className="fixed bottom-4 right-4 z-50 max-w-sm rounded-xl border border-slate-700 bg-slate-900/95 p-4 text-slate-200 shadow-2xl"
+      className="fixed bottom-4 right-4 z-[10000] max-w-[calc(100vw-2rem)] sm:max-w-sm rounded-xl border border-slate-700 bg-slate-900/95 p-4 text-slate-200 shadow-2xl"
     >
-      <p className="text-xs leading-relaxed text-slate-300">
-        We use privacy-friendly usage analytics to improve study tools and mock test reliability.
-        You can accept or decline optional analytics at any time.
+      {isBannerOpen ? <><p className="text-xs leading-relaxed text-slate-300">
+        We use optional usage analytics and performance measurements to improve study tools and reliability.
+        You can change your choice at any time in the <a href="/privacy-policy" className="underline">Privacy Policy</a>.
       </p>
       <div className="mt-3 flex justify-end gap-2">
         <Button variant="secondary" onClick={() => handleConsentDecision('denied')}>
@@ -36,7 +42,7 @@ export const AnalyticsConsentBanner: React.FC = () => {
         <Button variant="primary" onClick={() => handleConsentDecision('granted')}>
           Accept
         </Button>
-      </div>
+      </div></> : <div className="text-xs text-slate-300">Your choice applies only to this tab because browser storage is unavailable. <Button variant="ghost" onClick={() => setSessionOnly(false)}>Dismiss</Button></div>}
     </aside>
   );
 };

@@ -11,7 +11,7 @@ import { formatAppDate } from '../../lib/appDate';
 import { Button } from '../ui/Button';
 import { SyllabusTracker } from './SyllabusTracker';
 import { SyllabusTracker as SyllabusTrackerDesk } from './SyllabusTrackerDesk';
-import type { SyllabusChapter } from '../../types';
+import type { SyllabusChapter, SubjectName } from '../../types';
 import './StudentSyllabusTracker.css';
 import './SharedSyllabusOverview.css';
 
@@ -22,6 +22,7 @@ export function SharedSyllabusOverview() {
   const parent = currentUser.role === 'parent';
   const [details, setDetails] = useState(false);
   const [subject, setSubject] = useState('All');
+  const [teacherSubjectPick, setTeacherSubjectPick] = useState('');
   const [status, setStatus] = useState('All');
   const [expanded, setExpanded] = useState<string | null>(null);
   const roster = useMemo(() => {
@@ -53,7 +54,7 @@ export function SharedSyllabusOverview() {
   const childRecord = studentSyllabusRecords.find(r => (r.schoolConnectId || '').trim().toUpperCase() === activeChild);
   const mirror = activeChild ? childMirror[activeChild]?.syllabus || [] : [];
   const childChapters = getStorageMode() !== 'supabase' ? (mirror.length ? mirror : isDemoUser(currentUser) ? childRecord?.chapters || [] : []) : childRecord?.chapters || [];
-  const teacherSubject = primarySubject(currentUser, { fallback: 'Physics' });
+  const teacherSubject = primarySubject(currentUser, { override: teacherSubjectPick, fallback: 'Physics' });
   const chapters: SyllabusChapter[] = parent ? childChapters : (activeStudent?.chapters || []).filter(ch => ch.subject === teacherSubject);
   const subjects = [...new Set(chapters.map(ch => ch.subject))].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
   // Group subjects and classes while retaining the original curriculum order within each group.
@@ -62,9 +63,9 @@ export function SharedSyllabusOverview() {
   const completed = chapters.reduce((n, ch) => n + ch.topics.filter(t => t.completed).length, 0);
   const percent = total ? Math.round(completed * 100 / total) : null;
   return <div className={`th-page sy-page sy-shared sy-role-${currentUser.role}`}><main className="sy-workspace">
-    {details ? <div className="sy-role-details"><Button variant="ghost" className="sy-back" onClick={() => setDetails(false)}>← Syllabus overview</Button>{parent ? <SyllabusTracker /> : <SyllabusTrackerDesk initialStudentId={activeStudent?.studentId} />}</div> : <div className="sy-content">
-      <header className="sy-heading"><div><h1>Syllabus Tracker</h1><p>{parent ? "View a linked child's recorded progress" : 'View your assigned students’ recorded progress'}</p></div>
-        <div className="sy-scope">{parent ? roster.length ? <label>Child <select aria-label="Child" value={activeChild} onChange={e => {setChild(e.target.value); rememberParentChild(currentUser.id, e.target.value);setSubject('All');setExpanded(null);}}>{roster.map(r => <option key={r.code} value={r.code}>{r.name} ({r.code})</option>)}</select></label> : <Button variant="ghost" onClick={() => setCurrentView('parent-link')}>Link your child</Button> : <label>Student <select aria-label="Student" disabled={!teacherRecords.length} value={activeStudent?.studentId || ''} onChange={e => {setStudentId(e.target.value);setSubject('All');setExpanded(null);}}>{teacherRecords.length ? teacherRecords.map(r => <option key={r.studentId} value={r.studentId}>{r.studentName}</option>) : <option value="">No assigned students</option>}</select></label>}</div>
+    {details ? <div className="sy-role-details"><Button variant="ghost" className="sy-back" onClick={() => setDetails(false)}>← Syllabus overview</Button>{parent ? <SyllabusTracker /> : <SyllabusTrackerDesk initialStudentId={activeStudent?.studentId} initialTeacherSubject={teacherSubject as SubjectName} />}</div> : <div className="sy-content">
+      <header className="sy-heading"><div><h1>Syllabus Tracker</h1>{!parent && <p>{teacherSubject} Portal</p>}<p>{parent ? "View a linked child's recorded progress" : 'View your assigned students’ recorded progress'}</p></div>
+        <div className="sy-scope">{!parent && <label>Subject <select aria-label="Teacher subject" value={teacherSubject} onChange={e => {setTeacherSubjectPick(e.target.value); setSubject('All'); setExpanded(null);}}>{['Physics', 'Chemistry', 'Mathematics', 'Biology', 'Science'].map(name => <option key={name} value={name}>{name}</option>)}</select></label>}{parent ? roster.length ? <label>Child <select aria-label="Child" value={activeChild} onChange={e => {setChild(e.target.value); rememberParentChild(currentUser.id, e.target.value);setSubject('All');setExpanded(null);}}>{roster.map(r => <option key={r.code} value={r.code}>{r.name} ({r.code})</option>)}</select></label> : <Button variant="ghost" onClick={() => setCurrentView('parent-link')}>Link your child</Button> : <label>Student <select aria-label="Student" disabled={!teacherRecords.length} value={activeStudent?.studentId || ''} onChange={e => {setStudentId(e.target.value);setSubject('All');setExpanded(null);}}>{teacherRecords.length ? teacherRecords.map(r => <option key={r.studentId} value={r.studentId}>{r.studentName}</option>) : <option value="">No assigned students</option>}</select></label>}</div>
       </header>
       <section className="sy-summary" aria-label="Syllabus progress"><div className="sy-overall"><div className="sy-ring" style={{background:`conic-gradient(var(--sy-progress, #1cccf3) ${(percent || 0)*3.6}deg,var(--sy-track, #102e46) 0deg)`}}><strong>{percent === null ? '—' : `${percent}%`}</strong></div><div><h2>Overall Progress</h2><p>{total ? `${completed} of ${total} topics completed` : 'No recorded topics available for this selection.'}</p></div></div><div className="sy-subjects">{subjects.map(name => {const rows = chapters.filter(ch => ch.subject === name);const count = rows.reduce((n,ch)=>n+ch.topics.length,0);const done = rows.reduce((n,ch)=>n+ch.topics.filter(t=>t.completed).length,0);return <Button variant="ghost" key={name} className={`sy-subject-card ${subject===name?'active':''}`} aria-pressed={subject===name} onClick={()=>setSubject(subject===name?'All':name)}><BookOpen size={22}/><span className="sy-subject-name">{name}</span><strong>{count ? `${Math.round(done*100/count)}%` : '—'}</strong><small>{done} / {count} topics completed</small></Button>})}</div></section>
       <div className="sy-filters"><div className="sy-filter-buttons">{['All','Completed','In Progress','Not Started','Needs Revision'].map(s => <Button variant="ghost" key={s} className={status===s?'active':''} aria-pressed={status===s} onClick={()=>setStatus(s)}>{s}</Button>)}</div><Button variant="ghost" className="sy-full-button" onClick={()=>setDetails(true)}><BookOpen size={17}/> {parent ? 'Child details & contacts' : 'Student roster & curriculum tools'}</Button></div>

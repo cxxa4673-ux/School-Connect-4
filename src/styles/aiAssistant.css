@@ -450,3 +450,14 @@ html[class] .ai-sheet.ai-theme [data-chip='selected'] {
 html[class] .ai-sheet.ai-theme [data-chip] .ai-chip-label {
   color: inherit;
 }
+
+/* A labelled, high-contrast launcher stays visible above page chrome, but below dialogs. */
+.ai-floating-launcher { z-index: 50; }
+html[class] .ai-floating-launcher .ai-launcher-button {
+  color: var(--ai-on-brand);
+  background: var(--ai-brand-fill);
+  border: 2px solid var(--ai-on-brand);
+  border-radius: 50%;
+  box-shadow: 0 5px 22px rgba(0,0,0,.35), 0 0 0 4px var(--ai-brand);
+}
+html[class] .ai-floating-launcher .ai-launcher-button:hover { background: var(--ai-brand-strong); }

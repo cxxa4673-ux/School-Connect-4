@@ -46,6 +46,7 @@ const book = (patch: Partial<ResourceItem>): ResourceItem => ({
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
+  state.currentUser = {id:'stu-1', name:'Aarav', role:'student', standardClass:'Class 12', institutionId:'sch-1', purchasedItems:[]};
   state.updateUserProfile = vi.fn();
   state.updateMarketplaceItem = vi.fn();
   state.setCurrentView = vi.fn();

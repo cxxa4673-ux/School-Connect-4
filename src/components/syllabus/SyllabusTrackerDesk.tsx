@@ -55,7 +55,7 @@ const Btn: React.FC<SyllabusButtonProps> = ({
   </button>
 );
 
-export const SyllabusTracker: React.FC<{ initialStudentId?: string }> = ({ initialStudentId }) => {
+export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeacherSubject?: SubjectName }> = ({ initialStudentId, initialTeacherSubject }) => {
   const {
     currentUser,
     currentExam,
@@ -156,7 +156,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string }> = ({ initi
 
   // Teacher portal subject override (a department that is not one of the four
   // subjects must not silently become Physics — the teacher picks instead).
-  const [teacherSubjectPick, setTeacherSubjectPick] = useState<SubjectName | ''>('');
+  const [teacherSubjectPick, setTeacherSubjectPick] = useState<SubjectName | ''>(initialTeacherSubject || '');
   const [teacherSearch, setTeacherSearch] = useState('');
 
   /**

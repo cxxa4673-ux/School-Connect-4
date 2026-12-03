@@ -186,23 +186,19 @@ describe('teacher rail — open and closed', () => {
         label.test((button.textContent || '').replace(/\s+/g, ' ').trim()),
       )!;
 
-    await act(async () => {
-      fireEvent.click(rail(/^chat/i));
-      await new Promise((resolve) => setTimeout(resolve, 600));
-    });
+    fireEvent.click(rail(/^chat/i));
+    await waitFor(() => expect(document.querySelector('[data-embedded-view="doubt-chat"]')).toBeTruthy(), { timeout: 15000 });
     expect(document.querySelector('[data-blocked-view]')).toBeNull();
 
-    await act(async () => {
-      fireEvent.click(rail(/^gradebook/i));
-      await new Promise((resolve) => setTimeout(resolve, 600));
-    });
+    fireEvent.click(rail(/^gradebook/i));
 
     // The regression: leaving an embedded view asked the router for the
     // STUDENT dashboard, which a teacher may not open, so the desk answered
     // with "dashboard is a screen for… it stayed locked for your teacher".
     expect(document.querySelector('[data-blocked-view]')).toBeNull();
-    expect(document.querySelector('.page-head h1')?.textContent).toMatch(/gradebook/i);
-  });
+    await waitFor(() => expect(document.querySelector('.page-head h1')?.textContent).toMatch(/the gradebook/i), { timeout: 15000 });
+    expect(rail(/^gradebook/i).getAttribute('aria-current')).toBe('page');
+  }, 30000);
 
   it('opens and closes the phone drawer, leaving the page exactly as it was', async () => {
     installMatchMedia(false);

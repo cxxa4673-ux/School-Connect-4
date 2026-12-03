@@ -54,7 +54,26 @@ class OfflineSyncService {
    * queue write happened to poke the service again.
    */
   private rerunRequested = false;
+  private retryTimer: ReturnType<typeof setTimeout> | null = null;
+  private retryDueAt = 0;
   private listeners: Set<(status: SyncStatus) => void> = new Set();
+
+  private cancelRetry(): void {
+    if (this.retryTimer !== null) clearTimeout(this.retryTimer);
+    this.retryTimer = null;
+    this.retryDueAt = 0;
+  }
+
+  private scheduleRetry(due: number): void {
+    if (!this.isOnline || (this.retryTimer !== null && this.retryDueAt <= due)) return;
+    this.cancelRetry();
+    this.retryDueAt = due;
+    this.retryTimer = setTimeout(() => {
+      this.retryTimer = null;
+      this.retryDueAt = 0;
+      void this.processQueue();
+    }, Math.max(0, due - Date.now()));
+  }
 
   constructor() {
     // Listen for online/offline events
@@ -68,6 +87,7 @@ class OfflineSyncService {
     window.addEventListener('offline', () => {
       logSyncInfo('[sync] Gone offline');
       this.isOnline = false;
+      this.cancelRetry();
       this.notifyListeners();
     });
 
@@ -121,6 +141,8 @@ class OfflineSyncService {
       return;
     }
 
+    // Recompute the earliest retry from the current queue on every pass.
+    this.cancelRetry();
     this.isProcessing = true;
     let nextWakeAt = 0;
 
@@ -165,6 +187,8 @@ class OfflineSyncService {
           } else {
             // Update in queue with new attempt count
             await this.updateInQueue(action);
+            const due = action.lastAttempt + Math.min(MAX_DELAY, BASE_DELAY * 2 ** (action.attempts - 1));
+            nextWakeAt = nextWakeAt ? Math.min(nextWakeAt, due) : due;
             logger.warn(`[sync] ↻ Will retry: ${action.type} (attempt ${action.attempts})`);
           }
         }
@@ -183,13 +207,9 @@ class OfflineSyncService {
         void this.processQueue();
       } else {
         this.rerunRequested = false;
-        // Retry-after-backoff must actually happen even without another online
-        // event; a timer per pass is bounded by MAX_ATTEMPTS (each failure
-        // increments attempts, the action is dropped at the budget).
-        if (nextWakeAt && this.isOnline) {
-          const delay = Math.max(1000, nextWakeAt - Date.now());
-          window.setTimeout(() => { void this.processQueue(); }, Math.min(delay, MAX_DELAY));
-        }
+        // A failed action needs a wake-up even if no further online event or
+        // queue write occurs. Keep just the earliest timer across passes.
+        if (nextWakeAt) this.scheduleRetry(nextWakeAt);
       }
     }
   }
@@ -239,6 +259,7 @@ class OfflineSyncService {
    * Clear all queued actions (for debugging/reset)
    */
   async clearQueue(): Promise<void> {
+    this.cancelRetry();
     const queue = await this.getQueue();
     for (const action of queue) {
       await this.removeFromQueue(action.id);
@@ -270,6 +291,7 @@ class OfflineSyncService {
       action.attempts = 1;
       action.lastAttempt = Date.now();
       await this.updateInQueue(action);
+      this.scheduleRetry(action.lastAttempt + BASE_DELAY);
     }
     this.notifyListeners();
     return ok;

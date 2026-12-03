@@ -29,7 +29,7 @@ export function Panel({
   );
 }
 export function PrepSyncNotice() {
-  const { error, retry, storageStatus, practiceError, clearPracticeError } = usePreparation();
+  const { error, retry, storageStatus, demoOnly, practiceError, clearPracticeError } = usePreparation();
   return (
     <>
       {practiceError ? (
@@ -59,7 +59,9 @@ export function PrepSyncNotice() {
       data-testid="preparation-storage-status"
     >
       {storageStatus === "device"
-        ? "Device-only storage — cloud sync is not connected. Changes will not sync to another device."
+        ? demoOnly
+          ? "Demo data is saved on this device only; it does not sync to your personal cloud account."
+          : "Device-only storage — cloud sync is not connected. Changes will not sync to another device."
         : storageStatus === "loading"
           ? "Loading preparation data from your cloud account…"
           : storageStatus === "saving"

@@ -158,6 +158,10 @@ const MARKERS: Array<[string, RegExp]> = [
  */
 const ALLOWLIST: Array<{ match: RegExp; why: string }> = [
   {
+    match: /^Demo data is saved on this device only; it does not sync to your personal cloud account\.$/,
+    why: 'Shown only for the explicitly selected demo persona, accurately describes local-only data isolation.',
+  },
+  {
     match: /AI Diagnostic|Weakness Diagnostic|Batch Performance Diagnosis|exam-trap diagnostics|diagnostic test distinctions|AI error diagnostics|AI weakness diagnosis/i,
     why: 'PRODUCT feature names — "diagnostic" yahan AI analysis ka naam hai, deployment ka nahi',
   },
@@ -411,7 +415,7 @@ describe('A) static sweep — deployment internals rendered copy me nahi', () =>
   });
 
   it('allowlist chhoti rehti hai (dheere-dheere sab kuch exempt na ho jaaye)', () => {
-    expect(ALLOWLIST.length).toBeLessThanOrEqual(4);
+    expect(ALLOWLIST.length).toBeLessThanOrEqual(5);
   });
 });
 

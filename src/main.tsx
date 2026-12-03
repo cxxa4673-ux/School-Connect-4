@@ -1,11 +1,11 @@
 import { logger } from './lib/logger';
-import {StrictMode} from 'react';
+import {StrictMode, useEffect, useState} from 'react';
 import {createRoot} from 'react-dom/client';
 import {SpeedInsights} from '@vercel/speed-insights/react';
 import App from './App.tsx';
 import {ErrorBoundary} from './components/layout/ErrorBoundary.tsx';
 import {ThemeProvider} from './context/ThemeContext.tsx';
-import {initAnalytics} from './lib/analytics';
+import {ANALYTICS_CONSENT_CHANGED, initAnalytics, isOptionalTelemetryAllowed} from './lib/analytics';
 import {startWebVitalsReporting} from './lib/webVitalsReporter';
 import {initializeStorage} from './lib/storage';
 import {questionsCache, testsCache, userProgressCache} from './lib/cacheManager';
@@ -15,6 +15,18 @@ import { configuredValue } from './lib/envValue';
 import { getStorageMode, loadRuntimeConfig } from './lib/config';
 import { syncDevPanelFromUrl } from './lib/devPanel';
 import { installRemoteImageFallback } from './lib/remoteImageFallback';
+
+// The SDK script may remain loaded after withdrawal. beforeSend rechecks the
+// current choice for every measurement, including cross-tab preference changes.
+function ConsentedSpeedInsights() {
+  const [allowed, setAllowed] = useState(isOptionalTelemetryAllowed);
+  useEffect(() => {
+    const sync = () => setAllowed(isOptionalTelemetryAllowed());
+    window.addEventListener(ANALYTICS_CONSENT_CHANGED, sync);
+    return () => window.removeEventListener(ANALYTICS_CONSENT_CHANGED, sync);
+  }, []);
+  return allowed ? <SpeedInsights beforeSend={(event) => isOptionalTelemetryAllowed() ? event : null} /> : null;
+}
 
 // Read `?dev=1` / `?devkey=…` ONCE, before anything renders: every developer-only
 // panel in the app (login diagnostics, redirect-URI checklist, raw error text,
@@ -166,7 +178,7 @@ loadRuntimeConfig()
             <App />
           </ErrorBoundary>
         </ThemeProvider>
-        <SpeedInsights />
+        <ConsentedSpeedInsights />
       </StrictMode>,
     );
   });

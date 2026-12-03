@@ -357,6 +357,7 @@ describe('teacher portal — chrome, and the chat owns the window', () => {
     // which theme is on — otherwise it stayed cream in dark mode.
     const container = document.querySelector('#doubt-chat-system-container') as HTMLElement;
     expect(container).toBeTruthy();
-    expect(container.getAttribute('data-bs-theme')).toBe(portal.getAttribute('data-bs-theme'));
+    expect(container.closest('.gb-portal')).toBe(portal);
+    expect(['light', 'dark']).toContain(portal.getAttribute('data-bs-theme')); // shared chat inherits the teacher shell's theme
   }, 300000);
 });

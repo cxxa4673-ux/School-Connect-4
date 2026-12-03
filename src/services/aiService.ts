@@ -52,14 +52,15 @@ export interface QuestionExplanationResponse {
   stepByStepSolution: string[];
   shortcutTrick: string;
   commonPitfall: string;
-  /** 'fallback' when no provider answered and this is general technique. */
+  /** 'fallback' when a worked explanation could not be produced. */
   source?: string;
+  keySource?: 'byok' | 'platform';
+  keyError?: string;
   /** Machine-readable cause of the fallback, for the operator, not the student. */
   reason?: string;
   /**
    * Present when the server could not really solve this question (no AI provider
-   * configured) and returned general technique instead — the UI shows it so the
-   * student does not read boilerplate as a worked solution.
+   * configured) — the UI shows it rather than presenting generic advice as a solution.
    */
   note?: string;
 }
@@ -318,9 +319,10 @@ export async function getProgressReport(
 export async function explainQuestionAI(
   questionText: string,
   options: string[],
-  correctOptionIndex: number | number[],
+  correctOptionIndex: number | number[] | undefined,
   subject: SubjectName,
-  chapter: string
+  chapter: string,
+  byokKey?: string
 ): Promise<QuestionExplanationResponse> {
   const data = await postJson<QuestionExplanationResponse>('/api/ai/explain-question', {
     questionText,
@@ -332,6 +334,7 @@ export async function explainQuestionAI(
       : { correctOption: correctOptionIndex }),
     subject,
     chapter,
+    ...(usableGeminiKey(byokKey) ? { byokKey: usableGeminiKey(byokKey) } : {}),
   });
   return data;
 }
