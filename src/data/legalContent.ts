@@ -25,27 +25,19 @@ import type { LegalDoc, LegalDocId, LegalLang } from './legalContentTypes';
 
 export type { LegalDoc, LegalDocId, LegalLang, LegalSection } from './legalContentTypes';
 
-/** Official support address used across all four pages. */
-export const LEGAL_CONTACT_EMAIL = 'support@school-connect.app';
-
-/** Order the pages are listed in the sidebar and the page contents. */
-export const LEGAL_PAGE_ORDER: readonly LegalDocId[] = ['privacy', 'terms', 'contact', 'refund'];
-
-/** The `?view=` value each document is served at (terms lives at `tos`). */
-export const LEGAL_VIEW_FOR_DOC: Record<LegalDocId, string> = {
-  privacy: 'privacy',
-  terms: 'tos',
-  contact: 'contact',
-  refund: 'refund',
-};
-
-/** Reverse lookup: a `?view=` value → the document it renders. */
-export const LEGAL_DOC_FOR_VIEW: Record<string, LegalDocId> = {
-  privacy: 'privacy',
-  tos: 'terms',
-  contact: 'contact',
-  refund: 'refund',
-};
+/*
+ * The metadata constants (order, view mapping, contact address) live in the
+ * lightweight `legalMeta.ts` so the app shell and Sidebar can import them
+ * WITHOUT dragging the ~130 KB bilingual corpus below into the entry bundle.
+ * Re-exported here so every existing `from './legalContent'` import keeps
+ * working untouched.
+ */
+export {
+  LEGAL_CONTACT_EMAIL,
+  LEGAL_PAGE_ORDER,
+  LEGAL_VIEW_FOR_DOC,
+  LEGAL_DOC_FOR_VIEW,
+} from './legalMeta';
 
 /** Bilingual content, assembled from the two language files. */
 export const LEGAL_DOCS: Record<LegalDocId, Record<LegalLang, LegalDoc>> = {

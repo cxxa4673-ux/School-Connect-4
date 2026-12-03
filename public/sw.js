@@ -30,7 +30,7 @@
 
 /* eslint-disable no-restricted-globals */
 
-const CACHE_VERSION = 'sc-v6'; // bump: remove 1.4 MB login-illustration.png from shell precache; use sized icon/badge
+const CACHE_VERSION = 'sc-v7'; // bump: entry-chunk slimming deploy — also purges every old-deploy /assets cache (stale hashed chunks hoarded quota and could mask fresh 404s)
 const CACHE_NAMES = {
   APP_SHELL: `${CACHE_VERSION}-shell`,
   ASSETS: `${CACHE_VERSION}-assets`,
@@ -175,6 +175,10 @@ async function cacheFirst(request, cacheName) {
     }
     return response;
   } catch (error) {
+    // Offline or the network dropped mid-flight. A cached copy (even one
+    // written by stale-while-revalidate a moment ago) beats a hard failure.
+    const lastChance = await caches.match(request);
+    if (lastChance) return lastChance;
     console.warn('[sw] asset fetch failed:', request.url, error);
     return new Response('Offline', { status: 503 });
   }

@@ -5,6 +5,7 @@ import { Button } from '../ui/Button';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { isViewAllowedForRole } from '../../lib/viewRoute';
 import { seesPYQ } from '../../lib/trackRules';
+import { prefetchView } from '../../lib/viewPrefetch';
 
 export const MobileBottomNavigation: React.FC = () => {
   const { currentView, setCurrentView, currentUser, setIsAIAssistantOpen } = useApp();
@@ -63,6 +64,7 @@ export const MobileBottomNavigation: React.FC = () => {
         id="mobile-nav-home-tab"
         variant={isHomeActive ? 'primary' : 'ghost'}
         onClick={() => setCurrentView(homeView)}
+        onTouchStart={() => prefetchView(homeView)}
         aria-current={isHomeActive ? 'page' : undefined}
         size="sm"
         className="min-w-0 flex-1 flex-col gap-0.5"
@@ -105,6 +107,12 @@ export const MobileBottomNavigation: React.FC = () => {
                 : 'syllabus',
           )
         }
+        onTouchStart={() => {
+          // Warm both possible destinations — the role/track decides which one
+          // the tap actually opens, and both chunks are small.
+          prefetchView('pyq');
+          prefetchView('syllabus');
+        }}
         aria-current={isStudyActive ? 'page' : undefined}
         size="sm"
         className="min-w-0 flex-1 flex-col gap-0.5"
@@ -130,6 +138,7 @@ export const MobileBottomNavigation: React.FC = () => {
         data-glyph-cell=""
         data-ai-role={currentUser.role}
         onClick={() => setIsAIAssistantOpen(true)}
+        onTouchStart={() => prefetchView('ai-mentor')}
         className="ai-theme group relative -mt-4 flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center active:scale-95"
         title="Open Connect AI Mentor"
         aria-label="Open Connect AI Mentor"
@@ -149,6 +158,7 @@ export const MobileBottomNavigation: React.FC = () => {
         id="mobile-nav-chat-tab"
         variant={isChatActive ? 'primary' : 'ghost'}
         onClick={() => setCurrentView('doubt-chat')}
+        onTouchStart={() => prefetchView('doubt-chat')}
         aria-current={isChatActive ? 'page' : undefined}
         size="sm"
         className="min-w-0 flex-1 flex-col gap-0.5"
@@ -171,6 +181,7 @@ export const MobileBottomNavigation: React.FC = () => {
           id="mobile-nav-library-tab"
           variant={isLibraryActive ? 'primary' : 'ghost'}
           onClick={() => setCurrentView('ncert')}
+          onTouchStart={() => prefetchView('ncert')}
           aria-current={isLibraryActive ? 'page' : undefined}
           size="sm"
           className="min-w-0 flex-1 flex-col gap-0.5"

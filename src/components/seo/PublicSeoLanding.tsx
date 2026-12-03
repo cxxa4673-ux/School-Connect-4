@@ -1,5 +1,5 @@
 import React, { useMemo } from 'react';
-import type { PublicLandingContent } from '../../data/seoLandingContent';
+import { landingForView, type PublicLandingContent } from '../../data/seoLandingContent';
 import {
   DEFAULT_OG_IMAGE,
   SITE_NAME,
@@ -122,10 +122,21 @@ function buildGraph(content: PublicLandingContent) {
   };
 }
 
-export const PublicSeoLanding: React.FC<{ content: PublicLandingContent; children?: React.ReactNode }> = ({
-  content,
-  children,
-}) => {
+export const PublicSeoLanding: React.FC<{
+  content?: PublicLandingContent;
+  /**
+   * Shorthand for `content`: resolve the landing copy for a `?view=` id.
+   * The shell lazy-loads this component precisely so the ~44 KB landing
+   * corpus stays OUT of the entry bundle — passing `viewId` keeps that true
+   * (the content is then imported by THIS chunk, not by App.tsx).
+   */
+  viewId?: string;
+  children?: React.ReactNode;
+}> = ({ content: contentProp, viewId, children }) => {
+  const content = useMemo(
+    () => contentProp ?? landingForView(viewId ?? 'dashboard'),
+    [contentProp, viewId]
+  );
   const graph = useMemo(() => buildGraph(content), [content]);
 
   useSEOMeta({

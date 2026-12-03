@@ -8,7 +8,15 @@ import './styles/sharedRolePolish.css';
  * Views are lazy-loaded and cross-fade through an <AnimatePresence> wrapper so
  * switching dashboards/sections feels smooth rather than snapping.
  */
-import React, { Suspense, lazy } from 'react';
+import React, { Suspense } from 'react';
+// Deploy-safe lazy loading: retries a failed chunk fetch, then reloads once onto
+// the fresh deployment instead of dead-ending on "Failed to fetch dynamically
+// imported module" (the stale-hash error users hit after a redeploy).
+import { safeLazy } from './lib/safeLazy';
+// Chunk prefetch registry: nav hover/focus warms the chunk BEFORE the click.
+import { registerViewPrefetch, warmViews } from './lib/viewPrefetch';
+// Layout-aware skeleton shown while a screen's chunk downloads.
+import { ViewSkeleton } from './components/ui/Skeleton';
 import { AppProvider, useApp, type AppView } from './context/AppContext';
 // Study layer (flashcards / mind maps / sessions / goals) lives in its own
 // provider so a dashboard mount never waits on it.
@@ -32,19 +40,12 @@ import { MobileBottomNavigation } from './components/layout/MobileBottomNavigati
 import { notificationService } from './services/notificationService';
 import { currentStreakDays, todaysGoals } from './lib/dailyGoals';
 import { OfflineIndicator } from './components/layout/OfflineIndicator';
-import { AuthModal } from './components/modals/AuthModal';
-import { ProfileModal } from './components/modals/ProfileModal';
 import { RoleSwitcherBottomSheet } from './components/layout/RoleSwitcherBottomSheet';
 import { PlatformNotificationListener } from './components/PlatformNotificationListener';
-import { LoginPage } from './components/auth/LoginPage';
-import { OnboardingPage } from './components/auth/OnboardingPage';
-import { LegalPage } from './components/layout/LegalPages';
 import { NotFoundView } from './components/layout/NotFoundView';
 import { isUnknownPublicPathname } from './constants/routes';
 import { AnalyticsConsentBanner } from './components/features/AnalyticsConsentBanner';
-import { PublicSeoLanding } from './components/seo/PublicSeoLanding';
-import { landingForView } from './data/seoLandingContent';
-import { LEGAL_DOC_FOR_VIEW } from './data/legalContent';
+import { LEGAL_DOC_FOR_VIEW, type LegalDocId } from './data/legalMeta';
 import { NO_ASSISTANT_VIEWS } from './lib/assistantVisibility';
 import { canUserAccessView } from './lib/viewRoute';
 import { ViewErrorBoundary } from './components/layout/ViewErrorBoundary';
@@ -54,10 +55,10 @@ import { ParentWorkspace } from './components/dashboard/ParentWorkspace';
 import './components/dashboard/ParentOverview.css';
 
 // Heavy / infrequently-visited views are lazy-loaded to keep the initial bundle lean.
-const DemoLensBar = lazy(() =>
+const DemoLensBar = safeLazy(() =>
   import('./components/demo/DemoLensBar').then((m) => ({ default: m.DemoLensBar }))
 );
-const StudentDashboard = lazy(() =>
+const StudentDashboard = safeLazy(() =>
   import('./components/dashboard/StudentDashboard').then((m) => ({ default: m.StudentDashboard }))
 );
 function ParentOverviewFrame({ children, chat = false }: { children: React.ReactNode; chat?: boolean }) {
@@ -65,10 +66,10 @@ function ParentOverviewFrame({ children, chat = false }: { children: React.React
   return <div className={`parent-page-frame ${isSidebarOpen ? 'parent-nav-open' : ''}`}><Sidebar /><main className={`parent-page-scroll${chat ? " parent-page-chat" : ""}`}>{children}</main></div>;
 }
 
-const ParentDashboard = lazy(() =>
+const ParentDashboard = safeLazy(() =>
   import('./components/dashboard/ParentDashboard').then((m) => ({ default: m.ParentDashboard }))
 );
-const TeacherDashboard = lazy(() =>
+const TeacherDashboard = safeLazy(() =>
   import('./components/dashboard/TeacherDashboard').then((m) => ({ default: m.TeacherDashboard }))
 );
 /**
@@ -105,166 +106,317 @@ const institutionTabFor = (view: AppView): 'overview' | 'students' | 'faculty' |
   }
 };
 
-const InstitutionPortal = lazy(() =>
+const InstitutionPortal = safeLazy(() =>
   import('./components/institution/InstitutionPortal').then((m) => ({ default: m.InstitutionPortal }))
 );
-const StudentStudy = lazy(() => import('./components/study/StudentStudy').then((m) => ({ default: m.StudentStudy })));
-const StudyHub = lazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
-const StudentRevise = lazy(() =>
+const StudentStudy = safeLazy(() => import('./components/study/StudentStudy').then((m) => ({ default: m.StudentStudy })));
+const StudyHub = safeLazy(() => import('./components/study/StudyHub').then((m) => ({ default: m.StudyHub })));
+const StudentRevise = safeLazy(() =>
   import('./components/study/StudentRevise').then((m) => ({ default: m.StudentRevise }))
 );
-const RevisionHub = lazy(() =>
+const RevisionHub = safeLazy(() =>
   import('./components/study/RevisionHub').then((m) => ({ default: m.RevisionHub }))
 );
-const NCERTHub = lazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
-const Library = lazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
-const BookStore = lazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
-const StudentBookmarks = lazy(() => import('./components/bookmarks/StudentBookmarks').then((m) => ({ default: m.StudentBookmarks })));
-const StudentDashboardOverview = lazy(() => import('./components/dashboard/StudentDashboardOverview').then((m) => ({ default: m.StudentDashboardOverview })));
-const StudentLibrary = lazy(() => import('./components/study/StudentLibrary').then((m) => ({ default: m.StudentLibrary })));
-const StudentDailyGoals = lazy(() => import('./components/goals/StudentDailyGoals').then((m) => ({ default: m.StudentDailyGoals })));
-const StudentBookStore = lazy(() => import('./components/store/StudentBookStore').then((m) => ({ default: m.StudentBookStore })));
-const BookStoreDesk = lazy(() =>
+const NCERTHub = safeLazy(() => import('./components/study/NCERTHub').then((m) => ({ default: m.NCERTHub })));
+const Library = safeLazy(() => import('./components/study/Library').then((m) => ({ default: m.Library })));
+const BookStore = safeLazy(() => import('./components/store/BookStore').then((m) => ({ default: m.BookStore })));
+const StudentBookmarks = safeLazy(() => import('./components/bookmarks/StudentBookmarks').then((m) => ({ default: m.StudentBookmarks })));
+const StudentDashboardOverview = safeLazy(() => import('./components/dashboard/StudentDashboardOverview').then((m) => ({ default: m.StudentDashboardOverview })));
+const StudentLibrary = safeLazy(() => import('./components/study/StudentLibrary').then((m) => ({ default: m.StudentLibrary })));
+const StudentDailyGoals = safeLazy(() => import('./components/goals/StudentDailyGoals').then((m) => ({ default: m.StudentDailyGoals })));
+const StudentBookStore = safeLazy(() => import('./components/store/StudentBookStore').then((m) => ({ default: m.StudentBookStore })));
+const BookStoreDesk = safeLazy(() =>
   import('./components/store/BookStoreDesk').then((m) => ({ default: m.BookStore }))
 );
-const SellerPanel = lazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
-const SellerPanelDesk = lazy(() =>
+const SellerPanel = safeLazy(() => import('./components/store/SellerPanel').then((m) => ({ default: m.SellerPanel })));
+const SellerPanelDesk = safeLazy(() =>
   import('./components/store/SellerPanelDesk').then((m) => ({ default: m.SellerPanel }))
 );
-const PYQExplorer = lazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
-const TestSeriesList = lazy(() =>
+const PYQExplorer = safeLazy(() => import('./components/pyq/PYQExplorer').then((m) => ({ default: m.PYQExplorer })));
+const TestSeriesList = safeLazy(() =>
   import('./components/test-engine/TestSeriesList').then((m) => ({ default: m.TestSeriesList }))
 );
-const CBTTestEngine = lazy(() =>
+const CBTTestEngine = safeLazy(() =>
   import('./components/test-engine/CBTTestEngine').then((m) => ({ default: m.CBTTestEngine }))
 );
-const TestResultView = lazy(() =>
+const TestResultView = safeLazy(() =>
   import('./components/test-engine/TestResultView').then((m) => ({ default: m.TestResultView }))
 );
-const StudentSyllabusTracker = lazy(() =>
+const StudentSyllabusTracker = safeLazy(() =>
   import('./components/syllabus/StudentSyllabusTracker').then((m) => ({ default: m.StudentSyllabusTracker }))
 );
-const SharedSyllabusOverview = lazy(() => import('./components/syllabus/SharedSyllabusOverview').then((m) => ({ default: m.SharedSyllabusOverview })));
-const SyllabusTracker = lazy(() =>
+const SharedSyllabusOverview = safeLazy(() => import('./components/syllabus/SharedSyllabusOverview').then((m) => ({ default: m.SharedSyllabusOverview })));
+const SyllabusTracker = safeLazy(() =>
   import('./components/syllabus/SyllabusTracker').then((m) => ({ default: m.SyllabusTracker }))
 );
-const DoubtChatSystem = lazy(() =>
+const DoubtChatSystem = safeLazy(() =>
   import('./components/chat/DoubtChatSystem').then((m) => ({ default: m.DoubtChatSystem }))
 );
-const StudentTestHistory = lazy(() =>
+const StudentTestHistory = safeLazy(() =>
   import('./components/history/StudentTestHistory').then((m) => ({ default: m.StudentTestHistory }))
 );
-const TestHistoryView = lazy(() =>
+const TestHistoryView = safeLazy(() =>
   import('./components/history/TestHistoryView').then((m) => ({ default: m.TestHistoryView }))
 );
-const BookmarksView = lazy(() =>
+const BookmarksView = safeLazy(() =>
   import('./components/bookmarks/BookmarksView').then((m) => ({ default: m.BookmarksView }))
 );
-const DailyGoalsTracker = lazy(() =>
+const DailyGoalsTracker = safeLazy(() =>
   import('./components/goals/DailyGoalsTracker').then((m) => ({ default: m.DailyGoalsTracker }))
 );
-const AITools = lazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
-const SharedSecondaryPage = lazy(() => import('./components/layout/SharedSecondaryPage').then((m) => ({ default: m.SharedSecondaryPage })));
-const MindMapFlashcards = lazy(() =>
+const AITools = safeLazy(() => import('./components/ai/AITools').then((m) => ({ default: m.AITools })));
+const SharedSecondaryPage = safeLazy(() => import('./components/layout/SharedSecondaryPage').then((m) => ({ default: m.SharedSecondaryPage })));
+const MindMapFlashcards = safeLazy(() =>
   import('./components/study/MindMapFlashcards').then((m) => ({ default: m.MindMapFlashcards }))
 );
-const MapsWithCards = lazy(() =>
+const MapsWithCards = safeLazy(() =>
   import('./components/study/MapsWithCards').then((m) => ({ default: m.MapsWithCards }))
 );
-const StudyAnalyticsView = lazy(() =>
+const StudyAnalyticsView = safeLazy(() =>
   import('./components/analytics/StudyAnalyticsView').then((m) => ({ default: m.StudyAnalyticsView }))
 );
-const FriendsView = lazy(() =>
+const FriendsView = safeLazy(() =>
   import('./components/social/FriendsView').then((m) => ({ default: m.FriendsView }))
 );
-const StudentAnalytics = lazy(() => import('./components/analytics/StudentAnalytics').then((m) => ({ default: m.StudentAnalytics })));
-const StudentFriends = lazy(() =>
+const StudentAnalytics = safeLazy(() => import('./components/analytics/StudentAnalytics').then((m) => ({ default: m.StudentAnalytics })));
+const StudentFriends = safeLazy(() =>
   import('./components/social/StudentFriends').then((m) => ({ default: m.StudentFriends }))
 );
-const StudentStudyGroups = lazy(() =>
+const StudentStudyGroups = safeLazy(() =>
   import('./components/social/StudentStudyGroups').then((m) => ({ default: m.StudentStudyGroups }))
 );
-const ParentStudyGroups = lazy(() =>
+const ParentStudyGroups = safeLazy(() =>
   import('./components/social/ParentStudyGroups').then((m) => ({ default: m.ParentStudyGroups }))
 );
-const StudyGroupsView = lazy(() =>
+const StudyGroupsView = safeLazy(() =>
   import('./components/social/StudyGroupsView').then((m) => ({ default: m.StudyGroupsView }))
 );
-const ForumView = lazy(() => import('./components/forum/ForumView').then((m) => ({ default: m.ForumView })));
-const StudentForum = lazy(() => import('./components/forum/StudentForum').then((m) => ({ default: m.StudentForum })));
-const ConnectAIAssistant = lazy(() =>
+const ForumView = safeLazy(() => import('./components/forum/ForumView').then((m) => ({ default: m.ForumView })));
+const StudentForum = safeLazy(() => import('./components/forum/StudentForum').then((m) => ({ default: m.StudentForum })));
+const ConnectAIAssistant = safeLazy(() =>
   import('./components/ai/ConnectAIAssistant').then((m) => ({ default: m.ConnectAIAssistant }))
 );
-const ConnectAIAssistantDesk = lazy(() =>
+const ConnectAIAssistantDesk = safeLazy(() =>
   import('./components/ai/ConnectAIAssistantDesk').then((m) => ({ default: m.ConnectAIAssistant }))
 );
 
 // The desk opens the profile sheet from its own topbar. It keeps the paper
 // styling; every other role keeps the pre-redesign modal at the plain path.
-const ProfileModalDesk = lazy(() =>
+const ProfileModalDesk = safeLazy(() =>
   import('./components/modals/ProfileModalDesk').then((m) => ({ default: m.ProfileModal }))
 );
 // Institute Discovery: the public directory + profile work for LOGGED-OUT
 // visitors too (rendered before the login gate), and the admin console is the
 // platform owner's review queue.
-const StudentInstitutesView = lazy(() =>
+const StudentInstitutesView = safeLazy(() =>
   import('./components/discovery/StudentInstitutesView').then((m) => ({ default: m.StudentInstitutesView }))
 );
-const PublicInstitutesView = lazy(() =>
+const PublicInstitutesView = safeLazy(() =>
   import('./components/discovery/PublicInstitutesView').then((m) => ({ default: m.PublicInstitutesView }))
 );
-const StudentInstituteProfile = lazy(() =>
+const StudentInstituteProfile = safeLazy(() =>
   import('./components/discovery/StudentInstituteProfile').then((m) => ({ default: m.StudentInstituteProfile }))
 );
-const PublicInstituteProfileView = lazy(() =>
+const PublicInstituteProfileView = safeLazy(() =>
   import('./components/discovery/PublicInstituteProfileView').then((m) => ({ default: m.PublicInstituteProfileView }))
 );
 
 // ---------------------------------------------------------------------------
 // Role-specific desk tools retained inside shared layouts where needed.
 // ---------------------------------------------------------------------------
-const SyllabusTrackerDesk = lazy(() =>
+const SyllabusTrackerDesk = safeLazy(() =>
   import('./components/syllabus/SyllabusTrackerDesk').then((m) => ({ default: m.SyllabusTracker }))
 );
-const LibraryDesk = lazy(() =>
+const LibraryDesk = safeLazy(() =>
   import('./components/study/LibraryDesk').then((m) => ({ default: m.Library }))
 );
-const FriendsViewDesk = lazy(() =>
+const FriendsViewDesk = safeLazy(() =>
   import('./components/social/FriendsViewDesk').then((m) => ({ default: m.FriendsView }))
 );
-const StudyGroupsViewDesk = lazy(() =>
+const StudyGroupsViewDesk = safeLazy(() =>
   import('./components/social/StudyGroupsViewDesk').then((m) => ({ default: m.StudyGroupsView }))
 );
-const ForumViewDesk = lazy(() =>
+const ForumViewDesk = safeLazy(() =>
   import('./components/forum/ForumViewDesk').then((m) => ({ default: m.ForumView }))
 );
-const PublicInstitutesViewDesk = lazy(() =>
+const PublicInstitutesViewDesk = safeLazy(() =>
   import('./components/discovery/PublicInstitutesViewDesk').then((m) => ({ default: m.PublicInstitutesView }))
 );
-const PublicInstituteProfileViewDesk = lazy(() =>
+const PublicInstituteProfileViewDesk = safeLazy(() =>
   import('./components/discovery/PublicInstituteProfileViewDesk').then((m) => ({ default: m.PublicInstituteProfileView }))
 );
 
-const AdminConsoleView = lazy(() =>
+const AdminConsoleView = safeLazy(() =>
   import('./components/admin/AdminConsoleView').then((m) => ({ default: m.AdminConsoleView }))
 );
 
-/** Centered spinner shown while a lazy view loads. */
-const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => (
-  // data-testid: tests navigate between lazy views and must be able to tell
-  // "still loading the chunk" from "the view rendered". Without a marker they
-  // fall back to fixed sleeps, which are too short for a lazy chunk and produce
-  // phantom findings ("no Send control", "no topic box") on screens that simply
-  // had not mounted yet.
-  // `fill` centres the spinner in a full-height (chat) view instead of leaving
-  // it hanging near the top of an otherwise empty column.
-  <div
-    className={fill ? 'flex flex-1 items-center justify-center' : 'flex items-center justify-center py-24'}
-    data-testid="view-fallback"
-  >
-    <div className="h-10 w-10 animate-spin rounded-full border-2 border-slate-700 border-t-blue-400" />
+// ---------------------------------------------------------------------------
+// Entry-slimming: modals, auth screens and legal pages used to be static
+// imports of the shell — every first-time visitor downloaded the auth forms,
+// profile editor and the full bilingual legal corpus (~400 KB of source)
+// before the first paint. They are only NEEDED when their screen opens, so
+// they become lazy chunks: the shell paints sooner, and the chunks cache
+// independently across deploys.
+// ---------------------------------------------------------------------------
+const AuthModal = safeLazy(() =>
+  import('./components/modals/AuthModal').then((m) => ({ default: m.AuthModal }))
+);
+const ProfileModal = safeLazy(() =>
+  import('./components/modals/ProfileModal').then((m) => ({ default: m.ProfileModal }))
+);
+const LoginPage = safeLazy(() =>
+  import('./components/auth/LoginPage').then((m) => ({ default: m.LoginPage }))
+);
+const OnboardingPage = safeLazy(() =>
+  import('./components/auth/OnboardingPage').then((m) => ({ default: m.OnboardingPage }))
+);
+const LegalPage = safeLazy(() =>
+  import('./components/layout/LegalPages').then((m) => ({ default: m.LegalPage }))
+);
+const PublicSeoLanding = safeLazy(() =>
+  import('./components/seo/PublicSeoLanding').then((m) => ({ default: m.PublicSeoLanding }))
+);
+
+/**
+ * Suspense slots for the always-mounted pieces.
+ *
+ * The modals render in (almost) every shell branch — thirty copies of a
+ * `<Suspense>` boundary around each would be noise, so the boundaries live
+ * here once. `fallback={null}` is correct for modals: they mount CLOSED, so
+ * there is nothing to show while their chunk arrives.
+ */
+const AuthModalSlot: React.FC = () => (
+  <Suspense fallback={null}>
+    <AuthModal />
+  </Suspense>
+);
+const ProfileModalSlot: React.FC<{ studentSettings?: boolean }> = ({ studentSettings }) => (
+  <Suspense fallback={null}>
+    <ProfileModal studentSettings={studentSettings} />
+  </Suspense>
+);
+const LegalPageSlot: React.FC<{ kind: LegalDocId }> = ({ kind }) => (
+  <Suspense fallback={<ViewFallback />}>
+    <LegalPage kind={kind} />
+  </Suspense>
+);
+
+/**
+ * Full-viewport skeleton for the signed-out screens (login / onboarding / SEO
+ * landing) while their chunks load — the page keeps its dark canvas so the
+ * swap to the real screen does not reflow or flash.
+ */
+const SignedOutSkeleton: React.FC = () => (
+  <div className="min-h-dvh bg-slate-950">
+    <ViewSkeleton />
   </div>
 );
+
+// ---------------------------------------------------------------------------
+// Route-chunk prefetch table.
+//
+// Maps a `?view=` id to the prefetch function of the component that ACTUALLY
+// mounts for it (student variants first — students are the primary audience,
+// and the student shell branches own these views). The Sidebar / mobile bottom
+// nav call `prefetchView(id)` on hover, focus and touchstart, so the chunk is
+// downloading by the time the click lands and the screen opens instantly.
+// ---------------------------------------------------------------------------
+registerViewPrefetch({
+  dashboard: StudentDashboardOverview.prefetch,
+  study: StudentStudy.prefetch,
+  revise: StudentRevise.prefetch,
+  'mind-map-flashcards': MindMapFlashcards.prefetch,
+  'mind-maps': MindMapFlashcards.prefetch,
+  ncert: StudentLibrary.prefetch,
+  pyq: PYQExplorer.prefetch,
+  'test-series': TestSeriesList.prefetch,
+  'book-store': StudentBookStore.prefetch,
+  'seller-panel': SellerPanel.prefetch,
+  syllabus: StudentSyllabusTracker.prefetch,
+  'doubt-chat': DoubtChatSystem.prefetch,
+  chat: DoubtChatSystem.prefetch,
+  history: StudentTestHistory.prefetch,
+  bookmarks: StudentBookmarks.prefetch,
+  'daily-goals': StudentDailyGoals.prefetch,
+  analytics: StudentAnalytics.prefetch,
+  friends: StudentFriends.prefetch,
+  'study-groups': StudentStudyGroups.prefetch,
+  forum: StudentForum.prefetch,
+  'ai-tools': AITools.prefetch,
+  // The mobile bottom bar's raised centre button opens the assistant panel;
+  // its chunk is prefetched on touchstart under this synthetic key.
+  'ai-mentor': ConnectAIAssistant.prefetch,
+  institutes: StudentInstitutesView.prefetch,
+  'institute-profile': StudentInstituteProfile.prefetch,
+  'cbt-engine': CBTTestEngine.prefetch,
+  'cbt-live': CBTTestEngine.prefetch,
+  'test-result': TestResultView.prefetch,
+  tos: LegalPage.prefetch,
+  privacy: LegalPage.prefetch,
+  contact: LegalPage.prefetch,
+  refund: LegalPage.prefetch,
+  'parent-mirror': ParentDashboard.prefetch,
+  'parent-reports': ParentDashboard.prefetch,
+  'parent-link': ParentDashboard.prefetch,
+  'parent-tests': ParentDashboard.prefetch,
+  'teacher-portal': TeacherDashboard.prefetch,
+  'teacher-batches': TeacherDashboard.prefetch,
+  'teacher-create-question': TeacherDashboard.prefetch,
+  'teacher-create-test': TeacherDashboard.prefetch,
+  'teacher-doubts': TeacherDashboard.prefetch,
+  'teacher-marketplace': TeacherDashboard.prefetch,
+  'institution-portal': InstitutionPortal.prefetch,
+  'institution-batches': InstitutionPortal.prefetch,
+  'institution-students': InstitutionPortal.prefetch,
+  'institution-faculty': InstitutionPortal.prefetch,
+  'institution-tests': InstitutionPortal.prefetch,
+  'institution-attendance': InstitutionPortal.prefetch,
+  'institution-timetable': InstitutionPortal.prefetch,
+  'institution-settings': InstitutionPortal.prefetch,
+  'institution-payments': InstitutionPortal.prefetch,
+  'institution-public-profile': InstitutionPortal.prefetch,
+  'institution-join-requests': InstitutionPortal.prefetch,
+  'admin-console': AdminConsoleView.prefetch,
+});
+
+/**
+ * Idle warm-up after sign-in: the handful of chunks each role opens most,
+ * trickled in during browser idle time so even touch-only visitors (no hover)
+ * get a warm cache for their most-used screens. Deliberately small — this
+ * must never compete with the dashboard the user is looking at.
+ */
+const WARM_VIEWS_BY_ROLE: Record<string, string[]> = {
+  student: ['study', 'pyq', 'doubt-chat'],
+  teacher: ['doubt-chat', 'forum'],
+  parent: ['chat'],
+  institution_admin: ['book-store'],
+};
+
+/**
+ * Skeleton shown while a lazy view's chunk loads.
+ *
+ * data-testid: tests navigate between lazy views and must be able to tell
+ * "still loading the chunk" from "the view rendered". Without a marker they
+ * fall back to fixed sleeps, which are too short for a lazy chunk and produce
+ * phantom findings ("no Send control", "no topic box") on screens that simply
+ * had not mounted yet.
+ *
+ * A spinner said "something is happening"; a layout skeleton shows the user
+ * the shape of the screen that is coming, so the real content lands without a
+ * visual jump. `fill` variants stretch inside full-height (chat/messenger)
+ * views instead of leaving the skeleton hanging at the top of a column.
+ */
+const ViewFallback: React.FC<{ fill?: boolean }> = ({ fill }) => {
+  const { currentView } = useApp();
+  return (
+    <div
+      className={fill ? 'flex flex-1 flex-col overflow-hidden' : 'w-full'}
+      data-testid="view-fallback"
+    >
+      <ViewSkeleton view={currentView} fill={fill} />
+    </div>
+  );
+};
 
 /**
  * Views that belong to exactly one role.
@@ -503,13 +655,13 @@ const useActiveViewElement = (): React.ReactNode => {
       return currentUser?.role === 'student' ? (isDeskBody ? <ForumViewDesk /> : <ForumView />) : <StudentForum embedded />;
     // ----- Legal -----
     case 'tos':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="tos"><LegalPage kind="terms" /></SharedSecondaryPage> : <LegalPage kind="terms" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="tos"><LegalPageSlot kind="terms" /></SharedSecondaryPage> : <LegalPageSlot kind="terms" />;
     case 'privacy':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="privacy"><LegalPage kind="privacy" /></SharedSecondaryPage> : <LegalPage kind="privacy" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="privacy"><LegalPageSlot kind="privacy" /></SharedSecondaryPage> : <LegalPageSlot kind="privacy" />;
     case 'contact':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="contact"><LegalPage kind="contact" /></SharedSecondaryPage> : <LegalPage kind="contact" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="contact"><LegalPageSlot kind="contact" /></SharedSecondaryPage> : <LegalPageSlot kind="contact" />;
     case 'refund':
-      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="refund"><LegalPage kind="refund" /></SharedSecondaryPage> : <LegalPage kind="refund" />;
+      return currentUser?.role && currentUser.role !== 'student' ? <SharedSecondaryPage view="refund"><LegalPageSlot kind="refund" /></SharedSecondaryPage> : <LegalPageSlot kind="refund" />;
     // ----- Parent portal (tabbed dashboard) -----
     case 'parent-mirror':
     case 'parent-reports':
@@ -649,6 +801,18 @@ const AppShell: React.FC = () => {
     return () => { active = false; };
   }, [currentUser?.id, isAuthenticated]);
 
+  // Idle chunk warm-up: after sign-in, trickle the role's most-used screens'
+  // chunks in during browser idle time so their FIRST open is instant even
+  // for touch-only visitors (who never hover a nav item). Runs once per role,
+  // yields to everything the user is actually doing, and is a no-op for
+  // chunks the hover-prefetch already started.
+  React.useEffect(() => {
+    if (!isAuthenticated || !currentUser?.role) return;
+    const warm = WARM_VIEWS_BY_ROLE[currentUser.role];
+    if (!warm || warm.length === 0) return;
+    warmViews(warm);
+  }, [isAuthenticated, currentUser?.role]);
+
   /* scheduled reminders (09:00 challenge, 20:00 goal
    * ping, 22:00 streak warning) used to tick inside StudentDashboard, so they
    * silently stopped the moment the student left the dashboard tab. The tick
@@ -726,7 +890,7 @@ const AppShell: React.FC = () => {
   if ((!isAuthenticated || needsOnboarding) && guestLegalDoc) {
     return (
       <main className="min-h-dvh bg-slate-950 text-slate-100 p-4 sm:p-8">
-        <LegalPage kind={guestLegalDoc} />
+        <LegalPageSlot kind={guestLegalDoc} />
       </main>
     );
   }
@@ -783,30 +947,44 @@ const AppShell: React.FC = () => {
 
     if (showPublicGuide) {
       return (
-        <PublicSeoLanding content={landingForView(currentView)}>
-          <LoginPage brandHeadingLevel={2} compact />
-        </PublicSeoLanding>
+        <Suspense fallback={<SignedOutSkeleton />}>
+          <PublicSeoLanding viewId={currentView}>
+            <Suspense fallback={<ViewFallback />}>
+              <LoginPage brandHeadingLevel={2} compact />
+            </Suspense>
+          </PublicSeoLanding>
+        </Suspense>
       );
     }
 
     if (showRootLanding) {
       return (
-        <PublicSeoLanding content={landingForView('dashboard')}>
-          <LoginPage brandHeadingLevel={2} compact />
-        </PublicSeoLanding>
+        <Suspense fallback={<SignedOutSkeleton />}>
+          <PublicSeoLanding viewId="dashboard">
+            <Suspense fallback={<ViewFallback />}>
+              <LoginPage brandHeadingLevel={2} compact />
+            </Suspense>
+          </PublicSeoLanding>
+        </Suspense>
       );
     }
 
     return (
-      <>
-        <OfflineIndicator />
-        <LoginPage />
-      </>
+      <Suspense fallback={<SignedOutSkeleton />}>
+        <>
+          <OfflineIndicator />
+          <LoginPage />
+        </>
+      </Suspense>
     );
   }
 
   if (needsOnboarding) {
-    return <OnboardingPage />;
+    return (
+      <Suspense fallback={<SignedOutSkeleton />}>
+        <OnboardingPage />
+      </Suspense>
+    );
   }
 
   const showAssistant = !isPlatformAdminConsole && !NO_ASSISTANT_VIEWS.has(currentView);
@@ -863,7 +1041,7 @@ const AppShell: React.FC = () => {
           </Suspense>
         </ViewErrorBoundary>
         <OfflineIndicator />
-        <AuthModal />
+        <AuthModalSlot />
         <ProfileModalDesk />
         <RoleSwitcherBottomSheet />
         {isAuthenticated && <PlatformNotificationListener />}
@@ -882,7 +1060,7 @@ const AppShell: React.FC = () => {
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
       <ParentOverviewFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><ParentDashboard initialTab={currentView === 'parent-tests' ? 'tests' : currentView === 'parent-link' ? 'link' : currentView === 'parent-reports' ? 'reports' : 'overview'} /></Suspense></ViewErrorBoundary></ParentOverviewFrame>
-      <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
     </div>;
   }
@@ -894,7 +1072,7 @@ const AppShell: React.FC = () => {
       <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
       <Suspense fallback={null}><DemoLensBar /></Suspense>
       <ParentOverviewFrame chat={currentView === 'chat' || currentView === 'doubt-chat'}><ParentWorkspace view={currentView}><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></ParentWorkspace></ParentOverviewFrame>
-      <OfflineIndicator /><AuthModal /><ProfileModal /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+      <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
       {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
     </div>;
   }
@@ -906,7 +1084,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDashboardOverview /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -919,7 +1097,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentDailyGoals /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -932,7 +1110,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookmarks /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -945,7 +1123,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentAnalytics /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -958,7 +1136,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentFriends /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -971,7 +1149,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentForum /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -984,7 +1162,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudy /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -997,7 +1175,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentStudyGroups /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1010,7 +1188,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentSyllabusTracker /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1024,7 +1202,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentRevise /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1037,7 +1215,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentLibrary /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1050,7 +1228,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}><StudentBookStore /></Suspense></ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1068,7 +1246,7 @@ const AppShell: React.FC = () => {
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentInstitutesView /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1083,7 +1261,7 @@ const AppShell: React.FC = () => {
         <StudentNavigationFrame><ViewErrorBoundary view={currentView}>
           <Suspense fallback={<ViewFallback fill />}><StudentInstituteProfile /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1096,7 +1274,7 @@ const AppShell: React.FC = () => {
         <SyncErrorBanner /><SessionNoticeBanner /><BlockedViewNotice />
         <Suspense fallback={null}><DemoLensBar /></Suspense>
         <StudentNavigationFrame><main className="pyq-workspace"><TemplateButton type="button" className="pyq-menu" aria-label="Open navigation" onClick={() => {}}><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg></TemplateButton><ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill />}>{activeView}</Suspense></ViewErrorBoundary></main></StudentNavigationFrame>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1114,7 +1292,7 @@ const AppShell: React.FC = () => {
             <ViewErrorBoundary view={currentView}><Suspense fallback={<ViewFallback fill={FULL_HEIGHT_VIEWS.has(currentView)} />}>{activeView}</Suspense></ViewErrorBoundary>
           </StudentSecondaryPage>
         </div>
-        <OfflineIndicator /><AuthModal /><ProfileModal studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
+        <OfflineIndicator /><AuthModalSlot /><ProfileModalSlot studentSettings /><RoleSwitcherBottomSheet /><PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
       </div>
     );
@@ -1132,8 +1310,8 @@ const AppShell: React.FC = () => {
           <Suspense fallback={<ViewFallback fill />}><StudentTestHistory /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator />
-        <AuthModal />
-        <ProfileModal studentSettings />
+        <AuthModalSlot />
+        <ProfileModalSlot studentSettings />
         <RoleSwitcherBottomSheet />
         <PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
@@ -1154,8 +1332,8 @@ const AppShell: React.FC = () => {
           <Suspense fallback={<ViewFallback fill />}><MindMapFlashcards key={currentView} startInWorkspace={currentView === 'mind-maps'} /></Suspense>
         </ViewErrorBoundary></StudentNavigationFrame>
         <OfflineIndicator />
-        <AuthModal />
-        <ProfileModal studentSettings />
+        <AuthModalSlot />
+        <ProfileModalSlot studentSettings />
         <RoleSwitcherBottomSheet />
         <PlatformNotificationListener />
         {showAssistant && <Suspense fallback={null}><ConnectAIAssistant /></Suspense>}
@@ -1200,7 +1378,7 @@ const AppShell: React.FC = () => {
           </Suspense>
         </ViewErrorBoundary>
         <OfflineIndicator />
-        <AuthModal />
+        <AuthModalSlot />
         <ProfileModalDesk />
         <RoleSwitcherBottomSheet />
         {isAuthenticated && <PlatformNotificationListener />}
@@ -1296,8 +1474,8 @@ const AppShell: React.FC = () => {
 
       {/* Global overlays belong to the standard portal shell. */}
       {!isPlatformAdminConsole && <>
-        <AuthModal />
-        <ProfileModal studentSettings />
+        <AuthModalSlot />
+        <ProfileModalSlot studentSettings />
         <RoleSwitcherBottomSheet />
       </>}
       {isAuthenticated && <PlatformNotificationListener />}

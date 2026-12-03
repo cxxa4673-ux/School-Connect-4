@@ -9,7 +9,11 @@ import { useStudy } from '../../context/StudyContext';
 import { useApp } from '../../context/AppContext';
 import { usePreparation } from '../../context/PreparationContext';
 import { HeatmapCalendar } from './HeatmapCalendar';
-const PerformanceTrendsAnalytics = React.lazy(() => import('../dashboard/PerformanceTrendsAnalytics').then((m) => ({ default: m.PerformanceTrendsAnalytics })));
+import { safeLazy } from '../../lib/safeLazy';
+// safeLazy: same deploy-safe recovery as the shell's screens — a chunk that
+// 404s after a redeploy retries, then reloads once onto fresh assets instead
+// of dead-ending on an error card (see lib/safeLazy.ts).
+const PerformanceTrendsAnalytics = safeLazy(() => import('../dashboard/PerformanceTrendsAnalytics').then((m) => ({ default: m.PerformanceTrendsAnalytics })));
 import {
   analyzeStudyPatterns,
   computeStreak,
