@@ -61,6 +61,7 @@ const TYPE_CHIP: Record<string, string> = {
   'Test Series': 'chip-chem',
   'Revision Paper': 'chip-sci',
   Course: 'chip-quiet',
+  'Video Lecture': 'chip-marking',
 };
 
 /**

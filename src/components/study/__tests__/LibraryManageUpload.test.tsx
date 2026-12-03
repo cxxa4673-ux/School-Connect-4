@@ -3,7 +3,7 @@ import React from 'react';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { LibraryManage } from '../LibraryManage';
-import { validateBookFile, MAX_BOOK_BYTES } from '../../../services/uploadService';
+import { validateBookFile, validateVideoFile, MAX_BOOK_BYTES } from '../../../services/uploadService';
 
 const state = vi.hoisted(() => ({
   must: {
@@ -11,6 +11,7 @@ const state = vi.hoisted(() => ({
     updateMarketplaceItem: vi.fn(),
     removeMarketplaceItem: vi.fn(),
     uploadBookFile: vi.fn() as unknown as (f: File) => Promise<{ ok: boolean; url?: string; error?: string }>,
+    uploadVideoFile: vi.fn() as unknown as (f: File) => Promise<{ ok: boolean; url?: string; error?: string }>,
   },
 }));
 
@@ -33,7 +34,11 @@ vi.mock('../../../context/AppContext', () => ({
 vi.mock('../../../services/uploadService', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../../services/uploadService')>();
   // Wrapper so the call-time fn is used (beforeEach replaces it).
-  return { ...actual, uploadBookFile: (file: File) => state.must.uploadBookFile(file) };
+  return {
+    ...actual,
+    uploadBookFile: (file: File) => state.must.uploadBookFile(file),
+    uploadVideoFile: (file: File) => state.must.uploadVideoFile(file),
+  };
 });
 
 const pdfFile = (name = 'notes.pdf', size = 2048) => {
@@ -48,6 +53,10 @@ beforeEach(() => {
   state.must.uploadBookFile = vi.fn(async () => ({
     ok: true,
     url: 'https://storage.example.com/tea-1/notes.pdf',
+  }));
+  state.must.uploadVideoFile = vi.fn(async () => ({
+    ok: true,
+    url: 'https://storage.example.com/tea-1/lecture.mp4',
   }));
 });
 
@@ -139,5 +148,87 @@ describe('Book Store publish (checklist) upload ke baad', () => {
     expect(item.approvalStatus).toBe('approved');
     expect(item.price).toBe('299');
     expect(item.url).toContain('storage.example.com');
+  });
+});
+
+const videoFile = (name = 'lecture.mp4', size = 4096) => {
+  const file = new File(['x'.repeat(16)], name, { type: 'video/mp4' });
+  Object.defineProperty(file, 'size', { value: size });
+  return file;
+};
+
+describe('Video Lecture upload (teacher/admin panel)', () => {
+  it('Video Lecture type chunte hi upload video ka ho jata hai aur link box me aa jata hai', async () => {
+    render(<LibraryManage />);
+    fireEvent.change(screen.getByLabelText('Material type'), {
+      target: { value: 'Video Lecture' },
+    });
+    // File chooser ab video maangta hai (PDF nahi).
+    expect(screen.getByLabelText('Video lecture file chuno')).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Video lecture file chuno'), {
+      target: { files: [videoFile()] },
+    });
+
+    await waitFor(() => expect(state.must.uploadVideoFile).toHaveBeenCalledTimes(1));
+    await waitFor(() =>
+      expect(screen.getByLabelText('Video link')).toHaveProperty(
+        'value',
+        'https://storage.example.com/tea-1/lecture.mp4',
+      ),
+    );
+    // PDF wala rasta is type par band rehta hai.
+    expect(state.must.uploadBookFile).not.toHaveBeenCalled();
+  });
+
+  it('uploaded video ka URL contentType "Video Lecture" ke saath publish hota hai', async () => {
+    render(<LibraryManage />);
+    fireEvent.change(screen.getByLabelText('Material type'), {
+      target: { value: 'Video Lecture' },
+    });
+    fireEvent.change(screen.getByLabelText('Video lecture file chuno'), {
+      target: { files: [videoFile('motion.mp4')] },
+    });
+    await waitFor(() => expect(state.must.uploadVideoFile).toHaveBeenCalled());
+
+    fireEvent.change(screen.getByPlaceholderText(/title/i), {
+      target: { value: 'Motion in a Straight Line — Lecture 1' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Publish to Library/i }));
+
+    await waitFor(() => expect(state.must.addMarketplaceItem).toHaveBeenCalled());
+    const item = state.must.addMarketplaceItem.mock.calls[0][0];
+    expect(item.contentType).toBe('Video Lecture');
+    expect(item.url).toBe('https://storage.example.com/tea-1/lecture.mp4');
+  });
+
+  it('YouTube/Vimeo link bhi chale hai (file ke bina)', async () => {
+    render(<LibraryManage />);
+    fireEvent.change(screen.getByLabelText('Material type'), {
+      target: { value: 'Video Lecture' },
+    });
+    fireEvent.change(screen.getByPlaceholderText(/title/i), {
+      target: { value: 'Ray Optics — Full Chapter' },
+    });
+    fireEvent.change(screen.getByLabelText('Video link'), {
+      target: { value: 'https://www.youtube.com/watch?v=dQw4w9WgXcQ' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Publish to Library/i }));
+
+    await waitFor(() => expect(state.must.addMarketplaceItem).toHaveBeenCalled());
+    const item = state.must.addMarketplaceItem.mock.calls[0][0];
+    expect(item.contentType).toBe('Video Lecture');
+    expect(item.url).toBe('https://www.youtube.com/watch?v=dQw4w9WgXcQ');
+  });
+
+  it('client-side validation: sirf playable video formats aur size limit', () => {
+    expect(validateVideoFile(null)).toMatch(/video file chuno/);
+    expect(validateVideoFile(new File(['x'], 'notes.pdf', { type: 'application/pdf' }))).toMatch(/Sirf MP4/);
+    // .mkv/.avi browser player nahi chalata — storage me `.bin` ban jaate, isliye pehle hi mana.
+    expect(validateVideoFile(new File(['x'], 'movie.mkv', { type: 'video/x-matroska' }))).toMatch(/Sirf MP4/);
+    expect(validateVideoFile(videoFile('huge.mp4', 150 * 1024 * 1024 + 1))).toMatch(/150MB se badi/);
+    expect(validateVideoFile(videoFile())).toBeNull();
+    // Kuch browsers type khali bhejte hain — extension se pehchano.
+    expect(validateVideoFile(new File(['x'], 'clip.webm', { type: '' }))).toBeNull();
+    expect(validateVideoFile(new File(['x'], 'clip.mov', { type: 'video/quicktime' }))).toBeNull();
   });
 });

@@ -11,9 +11,10 @@
  * Published notes Study Repository me jaate hain, yahan list nahi.
  */
 import React from 'react';
-import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle, Info } from 'lucide-react';
+import { BookOpen, Plus, Trash2, CheckCircle2, AlertCircle, Info, Upload, Loader2, Video } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { publishPlatformNotes, fetchQuestionFacets } from '../../services/platformContentService';
+import { uploadVideoFile, VIDEO_UPLOAD_ACCEPT } from '../../services/uploadService';
 import { mergeExamChoices } from '../../lib/questionTaxonomy';
 import { Button } from '../ui/Button';
 import { uniqueLocalId } from '../../lib/localId';
@@ -44,6 +45,10 @@ export const AdminNotesPublisherPanel: React.FC = () => {
   const [sections, setSections] = React.useState<Section[]>([]);
   const [busy, setBusy] = React.useState(false);
   const [msg, setMsg] = React.useState<{ ok: boolean; text: string } | null>(null);
+  // Video Lecture ka file upload (YouTube/Vimeo link alag se URL box me hi
+  // paste hota hai — file sirf direct video ke liye).
+  const [videoUploading, setVideoUploading] = React.useState(false);
+  const isVideoType = contentType === 'Video Lecture';
 
   // The exam tag and subject were free-text boxes. A note tagged "JEE Mian"
   // is published successfully and then never appears under the JEE Main
@@ -77,6 +82,29 @@ export const AdminNotesPublisherPanel: React.FC = () => {
     if (flashTimer.current) window.clearTimeout(flashTimer.current);
     setMsg({ ok, text });
     flashTimer.current = window.setTimeout(() => setMsg(null), 6000) as unknown as number;
+  };
+
+  /**
+   * Video lecture file upload — Storage ke presigned direct route par jaati
+   * hai (video 4.5 MB se badi hoti hai), aur mila hua URL hi `url` box me
+   * bharta hai, taaki publish ke waqt wahi link marketplace row me jaye.
+   */
+  const pickVideo = async (file: File | null | undefined) => {
+    if (!file) return;
+    setVideoUploading(true);
+    try {
+      const res = await uploadVideoFile(file);
+      if (res.ok && res.url) {
+        setUrl(res.url);
+        flash(true, `Video upload ho gayi: ${file.name}`);
+      } else {
+        flash(false, res.error || 'Video upload fail ho gaya.');
+      }
+    } catch (err) {
+      flash(false, String((err as Error)?.message || err) || 'Video upload fail ho gaya.');
+    } finally {
+      setVideoUploading(false);
+    }
   };
 
   const publish = async () => {
@@ -177,7 +205,7 @@ export const AdminNotesPublisherPanel: React.FC = () => {
         <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Title — jaise 'Ray Optics: Complete Chapter Notes'" className={inputCls} />
         <div className="grid sm:grid-cols-3 gap-2">
           <select value={contentType} onChange={(e) => setContentType(e.target.value)} aria-label="Material type" className={inputCls}>
-            {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper', 'Course'].map((x) => <option key={x}>{x}</option>)}
+            {['Notes', 'Guide', 'Formula Sheet', 'Concept Map', 'Practice Set', 'Book', 'Revision Paper', 'Course', 'Video Lecture'].map((x) => <option key={x}>{x}</option>)}
           </select>
           <select value={tag} onChange={(e) => setTag(e.target.value)} aria-label="Exam tag" className={inputCls}>
             {examChoices.map((x) => <option key={x}>{x}</option>)}
@@ -197,7 +225,28 @@ export const AdminNotesPublisherPanel: React.FC = () => {
           </div>
         </div>
         <textarea value={description} onChange={(e) => setDescription(e.target.value)} rows={2} placeholder="Short description — kya milega is material me?" className={inputCls} />
-        <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder="Link (optional — PDF/hosted content ka URL)" className={inputCls} />
+        <div className="flex flex-wrap items-center gap-2">
+          <input value={url} onChange={(e) => setUrl(e.target.value)} placeholder={isVideoType ? 'YouTube / Vimeo link, ya uploaded video ka URL' : 'Link (optional — PDF/hosted content ka URL)'} className={`${inputCls} flex-1 min-w-[220px]`} />
+          {isVideoType && (
+            <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 cursor-pointer hover:bg-slate-700 transition whitespace-nowrap">
+              {videoUploading ? <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" /> : <Upload className="w-3.5 h-3.5" aria-hidden="true" />}
+              {videoUploading ? 'Video upload ho rahi hai…' : 'Video upload karo'}
+              <input
+                type="file"
+                accept={VIDEO_UPLOAD_ACCEPT}
+                aria-label="Video lecture file chuno"
+                className="hidden"
+                onChange={(e) => { void pickVideo(e.target.files?.[0]); e.target.value = ''; }}
+              />
+            </label>
+          )}
+        </div>
+        {isVideoType && (
+          <p className="text-xs text-slate-500 flex items-center gap-1.5">
+            <Video className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+            Video Lecture: file (MP4/WEBM/MOV) upload karo ya YouTube/Vimeo ka link paste karo — Study page ke Video Lectures section me yahin dikhega.
+          </p>
+        )}
 
         {/* Sections: asli content yahan likha jata hai */}
         <div className="space-y-2">

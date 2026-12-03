@@ -1,6 +1,6 @@
 import { TemplateButton } from '../ui/TemplateButton';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { ArrowLeft, BookOpen, Download, Play, Search, Video, X } from 'lucide-react';
+import { ArrowLeft, BookOpen, Download, Play, Plus, Search, Video, X } from 'lucide-react';
 import { contentUrlFor } from '../../services/storeService';
 import { useEscapeClose } from '../../lib/useEscapeClose';
 import { userFacingMessage } from '../../lib/userFacingError';
@@ -20,7 +20,25 @@ export function videoLinkKind(value?: string | null): 'file' | 'external' | null
   } catch { /* malformed or unavailable URL */ }
   return null;
 }
-export const isVideoLecture = (item: ResourceItem): boolean => videoLinkKind(item.url) !== null;
+/**
+ * Demo/local mode (koi storage backend nahi): upload ka preview `blob:` URL
+ * banta hai — na extension, na http(s). Ise sirf tab maana jata hai jab item
+ * saaf-shudh 'Video Lecture' ke roop me publish hua ho; warna chat ki koi
+ * blob image/PDF lecture ban kar player me chali jaati.
+ */
+const isLocalVideoPreview = (
+  item: Pick<ResourceItem, 'contentType'>,
+  url?: string | null,
+): boolean => item.contentType === 'Video Lecture' && !!url && /^blob:/i.test(url);
+
+export const isVideoLecture = (item: ResourceItem): boolean =>
+  videoLinkKind(item.url) !== null || isLocalVideoPreview(item, item.url);
+
+/** Player ke liye chalane-layak URL: real video link, ya isi item ka blob preview. */
+const playableVideoUrl = (
+  item: Pick<ResourceItem, 'contentType'>,
+  url?: string | null,
+): boolean => videoLinkKind(url) === 'file' || isLocalVideoPreview(item, url);
 
 type Props = {
   items: ResourceItem[];
@@ -29,9 +47,18 @@ type Props = {
   initialQuery?: string;
   onBack: () => void;
   onBrowseAll: () => void;
+  /**
+   * Teacher / institution admin / platform admin: page ke saare management
+   * features inke liye zinda hote hain — "Continue Watching" (sabke liye dead
+   * tha) ki jagah live "Add video lecture" button aata hai jo Library ke
+   * manage panel me video upload flow kholta hai. Students ke liye behaviour
+   * waisa hi rehta hai (progress tracking exists hi nahi karti).
+   */
+  canManage?: boolean;
+  onManageVideos?: () => void;
 };
 
-export function StudyVideoLectures({ items, ready, initialSubject = 'All', initialQuery = '', onBack, onBrowseAll }: Props) {
+export function StudyVideoLectures({ items, ready, initialSubject = 'All', initialQuery = '', onBack, onBrowseAll, canManage = false, onManageVideos }: Props) {
   const [subject, setSubject] = useState<SubjectName | 'All'>(initialSubject);
   const [query, setQuery] = useState(initialQuery);
   const [chapterQuery, setChapterQuery] = useState('');
@@ -59,19 +86,21 @@ export function StudyVideoLectures({ items, ready, initialSubject = 'All', initi
     setResolved(null); setError(''); setResolving(true);
     void contentUrlFor(selected).then(url => {
       if (cancelled) return;
-      if (url && videoLinkKind(url)) setResolved(url);
+      // `videoLinkKind` http(s) links pehchanta hai; demo/local mode ka blob
+      // preview sirf Video Lecture item par chalta hai (isLocalVideoPreview).
+      if (url && (videoLinkKind(url) || isLocalVideoPreview(selected, url))) setResolved(url);
       else setError('A playable video link is not available for this material.');
     }).catch(err => { if (!cancelled) setError(userFacingMessage(String((err as Error)?.message || err), 'Could not open this video. Please try again.')); }).finally(() => { if (!cancelled) setResolving(false); });
     return () => { cancelled = true; if (previous?.isConnected) previous.focus(); };
   }, [selectedId]);
   const subjectCount = (s: SubjectName | 'All') => s === 'All' ? lectures.length : lectures.filter(item => item.subject === s).length;
   return <div className="study-notes study-videos" data-testid="study-video-lectures">
-    <div className="videos-top"><div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Video Lectures</div><TemplateButton type="button" className="videos-continue" disabled title="Watching progress is not tracked">Continue Watching</TemplateButton></div>
+    <div className="videos-top"><div className="study-notes-breadcrumb"><TemplateButton type="button" onClick={onBack}><ArrowLeft size={15}/> Study overview</TemplateButton><span>/</span> Video Lectures</div>{canManage ? <TemplateButton type="button" className="videos-manage" title="Naya video lecture upload karo ya manage karo (Library)" onClick={onManageVideos}><Plus size={14}/> Add video lecture</TemplateButton> : <TemplateButton type="button" className="videos-continue" disabled title="Watching progress is not tracked">Continue Watching</TemplateButton>}</div>
     <header className="videos-header"><div><h1>Video Lectures</h1><p>Find recognized video links in your available study materials</p></div><div className="videos-header-controls"><label className="study-notes-search"><Search size={17}/><input aria-label="Search video lectures" placeholder="Search lectures, chapters, teachers..." value={query} onChange={e=>setQuery(e.target.value)}/></label><TemplateButton className="videos-download" type="button" disabled title="Bulk download is not available"><Download size={16}/> Download All</TemplateButton></div></header>
     <div className="study-notes-filters" aria-label="Video lecture subject filters">{(['All',...subjects] as (SubjectName | 'All')[]).map(s=><TemplateButton type="button" key={s} aria-pressed={subject===s} onClick={()=>setSubject(s)}>{s} ({subjectCount(s)})</TemplateButton>)}</div>
     <div className="videos-layout"><aside className="videos-chapters" aria-label="Lecture chapters"><h2>Chapters</h2><label className="study-notes-search"><Search size={15}/><input aria-label="Search chapters" placeholder="Search chapters..." value={chapterQuery} onChange={e=>setChapterQuery(e.target.value)}/></label><nav aria-label="Filter lectures by chapter"><TemplateButton type="button" aria-pressed={!chapter} onClick={()=>setChapter('')}><BookOpen size={16}/><span>All Chapters</span><small> ({subjectLectures.length})</small></TemplateButton>{chapters.filter(c=>c.toLowerCase().includes(chapterQuery.trim().toLowerCase())).map(c=><TemplateButton type="button" key={c} aria-label={`${c} (${subjectLectures.filter(item=>item.chapter?.trim()===c).length})`} aria-pressed={chapter===c} onClick={()=>setChapter(c)}><BookOpen size={16}/><span>{c}</span><small> ({subjectLectures.filter(item=>item.chapter?.trim()===c).length})</small></TemplateButton>)}</nav>{chapters.length === 0 && <p>No chapters listed.</p>}</aside>
       <div className="videos-content">{!ready ? <div className="study-notes-empty" role="status">Loading study materials…</div> : visible.length ? <section className="videos-grid" aria-label="Video lectures">{visible.map(item=><article className="video-card" key={item.id}><TemplateButton type="button" className={`video-card-art ${item.subject?.toLowerCase() || 'general'}`} onClick={()=>setSelectedId(item.id)} aria-label={`Open ${item.title}`}><span className="video-play"><Play size={20} fill="currentColor"/></span><span><strong>{item.title}</strong><small>{item.authorName || 'Study material'}</small></span></TemplateButton><div className="video-card-info"><div><h2>{item.title}</h2><p>{item.authorName || 'Study material'}{item.subject ? ` · ${item.subject}` : ''}{item.chapter ? ` · ${item.chapter}` : ''}</p></div><div className="video-card-action"><span>Progress not tracked</span><TemplateButton type="button" aria-label={`Watch ${item.title}`} onClick={()=>setSelectedId(item.id)}>Watch</TemplateButton></div></div></article>)}</section> : <div className="study-notes-empty"><Video size={26} aria-hidden="true"/><p>{lectures.length ? 'No video lectures match your search or filter.' : 'No recognized video links found in your available study materials yet.'}</p><TemplateButton type="button" className="videos-browse" onClick={onBrowseAll}>Browse all study materials</TemplateButton></div>}</div>
     </div>
-    {selected && <div className="study-notes-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelectedId(null)}}><section className="study-notes-dialog video-dialog" role="dialog" aria-modal="true" aria-labelledby="video-dialog-title" onKeyDown={e=>{if(e.key!=='Tab')return;const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],video[controls]'));if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}><header className="study-notes-dialog-header"><div><h2 id="video-dialog-title">{selected.title}</h2><p>{[selected.authorName,selected.subject,selected.chapter].filter(Boolean).join(' · ')}</p></div><TemplateButton type="button" ref={closeRef} aria-label="Close video" onClick={()=>setSelectedId(null)}><X size={20}/></TemplateButton></header><div className="video-player">{resolving ? <p role="status">Loading video link…</p> : error ? <p role="status">{error}</p> : resolved && videoLinkKind(resolved)==='file' ? <video controls playsInline src={resolved} onError={()=>setError('The video could not be played. The link may have expired or the format may not be supported.')}>Your browser does not support video playback.</video> : resolved ? <div><Video size={32}/><p>This lecture opens on an external video site.</p><a href={resolved} target="_blank" rel="noopener noreferrer">Open video ↗</a></div> : null}</div><footer className="study-notes-dialog-footer"><span>Watching progress is not tracked.</span><TemplateButton type="button" className="primary" onClick={()=>setSelectedId(null)}>Close player</TemplateButton></footer></section></div>}
+    {selected && <div className="study-notes-overlay" onMouseDown={e=>{if(e.target===e.currentTarget)setSelectedId(null)}}><section className="study-notes-dialog video-dialog" role="dialog" aria-modal="true" aria-labelledby="video-dialog-title" onKeyDown={e=>{if(e.key!=='Tab')return;const nodes=Array.from(e.currentTarget.querySelectorAll<HTMLElement>('button:not(:disabled),a[href],video[controls]'));if(!nodes.length)return;const first=nodes[0],last=nodes[nodes.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}}}><header className="study-notes-dialog-header"><div><h2 id="video-dialog-title">{selected.title}</h2><p>{[selected.authorName,selected.subject,selected.chapter].filter(Boolean).join(' · ')}</p></div><TemplateButton type="button" ref={closeRef} aria-label="Close video" onClick={()=>setSelectedId(null)}><X size={20}/></TemplateButton></header><div className="video-player">{resolving ? <p role="status">Loading video link…</p> : error ? <p role="status">{error}</p> : resolved && playableVideoUrl(selected, resolved) ? <video controls playsInline src={resolved} onError={()=>setError('The video could not be played. The link may have expired or the format may not be supported.')}>Your browser does not support video playback.</video> : resolved ? <div><Video size={32}/><p>This lecture opens on an external video site.</p><a href={resolved} target="_blank" rel="noopener noreferrer">Open video ↗</a></div> : null}</div><footer className="study-notes-dialog-footer"><span>Watching progress is not tracked.</span><TemplateButton type="button" className="primary" onClick={()=>setSelectedId(null)}>Close player</TemplateButton></footer></section></div>}
   </div>;
 }

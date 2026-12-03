@@ -886,7 +886,15 @@ export interface ResourceItem {
     // Library-only kinds: teacher/admin apni book ya revision paper bhi
     // daal sakte hain (practice set se alag shelf par dikhte hain).
     | 'Book'
-    | 'Revision Paper';
+    | 'Revision Paper'
+    /**
+     * Video lecture: teacher/admin panel se upload (ya YouTube/Vimeo link)
+     * karke daali jaati hai. Study page ka "Video Lectures" section inhi
+     * items ko `isVideoLecture` se chunta hai — file extension ya recognized
+     * video host hi kaafi hai, isliye ye contentType us filter ko break
+     * nahi karta (sirf Library ki shelf 'All' me dikhta hai).
+     */
+    | 'Video Lecture';
   /** Optional repository metadata. Teacher marketplace listings can omit it. */
   subject?: SubjectName;
   description?: string;
