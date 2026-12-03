@@ -5,7 +5,7 @@ import { ncertChaptersFor } from '../../data/ncertBooks';
 import { ncertSubjectsForClass } from '../../lib/ncertScope';
 import { isLibraryStaff } from '../../lib/libraryScope';
 import { publishChecklist } from '../../lib/storeScope';
-import { uploadBookFile, uploadChatFile } from '../../services/uploadService';
+import { uploadBookFile, uploadChatFile, uploadVideoFile, VIDEO_UPLOAD_ACCEPT } from '../../services/uploadService';
 import { displayError } from '../../lib/userFacingError';
 import { StorageAllowance } from './StorageAllowance';
 import {
@@ -43,6 +43,7 @@ const MATERIAL_TYPES: ResourceItem['contentType'][] = [
   'Practice Set',
   'Revision Paper',
   'Test Series',
+  'Video Lecture',
 ];
 
 type Draft = {
@@ -160,6 +161,10 @@ export const LibraryManage: React.FC<{
   // A Concept Map (mind map) is usually a single-page image OR a PDF, so its
   // upload accepts both; every other material type stays PDF-only.
   const isMap = draft.contentType === 'Concept Map';
+  // Video Lecture: file (MP4/WEBM/MOV…) seedha upload karo, ya YouTube/Vimeo
+  // ka link paste karo — Study page ka Video Lectures section dono pehchanta
+  // hai (`isVideoLecture`).
+  const isVideo = draft.contentType === 'Video Lecture';
 
   const mine = useMemo(
     () =>
@@ -182,8 +187,13 @@ export const LibraryManage: React.FC<{
     setMsg(null);
     try {
       // Mind maps allow an image or a PDF (uploadChatFile validates both);
-      // other material stays PDF-only via uploadBookFile.
-      const res = isMap ? await uploadChatFile(file) : await uploadBookFile(file);
+      // video lectures take a video file (uploadVideoFile validates);
+      // every other material type stays PDF-only via uploadBookFile.
+      const res = isMap
+        ? await uploadChatFile(file)
+        : isVideo
+          ? await uploadVideoFile(file)
+          : await uploadBookFile(file);
       if (res.ok && res.url) {
         setDraft((d) => ({ ...d, url: res.url as string }));
         setMsg({ kind: 'ok', text: `File upload ho gayi: ${file.name}` });
@@ -394,6 +404,7 @@ export const LibraryManage: React.FC<{
         />
         <select
           value={draft.contentType}
+          aria-label="Material type"
           onChange={(e) =>
             setDraft({ ...draft, contentType: e.target.value as ResourceItem['contentType'] })
           }
@@ -469,7 +480,8 @@ export const LibraryManage: React.FC<{
         )}
       </div>
 
-      {/* File: PDF seedha upload karo, ya link paste karo (dono chalte hain) */}
+      {/* File: PDF seedha upload karo, ya link paste karo (dono chalte hain).
+          Video Lecture me file ki jagah YouTube/Vimeo link bhi chalta hai. */}
       <div className="space-y-2">
         <div className="flex flex-wrap items-center gap-2">
           <label className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-slate-800 border border-slate-700 text-xs text-slate-200 cursor-pointer hover:bg-slate-700 transition">
@@ -480,13 +492,15 @@ export const LibraryManage: React.FC<{
             )}
             {uploading
               ? 'Upload ho rahi hai…'
-              : isMap
-                ? 'Mind map (image / PDF) upload karo'
-                : 'PDF upload karo'}
+              : isVideo
+                ? 'Video upload karo'
+                : isMap
+                  ? 'Mind map (image / PDF) upload karo'
+                  : 'PDF upload karo'}
             <input
               type="file"
-              accept={isMap ? 'application/pdf,.pdf,image/*' : 'application/pdf,.pdf'}
-              aria-label={isMap ? 'Mind map image ya PDF chuno' : 'PDF file chuno'}
+              accept={isVideo ? VIDEO_UPLOAD_ACCEPT : isMap ? 'application/pdf,.pdf,image/*' : 'application/pdf,.pdf'}
+              aria-label={isVideo ? 'Video lecture file chuno' : isMap ? 'Mind map image ya PDF chuno' : 'PDF file chuno'}
               className="hidden"
               onChange={(e) => void pickFile(e.target.files?.[0])}
             />
@@ -499,7 +513,8 @@ export const LibraryManage: React.FC<{
           Meri bikri / earning ↗
         </Button>
         <span className="text-xs text-slate-500">
-            {isMap ? 'Image ya PDF' : 'PDF'} · <StorageAllowance />
+            {isVideo ? 'MP4 / WEBM / MOV' : isMap ? 'Image ya PDF' : 'PDF'} · <StorageAllowance />
+            {isVideo ? ' · badi video ke liye YouTube/Vimeo link sabse achha' : ''}
             {isMap ? ' · mind map ek-page image sabse achhi dikhti hai' : ''}
           </span>
         </div>
@@ -509,8 +524,8 @@ export const LibraryManage: React.FC<{
           <input
             value={draft.url}
             onChange={(e) => setDraft({ ...draft, url: e.target.value })}
-            placeholder="ya PDF / Drive ka link paste karo"
-            aria-label="PDF ya Drive link"
+            placeholder={isVideo ? 'YouTube / Vimeo link, ya uploaded video ka URL' : 'ya PDF / Drive ka link paste karo'}
+            aria-label={isVideo ? 'Video link' : 'PDF ya Drive link'}
             className="w-full px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:ring-1 focus:ring-emerald-500"
           />
         </div>

@@ -106,6 +106,64 @@ export function validateBookFile(file: File | null | undefined): string | null {
   return null;
 }
 
+/**
+ * Video lecture ka absolute browser-side ceiling.
+ *
+ * Book jitna hi kahani hai: asli ceiling account ka quota hai
+ * (25 MB personal / 150 MB school pool — server `canStore` decide karta hai),
+ * isliye ye sirf woh boundary hai jahan browser file padhna band karta hai.
+ * Video aksar book se badi hoti hai, isliye isse alag constant rakha hai —
+ * quota se bada koi bhi file server par pehle hi 413 kha chuka hoga.
+ */
+export const MAX_VIDEO_BYTES = 150 * 1024 * 1024; // 150MB
+
+/**
+ * Video-file validation (teacher/admin video lecture upload ke liye).
+ * Null when the file is OK, warna teacher ki bhasha me error.
+ *
+ * Extension + MIME dono dekhe jaate hain: browser kabhi-kabhi `video/mp4`
+ * ki jagah khaali ya galat type bhejte hain — isliye extension ko fallback
+ * rakha hai. Sirf wahi formats jo Study page ka player chalana PEHCHANta hai
+ * (`videoLinkKind`: mp4/webm/ogv/ogg/mov/m4v) — `.mkv`/`.avi` jaisi files
+ * storage me to chali jati par lecture list me "recognized video" nahi banti,
+ * isliye picker se pehle hi saaf mana kar dete hain.
+ */
+export const VIDEO_UPLOAD_ACCEPT =
+  'video/mp4,video/webm,video/quicktime,.mp4,.webm,.mov,.m4v,.ogv,.ogg';
+
+/** Player ke liye sach me chalane/yahi extensions storage me leti hai. */
+const PLAYABLE_VIDEO_MIME = /^video\/(mp4|webm|quicktime|x-m4v|ogg|theora|ogv)$/i;
+
+export function validateVideoFile(file: File | null | undefined): string | null {
+  if (!file) return 'Pehle video file chuno.';
+  const namedVideo = /\.(mp4|webm|ogv|ogg|mov|m4v)$/i.test(file.name);
+  const isVideo = namedVideo || PLAYABLE_VIDEO_MIME.test(file.type || '');
+  if (!isVideo) {
+    return 'Sirf MP4, WEBM ya MOV chalegi (browser player yahi chalata hai). Baki formats ke liye YouTube/Vimeo link daalo.';
+  }
+  if (file.size > MAX_VIDEO_BYTES) {
+    return `Video ${Math.round(MAX_VIDEO_BYTES / (1024 * 1024))}MB se badi hai — chhoti file chuno ya YouTube/Vimeo ka link daalo.`;
+  }
+  return null;
+}
+
+/**
+ * Upload a video lecture. Supabase mode → presigned direct upload (video
+ * 4.5 MB se badi hoti hai, isliye direct hi primary rasta); local/demo mode →
+ * local object-URL preview, taaki flow bina backend ke bhi chale.
+ */
+export async function uploadVideoFile(
+  file: File,
+  options: Omit<DirectUploadOptions, 'scope'> & { scope?: UploadScope } = {},
+): Promise<UploadResult> {
+  const invalid = validateVideoFile(file);
+  if (invalid) return { ok: false, error: invalid };
+  const res = await uploadDirectFile(file, { ...options, scope: options.scope || 'material' });
+  return res.ok && res.url
+    ? { ok: true, url: res.url }
+    : { ok: false, error: res.error || 'Upload fail ho gaya. Dobara try karo.' };
+}
+
 /** Upload a book PDF. Supabase mode → storage URL; local mode → local preview. */
 export async function uploadBookFile(
   file: File,

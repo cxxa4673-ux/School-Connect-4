@@ -22,6 +22,7 @@ const purgePlatformTables = vi.fn();
 const fetchPlatformAnalytics = vi.fn();
 const fetchQuestionFacets = vi.fn();
 const publishPlatformNotes = vi.fn();
+const uploadVideoFile = vi.fn();
 
 vi.mock('../../../services/platformContentService', () => ({
   purgePlatformTables: (...a: unknown[]) => purgePlatformTables(...(a as [])),
@@ -29,6 +30,11 @@ vi.mock('../../../services/platformContentService', () => ({
   fetchQuestionFacets: (...a: unknown[]) => fetchQuestionFacets(...(a as [])),
   publishPlatformNotes: (...a: unknown[]) => publishPlatformNotes(...(a as [])),
 }));
+
+vi.mock('../../../services/uploadService', async (importOriginal) => {
+  const actual = await importOriginal<typeof import('../../../services/uploadService')>();
+  return { ...actual, uploadVideoFile: (...a: unknown[]) => uploadVideoFile(...(a as [])) };
+});
 
 vi.mock('../../../context/AppContext', () => ({
   useApp: () => ({ currentUser: { id: 'admin-1', email: 'owner@example.com', role: 'student' } }),
@@ -62,6 +68,7 @@ beforeEach(() => {
     },
   });
   publishPlatformNotes.mockReset().mockResolvedValue({ ok: true, message: 'published' });
+  uploadVideoFile.mockReset().mockResolvedValue({ ok: true, url: 'https://storage.example.com/admin-1/lecture.mp4' });
 });
 
 describe('Analytics purge', () => {
@@ -149,6 +156,23 @@ describe('Notes publisher tagging', () => {
     await waitFor(() => {
       const list = container.querySelector('#notes-subjects');
       expect(list?.querySelectorAll('option').length).toBeGreaterThan(0);
+    });
+  });
+
+  it('offers a Video Lecture type with a real video upload control', async () => {
+    render(<AdminNotesPublisherPanel />);
+    const typeSelect = await screen.findByLabelText('Material type');
+    // Admin console me pehle sirf text/PDF type the — video ka koi rasta nahi tha.
+    expect(within(typeSelect).getAllByRole('option').map((o) => o.textContent)).toContain('Video Lecture');
+    fireEvent.change(typeSelect, { target: { value: 'Video Lecture' } });
+    const picker = await screen.findByLabelText('Video lecture file chuno');
+    expect(picker.getAttribute('accept')).toContain('video/');
+    const file = new File(['x'.repeat(16)], 'lecture.mp4', { type: 'video/mp4' });
+    fireEvent.change(picker, { target: { files: [file] } });
+    await waitFor(() => expect(uploadVideoFile).toHaveBeenCalledTimes(1));
+    await waitFor(() => {
+      const urlBox = screen.getByPlaceholderText(/YouTube \/ Vimeo link/);
+      expect(urlBox).toHaveProperty('value', 'https://storage.example.com/admin-1/lecture.mp4');
     });
   });
 });

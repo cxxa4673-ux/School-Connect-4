@@ -171,7 +171,16 @@ const EXTENSION_BY_MIME: Record<string, string> = {
   'audio/mpeg': 'mp3',
   'audio/mp4': 'm4a',
   'audio/webm': 'webm',
+  // Video Lecture uploads: extension isi se nikalti hai, aur Study page ka
+  // `videoLinkKind` inhi extensions ko file-video pehchanta hai. Koi nayi
+  // video mime yahan na aayi to object `.bin` ban jayega — lecture app me
+  // "recognized video" nahi lagega.
   'video/mp4': 'mp4',
+  'video/webm': 'webm',
+  'video/quicktime': 'mov',
+  'video/x-m4v': 'm4v',
+  'video/ogg': 'ogv',
+  'video/theora': 'ogv',
 };
 
 /**
