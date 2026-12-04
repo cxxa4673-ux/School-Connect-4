@@ -1017,14 +1017,12 @@ export function registerPlatformContent(
     const db = getDb();
     if (!db) return bad(res, 'BACKEND_NOT_CONFIGURED', 'Catalog backend available nahi hai. Thodi der baad try karein.', 503);
 
-    const uid = String((req as any).user?.id || '');
-    const email = String((req as any).user?.email || '');
-    let allowed = isPlatformAdminEmail(email);
-    if (!allowed && uid) {
-      const { data } = await db.from('profiles').select('role').eq('id', uid).maybeSingle();
-      allowed = (data as { role?: string } | null)?.role === 'institution_admin';
-    }
-    if (!allowed) return nope(res);
+    // SECURITY: `exam_options` and `class_options` are platform-wide catalogs
+    // shared across every school and student. Restrict writes exclusively to
+    // configured Platform Admins so no single tenant admin (or self-promoted
+    // founder) can delete or tamper with global dropdowns.
+    const adminUid = await requirePlatformAdmin(req);
+    if (!adminUid) return nope(res);
 
     const kind = req.body?.kind === 'exam' ? 'exam' : req.body?.kind === 'class' ? 'class' : '';
     const action = req.body?.action === 'add' ? 'add' : req.body?.action === 'remove' ? 'remove' : '';

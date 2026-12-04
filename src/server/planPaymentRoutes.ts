@@ -172,6 +172,68 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
     return { ok: true, purchase, kind };
   };
 
+  // Replay and ownership tracking for Razorpay plan/booster orders.
+  // Uses the shared KV store when available, with a bounded in-memory fallback
+  // so every instance enforces single-use redemption even without Redis.
+  type PlanOrderBinding = { userId: string; planId: string; kind: PlanPurchaseKind; amountPaise: number };
+  type PlanRedemptionRecord = { userId: string; planId: string; kind: PlanPurchaseKind; gatewayOrderId: string; redeemedAt: number };
+  const localPlanOrders = new Map<string, PlanOrderBinding>();
+  const localRedeemedPayments = new Map<string, PlanRedemptionRecord>();
+  const PLAN_ORDER_KEY = (orderId: string) => `plan:rzp:order:${orderId}`;
+  const PLAN_REDEEM_KEY = (paymentId: string) => `plan:rzp:redeemed:${paymentId}`;
+
+  const savePlanOrderBinding = async (orderId: string, binding: PlanOrderBinding): Promise<void> => {
+    if (localPlanOrders.size > 5000) localPlanOrders.clear();
+    localPlanOrders.set(orderId, binding);
+    const kv = deps.kv?.();
+    if (kv) {
+      try {
+        await kv.set(PLAN_ORDER_KEY(orderId), JSON.stringify(binding), 24 * 60 * 60 * 1000);
+      } catch {
+        /* local map fallback already recorded */
+      }
+    }
+  };
+
+  const getPlanOrderBinding = async (orderId: string): Promise<PlanOrderBinding | null> => {
+    const kv = deps.kv?.();
+    if (kv) {
+      try {
+        const raw = await kv.get(PLAN_ORDER_KEY(orderId));
+        if (raw) return JSON.parse(raw) as PlanOrderBinding;
+      } catch {
+        /* fall back to local map */
+      }
+    }
+    return localPlanOrders.get(orderId) ?? null;
+  };
+
+  const getPlanRedemption = async (paymentId: string): Promise<PlanRedemptionRecord | null> => {
+    const kv = deps.kv?.();
+    if (kv) {
+      try {
+        const raw = await kv.get(PLAN_REDEEM_KEY(paymentId));
+        if (raw) return JSON.parse(raw) as PlanRedemptionRecord;
+      } catch {
+        /* fall back to local map */
+      }
+    }
+    return localRedeemedPayments.get(paymentId) ?? null;
+  };
+
+  const markPlanRedeemed = async (paymentId: string, record: PlanRedemptionRecord): Promise<void> => {
+    if (localRedeemedPayments.size > 10000) localRedeemedPayments.clear();
+    localRedeemedPayments.set(paymentId, record);
+    const kv = deps.kv?.();
+    if (kv) {
+      try {
+        await kv.set(PLAN_REDEEM_KEY(paymentId), JSON.stringify(record), 90 * 24 * 60 * 60 * 1000);
+      } catch {
+        /* local map fallback already recorded */
+      }
+    }
+  };
+
   // -------------------------------------------------------------- create order
   router.post('/plan/order', requireAuth, limiter, async (req: Request, res: Response) => {
     const creds = razorpayCreds(env);
@@ -216,14 +278,21 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
       // `created` and the capture later UPDATES this same row (unique on
       // gateway + order id) instead of adding a second one.
       if (callerId && data.id) {
+        const createdOrderId = String(data.id);
+        await savePlanOrderBinding(createdOrderId, {
+          userId: callerId,
+          planId: parsed.purchase.planId,
+          kind: parsed.kind,
+          amountPaise: Number(data.amount) || parsed.purchase.amountPaise,
+        });
         await ledger.recordPayment({
-          id: ledgerPaymentId('razorpay', String(data.id)),
+          id: ledgerPaymentId('razorpay', createdOrderId),
           userId: callerId,
           planId: parsed.purchase.planId,
           kind: parsed.kind,
           amountPaise: Number(data.amount) || parsed.purchase.amountPaise,
           gateway: 'razorpay',
-          providerOrderId: String(data.id),
+          providerOrderId: createdOrderId,
           status: 'created',
         });
       }
@@ -275,7 +344,7 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
     // How much was actually captured has to come from Razorpay, and it has to
     // cover the SERVER's price — otherwise a ₹1 order could unlock a ₹399 pass.
     type Captured =
-      | { ok: true; amount: number; orderId: string; status: string; failureReason: string }
+      | { ok: true; amount: number; currency: string; orderId: string; status: string; failureReason: string }
       | { ok: false; reason: string };
     const captured = await (async (): Promise<Captured> => {
       try {
@@ -291,6 +360,7 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
         return {
           ok: true,
           amount,
+          currency: String(data.currency || '').trim().toUpperCase(),
           orderId: String(data.order_id || ''),
           status: String(data.status || ''),
           failureReason: String(data.error_description || data.error_reason || '')
@@ -323,8 +393,15 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
         message: captured.failureReason || 'The gateway reported this payment as failed.',
       });
     }
-    if (captured.status && !['captured', 'authorized'].includes(captured.status)) {
+    if (captured.status && captured.status !== 'captured') {
       return res.status(400).json({ ok: false, error: 'payment_not_captured', status: captured.status });
+    }
+    if (captured.currency && captured.currency !== 'INR') {
+      return res.status(400).json({
+        ok: false,
+        error: 'currency_mismatch',
+        message: 'Only INR payments can unlock Indian Rupee plans.',
+      });
     }
     if (captured.amount < parsed.purchase.amountPaise) {
       return res.status(400).json({
@@ -335,6 +412,35 @@ export const createPlanPaymentRouter = (deps: PlanPaymentDeps): express.Router =
     }
 
     const buyerId = String((req as Request & { user?: { id?: string } }).user?.id || '').trim();
+    // SECURITY: bind the Razorpay order to the user + target that created it.
+    const binding = await getPlanOrderBinding(gatewayOrderId);
+    if (binding) {
+      if ((buyerId && binding.userId !== buyerId) || binding.kind !== parsed.kind || binding.planId !== parsed.purchase.planId) {
+        return res.status(403).json({
+          ok: false,
+          error: 'order_mismatch',
+          message: 'This payment order belongs to a different account or plan.',
+        });
+      }
+    }
+
+    // SECURITY (replay protection): reject any paymentId already redeemed so one
+    // capture cannot unlock multiple passes or infinite AI booster packs.
+    const priorRedemption = await getPlanRedemption(paymentId);
+    if (priorRedemption) {
+      return res.status(409).json({
+        ok: false,
+        error: 'payment_already_used',
+        message: 'This payment has already been redeemed.',
+      });
+    }
+    await markPlanRedeemed(paymentId, {
+      userId: buyerId,
+      planId: parsed.purchase.planId,
+      kind: parsed.kind,
+      gatewayOrderId,
+      redeemedAt: now(),
+    });
     if (buyerId) {
       await recordPaidPurchase({
         userId: buyerId,

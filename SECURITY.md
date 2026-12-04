@@ -95,3 +95,42 @@ Earlier posture notes still apply. Today hardened:
 - **No fake presence/activity** is shown to real users (replies, attendance,
   percentiles) — removes social-engineering surface where scripted content
   could impersonate staff/family.
+
+---
+
+## 2026-12-03 security-audit hardening (Run 1 + Run 2)
+
+Embedded the `security-audit` skill at `.agents/skills/security-audit/SKILL.md`
+(plus `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, and
+`npm run check:security`) and remediated 16 confirmed vulnerabilities:
+
+- **Local auth & sessions:** `createAccount` never overwrites existing password
+  hashes/salts/roles; `/api/auth/local/signup` rejects passwordless/duplicate
+  emails; `/api/auth/local/session` enforces refresh token revocation,
+  user-invalidation cutoffs, soft-delete checks, token rotation, and blocks
+  admin/passworded device adoption.
+- **Reset permits & Firebase bridge:** `/api/auth/verify-otp` →
+  `/api/auth/reset-password` requires a SHA-256-hashed 32-byte `resetToken`
+  (`crypto.timingSafeEqual`); `/api/auth/phone-session` enforces
+  `sign_in_provider === 'phone'` + E.164 format; `/api/auth/google-session` &
+  `verifyFirebaseIdToken` require `email_verified === true`.
+- **Monetization & BYOK secrets:** `GET /api/monetization/config` redacts
+  plaintext Gemini keys and scopes licenses/analytics by caller role/school;
+  campus/community BYOK keys resolve strictly server-side; non-admin license,
+  analytics, and community-key writes cannot self-escalate or tamper across
+  donors.
+- **Payments & replay protection:** Store & plan Razorpay verification requires
+  `captured` status, `INR` currency, order-to-user/plan binding, and single-use
+  redemption (`409 payment_already_used`), backed by migration
+  `20261204000000_unique_gateway_payment_ids.sql`.
+- **Exam & answer-key embargoes:** `POST /api/pyq/check` is scoped strictly to
+  public non-embargoed PYQs; `loadScorablePaper()` enforces `scheduled_at`
+  embargoes on both standard test submit (`409 PAPER_LOCKED`) and custom drills.
+- **Storage, proxies, CSRF, headers & tenant guards:** Private uploads verify
+  ownership or channel-message attachment (`15 min` private / `1 hr` upload &
+  branding TTLs); NCERT proxy enforces port 443 and 25 MB cap; `vercel.json`
+  enforces `X-Frame-Options: DENY` and `frame-ancestors 'none'`; cookie CSRF &
+  GDPR soft-delete re-auth enforced by default; global exam/class catalogs
+  locked to platform admins (`20261204000001_lock_global_catalog_to_platform_admin.sql`);
+  designation changes fail closed and faculty links require teacher consent.
+

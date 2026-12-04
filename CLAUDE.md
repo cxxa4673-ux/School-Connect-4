@@ -91,6 +91,7 @@ npm run dev      # dev server http://0.0.0.0:3000 (Vite middleware + Express)
 npm run preview  # build, then serve the REAL production bundle
 npm run lint     # tsc --noEmit type-check
 npm test         # vitest unit tests (346 files / 3,681 tests, ~16 min)
+npm run check:security # fast security regression gate (auth, payments, CSRF, headers, RLS, policies)
 npm run check:schema   # drift + migrations<->setup coverage + auth DDL + sync + apply/converge
 npm run check:sql-applies # dono SQL paths ko PGlite par chala kar verify karo
 npm run check:demo-purge  # demo data purge SQL still deletes every demo table
@@ -206,13 +207,45 @@ npm start        # serve production build
   popovers.
 - Mobile overflow is guarded in `src/index.css` (`overflow-x: hidden`).
 
-## Security (don't weaken)
+## Security (don't weaken) — Mandatory `security-audit` Skill
 
-- Server denies `.git`, `.env`, `.key`, `.pem`, `.crt`, `.map`, `server.*`,
-  `Dockerfile`, `.terraform`, and (prod) `.ts/.tsx/.tsbuildinfo`.
-- Rate limiter evicts oldest expired IPs (never clears the whole map).
-- `Cache-Control: no-store` on `/api/*`.
-- Global `ErrorBoundary` prevents blank white screens.
+The **`security-audit` skill** is embedded directly in this repository at
+`.agents/skills/security-audit/SKILL.md` (mirrored in `.claude/skills/security-audit`
+and `agent/skills/security-audit/`, tracked in `skills-lock.json`).
+
+**Every AI coding agent MUST apply security-by-design while writing or editing
+code — not as an afterthought.** Before modifying any backend route, auth flow,
+payment handler, storage/upload path, exam/question handler, SQL migration, or
+HTTP header config, check the relevant class in
+`.agents/skills/security-audit/ATTACK-CLASSES.md` and enforce these non-negotiable
+School-Connect invariants:
+
+1. **Authentication & Sessions (fail closed):**
+   - Never overwrite an existing account's password hash, salt, or role in signup or account-sync helpers (`src/server/appSession.ts`).
+   - Every token refresh (`POST /api/auth/local/session`) MUST verify `isRevoked(jti)`, `issuedBeforeInvalidation(id, iat)`, and soft-deleted `profiles`, and revoke rotated refresh tokens.
+   - Multi-step auth permits (e.g., OTP → password reset, account delete) MUST bind to a high-entropy server-minted token stored as a SHA-256 hash and compared with `crypto.timingSafeEqual` — never an email address alone.
+   - Firebase ID-token bridges MUST verify the exact `sign_in_provider` (`phone` vs `google.com`), E.164 `phone_number`, and `email_verified === true`.
+2. **Authorization, Tenancy & IDOR:**
+   - Never use `getSupabaseRest()` (`service_role`) without an explicit server-side ownership, role, or tenant check matching the caller's verified session (`req.user.id`).
+   - Institution/campus actions MUST fail closed when `instituteCode` or `targetInstitutionCode` is missing or mismatched (`src/server/institutionPolicy.ts`). Never forcibly link independent teachers/students without explicit consent.
+   - Global catalogs (`exam_options`, `class_options`, `/api/platform-admin/catalog`) are **platform-admin only** (`requirePlatformAdmin`).
+   - Monetization/license writes (`PUT /api/institution/license/:code`, `PUT /api/community-keys`, `POST /api/plan-analytics`) MUST reject non-admin commercial/financial escalation and cross-donor tampering.
+3. **Secrets & PII Redaction:**
+   - Never return raw third-party API keys (`schoolByokGeminiKey`, `communityByokKeys[*].key`, provider keys) or cross-tenant analytics/licenses to browser clients; resolve campus/community BYOK keys server-side only.
+   - Server denies `.git`, `.env`, `.key`, `.pem`, `.crt`, `.map`, `server.*`, `Dockerfile`, `.terraform`, and (prod) `.ts/.tsx/.tsbuildinfo`.
+4. **Payments & Financial Integrity:**
+   - Only settle orders/plans on gateway-verified `captured` status in `INR` currency matching the server-computed price.
+   - Always bind gateway orders to `{ userId, planId, kind }` and enforce single-use payment/order replay rejection (`409 payment_already_used` + unique DB indexes).
+5. **Exam & Answer-Key Integrity:**
+   - Never expose answer keys or explanations for private, institutional, teacher-authored, or future `scheduled_at` embargoed tests via `/api/pyq/check`, `/api/tests/:testId/start`, or `/api/tests/:testId/submit` (`loadScorablePaper`).
+6. **Storage, Proxies & Headers:**
+   - Private upload signing (`GET /api/uploads/signed`) MUST verify either uploader ownership or attachment to a non-deleted message in a channel the caller belongs to (or `storage_objects`), with short TTLs (`15 min` private, `1 hr` upload/branding — never multi-month links).
+   - Outbound proxies (`src/server/ncertProxy.ts`) MUST enforce strict host/protocol/port allowlists (HTTPS port 443 only), manual redirect validation, and bounded streaming byte caps.
+   - Keep `X-Frame-Options: DENY`, `frame-ancestors 'none'` in `vercel.json`, `Cache-Control: no-store` on `/api/*`, CSRF enforcement on all cookie-authenticated mutations (`src/server/csrfProtection.ts`, `src/server/sessionCookie.ts`), and step-up re-authentication on destructive account actions (`POST /api/gdpr/soft-delete-request`, `DELETE /api/auth/account`).
+   - Rate limiter evicts oldest expired IPs (never clears the whole map).
+   - Global `ErrorBoundary` prevents blank white screens.
+7. **Mandatory Security Verification Before Handoff:**
+   - Run `npm run check:security` after any backend, auth, payment, storage, header, or migration edit, and add a regression test to `src/server/__tests__/securityAuditRemediation.test.ts` (or the relevant suite) for every security-sensitive change.
 
 ## Multi-Class & Multi-Exam Syllabus Engine (Architecture Guidelines)
 

@@ -113,7 +113,9 @@ export function decideDesignationChange(input: DesignationChangeInput & { actor:
       'Only the owner of an institute can change somebody else’s designation.',
     );
   }
-  if (targetInstitutionCode && targetInstitutionCode !== actor.instituteCode) {
+  // Fail closed: caller must own an institute with a code, and the target
+  // must explicitly belong to that exact same institute.
+  if (!actor.instituteCode || !targetInstitutionCode || targetInstitutionCode !== actor.instituteCode) {
     return deny(
       403,
       'NOT_YOUR_INSTITUTE',

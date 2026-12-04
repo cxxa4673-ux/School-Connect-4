@@ -159,19 +159,32 @@ describe('plan ledger wiring', () => {
 
   it('gives the same payment row the same id on the order and the capture', async () => {
     await post(`${base}/plan/order`, { planId: PLAN_ID, kind: 'plan' });
-    await post(`${base}/plan/verify`, {
+    const verify = await post(`${base}/plan/verify`, {
       planId: PLAN_ID,
       kind: 'plan',
-      razorpay_payment_id: 'pay_plan_1',
+      razorpay_payment_id: 'pay_plan_2',
       razorpay_order_id: 'order_plan_1',
-      razorpay_signature: sign('order_plan_1', 'pay_plan_1'),
+      razorpay_signature: sign('order_plan_1', 'pay_plan_2'),
     });
 
+    expect(verify.status).toBe(200);
     expect(payments).toHaveLength(2);
     expect(payments[0].id).toBe(payments[1].id);
     // ...and the event id is the payment, so a repeated verify cannot add a
     // second sale even if the ledger insert were retried by hand.
-    expect(events[0].id).toBe('pay_razorpay_pay_plan_1');
+    expect(events[0].id).toBe('pay_razorpay_pay_plan_2');
+
+    // Replaying the same captured payment must be rejected with 409 and write nothing.
+    const replay = await post(`${base}/plan/verify`, {
+      planId: PLAN_ID,
+      kind: 'plan',
+      razorpay_payment_id: 'pay_plan_2',
+      razorpay_order_id: 'order_plan_1',
+      razorpay_signature: sign('order_plan_1', 'pay_plan_2'),
+    });
+    expect(replay.status).toBe(409);
+    expect(replay.body.error).toBe('payment_already_used');
+    expect(payments).toHaveLength(2);
   });
 
   it('records a refused capture nowhere', async () => {

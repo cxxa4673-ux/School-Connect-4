@@ -137,12 +137,14 @@ describe('POST /api/platform-admin/catalog — the guard rails', () => {
     expect(writes).toHaveLength(0);
   });
 
-  it('lets an institution admin through even without the platform-admin email', async () => {
-    const { out } = await call(
+  it('refuses an institution admin who is not a configured platform admin', async () => {
+    const { out, writes } = await call(
       { kind: 'exam', action: 'add', value: 'IIT JAM' },
       { isAdmin: false, role: 'institution_admin' },
     );
-    expect(out.body.ok).toBe(true);
+    expect(out.status).toBe(403);
+    expect(out.body.code).toBe('NOT_PLATFORM_ADMIN');
+    expect(writes).toHaveLength(0);
   });
 
   it('rejects empty and oversized names without writing', async () => {

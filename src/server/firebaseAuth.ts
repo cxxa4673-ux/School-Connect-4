@@ -175,6 +175,9 @@ export async function verifyFirebaseIdToken(
   if (signInProvider === 'google.com' && (!email || !email.includes('@'))) {
     return { ok: false, error: 'The verified Firebase Google account has no email on it.' };
   }
+  if (signInProvider === 'google.com' && claims.email_verified !== true) {
+    return { ok: false, error: 'Google account email must be verified before signing in.' };
+  }
 
   let certs: Record<string, string>;
   try {

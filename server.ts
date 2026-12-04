@@ -809,9 +809,9 @@ app.use(
 app.use(
   createCsrfMiddleware({
     isProduction: IS_PROD,
-    requireOnAllCookieMutations:
-      envValue('CSRF_REQUIRE_DOUBLE_SUBMIT') === 'true' ||
-      envValue('ENFORCE_STRICT_CSRF_TOKEN') === 'true',
+    // Enforce double-submit CSRF tokens by default on all cookie-authenticated
+    // mutations; operators can only explicitly disable for legacy diagnostics.
+    requireOnAllCookieMutations: envValue('CSRF_REQUIRE_DOUBLE_SUBMIT') !== 'false',
   }),
 );
 
@@ -1417,7 +1417,7 @@ app.post('/api/freeai/study', requireAiAuth, claimAiBudgetMw, async (req: Reques
     // is the same predicate `/api/ai/chat` uses; an unshaped value is never
     // forwarded, and the reply says it was skipped.
     const byok = readByokKey(req.body?.byokKey);
-    const byokKey = byok.key;
+    const byokKey = byok.key || (await resolveServerManagedByokKey(req));
 
     // Asked AFTER the key is known: a student's own key is a provider too, so a
     // server with no platform key must not answer "AI is not configured" to
@@ -2509,6 +2509,45 @@ app.use(
     revokeUserSessions: async (uid: string) => {
       await appSessions().revokeAllForUser(uid);
     },
+    verifyReauth: async (req: Request, userId: string, email?: string) => {
+      const body = (req.body || {}) as Record<string, unknown>;
+      const deleteToken = String(body.deleteToken || body.reauthPermit || '').trim();
+      const permitKey = deletePermitKey(envValue);
+      if (deleteToken && permitKey) {
+        const verdict = verifyDeletePermit(deleteToken, { userId, key: permitKey });
+        if (verdict.ok) return { ok: true };
+      }
+      const password = typeof body.password === 'string' ? body.password : '';
+      if (password && email) {
+        if (localAuthEnabled()) {
+          const matched = await appSessions().verifyPassword(email, password);
+          if (matched && matched.id === userId) return { ok: true };
+        } else {
+          const authBase = supabaseAuthBase();
+          const anonKey = supabaseAnonKeyForAuth();
+          if (authBase && anonKey) {
+            const resp = await fetchWithTimeout(
+              `${authBase}/auth/v1/token?grant_type=password`,
+              {
+                method: 'POST',
+                headers: { apikey: anonKey, 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password }),
+              },
+              8000,
+            );
+            if (resp && resp.ok) {
+              const payload = (await resp.json().catch(() => null)) as { user?: { id?: string } } | null;
+              if (payload?.user?.id === userId) return { ok: true };
+            }
+          }
+        }
+      }
+      return {
+        ok: false,
+        code: 'REAUTH_REQUIRED',
+        message: 'Confirm your identity with a verified delete OTP permit or current password before deactivating your account.',
+      };
+    },
   }),
 );
 
@@ -3493,15 +3532,21 @@ app.post('/api/auth/local/signup', localAuthLimiter, async (req: Request, res: R
       error: 'Temporary or disposable email addresses cannot be used to create an account.',
     });
   }
-  if (password) {
-    const check = validatePassword(password);
-    if (!check.valid) return res.status(400).json({ ok: false, code: 'WEAK_PASSWORD', error: check.message });
+  if (!password) {
+    return res.status(400).json({
+      ok: false,
+      code: 'PASSWORD_REQUIRED',
+      error: 'A password is required to create a local account.',
+    });
   }
+  const check = validatePassword(password);
+  if (!check.valid) return res.status(400).json({ ok: false, code: 'WEAK_PASSWORD', error: check.message });
   try {
     const existing = await appSessions().findAccountByEmail(email);
-    if (existing?.hasPassword && password) {
-      // Re-signing-up with a password on an account that already has one is a
-      // login, not a signup — say so instead of silently overwriting the hash.
+    if (existing) {
+      // SECURITY: never allow re-signup on an existing email (with or without
+      // a password), which previously overwrote the account's password hash
+      // with `nopw:` and issued signed tokens for the victim.
       return res.status(409).json({
         ok: false,
         code: 'ACCOUNT_EXISTS',
@@ -3513,12 +3558,12 @@ app.post('/api/auth/local/signup', localAuthLimiter, async (req: Request, res: R
     // record is stored under both email and id, so the other record was
     // overwritten). `role` is narrowed to the four real roles — an unrecognised
     // string used to travel straight into the signed token.
-    const id = existing?.id || `local_${crypto.randomBytes(9).toString('base64url')}`;
+    const id = `local_${crypto.randomBytes(9).toString('base64url')}`;
     const requestedRole = normalizeAppRole(profile.role) || 'student';
     const merged: Record<string, unknown> = {
       ...profile,
       email,
-      role: existing?.role || requestedRole,
+      role: requestedRole,
       id,
     };
     const account = await appSessions().createAccount({
@@ -3621,6 +3666,45 @@ app.post('/api/auth/local/session', localAuthLimiter, async (req: Request, res: 
             : 'That session refresh token is not valid here. Please sign in again.',
         });
       }
+      // SECURITY: enforce per-token revocation (logout / rotation) and
+      // per-user invalidation cutoff (password reset / account deletion) on
+      // refresh tokens, matching `resolveAppUser` for access tokens.
+      if (await appSessions().isRevoked(claims.jti)) {
+        return res.status(401).json({
+          ok: false,
+          code: 'SESSION_REVOKED',
+          error: 'This session has been signed out. Please sign in again.',
+        });
+      }
+      if (await appSessions().issuedBeforeInvalidation(claims.id, claims.iat)) {
+        return res.status(401).json({
+          ok: false,
+          code: 'SESSION_REVOKED',
+          error: 'Your credentials changed or your account was signed out. Please sign in again.',
+        });
+      }
+      const adminDb = getSupabaseRest();
+      if (adminDb) {
+        try {
+          const { data: prof } = await adminDb
+            .from('profiles')
+            .select('is_deleted,deleted_at')
+            .eq('id', claims.id)
+            .maybeSingle();
+          const p = prof as { is_deleted?: boolean | null; deleted_at?: string | null } | null;
+          if (p?.is_deleted || p?.deleted_at) {
+            return res.status(401).json({
+              ok: false,
+              code: 'ACCOUNT_DELETED',
+              error: 'This account is no longer active. Please contact support or sign in again.',
+            });
+          }
+        } catch {
+          /* best-effort profile status check */
+        }
+      }
+      // Rotate refresh token so a stolen token cannot be replayed after use.
+      await appSessions().revoke(claims, 'rotated');
       // Prefer the live profile row so a role change is reflected immediately.
       const account = await appSessions().findAccountById(claims.id);
       const role = (await refreshRole(claims.id, claims.role)) || account?.role || claims.role;
@@ -3656,7 +3740,21 @@ app.post('/api/auth/local/session', localAuthLimiter, async (req: Request, res: 
     // the marker createAccount() writes for OTP/Google identities). Password
     // accounts are reached through sign-in, and a brand-new profile gets a
     // server-generated id instead of the one the browser picked.
+    if (isPlatformAdminEmail(email)) {
+      return res.status(403).json({
+        ok: false,
+        code: 'ADMIN_ADOPTION_FORBIDDEN',
+        error: 'Platform administrator accounts cannot be adopted without authentication.',
+      });
+    }
     const account = email ? await appSessions().findAccountByEmail(email) : null;
+    if (account?.hasPassword) {
+      return res.status(409).json({
+        ok: false,
+        code: 'ACCOUNT_HAS_PASSWORD',
+        error: 'That account is protected by a password. Sign in with it instead.',
+      });
+    }
     const byId = !account && requestedId ? await appSessions().findAccountById(requestedId) : null;
     const adoptable = byId && !byId.hasPassword ? byId : null;
     if (byId && !adoptable) {
@@ -4319,6 +4417,8 @@ const resetOtpStore = makeSharedStore<ResetOtpEntry>('otp:reset', 20 * 60 * 1000
  */
 interface ResetPermitEntry {
   userId: string;
+  /** SHA-256 hex digest of the single-use `resetToken` returned to the OTP verifier. */
+  tokenHash: string;
   expiresAt: number;
 }
 const resetPermitStore = makeSharedStore<ResetPermitEntry>('permit:reset', 15 * 60 * 1000);
@@ -4487,8 +4587,14 @@ app.post('/api/auth/verify-otp', resetVerifyLimiter, async (req: Request, res: R
         return res.status(400).json({ ok: false, error: verdict.error });
       }
       await resetOtpStore.delete(cleanEmail);
-      await resetPermitStore.set(cleanEmail, { userId: verdict.userId, expiresAt: Date.now() + 10 * 60 * 1000 });
-      return res.json({ ok: true, message: 'Code verified successfully.' });
+      const resetToken = crypto.randomBytes(32).toString('base64url');
+      const tokenHash = crypto.createHash('sha256').update(resetToken).digest('hex');
+      await resetPermitStore.set(cleanEmail, {
+        userId: verdict.userId,
+        tokenHash,
+        expiresAt: Date.now() + 10 * 60 * 1000,
+      });
+      return res.json({ ok: true, resetToken, message: 'Code verified successfully.' });
     }
 
     // Shared, unit-tested validation (src/server/authCore.ts). The code is NOT
@@ -4602,8 +4708,16 @@ app.post('/api/auth/reset-password', resetVerifyLimiter, async (req: Request, re
       }
 
       let userId: string | null = null;
-      if (permit && Date.now() <= permit.expiresAt) {
-        userId = permit.userId;
+      const suppliedResetToken = String((req.body || {}).resetToken || '').trim();
+      if (permit && Date.now() <= permit.expiresAt && suppliedResetToken) {
+        const candidateHash = crypto.createHash('sha256').update(suppliedResetToken).digest('hex');
+        const a = Buffer.from(candidateHash, 'hex');
+        const b = Buffer.from(String(permit.tokenHash || ''), 'hex');
+        if (a.length === 32 && b.length === 32 && crypto.timingSafeEqual(a, b)) {
+          userId = permit.userId;
+        } else {
+          return res.status(400).json({ ok: false, error: 'Invalid or expired reset verification token. Request a new code.' });
+        }
       } else if (pending?.delivery === 'supabase') {
         const verdict = await verifyRecoveryCodeViaSupabase(cleanEmail, String(otp || ''));
         if (!verdict.ok) {
@@ -4612,7 +4726,7 @@ app.post('/api/auth/reset-password', resetVerifyLimiter, async (req: Request, re
         userId = verdict.userId;
       }
       if (!userId) {
-        return res.status(400).json({ ok: false, error: 'That verification has expired. Request a new code.' });
+        return res.status(400).json({ ok: false, error: 'That verification has expired or requires a valid reset token. Request a new code.' });
       }
 
       const updated = await auth.updatePassword(userId, password);
@@ -4794,8 +4908,14 @@ app.post('/api/auth/phone-session', phoneSessionLimiter, async (req: Request, re
     if (!outcome.ok) {
       return res.status(401).json({ ok: false, error: outcome.error });
     }
+    if (outcome.claims.firebase?.sign_in_provider !== 'phone') {
+      return res.status(400).json({ ok: false, error: 'This endpoint accepts phone sign-in tokens only.' });
+    }
 
-    const phone = String(outcome.claims.phone_number || '');
+    const phone = String(outcome.claims.phone_number || '').trim();
+    if (!/^\+\d{8,15}$/.test(phone)) {
+      return res.status(400).json({ ok: false, error: 'The verified Firebase account has no valid phone number.' });
+    }
     const resolved = await resolveLoginUser({ lookup: getProfileLookup() }, phone);
 
     // An account found by email may not carry a phone yet. Stamp it with a
@@ -4953,6 +5073,9 @@ app.post('/api/auth/google-session', googleSessionLimiter, async (req: Request, 
     }
     if (outcome.claims.firebase?.sign_in_provider !== 'google.com') {
       return res.status(400).json({ ok: false, error: 'This endpoint accepts Google sign-in tokens only.' });
+    }
+    if (outcome.claims.email_verified !== true) {
+      return res.status(400).json({ ok: false, error: 'Google account email must be verified before signing in.' });
     }
     const email = String(outcome.claims.email || '').trim().toLowerCase();
     if (!email || !email.includes('@')) {
@@ -7671,20 +7794,169 @@ app.get('/api/platform-admin/status', requireAppAuth, async (req: Request, res: 
 const MONETIZATION_KV_KEY = 'monetization:config:v3';
 const YEAR_TTL_MS = 365 * 24 * 60 * 60 * 1000;
 
-/** GET /api/monetization/config — public live pricing, school slabs, and 24-feature quota config. */
-app.get('/api/monetization/config', rateLimiter, async (_req: Request, res: Response) => {
+/** Mask a Gemini API key down to a non-secret display fingerprint (`…abcd`). */
+function maskGeminiKey(raw: unknown): string {
+  const clean = typeof raw === 'string' ? raw.trim() : '';
+  if (!clean) return '';
+  return clean.length > 4 ? `••••${clean.slice(-4)}` : '••••';
+}
+
+/**
+ * Strip plaintext API keys from an InstitutionLicenseConfig before sending to
+ * any browser client. The raw `schoolByokGeminiKey` stays server-side only.
+ */
+function sanitizeInstitutionLicenseForClient(
+  license: InstitutionLicenseConfig,
+): InstitutionLicenseConfig {
+  const { schoolByokGeminiKey, ...rest } = license;
+  return {
+    ...rest,
+    ...(schoolByokGeminiKey ? { schoolByokGeminiKey: '' } : {}),
+  } as InstitutionLicenseConfig;
+}
+
+/**
+ * Strip plaintext API keys and cross-tenant commercial data from
+ * PlatformMonetizationConfig before returning it over HTTP.
+ *
+ * - Unauthenticated callers receive ONLY public pricing/plan catalog metadata.
+ * - Authenticated non-platform-admins receive public catalog + ONLY their own
+ *   institution's sanitized license (if linked) + masked community key metadata.
+ * - Platform admins receive full sanitized analytics & licenses (still with raw
+ *   third-party API keys redacted from GET responses).
+ */
+function sanitizeMonetizationConfigForClient(
+  full: PlatformMonetizationConfig,
+  viewer: {
+    isPlatformAdmin: boolean;
+    institutionCode?: string | null;
+    authenticated: boolean;
+  },
+): PlatformMonetizationConfig {
+  const sanitizedCommunityKeys = (Array.isArray(full.communityByokKeys) ? full.communityByokKeys : []).map(
+    (entry) => ({
+      ...entry,
+      key: '',
+      keyFingerprint: maskGeminiKey((entry as { key?: string }).key),
+    }),
+  ) as PlatformMonetizationConfig['communityByokKeys'];
+
+  let scopedLicenses: PlatformMonetizationConfig['institutionLicenses'] = {};
+  if (viewer.isPlatformAdmin) {
+    scopedLicenses = Object.fromEntries(
+      Object.entries(full.institutionLicenses || {}).map(([code, lic]) => [
+        code,
+        sanitizeInstitutionLicenseForClient(lic),
+      ]),
+    );
+  } else if (viewer.authenticated && viewer.institutionCode) {
+    const code = viewer.institutionCode.toUpperCase();
+    const own = full.institutionLicenses?.[code];
+    if (own) {
+      scopedLicenses = { [code]: sanitizeInstitutionLicenseForClient(own) };
+    }
+  }
+
+  return {
+    ...full,
+    institutionLicenses: scopedLicenses,
+    communityByokKeys: viewer.authenticated ? sanitizedCommunityKeys : [],
+    planAnalytics: viewer.isPlatformAdmin ? full.planAnalytics : [],
+    planAnalyticsEventIds: [],
+  };
+}
+
+/**
+ * Resolve a server-managed campus or community Gemini key for an authenticated
+ * caller without ever exposing raw third-party keys to browser clients.
+ */
+async function resolveServerManagedByokKey(req: Request): Promise<string | undefined> {
+  const { id: callerId } = sessionUser(req);
+  if (!callerId) return undefined;
+  try {
+    const raw = await kvStore.get(MONETIZATION_KV_KEY);
+    if (!raw) return undefined;
+    const config = {
+      ...DEFAULT_MONETIZATION_CONFIG,
+      ...(JSON.parse(raw) as Partial<PlatformMonetizationConfig>),
+    } as PlatformMonetizationConfig;
+    const db = getSupabaseRest();
+    if (db) {
+      const { data: prof } = await db
+        .from('profiles')
+        .select('institution_id')
+        .eq('id', callerId)
+        .maybeSingle();
+      const rawInst = (prof as { institution_id?: string | null } | null)?.institution_id;
+      const institutionCode = rawInst && rawInst !== 'indep' ? String(rawInst).toUpperCase() : null;
+      if (institutionCode) {
+        const lic = config.institutionLicenses?.[institutionCode];
+        const campusKey = readByokKey(lic?.schoolByokGeminiKey).key;
+        if (campusKey) return campusKey;
+      }
+    }
+    const today = dateInAppZone();
+    const activeCommunity = (config.communityByokKeys || []).find((entry) => {
+      if (entry.status !== 'active') return false;
+      const usedToday = entry.dailyResetDate === today ? Number(entry.dailyUsed) || 0 : 0;
+      const limit = Math.max(1, Number(entry.dailyLimit) || 200);
+      return usedToday < limit && Boolean(readByokKey(entry.key).key);
+    });
+    if (activeCommunity) return readByokKey(activeCommunity.key).key;
+  } catch {
+    /* non-fatal fallback */
+  }
+  return undefined;
+}
+
+/** GET /api/monetization/config — public live pricing, school slabs, and 24-feature quota config (redacted). */
+app.get('/api/monetization/config', rateLimiter, async (req: Request, res: Response) => {
+  let fullConfig: PlatformMonetizationConfig = { ...DEFAULT_MONETIZATION_CONFIG };
   try {
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw) as PlatformMonetizationConfig;
-      res.setHeader('Cache-Control', 'no-store');
-      return res.json({ ok: true, config: { ...DEFAULT_MONETIZATION_CONFIG, ...parsed } });
+      const parsed = JSON.parse(raw) as Partial<PlatformMonetizationConfig>;
+      fullConfig = { ...DEFAULT_MONETIZATION_CONFIG, ...parsed };
     }
   } catch {
     // Fall through to default config
   }
+
+  // Optionally resolve caller so authenticated users receive only their own
+  // campus license and platform admins see sanitized cross-tenant analytics,
+  // while anonymous callers only ever receive public pricing/catalog fields.
+  let viewer: { isPlatformAdmin: boolean; institutionCode?: string | null; authenticated: boolean } = {
+    isPlatformAdmin: false,
+    authenticated: false,
+  };
+  try {
+    const token =
+      bearerToken({ headers: req.headers as Record<string, string | string[] | undefined> }) ||
+      readCookieValue(req.headers.cookie, SESSION_COOKIE_NAME);
+    if (token) {
+      const resolved = await resolveAppUser(token);
+      if (resolved && !(resolved instanceof ApiError) && resolved.id) {
+        const isAdmin = isPlatformAdminEmail(resolved.email);
+        let instCode: string | null = null;
+        const db = getSupabaseRest();
+        if (db && !isAdmin) {
+          const { data: prof } = await db
+            .from('profiles')
+            .select('institution_id')
+            .eq('id', resolved.id)
+            .maybeSingle();
+          const rawInst = (prof as { institution_id?: string | null } | null)?.institution_id;
+          if (rawInst && rawInst !== 'indep') instCode = String(rawInst).toUpperCase();
+        }
+        viewer = { isPlatformAdmin: isAdmin, institutionCode: instCode, authenticated: true };
+      }
+    }
+  } catch {
+    /* treat as anonymous on lookup hiccup */
+  }
+
   res.setHeader('Cache-Control', 'no-store');
-  return res.json({ ok: true, config: DEFAULT_MONETIZATION_CONFIG });
+  return res.json({ ok: true, config: sanitizeMonetizationConfigForClient(fullConfig, viewer) });
 });
 
 /**
@@ -7746,57 +8018,167 @@ const handleSavePlatformMonetizationConfig = async (req: Request, res: Response)
 app.put('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 app.post('/api/platform-admin/monetization/config', requireAppAuth, handleSavePlatformMonetizationConfig);
 
-/** PUT /api/institution/license/:code — Institution admin updates their own license (seat payments, seat states). */
+/** PUT /api/institution/license/:code — Institution admin updates operational license settings only (never self-granting seats/tier/expiry). */
 app.put('/api/institution/license/:code', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
   try {
     const supabase = getSupabaseRest();
     if (!supabase) {
       return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'License updates need the live backend. Please try again later.' });
     }
-    const { id: callerId } = sessionUser(req);
+    const { id: callerId, email: callerEmail } = sessionUser(req);
     if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
     const code = sanitizeString(req.params.code, 24).trim().toUpperCase();
     if (!code) return res.status(400).json({ ok: false, error: 'Institution code required.' });
-    const license = req.body?.license as Partial<InstitutionLicenseConfig> | undefined;
-    if (!license || typeof license !== 'object') return res.status(400).json({ ok: false, error: 'Missing license payload.' });
-    // Verify caller owns this institution
-    const { data: instRows } = await supabase.from('institution_profile').select('id,school_connect_id').eq('id', callerId).limit(1);
-    const inst = (instRows as unknown[] | null)?.[0] as { id?: string; school_connect_id?: string } | undefined;
-    if (!inst || inst.school_connect_id?.toUpperCase() !== code) {
-      return res.status(403).json({ ok: false, code: 'NOT_INSTITUTION_OWNER', message: 'You can only update your own institution license.' });
+    const incoming = req.body?.license as Partial<InstitutionLicenseConfig> | undefined;
+    if (!incoming || typeof incoming !== 'object') return res.status(400).json({ ok: false, error: 'Missing license payload.' });
+
+    const callerIsPlatformAdmin = isPlatformAdminEmail(callerEmail);
+    if (!callerIsPlatformAdmin) {
+      // Verify caller owns this institution
+      const { data: instRows } = await supabase.from('institution_profile').select('id,school_connect_id').eq('id', callerId).limit(1);
+      const inst = (instRows as unknown[] | null)?.[0] as { id?: string; school_connect_id?: string } | undefined;
+      if (!inst || inst.school_connect_id?.toUpperCase() !== code) {
+        return res.status(403).json({ ok: false, code: 'NOT_INSTITUTION_OWNER', message: 'You can only update your own institution license.' });
+      }
     }
-    // Load current config from KV, update this institution's license, save back
+
+    // Load current config from KV
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const existing = currentConfig.institutionLicenses?.[code];
+
+    let nextLicense: InstitutionLicenseConfig;
+    if (callerIsPlatformAdmin) {
+      nextLicense = {
+        ...(existing || {}),
+        ...incoming,
+        schoolConnectId: code,
+        updatedAt: new Date().toISOString(),
+      } as InstitutionLicenseConfig;
+    } else {
+      // SECURITY: institution admins may ONLY update safe operational fields
+      // (student seat assignments capped to existing seat count, display name,
+      // and campus BYOK key rotation). Commercial entitlement fields
+      // (`totalSeats`, `status`, `expiryDate`, `planTier`, `featureOverrides`,
+      // `offlinePayments`, `pricePerSeatInr`) are strictly server-authoritative
+      // and preserved from `existing`.
+      const rawKey = typeof incoming.schoolByokGeminiKey === 'string' ? incoming.schoolByokGeminiKey.trim() : undefined;
+      let nextSchoolKey = existing?.schoolByokGeminiKey;
+      if (rawKey === '') {
+        nextSchoolKey = undefined;
+      } else if (rawKey !== undefined) {
+        const checked = readByokKey(rawKey);
+        if (!checked.key) {
+          return res.status(400).json({ ok: false, code: 'INVALID_BYOK_KEY', error: 'Invalid Gemini API key format.' });
+        }
+        nextSchoolKey = checked.key;
+      }
+
+      // Cap active seat assignments to server-authoritative `totalSeats`.
+      const maxSeats = Math.max(0, Number(existing?.totalSeats) || 0);
+      const incomingSeatStates =
+        incoming.seatStates && typeof incoming.seatStates === 'object'
+          ? incoming.seatStates
+          : (existing?.seatStates || {});
+      const boundedSeatStates: Record<string, 'active' | 'hold' | 'removed'> = {};
+      let activeCount = 0;
+      for (const [sid, st] of Object.entries(incomingSeatStates)) {
+        if (st !== 'active' && st !== 'hold' && st !== 'removed') continue;
+        if (st === 'active') {
+          if (maxSeats > 0 && activeCount >= maxSeats) continue;
+          activeCount += 1;
+        }
+        boundedSeatStates[sid] = st;
+      }
+
+      const incomingPending = Array.isArray(incoming.pendingSeatRequests)
+        ? incoming.pendingSeatRequests.slice(0, 20)
+        : existing?.pendingSeatRequests;
+
+      nextLicense = {
+        ...(existing || ({
+          institutionId: code,
+          schoolConnectId: code,
+          institutionName: sanitizeString(incoming.institutionName, 120) || code,
+          planMode: 'standard',
+          planTier: 'A',
+          status: 'expired',
+          totalSeats: 0,
+          startDate: new Date().toISOString().slice(0, 10),
+          expiryDate: new Date().toISOString().slice(0, 10),
+          seatStates: {},
+          monthlySwapMonth: dateInAppZone().slice(0, 7),
+          monthlySwapsUsed: 0,
+          customSwapCapPct: 10,
+          extraTeachersPurchased: 0,
+          featureOverrides: {},
+          offlinePayments: [],
+          updatedAt: new Date().toISOString(),
+        } as InstitutionLicenseConfig)),
+        ...(typeof incoming.institutionName === 'string' && incoming.institutionName.trim()
+          ? { institutionName: sanitizeString(incoming.institutionName, 120) }
+          : {}),
+        ...(typeof incoming.schoolByokContributeCommunity === 'boolean'
+          ? { schoolByokContributeCommunity: incoming.schoolByokContributeCommunity }
+          : {}),
+        schoolByokGeminiKey: nextSchoolKey,
+        seatStates: boundedSeatStates,
+        ...(incomingPending ? { pendingSeatRequests: incomingPending } : {}),
+        schoolConnectId: code,
+        updatedAt: new Date().toISOString(),
+      } as InstitutionLicenseConfig;
+    }
+
     const nextConfig: PlatformMonetizationConfig = {
       ...currentConfig,
       institutionLicenses: {
         ...currentConfig.institutionLicenses,
-        [code]: { ...license, schoolConnectId: code, updatedAt: new Date().toISOString() } as InstitutionLicenseConfig,
+        [code]: nextLicense,
       },
       version: (Number(currentConfig.version) || 1) + 1,
       updatedAt: new Date().toISOString(),
     };
     await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
-    return res.json({ ok: true, config: nextConfig });
+    // Return only the caller's sanitized license (never cross-tenant config or raw keys).
+    return res.json({
+      ok: true,
+      license: sanitizeInstitutionLicenseForClient(nextLicense),
+      config: sanitizeMonetizationConfigForClient(nextConfig, {
+        isPlatformAdmin: callerIsPlatformAdmin,
+        institutionCode: code,
+        authenticated: true,
+      }),
+    });
   } catch (err: unknown) {
     console.error('[institution/license] error:', (err as Error)?.message);
     return res.status(500).json({ ok: false, error: 'Failed to update institution license.' });
   }
 });
 
-/** POST /api/plan-analytics — track a plan purchase/refund/upgrade event to server KV. */
+/** POST /api/plan-analytics — track funnel events (revenue/refund events restricted to server/platform-admin). */
 app.post('/api/plan-analytics', requireAppAuth, async (req: Request, res: Response) => {
   try {
-    const { id: callerId } = sessionUser(req);
+    const { id: callerId, email: callerEmail } = sessionUser(req);
     if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
     const eventType = sanitizeString(req.body?.eventType, 20);
     const planId = sanitizeString(req.body?.planId, 60);
-    const amountInr = Number(req.body?.amountInr) || 0;
+    const rawAmountInr = Number(req.body?.amountInr) || 0;
     if (!eventType || !planId) return res.status(400).json({ ok: false, error: 'Missing eventType or planId.' });
     if (!['purchase', 'refund', 'upgrade_from_free', 'free_user_started', 'free_user_seen'].includes(eventType)) {
       return res.status(400).json({ ok: false, error: 'Invalid eventType.' });
     }
+    // SECURITY: financial events (`purchase`, `refund`, or non-zero `amountInr`)
+    // must only be recorded by verified server payment routes or Platform Admins,
+    // never forged directly by regular browser clients.
+    const isFinancialEvent = eventType === 'purchase' || eventType === 'refund' || rawAmountInr !== 0;
+    if (isFinancialEvent && !isPlatformAdminEmail(callerEmail)) {
+      return res.status(403).json({
+        ok: false,
+        code: 'FINANCIAL_EVENT_FORBIDDEN',
+        error: 'Financial analytics events are recorded automatically by verified payment handlers.',
+      });
+    }
+    const amountInr = isFinancialEvent ? Math.max(0, Math.min(10_000_000, rawAmountInr)) : 0;
     // The product's calendar day (Asia/Kolkata), matching the client's own
     // bucket key — a UTC key here split one IST evening's purchases across two
     // rows, and the client's IST rows would never merge with them.
@@ -7945,24 +8327,82 @@ function getPlatformEarningsFromKV(config: PlatformMonetizationConfig) {
   return { totalRevenueInr, planRevenueInr, seatRevenueInr, planAnalytics: planEntries };
 }
 
-/** PUT /api/community-keys — sync community AI key pool to server (any authenticated user can contribute). */
+/** PUT /api/community-keys — sync caller's own donated AI keys (scoped by contributorId; never wipes other donors' keys or echoes raw secrets). */
 app.put('/api/community-keys', requireAppAuth, async (req: Request, res: Response) => {
   try {
-    const { id: callerId } = sessionUser(req);
+    const { id: callerId, email: callerEmail } = sessionUser(req);
     if (!callerId) return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
-    const keys = req.body?.keys as unknown;
-    if (!Array.isArray(keys)) return res.status(400).json({ ok: false, error: 'Missing keys array.' });
-    // Load current config from KV, update communityByokKeys, save back
+    const incomingRaw = req.body?.keys as unknown;
+    if (!Array.isArray(incomingRaw)) return res.status(400).json({ ok: false, error: 'Missing keys array.' });
     const raw = await kvStore.get(MONETIZATION_KV_KEY);
     const currentConfig: PlatformMonetizationConfig = raw ? { ...DEFAULT_MONETIZATION_CONFIG, ...JSON.parse(raw) } : { ...DEFAULT_MONETIZATION_CONFIG };
+    const existingKeys = Array.isArray(currentConfig.communityByokKeys) ? currentConfig.communityByokKeys : [];
+
+    const isAdmin = isPlatformAdminEmail(callerEmail);
+    let mergedKeys: PlatformMonetizationConfig['communityByokKeys'];
+
+    if (isAdmin) {
+      mergedKeys = incomingRaw
+        .filter((e): e is Record<string, unknown> => Boolean(e && typeof e === 'object'))
+        .slice(0, 100)
+        .map((e) => {
+          const validKey = readByokKey(e.key).key;
+          const prev = existingKeys.find(
+            (k) => k.contributorId === String(e.contributorId || '') && (validKey ? k.key === validKey : true),
+          );
+          return {
+            ...(prev || {}),
+            ...e,
+            key: validKey || prev?.key || '',
+          };
+        })
+        .filter((e) => Boolean(e.key)) as PlatformMonetizationConfig['communityByokKeys'];
+    } else {
+      // Preserve every other donor's keys untouched; only replace entries owned
+      // by `callerId`, validating every newly supplied key via `readByokKey`.
+      const othersKeys = existingKeys.filter((k) => k.contributorId !== callerId);
+      const callerPrevious = existingKeys.filter((k) => k.contributorId === callerId);
+      const callerNext = incomingRaw
+        .filter((e): e is Record<string, unknown> => Boolean(e && typeof e === 'object'))
+        .filter((e) => !e.contributorId || String(e.contributorId) === callerId)
+        .slice(0, 5)
+        .map((e, idx) => {
+          const validKey = readByokKey(e.key).key;
+          const prev =
+            (validKey ? callerPrevious.find((k) => k.key === validKey) : undefined) ||
+            callerPrevious[idx];
+          const resolvedKey = validKey || prev?.key || '';
+          if (!resolvedKey) return null;
+          return {
+            ...(prev || {}),
+            ...e,
+            key: resolvedKey,
+            contributorId: callerId,
+            contributorName: sanitizeString(e.contributorName, 80) || prev?.contributorName || 'Community Donor',
+            dailyLimit: Math.max(10, Math.min(1500, Number(e.dailyLimit) || prev?.dailyLimit || 200)),
+            dailyUsed: Math.max(0, Number(prev?.dailyUsed) || 0),
+            dailyResetDate: prev?.dailyResetDate || dateInAppZone(),
+            status: prev?.status || 'active',
+          };
+        })
+        .filter(Boolean) as PlatformMonetizationConfig['communityByokKeys'];
+      mergedKeys = [...othersKeys, ...callerNext];
+    }
+
     const nextConfig: PlatformMonetizationConfig = {
       ...currentConfig,
-      communityByokKeys: keys as PlatformMonetizationConfig['communityByokKeys'],
+      communityByokKeys: mergedKeys,
       version: (Number(currentConfig.version) || 1) + 1,
       updatedAt: new Date().toISOString(),
     };
     await kvStore.set(MONETIZATION_KV_KEY, JSON.stringify(nextConfig), YEAR_TTL_MS);
-    return res.json({ ok: true, config: nextConfig });
+    return res.json({
+      ok: true,
+      config: sanitizeMonetizationConfigForClient(nextConfig, {
+        isPlatformAdmin: isAdmin,
+        authenticated: true,
+      }),
+    });
   } catch (err: unknown) {
     console.error('[community-keys] error:', (err as Error)?.message);
     return res.status(500).json({ ok: false, error: 'Failed to sync community keys.' });
@@ -9260,22 +9700,47 @@ app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (
     const instituteCode = inst?.school_connect_id || null;
     const instituteName = inst?.name || null;
 
-    // The one write that matters: the teacher's own account now knows which
-    // campus it belongs to, so their teaching desk can show their batches.
-    const { error: linkError } = await supabase
-      .from('profiles')
-      .update({
-        institution_id: instituteCode,
-        institution_name: instituteName,
-      })
-      .eq('id', teacher.id);
-    if (linkError) {
-      console.error('[institution/faculty] link failed:', (linkError as { message?: string }).message);
-      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not link the teacher. Please retry.' });
+    // SECURITY (consent enforcement): do not forcibly overwrite an independent
+    // teacher's `profiles.institution_id` without the teacher's consent. If the
+    // teacher is already linked to THIS institute, return the teacher record
+    // idempotently. Otherwise, record a pending faculty invite in KV and require
+    // the teacher to accept it via `POST /api/institution/faculty/accept`.
+    if (teacher.institution_id && teacher.institution_id === instituteCode) {
+      return res.json({
+        ok: true,
+        teacher: {
+          id: teacher.id,
+          name: teacher.name || teacherCode,
+          schoolConnectId: teacher.school_connect_id || teacherCode,
+          subject: teacher.subject || undefined,
+          qualifications: teacher.qualifications || undefined,
+          experience: teacher.experience || undefined,
+          avatar: teacher.avatar || undefined,
+        },
+        message: `${teacher.name || teacherCode} is already on the faculty roster for ${instituteName || 'this institute'}.`,
+      });
     }
 
-    return res.json({
+    const inviteId = `finv_${crypto.randomBytes(12).toString('base64url')}`;
+    const invitePayload = {
+      id: inviteId,
+      instituteOwnerId: callerId,
+      instituteCode,
+      instituteName,
+      teacherId: teacher.id,
+      teacherCode: teacher.school_connect_id || teacherCode,
+      createdAt: new Date().toISOString(),
+    };
+    await kvStore.set(
+      `faculty:invite:${teacher.id}:${instituteCode || callerId}`,
+      JSON.stringify(invitePayload),
+      7 * 24 * 60 * 60 * 1000,
+    );
+
+    return res.status(202).json({
       ok: true,
+      pendingConsent: true,
+      inviteId,
       teacher: {
         id: teacher.id,
         name: teacher.name || teacherCode,
@@ -9285,11 +9750,74 @@ app.post('/api/institution/faculty', requireAppAuth, institutionLimiter, async (
         experience: teacher.experience || undefined,
         avatar: teacher.avatar || undefined,
       },
-      message: `${teacher.name || teacherCode} is now on the faculty roster and linked to ${instituteName || 'this institute'}.`,
+      message: `Faculty invitation sent to ${teacher.name || teacherCode}. They will be linked to ${instituteName || 'this institute'} once they accept.`,
     });
   } catch (err: unknown) {
     console.error('[institution/faculty] error:', (err as Error)?.message);
     res.status(500).json({ ok: false, code: 'FACULTY_LINK_FAILED', message: 'Could not add the teacher. Please retry.' });
+  }
+});
+
+/**
+ * POST /api/institution/faculty/accept — teacher explicitly accepts a pending
+ * faculty invitation from an institution owner before `profiles.institution_id`
+ * is updated.
+ */
+app.post('/api/institution/faculty/accept', requireAppAuth, institutionLimiter, async (req: Request, res: Response) => {
+  try {
+    const supabase = getSupabaseRest();
+    if (!supabase) {
+      return res.status(503).json({ ok: false, code: 'BACKEND_NOT_CONFIGURED', message: 'Backend not configured.' });
+    }
+    const { id: callerId } = sessionUser(req);
+    if (!callerId) {
+      return res.status(401).json({ ok: false, code: 'SESSION_EXPIRED', message: 'Please sign in again.' });
+    }
+    const instituteCode = sanitizeString(req.body?.instituteCode, 40).trim().toUpperCase();
+    if (!instituteCode) {
+      return res.status(400).json({ ok: false, code: 'BAD_REQUEST', message: 'instituteCode is required.' });
+    }
+    const key = `faculty:invite:${callerId}:${instituteCode}`;
+    const raw = await kvStore.get(key);
+    if (!raw) {
+      return res.status(404).json({ ok: false, code: 'INVITE_NOT_FOUND', message: 'No pending faculty invitation from that institute.' });
+    }
+    const invite = JSON.parse(raw) as { instituteCode?: string; instituteName?: string; teacherId?: string };
+    if (invite.teacherId !== callerId || !invite.instituteCode) {
+      return res.status(403).json({ ok: false, code: 'FORBIDDEN', message: 'This invitation does not belong to your account.' });
+    }
+    const { data: teacherRow } = await supabase
+      .from('profiles')
+      .select('id,role,institution_id')
+      .eq('id', callerId)
+      .maybeSingle();
+    const teacher = teacherRow as { id?: string; role?: string; institution_id?: string | null } | null;
+    if (!teacher || (teacher.role !== 'teacher' && teacher.role !== 'institution_admin')) {
+      return res.status(403).json({ ok: false, code: 'NOT_A_TEACHER', message: 'Only teacher accounts can accept faculty invitations.' });
+    }
+    if (teacher.institution_id && teacher.institution_id !== invite.instituteCode) {
+      return res.status(409).json({ ok: false, code: 'ALREADY_LINKED', message: 'You are already linked to another institute.' });
+    }
+    const { error: linkError } = await supabase
+      .from('profiles')
+      .update({
+        institution_id: invite.instituteCode,
+        institution_name: invite.instituteName || null,
+      })
+      .eq('id', callerId);
+    if (linkError) {
+      return res.status(500).json({ ok: false, code: 'DB_ERROR', message: 'Could not accept invitation. Please retry.' });
+    }
+    await kvStore.del(key);
+    return res.json({
+      ok: true,
+      institutionId: invite.instituteCode,
+      institutionName: invite.instituteName || null,
+      message: `You are now linked as faculty at ${invite.instituteName || invite.instituteCode}.`,
+    });
+  } catch (err: unknown) {
+    console.error('[institution/faculty/accept] error:', (err as Error)?.message);
+    return res.status(500).json({ ok: false, code: 'FACULTY_ACCEPT_FAILED', message: 'Could not accept invitation. Please retry.' });
   }
 });
 
@@ -9855,6 +10383,12 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
       return res.status(409).json({ ok: false, code: 'DISPUTED_PYQ', message: 'This question has disputed or damaged answer options. Answer checking is paused until it is reviewed.' });
     }
     type KeyRow = {
+      test_id?: string | null;
+      owner_scope?: string | null;
+      visibility?: string | null;
+      source?: string | null;
+      institution_id?: string | null;
+      year?: number | string | null;
       question_type?: string; options?: string[] | null; correct_option_index?: number | null;
       correct_option_indices?: number[] | null;
       numerical_answer?: number | null; numerical_tolerance?: number | null; explanation?: string | null;
@@ -9869,10 +10403,10 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
     } catch (err) {
       console.warn('[PYQ Check] repository lookup failed:', (err as Error)?.message);
     }
-    // `correct_option_indices` only exists after the multi-correct migration;
-    // a deploy that has not run it must keep checking single-correct answers.
+    // `correct_option_indices` and scoping columns may be absent on legacy
+    // pre-migration schemas; query the full set first and degrade cleanly.
     const KEY_SELECT =
-      'id,question_type,options,correct_option_index,correct_option_indices,numerical_answer,numerical_tolerance,explanation';
+      'id,test_id,owner_scope,visibility,source,institution_id,year,question_type,options,correct_option_index,correct_option_indices,numerical_answer,numerical_tolerance,explanation';
     let row: KeyRow | null = null;
     if (repoRow) {
       row = repoRow as KeyRow;
@@ -9882,10 +10416,10 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
         .select(KEY_SELECT)
         .eq('id', questionId)
         .maybeSingle();
-      if (error && /correct_option_indices/i.test(String((error as { message?: string })?.message || ''))) {
+      if (error && /correct_option_indices|owner_scope|visibility|source|institution_id/i.test(String((error as { message?: string })?.message || ''))) {
         ({ data, error } = await supabase
           .from('questions')
-          .select(KEY_SELECT.replace(',correct_option_indices', ''))
+          .select('id,test_id,year,question_type,options,correct_option_index,numerical_answer,numerical_tolerance,explanation')
           .eq('id', questionId)
           .maybeSingle());
       }
@@ -9893,6 +10427,50 @@ app.post('/api/pyq/check', requireAppAuth, pyqCheckLimiter, async (req: Request,
         return res.status(404).json({ ok: false, code: 'NOT_FOUND', message: 'That question is not on the server.' });
       }
       row = data as KeyRow;
+
+      // SECURITY (anti-cheat answer-key oracle guard):
+      // `getSupabaseRest()` uses service_role and bypasses column-level answer
+      // restrictions (`004_restrict_question_answers.sql`). Never disclose
+      // answers for private, teacher-authored, institutional, or embargoed/live
+      // exam questions — ONLY publicly released PYQ practice questions may use
+      // instant check.
+      const isPrivateOrScoped =
+        Boolean(row.institution_id) ||
+        (row.owner_scope && row.owner_scope !== 'platform') ||
+        (row.visibility && row.visibility !== 'platform_bank');
+      if (isPrivateOrScoped) {
+        return res.status(403).json({
+          ok: false,
+          code: 'NOT_A_PUBLIC_PYQ',
+          message: 'Instant answer checking is only available for public PYQ practice questions.',
+        });
+      }
+      if (row.test_id) {
+        const { data: parentTest } = await supabase
+          .from('tests')
+          .select('id,is_public,institution_id,scheduled_at')
+          .eq('id', row.test_id)
+          .maybeSingle();
+        const t = parentTest as {
+          is_public?: boolean | null;
+          institution_id?: string | null;
+          scheduled_at?: string | null;
+        } | null;
+        const isEmbargoed = Boolean(t?.scheduled_at && Date.parse(t.scheduled_at) > Date.now());
+        if (!t || t.is_public !== true || Boolean(t.institution_id) || isEmbargoed) {
+          return res.status(403).json({
+            ok: false,
+            code: 'NOT_A_PUBLIC_PYQ',
+            message: 'Answer keys for active, scheduled, or private tests are only released after submission.',
+          });
+        }
+      } else if (row.source && row.source !== 'pyq' && !row.year) {
+        return res.status(403).json({
+          ok: false,
+          code: 'NOT_A_PUBLIC_PYQ',
+          message: 'Instant answer checking is only available for public PYQ practice questions.',
+        });
+      }
     }
     const qType = row.question_type || 'single_correct';
     const multi = qType === 'multi_correct';
@@ -10967,11 +11545,10 @@ app.post(
         path: `${bucket}/${objectPath}`,
         size: file.size,
       });
-      // M4: uploads live in a PRIVATE bucket and go out as time-boxed SIGNED
-      // urls — the old code returned world-readable /object/public/ links that
-      // never expired. Chat attachments get a long window (400 days) so history
-      // keeps working; GET /api/uploads/signed re-issues afterwards.
-      const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
+      // M4: uploads live in a PRIVATE bucket and go out as short-lived SIGNED
+      // urls (1 hour); the UI automatically re-signs via GET /api/uploads/signed
+      // (which verifies ownership or channel-message attachment) when needed.
+      const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 60 * 60);
       if (!signed) {
         throw new ApiError(502, 'Storage upload succeeded but the download link could not be signed.');
       }
@@ -11032,6 +11609,7 @@ app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Respons
     }
 
     let allowed = objectPath === callerId || objectPath.startsWith(`${callerId}/`);
+    let isPublicBranding = false;
     if (!allowed && channelId) {
       const admin = getSupabaseRest();
       if (admin) {
@@ -11042,7 +11620,34 @@ app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Respons
           .maybeSingle();
         const row = ch as { participant_ids?: string[]; moderator_id?: string } | null;
         const parts = Array.isArray(row?.participant_ids) ? row!.participant_ids! : [];
-        allowed = parts.includes(callerId) || row?.moderator_id === callerId;
+        const isChannelMember = parts.includes(callerId) || row?.moderator_id === callerId;
+        if (isChannelMember) {
+          // SECURITY (IDOR fix): channel membership alone must NEVER sign an
+          // arbitrary `objectPath` in the private bucket. Verify that
+          // `objectPath` is genuinely referenced by a non-deleted message in
+          // THIS channel.
+          const encodedPath = encodeURI(objectPath);
+          const { data: msgs } = await admin
+            .from('chat_messages')
+            .select('attachments')
+            .eq('channel_id', channelId)
+            .is('deleted_at', null)
+            .limit(500);
+          allowed = (Array.isArray(msgs) ? msgs : []).some((m) => {
+            const atts = (m as { attachments?: unknown }).attachments;
+            if (!Array.isArray(atts)) return false;
+            return atts.some((att) => {
+              if (!att || typeof att !== 'object') return false;
+              const rec = att as Record<string, unknown>;
+              if (rec.path === objectPath || rec.storagePath === objectPath) return true;
+              const u = typeof rec.url === 'string' ? rec.url : '';
+              return (
+                u.includes(`/${bucket}/${objectPath}`) ||
+                u.includes(`/${bucket}/${encodedPath}`)
+              );
+            });
+          });
+        }
       }
     }
     if (!allowed) {
@@ -11077,13 +11682,17 @@ app.get('/api/uploads/signed', requireAppAuth, async (req: Request, res: Respons
           rowsWith('institution_profile', 'logo', 'logo'),
           rowsWith('institution_profile', 'banner', 'banner'),
         ]);
-        allowed = avatar || logo || banner;
+        isPublicBranding = avatar || logo || banner;
+        allowed = isPublicBranding;
       }
     }
     if (!allowed) {
       return res.status(403).json({ ok: false, error: 'You do not have access to this file.' });
     }
-    const signed = await createSignedUploadUrl(url, key, bucket, objectPath, 400 * 24 * 3600);
+    // Short-lived signed URLs (15 min for private uploads, 60 min for public
+    // branding) instead of 400-day bearer links; the UI auto-heals expired URLs.
+    const ttlSeconds = isPublicBranding ? 60 * 60 : 15 * 60;
+    const signed = await createSignedUploadUrl(url, key, bucket, objectPath, ttlSeconds);
     if (!signed) {
       return res.status(502).json({ ok: false, error: 'The file link could not be renewed.' });
     }
@@ -11254,7 +11863,7 @@ app.post('/api/ai/chat', requireAiAuth, async (req: Request, res: Response) => {
     const bodyUserId = sanitizeString(req.body?.userId, 120);
     const userId = sessionUserId || bodyUserId;
 
-    const byokKey = byok.key;
+    const byokKey = byok.key || (await resolveServerManagedByokKey(req));
 
     // Sanitize user inputs
     // Math-aware cleaning (PUA/control glyphs from PDF pastes, dash/dot
@@ -12456,7 +13065,7 @@ app.post('/api/ai/explain-question', requireAiAuth, claimAiBudgetMw, async (req:
     // in 2 parts looked like a complete solution, which is the worse failure.
     const questionGarbled = questionClean.modelSuffix.includes('corrupted');
     const chapter = sanitizeString(req.body?.chapter || 'General', 100);
-    const byokKey = readByokKey(req.body?.byokKey).key;
+    const byokKey = readByokKey(req.body?.byokKey).key || (await resolveServerManagedByokKey(req));
     const options = sanitizeArray(req.body?.options, 6, 500).map((o) => sanitizeMathText(o).text);
     // WBJEE Category III sends the whole key as `correctOptions`; every other
     // question sends the single-index `correctOption`. Either way the prompt

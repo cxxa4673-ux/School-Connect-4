@@ -7,8 +7,11 @@
  * address (internal service, cloud metadata) par bhejne ki taqat deta tha.
  */
 
+export const MAX_NCERT_PDF_BYTES = 25 * 1024 * 1024;
+
 export const isAllowedNcertPdfUrl = (u: URL): boolean =>
   u.protocol === 'https:' &&
+  (!u.port || u.port === '443') &&
   (u.hostname === 'ncert.nic.in' || u.hostname.endsWith('.ncert.nic.in')) &&
   u.pathname.startsWith('/textbook/pdf/') &&
   u.pathname.endsWith('.pdf');
@@ -25,6 +28,7 @@ export const fetchNcertPdf = async (
     fetchImpl?: FetchLike;
     upstreamTimeoutMs?: number;
     maxHops?: number;
+    maxBytes?: number;
     archive?: boolean;
   } = {},
 ): Promise<NcertPdfResult> => {
@@ -32,6 +36,7 @@ export const fetchNcertPdf = async (
     opts.fetchImpl ?? ((input, init) => fetch(input, init));
   const timeout = opts.upstreamTimeoutMs ?? 8000;
   const maxHops = opts.maxHops ?? 3;
+  const maxBytes = opts.maxBytes ?? MAX_NCERT_PDF_BYTES;
 
   let url: URL;
   try {
@@ -103,8 +108,48 @@ export const fetchNcertPdf = async (
     };
   }
 
+  const declaredLength = Number(upstream.headers.get('content-length') || 0);
+  if (Number.isFinite(declaredLength) && declaredLength > maxBytes) {
+    return {
+      ok: false,
+      status: 413,
+      error: 'NCERT file exceeds the maximum allowed size. Use the official catalog link.',
+    };
+  }
+
   try {
-    return { ok: true, buffer: Buffer.from(await upstream.arrayBuffer()) };
+    const reader = upstream.body && typeof upstream.body.getReader === 'function'
+      ? upstream.body.getReader()
+      : null;
+    if (reader) {
+      const chunks: Buffer[] = [];
+      let total = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        if (!value) continue;
+        total += value.byteLength;
+        if (total > maxBytes) {
+          await reader.cancel().catch(() => {});
+          return {
+            ok: false,
+            status: 413,
+            error: 'NCERT file exceeds the maximum allowed size. Use the official catalog link.',
+          };
+        }
+        chunks.push(Buffer.from(value));
+      }
+      return { ok: true, buffer: Buffer.concat(chunks, total) };
+    }
+    const buf = Buffer.from(await upstream.arrayBuffer());
+    if (buf.byteLength > maxBytes) {
+      return {
+        ok: false,
+        status: 413,
+        error: 'NCERT file exceeds the maximum allowed size. Use the official catalog link.',
+      };
+    }
+    return { ok: true, buffer: buf };
   } catch {
     return {
       ok: false,

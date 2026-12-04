@@ -1,11 +1,18 @@
 {
-  "version": 1,
   "skills": {
     "checklist-design": {
-      "source": "checklist-design/skills",
-      "sourceType": "github",
+      "computedHash": "d9aa4add2251c0358804ef2ba80cc5d9c6cb46eafe1a517deb80539902e997f2",
       "skillPath": "skills/checklist-design/SKILL.md",
-      "computedHash": "bdc483ed88370fcfdc2036965ab06ce4f5e0bef24991cd53e32f59c201b9e63d"
+      "source": "checklist-design/skills",
+      "sourceType": "github"
+    },
+    "security-audit": {
+      "commit": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8",
+      "computedHash": "8513eb3b2c39b8d05ef4f47b32ef4d18280b93a5efb91d8df6272f7435034af5",
+      "skillPath": "skills/security-audit/SKILL.md",
+      "source": "cloudflare/security-audit-skill",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }

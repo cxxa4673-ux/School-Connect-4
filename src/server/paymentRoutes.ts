@@ -245,7 +245,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       // banao, ₹1 do, aur verify me ₹500 wali book ka `orderId` bhej do →
       // access mil jata tha. Isliye asli payment gateway se poochte hain.
       const payment = await (async (): Promise<
-        { ok: true; amount: number; orderId: string; status: string; failureReason: string } | { ok: false; reason: string }
+        { ok: true; amount: number; currency: string; orderId: string; status: string; failureReason: string } | { ok: false; reason: string }
       > => {
         try {
           const auth = Buffer.from(`${creds.keyId}:${creds.keySecret}`).toString('base64');
@@ -260,6 +260,7 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
           return {
             ok: true,
             amount,
+            currency: String(data.currency || '').trim().toUpperCase(),
             orderId: String(data.order_id || ''),
             status: String(data.status || ''),
             failureReason: String(data.error_description || data.error_reason || '')
@@ -285,10 +286,13 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       if (payment.orderId && payment.orderId !== orderId) {
         return res.status(400).json({ ok: false, error: 'order_mismatch' });
       }
+      if (payment.currency && payment.currency !== 'INR') {
+        return res.status(400).json({ ok: false, error: 'currency_mismatch' });
+      }
       // Only a provider-confirmed `failed` result is persisted below, after
-      // order ownership and amount checks. Unknown/non-final states stay
-      // pending and are never presented as a failed-payment record.
-      if (payment.status && !['captured', 'authorized', 'failed'].includes(payment.status)) {
+      // order ownership and amount checks. Uncaptured (`authorized`) and
+      // unknown states must never settle an order as `paid`.
+      if (payment.status && !['captured', 'failed'].includes(payment.status)) {
         return res.status(400).json({ ok: false, error: 'payment_not_captured', status: payment.status });
       }
 
@@ -374,6 +378,34 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
         return res.status(400).json({ ok: false, error: 'order_mismatch' });
       }
 
+      // SECURITY (payment replay guard): ensure this Razorpay paymentId or
+      // gateway orderId has NOT already been used to settle a different order.
+      // Because buyers can insert pending `store_orders` rows with NULL
+      // `gateway_order_id`, without this check one valid payment proof could
+      // settle unlimited orders priced <= payment.amount.
+      const orderRowId = sanitizeId(order.id);
+      const safePaymentId = sanitizeId(paymentId);
+      const safeGatewayOrderId = sanitizeId(orderId);
+      if (safePaymentId || safeGatewayOrderId) {
+        const dupParts: string[] = [];
+        if (safePaymentId) dupParts.push(`gateway_payment_id.eq.${safePaymentId}`);
+        if (safeGatewayOrderId) dupParts.push(`gateway_order_id.eq.${safeGatewayOrderId}`);
+        const existingUsed = await select(
+          `store_orders?id=neq.${orderRowId}&or=(${dupParts.join(',')})&select=id,status&limit=5`,
+        );
+        const otherOrderUsed = (existingUsed || []).filter((r) => {
+          const rid = String(r.id || '');
+          return rid && rid !== orderRowId;
+        });
+        if (otherOrderUsed.length > 0) {
+          return res.status(409).json({
+            ok: false,
+            error: 'payment_already_used',
+            message: 'Yeh payment pehle hi kisi doosre order me istemal ho chuka hai.',
+          });
+        }
+      }
+
       // Kitna dena THA: asli keemat listing se aati hai, order row se nahi —
       // order row buyer ke browser se insert hoti hai, to usme likha
       // `amount_paise` khud bharosemand nahi.
@@ -383,7 +415,6 @@ export const createPaymentRouter = (deps: PaymentRouteDeps): express.Router => {
       const listedPaise = items?.[0] ? priceToPaise(items[0].price) : 0;
       const orderPaise = Number(order.amount_paise) || 0;
       const duePaise = Math.max(listedPaise, orderPaise);
-      const orderRowId = sanitizeId(order.id);
       if (duePaise > 0 && payment.amount < duePaise) {
         return res.status(400).json({
           ok: false,
