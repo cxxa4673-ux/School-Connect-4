@@ -191,6 +191,71 @@
 .school-login-content .text-slate-500 { color: var(--login-muted) !important; }
 .school-login-content .text-blue-400,
 .school-login-content .text-cyan-400 { color: var(--login-coral) !important; }
+
+/* Semantic pastels — the error/warning/success ramp. These were authored for
+   the dark shell, but this skin's surfaces are light in every theme: the
+   login-error strip (rose-300 on a rose-500/10 tint over cream), the OAuth
+   handshake + mismatch panels (amber-200/300, emerald-200), the dev-code
+   chip and the Google doctor all rendered near-white pastel text on a
+   near-white page — the invisible-icon report, text edition. Each family
+   rides its dark F-700/800 counterpart, the same values the app-wide light
+   theme uses (index.css). */
+.school-login-content .text-rose-200,
+.school-login-content .text-rose-300 { color: #9f1239 !important; }
+.school-login-content .text-rose-400,
+.school-login-content .text-rose-500 { color: #be123c !important; }
+.school-login-content .text-red-300,
+.school-login-content .text-red-400 { color: #b91c1c !important; }
+.school-login-content .text-amber-100,
+.school-login-content .text-amber-200 { color: #92400e !important; }
+.school-login-content .text-amber-300,
+.school-login-content .text-amber-400,
+.school-login-content .text-amber-500 { color: #b45309 !important; }
+.school-login-content .text-yellow-300,
+.school-login-content .text-yellow-400 { color: #a16207 !important; }
+.school-login-content .text-emerald-100,
+.school-login-content .text-emerald-200 { color: #065f46 !important; }
+.school-login-content .text-emerald-300,
+.school-login-content .text-emerald-400 { color: #047857 !important; }
+.school-login-content .text-green-300,
+.school-login-content .text-green-400 { color: #15803d !important; }
+.school-login-content .text-blue-100,
+.school-login-content .text-blue-100\/90,
+.school-login-content .text-blue-200,
+.school-login-content .text-blue-300 { color: #1d4ed8 !important; }
+.school-login-content .text-cyan-100,
+.school-login-content .text-cyan-200,
+.school-login-content .text-cyan-300 { color: #0e7490 !important; }
+
+/* Dark panels inside the light skin: the email-OTP "Code sent to…" strip,
+   the OAuth handshake/error panels, the Google-doctor panel and the opt-in
+   standalone auth card. The text ramp above already darkens their labels,
+   so left dark they rendered dark-on-dark — the same report, surfaces
+   edition. They become the skin's light surface like everything else. */
+.school-login-content div[class*="bg-slate-9"],
+.school-login-content div[class*="bg-slate-8"] { background-color: #f7f4f0 !important; }
+
+/* …and white text, which was authored for the dark shell, flips to ink on
+   those light surfaces. EXCEPT on saturated fills that stay dark in every
+   theme (filled buttons — Button's primary/success/danger and the selected
+   Chip — gradient tiles and black scrims), where white is correct. Exact
+   tokens only (`[class~=…]`): a translucent `bg-blue-500/10` tint is NOT a
+   dark fill, the trap index.css's app-wide light theme documents. */
+.school-login-content [class*="text-white"] { color: var(--login-ink) !important; }
+.school-login-content :is(
+    [class~="bg-blue-600"], [class~="bg-indigo-600"], [class~="bg-violet-600"], [class~="bg-purple-600"],
+    [class~="bg-fuchsia-600"], [class~="bg-pink-600"], [class~="bg-rose-600"], [class~="bg-red-600"],
+    [class~="bg-orange-600"], [class~="bg-amber-600"], [class~="bg-emerald-600"], [class~="bg-green-600"],
+    [class~="bg-teal-600"], [class~="bg-cyan-600"], [class~="bg-sky-600"],
+    [class*="bg-gradient"], [class~="bg-black"]
+  ) :is([class*="text-white"]),
+.school-login-content :is(
+    [class~="bg-blue-600"], [class~="bg-indigo-600"], [class~="bg-violet-600"], [class~="bg-purple-600"],
+    [class~="bg-fuchsia-600"], [class~="bg-pink-600"], [class~="bg-rose-600"], [class~="bg-red-600"],
+    [class~="bg-orange-600"], [class~="bg-amber-600"], [class~="bg-emerald-600"], [class~="bg-green-600"],
+    [class~="bg-teal-600"], [class~="bg-cyan-600"], [class~="bg-sky-600"],
+    [class*="bg-gradient"], [class~="bg-black"]
+  )[class*="text-white"] { color: #ffffff !important; }
 .school-login-content .bg-slate-700\/70,
 .school-login-content .bg-slate-700\/60 { background: #e8e3dc !important; }
 .school-login-content .border-slate-700,
