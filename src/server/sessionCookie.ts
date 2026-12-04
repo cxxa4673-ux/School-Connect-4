@@ -42,16 +42,33 @@ export function isSafeCookieRequest(
   }
 
   const originHeader = String(headers.origin || '').trim();
+  const refererHeader = String(headers.referer || '').trim();
   const forwardedOrHost = String(headers['x-forwarded-host'] || headers.host || '').trim();
-  if (originHeader && forwardedOrHost) {
+  const expectedHost = forwardedOrHost ? forwardedOrHost.split(',')[0].trim().toLowerCase() : '';
+
+  if (originHeader && expectedHost) {
     try {
       // HACK: Multi-hop proxies (Cloudflare -> Vercel) sometimes comma-join
       // X-Forwarded-Host; only compare against the outermost public host.
-      const expectedHost = forwardedOrHost.split(',')[0].trim().toLowerCase();
       return new URL(originHeader).host.toLowerCase() === expectedHost;
     } catch {
       return false;
     }
+  }
+
+  if (refererHeader && expectedHost) {
+    try {
+      return new URL(refererHeader).host.toLowerCase() === expectedHost;
+    } catch {
+      return false;
+    }
+  }
+
+  // If neither Origin nor Referer is present on a cookie-authenticated mutation,
+  // only allow when Sec-Fetch-Site explicitly certifies same-origin (or when no
+  // Host header exists in minimal unit test stubs).
+  if (expectedHost && secFetchSite !== 'same-origin') {
+    return false;
   }
 
   return true;

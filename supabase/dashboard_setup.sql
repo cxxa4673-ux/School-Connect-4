@@ -5350,6 +5350,7 @@ REVOKE ALL ON FUNCTION public.is_institution_admin() FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.is_institution_admin() FROM anon;
 GRANT EXECUTE ON FUNCTION public.is_institution_admin() TO authenticated;
 
+-- FILE: 036_exam_class_options_admin_only.sql
 -- exam_options — anyone may read, only an institution admin may write.
 -- The `_staff` policies from 022 are dropped too: RLS policies are OR-ed, so
 -- leaving them in place would keep every teacher able to delete a global exam
@@ -14175,4 +14176,42 @@ BEGIN
 END $$;
 DROP TRIGGER IF EXISTS trg_guard_study_group_channel ON public.chat_channels;
 CREATE TRIGGER trg_guard_study_group_channel BEFORE INSERT OR UPDATE ON public.chat_channels FOR EACH ROW EXECUTE FUNCTION public.guard_study_group_channel();
+
+-- ----------------------------------------------------------------------------
+-- FILE: 20261204000000_unique_gateway_payment_ids.sql
+-- ----------------------------------------------------------------------------
+CREATE UNIQUE INDEX IF NOT EXISTS uq_store_orders_gateway_payment_id
+  ON public.store_orders (gateway_payment_id)
+  WHERE gateway_payment_id IS NOT NULL AND gateway_payment_id <> '';
+
+CREATE UNIQUE INDEX IF NOT EXISTS uq_store_orders_gateway_order_id
+  ON public.store_orders (gateway_order_id)
+  WHERE gateway_order_id IS NOT NULL AND gateway_order_id <> '';
+
+CREATE TABLE IF NOT EXISTS public.plan_payment_redemptions (
+  gateway_payment_id text PRIMARY KEY,
+  gateway_order_id text NOT NULL UNIQUE,
+  user_id text NOT NULL,
+  kind text NOT NULL CHECK (kind IN ('plan', 'booster')),
+  plan_id text NOT NULL,
+  amount_paise integer NOT NULL CHECK (amount_paise >= 0),
+  redeemed_at timestamptz NOT NULL DEFAULT now()
+);
+
+ALTER TABLE public.plan_payment_redemptions ENABLE ROW LEVEL SECURITY;
+
+REVOKE ALL ON TABLE public.plan_payment_redemptions FROM PUBLIC, anon, authenticated;
+
+-- ----------------------------------------------------------------------------
+-- FILE: 20261204000001_lock_global_catalog_to_platform_admin.sql
+-- ----------------------------------------------------------------------------
+DROP POLICY IF EXISTS "eo_insert_admin" ON public.exam_options;
+DROP POLICY IF EXISTS "eo_update_admin" ON public.exam_options;
+DROP POLICY IF EXISTS "eo_delete_admin" ON public.exam_options;
+
+DROP POLICY IF EXISTS "co_insert_admin" ON public.class_options;
+DROP POLICY IF EXISTS "co_update_admin" ON public.class_options;
+DROP POLICY IF EXISTS "co_delete_admin" ON public.class_options;
+
+NOTIFY pgrst, 'reload schema';
 

@@ -13,6 +13,13 @@
 - [ ] Global Context / State Management (`src/context/`)
 - [ ] Test Cases / Mocks (`src/lib/__tests__/`)
 
+### 🔒 Security Check (`security-audit` skill — `.agents/skills/security-audit/SKILL.md`)
+- [ ] No secrets, third-party BYOK keys, or cross-tenant data exposed to clients
+- [ ] Every new/modified route enforces auth, role/tenant authorization (fail closed), and rate limiting
+- [ ] Payment/exam/storage changes preserve replay protection, `scheduled_at` embargoes, short signed-URL TTLs, and CSRF/re-auth guards
+- [ ] Any SQL migration is additive, preserves strict RLS, and is synced to `supabase/dashboard_setup.sql` (`npm run check:schema`)
+- [ ] `npm run check:security` passed
+
 ### 🧪 Verification & Testing (Kaise test kiya gaya?)
 - [ ] `npm test` / `vitest` unit tests passed (List tests run):
 - [ ] `npm run build` / `vite build` production build passed with 0 errors

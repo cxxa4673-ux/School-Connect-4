@@ -9,6 +9,16 @@ export interface GdprRouterDeps {
   erasureLimiter: express.RequestHandler;
   getSupabaseAdmin: () => SupabaseClient | null;
   revokeUserSessions?: (userId: string) => Promise<void>;
+  /**
+   * Optional step-up re-authentication verifier for destructive account
+   * deactivation (`POST /soft-delete-request`). When provided, requests must
+   * prove recent re-authentication (e.g. delete OTP permit or password).
+   */
+  verifyReauth?: (
+    req: Request,
+    userId: string,
+    email?: string,
+  ) => Promise<{ ok: boolean; code?: string; message?: string }>;
 }
 
 /**
@@ -131,6 +141,21 @@ export function createGdprRouter(deps: GdprRouterDeps): express.Router {
       if (!userId) {
         res.status(401).json({ error: 'Unauthorized', message: 'Authentication required.' });
         return;
+      }
+
+      if (deps.verifyReauth) {
+        const reauth = await deps.verifyReauth(req, userId, user?.email);
+        if (!reauth.ok) {
+          res.status(403).json({
+            ok: false,
+            error: 'Forbidden',
+            code: reauth.code || 'REAUTH_REQUIRED',
+            message:
+              reauth.message ||
+              'Recent re-authentication (OTP permit or password) is required before deactivating your account.',
+          });
+          return;
+        }
       }
 
       const nowIso = new Date().toISOString();

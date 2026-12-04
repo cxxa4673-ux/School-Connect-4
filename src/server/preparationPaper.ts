@@ -117,21 +117,34 @@ export async function loadScorablePaper(
       ...new Set((visible || []).map((q) => q.test_id).filter(Boolean)),
     ];
     if (sourceIds.length) {
-      const { data: sources, error: sourceError } = await db
+      let { data: sources, error: sourceError } = await db
         .from("tests")
-        .select("id,is_public,institution_id,deleted_at")
+        .select("id,is_public,institution_id,deleted_at,scheduled_at")
         .in("id", sourceIds);
+      if (sourceError && /scheduled_at/i.test(String(sourceError.message || ""))) {
+        ({ data: sources, error: sourceError } = await db
+          .from("tests")
+          .select("id,is_public,institution_id,deleted_at")
+          .in("id", sourceIds) as any);
+      }
+      const nowMs = Date.now();
       if (
         sourceError ||
         sources?.length !== sourceIds.length ||
-        sources.some(
-          (t) => t.is_public !== true || t.institution_id || t.deleted_at,
-        )
+        sources.some((t: any) => {
+          const sched = Date.parse(String(t.scheduled_at || ""));
+          return (
+            t.is_public !== true ||
+            t.institution_id ||
+            t.deleted_at ||
+            (Number.isFinite(sched) && sched > nowMs)
+          );
+        })
       ) {
         throw new PaperError(
           403,
           "PRACTICE_NOT_AVAILABLE",
-          "Private-paper questions cannot be used in public custom drills.",
+          "Private or scheduled-paper questions cannot be used in public custom drills.",
         );
       }
     }
@@ -141,17 +154,16 @@ export async function loadScorablePaper(
       negative_marks: 1,
     };
   } else {
-    // `max_attempts` arrived with migration 20261020110000. Asking for it on a
-    // deploy that has not run the migration would fail the whole paper load —
-    // and nobody could sit ANY test until the SQL was applied. Same ladder as
-    // ANSWER_KEY_COLUMNS_LEGACY: retry without the new column.
+    // `max_attempts` / `scheduled_at` may be absent on legacy schemas. Retry
+    // without optional columns so existing deployments stay scorable.
     const META_COLUMNS =
-      "id,title,target_exam,duration_minutes,marks_per_question,negative_marks,questions,is_public,author_id,institution_id,deleted_at,max_attempts";
-    const META_COLUMNS_LEGACY = META_COLUMNS.replace(",max_attempts", "");
+      "id,title,target_exam,duration_minutes,marks_per_question,negative_marks,questions,is_public,author_id,institution_id,deleted_at,max_attempts,scheduled_at";
+    const META_COLUMNS_LEGACY =
+      "id,title,target_exam,duration_minutes,marks_per_question,negative_marks,questions,is_public,author_id,institution_id,deleted_at";
     const readMeta = (columns: string) =>
       db.from("tests").select(columns).eq("id", input.testId).maybeSingle();
     let { data, error } = (await readMeta(META_COLUMNS)) as { data: any; error: any };
-    if (error && /max_attempts/i.test(String(error.message || ""))) {
+    if (error && /max_attempts|scheduled_at/i.test(String(error.message || ""))) {
       ({ data, error } = await readMeta(META_COLUMNS_LEGACY));
     }
     if (error)
@@ -188,6 +200,20 @@ export async function loadScorablePaper(
         "TEST_FORBIDDEN",
         "This test is not assigned to your account.",
       );
+    // SECURITY (anti-cheat embargo): block non-authors from submitting before
+    // `scheduled_at` to harvest answer keys & explanations early.
+    const scheduledAtMs = Date.parse(String(data.scheduled_at || ""));
+    if (
+      data.author_id !== input.userId &&
+      Number.isFinite(scheduledAtMs) &&
+      scheduledAtMs > Date.now()
+    ) {
+      throw new PaperError(
+        409,
+        "PAPER_LOCKED",
+        "This paper opens at its scheduled time.",
+      );
+    }
     ids = storedQuestionIds(data.questions);
   }
   // Read the key with the multi-correct column; retry once without it on a

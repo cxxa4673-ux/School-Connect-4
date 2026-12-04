@@ -122,7 +122,7 @@ export function createCsrfMiddleware(options: CsrfMiddlewareOptions) {
         typeof req.headers['sec-fetch-site'] === 'string' ? req.headers['sec-fetch-site'] : undefined,
     });
 
-    if (!safeOrigin || (existingCsrf && options.requireOnAllCookieMutations !== false)) {
+    if (!safeOrigin || options.requireOnAllCookieMutations !== false) {
       res.status(403).json({
         error: 'Forbidden',
         code: 'CSRF_TOKEN_REQUIRED',

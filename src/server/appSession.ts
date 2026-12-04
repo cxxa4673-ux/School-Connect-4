@@ -469,17 +469,27 @@ export function createAppSessionManager(options: {
         (existing?.id as string) ||
         String(input.id ?? '').trim() ||
         `local_${crypto.randomBytes(9).toString('base64url')}`;
-      const salt = crypto.randomBytes(16).toString('hex');
+      const existingHasPassword = Boolean(existing?.hash && !existing.hash.startsWith('nopw:'));
+      // SECURITY: `createAccount()` must NEVER overwrite an existing account's
+      // password hash/salt (even if `input.password` is passed). Password
+      // changes must go exclusively through `setPassword()` after re-auth/OTP.
+      const salt = existingHasPassword
+        ? existing!.salt
+        : crypto.randomBytes(16).toString('hex');
       const record: LocalAccountRecord = {
         id,
         email,
         phone: input.phone ? String(input.phone) : (existing?.phone as string | undefined),
         name: String(input.profile?.name ?? existing?.name ?? '').slice(0, 120),
-        role: String(input.profile?.role ?? existing?.role ?? 'student').slice(0, 40),
+        role: String(existing?.role ?? input.profile?.role ?? 'student').slice(0, 40),
         salt,
         // An account can exist without a password (OTP / Google sign-in). Those
         // get an unusable hash so `verifyPassword` can never match them.
-        hash: input.password ? hashPassword(String(input.password), salt) : `nopw:${salt}`,
+        hash: existingHasPassword
+          ? existing!.hash
+          : input.password
+            ? hashPassword(String(input.password), salt)
+            : `nopw:${salt}`,
         profile: { ...(existing?.profile || {}), ...(input.profile || {}), id, email },
         createdAt: existing?.createdAt || new Date(now()).toISOString(),
         updatedAt: new Date(now()).toISOString(),

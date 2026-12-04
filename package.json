@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "preview:ai-formatting": "esbuild scripts/render-ai-preview.tsx --bundle --platform=node --format=cjs --loader:.css=empty --external:@tailwindcss/node --external:@tailwindcss/oxide --outfile=node_modules/.cache/ai-formatting-preview.cjs --log-level=warning && node node_modules/.cache/ai-formatting-preview.cjs",
+    "check:security": "vitest run src/server/__tests__/securityAuditRemediation.test.ts src/server/__tests__/vercelSecurityHeaders.test.ts src/server/__tests__/routeHardening.test.ts src/server/__tests__/backendHardening.test.ts src/server/__tests__/institutionPolicy.test.ts src/server/__tests__/platformCatalogRoute.test.ts",
     "check:chat": "node scripts/check-chat-schema.mjs",
     "check:question-assets": "node scripts/check-question-assets.mjs",
     "check:schema": "node scripts/audit-schema-drift.mjs && node scripts/audit-schema-drift.mjs --setup && node scripts/audit-setup-coverage.mjs && node scripts/check-auth-schema-ddl.mjs && node scripts/sync-setup-sql.mjs --check && node scripts/check-sql-applies.mjs && node scripts/check-additive-sql.mjs",

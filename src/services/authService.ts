@@ -2381,15 +2381,31 @@ export async function requestPasswordReset(
   return { ok: true, message: data.message, devOtp: data.devOtp };
 }
 
-/** Verify the reset code and set a new password. */
+/** Verify a password-reset OTP and receive a short-lived single-use resetToken. */
+export async function verifyPasswordResetOtp(
+  email: string,
+  otp: string
+): Promise<{ ok: boolean; resetToken?: string; error?: string }> {
+  const data = await postJson<{ ok: boolean; resetToken?: string; error?: string }>(
+    '/api/auth/verify-otp',
+    { email, otp }
+  );
+  if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
+  if (data.ok === false) return { ok: false, error: data.error || 'Invalid verification code.' };
+  return { ok: true, resetToken: data.resetToken };
+}
+
+/** Verify the reset code (or resetToken from verifyPasswordResetOtp) and set a new password. */
 export async function confirmPasswordReset(
   email: string,
   otp: string,
-  newPassword: string
+  newPassword: string,
+  resetToken?: string
 ): Promise<{ ok: boolean; error?: string }> {
   const data = await postJson<{ ok: boolean; error?: string }>('/api/auth/reset-password', {
     email,
     otp,
+    ...(resetToken ? { resetToken } : {}),
     newPassword,
   });
   if (!data) return { ok: false, error: 'Could not reach the server. Please try again.' };
