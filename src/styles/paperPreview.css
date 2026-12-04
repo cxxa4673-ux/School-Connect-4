@@ -47,7 +47,7 @@
   align-items: center;
   gap: 0.35rem;
   margin: 0 0 0.25rem;
-  font-size: 0.66rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -56,7 +56,7 @@
 
 .paper-preview-title {
   margin: 0;
-  font-family: var(--serif, Georgia, 'Times New Roman', serif);
+  font-family: var(--font-display);
   font-size: clamp(1.25rem, 2.4vw, 1.65rem);
   font-weight: 500;
   line-height: 1.2;
@@ -162,11 +162,11 @@
   border-radius: 6px;
   background: var(--accent-soft, #f3e3d6);
   color: var(--accent-ink, #8a3f1e);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
-.paper-preview-q-meta { font-size: 0.7rem; color: var(--muted, #6b736b); }
+.paper-preview-q-meta { font-size: 0.75rem; color: var(--muted, #6b736b); }
 
 .paper-preview-q-text {
   margin: 0 0 0.55rem;
@@ -207,7 +207,7 @@
   height: 1.25rem;
   border-radius: 50%;
   border: 1px solid var(--line, #e3ddcf);
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   font-weight: 700;
 }
 
@@ -217,7 +217,7 @@
   border-radius: 5px;
   background: color-mix(in srgb, #2f7a4f 18%, transparent);
   color: #24633f;
-  font-size: 0.62rem;
+  font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -244,7 +244,7 @@
 
 .paper-preview-foot p {
   margin: 0;
-  font-size: 0.74rem;
+  font-size: 0.75rem;
   color: var(--muted, #6b736b);
 }
 

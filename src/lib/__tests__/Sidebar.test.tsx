@@ -111,7 +111,10 @@ describe('Sidebar layout width', () => {
       state.isSidebarOpen = open;
       cleanup();
       const cls = asideClass();
-      expect(cls).toContain('transition-all');
+      // The width is named explicitly: `transition-all` also animated colour
+      // and background on every hover inside the rail, which the motion pass
+      // removed. What matters here is that the width is still animated.
+      expect(cls).toMatch(/transition-\[[^\]]*\bwidth\b[^\]]*\]/);
       expect(cls).toContain('duration-300');
     }
   });

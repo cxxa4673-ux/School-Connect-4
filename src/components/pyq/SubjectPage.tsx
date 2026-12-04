@@ -372,13 +372,13 @@ export const SubjectPage: React.FC<{
                     <BarChart data={series}>
                       <XAxis
                         dataKey="label"
-                        tick={{ fill: '#94a3b8', fontSize: 10 }}
+                        tick={{ fill: '#94a3b8', fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                       />
                       <YAxis
                         allowDecimals={false}
-                        tick={{ fill: '#94a3b8', fontSize: 10 }}
+                        tick={{ fill: '#94a3b8', fontSize: 12 }}
                         axisLine={false}
                         tickLine={false}
                         width={24}
@@ -388,7 +388,7 @@ export const SubjectPage: React.FC<{
                           background: '#0f172a',
                           border: '1px solid #334155',
                           borderRadius: 8,
-                          fontSize: 11,
+                          fontSize: 12,
                         }}
                         labelStyle={{ color: '#e2e8f0' }}
                       />

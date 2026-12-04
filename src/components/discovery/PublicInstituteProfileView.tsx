@@ -189,9 +189,9 @@ export const PublicInstituteProfileView: React.FC = () => {
         <XCircle className="w-10 h-10 text-rose-400 mx-auto mb-3" />
         <h2 className="text-lg font-bold text-slate-100">Profile nahi khul saki</h2>
         <p className="text-sm text-slate-400 mt-1">{error}</p>
-        <Button variant="ghost"
+        <Button variant="primary"
           onClick={() => openInstitutesDirectory(setCurrentView as never)}
-          className="mt-4 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold inline-flex items-center gap-1.5"
+          className="mt-4 text-sm font-semibold"
         >
           <ArrowLeft className="w-4 h-4" /> Directory par wapas
         </Button>
@@ -212,7 +212,7 @@ export const PublicInstituteProfileView: React.FC = () => {
       </Button>
 
       {/* Cover */}
-      <div className="relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-900 via-purple-900 to-pink-900">
+      <div className="relative h-36 sm:h-44 rounded-2xl overflow-hidden border border-slate-800 bg-gradient-to-br from-blue-900 via-slate-900 to-slate-950">
         {inst.banner ? (
           <img
             src={inst.banner}
@@ -237,7 +237,7 @@ export const PublicInstituteProfileView: React.FC = () => {
             className="w-20 h-20 rounded-2xl object-contain border-4 border-slate-950"
           />
         ) : (
-          <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 border-4 border-slate-950 flex items-center justify-center text-xl font-extrabold text-white">
+          <div className="w-20 h-20 rounded-2xl bg-blue-600 border-4 border-slate-950 flex items-center justify-center text-xl font-extrabold text-white">
             {initials}
           </div>
         )}
@@ -270,9 +270,9 @@ export const PublicInstituteProfileView: React.FC = () => {
         </div>
         <div className="flex flex-wrap gap-2">
           {canJoin && !alreadyHere && (
-            <Button variant="ghost"
+            <Button variant="primary"
               onClick={() => { setJoinOpen(true); setJoinState({ kind: 'idle' }); }}
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-sm font-bold inline-flex items-center gap-1.5"
+              className="text-sm font-bold"
             >
               <Hand className="w-4 h-4" /> Join Request
             </Button>
@@ -315,21 +315,21 @@ export const PublicInstituteProfileView: React.FC = () => {
       {/* Stats */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-5">
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
-          <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
+          <b className="text-lg text-slate-100">
             {avg ? `${avg.toFixed(1)} ★` : 'Naya'}
           </b>
           <span className="block text-xs text-slate-400 mt-0.5">{reviews.length} review{reviews.length !== 1 ? 's' : ''}</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
-          <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">{inst.totalStudents || batches.reduce((a, b) => a + (b.studentCount || 0), 0) || '—'}</b>
+          <b className="text-lg text-slate-100">{inst.totalStudents || batches.reduce((a, b) => a + (b.studentCount || 0), 0) || '—'}</b>
           <span className="block text-xs text-slate-400 mt-0.5">Students</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
-          <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">{batches.length}</b>
+          <b className="text-lg text-slate-100">{batches.length}</b>
           <span className="block text-xs text-slate-400 mt-0.5">Batches</span>
         </div>
         <div className="rounded-2xl bg-slate-900 border border-slate-800 p-3 text-center">
-          <b className="text-lg bg-gradient-to-r from-indigo-400 to-pink-400 bg-clip-text text-transparent">
+          <b className="text-lg text-slate-100">
             {inst.establishedYear ? `${new Date().getFullYear() - inst.establishedYear} saal` : '—'}
           </b>
           <span className="block text-xs text-slate-400 mt-0.5">Experience</span>
@@ -348,7 +348,7 @@ export const PublicInstituteProfileView: React.FC = () => {
             key={key}
             onClick={() => setTab(key)}
             className={`px-3.5 py-2 text-sm font-semibold border-b-2 whitespace-nowrap ${
-              tab === key ? 'text-white border-indigo-500' : 'text-slate-400 border-transparent hover:text-slate-200'
+              tab === key ? 'text-white border-blue-500' : 'text-slate-400 border-transparent hover:text-slate-200'
             }`} stateful>
             {label}
           </Button>
@@ -367,7 +367,7 @@ export const PublicInstituteProfileView: React.FC = () => {
               <h4 className="text-sm font-bold text-slate-200 mt-4 mb-2">Facilities</h4>
               <div className="flex flex-wrap gap-1.5">
                 {inst.facilities!.map((f) => (
-                  <span key={f} className="text-xs px-2.5 py-1 rounded-lg bg-indigo-500/10 border border-indigo-500/40 text-indigo-200">
+                  <span key={f} className="text-xs px-2.5 py-1 rounded-lg bg-blue-500/10 border border-blue-500/40 text-blue-200">
                     {f}
                   </span>
                 ))}
@@ -428,7 +428,7 @@ export const PublicInstituteProfileView: React.FC = () => {
                     <tr key={b.id} className="border-b border-slate-800/60 last:border-0">
                       <td className="px-4 py-3 text-slate-200">
                         {b.name}
-                        {b.targetExam && <span className="ml-2 text-xs px-1.5 py-0.5 rounded bg-indigo-500/15 text-indigo-300">{b.targetExam}</span>}
+                        {b.targetExam && <span className="ml-2 text-xs px-1.5 py-0.5 rounded bg-blue-500/15 text-blue-300">{b.targetExam}</span>}
                         {b.standardClass && <span className="ml-1 text-xs px-1.5 py-0.5 rounded bg-slate-800 text-slate-400">{b.standardClass}</span>}
                       </td>
                       <td className="px-4 py-3 text-slate-400 text-xs whitespace-nowrap">
@@ -471,13 +471,13 @@ export const PublicInstituteProfileView: React.FC = () => {
                 onChange={(e) => setMyText(e.target.value)}
                 rows={3}
                 placeholder="Teaching, doubts, tests… apna experience likhein (min 10 akshar)"
-                className="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
+                className="w-full bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-blue-500"
               />
               <div className="flex items-center gap-3 mt-2">
-                <Button variant="ghost"
+                <Button variant="primary"
                   onClick={submitReview}
                   disabled={reviewState.kind === 'busy'}
-                  className="px-4 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-bold"
+                  className="text-xs font-bold"
                 >
                   {reviewState.kind === 'busy' ? 'Save ho raha…' : 'Review save karein'}
                 </Button>
@@ -496,7 +496,7 @@ export const PublicInstituteProfileView: React.FC = () => {
             reviews.map((r) => (
               <div key={r.id} className="rounded-2xl bg-slate-900 border border-slate-800 p-4 mb-2.5">
                 <div className="flex items-center gap-2.5 mb-1.5">
-                  <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-indigo-200">
+                  <div className="w-8 h-8 rounded-full bg-slate-800 border border-slate-700 flex items-center justify-center text-xs font-bold text-blue-200">
                     {(r.authorName || '?').slice(0, 2).toUpperCase()}
                   </div>
                   <div>
@@ -516,7 +516,7 @@ export const PublicInstituteProfileView: React.FC = () => {
           {!isAuthenticated && (
             <Button variant="ghost"
               onClick={() => setCurrentView('dashboard' as never)}
-              className="mt-2 text-xs text-indigo-300 hover:text-indigo-200 inline-flex items-center gap-1"
+              className="mt-2 text-xs text-blue-300 hover:text-blue-200 inline-flex items-center gap-1"
             >
               <GraduationCap className="w-3.5 h-3.5" /> Review dene ke liye sign in karein
             </Button>
@@ -543,13 +543,13 @@ export const PublicInstituteProfileView: React.FC = () => {
               rows={3}
               maxLength={300}
               placeholder="Optional message — jaise 'Class 12 me hoon, JEE batch chahiye'"
-              className="w-full mt-3 bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-indigo-500"
+              className="w-full mt-3 bg-slate-800 border border-slate-700 rounded-xl p-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none focus:border-blue-500"
             />
             <div className="flex gap-2 mt-3">
-              <Button variant="ghost"
+              <Button variant="primary"
                 onClick={submitJoin}
                 disabled={joinState.kind === 'busy'}
-                className="flex-1 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white text-sm font-bold disabled:opacity-50"
+                className="flex-1 text-sm font-bold"
               >
                 {joinState.kind === 'busy' ? 'Bhej rahe hain…' : 'Request bhejein'}
               </Button>

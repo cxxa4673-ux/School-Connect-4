@@ -529,7 +529,7 @@ export const MapsWithCards: React.FC<{ initialTab?: 'map' | 'cards'; initialMapI
 
               <div className="h-1 rounded-full bg-slate-800 overflow-hidden">
                 <div
-                  className="h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-all"
+                  className="h-1 rounded-full bg-gradient-to-r from-cyan-400 to-emerald-400 transition-[width]"
                   style={{ width: `${queue.length ? (Math.min(index + 1, queue.length) / queue.length) * 100 : 0}%` }}
                 />
               </div>

@@ -1014,8 +1014,12 @@ const AppShell: React.FC = () => {
     opensFacultyDesk(currentUser) &&
     (TEACHER_PORTAL_VIEWS.has(currentView) || TEACHER_EMBEDDED_VIEWS.has(currentView));
   if (inTeacherDesk && canUserAccessView(currentUser, currentView)) {
+    // The host below paints the page behind the global notices. It used to
+    // hard-code the desk's cream skin, which stranded the notices (pale amber
+    // on cream, 1.15:1) and showed a cream margin around a dark portal. One
+    // palette now: the same slate canvas and ink the rest of the app uses.
     return (
-      <div className="min-h-dvh bg-[#f3ede1] text-[#1e2a23]">
+      <div className="min-h-dvh bg-[var(--pal-canvas)] text-[var(--pal-ink)]">
         {/* The portal replaces the shared chrome, but the honest global
             notices (sync failure, degraded session, blocked deep link) must
             still be able to speak. They render above the Gradebook shell. */}
@@ -1355,8 +1359,11 @@ const AppShell: React.FC = () => {
     (INSTITUTION_PORTAL_VIEWS.has(currentView) || INSTITUTION_EMBEDDED_VIEWS.has(currentView)) &&
     canUserAccessView(currentUser, currentView);
   if (inInstitutionDesk) {
+    // Same host as the faculty desk. The console keeps its OWN remembered
+    // light/dark choice, so the shell mirrors it onto this wrapper — see
+    // InstitutionPortalShell.
     return (
-      <div className="min-h-dvh bg-[#f2f5f6] text-[#10262a]">
+      <div data-portal-host className="min-h-dvh bg-[var(--pal-canvas)] text-[var(--pal-ink)]">
         {/* Same global notices as the faculty desk: the console replaces the
             chrome, not the app's ability to say something went wrong. */}
         <SyncErrorBanner />

@@ -200,6 +200,22 @@ const InstitutionPortalShell: React.FC<InstitutionPortalShellProps> = ({
     writeStored(THEME_KEY, theme);
   }, [theme]);
 
+  // App.tsx paints the page behind the console's global notices in a host
+  // wrapper that sits OUTSIDE this root, so it cannot inherit the console's
+  // `data-bs-theme`. Mirror it: the palette tokens, plus the light-skin scope
+  // so the notices' ink follows the console instead of the app shell (a pale
+  // amber notice on a light console page was 1.3:1).
+  useEffect(() => {
+    const host = rootRef.current?.closest<HTMLElement>('[data-portal-host]');
+    if (!host) return;
+    host.setAttribute('data-bs-theme', theme);
+    host.classList.toggle('sc-light-skin', theme === 'light');
+    return () => {
+      host.removeAttribute('data-bs-theme');
+      host.classList.remove('sc-light-skin');
+    };
+  }, [theme]);
+
   useEffect(() => {
     writeStored(COLLAPSE_KEY, collapsed ? 'collapsed' : 'expanded');
   }, [collapsed]);

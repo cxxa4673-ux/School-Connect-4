@@ -978,7 +978,7 @@ export const AIStudyTools: React.FC = () => {
     <PageLoadFade className="space-y-5">
       {/* Header */}
       <motion.div
-        className="ai-study-intro relative overflow-hidden rounded-2xl border border-slate-700/60 bg-gradient-to-br from-blue-600/20 via-slate-800/60 to-purple-600/20 p-5"
+        className="ai-study-intro relative overflow-hidden rounded-2xl border border-slate-700/60 bg-gradient-to-br from-blue-600/20 via-slate-800/60 to-blue-600/20 p-5"
         initial={reduceMotion ? undefined : { opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.4 }}

@@ -47,11 +47,15 @@ export const BlockedViewNotice: React.FC = () => {
       role="status"
       aria-live="polite"
       data-blocked-view={blockedView}
-      className="mx-auto mt-2 flex max-w-7xl items-center gap-2.5 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-1.5 text-xs text-amber-200 sm:mx-0"
+      /* Palette tokens, not Tailwind amber: these notices render above the
+       * portal shells, where the desk's own theme switch (data-bs-theme) can
+       * disagree with the app theme on <html>. The --pal-* tokens follow the
+       * surface the notice actually sits on. */
+      className="mx-auto mt-2 flex max-w-7xl items-center gap-2.5 rounded-lg border border-[var(--pal-line-2)] bg-[var(--pal-warn-soft)] px-3 py-1.5 text-xs text-[var(--pal-warn)] sm:mx-0"
     >
-      <ShieldQuestion className="h-4 w-4 shrink-0 text-amber-300" aria-hidden="true" />
+      <ShieldQuestion className="h-4 w-4 shrink-0 text-[var(--pal-warn)]" aria-hidden="true" />
       <p className="flex-1 leading-snug">
-        <strong className="font-semibold text-amber-200">
+        <strong className="font-semibold">
           {blockedView.replace(/[-_]/g, ' ')}
         </strong>{' '}
         {trackNotice ?? (

@@ -169,7 +169,7 @@ export const TestSeriesList: React.FC<{ source?: TestFeedSource }> = ({ source }
         </div>
       )}
 
-      {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <Button variant="ghost" type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-amber-950 border-amber-400 text-amber-200' : 'border-slate-700 text-slate-300'}`} stateful>{v}</Button>)}</div>}
+      {affiliated && <div className="flex gap-2" role="group" aria-label="Test visibility">{['All', 'My Institution', 'Public'].map(v => <Button variant="ghost" type="button" key={v} aria-pressed={visibility === v} onClick={() => setVisibility(v)} className={`rounded-full px-4 py-2 text-xs border ${visibility === v ? 'bg-blue-600 text-white font-bold shadow-sm' : 'bg-slate-800 border-slate-700 text-slate-400 hover:text-slate-200'}`} stateful>{v}</Button>)}</div>}
       {/* Exam-side tools. The custom builder assembles a paper from the EXAM
           question bank, so it belongs to the prep feed only (that is also how
           it was gated as `context === 'prep'` before). */}

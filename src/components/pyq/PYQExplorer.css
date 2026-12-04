@@ -6,7 +6,6 @@
   background: #050811;
   color: #f1f5f9;
   padding: 20px 24px 40px;
-  font-family: Inter, Roboto, system-ui, sans-serif;
 }
 .pyq-menu {
   display: none;
@@ -87,13 +86,16 @@
 .pyq-primary {
   padding: 8px 16px;
   border: 0;
-  background: linear-gradient(90deg, #2563eb, #3b82f6);
+  /* Solid-enough fill for white 14px text: white on #3b82f6 was 3.8:1, and
+     the glow (#2563eb55, 20px) was the page's only coloured halo. The two
+     stops now clear AA (6.2:1 and 5.2:1) and the shadow is a neutral lift. */
+  background: linear-gradient(90deg, #1d4ed8, #2563eb);
   color: #fff;
   font-weight: 600;
-  box-shadow: 0 0 20px #2563eb55;
+  box-shadow: 0 1px 2px rgb(2 6 23 / 0.35);
 }
 .pyq-primary:hover {
-  background: linear-gradient(90deg, #1d4ed8, #2563eb);
+  background: linear-gradient(90deg, #1e40af, #1d4ed8);
 }
 .pyq-tabs {
   display: flex;
@@ -239,13 +241,13 @@
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: linear-gradient(90deg, #22d3ee, #38bdf8);
+  background: #22d3ee;
 }
 .pyq-emerald .pyq-progress span {
-  background: linear-gradient(90deg, #34d399, #4ade80);
+  background: #34d399;
 }
 .pyq-purple .pyq-progress span {
-  background: linear-gradient(90deg, #a855f7, #a78bfa);
+  background: #a855f7;
 }
 .pyq-explore,
 .pyq-view-all {
@@ -264,9 +266,6 @@
 }
 .pyq-emerald .pyq-explore {
   color: #34d399;
-}
-.pyq-purple .pyq-explore {
-  color: #c084fc;
 }
 .pyq-view-all {
   color: #60a5fa;
@@ -477,9 +476,6 @@ html.light .pyq-explore {
 }
 html.light .pyq-emerald .pyq-explore {
   color: #047857;
-}
-html.light .pyq-purple .pyq-explore {
-  color: #7e22ce;
 }
 html.light .pyq-accuracy {
   background: #ecfdf5;

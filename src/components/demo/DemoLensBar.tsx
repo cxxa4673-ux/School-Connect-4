@@ -40,23 +40,26 @@ export const DemoLensBar: React.FC = () => {
   const personaRole = (demo.activeLens === 'admin' ? 'Principal' : DEMO_LENS_LABEL[demo.activeLens]).trim();
 
   return (
-    <div className="sticky top-0 z-40 border-b border-violet-400/30 bg-violet-950/95 px-3 py-1.5 text-violet-50 backdrop-blur">
+    /* Fixed violet values: the bar also renders inside the teacher and
+     * institute desks, whose theme switch is independent of the app theme,
+     * so it must not inherit either one's palette remap. */
+    <div data-demo-lens-bar className="sticky top-0 z-40 border-b border-[#a78bfa]/30 bg-[#2e1065]/95 px-3 py-1.5 text-[#f5f3ff] backdrop-blur">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center gap-x-2 gap-y-1">
-        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-violet-200">
-          <span className="inline-block h-1.5 w-1.5 rounded-full bg-violet-300" aria-hidden="true" />
+        <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#ddd6fe]">
+          <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#c4b5fd]" aria-hidden="true" />
           Demo
         </span>
-        <span className="hidden truncate text-xs text-violet-100/80 md:inline">{schoolName}</span>
+        <span className="hidden truncate text-xs text-[#ede9fe]/80 md:inline">{schoolName}</span>
         {personaName && (
           <>
-            <span className="hidden shrink-0 text-xs text-violet-300/70 md:inline" aria-hidden="true">·</span>
-            <span className="truncate text-xs font-semibold text-violet-50" title="This is a generated persona, not your account">
+            <span className="hidden shrink-0 text-xs text-[#c4b5fd]/70 md:inline" aria-hidden="true">·</span>
+            <span className="truncate text-xs font-semibold text-[#f5f3ff]" title="This is a generated persona, not your account">
               {personaName}
-              <span className="font-normal text-violet-200/80"> ({personaRole})</span>
+              <span className="font-normal text-[#ddd6fe]/80"> ({personaRole})</span>
             </span>
           </>
         )}
-        <span className="hidden shrink-0 text-xs text-violet-300/60 xl:inline">— your own account is untouched</span>
+        <span className="hidden shrink-0 text-xs text-[#c4b5fd]/60 xl:inline">— your own account is untouched</span>
         <div className="ml-auto flex flex-wrap items-center gap-1" role="group" aria-label="Demo role">
           {DEMO_LENSES.map((lens) => {
             const Icon = ICON[lens];
@@ -64,13 +67,12 @@ export const DemoLensBar: React.FC = () => {
             return (
               <Button
                 key={lens}
-                variant={isActive ? 'primary' : 'ghost'}
+                variant={isActive ? 'primary' : 'secondary'}
                 size="sm"
                 onClick={() => void switchDemoLens(lens)}
                 aria-pressed={isActive}
                 title={`View the demo as ${DEMO_LENS_LABEL[lens]}`}
                 disabled={demo.loading}
-                className={isActive ? '' : 'text-violet-100'}
               >
                 <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
                 <span className="hidden sm:inline">{DEMO_LENS_LABEL[lens]}</span>
@@ -79,11 +81,10 @@ export const DemoLensBar: React.FC = () => {
             );
           })}
           <Button
-            variant="ghost"
+            variant="secondary"
             size="sm"
             onClick={() => void removeDemoSchool()}
             title="Remove the demo school entirely"
-            className="text-rose-200"
             disabled={demo.loading}
           >
             <X className="h-3 w-3" aria-hidden="true" />

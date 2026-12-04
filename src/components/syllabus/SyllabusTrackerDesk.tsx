@@ -456,7 +456,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
                 </div>
                 <div className="w-full bg-[var(--surface-2)] h-2 rounded-full overflow-hidden">
                   <div
-                    className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300"
+                    className="bg-[var(--brand-fill)] h-full rounded-full transition-[width] duration-300"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -546,7 +546,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
                       </div>
                       <div className="w-full bg-[var(--surface-2)] h-1.5 rounded-full overflow-hidden">
                         <div
-                          className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300"
+                          className="bg-[var(--brand-fill)] h-full rounded-full transition-[width] duration-300"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -1252,21 +1252,21 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
                       <div className="flex min-w-0 items-center gap-x-2 gap-y-1.5 flex-wrap">
                         <span className="text-[.82rem] font-bold leading-snug text-[var(--ink)]">{ch.name}</span>
                         {ch.standardClass && (
-                          <span className="rounded-md border border-[var(--brand-fill)]/30 bg-[var(--brand-soft)] px-1.5 py-0.5 text-[.68rem] font-semibold leading-none text-[var(--brand-ink)]">
+                          <span className="rounded-md border border-[var(--brand-fill)]/30 bg-[var(--brand-soft)] px-1.5 py-0.5 text-[.75rem] font-semibold leading-none text-[var(--brand-ink)]">
                             {ch.standardClass}
                           </span>
                         )}
                         {ch.targetExam && (
-                          <span className="rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[.68rem] font-semibold leading-none text-[var(--ink-2)]">
+                          <span className="rounded-md border border-[var(--line)] bg-[var(--surface-2)] px-1.5 py-0.5 text-[.75rem] font-semibold leading-none text-[var(--ink-2)]">
                             {ch.targetExam}
                           </span>
                         )}
                         {ch.isHighYield && (
-                          <span className="inline-flex items-center gap-1 rounded-md border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-1.5 py-0.5 text-[.68rem] font-semibold leading-none text-[var(--warn-ink)]">
+                          <span className="inline-flex items-center gap-1 rounded-md border border-[var(--warn-ink)] bg-[var(--warn-soft)] px-1.5 py-0.5 text-[.75rem] font-semibold leading-none text-[var(--warn-ink)]">
                             <Flame className="w-3 h-3 text-[var(--warn-ink)] shrink-0" aria-hidden="true" /> High-Yield
                           </span>
                         )}
-                        <span className="text-[.68rem] font-semibold leading-none text-[var(--warn-ink)]">
+                        <span className="text-[.75rem] font-semibold leading-none text-[var(--warn-ink)]">
                           {ch.weightagePercent}% wt · {ch.expectedQuestions || 1} Qs
                         </span>
                       </div>
@@ -1319,7 +1319,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
                               stateful
                               onClick={() => handleTeacherInlineToggleStatus(ch, tp.id)}
                               title="Click to toggle status"
-                              className={`min-h-0 h-auto rounded-md border px-1.5 py-0.5 text-[.68rem] font-semibold leading-none ${
+                              className={`min-h-0 h-auto rounded-md border px-1.5 py-0.5 text-[.75rem] font-semibold leading-none ${
                                 tp.syllabusStatus === 'reduced'
                                   ? 'bg-[var(--warn-soft)] text-[var(--warn-ink)] border-[var(--warn-ink)]'
                                   : tp.syllabusStatus === 'out'
@@ -1331,7 +1331,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
                             </Btn>
                             {tp.difficulty && (
                               <span
-                                className={`rounded-md border px-1.5 py-0.5 text-[.68rem] font-semibold leading-none ${
+                                className={`rounded-md border px-1.5 py-0.5 text-[.75rem] font-semibold leading-none ${
                                   tp.difficulty === 'Hard'
                                     ? 'bg-[var(--accent-soft)] text-[var(--danger-ink)] border-[var(--danger)]'
                                     : tp.difficulty === 'Easy'
@@ -1845,7 +1845,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
             key={sub}
             wrap
             onClick={() => setSelectedSubject(sub as SubjectName | 'All')}
-            className={`max-w-full px-4 py-2 rounded-xl transition-all active:scale-95 min-h-[38px] ${
+            className={`max-w-full px-4 py-2 rounded-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 min-h-[38px] ${
               selectedSubject === sub
                 ? 'bg-[var(--brand-fill)] text-[var(--on-brand)] font-bold shadow-sm'
                 : 'bg-[var(--surface)] hover:bg-[var(--surface-2)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line-soft)]'
@@ -1887,7 +1887,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
           return (
             <div
               key={ch.id}
-              className={`rounded-2xl border transition-all duration-200 shadow-sm ${
+              className={`rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 shadow-sm ${
                 isExpanded ? 'bg-[var(--surface)] border-[var(--line-2)] ring-1 ring-[var(--brand-soft)]' : 'bg-[var(--surface)]/90 border-[var(--line-soft)] hover:border-[var(--line)]'
               }`}
             >
@@ -1938,7 +1938,7 @@ export const SyllabusTracker: React.FC<{ initialStudentId?: string; initialTeach
                     <span className="font-mono font-bold text-xs text-[var(--brand-ink)] block">{pct}%</span>
                     <div className="w-16 sm:w-24 bg-[var(--surface-2)] h-1.5 rounded-full overflow-hidden mt-1">
                       <div
-                        className="bg-[var(--brand-fill)] h-full rounded-full transition-all duration-300 shadow-sm shadow-indigo-500/50"
+                        className="bg-[var(--brand-fill)] h-full rounded-full transition-[width] duration-300 shadow-sm shadow-indigo-500/50"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

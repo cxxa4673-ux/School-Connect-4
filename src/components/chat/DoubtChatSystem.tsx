@@ -1330,9 +1330,10 @@ export const DoubtChatSystem: React.FC = () => {
                         >
                           <span className="min-w-0">
                             <span className="block truncate text-xs font-semibold">{cls.name}</span>
-                            {/* text-slate-300 on the selected blue fill keeps ~9:1
-                                contrast; text-indigo-100 was 3.9:1. */}
-                            <span className={`block truncate text-xs ${isSelected ? 'text-slate-300' : 'text-slate-400'}`}>
+                            {/* The sub-line sits on the selected item's blue fill.
+                                text-slate-300 measured 4.35:1 on it (2.4:1 in the
+                                light theme); white is 6.5:1 in both. */}
+                            <span className={`block truncate text-xs ${isSelected ? 'text-white' : 'text-slate-400'}`}>
                               {cls.subject} • {cls.studentCount} Students • {cls.schedule}
                             </span>
                           </span>
@@ -1559,7 +1560,7 @@ export const DoubtChatSystem: React.FC = () => {
                             {lastMsg?.timestamp || channel.lastMessageTime}
                           </span>
                           {(channel.unreadCount || 0) > 0 && !isSelected && (
-                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-500 px-1 text-xs font-bold text-white">
+                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-700 px-1 text-xs font-bold text-white">
                               {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
                             </span>
                           )}
@@ -1702,9 +1703,9 @@ export const DoubtChatSystem: React.FC = () => {
                       {typingLabel ? (
                         <span className="flex min-w-0 items-center gap-1.5 font-bold text-indigo-300">
                           <span className="flex items-end gap-0.5">
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400" />
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:120ms]" />
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-indigo-400 [animation-delay:240ms]" />
+                            <span className="h-1 w-1 animate-pulse rounded-full bg-indigo-400" />
+                            <span className="h-1 w-1 animate-pulse rounded-full bg-indigo-400 [animation-delay:120ms]" />
+                            <span className="h-1 w-1 animate-pulse rounded-full bg-indigo-400 [animation-delay:240ms]" />
                           </span>
                           <span className="truncate">{typingLabel}</span>
                         </span>
@@ -1929,10 +1930,10 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Quoted message when this one is a reply */}
                           {msg.replyTo && (
                             <div
-                              className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-xs leading-snug ${
+                              className={`mb-1.5 rounded-lg border px-2 py-1 text-xs leading-snug ${
                                 isMine
-                                  ? 'border-white/45 bg-white/10 text-white/90'
-                                  : 'border-indigo-400 bg-slate-900/70 text-slate-300'
+                                  ? 'border-white/30 bg-white/10 text-white/90'
+                                  : 'border-indigo-400/40 bg-indigo-500/10 text-slate-300'
                               }`}
                             >
                               <span className="block font-bold">{msg.replyTo.senderName}</span>
@@ -2036,7 +2037,7 @@ export const DoubtChatSystem: React.FC = () => {
                                         }}
                                       />
                                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-white text-xs font-bold gap-1">
-                                        <span>Click to Zoom</span>
+                                        <span className="bg-black/85 px-2 py-1 rounded">Click to Zoom</span>
                                       </div>
                                       {att.title && (
                                         <div className="p-1.5 bg-slate-950/80 text-xs text-slate-300 font-semibold truncate">
@@ -2163,7 +2164,9 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Message time, ticks and the actions trigger */}
                           <div
                             className={`mt-1 flex items-center gap-1.5 text-xs ${
-                              isMine ? 'justify-end text-slate-300' : 'justify-start text-slate-400'
+                              /* The meta row sits INSIDE the bubble, so its ink is on
+                                 the indigo fill: text-slate-300 was 4.35:1 there. */
+                              isMine ? 'justify-end text-white/80' : 'justify-start text-slate-400'
                             }`}
                           >
                             {copiedId === msg.id && (
@@ -2386,7 +2389,7 @@ export const DoubtChatSystem: React.FC = () => {
                 {isVoiceRecording ? (
                   <div className="flex items-center justify-between gap-3 p-2 bg-rose-950/60 border border-rose-500/40 rounded-2xl animate-pulse">
                     <div className="flex items-center gap-2 text-rose-300 text-xs font-bold">
-                      <Mic className="w-4 h-4 text-rose-400 animate-bounce" />
+                      <Mic className="w-4 h-4 text-rose-400 animate-pulse" />
                       <span>Recording Voice Note...</span>
                       <span className="font-mono text-white">
                         00:{recordingSeconds < 10 ? '0' : ''}{recordingSeconds}
@@ -2406,7 +2409,7 @@ export const DoubtChatSystem: React.FC = () => {
                   <>
                     {/* The message this one is replying to */}
                     {replyTo && (
-                      <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-indigo-500 bg-slate-900 px-3 py-2">
+                      <div className="mb-2 flex items-start gap-2 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-3 py-2">
                         <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-indigo-400" />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-bold text-indigo-300">
@@ -2552,8 +2555,8 @@ export const DoubtChatSystem: React.FC = () => {
             </>
           ) : (
             <div className="chat-wallpaper flex flex-1 flex-col items-center justify-center p-8 text-center text-slate-500">
-              <div className="mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-tr from-indigo-600/25 to-purple-600/20 ring-1 ring-inset ring-indigo-500/30">
-                <MessageSquare className="h-8 w-8 text-indigo-300" />
+              <div className="mb-4 grid h-16 w-16 place-items-center rounded-3xl bg-gradient-to-tr from-blue-600/25 to-blue-600/20 ring-1 ring-inset ring-blue-500/30">
+                <MessageSquare className="h-8 w-8 text-blue-300" />
               </div>
               <h3 className="mb-1 text-sm font-bold text-slate-300">Select a Conversation</h3>
               <p className="max-w-xs text-xs leading-relaxed text-slate-500">

@@ -52,7 +52,7 @@
  */
 import React from 'react';
 import { motion, useReducedMotion, type HTMLMotionProps } from 'motion/react';
-import { BUTTON_HOVER_SCALE, BUTTON_TAP_SCALE } from '../../constants/ui';
+import { BUTTON_TAP_SCALE } from '../../constants/ui';
 import { buttonSpring } from './animations';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'success' | 'danger';
@@ -60,11 +60,15 @@ export type ButtonSize = 'sm' | 'md' | 'cell';
 
 /** Variant = colour only. Geometry lives in SIZE_CLASSES so the two never mix. */
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-600 text-white border border-transparent shadow-sm hover:bg-blue-500',
+  // Filled variants darken on hover instead of lightening: white ink on the
+  // 500 step is 2.6–3.7:1, on emerald-600 it is 3.5:1 and on rose-600 4.3:1
+  // even at rest, so success and danger sit at 700 (5.5:1 / 6.3:1) and every
+  // hover state stays above 4.5:1.
+  primary: 'bg-blue-600 text-white border border-transparent shadow-sm hover:bg-blue-700',
   secondary: 'bg-slate-800 text-slate-200 border border-slate-700 hover:bg-slate-700',
   ghost: 'bg-transparent text-slate-300 border border-transparent hover:bg-slate-800 hover:text-white',
-  success: 'bg-emerald-600 text-white border border-transparent shadow-sm hover:bg-emerald-500',
-  danger: 'bg-rose-600 text-white border border-transparent shadow-sm hover:bg-rose-500',
+  success: 'bg-emerald-700 text-white border border-transparent shadow-sm hover:bg-emerald-800',
+  danger: 'bg-rose-700 text-white border border-transparent shadow-sm hover:bg-rose-800',
 };
 
 /** Size = geometry only. `min-h` (not `h`) so wrapped labels and tiles grow. */
@@ -82,7 +86,7 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
 
 const BASE_CLASSES =
   'relative inline-flex items-center justify-center rounded-md font-semibold leading-snug ' +
-  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
+  'whitespace-nowrap transition-colors select-none disabled:opacity-60 disabled:cursor-not-allowed hover:z-10';
 
 /**
  * A caller's `hidden` must beat this primitive's base `inline-flex` — and in
@@ -146,7 +150,7 @@ const withoutBasePosition = (base: string): string => base.replace(/\brelative\b
  */
 const GLYPH_BASE_CLASSES =
   'relative inline-flex items-center justify-center font-semibold leading-snug ' +
-  'whitespace-nowrap transition-colors select-none disabled:opacity-50 disabled:pointer-events-none hover:z-10';
+  'whitespace-nowrap transition-colors select-none disabled:opacity-60 disabled:cursor-not-allowed hover:z-10';
 
 /**
  * Legacy views used to pass complete hand-written button recipes through
@@ -347,10 +351,11 @@ export const Button: React.FC<ButtonProps> = ({
       className={
         wrap ? classList.replace(/\bwhitespace-nowrap\b/, 'whitespace-normal break-words') : classList
       }
-      // A 5% spring made neighbours look as though they were jumping out of
-      // their row in dense toolbars. Keep tactile feedback, but inside the
-      // control's visual footprint so adjacent actions stay aligned.
-      whileHover={reduceMotion || isDisabled ? undefined : { scale: BUTTON_HOVER_SCALE }}
+      // Hover used to spring every button to 1.015 — the same lift on every
+      // control in the app, stacked on top of the variant's own fill change.
+      // One hover signal per element: the fill shifts and nothing moves. The
+      // press keeps its tactile feedback, inside the control's footprint so
+      // adjacent actions stay aligned.
       whileTap={reduceMotion || isDisabled ? undefined : { scale: BUTTON_TAP_SCALE }}
       transition={buttonSpring}
       disabled={isDisabled}

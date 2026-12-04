@@ -69,10 +69,9 @@ export const Chip: React.FC<ChipProps> = ({ selected = false, wrap = false, clas
     <motion.button
       type="button"
       aria-pressed={selected}
-      // Filters live shoulder-to-shoulder; a 5% expansion made the selected
-      // chip visually collide with its neighbour. Retain feedback without
-      // disturbing the row rhythm.
-      whileHover={reduceMotion ? undefined : { scale: 1.015 }}
+      // Filters live shoulder-to-shoulder and a hover expansion made the
+      // selected chip visually collide with its neighbour. The fill change is
+      // the one hover signal; the press keeps its feedback.
       whileTap={reduceMotion ? undefined : { scale: 0.985 }}
       transition={buttonSpring}
       data-chip={selected ? 'selected' : 'default'}

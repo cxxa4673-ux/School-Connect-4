@@ -3,7 +3,6 @@
   inset: 0;
   z-index: 80;
   background: #050811;
-  font-family: Inter, system-ui, sans-serif;
 }
 .sps-workspace {
   --sps-bg: #050811;
@@ -123,7 +122,7 @@ html.light .sps-hero {
   border: 1px solid var(--sps-border);
   background: var(--sps-field);
   color: var(--sps-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .sps-badges {
   display: flex;
@@ -139,7 +138,7 @@ html.light .sps-hero {
   background: var(--sps-field);
   border-radius: 7px;
   padding: 5px 8px;
-  font-size: 11px;
+  font-size: 12px;
 }
 .sps-hero-actions {
   display: flex;
@@ -343,7 +342,7 @@ html.light .sps-link {
   display: block;
   margin-top: 10px;
   color: #a3b2c8;
-  font-size: 11px;
+  font-size: 12px;
 }
 .sps-mode-preview {
   display: flex;
@@ -414,7 +413,7 @@ html.light .sps-link {
 .sps-alert small {
   margin-top: 3px;
   color: var(--sps-muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 .sps-switch {
   position: relative;
@@ -530,7 +529,7 @@ html.light .sps-link {
 .sps-workspace .sps-switch[aria-checked="true"]{background:#1d5de4;border-color:#75a5ff}
 .sps-workspace .sps-switch .sps-switch-thumb{position:absolute;top:10px;left:5px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0005;transition:transform .15s}
 .sps-workspace .sps-switch[aria-checked="true"] .sps-switch-thumb{transform:translateX(38px)}
-.sps-workspace .sps-switch .sps-switch-text{position:absolute;top:0;right:7px;left:auto;display:flex;align-items:center;height:100%;width:auto;background:none;color:#fff;font-size:10px;font-weight:700}
+.sps-workspace .sps-switch .sps-switch-text{position:absolute;top:0;right:7px;left:auto;display:flex;align-items:center;height:100%;width:auto;background:none;color:#fff;font-size:12px;font-weight:700}
 .sps-workspace .sps-switch[aria-checked="true"] .sps-switch-text{left:8px;right:auto}
 html.light .sps-workspace .sps-switch{background:#5d6d80;border-color:#5d6d80}html.light .sps-workspace .sps-switch[aria-checked="true"]{background:#1757ce;border-color:#1757ce}
 .sps-contact-link{display:block;margin-top:12px;text-align:left}.sps-secure-flow{margin-top:14px}.sps-delete-card{border-color:#be4560}.sps-secure-flow>div{background:var(--sps-field);border-color:var(--sps-border)}

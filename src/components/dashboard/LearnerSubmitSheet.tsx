@@ -193,7 +193,7 @@ export const LearnerSubmitSheet: React.FC<{
         {progress !== null && (
           <div className="mt-3" aria-live="polite">
             <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
-              <div className="h-full bg-emerald-500 transition-all" style={{ width: `${progress}%` }} />
+              <div className="h-full bg-emerald-500 transition-[width]" style={{ width: `${progress}%` }} />
             </div>
             <p className="mt-1 text-xs text-slate-400">{progress}% uploaded</p>
           </div>

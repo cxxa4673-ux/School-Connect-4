@@ -13,10 +13,9 @@
  * Everything is scoped to `.inst-portal`, exactly like the generated sheet —
  * `portalScope.test.ts` enforces it.
  */
-@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
 
 .inst-portal {
-  --inst-font: 'Figtree', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --inst-font: var(--font-sans);
   font-family: var(--rg-font);
   min-height: 100vh;
   background: var(--rg-bg);
@@ -62,7 +61,7 @@
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: var(--rg-primary-soft, rgba(14, 94, 97, .08));
+  background: var(--rg-primary-soft, #dbeafe);
   color: var(--rg-primary);
 }
 
@@ -77,7 +76,7 @@
 
 .inst-portal .inst-skeleton {
   border-radius: 8px;
-  background: linear-gradient(90deg, var(--rg-line) 25%, rgba(226, 231, 235, .4) 37%, var(--rg-line) 63%);
+  background: linear-gradient(90deg, var(--rg-line) 25%, color-mix(in srgb, var(--rg-line) 40%, transparent) 37%, var(--rg-line) 63%);
   background-size: 400% 100%;
   animation: inst-skeleton 1.4s ease infinite;
   min-height: 12px;
@@ -95,7 +94,7 @@
   height: 34px;
   border-radius: 50%;
   overflow: hidden;
-  background: var(--rg-primary-soft, rgba(14, 94, 97, .1));
+  background: var(--rg-primary-soft, #dbeafe);
   color: var(--rg-primary);
   font-size: .8125rem;
   font-weight: 700;
@@ -166,9 +165,9 @@
   background: var(--rg-line);
 }
 
-.inst-portal .inst-heat-cell[data-state='present'] { background: var(--rg-good, #1c8a52); }
-.inst-portal .inst-heat-cell[data-state='late'] { background: var(--rg-warn, #b8791a); }
-.inst-portal .inst-heat-cell[data-state='absent'] { background: var(--rg-bad, #b3372f); }
+.inst-portal .inst-heat-cell[data-state='present'] { background: var(--rg-good-fill, #059669); }
+.inst-portal .inst-heat-cell[data-state='late'] { background: var(--rg-warn-fill, #d97706); }
+.inst-portal .inst-heat-cell[data-state='absent'] { background: var(--rg-bad-fill, #e11d48); }
 
 .inst-portal .inst-timetable td { vertical-align: top; }
 .inst-portal .inst-timetable .tt-slot {
@@ -365,7 +364,7 @@
 
 /* Shadows — the template's soft card shadow, never a coloured glow. */
 .inst-portal .inst-legacy [class*='shadow'] {
-  box-shadow: var(--rg-shadow-sm, 0 1px 2px rgba(15, 40, 45, .06)) !important;
+  box-shadow: var(--rg-shadow-sm, 0 1px 2px rgb(15 23 42 / .06)) !important;
 }
 
 /* Controls. `[class]` so these outrank the surface/border maps. */
@@ -437,7 +436,10 @@
   background-color: var(--rg-primary-btn-hover) !important;
 }
 
+/* 700/800: the shared Button's success fill and its hover step. */
 .inst-portal .inst-legacy button[class*='bg-emerald-6'],
+.inst-portal .inst-legacy button[class*='bg-emerald-7'],
+.inst-portal .inst-legacy button[class*='bg-emerald-8'],
 .inst-portal .inst-legacy button[class*='bg-green-6'] {
   background-color: var(--rg-good-fill) !important;
   border-color: var(--rg-good-fill) !important;
@@ -445,10 +447,18 @@
 }
 
 .inst-portal .inst-legacy button[class*='bg-rose-6'],
+.inst-portal .inst-legacy button[class*='bg-rose-7'],
+.inst-portal .inst-legacy button[class*='bg-rose-8'],
 .inst-portal .inst-legacy button[class*='bg-red-6'] {
   background-color: var(--rg-bad-fill) !important;
   border-color: var(--rg-bad-fill) !important;
   color: #fff !important;
+}
+.inst-portal .inst-legacy button[class*='hover:bg-emerald-8']:hover {
+  background-color: color-mix(in srgb, var(--rg-good-fill) 78%, #000) !important;
+}
+.inst-portal .inst-legacy button[class*='hover:bg-rose-8']:hover {
+  background-color: color-mix(in srgb, var(--rg-bad-fill) 78%, #000) !important;
 }
 
 .inst-portal .inst-legacy button[class*='bg-amber-6'],
@@ -473,7 +483,7 @@
 
 .inst-portal .inst-legacy thead th {
   text-align: left;
-  font-size: .7188rem;
+  font-size: .75rem;
   font-weight: 800;
   color: var(--rg-muted);
   text-transform: none;
@@ -575,10 +585,9 @@
 .inst-portal .inst-quote {
   margin: 0;
   padding: 10px 14px;
-  border-left: 3px solid var(--rg-primary);
   background: var(--rg-primary-soft);
   color: var(--rg-ink);
-  border-radius: 0 var(--rg-radius-sm) var(--rg-radius-sm) 0;
+  border-radius: var(--rg-radius-sm);
   font-size: .875rem;
 }
 
@@ -813,12 +822,15 @@
   --brand-fill: var(--rg-primary-btn);
   --on-brand: #ffffff;
 
-  --accent: var(--rg-warn);
-  --accent-fill: var(--rg-warn-fill);
-  --accent-hover: color-mix(in srgb, var(--rg-warn-fill) 86%, #000);
-  --accent-soft: var(--rg-warn-soft);
-  --accent-ink: var(--rg-accent-ink);
-  --on-accent: var(--rg-accent-ink);
+  /* One accent: the desk's second (terracotta) accent was mapped to the
+     console's amber, so an embedded desk had two accents while the standalone
+     teacher portal had one. Both now resolve to the shared accent. */
+  --accent: var(--rg-primary);
+  --accent-fill: var(--rg-primary-btn);
+  --accent-hover: var(--rg-primary-btn-hover);
+  --accent-soft: var(--rg-primary-soft);
+  --accent-ink: var(--rg-primary);
+  --on-accent: #ffffff;
 
   --warn-soft: var(--rg-warn-soft);
   --warn-ink: var(--rg-warn);
