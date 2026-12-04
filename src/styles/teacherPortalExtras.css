@@ -25,7 +25,7 @@
   z-index: 1990;
   border: 0;
   padding: 0;
-  background: rgb(2 6 23 / 0.48);
+  background: rgba(12, 26, 19, 0.48);
   backdrop-filter: blur(2px);
 }
 @media (max-width: 991.98px) {
@@ -987,10 +987,10 @@
   justify-content: center;
   width: 1.9rem;
   height: 1.9rem;
-  border: 1px solid var(--side-line, rgb(148 163 184 / .22));
+  border: 1px solid var(--side-line, rgba(223, 233, 226, .22));
   border-radius: 8px;
   background: transparent;
-  color: var(--side-muted, #94a3b8);
+  color: var(--side-muted, #a9c3b4);
   cursor: pointer;
   flex-shrink: 0;
 }
@@ -1175,7 +1175,7 @@
 }
 .gb-portal .chip-emerald { background: var(--ok-soft); color: var(--ok-ink); }
 .gb-portal .chip-danger { background: var(--surface-2); color: var(--danger-ink); box-shadow: inset 0 0 0 1px var(--line); }
-.gb-portal .chip-marking { background: var(--accent-soft, #dbeafe); color: var(--accent-ink, #1d4ed8); }
+.gb-portal .chip-marking { background: var(--accent-soft, #f3e0d5); color: var(--accent-ink, #8f3f1f); }
 
 /* An inset panel: a quiet surface inside a card (filter bar, hint, mini stat
    row). Never the page-level shadow, never the card's padding. */
@@ -1313,7 +1313,7 @@
   color: var(--brand-ink) !important;
 }
 .gb-portal [class*="bg-emerald-6"] { background-color: var(--brand-fill) !important; border-color: var(--brand-fill) !important; }
-.gb-portal [class*="bg-rose-6"], .gb-portal [class*="bg-red-6"] { background-color: var(--danger, #e11d48) !important; border-color: var(--danger, #e11d48) !important; }
+.gb-portal [class*="bg-rose-6"], .gb-portal [class*="bg-red-6"] { background-color: var(--danger, #a33) !important; border-color: var(--danger, #a33) !important; }
 
 /* The shared Button's success and danger fills sit at 700 with an 800 hover
    step (white ink needs the darker fill), so the bridge follows them there.
@@ -1328,12 +1328,12 @@
   border-color: color-mix(in srgb, var(--brand-fill) 78%, #000) !important;
 }
 .gb-portal :is([class^="bg-rose-7"], [class*=" bg-rose-7"], [class^="bg-rose-8"], [class*=" bg-rose-8"], [class^="bg-red-7"], [class*=" bg-red-7"]) {
-  background-color: var(--danger, #e11d48) !important;
-  border-color: var(--danger, #e11d48) !important;
+  background-color: var(--danger, #a33) !important;
+  border-color: var(--danger, #a33) !important;
 }
 .gb-portal :is([class^="hover:bg-rose-8"], [class*=" hover:bg-rose-8"]):hover {
-  background-color: color-mix(in srgb, var(--danger, #e11d48) 78%, #000) !important;
-  border-color: color-mix(in srgb, var(--danger, #e11d48) 78%, #000) !important;
+  background-color: color-mix(in srgb, var(--danger, #a33) 78%, #000) !important;
+  border-color: color-mix(in srgb, var(--danger, #a33) 78%, #000) !important;
 }
 /* Primary hover: `hover:bg-blue-700` is the shared Button's hover step; give
    it the template's own hover fill instead of the raw Tailwind blue. */
@@ -1925,8 +1925,8 @@
   align-items: baseline;
   padding: 0.7rem 0.9rem;
   border-radius: 12px;
-  background: var(--surface-2, #f4f7fa);
-  border: 1px solid var(--line-soft, #e4ebf3);
+  background: var(--surface-2, #f4f1e9);
+  border: 1px solid var(--line-soft, #e3ded1);
   font-size: 0.85rem;
 }
 .gb-portal .cbt-paper-list{ display: grid; gap: 0.85rem; }
@@ -1959,7 +1959,7 @@
   gap: 0.75rem;
   margin-top: 0.75rem;
   padding-top: 0.75rem;
-  border-top: 1px solid var(--line-soft, #e4ebf3);
+  border-top: 1px solid var(--line-soft, #e3ded1);
 }
 .gb-portal .cbt-import-report{
   margin-top: 0.5rem;
