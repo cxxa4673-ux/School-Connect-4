@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import type { AppView } from '../../context/AppContext';
+import { TeacherMobileTabs } from './TeacherMobileTabs';
 import { useOptionalTheme, type Theme } from '../../context/ThemeContext';
 import type { Batch, EnrolledStudent, Question, ResourceItem, Test } from '../../types';
 
@@ -74,6 +75,15 @@ interface TeacherPortalShellProps {
   isLinkedToInstitution: boolean;
   batchFilter: string;
   onBatchFilterChange: (batchId: string) => void;
+  /**
+   * The desk's phone tab destinations. Optional so a standalone shell (a test,
+   * an isolated story) still renders; the bar is CSS-gated to `lg`-down, so a
+   * desktop never pays for it.
+   */
+  mobileTabs?: {
+    active: string;
+    onSelect: (tab: 'overview' | 'batches' | 'create-test' | 'library' | 'store') => void;
+  };
   children: React.ReactNode;
 }
 
@@ -329,6 +339,7 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
   isLinkedToInstitution,
   batchFilter,
   onBatchFilterChange,
+  mobileTabs,
   children,
 }) => {
   const { currentUser, logoutAccount, setIsProfileModalOpen } = useApp();
@@ -1311,6 +1322,16 @@ const TeacherPortalShell: React.FC<TeacherPortalShellProps> = ({
           </footer>
         </div>
       </div>
+
+      {/* The phone tab bar. Rendered once and hidden from `lg` up by
+          roleMobileTheme.css, so it never touches the desktop desk. */}
+      {mobileTabs && (
+        <TeacherMobileTabs
+          activeTab={mobileTabs.active}
+          activeView={activeView}
+          onSelect={mobileTabs.onSelect}
+        />
+      )}
     </div>
   );
 };
@@ -1320,3 +1341,6 @@ export default TeacherPortalShell;
 /* Small helpers shared by the teacher pages. */
 export const teacherInitials = initials;
 export const teacherSubjectTone = subjectTone;
+/** The desk's inline SVG glyph wrapper, shared so a second surface (the phone
+ *  tab bar) draws the same stroke weight instead of re-defining one. */
+export const TeacherGlyph = Icon;

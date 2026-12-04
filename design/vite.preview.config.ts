@@ -17,14 +17,20 @@ import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
 
 const repoRoot = path.resolve(__dirname, '..');
+// Two preview pages, chosen with `?page=role-mobile` (default: the admin
+// filter preview that was already served here). Both are design-only; neither
+// is part of the product bundle.
 const PREVIEW_PAGE = '/design/admin-bank-filters-preview.html';
+const ROLE_MOBILE_PAGE = '/design/role-mobile-preview.html';
 
 const serveePreviewAtRoot = (): Plugin => ({
   name: 'serve-design-preview-at-root',
   configureServer(server) {
     server.middlewares.use((req, _res, next) => {
       const url = req.url || '/';
-      if (url === '/' || url.startsWith('/?') || url === '/index.html') req.url = PREVIEW_PAGE;
+      if (url === '/' || url.startsWith('/?') || url === '/index.html') {
+        req.url = url.includes('page=role-mobile') ? ROLE_MOBILE_PAGE : PREVIEW_PAGE;
+      }
       next();
     });
   },
@@ -40,6 +46,14 @@ export default defineConfig({
       { find: /^.*\/context\/AppContext$/, replacement: path.resolve(__dirname, 'previewAppContext.tsx') },
       { find: '@', replacement: repoRoot },
     ],
+  },
+  // The dependency pre-bundler walks EVERY .html in the repo by default,
+  // including the product's `index.html` (which imports the real AppContext,
+  // not the stub this config aliases). Scoping the entries to the preview
+  // pages keeps a design review from failing on the product entry it is not
+  // rendering — and stops the scanner from touching `index.html` at all.
+  optimizeDeps: {
+    entries: ['design/admin-bank-filters-preview.html', 'design/role-mobile-preview.html'],
   },
   server: {
     host: '0.0.0.0',

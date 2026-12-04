@@ -56,7 +56,7 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
     state.setIsRoleSheetOpen = vi.fn();
   });
 
-  it.each<UserProfile['role']>(['student', 'teacher', 'institution_admin'])(
+  it.each<UserProfile['role']>(['student', 'teacher'])(
     'Library kholta hai role: %s ke liye',
     (role) => {
       state.currentUser = makeUser({ role });
@@ -68,6 +68,21 @@ describe('MobileBottomNavigation — Library tab (profile tab ki jagah)', () => 
       expect(state.setCurrentView).toHaveBeenCalledWith('ncert');
     }
   );
+
+  it('institution admin ka chautha tab Setup kholta hai — woh unka Library-ke-jaisa hub hai', () => {
+    // Admin ke paas `ncert`/Library view hai hi nahi (role allow-list use
+    // reject karta hai), isliye pehle wala Library slot unke liye ek bhi
+    // click par role-home bounce hota tha. Ab wahan Setup (Exams & Classes)
+    // hai, aur Library tab admin ke liye render hi nahi hota.
+    state.currentUser = makeUser({ role: 'institution_admin' });
+    render(<MobileBottomNavigation />);
+    const setup = document.getElementById('mobile-nav-setup-tab');
+    expect(setup).toBeTruthy();
+    expect(setup!.textContent).toContain('Setup');
+    expect(document.getElementById('mobile-nav-library-tab')).toBeNull();
+    fireEvent.click(setup!);
+    expect(state.setCurrentView).toHaveBeenCalledWith('institution-settings');
+  });
 
   it('institution ka home Campus Dashboard kholta hai, batches-only view nahi', () => {
     state.currentUser = makeUser({ role: 'institution_admin' });
@@ -166,4 +181,27 @@ describe('MobileBottomNavigation — AI tab availability', () => {
     expect(state.setIsAIAssistantOpen).toHaveBeenCalledWith(true);
   });
 
+});
+
+describe('MobileBottomNavigation — har role ka apna label', () => {
+  beforeEach(() => {
+    cleanup();
+    state.currentView = 'dashboard';
+    state.currentUser = makeUser();
+    state.setCurrentView = vi.fn();
+    state.setIsAIAssistantOpen = vi.fn();
+  });
+
+  it.each([
+    ['student', 'Home', 'Study', 'Chat'],
+    ['parent', 'Child', 'Syllabus', 'Chat'],
+    ['teacher', 'Faculty', 'Syllabus', 'Doubts'],
+    ['institution_admin', 'Campus', 'Tests', 'Chat'],
+  ] as const)('%s ka bar %s / %s / %s bolta hai', (role, home, study, chat) => {
+    state.currentUser = makeUser({ role });
+    render(<MobileBottomNavigation />);
+    expect(document.getElementById('mobile-nav-home-tab')!.textContent).toContain(home);
+    expect(document.getElementById('mobile-nav-study-tab')!.textContent).toContain(study);
+    expect(document.getElementById('mobile-nav-chat-tab')!.textContent).toContain(chat);
+  });
 });

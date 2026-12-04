@@ -1,6 +1,6 @@
 import React from 'react';
 import { useApp, AppView } from '../../context/AppContext';
-import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, MessageCircle, Library } from 'lucide-react';
+import { LayoutDashboard, BookOpen, Sparkles, Users, GraduationCap, Building2, MessageCircle, Library, Settings } from 'lucide-react';
 import { Button } from '../ui/Button';
 import { NO_ASSISTANT_VIEWS } from '../../lib/assistantVisibility';
 import { isViewAllowedForRole } from '../../lib/viewRoute';
@@ -48,6 +48,23 @@ export const MobileBottomNavigation: React.FC = () => {
   // Library page = NCERT Hub + School Library. Book Store / seller panel bhi
   // wahin se khulte hain, isliye un par bhi Library highlighted rehti hai.
   const isLibraryActive = ['ncert', 'book-store', 'seller-panel'].includes(currentView);
+  // ---- Role-specific labels + destinations -------------------------------
+  // Har role ka "study" tab asal me alag kaam karta hai; label ab usi kaam ko
+  // bolta hai. Pehle ek hi "Syllabus"/"Tests" label sab par tha.
+  const studyLabel =
+    currentUser.role === 'student' ? 'Study' : currentUser.role === 'institution_admin' ? 'Tests' : 'Syllabus';
+  const chatLabel = currentUser.role === 'teacher' ? 'Doubts' : 'Chat';
+  // Admin ke paas Library view nahi (role allow-list use leta hai) — unke liye
+  // us jagah "Setup" (Exams & Classes) sabse zyada kaam ki destination hai.
+  const libraryTab =
+    currentUser.role === 'institution_admin'
+      ? { id: 'mobile-nav-setup-tab', label: 'Setup', view: 'institution-settings' as AppView }
+      : { id: 'mobile-nav-library-tab', label: 'Library', view: 'ncert' as AppView };
+  const isSetupActive =
+    currentUser.role === 'institution_admin' &&
+    ['institution-settings', 'institution-payments', 'institution-public-profile', 'institution-join-requests'].includes(
+      currentView,
+    );
 
   return (
     <nav
@@ -120,9 +137,7 @@ export const MobileBottomNavigation: React.FC = () => {
         <div className="relative flex items-center justify-center">
           <BookOpen className="w-5 h-5" />
         </div>
-        <span className="text-xs tracking-tight mt-1">
-          {currentUser.role === 'student' ? 'Study' : currentUser.role === 'institution_admin' ? 'Tests' : 'Syllabus'}
-        </span>
+        <span className="text-xs tracking-tight mt-1">{studyLabel}</span>
       </Button>
 
       {/* Only offer the assistant on views where the shell mounts it. */}
@@ -166,7 +181,7 @@ export const MobileBottomNavigation: React.FC = () => {
         <div className="relative flex items-center justify-center">
           <MessageCircle className="w-5 h-5" />
         </div>
-        <span className="text-xs tracking-tight mt-1">Chat</span>
+        <span className="text-xs tracking-tight mt-1">{chatLabel}</span>
       </Button>
 
       {/* 5. LIBRARY TAB — yahan pehle PROFILE tha, par wo bekaar tha: profile
@@ -176,20 +191,22 @@ export const MobileBottomNavigation: React.FC = () => {
           material + Book Store/Meri Study ke raste. Parents ke paas Library
           nahi hoti (role allow-list), isliye unke liye ye tab dikhta hi nahi —
           unka profile bhi top bar me hai. */}
-      {isViewAllowedForRole('ncert', currentUser.role) && (
+      {isViewAllowedForRole(libraryTab.view, currentUser.role) && (
         <Button
-          id="mobile-nav-library-tab"
-          variant={isLibraryActive ? 'primary' : 'ghost'}
-          onClick={() => setCurrentView('ncert')}
-          onTouchStart={() => prefetchView('ncert')}
-          aria-current={isLibraryActive ? 'page' : undefined}
+          id={libraryTab.id}
+          variant={(currentUser.role === 'institution_admin' ? isSetupActive : isLibraryActive) ? 'primary' : 'ghost'}
+          onClick={() => setCurrentView(libraryTab.view)}
+          onTouchStart={() => prefetchView(libraryTab.view)}
+          aria-current={
+            (currentUser.role === 'institution_admin' ? isSetupActive : isLibraryActive) ? 'page' : undefined
+          }
           size="sm"
           className="min-w-0 flex-1 flex-col gap-0.5"
         >
           <div className="relative flex items-center justify-center">
-            <Library className="w-5 h-5" />
+            {currentUser.role === 'institution_admin' ? <Settings className="w-5 h-5" /> : <Library className="w-5 h-5" />}
           </div>
-          <span className="text-xs tracking-tight mt-1">Library</span>
+          <span className="text-xs tracking-tight mt-1">{libraryTab.label}</span>
         </Button>
       )}
     </nav>

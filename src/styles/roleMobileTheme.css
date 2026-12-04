@@ -1,0 +1,523 @@
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * ROLE MOBILE THEME — the phone half of the four role identities
+ *
+ * Desktop already gives each role its own palette (RoleSidebar.css,
+ * ParentOverview.css, teacherPortal.css, institutionPortal.css). On a phone,
+ * though, the SHARED chrome that a role actually lives in — the Navbar, the
+ * bottom tab bar, the drawer, the secondary-page headers, the faculty/campus
+ * consoles' mobile strips — stayed generic slate. A parent's phone looked like
+ * a student's; the active tab pill was student-blue on every role.
+ *
+ * This file spends the tokens published by `src/lib/mobileRoleTheme.ts`
+ * (`--rm-*` on <html data-role-mobile="…">). It deliberately:
+ *   • only applies below 1024px — the desktop palettes are untouched;
+ *   • never changes a layout, only colour/skin and phone-thumb ergonomics;
+ *   • re-paints through `!important`-free, higher-specificity selectors so a
+ *     role shell's own stylesheet keeps the final word on its internals.
+ *
+ * Reading order: tokens → shared chrome (navbar, tab bar, drawer) → per-role
+ * consoles → small-screen rhythm fixes.
+ * ══════════════════════════════════════════════════════════════════════════ */
+
+/* ── 0. Token plumbing ──────────────────────────────────────────────────── *
+ * `useRoleMobileTheme` writes the palette onto <html> AND mirrors it onto
+ * <body>: every dialog in this app is teleported into a portal under <body>,
+ * and a dialog that opened the phone chrome (the profile sheet, the role
+ * sheet) must resolve the same `--rm-*` names. Two derived tokens live here so
+ * the JS table only ever carries colours. */
+html[data-role-mobile],
+body[data-role-mobile] {
+  --rm-focus-ring: color-mix(in srgb, var(--rm-brand) 55%, transparent);
+  --rm-tap-min: 44px;
+}
+
+@media (max-width: 1023.98px) {
+  /* ── 2. Navbar ────────────────────────────────────────────────────────── *
+   * The desktop bar keeps its identity (it is the same component), but a
+   * phone header is 52px of role-coloured glass, not slate. The selectors
+   * carry the element id so they win against the component's own utilities
+   * without `!important`. */
+  html[data-role-mobile] #app-navbar {
+    background: color-mix(in srgb, var(--rm-surface) 94%, transparent);
+    border-bottom-color: var(--rm-line);
+    box-shadow: 0 6px 18px var(--rm-shadow);
+    backdrop-filter: saturate(1.2) blur(14px);
+    -webkit-backdrop-filter: saturate(1.2) blur(14px);
+  }
+
+  html[data-role-mobile] #app-navbar #sidebar-hamburger-toggle-button {
+    color: var(--rm-ink);
+    background: var(--rm-surface-raised);
+    border-color: var(--rm-line-strong);
+  }
+  html[data-role-mobile] #app-navbar #sidebar-hamburger-toggle-button[data-variant="primary"] {
+    background: var(--rm-brand);
+    border-color: var(--rm-brand);
+    color: var(--rm-on-brand);
+  }
+
+  /* The phone header's centre title is the one piece of wayfinding on a
+     52px bar — it wears the role's ink, not slate-100. */
+  html[data-role-mobile] #app-navbar .role-mobile-view-title {
+    color: var(--rm-ink);
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+
+  /* Avatar ring picks up the role accent, so the account control reads as
+     "this is a parent's phone" even before the tab bar is noticed. */
+  html[data-role-mobile] #app-navbar #navbar-profile-avatar-button img {
+    border-color: var(--rm-brand);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--rm-brand) 22%, transparent);
+  }
+
+  /* Sign-out stays a quiet glyph but must be visible on a light bar. */
+  html[data-role-mobile] #app-navbar #navbar-signout-button {
+    color: var(--rm-ink-muted);
+  }
+
+  /* ── 3. Mobile bottom tab bar ─────────────────────────────────────────── *
+   * This is where the role is felt most: the old bar was one fixed slate
+   * glass on every account, and the active tab borrowed the global blue
+   * primary. Now the track is the role's surface, the active pill is the
+   * role's brand, and the raised AI orb is the role's brand too (it opens a
+   * panel that is already role-themed). */
+  html[data-role-mobile] #mobile-bottom-navigation-bar {
+    background: color-mix(in srgb, var(--rm-surface) 96%, transparent);
+    border-top-color: var(--rm-line);
+    box-shadow: 0 -8px 24px var(--rm-shadow);
+  }
+
+  /* Inactive tabs: muted role ink, no fill. */
+  html[data-role-mobile] #mobile-bottom-navigation-bar button[data-variant="ghost"] {
+    color: var(--rm-ink-muted);
+    background: transparent;
+  }
+  html[data-role-mobile] #mobile-bottom-navigation-bar button[data-variant="ghost"]:active {
+    background: var(--rm-surface-raised);
+  }
+
+  /* Active tab: brand fill + the one high-contrast ink that sits on it. */
+  html[data-role-mobile] #mobile-bottom-navigation-bar button[data-variant="primary"] {
+    background: var(--rm-brand);
+    border-color: var(--rm-brand);
+    color: var(--rm-on-brand);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--rm-brand) 35%, transparent);
+  }
+  html[data-role-mobile] #mobile-bottom-navigation-bar button[data-variant="primary"] :is(span, svg) {
+    color: var(--rm-on-brand);
+  }
+
+  /* The AI orb is the bar's centre. It already carries `.ai-theme` +
+     `[data-ai-role]`; on a phone it must read as the ROLE's assistant, so it
+     takes the role brand instead of the AI panel's own tone. */
+  html[data-role-mobile] #mobile-nav-ai-mentor-tab > div {
+    background: linear-gradient(
+      135deg,
+      var(--rm-brand) 0%,
+      color-mix(in srgb, var(--rm-brand) 78%, var(--rm-canvas)) 100%
+    );
+    color: var(--rm-on-brand);
+    border-color: color-mix(in srgb, var(--rm-surface) 85%, white);
+    box-shadow: 0 6px 16px color-mix(in srgb, var(--rm-brand) 40%, transparent);
+  }
+  html[data-role-mobile] #mobile-nav-ai-mentor-tab > span {
+    color: var(--rm-brand);
+  }
+
+
+  /* ── 5. Shared secondary-page header (chat, library, store, …) ────────── *
+   * The menu control on those screens is a 21px glyph that re-opens the one
+   * shared drawer. On a phone it is the ONLY way back into navigation once a
+   * screen scrolls, so it becomes a full 44px target painted in the role's
+   * ink instead of the student's white-on-dark assumption (which was
+   * invisible on the parent's paper header). */
+  /* The menu control is `display: none` by default because the shared
+     StudentNavigationFrame supplies the opener. Only where the page does NOT
+     sit in that frame (the desk's embedded views, the parent's workspace) is
+     the page's own button the real opener, so it gets the thumb target there
+     and nowhere else — un-hiding it inside the frame would create a second,
+     dead opener beside the working one. */
+  html[data-role-mobile] .gb-embedded .student-secondary .student-secondary-menu,
+  html[data-role-mobile] .parent-embedded .student-secondary .student-secondary-menu {
+    display: inline-grid;
+    place-items: center;
+    min-width: var(--rm-tap-min);
+    min-height: var(--rm-tap-min);
+    border-radius: 12px;
+    border: 1px solid var(--rm-line);
+    background: var(--rm-surface);
+    color: var(--rm-ink);
+  }
+  html[data-role-mobile] .gb-embedded .student-secondary .student-secondary-menu:active,
+  html[data-role-mobile] .parent-embedded .student-secondary .student-secondary-menu:active {
+    background: var(--rm-surface-raised);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * 6. TEACHER — the Gradebook desk on a phone
+ *
+ * The desk already has its own mobile drawer + topbar-mini. What was missing
+ * was the bottom tab bar: a teacher's phone had six destinations reachable
+ * only through the drawer, while every other role had four one-tap tabs. The
+ * desk's mobile strip also sat on a plain cream while the phone's bars above
+ * were slate, so the shell had two identities. Both are fixed here, and the
+ * parchment letterhead is compressed so a phone does not spend a third of the
+ * screen on decoration.
+ * ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  html[data-role-mobile="teacher"] .gb-portal {
+    --portal-offset: 0px;
+    background: var(--rm-canvas);
+  }
+
+  /* Bottom tab bar (rendered by the shell on phones only). It sits above the
+     page and uses the desk's own brand, so the bar and the rail agree. */
+  html[data-role-mobile="teacher"] .gb-mobile-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    display: flex;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.3rem 0.4rem calc(0.3rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--surface, #fffcf5) 96%, transparent);
+    border-top: 1px solid var(--line, #e4dac7);
+    box-shadow: 0 -8px 22px var(--rm-shadow);
+    backdrop-filter: saturate(1.2) blur(14px);
+    -webkit-backdrop-filter: saturate(1.2) blur(14px);
+  }
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--muted, #5f6961);
+    font: 600 0.68rem/1.1 var(--sans, system-ui, sans-serif);
+    letter-spacing: 0.01em;
+  }
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button .ic {
+    width: 21px;
+    height: 21px;
+  }
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button[aria-current="page"] {
+    background: var(--brand-soft, #e1ece3);
+    color: var(--brand-ink, #1d5a41);
+    box-shadow: inset 0 0 0 1px var(--line, #e4dac7);
+  }
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button[aria-current="page"] :is(span, svg) {
+    color: var(--brand-ink, #1d5a41);
+  }
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button:active {
+    background: var(--surface-2, #f6efe2);
+  }
+
+  /* The bar's tabs are the shared Button primitive, whose ghost variant has a
+     desktop hover fill. On a phone that fill would paint slate over the desk's
+     parchment; the bar owns its own press state, so the primitive's hover is
+     neutralised for these hosts. */
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button:hover,
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button:hover {
+    background: transparent;
+  }
+  html[data-role-mobile="teacher"] .gb-mobile-tabs > button[aria-current="page"]:hover {
+    background: var(--brand-soft, #e1ece3);
+  }
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button[aria-current="page"]:hover {
+    background: var(--rg-primary-soft, #dcecec);
+  }
+
+  /* Leave room for the fixed bar so the footer is never cut in half. */
+  html[data-role-mobile="teacher"] .gb-portal .app-main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-role-mobile="teacher"] .gb-portal.is-chat-view .app-main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Mobile strip: brand-mark + title + one action, on the desk's surface. */
+  html[data-role-mobile="teacher"] .gb-portal .topbar-mini {
+    background: color-mix(in srgb, var(--surface, #fffcf5) 96%, transparent);
+    border-bottom-color: var(--line, #e4dac7);
+    backdrop-filter: saturate(1.2) blur(12px);
+    -webkit-backdrop-filter: saturate(1.2) blur(12px);
+  }
+  html[data-role-mobile="teacher"] .gb-portal .topbar-mini .icon-btn {
+    min-width: var(--rm-tap-min);
+    min-height: var(--rm-tap-min);
+    border-radius: 12px;
+    color: var(--ink, #1e2a23);
+  }
+
+  /* The letterhead is a full page-head on a desk; on a phone it collapses to
+     a title row so content starts in the first screen. */
+  html[data-role-mobile="teacher"] .gb-portal .page-head {
+    padding: 1.1rem 0 0.9rem 1rem;
+    margin-bottom: 1rem;
+  }
+  html[data-role-mobile="teacher"] .gb-portal .page-head h1 {
+    font-size: clamp(1.6rem, 1.2rem + 2vw, 2.1rem);
+    line-height: 1.1;
+  }
+  html[data-role-mobile="teacher"] .gb-portal .page {
+    padding: 0 0.85rem;
+  }
+  html[data-role-mobile="teacher"] .gb-portal .app-footer {
+    display: none;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * 7. INSTITUTION — the campus console on a phone
+ *
+ * The console uses Bootstrap offcanvas rails and a topbar mini of its own. On
+ * a phone that meant: a search form squeezed next to the menu, five utility
+ * icons wrapping to a second row, and no one-tap way back to the overview
+ * from a tab. The mobile strip now follows the campus palette, keeps only the
+ * controls a thumb needs, and the console gets its own bottom bar.
+ * ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  html[data-role-mobile="institution_admin"] .inst-portal {
+    background: var(--rm-canvas);
+  }
+
+  /* Bottom tab bar (rendered by the shell on phones only). */
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1040;
+    display: flex;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 0.3rem 0.4rem calc(0.3rem + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--bs-body-bg, #fdfefe) 96%, transparent);
+    border-top: 1px solid var(--rg-line, #d9e5e5);
+    box-shadow: 0 -8px 22px var(--rm-shadow);
+    backdrop-filter: saturate(1.2) blur(14px);
+    -webkit-backdrop-filter: saturate(1.2) blur(14px);
+  }
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    border: 0;
+    border-radius: 12px;
+    background: transparent;
+    color: var(--rg-ink-2, #3a4853);
+    font: 600 0.68rem/1.1 var(--bs-body-font-family, system-ui, sans-serif);
+  }
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button svg {
+    width: 20px;
+    height: 20px;
+  }
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button[aria-current="page"] {
+    background: var(--rg-primary-soft, #dcecec);
+    color: var(--rg-primary, #0e5e61);
+    box-shadow: inset 0 0 0 1px var(--rg-line, #d9e5e5);
+  }
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button[aria-current="page"] :is(span, svg) {
+    color: var(--rg-primary, #0e5e61);
+  }
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs > button:active {
+    background: var(--rg-surface-2, #edf3f3);
+  }
+
+  html[data-role-mobile="institution_admin"] .inst-portal .app-main {
+    padding-bottom: calc(64px + env(safe-area-inset-bottom, 0px));
+  }
+
+  /* Topbar: menu + title first, then only the account/notification controls.
+     The desktop search form and the date pill move behind the overlay that
+     the console already opens from its menu button. */
+  html[data-role-mobile="institution_admin"] .inst-portal .topbar {
+    background: color-mix(in srgb, var(--rg-surface, #fdfefe) 96%, transparent);
+    border-bottom-color: var(--rg-line, #d9e5e5);
+    backdrop-filter: saturate(1.2) blur(12px);
+    -webkit-backdrop-filter: saturate(1.2) blur(12px);
+    min-height: 56px;
+    padding-inline: 0.65rem;
+  }
+  html[data-role-mobile="institution_admin"] .inst-portal .topbar .icon-btn {
+    min-width: var(--rm-tap-min);
+    min-height: var(--rm-tap-min);
+    border-radius: 12px;
+  }
+  html[data-role-mobile="institution_admin"] .inst-portal .topbar .topbar-search {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  html[data-role-mobile="institution_admin"] .inst-portal .topbar .topbar-date {
+    display: none;
+  }
+
+  /* Roster/timetable tables scroll inside their card, never the page. */
+  html[data-role-mobile="institution_admin"] .inst-portal .table-responsive,
+  html[data-role-mobile="institution_admin"] .inst-portal .table-responsive-sm,
+  html[data-role-mobile="institution_admin"] .inst-portal .table-responsive-md {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* The console's page padding is a desk gutter; on a phone it is wasted
+     width. Keep one thumb-width inset and let cards use the rest. */
+  html[data-role-mobile="institution_admin"] .inst-portal .page-body,
+  html[data-role-mobile="institution_admin"] .inst-portal .content-wrap {
+    padding-inline: 0.85rem;
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * 8. PARENT — the warm paper portal on a phone
+ *
+ * The parent desk is the only role whose tabs are four sections of one page.
+ * Its desktop tab strip is a horizontal scroller; on a phone the four tabs now
+ * become a proper segmented row that stays reachable with a thumb, and the
+ * greeting block loses its desktop padding.
+ * ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  html[data-role-mobile="parent"] .parent-page-scroll {
+    background: var(--rm-canvas);
+  }
+
+  /* The four section tabs: equal columns, 44px tall, role brand for the
+     current one — the same shape as the app's own bottom bar. */
+  html[data-role-mobile="parent"] .parent-overview .po-tabs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.35rem;
+    overflow: visible;
+    padding: 0.3rem;
+    border: 1px solid var(--rm-line);
+    border-radius: 14px;
+    background: var(--rm-surface);
+  }
+  html[data-role-mobile="parent"] .parent-overview .po-tabs button {
+    min-height: var(--rm-tap-min);
+    min-width: 0;
+    border-radius: 10px;
+    padding-inline: 0.35rem;
+    font-size: 0.78rem;
+    line-height: 1.15;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    color: var(--rm-ink-muted);
+  }
+  html[data-role-mobile="parent"] .parent-overview .po-tabs button[aria-current="page"] {
+    background: var(--rm-brand);
+    color: var(--rm-on-brand);
+    box-shadow: 0 4px 10px color-mix(in srgb, var(--rm-brand) 30%, transparent);
+  }
+  html[data-role-mobile="parent"] .parent-overview {
+    padding: 16px 14px calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-role-mobile="parent"] .parent-overview .po-heading {
+    margin-top: 16px;
+  }
+  html[data-role-mobile="parent"] .parent-overview .po-heading h1 {
+    font-size: clamp(1.5rem, 1.2rem + 2.4vw, 1.9rem);
+    line-height: 1.15;
+  }
+
+  /* The workspace frames (AI tools / community views) also inherit the paper
+     canvas instead of the generic shell background. */
+  html[data-role-mobile="parent"] .parent-workspace {
+    background: var(--rm-canvas);
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  html[data-role-mobile="parent"] .parent-workspace-chat {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * 9. STUDENT — already art-directed; only the shared chrome is aligned
+ *
+ * Student screens paint their own midnight canvas. What this file adds is the
+ * cyan brand on the shared chrome (navbar hamburger, active tab, AI orb) so
+ * the chrome matches the screen instead of the global blue, plus the same
+ * bottom-bar breathing room used by the other roles.
+ * ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  html[data-role-mobile="student"] #mobile-bottom-navigation-bar button[data-variant="primary"] {
+    background: var(--rm-brand);
+    border-color: var(--rm-brand);
+    color: var(--rm-on-brand);
+  }
+  html[data-role-mobile="student"] #mobile-bottom-navigation-bar button[data-variant="primary"] svg {
+    color: var(--rm-on-brand);
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * 10. Phone ergonomics shared by every role
+ *
+ * These are skeleton rules, not decoration: a phone user's problems are reach,
+ * accidental double-taps on a bar that overlays content, and text that grows
+ * under the iOS status bar. None of them change desktop.
+ * ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 767.98px) {
+  /* Focus rings on a touch screen: 2px brand ring with an offset so it does
+     not disappear into a filled pill. */
+  html[data-role-mobile] :is(#mobile-bottom-navigation-bar, #app-navbar, #core-navigation-sidebar)
+    :is(button, a):focus-visible {
+    outline: 2px solid var(--rm-brand);
+    outline-offset: 2px;
+  }
+
+  /* The bar itself never scrolls the page behind it when a user flicks along
+     it, and the iOS home indicator never overlaps the last tab. */
+  html[data-role-mobile] #mobile-bottom-navigation-bar {
+    overscroll-behavior: contain;
+    padding-bottom: max(0.35rem, env(safe-area-inset-bottom));
+  }
+}
+
+/* ══════════════════════════════════════════════════════════════════════════ *
+ * 11. Hosting exceptions
+ *
+ * Two structural facts make a purely `position: fixed` bar unsafe in the role
+ * consoles, and both are handled here rather than by changing the console's
+ * desktop frame:
+ *
+ *  a) The faculty desk is mounted inside a motion wrapper whose entrance
+ *     animation leaves `transform` on the ancestor. A transformed ancestor
+ *     becomes the containing block for `position: fixed`, so the bar would be
+ *     glued to the bottom of the PAGE (scrolling away with it) instead of the
+ *     viewport. `[data-builtin="true"]` is set by the shells in that case: the
+ *     bar becomes a normal in-flow row after the content, which is exactly the
+ *     sticky-footer behaviour a phone wants there anyway.
+ *
+ *  b) The campus console renders `<footer>` inside `.app-main` at some widths,
+ *     so a fixed bar is measured against `.app-main`. The console's `.app`
+ *     already owns a real fix: the bar is positioned against it with
+ *     `bottom: 0` after the console releases the shell, and the main column
+ *     keeps the padding that clears it.
+ * ══════════════════════════════════════════════════════════════════════════ */
+@media (max-width: 1023.98px) {
+  html[data-role-mobile="teacher"] .gb-mobile-tabs[data-builtin="true"],
+  html[data-role-mobile="institution_admin"] .inst-mobile-tabs[data-builtin="true"] {
+    position: static;
+    margin-top: auto;
+    box-shadow: none;
+  }
+  html[data-role-mobile="teacher"] .gb-portal:has(.gb-mobile-tabs[data-builtin="true"]) .app-main,
+  html[data-role-mobile="institution_admin"] .inst-portal:has(.inst-mobile-tabs[data-builtin="true"]) .app-main {
+    padding-bottom: 0;
+  }
+}
