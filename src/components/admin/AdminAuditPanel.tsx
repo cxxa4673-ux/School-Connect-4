@@ -143,7 +143,7 @@ export const AdminAuditPanel: React.FC = () => {
 
   return (
     <div className="space-y-5" data-testid="admin-audit-panel">
-      <section className="relative isolate overflow-hidden rounded-3xl border border-blue-400/15 bg-gradient-to-br from-blue-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
+      <section className="relative isolate overflow-hidden rounded-3xl border border-indigo-400/15 bg-gradient-to-br from-indigo-500/15 via-slate-900 to-slate-950 p-5 sm:p-7">
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div className="max-w-3xl">
             <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-indigo-200"><FileClock className="h-3.5 w-3.5" />SECURITY & GOVERNANCE</p>

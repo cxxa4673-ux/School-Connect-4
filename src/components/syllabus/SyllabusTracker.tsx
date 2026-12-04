@@ -466,7 +466,7 @@ export const SyllabusTracker: React.FC = () => {
                 </div>
                 <div className="w-full bg-slate-800 h-2 rounded-full overflow-hidden">
                   <div
-                    className="bg-emerald-500 h-full rounded-full transition-[width] duration-300"
+                    className="bg-emerald-500 h-full rounded-full transition-all duration-300"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -556,7 +556,7 @@ export const SyllabusTracker: React.FC = () => {
                       </div>
                       <div className="w-full bg-slate-800 h-1.5 rounded-full overflow-hidden">
                         <div
-                          className="bg-emerald-500 h-full rounded-full transition-[width] duration-300"
+                          className="bg-emerald-500 h-full rounded-full transition-all duration-300"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -1672,7 +1672,7 @@ export const SyllabusTracker: React.FC = () => {
                   type="button"
                   disabled={chapterBusy}
                   onClick={handleSaveChapter}
-                  className="px-5 py-2 bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold rounded-xl shadow-md"
+                  className="px-5 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold rounded-xl shadow-md"
                 >
                   {chapterBusy ? 'Publishing…' : editingChapterId ? 'Save Changes' : 'Publish Chapter'}
                 </Button>
@@ -1785,9 +1785,9 @@ export const SyllabusTracker: React.FC = () => {
             <span className="text-xs text-slate-400 block">
               {selectedClass !== 'All' || selectedSubject !== 'All' ? 'Filtered Preparedness' : 'Overall Preparedness'}
             </span>
-            <span className="text-2xl font-black text-blue-300">{syllabusPercent}%</span>
+            <span className="text-2xl font-black text-indigo-300">{syllabusPercent}%</span>
           </div>
-          <div className="w-12 h-12 rounded-full border-4 border-blue-500 flex items-center justify-center font-bold text-xs text-white">
+          <div className="w-12 h-12 rounded-full border-4 border-indigo-500 flex items-center justify-center font-bold text-xs text-white">
             {completedTopics}/{totalTopics}
           </div>
         </div>
@@ -1827,7 +1827,7 @@ export const SyllabusTracker: React.FC = () => {
             key={sub}
             wrap
             onClick={() => setSelectedSubject(sub as SubjectName | 'All')}
-            className={`max-w-full px-4 py-2 rounded-xl transition-[color,background-color,border-color,box-shadow,transform,opacity] active:scale-95 min-h-[38px] ${
+            className={`max-w-full px-4 py-2 rounded-xl transition-all active:scale-95 min-h-[38px] ${
               selectedSubject === sub
                 ? 'bg-blue-600 text-white font-bold shadow-sm'
                 : 'bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-slate-200 border border-slate-800'
@@ -1869,7 +1869,7 @@ export const SyllabusTracker: React.FC = () => {
           return (
             <div
               key={ch.id}
-              className={`rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 shadow-sm ${
+              className={`rounded-2xl border transition-all duration-200 shadow-sm ${
                 isExpanded ? 'bg-slate-900 border-indigo-500/50 ring-1 ring-indigo-500/20' : 'bg-slate-900/90 border-slate-800 hover:border-slate-700'
               }`}
             >
@@ -1920,7 +1920,7 @@ export const SyllabusTracker: React.FC = () => {
                     <span className="font-mono font-bold text-xs text-indigo-400 block">{pct}%</span>
                     <div className="w-16 sm:w-24 bg-slate-800 h-1.5 rounded-full overflow-hidden mt-1">
                       <div
-                        className="bg-indigo-500 h-full rounded-full transition-[width] duration-300 shadow-sm shadow-indigo-500/50"
+                        className="bg-indigo-500 h-full rounded-full transition-all duration-300 shadow-sm shadow-indigo-500/50"
                         style={{ width: `${pct}%` }}
                       />
                     </div>

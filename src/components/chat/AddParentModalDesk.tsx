@@ -229,7 +229,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
               <div
                 key={item.id}
                 id={`parent-card-${item.id}`}
-                className="bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--brand)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-colors"
+                className="bg-[var(--bg)] border border-[var(--line)] hover:border-[var(--brand)] rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all shadow-xs hover:shadow-sm"
               >
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   {/* Parent Avatar */}

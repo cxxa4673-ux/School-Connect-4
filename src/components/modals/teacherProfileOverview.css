@@ -63,7 +63,7 @@
   gap: 6px;
   margin-bottom: 4px;
   color: var(--gb-primary);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: .12em;
 }
@@ -100,7 +100,7 @@
   border-radius: 999px;
   background: var(--gb-surface-2);
   color: var(--gb-muted);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 700;
 }
 .teacher-profile-edit,
@@ -144,7 +144,7 @@
 .teacher-profile-id-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 .teacher-profile-label {
   color: var(--gb-muted);
-  font-size: 12px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -166,7 +166,7 @@
 }
 .teacher-profile-section-heading > span {
   color: var(--gb-primary);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -195,7 +195,7 @@
   background: var(--gb-primary-soft);
   color: var(--gb-primary);
 }
-.teacher-profile-detail-label { align-self: end; color: var(--gb-muted); font-size: 12px; font-weight: 700; }
+.teacher-profile-detail-label { align-self: end; color: var(--gb-muted); font-size: 10px; font-weight: 700; }
 .teacher-profile-detail strong {
   min-width: 0;
   color: var(--gb-ink);
@@ -231,7 +231,7 @@
   background: var(--gb-bg);
   color: var(--gb-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 750;
   cursor: pointer;
 }

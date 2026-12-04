@@ -234,10 +234,8 @@ describe('design system — tokens are still the only scale', () => {
           `\\.text-${name}-100(?:,\\s*\\.text-[a-z0-9-]+)*\\s*\\{\\s*color:\\s*var\\(--sc-accent-${token}\\);`,
         ));
         // Opacity variants are also overridden on light surfaces, where the
-        // original pale -100 colors had insufficient contrast. The light scope
-        // is `html.light` OR `.sc-light-skin`: the sign-in page is a light
-        // surface that must stay light while the app shell is dark.
-        const lightOpacityStart = css.indexOf(`:where(html.light, .sc-light-skin) [class^="text-${name}-100/"]`);
+        // original pale -100 colors had insufficient contrast.
+        const lightOpacityStart = css.indexOf(`:where(html.light) [class^="text-${name}-100/"]`);
         expect(lightOpacityStart).toBeGreaterThanOrEqual(0);
         const lightOpacityEnd = css.indexOf('}', lightOpacityStart);
         expect(css.slice(lightOpacityStart, lightOpacityEnd)).toContain(`color: var(--sc-accent-${token})`);
@@ -246,7 +244,7 @@ describe('design system — tokens are still the only scale', () => {
     }
 
     const darkBlock = css.match(/:root\s*\{[^}]*--sc-accent-blue:[^}]*\}/s)?.[0] || '';
-    const lightBlock = css.match(/html\.light\s*,\s*\.sc-light-skin\s*\{[^}]*--sc-accent-blue:[^}]*\}/s)?.[0] || '';
+    const lightBlock = css.match(/html\.light\s*\{[^}]*--sc-accent-blue:[^}]*\}/s)?.[0] || '';
     const darkRamp = extractAccentRamp(darkBlock);
     const lightRamp = extractAccentRamp(lightBlock);
     expect(Object.keys(darkRamp)).toHaveLength(6);
@@ -259,22 +257,6 @@ describe('design system — tokens are still the only scale', () => {
       expect(contrastRatio(darkRamp[token], '#0f172a')).toBeGreaterThanOrEqual(4.5);
       expect(contrastRatio(lightRamp[token], '#ffffff')).toBeGreaterThanOrEqual(4.5);
     }
-  });
-
-  it('scopes every light remap to html.light AND .sc-light-skin', () => {
-    // The sign-in page is a light surface that has to stay light while the app
-    // shell is dark, so the light remap is also available as a scope class.
-    // A remap that only lists `html.light` silently leaves that surface on the
-    // dark palette (its pale notices rendered at 1.02–1.36:1).
-    expect(css).toMatch(/:is\(html\.light, \.sc-light-skin\)/);
-    expect(css).toMatch(/:where\(html\.light, \.sc-light-skin\)/);
-    // No remap may be left on the document element alone. (Bare `html.light …`
-    // rules are fine and deliberate: they target the shell's scrollbar and
-    // admin tiles, which the sign-in subtree never contains.)
-    expect(css).not.toMatch(/:is\(html\.light\)/);
-    expect(css).not.toMatch(/:where\(html\.light\)/);
-    // …and the page that uses the scope really does carry the class.
-    expect(read('src/components/auth/LoginPage.tsx')).toContain('sc-light-skin');
   });
 
   it('keeps admin accent labels opaque so light-theme contrast does not collapse', () => {

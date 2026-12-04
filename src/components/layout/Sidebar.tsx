@@ -494,7 +494,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
       <aside
         id={sidebarId}
         data-sidebar-role={currentUser.role}
-        className={`role-sidebar role-sidebar--${currentUser.role} shrink-0 bg-slate-900 text-slate-300 flex flex-col justify-between select-none z-40 overflow-hidden transition-[transform,width,opacity] duration-300 ease-in-out ${
+        className={`role-sidebar role-sidebar--${currentUser.role} shrink-0 bg-slate-900 text-slate-300 flex flex-col justify-between select-none z-40 overflow-hidden transition-all duration-300 ease-in-out ${
           // Mobile classes (60% width drawer overlay, leaving 40% open for backdrop)
           isSidebarOpen
             ? 'fixed inset-y-0 left-0 w-[60vw] max-w-[280px] min-w-[220px] shadow-2xl border-r border-slate-800 translate-x-0'
@@ -587,7 +587,7 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
 
           {/* Quick Role Switcher in Sidebar (Demo Mode only — hidden for real users) */}
           {canSwitchRoles() && isDemoUser(currentUser) && !inDemoLens && (
-            <div className="pt-2 border-t border-slate-700/60 space-y-1.5">
+            <div className="p-2 rounded-xl bg-slate-900/90 border border-slate-700/60 space-y-1.5">
               <div className="flex items-center justify-between px-1">
                 <h2 className="text-xs font-bold text-slate-400 flex items-center gap-1">
                   <Sparkles className="w-3 h-3 text-cyan-400" aria-hidden="true" />
@@ -597,11 +597,8 @@ export const Sidebar: React.FC<{ sidebarId?: string }> = ({ sidebarId = 'core-na
               </div>
               {/* 4 roles × the shared vocabulary: the current role is `primary`,
                   the other three are `ghost` — so the switcher costs the page two
-                  styles, not five. Role accents stay on the icons.
-                  Two rows of two, never four across: the drawer is 220–280 px
-                  and the desktop rail 256 px, so a four-column grid left ~27 px
-                  for the label and "Student" wrapped one letter per line. */}
-              <div className="grid grid-cols-2 gap-1">
+                  styles, not five. Role accents stay on the icons. */}
+              <div className="grid grid-cols-4 gap-1">
                 {[
                   { id: 'student' as const, label: 'Student', icon: GraduationCap },
                   { id: 'parent' as const, label: 'Parent', icon: Users },

@@ -288,7 +288,7 @@ export const Navbar: React.FC = () => {
           >
             {/* Logo Icon with glowing ring and role accent */}
             <div className="relative">
-              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25 border border-white/20 group-hover:scale-105 group-hover:shadow-blue-500/40 transition-[transform,box-shadow] duration-200 shrink-0">
+              <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-tr from-cyan-500 via-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25 border border-white/20 group-hover:scale-105 group-hover:shadow-blue-500/40 transition-all duration-200 shrink-0">
                 <GraduationCap className="w-5 h-5 transition-transform duration-200 group-hover:rotate-[-6deg]" />
               </div>
               {/* Role Status Dot on Logo */}

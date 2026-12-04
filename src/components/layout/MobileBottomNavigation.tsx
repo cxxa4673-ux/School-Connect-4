@@ -53,7 +53,7 @@ export const MobileBottomNavigation: React.FC = () => {
     <nav
       id="mobile-bottom-navigation-bar"
       aria-label="Mobile Navigation"
-      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none"
+      className="fixed bottom-0 inset-x-0 z-40 md:hidden bg-slate-950/95 backdrop-blur-xl border-t border-slate-800/80 px-1 py-1 flex items-end justify-stretch gap-0.5 shadow-2xl safe-area-pb select-none transition-all duration-300"
     >
       {/* 1. HOME TAB */}
       {/* the bar's own tabs are the same Button
@@ -144,7 +144,7 @@ export const MobileBottomNavigation: React.FC = () => {
         aria-label="Open Connect AI Mentor"
       >
         {/* Glow Ring */}
-        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] flex items-center justify-center text-[var(--ai-on-brand)] shadow-md shadow-[var(--ai-brand)]/25 ring-2 ring-slate-950 group-hover:scale-105 transition-transform duration-200 border border-white/40">
+        <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] flex items-center justify-center text-[var(--ai-on-brand)] shadow-md shadow-[var(--ai-brand)]/25 ring-2 ring-slate-950 group-hover:scale-105 transition-all duration-200 border border-white/40">
           <Sparkles className="w-6 h-6" />
         </div>
         <span className="mt-0.5 text-xs font-bold tracking-tight text-[var(--ai-brand)]">

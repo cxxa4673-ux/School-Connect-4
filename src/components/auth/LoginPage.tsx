@@ -279,7 +279,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
     <div
       className={compact
         ? 'min-h-[62vh] bg-slate-950 text-slate-100 flex flex-col items-center justify-center px-4 sm:px-6 pt-6 pb-[max(1.5rem,env(safe-area-inset-bottom))] font-sans relative overflow-hidden'
-        : 'school-login-page school-login-v08 sc-light-skin relative overflow-hidden'}
+        : 'school-login-page school-login-v08 relative overflow-hidden'}
     >
       <div className={compact ? 'w-full max-w-md relative z-10' : 'school-login-shell relative z-10'}>
       {/* Brand column. SEO: the public landing that wraps this card owns the
@@ -575,7 +575,7 @@ export const LoginPage: React.FC<{ brandHeadingLevel?: 1 | 2; compact?: boolean 
                 <Sparkles className="h-4 w-4 text-amber-300" />
                 <div>
                   <p className="text-xs font-bold text-amber-200">Development mock school</p>
-                  <p className="text-xs text-amber-200">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
+                  <p className="text-xs text-amber-200/70">Choose a connected profile to preview. Production me ye panel nahi aata.</p>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-2">

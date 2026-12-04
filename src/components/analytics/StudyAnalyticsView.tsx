@@ -504,7 +504,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
             >
               {focusedPaperStatus.correct > 0 && (
                 <div
-                  className="h-full rounded-full bg-emerald-500 transition-[width]"
+                  className="h-full rounded-full bg-emerald-500 transition-all"
                   style={{
                     width: `${
                       focusedPaperStatus.total
@@ -516,7 +516,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
               )}
               {focusedPaperStatus.wrong > 0 && (
                 <div
-                  className="h-full rounded-full bg-rose-500 transition-[width]"
+                  className="h-full rounded-full bg-rose-500 transition-all"
                   style={{
                     width: `${
                       focusedPaperStatus.total
@@ -860,7 +860,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
                         {d.minutes}m
                       </div>
                       <div
-                        className={`w-full rounded-t ${d.minutes > 0 ? 'bg-gradient-to-t from-blue-600 to-blue-400' : 'bg-slate-800'}`}
+                        className={`w-full rounded-t ${d.minutes > 0 ? 'bg-gradient-to-t from-indigo-600 to-cyan-400' : 'bg-slate-800'}`}
                         style={{ height: `${Math.max(3, h)}%` }}
                       />
                       <span className="text-xs text-slate-500 font-mono">{d.day.slice(8)}</span>
@@ -889,7 +889,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
                           <span className="text-slate-500 font-mono">{formatMinutes(minutes)} • {pct}%</span>
                         </div>
                         <div className="h-1.5 rounded-full bg-slate-700">
-                          <div className="h-1.5 rounded-full bg-gradient-to-r from-blue-600 to-blue-400" style={{ width: `${pct}%` }} />
+                          <div className="h-1.5 rounded-full bg-gradient-to-r from-indigo-500 to-cyan-400" style={{ width: `${pct}%` }} />
                         </div>
                       </div>
                     );
@@ -1146,7 +1146,7 @@ export const StudyAnalyticsView: React.FC<{ initialRequest?: AnalyticsOpenReques
                       <span className="w-8 text-xs text-slate-400 font-semibold">{weekdayLabel(d).slice(0, 3)}</span>
                       <div className="flex-1 h-2 rounded-full bg-slate-700 overflow-hidden">
                         <div
-                          className={`h-2 rounded-full ${m > 0 && d === (patterns.bestDay?.weekday ?? -1) ? 'bg-emerald-400' : 'bg-gradient-to-r from-blue-600 to-blue-400'}`}
+                          className={`h-2 rounded-full ${m > 0 && d === (patterns.bestDay?.weekday ?? -1) ? 'bg-emerald-400' : 'bg-gradient-to-r from-indigo-500 to-purple-500'}`}
                           style={{ width: `${(m / maxWeekday) * 100}%` }}
                         />
                       </div>

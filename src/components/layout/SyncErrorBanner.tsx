@@ -100,7 +100,7 @@ export function SyncErrorBanner(): React.ReactElement | null {
     <div
       role="status"
       aria-live="polite"
-      className="mx-4 sm:mx-6 lg:mx-8 mt-2 flex items-center gap-2.5 rounded-lg border border-[var(--pal-line-2)] bg-[var(--pal-warn-soft)] px-3 py-1.5 text-xs text-[var(--pal-warn)]"
+      className="mx-4 sm:mx-6 lg:mx-8 mt-2 flex items-center gap-2.5 rounded-lg border border-amber-500/40 bg-amber-950/40 px-3 py-1.5 text-xs text-amber-200"
     >
       <span aria-hidden="true">⚠️</span>
       <p className="min-w-0 flex-1 truncate">
@@ -110,7 +110,7 @@ export function SyncErrorBanner(): React.ReactElement | null {
         cached. Your work is safe on this device.
       </p>
       <Button variant="ghost" onClick={handleRetry} loading={retrying}>
-        <span className="text-[var(--pal-warn)]">Retry</span>
+        <span className="text-amber-200">Retry</span>
       </Button>
     </div>
   );

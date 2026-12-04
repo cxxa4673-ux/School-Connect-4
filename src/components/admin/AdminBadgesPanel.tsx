@@ -131,7 +131,7 @@ export const AdminBadgesPanel: React.FC = () => {
         <div className="space-y-2">
           {rows.map((row) => (
             <div key={row.id} className="rounded-2xl bg-slate-900 border border-slate-800 p-3.5 flex items-center gap-3 flex-wrap">
-              <div className="w-10 h-10 rounded-xl bg-blue-600 flex items-center justify-center font-extrabold text-white text-xs">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 via-purple-500 to-pink-500 flex items-center justify-center font-extrabold text-white text-xs">
                 {(row.name || '?').slice(0, 2).toUpperCase()}
               </div>
               <div className="flex-1 min-w-[180px]">

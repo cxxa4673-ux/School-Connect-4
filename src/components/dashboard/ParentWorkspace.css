@@ -1,68 +1,64 @@
-/* One product, one palette (design audit 2026-12-03): the parent portal no longer
- * carries a cream/amber skin of its own. Every value below is the app's slate
- * neutral ramp and blue accent (see src/index.css), so switching role keeps the
- * same surfaces, ink and accent. Layout and density are unchanged. */
-.parent-workspace{background:#dce4ee;color:#0f172a;min-height:100%;padding:24px 28px 44px;}.parent-workspace-top{max-width:1200px;margin:0 auto 20px;display:flex;align-items:center;gap:10px}.parent-workspace-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.parent-workspace-notifications{max-width:1200px;margin:0 auto 20px}.parent-embedded{max-width:1200px;margin:auto;min-width:0}.parent-embedded h1:not(.sr-only){font-family:var(--font-display);letter-spacing:-.025em}.parent-workspace-chat{display:flex;flex-direction:column;height:100%;min-height:0;padding-bottom:18px}.parent-workspace-chat .parent-embedded{width:100%;flex:1;min-height:0;border-radius:16px;overflow:hidden;border:1px solid #e4ebf3}.parent-workspace-chat .parent-workspace-top{width:100%;flex:none}
-html.dark .parent-workspace{background:#020617;color:#f8fafc}html.dark .parent-workspace-chat .parent-embedded{border-color:#1e293b}
+.parent-workspace{background:#faf6f0;color:#1e1b18;min-height:100%;padding:24px 28px 44px;font-family:Inter,system-ui,sans-serif}.parent-workspace-top{max-width:1200px;margin:0 auto 20px;display:flex;align-items:center;gap:10px}.parent-workspace-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.parent-workspace-notifications{max-width:1200px;margin:0 auto 20px}.parent-embedded{max-width:1200px;margin:auto;min-width:0}.parent-embedded h1:not(.sr-only){font-family:Georgia,serif;letter-spacing:-.025em}.parent-workspace-chat{display:flex;flex-direction:column;height:100%;min-height:0;padding-bottom:18px}.parent-workspace-chat .parent-embedded{width:100%;flex:1;min-height:0;border-radius:16px;overflow:hidden;border:1px solid #eae1d3}.parent-workspace-chat .parent-workspace-top{width:100%;flex:none}
+html.dark .parent-workspace{background:#101921;color:#f5f1e9}html.dark .parent-workspace-chat .parent-embedded{border-color:#34414a}
 /* Light parent skin for existing shared components; no role or data changes. */
-html.light .parent-embedded :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-900\/80,.bg-slate-900\/70,.bg-slate-900\/60,.bg-slate-900\/50,.bg-slate-950\/70,.bg-slate-950\/60,.bg-slate-950\/50,.bg-slate-950\/40,.bg-slate-800\/80,.bg-slate-800\/70,.bg-slate-800\/60,.bg-slate-800\/50){background-color:#fff;color:#0f172a}
-html.light .parent-embedded :is(.bg-gradient-to-r,.bg-gradient-to-br){background-image:none;background-color:#fff;color:#0f172a}
-html.light .parent-embedded :is(.border-slate-800,.border-slate-800\/80,.border-slate-800\/70,.border-slate-800\/60,.border-slate-700,.border-slate-700\/80,.border-slate-700\/60,.border-slate-700\/50){border-color:#e4ebf3}
-html.light .parent-embedded :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:#47566b}
-html.light .parent-embedded :is(h1,h2,h3,h4,p,span,div,label,strong,th,td).text-white{color:#0f172a}
-html.light .parent-embedded :is(.text-emerald-200,.text-emerald-300,.text-emerald-400){color:#047857}html.light .parent-embedded :is(.text-blue-200,.text-blue-300,.text-blue-400,.text-indigo-200,.text-indigo-300,.text-indigo-400){color:#1d4ed8}html.light .parent-embedded :is(.text-amber-200,.text-amber-300,.text-amber-400){color:#b45309}
-html.light .parent-embedded input:not([type=checkbox]):not([type=radio]),html.light .parent-embedded textarea,html.light .parent-embedded select{background:#ffffff;color:#0f172a;border-color:#b4c3d5}
-html.light .parent-workspace-top button[data-variant=secondary]{background:white;border-color:#e4ebf3;color:#0f172a}html.light .parent-workspace-top button[data-variant=ghost]{color:#0f172a}
-html.light .parent-embedded button[data-variant=ghost]{color:#1e293b}html.light .parent-embedded button[data-variant=secondary]{background:#dce4ee;border-color:#e4ebf3;color:#0f172a}
+html.light .parent-embedded :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-900\/80,.bg-slate-900\/70,.bg-slate-900\/60,.bg-slate-900\/50,.bg-slate-950\/70,.bg-slate-950\/60,.bg-slate-950\/50,.bg-slate-950\/40,.bg-slate-800\/80,.bg-slate-800\/70,.bg-slate-800\/60,.bg-slate-800\/50){background-color:#fff;color:#292524}
+html.light .parent-embedded :is(.bg-gradient-to-r,.bg-gradient-to-br){background-image:none;background-color:#fff;color:#292524}
+html.light .parent-embedded :is(.border-slate-800,.border-slate-800\/80,.border-slate-800\/70,.border-slate-800\/60,.border-slate-700,.border-slate-700\/80,.border-slate-700\/60,.border-slate-700\/50){border-color:#eae1d3}
+html.light .parent-embedded :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:#57534e}
+html.light .parent-embedded :is(h1,h2,h3,h4,p,span,div,label,strong,th,td).text-white{color:#292524}
+html.light .parent-embedded :is(.text-emerald-200,.text-emerald-300,.text-emerald-400){color:#21764a}html.light .parent-embedded :is(.text-blue-200,.text-blue-300,.text-blue-400,.text-indigo-200,.text-indigo-300,.text-indigo-400){color:#315d95}html.light .parent-embedded :is(.text-amber-200,.text-amber-300,.text-amber-400){color:#956018}
+html.light .parent-embedded input:not([type=checkbox]):not([type=radio]),html.light .parent-embedded textarea,html.light .parent-embedded select{background:#fdfbf7;color:#292524;border-color:#e6dacc}
+html.light .parent-workspace-top button[data-variant=secondary]{background:white;border-color:#eae1d3;color:#292524}html.light .parent-workspace-top button[data-variant=ghost]{color:#292524}
+html.light .parent-embedded button[data-variant=ghost]{color:#44403c}html.light .parent-embedded button[data-variant=secondary]{background:#faf6f0;border-color:#eae1d3;color:#292524}
 html.light .parent-embedded button[data-variant=ghost][class*="bg-blue-600"],html.light .parent-embedded button[data-variant=ghost][class*="bg-emerald-600"],html.light .parent-embedded button[data-variant=ghost][class*="bg-indigo-600"]{color:white}
 @media(max-width:700px){.parent-workspace{padding:16px 14px 32px}.parent-workspace-top{flex-wrap:wrap}.parent-workspace-actions{gap:2px}.parent-workspace-chat{padding-bottom:12px}.parent-workspace-chat .parent-embedded{min-height:0}}
-html.light .parent-profile-dialog{background:#fff;border-color:#e4ebf3;color:#0f172a;max-width:760px}html.dark .parent-profile-dialog{max-width:760px}
-html.light .parent-profile-dialog :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-950\/40,.bg-slate-900\/70,.bg-slate-800\/70){background-color:#dce4ee;color:#0f172a}
-html.light .parent-profile-dialog :is(.border-slate-800,.border-slate-700,.border-slate-700\/60){border-color:#e4ebf3}
-html.light .parent-profile-dialog :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:#47566b}
-html.light .parent-profile-dialog :is(h1,h2,h3,h4,p,span,div,label,strong).text-white{color:#0f172a}
-html.light .parent-profile-dialog :is(.text-emerald-200,.text-emerald-300,.text-emerald-400){color:#047857}
-html.light .parent-profile-dialog input:not([type=checkbox]):not([type=radio]),html.light .parent-profile-dialog textarea,html.light .parent-profile-dialog select{background:#fff;color:#0f172a;border-color:#b4c3d5}
-html.light .parent-profile-dialog button[data-variant=secondary]{background:#dce4ee;border-color:#e4ebf3;color:#0f172a}html.light .parent-profile-dialog button[data-variant=ghost]{color:#1e293b}
-html.light .parent-embedded button[class*="bg-indigo-500/20"]{color:#4338ca}
+html.light .parent-profile-dialog{background:#fff;border-color:#eae1d3;color:#292524;max-width:760px}html.dark .parent-profile-dialog{max-width:760px}
+html.light .parent-profile-dialog :is(.bg-slate-950,.bg-slate-900,.bg-slate-800,.bg-slate-950\/40,.bg-slate-900\/70,.bg-slate-800\/70){background-color:#faf6f0;color:#292524}
+html.light .parent-profile-dialog :is(.border-slate-800,.border-slate-700,.border-slate-700\/60){border-color:#eae1d3}
+html.light .parent-profile-dialog :is(.text-slate-100,.text-slate-200,.text-slate-300,.text-slate-400,.text-slate-500){color:#57534e}
+html.light .parent-profile-dialog :is(h1,h2,h3,h4,p,span,div,label,strong).text-white{color:#292524}
+html.light .parent-profile-dialog :is(.text-emerald-200,.text-emerald-300,.text-emerald-400){color:#21764a}
+html.light .parent-profile-dialog input:not([type=checkbox]):not([type=radio]),html.light .parent-profile-dialog textarea,html.light .parent-profile-dialog select{background:#fff;color:#292524;border-color:#e6dacc}
+html.light .parent-profile-dialog button[data-variant=secondary]{background:#faf6f0;border-color:#eae1d3;color:#292524}html.light .parent-profile-dialog button[data-variant=ghost]{color:#44403c}
+html.light .parent-embedded button[class*="bg-indigo-500/20"]{color:#3d347a}
 .parent-workspace-chat img{overflow:hidden;text-indent:-9999px;color:transparent}
-html.light .parent-profile-overview[data-profile-theme=light]{--pp-bg:#dce4ee;--pp-card:#fff;--pp-raised:#ffffff;--pp-ink:#0f172a;--pp-muted:#47566b;--pp-subtle:#47566b;--pp-line:#e4ebf3;--pp-accent:#1d4ed8;--pp-accent-ink:#1d4ed8;--pp-accent-soft:#dbeafe}
-html.light .parent-profile-overview .parent-profile-edit,html.light .parent-profile-overview .parent-profile-edit span{color:#1d4ed8}
+html.light .parent-profile-overview[data-profile-theme=light]{--pp-bg:#faf6f0;--pp-card:#fff;--pp-raised:#fdfbf7;--pp-ink:#292524;--pp-muted:#78716c;--pp-subtle:#57534e;--pp-line:#eae1d3;--pp-accent:#a66a19;--pp-accent-ink:#7c4d12;--pp-accent-soft:#fbead2}
+html.light .parent-profile-overview .parent-profile-edit,html.light .parent-profile-overview .parent-profile-edit span{color:#7c4d12}
 .parent-profile-overview img{overflow:hidden;text-indent:-9999px;color:transparent}
-html.light .parent-profile-overview .parent-profile-edit svg{color:#1d4ed8}
+html.light .parent-profile-overview .parent-profile-edit svg{color:#7c4d12}
 html.light .parent-profile-dialog button[class*="bg-blue-600"] :is(span,svg){color:white}
 
 .parent-result-actions{flex-wrap:wrap}.parent-result-actions button{flex:none}
 .parent-syllabus-count{min-width:60px;width:60px;height:60px}
 @media(max-width:700px){.parent-child-select{align-items:flex-start;flex-direction:column;min-width:0;width:100%}.parent-child-choices{flex-wrap:wrap;min-width:0;width:100%}.parent-child-choices button{max-width:100%;white-space:normal;overflow-wrap:anywhere}}
-.parent-syllabus-count{min-width:68px;width:68px;height:68px;font-size:12px}
+.parent-syllabus-count{min-width:68px;width:68px;height:68px;font-size:10px}
 
 /* Parent treatment for the shared study tools and community views. Their
    components and actions remain the same; only this role's chrome is skinned. */
 .parent-workspace[data-parent-view="ai-tools"] .ai-tools-header{padding:4px 0 10px}
-.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header h1{font:700 32px/1.2 var(--font-display);letter-spacing:-.025em}
+.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header h1{font:700 32px/1.2 Georgia,serif;letter-spacing:-.025em}
 .parent-workspace[data-parent-view="ai-tools"] .ai-tools-header p{font-size:14px}
-.parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{border-radius:18px;box-shadow:0 6px 22px #0f172a08}
-.parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{border:1px solid #e4ebf3;background:#fff;color:#0f172a;box-shadow:0 4px 14px #0f172a08}
-.parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]{background:#dbeafe;border-color:#93c5fd}
-.parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]>span:first-child{--tw-ring-color:#3b82f6}
-.parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p{color:#47566b}
-.parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.font-bold{color:#0f172a}
-html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{background:#0f172a;border-color:#1e293b;color:#f8fafc}
-html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]{background:#172554;border-color:#3b82f6}
-html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p{color:#94a3b8}
-html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.font-bold{color:#f8fafc}
-html.light .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#eff6ff;border-color:#bfdbfe}
-html.dark .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#0f172a;border-color:#334155}
+.parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{border-radius:18px;box-shadow:0 6px 22px #1e1b1808}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{border:1px solid #eae1d3;background:#fff;color:#292524;box-shadow:0 4px 14px #1e1b1808}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]{background:#fbeedb;border-color:#d6a45a}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]>span:first-child{--tw-ring-color:#cf9b52}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p{color:#57534e}
+.parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.font-bold{color:#292524}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{background:#1a2732;border-color:#34414a;color:#f5f1e9}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool][aria-pressed="true"]{background:#433526;border-color:#a57942}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p{color:#bbc4c9}
+html.dark .parent-workspace[data-parent-view="ai-tools"] [data-study-tool] p.font-bold{color:#f5f1e9}
+html.light .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#fbf0de;border-color:#edd7b2}
+html.dark .parent-workspace[data-parent-view="ai-tools"] .ai-study-intro{background:#26323a;border-color:#46525a}
 @media(max-width:700px){.parent-workspace[data-parent-view="ai-tools"] .ai-tools-header h1{font-size:27px}.parent-workspace[data-parent-view="ai-tools"] [data-study-tool]{min-width:0}}
 /* The messenger fills the parent's content pane; the role navigation remains visible. */
 .parent-page-chat { display:flex; min-height:0; overflow:hidden; }
 .parent-page-chat .parent-workspace-chat { width:100%; flex:1; min-height:0; padding:12px 16px 16px; }
 .parent-page-chat .parent-workspace-chat .parent-workspace-top { max-width:none; margin-bottom:10px; }
 .parent-page-chat .parent-workspace-chat .parent-embedded { max-width:none; margin:0; }
-html.light .parent-workspace-chat .student-secondary.shared-secondary--parent #chat-sidebar-column [aria-current=true] { background:#dbeafe; border-color:#93c5fd; }
-html.dark .parent-workspace-chat .student-secondary.shared-secondary--parent #chat-sidebar-column [aria-current=true] { background:#172554; border-color:#3b82f6; }
-.parent-workspace-chat #doubt-chat-system-container .bg-indigo-600.text-white { background:#1d4ed8; color:#fff !important; }
+html.light .parent-workspace-chat .student-secondary.shared-secondary--parent #chat-sidebar-column [aria-current=true] { background:#fbead2; border-color:#d8ae73; }
+html.dark .parent-workspace-chat .student-secondary.shared-secondary--parent #chat-sidebar-column [aria-current=true] { background:#433526; border-color:#a57942; }
+.parent-workspace-chat #doubt-chat-system-container .bg-indigo-600.text-white { background:#92601b; color:#fff !important; }
 .parent-workspace-chat #doubt-chat-system-container .bg-indigo-600.text-white :is(p,span) { color:#fff; }
-.parent-workspace-chat #doubt-chat-system-container button#send-message-btn { background:#1d4ed8; border-color:#1d4ed8; color:white; }
+.parent-workspace-chat #doubt-chat-system-container button#send-message-btn { background:#92601b; border-color:#92601b; color:white; }
 @media(max-width:700px){.parent-page-chat .parent-workspace-chat{padding:8px 8px 10px}.parent-page-chat .parent-workspace-chat .parent-workspace-top{margin-bottom:6px}}

@@ -198,7 +198,7 @@ export function renderAiBlocks(blocks: AiBlock[], tone: AiBodyTone = 'auto'): Re
                 {block.lang}
               </div>
             )}
-            <pre className="overflow-x-auto p-3 font-mono text-[12px] leading-relaxed">{block.code}</pre>
+            <pre className="overflow-x-auto p-3 font-mono text-[11.5px] leading-relaxed">{block.code}</pre>
           </div>
         );
 

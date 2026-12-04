@@ -108,7 +108,7 @@ const AI_SEND_ICON =
   'shadow-[var(--ai-brand)]/25 transition hover:bg-[var(--ai-brand)] disabled:bg-[var(--ai-surface-3)] disabled:text-[var(--ai-muted)] ' +
   'disabled:shadow-none';
 const AI_LAUNCHER =
-  'group relative grid h-16 w-16 shrink-0 place-items-center rounded-full border border-white/50 bg-gradient-to-br from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] p-0 text-[var(--ai-on-brand)] shadow-2xl shadow-[var(--ai-brand)]/25 transition-transform duration-200 hover:scale-105 active:scale-95 focus-visible:ring-4 focus-visible:ring-[var(--ai-brand)]/40';
+  'group relative grid h-16 w-16 shrink-0 place-items-center rounded-full border border-white/50 bg-gradient-to-br from-[var(--ai-brand-fill)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] p-0 text-[var(--ai-on-brand)] shadow-2xl shadow-[var(--ai-brand)]/25 transition-all duration-200 hover:-translate-y-1 hover:scale-105 hover:from-[var(--ai-brand)] hover:via-[var(--ai-brand)] hover:to-[var(--ai-brand-strong)] hover:shadow-[var(--ai-brand)]/40 active:scale-95 focus-visible:ring-4 focus-visible:ring-[var(--ai-brand)]/40';
 const AI_IMAGE_CLOSE =
   'absolute right-3 top-3 z-10 grid h-11 w-11 place-items-center rounded-full bg-black/60 text-[#fdf8ec] transition hover:bg-black/80';
 
@@ -1132,7 +1132,7 @@ export const ConnectAIAssistant: React.FC = () => {
                 friendly chat icon instead of a floating rectangular CTA. */}
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute -inset-1 rounded-full bg-[var(--ai-brand)] opacity-70 blur-md transition-opacity duration-200 group-hover:opacity-100 motion-reduce:animate-none animate-pulse"
+              className="pointer-events-none absolute -inset-1 rounded-full bg-gradient-to-r from-[var(--ai-brand)] via-[var(--ai-brand)] to-[var(--ai-brand-strong)] opacity-70 blur-md transition-opacity duration-200 group-hover:opacity-100 motion-reduce:animate-none animate-pulse"
             />
             <span
               aria-hidden="true"
@@ -1167,7 +1167,7 @@ export const ConnectAIAssistant: React.FC = () => {
             id="ai-mentor-sheet"
             data-ai-role={currentUser?.role ?? 'student'}
             onPaste={handlePaste}
-            className={`ai-sheet ai-theme fixed inset-y-0 right-0 z-[60] bg-[var(--ai-bg)] shadow-2xl flex flex-col justify-between select-none overflow-hidden transition-[width] duration-300 font-sans border-l border-[var(--ai-line)] ${
+            className={`ai-sheet ai-theme fixed inset-y-0 right-0 z-[60] bg-[var(--ai-bg)] shadow-2xl flex flex-col justify-between select-none overflow-hidden transition-all duration-300 font-sans border-l border-[var(--ai-line)] ${
               isExpandedWidth
                 ? 'w-full sm:w-[680px] md:w-[760px] lg:w-[860px]'
                 : 'w-full sm:w-[480px] md:w-[520px] lg:w-[560px]'
@@ -2082,9 +2082,9 @@ export const ConnectAIAssistant: React.FC = () => {
                       <div className="p-4 rounded-2xl bg-[var(--ai-surface)] border border-[var(--ai-brand)]/40 text-[var(--ai-ink)] space-y-2 shadow-md max-w-[85%]">
                         <div className="flex items-center gap-2">
                           <div className="flex items-center gap-1">
-                            <span className="w-2 h-2 rounded-full bg-[var(--ai-brand-fill)] animate-pulse" />
-                            <span className="w-2 h-2 rounded-full bg-[var(--ai-brand-fill)] animate-pulse delay-150" />
-                            <span className="w-2 h-2 rounded-full bg-[var(--ai-accent-fill)] animate-pulse delay-300" />
+                            <span className="w-2 h-2 rounded-full bg-[var(--ai-brand-fill)] animate-bounce" />
+                            <span className="w-2 h-2 rounded-full bg-[var(--ai-brand-fill)] animate-bounce delay-150" />
+                            <span className="w-2 h-2 rounded-full bg-[var(--ai-accent-fill)] animate-bounce delay-300" />
                           </div>
                           <span className="font-bold text-xs text-[var(--ai-brand)]">
                             Connect AI Mentor Working...

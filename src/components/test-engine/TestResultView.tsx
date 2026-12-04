@@ -268,7 +268,7 @@ export const TestResultView: React.FC = () => {
 
           <div className="text-center sm:text-left">
             <span className="text-xs font-medium text-slate-400 uppercase">Percentile</span>
-            <div className="text-2xl sm:text-3xl font-extrabold text-blue-400 mt-0.5">
+            <div className="text-2xl sm:text-3xl font-extrabold text-purple-400 mt-0.5">
               {latestAttempt.percentile !== null && latestAttempt.percentile !== undefined ? (
                 <>{latestAttempt.percentile} <span className="text-xs font-mono font-normal">%ile</span></>
               ) : (

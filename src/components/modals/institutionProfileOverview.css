@@ -65,7 +65,7 @@
   gap: 6px;
   margin-bottom: 4px;
   color: var(--rg-primary);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: .12em;
 }
@@ -124,7 +124,7 @@
 .institution-profile-id-copy { display: flex; min-width: 0; flex-direction: column; gap: 3px; }
 .institution-profile-label {
   color: var(--rg-muted);
-  font-size: 12px;
+  font-size: 9px;
   font-weight: 800;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -146,7 +146,7 @@
 }
 .institution-profile-section-heading > span {
   color: var(--rg-primary);
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 800;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -175,7 +175,7 @@
   background: var(--rg-primary-soft);
   color: var(--rg-primary);
 }
-.institution-profile-detail-label { align-self: end; color: var(--rg-muted); font-size: 12px; font-weight: 700; }
+.institution-profile-detail-label { align-self: end; color: var(--rg-muted); font-size: 10px; font-weight: 700; }
 .institution-profile-detail strong {
   min-width: 0;
   color: var(--rg-ink);
@@ -209,7 +209,7 @@
   background: var(--rg-bg);
   color: var(--rg-muted);
   font: inherit;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 750;
   cursor: pointer;
 }

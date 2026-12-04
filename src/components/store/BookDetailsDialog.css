@@ -84,7 +84,7 @@ html.light .book-detail-dialog {
   box-shadow: 0 0 0 24px #b6e8b810;
 }
 .book-detail-cover strong {
-  font-family: var(--font-display);
+  font-family: Georgia, serif;
   font-size: 21px;
   line-height: 1.2;
   overflow-wrap: anywhere;
@@ -97,7 +97,7 @@ html.light .book-detail-dialog {
   top: 14px;
   left: 14px;
   color: #a2d7bf;
-  font-size: 12px;
+  font-size: 10px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
 }
@@ -265,7 +265,7 @@ html.light .book-detail-notice.error {
 }
 .book-detail-review-list time {
   color: var(--bd-muted);
-  font-size: 12px;
+  font-size: 11px;
 }
 .book-detail-review-list p {
   margin: 3px 0;
