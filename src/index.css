@@ -17,6 +17,20 @@
   --color-slate-850: #172135;
   --color-slate-750: #293850;
 
+  /* One type system (design audit 2026-12-03, P1 "three body fonts").
+   *
+   * The same sentence used to render in Roboto on the dashboard and five
+   * student views, Inter in the sidebar and PYQ, the system face everywhere
+   * else, IBM Plex Sans on the teacher portal and Figtree on the institute
+   * portal — with Newsreader and Georgia as display faces on top. `--font-sans`
+   * is the app's only UI face (Tailwind also uses it as the default body
+   * font); `--font-display` is the same family, so a portal can change
+   * weight, size and tracking without shipping a second face. Per-view
+   * `font-family` declarations are gone; the two render-blocking Google
+   * Fonts `@import`s in the portal stylesheets are gone with them. */
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+
   /* Radius scale — usability audit 2026-09-28 (issue 2).
    *
    * The page rendered 8 different corner radii because every component picked
@@ -84,7 +98,8 @@
   --border-default: rgb(148 163 184 / 0.22);
   --accent-primary: #3b82f6;
 }
-html.light {
+html.light,
+.sc-light-skin {
   color-scheme: light;
 }
 html.dark {
@@ -100,8 +115,18 @@ html.dark {
  *
  * Rationale: the app uses slate as the near-exclusive neutral surface colour,
  * so this single remap flips every card, border and text consistently.
+ *
+ * `.sc-light-skin` is the same remap as a SCOPE, for the one surface that is
+ * light in both themes: the illustrated sign-in page (`school-login-v08`, a
+ * white card on mint). Its notices are built from the app's own text classes,
+ * so in dark mode `text-amber-200` resolved to #fcd34d and `text-amber-100/90`
+ * to #fef3c7 on a white card — 1.0–1.4:1, unreadable exactly when a visitor
+ * needs to read why sign-in is failing. Putting the scope on the page root
+ * makes every class inside it resolve through the light half of the palette,
+ * with no per-class override list to keep in sync.
  */
-html.light {
+html.light,
+.sc-light-skin {
   /* Surfaces: grey canvas → white cards → light-grey insets. Only the
      surface scale (950→700) is remapped. 100→500 keep their REAL light
      values because the app is written both dark-first (text-slate-100) and
@@ -127,26 +152,30 @@ html.light {
   /* Accent families: dark-mode "dark tint" boxes (bg-emerald-950/40 with
      text-emerald-300 — status/alert containers) become LIGHT tints:
      the fill maps to the F-50 tint and the light text authored for the
-     dark box maps to the dark F-700/F-800 counterpart. Solid accent fills
+     dark box maps to the dark F-800/F-900 counterpart. Solid accent fills
      500→800 (buttons, badges, icon chips) are untouched — they read well
-     on white in both themes. */
-  --color-emerald-950: #ecfdf5; --color-emerald-900: #ecfdf5; --color-emerald-300: #047857; --color-emerald-200: #065f46;
-  --color-green-950:   #f0fdf4; --color-green-900:   #f0fdf4; --color-green-300:   #15803d; --color-green-200:   #166534;
-  --color-teal-950:    #f0fdfa; --color-teal-900:    #f0fdfa; --color-teal-300:    #0f766e; --color-teal-200:    #115e59;
-  --color-cyan-950:    #ecfeff; --color-cyan-900:    #ecfeff; --color-cyan-300:    #0e7490; --color-cyan-200:    #155e75;
-  --color-sky-950:     #f0f9ff; --color-sky-900:     #f0f9ff; --color-sky-300:     #0369a1; --color-sky-200:     #075985;
-  --color-blue-950:    #eff6ff; --color-blue-900:    #eff6ff; --color-blue-300:    #1d4ed8; --color-blue-200:    #1e40af;
-  --color-indigo-950:  #eef2ff; --color-indigo-900:  #eef2ff; --color-indigo-300:  #4338ca; --color-indigo-200:  #3730a3;
-  --color-violet-950:  #f5f3ff; --color-violet-900:  #f5f3ff; --color-violet-300:  #6d28d9; --color-violet-200:  #5b21b6;
-  --color-purple-950:  #faf5ff; --color-purple-900:  #faf5ff; --color-purple-300:  #7e22ce; --color-purple-200:  #6b21a8;
-  --color-fuchsia-950: #fdf4ff; --color-fuchsia-900: #fdf4ff; --color-fuchsia-300: #a21caf; --color-fuchsia-200: #86198f;
-  --color-pink-950:    #fdf2f8; --color-pink-900:    #fdf2f8; --color-pink-300:    #be185d; --color-pink-200:    #9d174d;
-  --color-rose-950:    #fff1f2; --color-rose-900:    #fff1f2; --color-rose-300:    #be123c; --color-rose-200:    #9f1239;
-  --color-red-950:     #fef2f2; --color-red-900:     #fef2f2; --color-red-300:     #b91c1c; --color-red-200:     #991b1b;
-  --color-orange-950:  #fff7ed; --color-orange-900:  #fff7ed; --color-orange-300:  #c2410c; --color-orange-200:  #9a3412;
-  --color-amber-950:   #fffbeb; --color-amber-900:   #fffbeb; --color-amber-300:   #b45309; --color-amber-200:   #92400e;
-  --color-yellow-950:  #fefce8; --color-yellow-900:  #fefce8; --color-yellow-300:  #a16207; --color-yellow-200:  #854d0e;
-  --color-lime-950:    #f7fee7; --color-lime-900:    #f7fee7; --color-lime-300:    #4d7c0f; --color-lime-200:    #3f6212;
+     on white in both themes.
+     The -300 step maps to F-800, not F-700: on a 15–20% tint of its own
+     family the 700 fill measures 4.3–4.5:1 (the "1-on-1 Faculty" and
+     "This device only" chips in the chat), one step down clears AA with
+     room to spare. */
+  --color-emerald-950: #ecfdf5; --color-emerald-900: #ecfdf5; --color-emerald-300: #065f46; --color-emerald-200: #065f46;
+  --color-green-950:   #f0fdf4; --color-green-900:   #f0fdf4; --color-green-300:   #166534; --color-green-200:   #166534;
+  --color-teal-950:    #f0fdfa; --color-teal-900:    #f0fdfa; --color-teal-300:    #115e59; --color-teal-200:    #115e59;
+  --color-cyan-950:    #ecfeff; --color-cyan-900:    #ecfeff; --color-cyan-300:    #155e75; --color-cyan-200:    #155e75;
+  --color-sky-950:     #f0f9ff; --color-sky-900:     #f0f9ff; --color-sky-300:     #075985; --color-sky-200:     #075985;
+  --color-blue-950:    #eff6ff; --color-blue-900:    #eff6ff; --color-blue-300:    #1e40af; --color-blue-200:    #1e40af;
+  --color-indigo-950:  #eef2ff; --color-indigo-900:  #eef2ff; --color-indigo-300:  #3730a3; --color-indigo-200:  #3730a3;
+  --color-violet-950:  #f5f3ff; --color-violet-900:  #f5f3ff; --color-violet-300:  #5b21b6; --color-violet-200:  #5b21b6;
+  --color-purple-950:  #faf5ff; --color-purple-900:  #faf5ff; --color-purple-300:  #6b21a8; --color-purple-200:  #6b21a8;
+  --color-fuchsia-950: #fdf4ff; --color-fuchsia-900: #fdf4ff; --color-fuchsia-300: #86198f; --color-fuchsia-200: #86198f;
+  --color-pink-950:    #fdf2f8; --color-pink-900:    #fdf2f8; --color-pink-300:    #9d174d; --color-pink-200:    #9d174d;
+  --color-rose-950:    #fff1f2; --color-rose-900:    #fff1f2; --color-rose-300:    #9f1239; --color-rose-200:    #9f1239;
+  --color-red-950:     #fef2f2; --color-red-900:     #fef2f2; --color-red-300:     #991b1b; --color-red-200:     #991b1b;
+  --color-orange-950:  #fff7ed; --color-orange-900:  #fff7ed; --color-orange-300:  #9a3412; --color-orange-200:  #9a3412;
+  --color-amber-950:   #fffbeb; --color-amber-900:   #fffbeb; --color-amber-300:   #92400e; --color-amber-200:   #92400e;
+  --color-yellow-950:  #fefce8; --color-yellow-900:  #fefce8; --color-yellow-300:  #854d0e; --color-yellow-200:  #854d0e;
+  --color-lime-950:    #f7fee7; --color-lime-900:    #f7fee7; --color-lime-300:    #3f6212; --color-lime-200:    #3f6212;
 }
 
 /* Light-mode text ramp — targeted at the TEXT classes only, so light-first
@@ -155,22 +184,28 @@ html.light {
    2026-09-28 usability audit), so both themes read from one palette.
    (slate-600/700 are NOT remapped: they are the authored "dark ink on a light
    fill" pair used by the auth screens' light-first markup.) */
-html.light [class*="text-slate-100"] { color: var(--sc-text-strong); }
-html.light [class*="text-slate-200"] { color: var(--sc-text-strong); }
-html.light [class*="text-slate-300"] { color: var(--sc-text-body); }
-html.light [class*="text-slate-400"] { color: var(--sc-text-muted); }
-html.light [class*="text-slate-500"] { color: var(--sc-text-muted); }
+/* SyncErrorBanner / SessionNoticeBanner are written for the dark app: a dark
+   translucent fill (bg-amber-950/40, bg-sky-950/40) with theme-following ink.
+   On a light surface the fill has to become a light tint as well, or the
+   remapped ink lands on a mid-tone and the banner drops to ~1.4:1. */
+:is(html.light, .sc-light-skin) [class*="bg-amber-950/"] { background-color: rgb(245 158 11 / 0.16); }
+:is(html.light, .sc-light-skin) [class*="bg-sky-950/"] { background-color: rgb(14 116 144 / 0.14); }
+:is(html.light, .sc-light-skin) [class*="text-slate-100"] { color: var(--sc-text-strong); }
+:is(html.light, .sc-light-skin) [class*="text-slate-200"] { color: var(--sc-text-strong); }
+:is(html.light, .sc-light-skin) [class*="text-slate-300"] { color: var(--sc-text-body); }
+:is(html.light, .sc-light-skin) [class*="text-slate-400"] { color: var(--sc-text-muted); }
+:is(html.light, .sc-light-skin) [class*="text-slate-500"] { color: var(--sc-text-muted); }
 
 /* Light-mode shadows: softer, larger and slate-tinted — Tailwind's default
    black shadows look harsh on a light UI. Coloured shadows
    (shadow-blue-500/30 …) keep their colour: they flow through
    --tw-shadow-color. */
-html.light .shadow-xs  { --tw-shadow: 0 1px 1px 0 var(--tw-shadow-color, rgb(15 23 42 / 0.05)); }
-html.light .shadow-sm  { --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(15 23 42 / 0.06)); }
-html.light .shadow-md  { --tw-shadow: 0 4px 8px -2px var(--tw-shadow-color, rgb(15 23 42 / 0.08)), 0 2px 4px -2px var(--tw-shadow-color, rgb(15 23 42 / 0.05)); }
-html.light .shadow-lg  { --tw-shadow: 0 12px 20px -4px var(--tw-shadow-color, rgb(15 23 42 / 0.10)), 0 4px 8px -4px var(--tw-shadow-color, rgb(15 23 42 / 0.06)); }
-html.light .shadow-xl  { --tw-shadow: 0 16px 28px -6px var(--tw-shadow-color, rgb(15 23 42 / 0.12)), 0 6px 12px -6px var(--tw-shadow-color, rgb(15 23 42 / 0.07)); }
-html.light .shadow-2xl { --tw-shadow: 0 24px 36px -8px var(--tw-shadow-color, rgb(15 23 42 / 0.14)), 0 8px 16px -8px var(--tw-shadow-color, rgb(15 23 42 / 0.08)); }
+:is(html.light, .sc-light-skin) .shadow-xs  { --tw-shadow: 0 1px 1px 0 var(--tw-shadow-color, rgb(15 23 42 / 0.05)); }
+:is(html.light, .sc-light-skin) .shadow-sm  { --tw-shadow: 0 1px 2px 0 var(--tw-shadow-color, rgb(15 23 42 / 0.06)); }
+:is(html.light, .sc-light-skin) .shadow-md  { --tw-shadow: 0 4px 8px -2px var(--tw-shadow-color, rgb(15 23 42 / 0.08)), 0 2px 4px -2px var(--tw-shadow-color, rgb(15 23 42 / 0.05)); }
+:is(html.light, .sc-light-skin) .shadow-lg  { --tw-shadow: 0 12px 20px -4px var(--tw-shadow-color, rgb(15 23 42 / 0.10)), 0 4px 8px -4px var(--tw-shadow-color, rgb(15 23 42 / 0.06)); }
+:is(html.light, .sc-light-skin) .shadow-xl  { --tw-shadow: 0 16px 28px -6px var(--tw-shadow-color, rgb(15 23 42 / 0.12)), 0 6px 12px -6px var(--tw-shadow-color, rgb(15 23 42 / 0.07)); }
+:is(html.light, .sc-light-skin) .shadow-2xl { --tw-shadow: 0 24px 36px -8px var(--tw-shadow-color, rgb(15 23 42 / 0.14)), 0 8px 16px -8px var(--tw-shadow-color, rgb(15 23 42 / 0.08)); }
 
 /* Light-mode contrast fix ------------------------------------------------- *
  * The .light remap above turns every slate surface (cards, chips, the page
@@ -181,15 +216,27 @@ html.light .shadow-2xl { --tw-shadow: 0 24px 36px -8px var(--tw-shadow-color, rg
  * saturated background (primary buttons, gradient CTAs, chat bubbles, icon
  * chips, media overlays): white is correct there in both themes.
  */
-html.light [class*="text-white"] {
+:is(html.light, .sc-light-skin) [class*="text-white"] {
   color: #1e293b;
+}
+/* …and inside a desk that is dark while the app is light, the same utility
+   is light again. Equal specificity, emitted later, so it wins over the rule
+   above; the fill whitelist below still forces white on dark fills. */
+[data-bs-theme="dark"] [class*="text-white"] {
+  color: #f8fafc;
+}
+[data-bs-theme="dark"] [class*="hover:text-white"]:hover {
+  color: #f8fafc;
 }
 /* White text stays white only when the matching class is a COMPLETE utility
    token for a dark/medium fill, or a known black scrim used over media. Broad
    substring matching treated `from-indigo-500/15` as an opaque gradient, so
    banner headings vanished on light surfaces. `~=` excludes translucent
-   accent tints; arbitrary custom fills are not guessed to be dark. */
-html.light
+   accent tints; arbitrary custom fills are not guessed to be dark.
+   `.role-sidebar-badge` is excluded: RoleSidebar.css gives that chip its own
+   theme-following surface AND ink, so this whitelist (one class deeper) used
+   to leave it white-on-near-white in light mode. */
+:is(html.light, .sc-light-skin)
   :is(
     [class~="bg-emerald-600"], [class~="bg-emerald-700"], [class~="bg-emerald-800"],
     [class~="bg-green-600"], [class~="bg-green-700"], [class~="bg-green-800"],
@@ -233,8 +280,8 @@ html.light
     [class~="bg-black/60"], [class~="bg-black/70"], [class~="bg-black/75"],
     [class~="bg-black/80"], [class~="bg-black/85"], [class~="bg-black/90"]
   )
-  [class*="text-white"],
-html.light
+  [class*="text-white"]:not(.role-sidebar-badge),
+:is(html.light, .sc-light-skin)
   :is(
     [class~="bg-emerald-600"], [class~="bg-emerald-700"], [class~="bg-emerald-800"],
     [class~="bg-green-600"], [class~="bg-green-700"], [class~="bg-green-800"],
@@ -274,17 +321,17 @@ html.light
     [class~="bg-black"], [class~="bg-black/30"], [class~="bg-black/40"], [class~="bg-black/50"],
     [class~="bg-black/60"], [class~="bg-black/70"], [class~="bg-black/75"],
     [class~="bg-black/80"], [class~="bg-black/85"], [class~="bg-black/90"]
-  )[class*="text-white"] {
+  )[class*="text-white"]:not(.role-sidebar-badge) {
   color: #fff;
 }
 
 /* Interactive states use the same whole-token check: a transparent hover tint
    is not a dark fill. On remapped light surfaces, `hover:text-white` must turn
    dark or it vanishes mid-hover (sidebar items, icon buttons, filter chips). */
-html.light [class*="hover:text-white"]:hover {
+:is(html.light, .sc-light-skin) [class*="hover:text-white"]:hover {
   color: #1e293b;
 }
-html.light
+:is(html.light, .sc-light-skin)
   :is(
     [class~="hover:bg-emerald-600"], [class~="hover:bg-emerald-700"], [class~="hover:bg-emerald-800"],
     [class~="hover:bg-green-600"], [class~="hover:bg-green-700"], [class~="hover:bg-green-800"],
@@ -325,22 +372,22 @@ html.light
  * Both are fixed by forcing dark text where a light fill or an explicit
  * dark-variant is present.
  */
-html.light
+:is(html.light, .sc-light-skin)
   :is([class*="bg-slate-50"], [class*="bg-white"], [class*="bg-[#fff"], [class*="bg-[#f8fafc"]):is(
     [class*="text-slate-800"],
     [class*="text-slate-900"]
   ),
-html.light
+:is(html.light, .sc-light-skin)
   :is([class*="bg-slate-50"], [class*="bg-white"], [class*="bg-[#fff"], [class*="bg-[#f8fafc"]):is(
     [class*="text-slate-800"],
     [class*="text-slate-900"]
   ) * {
   color: #1e293b;
 }
-html.light [class*="text-slate-900"][class*="dark:text-white"] {
+:is(html.light, .sc-light-skin) [class*="text-slate-900"][class*="dark:text-white"] {
   color: #1e293b;
 }
-html.light [class*="text-slate-800"][class*="dark:text-white"] {
+:is(html.light, .sc-light-skin) [class*="text-slate-800"][class*="dark:text-white"] {
   color: #334155;
 }
 
@@ -397,18 +444,164 @@ html.light [data-admin-module-tile]:hover {
   --sc-accent-rose: #fda4af; /* rose-300 */
 }
 
-html.light {
-  /* Same ramp, remapped for light surfaces (matches the accent remap above). */
+html.light,
+.sc-light-skin {
+  /* Same ramp, remapped for light surfaces (matches the accent remap above).
+   * Every step is the 800 shade: the 700 shades cleared AA on a plain white
+   * card but sat at 4.3-4.5:1 on the 15% accent tints the chat chips put
+   * behind them ("1-on-1 Faculty" 4.49:1, "This device only" 4.27:1). */
   --sc-text-strong: #0f172a;
   --sc-text-body: #1e293b;
   --sc-text-muted: #47566b;
   --sc-text-inverse: #020617;
-  --sc-accent-blue: #1d4ed8;
-  --sc-accent-cyan: #0e7490;
-  --sc-accent-emerald: #047857;
-  --sc-accent-amber: #b45309;
-  --sc-accent-violet: #6d28d9;
-  --sc-accent-rose: #be123c;
+  --sc-accent-blue: #1e40af;
+  --sc-accent-cyan: #155e75;
+  --sc-accent-emerald: #065f46;
+  --sc-accent-amber: #92400e; /* amber-800: 5.1:1 even on a tinted notice fill */
+  --sc-accent-violet: #5b21b6;
+  --sc-accent-rose: #9f1239;
+}
+
+/* The teacher and institute desks carry their own theme switch
+ * (`data-bs-theme` on the desk wrapper), which can disagree with the app
+ * theme on <html>: the institute console defaults to light even for a dark
+ * app, and its switch never touches <html>. Inside a desk the semantic ramp
+ * follows the DESK. Without this, a light app with the desk in dark mode
+ * painted the desk's accent text in the light ramp — amber-800 on a
+ * near-black notice, 2.56:1. */
+[data-bs-theme="light"] {
+  --sc-text-strong: #0f172a;
+  --sc-text-body: #1e293b;
+  --sc-text-muted: #47566b;
+  --sc-text-inverse: #020617;
+  --sc-accent-blue: #1e40af;
+  --sc-accent-cyan: #155e75;
+  --sc-accent-emerald: #065f46;
+  --sc-accent-amber: #92400e;
+  --sc-accent-violet: #5b21b6;
+  --sc-accent-rose: #9f1239;
+}
+[data-bs-theme="dark"] {
+  --sc-text-strong: #f8fafc;
+  --sc-text-body: #cbd5e1;
+  --sc-text-muted: #94a3b8;
+  --sc-text-inverse: #020617;
+  --sc-accent-blue: #93c5fd;
+  --sc-accent-cyan: #67e8f9;
+  --sc-accent-emerald: #6ee7b7;
+  --sc-accent-amber: #fcd34d;
+  --sc-accent-violet: #c4b5fd;
+  --sc-accent-rose: #fda4af;
+}
+
+/* One product, one palette ------------------------------------------------- *
+ * Design audit 2026-12-03, P1 "four visual systems across the portals": the
+ * student shell is navy/blue, the teacher console cream with forest green and
+ * terracotta, the institute console teal on blue-grey, the parent workspace
+ * cream with amber — switching role looked like switching product.
+ *
+ * The teacher and institute consoles keep their own light/dark switch
+ * (`data-bs-theme` on the portal root, with its own topbar toggle) and their
+ * own variable names, but the VALUES come from here: the same slate neutral
+ * ramp and the same blue accent the student shell uses. A portal can still
+ * change density, layout, radius and its data colours (subject dots, score
+ * scales, chart pairs); it no longer changes the brand.
+ *
+ * Scoped by attribute, not by `html`, because the consoles' theme is theirs:
+ * the institution console remembers its own choice, so it must not depend on
+ * the app's `html.light` / `html.dark`. Values match the app's own tokens
+ * (`--bg-canvas`, `--text-primary`, `--accent-primary`, the light remap) so
+ * both themes read as one system.
+ */
+html.light,
+[data-bs-theme="light"] {
+  /* Surfaces and lines */
+  --pal-canvas: #dce4ee;
+  --pal-surface: #ffffff;
+  --pal-raised: #f4f7fa;
+  --pal-inset: #e4ebf3;
+  --pal-line: #e4ebf3;
+  --pal-line-2: #b4c3d5;
+  --pal-rule: rgb(71 85 105 / 0.07);
+  /* Ink */
+  --pal-ink: #0f172a;
+  --pal-ink-2: #1e293b;
+  --pal-muted: #47566b;
+  --pal-faint: #64748b;
+  /* The one accent. Fill is the step that carries white 12–14px text (6.2:1). */
+  --pal-accent: #1d4ed8;
+  --pal-accent-rgb: 29, 78, 216;
+  --pal-accent-fill: #1d4ed8;
+  --pal-accent-hover: #1e40af;
+  --pal-accent-soft: #dbeafe;
+  --pal-on-accent: #ffffff;
+  --pal-focus: #1d4ed8;
+  /* Status */
+  --pal-good: #047857; --pal-good-soft: #ecfdf5; --pal-good-fill: #047857;
+  --pal-warn: #b45309; --pal-warn-soft: #fffbeb; --pal-warn-fill: #d97706;
+  --pal-bad: #be123c;  --pal-bad-soft: #fff1f2;  --pal-bad-fill: #e11d48;
+  --pal-info: #1d4ed8; --pal-info-soft: #eff6ff;
+  /* Navigation rail: a neutral surface, not a second brand colour */
+  --pal-side-bg: #ffffff;
+  --pal-side-bg-2: #f4f7fa;
+  --pal-side-ink: #0f172a;
+  --pal-side-muted: #47566b;
+  --pal-side-line: #e4ebf3;
+  --pal-side-hover: #f4f7fa;
+  --pal-side-active: #dbeafe;
+  --pal-side-accent: #1d4ed8;
+  /* Elevation */
+  --pal-shadow-sm: 0 1px 2px rgb(15 23 42 / 0.06);
+  --pal-shadow-md: 0 1px 2px rgb(15 23 42 / 0.05), 0 10px 28px -14px rgb(15 23 42 / 0.18);
+  --pal-shadow-lg: 0 24px 60px -18px rgb(15 23 42 / 0.3);
+  /* Data: a blue/amber pair is distinguishable for the common colour-vision
+     deficiencies, unlike the old green/terracotta pair on cream. */
+  --pal-chart-1: #1d4ed8;
+  --pal-chart-2: #d97706;
+  --pal-grid: #e4ebf3;
+  --pal-axis: #b4c3d5;
+}
+/* Dark is the app default, so `:root` carries it too: a portal element
+ * rendered outside any `[data-bs-theme]` ancestor still gets a palette. */
+:root,
+[data-bs-theme="dark"] {
+  --pal-canvas: #020617;
+  --pal-surface: #0f172a;
+  --pal-raised: #172135;
+  --pal-inset: #1e293b;
+  --pal-line: #1e293b;
+  --pal-line-2: #334155;
+  --pal-rule: rgb(148 163 184 / 0.08);
+  --pal-ink: #f8fafc;
+  --pal-ink-2: #cbd5e1;
+  --pal-muted: #94a3b8;
+  --pal-faint: #64748b;
+  --pal-accent: #60a5fa;
+  --pal-accent-rgb: 96, 165, 250;
+  --pal-accent-fill: #2563eb;
+  --pal-accent-hover: #3b82f6;
+  --pal-accent-soft: #172554;
+  --pal-on-accent: #ffffff;
+  --pal-focus: #60a5fa;
+  --pal-good: #6ee7b7; --pal-good-soft: rgb(16 185 129 / 0.13);  --pal-good-fill: #047857;
+  --pal-warn: #fcd34d; --pal-warn-soft: rgb(245 158 11 / 0.13);  --pal-warn-fill: #d97706;
+  --pal-bad: #fda4af;  --pal-bad-soft: rgb(244 63 94 / 0.13);    --pal-bad-fill: #e11d48;
+  --pal-info: #93c5fd; --pal-info-soft: rgb(59 130 246 / 0.13);
+  --pal-side-bg: #0b1220;
+  --pal-side-bg-2: #0f172a;
+  --pal-side-ink: #f8fafc;
+  --pal-side-muted: #94a3b8;
+  --pal-side-line: #1e293b;
+  --pal-side-hover: #172135;
+  --pal-side-active: #172554;
+  --pal-side-accent: #60a5fa;
+  --pal-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.3);
+  --pal-shadow-md: 0 1px 2px rgb(0 0 0 / 0.25), 0 12px 30px -16px rgb(0 0 0 / 0.6);
+  --pal-shadow-lg: 0 24px 60px -18px rgb(0 0 0 / 0.7);
+  --pal-chart-1: #60a5fa;
+  --pal-chart-2: #fbbf24;
+  --pal-grid: #1e293b;
+  --pal-axis: #334155;
 }
 
 /* The ramp lives in @layer utilities (not bare CSS) on purpose: bare rules
@@ -419,7 +612,6 @@ html.light {
    after Tailwind's) win over the base utility too. */
 @layer utilities {
   /* Neutral ramp: 3 steps where there used to be 7. */
-  .text-white,
   .text-slate-50,
   .text-slate-100,
   .text-slate-200 {
@@ -433,6 +625,31 @@ html.light {
   .text-gray-400,
   .text-gray-500 {
     color: var(--sc-text-muted);
+  }
+  /* `text-white` is emitted LAST on purpose. A caller that stacks it on a
+     `ghost`/`secondary` Button to sit on a coloured fill ("bg-indigo-600
+     text-white") used to lose to the variant's own neutral ink: the rules
+     below are emitted after Tailwind's, so the LAST one of equal specificity
+     wins, and `.text-slate-300` came after `.text-white`. The result was
+     #cbd5e1 on #4f39f6 — 4.4:1, under AA. Light mode already resolved this
+     the other way (the bare `html.light [class*="text-white"]` rule outranks
+     every layered rule), so this makes dark mode agree with it. */
+  .text-white {
+    color: var(--sc-text-strong);
+  }
+  /* Placeholders follow the muted step of the ramp, not the raw Tailwind
+     slate scale. `placeholder:text-slate-500` (and the v3-style
+     `placeholder-slate-500` shorthand the chat composer still uses) resolved
+     to #62748e — 3.7:1 on an input, and in light mode `placeholder:text-slate-400`
+     was #94a3b8 on a #e4ebf3 field, 2.4:1. One token, both themes. */
+  .placeholder\:text-slate-400::placeholder,
+  .placeholder\:text-slate-500::placeholder,
+  .placeholder\:text-slate-600::placeholder,
+  .placeholder-slate-400::placeholder,
+  .placeholder-slate-500::placeholder,
+  .placeholder-slate-600::placeholder {
+    color: var(--sc-text-muted);
+    opacity: 1;
   }
   /* Text that sits ON a light/amber fill (the institution and goals CTAs use
      `text-slate-950` on `bg-amber-*`). Deliberately NOT slate-900/slate-800:
@@ -506,37 +723,90 @@ html.light {
     color: var(--sc-accent-rose);
   }
 
+  /* White ink needs a fill dark enough to carry it. On the 500/600 steps of
+     the green, cyan, amber and red families white sits at 1.9-3.8:1, and the
+     audit still found ~60 hand-written controls (admin actions, WhatsApp
+     links, the offline pill) pairing them with `text-white`. The shared Button
+     already moved its own success/danger fills to 700; this does the same for
+     the raw utility pairs - and ONLY for the pair: a bare `bg-emerald-600`
+     dot or progress bar keeps its brand colour, and the hover step stays one
+     class more specific than the rest state. */
+  :where(.bg-emerald-500, .bg-emerald-600).text-white,
+  :where(.bg-green-500, .bg-green-600).text-white {
+    background-color: var(--color-emerald-700);
+  }
+  :where(.bg-emerald-500, .bg-emerald-600).text-white:hover,
+  :where(.bg-green-500, .bg-green-600).text-white:hover {
+    background-color: var(--color-emerald-800);
+  }
+  :where(.bg-teal-500, .bg-teal-600).text-white {
+    background-color: var(--color-teal-700);
+  }
+  :where(.bg-teal-500, .bg-teal-600).text-white:hover {
+    background-color: var(--color-teal-800);
+  }
+  :where(.bg-cyan-500, .bg-cyan-600).text-white {
+    background-color: var(--color-cyan-700);
+  }
+  :where(.bg-cyan-500, .bg-cyan-600).text-white:hover {
+    background-color: var(--color-cyan-800);
+  }
+  :where(.bg-amber-500, .bg-amber-600).text-white {
+    background-color: var(--color-amber-700);
+  }
+  :where(.bg-amber-500, .bg-amber-600).text-white:hover {
+    background-color: var(--color-amber-800);
+  }
+  :where(.bg-rose-500, .bg-rose-600).text-white {
+    background-color: var(--color-rose-700);
+  }
+  :where(.bg-rose-500, .bg-rose-600).text-white:hover {
+    background-color: var(--color-rose-800);
+  }
+  :where(.bg-red-500, .bg-red-600).text-white {
+    background-color: var(--color-red-700);
+  }
+  :where(.bg-red-500, .bg-red-600).text-white:hover {
+    background-color: var(--color-red-800);
+  }
+  :where(.bg-yellow-500, .bg-yellow-600).text-white {
+    background-color: var(--color-yellow-700);
+  }
+  :where(.bg-yellow-500, .bg-yellow-600).text-white:hover {
+    background-color: var(--color-yellow-800);
+  }
+
   /* Opacity-suffixed -100 text needs the same light-theme correction. Match
      only a standalone utility token (not hover:text-amber-100, etc.) and keep
      specificity at one class so interactive variants can still win. */
-  :where(html.light) [class^="text-blue-100/"],
-  :where(html.light) [class*=" text-blue-100/"],
-  :where(html.light) [class^="text-indigo-100/"],
-  :where(html.light) [class*=" text-indigo-100/"] {
+  :where(html.light, .sc-light-skin) [class^="text-blue-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-blue-100/"],
+  :where(html.light, .sc-light-skin) [class^="text-indigo-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-indigo-100/"] {
     color: var(--sc-accent-blue);
   }
-  :where(html.light) [class^="text-cyan-100/"],
-  :where(html.light) [class*=" text-cyan-100/"],
-  :where(html.light) [class^="text-teal-100/"],
-  :where(html.light) [class*=" text-teal-100/"] {
+  :where(html.light, .sc-light-skin) [class^="text-cyan-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-cyan-100/"],
+  :where(html.light, .sc-light-skin) [class^="text-teal-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-teal-100/"] {
     color: var(--sc-accent-cyan);
   }
-  :where(html.light) [class^="text-emerald-100/"],
-  :where(html.light) [class*=" text-emerald-100/"] {
+  :where(html.light, .sc-light-skin) [class^="text-emerald-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-emerald-100/"] {
     color: var(--sc-accent-emerald);
   }
-  :where(html.light) [class^="text-amber-100/"],
-  :where(html.light) [class*=" text-amber-100/"] {
+  :where(html.light, .sc-light-skin) [class^="text-amber-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-amber-100/"] {
     color: var(--sc-accent-amber);
   }
-  :where(html.light) [class^="text-violet-100/"],
-  :where(html.light) [class*=" text-violet-100/"],
-  :where(html.light) [class^="text-purple-100/"],
-  :where(html.light) [class*=" text-purple-100/"] {
+  :where(html.light, .sc-light-skin) [class^="text-violet-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-violet-100/"],
+  :where(html.light, .sc-light-skin) [class^="text-purple-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-purple-100/"] {
     color: var(--sc-accent-violet);
   }
-  :where(html.light) [class^="text-rose-100/"],
-  :where(html.light) [class*=" text-rose-100/"] {
+  :where(html.light, .sc-light-skin) [class^="text-rose-100/"],
+  :where(html.light, .sc-light-skin) [class*=" text-rose-100/"] {
     color: var(--sc-accent-rose);
   }
 
@@ -577,7 +847,8 @@ html.light {
   --sc-border-divider: rgb(148 163 184 / 0.14); /* section/table rules */
   --sc-border-control: rgb(148 163 184 / 0.22); /* inputs + secondary controls */
 }
-html.light {
+html.light,
+.sc-light-skin {
   --sc-border-subtle: rgb(71 85 105 / 0.07);
   --sc-border-divider: rgb(71 85 105 / 0.13);
   --sc-border-control: rgb(71 85 105 / 0.22);
@@ -820,6 +1091,16 @@ img, video, canvas, table {
 :where(button, a, input, select, textarea, [tabindex]):focus-visible {
   outline: 2px solid #3b82f6 !important;
   outline-offset: 3px;
+}
+
+/* Disabled controls carry three channels, never opacity alone: the alpha the
+ * component already sets, a drained fill and the not-allowed cursor. A
+ * disabled primary button used to keep its full-saturation blue and only
+ * fade its label to 65% white — 3.1:1, and it still read as clickable. */
+:is(button, input, select, textarea):disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+  filter: saturate(0.35);
 }
 
 /* Chat wallpaper ------------------------------------------------------------ *

@@ -30,7 +30,10 @@ import './SharedLibrary.css';
 
 type Reading = { book: string; chapter?: number };
 type Mode = 'catalog' | 'reference' | 'school' | 'notifications' | 'plans';
-const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#c07d3d',Biology:'#469878',Science:'#3b9aab'};
+// Cover colours are the brightest stop of a gradient that carries white 12-13px
+// labels, so each one clears 4.5:1 against white (the earlier Mathematics /
+// Biology / Science values sat at 3.3-3.6:1).
+const color: Record<string,string> = {Physics:'#2973c2',Chemistry:'#9561a5',Mathematics:'#9d6b40',Biology:'#3b816f',Science:'#2e778e'};
 
 export function StudentLibrary({ embedded = false }: { embedded?: boolean }) {
   const { currentUser, currentExam, marketplaceItems, setCurrentView, setIsProfileModalOpen } = useApp();

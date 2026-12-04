@@ -32,7 +32,7 @@ html.light .student-navigation-content .th-nav button.active {
   color: #fff;
 }
 html.light .student-navigation-content .th-nav button.active svg {
-  color: #17243b;
+  color: #fff;
 }
 html.light .student-navigation-content .th-account {
   background: #f4f8fe;
@@ -149,7 +149,7 @@ html.light .student-navigation-content .th-metrics strong.correct {
   color: #05804b;
 }
 html.light .student-navigation-content .th-metrics strong.incorrect {
-  color: #ff354c;
+  color: #c7293b;
 }
 html.light .student-navigation-content .th-metrics strong.accuracy {
   color: #007c8b;
@@ -250,7 +250,7 @@ html.light .student-navigation-content .mm-nav button.active {
   color: white;
 }
 html.light .student-navigation-content .mm-nav button.active svg {
-  color: #17243b;
+  color: white;
 }
 html.light .student-navigation-content .mm-upgrade {
   background: #f4f8fe;
@@ -351,7 +351,7 @@ html.light .student-navigation-content .mm-outline:hover {
 }
 html.light .student-navigation-content .mm-due-badge {
   background: #f4f8fe;
-  color: #996561;
+  color: #8d5d59;
 }
 html.light .student-navigation-content .mm-deck-identity h3 {
   color: #17243b;
@@ -369,7 +369,7 @@ html.light .student-navigation-content .mm-stats strong {
   color: #993b37;
 }
 html.light .student-navigation-content .mm-stats strong.zero {
-  color: #2f8243;
+  color: #2b783e;
 }
 html.light .student-navigation-content .mm-progress {
   background: #f4f8fe;
@@ -402,6 +402,25 @@ html.light .student-navigation-content .mm-donut:after {
 html.light .student-navigation-content .mm-schedule-row {
   color: #52647d;
 }
+html.light .student-navigation-content .mm-studio.student-secondary {
+  background: transparent;
+}
+html.light .student-navigation-content .mm-back {
+  color: #4d7199;
+  background: #f4f8fe;
+  border: 1px solid #d4deeb;
+}
+html.light .student-navigation-content .mm-studio [data-testid="maps-with-cards"] > .rounded-2xl {
+  background: linear-gradient(110deg,#f4f8fe,#f4f8fe) !important;
+  border-color: #d4deeb !important;
+}
+html.light .student-navigation-content .mm-topic-icon {
+  color: #496d99;
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .mm-progress div {
+  background: #3b82f6;
+}
 
 /* StudentAnalytics.css */
 html.light .student-navigation-content .an-page {
@@ -429,6 +448,7 @@ html.light .student-navigation-content .an-account {
 }
 html.light .student-navigation-content .an-account>span:first-child,
 html.light .student-navigation-content .an-top-profile>span {
+  color: #fff;
   background: #3f38e2;
 }
 html.light .student-navigation-content .an-account small {
@@ -470,11 +490,11 @@ html.light .student-navigation-content .an-metric-1>span {
   background: #f4f8fe;
 }
 html.light .student-navigation-content .an-metric-2>span {
-  color: #906f43;
+  color: #84663e;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .an-metric-3>span {
-  color: #0e8568;
+  color: #0d7a60;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .an-metric-4>span {
@@ -488,13 +508,13 @@ html.light .student-navigation-content .an-metric strong {
   color: #17243b;
 }
 html.light .student-navigation-content .an-metric-0 strong {
-  color: #3e8694;
+  color: #4c6b99;
 }
 html.light .student-navigation-content .an-metric-3 strong {
-  color: #10886e;
+  color: #0f7d65;
 }
 html.light .student-navigation-content .an-metric-4 strong {
-  color: #ff496a;
+  color: #c73953;
 }
 html.light .student-navigation-content .an-metric p {
   color: #17243b;
@@ -563,15 +583,11 @@ html.light .student-navigation-content .an-gauge>div {
 html.light .student-navigation-content .an-gauge p {
   color: #17243b;
 }
-html.light .student-navigation-content .an-breakdown {
-  background: #f4f8fe;
-  border: 1px solid #d4deeb;
-}
 html.light .student-navigation-content .an-breakdown>div {
-  border-bottom: 1px solid #d4deeb;
+  border-top: 1px solid #d4deeb;
 }
-html.light .student-navigation-content .an-breakdown>div:last-child {
-  border: 0;
+html.light .student-navigation-content .an-breakdown>div:first-child {
+  border-top: 0;
 }
 html.light .student-navigation-content .an-breakdown span {
   color: #17243b;
@@ -580,9 +596,8 @@ html.light .student-navigation-content .an-breakdown strong {
   color: #17243b;
 }
 html.light .student-navigation-content .an-encouragement {
+  border-top: 1px solid #d4deeb;
   color: #17243b;
-  background: #f4f8fe;
-  border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .an-encouragement svg {
   color: #3e4f99;
@@ -609,10 +624,10 @@ html.light .student-navigation-content .an-recent td button svg {
   color: #0e5399;
 }
 html.light .student-navigation-content .an-recent td.an-accuracy {
-  color: #009073;
+  color: #007962;
 }
 html.light .student-navigation-content .an-recent td.an-percentile {
-  color: #723399;
+  color: #516d8c;
 }
 html.light .student-navigation-content .an-pagination {
   color: #17243b;
@@ -623,7 +638,7 @@ html.light .student-navigation-content .an-pagination button {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .an-back {
-  color: #4e7799;
+  color: #486d8d;
   background: none;
   border: 0;
 }
@@ -663,7 +678,7 @@ html.light .student-navigation-content .bm-menu {
   border: 0;
 }
 html.light .student-navigation-content .bm-heading-icon {
-  color: #4a7999;
+  color: #446f8d;
   background: #f4f8fe;
   border: 1px solid #1462b5;
 }
@@ -688,12 +703,12 @@ html.light .student-navigation-content .bm-subjects button {
   border: 1px solid transparent;
 }
 html.light .student-navigation-content .bm-subjects button.active {
-  color: #5f7f99;
+  color: #506c82;
   background: #f4f8fe;
   border-color: #008bff;
 }
 html.light .student-navigation-content .bm-subjects button:not(.active) svg {
-  color: #5c7a99;
+  color: #55708d;
 }
 html.light .student-navigation-content .bm-sort {
   color: #17243b;
@@ -737,7 +752,7 @@ html.light .student-navigation-content .bm-topic.active {
   background: #f4f8fe;
 }
 html.light .student-navigation-content .bm-topic>span:first-child {
-  color: #467699;
+  color: #406d8d;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .bm-topic em {
@@ -750,7 +765,7 @@ html.light .student-navigation-content .bm-warning {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .bm-warning {
-  color: #99825c;
+  color: #786548;
 }
 html.light .student-navigation-content .bm-card {
   background: linear-gradient(109deg,#f4f8fe,#f4f8fe);
@@ -765,7 +780,7 @@ html.light .student-navigation-content .bm-chemistry {
   background: #f4f8fe;
 }
 html.light .student-navigation-content .bm-biology {
-  color: #3d8e65;
+  color: #347956;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .bm-card-top time {
@@ -781,11 +796,11 @@ html.light .student-navigation-content .bm-chapter {
   color: #447199;
 }
 html.light .student-navigation-content .bm-difficulty {
-  color: #997d38;
+  color: #826a30;
   background: #f8fafc;
 }
 html.light .student-navigation-content .bm-difficulty.easy {
-  color: #41916c;
+  color: #377a5b;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .bm-difficulty.hard {
@@ -793,7 +808,7 @@ html.light .student-navigation-content .bm-difficulty.hard {
   background: #f8fafc;
 }
 html.light .student-navigation-content .bm-view {
-  color: white;
+  color: #17243b;
   background: #f4f8fe;
   border: 1px solid #0d54b0;
 }
@@ -811,7 +826,7 @@ html.light .student-navigation-content .bm-empty strong {
   color: #17243b;
 }
 html.light .student-navigation-content .bm-empty button {
-  color: white;
+  color: #17243b;
   background: #f4f8fe;
   border: 1px solid #0d54b0;
 }
@@ -824,7 +839,8 @@ html.light .student-navigation-content .bm-pagination button {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .bm-pagination button.active {
-  background: #0875f5;
+  color: #fff;
+  background: #0a66d6;
   border-color: #2091ff;
 }
 html.light .student-navigation-content .bm-dialog {
@@ -907,7 +923,7 @@ html.light .student-navigation-content .ei-card {
 html.light .student-navigation-content .ei-logo {
   border: 1px solid #344967;
   background: linear-gradient(145deg,#f4f8fe,#f4f8fe);
-  color: #d5e4ff;
+  color: #17243b;
 }
 html.light .student-navigation-content .ei-logo img {
   background: #fff;
@@ -919,7 +935,7 @@ html.light .student-navigation-content .ei-card-actions button {
 }
 html.light .student-navigation-content .ei-featured {
   background: #f4f8fe;
-  color: #93773d;
+  color: #876d38;
 }
 html.light .student-navigation-content .ei-card h2 {
   color: #17243b;
@@ -985,7 +1001,7 @@ html.light .student-navigation-content .sf-menu {
   border: 0;
 }
 html.light .student-navigation-content .sf-heading-icon {
-  color: #196c99;
+  color: #29b4ff;
   background: #0959dc;
   border: 1px solid #2094ff;
 }
@@ -1112,6 +1128,11 @@ html.light .student-navigation-content .sf-empty button {
   background: #0959dc;
   border: 1px solid #2094ff;
 }
+@media (max-width:760px) {
+html.light .student-navigation-content .sf-heading-icon svg {
+  color: #fff;
+}
+}
 html.light .student-navigation-content .sf-page {
   background: #f2f6fb;
 }
@@ -1167,7 +1188,7 @@ html.light .student-navigation-content .sf-category-general {
 }
 html.light .student-navigation-content .sf-category-chemistry,
 html.light .student-navigation-content .sf-category-biology {
-  color: #53916e;
+  color: #467a5d;
 }
 html.light .student-navigation-content .sf-category-mathematics {
   color: #467099;
@@ -1196,7 +1217,7 @@ html.light .student-navigation-content .dg-page .th-nav button.active {
   border: 1px solid #1d8bff;
 }
 html.light .student-navigation-content .dg-nav-heading {
-  color: #64748b;
+  color: #5c6b80;
 }
 html.light .student-navigation-content .dg-profile {
   color: #17243b;
@@ -1286,7 +1307,7 @@ html.light .student-navigation-content .dg-metric p {
   color: #52647d;
 }
 html.light .student-navigation-content .dg-metric small {
-  color: #64748b;
+  color: #52647d;
 }
 html.light .student-navigation-content .dg-goals .dg-card-heading h2 svg {
   color: #935f07;
@@ -1391,7 +1412,7 @@ html.light .student-navigation-content .dg-save {
   border: 1px solid #1d8bff;
 }
 html.light .student-navigation-content .dg-notice {
-  color: #3e8b95;
+  color: #34767e;
 }
 html.light .student-navigation-content .dg-heat-head h2 svg {
   color: #1f7f5c;
@@ -1559,7 +1580,7 @@ html.light .student-navigation-content .fr-dismiss {
   border: 0;
 }
 html.light .student-navigation-content .fr-link {
-  color: #4e7799;
+  color: #486d8d;
   background: none;
   border: 0;
 }
@@ -1583,7 +1604,7 @@ html.light .student-navigation-content .fr-sent p {
   color: #52647d;
 }
 html.light .student-navigation-content .fr-sent button {
-  color: #4e7799;
+  color: #486d8d;
   background: none;
   border: 0;
 }
@@ -1603,7 +1624,7 @@ html.light .student-navigation-content .fr-feedback button {
   border: 0;
 }
 html.light .student-navigation-content .fr-back {
-  color: #4e7799;
+  color: #486d8d;
   border: 0;
   background: none;
 }
@@ -1699,7 +1720,7 @@ html.light .student-navigation-content .sg-header p {
 }
 html.light .student-navigation-content .sg-create {
   color: #fff;
-  background: linear-gradient(90deg,#7733ff,#006eff);
+  background: linear-gradient(90deg,#7733ff,#0b5ed7);
   border: 1px solid #008aff;
 }
 html.light .student-navigation-content .sg-stat,
@@ -1716,7 +1737,7 @@ html.light .student-navigation-content .sg-stat-icon.blue {
   background: #f4f8fe;
 }
 html.light .student-navigation-content .sg-stat-icon.cyan {
-  color: #28897c;
+  color: #227469;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .sg-stat small {
@@ -1726,7 +1747,7 @@ html.light .student-navigation-content .sg-stat strong {
   color: #17243b;
 }
 html.light .student-navigation-content .sg-stat div>span {
-  color: #008369;
+  color: #007961;
 }
 html.light .student-navigation-content .sg-search {
   color: #52647d;
@@ -1772,7 +1793,7 @@ html.light .student-navigation-content .sg-group-card {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .sg-emblem {
-  color: #5e7899;
+  color: #566e8d;
   background: linear-gradient(145deg,#f4f8fe,#f4f8fe);
   border: 1px solid #315b94;
 }
@@ -1784,7 +1805,7 @@ html.light .student-navigation-content .sg-members {
 }
 html.light .student-navigation-content .sg-tags span {
   background: #f4f8fe;
-  color: #567799;
+  color: #4f6d8d;
 }
 html.light .student-navigation-content .sg-description {
   color: #52647d;
@@ -1795,7 +1816,7 @@ html.light .student-navigation-content .sg-card-bottom {
 html.light .student-navigation-content .sg-card-bottom button,
 html.light .student-navigation-content .sg-bottom-tools form button {
   color: white;
-  background: #0077f4;
+  background: #0b63d6;
   border: 1px solid #008aff;
 }
 html.light .student-navigation-content .sg-empty {
@@ -1815,7 +1836,7 @@ html.light .student-navigation-content .sg-form select {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .sg-bottom-tools>button {
-  color: #3e7799;
+  color: #396d8d;
   background: none;
   border: 0;
 }
@@ -1825,7 +1846,7 @@ html.light .student-navigation-content .sg-menu {
   border: 0;
 }
 html.light .student-navigation-content .sg-back {
-  color: #477799;
+  color: #416d8d;
   border: 0;
   background: none;
 }
@@ -1850,6 +1871,66 @@ html.light .student-navigation-content .sg-form-actions>button:first-child {
   border: 1px solid #d4deeb;
   background: transparent;
   color: #17243b;
+}
+html.light .student-navigation-content .sg-manage-card {
+  border: 1px solid #315578;
+  color: #516f8d;
+  background: transparent;
+}
+html.light .student-navigation-content .sg-group-settings {
+  border: 1px solid #315578;
+  background: #f4f8fe;
+  color: #17243b;
+}
+html.light .student-navigation-content .sg-settings-heading p,
+html.light .student-navigation-content .sg-visibility-note {
+  color: #52647d;
+}
+html.light .student-navigation-content .sg-group-settings li {
+  border-bottom: 1px solid #d4deeb;
+}
+html.light .student-navigation-content .sg-group-settings li button,
+html.light .student-navigation-content .sg-group-settings p button {
+  color: #4a6e8d;
+}
+html.light .student-navigation-content .sg-group-settings .sg-danger {
+  border: 1px solid #f27783;
+  color: #8d5f63;
+}
+html.light .student-navigation-content .sg-card-delete {
+  border: 1px solid #a54858;
+  background: #f8fafc;
+  color: #52647d;
+}
+html.light .student-navigation-content .sg-member-label {
+  color: #52647d;
+}
+html.light .student-navigation-content .sg-visibility {
+  border: 1px solid #d4deeb;
+}
+html.light .student-navigation-content .sg-visibility legend {
+  color: #17243b;
+}
+html.light .student-navigation-content .sg-visibility>p {
+  color: #52647d;
+}
+html.light .student-navigation-content .sg-form .sg-visibility-options label {
+  border: 1px solid #d4deeb;
+  background: #f4f8fe;
+  color: #52647d;
+}
+html.light .student-navigation-content .sg-visibility-options label.selected {
+  border-color: #168dff;
+  background: #f4f8fe;
+}
+html.light .student-navigation-content .sg-visibility-options label svg {
+  color: #4d7399;
+}
+html.light .student-navigation-content .sg-visibility-options strong {
+  color: #17243b;
+}
+html.light .student-navigation-content .sg-group-settings button {
+  background: transparent;
 }
 
 /* studentBookStore.css */
@@ -1942,11 +2023,11 @@ html.light .student-navigation-content .bs-catalog-head h2 {
   color: #17243b;
 }
 html.light .student-navigation-content .bs-featured-head h2 svg {
-  color: #997a41;
+  color: #826737;
 }
 html.light .student-navigation-content .bs-featured-head button,
 html.light .student-navigation-content .bs-catalog-head button {
-  color: #407c99;
+  color: #3b728d;
   background: none;
   border: 0;
 }
@@ -1962,7 +2043,7 @@ html.light .student-navigation-content .bs-featured-card small {
   color: #52647d;
 }
 html.light .student-navigation-content .bs-featured-card b {
-  color: #3b7799;
+  color: #366d8d;
 }
 html.light .student-navigation-content .bs-featured-empty {
   color: #52647d;
@@ -2011,14 +2092,14 @@ html.light .student-navigation-content .bs-featured-arrow {
 html.light .student-navigation-content .bs-resale {
   color: #52647d;
   background: #f4f8fe;
-  border: 1px solid #695095;
+  border: 1px solid #2c4f86;
 }
 html.light .student-navigation-content .bs-resale-icon {
-  color: #826299;
+  color: #5d6e8d;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .bs-resale h2 {
-  color: #8a5b8e;
+  color: #17243b;
 }
 html.light .student-navigation-content .bs-resale p {
   color: #52647d;
@@ -2034,11 +2115,11 @@ html.light .student-navigation-content .bs-resale-action strong {
 }
 html.light .student-navigation-content .bs-resale-action button {
   color: white;
-  background: #f4f8fe;
-  border: 1px solid #8b60d3;
+  background: #1d4ed8;
+  border: 1px solid #3b82f6;
 }
 html.light .student-navigation-content .bs-resale-art {
-  color: #8159b7;
+  color: #374c76;
 }
 html.light .student-navigation-content .bs-free-head h2 {
   color: #17243b;
@@ -2047,7 +2128,7 @@ html.light .student-navigation-content .bs-free-head h2 svg {
   color: #8a5b8e;
 }
 html.light .student-navigation-content .bs-free-head>button {
-  color: #407c99;
+  color: #3b728d;
   background: none;
   border: 0;
 }
@@ -2069,7 +2150,7 @@ html.light .student-navigation-content .bs-free-card button {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .bs-payments {
-  color: #557e99;
+  color: #4e748d;
   background: #f4f8fe;
   border: 1px solid #d4deeb;
 }
@@ -2092,7 +2173,7 @@ html.light .student-navigation-content .sl-page {
   color: #17243b;
 }
 html.light .student-navigation-content .sl-page .th-brand>svg {
-  color: #227195;
+  color: #38bdf8;
   background: #1d4ed8;
 }
 html.light .student-navigation-content .sl-page .th-nav button {
@@ -2110,7 +2191,7 @@ html.light .student-navigation-content .sl-premium h2 {
   color: #17243b;
 }
 html.light .student-navigation-content .sl-premium h2 svg {
-  color: #977316;
+  color: #8b6a14;
 }
 html.light .student-navigation-content .sl-premium p {
   color: #52647d;
@@ -2159,7 +2240,7 @@ html.light .student-navigation-content .sl-title p {
 }
 html.light .student-navigation-content .sl-title>button,
 html.light .student-navigation-content .sl-back {
-  color: #587698;
+  color: #516d8c;
   background: #f4f8fe;
   border: 1px solid #d4deeb;
 }
@@ -2188,7 +2269,7 @@ html.light .student-navigation-content .sl-catalog-head p {
   color: #52647d;
 }
 html.light .student-navigation-content .sl-catalog-head button {
-  color: #587698;
+  color: #516d8c;
   background: none;
   border: 0;
 }
@@ -2208,7 +2289,7 @@ html.light .student-navigation-content .sl-book h2 {
   color: #17243b;
 }
 html.light .student-navigation-content .sl-book-meta span {
-  color: #4b7f97;
+  color: #45758b;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .sl-book-meta small,
@@ -2263,7 +2344,23 @@ html.light .student-navigation-content .sl-recent button>svg {
   color: #52647d;
 }
 html.light .student-navigation-content .sl-page .th-brand>span::after {
-  color: #64748b;
+  color: #5c6b80;
+}
+html.light .student-navigation-content .sl-reference-owned {
+  color: #52647d;
+}
+html.light .student-navigation-content .sl-reference-focus {
+  color: #52647d;
+}
+html.light .student-navigation-content .sl-reference-focus button {
+  color: #3a6396;
+  background: none;
+  border: 0;
+}
+html.light .student-navigation-content .sl-title-actions button {
+  color: #516d8c;
+  background: #f4f8fe;
+  border: 1px solid #d4deeb;
 }
 
 /* StudentRevise.css */
@@ -2372,8 +2469,8 @@ html.light .student-navigation-content .rv-weak-head h2 span {
   color: #994e5c;
 }
 html.light .student-navigation-content .rv-weak-head button {
-  color: #795d99;
-  border-color: #58378d;
+  color: #52647d;
+  border-color: #7b3648;
   background: #f4f8fe;
 }
 html.light .student-navigation-content .rv-topic.weak .rv-topic-actions button {
@@ -2392,7 +2489,7 @@ html.light .student-navigation-content .rv-empty {
   color: #52647d;
 }
 html.light .student-navigation-content .rv-open-studio {
-  color: #577999;
+  color: #506f8d;
 }
 html.light .student-navigation-content .rv-panel {
   background: #f4f8fe;
@@ -2410,7 +2507,7 @@ html.light .student-navigation-content .rv-day {
   color: #17243b;
 }
 html.light .student-navigation-content .rv-day.muted {
-  color: #53657d;
+  color: #606f84;
 }
 html.light .student-navigation-content .rv-day.today span {
   background: #1164eb;
@@ -2456,7 +2553,7 @@ html.light .student-navigation-content .rv-menu {
 html.light .student-navigation-content .rv-back {
   border: 0;
   background: transparent;
-  color: #4a7699;
+  color: #446d8d;
 }
 html.light .student-navigation-content .rv-seed {
   border: 1px solid #186e62;
@@ -2496,7 +2593,7 @@ html.light .student-navigation-content .sy-profile {
   color: #17243b;
 }
 html.light .student-navigation-content .sy-profile em {
-  color: #007f91;
+  color: #007585;
 }
 html.light .student-navigation-content .sy-profile small {
   color: #52647d;
@@ -2533,7 +2630,7 @@ html.light .student-navigation-content .sy-overall p {
   color: #52647d;
 }
 html.light .student-navigation-content .sy-overall>div:last-child>span {
-  color: #008397;
+  color: #00798b;
 }
 html.light .student-navigation-content .sy-subject-card {
   color: #17243b;
@@ -2587,7 +2684,7 @@ html.light .student-navigation-content .sy-status {
   border: 1px solid #d4deeb;
 }
 html.light .student-navigation-content .sy-status.completed {
-  color: #188541;
+  color: #167a3c;
 }
 html.light .student-navigation-content .sy-status.in-progress,
 html.light .student-navigation-content .sy-status.needs-revision {
@@ -2617,7 +2714,7 @@ html.light .student-navigation-content .sy-status-controls button {
   color: #52647d;
 }
 html.light .student-navigation-content .sy-status-controls button[aria-pressed=true] {
-  color: #548599;
+  color: #477082;
   border-color: #16a6e8;
   background: #f4f8fe;
 }
@@ -2635,7 +2732,7 @@ html.light .student-navigation-content .sy-topics button[aria-checked=true]>span
   color: white;
 }
 html.light .student-navigation-content .sy-topics button small {
-  color: #8f6e43;
+  color: #84653e;
 }
 html.light .student-navigation-content .sy-topics p,
 html.light .student-navigation-content .sy-empty,
@@ -2648,7 +2745,10 @@ html.light .student-navigation-content .sy-menu {
   background: none;
 }
 html.light .student-navigation-content .sy-back {
-  color: #497899;
+  color: #436e8d;
   border: 0;
   background: none;
+}
+html.light .student-navigation-content .sy-school-scope {
+  color: #52647d;
 }

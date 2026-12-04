@@ -1347,7 +1347,7 @@ export const DoubtChatSystem: React.FC = () => {
                             <span className="block truncate text-xs font-semibold">{cls.name}</span>
                             {/* text-[var(--ink-2)] on the selected blue fill keeps ~9:1
                                 contrast; text-[var(--brand-ink)] was 3.9:1. */}
-                            <span className={`block truncate text-xs ${isSelected ? 'text-[var(--ink-2)]' : 'text-[var(--muted)]'}`}>
+                            <span className={`block truncate text-xs ${isSelected ? 'text-[var(--on-brand)]' : 'text-[var(--muted)]'}`}>
                               {cls.subject} • {cls.studentCount} Students • {cls.schedule}
                             </span>
                           </span>
@@ -1574,7 +1574,7 @@ export const DoubtChatSystem: React.FC = () => {
                             {lastMsg?.timestamp || channel.lastMessageTime}
                           </span>
                           {(channel.unreadCount || 0) > 0 && !isSelected && (
-                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--danger)] px-1 text-xs font-bold text-[var(--on-brand)]">
+                            <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-rose-700 px-1 text-xs font-bold text-white">
                               {channel.unreadCount > 99 ? '99+' : channel.unreadCount}
                             </span>
                           )}
@@ -1717,9 +1717,9 @@ export const DoubtChatSystem: React.FC = () => {
                       {typingLabel ? (
                         <span className="flex min-w-0 items-center gap-1.5 font-bold text-[var(--brand-ink)]">
                           <span className="flex items-end gap-0.5">
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--brand-fill)]" />
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--brand-fill)] [animation-delay:120ms]" />
-                            <span className="h-1 w-1 animate-bounce rounded-full bg-[var(--brand-fill)] [animation-delay:240ms]" />
+                            <span className="h-1 w-1 animate-pulse rounded-full bg-[var(--brand-fill)]" />
+                            <span className="h-1 w-1 animate-pulse rounded-full bg-[var(--brand-fill)] [animation-delay:120ms]" />
+                            <span className="h-1 w-1 animate-pulse rounded-full bg-[var(--brand-fill)] [animation-delay:240ms]" />
                           </span>
                           <span className="truncate">{typingLabel}</span>
                         </span>
@@ -1947,10 +1947,10 @@ export const DoubtChatSystem: React.FC = () => {
                           {/* Quoted message when this one is a reply */}
                           {msg.replyTo && (
                             <div
-                              className={`mb-1.5 rounded-lg border-l-2 px-2 py-1 text-xs leading-snug ${
+                              className={`mb-1.5 rounded-lg border px-2 py-1 text-xs leading-snug ${
                                 isMine
                                   ? 'border-[var(--line)] bg-[var(--surface)] text-[var(--ink)]'
-                                  : 'border-[var(--brand)] bg-[var(--surface)] text-[var(--ink-2)]'
+                                  : 'border-[color-mix(in_srgb,var(--brand)_40%,transparent)] bg-[var(--surface)] text-[var(--ink-2)]'
                               }`}
                             >
                               <span className="block font-bold">{msg.replyTo.senderName}</span>
@@ -2054,7 +2054,7 @@ export const DoubtChatSystem: React.FC = () => {
                                         }}
                                       />
                                       <div className="absolute inset-0 bg-[var(--ink)] opacity-0 group-hover/img:opacity-100 transition-opacity flex items-center justify-center text-[var(--on-brand)] text-xs font-bold gap-1">
-                                        <span>Click to Zoom</span>
+                                        <span className="bg-black/85 px-2 py-1 rounded">Click to Zoom</span>
                                       </div>
                                       {att.title && (
                                         <div className="p-1.5 bg-[var(--bg)] text-xs text-[var(--ink-2)] font-semibold truncate">
@@ -2406,7 +2406,7 @@ export const DoubtChatSystem: React.FC = () => {
                 {isVoiceRecording ? (
                   <div className="flex items-center justify-between gap-3 p-2 bg-[var(--accent-soft)] border border-[var(--danger)] rounded-2xl animate-pulse">
                     <div className="flex items-center gap-2 text-[var(--danger)] text-xs font-bold">
-                      <Mic className="w-4 h-4 text-[var(--danger)] animate-bounce" />
+                      <Mic className="w-4 h-4 text-[var(--danger)] animate-pulse" />
                       <span>Recording Voice Note...</span>
                       <span className="font-mono text-[var(--ink)]">
                         00:{recordingSeconds < 10 ? '0' : ''}{recordingSeconds}
@@ -2426,7 +2426,7 @@ export const DoubtChatSystem: React.FC = () => {
                   <>
                     {/* The message this one is replying to */}
                     {replyTo && (
-                      <div className="mb-2 flex items-start gap-2 rounded-xl border-l-2 border-[var(--brand)] bg-[var(--surface)] px-3 py-2">
+                      <div className="mb-2 flex items-start gap-2 rounded-xl border border-[color-mix(in_srgb,var(--brand)_30%,transparent)] bg-[color-mix(in_srgb,var(--brand)_8%,var(--surface))] px-3 py-2">
                         <Reply className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--brand-ink)]" />
                         <div className="min-w-0 flex-1">
                           <p className="truncate text-xs font-bold text-[var(--brand-ink)]">

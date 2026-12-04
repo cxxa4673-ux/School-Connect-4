@@ -365,7 +365,7 @@ export const OnboardingPage: React.FC = () => {
             {Array.from({ length: TOTAL_STEPS }, (_, i) => i + 1).map((s) => (
               <span
                 key={s}
-                className={`h-2.5 rounded-full transition-all duration-300 ${
+                className={`h-2.5 rounded-full transition-[width,background-color] duration-300 ${
                   step === s
                     ? 'w-7 bg-blue-500'
                     : step > s

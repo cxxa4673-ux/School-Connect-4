@@ -25,7 +25,7 @@ export function OfflineIndicator() {
     <div
       role="status"
       aria-live="polite"
-      className={`fixed bottom-20 lg:bottom-4 left-4 z-40 px-3 py-1.5 rounded-lg shadow-lg text-white text-xs font-medium transition-all ${
+      className={`fixed bottom-20 lg:bottom-4 left-4 z-40 px-3 py-1.5 rounded-lg shadow-lg text-white text-xs font-medium transition-[color,background-color,border-color,box-shadow,transform,opacity] ${
         isOffline || hasDropped
           ? 'bg-red-500 animate-pulse'
           : isSyncing

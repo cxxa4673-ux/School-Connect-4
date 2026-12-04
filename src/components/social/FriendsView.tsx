@@ -376,7 +376,7 @@ export const FriendsView: React.FC = () => {
                     >
                       <Check className="w-3.5 h-3.5" />
                     </Button>
-                    <Button variant="ghost" aria-label={`Decline friend request from ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
+                    <Button variant="ghost" aria-label={`Decline friend request from ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/10 text-slate-300" title="Decline" onClick={() => declineFriendRequest(r.id)}>
                       <X className="w-3.5 h-3.5" />
                     </Button>
                   </div>
@@ -398,7 +398,7 @@ export const FriendsView: React.FC = () => {
                       <p className="text-xs font-bold text-white truncate">{r.friendName}</p>
                       <p className="text-xs text-slate-500">waiting • sent {timeAgo(r.requestedAt)}</p>
                     </div>
-                    <Button variant="ghost" aria-label={`Cancel friend request to ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
+                    <Button variant="ghost" aria-label={`Cancel friend request to ${r.friendName}`} className="p-2 rounded-lg bg-slate-800 hover:bg-rose-500/10 text-slate-300" title="Cancel request" onClick={() => removeFriend(r.id)}>
                       <X className="w-3.5 h-3.5" />
                     </Button>
                   </div>

@@ -106,7 +106,7 @@ export const AudioPlayerBubble: React.FC<AudioPlayerBubbleProps> = ({ duration =
               <div
                 key={idx}
                 style={{ height: `${h}%` }}
-                className={`w-1 rounded-full transition-all duration-150 ${
+                className={`w-1 rounded-full transition-[height] duration-150 ${
                   isPlayed
                     ? isMine
                       ? 'bg-[var(--brand-fill)]'

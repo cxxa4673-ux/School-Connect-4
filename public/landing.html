@@ -89,15 +89,18 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 body{margin:0}
-:focus-visible{outline:3px solid #FFC933;outline-offset:3px;border-radius:8px}
-.cta{transition:transform .14s ease,box-shadow .14s ease}
-.cta:hover{transform:translateY(-3px);box-shadow:0 6px 0 rgba(30,22,80,.28)}
-.cta:active{transform:none;box-shadow:none}
-.tile{transition:background-color .15s ease,border-color .15s ease,transform .12s ease}
-.tile:hover{border-color:#1E3A8A !important;transform:translateY(-2px)}
+/* Two-tone focus ring. One yellow outline was 1.54:1 over the white practice tiles and the white sections, so a keyboard user could not see where they were. Navy reads 17.9:1 on white, yellow reads 6.7:1 on the navy hero, so each half of the ring carries one background. No `border-radius` here: the outline already follows each element's own corners, and setting it rounded the element itself. */
+:focus-visible{outline:3px solid #FFC933;outline-offset:3px;box-shadow:0 0 0 3px #0F172A}
+.cta{transition:box-shadow .14s cubic-bezier(.16,1,.3,1)}
+.cta:hover{box-shadow:0 6px 0 rgba(30,22,80,.28)}
+.cta:active{box-shadow:none}
+/* Same specificity as `.cta:hover`, so the ring is not lost when a hovered CTA also has focus. */
+.cta:focus-visible{box-shadow:0 6px 0 rgba(30,22,80,.28),0 0 0 3px #0F172A}
+.tile{transition:background-color .15s ease,border-color .15s ease}
+.tile:hover{border-color:#1E3A8A !important}
 .tile:active{transform:scale(.92)}
 .lnk:hover{text-decoration:underline !important}
-.row{animation:pop .3s cubic-bezier(.3,1.5,.5,1)}
+.row{animation:pop .3s cubic-bezier(.16,1,.3,1)}
 @keyframes pop{from{opacity:0;transform:scale(.9) translateY(-6px)}to{opacity:1;transform:none}}
 .bob{animation:bob 5s ease-in-out infinite}
 .bob2{animation:bob 6s ease-in-out -2s infinite}

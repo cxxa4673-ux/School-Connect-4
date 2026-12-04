@@ -317,7 +317,7 @@ html.light .ai-theme[data-ai-role='institution_admin'] {
 
 /* Display face, same pairing the desk uses for its page heads. */
 .ai-sheet .ai-display {
-  font-family: "Newsreader", "Iowan Old Style", Georgia, serif;
+  font-family: var(--font-display);
   letter-spacing: -0.01em;
 }
 

@@ -817,7 +817,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
             <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
               <div
-                className="bg-cyan-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-cyan-500/50"
+                className="bg-cyan-500 h-full rounded-full transition-[width] duration-500 shadow-sm shadow-cyan-500/50"
                 style={{ width: `${syllabusPercent}%` }}
               />
             </div>
@@ -849,7 +849,7 @@ export const StudentDashboard: React.FC = () => {
             </div>
             <div className="w-full bg-slate-800/90 h-2 rounded-full mt-2 overflow-hidden">
               <div
-                className="bg-emerald-500 h-full rounded-full transition-all duration-500 shadow-sm shadow-emerald-500/50"
+                className="bg-emerald-500 h-full rounded-full transition-[width] duration-500 shadow-sm shadow-emerald-500/50"
                 style={{ width: `${latestAttempt ? latestAttempt.accuracy : 0}%` }}
               />
             </div>
@@ -900,12 +900,12 @@ export const StudentDashboard: React.FC = () => {
                   not have. */}
               {schoolOnly ? 'Solved Questions' : 'Solved PYQs Bank'}
             </span>
-            <Award className="w-4 h-4 text-purple-400" />
+            <Award className="w-4 h-4 text-blue-400" />
           </div>
           <div className="mt-3">
             <div className="flex items-baseline gap-2">
-              <span className="text-2xl font-black text-purple-300">{solvedPyqCount}</span>
-              <span className="text-xs text-purple-300 font-medium font-mono">
+              <span className="text-2xl font-black text-blue-300">{solvedPyqCount}</span>
+              <span className="text-xs text-blue-300 font-medium font-mono">
                 {testAttempts.length} attempt{testAttempts.length === 1 ? '' : 's'}
               </span>
             </div>
@@ -1042,7 +1042,6 @@ export const StudentDashboard: React.FC = () => {
                   <StaggerItem key={card.subj} className="h-full">
                     <AnimatedCard
                       onClick={() => openPyqSubject(card.subj, card.topChapter)}
-                      lift={-5}
                       className="h-full min-h-28 p-3 rounded-xl bg-slate-800/80 hover:bg-slate-800 shadow-sm cursor-pointer group"
                     >
                       <div className={`flex items-center justify-between text-xs font-semibold ${tone.text}`}>

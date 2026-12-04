@@ -186,7 +186,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
         {/* Header */}
         <div className="px-5 py-2.5 flex items-center justify-between border-b border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-sm">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-blue-600 to-blue-700 flex items-center justify-center text-white shadow-sm">
               <Sparkles className="w-4 h-4" />
             </div>
             <div>
@@ -220,7 +220,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                 key={r.id}
                 {...clickableProps(() => handleSelectRole(r.id), `${r.title} — ${r.badge}${isSelected ? ' (selected)' : ''}`)}
                 aria-pressed={isSelected}
-                className={`p-3.5 rounded-2xl border transition-all duration-200 cursor-pointer active:scale-[0.98] ${
+                className={`p-3.5 rounded-2xl border transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer active:scale-[0.98] ${
                   isSelected
                     ? `${r.activeBorder} ${r.activeGlow}`
                     : 'bg-slate-950/60 hover:bg-slate-800/80 border-slate-800 text-slate-300'
@@ -283,7 +283,7 @@ export const RoleSwitcherBottomSheet: React.FC = () => {
                 setIsRoleSheetOpen(false);
                 setCurrentView('admin-console');
               }, 'Open the platform admin console')}
-              className="p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-900/30 text-slate-300 transition-all duration-200 cursor-pointer active:scale-[0.98]"
+              className="p-3.5 rounded-2xl border border-emerald-500/40 bg-emerald-950/20 hover:bg-emerald-900/30 text-slate-300 transition-[color,background-color,border-color,box-shadow,transform,opacity] duration-200 cursor-pointer active:scale-[0.98]"
             >
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-start gap-3">

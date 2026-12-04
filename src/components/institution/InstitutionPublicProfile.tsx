@@ -391,7 +391,7 @@ const InstitutionPublicProfile: React.FC = () => {
                     disabled={readOnly}
                   />
                   {mapLink && !mapLink.startsWith('http') && (
-                    <p style={{ fontSize: '11px', color: 'var(--rg-bad)', marginTop: 4 }}>
+                    <p style={{ fontSize: '12px', color: 'var(--rg-bad)', marginTop: 4 }}>
                       Sahi link daalein (https:// se shuru hone wala).
                     </p>
                   )}
@@ -430,13 +430,13 @@ const InstitutionPublicProfile: React.FC = () => {
                   className="ipp-file-input"
                 />
                 {uploadBusy === 'banner' && (
-                  <p style={{ fontSize: '11px', color: 'var(--rg-muted)', marginTop: 6 }}>
+                  <p style={{ fontSize: '12px', color: 'var(--rg-muted)', marginTop: 6 }}>
                     Banner upload ho raha hai…
                   </p>
                 )}
                 {bannerMsg && (
                   <p
-                    style={{ fontSize: '11px', marginTop: 6 }}
+                    style={{ fontSize: '12px', marginTop: 6 }}
                     className={`ipp-form-note ${bannerMsg.ok ? 'ipp-form-note--ok' : 'ipp-form-note--bad'}`}
                   >
                     {bannerMsg.text}

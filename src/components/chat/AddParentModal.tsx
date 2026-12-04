@@ -107,7 +107,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
         onClick={(e) => e.stopPropagation()}
       >
         {/* Modal Header */}
-        <div className="px-6 py-4 bg-gradient-to-r from-blue-700 to-indigo-700 text-white flex items-center justify-between shrink-0">
+        <div className="px-6 py-4 bg-gradient-to-r from-blue-700 to-blue-600 text-white flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-white/15 flex items-center justify-center backdrop-blur-xs">
               <Users className="w-5 h-5 text-white" />
@@ -229,7 +229,7 @@ export const AddParentModal: React.FC<AddParentModalProps> = ({
               <div
                 key={item.id}
                 id={`parent-card-${item.id}`}
-                className="bg-slate-950/60 border border-slate-800 hover:border-indigo-500/60 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-all shadow-xs hover:shadow-sm"
+                className="bg-slate-950/60 border border-slate-800 hover:border-indigo-500/60 rounded-xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3.5 transition-colors"
               >
                 <div className="flex items-start sm:items-center gap-3 min-w-0">
                   {/* Parent Avatar */}

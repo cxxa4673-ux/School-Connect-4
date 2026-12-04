@@ -307,7 +307,7 @@ export const AddTeacherModal: React.FC<AddTeacherModalProps> = ({
               <div
                 key={teacher.id}
                 id={`teacher-card-${teacher.id}`}
-                className="pt-3 first:pt-0 flex items-start justify-between gap-3 group hover:bg-[var(--surface-2)] p-2.5 rounded-xl transition-all"
+                className="pt-3 first:pt-0 flex items-start justify-between gap-3 group hover:bg-[var(--surface-2)] p-2.5 rounded-xl transition-[color,background-color,border-color,box-shadow,transform,opacity]"
               >
                 <div className="flex items-start gap-3 min-w-0">
                   <div className="relative shrink-0">

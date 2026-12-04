@@ -38,7 +38,7 @@ const copy = (
         } · ${counts.students} student${counts.students === 1 ? '' : 's'}`,
         title: (
           <>
-            My <em>batches</em>.
+            My batches.
           </>
         ),
         lede:
@@ -53,7 +53,7 @@ const copy = (
         eyebrow: 'Reports · Term to date',
         title: (
           <>
-            Class <em>performance</em>.
+            Class performance.
           </>
         ),
         lede:
@@ -68,7 +68,7 @@ const copy = (
         eyebrow: 'Classroom tests · Compose & upload',
         title: (
           <>
-            CBT <em>Studio</em>.
+            CBT Studio.
           </>
         ),
         lede:
@@ -81,7 +81,7 @@ const copy = (
         eyebrow: `Marks · ${campus}`,
         title: (
           <>
-            The <em>gradebook</em>.
+            The gradebook.
           </>
         ),
         lede:
@@ -94,7 +94,7 @@ const copy = (
         eyebrow: `Register · ${campus}`,
         title: (
           <>
-            Attendance <em>register</em>.
+            Attendance register.
           </>
         ),
         lede: 'Pick a batch and a date, then mark the room. The register is kept against your account on this device; nothing is pre-filled.',
@@ -104,7 +104,7 @@ const copy = (
         eyebrow: `Week board · ${campus}`,
         title: (
           <>
-            <em>Lesson plans</em>.
+            Lesson plans.
           </>
         ),
         lede: 'The week at a glance, lesson by lesson. Every card carries its objectives and the resources to have on the bench.',
@@ -114,7 +114,7 @@ const copy = (
         eyebrow: `Coursework · ${campus}`,
         title: (
           <>
-            <em>Assignments</em> &amp; rubric.
+            Assignments &amp; rubric.
           </>
         ),
         lede: 'Set coursework for a batch, give it a rubric, and mark each student. Progress is counted from the marking sheet, never assumed.',
